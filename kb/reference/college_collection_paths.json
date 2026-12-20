@@ -382,7 +382,7 @@
     "score": "60-95",
     "basis": "Courses rubric: start 60, +20 title matches COCI, +15 units match, +5 close title, cap 95 (5,853 of 6,787 rows at 95)"
    },
-   "last_run_date": "2026-11-28",
+   "last_run_date": "2026-12-10",
    "blockers": [
     "read but not loaded (kb/cor_routes.json group los_rios)",
     "the long CPL user-agent phrase gets a 404 from these hosts; a short identifier (CPL-Initiative/1.0 ...) returns 200 - the reader must reconcile this with the rule that every read names the CPL Initiative",
@@ -397,12 +397,12 @@
     "catalog date, description",
     "no objectives on any program page"
    ],
-   "automation_level": "manual",
-   "path_state": "read_not_loaded",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 1549,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Load the Nov 28 read (Courses evidence; not committed) - kb/cor_routes.json says \"Load the November 28 read\".",
     "Rerun: list /academics/programs-majors, GET each program page (4 colleges, 325 pages), parse the Courses tab (#tabpanel-3), dedupe by course, score as above."
@@ -415,9 +415,22 @@
     "/workspace/commons-bots/courses/laccd-cor-routes.md",
     "kb/cor_routes.json (los_rios)",
     "hunt outline_source|American River College",
-    "collect_hunts.json row outline_source|American River College (the census found no course outline system; found 2026-12-06; frees 1638 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|American River College (the census found no course outline system; found 2026-12-06; frees 1638 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_grok_american_river_48716583029.json (inserted 1543, load run 48716583029)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_grok_american_river_48716583029.json",
+    "load_run": "48716583029",
+    "rows_inserted": 1543,
+    "before": {
+     "path_state": "read_not_loaded",
+     "automation_level": "manual",
+     "last_run_date": "2026-11-28",
+     "collected": 0
+    }
+   }
   },
   {
    "college": "American River College",
@@ -1428,40 +1441,69 @@
    "district": "Butte-Glenn Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "Butte College: no public SLO source",
-   "source_url_or_location": "SLOs live in the currIQunet Outcomes Assessment module (login); butte.edu /departments/slo/ pages answer 404; the SLO committee page links no list",
-   "method": "none",
-   "reader_path": [],
+   "source_system": "currIQunet public Course Outline report",
+   "source_url_or_location": "https://butte.curriqunet.com/ ; read file kb/course_outcomes/butte/read_48490034710_p1of1.json",
+   "method": "html_reader",
+   "reader_path": [
+    "kb/_course_outline_index.py",
+    "kb/_course_outcomes_read.py",
+    "kb/_course_outcomes_load.py",
+    ".github/workflows/course-outline-index.yml",
+    ".github/workflows/course-outcomes-read.yml",
+    ".github/workflows/course-outcomes-load.yml"
+   ],
    "load_flag": null,
    "confidence": {
     "score": 90,
     "basis": "Courses: 90 that no public SLO source exists today (0 of 16 outlines mention \"outcome\")"
    },
-   "last_run_date": null,
-   "blockers": [
-    "login-only module"
-   ],
+   "last_run_date": "2026-12-10",
+   "blockers": [],
    "robots_status": "none",
    "robots_basis": "butte.curriqunet.com robots.txt HTTP 404; www.butte.edu robots Allow: /",
    "fields_given": [],
-   "automation_level": "none",
-   "path_state": "none_found",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 623,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run. Keep the hunt row; a hand-over or login-free report is the only change."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_butte_48504075857.json."
    ],
-   "upgrade_path": [
-    "A hand-over of the SLO export from Butte, via Sam."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "/workspace/commons-bots/courses/stuck-shortcuts-2026-12-08.md (section 2)",
     "hunt outline_source|Butte College",
-    "collect_hunts.json row outline_source|Butte College (the census's butte.curriqunet.com outline printed no SLO heading; found 2026-12-06; frees 627 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Butte College (the census's butte.curriqunet.com outline printed no SLO heading; found 2026-12-06; frees 627 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_butte_48504075857.json (inserted 619, load run 48504075857)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_butte_48504075857.json",
+    "load_run": "48504075857",
+    "rows_inserted": 619,
+    "before": {
+     "path_state": "none_found",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "none",
+     "source_system": "Butte College: no public SLO source",
+     "source_url_or_location": "SLOs live in the currIQunet Outcomes Assessment module (login); butte.edu /departments/slo/ pages answer 404; the SLO committee page links no list",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run. Keep the hunt row; a hand-over or login-free report is the only change."
+     ],
+     "upgrade_path": [
+      "A hand-over of the SLO export from Butte, via Sam."
+     ],
+     "blockers": [
+      "login-only module"
+     ]
+    }
+   }
   },
   {
    "college": "Butte College",
@@ -1481,7 +1523,7 @@
     "score": 85,
     "basis": "Courses: 16 PDFs and 2 HTML pages all printed Objectives (counts 1-16); 618 of 631 proxy courses match"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-10",
    "blockers": [
     "the outlines print objectives only (no SLO text)",
     "an earlier probe of other butte.curriqunet.com report IDs got a 403: do not retry"
@@ -1493,12 +1535,12 @@
     "Course Content",
     "current 2026-27 year"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 623,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Not built. Read the JSON list embedded in the page, fetch each PDF/HTML at 3 s or more, parse the fixed headings (Objectives, then Course Content), load."
    ],
@@ -1508,9 +1550,22 @@
    "evidence": [
     "/workspace/commons-bots/courses/stuck-shortcuts-2026-12-08.md (section 2)",
     "/workspace/commons-bots/courses/cor-no-source-23-2026-12-03.md",
-    "collect_hunts.json row outline_source|Butte College (the census's butte.curriqunet.com outline printed no SLO heading; found 2026-12-06; frees 627 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Butte College (the census's butte.curriqunet.com outline printed no SLO heading; found 2026-12-06; frees 627 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_butte_48504075857.json (inserted 619, load run 48504075857)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_butte_48504075857.json",
+    "load_run": "48504075857",
+    "rows_inserted": 619,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Cabrillo College",
@@ -2924,7 +2979,7 @@
     "score": 90,
     "basis": "Courses: 40 of 40 random Active courses printed SLOs (median 4) and objectives (median 8.5)"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-11",
    "blockers": [
     "kb/course_outcomes/queue.json still holds the stale Oct 13 verdict \"none\" (objectives only), from one stale sample (ACCTG 1A id 2368, 0 units): remove it before the nightly pick",
     "about 17% of SLO lines end \"(ACES-ILO: ...)\", an institutional-outcome tag, not a separate outcome"
@@ -2937,11 +2992,11 @@
     "units, title (report fields)"
    ],
    "automation_level": "semi",
-   "path_state": "route_found_not_built",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 887,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "claude/slo-chaffey off main; delete the stale queue.json \"none\" row; write kb/course_outline_index/.run to build Chaffey's index from the two JSON calls; then .run with index=... slugs=chaffey; .load; receipt."
    ],
@@ -2951,9 +3006,21 @@
    "evidence": [
     "/workspace/commons-bots/courses/stuck-shortcuts-2026-12-08.md (section 1)",
     "/workspace/commons-bots/courses/outlines-stuck-4-2026-12-08.md",
-    "kb/course_outcomes/queue.json (chaffey)"
+    "kb/course_outcomes/queue.json (chaffey)",
+    "kb/receipts/course_outcomes_chaffey_48780886478.json (inserted 875, load run 48780886478)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_chaffey_48780886478.json",
+    "load_run": "48780886478",
+    "rows_inserted": 875,
+    "before": {
+     "path_state": "route_found_not_built",
+     "last_run_date": null,
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Chaffey College",
@@ -2974,7 +3041,7 @@
     "score": 90,
     "basis": "Courses: 40 of 40 random Active courses printed SLOs (median 4) and objectives (median 8.5)"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-11",
    "blockers": [
     "kb/course_outcomes/queue.json still holds the stale Oct 13 verdict \"none\" (objectives only), from one stale sample (ACCTG 1A id 2368, 0 units): remove it before the nightly pick",
     "about 17% of SLO lines end \"(ACES-ILO: ...)\", an institutional-outcome tag, not a separate outcome"
@@ -2985,11 +3052,11 @@
     "Course Objectives"
    ],
    "automation_level": "semi",
-   "path_state": "route_found_not_built",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 887,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "claude/slo-chaffey off main; delete the stale queue.json \"none\" row; write kb/course_outline_index/.run to build Chaffey's index from the two JSON calls; then .run with index=... slugs=chaffey; .load; receipt."
    ],
@@ -2999,9 +3066,21 @@
    "evidence": [
     "/workspace/commons-bots/courses/stuck-shortcuts-2026-12-08.md (section 1)",
     "/workspace/commons-bots/courses/outlines-stuck-4-2026-12-08.md",
-    "kb/course_outcomes/queue.json (chaffey)"
+    "kb/course_outcomes/queue.json (chaffey)",
+    "kb/receipts/course_outcomes_chaffey_48780886478.json (inserted 883, load run 48780886478)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_chaffey_48780886478.json",
+    "load_run": "48780886478",
+    "rows_inserted": 883,
+    "before": {
+     "path_state": "route_found_not_built",
+     "last_run_date": null,
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Citrus College",
@@ -4653,7 +4732,7 @@
     "score": 65,
     "basis": "Courses 65; only about half the courses have a PDF; 62 of 882 listed outlines dated 2024, none 2025-2026"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-13",
    "blockers": [
     "in 2 of 3 samples the objectives repeat the SLO text word for word (flag objectives_same_as_slos)",
     "308 of 882 revised dates are 2019 or earlier"
@@ -4665,12 +4744,12 @@
     "Specific Instructional Objectives",
     "Effective Term; \"Revised\" month-year on the subject page"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 632,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Not built (#4449). Sample first, then read the subject pages and PDFs; record the Revised date per row."
    ],
@@ -4680,9 +4759,22 @@
    "evidence": [
     "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449",
     "/workspace/commons-bots/courses/cor-no-source-recheck-2026-12-09.md",
-    "collect_hunts.json row outline_source|College of San Mateo (the census found no course outline system; found 2026-12-06; frees 510 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|College of San Mateo (the census found no course outline system; found 2026-12-06; frees 510 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_san_mateo_49148335383.json (inserted 413, load run 49148335383)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_san_mateo_49148335383.json",
+    "load_run": "49148335383",
+    "rows_inserted": 413,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0
+    }
+   }
   },
   {
    "college": "College of San Mateo",
@@ -4702,7 +4794,7 @@
     "score": 65,
     "basis": "Courses 65; only about half the courses have a PDF; 62 of 882 listed outlines dated 2024, none 2025-2026"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-13",
    "blockers": [
     "in 2 of 3 samples the objectives repeat the SLO text word for word (flag objectives_same_as_slos)",
     "308 of 882 revised dates are 2019 or earlier"
@@ -4712,12 +4804,12 @@
    "fields_given": [
     "Specific Instructional Objectives (often the same text as the SLOs)"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 632,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Not built (#4449). Sample first, then read the subject pages and PDFs; record the Revised date per row."
    ],
@@ -4727,9 +4819,22 @@
    "evidence": [
     "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449",
     "/workspace/commons-bots/courses/cor-no-source-recheck-2026-12-09.md",
-    "collect_hunts.json row outline_source|College of San Mateo (the census found no course outline system; found 2026-12-06; frees 510 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|College of San Mateo (the census found no course outline system; found 2026-12-06; frees 510 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_san_mateo_49148335383.json (inserted 407, load run 49148335383)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_san_mateo_49148335383.json",
+    "load_run": "49148335383",
+    "rows_inserted": 407,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0
+    }
+   }
   },
   {
    "college": "College of the Canyons",
@@ -5487,41 +5592,67 @@
    "district": "Sequoias Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "College of the Sequoias curriculum committee outline PDFs (no index)",
-   "source_url_or_location": "Single PDFs under https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/ answer 200 when the exact file name is known (CHEM 020: 3 outcomes, 6 objectives); the folder and the Course Outcomes list page answer 401",
-   "method": "none",
-   "reader_path": [],
+   "source_system": "public course outline PDFs on the college's own site",
+   "source_url_or_location": "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Pages/Curriculum-Committee.aspx ; read file kb/course_outcomes/cos/read_48490909051_p1of1.json",
+   "method": "pdf_parse",
+   "reader_path": [
+    "kb/_course_outcomes_read.py",
+    "kb/_course_outcomes_pdf_cut.py",
+    "kb/_course_outcomes_load.py"
+   ],
    "load_flag": null,
    "confidence": {
     "score": 10,
     "basis": "Courses: 60 for the format, 10 for scale"
    },
-   "last_run_date": null,
-   "blockers": [
-    "folder and SharePoint list pages: HTTP 401 (on the #4446 skip list)",
-    "no way to list file names (3 found by web search)"
-   ],
+   "last_run_date": "2026-12-10",
+   "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "robots.txt of www.cos.edu not recorded in the evidence; list pages are 401",
    "fields_given": [],
-   "automation_level": "none",
-   "path_state": "none_found",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 695,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_cos_48515232472.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "/workspace/commons-bots/courses/cor-no-source-recheck-2026-12-09.md",
     "hunt outline_source|College of the Sequoias",
-    "collect_hunts.json row outline_source|College of the Sequoias (the census found no course outline system; found 2026-12-06; frees 725 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|College of the Sequoias (the census found no course outline system; found 2026-12-06; frees 725 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_cos_48515232472.json (inserted 680, load run 48515232472)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_cos_48515232472.json",
+    "load_run": "48515232472",
+    "rows_inserted": 680,
+    "before": {
+     "path_state": "none_found",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "none",
+     "source_system": "College of the Sequoias curriculum committee outline PDFs (no index)",
+     "source_url_or_location": "Single PDFs under https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/ answer 200 when the exact file name is known (CHEM 020: 3 outcomes, 6 objectives); the folder and the Course Outcomes list page answer 401",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ],
+     "blockers": [
+      "folder and SharePoint list pages: HTTP 401 (on the #4446 skip list)",
+      "no way to list file names (3 found by web search)"
+     ]
+    }
+   }
   },
   {
    "college": "College of the Sequoias",
@@ -5530,38 +5661,64 @@
    "district": "Sequoias Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "College of the Sequoias curriculum committee outline PDFs (no index)",
-   "source_url_or_location": "Single PDFs under https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/ answer 200 when the exact file name is known (CHEM 020: 3 outcomes, 6 objectives); the folder and the Course Outcomes list page answer 401",
-   "method": "none",
-   "reader_path": [],
+   "source_system": "public course outline PDFs on the college's own site",
+   "source_url_or_location": "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Pages/Curriculum-Committee.aspx ; read file kb/course_outcomes/cos/read_48490909051_p1of1.json",
+   "method": "pdf_parse",
+   "reader_path": [
+    "kb/_course_outcomes_read.py",
+    "kb/_course_outcomes_pdf_cut.py",
+    "kb/_course_outcomes_load.py"
+   ],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
-   "blockers": [
-    "folder and SharePoint list pages: HTTP 401 (on the #4446 skip list)",
-    "no way to list file names (3 found by web search)"
-   ],
+   "last_run_date": "2026-12-10",
+   "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "robots.txt of www.cos.edu not recorded in the evidence; list pages are 401",
    "fields_given": [],
-   "automation_level": "none",
-   "path_state": "none_found",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 695,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_cos_48515232472.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "/workspace/commons-bots/courses/cor-no-source-recheck-2026-12-09.md",
     "hunt outline_source|College of the Sequoias",
-    "collect_hunts.json row outline_source|College of the Sequoias (the census found no course outline system; found 2026-12-06; frees 725 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|College of the Sequoias (the census found no course outline system; found 2026-12-06; frees 725 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_cos_48515232472.json (inserted 701, load run 48515232472)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_cos_48515232472.json",
+    "load_run": "48515232472",
+    "rows_inserted": 701,
+    "before": {
+     "path_state": "none_found",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "none",
+     "source_system": "College of the Sequoias curriculum committee outline PDFs (no index)",
+     "source_url_or_location": "Single PDFs under https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/ answer 200 when the exact file name is known (CHEM 020: 3 outcomes, 6 objectives); the folder and the Course Outcomes list page answer 401",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ],
+     "blockers": [
+      "folder and SharePoint list pages: HTTP 401 (on the #4446 skip list)",
+      "no way to list file names (3 found by web search)"
+     ]
+    }
+   }
   },
   {
    "college": "College of the Siskiyous",
@@ -6726,7 +6883,7 @@
     "score": "60-95",
     "basis": "Courses rubric: start 60, +20 title matches COCI, +15 units match, +5 close title, cap 95 (5,853 of 6,787 rows at 95)"
    },
-   "last_run_date": "2026-11-28",
+   "last_run_date": "2026-12-10",
    "blockers": [
     "read but not loaded (kb/cor_routes.json group los_rios)",
     "the long CPL user-agent phrase gets a 404 from these hosts; a short identifier (CPL-Initiative/1.0 ...) returns 200 - the reader must reconcile this with the rule that every read names the CPL Initiative",
@@ -6741,12 +6898,12 @@
     "catalog date, description",
     "no objectives on any program page"
    ],
-   "automation_level": "manual",
-   "path_state": "read_not_loaded",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 956,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Load the Nov 28 read (Courses evidence; not committed) - kb/cor_routes.json says \"Load the November 28 read\".",
     "Rerun: list /academics/programs-majors, GET each program page (4 colleges, 325 pages), parse the Courses tab (#tabpanel-3), dedupe by course, score as above."
@@ -6759,9 +6916,22 @@
     "/workspace/commons-bots/courses/laccd-cor-routes.md",
     "kb/cor_routes.json (los_rios)",
     "hunt outline_source|Cosumnes River College",
-    "collect_hunts.json row outline_source|Cosumnes River College (the census found no course outline system; found 2026-12-06; frees 934 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Cosumnes River College (the census found no course outline system; found 2026-12-06; frees 934 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_grok_cosumnes_river_48716583029.json (inserted 900, load run 48716583029)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_grok_cosumnes_river_48716583029.json",
+    "load_run": "48716583029",
+    "rows_inserted": 900,
+    "before": {
+     "path_state": "read_not_loaded",
+     "automation_level": "manual",
+     "last_run_date": "2026-11-28",
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Cosumnes River College",
@@ -7399,7 +7569,7 @@
     "score": 85,
     "basis": "Courses 85; COBIx counts 648-733 of 738 proxy courses depending on suffixed file names"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-10",
    "blockers": [
     "76 of 865 files end -addition; others -formerly- / -crosslisted-: check whether -addition is a full outline",
     "SOC 114 objectives numbered 1-9 then 8, 9, 10, 13, 14, 15: count list lines",
@@ -7413,12 +7583,12 @@
     "Course Objectives (7-15)",
     "Curriculum Committee Approval date (Dec 2025 to Feb 2026 on samples)"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 717,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Not built (#4449). Sample 5 outlines from different subjects first; then index -> subject pages -> PDFs, one request at a time, 3 s or more apart, stop on 401/403/429/challenge."
    ],
@@ -7429,9 +7599,22 @@
     "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449",
     "/workspace/commons-bots/courses/cor-no-source-recheck-2026-12-09.md",
     "hunt outline_source|Cuyamaca College (stale)",
-    "collect_hunts.json row outline_source|Cuyamaca College (the census found no course outline system; found 2026-12-06; frees 731 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Cuyamaca College (the census found no course outline system; found 2026-12-06; frees 731 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_cuyamaca_48985687496.json (inserted 718, load run 48985687496)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_cuyamaca_48985687496.json",
+    "load_run": "48985687496",
+    "rows_inserted": 718,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Cuyamaca College",
@@ -7451,7 +7634,7 @@
     "score": 85,
     "basis": "Courses 85; COBIx counts 648-733 of 738 proxy courses depending on suffixed file names"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-10",
    "blockers": [
     "76 of 865 files end -addition; others -formerly- / -crosslisted-: check whether -addition is a full outline",
     "SOC 114 objectives numbered 1-9 then 8, 9, 10, 13, 14, 15: count list lines",
@@ -7463,12 +7646,12 @@
    "fields_given": [
     "Course Objectives list"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 717,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Not built (#4449). Sample 5 outlines from different subjects first; then index -> subject pages -> PDFs, one request at a time, 3 s or more apart, stop on 401/403/429/challenge."
    ],
@@ -7479,9 +7662,22 @@
     "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449",
     "/workspace/commons-bots/courses/cor-no-source-recheck-2026-12-09.md",
     "hunt outline_source|Cuyamaca College (stale)",
-    "collect_hunts.json row outline_source|Cuyamaca College (the census found no course outline system; found 2026-12-06; frees 731 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Cuyamaca College (the census found no course outline system; found 2026-12-06; frees 731 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_cuyamaca_48985687496.json (inserted 716, load run 48985687496)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_cuyamaca_48985687496.json",
+    "load_run": "48985687496",
+    "rows_inserted": 716,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Cypress College",
@@ -8455,7 +8651,7 @@
     "score": 85,
     "basis": "Courses call; 840 of 1,009 proxy courses (83%) matched; 4 sampled PDFs printed SLOs and objectives"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-10",
    "blockers": [
     "1,449 PDF links include older versions (about 598 carry Fall 2025, Spring 2026 or Fall 2026 in the name)",
     "hunt outline_blocked_site lists 20 local courses with a bot challenge or robots refusal (Nov 17) - not reproduced in the Dec 8 read; check which host"
@@ -8467,12 +8663,12 @@
     "\"Course Objectives\" list",
     "effective term in the file name/header"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 961,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Not built. List the 10 division pages, choose the newest file per course, pdftotext, parse, load."
    ],
@@ -8483,9 +8679,22 @@
     "/workspace/commons-bots/courses/no-source-shortcuts-2026-12-08.md (section 3)",
     "/workspace/commons-bots/courses/cor-no-source-21.md",
     "hunt outline_source|El Camino College (stale)",
-    "collect_hunts.json row outline_source|El Camino College (the census found no course outline system; found 2026-12-06; frees 1023 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|El Camino College (the census found no course outline system; found 2026-12-06; frees 1023 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_grok_el_camino_48720928723.json (inserted 614, load run 48720928723)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_grok_el_camino_48720928723.json",
+    "load_run": "48720928723",
+    "rows_inserted": 614,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0
+    }
+   }
   },
   {
    "college": "El Camino College",
@@ -8505,7 +8714,7 @@
     "score": 85,
     "basis": "Courses call; 840 of 1,009 proxy courses (83%) matched; 4 sampled PDFs printed SLOs and objectives"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-10",
    "blockers": [
     "1,449 PDF links include older versions (about 598 carry Fall 2025, Spring 2026 or Fall 2026 in the name)",
     "hunt outline_blocked_site lists 20 local courses with a bot challenge or robots refusal (Nov 17) - not reproduced in the Dec 8 read; check which host"
@@ -8515,12 +8724,12 @@
    "fields_given": [
     "\"Course Objectives\" list"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 961,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Not built. List the 10 division pages, choose the newest file per course, pdftotext, parse, load."
    ],
@@ -8531,9 +8740,22 @@
     "/workspace/commons-bots/courses/no-source-shortcuts-2026-12-08.md (section 3)",
     "/workspace/commons-bots/courses/cor-no-source-21.md",
     "hunt outline_source|El Camino College (stale)",
-    "collect_hunts.json row outline_source|El Camino College (the census found no course outline system; found 2026-12-06; frees 1023 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|El Camino College (the census found no course outline system; found 2026-12-06; frees 1023 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_grok_el_camino_48720928723.json (inserted 668, load run 48720928723)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_grok_el_camino_48720928723.json",
+    "load_run": "48720928723",
+    "rows_inserted": 668,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Evergreen Valley College",
@@ -9117,7 +9339,7 @@
     "score": "60-95",
     "basis": "Courses rubric: start 60, +20 title matches COCI, +15 units match, +5 close title, cap 95 (5,853 of 6,787 rows at 95)"
    },
-   "last_run_date": "2026-11-28",
+   "last_run_date": "2026-12-10",
    "blockers": [
     "read but not loaded (kb/cor_routes.json group los_rios)",
     "the long CPL user-agent phrase gets a 404 from these hosts; a short identifier (CPL-Initiative/1.0 ...) returns 200 - the reader must reconcile this with the rule that every read names the CPL Initiative",
@@ -9132,12 +9354,12 @@
     "catalog date, description",
     "no objectives on any program page"
    ],
-   "automation_level": "manual",
-   "path_state": "read_not_loaded",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 601,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Load the Nov 28 read (Courses evidence; not committed) - kb/cor_routes.json says \"Load the November 28 read\".",
     "Rerun: list /academics/programs-majors, GET each program page (4 colleges, 325 pages), parse the Courses tab (#tabpanel-3), dedupe by course, score as above."
@@ -9150,9 +9372,22 @@
     "/workspace/commons-bots/courses/laccd-cor-routes.md",
     "kb/cor_routes.json (los_rios)",
     "hunt outline_source|Folsom Lake College",
-    "collect_hunts.json row outline_source|Folsom Lake College (the census found no course outline system; found 2026-12-06; frees 631 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Folsom Lake College (the census found no course outline system; found 2026-12-06; frees 631 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_grok_folsom_lake_48716583029.json (inserted 620, load run 48716583029)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_grok_folsom_lake_48716583029.json",
+    "load_run": "48716583029",
+    "rows_inserted": 620,
+    "before": {
+     "path_state": "read_not_loaded",
+     "automation_level": "manual",
+     "last_run_date": "2026-11-28",
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Folsom Lake College",
@@ -10169,35 +10404,62 @@
    "district": "Glendale Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "unresolved: Sam spec lists an eLumen trial shell; the census reads a Coursedog catalog (list only)",
-   "source_url_or_location": "(address not confirmed)",
-   "method": "unknown",
-   "reader_path": [],
+   "source_system": "eLumen public view through eLumen's built-in guest sign-in",
+   "source_url_or_location": "https://api-prod.elumenapp.com (tenant glendale.elumenapp.com) ; read file kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json",
+   "method": "sign_in",
+   "reader_path": [
+    "kb/_laccd_elumen_read.py",
+    ".github/workflows/course-outcomes-read.yml",
+    "kb/_course_outcomes_load.py"
+   ],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
+   "last_run_date": "2026-12-20",
    "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "no robots record",
    "fields_given": [],
-   "automation_level": "none",
-   "path_state": "unknown",
-   "trace": "unknown",
-   "missing": "which system holds the college's course outlines of record: Sam's spec says an eLumen trial shell, the census says Coursedog (list only, no reader), and neither has been read",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
+   "trace": "retraced",
+   "missing": null,
    "needed": 1004,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_elumen_glendale_50595551873.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/cor_routes.json (elumen_trial)",
     "kb/course_outline_census/census_47686965019.json",
-    "collect_hunts.json row outline_source|Glendale Community College (the read has no reader for coursedog (list_only); found 2026-12-06; frees 1101 courses; recheck 2026-12-09)"
+    "collect_hunts.json row outline_source|Glendale Community College (the read has no reader for coursedog (list_only); found 2026-12-06; frees 1101 courses; recheck 2026-12-09)",
+    "kb/receipts/course_outcomes_elumen_glendale_50595551873.json (inserted 1459, load run 50595551873)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_elumen_glendale_50595551873.json",
+    "load_run": "50595551873",
+    "rows_inserted": 1459,
+    "before": {
+     "path_state": "unknown",
+     "automation_level": "none",
+     "trace": "unknown",
+     "missing": "which system holds the college's course outlines of record: Sam's spec says an eLumen trial shell, the census says Coursedog (list only, no reader), and neither has been read",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "unknown",
+     "source_system": "unresolved: Sam spec lists an eLumen trial shell; the census reads a Coursedog catalog (list only)",
+     "source_url_or_location": "(address not confirmed)",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ]
+    }
+   }
   },
   {
    "college": "Glendale Community College",
@@ -10206,37 +10468,64 @@
    "district": "Glendale Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "unresolved: Sam spec lists an eLumen trial shell; the census reads a Coursedog catalog (list only)",
-   "source_url_or_location": "(address not confirmed)",
-   "method": "unknown",
-   "reader_path": [],
+   "source_system": "eLumen public view through eLumen's built-in guest sign-in",
+   "source_url_or_location": "https://api-prod.elumenapp.com (tenant glendale.elumenapp.com) ; read file kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json",
+   "method": "sign_in",
+   "reader_path": [
+    "kb/_laccd_elumen_read.py",
+    ".github/workflows/course-outcomes-read.yml",
+    "kb/_course_outcomes_load.py"
+   ],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
+   "last_run_date": "2026-12-20",
    "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "no robots record",
    "fields_given": [
     "course objectives (where printed)"
    ],
-   "automation_level": "none",
-   "path_state": "unknown",
-   "trace": "unknown",
-   "missing": "which system holds the college's course outlines of record: Sam's spec says an eLumen trial shell, the census says Coursedog (list only, no reader), and neither has been read",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
+   "trace": "retraced",
+   "missing": null,
    "needed": 1004,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_elumen_glendale_50595551873.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/cor_routes.json (elumen_trial)",
     "kb/course_outline_census/census_47686965019.json",
-    "collect_hunts.json row outline_source|Glendale Community College (the read has no reader for coursedog (list_only); found 2026-12-06; frees 1101 courses; recheck 2026-12-09)"
+    "collect_hunts.json row outline_source|Glendale Community College (the read has no reader for coursedog (list_only); found 2026-12-06; frees 1101 courses; recheck 2026-12-09)",
+    "kb/receipts/course_outcomes_elumen_glendale_50595551873.json (inserted 1461, load run 50595551873)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_elumen_glendale_50595551873.json",
+    "load_run": "50595551873",
+    "rows_inserted": 1461,
+    "before": {
+     "path_state": "unknown",
+     "automation_level": "none",
+     "trace": "unknown",
+     "missing": "which system holds the college's course outlines of record: Sam's spec says an eLumen trial shell, the census says Coursedog (list only, no reader), and neither has been read",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "unknown",
+     "source_system": "unresolved: Sam spec lists an eLumen trial shell; the census reads a Coursedog catalog (list only)",
+     "source_url_or_location": "(address not confirmed)",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ]
+    }
+   }
   },
   {
    "college": "Golden West College",
@@ -10606,7 +10895,7 @@
     "score": 80,
     "basis": "Courses call; 723 of 1,027 proxy courses (70%) matched by simple code, real overlap higher"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-10",
    "blockers": [
     "archive stops at Dec 2022 (newest file)",
     "Grossmont catalog host answers a bot challenge (item 1 sort code B); hunt outline_blocked_site: 42 local courses"
@@ -10618,12 +10907,12 @@
     "course objectives (about 5-22)",
     "revision date in the file name"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 973,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Not built. Index lists 1,230 unique files (983 courses after newest-version choice; 552 .docx, 431 .doc)."
    ],
@@ -10633,9 +10922,22 @@
    "evidence": [
     "/workspace/commons-bots/courses/no-source-shortcuts-2026-12-08.md (section 5)",
     "hunt outline_source|Grossmont College (stale)",
-    "collect_hunts.json row outline_source|Grossmont College (the census found no course outline system; found 2026-12-06; frees 1010 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Grossmont College (the census found no course outline system; found 2026-12-06; frees 1010 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_grok_grossmont_48720928723.json (inserted 725, load run 48720928723)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_grok_grossmont_48720928723.json",
+    "load_run": "48720928723",
+    "rows_inserted": 725,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Grossmont College",
@@ -10655,7 +10957,7 @@
     "score": 80,
     "basis": "Courses call; 723 of 1,027 proxy courses (70%) matched by simple code, real overlap higher"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-10",
    "blockers": [
     "archive stops at Dec 2022 (newest file)",
     "Grossmont catalog host answers a bot challenge (item 1 sort code B); hunt outline_blocked_site: 42 local courses"
@@ -10665,12 +10967,12 @@
    "fields_given": [
     "course objectives in the Word outline"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 973,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Not built. Index lists 1,230 unique files (983 courses after newest-version choice; 552 .docx, 431 .doc)."
    ],
@@ -10680,9 +10982,22 @@
    "evidence": [
     "/workspace/commons-bots/courses/no-source-shortcuts-2026-12-08.md (section 5)",
     "hunt outline_source|Grossmont College (stale)",
-    "collect_hunts.json row outline_source|Grossmont College (the census found no course outline system; found 2026-12-06; frees 1010 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Grossmont College (the census found no course outline system; found 2026-12-06; frees 1010 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_grok_grossmont_48720928723.json (inserted 732, load run 48720928723)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_grok_grossmont_48720928723.json",
+    "load_run": "48720928723",
+    "rows_inserted": 732,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Hartnell College",
@@ -14911,35 +15226,62 @@
    "district": "Merced Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "unresolved: Sam spec lists an eLumen trial shell; the census reads a Coursedog catalog (list only)",
-   "source_url_or_location": "(address not confirmed)",
-   "method": "unknown",
-   "reader_path": [],
+   "source_system": "eLumen public view through eLumen's built-in guest sign-in",
+   "source_url_or_location": "https://api-prod.elumenapp.com (tenant mccd.elumenapp.com) ; read file kb/course_outcomes/elumen_mccd/read_50444419293_p1of1.json",
+   "method": "sign_in",
+   "reader_path": [
+    "kb/_laccd_elumen_read.py",
+    ".github/workflows/course-outcomes-read.yml",
+    "kb/_course_outcomes_load.py"
+   ],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
+   "last_run_date": "2026-12-19",
    "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "no robots record",
    "fields_given": [],
-   "automation_level": "none",
-   "path_state": "unknown",
-   "trace": "unknown",
-   "missing": "which system holds the college's course outlines of record: Sam's spec says an eLumen trial shell, the census says Coursedog (list only, no reader), and neither has been read",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
+   "trace": "retraced",
+   "missing": null,
    "needed": 618,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_elumen_mccd_50451586132.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/cor_routes.json (elumen_trial)",
     "kb/course_outline_census/census_47686965019.json",
-    "collect_hunts.json row outline_source|Merced College (the census found no course outline system; found 2026-12-06; frees 819 courses; recheck 2026-12-09)"
+    "collect_hunts.json row outline_source|Merced College (the census found no course outline system; found 2026-12-06; frees 819 courses; recheck 2026-12-09)",
+    "kb/receipts/course_outcomes_elumen_mccd_50451586132.json (inserted 927, load run 50451586132)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_elumen_mccd_50451586132.json",
+    "load_run": "50451586132",
+    "rows_inserted": 927,
+    "before": {
+     "path_state": "unknown",
+     "automation_level": "none",
+     "trace": "unknown",
+     "missing": "which system holds the college's course outlines of record: Sam's spec says an eLumen trial shell, the census says Coursedog (list only, no reader), and neither has been read",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "unknown",
+     "source_system": "unresolved: Sam spec lists an eLumen trial shell; the census reads a Coursedog catalog (list only)",
+     "source_url_or_location": "(address not confirmed)",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ]
+    }
+   }
   },
   {
    "college": "Merced College",
@@ -14948,37 +15290,64 @@
    "district": "Merced Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "unresolved: Sam spec lists an eLumen trial shell; the census reads a Coursedog catalog (list only)",
-   "source_url_or_location": "(address not confirmed)",
-   "method": "unknown",
-   "reader_path": [],
+   "source_system": "eLumen public view through eLumen's built-in guest sign-in",
+   "source_url_or_location": "https://api-prod.elumenapp.com (tenant mccd.elumenapp.com) ; read file kb/course_outcomes/elumen_mccd/read_50444419293_p1of1.json",
+   "method": "sign_in",
+   "reader_path": [
+    "kb/_laccd_elumen_read.py",
+    ".github/workflows/course-outcomes-read.yml",
+    "kb/_course_outcomes_load.py"
+   ],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
+   "last_run_date": "2026-12-19",
    "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "no robots record",
    "fields_given": [
     "course objectives (where printed)"
    ],
-   "automation_level": "none",
-   "path_state": "unknown",
-   "trace": "unknown",
-   "missing": "which system holds the college's course outlines of record: Sam's spec says an eLumen trial shell, the census says Coursedog (list only, no reader), and neither has been read",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
+   "trace": "retraced",
+   "missing": null,
    "needed": 618,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_elumen_mccd_50451586132.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/cor_routes.json (elumen_trial)",
     "kb/course_outline_census/census_47686965019.json",
-    "collect_hunts.json row outline_source|Merced College (the census found no course outline system; found 2026-12-06; frees 819 courses; recheck 2026-12-09)"
+    "collect_hunts.json row outline_source|Merced College (the census found no course outline system; found 2026-12-06; frees 819 courses; recheck 2026-12-09)",
+    "kb/receipts/course_outcomes_elumen_mccd_50451586132.json (inserted 896, load run 50451586132)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_elumen_mccd_50451586132.json",
+    "load_run": "50451586132",
+    "rows_inserted": 896,
+    "before": {
+     "path_state": "unknown",
+     "automation_level": "none",
+     "trace": "unknown",
+     "missing": "which system holds the college's course outlines of record: Sam's spec says an eLumen trial shell, the census says Coursedog (list only, no reader), and neither has been read",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "unknown",
+     "source_system": "unresolved: Sam spec lists an eLumen trial shell; the census reads a Coursedog catalog (list only)",
+     "source_url_or_location": "(address not confirmed)",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ]
+    }
+   }
   },
   {
    "college": "Merritt College",
@@ -15983,11 +16352,11 @@
     "superseded-file list"
    ],
    "automation_level": "manual",
-   "path_state": "handover_not_loaded",
+   "path_state": "loaded_one_off",
    "trace": "retraced",
    "missing": null,
    "needed": 962,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Until loaded: Sky moves the two files to kb/course_outcomes/monterey_peninsula_handover/, strips U+F0B7, loads insert-only with the flag above, lists ENGL 2 and POLS 90 as held, adds a live SELECT to the receipt (#4452).",
     "Next refresh: Sam downloads the Drive library again (it is a 2021-shared public folder), Courses reruns parse_mpc_cor.py, Sky loads. MPC's live CourseLeaf catalog is behind a challenge."
@@ -16002,9 +16371,20 @@
     "/workspace/commons-bots/courses/no-source-shortcuts-2026-12-08.md (section 6)",
     "branch claude/mpc-cor-handover @ 727b7a04",
     "hunt outline_source|Monterey Peninsula College (stale)",
-    "collect_hunts.json row outline_source|Monterey Peninsula College (the census found no course outline system; found 2026-12-06; frees 974 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Monterey Peninsula College (the census found no course outline system; found 2026-12-06; frees 974 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_monterey_peninsula_handover_48364207498.json (inserted 1226, load run 48364207498)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_monterey_peninsula_handover_48364207498.json",
+    "load_run": "48364207498",
+    "rows_inserted": 1226,
+    "before": {
+     "path_state": "handover_not_loaded",
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Monterey Peninsula College",
@@ -16040,11 +16420,11 @@
     "effective term"
    ],
    "automation_level": "manual",
-   "path_state": "handover_not_loaded",
+   "path_state": "loaded_one_off",
    "trace": "retraced",
    "missing": null,
    "needed": 962,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Until loaded: Sky moves the two files to kb/course_outcomes/monterey_peninsula_handover/, strips U+F0B7, loads insert-only with the flag above, lists ENGL 2 and POLS 90 as held, adds a live SELECT to the receipt (#4452).",
     "Next refresh: Sam downloads the Drive library again (it is a 2021-shared public folder), Courses reruns parse_mpc_cor.py, Sky loads. MPC's live CourseLeaf catalog is behind a challenge."
@@ -16059,9 +16439,20 @@
     "/workspace/commons-bots/courses/no-source-shortcuts-2026-12-08.md (section 6)",
     "branch claude/mpc-cor-handover @ 727b7a04",
     "hunt outline_source|Monterey Peninsula College (stale)",
-    "collect_hunts.json row outline_source|Monterey Peninsula College (the census found no course outline system; found 2026-12-06; frees 974 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Monterey Peninsula College (the census found no course outline system; found 2026-12-06; frees 974 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_monterey_peninsula_handover_48364207498.json (inserted 1233, load run 48364207498)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_monterey_peninsula_handover_48364207498.json",
+    "load_run": "48364207498",
+    "rows_inserted": 1233,
+    "before": {
+     "path_state": "handover_not_loaded",
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Moorpark College",
@@ -17059,37 +17450,63 @@
    "district": "Napa Valley Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "CurricUNET / CourseLeaf host recorded by the census as refused",
-   "source_url_or_location": "https://nextcat.napavalley.edu",
-   "method": "none",
-   "reader_path": [],
+   "source_system": "public course outline PDFs on the college's own site",
+   "source_url_or_location": "https://www.napavalley.edu/programs-and-academics/academic-affairs/academic-senate/committees/course-outlines-of-record/index.html ; read file kb/course_outcomes/napa_valley/read_50456744835_p1of1.json",
+   "method": "pdf_parse",
+   "reader_path": [
+    "kb/_course_outcomes_read.py",
+    "kb/_course_outcomes_pdf_cut.py",
+    "kb/_course_outcomes_load.py"
+   ],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
-   "blockers": [
-    "census recorded refused at nextcat.napavalley.edu"
-   ],
+   "last_run_date": "2026-12-19",
+   "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "census says \"refused\"; no robots rule recorded",
    "fields_given": [],
-   "automation_level": "none",
-   "path_state": "blocked",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 445,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_napa_valley_50460551679.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/status/commons_data.json cor_needed group blocked",
     "kb/course_outline_census/census_47686965019.json",
-    "hunt outline_source|Napa Valley College"
+    "hunt outline_source|Napa Valley College",
+    "kb/receipts/course_outcomes_napa_valley_50460551679.json (inserted 480, load run 50460551679)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_napa_valley_50460551679.json",
+    "load_run": "50460551679",
+    "rows_inserted": 480,
+    "before": {
+     "path_state": "blocked",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "none",
+     "source_system": "CurricUNET / CourseLeaf host recorded by the census as refused",
+     "source_url_or_location": "https://nextcat.napavalley.edu",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ],
+     "blockers": [
+      "census recorded refused at nextcat.napavalley.edu"
+     ]
+    }
+   }
   },
   {
    "college": "Napa Valley College",
@@ -17098,37 +17515,63 @@
    "district": "Napa Valley Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "CurricUNET / CourseLeaf host recorded by the census as refused",
-   "source_url_or_location": "https://nextcat.napavalley.edu",
-   "method": "none",
-   "reader_path": [],
+   "source_system": "public course outline PDFs on the college's own site",
+   "source_url_or_location": "https://www.napavalley.edu/programs-and-academics/academic-affairs/academic-senate/committees/course-outlines-of-record/index.html ; read file kb/course_outcomes/napa_valley/read_50456744835_p1of1.json",
+   "method": "pdf_parse",
+   "reader_path": [
+    "kb/_course_outcomes_read.py",
+    "kb/_course_outcomes_pdf_cut.py",
+    "kb/_course_outcomes_load.py"
+   ],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
-   "blockers": [
-    "census recorded refused at nextcat.napavalley.edu"
-   ],
+   "last_run_date": "2026-12-19",
+   "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "census says \"refused\"; no robots rule recorded",
    "fields_given": [],
-   "automation_level": "none",
-   "path_state": "blocked",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 445,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_napa_valley_50460551679.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/status/commons_data.json cor_needed group blocked",
     "kb/course_outline_census/census_47686965019.json",
-    "hunt outline_source|Napa Valley College"
+    "hunt outline_source|Napa Valley College",
+    "kb/receipts/course_outcomes_napa_valley_50460551679.json (inserted 480, load run 50460551679)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_napa_valley_50460551679.json",
+    "load_run": "50460551679",
+    "rows_inserted": 480,
+    "before": {
+     "path_state": "blocked",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "none",
+     "source_system": "CurricUNET / CourseLeaf host recorded by the census as refused",
+     "source_url_or_location": "https://nextcat.napavalley.edu",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ],
+     "blockers": [
+      "census recorded refused at nextcat.napavalley.edu"
+     ]
+    }
+   }
   },
   {
    "college": "Norco College",
@@ -19879,7 +20322,7 @@
     "score": "60-95",
     "basis": "Courses rubric: start 60, +20 title matches COCI, +15 units match, +5 close title, cap 95 (5,853 of 6,787 rows at 95)"
    },
-   "last_run_date": "2026-11-28",
+   "last_run_date": "2026-12-10",
    "blockers": [
     "read but not loaded (kb/cor_routes.json group los_rios)",
     "the long CPL user-agent phrase gets a 404 from these hosts; a short identifier (CPL-Initiative/1.0 ...) returns 200 - the reader must reconcile this with the rule that every read names the CPL Initiative",
@@ -19894,12 +20337,12 @@
     "catalog date, description",
     "no objectives on any program page"
    ],
-   "automation_level": "manual",
-   "path_state": "read_not_loaded",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 1143,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Load the Nov 28 read (Courses evidence; not committed) - kb/cor_routes.json says \"Load the November 28 read\".",
     "Rerun: list /academics/programs-majors, GET each program page (4 colleges, 325 pages), parse the Courses tab (#tabpanel-3), dedupe by course, score as above."
@@ -19912,9 +20355,22 @@
     "/workspace/commons-bots/courses/laccd-cor-routes.md",
     "kb/cor_routes.json (los_rios)",
     "hunt outline_source|Sacramento City College",
-    "collect_hunts.json row outline_source|Sacramento City College (the census found no course outline system; found 2026-12-06; frees 1178 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Sacramento City College (the census found no course outline system; found 2026-12-06; frees 1178 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_grok_sacramento_city_48716583029.json (inserted 1104, load run 48716583029)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_grok_sacramento_city_48716583029.json",
+    "load_run": "48716583029",
+    "rows_inserted": 1104,
+    "before": {
+     "path_state": "read_not_loaded",
+     "automation_level": "manual",
+     "last_run_date": "2026-11-28",
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Sacramento City College",
@@ -20319,7 +20775,7 @@
     "score": 80,
     "basis": "Courses call; 568 of 654 proxy courses (87%) matched"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-10",
    "blockers": [
     "PDF dates from Oct 2024: newer common-course-number codes (ARTHC1100, BIOLC1000, CDEVC1000) are missing",
     "official SLOs sit on valleycollege.curriqunet.com behind a dashboard search/sign-in"
@@ -20330,12 +20786,12 @@
     "course code",
     "SLO statement (1,164 courses, 3,632 SLO lines, median 3)"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 968,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Not built. One-file parse; re-fetch when the college posts a newer PDF."
    ],
@@ -20345,9 +20801,22 @@
    "evidence": [
     "/workspace/commons-bots/courses/no-source-shortcuts-2026-12-08.md (section 2)",
     "hunt outline_source|San Bernardino Valley College (stale)",
-    "collect_hunts.json row outline_source|San Bernardino Valley College (the census found no course outline system; found 2026-12-06; frees 1015 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|San Bernardino Valley College (the census found no course outline system; found 2026-12-06; frees 1015 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_grok_san_bernardino_valley_48716583029.json (inserted 827, load run 48716583029)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_grok_san_bernardino_valley_48716583029.json",
+    "load_run": "48716583029",
+    "rows_inserted": 827,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0
+    }
+   }
   },
   {
    "college": "San Bernardino Valley College",
@@ -21460,11 +21929,11 @@
     "SLO text in slo_seq order (SLOs only, no objectives)"
    ],
    "automation_level": "manual",
-   "path_state": "handover_not_loaded",
+   "path_state": "loaded_one_off",
    "trace": "retraced",
    "missing": null,
    "needed": 969,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Until loaded: Sky moves delta_slo.csv + parse_delta_slo.py into kb/course_outcomes/san_joaquin_delta_handover/, reshapes the CSV into the loader read-file shape (one row per course; outcomes in slo_seq order), verifies sha256 fca0760d..., .load host=san_joaquin_delta_handover, dry run, load, receipt with live SELECT (#4447 ask 1).",
     "Next catalog year: Sam finds and hands over the new book (or the report 248 reader below replaces it)."
@@ -21479,9 +21948,20 @@
     "/workspace/commons-bots/courses/evidence/delta_slo/",
     "branch claude/delta-slo-handover @ 863dba0abd46909666da572cdc3828fef7f3b6cf; branch claude/mpc-cor-handover @ 727b7a04 also carries these two files",
     "hunt outline_source|San Joaquin Delta College (stale: \"census found no course outline system\")",
-    "collect_hunts.json row outline_source|San Joaquin Delta College (the census found no course outline system; found 2026-12-06; frees 1031 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|San Joaquin Delta College (the census found no course outline system; found 2026-12-06; frees 1031 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_san_joaquin_delta_handover_48359604913.json (inserted 1469, load run 48359604913)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_san_joaquin_delta_handover_48359604913.json",
+    "load_run": "48359604913",
+    "rows_inserted": 1469,
+    "before": {
+     "path_state": "handover_not_loaded",
+     "collected": 0
+    }
+   }
   },
   {
    "college": "San Joaquin Delta College",
@@ -21657,38 +22137,67 @@
    "district": "San Jose-Evergreen Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "CurricUNET / CourseLeaf host recorded by the census as unreached",
-   "source_url_or_location": "https://sjcc.curricunet.com",
-   "method": "none",
-   "reader_path": [],
+   "source_system": "currIQunet public Course Outline report",
+   "source_url_or_location": "https://sjcc.curriqunet.com/ ; read file kb/course_outcomes/sjcc/read_48526216401_p1of1.json",
+   "method": "html_reader",
+   "reader_path": [
+    "kb/_course_outline_index.py",
+    "kb/_course_outcomes_read.py",
+    "kb/_course_outcomes_load.py",
+    ".github/workflows/course-outline-index.yml",
+    ".github/workflows/course-outcomes-read.yml",
+    ".github/workflows/course-outcomes-load.yml"
+   ],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
-   "blockers": [
-    "census recorded unreached at sjcc.curricunet.com"
-   ],
+   "last_run_date": "2026-12-10",
+   "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "census says \"unreached\"; no robots rule recorded",
    "fields_given": [],
-   "automation_level": "none",
-   "path_state": "blocked",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 355,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_sjcc_48534225227.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/status/commons_data.json cor_needed group blocked",
     "kb/course_outline_census/census_47686965019.json",
     "hunt outline_source|San Jose City College",
-    "collect_hunts.json row outline_source|San Jose City College (the census recorded unreached at sjcc.curricunet.com; found 2026-12-06; frees 648 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|San Jose City College (the census recorded unreached at sjcc.curricunet.com; found 2026-12-06; frees 648 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_sjcc_48534225227.json (inserted 603, load run 48534225227)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_sjcc_48534225227.json",
+    "load_run": "48534225227",
+    "rows_inserted": 603,
+    "before": {
+     "path_state": "blocked",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "none",
+     "source_system": "CurricUNET / CourseLeaf host recorded by the census as unreached",
+     "source_url_or_location": "https://sjcc.curricunet.com",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ],
+     "blockers": [
+      "census recorded unreached at sjcc.curricunet.com"
+     ]
+    }
+   }
   },
   {
    "college": "San Jose City College",
@@ -22090,7 +22599,7 @@
     "score": 40,
     "basis": "Courses: up to 1,397 courses if a browser reader works"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-10",
    "blockers": [
     "no plain-GET route: the outline is reachable only through a dashboard search (POST)",
     "Sam ruled Keep (Dec 2, 6:57 AM PT): Sky's browser reader is the only route; not built",
@@ -22102,12 +22611,12 @@
    "fields_given": [
     "not recorded for this route: no read file or note lists what the route gives (nothing has been read from it yet)"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 1397,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
    ],
@@ -22116,9 +22625,22 @@
    ],
    "evidence": [
     "/workspace/commons-bots/courses/stuck-shortcuts-2026-12-08.md (section 4)",
-    "/workspace/commons-bots/courses/cor-no-source-22-2026-12-06.md"
+    "/workspace/commons-bots/courses/cor-no-source-22-2026-12-06.md",
+    "kb/receipts/course_outcomes_sbcc_48544052020.json (inserted 1356, load run 48544052020)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_sbcc_48544052020.json",
+    "load_run": "48544052020",
+    "rows_inserted": 1356,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Santa Barbara City College",
@@ -22136,7 +22658,7 @@
     "score": 40,
     "basis": "Courses: up to 1,397 courses if a browser reader works"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-10",
    "blockers": [
     "no plain-GET route: the outline is reachable only through a dashboard search (POST)",
     "Sam ruled Keep (Dec 2, 6:57 AM PT): Sky's browser reader is the only route; not built",
@@ -22148,12 +22670,12 @@
    "fields_given": [
     "course objectives (where printed)"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 1397,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
    ],
@@ -22162,9 +22684,22 @@
    ],
    "evidence": [
     "/workspace/commons-bots/courses/stuck-shortcuts-2026-12-08.md (section 4)",
-    "/workspace/commons-bots/courses/cor-no-source-22-2026-12-06.md"
+    "/workspace/commons-bots/courses/cor-no-source-22-2026-12-06.md",
+    "kb/receipts/course_outcomes_sbcc_48544052020.json (inserted 1357, load run 48544052020)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_sbcc_48544052020.json",
+    "load_run": "48544052020",
+    "rows_inserted": 1357,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Santa Monica College",
@@ -22491,7 +23026,7 @@
     "score": 85,
     "basis": "Courses call: 24 random proxy codes all answered 200, 18 printed outlines (SLO median 2.5, objectives median 7), 6 said no outline (retired/renamed codes)"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-10",
    "blockers": [],
    "robots_status": "none",
    "robots_basis": "robots.txt on portal.santarosa.edu is HTTP 404 (no rules) (Courses, Dec 8)",
@@ -22501,12 +23036,12 @@
     "\"as of\" term (Fall 2025 / Fall 2027 seen)",
     "renamed-course handling (MATH 1B shows MATH C2220)"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 1540,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Not built. When built: for each Active-program course key GET the ck URL (3 s apart, robots first), parse the two numbered lists, file a read, load."
    ],
@@ -22517,9 +23052,22 @@
     "/workspace/commons-bots/courses/no-source-shortcuts-2026-12-08.md (section 1)",
     "/workspace/commons-bots/courses/cor-no-source-21.md",
     "hunt outline_source|Santa Rosa Junior College (stale)",
-    "collect_hunts.json row outline_source|Santa Rosa Junior College (the census found no course outline system; found 2026-12-06; frees 1261 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Santa Rosa Junior College (the census found no course outline system; found 2026-12-06; frees 1261 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_grok_santa_rosa_junior_48720928723.json (inserted 1128, load run 48720928723)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_grok_santa_rosa_junior_48720928723.json",
+    "load_run": "48720928723",
+    "rows_inserted": 1128,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Santa Rosa Junior College",
@@ -22539,19 +23087,19 @@
     "score": 85,
     "basis": "Courses call: 24 random proxy codes all answered 200, 18 printed outlines (SLO median 2.5, objectives median 7), 6 said no outline (retired/renamed codes)"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-10",
    "blockers": [],
    "robots_status": "none",
    "robots_basis": "robots.txt on portal.santarosa.edu is HTTP 404 (no rules) (Courses, Dec 8)",
    "fields_given": [
     "objectives under \"Objectives:\" (about 7-20 a course)"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 1540,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Not built. When built: for each Active-program course key GET the ck URL (3 s apart, robots first), parse the two numbered lists, file a read, load."
    ],
@@ -22562,9 +23110,22 @@
     "/workspace/commons-bots/courses/no-source-shortcuts-2026-12-08.md (section 1)",
     "/workspace/commons-bots/courses/cor-no-source-21.md",
     "hunt outline_source|Santa Rosa Junior College (stale)",
-    "collect_hunts.json row outline_source|Santa Rosa Junior College (the census found no course outline system; found 2026-12-06; frees 1261 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Santa Rosa Junior College (the census found no course outline system; found 2026-12-06; frees 1261 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_grok_santa_rosa_junior_48720928723.json (inserted 1128, load run 48720928723)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_grok_santa_rosa_junior_48720928723.json",
+    "load_run": "48720928723",
+    "rows_inserted": 1128,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Santiago Canyon College",
@@ -23146,7 +23707,7 @@
     "score": 70,
     "basis": "Courses 70; 20 of 24 random pages filled, 4 empty (ADVM 67, BUS 145, ENGL 1A, HUM 300H)"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-13",
    "blockers": [
     "ENGL 1A and 1B pages are empty: English may need another source",
     "slugs carry letter suffixes (psyc-0001 is 404)",
@@ -23159,12 +23720,12 @@
     "Course Objectives (several layouts)",
     "Effective Term"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 597,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Not built (#4449). Sample first; fixtures for numbered, lettered/roman, list-item and \"Lecture Objectives:\" layouts."
    ],
@@ -23174,9 +23735,22 @@
    "evidence": [
     "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449",
     "/workspace/commons-bots/courses/cor-no-source-recheck-2026-12-09.md",
-    "collect_hunts.json row outline_source|Sierra College (the census found no course outline system; found 2026-12-06; frees 797 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Sierra College (the census found no course outline system; found 2026-12-06; frees 797 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_sierra_49148482011.json (inserted 757, load run 49148482011)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_sierra_49148482011.json",
+    "load_run": "49148482011",
+    "rows_inserted": 757,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Sierra College",
@@ -23196,7 +23770,7 @@
     "score": 70,
     "basis": "Courses 70; 20 of 24 random pages filled, 4 empty (ADVM 67, BUS 145, ENGL 1A, HUM 300H)"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-13",
    "blockers": [
     "ENGL 1A and 1B pages are empty: English may need another source",
     "slugs carry letter suffixes (psyc-0001 is 404)",
@@ -23207,12 +23781,12 @@
    "fields_given": [
     "Course Objectives"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 597,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Not built (#4449). Sample first; fixtures for numbered, lettered/roman, list-item and \"Lecture Objectives:\" layouts."
    ],
@@ -23222,9 +23796,22 @@
    "evidence": [
     "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449",
     "/workspace/commons-bots/courses/cor-no-source-recheck-2026-12-09.md",
-    "collect_hunts.json row outline_source|Sierra College (the census found no course outline system; found 2026-12-06; frees 797 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Sierra College (the census found no course outline system; found 2026-12-06; frees 797 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_sierra_49148482011.json (inserted 689, load run 49148482011)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_sierra_49148482011.json",
+    "load_run": "49148482011",
+    "rows_inserted": 689,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Skyline College",
@@ -23768,7 +24355,7 @@
     "score": 75,
     "basis": "Courses call; 801 of 1,100 proxy courses (73%) matched"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-10",
    "blockers": [
     "catalog.swccd.edu (CourseLeaf catalog) answers a challenge, HTTP 202 on robots.txt and pages: #4446 skip list",
     "spreadsheets lag the official outline: 49 files last revised 2023, 12 in 2026; the ES file had no course rows",
@@ -23781,12 +24368,12 @@
     "SLO text (1,369 courses, 3,148 SLOs)",
     "Last Revised stamp"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 999,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Not built. Download the OATS links (3 s apart), parse each spreadsheet, record Last Revised per row, load."
    ],
@@ -23797,9 +24384,22 @@
     "/workspace/commons-bots/courses/no-source-shortcuts-2026-12-08.md (section 4)",
     "kb/reference/blocked_catalog_hunt.json",
     "hunt outline_source|Southwestern College (stale)",
-    "collect_hunts.json row outline_source|Southwestern College (the census found no course outline system; found 2026-12-06; frees 1100 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Southwestern College (the census found no course outline system; found 2026-12-06; frees 1100 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_grok_southwestern_48716583029.json (inserted 819, load run 48716583029)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_grok_southwestern_48716583029.json",
+    "load_run": "48716583029",
+    "rows_inserted": 819,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Southwestern College",
@@ -24377,38 +24977,69 @@
    "district": "Victor Valley Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "currIQunet public Course Outline report (census: no SLO heading printed)",
-   "source_url_or_location": "https://victorvalley.curriqunet.com/ (public outline, census: no SLO heading)",
-   "method": "unknown",
-   "reader_path": [],
+   "source_system": "currIQunet public Course Outline report",
+   "source_url_or_location": "https://victorvalley.curriqunet.com/ ; read file kb/course_outcomes/victorvalley/read_50213577983_p1of2.json",
+   "method": "html_reader",
+   "reader_path": [
+    "kb/_course_outline_index.py",
+    "kb/_course_outcomes_read.py",
+    "kb/_course_outcomes_load.py",
+    ".github/workflows/course-outline-index.yml",
+    ".github/workflows/course-outcomes-read.yml",
+    ".github/workflows/course-outcomes-load.yml"
+   ],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
-   "blockers": [
-    "census says the outline prints no SLO heading, but Chaffey's identical verdict proved a bad sample on Dec 8"
-   ],
+   "last_run_date": "2026-12-18",
+   "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "robots not recorded",
    "fields_given": [],
-   "automation_level": "none",
-   "path_state": "unknown",
-   "trace": "unknown",
-   "missing": "a re-test on current Active courses (Chaffey method: public entity list via /Catalog/_getNavigation and _getPage, then report 225/1225); not done for this college",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
+   "trace": "retraced",
+   "missing": null,
    "needed": 842,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_victorvalley_50243928768.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/course_outline_census/census_47686965019.json",
     "/workspace/commons-bots/courses/stuck-shortcuts-2026-12-08.md",
     "hunt outline_source|Victor Valley College",
-    "collect_hunts.json row outline_source|Victor Valley College (the census's victorvalley.curriqunet.com outline printed no SLO heading; found 2026-12-06; frees 922 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Victor Valley College (the census's victorvalley.curriqunet.com outline printed no SLO heading; found 2026-12-06; frees 922 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_victorvalley_50243928768.json (inserted 806, load run 50243928768)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_victorvalley_50243928768.json",
+    "load_run": "50243928768",
+    "rows_inserted": 806,
+    "before": {
+     "path_state": "unknown",
+     "automation_level": "none",
+     "trace": "unknown",
+     "missing": "a re-test on current Active courses (Chaffey method: public entity list via /Catalog/_getNavigation and _getPage, then report 225/1225); not done for this college",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "unknown",
+     "source_system": "currIQunet public Course Outline report (census: no SLO heading printed)",
+     "source_url_or_location": "https://victorvalley.curriqunet.com/ (public outline, census: no SLO heading)",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ],
+     "blockers": [
+      "census says the outline prints no SLO heading, but Chaffey's identical verdict proved a bad sample on Dec 8"
+     ]
+    }
+   }
   },
   {
    "college": "Victor Valley College",
@@ -24417,40 +25048,71 @@
    "district": "Victor Valley Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "currIQunet public Course Outline report (census: no SLO heading printed)",
-   "source_url_or_location": "https://victorvalley.curriqunet.com/ (public outline, census: no SLO heading)",
-   "method": "unknown",
-   "reader_path": [],
+   "source_system": "currIQunet public Course Outline report",
+   "source_url_or_location": "https://victorvalley.curriqunet.com/ ; read file kb/course_outcomes/victorvalley/read_50213577983_p1of2.json",
+   "method": "html_reader",
+   "reader_path": [
+    "kb/_course_outline_index.py",
+    "kb/_course_outcomes_read.py",
+    "kb/_course_outcomes_load.py",
+    ".github/workflows/course-outline-index.yml",
+    ".github/workflows/course-outcomes-read.yml",
+    ".github/workflows/course-outcomes-load.yml"
+   ],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
-   "blockers": [
-    "census says the outline prints no SLO heading, but Chaffey's identical verdict proved a bad sample on Dec 8"
-   ],
+   "last_run_date": "2026-12-18",
+   "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "robots not recorded",
    "fields_given": [
     "course objectives (where printed)"
    ],
-   "automation_level": "none",
-   "path_state": "unknown",
-   "trace": "unknown",
-   "missing": "a re-test on current Active courses (Chaffey method: public entity list via /Catalog/_getNavigation and _getPage, then report 225/1225); not done for this college",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
+   "trace": "retraced",
+   "missing": null,
    "needed": 842,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_victorvalley_50243928768.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/course_outline_census/census_47686965019.json",
     "/workspace/commons-bots/courses/stuck-shortcuts-2026-12-08.md",
     "hunt outline_source|Victor Valley College",
-    "collect_hunts.json row outline_source|Victor Valley College (the census's victorvalley.curriqunet.com outline printed no SLO heading; found 2026-12-06; frees 922 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Victor Valley College (the census's victorvalley.curriqunet.com outline printed no SLO heading; found 2026-12-06; frees 922 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_victorvalley_50243928768.json (inserted 805, load run 50243928768)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_victorvalley_50243928768.json",
+    "load_run": "50243928768",
+    "rows_inserted": 805,
+    "before": {
+     "path_state": "unknown",
+     "automation_level": "none",
+     "trace": "unknown",
+     "missing": "a re-test on current Active courses (Chaffey method: public entity list via /Catalog/_getNavigation and _getPage, then report 225/1225); not done for this college",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "unknown",
+     "source_system": "currIQunet public Course Outline report (census: no SLO heading printed)",
+     "source_url_or_location": "https://victorvalley.curriqunet.com/ (public outline, census: no SLO heading)",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ],
+     "blockers": [
+      "census says the outline prints no SLO heading, but Chaffey's identical verdict proved a bad sample on Dec 8"
+     ]
+    }
+   }
   },
   {
    "college": "West Los Angeles College",

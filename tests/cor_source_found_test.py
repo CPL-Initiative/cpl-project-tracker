@@ -43,9 +43,12 @@ check("every entry is in a found state", all(e["state"] in SF.FOUND for e in E))
 
 # 4. The hand-overs that went stale are in it (#4455's examples), with the issue as evidence.
 by = {e["college"]: e for e in E}
-for college, issue in (("Monterey Peninsula College", "4452"), ("San Joaquin Delta College", "4447")):
+#    Monterey Peninsula was the first example; its hand-over loaded (receipt 48364207498) and its registry records
+#    read loaded since kb/_collection_paths_from_receipts.py, so it has left the file, as a loaded college does.
+for college, issue in (("San Joaquin Delta College", "4447"), ("Ventura College", "4449")):
     check("%s is found, with issue #%s as evidence" % (college, issue),
           college in by and any(x.endswith("/issues/" + issue) for x in by[college]["evidence"]))
+check("a college whose records read loaded is not listed as found and not loaded", "Monterey Peninsula College" not in by)
 
 # 5. A record whose evidence cannot be opened is skipped and said, never silently dropped or passed.
 with tempfile.TemporaryDirectory() as t:
@@ -97,6 +100,101 @@ none_found = {r["college"] for g in out["groups"] if g["id"] == "none_found" for
 loaded = {r["college"] for g in out["groups"] for r in g["colleges"] if r.get("slo")}
 stale = sorted(n for n in by if n in none_found and n not in loaded)
 check("no college with a found entry and no live SLOs sits in 'No COR source found yet'", not stale, stale)
+
+
+# The registry follows its loads (kb/_collection_paths_from_receipts.py; hunt-courses-collection-paths-butte-sequoias-rows).
+# Guards the failure mode: a college with live outline rows read "none found", "blocked" or "unknown" in the registry
+# because each load left the hand draft behind; and its mirror, a receipt alone marking a college loaded.
+import _collection_paths_from_receipts as PR  # noqa: E402
+
+
+def _fixture(records, receipt_files, collected, reads=None):
+    root = tempfile.mkdtemp()
+    for rel in ("kb/reference", "kb/receipts", "kb/status", "kb/course_outcomes/x"):
+        os.makedirs(os.path.join(root, rel))
+    json.dump({"schema": 1, "records": records}, open(os.path.join(root, PR.REGISTRY), "w"))
+    for name, body in receipt_files.items():
+        json.dump(body, open(os.path.join(root, "kb/receipts", name), "w"))
+    for name, body in (reads or {}).items():
+        json.dump(body, open(os.path.join(root, name), "w"))
+    cols = [{"name": n, "fields": {"slos": {"collected": v.get("slos", 0)}, "objectives": {"collected": v.get("objectives", 0)}}}
+            for n, v in collected.items()]
+    json.dump({"catalog_coverage": {"colleges": cols}}, open(os.path.join(root, PR.COMMONS), "w"))
+    return root
+
+
+def _rec(college, state, method="none", data_type="course SLOs", collected=0):
+    return {"college": college, "data_type": data_type, "method": method, "path_state": state, "automation_level": "none",
+            "trace": "unknown", "missing": "x", "collected": collected, "evidence": [], "reader_path": [],
+            "source_system": "old", "source_url_or_location": "old", "last_run_date": None, "notes": "kept"}
+
+
+def _receipt(college, n, run="100", kind="slo", error=None, host="x", reads=("kb/course_outcomes/x/read_1.json",)):
+    return {"host": host, "load_run": run, "error": error, "reads": list(reads),
+            "inserted_keys": [{"id": i, "kind": kind, "college": college, "course_code": "A %d" % i} for i in range(n)]}
+
+
+READ = {"kb/course_outcomes/x/read_1.json": {"system": "curriqunet", "host": "https://a.curriqunet.com/",
+                                             "at": "2026-12-18T03:38:13Z", "rows": [{"parsed_from": "text"}]}}
+root = _fixture([_rec("A College", "none_found"), _rec("B College", "blocked"), _rec("C College", "on_hold_by_ruling"),
+                 _rec("D College", "none_found"), _rec("E College", "unknown"),
+                 _rec("F College", "route_found_not_built", method="pdf_parse")],
+                {"course_outcomes_a_100.json": _receipt("A College", 30),
+                 "course_outcomes_b_101.json": _receipt("B College", 30, run="101"),
+                 "course_outcomes_c_102.json": _receipt("C College", 30, run="102"),
+                 "course_outcomes_d_103.json": _receipt("D College", 3, run="103"),
+                 "course_outcomes_e_104.json": _receipt("E College", 30, run="104", error="timeout"),
+                 "course_outcomes_f_105.json": _receipt("F College", 30, run="105", host="f_handover")},
+                {"A College": {"slos": 25}, "C College": {"slos": 25}, "D College": {"slos": 3}, "E College": {"slos": 9},
+                 "F College": {"slos": 25}}, READ)
+reg, changes, left = PR.plan(root)
+changed = {w["college"]: new for _, new, w in changes}
+why_left = {s["college"]: s["why"] for s in left}
+check("a record behind a receipt and a live count is rewritten as loaded",
+      changed.get("A College", {}).get("path_state") == "loaded_and_repeatable", changed)
+check("a record with no method takes its method, source and read date from the receipt's read file",
+      changed.get("A College", {}).get("method") == "html_reader"
+      and "a.curriqunet.com" in changed["A College"].get("source_url_or_location", "")
+      and changed["A College"].get("last_run_date") == "2026-12-18", changed.get("A College"))
+check("a receipt alone never marks a college loaded: no live count, the record is left and named",
+      "B College" not in changed and "counts none collected" in why_left.get("B College", ""), why_left)
+check("a record a ruling holds is left as written", "C College" not in changed and "C College" in why_left, why_left)
+check("a few rows in a receipt (a misfiled row, a small reread) mark no college loaded",
+      "D College" not in changed and "marks no college loaded" in why_left.get("D College", ""), why_left)
+check("a receipt with an error is not read", "E College" not in changed and "E College" not in why_left, (changed, why_left))
+check("a hand-over load reads loaded_one_off and manual, and keeps the method the record had",
+      changed.get("F College", {}).get("path_state") == "loaded_one_off"
+      and changed["F College"].get("automation_level") == "manual" and "method" not in changed["F College"], changed.get("F College"))
+PR.apply(reg, changes)
+a = next(r for r in reg["records"] if r["college"] == "A College")
+check("the rewrite keeps the before values and the record's notes",
+      a["from_receipts"]["before"].get("path_state") == "none_found" and a["from_receipts"]["before"].get("method") == "none"
+      and a["notes"] == "kept" and a["collected"] is None and any("course_outcomes_a_100.json" in e for e in a["evidence"]), a)
+json.dump(reg, open(os.path.join(root, PR.REGISTRY), "w"), indent=1)
+check("a second run changes nothing", PR.plan(root)[1] == [], PR.plan(root)[1])
+root = _fixture([_rec("A College", "none_found")], {"course_outcomes_a_100.json": _receipt("A College", 30)},
+                {"A College": {"slos": 25}}, {"kb/course_outcomes/x/read_1.json": {"system": "a_new_system", "rows": []}})
+try:
+    PR.plan(root)
+    stopped = False
+except SystemExit:
+    stopped = True
+check("a read system the step does not know stops it: no method is guessed", stopped)
+root = _fixture([_rec("A College", "none_found")], {}, {})
+try:
+    PR.plan(root)
+    stopped = False
+except SystemExit:
+    stopped = True
+check("Commons data with no colleges stops the step: an unreadable live count is never read as zero", stopped)
+tree = json.load(open(os.path.join(ROOT, PR.REGISTRY), encoding="utf-8"))
+built = [r for r in tree["records"] if r.get("from_receipts")]
+bad = [(r["college"], r["data_type"]) for r in built
+       if r["path_state"] not in PR.LOADED or not os.path.exists(os.path.join(ROOT, r["from_receipts"]["receipt"]))
+       or r["method"] in PR.NO_METHOD or "path_state" not in r["from_receipts"]["before"]]
+check("every record the step rewrote names a receipt in the tree, a method and its before state", built and not bad, bad)
+check("the step writes the registry in the format it is committed in",
+      json.dumps(tree, indent=1) == open(os.path.join(ROOT, PR.REGISTRY), encoding="utf-8").read())
 
 print("\n%d/%d checks passed" % (len(results) - len(failed), len(results)))
 sys.exit(1 if failed else 0)
