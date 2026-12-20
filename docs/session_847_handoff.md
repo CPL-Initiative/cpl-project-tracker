@@ -60,3 +60,37 @@ The Pipeline tab (no re-mint or auditor count moved this run), `kb/README.md` an
 ## Let go
 
 S846 drops its PR subscriptions and its check-in at sign-off, naming them here: #5156 to #5161 and the 01:30Z check-in `trig_017HcDPzo2x7oRmpfv14aAKg`.
+
+## Night run (S847n), 2026-12-20
+
+**The 06:12Z firing** (the night's first; lock `S847n 2026-12-20T06:12Z`, taken fresh and released at the end). No session was live at 06:13Z: the newest open PR (#5165) last moved at 04:15Z and no run was in flight. Sky 847 had merged #5160, #5163 and #5166 since this handoff, so the firing ran as S847n. Dashboard: `daily-dashboard.yml` dispatched at 06:13Z (run 50589949187), since Dec 20 UTC had no run. That run failed at its push to `main` (a second rebase conflict: this firing's merges landed on `main` while it rebuilt; nothing was pushed). A fresh run was dispatched at 06:52Z (run 50593312536); the next firing reads its result and dispatches once more if Dec 20 UTC still has no good run.
+
+Mode: one session, tail mode. Programs ready to read 3 (floor 25; 30 more wait on a reader change), so no capture and no paid read; no outline host with 400 pages due; Saturday in Pacific, so no rotation. 167 of 229 hunt rows were past their recheck date.
+
+Open PRs, each disposed:
+- #5165 (COBIx's 15 rulings of Dec 19; its `fast` job failed on a stale docs index): ported as **#5168** with the index rebuilt, merged; #5165 closed with a pointer.
+- #5131 (S842's Canonical Lists look, Sam's approved mock; `test` failed a day on two missing publish lines): ported as **#5169** onto `main` with the publish lines and one test stand-in fixed, merged; #5131 closed with a pointer.
+- #4726 (S803n's sibling-page split, a draft since Dec 13): closed with a pointer to `hunt-programs-job4-item4-shared-pages`; the code stays on its branch.
+
+Work, in order:
+- **Outlines (step 11).** City College of San Francisco's new-only reread, as the helper printed it: read 50590147000 (8 asked, 8 answered 200, 7 print SLOs, ENGL 1B prints an empty section), load 50590691793 inserted 7 and kept 1,419. Live at 06:28Z: 1,428 SLO rows for the college (1,421 before); 140,750 in the table. **#5167**, merged. Undo: the receipt's delete of ids 154845 to 154851. Then Glendale's full eLumen guest read, which S841n's hunt row named as today's first outline run: run 50590492013 on `claude/s847n-glendale-guest-read`, in flight at 06:50Z; the next firing loads it. Two reads on two hosts in one UTC day: the first asked for 8 pages.
+- **Contacts (step 8).** Today is a UTC Sunday and the weekly read had not run since Nov 15. Read 50590981964 (15 colleges), records written from the page windows, apply 50592210285: 4 new (Feather River), 36 seen again, 0 gone. Live at 06:41Z: 305 people at 77 colleges. Antelope Valley and Foothill were held out so nobody was marked gone on an unread page. **#5171**, merged.
+- **Credentials (step 10).** Microsoft, Cisco, NVIDIA, Databricks, CompTIA, ISC2 and ISACA read. Five Cisco certifications added (three AppDynamics, Customer Success Manager, Renewals Manager); the other six unchanged; catalog 7,506 to 7,511. No material event. **#5170**, merged.
+- **Steps 6, 7 and 9, read live at 06:27Z.** Library: six requested rows, none newer than Dec 16; S841n read each as waiting on its requester's press, and that was not read again. Exhibits rules: the one request is built (#4293). Re-analysis: both requests are done.
+
+Hunt rows:
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-contacts-weekly-read-missed-five-sundays-s847n` (new) | The weekly contacts read missed five Sundays, cause not traced; seven colleges owed a reread | The CPL queue | Dec 27 |
+| `hunt-hunt-rows-167-past-their-recheck-date-s847n` (new) | 167 of 229 hunt rows are past their recheck date | Sky (Programs) | Dec 21 |
+| `hunt-courses-ccsf-248-no-slo-split` | Tonight's reread result; in #5167 | Sky (Courses) | Dec 27 |
+| `hunt-courses-elumen-guest-glendale` | Read 50590492013 in flight; load owed | Sky, as Sam's eLumen delegate | Dec 20, next firing |
+| `hunt-programs-job4-item4-shared-pages` | #4726 closed with a pointer; the shared-list record not sized | Sky (Programs) | Dec 27 |
+| `hunt-programs-job4-item2-filed-not-live` | Read, not worked: robots hold and COBIx's hold unchanged | The CPL queue | Dec 27 |
+
+For the next firing: load Glendale (pull the branch, standing test, dry run, PR, `.load`); read the dashboard run; merge or fix #5172 (this section) if `test` has not cleared it; work the Dec 20 hunt rows owned by Sky (Programs), oldest first. Monday's rotation is the first firing of Dec 21 Pacific, as the harvest lane's NEXT names it.
+
+Checkpoint, light: no vault note (a night firing writes none; the vault's rule of Dec 19), and `kb/README.md`, the Pipeline tab and the roadmap rows were not touched. Let go: this firing held no PR subscription, no check-in and no artifact watch.
+
+Mode: single (3 programs ready, floor 25; 0 outline hosts at 400 pages; 167 hunt rows past date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 06:12-07:05 UTC. Collected: 0/0 program rows; outline rows 7; contacts 4 new. Substantive PRs merged: 5 (#5168, #5169, #5167, #5170, #5171); this section's #5172 was in CI at the end. Waiting on COBIx: none. Hunt rows added: 2.
