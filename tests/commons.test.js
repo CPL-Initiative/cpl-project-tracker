@@ -45,8 +45,8 @@ check("commons.js carries no service key", src.indexOf("service_role") === -1);
 check("commons.js reads kb/status/commons.json", /kb\/status\/commons\.json/.test(src));
 check("Wave 1 item 6: commons.js holds no _DOCKET writer", !/_DOCKET::/.test(src) && !/docket_ruling/.test(src) && !/function saveRuling/.test(src));
 check("Wave 1 item 6: commons.js does not post to docket-process", !/docket-process/.test(src) && !/function runProcessor/.test(src));
-check("Wave 1b stays out of this PR: the Edge Function and its workflow remain",
-  fs.existsSync("chatbox/supabase/functions/docket-process/index.ts") && fs.existsSync(".github/workflows/docket-process.yml"));
+check("Wave 1b: the docket-process Edge Function and its workflow are gone",
+  !fs.existsSync("chatbox/supabase/functions/docket-process/index.ts") && !fs.existsSync(".github/workflows/docket-process.yml"));
 const cssBlock = src.slice(src.indexOf("var CSS = ["), src.indexOf("].join("));
 check("the injected CSS names no raw hex color", !/#[0-9a-fA-F]{3,8}\b/.test(cssBlock));
 check("the injected CSS uses the tab's tokens", /var\(--cmn-link\)/.test(cssBlock) && /var\(--cmn-line\)/.test(cssBlock) && !/var\(--cobalt\)/.test(cssBlock));

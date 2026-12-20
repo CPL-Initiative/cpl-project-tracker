@@ -6,7 +6,7 @@ A reviewer rules on a case in the Commons; the page saves the ruling to kb_curat
 kb/docket/cases.json and prints, for every open case that carries a ruling, the choice, who made it and when, and
 the plan that choice names (the commands, each with its --expect count, or the words a session acts on).
 
-It writes nothing. Carrying a ruling out is a session's step today and the processor's in step 3; either one sets
+It writes nothing. Wave 1b retired the processor; a session carries a remaining ruling out and sets
 the case's `status` to `done` with `done` {choice, by, at, receipt} in the same commit as the receipt.
 
 Where the rows come from:

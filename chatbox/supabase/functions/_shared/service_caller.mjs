@@ -14,7 +14,7 @@
 // Only one answer lets the work proceed: a 2xx whose body is a list holding at least one row. Every other path
 // returns ok false, so a 503 never lets a caller through.
 //
-// The siblings' 503s carry {ok: false, reason} and no Retry-After (library-publish-now, docket-process,
+// The siblings' 503s carry {ok: false, reason} and no Retry-After (library-publish-now,
 // workplan-rebuild, funding-door), so this one does the same, with error beside reason for the extraction runner.
 //
 // Plain JavaScript with no imports, so Deno (the function) and Node (tests/service_caller_check.test.js) both load
