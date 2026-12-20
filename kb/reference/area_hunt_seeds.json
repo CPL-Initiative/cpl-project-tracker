@@ -4880,10 +4880,10 @@
     "College of the Sequoias, course objectives: confidence null"
    ],
    "found_on": "2026-12-10",
-   "recheck_on": "2026-12-11",
-   "owner": "Sky",
+   "recheck_on": "2026-12-27",
+   "owner": "Sky (Courses)",
    "frees": {
-    "n": 4,
+    "n": 30,
     "what": "registry records"
    },
    "actions": [
@@ -4892,7 +4892,8 @@
    ],
    "pillar": "Collect",
    "from": "S788n night run (the 06:12Z and 08:12Z firings of 2026-12-10)",
-   "leaves_when": "the four registry records name the loaded source and its runs"
+   "leaves_when": "the four registry records name the loaded source and its runs",
+   "recheck_note": "2026-12-20 (S847n, the 12:12Z firing): measured wider than the four records. A live course_outcomes read at 12:28Z against kb/reference/college_collection_paths.json: the registry gives method none, unknown or sign_in on the course SLOs record of 16 colleges that hold live SLO rows (Antelope Valley 1,112; Bakersfield 1,576; Butte 619; College of Marin 1,265; College of the Sequoias 680; De Anza 1,785; Glendale 1,459; Lemoore 414; Merced 927; Napa Valley 481; Porterville 577; San Jose City 603; Santiago Canyon 1,691; Solano 896; Victor Valley 806; West Valley 979), and on the course objectives record of 14 that hold live objective rows (the same list less Butte and San Jose City). Pasadena City's and Diablo Valley's single rows are misfiled rows of another college's load and are not counted. The registry is a hand draft of Dec 9 (origin_main c86bf22e), and every load since leaves it behind, so rewriting four records by hand fixes the mistakes one by one. Proposed fix at the source: a build step that takes each outline record's method, reader path, last run and collected count from the newest receipt in kb/receipts/course_outcomes_*.json, with a test that fails when a college with a load receipt reads method none. Not built tonight."
   },
   {
    "area": "courses",
@@ -5062,7 +5063,7 @@
    "pillar": "Build",
    "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
    "leaves_when": "the reader joins a wrapped line to its outcome on both hosts, a test pins it on filed pages, and the affected rows are replaced by a guarded update with before-values on the receipt",
-   "recheck_note": "2026-12-20 (S847n, the 12:12Z firing): the reader half is #5184, high-risk, waiting on COBIx. host_wrapped_lines joins a lowercase line to the line before it on sjcc.curriqunet.com and sbcc.curriqunet.com: 54 lines on 31 San Jose City courses and 45 on 28 Santa Barbara City courses in the two filed reads, each join read by eye; BUS 138 goes from 20 lines to 12 outcomes, FIN 101 from 9 to 6, CHST 101 from 5 to 3. Left as printed: objectives (their lowercase sub-items would be joined), MACH 160's and PHOT 109's sub-lists, and short breaks with no joining word (MAT 145). A live read at 12:57Z finds the 59 SLO rows (31 of read 48526216401, ids 128144 to 128537; 28 of read 48525689418, ids 128780 to 131301), none flagged, each holding its filed lines. Owed after #5184 merges: one guarded update of those 59 rows (outcomes, fingerprint), guarded on each row's filed fingerprint, with the before-values on its receipt. It waits on the merge because a change COBIx asks of the rule changes the after-values."
+   "recheck_note": "2026-12-20 (S847n, the 12:12Z firing): the reader half is #5184, high-risk, waiting on COBIx. host_wrapped_lines joins a lowercase line to the line before it on sjcc.curriqunet.com and sbcc.curriqunet.com: 54 lines on 31 San Jose City courses and 45 on 28 Santa Barbara City courses in the two filed reads, each join read by eye; BUS 138 goes from 20 lines to 12 outcomes, FIN 101 from 9 to 6, CHST 101 from 5 to 3. Left as printed: objectives (their lowercase sub-items would be joined), MACH 160's and PHOT 109's sub-lists, and short breaks with no joining word (MAT 145). A live read at 12:27Z finds the 59 SLO rows (31 of read 48526216401, ids 128144 to 128537; 28 of read 48525689418, ids 128780 to 131301), none flagged, each holding its filed lines. Owed after #5184 merges: one guarded update of those 59 rows (outcomes, fingerprint), guarded on each row's filed fingerprint, with the before-values on its receipt. It waits on the merge because a change COBIx asks of the rule changes the after-values."
   },
   {
    "area": "programs",
@@ -7293,7 +7294,7 @@
     "owner",
     "actions"
    ],
-   "reason": "The reader half is built (#5184) and the 59 live rows are counted on a live read at 2026-12-20T12:57Z; the row stays for the guarded update.",
+   "reason": "The reader half is built (#5184) and the 59 live rows are counted on a live read at 2026-12-20T12:27Z; the row stays for the guarded update.",
    "on": "2026-12-20",
    "by": "S847n 12:12Z",
    "before": {
@@ -7317,6 +7318,28 @@
    "by": "S847n 12:12Z",
    "before": {
     "recheck_note": "2026-12-20 (S847n, the 11:12Z firing): the fix is #5181 (slug() opens an id with a letter: 1. Welcome gives h-1-welcome; a test numbers every main heading). High-risk by path, waiting on COBIx. After its merge, one dispatch of cpl-chat-deploy.yml with function library-revise-draft deploys it, and the row closes on that run. A heading that already carries its own id keeps it."
+   }
+  },
+  {
+   "id": "hunt-courses-collection-paths-butte-sequoias-rows",
+   "kind": "correct",
+   "fields": [
+    "recheck_on",
+    "recheck_note",
+    "frees",
+    "owner"
+   ],
+   "reason": "Re-measured on a live read at 2026-12-20T12:28Z: 30 registry records are behind a live load (16 course SLOs, 14 course objectives), where the row named four.",
+   "on": "2026-12-20",
+   "by": "S847n 12:12Z",
+   "before": {
+    "recheck_on": "2026-12-11",
+    "recheck_note": null,
+    "frees": {
+     "n": 4,
+     "what": "registry records"
+    },
+    "owner": "Sky"
    }
   }
  ]
