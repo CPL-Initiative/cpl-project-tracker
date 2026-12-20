@@ -166,6 +166,33 @@ def moved(slug):
 check("San Jose City's filed read 48526216401: 54 lines joined on 31 courses", moved("sjcc") == (31, 54), moved("sjcc"))
 check("Santa Barbara City's filed read 48525689418: 45 lines joined on 28 courses", moved("sbcc") == (28, 45), moved("sbcc"))
 
+# --- The live rows' guarded update (kb/migrations/2026-12-20_s847n_wrapped_outcome_lines_join.sql) ---
+# The plan's before values are the filed reads' rows and its after values are what the reader files now, so the update
+# writes what a fresh load would; each side appears in the forward file and its rollback, and no word is lost.
+plan = json.load(open(os.path.join(ROOT, "kb", "course_outcomes", "wrapped_lines_join_plan_s847n.json"), encoding="utf-8"))
+filed = {}
+for part in sorted(glob.glob(os.path.join(ROOT, "kb", "course_outcomes", "s[jb]cc", "read_4852*.json"))):
+    doc = json.load(open(part, encoding="utf-8"))
+    for r in doc["rows"]:
+        got = R.host_wrapped_lines(r)
+        if got is not r:
+            filed[(int(doc["run"]), r["code"])] = (r["fingerprint"], r["outcomes"], got["fingerprint"], got["outcomes"])
+planned = {(r["read_run"], r["course_code"]): (r["before"]["fingerprint"], r["before"]["outcomes"],
+                                               r["after"]["fingerprint"], r["after"]["outcomes"]) for r in plan["plan"]}
+check("the update's plan is the reader's join of the two filed reads, 59 rows", planned == filed and len(planned) == 59,
+      (len(planned), len(filed)))
+check("every planned fingerprint is the fingerprint of its outcomes, and no word is lost",
+      all(R.fingerprint(b) == bf and R.fingerprint(a) == af and " ".join(b).split() == " ".join(a).split()
+          for bf, b, af, a in planned.values()))
+mig = os.path.join(ROOT, "kb", "migrations", "2026-12-20_s847n_wrapped_outcome_lines_join%s.sql")
+fwd, back = (open(mig % x, encoding="utf-8").read() for x in ("", "_rollback"))
+check("the forward file and its rollback each carry all 59 rows, in opposite directions",
+      all("'%s', '%s', $j$%s$j$" % (bf, af, json.dumps(a, ensure_ascii=False)) in fwd
+          and "'%s', '%s', $j$%s$j$" % (af, bf, json.dumps(b, ensure_ascii=False)) in back
+          for bf, b, af, a in planned.values())
+      and fwd.count("$j$::jsonb") == 59 and back.count("$j$::jsonb") == 59
+      and all(x.startswith("-- declared-rows: public.course_outcomes 59\n") for x in (fwd, back)))
+
 # --- The fingerprint and the wiring ---
 base = R.parser_fingerprint("https://rccd.curriqunet.com/")
 check("the join moves the two hosts' fingerprints alone",

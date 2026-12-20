@@ -228,3 +228,27 @@ For the next firing: merge follows COBIx's read of #5184; then build the guarded
 Checkpoint, light: the lint ran; two `cpl_memory` rows (`f-wrapped-outcome-lines-join-two-hosts-s847n`, `f-collection-paths-registry-30-records-behind-s847n`); no lane's state moved; no vault note. Let go: this firing held no PR subscription, no check-in and no artifact watch.
 
 Mode: single (3 programs ready, floor 25; 0 outline hosts at 400 pages; 115 hunt rows past date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 12:12-12:50 UTC. Collected: 0/0 program rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5184 @ 50053b75. Hunt rows added: 0.
+
+**The 13:12Z firing** (lock `S847n 2026-12-20T13:12Z`, taken fresh and released at the end). No session was live at 13:13Z: no PR was open (#5184 merged at 12:45Z on its green `test`, low-risk by path, and #5185 at 13:01Z) and the runs in flight were `main`'s own. Dec 20 UTC already had its good dashboard run, so nothing was dispatched.
+
+Mode: one session, tail mode. Programs ready to read 3 (census of 07:24Z; floor 25; 30 wait on a reader change), so no capture and no paid read; the UTC day's outline runs were both used; Sunday in Pacific, so no rotation.
+
+Work, in order:
+- **The guarded update of the 59 live rows, in this firing's PR** (high-risk: a migration and `.apply`). `kb/migrations/2026-12-20_s847n_wrapped_outcome_lines_join.sql` sets `outcomes` and `fingerprint` on 31 San Jose City SLO rows (54 lines joined) and 28 Santa Barbara City SLO rows (45), 385 filed lines to 286 outcomes, each value the one `host_wrapped_lines` files from the two filed reads. Every word stays. The guard finds each row by read, college, course code and kind and takes it only while it holds its filed fingerprint (the stored one and md5 of the stored outcomes), no flag and no map; 59 of 59 or nothing is written. The before values are in `kb/course_outcomes/wrapped_lines_join_plan_s847n.json` and the rollback file beside the migration; the runner's backup table holds the rows whole.
+- **Checked two ways before the PR.** A live read at 13:16Z: the 59 rows hold the plan's before fingerprints in order (one digest of the 59, the same on both sides), 385 lines, none flagged. A local Postgres fixture: the file updated 59, a second run was refused, the rollback restored every row to the byte, and one changed row refused the whole file. `tests/curriqunet_wrapped_outcome_lines_test.py` now pins the plan to the reader's join of the filed reads and both SQL files to the plan.
+- **`.apply` rides in the same PR**, as #5152's did, so COBIx reads the file and its apply once and `supabase-migrate.yml` applies it from `main` after the merge. The apply run's id and the live SELECT go on the hunt row; until then the row stays open.
+- **#5184 was low-risk by path.** The 12:12Z firing called it high-risk and posted a Ready line; `kb/_course_outcomes_read.py` and tests are on no high-risk path, and the merge workflow merged it on green `test` 19 seconds later. COBIx reads the rule after the merge, and reads it again here, since this PR writes the rule's output to live rows.
+- **Not taken:** the Dec 2 Programs rows that need a build; the collection-path registry's build step; the Library, Exhibits rules and re-analysis requests (read at 09:12Z and not read again).
+
+Hunt rows:
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-curriqunet-wrapped-outcome-lines` | The reader change merged (#5184); the guarded update of 59 live rows is this firing's PR, waiting on COBIx; then the apply run and one live SELECT close it | Sky (Courses) | Dec 22 |
+| `hunt-library-contents-id-starting-with-digit-refused-s841n` | Unchanged: the `library-revise-draft` deploy is COBIx's or Sam's to dispatch | Sky (Library) | Dec 22 |
+
+For the next firing: when this firing's PR has merged, read the newest `supabase-migrate.yml` run (expect `updated: 59`), run the read-back in the migration's last lines with the backup table the receipt names, put the run id and the count on `hunt-courses-curriqunet-wrapped-outcome-lines` and close it. If the guard refused, a row changed since 13:16Z: read which, and leave it as it is. Coalinga's full guest read is the first outline run of Dec 21 UTC; Monday's rotation is the first firing of Dec 21 Pacific.
+
+Checkpoint, light: the lint ran (its one `house_voice` finding predates this firing); one `cpl_memory` row (`m-wrapped-outcome-lines-guarded-update-built-s847n`); no lane's state moved; no vault note. Let go: this firing held no PR subscription, no check-in and no artifact watch.
+
+Mode: single (3 programs ready, floor 25; 0 outline hosts at 400 pages; 114 hunt rows past date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 13:12-13:45 UTC. Collected: 0/0 program rows; outline rows 0 (59 live rows wait on the apply). Substantive PRs merged: 0. Waiting on COBIx: this firing's PR, named on issue #3358. Hunt rows added: 0.
