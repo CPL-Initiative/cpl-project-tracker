@@ -1883,7 +1883,7 @@
       "source": "kb/program_requirements_college/{mission,madera}/capture.json",
       "reason": "Captured editions are older (Mission catalog/24-25, read Oct 17; Madera 2025-2026, read Nov 20) while catalog_year says 2026-2027; find the 2026-27 link for both",
       "found_on": "2026-12-02",
-      "recheck_on": "2026-12-09",
+      "recheck_on": "2026-12-27",
       "owner": "COBI (Programs)",
       "examples": [
         "Mission (catalog/24-25/cataloghome)",
@@ -1907,7 +1907,8 @@
       "note": "suggested owner in the Programs check: Sky fix 4d (routed, not landed)",
       "overlap": [
         "outline_source|Madera College (478, course outlines, a different hunt)"
-      ]
+      ],
+      "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), the captures on main are unchanged (Mission run 47296654382 at catalog/24-25; Madera run 44692816081 at 2025-2026-MCC-Catalog-Cover). This session's network settings refuse mission.elumenapp.com and madera.curriqunet.com, so the 2026-27 link was not looked for; an Actions runner reads both."
     },
     {
       "kind": "outline_reread",
@@ -3507,7 +3508,7 @@
       ],
       "found_on": "2026-12-06",
       "owner": "COBI (Programs)",
-      "recheck_on": "2026-12-10",
+      "recheck_on": "2026-12-27",
       "frees": {
         "n": 45,
         "what": "programs"
@@ -3517,7 +3518,8 @@
       ],
       "leaves_when": "each of the 45 has a record read from its own page and loaded, or a recorded reason",
       "pillar": "Build",
-      "from": "S776n night run, the 09:12Z firing of 2026-12-06 (handoff 764, item 3d)"
+      "from": "S776n night run, the 09:12Z firing of 2026-12-06 (handoff 764, item 3d)",
+      "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:44Z: 0 of the 45 hold a record. The loader's rule is unchanged, and the three pages to read by hand were not read."
     },
     {
       "area": "programs",
@@ -5221,7 +5223,7 @@
       "source": "kb/program_requirements_college/<slug>/held_for_person/<cn>.json",
       "reason": "12 records held for a person with no owner or recheck date; 3 (Cerritos 44984, Crafton Hills 41675, San Bernardino Valley 22768) are not in PR 12. San Jose City 22225 left on 2026-12-06: read with its gaps (#4251) and live by load 47648264485",
       "found_on": "2026-12-02",
-      "recheck_on": "2026-12-09",
+      "recheck_on": "2026-12-27",
       "owner": "COBI (Programs)",
       "examples": [
         "Napa Valley 19126 Studio Arts-Painting and Drawing Emphasis",
@@ -5243,7 +5245,8 @@
       "pillar": "Curate",
       "rank": null,
       "what_is_unreachable": null,
-      "note": "suggested owner in the Programs check: Sky fix 4f (routed, not landed)"
+      "note": "suggested owner in the Programs check: Sky fix 4f (routed, not landed)",
+      "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:28Z: main holds 15 held_for_person files. Five of those programs hold a live record (Cerritos 44984, loaded Oct 9; Crafton Hills 41675, Oct 18; Golden West 19380, Oct 15; San Bernardino Valley 22768, Nov 24; San Jose City 22225, Dec 6), each an earlier read than the held one except San Jose City's. Ten hold none: Cerro Coso 30793 and 42678, Los Angeles Harbor 44947, Napa Valley 19126, 31158 and 36528, Santa Rosa Junior 37014, Shasta 18153, Ventura 45355, West Los Angeles 46261. No held record was posted."
     },
     {
       "area": "subjects",
@@ -6484,7 +6487,7 @@
         "18998 Professional Mariner"
       ],
       "found_on": "2026-12-04",
-      "recheck_on": "2026-12-09",
+      "recheck_on": "2026-12-27",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 6,
@@ -6497,7 +6500,8 @@
         "No source"
       ],
       "pillar": "Collect",
-      "from": "S773n night run, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))"
+      "from": "S773n night run, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))",
+      "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:28Z: 03970, 22389, 32235, 42115, 42117 and 18998 each hold the record loaded Dec 4; none was re-paged."
     },
     {
       "area": "programs",
@@ -6507,7 +6511,7 @@
       "source": "kb/program_requirements_college/city_of_san_francisco/held_s713.json (written 2026-11-23T09:02Z)",
       "reason": "6 CCSF programs held since Nov 23 (5 under the old 0.5 share, 17954 failed units); nobody re-ran them under S752's MIN_COVERAGE",
       "found_on": "2026-11-23",
-      "recheck_on": "2026-12-09",
+      "recheck_on": "2026-12-27",
       "owner": "COBI (Programs)",
       "examples": [
         "09178 Data Journalism (0.333)",
@@ -6529,7 +6533,8 @@
       "pillar": "Collect",
       "rank": null,
       "what_is_unreachable": null,
-      "note": "suggested owner in the Programs check: Sky fix 4f (routed, not landed)"
+      "note": "suggested owner in the Programs check: Sky fix 4f (routed, not landed)",
+      "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:28Z: 17954 holds a record (loaded Dec 6); 09178, 17952, 31602, 36964 and 42318 hold none. The row stands for five. No rerun under MIN_COVERAGE was sent."
     },
     {
       "area": "programs",
@@ -7172,7 +7177,7 @@
       ],
       "found_on": "2026-12-06",
       "owner": "COBI (Programs)",
-      "recheck_on": "2026-12-10",
+      "recheck_on": "2026-12-27",
       "frees": {
         "n": 4,
         "what": "programs"
@@ -7182,7 +7187,8 @@
       ],
       "leaves_when": "each of the 4 has a record read and loaded, or a recorded reason",
       "pillar": "Build",
-      "from": "S776n night run, the 10:12Z firing of 2026-12-06 (handoff 764, item 3d)"
+      "from": "S776n night run, the 10:12Z firing of 2026-12-06 (handoff 764, item 3d)",
+      "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:44Z: West Valley 35588 now holds a record (loaded Dec 16), so three of the four are left: Los Angeles Pierce 45035, Santa Rosa Junior 37016 and Merced 40858 hold none. Monterey Peninsula 32361, 39356 and 45482 are live (loaded Dec 6)."
     },
     {
       "area": "programs",
@@ -7762,7 +7768,7 @@
         "42210"
       ],
       "found_on": "2026-12-03",
-      "recheck_on": "2026-12-09",
+      "recheck_on": "2026-12-27",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 2,
@@ -7775,7 +7781,8 @@
         "No source"
       ],
       "pillar": "Collect",
-      "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+      "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
+      "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:28Z: 42208 and 42210 hold no record; the loader's hard rule is unchanged."
     },
     {
       "id": "hunt-programs-hancock-12129-30363-rereads-held-s803n",
@@ -8407,7 +8414,7 @@
         "College of the Sequoias 20064 Graphic Design (preview coverage 0.0)"
       ],
       "found_on": "2026-12-04",
-      "recheck_on": "2026-12-08",
+      "recheck_on": "2026-12-27",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 2,
@@ -8420,7 +8427,8 @@
         "No source"
       ],
       "pillar": "Build",
-      "from": "S773n night run, the 08:12Z firing, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))"
+      "from": "S773n night run, the 08:12Z firing, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))",
+      "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:28Z: Norco 30056 and College of the Sequoias 20064 hold no record. No capture and no paid read was sent (tail mode; 3 programs ready, floor 25)."
     },
     {
       "area": "programs",
@@ -8571,7 +8579,7 @@
         "reread step 47302849714 replaced 0"
       ],
       "found_on": "2026-12-04",
-      "recheck_on": "2026-12-11",
+      "recheck_on": "2026-12-27",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 1,
@@ -8584,7 +8592,8 @@
         "No source"
       ],
       "pillar": "Build",
-      "from": "S773n night run, the 08:12Z firing, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))"
+      "from": "S773n night run, the 08:12Z firing, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))",
+      "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:44Z: the live row is still the one loaded Oct 16, read from the certificate's page."
     },
     {
       "area": "programs",
@@ -8990,7 +8999,7 @@
       ],
       "found_on": "2026-12-06",
       "owner": "COBI (Programs)",
-      "recheck_on": "2026-12-10",
+      "recheck_on": "2026-12-27",
       "frees": {
         "n": 1,
         "what": "programs"
@@ -9002,7 +9011,8 @@
         "No source"
       ],
       "pillar": "Build",
-      "from": "S776n night run, the 12:12Z firing of 2026-12-06"
+      "from": "S776n night run, the 12:12Z firing of 2026-12-06",
+      "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:44Z: the live row is still the one loaded Oct 15; the held reread was not posted."
     },
     {
       "area": "programs",
@@ -9048,7 +9058,7 @@
         "Live row, 2026-12-14 10:24Z: section_heading 'Networking Fundamentals (COA)'; checks listed 6, placed 4; CIS 7 and COMP 4 not on the filed page"
       ],
       "found_on": "2026-12-14",
-      "recheck_on": "2026-12-15",
+      "recheck_on": "2026-12-27",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 1,
@@ -9061,7 +9071,8 @@
         "No source"
       ],
       "pillar": "Collect",
-      "from": "S808n night run, the 08:12Z firing of 2026-12-14"
+      "from": "S808n night run, the 08:12Z firing of 2026-12-14",
+      "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:44Z: the live row is still the one loaded Oct 16 (the other program's page). The paid read of 43533 alone was not sent: it needs step=reread, which tail mode does not dispatch."
     },
     {
       "area": "programs",
