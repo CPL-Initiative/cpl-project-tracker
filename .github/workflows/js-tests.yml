@@ -2315,7 +2315,8 @@ jobs:
         if: matrix.shard == 3
         run: python3 tests/cor_wave_intake_workflow_test.py
       # The Docket (#2963 step 2): the cases file carries no email and names its register row, and the
-      # ruling reader acts only on an open case's offered choice.
+      # ruling reader acts only on an open case's offered choice. Wave 1b also checks the processor,
+      # the Edge Function and docket-process.yml are gone.
       - name: Docket cases and the ruling reader
         if: matrix.shard == 4
         run: python3 tests/docket_rulings_test.py

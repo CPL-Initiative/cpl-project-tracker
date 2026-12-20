@@ -2,12 +2,13 @@
 //
 // COBIx on #3171: GitHub keeps one running and one pending run per concurrency group, and a run that queues cancels
 // the one pending, whatever cancel-in-progress says. So a dispatch made while another group workflow's run waits
-// would cancel that run (an apply, the Docket's processor, the daily build, a Library publish). Before dispatching, a
+// would cancel that run (an apply, the daily build, a Library publish). Before dispatching, a
 // function reads the repository's queued, pending and waiting runs, and the waiting jobs of an in-progress run whose
 // group sits on a job, and dispatches nothing while any of them belongs to the group. A queue it cannot read is not
 // dispatched into. It was owed for docket-process "with the group list as one shared constant" (S643): this file.
+// Wave 1b retired docket-process; library-publish-now still imports this module.
 //
-// Used by library-publish-now (library-publish.yml) and docket-process (docket-process.yml). Each imports it as
+// Used by library-publish-now (library-publish.yml). It imports it as
 // "../_shared/group_queue.mjs"; the Supabase CLI bundles a relative import into the function it deploys
 // (cpl-chat-deploy.yml runs from chatbox/, where supabase/functions/_shared/ sits beside the functions). A folder
 // whose name starts with "_" is never deployed as a function of its own.
@@ -19,7 +20,7 @@
 // tests/group_queue.test.js hold it equal to the workflows that name the group.
 export const GROUP = [
   "cer-decision-apply.yml", "cred-pairs-apply.yml", "cred-rename-apply.yml", "credential-family-apply.yml", "daily-dashboard.yml",
-  "docket-process.yml", "esl-sheet-apply.yml", "history-rewrite.yml", "library-publish.yml", "overmerge-apply.yml", "phase-1e-apply.yml",
+  "esl-sheet-apply.yml", "history-rewrite.yml", "library-publish.yml", "overmerge-apply.yml", "phase-1e-apply.yml",
   "projects-seed-apply.yml", "receipt-slim.yml", "workplan-goals-seed-apply.yml",
 ];
 // Those whose group sits on a job, so a run of theirs can be in progress while the grouped job waits.

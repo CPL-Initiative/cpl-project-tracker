@@ -47,10 +47,6 @@ name: cpl-chat deploy
 # after a save (Sam, Open Asks Sheet 75 card 2). verify_jwt off for the same reason:
 # it checks its caller (a reviewer's session or the team phrase) itself.
 #
-# AND docket-process (#2963 step 3, 2026-11-09): the Commons' "Process my rulings now"
-# dispatches docket-process.yml. verify_jwt off for the same reason: it checks its caller
-# (a reviewer's session only) itself.
-#
 # AND library-publish-now (S642, 2026-11-12): the Library card's "Publish now" dispatches
 # library-publish.yml. verify_jwt off for the same reason: it checks its caller (a
 # reviewer's session only) itself.
@@ -64,7 +60,7 @@ name: cpl-chat deploy
 # main with mode=on. verify_jwt off for the same reason: it checks its caller (the team
 # phrase or a reviewer's session) itself.
 #
-# SHARED CODE (S643): docket-process and library-publish-now import
+# SHARED CODE (S643): library-publish-now imports
 # ../_shared/group_queue.mjs, the one check of the daily-dashboard concurrency group's
 # queue. program-requirements-extract imports ../_shared/service_caller.mjs, the check
 # that its caller holds the service key, and ../_shared/closed_list.mjs, the check of the
@@ -91,7 +87,6 @@ on:
           - cpl-chat
           - program-requirements-extract
           - workplan-rebuild
-          - docket-process
           - library-revise-draft
           - funding-door
           - library-publish-now

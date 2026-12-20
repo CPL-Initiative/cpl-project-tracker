@@ -62,7 +62,7 @@ GROUP = "daily-dashboard"
 # The group's members on S641's head. A change here is a decision: say why in the PR that makes it.
 MEMBERS = {
     "cer-decision-apply.yml", "cred-rename-apply.yml", "credential-family-apply.yml", "daily-dashboard.yml",
-    "docket-process.yml", "esl-sheet-apply.yml", "library-publish.yml", "overmerge-apply.yml",
+    "esl-sheet-apply.yml", "library-publish.yml", "overmerge-apply.yml",
     "phase-1e-apply.yml", "projects-seed-apply.yml", "workplan-goals-seed-apply.yml",
     # S695 (#3476 items 1 and 2): the one-time move of the applied records and row audit reports commits to main.
     "receipt-slim.yml",

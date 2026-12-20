@@ -15,8 +15,8 @@
 // public anon key alone never queues one.
 //
 // The GitHub key: HANDOVER_DISPATCH_TOKEN if set, else WORKPLAN_DISPATCH_TOKEN (the fine-grained token limited to
-// CPL-Initiative/cpl-project-tracker with Actions read and write that workplan-rebuild and docket-process already
-// use). The browser never holds a GitHub token. Without either the function answers 503 "not_configured" and the
+// CPL-Initiative/cpl-project-tracker with Actions read and write that workplan-rebuild already
+// uses). The browser never holds a GitHub token. Without either the function answers 503 "not_configured" and the
 // page says the link waits for the nightly run.
 //
 // Rate: the pickup reads every waiting hand-over, the named one first. A run already queued or pending will read
