@@ -1,0 +1,12 @@
+{
+ "what": "Two cpl_memory rows from S846: the AI Assist lightning round decisions (#5154) and the Node 20 check-floor pitfall (#5150), INSERT-only",
+ "table": "cpl_memory",
+ "at": "2026-12-20T00:42Z",
+ "by": "S846",
+ "rows": [
+  {"slug": "d-assist-round-decisions-s846", "id": "e4ab9a5e-3e1f-4e91-927b-5abc0b29c547", "kind": "decision"},
+  {"slug": "p-ledger-floors-node20-no-siblings-s846", "id": "9bb90439-7195-42d5-a787-d6a95c1f1c65", "kind": "pitfall"}
+ ],
+ "live_select": "the INSERT's RETURNING clause gave the slugs and ids above",
+ "rollback": "delete from cpl_memory where id in ('e4ab9a5e-3e1f-4e91-927b-5abc0b29c547','9bb90439-7195-42d5-a787-d6a95c1f1c65');"
+}
