@@ -1565,7 +1565,8 @@ def batches(root, queue, cases=None):
     cases = cases or []
     for c in cases:
         out.append({"kind": "case", "id": c["id"], "n": (c.get("size") or {}).get("n"), "title": c.get("decides"),
-                    "open": "#commons/case/" + c["id"], "addressee": c.get("addressee")})
+                    # Wave 1 item 5: a case batch opens the decision record.
+                    "open": "#commons/details/decisions/" + c["id"], "addressee": c.get("addressee")})
     # A sheet a case now carries is ruled here, so its run-log call is no second batch.
     on_docket = {c.get("sheet") for c in cases if c.get("sheet")}
     out.extend(b for b in decision_batches(root) if b.get("error") or b.get("open") not in on_docket)

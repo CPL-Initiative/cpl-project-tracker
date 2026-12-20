@@ -198,6 +198,7 @@
     busy: {},
     editing: null,
     draft: "",
+    assist: null,
     widths: { item: null, subject: null, proposed: null, side: 420 },
     hidden: {},
     bags: {},
@@ -1144,6 +1145,10 @@
       ".ccl-more{display:flex;justify-content:center;padding:8px 10px;}",
       ".ccl-act{font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer;border:1px solid var(--seal-blue);background:var(--seal-blue);color:var(--on-seal-blue);}",
       ".ccl-act.ccl-quiet{background:var(--cmn-surface);color:inherit;border-color:var(--cmn-line);}",
+      ".ccl-prompt{white-space:pre-wrap;word-break:break-word;max-height:180px;overflow:auto;background:var(--cmn-head-bg);border:1px solid var(--cmn-line);border-radius:6px;padding:6px 8px;margin:0 0 8px;}",
+      ".ccl-prompt:empty{display:none;}",
+      ".ccl-round{border:1px solid var(--cmn-line);border-radius:8px;padding:8px 10px;margin:0 0 8px;}",
+      ".ccl-round:focus-visible{outline:2px solid var(--seal-blue);outline-offset:2px;}",
       ".ccl-card{border:1px solid var(--cmn-line);border-radius:8px;padding:8px 10px;margin:0 0 8px;}",
       ".ccl-sumwrap{overflow-x:auto;max-width:100%;}",
       ".ccl-sum{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;}",
@@ -1597,6 +1602,9 @@
         edit.addEventListener("click", function () { state.editing = rk; state.draft = A.editValue(r); paint(); });
         card.appendChild(ok);
         card.appendChild(edit);
+        var ai = el("button", { type: "button", class: "ccl-word", text: "AI Assist" });
+        ai.addEventListener("click", function () { startAssist(tab, r, queue); });
+        card.appendChild(ai);
         if (state.held[rk]) {
           var back = el("button", { type: "button", class: "ccl-word", text: "Take back hold" });
           back.addEventListener("click", function () { takeHold(tab, r); });
@@ -1664,6 +1672,239 @@
       paint();
     });
   }
+  /* AI Assist, step 1 (Commons views retirement plan P0.4, section 3b): group like items from rules, then a
+     lightning round in this sidebar, one item at a time. No model call: the group comes from commons_assist.js
+     (token Jaccard >= 0.6 AND the tab's same-tab signal, seed-centered, at most 25), and Copy prompt hands the whole
+     group to an outside bot. Every save goes through CPL_COMMONS_SAVE as the signed-in person, never a bot cohort.
+     An assisted save also files one row under its own prefix, _ASSIST::<tab>::<key> field assist_via, value
+     { via: "ai-assist", score, seed, at }, so an audit can tell assisted saves apart and no build that reads the
+     tab's own key ever sees it. */
+  var ASSIST_SIGNAL = {
+    /* Subjects has no same-tab signal for a discipline still to curate: the code is the thing being decided, and
+       every discipline with one is already settled (247 of 247 on 2026-12-20). The round holds the seed alone. */
+    subjects: { label: "a shared signal", none: "Subjects has no signal to group disciplines by, so the round holds this one alone.",
+      title: function (r) { return esc(r.title); },
+      related: function () { return null; } },
+    crs: { label: "the same topic family",
+      title: function (r) { return assist().topic(esc(r.title)); },
+      related: function (seed, items) {
+        var X = assist(), t = ASSIST_SIGNAL.crs.title;
+        var fam = X.familyOf(t(seed), items.map(t));
+        return function (r) { return fam(t(r)); };
+      } }
+  };
+  function assist() { return window.CPL_COMMONS_ASSIST || null; }
+  function loadAssist() {
+    var X = assist();
+    if (X && X.foldsReady()) return Promise.resolve(X);
+    return new Promise(function (res) {
+      function done() {
+        var Y = assist();
+        if (!Y) { res(null); return; }
+        Y.loadFolds(courseAsset(Y.FOLDS_PATH)).then(function (ok) { res(ok ? Y : null); });
+      }
+      if (X) { done(); return; }
+      if (window.CPL_TABS && CPL_TABS.loadScript) { CPL_TABS.loadScript("commons_assist.js", "CPL_COMMONS_ASSIST", done); return; }
+      var sc = document.createElement("script");
+      sc.src = courseAsset("commons_assist.js");
+      sc.onload = done; sc.onerror = done;
+      document.head.appendChild(sc);
+    });
+  }
+  function assistKey(tab, row) { var a = ADAPTERS[tab]; return "_ASSIST::" + tab + "::" + (a.holdKey ? a.holdKey(row) : a.key(row)); }
+  /* Seed a group from one item and open the round. The pool is the tab's Curate queue as loaded: uncurated,
+     unheld rows only. */
+  function startAssist(tab, seed, queue) {
+    state.assist = { tab: tab, loading: true, members: [], i: 0, log: [], msg: "", rest: false, error: "" };
+    paint();
+    return loadAssist().then(function (X) {
+      var st = state.assist;
+      if (!st || st.tab !== tab) return;
+      st.loading = false;
+      if (!X) { st.error = "The grouping rules did not load, so AI Assist cannot group items. Reload the page to try again."; paint(); return; }
+      var sig = ASSIST_SIGNAL[tab];
+      var pool = queue.filter(function (r) { return !state.held[rowKey(tab, r)]; });
+      var related = sig.related(seed, pool);
+      st.seedTitle = esc(seed.title);
+      st.members = X.group(seed, pool, { title: sig.title, key: function (r) { return rowKey(tab, r); },
+        related: related || function () { return false; } });
+      if (!related) st.msg = sig.none || "Nothing to group by, so the round holds this item alone.";
+      paint();
+    });
+  }
+  function assistPrompt(tab) {
+    var st = state.assist, sig = ASSIST_SIGNAL[tab];
+    return assist().prompt(META[tab].label, st.members, { title: function (r) { return esc(r.title); }, signalLabel: sig.label,
+      detail: function (r) { return tab === "subjects" ? (esc(r.code) ? "code " + esc(r.code) : "no code yet") : ""; } });
+  }
+  function copyAssist(tab, pre, said) {
+    var text = assistPrompt(tab), Cb = navigator.clipboard;
+    pre.textContent = text;
+    if (Cb && Cb.writeText) {
+      Cb.writeText(text).then(function () { said.textContent = "Copied. Paste it in the area bot and take the lightning round from there."; },
+        function () { said.textContent = "Copy was blocked. Select the prompt below and copy it."; });
+    } else said.textContent = "Select the prompt below and copy it.";
+  }
+  /* One press in the round. kind: accept (Confirm as it stands), change (Edit with the typed text), hold, skip. */
+  function assistAct(tab, kind, text) {
+    var st = state.assist, m = st.members[st.i];
+    if (!m) return Promise.resolve();
+    if (kind === "skip") { st.log.push({ kind: "skip", i: st.i }); st.i++; st.editing = false; paint(); return Promise.resolve(); }
+    var a = adapterFor(tab), r = m.item, rk = rowKey(tab, r);
+    var plan = kind === "accept" ? a.confirm(r) : (kind === "change" ? a.edit(r, text) : a.hold(r, text || "held"));
+    if (plan.error) { st.msg = plan.error; paint(); return Promise.resolve(); }
+    var before = { code: r.code, primary: r.primary, statusRaw: r.statusRaw, curated: state.curated[rk], held: state.held[rk] };
+    st.busy = true; st.msg = "Saving…"; paint();
+    return sendPlans(tab, [plan]).then(function (res) {
+      st.busy = false;
+      if (!res.ok) { st.msg = refusalText(res); paint(); return; }
+      var saveKind = kind === "hold" ? "hold" : (kind === "accept" ? "confirm" : "edit");
+      markSaved(tab, r, saveKind, plan, text);
+      var entry = { kind: saveKind, i: st.i, row: r, before: before, plan: plan };
+      st.log.push(entry); st.i++; st.editing = false;
+      st.msg = kind === "hold" ? "Held. Saved." : "Saved.";
+      paint();
+      if (saveKind === "hold") return;
+      return saver().put([{ course_id: assistKey(tab, r), field: "assist_via",
+        value: { via: "ai-assist", score: m.score, seed: st.seedTitle, at: new Date().toISOString() } }]).then(function (v) {
+        entry.via = !!v.ok;
+        if (!v.ok) { st.msg = "Saved. The note that AI Assist helped did not save."; paint(); }
+      });
+    });
+  }
+  /* Accept the rest: the remaining values are shown first, then saved in one batch. */
+  function assistRest(tab) {
+    var st = state.assist, a = adapterFor(tab);
+    var rest = st.members.slice(st.i).filter(function (m) { return !a.confirm(m.item).error; });
+    if (!rest.length) return Promise.resolve();
+    st.busy = true; paint();
+    return act(tab, rest.map(function (m) { return m.item; }), "confirm").then(function () {
+      st.busy = false; st.rest = false;
+      var saved = rest.filter(function (m) { return state.msg[rowKey(tab, m.item)] === "Saved."; });
+      saved.forEach(function (m) { st.log.push({ kind: "confirm", i: st.members.indexOf(m), row: m.item, batch: true }); });
+      st.i = st.members.length;
+      st.msg = saved.length === rest.length ? "Saved " + saved.length + "." : "Saved " + saved.length + " of " + rest.length + "; the rest show why on their cards.";
+      if (saved.length) saver().put(saved.map(function (m) { return { course_id: assistKey(tab, m.item), field: "assist_via",
+        value: { via: "ai-assist", score: m.score, seed: st.seedTitle, at: new Date().toISOString(), batch: true } }; }));
+      paint();
+    });
+  }
+  /* Undo the last press. A skip steps back. A Subjects code or any hold is taken back (only the reviewer's own
+     rows are deleted). A CR confirm is a cr_reference_decisions row, which this page does not delete, so it is
+     changed with Edit instead and Undo says so. */
+  function assistUndo(tab) {
+    var st = state.assist, e = st.log[st.log.length - 1];
+    if (!e) return Promise.resolve();
+    if (e.kind === "skip") { st.log.pop(); st.i = e.i; st.msg = ""; paint(); return Promise.resolve(); }
+    if (tab === "crs" && e.kind !== "hold") { st.msg = "A CR confirm cannot be undone here. Change it with Edit in Curate."; paint(); return Promise.resolve(); }
+    var a = adapterFor(tab), r = e.row, rk = rowKey(tab, r);
+    var keys = e.kind === "hold" ? [{ course_id: a.holdKey ? a.holdKey(r) : a.key(r), field: "list_hold" }]
+      : [{ course_id: a.key(r), field: "canonical_subj4" }, { course_id: assistKey(tab, r), field: "assist_via" }];
+    st.busy = true; paint();
+    return saver().take(keys).then(function (res) {
+      st.busy = false;
+      if (!res.ok) { st.msg = refusalText(res); paint(); return; }
+      st.log.pop();
+      if (e.before) { r.code = e.before.code; r.primary = e.before.primary; r.statusRaw = e.before.statusRaw;
+        if (e.before.curated) state.curated[rk] = e.before.curated; else delete state.curated[rk];
+        if (e.before.held) state.held[rk] = e.before.held; else delete state.held[rk]; }
+      else { delete state.curated[rk]; delete state.held[rk]; }
+      if (!e.batch) st.i = e.i;
+      st.msg = "Undone. Your save was taken back.";
+      paint();
+    });
+  }
+  function bar100(score) {
+    var C = window.CPL_COMMONS;
+    if (C && typeof C.confBar === "function") { try { var n = C.confBar(score, "Match with the item you started from"); if (n && n.nodeType) return n; } catch (e) { /* fall back to the number */ } }
+    return el("span", { class: "ccl-cap", text: "Match " + score + " of 100" });
+  }
+  function assistPanel(tab, body) {
+    var st = state.assist, signed = saver().standing() === "signed_in", a = adapterFor(tab);
+    var head = el("div", { class: "ccl-tools" });
+    var close = el("button", { type: "button", class: "ccl-word", text: "Back to Curate" });
+    close.addEventListener("click", function () { state.assist = null; paint(); });
+    head.appendChild(el("span", { text: "AI Assist" }));
+    head.appendChild(close);
+    body.appendChild(head);
+    if (st.loading) { body.appendChild(el("p", { class: "ccl-empty", role: "status", text: "Grouping like items." })); return; }
+    if (st.error) { body.appendChild(el("p", { class: "ccl-empty", role: "status", text: st.error })); return; }
+    var n = st.members.length;
+    body.appendChild(el("p", { class: "ccl-cap", text: n + " like item" + (n === 1 ? "" : "s") + ", grouped by shared words and " + ASSIST_SIGNAL[tab].label + ". Nothing saves until you press." }));
+    var said = el("p", { class: "ccl-cap", role: "status" }), pre = el("pre", { class: "ccl-cap ccl-prompt" });
+    var cp = el("button", { type: "button", class: "ccl-word", text: "Copy prompt" });
+    cp.addEventListener("click", function () { copyAssist(tab, pre, said); });
+    body.appendChild(el("p", {}, [cp]));
+    body.appendChild(said);
+    body.appendChild(pre);
+    if (!signed) body.appendChild(signInBlock());
+    var round = el("div", { class: "ccl-round", role: "group", "aria-label": "Lightning round", tabindex: "0" });
+    if (st.i >= n) {
+      round.appendChild(el("p", { class: "ccl-empty", text: "Round done. " + st.log.filter(function (e) { return e.kind !== "skip"; }).length + " saved or held." }));
+      var undoLast = el("button", { type: "button", class: "ccl-word", text: "Undo", "aria-keyshortcuts": "u", title: "Key: u" });
+      if (st.busy || !st.log.length) undoLast.disabled = true;
+      undoLast.addEventListener("click", function () { assistUndo(tab); });
+      round.appendChild(undoLast);
+    } else if (st.rest) {
+      var rest = st.members.slice(st.i).filter(function (m) { return !a.confirm(m.item).error; });
+      round.appendChild(el("p", { text: "Accept the rest: these " + rest.length + " values save as they stand." }));
+      var ul = el("ul", { class: "ccl-cap" });
+      rest.forEach(function (m) { ul.appendChild(el("li", { text: esc(m.item.title) + (tab === "subjects" ? " · " + esc(m.item.code) : "") })); });
+      round.appendChild(ul);
+      var go = el("button", { type: "button", class: "ccl-act", text: "Save these " + rest.length });
+      if (!rest.length || st.busy || !signed) go.disabled = true;
+      go.addEventListener("click", function () { assistRest(tab); });
+      var no = el("button", { type: "button", class: "ccl-word", text: "Back to the round" });
+      no.addEventListener("click", function () { st.rest = false; paint(); });
+      round.appendChild(go); round.appendChild(no);
+    } else {
+      var m = st.members[st.i], r = m.item;
+      round.appendChild(el("div", { class: "ccl-src", text: "Item " + (st.i + 1) + " of " + n + (st.i === 0 ? ", the item you started from" : "") }));
+      round.appendChild(el("div", { text: esc(r.title) + (tab === "subjects" && esc(r.code) ? " · " + esc(r.code) : "") }));
+      round.appendChild(bar100(m.score));
+      if (st.editing) {
+        var input = el("input", { class: "ccl-find", value: st.draft, "aria-label": a.editLabel });
+        input.addEventListener("input", function () { st.draft = input.value; });
+        input.addEventListener("keydown", function (ev) { if (ev.key === "Enter") assistAct(tab, "change", st.draft); });
+        round.appendChild(input);
+        var sv = el("button", { type: "button", class: "ccl-act", text: "Save" });
+        sv.addEventListener("click", function () { assistAct(tab, "change", st.draft); });
+        var cn = el("button", { type: "button", class: "ccl-word", text: "Cancel" });
+        cn.addEventListener("click", function () { st.editing = false; paint(); });
+        round.appendChild(sv); round.appendChild(cn);
+      } else {
+        var acts = el("div", { class: "ccl-tools" });
+        function btn(label, key, fn, off, cls) {
+          var b = el("button", { type: "button", class: cls || "ccl-word", text: label, "aria-keyshortcuts": key, title: "Key: " + key });
+          if (off) b.disabled = true;
+          b.addEventListener("click", fn);
+          acts.appendChild(b);
+        }
+        var busy = st.busy || !signed;
+        btn("Accept", "a", function () { assistAct(tab, "accept"); }, busy || !!a.confirm(r).error, "ccl-act");
+        btn("Change", "c", function () { st.editing = true; st.draft = a.editValue(r); paint(); }, busy);
+        btn("Skip", "s", function () { assistAct(tab, "skip"); }, st.busy);
+        btn("Hold", "h", function () {
+          var note = typeof window.prompt === "function" ? window.prompt("Why hold it? (optional)", "") : "";
+          if (note === null) return;
+          assistAct(tab, "hold", note || "held");
+        }, busy);
+        btn("Undo", "u", function () { assistUndo(tab); }, st.busy || !st.log.length);
+        if (n - st.i > 1) btn("Accept the rest", "r", function () { st.rest = true; paint(); }, busy);
+        round.appendChild(acts);
+        round.appendChild(el("p", { class: "ccl-cap", text: "Keys: a Accept, c Change, s Skip, h Hold, u Undo, r Accept the rest." }));
+      }
+    }
+    if (st.msg) round.appendChild(el("p", { class: "ccl-cap", role: "status", text: st.msg }));
+    round.addEventListener("keydown", function (ev) {
+      if (ev.target && /^(INPUT|TEXTAREA)$/.test(ev.target.tagName)) return;
+      var k = (ev.key || "").toLowerCase(), want = { a: "Accept", c: "Change", s: "Skip", h: "Hold", u: "Undo", r: "Accept the rest" }[k];
+      if (!want) return;
+      var b = Array.prototype.filter.call(round.querySelectorAll("button"), function (x) { return x.textContent === want && !x.disabled; })[0];
+      if (b) { ev.preventDefault(); b.click(); }
+    });
+    body.appendChild(round);
+  }
   function takeHold(tab, row) {
     var a = adapterFor(tab), rk = rowKey(tab, row);
     var key = a.holdKey ? a.holdKey(row) : a.key(row);
@@ -1700,6 +1941,11 @@
       var body = el("div", { class: "ccl-side-b" });
       var batch = queue.slice(0, 10);
       var A = adapterFor(tab);
+      if (A && state.assist && state.assist.tab === tab) {
+        assistPanel(tab, body);
+        aside.appendChild(body);
+        return aside;
+      }
       if (A) {
         curateDurable(tab, A, batch, queue, body);
         aside.appendChild(body);

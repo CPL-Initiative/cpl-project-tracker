@@ -537,6 +537,14 @@ check("an unreadable sweep carries its error, never a batch of zero", "error" in
 bl = data.get("batches")
 check("the status file carries an ordered batches list", isinstance(bl, list), type(bl))
 check("next_batch is the list's first batch", not bl or data.get("next_batch") == next((b for b in bl if not b.get("error")), None))
+# Wave 1 item 5: the builder stops emitting #commons/case/<id>; a case opens the decision record.
+_built = json.dumps(data)
+_builder_src = open(os.path.join(ROOT, "kb", "_build_commons_status.py"), encoding="utf-8").read()
+check("the status builder emits no #commons/case/ address",
+      "#commons/case/" not in _built and "#commons/case/" not in _builder_src)
+_case_opens = [b.get("open") for b in (bl or []) if isinstance(b, dict) and b.get("kind") == "case"]
+check("every case batch opens the decision record",
+      all(isinstance(o, str) and o.startswith("#commons/details/decisions/") for o in _case_opens), _case_opens)
 with _tf.TemporaryDirectory() as td:
     _os.makedirs(_os.path.join(td, "kb", "status"))
     with open(_os.path.join(td, "kb", "exhibits_sweep.json"), "w") as f:

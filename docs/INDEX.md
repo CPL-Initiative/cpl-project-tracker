@@ -25,6 +25,15 @@ the `generated:corpus` markers is replaced.
 > 6.8× the 40,000 B index budget** — a landing page you must scroll is not a
 > landing page. The catalogs are where the full listings live now.
 
+## Start here
+
+A session, or a person new to this repo, reads these in order:
+
+1. **The newest handoff:** the highest-numbered `docs/session_<N>_handoff.md` says what the last session finished, what is open and what comes next.
+2. **The roadmap:** [`reference/roadmap.md`](reference/roadmap.md) has one row per lane, and each row links its lane file in [`reference/lanes/`](reference/lanes/), which holds that lane's state and its decisions.
+3. **The memory table:** `cpl_memory` in Supabase holds the durable facts, pitfalls and decisions; `CLAUDE.md` Rule 8 gives the query to run before work. Its digest, [`memory/cpl_memory.md`](memory/cpl_memory.md), was written by hand on 2026-07-24 and lists none of the later rows, so read the table itself.
+4. **What is still true across the three repos:** the `CPLBrain` vault's root `index.md` catalogs its wiki pages.
+
 ## The three lanes
 
 | Lane | What | Where |

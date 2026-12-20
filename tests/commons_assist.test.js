@@ -4,7 +4,8 @@
 //   (2) a group needs Jaccard >= 0.6 AND the same-tab signal: Jaccard alone never groups, an empty signal never groups;
 //   (3) seed-centered: an item like a member but not like the seed stays out, so a group cannot chain;
 //   (4) curated or held items stay out; the seed is first at 100, then by score; at most 25;
-//   (5) Copy prompt lists the whole group and ends with the LIGHTNING line.
+//   (5) Copy prompt lists the whole group and ends with the LIGHTNING line;
+//   (6) familyOf (the CR same-tab signal) matches the build's topic_families on real CR keys.
 // Run from repo root: node tests/commons_assist.test.js
 const fs = require("fs");
 const { execFileSync } = require("child_process");
@@ -62,6 +63,26 @@ check("(4) ⭐ a curated or held item stays out", g.every(function (m) { return 
 check("(4) at most 25, seed included", g.length === 25);
 check("(4) sorted by score, highest first", g.slice(1).every(function (m, i, a) { return i === 0 || a[i - 1].score >= m.score; }));
 check("(4) every score is 0-100", g.every(function (m) { return m.score >= 0 && m.score <= 100; }));
+
+// (6) the topic family matches the build's topic_families on real CR keys (seed-centered, no chaining)
+const pyFam = "import sys, json, importlib.util\n" +
+  "sp = importlib.util.spec_from_file_location('crr', 'kb/_build_cr_reference.py'); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)\n" +
+  "xs = json.load(sys.stdin)\n" +
+  "keys = sorted({m.topic_key(m.parse_rec(x)[3]) for x in xs} - {''})[:600]\n" +
+  "fam = m.topic_families(keys)\n" +
+  "print(json.dumps({'keys': keys, 'fam': {k: sorted(v) for k, v in fam.items()}}))\n";
+const F = JSON.parse(execFileSync("python3", ["-c", pyFam], { input: JSON.stringify(sample), maxBuffer: 64 << 20 }).toString());
+let famDiff = null;
+F.keys.some(function (k) {
+  const inFam = A.familyOf(k, F.keys);
+  const js = F.keys.filter(function (o) { return o === k || inFam(o); }).sort();
+  const py = F.fam[k];
+  if (JSON.stringify(js) !== JSON.stringify(py)) { famDiff = { key: k, js: js.length, py: py.length }; return true; }
+  return false;
+});
+check("(6) ⭐ familyOf matches topic_families on " + F.keys.length + " real CR keys" + (famDiff ? " (first differing: " + JSON.stringify(famDiff) + ")" : ""),
+  F.keys.length > 100 && !famDiff);
+check("(6) topic() reads the topic half as parse_rec does", A.topic("3.0 semester units in Welding") === "Welding" && A.topic("Basic Welding") === "Basic Welding");
 
 // (5) the prompt
 const p = A.prompt("Common CRs", A.group(seed, items, { title: T, signal: S, key: K }), { title: T, signalLabel: "the same topic family" });
