@@ -57,7 +57,33 @@
     return n ? inter / n : 0;
   }
 
+  /* The topic half of a credit recommendation, as kb/_build_cr_reference.py parse_rec reads it: "3 hours in X"
+     and "3.0 semester units in X" give X. A text that does not fit the shape is its own topic. */
+  var NUM = "\\d+(?:\\.\\d+)?";
+  var SHAPE = new RegExp("^\\s*" + NUM + "(?:\\s*(?:-|\u2013|\u2014|to|or)\\s*" + NUM + ")?\\s*(?:hours?|units?|credits?|semester\\s+units?)\\s+in\\s+(.+?)\\s*$", "i");
+  function topic(text) {
+    var m = SHAPE.exec(String(text || ""));
+    return m ? m[1].trim() : String(text || "").trim();
+  }
+  function words(text) { return Object.keys(tokens(text)); }
+  function holds(have, need) { for (var i = 0; i < need.length; i++) if (!have[need[i]]) return false; return need.length > 0; }
+  /* The same-topic-family test for CRs, centered on the seed (the JS twin of topic_families): a topic is a key of
+     at least two words, the seed's own or any loaded key whose words are a strict subset of the seed's; an item is
+     in the seed's family when it holds every word of one of those topics. Seed-centered, so it never chains. */
+  function familyOf(seedText, texts) {
+    var sw = words(seedText), sset = tokens(seedText), topics = sw.length >= 2 ? [sw] : [];
+    (texts || []).forEach(function (t) {
+      var w = words(t);
+      if (w.length >= 2 && w.length < sw.length && holds(sset, w)) topics.push(w);
+    });
+    return function (text) {
+      var have = tokens(text);
+      return topics.some(function (tw) { return holds(have, tw); });
+    };
+  }
+
   /* opts: title(item) the text compared; signal(item) the same-tab signal (an empty signal never groups);
+     related(item) in place of signal, a test that the item shares the seed's same-tab signal (familyOf);
      eligible(item) uncurated and unheld; key(item) identity, so the seed is never listed twice;
      threshold and cap to override 0.6 and 25.
      Returns [{ item, score }] with the seed first at 100, then members by score (0-100), ties by title. */
@@ -70,11 +96,12 @@
     var min = opts.threshold == null ? THRESHOLD : opts.threshold;
     var cap = opts.cap || CAP;
     var sTok = tokens(title(seed)), sSig = String(signal(seed) || ""), sKey = key(seed);
+    var related = opts.related || null;
     var out = [];
-    if (sSig) {
+    if (related || sSig) {
       (items || []).forEach(function (it) {
         if (key(it) === sKey || !eligible(it)) return;
-        if (String(signal(it) || "") !== sSig) return;
+        if (related ? !related(it) : String(signal(it) || "") !== sSig) return;
         var j = jaccard(sTok, tokens(title(it)));
         if (j >= min) out.push({ item: it, score: Math.round(j * 100) });
       });
@@ -101,7 +128,7 @@
 
   var api = { THRESHOLD: THRESHOLD, CAP: CAP, FOLDS_PATH: FOLDS_PATH, LIGHTNING: LIGHTNING,
     setFolds: setFolds, loadFolds: loadFolds, foldsReady: foldsReady,
-    fold: fold, norm: norm, tokens: tokens, jaccard: jaccard, group: group, prompt: prompt };
+    fold: fold, norm: norm, tokens: tokens, jaccard: jaccard, topic: topic, familyOf: familyOf, group: group, prompt: prompt };
   if (typeof window !== "undefined") window.CPL_COMMONS_ASSIST = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })();
