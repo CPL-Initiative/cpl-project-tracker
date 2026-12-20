@@ -4376,7 +4376,7 @@
      "ENGL 1B"
     ]
    },
-   "recheck_note": "S847n, 2026-12-20 (the 06:12Z firing): the queue offered the new-only reread and it was sent (read 50590147000: 8 courses asked, 8 answered 200, 7 print SLOs, ENGL 1B prints an empty SLO section; load 50590691793 inserted 7, #5167). Live at 06:28Z: 1,428 SLO rows for the college, up from 1,421. The 8 came from the 44 never asked for (AMS 5 among them) as the loaded program records came to name them; the 154 absent from the host's Active list and the 49 with no outline are as they were."
+   "recheck_note": "S847n, 2026-12-20 (the 06:12Z firing): the queue offered the new-only reread and it was sent (read 50590147000: 8 courses asked, 8 answered 200, 7 print SLOs, ENGL 1B prints an empty SLO section; load 50590691793 inserted 7, #5167). Live at 06:28Z: 1,428 SLO rows for the college, up from 1,421. AMS 5 is one of the 44 this row lists as never asked for, and ENGL 1B is its one empty section; why the read's wanted list grew from 3 on Dec 14 to 8 was not traced. The 154 absent from the host's Active list and the 49 with no outline are as they were."
   },
   {
    "area": "courses",
