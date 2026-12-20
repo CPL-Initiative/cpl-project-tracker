@@ -3,12 +3,12 @@
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
     "rows": 331,
-    "frees": 28135,
+    "frees": 27183,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 18,
-      "courses": 28135,
+      "courses": 27183,
       "credentials": 846,
       "other": 6282,
       "programs": 2509
@@ -34,10 +34,6 @@
         "rows": 10,
         "frees": 1307
       },
-      "outline_reread": {
-        "rows": 59,
-        "frees": 8683
-      },
       "outline_source_found": {
         "rows": 6,
         "frees": 3805
@@ -45,6 +41,10 @@
       "outline_reader_not_run": {
         "rows": 2,
         "frees": 707
+      },
+      "outline_reread": {
+        "rows": 59,
+        "frees": 7731
       },
       "credentials_review": {
         "rows": 9,
@@ -647,42 +647,6 @@
         "No source"
       ],
       "key": "outline_source|Cypress College"
-    },
-    {
-      "kind": "outline_reread",
-      "college": "Glendale Community College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the read has no reader for coursedog (list_only)",
-      "found_on": "2026-12-14",
-      "frees": {
-        "n": 1004,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-21",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ABSE 10",
-        "ABSE 110",
-        "ABSE 111"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|Glendale Community College",
-      "also": [
-        {
-          "key": "hunt-courses-glendale-guest-read-leftovers-s847n",
-          "source": "eLumen guest full read 50590492013 (2026-12-20T07:04Z) and load 50595551873 (receipt kb/receipts/course_outcomes_elumen_glendale_50595551873.json); live SELECT 2026-12-20T07:20Z",
-          "reason": "Glendale's full guest read is loaded: 1,459 SLO rows and 1,461 objective rows live under the college. What it left: (1) the walk listed 1,474 courses, read 1,473 and filed 1,469 rows; which course went unread and which four read courses filed no row is not in the walk file: outcome not recorded. (2) Five outlines answered 200 and the reader parsed no SLO (ASTRO 120, CHLDV 50, COMM 117, GEOG 155, SOC S 50); their objectives loaded. Whether each prints an SLO section the reader missed has not been read. (3) ESL83 and GEOG47 print no SLOs and no objectives. (4) 428 courses carry no_code_match at confidence 30: no state course row matched the printed code; the first six by code are ABSE courses. (5) Six rows carry tenant_college_differs (one course each under Diablo Valley, East Los Angeles and Pasadena City), kept and flagged.",
-          "owner": "COBI (Courses)",
-          "recheck_on": "2026-12-27"
-        }
-      ]
     },
     {
       "kind": "outline_source_found",
@@ -3265,6 +3229,42 @@
         "No source"
       ],
       "key": "outline_reread|College of Alameda"
+    },
+    {
+      "kind": "outline_reread",
+      "college": "Glendale Community College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and the read has no reader for coursedog (list_only)",
+      "found_on": "2026-12-14",
+      "frees": {
+        "n": 52,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2026-12-21",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ABSE 10",
+        "ABSE 110",
+        "ABSE 111"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Glendale Community College",
+      "also": [
+        {
+          "key": "hunt-courses-glendale-guest-read-leftovers-s847n",
+          "source": "eLumen guest full read 50590492013 (2026-12-20T07:04Z) and load 50595551873 (receipt kb/receipts/course_outcomes_elumen_glendale_50595551873.json); live SELECT 2026-12-20T07:20Z",
+          "reason": "Glendale's full guest read is loaded: 1,459 SLO rows and 1,461 objective rows live under the college. What it left: (1) the walk listed 1,474 courses, read 1,473 and filed 1,469 rows; which course went unread and which four read courses filed no row is not in the walk file: outcome not recorded. (2) Five outlines answered 200 and the reader parsed no SLO (ASTRO 120, CHLDV 50, COMM 117, GEOG 155, SOC S 50); their objectives loaded. Whether each prints an SLO section the reader missed has not been read. (3) ESL83 and GEOG47 print no SLOs and no objectives. (4) 428 courses carry no_code_match at confidence 30: no state course row matched the printed code; the first six by code are ABSE courses. (5) Six rows carry tenant_college_differs (one course each under Diablo Valley, East Los Angeles and Pasadena City), kept and flagged.",
+          "owner": "COBI (Courses)",
+          "recheck_on": "2026-12-27"
+        }
+      ]
     },
     {
       "kind": "outline_reread",
