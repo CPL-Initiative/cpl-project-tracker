@@ -3,12 +3,12 @@
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
     "rows": 336,
-    "frees": 27955,
+    "frees": 28135,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 18,
-      "courses": 27955,
+      "courses": 28135,
       "credentials": 884,
       "other": 6281,
       "programs": 2509
@@ -23,12 +23,8 @@
         "frees": 1805
       },
       "outline_source": {
-        "rows": 17,
-        "frees": 11432
-      },
-      "outline_reread": {
-        "rows": 60,
-        "frees": 10001
+        "rows": 18,
+        "frees": 12930
       },
       "programs_source_stale": {
         "rows": 1,
@@ -37,6 +33,10 @@
       "programs_tool_gap": {
         "rows": 10,
         "frees": 1307
+      },
+      "outline_reread": {
+        "rows": 59,
+        "frees": 8683
       },
       "outline_source_found": {
         "rows": 6,
@@ -452,6 +452,34 @@
     },
     {
       "kind": "outline_source",
+      "college": "Pasadena City College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "the census recorded sign_in at login.microsoftonline.com",
+      "found_on": "2026-12-14",
+      "path_state": "blocked",
+      "frees": {
+        "n": 1498,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+      "recheck_on": "2026-12-21",
+      "owner": "COBI (the source hunt: the site blocks our reader)",
+      "pillar": "Collect",
+      "examples": [
+        "ABE 3001",
+        "ABE 3002",
+        "ACCT 001A"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_source|Pasadena City College"
+    },
+    {
+      "kind": "outline_source",
       "college": "Fullerton College",
       "source": "Course outlines (SLOs and objectives)",
       "reason": "the census found no course outline system",
@@ -505,33 +533,6 @@
         "No source"
       ],
       "key": "outline_source|Santa Monica College"
-    },
-    {
-      "kind": "outline_reread",
-      "college": "Pasadena City College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the census recorded sign_in at login.microsoftonline.com",
-      "found_on": "2026-12-14",
-      "frees": {
-        "n": 1318,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-21",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ABE 3001",
-        "ABE 3002",
-        "ACCT 001A"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|Pasadena City College"
     },
     {
       "area": "programs",
