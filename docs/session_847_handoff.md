@@ -227,4 +227,4 @@ For the next firing: merge follows COBIx's read of #5184; then build the guarded
 
 Checkpoint, light: the lint ran; two `cpl_memory` rows (`f-wrapped-outcome-lines-join-two-hosts-s847n`, `f-collection-paths-registry-30-records-behind-s847n`); no lane's state moved; no vault note. Let go: this firing held no PR subscription, no check-in and no artifact watch.
 
-Mode: single (3 programs ready, floor 25; 0 outline hosts at 400 pages; 115 hunt rows past date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 12:12-13:20 UTC. Collected: 0/0 program rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5184 @ 50053b75. Hunt rows added: 0.
+Mode: single (3 programs ready, floor 25; 0 outline hosts at 400 pages; 115 hunt rows past date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 12:12-12:50 UTC. Collected: 0/0 program rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5184 @ 50053b75. Hunt rows added: 0.
