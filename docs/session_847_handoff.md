@@ -94,3 +94,30 @@ For the next firing: load Glendale (pull the branch, standing test, dry run, PR,
 Checkpoint, light: no vault note (a night firing writes none; the vault's rule of Dec 19), and `kb/README.md`, the Pipeline tab and the roadmap rows were not touched. Let go: this firing held no PR subscription, no check-in and no artifact watch.
 
 Mode: single (3 programs ready, floor 25; 0 outline hosts at 400 pages; 167 hunt rows past date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 06:12-07:05 UTC. Collected: 0/0 program rows; outline rows 7; contacts 4 new. Substantive PRs merged: 5 (#5168, #5169, #5167, #5170, #5171); this section's #5172 was in CI at the end. Waiting on COBIx: none. Hunt rows added: 2.
+
+**The 07:12Z firing** (lock `S847n 2026-12-20T07:12Z`, taken fresh and released at the end). No session was live at 07:13Z: no PR was open and the runs in flight were `main`'s own. Dashboard: run 50593312536 succeeded and pushed *Daily dashboard update, 2026-12-20* to `main` at 07:24Z, so Dec 20 UTC has its good run and nothing more was dispatched.
+
+Mode: one session, tail mode. Programs ready to read 3 (floor 25; 30 wait on a reader change); no outline run was left to send (the UTC day's read and Glendale's were both used); Saturday in Pacific, so no rotation.
+
+Work, in order:
+- **Glendale's outlines are live (step 11).** On `claude/s847n-glendale-guest-read`: read 50590492013 finished at 07:04Z (1,474 listed, 1,473 read, 1 unread; 1,469 rows, 1,462 with SLOs, 1,464 with objectives). Standing test 30 of 30 and the dry run (2,926 rows, 7 courses skipped with reasons, 0 held back), then `.load`. Load 50595551873 inserted 2,926 and kept 0. Live at 07:20Z: 1,459 SLO rows and 1,461 objective rows under Glendale Community College; six rows flagged `tenant_college_differs` under Diablo Valley, East Los Angeles and Pasadena City, kept; 143,676 in the table (140,750 before). **#5174** (add-only load, low-risk): ready, `test` running at the end; the merge workflow takes it on green. It was held as a draft for four minutes so its merge could not collide with the dashboard run's push, as the first dashboard run did. Undo: the receipt's `rollback` line (`kb/receipts/course_outcomes_elumen_glendale_50595551873.json`).
+- **The Programs hunt rows due Dec 20, each read.** The anon timeouts row: edge logs from 12:35Z Dec 19 (after #5121's indexes) to 07:20Z show no HTTP 500 on `program_requirement_records` or `coci_college_programs`; the slowest anon read ran 2,517 ms of the 3,000 ms limit; the nightly click-through, which made the failures before the indexes, has not opened the Programs List since, so the row waits one more night. San Jose City 18738: the filed capture names one page for the title (the Level 1 page), so the pin reads right and rule A refuses it on the department that opens the page title; the matcher change is not built. The other five need a change to the reread's keep step or the PDF window, and none was made since Dec 13; no reread and no paid read was sent.
+- **Not taken:** the UI pass (`scripts/ui_pass.py --next` names Sierra, last pass Nov 12); the Library, Exhibits rules and re-analysis requests were read at 06:27Z by the firing before and not read again.
+
+Hunt rows:
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-elumen-guest-glendale` (closed) | Loaded, on the live SELECT | Sky, as Sam's eLumen delegate | closed |
+| `hunt-courses-glendale-guest-read-leftovers-s847n` (new) | 1 course unread, 5 outlines with no SLO parsed, 428 courses with no state code match | Sky (Courses) | Dec 27 |
+| `hunt-programs-anon-reads-of-program-records-time-out-s836n` | No 500 since the indexes; waits on the nightly click-through | Sky (Programs) | Dec 21 |
+| `hunt-programs-sjcc-18738-only-refused-s796n` | The matcher change for a title that opens with its department | Sky (Programs) | Dec 27 |
+| `hunt-programs-hancock-12129-30363-rereads-held-s803n`, `hunt-programs-berkeley-city-37797-reread-held-s803n` | Keep-better still carries no filed gap or confidence | Sky (Programs) | Dec 27 |
+| `hunt-programs-compton-three-lookup-reads-empty-s803n`, `hunt-programs-cerro-coso-30793-42678-read-empty-s803n` | The PDF window still opens off the program's section | Sky (Programs) | Dec 27 |
+| `hunt-programs-berkeley-city-19976-holds-cal-getc-page-s803n` | No page read names 19976 | Sky (Programs) | Dec 27 |
+
+For the next firing: confirm #5174 merged (fix its `test` if red); Coalinga's full guest read is the first outline run of Dec 21 UTC; the 156 of 231 hunt rows at or past their recheck date, Sky (Programs) first.
+
+Checkpoint, light: the lint ran (its two findings, a word in `pipeline_reference.md` and the lane `map-users-student-contact` this handoff does not name, predate this firing); the harvest lane and the hunt rows are in #5174; two `cpl_memory` rows (`m-glendale-guest-outlines-loaded-s847n`, `f-programs-list-anon-500s-zero-after-indexes-s847n`); no vault note. Let go: this firing held no PR subscription, no check-in and no artifact watch.
+
+Mode: single (3 programs ready, floor 25; 0 outline hosts at 400 pages; 156 hunt rows past date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 07:12-07:35 UTC. Collected: 0/0 program rows; outline rows 2,926. Substantive PRs merged: 0 (#5174 ready, in CI). Waiting on COBIx: none. Hunt rows added: 1.
