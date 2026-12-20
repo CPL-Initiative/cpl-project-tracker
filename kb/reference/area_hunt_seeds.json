@@ -1883,7 +1883,7 @@
     "21959"
    ],
    "found_on": "2026-12-03",
-   "recheck_on": "2026-12-05",
+   "recheck_on": "2026-12-27",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 29,
@@ -1896,7 +1896,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
+   "recheck_note": "S847n, 2026-12-20 (the 08:12Z firing), live read of program_requirement_records at 08:15Z against the pins kb/_item1_round.py a_pins lists on main: 22 of College of Marin's 29 pinned programs hold a live record with course blocks (newest load Dec 16), so the pins were tried. Seven hold none: 03367, 03399, 03404, 03415, 03416, 07633, 07660. The row now stands for those seven; no capture was sent tonight (tail mode: 3 programs ready, floor 25)."
   },
   {
    "area": "programs",
@@ -1912,7 +1913,7 @@
     "18738"
    ],
    "found_on": "2026-12-03",
-   "recheck_on": "2026-12-05",
+   "recheck_on": "2026-12-27",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 13,
@@ -1925,7 +1926,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
+   "recheck_note": "S847n, 2026-12-20 (the 08:12Z firing), live read of program_requirement_records at 08:15Z against the pins kb/_item1_round.py a_pins lists on main: 0 of San Jose City's 13 pinned programs hold a live record (06200, 08863, 10595, 10837, 10838, 11849, 14894, 15113, 18738, 18920, 22235, 22236, 22238). Unchanged since Dec 3. 18738 waits on the matcher change for a title that opens with its department (hunt-programs-sjcc-18738-only-refused-s796n); the other 12 pins were not read again tonight."
   },
   {
    "area": "programs",
@@ -1941,7 +1943,7 @@
     "Victor Valley 04942"
    ],
    "found_on": "2026-12-03",
-   "recheck_on": "2026-12-05",
+   "recheck_on": "2026-12-27",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 0,
@@ -1954,7 +1956,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
+   "recheck_note": "S847n, 2026-12-20 (the 08:12Z firing), live read of program_requirement_records at 08:15Z against the pins kb/_item1_round.py a_pins lists on main: Allan Hancock 14 of 20 live (05844 loaded Dec 15; none for 07181, 09515, 10151, 15599, 15600, 45033); Bakersfield 9 of 9 live, 8 with course blocks; Victor Valley 14 of 17 live (none for 04942, 07532, 10798); Napa Valley 2 of 7 live (none for 03686, 03698, 19943, 19947, 35806; 19942 is not among the pins). 14 pinned programs at the four colleges hold no record."
   },
   {
    "area": "programs",
@@ -1969,7 +1972,7 @@
     "46464 Nursing 2.0"
    ],
    "found_on": "2026-12-03",
-   "recheck_on": "2026-12-05",
+   "recheck_on": "2026-12-27",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 2,
@@ -1982,7 +1985,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
+   "recheck_note": "S847n, 2026-12-20 (the 08:12Z firing), live read of program_requirement_records at 08:15Z against the pins kb/_item1_round.py a_pins lists on main: unchanged. 06362 Nursing A.S. still holds the record read from the Nursing 2.0 page (run 47076021007, loaded Dec 3, flagged places_none_of_list); 46464 Nursing 2.0 holds no record and the state lists it as Approved, not Active. All six Cabrillo pins hold a live record."
   },
   {
    "area": "programs",
@@ -1998,7 +2002,7 @@
     "Victor Valley 07595"
    ],
    "found_on": "2026-12-03",
-   "recheck_on": "2026-12-05",
+   "recheck_on": "2026-12-27",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 4,
@@ -2011,7 +2015,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
+   "recheck_note": "S847n, 2026-12-20 (the 08:12Z firing), live read of program_requirement_records at 08:15Z against the pins kb/_item1_round.py a_pins lists on main: unchanged. Bakersfield 02090, Napa Valley 03685 and Victor Valley 07595 each still hold a record with no course block, loaded Dec 3, flagged places_none_of_list."
   },
   {
    "area": "programs",
@@ -2027,7 +2032,7 @@
     "Victor Valley 33025 Geography A.A.-T"
    ],
    "found_on": "2026-12-03",
-   "recheck_on": "2026-12-05",
+   "recheck_on": "2026-12-27",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 4,
@@ -2040,7 +2045,8 @@
     "No source"
    ],
    "pillar": "Build",
-   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
+   "recheck_note": "S847n, 2026-12-20 (the 08:12Z firing), live read of program_requirement_records at 08:15Z against the pins kb/_item1_round.py a_pins lists on main: unchanged. Allan Hancock 43479, Fresno City 30874, Victor Valley 33025 and Mt. San Antonio 22161 each still hold the Dec 3 record flagged places_none_of_list (33025 and 22161 with no course block). Victor Valley carries five such records among its 17 pins."
   },
   {
    "area": "programs",
@@ -2055,7 +2061,7 @@
     "Butte (1 pin)"
    ],
    "found_on": "2026-12-03",
-   "recheck_on": "2026-12-05",
+   "recheck_on": "2026-12-27",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 4,
@@ -2068,7 +2074,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
+   "recheck_note": "S847n, 2026-12-20 (the 08:12Z firing), live read of program_requirement_records at 08:15Z against the pins kb/_item1_round.py a_pins lists on main: Pasadena City 19 of 24 pinned programs hold a live record with course blocks (newest load Dec 16; none for 10335, 32764, 33408, 33409, 33414); Butte 0 of 10 (01320, 01321, 01339, 01343, 01357, 01363, 07259, 11137, 17935, 18988). Pasadena's part is mostly done; Butte's is unchanged."
   },
   {
    "area": "programs",
