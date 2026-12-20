@@ -54,9 +54,9 @@ function chromiumPath() {
 }
 const num = (s) => { const m = /(\d[\d,]*)/.exec(String(s || "")); return m ? Number(m[1].replace(/,/g, "")) : null; };
 
-/* The two Commons views with List links (#3533): the CPL Commons front page at the bare #commons, and the earlier
-   first view, with its "Waiting on a person" fold, at #commons/details. Each view's links are walked from that view. */
-const VIEWS = [{ hash: "#commons", ready: "#cmf-jobs-h" }, { hash: "#commons/details", ready: "#cmn-queue-h" }];
+/* The Commons view with List links: the CPL Commons front page at the bare #commons. Wave 1 item 6 retired the
+   earlier first view at #commons/details; a bookmark of that hash redirects here. */
+const VIEWS = [{ hash: "#commons", ready: "#cmf-jobs-h" }];
 async function openCommons(ctx, base, view) {
   view = view || VIEWS[0];
   const page = await ctx.newPage();

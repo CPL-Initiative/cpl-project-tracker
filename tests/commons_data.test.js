@@ -177,12 +177,12 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   const g = load("#collect/gaps");
   await g.M.boot(); await settle();
   check("address 4 ⭐: #collect/gaps opens the gaps list", tile(g, "gaps").getAttribute("aria-pressed") === "true" && rows(g).length === 2 && reported(g) === "commons/collect/gaps");
-  /* #3533: the bare #commons is the CPL Commons front page; the earlier first view, with this line, is #commons/details. */
+  /* Wave 1 item 6: #commons/details is retired and redirects to the front page. */
   g.w.history.replaceState(null, "", "#commons/details");
   g.w.dispatchEvent(new g.w.CustomEvent("cpl-tab-activated", { detail: { tab: "commons" } }));
   await settle();
-  check("address 5: a later visit on #commons/details draws the earlier first view, with the line that opens the dashboard",
-    !g.d.querySelector("#cdd-h") && g.d.querySelector('#cmn-data-line a[href="#collect"]') && reported(g) === "commons/details");
+  check("address 5: a later visit on #commons/details redirects to the front page",
+    !g.d.querySelector("#cdd-h") && g.w.location.hash === "#commons" && reported(g) === "commons");
   g.w.dispatchEvent(new g.w.CustomEvent("cpl-tab-activated", { detail: { tab: "other" } }));
   g.w.history.replaceState(null, "", "#collect");
   g.w.dispatchEvent(new g.w.CustomEvent("cpl-tab-activated", { detail: { tab: "commons" } }));

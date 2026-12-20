@@ -165,16 +165,14 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   await folded.M.boot(); await settle();
   check("(C) once the fold lands the the Jobs list link goes", !heldRank(folded));
 
-  // ── (A) the details view ──
+  // ── (A) the retired details view redirects; the decision record stays ──
   const dv = load("#commons/details");
   await dv.M.boot(); await settle();
-  const next = dv.d.getElementById("cmn-next-sec"), band = dv.d.querySelector(".cmn-band");
-  check("(A) ⭐ the details view never offers the slash ruling as Your next batch, even from a status file that still lists it", !next || !/slash/i.test(txt(next)));
-  check("(A) ⭐ nor as a decision that waits on you", !band || !/slash/i.test(txt(band)));
-  check("(A) the band leads with the college wording rule", band && /^Common Credit Recommendations: The college wording rule/.test(txt(band.querySelector("li"))));
-  const exCard = dv.d.querySelector('.cmn-card[data-card="exhibit"]');
-  check("(A) ⭐ Common Exhibits carries no the Jobs list pill and no Your decision line", exCard && exCard.getAttribute("data-kind") !== "needs"
-    && txt(exCard.querySelector(".cmn-pill")) !== "the Jobs list" && !exCard.querySelector(".cmn-card-ask"));
+  check("(A) ⭐ a bookmarked #commons/details redirects to the front page", dv.w.location.hash === "#commons" && txt(dv.d.querySelector("#cmf-h")) === "CPL Commons");
+  check("(A) ⭐ the redirected page never offers the slash ruling as a waiting decision", !/slash/i.test(txt(dv.d.getElementById("cmf-jobs") || dv.d.getElementById("commons-root"))));
+  check("(A) the college wording rule still leads the Jobs list after the redirect",
+    (dv.d.querySelector("#cmf-jobs-list > li[data-todo]") || { getAttribute: () => "" }).getAttribute("data-todo") === WORDING);
+  check("(A) ⭐ the retired details view draws no earlier-first-view cards", !dv.d.querySelector('.cmn-card[data-card="exhibit"]') && !dv.d.getElementById("cmn-next-sec"));
   const first = dv.M.decisions(STALE, { exhibit: { Q: runLog("exhibit") }, cr: { Q: runLog("cr") }, course: { Q: runLog("course") }, subjects: { Q: runLog("subjects") } });
   check("(A) ⭐ one decisions list: the front page's decision links are decisions()'s open list, in its order",
     Array.from(decList).map((li) => li.getAttribute("data-todo") || "").join("|") === first.open.map((x) => x.call.todo_id || "").join("|"));
