@@ -121,3 +121,30 @@ For the next firing: confirm #5174 merged (fix its `test` if red); Coalinga's fu
 Checkpoint, light: the lint ran (its two findings, a word in `pipeline_reference.md` and the lane `map-users-student-contact` this handoff does not name, predate this firing); the harvest lane and the hunt rows are in #5174; two `cpl_memory` rows (`m-glendale-guest-outlines-loaded-s847n`, `f-programs-list-anon-500s-zero-after-indexes-s847n`); no vault note. Let go: this firing held no PR subscription, no check-in and no artifact watch.
 
 Mode: single (3 programs ready, floor 25; 0 outline hosts at 400 pages; 156 hunt rows past date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 07:12-07:35 UTC. Collected: 0/0 program rows; outline rows 2,926. Substantive PRs merged: 0 (#5174 ready, in CI). Waiting on COBIx: none. Hunt rows added: 1.
+
+**The 08:12Z firing** (lock `S847n 2026-12-20T08:12Z`, taken fresh and released at the end). No session was live at 08:13Z: no PR was open (#5174 and #5175 had merged) and the runs in flight were `main`'s own. Dec 20 UTC already had its good dashboard run, so nothing was dispatched.
+
+Mode: one session, tail mode. Programs ready to read 3 (census of 07:24Z; floor 25; 30 wait on a reader change), so no capture and no paid read; the UTC day's outline runs were both used; Saturday in Pacific, so no rotation. 156 of 231 hunt rows were at or past their recheck date.
+
+Work, in order:
+- **The seven oldest Programs hunt rows, each rechecked on one live read** (`program_requirement_records` at 08:15Z against the pins `kb/_item1_round.py` `a_pins` lists on `main`). College of Marin 22 of 29 pinned programs hold a record (the row said none was tried; it now stands for seven); Pasadena City 19 of 24; Allan Hancock 14 of 20; Bakersfield 9 of 9; Cabrillo 6 of 6; Victor Valley 14 of 17; Napa Valley 2 of 7; San Jose City 0 of 13 and Butte 0 of 10, both unchanged since Dec 3. Nine of those records are flagged `places_none_of_list`. No row closed; each carries its count and the control numbers with no record.
+- **The UI pass (Sierra, last pass Nov 12).** `npm run a11y` passes on all six Sierra targets (arriving, who, asking; light and dark; nine widths each), no finding. First Light: every hex value in `sierra.css` is a token definition; `sierra.js` draws the Whitney mark's ridge and summit in a raw `#fff` on the navy roundel, left as the mark's own ink. Recorded in `kb/ui_pass_ledger.json`; nothing fixed.
+- **Not taken:** the Library, Exhibits rules and re-analysis requests (read at 06:27Z and not read again); the Dec 8 to Dec 16 Programs hunt rows.
+
+Hunt rows:
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-i1read-marin-pins-untried` | 22 of 29 live; seven hold no record (03367, 03399, 03404, 03415, 03416, 07633, 07660) | Sky (Programs) | Dec 27 |
+| `hunt-programs-i1read-sanjosecity-no-text` | 0 of 13 live, unchanged | Sky (Programs) | Dec 27 |
+| `hunt-programs-i1read-pins-no-text` | 14 pinned programs at four colleges hold no record | Sky (Programs) | Dec 27 |
+| `hunt-programs-i1read-cabrillo-06362` | Unchanged; the state lists 46464 as Approved | Sky (Programs) | Dec 27 |
+| `hunt-programs-i1read-empty-block-records` | Three records still hold no course block | Sky (Programs) | Dec 27 |
+| `hunt-programs-i1read-own-page-places-none` | Four records still flagged | Sky (Programs) | Dec 27 |
+| `hunt-programs-i1read-pasadena-butte-nothing-to-send` | Pasadena City 19 of 24 live; Butte 0 of 10 | Sky (Programs) | Dec 27 |
+
+For the next firing: Coalinga's full guest read is the first outline run of Dec 21 UTC; the 149 of 231 hunt rows at or past their recheck date, the Dec 8 Programs rows first; in a local run of the a11y check, `axe-core` installs beside the repo and `NODE_PATH` names it with the preinstalled Playwright (the repo has no lock file, so `npm ci` refuses).
+
+Checkpoint, light: the lint ran; one `cpl_memory` row (`f-item1-pins-live-count-nine-colleges-s847n`); no lane's state moved; no vault note. Let go: this firing held no PR subscription, no check-in and no artifact watch.
+
+Mode: single (3 programs ready, floor 25; 0 outline hosts at 400 pages; 156 hunt rows past date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 08:12-08:40 UTC. Collected: 0/0 program rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0.

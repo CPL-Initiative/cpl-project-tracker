@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1758,
-    "bytes": 21052593,
+    "bytes": 21062576,
     "over_budget": 11,
     "handoff_max": 847,
     "always_loaded_files": 1,
@@ -46,26 +46,25 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 597329,
+        "bytes": 598680,
         "over": 6
       },
       "handoff": {
         "files": 796,
-        "bytes": 6722943,
+        "bytes": 6731575,
         "over": 1
       }
     },
     "by_rule": {
       "oversized_doc": 11,
       "house_voice": 1,
-      "vault_heavy_path": 123,
-      "checkpoint_overdue": 1
+      "vault_heavy_path": 124
     },
     "vault": {
-      "files": 35365,
-      "bytes": 2064449539,
-      "heavy_bytes": 1406138044,
-      "heavy_share": 0.681,
+      "files": 35396,
+      "bytes": 2070476544,
+      "heavy_bytes": 1411053904,
+      "heavy_share": 0.682,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
         "cpl-project-tracker/kb/regional_cpl_out",
@@ -141,6 +140,7 @@
         "cpl-project-tracker/tools/first_light_candidates.json",
         "cpl-project-tracker/credential_reference_data.js",
         "cpl-project-tracker/prototype/ccr_universe_members.json",
+        "cpl-project-tracker/kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json",
         "cpl-project-tracker/kb/course_outcomes/elumen_marin/read_46312672023_p1of1.json",
         "cpl-project-tracker/unified_courses_index.js",
         "cpl-project-tracker/kb/cr_reference_worklist.json",
@@ -289,13 +289,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 21008,
+        "bytes": 21600,
         "limit": 20000,
         "lane": "roadmap_lane",
-        "over_by": 1008,
-        "ratio": 1.05
+        "over_by": 1600,
+        "ratio": 1.08
       },
-      "message": "21,008 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "message": "21,600 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/program-requirements-harvest.md"
     },
     {
@@ -374,10 +374,10 @@
       "fixable": false,
       "path": "kb/unclassified_fold",
       "detail": {
-        "bytes": 74633378,
+        "bytes": 75808996,
         "kind": "dir"
       },
-      "message": "directory totals 74,633,378 B inside the vault"
+      "message": "directory totals 75,808,996 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -484,10 +484,10 @@
       "fixable": false,
       "path": "kb/status/commons_data_programs",
       "detail": {
-        "bytes": 10271265,
+        "bytes": 10276985,
         "kind": "dir"
       },
-      "message": "directory totals 10,271,265 B inside the vault"
+      "message": "directory totals 10,276,985 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -694,10 +694,10 @@
       "fixable": false,
       "path": "statewide_data.js",
       "detail": {
-        "bytes": 13934178,
+        "bytes": 13934208,
         "kind": "file"
       },
-      "message": "13,934,178 B single file inside the vault"
+      "message": "13,934,208 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -774,10 +774,10 @@
       "fixable": false,
       "path": "unified_courses_data.js",
       "detail": {
-        "bytes": 10020560,
+        "bytes": 10020619,
         "kind": "file"
       },
-      "message": "10,020,560 B single file inside the vault"
+      "message": "10,020,619 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -884,10 +884,10 @@
       "fixable": false,
       "path": "exports/unified_courses.xlsx",
       "detail": {
-        "bytes": 6738241,
+        "bytes": 6738970,
         "kind": "file"
       },
-      "message": "6,738,241 B single file inside the vault"
+      "message": "6,738,970 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -924,10 +924,10 @@
       "fixable": false,
       "path": "kb/it_ai_credential_catalog.json",
       "detail": {
-        "bytes": 5382676,
+        "bytes": 5387134,
         "kind": "file"
       },
-      "message": "5,382,676 B single file inside the vault"
+      "message": "5,387,134 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1074,10 +1074,10 @@
       "fixable": false,
       "path": "credential_reference_data.js",
       "detail": {
-        "bytes": 3972073,
+        "bytes": 3972115,
         "kind": "file"
       },
-      "message": "3,972,073 B single file inside the vault"
+      "message": "3,972,115 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1088,6 +1088,16 @@
         "kind": "file"
       },
       "message": "3,846,266 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
+      "path": "kb/course_outcomes/elumen_glendale/read_50590492013_p1of1.json",
+      "detail": {
+        "bytes": 3733526,
+        "kind": "file"
+      },
+      "message": "3,733,526 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1114,20 +1124,20 @@
       "fixable": false,
       "path": "kb/cr_reference_worklist.json",
       "detail": {
-        "bytes": 3585174,
+        "bytes": 3585262,
         "kind": "file"
       },
-      "message": "3,585,174 B single file inside the vault"
+      "message": "3,585,262 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
       "fixable": false,
       "path": "unified_courses_suggestions.js",
       "detail": {
-        "bytes": 3494975,
+        "bytes": 3490536,
         "kind": "file"
       },
-      "message": "3,494,975 B single file inside the vault"
+      "message": "3,490,536 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1204,10 +1214,10 @@
       "fixable": false,
       "path": "kb/exhibit_audit/latest.json",
       "detail": {
-        "bytes": 2731509,
+        "bytes": 2731538,
         "kind": "file"
       },
-      "message": "2,731,509 B single file inside the vault"
+      "message": "2,731,538 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1578,17 +1588,6 @@
         "kind": "file"
       },
       "message": "2,008,182 B single file inside the vault"
-    },
-    {
-      "rule": "checkpoint_overdue",
-      "fixable": false,
-      "path": "docs/session_847_handoff.md",
-      "detail": {
-        "commits_since": 8,
-        "budget": 6,
-        "handoff": "session_847_handoff.md"
-      },
-      "message": "8 commit(s) have landed since `docs/session_847_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
     }
   ]
 }

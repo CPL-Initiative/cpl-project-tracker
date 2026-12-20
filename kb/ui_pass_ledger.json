@@ -6,8 +6,8 @@
    "name": "Sierra",
    "page": "sierra/index.html",
    "audience": "public",
-   "last": "2026-11-12",
-   "outcome": "S641: a11y passes all six Sierra targets (arriving, first Ask, conversation; light and dark), before and after. First Light (library look): every hex sits in a :root token block, type matches the library's tokens (Inter, Georgia), no rendered glyph. Fixed: sierra.css's theme comment said the OS picks dark under a media query; the page is light by default and dark only by choice. Kept: the Whitney roundel's fixed white paint (a brand mark, shared with cpl_chat.js, same in both themes). Wiring not checked: both datasets (cpl-chat, sierra_feedback_upsert) need live Supabase."
+   "last": "2026-12-20",
+   "outcome": "S847n, 2026-12-20: npm run a11y passes on all six Sierra targets (arriving, who, asking; light and dark; 9 widths each; axe-core 4.10.2), no finding. Wiring: her two datasets (the cpl-chat function and the feedback RPC) print no figure on her page, so nothing to compare on screen. First Light: sierra.css holds 47 hex values, all token definitions; sierra.js draws the Whitney mark's ridge and summit in a raw #fff on the navy roundel (two attributes), left as the mark's own ink. Nothing fixed."
   },
   {
    "id": "veteran-sprint-map",
