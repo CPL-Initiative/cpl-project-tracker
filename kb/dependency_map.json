@@ -3,11 +3,11 @@
  "stats": {
   "supabase_tables": 539,
   "rpcs": 74,
-  "edge_functions": 17,
-  "file_datasets": 1788,
+  "edge_functions": 16,
+  "file_datasets": 1792,
   "external_services": 216,
-  "consumers": 869,
-  "workflows": 88,
+  "consumers": 868,
+  "workflows": 87,
   "data_js_files": 73,
   "tabs": 42
  },
@@ -150,16 +150,6 @@
    "producers": [
     {
      "by": "file:chatbox/supabase/functions/cpl-news-harvest/index.ts",
-     "how": "source"
-    }
-   ],
-   "main_committers": []
-  },
-  "edgefn:docket-process": {
-   "consumers": [],
-   "producers": [
-    {
-     "by": "file:chatbox/supabase/functions/docket-process/index.ts",
      "how": "source"
     }
    ],
@@ -700,13 +690,6 @@
   },
   "external:api.github.com/repos/": {
    "consumers": [
-    {
-     "id": "edgefn:docket-process",
-     "kind": "edgefn",
-     "direction": "read",
-     "how": "url",
-     "line": 84
-    },
     {
      "id": "edgefn:handover-try-link",
      "kind": "edgefn",
@@ -1374,13 +1357,6 @@
      "line": 48
     },
     {
-     "id": "edgefn:docket-process",
-     "kind": "edgefn",
-     "direction": "read",
-     "how": "url",
-     "line": 39
-    },
-    {
      "id": "edgefn:funding-door",
      "kind": "edgefn",
      "direction": "read",
@@ -1420,7 +1396,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1965
+     "line": 1983
     },
     {
      "id": "module:admin.js",
@@ -2204,7 +2180,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2626
+     "line": 2644
     }
    ],
    "main_committers": []
@@ -2274,7 +2250,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1695,
+     "line": 1447,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -2906,7 +2882,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1530
+     "line": 1548
     }
    ],
    "main_committers": []
@@ -2925,7 +2901,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1875
+     "line": 1893
     },
     {
      "id": "module:college_briefing.js",
@@ -3743,7 +3719,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1976
+     "line": 1994
     },
     {
      "id": "module:dashboard_filters.js",
@@ -5066,7 +5042,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1924
+     "line": 1942
     },
     {
      "id": "module:cip_crosswalk.js",
@@ -5238,7 +5214,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2290
+     "line": 2308
     }
    ],
    "main_committers": []
@@ -6816,7 +6792,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 2174
+     "line": 2192
     },
     {
      "id": "module:admin.js",
@@ -7803,7 +7779,24 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1012,
+     "line": 756,
+     "tabs": [
+      "coci-lookup",
+      "commons"
+     ]
+    }
+   ],
+   "served": true,
+   "main_committers": []
+  },
+  "file:commons_assist.js": {
+   "consumers": [
+    {
+     "id": "module:commons_canonical_lists.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "literal",
+     "line": 1716,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -7833,7 +7826,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1026,
+     "line": 770,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -7850,7 +7843,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1245,
+     "line": 1003,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -7867,7 +7860,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1051,
+     "line": 795,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -8112,6 +8105,23 @@
    "served": true,
    "main_committers": []
   },
+  "file:commons_save.js": {
+   "consumers": [
+    {
+     "id": "module:commons_canonical_lists.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "literal",
+     "line": 390,
+     "tabs": [
+      "coci-lookup",
+      "commons"
+     ]
+    }
+   ],
+   "served": true,
+   "main_committers": []
+  },
   "file:commons_subjects.js": {
    "consumers": [
     {
@@ -8119,7 +8129,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1034,
+     "line": 778,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -8375,7 +8385,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2565
+     "line": 2583
     },
     {
      "id": "module:college_briefing.js",
@@ -8588,7 +8598,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 1590
+     "line": 1608
     },
     {
      "id": "module:cpl_funding.js",
@@ -9570,7 +9580,20 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1294
+     "line": 1292
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:docs/memory/cpl_memory.md": {
+   "consumers": [
+    {
+     "id": "script:kb/_build_cpl_memory_doc.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 42
     }
    ],
    "served": false,
@@ -11245,19 +11268,6 @@
    "served": true,
    "main_committers": []
   },
-  "file:kb": {
-   "consumers": [],
-   "producers": [
-    {
-     "by": "workflow:docket-process.yml",
-     "how": "commit-to-main"
-    }
-   ],
-   "served": false,
-   "main_committers": [
-    "workflow:docket-process.yml"
-   ]
-  },
   "file:kb-portal/app.js": {
    "consumers": [
     {
@@ -12595,19 +12605,6 @@
    "consumers": [
     {
      "id": "workflow:college-page-read.yml",
-     "kind": "workflow",
-     "direction": "run",
-     "how": "yaml",
-     "line": 0
-    }
-   ],
-   "served": false,
-   "main_committers": []
-  },
-  "file:kb/_docket_process.py": {
-   "consumers": [
-    {
-     "id": "workflow:docket-process.yml",
      "kind": "workflow",
      "direction": "run",
      "how": "yaml",
@@ -19622,7 +19619,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 626
+     "line": 624
     },
     {
      "id": "script:kb/_build_local_subject_recommendations.py",
@@ -24474,7 +24471,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 627
+     "line": 625
     },
     {
      "id": "script:kb/_seed_authority_codes.py",
@@ -26560,7 +26557,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 628
+     "line": 626
     },
     {
      "id": "script:kb/_build_crosslist_decision_sheet.py",
@@ -29267,6 +29264,19 @@
      "direction": "read",
      "how": "literal",
      "line": 72
+    }
+   ],
+   "served": true,
+   "main_committers": []
+  },
+  "file:kb/title_abbreviations.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_build_cr_reference.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 182
     }
    ],
    "served": true,
@@ -36137,6 +36147,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/cpl_memory_doc_build_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/cpl_memory_insert_caps_test.py": {
    "consumers": [
     {
@@ -41580,6 +41603,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/sam_rulings_parity_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/scope_remint_dryrun_test.py": {
    "consumers": [
     {
@@ -43215,7 +43251,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 481,
+     "line": 591,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -45272,7 +45308,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 1436,
+     "line": 1194,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -72635,28 +72671,6 @@
      ]
     },
     {
-     "id": "module:commons.js",
-     "kind": "module",
-     "direction": "read",
-     "how": "literal",
-     "line": 930,
-     "tabs": [
-      "coci-lookup",
-      "commons"
-     ]
-    },
-    {
-     "id": "module:commons.js",
-     "kind": "module",
-     "direction": "write",
-     "how": "literal",
-     "line": 913,
-     "tabs": [
-      "coci-lookup",
-      "commons"
-     ]
-    },
-    {
      "id": "module:commons_front.js",
      "kind": "module",
      "direction": "read",
@@ -82738,7 +82752,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 835,
+     "line": 945,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -83784,7 +83798,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1414,
+     "line": 1172,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -100030,22 +100044,6 @@
    "chain": [],
    "urls": []
   },
-  "docket-process.yml": {
-   "name": "Docket process",
-   "crons": [
-    "33 5 * * *"
-   ],
-   "scripts": [
-    "kb/_docket_process.py"
-   ],
-   "adds": [
-    "kb/"
-   ],
-   "push": "main",
-   "deploys": [],
-   "chain": [],
-   "urls": []
-  },
   "esl-sheet-apply.yml": {
    "name": "ESL sheet apply",
    "crons": [],
@@ -100606,6 +100604,8 @@
     "tests/ccr_level_layout_test.py",
     "tests/glyph_sweep_test.py",
     "tests/memory_audit_test.py",
+    "tests/cpl_memory_doc_build_test.py",
+    "tests/sam_rulings_parity_test.py",
     "tests/prefix_fold_dryrun_test.py",
     "tests/prefix_fold_apply_test.py",
     "tests/eths_remint_test.py",
@@ -101925,6 +101925,7 @@
  "unresolved": [
   "chatbox/sync_program_courses.py",
   "commons_ase.js",
+  "commons_assist.js",
   "commons_gather.js",
   "cpl_session.js",
   "cr_progress.js",
