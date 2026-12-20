@@ -1639,6 +1639,11 @@
     if (tab === "subjects") { row.code = row.primary = plan.shown; row.statusRaw = "Settled, confirmed by a person"; }
     else state.curated[rk] = plan.shown;
   }
+  function withHoldCleared(tab, row, plan) {
+    var a = adapterFor(tab);
+    if (!state.held[rowKey(tab, row)]) return plan;
+    return Object.assign({}, plan, { put: (plan.put || []).concat([{ course_id: a.holdKey ? a.holdKey(row) : a.key(row), field: "list_hold", value: "" }]) });
+  }
   function sendPlans(tab, plans) {
     var S = saver(), puts = [], decides = [];
     plans.forEach(function (p) { puts = puts.concat(p.put || []); decides = decides.concat(p.decide || []); });
@@ -1656,6 +1661,10 @@
     rows.forEach(function (r) {
       var plan = kind === "confirm" ? a.confirm(r) : (kind === "edit" ? a.edit(r, text) : a.hold(r, text || ""));
       if (plan.error) { state.msg[rowKey(tab, r)] = plan.error; return; }
+      /* A Confirm or Edit settles a held row, so the same batch files an empty hold for this person. The newest
+         person's hold is the one that counts and an empty one reads as no hold, so the row stops showing held
+         on the next load even when someone else held it, and nothing is deleted. */
+      if (kind !== "hold") plan = withHoldCleared(tab, r, plan);
       plans.push(plan); keep.push(r);
     });
     if (!plans.length) { paint(); return Promise.resolve(); }
@@ -1753,6 +1762,7 @@
     var a = adapterFor(tab), r = m.item, rk = rowKey(tab, r);
     var plan = kind === "accept" ? a.confirm(r) : (kind === "change" ? a.edit(r, text) : a.hold(r, text || "held"));
     if (plan.error) { st.msg = plan.error; paint(); return Promise.resolve(); }
+    if (kind !== "hold") plan = withHoldCleared(tab, r, plan);
     var before = { code: r.code, primary: r.primary, statusRaw: r.statusRaw, curated: state.curated[rk], held: state.held[rk] };
     st.busy = true; st.msg = "Saving…"; paint();
     return sendPlans(tab, [plan]).then(function (res) {
@@ -1805,6 +1815,8 @@
       st.busy = false;
       if (!res.ok) { st.msg = refusalText(res); paint(); return; }
       st.log.pop();
+      /* The save cleared a hold (withHoldCleared), so Undo files that hold again under this person. */
+      if (e.kind !== "hold" && e.before && e.before.held) saver().put([saver().holdRow(a.holdKey ? a.holdKey(r) : a.key(r), e.before.held)]);
       if (e.before) { r.code = e.before.code; r.primary = e.before.primary; r.statusRaw = e.before.statusRaw;
         if (e.before.curated) state.curated[rk] = e.before.curated; else delete state.curated[rk];
         if (e.before.held) state.held[rk] = e.before.held; else delete state.held[rk]; }
