@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19",
+  "generated": "2026-12-20",
   "thresholds": {
     "always_loaded": 60000,
     "kb_note": 40000,
@@ -10,10 +10,10 @@
     "other": 150000
   },
   "summary": {
-    "files": 1754,
-    "bytes": 21050142,
+    "files": 1758,
+    "bytes": 21061093,
     "over_budget": 11,
-    "handoff_max": 845,
+    "handoff_max": 847,
     "always_loaded_files": 1,
     "always_loaded_bytes": 50264,
     "superseded_files": 0,
@@ -25,8 +25,8 @@
         "over": 0
       },
       "other": {
-        "files": 190,
-        "bytes": 7593972,
+        "files": 192,
+        "bytes": 7597637,
         "over": 3
       },
       "index": {
@@ -46,26 +46,24 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 595812,
+        "bytes": 596635,
         "over": 6
       },
       "handoff": {
-        "files": 794,
-        "bytes": 6711344,
+        "files": 796,
+        "bytes": 6717807,
         "over": 1
       }
     },
     "by_rule": {
       "oversized_doc": 11,
       "house_voice": 1,
-      "vault_heavy_path": 124,
-      "checkpoint_overdue": 1,
-      "handoff_drops_active_lane": 1
+      "vault_heavy_path": 124
     },
     "vault": {
-      "files": 35349,
-      "bytes": 2064139184,
-      "heavy_bytes": 1430810244,
+      "files": 35358,
+      "bytes": 2064205656,
+      "heavy_bytes": 1430840137,
       "heavy_share": 0.693,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -239,26 +237,26 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 22413,
+        "bytes": 22382,
         "limit": 20000,
         "lane": "roadmap_lane",
-        "over_by": 2413,
+        "over_by": 2382,
         "ratio": 1.12
       },
-      "message": "22,413 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "message": "22,382 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/common-subjects-reference.md"
     },
     {
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 20767,
+        "bytes": 21621,
         "limit": 20000,
         "lane": "roadmap_lane",
-        "over_by": 767,
-        "ratio": 1.04
+        "over_by": 1621,
+        "ratio": 1.08
       },
-      "message": "20,767 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "message": "21,621 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/commons.md"
     },
     {
@@ -416,10 +414,10 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 24672028,
+        "bytes": 24701921,
         "kind": "dir"
       },
-      "message": "directory totals 24,672,028 B inside the vault"
+      "message": "directory totals 24,701,921 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1590,30 +1588,6 @@
         "kind": "file"
       },
       "message": "2,008,182 B single file inside the vault"
-    },
-    {
-      "rule": "checkpoint_overdue",
-      "fixable": false,
-      "path": "docs/session_845_handoff.md",
-      "detail": {
-        "commits_since": 7,
-        "budget": 6,
-        "handoff": "session_845_handoff.md"
-      },
-      "message": "7 commit(s) have landed since `docs/session_845_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
-    },
-    {
-      "rule": "handoff_drops_active_lane",
-      "fixable": false,
-      "path": "docs/session_845_handoff.md",
-      "detail": {
-        "lanes": [
-          "library",
-          "program-requirements-harvest"
-        ],
-        "days": 7
-      },
-      "message": "`docs/session_845_handoff.md` never names 2 lane(s) worked in the last 7 days that still carry a NEXT: library, program-requirements-harvest. Build the open work from each lane's NEXT line, or say in the handoff why the lane waits (name it by slug). Copying the last handoff's list is how five firings found an empty queue (S583)."
     }
   ]
 }
