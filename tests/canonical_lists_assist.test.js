@@ -1,0 +1,200 @@
+// AI Assist step 1 on #commons/lists (Commons views retirement plan, P0.4b): the lightning round in the sidebar.
+// Guards:
+//   (1) AI Assist on a CR groups like items: shared words AND the same topic family; unlike items stay out;
+//   (2) Accept saves as the signed-in person (never a bot cohort) and files an assist_via row under its own
+//       _ASSIST:: prefix, never under the tab's own key;
+//   (3) Skip writes nothing; Undo after a skip steps back and writes nothing;
+//   (4) Subjects holds the seed alone (no signal); Undo takes back only the reviewer's own code row and the assist_via row;
+//   (5) a CR confirm is never deleted: Undo says to change it with Edit;
+//   (6) Accept the rest shows the values first, then saves them in one batch;
+//   (7) the keys work inside the round (s skips);
+//   (8) if the grouping rules fail to load, the round says so and draws no save control;
+//   (9) Copy prompt hands over the whole group in the LIGHTNING format.
+// Run from repo root: node tests/canonical_lists_assist.test.js
+const fs = require("fs");
+const { JSDOM } = require("jsdom");
+
+const LISTS = fs.readFileSync("commons_canonical_lists.js", "utf8");
+const SAVE = fs.readFileSync("commons_save.js", "utf8");
+const ASSIST = fs.readFileSync("commons_assist.js", "utf8");
+const FOLDS = JSON.parse(fs.readFileSync("kb/title_abbreviations.json", "utf8"));
+const results = [];
+function check(name, cond) { results.push([name, !!cond]); }
+
+const SUBJECTS = { disciplines: {
+  "Ethnic Studies": { canonical_subj4: "", reviewed_by: "", total_mids: 4 },
+  "English": { canonical_subj4: "ENGL", reviewed_by: "slee@cccco.edu", total_mids: 9 }
+} };
+function jsonRes(body, status) {
+  const text = JSON.stringify(body);
+  return { ok: (status || 200) < 300, status: status || 200,
+    headers: { get: function () { return null; } },
+    text: function () { return Promise.resolve(text); }, json: function () { return Promise.resolve(body); } };
+}
+
+function mount(hash, opts) {
+  opts = opts || {};
+  const dom = new JSDOM("<!doctype html><html><head></head><body><div id=\"commons-root\"></div></body></html>",
+    { url: "https://cpl-initiative.github.io/cpl-project-tracker/index.html" + hash, runScripts: "dangerously" });
+  const w = dom.window;
+  const store = {};
+  Object.defineProperty(w, "localStorage", { value: {
+    getItem: function (k) { return k in store ? store[k] : null; },
+    setItem: function (k, v) { store[k] = String(v); }, removeItem: function (k) { delete store[k]; }
+  }, configurable: true });
+  if (opts.phrase) store.cpl_team_pass = "correct-horse";
+  const s = opts.signedIn ? { access_token: "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0In0.signaturevalueextra-long-enough", email: "reviewer@example.edu" } : null;
+  w.CPL_SESSION = {
+    get: function () { return s; }, isFresh: function () { return !!s; },
+    ensureFresh: function () { return Promise.resolve(s); },
+    authHeaders: function (extra) { const h = { apikey: "anon", Authorization: "Bearer " + (s ? s.access_token : "anon") }; for (const k in extra || {}) h[k] = extra[k]; return h; }
+  };
+  w.prompt = function () { return opts.holdNote == null ? "check with faculty" : opts.holdNote; };
+  const writes = [];
+  w.fetch = function (url, init) {
+    const u = String(url), method = (init && init.method) || "GET";
+    if (method !== "GET") {
+      const body = init.body ? JSON.parse(init.body) : null;
+      writes.push({ url: u, method: method, body: body });
+      if (opts.refuse) return Promise.resolve(jsonRes([]));
+      if (method === "DELETE") return Promise.resolve(jsonRes([{ course_id: "x", field: "list_hold" }]));
+      return Promise.resolve(jsonRes(body));
+    }
+    if (/discipline_canonical_subj4\.json/.test(u)) return Promise.resolve(jsonRes(opts.subjects || SUBJECTS));
+    if (/title_abbreviations\.json/.test(u)) return Promise.resolve(opts.noFolds ? jsonRes({}, 404) : jsonRes(FOLDS));
+    if (/kb_curation\?select=course_id,field,value,reviewed_at,reviewer_label/.test(u)) return Promise.resolve(jsonRes(opts.live || []));
+    if (/cr_reference_decisions/.test(u)) return Promise.resolve(jsonRes(opts.crs || []));
+    return Promise.resolve(jsonRes([], 404));
+  };
+  if (opts.loadScript) w.CPL_TABS = { loadScript: opts.loadScript };
+  if (opts.clip) w.navigator.clipboard = { writeText: function (t) { opts.clip.text = t; return Promise.resolve(); } };
+  (opts.noSave ? [LISTS] : [SAVE, ASSIST, LISTS]).forEach(function (src) {
+    const el = w.document.createElement("script");
+    el.textContent = src;
+    w.document.body.appendChild(el);
+  });
+  return { w: w, d: w.document, writes: writes };
+}
+const tick = function () { return new Promise(function (r) { setTimeout(r, 0); }); };
+async function settle() { for (let i = 0; i < 25; i++) await tick(); }
+function button(d, text) {
+  return Array.prototype.filter.call(d.querySelectorAll(".ccl-side button"), function (b) { return b.textContent.trim() === text; })[0];
+}
+async function openCurate(m, tab) {
+  await m.w.CPL_CANONICAL_LISTS.boot(m.d.getElementById("commons-root"), tab);
+  await settle();
+  m.d.querySelector(".ccl-curate").click();
+  await settle();
+}
+
+
+function card(d, text) {
+  return Array.prototype.filter.call(d.querySelectorAll(".ccl-side .ccl-card"), function (c) { return c.textContent.indexOf(text) >= 0; })[0];
+}
+function inCard(c, label) { return Array.prototype.filter.call(c.querySelectorAll("button"), function (b) { return b.textContent.trim() === label; })[0]; }
+function side(d) { return d.querySelector(".ccl-side").textContent; }
+const CRS = [
+  { group_key: "aoj1", canonical: "3 hours in Introduction to Administration of Justice", decision: "deferred", note: "" },
+  { group_key: "aoj2", canonical: "3 semester units in Intro to Admin of Justice", decision: "deferred", note: "" },
+  { group_key: "aoj3", canonical: "3 hours in Administration of Justice", decision: "deferred", note: "" },
+  { group_key: "law1", canonical: "3 hours in Criminal Law", decision: "deferred", note: "" },
+  { group_key: "weld1", canonical: "3 hours in Introduction to Welding", decision: "deferred", note: "" }
+];
+async function openAssist(m, tab, text) {
+  await openCurate(m, tab);
+  inCard(card(m.d, text), "AI Assist").click();
+  await settle();
+}
+
+(async function () {
+  // (1) grouping on CRs
+  let m = mount("#commons/lists/crs", { signedIn: true, crs: CRS });
+  await openAssist(m, "crs", "Introduction to Administration of Justice");
+  let s = side(m.d);
+  check("(1) ⭐ the round opens on the seed and counts the group: the abbreviated twin and the shorter topic join",
+    /3 like items/.test(s) && /Item 1 of 3, the item you started from/.test(s));
+  const pre = m.d.querySelector(".ccl-prompt");
+  m.d.querySelector(".ccl-side").querySelectorAll("button").forEach(function (b) { if (b.textContent === "Copy prompt") b.click(); });
+  await settle();
+  check("(1) unlike items stay out (another topic, or one shared word)", !/Criminal Law/.test(pre.textContent) && !/Welding/.test(pre.textContent));
+
+  // (2) Accept
+  button(m.d, "Accept").click();
+  await settle();
+  const dec = m.writes.filter(function (w) { return /cr_reference_decisions/.test(w.url); })[0];
+  const via = m.writes.filter(function (w) { return /kb_curation/.test(w.url); })[0];
+  check("(2) ⭐ Accept saves the CR as it stands, as the signed-in person",
+    dec && dec.body[0].group_key === "aoj1" && dec.body[0].decision === "confirmed" && dec.body[0].updated_by === "reviewer@example.edu");
+  check("(2) ⭐ the assist_via row sits under _ASSIST::, never under the tab's own key, and carries via and score",
+    via && via.body[0].course_id === "_ASSIST::crs::_CR_LIST::aoj1" && via.body[0].field === "assist_via" &&
+    JSON.parse(via.body[0].value).via === "ai-assist" && JSON.parse(via.body[0].value).score === 100 && via.body[0].reviewer_email === "reviewer@example.edu");
+  check("(2) the round moves to the next item", /Item 2 of 3/.test(side(m.d)));
+
+  // (3) skip and undo of a skip
+  let n = m.writes.length;
+  button(m.d, "Skip").click(); await settle();
+  check("(3) Skip writes nothing and moves on", m.writes.length === n && /Item 3 of 3/.test(side(m.d)));
+  button(m.d, "Undo").click(); await settle();
+  check("(3) Undo after a skip steps back and writes nothing", m.writes.length === n && /Item 2 of 3/.test(side(m.d)));
+
+  // (5) a CR confirm is not deleted
+  button(m.d, "Undo").click(); await settle();
+  check("(5) ⭐ Undo on a CR confirm deletes nothing and says to change it with Edit",
+    m.writes.length === n && /cannot be undone here/.test(side(m.d)));
+
+  // (7) keys
+  m.d.querySelector(".ccl-round").dispatchEvent(new m.w.KeyboardEvent("keydown", { key: "s", bubbles: true }));
+  await settle();
+  check("(7) the s key skips inside the round", /Item 3 of 3/.test(side(m.d)) && m.writes.length === n);
+
+  // (6) Accept the rest
+  m = mount("#commons/lists/crs", { signedIn: true, crs: CRS });
+  await openAssist(m, "crs", "Introduction to Administration of Justice");
+  button(m.d, "Accept the rest").click(); await settle();
+  s = side(m.d);
+  check("(6) Accept the rest shows the values before anything saves",
+    /these 3 values save as they stand/.test(s) && /Intro to Admin of Justice/.test(s) && m.writes.length === 0);
+  button(m.d, "Save these 3").click(); await settle();
+  const batch = m.writes.filter(function (w) { return /cr_reference_decisions/.test(w.url); });
+  check("(6) ⭐ then saves them in one batch, each as it stands",
+    batch.length === 1 && batch[0].body.length === 3 && /Saved 3\./.test(side(m.d)));
+
+  // (4) Subjects: no signal, so the round holds the seed alone; Change, then Undo takes back only own rows
+  m = mount("#commons/lists/subjects", { signedIn: true });
+  await openAssist(m, "subjects", "Ethnic Studies");
+  s = side(m.d);
+  check("(4) Subjects holds the seed alone and says why", /1 like item,/.test(s) && /no signal to group disciplines by/.test(s));
+  button(m.d, "Change").click(); await settle();
+  const inp = m.d.querySelector(".ccl-round input");
+  inp.value = "ethn"; inp.dispatchEvent(new m.w.Event("input"));
+  button(m.d, "Save").click(); await settle();
+  const put = m.writes.filter(function (w) { return /kb_curation/.test(w.url) && w.method !== "DELETE"; });
+  check("(4) Change saves the typed code in capitals on CSR's key",
+    put[0] && put[0].body[0].course_id === "_CANON_SUBJ4::Ethnic Studies" && put[0].body[0].value === "ETHN");
+  button(m.d, "Undo").click(); await settle();
+  const del = m.writes.filter(function (w) { return w.method === "DELETE"; }).map(function (w) { return decodeURIComponent(w.url); });
+  check("(4) ⭐ Undo takes back the code row and the assist_via row, each limited to the reviewer's own email",
+    del.length === 2 && del.some(function (u) { return /field=eq\.canonical_subj4/.test(u) && /_CANON_SUBJ4::Ethnic Studies/.test(u); }) &&
+    del.some(function (u) { return /field=eq\.assist_via/.test(u) && /_ASSIST::subjects::/.test(u); }) &&
+    del.every(function (u) { return /reviewer_email=eq\.reviewer@example\.edu/.test(u); }) && /Item 1 of 1/.test(side(m.d)));
+
+  // (8) rules fail to load
+  m = mount("#commons/lists/crs", { signedIn: true, crs: CRS, noFolds: true });
+  await openAssist(m, "crs", "Introduction to Administration of Justice");
+  check("(8) ⭐ if the grouping rules fail to load, the round says so and draws no save control",
+    /grouping rules did not load/.test(side(m.d)) && !button(m.d, "Accept") && m.writes.length === 0);
+
+  // (9) Copy prompt
+  const clip = {};
+  m = mount("#commons/lists/crs", { signedIn: true, crs: CRS, clip: clip });
+  await openAssist(m, "crs", "Introduction to Administration of Justice");
+  m.d.querySelector(".ccl-side").querySelectorAll("button").forEach(function (b) { if (b.textContent === "Copy prompt") b.click(); });
+  await settle();
+  check("(9) Copy prompt copies the whole group and ends with the LIGHTNING line",
+    clip.text && /Intro to Admin of Justice/.test(clip.text) && /Nothing goes live without me\.$/.test(clip.text.trim()) && /Copied/.test(side(m.d)));
+
+  const failed = results.filter(function (r) { return !r[1]; });
+  results.forEach(function (r) { console.log((r[1] ? "ok   " : "FAIL ") + r[0]); });
+  console.log(failed.length ? failed.length + " failed" : "all passed (" + results.length + ")");
+  process.exit(failed.length ? 1 : 0);
+})().catch(function (e) { console.error(e); process.exit(1); });
