@@ -110,7 +110,7 @@ check("a page whose every SLO line is ACES-ILO files no SLO, says why, and keeps
 base = R.parser_fingerprint("https://rccd.curriqunet.com/")
 check("the reader joins Chaffey's fingerprint alone: every other host keeps its own",
       R.parser_fingerprint("https://chaffey.curriqunet.com/") != base
-      and all(R.parser_fingerprint(h) == base for h in ("https://butte.curriqunet.com/", "https://sbcc.curriqunet.com/",
+      and all(R.parser_fingerprint(h) == base for h in ("https://butte.curriqunet.com/", "https://reedley.curriqunet.com/",
                                                         "https://sdccd.curriqunet.com/", None)))
 check("the shared parser's records are as they were (no Chaffey entry in any shared part)",
       sorted(R._OBJ_RECORD.REPORTS_WITHOUT_OBJECTIVES) == ["ccsf.curricunet.com/28", "frc.curriqunet.com/485"]

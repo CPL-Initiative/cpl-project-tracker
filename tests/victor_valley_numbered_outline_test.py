@@ -84,7 +84,7 @@ check("a full read hands Victor Valley's page text over", read.needs_page_text(V
 base = read.parser_fingerprint("https://rccd.curriqunet.com/x")
 check("Victor Valley's parser fingerprint carries the step: it differs from a host without it",
       read.parser_fingerprint(VVC) != base)
-same = [h for h in ("https://butte.curriqunet.com/x", "https://sbcc.curriqunet.com/x")
+same = [h for h in ("https://butte.curriqunet.com/x", "https://reedley.curriqunet.com/x")
         if read.parser_fingerprint(h) != base]
 check("a host without the step keeps the base fingerprint", not same, same)
 
