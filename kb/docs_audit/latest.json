@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1758,
-    "bytes": 21067425,
+    "bytes": 21076713,
     "over_budget": 11,
     "handoff_max": 847,
     "always_loaded_files": 1,
@@ -51,7 +51,7 @@
       },
       "handoff": {
         "files": 796,
-        "bytes": 6736424,
+        "bytes": 6745712,
         "over": 1
       }
     },
@@ -62,8 +62,8 @@
     },
     "vault": {
       "files": 35392,
-      "bytes": 2070560596,
-      "heavy_bytes": 1411053904,
+      "bytes": 2070606518,
+      "heavy_bytes": 1411104456,
       "heavy_share": 0.681,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -162,12 +162,12 @@
         "cpl-project-tracker/kb/course_outcomes/elumen_westvalley/read_46312672023_p1of1.json",
         "cpl-project-tracker/kb/course_outcomes/chaffey/read_48755220313_p1of1.json",
         "cpl-project-tracker/kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json",
+        "cpl-project-tracker/kb/status/mid_outcomes_compare_2026-12-20.json.gz",
         "cpl-project-tracker/kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json",
         "cpl-project-tracker/kb/reference/cip_taxonomy_2026-09.pdf",
         "cpl-project-tracker/kb/course_outcomes/mtsac_webcms/read_20261202215206_p3of3.json",
         "cpl-project-tracker/kb/course_outcomes/monterey_peninsula_handover/read_20261209163629_p1of1.json",
         "cpl-project-tracker/kb/receipts/course_outcomes_laccd_46294292032.json",
-        "cpl-project-tracker/kb/status/mid_outcomes_compare_2026-12-20.json.gz",
         "cpl-project-tracker/kb/remint_out/alias_map.json",
         "cpl-project-tracker/kb/unified_titles.json",
         "cpl-project-tracker/kb/course_outcomes/grok_american_river/read_20261210185101_p1of1.json",
@@ -1312,6 +1312,16 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
+      "path": "kb/status/mid_outcomes_compare_2026-12-20.json.gz",
+      "detail": {
+        "bytes": 2552839,
+        "kind": "file"
+      },
+      "message": "2,552,839 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
       "path": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json",
       "detail": {
         "bytes": 2535204,
@@ -1358,16 +1368,6 @@
         "kind": "file"
       },
       "message": "2,503,402 B single file inside the vault"
-    },
-    {
-      "rule": "vault_heavy_path",
-      "fixable": false,
-      "path": "kb/status/mid_outcomes_compare_2026-12-20.json.gz",
-      "detail": {
-        "bytes": 2502288,
-        "kind": "file"
-      },
-      "message": "2,502,288 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1494,10 +1494,10 @@
       "fixable": false,
       "path": "kb/dependency_map.json",
       "detail": {
-        "bytes": 2280894,
+        "bytes": 2280895,
         "kind": "file"
       },
-      "message": "2,280,894 B single file inside the vault"
+      "message": "2,280,895 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
