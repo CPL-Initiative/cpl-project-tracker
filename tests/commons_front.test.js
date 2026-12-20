@@ -309,7 +309,9 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
 
   // (6) addresses, the greeting, tokens
   check("tabs.js folds #collect into the Commons tab and rewrites #commons/data to #collect", /'collect': \['commons', 'collect'\]/.test(TABS) && /\^commons\\\/data\(\\\/\.\*\)\?\$/.test(TABS) && /'#collect' \+/.test(TABS));
-  check("the earlier first view stays at #commons/details", /a\[0\] === "details"/.test(COMMONS));
+  check("a bookmarked #commons/details redirects to the front page; the decision record stays",
+    /function retiredCommonsTo/.test(COMMONS) && /a\[0\] === "details" && a\[1\] === "decisions"/.test(COMMONS)
+    && /return "commons"/.test(COMMONS));
   check("First Light does not greet on the Commons", /function onCommons\(\)/.test(FL) && /if \(onCommons\(\)\) return;/.test(FL));
   const hexLines = SRC.split("\n").filter((l) => /#[0-9A-Fa-f]{6}\b/.test(l) && !/^\s*\/\//.test(l));
   check("raw hex only in the token block", hexLines.every((l) => /--cmf-[a-z-]+:#/.test(l)));

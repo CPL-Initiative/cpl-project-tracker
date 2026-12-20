@@ -37,8 +37,9 @@
 
   var ROOT_ID = "commons-root";
   var STATUS_URL = "kb/status/commons.json";
-  /* The earlier first view, now at #commons/details, keeps its rows' order and fold under its own keys (moved once from
-     cplCommons.order.v1 / cplCommons.fold.v1 by commons_front.js, whose card fold keeps cplCommons.fold.v1, #3533). */
+  /* Wave 1 item 6 retired the earlier first view. Its order and fold keys stay so a later visit does not rewrite them.
+     The decision record stays at #commons/details/decisions. Bookmarks of #commons/details, #commons/needs,
+     #commons/build and #commons/case/<id> redirect through the router. */
   var ORDER_KEY = "cplCommons.detailsOrder.v1";
   var FOLD_KEY = "cplCommons.detailsFold.v1";
   var FRONT_FOLD_KEY = "cplCommons.fold.v1";
@@ -341,7 +342,7 @@
       ].filter(Boolean));
     })) : el("p", { cls: "cmn-quiet", id: "cmn-rec-done", text: "No decision is on file yet." });
     wrap.appendChild(el("section", { cls: "cmn-rec-sec", "aria-labelledby": "cmn-rec-done-h" }, [el("h3", { id: "cmn-rec-done-h", text: "Decided" }), doneList]));
-    wrap.appendChild(el("p", { cls: "cmn-sub" }, [openLink("#commons/details", "Every reference's details", null)]));
+    wrap.appendChild(el("p", { cls: "cmn-sub" }, [openLink("#commons", "CPL Commons", null)]));
     root.appendChild(el("div", { cls: "cmn-page" }, [wrap]));
     return D;
   }
@@ -702,280 +703,23 @@
     return el("section", { cls: "cmn-queue cmn-conf", id: "cmn-conf", "aria-labelledby": "cmn-conf-h" }, kids);
   }
 
-  /* Your next batch (Sam's Commons rulings, 2026-11-08, #2921 items 1 and 2; COBIx's first-view mock): the page opens
-     on one small batch a person can finish, with what the answers teach and when to stop. The batch is Another look
-     in Exhibits, so Start opens that batch there (#exhibits/another-look/batch, the same six at most, then a stop) and
-     nothing here duplicates its cards or its saves. */
-  /* The ordered batches (COBIx on #2921, 2026-11-09, asks 1 to 3; #2963 step 1): Another look, then each decision a
-     run log holds open, then the queue's jobs Sam carries (kb/_build_commons_status.py batches()). The first view
-     shows the first one not done. Another look counts itself from the saves (the kb_curation keys its cards name,
-     read the way exhibits.js reconcileSweep reads them), so deciding the last card closes it here without waiting
-     for the night's build; a decision closes when its call is answered. When none is left the page says so. */
+  /* Wave 1 item 6 retired the docket view and the _DOCKET writer. The nightly processor and its
+     Edge Function stay for Wave 1b. render() still draws the earlier first view's cards for tests
+     that call it; boot() no longer opens that view. */
   var BATCH = { decided: {}, ruled: {}, pick: {}, note: {}, said: {}, busy: false, pin: null, data: null };
   function batchList(data) {
-    if (data && Array.isArray(data.batches)) return data.batches.filter(function (b) { return b && !b.error && b.kind; });
+    if (data && Array.isArray(data.batches)) return data.batches.filter(function (b) { return b && !b.error && b.kind && b.kind !== "case"; });
     var nb = data && data.next_batch;
-    if (nb && !nb.error && nb.n) return [nb];
+    if (nb && !nb.error && nb.n && nb.kind !== "case") return [nb];
     return null;
   }
-  function batchKey(b) { return (b.kind || "") + "|" + (b.at || b.title || ""); }
-  function batchDone(b, openTitles) {
-    if (b.kind === "another-look") { var d = BATCH.decided[batchKey(b)]; return d != null && d >= b.n; }
-    if (b.kind === "decision") return !openTitles[b.title];
-    if (b.kind === "case") return !!BATCH.ruled[b.id];
-    return false;
-  }
-  function batchHead(b) { return b.kind === "job" ? capFirst(fmt(b.n) + " " + (b.words || "")) : b.title; }
-  function batchMeta(b) {
-    if (b.kind === "another-look") {
-      var d = BATCH.decided[batchKey(b)];
-      return (d ? fmt(d) + " of " + fmt(b.n) + " decided. " : "") + fmt(b.n) + (b.n === 1 ? " card" : " cards")
-        + " as of last night's sweep; Start counts again. " + (b.stop || "");
-    }
-    /* A real ask is plain (Sam, 2026-11-16, issue #3358): the default already chosen, and it stands unless he changes it. */
-    if (b.kind === "decision") return (b.chosen ? "We went with this: " + b.chosen + " " : "") + (b.stop || "It stands unless you change it.");
-    return "In the " + (b.title || "reference") + ". Each ruling saves where you make it.";
-  }
-  function nextBatchSection(b, opts) {
-    opts = opts || {};
-    if (opts.unread) return el("section", { cls: "cmn-next", id: "cmn-next-sec", "aria-labelledby": "cmn-next-h" }, [
-      el("div", { cls: "cmn-next-text" }, [
-        el("p", { cls: "cmn-kicker", text: "Your next batch" }),
-        el("h3", { id: "cmn-next-h", cls: "cmn-next-h", text: "Your next batch could not be read" }),
-        el("p", { cls: "cmn-next-meta", text: "The Commons' status file carries no batch" + (opts.error ? " (" + opts.error + ")" : "") + ". The rest of the page reads as usual." })
-      ])
-    ]);
-    var done = doneLine(opts.justDone);
-    if (!b && !opts.empty) return null;
-    var text = !b
-      ? [el("p", { cls: "cmn-kicker", text: "Your next batch" }), done,
-         el("h3", { id: "cmn-next-h", cls: "cmn-next-h", text: "Nothing waits on you in a batch" }),
-         el("p", { cls: "cmn-next-meta", text: "Every batch is decided. The routines carry the rest, and the next build brings any new batch." })]
-      : [el("p", { cls: "cmn-kicker", text: "Your next batch" }), done,
-         el("h3", { id: "cmn-next-h", cls: "cmn-next-h", text: batchHead(b) }),
-         b.teaches ? el("p", { cls: "cmn-next-teach", text: b.teaches }) : null,
-         el("p", { cls: "cmn-next-meta", text: batchMeta(b) })];
-    return el("section", { cls: "cmn-next", id: "cmn-next-sec", "aria-labelledby": "cmn-next-h", "data-kind": b ? b.kind : "none" }, [
-      el("div", { cls: "cmn-next-text" }, text.filter(Boolean)),
-      b && b.open ? openLink(b.open, b.kind === "decision" ? "Change it" : "Start", "cmn-start") : null
-    ].filter(Boolean));
-  }
-  /* The section for the list as it stands: the first batch not done, and a line for an Another look batch this
-     visit's count closed. */
-  function batchSection(data, openTitles) {
-    BATCH.data = data;
-    var list = batchList(data);
-    if (list === null) {
-      var err = data && ((data.next_batch && data.next_batch.error) || (data.batches && data.batches.error));
-      return nextBatchSection(null, { unread: true, error: err || "" });
-    }
-    var next = null, justDone = null;
-    /* A bookmarked #commons/case/<id> still opens that case first, open or ruled. The builder now emits
-       #commons/details/decisions/<id>, which opens the decision record. */
-    var pinned = BATCH.pin ? list.filter(function (b) { return b.kind === "case" && b.id === BATCH.pin; })[0] : null;
-    list.forEach(function (b) {
-      if (next) return;
-      if (batchDone(b, openTitles)) {
-        if (b.kind === "another-look") justDone = { kind: "another-look", n: b.n };
-        if (b.kind === "case" && BATCH.ruled[b.id] && BATCH.ruled[b.id].here) justDone = { kind: "case", b: b };
-        return;
-      }
-      next = b;
-    });
-    if (pinned) next = pinned;
-    if (next && next.kind === "case") {
-      var c = caseOf(data, next.id);
-      if (c) return caseSection(c, justDone);
-    }
-    return nextBatchSection(next, { justDone: justDone, empty: list.length > 0 || !!justDone });
-  }
-  function caseOf(data, id) {
-    var d = data && Array.isArray(data.docket) ? data.docket : [];
-    for (var i = 0; i < d.length; i++) if (d[i].id === id) return d[i];
-    return null;
-  }
-  function choiceWords(c, v) {
-    var ch = (c.choices || []).filter(function (x) { return x.value === v; })[0];
-    return ch ? ch.words : v;
-  }
-  /* The line above the next batch: what the last one finished. */
-  function doneLine(j) {
-    if (!j) return null;
-    var text = j.kind === "case"
-      ? "Ruled: " + choiceWords(caseOf(BATCH.data, j.b.id) || {}, BATCH.ruled[j.b.id].choice) + ". The processor carries it out and keeps a record that can undo it."
-      : "Done: you decided " + fmt(j.n) + " of " + fmt(j.n) + (j.n === 1 ? " exhibit title" : " exhibit titles") + ". The nightly sweep learns from them tonight.";
-    var line = el("p", { cls: "cmn-next-done", role: "status", text: text });
-    return j.kind === "case" ? el("div", null, [line, processNow()]) : line;
-  }
-  /* "Process my rulings now" (#2963 step 3): the Docket's processor runs at 05:33 UTC; a reviewer who has ruled can run
-     it at once. The page posts to the docket-process Edge Function with the reviewer's own session; the function checks
-     the reviewer and dispatches docket-process.yml with a token the browser never holds. Signed out, there is no word. */
-  var PROCESS = { said: "", busy: false };
-  function processNow() {
-    if (!reviewer()) return null;
-    var b = el("button", { type: "button", cls: "cmn-word cmn-process", text: PROCESS.busy ? "Asking the processor…" : "Process my rulings now" });
-    if (PROCESS.busy) b.setAttribute("disabled", "disabled");
-    b.addEventListener("click", function () { runProcessor(); });
-    return el("p", { cls: "cmn-process-row" }, [b, " ", el("span", { cls: "cmn-process-said", role: "status", "aria-live": "polite",
-      text: PROCESS.said || "Otherwise the processor carries rulings out at 05:33 UTC." })]);
-  }
-  var FN_BASE = (window.CPL_SUPABASE_URL || "https://hvuwhnbuahrtptokpqfh.supabase.co") + "/functions/v1";
-  function runProcessor() {
-    if (PROCESS.busy) return Promise.resolve();
-    PROCESS.busy = true; PROCESS.said = ""; redrawBatch();
-    var Sx = window.CPL_SESSION;
-    var ready = Sx && typeof Sx.ensureFresh === "function" ? Promise.resolve(Sx.ensureFresh()) : Promise.resolve(null);
-    return ready.then(function () {
-      return fetch(FN_BASE + "/docket-process", { method: "POST", headers: sessionHeaders({ "Content-Type": "application/json" }), body: "{}" });
-    }).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j || {} }; });
-    }).then(function (x) {
-      PROCESS.busy = false;
-      PROCESS.said = x.status === 200 && x.j.ok
-        ? (x.j.already ? "A run is already queued; it carries out every ruling saved before it starts." : "Queued. The processor runs within a few minutes, keeps a record of each ruling that can undo it, and marks its case done.")
-        : x.status === 401 ? "Not run: only a reviewer on the list can run the processor. Sign in again and try once more."
-        : x.status === 503 ? "Not run: the processor's key is not set here. The 05:33 UTC run carries the rulings out."
-        /* The shared queue (S643): the function starts nothing while another run waits in the queue it shares, since
-           starting one would cancel that run, and nothing when it cannot read the queue. */
-        : x.status === 409 && x.j.reason === "busy_behind" ? "Not run: another job is waiting in the same queue, and starting the processor now would cancel it. Press Process my rulings now again in a few minutes. Otherwise the next scheduled run, at 05:33 UTC, carries the rulings out."
-        : x.j.reason === "queue_unread" ? "Not run: the processor could not read the queue it shares with other jobs, so it started nothing. The next scheduled run, at 05:33 UTC, carries the rulings out."
-        : "Not run: the processor answered " + x.status + ". The 05:33 UTC run carries the rulings out.";
-      redrawBatch();
-    }, function (e) {
-      PROCESS.busy = false; PROCESS.said = "Not run: " + ((e && e.message) || "the network failed") + ". The 05:33 UTC run carries the rulings out."; redrawBatch();
-    });
-  }
-  /* A Docket case, ruled in place (#2963 step 2): what it decides, the evidence and its links, the choices as words,
-     a reason, and Save the ruling. The ruling saves to kb_curation (`_DOCKET::<id>`, field docket_ruling) under the
-     reviewer's own name; signed out, the case reads and points at its sheet. Every case is shown to any signed-in
-     reviewer, marked for its addressee, until the per-reviewer table of step 4. */
-  function caseSection(c, justDone) {
-    var R = BATCH.ruled[c.id], who = reviewer(), id = c.id;
-    var kids = [el("p", { cls: "cmn-kicker", text: "Your next batch" + (c.addressee ? ", for " + capFirst(c.addressee) : "") }), doneLine(justDone),
-      el("h3", { id: "cmn-next-h", cls: "cmn-next-h", text: c.decides }),
-      (c.evidence || [])[0] ? el("p", { cls: "cmn-next-teach", text: c.evidence[0] }) : null];
-    var more = (c.evidence || []).slice(1), links = c.links || [];
-    if (more.length || links.length) {
-      kids.push(el("details", { cls: "cmn-case-ev" }, [el("summary", { cls: "cmn-word", text: "The evidence" })]
-        .concat(more.map(function (t) { return el("p", { text: t }); }))
-        .concat(links.length ? [el("ul", { cls: "cmn-case-links" }, links.map(function (l) { return el("li", null, [openLink(l.href, l.text)]); }))] : [])));
-    }
-    kids.push(el("p", { cls: "cmn-next-meta", text: (c.size && c.size.n ? fmt(c.size.n) + " " + (c.size.unit || "items") + ". " : "")
-      + "On no ruling: " + (c.no_reply || "nothing changes.") }));
-    if (R) {
-      kids.push(el("p", { cls: "cmn-case-ruled", role: "status", text: "Ruled: " + choiceWords(c, R.choice) + (R.at ? " on " + String(R.at).slice(0, 10) : "")
-        + ". The processor carries it out and keeps a record that can undo it." }), processNow());
-      return el("section", { cls: "cmn-next cmn-case", id: "cmn-next-sec", "aria-labelledby": "cmn-next-h", "data-kind": "case", "data-case": id },
-        [el("div", { cls: "cmn-next-text" }, kids.filter(Boolean))]);
-    }
-    if (!who) {
-      kids.push(el("p", { cls: "cmn-next-meta" }, ["Sign in as a reviewer to rule here, or answer on ",
-        c.sheet ? openLink(c.sheet, "its decision sheet") : "its decision sheet", "."]));
-      return el("section", { cls: "cmn-next cmn-case", id: "cmn-next-sec", "aria-labelledby": "cmn-next-h", "data-kind": "case", "data-case": id },
-        [el("div", { cls: "cmn-next-text" }, kids.filter(Boolean))]);
-    }
-    var pick = BATCH.pick[id];
-    var group = el("div", { cls: "cmn-case-choices", role: "group", "aria-label": "Your ruling" }, (c.choices || []).map(function (ch) {
-      var b = el("button", { type: "button", cls: "cmn-word cmn-case-choice", "aria-pressed": pick === ch.value ? "true" : "false",
-        "data-value": ch.value, text: ch.words + (ch.recommended ? " (recommended)" : "") });
-      b.addEventListener("click", function () { BATCH.pick[id] = ch.value; BATCH.said[id] = ""; redrawBatch(); });
-      return b;
-    }));
-    var plan = pick && c.plan_words && c.plan_words[pick] ? el("p", { cls: "cmn-next-meta", text: c.plan_words[pick] }) : null;
-    var note = el("textarea", { id: "cmn-case-note", cls: "cmn-case-note", rows: "2" });
-    note.value = BATCH.note[id] || "";
-    note.addEventListener("input", function () { BATCH.note[id] = note.value; });
-    var save = el("button", { type: "button", cls: "cmn-word cmn-case-save", text: BATCH.busy ? "Saving…" : "Save the ruling" });
-    if (!pick || BATCH.busy) save.setAttribute("disabled", "disabled");
-    save.addEventListener("click", function () { saveRuling(c); });
-    kids.push(group, plan, el("label", { "for": "cmn-case-note", cls: "cmn-case-lbl", text: "Your reason, if any" }), note,
-      el("div", { cls: "cmn-case-acts" }, [save, c.sheet ? openLink(c.sheet, "Its decision sheet") : null].filter(Boolean)),
-      el("p", { cls: "cmn-case-said", role: "status", "aria-live": "polite", text: BATCH.said[id] || "" }));
-    return el("section", { cls: "cmn-next cmn-case", id: "cmn-next-sec", "aria-labelledby": "cmn-next-h", "data-kind": "case", "data-case": id },
-      [el("div", { cls: "cmn-next-text" }, kids.filter(Boolean))]);
-  }
+  function batchSection() { return null; }
+  function nextBatchSection() { return null; }
+  function caseSection() { return null; }
   var lastOpenTitles = {};
-  function redrawBatch() {
-    var old = document.getElementById("cmn-next-sec"), fresh = batchSection(BATCH.data, lastOpenTitles);
-    if (old && fresh) old.parentNode.replaceChild(fresh, old);
-    else if (old) old.parentNode.removeChild(old);
-  }
-  var RULING_PREFIX = "_DOCKET::", RULING_FIELD = "docket_ruling";
-  function saveRuling(c) {
-    var choice = BATCH.pick[c.id];
-    if (!choice || BATCH.busy) return Promise.resolve();
-    BATCH.busy = true; BATCH.said[c.id] = "Saving…"; redrawBatch();
-    var Sx = window.CPL_SESSION;
-    var ready = Sx && typeof Sx.ensureFresh === "function" ? Promise.resolve(Sx.ensureFresh()) : Promise.resolve(null);
-    return ready.then(function () {
-      var s = reviewer();
-      if (!s || !s.email) { var e = new Error("your sign-in has ended; sign in again, then save"); throw e; }
-      var value = JSON.stringify({ "case": c.id, choice: choice, note: String(BATCH.note[c.id] || "").trim() });
-      return fetch(REST + "/kb_curation?on_conflict=course_id,field", { method: "POST",
-        headers: sessionHeaders({ "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }),
-        body: JSON.stringify({ course_id: RULING_PREFIX + c.id, field: RULING_FIELD, value: value, reviewer_email: s.email }) });
-    }).then(function (r) {
-      BATCH.busy = false;
-      if (!r.ok) { BATCH.said[c.id] = "Not saved: the server answered " + r.status + ". Only a reviewer on the list may rule."; redrawBatch(); return; }
-      BATCH.ruled[c.id] = { choice: choice, at: new Date().toISOString(), here: true };
-      if (BATCH.pin === c.id) BATCH.pin = null;
-      redrawBatch();
-    }, function (e) {
-      BATCH.busy = false; BATCH.said[c.id] = "Not saved: " + ((e && e.message) || "the network failed") + "."; redrawBatch();
-    });
-  }
-  /* The rulings already saved, read with no email asked for (anon reads every column but reviewer_email). */
-  function readRulings() {
-    var h = sessionHeaders({ "Range-Unit": "items", "Range": "0-999" });
-    if (!h || !h.apikey) return Promise.resolve();
-    return fetch(REST + "/kb_curation?select=course_id,value,reviewed_at&field=eq." + RULING_FIELD + "&course_id=like."
-      + encodeURIComponent(RULING_PREFIX) + "*", { headers: h })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (rows) {
-        (rows || []).forEach(function (row) {
-          var v; try { v = JSON.parse(row.value); } catch (e) { return; }
-          var id = String(row.course_id || "").slice(RULING_PREFIX.length);
-          if (v && v.choice && !(BATCH.ruled[id] && BATCH.ruled[id].here)) BATCH.ruled[id] = { choice: v.choice, at: row.reviewed_at };
-        });
-      }, function () { /* the cases stay open */ });
-  }
-  /* How many of an Another look batch's cards are decided: the saves written since the sweep was built (a keep, or
-     a fold off the card's current title), and any this visit's Exhibits marked. Null when nothing can be read. */
-  function countDecided(b) {
-    var cards = Array.isArray(b.cards) ? b.cards : [];
-    if (!cards.length) return Promise.resolve(null);
-    var X = window.CPL_EXHIBITS, seen = X && X._state && X._state.sw && X._state.sw.done || {};
-    var decided = {}, byKey = {};
-    cards.forEach(function (c) {
-      if (c.id && seen[c.id]) decided[c.id] = true;
-      (c.keys || []).forEach(function (k) { byKey[k] = c; });
-    });
-    var keys = Object.keys(byKey), h = sessionHeaders({ "Range-Unit": "items", "Range": "0-999" });
-    var count = function () { return Object.keys(decided).length; };
-    if (!keys.length || !b.at || !h || !h.apikey) return Promise.resolve(Object.keys(seen).length ? count() : null);
-    var quoted = keys.map(function (k) { return encodeURIComponent('"' + k.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"'); });
-    var url = REST + "/kb_curation?select=course_id,field,value,reviewed_at&field=in.(title_sweep_kept,unified_title_supersedes)"
-      + "&reviewed_at=gt." + encodeURIComponent(b.at) + "&course_id=in.(" + quoted.join(",") + ")";
-    return fetch(url, { headers: h }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (rows) {
-        (rows || []).forEach(function (row) {
-          var c = byKey[row.course_id];
-          if (c && (row.field === "title_sweep_kept" || (row.field === "unified_title_supersedes" && row.value === c.current))) decided[c.id] = true;
-        });
-        return count();
-      }, function () { return Object.keys(seen).length ? count() : null; });
-  }
-  /* Count every Another look batch, then redraw the section in place. Runs after the page draws and on each visit. */
   var batchRefresh = null;
-  function refreshBatches(data, openTitles) {
-    var list = batchList(data) || [];
-    lastOpenTitles = openTitles; BATCH.data = data;
-    var counts = list.filter(function (b) { return b.kind === "another-look"; }).map(function (b) {
-      return countDecided(b).then(function (n) { if (n != null) BATCH.decided[batchKey(b)] = n; });
-    });
-    if (list.some(function (b) { return b.kind === "case"; })) counts.push(readRulings());
-    return Promise.all(counts).then(redrawBatch);
-  }
+  function refreshBatches() { return Promise.resolve(); }
+
   /* The first view's filter word (All, Needs you, Building): it lasts the visit and is never stored. An address
      names it (#commons/needs, #commons/build); the bare #commons is All. */
   var SHOWS = ["all", "needs", "build"];
@@ -994,8 +738,7 @@
     if (FRONT.on && FRONT.card && !FRONT.course) return "commons/card/" + FRONT.card;
     if (FRONT.on) return FRONT.course ? "commons/course/" + FRONT.course : FRONT.focus ? (window.CPL_COMMONS_FRONT && CPL_COMMONS_FRONT.jobsAddress ? CPL_COMMONS_FRONT.jobsAddress() : "commons/jobs") : "commons";
     if (RECORD.on) return RECORD.id ? "commons/details/decisions/" + RECORD.id : "commons/details/decisions";
-    if (BATCH.pin) return "commons/case/" + BATCH.pin;
-    return show === "all" ? "commons/details" : "commons/" + show;
+    return "commons";
   });
   /* Opens the filter word the address names; anything unknown leaves the view as it is. */
   /* An arrival is read on a visit: the first, one after another tab, or a new address. The header's unlock
@@ -1052,9 +795,9 @@
     return new Promise(function (res) { CPL_TABS.loadScript("commons_data.js", "CPL_COMMONS_DATA", function () { res(go()); }); });
   }
   /* The CPL Commons front page (#3533): the bare #commons. commons_front.js draws it from the status file this tab
-     already reads and three committed files of its own. The earlier first view (the docket, the batches, the decision
-     record) stays one address away at #commons/details, and its filter words (#commons/needs, #commons/build) and
-     bookmarked cases (#commons/case/<id>) still open it as an alias. */
+     already reads and three committed files of its own. Wave 1 item 6 retired the earlier first view and the docket
+     view. #commons/details/decisions stays. Old hashes redirect: #commons/details, #commons/needs and #commons/build
+     to #commons; a bookmarked #commons/case/<id> to #commons/details/decisions/<id>. */
   /* #commons/jobs (S756; #commons/jobs/<n> holds the job the note column shows, and the older #commons/needs-you still
      arrives there) opens the front page with the Jobs sidebar open and focused (FRONT.focus). The front page reads the same
      run logs and done marks as the decision record (load()), so its Decisions waiting is decisions()'s open list. */
@@ -1124,6 +867,14 @@
     if (p[0] && COLLECT_MORE.test(p[0])) return "commons/bar/more/" + p.join("/");
     return "commons/bar/colleges" + (p.length ? "/" + p.join("/") : "");
   }
+  /* Wave 1 item 6: retired Commons hashes land on the surviving view. The decision record is kept. */
+  function retiredCommonsTo(a) {
+    if (!a || !a.length) return null;
+    if (a[0] === "details" && a[1] === "decisions") return null;
+    if (a[0] === "details" || a[0] === "needs" || a[0] === "build") return "commons";
+    if (a[0] === "case" && a[1]) return "commons/details/decisions/" + a.slice(1).map(encodeURIComponent).join("/");
+    return null;
+  }
   function arrive() {
     var h = String(location.hash || ""), visit = away || h !== seenHash;
     away = false; seenHash = h;
@@ -1142,11 +893,19 @@
       h = "#" + to; seenHash = h; cm = null;
       a = to.split("/").slice(1);
     }
+    var retired = retiredCommonsTo(a);
+    if (retired) {
+      try { if (window.history && history.replaceState) history.replaceState(null, "", "#" + retired); } catch (e) { /* the view still opens */ }
+      h = "#" + retired; seenHash = h;
+      a = retired === "commons" ? null : retired.split("/").slice(1);
+    }
     ASE.on = !!(a && a[0] === "ase");
     DATA.on = !!cm || !!(a && a[0] === "data");
     SUBJ.on = !cm && !!(a && a[0] === "subjects");
     LISTS.on = !cm && !!(a && a[0] === "lists");
-    FRONT.on = !ASE.on && !DATA.on && !SUBJ.on && !LISTS.on && (!a || a[0] === "jobs" || a[0] === "needs-you" || a[0] === "course" || a[0] === "card" || a[0] === "bar");
+    RECORD.on = !!(a && a[0] === "details" && a[1] === "decisions");
+    RECORD.id = RECORD.on && a[2] ? a.slice(2).join("/") : "";
+    FRONT.on = !ASE.on && !DATA.on && !SUBJ.on && !LISTS.on && !RECORD.on;
     FRONT.focus = FRONT.on && a && (a[0] === "jobs" || a[0] === "needs-you") ? "jobs" : "";
     /* #commons/jobs/<key> (Clarity, 2026-12-07), or an older #commons/jobs/<n> read against Sam's list as it stands.
        A job key must keep the shape this test reads (lowercase letter, then lowercase letters, digits or hyphens), or its
@@ -1156,17 +915,12 @@
     FRONT.course = FRONT.on && a && a[0] === "course" ? String(a[1] || "") : "";
     FRONT.card = FRONT.on && a && a[0] === "card" ? String(a[1] || "") : "";
     FRONT.bar = FRONT.on && a && a[0] === "bar" ? "commons/bar/" + a.slice(1).map(encodeURIComponent).join("/") : "";
-    RECORD.on = !!(a && a[0] === "details" && a[1] === "decisions");
-    RECORD.id = RECORD.on && a[2] ? a.slice(2).join("/") : "";
     if (ASE.on) { ASE.title = a.slice(1).join("/"); return true; }
     if (SUBJ.on) { SUBJ.view = a.slice(1).join("/"); return true; }
     if (LISTS.on) { LISTS.tab = a.slice(1).join("/") || "subjects"; return true; }
     if (DATA.on) { DATA.filter = cm ? cm[1] || "" : a.slice(1).join("/"); return true; }   // a filter, a college (college/<slug>) or both
-    if (FRONT.on) return !!a;
-    if (a && a[0] === "details") return true;
-    /* Bookmarked #commons/case/<id> stays an alias: it still opens that case. */
-    if (a && a[0] === "case" && a[1]) { BATCH.pin = a.slice(1).join("/"); return true; }
-    if (a && SHOWS.indexOf(a[0]) >= 0) { show = a[0]; return true; }
+    if (FRONT.on) return !!a || !!retired;
+    if (RECORD.on) return true;
     return false;
   }
   /* The keeper announces a renewed or new sign-in (cpl_session.js): read again, so the done marks behind the reviewer
@@ -1492,13 +1246,7 @@
       notice(root, "The decision record could not be read (" + (e && e.message ? e.message : e) + "). Reload the tab to try again.");
       return null;
     });
-    return load().then(function (r) {
-      render(root, r.data, r.S, new Date());
-      return Promise.resolve(batchRefresh && batchRefresh()).then(function () { return r; }, function () { return r; });
-    }, function (e) {
-      notice(root, "The Commons' figures could not be read (" + (e && e.message ? e.message : e) + "). Reload the tab to try again.");
-      return null;
-    });
+    return showFront(root);
   }
 
   /* ── the look: Malone's CPL/AI look, the one COBI tab in it (Sam, Open Asks Sheet 158 card 2, 2026-11-02).
@@ -1720,7 +1468,7 @@
   window.CPL_COMMONS = {
     boot: boot, render: render, load: load, ensureCss: ensureCss, cardModel: cardModel, sortCards: sortCards,
     machineState: machineState, sessionState: sessionState, cadenceWords: cadenceWords, fmt: fmt,
-    queueSection: queueSection, REASONS: REASONS, confidenceSection: confidenceSection, nextBatchSection: nextBatchSection, batchSection: batchSection, caseSection: caseSection, saveRuling: saveRuling, runProcessor: runProcessor, PROCESS: PROCESS, batchList: batchList, countDecided: countDecided, BATCH: BATCH,
+    queueSection: queueSection, REASONS: REASONS, confidenceSection: confidenceSection, retiredCommonsTo: retiredCommonsTo,
     ROOT_ID: ROOT_ID, STATUS_URL: STATUS_URL, ORDER_KEY: ORDER_KEY, FOLD_KEY: FOLD_KEY, FRONT_FOLD_KEY: FRONT_FOLD_KEY, showFront: showFront, CSS: CSS, TOKENS: TOKENS, CARDS: CARDS, TITLE: TITLE,
     decisions: decisions, renderDecisions: renderDecisions, FIRST: FIRST, confBar: confBar, safeHref: safeHref,
     barOf: barOf, collectToBar: collectToBar
