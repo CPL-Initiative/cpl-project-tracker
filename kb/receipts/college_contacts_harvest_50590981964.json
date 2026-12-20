@@ -1,0 +1,805 @@
+{
+ "run": "50590981964",
+ "applied_at": "2026-12-20T06:39:52+00:00",
+ "github_run": "50592210285",
+ "result": {
+  "new": 4,
+  "run": "50590981964",
+  "gone": 0,
+  "colleges": 7,
+  "seen_again": 36
+ },
+ "rollback": "delete the rows whose first_seen is this load's and whose id is not in before; restore every before row's title_as_printed, source_url, seen_run, last_seen, gone_since",
+ "before": [
+  {
+   "id": 2,
+   "college": "Allan Hancock College",
+   "position": "vpaa",
+   "title_as_printed": "Associate Superintendent/Vice President, Academic Affairs",
+   "name": "Dr. Bob Curry",
+   "email": "",
+   "source_url": "https://www.hancockcollege.edu/president/cabinet.php",
+   "seen_run": "41445485365",
+   "first_seen": "2026-11-01T10:55:41.463754+00:00",
+   "last_seen": "2026-11-02T12:47:02.759664+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 3,
+   "college": "Allan Hancock College",
+   "position": "vpss",
+   "title_as_printed": "Associate Superintendent/Vice President, Student Services",
+   "name": "Dr. Genevieve Siwabessy",
+   "email": "",
+   "source_url": "https://www.hancockcollege.edu/president/cabinet.php",
+   "seen_run": "41445485365",
+   "first_seen": "2026-11-01T10:55:41.463754+00:00",
+   "last_seen": "2026-11-02T12:47:02.759664+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 4,
+   "college": "Allan Hancock College",
+   "position": "dean_ar",
+   "title_as_printed": "Director, Admissions & Records",
+   "name": "Dr. David Vasquez",
+   "email": "dvasquez@hancockcollege.edu",
+   "source_url": "https://www.hancockcollege.edu/admissions/staff.php",
+   "seen_run": "41445485365",
+   "first_seen": "2026-11-01T10:55:41.463754+00:00",
+   "last_seen": "2026-11-02T12:47:02.759664+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 1,
+   "college": "Allan Hancock College",
+   "position": "college_ceo",
+   "title_as_printed": "AHC President",
+   "name": "Kevin G. Walthers, Ph.D.",
+   "email": "kevin.walthers@hancockcollege.edu",
+   "source_url": "https://www.hancockcollege.edu/president/index.php",
+   "seen_run": "s552-presidents-emails",
+   "first_seen": "2026-11-01T10:55:41.463754+00:00",
+   "last_seen": "2026-11-02T14:55:13.384591+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 82,
+   "college": "Evergreen Valley College",
+   "position": "college_ceo",
+   "title_as_printed": "President",
+   "name": "Vinicio J. López, Ed.D.",
+   "email": "",
+   "source_url": "https://www.evc.edu/about/president/administration-directory.html",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 83,
+   "college": "Evergreen Valley College",
+   "position": "vpaa",
+   "title_as_printed": "Acting Vice President of Academic Affairs",
+   "name": "Maniphone Dickerson",
+   "email": "",
+   "source_url": "https://www.evc.edu/about/president/administration-directory.html",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 84,
+   "college": "Evergreen Valley College",
+   "position": "vpbs",
+   "title_as_printed": "Interim Vice President, Administrative Services",
+   "name": "Yulian Ligioso",
+   "email": "yulian.ligioso@evc.edu",
+   "source_url": "https://www.evc.edu/faculty/index.html",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 85,
+   "college": "Evergreen Valley College",
+   "position": "vpss",
+   "title_as_printed": "Vice President, Student Services",
+   "name": "Sam Morgan",
+   "email": "Sam.Morgan@evc.edu",
+   "source_url": "https://www.evc.edu/faculty/index.html",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 86,
+   "college": "Evergreen Valley College",
+   "position": "articulation_officer",
+   "title_as_printed": "Articulation Officer / Faculty",
+   "name": "Laura Garcia",
+   "email": "Laura.Garcia@evc.edu",
+   "source_url": "https://www.evc.edu/faculty/index.html",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 92,
+   "college": "Fullerton College",
+   "position": "college_ceo",
+   "title_as_printed": "President",
+   "name": "Cynthia Olivo, Ph.D.",
+   "email": "colivo@fullcoll.edu",
+   "source_url": "https://www.fullcoll.edu/administrative-directory/",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 93,
+   "college": "Fullerton College",
+   "position": "vpss",
+   "title_as_printed": "Vice President, Student Services",
+   "name": "Sonia De La Torre, Ed.D.",
+   "email": "sdelatorre@fullcoll.edu",
+   "source_url": "https://www.fullcoll.edu/administrative-directory/",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 94,
+   "college": "Fullerton College",
+   "position": "vpbs",
+   "title_as_printed": "Vice President, Administrative Services",
+   "name": "Henry Hua",
+   "email": "hhua@fullcoll.edu",
+   "source_url": "https://www.fullcoll.edu/administrative-directory/",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 95,
+   "college": "Fullerton College",
+   "position": "vpaa",
+   "title_as_printed": "Vice President, Instruction",
+   "name": "Carlos Ayon, Ph.D.",
+   "email": "cayon@fullcoll.edu",
+   "source_url": "https://www.fullcoll.edu/administrative-directory/",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 96,
+   "college": "Fullerton College",
+   "position": "dean_ar",
+   "title_as_printed": "Director, Admissions and Records",
+   "name": "Rena Martinez Stluka",
+   "email": "rmartinezstluka@fullcoll.edu",
+   "source_url": "https://www.fullcoll.edu/administrative-directory/",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 97,
+   "college": "Gavilan College",
+   "position": "college_ceo",
+   "title_as_printed": "Superintendent/President",
+   "name": "Pedro Avila",
+   "email": "pedroavila@gavilan.edu",
+   "source_url": "https://www.gavilan.edu/about/directory.php",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 98,
+   "college": "Gavilan College",
+   "position": "vpaa",
+   "title_as_printed": "Vice President, Academic Affairs",
+   "name": "Moaty Fayek",
+   "email": "mfayek@gavilan.edu",
+   "source_url": "https://www.gavilan.edu/about/directory.php",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 99,
+   "college": "Gavilan College",
+   "position": "vpss",
+   "title_as_printed": "Interim Vice President, Student Services",
+   "name": "Newin Paul Orante",
+   "email": "norante@gavilan.edu",
+   "source_url": "https://www.gavilan.edu/about/directory.php",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 100,
+   "college": "Gavilan College",
+   "position": "vpbs",
+   "title_as_printed": "Vice President, Administrative Services",
+   "name": "Marilyn Morikang",
+   "email": "mmorikang@gavilan.edu",
+   "source_url": "https://www.gavilan.edu/administration/index.php",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 101,
+   "college": "Gavilan College",
+   "position": "dean_cte",
+   "title_as_printed": "Dean, Career Education and Workforce Development",
+   "name": "Vins Chacko",
+   "email": "vchacko@gavilan.edu",
+   "source_url": "https://www.gavilan.edu/about/directory.php",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 102,
+   "college": "Gavilan College",
+   "position": "dean_ar",
+   "title_as_printed": "Director, Admissions & Records",
+   "name": "Irene Haneta",
+   "email": "ihaneta@gavilan.edu",
+   "source_url": "https://www.gavilan.edu/about/directory.php",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 103,
+   "college": "Glendale Community College",
+   "position": "college_ceo",
+   "title_as_printed": "Superintendent/President",
+   "name": "Ryan Cornner",
+   "email": "",
+   "source_url": "https://www.glendale.edu/about-gcc/administration/index.html",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 104,
+   "college": "Glendale Community College",
+   "position": "vpbs",
+   "title_as_printed": "Vice President, Administrative Services",
+   "name": "Sharlene Coleal",
+   "email": "",
+   "source_url": "https://www.glendale.edu/about-gcc/administration/index.html",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 105,
+   "college": "Glendale Community College",
+   "position": "vpaa",
+   "title_as_printed": "Vice President, Instructional Services",
+   "name": "Michael Ritterbrown",
+   "email": "",
+   "source_url": "https://www.glendale.edu/about-gcc/administration/index.html",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 106,
+   "college": "Glendale Community College",
+   "position": "vpss",
+   "title_as_printed": "Vice President, Student Services",
+   "name": "Alen Andriassian",
+   "email": "",
+   "source_url": "https://www.glendale.edu/about-gcc/administration/index.html",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 107,
+   "college": "Glendale Community College",
+   "position": "assoc_vp",
+   "title_as_printed": "Associate Vice President, Administrative Services",
+   "name": "Amy Williams",
+   "email": "",
+   "source_url": "https://www.glendale.edu/about-gcc/administration/index.html",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 108,
+   "college": "Glendale Community College",
+   "position": "assoc_vp",
+   "title_as_printed": "Associate Vice President, Technology and Innovation",
+   "name": "Michael Dioquino",
+   "email": "",
+   "source_url": "https://www.glendale.edu/about-gcc/administration/index.html",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 109,
+   "college": "Glendale Community College",
+   "position": "dean_cte",
+   "title_as_printed": "Dean, Workforce Development",
+   "name": "Federico Saucedo",
+   "email": "",
+   "source_url": "https://www.glendale.edu/about-gcc/administration/index.html",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 110,
+   "college": "Glendale Community College",
+   "position": "dean_instruction",
+   "title_as_printed": "Dean, Instructional Services (Interim)",
+   "name": "Meg Chil-Gevorkyan",
+   "email": "",
+   "source_url": "https://www.glendale.edu/about-gcc/administration/index.html",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 111,
+   "college": "Imperial Valley College",
+   "position": "college_ceo",
+   "title_as_printed": "Interim Supt/President",
+   "name": "James Limbaugh",
+   "email": "james.limbaugh@imperial.edu",
+   "source_url": "https://www.imperial.edu/faculty-and-staff/directory/index.html",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 112,
+   "college": "Imperial Valley College",
+   "position": "dean_cte",
+   "title_as_printed": "Dean of Instruction- Economic and Workforce Development",
+   "name": "Efrain Silva",
+   "email": "efrain.silva@imperial.edu",
+   "source_url": "https://www.imperial.edu/faculty-and-staff/directory/index.html",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 113,
+   "college": "Imperial Valley College",
+   "position": "dean_instruction",
+   "title_as_printed": "Dean of Instruction- Arts, Letters and Learning Services",
+   "name": "Hector Garza",
+   "email": "hector.garza@imperial.edu",
+   "source_url": "https://www.imperial.edu/faculty-and-staff/directory/index.html",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 114,
+   "college": "Imperial Valley College",
+   "position": "dean_instruction",
+   "title_as_printed": "Dean of Instruction- Math and Sciences",
+   "name": "Krista Byrd",
+   "email": "krista.byrd@imperial.edu",
+   "source_url": "https://www.imperial.edu/faculty-and-staff/directory/index.html",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 115,
+   "college": "Imperial Valley College",
+   "position": "articulation_officer",
+   "title_as_printed": "Transfer Center Coordinator and Articulation Officer",
+   "name": "Kristen Gomez",
+   "email": "kristen.gomez@imperial.edu",
+   "source_url": "https://www.imperial.edu/faculty-and-staff/directory/index.html",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 116,
+   "college": "Imperial Valley College",
+   "position": "vpbs",
+   "title_as_printed": "Vice President for Administrative Services",
+   "name": "Cesar Vega",
+   "email": "cesar.vega@imperial.edu",
+   "source_url": "https://www.imperial.edu/faculty-and-staff/directory/index.html",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 120,
+   "college": "Imperial Valley College",
+   "position": "vpss",
+   "title_as_printed": "Vice President for Student Services and Equity",
+   "name": "Alexis Ayala",
+   "email": "alexis.ayala@imperial.edu",
+   "source_url": "https://www.imperial.edu/faculty-and-staff/directory/index.html",
+   "seen_run": "sheet153-equity",
+   "first_seen": "2026-11-01T14:43:45.369056+00:00",
+   "last_seen": "2026-11-01T14:43:45.369056+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 121,
+   "college": "Imperial Valley College",
+   "position": "vpaa",
+   "title_as_printed": "Vice President of Academic Services",
+   "name": "Julia Jules Johnson",
+   "email": "jules.johnson@imperial.edu",
+   "source_url": "https://www.imperial.edu/faculty-and-staff/directory/index.html",
+   "seen_run": "sheet153-equity",
+   "first_seen": "2026-11-01T14:43:45.369056+00:00",
+   "last_seen": "2026-11-01T14:43:45.369056+00:00",
+   "gone_since": null
+  }
+ ],
+ "rows": [
+  {
+   "college": "Allan Hancock College",
+   "position": "college_ceo",
+   "title_as_printed": "AHC President",
+   "name": "Kevin G. Walthers, Ph.D.",
+   "email": "kevin.walthers@hancockcollege.edu",
+   "source_url": "https://www.hancockcollege.edu/president/index.php"
+  },
+  {
+   "college": "Allan Hancock College",
+   "position": "dean_ar",
+   "title_as_printed": "Director, Admissions & Records",
+   "name": "Dr. David Vasquez",
+   "email": "dvasquez@hancockcollege.edu",
+   "source_url": "https://www.hancockcollege.edu/admissions/staff.php"
+  },
+  {
+   "college": "Allan Hancock College",
+   "position": "vpaa",
+   "title_as_printed": "Associate Superintendent/Vice President, Academic Affairs",
+   "name": "Dr. Bob Curry",
+   "email": "",
+   "source_url": "https://www.hancockcollege.edu/president/cabinet.php"
+  },
+  {
+   "college": "Allan Hancock College",
+   "position": "vpss",
+   "title_as_printed": "Associate Superintendent/Vice President, Student Services",
+   "name": "Dr. Genevieve Siwabessy",
+   "email": "",
+   "source_url": "https://www.hancockcollege.edu/president/cabinet.php"
+  },
+  {
+   "college": "Evergreen Valley College",
+   "position": "articulation_officer",
+   "title_as_printed": "Articulation Officer / Faculty",
+   "name": "Laura Garcia",
+   "email": "Laura.Garcia@evc.edu",
+   "source_url": "https://www.evc.edu/faculty/index.html"
+  },
+  {
+   "college": "Evergreen Valley College",
+   "position": "college_ceo",
+   "title_as_printed": "President",
+   "name": "Vinicio J. López, Ed.D.",
+   "email": "",
+   "source_url": "https://www.evc.edu/about/president/administration-directory.html"
+  },
+  {
+   "college": "Evergreen Valley College",
+   "position": "vpaa",
+   "title_as_printed": "Acting Vice President of Academic Affairs",
+   "name": "Maniphone Dickerson",
+   "email": "",
+   "source_url": "https://www.evc.edu/about/president/administration-directory.html"
+  },
+  {
+   "college": "Evergreen Valley College",
+   "position": "vpbs",
+   "title_as_printed": "Interim Vice President, Administrative Services",
+   "name": "Yulian Ligioso",
+   "email": "yulian.ligioso@evc.edu",
+   "source_url": "https://www.evc.edu/faculty/index.html"
+  },
+  {
+   "college": "Evergreen Valley College",
+   "position": "vpss",
+   "title_as_printed": "Vice President, Student Services",
+   "name": "Sam Morgan",
+   "email": "Sam.Morgan@evc.edu",
+   "source_url": "https://www.evc.edu/faculty/index.html"
+  },
+  {
+   "college": "Feather River College",
+   "position": "college_ceo",
+   "title_as_printed": "Superintendent/President",
+   "name": "Dr. Kevin Trutna",
+   "email": "",
+   "source_url": "https://www.frc.edu/administration"
+  },
+  {
+   "college": "Feather River College",
+   "position": "vpaa",
+   "title_as_printed": "Dean of Instruction/CIO",
+   "name": "Dr. Derek Lerch",
+   "email": "",
+   "source_url": "https://www.frc.edu/administration"
+  },
+  {
+   "college": "Feather River College",
+   "position": "vpbs",
+   "title_as_printed": "Vice-President Business Services/CFO",
+   "name": "Morgan Turner",
+   "email": "",
+   "source_url": "https://www.frc.edu/administration"
+  },
+  {
+   "college": "Feather River College",
+   "position": "vpss",
+   "title_as_printed": "Vice-President Student Services/CSSO",
+   "name": "Dr. Carlie McCarthy",
+   "email": "",
+   "source_url": "https://www.frc.edu/administration"
+  },
+  {
+   "college": "Fullerton College",
+   "position": "college_ceo",
+   "title_as_printed": "President",
+   "name": "Cynthia Olivo, Ph.D.",
+   "email": "colivo@fullcoll.edu",
+   "source_url": "https://www.fullcoll.edu/administrative-directory/"
+  },
+  {
+   "college": "Fullerton College",
+   "position": "dean_ar",
+   "title_as_printed": "Director, Admissions and Records",
+   "name": "Rena Martinez Stluka",
+   "email": "rmartinezstluka@fullcoll.edu",
+   "source_url": "https://www.fullcoll.edu/administrative-directory/"
+  },
+  {
+   "college": "Fullerton College",
+   "position": "vpaa",
+   "title_as_printed": "Vice President, Instruction",
+   "name": "Carlos Ayon, Ph.D.",
+   "email": "cayon@fullcoll.edu",
+   "source_url": "https://www.fullcoll.edu/administrative-directory/"
+  },
+  {
+   "college": "Fullerton College",
+   "position": "vpbs",
+   "title_as_printed": "Vice President, Administrative Services",
+   "name": "Henry Hua",
+   "email": "hhua@fullcoll.edu",
+   "source_url": "https://www.fullcoll.edu/administrative-directory/"
+  },
+  {
+   "college": "Fullerton College",
+   "position": "vpss",
+   "title_as_printed": "Vice President, Student Services",
+   "name": "Sonia De La Torre, Ed.D.",
+   "email": "sdelatorre@fullcoll.edu",
+   "source_url": "https://www.fullcoll.edu/administrative-directory/"
+  },
+  {
+   "college": "Gavilan College",
+   "position": "college_ceo",
+   "title_as_printed": "Superintendent/President",
+   "name": "Pedro Avila",
+   "email": "pedroavila@gavilan.edu",
+   "source_url": "https://www.gavilan.edu/about/directory.php"
+  },
+  {
+   "college": "Gavilan College",
+   "position": "dean_ar",
+   "title_as_printed": "Director, Admissions & Records",
+   "name": "Irene Haneta",
+   "email": "ihaneta@gavilan.edu",
+   "source_url": "https://www.gavilan.edu/about/directory.php"
+  },
+  {
+   "college": "Gavilan College",
+   "position": "dean_cte",
+   "title_as_printed": "Dean, Career Education and Workforce Development",
+   "name": "Vins Chacko",
+   "email": "vchacko@gavilan.edu",
+   "source_url": "https://www.gavilan.edu/about/directory.php"
+  },
+  {
+   "college": "Gavilan College",
+   "position": "vpaa",
+   "title_as_printed": "Vice President, Academic Affairs",
+   "name": "Moaty Fayek",
+   "email": "mfayek@gavilan.edu",
+   "source_url": "https://www.gavilan.edu/about/directory.php"
+  },
+  {
+   "college": "Gavilan College",
+   "position": "vpbs",
+   "title_as_printed": "Vice President, Administrative Services",
+   "name": "Marilyn Morikang",
+   "email": "mmorikang@gavilan.edu",
+   "source_url": "https://www.gavilan.edu/administration/index.php"
+  },
+  {
+   "college": "Gavilan College",
+   "position": "vpss",
+   "title_as_printed": "Interim Vice President, Student Services",
+   "name": "Newin Paul Orante",
+   "email": "norante@gavilan.edu",
+   "source_url": "https://www.gavilan.edu/about/directory.php"
+  },
+  {
+   "college": "Glendale Community College",
+   "position": "assoc_vp",
+   "title_as_printed": "Associate Vice President, Administrative Services",
+   "name": "Amy Williams",
+   "email": "",
+   "source_url": "https://www.glendale.edu/about-gcc/administration/index.html"
+  },
+  {
+   "college": "Glendale Community College",
+   "position": "assoc_vp",
+   "title_as_printed": "Associate Vice President, Technology and Innovation",
+   "name": "Michael Dioquino",
+   "email": "",
+   "source_url": "https://www.glendale.edu/about-gcc/administration/index.html"
+  },
+  {
+   "college": "Glendale Community College",
+   "position": "college_ceo",
+   "title_as_printed": "Superintendent/President",
+   "name": "Ryan Cornner",
+   "email": "",
+   "source_url": "https://www.glendale.edu/about-gcc/administration/index.html"
+  },
+  {
+   "college": "Glendale Community College",
+   "position": "dean_cte",
+   "title_as_printed": "Dean, Workforce Development",
+   "name": "Federico Saucedo",
+   "email": "",
+   "source_url": "https://www.glendale.edu/about-gcc/administration/index.html"
+  },
+  {
+   "college": "Glendale Community College",
+   "position": "dean_instruction",
+   "title_as_printed": "Dean, Instructional Services (Interim)",
+   "name": "Meg Chil-Gevorkyan",
+   "email": "",
+   "source_url": "https://www.glendale.edu/about-gcc/administration/index.html"
+  },
+  {
+   "college": "Glendale Community College",
+   "position": "vpaa",
+   "title_as_printed": "Vice President, Instructional Services",
+   "name": "Michael Ritterbrown",
+   "email": "",
+   "source_url": "https://www.glendale.edu/about-gcc/administration/index.html"
+  },
+  {
+   "college": "Glendale Community College",
+   "position": "vpbs",
+   "title_as_printed": "Vice President, Administrative Services",
+   "name": "Sharlene Coleal",
+   "email": "",
+   "source_url": "https://www.glendale.edu/about-gcc/administration/index.html"
+  },
+  {
+   "college": "Glendale Community College",
+   "position": "vpss",
+   "title_as_printed": "Vice President, Student Services",
+   "name": "Alen Andriassian",
+   "email": "",
+   "source_url": "https://www.glendale.edu/about-gcc/administration/index.html"
+  },
+  {
+   "college": "Imperial Valley College",
+   "position": "articulation_officer",
+   "title_as_printed": "Transfer Center Coordinator and Articulation Officer",
+   "name": "Kristen Gomez",
+   "email": "kristen.gomez@imperial.edu",
+   "source_url": "https://www.imperial.edu/faculty-and-staff/directory/index.html"
+  },
+  {
+   "college": "Imperial Valley College",
+   "position": "college_ceo",
+   "title_as_printed": "Interim Supt/President",
+   "name": "James Limbaugh",
+   "email": "james.limbaugh@imperial.edu",
+   "source_url": "https://www.imperial.edu/faculty-and-staff/directory/index.html"
+  },
+  {
+   "college": "Imperial Valley College",
+   "position": "dean_cte",
+   "title_as_printed": "Dean of Instruction- Economic and Workforce Development",
+   "name": "Efrain Silva",
+   "email": "efrain.silva@imperial.edu",
+   "source_url": "https://www.imperial.edu/faculty-and-staff/directory/index.html"
+  },
+  {
+   "college": "Imperial Valley College",
+   "position": "dean_instruction",
+   "title_as_printed": "Dean of Instruction- Arts, Letters and Learning Services",
+   "name": "Hector Garza",
+   "email": "hector.garza@imperial.edu",
+   "source_url": "https://www.imperial.edu/faculty-and-staff/directory/index.html"
+  },
+  {
+   "college": "Imperial Valley College",
+   "position": "dean_instruction",
+   "title_as_printed": "Dean of Instruction- Math and Sciences",
+   "name": "Krista Byrd",
+   "email": "krista.byrd@imperial.edu",
+   "source_url": "https://www.imperial.edu/faculty-and-staff/directory/index.html"
+  },
+  {
+   "college": "Imperial Valley College",
+   "position": "vpaa",
+   "title_as_printed": "Vice President of Academic Services",
+   "name": "Julia Jules Johnson",
+   "email": "jules.johnson@imperial.edu",
+   "source_url": "https://www.imperial.edu/faculty-and-staff/directory/index.html"
+  },
+  {
+   "college": "Imperial Valley College",
+   "position": "vpbs",
+   "title_as_printed": "Vice President for Administrative Services",
+   "name": "Cesar Vega",
+   "email": "cesar.vega@imperial.edu",
+   "source_url": "https://www.imperial.edu/faculty-and-staff/directory/index.html"
+  },
+  {
+   "college": "Imperial Valley College",
+   "position": "vpss",
+   "title_as_printed": "Vice President for Student Services and Equity",
+   "name": "Alexis Ayala",
+   "email": "alexis.ayala@imperial.edu",
+   "source_url": "https://www.imperial.edu/faculty-and-staff/directory/index.html"
+  }
+ ]
+}

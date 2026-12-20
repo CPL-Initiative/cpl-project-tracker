@@ -1,0 +1,782 @@
+{
+ "college": "Feather River College",
+ "homepage": "https://www.frc.edu/",
+ "read_at": "2026-12-20T06:27:20+00:00",
+ "pages": [
+  {
+   "url": "https://www.frc.edu/",
+   "final_url": "https://www.frc.edu/",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "Veteran Services",
+     "position": "vrc",
+     "window": [
+      "Foster Youth",
+      "Learning Resources & Tutoring",
+      "Student Parent Resources",
+      "Veteran Services",
+      "Campus Life",
+      "Bookstore",
+      "Community Host Program"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Superintendent/President",
+     "position": "college_ceo",
+     "window": [
+      "Institutional Research",
+      "Office of Instruction",
+      "Student Services",
+      "Superintendent/President",
+      "Resources",
+      "Accreditation",
+      "Directory"
+     ],
+     "emails": []
+    },
+    {
+     "line": "December 2026 President's Report",
+     "position": "college_ceo",
+     "window": [
+      "All Day Event",
+      "View all upcoming events",
+      "News & Updates",
+      "December 2026 President's Report",
+      "FRC Mourns the Loss of Former Trustee Jim Meyers",
+      "December 17, 2026 Board of Trustees Organizational Meeting Agenda",
+      "November 2026 President's Report"
+     ],
+     "emails": []
+    },
+    {
+     "line": "November 2026 President's Report",
+     "position": "college_ceo",
+     "window": [
+      "December 2026 President's Report",
+      "FRC Mourns the Loss of Former Trustee Jim Meyers",
+      "December 17, 2026 Board of Trustees Organizational Meeting Agenda",
+      "November 2026 President's Report",
+      "View all news & updates",
+      "Follow FRC",
+      "Feather River College"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.frc.edu/about/Directory",
+   "final_url": "https://www.frc.edu/about/directory",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "Veteran Services",
+     "position": "vrc",
+     "window": [
+      "Foster Youth",
+      "Learning Resources & Tutoring",
+      "Student Parent Resources",
+      "Veteran Services",
+      "Campus Life",
+      "Bookstore",
+      "Community Host Program"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Superintendent/President",
+     "position": "college_ceo",
+     "window": [
+      "Institutional Research",
+      "Office of Instruction",
+      "Student Services",
+      "Superintendent/President",
+      "Resources",
+      "Accreditation",
+      "Directory"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.frc.edu/admissions/index",
+   "final_url": "https://www.frc.edu/admissions/index",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "Veteran Services",
+     "position": "vrc",
+     "window": [
+      "Foster Youth",
+      "Learning Resources & Tutoring",
+      "Student Parent Resources",
+      "Veteran Services",
+      "Campus Life",
+      "Bookstore",
+      "Community Host Program"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Superintendent/President",
+     "position": "college_ceo",
+     "window": [
+      "Institutional Research",
+      "Office of Instruction",
+      "Student Services",
+      "Superintendent/President",
+      "Resources",
+      "Accreditation",
+      "Directory"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Is a high school junior or senior and has the approval of their school principal, parent, FRC academic advisor and FRC Registrar.",
+     "position": "dean_ar",
+     "window": [
+      "Anyone 18 years of age or older;",
+      "Anyone under 18 years of age who:",
+      "Has graduated from high school, or has passed the California High School proficiency test.",
+      "Is a high school junior or senior and has the approval of their school principal, parent, FRC academic advisor and FRC Registrar.",
+      "Interested in applying to Feather River College right now?",
+      "Apply Now!",
+      "If you are a new student in need of MyFRC login credentials"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Director of Admissions & Records/Registrar",
+     "position": "dean_ar",
+     "window": [
+      "Gracie Yates - (530) 283-0202, ext. 222",
+      "Accounts Receivable Specialist",
+      "Holly Bromby - (530) 283-0202, ext. 292",
+      "Director of Admissions & Records/Registrar",
+      "Gretchen Baumgartner - (530) 283-0202, ext. 285",
+      "Fax: (530) 283-9961",
+      "Apply Now (opens in new window)"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.frc.edu/student-success-programs/veterans",
+   "final_url": "https://www.frc.edu/student-success-programs/veterans",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "FRC Veterans Services | Student Success Programs",
+     "position": "vrc",
+     "window": [
+      "FRC Veterans Services | Student Success Programs",
+      "Skip to Main Content",
+      "Open main menu",
+      "Explore FRC"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Veteran Services",
+     "position": "vrc",
+     "window": [
+      "Foster Youth",
+      "Learning Resources & Tutoring",
+      "Student Parent Resources",
+      "Veteran Services",
+      "Campus Life",
+      "Bookstore",
+      "Community Host Program"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Superintendent/President",
+     "position": "college_ceo",
+     "window": [
+      "Institutional Research",
+      "Office of Instruction",
+      "Student Services",
+      "Superintendent/President",
+      "Resources",
+      "Accreditation",
+      "Directory"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Veteran Services",
+     "position": "vrc",
+     "window": [
+      "Student Success Programs",
+      "Home",
+      "Student Success Programs",
+      "Veteran Services",
+      "Veteran Services",
+      "GI Bill® is a registered trademark of the US Department of Veterans Affairs (VA). More information about education benefits offered by VA is available at the official US government web site at benefits.va.gov/gibill.",
+      "To begin, we encourage students to meet with our Director of Student Success Programs first to learn more about Veteran resources available to them. You do not need to be using VA Benefits to receive services!"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Veteran Services",
+     "position": "vrc",
+     "window": [
+      "Home",
+      "Student Success Programs",
+      "Veteran Services",
+      "Veteran Services",
+      "GI Bill® is a registered trademark of the US Department of Veterans Affairs (VA). More information about education benefits offered by VA is available at the official US government web site at benefits.va.gov/gibill.",
+      "To begin, we encourage students to meet with our Director of Student Success Programs first to learn more about Veteran resources available to them. You do not need to be using VA Benefits to receive services!",
+      "Schedule an Appointment"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Plumas County Veteran's Services Office (530) 283-6275",
+     "position": "vrc",
+     "window": [
+      "How to Apply",
+      "There are three ways to apply for Educational Benefits:",
+      "Online at https://www.vets.gov/education/",
+      "Plumas County Veteran's Services Office (530) 283-6275",
+      "At Feather River College",
+      "*Eligible students must bring a Certificate of Eligibility or Statement of Benefits to the School Certifying Official when applying for benefits.",
+      "The State of Veteran Students In California Community Colleges - 2018 Statewide Survey"
+     ],
+     "emails": []
+    },
+    {
+     "line": "If you are an officer, you must have agreed to serve six years in addition to your original obligation",
+     "position": null,
+     "window": [
+      "Montgomery GI Bill® Selected Reserve (MGIB-SR)",
+      "MGIB-SR program provides education and training benefits to eligible members of the Selected Reserve, including the Army, Navy, Air Force, Marine Corps, or Coast Guard Reserve, Army National Guard or Air National Guard. Eligibility for this program is determined by the Selected Reserve components and VA makes the payments. To qualify, you must meet the following requirements:",
+      "Have a six-year obligation to serve in the Selected Reserve signed after June 30, 1985",
+      "If you are an officer, you must have agreed to serve six years in addition to your original obligation",
+      "For some types of training it is necessary to have a six-year commitment that begins after Sept. 30, 1990",
+      "Complete your Initial Active Duty for Training (IADT)",
+      "Meet the requirement to receive a high school diploma or equivalency certificate before completing IADT"
+     ],
+     "emails": []
+    },
+    {
+     "line": "REAP provides educational assistance to members of the Reserve components called or ordered to active duty in response to a war or national emergency declared by the president or Congress.",
+     "position": "college_ceo",
+     "window": [
+      "VA Form 22-1990",
+      "Withdraw Contributions - VA Form 22-5281",
+      "Reserve Education Assistance Program - REAP (Chapter 1607)",
+      "REAP provides educational assistance to members of the Reserve components called or ordered to active duty in response to a war or national emergency declared by the president or Congress.",
+      "Effective November 26, 2019, REAP benefits are no longer payable to claimants. Claimants with remaining entitlement under REAP will be evaluated without the claimant needing to request an election. Conversions will be automatic for claimants who do not have Post-9/11 GI Bill® entitlement based on another Period of Service (POS).",
+      "For more information regarding REAP, visit the US Department of Veterans Affairs website.",
+      "Survivors' and Dependents' Educational Assistance Program (Chapter 35)"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Completed Educational Plan through the Veterans Services Academic Advisor",
+     "position": "vrc",
+     "window": [
+      "Student Responsibilities",
+      "Before benefits are received, the student must provide the VA Certifying Official with the following:",
+      "Certificate of Eligibility",
+      "Completed Educational Plan through the Veterans Services Academic Advisor",
+      "Transcripts of all previous coursework",
+      "A copy of your DD-214 (Veterans Only)",
+      "Completed assessment test"
+     ],
+     "emails": []
+    },
+    {
+     "line": "The Academic Advisor for Veteran Services to update the Educational Plan",
+     "position": "vrc",
+     "window": [
+      "A copy of your DD-214 (Veterans Only)",
+      "Completed assessment test",
+      "Each semester the student must meet with:",
+      "The Academic Advisor for Veteran Services to update the Educational Plan",
+      "Certifying Officers to complete additional paperwork",
+      "Important: Report any changes in enrollment or academic status that may affect VA benefits to the Veterans' Certifying Officials at FRC. When changes are not reported, the result is often underpayment or overpayment of VA benefits.",
+      "Veterans Certifying Official"
+     ],
+     "emails": []
+    },
+    {
+     "line": "California Veterans Resource Book",
+     "position": "vrc",
+     "window": [
+      "Whether you’re just getting out of the service or you’ve been a civilian for years now, the VA Welcome Kit can help guide you to the benefits and services you’ve earned.",
+      "Based on where you are in life, your VA benefits and services can support you in different ways. Keep your welcome kit handy so you can turn to it throughout your life—like when it’s time to go to school, get a job, buy a house, get health care, retire, or make plans for your care as you age.",
+      "Downloadable Welcom kits can be found here",
+      "California Veterans Resource Book",
+      "The California Veterans Resource Book assists you with accessing the wide variety of services and benefits available to Veterans and family members. This resource book includes detailed information about getting a driver license Veteran designation on page 21, along with much more. Please use it – and share it – to learn more about Veterans benefits available from local, state, and federal governments and how you may access them.",
+      "PTSD Coach App - Click Here to download",
+      "The PTSD Coach app can help you learn about and manage symptoms that often occur after trauma. Features include:"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Director of Student Success Programs",
+     "position": null,
+     "window": [
+      "VA Regional Processing Office",
+      "PO Box 8888",
+      "Muskogee, OK 74402-8888",
+      "Director of Student Success Programs",
+      "Tara Hamler",
+      "Phone: (530) 283-0202 ext. 301",
+      "Email: thamler@frc.edu thamler@frc.edu"
+     ],
+     "emails": [
+      "thamler@frc.edu"
+     ]
+    },
+    {
+     "line": "Director of Financial Aid & Certifying Official",
+     "position": null,
+     "window": [
+      "Phone: (530) 283-0202 ext. 301",
+      "Email: thamler@frc.edu thamler@frc.edu",
+      "Book time with Tara",
+      "Director of Financial Aid & Certifying Official",
+      "Vanessa Gibson",
+      "Phone: (530) 283-0202 ext. 241",
+      "Email: veterans@frc.edu veterans@frc.edu or vgibson@frc.edu vgibson@frc.edu"
+     ],
+     "emails": [
+      "thamler@frc.edu",
+      "veterans@frc.edu",
+      "vgibson@frc.edu"
+     ]
+    },
+    {
+     "line": "Veterans Services",
+     "position": "vrc",
+     "window": [
+      "CalWorks",
+      "NextUp (Foster Youth)",
+      "Undocumented Services",
+      "Veterans Services",
+      "Student Success Programs Events Calendar",
+      "This site provides information using PDF, visit this link to download the Adobe Acrobat Reader DC software.",
+      "Request Information"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.frc.edu/studentservices/getting-involved",
+   "final_url": "https://www.frc.edu/studentservices/getting-involved",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "Veteran Services",
+     "position": "vrc",
+     "window": [
+      "Foster Youth",
+      "Learning Resources & Tutoring",
+      "Student Parent Resources",
+      "Veteran Services",
+      "Campus Life",
+      "Bookstore",
+      "Community Host Program"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Superintendent/President",
+     "position": "college_ceo",
+     "window": [
+      "Institutional Research",
+      "Office of Instruction",
+      "Student Services",
+      "Superintendent/President",
+      "Resources",
+      "Accreditation",
+      "Directory"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.frc.edu/admj/index",
+   "final_url": "https://www.frc.edu/admj/index",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "Veteran Services",
+     "position": "vrc",
+     "window": [
+      "Foster Youth",
+      "Learning Resources & Tutoring",
+      "Student Parent Resources",
+      "Veteran Services",
+      "Campus Life",
+      "Bookstore",
+      "Community Host Program"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Superintendent/President",
+     "position": "college_ceo",
+     "window": [
+      "Institutional Research",
+      "Office of Instruction",
+      "Student Services",
+      "Superintendent/President",
+      "Resources",
+      "Accreditation",
+      "Directory"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.frc.edu/orl",
+   "final_url": "https://www.frc.edu/orl",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "Veteran Services",
+     "position": "vrc",
+     "window": [
+      "Foster Youth",
+      "Learning Resources & Tutoring",
+      "Student Parent Resources",
+      "Veteran Services",
+      "Campus Life",
+      "Bookstore",
+      "Community Host Program"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Superintendent/President",
+     "position": "college_ceo",
+     "window": [
+      "Institutional Research",
+      "Office of Instruction",
+      "Student Services",
+      "Superintendent/President",
+      "Resources",
+      "Accreditation",
+      "Directory"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.frc.edu/administration",
+   "final_url": "https://www.frc.edu/administration",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "Veteran Services",
+     "position": "vrc",
+     "window": [
+      "Foster Youth",
+      "Learning Resources & Tutoring",
+      "Student Parent Resources",
+      "Veteran Services",
+      "Campus Life",
+      "Bookstore",
+      "Community Host Program"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Superintendent/President",
+     "position": "college_ceo",
+     "window": [
+      "Institutional Research",
+      "Office of Instruction",
+      "Student Services",
+      "Superintendent/President",
+      "Resources",
+      "Accreditation",
+      "Directory"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Superintendent/President",
+     "position": "college_ceo",
+     "window": [
+      "Administration",
+      "You can find out about the members of the FRC administration and about administration initiatives, policies, perspectives, and accomplishments by following the links below.",
+      "Dr. Kevin Trutna",
+      "Superintendent/President",
+      "Dr. Derek Lerch",
+      "Dean of Instruction/CIO",
+      "Dr. Katie Desmond"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Dean of Instruction/CIO",
+     "position": "vpaa",
+     "window": [
+      "Dr. Kevin Trutna",
+      "Superintendent/President",
+      "Dr. Derek Lerch",
+      "Dean of Instruction/CIO",
+      "Dr. Katie Desmond",
+      "Instructional Dean",
+      "Dr. Carlie McCarthy"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Instructional Dean",
+     "position": null,
+     "window": [
+      "Dr. Derek Lerch",
+      "Dean of Instruction/CIO",
+      "Dr. Katie Desmond",
+      "Instructional Dean",
+      "Dr. Carlie McCarthy",
+      "Vice-President Student Services/CSSO",
+      "Morgan Turner"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Vice-President Student Services/CSSO",
+     "position": "vpss",
+     "window": [
+      "Dr. Katie Desmond",
+      "Instructional Dean",
+      "Dr. Carlie McCarthy",
+      "Vice-President Student Services/CSSO",
+      "Morgan Turner",
+      "Vice-President Business Services/CFO",
+      "Anthony Warndorf"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Vice-President Business Services/CFO",
+     "position": "vpbs",
+     "window": [
+      "Dr. Carlie McCarthy",
+      "Vice-President Student Services/CSSO",
+      "Morgan Turner",
+      "Vice-President Business Services/CFO",
+      "Anthony Warndorf",
+      "Director of Facilities",
+      "Thomas Armstrong"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Director of Facilities",
+     "position": null,
+     "window": [
+      "Morgan Turner",
+      "Vice-President Business Services/CFO",
+      "Anthony Warndorf",
+      "Director of Facilities",
+      "Thomas Armstrong",
+      "Athletic Director",
+      "athletics.frc.edu/landing/index (opens in new window)"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Athletic Director",
+     "position": null,
+     "window": [
+      "Anthony Warndorf",
+      "Director of Facilities",
+      "Thomas Armstrong",
+      "Athletic Director",
+      "athletics.frc.edu/landing/index (opens in new window)",
+      "Scott Tuss",
+      "Director of Information Services/CTO"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Director of Information Services/CTO",
+     "position": null,
+     "window": [
+      "Athletic Director",
+      "athletics.frc.edu/landing/index (opens in new window)",
+      "Scott Tuss",
+      "Director of Information Services/CTO",
+      "Sean Whaley",
+      "Director of Institutional Research and Planning",
+      "Cheryl Kolb"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Director of Institutional Research and Planning",
+     "position": null,
+     "window": [
+      "Scott Tuss",
+      "Director of Information Services/CTO",
+      "Sean Whaley",
+      "Director of Institutional Research and Planning",
+      "Cheryl Kolb",
+      "Administrative Assistant/Executive Secretary",
+      "FRC Mission Statement"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Agendas, Minutes, and President's Reports",
+     "position": "college_ceo",
+     "window": [
+      "Nourish the Community - As a member of our community, we take pride in affirming an active partnership in improving the quality of life and economic development in our area.",
+      "Accreditation",
+      "Board of Trustees",
+      "Agendas, Minutes, and President's Reports",
+      "Board Policies and Administrative Procedures",
+      "Business Services",
+      "FRC Foundation"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Superintendent/President",
+     "position": "college_ceo",
+     "window": [
+      "Statement of Mission",
+      "Strategic Plan",
+      "Student Services Office",
+      "Superintendent/President",
+      "This site provides information using PDF, visit this link to download the Adobe Acrobat Reader DC software.",
+      "Request Information",
+      "Apply to FRC"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.frc.edu/administration/administrationlanding",
+   "final_url": "https://www.frc.edu/administration/administrationlanding",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "Veteran Services",
+     "position": "vrc",
+     "window": [
+      "Foster Youth",
+      "Learning Resources & Tutoring",
+      "Student Parent Resources",
+      "Veteran Services",
+      "Campus Life",
+      "Bookstore",
+      "Community Host Program"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Superintendent/President",
+     "position": "college_ceo",
+     "window": [
+      "Institutional Research",
+      "Office of Instruction",
+      "Student Services",
+      "Superintendent/President",
+      "Resources",
+      "Accreditation",
+      "Directory"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Superintendent/President",
+     "position": "college_ceo",
+     "window": [
+      "Institutional Research",
+      "Office of Instruction",
+      "Student Services",
+      "Superintendent/President",
+      "RESOURCES",
+      "Accreditation",
+      "Directory"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Agendas, Minutes, and President's Reports",
+     "position": "college_ceo",
+     "window": [
+      "Sustainablility",
+      "Accreditation",
+      "Board of Trustees",
+      "Agendas, Minutes, and President's Reports",
+      "Board Policies and Administrative Procedures",
+      "Business Services",
+      "FRC Foundation"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Superintendent/President",
+     "position": "college_ceo",
+     "window": [
+      "Statement of Mission",
+      "Strategic Plan",
+      "Student Services Office",
+      "Superintendent/President",
+      "This site provides information using PDF, visit this link to download the Adobe Acrobat Reader DC software.",
+      "Request Information",
+      "Apply to FRC"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.frc.edu/admj",
+   "final_url": "https://www.frc.edu/admj",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "Veteran Services",
+     "position": "vrc",
+     "window": [
+      "Foster Youth",
+      "Learning Resources & Tutoring",
+      "Student Parent Resources",
+      "Veteran Services",
+      "Campus Life",
+      "Bookstore",
+      "Community Host Program"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Superintendent/President",
+     "position": "college_ceo",
+     "window": [
+      "Institutional Research",
+      "Office of Instruction",
+      "Student Services",
+      "Superintendent/President",
+      "Resources",
+      "Accreditation",
+      "Directory"
+     ],
+     "emails": []
+    }
+   ]
+  }
+ ],
+ "unread_links": [],
+ "run": "50590981964"
+}

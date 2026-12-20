@@ -1,0 +1,1859 @@
+{
+ "college": "Foothill College",
+ "homepage": "https://foothill.edu/",
+ "read_at": "2026-12-20T06:29:04+00:00",
+ "pages": [
+  {
+   "url": "https://foothill.edu/",
+   "final_url": "https://www.foothill.edu/",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "President's Office",
+     "position": "college_ceo",
+     "window": [
+      "About Us",
+      "WHO WE ARE",
+      "About Foothill",
+      "President's Office",
+      "Mission & Values",
+      "Equity & Inclusion",
+      "Accreditation"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.foothill.edu/president/index.html",
+   "final_url": "https://www.foothill.edu/president/index.html",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "President's Office",
+     "position": "college_ceo",
+     "window": [
+      "President's Office",
+      "Foothill CollegeToggle menu",
+      "About Us",
+      "WHO WE ARE"
+     ],
+     "emails": []
+    },
+    {
+     "line": "President's Office",
+     "position": "college_ceo",
+     "window": [
+      "About Us",
+      "WHO WE ARE",
+      "About Foothill",
+      "President's Office",
+      "Mission & Values",
+      "Equity & Inclusion",
+      "Accreditation"
+     ],
+     "emails": []
+    },
+    {
+     "line": "President Kristina Whalen",
+     "position": "college_ceo",
+     "window": [
+      "Visit",
+      "Start",
+      "Register",
+      "President Kristina Whalen",
+      "In This Section",
+      "In This Section",
+      "President's Messages"
+     ],
+     "emails": []
+    },
+    {
+     "line": "President's Messages",
+     "position": "college_ceo",
+     "window": [
+      "President Kristina Whalen",
+      "In This Section",
+      "In This Section",
+      "President's Messages",
+      "Experience Campaign",
+      "Leadership & Org Chart",
+      "President's Medal"
+     ],
+     "emails": []
+    },
+    {
+     "line": "President's Medal",
+     "position": "college_ceo",
+     "window": [
+      "President's Messages",
+      "Experience Campaign",
+      "Leadership & Org Chart",
+      "President's Medal",
+      "Institutional Position Statements",
+      "Board Reports",
+      "Home>"
+     ],
+     "emails": []
+    },
+    {
+     "line": "President's Office",
+     "position": "college_ceo",
+     "window": [
+      "Institutional Position Statements",
+      "Board Reports",
+      "Home>",
+      "President's Office",
+      "Welcome to Foothill College",
+      "At Foothill College, we believe education transforms lives and communities. We strive",
+      "to be a catalyst for the change we want to see in the world. Here, you’ll join a vibrant"
+     ],
+     "emails": []
+    },
+    {
+     "line": "President's 12345",
+     "position": "college_ceo",
+     "window": [
+      "Discover what’s possible when excellence, equity, and innovation come together. Experience",
+      "Foothill College.",
+      "Kristina Whalen",
+      "President's 12345",
+      "Messages from Kristina Whalen",
+      "FALL quarter 2026",
+      "The Way of the Owl"
+     ],
+     "emails": []
+    },
+    {
+     "line": "This framework guides every decision we make—including the president's annual goals.",
+     "position": "college_ceo",
+     "window": [
+      "Remove barriers so you can stay focused on your goals.",
+      "Exceed your expectations through high-quality teaching, programs, and service.",
+      "Provide heart-forward care that centers empathy, respect, and belonging in everything we do.",
+      "This framework guides every decision we make—including the president's annual goals.",
+      "Strategic Planning",
+      "Presentations",
+      "Vision 2030"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.foothill.edu/directory/index.html",
+   "final_url": "https://www.foothill.edu/directory/index.html",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "President's Office",
+     "position": "college_ceo",
+     "window": [
+      "About Us",
+      "WHO WE ARE",
+      "About Foothill",
+      "President's Office",
+      "Mission & Values",
+      "Equity & Inclusion",
+      "Accreditation"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.foothill.edu/rsl-symposium/",
+   "final_url": "https://www.foothill.edu/rsl-symposium/",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "President's Office",
+     "position": "college_ceo",
+     "window": [
+      "About Us",
+      "WHO WE ARE",
+      "About Foothill",
+      "President's Office",
+      "Mission & Values",
+      "Equity & Inclusion",
+      "Accreditation"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.foothill.edu/apply-and-register/admissions-and-records/index.html",
+   "final_url": "https://www.foothill.edu/apply-and-register/admissions-and-records/index.html",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "President's Office",
+     "position": "college_ceo",
+     "window": [
+      "About Us",
+      "WHO WE ARE",
+      "About Foothill",
+      "President's Office",
+      "Mission & Values",
+      "Equity & Inclusion",
+      "Accreditation"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.foothill.edu/veterans/index.html",
+   "final_url": "https://www.foothill.edu/veterans/index.html",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "Veterans Resource Center | Foothill College",
+     "position": "vrc",
+     "window": [
+      "Veterans Resource Center | Foothill College",
+      "Foothill CollegeToggle menu",
+      "About Us",
+      "WHO WE ARE"
+     ],
+     "emails": []
+    },
+    {
+     "line": "President's Office",
+     "position": "college_ceo",
+     "window": [
+      "About Us",
+      "WHO WE ARE",
+      "About Foothill",
+      "President's Office",
+      "Mission & Values",
+      "Equity & Inclusion",
+      "Accreditation"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Veterans Resource Center",
+     "position": "vrc",
+     "window": [
+      "Visit",
+      "Start",
+      "Register",
+      "Veterans Resource Center",
+      "Home>",
+      "Veterans Resource Center",
+      "IN THIS SECTION"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Veterans Resource Center",
+     "position": "vrc",
+     "window": [
+      "Register",
+      "Veterans Resource Center",
+      "Home>",
+      "Veterans Resource Center",
+      "IN THIS SECTION",
+      "Toggle sub-navigation menu",
+      "College Policies for Military"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Foothill Veterans Resource Center",
+     "position": "vrc",
+     "window": [
+      "Tuition Assistance",
+      "VRC Counseling",
+      "Foothill 5K Run",
+      "Foothill Veterans Resource Center",
+      "The Veterans Resource Center (VRC) assists military veterans, service members, and",
+      "their dependents in successfully navigating the college experience. We provide personal",
+      "and academic advisement, workshops, and holistic personal and professional development"
+     ],
+     "emails": []
+    },
+    {
+     "line": "The Veterans Resource Center (VRC) assists military veterans, service members, and",
+     "position": "vrc",
+     "window": [
+      "VRC Counseling",
+      "Foothill 5K Run",
+      "Foothill Veterans Resource Center",
+      "The Veterans Resource Center (VRC) assists military veterans, service members, and",
+      "their dependents in successfully navigating the college experience. We provide personal",
+      "and academic advisement, workshops, and holistic personal and professional development",
+      "opportunities to help you transition to Foothill College."
+     ],
+     "emails": []
+    },
+    {
+     "line": "Did you know that the Veterans Resource Center can support you with a calculator loan?",
+     "position": "vrc",
+     "window": [
+      "Apply for VA Educational Benefits",
+      "GI Bill® Benefits Education",
+      "VRC Equipment Loan Program",
+      "Did you know that the Veterans Resource Center can support you with a calculator loan?",
+      "Please inquire at the VRC.",
+      "Help the VRC",
+      "At Foothill, we understand and appreciate the dedication of our veterans, service"
+     ],
+     "emails": []
+    },
+    {
+     "line": "The Veteran Resource Center is the go-to resource, providing comprehensive support",
+     "position": "vrc",
+     "window": [
+      "Help the VRC",
+      "At Foothill, we understand and appreciate the dedication of our veterans, service",
+      "members, and military dependents. We've built a welcoming and supportive environment.",
+      "The Veteran Resource Center is the go-to resource, providing comprehensive support",
+      "to help military-affiliated students succeed.",
+      "Food insecurity is a concern for students on a fixed income. The VRC provides meals",
+      "and snacks to support their progress. You can help us stock up on food through our Wish List."
+     ],
+     "emails": []
+    },
+    {
+     "line": "Veterans Resource Center",
+     "position": "vrc",
+     "window": [
+      "GI Bill® is a registered trademark of the U.S. Department of Veterans Affairs (VA). More information about education benefits offered by VA is available at the official",
+      "U.S. government",
+      "Contact Us",
+      "Veterans Resource Center",
+      "Building 5400, Room 5403",
+      "(650) 949-7912",
+      "[email protected]"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.foothill.edu/directory/",
+   "final_url": "https://www.foothill.edu/directory/",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "President's Office",
+     "position": "college_ceo",
+     "window": [
+      "About Us",
+      "WHO WE ARE",
+      "About Foothill",
+      "President's Office",
+      "Mission & Values",
+      "Equity & Inclusion",
+      "Accreditation"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.foothill.edu/president/leadership.html",
+   "final_url": "https://www.foothill.edu/president/leadership.html",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "President's Office",
+     "position": "college_ceo",
+     "window": [
+      "About Us",
+      "WHO WE ARE",
+      "About Foothill",
+      "President's Office",
+      "Mission & Values",
+      "Equity & Inclusion",
+      "Accreditation"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Home>President's Office >",
+     "position": "college_ceo",
+     "window": [
+      "Start",
+      "Register",
+      "Leadership & Org Chart",
+      "Home>President's Office >",
+      "Leadership & Org Chart",
+      "IN THIS SECTION",
+      "Toggle sub-navigation menu"
+     ],
+     "emails": []
+    },
+    {
+     "line": "President's Office",
+     "position": "college_ceo",
+     "window": [
+      "Leadership & Org Chart",
+      "IN THIS SECTION",
+      "Toggle sub-navigation menu",
+      "President's Office",
+      "President's Message",
+      "Experience Campaign",
+      "Leadership & Org Chart"
+     ],
+     "emails": []
+    },
+    {
+     "line": "President's Message",
+     "position": "college_ceo",
+     "window": [
+      "IN THIS SECTION",
+      "Toggle sub-navigation menu",
+      "President's Office",
+      "President's Message",
+      "Experience Campaign",
+      "Leadership & Org Chart",
+      "President's Medal"
+     ],
+     "emails": []
+    },
+    {
+     "line": "President's Medal",
+     "position": "college_ceo",
+     "window": [
+      "President's Message",
+      "Experience Campaign",
+      "Leadership & Org Chart",
+      "President's Medal",
+      "Foothill College Student Poet Laureate",
+      "Governance at Foothill",
+      "Toggle"
+     ],
+     "emails": []
+    },
+    {
+     "line": "President's Office",
+     "position": "college_ceo",
+     "window": [
+      "Toggle",
+      "Governance & Decision-Making",
+      "MIPC Mission Informed Planning Council",
+      "President's Office",
+      "Committees",
+      "Building, Grounds & Sustainability",
+      "Curriculum Committee"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office",
+     "position": "district_ceo",
+     "window": [
+      "CSEA",
+      "Faculty Association",
+      "District Level",
+      "Chancellor's Office",
+      "Board of Trustees",
+      "District Academic Senate",
+      "Institutional Effectiveness Committee"
+     ],
+     "emails": []
+    },
+    {
+     "line": "President",
+     "position": "college_ceo",
+     "window": [
+      "The Economic Impact of Foothill College",
+      "Leadership",
+      "Kristina Whalen, Ph.D.",
+      "President",
+      "Administration Building 1900",
+      "650.949.7200",
+      "[email protected]"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Offices Reporting to the President",
+     "position": "college_ceo",
+     "window": [
+      "Administration Building 1900",
+      "650.949.7200",
+      "[email protected]",
+      "Offices Reporting to the President",
+      "Office of Instruction",
+      "Stacy Gleixner, Ph.D.",
+      "Vice President, Instruction"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Vice President, Instruction",
+     "position": "vpaa",
+     "window": [
+      "Offices Reporting to the President",
+      "Office of Instruction",
+      "Stacy Gleixner, Ph.D.",
+      "Vice President, Instruction",
+      "Bldg 1900, Office 1918",
+      "650.949.7209",
+      "[email protected]"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Vice President, Student Services",
+     "position": "vpss",
+     "window": [
+      "[email protected]",
+      "Office of Student Services",
+      "Laurie Scolari, Ed.D.",
+      "Vice President, Student Services",
+      "Bldg 1900, Office 1915",
+      "650.949.7823",
+      "[email protected]"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Vice President, Finance & Administrative Services",
+     "position": null,
+     "window": [
+      "[email protected]",
+      "Office of Finance & Administrative Services",
+      "Bradley Olin, Ed.D.",
+      "Vice President, Finance & Administrative Services",
+      "Bldg 1900, Office 1906",
+      "Office of College and Community Relations, Marketing and Communications",
+      "Simon Pennington, M.A."
+     ],
+     "emails": []
+    },
+    {
+     "line": "Vice President, Workforce Innovation & Economic Development",
+     "position": null,
+     "window": [
+      "[email protected]",
+      "Office of Workforce Innovation and Economic Development",
+      "Teresa Ong, M.A.",
+      "Vice President, Workforce Innovation & Economic Development",
+      "Sunnyvale Center, Office 115; Main Campus, Bldg 1900, Office 1902",
+      "408.745.8060",
+      "[email protected]"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Director, Research and Planning",
+     "position": null,
+     "window": [
+      "[email protected]",
+      "Office of Institutional Research & Planning",
+      "Elaine Kuo, Ph.D.",
+      "Director, Research and Planning",
+      "Bldg 1900, Office 1959",
+      "650.949.6198",
+      "[email protected]"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.fhda.edu/_directories/index.html",
+   "final_url": "https://www.fhda.edu/_directories/index.html",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "Chancellor’s Messages",
+     "position": "district_ceo",
+     "window": [
+      "Audit & Finance Committee",
+      "Board Member Profiles",
+      "Board of Trustees",
+      "Chancellor’s Messages",
+      "Chancellor’s Office",
+      "Executive Leadership Team",
+      "Participatory Governance"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor’s Office",
+     "position": "district_ceo",
+     "window": [
+      "Board Member Profiles",
+      "Board of Trustees",
+      "Chancellor’s Messages",
+      "Chancellor’s Office",
+      "Executive Leadership Team",
+      "Participatory Governance",
+      "Vision & Priorities"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor’s Office Contacts",
+     "position": "district_ceo",
+     "window": [
+      "Reach an Office",
+      "Reach an Office",
+      "Board of Trustees",
+      "Chancellor’s Office Contacts",
+      "Report a Concern to Police",
+      "Report an Accessibility Concern",
+      "Foothill-De Anza"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office",
+     "position": "district_ceo",
+     "window": [
+      "650.949.6100",
+      "Business Services",
+      "650.949.6202",
+      "Chancellor's Office",
+      "650.949.6100",
+      "Educational Technology Services (ETS)",
+      "408.864.8324"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor’s Office",
+     "position": "district_ceo",
+     "window": [
+      "About the District",
+      "Accreditation",
+      "Board of Trustees",
+      "Chancellor’s Office",
+      "District News",
+      "Participatory Governance",
+      "Quick Links"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.foothill.edu/president/",
+   "final_url": "https://www.foothill.edu/president/",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "President's Office",
+     "position": "college_ceo",
+     "window": [
+      "President's Office",
+      "Foothill CollegeToggle menu",
+      "About Us",
+      "WHO WE ARE"
+     ],
+     "emails": []
+    },
+    {
+     "line": "President's Office",
+     "position": "college_ceo",
+     "window": [
+      "About Us",
+      "WHO WE ARE",
+      "About Foothill",
+      "President's Office",
+      "Mission & Values",
+      "Equity & Inclusion",
+      "Accreditation"
+     ],
+     "emails": []
+    },
+    {
+     "line": "President Kristina Whalen",
+     "position": "college_ceo",
+     "window": [
+      "Visit",
+      "Start",
+      "Register",
+      "President Kristina Whalen",
+      "In This Section",
+      "In This Section",
+      "President's Messages"
+     ],
+     "emails": []
+    },
+    {
+     "line": "President's Messages",
+     "position": "college_ceo",
+     "window": [
+      "President Kristina Whalen",
+      "In This Section",
+      "In This Section",
+      "President's Messages",
+      "Experience Campaign",
+      "Leadership & Org Chart",
+      "President's Medal"
+     ],
+     "emails": []
+    },
+    {
+     "line": "President's Medal",
+     "position": "college_ceo",
+     "window": [
+      "President's Messages",
+      "Experience Campaign",
+      "Leadership & Org Chart",
+      "President's Medal",
+      "Institutional Position Statements",
+      "Board Reports",
+      "Home>"
+     ],
+     "emails": []
+    },
+    {
+     "line": "President's Office",
+     "position": "college_ceo",
+     "window": [
+      "Institutional Position Statements",
+      "Board Reports",
+      "Home>",
+      "President's Office",
+      "Welcome to Foothill College",
+      "At Foothill College, we believe education transforms lives and communities. We strive",
+      "to be a catalyst for the change we want to see in the world. Here, you’ll join a vibrant"
+     ],
+     "emails": []
+    },
+    {
+     "line": "President's 12345",
+     "position": "college_ceo",
+     "window": [
+      "Discover what’s possible when excellence, equity, and innovation come together. Experience",
+      "Foothill College.",
+      "Kristina Whalen",
+      "President's 12345",
+      "Messages from Kristina Whalen",
+      "FALL quarter 2026",
+      "The Way of the Owl"
+     ],
+     "emails": []
+    },
+    {
+     "line": "This framework guides every decision we make—including the president's annual goals.",
+     "position": "college_ceo",
+     "window": [
+      "Remove barriers so you can stay focused on your goals.",
+      "Exceed your expectations through high-quality teaching, programs, and service.",
+      "Provide heart-forward care that centers empathy, respect, and belonging in everything we do.",
+      "This framework guides every decision we make—including the president's annual goals.",
+      "Strategic Planning",
+      "Presentations",
+      "Vision 2030"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "http://www.fhda.edu/_chancellor/",
+   "final_url": "https://www.fhda.edu/_chancellor/",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "Chancellor – Foothill-De Anza",
+     "position": "district_ceo",
+     "window": [
+      "Chancellor – Foothill-De Anza",
+      "Skip to main content",
+      "Foothill College",
+      "De Anza College"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor’s Messages",
+     "position": "district_ceo",
+     "window": [
+      "Audit & Finance Committee",
+      "Board Member Profiles",
+      "Board of Trustees",
+      "Chancellor’s Messages",
+      "Chancellor’s Office",
+      "Executive Leadership Team",
+      "Participatory Governance"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor’s Office",
+     "position": "district_ceo",
+     "window": [
+      "Board Member Profiles",
+      "Board of Trustees",
+      "Chancellor’s Messages",
+      "Chancellor’s Office",
+      "Executive Leadership Team",
+      "Participatory Governance",
+      "Vision & Priorities"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor’s Office Contacts",
+     "position": "district_ceo",
+     "window": [
+      "Reach an Office",
+      "Reach an Office",
+      "Board of Trustees",
+      "Chancellor’s Office Contacts",
+      "Report a Concern to Police",
+      "Report an Accessibility Concern",
+      "Foothill-De Anza"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor",
+     "position": "district_ceo",
+     "window": [
+      "Report an Accessibility Concern",
+      "Foothill-De Anza",
+      "Home›",
+      "Chancellor",
+      "Skip to page content",
+      "Chancellor's Office Contacts",
+      "Executive Leadership Team"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Contacts",
+     "position": "district_ceo",
+     "window": [
+      "Home›",
+      "Chancellor",
+      "Skip to page content",
+      "Chancellor's Office Contacts",
+      "Executive Leadership Team",
+      "Chancellor's Messages",
+      "Vision and Priorities"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Messages",
+     "position": "district_ceo",
+     "window": [
+      "Skip to page content",
+      "Chancellor's Office Contacts",
+      "Executive Leadership Team",
+      "Chancellor's Messages",
+      "Vision and Priorities",
+      "Informational Sessions",
+      "Foothill-De Anza Community College District Opening Day"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Contacts",
+     "position": "district_ceo",
+     "window": [
+      "Informational Sessions",
+      "Foothill-De Anza Community College District Opening Day",
+      "In This SectionChancellor",
+      "Chancellor's Office Contacts",
+      "Executive Leadership Team",
+      "Chancellor's Messages",
+      "Vision and Priorities"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Messages",
+     "position": "district_ceo",
+     "window": [
+      "In This SectionChancellor",
+      "Chancellor's Office Contacts",
+      "Executive Leadership Team",
+      "Chancellor's Messages",
+      "Vision and Priorities",
+      "Informational Sessions",
+      "Foothill-De Anza Community College District Opening Day"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor",
+     "position": "district_ceo",
+     "window": [
+      "Vision and Priorities",
+      "Informational Sessions",
+      "Foothill-De Anza Community College District Opening Day",
+      "Chancellor",
+      "OFFICE OF THE CHANCELLOR",
+      "Lee D. Lambert, Chancellor",
+      "Foothill-De Anza Community College District officially welcomed new Chancellor Lee"
+     ],
+     "emails": []
+    },
+    {
+     "line": "OFFICE OF THE CHANCELLOR",
+     "position": "district_ceo",
+     "window": [
+      "Informational Sessions",
+      "Foothill-De Anza Community College District Opening Day",
+      "Chancellor",
+      "OFFICE OF THE CHANCELLOR",
+      "Lee D. Lambert, Chancellor",
+      "Foothill-De Anza Community College District officially welcomed new Chancellor Lee",
+      "D. Lambert on July 31, 2023. Lambert is a visionary leader who has served as a senior-level"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Lee D. Lambert, Chancellor",
+     "position": "district_ceo",
+     "window": [
+      "Foothill-De Anza Community College District Opening Day",
+      "Chancellor",
+      "OFFICE OF THE CHANCELLOR",
+      "Lee D. Lambert, Chancellor",
+      "Foothill-De Anza Community College District officially welcomed new Chancellor Lee",
+      "D. Lambert on July 31, 2023. Lambert is a visionary leader who has served as a senior-level",
+      "community college executive for more than two decades."
+     ],
+     "emails": []
+    },
+    {
+     "line": "Foothill-De Anza Community College District officially welcomed new Chancellor Lee",
+     "position": "district_ceo",
+     "window": [
+      "Chancellor",
+      "OFFICE OF THE CHANCELLOR",
+      "Lee D. Lambert, Chancellor",
+      "Foothill-De Anza Community College District officially welcomed new Chancellor Lee",
+      "D. Lambert on July 31, 2023. Lambert is a visionary leader who has served as a senior-level",
+      "community college executive for more than two decades.",
+      "Prior to Foothill-De Anza, Lambert served as chancellor of Pima Community College in Tucson, Arizona, where he led a transformation of the college"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Prior to Foothill-De Anza, Lambert served as chancellor of Pima Community College in Tucson, Arizona, where he led a transformation of the college",
+     "position": "district_ceo",
+     "window": [
+      "Foothill-De Anza Community College District officially welcomed new Chancellor Lee",
+      "D. Lambert on July 31, 2023. Lambert is a visionary leader who has served as a senior-level",
+      "community college executive for more than two decades.",
+      "Prior to Foothill-De Anza, Lambert served as chancellor of Pima Community College in Tucson, Arizona, where he led a transformation of the college",
+      "into Centers of Excellence in applied technology, health care, hospitality, information",
+      "technology and cybersecurity, public safety, and the arts.",
+      "Lambert is a dynamic advocate for diversity, equity and inclusion, student success,"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Association for Community College Entrepreneurship Entrepreneurial President of the",
+     "position": "college_ceo",
+     "window": [
+      "Among Lambert's many achievements and recognitions are the Kathleen deLaski Innovator",
+      "Award, League of United Latin American Citizens Humanitarian Award, the Association",
+      "of Community College Trustees Marie Y. Martin CEO of the Year Award, and the National",
+      "Association for Community College Entrepreneurship Entrepreneurial President of the",
+      "Year Award. He has also been honored as Tucson Man of the Year and a National Guard",
+      "and Reserves of the U.S. Patriotic Employer.",
+      "A sought after thought leader, Lambert serves on numerous local, state, and national"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor’s Office",
+     "position": "district_ceo",
+     "window": [
+      "About the District",
+      "Accreditation",
+      "Board of Trustees",
+      "Chancellor’s Office",
+      "District News",
+      "Participatory Governance",
+      "Quick Links"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.fhda.edu/_chancellor/c-chancellor-messages.html",
+   "final_url": "https://www.fhda.edu/_chancellor/c-chancellor-messages.html",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "Chancellor's Messages – Foothill-De Anza",
+     "position": "district_ceo",
+     "window": [
+      "Chancellor's Messages – Foothill-De Anza",
+      "Skip to main content",
+      "Foothill College",
+      "De Anza College"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor’s Messages",
+     "position": "district_ceo",
+     "window": [
+      "Audit & Finance Committee",
+      "Board Member Profiles",
+      "Board of Trustees",
+      "Chancellor’s Messages",
+      "Chancellor’s Office",
+      "Executive Leadership Team",
+      "Participatory Governance"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor’s Office",
+     "position": "district_ceo",
+     "window": [
+      "Board Member Profiles",
+      "Board of Trustees",
+      "Chancellor’s Messages",
+      "Chancellor’s Office",
+      "Executive Leadership Team",
+      "Participatory Governance",
+      "Vision & Priorities"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor’s Office Contacts",
+     "position": "district_ceo",
+     "window": [
+      "Reach an Office",
+      "Reach an Office",
+      "Board of Trustees",
+      "Chancellor’s Office Contacts",
+      "Report a Concern to Police",
+      "Report an Accessibility Concern",
+      "Foothill-De Anza"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor›",
+     "position": "district_ceo",
+     "window": [
+      "Report an Accessibility Concern",
+      "Foothill-De Anza",
+      "Home›",
+      "Chancellor›",
+      "Chancellor's Messages",
+      "Skip to page content",
+      "Chancellor's Office Contacts"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Messages",
+     "position": "district_ceo",
+     "window": [
+      "Foothill-De Anza",
+      "Home›",
+      "Chancellor›",
+      "Chancellor's Messages",
+      "Skip to page content",
+      "Chancellor's Office Contacts",
+      "Executive Leadership Team"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Contacts",
+     "position": "district_ceo",
+     "window": [
+      "Chancellor›",
+      "Chancellor's Messages",
+      "Skip to page content",
+      "Chancellor's Office Contacts",
+      "Executive Leadership Team",
+      "Chancellor's Messages",
+      "Vision and Priorities"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Messages",
+     "position": "district_ceo",
+     "window": [
+      "Skip to page content",
+      "Chancellor's Office Contacts",
+      "Executive Leadership Team",
+      "Chancellor's Messages",
+      "Vision and Priorities",
+      "Informational Sessions",
+      "Foothill-De Anza Community College District Opening Day"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Contacts",
+     "position": "district_ceo",
+     "window": [
+      "Informational Sessions",
+      "Foothill-De Anza Community College District Opening Day",
+      "In This SectionChancellor's Messages",
+      "Chancellor's Office Contacts",
+      "Executive Leadership Team",
+      "Chancellor's Messages",
+      "Vision and Priorities"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Messages",
+     "position": "district_ceo",
+     "window": [
+      "In This SectionChancellor's Messages",
+      "Chancellor's Office Contacts",
+      "Executive Leadership Team",
+      "Chancellor's Messages",
+      "Vision and Priorities",
+      "Informational Sessions",
+      "Foothill-De Anza Community College District Opening Day"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Messages",
+     "position": "district_ceo",
+     "window": [
+      "Vision and Priorities",
+      "Informational Sessions",
+      "Foothill-De Anza Community College District Opening Day",
+      "Chancellor's Messages",
+      "2026-2027",
+      "Dec 14, 2026",
+      "Message from the District: The new fhda.edu is live!"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Message from the Chancellor | Leadership System Assessment report for De Anza College",
+     "position": "district_ceo",
+     "window": [
+      "Dec 14, 2026",
+      "Message from the District: The new fhda.edu is live!",
+      "Dec 09, 2026",
+      "Message from the Chancellor | Leadership System Assessment report for De Anza College",
+      "Nov 23, 2026",
+      "Message from the District | Changes to Campus Operations this week, November 24-27,",
+      "2026"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Message from the Chancellor | Campus Safety Concern",
+     "position": "district_ceo",
+     "window": [
+      "Nov 16, 2026",
+      "Message from the District: A new look for fhda.edu is coming this December 2026",
+      "Nov 10, 2026",
+      "Message from the Chancellor | Campus Safety Concern",
+      "Nov 09, 2026",
+      "Message from the Chancellor | De Anza College presidential search is underway",
+      "Nov 04, 2026"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Message from the Chancellor | De Anza College presidential search is underway",
+     "position": "district_ceo",
+     "window": [
+      "Nov 10, 2026",
+      "Message from the Chancellor | Campus Safety Concern",
+      "Nov 09, 2026",
+      "Message from the Chancellor | De Anza College presidential search is underway",
+      "Nov 04, 2026",
+      "Message from the Chancellor: Designing the Future Update: Districtwide Staffing Study",
+      "and Organizational Effectiveness Assessment"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Message from the Chancellor: Designing the Future Update: Districtwide Staffing Study",
+     "position": "district_ceo",
+     "window": [
+      "Nov 09, 2026",
+      "Message from the Chancellor | De Anza College presidential search is underway",
+      "Nov 04, 2026",
+      "Message from the Chancellor: Designing the Future Update: Districtwide Staffing Study",
+      "and Organizational Effectiveness Assessment",
+      "Oct 30, 2026",
+      "Chancellor's Office Districtwide Newsletter - October 2026"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Districtwide Newsletter - October 2026",
+     "position": "district_ceo",
+     "window": [
+      "Message from the Chancellor: Designing the Future Update: Districtwide Staffing Study",
+      "and Organizational Effectiveness Assessment",
+      "Oct 30, 2026",
+      "Chancellor's Office Districtwide Newsletter - October 2026",
+      "Oct 23, 2026",
+      "Message from the Chancellor | Upcoming Districtwide Facilities Vision Plan",
+      "Oct 02, 2026"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Message from the Chancellor | Upcoming Districtwide Facilities Vision Plan",
+     "position": "district_ceo",
+     "window": [
+      "Oct 30, 2026",
+      "Chancellor's Office Districtwide Newsletter - October 2026",
+      "Oct 23, 2026",
+      "Message from the Chancellor | Upcoming Districtwide Facilities Vision Plan",
+      "Oct 02, 2026",
+      "Message from the District | BankMobile Security Incident",
+      "Sep 28, 2026"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Message from the Chancellor | New Study Finds Our Impact Reaches Far Beyond Our Campuses",
+     "position": "district_ceo",
+     "window": [
+      "Oct 02, 2026",
+      "Message from the District | BankMobile Security Incident",
+      "Sep 28, 2026",
+      "Message from the Chancellor | New Study Finds Our Impact Reaches Far Beyond Our Campuses",
+      "Sep 16, 2026",
+      "Message from the Chancellor: Moving Forward Together for Our Future",
+      "Sep 14, 2026"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Message from the Chancellor: Moving Forward Together for Our Future",
+     "position": "district_ceo",
+     "window": [
+      "Sep 28, 2026",
+      "Message from the Chancellor | New Study Finds Our Impact Reaches Far Beyond Our Campuses",
+      "Sep 16, 2026",
+      "Message from the Chancellor: Moving Forward Together for Our Future",
+      "Sep 14, 2026",
+      "Message from the District | District Opening Day and Updated Parking Resources",
+      "Aug 21, 2026"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Message from the Chancellor | Planning for Our Future Community Supported District",
+     "position": "district_ceo",
+     "window": [
+      "Aug 21, 2026",
+      "Message from the District | Help Shape Our New District Website — Take the Survey!",
+      "Aug 24, 2026",
+      "Message from the Chancellor | Planning for Our Future Community Supported District",
+      "Jul 29, 2026",
+      "Chancellor's Office Districtwide Newsletter - July 2026",
+      "Jul 24, 2026"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Districtwide Newsletter - July 2026",
+     "position": "district_ceo",
+     "window": [
+      "Aug 24, 2026",
+      "Message from the Chancellor | Planning for Our Future Community Supported District",
+      "Jul 29, 2026",
+      "Chancellor's Office Districtwide Newsletter - July 2026",
+      "Jul 24, 2026",
+      "Message from the District | Important Immigration Update: Elimination of Duration",
+      "of Status (D/S) for F-1 International Students"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Message from the Chancellor | Leadership Transition at De Anza College",
+     "position": "district_ceo",
+     "window": [
+      "Message from the District | Important Immigration Update: Elimination of Duration",
+      "of Status (D/S) for F-1 International Students",
+      "Jul 23, 2026",
+      "Message from the Chancellor | Leadership Transition at De Anza College",
+      "Jul 02, 2026",
+      "Message from the Chancellor: Planning Our Future Together",
+      "2025-2026"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Message from the Chancellor: Planning Our Future Together",
+     "position": "district_ceo",
+     "window": [
+      "Jul 23, 2026",
+      "Message from the Chancellor | Leadership Transition at De Anza College",
+      "Jul 02, 2026",
+      "Message from the Chancellor: Planning Our Future Together",
+      "2025-2026",
+      "Jun 25, 2026",
+      "Chancellor's Office Districtwide Newsletter - June 2026"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Districtwide Newsletter - June 2026",
+     "position": "district_ceo",
+     "window": [
+      "Message from the Chancellor: Planning Our Future Together",
+      "2025-2026",
+      "Jun 25, 2026",
+      "Chancellor's Office Districtwide Newsletter - June 2026",
+      "Jun 15, 2026",
+      "Message from the Chancellor | 2026 Fall Quarter Start Date and Yom Kippur",
+      "Jun 09, 2025"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Message from the Chancellor | 2026 Fall Quarter Start Date and Yom Kippur",
+     "position": "district_ceo",
+     "window": [
+      "Jun 25, 2026",
+      "Chancellor's Office Districtwide Newsletter - June 2026",
+      "Jun 15, 2026",
+      "Message from the Chancellor | 2026 Fall Quarter Start Date and Yom Kippur",
+      "Jun 09, 2025",
+      "Message from the District | Leadership Update: Acting President Coon to Continue in",
+      "Role"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Message from the District | Leadership Update: Acting President Coon to Continue in",
+     "position": "college_ceo",
+     "window": [
+      "Jun 15, 2026",
+      "Message from the Chancellor | 2026 Fall Quarter Start Date and Yom Kippur",
+      "Jun 09, 2025",
+      "Message from the District | Leadership Update: Acting President Coon to Continue in",
+      "Role",
+      "May 27, 2026",
+      "Chancellor's Office Districtwide Newsletter - May 2026"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Districtwide Newsletter - May 2026",
+     "position": "district_ceo",
+     "window": [
+      "Message from the District | Leadership Update: Acting President Coon to Continue in",
+      "Role",
+      "May 27, 2026",
+      "Chancellor's Office Districtwide Newsletter - May 2026",
+      "May 08, 2026",
+      "Message from the District | Canvas Access Restored — Action Required for Faculty/Staff",
+      "Login"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Districtwide Newsletter Spring 2026",
+     "position": "district_ceo",
+     "window": [
+      "Message from the District | Be Vigilant! Canvas Incident Report - Zoom Forums tomorrow",
+      "- May 8, 2026 9 AM & 1 PM",
+      "May 07, 2026",
+      "Chancellor's Office Districtwide Newsletter Spring 2026",
+      "May 01, 2026",
+      "Message from the Chancellor | Welcome Acting President Coon",
+      "Apr 17, 2026"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Message from the Chancellor | Welcome Acting President Coon",
+     "position": "district_ceo",
+     "window": [
+      "May 07, 2026",
+      "Chancellor's Office Districtwide Newsletter Spring 2026",
+      "May 01, 2026",
+      "Message from the Chancellor | Welcome Acting President Coon",
+      "Apr 17, 2026",
+      "Message from the Chancellor | Appointment of Acting President of De Anza College",
+      "Apr 13, 2026"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Message from the Chancellor | Appointment of Acting President of De Anza College",
+     "position": "district_ceo",
+     "window": [
+      "May 01, 2026",
+      "Message from the Chancellor | Welcome Acting President Coon",
+      "Apr 17, 2026",
+      "Message from the Chancellor | Appointment of Acting President of De Anza College",
+      "Apr 13, 2026",
+      "Message from the Chancellor | An Update on De Anza College Leadership",
+      "Mar 19, 2026"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Message from the Chancellor | An Update on De Anza College Leadership",
+     "position": "district_ceo",
+     "window": [
+      "Apr 17, 2026",
+      "Message from the Chancellor | Appointment of Acting President of De Anza College",
+      "Apr 13, 2026",
+      "Message from the Chancellor | An Update on De Anza College Leadership",
+      "Mar 19, 2026",
+      "Message from the Chancellor | Support Resources and Community Care",
+      "Mar 17, 2026"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Message from the Chancellor | Support Resources and Community Care",
+     "position": "district_ceo",
+     "window": [
+      "Apr 13, 2026",
+      "Message from the Chancellor | An Update on De Anza College Leadership",
+      "Mar 19, 2026",
+      "Message from the Chancellor | Support Resources and Community Care",
+      "Mar 17, 2026",
+      "Message from the Chancellor | De Anza College Leadership",
+      "Mar 02, 2026"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Message from the Chancellor | De Anza College Leadership",
+     "position": "district_ceo",
+     "window": [
+      "Mar 19, 2026",
+      "Message from the Chancellor | Support Resources and Community Care",
+      "Mar 17, 2026",
+      "Message from the Chancellor | De Anza College Leadership",
+      "Mar 02, 2026",
+      "Chancellor's Office Districtwide Newsletter February 2026 Recap",
+      "Feb 02, 2026"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Districtwide Newsletter February 2026 Recap",
+     "position": "district_ceo",
+     "window": [
+      "Mar 17, 2026",
+      "Message from the Chancellor | De Anza College Leadership",
+      "Mar 02, 2026",
+      "Chancellor's Office Districtwide Newsletter February 2026 Recap",
+      "Feb 02, 2026",
+      "Chancellor's Office Districtwide Newsletter Winter 2026",
+      "Jan 28, 2026"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Districtwide Newsletter Winter 2026",
+     "position": "district_ceo",
+     "window": [
+      "Mar 02, 2026",
+      "Chancellor's Office Districtwide Newsletter February 2026 Recap",
+      "Feb 02, 2026",
+      "Chancellor's Office Districtwide Newsletter Winter 2026",
+      "Jan 28, 2026",
+      "Message from the Chancellor: Campus Protocols and Preparation for Potential Immigration",
+      "Enforcement Activity"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Message from the Chancellor: Campus Protocols and Preparation for Potential Immigration",
+     "position": "district_ceo",
+     "window": [
+      "Feb 02, 2026",
+      "Chancellor's Office Districtwide Newsletter Winter 2026",
+      "Jan 28, 2026",
+      "Message from the Chancellor: Campus Protocols and Preparation for Potential Immigration",
+      "Enforcement Activity",
+      "Dec 18, 2025",
+      "Chancellor's Office Districtwide Newsletter December 2025"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Districtwide Newsletter December 2025",
+     "position": "district_ceo",
+     "window": [
+      "Message from the Chancellor: Campus Protocols and Preparation for Potential Immigration",
+      "Enforcement Activity",
+      "Dec 18, 2025",
+      "Chancellor's Office Districtwide Newsletter December 2025",
+      "Nov 25, 2025",
+      "Chancellor's Office Districtwide Newsletter November 2025",
+      "Nov 06, 2025"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Districtwide Newsletter November 2025",
+     "position": "district_ceo",
+     "window": [
+      "Dec 18, 2025",
+      "Chancellor's Office Districtwide Newsletter December 2025",
+      "Nov 25, 2025",
+      "Chancellor's Office Districtwide Newsletter November 2025",
+      "Nov 06, 2025",
+      "Message from the District | Pre-applications for Employee Housing Now Available",
+      "Oct 30, 2025"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Districtwide Newsletter October 2025",
+     "position": "district_ceo",
+     "window": [
+      "Nov 06, 2025",
+      "Message from the District | Pre-applications for Employee Housing Now Available",
+      "Oct 30, 2025",
+      "Chancellor's Office Districtwide Newsletter October 2025",
+      "Oct 23, 2025",
+      "Supporting our Community & Immigration Protocols",
+      "Sep 25, 2025"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Message from the Chancellor | Free Parking Permits for All Employees Available Fall",
+     "position": "district_ceo",
+     "window": [
+      "Oct 23, 2025",
+      "Supporting our Community & Immigration Protocols",
+      "Sep 25, 2025",
+      "Message from the Chancellor | Free Parking Permits for All Employees Available Fall",
+      "2025",
+      "Sep 24, 2025",
+      "Chancellor's Office Districtwide Newsletter September 2025"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Districtwide Newsletter September 2025",
+     "position": "district_ceo",
+     "window": [
+      "Message from the Chancellor | Free Parking Permits for All Employees Available Fall",
+      "2025",
+      "Sep 24, 2025",
+      "Chancellor's Office Districtwide Newsletter September 2025",
+      "Jul 21, 2025",
+      "Message from the Chancellor | Transitioning to a Community-Supported (Basic Aid) District",
+      "2024-2025"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Message from the Chancellor | Transitioning to a Community-Supported (Basic Aid) District",
+     "position": "district_ceo",
+     "window": [
+      "Sep 24, 2025",
+      "Chancellor's Office Districtwide Newsletter September 2025",
+      "Jul 21, 2025",
+      "Message from the Chancellor | Transitioning to a Community-Supported (Basic Aid) District",
+      "2024-2025",
+      "Jun 03, 2025",
+      "Chancellor's Office Districtwide Newsletter May/June 2025: Farewell & Thank You"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Districtwide Newsletter May/June 2025: Farewell & Thank You",
+     "position": "district_ceo",
+     "window": [
+      "Message from the Chancellor | Transitioning to a Community-Supported (Basic Aid) District",
+      "2024-2025",
+      "Jun 03, 2025",
+      "Chancellor's Office Districtwide Newsletter May/June 2025: Farewell & Thank You",
+      "Apr 07, 2025",
+      "Chancellor's Office Newsletter: Special Update: Student Housing",
+      "Mar 18, 2025"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Newsletter: Special Update: Student Housing",
+     "position": "district_ceo",
+     "window": [
+      "Jun 03, 2025",
+      "Chancellor's Office Districtwide Newsletter May/June 2025: Farewell & Thank You",
+      "Apr 07, 2025",
+      "Chancellor's Office Newsletter: Special Update: Student Housing",
+      "Mar 18, 2025",
+      "Chancellor's Office Newsletter: Board celebrates tenure recipients",
+      "Feb 06, 2025"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Newsletter: Board celebrates tenure recipients",
+     "position": "district_ceo",
+     "window": [
+      "Apr 07, 2025",
+      "Chancellor's Office Newsletter: Special Update: Student Housing",
+      "Mar 18, 2025",
+      "Chancellor's Office Newsletter: Board celebrates tenure recipients",
+      "Feb 06, 2025",
+      "Chancellor's Office Newsletter: Foothill-De AnChza leaders champion students in Sacramento",
+      "Jan 29, 2025"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Newsletter: Foothill-De AnChza leaders champion students in Sacramento",
+     "position": "district_ceo",
+     "window": [
+      "Mar 18, 2025",
+      "Chancellor's Office Newsletter: Board celebrates tenure recipients",
+      "Feb 06, 2025",
+      "Chancellor's Office Newsletter: Foothill-De AnChza leaders champion students in Sacramento",
+      "Jan 29, 2025",
+      "Message from the Chancellor-Accreditation update, housing applications, and federal",
+      "directives"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Message from the Chancellor-Accreditation update, housing applications, and federal",
+     "position": "district_ceo",
+     "window": [
+      "Feb 06, 2025",
+      "Chancellor's Office Newsletter: Foothill-De AnChza leaders champion students in Sacramento",
+      "Jan 29, 2025",
+      "Message from the Chancellor-Accreditation update, housing applications, and federal",
+      "directives",
+      "Jan 22, 2025",
+      "Chancellor's Office Newsletter: Alexander Gvatua joins governing board"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Newsletter: Alexander Gvatua joins governing board",
+     "position": "district_ceo",
+     "window": [
+      "Message from the Chancellor-Accreditation update, housing applications, and federal",
+      "directives",
+      "Jan 22, 2025",
+      "Chancellor's Office Newsletter: Alexander Gvatua joins governing board",
+      "Dec 24, 2024",
+      "Happy Holidays from Foothill-De Anza!",
+      "Dec 19, 2024"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Newsletter: Changes to the Board of Trustees",
+     "position": "district_ceo",
+     "window": [
+      "Dec 24, 2024",
+      "Happy Holidays from Foothill-De Anza!",
+      "Dec 19, 2024",
+      "Chancellor's Office Newsletter: Changes to the Board of Trustees",
+      "Nov 27, 2024",
+      "The next president of De Anza College",
+      "Nov 15, 2024"
+     ],
+     "emails": []
+    },
+    {
+     "line": "The next president of De Anza College",
+     "position": "college_ceo",
+     "window": [
+      "Dec 19, 2024",
+      "Chancellor's Office Newsletter: Changes to the Board of Trustees",
+      "Nov 27, 2024",
+      "The next president of De Anza College",
+      "Nov 15, 2024",
+      "De Anza College president finalist forum recordings now available",
+      "Nov 06, 2024"
+     ],
+     "emails": []
+    },
+    {
+     "line": "De Anza College president finalist forum recordings now available",
+     "position": "college_ceo",
+     "window": [
+      "Nov 27, 2024",
+      "The next president of De Anza College",
+      "Nov 15, 2024",
+      "De Anza College president finalist forum recordings now available",
+      "Nov 06, 2024",
+      "De Anza president search: finalists announced",
+      "Oct 28, 2024"
+     ],
+     "emails": []
+    },
+    {
+     "line": "De Anza president search: finalists announced",
+     "position": "college_ceo",
+     "window": [
+      "Nov 15, 2024",
+      "De Anza College president finalist forum recordings now available",
+      "Nov 06, 2024",
+      "De Anza president search: finalists announced",
+      "Oct 28, 2024",
+      "Chancellor's Office Newsletter: Chancellor talks AI in podcast and articles",
+      "Oct 01, 2024"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Newsletter: Chancellor talks AI in podcast and articles",
+     "position": "district_ceo",
+     "window": [
+      "Nov 06, 2024",
+      "De Anza president search: finalists announced",
+      "Oct 28, 2024",
+      "Chancellor's Office Newsletter: Chancellor talks AI in podcast and articles",
+      "Oct 01, 2024",
+      "Chancellor's Office Newsletter",
+      "Sep 16, 2024"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Newsletter",
+     "position": "district_ceo",
+     "window": [
+      "Oct 28, 2024",
+      "Chancellor's Office Newsletter: Chancellor talks AI in podcast and articles",
+      "Oct 01, 2024",
+      "Chancellor's Office Newsletter",
+      "Sep 16, 2024",
+      "Welcome to Fall 2024",
+      "Aug 20, 2024"
+     ],
+     "emails": []
+    },
+    {
+     "line": "New Vice Chancellor, Human Resources and Equal Opportunity",
+     "position": "vice_chancellor",
+     "window": [
+      "Sep 16, 2024",
+      "Welcome to Fall 2024",
+      "Aug 20, 2024",
+      "New Vice Chancellor, Human Resources and Equal Opportunity",
+      "Jul 05, 2024",
+      "Interim Vice Chancellor, Organizational Effectiveness and Engagement",
+      "2023-2024"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Interim Vice Chancellor, Organizational Effectiveness and Engagement",
+     "position": "vice_chancellor",
+     "window": [
+      "Aug 20, 2024",
+      "New Vice Chancellor, Human Resources and Equal Opportunity",
+      "Jul 05, 2024",
+      "Interim Vice Chancellor, Organizational Effectiveness and Engagement",
+      "2023-2024",
+      "Jun 20, 2024",
+      "New Vice Chancellor of Business Services"
+     ],
+     "emails": []
+    },
+    {
+     "line": "New Vice Chancellor of Business Services",
+     "position": "vice_chancellor",
+     "window": [
+      "Interim Vice Chancellor, Organizational Effectiveness and Engagement",
+      "2023-2024",
+      "Jun 20, 2024",
+      "New Vice Chancellor of Business Services",
+      "May 30, 2024",
+      "Chancellor's Office Newsletter: Outgoing student trustees recognized",
+      "May 22, 2024"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Newsletter: Outgoing student trustees recognized",
+     "position": "district_ceo",
+     "window": [
+      "Jun 20, 2024",
+      "New Vice Chancellor of Business Services",
+      "May 30, 2024",
+      "Chancellor's Office Newsletter: Outgoing student trustees recognized",
+      "May 22, 2024",
+      "Classified Employee Appreciation Week",
+      "Apr 16, 2924"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Newsletter",
+     "position": "district_ceo",
+     "window": [
+      "May 22, 2024",
+      "Classified Employee Appreciation Week",
+      "Apr 16, 2924",
+      "Chancellor's Office Newsletter",
+      "Mar 21, 2024",
+      "Chancellor's Office Newsletter",
+      "Mar 06, 2024"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office Newsletter",
+     "position": "district_ceo",
+     "window": [
+      "Apr 16, 2924",
+      "Chancellor's Office Newsletter",
+      "Mar 21, 2024",
+      "Chancellor's Office Newsletter",
+      "Mar 06, 2024",
+      "Updating/revising all of the district's policies and procedures beginning March 2024",
+      "Feb 09, 2024"
+     ],
+     "emails": []
+    }
+   ]
+  }
+ ],
+ "unread_links": [
+  "https://www.fhda.edu/_chancellor/index.html",
+  "https://www.fhda.edu/_chancellor/a-chancellors-office-contact-info.html",
+  "https://foothill.edu/directory/",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_12.09.2026.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_11.10.2026.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_11.09.2026.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_11.04.2026.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_10.23.2026.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_9.28.2026.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_09.16.2026.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_8.24.2026.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_7.23.2026.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_07.02.2026.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_06.15.2026.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_06.09.2026.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_05.01.2026.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_04.17.2026.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_04.13.2026.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_03.19.2026.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_03.17.2026.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_1.28.2026.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_09.25.2025.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_07.21.2025.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_01.29.2025.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_08.20.2024.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_07.05.2024.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_06.20.2024.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_11.13.2023.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_11.07.2023.html",
+  "https://www.fhda.edu/_chancellor/_chancellors-messages-current/_07.31.2023.html"
+ ],
+ "run": "50590981964"
+}

@@ -1,7 +1,7 @@
 ---
 title: "MAP Users / student contact — lane state"
 created: 2026-08-28
-updated: 2026-12-17
+updated: 2026-12-20
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -46,6 +46,8 @@ related:
 **The first weekly read (S604, 2026-11-08):** 15 colleges, 5 new, 31 seen again, 0 gone; lessons S604.
 
 **The second weekly read (S657, 2026-11-15; read run 43703211500, apply 43716920376, #3362):** 15 colleges read, 11 loaded, 1 new, 36 seen again, 0 gone. Sequoias and Cuyamaca gave a homepage with no excerpts, Cosumnes River a 404 and De Anza a 403: **NEXT** read those four through their district or directory pages ([`blocked_sources`](../blocked_sources.md)) on the next Sunday. Contra Costa's district chancellor retires Dec. 30: read the district page again after that date.
+
+**The third weekly read (S847n, 2026-12-20; read run 50590981964, apply 50592210285, #5171):** the first since Nov 15; five Sundays passed with no read and no line saying why. 15 colleges read, 7 loaded, 4 new (Feather River's president and three vice presidents), 36 seen again, 0 gone; 305 people at 77 colleges live at 06:41Z. Antelope Valley (the president's page was unreachable) and Foothill (the chancellor's contact page was left unread) were held out so nobody was marked gone on an unread page: **NEXT** read those two again next Sunday, with the four of Nov 15 (Sequoias, Cuyamaca, Cosumnes River, De Anza) and Contra Costa's district page after Dec. 30. Feather River's Director of Admissions & Records sits between two names and stays unfilled.
 
 **The first full pass (S537 to S550, 2026-11-01 to 11-02, nine reads): done.** All 118 college sites were read at least once; the table holds **295 people at 75 colleges**, none gone. Each read's numbers, holds and pattern gaps are in [`map_users_lessons.md`](../../map_users_lessons.md) (*S537* to *S550*; the per-read paragraphs moved there in S550). What carries forward: write each record from its window by hand (titles print above, below or inline); one lead per office; names printed *Last, First* are written *First Last*; an email stays blank unless printed beside the person; colleges whose read finds no one go to no load. **The ninth read (S550, run 41445485365, Ventura to Yuba then Allan Hancock to Calbright; apply 41447362574):** 10 colleges, 33 records, **16 new, 17 seen again, 0 gone**; the five re-read colleges each showed every person the table held. **The apply matches a seen person on name and email together,** so an email printed for someone the table holds blank would read as one gone and one new; S550 kept two such emails blank (Allan Hancock's and Antelope Valley's presidents, listed in the records note). **Since S551 the apply fills a blank email on a name match** (migration `2026-11-02_college_contacts_harvest_fill_email.sql`, run 41458987926, receipt beside it; rollback reruns the partial migration), so the Allan Hancock and Antelope Valley presidents' emails can load as a partial file. **The runner also reads `kb/contacts_harvest_seeds.json`** (S551): extra plain-read addresses for a refused college, with PDFs read through pypdf and only Sam's positions kept. The VP patterns take a dash (*Interim Vice President - Instruction*). **Cadence: weekly on Sundays** since the pass completed (`scheduled_sessions.md` step 8).
 
