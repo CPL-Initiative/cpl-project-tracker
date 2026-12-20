@@ -13,11 +13,11 @@
   "calls": "kb/status/statewide_subject_codes.json",
   "confident_from": 0.9,
   "state_list": "coci_lookup_data.js (band and category where a catalog is not filed)",
-  "outcomes_compare": "kb/status/mid_outcomes_compare_2026-12-19.json.gz",
-  "outcomes_compare_rows": 140503,
+  "outcomes_compare": "kb/status/mid_outcomes_compare_2026-12-20.json.gz",
+  "outcomes_compare_rows": 140510,
   "outcomes_reads_rows": 141254,
-  "outcomes_current": false,
-  "outcomes_stale_mids": 6
+  "outcomes_current": true,
+  "outcomes_stale_mids": 0
  },
  "folds_not_applied": {
   "n": 3,
@@ -51,8 +51,8 @@
    "code": "AED",
    "why": "AED (Adult Education) gave 45 shared M-IDs an ELEC prefix through the subject map (f-aed-electricity-gave-elec-m90-s707); AED is unmapped since #3693.",
    "mids": 127,
-   "ready": 69,
-   "held": 58,
+   "ready": 74,
+   "held": 53,
    "members": 3076,
    "member_status": {
     "settled": 2801,
@@ -610,7 +610,7 @@
    ],
    "by_mid": {
     "ARTS M9040": {
-     "ready": false,
+     "ready": true,
      "members": 3,
      "settled": 3,
      "held_members": {},
@@ -618,10 +618,11 @@
       "BSKL": 3
      },
      "shape": "one code",
-     "outcomes": null,
-     "reasons": [
-      "the outcomes comparison has not run on the current reads (1 member read since)"
-     ],
+     "outcomes": {
+      "class": "Not enough text",
+      "level": null
+     },
+     "reasons": [],
      "held": []
     },
     "BIOL M9017": {
@@ -2424,7 +2425,7 @@
      "held": []
     },
     "ENGL M9049": {
-     "ready": false,
+     "ready": true,
      "members": 5,
      "settled": 5,
      "held_members": {},
@@ -2432,14 +2433,15 @@
       "BSKL": 5
      },
      "shape": "one code",
-     "outcomes": null,
-     "reasons": [
-      "the outcomes comparison has not run on the current reads (1 member read since)"
-     ],
+     "outcomes": {
+      "class": "Not enough text",
+      "level": null
+     },
+     "reasons": [],
      "held": []
     },
     "ENGL M9051": {
-     "ready": false,
+     "ready": true,
      "members": 5,
      "settled": 5,
      "held_members": {},
@@ -2447,10 +2449,11 @@
       "BSKL": 5
      },
      "shape": "one code",
-     "outcomes": null,
-     "reasons": [
-      "the outcomes comparison has not run on the current reads (1 member read since)"
-     ],
+     "outcomes": {
+      "class": "Not enough text",
+      "level": null
+     },
+     "reasons": [],
      "held": []
     },
     "ENGL M9052": {
@@ -2480,7 +2483,7 @@
      "held": []
     },
     "ESLN M9045": {
-     "ready": false,
+     "ready": true,
      "members": 2,
      "settled": 2,
      "held_members": {},
@@ -2488,14 +2491,15 @@
       "ESLN": 2
      },
      "shape": "one code",
-     "outcomes": null,
-     "reasons": [
-      "the outcomes comparison has not run on the current reads (1 member read since)"
-     ],
+     "outcomes": {
+      "class": "Not enough text",
+      "level": null
+     },
+     "reasons": [],
      "held": []
     },
     "ESLN M9062": {
-     "ready": false,
+     "ready": true,
      "members": 2,
      "settled": 2,
      "held_members": {},
@@ -2503,10 +2507,11 @@
       "ESLN": 2
      },
      "shape": "one code",
-     "outcomes": null,
-     "reasons": [
-      "the outcomes comparison has not run on the current reads (1 member read since)"
-     ],
+     "outcomes": {
+      "class": "Not enough text",
+      "level": null
+     },
+     "reasons": [],
      "held": []
     },
     "ESOL M9168": {
@@ -3133,10 +3138,12 @@
       "BSKL": 1
      },
      "shape": "one code",
-     "outcomes": null,
+     "outcomes": {
+      "class": "Not enough text",
+      "level": null
+     },
      "reasons": [
-      "1 no noncredit category",
-      "the outcomes comparison has not run on the current reads (1 member read since)"
+      "1 no noncredit category"
      ],
      "held": [
       [

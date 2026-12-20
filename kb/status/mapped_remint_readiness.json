@@ -1,7 +1,7 @@
 {
  "_about": "Ready to remint as mapped (#4414; Sam's bar, Dec 8, 2026, 4:12 PM PT). Written by kb/_mid_mapped_readiness.py from unified_courses_members.js, the newest MID outcomes compare and the committed reads under kb/course_outcomes/; no-write. Counts are M-IDs; an M-ID's members are its eligible courses (credit, no C-ID or CCN). The remint runs on #4419's pinned list (kb/reference/mapped_mids.json), not on this file's ready set. held_by.split includes split_pending: Sam's ruled splits whose remint has not run.",
  "members_generated_at": "2026-12-19 06:33",
- "compare": "kb/status/mid_outcomes_compare_2026-12-19.json.gz",
+ "compare": "kb/status/mid_outcomes_compare_2026-12-20.json.gz",
  "bar": {
   "districts": 3,
   "coverage": 0.25,
@@ -21,11 +21,14 @@
   "split": 96
  },
  "on_the_bar": 165,
- "outlines_not_in_pairs": 0,
- "mids_with_outlines_not_in_pairs": 0,
- "ready_with_outlines_not_in_pairs": 0,
+ "outlines_not_in_pairs": 2,
+ "mids_with_outlines_not_in_pairs": 2,
+ "ready_with_outlines_not_in_pairs": 2,
  "needs_text_bar_only_with_unpaired": 0,
- "not_in_pairs_by_mid": {},
+ "not_in_pairs_by_mid": {
+  "ETHS M1221": 1,
+  "ETHS M1239": 1
+ },
  "split_pending": [],
  "ready_ids": [
   "ACCT M1110",
