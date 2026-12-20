@@ -4,12 +4,12 @@
 // pull. Aggregate, small-cell-suppressed counts ONLY (see
 // docs/kb-notes/adr-funding-priority-metrics-privacy.md). Do not hand-edit.
 window.CPL_FUNDING_PERF = {
- "as_of": "2026-12-19",
+ "as_of": "2026-12-20",
  "basis": "MAP View_StudentAggregatedValues_APIDataset — distinct students per college; Test students and test colleges excluded; P2 = transcribed CPL units >= 6, P3 = any transcribed CPL, PE = any eligible CPL units identified, PA = any APPLIED CPL units (the middle funnel rung: eligible -> applied -> transcribed; unlike eligible it does not carry the ACE/JST skill-level duplication, and unlike eligible it is an action the college took), PP = portal-origin (Potential Student = Yes) with any transcribed CPL (the CPL Student Portal / Landing Page metric; small & mostly test until launch), PPA = APPLIED units among those same portal-origin students — the measure the Access metric asks for, and NOT a subset of PA: pe/pa/p2/p3 all EXCLUDE Potential Student = Yes, so PA and PPA describe disjoint cohorts (per MAP). PAC/PTC = APPLIED/TRANSCRIBED units for students whose Counselor step is checked (Counselor_Verified), both cohorts; present only when the pull carries that column. NC_PE/NC_PA/NC_PT = the same three rungs among students whose LocID2 resolves to a known noncredit origin (present only when the pull carries LocID2; see the `origination` block for the per-origin scoped cuts). *_u keys are UNIT sums over exactly the same students as their count (first row per college+student, matching the count dedupe); statewide unit sums are the plain sum of the per-college sums, NOT sid-deduped, because units are awarded per college",
  "suppress_below": 10,
  "statewide": {
-  "pe": 57635,
-  "pa": 49825,
+  "pe": 57626,
+  "pa": 49816,
   "ppa": 126,
   "p2": 5535,
   "p3": 21181,
@@ -17,8 +17,8 @@ window.CPL_FUNDING_PERF = {
   "ppe": 138,
   "pac": 9434,
   "ptc": 8744,
-  "pe_u": 1777786.75,
-  "pa_u": 283241.7,
+  "pe_u": 1777135.75,
+  "pa_u": 283226.7,
   "ppa_u": 805.0,
   "ppe_u": 7614.0,
   "pac_u": 72283.2,
@@ -28,7 +28,7 @@ window.CPL_FUNDING_PERF = {
   "nc_exh": 546,
   "nc_course": 0,
   "nc_cdcp": 7134,
-  "nc_transition": 26,
+  "nc_transition": 27,
   "nc_transition_coci": 0
  },
  "colleges": {
@@ -83,10 +83,10 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "American River": {
-   "pe": 106,
-   "pe_u": 6192.0,
-   "pa": 106,
-   "pa_u": 318.0,
+   "pe": 93,
+   "pe_u": 5343.0,
+   "pa": 93,
+   "pa_u": 279.0,
    "ppa": 0,
    "ppa_u": 0.0,
    "p2": 0,
@@ -580,7 +580,7 @@ window.CPL_FUNDING_PERF = {
    "nc_exh": 0,
    "nc_course": 0,
    "nc_cdcp": 46,
-   "nc_transition": 0,
+   "nc_transition": 1,
    "nc_transition_coci": 0
   },
   "Crafton Hills": {
@@ -1322,10 +1322,10 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Las Positas": {
-   "pe": 167,
-   "pe_u": 8679.0,
-   "pa": 167,
-   "pa_u": 1026.0,
+   "pe": 171,
+   "pe_u": 8877.0,
+   "pa": 171,
+   "pa_u": 1050.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 18.0,
@@ -2905,8 +2905,8 @@ window.CPL_FUNDING_PERF = {
   },
   "American River": {
    "Military": {
-    "pe": 106,
-    "pa": 106,
+    "pe": 93,
+    "pa": 93,
     "p3": 0
    }
   },
@@ -3597,8 +3597,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Las Positas": {
    "Military": {
-    "pe": 167,
-    "pa": 167,
+    "pe": 171,
+    "pa": 171,
     "p3": 0
    }
   },
@@ -4947,8 +4947,8 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Military": {
-   "pe": 33939,
-   "pa": 30146,
+   "pe": 33930,
+   "pa": 30137,
    "p3": 2954
   },
   "Military | Other": {
@@ -5004,13 +5004,13 @@ window.CPL_FUNDING_PERF = {
   "source": "View_CreditDistributionByCollege_APIDataset",
   "note": "MAP's own per-college totals, which include Test/Potential rows we exclude — so a small positive gap is expected. A ratio near 2.0 would mean our per-student rows are partitions, not repeats, and the first-seen reducer is dropping units.",
   "ours": {
-   "pe_u": 1777786.75,
-   "pa_u": 283241.7,
+   "pe_u": 1777135.75,
+   "pa_u": 283226.7,
    "p3_u": 120193.15
   },
   "map": {
-   "pe_u": 1785400.75,
-   "pa_u": 284046.7,
+   "pe_u": 1784749.75,
+   "pa_u": 284031.7,
    "p3_u": 120271.65
   },
   "ratio": {
@@ -5068,8 +5068,8 @@ window.CPL_FUNDING_PERF = {
   "Cerro Coso": true,
   "Fullerton": true,
   "San Jose City": true,
+  "Las Positas": true,
   "Ventura": true,
-  "Las Positas": false,
   "Victor Valley": true,
   "Golden West": true,
   "Evergreen Valley": true,
@@ -5094,13 +5094,13 @@ window.CPL_FUNDING_PERF = {
   "Palo Verde": true,
   "West Hills Coalinga": true,
   "Hartnell": true,
-  "American River": false,
   "Skyline": true,
   "Berkeley City": true,
   "Copper Mountain": true,
   "Foothill": false,
   "Pasadena": false,
   "Columbia": true,
+  "American River": false,
   "Redwoods": true,
   "Madera": true,
   "Alameda": true,
@@ -5136,9 +5136,9 @@ window.CPL_FUNDING_PERF = {
   "Cosumnes River": false,
   "Palomar": false
  },
- "vet_star_as_of": "2026-12-19",
+ "vet_star_as_of": "2026-12-20",
  "vet_star_threshold": 0.75,
- "vet_star_n": 87,
+ "vet_star_n": 88,
  "vet_jst": {
   "Chaffey": {
    "vets": 207,
@@ -5380,15 +5380,15 @@ window.CPL_FUNDING_PERF = {
    "jst": 119,
    "pct": 0.7778
   },
+  "Las Positas": {
+   "vets": 234,
+   "jst": 179,
+   "pct": 0.765
+  },
   "Ventura": {
    "vets": 238,
    "jst": 204,
    "pct": 0.8571
-  },
-  "Las Positas": {
-   "vets": 234,
-   "jst": 175,
-   "pct": 0.7479
   },
   "Victor Valley": {
    "vets": 74,
@@ -5510,11 +5510,6 @@ window.CPL_FUNDING_PERF = {
    "jst": 112,
    "pct": 0.918
   },
-  "American River": {
-   "vets": 311,
-   "jst": 106,
-   "pct": 0.3408
-  },
   "Skyline": {
    "vets": 138,
    "jst": 105,
@@ -5544,6 +5539,11 @@ window.CPL_FUNDING_PERF = {
    "vets": 43,
    "jst": 37,
    "pct": 0.8605
+  },
+  "American River": {
+   "vets": 311,
+   "jst": 185,
+   "pct": 0.5949
   },
   "Redwoods": {
    "vets": 108,

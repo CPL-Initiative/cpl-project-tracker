@@ -1,10 +1,10 @@
 {
-  "scraped_at": "2026-12-19T06:18:38.668Z",
+  "scraped_at": "2026-12-20T06:56:23.318Z",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "college_count": 116,
   "active_college_count": 111,
-  "star_college_count": 87,
+  "star_college_count": 88,
   "tiers": {
     "criteria": [
       "Students >= 500",
@@ -154,17 +154,17 @@
         {
           "college": "San Diego Miramar College",
           "students": 3659,
-          "units": 13320.699999999992,
-          "avgUnits": 3.64053019950806,
+          "units": 13320.699999999993,
+          "avgUnits": 3.6405301995080603,
           "transcriptionRate": 47.3,
-          "avgTranscribed": 1.7225198141568738,
+          "avgTranscribed": 1.7225198141568736,
           "criteriaMetCount": 3,
           "militaryStudents": 1744,
           "nonMilitaryStudents": 1922,
           "apprenticeStudents": 14,
           "savings": 18682275.5,
           "yearImpact": 74826761.80000004,
-          "transcribedUnits": 6302.700000000002
+          "transcribedUnits": 6302.700000000001
         },
         {
           "college": "Merced College",
@@ -772,6 +772,21 @@
           "transcribedUnits": 0
         },
         {
+          "college": "Las Positas College",
+          "students": 183,
+          "units": 1068,
+          "avgUnits": 5.836065573770492,
+          "transcriptionRate": 0,
+          "avgTranscribed": 0,
+          "criteriaMetCount": 1,
+          "militaryStudents": 179,
+          "nonMilitaryStudents": 6,
+          "apprenticeStudents": 0,
+          "savings": 1816500,
+          "yearImpact": 6370350,
+          "transcribedUnits": 0
+        },
+        {
           "college": "Los Angeles Mission College",
           "students": 183,
           "units": 961,
@@ -784,21 +799,6 @@
           "apprenticeStudents": 0,
           "savings": 1612995,
           "yearImpact": 5676918,
-          "transcribedUnits": 0
-        },
-        {
-          "college": "Las Positas College",
-          "students": 179,
-          "units": 1044,
-          "avgUnits": 5.832402234636872,
-          "transcriptionRate": 0,
-          "avgTranscribed": 0,
-          "criteriaMetCount": 1,
-          "militaryStudents": 175,
-          "nonMilitaryStudents": 6,
-          "apprenticeStudents": 0,
-          "savings": 1774980,
-          "yearImpact": 6224742,
           "transcribedUnits": 0
         },
         {
@@ -1162,6 +1162,21 @@
           "transcribedUnits": 0
         },
         {
+          "college": "American River College",
+          "students": 185,
+          "units": 279,
+          "avgUnits": 1.508108108108108,
+          "transcriptionRate": 0,
+          "avgTranscribed": 0,
+          "criteriaMetCount": 0,
+          "militaryStudents": 185,
+          "nonMilitaryStudents": 0,
+          "apprenticeStudents": 0,
+          "savings": 482670,
+          "yearImpact": 1692693,
+          "transcribedUnits": 0
+        },
+        {
           "college": "College of San Mateo",
           "students": 182,
           "units": 546,
@@ -1384,21 +1399,6 @@
           "apprenticeStudents": 0,
           "savings": 570900,
           "yearImpact": 2002110,
-          "transcribedUnits": 0
-        },
-        {
-          "college": "American River College",
-          "students": 106,
-          "units": 318,
-          "avgUnits": 3,
-          "transcriptionRate": 0,
-          "avgTranscribed": 0,
-          "criteriaMetCount": 0,
-          "militaryStudents": 106,
-          "nonMilitaryStudents": 0,
-          "apprenticeStudents": 0,
-          "savings": 550140,
-          "yearImpact": 1929306,
           "transcribedUnits": 0
         },
         {
@@ -1772,11 +1772,11 @@
   "metrics": [
     {
       "title": "STUDENTS SERVED",
-      "value": "64,399",
+      "value": "64,482",
       "breakdowns": [
         {
           "label": "Military",
-          "value": "34,989"
+          "value": "35,072"
         },
         {
           "label": "Workforce/Other",
@@ -1892,15 +1892,15 @@
     }
   ],
   "raw": {
-    "Students": 64399,
-    "Units": 284049.69999999995,
+    "Students": 64482,
+    "Units": 284034.69999999995,
     "TranscribedUnits": 120271.65,
-    "Savings": 424167416.75,
-    "YearImpact": 1688188956.3,
-    "MilitaryStudents": 34989,
+    "Savings": 424141466.75,
+    "YearImpact": 1688097951.3,
+    "MilitaryStudents": 35072,
     "NonMilitaryStudents": 29540,
     "AprenticeStudents": 992,
-    "AverageUnits": 4.410778117672634,
-    "TranscribedAverage": 1.867601204987655
+    "AverageUnits": 4.404868025185323,
+    "TranscribedAverage": 1.8651972643528425
   }
 }

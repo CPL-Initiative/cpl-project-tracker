@@ -1,14 +1,14 @@
 {
-  "scraped_at": "2026-12-19T06:18:38.925862+00:00",
+  "scraped_at": "2026-12-20T06:56:23.722499+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 34989,
-    "star_colleges": 87
+    "jst": 35072,
+    "star_colleges": 88
   },
-  "computed_star_colleges": 88,
+  "computed_star_colleges": 89,
   "colleges": {
     "Chaffey College": {
       "vets": 207,
@@ -250,15 +250,15 @@
       "jst": 119,
       "star": true
     },
+    "Las Positas College": {
+      "vets": 234,
+      "jst": 179,
+      "star": true
+    },
     "Ventura College": {
       "vets": 238,
       "jst": 204,
       "star": true
-    },
-    "Las Positas College": {
-      "vets": 234,
-      "jst": 175,
-      "star": false
     },
     "Victor Valley College": {
       "vets": 74,
@@ -380,11 +380,6 @@
       "jst": 112,
       "star": true
     },
-    "American River College": {
-      "vets": 311,
-      "jst": 106,
-      "star": false
-    },
     "Skyline College": {
       "vets": 138,
       "jst": 105,
@@ -414,6 +409,11 @@
       "vets": 43,
       "jst": 37,
       "star": true
+    },
+    "American River College": {
+      "vets": 311,
+      "jst": 185,
+      "star": false
     },
     "College of the Redwoods": {
       "vets": 108,

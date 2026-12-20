@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-20T06:23:55Z",
+ "written_at": "2026-12-20T07:24:35Z",
  "rows": [
   {
    "key": "requirements",
@@ -152,7 +152,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-19T06:31:47Z",
+    "at": "2026-12-20T07:12:33Z",
     "every_hours": 24
    },
    "facts": {
@@ -169,7 +169,7 @@
     "records": 3615,
     "records_stamped": 2795,
     "saved_at": "2026-12-16T03:16:30Z",
-    "fold_at": "2026-12-19T06:31:47Z",
+    "fold_at": "2026-12-20T07:12:33Z",
     "map_titles": 5901,
     "unclassified": 6,
     "left_map": 2,
@@ -272,7 +272,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-19T19:57:51+00:00",
+    "at": "2026-12-20T07:20:37+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -1802,7 +1802,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-19T14:57:04+00:00",
+    "at": "2026-12-19T06:41:13Z",
     "every_hours": null
    },
    "facts": {
@@ -1852,7 +1852,7 @@
     "named_by_range": 100,
     "named_noncredit": 7,
     "units_differ": 126,
-    "named_official": 297
+    "named_official": 298
    },
    "sources": [
     "kb/cr_reference_worklist.json",
@@ -1928,7 +1928,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-19T06:31:44Z",
+    "at": "2026-12-20T07:12:28Z",
     "every_hours": 24
    },
    "facts": {
@@ -1941,7 +1941,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-19",
+    "scanned_at": "2026-12-20",
     "procedures_on": 6
    },
    "sources": [
@@ -2010,9 +2010,9 @@
    ],
    "pair": [
     {
-     "n": 133782,
+     "n": 133813,
      "of": null,
-     "words": "outcomes read from 74,742 courses at 89 colleges",
+     "words": "outcomes read from 74,749 courses at 89 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -2020,8 +2020,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 133782,
-    "courses": 74742,
+    "outcomes": 133813,
+    "courses": 74749,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -2113,11 +2113,11 @@
      "west_los_angeles",
      "west_valley"
     ],
-    "reads": 169
+    "reads": 170
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-19T07:21:27Z",
+    "at": "2026-12-20T06:19:28Z",
     "every_hours": null
    },
    "sources": [
@@ -2650,7 +2650,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4288,
-  "at": "2026-12-19T06:33:54+00:00",
+  "at": "2026-12-20T07:15:04+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {
