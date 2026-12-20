@@ -2,12 +2,12 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 231,
+  "rows": 225,
   "by_area": {
-   "exhibits": 31,
+   "exhibits": 26,
    "subjects": 7,
    "common_crs": 2,
-   "courses": 57,
+   "courses": 56,
    "programs": 109,
    "skyview": 4,
    "library": 5,
@@ -145,47 +145,14 @@
  "rows": [
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-missing-las-positas",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "Issuer missing — Las Positas College apprenticeship training-evidence exhibits",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). The issuer field is blank. Most of this group are Las Positas 'Apprenticeship Training Evidence' exhibits (APCL, APMT, APAG). Name the issuer from the exhibit, then hunt that issuer's page or the Las Positas apprenticeship course.",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-12",
-   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Apprenticeship  Chassis Lab). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Apprenticeship  Chassis Lab (MAPICA-ITEF3-1-001)",
-    "Apprenticeship Aerial Work Platform Initial (MAPICA-ATEF7-1-001)",
-    "Apprenticeship Asphalt Paving Techniques (MAPICA-ATEF11-1-001)"
-   ],
-   "frees": {
-    "n": 27,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-missing-las-positas",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 1,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Apprenticeship  Chassis Lab; Apprenticeship Aerial Work Platform Initial; Apprenticeship Asphalt Paving Techniques; Apprenticeship Blueprint Reading Orientation, Basic; Apprenticeship Boatworks 101 Yacht Craftsmanship Lab; Apprenticeship Boatworks 101 Yacht Electrical Systems; Apprenticeship Boatworks 101 Yacht Propulsion Systems; Apprenticeship Chassis; Apprenticeship Concrete Techniques; Apprenticeship Confined Space Awareness; Apprenticeship Electrical; Apprenticeship Electrical Lab; Apprenticeship Emissions; Apprenticeship Emissions Lab; Apprenticeship Engines Lab; Apprenticeship First Aid, CPR and AED; Apprenticeship Flagging Certification; Apprenticeship Forklift Orientation Initial; Apprenticeship Fundamentals of Construction; Apprenticeship Hazardous Waste Removal Initial; Apprenticeship OSHA 10 Hour; Apprenticeship OSHA 30 Hour; Apprenticeship Rigging and Signaling; Apprenticeship Safety Certification; Apprenticeship Skid Steer Loader Orientation Initial; Apprenticeship Traffic Control; Apprenticeship Traffic Control Technician"
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-foothill-college",
    "kind": "exhibit_no_signal",
    "college": "Foothill College",
    "source": "California Community Colleges — Foothill College",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-12",
-   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Horticultural & Landscape Photography; Remote Sensing & Digital Image Processing). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
+   "recheck_on": "2026-12-27",
+   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 9 of this row's 11 credential titles. With none: Remote Sensing & Digital Image Processing; Horticultural & Landscape Photography. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Darkroom 1 (MAPPRS-P72-1-001)",
@@ -217,8 +184,8 @@
    "source": "California Community Colleges — GRART course exams (college not in the Oct 26 MAP list)",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-12",
-   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Adobe Photoshop Basics). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
+   "recheck_on": "2026-12-27",
+   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 10 of this row's 11 credential titles. With none: Adobe Photoshop Basics. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Adobe Photoshop Basics (MAPCXS-G3AP-1-001)",
@@ -250,8 +217,8 @@
    "source": "California Community Colleges — Merced College",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-12",
-   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Fire Hydraulics). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
+   "recheck_on": "2026-12-27",
+   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 10 of this row's 11 credential titles. With none: Fire Hydraulics. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Acute Medical/Surgical and Nursing of the Childbearing Family (MAPCXS-RAMA-1-001)",
@@ -283,8 +250,8 @@
    "source": "California Community Colleges — Los Angeles Mission College",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-12",
-   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Engineering Graphics). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
+   "recheck_on": "2026-12-27",
+   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 9 of this row's 10 credential titles. With none: Engineering Graphics. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Engineering Graphics (MAPCXS-DE-E-1-001)",
@@ -316,8 +283,8 @@
    "source": "International Code Council (ICC)",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-12",
-   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (California Residential Code Certification). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
+   "recheck_on": "2026-12-27",
+   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 9 of this row's 10 credential titles. With none: California Residential Code Certification. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Building Plans Examiner (MAPICI-BPE-1-001)",
@@ -349,8 +316,8 @@
    "source": "California Community Colleges — Los Angeles Pierce College",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-12",
-   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Research Methods & Statistics in Criminal Justice). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
+   "recheck_on": "2026-12-27",
+   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 6 of this row's 7 credential titles. With none: Research Methods & Statistics in Criminal Justice. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Applications in Crime Analysis (MAPCXS-AJ3-1-1-001)",
@@ -382,8 +349,8 @@
    "source": "California Community Colleges — Santa Ana College",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-12",
-   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Engineering Drawing; Solidworks Advanced Solid Modeling; Solidworks Intermediate Solid Modeling). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
+   "recheck_on": "2026-12-27",
+   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 2 of this row's 5 credential titles. With none: Engineering Drawing; Solidworks Advanced Solid Modeling; Solidworks Intermediate Solid Modeling. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Basic Mechanical Blueprint Reading (MAPPRA-BMBR-1-001)",
@@ -415,8 +382,8 @@
    "source": "California Community Colleges — ARHS course exams (college not in the Oct 26 MAP list)",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-12",
-   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Museum & Gallery Techniques). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
+   "recheck_on": "2026-12-27",
+   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 3 of this row's 4 credential titles. With none: Museum & Gallery Techniques. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Asian Art History (MAPCXS-EFA8-1-001)",
@@ -448,8 +415,8 @@
    "source": "California Community Colleges — Moorpark College",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-12",
-   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Class Piano — Beginning 2). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
+   "recheck_on": "2026-12-27",
+   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 3 of this row's 4 credential titles. With none: Class Piano — Beginning 2. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Class Piano — Beginning 2 (MAPCXS-CP-B-1-001)",
@@ -481,8 +448,8 @@
    "source": "Local High School",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-12",
-   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Intro to Renewable Energy). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
+   "recheck_on": "2026-12-27",
+   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 3 of this row's 4 credential titles. With none: Intro to Renewable Energy. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Intro to Renewable Energy (MAPCXH-RES-1-001)",
@@ -508,110 +475,14 @@
   },
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-autodesk",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "Autodesk",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-12",
-   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Autodesk Certified Professional (MAPICI-ACP; Autodesk Certified User (MAPICI-ACU). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "AutoCAD Beginning (MAPPRP-AI-1-001)",
-    "Autodesk Certified Professional (MAPICI-ACP(-1-001)",
-    "Autodesk Certified User (MAPICI-ACU(-1-001)"
-   ],
-   "frees": {
-    "n": 3,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-autodesk",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 28,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-colton-redlands-yucaipa-rop",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "Colton-Redlands-Yucaipa ROP",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-12",
-   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Game Design Advanced (MAPCxH-VGD2-1-001); Mechatronics 1 (MAPCxH-M1H-1-001); Mechatronics 2 (MAPCxH-M2H-1-001)). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Game Design Advanced (MAPCxH-VGD2-1-001)",
-    "Mechatronics 1 (MAPCxH-M1H-1-001)",
-    "Mechatronics 2 (MAPCxH-M2H-1-001)"
-   ],
-   "frees": {
-    "n": 3,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-colton-redlands-yucaipa-rop",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 31,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-lake-elsinore-unified-school-district",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "Lake Elsinore Unified School District",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-12",
-   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (CAD/CAM Engineering (MAPCxH-CEH-1-001); CAD/CAM Engineering Advanced (MAPCxH-ACEH-1-001); Occupational Safety and Health Administration (OSHA) Standards for General Industry (MAPCxH-HSAW-1-001)). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "CAD/CAM Engineering (MAPCxH-CEH-1-001)",
-    "CAD/CAM Engineering Advanced (MAPCxH-ACEH-1-001)",
-    "Occupational Safety and Health Administration (OSHA) Standards for General Industry (MAPCxH-HSAW-1-001)"
-   ],
-   "frees": {
-    "n": 3,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-lake-elsinore-unified-school-district",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 33,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-issuer-american-red-cross-american-heart-association",
    "kind": "exhibit_no_signal",
    "college": null,
    "source": "American Red Cross / American Heart Association",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-12",
-   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Adult CPR & Standard First Aid). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
+   "recheck_on": "2026-12-27",
+   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 1 of this row's 2 credential titles. With none: Adult CPR & Standard First Aid. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Adult CPR & Standard First Aid (MAPICI-HFA-1-001)",
@@ -635,45 +506,14 @@
   },
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-moreno-valley-college",
-   "kind": "exhibit_no_signal",
-   "college": "Moreno Valley College",
-   "source": "California Community Colleges — Moreno Valley College",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-12",
-   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Emergency Management Experience (Lower Division) (MAPICI-HP; Emergency Management Experience (Upper Division) (MAPPRO-EME). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Emergency Management Experience (Lower Division) (MAPICI-HP(-1-001)",
-    "Emergency Management Experience (Upper Division) (MAPPRO-EME(-1-001)"
-   ],
-   "frees": {
-    "n": 2,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-ccc-moreno-valley-college",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 38,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-san-jose-city-college",
    "kind": "exhibit_no_signal",
    "college": "San Jose City College",
    "source": "The credited course or credit-by-exam page in the catalog at San Jose City College; MAP exhibit MAPCXS-C1CB-1-001 (local title: CNSTR 101A Credit by Exam)",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-12",
-   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Generic Credit by Exam — San Jose City College). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
+   "recheck_on": "2026-12-27",
+   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 0 of this row's 1 credential titles. With none: Generic Credit by Exam — San Jose City College. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Generic Credit by Exam — San Jose City College; exhibit MAPCXS-C1CB-1-001; at San Jose City College"
@@ -702,8 +542,8 @@
    "source": "California Consortium of Addiction Programs and Professionals (CCAPP) issuer or credential page for this title; the catalog or credited-course page at Cuesta College; MAP exhibit MAPICI-ATSC-1-001",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-12",
-   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Intro to Addiction Studies: Addiction and the Community). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
+   "recheck_on": "2026-12-27",
+   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 0 of this row's 1 credential titles. With none: Intro to Addiction Studies: Addiction and the Community. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Intro to Addiction Studies: Addiction and the Community; exhibit MAPICI-ATSC-1-001; at Cuesta College"
@@ -732,8 +572,8 @@
    "source": "California Department of Public Health (CDPH) issuer or credential page for this title; the catalog or credited-course page at Los Angeles Pierce College; MAP exhibit MAPICI-CNA(-1-001",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-12",
-   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Certified Nursing Assistant (CNA)). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
+   "recheck_on": "2026-12-27",
+   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 0 of this row's 1 credential titles. With none: Certified Nursing Assistant (CNA). Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Certified Nursing Assistant (CNA); exhibit MAPICI-CNA(-1-001; at Los Angeles Pierce College"
@@ -762,8 +602,8 @@
    "source": "Defense Language Institute (DLI) issuer or credential page for this title; the catalog or credited-course page at City College of San Francisco; MAP exhibit MAPSAM-RDLP-1-001, MAPSAM-RDLP1-1-001, MAPSAM-RDLP4-1-001, MAPSAM-RDLP5-1-001",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-12",
-   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Defense Language Proficiency Test (DLPT) — Russian). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
+   "recheck_on": "2026-12-27",
+   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 0 of this row's 1 credential titles. With none: Defense Language Proficiency Test (DLPT) — Russian. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Defense Language Proficiency Test (DLPT) — Russian; exhibit MAPSAM-RDLP-1-001, MAPSAM-RDLP1-1-001, MAPSAM-RDLP4-1-001; at City College of San Francisco"
@@ -792,8 +632,8 @@
    "source": "Johnson Controls Training Institute issuer or credential page for this title; the catalog or credited-course page at San Bernardino Valley College; MAP exhibit MAPICI-MSBA-1-001",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-12",
-   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Building Automation System (BAS) Certification — Manufacturer and Vendor). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
+   "recheck_on": "2026-12-27",
+   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 0 of this row's 1 credential titles. With none: Building Automation System (BAS) Certification — Manufacturer and Vendor. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Building Automation System (BAS) Certification — Manufacturer and Vendor; exhibit MAPICI-MSBA-1-001; at San Bernardino Valley College"
@@ -822,8 +662,8 @@
    "source": "U.S. Occupational Safety and Health Administration (OSHA) issuer or credential page for this title; the catalog or credited-course page at San Jose City College; MAP exhibit MAPICI-C1IC-1-001, MAPICI-OC1-1-001",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-12",
-   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (OSHA Safety Training). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
+   "recheck_on": "2026-12-27",
+   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 0 of this row's 1 credential titles. With none: OSHA Safety Training. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "OSHA Safety Training; exhibit MAPICI-C1IC-1-001, MAPICI-OC1-1-001; at San Jose City College"
@@ -5056,34 +4896,6 @@
   },
   {
    "area": "courses",
-   "id": "hunt-courses-load-drops-read-load-flag",
-   "key": "hunt-courses-load-drops-read-load-flag",
-   "kind": "reader_fix",
-   "college": "Statewide",
-   "source": "kb/_course_outcomes_load.py (the loader reads no row's load_flag); kb/course_outcomes/cos/read_48490909051_p1of1.json (25 rows with load_flag objectives_only_slo_link); the live SELECT on kb/receipts/course_outcomes_cos_48515232472.json; COBIx's note 1 on #4488 at e95aaacf",
-   "reason": "A read file's load_flag does not reach the loaded rows. College of the Sequoias's read flags 25 rows objectives_only_slo_link, and the load (run 48515232472) put that flag on 0 live rows: their objective rows carry pdf_outline_read only, so one filter on the flag finds nothing. Today cos is the only host folder whose read files set load_flag (25 rows). The fix: the loader carries a row's load_flag onto the rows it files for that course, with a test, and the 25 live rows gain the flag by a guarded update with a receipt that holds the before-values. This row stays until both are live, whatever happens to the 26 outlines on hunt-courses-sequoias-older-outlines-no-slos. Update, the 12:12Z firing of 2026-12-10: the loader fix and its test merged (#4490, a19d0ec4). The 25-row guarded update is kb/migrations/2026-12-10_s788n_sequoias_objectives_only_flag.sql; its .apply is #4495, which applies from main after its merge. The live SELECT (expect 25) is still owed.",
-   "examples": [
-    "PEAC 002: load_flag objectives_only_slo_link in the read, pdf_outline_read only on the live objective row",
-    "BUS 295: the same",
-    "SPAN 280: the same"
-   ],
-   "found_on": "2026-12-10",
-   "recheck_on": "2026-12-11",
-   "owner": "Sky",
-   "frees": {
-    "n": 25,
-    "what": "rows"
-   },
-   "actions": [
-    "Carry load_flag in the loader",
-    "No source"
-   ],
-   "pillar": "Build",
-   "from": "S788n night run (the 08:12Z firing of 2026-12-10); COBIx's note 1 on #4488",
-   "leaves_when": "the loader carries a read row's load_flag, a test pins it, and a live SELECT finds objectives_only_slo_link on the 25 rows"
-  },
-  {
-   "area": "courses",
    "id": "hunt-courses-sbcc-52-no-outline",
    "key": "hunt-courses-sbcc-52-no-outline",
    "kind": "outline_not_in_index",
@@ -7097,7 +6909,8 @@
    ],
    "pillar": "Build",
    "from": "S841n, the 14:12Z firing, 2026-12-19 (docs/session_841_handoff.md, night section)",
-   "key": "hunt-library-contents-id-starting-with-digit-refused-s841n"
+   "key": "hunt-library-contents-id-starting-with-digit-refused-s841n",
+   "recheck_note": "2026-12-20 (S847n, the 11:12Z firing): the fix is #5181 (slug() opens an id with a letter: 1. Welcome gives h-1-welcome; a test numbers every main heading). High-risk by path, waiting on COBIx. After its merge, one dispatch of cpl-chat-deploy.yml with function library-revise-draft deploys it, and the row closes on that run. A heading that already carries its own id keeps it."
   },
   {
    "area": "exhibits",
@@ -7376,6 +7189,97 @@
      "what": "courses"
     },
     "owner": "Sky, as Sam's eLumen delegate"
+   },
+   "area": "courses"
+  },
+  {
+   "id": "hunt-exhibits-nosig-issuer-missing-las-positas",
+   "kind": "close",
+   "reason": "A live kb_curation read at 2026-12-20T11:15Z finds a saved subj_override on each of this row's 27 credential titles (AUTO, AVIA, CNST, ELEC and SHPB), matched on the title with its spaces collapsed; the Exhibits production cohorts saved them on 2026-12-05 to 2026-12-07 (exhibit-common-subjects-s776@bot, exhibit-subject-dec7-s777@bot, exhibit-subject-corrections-s776@bot), and no person has validated one. The Dec 9 recheck missed them on the title's spelling (a double space). The read was by title, the key the subject is saved under.",
+   "on": "2026-12-20",
+   "by": "S847n",
+   "before": {
+    "frees": {
+     "n": 27,
+     "what": "credentials"
+    },
+    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's"
+   },
+   "area": "exhibits"
+  },
+  {
+   "id": "hunt-exhibits-nosig-issuer-autodesk",
+   "kind": "close",
+   "reason": "A live kb_curation read at 2026-12-20T11:15Z finds a saved subj_override on each of this row's 3 credential titles (ARCH), matched on the title with its spaces collapsed; the Exhibits production cohorts saved them on 2026-12-05 to 2026-12-07 (exhibit-common-subjects-s776@bot, exhibit-subject-dec7-s777@bot, exhibit-subject-corrections-s776@bot), and no person has validated one. The Dec 9 recheck missed them on the title's spelling (a double space). The read was by title, the key the subject is saved under.",
+   "on": "2026-12-20",
+   "by": "S847n",
+   "before": {
+    "frees": {
+     "n": 3,
+     "what": "credentials"
+    },
+    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's"
+   },
+   "area": "exhibits"
+  },
+  {
+   "id": "hunt-exhibits-nosig-issuer-colton-redlands-yucaipa-rop",
+   "kind": "close",
+   "reason": "A live kb_curation read at 2026-12-20T11:15Z finds a saved subj_override on each of this row's 3 credential titles (ITIS and MANU), matched on the title with its spaces collapsed; the Exhibits production cohorts saved them on 2026-12-05 to 2026-12-07 (exhibit-common-subjects-s776@bot, exhibit-subject-dec7-s777@bot, exhibit-subject-corrections-s776@bot), and no person has validated one. The Dec 9 recheck missed them on the title's spelling (a double space). The read was by title, the key the subject is saved under.",
+   "on": "2026-12-20",
+   "by": "S847n",
+   "before": {
+    "frees": {
+     "n": 3,
+     "what": "credentials"
+    },
+    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's"
+   },
+   "area": "exhibits"
+  },
+  {
+   "id": "hunt-exhibits-nosig-issuer-lake-elsinore-unified-school-district",
+   "kind": "close",
+   "reason": "A live kb_curation read at 2026-12-20T11:15Z finds a saved subj_override on each of this row's 3 credential titles (DRAF and PUBS), matched on the title with its spaces collapsed; the Exhibits production cohorts saved them on 2026-12-05 to 2026-12-07 (exhibit-common-subjects-s776@bot, exhibit-subject-dec7-s777@bot, exhibit-subject-corrections-s776@bot), and no person has validated one. The Dec 9 recheck missed them on the title's spelling (a double space). The read was by title, the key the subject is saved under.",
+   "on": "2026-12-20",
+   "by": "S847n",
+   "before": {
+    "frees": {
+     "n": 3,
+     "what": "credentials"
+    },
+    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's"
+   },
+   "area": "exhibits"
+  },
+  {
+   "id": "hunt-exhibits-nosig-ccc-moreno-valley-college",
+   "kind": "close",
+   "reason": "A live kb_curation read at 2026-12-20T11:15Z finds a saved subj_override on each of this row's 2 credential titles (PUBS), matched on the title with its spaces collapsed; the Exhibits production cohorts saved them on 2026-12-05 to 2026-12-07 (exhibit-common-subjects-s776@bot, exhibit-subject-dec7-s777@bot, exhibit-subject-corrections-s776@bot), and no person has validated one. The Dec 9 recheck missed them on the title's spelling (a double space). The read was by title, the key the subject is saved under.",
+   "on": "2026-12-20",
+   "by": "S847n",
+   "before": {
+    "frees": {
+     "n": 2,
+     "what": "credentials"
+    },
+    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's"
+   },
+   "area": "exhibits"
+  },
+  {
+   "id": "hunt-courses-load-drops-read-load-flag",
+   "kind": "close",
+   "reason": "Both halves are live. The loader carries a read row's load_flag (#4490, a19d0ec4), and a live read at 2026-12-20T11:14Z finds objectives_only_slo_link on all 25 of the College of the Sequoias objective rows the migration of 2026-12-10 names (25 rows in course_outcomes carry the flag, the same 25).",
+   "on": "2026-12-20",
+   "by": "S847n",
+   "before": {
+    "leaves_when": "the loader carries a read row's load_flag, a test pins it, and a live SELECT finds objectives_only_slo_link on the 25 rows",
+    "frees": {
+     "n": 25,
+     "what": "rows"
+    },
+    "owner": "Sky"
    },
    "area": "courses"
   }

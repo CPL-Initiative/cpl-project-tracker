@@ -177,3 +177,28 @@ For the next firing: a load that prints `tenant_college_differs` rows under a co
 Checkpoint, light: the lint ran (its one `house_voice` finding, a word in `pipeline_reference.md`, predates this firing); one `cpl_memory` row (`p-receipt-misfiled-rows-name-a-college-as-loaded-s847n`); no lane's state moved; no vault note. Let go: this firing held no PR subscription, no check-in and no artifact watch.
 
 Mode: single (3 programs ready, floor 25; 0 outline hosts at 400 pages; 156 hunt rows past date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 09:12-10:15 UTC. Collected: 0/0 program rows; outline rows 0. Substantive PRs merged: 1 (#5179). Waiting on COBIx: none. Hunt rows added: 0.
+
+**The 11:12Z firing** (lock `S847n 2026-12-20T11:12Z`, taken fresh and released at the end). No session was live at 11:13Z: no PR was open and the one run in flight was `main`'s own (Dependency map). Dec 20 UTC already had its good dashboard run, so nothing was dispatched. This handoff carries no section for a 10:12Z firing, and `main` holds no commit from one.
+
+Mode: one session, tail mode. Programs ready to read 3 (census of 07:24Z; floor 25; 30 wait on a reader change), so no capture and no paid read; the UTC day's outline runs were both used; Sunday in Pacific, so no rotation. 138 of 231 hunt rows were at or past their recheck date at the start, 115 of 225 at the end.
+
+Work, in order:
+- **The 22 Exhibits no-signal hunt rows, rechecked on one live read** (`kb_curation` at 11:15Z, each row's credential titles against the saved `subj_override`, matched on the title with its spaces collapsed). 103 of the 123 titles hold a saved subject. The Dec 9 recheck kept every row because it read the titles as spelled, and titles such as *Apprenticeship  Chassis Lab* carry two spaces. The subjects came from the Exhibits production cohorts of Dec 5 to 7 (`exhibit-common-subjects-s776@bot` and two more); no person has validated one, and each close says so. **Five rows closed** (38 titles): the Las Positas apprenticeship group (27), Autodesk (3), Colton-Redlands-Yucaipa ROP (3), Lake Elsinore Unified (3) and Moreno Valley (2). **Seventeen stay**, standing for 20 titles, each named on its row: among them *Fire Hydraulics* (Merced), *Engineering Graphics* (Los Angeles Mission) and three Santa Ana drafting titles.
+- **The Sequoias flag row closed.** `hunt-courses-load-drops-read-load-flag` waited on a live SELECT since Dec 10: at 11:14Z all 25 College of the Sequoias objective rows the migration names carry `objectives_only_slo_link` (the table holds 25 rows with the flag, the same 25; 143,676 rows in all), and the loader fix is #4490.
+- **A Library fix, #5181** (high-risk by path, ready): the contents list's `slug()` could start a heading's id with a digit (*1. Welcome* gave `1-welcome`), and the publisher refuses a link to such an id, so a long new piece with a numbered heading would be refused at approval. The id now opens with a letter (`h-1-welcome`), with a test that numbers every main heading. No piece has met the case, so no published page changes. After its merge, one dispatch of `cpl-chat-deploy.yml` with function `library-revise-draft` deploys it, and `hunt-library-contents-id-starting-with-digit-refused-s841n` closes on that run.
+- **Not taken:** the curriQunet wrapped-outcome-lines reader change (`hunt-courses-curriqunet-wrapped-outcome-lines`: the join rule needs the filed pages of San Jose City BUS 138 and Santa Barbara City FIN 101 in hand, and none was pulled); the Dec 2 Programs rows that need a build; the Library, Exhibits rules and re-analysis requests (read at 09:12Z and not read again).
+
+Hunt rows:
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-exhibits-nosig-issuer-missing-las-positas`, `-issuer-autodesk`, `-issuer-colton-redlands-yucaipa-rop`, `-issuer-lake-elsinore-unified-school-district`, `-ccc-moreno-valley-college` (closed) | Every title holds a saved subject | Exhibits | closed |
+| The other 17 `hunt-exhibits-nosig-*` rows | 20 titles hold no saved subject, named on each row | Exhibits | Dec 27 |
+| `hunt-courses-load-drops-read-load-flag` (closed) | The loader fix and the 25 flagged rows are live | Sky | closed |
+| `hunt-library-contents-id-starting-with-digit-refused-s841n` | The fix is #5181, waiting on COBIx; then one deploy | Sky (Library) | Dec 22 |
+
+For the next firing: merge follows COBIx's read of #5181, then dispatch the `library-revise-draft` deploy and close the row; Coalinga's full guest read is the first outline run of Dec 21 UTC; Monday's rotation is the first firing of Dec 21 Pacific; the 115 of 225 hunt rows at or past their recheck date, the Courses rows owned by Sky next (the wrapped-lines reader change first).
+
+Checkpoint, light: the lint ran; one `cpl_memory` row (`p-credential-title-read-needs-spaces-collapsed-s847n`); no lane's state moved; no vault note. Let go: this firing held no PR subscription, no check-in and no artifact watch.
+
+Mode: single (3 programs ready, floor 25; 0 outline hosts at 400 pages; 138 hunt rows past date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 11:12-11:35 UTC. Collected: 0/0 program rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5181 @ d1f6c3b6. Hunt rows added: 0.
