@@ -63,7 +63,9 @@ with tempfile.TemporaryDirectory() as td:
     kinds = [(b["kind"], b.get("title")) for b in bl]
     check("a case is a batch, and the sheet it carries is no second batch",
           kinds[0] == ("case", "A?") and ("decision", "On the sheet") not in kinds and ("decision", "Another sheet") in kinds, kinds)
-    check("a case batch opens its address", bl[0]["open"] == "#commons/case/a" and bl[0]["n"] == 5, bl[0])
+    check("a case batch opens its decision-record address", bl[0]["open"] == "#commons/details/decisions/a" and bl[0]["n"] == 5, bl[0])
+    check("the builder emits no #commons/case/ address",
+          "#commons/case/" not in json.dumps(bl) and "#commons/case/" not in open(os.path.join(os.path.dirname(__file__), "..", "kb", "_build_commons_status.py"), encoding="utf-8").read())
     full = B.build(td)
     check("the status file carries the docket beside the batches", full["docket"] == dk and full["batches"][0]["kind"] == "case")
 
