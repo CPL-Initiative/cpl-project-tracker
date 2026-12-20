@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 331,
+    "rows": 332,
     "frees": 27183,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -10,7 +10,7 @@
       "colleges": 18,
       "courses": 27183,
       "credentials": 846,
-      "other": 6282,
+      "other": 6252,
       "programs": 2509
     },
     "kinds": {
@@ -75,7 +75,7 @@
         "frees": 235
       },
       "count_fix": {
-        "rows": 6,
+        "rows": 7,
         "frees": 246
       },
       "programs_no_current_catalog": {
@@ -155,10 +155,6 @@
         "frees": 111
       },
       "outline_elumen_guest": {
-        "rows": 1,
-        "frees": 30
-      },
-      "registry_row_owed": {
         "rows": 1,
         "frees": 30
       },
@@ -367,6 +363,10 @@
         "frees": 0
       },
       "programs_collection_lane": {
+        "rows": 1,
+        "frees": 0
+      },
+      "registry_row_owed": {
         "rows": 1,
         "frees": 0
       },
@@ -3959,35 +3959,6 @@
           "recheck_on": "2027-01-13"
         }
       ]
-    },
-    {
-      "area": "courses",
-      "id": "hunt-courses-collection-paths-butte-sequoias-rows",
-      "key": "hunt-courses-collection-paths-butte-sequoias-rows",
-      "kind": "registry_row_owed",
-      "college": "Statewide",
-      "source": "kb/reference/college_collection_paths.json (course SLOs and course objectives records for Butte College and College of the Sequoias); COBIx's ask 3 on #4474 and item 4 of the c75cfe09 review of #4485",
-      "reason": "The collection-path registry still reads Butte College's course SLOs as 'no public SLO source' (method none) and its objectives reader as not built, and College of the Sequoias's outline PDFs as having no index (method none, confidence 10). Both colleges now have an index, a full read and a live load: Butte report 213 (index 48487009175, read 48490034710, load 48504075857, objectives also filed as SLOs under source_butte_objectives_as_slos); Sequoias the Curriculum Committee page's paged PDF list (index 48487405316, read 48490909051). The four records need their source, method, reader path, load flag and last run date rewritten; the registry's dependents (cor_source_found.json, the Commons builders) are rebuilt on main.",
-      "examples": [
-        "Butte College, course SLOs: method none, 'login-only module'",
-        "College of the Sequoias, course SLOs: method none, 'no way to list file names'",
-        "College of the Sequoias, course objectives: confidence null"
-      ],
-      "found_on": "2026-12-10",
-      "recheck_on": "2026-12-27",
-      "owner": "COBI (Courses)",
-      "frees": {
-        "n": 30,
-        "what": "registry records"
-      },
-      "actions": [
-        "Rewrite the four records",
-        "No source"
-      ],
-      "pillar": "Collect",
-      "from": "S788n night run (the 06:12Z and 08:12Z firings of 2026-12-10)",
-      "leaves_when": "the four registry records name the loaded source and its runs",
-      "recheck_note": "2026-12-20 (S847n, the 12:12Z firing): measured wider than the four records. A live course_outcomes read at 12:28Z against kb/reference/college_collection_paths.json: the registry gives method none, unknown or sign_in on the course SLOs record of 16 colleges that hold live SLO rows (Antelope Valley 1,112; Bakersfield 1,576; Butte 619; College of Marin 1,265; College of the Sequoias 680; De Anza 1,785; Glendale 1,459; Lemoore 414; Merced 927; Napa Valley 481; Porterville 577; San Jose City 603; Santiago Canyon 1,691; Solano 896; Victor Valley 806; West Valley 979), and on the course objectives record of 14 that hold live objective rows (the same list less Butte and San Jose City). Pasadena City's and Diablo Valley's single rows are misfiled rows of another college's load and are not counted. The registry is a hand draft of Dec 9 (origin_main c86bf22e), and every load since leaves it behind, so rewriting four records by hand fixes the mistakes one by one. Proposed fix at the source: a build step that takes each outline record's method, reader path, last run and collected count from the newest receipt in kb/receipts/course_outcomes_*.json, with a test that fails when a college with a load receipt reads method none. Not built tonight."
     },
     {
       "area": "programs",
@@ -9766,6 +9737,36 @@
       "key": "confidence_rule_wrong_accept|hunt-courses-rule-w-wrong-accept"
     },
     {
+      "area": "courses",
+      "id": "hunt-courses-census-live-read-500-after-load-s847n",
+      "kind": "count_fix",
+      "college": "Statewide",
+      "source": "kb/status/commons_data.json live block (read_at, last_attempt); harvest-gap-census.yml runs 50595813290 (2026-12-20T07:20Z) and 50636413207 (14:18Z); Glendale's load 50595551873",
+      "reason": "The census that follows a course-outcomes load reads the live counts once. On 2026-12-20 the read after Glendale's load (run 50595813290, 07:20Z) got HTTP 500 from the database; the run finished green, kept the 06:26Z counts and recorded the failure in last_attempt. Nothing tried again until the daily 17:47Z run, so the Commons read Glendale as SLOs on 0 of 1,004 courses for seven hours while 1,459 SLO rows and 1,461 objective rows were live. S847n dispatched the census at 14:18Z (run 50636413207): the read succeeded at 14:19Z and the Commons now counts 952 and 954. One failed read is on record; how often a post-load read fails has not been counted.",
+      "examples": [
+        "Glendale Community College, course SLOs: collected 0 of 1,004 in commons_data.json written 14:02Z; 952 of 1,004 after run 50636413207",
+        "Glendale Community College, course objectives: 0 of 1,004, then 954",
+        "last_attempt at 2026-12-20T07:20:56Z: ok false, error_class upstream 5xx, http_status 500, run 50595813290"
+      ],
+      "found_on": "2026-12-20",
+      "recheck_on": "2026-12-22",
+      "owner": "COBI (Courses)",
+      "leaves_when": "a failed live read after a load is tried again within the hour (a retry in the live-counts job, or the next Commons rebuild reading last_attempt and dispatching a recount), and a test pins it",
+      "frees": {
+        "n": 0,
+        "what": "colleges read as not loaded after a load"
+      },
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "pillar": "Collect",
+      "from": "S847n (the 14:12Z firing of 2026-12-20)",
+      "key": "hunt-courses-census-live-read-500-after-load-s847n"
+    },
+    {
       "area": "common_crs",
       "id": "hunt-crs-ace-military-guide",
       "kind": "cr_ace_military_guide",
@@ -9943,6 +9944,35 @@
       ],
       "pillar": "Build",
       "from": "COBIx review of #4094, 2026-12-02; added by Sky"
+    },
+    {
+      "area": "courses",
+      "id": "hunt-courses-collection-paths-butte-sequoias-rows",
+      "key": "hunt-courses-collection-paths-butte-sequoias-rows",
+      "kind": "registry_row_owed",
+      "college": "Statewide",
+      "source": "kb/reference/college_collection_paths.json (course SLOs and course objectives records for Butte College and College of the Sequoias); COBIx's ask 3 on #4474 and item 4 of the c75cfe09 review of #4485",
+      "reason": "The collection-path registry still reads Butte College's course SLOs as 'no public SLO source' (method none) and its objectives reader as not built, and College of the Sequoias's outline PDFs as having no index (method none, confidence 10). Both colleges now have an index, a full read and a live load: Butte report 213 (index 48487009175, read 48490034710, load 48504075857, objectives also filed as SLOs under source_butte_objectives_as_slos); Sequoias the Curriculum Committee page's paged PDF list (index 48487405316, read 48490909051). The four records need their source, method, reader path, load flag and last run date rewritten; the registry's dependents (cor_source_found.json, the Commons builders) are rebuilt on main.",
+      "examples": [
+        "Butte College, course SLOs: method none, 'login-only module'",
+        "College of the Sequoias, course SLOs: method none, 'no way to list file names'",
+        "College of the Sequoias, course objectives: confidence null"
+      ],
+      "found_on": "2026-12-10",
+      "recheck_on": "2026-12-27",
+      "owner": "COBI (Courses)",
+      "frees": {
+        "n": 0,
+        "what": "registry records behind a live load (38 rewritten on 2026-12-20)"
+      },
+      "actions": [
+        "Rewrite the four records",
+        "No source"
+      ],
+      "pillar": "Collect",
+      "from": "S788n night run (the 06:12Z and 08:12Z firings of 2026-12-10)",
+      "leaves_when": "a job on main runs kb/_collection_paths_from_receipts.py after each census, so no load leaves the registry behind",
+      "recheck_note": "2026-12-20 (S847n, the 14:12Z firing): the fix at the source is built, kb/_collection_paths_from_receipts.py. A course SLOs or course objectives record whose path_state says not loaded takes its loaded state from the newest load receipt, only when the receipt inserted 20 or more rows of that kind for the college and kb/status/commons_data.json counts collected courses for it. It rewrote 38 records at 23 colleges (23 course SLOs, 15 course objectives), Butte's and College of the Sequoias's four among them, and kept each before value on the record. Measured by path_state, where the 12:12Z note measured by method: nine of that note's 16 colleges (Antelope Valley, Bakersfield, College of Marin, De Anza, Lemoore, Porterville, Santiago Canyon, Solano, West Valley) read sign_in and loaded_and_repeatable, which is the eLumen guest road written correctly, and were never behind. Left as written and printed by the step: Mt. San Antonio's course SLOs (partial, a judgment) and the single misfiled rows under Diablo Valley and Pasadena City. What remains: the step runs by hand. A job on main that runs it after each census would keep the registry current; that is a workflow change for COBIx's read. Until then each firing that loads outlines runs the step in its load PR."
     },
     {
       "area": "sierra",
