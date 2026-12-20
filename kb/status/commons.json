@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-20T07:37:22Z",
+ "written_at": "2026-12-20T07:52:28Z",
  "rows": [
   {
    "key": "requirements",
@@ -2012,7 +2012,7 @@
     {
      "n": 133813,
      "of": null,
-     "words": "outcomes read from 74,749 courses at 89 colleges",
+     "words": "outcomes read from 76,211 courses at 91 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -2021,7 +2021,7 @@
    ],
    "facts": {
     "outcomes": 133813,
-    "courses": 74749,
+    "courses": 76211,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -2059,6 +2059,7 @@
      "foothill",
      "fresno_city",
      "gavilan",
+     "glendale_community",
      "golden_west",
      "grossmont",
      "irvine_valley",
@@ -2088,6 +2089,7 @@
      "norco",
      "orange_coast",
      "palomar",
+     "pasadena_city",
      "porterville",
      "reedley",
      "rio_hondo",
@@ -2113,11 +2115,11 @@
      "west_los_angeles",
      "west_valley"
     ],
-    "reads": 170
+    "reads": 171
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-20T06:19:28Z",
+    "at": "2026-12-20T07:04:54Z",
     "every_hours": null
    },
    "sources": [
