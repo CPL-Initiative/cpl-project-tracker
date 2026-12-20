@@ -1,0 +1,13 @@
+{
+  "_about": "One abbreviation table for titles, read by kb/_build_cr_reference.py (fold_abbrev) and by commons_assist.js (AI Assist grouping), so the build and the page cannot disagree. Applied in order, case-insensitive, every match replaced. Commons views retirement plan, P0.4 (S846).",
+  "folds": [
+    {"pattern": "\\bintro\\b", "replace": "introduction"},
+    {"pattern": "\\bintro to\\b", "replace": "introduction to"},
+    {"pattern": "\\badvance\\b", "replace": "advanced"},
+    {"pattern": "\\badv\\b", "replace": "advanced"},
+    {"pattern": "\\bprin\\b", "replace": "principles"},
+    {"pattern": "\\bmgmt\\b", "replace": "management"},
+    {"pattern": "\\badmin\\b", "replace": "administration"},
+    {"pattern": "\\s*&\\s*", "replace": " and "}
+  ]
+}

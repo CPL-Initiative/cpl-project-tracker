@@ -176,16 +176,14 @@ SHAPE_RE = re.compile(
 # never fold into `Advanced` — that pair is a real distinction in this data
 # (Introduction to FCAW vs Advanced FCAW are separate recommendations under the
 # same welding credentials), and it is the CCR's `level` safety screen.
-ABBREV_FOLDS = [
-    (re.compile(r"\bintro\b", re.I), "introduction"),
-    (re.compile(r"\bintro to\b", re.I), "introduction to"),
-    (re.compile(r"\badvance\b", re.I), "advanced"),
-    (re.compile(r"\badv\b", re.I), "advanced"),
-    (re.compile(r"\bprin\b", re.I), "principles"),
-    (re.compile(r"\bmgmt\b", re.I), "management"),
-    (re.compile(r"\badmin\b", re.I), "administration"),
-    (re.compile(r"\s*&\s*", re.I), " and "),
-]
+# The table lives in kb/title_abbreviations.json, which commons_assist.js reads too, so the build and the page
+# fold titles the same way (Commons views retirement plan, P0.4).
+def _load_abbrev_folds():
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "title_abbreviations.json"), encoding="utf-8") as fh:
+        return [(re.compile(f["pattern"], re.I), f["replace"]) for f in json.load(fh)["folds"]]
+
+
+ABBREV_FOLDS = _load_abbrev_folds()
 
 # CCR safety screens, carried over verbatim because they earned themselves
 # there. A group whose members disagree on any of these is held as a
