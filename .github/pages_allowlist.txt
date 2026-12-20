@@ -551,6 +551,7 @@ publish kb/reference/cid_claim_holds.json
 publish kb/reference/cid_descriptors.json
 publish kb/reference/cid_pattern_folds.json
 publish kb/reference/cip_cte_certified_260715.json
+publish kb/reference/cip_families_2020.json
 publish kb/reference/cobi_area_bots.json
 publish kb/reference/coci_courses.json
 publish kb/reference/coci_program_course_file.csv.gz
@@ -588,6 +589,7 @@ publish kb/reference/mq_sections.json
 publish kb/reference/nosubj_subject_rulings.json
 publish kb/reference/rulings_waiting.json
 publish kb/reference/subject_discipline_map.json
+publish kb/reference/subject_synthesized_drafts.json
 publish kb/reference/swp_region_map.json
 publish kb/reference/swp_region_roster.json
 publish kb/reference/top_categories.json
