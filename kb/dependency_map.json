@@ -4,9 +4,9 @@
   "supabase_tables": 539,
   "rpcs": 74,
   "edge_functions": 16,
-  "file_datasets": 1792,
+  "file_datasets": 1793,
   "external_services": 216,
-  "consumers": 868,
+  "consumers": 869,
   "workflows": 87,
   "data_js_files": 73,
   "tabs": 42
@@ -18152,7 +18152,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 3223
+     "line": 3280
     }
    ],
    "served": false,
@@ -23305,6 +23305,19 @@
     "workflow:receipt-slim.yml"
    ]
   },
+  "file:kb/receipts/course_outcomes_*.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_collection_paths_from_receipts.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 40
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/receipts/cr_reference_decisions_*.json": {
    "consumers": [
     {
@@ -25428,6 +25441,13 @@
      "direction": "read",
      "how": "literal",
      "line": 69
+    },
+    {
+     "id": "script:kb/_collection_paths_from_receipts.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 39
     },
     {
      "id": "script:kb/_cor_source_found.py",
@@ -27599,6 +27619,13 @@
      "direction": "read",
      "how": "literal",
      "line": 1201
+    },
+    {
+     "id": "script:kb/_collection_paths_from_receipts.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 41
     },
     {
      "id": "script:kb/_cor_still_needed.py",

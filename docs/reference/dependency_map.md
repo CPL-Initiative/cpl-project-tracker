@@ -1445,6 +1445,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/projects_validation.md` | none found | scripts: `kb/_validate_projects.py` · committed by: `projects-seed-apply.yml` |
 | `kb/promotions.json` | scripts: `excel_to_dashboard.py`, `kb/_acct_repoint_dryrun.py`, `kb/_alignment_remint_dryrun.py`, `kb/_analyze_official_fold_evidence.py`, `kb/_analyze_witness_kinship.py`, `kb/_build_remint_blast_radius.py`, `kb/_desc_consolidation_dryrun.py`, `kb/_esl_package_dryrun.py`, `kb/_honors_of_s653_dryrun.py`, `kb/_mapped_remint.py`, `kb/_reclustering_s648_dryrun.py`, `kb/_rekey_promotions.py`, `kb/_remint_apply.py`, `kb/_seed_authority_codes.py`, `kb/_stray_code_remint.py`, `kb/_subject_unfold.py`, `kb/_title_consolidation_dryrun.py`, `kb/_uc_cur_zscheme_dryrun.py` | scripts: `kb/_rekey_promotions.py` |
 | `kb/receipts` | none found | committed by: `college-contacts-harvest.yml`, `course-outcomes-load.yml`, `program-requirements-college.yml`, `receipt-slim.yml`, `supabase-migrate.yml` |
+| `kb/receipts/course_outcomes_*.json` | scripts: `kb/_collection_paths_from_receipts.py` | — |
 | `kb/receipts/cr_reference_decisions_*.json` | scripts: `kb/_build_commons_status.py` | — |
 | `kb/receipts/cr_reference_decisions_<date>_s280.json` | scripts: `kb/_build_decision_sheet_demo.py` | — |
 | `kb/receipts/csr_assigned_codes_s717.json` | scripts: `kb/_csr_assign_codes.py` | — |
@@ -1548,7 +1549,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/reference/coci_false_college_rows.json` | scripts: `excel_to_dashboard.py`, `prototype/build_ccr_atlas.py` | — |
 | `kb/reference/coci_program_course_file.csv` | none found | committed by: `program-course-fetch.yml` |
 | `kb/reference/coci_program_file.csv` | none found | committed by: `program-course-fetch.yml` |
-| `kb/reference/college_collection_paths.json` | scripts: `kb/_collect_hunts.py`, `kb/_cor_source_found.py` | — |
+| `kb/reference/college_collection_paths.json` | scripts: `kb/_collect_hunts.py`, `kb/_collection_paths_from_receipts.py`, `kb/_cor_source_found.py` | — |
 | `kb/reference/college_identity_rulings.json` | scripts: `kb/_build_college_identity_crosswalk.py` | — |
 | `kb/reference/cor_source_found.json` | scripts: `kb/_cor_source_found.py` | — |
 | `kb/reference/cos_certifications.json` | scripts: `kb/_build_it_ai_credential_catalog.py`, `kb/_match_cos_authority.py`, `kb/_suggest_unclassified.py`, `kb/_sync_cos_certifications.py` | scripts: `kb/_sync_cos_certifications.py` · committed by: `cos-authority-sync.yml` |
@@ -1637,7 +1638,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/status/collect_hunts.json` | tabs: `exhibits` · scripts: `kb/_collect_hunts.py`, `scripts/close_job_rulings.py`, `scripts/pr_change_same.py` | committed by: `commons-data-main.yml`, `course-outline-census.yml`, `daily-dashboard.yml` |
 | `kb/status/collected_first_listed.json` | scripts: `kb/_collected_first_listed.py` | — |
 | `kb/status/commons.json` | tabs: `canonical-subj4`, `coci-lookup`, `cpl-pathways`, `cr-reference`, `exhibits`, `library`, `program-requirements` · scripts: `kb/_build_commons_status.py`, `kb/_mapped_remint.py` | committed by: `cer-procedures.yml`, `commons-data-main.yml`, `daily-dashboard.yml` |
-| `kb/status/commons_data.json` | tabs: `coci-lookup`, `commons` · scripts: `kb/_build_commons_data_status.py`, `kb/_build_commons_status.py`, `kb/_cor_still_needed.py`, `kb/_outline_read_state.py`, `kb/_subject_sources.py`, `scripts/innovation_showcase/build.py`, `scripts/next_slo_colleges.py`, `scripts/pr_change_same.py` | committed by: `commons-data-main.yml` |
+| `kb/status/commons_data.json` | tabs: `coci-lookup`, `commons` · scripts: `kb/_build_commons_data_status.py`, `kb/_build_commons_status.py`, `kb/_collection_paths_from_receipts.py`, `kb/_cor_still_needed.py`, `kb/_outline_read_state.py`, `kb/_subject_sources.py`, `scripts/innovation_showcase/build.py`, `scripts/next_slo_colleges.py`, `scripts/pr_change_same.py` | committed by: `commons-data-main.yml` |
 | `kb/status/commons_data_programs` | none found | committed by: `commons-data-main.yml` |
 | `kb/status/commons_history.json` | scripts: `kb/_build_commons_status.py`, `kb/_collected_first_listed.py` | committed by: `cer-procedures.yml`, `daily-dashboard.yml` |
 | `kb/status/confidence_settings.json` | scripts: `kb/_row_audit.py` | — |
@@ -2814,5 +2815,5 @@ check these BY HAND before trusting an absence:
 - `library_export.js`
 - `scripts/supabase_migrate.py`
 
-Coverage: 539 Supabase tables · 74 RPCs · 16 edge functions · 1792 file
-datasets · 216 external services · 868 consumers · 87 workflows · 42 tabs.
+Coverage: 539 Supabase tables · 74 RPCs · 16 edge functions · 1793 file
+datasets · 216 external services · 869 consumers · 87 workflows · 42 tabs.
