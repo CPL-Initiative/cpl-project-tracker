@@ -1592,6 +1592,58 @@ def host_outcomes_end(row: dict) -> dict:
 SLO_END_PARTS = ("host_outcomes_end",)
 
 
+# A host whose outline breaks one outcome over two lines (S788n found it, S847n built it). San Jose City College's
+# report 352 and Santa Barbara City College's report 316 print the outcomes as the college typed them, line breaks
+# included, and the text parse files each line as an outcome: San Jose City's BUS 138 filed 20 lines for 13 outcomes
+# (read 48526216401), Santa Barbara City's FIN 101 filed "foreign exchange instruments" and CHST 101 "community." as
+# outcomes of their own (read 48525689418). A line is joined to the line before it only when all of these hold: it
+# opens with a lowercase letter; it is not a short lowercase label of its own ("new skills - demonstrate ...", EH 290);
+# the list's first line does not open lowercase (a list written in lowercase is left alone: EH 201, ETHS 110); and the
+# line before it ends with no closing mark and either ends on a comma or a joining word or runs 60 characters or more
+# (a short line with no closing mark is an outcome of its own). On the two filed reads the rule joins 54 lines on 31
+# San Jose City courses and 45 on 28 Santa Barbara City courses, each read by eye. It is not run on objectives: those
+# lists print lowercase sub-items under an item ("the operation of United States political ...", POLS C1000), which
+# the same test would join. A starred or capitalized sub-list stays as printed (PHOT 109, MACH 160), as Victor
+# Valley's one-line lists do. Like the cuts above, it runs on the parsed row, after read_one and in reparse, never
+# inside the base parse, and joins these hosts' fingerprints alone. A row from any other host comes back as it was.
+WRAP_JOIN_HOSTS = {"sjcc.curriqunet.com", "sbcc.curriqunet.com"}
+WRAP_LINE_ENDS = re.compile(r"[.;:?!)\]][\"'\u201d]?$")
+WRAP_OWN_LABEL = re.compile(r"^[a-z][a-z .&/]{0,24} --? ")
+WRAP_GOES_ON = re.compile(
+    r"(?:,|\b(?:and|or|of|to|the|a|an|in|for|with|that|which|by|from|as|on|at|their|its|into|between|both|such|are|"
+    r"is|be|will|may|can|against|beyond|through|using|including|within|about|than|these|those|this|not|how|when|"
+    r"while|related|based|per|via|each|all|any|other|various|different|appropriate|specific|basic|new|major))$", re.I)
+WRAP_LONG_LINE = 60
+
+
+def host_wrapped_lines(row: dict) -> dict:
+    """The row with each wrapped outcome line joined to the outcome it continues (WRAP_JOIN_HOSTS, by the test in the
+    note above), the count of joined lines filed as joined_lines and the shape and fingerprint taken again. A row from
+    any other host, one parsed from the page's HTML, one that carries maps_to, or one with no wrapped line comes back
+    as it was."""
+    if urllib.parse.urlparse(row.get("report") or "").netloc.lower() not in WRAP_JOIN_HOSTS:
+        return row
+    items = row.get("outcomes") or []
+    if len(items) < 2 or row.get("parsed_from") != "text" or row.get("maps_to") or items[0][:1].islower():
+        return row
+    out, last = [items[0]], items[0].rstrip()
+    for x in items[1:]:
+        if (x[:1].islower() and not WRAP_OWN_LABEL.match(x) and not WRAP_LINE_ENDS.search(last)
+                and (WRAP_GOES_ON.search(last) or len(last) >= WRAP_LONG_LINE)):
+            out[-1] = out[-1].rstrip() + " " + x
+        else:
+            out.append(x)
+        last = x.rstrip()
+    if len(out) == len(items):
+        return row
+    return {**row, "outcomes": out, "joined_lines": len(items) - len(out),
+            "shape": "list" if len(out) > 1 else "paragraph", "fingerprint": fingerprint(out)}
+
+
+WRAP_JOIN_PARTS = ("host_wrapped_lines",)
+WRAP_JOIN_PATTERNS = ("WRAP_LINE_ENDS", "WRAP_OWN_LABEL", "WRAP_GOES_ON")
+
+
 # A host whose objectives heading carries its lead-in on the same line (S821n). Clovis Community College's Course
 # Outline (report 362 on clovis.curriqunet.com) prints "Objectives: In the process of completing this course, students
 # will:" and then one objective a line, up to "Student Learning Outcomes: Upon completion ...". OBJ_TITLE takes a
@@ -2987,6 +3039,10 @@ def parser_fingerprint(host: str | None = None) -> str:
     if netloc in SLO_END_BY_HOST:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in SLO_END_PARTS]
         parts.append("SLO_END=%r/%d" % (SLO_END_BY_HOST[netloc].pattern, SLO_END_BY_HOST[netloc].flags))
+    if netloc in WRAP_JOIN_HOSTS:
+        parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in WRAP_JOIN_PARTS]
+        parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in WRAP_JOIN_PATTERNS]
+        parts.append("WRAP_LONG_LINE=%d" % WRAP_LONG_LINE)
     if netloc in OBJ_INLINE_HEAD_BY_HOST:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in OBJ_INLINE_HEAD_PARTS]
         parts.append("OBJ_INLINE_HEAD=%r/%d" % (OBJ_INLINE_HEAD_BY_HOST[netloc].pattern, OBJ_INLINE_HEAD_BY_HOST[netloc].flags))
@@ -3136,8 +3192,8 @@ def settle_row(rows: list[dict], row: dict) -> str:
     from the handed row, never the filed one: the second reader on #4307 found a trial's PDF page file written empty
     because rows[-1] had lost _text. Apart from the parser parts, so no fingerprint moves."""
     text = row.get("_text") or ""
-    rows[-1] = outline_reader_parse(host_pdf_parse(host_numbered_outline(host_outcomes_end(host_objectives_end(
-        host_objectives_inline_head(rows[-1], text))), text), text), text)
+    rows[-1] = outline_reader_parse(host_pdf_parse(host_numbered_outline(host_wrapped_lines(
+        host_outcomes_end(host_objectives_end(host_objectives_inline_head(rows[-1], text)))), text), text), text)
     return text
 
 
@@ -3180,8 +3236,9 @@ def reparse(folder: str) -> int:
         row.pop("groups", None)
         row.update(parse_page(page_html, text, page_system(row.get("report") or ""), row.get("report")),
                    offered_at=offered_at(text))
-        d["rows"][i] = outline_reader_parse(host_numbered_outline(host_outcomes_end(host_objectives_end(
-            host_objectives_inline_head(apply_sections(row, page_html), text))), text), text)
+        d["rows"][i] = outline_reader_parse(host_numbered_outline(host_wrapped_lines(
+            host_outcomes_end(host_objectives_end(host_objectives_inline_head(apply_sections(row, page_html), text)))),
+            text), text)
     d["summary"] = summarize(d["rows"])
     d["reparsed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     d["reparsed_note"] = ("The filed pages parsed again by parse_page, the read's own parser at the time of the "

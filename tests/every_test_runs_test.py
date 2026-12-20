@@ -67,6 +67,8 @@ UNRUN = {
         "run by tests/sjcc_outline_slo_end_test.py",
     "victor_valley_numbered_outline_test.py":
         "run by tests/sjcc_outline_slo_end_test.py",
+    "curriqunet_wrapped_outcome_lines_test.py":
+        "run by tests/sjcc_outline_slo_end_test.py",
     "harvest_gap_census_keyset_test.py":
         "run by tests/harvest_gap_census_test.py",
 }

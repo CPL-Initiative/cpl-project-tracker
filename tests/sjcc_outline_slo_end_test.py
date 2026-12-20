@@ -69,7 +69,7 @@ check("a page whose SLO section is empty files no outcome, shape none",
 base_fp = R.parser_fingerprint("https://rccd.curriqunet.com/")
 check("the cut joins San Jose City's fingerprint alone: every other host keeps the base",
       R.parser_fingerprint("https://sjcc.curriqunet.com/") != base_fp
-      and all(R.parser_fingerprint(h) == base_fp for h in ("https://butte.curriqunet.com/", "https://sbcc.curriqunet.com/",
+      and all(R.parser_fingerprint(h) == base_fp for h in ("https://butte.curriqunet.com/", "https://reedley.curriqunet.com/",
                                                            "https://sdccd.curriqunet.com/", None)))
 check("report 352 is recorded as printing no objectives, in the host's own record: the shared record, which every "
       "host's fingerprint holds, is as it was",
@@ -91,6 +91,9 @@ check("tests/chaffey_outline_reader_test.py passes", chaffey.returncode == 0, ch
 # Victor Valley's numbered outline (#5049) runs here the same way: it merged with no step naming it and turned main red.
 vvc = subprocess.run([sys.executable, os.path.join(ROOT, "tests", "victor_valley_numbered_outline_test.py")])
 check("tests/victor_valley_numbered_outline_test.py passes", vvc.returncode == 0, vvc.returncode)
+# The wrapped-line join on San Jose City's and Santa Barbara City's outcomes (S847n) runs here for the same reason.
+wrapped = subprocess.run([sys.executable, os.path.join(ROOT, "tests", "curriqunet_wrapped_outcome_lines_test.py")])
+check("tests/curriqunet_wrapped_outcome_lines_test.py passes", wrapped.returncode == 0, wrapped.returncode)
 
 print("\nsjcc_outline_slo_end_test: %s" % ("all passed" if not fails else "%d FAILED" % len(fails)))
 sys.exit(1 if fails else 0)
