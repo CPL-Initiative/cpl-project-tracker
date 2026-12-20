@@ -20,157 +20,18 @@ The lane's current state lives in
 [`docs/reference/lanes/program-requirements-harvest.md`](reference/lanes/program-requirements-harvest.md).
 This doc keeps what each session learned, once, in order.
 
-Sessions S320-S347 (Phase 0, the census, the pilot's first records, the addenda table, the first display build, the Ironworker proof, the maps and the Progress view) are in
-[`program_requirements_harvest_lessons_archive.md`](program_requirements_harvest_lessons_archive.md), moved verbatim.
-
-## S353-S359: moved to the archive (S389 compaction)
-
-The sections for S353 SkyHearth through S359 SkyMoss moved verbatim to `docs/program_requirements_harvest_lessons_archive.md`.
-
-## S360-S371: moved to the archive (S394 compaction)
-
-Verbatim in [`program_requirements_harvest_lessons_archive_2.md`](program_requirements_harvest_lessons_archive_2.md): rules 4 and 5, Long Beach City's hidden index and full read, the per-college split, every record public, the curriQunet reader for Chaffey and San Diego City, and the SDCCD host.
-
-## S372-S385: moved to the archive (S403 compaction)
-
-Verbatim in [`program_requirements_harvest_lessons_archive_2.md`](program_requirements_harvest_lessons_archive_2.md): Miramar and Mesa displayed, the course outline census, the SLO reads, three re-reads, the eLumen read, Bakersfield, Coastline and Cabrillo end to end, the 1,000-row cap, loading by college, and Modesto and Palo Verde.
-
-## S386-S388: moved to the archive (S413 compaction)
-
-Verbatim in [`program_requirements_harvest_lessons_archive_2.md`](program_requirements_harvest_lessons_archive_2.md): Palo Verde's noncredit programs and the courses it prints under another subject, the course SLOs from catalog pages, the eight addenda and Palo Verde's catalog year, three colleges' course SLOs loaded, the addenda reading agent, and the Common CR Reference UI pass.
-
-## S389-S393: moved to the archive (S419 compaction)
-
-Record shape 5 and the re-read path, San Joaquin Delta's Acalog capture and catalog year, Sheet 81 and Sheet 82 carried
-out, the degree check and the reconcile pass, Cerritos's reconcile steps: verbatim in
-`docs/program_requirements_harvest_lessons_archive_2.md`.
-
-## S394-S398: moved to the archive (S424 compaction)
-
-Extraction v10 and the catalog sweep's waves 1 to 4 (CourseLeaf, curriQunet and Acalog colleges), Orange Coast and
-Monterey Peninsula's reconcile steps, Santa Ana's titles, wave 4's display build and its two limits, Sheet 84: verbatim in
-`docs/program_requirements_harvest_lessons_archive_2.md`.
-
-## S399-S403: moved to the archive (S447 compaction)
-
-Wave 5 (ten curriQunet colleges) and its second half, Butte parked, the five reader faults read from the hosts' own
-outlines, eLumen links written whole, the whole-catalog PDF reader and its wave, East LA and the PDF reader merge, with
-the lane text those sessions retired: verbatim in `docs/program_requirements_harvest_lessons_archive_3.md`.
-
-## S404-S405: moved to the archive (S467 compaction)
-
-Own-HTML catalogs through the sitemap road and College of San Mateo (S404), then the year scope, Sheet 88's
-colleges, ligatures and the hand-filed step (S405), with the lane text those sessions retired: verbatim in
-`docs/program_requirements_harvest_lessons_archive_3.md`.
-
-## S406-S407: moved to the archive (S486 compaction)
-
-The hand-filed catalogs read from Sam's release copies (S406), then catalog steps for own-HTML PDF colleges, the heading preference and the migrate path (S407), with the lane text S406 retired: verbatim in
-`docs/program_requirements_harvest_lessons_archive_3.md`.
-
-## S442-S444: moved to the archive (S489 compaction)
-
-Verbatim in [`program_requirements_harvest_lessons_archive_3.md`](program_requirements_harvest_lessons_archive_3.md): a page heading a section per award serving each sibling, Foothill loaded, six colleges captured again, Reedley, CPL Pathways' college line, the page-claimed sweep, department pages, two-line headings and Program Mapper.
-
-## S408: moved to the archive (S498 compaction)
-
-A run of numbers after one subject, a list marker at a line's end, the eight-college wave, and the lane text S408 retired: verbatim in [`program_requirements_harvest_lessons_archive_3.md`](program_requirements_harvest_lessons_archive_3.md).
-
-## S409-S411: moved to the archive (S526 compaction)
-
-Hartnell by its code headings, Cañada by its hand-filed copy, Cuesta's wave: [archive 3](program_requirements_harvest_lessons_archive_3.md).
-
-## S495-S500: moved to the archive (S533 compaction)
-
-Hartnell CalGETC 45096's area totals and its landing, Music 43887's repeat counts, RN 03570 summed, Delta 44197, 45621 and 22244 (198 to 200 of 203): [archive 3](program_requirements_harvest_lessons_archive_3.md).
-
-## S412-S415: moved to the archive (S530 compaction)
-
-Crafton Hills's walk and the pending-run rule, Taft's slashed subject, Merced's Coursedog reader and the slash rescoring, San Joaquin Delta's printed degree floor and Taft's Cal-GETC 34: verbatim in [archive 3](program_requirements_harvest_lessons_archive_3.md).
-
-## 4 sections: moved to the archive (S653 checkpoint compaction)
-
-Moved verbatim to [`program_requirements_harvest_lessons_archive_5.md`](program_requirements_harvest_lessons_archive_5.md): *Moved from the lane (S413 compaction)*; *Moved from the lane (S423 compaction)*; *Moved from the lane (S530 compaction)*; *Moved from the lane (S645)*.
-
-## S419: moved to the archive (S549 compaction)
-
-Cañada's eleven, read from the catalog's own words: verbatim in
-`docs/program_requirements_harvest_lessons_archive_3.md`.
-
-## S420: moved to the archive (S562 compaction)
-
-Cañada's re-read, a Jev sitting over the failing records, the second reader ruled: verbatim in `docs/program_requirements_harvest_lessons_archive_3.md`.
-
-## S421: moved to the archive (S590 compaction)
-
-The second reader built, three Jev sittings, Cañada's Cal-GETC step and the six-row rollback: verbatim in `docs/program_requirements_harvest_lessons_archive_3.md`.
-
-## S422: moved to the archive (S592 compaction)
-
-The section, verbatim: `program_requirements_harvest_lessons_archive_3.md`, *S422 SkyWillow*.
-
-## S442 (the Ventura district's campus letter): moved to the archive (S596 compaction)
-
-Verbatim in `docs/program_requirements_harvest_lessons_archive_3.md`.
-
-## S440: moved to the archive (S598 compaction)
-
-Three colleges no list named, Santa Monica's 40-minute PDF, Taft 38661 gone: verbatim in
-`docs/program_requirements_harvest_lessons_archive_3.md`.
-
-## Moved from the lane (S419 compaction): moved to the archive (S604 compaction)
-
-Verbatim in `docs/program_requirements_harvest_lessons_archive_4.md`.
-
-## S486-S489: moved to the archive (S535 compaction)
-
-Hartnell's double-count words, its pooled subject lists, its last eight failing tabs and the lists with floors under one total: verbatim in [archive 3](program_requirements_harvest_lessons_archive_3.md).
-
-## S485: moved to the archive (S602 compaction)
-
-Verbatim in `docs/program_requirements_harvest_lessons_archive_3.md`.
-
-## S458, S459 and S484: moved to the archive (S607 compaction)
-
-Verbatim in `docs/program_requirements_harvest_lessons_archive_4.md`.
-
-## S457: moved to the archive (S640 compaction)
-
-Verbatim in [`program_requirements_harvest_lessons_archive_4.md`](program_requirements_harvest_lessons_archive_4.md), *S457 SkyColumbine*.
-
-## S447-S456: moved to archive 4 (S641 compaction)
-
-Sections S456 SkyYarrow through *Moved from the lane (S447 compaction)*, verbatim, in [`program_requirements_harvest_lessons_archive_4`](program_requirements_harvest_lessons_archive_4.md), *Moved from the lessons (S641 compaction)*.
-
-## Moved to archive 3 (S505 compaction)
-
-S445 SkyCurrant (a shared page per heading, MiraCosta's degree lists, Palomar's "Cert. Achievement") and the S445
-lane compaction (S444) are verbatim in `program_requirements_harvest_lessons_archive_3.md`, and S446 SkyMadrone
-(a degree-and-certificate address, 91 records) since the S523 compaction.
-
-## S584-S598: moved to archive 4 (S645 compaction)
-
-S584 SkyMinkowski; S593 SkyTadpole; S594-S595; S596 SkyPinwheel; S598 SkyAndromeda, with their *Moved from the lane (S584)* and *(S598)* sections: [archive 4](program_requirements_harvest_lessons_archive_4.md), *Moved from the lessons (S645 compaction)*.
-
-## S636: moved to archive 4 (S647 compaction)
-
-S636 SkyAntennae (Butte) and its second stretch (COBIx's backlog, the blocked-source procedure, Redwoods' CR-GE): [archive 4](program_requirements_harvest_lessons_archive_4.md), *Moved from the lessons (S647 compaction)*.
-
-## S637 and the S639 side session: moved to archive 5 (S649 compaction)
-
-De Anza's packed course codes and the runners' DNS (S637), the S639 side session's lane text, and its shared cause measured live: verbatim in [`program_requirements_harvest_lessons_archive_5.md`](program_requirements_harvest_lessons_archive_5.md).
-
-## S640, and its lane text: moved to archive 5 (S650 compaction)
-
-The sections *Moved from the lane (S640)* and *S640 (SkyHeron, the conductor, 2026-11-12)* moved verbatim to [`program_requirements_harvest_lessons_archive_5.md`](program_requirements_harvest_lessons_archive_5.md).
-
-## Moved from the lane (S641): moved to archive 5 (S650 compaction)
-
-The section *Moved from the lane (S641)* moved verbatim to [`program_requirements_harvest_lessons_archive_5.md`](program_requirements_harvest_lessons_archive_5.md).
-
-## S641 to S644, and their lane text: moved to archive 5 (S651 compaction)
-
-The sections *Moved from the lane (S641, late)*, *S641 (SkyOtter, two firings, 2026-11-12): the PDF reader merged, four colleges in flight, and a narrowing taken back out*, *Moved from the lane (S643)*, *Running a wave (S644)*, *Moved from the lane (S644)*, *S644 (SkyWren, the conductor, 2026-11-12 to 13): throughput, a census of the gap, and a wave runner* moved verbatim to [`program_requirements_harvest_lessons_archive_5.md`](program_requirements_harvest_lessons_archive_5.md).
+Earlier sessions live in the archives, moved verbatim:
+
+- [`program_requirements_harvest_lessons_archive.md`](program_requirements_harvest_lessons_archive.md)
+- [`program_requirements_harvest_lessons_archive_2.md`](program_requirements_harvest_lessons_archive_2.md)
+- [`program_requirements_harvest_lessons_archive_3.md`](program_requirements_harvest_lessons_archive_3.md)
+- [`program_requirements_harvest_lessons_archive_4.md`](program_requirements_harvest_lessons_archive_4.md)
+- [`program_requirements_harvest_lessons_archive_5.md`](program_requirements_harvest_lessons_archive_5.md)
+- [`program_requirements_harvest_lessons_archive_6.md`](program_requirements_harvest_lessons_archive_6.md)
+- [`program_requirements_harvest_lessons_archive_7.md`](program_requirements_harvest_lessons_archive_7.md)
+- [`program_requirements_harvest_lessons_archive_8.md`](program_requirements_harvest_lessons_archive_8.md)
+- [`program_requirements_harvest_lessons_archive_9.md`](program_requirements_harvest_lessons_archive_9.md)
+- [`program_requirements_harvest_lessons_archive_10.md`](program_requirements_harvest_lessons_archive_10.md)
 
 ## Running a display, one college first (S645)
 
@@ -183,106 +44,6 @@ The sections *Moved from the lane (S641, late)*, *S641 (SkyOtter, two firings, 2
 5. **Post** the record, the receipt and the minutes on #3111 (Sam's ruling, `sam-first-display-run-explicit-go-2026-11-12`).
 
 Merging a college PR publishes its display build: the page reads `cpl_pathways_roep_data.js` from `main` through Pages. COBIx's five-record spot-check therefore comes before the merge (`d-merge-is-publication-spot-check-first-s645`).
-
-## S645 (SkyFinch, the conductor, 2026-11-13): moved to archive 5 (S654 compaction)
-
-S645 (SkyFinch, the conductor, 2026-11-13): the first live display runs, the rescore, two first reads: [archive 5](program_requirements_harvest_lessons_archive_5.md).
-
-## S646, and its lane text: moved to archive 5 (S652 compaction)
-
-The sections *Moved from the lane (S646)* and *S646 (SkyOriole, the conductor, 2026-11-13)* moved verbatim to [archive 5](program_requirements_harvest_lessons_archive_5.md).
-
-## Moved from the lane (S647): moved to archive 5 (S655 checkpoint compaction)
-
-Moved from the lane (S647): [archive 5](program_requirements_harvest_lessons_archive_5.md).
-
-## S647 (SkyPipit, the conductor, 2026-11-13): moved to archive 5 (S654 compaction)
-
-S647 (SkyPipit, the conductor, 2026-11-13): five harvest PRs merged and displayed, Glendale's keep rule, College of the Desert read in ranges: [archive 5](program_requirements_harvest_lessons_archive_5.md).
-
-## Moved from the lane (S647, Sheet 191): moved to archive 5 (S655 checkpoint compaction)
-
-Moved from the lane (S647, Sheet 191): [archive 5](program_requirements_harvest_lessons_archive_5.md).
-
-## Moved from the lane (S648): moved to archive 5 (S655 checkpoint compaction)
-
-Moved from the lane (S648): [archive 5](program_requirements_harvest_lessons_archive_5.md).
-
-## Moved from the lane (S648 checkpoint): moved to archive 5 (S655 checkpoint compaction)
-
-Moved from the lane (S648 checkpoint): [archive 5](program_requirements_harvest_lessons_archive_5.md).
-
-## S648-S649: moved to archive 6 (S665 compaction)
-
-Desert merged, Cal-GETC by evidence at Cerro Coso and Cosumnes River, and the two lane paragraphs those checkpoints retired: [archive 6](program_requirements_harvest_lessons_archive_6.md).
-
-## 5 sections: moved to the archive (S666 checkpoint compaction)
-
-Moved verbatim to [`program_requirements_harvest_lessons_archive_6.md`](program_requirements_harvest_lessons_archive_6.md): *S650 (SkyPlover's worker, 2026-11-14): Cosumnes River's own pages, and the electives fill on a degree*; *S650 (SkyPlover, the conductor's checkpoint, 2026-11-14): two Cosumnes River pins, the electives-fill false pass, Lassen next*; *Moved from the lane (S650 checkpoint)*; *S651 (SkyDunlin, the conductor, 2026-11-14): Lassen's own figure, a display rule withdrawn, the one dry run, sdccd's objectives*; *Moved from the lane (S651 checkpoint)*.
-
-## S652 to S654, and their lane text: moved to archive 6 (S676 compaction)
-
-Seven sections, verbatim: [`program_requirements_harvest_lessons_archive_6.md`](program_requirements_harvest_lessons_archive_6.md).
-
-## S655 to S668, and their lane text: moved to archive 7 (S683 checkpoint compaction)
-
-13 sections, verbatim: [`program_requirements_harvest_lessons_archive_7.md`](program_requirements_harvest_lessons_archive_7.md).
-
-## S670 to S677, and their lane text: moved to archive 7 (S687 checkpoint compaction)
-
-10 sections, verbatim: [`program_requirements_harvest_lessons_archive_7.md`](program_requirements_harvest_lessons_archive_7.md).
-
-## S679 to S681, and their lane text: moved to archive 7 (S689 checkpoint compaction)
-
-7 sections, verbatim: [`program_requirements_harvest_lessons_archive_7.md`](program_requirements_harvest_lessons_archive_7.md): *S679*, *Moved from the lane (S679 checkpoint)*, *(S680 outcomes wave)*, *S680*, *(S680 checkpoint)*, *S681* and *(S681 checkpoint)*.
-
-## S683 to S685, and their lane text: moved to archive 7 (S691 checkpoint compaction)
-
-6 sections, verbatim: [`program_requirements_harvest_lessons_archive_7.md`](program_requirements_harvest_lessons_archive_7.md): *Moved from the lane (S683 checkpoint)*, *S683*, *(S684 checkpoint)*, *S684*, *(S685 checkpoint)* and *S685*.
-
-## S687 and S688, and their lane text: moved to archive 8 (S703 checkpoint compaction)
-
-4 sections, verbatim: [`program_requirements_harvest_lessons_archive_8.md`](program_requirements_harvest_lessons_archive_8.md): *Moved from the lane (S687 checkpoint)*, *S687*, *(S688 checkpoint)* and *S688*.
-
-## S689, and its lane text: moved to archive 8 (S713 checkpoint compaction)
-
-2 sections, verbatim: [`program_requirements_harvest_lessons_archive_8.md`](program_requirements_harvest_lessons_archive_8.md): *Moved from the lane (S689 checkpoint)* and *S689*.
-
-## S690, and its lane text: moved to archive 8 (S714 checkpoint compaction)
-
-2 sections, verbatim: [`program_requirements_harvest_lessons_archive_8.md`](program_requirements_harvest_lessons_archive_8.md): *Moved from the lane (S690 checkpoint)* and *S690*.
-
-## S691 and S697, and their lane text: moved to archive 8 (S720 checkpoint compaction)
-
-4 sections, verbatim: [`program_requirements_harvest_lessons_archive_8.md`](program_requirements_harvest_lessons_archive_8.md): *Moved from the lane (S691 checkpoint)*, *S691*, *(S697 checkpoint)* and *S697*.
-
-## S703, and its lane text: moved to archive 8 (S721 checkpoint compaction)
-
-2 sections, verbatim: [`program_requirements_harvest_lessons_archive_8.md`](program_requirements_harvest_lessons_archive_8.md): *Moved from the lane (S703 checkpoint)* and *S703*.
-
-## S713, and its lane text: moved to archive 8 (S727 checkpoint compaction)
-
-2 sections, verbatim: [`program_requirements_harvest_lessons_archive_8.md`](program_requirements_harvest_lessons_archive_8.md): *Moved from the lane (S713 checkpoint)* and *S713*.
-
-## S714, and its lane text: moved to archive 9 (S731 checkpoint compaction)
-
-2 sections, verbatim: [`program_requirements_harvest_lessons_archive_9.md`](program_requirements_harvest_lessons_archive_9.md): *Moved from the lane (S714 checkpoint)* and *S714*.
-
-## S720 and S721, and their lane text: moved to archive 9 (S739 checkpoint compaction)
-
-4 sections, verbatim: [`program_requirements_harvest_lessons_archive_9.md`](program_requirements_harvest_lessons_archive_9.md): *Moved from the lane (S720 checkpoint)*, *S720*, *Moved from the lane (S721 checkpoint)* and *S721*.
-
-## S727 and S731, and their lane text: moved to archive 9 (S741 checkpoint compaction)
-
-4 sections, verbatim: [`program_requirements_harvest_lessons_archive_9.md`](program_requirements_harvest_lessons_archive_9.md): *Moved from the lane (S727 checkpoint, 2026-11-25)*, *S727 (SkyTropicbird, the CPL Queue routine's 06:12Z colle*, *Moved from the lane (S731 checkpoint, 2026-11-25)*, *S731 (SkyFrigatebird, the CPL Queue routine's 10:12Z coll*.
-
-## S739, and its lane text: moved to archive 9 (S748 checkpoint compaction)
-
-2 sections, verbatim: [`program_requirements_harvest_lessons_archive_9.md`](program_requirements_harvest_lessons_archive_9.md): *Moved from the lane (S739 checkpoint, 2026-11-26)* and *S739 (SkyOystercatcher, the CPL Queue routine's 06:12Z colle*.
-
-## S740, and its lane text: moved to archive 10 (S757 night checkpoint compaction)
-
-2 sections, verbatim: [`program_requirements_harvest_lessons_archive_10.md`](program_requirements_harvest_lessons_archive_10.md): *Moved from the lane (S740 checkpoint, 2026-11-26)* and *S740 (SkySkimmer, the CPL Queue routine's 13:12Z collection run of 2026-11-26)*.
 
 ## Moved from the lane (S741 checkpoint, 2026-11-27)
 
@@ -466,10 +227,6 @@ the record, which the plan leaves unchanged; s742b's before record is the load's
 Verbatim from `docs/reference/lanes/program-requirements-harvest.md`, as the lane stood before the S748 checkpoint (relative links re-pointed to this folder); the lane keeps the current text.
 
 **NEXT, in order** (Sam's work order of Nov 20 ranks collection by the M-ID cards each fix unblocks, `r-collect-for-mids-work-order-sam-2026-11-20`: outline fills first, program records second, **DECIDED** `d-mid-ranking-orders-lane-1-s690`; every block is listed until the Commons shows it, `r-a-block-is-a-block-sam-2026-11-21`): (0) Standing, each with its slug: lessons, *Moved from the lane (S742 checkpoint)*, NEXT (0), and [`conductor_mode`](reference/conductor_mode.md). The ones that bite first: never force a re-extraction blind (`d-rccd-pilot-no-blind-force-s671`) and never rerun a read or a load whose result is unexplained (`d-west-valley-no-blind-rerun-s727`); read a PR's whole thread before its merge or any apply of a file it carries (`p-apply-before-thread-read-s685`); a records change reruns both Commons builders (`p-check-generated-misses-commons-data-s697`); the conductor alone writes `.apply`, after an APPLY verdict and a clean pre-read (`d-conductor-owns-applies-s720`); a worker's push counts once `git ls-remote` shows its head (`p-worker-push-proved-by-ls-remote-s731`); fetch `main` by name before any worker starts (`p-shared-clone-origin-main-stale-s739`); the conductor applies from a detached HEAD, one apply in flight (`p-conductor-apply-from-detached-head-s741`, `p-migrate-queue-global-pending-cancels-s741`). S742's: an apply goes on its own branch `claude/s742-apply`, the plan's files taken from the worker's reviewed head (`d-applies-on-own-branch-s742`); a live read comes back grouped by run with a count and md5 per college, and the conductor expands and verifies it (`p-compact-live-read-s742`); a paid read goes on a sibling branch, since one on a branch with a pending capture cancels it (`p-paid-read-on-sibling-avoids-cancel-s742`); a worker that ends at its limit leaves its unfinished key to the conductor (`p-conductor-carries-ended-worker-s742`). The rest, in the moved text. (1) **Outline readers** (step 11, [`scheduled_sessions`](reference/scheduled_sessions.md)), by the M-ID cards each improves (`f-outline-ranking-s691`): the queue is empty until a census, a harvest capture or a verdict row changes; De Anza, Palo Verde, College of Marin and Antelope Valley each wait on a reader; the standing test in `course-outcomes-load.yml`, the staff-names question and the 12 still-taught hand-ins: lessons, *Moved from the lane (S727 checkpoint)*, NEXT (1). **For a person:** delete the 30-day artifact `course-outcomes-45026998155-part1` (`p-lan-not-outcomes-only-filed-names-s703`). **Golden West's 476 header rows** (`f-golden-west-476-header-rows-s690`; plan on `claude/s690-goldenwest-header` 0995d8b5) wait on a plain session's review. (2) **The display build** carrying S742's records, once no apply is in flight, gate college Glendale, then `harvest-gap-census.yml` on `main`. (3) **Lane 1** (free page reads first; a paid read with `only=`, at most $5 a college on the estimate). **In flight at the wind-down:** Cuyamaca 18637's reconcile on `claude/s742-readers-cuy2` (the `electives_fill_words` step), then keep-better, then a reread; Cabrillo 06352, 06380, 06381 and 44992's reconcile 46015798176 on `claude/s742-piles-cabrillo` (the `recommended_counts` step), then keep-better and a reread, or its branch stays parked. **Parked, unreviewed:** `claude/s742-readers-stagepin` (`f3a01a5b`, a bound pin's page stages as read, which Coastline 43057 needs; shared reader code, so a Fable second reader first, then the paid read `only=43057`, about $0.15; `d-coastline-stage-fix-parked-s742`); Orange Coast 08663 and 08626's paid read (capture 45999669017 binds both; `only=08663,08626`, force 08626, about $0.15; `d-orange-coast-read-parked-s742`). **Gap plans the rereads unlocked:** Butte 14583 (`noted_section_cut_off`: its own page now, the text stops after the second outcome), Santa Barbara City 43553 (`total_differs`, rescored to its page's figures), East Los Angeles 31017. **Holds, by key:** San Jose City 18449 (the state's `ComputerGrap` stands for 13 courses under one key); San Bernardino Valley 04894 (its scorer change moves 9 fail to pass and 22 pass to fail over 18,970 records); San Diego City 22352 and 38732 (no entry in the capture's 228, both Teachout Only; filed as college-named gaps, no write); Solano 43134 (a person's); El Camino 19857 (its page's figures disagree, eight unlisted courses; the capture ties it to the A.S. page); Reedley 30465 (its page is headed "Child Development, Certificate of Achievement"); Los Angeles Pierce 19181 (number runs); Grossmont 21402 (a named gap with no record; its text is cut at "Certificate o"); Santa Monica 43767 (live on run 37548804006, which main never filed: a person compares); Cabrillo 11293; Contra Costa 33660; coverage fails at Los Angeles Trade-Technical 31280 and 45285, Santa Barbara City 30746, Fullerton 18166, 18749 and 36863, City College of San Francisco 32079 and 41315, Orange Coast 43100; not the program's own: Long Beach City 37213, City College of San Francisco 19037; a reread or scorer reading: Gavilan 45357, East Los Angeles 41231, College of the Sequoias 06770 and 45030, Orange Coast 03993, 08670, 36032, 42331. Each reason is in handoff 743's log. Held as before: West Valley 35588; Southwestern 32693 and 36634 and Pasadena City 31599 (rule A); the eLumen follow-up's rest (Antelope Valley 16468, 02139, 20148; Mission College's 8 binds, `f-mission-binds-move-s727`); Porterville 06773 (no Porterville reconcile before (6)'s guard). Then a fresh census's wave, read against the programs it relists (`f-census-ignores-college-named-gaps-s727`). College of the Desert's 23 stay behind robots.txt and its 8 keep their gap (`f-desert-prior-catalog-behind-robots-s689`). (4) **Saddleback's `repeat` steps** are live and passing; before Saddleback's next read, put `units:?\s*2(?:\.0+)?\s*` before the code, drop the second step and rerun the recall (`f-saddleback-repeat-window-s731`). (5) **Lane 2, cheap piles:** tonight's holds by key are in (3); the rest of S720's and S721's holds (Fullerton 7, City College of San Francisco 9, College of the Sequoias 2, East Los Angeles 6, Porterville 4, Butte's others, Orange Coast's others), then a fresh census's piles. Glendale 44488 stays the college's call, and 45068 held. Santa Barbara City 05934 keeps its hold (`d-sbcc-05934-keeps-hold-s727`). Los Medanos stays parked. (6) **The night's one follow-up** (after the waves): first, before any Porterville reconcile, keep the filed arithmetic for a `GAP_HELD` record (`kb/_program_requirements_college.py`, about line 7884), with a test that 06773 still fails (`f-porterville-06773-flips-on-reconcile-s731`); then S731's four, S739's items and S740's and S741's minors (lessons *Moved from the lane (S741 checkpoint)* and *(S742 checkpoint)*, NEXT (6)). S742's readers' minors: the Acalog `label_score` (every title label reads "Certificate"); `site_pinned`'s swapped title; the `JournalismJO` name key, which 8 control numbers share; `ge_units_not_read` reads the stored score, not the record; a bare code with no letter in `plan_code_own`; 04873's note; Cabrillo's quoted text is the worker's copy, not the page's; the page text of s742k1 and s742r2 is not committed, only the run ids. (7) **Older levers and holds** (City College of San Francisco's 20 unnamed and its Cal-GETC dry run, a plain session's; MiraCosta 36144 and 36171; Fullerton's 15 off their own page; Sacramento City 07334; Cosumnes River 35364; Las Positas 01037, 09227; Antelope Valley 39295; Santa Rosa Junior 06566, 32298; Glendale 38973 to Copper Mountain): lessons, *Moved from the lane (S727 checkpoint)*, NEXT (3), (6) and (7). (8) **The printed-course files** (`m-printed-catalog-courses-s690`, **DECIDED** `d-course-rows-gzipped-s690`): 17,341 printed courses at 16 colleges; no committed pipeline yet fills an M-ID card's missing description from them (lessons archive 8, *Moved from the lane (S703 checkpoint)*). (9) to (16), the older queue: lessons, *Moved from the lane (S720 checkpoint)*. **For a person:** the artifact above (S703); the records s727f held, each reason in its receipt: Santa Monica 03281, Glendale 44488, Clovis 36326 and 39539, East Los Angeles 33013, Los Angeles City 32832, Cerritos 44984 (a reload); and Los Angeles Mission 44849 (no live row). Older lists: lessons, S653, S666, *Moved from the lane (S684 checkpoint)* to *(S731 checkpoint)*.
-
-## S747-S748: moved to the archive (S753 compaction)
-
-The sections for S747 SkyShearwater and S748 SkyStilt moved verbatim to [`program_requirements_harvest_lessons_archive_10.md`](program_requirements_harvest_lessons_archive_10.md).
 
 ## Moved from the lane (S750 checkpoint, 2026-11-28)
 
@@ -662,7 +419,6 @@ of 20,282.
 - A plain session and the routine split by college: the session holds the pin colleges (Delta, El Camino, Diablo
   Valley, Los Medanos, Citrus, Mission, Taft, Hartnell) until its handoff releases them.
 
-
 ## S756 (SkyTern, 2026-11-29): Delta's five degrees and El Camino's nine pins
 
 - **The `sendable()` fix freed Delta's five degrees for $0.37** (#3987); 32820 and 10257 still fail by the NURSPT ruling, which is right.
@@ -688,10 +444,6 @@ Handoff 757 named SkyPuffin, and Sam's Commons side session (#3998) carries that
 - **A live capture's lookup field is every page read,** so its false matches run higher than the filed-pages table's (Crafton Hills, Orange Coast, Chabot).
 - **One branch per college lets captures run side by side:** fifteen colleges in under three hours, against S754's three in 3.7 hours.
 - **The spend meter undercounts.** `kb/_spend_meter.py` is a library with no CLI, and `kb/reference/model_spend_daily.json` reads each college's `summary.json`, which keeps only its latest run: a later free run overwrites a paid total (Delta's and El Camino's Nov 29 reads sit at $0.00).
-
-## S758-S759: moved to archive 10 (S788 compaction)
-
-The S758 SkyShearwater and S759 SkyPetrel sections moved verbatim to `docs/program_requirements_harvest_lessons_archive_10.md`, *Moved at the S788 checkpoint*.
 
 ## S763 night (SkyNoddy, the CPL Queue routine's 06:12Z run of 2026-12-02): 34 rows for $1.91, and the page finder exhausted at the clean cohort
 

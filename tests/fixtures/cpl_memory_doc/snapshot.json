@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "pr-edit-generator-not-html",
+    "kind": "procedure",
+    "status": "verified",
+    "title": "Change the generator, not the HTML",
+    "summary": "A regenerated dashboard section is overwritten on the next cron.",
+    "detail": null,
+    "plain": null,
+    "tags": ["dashboard"],
+    "source": "CLAUDE.md Rule 1",
+    "event_date": "2026-07-24"
+  },
+  {
+    "slug": "f-kpi-history-no-gaps",
+    "kind": "fact",
+    "status": "proposed",
+    "title": "kpi_history.json must have no date gaps",
+    "summary": "A missing day makes the 1d delta fall back to an earlier date.",
+    "detail": "Backfill an interpolated entry.",
+    "plain": null,
+    "tags": ["dashboard", "kpi"],
+    "source": "CLAUDE.md Rule 3",
+    "event_date": "2026-07-24"
+  },
+  {
+    "slug": "p-never-force-push-main",
+    "kind": "pitfall",
+    "status": "verified",
+    "title": "Never force-push main",
+    "summary": "Pages serves from main; cron and sessions race against it.",
+    "detail": null,
+    "plain": null,
+    "tags": ["git"],
+    "source": "CLAUDE.md Rule 5",
+    "event_date": "2026-06-11"
+  },
+  {
+    "slug": "d-old-naming",
+    "kind": "decision",
+    "status": "superseded",
+    "title": "Old naming decision",
+    "summary": "This row is superseded and must not appear in the default digest.",
+    "detail": null,
+    "plain": null,
+    "tags": ["naming"],
+    "source": "fixture",
+    "event_date": "2026-01-01"
+  },
+  {
+    "slug": "r-pipe-in-summary",
+    "kind": "decision",
+    "status": "verified",
+    "title": "A summary with a pipe",
+    "summary": "Keep A | B as two labels, never one cell break.",
+    "detail": null,
+    "plain": null,
+    "tags": [],
+    "source": "fixture",
+    "event_date": "2026-12-01"
+  }
+]

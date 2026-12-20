@@ -2687,6 +2687,17 @@ jobs:
       - name: Memory-table lint guard (kb/_memory_audit.py)
         if: matrix.shard == 4
         run: python3 tests/memory_audit_test.py
+      # Compact cpl_memory markdown digest (memory Phase 1). Fixture snapshot
+      # only: CI has no live database credentials.
+      - name: cpl_memory markdown generator (kb/_build_cpl_memory_doc.py)
+        if: matrix.shard == 4
+        run: python3 tests/cpl_memory_doc_build_test.py
+      # Read-only sam_rulings.md vs cpl_memory parity (memory Phase 3 guard).
+      # Does not write the rulings page. Fixture snapshot plus the live page's
+      # slug spelling and the lessons-file stub cleanup.
+      - name: sam_rulings parity checker (kb/_check_sam_rulings_parity.py)
+        if: matrix.shard == 4
+        run: python3 tests/sam_rulings_parity_test.py
       # Prefix fold dry run (Session 224) — the keep-number re-key for rows off
       # their discipline's canonical code: a span (KINE/ATHL) must not move, a
       # TOP-only discipline is held (Rule 7), a taken number gap-fills instead of

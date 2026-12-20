@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "r-never-force-push-main-sam",
+    "kind": "decision",
+    "status": "verified",
+    "title": "Never force-push main",
+    "summary": "Sam ruled: never force-push main. Pages serves from it.",
+    "plain": "Never force-push main.",
+    "detail": null,
+    "source": "fixture"
+  },
+  {
+    "slug": "r-memory-verification-is-a-qualifier-sam-2026-12-19",
+    "kind": "decision",
+    "status": "verified",
+    "title": "Memory verification is a qualifier, not a gate",
+    "summary": "Sam, 2026-12-19: verification must not depend on his review.",
+    "plain": null,
+    "detail": null,
+    "source": "fixture"
+  },
+  {
+    "slug": "r-old-merge-rule-sam",
+    "kind": "decision",
+    "status": "superseded",
+    "title": "Old merge rule",
+    "summary": "This superseded slug is named on the rulings page.",
+    "plain": null,
+    "detail": null,
+    "source": "fixture"
+  },
+  {
+    "slug": "r-ccsf-hlth-5000-only-hlsn-sam-2026-12-02",
+    "kind": "decision",
+    "status": "proposed",
+    "title": "Only CCSF HLTH 5000 CPR goes to HLSN",
+    "summary": "Only CCSF HLTH 5000 CPR goes to HLSN; the other 11 band courses stay VOCE.",
+    "plain": null,
+    "detail": null,
+    "source": "fixture"
+  }
+]

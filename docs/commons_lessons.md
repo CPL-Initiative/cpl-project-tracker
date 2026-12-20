@@ -27,81 +27,10 @@ keeps what each step taught, once. Sam's framing (2026-10-18): *"each of our 'co
 approach and tracking and feedback system... It all needs to culminate in a 'Commons' dash."* The ruled order (Open
 Asks Sheet 95 card 1): a shared Progress module, then each reference's Progress view, then the Commons tab.
 
-## S437 and S433: moved to the archive (S649 compaction)
+Earlier sessions live in the archives, moved verbatim:
 
-The CR Progress view, the C-ID site, Sheet 108 and the decision lock (S437), then the ENVR pairs, the quarterly comparison and the CSR lane compaction (S433): verbatim in [`commons_lessons_archive.md`](commons_lessons_archive.md).
-
-## S432 and S431: moved to the archive (S649 final refresh)
-
-Verbatim in [`commons_lessons_archive.md`](commons_lessons_archive.md).
-
-## S430: moved to the archive (S650 compaction)
-
-The section *S430 SkyLupine (2026-10-20)* moved verbatim to [`commons_lessons_archive.md`](commons_lessons_archive.md).
-
-## S419: moved to the archive (S652 compaction)
-
-The section *S419 SkyCottonwood (2026-10-18)* moved verbatim to [`commons_lessons_archive.md`](commons_lessons_archive.md).
-
-## S417: moved to the archive (S652 checkpoint compaction)
-
-The section *S417 SkyManzanita (2026-10-18)* moved verbatim to [`commons_lessons_archive.md`](commons_lessons_archive.md).
-
-## S423, S425 and S427: moved to the archive (S652 checkpoint compaction)
-
-The sections *S423 SkyLaurel*, *S425 SkyMadrone* and *S427 SkyMadrona* (2026-10-19) moved verbatim to [`commons_lessons_archive.md`](commons_lessons_archive.md).
-
-## S435 and S436: moved to the archive (S652 final refresh compaction)
-
-The sections *S435 SkyToyon* and *S436 SkyTanbark* (2026-10-20) moved verbatim to [`commons_lessons_archive.md`](commons_lessons_archive.md).
-
-## 4 sections: moved to the archive (S653 checkpoint compaction)
-
-Moved verbatim to [`commons_lessons_archive.md`](commons_lessons_archive.md): *S544 SkySombrero (2026-11-02): the List norms' steps 1 and 2 in the engine*; *S545 SkyWhirlpool (2026-11-02): the List norms' step 3, and Exhibits on the engine's slot*; *S552 SkyCentaurus, 2026-11-02: the CPL Commons, named twice in a quarter hour*; *Moved from the lane, 2026-11-02 (S552; the lane passed its 20,000-byte budget)*.
-
-## 8 sections: moved to the archive (S654 checkpoint compaction)
-
-S559 SkyAndromeda, 2026-11-03: the Common Course Reference takes the opened page, the last of them; Sheet 160 answered (S563 SkyBode, 2026-11-03); The confirmed count (S564 SkyHoag, 2026-11-03); S573 SkyNeedle, 2026-11-04: the path, the order, the queue and the confidence count (Sam's session); S604 SkySculptor (2026-11-08): the first view opens on one batch; 2026-11-08 — S611 SkyTadpole: the Exhibits Queue and the panel trail; S612 SkySunflower (2026-11-08): the anchor re-key applied; the CCR's seed disciplines get two second signals; S614 SkyMilkomeda (2026-11-09): Discipline in doubt, a ruling that teaches the procedure: [archive](commons_lessons_archive.md).
-
-## Moved from the lane, 2026-11-03 (S562; the lane passed its 20,000-byte budget again): moved to the archive (S655 checkpoint compaction)
-
-Moved from the lane, 2026-11-03 (S562; the lane passed its 20,000-byte budget again): [the archive](commons_lessons_archive.md).
-
-## 3 sections: moved to the archive (S661 checkpoint compaction)
-
-Moved verbatim to [`commons_lessons_archive.md`](commons_lessons_archive.md): *The List norms, steps 1 to 3 (moved from the lane, S564, 2026-11-03)*; *Moved from the lane, 2026-11-04 (S573 SkyNeedle; the lane passed its 20,000-byte budget)*; *Moved from the lane, 2026-11-04 (S574)*.
-
-## 1 sections: moved to the archive (S666 checkpoint compaction)
-
-Moved verbatim to [`commons_lessons_archive.md`](commons_lessons_archive.md): *Moved from the lane, 2026-11-04 (SkyJujube; the lane passed its 20,000-byte budget)*.
-
-## 13 sections: moved to the archive (S687 checkpoint compaction)
-
-Moved verbatim to [`commons_lessons_archive.md`](commons_lessons_archive.md): *SkyJujube, 2026-11-04: retiring the Common Course Reference tab (a side session)*; *Moved from the lane (SkyBeacon, 2026-11-06)*; *2026-11-06 — the first view, from Sam's recording (moved from the lane, S611)*; *The CCR tab's inventory (moved from the commons lane, S612, 2026-11-08)*; *Moved from the lane, 2026-11-09, SkyCigar*; *The Docket, steps 1 to 3, and the morning's security asks (SkyCigar, 2026-11-09)*; *Moved from the lane (S624, 2026-11-10; the lane stood at 1.43 times its budget): moved to the archive (S662 checkpoint compaction)*; *Moved from the lane (S639, 2026-11-11)*; *S641 (SkyOtter, the conductor, 2026-11-12): the ASE slice, read-only first*; *Moved from the lane (S642, 2026-11-12)*; *Moved from the lane (S644)*; *Moved from the lane (S647)*; *Moved from the lane (S647 afternoon)*.
-
-## 3 sections: moved to the archive (S695 checkpoint compaction)
-
-Moved verbatim to [`commons_lessons_archive.md`](commons_lessons_archive.md): *S647 afternoon (SkyPipit, the conductor, 2026-11-13): the Commons data dashboard complete*; *Moved from the lane (S648)*; *Moved from the lane (S648 checkpoint)*.
-
-## 2 sections: moved to the archive (S701 checkpoint compaction)
-
-Moved verbatim to [`commons_lessons_archive_2.md`](commons_lessons_archive_2.md): *S648 (SkyTanager, the conductor, 2026-11-13): College Data Collection on Sam's words, the course key, the re-clustering plan*; *Moved from the lane (S649 checkpoint)*.
-
-## 5 sections: moved to the archive (S724 checkpoint compaction)
-
-Moved verbatim to [`commons_lessons_archive_2.md`](commons_lessons_archive_2.md): *S649 (SkyOriole, the conductor, 2026-11-13 to 14): College Data Collection on Sam's six asks*; *Moved from the lane (S649 final refresh)*; *Moved from the lane (S650 checkpoint)*; *Moved from the lane (S651 checkpoint)*; *Moved from the lane (S652)*.
-
-## 6 sections: moved to the archive (S755 checkpoint compaction)
-
-Moved verbatim to [`commons_lessons_archive_2.md`](commons_lessons_archive_2.md): *S652 (SkyAvocet, the conductor, 2026-11-14): the identities map applied, then its 625 held entries dropped*; *Moved from the lane (S652 checkpoint)*; *S652 final refresh (SkyAvocet, 2026-11-14): the Honors rows apart, and CCN as the gold standard*; *Moved from the lane (S652 final refresh)*; *S653 (SkyGodwit, the conductor, 2026-11-14): the Honors field built and step 1 applied; College Data Collection in four PRs*; *Moved from the lane (S653 checkpoint)*.
-
-## 4 sections: moved to the archive (S769 checkpoint compaction)
-
-Moved verbatim to [`commons_lessons_archive_2.md`](commons_lessons_archive_2.md): *S654 (SkyWhimbrel, the conductor, 2026-11-15): Honors rows on anchors, the CDC cards merged, held means not shared*; *Moved from the lane (S654 checkpoint)*; *S655 (SkyCurlew, the conductor, 2026-11-15): the Honors plan merged, the apply held at the permission check*; *Moved from the lane (S655 checkpoint)*.
-
-## 5 sections: moved to the archive (S812 second checkpoint compaction)
-
-Moved verbatim to [`commons_lessons_archive_2.md`](commons_lessons_archive_2.md), *Moved from commons_lessons (S812 second checkpoint)*: *S723 (SkyBooby, Sam's plain session, 2026-11-24): the Commons top section, Rulings to find, Common subject in doubt*; *S724 (SkySandpiper, Sam's plain session, 2026-11-24): Move in the row's bottom bar, and the anchor-page design*; *S729 (a worker for the conductor, 2026-11-25): the fold in place*; *S726 (SkyAvocet, Sam's plain session, 2026-11-25): Gather's saved filters; Rows on the Courses List*; *S725 (SkyPlover, Sam's plain session, 2026-11-25): Gather, the first slice (#3799)*.
+- [`commons_lessons_archive.md`](commons_lessons_archive.md)
+- [`commons_lessons_archive_2.md`](commons_lessons_archive_2.md)
 
 ## S661 (SkyKnot, 2026-11-15): two ETA clocks, the College Collections Plan, framed COBI
 
@@ -358,7 +287,6 @@ Sam finished the list. They read a fixture now, and a Python check ties the fixt
 dashboard generator; read it with the Read tool. A worktree-isolated agent starts in the repo of the session's working
 directory, so a tracker worker is launched from the tracker.
 
-
 ## S694 (SkyPetrel, Sam's plain session, 2026-11-20 to 21, conductor): Assign from the panel, the pile's links, the mint plan, the Subjects card
 
 **What shipped.** #3617 (`1f7135da`): the commons lane compacted, 24,934 to 18,475 bytes. #3618 (`810a9b50`): the
@@ -578,10 +506,6 @@ place of Sky). Sam drove from ~13:20Z with five asks on Subject codes with no ti
 - **Not run:** a real-browser check. The session's permission check blocked a local server and Playwright twice;
   the jsdom suites carry every guard.
 
-## S730 and S747 (moved)
-
-S730's and S747's sections, verbatim in [`commons_lessons_archive_2`](commons_lessons_archive_2.md), *Moved from commons_lessons (S765 checkpoint)*.
-
 ## S755 (SkyAuk, Sam's plain session, 2026-11-29): the held ask, the LA library, COR still needed
 
 **What shipped.** #3976: Needs you's held item counts the 57 held courses under 23 codes that a subject-code decision
@@ -606,7 +530,6 @@ applied.
 - The auto permission check denied a worker's live guest call before Sam's ruling; the call ran only after his own
   words, from the conductor. A denial is recorded, never routed around.
 
-
 ## S756 (SkyTern, Sam's plain session, 2026-11-29 to 30): the eLumen guest road, the Subjects panel files, the Jobs sidebar
 
 - **The guest road loads a tenant at a time.** Bakersfield (#3990) put 617 of 1,579 outlines at 30 and 3 at 0. Sam restated the rule: a 30 loads with its flag, and only a hard stop stays out. De Anza's 1,280 courses at 30 have one cause: D-prefixed codes (ACCT D001A) miss the active-program join though each carries a control number. Look at the join before reading the score as the outlines' quality. Marin's 203 hard stops are outlines with no SLOs and no objectives.
@@ -615,7 +538,6 @@ applied.
 - **CI's checkout leaves out `kb/receipts/`.** A test or a status line that cites evidence must cite a committed status file, not a receipt.
 - **A permission denial is recorded, not routed around.** The auto check denied a local web server and headless screenshot of #3992; the session described the change instead and left the look to Sam.
 - **The Jobs sidebar names one thing once** (`r-commons-jobs-sidebar-one-name-one-click-sam-2026-11-29`): the job, its card link and the view title say the same words, *Pick a common subject code*.
-
 
 ## S761 (SkyKittiwake, Sam's plain session, 2026-12-01): the hidden-blockers sweep, lessons 11 to 23
 

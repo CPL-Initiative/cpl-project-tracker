@@ -270,6 +270,19 @@ First run: 3 dead paths in 653 citations and 1 near-duplicate pair — structura
 rot is rare; the staleness is semantic. Guarded by `tests/memory_audit_test.py`
 (47 checks, each rule both ways). Run: `python3 kb/_memory_audit.py --from-json <export>`.
 
+**cpl_memory markdown digest (`kb/_build_cpl_memory_doc.py`)** — renders the
+compact Obsidian mirror `docs/memory/cpl_memory.md` from a JSON snapshot
+(`--from-json`). `--check` fails when a rebuild would change the output.
+CI uses fixture data (`tests/cpl_memory_doc_build_test.py`); it never needs
+live database credentials. The July 2026 hand-written prototype stays until a
+session rebuilds the file from a fresh export.
+
+**sam_rulings parity checker (`kb/_check_sam_rulings_parity.py`)** — read-only
+comparison of dated rows on `docs/reference/sam_rulings.md` against a
+`cpl_memory` snapshot. Reports matched-by-slug, matched-by-text-missing-slug,
+missing slugs, drifted slugs, and unbacked rulings. It does not write the
+rulings page. Guard: `tests/sam_rulings_parity_test.py`.
+
 **Decision-sheet replies (2026-09-05, `kb/_decision_sheet_replies.py`)** — the
 reply controls every decision sheet carries: a verdict chip per item (Yes takes
 the recommendation), a *Follow up* toggle, a note; saved to the artifact's own
