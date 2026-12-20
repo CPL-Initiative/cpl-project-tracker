@@ -766,8 +766,10 @@
    "source": "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4309",
    "said_in": "Sam, Dec 7, 2026, 8:22 AM PT",
    "applies_in": "Pasadena City College's reply to the curator's access request (hunt key outline_source|Pasadena City College)",
-   "done_at": null,
-   "done_in": null,
+   "done_at": "2026-12-20T07:58:16Z",
+   "done_in": [
+    "hunt row outline_source|Pasadena City College closed"
+   ],
    "replaces": null,
    "college": "Pasadena City College"
   },
@@ -915,8 +917,10 @@
    "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4564#issuecomment-7606975971",
    "said_in": "Sam, Dec 9, 2026, relayed by COBIx on #4564 (11 Dec 01:52Z, 5:52 PM PT Dec 10); the Dec 7 access request is in COBIx's #4469 addendum (comment 7572608474)",
    "applies_in": "Pasadena City College's reply to the curator's export request (hunt key outline_source|Pasadena City College)",
-   "done_at": null,
-   "done_in": null,
+   "done_at": "2026-12-20T07:58:16Z",
+   "done_in": [
+    "hunt row outline_source|Pasadena City College closed"
+   ],
    "replaces": null,
    "college": "Pasadena City College",
    "slug": "pasadena_city",
