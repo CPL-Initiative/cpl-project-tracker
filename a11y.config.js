@@ -1381,6 +1381,24 @@ async function seedCommonsAse(page, theme) {
   await page.waitForTimeout(300);
 }
 
+// The canonical lists (#commons/lists, P0.3 of the Commons views retirement plan): behind the team phrase, the Subjects
+// list with its Curate panel open, where a phrase-only reader is told a save needs the magic link.
+async function seedCommonsLists(page, theme) {
+  await page.evaluate(() => { try { localStorage.setItem("cpl_team_pass", "seed"); } catch (e) {} window.dispatchEvent(new Event("cpl-team-pass-unlocked")); });
+  await page.evaluate(() => { if (!/^commons\/lists/.test(location.hash.replace(/^#/, ""))) location.hash = "commons/lists/subjects"; });
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await page.waitForSelector("#commons-root .ccl-table", { state: "attached", timeout: 60000 });
+  await page.evaluate(() => {
+    try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
+    const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
+    if (x) x.click();
+    const c = document.querySelector("#commons-root .ccl-curate");
+    if (c) c.click();
+  });
+  await page.waitForSelector("#commons-root .ccl-side", { state: "attached", timeout: 60000 });
+  await page.waitForTimeout(300);
+}
+
 // The Commons data dashboard (#3215, slice 1): opened by its address, as the Commons' first view links to it.
 async function seedCommonsData(page, theme) {
   /* #collect opens College Data Collection in the CPL Commons bottom bar (Sam, 2026-12-04): the list is its Colleges tab. */
@@ -3987,6 +4005,15 @@ module.exports = {
     routes: [{ hash: "commons/ase/ASE%20A5%20%E2%80%94%20Brakes", name: "ase-a5" }, { hash: "commons/ase", name: "ase-overview" }],
     widths: [320, 390, 768, 1440],
     seed: (page) => seedCommonsAse(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  /* ── The canonical lists (#commons/lists): the Subjects list with Curate open (P0.3, commons_save.js saves) ── */
+  "commons-lists": {
+    file: "index.html",
+    title: "CPL Commons: the canonical lists, Subjects with Curate open",
+    routes: [{ hash: "commons/lists/subjects", name: "lists-subjects-curate" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsLists(page, "light"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-ase-dark": {

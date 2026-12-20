@@ -15,7 +15,7 @@ related:
 
 Deep reference `CLAUDE.md` points at rather than carries: the pipeline and build-status pare-downs, and one file per §11 roadmap lane under `reference/lanes/`. PULL — read the one lane you are working.
 
-83 document(s).
+85 document(s).
 
 | Title | Group | File | Created | Updated |
 |---|---|---|---|---|
@@ -102,3 +102,5 @@ Deep reference `CLAUDE.md` points at rather than carries: the pipeline and build
 | [The live-session banner — how a session announces itself, and the two things it cannot know](../reference/live_session_banner.md) | — | `live_session_banner.md` | 2026-09-10 | 2026-09-10 |
 | [The Roadmap: one pointer row per lane](../reference/roadmap.md) | — | `roadmap.md` |  |  |
 | [Troubleshooting — dashboard, Pages, scrape, and the stop-hook false positives](../reference/troubleshooting.md) | — | `troubleshooting.md` | 2026-08-19 | 2026-08-19 |
+| [UI spec: public views (outline)](../reference/ui_spec_public_views.md) | — | `ui_spec_public_views.md` | 2026-12-19 | 2026-12-19 |
+| [UI spec: team views (outline)](../reference/ui_spec_team_views.md) | — | `ui_spec_team_views.md` | 2026-12-19 | 2026-12-19 |

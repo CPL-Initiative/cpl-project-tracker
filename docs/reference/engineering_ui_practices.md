@@ -17,6 +17,11 @@ related:
 > contrast maths, the token names. Read it when you are doing the thing.
 >
 > This is always-current practice, not an archive. Update it here.
+>
+> **Two lean specs are taking over from this file (S845, the Commons views retirement plan):**
+> [`docs/reference/ui_spec_team_views.md`](ui_spec_team_views.md) for views the MAP team works in and
+> [`docs/reference/ui_spec_public_views.md`](ui_spec_public_views.md) for public pages. Each retirement PR moves
+> what survives there; until a section is filled, this file still governs.
 
 # Engineering & UI practices
 
