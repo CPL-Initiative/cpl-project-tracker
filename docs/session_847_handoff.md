@@ -49,6 +49,10 @@ Spend: not available; 2026-12-19T21:30Z to 2026-12-20T01:10Z.
 - The context meter can read the pre-compact transcript right after a compact. Measure again with `kb/_context_budget.py` before acting on an emergency.
 - A handoff PR needs `python3 kb/_build_docs_index.py` like any doc.
 
+## Checkpoint steps skipped
+
+The Pipeline tab (no re-mint or auditor count moved this run), `kb/README.md` and `README.md` (no structure or surface change), a new kb-note (the lessons went to `docs/commons_lessons.md`), and the `kb/status/*.json` run logs (the harvest and the references' status files were not touched this run; the Commons tab reads an old one as stale, which is true).
+
 ## Relay to Sam
 
 - Revoke the GitHub token that sits in a remote URL on his machine (still open from S845).
