@@ -1,7 +1,7 @@
 ---
 title: cpl-project-tracker docs — Index
 created: 2026-05-27
-updated: 2026-12-19
+updated: 2026-12-20
 tags: [meta, index, obsidian-target]
 kb-status: internal
 obsidian-folder: cpl-project-tracker
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-20 (Sky 846, Sam's session, full checkpoint): #5147 (lists saves Subjects and CRs), #5150 (`fixes-main`: publish line and 300 floors), #5151 and #5157 (Commons lane, memory rows), #5152 and #5154 (AI Assist grouping and lightning round), #5153 (S842 and S843 docs salvaged), #5158 (Start here block), #5159 and #5161 (follow-ups), #5156 (this handoff).
 - 2026-12-19 (S839 SkyShearwater, Sam's session, full checkpoint): #5083 (ride through one compact, hand off before the second), #5082 and #5087 (`fixes-main`: the hero test counts stories; a floor), #5085 and #5088 (Stories Organization and Audience, eight audiences seeded), #5092 (a crop per view), #4893, #5091 and #5093 (the Batch-1 content re-mint applied: 23 ids re-keyed, 80 cross-lists, 109 guarded rows), #5095 (`fixes-main`: subject recommendations after the re-mint), #5096 (a 60-minute ceiling on the JS jobs), #5097 (the Common CR Reference reads the decisions live under Sam's final rules).
 - 2026-12-18 (S838 SkyPetrel, Sam's session, full checkpoint at WARN): #5076 and #5077 (the KIN, ART and CHICANO statewide subject filings applied, run 50304266348, 3 rows live), #5078 (Refresh now falls back to the Library dispatch token; Sam's press returned 200), #5071 applied (the program-records `loaded_at` index); open: #5045 (Stories photo editor with the focal-point lens and the Refresh progress popup, draft), the over_merged removal (Sam's ruling); next SkyShearwater.
 - 2026-12-17 (S835 SkyMerlin, Sam's session, full checkpoint): #5030 (the public funding page's Dec 17 changes, approved for prod), #5038 (ten stories' logos on), #5040 (`fixes-main`: the subjects pointer check), #5041 (COCI Lookup refresh and the subject family); open: #5042 (funding lane line). Lane compacted: `implementation-funding`; `docs/session_836_handoff.md`.

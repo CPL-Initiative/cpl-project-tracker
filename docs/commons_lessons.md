@@ -987,3 +987,11 @@ Verbatim in [`commons_lessons_archive_2`](commons_lessons_archive_2.md), *Moved 
   class ruling did not cover rewriting an earlier row, so Sam named the card himself and the conductor ran it.
 - **Priority List (#4937, merged).** Reviewed and marked ready: the gates are computed from `commons_card_goals.json`, and
   both collection gates count hand grabs (the Programs gate's reading decided by the session).
+
+## 2026-12-20 (Sky 846): the lists page saves, and AI Assist step 1
+
+- **A save path that has not loaded must not look like one.** COBIx's blocker on #5147: while `commons_save.js` loaded, Curate fell back to the old in-memory panel, so a press there saved nothing. Curate now says the save tools are loading, or that they failed and nothing here can be saved.
+- **A rule port needs a parity check on real data.** `commons_assist.js` folds abbreviations from the same `kb/title_abbreviations.json` the CR build reads, and `familyOf` is checked against the Python `topic_families` on 600 real CR keys. A hand port of either would drift silently.
+- **A grouping signal must exist on the items still to curate.** Subjects has none: the code is what is being decided, and every discipline with a code is settled. The round holds the seed alone and says why, instead of grouping by a signal that is always empty.
+- **A record of how a save was made lives under its own prefix.** `_apply_canonical_subj4.py` reads every field under `_CANON_SUBJ4::`, so the AI Assist note goes under `_ASSIST::<tab>::<key>`, where no build reads it.
+- **A hold is cleared by a newer empty hold, never a delete.** The newest person's hold counts and an empty one reads as no hold, so a Confirm or Edit clears a hold placed by anyone and deletes nothing (#5161).

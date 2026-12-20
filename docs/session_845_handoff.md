@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_847_handoff.md
+---
+
 # Session 845 handoff (from Sky 844), EMERGENCY checkpoint (rewritten at the second emergency line)
 
 Not refreshed: the memory-tab lane, INDEX rebuild beyond the docs index, To-Do feed, pipeline tab re-mint card, kb/README, root README, lessons doc, kb-notes, vault session note, decision sheet. Do those first.

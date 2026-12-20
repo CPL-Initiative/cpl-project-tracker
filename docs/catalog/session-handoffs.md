@@ -19,7 +19,7 @@ One per session, newest first. **Only the highest-numbered handoff is authoritat
 
 | N | Handoff | Created |
 |---|---|---|
-| 847 | [Session 847 handoff (Sky 846, EMERGENCY checkpoint)](../session_847_handoff.md) |  |
+| 847 | [Session 847 handoff (Sky 847)](../session_847_handoff.md) | 2026-12-20 |
 | 846 | [Sky 845 → Sky 846 handoff (EMERGENCY checkpoint, 2026-12-19)](../session_846_handoff.md) |  |
 | 845 | [Session 845 handoff (from Sky 844), EMERGENCY checkpoint (rewritten at the second emergency line)](../session_845_handoff.md) |  |
 | 844 | [Session 844 handoff (from SkyKittiwake, S843)](../session_844_handoff.md) | 2026-12-19 |

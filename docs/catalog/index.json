@@ -18438,15 +18438,18 @@
    "count": 796,
    "docs": [
     {
-     "created": "",
+     "created": "2026-12-20",
      "governs": [],
      "n": 847,
      "path": "docs/session_847_handoff.md",
-     "status": null,
-     "tags": [],
-     "title": "Session 847 handoff (Sky 846, EMERGENCY checkpoint)",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 847 handoff (Sky 847)",
      "type": null,
-     "updated": ""
+     "updated": "2026-12-20"
     },
     {
      "created": "",

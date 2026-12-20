@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_847_handoff.md
+---
+
 # Sky 845 → Sky 846 handoff (EMERGENCY checkpoint, 2026-12-19)
 
 This was an EMERGENCY checkpoint (context meter at 99.8%). Not refreshed: lane files, cpl_memory rows, INDEX rebuild, To-Do feed, Pipeline tab, kb/README, root README, lessons doc, kb-notes, vault session note, decision sheet. Do those first.
