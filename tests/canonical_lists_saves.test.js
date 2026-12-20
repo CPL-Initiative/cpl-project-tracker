@@ -124,6 +124,22 @@ async function openCurate(m, tab) {
   check("(3) ⭐ Take back deletes only the reviewer's own hold",
     t && t.method === "DELETE" && /field=eq\.list_hold/.test(t.url) && /reviewer_email=eq\.reviewer%40example\.edu/.test(t.url));
 
+  // (3b) a Confirm or Edit on a held row clears its hold in the same batch
+  m = mount("#commons/lists/subjects", { signedIn: true });
+  await openCurate(m, "subjects");
+  button(m.d, "Hold").click();
+  await settle();
+  button(m.d, "Edit").click();
+  await settle();
+  input = m.d.querySelector(".ccl-side input");
+  input.value = "ETHN"; input.dispatchEvent(new m.w.Event("input"));
+  button(m.d, "Save").click();
+  await settle();
+  const cleared = m.writes[1];
+  check("(3b) ⭐ Edit on a held row saves the code and an empty hold for this person in one batch",
+    cleared && cleared.body.length === 2 && cleared.body.some(function (r) { return r.field === "canonical_subj4" && r.value === "ETHN"; }) &&
+    cleared.body.some(function (r) { return r.field === "list_hold" && r.value === "" && r.course_id === "_CANON_SUBJ4::Ethnic Studies"; }));
+
   // (4) phrase only
   m = mount("#commons/lists/subjects", { phrase: true });
   await openCurate(m, "subjects");

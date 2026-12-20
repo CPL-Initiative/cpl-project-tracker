@@ -158,6 +158,11 @@ async function openAssist(m, tab, text) {
   const batch = m.writes.filter(function (w) { return /cr_reference_decisions/.test(w.url); });
   check("(6) ⭐ then saves them in one batch, each as it stands",
     batch.length === 1 && batch[0].body.length === 3 && /Saved 3\./.test(side(m.d)));
+  const batchVia = m.writes.filter(function (w) { return /kb_curation/.test(w.url) && w.method !== "DELETE"; });
+  check("(6) the batch files one assist_via row per saved item, after the batch, and the round waits for it",
+    batchVia.length === 1 && batchVia[0].body.length === 3 && batchVia[0].body.every(function (r) {
+      var v = typeof r.value === "string" ? JSON.parse(r.value) : r.value;
+      return r.field === "assist_via" && /^_ASSIST::crs::/.test(r.course_id) && v.batch === true; }));
 
   // (4) Subjects: no signal, so the round holds the seed alone; Change, then Undo takes back only own rows
   m = mount("#commons/lists/subjects", { signedIn: true });
