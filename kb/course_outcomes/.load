@@ -1,2 +1,2 @@
-host=ccsf
-run=2026-12-20T06:25Z S847n City College of San Francisco new-only reread 50590147000 (8 courses asked, 8 answered 200; 7 print SLOs, ENGL 1B prints an empty SLO section; dry run on this branch: 1,426 rows filed from 5 reads, 2 skipped with reasons, 0 held back; insert-only, the table keeps the blocks it holds, 7 new at most; tests/course_outcomes_objectives_standing_test.py 30/30)
+host=elumen_glendale
+run=2026-12-20T07:20Z S847n Glendale Community College full eLumen guest read 50590492013 (1,474 listed, 1,473 read, 1 unread; 1,469 rows in, 1,462 with SLOs, 1,464 with objectives; dry run on this branch: 2,926 rows, 13,161 items, 7 courses skipped with reasons, 0 held back; 6 rows flagged tenant_college_differs under Diablo Valley, East Los Angeles and Pasadena City, kept and flagged; insert-only, 2,926 max; live at 07:15Z: 0 rows for the college, 140,750 in the table; tests/course_outcomes_objectives_standing_test.py 30/30)
