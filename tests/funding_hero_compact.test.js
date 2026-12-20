@@ -2,7 +2,7 @@
 // https://claude.ai/artifact/FM8PXBoPgefCU2GjaatQjM: "let's roll with that").
 //
 // What fails without the change:
-//   C1  the hero grows back toward its old height (about 840px at 1900px wide): its floor and ceiling are pinned.
+//   C1  the hero's height leaves the pre-S844 clamp Sam restored (S847, after the shorter one cropped the photo).
 //   C2  the six cards leave two rows of three, or their row grows past about 640px, above the phone; or a phone
 //       loses today's two-across layout.
 //   C3  the story sits in the grid again, not at the hero's foot 24px up, or hug() is not run when the story changes.
@@ -11,6 +11,7 @@
 //   C5  the story rises into the cards when it sits under them: the hero grows to clear them by 14px.
 //   C6  a phone (760px and under) keeps today's stack: hug() takes its class and styles away.
 //   C7  the live cards unhide after the story is laid out (COBIx on #5137): hug() runs again and clears them.
+//   C8  beside the cards the story sits on the update line, or wraps into a column a few words wide (S847).
 //
 // Run: node tests/funding_hero_compact.test.js
 "use strict";
@@ -21,7 +22,10 @@ function check(name, ok, why) { if (ok) pass++; else { fail++; console.log("FAIL
 const read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 const HERO = read("funding-model/story_hero.js"), SHARED = read("library/story_hero.js");
 
-check("C1: the hero's floor and ceiling hold it near 360px at 1900px wide", /min-height:clamp\(270px,16\.2vw,330px\)/.test(HERO) && HERO.indexOf("clamp(380px,30vw,520px)") === -1);
+check("C1: the hero keeps its height from before S844 (Sam, S847: \"the height needs to go back to what it was before the change\")",
+  /min-height:clamp\(380px,30vw,520px\)/.test(HERO) && HERO.indexOf("clamp(270px,16.2vw,330px)") === -1);
+check("C8: beside the cards the story clears the update line above them, and a column narrower than 360px goes under the cards",
+  /rg\.selectNodeContents\(up\)/.test(HERO) && /ur\.bottom \+ CLEAR - s2\.top/.test(HERO) && /minx - from < 360/.test(HERO));
 check("C2: above the phone, three cards across in a row capped at 40rem",
   /@media \(min-width:761px\)\{\.masthead\.fh-hero \.sv-cards:not\(\[hidden\]\)\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\);gap:6px;max-width:40rem\}/.test(HERO) &&
   /\.masthead\.fh-hero \.sv-cardw:first-child\{grid-column:auto\}/.test(HERO));
