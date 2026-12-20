@@ -1,2 +1,2 @@
-host=napa_valley
-run=2026-12-19T07:40Z S841 Napa Valley College full read 50456744835 (483 committee outline PDFs, napa_pdf_parse after trial 50455553413; 480 with SLOs, 3 print none; dry run on this branch: 960 rows, 5,152 items, 3 courses skipped with reasons, 0 held back; insert-only, 960 max; live at 07:38Z: 2 rows for the college, both an LACCD eLumen JOURNAL 219-3 row flagged tenant_college_differs, left as they are; 139,783 in the table)
+host=ccsf
+run=2026-12-20T06:25Z S847n City College of San Francisco new-only reread 50590147000 (8 courses asked, 8 answered 200; 7 print SLOs, ENGL 1B prints an empty SLO section; dry run on this branch: 1,426 rows filed from 5 reads, 2 skipped with reasons, 0 held back; insert-only, the table keeps the blocks it holds, 7 new at most; tests/course_outcomes_objectives_standing_test.py 30/30)
