@@ -731,7 +731,7 @@ function cellText(li, title) {
       const JOB2 = { kind: "job", ref: "course", n: 8, title: "Common Course Reference", words: "cards in doubt", open: "#coci-lookup/list/doubt" };
       const st = JSON.parse(JSON.stringify(STATUS));
       st.docket = [CASE];
-      st.batches = [{ kind: "case", id: CASE.id, n: 753, title: CASE.decides, open: "#commons/case/" + CASE.id, addressee: "sam" }, JOB2];
+      st.batches = [{ kind: "case", id: CASE.id, n: 753, title: CASE.decides, open: "#commons/details/decisions/" + CASE.id, addressee: "sam" }, JOB2];
       const SIGNED = { get: () => ({ email: "slee@cccco.edu", access_token: "h.p.s" }), isFresh: () => true,
         authHeaders: (x) => Object.assign({ apikey: "anon", Authorization: "Bearer h.p.s" }, x || {}) };
       const ANON = { get: () => null, isFresh: () => false, authHeaders: (x) => Object.assign({ apikey: "anon", Authorization: "Bearer anon" }, x || {}) };
@@ -810,9 +810,15 @@ function cellText(li, title) {
         sec(ruled).getAttribute("data-kind") === "job" && !ruled.d.querySelector(".cmn-next-done"));
       const pinned = await open(SIGNED, [{ course_id: "_DOCKET::" + CASE.id, value: JSON.stringify({ "case": CASE.id, choice: "one" }), reviewed_at: "2026-11-09T15:00:00Z" }], 201,
         "#commons/case/" + CASE.id);
-      check("case 12: the case's address opens it, ruled, with the ruling and its day and no controls",
+      check("case 12: a bookmarked #commons/case/<id> still opens that case, ruled, with the ruling and its day and no controls",
         sec(pinned).getAttribute("data-case") === CASE.id && /Ruled: One at a time, Music first on 2026-11-09\./.test(txt(sec(pinned)))
         && !sec(pinned).querySelector("button.cmn-case-choice"));
+      const recAddr = await open(SIGNED, [], 201, "#commons/details/decisions/" + CASE.id);
+      check("case 12b: #commons/details/decisions/<id> opens the decision record",
+        txt(recAddr.d.getElementById("cmn-rec-h")) === "Decision record" && !sec(recAddr));
+      check("case 12c: the builder source emits the decision-record address and no #commons/case/",
+        !/#commons\/case\//.test(fs.readFileSync("kb/_build_commons_status.py", "utf8"))
+        && /#commons\/details\/decisions\//.test(fs.readFileSync("kb/_build_commons_status.py", "utf8")));
 
       const refused = await open(SIGNED, [], 403);
       sec(refused).querySelector('button[data-value="later"]').click();
@@ -872,7 +878,9 @@ function cellText(li, title) {
         !/[←-⯿\u{1F300}-\u{1FAFF}]/u.test(txt(sec(p6)) + txt(sec(p7))));
       check("case 15: the evidence fold draws no marker glyph, only its underlined word",
         /\.cmn-case-ev > summary \{ list-style:none;[^}]*text-decoration:underline/.test(src) && /\.cmn-case-ev > summary::-webkit-details-marker \{ display:none; \}/.test(src));
-      check("case 14: the view's address names the case it opened on", /if \(BATCH\.pin\) return "commons\/case\/" \+ BATCH\.pin;/.test(src));
+      check("case 14: a bookmarked case still reports commons/case/<id>, and the decision record reports its own address",
+        /if \(BATCH\.pin\) return "commons\/case\/" \+ BATCH\.pin;/.test(src)
+        && /RECORD\.id \? "commons\/details\/decisions\/" \+ RECORD\.id : "commons\/details\/decisions"/.test(src));
     }
     check("learn 1 (S758): the first view carries no learning line and no person count; the trust table is in the details",
       !b.d.querySelector(".cmn-learn") && !/unchecked, not proven|A person checked/.test(txt(b.d.querySelector(".cmn-wrap")))

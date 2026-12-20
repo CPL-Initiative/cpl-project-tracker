@@ -770,7 +770,8 @@
       return nextBatchSection(null, { unread: true, error: err || "" });
     }
     var next = null, justDone = null;
-    /* An address naming a case (#commons/case/<id>) opens that case first, open or ruled. */
+    /* A bookmarked #commons/case/<id> still opens that case first, open or ruled. The builder now emits
+       #commons/details/decisions/<id>, which opens the decision record. */
     var pinned = BATCH.pin ? list.filter(function (b) { return b.kind === "case" && b.id === BATCH.pin; })[0] : null;
     list.forEach(function (b) {
       if (next) return;
@@ -992,7 +993,7 @@
     if (FRONT.on && FRONT.bar && !FRONT.course) return FRONT.bar;
     if (FRONT.on && FRONT.card && !FRONT.course) return "commons/card/" + FRONT.card;
     if (FRONT.on) return FRONT.course ? "commons/course/" + FRONT.course : FRONT.focus ? (window.CPL_COMMONS_FRONT && CPL_COMMONS_FRONT.jobsAddress ? CPL_COMMONS_FRONT.jobsAddress() : "commons/jobs") : "commons";
-    if (RECORD.on) return "commons/details/decisions";
+    if (RECORD.on) return RECORD.id ? "commons/details/decisions/" + RECORD.id : "commons/details/decisions";
     if (BATCH.pin) return "commons/case/" + BATCH.pin;
     return show === "all" ? "commons/details" : "commons/" + show;
   });
@@ -1053,7 +1054,7 @@
   /* The CPL Commons front page (#3533): the bare #commons. commons_front.js draws it from the status file this tab
      already reads and three committed files of its own. The earlier first view (the docket, the batches, the decision
      record) stays one address away at #commons/details, and its filter words (#commons/needs, #commons/build) and
-     cases (#commons/case/<id>) open it as before. */
+     bookmarked cases (#commons/case/<id>) still open it as an alias. */
   /* #commons/jobs (S756; #commons/jobs/<n> holds the job the note column shows, and the older #commons/needs-you still
      arrives there) opens the front page with the Jobs sidebar open and focused (FRONT.focus). The front page reads the same
      run logs and done marks as the decision record (load()), so its Decisions waiting is decisions()'s open list. */
@@ -1066,8 +1067,9 @@
      bar (Sam, 2026-12-03, 6:58 AM PT: a click that opens a new view opens it in a side or bottom bar on the page);
      FRONT.bar holds the address the view last reported. */
   var FRONT = { on: true, focus: "", job: 0, course: "", card: "", view: null, bar: "" };
-  /* The decision record (#3566, design decision 2): #commons/details/decisions. */
-  var RECORD = { on: false };
+  /* The decision record (#3566, design decision 2): #commons/details/decisions, and
+     #commons/details/decisions/<id> for one case (Wave 1 item 5). */
+  var RECORD = { on: false, id: "" };
   function need(src, name) {
     if (window[name] || !(window.CPL_TABS && CPL_TABS.loadScript)) return Promise.resolve();
     return new Promise(function (res) { CPL_TABS.loadScript(src, name, function () { res(); }); });
@@ -1155,12 +1157,14 @@
     FRONT.card = FRONT.on && a && a[0] === "card" ? String(a[1] || "") : "";
     FRONT.bar = FRONT.on && a && a[0] === "bar" ? "commons/bar/" + a.slice(1).map(encodeURIComponent).join("/") : "";
     RECORD.on = !!(a && a[0] === "details" && a[1] === "decisions");
+    RECORD.id = RECORD.on && a[2] ? a.slice(2).join("/") : "";
     if (ASE.on) { ASE.title = a.slice(1).join("/"); return true; }
     if (SUBJ.on) { SUBJ.view = a.slice(1).join("/"); return true; }
     if (LISTS.on) { LISTS.tab = a.slice(1).join("/") || "subjects"; return true; }
     if (DATA.on) { DATA.filter = cm ? cm[1] || "" : a.slice(1).join("/"); return true; }   // a filter, a college (college/<slug>) or both
     if (FRONT.on) return !!a;
     if (a && a[0] === "details") return true;
+    /* Bookmarked #commons/case/<id> stays an alias: it still opens that case. */
     if (a && a[0] === "case" && a[1]) { BATCH.pin = a.slice(1).join("/"); return true; }
     if (a && SHOWS.indexOf(a[0]) >= 0) { show = a[0]; return true; }
     return false;
