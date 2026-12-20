@@ -18435,8 +18435,19 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 795,
+   "count": 796,
    "docs": [
+    {
+     "created": "",
+     "governs": [],
+     "n": 847,
+     "path": "docs/session_847_handoff.md",
+     "status": null,
+     "tags": [],
+     "title": "Session 847 handoff (Sky 846, EMERGENCY checkpoint)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "",
      "governs": [],
@@ -31264,5 +31275,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1737
+ "total": 1738
 }
