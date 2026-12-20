@@ -148,13 +148,39 @@ def _census_mod():
     return mod
 
 
+MISFILED_FLAGS = ("tenant_college_differs", "control_number_conflict")   # kb/loaded_outranks_notes.py's list
+
+
+def _misfiled(receipt, root=KB):
+    """(college, course code) pairs a receipt's reads flag as misfiled. A read files a course under another college
+    when the course's control number belongs there; the row loads, kept and flagged, and is no load of that college
+    (S847n: Glendale's read filed one course each under Diablo Valley, East Los Angeles and Pasadena City, and
+    Pasadena City, which has no source, read as loaded). A read file that is not on disk names none."""
+    out = set()
+    for rel in receipt.get("reads") or []:
+        parts = str(rel).split("/")   # a receipt names its reads from the repo root: kb/course_outcomes/<host>/<file>
+        path = os.path.join(root, *(parts[1:] if parts[0] == "kb" else parts))
+        if not os.path.exists(path):
+            continue
+        for row in _json(path).get("rows") or []:
+            if set(row.get("flags") or ()) & set(MISFILED_FLAGS):
+                out.add((row.get("college"), row.get("code")))
+    return out
+
+
 def loaded(root=KB):
-    """College names a load receipt inserted, and the host folders a load proved."""
+    """College names a load receipt inserted, and the host folders a load proved. A college a receipt names for
+    misfiled rows alone is not named: the reads are opened only for a receipt that names more than one college."""
     names, hosts = set(), set()
     for path in glob.glob(os.path.join(root, "receipts", "course_outcomes_*.json")):
         r = _json(path)
         keys = r.get("inserted_keys") or []
-        names |= {k.get("college") for k in keys if k.get("college")}
+        if len({k.get("college") for k in keys if k.get("college")}) > 1:
+            bad = _misfiled(r, root)
+            keys_named = [k for k in keys if (k.get("college"), k.get("course_code")) not in bad]
+        else:
+            keys_named = keys
+        names |= {k.get("college") for k in keys_named if k.get("college")}
         if keys:
             hosts.add(r.get("host"))
     return names, hosts

@@ -354,6 +354,27 @@ with tempfile.TemporaryDirectory() as root:
           [r["college"] for r in rows if r["why"] == "the census has no row for it"] == ["Neither"], rows)
     check("the census named is the newest file", census_file.endswith("census_200.json"), census_file)
 
+# S847n: a receipt names a college for misfiled rows alone (Glendale's read filed one course under Pasadena City, which
+# has no source; the queue then read Pasadena City as loaded and its outline_source hunt row left the list).
+with tempfile.TemporaryDirectory() as root:
+    write(root, "course_outcomes/elumen_t/read_7_p1of1.json", {"rows": [
+        {"college": "Tenant", "code": "ABC 1", "flags": []},
+        {"college": "Other", "code": "XYZ 9", "flags": ["tenant_college_differs"]},
+        {"college": "Third", "code": "QRS 2", "flags": ["control_number_conflict"]},
+        {"college": "Fourth", "code": "DEF 3", "flags": ["no_code_match"]}]})
+    write(root, "receipts/course_outcomes_elumen_t_7.json", {"host": "elumen_t", "reads": ["kb/course_outcomes/elumen_t/read_7_p1of1.json"],
+          "inserted_keys": [{"college": "Tenant", "course_code": "ABC 1"}, {"college": "Other", "course_code": "XYZ 9"},
+                            {"college": "Third", "course_code": "QRS 2"}, {"college": "Fourth", "course_code": "DEF 3"}]})
+    write(root, "receipts/course_outcomes_gone_8.json", {"host": "gone", "reads": ["kb/course_outcomes/gone/read_8.json"],
+          "inserted_keys": [{"college": "A", "course_code": "A 1"}, {"college": "B", "course_code": "B 1"}]})
+    names, hosts = M.loaded(root)
+    check("⭐ GUARD (S847n): a college a receipt names for misfiled rows alone is not loaded; a row with another flag counts",
+          {"Tenant", "Fourth"} <= names and "Other" not in names and "Third" not in names, sorted(names))
+    check("(S847n) a receipt whose read file is not on disk still names its colleges, and the host is proved either way",
+          {"A", "B"} <= names and {"elumen_t", "gone"} <= hosts, (sorted(names), sorted(hosts)))
+    write(root, "receipts/course_outcomes_own_9.json", {"host": "own", "inserted_keys": [{"college": "Other", "course_code": "XYZ 1"}]})
+    check("(S847n) the college's own receipt names it", "Other" in M.loaded(root)[0])
+
 # --college prints one college's block; an unknown slug fails.
 import contextlib  # noqa: E402
 import io  # noqa: E402
