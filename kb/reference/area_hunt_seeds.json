@@ -4104,7 +4104,7 @@
     "In the index, never asked for: ACCT 57, AMS 5, AMSL 2A"
    ],
    "found_on": "2026-12-09",
-   "recheck_on": "2026-12-20",
+   "recheck_on": "2026-12-27",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 248,
@@ -4376,7 +4376,7 @@
      "ENGL 1B"
     ]
    },
-   "recheck_note": "S796n, 2026-12-12 (the 06:12Z firing): the outline queue again offers City College of San Francisco the four-part reread on index_44696736058 (python3 scripts/next_slo_colleges.py --next). Not started, for the reason this row gives; no index run and no small load was started either, and the reader change that asks only for courses with no SLOs sits behind the Dec 10 reader hold (d-outline-readers-queued-behind-cobi-s791). | S808n, 2026-12-14 (the 07:12Z firing): a fresh index was run (49234138683, on the branch claude/slo-ccsf-reindex-s808n, no PR). It holds 1,855 Active codes against 1,857 on Nov 20: no code is new and two are gone (INTI 310A, INTI 310B). AIRC 103 and AIRC 104 are still absent and BCST 163 still has no outline. So a rebuilt index does not free the 154 or the 49: the host's Active list does not hold them. The 44 never asked for (ACCT 57, AMS 5) are in the index and wait on the read's wanted list taking the state's Active-program courses. The index file is not landed; it repeats the Nov 20 index."
+   "recheck_note": "S847n, 2026-12-20 (the 06:12Z firing): the queue offered the new-only reread and it was sent (read 50590147000: 8 courses asked, 8 answered 200, 7 print SLOs, ENGL 1B prints an empty SLO section; load 50590691793 inserted 7, #5167). Live at 06:28Z: 1,428 SLO rows for the college, up from 1,421. AMS 5 is one of the 44 this row lists as never asked for, and ENGL 1B is its one empty section; why the read's wanted list grew from 3 on Dec 14 to 8 was not traced. The 154 absent from the host's Active list and the 49 with no outline are as they were."
   },
   {
    "area": "courses",
