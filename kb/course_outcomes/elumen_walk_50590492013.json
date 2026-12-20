@@ -1,0 +1,16 @@
+{
+ "run": "50590492013",
+ "at": "2026-12-20T07:04:54Z",
+ "tenants": [
+  {
+   "tenant": "glendale",
+   "signed_in": true,
+   "departments": 104,
+   "listed": 1474,
+   "deactivated": 0,
+   "read": 1473,
+   "unread": 1,
+   "stopped": null
+  }
+ ]
+}
