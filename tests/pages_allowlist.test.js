@@ -212,7 +212,6 @@ const DYNAMIC = {
   "funding-config-edit-apply.yml": "stages $PLAN_DIR, a plan folder already committed on main before the apply runs",
   "credential-family-apply.yml": "stages $DIR = kb/receipts/credential_family_..., inside the withheld kb/receipts",
   "harvest-gap-census.yml": "stages \"$f\" over a fixed list of kb/status files, each tracked and decided",
-  "docket-process.yml": "stages git add -A kb/ (receipts under the published kb/docket, its allowed scripts' output under the withheld kb/*_out, and the Commons status files it rebuilds, each already decided); main turns red only if the docket writes a NEW path directly in a split folder (kb/, kb/status/, kb/reference/), which check B then names with the line to add",
   "chatbox-ghost-delete.yml": "stages $RECEIPT, a kb/receipts/chatbox_ghost_delete_<UTC> folder inside the withheld kb/receipts",
   "cred-rename-apply.yml": "stages $RECEIPT, the apply's receipt folder under the withheld kb/receipts",
   "library-publish.yml": "stages library/$f for each folder --write removed (a piece deleted on its card; SLUG-validated names from publish.json) and kb/receipts/library_publish/removed/, the receipts of those removals",

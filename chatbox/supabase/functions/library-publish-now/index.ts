@@ -11,13 +11,13 @@
 // approved page goes up, never what goes up. Its concurrency group (daily-dashboard) runs it one at a time behind the
 // daily build.
 //
-// Auth: a reviewer's session only (Authorization: Bearer <user JWT>, rpc/is_allowed_reviewer), the check
-// docket-process uses. The team phrase does not reach it. Anything else gets 401 and no dispatch; the public anon key
+// Auth: a reviewer's session only (Authorization: Bearer <user JWT>, rpc/is_allowed_reviewer).
+// The team phrase does not reach it. Anything else gets 401 and no dispatch; the public anon key
 // alone never starts one.
 //
 // The GitHub key: LIBRARY_DISPATCH_TOKEN if set, else WORKPLAN_DISPATCH_TOKEN (the fine-grained token limited to
-// CPL-Initiative/cpl-project-tracker with Actions read and write that workplan-rebuild and docket-process already
-// use). The browser never holds a GitHub token. Without either the function answers 503 "not_configured".
+// CPL-Initiative/cpl-project-tracker with Actions read and write that workplan-rebuild already
+// uses). The browser never holds a GitHub token. Without either the function answers 503 "not_configured".
 //
 // Rate: a run already queued, pending or waiting publishes every draft approved before it starts, so no second
 // dispatch is made (the answer says already). Beyond that, at most one dispatch every two minutes across callers:
@@ -27,10 +27,10 @@
 // The shared queue (COBIx on #3171): library-publish.yml runs in concurrency group daily-dashboard beside ten other
 // workflows. GitHub keeps one running and one pending run per group, and a run that queues cancels the one pending,
 // whatever cancel-in-progress says. So a dispatch while another workflow's run waits in that group would cancel it
-// (an apply, the Docket's processor, the daily build). Before dispatching, the function reads the repository's
+// (an apply, the daily build). Before dispatching, the function reads the repository's
 // queued, pending and waiting runs, and the waiting jobs of an in-progress run whose group is set on a job; if any
 // belongs to a workflow in the group, it answers 409 "busy_behind" and dispatches nothing. The check and GROUP, the
-// group's workflows, live in ../_shared/group_queue.mjs, which docket-process imports too (S643);
+// group's workflows, live in ../_shared/group_queue.mjs (S643);
 // tests/library_publish_now.test.js and tests/group_queue.test.js hold GROUP equal to the workflows that name the
 // group. These are only read, never dispatched.
 //

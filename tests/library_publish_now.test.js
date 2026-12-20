@@ -222,7 +222,7 @@ function storageKeys(w) {
   {
     const FN = fs.readFileSync("chatbox/supabase/functions/library-publish-now/index.ts", "utf8");
     const serve = FN.slice(FN.indexOf("Deno.serve("));
-    // The queue check and the group list live in one shared module, which docket-process imports too (S643).
+    // The queue check and the group list live in one shared module (S643). Wave 1b retired docket-process.
     const SHARED = fs.readFileSync("chatbox/supabase/functions/_shared/group_queue.mjs", "utf8");
     check("E ⭐ the queue check and the group list come from the one shared module, and the function keeps no copy",
       /^import \{ fileOf, readGroupQueue \} from "\.\.\/_shared\/group_queue\.mjs";$/m.test(FN) && !/const (GROUP|JOB_LEVEL|WAITING) = \[/.test(FN));

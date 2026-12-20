@@ -703,8 +703,8 @@
     return el("section", { cls: "cmn-queue cmn-conf", id: "cmn-conf", "aria-labelledby": "cmn-conf-h" }, kids);
   }
 
-  /* Wave 1 item 6 retired the docket view and the _DOCKET writer. The nightly processor and its
-     Edge Function stay for Wave 1b. render() still draws the earlier first view's cards for tests
+  /* Wave 1 item 6 retired the docket view and the _DOCKET writer. Wave 1b retired the nightly
+     processor and its Edge Function. render() still draws the earlier first view's cards for tests
      that call it; boot() no longer opens that view. */
   var BATCH = { decided: {}, ruled: {}, pick: {}, note: {}, said: {}, busy: false, pin: null, data: null };
   function batchList(data) {
