@@ -1,0 +1,773 @@
+{
+  "_status": "The misfile split (S850, re-mint step 5) old->new alias (receipt + rollback inverse) - APPLIED",
+  "_at": "2026-12-21",
+  "_scope": [
+    "misfile-split"
+  ],
+  "_go": "Sam, 2026-12-19 (r-remint-moves-only-agreeing-groups-sam-2026-12-19, 'Build with the check'): a mixed group is held for a split; the split list kb/remint_dryrun/s849_split_list.json (S849, #5202) places each member course",
+  "_count": 45,
+  "_note": "A re-key maps old -> new and keeps the number where free. A split id that stays maps to itself; its other parts ride in `splits` (a new id for own member rows, or the home card merged in), so a stored id resolves to the kept part through kb/alias_chain.py.",
+  "_applied_at": "2026-12-21",
+  "aliases": {
+    "ARTH M1035": {
+      "new_id": "DANC M1516",
+      "route": "DANC",
+      "discipline": "Dance",
+      "splits": [
+        {
+          "part": "Dance",
+          "new_id": "DANC M1516",
+          "is_plurality": true,
+          "route": "DANC",
+          "discipline": "Dance",
+          "members": 0,
+          "cards_merged_in": [
+            "DANC M10IH"
+          ]
+        },
+        {
+          "part": "Art History",
+          "new_id": "ARTH M10AT",
+          "is_plurality": false,
+          "route": "ARTH",
+          "discipline": "Art History",
+          "members": 0,
+          "cards_merged_in": [
+            "ARTH M10AT"
+          ]
+        }
+      ]
+    },
+    "ARTH M1620": {
+      "new_id": "MUSI M1652",
+      "route": "MUSI",
+      "discipline": "Music",
+      "splits": [
+        {
+          "part": "Music",
+          "new_id": "MUSI M1652",
+          "is_plurality": true,
+          "route": "MUSI",
+          "discipline": "Music",
+          "members": 0,
+          "cards_merged_in": [
+            "MUSI M11EM"
+          ]
+        },
+        {
+          "part": "Art History",
+          "new_id": "ARTH M10CC",
+          "is_plurality": false,
+          "route": "ARTH",
+          "discipline": "Art History",
+          "members": 0,
+          "cards_merged_in": [
+            "ARHI M10AA",
+            "ARTH M10CC",
+            "ARTS M10RR"
+          ]
+        }
+      ]
+    },
+    "ARTS M1011": {
+      "new_id": "ARTS M1011",
+      "route": "ARTS",
+      "splits": [
+        {
+          "part": "Art",
+          "new_id": "ARTS M1011",
+          "is_plurality": true,
+          "route": "ARTS",
+          "discipline": "Art",
+          "members": 2,
+          "cards_merged_in": [
+            "ARTH M10AJ",
+            "ARTH M10AN"
+          ]
+        },
+        {
+          "part": "Dance",
+          "new_id": "DANC M1012",
+          "is_plurality": false,
+          "route": "DANC",
+          "discipline": "Dance",
+          "members": 0,
+          "cards_merged_in": [
+            "DANC M1012",
+            "DANC M10DJ"
+          ]
+        },
+        {
+          "part": "Music",
+          "new_id": "MUSI M10DV",
+          "is_plurality": false,
+          "route": "MUSI",
+          "discipline": "Music",
+          "members": 0,
+          "cards_merged_in": [
+            "MUSI M10DV",
+            "MUSI M10DX",
+            "MUSI M10DY"
+          ]
+        },
+        {
+          "part": "Photography",
+          "new_id": "PHOT M10BC",
+          "is_plurality": false,
+          "route": "PHOT",
+          "discipline": "Photography",
+          "members": 0,
+          "cards_merged_in": [
+            "PHOT M10BC"
+          ]
+        },
+        {
+          "part": "Drama/Theater Arts",
+          "new_id": "THTR M10DC",
+          "is_plurality": false,
+          "route": "THTR",
+          "discipline": "Drama/Theater Arts",
+          "members": 0,
+          "cards_merged_in": [
+            "THTR M10DC"
+          ]
+        }
+      ]
+    },
+    "ARTS M1075": {
+      "new_id": "ARTS M1075",
+      "route": "ARTS",
+      "splits": [
+        {
+          "part": "Art",
+          "new_id": "ARTS M1075",
+          "is_plurality": true,
+          "route": "ARTS",
+          "discipline": "Art",
+          "members": 2,
+          "cards_merged_in": []
+        },
+        {
+          "part": "Music",
+          "new_id": "MUSI M1653",
+          "is_plurality": false,
+          "route": "MUSI",
+          "discipline": "Music",
+          "members": 0,
+          "cards_merged_in": [
+            "ETHS M1100"
+          ]
+        },
+        {
+          "part": "Drama/Theater Arts",
+          "new_id": "THTR M11JR",
+          "is_plurality": false,
+          "route": "THTR",
+          "discipline": "Drama/Theater Arts",
+          "members": 0,
+          "cards_merged_in": [
+            "THTR M11JR"
+          ]
+        }
+      ]
+    },
+    "ARTS M1520": {
+      "new_id": "THTR M1520",
+      "route": "THTR",
+      "discipline": "Drama/Theater Arts",
+      "splits": [
+        {
+          "part": "Drama/Theater Arts",
+          "new_id": "THTR M1520",
+          "is_plurality": true,
+          "route": "THTR",
+          "discipline": "Drama/Theater Arts",
+          "members": 0,
+          "cards_merged_in": [
+            "THTR M10BT"
+          ]
+        },
+        {
+          "part": "Art",
+          "new_id": "ARTS M10BM",
+          "is_plurality": false,
+          "route": "ARTS",
+          "discipline": "Art",
+          "members": 0,
+          "cards_merged_in": [
+            "ARTS M10BM"
+          ]
+        }
+      ]
+    },
+    "ARTS M1604": {
+      "new_id": "DANC M1604",
+      "route": "DANC",
+      "discipline": "Dance",
+      "splits": [
+        {
+          "part": "Dance",
+          "new_id": "DANC M1604",
+          "is_plurality": true,
+          "route": "DANC",
+          "discipline": "Dance",
+          "members": 0,
+          "cards_merged_in": [
+            "DANC M10UO"
+          ]
+        },
+        {
+          "part": "Art",
+          "new_id": "ARTS M10RJ",
+          "is_plurality": false,
+          "route": "ARTS",
+          "discipline": "Art",
+          "members": 0,
+          "cards_merged_in": [
+            "ARTS M10RJ"
+          ]
+        }
+      ]
+    },
+    "CHEM M1088": {
+      "new_id": "MATH M1363",
+      "route": "MATH",
+      "discipline": "Mathematics",
+      "splits": [
+        {
+          "part": "Mathematics",
+          "new_id": "MATH M1363",
+          "is_plurality": true,
+          "route": "MATH",
+          "discipline": "Mathematics",
+          "members": 3,
+          "cards_merged_in": []
+        },
+        {
+          "part": "Physics/Astronomy",
+          "new_id": "PHYS M10EQ",
+          "is_plurality": false,
+          "route": "PHYS",
+          "discipline": "Physics/Astronomy",
+          "members": 0,
+          "cards_merged_in": [
+            "PHSC M10EL",
+            "PHYS M10EQ",
+            "PHYS M10ER",
+            "PHYS M10ES"
+          ]
+        }
+      ]
+    },
+    "EDUC M1053": {
+      "new_id": "PEDS M1053",
+      "route": "PEDS",
+      "discipline": "Physical Education Disabled Students",
+      "splits": [
+        {
+          "part": "Physical Education Disabled Students",
+          "new_id": "PEDS M1053",
+          "is_plurality": true,
+          "route": "PEDS",
+          "discipline": "Physical Education Disabled Students",
+          "members": 0,
+          "cards_merged_in": [
+            "PEDS M10AC"
+          ]
+        },
+        {
+          "part": "Kinesiology",
+          "new_id": "KINE M14QS",
+          "is_plurality": false,
+          "route": "KINE",
+          "discipline": "Kinesiology",
+          "members": 0,
+          "cards_merged_in": [
+            "EDUC M10AI"
+          ]
+        }
+      ]
+    },
+    "EDUC M1056": {
+      "new_id": "KINE M2026",
+      "route": "KINE",
+      "discipline": "Kinesiology"
+    },
+    "EDUC M1058": {
+      "new_id": "KINE M2027",
+      "route": "KINE",
+      "discipline": "Kinesiology"
+    },
+    "EDUC M1062": {
+      "new_id": "KINE M2028",
+      "route": "KINE",
+      "discipline": "Kinesiology"
+    },
+    "ELEC M1097": {
+      "new_id": "PLMB M1097",
+      "route": "PLMB",
+      "discipline": "Plumbing",
+      "splits": [
+        {
+          "part": "Plumbing",
+          "new_id": "PLMB M1097",
+          "is_plurality": true,
+          "route": "PLMB",
+          "discipline": "Plumbing",
+          "members": 0,
+          "cards_merged_in": [
+            "HVAC M10IT",
+            "PLMB M10AT"
+          ]
+        },
+        {
+          "part": "Electricity",
+          "new_id": "ELEC M10DU",
+          "is_plurality": false,
+          "route": "ELEC",
+          "discipline": "Electricity",
+          "members": 0,
+          "cards_merged_in": [
+            "ELEC M10DU"
+          ]
+        }
+      ]
+    },
+    "ELEC M1098": {
+      "new_id": "PLMB M1098",
+      "route": "PLMB",
+      "discipline": "Plumbing",
+      "splits": [
+        {
+          "part": "Plumbing",
+          "new_id": "PLMB M1098",
+          "is_plurality": true,
+          "route": "PLMB",
+          "discipline": "Plumbing",
+          "members": 0,
+          "cards_merged_in": [
+            "HVAC M10IV",
+            "HVAC M10IW",
+            "HVAC M10IY",
+            "PLMB M10AV",
+            "PLMB M10AW",
+            "PLMB M10AY"
+          ]
+        },
+        {
+          "part": "Electricity",
+          "new_id": "ELEC M10DX",
+          "is_plurality": false,
+          "route": "ELEC",
+          "discipline": "Electricity",
+          "members": 0,
+          "cards_merged_in": [
+            "ELEC M10DX",
+            "ELEC M10DY",
+            "ELEC M10EA"
+          ]
+        }
+      ]
+    },
+    "ELEC M1099": {
+      "new_id": "PLMB M1099",
+      "route": "PLMB",
+      "discipline": "Plumbing",
+      "splits": [
+        {
+          "part": "Plumbing",
+          "new_id": "PLMB M1099",
+          "is_plurality": true,
+          "route": "PLMB",
+          "discipline": "Plumbing",
+          "members": 0,
+          "cards_merged_in": [
+            "HVAC M10IZ",
+            "PLMB M10AZ"
+          ]
+        },
+        {
+          "part": "Electricity",
+          "new_id": "ELEC M10EB",
+          "is_plurality": false,
+          "route": "ELEC",
+          "discipline": "Electricity",
+          "members": 0,
+          "cards_merged_in": [
+            "ELEC M10EB"
+          ]
+        }
+      ]
+    },
+    "ELEC M9003": {
+      "new_id": "SPAN M9011",
+      "route": "SPAN",
+      "discipline": "Foreign Languages"
+    },
+    "ELEC M9007": {
+      "new_id": "SPAN M9012",
+      "route": "SPAN",
+      "discipline": "Foreign Languages"
+    },
+    "ELEC M9008": {
+      "new_id": "KINE M9029",
+      "route": "KINE",
+      "discipline": "Kinesiology"
+    },
+    "ELEC M9054": {
+      "new_id": "ESLN M9054",
+      "route": "ESLN",
+      "discipline": "English as a Second Language (ESL): Noncredit",
+      "splits": [
+        {
+          "part": "English as a Second Language (ESL): Noncredit",
+          "new_id": "ESLN M9054",
+          "is_plurality": true,
+          "route": "ESLN",
+          "discipline": "English as a Second Language (ESL): Noncredit",
+          "members": 0,
+          "cards_merged_in": [
+            "ESLN M90AS",
+            "ESOL M90GB"
+          ]
+        },
+        {
+          "part": "English",
+          "new_id": "ENGL M90FU",
+          "is_plurality": false,
+          "route": "ENGL",
+          "discipline": "English",
+          "members": 0,
+          "cards_merged_in": [
+            "ELEC M90AF",
+            "IDST M90EO"
+          ]
+        },
+        {
+          "part": "Foreign Languages",
+          "new_id": "SPAN M90AG",
+          "is_plurality": false,
+          "route": "SPAN",
+          "discipline": "Foreign Languages",
+          "members": 0,
+          "cards_merged_in": [
+            "ELEC M90AG",
+            "SPAN M90AG"
+          ]
+        }
+      ]
+    },
+    "ELEC M9058": {
+      "new_id": "ENGL M9058",
+      "route": "ENGL",
+      "discipline": "English",
+      "splits": [
+        {
+          "part": "English",
+          "new_id": "ENGL M9058",
+          "is_plurality": true,
+          "route": "ENGL",
+          "discipline": "English",
+          "members": 0,
+          "cards_merged_in": [
+            "ELEC M90CC"
+          ]
+        },
+        {
+          "part": "Mathematics",
+          "new_id": "MATH M90LO",
+          "is_plurality": false,
+          "route": "MATH",
+          "discipline": "Mathematics",
+          "members": 0,
+          "cards_merged_in": [
+            "ELEC M90BH",
+            "ELEC M90CD"
+          ]
+        }
+      ]
+    },
+    "ETHS M1249": {
+      "new_id": "KINE M2029",
+      "route": "KINE",
+      "discipline": "Kinesiology"
+    },
+    "ETHS M1250": {
+      "new_id": "KINE M2030",
+      "route": "KINE",
+      "discipline": "Kinesiology"
+    },
+    "ETHS M1251": {
+      "new_id": "ATHL M1458",
+      "route": "ATHL",
+      "discipline": "Kinesiology"
+    },
+    "ETHS M1272": {
+      "new_id": "KINE M2031",
+      "route": "KINE",
+      "discipline": "Kinesiology"
+    },
+    "ETHS M1284": {
+      "new_id": "KINE M2032",
+      "route": "KINE",
+      "discipline": "Kinesiology"
+    },
+    "FASH M1136": {
+      "new_id": "FDNT M1136",
+      "route": "FDNT",
+      "discipline": "Nutritional Science/Dietetics",
+      "splits": [
+        {
+          "part": "Nutritional Science/Dietetics",
+          "new_id": "FDNT M1136",
+          "is_plurality": true,
+          "route": "FDNT",
+          "discipline": "Nutritional Science/Dietetics",
+          "members": 0,
+          "cards_merged_in": [
+            "FDNT M10EL"
+          ]
+        },
+        {
+          "part": "Fashion and Related Technologies",
+          "new_id": "FASH M10HE",
+          "is_plurality": false,
+          "route": "FASH",
+          "discipline": "Fashion and Related Technologies",
+          "members": 0,
+          "cards_merged_in": [
+            "FASH M10HE"
+          ]
+        }
+      ]
+    },
+    "FCSH M1018": {
+      "new_id": "KINE M2033",
+      "route": "KINE",
+      "discipline": "Kinesiology"
+    },
+    "FCSH M1033": {
+      "new_id": "KINE M2034",
+      "route": "KINE",
+      "discipline": "Kinesiology"
+    },
+    "FDNT M1013": {
+      "new_id": "AGPS M1033",
+      "route": "AGPS",
+      "discipline": "Agricultural Production"
+    },
+    "FDNT M1014": {
+      "new_id": "AGPS M1034",
+      "route": "AGPS",
+      "discipline": "Agricultural Production"
+    },
+    "HIST M1128": {
+      "new_id": "HIST M1128",
+      "route": "HIST",
+      "splits": [
+        {
+          "part": "History",
+          "new_id": "HIST M1128",
+          "is_plurality": true,
+          "route": "HIST",
+          "discipline": "History",
+          "members": 2,
+          "cards_merged_in": []
+        },
+        {
+          "part": "Geography",
+          "new_id": "GEOG M10CK",
+          "is_plurality": false,
+          "route": "GEOG",
+          "discipline": "Geography",
+          "members": 0,
+          "cards_merged_in": [
+            "GEOG M10CK"
+          ]
+        }
+      ]
+    },
+    "HVAC M1002": {
+      "new_id": "AUTB M1072",
+      "route": "AUTB",
+      "discipline": "Auto Body Technology",
+      "splits": [
+        {
+          "part": "Auto Body Technology",
+          "new_id": "AUTB M1072",
+          "is_plurality": true,
+          "route": "AUTB",
+          "discipline": "Auto Body Technology",
+          "members": 2,
+          "cards_merged_in": []
+        },
+        {
+          "part": "Auto Body Technology (custom painting)",
+          "new_id": "AUTB M10DO",
+          "is_plurality": false,
+          "route": "AUTB",
+          "discipline": "Auto Body Technology",
+          "members": 0,
+          "cards_merged_in": [
+            "AUTB M10DO",
+            "AUTO M10RP",
+            "AUTO M10RQ",
+            "AUTO M10RR",
+            "AUTO M11EQ",
+            "INDT M10HW",
+            "INDT M10HX"
+          ]
+        }
+      ]
+    },
+    "MANU M1016": {
+      "new_id": "MANU M1016",
+      "route": "MANU",
+      "splits": [
+        {
+          "part": "Manufacturing Technology",
+          "new_id": "MANU M1016",
+          "is_plurality": true,
+          "route": "MANU",
+          "discipline": "Manufacturing Technology",
+          "members": 1,
+          "cards_merged_in": []
+        },
+        {
+          "part": "Automotive Technology",
+          "new_id": "AUTO M1322",
+          "is_plurality": false,
+          "route": "AUTO",
+          "discipline": "Automotive Technology",
+          "members": 1,
+          "cards_merged_in": []
+        },
+        {
+          "part": "Air Conditioning, Refrigeration, Heating",
+          "new_id": "HVAC M1126",
+          "is_plurality": false,
+          "route": "HVAC",
+          "discipline": "Air Conditioning, Refrigeration, Heating",
+          "members": 1,
+          "cards_merged_in": []
+        }
+      ]
+    },
+    "MATH M1350": {
+      "new_id": "MULT M1350",
+      "route": "MULT",
+      "discipline": "Multimedia",
+      "splits": [
+        {
+          "part": "Multimedia",
+          "new_id": "MULT M1350",
+          "is_plurality": true,
+          "route": "MULT",
+          "discipline": "Multimedia",
+          "members": 0,
+          "cards_merged_in": [
+            "MATH M11AL"
+          ]
+        },
+        {
+          "part": "Film and Media Studies",
+          "new_id": "FTVE M11DV",
+          "is_plurality": false,
+          "route": "FTVE",
+          "discipline": "Film and Media Studies",
+          "members": 0,
+          "cards_merged_in": [
+            "FIRE M11DV"
+          ]
+        }
+      ]
+    },
+    "MUSI M1586": {
+      "new_id": "DANC M1586",
+      "route": "DANC",
+      "discipline": "Dance",
+      "splits": [
+        {
+          "part": "Dance",
+          "new_id": "DANC M1586",
+          "is_plurality": true,
+          "route": "DANC",
+          "discipline": "Dance",
+          "members": 0,
+          "cards_merged_in": [
+            "DANC M10KB",
+            "DANC M10KC"
+          ]
+        },
+        {
+          "part": "Music",
+          "new_id": "MUSI M10NI",
+          "is_plurality": false,
+          "route": "MUSI",
+          "discipline": "Music",
+          "members": 0,
+          "cards_merged_in": [
+            "MUSI M10NI",
+            "MUSI M10NN",
+            "MUSI M10OR"
+          ]
+        }
+      ]
+    },
+    "POLS M1090": {
+      "new_id": "AGPS M1090",
+      "route": "AGPS",
+      "discipline": "Agricultural Production"
+    },
+    "WELD M1124": {
+      "new_id": "KINE M2035",
+      "route": "KINE",
+      "discipline": "Kinesiology"
+    },
+    "WELD M1132": {
+      "new_id": "KINE M2036",
+      "route": "KINE",
+      "discipline": "Kinesiology"
+    },
+    "WELD M1136": {
+      "new_id": "KINE M2037",
+      "route": "KINE",
+      "discipline": "Kinesiology"
+    },
+    "WELD M1139": {
+      "new_id": "KINE M2038",
+      "route": "KINE",
+      "discipline": "Kinesiology"
+    },
+    "WELD M1153": {
+      "new_id": "KINE M2039",
+      "route": "KINE",
+      "discipline": "Kinesiology"
+    },
+    "WELD M1154": {
+      "new_id": "KINE M2040",
+      "route": "KINE",
+      "discipline": "Kinesiology"
+    },
+    "WELD M1157": {
+      "new_id": "KINE M2041",
+      "route": "KINE",
+      "discipline": "Kinesiology"
+    },
+    "WELD M1160": {
+      "new_id": "KINE M2042",
+      "route": "KINE",
+      "discipline": "Kinesiology"
+    },
+    "WELD M1175": {
+      "new_id": "KINE M2043",
+      "route": "KINE",
+      "discipline": "Kinesiology"
+    },
+    "WELD M1176": {
+      "new_id": "KINE M2044",
+      "route": "KINE",
+      "discipline": "Kinesiology"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
 "_about":"Retired shared courses (the version 5 rule), kept for the record and out of every count, waiting pile, to-do and fetch plan (Sam, 2026-11-17). Built by kb/_build_retired_cards.py; read through kb/_flags.py. not_seen_this_term lists cards that stay counted and carry the Fall 2025 note.",
-"_ids_current_through":"kb/misfile_remint_out/2026-12-19/apply/alias_map.json",
+"_ids_current_through":"kb/misfile_remint_out/2026-12-21/apply/alias_map.json",
 "_inputs":{
 "coci_courses":{
 "path":"coci_lookup_data.js",
@@ -8,7 +8,7 @@
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"2a3ac2714d78268e4d65d57ee2032d7dd8e5e02a81bb037ff6d2ec1fd2fe9065"
+"sha256":"c92e2c69dfdf112cb8a7fb24dfd33231f23bdbb6e5e47f09f3175f6d477c4d80"
 },
 "fall_2025":{
 "path":"kb/reference/cb_course_basic_fall2025.csv",
@@ -16,7 +16,7 @@
 },
 "memberships":{
 "path":"kb/coci_minted_memberships.json",
-"sha256":"3e94c94e05c43f2313899ea695ebd7cb7dcae37251b0e60294cca2da3efc5c7e"
+"sha256":"5fcb1279cf82350cd8cc6cd1c6a95464c8472df74f89526f5598462668feac73"
 },
 "status":{
 "path":"kb/reference/coci_program_course_file.csv.gz",

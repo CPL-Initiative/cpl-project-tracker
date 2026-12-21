@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-20_s847n_wrapped_outcome_lines_join.sql
-name=s847n_wrapped_outcome_lines_join
+file=kb/migrations/2026-12-21_s850_misfile_split_pointers.sql
+name=s850_misfile_split_pointers

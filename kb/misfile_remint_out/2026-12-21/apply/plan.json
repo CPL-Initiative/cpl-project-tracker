@@ -1,0 +1,5020 @@
+{
+  "date": "2026-12-21",
+  "scope": "misfile-split",
+  "go": "Sam, 2026-12-19 (r-remint-moves-only-agreeing-groups-sam-2026-12-19, 'Build with the check'): a mixed group is held for a split; the split list kb/remint_dryrun/s849_split_list.json (S849, #5202) places each member course",
+  "list": "kb/remint_dryrun/s849_split_list.json",
+  "moves": {
+    "ARTH M1035": {
+      "old_id": "ARTH M1035",
+      "title": "Dances of the African Diaspora 1",
+      "discipline": "Dance",
+      "route": "DANC",
+      "discipline_before": "Art History",
+      "new_id": "DANC M1516",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "the part holding the course that carries the card's own title keeps the id"
+    },
+    "ARTH M1620": {
+      "old_id": "ARTH M1620",
+      "title": "Introduction to Chicanx/Latinx Music in the U.S.",
+      "discipline": "Music",
+      "route": "MUSI",
+      "discipline_before": "Art History",
+      "new_id": "MUSI M1652",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "the part holding the course that carries the card's own title keeps the id"
+    },
+    "ETHS M1100": {
+      "old_id": "ETHS M1100",
+      "title": "Race and Ethnicity in American Music",
+      "discipline": "Music",
+      "route": "MUSI",
+      "discipline_before": "Ethnic Studies",
+      "new_id": "MUSI M1653",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "the home of the Music part of ARTS M1075; no card of the part carries MUSI"
+    },
+    "ARTS M1520": {
+      "old_id": "ARTS M1520",
+      "title": "History of Theatre: 18TH Century to Present",
+      "discipline": "Drama/Theater Arts",
+      "route": "THTR",
+      "discipline_before": "Art",
+      "new_id": "THTR M1520",
+      "how": "kept number",
+      "source": "minted",
+      "why": "the part holding the course that carries the card's own title keeps the id"
+    },
+    "ARTS M1604": {
+      "old_id": "ARTS M1604",
+      "title": "Dance History-Twentieth Century",
+      "discipline": "Dance",
+      "route": "DANC",
+      "discipline_before": "Art",
+      "new_id": "DANC M1604",
+      "how": "kept number",
+      "source": "minted",
+      "why": "the part holding the course that carries the card's own title keeps the id"
+    },
+    "CHEM M1088": {
+      "old_id": "CHEM M1088",
+      "title": "Essential Math Skills for Engineers and Scientists",
+      "discipline": "Mathematics",
+      "route": "MATH",
+      "discipline_before": "Chemistry",
+      "new_id": "MATH M1363",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "the part holding the course that carries the card's own title keeps the id"
+    },
+    "EDUC M1053": {
+      "old_id": "EDUC M1053",
+      "title": "Adapted Weight Training and Recreational Activities",
+      "discipline": "Physical Education Disabled Students",
+      "route": "PEDS",
+      "discipline_before": "Education",
+      "new_id": "PEDS M1053",
+      "how": "kept number",
+      "source": "minted",
+      "why": "the part holding the course that carries the card's own title keeps the id"
+    },
+    "EDUC M10AI": {
+      "old_id": "EDUC M10AI",
+      "title": "Recreational Activities Skills",
+      "discipline": "Kinesiology",
+      "route": "KINE",
+      "discipline_before": "Education",
+      "new_id": "KINE M14QS",
+      "how": "gap-filled",
+      "source": "singleton",
+      "why": "the home of the Kinesiology part of EDUC M1053; no card of the part carries KINE"
+    },
+    "ELEC M1097": {
+      "old_id": "ELEC M1097",
+      "title": "Apprentice Plumbers, HVAC/Refrigeration, Fourth Semester",
+      "discipline": "Plumbing",
+      "route": "PLMB",
+      "discipline_before": "Electricity",
+      "new_id": "PLMB M1097",
+      "how": "kept number",
+      "source": "minted",
+      "why": "the part holding the course that carries the card's own title keeps the id"
+    },
+    "ELEC M1098": {
+      "old_id": "ELEC M1098",
+      "title": "Apprentice Plumbers, HVAC/Refrigeration, Seventh Semester",
+      "discipline": "Plumbing",
+      "route": "PLMB",
+      "discipline_before": "Electricity",
+      "new_id": "PLMB M1098",
+      "how": "kept number",
+      "source": "minted",
+      "why": "the part holding the course that carries the card's own title keeps the id"
+    },
+    "ELEC M1099": {
+      "old_id": "ELEC M1099",
+      "title": "Apprentice Plumbers, HVAC/Refrigeration, Third Semester",
+      "discipline": "Plumbing",
+      "route": "PLMB",
+      "discipline_before": "Electricity",
+      "new_id": "PLMB M1099",
+      "how": "kept number",
+      "source": "minted",
+      "why": "the part holding the course that carries the card's own title keeps the id"
+    },
+    "ELEC M9054": {
+      "old_id": "ELEC M9054",
+      "title": "English as a Second Language, Level 2A",
+      "discipline": "English as a Second Language (ESL): Noncredit",
+      "route": "ESLN",
+      "discipline_before": "Electricity",
+      "new_id": "ESLN M9054",
+      "how": "kept number",
+      "source": "minted",
+      "why": "the part holding the course that carries the card's own title keeps the id"
+    },
+    "ELEC M90AF": {
+      "old_id": "ELEC M90AF",
+      "title": "High School English 2A",
+      "discipline": "English",
+      "route": "ENGL",
+      "discipline_before": "Electricity",
+      "new_id": "ENGL M90FU",
+      "how": "gap-filled",
+      "source": "singleton",
+      "why": "the home of the English part of ELEC M9054; no card of the part carries ENGL"
+    },
+    "ELEC M9058": {
+      "old_id": "ELEC M9058",
+      "title": "CAHSEE English Preparation",
+      "discipline": "English",
+      "route": "ENGL",
+      "discipline_before": "Electricity",
+      "new_id": "ENGL M9058",
+      "how": "kept number",
+      "source": "minted",
+      "why": "the part holding the course that carries the card's own title keeps the id"
+    },
+    "ELEC M90BH": {
+      "old_id": "ELEC M90BH",
+      "title": "CAHSEE Math B Preparation",
+      "discipline": "Mathematics",
+      "route": "MATH",
+      "discipline_before": "Electricity",
+      "new_id": "MATH M90LO",
+      "how": "gap-filled",
+      "source": "singleton",
+      "why": "the home of the Mathematics part of ELEC M9058; no card of the part carries MATH"
+    },
+    "FASH M1136": {
+      "old_id": "FASH M1136",
+      "title": "The Food System and Career Opportunities",
+      "discipline": "Nutritional Science/Dietetics",
+      "route": "FDNT",
+      "discipline_before": "Fashion and Related Technologies",
+      "new_id": "FDNT M1136",
+      "how": "kept number",
+      "source": "minted",
+      "why": "the part holding the course that carries the card's own title keeps the id"
+    },
+    "HVAC M1002": {
+      "old_id": "HVAC M1002",
+      "title": "Advanced Custom Auto Interiors",
+      "discipline": "Auto Body Technology",
+      "route": "AUTB",
+      "discipline_before": "Air Conditioning, Refrigeration, Heating",
+      "new_id": "AUTB M1072",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "the part holding the course that carries the card's own title keeps the id"
+    },
+    "MATH M1350": {
+      "old_id": "MATH M1350",
+      "title": "Visual Effects for Film, Television and Gaming",
+      "discipline": "Multimedia",
+      "route": "MULT",
+      "discipline_before": "Mathematics",
+      "new_id": "MULT M1350",
+      "how": "kept number",
+      "source": "minted",
+      "why": "the part holding the course that carries the card's own title keeps the id"
+    },
+    "FIRE M11DV": {
+      "old_id": "FIRE M11DV",
+      "title": "Gaming and Visual Culture",
+      "discipline": "Film and Media Studies",
+      "route": "FTVE",
+      "discipline_before": null,
+      "new_id": "FTVE M11DV",
+      "how": "kept number",
+      "source": "singleton",
+      "why": "the home of the Film and Media Studies part of MATH M1350; no card of the part carries FTVE"
+    },
+    "MUSI M1586": {
+      "old_id": "MUSI M1586",
+      "title": "Spring Applied Dance Choreography Masterclass",
+      "discipline": "Dance",
+      "route": "DANC",
+      "discipline_before": "Music",
+      "new_id": "DANC M1586",
+      "how": "kept number",
+      "source": "minted",
+      "why": "the part holding the course that carries the card's own title keeps the id"
+    },
+    "EDUC M1056": {
+      "old_id": "EDUC M1056",
+      "title": "Advanced Theory of Soccer",
+      "discipline": "Kinesiology",
+      "route": "KINE",
+      "discipline_before": "Education",
+      "new_id": "KINE M2026",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Kinesiology: soccer theory; ATHL instead if it serves the intercollegiate team"
+    },
+    "EDUC M1058": {
+      "old_id": "EDUC M1058",
+      "title": "Alpine Skiing: Intermediate",
+      "discipline": "Kinesiology",
+      "route": "KINE",
+      "discipline_before": "Education",
+      "new_id": "KINE M2027",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Kinesiology: a physical activity or outdoor skills course"
+    },
+    "EDUC M1062": {
+      "old_id": "EDUC M1062",
+      "title": "Intermediate Backcountry Ski and Snowboard",
+      "discipline": "Kinesiology",
+      "route": "KINE",
+      "discipline_before": "Education",
+      "new_id": "KINE M2028",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Kinesiology: a physical activity or outdoor skills course"
+    },
+    "ELEC M9003": {
+      "old_id": "ELEC M9003",
+      "title": "High School Spanish 1",
+      "discipline": "Foreign Languages",
+      "route": "SPAN",
+      "discipline_before": "Electricity",
+      "new_id": "SPAN M9011",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Foreign Languages: high school Spanish"
+    },
+    "ELEC M9007": {
+      "old_id": "ELEC M9007",
+      "title": "High School Spanish 2",
+      "discipline": "Foreign Languages",
+      "route": "SPAN",
+      "discipline_before": "Electricity",
+      "new_id": "SPAN M9012",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Foreign Languages: high school Spanish"
+    },
+    "ELEC M9008": {
+      "old_id": "ELEC M9008",
+      "title": "Fitness for Older Adults",
+      "discipline": "Kinesiology",
+      "route": "KINE",
+      "discipline_before": "Electricity",
+      "new_id": "KINE M9029",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Kinesiology: a physical activity or outdoor skills course"
+    },
+    "ETHS M1249": {
+      "old_id": "ETHS M1249",
+      "title": "Advanced Springboard Diving",
+      "discipline": "Kinesiology",
+      "route": "KINE",
+      "discipline_before": "Ethnic Studies",
+      "new_id": "KINE M2029",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Kinesiology: a physical activity or outdoor skills course"
+    },
+    "ETHS M1250": {
+      "old_id": "ETHS M1250",
+      "title": "Trail Hiking - Advanced",
+      "discipline": "Kinesiology",
+      "route": "KINE",
+      "discipline_before": "Ethnic Studies",
+      "new_id": "KINE M2030",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Kinesiology: a physical activity or outdoor skills course"
+    },
+    "ETHS M1251": {
+      "old_id": "ETHS M1251",
+      "title": "Advanced Techniques and Strategies of Intercollegiate Lacrosse",
+      "discipline": "Kinesiology",
+      "route": "ATHL",
+      "discipline_before": "Ethnic Studies",
+      "new_id": "ATHL M1458",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Kinesiology: intercollegiate lacrosse, an athletics course"
+    },
+    "ETHS M1272": {
+      "old_id": "ETHS M1272",
+      "title": "Beginning Trail Hiking",
+      "discipline": "Kinesiology",
+      "route": "KINE",
+      "discipline_before": "Ethnic Studies",
+      "new_id": "KINE M2031",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Kinesiology: a physical activity or outdoor skills course"
+    },
+    "ETHS M1284": {
+      "old_id": "ETHS M1284",
+      "title": "Trail Hiking - Intermediate",
+      "discipline": "Kinesiology",
+      "route": "KINE",
+      "discipline_before": "Ethnic Studies",
+      "new_id": "KINE M2032",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Kinesiology: a physical activity or outdoor skills course"
+    },
+    "FCSH M1018": {
+      "old_id": "FCSH M1018",
+      "title": "Golf Player Development",
+      "discipline": "Kinesiology",
+      "route": "KINE",
+      "discipline_before": "Family and Consumer Studies/ Home Economics",
+      "new_id": "KINE M2033",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Kinesiology: a physical activity or outdoor skills course"
+    },
+    "FCSH M1033": {
+      "old_id": "FCSH M1033",
+      "title": "Methods of Teaching Golf",
+      "discipline": "Kinesiology",
+      "route": "KINE",
+      "discipline_before": "Family and Consumer Studies/ Home Economics",
+      "new_id": "KINE M2034",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Kinesiology: a physical activity or outdoor skills course"
+    },
+    "FDNT M1013": {
+      "old_id": "FDNT M1013",
+      "title": "Plant Nutrition and Fertilizer",
+      "discipline": "Agricultural Production",
+      "route": "AGPS",
+      "discipline_before": "Nutritional Science/Dietetics",
+      "new_id": "AGPS M1033",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Agricultural Production: plant nutrition, a plant science course"
+    },
+    "FDNT M1014": {
+      "old_id": "FDNT M1014",
+      "title": "Fertilizers and Plant Nutrition",
+      "discipline": "Agricultural Production",
+      "route": "AGPS",
+      "discipline_before": "Nutritional Science/Dietetics",
+      "new_id": "AGPS M1034",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Agricultural Production: plant nutrition, a plant science course"
+    },
+    "POLS M1090": {
+      "old_id": "POLS M1090",
+      "title": "Field and Vegetable Crops",
+      "discipline": "Agricultural Production",
+      "route": "AGPS",
+      "discipline_before": "Political Science",
+      "new_id": "AGPS M1090",
+      "how": "kept number",
+      "source": "minted",
+      "why": "every course is Agricultural Production: field and vegetable crops, a plant science course"
+    },
+    "WELD M1124": {
+      "old_id": "WELD M1124",
+      "title": "PSIA or AASI Level 1 Exam Prep",
+      "discipline": "Kinesiology",
+      "route": "KINE",
+      "discipline_before": "Welding",
+      "new_id": "KINE M2035",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Kinesiology: a physical activity or outdoor skills course"
+    },
+    "WELD M1132": {
+      "old_id": "WELD M1132",
+      "title": "Backcountry Skiing and Snowboarding: Advanced",
+      "discipline": "Kinesiology",
+      "route": "KINE",
+      "discipline_before": "Welding",
+      "new_id": "KINE M2036",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Kinesiology: a physical activity or outdoor skills course"
+    },
+    "WELD M1136": {
+      "old_id": "WELD M1136",
+      "title": "Avalanche: AIARE Companion Rescue",
+      "discipline": "Kinesiology",
+      "route": "KINE",
+      "discipline_before": "Welding",
+      "new_id": "KINE M2037",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Kinesiology: a physical activity or outdoor skills course"
+    },
+    "WELD M1139": {
+      "old_id": "WELD M1139",
+      "title": "AMGA Single Pitch Instructor Assessment",
+      "discipline": "Kinesiology",
+      "route": "KINE",
+      "discipline_before": "Welding",
+      "new_id": "KINE M2038",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Kinesiology: a physical activity or outdoor skills course"
+    },
+    "WELD M1153": {
+      "old_id": "WELD M1153",
+      "title": "Partner Rescue: Base Site (Bay Area)",
+      "discipline": "Kinesiology",
+      "route": "KINE",
+      "discipline_before": "Welding",
+      "new_id": "KINE M2039",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Kinesiology: a physical activity or outdoor skills course"
+    },
+    "WELD M1154": {
+      "old_id": "WELD M1154",
+      "title": "Rock Climbing: Multi-Pitch Systems (Bay Area)",
+      "discipline": "Kinesiology",
+      "route": "KINE",
+      "discipline_before": "Welding",
+      "new_id": "KINE M2040",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Kinesiology: a physical activity or outdoor skills course"
+    },
+    "WELD M1157": {
+      "old_id": "WELD M1157",
+      "title": "Backcountry Skiing and Snowboarding: Beginning",
+      "discipline": "Kinesiology",
+      "route": "KINE",
+      "discipline_before": "Welding",
+      "new_id": "KINE M2041",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Kinesiology: a physical activity or outdoor skills course"
+    },
+    "WELD M1160": {
+      "old_id": "WELD M1160",
+      "title": "Sea Kayaking: Beginning",
+      "discipline": "Kinesiology",
+      "route": "KINE",
+      "discipline_before": "Welding",
+      "new_id": "KINE M2042",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Kinesiology: a physical activity or outdoor skills course"
+    },
+    "WELD M1175": {
+      "old_id": "WELD M1175",
+      "title": "Intermediate Whitewater Raft Guide",
+      "discipline": "Kinesiology",
+      "route": "KINE",
+      "discipline_before": "Welding",
+      "new_id": "KINE M2043",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Kinesiology: a physical activity or outdoor skills course"
+    },
+    "WELD M1176": {
+      "old_id": "WELD M1176",
+      "title": "Ski or Snowboard Instructor Intermediate",
+      "discipline": "Kinesiology",
+      "route": "KINE",
+      "discipline_before": "Welding",
+      "new_id": "KINE M2044",
+      "how": "gap-filled",
+      "source": "minted",
+      "why": "every course is Kinesiology: a physical activity or outdoor skills course"
+    }
+  },
+  "updates": {},
+  "held": [],
+  "alias": {
+    "ARTH M1035": "DANC M1516",
+    "ARTH M1620": "MUSI M1652",
+    "ETHS M1100": "MUSI M1653",
+    "ARTS M1520": "THTR M1520",
+    "ARTS M1604": "DANC M1604",
+    "CHEM M1088": "MATH M1363",
+    "EDUC M1053": "PEDS M1053",
+    "EDUC M10AI": "KINE M14QS",
+    "ELEC M1097": "PLMB M1097",
+    "ELEC M1098": "PLMB M1098",
+    "ELEC M1099": "PLMB M1099",
+    "ELEC M9054": "ESLN M9054",
+    "ELEC M90AF": "ENGL M90FU",
+    "ELEC M9058": "ENGL M9058",
+    "ELEC M90BH": "MATH M90LO",
+    "FASH M1136": "FDNT M1136",
+    "HVAC M1002": "AUTB M1072",
+    "MATH M1350": "MULT M1350",
+    "FIRE M11DV": "FTVE M11DV",
+    "MUSI M1586": "DANC M1586",
+    "EDUC M1056": "KINE M2026",
+    "EDUC M1058": "KINE M2027",
+    "EDUC M1062": "KINE M2028",
+    "ELEC M9003": "SPAN M9011",
+    "ELEC M9007": "SPAN M9012",
+    "ELEC M9008": "KINE M9029",
+    "ETHS M1249": "KINE M2029",
+    "ETHS M1250": "KINE M2030",
+    "ETHS M1251": "ATHL M1458",
+    "ETHS M1272": "KINE M2031",
+    "ETHS M1284": "KINE M2032",
+    "FCSH M1018": "KINE M2033",
+    "FCSH M1033": "KINE M2034",
+    "FDNT M1013": "AGPS M1033",
+    "FDNT M1014": "AGPS M1034",
+    "POLS M1090": "AGPS M1090",
+    "WELD M1124": "KINE M2035",
+    "WELD M1132": "KINE M2036",
+    "WELD M1136": "KINE M2037",
+    "WELD M1139": "KINE M2038",
+    "WELD M1153": "KINE M2039",
+    "WELD M1154": "KINE M2040",
+    "WELD M1157": "KINE M2041",
+    "WELD M1160": "KINE M2042",
+    "WELD M1175": "KINE M2043",
+    "WELD M1176": "KINE M2044"
+  },
+  "splits": {
+    "MANU M1016": {
+      "source": "S850, the split list",
+      "kept_discipline": "Manufacturing Technology",
+      "parts": [
+        {
+          "discipline": "Manufacturing Technology",
+          "code": "MANU",
+          "label": "",
+          "keeps_id": true,
+          "members": [
+            {
+              "college": "San Joaquin Delta College",
+              "code": "A IND 77M",
+              "control_number": "CCC000354087",
+              "discipline": "Manufacturing Technology",
+              "top_code": "0956.00",
+              "from": "split list"
+            }
+          ],
+          "children": {},
+          "courses": 1,
+          "why": null,
+          "new_id": "MANU M1016",
+          "how": "the part in the group's current code keeps the id"
+        },
+        {
+          "discipline": "Automotive Technology",
+          "code": "AUTO",
+          "label": "",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "Los Angeles Pierce College",
+              "code": "A S T 7",
+              "control_number": "CCC000064439",
+              "discipline": "Automotive Technology",
+              "top_code": "0948.00",
+              "from": "split list"
+            }
+          ],
+          "children": {},
+          "courses": 1,
+          "why": null,
+          "new_id": "AUTO M1322",
+          "how": "a new id for its own member rows (gap-filled)"
+        },
+        {
+          "discipline": "Air Conditioning, Refrigeration, Heating",
+          "code": "HVAC",
+          "label": "",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "Sacramento City College",
+              "code": "MET 381",
+              "control_number": "CCC000272593",
+              "discipline": "Air Conditioning, Refrigeration, Heating",
+              "top_code": "0946.00",
+              "from": "split list"
+            }
+          ],
+          "children": {},
+          "courses": 1,
+          "why": null,
+          "new_id": "HVAC M1126",
+          "how": "a new id for its own member rows (gap-filled)"
+        }
+      ]
+    }
+  },
+  "groups": {
+    "ARTH M1035": {
+      "kind": "held_mixed",
+      "action": "split into 2",
+      "parts": [
+        {
+          "discipline": "Dance",
+          "code": "DANC",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "DANC M10IH": [
+              "DANC 47 (Santa Rosa Junior College)"
+            ]
+          },
+          "courses": 1,
+          "why": null,
+          "new_id": "DANC M1516",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        },
+        {
+          "discipline": "Art History",
+          "code": "ARTH",
+          "label": "",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "ARTH M10AT": [
+              "ARTH 110 F (Fullerton College)"
+            ]
+          },
+          "courses": 1,
+          "why": null,
+          "home": "ARTH M10AT",
+          "new_id": "ARTH M10AT",
+          "how": "the card merged in that carries the part's code becomes the home"
+        }
+      ]
+    },
+    "ARTH M1620": {
+      "kind": "held_mixed",
+      "action": "split into 2",
+      "parts": [
+        {
+          "discipline": "Music",
+          "code": "MUSI",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "MUSI M11EM": [
+              "Music (MUSIC) 32 (San Jose City College )"
+            ]
+          },
+          "courses": 1,
+          "why": null,
+          "new_id": "MUSI M1652",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        },
+        {
+          "discipline": "Art History",
+          "code": "ARTH",
+          "label": "",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "ARHI M10AA": [
+              "ARHI 142 (Sierra College)"
+            ],
+            "ARTH M10CC": [
+              "ARTH 16 (Riverside City College)"
+            ],
+            "ARTS M10RR": [
+              "ART 151 (Cuyamaca College)"
+            ]
+          },
+          "courses": 3,
+          "why": null,
+          "home": "ARTH M10CC",
+          "new_id": "ARTH M10CC",
+          "how": "the card merged in that carries the part's code becomes the home"
+        }
+      ]
+    },
+    "ARTS M1011": {
+      "kind": "held_mixed",
+      "action": "split into 5",
+      "parts": [
+        {
+          "discipline": "Art",
+          "code": "ARTS",
+          "label": "",
+          "keeps_id": true,
+          "members": [
+            {
+              "college": "Allan Hancock College",
+              "code": "ART 106",
+              "control_number": "CCC000216844",
+              "discipline": "Art",
+              "top_code": "1001.00",
+              "from": "split list"
+            },
+            {
+              "college": "Mission College",
+              "code": "ART 001D",
+              "control_number": "CCC000297261",
+              "discipline": "Art",
+              "top_code": "1001.00",
+              "from": "split list"
+            }
+          ],
+          "children": {
+            "ARTH M10AJ": [
+              "ARTH 29 (Irvine Valley College)"
+            ],
+            "ARTH M10AN": [
+              "ARTH 410 (Sacramento City College)"
+            ]
+          },
+          "courses": 4,
+          "why": null,
+          "new_id": "ARTS M1011",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        },
+        {
+          "discipline": "Dance",
+          "code": "DANC",
+          "label": "",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "DANC M1012": [
+              "DANC 103 (Compton College)",
+              "DANC 103 (El Camino College)"
+            ],
+            "DANC M10DJ": [
+              "DANCE 6 (Santa Monica College)"
+            ]
+          },
+          "courses": 3,
+          "why": null,
+          "home": "DANC M1012",
+          "new_id": "DANC M1012",
+          "how": "the card merged in that carries the part's code becomes the home"
+        },
+        {
+          "discipline": "Music",
+          "code": "MUSI",
+          "label": "",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "MUSI M10DV": [
+              "MUSIC 69D (Santa Monica College)"
+            ],
+            "MUSI M10DX": [
+              "MUS 28 (City College of San Francisco)"
+            ],
+            "MUSI M10DY": [
+              "MUS 101 (Palomar College)"
+            ]
+          },
+          "courses": 3,
+          "why": null,
+          "home": "MUSI M10DV",
+          "new_id": "MUSI M10DV",
+          "how": "the card merged in that carries the part's code becomes the home"
+        },
+        {
+          "discipline": "Photography",
+          "code": "PHOT",
+          "label": "",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "PHOT M10BC": [
+              "PHOT 119 F (Fullerton College)"
+            ]
+          },
+          "courses": 1,
+          "why": null,
+          "home": "PHOT M10BC",
+          "new_id": "PHOT M10BC",
+          "how": "the card merged in that carries the part's code becomes the home"
+        },
+        {
+          "discipline": "Drama/Theater Arts",
+          "code": "THTR",
+          "label": "",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "THTR M10DC": [
+              "THTR 144 (Grossmont College)"
+            ]
+          },
+          "courses": 1,
+          "why": null,
+          "home": "THTR M10DC",
+          "new_id": "THTR M10DC",
+          "how": "the card merged in that carries the part's code becomes the home"
+        }
+      ]
+    },
+    "ARTS M1075": {
+      "kind": "held_mixed",
+      "action": "split into 3",
+      "parts": [
+        {
+          "discipline": "Art",
+          "code": "ARTS",
+          "label": "",
+          "keeps_id": true,
+          "members": [
+            {
+              "college": "Golden West College",
+              "code": "ART G123",
+              "control_number": "CCC000644344",
+              "discipline": "Art",
+              "top_code": "1002.00",
+              "from": "split list"
+            },
+            {
+              "college": "Golden West College",
+              "code": "ETHS G123",
+              "control_number": "CCC000644345",
+              "discipline": "Art",
+              "top_code": "1002.00",
+              "from": "split list"
+            }
+          ],
+          "children": {},
+          "courses": 2,
+          "why": null,
+          "new_id": "ARTS M1075",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        },
+        {
+          "discipline": "Music",
+          "code": "MUSI",
+          "label": "",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "ETHS M1100": [
+              "ETHN 150 (Feather River College)",
+              "MUS 150 (Feather River College)"
+            ]
+          },
+          "courses": 2,
+          "why": null,
+          "home": "ETHS M1100",
+          "new_id": "MUSI M1653",
+          "how": "the largest card merged in becomes the home and re-keys onto MUSI"
+        },
+        {
+          "discipline": "Drama/Theater Arts",
+          "code": "THTR",
+          "label": "",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "THTR M11JR": [
+              "TA 454 (Sacramento City College)"
+            ]
+          },
+          "courses": 1,
+          "why": null,
+          "home": "THTR M11JR",
+          "new_id": "THTR M11JR",
+          "how": "the card merged in that carries the part's code becomes the home"
+        }
+      ]
+    },
+    "ARTS M1520": {
+      "kind": "held_mixed",
+      "action": "split into 2",
+      "parts": [
+        {
+          "discipline": "Drama/Theater Arts",
+          "code": "THTR",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "THTR M10BT": [
+              "DRAMA 16B (San Joaquin Delta College)"
+            ]
+          },
+          "courses": 1,
+          "why": null,
+          "new_id": "THTR M1520",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        },
+        {
+          "discipline": "Art",
+          "code": "ARTS",
+          "label": "",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "ARTS M10BM": [
+              "ART 123U (City College of San Francisco)"
+            ]
+          },
+          "courses": 1,
+          "why": null,
+          "home": "ARTS M10BM",
+          "new_id": "ARTS M10BM",
+          "how": "the card merged in that carries the part's code becomes the home"
+        }
+      ]
+    },
+    "ARTS M1604": {
+      "kind": "held_mixed",
+      "action": "split into 2",
+      "parts": [
+        {
+          "discipline": "Dance",
+          "code": "DANC",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "DANC M10UO": [
+              "DNCE 77 (Irvine Valley College)"
+            ]
+          },
+          "courses": 1,
+          "why": null,
+          "new_id": "DANC M1604",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        },
+        {
+          "discipline": "Art",
+          "code": "ARTS",
+          "label": "",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "ARTS M10RJ": [
+              "ART 102B (Santa Barbara City College)"
+            ]
+          },
+          "courses": 1,
+          "why": null,
+          "home": "ARTS M10RJ",
+          "new_id": "ARTS M10RJ",
+          "how": "the card merged in that carries the part's code becomes the home"
+        }
+      ]
+    },
+    "CHEM M1088": {
+      "kind": "held_mixed",
+      "action": "split into 2",
+      "parts": [
+        {
+          "discipline": "Mathematics",
+          "code": "MATH",
+          "label": "",
+          "keeps_id": true,
+          "members": [
+            {
+              "college": "Southwestern College",
+              "code": "CHEM 104",
+              "control_number": "CCC000641877",
+              "discipline": "Mathematics",
+              "top_code": "1701.00",
+              "from": "split list"
+            },
+            {
+              "college": "Southwestern College",
+              "code": "ENGR 104",
+              "control_number": "CCC000641878",
+              "discipline": "Mathematics",
+              "top_code": "1701.00",
+              "from": "split list"
+            },
+            {
+              "college": "Southwestern College",
+              "code": "PHYS 104",
+              "control_number": "CCC000641888",
+              "discipline": "Mathematics",
+              "top_code": "1701.00",
+              "from": "split list"
+            }
+          ],
+          "children": {},
+          "courses": 3,
+          "why": null,
+          "new_id": "MATH M1363",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        },
+        {
+          "discipline": "Physics/Astronomy",
+          "code": "PHYS",
+          "label": "",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "PHSC M10EL": [
+              "PHYC 4B (City College of San Francisco)"
+            ],
+            "PHYS M10EQ": [
+              "PHYS 11 (Cabrillo College)"
+            ],
+            "PHYS M10ER": [
+              "PHYS 129 (Diablo Valley College)"
+            ],
+            "PHYS M10ES": [
+              "PHYS 108 (Pasadena City College)"
+            ]
+          },
+          "courses": 4,
+          "why": null,
+          "home": "PHYS M10EQ",
+          "new_id": "PHYS M10EQ",
+          "how": "the card merged in that carries the part's code becomes the home"
+        }
+      ]
+    },
+    "EDUC M1053": {
+      "kind": "held_mixed",
+      "action": "split into 2",
+      "parts": [
+        {
+          "discipline": "Physical Education Disabled Students",
+          "code": "PEDS",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "PEDS M10AC": [
+              "KINES 9 (Yuba College)"
+            ]
+          },
+          "courses": 1,
+          "why": null,
+          "new_id": "PEDS M1053",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        },
+        {
+          "discipline": "Kinesiology",
+          "code": "KINE",
+          "label": "",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "EDUC M10AI": [
+              "RECR 121 (Grossmont College)"
+            ]
+          },
+          "courses": 1,
+          "why": null,
+          "home": "EDUC M10AI",
+          "new_id": "KINE M14QS",
+          "how": "the largest card merged in becomes the home and re-keys onto KINE"
+        }
+      ]
+    },
+    "ELEC M1097": {
+      "kind": "held_mixed",
+      "action": "split into 2",
+      "parts": [
+        {
+          "discipline": "Plumbing",
+          "code": "PLMB",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "HVAC M10IT": [
+              "APED 363 (Santa Rosa Junior College)"
+            ],
+            "PLMB M10AT": [
+              "APED 348 (Santa Rosa Junior College)"
+            ]
+          },
+          "courses": 2,
+          "why": null,
+          "new_id": "PLMB M1097",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        },
+        {
+          "discipline": "Electricity",
+          "code": "ELEC",
+          "label": "",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "ELEC M10DU": [
+              "APED 222.4 (Santa Rosa Junior College)"
+            ]
+          },
+          "courses": 1,
+          "why": null,
+          "home": "ELEC M10DU",
+          "new_id": "ELEC M10DU",
+          "how": "the card merged in that carries the part's code becomes the home"
+        }
+      ]
+    },
+    "ELEC M1098": {
+      "kind": "held_mixed",
+      "action": "split into 2",
+      "parts": [
+        {
+          "discipline": "Plumbing",
+          "code": "PLMB",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "HVAC M10IV": [
+              "APED 361 (Santa Rosa Junior College)"
+            ],
+            "HVAC M10IW": [
+              "APED 366 (Santa Rosa Junior College)"
+            ],
+            "HVAC M10IY": [
+              "APED 369 (Santa Rosa Junior College)"
+            ],
+            "PLMB M10AV": [
+              "APED 346 (Santa Rosa Junior College)"
+            ],
+            "PLMB M10AW": [
+              "APED 356 (Santa Rosa Junior College)"
+            ],
+            "PLMB M10AY": [
+              "APED 359 (Santa Rosa Junior College)"
+            ]
+          },
+          "courses": 6,
+          "why": null,
+          "new_id": "PLMB M1098",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        },
+        {
+          "discipline": "Electricity",
+          "code": "ELEC",
+          "label": "",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "ELEC M10DX": [
+              "APED 222.2 (Santa Rosa Junior College)"
+            ],
+            "ELEC M10DY": [
+              "APED 222.7 (Santa Rosa Junior College)"
+            ],
+            "ELEC M10EA": [
+              "APED 223.1 (Santa Rosa Junior College)"
+            ]
+          },
+          "courses": 3,
+          "why": null,
+          "home": "ELEC M10DX",
+          "new_id": "ELEC M10DX",
+          "how": "the card merged in that carries the part's code becomes the home"
+        }
+      ]
+    },
+    "ELEC M1099": {
+      "kind": "held_mixed",
+      "action": "split into 2",
+      "parts": [
+        {
+          "discipline": "Plumbing",
+          "code": "PLMB",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "HVAC M10IZ": [
+              "APED 362 (Santa Rosa Junior College)"
+            ],
+            "PLMB M10AZ": [
+              "APED 347 (Santa Rosa Junior College)"
+            ]
+          },
+          "courses": 2,
+          "why": null,
+          "new_id": "PLMB M1099",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        },
+        {
+          "discipline": "Electricity",
+          "code": "ELEC",
+          "label": "",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "ELEC M10EB": [
+              "APED 222.3 (Santa Rosa Junior College)"
+            ]
+          },
+          "courses": 1,
+          "why": null,
+          "home": "ELEC M10EB",
+          "new_id": "ELEC M10EB",
+          "how": "the card merged in that carries the part's code becomes the home"
+        }
+      ]
+    },
+    "ELEC M9054": {
+      "kind": "held_mixed",
+      "action": "split into 3",
+      "parts": [
+        {
+          "discipline": "English as a Second Language (ESL): Noncredit",
+          "code": "ESLN",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "ESLN M90AS": [
+              "ESL NC 102CE (Los Angeles Southwest College)"
+            ],
+            "ESOL M90GB": [
+              "ESLN 1062A (Pasadena City College)"
+            ]
+          },
+          "courses": 2,
+          "why": null,
+          "new_id": "ESLN M9054",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        },
+        {
+          "discipline": "English",
+          "code": "ENGL",
+          "label": "",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "ELEC M90AF": [
+              "AED CR9A (Cerritos College)"
+            ],
+            "IDST M90EO": [
+              "NBAS 52 (Rio Hondo College)"
+            ]
+          },
+          "courses": 2,
+          "why": null,
+          "home": "ELEC M90AF",
+          "new_id": "ENGL M90FU",
+          "how": "the largest card merged in becomes the home and re-keys onto ENGL"
+        },
+        {
+          "discipline": "Foreign Languages",
+          "code": "SPAN",
+          "label": "",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "ELEC M90AG": [
+              "AED CR5A (Cerritos College)"
+            ],
+            "SPAN M90AG": [
+              "HSOTH 505 (Santiago Canyon College)"
+            ]
+          },
+          "courses": 2,
+          "why": null,
+          "home": "SPAN M90AG",
+          "new_id": "SPAN M90AG",
+          "how": "the card merged in that carries the part's code becomes the home"
+        }
+      ]
+    },
+    "ELEC M9058": {
+      "kind": "held_mixed",
+      "action": "split into 2",
+      "parts": [
+        {
+          "discipline": "English",
+          "code": "ENGL",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "ELEC M90CC": [
+              "AED 49.06 (Cerritos College)"
+            ]
+          },
+          "courses": 1,
+          "why": null,
+          "new_id": "ENGL M9058",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        },
+        {
+          "discipline": "Mathematics",
+          "code": "MATH",
+          "label": "",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "ELEC M90BH": [
+              "AED 49.05 (Cerritos College)"
+            ],
+            "ELEC M90CD": [
+              "AED 49.04 (Cerritos College)"
+            ]
+          },
+          "courses": 2,
+          "why": null,
+          "home": "ELEC M90BH",
+          "new_id": "MATH M90LO",
+          "how": "the largest card merged in becomes the home and re-keys onto MATH"
+        }
+      ]
+    },
+    "FASH M1136": {
+      "kind": "held_mixed",
+      "action": "split into 2",
+      "parts": [
+        {
+          "discipline": "Nutritional Science/Dietetics",
+          "code": "FDNT",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "FDNT M10EL": [
+              "NUTR 101 (Santa Ana College)"
+            ]
+          },
+          "courses": 1,
+          "why": null,
+          "new_id": "FDNT M1136",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        },
+        {
+          "discipline": "Fashion and Related Technologies",
+          "code": "FASH",
+          "label": "",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "FASH M10HE": [
+              "FASH 1 (El Camino College)"
+            ]
+          },
+          "courses": 1,
+          "why": null,
+          "home": "FASH M10HE",
+          "new_id": "FASH M10HE",
+          "how": "the card merged in that carries the part's code becomes the home"
+        }
+      ]
+    },
+    "HIST M1128": {
+      "kind": "held_mixed",
+      "action": "split into 2",
+      "parts": [
+        {
+          "discipline": "History",
+          "code": "HIST",
+          "label": "",
+          "keeps_id": true,
+          "members": [
+            {
+              "college": "Mission College",
+              "code": "HIS 20",
+              "control_number": "CCC000312361",
+              "discipline": "History",
+              "top_code": "2205.00",
+              "from": "split list"
+            },
+            {
+              "college": "West Valley College",
+              "code": "HIST 20",
+              "control_number": "CCC000227184",
+              "discipline": "History",
+              "top_code": "2205.00",
+              "from": "split list"
+            }
+          ],
+          "children": {},
+          "courses": 2,
+          "why": null,
+          "new_id": "HIST M1128",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        },
+        {
+          "discipline": "Geography",
+          "code": "GEOG",
+          "label": "",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "GEOG M10CK": [
+              "GEOG 15 (Sierra College)"
+            ]
+          },
+          "courses": 1,
+          "why": null,
+          "home": "GEOG M10CK",
+          "new_id": "GEOG M10CK",
+          "how": "the card merged in that carries the part's code becomes the home"
+        }
+      ]
+    },
+    "HVAC M1002": {
+      "kind": "held_mixed",
+      "action": "split into 2",
+      "parts": [
+        {
+          "discipline": "Auto Body Technology",
+          "code": "AUTB",
+          "label": "",
+          "keeps_id": true,
+          "members": [
+            {
+              "college": "San Bernardino Valley College",
+              "code": "ACR 41",
+              "control_number": "CCC000636017",
+              "discipline": "Auto Body Technology",
+              "top_code": "0949.10",
+              "from": "split list"
+            },
+            {
+              "college": "San Bernardino Valley College",
+              "code": "ACR 641",
+              "control_number": "CCC000636254",
+              "discipline": "Auto Body Technology",
+              "top_code": "0949.10",
+              "from": "split list"
+            }
+          ],
+          "children": {},
+          "courses": 2,
+          "why": null,
+          "new_id": "AUTB M1072",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        },
+        {
+          "discipline": "Auto Body Technology",
+          "code": "AUTB",
+          "label": "custom painting",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "AUTB M10DO": [
+              "AB 167 (Cerritos College)"
+            ],
+            "AUTO M10RP": [
+              "ACRT 202A (College of Marin)"
+            ],
+            "AUTO M10RQ": [
+              "ACRT 202C (College of Marin)"
+            ],
+            "AUTO M10RR": [
+              "ACRT 202B (College of Marin)"
+            ],
+            "AUTO M11EQ": [
+              "AUTO 207 (City College of San Francisco)"
+            ],
+            "INDT M10HW": [
+              "MOTO 63 (City College of San Francisco)"
+            ],
+            "INDT M10HX": [
+              "AUTOCOR 248 (Los Angeles Trade Technical College)"
+            ]
+          },
+          "courses": 7,
+          "why": "custom painting is a different course from custom interiors (the card's own title)",
+          "home": "AUTB M10DO",
+          "new_id": "AUTB M10DO",
+          "how": "the card merged in that carries the part's code becomes the home"
+        }
+      ]
+    },
+    "MANU M1016": {
+      "kind": "held_mixed",
+      "action": "split into 3",
+      "parts": [
+        {
+          "discipline": "Manufacturing Technology",
+          "code": "MANU",
+          "label": "",
+          "keeps_id": true,
+          "members": [
+            {
+              "college": "San Joaquin Delta College",
+              "code": "A IND 77M",
+              "control_number": "CCC000354087",
+              "discipline": "Manufacturing Technology",
+              "top_code": "0956.00",
+              "from": "split list"
+            }
+          ],
+          "children": {},
+          "courses": 1,
+          "why": null,
+          "new_id": "MANU M1016",
+          "how": "the part in the group's current code keeps the id"
+        },
+        {
+          "discipline": "Automotive Technology",
+          "code": "AUTO",
+          "label": "",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "Los Angeles Pierce College",
+              "code": "A S T 7",
+              "control_number": "CCC000064439",
+              "discipline": "Automotive Technology",
+              "top_code": "0948.00",
+              "from": "split list"
+            }
+          ],
+          "children": {},
+          "courses": 1,
+          "why": null,
+          "new_id": "AUTO M1322",
+          "how": "a new id for its own member rows (gap-filled)"
+        },
+        {
+          "discipline": "Air Conditioning, Refrigeration, Heating",
+          "code": "HVAC",
+          "label": "",
+          "keeps_id": false,
+          "members": [
+            {
+              "college": "Sacramento City College",
+              "code": "MET 381",
+              "control_number": "CCC000272593",
+              "discipline": "Air Conditioning, Refrigeration, Heating",
+              "top_code": "0946.00",
+              "from": "split list"
+            }
+          ],
+          "children": {},
+          "courses": 1,
+          "why": null,
+          "new_id": "HVAC M1126",
+          "how": "a new id for its own member rows (gap-filled)"
+        }
+      ]
+    },
+    "MATH M1350": {
+      "kind": "held_mixed",
+      "action": "split into 2",
+      "parts": [
+        {
+          "discipline": "Multimedia",
+          "code": "MULT",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "MATH M11AL": [
+              "MAT 137 (Santa Barbara City College)"
+            ]
+          },
+          "courses": 1,
+          "why": null,
+          "new_id": "MULT M1350",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        },
+        {
+          "discipline": "Film and Media Studies",
+          "code": "FTVE",
+          "label": "",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "FIRE M11DV": [
+              "FS 122 (Santa Barbara City College)"
+            ]
+          },
+          "courses": 1,
+          "why": null,
+          "home": "FIRE M11DV",
+          "new_id": "FTVE M11DV",
+          "how": "the largest card merged in becomes the home and re-keys onto FTVE"
+        }
+      ]
+    },
+    "MUSI M1586": {
+      "kind": "held_mixed",
+      "action": "split into 2",
+      "parts": [
+        {
+          "discipline": "Dance",
+          "code": "DANC",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "DANC M10KB": [
+              "DANCE 81 (Fresno City College)"
+            ],
+            "DANC M10KC": [
+              "DANCE 91 (Fresno City College)"
+            ]
+          },
+          "courses": 2,
+          "why": null,
+          "new_id": "DANC M1586",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        },
+        {
+          "discipline": "Music",
+          "code": "MUSI",
+          "label": "",
+          "keeps_id": false,
+          "members": [],
+          "children": {
+            "MUSI M10NI": [
+              "MUS 80C (Fresno City College)"
+            ],
+            "MUSI M10NN": [
+              "MUS 80D (Fresno City College)"
+            ],
+            "MUSI M10OR": [
+              "MUS 80A (Fresno City College)"
+            ]
+          },
+          "courses": 3,
+          "why": null,
+          "home": "MUSI M10NI",
+          "new_id": "MUSI M10NI",
+          "how": "the card merged in that carries the part's code becomes the home"
+        }
+      ]
+    },
+    "EDUC M1056": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Kinesiology",
+          "code": "KINE",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "EDUC M10AY": [
+              "PETHEORY 44B (San Joaquin Delta College)"
+            ],
+            "KINE M10QQ": [
+              "KIN 229 (Glendale Community College)"
+            ]
+          },
+          "courses": 2,
+          "why": null,
+          "new_id": "KINE M2026",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "EDUC M1058": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Kinesiology",
+          "code": "KINE",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "EDUC M10BO": [
+              "ORL 148 (Feather River College)"
+            ],
+            "WELD M10FN": [
+              "WLD 129B (Lake Tahoe Community College)"
+            ]
+          },
+          "courses": 2,
+          "why": null,
+          "new_id": "KINE M2027",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "EDUC M1062": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Kinesiology",
+          "code": "KINE",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "EDUC M10CG": [
+              "ORL 145 (Feather River College)"
+            ],
+            "EDUC M10CH": [
+              "ORL 144 (Feather River College)"
+            ]
+          },
+          "courses": 2,
+          "why": null,
+          "new_id": "KINE M2028",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "ELEC M9003": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Foreign Languages",
+          "code": "SPAN",
+          "label": "",
+          "keeps_id": true,
+          "members": [
+            {
+              "college": "Cerritos College",
+              "code": "AED CR8",
+              "control_number": "CCC000649937",
+              "discipline": "Foreign Languages",
+              "top_code": "4930.62",
+              "from": "split list"
+            },
+            {
+              "college": "Compton College",
+              "code": "HSED 14",
+              "control_number": "CCC000637578",
+              "discipline": "Foreign Languages",
+              "top_code": "4930.62",
+              "from": "split list"
+            },
+            {
+              "college": "Mt. San Antonio College",
+              "code": "BSHS SPN1",
+              "control_number": "CCC000396206",
+              "discipline": "Foreign Languages",
+              "top_code": "4930.62",
+              "from": "split list"
+            }
+          ],
+          "children": {},
+          "courses": 3,
+          "why": null,
+          "new_id": "SPAN M9011",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "ELEC M9007": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Foreign Languages",
+          "code": "SPAN",
+          "label": "",
+          "keeps_id": true,
+          "members": [
+            {
+              "college": "Cerritos College",
+              "code": "AED CR5",
+              "control_number": "CCC000649934",
+              "discipline": "Foreign Languages",
+              "top_code": "4930.62",
+              "from": "split list"
+            },
+            {
+              "college": "Compton College",
+              "code": "HSED 15",
+              "control_number": "CCC000637579",
+              "discipline": "Foreign Languages",
+              "top_code": "4930.62",
+              "from": "split list"
+            },
+            {
+              "college": "Mt. San Antonio College",
+              "code": "BSHS SPN2",
+              "control_number": "CCC000412173",
+              "discipline": "Foreign Languages",
+              "top_code": "4930.62",
+              "from": "split list"
+            }
+          ],
+          "children": {},
+          "courses": 3,
+          "why": null,
+          "new_id": "SPAN M9012",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "ELEC M9008": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Kinesiology",
+          "code": "KINE",
+          "label": "",
+          "keeps_id": true,
+          "members": [
+            {
+              "college": "Cerritos College",
+              "code": "AED 10.07",
+              "control_number": "CCC000418778",
+              "discipline": "Kinesiology",
+              "top_code": "0835.10",
+              "from": "split list"
+            },
+            {
+              "college": "Mission College",
+              "code": "NCO 3905",
+              "control_number": "CCC000623087",
+              "discipline": "Kinesiology",
+              "top_code": "4999.00",
+              "from": "split list"
+            },
+            {
+              "college": "Santa Rosa Junior College",
+              "code": "LL 507",
+              "control_number": "CCC000002248",
+              "discipline": "Kinesiology",
+              "top_code": "0837.00",
+              "from": "split list"
+            }
+          ],
+          "children": {},
+          "courses": 3,
+          "why": null,
+          "new_id": "KINE M9029",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "ETHS M1249": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Kinesiology",
+          "code": "KINE",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "ETHS M10BY": [
+              "ES 037C (Grossmont College)"
+            ],
+            "KINE M12WU": [
+              "EXSC 160C (San Diego Mesa College)"
+            ]
+          },
+          "courses": 2,
+          "why": null,
+          "new_id": "KINE M2029",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "ETHS M1250": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Kinesiology",
+          "code": "KINE",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "ETHS M10CD": [
+              "ES 017C (Grossmont College)"
+            ],
+            "KINE M10PN": [
+              "KIN 150CC (Cypress College )"
+            ]
+          },
+          "courses": 2,
+          "why": null,
+          "new_id": "KINE M2030",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "ETHS M1251": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Kinesiology",
+          "code": "ATHL",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "ATHL M10PQ": [
+              "PE 220 F (Fullerton College)"
+            ],
+            "ETHS M10CE": [
+              "ES 235 (Grossmont College)"
+            ],
+            "ETHS M10TT": [
+              "ES 236 (Grossmont College)"
+            ]
+          },
+          "courses": 3,
+          "why": null,
+          "new_id": "ATHL M1458",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "ETHS M1272": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Kinesiology",
+          "code": "KINE",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "ETHS M10LK": [
+              "ES 017A (Grossmont College)"
+            ],
+            "KINE M11VE": [
+              "KIN 150AC (Cypress College )"
+            ]
+          },
+          "courses": 2,
+          "why": null,
+          "new_id": "KINE M2031",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "ETHS M1284": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Kinesiology",
+          "code": "KINE",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "ETHS M10TE": [
+              "ES 017B (Grossmont College)"
+            ],
+            "KINE M13QW": [
+              "KIN 150BC (Cypress College )"
+            ]
+          },
+          "courses": 2,
+          "why": null,
+          "new_id": "KINE M2032",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "FCSH M1018": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Kinesiology",
+          "code": "KINE",
+          "label": "",
+          "keeps_id": true,
+          "members": [
+            {
+              "college": "College of the Desert",
+              "code": "GOLF 44",
+              "control_number": "CCC000631493",
+              "discipline": "Kinesiology",
+              "top_code": "1307.30",
+              "from": "split list"
+            },
+            {
+              "college": "Santa Monica College",
+              "code": "KIN PE 25D",
+              "control_number": "CCC000568059",
+              "discipline": "Kinesiology",
+              "top_code": "0835.00",
+              "from": "split list"
+            }
+          ],
+          "children": {},
+          "courses": 2,
+          "why": null,
+          "new_id": "KINE M2033",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "FCSH M1033": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Kinesiology",
+          "code": "KINE",
+          "label": "",
+          "keeps_id": true,
+          "members": [
+            {
+              "college": "College of the Desert",
+              "code": "GOLF 29",
+              "control_number": "CCC000325821",
+              "discipline": "Kinesiology",
+              "top_code": "1307.30",
+              "from": "split list"
+            },
+            {
+              "college": "College of the Desert",
+              "code": "BUSINESS 29",
+              "control_number": "CCC000650943",
+              "discipline": "Kinesiology",
+              "top_code": "1307.30",
+              "from": "split list"
+            }
+          ],
+          "children": {},
+          "courses": 2,
+          "why": null,
+          "new_id": "KINE M2034",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "FDNT M1013": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Agricultural Production",
+          "code": "AGPS",
+          "label": "",
+          "keeps_id": true,
+          "members": [
+            {
+              "college": "Modesto Junior College",
+              "code": "PLSC 250",
+              "control_number": "CCC000230892",
+              "discipline": "Agricultural Production",
+              "top_code": "0103.00",
+              "from": "split list"
+            },
+            {
+              "college": "San Joaquin Delta College",
+              "code": "PLANT 31",
+              "control_number": "CCC000631033",
+              "discipline": "Agricultural Production",
+              "top_code": "0103.00",
+              "from": "split list"
+            }
+          ],
+          "children": {},
+          "courses": 2,
+          "why": null,
+          "new_id": "AGPS M1033",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "FDNT M1014": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Agricultural Production",
+          "code": "AGPS",
+          "label": "",
+          "keeps_id": true,
+          "members": [
+            {
+              "college": "Allan Hancock College",
+              "code": "AG 315",
+              "control_number": "CCC000608976",
+              "discipline": "Agricultural Production",
+              "top_code": "0101.00",
+              "from": "split list"
+            },
+            {
+              "college": "Allan Hancock College",
+              "code": "VEN 315",
+              "control_number": "CCC000610347",
+              "discipline": "Agricultural Production",
+              "top_code": "0101.00",
+              "from": "split list"
+            },
+            {
+              "college": "Butte College",
+              "code": "AGS 51",
+              "control_number": "CCC000558889",
+              "discipline": "Agricultural Production",
+              "top_code": "0101.00",
+              "from": "split list"
+            },
+            {
+              "college": "Hartnell College",
+              "code": "ABT 98",
+              "control_number": "CCC000513824",
+              "discipline": "Agricultural Production",
+              "top_code": "0103.00",
+              "from": "split list"
+            },
+            {
+              "college": "Woodland Community College",
+              "code": "PLSCI 21",
+              "control_number": "CCC000536616",
+              "discipline": "Agricultural Production",
+              "top_code": "0103.00",
+              "from": "split list"
+            }
+          ],
+          "children": {
+            "AGPS M1093": [
+              "AG 126 (Allan Hancock College)",
+              "VEN 126 (Allan Hancock College)"
+            ]
+          },
+          "courses": 7,
+          "why": null,
+          "new_id": "AGPS M1034",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "POLS M1090": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Agricultural Production",
+          "code": "AGPS",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "AGPS M10DI": [
+              "PLSCI 25 (Woodland Community College)"
+            ],
+            "POLS M10DP": [
+              "PLSC 205 (Modesto Junior College)"
+            ],
+            "POLS M10DQ": [
+              "PLSC 215 (Modesto Junior College)"
+            ]
+          },
+          "courses": 3,
+          "why": null,
+          "new_id": "AGPS M1090",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "WELD M1124": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Kinesiology",
+          "code": "KINE",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "WELD M10AF": [
+              "WLD 129D (Lake Tahoe Community College)"
+            ],
+            "WELD M10AG": [
+              "WLD 129E (Lake Tahoe Community College)"
+            ]
+          },
+          "courses": 2,
+          "why": null,
+          "new_id": "KINE M2035",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "WELD M1132": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Kinesiology",
+          "code": "KINE",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "WELD M10EA": [
+              "WLD 125C (Lake Tahoe Community College)"
+            ],
+            "WELD M10MG": [
+              "WLD 126C (Lake Tahoe Community College)"
+            ]
+          },
+          "courses": 2,
+          "why": null,
+          "new_id": "KINE M2036",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "WELD M1136": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Kinesiology",
+          "code": "KINE",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "WELD M10BC": [
+              "WLD 145C (Lake Tahoe Community College)"
+            ],
+            "WELD M10BG": [
+              "WLD 144C (Lake Tahoe Community College)"
+            ],
+            "WELD M10CN": [
+              "WLD 145B (Lake Tahoe Community College)"
+            ],
+            "WELD M10FD": [
+              "WLD 144B (Lake Tahoe Community College)"
+            ]
+          },
+          "courses": 4,
+          "why": null,
+          "new_id": "KINE M2037",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "WELD M1139": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Kinesiology",
+          "code": "KINE",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "WELD M10FS": [
+              "WLD 123C (Lake Tahoe Community College)"
+            ],
+            "WELD M10FU": [
+              "WLD 123BC (Lake Tahoe Community College)"
+            ],
+            "WELD M10VI": [
+              "WLD 123B (Lake Tahoe Community College)"
+            ]
+          },
+          "courses": 3,
+          "why": null,
+          "new_id": "KINE M2038",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "WELD M1153": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Kinesiology",
+          "code": "KINE",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "WELD M10LC": [
+              "WLD 109AA (Lake Tahoe Community College)"
+            ],
+            "WELD M10LI": [
+              "WLD 109BA (Lake Tahoe Community College)"
+            ],
+            "WELD M10ML": [
+              "WLD 109A (Lake Tahoe Community College)"
+            ],
+            "WELD M10XG": [
+              "WLD 109B (Lake Tahoe Community College)"
+            ]
+          },
+          "courses": 4,
+          "why": null,
+          "new_id": "KINE M2039",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "WELD M1154": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Kinesiology",
+          "code": "KINE",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "WELD M10LE": [
+              "WLD 108BA (Lake Tahoe Community College)"
+            ],
+            "WELD M10LF": [
+              "WLD 108CA (Lake Tahoe Community College)"
+            ],
+            "WELD M10LG": [
+              "WLD 108DA (Lake Tahoe Community College)"
+            ],
+            "WELD M10PB": [
+              "WLD 108B (Lake Tahoe Community College)"
+            ],
+            "WELD M10PC": [
+              "WLD 108C (Lake Tahoe Community College)"
+            ],
+            "WELD M10PD": [
+              "WLD 120D (Lake Tahoe Community College)"
+            ],
+            "WELD M10PE": [
+              "WLD 108D (Lake Tahoe Community College)"
+            ]
+          },
+          "courses": 7,
+          "why": null,
+          "new_id": "KINE M2040",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "WELD M1157": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Kinesiology",
+          "code": "KINE",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "WELD M10ME": [
+              "WLD 125A (Lake Tahoe Community College)"
+            ],
+            "WELD M10MF": [
+              "WLD 126B (Lake Tahoe Community College)"
+            ]
+          },
+          "courses": 2,
+          "why": null,
+          "new_id": "KINE M2041",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "WELD M1160": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Kinesiology",
+          "code": "KINE",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "KINE M11WB": [
+              "PE 383A3 (Ohlone College)"
+            ],
+            "KINE M13RJ": [
+              "ES/A 231 (Southwestern College)"
+            ],
+            "WELD M10NA": [
+              "WLD 146A (Lake Tahoe Community College)"
+            ],
+            "WELD M10NZ": [
+              "WLD 146B (Lake Tahoe Community College)"
+            ],
+            "WELD M10QC": [
+              "WLD 146C (Lake Tahoe Community College)"
+            ]
+          },
+          "courses": 5,
+          "why": null,
+          "new_id": "KINE M2042",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "WELD M1175": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Kinesiology",
+          "code": "KINE",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "EDUC M10HD": [
+              "ORL 153 (Feather River College)"
+            ],
+            "WELD M10LQ": [
+              "WLD 140D (Lake Tahoe Community College)"
+            ],
+            "WELD M10TZ": [
+              "WLD 140C (Lake Tahoe Community College)"
+            ]
+          },
+          "courses": 3,
+          "why": null,
+          "new_id": "KINE M2043",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "WELD M1176": {
+      "kind": "held_no_code",
+      "action": "move whole",
+      "parts": [
+        {
+          "discipline": "Kinesiology",
+          "code": "KINE",
+          "label": "",
+          "keeps_id": true,
+          "members": [],
+          "children": {
+            "WELD M10VH": [
+              "WLD 129AB (Lake Tahoe Community College)"
+            ],
+            "WELD M10VJ": [
+              "WLD 129AC (Lake Tahoe Community College)"
+            ]
+          },
+          "courses": 2,
+          "why": null,
+          "new_id": "KINE M2044",
+          "how": "the part holding the course that carries the card's own title keeps the id"
+        }
+      ]
+    },
+    "SLPA M1042": {
+      "kind": "held_wrong_target",
+      "action": "stays",
+      "why": "the member check read it as rightly filed: SLP 241 Clinical Experience I is a speech-language pathology assistant course (TOP 1220), not dental"
+    },
+    "SLPA M1043": {
+      "kind": "held_wrong_target",
+      "action": "stays",
+      "why": "the member check read it as rightly filed: SLP 246 Clinical Experience II is a speech-language pathology assistant course (TOP 1220), not dental"
+    },
+    "ELEC M9019": {
+      "kind": "held_person",
+      "action": "stays",
+      "why": "a person's own curation names this id: map@rccd.edu curated ELEC M9019; map@rccd.edu points ELEC M90BZ at it (merge_into)"
+    },
+    "ELEC M9020": {
+      "kind": "held_person",
+      "action": "stays",
+      "why": "a person's own curation names this id: map@rccd.edu curated ELEC M9020; map@rccd.edu points ELEC M90CH at it (merge_into)"
+    }
+  },
+  "manifest": {
+    "ARTH M1035": [
+      {
+        "college": "Fullerton College",
+        "course": "ARTH 110 F",
+        "title": "African Art and the Diaspora",
+        "to": "ARTH",
+        "subject_to": "Art History",
+        "why": "an art history course",
+        "part": "ARTH",
+        "new_id": "ARTH M10AT"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "DANC 47",
+        "title": "Dances of the African Diaspora I",
+        "to": "DANC",
+        "subject_to": "Dance",
+        "why": "a dance course",
+        "part": "DANC",
+        "new_id": "DANC M1516"
+      }
+    ],
+    "ARTH M1620": [
+      {
+        "college": "Sierra College",
+        "course": "ARHI 142",
+        "title": "History of Latinx and Chicanx Art",
+        "to": "ARTH",
+        "subject_to": "Art History",
+        "why": "a Chicanx art history course",
+        "part": "ARTH",
+        "new_id": "ARTH M10CC"
+      },
+      {
+        "college": "Riverside City College",
+        "course": "ARTH 16",
+        "title": "Chicanx Art History",
+        "to": "ARTH",
+        "subject_to": "Art History",
+        "why": "a Chicanx art history course",
+        "part": "ARTH",
+        "new_id": "ARTH M10CC"
+      },
+      {
+        "college": "Cuyamaca College",
+        "course": "ART 151",
+        "title": "Chicanx Art",
+        "to": "ARTH",
+        "subject_to": "Art History",
+        "why": "a Chicanx art history course",
+        "part": "ARTH",
+        "new_id": "ARTH M10CC"
+      },
+      {
+        "college": "San Jose City College ",
+        "course": "Music (MUSIC) 32",
+        "title": "Introduction to Chicanx/Latinx Music in the U.S.",
+        "to": "MUSI",
+        "subject_to": "Music",
+        "why": "a music course",
+        "part": "MUSI",
+        "new_id": "MUSI M1652"
+      }
+    ],
+    "ARTS M1011": [
+      {
+        "college": "Allan Hancock College",
+        "course": "ART 106",
+        "title": "Art of the 20th Century",
+        "to": "ARTS",
+        "subject_to": "Art",
+        "why": "an art history course",
+        "part": "ARTS",
+        "new_id": "ARTS M1011"
+      },
+      {
+        "college": "Mission College",
+        "course": "ART 001D",
+        "title": "Art of the 20th Century",
+        "to": "ARTS",
+        "subject_to": "Art",
+        "why": "an art history course",
+        "part": "ARTS",
+        "new_id": "ARTS M1011"
+      },
+      {
+        "college": "Irvine Valley College",
+        "course": "ARTH 29",
+        "title": "19TH AND EARLY 20TH CENTURY ART",
+        "to": "ARTS",
+        "subject_to": "Art",
+        "why": "an art history course",
+        "part": "ARTS",
+        "new_id": "ARTS M1011"
+      },
+      {
+        "college": "Sacramento City College",
+        "course": "ARTH 410",
+        "title": "Early 20th Century Art",
+        "to": "ARTS",
+        "subject_to": "Art",
+        "why": "an art history course",
+        "part": "ARTS",
+        "new_id": "ARTS M1011"
+      },
+      {
+        "college": "Compton College",
+        "course": "DANC 103",
+        "title": "History of Dance in the 20th Century",
+        "to": "DANC",
+        "subject_to": "Dance",
+        "why": "a dance history course",
+        "part": "DANC",
+        "new_id": "DANC M1012"
+      },
+      {
+        "college": "El Camino College",
+        "course": "DANC 103",
+        "title": "History of Dance in the 20th Century",
+        "to": "DANC",
+        "subject_to": "Dance",
+        "why": "a dance history course",
+        "part": "DANC",
+        "new_id": "DANC M1012"
+      },
+      {
+        "college": "Santa Monica College",
+        "course": "DANCE 6",
+        "title": "20th and 21st Century Dance History",
+        "to": "DANC",
+        "subject_to": "Dance",
+        "why": "a dance history course",
+        "part": "DANC",
+        "new_id": "DANC M1012"
+      },
+      {
+        "college": "Santa Monica College",
+        "course": "MUSIC 69D",
+        "title": "Interpretation of 20th Century Piano Music",
+        "to": "MUSI",
+        "subject_to": "Music",
+        "why": "a music course",
+        "part": "MUSI",
+        "new_id": "MUSI M10DV"
+      },
+      {
+        "college": "City College of San Francisco",
+        "course": "MUS 28",
+        "title": "20th Century Music",
+        "to": "MUSI",
+        "subject_to": "Music",
+        "why": "a music course",
+        "part": "MUSI",
+        "new_id": "MUSI M10DV"
+      },
+      {
+        "college": "Palomar College",
+        "course": "MUS 101",
+        "title": "SURVEY OF 20TH CENTURY MUSIC",
+        "to": "MUSI",
+        "subject_to": "Music",
+        "why": "a music course",
+        "part": "MUSI",
+        "new_id": "MUSI M10DV"
+      },
+      {
+        "college": "Fullerton College",
+        "course": "PHOT 119 F",
+        "title": "20th and 21st Century Photography",
+        "to": "PHOT",
+        "subject_to": "Photography",
+        "why": "a photography history course",
+        "part": "PHOT",
+        "new_id": "PHOT M10BC"
+      },
+      {
+        "college": "Grossmont College",
+        "course": "THTR 144",
+        "title": "20th Century Fashion and Costume",
+        "to": "THTR",
+        "subject_to": "Drama/Theater Arts",
+        "why": "a theater costume course",
+        "part": "THTR",
+        "new_id": "THTR M10DC"
+      }
+    ],
+    "ARTS M1075": [
+      {
+        "college": "Golden West College",
+        "course": "ART G123",
+        "title": "Race and Ethnicity in American Art",
+        "to": "ARTS",
+        "subject_to": "Art",
+        "why": "Race and Ethnicity in American Art (cross-listed)",
+        "part": "ARTS",
+        "new_id": "ARTS M1075"
+      },
+      {
+        "college": "Golden West College",
+        "course": "ETHS G123",
+        "title": "Race and Ethnicity in American Art",
+        "to": "ARTS",
+        "subject_to": "Art",
+        "why": "Race and Ethnicity in American Art (cross-listed)",
+        "part": "ARTS",
+        "new_id": "ARTS M1075"
+      },
+      {
+        "college": "Feather River College",
+        "course": "ETHN 150",
+        "title": "Race and Ethnicity in American Music",
+        "to": "MUSI",
+        "subject_to": "Music",
+        "why": "Race and Ethnicity in American Music",
+        "part": "MUSI",
+        "new_id": "MUSI M1653"
+      },
+      {
+        "college": "Feather River College",
+        "course": "MUS 150",
+        "title": "Race and Ethnicity in American Music",
+        "to": "MUSI",
+        "subject_to": "Music",
+        "why": "Race and Ethnicity in American Music",
+        "part": "MUSI",
+        "new_id": "MUSI M1653"
+      },
+      {
+        "college": "Sacramento City College",
+        "course": "TA 454",
+        "title": "Race & Ethnicity in Performance I",
+        "to": "THTR",
+        "subject_to": "Drama/Theater Arts",
+        "why": "a theater performance course",
+        "part": "THTR",
+        "new_id": "THTR M11JR"
+      }
+    ],
+    "ARTS M1520": [
+      {
+        "college": "City College of San Francisco",
+        "course": "ART 123U",
+        "title": "18th-Century French Art",
+        "to": "ARTS",
+        "subject_to": "Art",
+        "why": "an art history course",
+        "part": "ARTS",
+        "new_id": "ARTS M10BM"
+      },
+      {
+        "college": "San Joaquin Delta College",
+        "course": "DRAMA 16B",
+        "title": "History of Theatre: 18th Century to Present",
+        "to": "THTR",
+        "subject_to": "Drama/Theater Arts",
+        "why": "a theater history course",
+        "part": "THTR",
+        "new_id": "THTR M1520"
+      }
+    ],
+    "ARTS M1604": [
+      {
+        "college": "Santa Barbara City College",
+        "course": "ART 102B",
+        "title": "Late Twentieth Century Art",
+        "to": "ARTS",
+        "subject_to": "Art",
+        "why": "an art history course",
+        "part": "ARTS",
+        "new_id": "ARTS M10RJ"
+      },
+      {
+        "college": "Irvine Valley College",
+        "course": "DNCE 77",
+        "title": "DANCE HISTORY-TWENTIETH CENTURY",
+        "to": "DANC",
+        "subject_to": "Dance",
+        "why": "a dance history course",
+        "part": "DANC",
+        "new_id": "DANC M1604"
+      }
+    ],
+    "CHEM M1088": [
+      {
+        "college": "Southwestern College",
+        "course": "CHEM 104",
+        "title": "Essential Math Skills for Engineers and Scientists",
+        "to": "MATH",
+        "subject_to": "Mathematics",
+        "why": "a math skills course for engineers and scientists",
+        "part": "MATH",
+        "new_id": "MATH M1363"
+      },
+      {
+        "college": "Southwestern College",
+        "course": "ENGR 104",
+        "title": "Essential Math Skills for Engineers and Scientists",
+        "to": "MATH",
+        "subject_to": "Mathematics",
+        "why": "a math skills course for engineers and scientists",
+        "part": "MATH",
+        "new_id": "MATH M1363"
+      },
+      {
+        "college": "Southwestern College",
+        "course": "PHYS 104",
+        "title": "Essential Math Skills for Engineers and Scientists",
+        "to": "MATH",
+        "subject_to": "Mathematics",
+        "why": "a math skills course for engineers and scientists",
+        "part": "MATH",
+        "new_id": "MATH M1363"
+      },
+      {
+        "college": "City College of San Francisco",
+        "course": "PHYC 4B",
+        "title": "Electromagnetism for Scientists and Engineers",
+        "to": "PHYS",
+        "subject_to": "Physics/Astronomy",
+        "why": "a physics course",
+        "part": "PHYS",
+        "new_id": "PHYS M10EQ"
+      },
+      {
+        "college": "Cabrillo College",
+        "course": "PHYS 11",
+        "title": "Introduction to Physics for Scientists and Engineers",
+        "to": "PHYS",
+        "subject_to": "Physics/Astronomy",
+        "why": "a physics course",
+        "part": "PHYS",
+        "new_id": "PHYS M10EQ"
+      },
+      {
+        "college": "Diablo Valley College",
+        "course": "PHYS 129",
+        "title": "Introductory Physics for Engineers",
+        "to": "PHYS",
+        "subject_to": "Physics/Astronomy",
+        "why": "a physics course",
+        "part": "PHYS",
+        "new_id": "PHYS M10EQ"
+      },
+      {
+        "college": "Pasadena City College",
+        "course": "PHYS 108",
+        "title": "Introductory Physics for Scientists and Engineers",
+        "to": "PHYS",
+        "subject_to": "Physics/Astronomy",
+        "why": "a physics course",
+        "part": "PHYS",
+        "new_id": "PHYS M10EQ"
+      }
+    ],
+    "EDUC M1053": [
+      {
+        "college": "Grossmont College",
+        "course": "RECR 121",
+        "title": "RECREATIONAL ACTIVITIES SKILLS",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a recreational activities skills course",
+        "part": "KINE",
+        "new_id": "KINE M14QS"
+      },
+      {
+        "college": "Yuba College",
+        "course": "KINES 9",
+        "title": "Adapted Weight Training and Recreational Activities",
+        "to": "PEDS",
+        "subject_to": "Physical Education Disabled Students",
+        "why": "an adapted physical education course",
+        "part": "PEDS",
+        "new_id": "PEDS M1053"
+      }
+    ],
+    "ELEC M1097": [
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 222.4",
+        "title": "Apprentice Electricians, Fourth Semester",
+        "to": "ELEC",
+        "subject_to": "Electricity",
+        "why": "an electrician apprenticeship course",
+        "part": "ELEC",
+        "new_id": "ELEC M10DU"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 363",
+        "title": "Apprentice Plumbers, HVAC/Refrigeration, Fourth Semester",
+        "to": "PLMB",
+        "subject_to": "Plumbing",
+        "why": "a plumber apprenticeship course",
+        "part": "PLMB",
+        "new_id": "PLMB M1097"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 348",
+        "title": "Apprentice Plumbers, Fourth Semester",
+        "to": "PLMB",
+        "subject_to": "Plumbing",
+        "why": "a plumber apprenticeship course",
+        "part": "PLMB",
+        "new_id": "PLMB M1097"
+      }
+    ],
+    "ELEC M1098": [
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 222.2",
+        "title": "Apprentice Electricians, Second Semester",
+        "to": "ELEC",
+        "subject_to": "Electricity",
+        "why": "an electrician apprenticeship course",
+        "part": "ELEC",
+        "new_id": "ELEC M10DX"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 222.7",
+        "title": "Apprentice Electricians, Seventh Semester",
+        "to": "ELEC",
+        "subject_to": "Electricity",
+        "why": "an electrician apprenticeship course",
+        "part": "ELEC",
+        "new_id": "ELEC M10DX"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 223.1",
+        "title": "Apprentice Electricians, Tenth Semester",
+        "to": "ELEC",
+        "subject_to": "Electricity",
+        "why": "an electrician apprenticeship course",
+        "part": "ELEC",
+        "new_id": "ELEC M10DX"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 361",
+        "title": "Apprentice Plumbers, HVAC/Refrigeration, Second Semester",
+        "to": "PLMB",
+        "subject_to": "Plumbing",
+        "why": "a plumber apprenticeship course",
+        "part": "PLMB",
+        "new_id": "PLMB M1098"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 366",
+        "title": "Apprentice Plumbers, HVAC/Refrigeration, Seventh Semester",
+        "to": "PLMB",
+        "subject_to": "Plumbing",
+        "why": "a plumber apprenticeship course",
+        "part": "PLMB",
+        "new_id": "PLMB M1098"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 369",
+        "title": "Apprentice Plumbers, HVAC/Refrigeration, Tenth Semester",
+        "to": "PLMB",
+        "subject_to": "Plumbing",
+        "why": "a plumber apprenticeship course",
+        "part": "PLMB",
+        "new_id": "PLMB M1098"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 346",
+        "title": "Apprentice Plumbers, Second Semester",
+        "to": "PLMB",
+        "subject_to": "Plumbing",
+        "why": "a plumber apprenticeship course",
+        "part": "PLMB",
+        "new_id": "PLMB M1098"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 356",
+        "title": "Apprentice Plumbers, Seventh Semester",
+        "to": "PLMB",
+        "subject_to": "Plumbing",
+        "why": "a plumber apprenticeship course",
+        "part": "PLMB",
+        "new_id": "PLMB M1098"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 359",
+        "title": "Apprentice Plumbers, Tenth Semester",
+        "to": "PLMB",
+        "subject_to": "Plumbing",
+        "why": "a plumber apprenticeship course",
+        "part": "PLMB",
+        "new_id": "PLMB M1098"
+      }
+    ],
+    "ELEC M1099": [
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 222.3",
+        "title": "Apprentice Electricians, Third Semester",
+        "to": "ELEC",
+        "subject_to": "Electricity",
+        "why": "an electrician apprenticeship course",
+        "part": "ELEC",
+        "new_id": "ELEC M10EB"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 362",
+        "title": "Apprentice Plumbers, HVAC/Refrigeration, Third Semester",
+        "to": "PLMB",
+        "subject_to": "Plumbing",
+        "why": "a plumber apprenticeship course",
+        "part": "PLMB",
+        "new_id": "PLMB M1099"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 347",
+        "title": "Apprentice Plumbers, Third Semester",
+        "to": "PLMB",
+        "subject_to": "Plumbing",
+        "why": "a plumber apprenticeship course",
+        "part": "PLMB",
+        "new_id": "PLMB M1099"
+      }
+    ],
+    "ELEC M9054": [
+      {
+        "college": "Cerritos College",
+        "course": "AED CR9A",
+        "title": "High School English 2A",
+        "to": "ENGL",
+        "subject_to": "English",
+        "why": "a high school English course",
+        "part": "ENGL",
+        "new_id": "ENGL M90FU"
+      },
+      {
+        "college": "Cerritos College",
+        "course": "AED CR5A",
+        "title": "High School Spanish 2A",
+        "to": "SPAN",
+        "subject_to": "Foreign Languages",
+        "why": "a high school Spanish course",
+        "part": "SPAN",
+        "new_id": "SPAN M90AG"
+      },
+      {
+        "college": "Los Angeles Southwest College",
+        "course": "ESL NC 102CE",
+        "title": "ENGLISH AS A SECOND LANGUAGE 2A",
+        "to": "ESLN",
+        "subject_to": "English as a Second Language (ESL): Noncredit",
+        "why": "a noncredit ESL course",
+        "part": "ESLN",
+        "new_id": "ESLN M9054"
+      },
+      {
+        "college": "Pasadena City College",
+        "course": "ESLN 1062A",
+        "title": "English as a Second Language, Level 2A",
+        "to": "ESLN",
+        "subject_to": "English as a Second Language (ESL): Noncredit",
+        "why": "a noncredit ESL course",
+        "part": "ESLN",
+        "new_id": "ESLN M9054"
+      },
+      {
+        "college": "Rio Hondo College",
+        "course": "NBAS 52",
+        "title": "English 2A",
+        "to": "ENGL",
+        "subject_to": "English",
+        "why": "a high school English course",
+        "part": "ENGL",
+        "new_id": "ENGL M90FU"
+      },
+      {
+        "college": "Santiago Canyon College",
+        "course": "HSOTH 505",
+        "title": "Spanish 2A",
+        "to": "SPAN",
+        "subject_to": "Foreign Languages",
+        "why": "a high school Spanish course",
+        "part": "SPAN",
+        "new_id": "SPAN M90AG"
+      }
+    ],
+    "ELEC M9058": [
+      {
+        "college": "Cerritos College",
+        "course": "AED 49.05",
+        "title": "CAHSEE Math B Preparation",
+        "to": "MATH",
+        "subject_to": "Mathematics",
+        "why": "an exit exam math preparation course",
+        "part": "MATH",
+        "new_id": "MATH M90LO"
+      },
+      {
+        "college": "Cerritos College",
+        "course": "AED 49.06",
+        "title": "CAHSEE English Preparation",
+        "to": "ENGL",
+        "subject_to": "English",
+        "why": "an exit exam English preparation course",
+        "part": "ENGL",
+        "new_id": "ENGL M9058"
+      },
+      {
+        "college": "Cerritos College",
+        "course": "AED 49.04",
+        "title": "CAHSEE Math A Preparation",
+        "to": "MATH",
+        "subject_to": "Mathematics",
+        "why": "an exit exam math preparation course",
+        "part": "MATH",
+        "new_id": "MATH M90LO"
+      }
+    ],
+    "FASH M1136": [
+      {
+        "college": "El Camino College",
+        "course": "FASH 1",
+        "title": "Career Opportunities in Fashion",
+        "to": "FASH",
+        "subject_to": "Fashion and Related Technologies",
+        "why": "a fashion careers course",
+        "part": "FASH",
+        "new_id": "FASH M10HE"
+      },
+      {
+        "college": "Santa Ana College",
+        "course": "NUTR 101",
+        "title": "The Food System and Career Opportunities",
+        "to": "FDNT",
+        "subject_to": "Nutritional Science/Dietetics",
+        "why": "a nutrition course (its local subject is Nutrition)",
+        "part": "FDNT",
+        "new_id": "FDNT M1136"
+      }
+    ],
+    "HIST M1128": [
+      {
+        "college": "Mission College",
+        "course": "HIS 20",
+        "title": "History and Geography of California",
+        "to": "HIST",
+        "subject_to": "History",
+        "why": "a California history and geography course",
+        "part": "HIST",
+        "new_id": "HIST M1128"
+      },
+      {
+        "college": "West Valley College",
+        "course": "HIST 20",
+        "title": "History and Geography of California",
+        "to": "HIST",
+        "subject_to": "History",
+        "why": "a California history and geography course",
+        "part": "HIST",
+        "new_id": "HIST M1128"
+      },
+      {
+        "college": "Sierra College",
+        "course": "GEOG 15",
+        "title": "Field Geography - Northern California",
+        "to": "GEOG",
+        "subject_to": "Geography",
+        "why": "a field geography course",
+        "part": "GEOG",
+        "new_id": "GEOG M10CK"
+      }
+    ],
+    "HVAC M1002": [
+      {
+        "college": "San Bernardino Valley College",
+        "course": "ACR 41",
+        "title": "Advanced Custom Auto Interiors",
+        "to": "AUTB",
+        "subject_to": "Auto Body Technology",
+        "why": "custom auto interiors, an auto body course (a different course from the painting ones)",
+        "part": "AUTB",
+        "new_id": "AUTB M1072"
+      },
+      {
+        "college": "San Bernardino Valley College",
+        "course": "ACR 641",
+        "title": "Advanced Custom Auto Interiors",
+        "to": "AUTB",
+        "subject_to": "Auto Body Technology",
+        "why": "custom auto interiors, an auto body course (a different course from the painting ones)",
+        "part": "AUTB",
+        "new_id": "AUTB M1072"
+      },
+      {
+        "college": "Cerritos College",
+        "course": "AB 167",
+        "title": "Automotive Custom Painting",
+        "to": "AUTB",
+        "subject_to": "Auto Body Technology",
+        "why": "an auto custom painting course",
+        "part": "AUTB (custom painting)",
+        "new_id": "AUTB M10DO"
+      },
+      {
+        "college": "College of Marin",
+        "course": "ACRT 202A",
+        "title": "Automotive Paint Three Stage and Custom Painting Fundamentals",
+        "to": "AUTB",
+        "subject_to": "Auto Body Technology",
+        "why": "an auto custom painting course",
+        "part": "AUTB (custom painting)",
+        "new_id": "AUTB M10DO"
+      },
+      {
+        "college": "College of Marin",
+        "course": "ACRT 202C",
+        "title": "Automotive Paint Three-Stage and Custom Painting Repair.",
+        "to": "AUTB",
+        "subject_to": "Auto Body Technology",
+        "why": "an auto custom painting course",
+        "part": "AUTB (custom painting)",
+        "new_id": "AUTB M10DO"
+      },
+      {
+        "college": "College of Marin",
+        "course": "ACRT 202B",
+        "title": "Automotive Paint Three Stage and Custom Painting Troubleshooting",
+        "to": "AUTB",
+        "subject_to": "Auto Body Technology",
+        "why": "an auto custom painting course",
+        "part": "AUTB (custom painting)",
+        "new_id": "AUTB M10DO"
+      },
+      {
+        "college": "City College of San Francisco",
+        "course": "AUTO 207",
+        "title": "Custom Painting",
+        "to": "AUTB",
+        "subject_to": "Auto Body Technology",
+        "why": "an auto custom painting course",
+        "part": "AUTB (custom painting)",
+        "new_id": "AUTB M10DO"
+      },
+      {
+        "college": "City College of San Francisco",
+        "course": "MOTO 63",
+        "title": "Auto-Moto Custom Painting",
+        "to": "AUTB",
+        "subject_to": "Auto Body Technology",
+        "why": "an auto custom painting course",
+        "part": "AUTB (custom painting)",
+        "new_id": "AUTB M10DO"
+      },
+      {
+        "college": "Los Angeles Trade Technical College",
+        "course": "AUTOCOR 248",
+        "title": "Auto Custom Painting",
+        "to": "AUTB",
+        "subject_to": "Auto Body Technology",
+        "why": "an auto custom painting course",
+        "part": "AUTB (custom painting)",
+        "new_id": "AUTB M10DO"
+      }
+    ],
+    "MANU M1016": [
+      {
+        "college": "Los Angeles Pierce College",
+        "course": "A S T 7",
+        "title": "Air Conditioning",
+        "to": "AUTO",
+        "subject_to": "Automotive Technology",
+        "why": "automotive air conditioning (Automotive Service Technology)",
+        "part": "AUTO",
+        "new_id": "AUTO M1322"
+      },
+      {
+        "college": "Sacramento City College",
+        "course": "MET 381",
+        "title": "Air Conditioning",
+        "to": "HVAC",
+        "subject_to": "Air Conditioning, Refrigeration, Heating",
+        "why": "building air conditioning",
+        "part": "HVAC",
+        "new_id": "HVAC M1126"
+      },
+      {
+        "college": "San Joaquin Delta College",
+        "course": "A IND 77M",
+        "title": "Air Conditioning",
+        "to": "MANU",
+        "subject_to": "Manufacturing Technology",
+        "why": "industrial air conditioning",
+        "part": "MANU",
+        "new_id": "MANU M1016"
+      }
+    ],
+    "MATH M1350": [
+      {
+        "college": "Santa Barbara City College",
+        "course": "FS 122",
+        "title": "Gaming and Visual Culture",
+        "to": "FTVE",
+        "subject_to": "Film and Media Studies",
+        "why": "a film studies course",
+        "part": "FTVE",
+        "new_id": "FTVE M11DV"
+      },
+      {
+        "college": "Santa Barbara City College",
+        "course": "MAT 137",
+        "title": "Visual Effects for Film, Television and Gaming",
+        "to": "MULT",
+        "subject_to": "Multimedia",
+        "why": "a multimedia visual effects course",
+        "part": "MULT",
+        "new_id": "MULT M1350"
+      }
+    ],
+    "MUSI M1586": [
+      {
+        "college": "Fresno City College",
+        "course": "DANCE 81",
+        "title": "Fall Applied Dance Choreography Masterclass",
+        "to": "DANC",
+        "subject_to": "Dance",
+        "why": "a dance masterclass",
+        "part": "DANC",
+        "new_id": "DANC M1586"
+      },
+      {
+        "college": "Fresno City College",
+        "course": "DANCE 91",
+        "title": "Spring Applied Dance Choreography Masterclass",
+        "to": "DANC",
+        "subject_to": "Dance",
+        "why": "a dance masterclass",
+        "part": "DANC",
+        "new_id": "DANC M1586"
+      },
+      {
+        "college": "Fresno City College",
+        "course": "MUS 80C",
+        "title": "Applied Music Masterclass C",
+        "to": "MUSI",
+        "subject_to": "Music",
+        "why": "a music masterclass",
+        "part": "MUSI",
+        "new_id": "MUSI M10NI"
+      },
+      {
+        "college": "Fresno City College",
+        "course": "MUS 80D",
+        "title": "Applied Music Masterclass D",
+        "to": "MUSI",
+        "subject_to": "Music",
+        "why": "a music masterclass",
+        "part": "MUSI",
+        "new_id": "MUSI M10NI"
+      },
+      {
+        "college": "Fresno City College",
+        "course": "MUS 80A",
+        "title": "Applied Music Masterclass A",
+        "to": "MUSI",
+        "subject_to": "Music",
+        "why": "a music masterclass",
+        "part": "MUSI",
+        "new_id": "MUSI M10NI"
+      }
+    ],
+    "EDUC M1056": [
+      {
+        "college": "San Joaquin Delta College",
+        "course": "PETHEORY 44B",
+        "title": "Advanced Theory of Soccer",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "soccer theory; ATHL instead if it serves the intercollegiate team",
+        "part": "KINE",
+        "new_id": "KINE M2026"
+      },
+      {
+        "college": "Glendale Community College",
+        "course": "KIN 229",
+        "title": "Advanced Soccer Theory",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "soccer theory; ATHL instead if it serves the intercollegiate team",
+        "part": "KINE",
+        "new_id": "KINE M2026"
+      }
+    ],
+    "EDUC M1058": [
+      {
+        "college": "Feather River College",
+        "course": "ORL 148",
+        "title": "Intermediate Alpine Skiing",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2027"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 129B",
+        "title": "Alpine Skiing: Intermediate",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2027"
+      }
+    ],
+    "EDUC M1062": [
+      {
+        "college": "Feather River College",
+        "course": "ORL 145",
+        "title": "INTERMEDIATE BACKCOUNTRY SKI AND SNOWBOARD",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2028"
+      },
+      {
+        "college": "Feather River College",
+        "course": "ORL 144",
+        "title": "Backcountry Ski and Snowboard",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2028"
+      }
+    ],
+    "ELEC M9003": [
+      {
+        "college": "Cerritos College",
+        "course": "AED CR8",
+        "title": "High School Spanish 1",
+        "to": "SPAN",
+        "subject_to": "Foreign Languages",
+        "why": "high school Spanish",
+        "part": "SPAN",
+        "new_id": "SPAN M9011"
+      },
+      {
+        "college": "Compton College",
+        "course": "HSED 14",
+        "title": "High School Spanish 1",
+        "to": "SPAN",
+        "subject_to": "Foreign Languages",
+        "why": "high school Spanish",
+        "part": "SPAN",
+        "new_id": "SPAN M9011"
+      },
+      {
+        "college": "Mt. San Antonio College",
+        "course": "BSHS SPN1",
+        "title": "High School Spanish 1",
+        "to": "SPAN",
+        "subject_to": "Foreign Languages",
+        "why": "high school Spanish",
+        "part": "SPAN",
+        "new_id": "SPAN M9011"
+      }
+    ],
+    "ELEC M9007": [
+      {
+        "college": "Cerritos College",
+        "course": "AED CR5",
+        "title": "High School Spanish 2",
+        "to": "SPAN",
+        "subject_to": "Foreign Languages",
+        "why": "high school Spanish",
+        "part": "SPAN",
+        "new_id": "SPAN M9012"
+      },
+      {
+        "college": "Compton College",
+        "course": "HSED 15",
+        "title": "High School Spanish 2",
+        "to": "SPAN",
+        "subject_to": "Foreign Languages",
+        "why": "high school Spanish",
+        "part": "SPAN",
+        "new_id": "SPAN M9012"
+      },
+      {
+        "college": "Mt. San Antonio College",
+        "course": "BSHS SPN2",
+        "title": "High School Spanish 2",
+        "to": "SPAN",
+        "subject_to": "Foreign Languages",
+        "why": "high school Spanish",
+        "part": "SPAN",
+        "new_id": "SPAN M9012"
+      }
+    ],
+    "ELEC M9008": [
+      {
+        "college": "Cerritos College",
+        "course": "AED 10.07",
+        "title": "Fitness For Older Adults",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M9029"
+      },
+      {
+        "college": "Mission College",
+        "course": "NCO 3905",
+        "title": "Fitness for Older Adults",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M9029"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "LL 507",
+        "title": "Fitness for Older Adults",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M9029"
+      }
+    ],
+    "ETHS M1249": [
+      {
+        "college": "Grossmont College",
+        "course": "ES 037C",
+        "title": "Advanced Springboard Diving",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2029"
+      },
+      {
+        "college": "San Diego Mesa College",
+        "course": "EXSC 160C",
+        "title": "Springboard Diving III",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2029"
+      }
+    ],
+    "ETHS M1250": [
+      {
+        "college": "Grossmont College",
+        "course": "ES 017C",
+        "title": "Advanced Trail Hiking",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2030"
+      },
+      {
+        "college": "Cypress College ",
+        "course": "KIN 150CC",
+        "title": "Trail Hiking - Advanced",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2030"
+      }
+    ],
+    "ETHS M1251": [
+      {
+        "college": "Fullerton College",
+        "course": "PE 220 F",
+        "title": "Intercollegiate Lacrosse - Women",
+        "to": "ATHL",
+        "subject_to": "Kinesiology",
+        "why": "intercollegiate lacrosse, an athletics course",
+        "part": "ATHL",
+        "new_id": "ATHL M1458"
+      },
+      {
+        "college": "Grossmont College",
+        "course": "ES 235",
+        "title": "Advanced Techniques and Strategies of Intercollegiate Lacrosse",
+        "to": "ATHL",
+        "subject_to": "Kinesiology",
+        "why": "intercollegiate lacrosse, an athletics course",
+        "part": "ATHL",
+        "new_id": "ATHL M1458"
+      },
+      {
+        "college": "Grossmont College",
+        "course": "ES 236",
+        "title": "Intercollegiate Lacrosse",
+        "to": "ATHL",
+        "subject_to": "Kinesiology",
+        "why": "intercollegiate lacrosse, an athletics course",
+        "part": "ATHL",
+        "new_id": "ATHL M1458"
+      }
+    ],
+    "ETHS M1272": [
+      {
+        "college": "Grossmont College",
+        "course": "ES 017A",
+        "title": "Beginning Trail Hiking",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2031"
+      },
+      {
+        "college": "Cypress College ",
+        "course": "KIN 150AC",
+        "title": "Trail Hiking-Beginning",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2031"
+      }
+    ],
+    "ETHS M1284": [
+      {
+        "college": "Grossmont College",
+        "course": "ES 017B",
+        "title": "Intermediate Trail Hiking",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2032"
+      },
+      {
+        "college": "Cypress College ",
+        "course": "KIN 150BC",
+        "title": "Trail Hiking - Intermediate",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2032"
+      }
+    ],
+    "FCSH M1018": [
+      {
+        "college": "College of the Desert",
+        "course": "GOLF 44",
+        "title": "Golf Player Development",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2033"
+      },
+      {
+        "college": "Santa Monica College",
+        "course": "KIN PE 25D",
+        "title": "Golf Player Development",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2033"
+      }
+    ],
+    "FCSH M1033": [
+      {
+        "college": "College of the Desert",
+        "course": "GOLF 29",
+        "title": "Methods Of Teaching Golf",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2034"
+      },
+      {
+        "college": "College of the Desert",
+        "course": "BUSINESS 29",
+        "title": "Methods of Teaching Golf",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2034"
+      }
+    ],
+    "FDNT M1013": [
+      {
+        "college": "Modesto Junior College",
+        "course": "PLSC 250",
+        "title": "Plant Nutrition and Fertilizer",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "plant nutrition, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1033"
+      },
+      {
+        "college": "San Joaquin Delta College",
+        "course": "PLANT 31",
+        "title": "Plant Nutrition and Fertilizer",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "plant nutrition, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1033"
+      }
+    ],
+    "FDNT M1014": [
+      {
+        "college": "Allan Hancock College",
+        "course": "AG 315",
+        "title": "Fertilizers and Plant Nutrition",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "plant nutrition, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1034"
+      },
+      {
+        "college": "Allan Hancock College",
+        "course": "VEN 315",
+        "title": "Fertilizers and Plant Nutrition",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "plant nutrition, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1034"
+      },
+      {
+        "college": "Butte College",
+        "course": "AGS 51",
+        "title": "Fertilizers and Plant Nutrition",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "plant nutrition, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1034"
+      },
+      {
+        "college": "Hartnell College",
+        "course": "ABT 98",
+        "title": "Fertilizers and Plant Nutrition",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "plant nutrition, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1034"
+      },
+      {
+        "college": "Woodland Community College",
+        "course": "PLSCI 21",
+        "title": "Fertilizers and Plant Nutrition",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "plant nutrition, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1034"
+      },
+      {
+        "college": "Allan Hancock College",
+        "course": "AG 126",
+        "title": "Fertilizers & Plant Nutrition",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "plant nutrition, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1034"
+      },
+      {
+        "college": "Allan Hancock College",
+        "course": "VEN 126",
+        "title": "Fertilizers & Plant Nutrition",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "plant nutrition, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1034"
+      }
+    ],
+    "POLS M1090": [
+      {
+        "college": "Woodland Community College",
+        "course": "PLSCI 25",
+        "title": "Field and Vegetable Crops",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "field and vegetable crops, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1090"
+      },
+      {
+        "college": "Modesto Junior College",
+        "course": "PLSC 205",
+        "title": "Field Crops",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "field and vegetable crops, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1090"
+      },
+      {
+        "college": "Modesto Junior College",
+        "course": "PLSC 215",
+        "title": "Vegetable Crops",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "field and vegetable crops, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1090"
+      }
+    ],
+    "WELD M1124": [
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 129D",
+        "title": "PSIA or AASI Level 1 Exam Prep",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2035"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 129E",
+        "title": "PSIA or AASI Level 1 Exam",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2035"
+      }
+    ],
+    "WELD M1132": [
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 125C",
+        "title": "Backcountry Skiing and Snowboarding: Advanced",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2036"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 126C",
+        "title": "Backcountry Skiing & Snowboarding: Multi-Day",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2036"
+      }
+    ],
+    "WELD M1136": [
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 145C",
+        "title": "Avalanche: A3 Level 2",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2037"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 144C",
+        "title": "Avalanche: AIARE Level 2",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2037"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 145B",
+        "title": "Avalanche: A3 Companion Rescue",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2037"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 144B",
+        "title": "Avalanche: AIARE Companion Rescue",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2037"
+      }
+    ],
+    "WELD M1139": [
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 123C",
+        "title": "AMGA Single Pitch Instructor Assessment",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2038"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 123BC",
+        "title": "AMGA Single Pitch Instructor Course",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2038"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 123B",
+        "title": "Single Pitch Instructor",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2038"
+      }
+    ],
+    "WELD M1153": [
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 109AA",
+        "title": "Partner Rescue: Base Site (Bay Area)",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2039"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 109BA",
+        "title": "Partner Rescue: Top Site (Bay Area)",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2039"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 109A",
+        "title": "Partner Rescue: Base Site (Tahoe)",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2039"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 109B",
+        "title": "Partner Rescue: Top Site (Tahoe)",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2039"
+      }
+    ],
+    "WELD M1154": [
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 108BA",
+        "title": "Rock Climbing: Sport Lead (Bay Area)",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2040"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 108CA",
+        "title": "Rock Climbing: Traditional Lead (Bay Area)",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2040"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 108DA",
+        "title": "Rock Climbing: Multi-Pitch Systems (Bay Area)",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2040"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 108B",
+        "title": "Rock Climbing: Sport Lead (Tahoe)",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2040"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 108C",
+        "title": "Rock Climbing: Traditional Lead (Tahoe)",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2040"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 120D",
+        "title": "Rock Climbing Movement",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2040"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 108D",
+        "title": "Rock Climbing: Multi-Pitch Systems (Tahoe)",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2040"
+      }
+    ],
+    "WELD M1157": [
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 125A",
+        "title": "Backcountry Skiing and Snowboarding: Beginning",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2041"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 126B",
+        "title": "Backcountry Snowboarding: Beginning",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2041"
+      }
+    ],
+    "WELD M1160": [
+      {
+        "college": "Ohlone College",
+        "course": "PE 383A3",
+        "title": "Beginning Kayaking",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2042"
+      },
+      {
+        "college": "Southwestern College",
+        "course": "ES/A 231",
+        "title": "Sea Kayaking I",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2042"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 146A",
+        "title": "Sea Kayaking: Beginning",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2042"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 146B",
+        "title": "Sea Kayaking: Camping",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2042"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 146C",
+        "title": "Sea Kayaking: Multi-Day",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2042"
+      }
+    ],
+    "WELD M1175": [
+      {
+        "college": "Feather River College",
+        "course": "ORL 153",
+        "title": "Intermediate Whitewater Raft Guide",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2043"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 140D",
+        "title": "Whitewater: Guide Assessment",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2043"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 140C",
+        "title": "Whitewater: Guide School",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2043"
+      }
+    ],
+    "WELD M1176": [
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 129AB",
+        "title": "Ski or Snowboard Instructor Intermediate",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2044"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 129AC",
+        "title": "Ski or Snowboard Instructor Preparation",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2044"
+      }
+    ]
+  },
+  "pointers": [
+    {
+      "course_id": "ARTH M10AT",
+      "op": "delete",
+      "before": "ARTH M1035",
+      "after": null,
+      "card": "ARTH M1035",
+      "discipline": "Art History",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "ARHI M10AA",
+      "op": "update",
+      "before": "ARTH M1620",
+      "after": "ARTH M10CC",
+      "card": "ARTH M1620",
+      "discipline": "Art History",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "ARTH M10CC",
+      "op": "delete",
+      "before": "ARTH M1620",
+      "after": null,
+      "card": "ARTH M1620",
+      "discipline": "Art History",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "ARTS M10RR",
+      "op": "update",
+      "before": "ARTH M1620",
+      "after": "ARTH M10CC",
+      "card": "ARTH M1620",
+      "discipline": "Art History",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "DANC M1012",
+      "op": "delete",
+      "before": "ARTS M1011",
+      "after": null,
+      "card": "ARTS M1011",
+      "discipline": "Dance",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "DANC M10DJ",
+      "op": "update",
+      "before": "ARTS M1011",
+      "after": "DANC M1012",
+      "card": "ARTS M1011",
+      "discipline": "Dance",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "MUSI M10DV",
+      "op": "delete",
+      "before": "ARTS M1011",
+      "after": null,
+      "card": "ARTS M1011",
+      "discipline": "Music",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "MUSI M10DX",
+      "op": "update",
+      "before": "ARTS M1011",
+      "after": "MUSI M10DV",
+      "card": "ARTS M1011",
+      "discipline": "Music",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "MUSI M10DY",
+      "op": "update",
+      "before": "ARTS M1011",
+      "after": "MUSI M10DV",
+      "card": "ARTS M1011",
+      "discipline": "Music",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "PHOT M10BC",
+      "op": "delete",
+      "before": "ARTS M1011",
+      "after": null,
+      "card": "ARTS M1011",
+      "discipline": "Photography",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "THTR M10DC",
+      "op": "delete",
+      "before": "ARTS M1011",
+      "after": null,
+      "card": "ARTS M1011",
+      "discipline": "Drama/Theater Arts",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "ETHS M1100",
+      "op": "delete",
+      "before": "ARTS M1075",
+      "after": null,
+      "card": "ARTS M1075",
+      "discipline": "Music",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "THTR M11JR",
+      "op": "delete",
+      "before": "ARTS M1075",
+      "after": null,
+      "card": "ARTS M1075",
+      "discipline": "Drama/Theater Arts",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "ARTS M10BM",
+      "op": "delete",
+      "before": "ARTS M1520",
+      "after": null,
+      "card": "ARTS M1520",
+      "discipline": "Art",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "ARTS M10RJ",
+      "op": "delete",
+      "before": "ARTS M1604",
+      "after": null,
+      "card": "ARTS M1604",
+      "discipline": "Art",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "PHSC M10EL",
+      "op": "update",
+      "before": "CHEM M1088",
+      "after": "PHYS M10EQ",
+      "card": "CHEM M1088",
+      "discipline": "Physics/Astronomy",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "PHYS M10EQ",
+      "op": "delete",
+      "before": "CHEM M1088",
+      "after": null,
+      "card": "CHEM M1088",
+      "discipline": "Physics/Astronomy",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "PHYS M10ER",
+      "op": "update",
+      "before": "CHEM M1088",
+      "after": "PHYS M10EQ",
+      "card": "CHEM M1088",
+      "discipline": "Physics/Astronomy",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "PHYS M10ES",
+      "op": "update",
+      "before": "CHEM M1088",
+      "after": "PHYS M10EQ",
+      "card": "CHEM M1088",
+      "discipline": "Physics/Astronomy",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "EDUC M10AI",
+      "op": "delete",
+      "before": "EDUC M1053",
+      "after": null,
+      "card": "EDUC M1053",
+      "discipline": "Kinesiology",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "ELEC M10DU",
+      "op": "delete",
+      "before": "ELEC M1097",
+      "after": null,
+      "card": "ELEC M1097",
+      "discipline": "Electricity",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "ELEC M10DX",
+      "op": "delete",
+      "before": "ELEC M1098",
+      "after": null,
+      "card": "ELEC M1098",
+      "discipline": "Electricity",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "ELEC M10DY",
+      "op": "update",
+      "before": "ELEC M1098",
+      "after": "ELEC M10DX",
+      "card": "ELEC M1098",
+      "discipline": "Electricity",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "ELEC M10EA",
+      "op": "update",
+      "before": "ELEC M1098",
+      "after": "ELEC M10DX",
+      "card": "ELEC M1098",
+      "discipline": "Electricity",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "ELEC M10EB",
+      "op": "delete",
+      "before": "ELEC M1099",
+      "after": null,
+      "card": "ELEC M1099",
+      "discipline": "Electricity",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "ELEC M90AF",
+      "op": "delete",
+      "before": "ELEC M9054",
+      "after": null,
+      "card": "ELEC M9054",
+      "discipline": "English",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "IDST M90EO",
+      "op": "update",
+      "before": "ELEC M9054",
+      "after": "ELEC M90AF",
+      "card": "ELEC M9054",
+      "discipline": "English",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "ELEC M90AG",
+      "op": "update",
+      "before": "ELEC M9054",
+      "after": "SPAN M90AG",
+      "card": "ELEC M9054",
+      "discipline": "Foreign Languages",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "SPAN M90AG",
+      "op": "delete",
+      "before": "ELEC M9054",
+      "after": null,
+      "card": "ELEC M9054",
+      "discipline": "Foreign Languages",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "ELEC M90BH",
+      "op": "delete",
+      "before": "ELEC M9058",
+      "after": null,
+      "card": "ELEC M9058",
+      "discipline": "Mathematics",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "ELEC M90CD",
+      "op": "update",
+      "before": "ELEC M9058",
+      "after": "ELEC M90BH",
+      "card": "ELEC M9058",
+      "discipline": "Mathematics",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "FASH M10HE",
+      "op": "delete",
+      "before": "FASH M1136",
+      "after": null,
+      "card": "FASH M1136",
+      "discipline": "Fashion and Related Technologies",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "GEOG M10CK",
+      "op": "delete",
+      "before": "HIST M1128",
+      "after": null,
+      "card": "HIST M1128",
+      "discipline": "Geography",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "AUTB M10DO",
+      "op": "delete",
+      "before": "HVAC M1002",
+      "after": null,
+      "card": "HVAC M1002",
+      "discipline": "Auto Body Technology",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "AUTO M10RP",
+      "op": "update",
+      "before": "HVAC M1002",
+      "after": "AUTB M10DO",
+      "card": "HVAC M1002",
+      "discipline": "Auto Body Technology",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "AUTO M10RQ",
+      "op": "update",
+      "before": "HVAC M1002",
+      "after": "AUTB M10DO",
+      "card": "HVAC M1002",
+      "discipline": "Auto Body Technology",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "AUTO M10RR",
+      "op": "update",
+      "before": "HVAC M1002",
+      "after": "AUTB M10DO",
+      "card": "HVAC M1002",
+      "discipline": "Auto Body Technology",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "AUTO M11EQ",
+      "op": "update",
+      "before": "HVAC M1002",
+      "after": "AUTB M10DO",
+      "card": "HVAC M1002",
+      "discipline": "Auto Body Technology",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "INDT M10HW",
+      "op": "update",
+      "before": "HVAC M1002",
+      "after": "AUTB M10DO",
+      "card": "HVAC M1002",
+      "discipline": "Auto Body Technology",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "INDT M10HX",
+      "op": "update",
+      "before": "HVAC M1002",
+      "after": "AUTB M10DO",
+      "card": "HVAC M1002",
+      "discipline": "Auto Body Technology",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "FIRE M11DV",
+      "op": "delete",
+      "before": "MATH M1350",
+      "after": null,
+      "card": "MATH M1350",
+      "discipline": "Film and Media Studies",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "MUSI M10NI",
+      "op": "delete",
+      "before": "MUSI M1586",
+      "after": null,
+      "card": "MUSI M1586",
+      "discipline": "Music",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "MUSI M10NN",
+      "op": "update",
+      "before": "MUSI M1586",
+      "after": "MUSI M10NI",
+      "card": "MUSI M1586",
+      "discipline": "Music",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "MUSI M10OR",
+      "op": "update",
+      "before": "MUSI M1586",
+      "after": "MUSI M10NI",
+      "card": "MUSI M1586",
+      "discipline": "Music",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    }
+  ],
+  "held_pointers": [],
+  "title_fixes": [
+    {
+      "course_id": "ARTS M1011",
+      "before": "Interpretation of 20TH Century Piano Music",
+      "after_shows": "Art of the 20TH Century",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "ARTS M1075",
+      "before": "Race and Ethnicity in American Music",
+      "after_shows": "Race and Ethnicity in American Art",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "CHEM M1088",
+      "before": "Introduction to Physics for Scientists and Engineers",
+      "after_shows": "Essential Math Skills for Engineers and Scientists",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "HIST M1128",
+      "before": "Field Geography - Northern California",
+      "after_shows": "History and Geography of California",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    {
+      "course_id": "HVAC M1002",
+      "before": "Automotive Paint Three Stage and Custom Painting Troubleshooting",
+      "after_shows": "Advanced Custom Auto Interiors",
+      "reviewer_email": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    }
+  ],
+  "cross_lists": [],
+  "gapfilled": [
+    {
+      "old_id": "ARTH M1035",
+      "wanted": "DANC M1035",
+      "new_id": "DANC M1516",
+      "why": "ARTH M1035 -> DANC (misfile-split)"
+    },
+    {
+      "old_id": "ARTH M1620",
+      "wanted": "MUSI M1620",
+      "new_id": "MUSI M1652",
+      "why": "ARTH M1620 -> MUSI (misfile-split)"
+    },
+    {
+      "old_id": "ETHS M1100",
+      "wanted": "MUSI M1100",
+      "new_id": "MUSI M1653",
+      "why": "ETHS M1100 -> MUSI (misfile-split)"
+    },
+    {
+      "old_id": "CHEM M1088",
+      "wanted": "MATH M1088",
+      "new_id": "MATH M1363",
+      "why": "CHEM M1088 -> MATH (misfile-split)"
+    },
+    {
+      "old_id": "EDUC M10AI",
+      "wanted": "KINE M10AI",
+      "new_id": "KINE M14QS",
+      "why": "EDUC M10AI -> KINE (misfile-split)"
+    },
+    {
+      "old_id": "ELEC M90AF",
+      "wanted": "ENGL M90AF",
+      "new_id": "ENGL M90FU",
+      "why": "ELEC M90AF -> ENGL (misfile-split)"
+    },
+    {
+      "old_id": "ELEC M90BH",
+      "wanted": "MATH M90BH",
+      "new_id": "MATH M90LO",
+      "why": "ELEC M90BH -> MATH (misfile-split)"
+    },
+    {
+      "old_id": "HVAC M1002",
+      "wanted": "AUTB M1002",
+      "new_id": "AUTB M1072",
+      "why": "HVAC M1002 -> AUTB (misfile-split)"
+    },
+    {
+      "old_id": "MANU M1016",
+      "wanted": "AUTO M1016",
+      "new_id": "AUTO M1322",
+      "why": "MANU M1016 -> AUTO (misfile-split)"
+    },
+    {
+      "old_id": "MANU M1016",
+      "wanted": "HVAC M1016",
+      "new_id": "HVAC M1126",
+      "why": "MANU M1016 -> HVAC (misfile-split)"
+    },
+    {
+      "old_id": "EDUC M1056",
+      "wanted": "KINE M1056",
+      "new_id": "KINE M2026",
+      "why": "EDUC M1056 -> KINE (misfile-split) (continuation band 2)"
+    },
+    {
+      "old_id": "EDUC M1058",
+      "wanted": "KINE M1058",
+      "new_id": "KINE M2027",
+      "why": "EDUC M1058 -> KINE (misfile-split) (continuation band 2)"
+    },
+    {
+      "old_id": "EDUC M1062",
+      "wanted": "KINE M1062",
+      "new_id": "KINE M2028",
+      "why": "EDUC M1062 -> KINE (misfile-split) (continuation band 2)"
+    },
+    {
+      "old_id": "ELEC M9003",
+      "wanted": "SPAN M9003",
+      "new_id": "SPAN M9011",
+      "why": "ELEC M9003 -> SPAN (misfile-split)"
+    },
+    {
+      "old_id": "ELEC M9007",
+      "wanted": "SPAN M9007",
+      "new_id": "SPAN M9012",
+      "why": "ELEC M9007 -> SPAN (misfile-split)"
+    },
+    {
+      "old_id": "ELEC M9008",
+      "wanted": "KINE M9008",
+      "new_id": "KINE M9029",
+      "why": "ELEC M9008 -> KINE (misfile-split)"
+    },
+    {
+      "old_id": "ETHS M1249",
+      "wanted": "KINE M1249",
+      "new_id": "KINE M2029",
+      "why": "ETHS M1249 -> KINE (misfile-split) (continuation band 2)"
+    },
+    {
+      "old_id": "ETHS M1250",
+      "wanted": "KINE M1250",
+      "new_id": "KINE M2030",
+      "why": "ETHS M1250 -> KINE (misfile-split) (continuation band 2)"
+    },
+    {
+      "old_id": "ETHS M1251",
+      "wanted": "ATHL M1251",
+      "new_id": "ATHL M1458",
+      "why": "ETHS M1251 -> ATHL (misfile-split)"
+    },
+    {
+      "old_id": "ETHS M1272",
+      "wanted": "KINE M1272",
+      "new_id": "KINE M2031",
+      "why": "ETHS M1272 -> KINE (misfile-split) (continuation band 2)"
+    },
+    {
+      "old_id": "ETHS M1284",
+      "wanted": "KINE M1284",
+      "new_id": "KINE M2032",
+      "why": "ETHS M1284 -> KINE (misfile-split) (continuation band 2)"
+    },
+    {
+      "old_id": "FCSH M1018",
+      "wanted": "KINE M1018",
+      "new_id": "KINE M2033",
+      "why": "FCSH M1018 -> KINE (misfile-split) (continuation band 2)"
+    },
+    {
+      "old_id": "FCSH M1033",
+      "wanted": "KINE M1033",
+      "new_id": "KINE M2034",
+      "why": "FCSH M1033 -> KINE (misfile-split) (continuation band 2)"
+    },
+    {
+      "old_id": "FDNT M1013",
+      "wanted": "AGPS M1013",
+      "new_id": "AGPS M1033",
+      "why": "FDNT M1013 -> AGPS (misfile-split)"
+    },
+    {
+      "old_id": "FDNT M1014",
+      "wanted": "AGPS M1014",
+      "new_id": "AGPS M1034",
+      "why": "FDNT M1014 -> AGPS (misfile-split)"
+    },
+    {
+      "old_id": "WELD M1124",
+      "wanted": "KINE M1124",
+      "new_id": "KINE M2035",
+      "why": "WELD M1124 -> KINE (misfile-split) (continuation band 2)"
+    },
+    {
+      "old_id": "WELD M1132",
+      "wanted": "KINE M1132",
+      "new_id": "KINE M2036",
+      "why": "WELD M1132 -> KINE (misfile-split) (continuation band 2)"
+    },
+    {
+      "old_id": "WELD M1136",
+      "wanted": "KINE M1136",
+      "new_id": "KINE M2037",
+      "why": "WELD M1136 -> KINE (misfile-split) (continuation band 2)"
+    },
+    {
+      "old_id": "WELD M1139",
+      "wanted": "KINE M1139",
+      "new_id": "KINE M2038",
+      "why": "WELD M1139 -> KINE (misfile-split) (continuation band 2)"
+    },
+    {
+      "old_id": "WELD M1153",
+      "wanted": "KINE M1153",
+      "new_id": "KINE M2039",
+      "why": "WELD M1153 -> KINE (misfile-split) (continuation band 2)"
+    },
+    {
+      "old_id": "WELD M1154",
+      "wanted": "KINE M1154",
+      "new_id": "KINE M2040",
+      "why": "WELD M1154 -> KINE (misfile-split) (continuation band 2)"
+    },
+    {
+      "old_id": "WELD M1157",
+      "wanted": "KINE M1157",
+      "new_id": "KINE M2041",
+      "why": "WELD M1157 -> KINE (misfile-split) (continuation band 2)"
+    },
+    {
+      "old_id": "WELD M1160",
+      "wanted": "KINE M1160",
+      "new_id": "KINE M2042",
+      "why": "WELD M1160 -> KINE (misfile-split) (continuation band 2)"
+    },
+    {
+      "old_id": "WELD M1175",
+      "wanted": "KINE M1175",
+      "new_id": "KINE M2043",
+      "why": "WELD M1175 -> KINE (misfile-split) (continuation band 2)"
+    },
+    {
+      "old_id": "WELD M1176",
+      "wanted": "KINE M1176",
+      "new_id": "KINE M2044",
+      "why": "WELD M1176 -> KINE (misfile-split) (continuation band 2)"
+    }
+  ],
+  "validation": {
+    "V0_groups_stand": {
+      "pass": true,
+      "problems": []
+    },
+    "P0_not_applied": {
+      "pass": true,
+      "stamped_from": []
+    },
+    "V1_list_matches_the_card": {
+      "pass": true,
+      "problems": []
+    },
+    "V1b_cards_merged_in_do_not_straddle": {
+      "pass": true,
+      "problems": []
+    },
+    "V2_new_ids_unique_and_free": {
+      "pass": true,
+      "new_ids": [
+        "AGPS M1033",
+        "AGPS M1034",
+        "AGPS M1090",
+        "ATHL M1458",
+        "AUTB M1072",
+        "AUTO M1322",
+        "DANC M1516",
+        "DANC M1586",
+        "DANC M1604",
+        "ENGL M9058",
+        "ENGL M90FU",
+        "ESLN M9054",
+        "FDNT M1136",
+        "FTVE M11DV",
+        "HVAC M1126",
+        "KINE M14QS",
+        "KINE M2026",
+        "KINE M2027",
+        "KINE M2028",
+        "KINE M2029",
+        "KINE M2030",
+        "KINE M2031",
+        "KINE M2032",
+        "KINE M2033",
+        "KINE M2034",
+        "KINE M2035",
+        "KINE M2036",
+        "KINE M2037",
+        "KINE M2038",
+        "KINE M2039",
+        "KINE M2040",
+        "KINE M2041",
+        "KINE M2042",
+        "KINE M2043",
+        "KINE M2044",
+        "KINE M9029",
+        "MATH M1363",
+        "MATH M90LO",
+        "MULT M1350",
+        "MUSI M1652",
+        "MUSI M1653",
+        "PEDS M1053",
+        "PLMB M1097",
+        "PLMB M1098",
+        "PLMB M1099",
+        "SPAN M9011",
+        "SPAN M9012",
+        "THTR M1520"
+      ]
+    },
+    "V3_code_follows_the_part": {
+      "pass": true
+    },
+    "V4_no_discipline_row_on_a_moving_hub": {
+      "pass": true,
+      "ids": []
+    },
+    "V5_no_persons_pointer": {
+      "pass": true,
+      "held": []
+    },
+    "V6_each_part_lands_whole": {
+      "pass": true,
+      "problems": []
+    },
+    "V7_no_persons_title": {
+      "pass": true,
+      "held": []
+    },
+    "P1_matches_receipt": {
+      "pass": true
+    },
+    "P3_fresh_read": {
+      "pass": true,
+      "entries": 161,
+      "missing_live": [],
+      "live_only": [],
+      "differ": []
+    },
+    "A1_member_rows_conserved": {
+      "pass": true,
+      "before": 63852,
+      "after": 63852
+    },
+    "A2_records_added": {
+      "pass": true,
+      "added": 2
+    },
+    "A3_nothing_left_on_an_old_id": {
+      "pass": true,
+      "left": []
+    },
+    "A4_discipline_follows_the_code": {
+      "pass": true
+    }
+  },
+  "applied": {
+    "at": "2026-12-21",
+    "counts": {
+      "records_added": 2,
+      "members_moved": 2,
+      "pointers_delete": 23,
+      "pointers_update": 21,
+      "courses": 42,
+      "singletons": 4,
+      "pointers": 79,
+      "curation_keys": 33
+    }
+  }
+}

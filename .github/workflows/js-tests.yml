@@ -2721,6 +2721,11 @@ jobs:
       - name: ETHS re-mint guard (kb/_eths_remint.py)
         if: matrix.shard == 5
         run: python3 tests/eths_remint_test.py
+      # The misfile split (re-mint step 5, S850): every course the S849 split list places lands on a card of its
+      # placed code, no kept card shows a title of a course that left, the held groups stand, the receipt is applied.
+      - name: Misfile split apply guard (kb/_misfile_split_apply.py)
+        if: matrix.shard == 5
+        run: python3 tests/misfile_split_apply_test.py
       # The stray-code re-mint dry run (S733) — r-no-mid-on-a-stray-code-sam-2026-11-25:
       # only the rescore's High and Medium local subjects in scope, a mixed-scope id
       # held, a pointer across the line held, the dry run writing only its out dir.

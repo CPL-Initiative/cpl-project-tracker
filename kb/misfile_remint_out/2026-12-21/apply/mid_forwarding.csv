@@ -1,0 +1,72 @@
+old_mid,new_mid,reason,date
+ARTH M1035,DANC M1516,misfile-split: ARTH -> DANC,2026-12-21
+ARTH M1620,MUSI M1652,misfile-split: ARTH -> MUSI,2026-12-21
+ARTS M1520,THTR M1520,misfile-split: ARTS -> THTR,2026-12-21
+ARTS M1604,DANC M1604,misfile-split: ARTS -> DANC,2026-12-21
+CHEM M1088,MATH M1363,misfile-split: CHEM -> MATH,2026-12-21
+EDUC M1053,PEDS M1053,misfile-split: EDUC -> PEDS,2026-12-21
+EDUC M1056,KINE M2026,misfile-split: EDUC -> KINE,2026-12-21
+EDUC M1058,KINE M2027,misfile-split: EDUC -> KINE,2026-12-21
+EDUC M1062,KINE M2028,misfile-split: EDUC -> KINE,2026-12-21
+EDUC M10AI,KINE M14QS,misfile-split: EDUC -> KINE,2026-12-21
+ELEC M1097,PLMB M1097,misfile-split: ELEC -> PLMB,2026-12-21
+ELEC M1098,PLMB M1098,misfile-split: ELEC -> PLMB,2026-12-21
+ELEC M1099,PLMB M1099,misfile-split: ELEC -> PLMB,2026-12-21
+ELEC M9003,SPAN M9011,misfile-split: ELEC -> SPAN,2026-12-21
+ELEC M9007,SPAN M9012,misfile-split: ELEC -> SPAN,2026-12-21
+ELEC M9008,KINE M9029,misfile-split: ELEC -> KINE,2026-12-21
+ELEC M9054,ESLN M9054,misfile-split: ELEC -> ESLN,2026-12-21
+ELEC M9058,ENGL M9058,misfile-split: ELEC -> ENGL,2026-12-21
+ELEC M90AF,ENGL M90FU,misfile-split: ELEC -> ENGL,2026-12-21
+ELEC M90BH,MATH M90LO,misfile-split: ELEC -> MATH,2026-12-21
+ETHS M1100,MUSI M1653,misfile-split: ETHS -> MUSI,2026-12-21
+ETHS M1249,KINE M2029,misfile-split: ETHS -> KINE,2026-12-21
+ETHS M1250,KINE M2030,misfile-split: ETHS -> KINE,2026-12-21
+ETHS M1251,ATHL M1458,misfile-split: ETHS -> ATHL,2026-12-21
+ETHS M1272,KINE M2031,misfile-split: ETHS -> KINE,2026-12-21
+ETHS M1284,KINE M2032,misfile-split: ETHS -> KINE,2026-12-21
+FASH M1136,FDNT M1136,misfile-split: FASH -> FDNT,2026-12-21
+FCSH M1018,KINE M2033,misfile-split: FCSH -> KINE,2026-12-21
+FCSH M1033,KINE M2034,misfile-split: FCSH -> KINE,2026-12-21
+FDNT M1013,AGPS M1033,misfile-split: FDNT -> AGPS,2026-12-21
+FDNT M1014,AGPS M1034,misfile-split: FDNT -> AGPS,2026-12-21
+FIRE M11DV,FTVE M11DV,misfile-split: FIRE -> FTVE,2026-12-21
+HVAC M1002,AUTB M1072,misfile-split: HVAC -> AUTB,2026-12-21
+MATH M1350,MULT M1350,misfile-split: MATH -> MULT,2026-12-21
+MUSI M1586,DANC M1586,misfile-split: MUSI -> DANC,2026-12-21
+POLS M1090,AGPS M1090,misfile-split: POLS -> AGPS,2026-12-21
+WELD M1124,KINE M2035,misfile-split: WELD -> KINE,2026-12-21
+WELD M1132,KINE M2036,misfile-split: WELD -> KINE,2026-12-21
+WELD M1136,KINE M2037,misfile-split: WELD -> KINE,2026-12-21
+WELD M1139,KINE M2038,misfile-split: WELD -> KINE,2026-12-21
+WELD M1153,KINE M2039,misfile-split: WELD -> KINE,2026-12-21
+WELD M1154,KINE M2040,misfile-split: WELD -> KINE,2026-12-21
+WELD M1157,KINE M2041,misfile-split: WELD -> KINE,2026-12-21
+WELD M1160,KINE M2042,misfile-split: WELD -> KINE,2026-12-21
+WELD M1175,KINE M2043,misfile-split: WELD -> KINE,2026-12-21
+WELD M1176,KINE M2044,misfile-split: WELD -> KINE,2026-12-21
+ARTH M1035,ARTH M10AT,"misfile-split: split, the Art History part",2026-12-21
+ARTH M1620,ARTH M10CC,"misfile-split: split, the Art History part",2026-12-21
+ARTS M1011,DANC M1012,"misfile-split: split, the Dance part",2026-12-21
+ARTS M1011,MUSI M10DV,"misfile-split: split, the Music part",2026-12-21
+ARTS M1011,PHOT M10BC,"misfile-split: split, the Photography part",2026-12-21
+ARTS M1011,THTR M10DC,"misfile-split: split, the Drama/Theater Arts part",2026-12-21
+ARTS M1075,MUSI M1653,"misfile-split: split, the Music part",2026-12-21
+ARTS M1075,THTR M11JR,"misfile-split: split, the Drama/Theater Arts part",2026-12-21
+ARTS M1520,ARTS M10BM,"misfile-split: split, the Art part",2026-12-21
+ARTS M1604,ARTS M10RJ,"misfile-split: split, the Art part",2026-12-21
+CHEM M1088,PHYS M10EQ,"misfile-split: split, the Physics/Astronomy part",2026-12-21
+EDUC M1053,KINE M14QS,"misfile-split: split, the Kinesiology part",2026-12-21
+ELEC M1097,ELEC M10DU,"misfile-split: split, the Electricity part",2026-12-21
+ELEC M1098,ELEC M10DX,"misfile-split: split, the Electricity part",2026-12-21
+ELEC M1099,ELEC M10EB,"misfile-split: split, the Electricity part",2026-12-21
+ELEC M9054,ENGL M90FU,"misfile-split: split, the English part",2026-12-21
+ELEC M9054,SPAN M90AG,"misfile-split: split, the Foreign Languages part",2026-12-21
+ELEC M9058,MATH M90LO,"misfile-split: split, the Mathematics part",2026-12-21
+FASH M1136,FASH M10HE,"misfile-split: split, the Fashion and Related Technologies part",2026-12-21
+HIST M1128,GEOG M10CK,"misfile-split: split, the Geography part",2026-12-21
+HVAC M1002,AUTB M10DO,"misfile-split: split, the Auto Body Technology part",2026-12-21
+MANU M1016,AUTO M1322,"misfile-split: split, the Automotive Technology part",2026-12-21
+MANU M1016,HVAC M1126,"misfile-split: split, the Air Conditioning, Refrigeration, Heating part",2026-12-21
+MATH M1350,FTVE M11DV,"misfile-split: split, the Film and Media Studies part",2026-12-21
+MUSI M1586,MUSI M10NI,"misfile-split: split, the Music part",2026-12-21

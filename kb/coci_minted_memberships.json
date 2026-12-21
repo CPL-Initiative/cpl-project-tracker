@@ -1,7 +1,7 @@
 {
   "_status": "PREVIEW — members carry College + CourseControlNumber (the re-key fix).",
   "_generated_at": "2026-05-22",
-  "count": 15561,
+  "count": 15563,
   "member_courses_total": 63852,
   "memberships": {
     "POLS M1007": [
@@ -9686,7 +9686,7 @@
         "top_code": "0946.00: Environmental Control Technology"
       }
     ],
-    "HVAC M1002": [
+    "AUTB M1072": [
       {
         "college": "San Bernardino Valley College",
         "control_number": "CCC000636017",
@@ -17454,7 +17454,7 @@
         "top_code": "0952.00: Construction Crafts Technology"
       }
     ],
-    "ELEC M9008": [
+    "KINE M9029": [
       {
         "college": "Cerritos College",
         "control_number": "CCC000418778",
@@ -17730,7 +17730,7 @@
         "top_code": "4930.62: Secondary Education (Grades 9-12) and G.E.D."
       }
     ],
-    "ELEC M9003": [
+    "SPAN M9011": [
       {
         "college": "Cerritos College",
         "control_number": "CCC000649937",
@@ -17759,7 +17759,7 @@
         "top_code": "4930.62: Secondary Education (Grades 9-12) and G.E.D."
       }
     ],
-    "ELEC M9007": [
+    "SPAN M9012": [
       {
         "college": "Cerritos College",
         "control_number": "CCC000649934",
@@ -20258,7 +20258,7 @@
         "top_code": "0101.00: Agriculture Technology and Sciences, General"
       }
     ],
-    "FDNT M1014": [
+    "AGPS M1034": [
       {
         "college": "Allan Hancock College",
         "control_number": "CCC000608976",
@@ -74313,24 +74313,6 @@
     ],
     "MANU M1016": [
       {
-        "college": "Los Angeles Pierce College",
-        "control_number": "CCC000064439",
-        "subject": "A S T",
-        "course_number": "7",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0948.00: Automotive Technology"
-      },
-      {
-        "college": "Sacramento City College",
-        "control_number": "CCC000272593",
-        "subject": "MET",
-        "course_number": "381",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0946.00: Environmental Control Technology"
-      },
-      {
         "college": "San Joaquin Delta College",
         "control_number": "CCC000354087",
         "subject": "A IND",
@@ -123118,7 +123100,7 @@
         "top_code": "0506.40: Small Business and Entrepreneurship"
       }
     ],
-    "FCSH M1033": [
+    "KINE M2034": [
       {
         "college": "College of the Desert",
         "control_number": "CCC000325821",
@@ -134831,7 +134813,7 @@
         "top_code": "1905.00: Chemistry, General"
       }
     ],
-    "CHEM M1088": [
+    "MATH M1363": [
       {
         "college": "Southwestern College",
         "control_number": "CCC000641877",
@@ -287891,7 +287873,7 @@
         "top_code": "2001.00: Psychology, General"
       }
     ],
-    "ETHS M1100": [
+    "MUSI M1653": [
       {
         "college": "Feather River College",
         "control_number": "CCC000622345",
@@ -335588,7 +335570,7 @@
         "top_code": "2207.10: Student Government"
       }
     ],
-    "FCSH M1018": [
+    "KINE M2033": [
       {
         "college": "College of the Desert",
         "control_number": "CCC000631493",
@@ -522022,7 +522004,7 @@
         "top_code": "2207.00: Political Science"
       }
     ],
-    "FDNT M1013": [
+    "AGPS M1033": [
       {
         "college": "Modesto Junior College",
         "control_number": "CCC000230892",
@@ -605792,6 +605774,28 @@
         "units": 9.0,
         "credit_status": "Credit",
         "top_code": "1227.00: Diagnostic Medical Sonography"
+      }
+    ],
+    "AUTO M1322": [
+      {
+        "college": "Los Angeles Pierce College",
+        "control_number": "CCC000064439",
+        "subject": "A S T",
+        "course_number": "7",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0948.00: Automotive Technology"
+      }
+    ],
+    "HVAC M1126": [
+      {
+        "college": "Sacramento City College",
+        "control_number": "CCC000272593",
+        "subject": "MET",
+        "course_number": "381",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0946.00: Environmental Control Technology"
       }
     ]
   },

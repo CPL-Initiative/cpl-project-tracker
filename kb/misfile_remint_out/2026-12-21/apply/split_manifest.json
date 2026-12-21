@@ -1,0 +1,1696 @@
+{
+  "_status": "member-level split manifest - APPLIED",
+  "_at": "2026-12-21",
+  "members": {
+    "ARTH M1035": [
+      {
+        "college": "Fullerton College",
+        "course": "ARTH 110 F",
+        "title": "African Art and the Diaspora",
+        "to": "ARTH",
+        "subject_to": "Art History",
+        "why": "an art history course",
+        "part": "ARTH",
+        "new_id": "ARTH M10AT"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "DANC 47",
+        "title": "Dances of the African Diaspora I",
+        "to": "DANC",
+        "subject_to": "Dance",
+        "why": "a dance course",
+        "part": "DANC",
+        "new_id": "DANC M1516"
+      }
+    ],
+    "ARTH M1620": [
+      {
+        "college": "Sierra College",
+        "course": "ARHI 142",
+        "title": "History of Latinx and Chicanx Art",
+        "to": "ARTH",
+        "subject_to": "Art History",
+        "why": "a Chicanx art history course",
+        "part": "ARTH",
+        "new_id": "ARTH M10CC"
+      },
+      {
+        "college": "Riverside City College",
+        "course": "ARTH 16",
+        "title": "Chicanx Art History",
+        "to": "ARTH",
+        "subject_to": "Art History",
+        "why": "a Chicanx art history course",
+        "part": "ARTH",
+        "new_id": "ARTH M10CC"
+      },
+      {
+        "college": "Cuyamaca College",
+        "course": "ART 151",
+        "title": "Chicanx Art",
+        "to": "ARTH",
+        "subject_to": "Art History",
+        "why": "a Chicanx art history course",
+        "part": "ARTH",
+        "new_id": "ARTH M10CC"
+      },
+      {
+        "college": "San Jose City College ",
+        "course": "Music (MUSIC) 32",
+        "title": "Introduction to Chicanx/Latinx Music in the U.S.",
+        "to": "MUSI",
+        "subject_to": "Music",
+        "why": "a music course",
+        "part": "MUSI",
+        "new_id": "MUSI M1652"
+      }
+    ],
+    "ARTS M1011": [
+      {
+        "college": "Allan Hancock College",
+        "course": "ART 106",
+        "title": "Art of the 20th Century",
+        "to": "ARTS",
+        "subject_to": "Art",
+        "why": "an art history course",
+        "part": "ARTS",
+        "new_id": "ARTS M1011"
+      },
+      {
+        "college": "Mission College",
+        "course": "ART 001D",
+        "title": "Art of the 20th Century",
+        "to": "ARTS",
+        "subject_to": "Art",
+        "why": "an art history course",
+        "part": "ARTS",
+        "new_id": "ARTS M1011"
+      },
+      {
+        "college": "Irvine Valley College",
+        "course": "ARTH 29",
+        "title": "19TH AND EARLY 20TH CENTURY ART",
+        "to": "ARTS",
+        "subject_to": "Art",
+        "why": "an art history course",
+        "part": "ARTS",
+        "new_id": "ARTS M1011"
+      },
+      {
+        "college": "Sacramento City College",
+        "course": "ARTH 410",
+        "title": "Early 20th Century Art",
+        "to": "ARTS",
+        "subject_to": "Art",
+        "why": "an art history course",
+        "part": "ARTS",
+        "new_id": "ARTS M1011"
+      },
+      {
+        "college": "Compton College",
+        "course": "DANC 103",
+        "title": "History of Dance in the 20th Century",
+        "to": "DANC",
+        "subject_to": "Dance",
+        "why": "a dance history course",
+        "part": "DANC",
+        "new_id": "DANC M1012"
+      },
+      {
+        "college": "El Camino College",
+        "course": "DANC 103",
+        "title": "History of Dance in the 20th Century",
+        "to": "DANC",
+        "subject_to": "Dance",
+        "why": "a dance history course",
+        "part": "DANC",
+        "new_id": "DANC M1012"
+      },
+      {
+        "college": "Santa Monica College",
+        "course": "DANCE 6",
+        "title": "20th and 21st Century Dance History",
+        "to": "DANC",
+        "subject_to": "Dance",
+        "why": "a dance history course",
+        "part": "DANC",
+        "new_id": "DANC M1012"
+      },
+      {
+        "college": "Santa Monica College",
+        "course": "MUSIC 69D",
+        "title": "Interpretation of 20th Century Piano Music",
+        "to": "MUSI",
+        "subject_to": "Music",
+        "why": "a music course",
+        "part": "MUSI",
+        "new_id": "MUSI M10DV"
+      },
+      {
+        "college": "City College of San Francisco",
+        "course": "MUS 28",
+        "title": "20th Century Music",
+        "to": "MUSI",
+        "subject_to": "Music",
+        "why": "a music course",
+        "part": "MUSI",
+        "new_id": "MUSI M10DV"
+      },
+      {
+        "college": "Palomar College",
+        "course": "MUS 101",
+        "title": "SURVEY OF 20TH CENTURY MUSIC",
+        "to": "MUSI",
+        "subject_to": "Music",
+        "why": "a music course",
+        "part": "MUSI",
+        "new_id": "MUSI M10DV"
+      },
+      {
+        "college": "Fullerton College",
+        "course": "PHOT 119 F",
+        "title": "20th and 21st Century Photography",
+        "to": "PHOT",
+        "subject_to": "Photography",
+        "why": "a photography history course",
+        "part": "PHOT",
+        "new_id": "PHOT M10BC"
+      },
+      {
+        "college": "Grossmont College",
+        "course": "THTR 144",
+        "title": "20th Century Fashion and Costume",
+        "to": "THTR",
+        "subject_to": "Drama/Theater Arts",
+        "why": "a theater costume course",
+        "part": "THTR",
+        "new_id": "THTR M10DC"
+      }
+    ],
+    "ARTS M1075": [
+      {
+        "college": "Golden West College",
+        "course": "ART G123",
+        "title": "Race and Ethnicity in American Art",
+        "to": "ARTS",
+        "subject_to": "Art",
+        "why": "Race and Ethnicity in American Art (cross-listed)",
+        "part": "ARTS",
+        "new_id": "ARTS M1075"
+      },
+      {
+        "college": "Golden West College",
+        "course": "ETHS G123",
+        "title": "Race and Ethnicity in American Art",
+        "to": "ARTS",
+        "subject_to": "Art",
+        "why": "Race and Ethnicity in American Art (cross-listed)",
+        "part": "ARTS",
+        "new_id": "ARTS M1075"
+      },
+      {
+        "college": "Feather River College",
+        "course": "ETHN 150",
+        "title": "Race and Ethnicity in American Music",
+        "to": "MUSI",
+        "subject_to": "Music",
+        "why": "Race and Ethnicity in American Music",
+        "part": "MUSI",
+        "new_id": "MUSI M1653"
+      },
+      {
+        "college": "Feather River College",
+        "course": "MUS 150",
+        "title": "Race and Ethnicity in American Music",
+        "to": "MUSI",
+        "subject_to": "Music",
+        "why": "Race and Ethnicity in American Music",
+        "part": "MUSI",
+        "new_id": "MUSI M1653"
+      },
+      {
+        "college": "Sacramento City College",
+        "course": "TA 454",
+        "title": "Race & Ethnicity in Performance I",
+        "to": "THTR",
+        "subject_to": "Drama/Theater Arts",
+        "why": "a theater performance course",
+        "part": "THTR",
+        "new_id": "THTR M11JR"
+      }
+    ],
+    "ARTS M1520": [
+      {
+        "college": "City College of San Francisco",
+        "course": "ART 123U",
+        "title": "18th-Century French Art",
+        "to": "ARTS",
+        "subject_to": "Art",
+        "why": "an art history course",
+        "part": "ARTS",
+        "new_id": "ARTS M10BM"
+      },
+      {
+        "college": "San Joaquin Delta College",
+        "course": "DRAMA 16B",
+        "title": "History of Theatre: 18th Century to Present",
+        "to": "THTR",
+        "subject_to": "Drama/Theater Arts",
+        "why": "a theater history course",
+        "part": "THTR",
+        "new_id": "THTR M1520"
+      }
+    ],
+    "ARTS M1604": [
+      {
+        "college": "Santa Barbara City College",
+        "course": "ART 102B",
+        "title": "Late Twentieth Century Art",
+        "to": "ARTS",
+        "subject_to": "Art",
+        "why": "an art history course",
+        "part": "ARTS",
+        "new_id": "ARTS M10RJ"
+      },
+      {
+        "college": "Irvine Valley College",
+        "course": "DNCE 77",
+        "title": "DANCE HISTORY-TWENTIETH CENTURY",
+        "to": "DANC",
+        "subject_to": "Dance",
+        "why": "a dance history course",
+        "part": "DANC",
+        "new_id": "DANC M1604"
+      }
+    ],
+    "CHEM M1088": [
+      {
+        "college": "Southwestern College",
+        "course": "CHEM 104",
+        "title": "Essential Math Skills for Engineers and Scientists",
+        "to": "MATH",
+        "subject_to": "Mathematics",
+        "why": "a math skills course for engineers and scientists",
+        "part": "MATH",
+        "new_id": "MATH M1363"
+      },
+      {
+        "college": "Southwestern College",
+        "course": "ENGR 104",
+        "title": "Essential Math Skills for Engineers and Scientists",
+        "to": "MATH",
+        "subject_to": "Mathematics",
+        "why": "a math skills course for engineers and scientists",
+        "part": "MATH",
+        "new_id": "MATH M1363"
+      },
+      {
+        "college": "Southwestern College",
+        "course": "PHYS 104",
+        "title": "Essential Math Skills for Engineers and Scientists",
+        "to": "MATH",
+        "subject_to": "Mathematics",
+        "why": "a math skills course for engineers and scientists",
+        "part": "MATH",
+        "new_id": "MATH M1363"
+      },
+      {
+        "college": "City College of San Francisco",
+        "course": "PHYC 4B",
+        "title": "Electromagnetism for Scientists and Engineers",
+        "to": "PHYS",
+        "subject_to": "Physics/Astronomy",
+        "why": "a physics course",
+        "part": "PHYS",
+        "new_id": "PHYS M10EQ"
+      },
+      {
+        "college": "Cabrillo College",
+        "course": "PHYS 11",
+        "title": "Introduction to Physics for Scientists and Engineers",
+        "to": "PHYS",
+        "subject_to": "Physics/Astronomy",
+        "why": "a physics course",
+        "part": "PHYS",
+        "new_id": "PHYS M10EQ"
+      },
+      {
+        "college": "Diablo Valley College",
+        "course": "PHYS 129",
+        "title": "Introductory Physics for Engineers",
+        "to": "PHYS",
+        "subject_to": "Physics/Astronomy",
+        "why": "a physics course",
+        "part": "PHYS",
+        "new_id": "PHYS M10EQ"
+      },
+      {
+        "college": "Pasadena City College",
+        "course": "PHYS 108",
+        "title": "Introductory Physics for Scientists and Engineers",
+        "to": "PHYS",
+        "subject_to": "Physics/Astronomy",
+        "why": "a physics course",
+        "part": "PHYS",
+        "new_id": "PHYS M10EQ"
+      }
+    ],
+    "EDUC M1053": [
+      {
+        "college": "Grossmont College",
+        "course": "RECR 121",
+        "title": "RECREATIONAL ACTIVITIES SKILLS",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a recreational activities skills course",
+        "part": "KINE",
+        "new_id": "KINE M14QS"
+      },
+      {
+        "college": "Yuba College",
+        "course": "KINES 9",
+        "title": "Adapted Weight Training and Recreational Activities",
+        "to": "PEDS",
+        "subject_to": "Physical Education Disabled Students",
+        "why": "an adapted physical education course",
+        "part": "PEDS",
+        "new_id": "PEDS M1053"
+      }
+    ],
+    "ELEC M1097": [
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 222.4",
+        "title": "Apprentice Electricians, Fourth Semester",
+        "to": "ELEC",
+        "subject_to": "Electricity",
+        "why": "an electrician apprenticeship course",
+        "part": "ELEC",
+        "new_id": "ELEC M10DU"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 363",
+        "title": "Apprentice Plumbers, HVAC/Refrigeration, Fourth Semester",
+        "to": "PLMB",
+        "subject_to": "Plumbing",
+        "why": "a plumber apprenticeship course",
+        "part": "PLMB",
+        "new_id": "PLMB M1097"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 348",
+        "title": "Apprentice Plumbers, Fourth Semester",
+        "to": "PLMB",
+        "subject_to": "Plumbing",
+        "why": "a plumber apprenticeship course",
+        "part": "PLMB",
+        "new_id": "PLMB M1097"
+      }
+    ],
+    "ELEC M1098": [
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 222.2",
+        "title": "Apprentice Electricians, Second Semester",
+        "to": "ELEC",
+        "subject_to": "Electricity",
+        "why": "an electrician apprenticeship course",
+        "part": "ELEC",
+        "new_id": "ELEC M10DX"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 222.7",
+        "title": "Apprentice Electricians, Seventh Semester",
+        "to": "ELEC",
+        "subject_to": "Electricity",
+        "why": "an electrician apprenticeship course",
+        "part": "ELEC",
+        "new_id": "ELEC M10DX"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 223.1",
+        "title": "Apprentice Electricians, Tenth Semester",
+        "to": "ELEC",
+        "subject_to": "Electricity",
+        "why": "an electrician apprenticeship course",
+        "part": "ELEC",
+        "new_id": "ELEC M10DX"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 361",
+        "title": "Apprentice Plumbers, HVAC/Refrigeration, Second Semester",
+        "to": "PLMB",
+        "subject_to": "Plumbing",
+        "why": "a plumber apprenticeship course",
+        "part": "PLMB",
+        "new_id": "PLMB M1098"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 366",
+        "title": "Apprentice Plumbers, HVAC/Refrigeration, Seventh Semester",
+        "to": "PLMB",
+        "subject_to": "Plumbing",
+        "why": "a plumber apprenticeship course",
+        "part": "PLMB",
+        "new_id": "PLMB M1098"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 369",
+        "title": "Apprentice Plumbers, HVAC/Refrigeration, Tenth Semester",
+        "to": "PLMB",
+        "subject_to": "Plumbing",
+        "why": "a plumber apprenticeship course",
+        "part": "PLMB",
+        "new_id": "PLMB M1098"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 346",
+        "title": "Apprentice Plumbers, Second Semester",
+        "to": "PLMB",
+        "subject_to": "Plumbing",
+        "why": "a plumber apprenticeship course",
+        "part": "PLMB",
+        "new_id": "PLMB M1098"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 356",
+        "title": "Apprentice Plumbers, Seventh Semester",
+        "to": "PLMB",
+        "subject_to": "Plumbing",
+        "why": "a plumber apprenticeship course",
+        "part": "PLMB",
+        "new_id": "PLMB M1098"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 359",
+        "title": "Apprentice Plumbers, Tenth Semester",
+        "to": "PLMB",
+        "subject_to": "Plumbing",
+        "why": "a plumber apprenticeship course",
+        "part": "PLMB",
+        "new_id": "PLMB M1098"
+      }
+    ],
+    "ELEC M1099": [
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 222.3",
+        "title": "Apprentice Electricians, Third Semester",
+        "to": "ELEC",
+        "subject_to": "Electricity",
+        "why": "an electrician apprenticeship course",
+        "part": "ELEC",
+        "new_id": "ELEC M10EB"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 362",
+        "title": "Apprentice Plumbers, HVAC/Refrigeration, Third Semester",
+        "to": "PLMB",
+        "subject_to": "Plumbing",
+        "why": "a plumber apprenticeship course",
+        "part": "PLMB",
+        "new_id": "PLMB M1099"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "APED 347",
+        "title": "Apprentice Plumbers, Third Semester",
+        "to": "PLMB",
+        "subject_to": "Plumbing",
+        "why": "a plumber apprenticeship course",
+        "part": "PLMB",
+        "new_id": "PLMB M1099"
+      }
+    ],
+    "ELEC M9054": [
+      {
+        "college": "Cerritos College",
+        "course": "AED CR9A",
+        "title": "High School English 2A",
+        "to": "ENGL",
+        "subject_to": "English",
+        "why": "a high school English course",
+        "part": "ENGL",
+        "new_id": "ENGL M90FU"
+      },
+      {
+        "college": "Cerritos College",
+        "course": "AED CR5A",
+        "title": "High School Spanish 2A",
+        "to": "SPAN",
+        "subject_to": "Foreign Languages",
+        "why": "a high school Spanish course",
+        "part": "SPAN",
+        "new_id": "SPAN M90AG"
+      },
+      {
+        "college": "Los Angeles Southwest College",
+        "course": "ESL NC 102CE",
+        "title": "ENGLISH AS A SECOND LANGUAGE 2A",
+        "to": "ESLN",
+        "subject_to": "English as a Second Language (ESL): Noncredit",
+        "why": "a noncredit ESL course",
+        "part": "ESLN",
+        "new_id": "ESLN M9054"
+      },
+      {
+        "college": "Pasadena City College",
+        "course": "ESLN 1062A",
+        "title": "English as a Second Language, Level 2A",
+        "to": "ESLN",
+        "subject_to": "English as a Second Language (ESL): Noncredit",
+        "why": "a noncredit ESL course",
+        "part": "ESLN",
+        "new_id": "ESLN M9054"
+      },
+      {
+        "college": "Rio Hondo College",
+        "course": "NBAS 52",
+        "title": "English 2A",
+        "to": "ENGL",
+        "subject_to": "English",
+        "why": "a high school English course",
+        "part": "ENGL",
+        "new_id": "ENGL M90FU"
+      },
+      {
+        "college": "Santiago Canyon College",
+        "course": "HSOTH 505",
+        "title": "Spanish 2A",
+        "to": "SPAN",
+        "subject_to": "Foreign Languages",
+        "why": "a high school Spanish course",
+        "part": "SPAN",
+        "new_id": "SPAN M90AG"
+      }
+    ],
+    "ELEC M9058": [
+      {
+        "college": "Cerritos College",
+        "course": "AED 49.05",
+        "title": "CAHSEE Math B Preparation",
+        "to": "MATH",
+        "subject_to": "Mathematics",
+        "why": "an exit exam math preparation course",
+        "part": "MATH",
+        "new_id": "MATH M90LO"
+      },
+      {
+        "college": "Cerritos College",
+        "course": "AED 49.06",
+        "title": "CAHSEE English Preparation",
+        "to": "ENGL",
+        "subject_to": "English",
+        "why": "an exit exam English preparation course",
+        "part": "ENGL",
+        "new_id": "ENGL M9058"
+      },
+      {
+        "college": "Cerritos College",
+        "course": "AED 49.04",
+        "title": "CAHSEE Math A Preparation",
+        "to": "MATH",
+        "subject_to": "Mathematics",
+        "why": "an exit exam math preparation course",
+        "part": "MATH",
+        "new_id": "MATH M90LO"
+      }
+    ],
+    "FASH M1136": [
+      {
+        "college": "El Camino College",
+        "course": "FASH 1",
+        "title": "Career Opportunities in Fashion",
+        "to": "FASH",
+        "subject_to": "Fashion and Related Technologies",
+        "why": "a fashion careers course",
+        "part": "FASH",
+        "new_id": "FASH M10HE"
+      },
+      {
+        "college": "Santa Ana College",
+        "course": "NUTR 101",
+        "title": "The Food System and Career Opportunities",
+        "to": "FDNT",
+        "subject_to": "Nutritional Science/Dietetics",
+        "why": "a nutrition course (its local subject is Nutrition)",
+        "part": "FDNT",
+        "new_id": "FDNT M1136"
+      }
+    ],
+    "HIST M1128": [
+      {
+        "college": "Mission College",
+        "course": "HIS 20",
+        "title": "History and Geography of California",
+        "to": "HIST",
+        "subject_to": "History",
+        "why": "a California history and geography course",
+        "part": "HIST",
+        "new_id": "HIST M1128"
+      },
+      {
+        "college": "West Valley College",
+        "course": "HIST 20",
+        "title": "History and Geography of California",
+        "to": "HIST",
+        "subject_to": "History",
+        "why": "a California history and geography course",
+        "part": "HIST",
+        "new_id": "HIST M1128"
+      },
+      {
+        "college": "Sierra College",
+        "course": "GEOG 15",
+        "title": "Field Geography - Northern California",
+        "to": "GEOG",
+        "subject_to": "Geography",
+        "why": "a field geography course",
+        "part": "GEOG",
+        "new_id": "GEOG M10CK"
+      }
+    ],
+    "HVAC M1002": [
+      {
+        "college": "San Bernardino Valley College",
+        "course": "ACR 41",
+        "title": "Advanced Custom Auto Interiors",
+        "to": "AUTB",
+        "subject_to": "Auto Body Technology",
+        "why": "custom auto interiors, an auto body course (a different course from the painting ones)",
+        "part": "AUTB",
+        "new_id": "AUTB M1072"
+      },
+      {
+        "college": "San Bernardino Valley College",
+        "course": "ACR 641",
+        "title": "Advanced Custom Auto Interiors",
+        "to": "AUTB",
+        "subject_to": "Auto Body Technology",
+        "why": "custom auto interiors, an auto body course (a different course from the painting ones)",
+        "part": "AUTB",
+        "new_id": "AUTB M1072"
+      },
+      {
+        "college": "Cerritos College",
+        "course": "AB 167",
+        "title": "Automotive Custom Painting",
+        "to": "AUTB",
+        "subject_to": "Auto Body Technology",
+        "why": "an auto custom painting course",
+        "part": "AUTB (custom painting)",
+        "new_id": "AUTB M10DO"
+      },
+      {
+        "college": "College of Marin",
+        "course": "ACRT 202A",
+        "title": "Automotive Paint Three Stage and Custom Painting Fundamentals",
+        "to": "AUTB",
+        "subject_to": "Auto Body Technology",
+        "why": "an auto custom painting course",
+        "part": "AUTB (custom painting)",
+        "new_id": "AUTB M10DO"
+      },
+      {
+        "college": "College of Marin",
+        "course": "ACRT 202C",
+        "title": "Automotive Paint Three-Stage and Custom Painting Repair.",
+        "to": "AUTB",
+        "subject_to": "Auto Body Technology",
+        "why": "an auto custom painting course",
+        "part": "AUTB (custom painting)",
+        "new_id": "AUTB M10DO"
+      },
+      {
+        "college": "College of Marin",
+        "course": "ACRT 202B",
+        "title": "Automotive Paint Three Stage and Custom Painting Troubleshooting",
+        "to": "AUTB",
+        "subject_to": "Auto Body Technology",
+        "why": "an auto custom painting course",
+        "part": "AUTB (custom painting)",
+        "new_id": "AUTB M10DO"
+      },
+      {
+        "college": "City College of San Francisco",
+        "course": "AUTO 207",
+        "title": "Custom Painting",
+        "to": "AUTB",
+        "subject_to": "Auto Body Technology",
+        "why": "an auto custom painting course",
+        "part": "AUTB (custom painting)",
+        "new_id": "AUTB M10DO"
+      },
+      {
+        "college": "City College of San Francisco",
+        "course": "MOTO 63",
+        "title": "Auto-Moto Custom Painting",
+        "to": "AUTB",
+        "subject_to": "Auto Body Technology",
+        "why": "an auto custom painting course",
+        "part": "AUTB (custom painting)",
+        "new_id": "AUTB M10DO"
+      },
+      {
+        "college": "Los Angeles Trade Technical College",
+        "course": "AUTOCOR 248",
+        "title": "Auto Custom Painting",
+        "to": "AUTB",
+        "subject_to": "Auto Body Technology",
+        "why": "an auto custom painting course",
+        "part": "AUTB (custom painting)",
+        "new_id": "AUTB M10DO"
+      }
+    ],
+    "MANU M1016": [
+      {
+        "college": "Los Angeles Pierce College",
+        "course": "A S T 7",
+        "title": "Air Conditioning",
+        "to": "AUTO",
+        "subject_to": "Automotive Technology",
+        "why": "automotive air conditioning (Automotive Service Technology)",
+        "part": "AUTO",
+        "new_id": "AUTO M1322"
+      },
+      {
+        "college": "Sacramento City College",
+        "course": "MET 381",
+        "title": "Air Conditioning",
+        "to": "HVAC",
+        "subject_to": "Air Conditioning, Refrigeration, Heating",
+        "why": "building air conditioning",
+        "part": "HVAC",
+        "new_id": "HVAC M1126"
+      },
+      {
+        "college": "San Joaquin Delta College",
+        "course": "A IND 77M",
+        "title": "Air Conditioning",
+        "to": "MANU",
+        "subject_to": "Manufacturing Technology",
+        "why": "industrial air conditioning",
+        "part": "MANU",
+        "new_id": "MANU M1016"
+      }
+    ],
+    "MATH M1350": [
+      {
+        "college": "Santa Barbara City College",
+        "course": "FS 122",
+        "title": "Gaming and Visual Culture",
+        "to": "FTVE",
+        "subject_to": "Film and Media Studies",
+        "why": "a film studies course",
+        "part": "FTVE",
+        "new_id": "FTVE M11DV"
+      },
+      {
+        "college": "Santa Barbara City College",
+        "course": "MAT 137",
+        "title": "Visual Effects for Film, Television and Gaming",
+        "to": "MULT",
+        "subject_to": "Multimedia",
+        "why": "a multimedia visual effects course",
+        "part": "MULT",
+        "new_id": "MULT M1350"
+      }
+    ],
+    "MUSI M1586": [
+      {
+        "college": "Fresno City College",
+        "course": "DANCE 81",
+        "title": "Fall Applied Dance Choreography Masterclass",
+        "to": "DANC",
+        "subject_to": "Dance",
+        "why": "a dance masterclass",
+        "part": "DANC",
+        "new_id": "DANC M1586"
+      },
+      {
+        "college": "Fresno City College",
+        "course": "DANCE 91",
+        "title": "Spring Applied Dance Choreography Masterclass",
+        "to": "DANC",
+        "subject_to": "Dance",
+        "why": "a dance masterclass",
+        "part": "DANC",
+        "new_id": "DANC M1586"
+      },
+      {
+        "college": "Fresno City College",
+        "course": "MUS 80C",
+        "title": "Applied Music Masterclass C",
+        "to": "MUSI",
+        "subject_to": "Music",
+        "why": "a music masterclass",
+        "part": "MUSI",
+        "new_id": "MUSI M10NI"
+      },
+      {
+        "college": "Fresno City College",
+        "course": "MUS 80D",
+        "title": "Applied Music Masterclass D",
+        "to": "MUSI",
+        "subject_to": "Music",
+        "why": "a music masterclass",
+        "part": "MUSI",
+        "new_id": "MUSI M10NI"
+      },
+      {
+        "college": "Fresno City College",
+        "course": "MUS 80A",
+        "title": "Applied Music Masterclass A",
+        "to": "MUSI",
+        "subject_to": "Music",
+        "why": "a music masterclass",
+        "part": "MUSI",
+        "new_id": "MUSI M10NI"
+      }
+    ],
+    "EDUC M1056": [
+      {
+        "college": "San Joaquin Delta College",
+        "course": "PETHEORY 44B",
+        "title": "Advanced Theory of Soccer",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "soccer theory; ATHL instead if it serves the intercollegiate team",
+        "part": "KINE",
+        "new_id": "KINE M2026"
+      },
+      {
+        "college": "Glendale Community College",
+        "course": "KIN 229",
+        "title": "Advanced Soccer Theory",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "soccer theory; ATHL instead if it serves the intercollegiate team",
+        "part": "KINE",
+        "new_id": "KINE M2026"
+      }
+    ],
+    "EDUC M1058": [
+      {
+        "college": "Feather River College",
+        "course": "ORL 148",
+        "title": "Intermediate Alpine Skiing",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2027"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 129B",
+        "title": "Alpine Skiing: Intermediate",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2027"
+      }
+    ],
+    "EDUC M1062": [
+      {
+        "college": "Feather River College",
+        "course": "ORL 145",
+        "title": "INTERMEDIATE BACKCOUNTRY SKI AND SNOWBOARD",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2028"
+      },
+      {
+        "college": "Feather River College",
+        "course": "ORL 144",
+        "title": "Backcountry Ski and Snowboard",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2028"
+      }
+    ],
+    "ELEC M9003": [
+      {
+        "college": "Cerritos College",
+        "course": "AED CR8",
+        "title": "High School Spanish 1",
+        "to": "SPAN",
+        "subject_to": "Foreign Languages",
+        "why": "high school Spanish",
+        "part": "SPAN",
+        "new_id": "SPAN M9011"
+      },
+      {
+        "college": "Compton College",
+        "course": "HSED 14",
+        "title": "High School Spanish 1",
+        "to": "SPAN",
+        "subject_to": "Foreign Languages",
+        "why": "high school Spanish",
+        "part": "SPAN",
+        "new_id": "SPAN M9011"
+      },
+      {
+        "college": "Mt. San Antonio College",
+        "course": "BSHS SPN1",
+        "title": "High School Spanish 1",
+        "to": "SPAN",
+        "subject_to": "Foreign Languages",
+        "why": "high school Spanish",
+        "part": "SPAN",
+        "new_id": "SPAN M9011"
+      }
+    ],
+    "ELEC M9007": [
+      {
+        "college": "Cerritos College",
+        "course": "AED CR5",
+        "title": "High School Spanish 2",
+        "to": "SPAN",
+        "subject_to": "Foreign Languages",
+        "why": "high school Spanish",
+        "part": "SPAN",
+        "new_id": "SPAN M9012"
+      },
+      {
+        "college": "Compton College",
+        "course": "HSED 15",
+        "title": "High School Spanish 2",
+        "to": "SPAN",
+        "subject_to": "Foreign Languages",
+        "why": "high school Spanish",
+        "part": "SPAN",
+        "new_id": "SPAN M9012"
+      },
+      {
+        "college": "Mt. San Antonio College",
+        "course": "BSHS SPN2",
+        "title": "High School Spanish 2",
+        "to": "SPAN",
+        "subject_to": "Foreign Languages",
+        "why": "high school Spanish",
+        "part": "SPAN",
+        "new_id": "SPAN M9012"
+      }
+    ],
+    "ELEC M9008": [
+      {
+        "college": "Cerritos College",
+        "course": "AED 10.07",
+        "title": "Fitness For Older Adults",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M9029"
+      },
+      {
+        "college": "Mission College",
+        "course": "NCO 3905",
+        "title": "Fitness for Older Adults",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M9029"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "course": "LL 507",
+        "title": "Fitness for Older Adults",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M9029"
+      }
+    ],
+    "ETHS M1249": [
+      {
+        "college": "Grossmont College",
+        "course": "ES 037C",
+        "title": "Advanced Springboard Diving",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2029"
+      },
+      {
+        "college": "San Diego Mesa College",
+        "course": "EXSC 160C",
+        "title": "Springboard Diving III",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2029"
+      }
+    ],
+    "ETHS M1250": [
+      {
+        "college": "Grossmont College",
+        "course": "ES 017C",
+        "title": "Advanced Trail Hiking",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2030"
+      },
+      {
+        "college": "Cypress College ",
+        "course": "KIN 150CC",
+        "title": "Trail Hiking - Advanced",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2030"
+      }
+    ],
+    "ETHS M1251": [
+      {
+        "college": "Fullerton College",
+        "course": "PE 220 F",
+        "title": "Intercollegiate Lacrosse - Women",
+        "to": "ATHL",
+        "subject_to": "Kinesiology",
+        "why": "intercollegiate lacrosse, an athletics course",
+        "part": "ATHL",
+        "new_id": "ATHL M1458"
+      },
+      {
+        "college": "Grossmont College",
+        "course": "ES 235",
+        "title": "Advanced Techniques and Strategies of Intercollegiate Lacrosse",
+        "to": "ATHL",
+        "subject_to": "Kinesiology",
+        "why": "intercollegiate lacrosse, an athletics course",
+        "part": "ATHL",
+        "new_id": "ATHL M1458"
+      },
+      {
+        "college": "Grossmont College",
+        "course": "ES 236",
+        "title": "Intercollegiate Lacrosse",
+        "to": "ATHL",
+        "subject_to": "Kinesiology",
+        "why": "intercollegiate lacrosse, an athletics course",
+        "part": "ATHL",
+        "new_id": "ATHL M1458"
+      }
+    ],
+    "ETHS M1272": [
+      {
+        "college": "Grossmont College",
+        "course": "ES 017A",
+        "title": "Beginning Trail Hiking",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2031"
+      },
+      {
+        "college": "Cypress College ",
+        "course": "KIN 150AC",
+        "title": "Trail Hiking-Beginning",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2031"
+      }
+    ],
+    "ETHS M1284": [
+      {
+        "college": "Grossmont College",
+        "course": "ES 017B",
+        "title": "Intermediate Trail Hiking",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2032"
+      },
+      {
+        "college": "Cypress College ",
+        "course": "KIN 150BC",
+        "title": "Trail Hiking - Intermediate",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2032"
+      }
+    ],
+    "FCSH M1018": [
+      {
+        "college": "College of the Desert",
+        "course": "GOLF 44",
+        "title": "Golf Player Development",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2033"
+      },
+      {
+        "college": "Santa Monica College",
+        "course": "KIN PE 25D",
+        "title": "Golf Player Development",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2033"
+      }
+    ],
+    "FCSH M1033": [
+      {
+        "college": "College of the Desert",
+        "course": "GOLF 29",
+        "title": "Methods Of Teaching Golf",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2034"
+      },
+      {
+        "college": "College of the Desert",
+        "course": "BUSINESS 29",
+        "title": "Methods of Teaching Golf",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2034"
+      }
+    ],
+    "FDNT M1013": [
+      {
+        "college": "Modesto Junior College",
+        "course": "PLSC 250",
+        "title": "Plant Nutrition and Fertilizer",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "plant nutrition, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1033"
+      },
+      {
+        "college": "San Joaquin Delta College",
+        "course": "PLANT 31",
+        "title": "Plant Nutrition and Fertilizer",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "plant nutrition, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1033"
+      }
+    ],
+    "FDNT M1014": [
+      {
+        "college": "Allan Hancock College",
+        "course": "AG 315",
+        "title": "Fertilizers and Plant Nutrition",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "plant nutrition, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1034"
+      },
+      {
+        "college": "Allan Hancock College",
+        "course": "VEN 315",
+        "title": "Fertilizers and Plant Nutrition",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "plant nutrition, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1034"
+      },
+      {
+        "college": "Butte College",
+        "course": "AGS 51",
+        "title": "Fertilizers and Plant Nutrition",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "plant nutrition, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1034"
+      },
+      {
+        "college": "Hartnell College",
+        "course": "ABT 98",
+        "title": "Fertilizers and Plant Nutrition",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "plant nutrition, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1034"
+      },
+      {
+        "college": "Woodland Community College",
+        "course": "PLSCI 21",
+        "title": "Fertilizers and Plant Nutrition",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "plant nutrition, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1034"
+      },
+      {
+        "college": "Allan Hancock College",
+        "course": "AG 126",
+        "title": "Fertilizers & Plant Nutrition",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "plant nutrition, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1034"
+      },
+      {
+        "college": "Allan Hancock College",
+        "course": "VEN 126",
+        "title": "Fertilizers & Plant Nutrition",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "plant nutrition, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1034"
+      }
+    ],
+    "POLS M1090": [
+      {
+        "college": "Woodland Community College",
+        "course": "PLSCI 25",
+        "title": "Field and Vegetable Crops",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "field and vegetable crops, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1090"
+      },
+      {
+        "college": "Modesto Junior College",
+        "course": "PLSC 205",
+        "title": "Field Crops",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "field and vegetable crops, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1090"
+      },
+      {
+        "college": "Modesto Junior College",
+        "course": "PLSC 215",
+        "title": "Vegetable Crops",
+        "to": "AGPS",
+        "subject_to": "Agricultural Production",
+        "why": "field and vegetable crops, a plant science course",
+        "part": "AGPS",
+        "new_id": "AGPS M1090"
+      }
+    ],
+    "WELD M1124": [
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 129D",
+        "title": "PSIA or AASI Level 1 Exam Prep",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2035"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 129E",
+        "title": "PSIA or AASI Level 1 Exam",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2035"
+      }
+    ],
+    "WELD M1132": [
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 125C",
+        "title": "Backcountry Skiing and Snowboarding: Advanced",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2036"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 126C",
+        "title": "Backcountry Skiing & Snowboarding: Multi-Day",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2036"
+      }
+    ],
+    "WELD M1136": [
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 145C",
+        "title": "Avalanche: A3 Level 2",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2037"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 144C",
+        "title": "Avalanche: AIARE Level 2",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2037"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 145B",
+        "title": "Avalanche: A3 Companion Rescue",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2037"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 144B",
+        "title": "Avalanche: AIARE Companion Rescue",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2037"
+      }
+    ],
+    "WELD M1139": [
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 123C",
+        "title": "AMGA Single Pitch Instructor Assessment",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2038"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 123BC",
+        "title": "AMGA Single Pitch Instructor Course",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2038"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 123B",
+        "title": "Single Pitch Instructor",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2038"
+      }
+    ],
+    "WELD M1153": [
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 109AA",
+        "title": "Partner Rescue: Base Site (Bay Area)",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2039"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 109BA",
+        "title": "Partner Rescue: Top Site (Bay Area)",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2039"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 109A",
+        "title": "Partner Rescue: Base Site (Tahoe)",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2039"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 109B",
+        "title": "Partner Rescue: Top Site (Tahoe)",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2039"
+      }
+    ],
+    "WELD M1154": [
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 108BA",
+        "title": "Rock Climbing: Sport Lead (Bay Area)",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2040"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 108CA",
+        "title": "Rock Climbing: Traditional Lead (Bay Area)",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2040"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 108DA",
+        "title": "Rock Climbing: Multi-Pitch Systems (Bay Area)",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2040"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 108B",
+        "title": "Rock Climbing: Sport Lead (Tahoe)",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2040"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 108C",
+        "title": "Rock Climbing: Traditional Lead (Tahoe)",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2040"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 120D",
+        "title": "Rock Climbing Movement",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2040"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 108D",
+        "title": "Rock Climbing: Multi-Pitch Systems (Tahoe)",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2040"
+      }
+    ],
+    "WELD M1157": [
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 125A",
+        "title": "Backcountry Skiing and Snowboarding: Beginning",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2041"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 126B",
+        "title": "Backcountry Snowboarding: Beginning",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2041"
+      }
+    ],
+    "WELD M1160": [
+      {
+        "college": "Ohlone College",
+        "course": "PE 383A3",
+        "title": "Beginning Kayaking",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2042"
+      },
+      {
+        "college": "Southwestern College",
+        "course": "ES/A 231",
+        "title": "Sea Kayaking I",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2042"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 146A",
+        "title": "Sea Kayaking: Beginning",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2042"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 146B",
+        "title": "Sea Kayaking: Camping",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2042"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 146C",
+        "title": "Sea Kayaking: Multi-Day",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2042"
+      }
+    ],
+    "WELD M1175": [
+      {
+        "college": "Feather River College",
+        "course": "ORL 153",
+        "title": "Intermediate Whitewater Raft Guide",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2043"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 140D",
+        "title": "Whitewater: Guide Assessment",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2043"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 140C",
+        "title": "Whitewater: Guide School",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2043"
+      }
+    ],
+    "WELD M1176": [
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 129AB",
+        "title": "Ski or Snowboard Instructor Intermediate",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2044"
+      },
+      {
+        "college": "Lake Tahoe Community College",
+        "course": "WLD 129AC",
+        "title": "Ski or Snowboard Instructor Preparation",
+        "to": "KINE",
+        "subject_to": "Kinesiology",
+        "why": "a physical activity or outdoor skills course",
+        "part": "KINE",
+        "new_id": "KINE M2044"
+      }
+    ]
+  }
+}

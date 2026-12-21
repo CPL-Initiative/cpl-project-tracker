@@ -15,11 +15,11 @@
 "topics":"Not applicable: special or selected topics. What a course like this teaches changes from term to term, so it isn't one course shared across colleges. Kept for the record; nothing to do."
 },
 "_courses_shape":"college|control number -> [kind, title as the state's course list prints it]",
-"_ids_current_through":"kb/misfile_remint_out/2026-12-19/apply/alias_map.json",
+"_ids_current_through":"kb/misfile_remint_out/2026-12-21/apply/alias_map.json",
 "_inputs":{
 "cards":{
 "path":"kb/coci_minted_courses.json",
-"sha256":"e6eeb93165ce0380d18ffa5a2f61212259abe3ccb151ce9cf65bc90e28869c3d"
+"sha256":"63dd13c932a49127aac1280dd2c07ab963e0472180353f9634ec7e13b8ec4aaa"
 },
 "coci_courses":{
 "path":"coci_lookup_data.js",
@@ -27,7 +27,7 @@
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"2a3ac2714d78268e4d65d57ee2032d7dd8e5e02a81bb037ff6d2ec1fd2fe9065"
+"sha256":"c92e2c69dfdf112cb8a7fb24dfd33231f23bdbb6e5e47f09f3175f6d477c4d80"
 },
 "list_members":{
 "path":"unified_courses_members.js",
@@ -35,7 +35,7 @@
 },
 "one_course_cards":{
 "path":"kb/coci_minted_singletons.json",
-"sha256":"e4ec1654fca4c4c4f43b644fe2876873541005b5fc32d805b8bc7a74f2fe776b"
+"sha256":"6c4104734f97d55d7c082ea5fd592cea5dd946eb355dbbf9dac61266b5c0be5a"
 }
 },
 "_person_note":"A person reviewed this shared course{on}, and their ruling stands, so it stays in the counts. The machine's note reads: {note}",
