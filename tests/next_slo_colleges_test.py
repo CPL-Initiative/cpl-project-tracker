@@ -404,6 +404,81 @@ void = M.never_load()
 check("GUARD: Feather River's read 44535960153 never loads, its reason named, and the queue never names it (S689)",
       "44535960153" in void and all(void.values())
       and "44535960153" not in (M.filed()[0].get("feather_river") or {}), sorted(void))
+# S854 (handoff 854, item 4; hunt-courses-census-outline-verdict-withholds-reread-s852): on an indexed host the queue
+# counts a new-only reread by the reader's own rule before it offers one. The failures this guards: a reread with
+# nothing to ask leading the line (Palomar, the night after its last 10 courses were read); a college with SLOs loaded
+# from a host getting no reread because the census's sampled outlines printed no SLO heading (ten colleges, 779
+# courses); a college hidden because its host's newest index names another college (Saddleback, Santa Ana); and a
+# reread offered where the outline prints no SLOs (Butte, the San Diego colleges).
+def indexed(root, slug, name, host, held, index_at, read_at, run, outline="outline_with_slos", n=6, client=None):
+    """A loaded college on host.curriqunet.com: n record courses, an index holding all n, a complete read that printed
+    SLOs for the first `held`, a load receipt and a live gap of n - held."""
+    college(root, slug, name, "https://%s.example.edu/" % host, codes(n, subj=chr(64 + run // 100) * 3))   # a subject of its own: two colleges share host sh
+    keys = sorted(M._record_codes(root)([slug])[slug])
+    write(root, "course_outline_index/index_%d.json" % run, {
+        "run": str(run), "at": index_at, "url": "https://%s.curriqunet.com/" % host, "report_title": "^Course Outline$",
+        "status_keep": "Active", "client": client, "coverage": {slug: {"courses": n, "with_outline": n}},
+        "report_titles": [{"id": 7, "title": "Course Outline", "comparison": False, "read": True}],
+        "index": {k: [{"course_id": i, "title": k, "reports": ["https://%s.curriqunet.com/r/%d" % (host, i)]}]
+                  for i, k in enumerate(keys, 1)}})
+    write(root, "course_outcomes/%s/read_%d_p1of1.json" % (host, run + 1), {
+        "run": str(run + 1), "slugs": slug, "part": 1, "of": 1, "complete": True, "at": read_at,
+        "index": "kb/course_outline_index/index_%d.json" % run, "summary": {"read": n, "status_not_200": 0},
+        "rows": [{"code": k, "course_id": i, "status": 200, "named_by": [slug], "outcomes": ["x"] if i <= held else []}
+                 for i, k in enumerate(keys, 1)]})
+    write(root, "receipts/course_outcomes_%s_%d.json" % (host, run + 2), {
+        "host": host, "load_run": str(run + 2), "reads": ["kb/course_outcomes/%s/read_%d_p1of1.json" % (host, run + 1)],
+        "posted": held, "inserted": held, "kept": 0, "skipped": 0,
+        "inserted_keys": [{"id": run, "college": name, "course_code": keys[0]}]})
+    return {"college": name, "cor_system": "curriqunet", "cor_access": "public", "cor_outline": outline,
+            "cor_url": "https://%s.curriqunet.com/" % host}
+
+
+with tempfile.TemporaryDirectory() as root:
+    names = ["Set Aside", "Stale", "Fresh", "Few", "Shared One", "Shared Two"]
+    write(root, "exhibits_adoption.json", {"colleges": names, "credentials": {
+        "Cred %d" % k: {"a": {str(i): [1.0, []] for i in range(6) if k < 6 - i}} for k in range(6)}})
+    cen = [indexed(root, "set_aside", "Set Aside", "sa", 4, "2026-11-01T00:00:00Z", "2026-11-02T00:00:00Z", 100, outline="outline"),
+           indexed(root, "stale", "Stale", "st", 6, "2026-11-01T00:00:00Z", "2026-11-02T00:00:00Z", 200, client="^Stale$"),
+           indexed(root, "fresh", "Fresh", "fr", 6, "2026-11-05T00:00:00Z", "2026-11-02T00:00:00Z", 300),
+           indexed(root, "few", "Few", "fw", 1, "2026-11-01T00:00:00Z", "2026-11-02T00:00:00Z", 400, outline="outline"),
+           indexed(root, "shared_one", "Shared One", "sh", 5, "2026-11-01T00:00:00Z", "2026-11-02T00:00:00Z", 500),
+           indexed(root, "shared_two", "Shared Two", "sh", 3, "2026-11-03T00:00:00Z", "2026-11-04T00:00:00Z", 600)]
+    write(root, "course_outline_census/census_1.json", {"rows": cen})
+    live(root, {"set_aside": (6, 4, 0), "stale": (9, 6, 0), "fresh": (9, 6, 0), "few": (6, 1, 0),
+                "shared_one": (6, 5, 0), "shared_two": (6, 3, 0)})
+    q, _ = M.queue(root)
+    by = {r["college"]: r for r in q}
+    kbdir = os.path.basename(root)   # the queue names an index from the folder above its root (kb/ in the repo)
+    sa = by["Set Aside"]
+    check("(S854) a census verdict of no SLO heading does not withhold a reread where the college's own filed read "
+          "holds SLOs from the host: it is offered, for the courses the reads lack",
+          sa["state"] == "gap" and sa.get("asks") == 2 and sa["trigger"] == ("kb/course_outcomes/.run", [
+              "index=%s/course_outline_index/index_100.json" % kbdir, "slugs=set_aside", "parts=1", "new_only=1"])
+          and "outrank the census" in sa["why"] and "printed no SLO heading" in sa["why"], sa)
+    stl = by["Stale"]
+    check("(S854) a reread that would ask for 0 courses is not offered: a fresh index is, built as the filed one was",
+          stl.get("prep") is True and stl["trigger"] == ("kb/course_outline_index/.run", [
+              "run=<today's date>", "discover=", "index=https://st.curriqunet.com/", "slugs=stale",
+              "report=^Course Outline$", "client=^Stale$"]) and "ask for 0 courses" in stl["why"], stl)
+    fr = by["Fresh"]
+    check("(S854) an index newer than the newest read that names nothing new offers neither run, and says so",
+          fr["trigger"] is None and not fr.get("prep") and "no reread to offer" in fr["why"]
+          and "newer than the newest read" in fr["why"], fr)
+    fw = by["Few"]
+    check("(S854) under half the courses with SLOs from the host: the census stands, no reread, the counts said",
+          fw["trigger"] is None and "no reread to offer" in fw["why"] and "hold SLOs for 1" in fw["why"]
+          and "under half" in fw["why"] and "printed no SLO heading" in fw["why"], fw)
+    check("(S854) two colleges indexed apart on one host each keep their own index",
+          by["Shared One"]["trigger"] and "index=%s/course_outline_index/index_500.json" % kbdir in by["Shared One"]["trigger"][1]
+          and by["Shared Two"]["trigger"] and "index=%s/course_outline_index/index_600.json" % kbdir in by["Shared Two"]["trigger"][1],
+          (by["Shared One"], by["Shared Two"]))
+    order = [r["college"] for r in M.todo(q)]
+    check("(S854) rereads rank by the courses they ask for, a fresh index after them, no offer last (largest gap first)",
+          order == ["Shared Two", "Set Aside", "Shared One", "Stale", "Few", "Fresh"], order)
+    check("(S854) the count is the reader's own: asked plus held is the wanted courses",
+          M.reread_asks(root)("shared_two", "%s/course_outline_index/index_600.json" % kbdir) == {"wanted": 6, "held": 3, "asks": 3})
+
 rows, census_file = M.queue()
 check("the repo's queue reads a census", bool(census_file))
 # S761 (addendum 1, item 3): the hard gate "every college course_outcomes holds is done" is gone on purpose. A college

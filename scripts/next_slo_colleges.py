@@ -43,6 +43,17 @@ ranks behind the gap colleges whose last reread found something, and its row say
 such rereads in a row add "a source hunt is due". A read with pages not HTTP 200, no pages, or nothing parsed is a read
 fault: its row says so, and it is never ranked lower. Nothing here holds a college or sets a date.
 
+THE QUEUE COUNTS A REREAD BEFORE IT OFFERS ONE (S854; hunt-courses-census-outline-verdict-withholds-reread-s852). On
+an indexed host, reread_asks() counts the courses a new-only reread would ask for with the reader's own functions
+(the record courses the filed index holds an outline for, less those a complete filed read already printed SLOs for).
+Rereads rank by that count; on a catalog route the live gap is the estimate. A reread that would ask for nothing is
+not offered: the row offers a fresh index instead (prep, the night's preparation run), built with the filed index's
+report, status and client, and --next prints it beside the read. The files outrank the census: a college whose own
+complete read is filed under an indexed curriQunet or CurricUNET host, with SLOs for at least half the courses it
+would ask for, reads from that host whatever the census verdict. Under half, the outline there prints few SLOs or
+none, no reread is offered from it, and the row says the counts. Each college's own newest index on a host is used
+(index_for), since one host can hold several colleges' indexes.
+
 Each college gets one state, in this order: done, gap (loaded, Active courses left), a verdict
 from queue.json (no read filed), load (a complete read is filed and not loaded), reading (part
 of a read is filed), reindex, read, trial, index, or skip with the census's reason. The read
@@ -349,15 +360,73 @@ def reread_note(g, changed=None):
 
 
 def indexes(root=KB):
-    """curriQunet host -> its newest index file (path, coverage, report titles)."""
+    """curriQunet host -> its newest index file (path, coverage, report titles), and under "by_slug" each college's
+    newest index on that host. One host can hold several colleges' indexes, each built with its own client and report
+    (saddleback.curriqunet.com: Saddleback's and Irvine Valley's; sac.curriqunet.com: Santa Ana's and Santiago
+    Canyon's), so the host's newest file alone hid the colleges it does not name (S854). Each entry keeps what a fresh
+    index of it needs: the report pattern, the status words and the client it was built with."""
     out = {}
     for path in sorted(glob.glob(os.path.join(root, "course_outline_index", "index_*.json")), key=_run_of):
         d = _json(path)
         host = urllib.parse.urlparse(d.get("url") or "").netloc
-        out[host] = {"path": os.path.relpath(path, os.path.dirname(root)), "coverage": d.get("coverage") or {},
-                     "report_titles": d.get("report_titles") or [],
-                     "wanted_with_outline": d.get("wanted_with_outline")}
+        one = {"path": os.path.relpath(path, os.path.dirname(root)), "coverage": d.get("coverage") or {},
+               "report_titles": d.get("report_titles") or [],
+               "wanted_with_outline": d.get("wanted_with_outline"), "run": str(d.get("run") or _run_of(path)),
+               "at": d.get("at") or "", "report_title": d.get("report_title"), "status": d.get("status_keep"),
+               "client": d.get("client")}
+        by_slug = dict((out.get(host) or {}).get("by_slug") or {})
+        for s in one["coverage"]:
+            by_slug[s] = one
+        out[host] = dict(one, by_slug=by_slug)
     return out
+
+
+def index_for(idx, host, slug):
+    """The newest filed index on host that names slug, or None."""
+    return ((idx.get(host) or {}).get("by_slug") or {}).get(slug)
+
+
+def own_index_host(slug, runs, idx):
+    """The curriQunet or CurricUNET host whose filed index names slug and under whose folder a read of slug is filed
+    complete, or None: the host its own read came from, whatever the census says of it."""
+    folders = {r["folder"] for r in (runs or {}).values() if r["of"] and len(r["complete"]) >= r["of"]}
+    for host in sorted(idx):
+        if (host.endswith(".curriqunet.com") or host.endswith(".curricunet.com")) and index_for(idx, host, slug) \
+                and host.split(".")[0].lower() in folders:
+            return host
+    return None
+
+
+def _reader(root=KB):
+    """The read's own module, its records pointed at root: one copy of wanted_courses, filed_with_outcomes and
+    new_only, so the queue counts a reread's courses the way the read will ask for them."""
+    spec = importlib.util.spec_from_file_location("course_outcomes_read", os.path.join(KB, "_course_outcomes_read.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.index_mod.HERE = root
+    return mod
+
+
+def reread_asks(root=KB):
+    """A function (slug, index path) -> {wanted, held, asks}: the courses a new-only reread of slug on that filed index
+    would ask for, counted by the reader's own rule. wanted: the courses the loaded records name that the index holds
+    an outline for; held: those a complete filed read under the host's folder already printed SLOs for; asks: the
+    rest. A reread that asks 0 reads nothing (S854: Palomar led the queue with 0 to ask, the night after read
+    50750366432 took its last 10), so the queue offers a fresh index instead."""
+    state, cache = {}, {}
+
+    def asks(slug, index_rel):
+        if (slug, index_rel) not in cache:
+            rd = state.get("rd") or state.setdefault("rd", _reader(root))
+            index = _json(os.path.join(os.path.dirname(root), index_rel))
+            net = urllib.parse.urlparse(index.get("url") or "").netloc.lower()
+            courses = rd.wanted_courses(index, [slug])
+            have = rd.filed_with_outcomes(os.path.join(root, "course_outcomes", index.get("host") or rd.host_slug(index["url"])),
+                                          net in rd.OBJECTIVES_ONLY_HOSTS, {str(k) for k in never_load(root)})
+            left, n = rd.new_only(courses, have)
+            cache[(slug, index_rel)] = {"wanted": n["wanted_all"], "held": n["already_read"], "asks": n["asked"]}
+        return cache[(slug, index_rel)]
+    return asks
 
 
 def live_counts(root=KB):
@@ -469,13 +538,15 @@ def report_id(url):
     return int(m.group(1)) if m else None
 
 
-def trigger(kind, slug, codes, host=None, index=None, trial=False, report=None, new_only=False):
+def trigger(kind, slug, codes, host=None, index=None, trial=False, report=None, new_only=False, status=None, client=None):
     """The lines of the trigger file a session writes and pushes on its claude/ branch. new_only: the reread of a loaded
     college, which asks only for the courses no filed read holds SLOs for (the reader's --new-only); codes is then the
     college's live gap, an estimate of the pages it asks for."""
     if kind == "index":
         lines = ["run=<today's date>", "discover=", "index=https://" + host + "/", "slugs=%s" % slug,
                  "report=%s" % (report or "")]
+        # status= and client= as the filed index was built (Saddleback and Irvine Valley share one host, S691).
+        lines += ["%s=%s" % (k, v) for k, v in (("status", status), ("client", client)) if v]
         return "kb/course_outline_index/.run", lines
     if kind == "load":
         return "kb/course_outcomes/.load", ["host=%s" % host]
@@ -500,6 +571,7 @@ def queue(root=KB):
     routes = recorded_routes(root)
     gains = reread_gains(root)
     changed = changed_since(root)
+    asks = reread_asks(root)
     out = []
     for name, n in arts.items():
         folder = folders.get(name)
@@ -521,12 +593,50 @@ def queue(root=KB):
                            why="loaded: SLOs on %d of %d Active-program courses, %d left (live count %s)"
                            % (st["have"], st["of"], st["gap"], read_at or "undated"))
                 kind, where = route_of(name, folder, cen, routes) if folder and row["courses"] else (None, "no course codes")
-                # A loaded college's reread asks only for the courses no filed read holds SLOs for
-                # (hunt-courses-reread-repeats-loaded-read, #4365), so its parts follow the gap, not every code.
+                # On an indexed host the queue counts the reread by the reader's own rule (reread_asks) before it offers
+                # one. The files outrank the census (Sam, 2026-12-01: "Load, don't hold"): a college whose own complete
+                # read is filed under an indexed host, with SLOs for at least half the courses it would ask for, reads
+                # from that host whatever the census verdict (S852: ten colleges with SLOs loaded got no reread because
+                # the census's three sampled outlines printed no SLO heading). Under half, the outline there prints few
+                # SLOs or none and no reread is offered from it (Butte's report prints objectives only, Irvine Valley's
+                # prints SLOs on 18 of 877 courses, the San Diego colleges' on none): the row says the counts.
+                census_says = None
+                if kind is None and folder and row["courses"]:
+                    own = own_index_host(slug, reads.get(slug), idx)
+                    if own:
+                        census_says, kind, where = where, "index", own
+                have = index_for(idx, where, slug) if kind == "index" else None
                 if kind == "catalog":
+                    # A catalog route has no index to count against: the live gap is the estimate of the pages it asks.
+                    row["asks"] = st["gap"]
                     row["trigger"] = trigger("read", slug, st["gap"], new_only=True)
-                elif kind == "index" and slug in ((idx.get(where) or {}).get("coverage") or {}):
-                    row["trigger"] = trigger("read", slug, st["gap"], index=idx[where]["path"], new_only=True)
+                elif have:
+                    a = asks(slug, have["path"])
+                    newest = ((gains.get(slug) or {}).get("reads") or [{}])[-1]
+                    said = "index %s of %s holds an outline for %d of its record courses and the filed reads from %s hold SLOs for %d" % (
+                        have["run"], (have["at"] or "undated")[:10], a["wanted"], where, a["held"])
+                    if a["held"] * 2 < a["wanted"] or not a["wanted"]:
+                        row["why"] += "; no reread to offer: %s%s, under half, so a reread there would find few SLOs" % (
+                            census_says + "; " if census_says else "", said)
+                    elif a["asks"]:
+                        row["asks"] = a["asks"]
+                        row["trigger"] = trigger("read", slug, a["asks"], index=have["path"], new_only=True)
+                        row["why"] += "; a new-only reread asks for %d courses (%s)" % (a["asks"], said)
+                    elif have["at"] and newest.get("at") and have["at"] > newest["at"]:
+                        row["why"] += ("; no reread to offer: %s, and the index is newer than the newest read (run %s), so "
+                                       "a fresh index has nothing to add yet" % (said, newest.get("run")))
+                    else:
+                        # A reread on this index reads nothing: the night's preparation run builds a fresh index, as
+                        # this one was built, and the reread follows it (handoff 854, item 4).
+                        row["prep"] = True
+                        row["trigger"] = trigger("index", ",".join(sorted(have["coverage"])), 0, host=where,
+                                                 report=have["report_title"], client=have["client"],
+                                                 status=have["status"] if have["status"] != "Active" else None)
+                        row["why"] += ("; a new-only reread would ask for 0 courses (%s): a fresh index first (the "
+                                       "preparation run), then the reread" % said)
+                    if census_says and row["trigger"]:
+                        row["census_set_aside"] = census_says
+                        row["why"] += "; the filed reads outrank the census here (%s)" % census_says
                 else:
                     row["why"] += "; no reread to offer: " + (where if kind is None else "no course index for %s names it" % where)
                 note = reread_note(gains.get(slug), changed.get(name)) if row["trigger"] else None
@@ -562,8 +672,8 @@ def queue(root=KB):
             continue
         index_file = None
         if kind == "index":
-            have = idx.get(where)
-            if not have or slug not in have["coverage"]:
+            have = index_for(idx, where, slug)
+            if not have:
                 row.update(state="index", why="no course index for %s names it" % where,
                            trigger=trigger("index", slug, 0, host=where))
                 continue
@@ -615,7 +725,12 @@ def todo(rows, skip=()):
     act = [r for r in rows if r["state"] in ACTIONS and r["slug"] not in skip]
     first = [r for r in act if r["state"] != "gap" and not r.get("hunt")]
     hunts = [r for r in act if r["state"] != "gap" and r.get("hunt")]
-    gaps = sorted((r for r in act if r["state"] == "gap"), key=lambda r: (r["trigger"] is None, bool(r.get("nothing_new")), -r["gap"], r["college"]))
+    # A reread ranks by the courses it asks for (asks: counted on an indexed host, the live gap on a catalog route),
+    # so a reread with nothing to ask never leads the line (S854); a fresh index (prep) is the night's other run and
+    # ranks after the rereads, largest gap first.
+    gaps = sorted((r for r in act if r["state"] == "gap"),
+                  key=lambda r: (r["trigger"] is None, bool(r.get("prep")), bool(r.get("nothing_new")),
+                                 -(r["gap"] if r.get("prep") else r.get("asks", r["gap"])), r["college"]))
     return first + gaps + hunts
 
 
@@ -646,6 +761,12 @@ def main(argv=None):
         if r["trigger"]:
             path, lines = r["trigger"]
             print("write %s:" % path)
+            for line in lines:
+                print("  " + line)
+        prep = [x for x in todo_rows if x.get("prep")]
+        if a.next and prep and not r.get("prep"):
+            path, lines = prep[0]["trigger"]
+            print("\nthe night's preparation run: %s (%s), a fresh index\nwrite %s:" % (prep[0]["college"], prep[0]["slug"], path))
             for line in lines:
                 print("  " + line)
         return 0
