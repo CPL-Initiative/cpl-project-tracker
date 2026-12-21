@@ -394,6 +394,13 @@ step "Build the statewide subject codes" <<'STEP'
 python3 kb/_statewide_subject_codes.py || { git checkout -- kb/status/statewide_subject_codes.json kb/status/statewide_code_courses 2>/dev/null || true; echo "::warning title=Statewide subject codes not rebuilt::kb/_statewide_subject_codes.py failed; kb/status/statewide_subject_codes.json is yesterday's."; }
 STEP
 
+# The stray-code rescore reads the statewide model just built (kb/_stray_code_rescore.py, S733): rebuilt here so its
+# committed CSV and picks list never fall a day behind the model. On 2026-12-21 the 06:00Z build moved four scores by
+# a point or two after a re-mint and main's lints failed until a session rebuilt the two files (S851, #5210).
+step "Rebuild the stray-code rescore" <<'STEP'
+python3 kb/_stray_code_rescore.py || { git checkout -- kb/subject_title_hunt/20261125_stray_code_rescore.csv kb/subject_title_hunt/20261125_stray_codes_a_person_picks.md 2>/dev/null || true; echo "::warning title=Stray-code rescore not rebuilt::kb/_stray_code_rescore.py failed; the committed CSV and picks list are yesterday's."; }
+STEP
+
 step "Build the Subjects recommendations" <<'STEP'
 python3 kb/_build_local_subject_recommendations.py || { git checkout -- kb/status/local_subject_recommendations.json 2>/dev/null || true; echo "::warning title=Subject recommendations not rebuilt::kb/_build_local_subject_recommendations.py failed; the Subjects page reads yesterday's kb/status/local_subject_recommendations.json."; }
 STEP
