@@ -119,9 +119,9 @@ th{position:sticky;top:0}th{padding-right:1rem!important}
 .sdir{color:var(--muted);font-size:.75em}
 .colgrip{position:absolute;top:0;right:0;width:8px;height:100%;cursor:col-resize;border-right:2px solid var(--line)}
 .colgrip:hover{border-right-color:var(--link)}.colgrip:focus-visible{border-right-color:var(--link);outline:2px solid var(--accent);outline-offset:-2px}
-.bbar table,.qt{min-width:100%}
+.bbar table,.qt,.nct{min-width:100%}
 #side[hidden],#bars[hidden]{display:none!important}
-.qt details.more{display:block;margin-top:4px}.qt details.more summary{display:inline-block;cursor:pointer;text-decoration:underline;color:var(--link,inherit);min-height:24px;line-height:24px}.qwrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:var(--surface)}.qt td,.qt th{padding:8px 10px}
+.qt details.more{display:block;margin-top:4px}.qt details.more summary{display:inline-block;cursor:pointer;text-decoration:underline;color:var(--link,inherit);min-height:24px;line-height:24px}.qwrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:var(--surface)}.qt td,.qt th,.nct td,.nct th{padding:8px 10px}
 ol.nlist{list-style:decimal;padding-left:1.6rem}ol.nlist li{display:list-item}ol.nlist .rowbtn{vertical-align:top}.bbar .head > .close{margin-left:auto}ol.nlist li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
 .fig{font:inherit;background:none;border:0;padding:0;color:var(--link);cursor:pointer;text-decoration:underline;text-underline-offset:2px;min-height:24px;min-width:24px;text-align:center}.fig b{color:inherit}
 .rowbtn{font:inherit;background:none;border:0;padding:0;color:var(--link);cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:2px;min-height:24px;min-width:24px}
@@ -304,7 +304,7 @@ function needDet(cb){if(DET)return cb();fetch('caep_details.json').then(function
 function start(D){
 var F=D.fams, T=D.totals;
 var CAT="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/";
-var TABS=[["adopt","Adopt now"],["browse","Browse by credential"],["precedent","Adopt from one college"],["build","Build first"],["commons","Join the Commons"],["ask","Ask partners"],["method","Read the method"]];
+var TABS=[["adopt","Adopt now"],["browse","Browse by credential"],["precedent","Adopt from one college"],["build","Build first"],["noncredit","College noncredit"],["commons","Join the Commons"],["ask","Ask partners"],["method","Read the method"]];
 var STATUS={browse:"adopt",precedent:"thin",build:"build"};
 // the linked figures count the data the page loads, never a typed-in number
 (function(){var pairs={},st={};F.forEach(function(f){(f.credit||[]).concat(f.potential||[]).forEach(function(c){pairs[f.id+"|"+c[0]]=1});st[f.status]=(st[f.status]||0)+1});
@@ -457,13 +457,13 @@ commons:'<div class="prose"><h2>Join the inventory to the Commons</h2><ol class=
 '<li><b>Pair the college noncredit programs.</b> This page now lists them beside the adult schools. The Commons would key them by COCI control number, so a learner’s path from adult school to noncredit to credit can be traced program by program.</li>'+
 '<li><b>Queue Quick Adopt by region.</b> Pair each credential a region’s schools teach with a college in that region that can adopt it, and carry the pairs in the CSM Workspace.</li></ol></div>',
 ask:'<div class="prose"><h2>Ask our partners</h2><ol class="steps"><li>Which credentials matter most to adult education and workforce partners in the coming year?</li><li>Can the consortia share learner counts by program, so a college sees how many completers an adoption would serve?</li><li>Can the inventory keep stable record IDs across refreshes?</li><li>Would a three-region pilot, one consortium and one college on one ready credential each, make a good first step?</li></ol></div>',
-method:'<div class="prose"><h2>Read the method</h2><ul class="plain note"><li>Source: the CAEP noncredit inventory, adult education and community college export of November 23, 2026: '+T.records.toLocaleString()+' records, '+T.ae.toLocaleString()+' adult education and '+T.cc.toLocaleString()+' college noncredit.</li><li>We count the '+T.ae_inhouse.toLocaleString()+' programs the schools deliver themselves; '+T.ed2go.toLocaleString()+' online vendor listings join later by credential. The inventory files ROPs and county offices of education under adult education; we mark the '+T.rop_inventory+' it names so they can be picked out. ROP programs for high school students sit outside the inventory.</li><li>College noncredit programs join a credential the same way, by their own name or stated credential: '+T.nc_programs.toLocaleString()+' programs at '+T.nc_colleges+' of the '+T.cc_colleges+' colleges in the inventory. '+T.nc_own_credit+' sit at a college that already gives credit for the credential, and '+T.nc_own_could+' at a college that could adopt it.</li><li>A program joins a credential when its name, stated credential or CIP title names it. The '+F.length+' credentials here cover '+T.ae_inhouse_matched.toLocaleString()+' of the '+T.ae_inhouse.toLocaleString()+' programs.</li><li>Get credit at lists the colleges that built or articulated a verified exhibit, as MAP listed them in CPL Opportunities on October 26, 2026. Could adopt comes from the Exhibit and CR Adoption view’s list: colleges teaching a course under the same M-ID as an articulated course, with M-IDs flagged as over-merged held out.</li>'+(function(){var cs=(D.noncredit||{}).colleges||{},n=0,k=0,c=0;Object.keys(cs).forEach(function(x){c++;cs[x].programs.forEach(function(p){n++;if(p[2].length)k++})});return n?'<li>Exam credit through the credit version of a course: a noncredit course and the credit course matched to it by title at the same college, where MAP holds credit by exam or noncredit-sourced credit on the credit course. A pair the college has not confirmed is marked. All noncredit programs lists the '+n.toLocaleString()+' active or approved noncredit programs COCI holds at the '+c+' colleges with a noncredit program here; '+k+' have exam credit this way.</li>':''})()+'<li>Regions follow the county of the school or noncredit program, and the Strong Workforce region of a college that gives credit. This page is a snapshot.</li></ul></div>'};
+method:'<div class="prose"><h2>Read the method</h2><ul class="plain note"><li>Source: the CAEP noncredit inventory, adult education and community college export of November 23, 2026: '+T.records.toLocaleString()+' records, '+T.ae.toLocaleString()+' adult education and '+T.cc.toLocaleString()+' college noncredit.</li><li>We count the '+T.ae_inhouse.toLocaleString()+' programs the schools deliver themselves; '+T.ed2go.toLocaleString()+' online vendor listings join later by credential. The inventory files ROPs and county offices of education under adult education; we mark the '+T.rop_inventory+' it names so they can be picked out. ROP programs for high school students sit outside the inventory.</li><li>College noncredit programs join a credential the same way, by their own name or stated credential: '+T.nc_programs.toLocaleString()+' programs at '+T.nc_colleges+' of the '+T.cc_colleges+' colleges in the inventory. '+T.nc_own_credit+' sit at a college that already gives credit for the credential, and '+T.nc_own_could+' at a college that could adopt it.</li><li>A program joins a credential when its name, stated credential or CIP title names it. The '+F.length+' credentials here cover '+T.ae_inhouse_matched.toLocaleString()+' of the '+T.ae_inhouse.toLocaleString()+' programs.</li><li>Get credit at lists the colleges that built or articulated a verified exhibit, as MAP listed them in CPL Opportunities on October 26, 2026. Could adopt comes from the Exhibit and CR Adoption view’s list: colleges teaching a course under the same M-ID as an articulated course, with M-IDs flagged as over-merged held out.</li>'+(function(){var cs=(D.noncredit||{}).colleges||{},n=0,k=0,c=0;Object.keys(cs).forEach(function(x){c++;cs[x].programs.forEach(function(p){n++;if(p[2].length)k++})});return n?'<li>Exam credit through the credit version of a course: a noncredit course and the credit course matched to it by title at the same college, where MAP holds credit by exam or noncredit-sourced credit on the credit course. A pair the college has not confirmed is marked. College noncredit lists the '+n.toLocaleString()+' active or approved noncredit programs COCI holds at '+c+' colleges; '+k+' have exam credit this way.</li>':''})()+'<li>Regions follow the county of the school or noncredit program, and the Strong Workforce region of a college that gives credit. This page is a snapshot.</li></ul></div>'};
 function render(){
  [].forEach.call(tl.children,function(b){var on=b.dataset.k===state.tab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
  var k=state.tab,h='<div class="panel" role="tabpanel" aria-labelledby="tab-'+k+'">';
- h+=k==='adopt'?queue():STATUS[k]?'<p>'+INTRO[k]+'</p>'+cards(k):PROSE[k];
+ h+=k==='adopt'?queue():k==='noncredit'?ncTable():STATUS[k]?'<p>'+INTRO[k]+'</p>'+cards(k):PROSE[k];
  document.getElementById('panels').innerHTML=h+'</div>';
- enhance(document.querySelector('#panels .qt'),'queue');
+ enhance(document.querySelector('#panels .qt'),'queue');enhance(document.querySelector('#panels .nct'),'noncredit');
  var tot=F.filter(function(f){return famOK(f)&&L(f).all.length}).length;
  document.getElementById('rnote').textContent=(R()||state.sector||state.site||state.kind||state.seg||state.q)?tot+' of '+F.length+' credentials match.'+(R()?' Bold colleges sit in this region.':''):'';
  renderBars();if(state.fam&&state.side)showSide()
@@ -474,6 +474,7 @@ document.getElementById('panels').addEventListener('click',function(e){
   else{state.fam=id;addBar(id,'colleges',rg)}
   return}
  var m=e.target.closest('[data-qmore]');if(m){QSHOW=100000;render();return}
+ var nb=e.target.closest('[data-ncc]');if(nb){anchor(nb);state.hist=[];state.side={k:'ncc',key:nb.dataset.ncc};showSide();document.getElementById('side-close').focus();return}
  var q=e.target.closest('[data-qfam]');
  if(q){state.fam=q.dataset.qfam;state.hist=[];state.barRegion=q.dataset.qreg;
   if(q.dataset.qb!==undefined){anchor(q);state.side={k:'college',key:q.dataset.qb};addBar(state.fam,'colleges','');showSide();document.getElementById('side-close').focus()}
@@ -578,7 +579,25 @@ function allNcBlock(name){var ps=ncPrograms(name);if(!ps.length)return '';
  return sec('All noncredit programs ('+ps.length+')','<p class="note">'+yes.length+' of the '+ps.length+' active or approved noncredit programs COCI lists at '+esc(name)+' have exam credit through the credit version of a course.</p>'+
   (yes.length?'<h4 class="sublist">With exam credit through the credit version of a course ('+yes.length+')</h4><ul class="list ncall">'+yes.map(li).join('')+'</ul>':'')+
   (no.length?'<details class="ncmore"><summary>No exam credit through a credit course yet ('+no.length+')</summary><ul class="list ncall">'+no.map(li).join('')+'</ul></details>':''))}
+// College noncredit (Sam, 2026-12-21: "cover all 107 colleges / 2,807 Active & Approved noncredit programs and all
+// mirror-pair exam-credit opportunities"): every college COCI lists with a live noncredit program, whether or not the
+// CAEP inventory placed one of its programs under a credential here.
+function ncOther(name){var c=((D.noncredit||{}).colleges||{})[name];return (c&&c.other_exam)||[]}
+function ncRows(){var cs=(D.noncredit||{}).colleges||{},q=(state.q||'').toLowerCase();
+ return Object.keys(cs).filter(function(n){var c=cs[n];return (!R()||c.region===R())&&(!q||n.toLowerCase().indexOf(q)>=0||c.programs.some(function(p){return p[0].toLowerCase().indexOf(q)>=0}))}).map(function(n){var c=cs[n];
+  return {name:n,region:c.region||'',progs:c.programs.length,exam:c.programs.filter(function(p){return p[2].length}).length,other:(c.other_exam||[]).length}})}
+function ncTable(){var rs=ncRows(),np=0,ne=0,no=0;rs.forEach(function(r){np+=r.progs;ne+=r.exam;no+=r.other});
+ var h='<p>Every college with an active or approved noncredit program in COCI, whether or not the adult education inventory placed one of its programs under a credential on this page. Exam credit through the credit version of a course counts a noncredit course matched to a credit course at the same college, where MAP holds credit by exam on the credit course. Click a college for its programs.</p>'+
+  '<p class="nums"><b>'+rs.length.toLocaleString()+'</b> '+plural(rs.length,'college')+(R()?' in '+esc(R()):'')+': '+np.toLocaleString()+' noncredit '+plural(np,'program')+', '+ne.toLocaleString()+' with exam credit through a credit course, and '+no.toLocaleString()+' more noncredit '+plural(no,'course')+' with exam credit that no program lists.</p>';
+ if(!rs.length)return h+'<p class="note">None match the filters.</p>';
+ return h+'<div class="qwrap" role="region" aria-label="College noncredit programs" tabindex="0"><table class="nct"><colgroup><col style="width:34%"><col style="width:22%"><col><col><col></colgroup><thead><tr><th scope="col">College</th><th scope="col">Region</th><th scope="col">Noncredit programs</th><th scope="col">With exam credit</th><th scope="col">Courses outside a program</th></tr></thead><tbody>'+
+  rs.map(function(r){return '<tr><td><button class="rowbtn" data-ncc="'+esc(r.name)+'">'+esc(r.name)+'</button></td><td>'+(esc(r.region)||'<span class="sub">Not on this page’s region list</span>')+'</td><td>'+r.progs+'</td><td>'+r.exam+'</td><td>'+r.other+'</td></tr>'}).join('')+'</tbody></table></div>'}
+function ncSide(name){var c=((D.noncredit||{}).colleges||{})[name];if(!c)return;var o=ncOther(name),land=(D.landing||{})[name];
+ var h=kv([['Region',esc(c.region)],['In the inventory',c.caep?'The adult education inventory places a program here under a credential':'No program here is placed under a credential yet']])+allNcBlock(name);
+ if(o.length)h+=sec('Exam credit on a noncredit course no program lists ('+o.length+')','<ul class="list exam">'+o.map(function(e){return '<li><span>'+examLine(e)+((e[6]||0)<100?'<span class="sub unconfirmed">'+esc(UNCONFIRMED)+'</span>':'')+'</span>'+(land?'<a class="qa-link" href="'+esc(studentUrl(land,e[4]))+'" target="_blank" rel="noopener">Send a student</a>':'')+'</li>'}).join('')+'</ul>');
+ document.getElementById('side-title').textContent=name;document.getElementById('side-body').innerHTML=h;document.getElementById('side').hidden=false;sizeView();settle()}
 function showSide(){
+ if(state.side&&state.side.k==='ncc'){ncSide(state.side.key);return}
  if(state.side&&(state.side.k==='prog'||state.side.k==='college')&&!DET){needDet(showSide);return}
  var f=famBy(state.fam),s=state.side||{k:'fam'},h='',title=f.name;
  var back=(state.hist&&state.hist.length)?'<button class="close back" data-back="1">Back</button>':'';
@@ -671,7 +690,7 @@ var grip=document.getElementById('grip');
 grip.addEventListener('pointerdown',function(e){e.preventDefault();grip.setPointerCapture(e.pointerId);function mv(ev){anchor(document.querySelector('#bars tr.cur'));state.sw=Math.max(300,Math.min(maxW(),window.innerWidth-ev.clientX));sizeView();settle()}function up(){grip.removeEventListener('pointermove',mv);grip.removeEventListener('pointerup',up)}grip.addEventListener('pointermove',mv);grip.addEventListener('pointerup',up)});
 grip.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();state.sw=Math.max(300,Math.min(maxW(),state.sw+(e.key==='ArrowLeft'?40:-40)));sizeView()}});
 window.addEventListener('resize',sizeView);
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&state.fam)closeAll()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&(state.fam||state.side))closeAll()});
 sel.onchange=function(){state.region=sel.value;state.barRegion=undefined;QSHOW=100;fillSites();render()};
 ssel.onchange=function(){state.sector=ssel.value;QSHOW=100;render()};
 tsel.onchange=function(){state.site=tsel.value;QSHOW=100;render()};
