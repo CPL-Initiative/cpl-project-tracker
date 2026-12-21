@@ -20,6 +20,7 @@ WANT = ["MiraCosta College", "Ohlone College", "Cañada College", "Skyline Colle
 rulings = json.load(open(os.path.join(ROOT, "kb", "reference", "rulings_waiting.json"), encoding="utf-8"))["rulings"]
 hunts = json.load(open(os.path.join(ROOT, "kb", "status", "collect_hunts.json"), encoding="utf-8"))["rows"]
 hunt_keys = {r.get("key") for r in hunts} | {r.get("id") for r in hunts}
+colleges = {c.get("name") for c in json.load(open(os.path.join(ROOT, "kb", "status", "commons_data.json"), encoding="utf-8"))["colleges"]}
 
 fails = 0
 
@@ -41,7 +42,10 @@ for c in WANT:
     refs = close_job_rulings.references(e.get("applies_in"))
     check("%s: waits on its outline hunt row only (no #N that a merge could end)" % c,
           refs == [("hunt", "outline_source|" + c)], refs)
-    check("%s: that hunt row exists today" % c, ("outline_source|" + c) in hunt_keys)
+    # The row closes when the college's outlines load, which is the request answered (S859: Hartnell's load failed the
+    # old "exists today" check). A key no row could ever carry is one whose college name COBI does not know.
+    check("%s: that hunt row is open, or closed for a college COBI knows" % c,
+          ("outline_source|" + c) in hunt_keys or c in colleges, sorted(colleges)[:5])
 
 print("cor_export_requests_dec9_test.py: %s" % ("all passed" if not fails else "%d failed" % fails))
 sys.exit(1 if fails else 0)
