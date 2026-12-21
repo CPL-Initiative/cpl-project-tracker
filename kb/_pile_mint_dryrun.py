@@ -19,6 +19,9 @@ holds for it.
 THE SUBJ4. Every route is measured on the identity-holding courses (a control number that names one course and sits
 in an M-ID's members), each course left out of its own measure, and decides only where it is right at least 98% of
 the time on that measure. The TOP code is read nowhere.
+  The guard (S848, re-mint step 2): every misfile sweep flag stops voting; routes (i) and (iii) skip a subject code
+  whose holders carry different SUBJ4s at different colleges; a course routes (i) to (iii) place must share a subject
+  word with at least two ordinary titles under its SUBJ4, or it is held (title_shares_no_word_with_its_subj4).
   (r)   A ruled kind (RULED_KINDS: a shell kind a decision placed, with its slug and grounds) mints its bare title
         under the ruled SUBJ4, one common course per (title, band) statewide; a title naming more than the kind is
         held and listed by class. The first: d-tutoring-under-lskl-2026-11-21, Supervised Tutoring and Tutoring
@@ -179,6 +182,23 @@ def shell_pattern(title):
 def shell_kind(title):
     p = shell_pattern(title)
     return "ordinary" if p is None else (p if p == CODE_ONLY else "generic shell: " + p)
+
+
+GENERIC_SHARE = 0.10   # S848: a title word used under more than this share of the SUBJ4s is generic
+TITLE_WORD_MIN = 2     # S848: the shared word must stand in at least two other titles under the SUBJ4
+GENERIC_MIN = 5        # S848: and a word is generic only once it is used under more than this many SUBJ4s
+_TITLE_STOP = {"and", "the", "for", "with", "from", "into", "of", "in", "to", "a", "an", "on", "at", "or"}
+
+
+def title_words(title):
+    """The subject words of a title: lower case, four letters or more, a plural s dropped, numerals and stop words
+    left out. The title check (S848) compares these with the titles already under a SUBJ4."""
+    out = set()
+    for w in re.findall(r"[a-z]+", seed.ntitle(title or "").lower()):
+        if len(w) < 4 or w in _TITLE_STOP or re.fullmatch(r"[ivxl]+", w):
+            continue
+        out.add(w[:-1] if w.endswith("s") and not w.endswith("ss") else w)
+    return out
 
 
 def fold_key(title):
@@ -497,6 +517,7 @@ def compute_plan(inp, today):
     hlist = []
     seen = set()
     misfiled_left_out = set()
+    misfiled_titles = []
     for c in courses:
         if c["ctrl"] in seen or ctrl_rows[c["ctrl"]] > 1 or c["ctrl"] not in by_cn:
             continue
@@ -508,10 +529,50 @@ def compute_plan(inp, today):
             # this, a misfiled holder graded itself right: DENT M1009 Advanced Tap Dance taught route (ii) that its
             # college's DA code means DENT.
             misfiled_left_out.add(mid)
+            misfiled_titles.append((mid.split(" ")[0], c["title"], shell_pattern(c["title"])))
             continue
         if mid:
             hlist.append({"college": c["college"], "ns": seed.normsubj(c["subj"]), "s4": mid.split(" ")[0],
-                          "mid": mid, "kind": shell_pattern(c["title"]), "band": band_of(c["credit"])})
+                          "mid": mid, "kind": shell_pattern(c["title"]), "band": band_of(c["credit"]),
+                          "title": c["title"]})
+
+    # S848 guard (b): a local subject code whose holders carry different SUBJ4s at different colleges means one
+    # thing at one college and another elsewhere. Routes (i) and (iii) read the code with no college, so they skip it;
+    # route (ii) reads it per college and stays. Root cause of the S842 misfiles: the college-less subject map.
+    by_code_college = defaultdict(lambda: defaultdict(Counter))
+    for h in hlist:
+        by_code_college[h["ns"]][h["college"]][h["s4"]] += 1
+    split_codes = {ns: sorted({cc.most_common(1)[0][0] for cc in cols.values()})
+                   for ns, cols in by_code_college.items()
+                   if len({cc.most_common(1)[0][0] for cc in cols.values()}) > 1}
+
+    # S848 guard (c): the title check. A course placed by route (i), (ii) or (iii) must share a subject word with the
+    # ordinary titles already under that SUBJ4, in at least TITLE_WORD_MIN of them (one stray misfile is no evidence);
+    # "Advanced Tap Dance" shares none with DENT. Words used under more than
+    # GENERIC_SHARE of the SUBJ4s ("introduction", "advanced") say nothing about a subject and never count.
+    vocab = defaultdict(Counter)
+    for h in hlist:
+        if h["kind"] is None:
+            for w in title_words(h["title"]):
+                vocab[h["s4"]][w] += 1
+    df = Counter(w for v in vocab.values() for w in v)
+    generic = {w for w, n in df.items() if n > max(GENERIC_SHARE * len(vocab), GENERIC_MIN)}
+
+    def title_fits(title, s4, own=False):
+        v = vocab.get(s4) or {}
+        return any(v.get(w, 0) - (1 if own else 0) >= TITLE_WORD_MIN for w in title_words(title) - generic)
+
+    # the check's reach: the sweep's flagged holders against the SUBJ4 they are filed under
+    caught = Counter()
+    for s4_, t_, k_ in misfiled_titles:
+        if k_ is None and title_words(t_) - generic:
+            caught["flagged"] += 1
+            caught["caught"] += not title_fits(t_, s4_)
+    title_loo = Counter()
+    for h in hlist:
+        if h["kind"] is None and title_words(h["title"]) - generic:
+            title_loo["holders"] += 1
+            title_loo["fit"] += title_fits(h["title"], h["s4"], own=True)
 
     # route (i): its reading of every holder, per subject code (the floor) and per title kind (finding 1)
     code_stats = defaultdict(lambda: [0, 0])
@@ -614,6 +675,10 @@ def compute_plan(inp, today):
     def machine_ordinary(c, ns, tag):
         """Routes (i), (ii), (iii) for an ordinary title: ("placed", s4, route, conf, disc) or ("held", list, row)."""
         disc, s4, note = ri(ns)
+        split = split_codes.get(ns)
+        if s4 and split:
+            note = f"its holders carry {', '.join(split)} at different colleges, so route (i) skips {ns}"
+            s4 = None
         route = "i" if s4 else None
         conf = None
         if s4:
@@ -624,7 +689,7 @@ def compute_plan(inp, today):
             conf = round(r / n, 4)
         else:
             for rt, w in (("ii", winner(col.get((c["college"], ns), {}))),
-                          ("iii", winner(state.get(ns, {})) if len(ns) > SUBJ_SHORT else None)):
+                          ("iii", winner(state.get(ns, {})) if len(ns) > SUBJ_SHORT and not split else None)):
                 if not accept(rt, w):
                     continue
                 cand = w[0]
@@ -635,6 +700,8 @@ def compute_plan(inp, today):
                 break
         if not s4:
             return ("held", "no_route_gives_a_subj4", dict(tag, why=note or "no route reaches its floor"))
+        if not title_fits(c["title"], s4):
+            return ("held", "title_shares_no_word_with_its_subj4", dict(tag, subj4=s4, route=route))
         return ("placed", s4, route, conf, disc if route == "i" else (disc or s4_disc.get(s4)))
 
     for c in wave:
@@ -793,6 +860,18 @@ def compute_plan(inp, today):
             "holders_answered": floor_loo["answered"], "holders_answered_right": floor_loo["answered_right"],
             "holders_at_floor": floor_loo["at_floor"], "holders_at_floor_right": floor_loo["at_floor_right"],
             "subject_codes_at_floor": len(codes_at_floor), "subject_codes_answered": len(code_stats),
+        },
+        "guard_s848": {
+            "how": ("Re-mint step 2 (S848). Every misfile sweep flag stops voting, whatever its confidence; routes (i) "
+                    "and (iii) skip a subject code whose holders carry different SUBJ4s at different colleges; a course "
+                    "routes (i) to (iii) place must share a subject word with the ordinary titles under its SUBJ4. "
+                    "TOP is read nowhere (CLAUDE.md Rule 7)."),
+            "misfile_min": MISFILE_MIN, "misfiled_holders_left_out": len(misfiled_left_out),
+            "codes_split_by_college": len(split_codes),
+            "codes_at_floor_split_by_college": sorted(ns for ns in codes_at_floor if ns in split_codes),
+            "sweep_flagged_courses_checked": caught["flagged"], "sweep_flagged_courses_the_title_check_holds": caught["caught"],
+            "title_check_holders": title_loo["holders"], "title_check_holders_fit": title_loo["fit"],
+            "generic_share": GENERIC_SHARE, "generic_words": len(generic), "title_word_min": TITLE_WORD_MIN,
         },
         "shell_conventions": [conventions[k] for k in sorted(conventions, key=lambda k: (k[0], k[1]))],
         "person_decision_recall": {
@@ -1066,11 +1145,12 @@ def _exact_title_overlap(plan, by_ctrl):
 
 # ── loading ────────────────────────────────────────────────────────────────
 MISFILE_SWEEP = os.path.join(HERE, "remint_dryrun", "s842_misfile_sweep.json")
-MISFILE_MIN = 85
+MISFILE_MIN = 0   # S848: every flag stops voting, the 366 under 85 too (handoff S847, re-mint step 2)
 
 
 def misfiled_mids(path=MISFILE_SWEEP):
-    """The M-IDs the S842 sweep flagged at MISFILE_MIN or higher: filed under the wrong subject, so they never vote."""
+    """The M-IDs the S842 sweep flagged at MISFILE_MIN or higher: filed under the wrong subject, so they never vote.
+    S842 kept the 366 weaker flags voting; S848 stops them too, since a doubted holder must not teach a route."""
     if not os.path.exists(path):
         return frozenset()
     return frozenset(f["mid"] for f in _load(path).get("flags") or [] if f.get("confidence", 0) >= MISFILE_MIN)

@@ -147,5 +147,44 @@
    "by": "S848 conductor, Supabase execute_sql",
    "live_select": "1 row, verified by Sam, summary 364 characters"
   }
+ },
+ "third_write": {
+  "what": "Three more S848 rows, insert-only, applied live 2026-12-21 through execute_sql: Sam's hero-header-type scope ruling (written earlier in S848, missing from this receipt until now), the pile-mint guard decision (proposed) and Sam's story-editor crop and Save/Publish ruling.",
+  "slugs": [
+   "r-match-funding-hero-header-type-only-sam-2026-12-21",
+   "d-pile-mint-guard-step2-s848",
+   "r-stories-crop-in-frame-and-save-ack-sam-2026-12-21"
+  ],
+  "ids": [
+   "c4a1e7d2-6b3f-5a90-9e18-73d2b5f0a4c6",
+   "5e2b9c14-8a7d-5f03-9c61-0d4e7b2a9f58",
+   "a73f0e26-41c9-5d8b-b2e5-9f16c08d3a71"
+  ],
+  "applied": {
+   "at": "2026-12-21",
+   "by": "Sky 848",
+   "live_select": [
+    {
+     "slug": "r-match-funding-hero-header-type-only-sam-2026-12-21",
+     "status": "verified",
+     "summary_len": 295,
+     "creates": 1
+    },
+    {
+     "slug": "d-pile-mint-guard-step2-s848",
+     "status": "proposed",
+     "summary_len": 344,
+     "creates": 1
+    },
+    {
+     "slug": "r-stories-crop-in-frame-and-save-ack-sam-2026-12-21",
+     "status": "verified",
+     "summary_len": 316,
+     "creates": 1
+    }
+   ]
+  },
+  "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('r-match-funding-hero-header-type-only-sam-2026-12-21','d-pile-mint-guard-step2-s848','r-stories-crop-in-frame-and-save-ack-sam-2026-12-21')); delete from public.cpl_memory where slug in ('r-match-funding-hero-header-type-only-sam-2026-12-21','d-pile-mint-guard-step2-s848','r-stories-crop-in-frame-and-save-ack-sam-2026-12-21');",
+  "verify": "select slug, status, length(summary) from public.cpl_memory where slug in ('r-match-funding-hero-header-type-only-sam-2026-12-21','d-pile-mint-guard-step2-s848','r-stories-crop-in-frame-and-save-ack-sam-2026-12-21') order by slug;"
  }
 }
