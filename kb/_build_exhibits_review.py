@@ -411,11 +411,33 @@ def _lz_key(code):
     return re.sub(r"(?<!\d)0+(?=\d)", "", _code_key(code))
 
 
-def identity_course_index(members):
-    """(normalized college, leading-zero-free course key) -> the identity ids the members file files that course under."""
+# An identity that never carries a credit line from one discipline to another (COBIx's blocker on #5243, S857): the
+# work-experience umbrella (WEXP, one shared course for every discipline's cooperative education: WEXP M1001 holds 106
+# colleges' Agriculture, Business, Fashion and Political Science work experience, so West LA's DEN AST 912 made every
+# one of them a Dental Assisting adopter), and any identity kb/_flags.py marks not applicable (internship, independent
+# study, a code-only listing).
+UMBRELLA_PREFIXES = ("WEXP",)
+
+
+def not_applicable_identities(root=None):
+    """The identity ids kb/coci_not_applicable.json flags, every kind."""
+    doc = load_json(root or os.path.dirname(HERE), "kb/coci_not_applicable.json", {}) or {}
+    return set((doc.get("cards") or {}).keys())
+
+
+def bridges(ident, skip=()):
+    """True when an identity may carry could adopt from one college's credit line to another college."""
+    return bool(ident) and not str(ident).upper().startswith(UMBRELLA_PREFIXES) and ident not in skip
+
+
+def identity_course_index(members, skip=()):
+    """(normalized college, leading-zero-free course key) -> the identity ids the members file files that course under.
+    An identity that does not bridge (bridges()) is left out."""
     names = [norm_college(clean_college(n)) for n in members.get("colleges") or []]
     out = {}
     for ident, rows in (members.get("members") or {}).items():
+        if not bridges(ident, skip):
+            continue
         for r in rows or []:
             c = r.get("c")
             if c is None or c >= len(names) or not r.get("n"):
@@ -426,11 +448,11 @@ def identity_course_index(members):
     return out
 
 
-def articulated_identities(art, members, index=None):
+def articulated_identities(art, members, index=None, skip=()):
     """The identities (M-ID, C-ID or CCN, as Unified Courses files them) of the local courses the articulating colleges
     name in their credit lines. A line names its course as the college wrote it ("Air Conditioning (AIRC) 133",
     "TECALC 087"); the code in parentheses stands in for a subject name before it."""
-    index = identity_course_index(members) if index is None else index
+    index = identity_course_index(members, skip) if index is None else index
     found = []
     for college, lines in art.items():
         ck = norm_college(college)
@@ -453,7 +475,7 @@ def rec_units(credit):
     return float(m.group(1)) if m else 0.0
 
 
-def adoption_file(statewide, prescriptive, members=None):
+def adoption_file(statewide, prescriptive, members=None, skip=None):
     """Exhibit Adoption's per-credential view, for the credential panel: per canonical credential,
     what each articulating college articulated (its distinct credit recommendation lines and their
     units), the courses each could-adopt college already teaches, the exhibits in MAP, the CIP sector
@@ -486,7 +508,8 @@ def adoption_file(statewide, prescriptive, members=None):
     for ut, p in (prescriptive or {}).items():
         if ut in by or (p or {}).get("n_colleges"):
             by.setdefault(ut, {"art": {}, "records": [], "cip": ""})
-    index = identity_course_index(members) if members else None
+    skip = not_applicable_identities() if skip is None else skip
+    index = identity_course_index(members, skip) if members else None
     out = {}
     for ut in sorted(by):
         rec = by[ut]
@@ -496,7 +519,7 @@ def adoption_file(statewide, prescriptive, members=None):
         # The articulated courses' own identities in Unified Courses (S857): the prescriptive layer reads
         # kb/coci_articulations.json, whose course ids for OSHA 30, S-190, EPA 608 and FAA A&P are one-college M-IDs
         # minted before their courses joined the shared identity (Palo Verde's FST 148 is FIRE M1020, 12 colleges).
-        for ident in (articulated_identities(art, members, index) if members else []):
+        for ident in (articulated_identities(art, members, index, skip) if members else []):
             for c, rows in identity_colleges(members, ident).items():
                 if c in art or not c:
                     continue
@@ -1139,7 +1162,7 @@ def build(root, live=None):
                               if not n.get("fold_report") and cards and n.get("raw_title") in still
                               and n.get("raw_title") in saved})
     by_raw = exhibits_by_raw(statewide, [n.get("raw_title") for n in needs])
-    adoption = adoption_file(statewide, prescriptive, members)
+    adoption = adoption_file(statewide, prescriptive, members, not_applicable_identities(root))
     # The titles in use (Sam, 2026-11-12): the reference's titles with their issuer, local titles and colleges, the
     # same counts kb/_build_exhibits_related.py writes for the Related titles panel, and the statewide list.
     unified = load_json(root, "kb/unified_titles.json", {}) or {}

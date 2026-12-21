@@ -982,6 +982,31 @@ check("S857: every other college holding a course of that identity could adopt i
 check("S857: with no members file the could-adopt list is the prescriptive layer's alone",
       not B.adoption_file(sw, {})["credentials"]["Introduction to Wildland Fire Behavior (S-190)"].get("c"))
 
+# COBIx's blocker on #5243 (S857): the work-experience umbrella never carries a credit line across disciplines. West LA's
+# DEN AST 912 (Cooperative Education - Dental Assisting) sits in WEXP M1001 beside Agriculture and Business work
+# experience; it must not make those colleges Dental Assisting adopters. A not-applicable identity is left out too.
+wmem = {"colleges": ["West Los Angeles College", "Allan Hancock College", "College of Alameda", "Cerritos College"],
+        "members": {"WEXP M1001": [{"c": 0, "n": "DEN AST 912", "t": "Cooperative Education - Dental Assisting", "u": 3},
+                                   {"c": 1, "n": "AG 149", "t": "Agriculture Work Experience", "u": 2},
+                                   {"c": 2, "n": "BUS 451", "t": "Work Experience", "u": 2}],
+                    "DENT M1010": [{"c": 0, "n": "DEN AST 101", "t": "Dental Assisting I", "u": 4},
+                                   {"c": 3, "n": "DA 100", "t": "Dental Assisting I", "u": 4}],
+                    "DENT M10ZZ": [{"c": 0, "n": "DEN AST 199", "t": "Independent Study", "u": 1},
+                                   {"c": 2, "n": "DA 199", "t": "Independent Study", "u": 1}]}}
+wsw = {"exhibits": [{"unified_title": "Registered Dental Assistant (RDA)", "is_classified": True,
+                     "credit_recs": [{"course": "DEN AST 912", "credit": "3 hours"}, {"course": "DEN AST 101", "credit": "4 hours"},
+                                     {"course": "DEN AST 199", "credit": "1 hour"}],
+                     "adopter_rec_idx": {"West Los Angeles College": [0, 1, 2]}, "adopter_names": ["West Los Angeles College"]}]}
+check("WEXP M1001 and a not-applicable identity never become an articulated course's identity",
+      B.articulated_identities({"West Los Angeles College": [["DEN AST 912", ""], ["DEN AST 101", ""], ["DEN AST 199", ""]]},
+                               wmem, skip={"DENT M10ZZ"}) == ["DENT M1010"])
+waf = B.adoption_file(wsw, {}, wmem, skip={"DENT M10ZZ"})
+wc = sorted(waf["colleges"][int(k)] for k in waf["credentials"]["Registered Dental Assistant (RDA)"].get("c", {}))
+check("the work-experience umbrella does not expand could adopt: only the Dental Assisting college is named",
+      wc == ["Cerritos College"], wc)
+check("the committed build leaves out WEXP M1001 (kb/coci_not_applicable.json read, the prefix rule on top)",
+      not B.bridges("WEXP M1001") and B.bridges("DENT M1010"))
+
 failed = [n for n, ok in results if not ok]
 print("\n%d/%d checks passed" % (len(results) - len(failed), len(results)))
 sys.exit(1 if failed else 0)
