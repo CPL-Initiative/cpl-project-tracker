@@ -2,12 +2,12 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 231,
+  "rows": 230,
   "by_area": {
    "exhibits": 26,
    "subjects": 7,
    "common_crs": 2,
-   "courses": 62,
+   "courses": 61,
    "programs": 109,
    "skyview": 4,
    "library": 5,
@@ -7045,36 +7045,6 @@
    ],
    "owner": "Sky (Courses)",
    "from": "S854, the 12:12Z firing of 2026-12-21",
-   "id": "hunt-courses-san-jose-city-program-course-codes-carry-subject-name-s854",
-   "kind": "count_fix",
-   "college": "San Jose City College",
-   "source": "Live SELECT 2026-12-21T12:20Z on coci_program_courses and course_outcomes for San Jose City College; kb/status/commons_data.json live block read 08:05Z (slo_courses 603, slo_courses_on_active 28, active_courses 355); load receipt kb/receipts/course_outcomes_sjcc_48534225227.json (603 inserted)",
-   "reason": "San Jose City College holds 603 live SLO rows (603 course codes, loaded Dec 10), and the Commons counts SLOs on 28 of its 355 Active-program courses. Its program-course rows print the subject's name before the code: 1,296 of its 1,529 coci_program_courses rows (457 distinct codes) read like 'Accounting (ACCTG) 101', where course_outcomes reads 'ACCTG 101'. kb/course_key.py's key cannot match the two spellings, so the count, the outline queue's gap (327) and every join from a program course to its outline miss them. Only 24 of its 504 program-course codes match an outcome code exactly. No other college's rows carry this spelling (one live SELECT over the table). The loaded program records themselves name the short code (the outline index found an outline for 603 record courses), so the long spelling enters where the rows are written to coci_program_courses.",
-   "examples": [
-    "Accounting (ACCTG) 101 in coci_program_courses; ACCTG 101 in course_outcomes",
-    "Administration of Justice (AJ) 10, (AJ) 110 and (AJ) 111: the same spelling on every AJ course",
-    "Air Conditioning (AIRC) 133 in coci_program_courses; AIRC 121 and AIRC 122 in course_outcomes"
-   ],
-   "recheck_on": "2026-12-23",
-   "frees": {
-    "n": 327,
-    "what": "courses"
-   },
-   "leaves_when": "San Jose City College's program-course rows carry the code alone (the writer fixed at its source and the 1,296 rows corrected on a receipt with their before-values), and one live read shows its SLO count on Active-program courses near the 603 loaded.",
-   "key": "hunt-courses-san-jose-city-program-course-codes-carry-subject-name-s854"
-  },
-  {
-   "area": "courses",
-   "pillar": "Collect",
-   "found_on": "2026-12-21",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "owner": "Sky (Courses)",
-   "from": "S854, the 12:12Z firing of 2026-12-21",
    "id": "hunt-courses-link-list-indexes-reread-not-offered-s854",
    "kind": "outline_reader_not_run",
    "college": null,
@@ -7647,6 +7617,22 @@
    "reason": "S855 (the queue counts a catalog-route reread by the reader's rule; the reader stops a new-only catalog reread of a guest-loaded college; tests in both). The catalog prints no SLOs at these colleges (queue.json), so counting the guest read's SLOs in a catalog reread would send a read that finds none: the wait is now a new-only mode on the guest road.",
    "on": "2026-12-21",
    "by": "S855"
+  },
+  {
+   "id": "hunt-courses-san-jose-city-program-course-codes-carry-subject-name-s854",
+   "kind": "close",
+   "reason": "The Commons live counts read 2026-12-21T19:40:37Z (run 50882816080, the first on #5250's keyset read) give San Jose City College SLOs on 342 of its 354 Active-program courses, up from 28 at 08:05Z: #5231 put the short codes on its program-course rows, so they match the 603 loaded outcome codes.",
+   "on": "2026-12-21",
+   "by": "S858",
+   "before": {
+    "leaves_when": "San Jose City College's program-course rows carry the code alone (the writer fixed at its source and the 1,296 rows corrected on a receipt with their before-values), and one live read shows its SLO count on Active-program courses near the 603 loaded.",
+    "frees": {
+     "n": 327,
+     "what": "courses"
+    },
+    "owner": "Sky (Courses)"
+   },
+   "area": "courses"
   }
  ]
 }
