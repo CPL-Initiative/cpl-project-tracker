@@ -108,6 +108,8 @@ run "flags: not applicable"     "python3 kb/_build_not_applicable.py --check"
 run "flags: inactive cards"     "python3 kb/_build_inactive_cards.py --check"
 run "flags: retired cards"      "python3 kb/_build_retired_cards.py --check"
 run "noncredit mirror pairs"    "python3 kb/_build_noncredit_mirror_pairs.py --check"
+# The weaker misfile flags as a review list (S850) shows each M-ID as it stands today, so a re-mint stales it.
+run "misfile weak review list"  "python3 tests/misfile_weak_review_test.py"
 run "docs corpus lint"        "python3 tests/docs_audit_test.py"
 run "docs index builder"      "python3 tests/docs_index_build_test.py"
 run "American spelling"       "python3 tests/american_spelling_test.py"
