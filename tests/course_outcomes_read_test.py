@@ -115,6 +115,28 @@ def _():
         assert doc["summary"]["read"] == 0 and doc["summary"]["outcomes"] == 0, doc["summary"]
 
 
+@check("GUARD: a new-only catalog reread of a college an eLumen guest read loaded stops and says so, never asks for "
+       "its whole catalog (S855; De Anza would ask 1,346 pages against a gap of 60)")
+def _():
+    import tempfile
+    out = os.path.join(ROOT, "kb", "course_outcomes")
+    assert reader.guest_loaded_only(out, "deanza") == os.path.join(out, "elumen_deanza")
+    assert reader.guest_loaded_only(out, "dvc") is None        # a catalog read of its own
+    assert reader.guest_loaded_only(out, "nosuchhost") is None  # a first read
+    with tempfile.TemporaryDirectory() as d:
+        for folder in ("elumen_both", "both"):
+            os.makedirs(os.path.join(d, folder))
+            open(os.path.join(d, folder, "read_1_p1of1.json"), "w").write("{}")
+        assert reader.guest_loaded_only(d, "both") is None     # a catalog read beside the guest read counts its own
+    try:
+        reader.main(["--catalog", "de_anza", "--new-only"])
+    except SystemExit as e:
+        msg = str(e)
+        assert "no new-only catalog reread" in msg and "kb/course_outcomes/elumen_deanza" in msg and "road guest" in msg, msg
+    else:
+        raise AssertionError("the reread of a guest-loaded college was not stopped")
+
+
 @check("the read workflow passes new_only=1 to the reader as --new-only, on a full read only")
 def _():
     y = open(os.path.join(ROOT, ".github", "workflows", "course-outcomes-read.yml")).read()

@@ -46,7 +46,11 @@ fault: its row says so, and it is never ranked lower. Nothing here holds a colle
 THE QUEUE COUNTS A REREAD BEFORE IT OFFERS ONE (S854; hunt-courses-census-outline-verdict-withholds-reread-s852). On
 an indexed host, reread_asks() counts the courses a new-only reread would ask for with the reader's own functions
 (the record courses the filed index holds an outline for, less those a complete filed read already printed SLOs for).
-Rereads rank by that count; on a catalog route the live gap is the estimate. A reread that would ask for nothing is
+Rereads rank by that count. On a catalog route (S855) the count is the same rule over the index the read builds from
+the records (catalog_index), and a reread that would ask for nothing is not offered; a college whose SLOs an eLumen
+guest read loaded (its complete reads are filed under elumen_<tenant> alone) is offered no catalog reread, since the
+read would look under the catalog host's folder, find nothing held and ask for the whole catalog: its row names the
+guest read and the tenant a full guest read would take. On an indexed host a reread that would ask for nothing is
 not offered: the row offers a fresh index instead (prep, the night's preparation run), built with the filed index's
 report, status and client, and --next prints it beside the read. The files outrank the census: a college whose own
 complete read is filed under an indexed curriQunet or CurricUNET host, with SLOs for at least half the courses it
@@ -404,6 +408,10 @@ def _reader(root=KB):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.index_mod.HERE = root
+    # catalog_index reads each capture and the recorded routes: both from root, as the queue reads them.
+    mod.HERE = root
+    templates = mod.routes_mod.templates
+    mod.routes_mod.templates = lambda path=os.path.join(root, "cor_routes.json"): templates(path)
     return mod
 
 
@@ -415,18 +423,33 @@ def reread_asks(root=KB):
     50750366432 took its last 10), so the queue offers a fresh index instead."""
     state, cache = {}, {}
 
-    def asks(slug, index_rel):
+    def asks(slug, index_rel=None):
+        """index_rel None: a catalog route, counted over the index the read builds from the records (S855)."""
         if (slug, index_rel) not in cache:
             rd = state.get("rd") or state.setdefault("rd", _reader(root))
-            index = _json(os.path.join(os.path.dirname(root), index_rel))
+            index = rd.catalog_index(slug) if index_rel is None else _json(os.path.join(os.path.dirname(root), index_rel))
             net = urllib.parse.urlparse(index.get("url") or "").netloc.lower()
             courses = rd.wanted_courses(index, [slug])
             have = rd.filed_with_outcomes(os.path.join(root, "course_outcomes", index.get("host") or rd.host_slug(index["url"])),
                                           net in rd.OBJECTIVES_ONLY_HOSTS, {str(k) for k in never_load(root)})
             left, n = rd.new_only(courses, have)
-            cache[(slug, index_rel)] = {"wanted": n["wanted_all"], "held": n["already_read"], "asks": n["asked"]}
+            cache[(slug, index_rel)] = {"wanted": n["wanted_all"], "held": n["already_read"], "asks": n["asked"],
+                                        "folder": index.get("host") or rd.host_slug(index["url"])}
         return cache[(slug, index_rel)]
     return asks
+
+
+GUEST_FOLDER = "elumen_"    # kb/_laccd_elumen_read.py files a tenant's guest read under kb/course_outcomes/elumen_<tenant>
+
+
+def guest_read(runs):
+    """(run, folder) of the newest complete read when every complete filed read of a college sits under an eLumen
+    guest folder, else None: its SLOs came by the guest road, and the catalog read holds none of them."""
+    whole = {run: r for run, r in (runs or {}).items() if r["of"] and len(r["complete"]) >= r["of"]}
+    if not whole or not all(r["folder"].startswith(GUEST_FOLDER) for r in whole.values()):
+        return None
+    run = max(whole, key=lambda k: (int(k) if k.isdigit() else -1, k))
+    return run, whole[run]["folder"]
 
 
 def live_counts(root=KB):
@@ -541,7 +564,7 @@ def report_id(url):
 def trigger(kind, slug, codes, host=None, index=None, trial=False, report=None, new_only=False, status=None, client=None):
     """The lines of the trigger file a session writes and pushes on its claude/ branch. new_only: the reread of a loaded
     college, which asks only for the courses no filed read holds SLOs for (the reader's --new-only); codes is then the
-    college's live gap, an estimate of the pages it asks for."""
+    courses it asks for, counted by the reader's rule (reread_asks)."""
     if kind == "index":
         lines = ["run=<today's date>", "discover=", "index=https://" + host + "/", "slugs=%s" % slug,
                  "report=%s" % (report or "")]
@@ -606,10 +629,40 @@ def queue(root=KB):
                     if own:
                         census_says, kind, where = where, "index", own
                 have = index_for(idx, where, slug) if kind == "index" else None
-                if kind == "catalog":
-                    # A catalog route has no index to count against: the live gap is the estimate of the pages it asks.
-                    row["asks"] = st["gap"]
-                    row["trigger"] = trigger("read", slug, st["gap"], new_only=True)
+                guest = guest_read(reads.get(slug)) if kind == "catalog" else None
+                if guest:
+                    # Its SLOs came by the eLumen guest road. A catalog reread would look under the catalog host's
+                    # folder, find none held and ask for every record course (S854: De Anza 1,346 pages against a gap
+                    # of 60), and the catalog verdicts on file for these colleges read "prints none". The guest road
+                    # reads a whole tenant, by dispatch (course-outcomes-read.yml, road guest).
+                    row["guest"] = guest[1][len(GUEST_FOLDER):]
+                    v = notes.get(slug) or {}
+                    row["why"] += ("; no reread to offer: its SLOs came from the eLumen guest read %s (kb/course_outcomes/%s), "
+                                   "which a catalog reread does not count, so it would ask for all %d record courses%s; "
+                                   "the reread is a full guest read of tenant %s (course-outcomes-read.yml, road guest)" % (
+                                       guest[0], guest[1], row["courses"],
+                                       "; the catalog's recorded verdict is %s (%s, %s)" % (v.get("state"), v.get("by"), v.get("on")) if v else "",
+                                       row["guest"]))
+                elif kind == "catalog":
+                    # Counted by the reader's own rule over the index the read builds from the records (S855); the
+                    # live gap was the estimate before (Diablo Valley: gap 102, 39 to ask).
+                    try:
+                        a = asks(slug)
+                    except (SystemExit, OSError, KeyError, ValueError) as e:
+                        a = None
+                        row["asks"] = st["gap"]
+                        row["trigger"] = trigger("read", slug, st["gap"], new_only=True)
+                        row["why"] += "; the reread could not be counted (%s): the live gap is the estimate" % str(e)[:120]
+                    if a:
+                        said = "the records name %d courses and the filed reads under kb/course_outcomes/%s hold SLOs for %d" % (
+                            a["wanted"], a["folder"], a["held"])
+                        if a["asks"]:
+                            row["asks"] = a["asks"]
+                            row["trigger"] = trigger("read", slug, a["asks"], new_only=True)
+                            row["why"] += "; a new-only reread asks for %d courses (%s)" % (a["asks"], said)
+                        else:
+                            row["why"] += ("; no reread to offer: a new-only reread would ask for 0 courses (%s); the gap "
+                                           "is courses the records do not name or a code the two spell apart" % said)
                 elif have:
                     a = asks(slug, have["path"])
                     newest = ((gains.get(slug) or {}).get("reads") or [{}])[-1]
@@ -731,12 +784,13 @@ def todo(rows, skip=()):
     act = [r for r in rows if r["state"] in ACTIONS and r["slug"] not in skip]
     first = [r for r in act if r["state"] != "gap" and not r.get("hunt")]
     hunts = [r for r in act if r["state"] != "gap" and r.get("hunt")]
-    # A reread ranks by the courses it asks for (asks: counted on an indexed host, the live gap on a catalog route),
+    # A reread ranks by the courses it asks for (asks: counted by the reader's rule on an indexed host and a catalog route),
     # so a reread with nothing to ask never leads the line (S854); a fresh index (prep) is the night's other run and
     # ranks after the rereads, by the record courses its filed index holds no outline for (index_lacks).
     gaps = sorted((r for r in act if r["state"] == "gap"),
                   key=lambda r: (r["trigger"] is None, bool(r.get("prep")), bool(r.get("nothing_new")),
-                                 -(r.get("index_lacks", r["gap"]) if r.get("prep") else r.get("asks", r["gap"])), r["college"]))
+                                 -(r.get("index_lacks", r["gap"]) if r.get("prep") else r.get("asks", r["gap"])),
+                                 -r["gap"], r["college"]))
     return first + gaps + hunts
 
 

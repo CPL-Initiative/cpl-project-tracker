@@ -801,6 +801,21 @@ def filed_with_outcomes(host_dir: str, objectives_count: bool = False, void=()) 
     return out
 
 
+# kb/_laccd_elumen_read.py files a tenant's guest read under kb/course_outcomes/elumen_<tenant>.
+GUEST_FOLDER = "elumen_"
+
+
+def guest_loaded_only(out_root: str, host: str) -> str | None:
+    """The eLumen guest folder that holds a college's filed SLOs when no read is filed under the catalog host's own
+    folder, else None. A new-only catalog reread counts the SLOs filed under the host's folder alone, so at such a
+    college it would find none held and ask for every record course (S854: De Anza 1,346 pages against a gap of 60,
+    Bakersfield 1,365 against 11). The read stops and says so (S855); its reread is a full guest read of the tenant."""
+    guest = os.path.join(out_root, GUEST_FOLDER + host)
+    if glob.glob(os.path.join(out_root, host, "read_*_p*of*.json")) or not glob.glob(os.path.join(guest, "read_*_p*of*.json")):
+        return None
+    return guest
+
+
 def new_only(courses: list[dict], have: dict) -> tuple[list[dict], dict]:
     """(the wanted courses no filed read holds SLOs for, the count line the read's head carries). The reread of a loaded
     college asks only for these (hunt-courses-reread-repeats-loaded-read; #4365: City College of San Francisco's
@@ -3360,6 +3375,13 @@ def main(argv=None) -> int:
     if a.new_only and not a.trial:
         qpath = os.path.join(OUT_DIR, "queue.json")
         void = {str(k) for k in ((json.load(open(qpath)).get("never_load") or {}) if os.path.exists(qpath) else {})}
+        guest = guest_loaded_only(OUT_DIR, host) if a.catalog else None
+        if guest:
+            raise SystemExit("%s: no new-only catalog reread. Its SLOs were filed by an eLumen guest read under %s and "
+                             "none under %s, so this read would ask for all %d wanted courses. Its reread is a full "
+                             "guest read of the tenant (course-outcomes-read.yml, road guest)." % (
+                                 a.catalog, os.path.relpath(guest, os.path.dirname(HERE)),
+                                 os.path.relpath(os.path.join(OUT_DIR, host), os.path.dirname(HERE)), len(courses)))
         courses, skipped = new_only(courses, filed_with_outcomes(
             os.path.join(OUT_DIR, host), urllib.parse.urlparse(index["url"]).netloc.lower() in OBJECTIVES_ONLY_HOSTS, void))
         # Every skip counted and printed with its reason.

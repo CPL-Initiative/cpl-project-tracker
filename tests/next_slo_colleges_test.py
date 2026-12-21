@@ -481,7 +481,80 @@ with tempfile.TemporaryDirectory() as root:
     check("(S854) rereads rank by the courses they ask for, a fresh index after them, no offer last (largest gap first)",
           order == ["Shared Two", "Set Aside", "Shared One", "Stale", "Few", "Fresh"], order)
     check("(S854) the count is the reader's own: asked plus held is the wanted courses",
-          M.reread_asks(root)("shared_two", "%s/course_outline_index/index_600.json" % kbdir) == {"wanted": 6, "held": 3, "asks": 3})
+          M.reread_asks(root)("shared_two", "%s/course_outline_index/index_600.json" % kbdir) == {"wanted": 6, "held": 3, "asks": 3, "folder": "sh"})
+
+# S855 (handoff 855, item 4; hunt-courses-elumen-guest-colleges-new-only-reread-asks-whole-catalog-s854): the queue
+# counts a catalog-route reread by the reader's own rule, in place of the live gap. The failures this guards: a reread
+# ranked by a gap it does not ask for (Diablo Valley: gap 102, 39 to ask); a catalog reread offered to a college whose
+# SLOs an eLumen guest read loaded, which would ask for its whole catalog (De Anza: 1,346 pages against a gap of 60);
+# and a reread with nothing to ask offered at all.
+def catalog_loaded(root, slug, name, host, held, folder=None, n=6, run=700, guest=False):
+    """A loaded college on an eLumen catalog (host.elumenapp.com): n record courses, one complete read that printed
+    SLOs for the first `held`, filed under the catalog host's folder or, for a guest read, under elumen_<tenant>."""
+    college(root, slug, name, "https://%s.elumenapp.com/catalog/x" % host, codes(n), elumen="x")
+    head = {"road": "elumen_guest"} if guest else {"index": "catalog:" + slug}
+    write(root, "course_outcomes/%s/read_%d_p1of1.json" % (folder or host, run), {
+        **head, "run": str(run), "slugs": slug, "part": 1, "of": 1, "complete": True, "at": "2026-11-02T00:00:00Z",
+        "summary": {"read": n, "status_not_200": 0},
+        "rows": [{"code": k, "course_id": "uuid-%d" % i if guest else None, "status": 200, "named_by": [slug],
+                  "outcomes": ["x"] if i <= held else []} for i, k in enumerate(codes(n), 1)]})
+    write(root, "receipts/course_outcomes_%s_%d.json" % (folder or host, run + 1), {
+        "host": folder or host, "load_run": str(run + 1), "posted": held, "inserted": held, "kept": 0, "skipped": 0,
+        "reads": ["kb/course_outcomes/%s/read_%d_p1of1.json" % (folder or host, run)],
+        "inserted_keys": [{"id": run, "college": name, "course_code": "ABC 1"}]})
+
+
+with tempfile.TemporaryDirectory() as root:
+    names = ["Counted", "All Held", "Guest", "Big Gap"]
+    write(root, "exhibits_adoption.json", {"colleges": names, "credentials": {
+        "Cred %d" % k: {"a": {str(i): [1.0, []] for i in range(4) if k < 4 - i}} for k in range(4)}})
+    catalog_loaded(root, "counted", "Counted", "cnt", 4, run=700)
+    catalog_loaded(root, "all_held", "All Held", "alh", 6, run=710)
+    catalog_loaded(root, "guest", "Guest", "gst", 5, folder="elumen_gst", run=720, guest=True)
+    catalog_loaded(root, "big_gap", "Big Gap", "big", 5, run=730)
+    write(root, "course_outline_census/census_1.json", {"rows": []})
+    write(root, "course_outcomes/queue.json", {"colleges": {
+        "guest": {"state": "none", "on": "2026-11-10", "by": "S0", "source": "trial 1", "why": "the catalog prints none"}}})
+    # The live gap disagrees with what a reread asks: Counted's gap is 3 and it asks 2; Big Gap's is 40 and it asks 1.
+    live(root, {"counted": (9, 6, 0), "all_held": (8, 6, 0), "guest": (9, 5, 0), "big_gap": (50, 10, 0)})
+    q, _ = M.queue(root)
+    by = {r["college"]: r for r in q}
+    c = by["Counted"]
+    check("(S855) a catalog-route reread is counted by the reader's rule, never the live gap",
+          c["state"] == "gap" and c["gap"] == 3 and c.get("asks") == 2
+          and c["trigger"] == ("kb/course_outcomes/.run", ["catalog=counted", "parts=1", "new_only=1"])
+          and "asks for 2 courses" in c["why"] and "course_outcomes/cnt hold SLOs for 4" in c["why"], c)
+    check("(S855) the catalog count is the reader's own: catalog_index, wanted_courses, filed_with_outcomes, new_only",
+          M.reread_asks(root)("counted") == {"wanted": 6, "held": 4, "asks": 2, "folder": "cnt"})
+    ah = by["All Held"]
+    check("(S855) a catalog reread that would ask for 0 courses is not offered, and the row says the counts",
+          ah["state"] == "gap" and ah["trigger"] is None and "would ask for 0 courses" in ah["why"]
+          and "hold SLOs for 6" in ah["why"], ah)
+    g = by["Guest"]
+    check("(S855) a college an eLumen guest read loaded is offered no catalog reread: the row names the guest read, "
+          "the tenant a full guest read takes and the catalog's recorded verdict",
+          g["state"] == "gap" and g["trigger"] is None and g.get("guest") == "gst" and "asks" not in g
+          and "guest read 720" in g["why"] and "elumen_gst" in g["why"] and "all 6 record courses" in g["why"]
+          and "full guest read of tenant gst" in g["why"] and "verdict is none (S0, 2026-11-10)" in g["why"], g)
+    check("(S855) a guest folder beside a catalog read does not hide the catalog reread",
+          M.guest_read({"1": {"of": 1, "complete": {1}, "folder": "elumen_x"}, "2": {"of": 1, "complete": {1}, "folder": "x"}}) is None
+          and M.guest_read({"1": {"of": 2, "complete": {1}, "folder": "elumen_x"}}) is None
+          and M.guest_read({"9": {"of": 1, "complete": {1}, "folder": "elumen_x"}, "10": {"of": 1, "complete": {1}, "folder": "elumen_x"}}) == ("10", "elumen_x"))
+    order = [r["college"] for r in M.todo(q)]
+    check("(S855) catalog rereads rank by the courses they ask for (2 before 1, whatever the gap), no offer last",
+          order[:2] == ["Counted", "Big Gap"] and set(order[2:]) == {"All Held", "Guest"}, order)
+    # A count that fails is said on the row, and the reread keeps its offer on the live gap.
+    real = M.reread_asks
+
+    def broken(root):
+        def asks(slug, index_rel=None):
+            raise SystemExit("%s: the capture names no eLumen catalog" % slug)
+        return asks
+    M.reread_asks = broken
+    bg = {r["college"]: r for r in M.queue(root)[0]}["Big Gap"]
+    M.reread_asks = real
+    check("(S855) a reread that cannot be counted says so and keeps its offer on the live gap",
+          bg["trigger"] and bg.get("asks") == 40 and "could not be counted (big_gap: the capture names no eLumen catalog)" in bg["why"], bg)
 
 rows, census_file = M.queue()
 check("the repo's queue reads a census", bool(census_file))
