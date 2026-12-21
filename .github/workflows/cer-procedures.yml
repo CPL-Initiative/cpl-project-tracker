@@ -175,6 +175,13 @@ jobs:
       - name: Build the Adult Ed page's could-adopt lists
         run: python3 kb/_build_adult_ed_could_adopt.py || echo "::warning title=Adult Ed could adopt not rebuilt::kb/_build_adult_ed_could_adopt.py failed; the page reads the previous lists until the next run."
 
+      # The page's College noncredit block (Sam, 2026-12-21: wire kb/_build_adult_ed_noncredit_exam.py into the nightly
+      # build beside the could-adopt build): every college's live COCI noncredit programs and the exam credit through
+      # each course's credit version. Pure file build from committed files, no secret, no table write; it writes the same
+      # caep_core.json, committed below.
+      - name: Build the Adult Ed page's college noncredit block
+        run: python3 kb/_build_adult_ed_noncredit_exam.py || echo "::warning title=Adult Ed noncredit not rebuilt::kb/_build_adult_ed_noncredit_exam.py failed; the page reads the previous block until the next run."
+
       # Another look (Sam, 2026-10-31) leaves a title this run holds to Review, so it rebuilds after it.
       - name: Build the Exhibits tab's Another look
         run: python3 kb/_sweep_exhibit_titles.py --quiet || echo "::warning title=Another look not rebuilt::kb/_sweep_exhibit_titles.py failed; the Exhibits tab reads the previous file until the next run."
