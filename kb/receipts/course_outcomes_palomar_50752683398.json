@@ -1,0 +1,145 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "palomar",
+ "load_run": "50752683398",
+ "reads": [
+  "kb/course_outcomes/palomar/read_44695267546_p1of4.json",
+  "kb/course_outcomes/palomar/read_44695267546_p2of4.json",
+  "kb/course_outcomes/palomar/read_44695267546_p3of4.json",
+  "kb/course_outcomes/palomar/read_44695267546_p4of4.json",
+  "kb/course_outcomes/palomar/read_50750366432_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 2234,
+ "inserted": 20,
+ "kept": 2214,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 159992,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "PRE 901"
+  },
+  {
+   "id": 159993,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "PRE 901"
+  },
+  {
+   "id": 159994,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "PRE 902"
+  },
+  {
+   "id": 159995,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "PRE 902"
+  },
+  {
+   "id": 159996,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "PRE 903"
+  },
+  {
+   "id": 159997,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "PRE 903"
+  },
+  {
+   "id": 159998,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "PRE 906"
+  },
+  {
+   "id": 159999,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "PRE 906"
+  },
+  {
+   "id": 160000,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "PRE 908"
+  },
+  {
+   "id": 160001,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "PRE 908"
+  },
+  {
+   "id": 160002,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "PRE 909"
+  },
+  {
+   "id": 160003,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "PRE 909"
+  },
+  {
+   "id": 160004,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "PRE 910"
+  },
+  {
+   "id": 160005,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "PRE 910"
+  },
+  {
+   "id": 160006,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "PRE 920"
+  },
+  {
+   "id": 160007,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "PRE 920"
+  },
+  {
+   "id": 160008,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "PRE 930"
+  },
+  {
+   "id": 160009,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "PRE 930"
+  },
+  {
+   "id": 160010,
+   "kind": "objective",
+   "college": "Palomar College",
+   "course_code": "PRE 940"
+  },
+  {
+   "id": 160011,
+   "kind": "slo",
+   "college": "Palomar College",
+   "course_code": "PRE 940"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (159992, 159993, 159994, 159995, 159996, 159997, 159998, 159999, 160000, 160001, 160002, 160003, 160004, 160005, 160006, 160007, 160008, 160009, 160010, 160011);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
