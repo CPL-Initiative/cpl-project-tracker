@@ -101,8 +101,8 @@ th{overflow-wrap:normal!important;word-break:normal;hyphens:none}
 #side{position:fixed;top:0;right:0;bottom:0;width:var(--sw,420px);background:var(--surface);border-left:1px solid var(--line-strong);box-shadow:-14px 0 34px var(--shadow);display:flex;flex-direction:column;z-index:20;padding-top:env(safe-area-inset-top,0px);padding-right:env(safe-area-inset-right,0px)}
 #side .head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--surface)}
 #side .body{overflow-y:auto;padding:14px 18px 40px;display:grid;gap:1rem;align-content:start;flex:1}
-.grip{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;background:transparent;border:0;padding:0}
-.grip::after{content:"";position:absolute;left:4px;top:0;bottom:0;border-left:3px solid transparent}.grip:hover::after,.grip:focus-visible::after{border-left-color:var(--accent)}
+.grip{position:absolute;left:-12px;top:0;bottom:0;width:24px;cursor:col-resize;background:transparent;border:0;padding:0}
+.grip::after{content:"";position:absolute;left:11px;top:0;bottom:0;border-left:3px solid transparent}.grip:hover::after,.grip:focus-visible::after{border-left-color:var(--accent)}
 .close{font:inherit;font-weight:700;background:none;border:0;color:var(--link);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:25px;padding:0 2px}
 .sec{display:grid;gap:.4rem}.sec h3{font-family:var(--serif);font-size:1rem;color:var(--heading);padding:4px 10px;background:var(--grp-bg);border-left:4px solid var(--gold);border-radius:0 8px 8px 0}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;font-size:.92rem;font-variant-numeric:tabular-nums}.kv b{color:var(--title)}
@@ -148,6 +148,32 @@ th,td{text-align:left;padding:8px 10px;vertical-align:top;border-bottom:1px soli
 th{font-weight:700;font-size:.82rem;color:var(--heading);background:var(--surface);position:sticky;top:0;z-index:2}
 @media (max-width:899px){#side{width:100%!important;box-shadow:none}.grip{display:none}#view{margin-right:0!important}}
 @media (max-width:560px){.cards{grid-template-columns:1fr}}
+/* Phones (Sam, 2026-12-21: 390px, no page overflow, stacked rows, 44px touch targets). Each table row becomes a card:
+   a cell names its column (data-label, written by enhance()), the header row stays as a wrap of sort buttons, and the
+   explicit table roles enhance() sets keep the rows a table to a screen reader. */
+@media (max-width:560px){
+ .qt,.nct,.bbar table{display:block;min-width:0!important;width:100%!important;table-layout:auto}
+ .qt colgroup,.nct colgroup,.bbar table colgroup{display:none}
+ .qt thead,.nct thead,.bbar thead,.qt tbody,.nct tbody,.bbar tbody{display:block}
+ .qt thead tr,.nct thead tr,.bbar thead tr{display:flex;flex-wrap:wrap;gap:4px 12px;padding:6px 10px;border-bottom:1px solid var(--line)}
+ .qt thead th,.nct thead th,.bbar thead th{display:block;padding:0!important;border:0;background:none;width:auto!important}
+ .colgrip{display:none!important}
+ .qt tbody tr,.nct tbody tr,.bbar tbody tr{display:block;padding:10px 12px;border-bottom:1px solid var(--line)}
+ .qt tbody td,.nct tbody td,.bbar tbody td{display:block;position:relative;padding:3px 0 3px 38%!important;min-height:44px;box-sizing:border-box;border:0;overflow-wrap:break-word;word-break:normal;hyphens:none}
+ .qt tbody td::before,.nct tbody td::before,.bbar tbody td::before{content:attr(data-label);position:absolute;left:0;top:3px;width:calc(38% - 10px);line-height:44px;color:var(--muted);font-size:.85rem;font-weight:600;overflow-wrap:break-word}
+ .qt tbody td:first-child,.nct tbody td:first-child,.bbar tbody td:first-child{padding-left:0!important;font-weight:700}
+ .qt tbody td:first-child::before,.nct tbody td:first-child::before,.bbar tbody td:first-child::before{content:none}
+ .qwrap{overflow-x:visible}
+}
+/* Touch targets: 44 by 44 on a phone or any coarse pointer (WCAG 2.5.5), on every control the reader taps. */
+@media (max-width:560px),(pointer:coarse){
+ #tabs [role=tab],.picker select,.picker input,.rowbtn,.fig,.cplchip,.close,.open,.badge,.sortbtn,.qa-link,.skip,
+ details.more summary,.ncmore summary,#side-body a,.prose a{min-height:44px;min-width:44px;box-sizing:border-box}
+ .rowbtn,.fig,.close,.open,.sortbtn,.qa-link,#side-body a,.prose a{display:inline-flex;align-items:center}
+ .qt details.more summary,details.more summary,#side-body .ncmore summary{display:inline-flex!important;align-items:center;line-height:1.3!important;min-height:44px;min-width:44px}
+ .cplh .cplh-theme button,.cplh button.cplh-word,.cplh a.cplh-logo{min-height:44px;min-width:44px;box-sizing:border-box}
+ #tabs [role=tab]{display:inline-flex;align-items:center}
+}
 
 </style>
 <a class="skip" href="#tabs">Skip to the credentials</a>
@@ -289,6 +315,7 @@ th{font-weight:700;font-size:.82rem;color:var(--heading);background:var(--surfac
 <!-- cpl-public-header:end -->
 <main>
 <div id="tabs" role="tablist" aria-label="Sections"></div>
+<p id="live" class="sr" aria-live="polite" aria-atomic="true"></p>
 <div id="panels"></div>
 </main>
 <div id="bars" hidden></div>
@@ -363,8 +390,8 @@ Object.keys(SOC).filter(function(k){return used[k]}).forEach(function(k){var o=d
 function fillSites(){var cur=state.site,m={};F.forEach(function(f){f.schools.forEach(function(s){if(!R()||s.region===R())m[s.name]=1})});tsel.innerHTML='<option value="">All training sites</option>'+Object.keys(m).sort().map(function(n){return '<option'+(n===cur?' selected':'')+'>'+esc(n)+'</option>'}).join('');if(cur&&!m[cur]){state.site='';}}
 D.regions.forEach(function(r){var o=document.createElement('option');o.value=r;o.textContent=r;sel.appendChild(o)});
 var tl=document.getElementById('tabs');
-TABS.forEach(function(t){var b=document.createElement('button');b.setAttribute('role','tab');b.id='tab-'+t[0];b.dataset.k=t[0];b.textContent=t[1]+(STATUS[t[0]]?" ("+F.filter(function(f){return f.status===STATUS[t[0]]}).length+")":"");b.onclick=function(){go(t[0])};tl.appendChild(b)});
-tl.addEventListener('keydown',function(e){var bs=[].slice.call(tl.children),i=bs.indexOf(document.activeElement);if(i<0)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();go(n.dataset.k)}});
+TABS.forEach(function(t){var b=document.createElement('button');b.setAttribute('role','tab');b.id='tab-'+t[0];b.setAttribute('aria-controls','panels');b.dataset.k=t[0];b.textContent=t[1]+(STATUS[t[0]]?" ("+F.filter(function(f){return f.status===STATUS[t[0]]}).length+")":"");b.onclick=function(){go(t[0])};tl.appendChild(b)});
+tl.addEventListener('keydown',function(e){var bs=[].slice.call(tl.children),i=bs.indexOf(document.activeElement);if(i<0)return;var j=e.key==='ArrowRight'?(i+1)%bs.length:e.key==='ArrowLeft'?(i+bs.length-1)%bs.length:e.key==='Home'?0:e.key==='End'?bs.length-1:-1;if(j<0)return;e.preventDefault();bs[j].focus();go(bs[j].dataset.k)});
 var PTR='<svg viewBox="0 0 130 144" width="14" height="15" aria-hidden="true" focusable="false"><path d="M126.0 0.0 L129.9 143.2 L84.5 71.9 L0.0 68.2 Z" fill="var(--map-crimson)"/></svg>';
 function cplOpen(id,reg){return BARS.some(function(x){return x.fam===id&&x.list==='colleges'&&(x.region||'')===(reg||'')})}
 function cplChip(f,reg){if(!f.builders.length)return '';if(reg&&!f.builders.some(function(b){return b[1]===reg}))reg='';return '<button type="button" class="cplchip" data-cpl="'+f.id+'" data-creg="'+esc(reg||'')+'" aria-controls="bars" aria-expanded="'+cplOpen(f.id,reg)+'" aria-label="CPL: colleges that give credit for '+esc(f.name)+(reg?' in '+esc(reg):' across California')+', in the bar below"><span class="ul"><span>CPL</span>'+PTR+'</span></button>'}
@@ -431,6 +458,10 @@ function sortBy(table,key,i,dir){var tb=table.tBodies[0];if(!tb)return;var rows=
 function enhance(table,key){
  if(!table||!table.tHead)return;
  var cols=table.querySelectorAll('col'),ths=table.tHead.rows[0].cells;
+ // a phone shows each row as a card: a cell names its column, and the roles keep it a table when CSS stacks it
+ var labs=[].map.call(ths,function(th){return th.textContent.trim()});
+ table.setAttribute('role','table');[].forEach.call(table.querySelectorAll('thead,tbody'),function(g){g.setAttribute('role','rowgroup')});
+ [].forEach.call(table.rows,function(tr){tr.setAttribute('role','row');[].forEach.call(tr.cells,function(td,i){if(td.tagName==='TH')td.setAttribute('role','columnheader');else{td.setAttribute('role','cell');if(labs[i])td.setAttribute('data-label',labs[i])}})});
  if(WID[key]&&WID[key].length===cols.length){table.style.width=WID[key].reduce(function(a,b){return a+b},0)+'px';[].forEach.call(cols,function(c,i){c.style.width=WID[key][i]+'px'})}
  [].forEach.call(ths,function(th,i){
   var label=th.textContent;th.textContent='';
@@ -458,6 +489,9 @@ commons:'<div class="prose"><h2>Join the inventory to the Commons</h2><ol class=
 '<li><b>Queue Quick Adopt by region.</b> Pair each credential a region’s schools teach with a college in that region that can adopt it, and carry the pairs in the CSM Workspace.</li></ol></div>',
 ask:'<div class="prose"><h2>Ask our partners</h2><ol class="steps"><li>Which credentials matter most to adult education and workforce partners in the coming year?</li><li>Can the consortia share learner counts by program, so a college sees how many completers an adoption would serve?</li><li>Can the inventory keep stable record IDs across refreshes?</li><li>Would a three-region pilot, one consortium and one college on one ready credential each, make a good first step?</li></ol></div>',
 method:'<div class="prose"><h2>Read the method</h2><ul class="plain note"><li>Source: the CAEP noncredit inventory, adult education and community college export of November 23, 2026: '+T.records.toLocaleString()+' records, '+T.ae.toLocaleString()+' adult education and '+T.cc.toLocaleString()+' college noncredit.</li><li>We count the '+T.ae_inhouse.toLocaleString()+' programs the schools deliver themselves; '+T.ed2go.toLocaleString()+' online vendor listings join later by credential. The inventory files ROPs and county offices of education under adult education; we mark the '+T.rop_inventory+' it names so they can be picked out. ROP programs for high school students sit outside the inventory.</li><li>College noncredit programs join a credential the same way, by their own name or stated credential: '+T.nc_programs.toLocaleString()+' programs at '+T.nc_colleges+' of the '+T.cc_colleges+' colleges in the inventory. '+T.nc_own_credit+' sit at a college that already gives credit for the credential, and '+T.nc_own_could+' at a college that could adopt it.</li><li>A program joins a credential when its name, stated credential or CIP title names it. The '+F.length+' credentials here cover '+T.ae_inhouse_matched.toLocaleString()+' of the '+T.ae_inhouse.toLocaleString()+' programs.</li><li>Get credit at lists the colleges that built or articulated a verified exhibit, as MAP listed them in CPL Opportunities on October 26, 2026. Could adopt comes from the Exhibit and CR Adoption view’s list: colleges teaching a course under the same M-ID as an articulated course, with M-IDs flagged as over-merged held out.</li>'+(function(){var cs=(D.noncredit||{}).colleges||{},n=0,k=0,c=0;Object.keys(cs).forEach(function(x){c++;cs[x].programs.forEach(function(p){n++;if(p[2].length)k++})});return n?'<li>Exam credit through the credit version of a course: a noncredit course and the credit course matched to it by title at the same college, where MAP holds credit by exam or noncredit-sourced credit on the credit course. A pair the college has not confirmed is marked. College noncredit lists the '+n.toLocaleString()+' active or approved noncredit programs COCI holds at '+c+' colleges; '+k+' have exam credit this way.</li>':''})()+'<li>Regions follow the county of the school or noncredit program, and the Strong Workforce region of a college that gives credit. This page is a snapshot.</li></ul></div>'};
+// one polite announcement per change of tab, filter or list (aria-live; the text is what the panel now shows)
+var LIVE_T=null;function announce(t){var el=document.getElementById('live');if(!el)return;clearTimeout(LIVE_T);LIVE_T=setTimeout(function(){el.textContent='';setTimeout(function(){el.textContent=t},30)},120)}
+document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.matches&&d.matches('details.more,details.ncmore'))announce(d.open?'Showing '+((d.querySelector('summary')||{}).textContent||'more').replace(/^and /,'')+'.':'Fewer shown.')},true);
 function render(){
  [].forEach.call(tl.children,function(b){var on=b.dataset.k===state.tab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
  var k=state.tab,h='<div class="panel" role="tabpanel" aria-labelledby="tab-'+k+'">';
@@ -465,6 +499,8 @@ function render(){
  document.getElementById('panels').innerHTML=h+'</div>';
  enhance(document.querySelector('#panels .qt'),'queue');enhance(document.querySelector('#panels .nct'),'noncredit');
  var tot=F.filter(function(f){return famOK(f)&&L(f).all.length}).length;
+ var live=k==='noncredit'?((document.querySelector('#panels .nums')||{}).textContent||''):tot+' of '+F.length+' credentials'+(R()?' in '+R():'')+'.';
+ announce((TABS.filter(function(t){return t[0]===k})[0]||[,''])[1]+': '+live);
  document.getElementById('rnote').textContent=(R()||state.sector||state.site||state.kind||state.seg||state.q)?tot+' of '+F.length+' credentials match.'+(R()?' Bold colleges sit in this region.':''):'';
  renderBars();if(state.fam&&state.side)showSide()
 }
