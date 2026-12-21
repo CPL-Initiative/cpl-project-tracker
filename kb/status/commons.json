@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-21T06:15:42Z",
+ "written_at": "2026-12-21T08:21:41Z",
  "rows": [
   {
    "key": "requirements",
@@ -2018,9 +2018,9 @@
    ],
    "pair": [
     {
-     "n": 133813,
+     "n": 133843,
      "of": null,
-     "words": "outcomes read from 76,211 courses at 91 colleges",
+     "words": "outcomes read from 76,685 courses at 92 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -2028,8 +2028,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 133813,
-    "courses": 76211,
+    "outcomes": 133843,
+    "courses": 76685,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -2043,6 +2043,7 @@
      "chaffey",
      "city_of_san_francisco",
      "clovis_community",
+     "coalinga",
      "coastline_community",
      "college_of_alameda",
      "college_of_marin",
@@ -2123,11 +2124,11 @@
      "west_los_angeles",
      "west_valley"
     ],
-    "reads": 171
+    "reads": 173
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-20T07:04:54Z",
+    "at": "2026-12-21T07:35:49Z",
     "every_hours": null
    },
    "sources": [
