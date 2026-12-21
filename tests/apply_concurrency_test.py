@@ -599,6 +599,17 @@ NAMED_NOT_READ = {
     ("kb/test_mix.py", "tests"):
         "an ASE test mix's field name (`out[\"tests\" if _is_ase(p) else \"with\"]`), never a directory",
 }
+# A walk in a file the build loads that never reaches a not-input path: (file, the call as ast.unparse prints it) -> why.
+# The build loads the outline reader since #5227 (scripts/next_slo_colleges.py reread_asks counts a reread with the
+# reader's own wanted_courses, filed_with_outcomes and new_only), and the build calls none of these three (S856).
+NAMED_WALKS = {
+    ("kb/_course_outcomes_read.py", "os.walk(root)"):
+        "strip_page_files walks kb/course_outcomes (OUT_DIR), the read folders; only course-outcomes-read.yml calls it",
+    ("kb/_course_outcomes_read.py", "walk(tree.root)"):
+        "a local function over a parsed HTML page's node tree, never a directory",
+    ("kb/_course_outcomes_read.py", "walk(k)"):
+        "the same HTML node walk, recursing into a child node",
+}
 
 
 def _resolve(base, name):
@@ -685,7 +696,8 @@ def not_input_reads(rel, text, prefixes):
                 f, whole = ast.unparse(c.func), ast.unparse(c)
                 if re.search(r"(?:^|\.)(?:walk|rglob)$", f) or (re.search(r"(?:^|\.)i?glob$", f) and (
                         "**" in whole or "recursive" in whole)) or "ls-files" in whole or "'grep'" in whole:
-                    hits.append((c.lineno, "walks: " + whole[:80]))
+                    if (rel, whole) not in NAMED_WALKS:
+                        hits.append((c.lineno, "walks: " + whole[:80]))
     else:
         for i, ln in enumerate(_code(text, "#" if rel.endswith(".sh") else "//").split("\n"), 1):
             if ln.lstrip().startswith("*"):
@@ -714,7 +726,7 @@ found = {f: h for f in sorted(ran)
          for h in [not_input_reads(f, open(os.path.join(REPO, f), encoding="utf-8").read(), NOT_INPUTS)] if h}
 check("not_inputs walk: no file the build runs names a path under docs/ or tests/, or walks the tree",
       bool(NOT_INPUTS) and not found, found)
-stale = [k for k in NAMED_NOT_READ if k[0] not in ran
+stale = [k for k in list(NAMED_NOT_READ) + list(NAMED_WALKS) if k[0] not in ran
          or k[1] not in open(os.path.join(REPO, k[0]), encoding="utf-8").read()]
 check("not_inputs walk: each pointer it excuses is still in the build", not stale, stale)
 # The walk can fail: each planted reader is caught, and the shapes that are not reads are not.
