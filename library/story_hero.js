@@ -30,6 +30,12 @@
     jason: { dy: "30%", py: "32%" }, rocio: { dy: "40%", py: "42%" }, juan: { dy: "30%", py: "30%" }, sierra: { dy: "75%", py: "70%" },
     doron: { dy: "80%", py: "32%" }, perry: { dy: "75%", py: "70%" }
   };
+  // The phone band's own vertical framing, where a face sits too low for the band (Sam, 2026-12-12, on the funding
+  // hero: "move david up if possible"). band(p) sets it as --by on the slide, which only a phone band reads (the funding
+  // hero's and the Hero header's); every other photo keeps its FRAME dy. Moved here from funding-model/story_hero.js
+  // (S849) so the preview's Hero header frames the band as the funding page does.
+  var BAND_Y = { david: "80%" };
+  function band(p) { return p && BAND_Y[p.k] ? ["--by:" + BAND_Y[p.k]] : []; }
   // The caption under the name (UI spec v8, 2026-12-18, item 11, a standing rule on every surface): the units as plain
   // text right before the program or pathway, never a chip ("15 units in Wastewater Professional → College Graduate").
   // With no path it reads as it did before the rule (the units of CPL, their note, then the college); with no unit
@@ -197,7 +203,7 @@
   function slides(stories, o) {
     var any = false;
     var out = stories.map(function (p, n) {
-      var fr = framing(p), v = fr.vars, src = esc(o.dir + p.photo);
+      var fr = framing(p), v = fr.vars.concat(band(p)), src = esc(o.dir + p.photo);
       if (o.vars) v = v.concat(o.vars(p) || []);
       var old = oldPhoto(fr, src, n), crop = cropped(p, src, "hero_desktop", "hero_phone", 560, old, n ? ' loading="lazy"' : "");
       if (crop) any = true;
@@ -234,6 +240,33 @@
       ".sh-hugf{display:none}.sh-hugging>.sh-hugf{display:block;float:right}";
     document.head.appendChild(st);
   }
+  // The curve itself, shared by every hero that hugs it (the funding hero's hug() calls these too, S849): curve(pr,
+  // mr, gap) is the x one pad short of the slides' ellipse at page height y, and clear of the mark's box mr; its .cx
+  // is the photo's center. narrowest() is the curve's leftmost x over a band of the story's height, and shapeFloat()
+  // cuts the float to the curve from there, so each line of the story ends one pad short of the photo.
+  function curve(pr, mr, gap) {
+    var cx = pr.left + pr.width * 0.75, rx = pr.width * 0.67, cy = pr.top + pr.height / 2, ry = pr.height * 0.6;
+    var edge = function (y) {
+      var d = Math.min(1, Math.abs(y - cy) / ry), x = cx - rx * Math.sqrt(1 - d * d) - gap;
+      if (mr && mr.width && y >= mr.top - 8 && y <= mr.bottom) x = Math.min(x, mr.left - 16);  // and clear of the mark
+      return x;
+    };
+    edge.cx = cx;
+    return edge;
+  }
+  function narrowest(edge, top, h) {
+    var minx = edge.cx;
+    for (var y = 0; y <= h; y += STEP) minx = Math.min(minx, edge(top + y));
+    return minx;
+  }
+  function shapeFloat(f, edge, top, h, minx) {
+    var w = Math.max(0, edge.cx - minx), pts = [];
+    for (var y = 0; y <= h; y += STEP) pts.push(Math.max(0, edge(top + y) - minx).toFixed(1) + "px " + y + "px");
+    pts.push(w.toFixed(1) + "px " + h.toFixed(1) + "px", w.toFixed(1) + "px 0px");
+    f.style.cssText = "width:" + w.toFixed(1) + "px;height:" + h.toFixed(1) + "px;shape-outside:polygon(" + pts.join(",") + ")";
+    f.setAttribute("data-shape", pts.join(","));  // the same polygon, readable where a browser has no shapes (the test)
+    return w;
+  }
   function hug(o) {
     o = o || {};
     var sec = el(o.hero), sig = el(o.sig), ph = el(o.photo), gap = o.gap == null ? HUG_PAD : o.gap;
@@ -259,23 +292,11 @@
     sig.classList.add("sh-hugging");
     for (var pass = 0; pass < 6; pass++) {
       pr = ph.getBoundingClientRect();
-      var cx = pr.left + pr.width * 0.75, rx = pr.width * 0.67, cy = pr.top + pr.height / 2, ry = pr.height * 0.6;
+      var edge = curve(pr, mk ? mk.getBoundingClientRect() : null, gap), cx = edge.cx;
       sig.style.width = Math.max(0, cx - left) + "px";
       sig.style.marginRight = (areaRight - cx) + "px";
       var sr = sig.getBoundingClientRect(), h = sr.height - (parseFloat(win.getComputedStyle(sig).paddingBottom) || 0);
-      var mr = mk ? mk.getBoundingClientRect() : null;
-      var edge = function (y) {
-        var d = Math.min(1, Math.abs(y - cy) / ry), x = cx - rx * Math.sqrt(1 - d * d) - gap;
-        if (mr && mr.width && y >= mr.top - 8 && y <= mr.bottom) x = Math.min(x, mr.left - 16);  // and clear of the mark
-        return x;
-      };
-      var minx = cx, y, pts = [];
-      for (y = 0; y <= h; y += STEP) minx = Math.min(minx, edge(sr.top + y));
-      var w = Math.max(0, cx - minx);
-      for (y = 0; y <= h; y += STEP) pts.push(Math.max(0, edge(sr.top + y) - minx).toFixed(1) + "px " + y + "px");
-      pts.push(w.toFixed(1) + "px " + h.toFixed(1) + "px", w.toFixed(1) + "px 0px");
-      f.style.cssText = "width:" + w.toFixed(1) + "px;height:" + h.toFixed(1) + "px;shape-outside:polygon(" + pts.join(",") + ")";
-      f.setAttribute("data-shape", pts.join(","));  // the same polygon, readable where a browser has no shapes (the test)
+      shapeFloat(f, edge, sr.top, h, narrowest(edge, sr.top, h));
       var p2 = ph.getBoundingClientRect();
       if (Math.abs(sig.getBoundingClientRect().height - sr.height) <= 1 && Math.abs(p2.height - pr.height) <= 1) break;  // settled
     }
@@ -410,12 +431,12 @@
   }
   function header(p, o) {
     o = o || {};
-    var dir = o.dir || "", fr = framing({ k: p.k, frame: surf(p.frame, "hero") }), src = p.photo ? esc((/^(blob:|data:|https?:|\/)/.test(p.photo) ? "" : dir) + p.photo) : "";
+    var dir = o.dir || "", fr = framing({ k: p.k, frame: surf(p.frame, "hero") }), bv = fr.vars.concat(band(p)), src = p.photo ? esc((/^(blob:|data:|https?:|\/)/.test(p.photo) ? "" : dir) + p.photo) : "";
     var old = (fr.back ? '<img class="sh-back" src="' + src + '" alt="" aria-hidden="true">' : "") +
       '<img src="' + src + '" alt=""' + (fr.nudge ? ' style="' + fr.nudge + '"' : "") + ">";
     // A crop for the Hero header's desktop or phone shape draws that rectangle (cropped(), above); the other keeps old.
     var crop = src ? cropped(p, src, "hero_desktop", "hero_phone", 560, old, "") : null;
-    var slide = src ? '<div class="shh-slide' + fr.cls + '"' + (fr.vars.length ? ' style="' + fr.vars.join(";") + '"' : "") + ">" + (crop || old) + "</div>" : "";
+    var slide = src ? '<div class="shh-slide' + fr.cls + '"' + (bv.length ? ' style="' + bv.join(";") + '"' : "") + ">" + (crop || old) + "</div>" : "";
     return '<header class="shh"' + (o.id ? ' id="' + esc(o.id) + '"' : "") + ">" +
       '<div class="shh-photo" aria-hidden="true">' + slide +
       '<span class="shh-markwrap"><span class="shh-mark" style="--sigmask:url(' + esc(dir) + 'assets/sam_signature.png)"></span></span></div>' +
@@ -545,5 +566,5 @@
     modalCss(doc);
     return b;
   }
-  window.CPL_STORY_HERO = { VIEWS: VIEWS, cropOf: cropOf, focusOf: focusOf, inCrop: inCrop, cropWindow: cropWindow, cropLayer: cropLayer, cropped: cropped, cropCss: cropCss, CROP_CSS: CROP_CSS, frame: FRAME, framing: framing, surf: surf, nudge: nudge, BACK: BACK, slides: slides, parse: parse, caption: caption, units: units, header: header, headerCss: headerCss, wireHeader: wireHeader, HUG_PAD: HUG_PAD, hug: hug, story: story, nameButton: nameButton, modalCss: modalCss, logo: logo, mount: mount, MS: MS };
+  window.CPL_STORY_HERO = { VIEWS: VIEWS, cropOf: cropOf, focusOf: focusOf, inCrop: inCrop, cropWindow: cropWindow, cropLayer: cropLayer, cropped: cropped, cropCss: cropCss, CROP_CSS: CROP_CSS, frame: FRAME, framing: framing, surf: surf, nudge: nudge, BACK: BACK, slides: slides, parse: parse, caption: caption, units: units, header: header, headerCss: headerCss, wireHeader: wireHeader, HUG_PAD: HUG_PAD, hug: hug, curve: curve, narrowest: narrowest, shapeFloat: shapeFloat, BAND_Y: BAND_Y, band: band, story: story, nameButton: nameButton, modalCss: modalCss, logo: logo, mount: mount, MS: MS };
 })();
