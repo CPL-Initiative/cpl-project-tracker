@@ -1,0 +1,17 @@
+{
+ "what": "cpl_memory rows for S854 (Sky 854, a scheduled run, 2026-12-21): one decision, one fact and one pitfall (proposed), insert-only in one execute_sql call.",
+ "written_at": "2026-12-21",
+ "row_count": 3,
+ "slugs": [
+  "d-outline-queue-counts-reread-files-outrank-census-s854",
+  "f-san-jose-city-program-course-codes-carry-subject-name-s854",
+  "p-elumen-guest-reads-filed-under-elumen-folder-new-only-asks-all-s854"
+ ],
+ "ids": [
+  "782c6253-b984-4731-9091-41ebfd1983d4",
+  "f11cf0f5-dec2-4468-b950-ff9809401978",
+  "8174d5d7-c108-4429-b606-357f6127c2bc"
+ ],
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('d-outline-queue-counts-reread-files-outrank-census-s854','f-san-jose-city-program-course-codes-carry-subject-name-s854','p-elumen-guest-reads-filed-under-elumen-folder-new-only-asks-all-s854')); delete from public.cpl_memory where slug in ('d-outline-queue-counts-reread-files-outrank-census-s854','f-san-jose-city-program-course-codes-carry-subject-name-s854','p-elumen-guest-reads-filed-under-elumen-folder-new-only-asks-all-s854');",
+ "live_select": "the call's closing select returned the three ids and slugs above and 3 create rows in cpl_memory_log (2026-12-21T12:48:05Z)"
+}
