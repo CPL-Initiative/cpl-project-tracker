@@ -1,0 +1,21 @@
+{
+ "what": "cpl_memory rows for S851 (Sky 851, a scheduled run, 2026-12-21): two milestones, one fact and two pitfalls (proposed), insert-only in one execute_sql call.",
+ "written_at": "2026-12-21",
+ "row_count": 5,
+ "slugs": [
+  "m-coalinga-guest-outlines-loaded-s851",
+  "m-palomar-new-only-reread-10-loaded-s851",
+  "f-census-dec20-vs-dec14-crafton-hills-drop-s851",
+  "p-daily-build-moves-stray-rescore-main-red-s851",
+  "p-load-receipt-commit-starts-no-checks-s851"
+ ],
+ "ids": [
+  "65284a73-1c10-4fd2-a817-4e135692cde4",
+  "4f45e3e8-0965-4936-82db-2afb7498a40c",
+  "67b1f6d9-4325-4b42-9084-54367fa3765e",
+  "13d0f679-94e2-452d-97b0-c01845b30589",
+  "98e8bf88-31c2-423d-947f-294d52a3d56e"
+ ],
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('m-coalinga-guest-outlines-loaded-s851','m-palomar-new-only-reread-10-loaded-s851','f-census-dec20-vs-dec14-crafton-hills-drop-s851','p-daily-build-moves-stray-rescore-main-red-s851','p-load-receipt-commit-starts-no-checks-s851')); delete from public.cpl_memory where slug in ('m-coalinga-guest-outlines-loaded-s851','m-palomar-new-only-reread-10-loaded-s851','f-census-dec20-vs-dec14-crafton-hills-drop-s851','p-daily-build-moves-stray-rescore-main-red-s851','p-load-receipt-commit-starts-no-checks-s851');",
+ "live_select": "the insert's returning clause named the five ids and slugs above (2026-12-21, about 07:46Z)"
+}
