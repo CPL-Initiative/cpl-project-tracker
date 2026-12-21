@@ -216,13 +216,14 @@
   // Sam, with a screenshot of the funding hero: "here's a screenshot of how the hero story should wrap against the
   // pic", then "my bad for not starting with the library version and then publishing it out to all views". A page whose
   // story sits beside the curved photo passes mount() o.hug = { hero, sig, mark } (the photo is o.photo), and every
-  // line of the story ends one gap short of the curve, as the Hero header's do (RING + HUG_GAP from the photo's edge),
-  // and clear of the My CPL Story mark. hug() moves the story's right edge to the photo's center and floats a shape cut
+  // line of the story ends HUG_PAD (36px, the funding hero's GAP) short of the photo's curve and clear of the My CPL
+  // Story mark. Sam, the same day: "the funding view is good as is and is currently the model for the library
+  // preview"; then "Match funding on all" (no ring, no left-edge wash, the funding gap). hug() moves the story's right edge to the photo's center and floats a shape cut
   // to the slides' ellipse (67% 60% at 75% 50%) beside the words; it reruns on each story, logo load, resize, font
   // load and hero resize (Ask Sierra opening the side bar), and clears itself where the page stacks the photo above the
   // story or has no layout. The funding hero's own hug() (funding-model/story_hero.js) adds its cards' rules to the same
   // shape.
-  var STEP = 4;
+  var STEP = 4, HUG_PAD = 36;
   function hugCss() {
     if (document.getElementById("sh-hug-css")) return;
     var st = document.createElement("style");
@@ -235,7 +236,7 @@
   }
   function hug(o) {
     o = o || {};
-    var sec = el(o.hero), sig = el(o.sig), ph = el(o.photo), gap = o.gap == null ? RING + HUG_GAP : o.gap;
+    var sec = el(o.hero), sig = el(o.sig), ph = el(o.photo), gap = o.gap == null ? HUG_PAD : o.gap;
     if (!sec || !sig || !ph || sig.hidden) return;
     hugCss();
     var f = sig.querySelector(".sh-hugf");
@@ -536,5 +537,5 @@
     modalCss(doc);
     return b;
   }
-  window.CPL_STORY_HERO = { VIEWS: VIEWS, cropOf: cropOf, focusOf: focusOf, inCrop: inCrop, cropWindow: cropWindow, cropLayer: cropLayer, cropped: cropped, cropCss: cropCss, CROP_CSS: CROP_CSS, frame: FRAME, framing: framing, surf: surf, nudge: nudge, BACK: BACK, slides: slides, parse: parse, caption: caption, units: units, header: header, headerCss: headerCss, wireHeader: wireHeader, HUG_GAP: HUG_GAP, RING: RING, hug: hug, story: story, nameButton: nameButton, modalCss: modalCss, logo: logo, mount: mount, MS: MS };
+  window.CPL_STORY_HERO = { VIEWS: VIEWS, cropOf: cropOf, focusOf: focusOf, inCrop: inCrop, cropWindow: cropWindow, cropLayer: cropLayer, cropped: cropped, cropCss: cropCss, CROP_CSS: CROP_CSS, frame: FRAME, framing: framing, surf: surf, nudge: nudge, BACK: BACK, slides: slides, parse: parse, caption: caption, units: units, header: header, headerCss: headerCss, wireHeader: wireHeader, HUG_GAP: HUG_GAP, RING: RING, HUG_PAD: HUG_PAD, hug: hug, story: story, nameButton: nameButton, modalCss: modalCss, logo: logo, mount: mount, MS: MS };
 })();

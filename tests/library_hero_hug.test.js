@@ -5,7 +5,7 @@
 //
 // What fails without the change:
 //   H1  the story ends every line at one straight edge: in Chromium (S848) the gap to the curve ran from 7px at the
-//       name to 122px at the logo; with the hug each line holds 37 to 42px off it (RING + HUG_GAP, the Hero header's gap) at 950, 1100, 1366, 1600 and 2000px.
+//       name to 122px at the logo; with the hug each line holds 35 to 40px off it (HUG_PAD, the funding hero's gap) at 950, 1100, 1366, 1600 and 2000px.
 //   H2  the story's box does not reach the photo's center, so the float has no room to shape the lines.
 //   H3  the story keeps the float on a stacked page (the photo above it), or where there is no layout.
 //   H4  a line beside the My CPL Story mark runs into it.
@@ -40,7 +40,7 @@ const photo = { left: 928, top: 77, width: 672, height: 480 };
 const cx = photo.left + photo.width * 0.75, rx = photo.width * 0.67, cy = photo.top + photo.height / 2, ry = photo.height * 0.6;
 const curve = (y) => cx - rx * Math.sqrt(1 - Math.min(1, Math.abs(y - cy) / ry) ** 2);
 const sig = { left: 0, top: 350, width: 990, height: 170 };
-const GAP = 38;
+const GAP = 36;  // HUG_PAD, the funding hero's GAP (Sam: "Match funding on all")
 const far = { left: 0, top: 0, width: 0, height: 0 };
 
 {
@@ -49,7 +49,7 @@ const far = { left: 0, top: 0, width: 0, height: 0 };
   const shape = f && f.getAttribute("data-shape"), pts = (shape || "").split(",").map((p) => p.trim().split(/\s+/).map(parseFloat));
   const w = parseFloat(f && f.style.width), minx = cx - w;
   const body = pts.slice(0, -2), off = body.map(([x, y]) => Math.abs(minx + x - (curve(sig.top + y) - GAP)));
-  check("H1: ⭐ each point of the float's shape holds the line 38px short of the photo's curve", !!shape && body.length > 30 && Math.max(...off) < 0.2,
+  check("H1: ⭐ each point of the float's shape holds the line 36px short of the photo's curve", !!shape && body.length > 30 && Math.max(...off) < 0.2,
     "worst " + (off.length ? Math.max(...off).toFixed(2) : "no shape"));
   check("H1: the shape is the story's full height and the float sits first, floated right",
     pts.length > 2 && pts[pts.length - 2][1] === sig.height && s.firstChild === f && /float:right/.test(d.getElementById("sh-hug-css").textContent));
@@ -79,6 +79,8 @@ check("H5: ⭐ mount() reruns the hug on each story and when its logo loads",
 check("H5: a resize, the fonts and the hero's own size (Ask Sierra opening) rerun it on the next frame",
   /addEventListener\("resize", later\)/.test(SRC) && /fonts\.ready\.then\(later\)/.test(SRC) && /ResizeObserver\(later\)\.observe\(hero\)/.test(SRC) &&
   /if \(hugged\) hugWatch\(hugged, el\(o\.hug\.hero\)\)/.test(SRC));
+check("H6: ⭐ the Library's photo has no ring and no left-edge wash, as the funding hero (Sam: \"Match funding on all\")",
+  !/hero-visual::before|hero-visual::after|var\(--ring\)|var\(--wash/.test(fs.readFileSync(path.join(__dirname, "..", "library", "index.html"), "utf8")));
 check("H5: ⭐ the Library asks mount() for the hug, with its hero, story and mark",
   /hug: \{ hero: "section\.hero", sig: "#lib-sig", mark: "#lib-hero-mark \.hero-mark" \}/.test(LIB));
 console.log(pass + "/" + (pass + fail) + " checks passed");
