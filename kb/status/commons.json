@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-21T09:19:10Z",
+ "written_at": "2026-12-21T09:25:42Z",
  "rows": [
   {
    "key": "requirements",
@@ -1986,7 +1986,7 @@
     "issuers": 1502,
     "in_map": 220,
     "articulated": 171,
-    "with_issuer_skills": 221,
+    "with_issuer_skills": 236,
     "in_map_with_issuer_skills": 36,
     "tech_giant": 579,
     "with_ctid": 51,
@@ -2142,7 +2142,7 @@
    "links": [],
    "pair": [
     {
-     "n": 221,
+     "n": 236,
      "of": null,
      "words": "credentials list their issuer's skills so far",
      "open": null
@@ -2152,7 +2152,7 @@
     "issuer-published"
    ],
    "facts": {
-    "with_issuer_skills": 221
+    "with_issuer_skills": 236
    },
    "machine": {
     "what": "the credential watch's catalog",
