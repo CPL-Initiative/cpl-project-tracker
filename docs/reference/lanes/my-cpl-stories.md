@@ -1,7 +1,7 @@
 ---
 title: "My CPL Stories / the team's story manager — lane state"
 created: 2026-12-12
-updated: 2026-12-19
+updated: 2026-12-21
 tags: [reference, roadmap-lane, library, my-cpl-stories]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -121,4 +121,9 @@ below the fold. **The Hero header type (S848, #5192 merged; `r-preview-is-what-p
 `r-match-funding-hero-header-type-only-sam-2026-12-21`):** the preview draws the funding hero at 1440 scaled down, and the
 Library and the Credential Catalog take its look (no ring, no fade, the shared 36px hug in `library/story_hero.js`). Sam:
 curate in the preview first, then publish to every view of that type (hero header, slide show, website, fact sheet are
-separate types). **NEXT:** move `funding-model/story_hero.js` onto the shared hug and `BAND_Y` framing (high-risk, COBIx).
+separate types). **S849 (#5198 merged on COBIx's No blockers; `d-funding-hero-on-shared-curve-s849`, proposed):** the funding hero now
+draws its curve with the shared `curve`, `narrowest` and `shapeFloat` in `library/story_hero.js`, and David's phone band
+(`BAND_Y`, `--by:80%`) moved there too, so the preview's Hero header frames him as the funding page does. Screenshots before
+and after match at 1366, 1440, 1600, 2000 and 390px; `tests/funding_hero_shared_curve.test.js` (11 checks) guards it.
+#5190 (the Library hero's units follow Sierra's bar) took `main` twice and keeps the shared hug and no ring.
+**NEXT:** Sam crops a story's six views and the next sync shows them live.
