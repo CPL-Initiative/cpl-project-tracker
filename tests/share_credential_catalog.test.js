@@ -25,6 +25,13 @@ check("Rule 4: CPL_Dashboard.html === index.html", cpl === idx);
 const m = cpl.match(/<a class="cpl-tab cpl-tab-external" data-nav-link="credential-catalog"[\s\S]*?<\/a>/);
 check("the Credential Catalog launcher exists, keyed credential-catalog", !!m);
 const anchor = m ? m[0] : "";
+// The Adult Ed CPL Starting Points launcher (Sam, 2026-12-21, S856): right under the Credential Catalog, one page.
+const ma = cpl.match(/<a class="cpl-tab cpl-tab-external" data-nav-link="adult-ed-starting-points"[\s\S]*?<\/a>/);
+const adult = ma ? ma[0] : "";
+check("the Adult Ed launcher opens library/adult-ed-cpl-starting-points/ in a new tab",
+  /href="library\/adult-ed-cpl-starting-points\/"/.test(adult) && /target="_blank"/.test(adult) && !/data-tab=/.test(adult));
+check("the Adult Ed launcher sits right after the Credential Catalog", !!ma && cpl.indexOf(adult) > cpl.indexOf(anchor));
+check("the page it opens exists, one copy", fs.existsSync("library/adult-ed-cpl-starting-points/index.html"));
 check("it opens the public Credential Catalog", /href="library\/adopt\/"/.test(anchor));
 check("it opens in a new tab", /target="_blank"/.test(anchor) && /rel="noopener"/.test(anchor));
 check("it is a launcher, never a tab button", !/data-tab=/.test(anchor));
@@ -43,6 +50,7 @@ const dom = new JSDOM(`<!doctype html><html><body>
     <a class="cpl-tab cpl-tab-external" data-nav-link="public-library" href="library/">Public Library</a>
     <a class="cpl-tab cpl-tab-external" data-nav-link="public-funding" href="funding-model/">CPL Funding</a>
     ${anchor}
+    ${adult}
   </nav></body></html>`, { url: "https://example.org/", runScripts: "dangerously" });
 const w = dom.window;
 const s = w.document.createElement("script");
@@ -56,8 +64,8 @@ const share = w.document.querySelector('[data-nav-group="share"]');
 check("the build paints a Share group", !!share);
 const keys = share ? Array.from(share.querySelectorAll("[data-nav-link]")).map((a) => a.getAttribute("data-nav-link")) : [];
 check("the Credential Catalog sits in Share", keys.indexOf("credential-catalog") !== -1);
-check("Share reads Fact Sheet, Sierra, Public Library, CPL Funding, Credential Catalog",
-  keys.join(",") === "fact-sheet,sierra,public-library,public-funding,credential-catalog");
+check("Share reads Fact Sheet, Sierra, Public Library, CPL Funding, Credential Catalog, Adult Ed",
+  keys.join(",") === "fact-sheet,sierra,public-library,public-funding,credential-catalog,adult-ed-starting-points");
 
 let fail = 0;
 for (const [name, ok] of results) { if (!ok) fail++; console.log((ok ? "  PASS " : "  FAIL ") + name); }
