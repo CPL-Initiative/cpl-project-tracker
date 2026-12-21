@@ -481,7 +481,14 @@
   "src": "web + deck s18",
   "fullName": "John R.",
   "photoFrom": "stories/johnr-1797135369422-1.png",
-  "logo": "logos/norco-college.png"
+  "logo": "logos/norco-college.png",
+  "frame": {
+   "x": 54,
+   "y": 65,
+   "py": 65,
+   "z": 100,
+   "fit": false
+  }
  },
  {
   "k": "jason",
