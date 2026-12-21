@@ -24,7 +24,8 @@ name: CER procedures
 # the daily build or an apply cancel each other. Its files and the daily's overlap: the daily commits
 # kb/exhibits_adoption.json, exhibits_review.json, exhibits_related.json and kb/status/commons.json
 # too (COBIx #3110 finding 7), so a push here can meet a conflict; the 07:47 cron sits clear of the
-# daily ladder (06:17, 09:17, 12:17).
+# daily ladder (06:17, 09:17, 12:17). This run alone commits library/adult-ed-cpl-starting-points/caep_core.json,
+# the Adult Ed page's could-adopt lists (S856).
 
 on:
   schedule:
@@ -167,6 +168,13 @@ jobs:
           rc=0; python3 kb/_build_exhibits_review.py --live --quiet || rc=$?
           if [ "$rc" != 0 ] && [ "$rc" != 3 ]; then echo "::warning title=Exhibits review not rebuilt::kb/_build_exhibits_review.py failed; the Exhibits tab reads the previous file until the next run."; fi
 
+      # The Adult Ed CPL Starting Points page's could-adopt lists read the Exhibits tab's list this run just wrote
+      # (kb/exhibits_adoption.json), so the public page names the same colleges as the tab (Sam, 2026-12-21, S856:
+      # CNA showed none while the tab named 18). Pure file build, no secret, no table write; committed with the
+      # review files below, so a failed Side by side keeps both out.
+      - name: Build the Adult Ed page's could-adopt lists
+        run: python3 kb/_build_adult_ed_could_adopt.py || echo "::warning title=Adult Ed could adopt not rebuilt::kb/_build_adult_ed_could_adopt.py failed; the page reads the previous lists until the next run."
+
       # Another look (Sam, 2026-10-31) leaves a title this run holds to Review, so it rebuilds after it.
       - name: Build the Exhibits tab's Another look
         run: python3 kb/_sweep_exhibit_titles.py --quiet || echo "::warning title=Another look not rebuilt::kb/_sweep_exhibit_titles.py failed; the Exhibits tab reads the previous file until the next run."
@@ -205,6 +213,7 @@ jobs:
           git add kb/cer_procedures_out/saved 2>/dev/null || true
           if [ "${{ steps.sbs.outcome }}" = "success" ]; then
             git add kb/exhibits_review.json kb/exhibits_review_courses.json kb/exhibits_adoption.json kb/exhibits_review_subjects.json 2>/dev/null || true
+            git add library/adult-ed-cpl-starting-points/caep_core.json 2>/dev/null || true
             git add kb/exhibit_side_by_side.json kb/side_by_side.json 2>/dev/null || true
           else
             echo "::error title=Side by side not rebuilt::kb/_build_side_by_side.py failed, so this run keeps the Exhibits review queue out of its commit."
