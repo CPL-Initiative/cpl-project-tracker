@@ -629,11 +629,17 @@ def queue(root=KB):
                         # A reread on this index reads nothing: the night's preparation run builds a fresh index, as
                         # this one was built, and the reread follows it (handoff 854, item 4).
                         row["prep"] = True
+                        # What a fresh index can add: the record courses the filed index holds no outline for. The
+                        # live gap does not measure it (second reader on #5227: San Jose City's gap of 327 is a
+                        # spelling mismatch in its program-course rows, and its index lacks 45).
+                        cov = have["coverage"].get(slug) or {}
+                        row["index_lacks"] = max(0, int(cov.get("courses") or 0) - int(cov.get("with_outline") or 0))
                         row["trigger"] = trigger("index", ",".join(sorted(have["coverage"])), 0, host=where,
                                                  report=have["report_title"], client=have["client"],
                                                  status=have["status"] if have["status"] != "Active" else None)
                         row["why"] += ("; a new-only reread would ask for 0 courses (%s): a fresh index first (the "
-                                       "preparation run), then the reread" % said)
+                                       "preparation run; the filed index holds no outline for %d of its record "
+                                       "courses), then the reread" % (said, row["index_lacks"]))
                     if census_says and row["trigger"]:
                         row["census_set_aside"] = census_says
                         row["why"] += "; the filed reads outrank the census here (%s)" % census_says
@@ -727,10 +733,10 @@ def todo(rows, skip=()):
     hunts = [r for r in act if r["state"] != "gap" and r.get("hunt")]
     # A reread ranks by the courses it asks for (asks: counted on an indexed host, the live gap on a catalog route),
     # so a reread with nothing to ask never leads the line (S854); a fresh index (prep) is the night's other run and
-    # ranks after the rereads, largest gap first.
+    # ranks after the rereads, by the record courses its filed index holds no outline for (index_lacks).
     gaps = sorted((r for r in act if r["state"] == "gap"),
                   key=lambda r: (r["trigger"] is None, bool(r.get("prep")), bool(r.get("nothing_new")),
-                                 -(r["gap"] if r.get("prep") else r.get("asks", r["gap"])), r["college"]))
+                                 -(r.get("index_lacks", r["gap"]) if r.get("prep") else r.get("asks", r["gap"])), r["college"]))
     return first + gaps + hunts
 
 

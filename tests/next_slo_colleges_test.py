@@ -473,6 +473,10 @@ with tempfile.TemporaryDirectory() as root:
           by["Shared One"]["trigger"] and "index=%s/course_outline_index/index_500.json" % kbdir in by["Shared One"]["trigger"][1]
           and by["Shared Two"]["trigger"] and "index=%s/course_outline_index/index_600.json" % kbdir in by["Shared Two"]["trigger"][1],
           (by["Shared One"], by["Shared Two"]))
+    check("(S854) a fresh index ranks by the record courses its filed index holds no outline for, never the live gap",
+          stl.get("index_lacks") == 0 and [r["college"] for r in M.todo([
+              dict(stl, college="Big Gap", gap=300, index_lacks=5), dict(stl, college="Lacks More", gap=20, index_lacks=90),
+              dict(sa, college="Reread", asks=1)])] == ["Reread", "Lacks More", "Big Gap"], stl)
     order = [r["college"] for r in M.todo(q)]
     check("(S854) rereads rank by the courses they ask for, a fresh index after them, no offer last (largest gap first)",
           order == ["Shared Two", "Set Aside", "Shared One", "Stale", "Few", "Fresh"], order)
