@@ -170,6 +170,12 @@ check("(2b) ⭐ with the total order every tied row is read exactly once across 
       sorted(r["loaded_at"] for r in got) == every, sorted(r["loaded_at"] for r in got))
 check("(2b) the fixture models the bug: the old order skips and repeats tied rows",
       sorted(r["loaded_at"] for r in old) != every)
+# (2c) the keyset read (S858): pages of id=gt.<last id> read every row once, with no offset to sort past
+ks = L.keyset_paged(tied.page, "course_outcomes", L.OUTCOMES_QS, page=3)
+check("(2c) ⭐ the keyset read returns every row exactly once, in id order", [r["id"] for r in ks] == list(range(1, 11)),
+      [r["id"] for r in ks])
+check("(2c) the course_outcomes read orders by its primary key alone, so each page is one index range",
+      re.search(r"(?:^|&)order=([^&]+)", L.OUTCOMES_QS).group(1) == "id")
 
 # (3) the passing filter is the census's rule
 agree = True

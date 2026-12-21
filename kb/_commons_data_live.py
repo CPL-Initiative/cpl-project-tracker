@@ -100,7 +100,7 @@ PEOPLE = {"program_requirement_records": ("checked_by",), "program_source_regist
 COLUMN_READS = {
     "coci_college_programs": ("college", "control_number", "status"),
     "coci_program_courses": ("college", "program_control_number", "course_code"),
-    "course_outcomes": ("college", "course_code", "kind", "loaded_at", "flags"),
+    "course_outcomes": ("id", "college", "course_code", "kind", "loaded_at", "flags"),
 }
 
 # Each figure's table, in the block.
@@ -209,6 +209,8 @@ def _match(v, op: str) -> bool:
         r = v is not None and str(v) != arg
     elif kind == "in":
         r = v is not None and str(v) in _in_list(arg)
+    elif kind == "gt":   # the keyset read's id=gt.<last id>: a number
+        r = v is not None and float(v) > float(arg)
     elif kind in ("gte", "lt"):   # ISO stamps compare as text
         r = v is not None and (str(v) >= arg if kind == "gte" else str(v) < arg)
     else:
@@ -289,7 +291,31 @@ UNIQUE_KEY = {"course_outcomes": ("id",),
 PROGRAMS_QS = "select=college,control_number,status&status=%s&order=college,control_number,status" % in_list(STATUSES)
 COURSES_QS = ("select=college,program_control_number,course_code"
               "&order=college,program_control_number,course_control_number")
-OUTCOMES_QS = "select=college,course_code,kind,loaded_at,flags&order=college,course_code,kind,loaded_at,id"
+# Read by keyset on the primary key (S858): an offset page sorts every row before it, so the 145,000-row read grew
+# quadratic and its last pages hit the statement timeout (HTTP 500 at 18:28Z and 18:54Z, 2026-12-21).
+OUTCOMES_QS = "select=id,college,course_code,kind,loaded_at,flags&order=id"
+
+
+def keyset_paged(fetch_page, table: str, qs: str, page: int = 0) -> list[dict]:
+    """Every row, read in pages of `id=gt.<last id>` on an `order=id` query, so each page is one short index range.
+    The exact count is read before and after, as DR.paged does; a count that moved, or a read that falls short,
+    stops the run."""
+    page = page or DR.PAGE
+    _, before = fetch_page(table, qs, 0, 1)
+    rows, last = [], None
+    while True:
+        got, _ = fetch_page(table, qs if last is None else qs + "&id=gt.%d" % last, 0, page)
+        if not got:
+            break
+        rows.extend(got)
+        last = got[-1]["id"]
+        if len(got) < page:
+            break
+    _, after = fetch_page(table, qs, 0, 1)
+    if after != before or len(rows) != before:
+        raise SystemExit("%s changed while it was read (%d rows before, %d after, %d read). Run the dispatch again."
+                         % (table, before, after, len(rows)))
+    return rows
 # The program records' load days, for the ETA clock's cost per CRE (S678; Sam: one program record is 15 CRE): the
 # table holds a person, so these are HEAD counts alone (the guard's rule): one per UTC day of the last BY_DAY_DAYS.
 BY_DAY_DAYS = 35
@@ -403,7 +429,7 @@ def read(src, resolve) -> dict:
     for d, n in zip(days, got):
         if n:
             by_day["program_records"][d.isoformat()] = n
-    for r in DR.paged(src.page, "course_outcomes", OUTCOMES_QS):
+    for r in keyset_paged(src.page, "course_outcomes", OUTCOMES_QS):
         d = str(r.get("loaded_at") or "")[:10]
         if d >= since and r.get("kind") in ("slo", "objective"):
             by_day["outline_rows"][d] = by_day["outline_rows"].get(d, 0) + 1
