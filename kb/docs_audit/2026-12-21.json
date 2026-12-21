@@ -10,10 +10,10 @@
     "other": 150000
   },
   "summary": {
-    "files": 1761,
-    "bytes": 21101352,
-    "over_budget": 10,
-    "handoff_max": 849,
+    "files": 1762,
+    "bytes": 21110154,
+    "over_budget": 11,
+    "handoff_max": 850,
     "always_loaded_files": 1,
     "always_loaded_bytes": 50264,
     "superseded_files": 0,
@@ -26,7 +26,7 @@
       },
       "other": {
         "files": 193,
-        "bytes": 7611281,
+        "bytes": 7611363,
         "over": 3
       },
       "index": {
@@ -36,7 +36,7 @@
       },
       "lessons": {
         "files": 90,
-        "bytes": 3009287,
+        "bytes": 3011388,
         "over": 1
       },
       "kb_note": {
@@ -46,23 +46,23 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 598238,
-        "over": 5
+        "bytes": 599247,
+        "over": 6
       },
       "handoff": {
-        "files": 798,
-        "bytes": 6758143,
+        "files": 799,
+        "bytes": 6763753,
         "over": 1
       }
     },
     "by_rule": {
-      "oversized_doc": 10,
+      "oversized_doc": 11,
       "house_voice": 1,
       "vault_heavy_path": 124
     },
     "vault": {
-      "files": 35409,
-      "bytes": 2071018089,
+      "files": 35415,
+      "bytes": 2071147960,
       "heavy_bytes": 1411193630,
       "heavy_share": 0.681,
       "ignore_filters": [
@@ -232,6 +232,19 @@
       },
       "message": "20,147 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/cer-procedures.md"
+    },
+    {
+      "rule": "oversized_doc",
+      "fixable": false,
+      "detail": {
+        "bytes": 20018,
+        "limit": 20000,
+        "lane": "roadmap_lane",
+        "over_by": 18,
+        "ratio": 1.0
+      },
+      "message": "20,018 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "path": "docs/reference/lanes/common-subjects-reference.md"
     },
     {
       "rule": "oversized_doc",
