@@ -73,7 +73,8 @@ import tempfile  # noqa: E402
 import _pile_mint_dryrun as pm  # noqa: E402
 with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
     json.dump({"flags": [flag("DENT M1009", "Dance", 85), flag("DENT M1030", "Dance", 84)]}, f)
-check(pm.misfiled_mids(f.name) == {"DENT M1009"}, "the mint leaves out the strong flags only, from 85")
+# S848 (re-mint step 2): every flag stops voting, the weak ones too; the re-mint itself still takes 85 and up (line 44)
+check(pm.misfiled_mids(f.name) == {"DENT M1009", "DENT M1030"}, "the mint leaves out every flagged M-ID, weak flags too")
 check("hlist" in open(pm.__file__).read() and "misfiled_left_out.add(mid)" in open(pm.__file__).read(),
       "the mint's holder list skips a misfiled M-ID")
 os.unlink(f.name)

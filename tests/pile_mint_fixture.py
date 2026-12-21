@@ -48,6 +48,10 @@ def fixture(top=TOP):
         row(C, "T3", "EDUC", "Supervised Tutoring", top=top),                      # bare, credit: its own band
         row(D, "T4", "MATH", "Supervised Tutoring in Mathematics", credit="N", units=0, top=top),  # names a subject
         row(D, "T5", "ENGL", "Tutoring", credit="N", units=0, top=top),            # twin of LSKL M90AA: Assign
+        # S848 guard (c): a MATH course whose title shares no word with the MATH titles is held
+        row(A, "G1", "MATH", "Advanced Tap Dance", top=top),
+        # S848 guard (b): a DA course at B College is never read as dance by route (i)
+        row(B, "G2", "DA", "Dental Radiography", top=top),
         # the left-outs
         row(A, "P5", "MATH", "Special Topics in Math", top=top),
         row(A, "P6", "MATH", "Strong Match Course", top=top),
@@ -63,8 +67,10 @@ def fixture(top=TOP):
     def hold(ci, cn, subj, title, mid):
         rows.append(row(ci, cn, subj, title, top=top))
         members.setdefault(mid, []).append({"c": ci, "n": subj + " 1", "t": title, "u": 3, "p": top[:7], "cn": cn})
+    # S848: real subject words, so the title check (a placed title shares a word with two titles under its SUBJ4) passes
     for i in range(12):
-        hold(A + i % 3, f"HM{i}", "MATH", f"Math Course {i}", f"MATH M1{i + 100:03d}")
+        w = ("Algebra", "Trigonometry", "Prealgebra")[i % 3]
+        hold(A + i % 3, f"HM{i}", "MATH", f"{w} Course {i}", f"MATH M1{i + 100:03d}")
     for i in range(10):
         hold(B, f"HB{i}", "BIOL", f"Biology Course {i}", f"BIOL M1{i + 100:03d}")
         hold(B, f"HE{i}", "BIOL", f"Environment Course {i}", f"ENVS M1{i + 100:03d}")
@@ -77,12 +83,17 @@ def fixture(top=TOP):
         hold(ci, f"HW{i}", "BUS", "Work Experience", "WEXP M1500")
     for i in range(12):
         hold(A, f"HR{i}", "HIST", "Research Seminar", "IDST M1001")
+    # S848 guard (b): DA means dance at A College and dental assisting at B College, so route (i) skips it
+    for i in range(10):
+        hold(A, f"HDA{i}", "DA", f"Dance Technique {i}", f"DANC M1{i + 1:03d}")
+        hold(B, f"HDB{i}", "DA", f"Dental Assisting {i}", f"DENT M1{i + 1:03d}")
     for mid in members:
         catalog.setdefault(mid, {"common_title": members[mid][0]["t"], "credit_status": "Credit"})
     canon_doc = {"disciplines": {
         "Mathematics": {"canonical_subj4": "MATH"}, "Ethnic Studies": {"canonical_subj4": "ETHS"},
         "Education": {"canonical_subj4": "EDUC"}, "Biology": {"canonical_subj4": "BIOL"},
         "Environmental Studies": {"canonical_subj4": "ENVS"}, "Nursing": {"canonical_subj4": "NRSR"},
+        "Dance": {"canonical_subj4": "DANC"}, "Dental Technology": {"canonical_subj4": "DENT"},
         "Work Experience Instructors": {"canonical_subj4": "WEXP"},
         "Interdisciplinary Studies": {"canonical_subj4": "IDST"},
         "Learning Assistance or Learning Skills": {"canonical_subj4": "LSKL"},
@@ -100,9 +111,10 @@ def fixture(top=TOP):
         "curations": {"MATH M1003": {"unified_title": "x"}, "CN:P10": {"merge_into": "MATH M1001"},
                       "X": {"merge_into": "MATH M1005"}},
         "identities": {}, "common": {}, "membership_keys": sorted(members), "membership_cns": [], "singleton_cns": [],
-        "disc_map": {"MATH": "Mathematics", "ES": "Ethnic Studies", "KIN": "Kinesiology", "BIOL": "Biology"},
+        "disc_map": {"MATH": "Mathematics", "ES": "Ethnic Studies", "KIN": "Kinesiology", "BIOL": "Biology", "DA": "Dance"},
         "canon_map": {"Mathematics": "MATH", "Ethnic Studies": "ETHS", "Education": "EDUC", "Nursing": "NRSR",
                       "Biology": "BIOL", "Environmental Studies": "ENVS", "Work Experience Instructors": "WEXP",
+                      "Dance": "DANC", "Dental Technology": "DENT",
                       "Interdisciplinary Studies": "IDST", "Learning Assistance or Learning Skills": "LSKL"},
         "canon_doc": canon_doc, "disc_aliases": {},
         "fl_doc": {"languages": {"Spanish": {"subj4": "SPAN", "subjects": ["SPAN"]}}, "residual_subj4": "FLNG"},
