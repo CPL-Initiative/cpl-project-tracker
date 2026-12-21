@@ -1,0 +1,455 @@
+{
+ "run": "50750366432",
+ "index": "kb/course_outline_index/index_44531824831.json",
+ "host": "https://palomar.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "palomar",
+ "part": 1,
+ "of": 1,
+ "wanted": 10,
+ "slice": 10,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "new_only": {
+  "wanted_all": 1118,
+  "already_read": 1108,
+  "asked": 10,
+  "why": "a complete filed read already holds SLOs for the courses not asked again"
+ },
+ "at": "2026-12-21T07:24:10Z",
+ "complete": true,
+ "summary": {
+  "read": 10,
+  "shapes": {
+   "list": 10
+  },
+  "status_not_200": 0,
+  "outcomes": 30
+ },
+ "rows": [
+  {
+   "code": "PRE 901",
+   "title": "Introduction to the Construction Trades Industry",
+   "course_id": 13268,
+   "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13268?entityType=Course&reportId=99",
+   "named_by": [
+    "palomar"
+   ],
+   "status": 200,
+   "final_url": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13268?entityType=Course&reportId=99",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6510,
+   "text_cut": false,
+   "html_chars": 659783,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Compare and contrast career paths in the construction trades industry, considering labor market information, education and training requirements, licensing requirements, work site characteristics, and personal preferences and interests.",
+    "Given a basic construction task and a selection of tools (measuring and marking tools, hand tools, power tools, fastening and finishing tools, materials and fasteners), select the appropriate tool for the task."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "9cc0cf8ecb5116703068887a58cd65b8",
+   "objectives": [
+    "Set goals as they relate to career advancement;",
+    "Investigate career choices and align these choices to their preferences and interests;",
+    "Examine trade workers on construction sites engaged in tasks that students can personally identify with as a career path;",
+    "Increase physical stamina through calisthenics, exercises and physical activities."
+   ],
+   "objectives_heading": "Specific Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, the student will be able to:",
+   "objectives_fingerprint": "ed0fb0760228ab6a60fe7685aea89b39"
+  },
+  {
+   "code": "PRE 902",
+   "title": "OSHA 10 Certification",
+   "course_id": 13061,
+   "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13061?entityType=Course&reportId=99",
+   "named_by": [
+    "palomar"
+   ],
+   "status": 200,
+   "final_url": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13061?entityType=Course&reportId=99",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4754,
+   "text_cut": false,
+   "html_chars": 650230,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Upon successful completion of the course, the student will be able to",
+   "lead": "Upon successful completion of the course, the student will be able to:",
+   "outcomes": [
+    "Recognize what worker rights are protected under OSHA;",
+    "Recognize what responsibilities an employer has under OSHA;",
+    "Identify major fall hazards;",
+    "Identify common caught-in or -between hazards;",
+    "Identify common struck-by hazards;",
+    "Identify types of electrocution hazards;",
+    "Identify ways to select appropriate PPE and lifesaving equipment;",
+    "Identify major health hazards common to the construction industry;",
+    "Recognize how to protect oneself from material handling hazards;",
+    "Identify major hand & power tool hazards;",
+    "Recognize role of the workforce in improving the current culture;",
+    "Recognize the role of management in improving the current culture."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "90297d3e088a0b8177f048eb4f2ffb3f",
+   "objectives": [
+    "Recognize what worker rights are protected under OSHA;",
+    "Recognize what responsibilities an employer has under OSHA;",
+    "Identify major fall hazards;",
+    "Identify common caught-in or -between hazards;",
+    "Identify common struck-by hazards;",
+    "Identify types of electrocution hazards;",
+    "Identify ways to select appropriate PPE and lifesaving equipment;",
+    "Identify major health hazards common to the construction industry;",
+    "Recognize how to protect oneself from material handling hazards;",
+    "Identify major hand & power tool hazards;",
+    "Recognize role of the workforce in improving the current culture;",
+    "Recognize the role of management in improving the current culture."
+   ],
+   "objectives_heading": "Specific Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, the student will be able to:",
+   "objectives_fingerprint": "90297d3e088a0b8177f048eb4f2ffb3f"
+  },
+  {
+   "code": "PRE 903",
+   "title": "Red Cross Adult First Aid/CPR/AED",
+   "course_id": 13153,
+   "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13153?entityType=Course&reportId=99",
+   "named_by": [
+    "palomar"
+   ],
+   "status": 200,
+   "final_url": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13153?entityType=Course&reportId=99",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6203,
+   "text_cut": false,
+   "html_chars": 654727,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Given a first aid, breathing, or cardiac emergency, identify potential hazards and formulate risk mitigation strategies when offering first aid.",
+    "Given a first aid, breathing, or cardiac emergency, select and implement appropriate first aid and/or CPR interventions."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "599e586c7764c07a106f44a80b0538e7",
+   "objectives": [
+    "Describe how high-quality CPR improves survival",
+    "Explain the concepts of the Chain of Survival",
+    "Recognize when someone needs CPR",
+    "Perform high-quality CPR for an adult",
+    "Describe how to perform CPR with help from others",
+    "Give effective breaths by using mouth-to-mouth or a mask for all age groups",
+    "Demonstrate how to use an AED on an adult",
+    "Perform high-quality CPR for a child",
+    "Demonstrate how to use an AED on a child",
+    "Perform high-quality CPR for an infant",
+    "Describe when and how to help a choking adult or child",
+    "Demonstrate how to help a choking infant",
+    "List the priorities, roles, and responsibilities of first aid rescuers",
+    "Describe the key steps in first aid",
+    "Remove protective gloves",
+    "Find the problem",
+    "Describe the assessment and first aid actions for the following life-threatening conditions: heart attack, difficulty breathing, choking, severe bleeding, shock, and stroke",
+    "Use an epinephrine pen",
+    "Control bleeding and bandaging",
+    "Recognize elements of common injuries",
+    "Recognize elements of common illnesses",
+    "Describe how to find information on preventing illness and injury",
+    "Recognize the legal questions that apply to first aid rescuers"
+   ],
+   "objectives_heading": "Specific Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, the student will be able to:",
+   "objectives_fingerprint": "cc8d0997202e2072fcdefbbc1ed40aee"
+  },
+  {
+   "code": "PRE 906",
+   "title": "Essential Skills",
+   "course_id": 13154,
+   "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13154?entityType=Course&reportId=99",
+   "named_by": [
+    "palomar"
+   ],
+   "status": 200,
+   "final_url": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13154?entityType=Course&reportId=99",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6269,
+   "text_cut": false,
+   "html_chars": 655631,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "In a mock interview or simulated networking situation, follow directions and demonstrate effective verbal, non-verbal, and two-way communication skills.",
+    "After participation in a small group activity, evaluate the group’s work considering the role of each team member, how tasks were assigned and performed, how conflict was managed, and how problems were solved."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "6f5c0ce91203eb956093f3fdbe2f25f6",
+   "objectives": [
+    "Identify preferences and interests;",
+    "Set goals as they relate to career advancement;",
+    "Understand human relations and technical skills required in the field of trade work;",
+    "Communicate (multiple modalities) in an effective and professional manner in a work place environment;",
+    "Define characteristics of an effective team member;",
+    "Use social media in a responsible and professional manner;",
+    "Build the foundation blocks for a career network;",
+    "Critical think and problem solve in the work place;",
+    "Exhibit a professional attitude in the workplace."
+   ],
+   "objectives_heading": "Specific Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, the student will be able to:",
+   "objectives_fingerprint": "4306f52437ef12df2fdc56106850ffe6"
+  },
+  {
+   "code": "PRE 908",
+   "title": "Construction Math",
+   "course_id": 13155,
+   "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13155?entityType=Course&reportId=99",
+   "named_by": [
+    "palomar"
+   ],
+   "status": 200,
+   "final_url": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13155?entityType=Course&reportId=99",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7371,
+   "text_cut": false,
+   "html_chars": 659131,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Given a construction application problem, select the appropriate units and tools for measuring lengths, angles, area, and volume and apply appropriate formulas.",
+    "Given a construction application problem, use estimation in solving the problem and assessing the reasonableness of results."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "3e4bfd14c07d8004afbdcf4dda2f003d",
+   "objectives": [
+    "Identify and use arithmetic operations and the order of operations agreement to simplify arithmetic expressions and to solve application problems;",
+    "Use estimation in both solving problems and in checking the reasonableness of results;",
+    "Explain the relationship between fractions, decimals, and percent;",
+    "Identify and use perimeter, area, and volume to solve application problems;",
+    "Select the appropriate units and tools for measuring lengths, angles, area, and volume and apply appropriate formulas to solving application problems;",
+    "Be able to solve for missing information, solve proportions and percent problems, and to generalize patterns;",
+    "Apply various problem-solving strategies to solve multi-step or non-routine problems."
+   ],
+   "objectives_heading": "Specific Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, the student will be able to:",
+   "objectives_fingerprint": "340940d8172d99460305b468afa733ed"
+  },
+  {
+   "code": "PRE 909",
+   "title": "Construction Print Reading",
+   "course_id": 13269,
+   "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13269?entityType=Course&reportId=99",
+   "named_by": [
+    "palomar"
+   ],
+   "status": 200,
+   "final_url": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13269?entityType=Course&reportId=99",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4361,
+   "text_cut": false,
+   "html_chars": 652894,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Given a set of construction prints, distinguish among the various sections and explain the relationship of one section to another.",
+    "Using Sketchup, Autodesk, or another computer-aided design (CAD) program, create a rough draft construction print in ¼ scale and floor plan in ½ scale."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "54a4561dabc213db0f4f574000211daf",
+   "objectives": [
+    "Explain the various sections of blue prints and their function;",
+    "Identify and explain the various \"lines\";",
+    "Identify and explain the various symbols used on prints;",
+    "Explain the relationship of one section of the construction print to another;",
+    "Identify varying construction prints from specific trades;",
+    "Recall math principles from preceding courses;",
+    "Explain the purpose of a construction print;",
+    "Create two scaled drawings of floorplans and/or projects as they relate to specific trades."
+   ],
+   "objectives_heading": "Specific Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, the student will be able to:",
+   "objectives_fingerprint": "59520c23c7e24216b6ce9a79e3cd0ca9"
+  },
+  {
+   "code": "PRE 910",
+   "title": "Tools",
+   "course_id": 13156,
+   "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13156?entityType=Course&reportId=99",
+   "named_by": [
+    "palomar"
+   ],
+   "status": 200,
+   "final_url": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13156?entityType=Course&reportId=99",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4367,
+   "text_cut": false,
+   "html_chars": 652997,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Given common construction project scenarios, select the appropriate hand and power tools for the project.",
+    "Given common construction hand and power tools, operate the tool safely."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "f3f9b3c81132ec5393ce008eeab7b510",
+   "objectives": [
+    "Hand Tools: a. Recognize and identify some of the basic hand tools and their proper uses in the construction trade b. Visually inspect hand tools to determine if they are safe to use c. Safely use hand tools",
+    "Power tools a. Recognize and identify some of the basic power tools and their proper use in the construction trade b. Visually inspect power tools to determine if they are safe to use c. Safely use power tools"
+   ],
+   "objectives_heading": "Specific Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, the student will be able to:",
+   "objectives_fingerprint": "991860267a6ac5c1906652be626784ba"
+  },
+  {
+   "code": "PRE 920",
+   "title": "Carpentry - Hands On Skills",
+   "course_id": 13265,
+   "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13265?entityType=Course&reportId=99",
+   "named_by": [
+    "palomar"
+   ],
+   "status": 200,
+   "final_url": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13265?entityType=Course&reportId=99",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4517,
+   "text_cut": false,
+   "html_chars": 655111,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Build several small construction projects, demonstrating the proper use of construction tools; materials and fasteners; radius cuts; compound angel cuts; precise measuring and layout; duplication of curved parts; countersink screws and bolts; layout and long arc cuts; building a sturdy frame; applying adhesive; and steel pipe and steel plates.",
+    "Evaluate several small construction projects, assessing areas of strength and areas for improvement."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "0611a8f8041ed1e9b2430ece6fcfbf07",
+   "objectives": [
+    "Build on cutting and shaping skills to construct a tool box, saw horse, picnic table and Skateboard Ramp (Projects may vary)",
+    "Recall types of tools and the proper use of them",
+    "Build on existing knowledge of print reading, measuring, layout, cutting and assembly"
+   ],
+   "objectives_heading": "Specific Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, the student will be able to:",
+   "objectives_fingerprint": "0e23099635aaf79427850ba53a90a0c1"
+  },
+  {
+   "code": "PRE 930",
+   "title": "Electrician - Hands On Skills",
+   "course_id": 13266,
+   "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13266?entityType=Course&reportId=99",
+   "named_by": [
+    "palomar"
+   ],
+   "status": 200,
+   "final_url": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13266?entityType=Course&reportId=99",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 5478,
+   "text_cut": false,
+   "html_chars": 665318,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Calculate current-carrying capabilities of conductors based on AWG, insulation type, and conductor type. Given environmental parameters, select proper insulation.",
+    "Install, connect, and troubleshoot basic electrical circuits with single-pole, 3-way, and 4-way switches. Safely use basic electrical test equipment."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "1c97cb9b39da60b5db63d2c7a6de3ea8",
+   "objectives": [
+    "Calculate current-carrying capabilities of conductors based on AWG, insulation type, and conductor type. Select proper insulation for environmental parameters given.",
+    "Explain the effects of electric shock and how to protect oneself from it.",
+    "Show how to tie basic knots quickly and correctly. Select the proper knot for different applications.",
+    "Use architectural and engineering scales to measure features shown on blueprint drawings.",
+    "Show how to set up and solve equations to calculate resistance, voltage, current, and power in DC series, parallel, and series-parallel circuits.",
+    "Install, connect, and troubleshoot basic electrical circuits with single-pole, 3-way, and 4-way switches. Safely use basic electrical test equipment."
+   ],
+   "objectives_heading": "Specific Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, the student will be able to:",
+   "objectives_fingerprint": "9f9f774c80e6b42e16c48162e85d256f"
+  },
+  {
+   "code": "PRE 940",
+   "title": "Sheet Metal - Hands On Skills",
+   "course_id": 13267,
+   "report": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13267?entityType=Course&reportId=99",
+   "named_by": [
+    "palomar"
+   ],
+   "status": 200,
+   "final_url": "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13267?entityType=Course&reportId=99",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3961,
+   "text_cut": false,
+   "html_chars": 651298,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Create a basic floor plan at scale using drafting tools (T-square, drafting board, triangle).",
+    "Construct a small sheet metal project demonstrating: the safe use of sheet metal hand tools; the layout of lines on a piece of sheet metal from a working drawing or blueprint; the measurement and confirmation of 90 and 45-degree angles."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "e165224d26ca871ef8d467d08d002f51",
+   "objectives": [
+    "Describe the sheet metal industry's history through the ages;",
+    "Explain trade terminology regarding tools, materials, and fundamental processes of the sheet metal industry;",
+    "Demonstrate the basic principles of drafting, layout, fabrication, communication skills and construction techniques related to the sheet metal industry;",
+    "Construct a small project based on teachings from a site visit to SMW Local Union shop and possibly other job sites."
+   ],
+   "objectives_heading": "Specific Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, the student will be able to:",
+   "objectives_fingerprint": "9616433c334feec798d5a42e1a8880de"
+  }
+ ]
+}

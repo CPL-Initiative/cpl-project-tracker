@@ -1,0 +1,6153 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "elumen_westhillscoalinga",
+ "load_run": "50753140334",
+ "reads": [
+  "kb/course_outcomes/elumen_westhillscoalinga/read_50749830513_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 932,
+ "inserted": 932,
+ "kept": 0,
+ "skipped": 77,
+ "skipped_rows": [
+  {
+   "course_code": "AET016",
+   "status": 200,
+   "shape": "none",
+   "course_id": "50715c56-53e6-11e8-8fa5-cf1d0ef4238a",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AG010",
+   "status": 200,
+   "shape": "none",
+   "course_id": "fa21ec0c-5946-11e8-9949-db8ffc81e6e1",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "AGBUS011",
+   "status": 200,
+   "shape": "none",
+   "course_id": "060dc5a0-5313-11e8-8fa5-6ff88de94e45",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 16 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AGBUS020",
+   "status": 200,
+   "shape": "none",
+   "course_id": "5c0cccf2-5303-11e8-8fa5-73112afad267",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AOJ056",
+   "status": 200,
+   "shape": "none",
+   "course_id": "806008d0-1750-11e8-b16b-2ba9ccc6e045",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "AOJ058",
+   "status": 200,
+   "shape": "none",
+   "course_id": "31c5dd65-594b-11e8-9949-e9a5ef72878e",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ASL 001",
+   "status": 200,
+   "shape": "none",
+   "course_id": "d5bd2d78-af63-11e8-bae7-0a19f5453fae",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CIS 002D",
+   "status": 200,
+   "shape": "none",
+   "course_id": "bc780008-ec13-11f0-a5b1-a77942da8b8a",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CIS017A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "83139078-1750-11e8-b16b-a916cdeb7364",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS018A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "83217329-1750-11e8-b16b-154dc39f52ea",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS043A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8333266b-1750-11e8-b16b-3703beef558b",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS043B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8343530c-1750-11e8-b16b-43965626e17e",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS073A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8350244d-1750-11e8-b16b-ab65fc74ae94",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS076A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "835e2e0e-1750-11e8-b16b-45c388c2ccb3",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS080A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "836be9af-1750-11e8-b16b-fd2cecfdbca3",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS081A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8378baf0-1750-11e8-b16b-7debd0838215",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS10",
+   "status": 200,
+   "shape": "none",
+   "course_id": "822bef83-1750-11e8-b16b-0f0c5446b2ce",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS18",
+   "status": 200,
+   "shape": "none",
+   "course_id": "823f5074-1750-11e8-b16b-1fcc436b524a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS4",
+   "status": 200,
+   "shape": "none",
+   "course_id": "81f54f1e-1750-11e8-b16b-f18e0a8d086b",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS42",
+   "status": 200,
+   "shape": "none",
+   "course_id": "826f3a19-1750-11e8-b16b-7dafba3092ca",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS45",
+   "status": 200,
+   "shape": "none",
+   "course_id": "827c326a-1750-11e8-b16b-cbb7c10c944b",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS46",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8288676b-1750-11e8-b16b-fb90adb7a676",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS48",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8294c37c-1750-11e8-b16b-77d0062e6153",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS5",
+   "status": 200,
+   "shape": "none",
+   "course_id": "82015d0f-1750-11e8-b16b-615c5c022182",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS50",
+   "status": 200,
+   "shape": "none",
+   "course_id": "82a11f8d-1750-11e8-b16b-f5a908f0ed4c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS51",
+   "status": 200,
+   "shape": "none",
+   "course_id": "82adc9be-1750-11e8-b16b-b9062ad65b5d",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS52",
+   "status": 200,
+   "shape": "none",
+   "course_id": "82ba73ef-1750-11e8-b16b-2d6a679d0e1f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS53",
+   "status": 200,
+   "shape": "none",
+   "course_id": "82c74530-1750-11e8-b16b-89688ef989f7",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS6",
+   "status": 200,
+   "shape": "none",
+   "course_id": "820e7c70-1750-11e8-b16b-6bae2b4e26c4",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS71",
+   "status": 200,
+   "shape": "none",
+   "course_id": "82d43d81-1750-11e8-b16b-e7712590f022",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS75",
+   "status": 200,
+   "shape": "none",
+   "course_id": "82e10ec2-1750-11e8-b16b-313de4d0dfb5",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS80",
+   "status": 200,
+   "shape": "none",
+   "course_id": "82edb8f3-1750-11e8-b16b-35d73b007d11",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CRPSCI 008",
+   "status": 200,
+   "shape": "none",
+   "course_id": "d5bd37b9-af63-11e8-bae7-0a19f5453fae",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "EDUC057",
+   "status": 200,
+   "shape": "none",
+   "course_id": "840c6f88-1750-11e8-b16b-45005e0553d1",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "EMT50",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8287ca2c-53c5-11e8-8fa5-9d9b0d581eb0",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "EMT55",
+   "status": 200,
+   "shape": "none",
+   "course_id": "00def6d1-4fe4-11e8-aeeb-c5e77019c3af",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "EMT56",
+   "status": 200,
+   "shape": "none",
+   "course_id": "2995f012-4fe4-11e8-aeeb-d37491386c15",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENG050",
+   "status": 200,
+   "shape": "none",
+   "course_id": "16cb6ed0-54d8-11e8-8fa5-9d60b20406e4",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENG105",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8462ccef-1750-11e8-b16b-83d161c6a04f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ENG105B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "847b5e03-1750-11e8-b16b-ff199af72de7",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ENG110A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "7b171d8d-54e0-11e8-8fa5-439f3c087d17",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 16 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENG110B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "2c4ce910-54e2-11e8-8fa5-efc410a8c7e8",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 15 objective(s) load as their own row"
+  },
+  {
+   "course_code": "EQSCI004",
+   "status": 200,
+   "shape": "none",
+   "course_id": "fe884840-3132-11e8-a628-95c9ee9abcdf",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "EQSCI0302",
+   "status": 200,
+   "shape": "none",
+   "course_id": "feb23e72-3132-11e8-a628-37a8c83a6d33",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "EQSCI049",
+   "status": 200,
+   "shape": "none",
+   "course_id": "fec689c3-3132-11e8-a628-fb92c514c107",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "EQSCI099",
+   "status": 200,
+   "shape": "none",
+   "course_id": "fedb9864-3132-11e8-a628-2d7bbd14d56f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "EQUSCI0301",
+   "status": 200,
+   "shape": "none",
+   "course_id": "fe9d08c1-3132-11e8-a628-5bb18673d678",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ESL140",
+   "status": 200,
+   "shape": "none",
+   "course_id": "30a7ed6a-52e5-11e8-8fa5-857a2aadb636",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ESL150",
+   "status": 200,
+   "shape": "none",
+   "course_id": "84efa3ac-1750-11e8-b16b-f5726892c749",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ET052",
+   "status": 200,
+   "shape": "none",
+   "course_id": "ef336b65-5610-11e8-9949-0123e3aa15aa",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ET061",
+   "status": 200,
+   "shape": "none",
+   "course_id": "27770937-5613-11e8-9949-69cffbdd6af7",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ET062",
+   "status": 200,
+   "shape": "none",
+   "course_id": "9fb993da-5628-11e8-9949-87f82405f249",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ET063",
+   "status": 200,
+   "shape": "none",
+   "course_id": "088aa83c-562a-11e8-9949-73d7574f7965",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FLSPN 053",
+   "status": 200,
+   "shape": "none",
+   "course_id": "f13711a3-5925-11e8-9949-4d301ce78a5e",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "GEOG059",
+   "status": 200,
+   "shape": "none",
+   "course_id": "859cfabe-1750-11e8-b16b-59524c53d23e",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HS62",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a8e5ba7c-5473-11e8-8fa5-dfe4f6714839",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "HVYEQUI30",
+   "status": 200,
+   "shape": "none",
+   "course_id": "869b09e8-1750-11e8-b16b-cfc78a619fd1",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "IS 051",
+   "status": 200,
+   "shape": "none",
+   "course_id": "d5be005b-af63-11e8-bae7-0a19f5453fae",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MATH87",
+   "status": 200,
+   "shape": "none",
+   "course_id": "defd2b82-53c0-11e8-8fa5-8979cc0c452b",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 16 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NC 120",
+   "status": 200,
+   "shape": "none",
+   "course_id": "d5bd5eb5-af63-11e8-bae7-0a19f5453fae",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NC 130",
+   "status": 200,
+   "shape": "none",
+   "course_id": "2e1155fe-adf9-11e8-8f92-2d5db22643e9",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NC 152A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "f915a54d-adf8-11e8-8f92-f779dcd9fa87",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NC 152B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "26f2a510-adfc-11e8-8f92-e709bbca9f55",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NC0302",
+   "status": 200,
+   "shape": "none",
+   "course_id": "87a28ef5-1750-11e8-b16b-b77333fe2427",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "NC171",
+   "status": 200,
+   "shape": "none",
+   "course_id": "87e2571a-1750-11e8-b16b-cd4abdbfb681",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PHYSCI1",
+   "status": 200,
+   "shape": "none",
+   "course_id": "03660c89-4fbe-11e8-aeeb-5f783564fe04",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PHYSICS 002A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "ff41d449-3132-11e8-a628-93cd261e9f3e",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PHYSICS 004A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "ff6d9f3b-3132-11e8-a628-4739313c807a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "POLSCI 020",
+   "status": 200,
+   "shape": "none",
+   "course_id": "9798a7d6-4fe1-11e8-aeeb-cdfd1e87e95a",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSYTEC 091",
+   "status": 200,
+   "shape": "none",
+   "course_id": "e9ae2b5b-58c4-11e8-9949-e32d6660cd11",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 2 objective(s) load as their own row"
+  },
+  {
+   "course_code": "WT 049",
+   "status": 200,
+   "shape": "none",
+   "course_id": "fe4aca0d-3132-11e8-a628-cffe6284dd06",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "WT049",
+   "status": 200,
+   "shape": "none",
+   "course_id": "bf8e9ff6-312b-11e8-a628-695779220062",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "WT057A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "fe5e791e-3132-11e8-a628-17085f96cd34",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "WT057B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "fe73399f-3132-11e8-a628-55009ec415a7",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "WT44",
+   "status": 200,
+   "shape": "none",
+   "course_id": "fdc3e6c8-3132-11e8-a628-4bea41a28180",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "WT45",
+   "status": 200,
+   "shape": "none",
+   "course_id": "fdd8a749-3132-11e8-a628-854a13609822",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "WT53",
+   "status": 200,
+   "shape": "none",
+   "course_id": "fe01b31b-3132-11e8-a628-a7503c0d34b0",
+   "why": "the outline prints no SLOs and no objectives"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 160012,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AET 005"
+  },
+  {
+   "id": 160013,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AET 005"
+  },
+  {
+   "id": 160014,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AET 015"
+  },
+  {
+   "id": 160015,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AET 015"
+  },
+  {
+   "id": 160016,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AET 021"
+  },
+  {
+   "id": 160017,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AET016"
+  },
+  {
+   "id": 160018,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AET10"
+  },
+  {
+   "id": 160019,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AET10"
+  },
+  {
+   "id": 160020,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AET23"
+  },
+  {
+   "id": 160021,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AET23"
+  },
+  {
+   "id": 160022,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AET24"
+  },
+  {
+   "id": 160023,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AET24"
+  },
+  {
+   "id": 160024,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AG 011"
+  },
+  {
+   "id": 160025,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AG 011"
+  },
+  {
+   "id": 160026,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AG 014"
+  },
+  {
+   "id": 160027,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AG 014"
+  },
+  {
+   "id": 160028,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AG 015X"
+  },
+  {
+   "id": 160029,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AG 015X"
+  },
+  {
+   "id": 160030,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AG 015X"
+  },
+  {
+   "id": 160031,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AGBUS 010"
+  },
+  {
+   "id": 160032,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AGBUS 010"
+  },
+  {
+   "id": 160033,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AGBUS 015"
+  },
+  {
+   "id": 160034,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AGBUS 015"
+  },
+  {
+   "id": 160035,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AGBUS 024"
+  },
+  {
+   "id": 160036,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AGBUS 024"
+  },
+  {
+   "id": 160037,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AGBUS 040"
+  },
+  {
+   "id": 160038,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AGBUS 040"
+  },
+  {
+   "id": 160039,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AGBUS011"
+  },
+  {
+   "id": 160040,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AGBUS020"
+  },
+  {
+   "id": 160041,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AOJ 001"
+  },
+  {
+   "id": 160042,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AOJ 001"
+  },
+  {
+   "id": 160043,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AOJ 003"
+  },
+  {
+   "id": 160044,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AOJ 003"
+  },
+  {
+   "id": 160045,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AOJ 004"
+  },
+  {
+   "id": 160046,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AOJ 004"
+  },
+  {
+   "id": 160047,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AOJ 006"
+  },
+  {
+   "id": 160048,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AOJ 006"
+  },
+  {
+   "id": 160049,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AOJ 007"
+  },
+  {
+   "id": 160050,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AOJ 007"
+  },
+  {
+   "id": 160051,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AOJ 010"
+  },
+  {
+   "id": 160052,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AOJ 010"
+  },
+  {
+   "id": 160053,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AOJ 012"
+  },
+  {
+   "id": 160054,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AOJ 012"
+  },
+  {
+   "id": 160055,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AOJ 016"
+  },
+  {
+   "id": 160056,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AOJ 016"
+  },
+  {
+   "id": 160057,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AOJ 020"
+  },
+  {
+   "id": 160058,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AOJ 020"
+  },
+  {
+   "id": 160059,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AOJ 022"
+  },
+  {
+   "id": 160060,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AOJ 022"
+  },
+  {
+   "id": 160061,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AOJ 024"
+  },
+  {
+   "id": 160062,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AOJ 024"
+  },
+  {
+   "id": 160063,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AOJ 029"
+  },
+  {
+   "id": 160064,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AOJ 029"
+  },
+  {
+   "id": 160065,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AOJ 032"
+  },
+  {
+   "id": 160066,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AOJ 032"
+  },
+  {
+   "id": 160067,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AOJ 044"
+  },
+  {
+   "id": 160068,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AOJ 044"
+  },
+  {
+   "id": 160069,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AOJ015X"
+  },
+  {
+   "id": 160070,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AOJ015X"
+  },
+  {
+   "id": 160071,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "AOJ058"
+  },
+  {
+   "id": 160072,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AOJ49"
+  },
+  {
+   "id": 160073,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "AOJO603"
+  },
+  {
+   "id": 160074,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ART 002"
+  },
+  {
+   "id": 160075,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ART 002"
+  },
+  {
+   "id": 160076,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ART 003"
+  },
+  {
+   "id": 160077,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ART 003"
+  },
+  {
+   "id": 160078,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ART 005A"
+  },
+  {
+   "id": 160079,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ART 005A"
+  },
+  {
+   "id": 160080,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ART 005B"
+  },
+  {
+   "id": 160081,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ART 005B"
+  },
+  {
+   "id": 160082,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ART 008"
+  },
+  {
+   "id": 160083,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ART 008"
+  },
+  {
+   "id": 160084,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ART 013A"
+  },
+  {
+   "id": 160085,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ART 013A"
+  },
+  {
+   "id": 160086,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ART 013B"
+  },
+  {
+   "id": 160087,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ART 013B"
+  },
+  {
+   "id": 160088,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ART 013C"
+  },
+  {
+   "id": 160089,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ART 013C"
+  },
+  {
+   "id": 160090,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ART 015A"
+  },
+  {
+   "id": 160091,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ART 015A"
+  },
+  {
+   "id": 160092,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ART 015B"
+  },
+  {
+   "id": 160093,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ART 015B"
+  },
+  {
+   "id": 160094,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ART 015C"
+  },
+  {
+   "id": 160095,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ART 015C"
+  },
+  {
+   "id": 160096,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ART 042"
+  },
+  {
+   "id": 160097,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ART 042"
+  },
+  {
+   "id": 160098,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ART49"
+  },
+  {
+   "id": 160099,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 160100,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 160101,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 160102,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 160103,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ASCI 012"
+  },
+  {
+   "id": 160104,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ASCI 012"
+  },
+  {
+   "id": 160105,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ASCI49"
+  },
+  {
+   "id": 160106,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ASL 001"
+  },
+  {
+   "id": 160107,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ASL 002"
+  },
+  {
+   "id": 160108,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ASL 002"
+  },
+  {
+   "id": 160109,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ATHL 002"
+  },
+  {
+   "id": 160110,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ATHL 002"
+  },
+  {
+   "id": 160111,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ATHL 003"
+  },
+  {
+   "id": 160112,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ATHL 003"
+  },
+  {
+   "id": 160113,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ATHL 004"
+  },
+  {
+   "id": 160114,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ATHL 004"
+  },
+  {
+   "id": 160115,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ATHL 006"
+  },
+  {
+   "id": 160116,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ATHL 006"
+  },
+  {
+   "id": 160117,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ATHL 007"
+  },
+  {
+   "id": 160118,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ATHL 007"
+  },
+  {
+   "id": 160119,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ATHL 016"
+  },
+  {
+   "id": 160120,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ATHL 016"
+  },
+  {
+   "id": 160121,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ATHL 017"
+  },
+  {
+   "id": 160122,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ATHL 017"
+  },
+  {
+   "id": 160123,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ATHL 022"
+  },
+  {
+   "id": 160124,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ATHL 022"
+  },
+  {
+   "id": 160125,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ATHL 023"
+  },
+  {
+   "id": 160126,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ATHL 023"
+  },
+  {
+   "id": 160127,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ATHL 024"
+  },
+  {
+   "id": 160128,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ATHL 024"
+  },
+  {
+   "id": 160129,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ATHL 025"
+  },
+  {
+   "id": 160130,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ATHL 025"
+  },
+  {
+   "id": 160131,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ATHL 026"
+  },
+  {
+   "id": 160132,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ATHL 026"
+  },
+  {
+   "id": 160133,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ATHL 027"
+  },
+  {
+   "id": 160134,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ATHL 027"
+  },
+  {
+   "id": 160135,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ATHL 036"
+  },
+  {
+   "id": 160136,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ATHL 036"
+  },
+  {
+   "id": 160137,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ATHL 037"
+  },
+  {
+   "id": 160138,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ATHL 037"
+  },
+  {
+   "id": 160139,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ATHL 038"
+  },
+  {
+   "id": 160140,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ATHL 038"
+  },
+  {
+   "id": 160141,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BIO 001A"
+  },
+  {
+   "id": 160142,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BIO 001A"
+  },
+  {
+   "id": 160143,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BIO 001B"
+  },
+  {
+   "id": 160144,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BIO 001B"
+  },
+  {
+   "id": 160145,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BIO 010"
+  },
+  {
+   "id": 160146,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BIO 010"
+  },
+  {
+   "id": 160147,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BIO 015"
+  },
+  {
+   "id": 160148,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BIO 015"
+  },
+  {
+   "id": 160149,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BIO 032"
+  },
+  {
+   "id": 160150,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BIO 032"
+  },
+  {
+   "id": 160151,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BIO 035"
+  },
+  {
+   "id": 160152,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BIO 035"
+  },
+  {
+   "id": 160153,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BIO 038"
+  },
+  {
+   "id": 160154,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BIO 038"
+  },
+  {
+   "id": 160155,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BUS 001A"
+  },
+  {
+   "id": 160156,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BUS 001A"
+  },
+  {
+   "id": 160157,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BUS 001B"
+  },
+  {
+   "id": 160158,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BUS 001B"
+  },
+  {
+   "id": 160159,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BUS 002"
+  },
+  {
+   "id": 160160,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BUS 002"
+  },
+  {
+   "id": 160161,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BUS 003"
+  },
+  {
+   "id": 160162,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BUS 003"
+  },
+  {
+   "id": 160163,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BUS 013A"
+  },
+  {
+   "id": 160164,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BUS 013A"
+  },
+  {
+   "id": 160165,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BUS 013B"
+  },
+  {
+   "id": 160166,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BUS 013B"
+  },
+  {
+   "id": 160167,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BUS 013C"
+  },
+  {
+   "id": 160168,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BUS 013C"
+  },
+  {
+   "id": 160169,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BUS 018"
+  },
+  {
+   "id": 160170,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BUS 018"
+  },
+  {
+   "id": 160171,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BUS 020"
+  },
+  {
+   "id": 160172,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BUS 020"
+  },
+  {
+   "id": 160173,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BUS 024"
+  },
+  {
+   "id": 160174,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BUS 024"
+  },
+  {
+   "id": 160175,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BUS 028"
+  },
+  {
+   "id": 160176,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BUS 031A"
+  },
+  {
+   "id": 160177,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BUS 031A"
+  },
+  {
+   "id": 160178,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BUS 031B"
+  },
+  {
+   "id": 160179,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BUS 031B"
+  },
+  {
+   "id": 160180,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BUS 032"
+  },
+  {
+   "id": 160181,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BUS 032"
+  },
+  {
+   "id": 160182,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BUS 032A"
+  },
+  {
+   "id": 160183,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BUS 032A"
+  },
+  {
+   "id": 160184,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BUS 035"
+  },
+  {
+   "id": 160185,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BUS 035"
+  },
+  {
+   "id": 160186,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BUS 055"
+  },
+  {
+   "id": 160187,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BUS 055"
+  },
+  {
+   "id": 160188,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BUS 067"
+  },
+  {
+   "id": 160189,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BUS 067"
+  },
+  {
+   "id": 160190,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BUS 074"
+  },
+  {
+   "id": 160191,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BUS 074"
+  },
+  {
+   "id": 160192,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BUS015X"
+  },
+  {
+   "id": 160193,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BUS015X"
+  },
+  {
+   "id": 160194,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "BUS031A"
+  },
+  {
+   "id": 160195,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "BUS031A"
+  },
+  {
+   "id": 160196,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 002"
+  },
+  {
+   "id": 160197,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 002"
+  },
+  {
+   "id": 160198,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 003"
+  },
+  {
+   "id": 160199,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 003"
+  },
+  {
+   "id": 160200,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 004"
+  },
+  {
+   "id": 160201,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 004"
+  },
+  {
+   "id": 160202,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 005"
+  },
+  {
+   "id": 160203,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 005"
+  },
+  {
+   "id": 160204,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 006"
+  },
+  {
+   "id": 160205,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 006"
+  },
+  {
+   "id": 160206,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 010"
+  },
+  {
+   "id": 160207,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 010"
+  },
+  {
+   "id": 160208,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 012A"
+  },
+  {
+   "id": 160209,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 012A"
+  },
+  {
+   "id": 160210,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 012B"
+  },
+  {
+   "id": 160211,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 012B"
+  },
+  {
+   "id": 160212,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 014A"
+  },
+  {
+   "id": 160213,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 014A"
+  },
+  {
+   "id": 160214,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 014B"
+  },
+  {
+   "id": 160215,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 014B"
+  },
+  {
+   "id": 160216,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 015"
+  },
+  {
+   "id": 160217,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 015"
+  },
+  {
+   "id": 160218,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 016"
+  },
+  {
+   "id": 160219,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 016"
+  },
+  {
+   "id": 160220,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 017A"
+  },
+  {
+   "id": 160221,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 017A"
+  },
+  {
+   "id": 160222,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 017B"
+  },
+  {
+   "id": 160223,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 017B"
+  },
+  {
+   "id": 160224,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 017C"
+  },
+  {
+   "id": 160225,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 017C"
+  },
+  {
+   "id": 160226,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 018"
+  },
+  {
+   "id": 160227,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 018"
+  },
+  {
+   "id": 160228,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 021"
+  },
+  {
+   "id": 160229,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 021"
+  },
+  {
+   "id": 160230,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 022"
+  },
+  {
+   "id": 160231,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 022"
+  },
+  {
+   "id": 160232,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 023"
+  },
+  {
+   "id": 160233,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 023"
+  },
+  {
+   "id": 160234,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 024"
+  },
+  {
+   "id": 160235,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 024"
+  },
+  {
+   "id": 160236,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 025"
+  },
+  {
+   "id": 160237,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 025"
+  },
+  {
+   "id": 160238,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 026A"
+  },
+  {
+   "id": 160239,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 026A"
+  },
+  {
+   "id": 160240,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 026B"
+  },
+  {
+   "id": 160241,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 026B"
+  },
+  {
+   "id": 160242,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD 026C"
+  },
+  {
+   "id": 160243,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD 026C"
+  },
+  {
+   "id": 160244,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CD015X"
+  },
+  {
+   "id": 160245,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CD015X"
+  },
+  {
+   "id": 160246,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CHEM 001A"
+  },
+  {
+   "id": 160247,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CHEM 001A"
+  },
+  {
+   "id": 160248,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CHEM 001B"
+  },
+  {
+   "id": 160249,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CHEM 001B"
+  },
+  {
+   "id": 160250,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CHEM 002A"
+  },
+  {
+   "id": 160251,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CHEM 002A"
+  },
+  {
+   "id": 160252,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CHEM 002B"
+  },
+  {
+   "id": 160253,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CHEM 002B"
+  },
+  {
+   "id": 160254,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CHEM 012A"
+  },
+  {
+   "id": 160255,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CHEM 012A"
+  },
+  {
+   "id": 160256,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CHEM 012AL"
+  },
+  {
+   "id": 160257,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CHEM 012AL"
+  },
+  {
+   "id": 160258,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CHEM 012B"
+  },
+  {
+   "id": 160259,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CHEM 012B"
+  },
+  {
+   "id": 160260,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CHEM 012BL"
+  },
+  {
+   "id": 160261,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CHEM 012BL"
+  },
+  {
+   "id": 160262,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS 002"
+  },
+  {
+   "id": 160263,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS 002"
+  },
+  {
+   "id": 160264,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS 002D"
+  },
+  {
+   "id": 160265,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS 005A"
+  },
+  {
+   "id": 160266,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS 005A"
+  },
+  {
+   "id": 160267,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS 005C"
+  },
+  {
+   "id": 160268,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS 005C"
+  },
+  {
+   "id": 160269,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS 005E"
+  },
+  {
+   "id": 160270,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS 005E"
+  },
+  {
+   "id": 160271,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS 007"
+  },
+  {
+   "id": 160272,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS 007"
+  },
+  {
+   "id": 160273,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS 008"
+  },
+  {
+   "id": 160274,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS 008"
+  },
+  {
+   "id": 160275,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS 009"
+  },
+  {
+   "id": 160276,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS 009"
+  },
+  {
+   "id": 160277,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS 019B"
+  },
+  {
+   "id": 160278,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS 019B"
+  },
+  {
+   "id": 160279,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS 020"
+  },
+  {
+   "id": 160280,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS 020"
+  },
+  {
+   "id": 160281,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS 021"
+  },
+  {
+   "id": 160282,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS 021"
+  },
+  {
+   "id": 160283,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS 022"
+  },
+  {
+   "id": 160284,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS 022"
+  },
+  {
+   "id": 160285,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS 022A"
+  },
+  {
+   "id": 160286,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS 022A"
+  },
+  {
+   "id": 160287,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS 023"
+  },
+  {
+   "id": 160288,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS 023"
+  },
+  {
+   "id": 160289,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS 024A"
+  },
+  {
+   "id": 160290,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS 024A"
+  },
+  {
+   "id": 160291,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS 024B"
+  },
+  {
+   "id": 160292,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS 024B"
+  },
+  {
+   "id": 160293,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS 025"
+  },
+  {
+   "id": 160294,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS 025"
+  },
+  {
+   "id": 160295,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS 028"
+  },
+  {
+   "id": 160296,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS 028"
+  },
+  {
+   "id": 160297,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS 031A"
+  },
+  {
+   "id": 160298,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS 031A"
+  },
+  {
+   "id": 160299,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS 031B"
+  },
+  {
+   "id": 160300,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS 031B"
+  },
+  {
+   "id": 160301,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS 032A"
+  },
+  {
+   "id": 160302,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS 032A"
+  },
+  {
+   "id": 160303,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS 034"
+  },
+  {
+   "id": 160304,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS 034"
+  },
+  {
+   "id": 160305,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS 035"
+  },
+  {
+   "id": 160306,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS 035"
+  },
+  {
+   "id": 160307,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS002B"
+  },
+  {
+   "id": 160308,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS002B"
+  },
+  {
+   "id": 160309,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS002C"
+  },
+  {
+   "id": 160310,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS002C"
+  },
+  {
+   "id": 160311,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS015X"
+  },
+  {
+   "id": 160312,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS015X"
+  },
+  {
+   "id": 160313,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CIS026A"
+  },
+  {
+   "id": 160314,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CIS026A"
+  },
+  {
+   "id": 160315,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "COM 002"
+  },
+  {
+   "id": 160316,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "COM 002"
+  },
+  {
+   "id": 160317,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "COM 003"
+  },
+  {
+   "id": 160318,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "COM 003"
+  },
+  {
+   "id": 160319,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "COM 004"
+  },
+  {
+   "id": 160320,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "COM 004"
+  },
+  {
+   "id": 160321,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "COM 005"
+  },
+  {
+   "id": 160322,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "COM 005"
+  },
+  {
+   "id": 160323,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "COM 006"
+  },
+  {
+   "id": 160324,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "COM 006"
+  },
+  {
+   "id": 160325,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 160326,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 160327,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "COMP 010"
+  },
+  {
+   "id": 160328,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "COMP 010"
+  },
+  {
+   "id": 160329,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 001"
+  },
+  {
+   "id": 160330,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 001"
+  },
+  {
+   "id": 160331,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 002"
+  },
+  {
+   "id": 160332,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 002"
+  },
+  {
+   "id": 160333,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 006"
+  },
+  {
+   "id": 160334,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 006"
+  },
+  {
+   "id": 160335,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 007"
+  },
+  {
+   "id": 160336,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 007"
+  },
+  {
+   "id": 160337,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 008"
+  },
+  {
+   "id": 160338,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 017"
+  },
+  {
+   "id": 160339,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 017"
+  },
+  {
+   "id": 160340,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 018"
+  },
+  {
+   "id": 160341,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 018"
+  },
+  {
+   "id": 160342,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 019"
+  },
+  {
+   "id": 160343,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 019"
+  },
+  {
+   "id": 160344,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 021"
+  },
+  {
+   "id": 160345,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 021"
+  },
+  {
+   "id": 160346,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 023"
+  },
+  {
+   "id": 160347,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 023"
+  },
+  {
+   "id": 160348,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 032"
+  },
+  {
+   "id": 160349,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 032"
+  },
+  {
+   "id": 160350,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 036"
+  },
+  {
+   "id": 160351,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 036"
+  },
+  {
+   "id": 160352,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 044"
+  },
+  {
+   "id": 160353,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 044"
+  },
+  {
+   "id": 160354,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 045"
+  },
+  {
+   "id": 160355,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 045"
+  },
+  {
+   "id": 160356,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 046"
+  },
+  {
+   "id": 160357,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI 046"
+  },
+  {
+   "id": 160358,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI049"
+  },
+  {
+   "id": 160359,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CRPSCI061"
+  },
+  {
+   "id": 160360,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "CUL003"
+  },
+  {
+   "id": 160361,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "CUL003"
+  },
+  {
+   "id": 160362,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "DMGR 001"
+  },
+  {
+   "id": 160363,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "DMGR 001"
+  },
+  {
+   "id": 160364,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "DMGR 002"
+  },
+  {
+   "id": 160365,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "DMGR 002"
+  },
+  {
+   "id": 160366,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "DMGR 003"
+  },
+  {
+   "id": 160367,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "DMGR 003"
+  },
+  {
+   "id": 160368,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "DMGR 004"
+  },
+  {
+   "id": 160369,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "DMGR 004"
+  },
+  {
+   "id": 160370,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "DT 050"
+  },
+  {
+   "id": 160371,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "DT 050"
+  },
+  {
+   "id": 160372,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "DT 052"
+  },
+  {
+   "id": 160373,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "DT 052"
+  },
+  {
+   "id": 160374,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "DT 053"
+  },
+  {
+   "id": 160375,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "DT 053"
+  },
+  {
+   "id": 160376,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "DT 058"
+  },
+  {
+   "id": 160377,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "DT 058"
+  },
+  {
+   "id": 160378,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "DT 059"
+  },
+  {
+   "id": 160379,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "DT 059"
+  },
+  {
+   "id": 160380,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "DT 074"
+  },
+  {
+   "id": 160381,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "DT 074"
+  },
+  {
+   "id": 160382,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "DT 079"
+  },
+  {
+   "id": 160383,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "DT 079"
+  },
+  {
+   "id": 160384,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "DT 094"
+  },
+  {
+   "id": 160385,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "DT 094"
+  },
+  {
+   "id": 160386,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "DT 095"
+  },
+  {
+   "id": 160387,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "DT 095"
+  },
+  {
+   "id": 160388,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "DT 096"
+  },
+  {
+   "id": 160389,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "DT 096"
+  },
+  {
+   "id": 160390,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "DT 097"
+  },
+  {
+   "id": 160391,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "DT 097"
+  },
+  {
+   "id": 160392,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "DT055"
+  },
+  {
+   "id": 160393,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "DT055"
+  },
+  {
+   "id": 160394,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "DT057"
+  },
+  {
+   "id": 160395,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "DT057"
+  },
+  {
+   "id": 160396,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 160397,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 160398,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 160399,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 160400,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "EDUC 001"
+  },
+  {
+   "id": 160401,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "EDUC 001"
+  },
+  {
+   "id": 160402,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "EDUC 005"
+  },
+  {
+   "id": 160403,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "EDUC 005"
+  },
+  {
+   "id": 160404,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "EMT50"
+  },
+  {
+   "id": 160405,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "EMT55"
+  },
+  {
+   "id": 160406,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "EMT56"
+  },
+  {
+   "id": 160407,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ENG 006"
+  },
+  {
+   "id": 160408,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ENG 006"
+  },
+  {
+   "id": 160409,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ENG 007"
+  },
+  {
+   "id": 160410,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ENG 007"
+  },
+  {
+   "id": 160411,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ENG 008"
+  },
+  {
+   "id": 160412,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ENG 008"
+  },
+  {
+   "id": 160413,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ENG 025"
+  },
+  {
+   "id": 160414,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ENG 025"
+  },
+  {
+   "id": 160415,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ENG 051A"
+  },
+  {
+   "id": 160416,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ENG 051A"
+  },
+  {
+   "id": 160417,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ENG 100"
+  },
+  {
+   "id": 160418,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ENG 100"
+  },
+  {
+   "id": 160419,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ENG001B"
+  },
+  {
+   "id": 160420,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ENG001B"
+  },
+  {
+   "id": 160421,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ENG050"
+  },
+  {
+   "id": 160422,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ENG110A"
+  },
+  {
+   "id": 160423,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ENG110B"
+  },
+  {
+   "id": 160424,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ENG49"
+  },
+  {
+   "id": 160425,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 160426,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 160427,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 160428,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 160429,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 160430,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 160431,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "EQSCI 008"
+  },
+  {
+   "id": 160432,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "EQSCI 008"
+  },
+  {
+   "id": 160433,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "EQSCI 009"
+  },
+  {
+   "id": 160434,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "EQSCI 009"
+  },
+  {
+   "id": 160435,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ES 001"
+  },
+  {
+   "id": 160436,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ES 001"
+  },
+  {
+   "id": 160437,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ESCI 002"
+  },
+  {
+   "id": 160438,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ESCI 002"
+  },
+  {
+   "id": 160439,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ESL 001"
+  },
+  {
+   "id": 160440,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ESL 001"
+  },
+  {
+   "id": 160441,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ESL 120"
+  },
+  {
+   "id": 160442,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ESL 120"
+  },
+  {
+   "id": 160443,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ESL 125"
+  },
+  {
+   "id": 160444,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ESL 125"
+  },
+  {
+   "id": 160445,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ESL 130"
+  },
+  {
+   "id": 160446,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ESL 130"
+  },
+  {
+   "id": 160447,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ESL 135"
+  },
+  {
+   "id": 160448,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ESL 135"
+  },
+  {
+   "id": 160449,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ESL 210"
+  },
+  {
+   "id": 160450,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ESL 210"
+  },
+  {
+   "id": 160451,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ESL140"
+  },
+  {
+   "id": 160452,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ESL200"
+  },
+  {
+   "id": 160453,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "ESL200"
+  },
+  {
+   "id": 160454,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ET052"
+  },
+  {
+   "id": 160455,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ET061"
+  },
+  {
+   "id": 160456,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ET062"
+  },
+  {
+   "id": 160457,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "ET063"
+  },
+  {
+   "id": 160458,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "FLSPN 011"
+  },
+  {
+   "id": 160459,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "FLSPN 011"
+  },
+  {
+   "id": 160460,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "FLSPN 012"
+  },
+  {
+   "id": 160461,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "FLSPN 012"
+  },
+  {
+   "id": 160462,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "FLSPN 049"
+  },
+  {
+   "id": 160463,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "FLSPN 051"
+  },
+  {
+   "id": 160464,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "FLSPN 052"
+  },
+  {
+   "id": 160465,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "FLSPN 054"
+  },
+  {
+   "id": 160466,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "FSS 005"
+  },
+  {
+   "id": 160467,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "FSS 005"
+  },
+  {
+   "id": 160468,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "FSS 010"
+  },
+  {
+   "id": 160469,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "FSS 010"
+  },
+  {
+   "id": 160470,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "FSS 015"
+  },
+  {
+   "id": 160471,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "FSS 015"
+  },
+  {
+   "id": 160472,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "FSS 020"
+  },
+  {
+   "id": 160473,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "FSS 020"
+  },
+  {
+   "id": 160474,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "FSS 025"
+  },
+  {
+   "id": 160475,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "FSS 025"
+  },
+  {
+   "id": 160476,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "FSS 030"
+  },
+  {
+   "id": 160477,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "FSS 030"
+  },
+  {
+   "id": 160478,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "FSS 035"
+  },
+  {
+   "id": 160479,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "FSS 035"
+  },
+  {
+   "id": 160480,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "FSS 040"
+  },
+  {
+   "id": 160481,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "FSS 040"
+  },
+  {
+   "id": 160482,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "GEOG 001"
+  },
+  {
+   "id": 160483,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "GEOG 001"
+  },
+  {
+   "id": 160484,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "GEOG 002"
+  },
+  {
+   "id": 160485,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "GEOG 002"
+  },
+  {
+   "id": 160486,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "GEOG 003"
+  },
+  {
+   "id": 160487,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "GEOG 003"
+  },
+  {
+   "id": 160488,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "GEOG 005"
+  },
+  {
+   "id": 160489,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "GEOG 005"
+  },
+  {
+   "id": 160490,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "GEOG 016"
+  },
+  {
+   "id": 160491,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "GEOG 016"
+  },
+  {
+   "id": 160492,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "GEOG 018"
+  },
+  {
+   "id": 160493,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "GEOG 018"
+  },
+  {
+   "id": 160494,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "GEOG049"
+  },
+  {
+   "id": 160495,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "GEOL 001"
+  },
+  {
+   "id": 160496,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "GEOL 001"
+  },
+  {
+   "id": 160497,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "GEOL 003"
+  },
+  {
+   "id": 160498,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "GEOL 003"
+  },
+  {
+   "id": 160499,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "GS 061"
+  },
+  {
+   "id": 160500,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "GS 061"
+  },
+  {
+   "id": 160501,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "GS 100"
+  },
+  {
+   "id": 160502,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "GS 100"
+  },
+  {
+   "id": 160503,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "GS 102"
+  },
+  {
+   "id": 160504,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "GS 102"
+  },
+  {
+   "id": 160505,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "GS 103"
+  },
+  {
+   "id": 160506,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "GS 103"
+  },
+  {
+   "id": 160507,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "GS 105"
+  },
+  {
+   "id": 160508,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "GS 105"
+  },
+  {
+   "id": 160509,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "GS 106"
+  },
+  {
+   "id": 160510,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "GS 106"
+  },
+  {
+   "id": 160511,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HE 035"
+  },
+  {
+   "id": 160512,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HE 035"
+  },
+  {
+   "id": 160513,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HIST 004A"
+  },
+  {
+   "id": 160514,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HIST 004A"
+  },
+  {
+   "id": 160515,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HIST 004B"
+  },
+  {
+   "id": 160516,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HIST 004B"
+  },
+  {
+   "id": 160517,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HIST 020"
+  },
+  {
+   "id": 160518,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HIST 020"
+  },
+  {
+   "id": 160519,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HIST 021"
+  },
+  {
+   "id": 160520,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HIST 021"
+  },
+  {
+   "id": 160521,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HIST 032"
+  },
+  {
+   "id": 160522,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HIST 032"
+  },
+  {
+   "id": 160523,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HIST 044"
+  },
+  {
+   "id": 160524,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HIST 044"
+  },
+  {
+   "id": 160525,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 160526,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 160527,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 160528,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 160529,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HIST018"
+  },
+  {
+   "id": 160530,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HIST49"
+  },
+  {
+   "id": 160531,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HRCM 001"
+  },
+  {
+   "id": 160532,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HRCM 001"
+  },
+  {
+   "id": 160533,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HS 005"
+  },
+  {
+   "id": 160534,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HS 005"
+  },
+  {
+   "id": 160535,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HS 040"
+  },
+  {
+   "id": 160536,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HS 040"
+  },
+  {
+   "id": 160537,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HS 045"
+  },
+  {
+   "id": 160538,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HS 045"
+  },
+  {
+   "id": 160539,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HS 048"
+  },
+  {
+   "id": 160540,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HS 048"
+  },
+  {
+   "id": 160541,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HS 061"
+  },
+  {
+   "id": 160542,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HS 061"
+  },
+  {
+   "id": 160543,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HS 080"
+  },
+  {
+   "id": 160544,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HS 080"
+  },
+  {
+   "id": 160545,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HS 082"
+  },
+  {
+   "id": 160546,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HS 082"
+  },
+  {
+   "id": 160547,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HS 084"
+  },
+  {
+   "id": 160548,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HS 084"
+  },
+  {
+   "id": 160549,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HS 086X"
+  },
+  {
+   "id": 160550,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HS 086X"
+  },
+  {
+   "id": 160551,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HS 088"
+  },
+  {
+   "id": 160552,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HS 088"
+  },
+  {
+   "id": 160553,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HS015X"
+  },
+  {
+   "id": 160554,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HS62"
+  },
+  {
+   "id": 160555,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HUM 001"
+  },
+  {
+   "id": 160556,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HUM 001"
+  },
+  {
+   "id": 160557,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HUM 011"
+  },
+  {
+   "id": 160558,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HUM 011"
+  },
+  {
+   "id": 160559,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HUM 022"
+  },
+  {
+   "id": 160560,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HUM 022"
+  },
+  {
+   "id": 160561,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HUM 032"
+  },
+  {
+   "id": 160562,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HUM 032"
+  },
+  {
+   "id": 160563,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HVAC 060"
+  },
+  {
+   "id": 160564,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HVAC 060"
+  },
+  {
+   "id": 160565,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HVAC 061"
+  },
+  {
+   "id": 160566,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HVAC 061"
+  },
+  {
+   "id": 160567,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HVAC 062"
+  },
+  {
+   "id": 160568,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HVAC 062"
+  },
+  {
+   "id": 160569,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HVAC 063"
+  },
+  {
+   "id": 160570,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HVAC 063"
+  },
+  {
+   "id": 160571,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HVYEQUI 060A"
+  },
+  {
+   "id": 160572,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HVYEQUI 060A"
+  },
+  {
+   "id": 160573,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HVYEQUI 060B"
+  },
+  {
+   "id": 160574,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HVYEQUI 060B"
+  },
+  {
+   "id": 160575,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "HVYEQUI 060C"
+  },
+  {
+   "id": 160576,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "HVYEQUI 060C"
+  },
+  {
+   "id": 160577,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "IMT 060"
+  },
+  {
+   "id": 160578,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "IMT 060"
+  },
+  {
+   "id": 160579,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "IMT 061"
+  },
+  {
+   "id": 160580,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "IMT 061"
+  },
+  {
+   "id": 160581,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "IMT 062"
+  },
+  {
+   "id": 160582,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "IMT 062"
+  },
+  {
+   "id": 160583,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "IMT 070"
+  },
+  {
+   "id": 160584,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "IMT 070"
+  },
+  {
+   "id": 160585,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "IS 051"
+  },
+  {
+   "id": 160586,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "IS007"
+  },
+  {
+   "id": 160587,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "IS007"
+  },
+  {
+   "id": 160588,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "IS050"
+  },
+  {
+   "id": 160589,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "IS053"
+  },
+  {
+   "id": 160590,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "IS053"
+  },
+  {
+   "id": 160591,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "KINES 001"
+  },
+  {
+   "id": 160592,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "KINES 001"
+  },
+  {
+   "id": 160593,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "KINES 002"
+  },
+  {
+   "id": 160594,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "KINES 002"
+  },
+  {
+   "id": 160595,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "KINES 045"
+  },
+  {
+   "id": 160596,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "KINES 045"
+  },
+  {
+   "id": 160597,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "KINES 046"
+  },
+  {
+   "id": 160598,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "KINES 046"
+  },
+  {
+   "id": 160599,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "KINES 048"
+  },
+  {
+   "id": 160600,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "KINES 048"
+  },
+  {
+   "id": 160601,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "LING 011"
+  },
+  {
+   "id": 160602,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "LING 011"
+  },
+  {
+   "id": 160603,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "MATH 001A"
+  },
+  {
+   "id": 160604,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "MATH 001A"
+  },
+  {
+   "id": 160605,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "MATH 001B"
+  },
+  {
+   "id": 160606,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "MATH 001B"
+  },
+  {
+   "id": 160607,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "MATH 002A"
+  },
+  {
+   "id": 160608,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "MATH 002A"
+  },
+  {
+   "id": 160609,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "MATH 002B"
+  },
+  {
+   "id": 160610,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "MATH 002B"
+  },
+  {
+   "id": 160611,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "MATH 010A"
+  },
+  {
+   "id": 160612,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "MATH 010A"
+  },
+  {
+   "id": 160613,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "MATH 010B"
+  },
+  {
+   "id": 160614,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "MATH 010B"
+  },
+  {
+   "id": 160615,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "MATH 016"
+  },
+  {
+   "id": 160616,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "MATH 016"
+  },
+  {
+   "id": 160617,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "MATH 017"
+  },
+  {
+   "id": 160618,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "MATH 017"
+  },
+  {
+   "id": 160619,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "MATH 039"
+  },
+  {
+   "id": 160620,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "MATH 039"
+  },
+  {
+   "id": 160621,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "MATH 045"
+  },
+  {
+   "id": 160622,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "MATH 045"
+  },
+  {
+   "id": 160623,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "MATH 049"
+  },
+  {
+   "id": 160624,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "MATH 061"
+  },
+  {
+   "id": 160625,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "MATH 061"
+  },
+  {
+   "id": 160626,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "MATH 063"
+  },
+  {
+   "id": 160627,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "MATH 063"
+  },
+  {
+   "id": 160628,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "MATH 064"
+  },
+  {
+   "id": 160629,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "MATH 064"
+  },
+  {
+   "id": 160630,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "MATH100"
+  },
+  {
+   "id": 160631,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "MATH100"
+  },
+  {
+   "id": 160632,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "MATH87"
+  },
+  {
+   "id": 160633,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "MUS 042"
+  },
+  {
+   "id": 160634,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "MUS 042"
+  },
+  {
+   "id": 160635,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 007"
+  },
+  {
+   "id": 160636,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 007"
+  },
+  {
+   "id": 160637,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 050"
+  },
+  {
+   "id": 160638,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 050"
+  },
+  {
+   "id": 160639,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 061"
+  },
+  {
+   "id": 160640,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 061"
+  },
+  {
+   "id": 160641,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 100"
+  },
+  {
+   "id": 160642,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 100"
+  },
+  {
+   "id": 160643,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 110"
+  },
+  {
+   "id": 160644,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 110"
+  },
+  {
+   "id": 160645,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 115"
+  },
+  {
+   "id": 160646,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 115"
+  },
+  {
+   "id": 160647,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 120"
+  },
+  {
+   "id": 160648,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 125"
+  },
+  {
+   "id": 160649,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 125"
+  },
+  {
+   "id": 160650,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 130"
+  },
+  {
+   "id": 160651,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 135"
+  },
+  {
+   "id": 160652,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 135"
+  },
+  {
+   "id": 160653,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 144"
+  },
+  {
+   "id": 160654,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 144"
+  },
+  {
+   "id": 160655,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 145"
+  },
+  {
+   "id": 160656,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 145"
+  },
+  {
+   "id": 160657,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 146"
+  },
+  {
+   "id": 160658,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 146"
+  },
+  {
+   "id": 160659,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 147"
+  },
+  {
+   "id": 160660,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 147"
+  },
+  {
+   "id": 160661,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 148"
+  },
+  {
+   "id": 160662,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 148"
+  },
+  {
+   "id": 160663,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 149"
+  },
+  {
+   "id": 160664,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 149"
+  },
+  {
+   "id": 160665,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 150"
+  },
+  {
+   "id": 160666,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 150"
+  },
+  {
+   "id": 160667,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 151"
+  },
+  {
+   "id": 160668,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 151"
+  },
+  {
+   "id": 160669,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 152A"
+  },
+  {
+   "id": 160670,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 152B"
+  },
+  {
+   "id": 160671,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 157"
+  },
+  {
+   "id": 160672,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 157"
+  },
+  {
+   "id": 160673,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 160"
+  },
+  {
+   "id": 160674,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 160"
+  },
+  {
+   "id": 160675,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 161"
+  },
+  {
+   "id": 160676,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 161"
+  },
+  {
+   "id": 160677,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 162"
+  },
+  {
+   "id": 160678,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 162"
+  },
+  {
+   "id": 160679,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 180"
+  },
+  {
+   "id": 160680,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 180"
+  },
+  {
+   "id": 160681,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 181"
+  },
+  {
+   "id": 160682,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 181"
+  },
+  {
+   "id": 160683,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 182"
+  },
+  {
+   "id": 160684,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 182"
+  },
+  {
+   "id": 160685,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 183"
+  },
+  {
+   "id": 160686,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 183"
+  },
+  {
+   "id": 160687,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 184"
+  },
+  {
+   "id": 160688,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 184"
+  },
+  {
+   "id": 160689,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 185A"
+  },
+  {
+   "id": 160690,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 185A"
+  },
+  {
+   "id": 160691,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 185B"
+  },
+  {
+   "id": 160692,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 185B"
+  },
+  {
+   "id": 160693,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 185C"
+  },
+  {
+   "id": 160694,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 185C"
+  },
+  {
+   "id": 160695,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 186"
+  },
+  {
+   "id": 160696,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 186"
+  },
+  {
+   "id": 160697,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 187"
+  },
+  {
+   "id": 160698,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 187"
+  },
+  {
+   "id": 160699,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 188"
+  },
+  {
+   "id": 160700,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 188"
+  },
+  {
+   "id": 160701,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 191"
+  },
+  {
+   "id": 160702,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 191"
+  },
+  {
+   "id": 160703,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 192"
+  },
+  {
+   "id": 160704,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 192"
+  },
+  {
+   "id": 160705,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 193"
+  },
+  {
+   "id": 160706,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 193"
+  },
+  {
+   "id": 160707,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 194"
+  },
+  {
+   "id": 160708,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 194"
+  },
+  {
+   "id": 160709,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 195"
+  },
+  {
+   "id": 160710,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 195"
+  },
+  {
+   "id": 160711,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 200"
+  },
+  {
+   "id": 160712,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 200"
+  },
+  {
+   "id": 160713,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 201"
+  },
+  {
+   "id": 160714,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 201"
+  },
+  {
+   "id": 160715,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 201"
+  },
+  {
+   "id": 160716,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 201"
+  },
+  {
+   "id": 160717,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 202"
+  },
+  {
+   "id": 160718,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 202"
+  },
+  {
+   "id": 160719,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 203"
+  },
+  {
+   "id": 160720,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 203"
+  },
+  {
+   "id": 160721,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 204"
+  },
+  {
+   "id": 160722,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 204"
+  },
+  {
+   "id": 160723,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 205"
+  },
+  {
+   "id": 160724,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 205"
+  },
+  {
+   "id": 160725,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 206"
+  },
+  {
+   "id": 160726,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 206"
+  },
+  {
+   "id": 160727,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NC 210"
+  },
+  {
+   "id": 160728,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NC 210"
+  },
+  {
+   "id": 160729,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "NUT 001"
+  },
+  {
+   "id": 160730,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "NUT 001"
+  },
+  {
+   "id": 160731,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PA 003"
+  },
+  {
+   "id": 160732,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PA 003"
+  },
+  {
+   "id": 160733,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PA042A"
+  },
+  {
+   "id": 160734,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PA042A"
+  },
+  {
+   "id": 160735,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PA042B"
+  },
+  {
+   "id": 160736,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PA042B"
+  },
+  {
+   "id": 160737,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PA042C"
+  },
+  {
+   "id": 160738,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PA042C"
+  },
+  {
+   "id": 160739,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PA1"
+  },
+  {
+   "id": 160740,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PA1"
+  },
+  {
+   "id": 160741,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PA14"
+  },
+  {
+   "id": 160742,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PA14"
+  },
+  {
+   "id": 160743,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PA21"
+  },
+  {
+   "id": 160744,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PA21"
+  },
+  {
+   "id": 160745,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PA22"
+  },
+  {
+   "id": 160746,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PA22"
+  },
+  {
+   "id": 160747,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PA23"
+  },
+  {
+   "id": 160748,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PA23"
+  },
+  {
+   "id": 160749,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PA25"
+  },
+  {
+   "id": 160750,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PA25"
+  },
+  {
+   "id": 160751,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PA32"
+  },
+  {
+   "id": 160752,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PA32"
+  },
+  {
+   "id": 160753,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PA35"
+  },
+  {
+   "id": 160754,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PA35"
+  },
+  {
+   "id": 160755,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PA44"
+  },
+  {
+   "id": 160756,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PA44"
+  },
+  {
+   "id": 160757,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PA49"
+  },
+  {
+   "id": 160758,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PA5"
+  },
+  {
+   "id": 160759,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PA5"
+  },
+  {
+   "id": 160760,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PE 003"
+  },
+  {
+   "id": 160761,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE 003"
+  },
+  {
+   "id": 160762,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PE 003"
+  },
+  {
+   "id": 160763,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE 003"
+  },
+  {
+   "id": 160764,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PE 006"
+  },
+  {
+   "id": 160765,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE 006"
+  },
+  {
+   "id": 160766,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PE 011"
+  },
+  {
+   "id": 160767,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE 011"
+  },
+  {
+   "id": 160768,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PE 016"
+  },
+  {
+   "id": 160769,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE 016"
+  },
+  {
+   "id": 160770,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PE 019"
+  },
+  {
+   "id": 160771,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE 019"
+  },
+  {
+   "id": 160772,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PE 020"
+  },
+  {
+   "id": 160773,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE 020"
+  },
+  {
+   "id": 160774,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PE 021A"
+  },
+  {
+   "id": 160775,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE 021A"
+  },
+  {
+   "id": 160776,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PE 021B"
+  },
+  {
+   "id": 160777,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE 021B"
+  },
+  {
+   "id": 160778,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PE 021C"
+  },
+  {
+   "id": 160779,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE 021C"
+  },
+  {
+   "id": 160780,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PE 021D"
+  },
+  {
+   "id": 160781,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE 021D"
+  },
+  {
+   "id": 160782,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PE 022A"
+  },
+  {
+   "id": 160783,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE 022A"
+  },
+  {
+   "id": 160784,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PE 022B"
+  },
+  {
+   "id": 160785,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE 022B"
+  },
+  {
+   "id": 160786,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PE 022C"
+  },
+  {
+   "id": 160787,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE 022C"
+  },
+  {
+   "id": 160788,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PE 022D"
+  },
+  {
+   "id": 160789,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE 022D"
+  },
+  {
+   "id": 160790,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PE 023"
+  },
+  {
+   "id": 160791,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE 023"
+  },
+  {
+   "id": 160792,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PE 024"
+  },
+  {
+   "id": 160793,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE 024"
+  },
+  {
+   "id": 160794,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PE 025A"
+  },
+  {
+   "id": 160795,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE 025A"
+  },
+  {
+   "id": 160796,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PE 032A"
+  },
+  {
+   "id": 160797,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE 032A"
+  },
+  {
+   "id": 160798,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PE032B"
+  },
+  {
+   "id": 160799,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE032B"
+  },
+  {
+   "id": 160800,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PE032C"
+  },
+  {
+   "id": 160801,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE032C"
+  },
+  {
+   "id": 160802,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PE2"
+  },
+  {
+   "id": 160803,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE2"
+  },
+  {
+   "id": 160804,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PE29"
+  },
+  {
+   "id": 160805,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE29"
+  },
+  {
+   "id": 160806,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE46"
+  },
+  {
+   "id": 160807,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PE49"
+  },
+  {
+   "id": 160808,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PHARM 003"
+  },
+  {
+   "id": 160809,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PHARM 003"
+  },
+  {
+   "id": 160810,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PHIL 001"
+  },
+  {
+   "id": 160811,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PHIL 001"
+  },
+  {
+   "id": 160812,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PHIL 002"
+  },
+  {
+   "id": 160813,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PHIL 002"
+  },
+  {
+   "id": 160814,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PHIL 003"
+  },
+  {
+   "id": 160815,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PHIL 003"
+  },
+  {
+   "id": 160816,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PHYSCI 002"
+  },
+  {
+   "id": 160817,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PHYSCI 002"
+  },
+  {
+   "id": 160818,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PHYSCI 002"
+  },
+  {
+   "id": 160819,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PHYSCI 002"
+  },
+  {
+   "id": 160820,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PHYSCI1"
+  },
+  {
+   "id": 160821,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PHYSICS 002A"
+  },
+  {
+   "id": 160822,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PHYSICS 002A"
+  },
+  {
+   "id": 160823,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PHYSICS 002B"
+  },
+  {
+   "id": 160824,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PHYSICS 002B"
+  },
+  {
+   "id": 160825,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PHYSICS 004A"
+  },
+  {
+   "id": 160826,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PHYSICS 004A"
+  },
+  {
+   "id": 160827,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PHYSICS 004B"
+  },
+  {
+   "id": 160828,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PHYSICS 004B"
+  },
+  {
+   "id": 160829,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PHYSICS 004C"
+  },
+  {
+   "id": 160830,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PHYSICS 004C"
+  },
+  {
+   "id": 160831,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 160832,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 160833,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "POLSCI 002"
+  },
+  {
+   "id": 160834,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "POLSCI 002"
+  },
+  {
+   "id": 160835,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "POLSCI 004"
+  },
+  {
+   "id": 160836,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "POLSCI 004"
+  },
+  {
+   "id": 160837,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "POLSCI 005"
+  },
+  {
+   "id": 160838,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "POLSCI 005"
+  },
+  {
+   "id": 160839,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "POLSCI 010"
+  },
+  {
+   "id": 160840,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "POLSCI 010"
+  },
+  {
+   "id": 160841,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "POLSCI 020"
+  },
+  {
+   "id": 160842,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 160843,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 160844,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PSYCH 002"
+  },
+  {
+   "id": 160845,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PSYCH 002"
+  },
+  {
+   "id": 160846,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PSYCH 003"
+  },
+  {
+   "id": 160847,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PSYCH 003"
+  },
+  {
+   "id": 160848,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PSYCH 004"
+  },
+  {
+   "id": 160849,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PSYCH 004"
+  },
+  {
+   "id": 160850,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PSYCH 005"
+  },
+  {
+   "id": 160851,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PSYCH 005"
+  },
+  {
+   "id": 160852,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PSYCH 006"
+  },
+  {
+   "id": 160853,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PSYCH 006"
+  },
+  {
+   "id": 160854,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PSYCH 029"
+  },
+  {
+   "id": 160855,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PSYCH 029"
+  },
+  {
+   "id": 160856,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PSYTEC 091"
+  },
+  {
+   "id": 160857,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PT 050"
+  },
+  {
+   "id": 160858,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PT 050"
+  },
+  {
+   "id": 160859,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PT 051"
+  },
+  {
+   "id": 160860,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PT 051"
+  },
+  {
+   "id": 160861,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PT 051L"
+  },
+  {
+   "id": 160862,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PT 051L"
+  },
+  {
+   "id": 160863,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PT 052"
+  },
+  {
+   "id": 160864,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PT 052"
+  },
+  {
+   "id": 160865,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PT 052L"
+  },
+  {
+   "id": 160866,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PT 052L"
+  },
+  {
+   "id": 160867,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PT 060"
+  },
+  {
+   "id": 160868,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PT 060"
+  },
+  {
+   "id": 160869,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PT 061"
+  },
+  {
+   "id": 160870,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PT 061"
+  },
+  {
+   "id": 160871,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PT 061L"
+  },
+  {
+   "id": 160872,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PT 061L"
+  },
+  {
+   "id": 160873,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PT 062"
+  },
+  {
+   "id": 160874,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PT 062"
+  },
+  {
+   "id": 160875,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PT 062L"
+  },
+  {
+   "id": 160876,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PT 062L"
+  },
+  {
+   "id": 160877,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PT 070"
+  },
+  {
+   "id": 160878,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PT 070"
+  },
+  {
+   "id": 160879,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PT 071"
+  },
+  {
+   "id": 160880,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PT 071"
+  },
+  {
+   "id": 160881,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PT 071L"
+  },
+  {
+   "id": 160882,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PT 071L"
+  },
+  {
+   "id": 160883,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PT 072"
+  },
+  {
+   "id": 160884,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PT 072"
+  },
+  {
+   "id": 160885,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PT 072L"
+  },
+  {
+   "id": 160886,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PT 072L"
+  },
+  {
+   "id": 160887,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PT 081"
+  },
+  {
+   "id": 160888,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PT 081"
+  },
+  {
+   "id": 160889,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PT 082"
+  },
+  {
+   "id": 160890,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PT 082"
+  },
+  {
+   "id": 160891,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PT 083"
+  },
+  {
+   "id": 160892,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PT 083"
+  },
+  {
+   "id": 160893,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "PT 101"
+  },
+  {
+   "id": 160894,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "PT 101"
+  },
+  {
+   "id": 160895,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "SLSCI 021"
+  },
+  {
+   "id": 160896,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "SLSCI 021"
+  },
+  {
+   "id": 160897,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "SOC 001"
+  },
+  {
+   "id": 160898,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "SOC 001"
+  },
+  {
+   "id": 160899,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "SOC 002"
+  },
+  {
+   "id": 160900,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "SOC 002"
+  },
+  {
+   "id": 160901,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "SOC 003"
+  },
+  {
+   "id": 160902,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "SOC 003"
+  },
+  {
+   "id": 160903,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "SOC 005"
+  },
+  {
+   "id": 160904,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "SOC 005"
+  },
+  {
+   "id": 160905,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "SPAN 001"
+  },
+  {
+   "id": 160906,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "SPAN 001"
+  },
+  {
+   "id": 160907,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "SPAN 002"
+  },
+  {
+   "id": 160908,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "SPAN 002"
+  },
+  {
+   "id": 160909,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "SPAN 003"
+  },
+  {
+   "id": 160910,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "SPAN 003"
+  },
+  {
+   "id": 160911,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "SPAN 004"
+  },
+  {
+   "id": 160912,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "SPAN 004"
+  },
+  {
+   "id": 160913,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 160914,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 160915,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "STUDEV 001"
+  },
+  {
+   "id": 160916,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "STUDEV 001"
+  },
+  {
+   "id": 160917,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "STUDEV 002"
+  },
+  {
+   "id": 160918,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "STUDEV 002"
+  },
+  {
+   "id": 160919,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "STUDEV 020"
+  },
+  {
+   "id": 160920,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "STUDEV 020"
+  },
+  {
+   "id": 160921,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "STUDEV 020"
+  },
+  {
+   "id": 160922,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "STUDEV 020"
+  },
+  {
+   "id": 160923,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "SW 020"
+  },
+  {
+   "id": 160924,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "SW 020"
+  },
+  {
+   "id": 160925,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "VNPT 090"
+  },
+  {
+   "id": 160926,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "VNPT 090"
+  },
+  {
+   "id": 160927,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "WE 015XX"
+  },
+  {
+   "id": 160928,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "WT 070"
+  },
+  {
+   "id": 160929,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "WT 070"
+  },
+  {
+   "id": 160930,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "WT 071"
+  },
+  {
+   "id": 160931,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "WT 071"
+  },
+  {
+   "id": 160932,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "WT 072"
+  },
+  {
+   "id": 160933,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "WT 072"
+  },
+  {
+   "id": 160934,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "WT 073"
+  },
+  {
+   "id": 160935,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "WT 073"
+  },
+  {
+   "id": 160936,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "WT 074"
+  },
+  {
+   "id": 160937,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "WT 074"
+  },
+  {
+   "id": 160938,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "WT 075"
+  },
+  {
+   "id": 160939,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "WT 075"
+  },
+  {
+   "id": 160940,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "WT 076"
+  },
+  {
+   "id": 160941,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "WT 076"
+  },
+  {
+   "id": 160942,
+   "kind": "objective",
+   "college": "Coalinga College",
+   "course_code": "WT015X"
+  },
+  {
+   "id": 160943,
+   "kind": "slo",
+   "college": "Coalinga College",
+   "course_code": "WT015X"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (160012, 160013, 160014, 160015, 160016, 160017, 160018, 160019, 160020, 160021, 160022, 160023, 160024, 160025, 160026, 160027, 160028, 160029, 160030, 160031, 160032, 160033, 160034, 160035, 160036, 160037, 160038, 160039, 160040, 160041, 160042, 160043, 160044, 160045, 160046, 160047, 160048, 160049, 160050, 160051, 160052, 160053, 160054, 160055, 160056, 160057, 160058, 160059, 160060, 160061, 160062, 160063, 160064, 160065, 160066, 160067, 160068, 160069, 160070, 160071, 160072, 160073, 160074, 160075, 160076, 160077, 160078, 160079, 160080, 160081, 160082, 160083, 160084, 160085, 160086, 160087, 160088, 160089, 160090, 160091, 160092, 160093, 160094, 160095, 160096, 160097, 160098, 160099, 160100, 160101, 160102, 160103, 160104, 160105, 160106, 160107, 160108, 160109, 160110, 160111, 160112, 160113, 160114, 160115, 160116, 160117, 160118, 160119, 160120, 160121, 160122, 160123, 160124, 160125, 160126, 160127, 160128, 160129, 160130, 160131, 160132, 160133, 160134, 160135, 160136, 160137, 160138, 160139, 160140, 160141, 160142, 160143, 160144, 160145, 160146, 160147, 160148, 160149, 160150, 160151, 160152, 160153, 160154, 160155, 160156, 160157, 160158, 160159, 160160, 160161, 160162, 160163, 160164, 160165, 160166, 160167, 160168, 160169, 160170, 160171, 160172, 160173, 160174, 160175, 160176, 160177, 160178, 160179, 160180, 160181, 160182, 160183, 160184, 160185, 160186, 160187, 160188, 160189, 160190, 160191, 160192, 160193, 160194, 160195, 160196, 160197, 160198, 160199, 160200, 160201, 160202, 160203, 160204, 160205, 160206, 160207, 160208, 160209, 160210, 160211, 160212, 160213, 160214, 160215, 160216, 160217, 160218, 160219, 160220, 160221, 160222, 160223, 160224, 160225, 160226, 160227, 160228, 160229, 160230, 160231, 160232, 160233, 160234, 160235, 160236, 160237, 160238, 160239, 160240, 160241, 160242, 160243, 160244, 160245, 160246, 160247, 160248, 160249, 160250, 160251, 160252, 160253, 160254, 160255, 160256, 160257, 160258, 160259, 160260, 160261, 160262, 160263, 160264, 160265, 160266, 160267, 160268, 160269, 160270, 160271, 160272, 160273, 160274, 160275, 160276, 160277, 160278, 160279, 160280, 160281, 160282, 160283, 160284, 160285, 160286, 160287, 160288, 160289, 160290, 160291, 160292, 160293, 160294, 160295, 160296, 160297, 160298, 160299, 160300, 160301, 160302, 160303, 160304, 160305, 160306, 160307, 160308, 160309, 160310, 160311, 160312, 160313, 160314, 160315, 160316, 160317, 160318, 160319, 160320, 160321, 160322, 160323, 160324, 160325, 160326, 160327, 160328, 160329, 160330, 160331, 160332, 160333, 160334, 160335, 160336, 160337, 160338, 160339, 160340, 160341, 160342, 160343, 160344, 160345, 160346, 160347, 160348, 160349, 160350, 160351, 160352, 160353, 160354, 160355, 160356, 160357, 160358, 160359, 160360, 160361, 160362, 160363, 160364, 160365, 160366, 160367, 160368, 160369, 160370, 160371, 160372, 160373, 160374, 160375, 160376, 160377, 160378, 160379, 160380, 160381, 160382, 160383, 160384, 160385, 160386, 160387, 160388, 160389, 160390, 160391, 160392, 160393, 160394, 160395, 160396, 160397, 160398, 160399, 160400, 160401, 160402, 160403, 160404, 160405, 160406, 160407, 160408, 160409, 160410, 160411, 160412, 160413, 160414, 160415, 160416, 160417, 160418, 160419, 160420, 160421, 160422, 160423, 160424, 160425, 160426, 160427, 160428, 160429, 160430, 160431, 160432, 160433, 160434, 160435, 160436, 160437, 160438, 160439, 160440, 160441, 160442, 160443, 160444, 160445, 160446, 160447, 160448, 160449, 160450, 160451, 160452, 160453, 160454, 160455, 160456, 160457, 160458, 160459, 160460, 160461, 160462, 160463, 160464, 160465, 160466, 160467, 160468, 160469, 160470, 160471, 160472, 160473, 160474, 160475, 160476, 160477, 160478, 160479, 160480, 160481, 160482, 160483, 160484, 160485, 160486, 160487, 160488, 160489, 160490, 160491, 160492, 160493, 160494, 160495, 160496, 160497, 160498, 160499, 160500, 160501, 160502, 160503, 160504, 160505, 160506, 160507, 160508, 160509, 160510, 160511, 160512, 160513, 160514, 160515, 160516, 160517, 160518, 160519, 160520, 160521, 160522, 160523, 160524, 160525, 160526, 160527, 160528, 160529, 160530, 160531, 160532, 160533, 160534, 160535, 160536, 160537, 160538, 160539, 160540, 160541, 160542, 160543, 160544, 160545, 160546, 160547, 160548, 160549, 160550, 160551, 160552, 160553, 160554, 160555, 160556, 160557, 160558, 160559, 160560, 160561, 160562, 160563, 160564, 160565, 160566, 160567, 160568, 160569, 160570, 160571, 160572, 160573, 160574, 160575, 160576, 160577, 160578, 160579, 160580, 160581, 160582, 160583, 160584, 160585, 160586, 160587, 160588, 160589, 160590, 160591, 160592, 160593, 160594, 160595, 160596, 160597, 160598, 160599, 160600, 160601, 160602, 160603, 160604, 160605, 160606, 160607, 160608, 160609, 160610, 160611, 160612, 160613, 160614, 160615, 160616, 160617, 160618, 160619, 160620, 160621, 160622, 160623, 160624, 160625, 160626, 160627, 160628, 160629, 160630, 160631, 160632, 160633, 160634, 160635, 160636, 160637, 160638, 160639, 160640, 160641, 160642, 160643, 160644, 160645, 160646, 160647, 160648, 160649, 160650, 160651, 160652, 160653, 160654, 160655, 160656, 160657, 160658, 160659, 160660, 160661, 160662, 160663, 160664, 160665, 160666, 160667, 160668, 160669, 160670, 160671, 160672, 160673, 160674, 160675, 160676, 160677, 160678, 160679, 160680, 160681, 160682, 160683, 160684, 160685, 160686, 160687, 160688, 160689, 160690, 160691, 160692, 160693, 160694, 160695, 160696, 160697, 160698, 160699, 160700, 160701, 160702, 160703, 160704, 160705, 160706, 160707, 160708, 160709, 160710, 160711, 160712, 160713, 160714, 160715, 160716, 160717, 160718, 160719, 160720, 160721, 160722, 160723, 160724, 160725, 160726, 160727, 160728, 160729, 160730, 160731, 160732, 160733, 160734, 160735, 160736, 160737, 160738, 160739, 160740, 160741, 160742, 160743, 160744, 160745, 160746, 160747, 160748, 160749, 160750, 160751, 160752, 160753, 160754, 160755, 160756, 160757, 160758, 160759, 160760, 160761, 160762, 160763, 160764, 160765, 160766, 160767, 160768, 160769, 160770, 160771, 160772, 160773, 160774, 160775, 160776, 160777, 160778, 160779, 160780, 160781, 160782, 160783, 160784, 160785, 160786, 160787, 160788, 160789, 160790, 160791, 160792, 160793, 160794, 160795, 160796, 160797, 160798, 160799, 160800, 160801, 160802, 160803, 160804, 160805, 160806, 160807, 160808, 160809, 160810, 160811, 160812, 160813, 160814, 160815, 160816, 160817, 160818, 160819, 160820, 160821, 160822, 160823, 160824, 160825, 160826, 160827, 160828, 160829, 160830, 160831, 160832, 160833, 160834, 160835, 160836, 160837, 160838, 160839, 160840, 160841, 160842, 160843, 160844, 160845, 160846, 160847, 160848, 160849, 160850, 160851, 160852, 160853, 160854, 160855, 160856, 160857, 160858, 160859, 160860, 160861, 160862, 160863, 160864, 160865, 160866, 160867, 160868, 160869, 160870, 160871, 160872, 160873, 160874, 160875, 160876, 160877, 160878, 160879, 160880, 160881, 160882, 160883, 160884, 160885, 160886, 160887, 160888, 160889, 160890, 160891, 160892, 160893, 160894, 160895, 160896, 160897, 160898, 160899, 160900, 160901, 160902, 160903, 160904, 160905, 160906, 160907, 160908, 160909, 160910, 160911, 160912, 160913, 160914, 160915, 160916, 160917, 160918, 160919, 160920, 160921, 160922, 160923, 160924, 160925, 160926, 160927, 160928, 160929, 160930, 160931, 160932, 160933, 160934, 160935, 160936, 160937, 160938, 160939, 160940, 160941, 160942, 160943);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
