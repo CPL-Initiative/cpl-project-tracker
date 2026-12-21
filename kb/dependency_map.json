@@ -4,7 +4,7 @@
   "supabase_tables": 539,
   "rpcs": 74,
   "edge_functions": 16,
-  "file_datasets": 1798,
+  "file_datasets": 1799,
   "external_services": 216,
   "consumers": 873,
   "workflows": 87,
@@ -5332,7 +5332,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 382
+     "line": 474
     }
    ],
    "served": false,
@@ -6407,7 +6407,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 129
+     "line": 144
     }
    ],
    "served": false,
@@ -8203,7 +8203,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 175
+     "line": 190
     }
    ],
    "served": false,
@@ -11138,7 +11138,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 354
+     "line": 373
     }
    ],
    "served": false,
@@ -13412,6 +13412,19 @@
    "main_committers": []
   },
   "file:kb/_statewide_subject_codes.py": {
+   "consumers": [
+    {
+     "id": "workflow:daily-dashboard.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/_stray_code_rescore.py": {
    "consumers": [
     {
      "id": "workflow:daily-dashboard.yml",
@@ -17815,7 +17828,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 314
+     "line": 329
     }
    ],
    "served": false,
@@ -17961,7 +17974,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1145
+     "line": 1189
     }
    ],
    "served": false,
@@ -17974,7 +17987,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1158
+     "line": 1202
     }
    ],
    "served": false,
@@ -18000,7 +18013,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1155
+     "line": 1199
     }
    ],
    "served": false,
@@ -18024,7 +18037,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1148
+     "line": 1192
     }
    ],
    "served": false,
@@ -18076,7 +18089,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1153
+     "line": 1197
     }
    ],
    "served": false,
@@ -18109,7 +18122,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1146
+     "line": 1190
     }
    ],
    "served": false,
@@ -18122,7 +18135,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1147
+     "line": 1191
     }
    ],
    "served": false,
@@ -18159,7 +18172,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 3280
+     "line": 3324
     }
    ],
    "served": false,
@@ -20917,7 +20930,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 102
+     "line": 117
     }
    ],
    "producers": [
@@ -27768,7 +27781,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 365
+     "line": 457
     },
     {
      "id": "script:scripts/pr_change_same.py",
@@ -29255,8 +29268,16 @@
      "line": 31
     }
    ],
+   "producers": [
+    {
+     "by": "workflow:daily-dashboard.yml",
+     "how": "commit-to-main"
+    }
+   ],
    "served": false,
-   "main_committers": []
+   "main_committers": [
+    "workflow:daily-dashboard.yml"
+   ]
   },
   "file:kb/subject_title_hunt/20261125_stray_codes_a_person_picks.md": {
    "consumers": [
@@ -29275,8 +29296,16 @@
      "line": 32
     }
    ],
+   "producers": [
+    {
+     "by": "workflow:daily-dashboard.yml",
+     "how": "commit-to-main"
+    }
+   ],
    "served": false,
-   "main_committers": []
+   "main_committers": [
+    "workflow:daily-dashboard.yml"
+   ]
   },
   "file:kb/subject_title_hunt/20261128_common_picks_slate2.csv": {
    "consumers": [
@@ -32783,7 +32812,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 202
+     "line": 217
     }
    ],
    "served": false,
@@ -32817,7 +32846,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 238
+     "line": 253
     }
    ],
    "served": false,
@@ -32837,7 +32866,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 791
+     "line": 794
     },
     {
      "id": "script:kb/_mid_outcomes_compare.py",
@@ -82952,7 +82981,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 571
+     "line": 580
     },
     {
      "id": "script:kb/_program_requirements_pilot.py",
@@ -100001,6 +100030,7 @@
     "kb/_build_program_ladders.py",
     "kb/_build_noncredit_subject_titles.py",
     "kb/_statewide_subject_codes.py",
+    "kb/_stray_code_rescore.py",
     "kb/_build_local_subject_recommendations.py",
     "kb/_mid_readiness.py",
     "kb/_outline_hunt.py",
@@ -100087,6 +100117,8 @@
     "kb/status/collect_hunts.json",
     "kb/status/statewide_subject_codes.json",
     "kb/status/statewide_code_courses",
+    "kb/subject_title_hunt/20261125_stray_code_rescore.csv",
+    "kb/subject_title_hunt/20261125_stray_codes_a_person_picks.md",
     "kb/status/subject_sources.json",
     "kb/status/mq_view.json",
     "kb/status/csr_proposed_codes.json",

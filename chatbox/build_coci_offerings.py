@@ -43,6 +43,28 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "kb"))
 from _text_repair import fix_moji  # noqa: E402 — one repair for both COCI loaders; see kb/_text_repair.py
 
+# San Jose City College enters a course's subject in COCI with its name before the code: "Accounting (ACCTG)",
+# "Dance (DANCE)" (84 subjects, 767 courses in the course list of 2026-07-16; no other college, and no other use of
+# parentheses in the Subject column). Printed whole, its course code read "Accounting (ACCTG) 101" where the college's
+# catalog, outlines and programs print "ACCTG 101", so the Commons key matched 24 of its 504 Active-program course
+# codes and counted SLOs on 28 of 355 courses with 603 loaded (S854,
+# hunt-courses-san-jose-city-program-course-codes-carry-subject-name-s854). The code in the parentheses is the subject,
+# and a code is upper case. One subject is entered the other way round, its code before its name: "PSYCH (Psychology)"
+# (CCC000642457, PSYCH 51; COBIx on #5231), which reads PSYCH (S856).
+SUBJECT_NAME_THEN_CODE = re.compile(r"^(?=[^(]*[a-z]).+?\s*\(\s*([A-Z][A-Z0-9 &/.\-]{0,11}?)\s*\)$")
+SUBJECT_CODE_THEN_NAME = re.compile(r"^([A-Z][A-Z0-9&/.\-]{0,11})\s*\(\s*[^()]*[a-z][^()]*\)$")
+
+
+def subject_code(subject) -> str:
+    """The subject code of a course-list Subject: the upper-case code inside the closing parentheses when a name stands
+    before it ("Accounting (ACCTG)" reads ACCTG), the code before the parentheses when the name stands inside them
+    ("PSYCH (Psychology)" reads PSYCH), else the Subject as printed. Both COCI builders form a course code with it, so
+    Sierra and the Commons read one spelling."""
+    s = str(subject or "").strip()
+    m = SUBJECT_NAME_THEN_CODE.match(s) or SUBJECT_CODE_THEN_NAME.match(s)
+    return m.group(1) if m else s
+
+
 
 def norm_college(s):
     s = (s or "").lower()
@@ -169,7 +191,7 @@ def build_offerings():
         if not college:
             continue
         colleges.add(college)
-        subj = str(row[ci["Subject"]] or "").strip()
+        subj = subject_code(row[ci["Subject"]])
         num = str(row[ci["Course_Number"]] or "").strip()
         # The title feeds titles_text and the samples Sierra renders; repair it too.
         title = fix_moji(str(row[ci["CourseTitle"]] or "").strip())

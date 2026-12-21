@@ -97,6 +97,24 @@ check("a sister college's course names that college",
 check("every row has the table's keys",
       all(set(r) | {"load_id"} == S.KEYS for r in rows))
 
+print("2b. a subject entered with its name before the code reads as the code (San Jose City College, S855)")
+import build_coci_offerings as O  # noqa: E402
+check("the code inside the closing parentheses is the subject",
+      [O.subject_code(x) for x in ("Accounting (ACCTG)", "Administration of Justice (AJ)", "Dance (DANCE) ",
+                                   "Computer Information Systems (CIS)")] == ["ACCTG", "AJ", "DANCE", "CIS"])
+check("a code entered before its name reads as the code, and a name in the parentheses is never the code (COBIx, #5231)",
+      [O.subject_code(x) for x in ("PSYCH (Psychology)", "Kinesiology-Athletics, Men (KINAM)", "Art (Studio)")]
+      == ["PSYCH", "KINAM", "Art (Studio)"])
+check("a subject printed as a code, an empty one and a code with no name before it stay as printed",
+      [O.subject_code(x) for x in ("NURS", "A S L", "", None, "(ABC)", "KIN-A", "E.S.L.")]
+      == ["NURS", "A S L", "", "", "(ABC)", "KIN-A", "E.S.L."])
+sj = {"C7": [dict(crow("San Jose City College", "ACCTG 101", "Bookkeeping", 3.0), subject_name_dropped=True)]}
+rows7, st7 = B.assemble([mrow("472", "33857", "C7")], {"472": "San Jose City College"},
+                        {("San Jose City College", "33857")}, sj, {})
+check("the program-course row carries the college's own code, and the build counts each code it shortened",
+      rows7[0]["course_code"] == "ACCTG 101" and st7["course_code_subject_name_dropped"] == 1
+      and not st.get("course_code_subject_name_dropped"), (rows7, st7))
+
 print("3. the loader re-sends a batch safely and refuses a malformed one")
 calls = []
 
