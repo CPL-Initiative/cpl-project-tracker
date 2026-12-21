@@ -2,13 +2,13 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 332,
-    "frees": 27326,
+    "rows": 333,
+    "frees": 27350,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 16,
-      "courses": 27326,
+      "courses": 27350,
       "credentials": 846,
       "other": 6304,
       "programs": 2509
@@ -63,8 +63,8 @@
         "frees": 351
       },
       "count_fix": {
-        "rows": 8,
-        "frees": 573
+        "rows": 9,
+        "frees": 597
       },
       "programs_lookup_held": {
         "rows": 1,
@@ -2997,8 +2997,10 @@
         "n": 60,
         "what": "courses"
       },
+      "guest": "deanza",
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
       "recheck_on": "2026-12-27",
+      "recheck_cause": "outcome not recorded: this college's SLOs came by the eLumen guest read of tenant deanza, and its catalog prints none, so no outline census answers this row. The new-only guest read (course-outcomes-read.yml: road guest, mode full, new_only) moves it, by dispatch",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -4170,6 +4172,37 @@
       "from": "COBIx on #4148 (PR B of the noncredit mirror chip), 2026-12-03"
     },
     {
+      "area": "courses",
+      "title": "San Jose City College: 24 program courses carry the program file's 12-character code, the subject's name with no number",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "owner": "COBI (Courses)",
+      "from": "S856, 2026-12-21 (interactive)",
+      "id": "hunt-courses-san-jose-city-membership-only-codes-cut-at-12-s856",
+      "kind": "count_fix",
+      "college": "San Jose City College",
+      "source": "Live SELECT 2026-12-21T15:50Z on coci_program_courses (after coci-offerings-sync run 50836376915 for #5231); chatbox/build_program_courses.py, the membership-only branch",
+      "reason": "After #5231 no San Jose City row carries a parenthesis (0 of 1,529), but 76 rows (24 courses) still print a code with the subject's name and no number: AccountingAC (Financial Accounting, CCC000581494), BusinessBUS0 (Legal Environment of Business), ComputerGrap (14 different Computer Graphics courses under one code), CosmetologyC. These are courses the July 16 COCI course list does not hold, so chatbox/build_program_courses.py takes the program course file's CrsId, which for this college is the long subject spelling with its spaces and parentheses dropped and cut at 12 characters. The number is lost, so subject_code() cannot recover it; a newer COCI course list (or another source for the 24 control numbers) can. No other college's rows carry the shape (the other lower-case codes are colleges' own spellings: MATH 12s, DANC 183ab, span 101).",
+      "examples": [
+        "AccountingAC, Financial Accounting, CCC000581494, 7 rows",
+        "ComputerGrap: 2D Animation, 3D Modeling, Motion Graphics I and 11 more under one code",
+        "BusinessBUS0, Legal Environment of Business, CCC000379206, 4 rows"
+      ],
+      "recheck_on": "2026-12-28",
+      "frees": {
+        "n": 24,
+        "what": "courses"
+      },
+      "leaves_when": "San Jose City College's 24 membership-only program courses carry their subject code and number (a newer COCI course list holds their control numbers, or the builder reads them from another committed source), and one live SELECT shows no San Jose City code without a digit.",
+      "key": "hunt-courses-san-jose-city-membership-only-codes-cut-at-12-s856",
+      "pillar": "Collect",
+      "found_on": "2026-12-21"
+    },
+    {
       "kind": "outline_reread",
       "college": "Butte College",
       "source": "Course outlines (SLOs and objectives)",
@@ -4741,8 +4774,10 @@
         "n": 14,
         "what": "courses"
       },
+      "guest": "westhillslemoore",
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
       "recheck_on": "2026-12-27",
+      "recheck_cause": "outcome not recorded: this college's SLOs came by the eLumen guest read of tenant westhillslemoore, and its catalog prints none, so no outline census answers this row. The new-only guest read (course-outcomes-read.yml: road guest, mode full, new_only) moves it, by dispatch",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -5065,8 +5100,10 @@
         "n": 11,
         "what": "courses"
       },
+      "guest": "bakersfield",
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
       "recheck_on": "2026-12-27",
+      "recheck_cause": "outcome not recorded: this college's SLOs came by the eLumen guest read of tenant bakersfield, and its catalog prints none, so no outline census answers this row. The new-only guest read (course-outcomes-read.yml: road guest, mode full, new_only) moves it, by dispatch",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -5745,8 +5782,10 @@
         "n": 8,
         "what": "courses"
       },
+      "guest": "avc",
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
       "recheck_on": "2026-12-27",
+      "recheck_cause": "outcome not recorded: this college's SLOs came by the eLumen guest read of tenant avc, and its catalog prints none, so no outline census answers this row. The new-only guest read (course-outcomes-read.yml: road guest, mode full, new_only) moves it, by dispatch",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -6003,8 +6042,10 @@
         "n": 7,
         "what": "courses"
       },
+      "guest": "marin",
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
       "recheck_on": "2026-12-27",
+      "recheck_cause": "outcome not recorded: this college's SLOs came by the eLumen guest read of tenant marin, and its catalog prints none, so no outline census answers this row. The new-only guest read (course-outcomes-read.yml: road guest, mode full, new_only) moves it, by dispatch",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
