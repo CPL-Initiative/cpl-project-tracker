@@ -956,6 +956,32 @@ check("S708: the built review file carries the statewide list, its total and the
       and "of" in data["no_cr"] and "owners_read" in data["no_cr"], data.get("no_cr"))
 check("S708: the list names no student", all(set(r) == {"id", "title", "type", "college"} for r in nc), nc)
 
+# S857: could adopt also reads the identity of each course an articulating college names (Unified Courses). The
+# prescriptive layer read one-college M-IDs for S-190, OSHA 30, EPA 608 and FAA A&P, so the Adult Ed page showed 0.
+mem = {"colleges": ["Palo Verde College", "Cerro Coso Community College", "Allan Hancock College",
+                    "San Jose City College", "San Bernardino Valley College"],
+       "members": {"FIRE M1020": [{"c": 0, "n": "FST 148", "t": "S-190", "u": 0.25},
+                                  {"c": 1, "n": "FFT C051", "t": "S-190", "u": 0.5},
+                                  {"c": 2, "n": "WFT 307", "t": "Intro to Wildland Fire Behavior", "u": 0.5}],
+                   "HVAC M1124": [{"c": 3, "n": "AIRC 133", "t": "Refrigerant Recovery", "u": 2},
+                                  {"c": 2, "n": "HVAC 10", "t": "Refrigerant", "u": 1}],
+                   "HVAC M1058": [{"c": 4, "n": "HVAC/R 1", "t": "HVAC/R Fundamentals", "u": 3}]}}
+ids = B.articulated_identities({"Palo Verde College": [["FST 148", "0.25 hours"]],
+                                "San Jose City College": [["Air Conditioning (AIRC) 133", "2 hours"]],
+                                "San Bernardino Valley College": [["HVAC/R 001", "3 hours"]]}, mem)
+check("S857: an articulated course finds its identity, by the code in parentheses and with no leading zero",
+      ids == ["FIRE M1020", "HVAC M1124", "HVAC M1058"], ids)
+sw = {"exhibits": [{"unified_title": "Introduction to Wildland Fire Behavior (S-190)", "is_classified": True,
+                    "credit_recs": [{"course": "FST 148", "credit": "0.25 hours in S-190"}],
+                    "adopter_rec_idx": {"Palo Verde College": [0]}, "adopter_names": ["Palo Verde College"]}]}
+af = B.adoption_file(sw, {}, mem)
+cr = af["credentials"]["Introduction to Wildland Fire Behavior (S-190)"]
+could = sorted(af["colleges"][int(k)] for k in cr.get("c", {}))
+check("S857: every other college holding a course of that identity could adopt it; the articulating one is not listed",
+      could == ["Allan Hancock College", "Cerro Coso Community College"], could)
+check("S857: with no members file the could-adopt list is the prescriptive layer's alone",
+      not B.adoption_file(sw, {})["credentials"]["Introduction to Wildland Fire Behavior (S-190)"].get("c"))
+
 failed = [n for n, ok in results if not ok]
 print("\n%d/%d checks passed" % (len(results) - len(failed), len(results)))
 sys.exit(1 if failed else 0)

@@ -406,6 +406,46 @@ def teaching_colleges(prescriptive, title):
     return {c: rows for c, rows in out.items() if c and rows}
 
 
+def _lz_key(code):
+    """A course code's match key with no leading zero on a number ("HVAC/R 001" and "HVAC/R 1" agree)."""
+    return re.sub(r"(?<!\d)0+(?=\d)", "", _code_key(code))
+
+
+def identity_course_index(members):
+    """(normalized college, leading-zero-free course key) -> the identity ids the members file files that course under."""
+    names = [norm_college(clean_college(n)) for n in members.get("colleges") or []]
+    out = {}
+    for ident, rows in (members.get("members") or {}).items():
+        for r in rows or []:
+            c = r.get("c")
+            if c is None or c >= len(names) or not r.get("n"):
+                continue
+            ids = out.setdefault((names[c], _lz_key(r["n"])), [])
+            if ident not in ids:
+                ids.append(ident)
+    return out
+
+
+def articulated_identities(art, members, index=None):
+    """The identities (M-ID, C-ID or CCN, as Unified Courses files them) of the local courses the articulating colleges
+    name in their credit lines. A line names its course as the college wrote it ("Air Conditioning (AIRC) 133",
+    "TECALC 087"); the code in parentheses stands in for a subject name before it."""
+    index = identity_course_index(members) if index is None else index
+    found = []
+    for college, lines in art.items():
+        ck = norm_college(college)
+        for course, _credit in lines:
+            keys = [_lz_key(course)]
+            m = re.match(r"^.*\(([A-Z][A-Z0-9/&-]*)\)\s*(\S.*)$", course or "")
+            if m:
+                keys.append(_lz_key(m.group(1) + " " + m.group(2)))
+            for k in keys:
+                for ident in index.get((ck, k)) or []:
+                    if ident not in found:
+                        found.append(ident)
+    return found
+
+
 def rec_units(credit):
     """The leading figure of a credit recommendation ("3 hours in Child Growth" -> 3.0): Exhibit
     Adoption's own rule (_rec_units in excel_to_dashboard.py), so a college's units read the same."""
@@ -413,7 +453,7 @@ def rec_units(credit):
     return float(m.group(1)) if m else 0.0
 
 
-def adoption_file(statewide, prescriptive):
+def adoption_file(statewide, prescriptive, members=None):
     """Exhibit Adoption's per-credential view, for the credential panel: per canonical credential,
     what each articulating college articulated (its distinct credit recommendation lines and their
     units), the courses each could-adopt college already teaches, the exhibits in MAP, the CIP sector
@@ -446,12 +486,26 @@ def adoption_file(statewide, prescriptive):
     for ut, p in (prescriptive or {}).items():
         if ut in by or (p or {}).get("n_colleges"):
             by.setdefault(ut, {"art": {}, "records": [], "cip": ""})
+    index = identity_course_index(members) if members else None
     out = {}
     for ut in sorted(by):
         rec = by[ut]
         art = {c: lines for c, lines in sorted(rec["art"].items()) if c}
         units = {c: round(sum(rec_units(l[1]) for l in lines), 2) for c, lines in art.items() if lines}
         could = {c: rows for c, rows in sorted(teaching_colleges(prescriptive, ut).items()) if c not in art}
+        # The articulated courses' own identities in Unified Courses (S857): the prescriptive layer reads
+        # kb/coci_articulations.json, whose course ids for OSHA 30, S-190, EPA 608 and FAA A&P are one-college M-IDs
+        # minted before their courses joined the shared identity (Palo Verde's FST 148 is FIRE M1020, 12 colleges).
+        for ident in (articulated_identities(art, members, index) if members else []):
+            for c, rows in identity_colleges(members, ident).items():
+                if c in art or not c:
+                    continue
+                have = could.setdefault(c, [])
+                for code, _title, u in rows:
+                    row = [code, "", u]
+                    if row not in have:
+                        have.append(row)
+        could = dict(sorted(could.items()))
         entry = {"a": {c: [units.get(c, 0.0), lines] for c, lines in art.items()}}
         if could:
             entry["c"] = could
@@ -475,7 +529,8 @@ def adoption_file(statewide, prescriptive):
                   "Exhibit Adoption's per-credential view. Per canonical credential: a = college index -> "
                   "[units, [[course, credit recommendation]]] for each college that articulated it; c = college "
                   "index -> [[course, \"\", units]] for each college that already teaches a course mapped to its "
-                  "M-ID identity (statewide_prescriptive.js; never the TOP or C-ID program overlap); "
+                  "M-ID identity (statewide_prescriptive.js) or holds a course under the identity of a course an articulating "
+                  "college names (unified_courses_members.js); never the TOP or C-ID program overlap; "
                   "x = [[exhibit id, MAP title, units]]; s = the "
                   "CIP sector; p = the median articulating college's units (the peer benchmark).",
         "written_at": iso_now(),
@@ -1084,7 +1139,7 @@ def build(root, live=None):
                               if not n.get("fold_report") and cards and n.get("raw_title") in still
                               and n.get("raw_title") in saved})
     by_raw = exhibits_by_raw(statewide, [n.get("raw_title") for n in needs])
-    adoption = adoption_file(statewide, prescriptive)
+    adoption = adoption_file(statewide, prescriptive, members)
     # The titles in use (Sam, 2026-11-12): the reference's titles with their issuer, local titles and colleges, the
     # same counts kb/_build_exhibits_related.py writes for the Related titles panel, and the statewide list.
     unified = load_json(root, "kb/unified_titles.json", {}) or {}
