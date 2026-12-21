@@ -595,6 +595,57 @@ check("7 no code Saddleback's or Rio Hondo's records want drops to the honors-or
       drops == {"saddleback": {"wanted": 1301, "variant": [], "folded": []},
                 "rio_hondo": {"wanted": 956, "variant": [], "folded": ["HOND 045"]}}, drops)
 
+# 8. The read names every code it leaves unread because one index code holds two courses (S852). wanted_courses
+#    skipped such a code and left no line: Victor Valley's read 50213577983 asked for 806 courses, left 12 codes
+#    holding 41 courses unread (AUTO 79 holds AUTO 79, 79.1, 79.2 and 79.3) and filed "not_read": []. Sam's
+#    collection rule (2026-12-01): nothing drops silently; a reader counts and prints every skip with its reason.
+def _rep(n):
+    return ["https://example.curriqunet.com/DynamicReports/AllFieldsReportByEntity/%d?entityType=Course&reportId=1" % n]
+
+
+FU_INDEX = {"url": "https://example.curriqunet.com/", "index": {
+    "AUTO 79": [{"course_id": 1, "title": "Basic Engine Performance", "reports": _rep(1)},
+                {"course_id": 2, "title": "Advanced Engine Performance", "reports": _rep(2)}],
+    "COMM 1000": [{"course_id": 3, "title": "Introduction to Public Speaking", "reports": _rep(3)},
+                  {"course_id": 4, "title": "Introduction to Public Speaking Honors", "reports": _rep(4)}],
+    "ART 101": [{"course_id": 5, "title": "Survey of Art", "reports": _rep(5)}],
+    "ART 120": [{"course_id": 6, "title": "Drawing", "reports": _rep(6)},
+                {"course_id": 7, "title": "Drawing I", "reports": _rep(7)}],
+    "MUS 10": [{"course_id": 8, "title": "Piano", "reports": []}, {"course_id": 9, "title": "Piano II", "reports": []}],
+}}
+FU_CODES = ["AUTO 79", "COMM 1000", "ART 101", "ART 120", "MUS 10", "HIST 5"]
+FU_SUFFIXES = {"AUTO 79": {"", "1"}, "COMM 1000": {""}, "ART 101": {""}, "ART 120": {""}, "MUS 10": {"", "1"}}
+_rc, _rs = read.index_mod.record_codes, read.index_mod.record_code_suffixes
+try:
+    read.index_mod.record_codes = lambda slugs: {s: FU_CODES for s in slugs}
+    read.index_mod.record_code_suffixes = lambda slugs: FU_SUFFIXES
+    fu_wanted = {w["code"] for w in read.wanted_courses(FU_INDEX, ["example"])}
+    fu = {u["code"]: u for u in read.folded_unread(FU_INDEX, ["example"])}
+    fu_shared = read.folded_unread({"url": "https://%s/" % next(iter(read.SHARED_CODE_HOSTS)),
+                                    "index": FU_INDEX["index"]}, ["example"])
+    fu_empty = read.folded_unread({"url": FU_INDEX["url"]}, ["example"])
+finally:
+    read.index_mod.record_codes, read.index_mod.record_code_suffixes = _rc, _rs
+check("8 folded_unread names the two codes the read leaves unread, each with its reason, college and courses",
+      fu_wanted == {"ART 101", "ART 120"} and sorted(fu) == ["AUTO 79", "COMM 1000"]
+      and "two codes" in fu["AUTO 79"]["why"] and "honors or lab" in fu["COMM 1000"]["why"]
+      and all(u["college"] == "example" and len(u["courses"]) == 2 for u in fu.values())
+      and fu["AUTO 79"]["courses"][0] == {"course_id": 1, "title": "Basic Engine Performance"},
+      (sorted(fu_wanted), fu))
+check("8 asked plus named is every recorded code that holds a report: no code falls between the two",
+      fu_wanted | set(fu) == {c for c, es in FU_INDEX["index"].items() if any(e.get("reports") for e in es)}
+      & set(FU_CODES), (sorted(fu_wanted), sorted(fu)))
+check("8 folded_unread is empty on a shared-code host (shared_code_unread names those) and on an index with no courses",
+      fu_shared == [] and fu_empty == [], (fu_shared, fu_empty))
+rh_index = json.load(open(os.path.join(IDX, "index_44882239715.json")))
+rh_unread = read.folded_unread(rh_index, ["rio_hondo"])
+check("8 on Rio Hondo's index the one code named is HOND 045, the code check 7 shows the read drops",
+      [u["code"] for u in rh_unread] == ["HOND 045"] and len(rh_unread[0]["courses"]) == 2, rh_unread)
+check("8 the read's head puts folded_unread in not_read beside shared_code_unread",
+      re.search(r'"not_read": \(shared_code_unread\(index, .*\n\s*\+ folded_unread\(index, ',
+                open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "kb",
+                                  "_course_outcomes_read.py")).read()) is not None)
+
 failed = [r for r in results if not r[1]]
 for name, ok, why in results:
     print(("ok   " if ok else "FAIL ") + name + ("" if ok else "  %s" % (why,)))

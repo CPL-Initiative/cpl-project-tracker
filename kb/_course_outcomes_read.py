@@ -824,11 +824,35 @@ def wanted_courses(index: dict, slugs: list[str]) -> list[dict]:
         entries = index["index"].get(code) or []
         reports = [r for e in entries for r in e.get("reports") or []]
         if reports and (variant_mix(entries) or folded_pair(entries, suffixes.get(code) or set())):
-            continue
+            continue  # named in the read's not_read by folded_unread, with the reason
         if reports:
             out.append({"code": code, "title": entries[0].get("title"), "course_id": entries[0].get("course_id"),
                         "report": reports[0], "named_by": sorted(by_code[code]),
                         **({"alt_reports": entries[0]["alt_reports"]} if entries[0].get("alt_reports") else {})})
+    return out
+
+
+def folded_unread(index: dict, slugs: list[str]) -> list[dict]:
+    """Each (college, code) wanted_courses leaves unread because the index holds two courses under the one code
+    (variant_mix or folded_pair), with the courses it holds: the read's not_read names them, so the skip is counted
+    and printed. Victor Valley's read 50213577983 left 17 such codes unread (AUTO 79 holds AUTO 79, 79.1, 79.2 and
+    79.3, since norm_code drops the decimal) and its not_read was empty (S852). Empty on a shared-code host, where
+    shared_code_unread names the codes."""
+    if SHARED_CODE_HOSTS.get(urllib.parse.urlparse(index.get("url") or "").netloc.lower()):
+        return []
+    suffixes = index_mod.record_code_suffixes(slugs)
+    out = []
+    for slug, codes in index_mod.record_codes(slugs).items():
+        for code in sorted({index_mod.index_key(x, index.get("index") or {}, index.get("url")) for x in codes}):
+            entries = [e for e in (index.get("index") or {}).get(code) or [] if e.get("reports")]
+            if not entries:
+                continue
+            why = ("the index holds a course and its honors or lab version under this code" if variant_mix(entries)
+                   else "the records print two codes the index holds as one, with two courses under it"
+                   if folded_pair(entries, suffixes.get(code) or set()) else None)
+            if why:
+                out.append({"college": slug, "code": code, "why": why,
+                            "courses": [{"course_id": e.get("course_id"), "title": e.get("title")} for e in entries]})
     return out
 
 
@@ -3363,7 +3387,9 @@ def main(argv=None) -> int:
             "parser_fingerprint": parser_fingerprint(index["url"]),
             # On a shared-code host, the codes a college's records name that the index holds only under another
             # college's rows: named, never read for that college (S703).
-            "not_read": shared_code_unread(index, [s for s in a.slugs.split(",") if s])}
+            # And the codes left unread because one index code holds two courses (folded_unread, S852).
+            "not_read": (shared_code_unread(index, [s for s in a.slugs.split(",") if s])
+                         + folded_unread(index, [s for s in a.slugs.split(",") if s]))}
     if skipped:
         # A reread that asked only for the courses no filed read holds SLOs for; "wanted" above counts those asked.
         head["new_only"] = skipped
