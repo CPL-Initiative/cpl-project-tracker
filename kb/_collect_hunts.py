@@ -205,6 +205,11 @@ STALE_CAUSE = {
                           "of %s, and the reader fix that read needs is COBI's",
     "outline_verdict": "outcome not recorded: a recorded verdict holds the row and nothing reopens it on a schedule; the "
                        "verdict was recorded on %s",
+    # A college the eLumen guest road loaded (its queue row carries `guest`, #5230): no census answers it, since its
+    # catalog prints no SLOs; the new-only guest read moves it (S856, handoff 856 item 6).
+    "outline_reread_guest": "outcome not recorded: this college's SLOs came by the eLumen guest read of tenant %s, and "
+                            "its catalog prints none, so no outline census answers this row. The new-only guest read "
+                            "(course-outcomes-read.yml: road guest, mode full, new_only) moves it, by dispatch",
     # A found, unloaded source waits on its load PR, which no schedule opens (COBIx on #4472): the row says so.
     "outline_source_found": "outcome not recorded: a source was found (as of %s) and is not loaded; nothing opens its "
                             "load on a schedule, so COBI's load PR under issue #4455 moves it",
@@ -485,6 +490,7 @@ def build(root=ROOT):
                                    "no SLO is on an Active-program course yet (a load receipt names it), and ")
                                   + why.split("no reread to offer: ", 1)[-1],
                         "found_on": cdates.get(name), "frees": {"n": r.get("gap") or 0, "what": "courses"},
+                        **({"guest": r["guest"]} if r.get("guest") else {}),
                         "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json"})
     out.extend(outline_rows(kb))
     slug_of = {r["college"]: r.get("slug") for r in rows}
@@ -492,6 +498,12 @@ def build(root=ROOT):
         x["recheck_on"] = recheck(x["found_on"], x.pop("recheck_days", RECHECK_DAYS)) if x["found_on"] else None
         if not x["recheck_on"]:   # no recorded date: the default recheck, said as such (S764)
             x["recheck_on"], x["recheck_basis"] = SEED_RECHECK, "default: no date recorded"
+        elif x["kind"] == "outline_reread" and x.get("guest"):
+            # The census never answers a guest-loaded college: the row names the guest read from the start, and its
+            # date is the later of its recheck and the next census, taken from the files alone so --check stays
+            # deterministic.
+            x["recheck_was"], x["recheck_cause"] = x["recheck_on"], STALE_CAUSE["outline_reread_guest"] % x["guest"]
+            x["recheck_on"] = max(x["recheck_on"], census_next or "")
         elif x["kind"] in CENSUS_KINDS and census_next and x["recheck_on"] < census_next:
             x["recheck_was"], x["recheck_cause"] = x["recheck_on"], STALE_CAUSE[x["kind"]] % (x["found_on"], census_next)
             x["recheck_on"] = census_next

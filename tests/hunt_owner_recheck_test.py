@@ -174,5 +174,13 @@ check("(7) every outline_source_found row says whether its date is the find's or
 check("(7) the found kind's cause names what moves it (the load PR under #4455)",
       "#4455" in H.STALE_CAUSE.get("outline_source_found", ""))
 
+# (8) S856, handoff 856 item 6: a guest-loaded college's reread row names the guest read, never the census.
+gr = [r for r in rows if r["kind"] == "outline_reread" and r.get("guest")]
+check("(8) the five guest-loaded colleges carry their tenant on their reread row",
+      {r["college"] for r in gr} >= {"De Anza College", "Bakersfield College", "College of Marin"}, [r["college"] for r in gr])
+check("(8) a guest row's cause names the new-only guest read and never says the census rechecks it",
+      gr and all(r["guest"] in r.get("recheck_cause", "") and "new_only" in r["recheck_cause"]
+                 and "next runs on" not in r["recheck_cause"] for r in gr), [r.get("recheck_cause") for r in gr][:2])
+
 print("\n" + ("%d FAILED" % len(FAILS) if FAILS else "all passed"))
 sys.exit(1 if FAILS else 0)
