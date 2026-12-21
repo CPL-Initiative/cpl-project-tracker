@@ -2933,6 +2933,10 @@ jobs:
       - name: Adult Ed noncredit exam credit (kb/_build_adult_ed_noncredit_exam.py)
         if: matrix.shard == 5
         run: python3 tests/adult_ed_noncredit_exam_test.py
+      # The Adult Ed page's could-adopt lists: the builder row's own exhibit id (S857).
+      - name: Adult Ed could adopt (kb/_build_adult_ed_could_adopt.py)
+        if: matrix.shard == 5
+        run: python3 tests/adult_ed_could_adopt_test.py
       # Merge-chain flattening (Session 187) — the curation overlay stores one
       # hop per row, so an identity merged into and then merged onward is both a
       # source and a target; the merge-target loop never skipped those, and 340
