@@ -78,11 +78,12 @@ const READS_OWN_ROUTE = { "exhibits": 1, "cr-reference": 1, "program-requirement
   check("(E) ⭐ cpl-stories/cards/<audience> opens from its address and reports itself",
     /state\.aud = state\.view === "cards" && a\[1\] && AUD_RE\.test\(a\[1\]\) \? a\[1\] : "";/.test(STORIES) &&
     /return TAB \+ "\/cards" \+ \(state\.aud \? "\/" \+ encodeURIComponent\(state\.aud\) : ""\);/.test(STORIES));
-  // (E) the Commons' sub-views (#commons/ase, #collect, #3215): commons.js opens each from its arrival and
-  // reports its address; the round trip itself is in tests/commons_ase.test.js and tests/commons_data.test.js.
+  // (E) the Commons' sub-views (#commons/lists, #collect, #3215): commons.js opens each from its arrival and
+  // reports its address; the round trip itself is in tests/commons_ase.test.js (the Credentials list's rows) and tests/commons_data.test.js.
   const COMMONS = fs.readFileSync("commons.js", "utf8");
-  check("(E) ⭐ commons/ase opens from its arrival and reports its address",
-    /a\[0\] === "ase"/.test(COMMONS) && /CPL_COMMONS_ASE\.address\(\) : "commons\/ase"/.test(COMMONS));
+  check("(E) ⭐ commons/lists opens from its arrival and reports its address, and the retired commons/ase leads to it",
+    /a\[0\] === "lists"/.test(COMMONS) && /CPL_CANONICAL_LISTS\.address\(\) : "commons\/lists"/.test(COMMONS)
+    && /a\[0\] === "ase"\) return "commons\/lists\/credentials\//.test(COMMONS));
   const TABSJS = fs.readFileSync("tabs.js", "utf8");
   check("(E) ⭐ a Common Subjects Reference bookmark rewrites to #commons/lists/subjects",
     /function redirectCsr/.test(TABSJS) && /#commons\/lists\/subjects/.test(TABSJS));

@@ -1271,12 +1271,13 @@ async function seedCommonsSubjects(page, theme) {
   await page.waitForTimeout(300);
 }
 
-// The CPL Commons' ASE slice (#3111): opened by its address, as the Commons' first view links to it. The keyboard and
-// reflow passes open the bare file, so the seed names the address itself.
+// An ASE certification's credit at every college, in the Credentials list's sidebar (Wave 2 item 8 folded #commons/ase in).
+// The keyboard and reflow passes open the bare file, so the seed names the address itself.
 async function seedCommonsAse(page, theme) {
-  await page.evaluate(() => { if (!/^commons\/ase/.test(location.hash.replace(/^#/, ""))) location.hash = "commons/ase/" + encodeURIComponent("ASE A5 \u2014 Brakes"); });
+  await page.evaluate(() => { try { localStorage.setItem("cpl_team_pass", "seed"); } catch (e) {} window.dispatchEvent(new Event("cpl-team-pass-unlocked")); });
+  await page.evaluate(() => { if (!/^commons\/lists\/credentials/.test(location.hash.replace(/^#/, ""))) location.hash = "commons/lists/credentials/" + encodeURIComponent("ASE A5: Brakes"); });
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForSelector("#commons-root .cas-gaps", { state: "attached", timeout: 60000 });
+  await page.waitForSelector(/Service%20Excellence/.test(page.url()) ? "#commons-root .ccl-side-h" : "#commons-root .cas-gaps", { state: "attached", timeout: 60000 });
   await page.evaluate(() => {
     try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
     const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
@@ -3958,12 +3959,12 @@ module.exports = {
     seed: (page) => seedCociList(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
-  /* ── The CPL Commons' first slice: where an ASE certification can count (#3111, the v2 Agreed final) ──
-     commons_ase.js, opened from #commons/ase; measured on one credential's college table and on the overview. */
+  /* ── The Credentials list with an ASE certification open: its credit at every college in the sidebar ──
+     commons_ase.js, drawn by commons_canonical_lists.js; measured on one credential and on the ASE rows together. */
   "commons-ase": {
     file: "index.html",
-    title: "CPL Commons: the ASE slice, one certification at every college",
-    routes: [{ hash: "commons/ase/ASE%20A5%20%E2%80%94%20Brakes", name: "ase-a5" }, { hash: "commons/ase", name: "ase-overview" }],
+    title: "CPL Commons: the Credentials list, one ASE certification at every college",
+    routes: [{ hash: "commons/lists/credentials/ASE%20A5%3A%20Brakes", name: "ase-a5" }, { hash: "commons/lists/credentials/Automotive%20Service%20Excellence", name: "ase-rows" }],
     widths: [320, 390, 768, 1440],
     seed: (page) => seedCommonsAse(page, "light"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
@@ -3979,8 +3980,8 @@ module.exports = {
   },
   "commons-ase-dark": {
     file: "index.html",
-    title: "CPL Commons: the ASE slice, dark",
-    routes: [{ hash: "commons/ase/ASE%20A5%20%E2%80%94%20Brakes", name: "ase-a5-dark" }],
+    title: "CPL Commons: the Credentials list, one ASE certification, dark",
+    routes: [{ hash: "commons/lists/credentials/ASE%20A5%3A%20Brakes", name: "ase-a5-dark" }],
     widths: [390, 1440],
     seed: (page) => seedCommonsAse(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],

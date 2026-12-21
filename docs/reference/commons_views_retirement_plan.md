@@ -228,6 +228,10 @@ it touches writes, sign-in, workflows or pages.yml, which makes it high-risk and
    `csr_list_harness.js`). The `canonical_subj4` writer's fields join the Subjects adapter.
 8. ASE slice to `#commons/lists/credentials`, with the per-college credit state in the sidebar; read the lane note on
    the planned public ASE copy first.
+   **Built, S859.** The 58 ASE titles of the credential reference are rows beside the catalog's 7,512 (as of Dec 21,
+   2026), never matched to the catalog's own ASE tests: names differ, and the bundles have no catalog row. `#commons/ase[/<title>]`
+   leads to `#commons/lists/credentials/<words>`. **The one loss:** the lists ask for the team phrase or a sign-in, which
+   the ASE view did not. The planned public copy on the Credential Catalog is unbuilt; `commons_ase.js` still holds its model.
 9. CCRR to `#commons/lists/crs`: queue-state filters, pages.yml's asserted paths, `scripts/build_cr_list_preview.py`,
    16 tests. Moves after P0.4 has a week of use on CRs.
 

@@ -75,7 +75,7 @@
       canonical: "A catalog, with names as each issuer publishes them.",
       source: "kb/it_ai_credential_catalog.json",
       where: "kb/it_ai_credential_catalog.json",
-      caption: "Industry credentials from the credential catalog. Issuer skill text is shown only when the catalog or library/adopt/credential_skills.json stores it.",
+      caption: "Industry credentials from the credential catalog. Issuer skill text is shown only when the catalog or library/adopt/credential_skills.json stores it. The ASE automotive certifications colleges use in MAP are listed too; open one to see which colleges list credit for it, which likely match, and how to ask.",
       relies: "Matching a credential's skills to courses, linking credentials to MAP exhibits, the articulations CPL Pathways suggests a college adopt, and lining credentials up with workforce certifications."
     },
     programs: {
@@ -781,7 +781,8 @@
   function loadCredentials() {
     return Promise.all([
       getJSON("kb/it_ai_credential_catalog.json"),
-      getJSON("library/adopt/credential_skills.json").catch(function () { return { skills: {} }; })
+      getJSON("library/adopt/credential_skills.json").catch(function () { return { skills: {} }; }),
+      aseRows()
     ]).then(function (pair) {
       var cat = pair[0] || {}, extra = (pair[1] && pair[1].skills) || {};
       var rows = (cat.credentials || []).map(function (c) {
@@ -807,8 +808,43 @@
           ])
         };
       });
+      rows = rows.concat(pair[2]);
       return { rows: rows, total: rows.length };
     });
+  }
+  /* The ASE titles colleges use in MAP, each a row whose sidebar shows every college's credit state (Wave 2 item 8 folded
+     #commons/ase in here). They stand beside the catalog's own ASE tests, never matched to them: the two name the tests
+     differently, and a bundle (A4 + A5) has no catalog row. */
+  function loadAse() {
+    if (window.CPL_COMMONS_ASE || !(window.CPL_TABS && CPL_TABS.loadScript)) return Promise.resolve(window.CPL_COMMONS_ASE || null);
+    return new Promise(function (res) { CPL_TABS.loadScript("commons_ase.js", "CPL_COMMONS_ASE", function () { res(window.CPL_COMMONS_ASE || null); }); });
+  }
+  function aseRows() {
+    return loadAse().then(function (A) {
+      if (!A) throw new Error("commons_ase.js did not load");
+      return getJSON(A.FILES.related).then(function (rel) {
+        return A.titles(rel).map(function (t) {
+          return { title: t.title, statusRaw: "In the credential reference", code: "", also: t.issuer, ase: true, narrative: {},
+            fields: fieldsOf([["Issuer", t.issuer], ["Also known as", t.earlier.join("; ")]]) };
+        });
+      });
+    }).then(function (rows) { state.aseError = ""; return rows; }, function (e) {
+      state.aseError = "The ASE titles from the credential reference did not load (" + (e && e.message || e) + "). Reload the tab to try again.";
+      return [];
+    });
+  }
+  /* The credit section of an open ASE row. Its files (about 7 MB) are read once, on the first ASE row opened. */
+  function aseBlock(row) {
+    var box = el("div", { "data-ase": "" }, [el("p", { class: "ccl-dd ccl-empty", role: "status", text: "Reading each college's credit…" })]);
+    var A = window.CPL_COMMONS_ASE;
+    A.ready().then(function (M) {
+      box.textContent = "";
+      box.appendChild(A.section(M, row.title) || el("p", { class: "ccl-dd ccl-empty", text: "No credit record names this title." }));
+    }, function (e) {
+      box.textContent = "";
+      box.appendChild(el("p", { class: "ccl-dd ccl-empty", role: "status", text: "Each college's credit could not be read (" + (e && e.message || e) + "). Open the row again to retry." }));
+    });
+    return box;
   }
 
   function programRow(r) {
@@ -1053,7 +1089,12 @@
       var k = keys.shift();
       if (!k) return;
       if (bagFor(k).ready || bagFor(k).loading) return next();
-      loadTab(k, false).then(function () { if (state.host) paintTabs(); next(); }, next);
+      loadTab(k, false).then(function () {
+        if (state.host) paintTabs();
+        /* The person reached this list while it was still loading here: draw it now, on the row its address names. */
+        if (state.host && state.tab === k) openWords().then(paint);
+        next();
+      }, next);
     })();
   }
   function paintTabs() {
@@ -1292,7 +1333,26 @@
     } catch (e) { location.hash = next; }
     if (state.noted) state.noted(next);
   }
-  function address() { return "commons/lists/" + (state.tab || "subjects"); }
+  function address() { return "commons/lists/" + (state.tab || "subjects") + (state.words ? "/" + encodeURIComponent(state.words) : ""); }
+  /* #commons/lists/<tab>/<words> puts the words in Find, and opens the row they name when one does. An older ASE title
+     is read as the title it became. The words last while the address does; a tab press or a typed Find drops them. */
+  function openWords() {
+    var tab = state.tab, words = state.words;
+    if (!words) return Promise.resolve();
+    var rows = bagFor(tab).rows;
+    function named(t) { return rows.filter(function (r) { return esc(r.title) === t; })[0]; }
+    function open(row) { state.words = state.query = esc(row.title); state.picked[tab] = rowKey(tab, row); }
+    if (named(words)) { open(named(words)); return Promise.resolve(); }
+    var A = window.CPL_COMMONS_ASE;
+    if (tab !== "credentials" || !A) return Promise.resolve();
+    return A.liveTitle(words, rows.filter(function (r) { return r.ase; }).map(function (r) { return r.title; })).then(function (now) {
+      if (state.words !== words || now === words || !named(now)) return;
+      open(named(now));
+      var h = "#" + address();
+      try { if (window.history && history.replaceState) history.replaceState(null, "", h); } catch (e) { /* the row still opens */ }
+      if (state.noted) state.noted(h);
+    });
+  }
 
   function statusCounts(rows) {
     var c = { Curated: 0, "Not curated": 0 };
@@ -1420,7 +1480,7 @@
       b.appendChild(el("span", { class: "ccl-pill", text: tabCount(key) }));
       b.addEventListener("click", function () {
         state.tab = key;
-        state.query = "";
+        state.query = state.words = "";
         state.statusFilter = "all";
         state.college = "all";
         state.subject = "all";
@@ -1442,6 +1502,7 @@
     cap.appendChild(glossaryNode(meta.caption));
     panel.appendChild(cap);
     if (bag.error) panel.appendChild(el("p", { class: "ccl-err", role: "status", text: bag.error }));
+    if (tab === "credentials" && state.aseError) panel.appendChild(el("p", { class: "ccl-err", role: "status", text: state.aseError }));
     if (!bag.ready) panel.appendChild(el("p", { class: "ccl-cap", text: bag.loading ? "Reading this list…" : "This list has not loaded." }));
 
     var rowsAll = shownRows();
@@ -1457,6 +1518,7 @@
     var find = el("input", { class: "ccl-find", type: "search", value: state.query, "aria-label": "Find in " + meta.label, placeholder: "Find in " + meta.label.toLowerCase() });
     find.addEventListener("input", function () {
       state.query = find.value;
+      state.words = "";
       state.visible = PAGE;
       var pos = find.selectionStart;
       var refocus = function () {
@@ -2289,13 +2351,14 @@
     if (selected.primary) addItem("Primary subject", selected.primary);
     if (tab === "subjects" && selected.note) addItem("Note", selected.note);
     if (selected.secondary) addItem("Secondary subjects", selected.secondary);
-    narrativeBlocks(selected).forEach(function (n) { body2.appendChild(n); });
+    if (selected.ase) addItem("Credit at each college", "", aseBlock(selected));
+    else narrativeBlocks(selected).forEach(function (n) { body2.appendChild(n); });
     (selected.fields || []).forEach(function (f) {
       if (f.label === "Reviewed by" || /email/i.test(f.label)) return;
       addItem(f.label, f.value);
     });
     addItem("Official list", meta.canonical);
-    addItem("Source", meta.source);
+    addItem("Source", selected.ase ? "kb/exhibits_related.json, the credential reference's titles" : meta.source);
     addItem("What depends on this list", meta.relies);
     if (selected.basis && selected.basis.length) {
       var bnode = el("div");
@@ -2308,11 +2371,15 @@
 
   function boot(root, tab, opts) {
     state.host = root;
+    root.removeAttribute("style");   // the "Loading" placeholder's own look: a dashed frame and centered text
     state.noted = opts && opts.noted;
-    var next = (tab || "subjects").split("/")[0];
-    if (TABS.indexOf(next) < 0) next = "subjects";
-    var changed = state.tab !== next;
+    var parts = (tab || "subjects").split("/"), next = parts[0], words = parts.slice(1).join("/");
+    if (TABS.indexOf(next) < 0) { next = "subjects"; words = ""; }
+    var changed = state.tab !== next || (!!SERVER[next] && !!words && words !== state.query);
+    if (state.tab !== next && !words) state.query = "";
     state.tab = next;
+    state.words = words;
+    if (words) { state.query = words; state.statusFilter = "all"; state.curateOpen = false; state.visible = PAGE; delete state.picked[next]; }
     if (!session()) {
       root.textContent = "";
       var gate = el("div", { class: "ccl", "data-ccl-root": "1" });
@@ -2332,10 +2399,8 @@
     if (FILTERS[state.tab] && !state.colleges) loadColleges().then(function () { if (state.host) paint(); });
     if (!state.subjCodes && FILTERS[state.tab]) loadSubjects().catch(function () { return null; });
     var bag = bagFor(state.tab);
-    if (!bag.ready || changed) return loadTab(state.tab, false).then(function () { paint(); prefetchCounts(); return true; });
-    paint();
-    prefetchCounts();
-    return Promise.resolve(true);
+    if (!bag.ready || changed) return loadTab(state.tab, false).then(openWords).then(function () { paint(); prefetchCounts(); return true; });
+    return openWords().then(function () { paint(); prefetchCounts(); return true; });
   }
 
   window.addEventListener("cpl-team-pass-unlocked", function () {
