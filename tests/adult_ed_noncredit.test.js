@@ -239,6 +239,40 @@ t("an Approved COCI noncredit program is listed and its page row joins it (Mt. S
     console.log("ok  Accounting for Quickbooks lists ACCT 463 through ACCT 163 with Send a student; " + chips.length + " of " + cab.length + " Cabrillo programs");
     pass++;
   }
+  // Quick Adopt queue (Sam, 2026-12-21, S856): one row per credential, no Region column; the region dropdown narrows
+  // the rows, and could adopt reads the Exhibits tab's list (kb/_build_adult_ed_could_adopt.py), so CNA names colleges.
+  {
+    seg.value = ""; seg.dispatchEvent(new w.Event("change"));
+    const sel = d.getElementById("region");
+    sel.value = ""; sel.dispatchEvent(new w.Event("change"));
+    w.location.hash = "#adopt"; w.dispatchEvent(new w.HashChangeEvent("hashchange"));
+    const heads = [...d.querySelectorAll(".qt thead th")].map((th) => th.textContent.trim());
+    assert.ok(!heads.includes("Region"), "the queue still has a Region column: " + heads.join(" | "));
+    assert.strictEqual(d.querySelectorAll(".qt colgroup col").length, heads.length, "the colgroup does not match the columns");
+    const more = d.querySelector('[data-qmore]'); if (more) more.click();
+    const ids = () => [...d.querySelectorAll(".qt tbody tr")].map((tr) => tr.querySelector("button[data-qfam]").dataset.qfam);
+    const all = ids();
+    assert.strictEqual(new Set(all).size, all.length, "a credential shows more than once in the queue");
+    const cna = core.fams.find((x) => x.id === "certified-nursing-assistant-cna");
+    assert.ok(cna.potential.length >= 10, "CNA lists " + cna.potential.length + " colleges that could adopt it");
+    const cnaRow = [...d.querySelectorAll(".qt tbody tr")].find((tr) => tr.querySelector('button[data-qfam="' + cna.id + '"]'));
+    assert.ok(cnaRow && !/None listed/.test(cnaRow.children[4].textContent), "the CNA row names no college that could adopt it");
+    const reg = cna.potential[0][1];
+    sel.value = reg; sel.dispatchEvent(new w.Event("change"));
+    const inReg = ids();
+    assert.ok(inReg.length && inReg.length <= all.length && new Set(inReg).size === inReg.length, "the region dropdown does not narrow the queue");
+    const cnaReg = [...d.querySelectorAll(".qt tbody tr")].find((tr) => tr.querySelector('button[data-qfam="' + cna.id + '"]'));
+    const want = cna.potential.filter((p) => p[1] === reg).map((p) => p[0]);
+    for (const n of want) assert.ok(cnaReg.children[4].textContent.includes(n), n + " is missing from CNA in " + reg);
+    for (const p of cna.potential.filter((p) => p[1] !== reg)) assert.ok(!cnaReg.children[4].textContent.includes(p[0] + ","), p[0] + " shows outside its region");
+    // the hero's figures count the loaded data
+    const pairs = new Set();
+    core.fams.forEach((f) => (f.credit || []).concat(f.potential || []).forEach((c) => pairs.add(f.id + "|" + c[0])));
+    assert.strictEqual(d.getElementById("fact-pairs").textContent, pairs.size.toLocaleString("en-US"), "the pairings figure is typed in");
+    sel.value = ""; sel.dispatchEvent(new w.Event("change"));
+    console.log("ok  the queue shows each of " + all.length + " credentials once; " + reg + " narrows it to " + inReg.length + "; CNA could adopt at " + cna.potential.length);
+    pass++;
+  }
   console.log(pass + " passed");
   w.close();
 })().catch((e) => { console.error(e); process.exit(1); });

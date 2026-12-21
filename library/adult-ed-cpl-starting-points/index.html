@@ -121,7 +121,7 @@ th{position:sticky;top:0}th{padding-right:1rem!important}
 .colgrip:hover{border-right-color:var(--link)}.colgrip:focus-visible{border-right-color:var(--link);outline:2px solid var(--accent);outline-offset:-2px}
 .bbar table,.qt{min-width:100%}
 #side[hidden],#bars[hidden]{display:none!important}
-.qwrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:var(--surface)}.qt td,.qt th{padding:8px 10px}
+.qt details.more{display:block;margin-top:4px}.qt details.more summary{display:inline-block;cursor:pointer;text-decoration:underline;color:var(--link,inherit);min-height:24px;line-height:24px}.qwrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:var(--surface)}.qt td,.qt th{padding:8px 10px}
 ol.nlist{list-style:decimal;padding-left:1.6rem}ol.nlist li{display:list-item}ol.nlist .rowbtn{vertical-align:top}.bbar .head > .close{margin-left:auto}ol.nlist li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
 .fig{font:inherit;background:none;border:0;padding:0;color:var(--link);cursor:pointer;text-decoration:underline;text-underline-offset:2px;min-height:24px;min-width:24px;text-align:center}.fig b{color:inherit}
 .rowbtn{font:inherit;background:none;border:0;padding:0;color:var(--link);cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:2px;min-height:24px;min-width:24px}
@@ -165,9 +165,9 @@ th{font-weight:700;font-size:.82rem;color:var(--heading);background:var(--surfac
 <div class="fact"><b>1,550</b><span>noncredit programs</span></div>
 <div class="fact"><b>64</b><span>noncredit programs with CPL</span></div>
 <div class="fact"><b>667</b><span>prepare for an industry certification or license, at 140 schools</span></div>
-<a class="fact" href="#adopt"><b>452</b><span>pairings of a credential with a college that gives credit or could adopt it</span></a><a class="fact" href="#browse"><b>27</b><span>credentials with CPL at colleges</span></a>
-<a class="fact" href="#precedent"><b>12</b><span>credentials only one college gives credit for so far</span></a>
-<a class="fact" href="#build"><b>29</b><span>credentials no college gives credit for yet</span></a>
+<a class="fact" href="#adopt"><b id="fact-pairs">452</b><span>pairings of a credential with a college that gives credit or could adopt it</span></a><a class="fact" href="#browse"><b id="fact-adopt">27</b><span>credentials with CPL at colleges</span></a>
+<a class="fact" href="#precedent"><b id="fact-thin">12</b><span>credentials only one college gives credit for so far</span></a>
+<a class="fact" href="#build"><b id="fact-build">29</b><span>credentials no college gives credit for yet</span></a>
 </div>
 <div class="picker"><span class="pk pk-q"><label for="q">Search programs and credentials</label><input id="q" type="search" placeholder="CompTIA, phlebotomy, Part 107, a school" autocomplete="off"></span><span class="pk"><label for="region">Pick a Strong Workforce region</label><select id="region"><option value="">All of California</option></select></span><span class="pk"><label for="sector">Pick an occupation group</label><select id="sector"><option value="">All occupation groups</option></select></span><span class="pk"><label for="site">Pick a training site</label><select id="site"><option value="">All training sites</option></select></span><span class="pk"><label for="seg">Pick who teaches it</label><select id="seg"><option value="">Every provider</option><option value="ae">Adult schools</option><option value="rop">ROPs and county offices</option><option value="nc">College noncredit</option></select></span><span class="pk"><label for="kind">Pick what the program prepares for</label><select id="kind"><option value="">Any program</option><option value="certlic">A certification or license</option></select></span><span class="note" id="rnote"></span></div>
 </div></section>
@@ -306,6 +306,10 @@ var F=D.fams, T=D.totals;
 var CAT="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/";
 var TABS=[["adopt","Adopt now"],["browse","Browse by credential"],["precedent","Adopt from one college"],["build","Build first"],["commons","Join the Commons"],["ask","Ask partners"],["method","Read the method"]];
 var STATUS={browse:"adopt",precedent:"thin",build:"build"};
+// the linked figures count the data the page loads, never a typed-in number
+(function(){var pairs={},st={};F.forEach(function(f){(f.credit||[]).concat(f.potential||[]).forEach(function(c){pairs[f.id+"|"+c[0]]=1});st[f.status]=(st[f.status]||0)+1});
+ function put(id,n){var e=document.getElementById(id);if(e)e.textContent=Number(n||0).toLocaleString("en-US")}
+ put("fact-pairs",Object.keys(pairs).length);put("fact-adopt",st.adopt);put("fact-thin",st.thin);put("fact-build",st.build)})();
 var TIER={"1":"Occupational program of study","2":"Targeted occupational training","3":"Occupation-focused preparation","4":"General workforce skills"};
 var INTRO={
  browse:"Two or more colleges award credit for each of these in MAP. Request Quick Adopt asks a college near the school to adopt one, with no MAP sign-in. Click a name or a number to list it below, then a row for its details.",
@@ -379,35 +383,40 @@ function cards(k){
 
 var QSHOW=100;
 function queueRows(){
- // one row per credential and region: the colleges there that give credit, and those that could adopt
+ // one row per credential: the colleges that give credit and those that could adopt, statewide or in the region the dropdown picks
  var g={},siteReg='';if(state.site)F.forEach(function(f){f.schools.forEach(function(s){if(s.name===state.site)siteReg=s.region})});
+ var reg=R()||siteReg;
  F.forEach(function(f){if(!famOK(f))return;
   (f.credit||[]).map(function(c){return [c[0],c[1],null,c[2]]}).concat(f.potential||[]).forEach(function(p){
-   var reg=p[1];if(!reg||(R()&&reg!==R())||(siteReg&&reg!==siteReg))return;
-   var key=f.id+'|'+reg,row=g[key];
+   if(!p[1]||(reg&&p[1]!==reg))return;
+   var row=g[f.id];
    if(!row){var lr=L(f,reg),near=lr.schools.length;if((state.sector||state.site||state.kind||state.seg||state.q)&&!lr.all.length)return;
-    var bi=-1;f.builders.forEach(function(b,i){if(bi<0&&b[1]===reg)bi=i});if(bi<0&&p[2]){var t=p[2][0];f.builders.forEach(function(b,i){if(bi<0&&b[3]===t)bi=i})}if(bi<0)bi=0;
-    row=g[key]={f:f,region:reg,near:near,nc:lr.cc.length,gives:[],could:[],bi:bi,same:f.builders[bi]&&f.builders[bi][1]===reg}}
+    var bi=reg?nearestBi(f,reg,p[2]&&p[2][0]):0;
+    row=g[f.id]={f:f,region:reg,near:near,nc:lr.cc.length,gives:[],could:[],bi:bi,same:!!(reg&&f.builders[bi]&&f.builders[bi][1]===reg)}}
    if(p[2]===null){if(!row.gives.some(function(x){return x[0]===p[0]}))row.gives.push([p[0],p[3]])}
    else if(row.could.indexOf(p[0])<0&&!row.gives.some(function(x){return x[0]===p[0]}))row.could.push(p[0]);
   })});
  var rows=Object.keys(g).map(function(k){return g[k]});
  rows.forEach(function(r){r.gives.sort(function(a,b){return a[0].localeCompare(b[0])});r.could.sort()});
- rows.sort(function(a,b){return (b.near+b.nc)-(a.near+a.nc)||a.f.name.localeCompare(b.f.name)||a.region.localeCompare(b.region)});
+ rows.sort(function(a,b){return (b.near+b.nc)-(a.near+a.nc)||a.f.name.localeCompare(b.f.name)});
  return rows;
 }
+// a long list shows its first names and folds the rest, so a statewide row stays readable
+var QNAMES=8;
+function names(list,word){if(list.length<=QNAMES)return list.join(', ');
+ return list.slice(0,QNAMES).join(', ')+'<details class="more"><summary>and '+(list.length-QNAMES)+' more<span class="sr"> '+word+'</span></summary>'+list.slice(QNAMES).join(', ')+'</details>'}
 function filt(){var t=[];if(R())t.push(esc(R()));if(state.sector)t.push(esc(SOC[state.sector]||state.sector)+' occupations');if(state.site)t.push('near '+esc(state.site));if(state.kind)t.push('programs that prepare for a certification or license');if(state.seg)t.push(({ae:'adult schools',rop:'ROPs and county offices',nc:'college noncredit'})[state.seg]);if(state.q)t.push('matching “'+esc(state.q)+'”');return t.length?' for '+t.join(', '):''}
 function queue(){
  var rows=queueRows(),n=rows.length,shown=rows.slice(0,QSHOW);
  var fams={},ng=0,nc=0;rows.forEach(function(r){fams[r.f.id]=1;ng+=r.gives.length;nc+=r.could.length});
- var h='<p>One row per credential and region. Get credit at names the colleges there where a completer can bring the credential for credit now; click one to see its exhibit. Could adopt names the colleges that teach a course under the same common course identity (M-ID) as a course the exhibit is articulated to; the exhibit to adopt opens the card to request with Quick Adopt. Schools nearby are adult schools, ROPs and county offices in the region; noncredit nearby counts the colleges there that teach toward the credential in noncredit.</p>';
- var nf=Object.keys(fams).length;h+='<p class="nums"><b>'+n+'</b> '+plural(n,'row')+' across <b>'+nf+'</b> '+plural(nf,'credential')+filt()+': '+ng+' '+plural(ng,'college')+(ng===1?' gives':' give')+' credit, '+nc+' could adopt. Most schools and noncredit colleges nearby first.</p>';
- if(!n)return h+'<p class="note">No pairings match the filters.</p>';
- h+='<div class="qwrap" role="region" aria-label="Quick Adopt queue" tabindex="0"><table class="qt"><colgroup><col style="width:22%"><col style="width:10%"><col style="width:8%"><col style="width:9%"><col style="width:15%"><col style="width:16%"><col></colgroup><thead><tr><th scope="col">Credential</th><th scope="col">Region</th><th scope="col">Schools nearby</th><th scope="col">Noncredit nearby</th><th scope="col">Get credit at</th><th scope="col">Could adopt</th><th scope="col">Exhibit to adopt</th></tr></thead><tbody>'+
+ var h='<p>One row per credential. Pick a region above to narrow each row to that region. Get credit at names the colleges where a completer can bring the credential for credit now; click one to see its exhibit. Could adopt names the colleges that teach a course under the same common course identity (M-ID) as a course the exhibit is articulated to; the exhibit to adopt opens the card to request with Quick Adopt. Schools nearby are adult schools, ROPs and county offices (in the region, when one is picked); noncredit nearby counts the colleges that teach toward the credential in noncredit.</p>';
+ var nf=Object.keys(fams).length;h+='<p class="nums"><b>'+nf+'</b> '+plural(nf,'credential')+filt()+': '+ng+' '+plural(ng,'college')+(ng===1?' gives':' give')+' credit, '+nc+' could adopt. Most schools and noncredit colleges nearby first.</p>';
+ if(!n)return h+'<p class="note">No credentials match the filters.</p>';
+ h+='<div class="qwrap" role="region" aria-label="Quick Adopt queue" tabindex="0"><table class="qt"><colgroup><col style="width:22%"><col style="width:9%"><col style="width:9%"><col style="width:20%"><col style="width:22%"><col></colgroup><thead><tr><th scope="col">Credential</th><th scope="col">Schools nearby</th><th scope="col">Noncredit nearby</th><th scope="col">Get credit at</th><th scope="col">Could adopt</th><th scope="col">Exhibit to adopt</th></tr></thead><tbody>'+
  shown.map(function(r){var b=r.f.builders[r.bi];
-  return '<tr><td><span class="credcell"><button class="rowbtn" data-qfam="'+r.f.id+'">'+esc(r.f.name)+'</button>'+cplChip(r.f,r.region)+'</span></td><td>'+esc(r.region)+'</td><td>'+(r.near?'<button class="fig" data-qfam="'+r.f.id+'" data-qreg="'+esc(r.region)+'"><b>'+r.near+'</b></button>':'0')+'</td><td>'+(r.nc?'<button class="fig" data-qfam="'+r.f.id+'" data-qreg="'+esc(r.region)+'" data-qlist="cc"><b>'+r.nc+'</b></button>':'0')+'</td>'+
-  '<td>'+(r.gives.length?r.gives.map(function(x){return '<button class="rowbtn" data-qfam="'+r.f.id+'" data-qb="'+x[1]+'">'+esc(x[0])+'</button>'}).join(', '):'<span class="sub">None yet</span>')+'</td>'+
-  '<td>'+(r.could.length?esc(r.could.join(', ')):'<span class="sub">None listed</span>')+'</td>'+
+  return '<tr><td><span class="credcell"><button class="rowbtn" data-qfam="'+r.f.id+'">'+esc(r.f.name)+'</button>'+cplChip(r.f,r.region)+'</span></td><td>'+(r.near?'<button class="fig" data-qfam="'+r.f.id+'" data-qreg="'+esc(r.region)+'"><b>'+r.near+'</b></button>':'0')+'</td><td>'+(r.nc?'<button class="fig" data-qfam="'+r.f.id+'" data-qreg="'+esc(r.region)+'" data-qlist="cc"><b>'+r.nc+'</b></button>':'0')+'</td>'+
+  '<td>'+(r.gives.length?names(r.gives.map(function(x){return '<button class="rowbtn" data-qfam="'+r.f.id+'" data-qb="'+x[1]+'">'+esc(x[0])+'</button>'}),'that give credit for '+esc(r.f.name)):'<span class="sub">None yet</span>')+'</td>'+
+  '<td>'+(r.could.length?names(r.could.map(esc),'that could adopt '+esc(r.f.name)):'<span class="sub">None listed</span>')+'</td>'+
   '<td>'+(r.could.length&&b?'<button class="rowbtn" data-qfam="'+r.f.id+'" data-qb="'+r.bi+'">'+esc(b[3])+'</button><span class="sub"> '+esc(short(b[0]))+(r.same?', same region':'')+'</span>':'<span class="sub">Not needed</span>')+'</td></tr>'}).join('')+'</tbody></table></div>';
  if(n>QSHOW)h+='<button class="close" data-qmore="1">Show all '+n+'</button>';
  return h;
@@ -679,7 +688,7 @@ fetch('caep_core.json').then(function(r){return r.json()}).then(start).catch(fun
 
 </script>
 <!-- cpl-library-check: one line from this piece's own accessibility check record (scripts/library_check.py) -->
-<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,inherit);text-decoration:underline}</style><p>Accessibility: WCAG 2.1 AA and Section 508, checked Dec 3, 2026, <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adult-ed-cpl-starting-points/accessibility/20261204-044955Z.txt">report linked</a>.</p></div>
+<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,inherit);text-decoration:underline}</style><p>Accessibility: Not yet certified.</p></div>
 <!-- /cpl-library-check -->
 <!-- Ask Sierra: a chip in the bottom-right corner opens Sierra in a side bar, as on the CPL Library. -->
 <script src="../../sierra/sidebar.js" defer></script>
