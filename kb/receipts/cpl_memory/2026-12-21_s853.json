@@ -1,0 +1,15 @@
+{
+ "what": "cpl_memory rows for S853 (Sky 853, a scheduled run, 2026-12-21): one decision and one pitfall (proposed), insert-only in one execute_sql call.",
+ "written_at": "2026-12-21",
+ "row_count": 2,
+ "slugs": [
+  "d-outline-index-keeps-decimal-codes-mark-s853",
+  "p-normalizer-default-change-needs-every-builder-marked-s853"
+ ],
+ "ids": [
+  "b3994f80-9717-49cb-8295-a400fce4c10f",
+  "031a5891-9c8d-4274-908b-5ae1b90c763f"
+ ],
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('d-outline-index-keeps-decimal-codes-mark-s853','p-normalizer-default-change-needs-every-builder-marked-s853')); delete from public.cpl_memory where slug in ('d-outline-index-keeps-decimal-codes-mark-s853','p-normalizer-default-change-needs-every-builder-marked-s853');",
+ "live_select": "the call's third statement named the two ids and slugs above, each with one create row in cpl_memory_log (2026-12-21, about 11:35Z)"
+}
