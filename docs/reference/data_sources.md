@@ -1,7 +1,7 @@
 ---
 title: "Data sources: the register of datasets that could fill a Commons gap"
 created: 2026-11-04
-updated: 2026-12-16
+updated: 2026-12-21
 tags: [reference, commons, data-sources, wishlist, procedures]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -54,6 +54,7 @@ at least once), Scheduled (read on a routine). An entry states its current stage
 | WestEd | Asked | Courses, Subjects, Programs | The partner exchange's seed, with Malone |
 | PPM, the Program Pathways Mapper | Assessed; framed in a sketch (S745) | Programs | Send Craig Hayward's request (draft in the S745 vault note) |
 | ASSIST | Assessed; read plan on `claude/assist-capture` (S745); keys need an institutional API key | Courses, Programs | Send the ASSIST request (draft in the S745 vault note); measure the second-signal yield on public agreements |
+| The CAEP noncredit inventory | Assessed; matched rows held, the full workbook not on file (S860) | Credentials, Exhibits, learning partner offerings | The 2026-11-23 workbook from Sam, then a build that files every row |
 | CVC, the California Virtual Campus | Assessed (S745) | Courses, Programs | Send Jory Hadsell's request (draft in the S745 vault note); the sketch waits on Sam's saved search |
 | Common Cloud Data Platform | Assessed; the January 2026 report names its four lakes and its deliverables | Courses, Programs, CPL counts | Ask the AI Strategy and Digital Transformation Division whether COBI or MAP can be a Deliverable 4 integration; draft a note for the lead |
 | Common Cloud: the Ellucian Insights lake (each district) | Found | Courses, Programs | Ask for a course, section and program view per district, no student records |
@@ -322,6 +323,21 @@ CVC's College filter, read 2026-12-15; Calbright, North Orange Continuing Educat
 Education are not in the filter). A harvest was deliberately not built: nothing is stored. Connection: none needed;
 `search.cvc.edu` is on the Default cloud environment's allowed hosts (Sam approved, 2026-12-15). Lane:
 [`my-college-action-page`](lanes/my-college-action-page.md).
+
+### The CAEP noncredit inventory
+Handed over by Sam for the meeting of 2026-11-25 with the CDE Adult Education Office and LWDA (S735); registered by S860,
+2026-12-21. Holder: the California Adult Education Program (CAEP). What it holds: 5,332 program records, 3,782 from adult
+schools and 1,550 from colleges, at 190 institutions in 72 consortia, each with the program's title, county, region,
+consortium, credential named, CIP and training site (the page's own totals, as of its 2026-11-23 export). It is the one
+list we hold of what learning partners teach outside a college. **What is on file:** the rows matched to a credential
+alone, 1,675 rows of 1,537 programs at 256 schools and colleges, inside
+`library/adult-ed-cpl-starting-points/caep_core.json`. The workbook
+(`2026-11-23-noncredit-inventory-ae-cc-export.xlsx`) was never committed: S860 looked in the three repositories and the
+connected Google Drive and found no copy, so the 615 adult school programs with no credential match cannot be listed or
+rebuilt. Plug-in: a learning partner offerings collection in the Commons, beside each college's own noncredit programs;
+it would feed the Credentials list (which partner prepares for which credential) and the Exhibits list (which partner's
+program could carry credit). Connection: the workbook from Sam, then one build that files every row with its match and a
+0-100 confidence; a new export replaces it by date. Lane: [`nc-learning-partners`](lanes/nc-learning-partners.md).
 
 ### WestEd's environmental scan of datasets and connections
 Sam, 2026-11-04 (S573): *"west ed has a whole environmental scan of datasets and connections I need to feed to you."*
