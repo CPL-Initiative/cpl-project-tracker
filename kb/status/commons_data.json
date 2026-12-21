@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "written_at": "2026-12-21T10:39:42Z",
+  "written_at": "2026-12-21T12:00:27Z",
   "sources": {
     "universe": "kb/college_identity/2026-11-10/crosswalk.json",
     "harvest": "kb/program_requirements_college/<slug>/",
@@ -14770,8 +14770,8 @@
       "census_set_aside": 3,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 907 of 1012 Active-program courses, 105 left (live count 2026-12-21T08:05:35Z); no reread to offer: the census's riohondo.curriqunet.com outline printed no SLO heading",
-        "runnable": false
+        "why": "loaded: SLOs on 907 of 1012 Active-program courses, 105 left (live count 2026-12-21T08:05:35Z)",
+        "runnable": true
       }
     },
     {

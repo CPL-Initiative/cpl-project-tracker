@@ -2,13 +2,13 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 329,
-    "frees": 27333,
+    "rows": 328,
+    "frees": 27469,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 16,
-      "courses": 27333,
+      "courses": 27469,
       "credentials": 846,
       "other": 6227,
       "programs": 2509
@@ -24,7 +24,7 @@
       },
       "outline_source": {
         "rows": 18,
-        "frees": 12930
+        "frees": 13171
       },
       "programs_source_stale": {
         "rows": 1,
@@ -47,8 +47,8 @@
         "frees": 707
       },
       "outline_reread": {
-        "rows": 57,
-        "frees": 7101
+        "rows": 56,
+        "frees": 6996
       },
       "credentials_review": {
         "rows": 9,
@@ -807,6 +807,34 @@
     },
     {
       "kind": "outline_source",
+      "college": "Skyline College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "the census found no course outline system",
+      "found_on": "2026-12-20",
+      "path_state": "none_found",
+      "frees": {
+        "n": 679,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+      "recheck_on": "2026-12-27",
+      "owner": "COBI (the source hunt: nothing public found yet)",
+      "pillar": "Collect",
+      "examples": [
+        "ACTG 100",
+        "ACTG 121",
+        "ACTG 131"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_source|Skyline College"
+    },
+    {
+      "kind": "outline_source",
       "college": "Ohlone College",
       "source": "Course outlines (SLOs and objectives)",
       "reason": "the census recorded unreached at www.curricunet.com",
@@ -883,7 +911,7 @@
       "found_on": "2026-12-20",
       "path_state": "none_found",
       "frees": {
-        "n": 581,
+        "n": 588,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
@@ -932,13 +960,13 @@
     },
     {
       "kind": "outline_source",
-      "college": "Skyline College",
+      "college": "Cañada College",
       "source": "Course outlines (SLOs and objectives)",
       "reason": "the census found no course outline system",
       "found_on": "2026-12-20",
       "path_state": "none_found",
       "frees": {
-        "n": 566,
+        "n": 563,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
@@ -956,14 +984,14 @@
         "Needs a sign-in",
         "No source"
       ],
-      "key": "outline_source|Skyline College"
+      "key": "outline_source|Cañada College"
     },
     {
       "kind": "outline_source_found",
       "college": "Imperial Valley College",
       "source": "Course outlines, https://imperial.simplesyllabus.com (tenant probe, Courses Dec 8) ; https://imperial.curriqunet.com/ (census)",
       "reason": "a source was found (syllabus) and is not loaded yet",
-      "found_on": "2026-12-20",
+      "found_on": "2026-12-21",
       "evidence": [
         "kb/reference/college_collection_paths/gaps.md",
         "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
@@ -975,8 +1003,8 @@
       },
       "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
       "recheck_on": "2027-01-03",
-      "recheck_was": "2026-12-27",
-      "recheck_cause": "outcome not recorded: a source was found (as of 2026-12-20) and is not loaded; nothing opens its load on a schedule, so COBI's load PR under issue #4455 moves it",
+      "recheck_was": "2026-12-28",
+      "recheck_cause": "outcome not recorded: a source was found (as of 2026-12-21) and is not loaded; nothing opens its load on a schedule, so COBI's load PR under issue #4455 moves it",
       "owner": "COBI (load PR)",
       "pillar": "Collect",
       "examples": [
@@ -1130,23 +1158,23 @@
     },
     {
       "kind": "outline_source",
-      "college": "Cañada College",
+      "college": "Yuba College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "the census found no course outline system",
+      "reason": "its eLumen catalog is not the catalog its harvest capture names",
       "found_on": "2026-12-20",
-      "path_state": "none_found",
+      "path_state": "unknown",
       "frees": {
-        "n": 479,
+        "n": 503,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
       "recheck_on": "2026-12-27",
-      "owner": "COBI (the source hunt: nothing public found yet)",
+      "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
-        "ACTG 100",
-        "ACTG 121",
-        "ACTG 131"
+        "ACCT 10",
+        "ACCT 10A",
+        "ACCT 11"
       ],
       "actions": [
         "Paste a URL",
@@ -1154,21 +1182,21 @@
         "Needs a sign-in",
         "No source"
       ],
-      "key": "outline_source|Cañada College"
+      "key": "outline_source|Yuba College"
     },
     {
       "kind": "outline_source",
       "college": "Madera College",
       "source": "Course outlines (SLOs and objectives)",
       "reason": "the census's madera.curriqunet.com outline printed no SLO heading",
-      "found_on": "2026-12-20",
+      "found_on": "2026-12-21",
       "path_state": "unknown",
       "frees": {
         "n": 478,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-      "recheck_on": "2026-12-27",
+      "recheck_on": "2026-12-28",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -1201,7 +1229,7 @@
       "examples": [
         "ADED 721",
         "ADED 730",
-        "ADED 731"
+        "ADED 731.1"
       ],
       "actions": [
         "Paste a URL",
@@ -1210,34 +1238,6 @@
         "No source"
       ],
       "key": "outline_reread|Santa Rosa Junior College"
-    },
-    {
-      "kind": "outline_source",
-      "college": "Yuba College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "its eLumen catalog is not the catalog its harvest capture names",
-      "found_on": "2026-12-20",
-      "path_state": "unknown",
-      "frees": {
-        "n": 466,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-      "recheck_on": "2026-12-27",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ACCT 10",
-        "ACCT 10A",
-        "ACCT 11"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_source|Yuba College"
     },
     {
       "area": "credentials",
@@ -1874,13 +1874,13 @@
       "college": "Fresno City College",
       "source": "Course outlines (SLOs and objectives)",
       "reason": "SLOs are loaded with courses left, and the census's fresno.curriqunet.com outline printed no SLO heading",
-      "found_on": "2026-12-20",
+      "found_on": "2026-12-21",
       "frees": {
         "n": 233,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-27",
+      "recheck_on": "2026-12-28",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -2109,13 +2109,13 @@
       "college": "Chaffey College",
       "source": "Course outlines (SLOs and objectives)",
       "reason": "SLOs are loaded with courses left, and the census's chaffey.curriqunet.com outline printed no SLO heading",
-      "found_on": "2026-12-20",
+      "found_on": "2026-12-21",
       "frees": {
         "n": 160,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-27",
+      "recheck_on": "2026-12-28",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -2444,13 +2444,13 @@
       "college": "Victor Valley College",
       "source": "Course outlines (SLOs and objectives)",
       "reason": "SLOs are loaded with courses left, and the census's victorvalley.curriqunet.com outline printed no SLO heading",
-      "found_on": "2026-12-20",
+      "found_on": "2026-12-21",
       "frees": {
         "n": 123,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2026-12-22",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -2469,9 +2469,9 @@
         {
           "key": "hunt-courses-victor-valley-decimal-codes-fold-in-index-s852",
           "source": "Live SELECT 2026-12-21T09:31:16Z (842 Active-program course keys, 719 with SLOs, 123 without); index kb/course_outline_index/index_49990609488.json; read 50213577983; the list kb/reports/victor_valley_active_courses_without_slos_2026-12-21.json",
-          "reason": "Victor Valley College's 123 Active-program courses without SLOs are named, each with its reason (125 printed codes). 25 codes fold into 12 index codes that hold two or more courses, because the reader's code pattern drops a decimal (AUTO 79.1 reads AUTO 79), and the read left all 12 unread with no line (41 courses sit under them; #5221 makes the read name them). 14 codes have an Active outline in the index that no read asked for, because no loaded program record names the code. 80 codes are a number the Dec 17 index holds no Active outline under (62 named by a record), 4 are common course numbers the index does not hold, and 2 read as a subject it does not hold. The census still reads the host's outline as printing no SLO heading, so the queue offers no reread (census 50770879303 retries it after #5214).",
+          "reason": "Victor Valley College's 123 Active-program courses without SLOs are named, each with its reason (125 printed codes). 25 codes fold into 12 index codes that hold two or more courses, because the reader's code pattern drops a decimal (AUTO 79.1 reads AUTO 79), and the read left all 12 unread with no line (41 courses sit under them; #5221 makes the read name them). 14 codes have an Active outline in the index that no read asked for, because no loaded program record names the code. 80 codes are a number the Dec 17 index holds no Active outline under (62 named by a record), 4 are common course numbers the index does not hold, and 2 read as a subject it does not hold. The census still reads the host's outline as printing no SLO heading, so the queue offers no reread (census 50770879303 retries it after #5214). S853 (2026-12-21): the index's code pattern now keeps a decimal number and a new index file carries decimal_codes; a filed index without the mark is read as before (the same asked and unread sets on all 41 filed indexes). Three filed indexes hold colleges whose records print decimal numbers and wait for a fresh index, then a new-only reread: Victor Valley (index 49990609488, 45 decimal record codes, 39 under a code holding two or more courses), Irvine Valley on saddleback.curriqunet.com (index 44908824732, 8 codes, 5 so held) and College of San Mateo's link list (index 48633002808, 91 codes). The second reader counted 23 College of San Mateo SLO rows from read 49139639721 filed under a whole-number code (AQUA 109, DANC 116) whose outline is the .1 course: the reread loads them again as AQUA 109.1, so the 23 folded rows are listed and retired on that load's receipt, with their before-values. Its exit stands as written and also waits on the Irvine Valley and College of San Mateo indexes, rereads and the 23-row retire.",
           "owner": "COBI (Courses)",
-          "recheck_on": "2026-12-23"
+          "recheck_on": "2026-12-22"
         }
       ]
     },
@@ -2539,19 +2539,19 @@
       "college": "Irvine Valley College",
       "source": "Course outlines (SLOs and objectives)",
       "reason": "SLOs are loaded with courses left, and the census's irvine.curriqunet.com outline printed no SLO heading",
-      "found_on": "2026-12-20",
+      "found_on": "2026-12-21",
       "frees": {
         "n": 106,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-27",
+      "recheck_on": "2026-12-28",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
-        "ACCT 112",
-        "ACCT 114",
-        "ACCT 1A"
+        "ACCT 112.1",
+        "ACCT 112.2",
+        "ACCT 114"
       ],
       "actions": [
         "Paste a URL",
@@ -2560,33 +2560,6 @@
         "No source"
       ],
       "key": "outline_reread|Irvine Valley College"
-    },
-    {
-      "kind": "outline_reread",
-      "college": "Rio Hondo College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and the census's riohondo.curriqunet.com outline printed no SLO heading",
-      "found_on": "2026-12-20",
-      "frees": {
-        "n": 105,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-27",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ACCT 100",
-        "ACCT 101",
-        "ACCT 101H"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|Rio Hondo College"
     },
     {
       "kind": "outline_reread",
@@ -3150,13 +3123,13 @@
       "college": "College of Alameda",
       "source": "Course outlines (SLOs and objectives)",
       "reason": "SLOs are loaded with courses left, and the census's coa.curriqunet.com outline printed no SLO heading",
-      "found_on": "2026-12-20",
+      "found_on": "2026-12-21",
       "frees": {
         "n": 52,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-27",
+      "recheck_on": "2026-12-28",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -4078,13 +4051,13 @@
       "college": "Berkeley City College",
       "source": "Course outlines (SLOs and objectives)",
       "reason": "SLOs are loaded with courses left, and the census's bcc.curriqunet.com outline printed no SLO heading",
-      "found_on": "2026-12-20",
+      "found_on": "2026-12-21",
       "frees": {
         "n": 26,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-27",
+      "recheck_on": "2026-12-28",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -4217,7 +4190,7 @@
       "college": "Butte College",
       "source": "Course outlines (SLOs and objectives)",
       "reason": "SLOs are loaded with courses left, and the census's butte.curriqunet.com outline printed no SLO heading",
-      "found_on": "2026-12-20",
+      "found_on": "2026-12-21",
       "frees": {
         "n": 23,
         "what": "courses"
@@ -4253,13 +4226,13 @@
       "college": "Chabot College",
       "source": "Course outlines (SLOs and objectives)",
       "reason": "SLOs are loaded with courses left, and the census's chabot.curriqunet.com outline printed no SLO heading",
-      "found_on": "2026-12-20",
+      "found_on": "2026-12-21",
       "frees": {
         "n": 23,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-27",
+      "recheck_on": "2026-12-28",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -4368,13 +4341,13 @@
       "college": "Merritt College",
       "source": "Course outlines (SLOs and objectives)",
       "reason": "SLOs are loaded with courses left, and the census's mc.curriqunet.com outline printed no SLO heading",
-      "found_on": "2026-12-20",
+      "found_on": "2026-12-21",
       "frees": {
         "n": 20,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-27",
+      "recheck_on": "2026-12-28",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -4890,7 +4863,7 @@
       "college": "Evergreen Valley College",
       "source": "Course outlines (SLOs and objectives)",
       "reason": "SLOs are loaded with courses left, and the census's evc.curriqunet.com outline printed no SLO heading",
-      "found_on": "2026-12-20",
+      "found_on": "2026-12-21",
       "frees": {
         "n": 13,
         "what": "courses"
