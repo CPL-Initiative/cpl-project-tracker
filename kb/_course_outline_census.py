@@ -447,6 +447,8 @@ PUBLIC_VERDICTS = ("outline_with_slos", "slos", "outline", "list_only")
 
 
 INDEX_TRIES = 3
+# The tries an indexed host gets are ranked so the best one is the row: a later course never lowers an earlier reading.
+_TRY_RANK = {"outline_with_slos": 4, "slos": 3, "outline": 2, "list_only": 1}
 
 
 def index_reports(url: str, index_dir: str | None = None, limit: int = INDEX_TRIES) -> tuple[list[str], str] | None:
@@ -534,14 +536,21 @@ def outline_of(reader, college: str, system: str, url: str, page: dict) -> dict:
         starts, first = [url], None
     else:
         starts, first = [url], page
-    tried = []
+    tried, kept = [], None
     for start in starts:
         got = probe_one(reader, college, system, start, "census", follow=1, first=first)
         tried.append(start)
-        # An indexed report that opens with no outline on it (a test record) sends the census to the next course;
-        # a sign-in, a refusal or no answer ends it there, so a host that refuses is asked once.
-        if got["verdict"] != "list_only":
+        # An indexed report that opens with no outline on it (a test record) sends the census to the next course,
+        # and so does one that prints an outline with no SLO heading: a host can file its courses under two reports,
+        # and the first course in code order can sit on the one that prints none (Crafton Hills, census 50645261109:
+        # course 9269 "eee" on report 337 read `outline`, while 1,076 of the index's 1,849 courses carry report 343,
+        # which census 49204036771 read with its SLO heading). The best verdict across the tries is kept (COBIx on
+        # #5008). A sign-in, a refusal or no answer ends it there, so a host that refuses is asked once.
+        if kept is None or _TRY_RANK.get(got["verdict"], 0) > _TRY_RANK.get(kept[0]["verdict"], 0):
+            kept = (got, start)
+        if got["verdict"] not in ("list_only", "outline"):
             break
+    got, start = kept
     # A page the start led to first; the start itself last, when it is the outline (a COR_SEEDS report).
     seen = got["pages"] + ([got["start"]] if got["start"].get("access") == "public" else [])
     best = next((x for x in seen if x.get("slo")), None) or \
