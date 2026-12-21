@@ -77,6 +77,8 @@ public field; the next `library-publish.yml` run lists it ([library lane](librar
 - **The page's source is in the vault (CPLBrain#906, merged):** `CPLBrain/04-projects/cpl-initiative/20261125_Adult_Ed_CPL_Starting_Points/page.html` (the Library record's `rebuild_from` folder had never been committed); `library_page.py` rebuilds the live page from it, apart from the accessibility line. A page edit goes into `page.html` first (`f-adult-ed-page-source-in-vault-s772`).
 - **DECIDED (S772), LIVE as #4159** (merged 2026-12-04; the vault's `page.html` took its wording in CPLBrain#908, S773): COCI noncredit programs with STATUS Approved count too (`PROGRAM_LIVE` = Active, Approved): statewide page rows matched 275 to 311 of 419, programs with exam credit 66 to 70, Cabrillo unchanged at 39 of 81; hunt row `hunt-exhibits-noncredit-page-rows-no-coci-program` for the 4 rows with no COCI program (Bakersfield Security Guard Card, Santa Ana Dental Assisting and ECE Pre-Apprenticeship, De Anza Bookkeeping) (`d-adult-ed-approved-coci-programs-count-s772`, proposed).
 
+- **LIVE (S857, #5244 `800609f5`, #5245 `09027c8b`; Sam's ask of 2026-12-21):** the page's College noncredit block covers every college COCI lists with noncredit programs, not only the 81 matched in CAEP: 2,807 Active and Approved programs at 106 colleges with their mirror-pair exam credit, rebuilt nightly in `cer-procedures.yml`. Detail in the Library lane.
+
 **NEXT:** (1) the listing above, on Sam's press; (2) join the CAEP inventory into the Commons as a
 learning partner offerings collection; (3) widen the thin credentials (CNA, pharmacy tech, CDL) where an exhibit could
 be built; (4) item ① of the value÷effort list above, the four standalone noncredit institutions at zero in MAP
