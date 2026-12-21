@@ -16,10 +16,10 @@ so the firing held it. Sam was not in the session; nothing here is a ruling of h
 Mode: single (3 programs ready to read against a floor of 25; no outline host with 400 or more pages due, and the UTC
 day's two outline runs were S851's; 118 of 227 hunt rows past their date at the start). Serving model: not measured:
 no get_session; configured: claude-fable-5-2. Cost: about $20 by a rough model estimate (not measured) + $0 paid
-reads; 09:12-10:00 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0 at the time of writing; #5220,
-#5221, #5222 and this checkpoint's PR were open, each low-risk and ready. Waiting on COBIx: none. Hunt rows added: 2.
+reads; 09:12-10:15 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 2 (#5220, #5221), and the
+checkpoint #5223. Waiting on COBIx: #5222 @ 3f95fd25. Hunt rows added: 2.
 
-Spend: not available; 2026-12-21T09:12Z to 2026-12-21T10:00Z.
+Spend: not available; 2026-12-21T09:12Z to 2026-12-21T10:15Z.
 
 This checkpoint was light: the lint, the harvest lane, the hunt rows, the UI pass ledger, three memory rows, the vault
 note and this handoff. It skipped the lessons docs, the kb-notes, the pipeline tab, the roadmap rows and the status
@@ -33,8 +33,9 @@ files (no lane's state changed and the run made no data write).
    COBIx's "No blockers" naming its head; a low-risk PR needs `test` green and no draft. Never push to a cleared PR (a
    follow-up is a new small PR). No PR commits `commons_data.json`, `priority_items.json` or `collect_hunts.json`.
 2a. Work order (Sam, 2026-11-20): collection first; data waves before fixes.
-3. Merge order now, all low-risk: #5220 (the credential watch), #5222 (the census file), #5221 (the read names its
-   unread codes), then this checkpoint's PR.
+3. #5220, #5221 and #5223 merged by 10:10Z. #5222 (the census file) is green and ready, and the merge workflow
+   holds it as high-risk: `kb/course_outline_census/.run` is a trigger file of `course-outline-census.yml`. Its Ready
+   line is posted on 3f95fd25 and the waiting line is on issue #3358; it merges on COBIx's No blockers.
 
 ## What shipped (S852)
 
@@ -85,7 +86,7 @@ first firing of Monday Pacific (06:12Z Dec 22).
 
 ## Open, first
 
-1. Confirm #5220, #5222, #5221 and the checkpoint PR merged; if `test` failed on one, fix it in a new small PR.
+1. Confirm #5222 merged on COBIx's No blockers (waiting on COBIx: #5222 @ 3f95fd25); answer any finding on its thread.
 2. After 00:00Z Dec 22, the UTC day's outline runs: Rio Hondo's new-only reread (105 courses; needs #5222 on main)
    and Crafton Hills' (42), by `python3 scripts/next_slo_colleges.py --next`.
 3. The index keeps a decimal course number as its own code (`CODE` and `norm_code` in `kb/_course_outline_index.py`,
