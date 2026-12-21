@@ -238,7 +238,7 @@ check("(11) the doc parses with no error (every label, a known group and a regis
 check("(11) ⭐ one dictionary entry per dataset heading in the doc, in its order", [e["name"] for e in D] == [h.strip() for h in headings])
 check("(11) ⭐ the committed file's dictionary and checklist are the doc's (a doc edit without a rebuild fails here)",
       committed.get("dictionary") == d["dictionary"] and committed.get("apis") == d["apis"])
-check("(11) the datasets the brief lists, Harvested, Connected and Planned (19 on #3220)", len(D) == 19
+check("(11) the datasets the brief lists, Harvested, Connected and Planned (19 on #3220, the CAEP offerings since S860)", len(D) == 20
       and {e["group"] for e in D} == set(B.GROUPS), len(D))
 check("(11) every entry names its owner, today's procedure, the planned improvement and its stage",
       all(e["owner"] and e["procedure_today"] and e["planned_improvement"] and e["stage"] in B.STAGES for e in D))

@@ -4,7 +4,7 @@
   "supabase_tables": 538,
   "rpcs": 74,
   "edge_functions": 16,
-  "file_datasets": 1803,
+  "file_datasets": 1806,
   "external_services": 216,
   "consumers": 873,
   "workflows": 87,
@@ -7020,7 +7020,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 222
+     "line": 223
     },
     {
      "id": "script:kb/_csr_trail.py",
@@ -7048,7 +7048,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 622
+     "line": 624
     },
     {
      "id": "script:kb/_mid_mapped_readiness.py",
@@ -8678,7 +8678,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 623
+     "line": 625
     },
     {
      "id": "script:kb/_subjects_list_recode.py",
@@ -8758,7 +8758,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 624
+     "line": 626
     },
     {
      "id": "script:kb/_subjects_list_recode.py",
@@ -9211,7 +9211,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 625
+     "line": 627
     },
     {
      "id": "script:kb/_preseed_null_issuers.py",
@@ -14181,7 +14181,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 613
+     "line": 615
     },
     {
      "id": "script:kb/_reclustering_s648_dryrun.py",
@@ -14516,7 +14516,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 607
+     "line": 609
     },
     {
      "id": "script:kb/_merge_candidate_queue.py",
@@ -15092,7 +15092,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 609
+     "line": 611
     },
     {
      "id": "script:kb/_merge_candidate_queue.py",
@@ -15326,7 +15326,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 639
+     "line": 641
     }
    ],
    "producers": [
@@ -15536,7 +15536,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 51
+     "line": 52
     },
     {
      "id": "script:kb/_ccr_confidence_apply.py",
@@ -15739,7 +15739,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 603
+     "line": 605
     },
     {
      "id": "script:kb/_mq_title5_rename.py",
@@ -16162,7 +16162,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 52
+     "line": 53
     },
     {
      "id": "script:kb/_ccr_confidence_score.py",
@@ -16295,7 +16295,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 605
+     "line": 607
     },
     {
      "id": "script:kb/_overmerge_apply.py",
@@ -16622,7 +16622,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 53
+     "line": 54
     },
     {
      "id": "script:kb/_ccr_confidence_score.py",
@@ -16811,7 +16811,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 606
+     "line": 608
     },
     {
      "id": "script:kb/_mq_title5_rename.py",
@@ -17078,7 +17078,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 640
+     "line": 642
     },
     {
      "id": "script:kb/_pile_mint_dryrun.py",
@@ -17127,7 +17127,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 638
+     "line": 640
     }
    ],
    "producers": [
@@ -17655,7 +17655,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 220
+     "line": 221
     }
    ],
    "served": false,
@@ -17701,7 +17701,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 72
+     "line": 73
     }
    ],
    "served": false,
@@ -19550,7 +19550,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 215
+     "line": 216
     },
     {
      "id": "script:kb/_csr_assign_codes.py",
@@ -19669,7 +19669,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 628
+     "line": 630
     },
     {
      "id": "script:kb/_misfile_remint_dryrun.py",
@@ -20568,7 +20568,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 617
+     "line": 619
     }
    ],
    "producers": [
@@ -21104,7 +21104,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 619
+     "line": 621
     }
    ],
    "producers": [
@@ -21893,7 +21893,7 @@
      "kind": "script",
      "direction": "write",
      "how": "literal",
-     "line": 917
+     "line": 919
     },
     {
      "id": "script:kb/_misfile_remint_apply.py",
@@ -23124,7 +23124,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 611
+     "line": 613
     },
     {
      "id": "script:kb/_reclustering_s648_dryrun.py",
@@ -24529,7 +24529,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 57
+     "line": 58
     },
     {
      "id": "script:kb/_mtsac_webcms_convert.py",
@@ -24954,7 +24954,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 615
+     "line": 617
     },
     {
      "id": "script:kb/_subject_unfold.py",
@@ -25160,7 +25160,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 55
+     "line": 56
     },
     {
      "id": "script:kb/_crossdisc_dryrun.py",
@@ -25938,7 +25938,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 58
+     "line": 59
     }
    ],
    "served": false,
@@ -26029,7 +26029,7 @@
      "kind": "script",
      "direction": "write",
      "how": "literal",
-     "line": 86
+     "line": 87
     },
     {
      "id": "script:kb/_mid_mapped_readiness.py",
@@ -27207,7 +27207,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 637
+     "line": 639
     },
     {
      "id": "workflow:overmerge-apply.yml",
@@ -27274,7 +27274,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 618
+     "line": 620
     }
    ],
    "producers": [
@@ -27529,7 +27529,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 635
+     "line": 637
     }
    ],
    "producers": [
@@ -28229,7 +28229,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 631
+     "line": 633
     },
     {
      "id": "script:kb/_mid_readiness.py",
@@ -28402,7 +28402,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 632
+     "line": 634
     },
     {
      "id": "script:kb/_outline_hunt.py",
@@ -28434,7 +28434,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 636
+     "line": 638
     },
     {
      "id": "script:scripts/pr_change_same.py",
@@ -28629,7 +28629,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 627
+     "line": 629
     }
    ],
    "served": false,
@@ -28718,7 +28718,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 626
+     "line": 628
     },
     {
      "id": "script:kb/_subject_unfold.py",
@@ -28794,7 +28794,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 630
+     "line": 632
     },
     {
      "id": "script:kb/_row_audit.py",
@@ -33070,6 +33070,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:scripts/census_rebuild_on_tip.sh": {
+   "consumers": [
+    {
+     "id": "workflow:harvest-gap-census.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:scripts/check_generated.sh": {
    "consumers": [
     {
@@ -33691,6 +33704,26 @@
     },
     {
      "id": "workflow:skyview-desc-shards.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:scripts/push_run_files.sh": {
+   "consumers": [
+    {
+     "id": "workflow:cer-procedures.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    },
+    {
+     "id": "workflow:harvest-gap-census.yml",
      "kind": "workflow",
      "direction": "run",
      "how": "yaml",
@@ -41353,6 +41386,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/push_run_files_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/queue_lock_test.py": {
    "consumers": [
     {
@@ -43254,7 +43300,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 621
+     "line": 623
     },
     {
      "id": "script:kb/_merge_candidate_queue.py",
@@ -43740,7 +43786,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 54
+     "line": 55
     },
     {
      "id": "script:kb/_ccr_desc_signal.py",
@@ -43768,7 +43814,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 221
+     "line": 222
     },
     {
      "id": "script:kb/_disciplines_to_confirm.py",
@@ -43824,7 +43870,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 620
+     "line": 622
     },
     {
      "id": "script:kb/_mid_outcomes_compare.py",
@@ -99184,7 +99230,8 @@
     "kb/_sweep_exhibit_titles.py",
     "kb/_build_exhibits_related.py",
     "kb/_build_side_by_side.py",
-    "kb/_build_commons_status.py"
+    "kb/_build_commons_status.py",
+    "scripts/push_run_files.sh"
    ],
    "adds": [
     "kb/unclassified_preseed.json",
@@ -99203,7 +99250,10 @@
     "kb/status/commons.json",
     "kb/status/commons_history.json",
     "kb/exhibit_subject_out",
-    "kb/exhibit_cip_out"
+    "kb/exhibit_cip_out",
+    "kb/status/commons.json",
+    "kb/status/commons.json",
+    "kb/status/commons_history.json"
    ],
    "push": null,
    "deploys": [],
@@ -100153,7 +100203,9 @@
     "kb/_program_requirements_heading_agreement.py",
     "kb/_build_commons_data_status.py",
     "scripts/queue_status.py",
-    "kb/_collected_first_listed.py"
+    "kb/_collected_first_listed.py",
+    "scripts/push_run_files.sh",
+    "scripts/census_rebuild_on_tip.sh"
    ],
    "adds": [
     "kb/status/harvest_gap_census.json",
@@ -100206,6 +100258,7 @@
     "tests/history_rewrite_workflow_test.py",
     "tests/cobix_watch_test.py",
     "tests/pin_status_data_test.py",
+    "tests/push_run_files_test.py",
     "tests/internal_merge_rule_test.py",
     "tests/nc_subject_saves_test.py",
     "tests/cor_drop_intake_test.py",

@@ -76,6 +76,7 @@ from datetime import date
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import _card_descriptions as CD  # noqa: E402  (a split card carries its own members' description, S860)
 import _authority_recode_dryrun as rec  # noqa: E402  (Allocator, kept_number, SUBJ4_RE, load_id_reservations)
 import _eths_remint as er  # noqa: E402  (load_docs, dump, ever_minted_ids, fresh_read_check)
 import alias_chain as ac  # noqa: E402  (the one chain: read, never restated)
@@ -462,11 +463,12 @@ def compute_plan(docs, pins, folds, joins_doc, lookup, members_js, reservations,
                       "subject": modal([m.get("subject") for m in mem]),
                       "common_title": modal_title(ttl) or parent.get("common_title"),
                       "common_title_source": "split part: the members' modal title (kb/_mapped_remint.py)",
-                      "description_source": f"inherited from {sid} at the split; review",
+                      "description": None, "description_source": None,  # never the parent's text (S860)
                       "classified_at": None, "classified_by": f"kb/_mapped_remint.py ({SESSION}, {SCOPE})",
                       "reviewed_at": None, "reviewed_by": None,
                       "_notes": f"split from {sid} [{pname}] by Sam's ruling of {spec['ruling']['at']}", STAMP: sid,
                       **stats})
+            CD.carry(r, [(m.get("college") or "", str(m.get("control_number") or "").strip().upper()) for m in mem])
             records[nid] = r
     articulations = []
     for a in docs["articulations"].get("articulations", []):

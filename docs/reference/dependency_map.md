@@ -1872,6 +1872,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `scripts/a11y.js` | scripts: `scripts/library_check.py` | — |
 | `scripts/build_priority_items.js` | workflows: `commons-data-main.yml` | — |
 | `scripts/catalog_framing.py` | workflows: `catalog-framing.yml` | — |
+| `scripts/census_rebuild_on_tip.sh` | workflows: `harvest-gap-census.yml` | — |
 | `scripts/check_generated.sh` | workflows: `js-tests.yml` | — |
 | `scripts/ci_fast_select.py` | workflows: `js-tests.yml` | — |
 | `scripts/close_job_rulings.py` | workflows: `commons-data-main.yml` | — |
@@ -1906,6 +1907,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `scripts/pin_status_data.sh` | workflows: `js-tests.yml` | — |
 | `scripts/pr_change_same.py` | workflows: `js-tests.yml` | — |
 | `scripts/publish_skyview_desc_shards.sh` | workflows: `daily-dashboard.yml`, `skyview-desc-shards.yml` | — |
+| `scripts/push_run_files.sh` | workflows: `cer-procedures.yml`, `harvest-gap-census.yml` | — |
 | `scripts/queue_status.py` | workflows: `harvest-gap-census.yml` | — |
 | `scripts/repo_size_guard.py` | workflows: `cor-wave-intake.yml`, `js-tests.yml`, `repo-size-guard.yml` | — |
 | `scripts/report.txt` | none found | modules: `scripts/cobi_snapshot.js` |
@@ -2445,6 +2447,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/program_units_within_s740_test.py` | workflows: `js-tests.yml` | — |
 | `tests/programs_ready_to_read_test.py` | workflows: `js-tests.yml` | — |
 | `tests/public_pages_no_names_test.py` | workflows: `commons-data-main.yml`, `js-tests.yml` | — |
+| `tests/push_run_files_test.py` | workflows: `js-tests.yml` | — |
 | `tests/queue_lock_test.py` | workflows: `js-tests.yml` | — |
 | `tests/queue_status_test.py` | workflows: `js-tests.yml` | — |
 | `tests/reader_page_checks_recall_test.py` | workflows: `js-tests.yml` | — |
@@ -2823,5 +2826,5 @@ check these BY HAND before trusting an absence:
 - `library_export.js`
 - `scripts/supabase_migrate.py`
 
-Coverage: 538 Supabase tables · 74 RPCs · 16 edge functions · 1803 file
+Coverage: 538 Supabase tables · 74 RPCs · 16 edge functions · 1806 file
 datasets · 216 external services · 873 consumers · 87 workflows · 40 tabs.

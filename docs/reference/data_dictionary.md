@@ -1,7 +1,7 @@
 ---
 title: "Data dictionary: every Commons data dashboard dataset, its owner, procedure and planned improvement"
 created: 2026-11-13
-updated: 2026-11-13
+updated: 2026-12-21
 tags: [reference, commons, data-sources, data-dictionary, procedures, cobix]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -458,6 +458,28 @@ connected). Stages are the register's: Found, Assessed, Asked, Connected, Schedu
 | PeopleSoft extracts | *to confirm* | Student, section, enrollment data | district (*to confirm*) |
 | Existing MIS and 320 files | files | Loaded as history |  |
 | Third-party data (I) | *to confirm* | Other campus tools |  |
+
+### Learning partner offerings (CAEP)
+
+- **Group:** Planned
+- **Stage:** Assessed
+- **Purpose:** What adult schools, regional occupational programs and college noncredit teach, so a partner's program can be matched to a credential and to credit at a nearby college.
+- **Owner / steward:** The California Adult Education Program (CAEP); each consortium reports its own programs.
+- **Grain:** One row per institution and program.
+- **Refresh:** By export; the one read is dated 2026-11-23.
+- **How we procure or connect today:** A workbook handed over by hand. Only the rows matched to a credential are on file, in the Adult Education and Noncredit CPL Starting Points page's data; the workbook itself is not.
+- **Access and terms:** Program listings, no student data. Terms for a wider reuse *to confirm* with CAEP.
+- **Planned improvements:** File every row of the workbook with its credential match and a 0-100 confidence; then a list of partners beside each credential.
+- **Confidence method:** Not connected.
+- **Evidence in the repo:** `docs/reference/data_sources.md::### The CAEP noncredit inventory`, `library/adult-ed-cpl-starting-points/caep_core.json`.
+
+| Field | Type | Definition | Key / join |
+|---|---|---|---|
+| institution, program title | text | Who teaches it and its title as reported | row key |
+| consortium, county, region | text | Where it sits | region joins the college's region |
+| credential named | text | The credential the program says it prepares for | the credential's name in the Credentials list |
+| CIP code and title | text | The program's own classification; labels the program, never decides a match |  |
+| who teaches it | text | `ae` adult school, `rop` regional occupational program, `nc` college noncredit |  |
 
 ### CVC offerings
 
