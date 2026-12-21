@@ -1,0 +1,276 @@
+{
+ "run": "50883119244",
+ "road": "elumen_guest",
+ "host": "https://api-prod.elumenapp.com (tenant avc.elumenapp.com)",
+ "system": "elumen_public_view",
+ "source_kind": "course_outline",
+ "slugs": "antelope_valley",
+ "wanted": 1123,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "user_agent": "CPL-Initiative/1.0",
+ "walk": {
+  "tenant": "avc",
+  "signed_in": true,
+  "departments": 101,
+  "listed": 1123,
+  "deactivated": 0,
+  "read": 4,
+  "unread": 0,
+  "stopped": null,
+  "skipped": {
+   "a complete filed guest read holds SLOs for it": 914,
+   "neither the loaded program records nor its Active programs name it": 205
+  }
+ },
+ "ruling": "r-elumen-guest-access-as-delegate-sam-2026-11-29",
+ "rows_recall": "bypassed (Sam, 2026-11-28, r-slo-gates-to-bars-restart-nightly-sam-2026-11-28)",
+ "kept_fields": [
+  "course_id",
+  "control_number",
+  "tenant",
+  "code_printed",
+  "title",
+  "units",
+  "units_max",
+  "credit_status",
+  "start_term",
+  "end_term",
+  "description",
+  "outcomes",
+  "objectives",
+  "report"
+ ],
+ "new_only": {
+  "held_keys": 2224,
+  "wanted_keys": 1898,
+  "why": "a new-only read asks only for the courses the loaded program records name that no complete filed guest read holds SLOs for",
+  "listed": 1123,
+  "asked": 4,
+  "skipped": {
+   "a complete filed guest read holds SLOs for it": 914,
+   "neither the loaded program records nor its Active programs name it": 205
+  }
+ },
+ "part": 1,
+ "of": 1,
+ "slice": 4,
+ "at": "2026-12-21T19:55:42Z",
+ "complete": true,
+ "summary": {
+  "read": 4,
+  "with_slos": 0,
+  "control_number_absent_unknown": {},
+  "with_objectives": 4,
+  "hard_stops": 0,
+  "confidence": {
+   "70": 4
+  },
+  "flags": {
+   "missing_slos": 4,
+   "title_unchecked": 4
+  },
+  "colleges": {
+   "Antelope Valley College": 4
+  }
+ },
+ "rows": [
+  {
+   "course_id": "2d91820b-c007-11f0-8574-477015c72f03",
+   "control_number": "CCC000133984",
+   "tenant": "avc",
+   "code_printed": "AJ 104",
+   "title": "Introduction to Corrections",
+   "units": 3.0,
+   "units_max": 3.0,
+   "credit_status": "Credit - Degree Applicable",
+   "start_term": "Fall 2026",
+   "end_term": null,
+   "description": "This course is designed to help the student develop an understanding of the concepts of criminal parole, probation and the corrections system. Students will examine these areas of criminal justice from a historical, theoretical, and practical viewpoints, to understand how these different types of convicted offender supervisions overlap. Students will also study the political and economic ramifications of juvenile delinquents and their rights of Due Process. This will be discussed along with the special problems these offenders pose, including the issues of public safety and juvenile parole. (C-ID: AJ 200) (CSU, AVC)",
+   "code": "AJ 104",
+   "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/2d91820b-c007-11f0-8574-477015c72f03?tenant=avc.elumenapp.com",
+   "status": 200,
+   "source_kind": "course_outline",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "shape": "none",
+   "fingerprint": null,
+   "maps_to": null,
+   "objectives": [
+    "1. Examine the historical development of corrections in America.",
+    "2. Identify and describe the evolving philosophy of punishment within the Corrections sub-system of the Criminal Justice system.",
+    "3. Discuss due process rights and other legal issues involving the correctional process and operations.",
+    "4. Identify and differentiate clients in each of the types of Correctional institutions.",
+    "5. Identify and differentiate the issues and challenges each type of client presents to a Correctional institution.",
+    "6. Identify the Alternatives to Punishment and describe their impact on the Criminal Justice System and society at large.",
+    "7. Identify the innovative programs designed for specific Correctional Institutions and describe their impact on the Corrections client and society at large.",
+    "8. Examine the various careers in the corrections field."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "9c521e26d59c680934a78df88306c73f",
+   "named_by": [
+    "antelope_valley"
+   ],
+   "college": "Antelope Valley College",
+   "college_id": 19,
+   "match": "code",
+   "coci_title": null,
+   "confidence": 70,
+   "flags": [
+    "missing_slos",
+    "title_unchecked"
+   ],
+   "why_none": null,
+   "versions": 1
+  },
+  {
+   "course_id": "0e3abc2c-c19a-11f0-bfd6-6f37b01eac21",
+   "control_number": "CCC000634232",
+   "tenant": "avc",
+   "code_printed": "AJ 110",
+   "title": "Terrorism Investigation",
+   "units": 3.0,
+   "units_max": 3.0,
+   "credit_status": "Credit - Degree Applicable",
+   "start_term": "Fall 2026",
+   "end_term": null,
+   "description": "Advisory: Completion of AJ 101. This course will examine the phenomenon known as terrorism. A historical perspective will trace its origin from at least the first century through the present times. This course will study the ideologies and philosophies of terrorist groups on both an international as well as national scale. Identification of terrorist groups as well as terrorist tactics will be examined. Emphasis will be on exploring the law enforcement/intelligence methods used to prevent and respond to terrorist-related crimes. (CSU, AVC)",
+   "code": "AJ 110",
+   "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/0e3abc2c-c19a-11f0-bfd6-6f37b01eac21?tenant=avc.elumenapp.com",
+   "status": 200,
+   "source_kind": "course_outline",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "shape": "none",
+   "fingerprint": null,
+   "maps_to": null,
+   "objectives": [
+    "1. Demonstrate knowledge of the common features of formal definitions of terrorism.",
+    "2. Recognize whether violence should be classified as terrorism.",
+    "3. Understand extremist ideologies and behavior.",
+    "4. Explain terrorist networks and environments.",
+    "5. Analyze domestic terrorism occurring in the United States.",
+    "6. Explain the conceptual and national contexts of Homeland Security.",
+    "7. Understand the role of law enforcement, counterterrorism, and legalistic options.",
+    "8. Identify the major types of Weapons of Mass Destruction (WMDs)."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "40354cd487516dc97082e1b87eb49be4",
+   "named_by": [
+    "antelope_valley"
+   ],
+   "college": "Antelope Valley College",
+   "college_id": 19,
+   "match": "code",
+   "coci_title": null,
+   "confidence": 70,
+   "flags": [
+    "missing_slos",
+    "title_unchecked"
+   ],
+   "why_none": null,
+   "versions": 1
+  },
+  {
+   "course_id": "53a06445-c19a-11f0-bfd6-f79bcaa01ffb",
+   "control_number": "CCC000654703",
+   "tenant": "avc",
+   "code_printed": "AJ 199",
+   "title": "Work Experience Education",
+   "units": 3.0,
+   "units_max": 3.0,
+   "credit_status": "Credit - Degree Applicable",
+   "start_term": "Fall 2026",
+   "end_term": null,
+   "description": "LIMITATION ON ENROLLMENT: To participate in work experience education, students must have a paid or unpaid job or internship and have the approval of a work supervisor and the instructor supervising the work experience in the specific subject area. PRIOR TO ENROLLING: Students must also attend a scheduled orientation or meet individually with the supervising instructor for an individual orientation. Work Experience Education is supervised employment designed to provide students with a realistic learning experience through work. The ultimate goal is to teach students those skills and attitudes that will equip them to function and adapt as an employee in a variety of situations and jobs. Work Experience Education is supervised employment extending classroom-based occupational learning at an on-the-job learning station related to the student’s educational major or occupational goal. Credit may be accrued at the rate of half a unit to three units per semester. Students may earn up to a total of fourteen (14) semester credit hours. (CSU, AVC) (R3)",
+   "code": "AJ 199",
+   "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/53a06445-c19a-11f0-bfd6-f79bcaa01ffb?tenant=avc.elumenapp.com",
+   "status": 200,
+   "source_kind": "course_outline",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "shape": "none",
+   "fingerprint": null,
+   "maps_to": null,
+   "objectives": [
+    "1. Develop career awareness and goals.",
+    "2. Increase knowledge of industry culture and norms.",
+    "3. Develop industry competencies in the administration of justice field.",
+    "4. Build professional network and workplace relationships."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "2884b182157661c7edd32ac50b83338f",
+   "named_by": [
+    "antelope_valley"
+   ],
+   "college": "Antelope Valley College",
+   "college_id": 19,
+   "match": "code",
+   "coci_title": null,
+   "confidence": 70,
+   "flags": [
+    "missing_slos",
+    "title_unchecked"
+   ],
+   "why_none": null,
+   "versions": 1
+  },
+  {
+   "course_id": "9e114f45-c026-11f0-8574-9911b33f6e85",
+   "control_number": "CCC000170127",
+   "tenant": "avc",
+   "code_printed": "HIST 113",
+   "title": "Women in American History",
+   "units": 3.0,
+   "units_max": 3.0,
+   "credit_status": "Credit - Degree Applicable",
+   "start_term": "Fall 2026",
+   "end_term": null,
+   "description": "A historical survey of women in the United States from colonialism to the present. Focus will include the evolution and growth of women, economically, socially and politically. Prominent figures will be discussed as well as the development of the women's rights movement over the last two centuries. An analysis will be made between women of the past three decades and those of the twenty-first century. Issues of racism and sexism will be explicitly covered. (UC, CSU, AVC)",
+   "code": "HIST 113",
+   "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/9e114f45-c026-11f0-8574-9911b33f6e85?tenant=avc.elumenapp.com",
+   "status": 200,
+   "source_kind": "course_outline",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "shape": "none",
+   "fingerprint": null,
+   "maps_to": null,
+   "objectives": [
+    "1. Identify major individuals from this historical period.",
+    "2. Appraise significant events from this historical period.",
+    "3. Recognize key problems relating to this historical period.",
+    "4. Compare and contrast major historical events and problems in terms of background, substance, and impact.",
+    "5. Evaluate and assess the repetitive cycles of history.",
+    "6. Write a research-related paper in MLA format."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "9d3f282c9ae3dcd3c8f64a7b88d95444",
+   "named_by": [
+    "antelope_valley"
+   ],
+   "college": "Antelope Valley College",
+   "college_id": 19,
+   "match": "code",
+   "coci_title": null,
+   "confidence": 70,
+   "flags": [
+    "missing_slos",
+    "title_unchecked"
+   ],
+   "why_none": null,
+   "versions": 1
+  }
+ ]
+}
