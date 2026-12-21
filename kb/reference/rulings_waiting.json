@@ -898,8 +898,10 @@
    "source": "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4469#issuecomment-7572608474",
    "said_in": "Sam, Dec 9, 2026, relayed by COBIx on #4469 (10 Dec 02:15Z, 6:15 PM PT Dec 9); also #4511 item 4",
    "applies_in": "Hartnell College's reply to the curator's export request (hunt key outline_source|Hartnell College)",
-   "done_at": null,
-   "done_in": null,
+   "done_at": "2026-12-21T22:08:03Z",
+   "done_in": [
+    "hunt row outline_source|Hartnell College closed"
+   ],
    "replaces": null,
    "college": "Hartnell College",
    "slug": "hartnell",
