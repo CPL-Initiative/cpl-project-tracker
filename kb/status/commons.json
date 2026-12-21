@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-21T21:39:29Z",
+ "written_at": "2026-12-21T21:52:49Z",
  "rows": [
   {
    "key": "requirements",
@@ -1810,7 +1810,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-21T07:33:47Z",
+    "at": "2026-12-21T07:57:14Z",
     "every_hours": null
    },
    "facts": {
@@ -2020,7 +2020,7 @@
     {
      "n": 133855,
      "of": null,
-     "words": "outcomes read from 76,688 courses at 92 colleges",
+     "words": "outcomes read from 77,266 courses at 93 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -2029,7 +2029,7 @@
    ],
    "facts": {
     "outcomes": 133855,
-    "courses": 76688,
+    "courses": 77266,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -2071,6 +2071,7 @@
      "glendale_community",
      "golden_west",
      "grossmont",
+     "hartnell",
      "irvine_valley",
      "lake_tahoe_community",
      "laney",
@@ -2124,11 +2125,11 @@
      "west_los_angeles",
      "west_valley"
     ],
-    "reads": 177
+    "reads": 178
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-21T19:55:42Z",
+    "at": "2026-12-21T20:49:22Z",
     "every_hours": null
    },
    "sources": [

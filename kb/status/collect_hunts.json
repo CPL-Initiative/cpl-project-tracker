@@ -3,12 +3,12 @@
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
     "rows": 331,
-    "frees": 26911,
+    "frees": 26408,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 16,
-      "courses": 26911,
+      "courses": 26408,
       "credentials": 846,
       "other": 6304,
       "programs": 2509
@@ -23,8 +23,8 @@
         "frees": 1778
       },
       "outline_source": {
-        "rows": 19,
-        "frees": 13199
+        "rows": 18,
+        "frees": 12611
       },
       "programs_source_stale": {
         "rows": 1,
@@ -47,8 +47,8 @@
         "frees": 942
       },
       "outline_reread": {
-        "rows": 51,
-        "frees": 6052
+        "rows": 52,
+        "frees": 6137
       },
       "credentials_review": {
         "rows": 9,
@@ -911,34 +911,6 @@
         "No source"
       ],
       "key": "outline_source_found|Oxnard College"
-    },
-    {
-      "kind": "outline_source",
-      "college": "Hartnell College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "the read has no reader for coursedog (list_only)",
-      "found_on": "2026-12-20",
-      "path_state": "none_found",
-      "frees": {
-        "n": 588,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-      "recheck_on": "2026-12-27",
-      "owner": "COBI (the source hunt: nothing public found yet)",
-      "pillar": "Collect",
-      "examples": [
-        "AAT 100",
-        "AAT 101",
-        "AAT 110"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_source|Hartnell College"
     },
     {
       "kind": "outline_reread",
@@ -2772,6 +2744,42 @@
         "No source"
       ],
       "key": "outline_read_fault|Golden West College"
+    },
+    {
+      "kind": "outline_reread",
+      "college": "Hartnell College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and the read has no reader for coursedog (list_only)",
+      "found_on": "2026-12-20",
+      "frees": {
+        "n": 85,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2026-12-27",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "AAT 100",
+        "AAT 101",
+        "AAT 110"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Hartnell College",
+      "also": [
+        {
+          "key": "hunt-courses-hartnell-handover-lacks-thirteen-subjects-s859",
+          "source": "kb/receipts/course_outcomes_hartnell_handover_convert_20261221204922.json (record_subjects_not_in_handover), from Sam's AY 2026-27 outline PDF (#5254)",
+          "reason": "Hartnell's AY 2026-27 outline PDF holds 579 outlines and none for 13 subjects its program records name: Math, Music, Manufacturing Technology, Vocational Nursing, Alcohol and Other Drugs, American Sign Language, Art History, Astronomy, Law, Library, Meteorology, Nutrition and Statistics (88 courses). Another 23 record courses in subjects the PDF does cover have no outline in it either. The PDF calls itself the active outlines, so a second file, or a filter on the first download, may hold the rest.",
+          "owner": "COBI (Courses)",
+          "recheck_on": "2027-01-04"
+        }
+      ]
     },
     {
       "area": "credentials",
