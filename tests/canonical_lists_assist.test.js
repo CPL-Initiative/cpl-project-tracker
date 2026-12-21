@@ -10,6 +10,9 @@
 //   (7) the keys work inside the round (s skips);
 //   (8) if the grouping rules fail to load, the round says so and draws no save control;
 //   (9) Copy prompt hands over the whole group in the LIGHTNING format;
+//  (11) a tab with no save adapter (Courses) groups by the code family, shows the group read-only and writes nothing;
+//  (12) Credentials groups by issuer; (13) Exhibits groups by the one issuer the classified records name, and a title
+//       with two issuers holds the seed alone and says why (P0.4c, S847);
 //  (10) with CPL_COMMONS.confBar loaded, the match bar shows the 0-100 score as given (75 reads 75, never 100).
 // Run from repo root: node tests/canonical_lists_assist.test.js
 const fs = require("fs");
@@ -61,6 +64,11 @@ function mount(hash, opts) {
       if (opts.refuse) return Promise.resolve(jsonRes([]));
       if (method === "DELETE") return Promise.resolve(jsonRes([{ course_id: "x", field: "list_hold" }]));
       return Promise.resolve(jsonRes(body));
+    }
+    for (const k in (opts.files || {})) if (new RegExp(k).test(u)) {
+      const v = opts.files[k];
+      return Promise.resolve(typeof v === "string" ? { ok: true, status: 200, headers: { get: function () { return null; } },
+        text: function () { return Promise.resolve(v); } } : jsonRes(v));
     }
     if (/discipline_canonical_subj4\.json/.test(u)) return Promise.resolve(jsonRes(opts.subjects || SUBJECTS));
     if (/title_abbreviations\.json/.test(u)) return Promise.resolve(opts.noFolds ? jsonRes({}, 404) : jsonRes(FOLDS));
@@ -199,6 +207,67 @@ async function openAssist(m, tab, text) {
   await settle();
   check("(9) Copy prompt copies the whole group and ends with the LIGHTNING line",
     clip.text && /Intro to Admin of Justice/.test(clip.text) && /Nothing goes live without me\.$/.test(clip.text.trim()) && /Copied/.test(side(m.d)));
+
+  // (11) Courses, read-only: the code family is the signal
+  const INDEX = 'window.CPL_UC_INDEX = ' + JSON.stringify([
+    ["MATH M1001", "College Algebra", "MATH", "Course", 3],
+    ["MATH M1002", "College Algebra Honors", "MATH", "Course", 4],
+    ["STAT M1003", "College Algebra", "STAT", "Course", 3],
+    ["MATH M1004", "Calculus I", "MATH", "Course", 4]]) + ";";
+  const cclip = {};
+  m = mount("#commons/lists/courses", { signedIn: true, clip: cclip, files: { "unified_courses_index\\.js": INDEX } });
+  await openCurate(m, "courses");
+  inCard(card(m.d, "College Algebra Honors"), "AI Assist").click();
+  await settle();
+  let sd = side(m.d);
+  check("(11) ⭐ Courses: AI Assist groups by the code family and says the list does not save from the page",
+    /2 like items, grouped by shared words and the same code family/.test(sd) && /does not save from the page yet/.test(sd) &&
+    !button(m.d, "Accept") && !button(m.d, "Accept the rest"));
+  button(m.d, "Copy prompt").click();
+  await settle();
+  check("(11) the prompt holds the same-family twin and its M-ID, never the STAT course or Calculus, and nothing is written",
+    cclip.text && /College Algebra \(MATH M1001\)/.test(cclip.text) && !/STAT M1003/.test(cclip.text) && !/Calculus/.test(cclip.text) &&
+    /Nothing goes live without me\.$/.test(cclip.text.trim()) && m.writes.length === 0);
+
+  // (12) Credentials: the issuer is the signal
+  const CAT = { credentials: [
+    { id: "c1", name: "Cloud Practitioner Associate", issuer: "Amazon Web Services" },
+    { id: "c2", name: "Cloud Practitioner Associate Professional", issuer: "Amazon Web Services" },
+    { id: "c3", name: "Cloud Practitioner Associate", issuer: "Google" }] };
+  const kclip = {};
+  m = mount("#commons/lists/credentials", { signedIn: true, clip: kclip, files: { "it_ai_credential_catalog\\.json": CAT, "credential_skills\\.json": { skills: {} } } });
+  await openCurate(m, "credentials");
+  inCard(card(m.d, "Professional"), "AI Assist").click();
+  await settle();
+  button(m.d, "Copy prompt").click();
+  await settle();
+  check("(12) ⭐ Credentials: AI Assist groups by issuer; the same title from another issuer stays out",
+    /2 like items, grouped by shared words and the same issuer/.test(side(m.d)) && kclip.text &&
+    (kclip.text.match(/Amazon Web Services/g) || []).length === 2 && !/Google/.test(kclip.text));
+
+  // (13) Exhibits: the one issuer the classified records name
+  const UT = { "a": { unified_title: "Emergency Medical Technician Basic" }, "b": { unified_title: "Emergency Medical Technician Basic Refresher" },
+    "c": { unified_title: "Emergency Medical Technician" }, "d": { unified_title: "Firefighter Basic Academy" }, "e": { unified_title: "Firefighter Basic Academy Two" } };
+  const CER = { records: {
+    "x1": { unified_title: "Emergency Medical Technician Basic", issuing_agency: "NREMT" },
+    "x2": { unified_title: "Emergency Medical Technician Basic Refresher", issuing_agency: "NREMT" },
+    "x3": { unified_title: "Emergency Medical Technician", issuing_agency: "California EMSA" },
+    "x4": { unified_title: "Firefighter Basic Academy", issuing_agency: "Cal Fire" },
+    "x5": { unified_title: "Firefighter Basic Academy", issuing_agency: "State Fire Marshal" },
+    "x6": { unified_title: "Firefighter Basic Academy Two", issuing_agency: "Cal Fire" } } };
+  m = mount("#commons/lists/exhibits", { signedIn: true, files: { "unified_titles\\.json": UT, "cer_classified\\.json": CER } });
+  await openCurate(m, "exhibits");
+  inCard(card(m.d, "Basic Refresher"), "AI Assist").click();
+  await settle();
+  sd = side(m.d);
+  check("(13) ⭐ Exhibits: the same issuer groups (NREMT); another issuer's near twin stays out",
+    /2 like items, grouped by shared words and the same issuer/.test(sd) && /Emergency Medical Technician Basic · NREMT/.test(sd) && !/California EMSA/.test(sd));
+  button(m.d, "Back to Curate").click();
+  await settle();
+  inCard(card(m.d, "Firefighter Basic Academy Two"), "AI Assist").click();
+  await settle();
+  check("(13) a title whose records name two issuers never groups, so its twin's round holds the twin alone",
+    /1 like item,/.test(side(m.d)) && m.writes.length === 0);
 
   // (10) the match bar reads the 0-100 score as given, with the real CPL_COMMONS.confBar loaded
   m = mount("#commons/lists/crs", { signedIn: true, crs: CRS, commons: true });

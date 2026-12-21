@@ -1,4 +1,4 @@
-{"schema":1,"college":"Southwestern College","slug":"southwestern","basis":"live","census_at":"2026-12-20 07:24Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Southwestern College","slug":"southwestern","basis":"live","census_at":"2026-12-20 20:49Z","correction_rules":false,"programs":[
 {"cn":"20615","title":"Architecture Technology","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
 {"cn":"38051","title":"International Business","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"33630","title":"Spanish","award":"A.A- T Degree","cause":"page_not_found","lever":"reader_page_search","url":null}

@@ -63,6 +63,8 @@ S846 drops its PR subscriptions and its check-in at sign-off, naming them here: 
 
 ## Night run (S847n), 2026-12-20
 
+The 14:12Z firing's section is in [`session_847n_2026-12-20.md`](session_847n_2026-12-20.md) (the end of this file was open in #5186 when it wrote).
+
 **The 06:12Z firing** (the night's first; lock `S847n 2026-12-20T06:12Z`, taken fresh and released at the end). No session was live at 06:13Z: the newest open PR (#5165) last moved at 04:15Z and no run was in flight. Sky 847 had merged #5160, #5163 and #5166 since this handoff, so the firing ran as S847n. Dashboard: `daily-dashboard.yml` dispatched at 06:13Z (run 50589949187), since Dec 20 UTC had no run. That run failed at its push to `main` (a second rebase conflict: this firing's merges landed on `main` while it rebuilt; nothing was pushed). A fresh run was dispatched at 06:52Z (run 50593312536); the next firing reads its result and dispatches once more if Dec 20 UTC still has no good run.
 
 Mode: one session, tail mode. Programs ready to read 3 (floor 25; 30 more wait on a reader change), so no capture and no paid read; no outline host with 400 pages due; Saturday in Pacific, so no rotation. 167 of 229 hunt rows were past their recheck date.

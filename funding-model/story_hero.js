@@ -29,7 +29,7 @@
       ".masthead.fh-hero{position:relative;z-index:1;background:radial-gradient(circle at 54% 55%,var(--fh-glow),var(--fh-glow0) 32%)," +
         "linear-gradient(90deg,var(--fh-wash) 0%,var(--fh-wash) 51%,var(--fh-page) 72%,var(--fh-end) 100%)}",
       ".fh-hero .head{display:grid;grid-template-columns:58% 42%;grid-template-areas:'text photo' 'sig photo';grid-template-rows:auto 1fr;" +
-        "min-height:clamp(270px,16.2vw,330px);padding-block:0;max-width:none;padding-inline:0}",
+        "min-height:clamp(380px,30vw,520px);padding-block:0;max-width:none;padding-inline:0}",
       // S844 (Sam, 2026-12-19, the hero mock https://claude.ai/artifact/FM8PXBoPgefCU2GjaatQjM, "let's roll with that"):
       // the same pieces in the same places, shorter: about 360px at 1900px wide, where it was about 840. The title,
       // its note, the cards' padding and gaps are tighter, and the text sits at the top.
@@ -199,6 +199,9 @@
       var minx = cx, y, pts = [];
       for (y = sr.top; y <= sr.bottom; y += STEP) minx = Math.min(minx, edge(y));
       var w = Math.max(0, cx - minx);
+      // Beside the cards, the curve can leave the story a column a few words wide (1366px at the full hero height,
+      // S847): under 360px at its narrowest row, it goes under the cards instead.
+      if (!under && from > tl && minx - from < 360) { under = true; f.style.cssText = ""; head.style.minHeight = ""; continue; }
       for (y = 0; y <= sr.height; y += STEP) pts.push(Math.max(0, edge(sr.top + y) - minx).toFixed(1) + "px " + y + "px");
       pts.push(w.toFixed(1) + "px " + sr.height.toFixed(1) + "px", w.toFixed(1) + "px 0px");
       f.style.cssText = "width:" + w.toFixed(1) + "px;height:" + sr.height.toFixed(1) + "px;shape-outside:polygon(" + pts.join(",") + ")";
@@ -214,6 +217,14 @@
         if (r.width) left = Math.min(left, r.left);
       });
       var short = cr && left < cr.right + CLEAR ? cr.bottom + CLEAR - s2.top : 0;
+      // Beside the cards it also clears the line above them (S847): that line runs wider than the cards, and at 1600px
+      // the story's name and caption sat on it. Measured by its words, so a short line leaves the story where it is.
+      var up = head.querySelector(".mh-update") || head.querySelector("h1");
+      if (up && rg) {
+        rg.selectNodeContents(up);
+        var ur = rg.getBoundingClientRect();
+        if (ur.width && left < ur.right + CLEAR) short = Math.max(short, ur.bottom + CLEAR - s2.top);
+      }
       // Beside the cards the story wraps into the gap; when it rises out of the hero there, it goes under them.
       if (!under && s2.top < hr.top + 8) { under = true; f.style.cssText = ""; head.style.minHeight = ""; continue; }
       if (short <= 0.5) break;

@@ -1,4 +1,4 @@
-{"schema":1,"college":"Cerro Coso Community College","slug":"cerro_coso_community","basis":"live","census_at":"2026-12-20 07:24Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Cerro Coso Community College","slug":"cerro_coso_community","basis":"live","census_at":"2026-12-20 20:49Z","correction_rules":true,"programs":[
 {"cn":"42678","title":"Business Administration 2.0","award":"A.S. T Degree","cause":"found_not_extracted","lever":"paid_read","url":"https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=104","not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"30793","title":"Mathematics","award":"A.S. T Degree","cause":"found_not_extracted","lever":"paid_read","url":"https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=181"},
 {"cn":"18557","title":"Liberal Arts: Arts & Humanities","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},

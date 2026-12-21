@@ -1787,8 +1787,46 @@
         var X = assist(), t = ASSIST_SIGNAL.crs.title;
         var fam = X.familyOf(t(seed), items.map(t));
         return function (r) { return fam(t(r)); };
-      } }
+      } },
+    /* P0.4c (S847): the tabs without a save adapter group too, and their round is read-only: Copy prompt is the
+       action. A signal() string groups items that share it; an empty one holds the seed alone. TOP is never a
+       signal (Rule 7). Courses: the M-ID's code family. Credentials: the issuer. Exhibits: the issuer, where the
+       classified exhibit records (kb/cer_classified.json) name exactly one for the unified title. */
+    courses: { label: "the same code family", none: "This course has no code family to group by, so the round holds it alone.",
+      title: function (r) { return esc(r.title); },
+      signal: function (r) { return esc(r.primary); },
+      detail: function (r) { return esc(r.code); } },
+    credentials: { label: "the same issuer", none: "This credential names no issuer, so the round holds it alone.",
+      title: function (r) { return esc(r.title); },
+      signal: function (r) { return esc(r.also).trim().toLowerCase(); },
+      detail: function (r) { return esc(r.also); } },
+    exhibits: { label: "the same issuer", none: "No classified record names one issuer for this exhibit, so the round holds it alone.",
+      title: function (r) { return esc(r.title); },
+      prepare: function () { return exhibitIssuers(); },
+      signal: function (r) { return (state.exhibitIssuers && state.exhibitIssuers[esc(r.title)]) || ""; },
+      detail: function (r) { return (state.exhibitIssuers && state.exhibitIssuers[esc(r.title)]) || ""; } }
   };
+  /* Every other tab has no second signal yet, and shared words alone never group (COBIx's guard on #5140). */
+  var ASSIST_NONE = { label: "a shared signal", none: "This list has no signal to group by yet, so the round holds this item alone.",
+    title: function (r) { return esc(r.title); }, related: function () { return null; } };
+  function assistSignal(tab) { return ASSIST_SIGNAL[tab] || ASSIST_NONE; }
+  /* The unified exhibit title's issuer, read once, on the first AI Assist press on Exhibits: kept only where the
+     classified records give one issuer (2026-12-20: 842 of 3,193 titles; 31 name two or more and stay out). */
+  function exhibitIssuers() {
+    if (state.exhibitIssuers) return Promise.resolve(state.exhibitIssuers);
+    return getJSON("kb/cer_classified.json").then(function (j) {
+      var by = {}, recs = (j && j.records) || {};
+      Object.keys(recs).forEach(function (k) {
+        var r = recs[k], u = r && esc(r.unified_title), iss = r && esc(r.issuing_agency).trim();
+        if (!u || !iss) return;
+        (by[u] = by[u] || {})[iss] = true;
+      });
+      var out = {};
+      Object.keys(by).forEach(function (u) { var names = Object.keys(by[u]); if (names.length === 1) out[u] = names[0]; });
+      state.exhibitIssuers = out;
+      return out;
+    }).catch(function () { state.exhibitIssuers = {}; return state.exhibitIssuers; });
+  }
   function assist() { return window.CPL_COMMONS_ASSIST || null; }
   function loadAssist() {
     var X = assist();
@@ -1818,20 +1856,24 @@
       if (!st || st.tab !== tab) return;
       st.loading = false;
       if (!X) { st.error = "The grouping rules did not load, so AI Assist cannot group items. Reload the page to try again."; paint(); return; }
-      var sig = ASSIST_SIGNAL[tab];
-      var pool = queue.filter(function (r) { return !state.held[rowKey(tab, r)]; });
-      var related = sig.related(seed, pool);
-      st.seedTitle = esc(seed.title);
-      st.members = X.group(seed, pool, { title: sig.title, key: function (r) { return rowKey(tab, r); },
-        related: related || function () { return false; } });
-      if (!related) st.msg = sig.none || "Nothing to group by, so the round holds this item alone.";
-      paint();
+      var sig = assistSignal(tab);
+      return (sig.prepare ? sig.prepare() : Promise.resolve()).then(function () {
+        if (state.assist !== st) return;
+        var pool = queue.filter(function (r) { return !state.held[rowKey(tab, r)]; });
+        var opts = { title: sig.title, key: function (r) { return rowKey(tab, r); } }, alone;
+        if (sig.signal) { opts.signal = sig.signal; alone = !sig.signal(seed); }
+        else { var related = sig.related(seed, pool); opts.related = related || function () { return false; }; alone = !related; }
+        st.seedTitle = esc(seed.title);
+        st.members = X.group(seed, pool, opts);
+        if (alone) st.msg = sig.none || "Nothing to group by, so the round holds this item alone.";
+        paint();
+      });
     });
   }
   function assistPrompt(tab) {
-    var st = state.assist, sig = ASSIST_SIGNAL[tab];
+    var st = state.assist, sig = assistSignal(tab);
     return assist().prompt(META[tab].label, st.members, { title: function (r) { return esc(r.title); }, signalLabel: sig.label,
-      detail: function (r) { return tab === "subjects" ? (esc(r.code) ? "code " + esc(r.code) : "no code yet") : ""; } });
+      detail: function (r) { return tab === "subjects" ? (esc(r.code) ? "code " + esc(r.code) : "no code yet") : (sig.detail ? sig.detail(r) : ""); } });
   }
   function copyAssist(tab, pre, said) {
     var text = assistPrompt(tab), Cb = navigator.clipboard;
@@ -1926,6 +1968,37 @@
     if (C && typeof C.confBar === "function") { try { var n = C.confBar(score / 100, "Match with the item you started from"); if (n && n.nodeType) return n; } catch (e) { /* fall back to the number */ } }
     return el("span", { class: "ccl-cap", text: "Match " + score + " of 100" });
   }
+  /* P0.4c: a tab with no save adapter gets the group and Copy prompt; nothing in it saves from the page. */
+  function assistReadOnly(tab, body) {
+    var st = state.assist;
+    var head = el("div", { class: "ccl-tools" });
+    var close = el("button", { type: "button", class: "ccl-word", text: "Back to Curate" });
+    close.addEventListener("click", function () { state.assist = null; paint(); });
+    head.appendChild(el("span", { text: "AI Assist" }));
+    head.appendChild(close);
+    body.appendChild(head);
+    if (st.loading) { body.appendChild(el("p", { class: "ccl-empty", role: "status", text: "Grouping like items." })); return; }
+    if (st.error) { body.appendChild(el("p", { class: "ccl-empty", role: "status", text: st.error })); return; }
+    var n = st.members.length, sig = assistSignal(tab);
+    body.appendChild(el("p", { class: "ccl-cap", text: n + " like item" + (n === 1 ? "" : "s") + ", grouped by shared words and " + sig.label + "." }));
+    if (st.msg) body.appendChild(el("p", { class: "ccl-cap", role: "status", text: st.msg }));
+    body.appendChild(el("p", { class: "ccl-cap", text: "This list does not save from the page yet. Copy the prompt and work the group with the area bot." }));
+    var said = el("p", { class: "ccl-cap", role: "status" }), pre = el("pre", { class: "ccl-cap ccl-prompt" });
+    var cp = el("button", { type: "button", class: "ccl-act", text: "Copy prompt" });
+    cp.addEventListener("click", function () { copyAssist(tab, pre, said); });
+    body.appendChild(el("p", {}, [cp]));
+    body.appendChild(said);
+    body.appendChild(pre);
+    var list = el("ol", { class: "ccl-round", "aria-label": "The group" });
+    st.members.forEach(function (m, i) {
+      var li = el("li");
+      var d = sig.detail ? sig.detail(m.item) : "";
+      li.appendChild(el("div", { text: esc(m.item.title) + (d ? " · " + d : "") + (i === 0 ? " (the item you started from)" : "") }));
+      li.appendChild(bar100(m.score));
+      list.appendChild(li);
+    });
+    body.appendChild(list);
+  }
   function assistPanel(tab, body) {
     var st = state.assist, signed = saver().standing() === "signed_in", a = adapterFor(tab);
     var head = el("div", { class: "ccl-tools" });
@@ -1937,7 +2010,7 @@
     if (st.loading) { body.appendChild(el("p", { class: "ccl-empty", role: "status", text: "Grouping like items." })); return; }
     if (st.error) { body.appendChild(el("p", { class: "ccl-empty", role: "status", text: st.error })); return; }
     var n = st.members.length;
-    body.appendChild(el("p", { class: "ccl-cap", text: n + " like item" + (n === 1 ? "" : "s") + ", grouped by shared words and " + ASSIST_SIGNAL[tab].label + ". Nothing saves until you press." }));
+    body.appendChild(el("p", { class: "ccl-cap", text: n + " like item" + (n === 1 ? "" : "s") + ", grouped by shared words and " + assistSignal(tab).label + ". Nothing saves until you press." }));
     var said = el("p", { class: "ccl-cap", role: "status" }), pre = el("pre", { class: "ccl-cap ccl-prompt" });
     var cp = el("button", { type: "button", class: "ccl-word", text: "Copy prompt" });
     cp.addEventListener("click", function () { copyAssist(tab, pre, said); });
@@ -2048,8 +2121,8 @@
       var body = el("div", { class: "ccl-side-b" });
       var batch = queue.slice(0, 10);
       var A = adapterFor(tab);
-      if (A && state.assist && state.assist.tab === tab) {
-        assistPanel(tab, body);
+      if (state.assist && state.assist.tab === tab && (A || !ADAPTERS[tab])) {
+        if (A) assistPanel(tab, body); else assistReadOnly(tab, body);
         aside.appendChild(body);
         return aside;
       }
@@ -2112,9 +2185,12 @@
             edit.addEventListener("click", function () { state.editing = rk; state.draft = rowProposed(tab, r); paint(); });
             var hold = el("button", { type: "button", class: "ccl-word", text: "Hold" });
             hold.addEventListener("click", function () { state.held[rk] = true; state.editing = null; paint(); });
+            var ai = el("button", { type: "button", class: "ccl-word", text: "AI Assist" });
+            ai.addEventListener("click", function () { startAssist(tab, r, queue); });
             card.appendChild(ok);
             card.appendChild(edit);
             card.appendChild(hold);
+            card.appendChild(ai);
           }
           body.appendChild(card);
         });
