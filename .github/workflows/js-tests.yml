@@ -2325,7 +2325,7 @@ jobs:
       # student figure in the public file.
       - name: Exhibits review queue builder
         if: matrix.shard == 6
-        run: python3 tests/exhibits_review_build_test.py
+        run: python3 tests/exhibits_review_build_test.py && python3 tests/adult_ed_could_adopt_test.py
       # The title in use before a new one, and no course title on a certification (Sam, 2026-11-12): the one rule's
       # Python side against the fixture exhibits.js is pinned to (tests/title_in_use_parity.test.js), and the proposal.
       - name: Exhibits proposal, the title in use
@@ -2929,6 +2929,10 @@ jobs:
       - name: Adult Ed could adopt runs nightly (cer-procedures.yml)
         if: matrix.shard == 5
         run: python3 tests/adult_ed_could_adopt_nightly_test.py
+      # The Adult Ed page's College noncredit block: exam credit per college (S857).
+      - name: Adult Ed noncredit exam credit (kb/_build_adult_ed_noncredit_exam.py)
+        if: matrix.shard == 5
+        run: python3 tests/adult_ed_noncredit_exam_test.py
       # Merge-chain flattening (Session 187) — the curation overlay stores one
       # hop per row, so an identity merged into and then merged onward is both a
       # source and a target; the merge-target loop never skipped those, and 340
