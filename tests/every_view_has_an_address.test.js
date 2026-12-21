@@ -78,11 +78,13 @@ const READS_OWN_ROUTE = { "exhibits": 1, "cr-reference": 1, "program-requirement
   check("(E) ⭐ cpl-stories/cards/<audience> opens from its address and reports itself",
     /state\.aud = state\.view === "cards" && a\[1\] && AUD_RE\.test\(a\[1\]\) \? a\[1\] : "";/.test(STORIES) &&
     /return TAB \+ "\/cards" \+ \(state\.aud \? "\/" \+ encodeURIComponent\(state\.aud\) : ""\);/.test(STORIES));
-  // (E) the Commons' sub-views (#commons/ase, #collect, #3215): commons.js opens each from its arrival and
-  // reports its address; the round trip itself is in tests/commons_ase.test.js and tests/commons_data.test.js.
+  // (E) the Commons' sub-views (#collect, #3215): commons.js opens each from its arrival and
+  // reports its address; the round trip itself is in tests/commons_data.test.js.
   const COMMONS = fs.readFileSync("commons.js", "utf8");
-  check("(E) ⭐ commons/ase opens from its arrival and reports its address",
-    /a\[0\] === "ase"/.test(COMMONS) && /CPL_COMMONS_ASE\.address\(\) : "commons\/ase"/.test(COMMONS));
+  check("(E) ⭐ an ASE slice bookmark rewrites to #commons/lists/credentials",
+    /function redirectAse/.test(fs.readFileSync("tabs.js", "utf8"))
+    && /a\[0\] === "ase"/.test(COMMONS)
+    && /commons\/lists\/credentials/.test(COMMONS));
   const TABSJS = fs.readFileSync("tabs.js", "utf8");
   check("(E) ⭐ a Common Subjects Reference bookmark rewrites to #commons/lists/subjects",
     /function redirectCsr/.test(TABSJS) && /#commons\/lists\/subjects/.test(TABSJS));
@@ -137,7 +139,7 @@ const READS_OWN_ROUTE = { "exhibits": 1, "cr-reference": 1, "program-requirement
   const LISTSJS = fs.readFileSync("commons_canonical_lists.js", "utf8");
   check("(E) ⭐ commons/lists[/<tab>] opens from its arrival and reports its address",
     /a\[0\] === "lists"/.test(COMMONS) && /CPL_CANONICAL_LISTS\.address\(\) : "commons\/lists"/.test(COMMONS)
-    && /return "commons\/lists\/" \+ \(state\.tab \|\| "subjects"\)/.test(LISTSJS));
+    && /return "commons\/lists\/" \+ t/.test(LISTSJS));
   // The held codes (S695): #commons/subjects/held, the same address path; the round trip is in
   // tests/commons_subjects_held.test.js (1, 5).
   check("(E) commons/subjects/held is a view of the Subjects list's address", /var HELD = "held"/.test(SUBJJS) && /S\.view === HELD/.test(SUBJJS));

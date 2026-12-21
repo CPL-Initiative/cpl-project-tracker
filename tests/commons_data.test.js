@@ -403,9 +403,9 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   check("review leave 1 ⭐: moving to #commons with the panel open leaves the header and menu live", !head9.hasAttribute("inert") && !r9.d.querySelector("[inert]") && !r9.d.querySelector("#cdd-h"));
   const r10 = load("#collect/college/gamma-college", DATA4);
   await r10.M.boot(); await settle();
-  r10.w.history.replaceState(null, "", "#commons/ase");
+  r10.w.history.replaceState(null, "", "#commons/lists/credentials");
   r10.w.dispatchEvent(new r10.w.HashChangeEvent("hashchange"));
-  check("review inert 2: a hashchange to #commons/ase releases it too", !r10.d.querySelector("[inert]"));
+  check("review inert 2: a hashchange to #commons/lists/credentials releases it too", !r10.d.querySelector("[inert]"));
   // a session renewal redraws the view as it stands, never the arrival's college
   const r11 = load("#collect/college/gamma-college", DATA4);
   await r11.M.boot(); await settle();

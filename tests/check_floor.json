@@ -139,6 +139,7 @@
     "commons_acted_durable.test.js": 11,
     "commons_arrival.test.js": 7,
     "commons_ase.test.js": 36,
+    "ase_retired_redirect.test.js": 7,
     "commons_bar_not_done_split.test.js": 7,
     "commons_bar_program_base.test.js": 7,
     "commons_card_format.test.js": 14,

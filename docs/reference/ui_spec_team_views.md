@@ -25,6 +25,7 @@ section is filled, those two files and CLAUDE.md's Presentation rules still gove
 - A refused save says nothing changed. The row stays to curate.
 - Read-back is person-settled: a person's live save outranks any machine row.
 - Measured by `npm run a11y commons-lists` (390 and 1440) and `tests/canonical_lists_saves.test.js`.
+- Wave 2 PR 8: an ASE certification on `#commons/lists/credentials` shows each college in the sidebar as Lists credit, Likely match, or No answer yet. Old `#commons/ase` bookmarks rewrite to that list.
 
 ## 2. Sections to fill as views retire
 

@@ -727,7 +727,6 @@
   var redraw = null;
   /* The view a sign-in link returns to (cpl_session.js viewAddress); the address arrival() below opens. */
   if (window.CPL_SESSION && CPL_SESSION.viewAddress) CPL_SESSION.viewAddress("commons", function () {
-    if (ASE.on) return window.CPL_COMMONS_ASE ? CPL_COMMONS_ASE.address() : "commons/ase";
     if (SUBJ.on) return window.CPL_COMMONS_SUBJECTS ? CPL_COMMONS_SUBJECTS.address() : "commons/subjects";
     if (LISTS.on) return window.CPL_CANONICAL_LISTS ? CPL_CANONICAL_LISTS.address() : "commons/lists";
     /* The collection view's address is #collect/...; inside the tab it reads commons/collect/..., which arrive() opens. */
@@ -744,17 +743,6 @@
   /* An arrival is read on a visit: the first, one after another tab, or a new address. The header's unlock
      re-fires cpl-tab-activated for the open tab; that is no visit, so a view switched to since stays. */
   var away = true, seenHash = null;
-  /* The first slice of the Commons plan (#3111, the v2 Agreed final): ASE, where a certification can count at every
-     college. #commons/ase and #commons/ase/<title> open it; commons_ase.js draws it, read-only. */
-  var ASE = { on: false, title: "" };
-  function showAse(root) {
-    function go() {
-      if (!window.CPL_COMMONS_ASE) { notice(root, "The ASE slice (commons_ase.js) could not be loaded. Reload the tab to try again."); return null; }
-      return CPL_COMMONS_ASE.boot(root, ASE.title, { noted: function (h) { seenHash = h; } });
-    }
-    if (window.CPL_COMMONS_ASE || !(window.CPL_TABS && CPL_TABS.loadScript)) return Promise.resolve(go());
-    return new Promise(function (res) { CPL_TABS.loadScript("commons_ase.js", "CPL_COMMONS_ASE", function () { res(go()); }); });
-  }
   /* The Subjects list (S694; Sam, 2026-11-20: "don't we need a commons card for subjects to house the common subjects
      and local subject titles we'll be establishing from catalog data?"): #commons/subjects, #commons/subjects/<college
      slug> and #commons/subjects/disagree open it; commons_subjects.js draws it from kb/status/local_subject_titles.json. */
@@ -873,6 +861,8 @@
     if (a[0] === "details" && a[1] === "decisions") return null;
     if (a[0] === "details" || a[0] === "needs" || a[0] === "build") return "commons";
     if (a[0] === "case" && a[1]) return "commons/details/decisions/" + a.slice(1).map(encodeURIComponent).join("/");
+    /* Wave 2 PR 8: the ASE slice retired into #commons/lists/credentials. */
+    if (a[0] === "ase") return a[1] ? "commons/lists/credentials/" + a.slice(1).map(encodeURIComponent).join("/") : "commons/lists/credentials";
     return null;
   }
   function arrive() {
@@ -897,15 +887,14 @@
     if (retired) {
       try { if (window.history && history.replaceState) history.replaceState(null, "", "#" + retired); } catch (e) { /* the view still opens */ }
       h = "#" + retired; seenHash = h;
-      a = retired === "commons" ? null : retired.split("/").slice(1);
+      a = retired === "commons" ? null : retired.split("/").slice(1).map(function (x) { try { return decodeURIComponent(x); } catch (e) { return x; } });
     }
-    ASE.on = !!(a && a[0] === "ase");
     DATA.on = !!cm || !!(a && a[0] === "data");
     SUBJ.on = !cm && !!(a && a[0] === "subjects");
     LISTS.on = !cm && !!(a && a[0] === "lists");
     RECORD.on = !!(a && a[0] === "details" && a[1] === "decisions");
     RECORD.id = RECORD.on && a[2] ? a.slice(2).join("/") : "";
-    FRONT.on = !ASE.on && !DATA.on && !SUBJ.on && !LISTS.on && !RECORD.on;
+    FRONT.on = !DATA.on && !SUBJ.on && !LISTS.on && !RECORD.on;
     FRONT.focus = FRONT.on && a && (a[0] === "jobs" || a[0] === "needs-you") ? "jobs" : "";
     /* #commons/jobs/<key> (Clarity, 2026-12-07), or an older #commons/jobs/<n> read against Sam's list as it stands.
        A job key must keep the shape this test reads (lowercase letter, then lowercase letters, digits or hyphens), or its
@@ -915,7 +904,6 @@
     FRONT.course = FRONT.on && a && a[0] === "course" ? String(a[1] || "") : "";
     FRONT.card = FRONT.on && a && a[0] === "card" ? String(a[1] || "") : "";
     FRONT.bar = FRONT.on && a && a[0] === "bar" ? "commons/bar/" + a.slice(1).map(encodeURIComponent).join("/") : "";
-    if (ASE.on) { ASE.title = a.slice(1).join("/"); return true; }
     if (SUBJ.on) { SUBJ.view = a.slice(1).join("/"); return true; }
     if (LISTS.on) { LISTS.tab = a.slice(1).join("/") || "subjects"; return true; }
     if (DATA.on) { DATA.filter = cm ? cm[1] || "" : a.slice(1).join("/"); return true; }   // a filter, a college (college/<slug>) or both
@@ -928,16 +916,15 @@
      surfaces"). Only once the tab has drawn. */
   var reboot = null;
   window.addEventListener("cpl-session-changed", function () {
-    if ((!redraw && !ASE.on && !DATA.on && !SUBJ.on && !LISTS.on && !FRONT.on && !RECORD.on) || reboot || !document.getElementById(ROOT_ID)) return;
+    if ((!redraw && !DATA.on && !SUBJ.on && !LISTS.on && !FRONT.on && !RECORD.on) || reboot || !document.getElementById(ROOT_ID)) return;
     DATA.keep = DATA.on;
     reboot = Promise.resolve(boot()).then(function () { reboot = null; DATA.keep = false; }, function () { reboot = null; DATA.keep = false; });
   });
   /* boot() runs once; a later visit on an address that names a filter word redraws the cards on it. */
   window.addEventListener("cpl-tab-activated", function (e) {
     if (!(e && e.detail && e.detail.tab === "commons")) return;
-    var wasAse = ASE.on || DATA.on || SUBJ.on || LISTS.on, wasFront = FRONT.on, wasRecord = RECORD.on, hadCourse = FRONT.course, hadCard = FRONT.card, hadBar = FRONT.bar, root = document.getElementById(ROOT_ID);
+    var wasAse = DATA.on || SUBJ.on || LISTS.on, wasFront = FRONT.on, wasRecord = RECORD.on, hadCourse = FRONT.course, hadCard = FRONT.card, hadBar = FRONT.bar, root = document.getElementById(ROOT_ID);
     var named = arrive();
-    if (ASE.on) { if (named) showAse(root); return; }
     if (DATA.on) { if (named) showData(root); return; }
     if (SUBJ.on) { if (named) showSubjects(root); return; }
     if (LISTS.on) { if (named) showLists(root); return; }
@@ -989,7 +976,7 @@
       el("p", { cls: "cmn-lede", text: countWords(cards.length).replace(/^./, function (ch) { return ch.toUpperCase(); }) + " common references the California Community Colleges keep together for credit for prior learning." }),
       el("p", { cls: "cmn-sub" }, ["Each college keeps its own catalog. The Commons gives every college one shared name to point to and shows how its own version lines up with it. ",
         el("span", { cls: "cmn-note", text: data && data.written_at ? "Figures read " + stampOf(data.written_at) + "." : "" })]),
-      el("p", { cls: "cmn-sub", id: "cmn-ase-line" }, ["The first slice a student sees: ", el("a", { href: "#commons/ase", text: "where an ASE certification can count" }), ", at every college."]),
+      el("p", { cls: "cmn-sub", id: "cmn-ase-line" }, ["Where an ASE certification can count, at every college: ", el("a", { href: "#commons/lists/credentials", text: "the Credentials list" }), "."]),
       el("p", { cls: "cmn-sub", id: "cmn-data-line" }, ["What we have collected for each college, how complete it is, how confident we are in it and what is in the way: ", el("a", { href: "#collect", text: "College Data Collection" }), "."])
     ]));
 
@@ -1232,7 +1219,6 @@
     /* The way back (Sam, 2026-11-21, item 9): commons_front.js places "Back to CPL Commons" on College Data Collection
        and every Commons view, so it loads on any arrival, not only the front page's. */
     need("commons_front.js", "CPL_COMMONS_FRONT").then(function () { if (window.CPL_COMMONS_FRONT && CPL_COMMONS_FRONT.placeBack) CPL_COMMONS_FRONT.placeBack(); });
-    if (ASE.on) return showAse(root);
     if (DATA.on) return showData(root);
     if (SUBJ.on) return showSubjects(root);
     if (LISTS.on) return showLists(root);

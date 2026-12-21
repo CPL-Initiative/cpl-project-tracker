@@ -66,9 +66,20 @@
     try { history.replaceState(history.state, '', location.pathname + location.search + to); }
     catch (e) { location.replace(to); }
   }
+  /* Wave 2 PR 8: the ASE slice retired into #commons/lists/credentials. Old hashes
+     (#commons/ase, #commons/ase/<title>) rewrite in place so a bookmark lands. */
+  function redirectAse() {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (h !== 'commons/ase' && h.indexOf('commons/ase/') !== 0) return;
+    var rest = h === 'commons/ase' ? '' : h.slice('commons/ase/'.length);
+    var to = '#commons/lists/credentials' + (rest ? '/' + rest : '');
+    try { history.replaceState(history.state, '', location.pathname + location.search + to); }
+    catch (e) { location.replace(to); }
+  }
   function parseHash() {
     redirectOld();
     redirectCsr();
+    redirectAse();
     var h = (location.hash || '').replace(/^#/, '');
     var parts = h.split('/');
     if (FOLDED[parts[0]]) parts = FOLDED[parts[0]].concat(parts.slice(1));

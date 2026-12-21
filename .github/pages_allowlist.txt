@@ -347,7 +347,6 @@ publish college_lookup.js
 publish college_report_generator.js
 publish college_short_names.js
 publish commons.js
-publish commons_ase.js
 publish commons_assist.js
 publish commons_back.js
 publish commons_canonical_lists.js
