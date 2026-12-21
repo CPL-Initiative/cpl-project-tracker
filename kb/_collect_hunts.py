@@ -501,8 +501,7 @@ def build(root=ROOT):
         elif x["kind"] == "outline_reread" and x.get("guest"):
             # The census never answers a guest-loaded college: the row names the guest read from the start, and its
             # date is the later of its recheck and the next census, taken from the files alone so --check stays
-            # deterministic.
-            # deterministic. recheck_was only where the date moved (COBIx on #5234; tests/commons_hunts.test.js (1)).
+            # deterministic; recheck_was only where the date moved (COBIx on #5234; tests/commons_hunts.test.js (1)).
             x["recheck_cause"] = STALE_CAUSE["outline_reread_guest"] % x["guest"]
             if census_next and x["recheck_on"] < census_next:
                 x["recheck_was"], x["recheck_on"] = x["recheck_on"], census_next
