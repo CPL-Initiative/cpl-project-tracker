@@ -1,0 +1,79 @@
+{
+ "run": "50756073731",
+ "at": "2026-12-21T08:03:28Z",
+ "loads": 6,
+ "summary": {
+  "colleges": 1,
+  "by_system": {
+   "curriqunet": 1
+  },
+  "by_access": {
+   "public": 1
+  },
+  "by_outline": {
+   "outline_with_slos": 1
+  },
+  "prints_slos": 1
+ },
+ "rows": [
+  {
+   "college": "Crafton Hills College",
+   "cor_system": "curriqunet",
+   "cor_url": "https://craftonhills.curriqunet.com/",
+   "cor_access": "public",
+   "cor_outline": "outline_with_slos",
+   "cor_outline_url": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11256?entityType=Course&reportId=343",
+   "cor_prints_slos": true,
+   "cor_slo": "Requisites and Requisite Analysis None Student Learning Outcomes Upon successful completion of this course, students should be able to: Analyze, journalize, and post business transactions to ledger accounts through the knowledge of accounting concepts and principles. Explain the concept of double-en",
+   "slo_pages": [],
+   "hosts": [
+    {
+     "system": "curriqunet",
+     "url": "https://craftonhills.curriqunet.com/",
+     "from": "registry",
+     "host": "craftonhills.curriqunet.com",
+     "status": 200,
+     "final_url": "https://craftonhills.curriqunet.com/",
+     "title": "Dashboard",
+     "access": "public",
+     "outline_words": false,
+     "slos": false,
+     "outline": {
+      "verdict": "outline_with_slos",
+      "start": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11256?entityType=Course&reportId=343",
+      "url": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11256?entityType=Course&reportId=343",
+      "slo": "Requisites and Requisite Analysis None Student Learning Outcomes Upon successful completion of this course, students should be able to: Analyze, journalize, and post business transactions to ledger accounts through the knowledge of accounting concepts and principles. Explain the concept of double-en",
+      "start_from": "kb/course_outline_index/index_44477383894.json",
+      "starts_tried": [
+       "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9269?entityType=Course&reportId=337",
+       "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11256?entityType=Course&reportId=343"
+      ]
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "why": "homepage",
+     "url": "https://www.craftonhills.edu/",
+     "final_url": "https://www.craftonhills.edu/",
+     "status": 200,
+     "title": "Home - Crafton Hills College"
+    },
+    {
+     "why": "catalog",
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog",
+     "final_url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog",
+     "status": 200,
+     "title": "Crafton Hills College\u00a0-\u00a0SmartCatalog"
+    },
+    {
+     "why": "system: curriqunet",
+     "url": "https://craftonhills.curriqunet.com/",
+     "final_url": "https://craftonhills.curriqunet.com/",
+     "status": 200,
+     "title": "Dashboard"
+    }
+   ]
+  }
+ ]
+}
