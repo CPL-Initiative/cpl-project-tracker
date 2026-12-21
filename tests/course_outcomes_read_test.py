@@ -128,13 +128,22 @@ def _():
             os.makedirs(os.path.join(d, folder))
             open(os.path.join(d, folder, "read_1_p1of1.json"), "w").write("{}")
         assert reader.guest_loaded_only(d, "both") is None     # a catalog read beside the guest read counts its own
-    try:
-        reader.main(["--catalog", "de_anza", "--new-only"])
-    except SystemExit as e:
-        msg = str(e)
-        assert "no new-only catalog reread" in msg and "kb/course_outcomes/elumen_deanza" in msg and "road guest" in msg, msg
-    else:
-        raise AssertionError("the reread of a guest-loaded college was not stopped")
+    # The read's folder is a temp copy of the guest folder's name alone, so a regression files nothing under kb/.
+    held = reader.OUT_DIR
+    with tempfile.TemporaryDirectory() as d:
+        os.makedirs(os.path.join(d, "elumen_deanza"))
+        open(os.path.join(d, "elumen_deanza", "read_1_p1of1.json"), "w").write("{}")
+        reader.OUT_DIR = d
+        try:
+            reader.main(["--catalog", "de_anza", "--new-only"])
+        except SystemExit as e:
+            msg = str(e)
+            assert "no new-only catalog reread" in msg and "elumen_deanza" in msg and "road guest" in msg, msg
+        else:
+            raise AssertionError("the reread of a guest-loaded college was not stopped")
+        finally:
+            reader.OUT_DIR = held
+        assert not os.path.exists(os.path.join(d, "deanza")), "the stopped read made its folder"
 
 
 @check("the read workflow passes new_only=1 to the reader as --new-only, on a full read only")
