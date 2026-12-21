@@ -10,10 +10,10 @@
     "other": 150000
   },
   "summary": {
-    "files": 1764,
-    "bytes": 21132082,
+    "files": 1765,
+    "bytes": 21141326,
     "over_budget": 10,
-    "handoff_max": 852,
+    "handoff_max": 853,
     "always_loaded_files": 1,
     "always_loaded_bytes": 50264,
     "superseded_files": 0,
@@ -26,7 +26,7 @@
       },
       "other": {
         "files": 193,
-        "bytes": 7614717,
+        "bytes": 7614799,
         "over": 3
       },
       "index": {
@@ -46,25 +46,24 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 599665,
+        "bytes": 600738,
         "over": 5
       },
       "handoff": {
-        "files": 801,
-        "bytes": 6776420,
+        "files": 802,
+        "bytes": 6784509,
         "over": 1
       }
     },
     "by_rule": {
       "oversized_doc": 10,
       "house_voice": 1,
-      "vault_heavy_path": 124,
-      "checkpoint_overdue": 1
+      "vault_heavy_path": 124
     },
     "vault": {
-      "files": 35450,
-      "bytes": 2073122692,
-      "heavy_bytes": 1412437676,
+      "files": 35460,
+      "bytes": 2074890815,
+      "heavy_bytes": 1412442133,
       "heavy_share": 0.681,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -277,13 +276,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 22545,
+        "bytes": 23618,
         "limit": 20000,
         "lane": "roadmap_lane",
-        "over_by": 2545,
-        "ratio": 1.13
+        "over_by": 3618,
+        "ratio": 1.18
       },
-      "message": "22,545 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "message": "23,618 B is 1.2× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/program-requirements-harvest.md"
     },
     {
@@ -472,10 +471,10 @@
       "fixable": false,
       "path": "kb/status/commons_data_programs",
       "detail": {
-        "bytes": 10276985,
+        "bytes": 10281442,
         "kind": "dir"
       },
-      "message": "directory totals 10,276,985 B inside the vault"
+      "message": "directory totals 10,281,442 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1576,17 +1575,6 @@
         "kind": "file"
       },
       "message": "2,008,923 B single file inside the vault"
-    },
-    {
-      "rule": "checkpoint_overdue",
-      "fixable": false,
-      "path": "docs/session_852_handoff.md",
-      "detail": {
-        "commits_since": 8,
-        "budget": 6,
-        "handoff": "session_852_handoff.md"
-      },
-      "message": "8 commit(s) have landed since `docs/session_852_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
     }
   ]
 }

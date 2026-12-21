@@ -1,0 +1,781 @@
+{
+ "what": "Victor Valley College: each Active-program course code with no SLO row, with the reason the outline read did not file one",
+ "by": "S852, the 09:12Z firing of 2026-12-21",
+ "live_select": {
+  "at": "2026-12-21T09:31:16Z",
+  "sql": "distinct course codes on coci_program_courses for the college's Active programs (coci_college_programs.status = 'Active'), keyed as kb/course_key.py keys them, less the keys course_outcomes holds with kind 'slo' (rows flagged tenant_college_differs or control_number_conflict left out)",
+  "active_keys": 842,
+  "with_slo": 719,
+  "without": 123,
+  "raw_codes_without": 125,
+  "note": "125 printed codes are 123 keys: CIS 101 and CIS101, TA 115 and TA115"
+ },
+ "index": "kb/course_outline_index/index_49990609488.json (2026-12-17)",
+ "read": "50213577983 (2026-12-18), wanted 806",
+ "classes": {
+  "index_code_holds_two_courses_left_unread": "The index holds two or more courses under the one code this folds to (the code pattern drops a decimal: AUTO 79.1 reads AUTO 79), so the read left the code unread. 12 index codes: AHOM 020, AHOM 075, AUTO 50, AUTO 60, AUTO 77, AUTO 79, AUTO 80, AUTO 85, AUTO 89, AUTO 99, ESL 010, TA 115.",
+  "indexed_outline_no_record_names_the_code": "The index holds an Active outline under the code this reads as, and no loaded program record names the code, so no read asked for it.",
+  "number_not_in_index": "The index holds the subject and no Active outline under this number.",
+  "common_course_number_not_in_index": "A common course number (C and four digits) the index holds no Active outline under.",
+  "subject_not_in_index": "The code reads as a subject the index does not hold."
+ },
+ "counts": {
+  "number_not_in_index": 80,
+  "indexed_outline_no_record_names_the_code": 14,
+  "index_code_holds_two_courses_left_unread": 25,
+  "subject_not_in_index": 2,
+  "common_course_number_not_in_index": 4
+ },
+ "rows": [
+  {
+   "code": "AHOM 20",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": false
+  },
+  {
+   "code": "AHOM 20.1",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": false
+  },
+  {
+   "code": "AHOM 75",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": false
+  },
+  {
+   "code": "AHOM 75.1",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": false
+  },
+  {
+   "code": "APE 160A",
+   "index_code": "APE 160A",
+   "class": "indexed_outline_no_record_names_the_code",
+   "a_record_names_it": false
+  },
+  {
+   "code": "APE 160B",
+   "index_code": "APE 160B",
+   "class": "indexed_outline_no_record_names_the_code",
+   "a_record_names_it": false
+  },
+  {
+   "code": "APE 160C",
+   "index_code": "APE 160C",
+   "class": "indexed_outline_no_record_names_the_code",
+   "a_record_names_it": false
+  },
+  {
+   "code": "ART 110",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "ART 111",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 100",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 50.2",
+   "index_code": "AUTO 50",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 51C",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 52",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 56A",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 59",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 60",
+   "index_code": "AUTO 60",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 60.1",
+   "index_code": "AUTO 60",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 60.2",
+   "index_code": "AUTO 60",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 60.5",
+   "index_code": "AUTO 60",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 68",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 770",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 771",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 772",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 773",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 79",
+   "index_code": "AUTO 79",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 79.1",
+   "index_code": "AUTO 79",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 79.2",
+   "index_code": "AUTO 79",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 79.3",
+   "index_code": "AUTO 79",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 80.1",
+   "index_code": "AUTO 80",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 80.2",
+   "index_code": "AUTO 80",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 85.2",
+   "index_code": "AUTO 85",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 85.3",
+   "index_code": "AUTO 85",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 85D",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 89.3",
+   "index_code": "AUTO 89",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 89.4",
+   "index_code": "AUTO 89",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 90",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 90.A",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 95A8L",
+   "index_code": null,
+   "class": "subject_not_in_index",
+   "a_record_names_it": false
+  },
+  {
+   "code": "AUTO 99.1",
+   "index_code": "AUTO 99",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 99.2",
+   "index_code": "AUTO 99",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 99.3",
+   "index_code": "AUTO 99",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO 99.4",
+   "index_code": "AUTO 99",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO0774",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO0970",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO560",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO571",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AUTO851",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AVA 151",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AVA 152",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "AVA0161",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": false
+  },
+  {
+   "code": "AVA0162",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": false
+  },
+  {
+   "code": "BIOL 295B-H",
+   "index_code": "BIOL 295B",
+   "class": "indexed_outline_no_record_names_the_code",
+   "a_record_names_it": false
+  },
+  {
+   "code": "BIOL 295C-H",
+   "index_code": "BIOL 295C",
+   "class": "indexed_outline_no_record_names_the_code",
+   "a_record_names_it": false
+  },
+  {
+   "code": "BIOL C1000",
+   "index_code": null,
+   "class": "common_course_number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "BRE 121",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "CHDV 105",
+   "index_code": "CHDV 105",
+   "class": "indexed_outline_no_record_names_the_code",
+   "a_record_names_it": false
+  },
+  {
+   "code": "CIS 101",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "CIS 1480",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "CIS 1636",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "CIS 1637",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "CIS101",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "CMST 110",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "CT 60A",
+   "index_code": "CT 60A",
+   "class": "indexed_outline_no_record_names_the_code",
+   "a_record_names_it": false
+  },
+  {
+   "code": "CT 60B",
+   "index_code": "CT 60B",
+   "class": "indexed_outline_no_record_names_the_code",
+   "a_record_names_it": false
+  },
+  {
+   "code": "CT 60C",
+   "index_code": "CT 60C",
+   "class": "indexed_outline_no_record_names_the_code",
+   "a_record_names_it": false
+  },
+  {
+   "code": "CT 60D",
+   "index_code": "CT 60D",
+   "class": "indexed_outline_no_record_names_the_code",
+   "a_record_names_it": false
+  },
+  {
+   "code": "CTPW 116A",
+   "index_code": "CTPW 116A",
+   "class": "indexed_outline_no_record_names_the_code",
+   "a_record_names_it": false
+  },
+  {
+   "code": "CTPW 119",
+   "index_code": "CTPW 119",
+   "class": "indexed_outline_no_record_names_the_code",
+   "a_record_names_it": false
+  },
+  {
+   "code": "EMS 150",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "ENGL 2410",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": false
+  },
+  {
+   "code": "ENGL 2411",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": false
+  },
+  {
+   "code": "ENGL 2412",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": false
+  },
+  {
+   "code": "ENGL 2413",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": false
+  },
+  {
+   "code": "ENGL 2425",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "ENGL 2430",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "ENGL 2431",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "ENGL 2432",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "ENGL 2433",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "ENGL 2434",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "ENGL 2435",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "ENGL 2440",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "ENGL 2441",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "ENGL 2446",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "ENGLH101",
+   "index_code": null,
+   "class": "subject_not_in_index",
+   "a_record_names_it": false
+  },
+  {
+   "code": "ESL 10.1",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": false
+  },
+  {
+   "code": "ESL 10.2",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": false
+  },
+  {
+   "code": "ESL 10.6",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": false
+  },
+  {
+   "code": "ESL 10.8",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": false
+  },
+  {
+   "code": "ESL 10.9",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": false
+  },
+  {
+   "code": "ESL 9201",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "ESL0103",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": false
+  },
+  {
+   "code": "ESL9300",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "ESL9400",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "HIST C1001H",
+   "index_code": null,
+   "class": "common_course_number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "HLTH 108",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": false
+  },
+  {
+   "code": "HLTH 109",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": false
+  },
+  {
+   "code": "HLTH 1401",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "KIN 1401",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "KIN 1462",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "KIN 208",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "KIND 1467",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "KIND 1468",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "KIND 1469",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "KIND 1470",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "KIND 1471",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "KIND 1472",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "KIND 1473",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "KIND 1474",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "KIND 1475",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "KIND 166A",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "MATH 114",
+   "index_code": "MATH 114",
+   "class": "indexed_outline_no_record_names_the_code",
+   "a_record_names_it": false
+  },
+  {
+   "code": "MATH C2210",
+   "index_code": null,
+   "class": "common_course_number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "MATH C2220",
+   "index_code": null,
+   "class": "common_course_number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "PHIL 118",
+   "index_code": "PHIL 118",
+   "class": "indexed_outline_no_record_names_the_code",
+   "a_record_names_it": false
+  },
+  {
+   "code": "PHOT 1430",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "PHOT 1480",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "PHOT 1490",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "SOC 217",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "TA 115",
+   "index_code": "TA 115",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "TA 115.1",
+   "index_code": "TA 115",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "TA 115.2",
+   "index_code": "TA 115",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "TA 115.3",
+   "index_code": "TA 115",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "TA 115.4",
+   "index_code": "TA 115",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  },
+  {
+   "code": "TA 1467",
+   "index_code": null,
+   "class": "number_not_in_index",
+   "a_record_names_it": true
+  },
+  {
+   "code": "TA115",
+   "index_code": "TA 115",
+   "class": "index_code_holds_two_courses_left_unread",
+   "a_record_names_it": true
+  }
+ ]
+}
