@@ -1,0 +1,47 @@
+{
+  "_about": "Library check receipt (scripts/library_check.py): the cpl_library_checks rows this run inserted and each listing's before-values, written before the listing's update. Roll back a listing by writing its before-values with the service key; roll back the rows with: delete from public.cpl_library_checks where created_by = '<created_by>' (the table's owner; no role may delete a check).",
+  "at": "2026-12-21T21:18:24.585339+00:00",
+  "created_by": "library-publish.yml run 50901136772 attempt 1",
+  "checks": [
+    {
+      "id": "0254d1ea-0972-4c81-a383-4c4171c29ad6",
+      "library_id": "bc20bfc0-292c-4dec-9187-a2726345fed7",
+      "version_key": "version:1",
+      "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/adult-ed-cpl-starting-points/",
+      "result": "pass",
+      "findings": 0,
+      "checked_at": "2026-12-21T21:18:46.970646+00:00",
+      "report_url": "https://cpl-initiative.github.io/cpl-project-tracker/library/adult-ed-cpl-starting-points/accessibility/20261221-211824Z.txt"
+    },
+    {
+      "id": "5205d8a0-a4cb-45fb-8d8f-e1f4f7ba30a0",
+      "library_id": "b3ef3d84-be20-4b44-af28-116418910315",
+      "version_key": "version:1",
+      "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/my-cpl-story/",
+      "result": "fail",
+      "findings": 21,
+      "checked_at": "2026-12-21T21:18:46.970646+00:00",
+      "report_url": "https://cpl-initiative.github.io/cpl-project-tracker/library/my-cpl-story/accessibility/20261221-211824Z.txt"
+    }
+  ],
+  "listed": [],
+  "unlisted": [
+    {
+      "record_id": "bc20bfc0-292c-4dec-9187-a2726345fed7",
+      "slug": "adult-ed-cpl-starting-points",
+      "why": "its page changed since its last passing check",
+      "unlisted": true,
+      "before": {
+        "public_listed": true,
+        "publish_target": "public",
+        "updated_by": "Sam",
+        "updated_at": "2026-12-15T01:32:38.707462+00:00"
+      },
+      "update": {
+        "public_listed": false,
+        "updated_by": "library-check@bot"
+      },
+      "publish_target_restored": true
+    }
+  ]
+}
