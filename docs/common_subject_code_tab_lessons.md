@@ -1173,3 +1173,43 @@ Riverside's Colleague is the only other schedule system on file; no other colleg
   only disciplines spanning two or more codes). `None` is the clean state; `in (None, "MUSC")` stays.
 - **A migration header comes from its generator.** The VNRS header line on Crafton Hills VNUR/N (a noncredit code of
   its own, filed whole) went into `render_sql` in `kb/_subject_unfold.py` (#4608), never a hand edit of the SQL.
+
+## Moved from the lane (S848)
+
+The two Status paragraphs below left `docs/reference/lanes/common-subjects-reference.md` verbatim at the S848 checkpoint (2026-12-21), when the lane passed its 20 KB budget.
+
+**APPLIED (S839, Dec 18): the Batch-1 content re-mint** (#4893 the plan, #5091 the `kb_curation` apply, #5093 the
+follow-up). COBIx cleared the discipline gate (`d-batch-1-remint-discipline-gate-cleared-2026-12-18`). 20 re-keys and
+5 discipline-only moves (BUSI M1019 to ACCT M1110, ITIS M1417 to BUSI M1523), the 7 held cards split plus ELEC M1047,
+80 cross-lists, ELEC M1045, M9011 and M9046 to Welding, no retirements (ITIS M1578 and MACH M1063 kept). **RULED (Sam,
+2026-12-18):** ELEC, ELET and ELCT stay separate MQ disciplines and cross-list
+(`r-electricity-electronics-cross-list-sam-2026-12-18`). Re-key run 50388866495 (23 ids); supabase-migrate run
+50391427200 (109 guarded rows, receipt `kb/receipts/migration_s839_content_remint_b1_50391427200.json`); live read on
+#5091: cross_lists 80, CNST M1189 pointers 7, BUSI M1019 rows 0, ACCT M1110 rows 3; Honors pairs 381. #5093 resolves
+the twin-courses test through `kb/alias_chain.py`. The record: [`mid_lifecycle`](../mid_lifecycle.md), *the content
+re-mint, batch 1*. **Pitfall** (`p-daily-build-subject-recs-lag-after-remint-s839`): `scripts/daily_build.sh` builds
+`local_subject_recommendations.json` before `_statewide_subject_codes.py` rewrites the cards, so it lags a day after
+any re-mint; that turned `main` red until #5095 rebuilt it (MUSI M1046 now 87 through the cross-list). **NEXT:** SkyView
+layout points for the new split ids (DENT M1143, CNST M1188, CNST M1189); reorder the two steps in `daily_build.sh`.
+The three statewide filings (KIN, ART, CHICANO; #5072, #5076, #5077) are verbatim in
+[`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/common-subjects-reference.md (S839 checkpoint)*;
+**NEXT** there: confirm `kb/reference/subject_filings_owed.json`'s three rows read settled.
+
+**LIVE: the List view (2026-11-01) and the Local subjects List (2026-11-03).** `#canonical-subj4/list` (one row per MQ
+discipline; Edit, Edit every row and *Confirm this pick* write the same `_CANON_SUBJ4::` kb_curation rows; the Reference
+view retired into it, 2026-11-04) and `#canonical-subj4/local[/<filter>]` (one row per local code; *Confirm* writes
+`_SUBJ_DISC::<CODE>` under DR-25). The paragraph as it stood, every surface, sync rule and guard named,
+[`docs/roadmap_archive_8.md`](../../roadmap_archive_8.md), *Moved from lanes/common-subjects-reference.md (S719
+checkpoint)*. Guards `tests/csr_list.test.js`, `tests/csr_list_panel.test.js`, `tests/csr_list_reference_port.test.js`,
+`tests/csr_local_subjects.test.js`. **Sync:** `phase-1e-sync.yml` is manual, and a code change lands with its re-mint.
+**Subjects job 6 (S771, S772; all LIVE: #4140, #4142, #4147, #4150, the #4149 pitfall):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S777 checkpoint)*.
+**NEXT:** the code-only titles with no recorded print form, for a person: Barstow ARTS, San Jose City ART, DANCE, MUSIC.
+**DONE, LIVE (#4183, S774): job 6 C4**, the HUMA move to Counseling/Human Services: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S775 checkpoint)*.
+
+## S848 (2026-12-21): the pile-mint guard, re-mint step 2 (#5195)
+
+- A doubted holder teaches a route. S842 left the 366 weak sweep flags voting; once every flag stopped voting, route (i)'s floor rose from 19 to 22 codes, so the doubted holders had been dragging good codes under 98%.
+- A local code is a college's word. 459 codes carry different SUBJ4s at different colleges (DA is dance at one and dental assisting at another); routes (i) and (iii) read the code with no college, the cause of the S842 misfiles, so they skip those codes and route (ii) answers per college.
+- A title check needs two witnesses. A shared word with one title under the SUBJ4 caught 18% of the flagged courses, because one stray misfile vouches for the next; requiring two titles caught 30% at a 6% hold rate on rightly filed courses. A hold costs a person a click; a wrong mint costs a re-mint.
+- A fixture with made-up titles ("Math Course 3") cannot test a title rule: in a set of seven SUBJ4s a share-based generic cutoff makes every word generic. GENERIC_MIN keeps small sets honest without moving the real measure.
+- Routes (i) to (iii) place no course today (57 wave courses place by people's saves), so the guard is a floor for the next wave, measured before it has anything to stop.
