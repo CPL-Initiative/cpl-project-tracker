@@ -10,10 +10,10 @@
     "other": 150000
   },
   "summary": {
-    "files": 1765,
-    "bytes": 21141326,
+    "files": 1766,
+    "bytes": 21149203,
     "over_budget": 10,
-    "handoff_max": 853,
+    "handoff_max": 854,
     "always_loaded_files": 1,
     "always_loaded_bytes": 50264,
     "superseded_files": 0,
@@ -26,7 +26,7 @@
       },
       "other": {
         "files": 193,
-        "bytes": 7614799,
+        "bytes": 7614848,
         "over": 3
       },
       "index": {
@@ -46,12 +46,12 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 600738,
+        "bytes": 601409,
         "over": 5
       },
       "handoff": {
-        "files": 802,
-        "bytes": 6784509,
+        "files": 803,
+        "bytes": 6791666,
         "over": 1
       }
     },
@@ -61,9 +61,9 @@
       "vault_heavy_path": 124
     },
     "vault": {
-      "files": 35460,
-      "bytes": 2074890815,
-      "heavy_bytes": 1412442133,
+      "files": 35462,
+      "bytes": 2074927171,
+      "heavy_bytes": 1412454778,
       "heavy_share": 0.681,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -276,13 +276,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 23618,
+        "bytes": 24289,
         "limit": 20000,
         "lane": "roadmap_lane",
-        "over_by": 3618,
-        "ratio": 1.18
+        "over_by": 4289,
+        "ratio": 1.21
       },
-      "message": "23,618 B is 1.2× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "message": "24,289 B is 1.2× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/program-requirements-harvest.md"
     },
     {
@@ -911,10 +911,10 @@
       "fixable": false,
       "path": "kb/it_ai_credential_catalog.json",
       "detail": {
-        "bytes": 5387134,
+        "bytes": 5399779,
         "kind": "file"
       },
-      "message": "5,387,134 B single file inside the vault"
+      "message": "5,399,779 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
