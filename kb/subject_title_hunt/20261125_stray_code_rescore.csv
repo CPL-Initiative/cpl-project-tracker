@@ -68,7 +68,7 @@ Santa Ana College,INFO,Information Studies,,LIBR,Library Science,62,no title and
 Santa Ana College,JAMS,Journalism and Media Studies,,JOUR,Journalism,89,no title and no filing: a person picks,,,4,"JAMS M10AA, JAMS M10AB, JAMS M10AL, JAMS M10AM",Advanced Intermediate Multimedia News Production; Advanced Multimedia News Production; Visual Reporting,
 Coastline Community College,SPED,Special Education,,DSPN,Disabled Student Programs and Services: Noncredit,45,no title and no filing: a person picks,,,4,"SPED M90AR, SPED M90AW, SPED M90BF, SPED M90BT",Exhibition; Guest Services Basics; Maintenance Basics,
 San Jose City College,Art (ART),,,ARTS,Art,50,no title and no filing: a person picks,,,3,"ARTA M10AA, ARTA M10AB, ARTA M10AF",Beginning Sculpture 1; Ceramic Scuplture 1; Representational Drawing and Perspective,
-Palomar College,GCMW,Graphic Communications - Multimedia and Web,,ARTS,Art,58,no title and no filing: a person picks,,,3,"GCMW M10AF, GCMW M10AI, MART M1004",MULTIMEDIA FOR SOCIAL NETWORKING; SEARCH ENGINE OPTIMIZATION (SEO) FOR WEB DESIGN; WEB PAGE LAYOUT I,
+Palomar College,GCMW,Graphic Communications - Multimedia and Web,,ARTS,Art,59,no title and no filing: a person picks,,,3,"GCMW M10AF, GCMW M10AI, MART M1004",MULTIMEDIA FOR SOCIAL NETWORKING; SEARCH ENGINE OPTIMIZATION (SEO) FOR WEB DESIGN; WEB PAGE LAYOUT I,
 Reedley College,LIBSKL,Library Skills,,LIBR,Library Science,100,no title and no filing: a person picks,,,3,"LIBS M1002, LIBS M10AA",Information and Computer Literacy; Information and Computer Literacy; AI Literacy: in Education and Employment,
 College of the Canyons,NC.COMM,Communications Studies,COMM,COMM,Communication Studies (Speech Communication),0,the title names a credit discipline on a noncredit code: a person picks,,,3,"NCCO M90AG, NCCO M90AH, NCCO M90AI",Public Speaking for Interviews; Public Speaking for Social Media; Strategies and Tactics of Public Relations,"S733: title filed from COBIx (#3837, #3838)"
 City College of San Francisco,TICU,Custodial,,VOCE,Vocational,50,no title and no filing: a person picks,,,3,"TICU M9001, TICU M90AB",Custodial Training; Custodial Training; Custodial Training for Healthcare Workers,
@@ -95,7 +95,7 @@ San Jose City College,Broadcasting (BROAD),Broadcasting,,FTVE,Film and Media Stu
 Porterville College,CMRTP,,,,Art,0,no title and no filing: a person picks,,,1,CMRT M1001,Commercial Layout and Design,
 MiraCosta College,DESN,Design,ARCH,ARCH,Architecture,50,title and filing disagree: a person picks,ARCH,statewide_filing,1,DESN M10AC,Fundamentals of Design,"S733: title filed from COBIx (#3837, #3838)"
 San Joaquin Delta College,DMEDIA,Digital Media,,FTVE,Film and Media Studies,67,no title and no filing: a person picks,,,1,DMED M10AD,Fundamentals of Audio Production,
-Cosumnes River College,ENGWR,English - Writing,,ENGL,English,66,no title and no filing: a person picks,,,1,ENGW M10AQ,Introduction to Technical and Professional Writing,
+Cosumnes River College,ENGWR,English - Writing,,ENGL,English,65,no title and no filing: a person picks,,,1,ENGW M10AQ,Introduction to Technical and Professional Writing,
 Sacramento City College,SURVY,Surveying,,BSOT,Office Technologies,10,no title and no filing: a person picks,,,1,FLTE M1002,Photogrammetry,
 Moorpark College,FTMA,Film Television Media Arts,FTVE,FTVE,Film and Media Studies,100,"the filed common subject, with a title to check it by",FTVE,statewide_filing,1,FTMA M10AD,Directors and Genres,"S733: title filed from COBIx (#3837, #3838)"
 Southwestern College,IDNM,,,BUSI,Media Production,5,no title and no filing: a person picks,,,1,IDNM M10AB,TRENDS AND CAREERS IN NEW MEDIA,
@@ -108,9 +108,9 @@ Contra Costa College,LIBST,Library Studies,LIBR,LIBR,Library Science,54,"the tit
 Chabot College,LIBS,Library Studies,,LIBR,Library Science,42,no title and no filing: a person picks,,,1,LIBS M10AH,Library Research and Information Literacy Skills via Popular Culture,
 Los Angeles Valley College,LIB SCI,,,LIBR,Library Science,48,no title and no filing: a person picks,,,1,LIBS M10AI,MEDIA AND INFORMATION LITERACY: RESEARCH STRATEGIES AND BEYOND,
 Merced College,LRNR,Learning Resources,LSKL,LSKL,Learning Assistance or Learning Skills,0,"the title is near a discipline, not its name: a person picks",,,1,LRNR M10AF,Information Concepts and Research Skills,"S733: title filed from COBIx (#3837, #3838)"
-Palomar College,GCIP,Graphic Communications - Imaging and Publishing,,ARTS,Art,60,no title and no filing: a person picks,,,1,MART M1004,PAGE LAYOUT AND DESIGN I,
+Palomar College,GCIP,Graphic Communications - Imaging and Publishing,,ARTS,Art,62,no title and no filing: a person picks,,,1,MART M1004,PAGE LAYOUT AND DESIGN I,
 Bakersfield College,OFFT,Office Technology,,VOCE,Vocational,18,no title and no filing: a person picks,,,1,OFFT M9004,Product Design,
-Santa Monica College,IXD,Interaction Design,,ARTS,Art,73,no title and no filing: a person picks,,,1,OFFT M9004,Product Design,
+Santa Monica College,IXD,Interaction Design,,ARTS,Art,74,no title and no filing: a person picks,,,1,OFFT M9004,Product Design,
 Rio Hondo College,RDIO,Radio,,COMM,Communication Studies,21,no title and no filing: a person picks,,,1,RDIO M10AB,Introduction to Radio News Writing,
 Grossmont College,TELE,,,ENGL,English,20,no title and no filing: a person picks,,,1,TELE M10AA,FILM ADAPTATIONS OF LITERATURE,
 Santiago Canyon College,VBUS,,,VOCE,Vocational,50,no title and no filing: a person picks,,,1,VBUS M90BF,Introduction to Mobile and Social Media Tools,
