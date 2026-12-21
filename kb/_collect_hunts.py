@@ -502,8 +502,10 @@ def build(root=ROOT):
             # The census never answers a guest-loaded college: the row names the guest read from the start, and its
             # date is the later of its recheck and the next census, taken from the files alone so --check stays
             # deterministic.
-            x["recheck_was"], x["recheck_cause"] = x["recheck_on"], STALE_CAUSE["outline_reread_guest"] % x["guest"]
-            x["recheck_on"] = max(x["recheck_on"], census_next or "")
+            # deterministic. recheck_was only where the date moved (COBIx on #5234; tests/commons_hunts.test.js (1)).
+            x["recheck_cause"] = STALE_CAUSE["outline_reread_guest"] % x["guest"]
+            if census_next and x["recheck_on"] < census_next:
+                x["recheck_was"], x["recheck_on"] = x["recheck_on"], census_next
         elif x["kind"] in CENSUS_KINDS and census_next and x["recheck_on"] < census_next:
             x["recheck_was"], x["recheck_cause"] = x["recheck_on"], STALE_CAUSE[x["kind"]] % (x["found_on"], census_next)
             x["recheck_on"] = census_next
