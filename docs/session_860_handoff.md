@@ -31,13 +31,15 @@ Spend: not available; 2026-12-21T20:43Z on.
 - #5248, #5250, #5251, #5252, #5253, #5249: lane files; live counts by keyset; San Jose City's row closed (342 of 354);
   Bakersfield's catalog prints no SLOs; the Library's a11y pass; the Common Subjects Reference retired into the lists.
 
+- **The source census** (#5259): a site it may not read no longer rejects its batch of 30. Apply run 50902216055 succeeded.
+- **The ASE page** is folded into `#commons/lists/credentials` (#5263, retirement plan item 8). Its one loss: the lists ask
+  for the team phrase or a sign-in.
+
 ## Open PRs
 
-- #5259 (the weekly source census: a site it may not read no longer rejects its batch of 30; high-risk, needs a Ready
-  line and No blockers). After it merges, dispatch `program-source-census.yml` with `mode=apply` on `main`, then confirm
-  no `program_source_registry` row still reads Dec 6; its success closes issue #4754.
-- #5258 (Hartnell; high-risk because it adds a CI step; needs COBIx's No blockers).
-- This checkpoint's PR.
+- #5258 (Hartnell's records; COBIx cleared `07188750`; merges when `test` passes).
+- This emergency close-out. Not refreshed since the full checkpoint (#5260): `lanes/commons.md` (still says NEXT item 8;
+  item 9 is next, after a week of CR saves), lessons, roadmap, audit, `cpl_memory`, vault note.
 
 ## Queue
 
@@ -49,7 +51,7 @@ Spend: not available; 2026-12-21T20:43Z on.
    (`hunt-courses-hartnell-handover-lacks-thirteen-subjects-s859`).
 3. **common-subjects-reference:** the misfile review mock (https://claude.ai/artifact/Qsj9FXuqUdaHCJctdwc4ma) waits on
    Sam's look before the port; SLPA M1042 and M1043 from the Cerritos catalog.
-4. **commons:** the next PR of `docs/reference/commons_views_retirement_plan.md` (section 5), after #5249.
+4. **commons:** the next PR of `docs/reference/commons_views_retirement_plan.md` (section 5): item 9.
 5. **nc-learning-partners:** the CAEP inventory into the Commons as a source.
 
 6. **Two nightly jobs can lose their push** (issues #5241, #5256): when another job writes the same generated status file
