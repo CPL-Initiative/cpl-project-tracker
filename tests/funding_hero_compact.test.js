@@ -78,7 +78,8 @@ function stub(w, d, o) {
     const pr = ph.getBoundingClientRect(), cx = pr.left + pr.width * 0.75, rx = pr.width * 0.67, cy = pr.top + pr.height / 2, ry = pr.height * 0.6;
     check("C3: hugged above the phone, the story's right edge at the photo's center", sec.classList.contains("fh-hug") && Math.abs(parseFloat(sig.style.right) - (o.W - cx)) < 0.5, sig.style.right);
     const m = [null, f.getAttribute("data-shape")];
-    check("C4: the float carries a polygon", !!m[1] && /polygon\(/.test(read("funding-model/story_hero.js").match(/shape-outside:polygon\(/) ? "polygon(" : ""), f.outerHTML);
+    // Since S849 the polygon is drawn by the shared curve (library/story_hero.js shapeFloat), which this page calls.
+    check("C4: the float carries a polygon", !!m[1] && /shape-outside:polygon\(/.test(read("library/story_hero.js")) && /SH\.shapeFloat\(/.test(read("funding-model/story_hero.js")), f.outerHTML);
     if (m[1]) {
       const fw = parseFloat(f.style.width), sr = sig.getBoundingClientRect(), left = cx - fw;
       const pts = m[1].split(",").map((p) => p.trim().split(/\s+/).map(parseFloat)).slice(0, -2);

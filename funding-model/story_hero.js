@@ -13,9 +13,8 @@
 (function () {
   "use strict";
   var doc = document, DIR = "../library/my-cpl-story/", SH = window.CPL_STORY_HERO;
-  // The phone band's own vertical framing, where a face sits too low for the 180px band (Sam, 2026-12-12: "move david
-  // up if possible"). Applied as --by on the slide; every other photo keeps its FRAME dy.
-  var BAND_Y = { david: "80%" };
+  // The phone band's own vertical framing (David's band, Sam 2026-12-12) lives in the shared file since S849 as BAND_Y,
+  // set by its slides() on every hero, so the preview's Hero header frames the band as this page does.
   function css() {
     if (doc.getElementById("fh-css")) return;
     var st = doc.createElement("style");
@@ -148,7 +147,7 @@
   // edge at the photo's center, and a right float shaped to the photo's curve (clip-path ellipse(67% 60% at 75% 50%))
   // holds each line GAP px short of it. When the story would rise into the cards, the hero grows to clear them by
   // CLEAR px. Run after every story change, resize and font load; on a phone it clears itself and the stack stays.
-  var GAP = 36, CLEAR = 14, STEP = 4, watched = false, queued = false;
+  var GAP = 36, CLEAR = 14, watched = false, queued = false;
   // The cards paint and unhide when the live data answers, often after the stories (COBIx on #5137): watch them and
   // the text column, and lay the story out again on the next frame whenever either changes.
   function later() {
@@ -180,7 +179,7 @@
     for (var pass = 0; pass < 10; pass++) {
       var hr = head.getBoundingClientRect(), pr = ph.getBoundingClientRect();
       if (!(pr.width > 0 && pr.height > 0)) return;  // no layout (a test DOM): leave the story where it is
-      var cx = pr.left + pr.width * 0.75, rx = pr.width * 0.67, cy = pr.top + pr.height / 2, ry = pr.height * 0.6;
+      var mk = head.querySelector(".fh-mark"), edge = SH.curve(pr, mk ? mk.getBoundingClientRect() : null, GAP), cx = edge.cx;
       // Its left edge: just past the cards where the story fits beside them, else the text column's edge.
       var text = head.querySelector(".mh-text"), tl = text ? text.getBoundingClientRect().left : hr.left;
       var cw = head.querySelector(".sv-cards:not([hidden])"), cwr = cw ? cw.getBoundingClientRect() : null;
@@ -189,23 +188,11 @@
       sig.style.width = Math.max(0, cx - from) + "px";
       // The float is in place while the story is measured: the story's box grows to hold it, so the shape is drawn
       // for the height the story has with its lines wrapped, and a pass or two settles it.
-      var sr = sig.getBoundingClientRect();
-      var mk = head.querySelector(".fh-mark"), mr = mk ? mk.getBoundingClientRect() : null;
-      var edge = function (y) {
-        var d = Math.min(1, Math.abs(y - cy) / ry), x = cx - rx * Math.sqrt(1 - d * d) - GAP;
-        if (mr && mr.width && y >= mr.top - 8 && y <= mr.bottom) x = Math.min(x, mr.left - 16);  // and clear of the mark
-        return x;
-      };
-      var minx = cx, y, pts = [];
-      for (y = sr.top; y <= sr.bottom; y += STEP) minx = Math.min(minx, edge(y));
-      var w = Math.max(0, cx - minx);
+      var sr = sig.getBoundingClientRect(), minx = SH.narrowest(edge, sr.top, sr.height);
       // Beside the cards, the curve can leave the story a column a few words wide (1366px at the full hero height,
       // S847): under 360px at its narrowest row, it goes under the cards instead.
       if (!under && from > tl && minx - from < 360) { under = true; f.style.cssText = ""; head.style.minHeight = ""; continue; }
-      for (y = 0; y <= sr.height; y += STEP) pts.push(Math.max(0, edge(sr.top + y) - minx).toFixed(1) + "px " + y + "px");
-      pts.push(w.toFixed(1) + "px " + sr.height.toFixed(1) + "px", w.toFixed(1) + "px 0px");
-      f.style.cssText = "width:" + w.toFixed(1) + "px;height:" + sr.height.toFixed(1) + "px;shape-outside:polygon(" + pts.join(",") + ")";
-      f.setAttribute("data-shape", pts.join(","));  // the same polygon, readable where a browser has no shapes (the test)
+      SH.shapeFloat(f, edge, sr.top, sr.height, minx);  // the shared curve (library/story_hero.js), one GAP short
       if (Math.abs(sig.getBoundingClientRect().height - sr.height) > 1) continue;  // reshape to the new wrap first
       // The cards' own row: the story clears it only where the two share columns (the story sits beside it when it fits).
       var cards = head.querySelector(".sv-cards:not([hidden])") || head.querySelector(".mh-update") || head.querySelector("h1");
@@ -234,8 +221,7 @@
   if (!SH) return;
   SH.mount({
     dir: DIR, ready: frame, photo: "#fh-photo", slide: "fh-slide", on: "on", pause: "#fh-pause",
-    name: "#fh-name", cap: "#fh-cap", head: "#fh-head", shown: function () { hug(); },
-    vars: function (p) { return BAND_Y[p.k] ? ["--by:" + BAND_Y[p.k]] : []; }
+    name: "#fh-name", cap: "#fh-cap", head: "#fh-head", shown: function () { hug(); }
   });
   window.CPL_FUNDING_HERO = { frame: SH.frame, parse: SH.parse, caption: SH.caption, hug: hug };
 })();
