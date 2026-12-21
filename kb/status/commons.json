@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-21T08:21:41Z",
+ "written_at": "2026-12-21T09:19:10Z",
  "rows": [
   {
    "key": "requirements",
@@ -1810,7 +1810,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-20T07:24:42Z",
+    "at": "2026-12-20T15:11:02+00:00",
     "every_hours": null
    },
    "facts": {
@@ -1972,7 +1972,7 @@
    ],
    "pair": [
     {
-     "n": 7511,
+     "n": 7512,
      "of": null,
      "words": "credentials from 1,502 issuers",
      "open": "#exhibits"
@@ -1982,20 +1982,20 @@
     "issuer-published"
    ],
    "facts": {
-    "credentials": 7511,
+    "credentials": 7512,
     "issuers": 1502,
     "in_map": 220,
     "articulated": 171,
     "with_issuer_skills": 221,
     "in_map_with_issuer_skills": 36,
-    "tech_giant": 578,
+    "tech_giant": 579,
     "with_ctid": 51,
-    "with_issuer": 7511,
-    "with_cip": 4968,
+    "with_issuer": 7512,
+    "with_cip": 4969,
     "with_soc": 20,
     "in_map_with_ctid": 22,
     "exhibit_not_articulated": 49,
-    "not_in_map": 7291
+    "not_in_map": 7292
    },
    "machine": {
     "what": "the credential watch's catalog",
