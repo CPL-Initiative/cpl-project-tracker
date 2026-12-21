@@ -7021,14 +7021,15 @@
     "Dec 20: .../AllFieldsReportByEntity/9269?entityType=Course&reportId=337 read outline, no SLO heading",
     "The queue's line: SLOs on 492 of 534 Active-program courses, 42 left; no reread to offer"
    ],
-   "recheck_on": "2026-12-23",
+   "recheck_on": "2026-12-22",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 42,
     "what": "courses"
    },
    "from": "S851, the 07:12Z firing of 2026-12-21",
-   "leaves_when": "#5214 is on main and a census run with only=Crafton Hills reads outline_with_slos again, so the queue offers the college its reread."
+   "leaves_when": "#5214 is on main and a census run with only=Crafton Hills reads outline_with_slos again, so the queue offers the college its reread.",
+   "recheck_note": "S851, 2026-12-21 08:03Z: #5214 merged at 07:56Z on COBIx's No blockers. Census 50756073731 (only=Crafton Hills, #5218) tried course 9269 on report 337, then ACCT 010 (course 11256) on report 343, and reads outline_with_slos. The row leaves once #5218 is on main and the queue's line for the college offers the reread."
   },
   {
    "area": "courses",
