@@ -7,6 +7,7 @@ code a filed row already carries; and a declared count that is not the plan's. T
 nothing here follows a nightly figure. No network. Pure-stdlib python.
 """
 import collections
+import importlib.util
 import json
 import os
 import re
@@ -67,6 +68,22 @@ check("the files update three columns and write nothing else",
       and re.findall(r"\bset\s+(\w+)", code(fwd), re.I) == ["course_code"]
       and re.findall(r"^\s+(?:set )?(\w+) = ", code(fwd), re.M) == ["course_code", "flags"]
       and "confidence = t.new_confidence," in fwd)
+
+# The loader posts the plan's codes (S859). Load 50891171230 posted the filed spelling and inserted 1,705 rows twice.
+spec = importlib.util.spec_from_file_location("load", os.path.join(ROOT, "kb", "_course_outcomes_load.py"))
+load = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(load)
+paths = [os.path.join(folder, "read_46312672023_%s.json" % part) for part in ("p1of2", "p2of2")]
+got, _ = load.rows_from(paths, "elumen_deanza")
+want = {p["new_code"]: p for p in P}
+mine = [r for r in got if r["course_code"] in want]
+check("GUARD: the loader posts no printed code the live rows moved off, and as many rows as the live read holds",
+      not ({r["course_code"] for r in got} & {p["old_code"] for p in P}) and len(got) == 3571, len(got))
+check("the moved rows carry the plan's confidence and flags, as the live rows do",
+      len(mine) == plan["rows"] and all(r["confidence"] == want[r["course_code"]]["confidence"]
+                                        and r["flags"][:len(want[r["course_code"]]["flags"])]
+                                        == want[r["course_code"]]["flags"] for r in mine), len(mine))
+check("a host with no plan moves nothing", load.code_moves("elumen_marin") == {} and load.code_moves("") == {})
 
 fail = 0
 for n, ok, why in results:
