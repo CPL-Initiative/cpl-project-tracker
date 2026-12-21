@@ -1,5 +1,3 @@
-index=kb/course_outline_index/index_44531824831.json
-slugs=palomar
-parts=1
-new_only=1
-run=2026-12-21T07:30Z S851 Palomar College new-only reread: the Active-program courses no filed read holds SLOs for (302 left by the live count of 2026-12-20T20:44:37Z), as scripts/next_slo_colleges.py --next printed; the Dec 20 census (50645261109) reads palomar.curriqunet.com as an outline with SLOs
+catalog=bakersfield
+trial=12
+run=2026-12-21T19:50Z S858 Bakersfield College 12-page catalog trial: does its eLumen catalog print course SLOs (the Nov 29 trial 46305239588 was a 4-course guest read, so the catalog is untried; handoff 857 item 7)
