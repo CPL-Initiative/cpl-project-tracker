@@ -1,0 +1,990 @@
+{
+ "run": "50770879303",
+ "at": "2026-12-21T09:44:57Z",
+ "loads": 105,
+ "summary": {
+  "colleges": 13,
+  "by_system": {
+   "curricunet": 1,
+   "curriqunet": 12
+  },
+  "by_access": {
+   "public": 13
+  },
+  "by_outline": {
+   "outline": 12,
+   "outline_with_slos": 1
+  },
+  "prints_slos": 1
+ },
+ "rows": [
+  {
+   "college": "Berkeley City College",
+   "cor_system": "curriqunet",
+   "cor_url": "https://bcc.curriqunet.com/catalog/view/",
+   "cor_access": "public",
+   "cor_outline": "outline",
+   "cor_outline_url": "https://bcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1?entityType=Course&reportId=314",
+   "cor_prints_slos": false,
+   "cor_slo": null,
+   "slo_pages": [],
+   "hosts": [
+    {
+     "system": "curriqunet",
+     "url": "https://bcc.curriqunet.com/catalog/view//iq/40258",
+     "from": "registry",
+     "host": "bcc.curriqunet.com",
+     "status": 200,
+     "final_url": "https://bcc.curriqunet.com/catalog/view/",
+     "title": "View - CurriQunet META",
+     "access": "public",
+     "outline_words": false,
+     "slos": false,
+     "outline": {
+      "verdict": "outline",
+      "start": "https://bcc.curriqunet.com/",
+      "url": "https://bcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1?entityType=Course&reportId=314",
+      "slo": null
+     },
+     "access_first": "sign_in"
+    }
+   ],
+   "evidence": [
+    {
+     "why": "homepage",
+     "url": "https://www.berkeleycitycollege.edu/",
+     "final_url": "https://www.berkeleycitycollege.edu/",
+     "status": 200,
+     "title": "Berkeley City College Homepage"
+    },
+    {
+     "why": "catalog",
+     "url": "https://bcc.curriqunet.com/catalog/view//iq/40258",
+     "final_url": "https://bcc.curriqunet.com/catalog/view/",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    },
+    {
+     "why": "curriculum page",
+     "url": "https://www.berkeleycitycollege.edu/curriculum-committee",
+     "final_url": "https://www.berkeleycitycollege.edu/curriculum-committee",
+     "status": 200,
+     "title": "Curriculum Committee"
+    },
+    {
+     "why": "system: curriqunet",
+     "url": "https://bcc.curriqunet.com/catalog/view//iq/40258",
+     "final_url": "https://bcc.curriqunet.com/catalog/view/",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    }
+   ]
+  },
+  {
+   "college": "Butte College",
+   "cor_system": "curriqunet",
+   "cor_url": "https://butte.curriqunet.com/Catalog/",
+   "cor_access": "public",
+   "cor_outline": "outline",
+   "cor_outline_url": "https://butte.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5719?entityType=Course&reportId=213",
+   "cor_prints_slos": false,
+   "cor_slo": null,
+   "slo_pages": [],
+   "hosts": [
+    {
+     "system": "curriqunet",
+     "url": "https://butte.curriqunet.com/Catalog//iq/25371",
+     "from": "registry",
+     "host": "butte.curriqunet.com",
+     "status": 200,
+     "final_url": "https://butte.curriqunet.com/Catalog/",
+     "title": "View - CurriQunet META",
+     "access": "public",
+     "outline_words": false,
+     "slos": false,
+     "outline": {
+      "verdict": "outline",
+      "start": "https://butte.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5719?entityType=Course&reportId=213",
+      "url": "https://butte.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5719?entityType=Course&reportId=213",
+      "slo": null,
+      "start_from": "kb/course_outline_index/index_48487009175.json",
+      "starts_tried": [
+       "https://butte.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5719?entityType=Course&reportId=213",
+       "https://butte.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5720?entityType=Course&reportId=213",
+       "https://butte.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5721?entityType=Course&reportId=213"
+      ]
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "why": "homepage",
+     "url": "https://www.butte.edu/",
+     "final_url": "https://www.butte.edu/",
+     "status": 200,
+     "title": "Butte College"
+    },
+    {
+     "why": "catalog",
+     "url": "https://butte.curriqunet.com/Catalog//iq/25371",
+     "final_url": "https://butte.curriqunet.com/Catalog/",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    },
+    {
+     "why": "system: curriqunet",
+     "url": "https://butte.curriqunet.com/Catalog//iq/25371",
+     "final_url": "https://butte.curriqunet.com/Catalog/",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    }
+   ]
+  },
+  {
+   "college": "Chabot College",
+   "cor_system": "curricunet",
+   "cor_url": "https://chabot.curriqunet.com/",
+   "cor_access": "public",
+   "cor_outline": "outline",
+   "cor_outline_url": "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/26?entityType=Course&reportId=347",
+   "cor_prints_slos": false,
+   "cor_slo": null,
+   "slo_pages": [
+    {
+     "url": "https://chabot.curriqunet.com/",
+     "snippet": " & Scheduling Specialist\njvile@chabotcollege.edu\n\nChristina Vuong, Curriculum & SLO\u00a0Specialist\ncvuong@chabotcollege.edu\n\n\u00a0\n\nPriority Deadline for Curriculum Proposals\n\nApril 12, 2027\u00a0for\nFall 2028\u00a0Effective Term\n\nCurriculum proposals can be su"
+    }
+   ],
+   "hosts": [
+    {
+     "system": "curriqunet",
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/6077",
+     "from": "registry",
+     "host": "chabot.curriqunet.com",
+     "status": 200,
+     "final_url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/6077",
+     "title": "View - CurriQunet META",
+     "access": "public",
+     "outline_words": false,
+     "slos": false,
+     "outline": {
+      "verdict": "outline",
+      "start": "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6382?entityType=Course&reportId=347",
+      "url": "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6382?entityType=Course&reportId=347",
+      "slo": null,
+      "start_from": "kb/course_outline_index/index_44253437890.json",
+      "starts_tried": [
+       "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6382?entityType=Course&reportId=347",
+       "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5508?entityType=Course&reportId=347",
+       "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6389?entityType=Course&reportId=347"
+      ]
+     }
+    },
+    {
+     "system": "curricunet",
+     "url": "http://curricunet.com/chabot/search/course/",
+     "from": "http://www.chabotcollege.edu/academics/office-academic-services/course-outlines.php",
+     "text": "Curricunet",
+     "host": "curricunet.com",
+     "status": 200,
+     "final_url": "https://chabot.curriqunet.com/",
+     "title": "Dashboard",
+     "access": "public",
+     "outline_words": false,
+     "slos": true,
+     "outline": {
+      "verdict": "outline",
+      "start": "http://curricunet.com/chabot/search/course/",
+      "url": "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/26?entityType=Course&reportId=347",
+      "slo": null
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "why": "homepage",
+     "url": "https://www.chabotcollege.edu/",
+     "final_url": "https://www.chabotcollege.edu/",
+     "status": 200,
+     "title": "Chabot College - Chabot College"
+    },
+    {
+     "why": "catalog",
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/6077",
+     "final_url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/6077",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    },
+    {
+     "why": "curriculum page",
+     "url": "http://www.chabotcollege.edu/academics/office-academic-services/course-outlines.php",
+     "final_url": "https://www.chabotcollege.edu/academics/office-academic-services/course-outlines.php",
+     "status": 200,
+     "title": "Course Outlines - Chabot College"
+    },
+    {
+     "why": "curriculum page",
+     "url": "http://www.chabotcollege.edu/academics/applied-technology-business/paralegal/curriculum.php",
+     "final_url": "https://www.chabotcollege.edu/academics/applied-technology-business/paralegal/curriculum.php",
+     "status": 200,
+     "title": "Not found - Chabot College"
+    },
+    {
+     "why": "curriculum page",
+     "url": "https://www.chabotcollege.edu/governance/curriculum/agenda-minutes.php",
+     "final_url": "https://www.chabotcollege.edu/governance/curriculum/agenda-minutes.php",
+     "status": 200,
+     "title": "Agenda and Minutes - Chabot College"
+    },
+    {
+     "why": "system: curriqunet",
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/6077",
+     "final_url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/6077",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    },
+    {
+     "why": "system: curricunet",
+     "url": "http://curricunet.com/chabot/search/course/",
+     "final_url": "https://chabot.curriqunet.com/",
+     "status": 200,
+     "title": "Dashboard"
+    }
+   ]
+  },
+  {
+   "college": "Chaffey College",
+   "cor_system": "curriqunet",
+   "cor_url": "https://chaffey.curriqunet.com/catalog/iq/18783",
+   "cor_access": "public",
+   "cor_outline": "outline",
+   "cor_outline_url": "https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1?entityType=Course&reportId=225",
+   "cor_prints_slos": false,
+   "cor_slo": null,
+   "slo_pages": [],
+   "hosts": [
+    {
+     "system": "curriqunet",
+     "url": "https://chaffey.curriqunet.com/catalog/iq/18783",
+     "from": "registry",
+     "host": "chaffey.curriqunet.com",
+     "status": 200,
+     "final_url": "https://chaffey.curriqunet.com/catalog/iq/18783",
+     "title": "View - CurriQunet META",
+     "access": "public",
+     "outline_words": false,
+     "slos": false,
+     "outline": {
+      "verdict": "outline",
+      "start": "https://chaffey.curriqunet.com/",
+      "url": "https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1?entityType=Course&reportId=225",
+      "slo": null
+     }
+    },
+    {
+     "system": "curricunet",
+     "url": "http://www.curricunet.com/Chaffey/",
+     "from": "https://www.chaffey.edu/instructional-support/curriculum/index.php",
+     "text": "Access to Acadea/CurriQunet",
+     "host": "www.curricunet.com",
+     "status": null,
+     "final_url": null,
+     "title": "",
+     "access": "unreached",
+     "outline_words": false,
+     "slos": false,
+     "outline": {
+      "verdict": "unreached",
+      "start": "http://www.curricunet.com/Chaffey/",
+      "url": null,
+      "slo": null
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "why": "homepage",
+     "url": "https://www.chaffey.edu/",
+     "final_url": "https://www.chaffey.edu/",
+     "status": 200,
+     "title": "Home | Chaffey College"
+    },
+    {
+     "why": "catalog",
+     "url": "https://chaffey.curriqunet.com/catalog/iq/18783",
+     "final_url": "https://chaffey.curriqunet.com/catalog/iq/18783",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    },
+    {
+     "why": "curriculum page",
+     "url": "https://www.chaffey.edu/instructional-support/curriculum/index.php",
+     "final_url": "https://www.chaffey.edu/instructional-support/curriculum/index.php",
+     "status": 200,
+     "title": "Curriculum | Instructional Support | Chaffey College"
+    },
+    {
+     "why": "curriculum page",
+     "url": "https://www.chaffey.edu/instructional-support/curriculum/guidance.php",
+     "final_url": "https://www.chaffey.edu/instructional-support/curriculum/guidance.php",
+     "status": 200,
+     "title": "Curriculum Guidance | Curriculum | Instructional Support | Chaffey College"
+    },
+    {
+     "why": "system: curriqunet",
+     "url": "https://chaffey.curriqunet.com/catalog/iq/18783",
+     "final_url": "https://chaffey.curriqunet.com/catalog/iq/18783",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    },
+    {
+     "why": "system: curricunet",
+     "url": "http://www.curricunet.com/Chaffey/",
+     "final_url": null,
+     "status": null,
+     "title": ""
+    }
+   ]
+  },
+  {
+   "college": "College of Alameda",
+   "cor_system": "curriqunet",
+   "cor_url": "https://coa.curriqunet.com/catalog/iq/47367",
+   "cor_access": "public",
+   "cor_outline": "outline",
+   "cor_outline_url": "https://coa.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1?entityType=Course&reportId=314",
+   "cor_prints_slos": false,
+   "cor_slo": null,
+   "slo_pages": [
+    {
+     "url": "https://alameda.edu/shared-governance/curriculum-committee",
+     "snippet": "ources\nHow to Create Courses and Programs Using CurriQunet\nConsultation Process\nStudent Learning Outcomes (SLOs) and SLO Assessments\nThe Roll of Curriculum Committee in Program Review\n\nCollege of Alameda\n555 Ralph Appezzato Memorial Pkwy, Alameda, CA 94501\n(510) 52"
+    }
+   ],
+   "hosts": [
+    {
+     "system": "curriqunet",
+     "url": "https://coa.curriqunet.com/catalog/iq/47367",
+     "from": "registry",
+     "host": "coa.curriqunet.com",
+     "status": 200,
+     "final_url": "https://coa.curriqunet.com/catalog/iq/47367",
+     "title": "View - CurriQunet META",
+     "access": "public",
+     "outline_words": false,
+     "slos": false,
+     "outline": {
+      "verdict": "outline",
+      "start": "https://coa.curriqunet.com/",
+      "url": "https://coa.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1?entityType=Course&reportId=314",
+      "slo": null
+     }
+    },
+    {
+     "system": "curricunet",
+     "url": "https://peralta.curricunet.com/",
+     "from": "https://alameda.edu/shared-governance/curriculum-committee",
+     "text": "CurriQunet access",
+     "host": "peralta.curricunet.com",
+     "status": 200,
+     "final_url": "https://www.curricunet.com/peralta.html",
+     "title": "",
+     "access": "public",
+     "outline_words": false,
+     "slos": false,
+     "outline": {
+      "verdict": "list_only",
+      "start": "https://peralta.curricunet.com/",
+      "url": null,
+      "slo": null
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "why": "homepage",
+     "url": "https://alameda.edu/",
+     "final_url": "https://alameda.edu/home",
+     "status": 200,
+     "title": "College of Alameda | Believe. Achieve. Succeed."
+    },
+    {
+     "why": "catalog",
+     "url": "https://coa.curriqunet.com/catalog/iq/47367",
+     "final_url": "https://coa.curriqunet.com/catalog/iq/47367",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    },
+    {
+     "why": "curriculum page",
+     "url": "https://alameda.edu/shared-governance/curriculum-committee",
+     "final_url": "https://alameda.edu/shared-governance/curriculum-committee",
+     "status": 200,
+     "title": "Curriculum Committee | College of Alameda"
+    },
+    {
+     "why": "system: curriqunet",
+     "url": "https://coa.curriqunet.com/catalog/iq/47367",
+     "final_url": "https://coa.curriqunet.com/catalog/iq/47367",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    },
+    {
+     "why": "system: curricunet",
+     "url": "https://peralta.curricunet.com/",
+     "final_url": "https://www.curricunet.com/peralta.html",
+     "status": 200,
+     "title": ""
+    }
+   ]
+  },
+  {
+   "college": "Evergreen Valley College",
+   "cor_system": "curriqunet",
+   "cor_url": "https://evc.curriqunet.com/",
+   "cor_access": "public",
+   "cor_outline": "outline",
+   "cor_outline_url": "https://evc.curriqunet.com/Report/Course/GetReport/4953?reportId=41",
+   "cor_prints_slos": false,
+   "cor_slo": null,
+   "slo_pages": [
+    {
+     "url": "https://www.evc.edu/committees/college-curriculum.html",
+     "snippet": "sity Action\nInstitutional Effectiveness\nProfessional Development\nStudent Equity\nStudent Learning Outcomes Assessment\nCollege Curriculum\nABOUT ACCC:\n\nPurpose:\nRecommendations Forwarded to:\nMembership:\nCommittee Members:\nMeetings\nCurrent Agendas\nCurrent Minutes\nAtten"
+    },
+    {
+     "url": "https://evc.curriqunet.com/",
+     "snippet": "d then open in a separate tab.\n\nLinks to Curriculum Resources\nACCC Canvas Shell\nSLO Assessment Report Presubmission Checklist\nProgram Review Checklist\nVideo: How to Update a Course\nVideo: How to Find Proposal Drafts\nModify Course Checklist"
+    }
+   ],
+   "hosts": [
+    {
+     "system": "curriqunet",
+     "url": "https://evc.curriqunet.com/",
+     "from": "https://www.evc.edu/committees/college-curriculum.html",
+     "text": "https://evc.curriqunet.com/",
+     "host": "evc.curriqunet.com",
+     "status": 200,
+     "final_url": "https://evc.curriqunet.com/",
+     "title": "Dashboard",
+     "access": "public",
+     "outline_words": true,
+     "slos": true,
+     "outline": {
+      "verdict": "outline",
+      "start": "https://evc.curriqunet.com/",
+      "url": "https://evc.curriqunet.com/Report/Course/GetReport/4953?reportId=41",
+      "slo": null
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "why": "homepage",
+     "url": "https://www.evc.edu/",
+     "final_url": "https://www.evc.edu/",
+     "status": 200,
+     "title": "Home"
+    },
+    {
+     "why": "catalog",
+     "url": "https://catalog.evc.edu/",
+     "final_url": "https://catalog.evc.edu/",
+     "status": 200,
+     "title": "Evergreen Valley College Catalog | Evergreen Valley College Catalog"
+    },
+    {
+     "why": "curriculum page",
+     "url": "https://www.evc.edu/committees/college-curriculum.html",
+     "final_url": "https://www.evc.edu/committees/college-curriculum.html",
+     "status": 200,
+     "title": "College Curriculum"
+    },
+    {
+     "why": "system: curriqunet",
+     "url": "https://evc.curriqunet.com/",
+     "final_url": "https://evc.curriqunet.com/",
+     "status": 200,
+     "title": "Dashboard"
+    }
+   ]
+  },
+  {
+   "college": "Fresno City College",
+   "cor_system": "curriqunet",
+   "cor_url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-catalog-cover",
+   "cor_access": "public",
+   "cor_outline": "outline",
+   "cor_outline_url": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1?entityType=Course&reportId=238",
+   "cor_prints_slos": false,
+   "cor_slo": null,
+   "slo_pages": [],
+   "hosts": [
+    {
+     "system": "curriqunet",
+     "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-catalog-cover",
+     "from": "registry",
+     "host": "fresno.curriqunet.com",
+     "status": 200,
+     "final_url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-catalog-cover",
+     "title": "View - CurriQunet META",
+     "access": "public",
+     "outline_words": false,
+     "slos": false,
+     "outline": {
+      "verdict": "outline",
+      "start": "https://fresno.curriqunet.com/",
+      "url": "https://fresno.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1?entityType=Course&reportId=238",
+      "slo": null
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "why": "homepage",
+     "url": "https://www.fresnocitycollege.edu/",
+     "final_url": "https://www.fresnocitycollege.edu/",
+     "status": 200,
+     "title": "Fresno City College"
+    },
+    {
+     "why": "catalog",
+     "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-catalog-cover",
+     "final_url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-catalog-cover",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    },
+    {
+     "why": "system: curriqunet",
+     "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-catalog-cover",
+     "final_url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-catalog-cover",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    }
+   ]
+  },
+  {
+   "college": "Imperial Valley College",
+   "cor_system": "curriqunet",
+   "cor_url": "https://imperial.curriqunet.com/catalog/iq/8512/8586",
+   "cor_access": "public",
+   "cor_outline": "outline",
+   "cor_outline_url": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5688?entityType=Course&reportId=369",
+   "cor_prints_slos": false,
+   "cor_slo": null,
+   "slo_pages": [
+    {
+     "url": "https://imperial.curriqunet.com/catalog/iq/8512/8586",
+     "snippet": "ct Administration\nAcademic Calendar\nAbout Imperial Valley College\nInstitutional Student Learning Outcomes\nAdmission and Registration\nStudent Equity and Achievement Program\nStudent Support Services and Special Programs\nCollege Policies, Rules, and Regulations\nDegree"
+    },
+    {
+     "url": "https://www.imperial.edu/faculty-and-staff/campus-committees/academic-senate/subcommittees/curriculum.html",
+     "snippet": "ruction (representing non-credit); Associate Dean of Nursing and Allied Health; SLO Coordinator; CPL Counselor; and Guided Pathways Coordinator(s).\n\nThe Curriculum Committee members shall attend all Curriculum meetings or send their representa"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/catalog/iq/8512/8586",
+     "snippet": "ct Administration\nAcademic Calendar\nAbout Imperial Valley College\nInstitutional Student Learning Outcomes\nAdmission and Registration\nStudent Equity and Achievement Program\nStudent Support Services and Special Programs\nCollege Policies, Rules, and Regulations\nDegree"
+    }
+   ],
+   "hosts": [
+    {
+     "system": "curriqunet",
+     "url": "https://imperial.curriqunet.com/catalog/iq/8512/8586",
+     "from": "registry",
+     "host": "imperial.curriqunet.com",
+     "status": 200,
+     "final_url": "https://imperial.curriqunet.com/catalog/iq/8512/8586",
+     "title": "View - CurriQunet META",
+     "access": "public",
+     "outline_words": false,
+     "slos": true,
+     "outline": {
+      "verdict": "outline",
+      "start": "https://imperial.curriqunet.com/",
+      "url": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5688?entityType=Course&reportId=369",
+      "slo": null
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "why": "homepage",
+     "url": "https://www.imperial.edu/",
+     "final_url": "https://www.imperial.edu/",
+     "status": 200,
+     "title": "Imperial Valley College"
+    },
+    {
+     "why": "catalog",
+     "url": "https://imperial.curriqunet.com/catalog/iq/8512/8586",
+     "final_url": "https://imperial.curriqunet.com/catalog/iq/8512/8586",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    },
+    {
+     "why": "curriculum page",
+     "url": "https://www.imperial.edu/students/counseling/curriculum-changes.html",
+     "final_url": "https://www.imperial.edu/students/counseling/curriculum-changes.html",
+     "status": 200,
+     "title": "Curriculum Changes"
+    },
+    {
+     "why": "curriculum page",
+     "url": "https://www.imperial.edu/faculty-and-staff/campus-committees/academic-senate/subcommittees/curriculum.html",
+     "final_url": "https://www.imperial.edu/faculty-and-staff/campus-committees/academic-senate/subcommittees/curriculum.html",
+     "status": 200,
+     "title": "Curriculum Committee"
+    },
+    {
+     "why": "system: curriqunet",
+     "url": "https://imperial.curriqunet.com/catalog/iq/8512/8586",
+     "final_url": "https://imperial.curriqunet.com/catalog/iq/8512/8586",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    }
+   ]
+  },
+  {
+   "college": "Irvine Valley College",
+   "cor_system": "curriqunet",
+   "cor_url": "https://irvine.curriqunet.com/Catalog/iq/48953",
+   "cor_access": "public",
+   "cor_outline": "outline",
+   "cor_outline_url": "https://irvine.curriqunet.com/Report/Course/GetReport/1?reportId=191",
+   "cor_prints_slos": false,
+   "cor_slo": null,
+   "slo_pages": [],
+   "hosts": [
+    {
+     "system": "curriqunet",
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48953",
+     "from": "registry",
+     "host": "irvine.curriqunet.com",
+     "status": 200,
+     "final_url": "https://irvine.curriqunet.com/Catalog/iq/48953",
+     "title": "View - CurriQunet META",
+     "access": "public",
+     "outline_words": false,
+     "slos": false,
+     "outline": {
+      "verdict": "outline",
+      "start": "https://irvine.curriqunet.com/",
+      "url": "https://irvine.curriqunet.com/Report/Course/GetReport/1?reportId=191",
+      "slo": null
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "why": "homepage",
+     "url": "https://www.ivc.edu/",
+     "final_url": "https://www.ivc.edu/",
+     "status": 200,
+     "title": "Irvine Valley College"
+    },
+    {
+     "why": "catalog",
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48953",
+     "final_url": "https://irvine.curriqunet.com/Catalog/iq/48953",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    },
+    {
+     "why": "curriculum page",
+     "url": "https://www.ivc.edu/curriculum",
+     "final_url": "https://www.ivc.edu/curriculum",
+     "status": 200,
+     "title": "Curriculum Committee | Irvine Valley College"
+    },
+    {
+     "why": "curriculum page",
+     "url": "https://www.ivc.edu/curriculum/charge",
+     "final_url": "https://www.ivc.edu/curriculum/charge",
+     "status": 200,
+     "title": "Charge of the Committee | Irvine Valley College"
+    },
+    {
+     "why": "curriculum page",
+     "url": "https://www.ivc.edu/files/pvt/curriqunet/25/vpi-certification-25-26_march.png",
+     "final_url": "https://www.ivc.edu/files/pvt/curriqunet/25/vpi-certification-25-26_march.png",
+     "status": 404,
+     "title": "404 Not Found"
+    },
+    {
+     "why": "system: curriqunet",
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48953",
+     "final_url": "https://irvine.curriqunet.com/Catalog/iq/48953",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    }
+   ]
+  },
+  {
+   "college": "Madera College",
+   "cor_system": "curriqunet",
+   "cor_url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Cover",
+   "cor_access": "public",
+   "cor_outline": "outline",
+   "cor_outline_url": "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/59?entityType=Course&reportId=504",
+   "cor_prints_slos": false,
+   "cor_slo": null,
+   "slo_pages": [],
+   "hosts": [
+    {
+     "system": "curriqunet",
+     "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Cover",
+     "from": "registry",
+     "host": "madera.curriqunet.com",
+     "status": 200,
+     "final_url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Cover",
+     "title": "View - CurriQunet META",
+     "access": "public",
+     "outline_words": false,
+     "slos": false,
+     "outline": {
+      "verdict": "outline",
+      "start": "https://madera.curriqunet.com/",
+      "url": "https://madera.curriqunet.com/DynamicReports/AllFieldsReportByEntity/59?entityType=Course&reportId=504",
+      "slo": null
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "why": "homepage",
+     "url": "https://www.maderacenter.com/",
+     "final_url": "https://www.maderacollege.edu/",
+     "status": 200,
+     "title": "Madera Community College"
+    },
+    {
+     "why": "catalog",
+     "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Cover",
+     "final_url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Cover",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    },
+    {
+     "why": "system: curriqunet",
+     "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Cover",
+     "final_url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Cover",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    }
+   ]
+  },
+  {
+   "college": "Merritt College",
+   "cor_system": "curriqunet",
+   "cor_url": "https://mc.curriqunet.com/catalog/iq/48767",
+   "cor_access": "public",
+   "cor_outline": "outline",
+   "cor_outline_url": "https://mc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1?entityType=Course&reportId=314",
+   "cor_prints_slos": false,
+   "cor_slo": null,
+   "slo_pages": [
+    {
+     "url": "https://merritt.edu/shared-governance/curriculum-committee",
+     "snippet": "on\nFacilities\nHealth & Safety\nProfessional Development\nStudent Success & Equity\nStudent Learning Outcomes & Assessment\nWhat is the Curriculum Committee?\n\nMerritt\u2019s curriculum development and approval processes comply with the California Education Code, California C"
+    }
+   ],
+   "hosts": [
+    {
+     "system": "curriqunet",
+     "url": "https://mc.curriqunet.com/catalog/iq/48767",
+     "from": "registry",
+     "host": "mc.curriqunet.com",
+     "status": 200,
+     "final_url": "https://mc.curriqunet.com/catalog/iq/48767",
+     "title": "View - CurriQunet META",
+     "access": "public",
+     "outline_words": false,
+     "slos": false,
+     "outline": {
+      "verdict": "outline",
+      "start": "https://mc.curriqunet.com/",
+      "url": "https://mc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1?entityType=Course&reportId=314",
+      "slo": null
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "why": "homepage",
+     "url": "https://www.merritt.edu/",
+     "final_url": "https://merritt.edu/home",
+     "status": 200,
+     "title": "Merritt Home Page"
+    },
+    {
+     "why": "catalog",
+     "url": "https://mc.curriqunet.com/catalog/iq/48767",
+     "final_url": "https://mc.curriqunet.com/catalog/iq/48767",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    },
+    {
+     "why": "curriculum page",
+     "url": "https://merritt.edu/shared-governance/curriculum-committee",
+     "final_url": "https://merritt.edu/shared-governance/curriculum-committee",
+     "status": 200,
+     "title": "Curriculum Committee | Merritt College"
+    },
+    {
+     "why": "system: curriqunet",
+     "url": "https://mc.curriqunet.com/catalog/iq/48767",
+     "final_url": "https://mc.curriqunet.com/catalog/iq/48767",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    }
+   ]
+  },
+  {
+   "college": "Rio Hondo College",
+   "cor_system": "curriqunet",
+   "cor_url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22177",
+   "cor_access": "public",
+   "cor_outline": "outline_with_slos",
+   "cor_outline_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7407?entityType=Course&reportId=358",
+   "cor_prints_slos": true,
+   "cor_slo": "nsibility in the accounting profession. Upon successful completion of this course, the students will be able to apply transaction analysis, input transactions into the accounting system, process this input, and prepare and interpret the four basic financial statements. X. Texts/Instructional Materia",
+   "slo_pages": [],
+   "hosts": [
+    {
+     "system": "curriqunet",
+     "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22177",
+     "from": "registry",
+     "host": "riohondo.curriqunet.com",
+     "status": 200,
+     "final_url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22177",
+     "title": "View - CurriQunet META",
+     "access": "public",
+     "outline_words": false,
+     "slos": false,
+     "outline": {
+      "verdict": "outline_with_slos",
+      "start": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7407?entityType=Course&reportId=358",
+      "url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7407?entityType=Course&reportId=358",
+      "slo": "nsibility in the accounting profession. Upon successful completion of this course, the students will be able to apply transaction analysis, input transactions into the accounting system, process this input, and prepare and interpret the four basic financial statements. X. Texts/Instructional Materia",
+      "start_from": "kb/course_outline_index/index_44882239715.json",
+      "starts_tried": [
+       "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4563?entityType=Course&reportId=358",
+       "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7407?entityType=Course&reportId=358"
+      ]
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "why": "homepage",
+     "url": "https://www.riohondo.edu/",
+     "final_url": "https://www.riohondo.edu/",
+     "status": 200,
+     "title": "Home - R\u00edo Hondo College | Whittier, CA"
+    },
+    {
+     "why": "catalog",
+     "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22177",
+     "final_url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22177",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    },
+    {
+     "why": "curriculum page",
+     "url": "https://www.riohondo.edu/about-us/locations/child-development-center/program-curriculum/",
+     "final_url": "https://www.riohondo.edu/about-us/locations/child-development-center/program-curriculum/",
+     "status": 200,
+     "title": "Program Curriculum - R\u00edo Hondo College | Whittier, CA"
+    },
+    {
+     "why": "curriculum page",
+     "url": "https://www.riohondo.edu/administration/academic-senate/academic-senate-committees/curriculum/",
+     "final_url": "https://www.riohondo.edu/administration/academic-senate/academic-senate-committees/curriculum/",
+     "status": 200,
+     "title": "Curriculum Committee - R\u00edo Hondo College | Whittier, CA"
+    },
+    {
+     "why": "system: curriqunet",
+     "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22177",
+     "final_url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22177",
+     "status": 200,
+     "title": "View - CurriQunet META"
+    }
+   ]
+  },
+  {
+   "college": "Victor Valley College",
+   "cor_system": "curriqunet",
+   "cor_url": "https://victorvalley.curriqunet.com/",
+   "cor_access": "public",
+   "cor_outline": "outline",
+   "cor_outline_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8444?entityType=Course&reportId=270",
+   "cor_prints_slos": false,
+   "cor_slo": null,
+   "slo_pages": [],
+   "hosts": [
+    {
+     "system": "curriqunet",
+     "url": "https://victorvalley.curriqunet.com/",
+     "from": "registry",
+     "host": "victorvalley.curriqunet.com",
+     "status": 200,
+     "final_url": "https://victorvalley.curriqunet.com/",
+     "title": "Dashboard",
+     "access": "public",
+     "outline_words": false,
+     "slos": false,
+     "outline": {
+      "verdict": "outline",
+      "start": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8444?entityType=Course&reportId=270",
+      "url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8444?entityType=Course&reportId=270",
+      "slo": null,
+      "start_from": "kb/course_outline_index/index_49990609488.json",
+      "starts_tried": [
+       "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8444?entityType=Course&reportId=270",
+       "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7049?entityType=Course&reportId=270",
+       "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6177?entityType=Course&reportId=270"
+      ]
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "why": "homepage",
+     "url": "https://www.vvc.edu/",
+     "final_url": "https://www.vvc.edu/",
+     "status": 200,
+     "title": "Victor Valley College"
+    },
+    {
+     "why": "catalog",
+     "url": "https://catalog.vvc.edu/",
+     "final_url": "https://catalog.vvc.edu/",
+     "status": 200,
+     "title": "Catalog Home | Victor Valley College"
+    },
+    {
+     "why": "curriculum page",
+     "url": "https://www.vvc.edu/curriculum-committee",
+     "final_url": "https://www.vvc.edu/curriculum-committee",
+     "status": 200,
+     "title": "Curriculum Committee | Victor Valley College"
+    },
+    {
+     "why": "curriculum page",
+     "url": "https://www.vvc.edu/psychology-course-outlines",
+     "final_url": "https://www.vvc.edu/psychology-course-outlines",
+     "status": 200,
+     "title": "Psychology Course Outlines | Victor Valley College"
+    },
+    {
+     "why": "system: curriqunet",
+     "url": "https://victorvalley.curriqunet.com/",
+     "final_url": "https://victorvalley.curriqunet.com/",
+     "status": 200,
+     "title": "Dashboard"
+    }
+   ]
+  }
+ ]
+}
