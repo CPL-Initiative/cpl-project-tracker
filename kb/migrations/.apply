@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-19_s845_cr_reference_decisions_ddl_rls.sql
-name=s845_cr_reference_decisions_ddl_rls
+file=kb/migrations/2026-12-20_s847n_wrapped_outcome_lines_join.sql
+name=s847n_wrapped_outcome_lines_join

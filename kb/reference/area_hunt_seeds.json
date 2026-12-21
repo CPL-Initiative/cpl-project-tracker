@@ -5057,13 +5057,13 @@
     "what": "colleges"
    },
    "actions": [
-    "Merge the reader change (#5184)",
-    "Replace the 59 live rows by a guarded update"
+    "Merge the guarded update's PR on COBIx's read",
+    "Record the apply run and one live SELECT, then close"
    ],
    "pillar": "Build",
    "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
    "leaves_when": "the reader joins a wrapped line to its outcome on both hosts, a test pins it on filed pages, and the affected rows are replaced by a guarded update with before-values on the receipt",
-   "recheck_note": "2026-12-20 (S847n, the 12:12Z firing): the reader half is #5184, high-risk, waiting on COBIx. host_wrapped_lines joins a lowercase line to the line before it on sjcc.curriqunet.com and sbcc.curriqunet.com: 54 lines on 31 San Jose City courses and 45 on 28 Santa Barbara City courses in the two filed reads, each join read by eye; BUS 138 goes from 20 lines to 12 outcomes, FIN 101 from 9 to 6, CHST 101 from 5 to 3. Left as printed: objectives (their lowercase sub-items would be joined), MACH 160's and PHOT 109's sub-lists, and short breaks with no joining word (MAT 145). A live read at 12:27Z finds the 59 SLO rows (31 of read 48526216401, ids 128144 to 128537; 28 of read 48525689418, ids 128780 to 131301), none flagged, each holding its filed lines. Owed after #5184 merges: one guarded update of those 59 rows (outcomes, fingerprint), guarded on each row's filed fingerprint, with the before-values on its receipt. It waits on the merge because a change COBIx asks of the rule changes the after-values."
+   "recheck_note": "2026-12-20 (S847n, the 13:12Z firing): the reader half merged (#5184, 12:45Z). The update is built: kb/migrations/2026-12-20_s847n_wrapped_outcome_lines_join.sql changes outcomes and fingerprint on 59 live SLO rows (31 San Jose City, 54 lines joined; 28 Santa Barbara City, 45), 385 lines to 286 outcomes, guarded on each row's filed fingerprint, with every before value in kb/course_outcomes/wrapped_lines_join_plan_s847n.json and a rollback file beside it. A live read at 13:16Z found all 59 rows holding the plan's before fingerprints, none flagged. Run on a local Postgres fixture: 59 updated, a second run refused, the rollback restored every row, and one changed row refused the whole file. Left as printed, as #5184 left them: objectives, MACH 160's and PHOT 109's sub-lists, and short breaks with no joining word. Owed: the PR's merge on COBIx's read, then the apply run's id and one live SELECT on this row, which closes it."
   },
   {
    "area": "programs",
@@ -7390,6 +7390,24 @@
      "what": "registry records"
     },
     "leaves_when": "the four registry records name the loaded source and its runs"
+   }
+  },
+  {
+   "id": "hunt-courses-curriqunet-wrapped-outcome-lines",
+   "kind": "correct",
+   "fields": [
+    "recheck_note",
+    "actions"
+   ],
+   "reason": "#5184 merged and the guarded update of the 59 live rows is built and checked against a live read at 2026-12-20T13:16Z; the row stays until the apply run is recorded.",
+   "on": "2026-12-20",
+   "by": "S847n 13:12Z",
+   "before": {
+    "recheck_note": "2026-12-20 (S847n, the 12:12Z firing): the reader half is #5184, high-risk, waiting on COBIx. host_wrapped_lines joins a lowercase line to the line before it on sjcc.curriqunet.com and sbcc.curriqunet.com: 54 lines on 31 San Jose City courses and 45 on 28 Santa Barbara City courses in the two filed reads, each join read by eye; BUS 138 goes from 20 lines to 12 outcomes, FIN 101 from 9 to 6, CHST 101 from 5 to 3. Left as printed: objectives (their lowercase sub-items would be joined), MACH 160's and PHOT 109's sub-lists, and short breaks with no joining word (MAT 145). A live read at 12:27Z finds the 59 SLO rows (31 of read 48526216401, ids 128144 to 128537; 28 of read 48525689418, ids 128780 to 131301), none flagged, each holding its filed lines. Owed after #5184 merges: one guarded update of those 59 rows (outcomes, fingerprint), guarded on each row's filed fingerprint, with the before-values on its receipt. It waits on the merge because a change COBIx asks of the rule changes the after-values.",
+    "actions": [
+     "Merge the reader change (#5184)",
+     "Replace the 59 live rows by a guarded update"
+    ]
    }
   }
  ]
