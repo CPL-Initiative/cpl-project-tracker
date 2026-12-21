@@ -563,11 +563,33 @@ def skip_lines(skipped: list[dict]) -> list[str]:
     return out
 
 
+def code_moves(host: str) -> dict[str, dict]:
+    """{code as the filed read spells it: the plan's entry} from kb/course_outcomes/<host>/code_rekey_plan_*.json.
+
+    A plan files a course-code move already made on the live rows (De Anza, S781n: "ACCT D001A" to "ACCT 1A", 1,705
+    rows). The filed read keeps the printed code, and course_outcomes_load() keys on the code, so a load that posted
+    the filed spelling inserted all 1,705 a second time (load 50891171230, 2026-12-21, rolled back the same day).
+    Two plans that move one code to two codes stop the load."""
+    out: dict[str, dict] = {}
+    for path in sorted(glob.glob(os.path.join(OUT_DIR, host, "code_rekey_plan_*.json"))) if host else []:
+        for p in json.load(open(path)).get("plan") or []:
+            if out.setdefault(p["old_code"], p)["new_code"] != p["new_code"]:
+                raise SystemExit("%s: two code plans move %s to different codes" % (host, p["old_code"]))
+    return out
+
+
+def moved(r: dict, moves: dict[str, dict]) -> dict:
+    """The filed row under the code, confidence and flags its live rows carry; a row no plan names is unchanged."""
+    p = moves.get(r.get("code"))
+    return dict(r, code=p["new_code"], confidence=p["confidence"], flags=list(p["flags"])) if p else r
+
+
 def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]:
     """One row per college and course; a course whose outline printed no outcomes is
     skipped with its reason. A course read as groups (SDCCD) gives one row per group,
     for the college its title names."""
     names: dict[str, str] = {}
+    moves = code_moves(host)
     rows, skipped, seen = [], [], set()
     later: list[tuple] = []   # sister-college rows, added after every printed row (below)
     DROPPED.update(lines=0, rows=0)
@@ -660,7 +682,7 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
         slo_read = "slo" in (d.get("collects") or ["slo"])
         for r in d["rows"]:
             ROWS_IN["rows"] += 1
-            r = pdf_cut(r)
+            r = moved(pdf_cut(r), moves)
             why = page_college_problem(host, r, names) if r.get("status") == 200 else None
             if "confidence" in r and (r.get("why_none") or not (r.get("named_by") or college_from_file(r))):
                 # A no-gate road keeps every outline in its read; one that met a hard stop (an empty record, the

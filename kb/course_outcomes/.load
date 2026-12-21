@@ -1,2 +1,2 @@
-host=elumen_westhillscoalinga
-run=2026-12-21T07:40Z S851 Coalinga College full eLumen guest read 50749830513 (569 listed, 569 read, 0 unread; 541 rows in, 464 with SLOs, 468 with objectives; dry run on this branch: 932 rows, 5,453 items, 77 courses skipped with reasons, 0 held back; every row under Coalinga College; insert-only, 932 max; live at 07:36Z: 0 rows for the college, 143,676 in the table; tests/course_outcomes_objectives_standing_test.py 30/30)
+host=elumen_deanza
+run=2026-12-21T20:30Z S858 De Anza College guest new-only reread 50883119244 (1 read; dry run: 3,572 rows filed against 3,571 live, so 1 new; insert-only)

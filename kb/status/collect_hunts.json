@@ -2,13 +2,13 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 334,
-    "frees": 27378,
+    "rows": 333,
+    "frees": 27051,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 16,
-      "courses": 27378,
+      "courses": 27051,
       "credentials": 846,
       "other": 6304,
       "programs": 2509
@@ -62,10 +62,6 @@
         "rows": 1,
         "frees": 351
       },
-      "count_fix": {
-        "rows": 9,
-        "frees": 597
-      },
       "programs_lookup_held": {
         "rows": 1,
         "frees": 319
@@ -81,6 +77,10 @@
       "programs_old_edition": {
         "rows": 1,
         "frees": 235
+      },
+      "count_fix": {
+        "rows": 8,
+        "frees": 270
       },
       "programs_no_current_catalog": {
         "rows": 1,
@@ -1465,36 +1465,6 @@
         "No source"
       ],
       "key": "outline_reread|San Diego City College"
-    },
-    {
-      "area": "courses",
-      "pillar": "Collect",
-      "found_on": "2026-12-21",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "owner": "COBI (Courses)",
-      "from": "S854, the 12:12Z firing of 2026-12-21",
-      "id": "hunt-courses-san-jose-city-program-course-codes-carry-subject-name-s854",
-      "kind": "count_fix",
-      "college": "San Jose City College",
-      "source": "Live SELECT 2026-12-21T12:20Z on coci_program_courses and course_outcomes for San Jose City College; kb/status/commons_data.json live block read 08:05Z (slo_courses 603, slo_courses_on_active 28, active_courses 355); load receipt kb/receipts/course_outcomes_sjcc_48534225227.json (603 inserted)",
-      "reason": "San Jose City College holds 603 live SLO rows (603 course codes, loaded Dec 10), and the Commons counts SLOs on 28 of its 355 Active-program courses. Its program-course rows print the subject's name before the code: 1,296 of its 1,529 coci_program_courses rows (457 distinct codes) read like 'Accounting (ACCTG) 101', where course_outcomes reads 'ACCTG 101'. kb/course_key.py's key cannot match the two spellings, so the count, the outline queue's gap (327) and every join from a program course to its outline miss them. Only 24 of its 504 program-course codes match an outcome code exactly. No other college's rows carry this spelling (one live SELECT over the table). The loaded program records themselves name the short code (the outline index found an outline for 603 record courses), so the long spelling enters where the rows are written to coci_program_courses.",
-      "examples": [
-        "Accounting (ACCTG) 101 in coci_program_courses; ACCTG 101 in course_outcomes",
-        "Administration of Justice (AJ) 10, (AJ) 110 and (AJ) 111: the same spelling on every AJ course",
-        "Air Conditioning (AIRC) 133 in coci_program_courses; AIRC 121 and AIRC 122 in course_outcomes"
-      ],
-      "recheck_on": "2026-12-23",
-      "frees": {
-        "n": 327,
-        "what": "courses"
-      },
-      "leaves_when": "San Jose City College's program-course rows carry the code alone (the writer fixed at its source and the 1,296 rows corrected on a receipt with their before-values), and one live read shows its SLO count on Active-program courses near the 603 loaded.",
-      "key": "hunt-courses-san-jose-city-program-course-codes-carry-subject-name-s854"
     },
     {
       "kind": "outline_reread",
