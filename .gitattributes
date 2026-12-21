@@ -52,3 +52,7 @@
 # Pedro's Mt. SAC WebCMS extract is kept byte for byte inside its gzip (sha256 of the unzipped file 71810d03...f8c5;
 # S765); -text keeps an unzipped copy, if one is ever committed, from CRLF conversion too
 kb/reference/mtsac/MtSACOfficialCORs.json* -text
+
+# Sam's Hartnell AY 2026-27 COR handover CSV is kept byte for byte (sha256 930c5927...);
+# text=auto would rewrite its CRLF line endings to LF and change the verified hash.
+kb/course_outcomes/hartnell_handover/hartnell_cor.csv -text
