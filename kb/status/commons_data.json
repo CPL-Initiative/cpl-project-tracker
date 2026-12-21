@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "written_at": "2026-12-21T12:48:36Z",
+  "written_at": "2026-12-21T13:22:46Z",
   "sources": {
     "universe": "kb/college_identity/2026-11-10/crosswalk.json",
     "harvest": "kb/program_requirements_college/<slug>/",
@@ -5257,7 +5257,7 @@
       "census_set_aside": 8,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 804 of 875 Active-program courses, 71 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 804 of 875 Active-program courses, 71 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 61 courses (index 43566318943 of 2026-11-14 holds an outline for 990 of its record courses and the filed reads from hancockcollege.curriqunet.com hold SLOs for 929)",
         "runnable": true
       }
     },
@@ -5772,8 +5772,8 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 320 of 346 Active-program courses, 26 left (live count 2026-12-21T08:05:35Z); no reread to offer: the census's bcc.curriqunet.com outline printed no SLO heading",
-        "runnable": false
+        "why": "loaded: SLOs on 320 of 346 Active-program courses, 26 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 2 courses (index 45025388165 of 2026-11-22 holds an outline for 374 of its record courses and the filed reads from lan.curriqunet.com hold SLOs for 372); the filed reads outrank the census here (the census's bcc.curriqunet.com outline printed no SLO heading)",
+        "runnable": true
       }
     },
     {
@@ -5878,7 +5878,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 600 of 623 Active-program courses, 23 left (live count 2026-12-21T08:05:35Z); no reread to offer: the census's butte.curriqunet.com outline printed no SLO heading",
+        "why": "loaded: SLOs on 600 of 623 Active-program courses, 23 left (live count 2026-12-21T08:05:35Z); no reread to offer: the census's butte.curriqunet.com outline printed no SLO heading; index 48487009175 of 2026-12-10 holds an outline for 619 of its record courses and the filed reads from butte.curriqunet.com hold SLOs for 0, under half, so a reread there would find few SLOs",
         "runnable": false
       }
     },
@@ -6482,8 +6482,8 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 855 of 878 Active-program courses, 23 left (live count 2026-12-21T08:05:35Z); no reread to offer: the census's chabot.curriqunet.com outline printed no SLO heading",
-        "runnable": false
+        "why": "loaded: SLOs on 855 of 878 Active-program courses, 23 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 1 courses (index 44253437890 of 2026-11-18 holds an outline for 1014 of its record courses and the filed reads from chabot.curriqunet.com hold SLOs for 1013); the filed reads outrank the census here (the census's chabot.curriqunet.com outline printed no SLO heading)",
+        "runnable": true
       }
     },
     {
@@ -6809,7 +6809,7 @@
       "census_set_aside": 85,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 1319 of 1563 Active-program courses, 244 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 1319 of 1563 Active-program courses, 244 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 1 courses (index 44696736058 of 2026-11-20 holds an outline for 1429 of its record courses and the filed reads from ccsf.curricunet.com hold SLOs for 1428)",
         "runnable": true
       }
     },
@@ -6918,8 +6918,8 @@
       "census_set_aside": 1,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 399 of 437 Active-program courses, 38 left (live count 2026-12-21T08:05:35Z); no reread to offer: the census found no course outline system",
-        "runnable": false
+        "why": "loaded: SLOs on 399 of 437 Active-program courses, 38 left (live count 2026-12-21T08:05:35Z); a new-only reread would ask for 0 courses (index 48544664327 of 2026-12-10 holds an outline for 428 of its record courses and the filed reads from clovis.curriqunet.com hold SLOs for 428): a fresh index first (the preparation run; the filed index holds no outline for 28 of its record courses), then the reread; the filed reads outrank the census here (the census found no course outline system)",
+        "runnable": true
       }
     },
     {
@@ -7254,8 +7254,8 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 350 of 402 Active-program courses, 52 left (live count 2026-12-21T08:05:35Z); no reread to offer: the census's coa.curriqunet.com outline printed no SLO heading",
-        "runnable": false
+        "why": "loaded: SLOs on 350 of 402 Active-program courses, 52 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 25 courses (index 45025388165 of 2026-11-22 holds an outline for 393 of its record courses and the filed reads from lan.curriqunet.com hold SLOs for 368); the filed reads outrank the census here (the census's coa.curriqunet.com outline printed no SLO heading)",
+        "runnable": true
       }
     },
     {
@@ -8608,7 +8608,7 @@
       "census_set_aside": 8,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 492 of 534 Active-program courses, 42 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 492 of 534 Active-program courses, 42 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 76 courses (index 44477383894 of 2026-11-19 holds an outline for 633 of its record courses and the filed reads from craftonhills.curriqunet.com hold SLOs for 557)",
         "runnable": true
       }
     },
@@ -8715,7 +8715,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 665 of 765 Active-program courses, 100 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 665 of 765 Active-program courses, 100 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 2 courses (index 42434939730 of 2026-11-08 holds an outline for 681 of its record courses and the filed reads from cuesta.curriqunet.com hold SLOs for 679)",
         "runnable": true
       }
     },
@@ -9578,7 +9578,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 274 of 317 Active-program courses, 43 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 274 of 317 Active-program courses, 43 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 27 courses (index 44531705083 of 2026-11-19 holds an outline for 363 of its record courses and the filed reads from frc.curriqunet.com hold SLOs for 336)",
         "runnable": true
       }
     },
@@ -10758,7 +10758,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 708 of 814 Active-program courses, 106 left (live count 2026-12-21T08:05:35Z); no reread to offer: the census's irvine.curriqunet.com outline printed no SLO heading",
+        "why": "loaded: SLOs on 708 of 814 Active-program courses, 106 left (live count 2026-12-21T08:05:35Z); no reread to offer: the census's irvine.curriqunet.com outline printed no SLO heading; index 44908824732 of 2026-11-21 holds an outline for 877 of its record courses and the filed reads from saddleback.curriqunet.com hold SLOs for 18, under half, so a reread there would find few SLOs",
         "runnable": false
       }
     },
@@ -10972,7 +10972,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 653 of 763 Active-program courses, 110 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 653 of 763 Active-program courses, 110 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 16 courses (index 45025388165 of 2026-11-22 holds an outline for 679 of its record courses and the filed reads from lan.curriqunet.com hold SLOs for 663)",
         "runnable": true
       }
     },
@@ -11077,7 +11077,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 384 of 613 Active-program courses, 229 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 384 of 613 Active-program courses, 229 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 26 courses (index 41589640082 of 2026-11-03 holds an outline for 776 of its record courses and the filed reads from laspositas.curriqunet.com hold SLOs for 750)",
         "runnable": true
       }
     },
@@ -12688,8 +12688,8 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 454 of 474 Active-program courses, 20 left (live count 2026-12-21T08:05:35Z); no reread to offer: the census's mc.curriqunet.com outline printed no SLO heading",
-        "runnable": false
+        "why": "loaded: SLOs on 454 of 474 Active-program courses, 20 left (live count 2026-12-21T08:05:35Z); a new-only reread would ask for 0 courses (index 45025388165 of 2026-11-22 holds an outline for 466 of its record courses and the filed reads from lan.curriqunet.com hold SLOs for 466): a fresh index first (the preparation run; the filed index holds no outline for 27 of its record courses), then the reread; the filed reads outrank the census here (the census's mc.curriqunet.com outline printed no SLO heading)",
+        "runnable": true
       }
     },
     {
@@ -13309,7 +13309,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 956 of 992 Active-program courses, 36 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 956 of 992 Active-program courses, 36 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 15 courses (index 38313849383 of 2026-10-12 holds an outline for 1075 of its record courses and the filed reads from rccd.curriqunet.com hold SLOs for 1060)",
         "runnable": true
       }
     },
@@ -13742,7 +13742,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 1056 of 1080 Active-program courses, 24 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 1056 of 1080 Active-program courses, 24 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 6 courses (index 38313849383 of 2026-10-12 holds an outline for 1137 of its record courses and the filed reads from rccd.curriqunet.com hold SLOs for 1131)",
         "runnable": true
       }
     },
@@ -14339,7 +14339,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 791 of 1093 Active-program courses, 302 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 791 of 1093 Active-program courses, 302 left (live count 2026-12-21T08:05:35Z); a new-only reread would ask for 0 courses (index 44531824831 of 2026-11-19 holds an outline for 1118 of its record courses and the filed reads from palomar.curriqunet.com hold SLOs for 1118): a fresh index first (the preparation run; the filed index holds no outline for 130 of its record courses), then the reread",
         "runnable": true
       }
     },
@@ -14664,7 +14664,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 663 of 689 Active-program courses, 26 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 663 of 689 Active-program courses, 26 left (live count 2026-12-21T08:05:35Z); a new-only reread would ask for 0 courses (index 47301412578 of 2026-12-04 holds an outline for 722 of its record courses and the filed reads from reedley.curriqunet.com hold SLOs for 722): a fresh index first (the preparation run; the filed index holds no outline for 26 of its record courses), then the reread",
         "runnable": true
       }
     },
@@ -14770,7 +14770,7 @@
       "census_set_aside": 3,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 907 of 1012 Active-program courses, 105 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 907 of 1012 Active-program courses, 105 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 11 courses (index 44882239715 of 2026-11-21 holds an outline for 956 of its record courses and the filed reads from riohondo.curriqunet.com hold SLOs for 945)",
         "runnable": true
       }
     },
@@ -14876,7 +14876,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 1021 of 1098 Active-program courses, 77 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 1021 of 1098 Active-program courses, 77 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 2 courses (index 38313849383 of 2026-10-12 holds an outline for 1192 of its record courses and the filed reads from rccd.curriqunet.com hold SLOs for 1190)",
         "runnable": true
       }
     },
@@ -15093,8 +15093,8 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 927 of 1015 Active-program courses, 88 left (live count 2026-12-21T08:05:35Z); no reread to offer: no course index for saddleback.curriqunet.com names it",
-        "runnable": false
+        "why": "loaded: SLOs on 927 of 1015 Active-program courses, 88 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 21 courses (index 44887971233 of 2026-11-21 holds an outline for 1301 of its record courses and the filed reads from saddleback.curriqunet.com hold SLOs for 1280)",
+        "runnable": true
       }
     },
     {
@@ -15319,7 +15319,7 @@
       "census_set_aside": 1,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 536 of 870 Active-program courses, 334 left (live count 2026-12-21T08:05:35Z); no reread to offer: no course index for sdccd.curriqunet.com names it",
+        "why": "loaded: SLOs on 536 of 870 Active-program courses, 334 left (live count 2026-12-21T08:05:35Z); no reread to offer: index 38350560193 of 2026-10-13 holds an outline for 864 of its record courses and the filed reads from sdccd.curriqunet.com hold SLOs for 0, under half, so a reread there would find few SLOs",
         "runnable": false
       }
     },
@@ -15535,7 +15535,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 985 of 1139 Active-program courses, 154 left (live count 2026-12-21T08:05:35Z); no reread to offer: no course index for sdccd.curriqunet.com names it",
+        "why": "loaded: SLOs on 985 of 1139 Active-program courses, 154 left (live count 2026-12-21T08:05:35Z); no reread to offer: index 38350560193 of 2026-10-13 holds an outline for 1145 of its record courses and the filed reads from sdccd.curriqunet.com hold SLOs for 0, under half, so a reread there would find few SLOs",
         "runnable": false
       }
     },
@@ -15644,7 +15644,7 @@
       "census_set_aside": 2,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 457 of 513 Active-program courses, 56 left (live count 2026-12-21T08:05:35Z); no reread to offer: no course index for sdccd.curriqunet.com names it",
+        "why": "loaded: SLOs on 457 of 513 Active-program courses, 56 left (live count 2026-12-21T08:05:35Z); no reread to offer: index 38350560193 of 2026-10-13 holds an outline for 631 of its record courses and the filed reads from sdccd.curriqunet.com hold SLOs for 0, under half, so a reread there would find few SLOs",
         "runnable": false
       }
     },
@@ -15874,8 +15874,8 @@
       "census_set_aside": 12,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 28 of 355 Active-program courses, 327 left (live count 2026-12-21T08:05:35Z); no reread to offer: the census recorded unreached at sjcc.curricunet.com",
-        "runnable": false
+        "why": "loaded: SLOs on 28 of 355 Active-program courses, 327 left (live count 2026-12-21T08:05:35Z); a new-only reread would ask for 0 courses (index 48523095129 of 2026-12-10 holds an outline for 603 of its record courses and the filed reads from sjcc.curriqunet.com hold SLOs for 603): a fresh index first (the preparation run; the filed index holds no outline for 45 of its record courses), then the reread; the filed reads outrank the census here (the census recorded unreached at sjcc.curricunet.com)",
+        "runnable": true
       }
     },
     {
@@ -15980,8 +15980,8 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 1327 of 1545 Active-program courses, 218 left (live count 2026-12-21T08:05:35Z); no reread to offer: no course index for sac.curriqunet.com names it",
-        "runnable": false
+        "why": "loaded: SLOs on 1327 of 1545 Active-program courses, 218 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 18 courses (index 41399078640 of 2026-11-02 holds an outline for 1383 of its record courses and the filed reads from sac.curriqunet.com hold SLOs for 1365)",
+        "runnable": true
       }
     },
     {
@@ -16090,8 +16090,8 @@
       "census_set_aside": 3,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 1269 of 1397 Active-program courses, 128 left (live count 2026-12-21T08:05:35Z); no reread to offer: the census found no course outline system",
-        "runnable": false
+        "why": "loaded: SLOs on 1269 of 1397 Active-program courses, 128 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 2 courses (index 48525017120 of 2026-12-10 holds an outline for 1358 of its record courses and the filed reads from sbcc.curriqunet.com hold SLOs for 1356); the filed reads outrank the census here (the census found no course outline system)",
+        "runnable": true
       }
     },
     {
@@ -16428,7 +16428,7 @@
       "census_set_aside": 3,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 900 of 943 Active-program courses, 43 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 900 of 943 Active-program courses, 43 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 1 courses (index 44253588454 of 2026-11-18 holds an outline for 251 of its record courses and the filed reads from sac.curriqunet.com hold SLOs for 250)",
         "runnable": true
       }
     },
@@ -16536,7 +16536,7 @@
       "census_set_aside": 13,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 856 of 872 Active-program courses, 16 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 856 of 872 Active-program courses, 16 left (live count 2026-12-21T08:05:35Z); a new-only reread would ask for 0 courses (index 42972399224 of 2026-11-11 holds an outline for 861 of its record courses and the filed reads from shasta.curriqunet.com hold SLOs for 861): a fresh index first (the preparation run; the filed index holds no outline for 10 of its record courses), then the reread",
         "runnable": true
       }
     },
@@ -17293,8 +17293,8 @@
       "census_set_aside": 1,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 719 of 842 Active-program courses, 123 left (live count 2026-12-21T08:05:35Z); no reread to offer: the census's victorvalley.curriqunet.com outline printed no SLO heading",
-        "runnable": false
+        "why": "loaded: SLOs on 719 of 842 Active-program courses, 123 left (live count 2026-12-21T08:05:35Z); a new-only reread would ask for 0 courses (index 49990609488 of 2026-12-17 holds an outline for 806 of its record courses and the filed reads from victorvalley.curriqunet.com hold SLOs for 806): a fresh index first (the preparation run; the filed index holds no outline for 104 of its record courses), then the reread; the filed reads outrank the census here (the census's victorvalley.curriqunet.com outline printed no SLO heading)",
+        "runnable": true
       }
     },
     {

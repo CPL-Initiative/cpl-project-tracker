@@ -2,15 +2,15 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 328,
-    "frees": 27469,
+    "rows": 326,
+    "frees": 27126,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 16,
-      "courses": 27469,
+      "courses": 27126,
       "credentials": 846,
-      "other": 6227,
+      "other": 6304,
       "programs": 2509
     },
     "kinds": {
@@ -19,7 +19,7 @@
         "frees": 31055
       },
       "reader_fix": {
-        "rows": 8,
+        "rows": 9,
         "frees": 1778
       },
       "outline_source": {
@@ -39,16 +39,16 @@
         "frees": 3514
       },
       "outline_gap_split": {
-        "rows": 2,
-        "frees": 1071
+        "rows": 3,
+        "frees": 1110
       },
       "outline_reader_not_run": {
-        "rows": 2,
-        "frees": 707
+        "rows": 3,
+        "frees": 942
       },
       "outline_reread": {
-        "rows": 56,
-        "frees": 6996
+        "rows": 46,
+        "frees": 5953
       },
       "credentials_review": {
         "rows": 9,
@@ -61,6 +61,10 @@
       "outline_verdict": {
         "rows": 1,
         "frees": 351
+      },
+      "count_fix": {
+        "rows": 8,
+        "frees": 573
       },
       "programs_lookup_held": {
         "rows": 1,
@@ -77,10 +81,6 @@
       "programs_old_edition": {
         "rows": 1,
         "frees": 235
-      },
-      "count_fix": {
-        "rows": 7,
-        "frees": 246
       },
       "programs_no_current_catalog": {
         "rows": 1,
@@ -134,9 +134,17 @@
         "rows": 2,
         "frees": 113
       },
+      "outline_held": {
+        "rows": 1,
+        "frees": 77
+      },
       "programs_addenda_unread": {
         "rows": 1,
         "frees": 71
+      },
+      "outline_not_in_index": {
+        "rows": 2,
+        "frees": 97
       },
       "pile_mint_course_moves": {
         "rows": 1,
@@ -147,8 +155,8 @@
         "frees": 77
       },
       "outline_page_no_outcomes": {
-        "rows": 1,
-        "frees": 39
+        "rows": 2,
+        "frees": 41
       },
       "programs_item1_page_not_found": {
         "rows": 18,
@@ -774,7 +782,8 @@
         "what": "courses"
       },
       "from": "S852, the 09:12Z firing of 2026-12-21",
-      "leaves_when": "The queue offers a loaded college its fresh index and new-only reread when its own filed read holds SLOs from the host, whatever the census verdict (with a test), or each of the ten colleges' gaps is shown to be courses with no Active outline to read."
+      "leaves_when": "The queue offers a loaded college its fresh index and new-only reread when its own filed read holds SLOs from the host, whatever the census verdict (with a test), or each of the ten colleges' gaps is shown to be courses with no Active outline to read.",
+      "recheck_note": "S854 (2026-12-21): the queue now counts a new-only reread by the reader's own rule and lets a college's filed reads outrank the census on a curriQunet or CurricUNET host (scripts/next_slo_colleges.py, with tests). Of the ten: Berkeley City (2 courses to ask), Chabot (1) and College of Alameda (25) are offered a reread; Victor Valley and Merritt are offered a fresh index, since a reread on the filed one asks for nothing; Butte (0 of 619) and Irvine Valley (18 of 877) are shown not to print SLOs on the indexed report, so their loaded SLOs came from another source and no reread is offered there. Fresno City (233), Chaffey (160) and Evergreen Valley (13) were read by a route with no filed index and are not covered: 406 courses still wait, so the row stays."
     },
     {
       "area": "courses",
@@ -1434,7 +1443,7 @@
       "kind": "outline_reread",
       "college": "San Diego City College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and no course index for sdccd.curriqunet.com names it",
+      "reason": "SLOs are loaded with courses left, and index 38350560193 of 2026-10-13 holds an outline for 864 of its record courses and the filed reads from sdccd.curriqunet.com hold SLOs for 0, under half, so a reread there would find few SLOs",
       "found_on": "2026-12-20",
       "frees": {
         "n": 334,
@@ -1458,47 +1467,34 @@
       "key": "outline_reread|San Diego City College"
     },
     {
-      "kind": "outline_reread",
-      "college": "San Jose City College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and the census recorded unreached at sjcc.curricunet.com",
-      "found_on": "2026-12-20",
-      "frees": {
-        "n": 327,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-12",
-      "owner": "COBI (the source hunt)",
+      "area": "courses",
       "pillar": "Collect",
-      "examples": [
-        "ACCTG 020",
-        "ACCTG 021",
-        "ACCTG 030"
-      ],
+      "found_on": "2026-12-21",
       "actions": [
         "Paste a URL",
         "Name a contact",
         "Needs a sign-in",
         "No source"
       ],
-      "key": "outline_reread|San Jose City College",
-      "also": [
-        {
-          "key": "hunt-courses-sjcc-77-objectives-held",
-          "source": "kb/course_outcomes/sjcc/read_48526216401_p1of1.json; kb/receipts/course_outcomes_sjcc_48534225227.json (kind=slo, held_back 77)",
-          "reason": "San Jose City College's full read (48526216401) filed a Course Objectives heading on 77 of 603 pages, up to 181 lines a page, and the load posted SLO rows only, so the 77 objective rows are held back. The five trial pages print no objectives and a full read files no page text, so where the heading sits on those 77 pages, and whether the lines under it are objectives or course content, is not known.",
-          "owner": "COBI",
-          "recheck_on": "2026-12-12"
-        },
-        {
-          "key": "hunt-courses-sjcc-45-no-outline",
-          "source": "kb/course_outline_index/index_48523095129.json (missing: 45 of 648 record courses); sjcc.curriqunet.com report 352, Active rows",
-          "reason": "45 courses San Jose City College's loaded program records name have no Active outline row on the index, so the full read did not ask for them. Several differ by spelling alone: the records print both ART 091 and ART 91, DMA 001 and DMA 1, and codes with no leading zero (ADS 78, AJ 13, MATH 71).",
-          "owner": "COBI",
-          "recheck_on": "2026-12-13"
-        }
-      ]
+      "owner": "COBI (Courses)",
+      "from": "S854, the 12:12Z firing of 2026-12-21",
+      "id": "hunt-courses-san-jose-city-program-course-codes-carry-subject-name-s854",
+      "kind": "count_fix",
+      "college": "San Jose City College",
+      "source": "Live SELECT 2026-12-21T12:20Z on coci_program_courses and course_outcomes for San Jose City College; kb/status/commons_data.json live block read 08:05Z (slo_courses 603, slo_courses_on_active 28, active_courses 355); load receipt kb/receipts/course_outcomes_sjcc_48534225227.json (603 inserted)",
+      "reason": "San Jose City College holds 603 live SLO rows (603 course codes, loaded Dec 10), and the Commons counts SLOs on 28 of its 355 Active-program courses. Its program-course rows print the subject's name before the code: 1,296 of its 1,529 coci_program_courses rows (457 distinct codes) read like 'Accounting (ACCTG) 101', where course_outcomes reads 'ACCTG 101'. kb/course_key.py's key cannot match the two spellings, so the count, the outline queue's gap (327) and every join from a program course to its outline miss them. Only 24 of its 504 program-course codes match an outcome code exactly. No other college's rows carry this spelling (one live SELECT over the table). The loaded program records themselves name the short code (the outline index found an outline for 603 record courses), so the long spelling enters where the rows are written to coci_program_courses.",
+      "examples": [
+        "Accounting (ACCTG) 101 in coci_program_courses; ACCTG 101 in course_outcomes",
+        "Administration of Justice (AJ) 10, (AJ) 110 and (AJ) 111: the same spelling on every AJ course",
+        "Air Conditioning (AIRC) 133 in coci_program_courses; AIRC 121 and AIRC 122 in course_outcomes"
+      ],
+      "recheck_on": "2026-12-23",
+      "frees": {
+        "n": 327,
+        "what": "courses"
+      },
+      "leaves_when": "San Jose City College's program-course rows carry the code alone (the writer fixed at its source and the 1,296 rows corrected on a receipt with their before-values), and one live read shows its SLO count on Active-program courses near the 603 loaded.",
+      "key": "hunt-courses-san-jose-city-program-course-codes-carry-subject-name-s854"
     },
     {
       "kind": "outline_reread",
@@ -1835,6 +1831,36 @@
       "recheck_note": "S847n, 2026-12-20: draft #4726 is closed with a pointer to this row; the code stays on claude/s803n-sibling-page-split at 3d3f9d85 with COBIx's No blockers on that head. The shared-list record was not sized tonight."
     },
     {
+      "area": "courses",
+      "pillar": "Collect",
+      "found_on": "2026-12-21",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "owner": "COBI (Courses)",
+      "from": "S854, the 12:12Z firing of 2026-12-21",
+      "id": "hunt-courses-link-list-indexes-reread-not-offered-s854",
+      "kind": "outline_reader_not_run",
+      "college": "Statewide",
+      "source": "python3 scripts/next_slo_colleges.py --all at 2026-12-21T12:45Z on the S854 branch; the reader's own count (wanted_courses, filed_with_outcomes, new_only in kb/_course_outcomes_read.py) over each college's filed index and filed reads",
+      "reason": "Five colleges with SLOs loaded hold a filed index that is a link list or a PDF list on the college's own site, and the outline queue offers them no reread because the census found no course outline system there. Counted by the reader's own rule, a new-only reread on the filed index would ask for 235 courses: Sierra 126, College of San Mateo 68, College of the Sequoias 26, Gavilan 12 and Napa Valley 3. S854's change (the queue counts the reread and the filed reads outrank the census) covers curriQunet and CurricUNET hosts only: a fresh index of these five is built from a page link, not a host, and College of San Mateo's reread waits on its fresh link list and the retire of 23 folded rows (hunt-courses-victor-valley-decimal-codes-fold-in-index-s852).",
+      "examples": [
+        "Sierra: index 48632195826 (catalog.sierracollege.edu) holds an outline for 883 record courses; filed reads hold SLOs for 757; 126 to ask",
+        "College of San Mateo: index 48633002808 holds 481; 68 to ask; it waits on the fresh link list and the 23-row retire",
+        "College of the Sequoias: index 48487405316 (a PDF list on www.cos.edu) holds 706; 26 to ask"
+      ],
+      "recheck_on": "2026-12-23",
+      "frees": {
+        "n": 235,
+        "what": "courses"
+      },
+      "leaves_when": "The queue offers each of the five its new-only reread, or its fresh link list where the reread would ask for nothing, with a test; or each college's asked courses are shown to print no SLOs.",
+      "key": "hunt-courses-link-list-indexes-reread-not-offered-s854"
+    },
+    {
       "area": "programs",
       "id": "hunt-programs-c",
       "kind": "programs_old_edition",
@@ -1895,33 +1921,6 @@
         "No source"
       ],
       "key": "outline_reread|Fresno City College"
-    },
-    {
-      "kind": "outline_reread",
-      "college": "Santa Ana College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and no course index for sac.curriqunet.com names it",
-      "found_on": "2026-12-20",
-      "frees": {
-        "n": 218,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-27",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ABE 010",
-        "ABE 018",
-        "ABE 023"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|Santa Ana College"
     },
     {
       "area": "courses",
@@ -2191,7 +2190,7 @@
       "kind": "outline_reread",
       "college": "San Diego Mesa College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and no course index for sdccd.curriqunet.com names it",
+      "reason": "SLOs are loaded with courses left, and index 38350560193 of 2026-10-13 holds an outline for 1145 of its record courses and the filed reads from sdccd.curriqunet.com hold SLOs for 0, under half, so a reread there would find few SLOs",
       "found_on": "2026-12-20",
       "frees": {
         "n": 154,
@@ -2397,85 +2396,6 @@
       ]
     },
     {
-      "kind": "outline_reread",
-      "college": "Santa Barbara City College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-      "found_on": "2026-12-20",
-      "frees": {
-        "n": 128,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-13",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ACCT 110",
-        "ACCT 120",
-        "ACCT 130"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|Santa Barbara City College",
-      "also": [
-        {
-          "key": "hunt-courses-sbcc-52-no-outline",
-          "source": "kb/course_outline_index/index_48525017120.json (missing: 52 of 1,410 record courses); sbcc.curriqunet.com report 316, Active rows",
-          "reason": "52 courses Santa Barbara City College's loaded program records name have no Active outline row on the index, so the full read (48525689418) did not ask for them and load 48544052020 filed nothing for them. Some differ by spelling alone: a slash code (BUS/FP 240, DRFT/EH 126), a noncredit code with no space (MKTNC 001, PHOW NC001) and an honors or lab suffix (ANTH 101H, ANTH 101L).",
-          "owner": "COBI",
-          "recheck_on": "2026-12-13"
-        },
-        {
-          "key": "hunt-courses-sbcc-two-no-slo-parsed",
-          "source": "kb/receipts/course_outcomes_sbcc_48544052020.json (skipped_rows); read 48525689418",
-          "reason": "Two Santa Barbara City College outlines answered 200 and the reader parsed no SLO: NATA 104 (course id 9611; its 10 objectives loaded as their own row) and DRFT 126 (course id 10162; neither SLOs nor objectives parsed). Whether each page prints none or the reader missed them is not checked; a full read files no page text.",
-          "owner": "COBI",
-          "recheck_on": "2026-12-13"
-        }
-      ]
-    },
-    {
-      "kind": "outline_reread",
-      "college": "Victor Valley College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and the census's victorvalley.curriqunet.com outline printed no SLO heading",
-      "found_on": "2026-12-21",
-      "frees": {
-        "n": 123,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-22",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "AGNR 100",
-        "AGNR 101L",
-        "AGNR 102"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|Victor Valley College",
-      "also": [
-        {
-          "key": "hunt-courses-victor-valley-decimal-codes-fold-in-index-s852",
-          "source": "Live SELECT 2026-12-21T09:31:16Z (842 Active-program course keys, 719 with SLOs, 123 without); index kb/course_outline_index/index_49990609488.json; read 50213577983; the list kb/reports/victor_valley_active_courses_without_slos_2026-12-21.json",
-          "reason": "Victor Valley College's 123 Active-program courses without SLOs are named, each with its reason (125 printed codes). 25 codes fold into 12 index codes that hold two or more courses, because the reader's code pattern drops a decimal (AUTO 79.1 reads AUTO 79), and the read left all 12 unread with no line (41 courses sit under them; #5221 makes the read name them). 14 codes have an Active outline in the index that no read asked for, because no loaded program record names the code. 80 codes are a number the Dec 17 index holds no Active outline under (62 named by a record), 4 are common course numbers the index does not hold, and 2 read as a subject it does not hold. The census still reads the host's outline as printing no SLO heading, so the queue offers no reread (census 50770879303 retries it after #5214). S853 (2026-12-21): the index's code pattern now keeps a decimal number and a new index file carries decimal_codes; a filed index without the mark is read as before (the same asked and unread sets on all 41 filed indexes). Three filed indexes hold colleges whose records print decimal numbers and wait for a fresh index, then a new-only reread: Victor Valley (index 49990609488, 45 decimal record codes, 39 under a code holding two or more courses), Irvine Valley on saddleback.curriqunet.com (index 44908824732, 8 codes, 5 so held) and College of San Mateo's link list (index 48633002808, 91 codes). The second reader counted 23 College of San Mateo SLO rows from read 49139639721 filed under a whole-number code (AQUA 109, DANC 116) whose outline is the .1 course: the reread loads them again as AQUA 109.1, so the 23 folded rows are listed and retired on that load's receipt, with their before-values. Its exit stands as written and also waits on the Irvine Valley and College of San Mateo indexes, rereads and the 23-row retire.",
-          "owner": "COBI (Courses)",
-          "recheck_on": "2026-12-22"
-        }
-      ]
-    },
-    {
       "area": "programs",
       "id": "hunt-programs-a2",
       "kind": "programs_lookup_off",
@@ -2538,7 +2458,7 @@
       "kind": "outline_reread",
       "college": "Irvine Valley College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and the census's irvine.curriqunet.com outline printed no SLO heading",
+      "reason": "SLOs are loaded with courses left, and the census's irvine.curriqunet.com outline printed no SLO heading; index 44908824732 of 2026-11-21 holds an outline for 877 of its record courses and the filed reads from saddleback.curriqunet.com hold SLOs for 18, under half, so a reread there would find few SLOs",
       "found_on": "2026-12-21",
       "frees": {
         "n": 106,
@@ -2855,33 +2775,6 @@
       ]
     },
     {
-      "kind": "outline_reread",
-      "college": "Saddleback College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and no course index for saddleback.curriqunet.com names it",
-      "found_on": "2026-12-20",
-      "frees": {
-        "n": 88,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-27",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ACCT 120",
-        "ACCT 180WE",
-        "ACCT 1A"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|Saddleback College"
-    },
-    {
       "kind": "outline_read_fault",
       "college": "Golden West College",
       "source": "Course outlines, read run 44251936045",
@@ -2938,6 +2831,34 @@
       "pillar": "Collect",
       "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766",
       "recheck_note": "Rechecked 2026-12-16 (S823, on Sam's ruling of that day), a week past its date. Not re-measured: the audit's duplicate grouping (40 groups, 83 records) is in no script or file on main, so the count cannot be re-derived the same way. No cred-rename receipt names these groups. Outcome not recorded."
+    },
+    {
+      "area": "courses",
+      "id": "hunt-courses-sjcc-77-objectives-held",
+      "key": "hunt-courses-sjcc-77-objectives-held",
+      "kind": "outline_held",
+      "college": "San Jose City College",
+      "source": "kb/course_outcomes/sjcc/read_48526216401_p1of1.json; kb/receipts/course_outcomes_sjcc_48534225227.json (kind=slo, held_back 77)",
+      "reason": "San Jose City College's full read (48526216401) filed a Course Objectives heading on 77 of 603 pages, up to 181 lines a page, and the load posted SLO rows only, so the 77 objective rows are held back. The five trial pages print no objectives and a full read files no page text, so where the heading sits on those 77 pages, and whether the lines under it are objectives or course content, is not known.",
+      "examples": [
+        "ADS 073",
+        "ADS 074",
+        "ADS 077B"
+      ],
+      "found_on": "2026-12-10",
+      "recheck_on": "2026-12-12",
+      "owner": "COBI",
+      "frees": {
+        "n": 77,
+        "what": "rows"
+      },
+      "actions": [
+        "Open three of the 77 pages in a trial",
+        "No source"
+      ],
+      "pillar": "Collect",
+      "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
+      "leaves_when": "a trial of three of the 77 files their page text, the cut is set by what the pages print, and the 77 rows load with kind=objective or a verdict says they are not objectives"
     },
     {
       "area": "programs",
@@ -3068,7 +2989,7 @@
       "kind": "outline_reread",
       "college": "San Diego Miramar College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and no course index for sdccd.curriqunet.com names it",
+      "reason": "SLOs are loaded with courses left, and index 38350560193 of 2026-10-13 holds an outline for 631 of its record courses and the filed reads from sdccd.curriqunet.com hold SLOs for 0, under half, so a reread there would find few SLOs",
       "found_on": "2026-12-20",
       "frees": {
         "n": 56,
@@ -3117,33 +3038,6 @@
         "No source"
       ],
       "key": "outline_reread|Gavilan College"
-    },
-    {
-      "kind": "outline_reread",
-      "college": "College of Alameda",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and the census's coa.curriqunet.com outline printed no SLO heading",
-      "found_on": "2026-12-21",
-      "frees": {
-        "n": 52,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-28",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "AFRAM 001",
-        "AFRAM 005",
-        "AFRAM 008"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|College of Alameda"
     },
     {
       "kind": "outline_reread",
@@ -3272,6 +3166,34 @@
           "recheck_on": "2026-12-22"
         }
       ]
+    },
+    {
+      "area": "courses",
+      "id": "hunt-courses-sbcc-52-no-outline",
+      "key": "hunt-courses-sbcc-52-no-outline",
+      "kind": "outline_not_in_index",
+      "college": "Santa Barbara City College",
+      "source": "kb/course_outline_index/index_48525017120.json (missing: 52 of 1,410 record courses); sbcc.curriqunet.com report 316, Active rows",
+      "reason": "52 courses Santa Barbara City College's loaded program records name have no Active outline row on the index, so the full read (48525689418) did not ask for them and load 48544052020 filed nothing for them. Some differ by spelling alone: a slash code (BUS/FP 240, DRFT/EH 126), a noncredit code with no space (MKTNC 001, PHOW NC001) and an honors or lab suffix (ANTH 101H, ANTH 101L).",
+      "examples": [
+        "ACCT 210: no Active outline row",
+        "BUS/FP 240: slash code",
+        "MKTNC 001: noncredit code with no space"
+      ],
+      "found_on": "2026-12-10",
+      "recheck_on": "2026-12-13",
+      "owner": "COBI",
+      "frees": {
+        "n": 52,
+        "what": "courses"
+      },
+      "actions": [
+        "Match the code spelling",
+        "No source"
+      ],
+      "pillar": "Collect",
+      "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
+      "leaves_when": "each of the 52 has an outline row read and loaded, or a verdict that the college lists no Active outline"
     },
     {
       "kind": "outline_reread",
@@ -3407,6 +3329,34 @@
           "recheck_on": "2026-12-12"
         }
       ]
+    },
+    {
+      "area": "courses",
+      "id": "hunt-courses-sjcc-45-no-outline",
+      "key": "hunt-courses-sjcc-45-no-outline",
+      "kind": "outline_not_in_index",
+      "college": "San Jose City College",
+      "source": "kb/course_outline_index/index_48523095129.json (missing: 45 of 648 record courses); sjcc.curriqunet.com report 352, Active rows",
+      "reason": "45 courses San Jose City College's loaded program records name have no Active outline row on the index, so the full read did not ask for them. Several differ by spelling alone: the records print both ART 091 and ART 91, DMA 001 and DMA 1, and codes with no leading zero (ADS 78, AJ 13, MATH 71).",
+      "examples": [
+        "ART 091 and ART 91",
+        "ADS 78",
+        "AJ 13"
+      ],
+      "found_on": "2026-12-10",
+      "recheck_on": "2026-12-13",
+      "owner": "COBI",
+      "frees": {
+        "n": 45,
+        "what": "courses"
+      },
+      "actions": [
+        "Match the code spelling",
+        "No source"
+      ],
+      "pillar": "Collect",
+      "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
+      "leaves_when": "each of the 45 has an outline row read and loaded, or a verdict that the college lists no Active outline"
     },
     {
       "area": "programs",
@@ -3590,31 +3540,34 @@
       "from": "S812n night run, the 07:12Z firing, 2026-12-15 (docs/session_812_handoff.md, Night run (S812n))"
     },
     {
-      "kind": "outline_reread",
-      "college": "Clovis Community College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-      "found_on": "2026-12-20",
-      "frees": {
-        "n": 38,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-27",
-      "owner": "COBI (the source hunt)",
+      "area": "courses",
       "pillar": "Collect",
-      "examples": [
-        "ACCTG 19",
-        "ACCTG 31",
-        "ACCTG 40"
-      ],
+      "found_on": "2026-12-21",
       "actions": [
         "Paste a URL",
         "Name a contact",
         "Needs a sign-in",
         "No source"
       ],
-      "key": "outline_reread|Clovis Community College"
+      "id": "hunt-courses-victor-valley-decimal-codes-fold-in-index-s852",
+      "key": "hunt-courses-victor-valley-decimal-codes-fold-in-index-s852",
+      "kind": "outline_gap_split",
+      "college": "Victor Valley College",
+      "source": "Live SELECT 2026-12-21T09:31:16Z (842 Active-program course keys, 719 with SLOs, 123 without); index kb/course_outline_index/index_49990609488.json; read 50213577983; the list kb/reports/victor_valley_active_courses_without_slos_2026-12-21.json",
+      "reason": "Victor Valley College's 123 Active-program courses without SLOs are named, each with its reason (125 printed codes). 25 codes fold into 12 index codes that hold two or more courses, because the reader's code pattern drops a decimal (AUTO 79.1 reads AUTO 79), and the read left all 12 unread with no line (41 courses sit under them; #5221 makes the read name them). 14 codes have an Active outline in the index that no read asked for, because no loaded program record names the code. 80 codes are a number the Dec 17 index holds no Active outline under (62 named by a record), 4 are common course numbers the index does not hold, and 2 read as a subject it does not hold. The census still reads the host's outline as printing no SLO heading, so the queue offers no reread (census 50770879303 retries it after #5214). S853 (2026-12-21): the index's code pattern now keeps a decimal number and a new index file carries decimal_codes; a filed index without the mark is read as before (the same asked and unread sets on all 41 filed indexes). Three filed indexes hold colleges whose records print decimal numbers and wait for a fresh index, then a new-only reread: Victor Valley (index 49990609488, 45 decimal record codes, 39 under a code holding two or more courses), Irvine Valley on saddleback.curriqunet.com (index 44908824732, 8 codes, 5 so held) and College of San Mateo's link list (index 48633002808, 91 codes). The second reader counted 23 College of San Mateo SLO rows from read 49139639721 filed under a whole-number code (AQUA 109, DANC 116) whose outline is the .1 course: the reread loads them again as AQUA 109.1, so the 23 folded rows are listed and retired on that load's receipt, with their before-values. Its exit stands as written and also waits on the Irvine Valley and College of San Mateo indexes, rereads and the 23-row retire.",
+      "examples": [
+        "AUTO 79 in the index holds four courses: AUTO 79, 79.1, 79.2 and 79.3; none was read",
+        "AHOM 020 holds Beginning Clothing Construction (AHOM 20) and Intermediate Clothing Construction (AHOM 20.1)",
+        "APE 160A, CT 60A and PHIL 118 each have an Active outline in the index and no program record names them"
+      ],
+      "recheck_on": "2026-12-22",
+      "owner": "COBI (Courses)",
+      "frees": {
+        "n": 39,
+        "what": "courses"
+      },
+      "from": "S852, the 09:12Z firing of 2026-12-21",
+      "leaves_when": "The index keeps each course's printed number so a decimal number is its own code (with a test and a second reader), a fresh Victor Valley index and a new-only reread load the 25 folded codes and the 14 indexed codes no record names, and the 86 codes the index does not hold are checked against that fresh index."
     },
     {
       "kind": "outline_reread",
@@ -4047,33 +4000,6 @@
       "recheck_note": "S847n, 2026-12-20: read, not worked. College of the Desert's 28 sit behind its robots hold and Monterey Peninsula 40936 stays held by COBIx's note 4 on #4252; nothing changed that a load could post."
     },
     {
-      "kind": "outline_reread",
-      "college": "Berkeley City College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and the census's bcc.curriqunet.com outline printed no SLO heading",
-      "found_on": "2026-12-21",
-      "frees": {
-        "n": 26,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-28",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "AFRAM 001",
-        "AFRAM 031",
-        "ANTHR 001"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|Berkeley City College"
-    },
-    {
       "area": "programs",
       "id": "hunt-programs-reconcile-note-cites-wrong-words",
       "key": "hunt-programs-reconcile-note-cites-wrong-words",
@@ -4189,7 +4115,7 @@
       "kind": "outline_reread",
       "college": "Butte College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and the census's butte.curriqunet.com outline printed no SLO heading",
+      "reason": "SLOs are loaded with courses left, and the census's butte.curriqunet.com outline printed no SLO heading; index 48487009175 of 2026-12-10 holds an outline for 619 of its record courses and the filed reads from butte.curriqunet.com hold SLOs for 0, under half, so a reread there would find few SLOs",
       "found_on": "2026-12-21",
       "frees": {
         "n": 23,
@@ -4220,33 +4146,6 @@
           "recheck_on": "2026-12-12"
         }
       ]
-    },
-    {
-      "kind": "outline_reread",
-      "college": "Chabot College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and the census's chabot.curriqunet.com outline printed no SLO heading",
-      "found_on": "2026-12-21",
-      "frees": {
-        "n": 23,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-28",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ADMJ 40",
-        "ADMJ 41",
-        "ADMJ 42"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|Chabot College"
     },
     {
       "area": "courses",
@@ -4335,33 +4234,6 @@
       ],
       "pillar": "Collect",
       "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)"
-    },
-    {
-      "kind": "outline_reread",
-      "college": "Merritt College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and the census's mc.curriqunet.com outline printed no SLO heading",
-      "found_on": "2026-12-21",
-      "frees": {
-        "n": 20,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-28",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ADJUS 021",
-        "ADJUS 022",
-        "ADJUS 023"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|Merritt College"
     },
     {
       "area": "exhibits",
@@ -7964,6 +7836,33 @@
     },
     {
       "area": "courses",
+      "id": "hunt-courses-sbcc-two-no-slo-parsed",
+      "key": "hunt-courses-sbcc-two-no-slo-parsed",
+      "kind": "outline_page_no_outcomes",
+      "college": "Santa Barbara City College",
+      "source": "kb/receipts/course_outcomes_sbcc_48544052020.json (skipped_rows); read 48525689418",
+      "reason": "Two Santa Barbara City College outlines answered 200 and the reader parsed no SLO: NATA 104 (course id 9611; its 10 objectives loaded as their own row) and DRFT 126 (course id 10162; neither SLOs nor objectives parsed). Whether each page prints none or the reader missed them is not checked; a full read files no page text.",
+      "examples": [
+        "NATA 104 (course id 9611): no SLO parsed, 10 objectives loaded",
+        "DRFT 126 (course id 10162): no SLO and no objective parsed"
+      ],
+      "found_on": "2026-12-10",
+      "recheck_on": "2026-12-13",
+      "owner": "COBI",
+      "frees": {
+        "n": 2,
+        "what": "courses"
+      },
+      "actions": [
+        "Open the two pages in a trial",
+        "No source"
+      ],
+      "pillar": "Collect",
+      "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
+      "leaves_when": "each page is opened once (a two-course trial files the text) and the row is loaded or a verdict says the page prints none"
+    },
+    {
+      "area": "courses",
       "id": "hunt-courses-santiago-canyon-outline-host",
       "key": "hunt-courses-santiago-canyon-outline-host",
       "kind": "outline_read_remainder",
@@ -9837,6 +9736,36 @@
       ],
       "pillar": "Build",
       "from": "COBIx review of #4094, 2026-12-02; added by Sky"
+    },
+    {
+      "area": "courses",
+      "pillar": "Collect",
+      "found_on": "2026-12-21",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "owner": "COBI (Courses)",
+      "from": "S854, the 12:12Z firing of 2026-12-21 (the second reader on #5227)",
+      "id": "hunt-courses-elumen-guest-colleges-new-only-reread-asks-whole-catalog-s854",
+      "kind": "reader_fix",
+      "college": "Statewide",
+      "source": "The reader's own count on the S854 branch (catalog_index, wanted_courses, filed_with_outcomes and new_only in kb/_course_outcomes_read.py), 2026-12-21T12:55Z; kb/course_outcomes/ folder names",
+      "reason": "A new-only reread of a college loaded by an eLumen guest read would ask for its whole catalog. The reread looks for filed SLOs under the folder named for the catalog host (kb/course_outcomes/deanza, kb/course_outcomes/bakersfield), and the guest reads filed them under kb/course_outcomes/elumen_deanza and elumen_bakersfield, so it finds none held. De Anza would ask for 1,346 pages against a live gap of 60 and Bakersfield for 1,365 against 11; the second reader names Antelope Valley, College of Marin and Lemoore the same way. The outline queue still estimates a catalog-route reread by the live gap, so it ranks De Anza at 60. The pages are free, and a run of that size uses the night's one full read for a handful of new courses. Diablo Valley (39 to ask, gap 102) and Foothill (20, gap 91) count correctly; the queue should count every catalog route the way it now counts an indexed host.",
+      "examples": [
+        "De Anza: 1,346 wanted, 1,346 to ask; kb/course_outcomes/deanza does not exist, its rows are under elumen_deanza",
+        "Bakersfield: 1,365 wanted, 1,365 to ask; live gap 11",
+        "Diablo Valley: 1,007 wanted, 39 to ask, where the queue's estimate is its gap of 102"
+      ],
+      "recheck_on": "2026-12-23",
+      "frees": {
+        "n": 0,
+        "what": "courses"
+      },
+      "leaves_when": "A new-only reread of an eLumen guest college counts the SLOs its guest read filed (with a test), and the outline queue counts a catalog-route reread with the reader's own rule in place of the live gap.",
+      "key": "hunt-courses-elumen-guest-colleges-new-only-reread-asks-whole-catalog-s854"
     },
     {
       "area": "courses",
