@@ -4,9 +4,9 @@
   "supabase_tables": 539,
   "rpcs": 74,
   "edge_functions": 16,
-  "file_datasets": 1793,
+  "file_datasets": 1798,
   "external_services": 216,
-  "consumers": 869,
+  "consumers": 873,
   "workflows": 87,
   "data_js_files": 73,
   "tabs": 42
@@ -308,7 +308,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 800,
+     "line": 833,
      "tabs": [
       "cpl-stories"
      ]
@@ -735,7 +735,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 844,
+     "line": 877,
      "tabs": [
       "cpl-stories"
      ]
@@ -2284,7 +2284,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1386,
+     "line": 1419,
      "tabs": [
       "cpl-stories"
      ]
@@ -2932,7 +2932,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2096,
+     "line": 2132,
      "tabs": [
       "cpl-stories"
      ]
@@ -3516,7 +3516,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1226,
+     "line": 1259,
      "tabs": [
       "cpl-stories"
      ]
@@ -5083,7 +5083,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 549,
+     "line": 567,
      "tabs": [
       "cpl-stories"
      ]
@@ -7038,7 +7038,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 208
+     "line": 222
     },
     {
      "id": "script:kb/_csr_trail.py",
@@ -7076,11 +7076,18 @@
      "line": 231
     },
     {
+     "id": "script:kb/_misfile_split_apply.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 112
+    },
+    {
      "id": "script:kb/_pile_mint_dryrun.py",
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1083
+     "line": 1165
     },
     {
      "id": "script:kb/_prefix_alias_census.py",
@@ -7158,7 +7165,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1086
+     "line": 1168
     }
    ],
    "served": false,
@@ -7796,7 +7803,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1803,
+     "line": 1841,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -10381,7 +10388,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 2035,
+     "line": 2071,
      "tabs": [
       "cpl-stories"
      ]
@@ -14802,7 +14809,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1093
+     "line": 1175
     }
    ],
    "producers": [
@@ -15862,7 +15869,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 103
+     "line": 107
     },
     {
      "id": "script:kb/_pols_remint.py",
@@ -16390,7 +16397,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 103
+     "line": 107
     },
     {
      "id": "script:kb/_pols_remint.py",
@@ -16920,7 +16927,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 103
+     "line": 107
     },
     {
      "id": "script:kb/_pols_remint.py",
@@ -17152,7 +17159,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1096
+     "line": 1178
     },
     {
      "id": "script:kb/_stray_code_remint.py",
@@ -17722,7 +17729,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 206
+     "line": 220
     }
    ],
    "served": false,
@@ -17768,7 +17775,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 71
+     "line": 72
     }
    ],
    "served": false,
@@ -19647,7 +19654,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 201
+     "line": 215
     },
     {
      "id": "script:kb/_csr_assign_codes.py",
@@ -19774,6 +19781,13 @@
      "direction": "read",
      "how": "literal",
      "line": 64
+    },
+    {
+     "id": "script:kb/_misfile_split_list.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 35
     },
     {
      "id": "script:kb/_mq_title5_rename.py",
@@ -21996,7 +22010,7 @@
      "kind": "script",
      "direction": "write",
      "how": "literal",
-     "line": 898
+     "line": 917
     },
     {
      "id": "script:kb/_misfile_remint_apply.py",
@@ -22004,6 +22018,13 @@
      "direction": "write",
      "how": "literal",
      "line": 243
+    },
+    {
+     "id": "script:kb/_misfile_split_apply.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 523
     }
    ],
    "served": false,
@@ -22069,6 +22090,19 @@
      "direction": "read",
      "how": "literal",
      "line": 61
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/misfile_remint_out/2026-12-21/apply/undo_rekey_map.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_misfile_split_apply.py",
+     "kind": "script",
+     "direction": "write",
+     "how": "literal",
+     "line": 520
     }
    ],
    "served": false,
@@ -22389,7 +22423,7 @@
      "kind": "script",
      "direction": "write",
      "how": "literal",
-     "line": 1163
+     "line": 1245
     }
    ],
    "served": false,
@@ -27114,6 +27148,13 @@
      "direction": "read",
      "how": "literal",
      "line": 66
+    },
+    {
+     "id": "script:kb/_misfile_split_list.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 34
     }
    ],
    "served": false,
@@ -27149,11 +27190,25 @@
      "line": 63
     },
     {
+     "id": "script:kb/_misfile_weak_review.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 28
+    },
+    {
      "id": "script:kb/_pile_mint_dryrun.py",
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1068
+     "line": 1149
+    },
+    {
+     "id": "script:kb/split_codes.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 28
     }
    ],
    "served": false,
@@ -27167,6 +27222,59 @@
      "direction": "read",
      "how": "literal",
      "line": 68
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/remint_dryrun/s849_split_list.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_misfile_split_apply.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 61
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/remint_dryrun/s850_weak_flags_review.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_misfile_weak_review.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 29
+    },
+    {
+     "id": "script:kb/_misfile_weak_review.py",
+     "kind": "script",
+     "direction": "write",
+     "how": "literal",
+     "line": 29
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/remint_dryrun/s850_weak_flags_review.md": {
+   "consumers": [
+    {
+     "id": "script:kb/_misfile_weak_review.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 30
+    },
+    {
+     "id": "script:kb/_misfile_weak_review.py",
+     "kind": "script",
+     "direction": "write",
+     "how": "literal",
+     "line": 30
     }
    ],
    "served": false,
@@ -30459,7 +30567,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 628
+     "line": 626
     }
    ],
    "served": true,
@@ -30795,7 +30903,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 313
+     "line": 318
     }
    ],
    "served": true,
@@ -30825,14 +30933,14 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 627
+     "line": 625
     },
     {
      "id": "page:library/index.html",
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 312
+     "line": 317
     }
    ],
    "served": true,
@@ -31315,7 +31423,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 102
+     "line": 106
     }
    ],
    "served": false,
@@ -33990,7 +34098,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 629
+     "line": 627
     },
     {
      "id": "page:library/adult-ed-cpl-starting-points/index.html",
@@ -34081,7 +34189,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 315
+     "line": 320
     },
     {
      "id": "page:library/jst-how-to-obtain-and-upload-to-map-mwdq6m67/index.html",
@@ -38379,6 +38487,19 @@
    "main_committers": []
   },
   "file:tests/migration_no_transaction_control_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/misfile_split_apply_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -43725,7 +43846,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 207
+     "line": 221
     },
     {
      "id": "script:kb/_disciplines_to_confirm.py",
@@ -43791,11 +43912,25 @@
      "line": 469
     },
     {
+     "id": "script:kb/_misfile_split_apply.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 111
+    },
+    {
+     "id": "script:kb/_misfile_split_list.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 36
+    },
+    {
      "id": "script:kb/_pile_mint_dryrun.py",
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1084
+     "line": 1166
     },
     {
      "id": "script:kb/_program_requirements_units_rules.py",
@@ -57697,7 +57832,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 704,
+     "line": 722,
      "tabs": [
       "cpl-stories"
      ]
@@ -100636,6 +100771,7 @@
     "tests/prefix_fold_dryrun_test.py",
     "tests/prefix_fold_apply_test.py",
     "tests/eths_remint_test.py",
+    "tests/misfile_split_apply_test.py",
     "tests/stray_code_remint_test.py",
     "tests/athl_four_remint_test.py",
     "tests/wexp_remint_s777_test.py",
