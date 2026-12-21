@@ -17685,7 +17685,7 @@
      ],
      "title": "Program requirements harvest \u2014 lane state",
      "type": null,
-     "updated": "2026-12-20"
+     "updated": "2026-12-21"
     },
     {
      "created": "2026-08-28",
@@ -18451,8 +18451,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 800,
+   "count": 801,
    "docs": [
+    {
+     "created": "2026-12-21",
+     "governs": [],
+     "n": 852,
+     "path": "docs/session_852_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 852 handoff (Sky 852)",
+     "type": null,
+     "updated": "2026-12-21"
+    },
     {
      "created": "2026-12-21",
      "governs": [],
@@ -31347,5 +31361,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1743
+ "total": 1744
 }
