@@ -3373,6 +3373,11 @@ jobs:
       - name: MPC COR hand-over (converter, holds, flags, bullet strip, load rows)
         if: matrix.shard == 4
         run: python3 tests/mpc_handover_convert_test.py
+      # Hartnell's AY 2026-27 outlines, Sam's hand-over (S859, #5254): the CSV byte for byte, the read the converter
+      # builds, unmatched courses flagged, the subjects the PDF leaves out listed, the loader's rows. No network.
+      - name: Hartnell COR hand-over (converter, match, flags, load rows)
+        if: matrix.shard == 4
+        run: python3 tests/hartnell_handover_convert_test.py
       # The newer read wins by its date, never by the run number's size (Sam, 2026-11-30): a 14-digit Grok run must
       # not outrank a later tracker reread, in the loader or in the builders that pick a course's newest read.
       # Made-up records, no network. Pure-stdlib python.
