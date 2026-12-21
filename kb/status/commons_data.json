@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "written_at": "2026-12-21T22:10:28Z",
+  "written_at": "2026-12-21T22:58:07Z",
   "sources": {
     "universe": "kb/college_identity/2026-11-10/crosswalk.json",
     "harvest": "kb/program_requirements_college/<slug>/",
@@ -24348,6 +24348,25 @@
         "repo_verifiable": false,
         "evidence_missing": [],
         "unverified_claims": 2
+      },
+      {
+        "name": "Learning partner offerings (CAEP)",
+        "group": "Planned",
+        "stage": "Assessed",
+        "owner": "The California Adult Education Program (CAEP); each consortium reports its own programs.",
+        "procedure_today": "A workbook handed over by hand. Only the rows matched to a credential are on file, in the Adult Education and Noncredit CPL Starting Points page's data; the workbook itself is not.",
+        "planned_improvement": "File every row of the workbook with its credential match and a 0-100 confidence; then a list of partners beside each credential.",
+        "link": "docs/reference/data_dictionary.md#learning-partner-offerings-caep",
+        "evidence": [
+          "docs/reference/data_sources.md::### The CAEP noncredit inventory",
+          "library/adult-ed-cpl-starting-points/caep_core.json"
+        ],
+        "evidence_cited": [
+          "docs/reference/data_sources.md::### The CAEP noncredit inventory"
+        ],
+        "repo_verifiable": true,
+        "evidence_missing": [],
+        "unverified_claims": 0
       },
       {
         "name": "CVC offerings",
