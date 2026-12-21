@@ -886,7 +886,7 @@ def index_key(code: str, index: dict, url: str | None) -> str:
         return whole
     if urllib.parse.urlparse(url or "").netloc.lower() not in PADDED_CODE_HOSTS:
         return code
-    m = PADDED_CODE.match(code or "")
+    m = PADDED_CODE.match(whole or "")  # the whole number: a zero decimal pads too (AAD 28.0 reads AAD 0028)
     padded = "%s %04d%s" % (m.group(1), int(m.group(2)), m.group(3)) if m else None
     return padded if padded in index else code
 

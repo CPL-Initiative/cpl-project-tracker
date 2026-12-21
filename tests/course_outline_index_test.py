@@ -383,7 +383,8 @@ check("11 index_key: a zero decimal reads the whole number only where the index 
       and idx.index_key("AUTO 55.0", {"AUTO 55": [], "AUTO 55.0": []}, None) == "AUTO 55.0"
       and idx.index_key("AUTO 55.00A", {"AUTO 55A": []}, None) == "AUTO 55A"
       and idx.index_key("AUTO 55.1", {"AUTO 55": []}, None) == "AUTO 55.1"
-      and idx.index_key("FS 98.20", {"FS 98.2": []}, None) == "FS 98.20")
+      and idx.index_key("FS 98.20", {"FS 98.2": []}, None) == "FS 98.20"
+      and idx.index_key("AAD 28.0", {"AAD 0028": []}, "https://%s/" % next(iter(idx.PADDED_CODE_HOSTS))) == "AAD 0028")
 check("11 an index file says whether its keys keep decimals: the three writers set the mark, a filed index has none",
       open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "kb",
                         "_course_outline_index.py")).read().count('DECIMAL_MARK: True, "index": index}') == 3

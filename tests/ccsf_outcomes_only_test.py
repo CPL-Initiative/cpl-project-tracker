@@ -694,6 +694,16 @@ vv_unread = read.folded_unread(vv_index, ["victor_valley"])
 check("9 Victor Valley's filed index carries no mark and still names AUTO 79 unread, with its courses",
       not read.index_mod.index_decimals(vv_index) and any(u["code"] == "AUTO 79" for u in vv_unread)
       and len(vv_unread) >= 12, [u["code"] for u in vv_unread])
+# An index built from the records (Mt. San Antonio's builder, run on Victor Valley's records) carries the mark, so
+# every decimal course it holds is asked for: none falls out of both the read and not_read (the second reader).
+cat_index = read.mtsac_index("victor_valley")
+cat_wanted = {w["code"] for w in read.wanted_courses(cat_index, ["victor_valley"])}
+check("9 an index built from the records carries the mark and its read asks for every code it holds, decimals included",
+      read.index_mod.index_decimals(cat_index) and cat_wanted == set(cat_index["index"])
+      and "AUTO 79.1" in cat_wanted and read.folded_unread(cat_index, ["victor_valley"]) == []
+      and open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "kb",
+                            "_course_outcomes_read.py")).read().count('index_mod.DECIMAL_MARK: True, "index": index}') == 4,
+      (len(cat_wanted), len(cat_index["index"])))
 
 failed = [r for r in results if not r[1]]
 for name, ok, why in results:
