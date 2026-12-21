@@ -1,4 +1,4 @@
-{"schema":1,"college":"Los Angeles Southwest College","slug":"los_angeles_southwest","basis":"live","census_at":"2026-12-21 18:58Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Los Angeles Southwest College","slug":"los_angeles_southwest","basis":"live","census_at":"2026-12-21 19:43Z","correction_rules":true,"programs":[
 {"cn":"39631","title":"Advanced ESL","award":"Noncredit program","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
 {"cn":"40236","title":"Beginning High ESL","award":"Noncredit program","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
 {"cn":"40233","title":"Beginning Low ESL","award":"Noncredit program","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
