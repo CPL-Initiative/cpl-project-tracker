@@ -42,7 +42,7 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
   --grp-bg: #EAF2FA; --panel-w: min(560px, 100vw);
   --b-sw-bg: #DCEBFA; --b-sw-fg: #082B61; --b-sw-line: #A9C8E5; --b-ai-bg: #FFFFFF; --b-ai-fg: #355A80; --b-ai-line: #5B7FA8;
   --foot-bg: #082B61; --foot-fg: #DCE9F7;
-  --ring: rgba(255, 255, 255, .62); --wash: rgba(255, 255, 255, .42); --wash-0: rgba(255, 255, 255, 0); --chip: rgba(255, 255, 255, .94);
+  --chip: rgba(255, 255, 255, .94);
   --shadow: rgba(8, 43, 97, .10);
   /* The My CPL Story hero (S815): a photo's own edge color where it does not fill the arc. */
   --photo-black: #000000; --photo-kevin: #D6C7AB;
@@ -69,7 +69,7 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
   --grp-bg: #162C4C;
   --b-sw-bg: #1D3A63; --b-sw-fg: #E3EEFB; --b-sw-line: #4B6B95; --b-ai-bg: #12233D; --b-ai-fg: #CFE0F6; --b-ai-line: #8DBDF5;
   --foot-bg: #06111F; --foot-fg: #C9D7EA;
-  --ring: rgba(141, 189, 245, .22); --wash: rgba(11, 22, 40, .30); --wash-0: rgba(11, 22, 40, 0); --chip: rgba(18, 35, 61, .94);
+  --chip: rgba(18, 35, 61, .94);
   --shadow: rgba(0, 0, 0, .35);
   /* The hero's glow reaches #3C64A0; --link reads 3.05:1 there, --title 5.19:1. */
   --hero-link: var(--title);
@@ -141,7 +141,6 @@ body.panel-open .shift { padding-right: calc(var(--gutter-r) + var(--panel-w)); 
    under the photo; ../story_hero.js reads and cycles them. With none, the column is the hero's wash alone. */
 .hero-visual { position: relative; align-self: stretch; min-width: 0; display: grid; grid-template-rows: minmax(260px, 1fr) auto; }
 .hero-frame { position: relative; min-width: 0; min-height: 260px; }
-.hero.has-stories .hero-frame::before { content: ""; position: absolute; inset: 0; background: var(--ring); clip-path: ellipse(calc(67% + 18px) calc(60% + 18px) at 75% 50%); }
 .hero-slides { position: absolute; inset: 0; }
 .hero-slide { position: absolute; inset: 0; overflow: hidden; clip-path: ellipse(67% 60% at 75% 50%); opacity: 0; transition: opacity 1.2s ease; }
 .hero-slide.is-on { opacity: 1; }
@@ -152,7 +151,6 @@ body.panel-open .shift { padding-right: calc(var(--gutter-r) + var(--panel-w)); 
 .hero-slide.fit img.sh-back { position: absolute; inset: 0; object-fit: cover; object-position: 50% 50%; transform: scale(1.15); transform-origin: 50% 50%; filter: blur(18px) brightness(.8); }
 .hero-slide.bg-black { background: var(--photo-black); }
 .hero-slide.bg-kevin { background: var(--photo-kevin); }
-.hero.has-stories .hero-frame::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--wash) 0%, var(--wash-0) 38%); clip-path: ellipse(67% 60% at 75% 50%); }
 .hero-pause { position: absolute; z-index: 2; right: var(--gutter-r); bottom: 16px; padding: 3px 12px; min-height: 28px; border-radius: 999px; background: var(--chip); color: var(--heading); font-size: .86rem; }
 .hero-sig { display: grid; gap: 3px; padding: 10px var(--gutter-r) 18px 8px; text-align: right; font-family: var(--serif); }
 .hero-sig p { margin: 0; }
