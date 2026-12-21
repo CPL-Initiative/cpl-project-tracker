@@ -1,0 +1,1551 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "elumen_marin",
+ "load_run": "50890442578",
+ "reads": [
+  "kb/course_outcomes/elumen_marin/read_46312672023_p1of1.json",
+  "kb/course_outcomes/elumen_marin/read_50883119244_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 2294,
+ "inserted": 5,
+ "kept": 2289,
+ "skipped": 214,
+ "skipped_rows": [
+  {
+   "course_code": "ACRT 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "7f506b4f-4f1e-11e8-88a1-358acfc1ce74",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ACRT 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "bf49edf6-4f19-11e8-88a1-93c1342987b5",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ACRT 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "c32ff185-4f05-11e8-88a1-dbe90a933554",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ACRT225",
+   "status": 200,
+   "shape": "none",
+   "course_id": "cc7120d1-1f63-11e9-ad04-bfd2a0837499",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "AJ 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "67492ad2-4e62-11e8-b946-ad656a27382a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "AJ 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "9dfde0e0-4e63-11e8-b946-6b0523171ab1",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "AJ 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "0747972a-4efb-11e8-88a1-71acfe73ddb3",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ANTH 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "0526296f-4e4f-11e8-b946-6fd156da9786",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ANTH 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "e3052c58-4d8b-11e8-aaf0-4db8cb6d9636",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ANTH 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "0c5bc809-4e4d-11e8-b946-099e6c181ab2",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ARCH 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "c023476a-4efd-11e8-88a1-fb1d7945a4f1",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ARCH 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "b88fa2e6-4e63-11e8-b946-c1348ef7f9ef",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ART 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "7a7ecfc8-4e63-11e8-b946-8dbb831ee3d8",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ART 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "6e4eba37-4ef4-11e8-88a1-55dbe208a074",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ART 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "86876bb7-4f06-11e8-88a1-7fb749fa2d06",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ART140",
+   "status": 200,
+   "shape": "none",
+   "course_id": "fa257f34-0e71-11f0-a978-29ffbc79a665",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ASL 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a49d496b-4ef7-11e8-88a1-3534a90eb303",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ASL 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "2353b5c8-4e62-11e8-b946-d310968c6220",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ASL 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "f808196c-4e5f-11e8-b946-5f9c8b90a90f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ASTR 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "9f175616-4e5a-11e8-b946-0759729ef989",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ASTR 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "cfa7e480-4e5a-11e8-b946-7d47b4737d49",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ASTR 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "2d6a5f82-4e56-11e8-b946-dbc32dab97bb",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "AUTO 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "4425654c-4e58-11e8-b946-01e4ff06e3f1",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "AUTO 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "52536c8b-4eeb-11e8-88a1-6dc0d63f96d9",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "AUTO 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "1febcdff-4f08-11e8-88a1-bfebc729f7ec",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "AUTO244",
+   "status": 200,
+   "shape": "none",
+   "course_id": "7a08e801-4f1d-11e8-88a1-b79eca444b4a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BEHS 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a21e5601-4e4f-11e8-b946-ff1d1b7247fd",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BEHS 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "66aca96f-4e4d-11e8-b946-fb8b84091352",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BEHS 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "332892e9-4e4f-11e8-b946-41a592500600",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BEHS118",
+   "status": 200,
+   "shape": "none",
+   "course_id": "0e51cf68-ff27-11e8-b9f3-078d26e323d6",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BEHS205",
+   "status": 200,
+   "shape": "none",
+   "course_id": "5b40d7e1-ff21-11e8-b9f3-852db4c7caf5",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BEHS252",
+   "status": 200,
+   "shape": "none",
+   "course_id": "19ca5297-4e50-11e8-b946-b178eae2dc93",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BIOL 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "f60f3dad-4d7b-11e8-aaf0-4da7e426011c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BIOL 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "faff5a04-4d93-11e8-aaf0-ff898f66dd78",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BIOL 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "10e61170-4d91-11e8-aaf0-9366d48ea793",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BIOL 99",
+   "status": 200,
+   "shape": "none",
+   "course_id": "4f1e8a4f-4e28-11e8-b946-d729a48b03bf",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BIOL113",
+   "status": 200,
+   "shape": "none",
+   "course_id": "fbaed834-ff26-11e8-b9f3-d9fb574dd587",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BIOL163",
+   "status": 200,
+   "shape": "none",
+   "course_id": "33ccb3f4-20ba-11e9-bb95-bbb14c712452",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BUS 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "add9e741-499a-11e8-9451-9dfdb7328dd9",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BUS 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "dad2d636-4ef3-11e8-88a1-67403a3a695f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BUS 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "36acc03e-4e63-11e8-b946-49a88c00e72f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CHEM 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "054daa6a-4e56-11e8-b946-813501251130",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CHEM 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "cc936eba-4e59-11e8-b946-35fa0e81301a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CHEM 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "e39fda90-4e59-11e8-b946-d12ff5452abe",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "b567aa0b-4d8c-11e8-aaf0-b7497fb89cbe",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "0b8812b1-4e4f-11e8-b946-27f80ecaaa71",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "99ff2079-4f1d-11e8-88a1-0966b9dd7889",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "COMM 108D",
+   "status": 200,
+   "shape": "none",
+   "course_id": "ce3db8fb-4f11-11e8-88a1-b35d67e2f103",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "COMM 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "4911a4dc-4e60-11e8-b946-7143cfe595c8",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "COMM 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "2d282be3-4f08-11e8-88a1-4df41af65576",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "COMM 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "e19b48f8-4e5f-11e8-b946-7b8eb0275f2a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "COMM161",
+   "status": 200,
+   "shape": "none",
+   "course_id": "be57830e-23f0-11e9-91ae-4dea43974af6",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "COMM175",
+   "status": 200,
+   "shape": "none",
+   "course_id": "f5e32d72-23f0-11e9-91ae-5deb777e6076",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "COMM240",
+   "status": 200,
+   "shape": "none",
+   "course_id": "288efab6-23f1-11e9-91ae-ab129d7f6efc",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "COMP 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a65bb35a-4e39-11e8-b946-25246684d17c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "COMP 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "131d7260-4e5a-11e8-b946-31ac867de92c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "COMP 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "41da041e-4e5a-11e8-b946-4df7f9b3d1e9",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "COUN 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "5963063b-4d7e-11e8-aaf0-3544c341cf2a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "COUN 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "121c0194-4e52-11e8-b946-9330b6251e7e",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "COUN 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "272c6ba2-4e51-11e8-b946-a78be5a49f2e",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "COUR 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "9364bf2e-4f19-11e8-88a1-11014a92179b",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "COUR 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "e2e4ec1d-4d86-11e8-aaf0-7d1d0704ff8a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "COUR 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "346bd643-4f15-11e8-88a1-adec6ba39564",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "DANC 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "925da6cc-4e63-11e8-b946-8f9dea777a58",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "DANC 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "888c5ca8-4e6a-11e8-b946-f50595be1023",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "DANC 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "1b365851-4f04-11e8-88a1-e7f6b6db4127",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "DENT 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "708045a9-4f07-11e8-88a1-fb51650c0dea",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "DENT 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "953bafb3-4f1e-11e8-88a1-8734d1778e4a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "DENT 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "34134c33-4f09-11e8-88a1-d9733e04d58e",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "DRAM 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "e0e026f1-4f04-11e8-88a1-b72434297280",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ECE 139",
+   "status": 200,
+   "shape": "none",
+   "course_id": "eebabf4a-4f1a-11e8-88a1-01acee64a60a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ECE 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "92171a42-4e5e-11e8-b946-c92dc3fa0266",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ECE 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "51ae8222-4e63-11e8-b946-bd4643a22cd8",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ECE 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "128598d6-4e52-11e8-b946-a5a7161ab3e6",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ECE239",
+   "status": 200,
+   "shape": "none",
+   "course_id": "62c5a0c9-2a5b-11e9-94c3-2b751a87e5e0",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ECE261",
+   "status": 200,
+   "shape": "none",
+   "course_id": "c600da53-4f07-11e8-88a1-070140e3398c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ECON 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "5e8bb2c2-4e4a-11e8-b946-e170eeb09fce",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ECON 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a7ab98bb-4e49-11e8-b946-8b13ce0f4524",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ECON 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "f720d2d1-4d86-11e8-aaf0-358248adf62d",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "EDUC 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "48a8c42f-4e50-11e8-b946-b984fef9d548",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "EDUC 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "cffc5fca-4f19-11e8-88a1-b1a6042d3eaf",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "EDUC 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "4dd15fa7-4eee-11e8-88a1-110c795e1780",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ELEC 120",
+   "status": 200,
+   "shape": "none",
+   "course_id": "69421ed9-4d85-11e8-aaf0-7bc5b8b4823b",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ELEC 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "b49d77ec-4e57-11e8-b946-6bc2697f0889",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ELEC 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "0eff20a8-4e63-11e8-b946-c92729c3799e",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ELEC 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "c0b27e6b-4ef4-11e8-88a1-bdfb81bdcea2",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ENGG 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "4bce3828-4e56-11e8-b946-9d2f40e36cd9",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ENGG 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "efe79f44-4e59-11e8-b946-d59624a3ada0",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ENGG 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "d586385e-4e55-11e8-b946-2d9d31ff34dd",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ENGL 093L",
+   "status": 200,
+   "shape": "none",
+   "course_id": "b192411c-4e5c-11e8-b946-b1853e7005e0",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ENGL 116NC",
+   "status": 200,
+   "shape": "none",
+   "course_id": "7b6f04aa-2af8-11e9-8380-a735af9606e7",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ENGL 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "7ba7b28e-4e53-11e8-b946-e9c573c4bda8",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ENGL 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "c5c22d27-4e4f-11e8-b946-0df535e6a326",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ENGL 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "7a88d6ad-4d84-11e8-aaf0-69fd749d76aa",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ENGL 93",
+   "status": 200,
+   "shape": "none",
+   "course_id": "948b41dd-4e4e-11e8-b946-dd32d44228da",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ENGL 99",
+   "status": 200,
+   "shape": "none",
+   "course_id": "c4265a34-4e53-11e8-b946-4d3d708fbb3a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ETST 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "80ada4d9-4e4a-11e8-b946-c3b0fae35f77",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ETST 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8a7945fc-4e4a-11e8-b946-a1ccfb297122",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ETST 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "591ff419-4e4b-11e8-b946-5f0285febb06",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ETST108",
+   "status": 200,
+   "shape": "none",
+   "course_id": "5b4efa5c-ff27-11e8-b9f3-0d210a820576",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ETST156",
+   "status": 200,
+   "shape": "none",
+   "course_id": "e3fed95e-ff26-11e8-b9f3-dd786cb7e011",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 1 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FIRE 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "46cad870-4f1b-11e8-88a1-83e033475e1d",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "FIRE 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a1f21784-4efd-11e8-88a1-9bae00c1ada7",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "FIRE 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "c2ca3e98-4e59-11e8-b946-13a45431c7b7",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "FREN 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "d6efe6cf-4f04-11e8-88a1-4b475823ba11",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "FREN 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a53e43df-4d7a-11e8-aaf0-39ae3b5a00ae",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "FREN 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "30ad0a8b-4ef9-11e8-88a1-ebd6e5f6081c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "GEOG 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "ad44b695-4d94-11e8-aaf0-1d7d8946d28a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "GEOG 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "fdd3932a-4d94-11e8-aaf0-1fe068a10d92",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "GEOG 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "40382c69-4d91-11e8-aaf0-0d2786607703",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "GEOL 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "baf3467b-4d83-11e8-aaf0-c3f5ca62435e",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "GEOL 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "edfcb448-4d94-11e8-aaf0-81176f63a935",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "GEOL 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "57f7e495-4d86-11e8-aaf0-51f73558f8e1",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "GEOL99",
+   "status": 200,
+   "shape": "none",
+   "course_id": "3a46d8cd-4e28-11e8-b946-3b880ffd7cba",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HED 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "095246d6-4d8b-11e8-aaf0-ed21dd2b9d6c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HED 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "435a5f00-4f1a-11e8-88a1-9134c3420b73",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HED 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "2093a2f3-4d7c-11e8-aaf0-0bf1ca2685b2",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HIST 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "e12d789c-4e4a-11e8-b946-7b143bd48a0b",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HIST 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "27687008-4d78-11e8-aaf0-07fd29681a3f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HIST 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "4ab6c07d-4e49-11e8-b946-bfb653dd1a27",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HUM 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "74f196c5-4e50-11e8-b946-29ffbe2c60ef",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HUM 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "87ced4ff-4e4c-11e8-b946-339f41020a9a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HUM 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "99abb726-4e5e-11e8-b946-d173e12dadd2",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ITAL 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "c29704c2-4d8b-11e8-aaf0-edf229991ae9",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ITAL 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "422a3010-4e63-11e8-b946-1d4bb35d10dc",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ITAL 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "250ec3c5-4f07-11e8-88a1-75a9d6cb5ebd",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "JPNS 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "2572c774-4d7d-11e8-aaf0-8f44b2bae634",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "JPNS 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "ebcf96fa-4e5f-11e8-b946-fd3080070117",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "JPNS 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "16831884-4efe-11e8-88a1-6fe5ec9f6c61",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MACH 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "031b1f47-4f05-11e8-88a1-059d365e9363",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MACH 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "233b1a90-4e56-11e8-b946-0be3e14ae16d",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MACH 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "f67e92fe-4efe-11e8-88a1-f16076d205a7",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MATH 085F",
+   "status": 200,
+   "shape": "none",
+   "course_id": "0c50ef97-4e49-11e8-b946-a927cfac7be1",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MATH 095Y",
+   "status": 200,
+   "shape": "none",
+   "course_id": "051a3f9a-af64-11e8-bae7-0a19f5453fae",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MATH 101X",
+   "status": 200,
+   "shape": "none",
+   "course_id": "6cd95e42-4e38-11e8-b946-0945996e0910",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MATH 101Y",
+   "status": 200,
+   "shape": "none",
+   "course_id": "ea3b25a5-4e38-11e8-b946-c5760f1c9172",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MATH 103IN",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a28dd4eb-1503-11e9-9f3a-f964fc961df9",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MATH 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "80e7b233-4e48-11e8-b946-53fb6cfd3072",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MATH 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "b6eeb86b-4e48-11e8-b946-bf751c2bd867",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MATH 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "bb9b43a8-4e38-11e8-b946-c1e6d3f91ec2",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MATH 25",
+   "status": 200,
+   "shape": "none",
+   "course_id": "4ab1c916-4e47-11e8-b946-99a89211beb5",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MATH 95",
+   "status": 200,
+   "shape": "none",
+   "course_id": "f9602684-4e48-11e8-b946-ad6fd0917729",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MEDA 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "3b8e2ebe-4e64-11e8-b946-7ffe5272ce0d",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MEDA 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "dfe71a1b-4f07-11e8-88a1-299e8034260b",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MEDA 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "ed776fa5-4e39-11e8-b946-1dfeef4a149c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MMST 124",
+   "status": 200,
+   "shape": "none",
+   "course_id": "5672f977-11d2-11e8-9657-95de990011c3",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MMST 139A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "48252afb-4ee6-11e8-88a1-a90f0cf5fc03",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MMST 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "5a2e7de3-4f0f-11e8-88a1-b3dc04a9d10f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MMST 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "54ecdb64-4f1b-11e8-88a1-b1403bc51689",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MMST 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "d2139b84-4e5f-11e8-b946-fd84098f72fa",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MUS 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "5d90444c-4f00-11e8-88a1-010bc73e3414",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MUS 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "e80f2886-4efd-11e8-88a1-770fe6b67b97",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MUS 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "d9553666-4e5f-11e8-b946-fbbdad72839f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "NE 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "d00d1da4-4ef3-11e8-88a1-e5fe1405da79",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "NE 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "09008ee5-4f1c-11e8-88a1-7d6952915b34",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "NE 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "b5c499ca-4e54-11e8-b946-afeeb8a20821",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "NE 90",
+   "status": 200,
+   "shape": "none",
+   "course_id": "6222bb14-4f19-11e8-88a1-351b6ae933c5",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "NE110",
+   "status": 200,
+   "shape": "none",
+   "course_id": "e9da7f6a-5586-11e9-9e61-270d6369d401",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PE 72",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a5c56be3-4e4c-11e8-b946-b9d33b878edf",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PE 74",
+   "status": 200,
+   "shape": "none",
+   "course_id": "24002c58-4d7a-11e8-aaf0-0bbb96ac739c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PE 75",
+   "status": 200,
+   "shape": "none",
+   "course_id": "d62e751d-4e4c-11e8-b946-9bec20799b13",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PE 76",
+   "status": 200,
+   "shape": "none",
+   "course_id": "b7b8432c-4e4b-11e8-b946-3fa075f2e176",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PE 79",
+   "status": 200,
+   "shape": "none",
+   "course_id": "78efc39d-4e4c-11e8-b946-e18cfaf48519",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PE71",
+   "status": 200,
+   "shape": "none",
+   "course_id": "c6e1a3ff-4e4b-11e8-b946-73c34ec9f90e",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PEN 70",
+   "status": 200,
+   "shape": "none",
+   "course_id": "10907ce1-4f07-11e8-88a1-79da937e36ad",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PHIL 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "1373203b-4e42-11e8-b946-c331cd75e7f3",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PHIL 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "01c33dd4-4d8d-11e8-aaf0-7f69e2b574e8",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PHIL 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "be949c30-4e5f-11e8-b946-ef9445f136c4",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PHYS 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "ba388a95-1e1b-11eb-b614-258578670d39",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PHYS 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "81060b3e-4e5a-11e8-b946-ddf2cce504d8",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PHYS 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "15bb4b0c-4e56-11e8-b946-67fcbc3fd0f6",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "POLS 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "b546433f-4e49-11e8-b946-25b50abd0e97",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "POLS 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "1d6aeb4c-4e4b-11e8-b946-c782b415dbec",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "POLS 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "633e9bea-4e39-11e8-b946-cfc518ba0554",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PSY 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "664162b1-4d7a-11e8-aaf0-af4806c1d594",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PSY 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "18b3e06b-4e4d-11e8-b946-ff97ed533baf",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PSY 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "53c24211-4e50-11e8-b946-93dc17a95211",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PSY252",
+   "status": 200,
+   "shape": "none",
+   "course_id": "e47664f9-4e4e-11e8-b946-8f74923d7e29",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "REAL 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "81492ba9-4999-11e8-9451-339acbe30643",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "REAL 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "e4077602-4e59-11e8-b946-efa2a3b42399",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "REAL 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "54b62ab1-4f07-11e8-88a1-25b760c1e73c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "SOC 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "bd9e4895-4e4f-11e8-b946-4d0bf307b3e8",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "SOC 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "ff133525-4e4c-11e8-b946-852c168f8eb9",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "SOC 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "d50c2a95-4e4e-11e8-b946-ffce5c8a6a32",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "SPAN 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "6ac3a64d-4f13-11e8-88a1-d3e06927c80d",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "SPAN 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "bbffc040-4efe-11e8-88a1-0d192f12d2fa",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "SPAN 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "86414ef1-4f13-11e8-88a1-592361d864b3",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "SSC 249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "063ffaf4-4e4b-11e8-b946-192e76c21c33",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "SSC 249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "43aa28be-4e38-11e8-b946-fd25b0b13615",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "SSC 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "82f99b74-4e4b-11e8-b946-e9126e91e6fb",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "STSK 053",
+   "status": 200,
+   "shape": "none",
+   "course_id": "11eabcc1-4d7c-11e8-aaf0-0b4411d80d4b",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "STSK 054",
+   "status": 200,
+   "shape": "none",
+   "course_id": "96e04001-4e4c-11e8-b946-83875a733a1e",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "STSK 056",
+   "status": 200,
+   "shape": "none",
+   "course_id": "64752637-4e4c-11e8-b946-f9695fda132d",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "STSK 070",
+   "status": 200,
+   "shape": "none",
+   "course_id": "ed6a0743-4e4c-11e8-b946-492ee4d15aa1",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "STSK 077",
+   "status": 200,
+   "shape": "none",
+   "course_id": "d3f4a7f1-4e4b-11e8-b946-85a953741b7b",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "STSK 078",
+   "status": 200,
+   "shape": "none",
+   "course_id": "5175c4b8-4e51-11e8-b946-399d521b0da5",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "STSK 50",
+   "status": 200,
+   "shape": "none",
+   "course_id": "e169f9f1-4e4c-11e8-b946-59ac99043977",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "STSK 53",
+   "status": 200,
+   "shape": "none",
+   "course_id": "073673af-4e4c-11e8-b946-b108d7d80559",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "STSK 54",
+   "status": 200,
+   "shape": "none",
+   "course_id": "b3ed8957-4e4c-11e8-b946-15ae5836a7c6",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "STSK 56",
+   "status": 200,
+   "shape": "none",
+   "course_id": "3df94fdd-4e4c-11e8-b946-076fc68da466",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "STSK 70",
+   "status": 200,
+   "shape": "none",
+   "course_id": "defa28a5-4e4b-11e8-b946-9bf1e930dbdf",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "STSK 76",
+   "status": 200,
+   "shape": "none",
+   "course_id": "295f1c89-4e4c-11e8-b946-b551f1ccb832",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "STSK 77",
+   "status": 200,
+   "shape": "none",
+   "course_id": "06ac2530-4e38-11e8-b946-cb089dd5b190",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "STSK 78",
+   "status": 200,
+   "shape": "none",
+   "course_id": "e17245de-4e51-11e8-b946-230031454359",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "STSK161NC",
+   "status": 200,
+   "shape": "none",
+   "course_id": "60a970c4-1240-4985-830f-8cc02270bcca",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "VOCN 6015",
+   "status": 200,
+   "shape": "none",
+   "course_id": "65da9620-cec3-11ea-a4fc-1df4bc584ab2",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ART140",
+   "status": 200,
+   "shape": "none",
+   "course_id": "fa257f34-0e71-11f0-a978-29ffbc79a665",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CIS 249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "99ff2079-4f1d-11e8-88a1-0966b9dd7889",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "FREN249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "d6efe6cf-4f04-11e8-88a1-4b475823ba11",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "FREN249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a53e43df-4d7a-11e8-aaf0-39ae3b5a00ae",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "FREN249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "30ad0a8b-4ef9-11e8-88a1-ebd6e5f6081c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "SPAN249A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "6ac3a64d-4f13-11e8-88a1-d3e06927c80d",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "SPAN249B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "bbffc040-4efe-11e8-88a1-0d192f12d2fa",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "SPAN249C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "86414ef1-4f13-11e8-88a1-592361d864b3",
+   "why": "the outline prints no SLOs and no objectives"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 163233,
+   "kind": "objective",
+   "college": "College of Marin",
+   "course_code": "AUTO229B"
+  },
+  {
+   "id": 163234,
+   "kind": "slo",
+   "college": "College of Marin",
+   "course_code": "AUTO229B"
+  },
+  {
+   "id": 163235,
+   "kind": "objective",
+   "college": "College of Marin",
+   "course_code": "BIOL 251"
+  },
+  {
+   "id": 163236,
+   "kind": "slo",
+   "college": "College of Marin",
+   "course_code": "BIOL 251"
+  },
+  {
+   "id": 163237,
+   "kind": "slo",
+   "college": "College of Marin",
+   "course_code": "COUR168A"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (163233, 163234, 163235, 163236, 163237);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
