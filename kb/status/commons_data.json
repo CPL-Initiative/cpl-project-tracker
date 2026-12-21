@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "written_at": "2026-12-21T15:26:14Z",
+  "written_at": "2026-12-21T15:44:48Z",
   "sources": {
     "universe": "kb/college_identity/2026-11-10/crosswalk.json",
     "harvest": "kb/program_requirements_college/<slug>/",
@@ -5474,8 +5474,8 @@
       "census_set_aside": 1,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 612 of 620 Active-program courses, 8 left (live count 2026-12-21T08:05:35Z)",
-        "runnable": true
+        "why": "loaded: SLOs on 612 of 620 Active-program courses, 8 left (live count 2026-12-21T08:05:35Z); no reread to offer: its SLOs came from the eLumen guest read 46312672023 (kb/course_outcomes/elumen_avc), which a catalog reread does not count, so it would ask for all 958 record courses; the catalog's recorded verdict is held (S680, 2026-11-18); the reread is a full guest read of tenant avc (course-outcomes-read.yml, road guest)",
+        "runnable": false
       }
     },
     {
@@ -5576,8 +5576,8 @@
       "census_set_aside": 3,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 934 of 945 Active-program courses, 11 left (live count 2026-12-21T08:05:35Z)",
-        "runnable": true
+        "why": "loaded: SLOs on 934 of 945 Active-program courses, 11 left (live count 2026-12-21T08:05:35Z); no reread to offer: its SLOs came from the eLumen guest read 46306454606 (kb/course_outcomes/elumen_bakersfield), which a catalog reread does not count, so it would ask for all 1365 record courses; the reread is a full guest read of tenant bakersfield (course-outcomes-read.yml, road guest)",
+        "runnable": false
       }
     },
     {
@@ -5980,7 +5980,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 1082 of 1127 Active-program courses, 45 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 1082 of 1127 Active-program courses, 45 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 68 courses (the records name 1190 courses and the filed reads under kb/course_outcomes/cabrillo hold SLOs for 1122)",
         "runnable": true
       }
     },
@@ -7148,7 +7148,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 477 of 502 Active-program courses, 25 left (live count 2026-12-21T08:05:35Z); its newest read (run 43984094171) shows a read fault, 28 pages not HTTP 200: look at the read; it is not ranked lower",
+        "why": "loaded: SLOs on 477 of 502 Active-program courses, 25 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 47 courses (the records name 571 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 524); its newest read (run 43984094171) shows a read fault, 28 pages not HTTP 200: look at the read; it is not ranked lower",
         "runnable": true
       }
     },
@@ -7359,8 +7359,8 @@
       "census_set_aside": 23,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 669 of 676 Active-program courses, 7 left (live count 2026-12-21T08:05:35Z)",
-        "runnable": true
+        "why": "loaded: SLOs on 669 of 676 Active-program courses, 7 left (live count 2026-12-21T08:05:35Z); no reread to offer: its SLOs came from the eLumen guest read 46312672023 (kb/course_outcomes/elumen_marin), which a catalog reread does not count, so it would ask for all 817 record courses; the catalog's recorded verdict is held (S647, 2026-11-13); the reread is a full guest read of tenant marin (course-outcomes-read.yml, road guest)",
+        "runnable": false
       }
     },
     {
@@ -7793,7 +7793,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 363 of 397 Active-program courses, 34 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 363 of 397 Active-program courses, 34 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 52 courses (the records name 444 courses and the filed reads under kb/course_outcomes/redwoods hold SLOs for 392)",
         "runnable": true
       }
     },
@@ -8001,7 +8001,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 225 of 282 Active-program courses, 57 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 225 of 282 Active-program courses, 57 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 68 courses (the records name 315 courses and the filed reads under kb/course_outcomes/siskiyous hold SLOs for 247)",
         "runnable": true
       }
     },
@@ -8301,7 +8301,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 401 of 424 Active-program courses, 23 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 401 of 424 Active-program courses, 23 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 39 courses (the records name 518 courses and the filed reads under kb/course_outcomes/ccc hold SLOs for 479)",
         "runnable": true
       }
     },
@@ -9024,8 +9024,8 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 743 of 803 Active-program courses, 60 left (live count 2026-12-21T08:05:35Z)",
-        "runnable": true
+        "why": "loaded: SLOs on 743 of 803 Active-program courses, 60 left (live count 2026-12-21T08:05:35Z); no reread to offer: its SLOs came from the eLumen guest read 46312672023 (kb/course_outcomes/elumen_deanza), which a catalog reread does not count, so it would ask for all 1346 record courses; the catalog's recorded verdict is held (S641, 2026-11-12); the reread is a full guest read of tenant deanza (course-outcomes-read.yml, road guest)",
+        "runnable": false
       }
     },
     {
@@ -9141,7 +9141,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 885 of 987 Active-program courses, 102 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 885 of 987 Active-program courses, 102 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 39 courses (the records name 1007 courses and the filed reads under kb/course_outcomes/dvc hold SLOs for 968)",
         "runnable": true
       }
     },
@@ -9779,7 +9779,7 @@
       "census_set_aside": 4,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 989 of 1080 Active-program courses, 91 left (live count 2026-12-21T08:05:35Z); its newest read (run 49742113829) shows a read fault, 20 pages not HTTP 200: look at the read; it is not ranked lower",
+        "why": "loaded: SLOs on 989 of 1080 Active-program courses, 91 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 20 courses (the records name 1317 courses and the filed reads under kb/course_outcomes/foothill hold SLOs for 1297); its newest read (run 49742113829) shows a read fault, 20 pages not HTTP 200: look at the read; it is not ranked lower",
         "runnable": true
       }
     },
@@ -10333,7 +10333,7 @@
       "census_set_aside": 7,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 535 of 620 Active-program courses, 85 left (live count 2026-12-21T08:05:35Z); its newest read (run 44251936045) shows a read fault, 63 pages not HTTP 200: look at the read; it is not ranked lower",
+        "why": "loaded: SLOs on 535 of 620 Active-program courses, 85 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 71 courses (the records name 649 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 578); its newest read (run 44251936045) shows a read fault, 63 pages not HTTP 200: look at the read; it is not ranked lower",
         "runnable": true
       }
     },
@@ -10867,7 +10867,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 425 of 449 Active-program courses, 24 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 425 of 449 Active-program courses, 24 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 15 courses (the records name 450 courses and the filed reads under kb/course_outcomes/ltcc hold SLOs for 435)",
         "runnable": true
       }
     },
@@ -11299,8 +11299,8 @@
       "census_set_aside": 1,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 274 of 288 Active-program courses, 14 left (live count 2026-12-21T08:05:35Z)",
-        "runnable": true
+        "why": "loaded: SLOs on 274 of 288 Active-program courses, 14 left (live count 2026-12-21T08:05:35Z); no reread to offer: its SLOs came from the eLumen guest read 46312672023 (kb/course_outcomes/elumen_westhillslemoore), which a catalog reread does not count, so it would ask for all 312 record courses; the catalog's recorded verdict is none (S627, 2026-11-10); the reread is a full guest read of tenant westhillslemoore (course-outcomes-read.yml, road guest)",
+        "runnable": false
       }
     },
     {
@@ -11417,7 +11417,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 1158 of 1188 Active-program courses, 30 left (live count 2026-12-21T08:05:35Z); its newest read (run 49326428411) shows a read fault, 17 pages not HTTP 200: look at the read; it is not ranked lower",
+        "why": "loaded: SLOs on 1158 of 1188 Active-program courses, 30 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 26 courses (the records name 1381 courses and the filed reads under kb/course_outcomes/lbcc_public hold SLOs for 1355); its newest read (run 49326428411) shows a read fault, 17 pages not HTTP 200: look at the read; it is not ranked lower",
         "runnable": true
       }
     },
@@ -12288,7 +12288,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 454 of 491 Active-program courses, 37 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 454 of 491 Active-program courses, 37 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 58 courses (the records name 541 courses and the filed reads under kb/course_outcomes/lmc hold SLOs for 483)",
         "runnable": true
       }
     },
@@ -12897,7 +12897,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 519 of 541 Active-program courses, 22 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 519 of 541 Active-program courses, 22 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 38 courses (the records name 731 courses and the filed reads under kb/course_outcomes/mission hold SLOs for 693)",
         "runnable": true
       }
     },
@@ -13004,7 +13004,7 @@
       "census_set_aside": 0,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 842 of 872 Active-program courses, 30 left (live count 2026-12-21T08:05:35Z)",
+        "why": "loaded: SLOs on 842 of 872 Active-program courses, 30 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 24 courses (the records name 934 courses and the filed reads under kb/course_outcomes/mjc hold SLOs for 910)",
         "runnable": true
       }
     },
@@ -14042,7 +14042,7 @@
       "census_set_aside": 3,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 1437 of 1489 Active-program courses, 52 left (live count 2026-12-21T08:05:35Z); its newest read (run 42585338847) shows a read fault, 65 pages not HTTP 200: look at the read; it is not ranked lower",
+        "why": "loaded: SLOs on 1437 of 1489 Active-program courses, 52 left (live count 2026-12-21T08:05:35Z); a new-only reread asks for 90 courses (the records name 1586 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 1496); its newest read (run 42585338847) shows a read fault, 65 pages not HTTP 200: look at the read; it is not ranked lower",
         "runnable": true
       }
     },

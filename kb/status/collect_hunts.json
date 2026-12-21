@@ -2,13 +2,13 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 326,
-    "frees": 27126,
+    "rows": 332,
+    "frees": 27326,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 16,
-      "courses": 27126,
+      "courses": 27326,
       "credentials": 846,
       "other": 6304,
       "programs": 2509
@@ -19,8 +19,8 @@
         "frees": 31055
       },
       "reader_fix": {
-        "rows": 9,
-        "frees": 1778
+        "rows": 10,
+        "frees": 1878
       },
       "outline_source": {
         "rows": 18,
@@ -47,8 +47,8 @@
         "frees": 942
       },
       "outline_reread": {
-        "rows": 46,
-        "frees": 5953
+        "rows": 51,
+        "frees": 6053
       },
       "credentials_review": {
         "rows": 9,
@@ -2536,6 +2536,37 @@
       "key": "outline_reread|Los Angeles City College"
     },
     {
+      "area": "courses",
+      "pillar": "Collect",
+      "found_on": "2026-12-21",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "owner": "COBI (Courses)",
+      "from": "S855, the 14:12Z firing of 2026-12-21",
+      "id": "hunt-courses-guest-loaded-colleges-have-no-new-only-reread-s855",
+      "kind": "reader_fix",
+      "college": "Statewide",
+      "source": "python3 scripts/next_slo_colleges.py --all at 2026-12-21T15:00Z on the S855 branch; kb/course_outcomes/queue.json's catalog verdicts; the live count of 2026-12-21T08:05Z",
+      "reason": "Five colleges whose SLOs an eLumen guest read loaded have Active-program courses left and no reread the queue can offer: Bakersfield 11, De Anza 60, Lemoore 14, College of Marin 7 and Antelope Valley 8, 100 courses. A new-only catalog reread counts none of the guest read's SLOs, so it would ask for every record course. At three of the five the catalog is recorded as printing none: Lemoore (S627, 0 of 12 pages), College of Marin (S647) and Antelope Valley (S680), in queue.json. De Anza's catalog answered 1 of 12 trial pages, with SLOs on that one (S641), so the courses left may be ones its new codes print. Bakersfield has no catalog verdict and no catalog trial on file: a 12-page catalog trial would settle it, and the reader's stop does not block a trial. S855 stops that read in the reader and takes the offer out of the queue. The guest road reads a whole tenant by dispatch (course-outcomes-read.yml, road guest) and has no new-only mode, so a reread there asks for 1,100 to 1,800 outlines to reach a handful of courses. Not measured: whether the courses left are in the tenant's public view at all.",
+      "examples": [
+        "De Anza: guest read 46312672023 under kb/course_outcomes/elumen_deanza; SLOs on 743 of 803 Active-program courses, 60 left",
+        "Bakersfield: guest read 46306454606 under elumen_bakersfield; 934 of 945, 11 left",
+        "Lemoore: guest read 46312672023 under elumen_westhillslemoore; 274 of 288, 14 left; its catalog verdict is none (S627, 0 of 12 pages print SLOs)"
+      ],
+      "recheck_on": "2026-12-23",
+      "frees": {
+        "n": 100,
+        "what": "courses"
+      },
+      "leaves_when": "The guest reader takes a new-only list (the courses on Active programs with no SLO row, matched on the Commons key) with a test and the queue offers it, or each college's courses left are shown absent from its tenant's public view.",
+      "key": "hunt-courses-guest-loaded-colleges-have-no-new-only-reread-s855",
+      "replaces": "hunt-courses-elumen-guest-colleges-new-only-reread-asks-whole-catalog-s854"
+    },
+    {
       "area": "programs",
       "id": "hunt-programs-item1-page-held",
       "key": "programs_item1_page_held|statewide",
@@ -2622,7 +2653,7 @@
       "kind": "outline_read_fault",
       "college": "Foothill College",
       "source": "Course outlines, read run 49742113829",
-      "reason": "its newest read (run 49742113829) shows a read fault, 20 pages not HTTP 200: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 20 courses (the records name 1317 courses and the filed reads under kb/course_outcomes/foothill hold SLOs for 1297); its newest read (run 49742113829) shows a read fault, 20 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2026-12-16",
       "frees": {
         "n": 91,
@@ -2778,7 +2809,7 @@
       "kind": "outline_read_fault",
       "college": "Golden West College",
       "source": "Course outlines, read run 44251936045",
-      "reason": "its newest read (run 44251936045) shows a read fault, 63 pages not HTTP 200: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 71 courses (the records name 649 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 578); its newest read (run 44251936045) shows a read fault, 63 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2026-11-18",
       "frees": {
         "n": 85,
@@ -2957,6 +2988,33 @@
       "key": "outline_reread|West Valley College"
     },
     {
+      "kind": "outline_reread",
+      "college": "De Anza College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 46312672023 (kb/course_outcomes/elumen_deanza), which a catalog reread does not count, so it would ask for all 1346 record courses; the catalog's recorded verdict is held (S641, 2026-11-12); the reread is a full guest read of tenant deanza (course-outcomes-read.yml, road guest)",
+      "found_on": "2026-12-20",
+      "frees": {
+        "n": 60,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2026-12-27",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ACCT 105",
+        "ACCT 1A",
+        "ACCT 1AH"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|De Anza College"
+    },
+    {
       "area": "credentials",
       "id": "hunt-credentials-recs-ghosts",
       "key": "hunt-credentials-recs-ghosts",
@@ -3133,7 +3191,7 @@
       "kind": "outline_read_fault",
       "college": "Orange Coast College",
       "source": "Course outlines, read run 42585338847",
-      "reason": "its newest read (run 42585338847) shows a read fault, 65 pages not HTTP 200: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 90 courses (the records name 1586 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 1496); its newest read (run 42585338847) shows a read fault, 65 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2026-11-09",
       "frees": {
         "n": 52,
@@ -3789,7 +3847,7 @@
       "kind": "outline_read_fault",
       "college": "Long Beach City College",
       "source": "Course outlines, read run 49326428411",
-      "reason": "its newest read (run 49326428411) shows a read fault, 17 pages not HTTP 200: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 26 courses (the records name 1381 courses and the filed reads under kb/course_outcomes/lbcc_public hold SLOs for 1355); its newest read (run 49326428411) shows a read fault, 17 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2026-12-14",
       "frees": {
         "n": 30,
@@ -4030,7 +4088,7 @@
       "kind": "outline_read_fault",
       "college": "Coastline Community College",
       "source": "Course outlines, read run 43984094171",
-      "reason": "its newest read (run 43984094171) shows a read fault, 28 pages not HTTP 200: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 47 courses (the records name 571 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 524); its newest read (run 43984094171) shows a read fault, 28 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2026-11-17",
       "frees": {
         "n": 25,
@@ -4675,6 +4733,33 @@
     },
     {
       "kind": "outline_reread",
+      "college": "Lemoore College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 46312672023 (kb/course_outcomes/elumen_westhillslemoore), which a catalog reread does not count, so it would ask for all 312 record courses; the catalog's recorded verdict is none (S627, 2026-11-10); the reread is a full guest read of tenant westhillslemoore (course-outcomes-read.yml, road guest)",
+      "found_on": "2026-12-20",
+      "frees": {
+        "n": 14,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2026-12-27",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "AG 011",
+        "AG 015X",
+        "AGBUS 010"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Lemoore College"
+    },
+    {
+      "kind": "outline_reread",
       "college": "Los Angeles Valley College",
       "source": "Course outlines (SLOs and objectives)",
       "reason": "SLOs are loaded with courses left, and the census found no course outline system",
@@ -4969,6 +5054,33 @@
         "Keep TRVL (Sam reverses the audit's swap)"
       ],
       "from": "S776 (SkyPotoroo), COBIx's blocker 1 on #4264"
+    },
+    {
+      "kind": "outline_reread",
+      "college": "Bakersfield College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 46306454606 (kb/course_outcomes/elumen_bakersfield), which a catalog reread does not count, so it would ask for all 1365 record courses; the reread is a full guest read of tenant bakersfield (course-outcomes-read.yml, road guest)",
+      "found_on": "2026-12-20",
+      "frees": {
+        "n": 11,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2026-12-27",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ACDV B55NC",
+        "ACDVB 55NC",
+        "ACDVB 70AN"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Bakersfield College"
     },
     {
       "kind": "outline_reread",
@@ -5624,6 +5736,33 @@
       "recheck_note": "S852, 2026-12-21 09:15Z: scripts/programs_ready_to_read.py reads 3 ready (census of 08:09Z; floor 25) and 30 waiting on a reader change, unchanged; no paid read. Thursday's first firing checks again."
     },
     {
+      "kind": "outline_reread",
+      "college": "Antelope Valley College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 46312672023 (kb/course_outcomes/elumen_avc), which a catalog reread does not count, so it would ask for all 958 record courses; the catalog's recorded verdict is held (S680, 2026-11-18); the reread is a full guest read of tenant avc (course-outcomes-read.yml, road guest)",
+      "found_on": "2026-12-20",
+      "frees": {
+        "n": 8,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2026-12-27",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ABDY 112",
+        "ABDY 113",
+        "ABDY 115"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Antelope Valley College"
+    },
+    {
       "area": "programs",
       "id": "hunt-programs-item1-fullerton",
       "key": "programs_item1_page_not_found|fullerton",
@@ -5853,6 +5992,33 @@
         "No source"
       ],
       "key": "outline_by_hand|American River College"
+    },
+    {
+      "kind": "outline_reread",
+      "college": "College of Marin",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 46312672023 (kb/course_outcomes/elumen_marin), which a catalog reread does not count, so it would ask for all 817 record courses; the catalog's recorded verdict is held (S647, 2026-11-13); the reread is a full guest read of tenant marin (course-outcomes-read.yml, road guest)",
+      "found_on": "2026-12-20",
+      "frees": {
+        "n": 7,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2026-12-27",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ACRT 100",
+        "ACRT 101A",
+        "ACRT 101B"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|College of Marin"
     },
     {
       "area": "programs",
