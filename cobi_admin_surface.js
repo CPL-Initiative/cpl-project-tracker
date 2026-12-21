@@ -443,21 +443,6 @@ window.COBI_ADMIN_SURFACE = {
       "rpcs": [],
       "measured": true
     },
-    "canonical-subj4": {
-      "modules": [
-        "canonical_subj4.js",
-        "commons_list.js",
-        "commons_page.js",
-        "commons_progress.js",
-        "csr_local_subjects.js"
-      ],
-      "reads": [],
-      "writes": [
-        "kb_curation"
-      ],
-      "rpcs": [],
-      "measured": true
-    },
     "cr-reference": {
       "modules": [
         "commons_list.js",

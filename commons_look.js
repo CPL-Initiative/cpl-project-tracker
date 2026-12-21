@@ -16,7 +16,7 @@
   // Every Commons view but the Commons tab itself: Subjects, Exhibits, Credit Recommendations, Programs and Courses; and
   // the Library, on its Commons List (Sam, 2026-11-05: "Add a list view option to the Library just like our CPL Commons
   // list views ... Also use the new commons format").
-  var TABS = ["#tab-canonical-subj4", "#tab-exhibits", "#tab-cr-reference", "#tab-program-requirements", "#tab-coci-lookup", "#tab-library",
+  var TABS = ["#tab-exhibits", "#tab-cr-reference", "#tab-program-requirements", "#tab-coci-lookup", "#tab-library",
     // CPL Pathways (Sam, 2026-11-06: CPL Pathways takes the new look; his call 2, its new format).
     "#tab-cpl-pathways"];
   var SEL = TABS.join(", ");

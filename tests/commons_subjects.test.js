@@ -83,7 +83,7 @@ async function settle() { for (let i = 0; i < 30; i++) await tick(); }
   check("(2) ⭐ the colleges open the subjects list", by("1 of 2 colleges") && by("1 of 2 colleges").getAttribute("href") === "#commons/subjects");
   check("(2) the titles to check open their list, each reason counted", by("3 titles to check") && by("3 titles to check").getAttribute("href") === "#commons/subjects/disagree"
     && /\(1 not in catalog, 2 not read yet, 0 blocked\)/.test(txt(first)) && !/on hold/.test(txt(first)));
-  check("(2) Step a's figure opens the Common Subjects Reference", links.some((l) => l.getAttribute("href") === "#canonical-subj4" && /disciplines settled/.test(txt(l))));
+  check("(2) Step a's figure opens the Common Subjects Reference", links.some((l) => l.getAttribute("href") === "#commons/lists/subjects" && /disciplines settled/.test(txt(l))));
   const shown = (() => { const c = d.body.cloneNode(true); c.querySelectorAll("script, style").forEach((n) => n.remove()); return txt(c).replace(/SkyView/g, ""); })();
   check("(2) ⭐ S722 (Sam, 2026-11-24: \"no one outside of the map team knows we call you sky\"): the Commons never names Sky in rendered text",
     !/\bSky\b/.test(shown) && shown.length > 500);
