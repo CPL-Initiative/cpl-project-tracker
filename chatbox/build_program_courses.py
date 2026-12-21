@@ -80,7 +80,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "chatbox"))
-from build_coci_offerings import PROG_GLOB, XLSX, fix_moji, make_college_resolver  # noqa: E402
+from build_coci_offerings import PROG_GLOB, XLSX, fix_moji, make_college_resolver, subject_code  # noqa: E402
 
 MEMBERSHIP = os.path.join(ROOT, "kb", "reference", "coci_program_course_file.csv.gz")
 # The MIS Master Course File (CB elements, Fall 2025): the authority for which
@@ -218,6 +218,8 @@ def assemble(mem: list, xwalk: dict, programs: set, courses: dict, mis_owner: di
         if c:
             stats["course_in_course_list"] += 1
             code, title, units, cid = c["code"], c["title"], c["units"], c["cid"]
+            if c.get("subject_name_dropped"):
+                stats["course_code_subject_name_dropped"] += 1
             home = owner or c["college"]
             if owner and not same_college(owner, c["college"]):
                 stats["course_list_college_overruled_by_mis"] += 1
@@ -264,7 +266,9 @@ def load_courses() -> dict:
             units = None
         out[ctl].append({
             "college": college,
-            "code": f"{clean(r[ix['Subject']])} {clean(r[ix['Course_Number']])}".strip(),
+            # subject_code: San Jose City's "Accounting (ACCTG)" reads ACCTG; counted below, never silent.
+            "code": f"{subject_code(clean(r[ix['Subject']]))} {clean(r[ix['Course_Number']])}".strip(),
+            "subject_name_dropped": subject_code(clean(r[ix["Subject"]])) != clean(r[ix["Subject"]]),
             "title": clean(fix_moji(r[ix["CourseTitle"]])),
             "units": units,
             "cid": clean(r[ix["CIDNumber"]]),
