@@ -510,3 +510,7 @@ an assigned code (8 Confident, 84 Likely, 3 Leaning: ECOL, HOSP, UASY); no M-ID 
 ## Moved from docs/INDEX.md update history (S839 full checkpoint)
 
 - 2026-12-16 (S821 SkyPhalarope, Sam's session, full checkpoint at WARN): #4931 (a pair apply that empties a canonical retires it at the source), #4932 (the D7 count computed); open: #4933 (College Activity table), #4934 (`default_credit_detail` migration), #4935 (hunt rows add-or-fold), #4930 (hunt list); the Priority List order of operations in flight. Lanes `commons` and `program-requirements-harvest` compacted under 20 KB; handoff `session_822_handoff.md`.
+
+## Moved from docs/INDEX.md update history (S850 full checkpoint)
+
+- 2026-12-17 (S827 SkyPlover, Sam's session, full checkpoint): #4989 (Subjects headers and three-press sort), #4990 (Commons Data college list headers), #4972 (Clovis outlines, 856 rows loaded), #4992 (funding table header, high risk, open); `docs/session_828_handoff.md`.

@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-21T03:28:05Z",
-  "session": 849,
-  "moniker": "Sky 849",
+  "written_at": "2026-12-21T05:49:51Z",
+  "session": 850,
+  "moniker": "Sky 850",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_850_handoff.md",
+  "handoff": "docs/session_851_handoff.md",
   "next_step": {
-    "title": "Read Merced's course outlines",
-    "text": "From Dec 19, run Merced's full guest read, then Glendale's and Coalinga's, one a night; run Napa Valley's index of its outline files and then a trial of its PDF reader; count Victor Valley's leftover courses."
+    "title": "Course outline readers for the next colleges",
+    "text": "The outline queue waits until a census, a harvest capture or a review changes; De Anza, College of Marin and Antelope Valley come next on the guest road, and Palo Verde waits on a reader."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-21T05:49Z",
+      "text": "Session 850 read the harvest headline and the whole-harvest measure; no harvest data changed this run."
+    },
     {
       "at": "2026-12-18T14:30Z",
       "text": "Session 838 put the night run's index on the program records' load date into use, so the Commons build's day-by-day counts read the index instead of the whole table (pull request 5071)."
