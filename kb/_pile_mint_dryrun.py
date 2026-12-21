@@ -91,6 +91,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import _closest_mid as cm  # noqa: E402  (load_js, the pile's definition, the ranker)
 import _seed_coci_minted_mids as seed  # noqa: E402  (STOP_PATTERNS, CODE_RE, ntitle, discipline_for_modal, ...)
+import split_codes as SC  # noqa: E402  (re-mint step 6: the one split-code test)
 import _zband_retire_dryrun as zdry  # noqa: E402  (Buckets, the id shapes, canonical_codes, reservations)
 import _uc_cur_promote as promote  # noqa: E402  (reserved_alias_ids: every alias map's old and new side)
 import _top_gate as top_gate  # noqa: E402  (is_top_sourced)
@@ -539,12 +540,13 @@ def compute_plan(inp, today):
     # S848 guard (b): a local subject code whose holders carry different SUBJ4s at different colleges means one
     # thing at one college and another elsewhere. Routes (i) and (iii) read the code with no college, so they skip it;
     # route (ii) reads it per college and stays. Root cause of the S842 misfiles: the college-less subject map.
-    by_code_college = defaultdict(lambda: defaultdict(Counter))
-    for h in hlist:
-        by_code_college[h["ns"]][h["college"]][h["s4"]] += 1
-    split_codes = {ns: sorted({cc.most_common(1)[0][0] for cc in cols.values()})
-                   for ns, cols in by_code_college.items()
-                   if len({cc.most_common(1)[0][0] for cc in cols.values()}) > 1}
+    # Re-mint step 6 (S850): the split test is kb/split_codes.py's SplitCodes, the one the content remint reads, fed
+    # with each holder's SUBJ4 (not its discipline): inside an umbrella (Kinesiology's KINE and ATHL) a code that means
+    # KINE at one college and ATHL at another still splits, as it did here. A tie at one college reads as its
+    # alphabetically first SUBJ4 (S848's copy broke it by the courses' order: 22 codes left the list and 18 joined,
+    # every one a tie at a single college, and no course placed differently); route (i)'s floor still measures a
+    # code whose holders disagree, so a tie is held there by its share.
+    split_codes = SC.SplitCodes([(h["ns"], h["college"], h["s4"]) for h in hlist]).codes
 
     # S848 guard (c): the title check. A course placed by route (i), (ii) or (iii) must share a subject word with the
     # ordinary titles already under that SUBJ4, in at least TITLE_WORD_MIN of them (one stray misfile is no evidence);

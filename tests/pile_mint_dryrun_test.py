@@ -181,6 +181,10 @@ g = plan["guard_s848"]
 check("S848: the plan records the guard (every flag stops voting, the split codes, the title check's measures)",
       g["misfile_min"] == 0 and g["codes_split_by_college"] >= 1 and g["title_check_holders"] > 0
       and g["title_word_min"] == 2)
+# Re-mint step 6 (S850): the split test is kb/split_codes.py's, never a copy here.
+_src = open(os.path.join(ROOT, "kb", "_pile_mint_dryrun.py"), encoding="utf-8").read()
+check("step 6: the pile mint reads the split codes from kb/split_codes.py, with no copy of its own",
+      "SC.SplitCodes(" in _src and "most_common(1)[0][0] for cc in cols" not in _src)
 check("S848: the title words drop case, plurals, numerals and stop words",
       pm.title_words("Introduction to the Algebras II") == {"introduction", "algebra"})
 again = pm.compute_plan(copy.deepcopy(inp), "2026-11-21")
