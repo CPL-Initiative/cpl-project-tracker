@@ -1,4 +1,4 @@
-{"schema":1,"college":"Los Angeles Harbor College","slug":"los_angeles_harbor","basis":"live","census_at":"2026-12-20 20:49Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Los Angeles Harbor College","slug":"los_angeles_harbor","basis":"live","census_at":"2026-12-21 07:42Z","correction_rules":false,"programs":[
 {"cn":"36908","title":"College Readiness: Math Skills","award":"Noncredit program","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
 {"cn":"38718","title":"ESL Civics","award":"Noncredit program","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
 {"cn":"36972","title":"ESL I - Beginning","award":"Noncredit program","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
