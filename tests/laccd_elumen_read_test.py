@@ -489,6 +489,70 @@ def _():
     assert any(s.get("course_code") == "ART B1" for s in skipped), skipped
 
 
+def filed_guest(tmp, rows, complete=True, run="111"):
+    folder = os.path.join(tmp, "elumen_bakersfield")
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, "read_%s_p1of1.json" % run), "w") as f:
+        json.dump({"run": run, "complete": complete, "rows": rows}, f)
+    return folder
+
+
+@check("new-only: a course is held by its printed or record code; a slice not filed complete and a row with no SLOs count for nothing")
+def _():
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = filed_guest(tmp, [{"status": 200, "code_printed": "BIOL B3A", "code": "BIOL B3A", "outcomes": ["x"]},
+                                   {"status": 200, "code_printed": "ART B1", "code": "ART B1", "outcomes": []}])
+        filed_guest(tmp, [{"status": 200, "code_printed": "CHEM B1", "code": "CHEM B1", "outcomes": ["y"]}],
+                    complete=False, run="222")
+        held = R.guest_filed_with_outcomes(folder, "bakersfield")
+    assert R.guest_keys("BIOL B3A", "bakersfield") <= set(held) and set(held.values()) == {"111"}, held
+    assert not R.guest_keys("ART B1", "bakersfield") & set(held), held
+    assert not R.guest_keys("CHEM B1", "bakersfield") & set(held), held
+    # De Anza's tenant prints a campus letter and a period the records do not: one key joins them.
+    assert R.guest_keys("ACCT D105.", "de_anza") & R.guest_keys("ACCT 105", "de_anza")
+
+
+@check("new-only: the walk reads whole only a wanted course no filed read holds SLOs for, and counts each skip by its reason")
+def _():
+    held = {k: "111" for k in R.guest_keys("BIOL B3A", "bakersfield")}
+    wanted = R.guest_wanted_keys({"by_key": {"BIOLB|3A": "BIOL B3A"}, "by_norm": {}}, "bakersfield", {"ARTB|1"})
+    fake = FakeGuest()
+    rd = R.GuestReader(1000, opener=fake, sleep=lambda s: None)
+    courses, meta = R.guest_tenant_courses(rd, "bakersfield", log=lambda *a, **k: None,
+                                           skip=R.guest_new_only_skip(held, wanted, "bakersfield"))
+    read = [p for p, _, _ in fake.calls if p.startswith("/curriculum/api/courses/v2/")]
+    assert read == ["/curriculum/api/courses/v2/u2"], read
+    assert [c["code"] for c, _ in courses] == ["ART B1"] and meta["read"] == 1, meta
+    assert meta["skipped"] == {R.SKIP_HELD: 1} and meta["deactivated"] == 1, meta
+    # A course neither the records nor the Active programs name is left, and said so.
+    fake = FakeGuest()
+    rd = R.GuestReader(1000, opener=fake, sleep=lambda s: None)
+    courses, meta = R.guest_tenant_courses(rd, "bakersfield", log=lambda *a, **k: None,
+                                           skip=R.guest_new_only_skip(held, R.guest_wanted_keys(
+                                               {"by_key": {"BIOLB|3A": "BIOL B3A"}, "by_norm": {}}, "bakersfield"),
+                                               "bakersfield"))
+    assert not courses and meta["skipped"] == {R.SKIP_HELD: 1, R.SKIP_NOT_WANTED: 1}, meta
+    # A full read without the mode reads every live course, as before.
+    fake, rd, courses, meta = guest_walk()
+    assert meta["read"] == 2 and "skipped" not in meta, meta
+
+
+@check("new-only is a guest full read's mode: refused with a trial or on the LACCD road; the workflow passes it only then")
+def _():
+    for argv in (["--road", "guest", "--trial", "2", "--tenants", "bakersfield", "--new-only"],
+                 ["--road", "laccd", "--full", "--new-only"]):
+        try:
+            R.main(argv)
+        except SystemExit as e:
+            assert e.code, argv
+        else:
+            raise AssertionError("not refused: %s" % argv)
+    wf = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".github", "workflows",
+                           "course-outcomes-read.yml")).read()
+    assert "new_only:" in wf and "type: boolean" in wf.split("new_only:", 1)[1][:300], "the dispatch input"
+    assert '[ "$ROAD" = guest ] && [ "$MODE" = full ] && [ "$NEW_ONLY" = true ]; then args+=(--new-only)' in wf
+
+
 @check("road 2 leaves out an objective that only points at an SLO, flags the row, and takes the printed order")
 def _():
     # Merced ACTG-04A as the guest view stores it (trial of 2026-12-18): pointers among the entries, seq out of order.
