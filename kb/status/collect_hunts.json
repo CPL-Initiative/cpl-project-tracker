@@ -2,13 +2,13 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 333,
-    "frees": 27350,
+    "rows": 334,
+    "frees": 27378,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 16,
-      "courses": 27350,
+      "courses": 27378,
       "credentials": 846,
       "other": 6304,
       "programs": 2509
@@ -23,8 +23,8 @@
         "frees": 1878
       },
       "outline_source": {
-        "rows": 18,
-        "frees": 13171
+        "rows": 19,
+        "frees": 13199
       },
       "programs_source_stale": {
         "rows": 1,
@@ -2991,7 +2991,7 @@
       "kind": "outline_reread",
       "college": "De Anza College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 46312672023 (kb/course_outcomes/elumen_deanza), which a catalog reread does not count, so it would ask for all 1346 record courses; the catalog's recorded verdict is held (S641, 2026-11-12); the reread is a full guest read of tenant deanza (course-outcomes-read.yml, road guest)",
+      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_deanza), which a catalog reread does not count, so it would ask for all 1346 record courses; the catalog's recorded verdict is held (S641, 2026-11-12); the reread is a full guest read of tenant deanza (course-outcomes-read.yml, road guest)",
       "found_on": "2026-12-20",
       "frees": {
         "n": 60,
@@ -4003,6 +4003,34 @@
       "from": "S786n night run, the 09:12Z firing of 2026-12-09"
     },
     {
+      "kind": "outline_source",
+      "college": "Calbright College Credit",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "the census found no course outline system",
+      "found_on": "2026-12-20",
+      "path_state": null,
+      "frees": {
+        "n": 28,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+      "recheck_on": "2026-12-27",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "BUS 500",
+        "BUS 501",
+        "BUS 510"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_source|Calbright College Credit"
+    },
+    {
       "area": "programs",
       "id": "hunt-programs-item1-grossmont",
       "key": "programs_item1_page_not_found|grossmont",
@@ -4768,7 +4796,7 @@
       "kind": "outline_reread",
       "college": "Lemoore College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 46312672023 (kb/course_outcomes/elumen_westhillslemoore), which a catalog reread does not count, so it would ask for all 312 record courses; the catalog's recorded verdict is none (S627, 2026-11-10); the reread is a full guest read of tenant westhillslemoore (course-outcomes-read.yml, road guest)",
+      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_westhillslemoore), which a catalog reread does not count, so it would ask for all 312 record courses; the catalog's recorded verdict is none (S627, 2026-11-10); the reread is a full guest read of tenant westhillslemoore (course-outcomes-read.yml, road guest)",
       "found_on": "2026-12-20",
       "frees": {
         "n": 14,
@@ -6036,7 +6064,7 @@
       "kind": "outline_reread",
       "college": "College of Marin",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 46312672023 (kb/course_outcomes/elumen_marin), which a catalog reread does not count, so it would ask for all 817 record courses; the catalog's recorded verdict is held (S647, 2026-11-13); the reread is a full guest read of tenant marin (course-outcomes-read.yml, road guest)",
+      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_marin), which a catalog reread does not count, so it would ask for all 817 record courses; the catalog's recorded verdict is held (S647, 2026-11-13); the reread is a full guest read of tenant marin (course-outcomes-read.yml, road guest)",
       "found_on": "2026-12-20",
       "frees": {
         "n": 7,

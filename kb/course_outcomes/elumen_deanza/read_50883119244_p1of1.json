@@ -1,0 +1,136 @@
+{
+ "run": "50883119244",
+ "road": "elumen_guest",
+ "host": "https://api-prod.elumenapp.com (tenant deanza.elumenapp.com)",
+ "system": "elumen_public_view",
+ "source_kind": "course_outline",
+ "slugs": "de_anza",
+ "wanted": 1786,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "user_agent": "CPL-Initiative/1.0",
+ "walk": {
+  "tenant": "deanza",
+  "signed_in": true,
+  "departments": 88,
+  "listed": 1786,
+  "deactivated": 0,
+  "read": 1,
+  "unread": 0,
+  "stopped": null,
+  "skipped": {
+   "a complete filed guest read holds SLOs for it": 1358,
+   "neither the loaded program records nor its Active programs name it": 427
+  }
+ },
+ "ruling": "r-elumen-guest-access-as-delegate-sam-2026-11-29",
+ "rows_recall": "bypassed (Sam, 2026-11-28, r-slo-gates-to-bars-restart-nightly-sam-2026-11-28)",
+ "kept_fields": [
+  "course_id",
+  "control_number",
+  "tenant",
+  "code_printed",
+  "title",
+  "units",
+  "units_max",
+  "credit_status",
+  "start_term",
+  "end_term",
+  "description",
+  "outcomes",
+  "objectives",
+  "report"
+ ],
+ "new_only": {
+  "held_keys": 3570,
+  "wanted_keys": 2727,
+  "why": "a new-only read asks only for the courses the loaded program records name that no complete filed guest read holds SLOs for",
+  "listed": 1786,
+  "asked": 1,
+  "skipped": {
+   "a complete filed guest read holds SLOs for it": 1358,
+   "neither the loaded program records nor its Active programs name it": 427
+  }
+ },
+ "part": 1,
+ "of": 1,
+ "slice": 1,
+ "at": "2026-12-21T19:45:24Z",
+ "complete": true,
+ "summary": {
+  "read": 1,
+  "with_slos": 0,
+  "control_number_absent_unknown": {},
+  "with_objectives": 1,
+  "hard_stops": 0,
+  "confidence": {
+   "70": 1
+  },
+  "flags": {
+   "missing_slos": 1,
+   "campus_prefix_dropped": 1,
+   "title_unchecked": 1
+  },
+  "colleges": {
+   "De Anza College": 1
+  }
+ },
+ "rows": [
+  {
+   "course_id": "969652ac-ce1a-11ef-a5cd-437d6c4447bb",
+   "control_number": "CCC000219643",
+   "tenant": "deanza",
+   "code_printed": "CHEM D030B",
+   "title": "Introduction to General, Organic and Biochemistry II",
+   "units": 5.0,
+   "units_max": 5.0,
+   "credit_status": "Credit - Degree Applicable",
+   "start_term": "Fall 2025",
+   "end_term": null,
+   "description": "This course is the second quarter of the general inorganic, organic, and biological chemistry course for students entering allied health fields. Introduction to General, Organic, and Biochemistry II focuses on organic chemistry and biochemistry. Topics covered include organic structure, nomenclature, physical properties, and reactivity of small organic molecules. Functional groups will be introduced in the context of their reactivity and biochemical roles. Additional biochemistry topics surveyed include biological macromolecules (carbohydrates, fatty acids and lipids, amino acids and proteins, nucleic acids, and DNA) as well as metabolism and enzymatic reactions. The physical and chemical properties of these biological molecules will be examined.",
+   "code": "CHEM 30B",
+   "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/969652ac-ce1a-11ef-a5cd-437d6c4447bb?tenant=deanza.elumenapp.com",
+   "status": 200,
+   "source_kind": "course_outline",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "shape": "none",
+   "fingerprint": null,
+   "maps_to": null,
+   "objectives": [
+    "Examine the chemistry of simple organic molecules with an emphasis on structural features and nomenclature",
+    "Discuss contributions by scientists to the fields of organic chemistry, biochemistry, and chemical biology.",
+    "Identify stereochemical centers and differentiate enantiomers from other stereo- and geometric isomers.",
+    "Examine the structure, reactivity and nomenclature of hydrocarbons.",
+    "Analyze and assess the properties of alcohols, thiols, ethers, aldehydes and ketones, carboxylic acids, esters, amines, and amides in the context of biological activity and applications",
+    "Examine the structure, stereochemistry, and reactivity of carbohydrates",
+    "Examine structure and chemistry of fatty acids and lipids, as well as applications to the architecture of the cell membrane",
+    "Examine the structure and chemistry of amino acids and proteins",
+    "Examine the structure and chemistry of nucleic acids and apply these principles to the process of protein synthesis",
+    "Apply principles of organic structure and reactivity to metabolic pathways"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "c27e693b96e0b7efc667313b55397c2e",
+   "named_by": [
+    "de_anza"
+   ],
+   "college": "De Anza College",
+   "college_id": 47,
+   "match": "code",
+   "coci_title": null,
+   "confidence": 70,
+   "flags": [
+    "missing_slos",
+    "campus_prefix_dropped",
+    "title_unchecked"
+   ],
+   "why_none": null,
+   "versions": 1
+  }
+ ]
+}

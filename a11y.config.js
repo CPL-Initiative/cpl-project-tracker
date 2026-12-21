@@ -2740,6 +2740,46 @@ async function seedKbPortal(page, view) {
   }, view);
 }
 
+/* The Adult Ed page's keyboard run (S857): what each key must do, measured on the page as it loads at 1024px. */
+async function adultEdKeyboardChecks(page) {
+  const out = [];
+  const live = () => page.evaluate(() => (document.getElementById("live") || {}).textContent || "");
+  const sel = () => page.evaluate(() => { const t = document.querySelector('#tabs [aria-selected="true"]'); return { id: t && t.id, focus: document.activeElement && document.activeElement.id }; });
+  await page.focus("#tab-adopt");
+  await page.keyboard.press("ArrowRight"); await page.waitForTimeout(250);
+  let s = await sel();
+  out.push({ name: "ArrowRight moves the selected tab and focus together", ok: s.id === "tab-browse" && s.focus === "tab-browse", detail: `selected ${s.id}, focus ${s.focus}` });
+  await page.keyboard.press("End"); await page.waitForTimeout(250); s = await sel();
+  out.push({ name: "End selects the last tab", ok: s.id === "tab-method" && s.focus === "tab-method", detail: `selected ${s.id}` });
+  await page.keyboard.press("Home"); await page.waitForTimeout(250); s = await sel();
+  out.push({ name: "Home selects the first tab", ok: s.id === "tab-adopt", detail: `selected ${s.id}` });
+  await page.keyboard.press("ArrowLeft"); await page.waitForTimeout(250); s = await sel();
+  out.push({ name: "ArrowLeft wraps to the last tab", ok: s.id === "tab-method", detail: `selected ${s.id}` });
+  await page.evaluate(() => document.getElementById("tab-noncredit").focus());
+  await page.keyboard.press("Enter"); await page.waitForTimeout(400);
+  let said = await live();
+  out.push({ name: "Enter on College noncredit opens it and announces the count", ok: /College noncredit: \d+ colleges?/.test(said) && !!(await page.$(".nct")), detail: `live "${said}"` });
+  const nonc = await page.evaluate(() => { const b = document.querySelector(".nct button[data-ncc]"); b.focus(); return b.dataset.ncc; });
+  await page.keyboard.press("Enter"); await page.waitForTimeout(300);
+  let side = await page.evaluate(() => ({ open: !document.getElementById("side").hidden, title: document.getElementById("side-title").textContent, focus: document.activeElement && document.activeElement.id }));
+  out.push({ name: "Enter on a college opens its programs in the side bar, focus on Close", ok: side.open && side.title === nonc && side.focus === "side-close", detail: `open=${side.open}, title "${side.title}", focus ${side.focus}` });
+  await page.keyboard.press("Escape"); await page.waitForTimeout(200);
+  side = await page.evaluate(() => !document.getElementById("side").hidden);
+  out.push({ name: "Escape closes the side bar", ok: !side, detail: `open=${side}` });
+  await page.selectOption("#region", "Los Angeles"); await page.waitForTimeout(500);
+  said = await live();
+  out.push({ name: "Picking a region announces the narrowed list", ok: /Los Angeles/.test(said), detail: `live "${said}"` });
+  await page.selectOption("#region", ""); await page.evaluate(() => document.getElementById("tab-adopt").click()); await page.waitForTimeout(400);
+  const more = await page.evaluate(() => { const m = document.querySelector(".qt details.more summary"); if (!m) return null; m.focus(); return m.textContent; });
+  if (more === null) out.push({ name: "an \"and N more\" list is on the queue", ok: false, detail: "none found" });
+  else {
+    await page.keyboard.press("Enter"); await page.waitForTimeout(400);
+    const st = await page.evaluate(() => ({ open: document.querySelector(".qt details.more").open, live: document.getElementById("live").textContent }));
+    out.push({ name: "Enter opens an \"and N more\" list and announces it", ok: st.open && /^Showing /.test(st.live), detail: `open=${st.open}, live "${st.live}"` });
+  }
+  return out;
+}
+
 module.exports = {
   /* Served over http from the repo root — same-origin is load-bearing, not
      tidiness; the engine header says why. */
@@ -3052,7 +3092,24 @@ module.exports = {
   "library-cpl-overview": { file: "library/cpl-initiative-overview/index.html", title: "The CPL Initiative overview (public Library page)" },
   "library-cpl-overview-dark": { file: "library/cpl-initiative-overview/index.html", title: "The CPL Initiative overview, dark", widths: [390, 1280],
     seed: (page) => page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")) },
-  "library-adult-ed": { file: "library/adult-ed-cpl-starting-points/index.html", title: "Adult Education and Noncredit CPL Starting Points (public Library page)" },
+  /* The Adult Ed page at a phone and a desktop (Sam, 2026-12-21, S857): the Quick Adopt queue and College noncredit,
+     each table a stack of cards at 390px with 44px targets, in Light and Dark, and a keyboard run over the tablist,
+     an "and N more" list, the region picker's announcement and the side bar. */
+  "library-adult-ed": { file: "library/adult-ed-cpl-starting-points/index.html", title: "Adult Education and Noncredit CPL Starting Points (public Library page)",
+    widths: [390, 1280], routes: [{ hash: "adopt", name: "Quick Adopt" }, { hash: "noncredit", name: "College noncredit" }],
+    seed: (page) => page.waitForSelector("#panels .panel", { timeout: 20000 }),
+    keyboard: async (page) => adultEdKeyboardChecks(page) },
+  "library-adult-ed-dark": { file: "library/adult-ed-cpl-starting-points/index.html", title: "Adult Education and Noncredit CPL Starting Points, dark",
+    widths: [390, 1280], routes: [{ hash: "adopt", name: "Quick Adopt" }, { hash: "noncredit", name: "College noncredit" }],
+    seed: async (page) => { await page.waitForSelector("#panels .panel", { timeout: 20000 });
+      await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")); } },
+  "library-adult-ed-side": { file: "library/adult-ed-cpl-starting-points/index.html", title: "Adult Education and Noncredit CPL Starting Points, a college's noncredit programs in the side bar",
+    widths: [390, 1280], routes: [{ hash: "noncredit", name: "College noncredit, side bar" }],
+    seed: async (page) => { await page.waitForSelector("#panels .panel", { timeout: 20000 });
+      await page.evaluate(() => { if (location.hash !== "#noncredit") location.hash = "noncredit"; });
+      await page.waitForSelector(".nct button[data-ncc]", { timeout: 20000 });
+      await page.evaluate(() => { const b = [...document.querySelectorAll(".nct button[data-ncc]")].find((x) => x.dataset.ncc === "Cabrillo") || document.querySelector(".nct button[data-ncc]"); b.click(); });
+      await page.waitForSelector("#side:not([hidden])", { timeout: 5000 }); } },
   "library-dsp": { file: "library/dsp-credit-starting-points/index.html", title: "DSP Credit Starting Points (public Library page)" },
   "library-dsp-dark": { file: "library/dsp-credit-starting-points/index.html", title: "DSP Credit Starting Points, dark", widths: [390, 1280],
     seed: (page) => page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")) },

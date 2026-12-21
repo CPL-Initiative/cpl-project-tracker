@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 631,
+   "count": 632,
    "docs": [
     {
      "created": "2026-08-14",
@@ -3354,6 +3354,24 @@
      "title": "A page whose promise is narrower than its table's delete policy filters on the owner",
      "type": "methodology",
      "updated": "2026-11-22"
+    },
+    {
+     "created": "2026-12-21",
+     "governs": [
+      "kb/_build_adult_ed_could_adopt.py",
+      "library/adult-ed-cpl-starting-points/caep_core.json"
+     ],
+     "path": "docs/kb-notes/methodology-a-page-data-file-needs-a-committed-builder.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "generated-files",
+      "library",
+      "data-freshness"
+     ],
+     "title": "A page's data file needs a committed builder",
+     "type": "methodology",
+     "updated": "2026-12-21"
     },
     {
      "created": "2026-12-12",
@@ -18451,8 +18469,33 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 805,
+   "count": 807,
    "docs": [
+    {
+     "created": "",
+     "governs": [],
+     "n": 858,
+     "path": "docs/session_858_handoff.md",
+     "status": null,
+     "tags": [],
+     "title": "Session 858 handoff (from Sky 857): EMERGENCY checkpoint",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-21",
+     "governs": [],
+     "n": 857,
+     "path": "docs/session_857_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 857 handoff (Sky 857)",
+     "type": null,
+     "updated": "2026-12-21"
+    },
     {
      "created": "2026-12-21",
      "governs": [],
@@ -31417,5 +31460,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1748
+ "total": 1751
 }

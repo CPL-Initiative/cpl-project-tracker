@@ -64,7 +64,8 @@ def build(core: dict, adoption: dict) -> tuple[dict, dict]:
         gives = {c[0] for c in f.get("credit") or []}
         found: dict[str, dict] = {}
         for b in f["builders"]:
-            ex = exhibit_id(b[2])
+            # The builder's own id first: a URL cuts an id holding "&" ("MAPICI-H&RB-1-001" read as MAPICI-H, S857).
+            ex = (b[4] if len(b) > 4 and b[4] else None) or exhibit_id(b[2])
             keys = by_exhibit.get(ex)
             if not keys:
                 unmatched.append((f["id"], ex))

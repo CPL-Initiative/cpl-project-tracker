@@ -3,6 +3,15 @@
  "days": 14,
  "entries": [
   {
+   "path": "kb/course_outcomes/trial_50883353523/read.json",
+   "at": "2026-12-21T19:47:11Z",
+   "wanted": 1365,
+   "slice": 12,
+   "trial": true,
+   "branch": "claude/s858-bakersfield-catalog-trial",
+   "slugs": "bakersfield"
+  },
+  {
    "path": "kb/course_outcomes/trial_48716654993/read.json",
    "at": "2026-12-11T05:08:43Z",
    "wanted": 883,

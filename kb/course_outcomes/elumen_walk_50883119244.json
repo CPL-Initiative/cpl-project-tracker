@@ -1,0 +1,20 @@
+{
+ "run": "50883119244",
+ "at": "2026-12-21T19:55:42Z",
+ "tenants": [
+  {
+   "tenant": "avc",
+   "signed_in": true,
+   "departments": 101,
+   "listed": 1123,
+   "deactivated": 0,
+   "read": 4,
+   "unread": 0,
+   "stopped": null,
+   "skipped": {
+    "a complete filed guest read holds SLOs for it": 914,
+    "neither the loaded program records nor its Active programs name it": 205
+   }
+  }
+ ]
+}
