@@ -103,7 +103,11 @@ jobs:
     permissions:
       contents: write
     steps:
+      # The branch's tip when the job starts, not the commit that queued it. Two loads a few minutes apart queue two
+      # censuses; the second took its trigger's commit, without the first one's files, and its push conflicted (#5256).
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
@@ -166,6 +170,8 @@ jobs:
       - name: First-listed days of the collected-with-gaps programs
         run: python3 kb/_collected_first_listed.py
       - name: Commit to the branch that ran it
+        env:
+          ACCEPT_ACTIVE_SHIFT: ${{ inputs.accept_active_shift }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -177,11 +183,13 @@ jobs:
           if [ -d kb/status/commons_data_programs ]; then git add -A kb/status/commons_data_programs; fi
           if git diff --cached --quiet; then echo "nothing to file"; exit 0; fi
           git commit -m "Harvest gap census (run ${{ github.run_id }}${{ github.event_name == 'push' && ', a land of records' || github.event_name == 'workflow_run' && ', a course-outcomes load' || '' }})"
-          for i in 1 2 3 4; do
-            git push origin "HEAD:${{ github.ref_name }}" && exit 0
-            sleep $((i * 5)); git pull --rebase origin "${{ github.ref_name }}"
-          done
-          exit 1
+          # Another writer landed first: take the new tip and build every census file again there from this run's own
+          # reads, no network (S860, issue #5256). Never a rebase into a conflict, never a side picked.
+          bash scripts/push_run_files.sh "${{ github.ref_name }}" 'bash scripts/census_rebuild_on_tip.sh' \
+            kb/status/harvest_gap_census.json kb/status/harvest_gap_census.md kb/status/program-requirements.json \
+            kb/status/harvest_heading_agreement.json kb/status/harvest_heading_agreement.md kb/status/commons_data.json \
+            kb/status/commons_history.json kb/status/collected_first_listed.json kb/reference/model_spend_daily.json \
+            kb/status/commons_data_programs
       - uses: actions/upload-artifact@v7
         if: always()
         with:

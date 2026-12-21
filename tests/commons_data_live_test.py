@@ -498,7 +498,9 @@ check("(7) the census job takes the counts only when the export succeeded, never
       and "needs.live-counts.result == 'success'" in str(steps[dl[0]].get("if"))
       and steps[dl[0]]["with"]["name"] == lc_steps[up[0]]["with"]["name"])
 check("(7) one writer and one push: only the census job commits, and the export's file is never added",
-      wf_text.count("git push") == 1 and "git push" not in json.dumps(lc) and "git add out" not in wf_text
+      # The one push is scripts/push_run_files.sh (S860, issue #5256).
+      wf_text.count("bash scripts/push_run_files.sh") == 1 and "git push" not in wf_text
+      and "push_run_files" not in json.dumps(lc) and "git add out" not in wf_text
       and "commons_data_live.json" not in [ln for ln in wf_text.splitlines() if "git add" in ln].__str__())
 check("(7) the wildcard secret forms count as naming the key",
       all(mentions_key({"env": {"X": v}}) for v in ("${{ toJSON(secrets) }}", "${{ toJSON( secrets ) }}", "${{ secrets.* }}",
