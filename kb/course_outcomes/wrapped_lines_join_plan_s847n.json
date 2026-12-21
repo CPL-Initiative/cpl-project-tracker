@@ -1,0 +1,1655 @@
+{
+ "what": "Course outlines at San Jose City College and Santa Barbara City College: the 59 live SLO rows whose outline breaks an outcome over two lines take the reader's joined outcomes (host_wrapped_lines, #5184)",
+ "by": "S847n, the 13:12Z firing of 2026-12-20",
+ "table": "public.course_outcomes",
+ "columns_changed": [
+  "outcomes",
+  "fingerprint"
+ ],
+ "rows": 59,
+ "joined_lines": 99,
+ "by_college": {
+  "San Jose City College": {
+   "read_run": 48526216401,
+   "rows": 31,
+   "joined_lines": 54
+  },
+  "Santa Barbara City College": {
+   "read_run": 48525689418,
+   "rows": 28,
+   "joined_lines": 45
+  }
+ },
+ "source": [
+  "kb/course_outcomes/sjcc/read_48526216401_p1of1.json",
+  "kb/course_outcomes/sbcc/read_48525689418_p1of2.json",
+  "kb/course_outcomes/sbcc/read_48525689418_p2of2.json"
+ ],
+ "guard": "each row is found by read_run, course_code and kind 'slo', and must still hold its filed fingerprint, flags null and maps_to null; 59 of 59 or nothing is written",
+ "live_check": {
+  "at": "2026-12-20T13:14Z",
+  "sql": "the 59 rows by (read_run, course_code), kind 'slo': id, fingerprint, md5(outcomes::text), flags",
+  "rows": 59,
+  "ids": "128144 to 128537 (San Jose City), 128780 to 131301 (Santa Barbara City)",
+  "every_fingerprint_is_md5_of_outcomes_text": true,
+  "flags": "null on all 59"
+ },
+ "undo": "kb/migrations/2026-12-20_s847n_wrapped_outcome_lines_join_rollback.sql (the before values below), or the runner's backup table course_outcomes_backup_m<version>",
+ "plan": [
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "ART 102B",
+   "before": {
+    "fingerprint": "580bfb157173d760c025ebbb751ae6ed",
+    "outcomes": [
+     "ART102B SLO1 - Recognize and describe stylistic characteristics and common iconographic themes, cite stylistic influences, and discuss arts role as transmitter of cultural values for works that are categorized as the New York School/Abstract Impressionism, as Post-Painterly Abstraction, and as Minimalism.",
+     "ART102B SLO2 - Recognize and describe stylistic characteristics and common iconographic themes, cite stylistic influences, and discuss art's role as transmitter of cultural values for works that are categorized as Neo-Dada, as Pop,",
+     "as Assemblage, and as Environments.",
+     "ART102B SLO3 - Recognize and describe stylistic characteristics and common iconographic themes, cite stylistic influences, and discuss art's role as transmitter of cultural values for works that are categorized as Post-Modernism."
+    ]
+   },
+   "after": {
+    "fingerprint": "08a9b4332d5a53151c339ef503b81ed8",
+    "outcomes": [
+     "ART102B SLO1 - Recognize and describe stylistic characteristics and common iconographic themes, cite stylistic influences, and discuss arts role as transmitter of cultural values for works that are categorized as the New York School/Abstract Impressionism, as Post-Painterly Abstraction, and as Minimalism.",
+     "ART102B SLO2 - Recognize and describe stylistic characteristics and common iconographic themes, cite stylistic influences, and discuss art's role as transmitter of cultural values for works that are categorized as Neo-Dada, as Pop, as Assemblage, and as Environments.",
+     "ART102B SLO3 - Recognize and describe stylistic characteristics and common iconographic themes, cite stylistic influences, and discuss art's role as transmitter of cultural values for works that are categorized as Post-Modernism."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "CHST 101",
+   "before": {
+    "fingerprint": "767650f58ae1e54b4a8f7f64fa33fd9a",
+    "outcomes": [
+     "CHST101 SLO1- Explain the Latino/a role in U.S. History.",
+     "CHST101 SLO2- Identify and define factors causing change in the Latino/a",
+     "community.",
+     "CHST101 SLO3- Identify social and political concepts that are significant",
+     "in the study of the Latino/a populations in the U.S."
+    ]
+   },
+   "after": {
+    "fingerprint": "543865c30f0ab4cf7f7e8ae507458807",
+    "outcomes": [
+     "CHST101 SLO1- Explain the Latino/a role in U.S. History.",
+     "CHST101 SLO2- Identify and define factors causing change in the Latino/a community.",
+     "CHST101 SLO3- Identify social and political concepts that are significant in the study of the Latino/a populations in the U.S."
+    ]
+   },
+   "joined_lines": 2
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "CNEE 110",
+   "before": {
+    "fingerprint": "f30a1e750c4a53e1d59269fcb0568616",
+    "outcomes": [
+     "CNEE110 SLO1- Describe the functionality of the hardware and software components of a small computer network.",
+     "CNEE110 SLO2 - Design, build, and troubleshoot a computer network for a small business.",
+     "CNEE110 SLO3 - Evaluate various network hardware and software technologies, and recommend the best solution for a",
+     "small business network."
+    ]
+   },
+   "after": {
+    "fingerprint": "f33cfe005cc8ce1fc1bc541d959a205d",
+    "outcomes": [
+     "CNEE110 SLO1- Describe the functionality of the hardware and software components of a small computer network.",
+     "CNEE110 SLO2 - Design, build, and troubleshoot a computer network for a small business.",
+     "CNEE110 SLO3 - Evaluate various network hardware and software technologies, and recommend the best solution for a small business network."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "COMM 141",
+   "before": {
+    "fingerprint": "3ec3491fe4b78ca274382ce395ad1799",
+    "outcomes": [
+     "COMM141 SLO 1 - Apply collaborative team-building and team-maintenance skills.",
+     "COMM141 SLO 2 - Apply appropriate and effective leadership perspectives",
+     "and problem-solving techniques to small, task-oriented groups.",
+     "COMM141 SLO 3 - Apply appropriate oral public speaking skills to develop and deliver informative, persuasive, and group-based speeches."
+    ]
+   },
+   "after": {
+    "fingerprint": "69ef7215ffcc7517883512982c3ba879",
+    "outcomes": [
+     "COMM141 SLO 1 - Apply collaborative team-building and team-maintenance skills.",
+     "COMM141 SLO 2 - Apply appropriate and effective leadership perspectives and problem-solving techniques to small, task-oriented groups.",
+     "COMM141 SLO 3 - Apply appropriate oral public speaking skills to develop and deliver informative, persuasive, and group-based speeches."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "COMM 161",
+   "before": {
+    "fingerprint": "35f17184e15c36e1858b92c75380a616",
+    "outcomes": [
+     "COMM161 SLO1 - Describe historical and theoretical approaches to studying communication in organizations.",
+     "COMM161 SLO2 - Demonstrate foundational knowledge and practice of public speaking",
+     "for effective delivery for both an informative and persuasive speech.",
+     "COMM161 SLO3 - Analyze roles and processes in organizations, including, communication, leadership and human resources.",
+     "COMM161 SLO4  Demonstrate critical listening and feedback skills when evaluating student speeches",
+     "COMM161 SLO5 - Apply organizational communication concepts and skills to case studies and real world situations whicd include verbal and nonverbal strategies"
+    ]
+   },
+   "after": {
+    "fingerprint": "fbbd32f3db41b05d68088e43d3e86849",
+    "outcomes": [
+     "COMM161 SLO1 - Describe historical and theoretical approaches to studying communication in organizations.",
+     "COMM161 SLO2 - Demonstrate foundational knowledge and practice of public speaking for effective delivery for both an informative and persuasive speech.",
+     "COMM161 SLO3 - Analyze roles and processes in organizations, including, communication, leadership and human resources.",
+     "COMM161 SLO4  Demonstrate critical listening and feedback skills when evaluating student speeches",
+     "COMM161 SLO5 - Apply organizational communication concepts and skills to case studies and real world situations whicd include verbal and nonverbal strategies"
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "CSMT 124",
+   "before": {
+    "fingerprint": "9dd2245919c5effb7f1481075800f0a6",
+    "outcomes": [
+     "CSMT124 SLO1 - Perform combination haircuts using the four basic haircutting forms.",
+     "CSMT124 SLO2 - Demonstrate the proper techniques needed for styling and care of wigs and for the addition of",
+     "hair extensions.",
+     "CSMT124 SLO3 - Perform an advanced facial.",
+     "CSMT 124 SLO4 - Perform wet hairstyle using fingerwaves and pincurls.",
+     "CSMT 124 SLO5 - Understand anatomy and physiology as it pertains to skin and hair care."
+    ]
+   },
+   "after": {
+    "fingerprint": "c7252f9ef9c052a82e1b1e6bf7185b9b",
+    "outcomes": [
+     "CSMT124 SLO1 - Perform combination haircuts using the four basic haircutting forms.",
+     "CSMT124 SLO2 - Demonstrate the proper techniques needed for styling and care of wigs and for the addition of hair extensions.",
+     "CSMT124 SLO3 - Perform an advanced facial.",
+     "CSMT 124 SLO4 - Perform wet hairstyle using fingerwaves and pincurls.",
+     "CSMT 124 SLO5 - Understand anatomy and physiology as it pertains to skin and hair care."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "ECE 121",
+   "before": {
+    "fingerprint": "d01c5135def3a25129fca9f2123d2bde",
+    "outcomes": [
+     "ECE121 SLO1 –  Evaluate strategies to maximize the mental and physical health of children in accordance with developmentally appropriate practices.",
+     "ECE121 SLO2 – Evaluate strategies to maximize physical and emotional safety of children in accordance with developmentally appropriate practices.",
+     "ECE121 SLO3 – Evaluate strategies to maximize nutritional health of children in accordance with",
+     "developmentally appropriate practices."
+    ]
+   },
+   "after": {
+    "fingerprint": "d1028b2572ffaf39fed7fa786a3908eb",
+    "outcomes": [
+     "ECE121 SLO1 –  Evaluate strategies to maximize the mental and physical health of children in accordance with developmentally appropriate practices.",
+     "ECE121 SLO2 – Evaluate strategies to maximize physical and emotional safety of children in accordance with developmentally appropriate practices.",
+     "ECE121 SLO3 – Evaluate strategies to maximize nutritional health of children in accordance with developmentally appropriate practices."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "ECE 128",
+   "before": {
+    "fingerprint": "d18b5fc8beb4bc6651053df7e36656dc",
+    "outcomes": [
+     "Compare the purpose, value, and use of formal and informal observation and assessment tools.",
+     "Discuss and evaluate the strengths and limitation of commonly used observation and",
+     "assessment tools.",
+     "Complete systematic observations using a variety of methods of data collection."
+    ]
+   },
+   "after": {
+    "fingerprint": "4c82989bfedba881d7549b8b29d16ff4",
+    "outcomes": [
+     "Compare the purpose, value, and use of formal and informal observation and assessment tools.",
+     "Discuss and evaluate the strengths and limitation of commonly used observation and assessment tools.",
+     "Complete systematic observations using a variety of methods of data collection."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "FIN 100",
+   "before": {
+    "fingerprint": "5a379a5edd8b12ffe92fb063ca360235",
+    "outcomes": [
+     "FIN100 SLO1 - Summarize and prepare a budget for personal finance planning using financial statements using a balance sheet and",
+     "income statement.",
+     "FIN100 SLO2 - Analyze personal, market, and economic situations to determine futurepersonal financial plan or success.",
+     "FIN100 SLO3 - Compare and contrast various investment options applying risk/return assessment in each category."
+    ]
+   },
+   "after": {
+    "fingerprint": "3f759024c346f41aed0f30a10dcce9d8",
+    "outcomes": [
+     "FIN100 SLO1 - Summarize and prepare a budget for personal finance planning using financial statements using a balance sheet and income statement.",
+     "FIN100 SLO2 - Analyze personal, market, and economic situations to determine futurepersonal financial plan or success.",
+     "FIN100 SLO3 - Compare and contrast various investment options applying risk/return assessment in each category."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "FIN 101",
+   "before": {
+    "fingerprint": "9fc1bdb766b73ea7e1ef17f04bba78cb",
+    "outcomes": [
+     "FIN101 SLO 1 - State the function of finance in market economies",
+     "FIN101 SLO 2 - Compare and contrast banks and non-depository financial institutions",
+     "FIN101 SLO 3 - Compare and contrast stocks, bonds, mortgages, derivatives, and",
+     "foreign exchange instruments",
+     "FIN101 SLO 4 - Synthesize key elements of financial risk management",
+     "FIN101 SLO 5 - Summarize and evaluate author's argument and evidence in",
+     "international business articles.",
+     "FIN101 SLO 6 - Calculate the values of various securities under different market",
+     "conditions, especially fixed income securities, such as bonds."
+    ]
+   },
+   "after": {
+    "fingerprint": "3e62b582651f5f8c1cfdd192f68f5981",
+    "outcomes": [
+     "FIN101 SLO 1 - State the function of finance in market economies",
+     "FIN101 SLO 2 - Compare and contrast banks and non-depository financial institutions",
+     "FIN101 SLO 3 - Compare and contrast stocks, bonds, mortgages, derivatives, and foreign exchange instruments",
+     "FIN101 SLO 4 - Synthesize key elements of financial risk management",
+     "FIN101 SLO 5 - Summarize and evaluate author's argument and evidence in international business articles.",
+     "FIN101 SLO 6 - Calculate the values of various securities under different market conditions, especially fixed income securities, such as bonds."
+    ]
+   },
+   "joined_lines": 3
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "HIT 204",
+   "before": {
+    "fingerprint": "e6c03a26ba88e4fd88550d8118e07af1",
+    "outcomes": [
+     "HIT204 SLO1 - Define what disease is, and identify common causes of morbidity and",
+     "mortality in patients.",
+     "HIT204 SLO2 - Describe common disorders of selected body systems in terms of  pathogenesis, etiology, clinical manifestations, common diagnostic tests,  complications and treatment modalities.",
+     "HIT204 SLO3 - Analyze and interpret typical signs and symptoms of selected disorders",
+     "HIT204 SLO4 - Understand differences in disease processes related to the elderly and pediatric populations.",
+     "HIT204 SLO5 - Describe the influence of age, heredity, environment, stress and immune response in selected disorders.",
+     "HIT204 SLO6 - Apply knowledge of responses of the human body to illness and injury toward more effective understanding of the delivery of health care."
+    ]
+   },
+   "after": {
+    "fingerprint": "c89129be74d5ab2c072a1ef8d3e3f68b",
+    "outcomes": [
+     "HIT204 SLO1 - Define what disease is, and identify common causes of morbidity and mortality in patients.",
+     "HIT204 SLO2 - Describe common disorders of selected body systems in terms of  pathogenesis, etiology, clinical manifestations, common diagnostic tests,  complications and treatment modalities.",
+     "HIT204 SLO3 - Analyze and interpret typical signs and symptoms of selected disorders",
+     "HIT204 SLO4 - Understand differences in disease processes related to the elderly and pediatric populations.",
+     "HIT204 SLO5 - Describe the influence of age, heredity, environment, stress and immune response in selected disorders.",
+     "HIT204 SLO6 - Apply knowledge of responses of the human body to illness and injury toward more effective understanding of the delivery of health care."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "HIT 265",
+   "before": {
+    "fingerprint": "65fa98f06453bcd863b8c0b22f4da4b2",
+    "outcomes": [
+     "HIT265 SLO1 - Define and describe common elements of an HIM system and steps in system analysis and the system development life cycle, including project management.",
+     "HIT265 SLO2 - Design and utilize flow charts to describe common HIM work processes that require computerization and integration.",
+     "HIT265 SLO3 - Utilize basic computer concepts and data analytics as applied to the health care industry. (hardware, operating",
+     "systems, languages, software packages, data analytic tools).",
+     "HIT265 SLO4 - Describe components of the E.HR and identify the benefits, barriers, and specific challenges faced in the transition to the E.H.R.",
+     "HIT265 SLO5 - Apply software and hardware technology to confidentiality/ security measures to protect data integrity and validity.",
+     "HIT265 SLO6 - Apply knowledge of database architecture and design (such as data dictionary, data modeling, data warehousing) to",
+     "meet organizational and department needs and functions."
+    ]
+   },
+   "after": {
+    "fingerprint": "3e96e50bec8d9f0ce0b32fdf6601368b",
+    "outcomes": [
+     "HIT265 SLO1 - Define and describe common elements of an HIM system and steps in system analysis and the system development life cycle, including project management.",
+     "HIT265 SLO2 - Design and utilize flow charts to describe common HIM work processes that require computerization and integration.",
+     "HIT265 SLO3 - Utilize basic computer concepts and data analytics as applied to the health care industry. (hardware, operating systems, languages, software packages, data analytic tools).",
+     "HIT265 SLO4 - Describe components of the E.HR and identify the benefits, barriers, and specific challenges faced in the transition to the E.H.R.",
+     "HIT265 SLO5 - Apply software and hardware technology to confidentiality/ security measures to protect data integrity and validity.",
+     "HIT265 SLO6 - Apply knowledge of database architecture and design (such as data dictionary, data modeling, data warehousing) to meet organizational and department needs and functions."
+    ]
+   },
+   "joined_lines": 2
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "IBUS 109",
+   "before": {
+    "fingerprint": "276524ccad2cae9a003e9e78464f126a",
+    "outcomes": [
+     "Recognize the crucial steps in establishing an import / export trade",
+     "business.",
+     "Determine the roles and functions of logistics, documentation,",
+     "contract administration, incoterms, custom brokers and freight forwarders.",
+     "Recognize the various payment methods and foreign currency",
+     "transaction risks involved when dealing with import export trade."
+    ]
+   },
+   "after": {
+    "fingerprint": "99a8460a080ce45d0df918f8b7170cce",
+    "outcomes": [
+     "Recognize the crucial steps in establishing an import / export trade business.",
+     "Determine the roles and functions of logistics, documentation, contract administration, incoterms, custom brokers and freight forwarders.",
+     "Recognize the various payment methods and foreign currency",
+     "transaction risks involved when dealing with import export trade."
+    ]
+   },
+   "joined_lines": 2
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "MAT 145",
+   "before": {
+    "fingerprint": "6a4b971240716701a93f5cf3d82f9354",
+    "outcomes": [
+     "Analyze and critique games",
+     "already on the market, identifying any story and design problems evident",
+     "in them.",
+     "Using the Unreal Engine, students",
+     "will be able to create a game prototype that demonstrates their ability",
+     "to determine appropriate mechanics, graphical solutions and rendering choices",
+     "for computer animation."
+    ]
+   },
+   "after": {
+    "fingerprint": "ff3c3df82e4f591ab6029b97e62c6cc6",
+    "outcomes": [
+     "Analyze and critique games",
+     "already on the market, identifying any story and design problems evident in them.",
+     "Using the Unreal Engine, students",
+     "will be able to create a game prototype that demonstrates their ability to determine appropriate mechanics, graphical solutions and rendering choices for computer animation."
+    ]
+   },
+   "joined_lines": 3
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "MATH 107",
+   "before": {
+    "fingerprint": "c5b58cb5a65c1922ecb340e3b472da37",
+    "outcomes": [
+     "MATH107 SLO1 - Model and solve word problems involving linear, quadratic, exponential, and logarithmic functions.",
+     "MATH107 SLO2 - Broaden elementary algebra computational skills to include fractional exponents and the corresponding radical expressions, inverse variation, complex fractions.",
+     "MATH107 SLO3 - Graph and interpret the specific properties of linear, quadratic, exponential, logarithmic, or rational functions within the context of the problem.",
+     "MATH107 SLO4 - Solve equations with exponentials, logarithms, and square roots.",
+     "MATH107 SLO5 - Communicate mathematical information verbally, symbolically, visually, and/or numerically,",
+     "using appropriate terminology related to intermediate algebra."
+    ]
+   },
+   "after": {
+    "fingerprint": "681697cbb705bfacfb7abc6a28a8fbee",
+    "outcomes": [
+     "MATH107 SLO1 - Model and solve word problems involving linear, quadratic, exponential, and logarithmic functions.",
+     "MATH107 SLO2 - Broaden elementary algebra computational skills to include fractional exponents and the corresponding radical expressions, inverse variation, complex fractions.",
+     "MATH107 SLO3 - Graph and interpret the specific properties of linear, quadratic, exponential, logarithmic, or rational functions within the context of the problem.",
+     "MATH107 SLO4 - Solve equations with exponentials, logarithms, and square roots.",
+     "MATH107 SLO5 - Communicate mathematical information verbally, symbolically, visually, and/or numerically, using appropriate terminology related to intermediate algebra."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "MATW NC005",
+   "before": {
+    "fingerprint": "2ee4f923a73744f1564ceaccf327c698",
+    "outcomes": [
+     "MATWNC005 SLO1 - Use Photoshop to create a functional mock-up that includes: UI elements, type and web graphics.",
+     "MATWNC005 SLO2 - Apply a basic understanding of the principles of good design (such as contrast, unity, and balance) to create a",
+     "professional website design."
+    ]
+   },
+   "after": {
+    "fingerprint": "32c92edbe01794d32bdf8c6bab48238a",
+    "outcomes": [
+     "MATWNC005 SLO1 - Use Photoshop to create a functional mock-up that includes: UI elements, type and web graphics.",
+     "MATWNC005 SLO2 - Apply a basic understanding of the principles of good design (such as contrast, unity, and balance) to create a professional website design."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "MDT 142",
+   "before": {
+    "fingerprint": "af98e9ab1f1a975fb791f7c542e520d6",
+    "outcomes": [
+     "MDT142 SLO1 - Properly plan and execute a mobilization and",
+     "de-mobilization of required life support and supporting equipment for an offshore surface supplied diving operation.",
+     "MDT142 SLO2 - Preform a Job Safety Analysis in accordance with the",
+     "guidelines put forth by The Association of Commercial Diving Contractors Consensus Standards.",
+     "MDT142 SLO3 - Work as dive team member to accomplish an a signed job or task."
+    ]
+   },
+   "after": {
+    "fingerprint": "71ee23cbf1eadb32dcd0e5584ffed5b9",
+    "outcomes": [
+     "MDT142 SLO1 - Properly plan and execute a mobilization and de-mobilization of required life support and supporting equipment for an offshore surface supplied diving operation.",
+     "MDT142 SLO2 - Preform a Job Safety Analysis in accordance with the guidelines put forth by The Association of Commercial Diving Contractors Consensus Standards.",
+     "MDT142 SLO3 - Work as dive team member to accomplish an a signed job or task."
+    ]
+   },
+   "joined_lines": 2
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "MUS 128A",
+   "before": {
+    "fingerprint": "565e98b8c274cb18102126786350ed72",
+    "outcomes": [
+     "MUS128A SLO1 - Demonstrate ability to recognize and compose",
+     "songs in these forms: Refrain, 32 Bar AABA, 12 Bar Blues",
+     "MUS128A SLO2 - Compose chord progressions that are frequently",
+     "used in popular music.",
+     "MUS128A SLO3 - Compose melodies that demonstrate range,",
+     "shape, and phrase structure that are appropriate",
+     "for popular music."
+    ]
+   },
+   "after": {
+    "fingerprint": "9440aee9cc73e9500c36409d757ca8ed",
+    "outcomes": [
+     "MUS128A SLO1 - Demonstrate ability to recognize and compose",
+     "songs in these forms: Refrain, 32 Bar AABA, 12 Bar Blues",
+     "MUS128A SLO2 - Compose chord progressions that are frequently used in popular music.",
+     "MUS128A SLO3 - Compose melodies that demonstrate range, shape, and phrase structure that are appropriate for popular music."
+    ]
+   },
+   "joined_lines": 3
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "MUS 150",
+   "before": {
+    "fingerprint": "40e4683fac13cfbc3cd85d600f8f641f",
+    "outcomes": [
+     "MUS150 SLO1 - Demonstrate correct bow technique and",
+     "how to hold the instrument.",
+     "MUS150 SLO2 - Demonstrate ability to locate the first four",
+     "positions on the fretboard.",
+     "MUS150 SLO3 - Play major and minor scales through",
+     "two octaves in these keys: A, E, D, G"
+    ]
+   },
+   "after": {
+    "fingerprint": "813de45594f3b014a3efa11574676a52",
+    "outcomes": [
+     "MUS150 SLO1 - Demonstrate correct bow technique and how to hold the instrument.",
+     "MUS150 SLO2 - Demonstrate ability to locate the first four",
+     "positions on the fretboard.",
+     "MUS150 SLO3 - Play major and minor scales through two octaves in these keys: A, E, D, G"
+    ]
+   },
+   "joined_lines": 2
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "NURS 162",
+   "before": {
+    "fingerprint": "05dfac2fa54af694c69afdfd02cb41e8",
+    "outcomes": [
+     "NURS162 SLO1 - Outline the elements of compassionate, safe, and culturally sensitive patient-centered care for the medical-surgical patient.",
+     "NURS162 SLO2 - Demonstrate basic nursing skills using proper techniques and measures to promote safe, quality",
+     "patient-centered care.",
+     "NURS162 SLO3 - 3\tList strategies that minimize risk and provide a safe environment for patients, self, and others.",
+     "NURS162 SLO4 - 4.\tGive examples of therapeutic communication to establish and promote a nurse-patient relationship andcommunicate with the health care team.",
+     "NURS162 SLO5 - Describe the nursing process to develop a plan of care that prioritizes the delivery of patient care."
+    ]
+   },
+   "after": {
+    "fingerprint": "f653436f94d4a88526fa242210961f68",
+    "outcomes": [
+     "NURS162 SLO1 - Outline the elements of compassionate, safe, and culturally sensitive patient-centered care for the medical-surgical patient.",
+     "NURS162 SLO2 - Demonstrate basic nursing skills using proper techniques and measures to promote safe, quality patient-centered care.",
+     "NURS162 SLO3 - 3\tList strategies that minimize risk and provide a safe environment for patients, self, and others.",
+     "NURS162 SLO4 - 4.\tGive examples of therapeutic communication to establish and promote a nurse-patient relationship andcommunicate with the health care team.",
+     "NURS162 SLO5 - Describe the nursing process to develop a plan of care that prioritizes the delivery of patient care."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "PD 110",
+   "before": {
+    "fingerprint": "8275b5411ab92d4726fb9e8437d6de4f",
+    "outcomes": [
+     "PD110 SLO1 - Students will be able to demonstrate their knowledge of Myers-Briggs Type",
+     "Theory and Holland Interests Theory by interpreting their results on both the",
+     "Myers-Briggs Type Indicator (MBTI) and Strong Interest Inventory (SII).",
+     "Students will be able to articulate their personality and interest codes found",
+     "in the results booklet.",
+     "PD110 SLO2 - Students will be able to create a short, focused list of both occupations and majors",
+     "that potentially match their personality and interests profile and write a rational",
+     "for their choices using the concepts and terminology of Myers-Briggs Type",
+     "Theory and Holland Interest Theory."
+    ]
+   },
+   "after": {
+    "fingerprint": "0bc9e27a86ff0f131819f490e23554fa",
+    "outcomes": [
+     "PD110 SLO1 - Students will be able to demonstrate their knowledge of Myers-Briggs Type",
+     "Theory and Holland Interests Theory by interpreting their results on both the",
+     "Myers-Briggs Type Indicator (MBTI) and Strong Interest Inventory (SII).",
+     "Students will be able to articulate their personality and interest codes found in the results booklet.",
+     "PD110 SLO2 - Students will be able to create a short, focused list of both occupations and majors that potentially match their personality and interests profile and write a rational for their choices using the concepts and terminology of Myers-Briggs Type",
+     "Theory and Holland Interest Theory."
+    ]
+   },
+   "joined_lines": 3
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "PE 134A",
+   "before": {
+    "fingerprint": "e8796fbb0241f03018bddde252fdaec1",
+    "outcomes": [
+     "PE134A SLO1 - Demonstrate proper stroke mechanics for freestyle and one (1) of the",
+     "following: breast stroke, back stroke or butterfly",
+     "PE134A SLO2 - Develop a personal swim routine that is shaped by the basic principles of good conditioning",
+     "PE134A SLO3 - Demonstrate a knowledge of aquatic safety and conditioning and employ the swimming techniques required to pursue it."
+    ]
+   },
+   "after": {
+    "fingerprint": "679f20fe32648b78fd2d3ddf165b5107",
+    "outcomes": [
+     "PE134A SLO1 - Demonstrate proper stroke mechanics for freestyle and one (1) of the following: breast stroke, back stroke or butterfly",
+     "PE134A SLO2 - Develop a personal swim routine that is shaped by the basic principles of good conditioning",
+     "PE134A SLO3 - Demonstrate a knowledge of aquatic safety and conditioning and employ the swimming techniques required to pursue it."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "PE 150C",
+   "before": {
+    "fingerprint": "fe3e7b07861e1de9e948dee8c022164f",
+    "outcomes": [
+     "Students should be able to demonstrate an awareness of the main components",
+     "of dance at an advance level: flexibility, balance, coordination, stamina, core     strength, agility, timing, phrasing, expression and performance presences",
+     "Students should be able to use advance ballet terminology and analyze  dance movement",
+     "Students should be able to perform movement and patterns that incorporate the three major components of ballet: technique, turnout and strength"
+    ]
+   },
+   "after": {
+    "fingerprint": "2fc6d97efbe6f121d0264f4685847590",
+    "outcomes": [
+     "Students should be able to demonstrate an awareness of the main components of dance at an advance level: flexibility, balance, coordination, stamina, core     strength, agility, timing, phrasing, expression and performance presences",
+     "Students should be able to use advance ballet terminology and analyze  dance movement",
+     "Students should be able to perform movement and patterns that incorporate the three major components of ballet: technique, turnout and strength"
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "PHYS 101L",
+   "before": {
+    "fingerprint": "3826794be46f8fe3bccf2fd41d1ed91b",
+    "outcomes": [
+     "Demonstrate proficiency in construction and assemble of",
+     "experimental apparatuses",
+     "Conduct and analyze measurements of physical phenomena.",
+     "Assess experimental uncertainty and make meaningful comparisons",
+     "between experiment and theory."
+    ]
+   },
+   "after": {
+    "fingerprint": "1f22442b874a2596e48a113e18950898",
+    "outcomes": [
+     "Demonstrate proficiency in construction and assemble of experimental apparatuses",
+     "Conduct and analyze measurements of physical phenomena.",
+     "Assess experimental uncertainty and make meaningful comparisons between experiment and theory."
+    ]
+   },
+   "joined_lines": 2
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "SOC 109",
+   "before": {
+    "fingerprint": "53b308dce9af1d82625d0f32b3c48fe5",
+    "outcomes": [
+     "SOC109 SLO1 - Explain and apply the major sociological perspectives to social problems.",
+     "SOC109 SLO2 - Identify and explain the social context and conditions in which social problems arise.",
+     "SOC109 SLO3 - Examine and evaluate a range of sources for information about social problems and propose",
+     "possible solutions.",
+     "SOC109 SLO4 - Explain and discuss social problems in classroom and small group exercises."
+    ]
+   },
+   "after": {
+    "fingerprint": "873c07b72cbb2a58ae340b2e58dff0fc",
+    "outcomes": [
+     "SOC109 SLO1 - Explain and apply the major sociological perspectives to social problems.",
+     "SOC109 SLO2 - Identify and explain the social context and conditions in which social problems arise.",
+     "SOC109 SLO3 - Examine and evaluate a range of sources for information about social problems and propose possible solutions.",
+     "SOC109 SLO4 - Explain and discuss social problems in classroom and small group exercises."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "SOC 115",
+   "before": {
+    "fingerprint": "4086334ad58d54dfb101081b4867cc8a",
+    "outcomes": [
+     "SOC115 SLO1 - Describe the major methods used by sociologists to research social life, including the",
+     "strengths and weaknesses of each.",
+     "SOC115 SLO2 - Explain the methodology behind different kinds of research as presented in the news",
+     "and encountered in everyday life.",
+     "SOC115 SLO3 - Analyze the role that researcher's biography and method have on the data they gather",
+     "and the conclusions they draw.",
+     "SOC115 SLO4 - Perform the basic tasks needed to conduct both qualitative and quantitative research.",
+     "SOC115 SLO5 - Present and discuss sociological ideas in classroom and small group settings."
+    ]
+   },
+   "after": {
+    "fingerprint": "8c13e6c1cb6f2525b1437dd9729825df",
+    "outcomes": [
+     "SOC115 SLO1 - Describe the major methods used by sociologists to research social life, including the strengths and weaknesses of each.",
+     "SOC115 SLO2 - Explain the methodology behind different kinds of research as presented in the news and encountered in everyday life.",
+     "SOC115 SLO3 - Analyze the role that researcher's biography and method have on the data they gather and the conclusions they draw.",
+     "SOC115 SLO4 - Perform the basic tasks needed to conduct both qualitative and quantitative research.",
+     "SOC115 SLO5 - Present and discuss sociological ideas in classroom and small group settings."
+    ]
+   },
+   "joined_lines": 3
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "SOC 118",
+   "before": {
+    "fingerprint": "d25fcdfc78470243fd107b99c73bfd2d",
+    "outcomes": [
+     "SOC118 SLO1 Describe the economic and political forces that shape the media.",
+     "SOC118 SLO2 Discuss the professional roles and norms of individuals working in the media.",
+     "SOC118 SLO3 Analyze the ideological content of media messages and its influence on the individual and",
+     "society.",
+     "SOC101 SLO4 Explain how audiences interact with the media.",
+     "SOC101 SLO5 Describe new media technologies and their impact on global society."
+    ]
+   },
+   "after": {
+    "fingerprint": "06dc580a257960f8b3e74487c588b11d",
+    "outcomes": [
+     "SOC118 SLO1 Describe the economic and political forces that shape the media.",
+     "SOC118 SLO2 Discuss the professional roles and norms of individuals working in the media.",
+     "SOC118 SLO3 Analyze the ideological content of media messages and its influence on the individual and society.",
+     "SOC101 SLO4 Explain how audiences interact with the media.",
+     "SOC101 SLO5 Describe new media technologies and their impact on global society."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "Santa Barbara City College",
+   "read_run": 48525689418,
+   "course_code": "SOC 127",
+   "before": {
+    "fingerprint": "8754ba5947dacd2bf1107f784e7dd572",
+    "outcomes": [
+     "SOC127 SLO1 - Explain the history of women in U.S. society and describe current issues related to",
+     "political, economic, and social contexts.",
+     "SOC127 SLO2 - Identify, analyze, synthesize and apply critically the perspectives, theories and concepts",
+     "of Women’s Studies.",
+     "SOC127 SLO3 - Identify, recognize and apply the essential terminology of Women’s Studies."
+    ]
+   },
+   "after": {
+    "fingerprint": "c5da807d6ddd0b6a279ccfe5a489bf98",
+    "outcomes": [
+     "SOC127 SLO1 - Explain the history of women in U.S. society and describe current issues related to political, economic, and social contexts.",
+     "SOC127 SLO2 - Identify, analyze, synthesize and apply critically the perspectives, theories and concepts of Women’s Studies.",
+     "SOC127 SLO3 - Identify, recognize and apply the essential terminology of Women’s Studies."
+    ]
+   },
+   "joined_lines": 2
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "AJ 014",
+   "before": {
+    "fingerprint": "d186300fb2cfe58cde8d0baa67c690dd",
+    "outcomes": [
+     "Explain the difference in responsibilities among state police, state highway patrols, municipal police, special district police, sheriff’s departments, and the federal law enforcement agencies.",
+     "Analyze specific aspects of \"Community Policing\" that may be responsible for the reduction of crime.",
+     "Explain hiring qualifications and the employment process through research of federal, state, and local police agencies.",
+     "Compare and contrast traditional policing and alternative policing strategies.",
+     "Identify different forms of police corruption and summarize those internal and external processes that may",
+     "be used to control abuses by law enforcement personnel."
+    ]
+   },
+   "after": {
+    "fingerprint": "d91fedfc760eab5046c985ffefc8ca28",
+    "outcomes": [
+     "Explain the difference in responsibilities among state police, state highway patrols, municipal police, special district police, sheriff’s departments, and the federal law enforcement agencies.",
+     "Analyze specific aspects of \"Community Policing\" that may be responsible for the reduction of crime.",
+     "Explain hiring qualifications and the employment process through research of federal, state, and local police agencies.",
+     "Compare and contrast traditional policing and alternative policing strategies.",
+     "Identify different forms of police corruption and summarize those internal and external processes that may be used to control abuses by law enforcement personnel."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "AJ 110",
+   "before": {
+    "fingerprint": "b5b7d1657fa8f717f807370ed1c5682f",
+    "outcomes": [
+     "Identify common types of psychoactive drugs and classify them as stimulants, depressants, opioids or",
+     "hallucinogens.",
+     "Examine the relationship between drug taking behavior and crime and violence.",
+     "Describe common methods of use and routes of drug transmission in the body.",
+     "Explain the role of law enforcement in relationship to drug use and abuse as a public health issue.",
+     "Analyze the evolution of drug policy."
+    ]
+   },
+   "after": {
+    "fingerprint": "65956fd63e4b9b048cdae3c7dd1650ab",
+    "outcomes": [
+     "Identify common types of psychoactive drugs and classify them as stimulants, depressants, opioids or hallucinogens.",
+     "Examine the relationship between drug taking behavior and crime and violence.",
+     "Describe common methods of use and routes of drug transmission in the body.",
+     "Explain the role of law enforcement in relationship to drug use and abuse as a public health issue.",
+     "Analyze the evolution of drug policy."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "AJ 111",
+   "before": {
+    "fingerprint": "137c7981913d74b926f1caff0fb18b05",
+    "outcomes": [
+     "Explain the history of the juvenile justice system and due process rights of juveniles.",
+     "Compare and contrast the major theories of juvenile crime causation and delinquency.",
+     "Identify specific California statutes and juvenile eligibility for court and correction transfers based on crime",
+     "type and seriousness of offense.",
+     "Critically analyze and describe the juvenile justice system and its context in the criminal justice system.",
+     "Critically distinguish between delinquency, status offenses, and dependency."
+    ]
+   },
+   "after": {
+    "fingerprint": "c0255b3796c14bba32caff2c282a0187",
+    "outcomes": [
+     "Explain the history of the juvenile justice system and due process rights of juveniles.",
+     "Compare and contrast the major theories of juvenile crime causation and delinquency.",
+     "Identify specific California statutes and juvenile eligibility for court and correction transfers based on crime type and seriousness of offense.",
+     "Critically analyze and describe the juvenile justice system and its context in the criminal justice system.",
+     "Critically distinguish between delinquency, status offenses, and dependency."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "ART 040",
+   "before": {
+    "fingerprint": "b6eb1e43031edffd303bd190e39f0126",
+    "outcomes": [
+     "Develop aesthetic sensibilities and personal modes of expression in ceramic sculpture using analytical and technical exploration.",
+     "Explain proper use of materials and tools, observe recommended health and safety practices, and",
+     "demonstrate the ability to work cooperatively with others in a studio setting.",
+     "Critique, in oral and written form, a ceramic sculpture, evaluating the relationship among subject, form, and content.",
+     "Recognize and refer to universal and historical concepts expressed in ceramic sculpture from diverse cultures and appreciate a variety of perspectives and points of view.",
+     "Demonstrate proficiency in ceramic construction techniques and skillfully design, construct and present artwork."
+    ]
+   },
+   "after": {
+    "fingerprint": "1b59de6ce9a6290a820ee499d11a15dc",
+    "outcomes": [
+     "Develop aesthetic sensibilities and personal modes of expression in ceramic sculpture using analytical and technical exploration.",
+     "Explain proper use of materials and tools, observe recommended health and safety practices, and demonstrate the ability to work cooperatively with others in a studio setting.",
+     "Critique, in oral and written form, a ceramic sculpture, evaluating the relationship among subject, form, and content.",
+     "Recognize and refer to universal and historical concepts expressed in ceramic sculpture from diverse cultures and appreciate a variety of perspectives and points of view.",
+     "Demonstrate proficiency in ceramic construction techniques and skillfully design, construct and present artwork."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "ART 046B",
+   "before": {
+    "fingerprint": "b76dd74d02c83da26b54cb68040376fc",
+    "outcomes": [
+     "Interpret ceramic projects using analytical and technical exploration.",
+     "Recognize and refer to historic motifs and influences expressed through the ceramic medium from",
+     "diverse cultures and time periods.",
+     "Demonstrate intermediate level ceramic construction skills and surface applications.",
+     "Critique ceramic works using appropriate terminology to evaluate forms, design process, and design elements and principles.",
+     "Identify and use appropriate health and safety practices in kiln and glaze room.",
+     "Describe the properties of ceramic materials."
+    ]
+   },
+   "after": {
+    "fingerprint": "30f2c9d38d00e52659283d7137825fb3",
+    "outcomes": [
+     "Interpret ceramic projects using analytical and technical exploration.",
+     "Recognize and refer to historic motifs and influences expressed through the ceramic medium from diverse cultures and time periods.",
+     "Demonstrate intermediate level ceramic construction skills and surface applications.",
+     "Critique ceramic works using appropriate terminology to evaluate forms, design process, and design elements and principles.",
+     "Identify and use appropriate health and safety practices in kiln and glaze room.",
+     "Describe the properties of ceramic materials."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "BIOL 004A",
+   "before": {
+    "fingerprint": "ad3367d320cbc85215247e207ab272af",
+    "outcomes": [
+     "Describe, illustrate, and compare",
+     "prokaryotic and eukaryotic cell form and function,",
+     "plant and animal bioenergetics,",
+     "types of cell reproduction, and",
+     "Mendelian, chromosomal, and elementary molecular genetics.",
+     "Use the scientific method to formulate and evaluate hypotheses.",
+     "Utilize scientific instrumentation to measure experimental outcomes.",
+     "Collect, analyze, and present biological data."
+    ]
+   },
+   "after": {
+    "fingerprint": "5923e89ce9eeced95f375adbf117bac9",
+    "outcomes": [
+     "Describe, illustrate, and compare",
+     "prokaryotic and eukaryotic cell form and function, plant and animal bioenergetics, types of cell reproduction, and",
+     "Mendelian, chromosomal, and elementary molecular genetics.",
+     "Use the scientific method to formulate and evaluate hypotheses.",
+     "Utilize scientific instrumentation to measure experimental outcomes.",
+     "Collect, analyze, and present biological data."
+    ]
+   },
+   "joined_lines": 2
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "BUS 138",
+   "before": {
+    "fingerprint": "36a89d001c974389f57f41fdce237911",
+    "outcomes": [
+     "Explain the relationship between current career coursework and related work situations. (#8B);",
+     "Explain the relationship between educational experiences and eventual career goals. (#8B);",
+     "Demonstrate knowledge and workplace success skills acquired at the work-site which extend beyond",
+     "those addressed in a regular class setting. (#8D);",
+     "Demonstrate understanding of workplace success skills which are directly to the work experience",
+     "situation. (#8E);",
+     "Apply critical thinking skills by:",
+     "Analyzing and describing personal and career learning processes and skills acquisition in relation to",
+     "a work-site setting. (all);",
+     "Developing measurable work experience objectives, evaluating and documenting results against",
+     "initial expectations. (#8D);",
+     "Analyzing work activities at work-site and determining areas of career knowledge and skills which",
+     "need further growth and development. (all);",
+     "Analyzing relationships between classroom-acquired learning and career-related success skills and",
+     "activities at the work-site (all);",
+     "Understand the function of the department or position within the organization setting of the work",
+     "experience site. (#8G);",
+     "Keep a written weekly work experience journal which demonstrates college-level writing skills and",
+     "adequate computer application. (all);",
+     "Prepare a resume and letter of application for a career-related position. (#8K and L)."
+    ]
+   },
+   "after": {
+    "fingerprint": "00d3f44b51d01cffa9c23286b803bd4f",
+    "outcomes": [
+     "Explain the relationship between current career coursework and related work situations. (#8B);",
+     "Explain the relationship between educational experiences and eventual career goals. (#8B);",
+     "Demonstrate knowledge and workplace success skills acquired at the work-site which extend beyond those addressed in a regular class setting. (#8D);",
+     "Demonstrate understanding of workplace success skills which are directly to the work experience situation. (#8E);",
+     "Apply critical thinking skills by:",
+     "Analyzing and describing personal and career learning processes and skills acquisition in relation to a work-site setting. (all);",
+     "Developing measurable work experience objectives, evaluating and documenting results against initial expectations. (#8D);",
+     "Analyzing work activities at work-site and determining areas of career knowledge and skills which need further growth and development. (all);",
+     "Analyzing relationships between classroom-acquired learning and career-related success skills and activities at the work-site (all);",
+     "Understand the function of the department or position within the organization setting of the work experience site. (#8G);",
+     "Keep a written weekly work experience journal which demonstrates college-level writing skills and adequate computer application. (all);",
+     "Prepare a resume and letter of application for a career-related position. (#8K and L)."
+    ]
+   },
+   "joined_lines": 8
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "CGID 006",
+   "before": {
+    "fingerprint": "2aa1b4b98f73e167656aee887378269b",
+    "outcomes": [
+     "Create motion graphics and multimedia projects utilizing intermediate and advanced level skills",
+     "in motion design.",
+     "Produce media content combining graphics, animation, storytelling concepts and visual",
+     "communication skills.",
+     "Demonstrate audio and cinematic techniques using advanced level tools and skills.",
+     "Apply the principles of animation to create projects with real-world timing, weight, and appeal."
+    ]
+   },
+   "after": {
+    "fingerprint": "a045f26c63ffb1cc9ffe3d9a96ecb9c3",
+    "outcomes": [
+     "Create motion graphics and multimedia projects utilizing intermediate and advanced level skills in motion design.",
+     "Produce media content combining graphics, animation, storytelling concepts and visual communication skills.",
+     "Demonstrate audio and cinematic techniques using advanced level tools and skills.",
+     "Apply the principles of animation to create projects with real-world timing, weight, and appeal."
+    ]
+   },
+   "joined_lines": 2
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "CGID 023",
+   "before": {
+    "fingerprint": "bba443351aecfbfee2ff9d0a199bdd5e",
+    "outcomes": [
+     "Utilize industry standard 3D production software such as Maya, to model 3D objects, adhering to",
+     "current industry standards and practices.",
+     "Demonstrate the 3D production pipeline including pre-production, production and",
+     "delivery of assets.",
+     "Create supportive assets through the use of additional software such as Adobe Creative Suite.",
+     "Develop a polished portfolio or showreel demonstrating 3D modeling skills."
+    ]
+   },
+   "after": {
+    "fingerprint": "51092da3f9f54fae6e9f61fa7facaf3a",
+    "outcomes": [
+     "Utilize industry standard 3D production software such as Maya, to model 3D objects, adhering to current industry standards and practices.",
+     "Demonstrate the 3D production pipeline including pre-production, production and delivery of assets.",
+     "Create supportive assets through the use of additional software such as Adobe Creative Suite.",
+     "Develop a polished portfolio or showreel demonstrating 3D modeling skills."
+    ]
+   },
+   "joined_lines": 2
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "CHEM 032A",
+   "before": {
+    "fingerprint": "c3839f0ffe4c7614fbaad21275105c1c",
+    "outcomes": [
+     "Apply safety rules and regulations to safely conduct laboratory operations.",
+     "Identify, name, and classify elements and compounds and differentiate between ionic and covalent",
+     "compounds and write their chemical formula and names.",
+     "Compare and contrast the three states of matter (e.g. gas, liquid, solid).",
+     "Predict properties of matter.",
+     "Recognize various types of chemical and nuclear transformations using balanced chemical equations.",
+     "Apply the metric system of unit conversions to solve problems using the factor labeling method."
+    ]
+   },
+   "after": {
+    "fingerprint": "f6c4cfcef241eb62374ed774241c4861",
+    "outcomes": [
+     "Apply safety rules and regulations to safely conduct laboratory operations.",
+     "Identify, name, and classify elements and compounds and differentiate between ionic and covalent compounds and write their chemical formula and names.",
+     "Compare and contrast the three states of matter (e.g. gas, liquid, solid).",
+     "Predict properties of matter.",
+     "Recognize various types of chemical and nuclear transformations using balanced chemical equations.",
+     "Apply the metric system of unit conversions to solve problems using the factor labeling method."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "CHEM 032B",
+   "before": {
+    "fingerprint": "c22d53f5ade92558377f8a1aeebd89d4",
+    "outcomes": [
+     "Explain the concepts of isomerism and resonance and describe their importance in organic chemistry.",
+     "Recognize, interpret, and write simple organic reactions and mechanisms, and predict their products.",
+     "Interpret MSDS (Material Safety Data Sheets) and conduct safe laboratory procedures according to",
+     "guidelines published by the American Chemical Society.",
+     "Differentiate and analyze stereoisomers using structural, spatial, and chemical properties.",
+     "Analyze and predict acid–base behavior using chemical principles.",
+     "Draw, name, and differentiate structures containing basic functional groups as they appear in an organic structure. Relate the chemical and physical properties of compounds containing these functional groups with its structure and/or function.",
+     "Compare and contrast the processes of DNA replication and transcription, RNA translation, and protein synthesis."
+    ]
+   },
+   "after": {
+    "fingerprint": "41668e8f75170f431aacb17a0c1c2070",
+    "outcomes": [
+     "Explain the concepts of isomerism and resonance and describe their importance in organic chemistry.",
+     "Recognize, interpret, and write simple organic reactions and mechanisms, and predict their products.",
+     "Interpret MSDS (Material Safety Data Sheets) and conduct safe laboratory procedures according to guidelines published by the American Chemical Society.",
+     "Differentiate and analyze stereoisomers using structural, spatial, and chemical properties.",
+     "Analyze and predict acid–base behavior using chemical principles.",
+     "Draw, name, and differentiate structures containing basic functional groups as they appear in an organic structure. Relate the chemical and physical properties of compounds containing these functional groups with its structure and/or function.",
+     "Compare and contrast the processes of DNA replication and transcription, RNA translation, and protein synthesis."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "CHEM 065",
+   "before": {
+    "fingerprint": "2ef64b0a1a61b97e2f516833e0208358",
+    "outcomes": [
+     "Evaluate and represent laboratory data using statistical analysis in terms of accuracy and precision.",
+     "Analyze chemical samples according to the theory of gravimetric and volumetric analysis; perform various volumetric titrations such as acid-base, complexometric, and redox using the appropriate glassware and instruments.",
+     "Explain the principles of electrochemical cells, both voltaic and electrolytic, and apply Nernst equation to",
+     "practical laboratory experiments.",
+     "Describe the principle of spectroscopy and use spectrometers such as FTIR and UV-Visible instruments",
+     "to perform spectroscopic measurements.",
+     "Demonstrate the principles of separation techniques and use equipment to perform separation experiments such as Gas-Liquid Chromatography and HPLC."
+    ]
+   },
+   "after": {
+    "fingerprint": "ba7377ef1790818cb5f35809aed627da",
+    "outcomes": [
+     "Evaluate and represent laboratory data using statistical analysis in terms of accuracy and precision.",
+     "Analyze chemical samples according to the theory of gravimetric and volumetric analysis; perform various volumetric titrations such as acid-base, complexometric, and redox using the appropriate glassware and instruments.",
+     "Explain the principles of electrochemical cells, both voltaic and electrolytic, and apply Nernst equation to practical laboratory experiments.",
+     "Describe the principle of spectroscopy and use spectrometers such as FTIR and UV-Visible instruments to perform spectroscopic measurements.",
+     "Demonstrate the principles of separation techniques and use equipment to perform separation experiments such as Gas-Liquid Chromatography and HPLC."
+    ]
+   },
+   "joined_lines": 2
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "CIS 017B",
+   "before": {
+    "fingerprint": "2834382c5d55d944f7aac55f8053b80f",
+    "outcomes": [
+     "Identify and describe the proper configuration for Windows Server printing, Windows Server",
+     "environment, and data storage.",
+     "Compare Windows Server full and core options.",
+     "Demonstrate deployment of Internet Information Services (IIS) and Certificate of Authority (CA).",
+     "Install and configure Windows Server."
+    ]
+   },
+   "after": {
+    "fingerprint": "c25236e6bf4108ba8dc230c8c12f2007",
+    "outcomes": [
+     "Identify and describe the proper configuration for Windows Server printing, Windows Server environment, and data storage.",
+     "Compare Windows Server full and core options.",
+     "Demonstrate deployment of Internet Information Services (IIS) and Certificate of Authority (CA).",
+     "Install and configure Windows Server."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "CIS 022",
+   "before": {
+    "fingerprint": "0c3d12d0bb2ada3a1d1caebb76dbcf50",
+    "outcomes": [
+     "Compare Interactive and Static SQL procedures and illustrate their usage.",
+     "Describe and differentiate Front-End and Back-End internet databases in use today.",
+     "Describe and list the steps to normalize a database and explain why normalization is important.",
+     "Demonstrate using SQL and Stored Procedures to implement a relational database.",
+     "Contrast and compare physical and logical Database Models.",
+     "Describe and differentiate tables, buffer pools, and recovery methods along with Connect and Prep",
+     "processes that are unique to relational databases."
+    ]
+   },
+   "after": {
+    "fingerprint": "74e4be9ceb62c99dd5651205a4199aa7",
+    "outcomes": [
+     "Compare Interactive and Static SQL procedures and illustrate their usage.",
+     "Describe and differentiate Front-End and Back-End internet databases in use today.",
+     "Describe and list the steps to normalize a database and explain why normalization is important.",
+     "Demonstrate using SQL and Stored Procedures to implement a relational database.",
+     "Contrast and compare physical and logical Database Models.",
+     "Describe and differentiate tables, buffer pools, and recovery methods along with Connect and Prep processes that are unique to relational databases."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "CIS 041",
+   "before": {
+    "fingerprint": "4a57ce39f9d2c1eec035fc553b7d6821",
+    "outcomes": [
+     "Utilize appropriate computer terminology.",
+     "Identify various components of an information system (hardware and software).",
+     "Differentiate system software from application software.",
+     "Utilize application software such as word processing, spreadsheets, database, and presentation",
+     "graphics.",
+     "Develop simple computer programs using a programming language.",
+     "Illustrate computer number coding systems.",
+     "Describe the societal and privacy issues of information systems.",
+     "Demonstrate the ability to problem solve and troubleshoot common computer problems related to word",
+     "processing, spreadsheets, database, presentation graphics and the Internet."
+    ]
+   },
+   "after": {
+    "fingerprint": "e90a967418a73dd1492c16b02f3c153f",
+    "outcomes": [
+     "Utilize appropriate computer terminology.",
+     "Identify various components of an information system (hardware and software).",
+     "Differentiate system software from application software.",
+     "Utilize application software such as word processing, spreadsheets, database, and presentation graphics.",
+     "Develop simple computer programs using a programming language.",
+     "Illustrate computer number coding systems.",
+     "Describe the societal and privacy issues of information systems.",
+     "Demonstrate the ability to problem solve and troubleshoot common computer problems related to word processing, spreadsheets, database, presentation graphics and the Internet."
+    ]
+   },
+   "joined_lines": 2
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "CIS 059",
+   "before": {
+    "fingerprint": "7b99211ab4dd566812eb7f5fd10e35a4",
+    "outcomes": [
+     "Design class definitions used to instantiate objects incorporating data attributes and class methods that",
+     "are used to define components in Object Oriented Programming.",
+     "Differentiate programs into modules using design abstraction and abstract data types (ADT).",
+     "Create functions with different return types as well as different and optional input arguments.",
+     "Implement solutions using overloaded and overridden functions with different parameter signatures.",
+     "Design inherited and derived classes from more generic base classes.",
+     "Create dynamic objects that are instantiated during run-time and develop solutions using polymorphism."
+    ]
+   },
+   "after": {
+    "fingerprint": "5ccdb32407765087bcb60c40fb87f659",
+    "outcomes": [
+     "Design class definitions used to instantiate objects incorporating data attributes and class methods that are used to define components in Object Oriented Programming.",
+     "Differentiate programs into modules using design abstraction and abstract data types (ADT).",
+     "Create functions with different return types as well as different and optional input arguments.",
+     "Implement solutions using overloaded and overridden functions with different parameter signatures.",
+     "Design inherited and derived classes from more generic base classes.",
+     "Create dynamic objects that are instantiated during run-time and develop solutions using polymorphism."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "CNSTR 105",
+   "before": {
+    "fingerprint": "8d674d7f299380d8e3763f6bd3f7461e",
+    "outcomes": [
+     "Utilize different types of Portland cement, various additives, mixing, placing, curing, and testing in",
+     "concrete formulation, including energy efficient alternatives.",
+     "Interpret and analyze topographical plot plans and read engineering rods.",
+     "Estimate amount of concrete for a given set of concrete footings."
+    ]
+   },
+   "after": {
+    "fingerprint": "48cc83146cfab1ce3ee7acf649ca0194",
+    "outcomes": [
+     "Utilize different types of Portland cement, various additives, mixing, placing, curing, and testing in concrete formulation, including energy efficient alternatives.",
+     "Interpret and analyze topographical plot plans and read engineering rods.",
+     "Estimate amount of concrete for a given set of concrete footings."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "DENT 161",
+   "before": {
+    "fingerprint": "96993c6eb5e7627c35911aead3454446",
+    "outcomes": [
+     "Demonstrate and explain the proper use of radiation safety devices, methods, and infection control procedures used to protect the operator,",
+     "dental team, and patient.",
+     "Identify and explain the anatomical structures of the teeth and oral cavity and recognize common dental pathologies, and existing restorations on a radiographic image.",
+     "Demonstrate the required clinical experiences consisting of at least three full-mouth intraoral radiographic series following the established diagnostic criteria without exceeding three re-exposure per series.",
+     "Explain and demonstrate coronal polishing procedures utilizing the correct instrumentation, sequence, and patient management techniques, while following infection control protocols.",
+     "Practice clinical proficiency by safely and effectively performing coronal polishing on the required clinical patients, as evaluated through written and oral assessments.",
+     "Explain the protocols of assisting with dental emergencies by accurately describing assessment, equipment use, communication, documentation, and patient care support."
+    ]
+   },
+   "after": {
+    "fingerprint": "bec898c9a676766683eb93e4ef2982d7",
+    "outcomes": [
+     "Demonstrate and explain the proper use of radiation safety devices, methods, and infection control procedures used to protect the operator, dental team, and patient.",
+     "Identify and explain the anatomical structures of the teeth and oral cavity and recognize common dental pathologies, and existing restorations on a radiographic image.",
+     "Demonstrate the required clinical experiences consisting of at least three full-mouth intraoral radiographic series following the established diagnostic criteria without exceeding three re-exposure per series.",
+     "Explain and demonstrate coronal polishing procedures utilizing the correct instrumentation, sequence, and patient management techniques, while following infection control protocols.",
+     "Practice clinical proficiency by safely and effectively performing coronal polishing on the required clinical patients, as evaluated through written and oral assessments.",
+     "Explain the protocols of assisting with dental emergencies by accurately describing assessment, equipment use, communication, documentation, and patient care support."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "ENGL C1001",
+   "before": {
+    "fingerprint": "6ba7acd183c2d5ee1a3d207bb159c29c",
+    "outcomes": [
+     "Define, recognize, and utilize forms of critical reasoning, including deductive and inductive",
+     "reasoning, in a variety of rhetorical contexts.",
+     "Reflect critically on one’s own thought processes to identify and avoid cognitive biases and",
+     "common fallacies of language and thought.",
+     "Employ critical reading and research strategies to locate and evaluate complex texts",
+     "representative of diverse experiences, perspectives, and forms of authority.",
+     "Evaluate and document evidence to construct arguments in a variety of rhetorical",
+     "situations, distinguishing knowledge from belief and fact from judgment.",
+     "Draft written arguments to respond appropriately to texts, with attention to intended",
+     "audience, purpose, and social context, and revise for clarity, cogency, persuasiveness, and",
+     "soundness.",
+     "Read and respond critically to various college-level readings in diverse cultural and historical contexts, distinguishing between fact and opinion, literal and inferential meanings, and warranted and unwarranted assumptions from available data.",
+     "Identify and evaluate claims, frames of reference, stated and unstated premises, conclusions, authority, and common logical fallacies in reasoning and argument.",
+     "Evaluate diction and language, recognizing denotative, connotative, and rhetorical uses of language and exploring literary devices such as irony, overstatement, and paradox.",
+     "Research a problem and propose a solution, in correct academic prose at transfer level, assessing the credibility of, and accurately citing, outside sources.",
+     "Compose thesis-driven arguments to suit a variety of rhetorical situations, including interpretation, evaluation, and analysis, and support them with a variety of appropriate textual evidence and examples"
+    ]
+   },
+   "after": {
+    "fingerprint": "aedab163dcaf88ab222b8d9fe2239af4",
+    "outcomes": [
+     "Define, recognize, and utilize forms of critical reasoning, including deductive and inductive reasoning, in a variety of rhetorical contexts.",
+     "Reflect critically on one’s own thought processes to identify and avoid cognitive biases and common fallacies of language and thought.",
+     "Employ critical reading and research strategies to locate and evaluate complex texts representative of diverse experiences, perspectives, and forms of authority.",
+     "Evaluate and document evidence to construct arguments in a variety of rhetorical situations, distinguishing knowledge from belief and fact from judgment.",
+     "Draft written arguments to respond appropriately to texts, with attention to intended audience, purpose, and social context, and revise for clarity, cogency, persuasiveness, and soundness.",
+     "Read and respond critically to various college-level readings in diverse cultural and historical contexts, distinguishing between fact and opinion, literal and inferential meanings, and warranted and unwarranted assumptions from available data.",
+     "Identify and evaluate claims, frames of reference, stated and unstated premises, conclusions, authority, and common logical fallacies in reasoning and argument.",
+     "Evaluate diction and language, recognizing denotative, connotative, and rhetorical uses of language and exploring literary devices such as irony, overstatement, and paradox.",
+     "Research a problem and propose a solution, in correct academic prose at transfer level, assessing the credibility of, and accurately citing, outside sources.",
+     "Compose thesis-driven arguments to suit a variety of rhetorical situations, including interpretation, evaluation, and analysis, and support them with a variety of appropriate textual evidence and examples"
+    ]
+   },
+   "joined_lines": 6
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "ETH 026",
+   "before": {
+    "fingerprint": "f90af04640a895024801dfd9e047c14d",
+    "outcomes": [
+     "Analyze the effects of the historical perspectives of Vietnamese patriarchy on Vietnamese women in the United States",
+     "Compare and contrast sex discrimination, past and present, in Vietnam and the United States",
+     "Identity and explain issues of Vietnamese-American women including sexual orientation, the changing",
+     "roles of Vietnamese-American women in the family and within society",
+     "Examine the contributions of Vietnamese-American women to United States institutions"
+    ]
+   },
+   "after": {
+    "fingerprint": "7d6fe2032bfd7390a11a7e0d7b931a93",
+    "outcomes": [
+     "Analyze the effects of the historical perspectives of Vietnamese patriarchy on Vietnamese women in the United States",
+     "Compare and contrast sex discrimination, past and present, in Vietnam and the United States",
+     "Identity and explain issues of Vietnamese-American women including sexual orientation, the changing roles of Vietnamese-American women in the family and within society",
+     "Examine the contributions of Vietnamese-American women to United States institutions"
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "HIST 010A",
+   "before": {
+    "fingerprint": "aafe64e1a44657694c50459d0ad059f9",
+    "outcomes": [
+     "Relate and apply the ideas, views and beliefs of the past to contemporary ideas, views and beliefs.",
+     "Articulate and assess the influential ideas and thoughts from significant men and women of the ancient,",
+     "medieval and early modern period.",
+     "Appraise the respective contributions of major social, religious, and cultural groups to the development",
+     "of western culture.",
+     "Interpret primary and secondary sources and to compose an argument which uses them, as appropriate, for support.",
+     "Explain the historical significance of major discoveries, inventions, and scientific achievements.",
+     "Explain the historical significance in art, architecture, and literature."
+    ]
+   },
+   "after": {
+    "fingerprint": "583f94d32232cf357bc9c9e79ce1d050",
+    "outcomes": [
+     "Relate and apply the ideas, views and beliefs of the past to contemporary ideas, views and beliefs.",
+     "Articulate and assess the influential ideas and thoughts from significant men and women of the ancient, medieval and early modern period.",
+     "Appraise the respective contributions of major social, religious, and cultural groups to the development of western culture.",
+     "Interpret primary and secondary sources and to compose an argument which uses them, as appropriate, for support.",
+     "Explain the historical significance of major discoveries, inventions, and scientific achievements.",
+     "Explain the historical significance in art, architecture, and literature."
+    ]
+   },
+   "joined_lines": 2
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "HIST 010B",
+   "before": {
+    "fingerprint": "fbb00c314cd1b43078f49f7742516218",
+    "outcomes": [
+     "Compare, evaluate and assess the events, ideas and influences of early modern and modern civilization",
+     "on subsequent historical developments.",
+     "Analyze primary and secondary sources and to compose an argument which uses them, as appropriate, for support.",
+     "Analyze Western Civilization through multiple analytical categories such as race, class, gender and ethnicity.",
+     "Analyze the social and economic organization in the western world and explain their historical significance.",
+     "Explain the historical significance of major discoveries, inventions, and scientific achievements.",
+     "Explain the historical significance of cultural developments such as art, music, architecture, literature and religion."
+    ]
+   },
+   "after": {
+    "fingerprint": "b71795b88ba9a4301ed6624cc6ddfa54",
+    "outcomes": [
+     "Compare, evaluate and assess the events, ideas and influences of early modern and modern civilization on subsequent historical developments.",
+     "Analyze primary and secondary sources and to compose an argument which uses them, as appropriate, for support.",
+     "Analyze Western Civilization through multiple analytical categories such as race, class, gender and ethnicity.",
+     "Analyze the social and economic organization in the western world and explain their historical significance.",
+     "Explain the historical significance of major discoveries, inventions, and scientific achievements.",
+     "Explain the historical significance of cultural developments such as art, music, architecture, literature and religion."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "HSCI 008",
+   "before": {
+    "fingerprint": "972fab2d933028415ca1b298edaaa7f3",
+    "outcomes": [
+     "Analyze complex medical terminology and divide terms into component parts by separating both",
+     "complicated and simple terms into understandable word elements.",
+     "Apply medical terminology to identify the structural organization of the body including body systems, body cavities, abdominopelvic regions and quadrants, positional and directional terms, and planes of the body.",
+     "Utilize basic medical terminology when communicating with healthcare professionals.",
+     "Analyze, pronounce, and spell common medical terminologies related to the structure and function of the human body.",
+     "Articulate commonly used laboratory tests, diagnostics and treatment procedures for major body systems."
+    ]
+   },
+   "after": {
+    "fingerprint": "9a9e0d793e1fa4688a309cc054058a26",
+    "outcomes": [
+     "Analyze complex medical terminology and divide terms into component parts by separating both complicated and simple terms into understandable word elements.",
+     "Apply medical terminology to identify the structural organization of the body including body systems, body cavities, abdominopelvic regions and quadrants, positional and directional terms, and planes of the body.",
+     "Utilize basic medical terminology when communicating with healthcare professionals.",
+     "Analyze, pronounce, and spell common medical terminologies related to the structure and function of the human body.",
+     "Articulate commonly used laboratory tests, diagnostics and treatment procedures for major body systems."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "HSCI 138",
+   "before": {
+    "fingerprint": "10fad3b9932bb3a195a206f160b412e1",
+    "outcomes": [
+     "Discuss your career path and workplace success skills acquired during your work-site placement.",
+     "Describe the function of the department or position within the organization setting of the work",
+     "experience site."
+    ]
+   },
+   "after": {
+    "fingerprint": "795d5bc0e806536746697e279d5b60a8",
+    "outcomes": [
+     "Discuss your career path and workplace success skills acquired during your work-site placement.",
+     "Describe the function of the department or position within the organization setting of the work experience site."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "HUMNT 001",
+   "before": {
+    "fingerprint": "7e08514f5eb3fa6b2688706669ca73b1",
+    "outcomes": [
+     "Apply basic interdisciplinary conceptual vocabulary to interpret visual and performing arts objects and",
+     "events in the four fields of visual art, music, dance, and theater.",
+     "Balance objective analysis with subjective response in formulating interpretations through recognition of",
+     "form, expression of feeling, description of structure, examination of contexts, synthesis of content, and",
+     "interpretation of meaning.",
+     "Interpret art objects in the artist's context and the perceiver's context."
+    ]
+   },
+   "after": {
+    "fingerprint": "7673dca1339d8a0d48d3f529a4e2af20",
+    "outcomes": [
+     "Apply basic interdisciplinary conceptual vocabulary to interpret visual and performing arts objects and events in the four fields of visual art, music, dance, and theater.",
+     "Balance objective analysis with subjective response in formulating interpretations through recognition of form, expression of feeling, description of structure, examination of contexts, synthesis of content, and interpretation of meaning.",
+     "Interpret art objects in the artist's context and the perceiver's context."
+    ]
+   },
+   "joined_lines": 3
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "HUMNT 002",
+   "before": {
+    "fingerprint": "f4abe8ac82812a07b6b7657b5e216da6",
+    "outcomes": [
+     "Identify and evaluate major authors and works in world literature from the 17th to the 21 st century.",
+     "Analyze recurring or disparate themes in world literature from the 17th to the 21st century.",
+     "Define and apply literary terms necessary for reading, discussing, comprehending, analyzing, and writing",
+     "about multiple genres in world literature.",
+     "Support an interpretation using textual evidence of a literary text."
+    ]
+   },
+   "after": {
+    "fingerprint": "04b8fe0a5d3725fc5dd86a9ec765700b",
+    "outcomes": [
+     "Identify and evaluate major authors and works in world literature from the 17th to the 21 st century.",
+     "Analyze recurring or disparate themes in world literature from the 17th to the 21st century.",
+     "Define and apply literary terms necessary for reading, discussing, comprehending, analyzing, and writing about multiple genres in world literature.",
+     "Support an interpretation using textual evidence of a literary text."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "HUMNT 003",
+   "before": {
+    "fingerprint": "4a6b88d61a2f1589719c94f9ab472249",
+    "outcomes": [
+     "Assess women's issues in politics, the military, sports, language, religion, fine arts, race, gender, sexuality,",
+     "reproduction, health, and class.",
+     "Identify and define women's work and illustrate the impact of globalization on work.",
+     "Appraise how the media presents images of women.",
+     "Analyze women’s struggles for power, justice, and access to resources.",
+     "Define and assess women's approaches to social change.",
+     "Analyze how gender intersects with other social identities.",
+     "Analyze how gender oppression intersects with other forms of oppression and systems of power.",
+     "Analyze the causes and effects of violence against women.",
+     "Analyze key concepts and different types of feminisms."
+    ]
+   },
+   "after": {
+    "fingerprint": "d94a86eb39321261129ce06cb21a844b",
+    "outcomes": [
+     "Assess women's issues in politics, the military, sports, language, religion, fine arts, race, gender, sexuality, reproduction, health, and class.",
+     "Identify and define women's work and illustrate the impact of globalization on work.",
+     "Appraise how the media presents images of women.",
+     "Analyze women’s struggles for power, justice, and access to resources.",
+     "Define and assess women's approaches to social change.",
+     "Analyze how gender intersects with other social identities.",
+     "Analyze how gender oppression intersects with other forms of oppression and systems of power.",
+     "Analyze the causes and effects of violence against women.",
+     "Analyze key concepts and different types of feminisms."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "JOURN 138",
+   "before": {
+    "fingerprint": "38da05426d2dd9d8187151e0c999c294",
+    "outcomes": [
+     "Explain the relationship between current career coursework and related work situations. (#8B);",
+     "Explain the relationship between educational experiences and eventual career goals. (#8B);",
+     "Demonstrate knowledge and workplace success skills acquired at the work-site which extend beyond those addressed in a regular class setting. (#8D);",
+     "Demonstrate understanding of workplace success skills which are directly to the work experience situation. (#8E);",
+     "Apply critical thinking skills by:",
+     "Analyzing and describing personal and career learning processes and skills acquisition in relation to a work-site setting. (all);",
+     "Developing measurable work experience objectives, evaluating and documenting results against initial expectations. (#8D);",
+     "Analyzing work activities at work-site and determining areas of career knowledge and skills which",
+     "need further growth and development. (all);",
+     "Analyzing relationships between classroom-acquired learning and career-related success skills and",
+     "activities at the work-site (all);",
+     "Understand the function of the department or position within the organization setting of the work",
+     "experience site. (#8G);",
+     "Keep a written weekly work experience journal which demonstrates college-level writing skills and",
+     "adequate computer application. (all);",
+     "Prepare a resume and letter of application for a career-related position. (#8K and L)."
+    ]
+   },
+   "after": {
+    "fingerprint": "00d3f44b51d01cffa9c23286b803bd4f",
+    "outcomes": [
+     "Explain the relationship between current career coursework and related work situations. (#8B);",
+     "Explain the relationship between educational experiences and eventual career goals. (#8B);",
+     "Demonstrate knowledge and workplace success skills acquired at the work-site which extend beyond those addressed in a regular class setting. (#8D);",
+     "Demonstrate understanding of workplace success skills which are directly to the work experience situation. (#8E);",
+     "Apply critical thinking skills by:",
+     "Analyzing and describing personal and career learning processes and skills acquisition in relation to a work-site setting. (all);",
+     "Developing measurable work experience objectives, evaluating and documenting results against initial expectations. (#8D);",
+     "Analyzing work activities at work-site and determining areas of career knowledge and skills which need further growth and development. (all);",
+     "Analyzing relationships between classroom-acquired learning and career-related success skills and activities at the work-site (all);",
+     "Understand the function of the department or position within the organization setting of the work experience site. (#8G);",
+     "Keep a written weekly work experience journal which demonstrates college-level writing skills and adequate computer application. (all);",
+     "Prepare a resume and letter of application for a career-related position. (#8K and L)."
+    ]
+   },
+   "joined_lines": 4
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "KINPE 012",
+   "before": {
+    "fingerprint": "b1d3f25b9049e048f17f813614b4c9f6",
+    "outcomes": [
+     "Explain the rules of basketball.",
+     "Demonstrate team and individual, offensive and defensive basketball techniques and strategies.",
+     "Demonstrate increased levels of physical conditioning from the beginning to the end of the course in a",
+     "progressive sequence."
+    ]
+   },
+   "after": {
+    "fingerprint": "c86ed66f97299bd0f9d3163c246fe625",
+    "outcomes": [
+     "Explain the rules of basketball.",
+     "Demonstrate team and individual, offensive and defensive basketball techniques and strategies.",
+     "Demonstrate increased levels of physical conditioning from the beginning to the end of the course in a progressive sequence."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "KINPE 030",
+   "before": {
+    "fingerprint": "1f9e790196be6a0e70a69865b2d5b980",
+    "outcomes": [
+     "Identify basic muscular/skeletal anatomy.",
+     "Describe the health benefits of regular exercise, proper diet, and water consumption/ intake.",
+     "Identify exercises and diet most appropriate for increasing levels of cardio respiratory endurance, and",
+     "cardiovascular health, muscular strength, and flexibility."
+    ]
+   },
+   "after": {
+    "fingerprint": "1b2074d5b976161d38142d2c98b22e4b",
+    "outcomes": [
+     "Identify basic muscular/skeletal anatomy.",
+     "Describe the health benefits of regular exercise, proper diet, and water consumption/ intake.",
+     "Identify exercises and diet most appropriate for increasing levels of cardio respiratory endurance, and cardiovascular health, muscular strength, and flexibility."
+    ]
+   },
+   "joined_lines": 1
+  },
+  {
+   "college": "San Jose City College",
+   "read_run": 48526216401,
+   "course_code": "KINPE 038",
+   "before": {
+    "fingerprint": "4f3779945bc0b023e3ae79b01ff774d2",
+    "outcomes": [
+     "Demonstrate the basic skills of dribbling, passing, goalkeeping; defensive and offensive soccer",
+     "techniques and skills both as an individual and as a member of a team.",
+     "Demonstrate knowledge of the rules of soccer during game play.",
+     "Identify positions of the players on the field and the related responsibilities.",
+     "Demonstrate basic defensive and offensive techniques and skills."
+    ]
+   },
+   "after": {
+    "fingerprint": "c7e63f3e68a1516a43e5948767482e11",
+    "outcomes": [
+     "Demonstrate the basic skills of dribbling, passing, goalkeeping; defensive and offensive soccer techniques and skills both as an individual and as a member of a team.",
+     "Demonstrate knowledge of the rules of soccer during game play.",
+     "Identify positions of the players on the field and the related responsibilities.",
+     "Demonstrate basic defensive and offensive techniques and skills."
+    ]
+   },
+   "joined_lines": 1
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "at": "2026-12-21T00:58:03Z",
+ "run_id": "50704185411",
+ "rows": 42,
+ "by_status": {
+  "Published": 36,
+  "Draft": 6
+ },
+ "before": 38,
+ "after": 38,
+ "changes": [
+  {
+   "k": "joey",
+   "action": "updated",
+   "fields": [
+    "college",
+    "logo"
+   ],
+   "photo": null,
+   "logo": null
+  }
+ ],
+ "updated_not_published": [],
+ "kept_blank_not_published": [],
+ "undo": "git revert the commit that carries this receipt"
+}

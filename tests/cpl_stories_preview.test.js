@@ -91,16 +91,20 @@ const frame = (m) => m.doc.querySelector("#cst-prev .cst-pv iframe.cst-pvf");
   check("2: the hero opens at desktop width, 1440", !!f && f.getAttribute("width") === "1440" && f.parentNode.getAttribute("data-w") === "1440");
   const hero = new JSDOM(f ? f.getAttribute("srcdoc") : "").window.document;
   const css = hero.querySelector("style") ? hero.querySelector("style").textContent : "";
-  check("3: ⭐ the frame draws the Hero header: its title, the photo on the curve, the 18px ring and the left-edge wash (v8 item 5)",
+  // S848 (Sam, 2026-12-21): "the funding view is good as is and is currently the model for the library preview", then
+  // "Match funding on all" (the Hero header type only). The frame draws the funding hero's look.
+  check("3: ⭐ the frame draws the Hero header in the funding hero's look: its title, the photo in the right 42% on the curve, no ring, no edge wash",
     !!hero.querySelector("header.shh .shh-title") && hero.querySelector(".shh-title").textContent === "CPL Library" && !!hero.querySelector(".shh-slide img") &&
-    /\.shh-slide\{[^}]*clip-path:ellipse\(67% 60% at 75% 50%\)/.test(css) && /ellipse\(calc\(67% \+ 18px\) calc\(60% \+ 18px\) at 75% 50%\)/.test(css) &&
-    /\.shh-photo::after\{[^}]*linear-gradient\(90deg/.test(css));
-  check("3: ⭐ the words hug the curve: a float shaped by the same ellipse, grown by the ring and the gap",
-    /\.shh-hug\{float:right;[^}]*shape-outside:ellipse\(calc\(67% \+ 38px\) calc\(60% \+ 38px\) at 75% 50%\)/.test(css) && !!hero.querySelector(".shh-text > .shh-hug"));
-  check("3: ⭐ the frame is shorter than tall-ish: 2.5 to 1 in the sidebar", /--shh-ratio:2\.5/.test(hero.querySelector("header.shh").getAttribute("style")));
-  check("3: ⭐ the story reads as the hero shows it: name, the path (no unit count), headline, quote (v8 item 11)",
+    /\.shh-slide\{[^}]*clip-path:ellipse\(67% 60% at 75% 50%\)/.test(css) && /\.shh-photo\{[^}]*width:42%/.test(css) &&
+    !/calc\(67% \+ 18px\)/.test(css) && !/\.shh-photo::(before|after)/.test(css));
+  check("3: ⭐ the words hug the curve through the live heroes' own hug(), run by wireHeader (no CSS-only shape)",
+    !/shape-outside:ellipse/.test(css) && !hero.querySelector(".shh-hug") && /wireHeader\(/.test(f.getAttribute("srcdoc")));
+  check("3: ⭐ the frame is the funding hero's height, and carries the My CPL Story mark on the photo",
+    !/--shh-ratio/.test(hero.querySelector("header.shh").getAttribute("style") || "") && /min-height:clamp\(380px,30vw,520px\)/.test(css) &&
+    !!hero.querySelector(".shh-photo .shh-markwrap .shh-mark"));
+  check("3: ⭐ the story reads as the live heroes show it: name, the path (no unit count), headline; no quote line",
     hero.querySelector(".shh-sig .nm").textContent === "Brody" && hero.querySelector(".shh-sig .cap").textContent === "High school → Associate degree" &&
-    hero.querySelector(".shh-sig .hd").textContent === "An associate degree in one year." && hero.querySelector(".shh-sig .qt").textContent === "\u201CYou don’t know until you try.\u201D");
+    hero.querySelector(".shh-sig .hd").textContent === "An associate degree in one year." && !hero.querySelector(".shh-sig .qt"));
   check("3: ⭐ a published story keeps its own photo and its framing in the hero",
     /library\/my-cpl-story\/photos\/brody\.jpg$/.test(hero.querySelector(".shh-slide img").getAttribute("src")) &&
     /--dy:27%/.test(hero.querySelector(".shh-slide").getAttribute("style")) && /--py:29%/.test(hero.querySelector(".shh-slide").getAttribute("style")));

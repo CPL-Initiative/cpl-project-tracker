@@ -122,7 +122,9 @@
         if (sec) { sec.classList.add("has-stories"); sec.style.setProperty("--sigmask", "url(my-cpl-story/assets/sam_signature.png)"); }
         if (sig) sig.hidden = false;
         if (mk) mk.hidden = false;
-      }
+      },
+      // The story ends each line one gap short of the photo's curve (Sam, S848): the shared hug in story_hero.js.
+      hug: { hero: "section.hero", sig: "#lib-sig", mark: "#lib-hero-mark .hero-mark" }
     });
   }
 

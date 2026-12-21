@@ -38,7 +38,7 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
   --line: #D9E4EF; --line-strong: #A9C8E5; --field: #6F8399; --header-line: #E8EEF5;
   --pill-bg: #EAF4FE; --pill-fg: #355A80;
   --foot-bg: #082B61; --foot-fg: #DCE9F7;
-  --ring: rgba(255, 255, 255, .62); --wash: rgba(255, 255, 255, .42); --wash-0: rgba(255, 255, 255, 0); --chip: rgba(255, 255, 255, .94);
+  --chip: rgba(255, 255, 255, .94);
   --shadow: rgba(8, 43, 97, .10);
   /* The My CPL Story hero (S815): the script mark and its halo, and a photo's own edge color where it does not fill the arc. */
   --sig-mark: #7A5A14; --sig-glow: rgba(255, 255, 255, .95); --photo-black: #000000; --photo-kevin: #D6C7AB;
@@ -68,7 +68,7 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
   --line: #2A3E5C; --line-strong: #4B6B95; --field: #7F95B3; --header-line: #22344F;
   --pill-bg: #1B3356; --pill-fg: #CFE0F6;
   --foot-bg: #06111F; --foot-fg: #C9D7EA;
-  --ring: rgba(141, 189, 245, .22); --wash: rgba(11, 22, 40, .30); --wash-0: rgba(11, 22, 40, 0); --chip: rgba(18, 35, 61, .94);
+  --chip: rgba(18, 35, 61, .94);
   --shadow: rgba(0, 0, 0, .35);
   --sig-mark: #F2B527; --sig-glow: rgba(11, 22, 40, .95);
   color-scheme: dark;
@@ -102,7 +102,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .field input, .field select, .sort select { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--field); border-radius: 9px; background: var(--surface); color: var(--ink); font: inherit; }
 .field input::placeholder { color: var(--muted); opacity: 1; }
 .hero-visual { grid-area: photo; position: relative; min-width: 0; min-height: clamp(260px, calc(30 * var(--pvw)), 640px); }
-.hero.has-stories .hero-visual::before { content: ""; position: absolute; inset: 0; background: var(--ring); clip-path: ellipse(calc(67% + 18px) calc(60% + 18px) at 75% 50%); }
 .hero-slides { position: absolute; inset: 0; }
 .hero-slide { position: absolute; inset: 0; overflow: hidden; clip-path: ellipse(67% 60% at 75% 50%); opacity: 0; transition: opacity 1.2s ease; }
 .hero-slide.is-on { opacity: 1; }
@@ -113,7 +112,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hero-slide.fit img.sh-back { position: absolute; inset: 0; object-fit: cover; object-position: 50% 50%; transform: scale(1.15); transform-origin: 50% 50%; filter: blur(18px) brightness(.8); }
 .hero-slide.bg-black { background: var(--photo-black); }
 .hero-slide.bg-kevin { background: var(--photo-kevin); }
-.hero.has-stories .hero-visual::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--wash) 0%, var(--wash-0) 38%); clip-path: ellipse(67% 60% at 75% 50%); }
 .hero-sig { grid-area: sig; position: relative; z-index: 2; align-self: end; justify-self: end; max-width: calc(34rem + var(--gutter-l)); margin-right: clamp(-44px, calc(-3 * var(--pvw)), -18px); padding: 0 0 40px var(--gutter-l); display: grid; gap: 4px; text-align: right; font-family: var(--serif); }
 .hero-sig .nm { font-size: clamp(1.6rem, 1.2rem + 1.2 * var(--pvw), 2.3rem); font-weight: 700; line-height: 1.05; color: var(--title); }
 .hero-sig .cap { font-size: 1rem; color: var(--heading); }

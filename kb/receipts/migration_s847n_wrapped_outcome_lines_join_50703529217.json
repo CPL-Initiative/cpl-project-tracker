@@ -1,0 +1,25 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-20_s847n_wrapped_outcome_lines_join.sql",
+ "name": "s847n_wrapped_outcome_lines_join",
+ "version": "20261221005221",
+ "sha256": "881a3d62686bf972dc8fd15d389a0c10f8a30d870fcf63992ea7e299e0a366f9",
+ "run": "50703529217",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.course_outcomes": 59
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.course_outcomes": "public.course_outcomes_backup_m20261221005221"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[{\"result\":{\"max_id\":131301,\"min_id\":128144,\"updated\":59}}]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}

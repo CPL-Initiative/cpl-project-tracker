@@ -91,8 +91,12 @@ const R = 0.75;
     const m = load("#cpl-stories/story/kim");
     await m.M.activate(); await settle(); await settle();
     const p = m.doc.getElementById("cst-panel");
-    check("G1: ⭐ Crop this view is an underlined word under the preview's tabs, and the focus point stays",
-      !!p.querySelector('button.cst-w[data-act="crop"]') && /Crop this view/.test(p.querySelector('[data-act="crop"]').textContent) && !!m.doc.getElementById("cst-lens"));
+    // S848 (Sam, 2026-12-21: "a simple ability to crop the picture in the frame"): no Crop this view toggle; the crop
+    // pane with its box and the focus circle sits right after the preview, always open, so each move shows above it.
+    const prev = m.doc.getElementById("cst-prev"), pane = m.doc.getElementById("cst-crop");
+    check("G1: ⭐ the crop pane follows the preview at once, with no toggle, and the focus circle is in it (one lens)",
+      !p.querySelector('[data-act="crop"]') && !!pane && prev.nextElementSibling === pane &&
+      m.doc.querySelectorAll("#cst-lens").length === 1 && !!pane.querySelector("#cst-lens"));
     check("G2: ⭐ Zoom, both nudges, the safe zone, Show the whole photo, the framing box and the signature sliders are gone",
       ["cst-fr-zoom", "cst-fr-fit", "cst-fr-sx", "cst-fr-sy", "cst-frame", "cst-fr-sigX", "cst-fr-sigY"].every((id) => !m.doc.getElementById(id)) &&
       !p.querySelector('[data-act="moreframe"],[data-act="safezone"],[data-act="nudgereset"],[data-act="sigreset"]'));
@@ -108,7 +112,6 @@ const R = 0.75;
     const m = load("#cpl-stories/story/kim");
     await m.M.activate(); await settle(); await settle();
     const d = () => m.M._state.draft;
-    click(m, '[data-act="crop"]');
     check("B1: the box waits for the photo's shape (no box, a loading line) so a crop is never saved in the wrong shape",
       !m.doc.getElementById("cst-cbox") && /Loading the photo/.test(m.doc.getElementById("cst-crop").textContent));
     photoLoads(m, 1200, 1600);
@@ -254,6 +257,29 @@ const R = 0.75;
     const sync = read("scripts/stories_sync.py");
     check("P5: the Stories sync knows the same six views", ["hero_desktop", "hero_phone", "story_desktop", "story_phone", "fact_card", "website_card"].every((v) => sync.indexOf('"' + v + '"') > 0) &&
       Object.keys(SH.VIEWS).length === 6);
+  }
+
+  // ── F, A. S848: the focus circle moves an uncropped view's box; Save and Publish say when they are done ─────────
+  {
+    const m = load("#cpl-stories/story/kim");
+    await m.M.activate(); await settle(); await settle();
+    photoLoads(m, 1200, 1600);
+    const box0 = m.doc.getElementById("cst-cbox").getAttribute("style");
+    const lens = m.doc.getElementById("cst-lens");
+    for (let i = 0; i < 20; i++) key(m, lens, "ArrowDown");
+    const box1 = m.doc.getElementById("cst-cbox").getAttribute("style");
+    check("F1: ⭐ moving the focus circle moves the crop box of a view nobody has cropped, and saves no crop",
+      box0 !== box1 && !(m.M._state.draft.crops || {}).hero_desktop, box0 + " -> " + box1);
+    const top = () => (m.doc.querySelector('[data-ack="top"]') || {}).textContent || "";
+    click(m, '[data-acts="top"] [data-act="save"]');
+    check("A1: pressing Save says Saving… beside the buttons at once", /Saving/.test(top()), top());
+    await settle(); await settle();
+    check("A2: ⭐ a save that lands says Saved and its time beside Save, top and foot",
+      /^Saved \d{1,2}:\d\d [AP]M\.$/.test(top()) && !!m.doc.querySelector('[data-acts="bottom"] [data-ack="bottom"]') &&
+      m.doc.querySelector('[data-ack="top"]').getAttribute("role") === "status", top());
+    click(m, '[data-acts="top"] [data-act="publish"]');
+    await settle(); await settle();
+    check("A3: ⭐ Publish says Published, its time and when the public pages follow", /^Published \d{1,2}:\d\d [AP]M\. The public pages follow/.test(top()), top());
   }
 
   let fail = 0;
