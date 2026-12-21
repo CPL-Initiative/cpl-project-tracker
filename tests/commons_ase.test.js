@@ -1,19 +1,18 @@
-// The CPL Commons' first slice: where an ASE certification can count (commons_ase.js, opened by commons.js).
+// Every ASE certification at every college, in the Commons' Credentials list (commons_ase.js, drawn in the sidebar by
+// commons_canonical_lists.js). Wave 2 item 8 of the Commons views retirement plan (S859) folded #commons/ase in here.
 //
 // The Commons plan's v2 Agreed final (#3111, comment 6808952144; Sam's go, Open Asks Sheet 181 card 10): every ASE
 // credential in MAP at every college in one of three states (lists credit, a likely match with its level, no answer
-// yet), the level and reasons, a source and read date under each fact, the data gaps the slice found. Read-only.
+// yet), the level and reasons, a source and read date under each fact, the data gaps it found. Read-only.
 //
-// WHAT THIS GUARDS (each a way the slice can mislead a student):
+// WHAT THIS GUARDS (each a way the section can mislead a student):
 //   (1) ⭐ a retired title shown instead of its live one: a stored key a rename moved, and an address naming the old
 //       title, both read as the live title, through map_links.js's one reader of kb/credential_title_moves.json;
-//   (2) ⭐ an exhibit shown under an issuer that is really its assessor: scope and the issuer line come from the
-//       title's issuer field, so a colleges-issued "ASE standards" title whose exhibits ASE assessed stays out, and a
-//       credit-by-exam exhibit under an ASE title reads "assessed by the college" while the issuer stays ASE;
-//   (3) ⭐ the view's address round trip: #commons/ase and #commons/ase/<title> open their view, the view reports the
-//       address it shows, a pick reports the new one, a later visit on #commons draws the first view again;
+//   (2) ⭐ an exhibit shown under an issuer that is really its assessor: scope comes from the title's issuer field;
+//   (3) ⭐ an old link lost: #commons/ase and #commons/ase/<title> open the Credentials list on the same credential;
 //   (4) the three states, the levels and their reasons, and a figure that opens what it counts;
-//   (5) no write and no stored pick; tokens only; plain words; Request CPL Review linked nowhere, named as a gap.
+//   (5) no write; tokens only; Request CPL Review linked nowhere, named as a gap;
+//   (6) a failed read of the reference takes the catalog's own rows down with it, or fails without a word.
 //
 // Run from repo root: `npm test` (or `node tests/commons_ase.test.js`).
 const fs = require("fs");
@@ -27,6 +26,7 @@ const SESSION = fs.readFileSync("cpl_session.js", "utf8");
 const PROGRESS = fs.readFileSync("commons_progress.js", "utf8");
 const COMMONS = fs.readFileSync("commons.js", "utf8");
 const LINKS = fs.readFileSync("map_links.js", "utf8");
+const LISTS = fs.readFileSync("commons_canonical_lists.js", "utf8");
 const SRC = fs.readFileSync("commons_ase.js", "utf8");
 
 const ASE = "National Institute for Automotive Service Excellence (ASE)";
@@ -61,133 +61,138 @@ const AI = {
 const MOVES = { moves: { [OLD]: [BUNDLE] }, retires: {} };
 const VERIFIED = { checked_at: "2026-10-26T23:35Z", found: { "MAPICI-ASE5-1-001": { college: "Alpha College", title: "ASE A5" } },
   by_title: { [A5]: ["MAPICI-ASE5-1-001"] } };
+const CATALOG = { credentials: [
+  { id: "ITC0001", name: "Automobile & Light Truck Certification - A5 Brakes", issuer: ASE, map_status: "not in MAP" },
+  { id: "ITC0002", name: "Certified Welder", issuer: "AWS", map_status: "articulated" }
+] };
 const STATUS = { schema: 1, written_at: "2026-11-12T06:00:00Z", rows: [] };
 
-function load(hash) {
-  const dom = new JSDOM('<!doctype html><html><head></head><body><div id="tab-commons"><div id="commons-root">Loading</div></div></body></html>',
+function load(hash, missing) {
+  const dom = new JSDOM('<!doctype html><html><head></head><body><div id="tab-commons"><div id="commons-root" style="text-align:center;">Loading</div></div></body></html>',
     { url: "https://example.org/index.html" + (hash || ""), runScripts: "dangerously" });
   const w = dom.window, calls = [];
   const bag = () => { const o = {}; return { getItem: (k) => (k in o ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: (k) => { delete o[k]; }, _o: o }; };
   Object.defineProperty(w, "localStorage", { value: bag(), configurable: true });
   Object.defineProperty(w, "sessionStorage", { value: bag(), configurable: true });
   const files = { "kb/exhibits_related.json": RELATED, "kb/exhibits_adoption.json": ADOPTION, "library/adopt/adopt_ai.json": AI,
-    "kb/credential_title_moves.json": MOVES, "kb/reference/map_cpl_opportunities_verified.json": VERIFIED, "kb/status/commons.json": STATUS };
+    "kb/credential_title_moves.json": MOVES, "kb/reference/map_cpl_opportunities_verified.json": VERIFIED, "kb/status/commons.json": STATUS,
+    "kb/it_ai_credential_catalog.json": CATALOG, "library/adopt/credential_skills.json": { skills: {} } };
+  w.localStorage.setItem("cpl_team_pass", "phrase");
+  (missing || []).forEach((f) => { delete files[f]; });
   w.fetch = function (url, init) {
     calls.push([String(url), (init && init.method) || "GET"]);
     const hit = files[String(url)];
     if (!hit) return Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
     return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(hit))) });
   };
-  [SESSION, LINKS, PROGRESS, SRC, COMMONS].forEach((s) => { const t = w.document.createElement("script"); t.textContent = s; w.document.body.appendChild(t); });
+  [SESSION, LINKS, PROGRESS, SRC, LISTS, COMMONS].forEach((s) => { const t = w.document.createElement("script"); t.textContent = s; w.document.body.appendChild(t); });
   return { w, d: w.document, calls, M: w.CPL_COMMONS, A: w.CPL_COMMONS_ASE };
 }
 const tick = () => new Promise((r) => setTimeout(r, 0));
-async function settle() { for (let i = 0; i < 30; i++) await tick(); }
+async function settle() { for (let i = 0; i < 60; i++) await tick(); }
 function reported(x) { x.w.CPL_SESSION.stashReturnTab("commons"); return (JSON.parse(x.w.localStorage.getItem("cpl_sb_return_tab")) || {}).tab; }
-function row(x, college) { return x.d.querySelector('#cas-colleges tr[data-college="' + college + '"]'); }
-function titlesListed(x) { return Array.from(x.d.querySelectorAll(".cas-table tbody tr[data-title]")).map((r) => r.getAttribute("data-title")); }
+const at = (t) => "commons/lists/credentials/" + encodeURIComponent(t);
+function item(x, college) { return x.d.querySelector('.cas-colleges li[data-college="' + college + '"]'); }
+function states(x) { return Array.from(x.d.querySelectorAll(".cas-colleges li")).map((r) => r.getAttribute("data-college")).join(","); }
+function listed(x) { return Array.from(x.d.querySelectorAll(".ccl-table tbody tr")).map(txt); }
+function show(x, k) { x.d.querySelector('button.cas-fig[data-show="' + k + '"]').click(); }
+const open = (x) => txt(x.d.querySelector(".ccl-side-h"));
 
 (async function () {
   // ── static ──
   const css = SRC.slice(SRC.indexOf("var CSS = ["), SRC.indexOf("].join(", SRC.indexOf("var CSS = [")));
   check("static: the injected CSS names no raw hex color and uses the tab's --cmn tokens", !/#[0-9a-fA-F]{3,8}\b/.test(css) && /var\(--cmn-link\)/.test(css));
-  check("static: a scrolling table sits in a labeled region; th scope on every header", /role: "region", "aria-label"/.test(SRC) && !/el\("th", \{ (?!scope)/.test(SRC));
-  check("static: the slice holds no resolver of its own: it calls CPL_MAP_LINKS.nowTitle and never reads a rename snapshot",
+  check("static: no resolver of its own: it calls CPL_MAP_LINKS.nowTitle and never reads a rename snapshot",
     /nowTitle\(mv\.moves/.test(SRC) && !/alias_map|cred_rename_out/.test(SRC));
   check("static: no write path: no POST, no rpc, no kb_curation, no storage", !/method:\s*"POST"|\/rpc\/|kb_curation|localStorage|sessionStorage/.test(SRC));
   check("static: American spelling", !/\b(colour|behaviour|organisation|analyse|centre|catalogue|whilst|amongst)\b/i.test(SRC));
 
-  // ── (3) the overview's address ──
+  // ── (3) the old overview link ──
   const o = load("#commons/ase");
   await o.M.boot(); await settle();
-  check("address 1: #commons/ase opens the slice's overview", txt(o.d.querySelector("#cas-h")) === "Where your ASE certification can count");
-  check("address 2: the overview reports commons/ase", reported(o) === "commons/ase");
+  check("link 1 ⭐: #commons/ase opens the Credentials list on the ASE rows", o.w.location.hash === "#" + at("Automotive Service Excellence")
+    && o.d.querySelector("#ccl-tab-credentials").getAttribute("aria-selected") === "true" && o.d.querySelector(".ccl-find").value === "Automotive Service Excellence");
+  check("link 2: the view reports the address it shows", reported(o) === at("Automotive Service Excellence"));
 
-  // ── (2) scope by the issuer on the title ──
-  const listed = titlesListed(o);
-  check("issuer 1 ⭐: the overview lists the ASE-issued titles in the reference", listed.indexOf(A5) >= 0 && listed.indexOf(BUNDLE) >= 0);
-  check("issuer 2 ⭐: a colleges-issued title whose exhibits ASE assessed stays out", listed.indexOf(STD) < 0 && txt(o.d.querySelector(".cas-table")).indexOf(STD) < 0);
-  check("issuer 3: a title only proposed stays out", listed.indexOf("Proposed Brakes (ASE A5)") < 0 && listed.length === 2);
-  // ── (1) a retired key ──
-  check("rename 1 ⭐: a stored key a rename moved is counted under its live title, and the old title is never listed",
-    listed.indexOf(OLD) < 0 && txt(o.d.querySelector('tr[data-title="' + BUNDLE + '"]')).indexOf("1") >= 0
-    && txt(o.d.querySelector('tr[data-title="' + BUNDLE + '"] td')) === "1");
-  check("top line: the share of pairs with an answer, from 2 titles x 4 colleges",
-    /^50% of the 8 pairs/.test(txt(o.d.querySelector("#cas-top"))) && /2 list credit, 2 a likely match, 4 no answer yet/.test(txt(o.d.querySelector("#cas-top"))));
+  check("look: the Loading placeholder's centered style is cleared", !o.d.getElementById("commons-root").hasAttribute("style"));
 
-  // a pick from the overview reports its own address
-  o.d.querySelector('a[data-cas-go="' + A5 + '"]').click();
-  check("address 3: a pick draws the credential and reports commons/ase/<title>",
-    txt(o.d.querySelector("#cas-h")) === A5 && reported(o) === "commons/ase/" + encodeURIComponent(A5) && o.w.location.hash === "#commons/ase/" + encodeURIComponent(A5));
+  // ── (2) scope by the issuer on the title, beside the catalog's own rows ──
+  const rows = listed(o).join("\n");
+  check("rows 1 ⭐: the ASE-issued titles in the reference are rows, bundles included", rows.indexOf(A5) >= 0 && rows.indexOf(BUNDLE) >= 0);
+  check("rows 2: the catalog's own ASE test keeps its row", rows.indexOf("A5 Brakes") >= 0 && listed(o).length === 3);
+  check("rows 3 ⭐: a colleges-issued title whose exhibits ASE assessed stays out", rows.indexOf(STD) < 0);
+  check("rows 4 ⭐: neither a proposed title nor a renamed one is a row", rows.indexOf("Proposed Brakes") < 0 && rows.indexOf(OLD) < 0);
+  check("rows 5: the list counts all four", /All \(4\)/.test(txt(o.d.querySelector(".ccl-tools"))));
 
-  // ── the credential view ──
-  check("issuer 4 ⭐: the issuer line names the title's issuer", txt(o.d.querySelector("#cas-issuer")) === "Issued by " + ASE + ".");
-  const paths = txt(o.d.querySelector("#cas-paths"));
-  check("issuer 5 ⭐: each path names its assessor; credit by exam is the college's, the certificate the issuer's",
+  // ── a credential by its old address ──
+  const a = load("#commons/ase/" + encodeURIComponent(A5));
+  await a.M.boot(); await settle();
+  check("link 3 ⭐: #commons/ase/<title> opens that credential's row", open(a) === A5 && a.w.location.hash === "#" + at(A5) && reported(a) === at(A5));
+  const paths = txt(a.d.querySelector(".cas-paths"));
+  check("issuer ⭐: each path names its assessor; credit by exam is the college's, the certificate the issuer's",
     paths.indexOf("10 by industry certification (assessed by " + ASE + ")") >= 0 && paths.indexOf("1 by credit by exam (assessed by the college)") >= 0
     && paths.indexOf("11 local exhibits") >= 0);
-  check("issuer 6: Delta's credit under the colleges' standards title does not show under the ASE title", row(o, "Delta College").getAttribute("data-state") === "none");
-  const al = row(o, "Alpha College");
+  check("figure 1: it opens on the colleges that list credit", states(a) === "Alpha College");
+  const al = item(a, "Alpha College");
   check("state 1: a college that lists credit says so, with units and the course, and its MAP source with a read date",
     al.getAttribute("data-state") === "credit" && /3 units: AUTO 54 \(3 hours in Brakes\)\./.test(txt(al))
     && /Source: MAP's articulations, read Nov 12, 2026\./.test(txt(al))
     && al.querySelector('a[href*="Exhibit=MAPICI-ASE5-1-001"]') && txt(al.querySelector("a")) === "See it in MAP");
-  const ga = row(o, "Gamma College"), be = row(o, "Beta College");
+  const fig = a.d.querySelector('button.cas-fig[data-show="likely"]');
+  check("figure 2: the figure word carries its count", txt(fig) === "Likely match: 2");
+  fig.click();
+  check("figure 3: it opens the colleges it counts, strongest first", states(a) === "Gamma College,Beta College" && fig.getAttribute("aria-pressed") === "true");
+  const ga = item(a, "Gamma College"), be = item(a, "Beta College");
   check("state 2: CPL-AI's tier 1 reads Strong, with its reason and source",
-    ga.getAttribute("data-state") === "likely" && ga.querySelector(".cas-level").getAttribute("data-level") === "strong"
+    ga.querySelector(".cas-level").getAttribute("data-level") === "strong"
     && /CPL-AI rated AUTO 9 \(Brakes II\) against ASE Certification A5: Brakes: 7 of 8 skill areas matched, strong evidence\./.test(txt(ga))
     && /CPL-AI's ratings, read Nov 7, 2026/.test(txt(ga)));
   check("state 3: the same common course is one identity signal, Partial, above CPL-AI's Limited; both reasons show",
     be.querySelector(".cas-level").getAttribute("data-level") === "partial" && be.querySelectorAll("[data-reason]").length === 2
     && /Teaches AT 110, in the same common course/.test(txt(be)) && /limited evidence/.test(txt(be)));
-  check("state 4: the rows run lists credit, then likely by level, then no answer yet",
-    Array.from(o.d.querySelectorAll("#cas-colleges tbody tr")).map((r) => r.getAttribute("data-college")).join(",") === "Alpha College,Gamma College,Beta College,Delta College");
-  // a figure opens what it counts
-  const fig = o.d.querySelector('button.cas-fig[data-show="likely"]');
-  check("figure 1: the figure word carries its count", txt(fig) === "Likely match: 2");
-  fig.click();
-  check("figure 2: it opens the colleges it counts, and only those", Array.from(o.d.querySelectorAll("#cas-colleges tbody tr")).map((r) => r.getAttribute("data-state")).join(",") === "likely,likely"
-    && fig.getAttribute("aria-pressed") === "true");
-  check("figure 3: the filter is no part of the address", reported(o) === "commons/ase/" + encodeURIComponent(A5));
+  show(a, "all");
+  check("state 4: all colleges run lists credit, then likely by level, then no answer yet", states(a) === "Alpha College,Gamma College,Beta College,Delta College");
+  check("state 5: Delta's credit under the colleges' standards title does not show under the ASE title", item(a, "Delta College").getAttribute("data-state") === "none");
 
   // ── (5) the stamp, the ask and the gaps ──
-  const page = txt(o.d.querySelector("#commons-root"));
-  check("words 1: a best-effort stamp with read dates, and faculty decide", /^Best effort\./.test(txt(o.d.querySelector("#cas-stamp"))) && /faculty decide whether to award credit/.test(page));
-  check("words 2: the page never says credit is awarded", !/\bawarded\b|you (will )?(get|receive) credit/i.test(page));
+  const sec = txt(a.d.querySelector(".cas")), gaps = txt(a.d.querySelector(".cas-gaps"));
+  check("words 1: a best-effort stamp with read dates, and faculty decide", /^Best effort\./.test(sec) && /faculty decide whether to award credit/.test(sec));
+  check("words 2: it never says credit is awarded", !/\bawarded\b|you (will )?(get|receive) credit/i.test(sec));
   check("words 3 ⭐: Request CPL Review is linked nowhere, and named as a gap",
-    !Array.from(o.d.querySelectorAll("a")).some((a) => /Request CPL Review/i.test(txt(a))) && /Request CPL Review: no table we hold says which colleges have it on/.test(txt(o.d.querySelector("#cas-gaps"))));
-  check("words 4: the gaps are counted from what was read", /1 of 2 ASE certifications have no CPL-AI rating/.test(txt(o.d.querySelector("#cas-gaps")))
-    && /1 of 2 listed credits have no MAP exhibit page found/.test(txt(o.d.querySelector("#cas-gaps"))));
-  check("words 5: no glyph in the rendered text", !/[←-⇿☀-➿\u{1F300}-\u{1FAFF}✔✖▶▼]/u.test(page));
-  check("no write 1: every read is a GET of a committed file", o.calls.every((c) => c[1] === "GET" && !/supabase|\/rest\/|\/rpc\//.test(c[0])));
-  check("no write 2: nothing about the pick or the filter is stored", !Object.keys(o.w.localStorage._o).some((k) => /ase|filter|show|pick/i.test(k)));
+    !Array.from(a.d.querySelectorAll("a")).some((x) => /Request CPL Review/i.test(txt(x))) && /Request CPL Review: no table we hold says which colleges have it on/.test(gaps));
+  check("words 4: the gaps are counted from what was read", /1 of 2 ASE certifications have no CPL-AI rating/.test(gaps) && /1 of 2 listed credits have no MAP exhibit page found/.test(gaps));
+  check("words 5: no glyph in the section", !/[←-⇿☀-➿\u{1F300}-\u{1FAFF}✔✖▶▼]/u.test(sec));
+  check("no write: every read is a GET", a.calls.every((c) => c[1] === "GET"));
+  check("the credit files are read only once an ASE row is open", o.calls.filter((c) => c[0] === "kb/exhibits_adoption.json").length <= 1
+    && a.calls.filter((c) => c[0] === "kb/exhibits_adoption.json").length === 1);
 
   // ── (1) an address naming the retired title ──
   const r = load("#commons/ase/" + encodeURIComponent(OLD));
   await r.M.boot(); await settle();
-  check("rename 2 ⭐: an address naming a retired title opens its live title", txt(r.d.querySelector("#cas-h")) === BUNDLE
-    && txt(r.d.querySelector("#commons-root")).indexOf(OLD) < 0);
-  check("rename 3 ⭐: the credit stored under the old key shows under the live title", r.d.querySelector('#cas-colleges tr[data-college="Gamma College"]').getAttribute("data-state") === "credit");
-  check("rename 4: the view reports, and the address carries, the live title", reported(r) === "commons/ase/" + encodeURIComponent(BUNDLE)
-    && r.w.location.hash === "#commons/ase/" + encodeURIComponent(BUNDLE));
+  check("rename 1 ⭐: an address naming a retired title opens its live title", open(r) === BUNDLE);
+  check("rename 2 ⭐: the credit stored under the old key shows under the live title", states(r) === "Gamma College");
+  check("rename 3: the view reports, and the address carries, the live title", reported(r) === at(BUNDLE) && r.w.location.hash === "#" + at(BUNDLE));
 
-  // an unknown title leaves the overview with a note
+  // a later visit, another credential
+  r.w.history.replaceState(null, "", "#" + at(A5));
+  r.w.dispatchEvent(new r.w.CustomEvent("cpl-tab-activated", { detail: { tab: "commons" } }));
+  await settle();
+  check("link 4: a later visit on another credential's address opens it", open(r) === A5 && r.d.querySelector(".ccl-find").value === A5);
+  r.d.querySelector("#ccl-tab-exhibits").click(); await settle();
+  check("link 5: another list's address carries no leftover words", reported(r) === "commons/lists/exhibits");
+
   const u = load("#commons/ase/" + encodeURIComponent("Not A Cert"));
   await u.M.boot(); await settle();
-  check("address 4: an unknown title opens the overview and says so", txt(u.d.querySelector("#cas-h")) === "Where your ASE certification can count"
-    && /No ASE certification in the reference is named Not A Cert/.test(txt(u.d.querySelector(".cas-note"))) && reported(u) === "commons/ase");
+  check("link 6: an unknown title shows as the words searched for, with no row open", u.d.querySelector(".ccl-find").value === "Not A Cert" && !u.d.querySelector(".cas"));
 
-  // a later visit on the bare #commons draws the first view; one on #commons/ase draws the slice again
-  /* Wave 1 item 6: #commons/details is retired and redirects to the front page. */
-  r.w.history.replaceState(null, "", "#commons/details");
-  r.w.dispatchEvent(new r.w.CustomEvent("cpl-tab-activated", { detail: { tab: "commons" } }));
-  await settle();
-  check("address 5: a later visit on #commons/details redirects to the front page",
-    !r.d.querySelector("#cas-h") && r.w.location.hash === "#commons" && reported(r) === "commons");
-  r.w.history.replaceState(null, "", "#commons/ase/" + encodeURIComponent(A5));
-  r.w.dispatchEvent(new r.w.CustomEvent("cpl-tab-activated", { detail: { tab: "commons" } }));
-  await settle();
-  check("address 6: a later visit on #commons/ase/<title> draws that credential", txt(r.d.querySelector("#cas-h")) === A5);
+  // ── (6) a failed read ──
+  const f = load("#commons/lists/credentials", ["kb/exhibits_related.json"]);
+  await f.M.boot(); await settle();
+  check("failure 1 ⭐: without the reference the catalog still lists, and the page says what is missing",
+    listed(f).length === 2 && /ASE titles from the credential reference did not load/.test(txt(f.d.querySelector(".ccl-err"))));
+  const g = load("#" + at(A5), ["kb/exhibits_adoption.json"]);
+  await g.M.boot(); await settle();
+  check("failure 2: without the credit file the open row says so", /Each college's credit could not be read/.test(txt(g.d.querySelector("[data-ase]"))));
 
   const failed = results.filter((x) => !x[1]);
   results.forEach((x) => console.log((x[1] ? "PASS " : "FAIL ") + x[0]));

@@ -4533,7 +4533,7 @@
           ? [{ n: K.with_cip, of: K.of, words: "titles on the CPL list with a CIP code", href: "#exhibits/list" }, { n: K.with_soc, of: K.of, words: "with a SOC occupation code" }] : []) };
     },
     /* kb/reference/industry_credential_skills.json, through kb/status/commons.json */
-    industry_skills: function (M) { var B = M.building || {}; return B.skillsCreds == null ? null : { n: B.skillsCreds, of: B.industry, words: "industry credentials", href: "#commons/ase" }; },
+    industry_skills: function (M) { var B = M.building || {}; return B.skillsCreds == null ? null : { n: B.skillsCreds, of: B.industry, words: "industry credentials", href: "#commons/lists/credentials/Automotive%20Service%20Excellence" }; },
     /* kb/status/commons.json cr facts, with a signed-in reviewer's newer decisions on top (crNow) */
     cr_wordings_settled: function (M) { var R = crNow(M); return R.settled == null ? null : { n: R.settled, of: R.wordings, words: "wordings", href: "#cr-reference" }; },
     cr_rows_settled: function (M) { var R = crNow(M); return R.settledRows == null ? null : { n: R.settledRows, of: R.rows, words: "rows", href: "#cr-reference" }; },
@@ -4811,7 +4811,7 @@
             { ref: "skills", name: "Issuer-published skills on each credential", fig: figOf(B.skillsCreds, " of " + fmt(B.industry)), meter: meterOf(B.skillsCreds, B.industry, "industry credentials with skills"),
               line: "Issuer-published skills on " + fmt(B.skillsCreds) + " of " + fmt(B.industry) + " industry credentials so far.",
               next: "the ASE slice’s public copy on the Credential Catalog; then CompTIA, the American Welding Society, NCCER and military.",
-              act: [["The ASE credentials", "#commons/ase"]] }] },
+              act: [["The ASE credentials", "#commons/lists/credentials/Automotive%20Service%20Excellence"]] }] },
         method: [p([fmt(K.of) + " is the count of titles filed under one name. " + fmt(K.credit) + " of them have at least one college giving credit: " + fmt(K.one) + " at one college, " + fmt(K.two5) + " at 2–5, " + fmt(K.six10) + " at 6–10, and " + fmt(K.eleven) + " at 11 or more (max " + K.max + "), across " + fmt(K.lines) + " articulation lines. " + statusWords2(K, B) + " The two lists are counted separately until they are merged; one count for each credential across both waits on a stable credential id and a link from each credential to its exhibits. ", a("#exhibits/list", "Open the list"), "."])],
         links: [["Open the credential list", "#exhibits/list"]] }),
       checksCard({ key: "cr", list: "#cr-reference", title: "Credit Recommendations", pill: "In progress",
