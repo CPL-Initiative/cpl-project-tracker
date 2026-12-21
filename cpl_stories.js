@@ -1990,7 +1990,6 @@
   var HERO_TOKENS = "--surface:var(--lib-wash-top);--page:var(--lib-page);--hero-end:var(--lib-hero-end);--glow:var(--lib-glow);--glow-0:var(--lib-glow-0);" +
     "--title:var(--lib-hero-title);--heading:var(--lib-sig-head);--ink:var(--lib-sig-head);--logo-plate:var(--lib-logo-plate);--logo-pad:var(--lib-logo-pad);" +
     "--ring:var(--lib-wash-top);--wash:rgba(255,255,255,.42);--wash-0:rgba(255,255,255,0);--link:var(--cobalt);--accent:var(--cobalt);";
-  function heroRatio() { return (state.panelW || 480) >= 720 ? 2.7 : 2.5; }
   function heroDoc(p) {
     var SH = window.CPL_STORY_HERO;
     if (!SH || !SH.header) return frameDoc("", '<p style="font-family:sans-serif;padding:16px">Loading the Hero header…</p>');
@@ -1999,7 +1998,7 @@
     var page = "body{margin:0;padding:12px 12px 28px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:var(--lib-page);}";
     var data = JSON.stringify(q).replace(/</g, "\\u003c");
     return frameDoc("<style>:root{" + tok + ";" + HERO_TOKENS + "}" + page + SH.headerCss() + "</style>",
-      SH.header(q, { dir: STORY_DIR, ratio: heroRatio(), title: "CPL Library", id: "cst-hh" }) +
+      SH.header(q, { dir: STORY_DIR, title: "CPL Library", id: "cst-hh" }) +
       '<script src="' + SH_SRC + '"><\/script><script>(function(){var H=window.CPL_STORY_HERO;if(H)H.wireHeader(document.getElementById("cst-hh"),' + data + ',{dir:"' + STORY_DIR + '"});})();<\/script>');
   }
   // The caption the story view and the hero print under the name (library.js storyCaption).
@@ -2118,7 +2117,7 @@
         return liveLinks("fact") + framed("fact", phone ? 390 : 1000, 460, "The Fact Sheet card for " + (p.name || "this story"), 'srcdoc="' + esc(factDoc(d)) + '"');
       case "web": return liveLinks("web") + webCard(d);
       default:
-        return liveLinks("hero") + widthBar() + framed("hero", phone ? 390 : 1440, phone ? 760 : Math.round(1464 / heroRatio()) + 40, "The Hero header with " + (p.name || "this story"), 'srcdoc="' + esc(heroDoc(p)) + '"');
+        return liveLinks("hero") + widthBar() + framed("hero", phone ? 390 : 1440, phone ? 760 : 500, "The Hero header with " + (p.name || "this story"), 'srcdoc="' + esc(heroDoc(p)) + '"');
     }
   }
   // Typing refreshes a framed view once the typing stops, so the frame is not reloaded on every key.

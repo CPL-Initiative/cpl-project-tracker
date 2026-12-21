@@ -217,7 +217,10 @@ function click(m, sel) { const b = m.doc.querySelector(sel); if (b) b.dispatchEv
       /<img class="sh-back"[^>]*style="position:absolute;inset:0;[^"]*filter:blur\(18px\)/.test(html) && /<img src="\.\.\/my\/photos\/johnn\.jpg" alt="" decoding="async" style="position:relative;translate:15% 0%">/.test(html), html);
     check("S2: ⭐ the caption puts the units in plain words right before the path (item 11)", SH.caption(P) === "15 units in Wastewater Professional → College Graduate" &&
       SH.caption({ units: "12", college: "Alpha College" }) === "12 units of CPL at Alpha College" && SH.caption({ path: "A → B", college: "X" }) === "A → B");
-    check("S3: the Hero header's frame is never under 2 to 1", /--shh-ratio:2"/.test(SH.header(P, { ratio: 1.2 })) && /--shh-ratio:2\.7"/.test(SH.header(P, { ratio: 2.7 })));
+    // S848 (Sam, 2026-12-21: "the funding view is good as is and is currently the model for the library preview", then
+    // "Match funding on all"): the Hero header takes the funding hero's height in place of the 2 to 1 frame.
+    check("S3: the Hero header is the funding hero's height, with no frame ratio", !/--shh-ratio/.test(SH.header(P, { ratio: 2.7 })) &&
+      /\.shh\{[^}]*min-height:clamp\(380px,30vw,520px\)/.test(SH.headerCss()) && !/aspect-ratio:var\(--shh-ratio/.test(SH.headerCss()));
     const api = SH.mount({ stories: [P, Object.assign({}, P, { k: "two", name: "Two" })], photo: "#ph", name: "#nm", cap: "#cp", head: "#hd", pause: "#pb", dir: "../my/" });
     await api.ready;
     const btn = w.document.querySelector("#nm button.sh-name");

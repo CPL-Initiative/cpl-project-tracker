@@ -357,61 +357,66 @@
     return api;
   }
 
-  // ── The Hero header (UI spec v8, 2026-12-18, item 5) ──────────────────────────────────────────────────────────
-  // One drawing of the hero every COBI hero view shares, for the My CPL Stories preview and any page that wants it
-  // whole: the light COBI hero wash, the photo on the live curved leading edge (clip ellipse(67% 60% at 75% 50%)) inside
-  // an 18px white ring with the left-edge wash, and a shorter frame (o.ratio, 2.5 to 1 in the sidebar and 2.7 to 1 on
-  // a large card, never under 2 to 1) so the photo box is wider than tall. The name, caption, mini story, quote and
-  // logo sit against the curve, each line ending on it at one gap (HUG_GAP), not on one flat edge: a float shaped by
-  // the same ellipse, grown by the ring and the gap, holds the words off the photo. The logo sits below the headline. A frame's nudge (sx, the left-edge
-  // safe zone) moves the photo inside the clip over a blurred copy of itself. headerCss() is the rules; header(p, o)
-  // the markup; wireHeader(root, p, o) sets the words at the foot and makes the name open the full story.
-  var HUG_GAP = 20, RING = 18;
+  // ── The Hero header (UI spec v8, 2026-12-18, item 5; the funding hero's look, S848) ────────────────────────────
+  // One drawing of the hero every Hero header view shares: the My CPL Stories preview draws it, and the live heroes
+  // (the funding page, the CPL Library, the Credential Catalog) take what is curated there (Sam, 2026-12-21: "the
+  // preview view should always be delivered in the prod views"). Sam the same day: "the funding view is good as is and
+  // is currently the model for the library preview", then "Match funding on all" ("all views that match the type, which
+  // in this case is the hero header"; the slide show, MAP website and Fact Sheet keep theirs). So it is the funding
+  // hero's: the light COBI hero wash, the title at the left, the photo in the right 42% on its curved leading edge
+  // (clip ellipse(67% 60% at 75% 50%)) with no ring and no edge wash, the hero clamp(380px,30vw,520px) tall, the My CPL
+  // Story mark on the photo's lower edge 20% in, and at the foot the name, the path and the headline in the serif, with
+  // the college logo below, each line held HUG_PAD (36px) short of the curve by hug(). headerCss() is the rules;
+  // header(p, o) the markup; wireHeader(root, p, o) adds the logo, makes the name open the full story and runs the hug.
   function headerCss() {
-    return ".shh{position:relative;display:block;width:100%;aspect-ratio:var(--shh-ratio,2.5);min-height:0;overflow:visible;border-radius:8px;" +
+    return ".shh{position:relative;display:block;width:100%;min-height:clamp(380px,30vw,520px);overflow:visible;" +
         "background:radial-gradient(circle at 54% 55%,var(--glow,rgba(205,226,245,.45)),var(--glow-0,rgba(205,226,245,0)) 32%),linear-gradient(90deg,var(--surface,#fff) 0%,var(--surface,#fff) 51%,var(--page,#F5FAFF) 72%,var(--hero-end,#EAF4FB) 100%);" +
         "font-family:Georgia,'Times New Roman',serif;color:var(--heading,#082B61);}" +
-      ".shh-photo{position:absolute;top:0;right:0;bottom:0;width:62%;}" +
-      ".shh-photo::before{content:'';position:absolute;inset:0;background:var(--ring,#fff);clip-path:ellipse(calc(67% + " + RING + "px) calc(60% + " + RING + "px) at 75% 50%);}" +
-      ".shh-photo::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--wash,rgba(255,255,255,.42)) 0%,var(--wash-0,rgba(255,255,255,0)) 38%);clip-path:ellipse(67% 60% at 75% 50%);}" +
-      ".shh-slide{position:absolute;inset:0;overflow:hidden;clip-path:ellipse(67% 60% at 75% 50%);border-radius:0 8px 8px 0;}" +
+      ".shh-photo{position:absolute;top:0;right:0;bottom:0;width:42%;}" +
+      ".shh-slide{position:absolute;inset:0;overflow:hidden;clip-path:ellipse(67% 60% at 75% 50%);}" +
       ".shh-slide img{position:relative;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--dx,50%) var(--dy,30%);transform:scale(var(--ds,1));transform-origin:var(--do,50% 50%);}" +
+      ".shh-slide.contain img{object-fit:contain;object-position:100% 0%;}" +
       ".shh-slide.fit img{object-fit:contain;}" +
       ".shh-slide img.sh-back{position:absolute;inset:0;object-fit:cover;object-position:50% 50%;transform:scale(1.15);transform-origin:50% 50%;filter:blur(18px) brightness(.8);}" +
-      ".shh-text{position:absolute;inset:0;display:flow-root;padding:clamp(18px,3vw,40px) 0 0 clamp(16px,3vw,40px);text-align:right;}" +
-      ".shh-hug{float:right;width:62%;height:100%;shape-outside:ellipse(calc(67% + " + (RING + HUG_GAP) + "px) calc(60% + " + (RING + HUG_GAP) + "px) at 75% 50%);}" +
-      ".shh-title{margin:0;text-align:left;font-weight:700;color:var(--title,#072C66);font-size:clamp(2rem,1.2rem + 2.6vw,3.4rem);line-height:.98;letter-spacing:-.035em;}" +
-      ".shh-sig{display:block;}" +
+      ".shh-slide.bg-black{background:var(--photo-black,#000);}.shh-slide.bg-kevin{background:var(--photo-kevin,#D6C7AB);}" +
+      ".shh-markwrap{position:absolute;z-index:3;left:20%;bottom:-22px;pointer-events:none;" +
+        "filter:drop-shadow(0 0 2px var(--sig-glow,rgba(255,255,255,.95))) drop-shadow(0 0 7px var(--sig-glow,rgba(255,255,255,.95))) drop-shadow(0 0 14px var(--sig-glow,rgba(255,255,255,.95)));}" +
+      ".shh-mark{display:block;width:clamp(200px,19vw,280px);aspect-ratio:1600/484;background:var(--sig-mark,#7A5A14);" +
+        "-webkit-mask:var(--sigmask) no-repeat center/contain;mask:var(--sigmask) no-repeat center/contain;transform:rotate(-2deg);}" +
+      ".shh-text{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,58%);grid-template-rows:auto 1fr;padding:clamp(18px,3vw,40px) 0 0 0;}" +
+      ".shh-title{margin:0;padding-left:clamp(16px,3vw,40px);text-align:left;font-weight:700;color:var(--title,#072C66);font-size:clamp(2rem,1.2rem + 2.6vw,3.4rem);line-height:.98;letter-spacing:-.035em;}" +
+      ".shh-sig{position:relative;z-index:2;align-self:end;justify-self:end;box-sizing:border-box;padding:0 0 24px clamp(16px,3vw,40px);text-align:right;}" +
       ".shh-sig p{margin:0 0 4px;}" +
-      ".shh-sig .nm{font-size:clamp(1.5rem,1.1rem + 1.1vw,2.2rem);font-weight:700;line-height:1.05;color:var(--title,#072C66);}" +
-      ".shh-sig .cap{font-family:var(--sans,Inter,ui-sans-serif,system-ui,sans-serif);font-size:15px;color:var(--heading,#082B61);}" +
-      ".shh-sig .hd{font-size:17px;font-style:italic;}" +
-      ".shh-sig .qt{font-size:15px;line-height:1.45;}" +
-      ".shh-sig .sh-logo{display:inline-block;max-height:48px;max-width:14rem;width:auto;height:auto;object-fit:contain;margin-top:4px;padding:var(--logo-pad,0);border-radius:4px;background:var(--logo-plate,transparent);}" +
-      "@media (max-width:560px){.shh{aspect-ratio:auto;}.shh-photo{position:relative;width:100%;height:200px;}.shh-slide{border-radius:0;}.shh-text{position:relative;padding:20px 16px;text-align:left;}" +
-        ".shh-hug{display:none;}.shh-title{margin-bottom:12px;}.shh-photo::before{display:none;}}" + CROP_CSS;
+      ".shh-sig .nm{font-size:clamp(1.6rem,1.2rem + 1.2vw,2.3rem);font-weight:700;line-height:1.05;color:var(--title,#072C66);}" +
+      ".shh-sig .cap{font-size:16px;color:var(--heading,#082B61);}" +
+      ".shh-sig .hd{font-size:18px;font-style:italic;color:var(--heading,#082B61);}" +
+      ".shh-sig .lg{margin:0;}" +
+      ".shh-sig .sh-logo{display:inline-block;vertical-align:top;max-height:clamp(40px,2rem + 1.4vw,56px);max-width:min(16rem,100%);width:auto;height:auto;object-fit:contain;margin-top:4px;padding:var(--logo-pad,0);border-radius:4px;background:var(--logo-plate,transparent);}" +
+      // A phone (the funding hero's 760px step): the title, then the photo 200px tall without its curve, then the story.
+      "@media (max-width:760px){.shh{display:grid;grid-template-areas:'text' 'photo' 'sig';min-height:0;}.shh-text{display:contents;}" +
+        ".shh-title{grid-area:text;padding:24px clamp(16px,4vw,40px) 18px;}.shh-photo{grid-area:photo;position:relative;width:100%;height:200px;}.shh-slide{clip-path:none;}" +
+        ".shh-markwrap{left:16px;bottom:-18px;}.shh-mark{width:190px;}" +
+        ".shh-sig{grid-area:sig;justify-self:stretch;text-align:left;padding:24px clamp(16px,4vw,40px);}}" + CROP_CSS;
   }
   function header(p, o) {
     o = o || {};
-    var ratio = Math.max(2, num(o.ratio, 2.5, 2, 4)), dir = o.dir || "", fr = framing({ k: p.k, frame: surf(p.frame, "hero") }), src = p.photo ? esc((/^(blob:|data:|https?:|\/)/.test(p.photo) ? "" : dir) + p.photo) : "";
+    var dir = o.dir || "", fr = framing({ k: p.k, frame: surf(p.frame, "hero") }), src = p.photo ? esc((/^(blob:|data:|https?:|\/)/.test(p.photo) ? "" : dir) + p.photo) : "";
     var old = (fr.back ? '<img class="sh-back" src="' + src + '" alt="" aria-hidden="true">' : "") +
       '<img src="' + src + '" alt=""' + (fr.nudge ? ' style="' + fr.nudge + '"' : "") + ">";
     // A crop for the Hero header's desktop or phone shape draws that rectangle (cropped(), above); the other keeps old.
     var crop = src ? cropped(p, src, "hero_desktop", "hero_phone", 560, old, "") : null;
     var slide = src ? '<div class="shh-slide' + fr.cls + '"' + (fr.vars.length ? ' style="' + fr.vars.join(";") + '"' : "") + ">" + (crop || old) + "</div>" : "";
-    return '<header class="shh" style="--shh-ratio:' + ratio + '"' + (o.id ? ' id="' + esc(o.id) + '"' : "") + ">" +
-      '<div class="shh-photo" aria-hidden="true">' + slide + "</div>" +
-      '<div class="shh-text"><span class="shh-hug" aria-hidden="true"></span>' +
+    return '<header class="shh"' + (o.id ? ' id="' + esc(o.id) + '"' : "") + ">" +
+      '<div class="shh-photo" aria-hidden="true">' + slide +
+      '<span class="shh-markwrap"><span class="shh-mark" style="--sigmask:url(' + esc(dir) + 'assets/sam_signature.png)"></span></span></div>' +
+      '<div class="shh-text">' +
       (o.title ? '<h2 class="shh-title">' + esc(o.title) + "</h2>" : "") +
       '<div class="shh-sig"><p class="nm">' + esc(p.name || "") + "</p>" +
       (caption(p) ? '<p class="cap">' + esc(caption(p)) + "</p>" : "") +
       (p.head ? '<p class="hd">' + esc(p.head) + "</p>" : "") +
-      (p.quote ? '<p class="qt">\u201C' + esc(p.quote) + "\u201D</p>" : "") +
       "</div></div></header>";
   }
-  // The words sit at the header's foot: the block's top is pushed down until its last line clears the bottom padding
-  // (twice, since the curve gives each height its own line lengths), and the name becomes the button that opens the
-  // full story.
+  // The words at the header's foot, held one pad short of the curve by the same hug() the live heroes run.
   function wireHeader(root, p, o) {
     root = typeof root === "string" ? document.querySelector(root) : root;
     if (!root) return null;
@@ -421,19 +426,12 @@
     var lg = logo(p, o.dir), hd = sig && sig.querySelector(".hd");
     if (lg && sig) { var wrap = root.ownerDocument.createElement("p"); wrap.className = "lg"; wrap.appendChild(lg); if (hd) hd.insertAdjacentElement("afterend", wrap); else sig.appendChild(wrap); }
     var btn = nm ? nameButton(nm, p, o) : null;
-    function place() {
-      if (!sig) return;
-      var win = root.ownerDocument.defaultView;
-      if (win && win.matchMedia && win.matchMedia("(max-width:560px)").matches) { sig.style.marginTop = ""; return; }
-      for (var k = 0; k < 2; k++) {
-        var t = root.querySelector(".shh-text"), tb = t.getBoundingClientRect(), sb = sig.getBoundingClientRect();
-        var cur = parseFloat(sig.style.marginTop) || 0, room = tb.bottom - 28 - sb.bottom;
-        sig.style.marginTop = Math.max(0, cur + room) + "px";
-      }
-    }
+    function place() { hug({ hero: root, sig: sig, photo: root.querySelector(".shh-photo"), mark: root.querySelector(".shh-mark") }); }
     place();
-    var imgs = root.querySelectorAll("img");
+    var imgs = root.querySelectorAll("img"), win = root.ownerDocument.defaultView;
     Array.prototype.forEach.call(imgs, function (i) { if (!i.complete) i.addEventListener("load", place); });
+    if (win) win.addEventListener("resize", place);
+    if (root.ownerDocument.fonts && root.ownerDocument.fonts.ready) root.ownerDocument.fonts.ready.then(place);
     return { button: btn, place: place };
   }
 
@@ -537,5 +535,5 @@
     modalCss(doc);
     return b;
   }
-  window.CPL_STORY_HERO = { VIEWS: VIEWS, cropOf: cropOf, focusOf: focusOf, inCrop: inCrop, cropWindow: cropWindow, cropLayer: cropLayer, cropped: cropped, cropCss: cropCss, CROP_CSS: CROP_CSS, frame: FRAME, framing: framing, surf: surf, nudge: nudge, BACK: BACK, slides: slides, parse: parse, caption: caption, units: units, header: header, headerCss: headerCss, wireHeader: wireHeader, HUG_GAP: HUG_GAP, RING: RING, HUG_PAD: HUG_PAD, hug: hug, story: story, nameButton: nameButton, modalCss: modalCss, logo: logo, mount: mount, MS: MS };
+  window.CPL_STORY_HERO = { VIEWS: VIEWS, cropOf: cropOf, focusOf: focusOf, inCrop: inCrop, cropWindow: cropWindow, cropLayer: cropLayer, cropped: cropped, cropCss: cropCss, CROP_CSS: CROP_CSS, frame: FRAME, framing: framing, surf: surf, nudge: nudge, BACK: BACK, slides: slides, parse: parse, caption: caption, units: units, header: header, headerCss: headerCss, wireHeader: wireHeader, HUG_PAD: HUG_PAD, hug: hug, story: story, nameButton: nameButton, modalCss: modalCss, logo: logo, mount: mount, MS: MS };
 })();
