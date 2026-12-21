@@ -58,6 +58,7 @@ import _eths_remint as er  # noqa: E402  (apply_plan, load_docs, dump, ever_mint
 import _mapped_remint as mr  # noqa: E402  (modal, modal_title, code_of, lookup_titles)
 import alias_chain as ac  # noqa: E402  (the one chain: imported, never restated)
 import subject_decisions as SD  # noqa: E402  (a course's own local subject -> its discipline)
+import split_codes as SC  # noqa: E402  (re-mint step 3: codes whose meaning differs by college)
 from _suggest_unclassified import load_js  # noqa: E402
 
 DATE = "2026-12-18"
@@ -130,11 +131,18 @@ def split_list(v):
 
 
 class Resolver:
-    """A course's discipline from its own local subject (kb/subject_decisions.py precedence), with its TOP beside it."""
+    """A course's discipline from its own local subject (kb/subject_decisions.py precedence), with its TOP beside it.
 
-    def __init__(self, root=ROOT):
+    Re-mint step 3 (S849, kb/split_codes.py): the statewide filing reads a code with no college. Where the code means
+    different disciplines at different colleges (split), the statewide answer stands only when this college's own
+    identity members under the code carry the same discipline; otherwise the course is held (discipline None, from
+    split_code_held) with both answers beside it for the reviewer. A college's own save, a rule family and a COBI pick
+    are college-keyed and stand as before."""
+
+    def __init__(self, root=ROOT, split=None):
         self.d = SD.load(root)
         self.slugs = SD.slugs_by_college(root)
+        self.split = split
         self.cache = {}
 
     def of(self, college, subject):
@@ -150,8 +158,14 @@ class Resolver:
                     for alt in (bare, inner.group(1) if inner else None):
                         if alt and alt != subject and hit is None:
                             hit, src = self.d.resolve(slug, alt, "credit")
-            self.cache[k] = {"discipline": (hit or {}).get("discipline"), "from": src,
-                             "key": (hit or {}).get("key")}
+            rec_ = {"discipline": (hit or {}).get("discipline"), "from": src, "key": (hit or {}).get("key")}
+            if src == "local_subjects_list" and self.split is not None and subject and self.split.split(subject):
+                own = self.split.of(subject, college)
+                if own != rec_["discipline"]:
+                    rec_ = {"discipline": None, "from": "split_code_held", "key": rec_["key"],
+                            "statewide": rec_["discipline"], "college_own": own,
+                            "meanings": self.split.meanings(subject)}
+            self.cache[k] = rec_
         return self.cache[k]
 
 
@@ -206,7 +220,9 @@ def load_inputs(root=ROOT, date=DATE):
             "live": read_live(os.path.join(out_dir(root, date), "live_disciplines_read.txt")),
             "members_js": load_js(os.path.join(root, "unified_courses_members.js")),
             "lookup": load_js(os.path.join(root, "coci_lookup_data.js")),
-            "resolver": Resolver(root), "reservations": rec.load_id_reservations(), "vacated": ever_minted_before_this_pass()}
+            "resolver": Resolver(root, split=SC.SplitCodes(SC.holders(docs["memberships"]["memberships"],
+                                                                       docs["courses"]["courses"], SC.misfiled_mids()))),
+            "reservations": rec.load_id_reservations(), "vacated": ever_minted_before_this_pass()}
 
 
 # ── the plan ────────────────────────────────────────────────────────────────
@@ -246,8 +262,11 @@ def course_discipline(m, res):
     """One course's discipline evidence: its local subject first, its TOP beside it."""
     hit = res.of(m.get("college"), m.get("subject"))
     top = (m.get("top_code") or "").split(":")[0].strip()
-    return {"college": m.get("college"), "code": mr.code_of(m), "control_number": m.get("control_number"),
-            "top_code": top, "discipline": hit["discipline"], "from": hit["from"], "subject_key": hit["key"]}
+    out = {"college": m.get("college"), "code": mr.code_of(m), "control_number": m.get("control_number"),
+           "top_code": top, "discipline": hit["discipline"], "from": hit["from"], "subject_key": hit["key"]}
+    if hit["from"] == "split_code_held":
+        out.update(statewide=hit["statewide"], college_own=hit["college_own"], meanings=hit["meanings"])
+    return out
 
 
 def unit_discipline(rows):

@@ -808,5 +808,83 @@ if os.path.exists(os.path.join(AP, "plan.json")):
     for k, x in plan["retire"].items():
         check("(16) %s retires only when nothing reaches it" % k, (not x["retire"]) or x["list_courses_after"] == 0, x)
 
+# ── (17) Re-mint step 3 (S849): a split code's member is never filed by its code alone (kb/split_codes.py) ──────────
+# The statewide filing reads a local subject code with no college. Where the code means different disciplines at
+# different colleges, its statewide answer stands only when the college's own identity members under it agree; else
+# the course is held (split_code_held) and stays in its card's own part. What fails without it: Cerritos CS 102 La
+# Chicana (ETHN M1020) reads Computer Information Systems, the S842 misfile shape (DA: Advanced Tap Dance to DENT).
+import split_codes as SC  # noqa: E402
+rows = [("DA", "Dance College", "Dance"), ("DA", "Dance College", "Dance"), ("DA", "Dental College", "Dental Technology"),
+        ("ENGL", "Dance College", "English"), ("ENGL", "Dental College", "English")]
+sc = SC.SplitCodes(rows)
+check("(17a) a code two colleges file under two disciplines is split; one discipline everywhere is not",
+      sc.split("DA") and not sc.split("ENGL") and sc.meanings("DA") == ["Dance", "Dental Technology"])
+check("(17a) each college's own discipline under a split code", sc.of("DA", "Dance College") == "Dance"
+      and sc.of("DA", "Dental College") == "Dental Technology" and sc.of("DA", "Nowhere") is None)
+tie = SC.SplitCodes([("X", "C", "B"), ("X", "C", "A")])
+check("(17a) a tie at one college reads its alphabetically first discipline", tie.of("X", "C") == "A")
+mem = {"DENT M1009": [{"college": "Dance College", "subject": "DA"}], "DANC M1001": [{"college": "Dance College", "subject": "DA"}],
+       "DENT M1001": [{"college": "Dental College", "subject": "DA"}]}
+recs = {"DENT M1009": {"discipline": "Dental Technology"}, "DANC M1001": {"discipline": "Dance"},
+        "DENT M1001": {"discipline": "Dental Technology"}}
+check("(17b) a misfile sweep flag carries no vote: with it, the misfile masks nothing",
+      SC.SplitCodes(SC.holders(mem, recs, skip={"DENT M1009"})).of("DA", "Dance College") == "Dance")
+
+
+class _FakeD:
+    def __init__(self, hit, src):
+        self.hit, self.src = hit, src
+
+    def resolve(self, slug, code, band):
+        return self.hit, self.src
+
+
+def _resolver(hit, src):
+    r = capply.Resolver.__new__(capply.Resolver)
+    r.d, r.slugs, r.cache = _FakeD(hit, src), {"dance college": "dance", "dental college": "dental"}, {}
+    r.split = sc
+    return r
+
+
+_orig_key = capply.SD.college_key
+capply.SD.college_key = lambda c: (c or "").lower()
+try:
+    held = _resolver({"discipline": "Dental Technology", "key": "STATE:DA"}, "local_subjects_list").of("Dance College", "DA")
+    check("(17c) ⭐ the statewide answer on a split code its college disagrees with is held, both answers beside it",
+          held["discipline"] is None and held["from"] == "split_code_held" and held["statewide"] == "Dental Technology"
+          and held["college_own"] == "Dance", held)
+    ok = _resolver({"discipline": "Dental Technology", "key": "STATE:DA"}, "local_subjects_list").of("Dental College", "DA")
+    check("(17c) the statewide answer stands where the college's own members agree",
+          ok["discipline"] == "Dental Technology" and ok["from"] == "local_subjects_list", ok)
+    own = _resolver({"discipline": "Dental Technology", "key": "dance|DA"}, "subject_decision").of("Dance College", "DA")
+    check("(17c) a college's own save stands on a split code", own["discipline"] == "Dental Technology"
+          and own["from"] == "subject_decision", own)
+    none = _resolver({"discipline": "Dental Technology", "key": "STATE:DA"}, "local_subjects_list")
+    none.split = None
+    check("(17c) with no split measure the resolver reads as before",
+          none.of("Dance College", "DA")["discipline"] == "Dental Technology")
+    u = capply.course_discipline({"college": "Dance College", "subject": "DA", "course_number": "10"},
+                                 _resolver({"discipline": "Dental Technology", "key": "STATE:DA"}, "local_subjects_list"))
+    check("(17c) course_discipline carries the held course's two answers", u["discipline"] is None
+          and u["statewide"] == "Dental Technology" and u["college_own"] == "Dance", u)
+finally:
+    capply.SD.college_key = _orig_key
+
+# (17d) On the identity files as they stand: the three records confirmed by hand in S849.
+import _eths_remint as _er  # noqa: E402
+_docs = _er.load_docs(os.path.join(ROOT, "kb"))
+_res = capply.Resolver(ROOT, split=SC.SplitCodes(SC.holders(_docs["memberships"]["memberships"], _docs["courses"]["courses"],
+                                                            SC.misfiled_mids())))
+# (the statewide filing's reading of each code, which names another subject at that college)
+for col, code, cid, wrong in [("Cerritos College", "CS", "ETHN M1020", "Computer Information Systems"),
+                              ("Clovis Community College", "ESC", "IDST M1068", "Earth Science"),
+                              ("El Camino College", "AHIS", "ARTS M1070", "History")]:
+    h = _res.of(col, code)
+    check("(17d) ⭐ %s %s (%s) is not filed by its code's statewide meaning, %s" % (col, code, cid, wrong),
+          h["discipline"] != wrong and (h["from"] != "split_code_held" or h["statewide"] == wrong), h)
+src3 = open(os.path.join(ROOT, "kb", "_content_remint_apply.py"), encoding="utf-8").read()
+check("(17e) load_inputs builds the Resolver with the split measure, the sweep's flags left out",
+      "Resolver(root, split=SC.SplitCodes(SC.holders(" in src3 and "SC.misfiled_mids()" in src3)
+
 print("\n%d FAILED" % len(FAILS) if FAILS else "\nALL PASS")
 sys.exit(1 if FAILS else 0)
