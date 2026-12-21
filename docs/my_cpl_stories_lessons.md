@@ -229,3 +229,12 @@ pressed on the deployed site.
   is the order to prefer when the earlier PR's own merge is no longer wanted.
 - **NEXT:** confirm the nightly Stories sync carries `organization` and `audiences`; the Fact Sheet and MAP website
   crops stay preview-only while those cards draw from MAP's own site.
+
+## S848 (2026-12-21): the hero header type, the hug, and the editor's crop (#5192, #5193)
+
+- **A preview that draws its own layout drifts from the pages.** The manager preview used `SH.header()` while the Library, the Credential Catalog and the funding page each drew their own hero. Sam: *"the preview view should always be delivered in the prod views"*. The preview now draws the funding hero at its 1440px desktop width scaled down, and the live pages share the hug in `library/story_hero.js`. The rule covers one type at a time: hero header, slide show, website and fact sheet are separate types.
+- **Measure a hug against the curve, never by eye.** The Library's lines ended at one straight edge, 7 to 122px off the ellipse; the funding page held 35 to 41px. The shared `hug()` writes its polygon to `data-shape`, so a check can compare each line's end with the ellipse minus 36px.
+- **A control that works below the fold reads as broken.** The focus circle moved every preview, but it sat under a tall portrait photo, so the preview had scrolled away while it was dragged. Sam read it as doing nothing. Put a control and the thing it changes in one view.
+- **An acknowledgment belongs beside the button.** Save already wrote *Saved* on a line under the panel's frozen top row; nobody saw it. The result now sits in the button row, top and foot, and the top one is a status region.
+- **A starting crop must start where the page shows the photo.** Valencia's hero shows her whole photo anchored at the top (`contain`), but the default crop assumed a filled frame and cut across her mouth. A contained photo starts its box at the hero's anchor.
+- **Logos that look missing may be a cached page.** All 38 published stories carried a logo that loaded on Pages; Sam's missing logos showed after a reload.

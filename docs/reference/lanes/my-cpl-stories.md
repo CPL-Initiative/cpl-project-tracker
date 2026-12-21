@@ -112,3 +112,13 @@ the slide show and the Fact Sheet card draw a crop, keeping the focus point in v
 **DECIDED (S839, Sam's to revise):** the slide show's true shape is 16:9 (1440 by 810). **Open:** the Fact Sheet and
 MAP website crops are preview-only, since those public cards draw from MAP's own site
 (`tools/source_cpl_stories.mjs`). **NEXT:** Sam crops a story's six views and the next sync shows them live.
+**S848 (2026-12-21, #5193 merged; `r-stories-crop-in-frame-and-save-ack-sam-2026-12-21`):** Sam: the crop is *"a simple
+ability to crop the picture in the frame"*, and Save and Publish *"should both acknowledge when they are successfully done"*.
+The crop box and the focus circle now sit on one photo right under the preview, always open for the open tab's view (no
+Crop this view toggle); moving the circle moves an uncropped view's box; a contained photo (Valencia) starts its box at the
+hero's anchor; Saved, Published or Hidden and the time show beside the buttons. The circle always moved the previews: it sat
+below the fold. **The Hero header type (S848, #5192 merged; `r-preview-is-what-prod-delivers-sam-2026-12-21`,
+`r-match-funding-hero-header-type-only-sam-2026-12-21`):** the preview draws the funding hero at 1440 scaled down, and the
+Library and the Credential Catalog take its look (no ring, no fade, the shared 36px hug in `library/story_hero.js`). Sam:
+curate in the preview first, then publish to every view of that type (hero header, slide show, website, fact sheet are
+separate types). **NEXT:** move `funding-model/story_hero.js` onto the shared hug and `BAND_Y` framing (high-risk, COBIx).

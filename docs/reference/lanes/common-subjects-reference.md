@@ -35,22 +35,7 @@ umbrella has several
 
 ## Status
 
-**APPLIED (S839, Dec 18): the Batch-1 content re-mint** (#4893 the plan, #5091 the `kb_curation` apply, #5093 the
-follow-up). COBIx cleared the discipline gate (`d-batch-1-remint-discipline-gate-cleared-2026-12-18`). 20 re-keys and
-5 discipline-only moves (BUSI M1019 to ACCT M1110, ITIS M1417 to BUSI M1523), the 7 held cards split plus ELEC M1047,
-80 cross-lists, ELEC M1045, M9011 and M9046 to Welding, no retirements (ITIS M1578 and MACH M1063 kept). **RULED (Sam,
-2026-12-18):** ELEC, ELET and ELCT stay separate MQ disciplines and cross-list
-(`r-electricity-electronics-cross-list-sam-2026-12-18`). Re-key run 50388866495 (23 ids); supabase-migrate run
-50391427200 (109 guarded rows, receipt `kb/receipts/migration_s839_content_remint_b1_50391427200.json`); live read on
-#5091: cross_lists 80, CNST M1189 pointers 7, BUSI M1019 rows 0, ACCT M1110 rows 3; Honors pairs 381. #5093 resolves
-the twin-courses test through `kb/alias_chain.py`. The record: [`mid_lifecycle`](../mid_lifecycle.md), *the content
-re-mint, batch 1*. **Pitfall** (`p-daily-build-subject-recs-lag-after-remint-s839`): `scripts/daily_build.sh` builds
-`local_subject_recommendations.json` before `_statewide_subject_codes.py` rewrites the cards, so it lags a day after
-any re-mint; that turned `main` red until #5095 rebuilt it (MUSI M1046 now 87 through the cross-list). **NEXT:** SkyView
-layout points for the new split ids (DENT M1143, CNST M1188, CNST M1189); reorder the two steps in `daily_build.sh`.
-The three statewide filings (KIN, ART, CHICANO; #5072, #5076, #5077) are verbatim in
-[`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/common-subjects-reference.md (S839 checkpoint)*;
-**NEXT** there: confirm `kb/reference/subject_filings_owed.json`'s three rows read settled.
+**APPLIED (S839, Dec 18): the Batch-1 content re-mint:** verbatim in [`common_subject_code_tab_lessons`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S848)*.
 
 **LIVE (#3726, S717): a Common SUBJ for every MQ discipline** (95 assigned codes in `kb/discipline_canonical_subj4.json`, receipt `kb/receipts/csr_assigned_codes_s717.json`): verbatim in [`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/common-subjects-reference.md (S839 checkpoint)*.
 
@@ -72,16 +57,7 @@ experience), never its discipline ([`methodology-top-is-a-last-in-line-signal`](
 
 **LIVE: the Progress view (S425, 2026-10-19; guard `tests/csr_progress.test.js`):** verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *(S736 checkpoint)*.
 
-**LIVE: the List view (2026-11-01) and the Local subjects List (2026-11-03).** `#canonical-subj4/list` (one row per MQ
-discipline; Edit, Edit every row and *Confirm this pick* write the same `_CANON_SUBJ4::` kb_curation rows; the Reference
-view retired into it, 2026-11-04) and `#canonical-subj4/local[/<filter>]` (one row per local code; *Confirm* writes
-`_SUBJ_DISC::<CODE>` under DR-25). The paragraph as it stood, every surface, sync rule and guard named,
-[`docs/roadmap_archive_8.md`](../../roadmap_archive_8.md), *Moved from lanes/common-subjects-reference.md (S719
-checkpoint)*. Guards `tests/csr_list.test.js`, `tests/csr_list_panel.test.js`, `tests/csr_list_reference_port.test.js`,
-`tests/csr_local_subjects.test.js`. **Sync:** `phase-1e-sync.yml` is manual, and a code change lands with its re-mint.
-**Subjects job 6 (S771, S772; all LIVE: #4140, #4142, #4147, #4150, the #4149 pitfall):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S777 checkpoint)*.
-**NEXT:** the code-only titles with no recorded print form, for a person: Barstow ARTS, San Jose City ART, DANCE, MUSIC.
-**DONE, LIVE (#4183, S774): job 6 C4**, the HUMA move to Counseling/Human Services: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S775 checkpoint)*.
+**LIVE: the List view (2026-11-01) and the Local subjects List (2026-11-03):** verbatim in [`common_subject_code_tab_lessons`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S848)*.
 
 **Moved (S779):** the #4298 OPEN and #4300 MERGED lines as S778 left them: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S779 checkpoint)*.
 
