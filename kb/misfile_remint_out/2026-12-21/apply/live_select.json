@@ -1,0 +1,14 @@
+{
+  "_what": "Done means live: one SELECT on kb_curation after the migration (supabase-migrate run 50735669897, receipt kb/receipts/migration_s850_misfile_split_pointers_50735669897.json) and the re-key (supabase-rekey run 50736014797: 46 self-key filters + 46 merge_into filters, VERIFY 0 old keys and 0 old pointers left)",
+  "_at": "2026-12-21T05:40Z",
+  "_session": "S850",
+  "query": "apply/live_select.sql (built from apply/alias_map.json: the 46 re-keys, old ids and new ids)",
+  "result": {
+    "old_keys": 0,
+    "old_ptrs": 0,
+    "new_keys": 33,
+    "new_ptrs": 79,
+    "new_ids_live": 33
+  },
+  "reading": "No live row keys or points at a vacated id. 33 of the 46 new ids hold curation rows of their own. The other 13 hold none (AGPS M1033, AUTB M1072, ENGL M90FU, FTVE M11DV, KINE M14QS, KINE M2033, KINE M2034, KINE M9029, MATH M1363, MATH M90LO, MUSI M1653, SPAN M9011, SPAN M9012): their identity lives in the repo's files, and ENGL M90FU and MATH M90LO each take one merge_into pointer."
+}
