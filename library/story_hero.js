@@ -252,6 +252,7 @@
     f.removeAttribute("data-shape");
     var win = document.defaultView || window, pr = ph.getBoundingClientRect(), s0 = sig.getBoundingClientRect();
     if (!(pr.width > 0 && pr.height > 0)) return;  // no layout (a test DOM): the story keeps its straight edge
+    if (win.matchMedia && win.matchMedia("(max-width:760px)").matches) return;  // a phone: the page's own band layout
     if (s0.top >= pr.bottom - 1) return;           // stacked: the photo sits above the story
     var m0 = parseFloat(win.getComputedStyle(sig).marginRight) || 0, areaRight = s0.right + m0, left = sec.getBoundingClientRect().left;
     var mk = el(o.mark);
@@ -392,11 +393,20 @@
       ".shh-sig .hd{font-size:18px;font-style:italic;color:var(--heading,#082B61);}" +
       ".shh-sig .lg{margin:0;}" +
       ".shh-sig .sh-logo{display:inline-block;vertical-align:top;max-height:clamp(40px,2rem + 1.4vw,56px);max-width:min(16rem,100%);width:auto;height:auto;object-fit:contain;margin-top:4px;padding:var(--logo-pad,0);border-radius:4px;background:var(--logo-plate,transparent);}" +
-      // A phone (the funding hero's 760px step): the title, then the photo 200px tall without its curve, then the story.
-      "@media (max-width:760px){.shh{display:grid;grid-template-areas:'text' 'photo' 'sig';min-height:0;}.shh-text{display:contents;}" +
-        ".shh-title{grid-area:text;padding:24px clamp(16px,4vw,40px) 18px;}.shh-photo{grid-area:photo;position:relative;width:100%;height:200px;}.shh-slide{clip-path:none;}" +
-        ".shh-markwrap{left:16px;bottom:-18px;}.shh-mark{width:190px;}" +
-        ".shh-sig{grid-area:sig;justify-self:stretch;text-align:left;padding:24px clamp(16px,4vw,40px);}}" + CROP_CSS;
+      // A phone (the funding hero's 760px step and its band, Sam 2026-12-12 to 12-16): the title, then a 228px band in
+      // the hero's wash, the photo in its left 58% fading into the wash at its right edge, and the words in the right
+      // 42% over the band (the name large at the top, the path and headline small, the logo below), the mark on the
+      // band's lower right with its tails past the foot.
+      "@media (max-width:760px){.shh{display:grid;grid-template-areas:'text' 'photo';grid-template-rows:auto 228px;min-height:0;}.shh-text{display:contents;}" +
+        ".shh-title{grid-area:text;padding:24px clamp(16px,4vw,40px) 18px;}" +
+        ".shh-photo{grid-area:photo;position:relative;width:auto;min-height:228px;background:var(--surface,#fff);}" +
+        ".shh-slide{right:42%;clip-path:none;}" +
+        ".shh-slide::after{content:'';position:absolute;inset:0 0 0 auto;width:34%;background:linear-gradient(to left,var(--surface,#fff),transparent);}" +
+        ".shh-slide img{object-position:var(--dx,30%) var(--by,var(--dy,30%));transform:scale(var(--ds,1));transform-origin:var(--dx,30%) var(--by,var(--dy,30%));}.shh-slide.contain img{object-position:0% 0%;transform-origin:0% 0%;}" +
+        ".shh-sig{grid-area:photo;z-index:3;align-self:stretch;justify-self:end;width:42%;text-align:left;padding:12px 12px 12px 4px;}" +
+        ".shh-sig p{margin:0 0 1px;}.shh-sig .nm{font-size:clamp(1.6rem,8.4vw,2.2rem);line-height:1;margin-bottom:4px;overflow-wrap:anywhere;}" +
+        ".shh-sig .cap{font-size:12.5px;line-height:1.3;}.shh-sig .hd{font-size:13px;line-height:1.3;}.shh-sig .sh-logo{max-height:40px;}" +
+        ".shh-markwrap{z-index:4;bottom:-14px;left:auto;right:10px;filter:none;}.shh-mark{width:clamp(110px,32vw,140px);}}" + CROP_CSS;
   }
   function header(p, o) {
     o = o || {};
