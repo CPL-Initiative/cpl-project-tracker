@@ -1,7 +1,7 @@
 ---
 title: "NC / Learning Partners — lane state"
 created: 2026-08-28
-updated: 2026-12-05
+updated: 2026-12-21
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -80,7 +80,8 @@ public field; the next `library-publish.yml` run lists it ([library lane](librar
 - **LIVE (S857, #5244 `800609f5`, #5245 `09027c8b`; Sam's ask of 2026-12-21):** the page's College noncredit block covers every college COCI lists with noncredit programs, not only the 81 matched in CAEP: 2,807 Active and Approved programs at 106 colleges with their mirror-pair exam credit, rebuilt nightly in `cer-procedures.yml`. Detail in the Library lane.
 
 **NEXT:** (1) the listing above, on Sam's press; (2) join the CAEP inventory into the Commons as a
-learning partner offerings collection; (3) widen the thin credentials (CNA, pharmacy tech, CDL) where an exhibit could
+learning partner offerings collection: registered S860 ([`data_sources`](../data_sources.md), *The CAEP noncredit
+inventory*); **waits on the 2026-11-23 workbook from Sam**, since only the 1,537 programs matched to a credential are on file; (3) widen the thin credentials (CNA, pharmacy tech, CDL) where an exhibit could
 be built; (4) item ① of the value÷effort list above, the four standalone noncredit institutions at zero in MAP
 (S602, COBIx #2891). **Re-measured live S775** (`chatbox_exhibits`, synced 2026-12-04 20:52Z): North Orange Continuing
 Education 0, San Diego College of Continuing Education 0, Calbright College Non-Credit 0; Mt. San Antonio College 75,
