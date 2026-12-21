@@ -34,6 +34,7 @@ from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import _card_descriptions as CD  # noqa: E402  (a split card carries its own members' description, S860)
 import _eths_remint as er  # noqa: E402  (apply_plan, load_docs, dump, rekey_skyview)
 
 STAMP = "_subject_unfold_from"
@@ -188,11 +189,12 @@ def apply(subject, receipt_path, live_path, U, today=None, write=True):
                   "discipline_provisional": modal([m.get("subject") for m in go]),
                   "common_title": modal([pulled[m["control_number"]]["title"] for m in go]) or parent.get("common_title"),
                   "common_title_source": "split part: the leavers' modal title (kb/_subject_unfold_apply.py)",
-                  "description_source": "inherited from %s at the unfold; review" % sid,
+                  "description": None, "description_source": None,  # never the parent's text (S860)
                   "classified_at": None, "classified_by": "kb/_subject_unfold_apply.py (S793, %s)" % o["awaiting_remint"]["scope"],
                   "reviewed_at": None, "reviewed_by": None, "c_id": None, "ccn_id": None,
                   "_notes": "split from %s by the unfold rule (%s)" % (sid, U.RULE_ID), STAMP: sid,
                   **member_stats(go)})
+        CD.carry(r, [(m.get("college") or "", str(m.get("control_number") or "").strip().upper()) for m in go])
         recs[nid] = r
         recs[sid] = {**parent, **member_stats(stay)}
         counts["split_records_added"] += 1

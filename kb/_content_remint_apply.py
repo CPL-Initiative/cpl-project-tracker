@@ -53,6 +53,7 @@ from collections import Counter, defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import _card_descriptions as CD  # noqa: E402  (a split card carries its own members' description, S860)
 import _authority_recode_dryrun as rec  # noqa: E402  (Allocator, kept_number, SUBJ4_RE, load_id_reservations)
 import _eths_remint as er  # noqa: E402  (apply_plan, load_docs, dump, ever_minted_ids, fresh_read_check)
 import _mapped_remint as mr  # noqa: E402  (modal, modal_title, code_of, lookup_titles)
@@ -615,10 +616,11 @@ def apply_plan(docs, plan):
             r.update({"course_id": p["new_id"], "subject_4letter": p["new_id"].split(" ")[0], "discipline": p["discipline"],
                       "subject": mr.modal([x.get("subject") for x in rows]),
                       "discipline_provisional": mr.modal([x.get("subject") for x in rows]),
-                      "description_source": "inherited from %s at the split; review" % cid,
+                      "description": None, "description_source": None,  # never the parent's text (S860)
                       "classified_at": None, "classified_by": "kb/_content_remint_apply.py (%s, %s)" % (SESSION, SCOPE),
                       "reviewed_at": None, "reviewed_by": None,
                       "_notes": "split from %s by discipline (%s)" % (cid, s["source"]), SPLIT_STAMP: cid})
+            CD.carry(r, [(m.get("college") or "", str(m.get("control_number") or "").strip().upper()) for m in rows])
             courses[p["new_id"]] = r
             counts["records_added"] += 1
             counts["members_moved"] += len(rows)

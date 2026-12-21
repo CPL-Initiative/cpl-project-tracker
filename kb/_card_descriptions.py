@@ -7,7 +7,8 @@ already carried a COCI CatalogDescription in the tracker (the Courses bot's find
 fae1860). The card records had none of their own: kb/_zband_retire_apply.py (3,924 cards) and kb/_remint_apply.py
 (1,231 cards) never carried a description onto a new card, and the auditor read only the card's own field. This
 module is the one place a card's description is filled, and the re-mint scripts call carry() so a new card cannot
-drop it again.
+drop it again. A split card used to keep its parent's text (`inherited from X at the split; review`): 41 cards, none
+with a member that carries it. That text counts as no description, so the fill replaces it (S860).
 
 THE FILL (fill_cards), in order, for each card whose description is blank or carries the legacy marker:
   1. COCI. The members' CatalogDescription in kb/reference/coci_course_list.xlsx: the most common text; on a tie, the
@@ -77,9 +78,16 @@ def clean(text):
     return "" if t in ("", "/", "-", "NULL", "N/A") else t
 
 
+def borrowed(rec):
+    """True when a split copied the parent card's description onto this one ("inherited from DENT M1042 at the split;
+    review"). It describes the parent's courses: three sonography cards read dental assisting (S860)."""
+    return str((rec or {}).get("description_source") or "").startswith("inherited from ")
+
+
 def has_description(rec):
-    """True when the card's own description is real text (the legacy marker never is)."""
-    return bool(clean((rec or {}).get("description"))) and (rec or {}).get("description_flag") != LEGACY_FLAG
+    """True when the card's own description is real text (the legacy marker and a borrowed text never are)."""
+    return (bool(clean((rec or {}).get("description"))) and (rec or {}).get("description_flag") != LEGACY_FLAG
+            and not borrowed(rec))
 
 
 def pick(texts):
@@ -260,7 +268,10 @@ def fill_cards(courses, memberships, singletons, mjs, coci, active, local):
             counts["already_had_one"] += 1
             continue
         controls = member_controls(cid, rec, memberships, singletons, mjs)
-        got = describe(controls, coci, active, local)
+        # The card's own membership rows first; the page's member file also holds the cards merged into it, which may
+        # be another field's (DENT M1001's dental and EEG clinicals under RADT M1087, S860).
+        own = [(x.get("college") or "", str(x.get("control_number") or "").strip().upper()) for x in memberships.get(cid) or []]
+        got = describe(own, coci, active, local) or describe(controls, coci, active, local)
         new = dict(got or legacy_fields())
         new["description_filled_by"] = FILLED_BY
         before = {k: rec[k] for k in FIELDS if rec.get(k) is not None}
