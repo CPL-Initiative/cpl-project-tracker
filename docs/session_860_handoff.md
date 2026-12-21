@@ -33,7 +33,9 @@ Spend: not available; 2026-12-21T20:43Z on.
 
 ## Open PRs
 
-- #5255 (S858's receipts and emergency handoff; low-risk, merges on green).
+- #5259 (the weekly source census: a site it may not read no longer rejects its batch of 30; high-risk, needs a Ready
+  line and No blockers). After it merges, dispatch `program-source-census.yml` with `mode=apply` on `main`, then confirm
+  no `program_source_registry` row still reads Dec 6; its success closes issue #4754.
 - #5258 (Hartnell; high-risk because it adds a CI step; needs COBIx's No blockers).
 - This checkpoint's PR.
 
@@ -49,6 +51,11 @@ Spend: not available; 2026-12-21T20:43Z on.
    Sam's look before the port; SLPA M1042 and M1043 from the Cerritos catalog.
 4. **commons:** the next PR of `docs/reference/commons_views_retirement_plan.md` (section 5), after #5249.
 5. **nc-learning-partners:** the CAEP inventory into the Commons as a source.
+
+6. **Two nightly jobs can lose their push** (issues #5241, #5256): when another job writes the same generated status file
+   first, `git pull --rebase` conflicts and the step ends before its next try. The gap census has succeeded since. Not fixed.
+7. The context hook's first reading after a compact can be the one from before it (it said 1,560 left; the meter said
+   226,680). Run `python3 kb/_context_budget.py` before acting on it.
 
 ## Opening line for the next session
 
