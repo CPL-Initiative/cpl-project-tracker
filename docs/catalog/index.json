@@ -18469,8 +18469,21 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 809,
+   "count": 810,
    "docs": [
+    {
+     "created": "2026-12-21",
+     "governs": [],
+     "n": 861,
+     "path": "docs/session_861_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff"
+     ],
+     "title": "Session 861 handoff",
+     "type": null,
+     "updated": "2026-12-21"
+    },
     {
      "created": "2026-12-21",
      "governs": [],
@@ -31485,5 +31498,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1753
+ "total": 1754
 }
