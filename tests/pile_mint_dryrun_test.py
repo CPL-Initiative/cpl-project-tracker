@@ -170,8 +170,19 @@ check("a twin of MATH M1001 (TRIGONOMETRY folds with Trigonometry) is held for A
 
 # ── validations and determinism ──
 check("every validation passes on the fixture", all(v["pass"] for v in plan["validation"].values()))
-check("V1: every wave course lands once (23 in the wave)", plan["validation"]["V1_every_wave_course_lands_once"]["pass"]
-      and plan["measures"]["wave"] == 23)
+check("V1: every wave course lands once (25 in the wave: S848 added G1 and G2)", plan["validation"]["V1_every_wave_course_lands_once"]["pass"]
+      and plan["measures"]["wave"] == 25)
+# ── S848 re-mint step 2: the guard ──
+check("S848 (c): a title that shares no word with two MATH titles is held, never placed (G1 Advanced Tap Dance)",
+      held.get("G1") == "title_shares_no_word_with_its_subj4" and "G1" not in by_cn)
+check("S848 (b): DA means dance at one college and dental at another, so route (i) never files B College's DA course "
+      "as dance (G2)", "G2" not in by_cn or (by_cn["G2"]["id"].startswith("DENT ")))
+g = plan["guard_s848"]
+check("S848: the plan records the guard (every flag stops voting, the split codes, the title check's measures)",
+      g["misfile_min"] == 0 and g["codes_split_by_college"] >= 1 and g["title_check_holders"] > 0
+      and g["title_word_min"] == 2)
+check("S848: the title words drop case, plurals, numerals and stop words",
+      pm.title_words("Introduction to the Algebras II") == {"introduction", "algebra"})
 again = pm.compute_plan(copy.deepcopy(inp), "2026-11-21")
 check("two runs write identical bytes", pm.dump(plan) == pm.dump(again))
 nursing = pm.compute_plan(fixture(top="1230.10: Registered Nursing"), "2026-11-21")

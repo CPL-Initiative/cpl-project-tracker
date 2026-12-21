@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 839,
-  "moniker": "SkyShearwater",
+  "session": 848,
+  "moniker": "Sky 848",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_840_handoff.md",
+  "handoff": "docs/session_849_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,13 +62,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-19T00:27:36Z",
+  "written_at": "2026-12-21T01:37:22Z",
   "project": "subjects",
   "next_step": {
-    "title": "Confirm the three statewide filings settle",
-    "text": "Confirm that KIN, ART and CHICANO read settled in the subject filings owed, now that the Batch-1 re-mint has used them; then fix the daily build order that left the subject recommendations a day behind after the re-mint."
+    "title": "Re-mint the split courses by their college",
+    "text": "The content re-mint's apply files a split member by its local subject code alone; make it read the college too, then file the split list as a decision card (as of 2026-12-21: 19 mixed, 2 wrong-target, 26 split-code targets, 366 weaker flags)."
   },
   "changes": [
+    {
+      "at": "2026-12-21T01:30Z",
+      "text": "Session 848 added the pile-mint guard: every course the misfile check doubted stops voting, routes (i) and (iii) skip the 459 local codes that mean different subjects at different colleges, and a placed title must share a word with two titles already in its subject (pull request 5195)."
+    },
     {
       "at": "2026-12-18T20:10:00Z",
       "text": "Session 839 rebuilt the local subject recommendations and the stray-code rescore after the Batch-1 re-mint turned main red; MUSI M1046 now scores 87 through its cross-list (pull request 5095)."

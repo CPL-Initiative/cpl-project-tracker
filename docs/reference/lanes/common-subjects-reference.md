@@ -35,22 +35,7 @@ umbrella has several
 
 ## Status
 
-**APPLIED (S839, Dec 18): the Batch-1 content re-mint** (#4893 the plan, #5091 the `kb_curation` apply, #5093 the
-follow-up). COBIx cleared the discipline gate (`d-batch-1-remint-discipline-gate-cleared-2026-12-18`). 20 re-keys and
-5 discipline-only moves (BUSI M1019 to ACCT M1110, ITIS M1417 to BUSI M1523), the 7 held cards split plus ELEC M1047,
-80 cross-lists, ELEC M1045, M9011 and M9046 to Welding, no retirements (ITIS M1578 and MACH M1063 kept). **RULED (Sam,
-2026-12-18):** ELEC, ELET and ELCT stay separate MQ disciplines and cross-list
-(`r-electricity-electronics-cross-list-sam-2026-12-18`). Re-key run 50388866495 (23 ids); supabase-migrate run
-50391427200 (109 guarded rows, receipt `kb/receipts/migration_s839_content_remint_b1_50391427200.json`); live read on
-#5091: cross_lists 80, CNST M1189 pointers 7, BUSI M1019 rows 0, ACCT M1110 rows 3; Honors pairs 381. #5093 resolves
-the twin-courses test through `kb/alias_chain.py`. The record: [`mid_lifecycle`](../mid_lifecycle.md), *the content
-re-mint, batch 1*. **Pitfall** (`p-daily-build-subject-recs-lag-after-remint-s839`): `scripts/daily_build.sh` builds
-`local_subject_recommendations.json` before `_statewide_subject_codes.py` rewrites the cards, so it lags a day after
-any re-mint; that turned `main` red until #5095 rebuilt it (MUSI M1046 now 87 through the cross-list). **NEXT:** SkyView
-layout points for the new split ids (DENT M1143, CNST M1188, CNST M1189); reorder the two steps in `daily_build.sh`.
-The three statewide filings (KIN, ART, CHICANO; #5072, #5076, #5077) are verbatim in
-[`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/common-subjects-reference.md (S839 checkpoint)*;
-**NEXT** there: confirm `kb/reference/subject_filings_owed.json`'s three rows read settled.
+**APPLIED (S839, Dec 18): the Batch-1 content re-mint:** verbatim in [`common_subject_code_tab_lessons`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S848)*.
 
 **LIVE (#3726, S717): a Common SUBJ for every MQ discipline** (95 assigned codes in `kb/discipline_canonical_subj4.json`, receipt `kb/receipts/csr_assigned_codes_s717.json`): verbatim in [`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/common-subjects-reference.md (S839 checkpoint)*.
 
@@ -72,16 +57,7 @@ experience), never its discipline ([`methodology-top-is-a-last-in-line-signal`](
 
 **LIVE: the Progress view (S425, 2026-10-19; guard `tests/csr_progress.test.js`):** verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *(S736 checkpoint)*.
 
-**LIVE: the List view (2026-11-01) and the Local subjects List (2026-11-03).** `#canonical-subj4/list` (one row per MQ
-discipline; Edit, Edit every row and *Confirm this pick* write the same `_CANON_SUBJ4::` kb_curation rows; the Reference
-view retired into it, 2026-11-04) and `#canonical-subj4/local[/<filter>]` (one row per local code; *Confirm* writes
-`_SUBJ_DISC::<CODE>` under DR-25). The paragraph as it stood, every surface, sync rule and guard named,
-[`docs/roadmap_archive_8.md`](../../roadmap_archive_8.md), *Moved from lanes/common-subjects-reference.md (S719
-checkpoint)*. Guards `tests/csr_list.test.js`, `tests/csr_list_panel.test.js`, `tests/csr_list_reference_port.test.js`,
-`tests/csr_local_subjects.test.js`. **Sync:** `phase-1e-sync.yml` is manual, and a code change lands with its re-mint.
-**Subjects job 6 (S771, S772; all LIVE: #4140, #4142, #4147, #4150, the #4149 pitfall):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S777 checkpoint)*.
-**NEXT:** the code-only titles with no recorded print form, for a person: Barstow ARTS, San Jose City ART, DANCE, MUSIC.
-**DONE, LIVE (#4183, S774): job 6 C4**, the HUMA move to Counseling/Human Services: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S775 checkpoint)*.
+**LIVE: the List view (2026-11-01) and the Local subjects List (2026-11-03):** verbatim in [`common_subject_code_tab_lessons`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S848)*.
 
 **Moved (S779):** the #4298 OPEN and #4300 MERGED lines as S778 left them: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S779 checkpoint)*.
 
@@ -134,7 +110,7 @@ The stray-codes paragraph (S730 to S733: `r-no-mid-on-a-stray-code-sam-2026-11-2
 **DECIDED (Sam, 2026-12-19, S843): "Build with the check."** The 144 strong (85+) misfiled-subject moves apply only where every member course agrees; `kb/remint_dryrun/s843_member_check.json` holds the verdicts. **#5134 (high-risk, COBIx No blockers on a201eef1 and 4491dc9e):** 123 moves applied in the committed files; 19 mixed and 2 wrong-target (SLPA M1042, M1043) held for splits; receipt `kb/misfile_remint_out/2026-12-19/apply/`; alias map registered in `kb/alias_chain.py`; one guarded bot `discipline` UPDATE (AUTO M1296 to AUTB M1296, `mismint-s113@bot`) in `kb/migrations/2026-12-19_s843_misfile_remint_discipline.sql`.
 **Open on SLPA M1042/M1043:** COBIx reads Cerritos dental-assisting clinicals filed by local code on Dec 18; S843 read speech-language (TOP 1220). Held either way; settle from the Cerritos catalog.
 **Root causes (COBIx's trace, 2026-12-19):** the May 20 college-less subject map (07c04801a; 115 of 172 strong flags), the May 21-22 college-less TOP join (0bfc6945b, ceb905253; 25), the June 9 TOP fallback and June 12 fold (b0e5d0dfb, e5e20cbf4; 30), the Dec 18 content-remint split (449c655e00; 2).
-**DONE (S844):** #5134 merged; `supabase-rekey.yml` (run 50532435940) and `supabase-migrate.yml` (run 50532392925) ran at 19:53Z on Dec 19, and the live SELECT is on the receipt (`live_select.json`). **NEXT, in order:** (2) the pile-mint guard in `kb/_pile_mint_dryrun.py` (routes i-iii check title and TOP; flags under 85 stop voting; the DA/APPR/WLD/ES/AMT/BOT/CAT/WS/FT collisions in `kb/reference/subject_discipline_map.json`); (3) `kb/_content_remint_apply.py` `course_discipline` files a split member by its local code alone; (4) the split list for Sam: 19 mixed, 2 wrong-target, 26 split-code targets, 366 weaker flags.
+**DONE (S844):** #5134 merged; `supabase-rekey.yml` (run 50532435940) and `supabase-migrate.yml` (run 50532392925) ran at 19:53Z on Dec 19, and the live SELECT is on the receipt (`live_select.json`). **DONE (S848, `d-pile-mint-guard-step2-s848`, proposed):** step (2), the pile-mint guard: every sweep flag stops voting; routes (i) and (iii) skip the 459 codes whose holders differ by college; a title check on (i) to (iii) (a shared word with two titles under the SUBJ4) holds 352 of 1,155 flagged courses and 6% of rightly filed ones; TOP unread (Rule 7, which overrides this line's old "title and TOP"). Routes (i) to (iii) placed no course before or after, so nothing applied moved. The map's DA/APPR/WLD/ES/AMT/BOT/CAT/WS/FT collisions stay open: the split-code skip covers them in the mint without editing the map. **NEXT, in order:** (3) `kb/_content_remint_apply.py` `course_discipline` files a split member by its local code alone; (4) the split list for Sam: 19 mixed, 2 wrong-target, 26 split-code targets, 366 weaker flags.
 
 ## NEXT
 
