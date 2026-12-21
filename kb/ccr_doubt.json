@@ -1,14 +1,46 @@
 {
  "_about": "The Courses List's Discipline in doubt job (#coci-lookup/list/doubt), written by kb/_ccr_seed_recheck_dryrun.py --doubt. Each card's description points to another discipline, or TOP alone does. A person rules on each in the List's side panel and says why; a reason marked for similar cards is a proposed procedure (kb/ccr_procedures.json). Read-only: the ruling is the write.",
- "cards": [],
+ "cards": [
+  {
+   "colleges": 3,
+   "desc": [
+    [
+     "Physical Education Disabled Students",
+     0.2636
+    ],
+    [
+     "Kinesiology",
+     0.2364
+    ],
+    [
+     "Health and Safety: Noncredit",
+     0.1438
+    ]
+   ],
+   "desc_kind": "desc_differs_close",
+   "discipline": "Kinesiology",
+   "id": "KINE M9029",
+   "members": 3,
+   "title": "Fitness for Older Adults",
+   "verdict": "for_a_curator",
+   "votes": {
+    "Health": 1,
+    "Kinesiology": 1
+   },
+   "why": [
+    "description",
+    "top"
+   ]
+  }
+ ],
  "counts": {
   "carried": 0,
-  "description": 0,
+  "description": 1,
   "settled": 27,
   "top_only": 0
  },
  "discipline": "Kinesiology",
- "generated_at": "2026-12-20T07:24:27Z",
+ "generated_at": "2026-12-21T06:00:41Z",
  "schema": 1,
  "settled": [
   {

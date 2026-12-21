@@ -1,6 +1,6 @@
 {
  "_about": "Snapshot-tier metrics for the public CPL Fact Sheet (fact-sheet/). Sourced from the same MAP Custom Reporting Module exhibit data as COBI's headline KPI cards, so the two never diverge. Refreshed by the daily dashboard cron.",
- "_as_of": "2026-12-20T06:56:23.318Z",
+ "_as_of": "2026-12-21T05:38:42.487Z",
  "credit_recommendations": {
   "total": "366,084",
   "ccc": "14,117",

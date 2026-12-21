@@ -4,26 +4,26 @@
 // pull. Aggregate, small-cell-suppressed counts ONLY (see
 // docs/kb-notes/adr-funding-priority-metrics-privacy.md). Do not hand-edit.
 window.CPL_FUNDING_PERF = {
- "as_of": "2026-12-20",
+ "as_of": "2026-12-21",
  "basis": "MAP View_StudentAggregatedValues_APIDataset — distinct students per college; Test students and test colleges excluded; P2 = transcribed CPL units >= 6, P3 = any transcribed CPL, PE = any eligible CPL units identified, PA = any APPLIED CPL units (the middle funnel rung: eligible -> applied -> transcribed; unlike eligible it does not carry the ACE/JST skill-level duplication, and unlike eligible it is an action the college took), PP = portal-origin (Potential Student = Yes) with any transcribed CPL (the CPL Student Portal / Landing Page metric; small & mostly test until launch), PPA = APPLIED units among those same portal-origin students — the measure the Access metric asks for, and NOT a subset of PA: pe/pa/p2/p3 all EXCLUDE Potential Student = Yes, so PA and PPA describe disjoint cohorts (per MAP). PAC/PTC = APPLIED/TRANSCRIBED units for students whose Counselor step is checked (Counselor_Verified), both cohorts; present only when the pull carries that column. NC_PE/NC_PA/NC_PT = the same three rungs among students whose LocID2 resolves to a known noncredit origin (present only when the pull carries LocID2; see the `origination` block for the per-origin scoped cuts). *_u keys are UNIT sums over exactly the same students as their count (first row per college+student, matching the count dedupe); statewide unit sums are the plain sum of the per-college sums, NOT sid-deduped, because units are awarded per college",
  "suppress_below": 10,
  "statewide": {
-  "pe": 57626,
-  "pa": 49816,
+  "pe": 57718,
+  "pa": 52143,
   "ppa": 126,
-  "p2": 5535,
-  "p3": 21181,
+  "p2": 6805,
+  "p3": 23416,
   "pp": 7,
   "ppe": 138,
-  "pac": 9434,
-  "ptc": 8744,
-  "pe_u": 1777135.75,
-  "pa_u": 283226.7,
+  "pac": 10795,
+  "ptc": 10105,
+  "pe_u": 1778698.75,
+  "pa_u": 316233.7,
   "ppa_u": 805.0,
   "ppe_u": 7614.0,
-  "pac_u": 72283.2,
-  "ptc_u": 65846.45,
-  "p3_u": 120193.15,
+  "pac_u": 93492.2,
+  "ptc_u": 87055.45,
+  "p3_u": 152924.15,
   "pp_u": 78.5,
   "nc_exh": 546,
   "nc_course": 0,
@@ -83,10 +83,10 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "American River": {
-   "pe": 93,
-   "pe_u": 5343.0,
-   "pa": 93,
-   "pa_u": 279.0,
+   "pe": 185,
+   "pe_u": 10614.0,
+   "pa": 185,
+   "pa_u": 555.0,
    "ppa": 0,
    "ppa_u": 0.0,
    "p2": 0,
@@ -1169,26 +1169,24 @@ window.CPL_FUNDING_PERF = {
   },
   "LA Pierce": {
    "pe": 2721,
-   "pe_u": 45776.0,
-   "pa": 443,
-   "pa_u": 1839.0,
+   "pe_u": 45772.0,
+   "pa": 2678,
+   "pa_u": 37555.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 9.0,
-   "p2": 32,
-   "p3": 313,
-   "p3_u": 1312.0,
+   "p2": 2050,
+   "p3": 2548,
+   "p3_u": 37028.0,
    "pp": 0,
    "pp_u": 0.0,
    "ppe": null,
    "ppe_suppressed": true,
    "ppe_u": 36.0,
-   "pac": null,
-   "pac_suppressed": true,
-   "pac_u": 197.0,
-   "ptc": null,
-   "ptc_suppressed": true,
-   "ptc_u": 185.0,
+   "pac": 1370,
+   "pac_u": 21406.0,
+   "ptc": 1369,
+   "ptc_u": 21394.0,
    "nc_exh": 0,
    "nc_course": 0,
    "nc_cdcp": 62,
@@ -1482,15 +1480,15 @@ window.CPL_FUNDING_PERF = {
   },
   "Merced": {
    "pe": 3345,
-   "pe_u": 29561.5,
+   "pe_u": 25857.5,
    "pa": 1966,
-   "pa_u": 10056.0,
+   "pa_u": 7071.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 5.0,
-   "p2": 911,
+   "p2": 163,
    "p3": 1928,
-   "p3_u": 9866.0,
+   "p3_u": 6881.0,
    "pp": 0,
    "pp_u": 0.0,
    "ppe": null,
@@ -2905,8 +2903,8 @@ window.CPL_FUNDING_PERF = {
   },
   "American River": {
    "Military": {
-    "pe": 93,
-    "pa": 93,
+    "pe": 185,
+    "pa": 185,
     "p3": 0
    }
   },
@@ -3547,8 +3545,8 @@ window.CPL_FUNDING_PERF = {
    },
    "Standardized Assessment": {
     "pe": 2238,
-    "pa": 0,
-    "p3": 0
+    "pa": 2235,
+    "p3": 2235
    }
   },
   "LA Swest": {
@@ -4947,8 +4945,8 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Military": {
-   "pe": 33930,
-   "pa": 30137,
+   "pe": 34022,
+   "pa": 30229,
    "p3": 2954
   },
   "Military | Other": {
@@ -4995,8 +4993,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Standardized Assessment": {
    "pe": 5928,
-   "pa": 2335,
-   "p3": 2162
+   "pa": 4570,
+   "p3": 4397
   }
  },
  "cpl_types_note": "Distinct-student counts per college per `CPL Type Description`, for the funnel rungs pe/pa/p3. COUNTS ONLY — no unit sums, because each source row carries the student's TOTAL credits rather than that type's portion, so a per-type unit sum would attribute the whole total to every type a student carries. A student holding two types counts once under each, so the types do NOT sum to the college's undifferentiated count. Batch Cx/AP/IB uploads arrive already-transcribed by construction (students already in the college SIS, surfaced in MAP), so read p3 by type before treating a transcribed figure as lifecycle work.",
@@ -5004,32 +5002,33 @@ window.CPL_FUNDING_PERF = {
   "source": "View_CreditDistributionByCollege_APIDataset",
   "note": "MAP's own per-college totals, which include Test/Potential rows we exclude — so a small positive gap is expected. A ratio near 2.0 would mean our per-student rows are partitions, not repeats, and the first-seen reducer is dropping units.",
   "ours": {
-   "pe_u": 1777135.75,
-   "pa_u": 283226.7,
-   "p3_u": 120193.15
+   "pe_u": 1778698.75,
+   "pa_u": 316233.7,
+   "p3_u": 152924.15
   },
   "map": {
-   "pe_u": 1784749.75,
-   "pa_u": 284031.7,
-   "p3_u": 120271.65
+   "pe_u": 1786312.75,
+   "pa_u": 317038.7,
+   "p3_u": 153002.65
   },
   "ratio": {
    "pe_u": 1.0043,
-   "pa_u": 1.0028,
-   "p3_u": 1.0007
+   "pa_u": 1.0025,
+   "p3_u": 1.0005
   }
  },
  "vet_star": {
   "Chaffey": true,
+  "LA Pierce": true,
   "Santiago Canyon": true,
   "San Francisco": true,
   "San Diego Mesa": true,
   "San Diego City": true,
   "Moreno Valley": true,
+  "Merced": true,
   "San Diego Miramar": true,
   "Bakersfield": true,
   "Norco College": true,
-  "Merced": true,
   "Cabrillo": true,
   "West LA": true,
   "Riverside": true,
@@ -5058,7 +5057,6 @@ window.CPL_FUNDING_PERF = {
   "East LA": true,
   "Mission": true,
   "San Joaquin Delta": true,
-  "LA Pierce": true,
   "LA Trade": true,
   "Crafton Hills": false,
   "Clovis": true,
@@ -5085,6 +5083,7 @@ window.CPL_FUNDING_PERF = {
   "Merritt": true,
   "Allan Hancock": false,
   "Diablo Valley": true,
+  "American River": false,
   "San Mateo": true,
   "Reedley College": true,
   "Laney": true,
@@ -5100,7 +5099,6 @@ window.CPL_FUNDING_PERF = {
   "Foothill": false,
   "Pasadena": false,
   "Columbia": true,
-  "American River": false,
   "Redwoods": true,
   "Madera": true,
   "Alameda": true,
@@ -5136,7 +5134,7 @@ window.CPL_FUNDING_PERF = {
   "Cosumnes River": false,
   "Palomar": false
  },
- "vet_star_as_of": "2026-12-20",
+ "vet_star_as_of": "2026-12-21",
  "vet_star_threshold": 0.75,
  "vet_star_n": 88,
  "vet_jst": {
@@ -5144,6 +5142,11 @@ window.CPL_FUNDING_PERF = {
    "vets": 207,
    "jst": 443,
    "pct": 2.1401
+  },
+  "LA Pierce": {
+   "vets": 286,
+   "jst": 221,
+   "pct": 0.7727
   },
   "Santiago Canyon": {
    "vets": 232,
@@ -5170,6 +5173,11 @@ window.CPL_FUNDING_PERF = {
    "jst": 1098,
    "pct": 1.1706
   },
+  "Merced": {
+   "vets": 231,
+   "jst": 277,
+   "pct": 1.1991
+  },
   "San Diego Miramar": {
    "vets": 1172,
    "jst": 1744,
@@ -5184,11 +5192,6 @@ window.CPL_FUNDING_PERF = {
    "vets": 686,
    "jst": 595,
    "pct": 0.8673
-  },
-  "Merced": {
-   "vets": 231,
-   "jst": 277,
-   "pct": 1.1991
   },
   "Cabrillo": {
    "vets": 93,
@@ -5330,11 +5333,6 @@ window.CPL_FUNDING_PERF = {
    "jst": 486,
    "pct": 1.8837
   },
-  "LA Pierce": {
-   "vets": 286,
-   "jst": 221,
-   "pct": 0.7727
-  },
   "LA Trade": {
    "vets": 310,
    "jst": 478,
@@ -5465,6 +5463,11 @@ window.CPL_FUNDING_PERF = {
    "jst": 186,
    "pct": 0.9688
   },
+  "American River": {
+   "vets": 311,
+   "jst": 185,
+   "pct": 0.5949
+  },
   "San Mateo": {
    "vets": 181,
    "jst": 182,
@@ -5539,11 +5542,6 @@ window.CPL_FUNDING_PERF = {
    "vets": 43,
    "jst": 37,
    "pct": 0.8605
-  },
-  "American River": {
-   "vets": 311,
-   "jst": 185,
-   "pct": 0.5949
   },
   "Redwoods": {
    "vets": 108,

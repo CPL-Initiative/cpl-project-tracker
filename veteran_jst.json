@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-20T06:56:23.722499+00:00",
+  "scraped_at": "2026-12-21T05:38:42.787816+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
@@ -13,6 +13,11 @@
     "Chaffey College": {
       "vets": 207,
       "jst": 443,
+      "star": true
+    },
+    "Los Angeles Pierce College": {
+      "vets": 286,
+      "jst": 221,
       "star": true
     },
     "Santiago Canyon College": {
@@ -40,6 +45,11 @@
       "jst": 1098,
       "star": true
     },
+    "Merced College": {
+      "vets": 231,
+      "jst": 277,
+      "star": true
+    },
     "San Diego Miramar College": {
       "vets": 1172,
       "jst": 1744,
@@ -53,11 +63,6 @@
     "Norco College": {
       "vets": 686,
       "jst": 595,
-      "star": true
-    },
-    "Merced College": {
-      "vets": 231,
-      "jst": 277,
       "star": true
     },
     "Cabrillo College": {
@@ -200,11 +205,6 @@
       "jst": 486,
       "star": true
     },
-    "Los Angeles Pierce College": {
-      "vets": 286,
-      "jst": 221,
-      "star": true
-    },
     "Los Angeles Trade Technical College": {
       "vets": 310,
       "jst": 478,
@@ -335,6 +335,11 @@
       "jst": 186,
       "star": true
     },
+    "American River College": {
+      "vets": 311,
+      "jst": 185,
+      "star": false
+    },
     "College of San Mateo": {
       "vets": 181,
       "jst": 182,
@@ -409,11 +414,6 @@
       "vets": 43,
       "jst": 37,
       "star": true
-    },
-    "American River College": {
-      "vets": 311,
-      "jst": 185,
-      "star": false
     },
     "College of the Redwoods": {
       "vets": 108,

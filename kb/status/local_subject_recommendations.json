@@ -224,7 +224,7 @@
   "counts": {
    "art-family": {
     "already": 29,
-    "courses_flags": 380,
+    "courses_flags": 379,
     "fill": 1,
     "matched": 74,
     "replace": 44
@@ -19337,18 +19337,6 @@
      "Computer Animation I",
      "C",
      "MATH M10OI",
-     "MATH",
-     "art-family",
-     "MULT",
-     "subject"
-    ],
-    [
-     "santa_barbara_city",
-     "MAT",
-     "137",
-     "Visual Effects for Film, Television and Gaming",
-     "C",
-     "MATH M1350",
      "MATH",
      "art-family",
      "MULT",

@@ -1142,6 +1142,20 @@
 "top": "no_top",
 "verdict": "for_a_curator"
 },
+"AGPS M1033": {
+"desc": "desc_agrees_clear",
+"discipline": "Agricultural Production",
+"source": "title_keyword",
+"top": "top_agrees",
+"verdict": "confirmed_by_description_and_top"
+},
+"AGPS M1034": {
+"desc": "desc_agrees_close",
+"discipline": "Agricultural Production",
+"source": "title_keyword",
+"top": "top_agrees",
+"verdict": "unsettled"
+},
 "AGPS M1063": {
 "desc": "desc_differs_close",
 "discipline": "Agriculture",
@@ -1155,6 +1169,13 @@
 "source": null,
 "top": "top_differs",
 "verdict": "for_a_curator"
+},
+"AGPS M1090": {
+"desc": "desc_agrees_clear",
+"discipline": "Agricultural Production",
+"source": null,
+"top": "top_agrees",
+"verdict": "confirmed_by_description_and_top"
 },
 "AGPS M1115": {
 "desc": "desc_differs_thin",
@@ -3774,13 +3795,6 @@
 "top": "no_top",
 "verdict": "for_a_curator"
 },
-"ARTH M1035": {
-"desc": "desc_differs_thin",
-"discipline": "Art History",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
-},
 "ARTH M1036": {
 "desc": "desc_agrees_clear",
 "discipline": "Art History",
@@ -3843,13 +3857,6 @@
 "source": null,
 "top": "no_top",
 "verdict": "confirmed_by_description"
-},
-"ARTH M1620": {
-"desc": "desc_differs_close",
-"discipline": "Art History",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
 },
 "ARTS M1002": {
 "desc": "desc_differs_clear",
@@ -6875,13 +6882,6 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
-"ARTS M1520": {
-"desc": "desc_differs_close",
-"discipline": "Art",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
 "ARTS M1522": {
 "desc": "desc_differs_close",
 "discipline": "Art",
@@ -7385,13 +7385,6 @@
 "source": null,
 "top": "top_differs",
 "verdict": "for_a_curator"
-},
-"ARTS M1604": {
-"desc": "desc_differs_clear",
-"discipline": "Art",
-"source": null,
-"top": "top_agrees",
-"verdict": "unsettled"
 },
 "ARTS M1605": {
 "desc": "desc_differs_clear",
@@ -9227,6 +9220,13 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
+"ATHL M1458": {
+"desc": "desc_agrees_clear",
+"discipline": "Kinesiology",
+"source": null,
+"top": "top_agrees",
+"verdict": "confirmed_by_description_and_top"
+},
 "AUTB M1001": {
 "desc": "desc_agrees_clear",
 "discipline": "Auto Body Technology",
@@ -9471,6 +9471,13 @@
 "source": null,
 "top": "no_top",
 "verdict": "confirmed_by_description"
+},
+"AUTB M1072": {
+"desc": "desc_differs_thin",
+"discipline": "Auto Body Technology",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
 },
 "AUTB M1095": {
 "desc": "desc_agrees_clear",
@@ -11270,6 +11277,13 @@
 "source": null,
 "top": "top_agrees",
 "verdict": "unsettled"
+},
+"AUTO M1322": {
+"desc": "desc_agrees_clear",
+"discipline": "Automotive Technology",
+"source": "top_code",
+"top": "top_agrees",
+"verdict": "confirmed_by_description_and_top"
 },
 "AUTO M9001": {
 "desc": "desc_agrees_clear",
@@ -22198,13 +22212,6 @@
 "top": "top_differs",
 "verdict": "for_a_curator"
 },
-"CHEM M1088": {
-"desc": "desc_differs_clear",
-"discipline": "Chemistry",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
 "CHEM M1089": {
 "desc": "desc_agrees_close",
 "discipline": "Chemistry",
@@ -31046,6 +31053,13 @@
 "top": "no_top",
 "verdict": "confirmed_by_description"
 },
+"DANC M1012": {
+"desc": "desc_agrees_clear",
+"discipline": "Dance",
+"source": null,
+"top": "no_top",
+"verdict": "confirmed_by_description"
+},
 "DANC M1013": {
 "desc": "desc_agrees_clear",
 "discipline": "Dance",
@@ -33986,7 +34000,28 @@
 "top": "no_top",
 "verdict": "confirmed_by_description"
 },
+"DANC M1516": {
+"desc": "desc_agrees_clear",
+"discipline": "Dance",
+"source": null,
+"top": "no_top",
+"verdict": "confirmed_by_description"
+},
+"DANC M1586": {
+"desc": "desc_agrees_clear",
+"discipline": "Dance",
+"source": null,
+"top": "no_top",
+"verdict": "confirmed_by_description"
+},
 "DANC M1592": {
+"desc": "desc_agrees_clear",
+"discipline": "Dance",
+"source": null,
+"top": "no_top",
+"verdict": "confirmed_by_description"
+},
+"DANC M1604": {
 "desc": "desc_agrees_clear",
 "discipline": "Dance",
 "source": null,
@@ -36996,13 +37031,6 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
-"EDUC M1053": {
-"desc": "desc_differs_thin",
-"discipline": "Education",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
 "EDUC M1054": {
 "desc": "desc_differs_clear",
 "discipline": "Education",
@@ -37017,21 +37045,7 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
-"EDUC M1056": {
-"desc": "desc_differs_clear",
-"discipline": "Education",
-"source": null,
-"top": "no_top",
-"verdict": "for_a_curator"
-},
 "EDUC M1057": {
-"desc": "desc_differs_close",
-"discipline": "Education",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
-},
-"EDUC M1058": {
 "desc": "desc_differs_close",
 "discipline": "Education",
 "source": null,
@@ -37051,13 +37065,6 @@
 "source": null,
 "top": "top_differs",
 "verdict": "for_a_curator"
-},
-"EDUC M1062": {
-"desc": "desc_differs_thin",
-"discipline": "Education",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
 },
 "EDUC M1063": {
 "desc": "desc_differs_close",
@@ -37787,27 +37794,6 @@
 "top": "top_differs",
 "verdict": "for_a_curator"
 },
-"ELEC M1097": {
-"desc": "desc_differs_thin",
-"discipline": "Electricity",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"ELEC M1098": {
-"desc": "desc_differs_thin",
-"discipline": "Electricity",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"ELEC M1099": {
-"desc": "desc_differs_thin",
-"discipline": "Electricity",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
 "ELEC M1118": {
 "desc": "desc_differs_clear",
 "discipline": "Electricity",
@@ -37877,27 +37863,6 @@
 "source": null,
 "top": "top_agrees",
 "verdict": "unsettled"
-},
-"ELEC M9003": {
-"desc": "desc_differs_close",
-"discipline": "Electricity",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
-},
-"ELEC M9007": {
-"desc": "desc_differs_close",
-"discipline": "Electricity",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
-},
-"ELEC M9008": {
-"desc": "desc_differs_close",
-"discipline": "Electricity",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
 },
 "ELEC M9010": {
 "desc": "desc_differs_clear",
@@ -38158,13 +38123,6 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
-"ELEC M9054": {
-"desc": "desc_differs_clear",
-"discipline": "Electricity",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
 "ELEC M9055": {
 "desc": "desc_differs_clear",
 "discipline": "Electricity",
@@ -38185,13 +38143,6 @@
 "source": null,
 "top": "top_differs",
 "verdict": "unsettled"
-},
-"ELEC M9058": {
-"desc": "desc_differs_clear",
-"discipline": "Electricity",
-"source": null,
-"top": "no_top",
-"verdict": "for_a_curator"
 },
 "ELEC M9059": {
 "desc": "desc_differs_thin",
@@ -41602,6 +41553,13 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
+"ENGL M9058": {
+"desc": "desc_differs_thin",
+"discipline": "English",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
 "ENGR M1003": {
 "desc": "desc_differs_clear",
 "discipline": "Engineering",
@@ -43359,6 +43317,13 @@
 "top": "top_differs",
 "verdict": "for_a_curator"
 },
+"ESLN M9054": {
+"desc": "desc_differs_clear",
+"discipline": "English as a Second Language (ESL): Noncredit",
+"source": null,
+"top": "top_differs",
+"verdict": "for_a_curator"
+},
 "ESLN M9062": {
 "desc": "desc_differs_thin",
 "discipline": "English as a Second Language (ESL): Noncredit",
@@ -44276,27 +44241,6 @@
 "top": "top_agrees",
 "verdict": "confirmed_by_description_and_top"
 },
-"ETHS M1249": {
-"desc": "desc_differs_thin",
-"discipline": "Ethnic Studies",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"ETHS M1250": {
-"desc": "desc_differs_clear",
-"discipline": "Ethnic Studies",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"ETHS M1251": {
-"desc": "desc_differs_clear",
-"discipline": "Ethnic Studies",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
 "ETHS M1253": {
 "desc": "desc_agrees_clear",
 "discipline": "Ethnic Studies",
@@ -44409,13 +44353,6 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
-"ETHS M1272": {
-"desc": "desc_differs_clear",
-"discipline": "Ethnic Studies",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
 "ETHS M1274": {
 "desc": "desc_agrees_clear",
 "discipline": "Ethnic Studies",
@@ -44464,13 +44401,6 @@
 "source": null,
 "top": "top_differs",
 "verdict": "unsettled"
-},
-"ETHS M1284": {
-"desc": "desc_differs_clear",
-"discipline": "Ethnic Studies",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
 },
 "ETHS M1285": {
 "desc": "desc_agrees_clear",
@@ -44920,13 +44850,6 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
-"FASH M1136": {
-"desc": "desc_agrees_clear",
-"discipline": "Fashion and Related Technologies",
-"source": null,
-"top": "top_differs",
-"verdict": "unsettled"
-},
 "FASH M1137": {
 "desc": "desc_differs_close",
 "discipline": "Fashion and Related Technologies",
@@ -45228,13 +45151,6 @@
 "top": "no_top",
 "verdict": "for_a_curator"
 },
-"FCSH M1018": {
-"desc": "desc_differs_close",
-"discipline": "Family and Consumer Studies/ Home Economics",
-"source": "top_division",
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
 "FCSH M1020": {
 "desc": "desc_differs_clear",
 "discipline": "Family and Consumer Studies/ Home Economics",
@@ -45311,13 +45227,6 @@
 "source": "top_division",
 "top": "no_top",
 "verdict": "for_a_curator"
-},
-"FCSH M1033": {
-"desc": "desc_differs_thin",
-"discipline": "Family and Consumer Studies/ Home Economics",
-"source": "top_division",
-"top": "no_top",
-"verdict": "unsettled"
 },
 "FCSH M1036": {
 "desc": "desc_differs_clear",
@@ -45949,20 +45858,6 @@
 "top": "top_differs",
 "verdict": "unsettled"
 },
-"FDNT M1013": {
-"desc": "desc_differs_clear",
-"discipline": "Nutritional Science/Dietetics",
-"source": "title_keyword",
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"FDNT M1014": {
-"desc": "desc_differs_close",
-"discipline": "Nutritional Science/Dietetics",
-"source": "title_keyword",
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
 "FDNT M1015": {
 "desc": "desc_differs_clear",
 "discipline": "Nutritional Science/Dietetics",
@@ -46270,6 +46165,13 @@
 "source": null,
 "top": "top_differs",
 "verdict": "unsettled"
+},
+"FDNT M1136": {
+"desc": "desc_differs_close",
+"discipline": "Nutritional Science/Dietetics",
+"source": null,
+"top": "top_differs",
+"verdict": "for_a_curator"
 },
 "FDNT M9001": {
 "desc": "desc_agrees_clear",
@@ -56953,13 +56855,6 @@
 "top": "no_top",
 "verdict": "unsettled"
 },
-"HVAC M1002": {
-"desc": "desc_differs_thin",
-"discipline": "Air Conditioning, Refrigeration, Heating",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
-},
 "HVAC M1004": {
 "desc": "desc_differs_clear",
 "discipline": "Air Conditioning, Refrigeration, Heating",
@@ -57498,6 +57393,13 @@
 "source": null,
 "top": "top_differs",
 "verdict": "for_a_curator"
+},
+"HVAC M1126": {
+"desc": "desc_differs_thin",
+"discipline": "Air Conditioning, Refrigeration, Heating",
+"source": "top_code",
+"top": "top_agrees",
+"verdict": "unsettled"
 },
 "HVAC M9001": {
 "desc": "desc_differs_close",
@@ -69336,6 +69238,139 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
+"KINE M2026": {
+"desc": "desc_agrees_clear",
+"discipline": "Kinesiology",
+"source": null,
+"top": "no_top",
+"verdict": "confirmed_by_description"
+},
+"KINE M2027": {
+"desc": "desc_differs_close",
+"discipline": "Kinesiology",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
+"KINE M2028": {
+"desc": "desc_agrees_thin",
+"discipline": "Kinesiology",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
+"KINE M2029": {
+"desc": "desc_agrees_thin",
+"discipline": "Kinesiology",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
+"KINE M2030": {
+"desc": "desc_agrees_clear",
+"discipline": "Kinesiology",
+"source": null,
+"top": "top_agrees",
+"verdict": "confirmed_by_description_and_top"
+},
+"KINE M2031": {
+"desc": "desc_agrees_clear",
+"discipline": "Kinesiology",
+"source": null,
+"top": "top_agrees",
+"verdict": "confirmed_by_description_and_top"
+},
+"KINE M2032": {
+"desc": "desc_agrees_clear",
+"discipline": "Kinesiology",
+"source": null,
+"top": "top_agrees",
+"verdict": "confirmed_by_description_and_top"
+},
+"KINE M2033": {
+"desc": "desc_agrees_close",
+"discipline": "Kinesiology",
+"source": "top_division",
+"top": "top_agrees",
+"verdict": "unsettled"
+},
+"KINE M2034": {
+"desc": "desc_agrees_thin",
+"discipline": "Kinesiology",
+"source": "top_division",
+"top": "no_top",
+"verdict": "unsettled"
+},
+"KINE M2035": {
+"desc": "desc_differs_close",
+"discipline": "Kinesiology",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
+"KINE M2036": {
+"desc": "desc_differs_thin",
+"discipline": "Kinesiology",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
+"KINE M2037": {
+"desc": "desc_differs_close",
+"discipline": "Kinesiology",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
+"KINE M2038": {
+"desc": "desc_differs_thin",
+"discipline": "Kinesiology",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
+"KINE M2039": {
+"desc": "desc_differs_thin",
+"discipline": "Kinesiology",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
+"KINE M2040": {
+"desc": "desc_agrees_close",
+"discipline": "Kinesiology",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
+"KINE M2041": {
+"desc": "desc_differs_thin",
+"discipline": "Kinesiology",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
+"KINE M2042": {
+"desc": "desc_differs_thin",
+"discipline": "Kinesiology",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
+"KINE M2043": {
+"desc": "desc_agrees_close",
+"discipline": "Kinesiology",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
+"KINE M2044": {
+"desc": "desc_differs_thin",
+"discipline": "Kinesiology",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
 "KINE M9003": {
 "desc": "desc_differs_thin",
 "discipline": "Kinesiology",
@@ -69482,6 +69517,13 @@
 "source": null,
 "top": "top_agrees",
 "verdict": "unsettled"
+},
+"KINE M9029": {
+"desc": "desc_differs_close",
+"discipline": "Kinesiology",
+"source": null,
+"top": "top_differs",
+"verdict": "for_a_curator"
 },
 "LABR M1001": {
 "desc": "desc_differs_close",
@@ -70761,8 +70803,8 @@
 "desc": "desc_differs_clear",
 "discipline": "Manufacturing Technology",
 "source": "top_code",
-"top": "top_differs",
-"verdict": "for_a_curator"
+"top": "top_agrees",
+"verdict": "unsettled"
 },
 "MANU M1018": {
 "desc": "desc_differs_close",
@@ -72234,13 +72276,6 @@
 "top": "top_agrees",
 "verdict": "unsettled"
 },
-"MATH M1350": {
-"desc": "desc_differs_clear",
-"discipline": "Mathematics",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
 "MATH M1351": {
 "desc": "desc_agrees_clear",
 "discipline": "Mathematics",
@@ -72303,6 +72338,13 @@
 "source": null,
 "top": "top_agrees",
 "verdict": "unsettled"
+},
+"MATH M1363": {
+"desc": "desc_agrees_clear",
+"discipline": "Mathematics",
+"source": null,
+"top": "top_agrees",
+"verdict": "confirmed_by_description_and_top"
 },
 "MATH M9002": {
 "desc": "desc_agrees_clear",
@@ -73871,6 +73913,13 @@
 "source": null,
 "top": "top_agrees",
 "verdict": "confirmed_by_description_and_top"
+},
+"MULT M1350": {
+"desc": "desc_agrees_close",
+"discipline": "Multimedia",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
 },
 "MULT M9001": {
 "desc": "no_desc",
@@ -76497,13 +76546,6 @@
 "top": "top_agrees",
 "verdict": "confirmed_by_description_and_top"
 },
-"MUSI M1586": {
-"desc": "desc_differs_clear",
-"discipline": "Music",
-"source": null,
-"top": "top_agrees",
-"verdict": "unsettled"
-},
 "MUSI M1587": {
 "desc": "desc_agrees_close",
 "discipline": "Music",
@@ -76944,6 +76986,20 @@
 "source": null,
 "top": "top_differs",
 "verdict": "unsettled"
+},
+"MUSI M1652": {
+"desc": "desc_differs_close",
+"discipline": "Music",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
+"MUSI M1653": {
+"desc": "desc_agrees_clear",
+"discipline": "Music",
+"source": null,
+"top": "top_agrees",
+"verdict": "confirmed_by_description_and_top"
 },
 "MUSI M9001": {
 "desc": "no_desc",
@@ -80690,6 +80746,13 @@
 "top": "top_differs",
 "verdict": "unsettled"
 },
+"PEDS M1053": {
+"desc": "desc_agrees_thin",
+"discipline": "Physical Education Disabled Students",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
 "PEDS M9001": {
 "desc": "desc_differs_thin",
 "discipline": "Physical Education Disabled Students",
@@ -83434,6 +83497,27 @@
 "top": "top_agrees",
 "verdict": "confirmed_by_description_and_top"
 },
+"PLMB M1097": {
+"desc": "desc_differs_thin",
+"discipline": "Plumbing",
+"source": null,
+"top": "top_differs",
+"verdict": "for_a_curator"
+},
+"PLMB M1098": {
+"desc": "desc_differs_close",
+"discipline": "Plumbing",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
+"PLMB M1099": {
+"desc": "desc_differs_thin",
+"discipline": "Plumbing",
+"source": null,
+"top": "top_differs",
+"verdict": "for_a_curator"
+},
 "PLMB M9001": {
 "desc": "no_desc",
 "discipline": "Plumbing",
@@ -84000,13 +84084,6 @@
 "source": null,
 "top": "top_agrees",
 "verdict": "unsettled"
-},
-"POLS M1090": {
-"desc": "desc_differs_clear",
-"discipline": "Political Science",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
 },
 "POLS M1091": {
 "desc": "desc_differs_clear",
@@ -89671,6 +89748,20 @@
 "top": "top_differs",
 "verdict": "for_a_curator"
 },
+"SPAN M9011": {
+"desc": "desc_agrees_close",
+"discipline": "Foreign Languages",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
+"SPAN M9012": {
+"desc": "desc_agrees_close",
+"discipline": "Foreign Languages",
+"source": null,
+"top": "no_top",
+"verdict": "unsettled"
+},
 "STMF M1021": {
 "desc": "desc_differs_clear",
 "discipline": "Steamfitting",
@@ -92352,6 +92443,13 @@
 "top": "top_differs",
 "verdict": "for_a_curator"
 },
+"THTR M1520": {
+"desc": "desc_differs_thin",
+"discipline": "Drama/Theater Arts",
+"source": null,
+"top": "top_agrees",
+"verdict": "unsettled"
+},
 "THTR M9001": {
 "desc": "desc_differs_clear",
 "discipline": "Drama/Theater Arts",
@@ -94326,13 +94424,6 @@
 "top": "top_differs",
 "verdict": "unsettled"
 },
-"WELD M1124": {
-"desc": "desc_differs_close",
-"discipline": "Welding",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
-},
 "WELD M1125": {
 "desc": "desc_agrees_clear",
 "discipline": "Welding",
@@ -94382,13 +94473,6 @@
 "top": "top_differs",
 "verdict": "unsettled"
 },
-"WELD M1132": {
-"desc": "desc_differs_thin",
-"discipline": "Welding",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
 "WELD M1133": {
 "desc": "desc_agrees_clear",
 "discipline": "Welding",
@@ -94410,13 +94494,6 @@
 "top": "no_top",
 "verdict": "confirmed_by_description"
 },
-"WELD M1136": {
-"desc": "desc_differs_close",
-"discipline": "Welding",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
-},
 "WELD M1137": {
 "desc": "desc_agrees_close",
 "discipline": "Welding",
@@ -94430,13 +94507,6 @@
 "source": null,
 "top": "no_top",
 "verdict": "confirmed_by_description"
-},
-"WELD M1139": {
-"desc": "desc_differs_thin",
-"discipline": "Welding",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
 },
 "WELD M1140": {
 "desc": "desc_agrees_clear",
@@ -94529,20 +94599,6 @@
 "top": "no_top",
 "verdict": "confirmed_by_description"
 },
-"WELD M1153": {
-"desc": "desc_differs_thin",
-"discipline": "Welding",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
-},
-"WELD M1154": {
-"desc": "desc_differs_close",
-"discipline": "Welding",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
-},
 "WELD M1155": {
 "desc": "desc_agrees_clear",
 "discipline": "Welding",
@@ -94552,13 +94608,6 @@
 },
 "WELD M1156": {
 "desc": "desc_agrees_close",
-"discipline": "Welding",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
-},
-"WELD M1157": {
-"desc": "desc_differs_thin",
 "discipline": "Welding",
 "source": null,
 "top": "no_top",
@@ -94577,13 +94626,6 @@
 "source": null,
 "top": "no_top",
 "verdict": "confirmed_by_description"
-},
-"WELD M1160": {
-"desc": "desc_differs_thin",
-"discipline": "Welding",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
 },
 "WELD M1161": {
 "desc": "desc_agrees_clear",
@@ -94675,20 +94717,6 @@
 "source": null,
 "top": "no_top",
 "verdict": "confirmed_by_description"
-},
-"WELD M1175": {
-"desc": "desc_differs_close",
-"discipline": "Welding",
-"source": null,
-"top": "top_differs",
-"verdict": "for_a_curator"
-},
-"WELD M1176": {
-"desc": "desc_differs_thin",
-"discipline": "Welding",
-"source": null,
-"top": "no_top",
-"verdict": "unsettled"
 },
 "WELD M1177": {
 "desc": "desc_agrees_clear",
@@ -95105,9 +95133,9 @@
 }
 },
 "counts": {
-"confirmed_by_description": 1643,
-"confirmed_by_description_and_top": 1782,
-"for_a_curator": 2856,
-"unsettled": 7305
+"confirmed_by_description": 1648,
+"confirmed_by_description_and_top": 1791,
+"for_a_curator": 2836,
+"unsettled": 7315
 }
 }

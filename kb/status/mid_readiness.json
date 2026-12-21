@@ -6,7 +6,7 @@
   "the outcomes comparison saw every member the reads now give text (per M-ID), and no strong or partial split waits on an answer"
  ],
  "_sources": {
-  "members": "unified_courses_members.js generated 2026-12-20 07:14",
+  "members": "unified_courses_members.js generated 2026-12-21 05:52",
   "courses": "kb/status/subject_courses/<slug>.json",
   "decisions": "kb/status/subject_decisions.json",
   "subject_map": "kb/reference/subject_discipline_map.json",
@@ -16,8 +16,8 @@
   "outcomes_compare": "kb/status/mid_outcomes_compare_2026-12-20.json.gz",
   "outcomes_compare_rows": 143433,
   "outcomes_reads_rows": 144185,
-  "outcomes_current": true,
-  "outcomes_stale_mids": 0
+  "outcomes_current": false,
+  "outcomes_stale_mids": 4
  },
  "folds_not_applied": {
   "n": 3,
@@ -50,18 +50,18 @@
    "college": "Cerritos College",
    "code": "AED",
    "why": "AED (Adult Education) gave 45 shared M-IDs an ELEC prefix through the subject map (f-aed-electricity-gave-elec-m90-s707); AED is unmapped since #3693.",
-   "mids": 127,
-   "ready": 74,
-   "held": 53,
-   "members": 3076,
+   "mids": 129,
+   "ready": 73,
+   "held": 56,
+   "members": 3074,
    "member_status": {
-    "settled": 2801,
+    "settled": 2799,
     "college not read": 35,
     "call below Confident": 18,
     "category has no common code": 24,
     "no noncredit category": 198
    },
-   "fully_settled_mids": 75,
+   "fully_settled_mids": 77,
    "codes_to_settle": [
     {
      "college": "Cerritos College",
@@ -706,51 +706,6 @@
       ]
      ]
     },
-    "ELEC M9003": {
-     "ready": true,
-     "members": 3,
-     "settled": 3,
-     "held_members": {},
-     "codes": {
-      "BSKL": 3
-     },
-     "shape": "one code",
-     "outcomes": {
-      "class": "Not enough text",
-      "level": null
-     },
-     "reasons": [],
-     "held": []
-    },
-    "ELEC M9007": {
-     "ready": true,
-     "members": 3,
-     "settled": 3,
-     "held_members": {},
-     "codes": {
-      "BSKL": 3
-     },
-     "shape": "one code",
-     "outcomes": {
-      "class": "Not enough text",
-      "level": null
-     },
-     "reasons": [],
-     "held": []
-    },
-    "ELEC M9008": {
-     "ready": true,
-     "members": 3,
-     "settled": 3,
-     "held_members": {},
-     "codes": {
-      "OLAD": 3
-     },
-     "shape": "one code",
-     "outcomes": null,
-     "reasons": [],
-     "held": []
-    },
     "ELEC M9010": {
      "ready": true,
      "members": 2,
@@ -1227,25 +1182,6 @@
       ]
      ]
     },
-    "ELEC M9054": {
-     "ready": false,
-     "members": 6,
-     "settled": 6,
-     "held_members": {},
-     "codes": {
-      "BSKL": 4,
-      "ESLN": 2
-     },
-     "shape": "splits along code",
-     "outcomes": {
-      "class": "Split",
-      "level": "partial"
-     },
-     "reasons": [
-      "a partial outcomes split waits on a person's answer"
-     ],
-     "held": []
-    },
     "ELEC M9055": {
      "ready": true,
      "members": 2,
@@ -1269,19 +1205,6 @@
       "BSKL": 1
      },
      "shape": "splits along code",
-     "outcomes": null,
-     "reasons": [],
-     "held": []
-    },
-    "ELEC M9058": {
-     "ready": true,
-     "members": 3,
-     "settled": 3,
-     "held_members": {},
-     "codes": {
-      "BSKL": 3
-     },
-     "shape": "one code",
      "outcomes": null,
      "reasons": [],
      "held": []
@@ -2469,6 +2392,34 @@
      "reasons": [],
      "held": []
     },
+    "ENGL M9058": {
+     "ready": true,
+     "members": 1,
+     "settled": 1,
+     "held_members": {},
+     "codes": {
+      "BSKL": 1
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [],
+     "held": []
+    },
+    "ENGL M90FU": {
+     "ready": false,
+     "members": 2,
+     "settled": 2,
+     "held_members": {},
+     "codes": {
+      "BSKL": 2
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [
+      "the outcomes comparison has not run on the current reads (1 member read since)"
+     ],
+     "held": []
+    },
     "ESLN M9039": {
      "ready": true,
      "members": 2,
@@ -3034,6 +2985,19 @@
      "reasons": [],
      "held": []
     },
+    "KINE M9029": {
+     "ready": true,
+     "members": 3,
+     "settled": 3,
+     "held_members": {},
+     "codes": {
+      "OLAD": 3
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [],
+     "held": []
+    },
     "LSKL M9004": {
      "ready": false,
      "members": 90,
@@ -3103,6 +3067,19 @@
        "college not read"
       ]
      ]
+    },
+    "MATH M90LO": {
+     "ready": true,
+     "members": 2,
+     "settled": 2,
+     "held_members": {},
+     "codes": {
+      "BSKL": 2
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [],
+     "held": []
     },
     "MBSK M9002": {
      "ready": false,
@@ -3224,6 +3201,51 @@
        "no noncredit category"
       ]
      ]
+    },
+    "SPAN M9011": {
+     "ready": false,
+     "members": 3,
+     "settled": 3,
+     "held_members": {},
+     "codes": {
+      "BSKL": 3
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [
+      "the outcomes comparison has not run on the current reads (1 member read since)"
+     ],
+     "held": []
+    },
+    "SPAN M9012": {
+     "ready": false,
+     "members": 3,
+     "settled": 3,
+     "held_members": {},
+     "codes": {
+      "BSKL": 3
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [
+      "the outcomes comparison has not run on the current reads (1 member read since)"
+     ],
+     "held": []
+    },
+    "SPAN M90AG": {
+     "ready": false,
+     "members": 2,
+     "settled": 2,
+     "held_members": {},
+     "codes": {
+      "BSKL": 2
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [
+      "the outcomes comparison has not run on the current reads (1 member read since)"
+     ],
+     "held": []
     },
     "WELD M1181": {
      "ready": false,

@@ -3,11 +3,11 @@
   "_generated_by": "kb/_build_orphan_parent_worklist.py",
   "_read_this_first": "`decidable` is the column that matters. A false there means the payload holds nothing to check a proposed discipline against — the members disagree, or every signal rests on a one or two character subject code, or the row carries an approved identifier. Filling those from the modal member would reproduce the `ES`-reads-Ethnic-Studies error in reverse. ⚠ And `members_say` is what the colleges typed, never a verdict on the parent: AUTD M1040 Medium and Heavy Truck Drivetrain Service is recorded Diesel Mechanics while its members read Automotive Technology, and Diesel Mechanics is arguably the better answer. A decidable row is one a curator can settle from what is here, whichever way they settle it.",
   "_counts": {
-    "orphan_parents": 117,
-    "decidable": 15,
-    "undecidable": 102,
-    "members_disagree": 100,
-    "short_codes_only": 2,
+    "orphan_parents": 120,
+    "decidable": 16,
+    "undecidable": 104,
+    "members_disagree": 101,
+    "short_codes_only": 3,
     "carries_an_approved_identifier": 0
   },
   "rows": [
@@ -117,6 +117,27 @@
       "decidable": true,
       "why": "every member that resolves on a code longer than 2 characters reads Physical Education (1 of them)",
       "members_say": "Physical Education"
+    },
+    {
+      "id": "KINE M2042",
+      "title": "Sea Kayaking: Beginning",
+      "id_system": "M-ID",
+      "recorded_discipline": "Kinesiology",
+      "members": 6,
+      "subject_codes": [
+        "PE",
+        "WLD"
+      ],
+      "member_disciplines": {
+        "Physical Education": 1,
+        "Welding": 1
+      },
+      "member_disciplines_on_long_codes": {
+        "Welding": 1
+      },
+      "decidable": true,
+      "why": "every member that resolves on a code longer than 2 characters reads Welding (1 of them)",
+      "members_say": "Welding"
     },
     {
       "id": "KINE M2021",
@@ -1800,6 +1821,25 @@
       "members_say": null
     },
     {
+      "id": "ATHL M1458",
+      "title": "Advanced Techniques and Strategies of Intercollegiate Lacrosse",
+      "id_system": "M-ID",
+      "recorded_discipline": "Kinesiology",
+      "members": 4,
+      "subject_codes": [
+        "ES",
+        "PE"
+      ],
+      "member_disciplines": {
+        "Ethnic Studies": 1,
+        "Physical Education": 1
+      },
+      "member_disciplines_on_long_codes": {},
+      "decidable": false,
+      "why": "every member signal rests on a subject code of one or two characters, which is ambiguous by construction — the subject map has to be repaired before this row can be read",
+      "members_say": null
+    },
+    {
       "id": "BRDC M1036",
       "title": "History of American Film",
       "id_system": "M-ID",
@@ -2503,6 +2543,28 @@
       },
       "decidable": false,
       "why": "the members disagree among themselves (Dietetics/Nutritional Science and Kinesiology), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
+      "members_say": null
+    },
+    {
+      "id": "FDNT M1136",
+      "title": "The Food System and Career Opportunities",
+      "id_system": "M-ID",
+      "recorded_discipline": "Nutritional Science/Dietetics",
+      "members": 2,
+      "subject_codes": [
+        "FASH",
+        "NUTR"
+      ],
+      "member_disciplines": {
+        "Fashion and Related Technologies": 1,
+        "Dietetics/Nutritional Science": 1
+      },
+      "member_disciplines_on_long_codes": {
+        "Fashion and Related Technologies": 1,
+        "Dietetics/Nutritional Science": 1
+      },
+      "decidable": false,
+      "why": "the members disagree among themselves (Dietetics/Nutritional Science and Fashion and Related Technologies), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
       "members_say": null
     },
     {
