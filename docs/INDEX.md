@@ -81,8 +81,8 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lessons docs | 98 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 123 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 85 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 799 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1742** | |
+| Session handoffs | 800 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1743** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -133,6 +133,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-21 (Sky 850, Sam's session, full checkpoint): #5204 (re-mint step 5, the misfile split list applied: 46 re-keys, one split, 49 pointer and title rows; live 0 old keys left), #5206 (its live SELECT on the receipt), #5205 (step 6, the pile mint reads `kb/split_codes.py`), #5190 (the Library hero sizes from the page beside Ask Sierra), #5207 (step 7, the weak-flags review list, open); `docs/session_851_handoff.md`.
 - 2026-12-21 (Sky 849, Sam's session, checkpoint in two commits): #5200 (`fixes-main`: the adoption page's accessibility rerun), #5202 (re-mint step 4, the split list), #5201 (step 3, the split-code hold, open), #5198 (the funding hero on the shared curve, open, COBIx), #5190 (Library hero units, `main` merged twice, open); this handoff.
 - 2026-12-21 (Sky 848, Sam's session, full checkpoint at WARN): #5192 (the hero header type takes the funding look, one shared hug), #5193 (story editor: crop and focus under the preview, Save and Publish say when done), #5195 (pile-mint guard, re-mint step 2), #5186 (59 learning-outcome rows, `main` merged in); Sky 847's handoff carried in from #5191.
 - 2026-12-20 (Sky 846, Sam's session, full checkpoint): #5147 (lists saves Subjects and CRs), #5150 (`fixes-main`: publish line and 300 floors), #5151 and #5157 (Commons lane, memory rows), #5152 and #5154 (AI Assist grouping and lightning round), #5153 (S842 and S843 docs salvaged), #5158 (Start here block), #5159 and #5161 (follow-ups), #5156 (this handoff).
@@ -140,4 +141,3 @@ Authoritative external sources we've cached:
 - 2026-12-18 (S838 SkyPetrel, Sam's session, full checkpoint at WARN): #5076 and #5077 (the KIN, ART and CHICANO statewide subject filings applied, run 50304266348, 3 rows live), #5078 (Refresh now falls back to the Library dispatch token; Sam's press returned 200), #5071 applied (the program-records `loaded_at` index); open: #5045 (Stories photo editor with the focal-point lens and the Refresh progress popup, draft), the over_merged removal (Sam's ruling); next SkyShearwater.
 - 2026-12-17 (S835 SkyMerlin, Sam's session, full checkpoint): #5030 (the public funding page's Dec 17 changes, approved for prod), #5038 (ten stories' logos on), #5040 (`fixes-main`: the subjects pointer check), #5041 (COCI Lookup refresh and the subject family); open: #5042 (funding lane line). Lane compacted: `implementation-funding`; `docs/session_836_handoff.md`.
 - 2026-12-17 (S833 SkyWrybill, Sam's session, full checkpoint at WARN): #5027 (`kb/hunt_rows.py` close kind; Fresno City's row closed), #5029 (the Dec 16 Subjects pointer check accepts an earlier migration); open: #5028 (coordinator summary apply pointer), #5031 (its M7 check), #5030 (the funding page's Dec 17 changes, draft, held for Malone's review); `main` red on the Blueprint Reading rekey export. Lanes compacted: `implementation-funding`, `program-requirements-harvest`; `docs/session_834_handoff.md`.
-- 2026-12-17 (S827 SkyPlover, Sam's session, full checkpoint): #4989 (Subjects headers and three-press sort), #4990 (Commons Data college list headers), #4972 (Clovis outlines, 856 rows loaded), #4992 (funding table header, high risk, open); `docs/session_828_handoff.md`.

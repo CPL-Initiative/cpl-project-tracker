@@ -17527,7 +17527,7 @@
      ],
      "title": "Library / where decks, films and documents live \u2014 lane state",
      "type": null,
-     "updated": "2026-12-16"
+     "updated": "2026-12-21"
     },
     {
      "created": "2026-08-28",
@@ -18451,8 +18451,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 799,
+   "count": 800,
    "docs": [
+    {
+     "created": "2026-12-21",
+     "governs": [],
+     "n": 851,
+     "path": "docs/session_851_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 851 handoff (Sky 851)",
+     "type": null,
+     "updated": "2026-12-21"
+    },
     {
      "created": "2026-12-21",
      "governs": [],
@@ -31333,5 +31347,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1742
+ "total": 1743
 }

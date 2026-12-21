@@ -125,5 +125,5 @@ separate types). **S849 (#5198 merged on COBIx's No blockers; `d-funding-hero-on
 draws its curve with the shared `curve`, `narrowest` and `shapeFloat` in `library/story_hero.js`, and David's phone band
 (`BAND_Y`, `--by:80%`) moved there too, so the preview's Hero header frames him as the funding page does. Screenshots before
 and after match at 1366, 1440, 1600, 2000 and 390px; `tests/funding_hero_shared_curve.test.js` (11 checks) guards it.
-#5190 (the Library hero's units follow Sierra's bar) took `main` twice and keeps the shared hug and no ring.
+#5190 (the Library hero's units follow Sierra's bar) merged in S850 and keeps the shared hug and no ring.
 **NEXT:** Sam crops a story's six views and the next sync shows them live.
