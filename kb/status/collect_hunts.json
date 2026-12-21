@@ -2,13 +2,13 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 330,
-    "frees": 26304,
+    "rows": 329,
+    "frees": 26262,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 18,
-      "courses": 26304,
+      "courses": 26262,
       "credentials": 846,
       "other": 6252,
       "programs": 2509
@@ -43,8 +43,8 @@
         "frees": 707
       },
       "outline_reread": {
-        "rows": 58,
-        "frees": 7143
+        "rows": 57,
+        "frees": 7101
       },
       "credentials_review": {
         "rows": 9,
@@ -3397,33 +3397,6 @@
       "pillar": "Build",
       "from": "S776n night run, the 09:12Z firing of 2026-12-06 (handoff 764, item 3d)",
       "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:44Z: 0 of the 45 hold a record. The loader's rule is unchanged, and the three pages to read by hand were not read."
-    },
-    {
-      "kind": "outline_reread",
-      "college": "Crafton Hills College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and the census's craftonhills.curriqunet.com outline printed no SLO heading",
-      "found_on": "2026-12-20",
-      "frees": {
-        "n": 42,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-27",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ACCT 105",
-        "ACCT 208",
-        "ACCT 209"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|Crafton Hills College"
     },
     {
       "area": "programs",

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "written_at": "2026-12-21T08:21:09Z",
+  "written_at": "2026-12-21T08:42:39Z",
   "sources": {
     "universe": "kb/college_identity/2026-11-10/crosswalk.json",
     "harvest": "kb/program_requirements_college/<slug>/",
@@ -8608,8 +8608,8 @@
       "census_set_aside": 8,
       "slo_next": {
         "state": "gap",
-        "why": "loaded: SLOs on 492 of 534 Active-program courses, 42 left (live count 2026-12-21T08:05:35Z); no reread to offer: the census's craftonhills.curriqunet.com outline printed no SLO heading",
-        "runnable": false
+        "why": "loaded: SLOs on 492 of 534 Active-program courses, 42 left (live count 2026-12-21T08:05:35Z)",
+        "runnable": true
       }
     },
     {
