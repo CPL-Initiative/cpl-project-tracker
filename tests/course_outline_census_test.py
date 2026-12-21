@@ -324,6 +324,44 @@ try:
     o403 = cor.outline_of(t403, "Wide College", "curriqunet", "https://wide.curriqunet.com/", _wd)
     check("10 a refusal is asked once: no second course after a 403",
           t403.loaded == [_W % 1] and o403["verdict"] == "refused" and "starts_tried" not in o403, (t403.loaded, o403))
+    # 11. S851 (2026-12-21): a first report that prints an outline with no SLO heading also sends the census to the
+    # next course, and the best verdict across the tries is the row (Crafton Hills dropped from outline_with_slos to
+    # outline between censuses 49204036771 and 50645261109 on its test record's report).
+    _no_slo_body = outline_body.split("Student Learning Outcomes")[0]
+
+    class _TwoReportReader:
+        """The first `plain` reports print an outline with no SLO heading; `then` is what the later ones print."""
+        def __init__(self, plain, then=outline_body, later_status=200):
+            self.loaded, self.plain, self.then, self.later_status = [], plain, then, later_status
+            outer = self
+
+            class _P:
+                def evaluate(self, js):
+                    return _no_slo_body if len(outer.loaded) <= outer.plain else outer.then
+            self.page = _P()
+
+        def load(self, url):
+            self.loaded.append(url)
+            return {"url": url, "final_url": url, "status": 200 if len(self.loaded) <= self.plain else self.later_status,
+                    "title": "Course Outline", "content_type": "text/html", "body": "", "html": "", "links": []}
+
+    n1 = _TwoReportReader(1)
+    p1 = cor.outline_of(n1, "Wide College", "curriqunet", "https://wide.curriqunet.com/", _wd)
+    check("11 a first report with an outline and no SLO heading sends the census to the next course",
+          n1.loaded == [_W % 1, _W % 2] and p1["verdict"] == "outline_with_slos" and p1["url"] == _W % 2
+          and p1["start"] == _W % 2 and p1["starts_tried"] == [_W % 1, _W % 2], (n1.loaded, p1))
+    n9 = _TwoReportReader(9)
+    p9 = cor.outline_of(n9, "Wide College", "curriqunet", "https://wide.curriqunet.com/", _wd)
+    check("11 a host whose three courses print no SLO heading stays outline, after three tries and no more",
+          n9.loaded == [_W % 1, _W % 2, _W % 3] and p9["verdict"] == "outline" and p9["slo"] is None, (n9.loaded, p9))
+    nl = _TwoReportReader(1, then="eee")
+    pl = cor.outline_of(nl, "Wide College", "curriqunet", "https://wide.curriqunet.com/", _wd)
+    check("11 a later course never lowers an earlier reading: outline, then nothing on the page, stays outline",
+          pl["verdict"] == "outline" and pl["start"] == _W % 1 and pl["url"] == _W % 1, (nl.loaded, pl))
+    nr = _TwoReportReader(1, later_status=403)
+    pr = cor.outline_of(nr, "Wide College", "curriqunet", "https://wide.curriqunet.com/", _wd)
+    check("11 a refusal on the second course ends the tries and the first course's outline is kept",
+          nr.loaded == [_W % 1, _W % 2] and pr["verdict"] == "outline" and pr["start"] == _W % 1, (nr.loaded, pr))
     check("10 a sign-in form reads public only when the page that was read sits on the same host",
           cor.access_with_outline("sign_in", o1, "wide.curriqunet.com") == "public"
           and cor.access_with_outline("sign_in", o1, "other.curriqunet.com") == "sign_in"
