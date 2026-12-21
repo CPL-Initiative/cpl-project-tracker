@@ -75,11 +75,22 @@ nopub = {"description": None, "description_source": None}
 CD.carry(nopub, [("B", "CCC8")], coci=COCI, active=ACT, local=LOCAL)
 check("2f a not-public row never fills a card", nopub["description"] is None and nopub["description_flag"] == CD.LEGACY_FLAG)
 
-# 3. Both re-mint scripts call the one fill, and the Z-band materialize uses it.
-for script in ("_zband_retire_apply.py", "_remint_apply.py"):
+# 2g-2i. A split card never keeps its parent's text (S860: 41 cards, sonography reading dental assisting among them).
+lent = {"description": "Chairside dental assisting.", "description_source": "inherited from DENT M1042 at the split; review"}
+check("2g a text inherited at a split is no description of the card", not CD.has_description(lent))
+split = {"SONO M1": dict(lent), "RADT M1": dict(lent)}
+CD.fill_cards(split, {"SONO M1": [{"college": "A", "control_number": "CCC1"}], "RADT M1": [{"college": "C", "control_number": "CCC3"}]},
+              {}, {"RADT M1": [("A", "CCC1"), ("B", "CCC2")]}, COCI, ACT, {})
+check("2h the fill replaces it from the card's own members", split["SONO M1"]["description"] == COCI["CCC1"]
+      and split["SONO M1"]["description_source"] == CD.COCI_SOURCE, split["SONO M1"])
+check("2i a card's own member outranks the members of cards merged into it", split["RADT M1"]["description"] == COCI["CCC3"],
+      split["RADT M1"])
+
+# 3. Every script that makes a card calls the one fill, none copies the parent's text, and the Z-band materialize uses it.
+for script in ("_zband_retire_apply.py", "_remint_apply.py", "_content_remint_apply.py", "_mapped_remint.py", "_subject_unfold_apply.py"):
     src = open(os.path.join(ROOT, "kb", script), encoding="utf-8").read()
     check("3 %s imports kb/_card_descriptions.py and calls carry()" % script,
-          "import _card_descriptions as CD" in src and "CD.carry(" in src)
+          "import _card_descriptions as CD" in src and "CD.carry(" in src and '"inherited from' not in src)
 CD._CACHE[CD.XLSX] = {"CCC000000001": "Seeded description."}
 CD._CACHE[("active", CD.STATUS, CD.FALL)] = set()
 _real_local = CD.local_rows
@@ -97,6 +108,8 @@ cat = json.load(open(CD.CATALOG, encoding="utf-8"))["courses"]
 dropped = sorted(k for k, r in cat.items() if not CD.has_description(r) and r.get("description_flag") != CD.LEGACY_FLAG)
 check("4a every card has a description or the legacy marker (else run python3 kb/_card_descriptions.py --apply)",
       not dropped, dropped[:5])
+lent_now = sorted(k for k, r in cat.items() if CD.borrowed(r))
+check("4d no card in the catalog carries its parent's description", not lent_now, lent_now[:5])
 marked_text = sorted(k for k, r in cat.items() if (r.get("description") or "") == CD.LEGACY_TEXT)
 check("4b the legacy marker is never written into description", not marked_text, marked_text[:5])
 legacy_bad = sorted(k for k, r in cat.items() if r.get("description_flag") == CD.LEGACY_FLAG
