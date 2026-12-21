@@ -40,7 +40,7 @@
     {hash: 'budget',               label: 'Budget',                   desc: 'CPL budget and expenditure plan'},
     {hash: 'vision-2030',          label: 'Vision 2030',              desc: 'Alignment cards showing CPL contribution to Vision 2030'},
     {hash: 'unified-courses',      label: 'Common Course Reference',  desc: 'Curate common-course identities (CCN-ID / C-ID / M-ID), disciplines, descriptions'},
-    {hash: 'canonical-subj4',      label: 'Common Subjects Reference',      desc: 'Curate the 4-letter subject code per MQ discipline'},
+    {hash: 'commons',              label: 'CPL Commons',                    desc: 'Curate the 4-letter subject code per MQ discipline on the Subjects list'},
     {hash: 'credential-reference', label: 'Common Exhibit Reference',     desc: 'Curate exhibit/credential identities — unified credential names, issuing agencies'},
     {hash: 'exhibit-adoption',     label: 'Exhibit Adoption',     desc: 'Statewide CPL exhibit adoption & credit recommendations by unified credential identity'},
     {hash: 'pipeline',             label: 'Pipeline',                 desc: 'Data pipeline reference / methodology'},
@@ -112,9 +112,7 @@
       disc: '<free-form MQ discipline name, exact match>',
       search: '<free-form search string>',
     },
-    'canonical-subj4': {
-      status: ['needs_review', 'pre_seeded', 'reviewed', 'validated', 'invalid'],
-      top_2digit: '<2-digit TOP category code, e.g. "12">',
+    'commons': {
       search: '<free-form search string>',
     },
   };
@@ -157,7 +155,7 @@
       'If the user just asks a general question or wants to explore, route to "dashboard".',
       'If the user asks about credentials, certifications, exhibits, or industry certs → "credential-reference".',
       'If the user asks about courses, course identities, C-ID / M-ID / CCN → "unified-courses".',
-      'If the user asks about discipline codes or subject abbreviations → "canonical-subj4".',
+      'If the user asks about discipline codes or subject abbreviations → "commons".',
       '',
       'filter_hint vocabulary — only these keys are recognized, and only the listed values per key. Use the EXACT strings shown; multiple keys may be combined in one object. Other tabs (dashboard / workplan-goals / budget / vision-2030 / pipeline / letters) accept no filter_hint — omit it.',
       '',
@@ -170,7 +168,7 @@
       '  "review unclassified credentials" → {"tab":"credential-reference","filter_hint":{"audit_tag":"unclassified_in_map"},"message":"Opening Common Exhibit Reference with the unclassified-in-MAP queue."}',
       '  "find Adobe credentials" → {"tab":"credential-reference","filter_hint":{"search":"Adobe"},"message":"Opening Common Exhibit Reference filtered to Adobe."}',
       '  "title-keyword Generated rows in CCR" → {"tab":"unified-courses","filter_hint":{"status":"Generated","prov":"by title-keyword"},"message":"Opening the Common Course Reference with title-keyword Generated rows."}',
-      '  "subjects needing review" → {"tab":"canonical-subj4","filter_hint":{"status":"needs_review"},"message":"Opening Common Subjects Reference filtered to needs-review."}',
+      '  "subjects needing review" → {"tab":"commons","message":"Opening the Commons Subjects list."}',
       '  "show me the budget" → {"tab":"budget","message":"Opening the Budget tab."}',
       '  "draft a letter to the CEOs" → {"tab":"letters","message":"Opening Letters, Memos & Reports."}',
       '',

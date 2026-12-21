@@ -23,7 +23,7 @@ const check = (name, cond, msg) => results.push([!!cond, name + (cond ? "" : " �
 // ── every el("select", {...}) in the two builders names its select ──────────
 // The second figure is how many selects the file must build at least: the CCR builds its filters; the Common
 // Subjects tab builds none since its table retired, so 0 is no failure there, and an unnamed one still is.
-for (const [f, atLeast] of [["unified_courses.js", 1], ["canonical_subj4.js", 0]]) {
+for (const [f, atLeast] of [["unified_courses.js", 1], ["commons_canonical_lists.js", 0]]) {
   const src = read(f);
   const calls = src.match(/el\("select", \{[^}]*\}/g) || [];
   const unnamed = calls.filter((c) => !/"aria-label":|\btitle:/.test(c));

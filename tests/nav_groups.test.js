@@ -35,7 +35,6 @@ const NAV = `
   <button class="cpl-tab" data-tab="military-partnerships">Military Partnerships</button>
   <button class="cpl-tab" data-tab="annual-report">Annual Report</button>
   <button class="cpl-tab" data-tab="unified-courses">Common Course Reference</button>
-  <button class="cpl-tab" data-tab="canonical-subj4">Common Subjects Reference</button>
   <button class="cpl-tab" data-tab="credential-reference">Common Exhibit Reference</button>
   <button class="cpl-tab" data-tab="exhibit-adoption">Exhibit Adoption</button>
   <button class="cpl-tab" data-tab="tmc-builder">TMC Builder</button>
@@ -82,7 +81,7 @@ function makeWin() {
 
   // (b) tabs.js derivation still sees every button
   const btns = nav.querySelectorAll(".cpl-tab[data-tab]");
-  check("all 22 data-tab buttons remain query-able under nav.cpl-tabs", btns.length === 22);
+  check("all 21 data-tab buttons remain query-able under nav.cpl-tabs", btns.length === 21);
 
   // (c) unlisted tab stays top-level
   check("unlisted future tab stays top-level (never disappears)",

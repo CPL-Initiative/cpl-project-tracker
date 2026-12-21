@@ -4074,7 +4074,7 @@
       L ? stack(L) : null,
       L ? el("p", { cls: "cmf-sub", id: "cmf-subj-levels", text: bandsOf(L).map(function (b) { return b[1] + ": " + fmt(L.pairs[b[0]]); }).join(" · ") }) : null,
       ul([L ? "Next: COBI raises the " + fmt(L.codes["0"]) + " codes under 50 with their titles and a web search." : null,
-        sOf ? [S.settled === S.of ? "Done: all " : "", a("#canonical-subj4", fmt(S.settled) + " of " + fmt(S.of) + " disciplines settled"),
+        sOf ? [S.settled === S.of ? "Done: all " : "", a("#commons/lists/subjects", fmt(S.settled) + " of " + fmt(S.of) + " disciplines settled"),
           " in the Common Subjects Reference" + (S.settled === S.of ? ", each with its common code." : ". Owner: a curator.")] : "Disciplines with a settled common code: TBA."]),
       act([["Every local code, statewide", "#commons/subjects/statewide"], ["Noncredit subject titles", "#commons/subjects/noncredit"], ["The MQ disciplines", "#commons/subjects/mq"]])])]), stageFold("subj", "Connect", [checkBox("subj", 3, [
       checkHead(3, "No course held for want of a code", HC ? [el("strong", { text: fmt(HC.held) }), " held"] : ["TBA"]),
@@ -4103,7 +4103,7 @@
     return card({ key: "subjects", title: "Subjects", list: "#commons/subjects", cls: "cmf-checks cmf-unclamped", pill: "In progress", big: P.big, rest: P.rest, sub: P.sub, body: P.body,
       method: [p(["A college-and-code pair is one local code at one college. Its confidence comes from the statewide list (kb/status/statewide_subject_codes.json): the subject map’s draft, the M-IDs its courses joined at three or more colleges, its course titles, and a noncredit code’s COCI category. A person’s statewide filing, or a common subject code saved at that college, settles the pair at once. "
         + "The headline counts the active and approved COCI courses under each pair. The local titles come from the catalogs filed so far; a title is the catalog’s own subject heading, saved in Title Case. The common subject code beside a local code comes from the subject map, each discipline’s settled code, or a person’s save, never from a TOP code."])],
-      links: [["Open the subjects list", "#commons/subjects"], [JOB_NAMES["#commons/subjects/held"], "#commons/subjects/held"], ["Common Subjects Reference", "#canonical-subj4"]] });
+      links: [["Open the subjects list", "#commons/subjects"], [JOB_NAMES["#commons/subjects/held"], "#commons/subjects/held"], ["Common Subjects Reference", "#commons/lists/subjects"]] });
   }
   function redrawSubjects(M) {
     var art = document.getElementById("cmf-card-subjects");

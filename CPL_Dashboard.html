@@ -5240,7 +5240,6 @@ body::before {
             <a class="cpl-tab cpl-tab-external" data-nav-link="skyview" href="prototype/skyview.html" target="_blank" rel="noopener"
                style="text-decoration:none;display:block"
                title="Open SkyView — the whole Common Course Reference as a map — full window in a new tab">SkyView</a>
-            <button class="cpl-tab" data-tab="canonical-subj4">Common Subjects Reference</button>
             <button class="cpl-tab" data-tab="cr-reference">Common CR Reference</button>
             <button class="cpl-tab" data-tab="coci-lookup">Courses and Programs</button>
             <button class="cpl-tab" data-tab="cip-crosswalk">CIP Codes</button>
@@ -10418,99 +10417,6 @@ The work is intended to accelerate CPL exploration while preserving local curric
         <!-- /main-container for Unified Courses tab -->
     </div>
     <!-- /tab-unified-courses -->
-
-    <div class="cpl-tab-pane" id="tab-canonical-subj4" data-tab="canonical-subj4">
-        <div class="main-container">
-        <style>
-            #tab-canonical-subj4 h2 { margin-bottom:4px; }
-            #tab-canonical-subj4 .cs-sub { font-weight:400; color:var(--text-muted); font-size:1rem; }
-            #tab-canonical-subj4 .cs-intro { color:var(--text-muted); margin:0 0 14px; }
-            #tab-canonical-subj4 .cs-mono { font-family:ui-monospace,Menlo,monospace; }
-            #tab-canonical-subj4 .cs-badge { display:inline-block; font-size:.72rem; font-weight:600; padding:1px 7px; border-radius:8px; background:var(--glass-quiet, rgba(255,255,255,.5)); border:1px solid var(--border-strong); }
-            #tab-canonical-subj4 .cs-badge.warn { color:var(--crimson); }
-            #tab-canonical-subj4 .cs-badge.mix { color:var(--mustard-text); }
-            #tab-canonical-subj4 .cs-badge.ok { color:var(--hunter); }
-            #tab-canonical-subj4 .cs-badge.muted { color:var(--text-muted); }
-            #tab-canonical-subj4 .cs-auth { font-size:.85rem; color:var(--text-body); margin-left:auto; }
-            #tab-canonical-subj4 .cs-auth-link { color:var(--navy-primary); font-weight:600; text-decoration:underline; cursor:pointer; }
-            #tab-canonical-subj4 .cs-auth-on { color:#166534; font-weight:600; }
-            #tab-canonical-subj4 .cs-stamp { display:inline-block; font-size:.7rem; color:var(--text-muted); padding:2px 8px; border:1px solid #e5e7eb; border-radius:10px; margin-left:8px; vertical-align:middle; font-weight:400; }
-            #tab-canonical-subj4 .cs-stamp.draft { color:#92400e; background:#FEF3C7; border-color:#F59E0B; font-weight:600; }
-            #tab-canonical-subj4 .cs-guidelines-btn { background:var(--seal-blue); color:#fff; border:none; padding:7px 14px; border-radius:6px; font-size:.85rem; cursor:pointer; font-weight:600; }
-            #tab-canonical-subj4 .cs-guidelines-btn:hover { background:#0d2c52; }
-            #tab-canonical-subj4 .cs-auth-tag { display:block; font-size:.7rem; color:var(--text-muted); margin-top:2px; }
-            /* Sign-in feedback panel — inline replacement for the corner toast */
-            #tab-canonical-subj4 .cs-auth-panel { display:inline-block; padding:8px 12px; border-radius:6px; max-width:420px; font-size:.78rem; line-height:1.5; vertical-align:top; text-align:left; }
-            #tab-canonical-subj4 .cs-auth-panel strong { display:block; font-size:.88rem; margin-bottom:3px; }
-            #tab-canonical-subj4 .cs-auth-panel-detail { opacity:.9; margin-bottom:5px; }
-            #tab-canonical-subj4 .cs-auth-panel .cs-auth-link { font-size:.73rem; }
-            #tab-canonical-subj4 .cs-auth-panel-ok  { background:#ecfdf5; border:1px solid #34d399; color:#065f46; }
-            #tab-canonical-subj4 .cs-auth-panel-ok strong { color:#065f46; }
-            #tab-canonical-subj4 .cs-auth-panel-err { background:#fef2f2; border:1px solid #fca5a5; color:#991b1b; }
-            #tab-canonical-subj4 .cs-auth-panel-err strong { color:#991b1b; }
-            /* Guidelines modal */
-            #tab-canonical-subj4 .cs-modal-bg { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:1000; align-items:flex-start; justify-content:center; padding-top:6vh; }
-            #tab-canonical-subj4 .cs-modal-bg.show { display:flex; }
-            #tab-canonical-subj4 .cs-modal { background:var(--surface-opaque); max-width:680px; width:92%; max-height:80vh; overflow:auto; border-radius:10px; padding:24px 28px; box-shadow:0 10px 40px rgba(0,0,0,0.25); }
-            #tab-canonical-subj4 .cs-modal h3 { margin:0 0 12px; color:var(--navy-primary); }
-            #tab-canonical-subj4 .cs-modal h4 { margin:16px 0 6px; color:var(--navy-primary); font-size:1rem; }
-            #tab-canonical-subj4 .cs-modal p { color:var(--text-body); line-height:1.5; margin:6px 0 10px; }
-            #tab-canonical-subj4 .cs-modal ul { color:var(--text-body); line-height:1.55; margin:4px 0 10px; padding-left:22px; }
-            #tab-canonical-subj4 .cs-modal li { margin:3px 0; }
-            #tab-canonical-subj4 .cs-modal .cs-modal-close { float:right; background:none; border:none; font-size:1.4rem; cursor:pointer; color:#6b7280; line-height:1; padding:0 4px; }
-            #tab-canonical-subj4 .cs-modal .cs-modal-close:hover { color:var(--navy-primary); }
-            #tab-canonical-subj4 .cs-modal code { background:#f3f4f6; padding:1px 5px; border-radius:3px; font-size:.88em; }
-            /* The SUBJ check's section heads */
-            #tab-canonical-subj4 .cs-modal h5 { margin:12px 0 4px; color:var(--navy-primary); font-size:.92rem; }
-            /* Top callout — clarifies scope (CPL crosswalk only) + source of discipline list */
-            #tab-canonical-subj4 .cs-scope-note { background:var(--surface-subtle); border:1px solid var(--border); border-radius:8px; padding:10px 14px; margin:0 0 14px; font-size:.85rem; color:var(--text-body); }
-            #tab-canonical-subj4 .cs-scope-note strong { color:var(--navy-primary); }
-        </style>
-        <h2>Common Subjects Reference <span class="cs-stamp draft">Development Draft</span> <span class="cs-stamp">curator-edited</span><br><span class="cs-sub">— one shared 4-letter subject code per MQ discipline</span></h2>
-        <p class="cs-intro"><strong>This is a development draft — nothing here is final.</strong> Different colleges abbreviate the same discipline different ways. Sign Language American shows up across 10 different codes (ASL, AMSL, DEAF, SIGN, …); Physical Education across 71. This page picks <strong>one 4-letter Common SUBJ per MQ discipline</strong> so the dashboard uses a single, consistent label everywhere. Progress says where the reference stands and what each step's procedure is. On the List, press a <strong>Common SUBJ</strong> cell to set or change a code, or an MQ discipline's name to open its panel, where you confirm a pick and add a note.</p>
-        <p class="cs-scope-note">
-            <strong>Scope.</strong> Common Subject Codes are used <strong>for CPL crosswalk purposes only</strong> — they let colleges find and adopt each other's articulation decisions without getting tangled in subject-code variations. They are not a claim of equivalence with CCN, CID, or any official credentialing system. <strong>MQ discipline names</strong> on this page come directly from the <a href="https://www.cccco.edu/About-Us/Chancellors-Office/Divisions/Educational-Services-and-Support/What-we-do/Educational-Programs-and-Professional-Development/Minimum-Qualifications/" target="_blank" rel="noopener">Chancellor's Office Minimum Qualifications handbook (19th edition)</a> — the authoritative source for who's qualified to teach what in California Community Colleges.
-        </p>
-        <div style="margin-bottom:14px;">
-            <button id="cs-guidelines-btn" class="cs-guidelines-btn" type="button">Curation guidelines</button>
-        </div>
-        <!-- The views (Progress, List, Local subjects) mount before this; the Reference table retired into the List, 2026-11-04 -->
-        <div id="cs-mount"></div>
-
-        <!-- Guidelines modal -->
-        <div id="cs-guidelines-modal" class="cs-modal-bg" role="dialog" aria-modal="true" aria-labelledby="cs-guidelines-title">
-            <div class="cs-modal">
-                <button class="cs-modal-close" type="button" aria-label="Close">&times;</button>
-                <h3 id="cs-guidelines-title">Curation guidelines</h3>
-                <p>This page is curator-edited. Here's the simple logic for picking a Common Subject Code.</p>
-
-                <h4>1. Why 4 letters?</h4>
-                <p>We follow the same shape as California's Common Course Number (CCN) format: a 4-letter subject + a number. Choosing 4 letters keeps our codes visually consistent with the CCN family that's rolling out statewide, even though our codes are clearly marked as ours (we use an <code>M</code> prefix instead of CCN's <code>C</code>).</p>
-
-                <h4>2. How were the suggestions chosen?</h4>
-                <p>For each discipline, we counted up how many of the local college subject codes match each 4-letter pattern and proposed the most common one as the default. If that "most common" code is shorter than 4 letters (PE, KIN, BUS, etc.), the row stays blank — a curator needs to pick a 4-letter expansion.</p>
-
-                <h4>3. Choosing a code</h4>
-                <ul>
-                    <li>Prefer an established abbreviation faculty already recognize (e.g. <code>BIOL</code>, <code>MATH</code>, <code>ENGL</code>).</li>
-                    <li>If multiple short codes are common, pick one that reads naturally (<code>PHYE</code> for Physical Education, <code>BUSI</code> for Business).</li>
-                    <li>Use the <strong>Variants</strong> column to see how colleges currently code the discipline — those numbers reflect real usage.</li>
-                    <li>The <strong>Notes</strong> field is for explaining a non-obvious choice (e.g. "ASL is the established 3-letter abbreviation; expanded to ASLN to fit the 4-letter rule.").</li>
-                </ul>
-
-                <h4>4. Validating</h4>
-                <p>Once you've set a code, the row shows <em>pre-seeded</em> or <em>reviewed</em>. A second faculty reviewer can click <strong>Validate</strong> to mark the row as faculty-approved. Both roles are restricted to allowed CCCCO MAP reviewers.</p>
-
-                <h4>5. The 4-letter rule</h4>
-                <p>Every Common SUBJ code must be exactly 4 letters A–Z. The system will reject blanks, lowercase, numbers, and any other length.</p>
-
-                <p style="color:#6b7280;font-size:.85rem;margin-top:16px;">Questions? Reach out via the MAP team.</p>
-            </div>
-        </div>
-        </div>
-        <!-- /main-container for Canonical SUBJ4 tab -->
-    </div>
-    <!-- /tab-canonical-subj4 -->
 
     <div class="cpl-tab-pane" id="tab-credential-reference" data-tab="credential-reference">
         <div class="main-container">
@@ -17492,7 +17398,6 @@ The work is intended to accelerate CPL exploration while preserving local curric
     <script src="cobi_a11y.js"></script>
     <script src="cobi_brand.js"></script>
     <script src="cobi_orgs.js"></script>
-    <script src="canonical_subj4.js"></script>
     <script src="issuer_resolution.js"></script>
     <script src="credential_reference.js"></script>
     <script src="pipeline.js"></script>

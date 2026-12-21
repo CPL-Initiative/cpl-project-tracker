@@ -57,8 +57,18 @@
     try { history.replaceState(history.state, '', location.pathname + location.search + to); }
     catch (e) { location.replace(to); }
   }
+  /* Wave 2 PR 7: Common Subjects Reference retired into #commons/lists/subjects. Old hashes
+     (#canonical-subj4, /list, /progress, /local, /open, …) rewrite in place so a bookmark lands. */
+  function redirectCsr() {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (h !== 'canonical-subj4' && h.indexOf('canonical-subj4/') !== 0) return;
+    var to = '#commons/lists/subjects';
+    try { history.replaceState(history.state, '', location.pathname + location.search + to); }
+    catch (e) { location.replace(to); }
+  }
   function parseHash() {
     redirectOld();
+    redirectCsr();
     var h = (location.hash || '').replace(/^#/, '');
     var parts = h.split('/');
     if (FOLDED[parts[0]]) parts = FOLDED[parts[0]].concat(parts.slice(1));

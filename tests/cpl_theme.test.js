@@ -521,7 +521,6 @@ check("⭐ no raw slate ink on a themed ground (#374151/#3A3A36/#4B5563/#5A6478/
 // This guard is the general form: a BARE translucent white must not come back
 // on any of the three, whatever the recipe is called next.
 for (const [file, sel] of [["index.html", ".uc-badge {"],
-                           ["index.html", ".cs-badge {"],
                            ["credential_reference.js", ".cr-chip{"]]) {
   const src = stripComments(fs.readFileSync(file, "utf8"));
   const rule = src.split("\n").find((ln) => ln.includes(sel) && /background/.test(ln)) || "";

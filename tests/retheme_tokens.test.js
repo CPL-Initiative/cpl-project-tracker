@@ -108,8 +108,6 @@ check("uc-badge wears the glass-quiet recipe, themed",
   /\.uc-badge \{[^}]*background:var\(--glass-quiet, rgba\(255,255,255,\.5\)\)[^}]*border:1px solid var\(--border-strong\)/.test(cpl));
 check("uc-badge.warn is crimson TEXT (no tinted bg)",
   cpl.includes(".uc-badge.warn { color:var(--crimson); }"));
-check("cs-badge wears the glass-quiet recipe, themed",
-  /\.cs-badge \{[^}]*background:var\(--glass-quiet, rgba\(255,255,255,\.5\)\)/.test(cpl));
 const cer = fs.readFileSync("credential_reference.js", "utf8");
 check("cr-chip base is glass-quiet, themed",
   cer.includes(".cr-chip{display:inline-block;padding:2px 8px;border-radius:8px;font-size:.72rem;font-weight:600;" + GLASS_QUIET + ";border:1px solid var(--border-strong);}"));
@@ -119,7 +117,7 @@ check("⭐ --glass-quiet is defined in the DARK blocks only — light keeps the 
 check("cr-chip-gen rides the violet machine lane", cer.includes(".cr-chip-gen{color:var(--violet);}"));
 
 // ── data surfaces stay opaque in the repointed JS assets ──
-for (const f of ["cpl_funding.js", "canonical_subj4.js", "first_light.js"]) {
+for (const f of ["cpl_funding.js", "first_light.js"]) {
   const js = fs.readFileSync(f, "utf8");
   check(`${f}: no data surface on glass (var(--surface) bg)`, !/background:\s*var\(--surface\)\s*[;}"]/.test(js));
 }

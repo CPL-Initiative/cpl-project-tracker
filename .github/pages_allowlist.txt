@@ -291,7 +291,6 @@ publish assoc_editor.js
 publish budget-support
 publish budget_editor.js
 publish budget_ledger.js
-publish canonical_subj4.js
 publish card_actions.js
 publish card_raci.js
 publish card_updates.js
@@ -400,7 +399,6 @@ publish cr_reference.js
 publish credential_reference.js
 publish credential_reference_data.js
 publish csm_workspace.js
-publish csr_local_subjects.js
 publish? dashboard_feed_snapshot.json
 publish dashboard_filters.js
 publish documents

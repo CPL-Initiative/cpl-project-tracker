@@ -24,7 +24,7 @@ const SESSION = fs.readFileSync("cpl_session.js", "utf8");
    read their own sub-addresses through routeFromHash, so for them (C) asks only the report. */
 const TABS = [
   ["exhibits", ["exhibits.js"]], ["cr-reference", ["cr_reference.js"]], ["program-requirements", ["program_requirements.js"]],
-  ["credential-reference", ["credential_reference.js"]], ["canonical-subj4", ["canonical_subj4.js"]], ["coci-lookup", ["coci_lookup.js"]],
+  ["credential-reference", ["credential_reference.js"]], ["coci-lookup", ["coci_lookup.js"]],
   ["letters", ["comms.js"]], ["implementation-funding", ["cpl_funding.js"]], ["csm-workspace", ["csm_workspace.js"]],
   ["tmc-builder", ["tmc_builder.js"]], ["exhibit-adoption", ["statewide_interactive.js"]], ["cip-crosswalk", ["cip_crosswalk.js"]],
   ["memory", ["cpl_memory.js"]], ["raci", ["raci.js"]], ["map-users", ["map_users.js"]], ["sierra-training", ["sierra_training.js"]],
@@ -34,7 +34,7 @@ const TABS = [
   ["activities-projects", ["dashboard_filters.js"]], ["contracts", ["contracts.js"]], ["map-queue", ["map_team_queue.js"]],
   ["first-light", ["first_light_tab.js"]], ["library", ["library.js"]], ["cpl-stories", ["cpl_stories.js"]]
 ];
-const READS_OWN_ROUTE = { "exhibits": 1, "cr-reference": 1, "program-requirements": 1, "credential-reference": 1, "canonical-subj4": 1, "coci-lookup": 1, "letters": 1, "library": 1 };
+const READS_OWN_ROUTE = { "exhibits": 1, "cr-reference": 1, "program-requirements": 1, "credential-reference": 1, "coci-lookup": 1, "letters": 1, "library": 1 };
 
 (function () {
   // ── (A) the keeper ───────────────────────────────────────────────────────
@@ -83,6 +83,13 @@ const READS_OWN_ROUTE = { "exhibits": 1, "cr-reference": 1, "program-requirement
   const COMMONS = fs.readFileSync("commons.js", "utf8");
   check("(E) ⭐ commons/ase opens from its arrival and reports its address",
     /a\[0\] === "ase"/.test(COMMONS) && /CPL_COMMONS_ASE\.address\(\) : "commons\/ase"/.test(COMMONS));
+  const TABSJS = fs.readFileSync("tabs.js", "utf8");
+  check("(E) ⭐ a Common Subjects Reference bookmark rewrites to #commons/lists/subjects",
+    /function redirectCsr/.test(TABSJS) && /#commons\/lists\/subjects/.test(TABSJS));
+  check("(E) ⭐ #commons/lists/subjects is the Subjects list address",
+    /LISTS\.tab/.test(COMMONS) && /commons\/lists/.test(fs.readFileSync("commons_canonical_lists.js", "utf8")));
+  check("(E) the retired CSR tab is gone from both HTMLs",
+    ["index.html", "CPL_Dashboard.html"].every((f) => fs.readFileSync(f, "utf8").indexOf('data-tab="canonical-subj4"') < 0));
   /* #3533: the collection view moved from #commons/data to #collect (tabs.js folds it into this tab and rewrites the old
      address); commons.js opens #collect and the old data word from the arrival, and reports commons/collect/... */
   check("(E) ⭐ collect opens from its arrival and reports its address",
