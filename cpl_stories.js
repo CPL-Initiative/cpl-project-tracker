@@ -334,6 +334,10 @@
       if (el) el.value = fr[k];
       if (lab) lab.textContent = Math.round(fr[k]) + "%";
     });
+    if (crops()) {
+      var v = cropView(), R = state.aspect[cropSrc(d)];
+      if (v && R && !savedCrop(d, v)) drawBox(v, defaultCrop(d, v, R));
+    }
     refreshLive("frame.dx");
   }
   function lensLabel(fr) {
@@ -379,7 +383,12 @@
     if (fr.v !== FRAME_V && CROP_SURF[v] === "hero") {  // an older frame: the heroes draw HERO_FRAME's position
       var hy = parseFloat(v === "hero_phone" ? (h.py || h.dy) : h.dy), d0 = String(h.d0 || "").split(/\s+/).map(parseFloat);
       if (isFinite(hy)) py = ofy = hy / 100;
-      if (d0.length === 2 && isFinite(d0[0]) && isFinite(d0[1])) { ofx = d0[0] / 100; ofy = d0[1] / 100; }
+      if (d0.length === 2 && isFinite(d0[0]) && isFinite(d0[1])) {
+        ofx = d0[0] / 100; ofy = d0[1] / 100;
+        // S848: a contained photo (the whole picture on black, as Valencia's) is anchored at d0, so the box starts there
+        // too; before this it started at mid-height and cut across her mouth while the hero showed her whole head.
+        if (h.contain) { px = ofx; py = ofy; }
+      }
     }
     var w0 = R > A ? A / R : 1, h0 = R > A ? 1 : R / A, x0 = (1 - w0) * px, y0 = (1 - h0) * py;
     var ox = x0 + w0 * ofx, oy = y0 + h0 * ofy, w = w0 / z, hh = h0 / z;
@@ -456,18 +465,27 @@
     if (!src) return "";
     if (!state.pub) { loadPublished(); return '<div class="cst-crop" id="cst-crop"><p class="cst-hint">Loading the photo…</p></div>'; }
     return '<div class="cst-crop" id="cst-crop" role="region" aria-label="' + esc("Crop the " + CROP_NAME[v]) + '">' +
-      '<p class="cst-hint" id="cst-crop-state">' + esc(CROP_NAME[v] + ": " + (mine ? "cropped." : "today's framing. Move or resize the box to crop it.")) + "</p>" +
+      '<p class="cst-hint" id="cst-crop-state">' + esc(cropStateWords(v, mine)) + "</p>" +
       (state.aspect[src] ? "" : '<p class="cst-hint">Loading the photo…</p>') +
       lensHtml(d, src, frameOf(d), v) +
-      '<div class="cst-acts"><button type="button" class="cst-w" data-act="cropreset"' + (mine ? "" : " disabled") + ">Reset</button>" +
-      '<button type="button" class="cst-w" data-act="crop" aria-controls="cst-crop" aria-expanded="true">Done</button></div></div>';
+      '<div class="cst-acts"><button type="button" class="cst-w" data-act="cropreset"' + (mine ? "" : " disabled") + ">Reset the crop</button></div></div>";
+  }
+  // S848 (Sam, 2026-12-21: "a simple ability to crop the picture in the frame"): the crop box and the focus circle sit on
+  // one photo right under the preview, always open for the view the preview shows, so each move shows in the preview.
+  function cropStateWords(v, mine) {
+    return "Cropping the " + CROP_NAME[v] + (mine ? "." : ": today's framing.") + " Drag the box or its corners to crop; drag the circle to set the focus point.";
+  }
+  // The box for a view nobody has cropped follows the focus point (its default framing is drawn around it).
+  function drawBox(v, c) {
+    var b = document.getElementById("cst-cbox"), dim = document.getElementById("cst-cdim");
+    if (b) { b.setAttribute("style", cropBoxStyle(c)); b.setAttribute("aria-label", cropLabel(v, c)); }
+    if (dim) dim.setAttribute("style", cropBoxStyle(c));
   }
   // Draw the box where the crop now is and redraw the previews (theirs wait for typing to stop, as fields do).
   function showCrop(v, c) {
-    var b = document.getElementById("cst-cbox"), st = document.getElementById("cst-crop-state"), rs = document.querySelector('[data-act="cropreset"]');
-    if (b) { b.setAttribute("style", cropBoxStyle(c)); b.setAttribute("aria-label", cropLabel(v, c)); }
-    var dim = document.getElementById("cst-cdim"); if (dim) dim.setAttribute("style", cropBoxStyle(c));
-    if (st) st.textContent = CROP_NAME[v] + ": cropped.";
+    var st = document.getElementById("cst-crop-state"), rs = document.querySelector('[data-act="cropreset"]');
+    drawBox(v, c);
+    if (st) st.textContent = cropStateWords(v, true);
     if (rs) rs.disabled = false;
     refreshPreview(true);
   }
@@ -726,6 +744,12 @@
   }
   function byKey(k) { return (state.rows || []).filter(function (r) { return r.story_key === k; })[0] || null; }
   function say(t, err) { state.msg = t; state.msgErr = !!err; }
+  // The time of day a save landed, for the note beside the buttons ("Saved 3:42 PM.").
+  function clock(iso) {
+    var t = new Date(iso || Date.now());
+    if (isNaN(t)) t = new Date();
+    return t.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  }
 
   function send(method, url, body) {
     var bad = guard(body);
@@ -746,8 +770,14 @@
     if (extra) for (var k in extra) d[k] = extra[k];
     if (!state.isNew) draftRule(state.saved, d, extra);
     state.errs = precheck(d);
-    if (Object.keys(state.errs).length) { say("Not saved: see the note beside the field.", true); render(); return Promise.resolve(); }
-    state.busy = true; say(quiet ? "Saving your edits…" : "Saving…"); render();
+    if (Object.keys(state.errs).length) {
+      say("Not saved: see the note beside the field.", true);
+      if (!quiet) state.ack = { text: "Not saved: see the note beside the field.", err: true };
+      render(); return Promise.resolve();
+    }
+    state.busy = true; say(quiet ? "Saving your edits…" : "Saving…");
+    if (!quiet) state.ack = { text: extra && extra.status === "Published" ? "Publishing…" : "Saving…", err: false };
+    render();
     var body = payload(d), sent = JSON.stringify(d);
     var req = state.isNew ? send("POST", TABLE_URL, body)
       : send("PATCH", TABLE_URL + "?id=eq." + encodeURIComponent(state.saved.id), body);
@@ -762,6 +792,8 @@
       state.busy = false; state.isNew = false; state.sel = row.story_key; state.saved = row; state.draft = copy(row);
       if (typed) { for (var tk in typed) if (tk !== "id" && tk !== "updated_at" && tk !== "story_key") state.draft[tk] = typed[tk]; autosaveSoon(); }
       say("Saved " + stamp(row.updated_at || new Date().toISOString()) + ".");
+      if (!quiet) state.ack = { text: (extra && extra.status === "Published" ? "Published " : extra && extra.status === "Hidden" ? "Hidden " : "Saved ") +
+        clock(row.updated_at) + (extra && (extra.status === "Published" || extra.status === "Hidden") ? ". The public pages follow at the next Stories sync." : "."), err: false };
       syncSoon();
       writeAddress(); render();
     }).catch(function (r) {
@@ -770,6 +802,7 @@
       if (f === "_email") { state.errs = precheck(d); if (!Object.keys(state.errs).length) say(r.words, true); else say("Not saved: see the note beside the field.", true); }
       else if (f) { state.errs = {}; state.errs[f] = r.words; say("Not saved: see the note beside the field.", true); }
       else say((r && r.words) || "The save failed.", true);
+      if (!quiet) state.ack = { text: "Not saved: " + (state.msg.replace(/^Not saved:\s*/, "") || "see the note above."), err: true };
       render();
     });
   }
@@ -1443,6 +1476,8 @@
       ".cst-w:disabled{color:var(--cst-muted);cursor:not-allowed;}",
       "#" + ROOT_ID + " :focus-visible{outline:3px solid var(--cst-accent);outline-offset:2px;}",
       ".cst-msg{margin:6px 0;font-size:.92rem;}",
+      ".cst-ack{align-self:center;font-size:.92rem;font-weight:600;color:var(--cst-ink);}",
+      ".cst-ack.err{color:var(--danger-text);}",
       ".cst-pop{position:fixed;right:16px;bottom:16px;z-index:60;width:min(360px,calc(100vw - 32px));box-sizing:border-box;padding:12px 14px;" +
         "font-size:.92rem;color:var(--cst-ink);background:var(--cst-surface);border:1px solid var(--cst-line);border-radius:8px;box-shadow:0 4px 16px color-mix(in srgb,var(--cst-ink) 18%,transparent);}",
       ".cst-pop p{margin:4px 0;}", ".cst-jobstep{font-weight:600;color:var(--cst-heading);}",
@@ -1526,6 +1561,8 @@
       // The crop box (S839, decision 2): the photo outside it dimmed, a solid edge, eight handles each with a 24px target
       // (WCAG 2.2 target size), and the lens above it so the focus point still drags.
       ".cst-crop{margin:6px 0 4px;}",
+      ".cst-crop .cst-lensbox.cst-cropping{width:fit-content;max-width:100%;margin:14px auto 12px;}",
+      ".cst-crop .cst-lensbox img{width:auto;max-width:100%;max-height:min(360px,45vh);}",
       ".cst-lensbox.cst-cropping{overflow:visible;margin:14px 12px 12px;width:auto;}",
       ".cst-cclip{position:absolute;inset:0;overflow:hidden;border-radius:8px;pointer-events:none;}",
       ".cst-cdim{position:absolute;box-shadow:0 0 0 9999px color-mix(in srgb,var(--cst-ink) 55%,transparent);}",
@@ -2206,23 +2243,21 @@
         hint: String(d.story || "").length + " characters. The slide fits about 600. A story stays as written until someone presses Generate." });
 
     var sharp = Math.max(0, Math.min(100, Math.round(fr.sharpen || 0)));
-    var cropping = crops() && state.cropOpen && !!cropSrc(d);
+    var cropping = crops() && !!cropSrc(d);
     h += '<h4 class="cst-sec">Preview</h4><div class="cst-bar" role="group" aria-label="Preview as">' + PREVIEWS.map(function (p) {
       return '<button type="button" class="cst-w" data-prev="' + p[0] + '" aria-pressed="' + (state.preview === p[0]) + '">' + esc(p[1]) + "</button>";
     }).join("") + "</div>" +
-      // Crop this view (decision 2): the open tab's view, at the width chosen, gets its own crop box right here, and the
-      // preview under it follows each move.
-      (crops() && cropSrc(d) ? (cropping ? cropPaneHtml(d) : '<div class="cst-acts"><button type="button" class="cst-w" data-act="crop" aria-expanded="false" aria-controls="cst-crop">Crop this view</button>' +
-        '<span class="cst-dim">' + esc(CROP_NAME[cropView()] + (savedCrop(d, cropView()) ? ": cropped" : ": today's framing")) + "</span></div>") : "") +
-      '<div class="cst-prev" id="cst-prev" aria-live="polite">' + previewHtml(d) + "</div>";
+      // The preview, then the photo it draws with the crop box for the open tab's view and the focus circle (S848).
+      '<div class="cst-prev" id="cst-prev" aria-live="polite">' + previewHtml(d) + "</div>" +
+      (cropping ? cropPaneHtml(d) : "");
 
     if (crops()) {
       // With a crop for each view (decision 4): the focus point stays (the lens, here or in the crop pane while a view
       // is cropped); Zoom, the nudges, the left-edge safe zone, Show the whole photo and the framing box are gone, and
       // the signature moves on the slide show preview. Each view fills its frame.
       var lsrc = cropSrc(d);
-      h += '<h4 class="cst-sec">Photo</h4>' + (lsrc ? (cropping ? "" : lensHtml(d, lsrc, fr, "")) : placeholder(d, "", "No photo yet")) +
-        '<p class="cst-hint" id="cst-frame-pub">The focus point keeps the face in view when a page is wider or narrower than its crop. Crop each view from its preview; the signature moves on the Story slide show preview.</p>' +
+      h += '<h4 class="cst-sec">Photo</h4>' + (lsrc ? "" : placeholder(d, "", "No photo yet")) +
+        '<p class="cst-hint" id="cst-frame-pub">Crop the photo and set its focus point under the preview above, one view at a time. The focus point keeps the face in view when a page is wider or narrower than its crop; the signature moves on the Story slide show preview.</p>' +
         '<div class="cst-acts"><button type="button" class="cst-w" data-act="sharpen" aria-expanded="' + !!state.sharpOpen + '" aria-controls="cst-sharp-box">Sharpen' + (sharp ? " (" + sharp + ")" : "") + "</button></div>";
     } else
     h += '<h4 class="cst-sec">Photo</h4>' +
@@ -2327,11 +2362,15 @@
   // Save, Publish and Hide, at the top of the panel (in its frozen top row) and again at the foot (Sam, 2026-12-14: "the
   // save should be a normal button and we need another save button on top--though it should really auto save on
   // entry"). Save is the one filled button; a saved story also saves itself as it is edited (autosave below).
+  // S848 (Sam, 2026-12-21: "the Save button and Publish button should both acknowledge when they are successfully
+  // done"): the words of the last pressed button's result sit beside the buttons, top and foot; the top one is read out.
   function actsHtml(where) {
-    var dis = state.busy ? " disabled" : "";
+    var dis = state.busy ? " disabled" : "", a = state.ack;
+    var ack = a ? '<span class="cst-ack' + (a.err ? " err" : "") + '"' + (where === "top" ? ' role="status"' : ' aria-hidden="true"') +
+      ' data-ack="' + where + '">' + esc(a.text) + "</span>" : (where === "top" ? '<span class="cst-ack" role="status" data-ack="top"></span>' : "");
     return '<div class="cst-acts" data-acts="' + where + '"><button type="button" class="cst-go" data-act="save"' + dis + ">Save</button>" +
       '<button type="button" class="cst-w" data-act="publish"' + dis + ">Publish to every view</button>" +
-      (state.isNew ? "" : '<button type="button" class="cst-w" data-act="hide"' + dis + ">Hide</button>") + "</div>";
+      (state.isNew ? "" : '<button type="button" class="cst-w" data-act="hide"' + dis + ">Hide</button>") + ack + "</div>";
   }
 
   function render() {
@@ -2413,7 +2452,7 @@
     var r = byKey(key);
     if (!r) return;
     if (state.sel === key && state.draft) return;
-    state.sel = key; state.saved = r; state.draft = copy(r); state.isNew = false; state.errs = {}; state.msg = ""; state.syncSaid = "";
+    state.sel = key; state.saved = r; state.draft = copy(r); state.isNew = false; state.errs = {}; state.msg = ""; state.ack = null; state.syncSaid = "";
     state.mail = false; state.pending = null; state.copied = ""; state.lookNew = "";
     if (!fromAddress) writeAddress();
     render();
@@ -2427,14 +2466,14 @@
     else if (list.length === 1) openStory(list[0].story_key, false, true);
   }
   function startNew() {
-    state.sel = "__new"; state.saved = null; state.draft = blank(); state.isNew = true; state.errs = {}; state.msg = ""; state.syncSaid = "";
+    state.sel = "__new"; state.saved = null; state.draft = blank(); state.isNew = true; state.errs = {}; state.msg = ""; state.ack = null; state.syncSaid = "";
     state.addOpen = false; state.mail = false; state.pending = null;
     render();
     var t = document.getElementById("cst-f-display_name"); if (t && t.focus) t.focus();
   }
   function closePanel() {
     var key = state.sel;
-    state.sel = null; state.draft = null; state.saved = null; state.isNew = false; state.errs = {}; state.msg = ""; state.pending = null; state.mail = false;
+    state.sel = null; state.draft = null; state.saved = null; state.isNew = false; state.errs = {}; state.msg = ""; state.ack = null; state.pending = null; state.mail = false;
     writeAddress(); render();
     // A save since the last ask asks for the sync now, so closing the panel does not wait out the minute.
     syncIfOwed();
@@ -2605,7 +2644,7 @@
       if (f && f.id === "cst-lens-img" && f.naturalWidth > 0 && f.naturalHeight > 0) {
         var src = f.getAttribute("src"), had = state.aspect[src];
         state.aspect[src] = f.naturalWidth / f.naturalHeight;
-        if (!had && state.cropOpen) render();
+        if (!had && crops()) render();
       }
     }, true);
     window.addEventListener("resize", function () { fitPreviews(); });
