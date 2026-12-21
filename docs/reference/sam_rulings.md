@@ -1,7 +1,7 @@
 ---
 title: Sam's rulings — one place to look up what he has ruled, in his words
 date: 2026-11-14
-updated: 2026-12-19
+updated: 2026-12-20
 tags: [reference, rulings, governance-team-enablement, decide-and-record]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -37,6 +37,7 @@ Columns: **Date** · **Sam's words** · **Where** · **Governs** · **`cpl_memor
 
 | Date | Sam's words | Where | Governs | `cpl_memory` | Replaced by |
 |---|---|---|---|---|---|
+| 2026-12-20 | "lets clear library" | Grok Bot chat with COBIx, 7:56 AM PT, after the 7:03 AM PT status said deploying `library-revise-draft` was held for his yes | Go-ahead to deploy `library-revise-draft` on `main` for [#5181](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5181): [issue #3358](https://github.com/CPL-Initiative/cpl-project-tracker/issues/3358#issuecomment-7889843789) |  |  |
 | 2026-12-19 | "excellent! can you package this in a sky not. i want to give it to fable on max to analyze and formulate any recs and improvements and then you have a look at that plan before we settle on the phased implmentation" | Grok Bot chat with COBIx, 11:56 AM PT, on the Commons Views Retirement Map | COBIx reviews the retirement plan before the phased implementation is settled: [Commons Views Retirement Map](https://cursor.com/canvas/store-da258ae9-34c5-456f-96c1-3097eba40cd2/5ef2df12-2ea9-4384-9d8f-d4f56b972773); [commons_views_retirement_plan](commons_views_retirement_plan.md) |  |  |
 | 2026-12-19 | "yes!" | Grok Bot chat with COBIx, 11:24 AM PT, confirming that AI Assist groups like items | Confirms that AI Assist pulls the open item plus similar uncurated items, groups them, and runs a lightning round across the batch: [commons_views_retirement_plan](commons_views_retirement_plan.md) section 3b; [#5154](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5154) |  |  |
 | 2026-12-19 | "yes, and it would handle all the like items using your intelligence to group" | Grok Bot chat with COBIx, 11:24 AM PT, on the AI Assist button | AI Assist handles all the like items, grouping them: [commons_views_retirement_plan](commons_views_retirement_plan.md) section 3b; [#5154](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5154) |  |  |
