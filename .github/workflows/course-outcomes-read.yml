@@ -41,6 +41,11 @@ on:
         description: 'guest: comma list of tenants (trial: exactly one; full: blank reads all eighteen)'
         required: false
         default: ''
+      new_only:
+        description: 'guest full: read whole only the wanted courses no filed guest read holds SLOs for (S856)'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -206,10 +211,13 @@ jobs:
           MODE: ${{ inputs.mode }}
           TRIAL: ${{ inputs.trial }}
           TENANT: ${{ matrix.tenant }}
+          NEW_ONLY: ${{ inputs.new_only }}
         run: |
           args=(--road "$ROAD")
           if [ "$ROAD" = guest ]; then args+=(--tenants "$TENANT"); fi
           if [ "$MODE" = trial ]; then args+=(--trial "${TRIAL:-2}"); else args+=(--full); fi
+          # new_only (guest full): a loaded tenant's reread asks only for the courses no filed guest read holds SLOs for.
+          if [ "$ROAD" = guest ] && [ "$MODE" = full ] && [ "$NEW_ONLY" = true ]; then args+=(--new-only); fi
           python3 kb/_laccd_elumen_read.py "${args[@]}"
 
       - name: Commit the result to this branch
