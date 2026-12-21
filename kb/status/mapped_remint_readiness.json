@@ -1,6 +1,6 @@
 {
  "_about": "Ready to remint as mapped (#4414; Sam's bar, Dec 8, 2026, 4:12 PM PT). Written by kb/_mid_mapped_readiness.py from unified_courses_members.js, the newest MID outcomes compare and the committed reads under kb/course_outcomes/; no-write. Counts are M-IDs; an M-ID's members are its eligible courses (credit, no C-ID or CCN). The remint runs on #4419's pinned list (kb/reference/mapped_mids.json), not on this file's ready set. held_by.split includes split_pending: Sam's ruled splits whose remint has not run.",
- "members_generated_at": "2026-12-20 07:14",
+ "members_generated_at": "2026-12-21 05:52",
  "compare": "kb/status/mid_outcomes_compare_2026-12-20.json.gz",
  "bar": {
   "districts": 3,
@@ -11,12 +11,12 @@
  "trigger": 300,
  "trigger_met": true,
  "target_high": 500,
- "pool": 2618,
+ "pool": 2615,
  "ready": 796,
- "needs_text": 624,
- "held": 1198,
+ "needs_text": 623,
+ "held": 1196,
  "held_by": {
-  "weak_agreement": 1055,
+  "weak_agreement": 1053,
   "over_merge": 51,
   "split": 92
  },
@@ -1041,7 +1041,6 @@
    "ARTH M1142",
    "ARTS M1004",
    "ARTS M1009",
-   "ARTS M1011",
    "ARTS M1017",
    "ARTS M1024",
    "ARTS M1033",
@@ -1618,7 +1617,6 @@
    "HUMA M1088",
    "HUMA M1096",
    "HUMA M1121",
-   "HVAC M1002",
    "HVAC M1041",
    "HVAC M1055",
    "HVAC M1093",
