@@ -172,10 +172,10 @@ block("(2d)", function () {
   check("(hero) the caption's cap adds the left gutter, so its text keeps 34rem on a wide window",
     /\.hero-sig \{[^}]*max-width: calc\(34rem \+ var\(--gutter-l\)\);/.test(PAGE) && !/\.hero-sig \{[^}]*max-width: 34rem;/.test(PAGE));
   check("(hero) Pause photos is held clear of the My CPL Story mark at every two-column width",
-    /\.hero-pause \{[^}]*right: clamp\(16px, calc\(14\.6vw - 127px\), var\(--gutter-r\)\);/.test(PAGE) &&
-    /@media \(min-width: 901px\) and \(max-width: 1100px\) \{ \.hero-markwrap \{ left: 8%; \} \}/.test(PAGE));
+    /\.hero-pause \{[^}]*right: clamp\(16px, calc\(14\.6 \* var\(--pvw\) - 127px\), var\(--gutter-r\)\);/.test(PAGE) &&
+    /@container lib-page \(min-width: 901px\) and \(max-width: 1100px\) \{ \.hero-markwrap \{ left: 8%; \} \}/.test(PAGE));
   check("(hero) the photo column keeps its shape on a wide window, so a face stays in the arc",
-    /\.hero-visual \{[^}]*min-height: clamp\(260px, 30vw, 640px\);/.test(PAGE));
+    /\.hero-visual \{[^}]*min-height: clamp\(260px, calc\(30 \* var\(--pvw\)\), 640px\);/.test(PAGE));
   check("(2d) the line is the page's muted gray, on its surface, in a panel that fits the window",
     /\.cplh-desc \{ color: var\(--muted\);/.test(PAGE) && /\.cplh-panel \{[^}]*width: min\(38rem, calc\(100% - var\(--gutter-l\) - var\(--gutter-r\)\)\);[^}]*background: var\(--surface\);/.test(PAGE));
   if (word && panel && links.length) {

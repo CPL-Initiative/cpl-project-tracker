@@ -195,7 +195,7 @@ const FRAMED = { k: "garet", photo: "photos/garet.jpg", name: "Garet", college: 
       check("C3: ⭐ " + f + " fit shows the whole photo and keeps the position variables (it pins no position)", /object-fit:contain/.test(rule) && !/object-position/.test(rule), rule);
       check("C4: " + f + " the backdrop fills the slide, blurred and dimmed", css.indexOf(sel + ".fitimg.sh-back{position:absolute;inset:0;object-fit:cover;") >= 0 && /\.sh-back\{[^}]*filter:blur\(18px\)brightness\(\.8\)/.test(css));
       check("C5: " + f + " still pins the older contain to the top right", css.indexOf(sel + ".containimg{object-fit:contain;object-position:100%0%;}") >= 0 || css.indexOf(sel + ".containimg{object-fit:contain;object-position:100%0%}") >= 0);
-      check("E1: ⭐ " + f + " sizes the logo by a box: height auto, a max-height and a max-width", /\.sh-logo\{[^}]*height:auto;width:auto;max-height:clamp\(40px,2rem\+1\.4vw,56px\);max-width:min\(16rem,100%\)/.test(css));
+      check("E1: ⭐ " + f + " sizes the logo by a box: height auto, a max-height and a max-width", /\.sh-logo\{[^}]*height:auto;width:auto;max-height:clamp\(40px,2rem\+1\.4(?:vw|\*var\(--pvw\)),56px\);max-width:min\(16rem,100%\)/.test(css));
     });
     const fj = flat(read("funding-model/story_hero.js"));
     check("E4: ⭐ the funding page's phone band fits the bigger logo: the logo up to 40px high, the band 228px (measured at 390px)",
