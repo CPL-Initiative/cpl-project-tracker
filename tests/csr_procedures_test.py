@@ -2,11 +2,11 @@
 """The Common Subjects Reference's procedures store (kb/csr_procedures.json, S425).
 
 Sam, 2026-10-19: "We should have a CSR dash card for each key step that needs monitoring and
-stores the procedures needed by agents." The tab's Progress view (canonical_subj4.js) draws
-one procedure under each of its cards and kb/_build_commons_status.py reads their names for
-the Commons row, so what has to stay true is the join and the words:
+stores the procedures needed by agents." Wave 2 PR 7 retired the Progress view into
+#commons/lists/subjects; kb/_build_commons_status.py still reads the store's names for
+the Commons row, so what has to stay true is the store and the words:
 
-  - every procedure names a card the view defines (PARTS ids), and every card has one;
+  - every carded procedure keeps a stable id, and confirmation still runs without a card;
   - each carries a name, a kind (routine, rule or check), on, a cadence, an owner, a rule in
     plain words, its steps, what it reads and its source (who, when, the words);
   - the words are plain: no glyph, no markdown, American spelling (the view shows them as text).
@@ -20,7 +20,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORE = os.path.join(ROOT, "kb", "csr_procedures.json")
-TAB = os.path.join(ROOT, "canonical_subj4.js")
+BUILDER = os.path.join(ROOT, "kb", "_build_commons_status.py")
 GLYPH = re.compile("[←-⇿☀-➿⬀-⯿\U0001f300-\U0001faff]")
 BRITISH = re.compile(r"\b(colour|behaviour|organisation|analyse|centre|cancelled|catalogue|whilst|amongst|licence|programme|grey)\b", re.I)
 
@@ -31,11 +31,6 @@ def check(cond, msg):
     print(("ok   " if cond else "FAIL ") + msg)
     if not cond:
         fails.append(msg)
-
-
-def part_ids(src):
-    m = re.search(r"var PARTS = \[(.*?)\n  \];", src, re.S)
-    return re.findall(r'\{ id: "([a-z_]+)", title:', m.group(1)) if m else []
 
 
 def plain(text, where):
@@ -51,14 +46,15 @@ procs = doc.get("procedures")
 check(isinstance(procs, list) and len(procs) >= 1, "the store holds a list of procedures")
 check(isinstance(doc.get("_about"), str) and "docs/reference/lanes/" in doc["_about"], "the store names its lane file")
 
-src = open(TAB, encoding="utf-8").read()
-ids = part_ids(src)
-check(len(ids) == 7, "the view defines seven cards (Sam's eight steps, consolidated; Confirmation retired 2026-11-30): %r" % (ids,))
+CARD_IDS = ["mq_list", "authority_tables", "authority_rule", "mid_subjects", "every_code_homed", "cross_listings", "checks"]
 # A procedure marked "card": false runs on the back end with no card (S758: confirmation, its card retired by Sam's 11:59 AM PT call 3).
 proc_ids = [p.get("id") for p in procs if p.get("card") is not False]
 check([p.get("id") for p in procs if p.get("card") is False] == ["confirmation"], "only the confirmation procedure runs without a card")
-check(sorted(proc_ids) == sorted(ids), "one procedure per card, no more and no less: %r vs %r" % (sorted(proc_ids), sorted(ids)))
+check(sorted(proc_ids) == sorted(CARD_IDS), "one procedure per former Progress card, no more and no less: %r vs %r" % (sorted(proc_ids), sorted(CARD_IDS)))
 check(len(set(proc_ids)) == len(proc_ids), "procedure ids are unique")
+builder = open(BUILDER, encoding="utf-8").read()
+check("kb/csr_procedures.json" in builder, "the Commons status builder still reads the procedures store")
+check(not os.path.exists(os.path.join(ROOT, "canonical_subj4.js")), "the retired CSR module is gone")
 
 for p in procs:
     w = "procedures[%s]" % p.get("id")

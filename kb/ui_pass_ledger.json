@@ -210,14 +210,6 @@
    "outcome": "The list a curator works in was never measured (the tab opens on SkyView): new a11y targets ccr-list and ccr-list-dark. Light 3 contrast + 5 target kinds and dark 5 contrast (toggle 1.29:1, id column 1.76:1) to 0 in both themes, 390 and 1440; the map view's missing h1 now a screen-reader heading. Tokens only in the tab's CSS; the launcher, view toggle, Cleanup impact, Suggested merges, Verify and Export are underlined words; emoji out of the banner, toolbar and search fields; the id column wraps again; caret and info at 24px. Remaining: the Merge, Unify and worklist dialogs' inline hex (about 90 in unified_courses.js) and the squeezed column headers."
   },
   {
-   "id": "cobi:canonical-subj4",
-   "name": "Common Subjects Reference",
-   "page": "index.html#canonical-subj4",
-   "audience": "staff",
-   "last": "2026-10-14",
-   "outcome": "Five color pairs below AA (gray tags and dashes in light; light fills behind dark-theme text in dark) moved to First Light tokens in both HTMLs, and 159 controls brought to 24px tall (#2099); a dozen raw hexes remain in border and input-state rules that pass contrast."
-  },
-  {
    "id": "cobi:cr-reference",
    "name": "Common CR Reference",
    "page": "index.html#cr-reference",

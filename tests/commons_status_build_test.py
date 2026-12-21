@@ -294,19 +294,19 @@ check("Subjects: settled is the confirmed count less the collisions, and the pai
       sub.get("settled") == rows[4]["pair"][0]["n"] and sub.get("settled") <= sub.get("confirmed") and rows[4]["pair"][0]["of"] == sub.get("disciplines"))
 check("Subjects: the pair's words say MQ disciplines and name the three tests", "MQ disciplines" in rows[4]["pair"][0]["words"]
       and rows[4]["tests"] == ["confirmed", "authority rule", "collision-free"])
-check("Subjects: the card and its counts open the List (Sam, 2026-11-03), every issue the tab's own list",
-      rows[4]["links"][0]["href"] == "#canonical-subj4/list" and rows[4]["pair"][0]["open"] == "#canonical-subj4/list"
+check("Subjects: the card and its counts open #commons/lists/subjects (Wave 2 PR 7), every issue that list or the Courses List",
+      rows[4]["links"][0]["href"] == "#commons/lists/subjects" and rows[4]["pair"][0]["open"] == "#commons/lists/subjects"
       and len(rows[4]["pair"]) == 1
       # S574: an issue opens its job filtered; the stray identity codes are courses' identities, so the Courses List's.
-      and all((i.get("open") or "").startswith("#canonical-subj4/") or i.get("open") == "#coci-lookup/list/stray" for i in rows[4]["issues"]))
+      and all((i.get("open") or "") == "#commons/lists/subjects" or i.get("open") == "#coci-lookup/list/stray" for i in rows[4]["issues"]))
 # A collision issue is listed only while a collision exists (the AGAB re-key of 2026-10-19 closed the one, S427):
 # a known issue with nothing in it is not an issue, and facts.shared keeps the measure.
 # The unconfirmed issue leaves the list at zero too (every MQ discipline confirmed, 2026-11-04, S566).
 collision_issues = [i for i in rows[4]["issues"] if "two MQ disciplines" in i.get("words", "")]
 modal_issues = [i for i in rows[4]["issues"] if "modal code, unconfirmed" in i.get("words", "")]
-check("Subjects: the unconfirmed issue, when listed, opens the List's Open filter, where a pick is confirmed, and a collision issue, when one is listed, the List's In a collision",
-      all(i["open"] == "#canonical-subj4/open" for i in modal_issues) and bool(sub.get("modal")) == bool(modal_issues)
-      and all(i["open"] == "#canonical-subj4/list/collision" for i in collision_issues)
+check("Subjects: the unconfirmed issue, when listed, opens the Subjects list, and a collision issue, when one is listed, the same list",
+      all(i["open"] == "#commons/lists/subjects" for i in modal_issues) and bool(sub.get("modal")) == bool(modal_issues)
+      and all(i["open"] == "#commons/lists/subjects" for i in collision_issues)
       and bool(sub.get("shared")) == bool(collision_issues))
 if os.path.exists(os.path.join(ROOT, "kb", "csr_out", "latest.json")):
     with open(os.path.join(ROOT, "kb", "csr_out", "latest.json"), encoding="utf-8") as fh:
@@ -327,11 +327,11 @@ if os.path.exists(os.path.join(ROOT, "kb", "csr_out", "latest.json")):
     _got = [i["n"] for i in rows[4]["issues"] if "to confirm or note" in i.get("words", "")]
     # A zero leaves the list (SkyBeacon, 2026-11-06: Sam noted all nine weak mnemonics and the card kept asking).
     check("Subjects: the scan-findings issue counts what the tab's opened page counts (S561), and leaves at zero", _got == ([_want] if _want else []))
-    _js = open(os.path.join(ROOT, "canonical_subj4.js"), encoding="utf-8").read()
-    check("Subjects: the skip list matches canonical_subj4.js's ASK_SKIP, the anchor rules included",
-          'var ANCHOR_RULES = ["cs9_anchor_subj_diverge", "cs9_anchor_dead_format"];' in _js
-          and 'var ASK_SKIP = ["cs7_unreviewed", "cs4_aligned", "cs4_missed_alignment", "cs2_dup"].concat(ANCHOR_RULES);' in _js
-          and set(B.CSR_ASK_SKIP) == {"cs7_unreviewed", "cs4_aligned", "cs4_missed_alignment", "cs2_dup", "cs9_anchor_subj_diverge", "cs9_anchor_dead_format"})
+    check("Subjects: the skip list keeps the scan rules the retired tab used, the anchor rules included",
+          set(B.CSR_ASK_SKIP) == {"cs7_unreviewed", "cs4_aligned", "cs4_missed_alignment", "cs2_dup", "cs9_anchor_subj_diverge", "cs9_anchor_dead_format"})
+    check("Subjects: history keys keep the old CSR opens so a stall keeps its first day",
+          B.issue_key("subjects", {"open": "#commons/lists/subjects", "words": "scan findings to confirm or note (a modal choice without a note)"})
+          == "subjects|#canonical-subj4/list/scan|scan findings to confirm or note (a modal choice without a note)")
 if os.path.exists(os.path.join(ROOT, "kb", "csr_procedures.json")):
     with open(os.path.join(ROOT, "kb", "csr_procedures.json"), encoding="utf-8") as f:
         store = json.load(f)

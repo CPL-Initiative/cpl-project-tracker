@@ -206,6 +206,33 @@ async function openCurate(m, tab) {
   check("(8) ⭐ if the save tools fail to load, Curate says nothing can be saved, still with no control",
     /did not load, so nothing here can be saved/.test(m.d.querySelector(".ccl-side").textContent) && noControls() && m.writes.length === 0);
 
+  // (9) Wave 2 PR 7: Subjects adapter writes CSR's note field
+  m = mount("#commons/lists/subjects", { signedIn: true });
+  await openCurate(m, "subjects");
+  check("(9) Subjects Curate offers Note", !!button(m.d, "Note"));
+  button(m.d, "Note").click();
+  await settle();
+  input = m.d.querySelector(".ccl-side input");
+  input.value = "kept as the MQ name"; input.dispatchEvent(new m.w.Event("input"));
+  button(m.d, "Save note").click();
+  await settle();
+  const n1 = m.writes[0];
+  check("(9) ⭐ Note writes CSR's shape: _CANON_SUBJ4::<discipline>, canonical_subj4_notes",
+    n1 && n1.body[0].course_id === "_CANON_SUBJ4::Ethnic Studies" && n1.body[0].field === "canonical_subj4_notes" &&
+    n1.body[0].value === "kept as the MQ name");
+  m = mount("#commons/lists/subjects", { signedIn: true, refuse: true });
+  await openCurate(m, "subjects");
+  button(m.d, "Note").click();
+  await settle();
+  input = m.d.querySelector(".ccl-side input");
+  input.value = "no"; input.dispatchEvent(new m.w.Event("input"));
+  button(m.d, "Save note").click();
+  await settle();
+  check("(9) ⭐ a refused note says nothing changed", /Not saved/.test(m.d.querySelector(".ccl-side").textContent));
+  m = mount("#commons/lists/subjects", { phrase: true });
+  await openCurate(m, "subjects");
+  check("(9) phrase only: Note is not drawn and nothing is sent", !button(m.d, "Note") && m.writes.length === 0);
+
   const failed = results.filter(function (r) { return !r[1]; });
   results.forEach(function (r) { console.log((r[1] ? "ok   " : "FAIL ") + r[0]); });
   console.log(failed.length ? failed.length + " failed" : "all passed (" + results.length + ")");

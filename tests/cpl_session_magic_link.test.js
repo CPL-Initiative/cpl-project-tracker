@@ -103,7 +103,7 @@ function json(s) { try { return JSON.parse(s); } catch (e) { return null; } }
     const { w } = land(frag, st.tab);
     check("(F) ⭐ …and the link lands on it", w.location.hash === "#exhibits/list/left", w.location.hash);
     check("(F) a Progress page returns to itself", stashFrom("#coci-lookup/progress", "coci-lookup").tab === "coci-lookup/progress");
-    check("(F) a tab named in the address with no view keeps its name", stashFrom("#canonical-subj4", "canonical-subj4").tab === "canonical-subj4");
+    check("(F) a tab named in the address with no view keeps its name", stashFrom("#dashboard", "dashboard").tab === "dashboard");
     check("(F) a name that is not the tab in the address is kept as given",
       stashFrom("#memory", "dashboard").tab === "dashboard");
     check("(F) a longer tab name sharing the prefix is not taken for the view",

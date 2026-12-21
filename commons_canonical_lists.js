@@ -41,7 +41,7 @@
       source: "kb/discipline_canonical_subj4.json",
       where: "kb/discipline_canonical_subj4.json",
       caption: "Common SUBJ disciplines. A code is Curated when the file assigns a 4-letter Common SUBJ. Reviewed-by addresses are not shown.",
-      relies: "Every common course number starts with its subject's four-letter code, so creating and renumbering common courses depends on this list. It also decides which subject a common course or a credit recommendation sits under, lines our subjects up with the state's faculty discipline list, and sets the order of work on the Commons priority list."
+      relies: "Every common course number starts with its subject's four-letter code, so creating and renumbering common courses depends on this list. It also decides which subject a common course or a credit recommendation sits under, lines our subjects up with the state's faculty discipline list, and sets the order of work on the Commons priority list. What a Common SUBJ is: prototype/common_subj_explainer.html"
     },
     courses: {
       label: "Courses",
@@ -198,7 +198,9 @@
     msg: {},
     busy: {},
     editing: null,
+    editingNote: null,
     draft: "",
+    draftNote: "",
     assist: null,
     widths: { item: null, subject: null, proposed: null, side: 420 },
     hidden: {},
@@ -338,23 +340,44 @@
      press into rows and never fetches. The shapes are the legacy writers' own, so the daily builds fold them
      unchanged: Subjects is CSR's _CANON_SUBJ4::<discipline> canonical_subj4 (canonical_subj4.js), CRs is the
      cr_reference_decisions row (cr_reference.js saveDecision). A Hold is a list_hold save under the tab's key.
+     Wave 2 PR 7: the Subjects adapter also writes CSR's note field, canonical_subj4_notes, under the same key.
+     validated_at and validated_by stay on the row for read-back; the validate control left CSR on Sheet 99.
      The other tabs keep their in-page marks until their own retirement PR gives them an adapter. */
   var SUBJ4_RE = /^[A-Z]{4}$/;
+  function otherOwners(code, discipline) {
+    var rows = (state.bags && state.bags.subjects && state.bags.subjects.rows) || [];
+    return rows.filter(function (r) { return esc(r.title) !== discipline && esc(r.code) === code; }).map(function (r) { return esc(r.title); });
+  }
+  function canonCollision(row, code) {
+    if (!code) return "";
+    var own = otherOwners(code, esc(row.title));
+    if (!own.length) return "";
+    if (typeof window.confirm === "function" && window.confirm(
+      code + " is already the Common SUBJ of " + own.join(" + ") +
+      ".\n\nTwo disciplines sharing one code will collide at the SUBJ4 fold re-mint. " +
+      "Save anyway (e.g. an intentional convergence)?") === false) return "declined";
+    return "";
+  }
   var ADAPTERS = {
     subjects: {
       key: function (row) { return "_CANON_SUBJ4::" + esc(row.title); },
       confirm: function (row) {
         var code = esc(row.code).trim();
         if (!SUBJ4_RE.test(code)) return { error: "This discipline has no common subject code to confirm. Use Edit to file one." };
+        if (canonCollision(row, code) === "declined") return { error: "The code was left as it stands." };
         return { put: [{ course_id: ADAPTERS.subjects.key(row), field: "canonical_subj4", value: code }], shown: code };
       },
       edit: function (row, text) {
         var code = esc(text).trim().toUpperCase();
         if (!SUBJ4_RE.test(code)) return { error: "A common subject code is four capital letters, like ENGL." };
+        if (canonCollision(row, code) === "declined") return { error: "The code was left as it stands." };
         return { put: [{ course_id: ADAPTERS.subjects.key(row), field: "canonical_subj4", value: code }], shown: code };
       },
+      note: function (row, text) {
+        return { put: [{ course_id: ADAPTERS.subjects.key(row), field: "canonical_subj4_notes", value: String(text == null ? "" : text) }], shown: String(text == null ? "" : text) };
+      },
       hold: function (row, note) { return { put: [saver().holdRow(ADAPTERS.subjects.key(row), note)] }; },
-      read: function () { return readCuration("_CANON_SUBJ4::", ["canonical_subj4", "list_hold"]); },
+      read: function () { return readCuration("_CANON_SUBJ4::", ["canonical_subj4", "canonical_subj4_notes", "validated_at", "validated_by", "list_hold"]); },
       editLabel: "Common subject code",
       editValue: function (row) { return esc(row.code); }
     },
@@ -434,6 +457,8 @@
             row.code = row.primary = esc(won.row.value);
             row.statusRaw = "Settled, confirmed by a person";
           }
+          var noted = S.settled(saves[a.key(row) + "|canonical_subj4_notes"] || []);
+          if (noted && noted.row && noted.row.value != null) row.note = String(noted.row.value);
         }
       });
       return rows;
@@ -579,6 +604,7 @@
           statusRaw: raw,
           code: d.canonical_subj4 || "",
           primary: d.canonical_subj4 || "",
+          note: d._notes || "",
           secondary: "",
           noSlos: true,
           narrative: narrative,
@@ -1681,6 +1707,16 @@
         cancel.addEventListener("click", function () { state.editing = null; paint(); });
         card.appendChild(save);
         card.appendChild(cancel);
+      } else if (signed && state.editingNote === rk) {
+        var nIn = el("input", { class: "ccl-find", value: state.draftNote || "", "aria-label": "Note" });
+        nIn.addEventListener("input", function () { state.draftNote = nIn.value; });
+        card.appendChild(nIn);
+        var nSave = el("button", { type: "button", class: "ccl-act", text: "Save note" });
+        nSave.addEventListener("click", function () { act(tab, [r], "note", state.draftNote); });
+        var nCancel = el("button", { type: "button", class: "ccl-act ccl-quiet", text: "Cancel" });
+        nCancel.addEventListener("click", function () { state.editingNote = null; paint(); });
+        card.appendChild(nSave);
+        card.appendChild(nCancel);
       } else if (signed) {
         var ok = el("button", { type: "button", class: "ccl-act", text: "Confirm as it stands" });
         if (A.confirm(r).error || state.busy[rk]) ok.disabled = true;
@@ -1689,6 +1725,11 @@
         edit.addEventListener("click", function () { state.editing = rk; state.draft = A.editValue(r); paint(); });
         card.appendChild(ok);
         card.appendChild(edit);
+        if (tab === "subjects" && typeof A.note === "function") {
+          var noteBtn = el("button", { type: "button", class: "ccl-act ccl-quiet", text: "Note" });
+          noteBtn.addEventListener("click", function () { state.editingNote = rk; state.draftNote = esc(r.note); paint(); });
+          card.appendChild(noteBtn);
+        }
         var ai = el("button", { type: "button", class: "ccl-word", text: "AI Assist" });
         ai.addEventListener("click", function () { startAssist(tab, r, queue); });
         card.appendChild(ai);
@@ -1723,6 +1764,7 @@
     var rk = rowKey(tab, row);
     if (kind === "hold") { state.held[rk] = note || "held"; return; }
     delete state.held[rk];
+    if (tab === "subjects" && kind === "note") { row.note = plan.shown; return; }
     if (tab === "subjects") { row.code = row.primary = plan.shown; row.statusRaw = "Settled, confirmed by a person"; }
     else state.curated[rk] = plan.shown;
   }
@@ -1746,12 +1788,12 @@
     var a = adapterFor(tab);
     var plans = [], keep = [];
     rows.forEach(function (r) {
-      var plan = kind === "confirm" ? a.confirm(r) : (kind === "edit" ? a.edit(r, text) : a.hold(r, text || ""));
+      var plan = kind === "confirm" ? a.confirm(r) : (kind === "edit" ? a.edit(r, text) : (kind === "note" && a.note ? a.note(r, text) : a.hold(r, text || "")));
       if (plan.error) { state.msg[rowKey(tab, r)] = plan.error; return; }
       /* A Confirm or Edit settles a held row, so the same batch files an empty hold for this person. The newest
          person's hold is the one that counts and an empty one reads as no hold, so the row stops showing held
          on the next load even when someone else held it, and nothing is deleted. */
-      if (kind !== "hold") plan = withHoldCleared(tab, r, plan);
+      if (kind !== "hold" && kind !== "note") plan = withHoldCleared(tab, r, plan);
       plans.push(plan); keep.push(r);
     });
     if (!plans.length) { paint(); return Promise.resolve(); }
@@ -1763,6 +1805,7 @@
         state.busy[rk] = false;
         if (res.ok) { markSaved(tab, r, kind, plans[i], text); state.msg[rk] = kind === "hold" ? "Held. Saved." : "Saved."; }
         else state.msg[rk] = refusalText(res);
+        if (res.ok && kind === "note") state.editingNote = null;
       });
       if (res.ok) state.editing = null;
       paint();
@@ -2228,6 +2271,7 @@
       addItem(meta.codeLabel, "", p);
     } else if (selected.code && meta.codeLabel) addItem(meta.codeLabel, selected.code);
     if (selected.primary) addItem("Primary subject", selected.primary);
+    if (tab === "subjects" && selected.note) addItem("Note", selected.note);
     if (selected.secondary) addItem("Secondary subjects", selected.secondary);
     narrativeBlocks(selected).forEach(function (n) { body2.appendChild(n); });
     (selected.fields || []).forEach(function (f) {

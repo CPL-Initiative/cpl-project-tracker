@@ -86,7 +86,7 @@ function baseFiles() {
   return f;
 }
 /* A COBI page with the panes a the Jobs list link opens, as both HTMLs draw them: a pane, its main container, its root. */
-const PANES = ["commons", "exhibits", "cr-reference", "coci-lookup", "program-requirements", "canonical-subj4"];
+const PANES = ["commons", "exhibits", "cr-reference", "coci-lookup", "program-requirements"];
 function load(hash, opts) {
   opts = opts || {};
   const body = PANES.map((t) => '<div class="cpl-tab-pane" id="tab-' + t + '" data-tab="' + t + '"><div class="main-container"><div id="' + t + '-root">Loading</div></div></div>').join("");

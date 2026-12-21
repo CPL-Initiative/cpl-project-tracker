@@ -61,7 +61,7 @@ function twoTabs() {
   // Every file that asks for a magic link (each POSTs to /auth/v1/otp). workplan_goals.js and cpl_news.js joined
   // when the landing moved into the keeper (SkyJujube, 2026-11-04); unified_courses.js stashes its own return now.
   const callers = ["reviewer_signin.js", "projects_editor.js", "budget_editor.js",
-    "canonical_subj4.js", "credential_reference.js", "team_phrases.js", "tmc_builder.js",
+    "credential_reference.js", "team_phrases.js", "tmc_builder.js",
     "workplan_goals.js", "cpl_news.js", "unified_courses.js"];
   callers.forEach(function (f) {
     const s = fs.readFileSync(f, "utf8");
