@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-21T05:49:51Z",
-  "session": 850,
-  "moniker": "Sky 850",
+  "written_at": "2026-12-21T17:08:49Z",
+  "session": 856,
+  "moniker": "Sky 856",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_851_handoff.md",
+  "handoff": "docs/session_857_handoff.md",
   "next_step": {
-    "title": "Course outline readers for the next colleges",
-    "text": "The outline queue waits until a census, a harvest capture or a review changes; De Anza, College of Marin and Antelope Valley come next on the guest road, and Palo Verde waits on a reader."
+    "title": "The UTC day's outline runs, then the guest road's new-only rereads",
+    "text": "After midnight UTC on Dec 22, a fresh Victor Valley outline index that keeps decimal course numbers as their own codes, then Palomar, and Orange Coast's full read once its 65 unanswered pages are looked at. The eLumen guest road can now ask only for the courses still missing outcomes at De Anza, Lemoore, College of Marin and Antelope Valley."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,14 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-21T17:06Z",
+      "text": "Session 856 merged the new-only mode for the eLumen guest road, which asks only for Active-program courses with no outcome row; against the filed listings it would ask De Anza 1, Lemoore 8, College of Marin 8 and Antelope Valley 4 courses."
+    },
+    {
+      "at": "2026-12-21T15:39Z",
+      "text": "Session 856 read San Jose City's course codes from inside the parentheses of the course list's subject column, so none of the college's 1,529 program-course rows carries a subject name after the sync, and retired the three renumber pairs that fix made moot."
+    },
     {
       "at": "2026-12-21T05:49Z",
       "text": "Session 850 read the harvest headline and the whole-harvest measure; no harvest data changed this run."
