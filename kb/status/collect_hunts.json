@@ -2,13 +2,13 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 333,
-    "frees": 27051,
+    "rows": 331,
+    "frees": 26911,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 16,
-      "courses": 27051,
+      "courses": 26911,
       "credentials": 846,
       "other": 6304,
       "programs": 2509
@@ -19,8 +19,8 @@
         "frees": 31055
       },
       "reader_fix": {
-        "rows": 10,
-        "frees": 1878
+        "rows": 9,
+        "frees": 1778
       },
       "outline_source": {
         "rows": 19,
@@ -48,7 +48,7 @@
       },
       "outline_reread": {
         "rows": 51,
-        "frees": 6053
+        "frees": 6052
       },
       "credentials_review": {
         "rows": 9,
@@ -153,10 +153,6 @@
       "programs_filed_not_live": {
         "rows": 3,
         "frees": 77
-      },
-      "outline_page_no_outcomes": {
-        "rows": 2,
-        "frees": 41
       },
       "programs_item1_page_not_found": {
         "rows": 18,
@@ -307,6 +303,10 @@
         "frees": 2
       },
       "subject_reader_miss": {
+        "rows": 1,
+        "frees": 2
+      },
+      "outline_page_no_outcomes": {
         "rows": 1,
         "frees": 2
       },
@@ -2506,37 +2506,6 @@
       "key": "outline_reread|Los Angeles City College"
     },
     {
-      "area": "courses",
-      "pillar": "Collect",
-      "found_on": "2026-12-21",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "owner": "COBI (Courses)",
-      "from": "S855, the 14:12Z firing of 2026-12-21",
-      "id": "hunt-courses-guest-loaded-colleges-have-no-new-only-reread-s855",
-      "kind": "reader_fix",
-      "college": "Statewide",
-      "source": "python3 scripts/next_slo_colleges.py --all at 2026-12-21T15:00Z on the S855 branch; kb/course_outcomes/queue.json's catalog verdicts; the live count of 2026-12-21T08:05Z",
-      "reason": "Five colleges whose SLOs an eLumen guest read loaded have Active-program courses left and no reread the queue can offer: Bakersfield 11, De Anza 60, Lemoore 14, College of Marin 7 and Antelope Valley 8, 100 courses. A new-only catalog reread counts none of the guest read's SLOs, so it would ask for every record course. At three of the five the catalog is recorded as printing none: Lemoore (S627, 0 of 12 pages), College of Marin (S647) and Antelope Valley (S680), in queue.json. De Anza's catalog answered 1 of 12 trial pages, with SLOs on that one (S641), so the courses left may be ones its new codes print. Bakersfield has no catalog verdict and no catalog trial on file: a 12-page catalog trial would settle it, and the reader's stop does not block a trial. S855 stops that read in the reader and takes the offer out of the queue. The guest road reads a whole tenant by dispatch (course-outcomes-read.yml, road guest) and has no new-only mode, so a reread there asks for 1,100 to 1,800 outlines to reach a handful of courses. Not measured: whether the courses left are in the tenant's public view at all.",
-      "examples": [
-        "De Anza: guest read 46312672023 under kb/course_outcomes/elumen_deanza; SLOs on 743 of 803 Active-program courses, 60 left",
-        "Bakersfield: guest read 46306454606 under elumen_bakersfield; 934 of 945, 11 left",
-        "Lemoore: guest read 46312672023 under elumen_westhillslemoore; 274 of 288, 14 left; its catalog verdict is none (S627, 0 of 12 pages print SLOs)"
-      ],
-      "recheck_on": "2026-12-23",
-      "frees": {
-        "n": 100,
-        "what": "courses"
-      },
-      "leaves_when": "The guest reader takes a new-only list (the courses on Active programs with no SLO row, matched on the Commons key) with a test and the queue offers it, or each college's courses left are shown absent from its tenant's public view.",
-      "key": "hunt-courses-guest-loaded-colleges-have-no-new-only-reread-s855",
-      "replaces": "hunt-courses-elumen-guest-colleges-new-only-reread-asks-whole-catalog-s854"
-    },
-    {
       "area": "programs",
       "id": "hunt-programs-item1-page-held",
       "key": "programs_item1_page_held|statewide",
@@ -3539,35 +3508,6 @@
       ],
       "pillar": "Collect",
       "from": "S776n night run, the 10:12Z firing of 2026-12-07 (docs/session_777_handoff.md)"
-    },
-    {
-      "area": "courses",
-      "id": "hunt-courses-diablo-valley-39-empty-pages-s812n",
-      "key": "hunt-courses-diablo-valley-39-empty-pages-s812n",
-      "kind": "outline_page_no_outcomes",
-      "college": "Diablo Valley College",
-      "source": "Course outcomes read 49486489981 (2026-12-15, new-only, catalog DVC2026-2027Catalog on dvc.elumenapp.com; kb/course_outcomes/dvc/read_49486489981_p1of1.json) beside the November read 44252382792",
-      "reason": "39 of the 61 courses Diablo Valley's new-only reread asked for answered HTTP 200 with an empty page (0 characters), so the reader had nothing to parse and the load skipped each with its reason. The ones the November read also asked for (BIOSC 101, ECON 220 and PLUMB 114 among them) were empty then too. 20 are BIOSC courses and 5 are PLUMB. Whether the 2026-27 catalog lists these courses under another code, or no longer lists them, is not recorded: the college's loaded program records still name them. It leaves when each course's page is found at another address and read, or the catalog's course list shows the course is gone.",
-      "examples": [
-        "BIOSC 101, 102, 116, 117, 119, 120, 126, 130, 131, 139, 140, 146, 157, 159, 161, 162, 170, 171, 182: every page empty",
-        "PLUMB 114, 127, 130, 131, 132: every page empty",
-        "ECON 220 and 221, HIST 120 and 121, ENGL 123, SOCIO 120, PHYS 111: empty, though each is a common transfer course"
-      ],
-      "found_on": "2026-12-15",
-      "recheck_on": "2026-12-22",
-      "owner": "COBI (Courses)",
-      "frees": {
-        "n": 39,
-        "what": "courses"
-      },
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "pillar": "Collect",
-      "from": "S812n night run, the 07:12Z firing, 2026-12-15 (docs/session_812_handoff.md, Night run (S812n))"
     },
     {
       "area": "courses",
@@ -6031,35 +5971,6 @@
       "key": "outline_by_hand|American River College"
     },
     {
-      "kind": "outline_reread",
-      "college": "College of Marin",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_marin), which a catalog reread does not count, so it would ask for all 817 record courses; the catalog's recorded verdict is held (S647, 2026-11-13); the reread is a full guest read of tenant marin (course-outcomes-read.yml, road guest)",
-      "found_on": "2026-12-20",
-      "frees": {
-        "n": 7,
-        "what": "courses"
-      },
-      "guest": "marin",
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-27",
-      "recheck_cause": "outcome not recorded: this college's SLOs came by the eLumen guest read of tenant marin, and its catalog prints none, so no outline census answers this row. The new-only guest read (course-outcomes-read.yml: road guest, mode full, new_only) moves it, by dispatch",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ACRT 100",
-        "ACRT 101A",
-        "ACRT 101B"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|College of Marin"
-    },
-    {
       "area": "programs",
       "id": "hunt-programs-diablo-valley-pinned-pages-not-listed",
       "key": "hunt-programs-diablo-valley-pinned-pages-not-listed",
@@ -6242,6 +6153,35 @@
     },
     {
       "kind": "outline_reread",
+      "college": "College of Marin",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_marin), which a catalog reread does not count, so it would ask for all 817 record courses; the catalog's recorded verdict is held (S647, 2026-11-13); the reread is a full guest read of tenant marin (course-outcomes-read.yml, road guest)",
+      "found_on": "2026-12-20",
+      "frees": {
+        "n": 6,
+        "what": "courses"
+      },
+      "guest": "marin",
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2026-12-27",
+      "recheck_cause": "outcome not recorded: this college's SLOs came by the eLumen guest read of tenant marin, and its catalog prints none, so no outline census answers this row. The new-only guest read (course-outcomes-read.yml: road guest, mode full, new_only) moves it, by dispatch",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ACRT 100",
+        "ACRT 101A",
+        "ACRT 101B"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|College of Marin"
+    },
+    {
+      "kind": "outline_reread",
       "college": "Cuyamaca College",
       "source": "Course outlines (SLOs and objectives)",
       "reason": "SLOs are loaded with courses left, and the census found no course outline system",
@@ -6295,6 +6235,33 @@
       ],
       "pillar": "Build",
       "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+    },
+    {
+      "kind": "outline_by_hand",
+      "college": "Gavilan College",
+      "source": "The course outline of record for COS 205, JLE 140, JLE 159, JLE 155S, JLE 208 and 1 more",
+      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (COSM M1029, CRIM M1050, CRIM M1232)",
+      "found_on": "2026-12-21",
+      "frees": {
+        "n": 6,
+        "what": "courses"
+      },
+      "examples": [
+        "COS 205 (COSM M1029)",
+        "JLE 140 (CRIM M1310)",
+        "JLE 159 (CRIM M1050)"
+      ],
+      "from": "kb/status/outline_hunt.json",
+      "recheck_on": "2026-12-28",
+      "owner": "The CPL curator's lightning round",
+      "pillar": "Collect",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_by_hand|Gavilan College"
     },
     {
       "area": "programs",
@@ -6588,33 +6555,6 @@
       "pillar": "Collect",
       "what_is_unreachable": "Whether each of the five numbers confirmed by neither MIS nor the live sample is College of the Desert's alone",
       "key": "coci_cn_confirm|hunt-skyview-citrus-desert-confirm"
-    },
-    {
-      "kind": "outline_by_hand",
-      "college": "Gavilan College",
-      "source": "The course outline of record for COS 205, JLE 140, JLE 159, JLE 155S, JLE 208",
-      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (COSM M1029, CRIM M1050, CRIM M1232)",
-      "found_on": "2026-12-21",
-      "frees": {
-        "n": 5,
-        "what": "courses"
-      },
-      "examples": [
-        "COS 205 (COSM M1029)",
-        "JLE 140 (CRIM M1310)",
-        "JLE 159 (CRIM M1050)"
-      ],
-      "from": "kb/status/outline_hunt.json",
-      "recheck_on": "2026-12-28",
-      "owner": "The CPL curator's lightning round",
-      "pillar": "Collect",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_by_hand|Gavilan College"
     },
     {
       "area": "programs",
@@ -7715,32 +7655,6 @@
       "recheck_note": "S847n, 2026-12-20 (the 07:12Z firing): read, not worked. No reader or lookup change since Dec 13 moves the PDF window to the program's own section, so no second paid read of the same window was sent."
     },
     {
-      "kind": "outline_by_hand",
-      "college": "Chabot College",
-      "source": "The course outline of record for GNST 1, DHYG 40",
-      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BUSI M1365, DENT M1066)",
-      "found_on": "2026-12-21",
-      "frees": {
-        "n": 2,
-        "what": "courses"
-      },
-      "examples": [
-        "GNST 1 (BUSI M1365)",
-        "DHYG 40 (DENT M1066)"
-      ],
-      "from": "kb/status/outline_hunt.json",
-      "recheck_on": "2026-12-28",
-      "owner": "The CPL curator's lightning round",
-      "pillar": "Collect",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_by_hand|Chabot College"
-    },
-    {
       "area": "programs",
       "id": "hunt-programs-clovis-33467-transfer-section",
       "key": "hunt-programs-clovis-33467-transfer-section",
@@ -8521,6 +8435,32 @@
     },
     {
       "kind": "outline_by_hand",
+      "college": "Chabot College",
+      "source": "The course outline of record for DHYG 40",
+      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (DENT M1066)",
+      "found_on": "2026-12-21",
+      "frees": {
+        "n": 1,
+        "what": "courses"
+      },
+      "examples": [
+        "DHYG 40 (DENT M1066)"
+      ],
+      "from": "kb/status/outline_hunt.json",
+      "recheck_on": "2026-12-28",
+      "owner": "The CPL curator's lightning round",
+      "pillar": "Collect",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_by_hand|Chabot College",
+      "examples_note": "one item"
+    },
+    {
+      "kind": "outline_by_hand",
       "college": "Clovis Community College",
       "source": "The course outline of record for ART 42B",
       "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (MULT M1014)",
@@ -8624,6 +8564,41 @@
         "No source"
       ],
       "key": "outline_by_hand|College of the Redwoods",
+      "examples_note": "one item"
+    },
+    {
+      "kind": "outline_by_hand",
+      "college": "Diablo Valley College",
+      "source": "The course outline of record for DRAMA 129",
+      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (THTR M1176)",
+      "found_on": "2026-12-21",
+      "frees": {
+        "n": 1,
+        "what": "courses"
+      },
+      "examples": [
+        "DRAMA 129 (THTR M1176)"
+      ],
+      "from": "kb/status/outline_hunt.json",
+      "recheck_on": "2026-12-22",
+      "owner": "The CPL curator's lightning round",
+      "pillar": "Collect",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_by_hand|Diablo Valley College",
+      "also": [
+        {
+          "key": "hunt-courses-diablo-valley-39-empty-pages-s812n",
+          "source": "Course outcomes read 49486489981 (2026-12-15, new-only, catalog DVC2026-2027Catalog on dvc.elumenapp.com; kb/course_outcomes/dvc/read_49486489981_p1of1.json) beside the November read 44252382792",
+          "reason": "39 of the 61 courses Diablo Valley's new-only reread asked for answered HTTP 200 with an empty page (0 characters), so the reader had nothing to parse and the load skipped each with its reason. The ones the November read also asked for (BIOSC 101, ECON 220 and PLUMB 114 among them) were empty then too. 20 are BIOSC courses and 5 are PLUMB. Whether the 2026-27 catalog lists these courses under another code, or no longer lists them, is not recorded: the college's loaded program records still name them. It leaves when each course's page is found at another address and read, or the catalog's course list shows the course is gone.",
+          "owner": "COBI (Courses)",
+          "recheck_on": "2026-12-22"
+        }
+      ],
       "examples_note": "one item"
     },
     {
@@ -9072,32 +9047,6 @@
       "pillar": "Collect",
       "what_is_unreachable": "Whether Norco College's CHI 11 row on CCC000546118 is a false copy",
       "key": "coci_cn_district_check|hunt-skyview-ccc000546118-riverside-norco"
-    },
-    {
-      "kind": "outline_by_hand",
-      "college": "Pasadena City College",
-      "source": "The course outline of record for AUTO 147",
-      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AUTO M1244)",
-      "found_on": "2026-12-21",
-      "frees": {
-        "n": 1,
-        "what": "courses"
-      },
-      "examples": [
-        "AUTO 147 (AUTO M1244)"
-      ],
-      "from": "kb/status/outline_hunt.json",
-      "recheck_on": "2026-12-28",
-      "owner": "The CPL curator's lightning round",
-      "pillar": "Collect",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_by_hand|Pasadena City College",
-      "examples_note": "one item"
     },
     {
       "kind": "outline_by_hand",
