@@ -466,7 +466,6 @@ window.COBI_ADMIN_SURFACE = {
         "coci_lookup.js",
         "coci_lookup_data.js",
         "commons.js",
-        "commons_ase.js",
         "commons_canonical_lists.js",
         "commons_curation_eta.js",
         "commons_data.js",
@@ -523,7 +522,6 @@ window.COBI_ADMIN_SURFACE = {
     "commons": {
       "modules": [
         "commons.js",
-        "commons_ase.js",
         "commons_back.js",
         "commons_canonical_lists.js",
         "commons_curation_eta.js",
