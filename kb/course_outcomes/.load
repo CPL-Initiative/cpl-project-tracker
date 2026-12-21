@@ -1,2 +1,2 @@
-host=elumen_marin
-run=2026-12-21T20:25Z S858 College of Marin guest new-only reread 50883119244 (11 read, 3 with SLOs; dry run: 2,294 rows filed against 2,289 live, so 5 new; insert-only)
+host=elumen_deanza
+run=2026-12-21T20:30Z S858 De Anza College guest new-only reread 50883119244 (1 read; dry run: 3,572 rows filed against 3,571 live, so 1 new; insert-only)
