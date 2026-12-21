@@ -1,0 +1,57 @@
+Introduction to Programming Concepts and Methodologies using Python
+
+COMP B10
+
+3.0 UNITS
+
+Print
+
+
+
+This course is designed as a first course in software engineering for mixed-majors, with an emphasis on the Computer Science major. Students will use the object-oriented programming language to learn the fundamentals of programming. Topics include: variables, sequence, selection, iteration, the software life-cycle, as well as common programming algorithms such as sorting and searching. Note: Not open to students who have successfully completed COMS B10.
+
+
+
+Credit - Degree Applicable
+
+
+Non-repeatable credit
+
+
+Letter Grade Methods
+
+
+
+CSU Transfer:
+CSU Transferable
+
+
+C-ID:
+Computer Science
+(COMP 112)
+
+
+UC Transfer:
+UC Transferable
+
+
+
+Total Lecture Hours:
+
+54.0
+
+
+
+Requisites:
+
+None
+
+
+
+Materials Fees:
+
+None
+
+
+
+SEE AVAILABLE SECTIONS
