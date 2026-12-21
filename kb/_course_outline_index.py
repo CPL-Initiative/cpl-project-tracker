@@ -79,7 +79,16 @@ _spec.loader.exec_module(census)
 # before it (RCCD's KIN-A11) and an optional suffix (COS-60A1). Santa Barbara City's noncredit numbers lead with NC
 # ("ESLN NC000"): without the NC the key read "NC 000" and 266 keys held up to 19 different courses (index
 # 48523088692, S788n). Across every college's loaded records the NC lead changes Santa Barbara City's codes alone.
-CODE = re.compile(r"\b([A-Z][A-Z&/]{1,6})[ \-]?((?:NC|[A-Z])?\d{1,4}(?:[A-Z]{1,3}\d{0,2})?)\b")
+# A decimal number is its own course (S853): Victor Valley's AUTO 79, 79.1, 79.2 and 79.3 are four courses, and
+# without the decimal all four read "AUTO 79", so index 49990609488 held 12 codes with two or more courses under
+# them and read 50213577983 left them unread. Thirteen colleges' loaded records print such numbers (2,355 codes:
+# Santa Rosa's ADED 731.1, Skyline's ART 351.1, Cerritos' AED 22.06, Lassen's FS 98.2 beside FS 98.20). One or two
+# digits follow the point, kept as printed. CODE_FOLDED is the pattern as it was, for an index filed before this one:
+# its keys were built folded, so a read of it keys the records the same way (index_decimals).
+CODE = re.compile(r"\b([A-Z][A-Z&/]{1,6})[ \-]?((?:NC|[A-Z])?\d{1,4}(?:\.\d{1,2}(?!\d))?(?:[A-Z]{1,3}\d{0,2})?)\b")
+CODE_FOLDED = re.compile(r"\b([A-Z][A-Z&/]{1,6})[ \-]?((?:NC|[A-Z])?\d{1,4}(?:[A-Z]{1,3}\d{0,2})?)\b")
+# The mark an index file carries once its keys keep a decimal number ("decimal_codes": true).
+DECIMAL_MARK = "decimal_codes"
 
 # The page's report links, each with the text of the row that holds it.
 ROWS_JS = """() => {
@@ -113,36 +122,43 @@ STRUCTURE_JS = """() => {
 }"""
 
 
-def norm_code(text: str) -> str | None:
-    """One spelling per course: 'ACC-1A', 'ACC 1A' and 'acc 1a' read 'ACC 1A'."""
-    m = CODE.search((text or "").upper())
+def norm_code(text: str, decimals: bool = True) -> str | None:
+    """One spelling per course: 'ACC-1A', 'ACC 1A' and 'acc 1a' read 'ACC 1A'; 'AUTO 79.1' keeps its decimal.
+    decimals=False reads it as an index filed before S853 does ('AUTO 79')."""
+    m = (CODE if decimals else CODE_FOLDED).search((text or "").upper())
     return "%s %s" % (m.group(1).strip(), m.group(2)) if m else None
 
 
-def record_codes(slugs: list[str]) -> dict[str, list[str]]:
-    """Every course the loaded program records name, per college slug, normalized."""
+def index_decimals(index_file: dict) -> bool:
+    """Whether an index file's keys keep a decimal course number: it carries DECIMAL_MARK. A file without the mark
+    was built folded, and its reads key the records folded too, so nothing a filed index asks for changes."""
+    return bool((index_file or {}).get(DECIMAL_MARK))
+
+
+def record_codes(slugs: list[str], decimals: bool = True) -> dict[str, list[str]]:
+    """Every course the loaded program records name, per college slug, normalized (decimals: see norm_code)."""
     out = {}
     for slug in slugs:
         codes = set()
         for path in glob.glob(os.path.join(HERE, "program_requirements_college", slug, "records", "*.json")):
             text = json.dumps((json.load(open(path)) or {}).get("record") or {})
             for raw in re.findall(r'"(?:code|course_code|course)"\s*:\s*"([^"]+)"', text):
-                c = norm_code(raw)
+                c = norm_code(raw, decimals)
                 if c:
                     codes.add(c)
         out[slug] = sorted(codes)
     return out
 
 
-def code_suffix(raw: str) -> str:
+def code_suffix(raw: str, decimals: bool = True) -> str:
     """What a record's code prints past the subject and number norm_code keeps: HOND 045-1 keeps HOND 045 and leaves
     "1". Letters and digits only, so 'ACC-1A' and 'ACC 1A' leave the same (nothing)."""
     up = (raw or "").upper()
-    m = CODE.search(up)
+    m = (CODE if decimals else CODE_FOLDED).search(up)
     return re.sub(r"[^A-Z0-9]", "", up[m.end():]) if m else ""
 
 
-def record_code_suffixes(slugs: list[str]) -> dict[str, set[str]]:
+def record_code_suffixes(slugs: list[str], decimals: bool = True) -> dict[str, set[str]]:
     """Each normalized code the loaded program records name, with the suffixes its printed spellings carry past it
     (code_suffix). Two suffixes under one code are two printed codes that norm_code folds into one (Rio Hondo's HOND
     045 and HOND 045-1, S691's second reader)."""
@@ -151,9 +167,9 @@ def record_code_suffixes(slugs: list[str]) -> dict[str, set[str]]:
         for path in glob.glob(os.path.join(HERE, "program_requirements_college", slug, "records", "*.json")):
             text = json.dumps((json.load(open(path)) or {}).get("record") or {})
             for raw in re.findall(r'"(?:code|course_code|course)"\s*:\s*"([^"]+)"', text):
-                c = norm_code(raw)
+                c = norm_code(raw, decimals)
                 if c:
-                    out.setdefault(c, set()).add(code_suffix(raw))
+                    out.setdefault(c, set()).add(code_suffix(raw, decimals))
     return out
 
 
@@ -595,6 +611,8 @@ def write_index(url: str, searched: dict, wanted: dict, loads: int, title: str =
                  "the page's own outline links" if learned else "RCCD's default")
     ids = rec.get("report_ids")
     index = build_index(rows, base, form, title, ids, status, client)
+    # Each record code under the index's key (index_key), so AUTO 55.0 counts under the AUTO 55 the host holds.
+    wanted = {slug: sorted({index_key(c, index, url) for c in codes}) for slug, codes in wanted.items()}
     union = set().union(*wanted.values()) if wanted else set()
     with_report = {c for c, v in index.items() if any(x["reports"] for x in v)}
     coverage = {slug: {"courses": len(codes), "with_outline": sum(1 for c in codes if c in with_report)}
@@ -609,7 +627,7 @@ def write_index(url: str, searched: dict, wanted: dict, loads: int, title: str =
                           ("CourseId", "SubjectCode", "CourseNumber", "StatusTitle", "ProposalTypeTitle", "MetaReports")},
            "active_codes": len(index), "active_with_report": len(with_report),
            "wanted_union": len(union), "wanted_with_outline": len(union & with_report),
-           "coverage": coverage, "missing": sorted(union - with_report), "index": index}
+           "coverage": coverage, "missing": sorted(union - with_report), DECIMAL_MARK: True, "index": index}
     os.makedirs(OUT_DIR, exist_ok=True)
     path = os.path.join(OUT_DIR, "index_%s.json" % run)
     with open(path, "w") as f:
@@ -852,12 +870,23 @@ def lettered_link_code(text: str, href: str) -> str | None:
     return link_code(text)
 
 
+ZERO_DECIMAL = re.compile(r"(?<=\d)\.0{1,2}(?=[A-Z]|$)")
+
+
 def index_key(code: str, index: dict, url: str | None) -> str:
-    """The index's key for a record's code: the code itself, or on a PADDED_CODE_HOSTS host its zero-padded spelling
-    where only that is in the index (AAD 28 reads AAD 0028)."""
-    if code in index or urllib.parse.urlparse(url or "").netloc.lower() not in PADDED_CODE_HOSTS:
+    """The index's key for a record's code: the code itself, the whole number where the record prints a zero decimal
+    and only the whole number is in the index (AUTO 55.0 reads AUTO 55), or on a PADDED_CODE_HOSTS host its
+    zero-padded spelling where only that is in the index (AAD 28 reads AAD 0028)."""
+    if code in index:
         return code
-    m = PADDED_CODE.match(code or "")
+    # A record that prints a whole number with a zero decimal (Victor Valley's AUTO 55.0, ENGL 101.0) names the course
+    # the index holds under the whole number, where only that is in the index (S853).
+    whole = ZERO_DECIMAL.sub("", code or "")
+    if whole != code and whole in index:
+        return whole
+    if urllib.parse.urlparse(url or "").netloc.lower() not in PADDED_CODE_HOSTS:
+        return code
+    m = PADDED_CODE.match(whole or "")  # the whole number: a zero decimal pads too (AAD 28.0 reads AAD 0028)
     padded = "%s %04d%s" % (m.group(1), int(m.group(2)), m.group(3)) if m else None
     return padded if padded in index else code
 
@@ -963,7 +992,7 @@ def write_link_list(url: str, listed: dict, wanted: dict, loads: int) -> int:
            "pdf_links": sum(len(v[0]["reports"]) + len(v[0].get("also") or []) for v in index.values()),
            "active_codes": len(index), "active_with_report": len(index), "wanted_union": len(union),
            "wanted_with_outline": len(union & set(index)), "coverage": coverage,
-           "missing": sorted(union - set(index)), "index": index}
+           "missing": sorted(union - set(index)), DECIMAL_MARK: True, "index": index}
     os.makedirs(OUT_DIR, exist_ok=True)
     path = os.path.join(OUT_DIR, "index_%s.json" % run)
     with open(path, "w") as f:
@@ -992,7 +1021,7 @@ def write_pdf_list(url: str, page: dict, wanted: dict, loads: int) -> int:
            "pdf_links": sum(len(v) for v in index.values()), "active_codes": len(index),
            "active_with_report": len(index), "wanted_union": len(union),
            "wanted_with_outline": len(union & set(index)), "coverage": coverage,
-           "missing": sorted(union - set(index)), "index": index}
+           "missing": sorted(union - set(index)), DECIMAL_MARK: True, "index": index}
     if paged:
         out.update(pdf_links=len(files), pages=page.get("pages"), newest_per_code=True,
                    files_without_code=[f["name"] for f in files if not f["code"]],

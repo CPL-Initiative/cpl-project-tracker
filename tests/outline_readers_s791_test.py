@@ -400,8 +400,11 @@ check("Sierra: two codes the records name unpadded and no other way (%s) are rea
 with open(os.path.join(FIX, "san_mateo_link_texts.json"), encoding="utf-8") as f:
     SM_LINKS = json.load(f)
 sm2, sm2_no = IDX.link_list_index(SM_LINKS["pages"], SM_LINKS["list_page"])
-check("San Mateo: 38 of the 39 links name a code (35 courses; FITN 201.1 to .4 keep the first), the one with no text "
-      "is still listed", len(sm2) == 35 and [x["text"] for x in sm2_no] == [""], (len(sm2), sm2_no[:2]))
+check("San Mateo: 38 of the 39 links name a code (38 courses: FITN 201.1 to .4 are four courses, each its own code, "
+      "S853), the one with no text is still listed",
+      len(sm2) == 38 and [x["text"] for x in sm2_no] == [""]
+      and all("FITN 201.%d" % n in sm2 and not sm2["FITN 201.%d" % n][0].get("also") for n in (1, 2, 3, 4))
+      and "FITN 201" not in sm2, (len(sm2), sm2_no[:2], [c for c in sm2 if c.startswith("FITN 201")]))
 check("San Mateo: ART 105 and COMM 110 (no-break space), P.E. 101, R.E. 100 and MUS. 130 (dots) read as codes",
       all(c in sm2 for c in ("ART 105", "COMM 110", "PE 101", "RE 100", "MUS 130")), sorted(sm2)[:6])
 

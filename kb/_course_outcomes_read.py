@@ -588,7 +588,7 @@ def elumen_index(slug: str) -> dict:
         path = re.sub(r"[^a-z0-9]", "", code.lower())
         index[code] = [{"title": None, "course_id": None,
                         "reports": [EL_COURSE % (catalog, path, host)]}]
-    return {"url": cap["catalog_url"], "index": index}
+    return {"url": cap["catalog_url"], index_mod.DECIMAL_MARK: True, "index": index}
 
 
 # The Coast district's CourseLeaf catalog serves each course's Course Outline of
@@ -610,7 +610,7 @@ def cccd_index(slug: str) -> dict:
         path = "-".join(re.sub(r"[^a-z0-9 ]", "", code.lower()).split())
         index[code] = [{"title": None, "course_id": None, "reports": [CCCD_COURSE % path]}]
     # Filed under the district (the first label of catalog.cccd.edu names nothing).
-    return {"url": cap["catalog_url"], "host": "cccd", "index": index}
+    return {"url": cap["catalog_url"], "host": "cccd", index_mod.DECIMAL_MARK: True, "index": index}
 
 
 # Mt. San Antonio's SLO pages (S683; the Courses area's ask 5 on #3533): its CourseLeaf
@@ -632,7 +632,7 @@ def mtsac_index(slug: str = MTSAC_SLUG) -> dict:
     for code in index_mod.record_codes([slug])[slug]:
         index[code] = [{"title": None, "course_id": None,
                         "reports": [MTSAC_SLO % urllib.parse.quote(code)]}]
-    return {"url": "https://www.mtsac.edu/slo/", "host": "mtsac", "index": index}
+    return {"url": "https://www.mtsac.edu/slo/", "host": "mtsac", index_mod.DECIMAL_MARK: True, "index": index}
 
 
 def mtsac_recall(path: str = MTSAC_RECALL, out_dir: str = OUT_DIR) -> dict:
@@ -676,9 +676,12 @@ def route_index(slug: str, route: dict) -> dict:
         if alternates:
             entry["alt_reports"] = alternates
         index[code] = [entry]
-    return {"url": route["url"].split("{")[0], "host": route["folder"], "index": index}
+    return {"url": route["url"].split("{")[0], "host": route["folder"], index_mod.DECIMAL_MARK: True, "index": index}
 
 
+# Each index built from the records below keys them with record_codes' decimals and carries DECIMAL_MARK, so
+# wanted_courses keys the records the same way (S853's second reader: without the mark a decimal course fell out of
+# the read and out of not_read).
 def catalog_index(slug: str) -> dict:
     """The course index for a college whose catalog addresses each course page by its
     code: eLumen, the Coast district's outlines, Mt. San Antonio's SLO pages, or a route a person
@@ -761,7 +764,7 @@ def shared_code_unread(index: dict, slugs: list[str]) -> list[dict]:
     if not pats:
         return []
     out = []
-    for slug, codes in index_mod.record_codes(slugs).items():
+    for slug, codes in index_mod.record_codes(slugs, index_mod.index_decimals(index)).items():
         for code in sorted(set(codes)):
             entries = [e for e in index["index"].get(code) or [] if e.get("reports")]
             if entries and not any(re.search(pats.get(slug) or r"(?!)", e.get("proposal_type") or "")
@@ -811,14 +814,15 @@ def wanted_courses(index: dict, slugs: list[str]) -> list[dict]:
     """Each course the loaded records name that has an outline report, once, with the
     colleges (by slug) whose records name it; on a shared-code host, once per college (shared_code_rows)."""
     by_code: dict[str, list[str]] = {}
-    for slug, codes in index_mod.record_codes(slugs).items():
+    dec = index_mod.index_decimals(index)  # an index filed before S853 holds folded keys: key its records the same
+    for slug, codes in index_mod.record_codes(slugs, dec).items():
         # A record's code under the index's key: on Sierra's host AAD 28 reads AAD 0028 (index_key, S791), once a slug.
         for c in sorted({index_mod.index_key(x, index.get("index") or {}, index.get("url")) for x in codes}):
             by_code.setdefault(c, []).append(slug)
     pats = SHARED_CODE_HOSTS.get(urllib.parse.urlparse(index.get("url") or "").netloc.lower())
     if pats:
         return shared_code_rows(index, by_code, pats)
-    suffixes = index_mod.record_code_suffixes(slugs)
+    suffixes = index_mod.record_code_suffixes(slugs, dec)
     out = []
     for code in sorted(by_code):
         entries = index["index"].get(code) or []
@@ -840,9 +844,10 @@ def folded_unread(index: dict, slugs: list[str]) -> list[dict]:
     shared_code_unread names the codes."""
     if SHARED_CODE_HOSTS.get(urllib.parse.urlparse(index.get("url") or "").netloc.lower()):
         return []
-    suffixes = index_mod.record_code_suffixes(slugs)
+    dec = index_mod.index_decimals(index)
+    suffixes = index_mod.record_code_suffixes(slugs, dec)
     out = []
-    for slug, codes in index_mod.record_codes(slugs).items():
+    for slug, codes in index_mod.record_codes(slugs, dec).items():
         for code in sorted({index_mod.index_key(x, index.get("index") or {}, index.get("url")) for x in codes}):
             entries = [e for e in (index.get("index") or {}).get(code) or [] if e.get("reports")]
             if not entries:
