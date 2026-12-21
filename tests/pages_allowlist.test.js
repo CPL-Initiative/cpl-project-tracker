@@ -212,6 +212,7 @@ const DYNAMIC = {
   "funding-config-edit-apply.yml": "stages $PLAN_DIR, a plan folder already committed on main before the apply runs",
   "credential-family-apply.yml": "stages $DIR = kb/receipts/credential_family_..., inside the withheld kb/receipts",
   "harvest-gap-census.yml": "stages \"$f\" over a fixed list of kb/status files, each tracked and decided",
+  "scripts/census_rebuild_on_tip.sh": "stages the same fixed list of kb/status files as harvest-gap-census.yml, on a retried push (tests/push_run_files_test.py holds the two lists equal)",
   "chatbox-ghost-delete.yml": "stages $RECEIPT, a kb/receipts/chatbox_ghost_delete_<UTC> folder inside the withheld kb/receipts",
   "cred-rename-apply.yml": "stages $RECEIPT, the apply's receipt folder under the withheld kb/receipts",
   "library-publish.yml": "stages library/$f for each folder --write removed (a piece deleted on its card; SLUG-validated names from publish.json) and kb/receipts/library_publish/removed/, the receipts of those removals",
