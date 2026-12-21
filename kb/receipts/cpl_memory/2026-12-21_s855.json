@@ -1,0 +1,15 @@
+{
+ "what": "cpl_memory rows for S855 (Sky 855, a scheduled run, 2026-12-21): one fact and one decision (proposed), insert-only, with their create rows in cpl_memory_log.",
+ "written_at": "2026-12-21",
+ "row_count": 2,
+ "slugs": [
+  "f-san-jose-city-subject-name-comes-from-coci-course-list-s855",
+  "d-guest-loaded-colleges-get-no-catalog-reread-s855"
+ ],
+ "ids": [
+  "f0e8ff12-1114-4492-933a-230fd764edd4",
+  "3dc233c4-628e-4f6a-bd97-f83ae7e921c3"
+ ],
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('f-san-jose-city-subject-name-comes-from-coci-course-list-s855','d-guest-loaded-colleges-get-no-catalog-reread-s855')); delete from public.cpl_memory where slug in ('f-san-jose-city-subject-name-comes-from-coci-course-list-s855','d-guest-loaded-colleges-get-no-catalog-reread-s855');",
+ "live_select": "the insert returned the two ids and slugs above (2026-12-21T14:46:30Z); the log insert returned 2 create rows (14:46:54Z)"
+}
