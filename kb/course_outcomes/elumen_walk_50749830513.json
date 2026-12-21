@@ -1,0 +1,16 @@
+{
+ "run": "50749830513",
+ "at": "2026-12-21T07:35:49Z",
+ "tenants": [
+  {
+   "tenant": "westhillscoalinga",
+   "signed_in": true,
+   "departments": 70,
+   "listed": 569,
+   "deactivated": 0,
+   "read": 569,
+   "unread": 0,
+   "stopped": null
+  }
+ ]
+}
