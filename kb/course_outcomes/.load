@@ -1,2 +1,2 @@
-host=hartnell_handover
-run=2026-12-21T20:55Z S859 Hartnell College AY 2026-27 outline hand-over, read 20261221204922 (579 outlines; dry run on this branch: 578 SLO rows, 1,513 items, WLD99 a counted skip; every row under Hartnell College; insert-only; live before: 0 rows for the college, 144,633 in the table)
+host=elumen_westhillscoalinga
+run=2026-12-21T07:40Z S851 Coalinga College full eLumen guest read 50749830513 (569 listed, 569 read, 0 unread; 541 rows in, 464 with SLOs, 468 with objectives; dry run on this branch: 932 rows, 5,453 items, 77 courses skipped with reasons, 0 held back; every row under Coalinga College; insert-only, 932 max; live at 07:36Z: 0 rows for the college, 143,676 in the table; tests/course_outcomes_objectives_standing_test.py 30/30)
