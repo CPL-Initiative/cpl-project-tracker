@@ -81,8 +81,8 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lessons docs | 98 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 123 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 85 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 798 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1741** | |
+| Session handoffs | 799 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1742** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -133,6 +133,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-21 (Sky 849, Sam's session, checkpoint in two commits): #5200 (`fixes-main`: the adoption page's accessibility rerun), #5202 (re-mint step 4, the split list), #5201 (step 3, the split-code hold, open), #5198 (the funding hero on the shared curve, open, COBIx), #5190 (Library hero units, `main` merged twice, open); this handoff.
 - 2026-12-21 (Sky 848, Sam's session, full checkpoint at WARN): #5192 (the hero header type takes the funding look, one shared hug), #5193 (story editor: crop and focus under the preview, Save and Publish say when done), #5195 (pile-mint guard, re-mint step 2), #5186 (59 learning-outcome rows, `main` merged in); Sky 847's handoff carried in from #5191.
 - 2026-12-20 (Sky 846, Sam's session, full checkpoint): #5147 (lists saves Subjects and CRs), #5150 (`fixes-main`: publish line and 300 floors), #5151 and #5157 (Commons lane, memory rows), #5152 and #5154 (AI Assist grouping and lightning round), #5153 (S842 and S843 docs salvaged), #5158 (Start here block), #5159 and #5161 (follow-ups), #5156 (this handoff).
 - 2026-12-19 (S839 SkyShearwater, Sam's session, full checkpoint): #5083 (ride through one compact, hand off before the second), #5082 and #5087 (`fixes-main`: the hero test counts stories; a floor), #5085 and #5088 (Stories Organization and Audience, eight audiences seeded), #5092 (a crop per view), #4893, #5091 and #5093 (the Batch-1 content re-mint applied: 23 ids re-keyed, 80 cross-lists, 109 guarded rows), #5095 (`fixes-main`: subject recommendations after the re-mint), #5096 (a 60-minute ceiling on the JS jobs), #5097 (the Common CR Reference reads the decisions live under Sam's final rules).
@@ -140,4 +141,3 @@ Authoritative external sources we've cached:
 - 2026-12-17 (S835 SkyMerlin, Sam's session, full checkpoint): #5030 (the public funding page's Dec 17 changes, approved for prod), #5038 (ten stories' logos on), #5040 (`fixes-main`: the subjects pointer check), #5041 (COCI Lookup refresh and the subject family); open: #5042 (funding lane line). Lane compacted: `implementation-funding`; `docs/session_836_handoff.md`.
 - 2026-12-17 (S833 SkyWrybill, Sam's session, full checkpoint at WARN): #5027 (`kb/hunt_rows.py` close kind; Fresno City's row closed), #5029 (the Dec 16 Subjects pointer check accepts an earlier migration); open: #5028 (coordinator summary apply pointer), #5031 (its M7 check), #5030 (the funding page's Dec 17 changes, draft, held for Malone's review); `main` red on the Blueprint Reading rekey export. Lanes compacted: `implementation-funding`, `program-requirements-harvest`; `docs/session_834_handoff.md`.
 - 2026-12-17 (S827 SkyPlover, Sam's session, full checkpoint): #4989 (Subjects headers and three-press sort), #4990 (Commons Data college list headers), #4972 (Clovis outlines, 856 rows loaded), #4992 (funding table header, high risk, open); `docs/session_828_handoff.md`.
-- 2026-12-17 (S825 SkyAvocet, Sam's session, light checkpoint): #4965 (star doors function), #4966 (stars four and five, two star tables), #4967 (Custom Report refresh: region and ASCCC pickers, Clear all, adopt opportunities, Library copy), #4968 (Adopt chips on My College), #4969 (report names a source that did not load), all merged; lanes `map-custom-reports`, `my-college-action-page`; lessons *S825*; handoff `session_826_handoff.md`.

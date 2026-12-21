@@ -17343,7 +17343,7 @@
      ],
      "title": "Common Subjects Reference (CSR) \u2014 one Common SUBJ per MQ discipline \u2014 lane state",
      "type": null,
-     "updated": "2026-12-19"
+     "updated": "2026-12-21"
     },
     {
      "created": "2026-08-28",
@@ -17620,7 +17620,7 @@
      ],
      "title": "My CPL Stories / the team's story manager \u2014 lane state",
      "type": null,
-     "updated": "2026-12-19"
+     "updated": "2026-12-21"
     },
     {
      "created": "2026-08-28",
@@ -18451,8 +18451,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 798,
+   "count": 799,
    "docs": [
+    {
+     "created": "2026-12-21",
+     "governs": [],
+     "n": 850,
+     "path": "docs/session_850_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 850 handoff (Sky 850)",
+     "type": null,
+     "updated": "2026-12-21"
+    },
     {
      "created": "2026-12-21",
      "governs": [],
@@ -31319,5 +31333,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1741
+ "total": 1742
 }

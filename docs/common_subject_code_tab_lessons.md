@@ -1213,3 +1213,15 @@ checkpoint)*. Guards `tests/csr_list.test.js`, `tests/csr_list_panel.test.js`, `
 - A title check needs two witnesses. A shared word with one title under the SUBJ4 caught 18% of the flagged courses, because one stray misfile vouches for the next; requiring two titles caught 30% at a 6% hold rate on rightly filed courses. A hold costs a person a click; a wrong mint costs a re-mint.
 - A fixture with made-up titles ("Math Course 3") cannot test a title rule: in a set of seven SUBJ4s a share-based generic cutoff makes every word generic. GENERIC_MIN keeps small sets honest without moving the real measure.
 - Routes (i) to (iii) place no course today (57 wave courses place by people's saves), so the guard is a floor for the next wave, measured before it has anything to stop.
+
+## Moved from the lane (S849)
+
+**S842: misfiled common courses (Sam, 2026-12-19: "something went wrong in our remint procedures").** The May 20 first mint keyed each M-ID by its members' modal local code (`M-ID DA 104`); the June 12 fold read that code by its statewide majority meaning, so a code that names another subject at one college filed that college's courses under the majority subject (DA: Advanced Tap Dance became `DENT M1009`; WS, ACR, AMT, MAT, CAT, AT the same). The sweep (`kb/remint_dryrun/s842_misfile_sweep.json`) read all 14,960 corroborated M-IDs: 538 flags, 172 at 85 or higher. #5132 (open): the dry run `kb/_misfile_remint_dryrun.py` plans 144 moves and holds 26 on split-code targets (Kinesiology 21, Agricultural Production 3, Foreign Languages 2) and 2 on Sam's own rows; the pile mint now leaves a flagged M-ID's courses out of every route's vote. **NEXT:** Sam reviews the plan (asked S842); then the apply under the playbook (receipt, ALIAS_MAPS, the post-apply chain, the Supabase re-key, one live SELECT); the split-code picks for the 26; the 366 weaker flags as a review list; the singleton (letter-suffix) M-IDs were not swept.
+
+## S849 (2026-12-21): re-mint steps 3 and 4 (#5201, #5202)
+
+- A split code is measured at the discipline level, not SUBJ4: the first SUBJ4 cut flagged 482 codes and 23,895 rows, mostly sibling codes of one subject. The discipline cut flags 475 codes and 22,341 rows.
+- Hold only where the college disagrees. A course under a split code keeps the statewide meaning when its own college's filing agrees (17,630) and is held otherwise (4,711). Holding every split-code row would have held 22,341 to catch the wrong ones.
+- A real-data probe must test the wrong answer, not guess the right one: Clovis ESC's own courses carry Counseling, so the check reads "not Earth Science" rather than naming a target.
+- The split list places each member of a held group by its own subject; an umbrella pick (SPAN, ATHL, AGPS) covers a group whose members share no code, and KINE is the default for the Kinesiology pile. Sam's two curated groups stay.
+

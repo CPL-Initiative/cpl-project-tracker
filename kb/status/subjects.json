@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 848,
-  "moniker": "Sky 848",
+  "session": 849,
+  "moniker": "Sky 849",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_849_handoff.md",
+  "handoff": "docs/session_850_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,13 +62,21 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-21T01:37:22Z",
+  "written_at": "2026-12-21T03:27:39Z",
   "project": "subjects",
   "next_step": {
-    "title": "Re-mint the split courses by their college",
-    "text": "The content re-mint's apply files a split member by its local subject code alone; make it read the college too, then file the split list as a decision card (as of 2026-12-21: 19 mixed, 2 wrong-target, 26 split-code targets, 366 weaker flags)."
+    "title": "Apply the split list",
+    "text": "Once the split-code hold merges (pull request 5201), apply the split list under the re-mint playbook: 169 courses in 49 held groups, 19 split by subject, 27 moved whole, 4 kept (as of 2026-12-21)."
   },
   "changes": [
+    {
+      "at": "2026-12-21T03:10Z",
+      "text": "Session 849 wrote the split list for the 49 held groups: 19 split by subject, 27 move whole, 4 stay, including the two groups a curator settled (pull request 5202)."
+    },
+    {
+      "at": "2026-12-21T02:40Z",
+      "text": "Session 849 held courses whose local code means a different subject at their own college: of 22,341 courses under such codes, 17,630 keep the statewide subject and 4,711 wait for review (pull request 5201)."
+    },
     {
       "at": "2026-12-21T01:30Z",
       "text": "Session 848 added the pile-mint guard: every course the misfile check doubted stops voting, routes (i) and (iii) skip the 459 local codes that mean different subjects at different colleges, and a placed title must share a word with two titles already in its subject (pull request 5195)."

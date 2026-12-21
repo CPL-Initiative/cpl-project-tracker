@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-21T01:37:05Z",
-  "session": 848,
-  "moniker": "Sky 848",
+  "written_at": "2026-12-21T03:28:05Z",
+  "session": 849,
+  "moniker": "Sky 849",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_849_handoff.md",
+  "handoff": "docs/session_850_handoff.md",
   "next_step": {
     "title": "Read Merced's course outlines",
     "text": "From Dec 19, run Merced's full guest read, then Glendale's and Coalinga's, one a night; run Napa Valley's index of its outline files and then a trial of its PDF reader; count Victor Valley's leftover courses."
