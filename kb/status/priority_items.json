@@ -90,9 +90,9 @@
     "direction": "at_most",
     "threshold": 0.2,
     "counts_manual_grabs": false,
-    "n": 623,
+    "n": 620,
     "of": 2615,
-    "value": 0.2382,
+    "value": 0.2371,
     "measured": true,
     "met": false,
     "source": "kb/status/mapped_remint_readiness.json needs_text of pool",
@@ -236,8 +236,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-21T08:43:16Z",
- "head": "ba58c0b7681595fef92f3d138a9c145cae674057",
+ "generated_at": "2026-12-21T08:58:54Z",
+ "head": "0751da6bc6d172833b435b6161ed7120c074daf2",
  "items": [
   {
    "id": "confirm",
@@ -299,17 +299,17 @@
    "pillar": "Curate",
    "wave": false,
    "card": "courses",
-   "metric": "796 M-IDs ready against the trigger of 300; 330 ready M-IDs are not on the list pinned Dec 9, 2026, and 98 of the 564 pinned no longer pass",
-   "n": 330,
+   "metric": "793 M-IDs ready against the trigger of 300; 329 ready M-IDs are not on the list pinned Dec 9, 2026, and 100 of the 564 pinned no longer pass",
+   "n": 329,
    "list": "sam",
    "list_n": 2,
    "rank": {
     "unit": "M-ID",
-    "n": 330,
+    "n": 329,
     "weight": 5.57,
-    "courses": 1839,
+    "courses": 1833,
     "ready": 1,
-    "score": 1839,
+    "score": 1833,
     "pin": true
    },
    "order": {
@@ -337,14 +337,14 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 2 of 12 (remint) on CPL Commons (Curate).\nJob: Next big move: the second mapped remint.\nMetric: 796 M-IDs ready against the trigger of 300; 330 ready M-IDs are not on the list pinned Dec 9, 2026, and 98 of the 564 pinned no longer pass.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/status/mapped_remint_readiness.json (kb/_mid_mapped_readiness.py): ready_ids against the pinned list kb/reference/mapped_mids.json.\nStart with: ACCT M1110, ACCT M1111, ACCT M1112.\nI can rule on: Pull the trigger: pin the ready M-IDs for a second mapped remint, run under the re-mint playbook.\nHolds: A pinned M-ID that no longer passes keeps its label until the next pin; nothing is deleted.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 2 of 12 (remint) on CPL Commons (Curate).\nJob: Next big move: the second mapped remint.\nMetric: 793 M-IDs ready against the trigger of 300; 329 ready M-IDs are not on the list pinned Dec 9, 2026, and 100 of the 564 pinned no longer pass.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/status/mapped_remint_readiness.json (kb/_mid_mapped_readiness.py): ready_ids against the pinned list kb/reference/mapped_mids.json.\nStart with: ACCT M1110, ACCT M1111, ACCT M1112.\nI can rule on: Pull the trigger: pin the ready M-IDs for a second mapped remint, run under the re-mint playbook.\nHolds: A pinned M-ID that no longer passes keeps its label until the next pin; nothing is deleted.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
    },
    "assist_bots": [],
-   "state_hash": "d166c5a0b31c17069cc435d078df6811c8b597462dedcbc8644285302b21fa71",
+   "state_hash": "5deb970c3020a6b15519f6b042470d0006e1c60254fa3ac8490c32cd9666463d",
    "live_overlay": null
   },
   {
