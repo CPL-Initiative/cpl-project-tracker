@@ -111,6 +111,81 @@
   function paint() { renderFor(); render(); }
 
   // ── The hero: the My CPL Story students (library/story_hero.js) ─────────
+  // The story hugs the photo's curve (Sam, S848, 2026-12-21, with a screenshot of the funding hero: "here's a
+  // screenshot of how the hero story should wrap against the pic"). As hug() in funding-model/story_hero.js does: the
+  // story's right edge moves to the photo's center, and a right float shaped to the photo's ellipse (the slides' clip,
+  // ellipse(67% 60% at 75% 50%)) holds each line GAP px short of the curve and clear of the My CPL Story mark. Run after
+  // every story change, logo load, resize and font load. Stacked (the photo above the story) it clears itself.
+  var GAP = 36, STEP = 4, hugQueued = false, hugWatched = false;
+  function hugCss() {
+    if (document.getElementById("lib-hug-css")) return;
+    var st = document.createElement("style");
+    st.id = "lib-hug-css";
+    st.textContent = ".hero-sig.lib-hug{display:block;max-width:none}" +
+      ".hero-sig.lib-hug>p+p,.hero-sig.lib-hug>.sh-logo{margin-top:4px}" +
+      ".hero-sig.lib-hug>.sh-logo{display:inline-block;vertical-align:top}" +
+      ".lib-hugf{display:none}.hero-sig.lib-hug>.lib-hugf{display:block;float:right}";
+    document.head.appendChild(st);
+  }
+  function hug() {
+    var sec = document.querySelector("section.hero"), sig = document.getElementById("lib-sig"), ph = document.getElementById("lib-hero");
+    if (!sec || !sig || !ph || sig.hidden) return;
+    hugCss();
+    var f = sig.querySelector(".lib-hugf");
+    if (!f) {
+      f = document.createElement("span");
+      f.className = "lib-hugf";
+      f.setAttribute("aria-hidden", "true");
+      sig.insertBefore(f, sig.firstChild);
+    }
+    sig.classList.remove("lib-hug");
+    sig.style.marginRight = sig.style.width = "";
+    f.removeAttribute("style");
+    f.removeAttribute("data-shape");
+    var win = document.defaultView || window, pr = ph.getBoundingClientRect(), s0 = sig.getBoundingClientRect();
+    if (!(pr.width > 0 && pr.height > 0)) return;  // no layout (a test DOM): the story keeps its straight edge
+    if (s0.top >= pr.bottom - 1) return;           // stacked: the photo sits above the story
+    var m0 = parseFloat(win.getComputedStyle(sig).marginRight) || 0, areaRight = s0.right + m0, left = sec.getBoundingClientRect().left;
+    var mk = document.querySelector("#lib-hero-mark .hero-mark");
+    sig.classList.add("lib-hug");
+    for (var pass = 0; pass < 6; pass++) {
+      pr = ph.getBoundingClientRect();
+      var cx = pr.left + pr.width * 0.75, rx = pr.width * 0.67, cy = pr.top + pr.height / 2, ry = pr.height * 0.6;
+      sig.style.width = Math.max(0, cx - left) + "px";
+      sig.style.marginRight = (areaRight - cx) + "px";
+      var sr = sig.getBoundingClientRect(), h = sr.height - (parseFloat(win.getComputedStyle(sig).paddingBottom) || 0);
+      var mr = mk ? mk.getBoundingClientRect() : null;
+      var edge = function (y) {
+        var d = Math.min(1, Math.abs(y - cy) / ry), x = cx - rx * Math.sqrt(1 - d * d) - GAP;
+        if (mr && mr.width && y >= mr.top - 8 && y <= mr.bottom) x = Math.min(x, mr.left - 16);  // and clear of the mark
+        return x;
+      };
+      var minx = cx, y, pts = [];
+      for (y = 0; y <= h; y += STEP) minx = Math.min(minx, edge(sr.top + y));
+      var w = Math.max(0, cx - minx);
+      for (y = 0; y <= h; y += STEP) pts.push(Math.max(0, edge(sr.top + y) - minx).toFixed(1) + "px " + y + "px");
+      pts.push(w.toFixed(1) + "px " + h.toFixed(1) + "px", w.toFixed(1) + "px 0px");
+      f.style.cssText = "width:" + w.toFixed(1) + "px;height:" + h.toFixed(1) + "px;shape-outside:polygon(" + pts.join(",") + ")";
+      f.setAttribute("data-shape", pts.join(","));  // the same polygon, readable where a browser has no shapes (the test)
+      var p2 = ph.getBoundingClientRect();
+      if (Math.abs(sig.getBoundingClientRect().height - sr.height) <= 1 && Math.abs(p2.height - pr.height) <= 1) break;  // settled
+    }
+  }
+  function hugLater() {
+    if (hugQueued) return;
+    hugQueued = true;
+    var win = document.defaultView || window, go = function () { hugQueued = false; hug(); };
+    if (win.requestAnimationFrame) win.requestAnimationFrame(go); else win.setTimeout(go, 16);
+  }
+  function hugWatch() {
+    if (hugWatched) return;
+    hugWatched = true;
+    var win = document.defaultView || window, sec = document.querySelector("section.hero");
+    win.addEventListener("resize", hugLater);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(hugLater);
+    if (sec && win.ResizeObserver) new win.ResizeObserver(hugLater).observe(sec);  // Ask Sierra opening narrows the page
+  }
+
   function heroInit() {
     var SH = window.CPL_STORY_HERO;
     if (!SH || !document.getElementById("lib-hero")) return null;
@@ -122,7 +197,10 @@
         if (sec) { sec.classList.add("has-stories"); sec.style.setProperty("--sigmask", "url(my-cpl-story/assets/sam_signature.png)"); }
         if (sig) sig.hidden = false;
         if (mk) mk.hidden = false;
-      }
+        hugWatch();
+        hugLater();
+      },
+      shown: function () { hug(); }
     });
   }
 
@@ -152,7 +230,7 @@
     return load();
   }
   window.CPL_PUBLIC_LIBRARY = { init: init, load: load, render: render, paint: paint, _state: state, _matches: matches, _sorted: sorted,
-    _hero: function () { return hero; } };
+    _hero: function () { return hero; }, _hug: hug };
   if (typeof document !== "undefined" && document.readyState !== "loading") init();
   else if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded", init);
 })();
