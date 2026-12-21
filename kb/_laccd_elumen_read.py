@@ -276,7 +276,8 @@ def coci_reference(program_file: str = PROGRAM_FILE, xlsx: str | None = COURSE_L
     which misses 395 active control numbers at the nine LACCD colleges, CCC000602851 at City among them):
 
       slugs:        slug -> {"titles": {join_key: title}, "controls": {control number: join_key},
-                    "program_keys": {join_key}}, from the program file's rows whose program and course are both Active
+                    "program_keys": {join_key}, "program_controls": {control number}}, from the program file's rows
+                    whose program and course are both Active
       ctrl_college: control number -> the MIS college code COCI files it under (any row), to route an outline
       slug_of_mis, mis_of_slug, info (slug -> {slug, college, college_id})
 
@@ -318,6 +319,7 @@ def coci_reference(program_file: str = PROGRAM_FILE, xlsx: str | None = COURSE_L
                     if join_key(r.get("CrsId")):
                         # The courses on the college's Active programs, the set a new-only guest read wants (S856).
                         ref["slugs"][slug].setdefault("program_keys", set()).add(join_key(r.get("CrsId")))
+                    ref["slugs"][slug].setdefault("program_controls", set()).add(ctrl)
     if xlsx and os.path.exists(xlsx):
         try:
             import openpyxl  # runner: pip install openpyxl
@@ -1022,10 +1024,31 @@ def guest_keys(code: str | None, slug: str) -> set[str]:
     return out | ({"n:" + n} if n else set())
 
 
-def guest_filed_with_outcomes(folder: str, slug: str) -> dict[str, str]:
-    """guest_keys -> the run that read it, for each course a complete filed guest read under folder printed SLOs for,
-    by its printed code and its record code. A slice not filed complete counts for nothing, and a course a read
-    answered with no SLOs is asked again."""
+def printed_key(code: str | None) -> str | None:
+    """A code as the tenant prints it, upper case with every separator dropped ("APPR B60-11" reads APPRB6011): the
+    held test compares the tenant's own spelling with itself, never a folded key, so two courses never share one
+    (join_key reads APPR B60-1 and B67-1 alike, norm_code every APPR B60-x; the second reader on S856's PR)."""
+    k = re.sub(r"[^A-Z0-9]", "", (code or "").upper())
+    return k or None
+
+
+def held_keys(course: dict) -> set[str]:
+    """The keys a listed or filed course is held by: its version id and its printed code."""
+    out = set()
+    uid = course.get("uuid") or course.get("course_id")
+    if uid:
+        out.add("u:" + str(uid))
+    pk = printed_key(course.get("code_printed") if "code_printed" in course else course.get("code"))
+    if pk:
+        out.add("p:" + pk)
+    return out
+
+
+def guest_filed_with_outcomes(folder: str, slug: str = "") -> dict[str, str]:
+    """held_keys -> the run that read it, for each course a complete filed guest read under folder printed SLOs for,
+    by its version id and its printed code (never the record code the join gave it: Marin's COUR 168B was filed under
+    COUR 168A). A slice not filed complete counts for nothing, and a course a read answered with no SLOs is asked
+    again."""
     out: dict[str, str] = {}
     for path in sorted(glob.glob(os.path.join(folder, "read_*_p*of*.json"))):
         d = json.load(open(path))
@@ -1033,8 +1056,20 @@ def guest_filed_with_outcomes(folder: str, slug: str) -> dict[str, str]:
             continue
         for r in d.get("rows") or []:
             if r.get("status") == 200 and r.get("outcomes"):
-                for k in guest_keys(r.get("code_printed"), slug) | guest_keys(r.get("code"), slug):
+                for k in held_keys(r):
                     out.setdefault(k, str(d.get("run")))
+    return out
+
+
+def guest_filed_controls(folder: str) -> dict[str, str]:
+    """printed_key -> the control number a filed guest read recorded for that printed code (any slice): the listing
+    carries no control number, so a course read before is matched to its program by the one its outline printed."""
+    out: dict[str, str] = {}
+    for path in sorted(glob.glob(os.path.join(folder, "read_*_p*of*.json"))):
+        for r in json.load(open(path)).get("rows") or []:
+            pk, ctrl = printed_key(r.get("code_printed")), clean(r.get("control_number")).upper()
+            if pk and ctrl:
+                out.setdefault(pk, ctrl)
     return out
 
 
@@ -1047,14 +1082,20 @@ def guest_wanted_keys(active_slug: dict, slug: str, program_keys=()) -> set[str]
     return out
 
 
-def guest_new_only_skip(held: dict, wanted: set, slug: str):
-    """The skip guest_tenant_courses takes on a new-only read: a listed course the records do not name is left, then
-    one a filed read holds SLOs for; the rest are read whole."""
+def guest_new_only_skip(held: dict, wanted: set, slug: str, controls=(), filed_controls=None):
+    """The skip guest_tenant_courses takes on a new-only read: a listed course that neither its code (wanted, from
+    guest_wanted_keys) nor its control number (the listing's own, else the one a filed read recorded for its printed
+    code) puts on the college's records or Active programs is left; then one a filed read holds SLOs for, by its
+    version id or printed code; the rest are read whole. A common-numbered course (Marin's BIOL C1001, COCI BIOL110)
+    is wanted by its control number."""
+    held_set, controls, filed_controls = set(held), set(controls), filed_controls or {}
+
     def skip(c: dict):
-        keys = guest_keys(clean(c.get("code")) or None, slug)
-        if not keys & wanted:
+        code = clean(c.get("code")) or None
+        ctrl = clean(c.get("controlNumber")).upper() or filed_controls.get(printed_key(code) or "")
+        if not (guest_keys(code, slug) & wanted or (ctrl and ctrl in controls)):
             return SKIP_NOT_WANTED
-        if keys & set(held):
+        if held_keys(c) & held_set:
             return SKIP_HELD
         return None
     return skip
@@ -1117,14 +1158,16 @@ def guest_main(a, run: str) -> int:
         skip, new_only = None, None
         if getattr(a, "new_only", False):
             slug = colleges[t]["slug"]
-            held = guest_filed_with_outcomes(os.path.join(OUT_DIR, "elumen_" + t), slug)
+            folder = os.path.join(OUT_DIR, "elumen_" + t)
+            held = guest_filed_with_outcomes(folder, slug)
             if not held:
                 print("%s: no complete filed guest read holds SLOs under kb/course_outcomes/elumen_%s; a new-only read "
                       "has nothing to leave out, so read it --full" % (t, t), flush=True)
                 walks.append({"tenant": t, "stopped": "new-only: no filed guest read"})
                 continue
-            wanted = guest_wanted_keys(active[slug], slug, (coci["slugs"].get(slug) or {}).get("program_keys") or ())
-            skip = guest_new_only_skip(held, wanted, slug)
+            ref = coci["slugs"].get(slug) or {}
+            wanted = guest_wanted_keys(active[slug], slug, ref.get("program_keys") or ())
+            skip = guest_new_only_skip(held, wanted, slug, ref.get("program_controls") or (), guest_filed_controls(folder))
             new_only = {"held_keys": len(held), "wanted_keys": len(wanted),
                         "why": "a new-only read asks only for the courses the loaded program records name that no "
                                "complete filed guest read holds SLOs for"}
@@ -1152,8 +1195,10 @@ def guest_main(a, run: str) -> int:
             for p in paths:
                 print("wrote", os.path.relpath(p, os.path.dirname(HERE)))
     write(os.path.join(OUT_DIR, "elumen_walk_%s.json" % run), {"run": run, "at": now(), "tenants": walks})
-    # A new-only read that finds nothing left to ask has done its job; any other read that reads nothing failed.
-    return 0 if any(w.get("read") or ("skipped" in w and w.get("signed_in")) for w in walks) else 1
+    # A new-only read that walked the whole listing and found nothing left to ask has done its job; a walk that stopped
+    # (sign-in, departments) or listed nothing failed, whatever its mode.
+    return 0 if any(w.get("read") or (w.get("skipped") and w.get("signed_in") and not w.get("stopped")
+                                      and w.get("listed")) for w in walks) else 1
 
 
 def main(argv=None) -> int:

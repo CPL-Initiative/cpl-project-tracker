@@ -497,24 +497,35 @@ def filed_guest(tmp, rows, complete=True, run="111"):
     return folder
 
 
-@check("new-only: a course is held by its printed or record code; a slice not filed complete and a row with no SLOs count for nothing")
+@check("new-only: a course is held by its version id or its printed code alone; an incomplete slice and a row with no SLOs count for nothing")
 def _():
     with tempfile.TemporaryDirectory() as tmp:
-        folder = filed_guest(tmp, [{"status": 200, "code_printed": "BIOL B3A", "code": "BIOL B3A", "outcomes": ["x"]},
-                                   {"status": 200, "code_printed": "ART B1", "code": "ART B1", "outcomes": []}])
-        filed_guest(tmp, [{"status": 200, "code_printed": "CHEM B1", "code": "CHEM B1", "outcomes": ["y"]}],
+        folder = filed_guest(tmp, [
+            {"status": 200, "course_id": "v1", "code_printed": "BIOL B3A", "code": "BIOL B3A", "outcomes": ["x"]},
+            {"status": 200, "course_id": "v2", "code_printed": "ART B1", "code": "ART B1", "outcomes": []},
+            # Marin's COUR 168B, filed under the record code COUR 168A by the join: COUR 168A was never read.
+            {"status": 200, "course_id": "v3", "code_printed": "COUR 168B", "code": "COUR 168A", "outcomes": ["z"],
+             "control_number": "CCC000000168"},
+            {"status": 200, "course_id": "v4", "code_printed": "APPR B60-1", "code": "APPR B60-1", "outcomes": ["a"]}])
+        filed_guest(tmp, [{"status": 200, "course_id": "v9", "code_printed": "CHEM B1", "outcomes": ["y"]}],
                     complete=False, run="222")
-        held = R.guest_filed_with_outcomes(folder, "bakersfield")
-    assert R.guest_keys("BIOL B3A", "bakersfield") <= set(held) and set(held.values()) == {"111"}, held
-    assert not R.guest_keys("ART B1", "bakersfield") & set(held), held
-    assert not R.guest_keys("CHEM B1", "bakersfield") & set(held), held
-    # De Anza's tenant prints a campus letter and a period the records do not: one key joins them.
-    assert R.guest_keys("ACCT D105.", "de_anza") & R.guest_keys("ACCT 105", "de_anza")
+        held = set(R.guest_filed_with_outcomes(folder))
+        ctrls = R.guest_filed_controls(folder)
+    is_held = lambda c: bool(R.held_keys(c) & held)
+    assert is_held({"code": "BIOL B3A", "uuid": "new-version"}) and is_held({"code": "biol b3a", "uuid": "x"})
+    assert is_held({"code": "SOMETHING ELSE", "uuid": "v1"}), "a version read before is held by its id"
+    assert not is_held({"code": "ART B1", "uuid": "x"}), "a course answered with no SLOs is asked again"
+    assert not is_held({"code": "CHEM B1", "uuid": "x"}), "an incomplete slice counts for nothing"
+    assert not is_held({"code": "COUR 168A", "uuid": "x"}), "the record code a join gave is never a held key"
+    # Bakersfield: join_key reads APPR B60-1 and B67-1 alike, norm_code every APPR B60-x; the printed code does not.
+    for new in ("APPR B60-11", "APPR B67-1", "APPR B60-2"):
+        assert not is_held({"code": new, "uuid": "x"}), new
+    assert ctrls.get("COUR168B") == "CCC000000168", ctrls
 
 
 @check("new-only: the walk reads whole only a wanted course no filed read holds SLOs for, and counts each skip by its reason")
 def _():
-    held = {k: "111" for k in R.guest_keys("BIOL B3A", "bakersfield")}
+    held = {k: "111" for k in R.held_keys({"code": "BIOL B3A", "uuid": "old"})}
     wanted = R.guest_wanted_keys({"by_key": {"BIOLB|3A": "BIOL B3A"}, "by_norm": {}}, "bakersfield", {"ARTB|1"})
     fake = FakeGuest()
     rd = R.GuestReader(1000, opener=fake, sleep=lambda s: None)
@@ -525,16 +536,51 @@ def _():
     assert [c["code"] for c, _ in courses] == ["ART B1"] and meta["read"] == 1, meta
     assert meta["skipped"] == {R.SKIP_HELD: 1} and meta["deactivated"] == 1, meta
     # A course neither the records nor the Active programs name is left, and said so.
+    only_bio = R.guest_wanted_keys({"by_key": {"BIOLB|3A": "BIOL B3A"}, "by_norm": {}}, "bakersfield")
     fake = FakeGuest()
     rd = R.GuestReader(1000, opener=fake, sleep=lambda s: None)
     courses, meta = R.guest_tenant_courses(rd, "bakersfield", log=lambda *a, **k: None,
-                                           skip=R.guest_new_only_skip(held, R.guest_wanted_keys(
-                                               {"by_key": {"BIOLB|3A": "BIOL B3A"}, "by_norm": {}}, "bakersfield"),
-                                               "bakersfield"))
+                                           skip=R.guest_new_only_skip(held, only_bio, "bakersfield"))
     assert not courses and meta["skipped"] == {R.SKIP_HELD: 1, R.SKIP_NOT_WANTED: 1}, meta
+    # ... unless its control number is on an Active program: the listing's own, or the one a filed read recorded
+    # for its printed code (Marin's common-numbered BIOL C1001 is COCI's BIOL110).
+    for sk in (R.guest_new_only_skip(held, only_bio, "bakersfield", {"CCC000000777"}, {"ARTB1": "CCC000000777"}),):
+        assert sk({"code": "ART B1", "uuid": "u2"}) is None
+    assert R.guest_new_only_skip(held, only_bio, "bakersfield", {"CCC1"})(
+        {"code": "BIOL C1001", "uuid": "n", "controlNumber": "ccc1"}) is None
     # A full read without the mode reads every live course, as before.
     fake, rd, courses, meta = guest_walk()
     assert meta["read"] == 2 and "skipped" not in meta, meta
+
+
+@check("new-only: the exit code fails a walk that stopped or listed nothing, and passes one that asked nothing")
+def _():
+    class A:
+        tenants, trial, new_only, delay = "bakersfield", 0, True, 1000
+    saved = (R.guest_colleges, R.active_courses, R.coci_reference, R.GuestReader, R.guest_tenant_courses,
+             R.guest_filed_with_outcomes, R.guest_filed_controls, R.OUT_DIR, R.write)
+    try:
+        R.guest_colleges = lambda ts: {t: G_COLLEGE for t in ts}
+        R.active_courses = lambda slugs: G_ACTIVE
+        R.coci_reference = lambda: G_COCI
+        R.GuestReader = lambda delay: None
+        R.guest_filed_with_outcomes = lambda folder, slug="": {"p:BIOLB3A": "1"}
+        R.guest_filed_controls = lambda folder: {}
+        R.write = lambda path, obj: None
+        with tempfile.TemporaryDirectory() as tmp:
+            R.OUT_DIR = tmp
+            for meta, want in ((dict(signed_in=True, stopped="departments answered 500", listed=0, read=0, unread=0,
+                                     skipped={}), 1),
+                               (dict(signed_in=True, stopped=None, listed=0, read=0, unread=0, skipped={}), 1),
+                               (dict(signed_in=False, stopped="sign-in failed", listed=0, read=0, unread=0,
+                                     skipped={}), 1),
+                               (dict(signed_in=True, stopped=None, listed=3, read=0, unread=0,
+                                     skipped={R.SKIP_HELD: 2}), 0)):
+                R.guest_tenant_courses = lambda rd, t, limit=None, skip=None, m=meta: ([], dict(m, tenant=t))
+                assert R.guest_main(A(), "1") == want, (meta, want)
+    finally:
+        (R.guest_colleges, R.active_courses, R.coci_reference, R.GuestReader, R.guest_tenant_courses,
+         R.guest_filed_with_outcomes, R.guest_filed_controls, R.OUT_DIR, R.write) = saved
 
 
 @check("new-only is a guest full read's mode: refused with a trial or on the LACCD road; the workflow passes it only then")
