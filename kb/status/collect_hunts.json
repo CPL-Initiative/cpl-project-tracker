@@ -2,13 +2,13 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 330,
-    "frees": 26596,
+    "rows": 329,
+    "frees": 27333,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
-      "colleges": 18,
-      "courses": 26596,
+      "colleges": 16,
+      "courses": 27333,
       "credentials": 846,
       "other": 6227,
       "programs": 2509
@@ -19,8 +19,8 @@
         "frees": 31055
       },
       "reader_fix": {
-        "rows": 9,
-        "frees": 1780
+        "rows": 8,
+        "frees": 1778
       },
       "outline_source": {
         "rows": 18,
@@ -37,6 +37,10 @@
       "outline_source_found": {
         "rows": 5,
         "frees": 3514
+      },
+      "outline_gap_split": {
+        "rows": 2,
+        "frees": 1071
       },
       "outline_reader_not_run": {
         "rows": 2,
@@ -61,10 +65,6 @@
       "programs_lookup_held": {
         "rows": 1,
         "frees": 319
-      },
-      "outline_gap_split": {
-        "rows": 1,
-        "frees": 292
       },
       "subject_remint_evidence_bar": {
         "rows": 1,
@@ -145,10 +145,6 @@
       "programs_filed_not_live": {
         "rows": 3,
         "frees": 77
-      },
-      "census_verdict_drop": {
-        "rows": 1,
-        "frees": 42
       },
       "outline_page_no_outcomes": {
         "rows": 1,
@@ -749,6 +745,36 @@
         "No source"
       ],
       "key": "outline_source|MiraCosta College"
+    },
+    {
+      "area": "courses",
+      "pillar": "Collect",
+      "found_on": "2026-12-21",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "id": "hunt-courses-census-outline-verdict-withholds-reread-s852",
+      "key": "hunt-courses-census-outline-verdict-withholds-reread-s852",
+      "kind": "outline_gap_split",
+      "college": "Statewide",
+      "source": "python3 scripts/next_slo_colleges.py --all at 2026-12-21T09:15Z (live count 08:05Z); census 50770879303 (only= the 13 colleges, #5222); scripts/next_slo_colleges.py route_of",
+      "reason": "The outline queue offers no reread to a college whose census verdict is 'outline' ('the census's outline printed no SLO heading'), and ten colleges with that verdict hold SLOs loaded from the same host: Fresno City (233 Active-program courses still without SLOs), Chaffey (160), Victor Valley (123), Irvine Valley (106), College of Alameda (52), Berkeley City (26), Butte (23), Chabot (23), Merritt (20) and Evergreen Valley (13), 779 courses in all. Census 50770879303 read the 13 colleges with that verdict again on #5214's reader: Rio Hondo alone changed (outline_with_slos; its 105 are offered a reread once #5222 is on main), and Madera and Imperial Valley, with no SLOs loaded, stay as they were. At Victor Valley the census tried three courses on report 270 and found no SLO heading on any, while read 50213577983 filed SLOs for 806 courses from report 270: the census's heading test and the reader's parser disagree. A reread on the index already filed would ask for nothing new, so the reread needs a fresh index first.",
+      "examples": [
+        "Victor Valley: census 50770879303 tried courses 8444, 7049 and 6177 on report 270, verdict outline; 806 SLO rows live from report 270",
+        "Fresno City: SLOs on 889 of 1,122 Active-program courses, 233 left, no reread offered",
+        "Butte: the census reads report 213, which prints objectives only; SLOs on 600 of 623 are loaded"
+      ],
+      "recheck_on": "2026-12-23",
+      "owner": "COBI (Courses)",
+      "frees": {
+        "n": 779,
+        "what": "courses"
+      },
+      "from": "S852, the 09:12Z firing of 2026-12-21",
+      "leaves_when": "The queue offers a loaded college its fresh index and new-only reread when its own filed read holds SLOs from the host, whatever the census verdict (with a test), or each of the ten colleges' gaps is shown to be courses with no Active outline to read."
     },
     {
       "area": "courses",
@@ -2424,7 +2450,7 @@
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-21",
+      "recheck_on": "2026-12-23",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -2441,11 +2467,11 @@
       "key": "outline_reread|Victor Valley College",
       "also": [
         {
-          "key": "hunt-courses-victor-valley-no-outline-and-one-line-lists-s836n",
-          "source": "kb/course_outcomes/victorvalley/read_50213577983_p1of2.json and _p2of2.json; kb/course_outline_index/index_49990609488.json; receipt kb/receipts/course_outcomes_victorvalley_50243928768.json (#5002)",
-          "reason": "Victor Valley College's outline read is loaded: 806 SLO rows and 805 objective rows live (SELECT at 06:59Z Dec 18, on the receipt). Two things are left. (1) The index holds no outline for some courses the loaded program records name: 104 of 922 on Dec 17 (hunt-courses-victor-valley-trial-and-read-owed-s828, closed tonight), and the read's wanted list was 806. The Active-program coverage count (SLOs on 0 of 842 at the Dec 17 14:46Z live count) moves when main rebuilds the Commons data after the load; the courses left are named from that count, not from this note. (2) An outline that prints its items on one line files as one item: ENGL 104H's outcomes read as one item holding '... 2.evaluate ... 3.synthesize ...', and its second objective holds items 1 to 8. How many of the 806 courses print that way is not counted.",
+          "key": "hunt-courses-victor-valley-decimal-codes-fold-in-index-s852",
+          "source": "Live SELECT 2026-12-21T09:31:16Z (842 Active-program course keys, 719 with SLOs, 123 without); index kb/course_outline_index/index_49990609488.json; read 50213577983; the list kb/reports/victor_valley_active_courses_without_slos_2026-12-21.json",
+          "reason": "Victor Valley College's 123 Active-program courses without SLOs are named, each with its reason (125 printed codes). 25 codes fold into 12 index codes that hold two or more courses, because the reader's code pattern drops a decimal (AUTO 79.1 reads AUTO 79), and the read left all 12 unread with no line (41 courses sit under them; #5221 makes the read name them). 14 codes have an Active outline in the index that no read asked for, because no loaded program record names the code. 80 codes are a number the Dec 17 index holds no Active outline under (62 named by a record), 4 are common course numbers the index does not hold, and 2 read as a subject it does not hold. The census still reads the host's outline as printing no SLO heading, so the queue offers no reread (census 50770879303 retries it after #5214).",
           "owner": "COBI (Courses)",
-          "recheck_on": "2026-12-21"
+          "recheck_on": "2026-12-23"
         }
       ]
     },
@@ -3436,37 +3462,6 @@
       "pillar": "Build",
       "from": "S776n night run, the 09:12Z firing of 2026-12-06 (handoff 764, item 3d)",
       "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:44Z: 0 of the 45 hold a record. The loader's rule is unchanged, and the three pages to read by hand were not read."
-    },
-    {
-      "area": "courses",
-      "pillar": "Collect",
-      "found_on": "2026-12-21",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "id": "hunt-courses-crafton-hills-census-reads-test-record-s851",
-      "key": "hunt-courses-crafton-hills-census-reads-test-record-s851",
-      "kind": "census_verdict_drop",
-      "college": "Crafton Hills College",
-      "source": "kb/course_outline_census/census_49204036771.json (Dec 14) against census_50645261109.json (Dec 20); kb/course_outline_index/index_44477383894.json; python3 scripts/next_slo_colleges.py --all",
-      "reason": "The comparison of the two full censuses shows 13 colleges with a better outline verdict and one with a worse one: Crafton Hills went from outline_with_slos to outline, and the outline queue stopped offering it a reread ('the census's craftonhills.curriqunet.com outline printed no SLO heading') with 42 Active-program courses still without SLOs. The census now starts from the index's first course in code order, ABC 222 (course 9269, titled 'eee', a test record), filed under report 337, which prints an outline and no SLO heading; 1,076 of the index's 1,849 courses carry report 343, which the Dec 14 census read with its SLO heading. #5214 sends the census to the next indexed course after an outline with no SLO heading and keeps the best try.",
-      "examples": [
-        "Dec 14: craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1?entityType=Course&reportId=343 read outline_with_slos",
-        "Dec 20: .../AllFieldsReportByEntity/9269?entityType=Course&reportId=337 read outline, no SLO heading",
-        "The queue's line: SLOs on 492 of 534 Active-program courses, 42 left; no reread to offer"
-      ],
-      "recheck_on": "2026-12-22",
-      "owner": "COBI (Courses)",
-      "frees": {
-        "n": 42,
-        "what": "courses"
-      },
-      "from": "S851, the 07:12Z firing of 2026-12-21",
-      "leaves_when": "#5214 is on main and a census run with only=Crafton Hills reads outline_with_slos again, so the queue offers the college its reread.",
-      "recheck_note": "S851, 2026-12-21 08:03Z: #5214 merged at 07:56Z on COBIx's No blockers. Census 50756073731 (only=Crafton Hills, #5218) tried course 9269 on report 337, then ACCT 010 (course 11256) on report 343, and reads outline_with_slos. The row leaves once #5218 is on main and the queue's line for the college offers the reread."
     },
     {
       "area": "programs",
@@ -5767,7 +5762,7 @@
         "Berkeley City College: all 24 listed hold a filed record and none is in the census gap (s812a)"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-21",
+      "recheck_on": "2026-12-24",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 9,
@@ -5781,7 +5776,7 @@
       ],
       "pillar": "Collect",
       "from": "S821n night run, the 07:12Z firing, 2026-12-16 (docs/session_821_handoff.md, Night run (S821n))",
-      "recheck_note": "S836n, 2026-12-18 (the 08:12Z firing): the census of 07:30Z reads 3 programs ready against the floor of 25, with 30 more waiting on a reader change. Fresno City's five left this row on Dec 17 (#5023, loaded). Santa Ana 32396, Norco 30056 and Chaffey 36629 and 46302 wait on a filing capture; none of the three colleges is in Monday Dec 21's rotation as the lane lists it, so the recheck is the rotation after it. No paid read sent. Earlier: S836n, 2026-12-18 (the 06:12Z firing): not worked this firing (main was red until 06:35Z; the firing fixed it, loaded Victor Valley, read Napa Valley's page and ran the credential watch). Outcome not recorded."
+      "recheck_note": "S852, 2026-12-21 09:15Z: scripts/programs_ready_to_read.py reads 3 ready (census of 08:09Z; floor 25) and 30 waiting on a reader change, unchanged; no paid read. Thursday's first firing checks again."
     },
     {
       "area": "programs",
@@ -8193,35 +8188,6 @@
       "pillar": "Build",
       "from": "Sky, the S782n night run (2026-12-08)",
       "leaves_when": "the account names a load only when the run filed a new program"
-    },
-    {
-      "area": "courses",
-      "id": "hunt-courses-curriqunet-wrapped-outcome-lines",
-      "key": "hunt-courses-curriqunet-wrapped-outcome-lines",
-      "kind": "reader_fix",
-      "college": "Statewide",
-      "source": "kb/course_outcomes/sjcc/read_48526216401_p1of1.json; kb/course_outcomes/sbcc/read_48525689418_p1of2.json and p2of2.json; kb/_course_outcomes_read.py",
-      "reason": "Where a curriQunet outline page breaks one outcome over two lines, the reader files two outcomes. San Jose City: BUS 138 filed 20 lines and MACH 160 filed 18. Santa Barbara City: FIN 101's third SLO ends in a second item, 'foreign exchange instruments', and CHST 101 files 'community.' alone; 35 of its 4,502 loaded SLO items are under 25 characters, and PHOT 109 files 17 items because its first SLO carries a starred sub-list. The text is the page's own, so the rows are loaded; the item count is too high on these courses.",
-      "examples": [
-        "San Jose City BUS 138: 20 lines",
-        "San Jose City MACH 160: 18 lines",
-        "Santa Barbara City FIN 101: 'foreign exchange instruments' filed as its own outcome"
-      ],
-      "found_on": "2026-12-10",
-      "recheck_on": "2026-12-22",
-      "owner": "COBI (Courses)",
-      "frees": {
-        "n": 2,
-        "what": "colleges"
-      },
-      "actions": [
-        "Merge the guarded update's PR on COBIx's read",
-        "Record the apply run and one live SELECT, then close"
-      ],
-      "pillar": "Build",
-      "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
-      "leaves_when": "the reader joins a wrapped line to its outcome on both hosts, a test pins it on filed pages, and the affected rows are replaced by a guarded update with before-values on the receipt",
-      "recheck_note": "2026-12-20 (S847n, the 13:12Z firing): the reader half merged (#5184, 12:45Z). The update is built: kb/migrations/2026-12-20_s847n_wrapped_outcome_lines_join.sql changes outcomes and fingerprint on 59 live SLO rows (31 San Jose City, 54 lines joined; 28 Santa Barbara City, 45), 385 lines to 286 outcomes, guarded on each row's filed fingerprint, with every before value in kb/course_outcomes/wrapped_lines_join_plan_s847n.json and a rollback file beside it. A live read at 13:16Z found all 59 rows holding the plan's before fingerprints, none flagged. Run on a local Postgres fixture: 59 updated, a second run refused, the rollback restored every row, and one changed row refused the whole file. Left as printed, as #5184 left them: objectives, MACH 160's and PHOT 109's sub-lists, and short breaks with no joining word. Owed: the PR's merge on COBIx's read, then the apply run's id and one live SELECT on this row, which closes it."
     },
     {
       "area": "sierra",
