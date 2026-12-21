@@ -1,19 +1,19 @@
 {
  "run": "50883119244",
- "at": "2026-12-21T19:45:24Z",
+ "at": "2026-12-21T19:48:21Z",
  "tenants": [
   {
-   "tenant": "deanza",
+   "tenant": "westhillslemoore",
    "signed_in": true,
-   "departments": 88,
-   "listed": 1786,
+   "departments": 62,
+   "listed": 445,
    "deactivated": 0,
-   "read": 1,
+   "read": 8,
    "unread": 0,
    "stopped": null,
    "skipped": {
-    "a complete filed guest read holds SLOs for it": 1358,
-    "neither the loaded program records nor its Active programs name it": 427
+    "a complete filed guest read holds SLOs for it": 295,
+    "neither the loaded program records nor its Active programs name it": 142
    }
   }
  ]
