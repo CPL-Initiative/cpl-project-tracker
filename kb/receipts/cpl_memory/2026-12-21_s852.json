@@ -1,0 +1,17 @@
+{
+ "what": "cpl_memory rows for S852 (Sky 852, a scheduled run, 2026-12-21): one pitfall, one fact and one milestone (proposed), insert-only in one execute_sql call.",
+ "written_at": "2026-12-21",
+ "row_count": 3,
+ "slugs": [
+  "p-outline-read-folded-codes-left-no-line-s852",
+  "f-census-outline-verdict-withholds-reread-ten-colleges-s852",
+  "m-wrapped-outcome-lines-59-rows-live-s852"
+ ],
+ "ids": [
+  "224ff3d3-5fc7-4e6d-a655-0fba5df74572",
+  "137b12d4-ea33-4b27-b5e6-ab8658758cfe",
+  "939ae5ae-724a-401a-9f0f-6fe51af85ab6"
+ ],
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('p-outline-read-folded-codes-left-no-line-s852','f-census-outline-verdict-withholds-reread-ten-colleges-s852','m-wrapped-outcome-lines-59-rows-live-s852')); delete from public.cpl_memory where slug in ('p-outline-read-folded-codes-left-no-line-s852','f-census-outline-verdict-withholds-reread-ten-colleges-s852','m-wrapped-outcome-lines-59-rows-live-s852');",
+ "live_select": "the call's third statement named the three ids and slugs above, each with one create row in cpl_memory_log (2026-12-21, about 09:47Z)"
+}
