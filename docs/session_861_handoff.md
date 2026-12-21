@@ -8,9 +8,9 @@ kb-status: internal
 
 # Session 861 handoff, from Sky 860
 
-**This was an EMERGENCY checkpoint (S860, c1, about 8,700 tokens left by the hook's reading).** Not refreshed: the docs
-INDEX, the To-Do feed, the pipeline tab, kb/README, the root README, the lessons doc, KB notes, the vault session note,
-the wiki touch, the docs lint and the decision sheet. Do those first.
+**Written mid-session on 2026-12-21, after a context alarm that proved false (the meter read 50% used straight after).** S860
+kept working, so check for a later version. Not refreshed in this pass: the To-Do feed, the pipeline tab, kb/README, the
+root README, the lessons doc, KB notes, the vault session note, the wiki touch, the docs lint and the decision sheet.
 
 ## Done in S860
 
@@ -24,13 +24,12 @@ the wiki touch, the docs lint and the decision sheet. Do those first.
 ## In hand: the CAEP workbook
 
 Sam put it on Google Drive on 2026-12-21. It is in the private vault, with build_offerings.py and offerings.json
-({"message":"Validation Failed","errors":[{"resource":"PullRequest","field":"head","code":"invalid"}],"documentation_url":"https://docs.github.com/rest/pulls/pulls#create-a-pull-request","status":"422"), under 04-projects/cpl-initiative/20261125_Adult_Ed_CPL_Starting_Points/.
+(vault branch claude/vibrant-bohr-j1i7km), under 04-projects/cpl-initiative/20261125_Adult_Ed_CPL_Starting_Points/.
 The build files all 5,332 records and places 1,675 of 1,675 page matches. No record is dropped.
 
 - Next: merge the vault PR (vault rule: the opening session squash-merges), show Sam a few real rows, then build the
   Commons view "Learning partner offerings (CAEP)". Sam was told he would see rows before the view is built.
-- Look at two same_title matches: Accounting at Whittier Union and at Grossmont are matched to Tax preparer at 70.
-  They look wrong.
+- A same-title match needs the name itself matched at two or more districts (two wrong Accounting matches showed why).
 - 2,049 records are national online catalog listings (ed2go, UGotClass), kept and flagged, never matched.
 - This repo is public. Descriptions carry a few staff emails and phone numbers, so they stay in the vault.
 - After it: move data_sources.md, data_dictionary.md and the lane off "workbook not on file".
