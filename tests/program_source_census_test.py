@@ -33,6 +33,7 @@ Each is pinned below against the module's OWN functions, with no browser and
 no network. Run from repo root: python3 tests/program_source_census_test.py
 """
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -857,6 +858,26 @@ check('apply_addenda(rows, run_id)' in src,
 sql = open(os.path.join(ROOT, "kb", "supabase_program_source_addenda.sql")).read()
 check("coalesce((r->>'complete')::boolean, false)" in sql,
       "the table's write function treats a missing complete as a partial read")
+
+# S859 (#4754): one status word the table refuses lost a quarter of the census.
+sent = X.table_rows([arow(), arow(access_status="challenge"), arow(access_status="skipped_listed"),
+                     arow(access_status="robots_disallow"), arow(access_status=None)])
+check([r["access_status"] for r in sent] == ["ok", "blocked", "blocked", "robots_disallow", None],
+      "a challenged or listed site is filed as blocked; the table's own words pass through")
+read_as = arow(access_status="challenge")
+X.table_rows([read_as])
+check(read_as["access_status"] == "challenge", "the row as read keeps its own word")
+try:
+    X.table_rows([arow(access_status="brand_new_word")])
+    check(False, "an unknown status word stops before the database")
+except SystemExit as e:
+    check("brand_new_word" in str(e), "the stop names the unknown word")
+words = set(re.findall(r'\baccess="(\w+)"', src)) | set(re.findall(r'\["access"\] = "(\w+)"', src))
+check({"challenge", "skipped_listed"} <= words, "the scan finds the reader's status words")
+check(all(X.FILED_AS.get(w, w) in X.TABLE_ACCESS for w in words),
+      "every status word the reader writes is one the registry accepts: %s" % sorted(words))
+reg_sql = open(os.path.join(ROOT, "kb", "supabase_program_source_registry.sql")).read()
+check(all("'%s'" % w in reg_sql for w in X.TABLE_ACCESS), "TABLE_ACCESS matches the table's own list")
 
 if failures:
     print("FAIL: program source census (%d)" % len(failures))

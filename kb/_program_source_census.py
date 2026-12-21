@@ -1162,6 +1162,7 @@ def shard_of(spec: str) -> tuple[int, int]:
 
 
 def _rpc(fn: str, run_id: str, rows: list[dict]) -> dict:
+    import urllib.error
     import urllib.request
 
     url = os.environ.get("SUPABASE_URL", "https://hvuwhnbuahrtptokpqfh.supabase.co")
@@ -1171,12 +1172,35 @@ def _rpc(fn: str, run_id: str, rows: list[dict]) -> dict:
         data=json.dumps({"p_run_id": run_id, "p_rows": rows}).encode(),
         headers={"apikey": key, "Authorization": "Bearer " + key,
                  "Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        return json.loads(resp.read().decode() or "{}")
+    try:
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            return json.loads(resp.read().decode() or "{}")
+    except urllib.error.HTTPError as e:
+        raise SystemExit("%s refused (HTTP %s): %s" % (fn, e.code, e.read().decode("utf-8", "replace")[:1000]))
+
+
+# The words program_source_registry.access_status accepts (its CHECK). The table refuses a whole batch over one row, so
+# the reader's own two words for a site it chose not to read are filed as 'blocked'; access_notes keeps the exact word
+# (S859, #4754: De Anza's challenge and Clovis's listed host lost their quarter of the census two Sundays running).
+TABLE_ACCESS = ("ok", "blocked", "robots_disallow", "unreachable", "not_found")
+FILED_AS = {"challenge": "blocked", "skipped_listed": "blocked"}
+
+
+def table_rows(rows: list[dict]) -> list[dict]:
+    """The rows as the registry takes them. An unknown word stops here by name, before the database refuses the batch."""
+    out = []
+    for r in rows:
+        word = r.get("access_status")
+        filed = FILED_AS.get(word, word)
+        if filed is not None and filed not in TABLE_ACCESS:
+            raise SystemExit("%s: access_status %r is not a word the registry accepts; add it to FILED_AS"
+                             % (r.get("college"), word))
+        out.append(dict(r, access_status=filed))
+    return out
 
 
 def apply_rows(rows: list[dict], run_id: str) -> dict:
-    return _rpc("program_source_census_apply", run_id, rows)
+    return _rpc("program_source_census_apply", run_id, table_rows(rows))
 
 
 def addenda_rows(rows: list[dict]) -> list[dict]:
