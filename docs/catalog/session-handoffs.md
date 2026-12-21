@@ -15,10 +15,11 @@ related:
 
 One per session, newest first. **Only the highest-numbered handoff is authoritative** — the rest are history.
 
-807 document(s).
+808 document(s).
 
 | N | Handoff | Created |
 |---|---|---|
+| 859 | [Session 859 handoff (from Sky 858) — EMERGENCY checkpoint](../session_859_handoff.md) |  |
 | 858 | [Session 858 handoff (from Sky 857): EMERGENCY checkpoint](../session_858_handoff.md) |  |
 | 857 | [Session 857 handoff (Sky 857)](../session_857_handoff.md) | 2026-12-21 |
 | 856 | [Session 856 handoff (Sky 856)](../session_856_handoff.md) | 2026-12-21 |
