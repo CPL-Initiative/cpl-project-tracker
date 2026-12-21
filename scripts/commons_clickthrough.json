@@ -22,9 +22,6 @@
       "unit": "local courses",
       "note": "the Commons counts the description cards in kb/ccr_doubt.json; a card a person rules leaves the List at once and the Commons at its next build"
     },
-    "#canonical-subj4/list/person": {
-      "compare": "filter_label"
-    },
     "#exhibits/list/left": {
       "differs": "the Commons counts the local exhibit titles MAP no longer lists in this exact spelling that carry no decision yet (kb/exhibit_left_map.json less kb/left_map_decisions.json: 2 of 376 on Dec 19, 2026); the Exhibits List counts the canonical CER titles that hold one (2). Different units that read the same today. The run of Dec 18, 2026 on main (50279192066) still read 812 and 579; the 374 keep decisions saved on Dec 15 under left-map-keep-s814@bot are in the decisions file now, and nightly run 50475251633 read 2 on both sides (#5117). The Exhibits List does not yet say its unit; that change is in exhibits.js (the NEXT line on #3510 B2).",
       "commons": 2,
@@ -33,10 +30,6 @@
     "#exhibits/list/nosubj": {
       "compare": "filter_label",
       "note": "both count credentials with no Common SUBJ: the Commons from kb/exhibit_subject_out/worklist.json, the Exhibits List in its No Common SUBJ filter word. Until Nov 28, 2026 the List counted its rows (1,344 against 597); the dispatched run 46117050856 on main read 597 on both sides (#3555), so the written difference became an equality."
-    },
-    "#canonical-subj4/list/scan": {
-      "pattern": "([\\d,]+) scan findings? to confirm or note:",
-      "note": "both sides count the daily scan's findings that need judgment less the skipped rules (CSR_ASK_SKIP in kb/_build_commons_status.py, ASK_SKIP in canonical_subj4.js); the List writes the figure in its scan note, above the MQ disciplines that carry the findings"
     },
     "#program-requirements/list/fail": {
       "live": true,

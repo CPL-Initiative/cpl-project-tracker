@@ -652,7 +652,7 @@ CSR_RULE_WORDS = {
 
 
 def row_subjects(root):
-    tab = "#canonical-subj4"
+    tab = "#commons/lists/subjects"
     seed = load_json(root, "kb/discipline_canonical_subj4.json")
     D = seed["disciplines"]
     four = re.compile(r"^[A-Z]{4}$")
@@ -682,9 +682,9 @@ def row_subjects(root):
     scan = load_json(root, "kb/csr_out/latest.json") if exists(root, "kb/csr_out/latest.json") else None
     procs = load_json(root, "kb/csr_procedures.json") if exists(root, "kb/csr_procedures.json") else None
     issues = [
-        {"n": len(modal), "words": "MQ disciplines on the data's modal code, unconfirmed", "owner": "a curator", "carry": "unsure", "open": tab + "/open"},
+        {"n": len(modal), "words": "MQ disciplines on the data's modal code, unconfirmed", "owner": "a curator", "carry": "unsure", "open": tab},
         {"n": len(shared), "words": "codes on two MQ disciplines" + (" (" + ", ".join(sorted(shared)) + ")" if shared else ""),
-         "owner": "a curator", "carry": "reaches", "open": tab + "/list/collision"},
+         "owner": "a curator", "carry": "reaches", "open": tab},
     ]
     # A known issue with nothing in it is not an issue: the collisions row leaves the list at zero
     # (the AGAB re-key of 2026-10-19 closed the one), and facts.shared keeps the measure.
@@ -706,21 +706,21 @@ def row_subjects(root):
         kinds = ", ".join(CSR_RULE_WORDS.get(r, r) for r, _ in sorted(ask.items(), key=lambda kv: -kv[1]))
         if judgments:
             issues.append({"n": judgments, "words": "scan findings to confirm or note" + (" (" + kinds + ")" if kinds else ""),
-                           "owner": "a curator, after Jev's sitting", "carry": "unsure", "open": tab + "/list/scan"})
+                           "owner": "a curator, after Jev's sitting", "carry": "unsure", "open": tab})
         anchors = sum(1 for f in scan.get("findings") or [] if f.get("rule") in CSR_ANCHOR)
         if anchors:
             issues.append({"n": anchors, "words": "curated anchor entries keyed off a Common SUBJ that changed, or in the dead key format",
-                           "owner": "a re-key of the anchor under the playbook", "carry": "reaches", "open": tab + "/progress"})
+                           "owner": "a re-key of the anchor under the playbook", "carry": "reaches", "open": tab})
         mc = scan.get("_mid_codes") or {}
         issues.append({"n": mc.get("stray_codes"), "words": "identity codes that are neither a Common SUBJ nor an umbrella code, on %s identities" % fmt(mc.get("stray_ids")),
                        "owner": "a re-mint under the playbook", "carry": "reaches", "open": "#coci-lookup/list/stray"})
         if missed:
-            issues.append({"n": missed, "words": "missed alignments with an authority code", "owner": "a curator", "carry": "unsure", "open": tab + "/chip"})
+            issues.append({"n": missed, "words": "missed alignments with an authority code", "owner": "a curator", "carry": "unsure", "open": tab})
     procedures = []
     if procs:
         ps = procs.get("procedures") or []
         on = [p for p in ps if p.get("on")]
-        procedures.append({"n": len(on), "words": "procedures in force, of %d written" % len(ps), "open": tab + "/progress"})
+        procedures.append({"n": len(on), "words": "procedures in force, of %d written" % len(ps), "open": tab})
         for p in ps:
             if p.get("kind") == "rule" and p.get("on"):
                 procedures.append({"words": p.get("name")})
@@ -735,12 +735,12 @@ def row_subjects(root):
         machine = {"what": "the daily sync of the picks and the daily scan", "at": max(seed.get("_synced_at") or "", scan["_scanned_at"]), "every_hours": 24}
     return {
         "key": "subjects", "title": "Common Subjects Reference", "tab": tab,
-        # The card opens the reference's List (Sam, 2026-11-03), where a pick is confirmed.
-        "links": [{"href": tab + "/list", "text": "Open the tab"}],
+        # The card opens the Subjects list in the Commons (Wave 2 PR 7), where a pick is confirmed.
+        "links": [{"href": tab, "text": "Open the tab"}],
         "status_file": "kb/status/subjects.json" if exists(root, "kb/status/subjects.json") else None,
         "pair": [{"n": len(settled), "of": len(D),
                   "words": "MQ disciplines with courses carry a settled Common SUBJ: confirmed, on the authority rule, in no collision",
-                  "open": tab + "/list"}],
+                  "open": tab}],
         "tests": ["confirmed", "authority rule", "collision-free"],
         "issues": issues,
         "procedures": procedures,
@@ -760,7 +760,7 @@ ROWS = [
     ("exhibit", "Common Exhibit Reference", "#exhibits", row_exhibit),
     ("course", "Common Course Reference", "#coci-lookup/courses", row_course),
     ("cr", "Common CR Reference", "#cr-reference", row_cr),
-    ("subjects", "Common Subjects Reference", "#canonical-subj4", row_subjects),
+    ("subjects", "Common Subjects Reference", "#commons/lists/subjects", row_subjects),
 ]
 
 
@@ -1024,6 +1024,16 @@ WORDS_BEFORE = {
     "common courses (cards) with a unit anomaly": "unit anomalies",
     "common courses (cards) with a blank catalog description": "blank descriptions",
 }
+# Wave 2 PR 7: Subjects issues now open #commons/lists/subjects. History keys keep the old CSR
+# addresses so a stall keeps its first day (plan section 1 item 3).
+OPEN_BEFORE = {
+    ("subjects", "MQ disciplines on the data's modal code, unconfirmed"): "#canonical-subj4/open",
+    ("subjects", "codes on two MQ disciplines"): "#canonical-subj4/list/collision",
+    ("subjects", "scan findings to confirm or note"): "#canonical-subj4/list/scan",
+    ("subjects", "curated anchor entries keyed off a Common SUBJ that changed, or in the dead key format"): "#canonical-subj4/progress",
+    ("subjects", "missed alignments with an authority code"): "#canonical-subj4/chip",
+    ("subjects", "identity codes that are neither a Common SUBJ nor an umbrella code"): "#coci-lookup/list/stray",
+}
 
 
 def issue_key(ref, issue):
@@ -1032,7 +1042,12 @@ def issue_key(ref, issue):
     for new, old in WORDS_BEFORE.items():
         if words.startswith(new):
             words = old + words[len(new):]
-    return "%s|%s|%s" % (ref, issue.get("open") or "", re.sub(r"\d[\d,]*", "#", words))
+    opened = issue.get("open") or ""
+    for (r, prefix), old in OPEN_BEFORE.items():
+        if ref == r and words.startswith(prefix):
+            opened = old
+            break
+    return "%s|%s|%s" % (ref, opened, re.sub(r"\d[\d,]*", "#", words))
 
 
 def routine_readings(rows):

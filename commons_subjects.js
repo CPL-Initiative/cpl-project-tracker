@@ -2902,7 +2902,7 @@
         + (F.notRead ? "The nightly data collection reads the codes not read yet. " : ""),
       go("#commons/subjects/" + RAPID, "Lightning round"), ": one code at a time, from the keyboard. ",
       count(F.withCommon, "", "common", fmt(F.withCommon) + " codes with a common subject code. Show them."), " codes have a common subject code, each with its confidence score. ",
-      el("a", { href: "#canonical-subj4", text: "Common Subjects Reference" }), ". ",
+      el("a", { href: "#commons/lists/subjects", text: "Common Subjects Reference" }), ". ",
       go("#commons/subjects/" + HELD, "Pick a common subject code"), ". ",
       go("#commons/subjects/" + NC, "Noncredit subject titles"), ". ",
       go("#commons/subjects/" + SRC, "Colleges by source"), ". ",
@@ -3173,7 +3173,7 @@
       el("a", { href: "#commons/subjects/" + DISAGREE, text: "Subject titles to check" }), ", ",
       el("a", { href: "#commons/subjects/" + RAPID, text: "Lightning round" }), ", ",
       el("a", { href: "#commons/subjects", text: "Subjects" }), ", ",
-      el("a", { href: "#canonical-subj4", text: "Common Subjects Reference" }), "."]));
+      el("a", { href: "#commons/lists/subjects", text: "Common Subjects Reference" }), "."]));
     return el("details", { cls: "csb-embed-more", id: "csb-embed-more" }, [el("summary", { text: "About this list" })].concat(kids));
   }
   function embedTable(rows) {
