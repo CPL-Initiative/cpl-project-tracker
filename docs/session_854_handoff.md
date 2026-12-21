@@ -15,11 +15,11 @@ taken the number, so the firing held it. Sam was not in the session; nothing her
 
 Mode: single (3 programs ready to read against a floor of 25; no outline host with 400 or more pages due, and the UTC
 day's two outline runs were S851's; no hunt row freed a batch). Serving model: not measured: no get_session;
-configured: claude-fable-5-2. Cost: about $25 by a rough model estimate (not measured) + $0 paid reads; 11:12-11:50
-UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0 (#5225 is ready and merges on its green `test`).
+configured: claude-fable-5-2. Cost: about $25 by a rough model estimate (not measured) + $0 paid reads; 11:12-12:00
+UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 1 (#5225, at about 11:52Z on its green `test`).
 Waiting on COBIx: #5222 @ 3f95fd25. Hunt rows added: 0 (one updated).
 
-Spend: not available; 2026-12-21T11:12Z to 2026-12-21T11:50Z.
+Spend: not available; 2026-12-21T11:12Z to 2026-12-21T12:00Z.
 
 This checkpoint was light: the lint, the harvest lane, one hunt row, two memory rows, the vault note and this handoff.
 It skipped the lessons docs, the kb-notes, the pipeline tab, the roadmap rows and the status files (no lane's state
@@ -34,7 +34,7 @@ changed and the run made no data write).
    follow-up is a new small PR). No PR commits `commons_data.json`, `priority_items.json` or `collect_hunts.json`.
 2a. Work order (Sam, 2026-11-20): collection first; data waves before fixes.
 3. #5222 (S852's census file) still waits on COBIx's No blockers at 3f95fd25; no comment had landed by 11:45Z.
-4. #5225 (the decimal codes) is low-risk by `high_risk_path` and merges on its green `test`.
+4. #5225 (the decimal codes) merged at about 11:52Z; this checkpoint is #5226.
 
 ## What shipped (S853)
 
@@ -70,7 +70,7 @@ Monday Pacific (06:12Z Dec 22).
 
 ## Open, first
 
-1. Confirm #5225 merged on its green `test` and #5222 on COBIx's No blockers; answer any finding on either thread.
+1. Confirm #5222 merged on COBIx's No blockers; answer any finding on its thread or on #5225 (merged; COBIx reads it after).
 2. After 00:00Z Dec 22, the UTC day's outline runs, one full read and one preparation run a night. The preparation
    run: a fresh Victor Valley index (`kb/course_outline_index/.run`: `index=https://victorvalley.curriqunet.com/`,
    `slugs=victor_valley`, the report as index 49990609488 names it), which must carry `decimal_codes`; check AUTO 79,
