@@ -1,6 +1,6 @@
 {
 "_about":"Inactive shared courses, kept for the record and out of every count, waiting pile, to-do and fetch plan (Sam, 2026-11-17: flag the record, never delete it). Built by kb/_build_inactive_cards.py; read through kb/_flags.py.",
-"_ids_current_through":"kb/misfile_remint_out/2026-12-19/apply/alias_map.json",
+"_ids_current_through":"kb/misfile_remint_out/2026-12-21/apply/alias_map.json",
 "_inputs":{
 "articulations":{
 "path":"kb/coci_articulations.json",
@@ -8,7 +8,7 @@
 },
 "cards":{
 "path":"kb/coci_minted_courses.json",
-"sha256":"e6eeb93165ce0380d18ffa5a2f61212259abe3ccb151ce9cf65bc90e28869c3d"
+"sha256":"63dd13c932a49127aac1280dd2c07ab963e0472180353f9634ec7e13b8ec4aaa"
 },
 "credential_reference":{
 "path":"credential_reference_data.js",
@@ -16,7 +16,7 @@
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"2a3ac2714d78268e4d65d57ee2032d7dd8e5e02a81bb037ff6d2ec1fd2fe9065"
+"sha256":"c92e2c69dfdf112cb8a7fb24dfd33231f23bdbb6e5e47f09f3175f6d477c4d80"
 },
 "list_members":{
 "path":"unified_courses_members.js",
@@ -24,11 +24,11 @@
 },
 "memberships":{
 "path":"kb/coci_minted_memberships.json",
-"sha256":"3e94c94e05c43f2313899ea695ebd7cb7dcae37251b0e60294cca2da3efc5c7e"
+"sha256":"5fcb1279cf82350cd8cc6cd1c6a95464c8472df74f89526f5598462668feac73"
 },
 "one_course_cards":{
 "path":"kb/coci_minted_singletons.json",
-"sha256":"e4ec1654fca4c4c4f43b644fe2876873541005b5fc32d805b8bc7a74f2fe776b"
+"sha256":"6c4104734f97d55d7c082ea5fd592cea5dd946eb355dbbf9dac61266b5c0be5a"
 }
 },
 "_note":"Inactive: no college's course sits on this shared course any more, and no exhibit points to it. Kept for the record; nothing to do.",
@@ -757,6 +757,69 @@
 ]
 ],
 "never_had_a_course":false
+},
+"AGPS M1033":{
+"former_courses":[
+[
+"Modesto Junior College",
+"CCC000230892",
+[
+"FDNT M1013"
+]
+],
+[
+"San Joaquin Delta College",
+"CCC000631033",
+[
+"FDNT M1013"
+]
+]
+],
+"never_had_a_course":false
+},
+"AGPS M1034":{
+"former_courses":[
+[
+"Allan Hancock College",
+"CCC000608976",
+[
+"FDNT M1014"
+]
+],
+[
+"Allan Hancock College",
+"CCC000610347",
+[
+"FDNT M1014"
+]
+],
+[
+"Butte College",
+"CCC000558889",
+[
+"FDNT M1014"
+]
+],
+[
+"Hartnell College",
+"CCC000513824",
+[
+"FDNT M1014"
+]
+],
+[
+"Woodland Community College",
+"CCC000536616",
+[
+"FDNT M1014"
+]
+]
+],
+"never_had_a_course":false
+},
+"AGPS M1090":{
+"former_courses":[],
+"never_had_a_course":true
 },
 "AGPS M10CL":{
 "former_courses":[
@@ -3427,6 +3490,19 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"ARTH M10AT":{
+"former_courses":[
+[
+"Fullerton College",
+"CCC000628139",
+[
+"ARTH M1035"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
 "ARTH M10BM":{
 "former_courses":[
 [
@@ -3473,6 +3549,19 @@
 "CCC000253877",
 [
 "ARTH 150"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"ARTH M10CC":{
+"former_courses":[
+[
+"Riverside City College",
+"CCC000643004",
+[
+"ARTH M1620"
 ]
 ]
 ],
@@ -4184,6 +4273,19 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"ARTS M10BM":{
+"former_courses":[
+[
+"City College of San Francisco",
+"CCC000369950",
+[
+"ARTS M1520"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
 "ARTS M10BY":{
 "former_courses":[
 [
@@ -4711,6 +4813,19 @@
 "CCC000182590",
 [
 "ARTH 120"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"ARTS M10RJ":{
+"former_courses":[
+[
+"Santa Barbara City College",
+"CCC000411002",
+[
+"ARTS M1604"
 ]
 ]
 ],
@@ -9763,6 +9878,42 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"ATHL M1458":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"AUTB M1072":{
+"former_courses":[
+[
+"San Bernardino Valley College",
+"CCC000636017",
+[
+"HVAC M1002"
+]
+],
+[
+"San Bernardino Valley College",
+"CCC000636254",
+[
+"HVAC M1002"
+]
+]
+],
+"never_had_a_course":false
+},
+"AUTB M10DO":{
+"former_courses":[
+[
+"Cerritos College",
+"CCC000506659",
+[
+"HVAC M1002"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
 "AUTO M10CG":{
 "former_courses":[
 [
@@ -9957,6 +10108,18 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
+},
+"AUTO M1322":{
+"former_courses":[
+[
+"Los Angeles Pierce College",
+"CCC000064439",
+[
+"MANU M1016"
+]
+]
+],
+"never_had_a_course":false
 },
 "AVIA M1049":{
 "former_courses":[
@@ -26588,6 +26751,25 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"DANC M1012":{
+"former_courses":[
+[
+"Compton College",
+"CCC000342818",
+[
+"ARTS M1011"
+]
+],
+[
+"El Camino College",
+"CCC000228138",
+[
+"ARTS M1011"
+]
+]
+],
+"never_had_a_course":false
+},
 "DANC M10FM":{
 "former_courses":[
 [
@@ -26619,6 +26801,18 @@
 ]
 ],
 "never_had_a_course":false
+},
+"DANC M1516":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"DANC M1586":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"DANC M1604":{
+"former_courses":[],
+"never_had_a_course":true
 },
 "DENT M1031":{
 "former_courses":[
@@ -27309,6 +27503,45 @@
 "CCC000225247",
 [
 "ITIS 160"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"ELEC M10DU":{
+"former_courses":[
+[
+"Santa Rosa Junior College",
+"CCC000305002",
+[
+"ELEC M1097"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"ELEC M10DX":{
+"former_courses":[
+[
+"Santa Rosa Junior College",
+"CCC000261104",
+[
+"ELEC M1098"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"ELEC M10EB":{
+"former_courses":[
+[
+"Santa Rosa Junior College",
+"CCC000317693",
+[
+"ELEC M1099"
 ]
 ]
 ],
@@ -31978,6 +32211,23 @@
 ],
 "never_had_a_course":false
 },
+"ENGL M9058":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"ENGL M90FU":{
+"former_courses":[
+[
+"Cerritos College",
+"CCC000660119",
+[
+"ELEC M9054"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
 "ENGR M1005":{
 "former_courses":[
 [
@@ -34612,6 +34862,10 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"ESLN M9054":{
+"former_courses":[],
+"never_had_a_course":true
+},
 "ESOL M10IR":{
 "former_courses":[
 [
@@ -35274,6 +35528,19 @@
 ]
 ],
 "never_had_a_course":false
+},
+"FASH M10HE":{
+"former_courses":[
+[
+"El Camino College",
+"CCC000177868",
+[
+"FASH M1136"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
 },
 "FCSH M1009":{
 "former_courses":[
@@ -36214,6 +36481,10 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
+},
+"FDNT M1136":{
+"former_courses":[],
+"never_had_a_course":true
 },
 "FIRE M10AE":{
 "former_courses":[
@@ -37217,6 +37488,19 @@
 ]
 ],
 "never_had_a_course":false
+},
+"FTVE M11DV":{
+"former_courses":[
+[
+"Santa Barbara City College",
+"CCC000615609",
+[
+"MATH M1350"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
 },
 "FTVE M1320":{
 "former_courses":[
@@ -39581,6 +39865,19 @@
 "CCC000240671",
 [
 "GEOG 160"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"GEOG M10CK":{
+"former_courses":[
+[
+"Sierra College",
+"CCC000315143",
+[
+"HIST M1128"
 ]
 ]
 ],
@@ -44908,6 +45205,18 @@
 "CCC000269471",
 [
 "COMM 140"
+]
+]
+],
+"never_had_a_course":false
+},
+"HVAC M1126":{
+"former_courses":[
+[
+"Sacramento City College",
+"CCC000272593",
+[
+"MANU M1016"
 ]
 ]
 ],
@@ -50597,6 +50906,19 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"KINE M14QS":{
+"former_courses":[
+[
+"Grossmont College",
+"CCC000049831",
+[
+"EDUC M1053"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
 "KINE M1656":{
 "former_courses":[
 [
@@ -50782,6 +51104,138 @@
 "KINE M1953":{
 "former_courses":[],
 "never_had_a_course":true
+},
+"KINE M2026":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"KINE M2027":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"KINE M2028":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"KINE M2029":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"KINE M2030":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"KINE M2031":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"KINE M2032":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"KINE M2033":{
+"former_courses":[
+[
+"College of the Desert",
+"CCC000631493",
+[
+"FCSH M1018"
+]
+],
+[
+"Santa Monica College",
+"CCC000568059",
+[
+"FCSH M1018"
+]
+]
+],
+"never_had_a_course":false
+},
+"KINE M2034":{
+"former_courses":[
+[
+"College of the Desert",
+"CCC000325821",
+[
+"FCSH M1033"
+]
+],
+[
+"College of the Desert",
+"CCC000650943",
+[
+"FCSH M1033"
+]
+]
+],
+"never_had_a_course":false
+},
+"KINE M2035":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"KINE M2036":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"KINE M2037":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"KINE M2038":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"KINE M2039":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"KINE M2040":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"KINE M2041":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"KINE M2042":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"KINE M2043":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"KINE M2044":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"KINE M9029":{
+"former_courses":[
+[
+"Cerritos College",
+"CCC000418778",
+[
+"ELEC M9008"
+]
+],
+[
+"Mission College",
+"CCC000623087",
+[
+"ELEC M9008"
+]
+],
+[
+"Santa Rosa Junior College",
+"CCC000002248",
+[
+"ELEC M9008"
+]
+]
+],
+"never_had_a_course":false
 },
 "KINE M90CO":{
 "former_courses":[
@@ -53756,6 +54210,45 @@
 ],
 "never_had_a_course":false
 },
+"MATH M1363":{
+"former_courses":[
+[
+"Southwestern College",
+"CCC000641877",
+[
+"CHEM M1088"
+]
+],
+[
+"Southwestern College",
+"CCC000641878",
+[
+"CHEM M1088"
+]
+],
+[
+"Southwestern College",
+"CCC000641888",
+[
+"CHEM M1088"
+]
+]
+],
+"never_had_a_course":false
+},
+"MATH M90LO":{
+"former_courses":[
+[
+"Cerritos College",
+"CCC000497817",
+[
+"ELEC M9058"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
 "MCOM M1001":{
 "former_courses":[
 [
@@ -53975,6 +54468,10 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
+},
+"MULT M1350":{
+"former_courses":[],
+"never_had_a_course":true
 },
 "MULT M90BQ":{
 "former_courses":[
@@ -55572,6 +56069,19 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"MUSI M10DV":{
+"former_courses":[
+[
+"Santa Monica College",
+"CCC000548001",
+[
+"ARTS M1011"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
 "MUSI M10EF":{
 "former_courses":[
 [
@@ -56034,6 +56544,19 @@
 "CCC000655455",
 [
 "MUS 160"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"MUSI M10NI":{
+"former_courses":[
+[
+"Fresno City College",
+"CCC000628252",
+[
+"MUSI M1586"
 ]
 ]
 ],
@@ -63962,6 +64485,29 @@
 ],
 "never_had_a_course":false
 },
+"MUSI M1652":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"MUSI M1653":{
+"former_courses":[
+[
+"Feather River College",
+"CCC000622345",
+[
+"ARTS M1075"
+]
+],
+[
+"Feather River College",
+"CCC000622346",
+[
+"ARTS M1075"
+]
+]
+],
+"never_had_a_course":false
+},
 "MUSI M9021":{
 "former_courses":[
 [
@@ -64374,6 +64920,10 @@
 ]
 ],
 "never_had_a_course":false
+},
+"PEDS M1053":{
+"former_courses":[],
+"never_had_a_course":true
 },
 "PEDS M10AA":{
 "former_courses":[
@@ -67767,6 +68317,19 @@
 ],
 "never_had_a_course":false
 },
+"PHOT M10BC":{
+"former_courses":[
+[
+"Fullerton College",
+"CCC000616525",
+[
+"ARTS M1011"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
 "PHOT M1187":{
 "former_courses":[
 [
@@ -69455,6 +70018,19 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"PHYS M10EQ":{
+"former_courses":[
+[
+"Cabrillo College",
+"CCC000380484",
+[
+"CHEM M1088"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
 "PHYS M10ET":{
 "former_courses":[
 [
@@ -69623,6 +70199,18 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
+},
+"PLMB M1097":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"PLMB M1098":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"PLMB M1099":{
+"former_courses":[],
+"never_had_a_course":true
 },
 "POLS M1030":{
 "former_courses":[
@@ -78082,6 +78670,71 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"SPAN M9011":{
+"former_courses":[
+[
+"Cerritos College",
+"CCC000649937",
+[
+"ELEC M9003"
+]
+],
+[
+"Compton College",
+"CCC000637578",
+[
+"ELEC M9003"
+]
+],
+[
+"Mt. San Antonio College",
+"CCC000396206",
+[
+"ELEC M9003"
+]
+]
+],
+"never_had_a_course":false
+},
+"SPAN M9012":{
+"former_courses":[
+[
+"Cerritos College",
+"CCC000649934",
+[
+"ELEC M9007"
+]
+],
+[
+"Compton College",
+"CCC000637579",
+[
+"ELEC M9007"
+]
+],
+[
+"Mt. San Antonio College",
+"CCC000412173",
+[
+"ELEC M9007"
+]
+]
+],
+"never_had_a_course":false
+},
+"SPAN M90AG":{
+"former_courses":[
+[
+"Santiago Canyon College",
+"CCC000511868",
+[
+"ELEC M9054"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
 "SPAN M90BP":{
 "former_courses":[
 [
@@ -79878,6 +80531,19 @@
 "CCC000600488",
 [
 "THTR 192"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"THTR M10DC":{
+"former_courses":[
+[
+"Grossmont College",
+"CCC000325836",
+[
+"ARTS M1011"
 ]
 ]
 ],
@@ -82179,6 +82845,19 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"THTR M11JR":{
+"former_courses":[
+[
+"Sacramento City College",
+"CCC000296221",
+[
+"ARTS M1075"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
 "THTR M11JX":{
 "former_courses":[
 [
@@ -84236,6 +84915,10 @@
 "former_courses":[],
 "never_had_a_course":true
 },
+"THTR M1520":{
+"former_courses":[],
+"never_had_a_course":true
+},
 "THTR M9010":{
 "former_courses":[
 [
@@ -84551,7 +85234,7 @@
 "never_had_a_course":false
 }
 },
-"count":3455,
-"never_had_a_course":4,
-"one_course_cards":2335
+"count":3521,
+"never_had_a_course":36,
+"one_course_cards":2356
 }

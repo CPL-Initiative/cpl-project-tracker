@@ -559,7 +559,7 @@
     ]
    ]
   },
-  "HVAC M1002": {
+  "AUTB M1072": {
    "class": "mirror",
    "nc_total": 1,
    "nc_mirrored": 1,
@@ -24424,8 +24424,9 @@
   "kb/subject_unfold_out/2026-12-11/musc/alias_map.json",
   "kb/blueprint_rekey_out/2026-12-17/alias_map.json",
   "kb/content_remint_out/2026-12-18/apply/alias_map.json",
-  "kb/misfile_remint_out/2026-12-19/apply/alias_map.json"
+  "kb/misfile_remint_out/2026-12-19/apply/alias_map.json",
+  "kb/misfile_remint_out/2026-12-21/apply/alias_map.json"
  ],
- "_rekeyed_at": "2026-12-19",
+ "_rekeyed_at": "2026-12-21",
  "_rekeyed_by": "kb/_rekey_crnc_mirrors.py"
 }

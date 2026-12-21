@@ -1,6 +1,6 @@
 {
  "_generated_by": "kb/_desc_consolidation_dryrun.py",
- "_generated_at": "2026-12-19",
+ "_generated_at": "2026-12-21",
  "_status": "DRY-RUN — measurement receipt; nothing applied",
  "_params": {
   "cosine_min": 0.6,
@@ -9,14 +9,14 @@
   "group_cap": 8
  },
  "population": {
-  "dark_mids_with_desc": 6853,
-  "candidate_pairs": 29465,
-  "passing_pairs": 441,
+  "dark_mids_with_desc": 6860,
+  "candidate_pairs": 29481,
+  "passing_pairs": 442,
   "gate_rejections": {
-   "below_cosine": 8631,
-   "credit_mismatch": 6733,
-   "level_risk": 2274,
-   "units_mismatch": 10409,
+   "below_cosine": 8639,
+   "credit_mismatch": 6737,
+   "level_risk": 2272,
+   "units_mismatch": 10414,
    "variant_risk": 404,
    "sport_risk": 522,
    "gender_risk": 39,
@@ -56,8 +56,8 @@
     "bureaucratic",
     "debated",
     "reducing",
-    "democratic",
-    "degradation"
+    "degradation",
+    "democratic"
    ]
   },
   {
@@ -145,8 +145,8 @@
     "recognized",
     "driver",
     "positioning",
-    "inspections",
     "apparatus",
+    "inspections",
     "simulated"
    ]
   },
@@ -286,8 +286,8 @@
    "cos_max": 0.989,
    "cross_college": true,
    "shared_terms": [
-    "caregiver",
     "homes",
+    "caregiver",
     "clean",
     "meal",
     "aide",
@@ -385,8 +385,8 @@
    "cos_max": 0.918,
    "cross_college": true,
    "shared_terms": [
-    "traffic",
     "patrol",
+    "traffic",
     "officer",
     "philosophies",
     "expectations",
@@ -875,8 +875,8 @@
     "rmc",
     "metallic",
     "tubing",
-    "rigid",
     "bending",
+    "rigid",
     "conduit"
    ]
   },
@@ -911,7 +911,7 @@
     "modernization",
     "governments",
     "military",
-    "developments",
+    "independence",
     "economic"
    ]
   },
@@ -1170,8 +1170,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.719,
-   "cos_max": 0.719,
+   "cos_min": 0.72,
+   "cos_max": 0.72,
    "cross_college": true,
    "shared_terms": [
     "advancing",
@@ -1179,6 +1179,40 @@
     "assists",
     "agriculture",
     "educational"
+   ]
+  },
+  {
+   "members": [
+    {
+     "id": "ARTH M1019",
+     "title": "Diverse Art: Race and Representation in the U.S.A",
+     "units": 3.0,
+     "disc": "Art History",
+     "colleges": [
+      "Solano Community College"
+     ]
+    },
+    {
+     "id": "ARTS M1075",
+     "title": "Race and Ethnicity in American Art",
+     "units": 3.0,
+     "disc": "Art",
+     "colleges": [
+      "Golden West College"
+     ]
+    }
+   ],
+   "n": 2,
+   "cos_min": 0.708,
+   "cos_max": 0.708,
+   "cross_college": true,
+   "shared_terms": [
+    "assert",
+    "racist",
+    "complexities",
+    "anti",
+    "artists",
+    "art"
    ]
   },
   {
@@ -1286,8 +1320,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.668,
-   "cos_max": 0.668,
+   "cos_min": 0.667,
+   "cos_max": 0.667,
    "cross_college": true,
    "shared_terms": [
     "coastlines",
@@ -1480,8 +1514,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.627,
-   "cos_max": 0.627,
+   "cos_min": 0.628,
+   "cos_max": 0.628,
    "cross_college": true,
    "shared_terms": [
     "simulated",
@@ -1518,8 +1552,8 @@
    "shared_terms": [
     "actionable",
     "mining",
-    "resulting",
     "generating",
+    "resulting",
     "data"
    ]
   },
@@ -1546,8 +1580,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.607,
-   "cos_max": 0.607,
+   "cos_min": 0.608,
+   "cos_max": 0.608,
    "cross_college": true,
    "shared_terms": [
     "stream",
@@ -1636,8 +1670,8 @@
    "cos_max": 1.0,
    "cross_college": false,
    "shared_terms": [
-    "therefore",
     "formula",
+    "therefore",
     "detail",
     "interview",
     "disciplines",
@@ -1688,8 +1722,8 @@
    "cos_max": 1.0,
    "cross_college": false,
    "shared_terms": [
-    "therefore",
     "formula",
+    "therefore",
     "detail",
     "interview",
     "disciplines",
@@ -1728,8 +1762,8 @@
     "shows",
     "calendars",
     "cds",
-    "cards",
-    "book"
+    "book",
+    "cards"
    ]
   },
   {
@@ -1784,8 +1818,8 @@
    "cross_college": false,
    "shared_terms": [
     "criterion",
-    "noted",
     "actually",
+    "noted",
     "discontinue",
     "submitted",
     "committee"
@@ -1825,8 +1859,8 @@
     "could",
     "intend",
     "colleges",
-    "coast",
-    "conference"
+    "conference",
+    "coast"
    ]
   },
   {
@@ -1897,8 +1931,8 @@
    "shared_terms": [
     "braille",
     "sighted",
-    "impaired",
     "transcribing",
+    "impaired",
     "geared",
     "visually"
    ]
@@ -1972,7 +2006,7 @@
     "prescriptive",
     "efficiency",
     "green",
-    "alternative"
+    "buildings"
    ]
   },
   {
@@ -2004,8 +2038,8 @@
    "cos_max": 0.969,
    "cross_college": false,
    "shared_terms": [
-    "guards",
     "shin",
+    "guards",
     "cleats",
     "attire",
     "soccer",
@@ -2271,8 +2305,8 @@
     "illuminate",
     "accomplishments",
     "paradigms",
-    "transnational",
-    "constructs"
+    "constructs",
+    "transnational"
    ]
   },
   {
@@ -2299,8 +2333,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.947,
-   "cos_max": 0.947,
+   "cos_min": 0.948,
+   "cos_max": 0.948,
    "cross_college": false,
    "shared_terms": [
     "accommodate",
@@ -2488,8 +2522,8 @@
    "cross_college": false,
    "shared_terms": [
     "civic",
-    "institution",
     "reflection",
+    "institution",
     "hrs",
     "work"
    ]
@@ -3233,8 +3267,8 @@
    "cross_college": false,
    "shared_terms": [
     "producer",
-    "freelance",
     "contributing",
+    "freelance",
     "run",
     "publication",
     "offers"
@@ -3448,7 +3482,7 @@
     }
    ],
    "n": 3,
-   "cos_min": 0.886,
+   "cos_min": 0.885,
    "cos_max": 0.895,
    "cross_college": false,
    "shared_terms": [
@@ -3506,7 +3540,7 @@
    ],
    "n": 3,
    "cos_min": 0.871,
-   "cos_max": 0.885,
+   "cos_max": 0.886,
    "cross_college": false,
    "shared_terms": [
     "pronunciation",
@@ -3679,8 +3713,8 @@
     }
    ],
    "n": 5,
-   "cos_min": 0.632,
-   "cos_max": 0.877,
+   "cos_min": 0.633,
+   "cos_max": 0.878,
    "cross_college": false,
    "shared_terms": [
     "calculator",
@@ -3852,8 +3886,8 @@
    "cos_max": 0.864,
    "cross_college": false,
    "shared_terms": [
-    "relied",
     "perceived",
+    "relied",
     "consequential",
     "interacted",
     "impacted",
@@ -3923,8 +3957,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.861,
-   "cos_max": 0.861,
+   "cos_min": 0.862,
+   "cos_max": 0.862,
    "cross_college": false,
    "shared_terms": [
     "sponsored",
@@ -4153,7 +4187,7 @@
     }
    ],
    "n": 4,
-   "cos_min": 0.816,
+   "cos_min": 0.815,
    "cos_max": 0.846,
    "cross_college": false,
    "shared_terms": [
@@ -4525,12 +4559,12 @@
    "cos_max": 0.827,
    "cross_college": false,
    "shared_terms": [
-    "erths",
     "pepperwood",
+    "erths",
     "steward",
     "uneven",
-    "preserve",
-    "hiking"
+    "hiking",
+    "preserve"
    ]
   },
   {
@@ -4594,14 +4628,14 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.823,
-   "cos_max": 0.823,
+   "cos_min": 0.824,
+   "cos_max": 0.824,
    "cross_college": false,
    "shared_terms": [
     "jobsites",
     "erect",
-    "scaffold",
     "frequently",
+    "scaffold",
     "configurations",
     "where"
    ]
@@ -4710,8 +4744,8 @@
    "cos_max": 0.819,
    "cross_college": false,
    "shared_terms": [
-    "guards",
     "shin",
+    "guards",
     "cleats",
     "attire",
     "soccer",
@@ -4893,8 +4927,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.812,
-   "cos_max": 0.812,
+   "cos_min": 0.813,
+   "cos_max": 0.813,
    "cross_college": false,
    "shared_terms": [
     "dramatize",
@@ -5058,9 +5092,9 @@
    "cos_max": 0.798,
    "cross_college": false,
    "shared_terms": [
+    "kennedy",
     "ranked",
     "kcactf",
-    "kennedy",
     "festival",
     "theater",
     "theatrical"
@@ -5249,7 +5283,7 @@
    ],
    "n": 3,
    "cos_min": 0.712,
-   "cos_max": 0.783,
+   "cos_max": 0.782,
    "cross_college": false,
    "shared_terms": [
     "servicing",
@@ -5533,8 +5567,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.777,
-   "cos_max": 0.777,
+   "cos_min": 0.776,
+   "cos_max": 0.776,
    "cross_college": false,
    "shared_terms": [
     "listing",
@@ -5626,8 +5660,8 @@
     }
    ],
    "n": 4,
-   "cos_min": 0.668,
-   "cos_max": 0.761,
+   "cos_min": 0.669,
+   "cos_max": 0.762,
    "cross_college": false,
    "shared_terms": [
     "fixed",
@@ -5659,8 +5693,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.759,
-   "cos_max": 0.759,
+   "cos_min": 0.76,
+   "cos_max": 0.76,
    "cross_college": false,
    "shared_terms": [
     "counting",
@@ -5775,7 +5809,7 @@
     }
    ],
    "n": 3,
-   "cos_min": 0.687,
+   "cos_min": 0.686,
    "cos_max": 0.757,
    "cross_college": false,
    "shared_terms": [
@@ -5818,8 +5852,8 @@
     }
    ],
    "n": 3,
-   "cos_min": 0.696,
-   "cos_max": 0.753,
+   "cos_min": 0.697,
+   "cos_max": 0.754,
    "cross_college": false,
    "shared_terms": [
     "uniquely",
@@ -5931,8 +5965,8 @@
    "cos_max": 0.738,
    "cross_college": false,
    "shared_terms": [
-    "indicate",
     "frequent",
+    "indicate",
     "reinforces",
     "feedback",
     "additional",
@@ -6130,8 +6164,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.725,
-   "cos_max": 0.725,
+   "cos_min": 0.724,
+   "cos_max": 0.724,
    "cross_college": false,
    "shared_terms": [
     "shown",
@@ -6324,8 +6358,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.713,
-   "cos_max": 0.713,
+   "cos_min": 0.712,
+   "cos_max": 0.712,
    "cross_college": false,
    "shared_terms": [
     "bias",
@@ -6333,6 +6367,52 @@
     "deep",
     "cases",
     "surrounding"
+   ]
+  },
+  {
+   "members": [
+    {
+     "id": "ITAL M1014",
+     "title": "Intermediate Conversational Italian",
+     "units": 3.0,
+     "disc": "Foreign Languages",
+     "colleges": [
+      "City College of San Francisco",
+      "El Camino College"
+     ]
+    },
+    {
+     "id": "SPAN M1066",
+     "title": "Intermediate Conversational Spanish",
+     "units": 3.0,
+     "disc": "Foreign Languages",
+     "colleges": [
+      "American River College",
+      "Butte College",
+      "Citrus College",
+      "City College of San Francisco",
+      "Compton College",
+      "Cosumnes River College",
+      "El Camino College",
+      "Irvine Valley College",
+      "Merritt College",
+      "Sacramento City College",
+      "Saddleback College",
+      "Sierra College"
+     ]
+    }
+   ],
+   "n": 2,
+   "cos_min": 0.711,
+   "cos_max": 0.711,
+   "cross_college": false,
+   "shared_terms": [
+    "pronunciation",
+    "fluency",
+    "conversational",
+    "daily",
+    "comprehension",
+    "oral"
    ]
   },
   {
@@ -6380,52 +6460,6 @@
   {
    "members": [
     {
-     "id": "ITAL M1014",
-     "title": "Intermediate Conversational Italian",
-     "units": 3.0,
-     "disc": "Foreign Languages",
-     "colleges": [
-      "City College of San Francisco",
-      "El Camino College"
-     ]
-    },
-    {
-     "id": "SPAN M1066",
-     "title": "Intermediate Conversational Spanish",
-     "units": 3.0,
-     "disc": "Foreign Languages",
-     "colleges": [
-      "American River College",
-      "Butte College",
-      "Citrus College",
-      "City College of San Francisco",
-      "Compton College",
-      "Cosumnes River College",
-      "El Camino College",
-      "Irvine Valley College",
-      "Merritt College",
-      "Sacramento City College",
-      "Saddleback College",
-      "Sierra College"
-     ]
-    }
-   ],
-   "n": 2,
-   "cos_min": 0.71,
-   "cos_max": 0.71,
-   "cross_college": false,
-   "shared_terms": [
-    "pronunciation",
-    "fluency",
-    "conversational",
-    "daily",
-    "comprehension",
-    "oral"
-   ]
-  },
-  {
-   "members": [
-    {
      "id": "HMDT M1001",
      "title": "Advanced Heavy-Duty Truck Engines",
      "units": 4.0,
@@ -6450,8 +6484,8 @@
    "cross_college": false,
    "shared_terms": [
     "truck",
-    "duty",
     "heavy",
+    "duty",
     "excellence",
     "ase",
     "engines"
@@ -6726,6 +6760,44 @@
   {
    "members": [
     {
+     "id": "INDT M1044",
+     "title": "Framing Suspended Ceilings",
+     "units": 1.5,
+     "disc": "Industrial Technology",
+     "colleges": [
+      "Norco College",
+      "Palomar College",
+      "Santiago Canyon College"
+     ]
+    },
+    {
+     "id": "INDT M1045",
+     "title": "Suspended Ceilings",
+     "units": 1.5,
+     "disc": "Industrial Technology",
+     "colleges": [
+      "Norco College",
+      "Palomar College",
+      "Santiago Canyon College"
+     ]
+    }
+   ],
+   "n": 2,
+   "cos_min": 0.685,
+   "cos_max": 0.685,
+   "cross_college": false,
+   "shared_terms": [
+    "suspended",
+    "drywall",
+    "ceilings",
+    "ceiling",
+    "square",
+    "suspension"
+   ]
+  },
+  {
+   "members": [
+    {
      "id": "LSKL M1001",
      "title": "Vocabulary Improvement Strategies for Academic Success",
      "units": 0.5,
@@ -6754,44 +6826,6 @@
     "guided",
     "developing",
     "hands"
-   ]
-  },
-  {
-   "members": [
-    {
-     "id": "INDT M1044",
-     "title": "Framing Suspended Ceilings",
-     "units": 1.5,
-     "disc": "Industrial Technology",
-     "colleges": [
-      "Norco College",
-      "Palomar College",
-      "Santiago Canyon College"
-     ]
-    },
-    {
-     "id": "INDT M1045",
-     "title": "Suspended Ceilings",
-     "units": 1.5,
-     "disc": "Industrial Technology",
-     "colleges": [
-      "Norco College",
-      "Palomar College",
-      "Santiago Canyon College"
-     ]
-    }
-   ],
-   "n": 2,
-   "cos_min": 0.68,
-   "cos_max": 0.68,
-   "cross_college": false,
-   "shared_terms": [
-    "suspended",
-    "drywall",
-    "ceilings",
-    "ceiling",
-    "square",
-    "suspension"
    ]
   },
   {
@@ -6857,8 +6891,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.669,
-   "cos_max": 0.669,
+   "cos_min": 0.67,
+   "cos_max": 0.67,
    "cross_college": false,
    "shared_terms": [
     "appm",
@@ -6950,13 +6984,13 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.665,
-   "cos_max": 0.665,
+   "cos_min": 0.666,
+   "cos_max": 0.666,
    "cross_college": false,
    "shared_terms": [
     "except",
-    "professor",
     "colloquial",
+    "professor",
     "difficulty",
     "cases"
    ]
@@ -7128,7 +7162,7 @@
    ],
    "n": 3,
    "cos_min": 0.632,
-   "cos_max": 0.664,
+   "cos_max": 0.663,
    "cross_college": false,
    "shared_terms": [
     "complementary",
@@ -7163,8 +7197,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.654,
-   "cos_max": 0.654,
+   "cos_min": 0.653,
+   "cos_max": 0.653,
    "cross_college": false,
    "shared_terms": [
     "keyboarding",
@@ -7231,8 +7265,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.646,
-   "cos_max": 0.646,
+   "cos_min": 0.647,
+   "cos_max": 0.647,
    "cross_college": false,
    "shared_terms": [
     "senate",
@@ -7385,8 +7419,8 @@
    "cos_max": 0.64,
    "cross_college": false,
    "shared_terms": [
-    "fitters",
     "welders",
+    "fitters",
     "plumbers",
     "union"
    ]
@@ -7473,7 +7507,6 @@
     "verbal",
     "organizations",
     "listening",
-    "key",
     "communication"
    ]
   },
@@ -7750,8 +7783,8 @@
    "shared_terms": [
     "nine",
     "campuses",
-    "transformative",
     "fund",
+    "transformative",
     "holistic",
     "education"
    ]
@@ -8164,8 +8197,8 @@
    "cross_college": false,
    "shared_terms": [
     "icc",
-    "admissions",
     "council",
+    "admissions",
     "published",
     "repeat",
     "international"

@@ -1,0 +1,5 @@
+The P3 fresh read, 2026-12-21 (S850; read again before the re-apply for COBIx's #5204 finding, same result), through the Supabase MCP execute_sql on kb_curation.
+fresh_read_md5.sql returned n=161, md5=8299e0be8e669d6dc180f50964b99911 over the live rows
+(course_id|field|value|reviewer_email, ordered by course_id and field in the C collation).
+fresh_read_live.json holds the same 161 rows built from the committed overlay; its md5 by the same
+formula is 8299e0be8e669d6dc180f50964b99911, so the live table and the overlay agree row for row.

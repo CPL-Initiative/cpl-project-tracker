@@ -3,7 +3,7 @@
   "_generated_by": "kb/_remint_apply.py (CourseControlNumber re-mint, step 1a)",
   "_generated_at": "2026-05-22",
   "_memberships_file": "coci_minted_memberships.json",
-  "count": 19605,
+  "count": 19607,
   "courses": {
     "INDT M1113": {
       "course_id": "INDT M1113",
@@ -7684,8 +7684,8 @@
       "cte": true,
       "_subj4_fold_from": "BUSA M9003"
     },
-    "FCSH M1033": {
-      "course_id": "FCSH M1033",
+    "KINE M2034": {
+      "course_id": "KINE M2034",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -7694,8 +7694,8 @@
       "description": "This course will provide students a foundation in the methods of teaching the game of golf. Students in the course will learn how to take a systematic approach to helping clients improve their golf game. Students will learn best practices about how to give a golf lesson. Students will understand the cause and effect in terms of golf ball flight flight, and will learn to use that information to improve outcomes of their clients. Students will be able to diagnose golf swing errors, relate them to ball flight, and offer corrections and ways to practice the corrections.",
       "description_source": "local catalog (representative/modal)",
       "subject": "BUSINESS",
-      "subject_4letter": "FCSH",
-      "discipline": "Family and Consumer Studies/ Home Economics",
+      "subject_4letter": "KINE",
+      "discipline": "Kinesiology",
       "discipline_provisional": "BUSINESS",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -7720,7 +7720,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID BUSINESS 100",
       "cte": true,
-      "_subj4_fold_from": "BUSI M1004"
+      "_subj4_fold_from": "BUSI M1004",
+      "_misfile_split_from": "FCSH M1033"
     },
     "BUSI M9122": {
       "course_id": "BUSI M9122",
@@ -26531,8 +26532,8 @@
       "cte": false,
       "_subj4_fold_from": "GNST M1003"
     },
-    "FCSH M1018": {
-      "course_id": "FCSH M1018",
+    "KINE M2033": {
+      "course_id": "KINE M2033",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -26541,8 +26542,8 @@
       "description": "Students in this course will learn the techniques to become better golfers and improve their scoring average dramatically. Students will work with their instructor to set goals, and then they will build and execute a plan to reach that goal. Topics in this course will include practice planning, assessing your game, making swing changes, tracking golf statistics, improving play with the scoring clubs, as well as course strategy.",
       "description_source": "local catalog (representative/modal)",
       "subject": "GOLF",
-      "subject_4letter": "FCSH",
-      "discipline": "Family and Consumer Studies/ Home Economics",
+      "subject_4letter": "KINE",
+      "discipline": "Kinesiology",
       "discipline_provisional": "GOLF",
       "typical_units": 1.0,
       "confidence": 0.68,
@@ -26570,7 +26571,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID GOLF 100",
       "cte": true,
-      "_subj4_fold_from": "GOLF M1001"
+      "_subj4_fold_from": "GOLF M1001",
+      "_misfile_split_from": "FCSH M1018"
     },
     "IDST M9071": {
       "course_id": "IDST M9071",
@@ -58572,8 +58574,8 @@
       "_subj4_remint_from": "ACR M1002",
       "cte": true
     },
-    "HVAC M1002": {
-      "course_id": "HVAC M1002",
+    "AUTB M1072": {
+      "course_id": "AUTB M1072",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -58582,8 +58584,8 @@
       "description": "This course offers advanced level instruction on theory and installation of custom and hot rod automotive interiors. Safe work practices and the use of tools to design, cut, sew and fit complex interiors are emphasized. This course may also be offered for noncredit as ACR 641. (Formerly AUTOIN 012)",
       "description_source": "local catalog (representative/modal)",
       "subject": "ACR",
-      "subject_4letter": "HVAC",
-      "discipline": "Air Conditioning, Refrigeration, Heating",
+      "subject_4letter": "AUTB",
+      "discipline": "Auto Body Technology",
       "discipline_provisional": "ACR",
       "typical_units": 3.5,
       "confidence": 0.68,
@@ -58608,7 +58610,8 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID ACR 104",
       "_subj4_remint_from": "ACR M1003",
-      "cte": false
+      "cte": false,
+      "_misfile_split_from": "HVAC M1002"
     },
     "HVAC M1011": {
       "course_id": "HVAC M1011",
@@ -69900,8 +69903,8 @@
       "cte": false,
       "_subj4_fold_from": "ELEC M9055"
     },
-    "ELEC M9008": {
-      "course_id": "ELEC M9008",
+    "KINE M9029": {
+      "course_id": "KINE M9029",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -69910,8 +69913,8 @@
       "description": "This course is designed for adults with or_x000D_ without physical limitations. Non-strenuous,_x000D_ rhythmic exercises, adapted to physical_x000D_ abilities of participants will be taught._x000D_ Participants create and maintain a positive_x000D_ self-image toward health and life through a_x000D_ planned physical fitness program. This course_x000D_ may be repeated.",
       "description_source": "local catalog (representative/modal)",
       "subject": "AED",
-      "subject_4letter": "ELEC",
-      "discipline": "Electricity",
+      "subject_4letter": "KINE",
+      "discipline": "Kinesiology",
       "discipline_provisional": "AED",
       "typical_units": 0.0,
       "confidence": 0.85,
@@ -69940,7 +69943,8 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID AED 116",
       "_subj4_remint_from": "AED M9008",
-      "cte": false
+      "cte": false,
+      "_misfile_split_from": "ELEC M9008"
     },
     "WELD M9046": {
       "course_id": "WELD M9046",
@@ -70344,8 +70348,8 @@
       "cte": false,
       "_misfile_remint_from": "ELEC M9006"
     },
-    "ELEC M9003": {
-      "course_id": "ELEC M9003",
+    "SPAN M9011": {
+      "course_id": "SPAN M9011",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -70354,8 +70358,8 @@
       "description": "First year course in Spanish language. Communication about self and immediate environment using simple sentences and phrases and verb forms. Includes writing and speaking. Cultural connections to geography and customs of Spanish-speaking countries. Supports progress toward a high school diploma or equivalent. From 1-10 high school credits can be earned in 15-hour modules.",
       "description_source": "local catalog (representative/modal)",
       "subject": "AED",
-      "subject_4letter": "ELEC",
-      "discipline": "Electricity",
+      "subject_4letter": "SPAN",
+      "discipline": "Foreign Languages",
       "discipline_provisional": "AED",
       "typical_units": 0.0,
       "confidence": 0.85,
@@ -70380,10 +70384,11 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID AED 144",
       "_subj4_remint_from": "AED M9020",
-      "cte": false
+      "cte": false,
+      "_misfile_split_from": "ELEC M9003"
     },
-    "ELEC M9007": {
-      "course_id": "ELEC M9007",
+    "SPAN M9012": {
+      "course_id": "SPAN M9012",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -70392,8 +70397,8 @@
       "description": "Second year Spanish course. Culture, listening, speaking, reading, and writing. Emphasis on skills needed to communicate in a variety of modes with increased complexity and proficiency. Supports progress toward a high school diploma or equivalent. From 1-10 high school credits can be earned in 15-hour modules.",
       "description_source": "local catalog (representative/modal)",
       "subject": "AED",
-      "subject_4letter": "ELEC",
-      "discipline": "Electricity",
+      "subject_4letter": "SPAN",
+      "discipline": "Foreign Languages",
       "discipline_provisional": "AED",
       "typical_units": 0.0,
       "confidence": 0.85,
@@ -70418,7 +70423,8 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID AED 146",
       "_subj4_remint_from": "AED M9021",
-      "cte": false
+      "cte": false,
+      "_misfile_split_from": "ELEC M9007"
     },
     "ELEC M9041": {
       "course_id": "ELEC M9041",
@@ -73569,8 +73575,8 @@
       "_subj4_fold_from": "AGRI M1054",
       "_agri_family_remint_from": "AGRI M1061"
     },
-    "FDNT M1014": {
-      "course_id": "FDNT M1014",
+    "AGPS M1034": {
+      "course_id": "AGPS M1034",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -73579,8 +73585,8 @@
       "description": "Covers the composition, selection, efficacies, and proper application methods of fertilizer materials_x000D_ and soil amendments. Includes fertilization and amendment materials for conventional and organic_x000D_ agriculture production systems. Soil, plant, and fertilizer relationships will be covered. Application_x000D_ practices currently being used in California will be emphasized.",
       "description_source": "local catalog (representative/modal)",
       "subject": "AG",
-      "subject_4letter": "FDNT",
-      "discipline": "Nutritional Science/Dietetics",
+      "subject_4letter": "AGPS",
+      "discipline": "Agricultural Production",
       "discipline_provisional": "ABT",
       "typical_units": 3.0,
       "confidence": 0.72,
@@ -73609,7 +73615,8 @@
       "_remint_from": "M-ID ABT 108",
       "_subj4_remint_from": "AG M1008",
       "cte": null,
-      "_subj4_fold_from": "AGRI M1083"
+      "_subj4_fold_from": "AGRI M1083",
+      "_misfile_split_from": "FDNT M1014"
     },
     "AGPS M1093": {
       "course_id": "AGPS M1093",
@@ -127748,11 +127755,11 @@
       "subject_4letter": "MANU",
       "discipline": "Manufacturing Technology",
       "discipline_provisional": "A IND",
-      "typical_units": 3.0,
+      "typical_units": 2.0,
       "confidence": 0.85,
-      "corroboration_members": 3,
-      "subject_spread": 3,
-      "source_college_count": 3,
+      "corroboration_members": 1,
+      "subject_spread": 1,
+      "source_college_count": 1,
       "classified_at": "2026-05-20",
       "classified_by": "claude-opus-4-7 (Phase B M-ID consolidation draft)",
       "reviewed_at": null,
@@ -127762,11 +127769,9 @@
       "credit_status_mixed": false,
       "top_code": "0956.00",
       "noncredit_category": null,
-      "top_code_mixed": true,
+      "top_code_mixed": false,
       "top_code_distribution": {
-        "0956.00": 1,
-        "0948.00": 1,
-        "0946.00": 1
+        "0956.00": 1
       },
       "noncredit_category_mixed": false,
       "noncredit_category_distribution": null,
@@ -127775,7 +127780,8 @@
       "discipline_inferred_at": "2026-05-22",
       "_remint_from": "M-ID AIND 100",
       "_subj4_remint_from": "AST M1001",
-      "cte": true
+      "cte": true,
+      "_misfile_split_part_from_kept": "MANU M1016"
     },
     "ASTR M1003": {
       "course_id": "ASTR M1003",
@@ -195933,8 +195939,8 @@
       "cte": false,
       "_subj4_fold_from": "CHEM M1044"
     },
-    "CHEM M1088": {
-      "course_id": "CHEM M1088",
+    "MATH M1363": {
+      "course_id": "MATH M1363",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -195943,8 +195949,8 @@
       "description": "Introduces and teaches mathematical techniques for engineers and scientists. Covers functions, dimensional analysis, inequalities, matrices, vectors, logarithms and curve fitting. Emphasizes functions and graphing. Includes graphic and numerical applications of trigonometry, circular and inverse functions, and practical applications of right and oblique triangles. Requires a CAS graphing calculator. (Same as ENGR 104 and PHYS 104) [D; CSU; UC]",
       "description_source": "local catalog (representative/modal)",
       "subject": "CHEM",
-      "subject_4letter": "CHEM",
-      "discipline": "Chemistry",
+      "subject_4letter": "MATH",
+      "discipline": "Mathematics",
       "discipline_provisional": "CHEM",
       "typical_units": 6.0,
       "confidence": 0.85,
@@ -195976,7 +195982,8 @@
       "_remint_from": "M-ID CHEM 136",
       "_subj4_remint_from": "CHEM M1019",
       "cte": false,
-      "_subj4_fold_from": "CHEM M1096"
+      "_subj4_fold_from": "CHEM M1096",
+      "_misfile_split_from": "CHEM M1088"
     },
     "CHEM M1044": {
       "course_id": "CHEM M1044",
@@ -365456,8 +365463,8 @@
         }
       }
     },
-    "ETHS M1100": {
-      "course_id": "ETHS M1100",
+    "MUSI M1653": {
+      "course_id": "MUSI M1653",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -365466,8 +365473,8 @@
       "description": "In this course, students will explore the roots of popular music in America and contributions of race and ethnic groups. This course introduces students to the concepts and theories used in ethnic studies, and how to use these concepts and ideas to critically analyze the social, political, and cultural dynamics surrounding many musical genres. Students will look at how race and ethnic relations, expressions, and resistance have been key to the evolution of music in America that includes genres such as folk, blues, jazz, rock and roll, R and B, hip-hop, and more. Students will consider the evolution of popular music from various perspectives and intersectional theoretical stances, including but not limited to feminism, post/de/anti-colonialism, racialization and representation.",
       "description_source": "local catalog (representative/modal)",
       "subject": "ETHN",
-      "subject_4letter": "ETHS",
-      "discipline": "Ethnic Studies",
+      "subject_4letter": "MUSI",
+      "discipline": "Music",
       "discipline_provisional": "ETHN",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -365497,7 +365504,8 @@
       "_remint_from": "M-ID ETHN 194",
       "_subj4_remint_from": "ETHN M1053",
       "cte": null,
-      "_subj4_fold_from": "ETHS M1104"
+      "_subj4_fold_from": "ETHS M1104",
+      "_misfile_split_from": "ETHS M1100"
     },
     "ETHS M1210": {
       "course_id": "ETHS M1210",
@@ -611231,8 +611239,8 @@
       "_subj4_remint_from": "PLSC M1001",
       "cte": false
     },
-    "FDNT M1013": {
-      "course_id": "FDNT M1013",
+    "AGPS M1033": {
+      "course_id": "AGPS M1033",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -611241,8 +611249,8 @@
       "description": "This course is an overview of plant nutrition principles in order to understand amendments, fertilizers, their uses, value, application, and relationship to soils and to crops grown in this area. It will address efficiency symptoms, pH, soil, water and plant tissue testing, and environmental factors and concerns. (CSU)",
       "description_source": "local catalog (representative/modal)",
       "subject": "PLSC",
-      "subject_4letter": "FDNT",
-      "discipline": "Nutritional Science/Dietetics",
+      "subject_4letter": "AGPS",
+      "discipline": "Agricultural Production",
       "discipline_provisional": "PLANT",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -611268,7 +611276,8 @@
       "_remint_from": "M-ID PLANT 100",
       "_subj4_remint_from": "PLSC M1002",
       "cte": true,
-      "_subj4_fold_from": "NUTR M1034"
+      "_subj4_fold_from": "NUTR M1034",
+      "_misfile_split_from": "FDNT M1013"
     },
     "AGPS M1003": {
       "course_id": "AGPS M1003",
@@ -685725,8 +685734,8 @@
         "ARTD M10CF"
       ]
     },
-    "ARTH M1035": {
-      "course_id": "ARTH M1035",
+    "DANC M1516": {
+      "course_id": "DANC M1516",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -685739,8 +685748,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ARTH",
-      "subject_4letter": "ARTH",
-      "discipline": "Art History",
+      "subject_4letter": "DANC",
+      "discipline": "Dance",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -685769,7 +685778,8 @@
       "_machine_cluster_members": [
         "ARTH M10AT",
         "DANC M10IH"
-      ]
+      ],
+      "_misfile_split_from": "ARTH M1035"
     },
     "ARTH M1036": {
       "course_id": "ARTH M1036",
@@ -686529,8 +686539,8 @@
       ],
       "_prefix_fold_from": "ARTS M1519"
     },
-    "ARTS M1520": {
-      "course_id": "ARTS M1520",
+    "THTR M1520": {
+      "course_id": "THTR M1520",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -686543,8 +686553,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ART",
-      "subject_4letter": "ARTS",
-      "discipline": "Art",
+      "subject_4letter": "THTR",
+      "discipline": "Drama/Theater Arts",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -686573,7 +686583,8 @@
       "_machine_cluster_members": [
         "ARTS M10BM",
         "THTR M10BT"
-      ]
+      ],
+      "_misfile_split_from": "ARTS M1520"
     },
     "ARTH M1521": {
       "course_id": "ARTH M1521",
@@ -690439,8 +690450,8 @@
         "THES M10BD"
       ]
     },
-    "ARTS M1604": {
-      "course_id": "ARTS M1604",
+    "DANC M1604": {
+      "course_id": "DANC M1604",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -690453,8 +690464,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ART",
-      "subject_4letter": "ARTS",
-      "discipline": "Art",
+      "subject_4letter": "DANC",
+      "discipline": "Dance",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -690483,7 +690494,8 @@
       "_machine_cluster_members": [
         "ARTS M10RJ",
         "DANC M10UO"
-      ]
+      ],
+      "_misfile_split_from": "ARTS M1604"
     },
     "ARTS M1605": {
       "course_id": "ARTS M1605",
@@ -691175,8 +691187,8 @@
         "ARTS M11JO"
       ]
     },
-    "ARTH M1620": {
-      "course_id": "ARTH M1620",
+    "MUSI M1652": {
+      "course_id": "MUSI M1652",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -691189,8 +691201,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ARHI",
-      "subject_4letter": "ARTH",
-      "discipline": "Art History",
+      "subject_4letter": "MUSI",
+      "discipline": "Music",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -691223,7 +691235,8 @@
         "ARTS M10RR",
         "MUSI M11EM"
       ],
-      "_prefix_fold_from": "ARTS M1620"
+      "_prefix_fold_from": "ARTS M1620",
+      "_misfile_split_from": "ARTH M1620"
     },
     "ARTS M1621": {
       "course_id": "ARTS M1621",
@@ -751773,8 +751786,8 @@
         "EDUC M10AC"
       ]
     },
-    "EDUC M1053": {
-      "course_id": "EDUC M1053",
+    "PEDS M1053": {
+      "course_id": "PEDS M1053",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -751787,8 +751800,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "RECR",
-      "subject_4letter": "EDUC",
-      "discipline": "Education",
+      "subject_4letter": "PEDS",
+      "discipline": "Physical Education Disabled Students",
       "discipline_provisional": null,
       "typical_units": 2.0,
       "confidence": null,
@@ -751817,7 +751830,8 @@
       "_machine_cluster_members": [
         "EDUC M10AI",
         "PEDS M10AC"
-      ]
+      ],
+      "_misfile_split_from": "EDUC M1053"
     },
     "EDUC M1054": {
       "course_id": "EDUC M1054",
@@ -751910,8 +751924,8 @@
         "EDUC M10IE"
       ]
     },
-    "EDUC M1056": {
-      "course_id": "EDUC M1056",
+    "KINE M2026": {
+      "course_id": "KINE M2026",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -751924,8 +751938,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "PETHEORY",
-      "subject_4letter": "EDUC",
-      "discipline": "Education",
+      "subject_4letter": "KINE",
+      "discipline": "Kinesiology",
       "discipline_provisional": null,
       "typical_units": 2.0,
       "confidence": null,
@@ -751954,7 +751968,8 @@
       "_machine_cluster_members": [
         "EDUC M10AY",
         "KINE M10QQ"
-      ]
+      ],
+      "_misfile_split_from": "EDUC M1056"
     },
     "EDUC M1057": {
       "course_id": "EDUC M1057",
@@ -752001,8 +752016,8 @@
         "EDUC M10BA"
       ]
     },
-    "EDUC M1058": {
-      "course_id": "EDUC M1058",
+    "KINE M2027": {
+      "course_id": "KINE M2027",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -752015,8 +752030,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ORL",
-      "subject_4letter": "EDUC",
-      "discipline": "Education",
+      "subject_4letter": "KINE",
+      "discipline": "Kinesiology",
       "discipline_provisional": null,
       "typical_units": 1.0,
       "confidence": null,
@@ -752045,7 +752060,8 @@
       "_machine_cluster_members": [
         "EDUC M10BO",
         "WELD M10FN"
-      ]
+      ],
+      "_misfile_split_from": "EDUC M1058"
     },
     "EDUC M1059": {
       "course_id": "EDUC M1059",
@@ -752185,8 +752201,8 @@
         "MATH M10PT"
       ]
     },
-    "EDUC M1062": {
-      "course_id": "EDUC M1062",
+    "KINE M2028": {
+      "course_id": "KINE M2028",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -752199,8 +752215,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ORL",
-      "subject_4letter": "EDUC",
-      "discipline": "Education",
+      "subject_4letter": "KINE",
+      "discipline": "Kinesiology",
       "discipline_provisional": null,
       "typical_units": 1.0,
       "confidence": null,
@@ -752228,7 +752244,8 @@
       "_machine_cluster_members": [
         "EDUC M10CG",
         "EDUC M10CH"
-      ]
+      ],
+      "_misfile_split_from": "EDUC M1062"
     },
     "EDUC M1063": {
       "course_id": "EDUC M1063",
@@ -754218,8 +754235,8 @@
       ],
       "_prefix_fold_from": "ELEC M1059"
     },
-    "ELEC M9054": {
-      "course_id": "ELEC M9054",
+    "ESLN M9054": {
+      "course_id": "ESLN M9054",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -754232,8 +754249,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "AED",
-      "subject_4letter": "ELEC",
-      "discipline": "Electricity",
+      "subject_4letter": "ESLN",
+      "discipline": "English as a Second Language (ESL): Noncredit",
       "discipline_provisional": null,
       "typical_units": 0.0,
       "confidence": null,
@@ -754266,7 +754283,8 @@
         "ESOL M90GB",
         "IDST M90EO",
         "SPAN M90AG"
-      ]
+      ],
+      "_misfile_split_from": "ELEC M9054"
     },
     "ELEC M9055": {
       "course_id": "ELEC M9055",
@@ -754406,8 +754424,8 @@
         "IDST M90RF"
       ]
     },
-    "ELEC M9058": {
-      "course_id": "ELEC M9058",
+    "ENGL M9058": {
+      "course_id": "ENGL M9058",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -754420,8 +754438,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "AED",
-      "subject_4letter": "ELEC",
-      "discipline": "Electricity",
+      "subject_4letter": "ENGL",
+      "discipline": "English",
       "discipline_provisional": null,
       "typical_units": 0.0,
       "confidence": null,
@@ -754450,7 +754468,8 @@
         "ELEC M90BH",
         "ELEC M90CC",
         "ELEC M90CD"
-      ]
+      ],
+      "_misfile_split_from": "ELEC M9058"
     },
     "ELEC M9059": {
       "course_id": "ELEC M9059",
@@ -767514,8 +767533,8 @@
         "ETHS M10AP"
       ]
     },
-    "ETHS M1249": {
-      "course_id": "ETHS M1249",
+    "KINE M2029": {
+      "course_id": "KINE M2029",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -767528,8 +767547,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ES",
-      "subject_4letter": "ETHS",
-      "discipline": "Ethnic Studies",
+      "subject_4letter": "KINE",
+      "discipline": "Kinesiology",
       "discipline_provisional": null,
       "typical_units": 1.0,
       "confidence": null,
@@ -767557,10 +767576,11 @@
       "_machine_cluster_members": [
         "ETHS M10BY",
         "KINE M12WU"
-      ]
+      ],
+      "_misfile_split_from": "ETHS M1249"
     },
-    "ETHS M1250": {
-      "course_id": "ETHS M1250",
+    "KINE M2030": {
+      "course_id": "KINE M2030",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -767573,8 +767593,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ES",
-      "subject_4letter": "ETHS",
-      "discipline": "Ethnic Studies",
+      "subject_4letter": "KINE",
+      "discipline": "Kinesiology",
       "discipline_provisional": null,
       "typical_units": 1.0,
       "confidence": null,
@@ -767603,10 +767623,11 @@
       "_machine_cluster_members": [
         "ETHS M10CD",
         "KINE M10PN"
-      ]
+      ],
+      "_misfile_split_from": "ETHS M1250"
     },
-    "ETHS M1251": {
-      "course_id": "ETHS M1251",
+    "ATHL M1458": {
+      "course_id": "ATHL M1458",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -767619,8 +767640,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ES",
-      "subject_4letter": "ETHS",
-      "discipline": "Ethnic Studies",
+      "subject_4letter": "ATHL",
+      "discipline": "Kinesiology",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -767650,7 +767671,8 @@
         "ATHL M10PQ",
         "ETHS M10CE",
         "ETHS M10TT"
-      ]
+      ],
+      "_misfile_split_from": "ETHS M1251"
     },
     "KINE M2016": {
       "course_id": "KINE M2016",
@@ -768577,8 +768599,8 @@
       ],
       "_eths_remint_from": "ETHS M1271"
     },
-    "ETHS M1272": {
-      "course_id": "ETHS M1272",
+    "KINE M2031": {
+      "course_id": "KINE M2031",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -768591,8 +768613,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ES",
-      "subject_4letter": "ETHS",
-      "discipline": "Ethnic Studies",
+      "subject_4letter": "KINE",
+      "discipline": "Kinesiology",
       "discipline_provisional": null,
       "typical_units": 1.0,
       "confidence": null,
@@ -768621,7 +768643,8 @@
       "_machine_cluster_members": [
         "ETHS M10LK",
         "KINE M11VE"
-      ]
+      ],
+      "_misfile_split_from": "ETHS M1272"
     },
     "KINE M2020": {
       "course_id": "KINE M2020",
@@ -769146,8 +769169,8 @@
         "SOCS M10EO"
       ]
     },
-    "ETHS M1284": {
-      "course_id": "ETHS M1284",
+    "KINE M2032": {
+      "course_id": "KINE M2032",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -769160,8 +769183,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ES",
-      "subject_4letter": "ETHS",
-      "discipline": "Ethnic Studies",
+      "subject_4letter": "KINE",
+      "discipline": "Kinesiology",
       "discipline_provisional": null,
       "typical_units": 1.0,
       "confidence": null,
@@ -769190,7 +769213,8 @@
       "_machine_cluster_members": [
         "ETHS M10TE",
         "KINE M13QW"
-      ]
+      ],
+      "_misfile_split_from": "ETHS M1284"
     },
     "ETHS M1285": {
       "course_id": "ETHS M1285",
@@ -793664,8 +793688,8 @@
         "PLMB M10AX"
       ]
     },
-    "ELEC M1097": {
-      "course_id": "ELEC M1097",
+    "PLMB M1097": {
+      "course_id": "PLMB M1097",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -793678,8 +793702,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "APED",
-      "subject_4letter": "ELEC",
-      "discipline": "Electricity",
+      "subject_4letter": "PLMB",
+      "discipline": "Plumbing",
       "discipline_provisional": null,
       "typical_units": 4.0,
       "confidence": null,
@@ -793711,10 +793735,11 @@
         "HVAC M10IT",
         "PLMB M10AT"
       ],
-      "_prefix_fold_from": "HVAC M1097"
+      "_prefix_fold_from": "HVAC M1097",
+      "_misfile_split_from": "ELEC M1097"
     },
-    "ELEC M1098": {
-      "course_id": "ELEC M1098",
+    "PLMB M1098": {
+      "course_id": "PLMB M1098",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -793727,8 +793752,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "APED",
-      "subject_4letter": "ELEC",
-      "discipline": "Electricity",
+      "subject_4letter": "PLMB",
+      "discipline": "Plumbing",
       "discipline_provisional": null,
       "typical_units": 4.0,
       "confidence": null,
@@ -793765,10 +793790,11 @@
         "PLMB M10AW",
         "PLMB M10AY"
       ],
-      "_prefix_fold_from": "HVAC M1098"
+      "_prefix_fold_from": "HVAC M1098",
+      "_misfile_split_from": "ELEC M1098"
     },
-    "ELEC M1099": {
-      "course_id": "ELEC M1099",
+    "PLMB M1099": {
+      "course_id": "PLMB M1099",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -793781,8 +793807,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "APED",
-      "subject_4letter": "ELEC",
-      "discipline": "Electricity",
+      "subject_4letter": "PLMB",
+      "discipline": "Plumbing",
       "discipline_provisional": null,
       "typical_units": 4.0,
       "confidence": null,
@@ -793814,7 +793840,8 @@
         "HVAC M10IZ",
         "PLMB M10AZ"
       ],
-      "_prefix_fold_from": "HVAC M1099"
+      "_prefix_fold_from": "HVAC M1099",
+      "_misfile_split_from": "ELEC M1099"
     },
     "ELET M1100": {
       "course_id": "ELET M1100",
@@ -825295,8 +825322,8 @@
         "MATH M10ZR"
       ]
     },
-    "MATH M1350": {
-      "course_id": "MATH M1350",
+    "MULT M1350": {
+      "course_id": "MULT M1350",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -825309,8 +825336,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "FS",
-      "subject_4letter": "MATH",
-      "discipline": "Mathematics",
+      "subject_4letter": "MULT",
+      "discipline": "Multimedia",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -825339,7 +825366,8 @@
       "_machine_cluster_members": [
         "FIRE M11DV",
         "MATH M11AL"
-      ]
+      ],
+      "_misfile_split_from": "MATH M1350"
     },
     "MATH M1351": {
       "course_id": "MATH M1351",
@@ -831286,8 +831314,8 @@
         "MUSI M10WH"
       ]
     },
-    "MUSI M1586": {
-      "course_id": "MUSI M1586",
+    "DANC M1586": {
+      "course_id": "DANC M1586",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -831300,8 +831328,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "MUS",
-      "subject_4letter": "MUSI",
-      "discipline": "Music",
+      "subject_4letter": "DANC",
+      "discipline": "Dance",
       "discipline_provisional": null,
       "typical_units": 1.0,
       "confidence": null,
@@ -831333,7 +831361,8 @@
         "MUSI M10NI",
         "MUSI M10NN",
         "MUSI M10OR"
-      ]
+      ],
+      "_misfile_split_from": "MUSI M1586"
     },
     "MUSI M1587": {
       "course_id": "MUSI M1587",
@@ -839870,8 +839899,8 @@
       ],
       "_alignment_remint_from": "NUTR M1041"
     },
-    "FASH M1136": {
-      "course_id": "FASH M1136",
+    "FDNT M1136": {
+      "course_id": "FDNT M1136",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -839884,8 +839913,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "FASH",
-      "subject_4letter": "FASH",
-      "discipline": "Fashion and Related Technologies",
+      "subject_4letter": "FDNT",
+      "discipline": "Nutritional Science/Dietetics",
       "discipline_provisional": null,
       "typical_units": 1.0,
       "confidence": null,
@@ -839915,7 +839944,8 @@
         "FASH M10HE",
         "NUTR M10AW"
       ],
-      "_prefix_fold_from": "NUTR M1042"
+      "_prefix_fold_from": "NUTR M1042",
+      "_misfile_split_from": "FASH M1136"
     },
     "FDNT M1043": {
       "course_id": "FDNT M1043",
@@ -845803,8 +845833,8 @@
         "POLS M10DB"
       ]
     },
-    "POLS M1090": {
-      "course_id": "POLS M1090",
+    "AGPS M1090": {
+      "course_id": "AGPS M1090",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -845817,8 +845847,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "PLSC",
-      "subject_4letter": "POLS",
-      "discipline": "Political Science",
+      "subject_4letter": "AGPS",
+      "discipline": "Agricultural Production",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -845847,7 +845877,8 @@
         "AGPS M10DI",
         "POLS M10DP",
         "POLS M10DQ"
-      ]
+      ],
+      "_misfile_split_from": "POLS M1090"
     },
     "POLS M1091": {
       "course_id": "POLS M1091",
@@ -862189,8 +862220,8 @@
         "VOCE M90PH"
       ]
     },
-    "WELD M1124": {
-      "course_id": "WELD M1124",
+    "KINE M2035": {
+      "course_id": "KINE M2035",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -862203,8 +862234,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "WLD",
-      "subject_4letter": "WELD",
-      "discipline": "Welding",
+      "subject_4letter": "KINE",
+      "discipline": "Kinesiology",
       "discipline_provisional": null,
       "typical_units": 1.5,
       "confidence": null,
@@ -862232,7 +862263,8 @@
       "_machine_cluster_members": [
         "WELD M10AF",
         "WELD M10AG"
-      ]
+      ],
+      "_misfile_split_from": "WELD M1124"
     },
     "WELD M1125": {
       "course_id": "WELD M1125",
@@ -862551,8 +862583,8 @@
         "WELD M10LU"
       ]
     },
-    "WELD M1132": {
-      "course_id": "WELD M1132",
+    "KINE M2036": {
+      "course_id": "KINE M2036",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -862565,8 +862597,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "WLD",
-      "subject_4letter": "WELD",
-      "discipline": "Welding",
+      "subject_4letter": "KINE",
+      "discipline": "Kinesiology",
       "discipline_provisional": null,
       "typical_units": 1.5,
       "confidence": null,
@@ -862595,7 +862627,8 @@
       "_machine_cluster_members": [
         "WELD M10EA",
         "WELD M10MG"
-      ]
+      ],
+      "_misfile_split_from": "WELD M1132"
     },
     "WELD M1133": {
       "course_id": "WELD M1133",
@@ -862732,8 +862765,8 @@
         "WELD M10XI"
       ]
     },
-    "WELD M1136": {
-      "course_id": "WELD M1136",
+    "KINE M2037": {
+      "course_id": "KINE M2037",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -862746,8 +862779,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "WLD",
-      "subject_4letter": "WELD",
-      "discipline": "Welding",
+      "subject_4letter": "KINE",
+      "discipline": "Kinesiology",
       "discipline_provisional": null,
       "typical_units": 2.3,
       "confidence": null,
@@ -862778,7 +862811,8 @@
         "WELD M10BG",
         "WELD M10CN",
         "WELD M10FD"
-      ]
+      ],
+      "_misfile_split_from": "WELD M1136"
     },
     "WELD M1137": {
       "course_id": "WELD M1137",
@@ -862881,8 +862915,8 @@
         "WELD M10FK"
       ]
     },
-    "WELD M1139": {
-      "course_id": "WELD M1139",
+    "KINE M2038": {
+      "course_id": "KINE M2038",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -862895,8 +862929,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "WLD",
-      "subject_4letter": "WELD",
-      "discipline": "Welding",
+      "subject_4letter": "KINE",
+      "discipline": "Kinesiology",
       "discipline_provisional": null,
       "typical_units": 1.0,
       "confidence": null,
@@ -862925,7 +862959,8 @@
         "WELD M10FS",
         "WELD M10FU",
         "WELD M10VI"
-      ]
+      ],
+      "_misfile_split_from": "WELD M1139"
     },
     "WELD M1140": {
       "course_id": "WELD M1140",
@@ -863527,8 +863562,8 @@
         "WELD M10JM"
       ]
     },
-    "WELD M1153": {
-      "course_id": "WELD M1153",
+    "KINE M2039": {
+      "course_id": "KINE M2039",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -863541,8 +863576,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "WLD",
-      "subject_4letter": "WELD",
-      "discipline": "Welding",
+      "subject_4letter": "KINE",
+      "discipline": "Kinesiology",
       "discipline_provisional": null,
       "typical_units": 1.8,
       "confidence": null,
@@ -863572,10 +863607,11 @@
         "WELD M10LI",
         "WELD M10ML",
         "WELD M10XG"
-      ]
+      ],
+      "_misfile_split_from": "WELD M1153"
     },
-    "WELD M1154": {
-      "course_id": "WELD M1154",
+    "KINE M2040": {
+      "course_id": "KINE M2040",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -863588,8 +863624,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "WLD",
-      "subject_4letter": "WELD",
-      "discipline": "Welding",
+      "subject_4letter": "KINE",
+      "discipline": "Kinesiology",
       "discipline_provisional": null,
       "typical_units": 1.8,
       "confidence": null,
@@ -863623,7 +863659,8 @@
         "WELD M10PC",
         "WELD M10PD",
         "WELD M10PE"
-      ]
+      ],
+      "_misfile_split_from": "WELD M1154"
     },
     "WELD M1155": {
       "course_id": "WELD M1155",
@@ -863717,8 +863754,8 @@
         "WELD M10LZ"
       ]
     },
-    "WELD M1157": {
-      "course_id": "WELD M1157",
+    "KINE M2041": {
+      "course_id": "KINE M2041",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -863731,8 +863768,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "WLD",
-      "subject_4letter": "WELD",
-      "discipline": "Welding",
+      "subject_4letter": "KINE",
+      "discipline": "Kinesiology",
       "discipline_provisional": null,
       "typical_units": 1.5,
       "confidence": null,
@@ -863760,7 +863797,8 @@
       "_machine_cluster_members": [
         "WELD M10ME",
         "WELD M10MF"
-      ]
+      ],
+      "_misfile_split_from": "WELD M1157"
     },
     "WELD M1158": {
       "course_id": "WELD M1158",
@@ -863853,8 +863891,8 @@
         "WELD M10NF"
       ]
     },
-    "WELD M1160": {
-      "course_id": "WELD M1160",
+    "KINE M2042": {
+      "course_id": "KINE M2042",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -863867,8 +863905,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "WLD",
-      "subject_4letter": "WELD",
-      "discipline": "Welding",
+      "subject_4letter": "KINE",
+      "discipline": "Kinesiology",
       "discipline_provisional": null,
       "typical_units": 1.0,
       "confidence": null,
@@ -863900,7 +863938,8 @@
         "WELD M10NA",
         "WELD M10NZ",
         "WELD M10QC"
-      ]
+      ],
+      "_misfile_split_from": "WELD M1160"
     },
     "WELD M1161": {
       "course_id": "WELD M1161",
@@ -864551,8 +864590,8 @@
         "WELD M10TD"
       ]
     },
-    "WELD M1175": {
-      "course_id": "WELD M1175",
+    "KINE M2043": {
+      "course_id": "KINE M2043",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -864565,8 +864604,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "WLD",
-      "subject_4letter": "WELD",
-      "discipline": "Welding",
+      "subject_4letter": "KINE",
+      "discipline": "Kinesiology",
       "discipline_provisional": null,
       "typical_units": 2.0,
       "confidence": null,
@@ -864597,10 +864636,11 @@
         "EDUC M10HD",
         "WELD M10LQ",
         "WELD M10TZ"
-      ]
+      ],
+      "_misfile_split_from": "WELD M1175"
     },
-    "WELD M1176": {
-      "course_id": "WELD M1176",
+    "KINE M2044": {
+      "course_id": "KINE M2044",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -864613,8 +864653,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "WLD",
-      "subject_4letter": "WELD",
-      "discipline": "Welding",
+      "subject_4letter": "KINE",
+      "discipline": "Kinesiology",
       "discipline_provisional": null,
       "typical_units": 1.5,
       "confidence": null,
@@ -864642,7 +864682,8 @@
       "_machine_cluster_members": [
         "WELD M10VH",
         "WELD M10VJ"
-      ]
+      ],
+      "_misfile_split_from": "WELD M1176"
     },
     "WELD M1177": {
       "course_id": "WELD M1177",
@@ -867229,6 +867270,84 @@
         "CNST M10HA"
       ],
       "_cluster_moved_from": "CNST M1107"
+    },
+    "AUTO M1322": {
+      "course_id": "AUTO M1322",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Air Conditioning",
+      "common_title_source": "local catalog (representative/modal)",
+      "description": "This course is designed to introduce the theory, application, and troubleshooting techniques for basic air conditioning systems.",
+      "description_source": "inherited from MANU M1016 at the split; review",
+      "subject": "A S T",
+      "subject_4letter": "AUTO",
+      "discipline": "Automotive Technology",
+      "discipline_provisional": "A S T",
+      "typical_units": 3.0,
+      "confidence": 0.85,
+      "corroboration_members": 1,
+      "subject_spread": 1,
+      "source_college_count": 1,
+      "classified_at": null,
+      "classified_by": "kb/_content_remint_apply.py (S850, misfile-split)",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "credit_status": "Credit",
+      "credit_status_mixed": false,
+      "top_code": "0948.00",
+      "noncredit_category": null,
+      "top_code_mixed": false,
+      "top_code_distribution": {
+        "0948.00": 1
+      },
+      "noncredit_category_mixed": false,
+      "noncredit_category_distribution": null,
+      "discipline_source": "top_code",
+      "discipline_confidence": 0.5,
+      "discipline_inferred_at": "2026-05-22",
+      "cte": true,
+      "_notes": "split from MANU M1016 by discipline (S850, the split list)",
+      "_misfile_split_part_from": "MANU M1016"
+    },
+    "HVAC M1126": {
+      "course_id": "HVAC M1126",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Air Conditioning",
+      "common_title_source": "local catalog (representative/modal)",
+      "description": "This course is designed to introduce the theory, application, and troubleshooting techniques for basic air conditioning systems.",
+      "description_source": "inherited from MANU M1016 at the split; review",
+      "subject": "MET",
+      "subject_4letter": "HVAC",
+      "discipline": "Air Conditioning, Refrigeration, Heating",
+      "discipline_provisional": "MET",
+      "typical_units": 3.0,
+      "confidence": 0.85,
+      "corroboration_members": 1,
+      "subject_spread": 1,
+      "source_college_count": 1,
+      "classified_at": null,
+      "classified_by": "kb/_content_remint_apply.py (S850, misfile-split)",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "credit_status": "Credit",
+      "credit_status_mixed": false,
+      "top_code": "0946.00",
+      "noncredit_category": null,
+      "top_code_mixed": false,
+      "top_code_distribution": {
+        "0946.00": 1
+      },
+      "noncredit_category_mixed": false,
+      "noncredit_category_distribution": null,
+      "discipline_source": "top_code",
+      "discipline_confidence": 0.5,
+      "discipline_inferred_at": "2026-05-22",
+      "cte": true,
+      "_notes": "split from MANU M1016 by discipline (S850, the split list)",
+      "_misfile_split_part_from": "MANU M1016"
     }
   },
   "_subj4_remint_applied_at": "2026-05-23T19:22:06Z",

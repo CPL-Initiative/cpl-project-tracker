@@ -1,0 +1,968 @@
+[
+{
+"course_id": "AGPS M1093",
+"field": "merge_into",
+"value": "FDNT M1014",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "AGPS M10DI",
+"field": "merge_into",
+"value": "POLS M1090",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARHI M10AA",
+"field": "merge_into",
+"value": "ARTH M1620",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTH M1035",
+"field": "unified_title",
+"value": "Dances of the African Diaspora 1",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTH M10AJ",
+"field": "merge_into",
+"value": "ARTS M1011",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTH M10AN",
+"field": "merge_into",
+"value": "ARTS M1011",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTH M10AT",
+"field": "merge_into",
+"value": "ARTH M1035",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTH M10CC",
+"field": "merge_into",
+"value": "ARTH M1620",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTH M1620",
+"field": "unified_title",
+"value": "Introduction to Chicanx/Latinx Music in the U.S.",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTS M1011",
+"field": "unified_title",
+"value": "Interpretation of 20TH Century Piano Music",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTS M1075",
+"field": "unified_title",
+"value": "Race and Ethnicity in American Music",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTS M10BM",
+"field": "merge_into",
+"value": "ARTS M1520",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTS M10RJ",
+"field": "merge_into",
+"value": "ARTS M1604",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTS M10RR",
+"field": "merge_into",
+"value": "ARTH M1620",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTS M1520",
+"field": "unified_title",
+"value": "History of Theatre: 18TH Century to Present",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTS M1604",
+"field": "unified_title",
+"value": "Dance History-Twentieth Century",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ATHL M10PQ",
+"field": "merge_into",
+"value": "ETHS M1251",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AUTB M10DO",
+"field": "merge_into",
+"value": "HVAC M1002",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AUTO M10RP",
+"field": "merge_into",
+"value": "HVAC M1002",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AUTO M10RQ",
+"field": "merge_into",
+"value": "HVAC M1002",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AUTO M10RR",
+"field": "merge_into",
+"value": "HVAC M1002",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AUTO M11EQ",
+"field": "merge_into",
+"value": "HVAC M1002",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "CHEM M1088",
+"field": "unified_title",
+"value": "Introduction to Physics for Scientists and Engineers",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "DANC M1012",
+"field": "merge_into",
+"value": "ARTS M1011",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "DANC M10DJ",
+"field": "merge_into",
+"value": "ARTS M1011",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "DANC M10IH",
+"field": "merge_into",
+"value": "ARTH M1035",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "DANC M10KB",
+"field": "merge_into",
+"value": "MUSI M1586",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "DANC M10KC",
+"field": "merge_into",
+"value": "MUSI M1586",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "DANC M10UO",
+"field": "merge_into",
+"value": "ARTS M1604",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "EDUC M1053",
+"field": "unified_title",
+"value": "Adapted Weight Training and Recreational Activities",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "EDUC M1056",
+"field": "unified_title",
+"value": "Advanced Theory of Soccer",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "EDUC M1058",
+"field": "unified_title",
+"value": "Alpine Skiing: Intermediate",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "EDUC M1062",
+"field": "unified_title",
+"value": "Intermediate Backcountry Ski and Snowboard",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "EDUC M10AI",
+"field": "merge_into",
+"value": "EDUC M1053",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "EDUC M10AY",
+"field": "merge_into",
+"value": "EDUC M1056",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "EDUC M10BO",
+"field": "merge_into",
+"value": "EDUC M1058",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "EDUC M10CG",
+"field": "merge_into",
+"value": "EDUC M1062",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "EDUC M10CH",
+"field": "merge_into",
+"value": "EDUC M1062",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "EDUC M10HD",
+"field": "merge_into",
+"value": "WELD M1175",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ELEC M1097",
+"field": "unified_title",
+"value": "Apprentice Plumbers, HVAC/Refrigeration, Fourth Semester",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ELEC M1098",
+"field": "unified_title",
+"value": "Apprentice Plumbers, HVAC/Refrigeration, Seventh Semester",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ELEC M1099",
+"field": "unified_title",
+"value": "Apprentice Plumbers, HVAC/Refrigeration, Third Semester",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ELEC M10DU",
+"field": "merge_into",
+"value": "ELEC M1097",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ELEC M10DX",
+"field": "merge_into",
+"value": "ELEC M1098",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ELEC M10DY",
+"field": "merge_into",
+"value": "ELEC M1098",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ELEC M10EA",
+"field": "merge_into",
+"value": "ELEC M1098",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ELEC M10EB",
+"field": "merge_into",
+"value": "ELEC M1099",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ELEC M9054",
+"field": "unified_title",
+"value": "English as a Second Language, Level 2A",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ELEC M9058",
+"field": "unified_title",
+"value": "CAHSEE English Preparation",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ELEC M90AF",
+"field": "merge_into",
+"value": "ELEC M9054",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ELEC M90AG",
+"field": "merge_into",
+"value": "ELEC M9054",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ELEC M90BH",
+"field": "merge_into",
+"value": "ELEC M9058",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ELEC M90CC",
+"field": "merge_into",
+"value": "ELEC M9058",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ELEC M90CD",
+"field": "merge_into",
+"value": "ELEC M9058",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ESLN M90AS",
+"field": "merge_into",
+"value": "ELEC M9054",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ESOL M90GB",
+"field": "merge_into",
+"value": "ELEC M9054",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ETHS M10BY",
+"field": "merge_into",
+"value": "ETHS M1249",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ETHS M10CD",
+"field": "merge_into",
+"value": "ETHS M1250",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "ETHS M10CE",
+"field": "merge_into",
+"value": "ETHS M1251",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ETHS M10LK",
+"field": "merge_into",
+"value": "ETHS M1272",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "ETHS M10TE",
+"field": "merge_into",
+"value": "ETHS M1284",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "ETHS M10TT",
+"field": "merge_into",
+"value": "ETHS M1251",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ETHS M1100",
+"field": "merge_into",
+"value": "ARTS M1075",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ETHS M1249",
+"field": "unified_title",
+"value": "Advanced Springboard Diving",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ETHS M1250",
+"field": "unified_title",
+"value": "Trail Hiking - Advanced",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "ETHS M1251",
+"field": "unified_title",
+"value": "Advanced Techniques and Strategies of Intercollegiate Lacrosse",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ETHS M1272",
+"field": "unified_title",
+"value": "Beginning Trail Hiking",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "ETHS M1284",
+"field": "unified_title",
+"value": "Trail Hiking - Intermediate",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "FASH M10HE",
+"field": "merge_into",
+"value": "FASH M1136",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "FASH M1136",
+"field": "unified_title",
+"value": "The Food System and Career Opportunities",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "FDNT M1014",
+"field": "unified_title",
+"value": "Fertilizers and Plant Nutrition",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "FDNT M10EL",
+"field": "merge_into",
+"value": "FASH M1136",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "FIRE M11DV",
+"field": "merge_into",
+"value": "MATH M1350",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "GEOG M10CK",
+"field": "merge_into",
+"value": "HIST M1128",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HIST M1128",
+"field": "unified_title",
+"value": "Field Geography - Northern California",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HVAC M1002",
+"field": "unified_title",
+"value": "Automotive Paint Three Stage and Custom Painting Troubleshooting",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HVAC M10IT",
+"field": "merge_into",
+"value": "ELEC M1097",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HVAC M10IV",
+"field": "merge_into",
+"value": "ELEC M1098",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HVAC M10IW",
+"field": "merge_into",
+"value": "ELEC M1098",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HVAC M10IY",
+"field": "merge_into",
+"value": "ELEC M1098",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HVAC M10IZ",
+"field": "merge_into",
+"value": "ELEC M1099",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "IDST M90EO",
+"field": "merge_into",
+"value": "ELEC M9054",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M10HW",
+"field": "merge_into",
+"value": "HVAC M1002",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M10HX",
+"field": "merge_into",
+"value": "HVAC M1002",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "KINE M10PN",
+"field": "merge_into",
+"value": "ETHS M1250",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "KINE M10QQ",
+"field": "merge_into",
+"value": "EDUC M1056",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "KINE M11VE",
+"field": "merge_into",
+"value": "ETHS M1272",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "KINE M11WB",
+"field": "merge_into",
+"value": "WELD M1160",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "KINE M12WU",
+"field": "merge_into",
+"value": "ETHS M1249",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "KINE M13QW",
+"field": "merge_into",
+"value": "ETHS M1284",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "KINE M13RJ",
+"field": "merge_into",
+"value": "WELD M1160",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "MATH M11AL",
+"field": "merge_into",
+"value": "MATH M1350",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "MATH M1350",
+"field": "unified_title",
+"value": "Visual Effects for Film, Television and Gaming",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "MUSI M10DV",
+"field": "merge_into",
+"value": "ARTS M1011",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "MUSI M10DX",
+"field": "merge_into",
+"value": "ARTS M1011",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "MUSI M10DY",
+"field": "merge_into",
+"value": "ARTS M1011",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "MUSI M10NI",
+"field": "merge_into",
+"value": "MUSI M1586",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "MUSI M10NN",
+"field": "merge_into",
+"value": "MUSI M1586",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "MUSI M10OR",
+"field": "merge_into",
+"value": "MUSI M1586",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "MUSI M11EM",
+"field": "merge_into",
+"value": "ARTH M1620",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "MUSI M1586",
+"field": "unified_title",
+"value": "Spring Applied Dance Choreography Masterclass",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "PEDS M10AC",
+"field": "merge_into",
+"value": "EDUC M1053",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "PHOT M10BC",
+"field": "merge_into",
+"value": "ARTS M1011",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "PHSC M10EL",
+"field": "merge_into",
+"value": "CHEM M1088",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "PHYS M10EQ",
+"field": "merge_into",
+"value": "CHEM M1088",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "PHYS M10ER",
+"field": "merge_into",
+"value": "CHEM M1088",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "PHYS M10ES",
+"field": "merge_into",
+"value": "CHEM M1088",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "PLMB M10AT",
+"field": "merge_into",
+"value": "ELEC M1097",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "PLMB M10AV",
+"field": "merge_into",
+"value": "ELEC M1098",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "PLMB M10AW",
+"field": "merge_into",
+"value": "ELEC M1098",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "PLMB M10AY",
+"field": "merge_into",
+"value": "ELEC M1098",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "PLMB M10AZ",
+"field": "merge_into",
+"value": "ELEC M1099",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "POLS M1090",
+"field": "unified_title",
+"value": "Field and Vegetable Crops",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "POLS M10DP",
+"field": "merge_into",
+"value": "POLS M1090",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "POLS M10DQ",
+"field": "merge_into",
+"value": "POLS M1090",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "SPAN M90AG",
+"field": "merge_into",
+"value": "ELEC M9054",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "THTR M10BT",
+"field": "merge_into",
+"value": "ARTS M1520",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "THTR M10DC",
+"field": "merge_into",
+"value": "ARTS M1011",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "THTR M11JR",
+"field": "merge_into",
+"value": "ARTS M1075",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10AF",
+"field": "merge_into",
+"value": "WELD M1124",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10AG",
+"field": "merge_into",
+"value": "WELD M1124",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10BC",
+"field": "merge_into",
+"value": "WELD M1136",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10BG",
+"field": "merge_into",
+"value": "WELD M1136",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10CN",
+"field": "merge_into",
+"value": "WELD M1136",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10EA",
+"field": "merge_into",
+"value": "WELD M1132",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10FD",
+"field": "merge_into",
+"value": "WELD M1136",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10FN",
+"field": "merge_into",
+"value": "EDUC M1058",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "WELD M10FS",
+"field": "merge_into",
+"value": "WELD M1139",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10FU",
+"field": "merge_into",
+"value": "WELD M1139",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10LC",
+"field": "merge_into",
+"value": "WELD M1153",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10LE",
+"field": "merge_into",
+"value": "WELD M1154",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10LF",
+"field": "merge_into",
+"value": "WELD M1154",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10LG",
+"field": "merge_into",
+"value": "WELD M1154",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10LI",
+"field": "merge_into",
+"value": "WELD M1153",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10LQ",
+"field": "merge_into",
+"value": "WELD M1175",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10ME",
+"field": "merge_into",
+"value": "WELD M1157",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10MF",
+"field": "merge_into",
+"value": "WELD M1157",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10MG",
+"field": "merge_into",
+"value": "WELD M1132",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10ML",
+"field": "merge_into",
+"value": "WELD M1153",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10NA",
+"field": "merge_into",
+"value": "WELD M1160",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10NZ",
+"field": "merge_into",
+"value": "WELD M1160",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10PB",
+"field": "merge_into",
+"value": "WELD M1154",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10PC",
+"field": "merge_into",
+"value": "WELD M1154",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10PD",
+"field": "merge_into",
+"value": "WELD M1154",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10PE",
+"field": "merge_into",
+"value": "WELD M1154",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10QC",
+"field": "merge_into",
+"value": "WELD M1160",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10TZ",
+"field": "merge_into",
+"value": "WELD M1175",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10VH",
+"field": "merge_into",
+"value": "WELD M1176",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10VI",
+"field": "merge_into",
+"value": "WELD M1139",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10VJ",
+"field": "merge_into",
+"value": "WELD M1176",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10XG",
+"field": "merge_into",
+"value": "WELD M1153",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M1124",
+"field": "unified_title",
+"value": "PSIA or AASI Level 1 Exam Prep",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M1132",
+"field": "unified_title",
+"value": "Backcountry Skiing and Snowboarding: Advanced",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M1136",
+"field": "unified_title",
+"value": "Avalanche: AIARE Companion Rescue",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M1139",
+"field": "unified_title",
+"value": "AMGA Single Pitch Instructor Assessment",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M1153",
+"field": "unified_title",
+"value": "Partner Rescue: Base Site (Bay Area)",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M1154",
+"field": "unified_title",
+"value": "Rock Climbing: Multi-Pitch Systems (Bay Area)",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M1157",
+"field": "unified_title",
+"value": "Backcountry Skiing and Snowboarding: Beginning",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M1160",
+"field": "unified_title",
+"value": "Sea Kayaking: Beginning",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M1175",
+"field": "unified_title",
+"value": "Intermediate Whitewater Raft Guide",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M1176",
+"field": "unified_title",
+"value": "Ski or Snowboard Instructor Intermediate",
+"reviewer_email": "automerge-titlelane-v1@bot"
+}
+]

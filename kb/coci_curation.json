@@ -2,7 +2,7 @@
   "_about": "Human curation overlay for the COCI staging KB. Git-canonical and reviewable. Synced from the Supabase kb_curation table by kb/_apply_curation.py, then applied on top of the AI-drafted coci_* files by excel_to_dashboard.py (export_unified_courses) so curation is regen-safe. Keyed by course_id (M-ID / UC cluster / C-ID). Does NOT touch curated common_courses.json / course_crosswalk.json.",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
   "_synced_at": "2026-12-20T07:12:28Z",
-  "count": 31304,
+  "count": 31276,
   "curations": {
     "ACCT M1110": {
       "cross_listed_disciplines": "Business",
@@ -1546,8 +1546,18 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "AGPS M1034": {
+      "unified_title": "Fertilizers and Plant Nutrition",
+      "reviewed_by": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "AGPS M1090": {
+      "unified_title": "Field and Vegetable Crops",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
     "AGPS M1093": {
-      "merge_into": "FDNT M1014",
+      "merge_into": "AGPS M1034",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -1632,7 +1642,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGPS M10DI": {
-      "merge_into": "POLS M1090",
+      "merge_into": "AGPS M1090",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -4667,7 +4677,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ARHI M10AA": {
-      "merge_into": "ARTH M1620",
+      "merge_into": "ARTH M10CC",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -5030,11 +5040,6 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
-    "ARTH M1035": {
-      "unified_title": "Dances of the African Diaspora 1",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "ARTH M1036": {
       "unified_title": "Architectural History and Theory - 1850 to Present",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -5106,11 +5111,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "ARTH M10AT": {
-      "merge_into": "ARTH M1035",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "ARTH M10AU": {
       "merge_into": "ARTS M1666",
       "reviewed_by": "map@rccd.edu",
@@ -5155,11 +5155,6 @@
       "merge_into": "ARTS M1104",
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-06-12T21:44:26.749577+00:00"
-    },
-    "ARTH M10CC": {
-      "merge_into": "ARTH M1620",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ARTH M10CI": {
       "merge_into": "ARTH M1139",
@@ -5293,11 +5288,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "ARTH M1620": {
-      "unified_title": "Introduction to Chicanx/Latinx Music in the U.S.",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "ARTS M1002": {
       "unified_title": "Fiber Sculpture 1",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -5317,11 +5307,6 @@
       "unified_title": "Digital Photography 2",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
-    "ARTS M1011": {
-      "unified_title": "Interpretation of 20TH Century Piano Music",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ARTS M1017": {
       "unified_title": "3D Animation and Modeling",
@@ -5464,11 +5449,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "ARTS M1075": {
-      "unified_title": "Race and Ethnicity in American Music",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "ARTS M1076": {
       "merge_into": "ARTH M1005",
       "reviewed_by": "map@rccd.edu",
@@ -5548,11 +5528,6 @@
       "merge_into": "ARTH M1022",
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-05-29T20:44:46.536545+00:00"
-    },
-    "ARTS M10BM": {
-      "merge_into": "ARTS M1520",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ARTS M10BP": {
       "merge_into": "ARTH M1521",
@@ -6256,11 +6231,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "ARTS M10RJ": {
-      "merge_into": "ARTS M1604",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "ARTS M10RK": {
       "merge_into": "ARTS M1574",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -6272,7 +6242,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ARTS M10RR": {
-      "merge_into": "ARTH M1620",
+      "merge_into": "ARTH M10CC",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -9370,11 +9340,6 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
-    "ARTS M1520": {
-      "unified_title": "History of Theatre: 18TH Century to Present",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "ARTS M1522": {
       "unified_title": "Oil/Acrylic Painting: Advanced 2",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -9762,11 +9727,6 @@
     },
     "ARTS M1603": {
       "unified_title": "Properties Workshop: Mold Making and Casting",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "ARTS M1604": {
-      "unified_title": "Dance History-Twentieth Century",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -11722,7 +11682,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ATHL M10PQ": {
-      "merge_into": "ETHS M1251",
+      "merge_into": "ATHL M1458",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -14280,6 +14240,11 @@
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00",
       "unified_title": "Intercollegiate Tennis (W)"
     },
+    "ATHL M1458": {
+      "unified_title": "Advanced Techniques and Strategies of Intercollegiate Lacrosse",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
     "ATHL M14AT": {
       "merge_into": "KINE M1374",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -14752,11 +14717,6 @@
       "merge_into": "AUTB M1048",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
-    "AUTB M10DO": {
-      "merge_into": "HVAC M1002",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AUTB M10DR": {
       "merge_into": "AUTB M1069",
@@ -16395,17 +16355,17 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AUTO M10RP": {
-      "merge_into": "HVAC M1002",
+      "merge_into": "AUTB M10DO",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AUTO M10RQ": {
-      "merge_into": "HVAC M1002",
+      "merge_into": "AUTB M10DO",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AUTO M10RR": {
-      "merge_into": "HVAC M1002",
+      "merge_into": "AUTB M10DO",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -17383,7 +17343,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AUTO M11EQ": {
-      "merge_into": "HVAC M1002",
+      "merge_into": "AUTB M10DO",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -32389,11 +32349,6 @@
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-06-12T21:45:31.929839+00:00"
     },
-    "CHEM M1088": {
-      "unified_title": "Introduction to Physics for Scientists and Engineers",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "CHEM M1089": {
       "unified_title": "Problem Solving and Technology for Physics 143",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -46803,11 +46758,6 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
-    "DANC M1012": {
-      "merge_into": "ARTS M1011",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "DANC M1015": {
       "unified_title": "Modern Dance 3",
       "reviewed_by": "automerge-v1@bot",
@@ -47258,7 +47208,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DANC M10DJ": {
-      "merge_into": "ARTS M1011",
+      "merge_into": "DANC M1012",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -47423,7 +47373,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DANC M10IH": {
-      "merge_into": "ARTH M1035",
+      "merge_into": "DANC M1516",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -47511,12 +47461,12 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "DANC M10KB": {
-      "merge_into": "MUSI M1586",
+      "merge_into": "DANC M1586",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DANC M10KC": {
-      "merge_into": "MUSI M1586",
+      "merge_into": "DANC M1586",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -48026,7 +47976,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DANC M10UO": {
-      "merge_into": "ARTS M1604",
+      "merge_into": "DANC M1604",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -50314,8 +50264,23 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "DANC M1516": {
+      "unified_title": "Dances of the African Diaspora 1",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "DANC M1586": {
+      "unified_title": "Spring Applied Dance Choreography Masterclass",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
     "DANC M1592": {
       "unified_title": "Street Jazz (Beginning Hip Hop) Teaching Assistant",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "DANC M1604": {
+      "unified_title": "Dance History-Twentieth Century",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -53734,11 +53699,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "EDUC M1053": {
-      "unified_title": "Adapted Weight Training and Recreational Activities",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "EDUC M1054": {
       "unified_title": "Outdoor & Adventure Activities",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -53749,20 +53709,10 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "EDUC M1056": {
-      "unified_title": "Advanced Theory of Soccer",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
     "EDUC M1057": {
       "unified_title": "Advanced Spring Spirit Training",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "EDUC M1058": {
-      "unified_title": "Alpine Skiing: Intermediate",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "EDUC M1059": {
       "unified_title": "AMGA Climbing Wall Instructor",
@@ -53771,11 +53721,6 @@
     },
     "EDUC M1061": {
       "unified_title": "Mathematical Reasoning for Liberal Arts",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "EDUC M1062": {
-      "unified_title": "Intermediate Backcountry Ski and Snowboard",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -53824,11 +53769,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "EDUC M10AI": {
-      "merge_into": "EDUC M1053",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "EDUC M10AR": {
       "merge_into": "KINE M1277",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -53855,7 +53795,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "EDUC M10AY": {
-      "merge_into": "EDUC M1056",
+      "merge_into": "KINE M2026",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -53875,7 +53815,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "EDUC M10BO": {
-      "merge_into": "EDUC M1058",
+      "merge_into": "KINE M2027",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -53885,12 +53825,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "EDUC M10CG": {
-      "merge_into": "EDUC M1062",
+      "merge_into": "KINE M2028",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "EDUC M10CH": {
-      "merge_into": "EDUC M1062",
+      "merge_into": "KINE M2028",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -54080,7 +54020,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "EDUC M10HD": {
-      "merge_into": "WELD M1175",
+      "merge_into": "KINE M2043",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -55007,21 +54947,6 @@
       "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
       "unified_title": "Advanced Motor Controls, Variable Frequency Drives, Programmable Logic Controls"
     },
-    "ELEC M1097": {
-      "unified_title": "Apprentice Plumbers, HVAC/Refrigeration, Fourth Semester",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "ELEC M1098": {
-      "unified_title": "Apprentice Plumbers, HVAC/Refrigeration, Seventh Semester",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "ELEC M1099": {
-      "unified_title": "Apprentice Plumbers, HVAC/Refrigeration, Third Semester",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "ELEC M10AD": {
       "merge_into": "ELEC M1011",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -55182,11 +55107,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "ELEC M10DU": {
-      "merge_into": "ELEC M1097",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "ELEC M10DV": {
       "merge_into": "ELEC M1054",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -55197,13 +55117,8 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "ELEC M10DX": {
-      "merge_into": "ELEC M1098",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "ELEC M10DY": {
-      "merge_into": "ELEC M1098",
+      "merge_into": "ELEC M10DX",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -55213,12 +55128,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELEC M10EA": {
-      "merge_into": "ELEC M1098",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "ELEC M10EB": {
-      "merge_into": "ELEC M1099",
+      "merge_into": "ELEC M10DX",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -55443,11 +55353,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "ELEC M9054": {
-      "unified_title": "English as a Second Language, Level 2A",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "ELEC M9055": {
       "unified_title": "IW Architectural 3",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -55462,11 +55367,6 @@
       "unified_title": "Basic Skills (Rancho)",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
-    "ELEC M9058": {
-      "unified_title": "CAHSEE English Preparation",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELEC M9059": {
       "unified_title": "Job Planning for Painting/Coating/Decorating Trades",
@@ -55483,13 +55383,8 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "ELEC M90AF": {
-      "merge_into": "ELEC M9054",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "ELEC M90AG": {
-      "merge_into": "ELEC M9054",
+      "merge_into": "SPAN M90AG",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -55523,11 +55418,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "ELEC M90BH": {
-      "merge_into": "ELEC M9058",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "ELEC M90BN": {
       "merge_into": "ELEC M9057",
       "reviewed_by": "automerge-v1@bot",
@@ -55539,12 +55429,12 @@
       "reviewed_at": "2026-06-12T20:00:22.108224+00:00"
     },
     "ELEC M90CC": {
-      "merge_into": "ELEC M9058",
+      "merge_into": "ENGL M9058",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELEC M90CD": {
-      "merge_into": "ELEC M9058",
+      "merge_into": "MATH M90LO",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -60895,6 +60785,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "ENGL M9058": {
+      "unified_title": "CAHSEE English Preparation",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
     "ENGL M90AE": {
       "merge_into": "ENGL M9043",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -63283,6 +63178,11 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "ESLN M9054": {
+      "unified_title": "English as a Second Language, Level 2A",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
     "ESLN M9062": {
       "unified_title": "Intermediate English as a Second Language (ESL) - High",
       "reviewed_by": "automerge-v1@bot",
@@ -63379,7 +63279,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ESLN M90AS": {
-      "merge_into": "ELEC M9054",
+      "merge_into": "ESLN M9054",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -69802,7 +69702,7 @@
       "reviewed_at": "2026-08-24T13:41:21.277665+00:00"
     },
     "ESOL M90GB": {
-      "merge_into": "ELEC M9054",
+      "merge_into": "ESLN M9054",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -76134,7 +76034,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ETHS M10BY": {
-      "merge_into": "ETHS M1249",
+      "merge_into": "KINE M2029",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -76149,12 +76049,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ETHS M10CD": {
-      "merge_into": "ETHS M1250",
+      "merge_into": "KINE M2030",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ETHS M10CE": {
-      "merge_into": "ETHS M1251",
+      "merge_into": "ATHL M1458",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -76706,7 +76606,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ETHS M10LK": {
-      "merge_into": "ETHS M1272",
+      "merge_into": "KINE M2031",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -77109,7 +77009,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ETHS M10TE": {
-      "merge_into": "ETHS M1284",
+      "merge_into": "KINE M2032",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -77142,7 +77042,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ETHS M10TT": {
-      "merge_into": "ETHS M1251",
+      "merge_into": "ATHL M1458",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -77208,11 +77108,6 @@
     },
     "ETHS M10UO": {
       "merge_into": "POLS M1075",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "ETHS M1100": {
-      "merge_into": "ARTS M1075",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -77558,21 +77453,6 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
-    "ETHS M1249": {
-      "unified_title": "Advanced Springboard Diving",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "ETHS M1250": {
-      "unified_title": "Trail Hiking - Advanced",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
-    "ETHS M1251": {
-      "unified_title": "Advanced Techniques and Strategies of Intercollegiate Lacrosse",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "ETHS M1253": {
       "unified_title": "US Legislation and the Black/African American Experience",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -77654,11 +77534,6 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
-    "ETHS M1272": {
-      "unified_title": "Beginning Trail Hiking",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
     "ETHS M1274": {
       "unified_title": "Black Politics: Social and Racial Justice Movements",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -77694,11 +77569,6 @@
       "unified_title": "Introduction to Gender, Sexuality, and Politics",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "ETHS M1284": {
-      "unified_title": "Trail Hiking - Intermediate",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ETHS M1285": {
       "unified_title": "History of Racism in the United States",
@@ -78383,11 +78253,6 @@
       "merge_into": "FASH M1119",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
-    "FASH M10HE": {
-      "merge_into": "FASH M1136",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FASH M10HI": {
       "merge_into": "FASH M1120",
@@ -79129,11 +78994,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "FASH M1136": {
-      "unified_title": "The Food System and Career Opportunities",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "FASH M9006": {
       "unified_title": "Sewn Product Construction 1",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -79859,11 +79719,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "FDNT M1014": {
-      "unified_title": "Fertilizers and Plant Nutrition",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
     "FDNT M1015": {
       "unified_title": "Nutrition in Food Service",
       "reviewed_by": "automerge-v1@bot",
@@ -80142,7 +79997,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FDNT M10EL": {
-      "merge_into": "FASH M1136",
+      "merge_into": "FDNT M1136",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -80208,6 +80063,11 @@
       "merge_into": "FDNT M1046",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "FDNT M1136": {
+      "unified_title": "The Food System and Career Opportunities",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FDNT M1243": {
       "discipline": "Nutritional Science/Dietetics",
@@ -82946,11 +82806,6 @@
     },
     "FIRE M11DU": {
       "merge_into": "FIRE M1300",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "FIRE M11DV": {
-      "merge_into": "MATH M1350",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -87017,11 +86872,6 @@
     },
     "GEOG M10CD": {
       "merge_into": "GEOG M1105",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "GEOG M10CK": {
-      "merge_into": "HIST M1128",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -91387,11 +91237,6 @@
     },
     "HIST M1127": {
       "unified_title": "History of California and the Pacific Coast",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "HIST M1128": {
-      "unified_title": "Field Geography - Northern California",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -97428,11 +97273,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "HVAC M1002": {
-      "unified_title": "Automotive Paint Three Stage and Custom Painting Troubleshooting",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "HVAC M1003": {
       "merge_into": "HVAC M1004",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -97864,7 +97704,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HVAC M10IT": {
-      "merge_into": "ELEC M1097",
+      "merge_into": "PLMB M1097",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -97874,12 +97714,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HVAC M10IV": {
-      "merge_into": "ELEC M1098",
+      "merge_into": "PLMB M1098",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HVAC M10IW": {
-      "merge_into": "ELEC M1098",
+      "merge_into": "PLMB M1098",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -97889,12 +97729,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HVAC M10IY": {
-      "merge_into": "ELEC M1098",
+      "merge_into": "PLMB M1098",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HVAC M10IZ": {
-      "merge_into": "ELEC M1099",
+      "merge_into": "PLMB M1099",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -100014,7 +99854,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "IDST M90EO": {
-      "merge_into": "ELEC M9054",
+      "merge_into": "ENGL M90FU",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -102097,12 +101937,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M10HW": {
-      "merge_into": "HVAC M1002",
+      "merge_into": "AUTB M10DO",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M10HX": {
-      "merge_into": "HVAC M1002",
+      "merge_into": "AUTB M10DO",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -111283,7 +111123,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M10PN": {
-      "merge_into": "ETHS M1250",
+      "merge_into": "KINE M2030",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -111363,7 +111203,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "KINE M10QQ": {
-      "merge_into": "EDUC M1056",
+      "merge_into": "KINE M2026",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -113257,7 +113097,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M11VE": {
-      "merge_into": "ETHS M1272",
+      "merge_into": "KINE M2031",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -113307,7 +113147,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "KINE M11WB": {
-      "merge_into": "WELD M1160",
+      "merge_into": "KINE M2042",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -114975,7 +114815,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M12WU": {
-      "merge_into": "ETHS M1249",
+      "merge_into": "KINE M2029",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -116236,7 +116076,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M13QW": {
-      "merge_into": "ETHS M1284",
+      "merge_into": "KINE M2032",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -116271,7 +116111,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M13RJ": {
-      "merge_into": "WELD M1160",
+      "merge_into": "KINE M2042",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -119053,6 +118893,91 @@
       "unified_title": "Physical Education in the Elementary School",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "KINE M2026": {
+      "unified_title": "Advanced Theory of Soccer",
+      "reviewed_by": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "KINE M2027": {
+      "unified_title": "Alpine Skiing: Intermediate",
+      "reviewed_by": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "KINE M2028": {
+      "unified_title": "Intermediate Backcountry Ski and Snowboard",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "KINE M2029": {
+      "unified_title": "Advanced Springboard Diving",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "KINE M2030": {
+      "unified_title": "Trail Hiking - Advanced",
+      "reviewed_by": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "KINE M2031": {
+      "unified_title": "Beginning Trail Hiking",
+      "reviewed_by": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "KINE M2032": {
+      "unified_title": "Trail Hiking - Intermediate",
+      "reviewed_by": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "KINE M2035": {
+      "unified_title": "PSIA or AASI Level 1 Exam Prep",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "KINE M2036": {
+      "unified_title": "Backcountry Skiing and Snowboarding: Advanced",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "KINE M2037": {
+      "unified_title": "Avalanche: AIARE Companion Rescue",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "KINE M2038": {
+      "unified_title": "AMGA Single Pitch Instructor Assessment",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "KINE M2039": {
+      "unified_title": "Partner Rescue: Base Site (Bay Area)",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "KINE M2040": {
+      "unified_title": "Rock Climbing: Multi-Pitch Systems (Bay Area)",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "KINE M2041": {
+      "unified_title": "Backcountry Skiing and Snowboarding: Beginning",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "KINE M2042": {
+      "unified_title": "Sea Kayaking: Beginning",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "KINE M2043": {
+      "unified_title": "Intermediate Whitewater Raft Guide",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "KINE M2044": {
+      "unified_title": "Ski or Snowboard Instructor Intermediate",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M9001": {
       "discipline": "Health",
@@ -123350,7 +123275,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MATH M11AL": {
-      "merge_into": "MATH M1350",
+      "merge_into": "MULT M1350",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -124154,11 +124079,6 @@
     },
     "MATH M1349": {
       "unified_title": "Mathematics for Democracy Workshop",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "MATH M1350": {
-      "unified_title": "Visual Effects for Film, Television and Gaming",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -126908,6 +126828,11 @@
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00",
       "unified_title": "Web Design 2"
     },
+    "MULT M1350": {
+      "unified_title": "Visual Effects for Film, Television and Gaming",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
     "MULT M1408": {
       "discipline": "Multimedia",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
@@ -127580,23 +127505,18 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "MUSI M10DV": {
-      "merge_into": "ARTS M1011",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "MUSI M10DW": {
       "merge_into": "MUSI M1568",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MUSI M10DX": {
-      "merge_into": "ARTS M1011",
+      "merge_into": "MUSI M10DV",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MUSI M10DY": {
-      "merge_into": "ARTS M1011",
+      "merge_into": "MUSI M10DV",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -127847,13 +127767,8 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "MUSI M10NI": {
-      "merge_into": "MUSI M1586",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "MUSI M10NN": {
-      "merge_into": "MUSI M1586",
+      "merge_into": "MUSI M10NI",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -127868,7 +127783,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MUSI M10OR": {
-      "merge_into": "MUSI M1586",
+      "merge_into": "MUSI M10NI",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -128669,7 +128584,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MUSI M11EM": {
-      "merge_into": "ARTH M1620",
+      "merge_into": "MUSI M1652",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -130576,11 +130491,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "MUSI M1586": {
-      "unified_title": "Spring Applied Dance Choreography Masterclass",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "MUSI M1587": {
       "unified_title": "Applied Music - Individual Private Study",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -130902,6 +130812,11 @@
       "discipline": "Music",
       "reviewed_by": "mismint-s113@bot",
       "reviewed_at": "2026-07-13T20:02:39.232841+00:00"
+    },
+    "MUSI M1652": {
+      "unified_title": "Introduction to Chicanx/Latinx Music in the U.S.",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MUSI M9004": {
       "unified_title": "Beginning Adult Piano/Keyboard",
@@ -137018,8 +136933,13 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "PEDS M1053": {
+      "unified_title": "Adapted Weight Training and Recreational Activities",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
     "PEDS M10AC": {
-      "merge_into": "EDUC M1053",
+      "merge_into": "PEDS M1053",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -138290,11 +138210,6 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
-    "PHOT M10BC": {
-      "merge_into": "ARTS M1011",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "PHOT M10BD": {
       "merge_into": "PHOT M1124",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -139544,7 +139459,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PHSC M10EL": {
-      "merge_into": "CHEM M1088",
+      "merge_into": "PHYS M10EQ",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -139894,18 +139809,13 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "PHYS M10EQ": {
-      "merge_into": "CHEM M1088",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "PHYS M10ER": {
-      "merge_into": "CHEM M1088",
+      "merge_into": "PHYS M10EQ",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PHYS M10ES": {
-      "merge_into": "CHEM M1088",
+      "merge_into": "PHYS M10EQ",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -140005,6 +139915,21 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "PLMB M1097": {
+      "unified_title": "Apprentice Plumbers, HVAC/Refrigeration, Fourth Semester",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "PLMB M1098": {
+      "unified_title": "Apprentice Plumbers, HVAC/Refrigeration, Seventh Semester",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "PLMB M1099": {
+      "unified_title": "Apprentice Plumbers, HVAC/Refrigeration, Third Semester",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
     "PLMB M10AC": {
       "merge_into": "CNST M1030",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -140051,7 +139976,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PLMB M10AT": {
-      "merge_into": "ELEC M1097",
+      "merge_into": "PLMB M1097",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -140061,12 +139986,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PLMB M10AV": {
-      "merge_into": "ELEC M1098",
+      "merge_into": "PLMB M1098",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PLMB M10AW": {
-      "merge_into": "ELEC M1098",
+      "merge_into": "PLMB M1098",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -140076,12 +140001,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PLMB M10AY": {
-      "merge_into": "ELEC M1098",
+      "merge_into": "PLMB M1098",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PLMB M10AZ": {
-      "merge_into": "ELEC M1099",
+      "merge_into": "PLMB M1099",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -140380,11 +140305,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "POLS M1090": {
-      "unified_title": "Field and Vegetable Crops",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "POLS M1091": {
       "unified_title": "Environmental Policy and Politics",
       "reviewed_by": "automerge-v1@bot",
@@ -140553,12 +140473,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "POLS M10DP": {
-      "merge_into": "POLS M1090",
+      "merge_into": "AGPS M1090",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "POLS M10DQ": {
-      "merge_into": "POLS M1090",
+      "merge_into": "AGPS M1090",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -149120,11 +149040,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "SPAN M90AG": {
-      "merge_into": "ELEC M9054",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "SPAN M90AI": {
       "merge_into": "IDST M9321",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -149883,7 +149798,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "THTR M10BT": {
-      "merge_into": "ARTS M1520",
+      "merge_into": "THTR M1520",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -149934,11 +149849,6 @@
     },
     "THTR M10CZ": {
       "merge_into": "THTR M1313",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "THTR M10DC": {
-      "merge_into": "ARTS M1011",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -151266,11 +151176,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "THTR M11JR": {
-      "merge_into": "ARTS M1075",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "THTR M11JT": {
       "merge_into": "THES M1359",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -152101,6 +152006,11 @@
     },
     "THTR M1376": {
       "unified_title": "Technical Production/Stagecraft",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "THTR M1520": {
+      "unified_title": "History of Theatre: 18TH Century to Present",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -153899,12 +153809,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10AF": {
-      "merge_into": "WELD M1124",
+      "merge_into": "KINE M2035",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10AG": {
-      "merge_into": "WELD M1124",
+      "merge_into": "KINE M2035",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -153939,12 +153849,12 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "WELD M10BC": {
-      "merge_into": "WELD M1136",
+      "merge_into": "KINE M2037",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10BG": {
-      "merge_into": "WELD M1136",
+      "merge_into": "KINE M2037",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -153969,7 +153879,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "WELD M10CN": {
-      "merge_into": "WELD M1136",
+      "merge_into": "KINE M2037",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -154069,7 +153979,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10EA": {
-      "merge_into": "WELD M1132",
+      "merge_into": "KINE M2036",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -154144,7 +154054,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10FD": {
-      "merge_into": "WELD M1136",
+      "merge_into": "KINE M2037",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -154169,7 +154079,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10FN": {
-      "merge_into": "EDUC M1058",
+      "merge_into": "KINE M2027",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -154179,7 +154089,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10FS": {
-      "merge_into": "WELD M1139",
+      "merge_into": "KINE M2038",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -154189,7 +154099,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10FU": {
-      "merge_into": "WELD M1139",
+      "merge_into": "KINE M2038",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -154709,7 +154619,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10LC": {
-      "merge_into": "WELD M1153",
+      "merge_into": "KINE M2039",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -154719,22 +154629,22 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "WELD M10LE": {
-      "merge_into": "WELD M1154",
+      "merge_into": "KINE M2040",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10LF": {
-      "merge_into": "WELD M1154",
+      "merge_into": "KINE M2040",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10LG": {
-      "merge_into": "WELD M1154",
+      "merge_into": "KINE M2040",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10LI": {
-      "merge_into": "WELD M1153",
+      "merge_into": "KINE M2039",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -154749,7 +154659,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "WELD M10LQ": {
-      "merge_into": "WELD M1175",
+      "merge_into": "KINE M2043",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -154784,17 +154694,17 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "WELD M10ME": {
-      "merge_into": "WELD M1157",
+      "merge_into": "KINE M2041",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10MF": {
-      "merge_into": "WELD M1157",
+      "merge_into": "KINE M2041",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10MG": {
-      "merge_into": "WELD M1132",
+      "merge_into": "KINE M2036",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -154809,7 +154719,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "WELD M10ML": {
-      "merge_into": "WELD M1153",
+      "merge_into": "KINE M2039",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -154829,7 +154739,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10NA": {
-      "merge_into": "WELD M1160",
+      "merge_into": "KINE M2042",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -154899,7 +154809,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10NZ": {
-      "merge_into": "WELD M1160",
+      "merge_into": "KINE M2042",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -154959,22 +154869,22 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "WELD M10PB": {
-      "merge_into": "WELD M1154",
+      "merge_into": "KINE M2040",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10PC": {
-      "merge_into": "WELD M1154",
+      "merge_into": "KINE M2040",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10PD": {
-      "merge_into": "WELD M1154",
+      "merge_into": "KINE M2040",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10PE": {
-      "merge_into": "WELD M1154",
+      "merge_into": "KINE M2040",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -155029,7 +154939,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10QC": {
-      "merge_into": "WELD M1160",
+      "merge_into": "KINE M2042",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -155249,7 +155159,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10TZ": {
-      "merge_into": "WELD M1175",
+      "merge_into": "KINE M2043",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -155309,17 +155219,17 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10VH": {
-      "merge_into": "WELD M1176",
+      "merge_into": "KINE M2044",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10VI": {
-      "merge_into": "WELD M1139",
+      "merge_into": "KINE M2038",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10VJ": {
-      "merge_into": "WELD M1176",
+      "merge_into": "KINE M2044",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -155389,7 +155299,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10XG": {
-      "merge_into": "WELD M1153",
+      "merge_into": "KINE M2039",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -155510,11 +155420,6 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
-    "WELD M1124": {
-      "unified_title": "PSIA or AASI Level 1 Exam Prep",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "WELD M1125": {
       "unified_title": "Power Plant and Field Pipe Welding 1",
       "reviewed_by": "automerge-v1@bot",
@@ -155550,11 +155455,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "WELD M1132": {
-      "unified_title": "Backcountry Skiing and Snowboarding: Advanced",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "WELD M1133": {
       "unified_title": "Advanced Oxyacetylene Gas Welding",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -155570,11 +155470,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "WELD M1136": {
-      "unified_title": "Avalanche: AIARE Companion Rescue",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "WELD M1137": {
       "unified_title": "Applied Aircraft Welding and Sheet Metal Structures",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -155582,11 +155477,6 @@
     },
     "WELD M1138": {
       "unified_title": "Basic Welding for Allied Fields",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "WELD M1139": {
-      "unified_title": "AMGA Single Pitch Instructor Assessment",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -155655,16 +155545,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "WELD M1153": {
-      "unified_title": "Partner Rescue: Base Site (Bay Area)",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "WELD M1154": {
-      "unified_title": "Rock Climbing: Multi-Pitch Systems (Bay Area)",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "WELD M1155": {
       "unified_title": "Welding for Artists (History of Welded Sculpture)",
       "reviewed_by": "automerge-v1@bot",
@@ -155675,11 +155555,6 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
-    "WELD M1157": {
-      "unified_title": "Backcountry Skiing and Snowboarding: Beginning",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "WELD M1158": {
       "unified_title": "SMAW Flat/Horz Groove Welds with Backing",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -155687,11 +155562,6 @@
     },
     "WELD M1159": {
       "unified_title": "Beginning SMAW and FCAW Theory",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "WELD M1160": {
-      "unified_title": "Sea Kayaking: Beginning",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -155757,16 +155627,6 @@
     },
     "WELD M1174": {
       "unified_title": "Fundamentals of TIG and MIG Welding",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "WELD M1175": {
-      "unified_title": "Intermediate Whitewater Raft Guide",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "WELD M1176": {
-      "unified_title": "Ski or Snowboard Instructor Intermediate",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },

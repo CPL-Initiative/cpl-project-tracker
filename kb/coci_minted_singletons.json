@@ -95881,24 +95881,25 @@
       "cte": true,
       "_subj4_fold_from": "RECR M10AD"
     },
-    "EDUC M10AI": {
-      "course_id": "EDUC M10AI",
+    "KINE M14QS": {
+      "course_id": "KINE M14QS",
       "common_title": "Recreational Activities Skills",
       "subject": "RECR",
-      "subject_4letter": "EDUC",
+      "subject_4letter": "KINE",
       "course_number": "121",
       "college": "Grossmont College",
       "control_number": "CCC000049831",
       "credit_status": "Credit",
       "typical_units": 2.0,
       "top_code": "0836.10",
-      "discipline": "Education",
+      "discipline": "Kinesiology",
       "discipline_source": "top_division",
       "discipline_confidence": 0.4,
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID RECR 114",
       "cte": true,
-      "_subj4_fold_from": "RECR M10AG"
+      "_subj4_fold_from": "RECR M10AG",
+      "_misfile_split_from": "EDUC M10AI"
     },
     "HLTH M10GB": {
       "course_id": "HLTH M10GB",
@@ -134838,25 +134839,26 @@
       "cte": false,
       "_subj4_fold_from": "ELEC M90CQ"
     },
-    "ELEC M90BH": {
-      "course_id": "ELEC M90BH",
+    "MATH M90LO": {
+      "course_id": "MATH M90LO",
       "common_title": "CAHSEE Math B Preparation",
       "subject": "AED",
-      "subject_4letter": "ELEC",
+      "subject_4letter": "MATH",
       "course_number": "49.05",
       "college": "Cerritos College",
       "control_number": "CCC000497817",
       "credit_status": "Noncredit",
       "typical_units": 0.0,
       "top_code": "4930.62",
-      "discipline": "Electricity",
+      "discipline": "Mathematics",
       "discipline_source": null,
       "discipline_confidence": null,
       "discipline_inferred_at": null,
       "_remint_from": "M-ID AED 196",
       "_subj4_remint_from": "AED M90AH",
       "cte": false,
-      "_subj4_fold_from": "ELEC M90BU"
+      "_subj4_fold_from": "ELEC M90BU",
+      "_misfile_split_from": "ELEC M90BH"
     },
     "ELEC M90CF": {
       "course_id": "ELEC M90CF",
@@ -135398,24 +135400,25 @@
       "cte": false,
       "_subj4_fold_from": "ELEC M90CW"
     },
-    "ELEC M90AF": {
-      "course_id": "ELEC M90AF",
+    "ENGL M90FU": {
+      "course_id": "ENGL M90FU",
       "common_title": "High School English 2A",
       "subject": "AED",
-      "subject_4letter": "ELEC",
+      "subject_4letter": "ENGL",
       "course_number": "CR9A",
       "college": "Cerritos College",
       "control_number": "CCC000660119",
       "credit_status": "Noncredit Enhanced",
       "typical_units": 0.0,
       "top_code": "4930.62",
-      "discipline": "Electricity",
+      "discipline": "English",
       "discipline_source": null,
       "discipline_confidence": null,
       "discipline_inferred_at": null,
       "_remint_from": "M-ID AED 252",
       "_subj4_remint_from": "AED M90BJ",
-      "cte": false
+      "cte": false,
+      "_misfile_split_from": "ELEC M90AF"
     },
     "ELEC M90DO": {
       "course_id": "ELEC M90DO",
@@ -641533,21 +641536,22 @@
       "discipline_inferred_at": "2026-06-11",
       "_subj4_fold_from": "FIRE M11MU"
     },
-    "FIRE M11DV": {
-      "course_id": "FIRE M11DV",
+    "FTVE M11DV": {
+      "course_id": "FTVE M11DV",
       "common_title": "Gaming and Visual Culture",
       "subject": "FS",
-      "subject_4letter": "FIRE",
+      "subject_4letter": "FTVE",
       "course_number": "122",
       "college": "Santa Barbara City College",
       "control_number": "CCC000615609",
       "credit_status": "Credit",
       "typical_units": 3.0,
       "top_code": "0612.10",
-      "discipline": null,
+      "discipline": "Film and Media Studies",
       "_remint_from": "M-ID FS 192",
       "_subj4_remint_from": "FS M10BI",
-      "cte": null
+      "cte": null,
+      "_misfile_split_from": "FIRE M11DV"
     },
     "FIRE M11IC": {
       "course_id": "FIRE M11IC",
