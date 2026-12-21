@@ -617,8 +617,8 @@ FU_CODES = ["AUTO 79", "COMM 1000", "ART 101", "ART 120", "MUS 10", "HIST 5"]
 FU_SUFFIXES = {"AUTO 79": {"", "1"}, "COMM 1000": {""}, "ART 101": {""}, "ART 120": {""}, "MUS 10": {"", "1"}}
 _rc, _rs = read.index_mod.record_codes, read.index_mod.record_code_suffixes
 try:
-    read.index_mod.record_codes = lambda slugs: {s: FU_CODES for s in slugs}
-    read.index_mod.record_code_suffixes = lambda slugs: FU_SUFFIXES
+    read.index_mod.record_codes = lambda slugs, *a: {s: FU_CODES for s in slugs}
+    read.index_mod.record_code_suffixes = lambda slugs, *a: FU_SUFFIXES
     fu_wanted = {w["code"] for w in read.wanted_courses(FU_INDEX, ["example"])}
     fu = {u["code"]: u for u in read.folded_unread(FU_INDEX, ["example"])}
     fu_shared = read.folded_unread({"url": "https://%s/" % next(iter(read.SHARED_CODE_HOSTS)),
@@ -645,6 +645,55 @@ check("8 the read's head puts folded_unread in not_read beside shared_code_unrea
       re.search(r'"not_read": \(shared_code_unread\(index, .*\n\s*\+ folded_unread\(index, ',
                 open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "kb",
                                   "_course_outcomes_read.py")).read()) is not None)
+
+# 9. S853: an index that keeps a decimal number holds each course under its own code, so the read asks for all four
+#    of Victor Valley's AUTO 79 courses; an index filed before it (no mark) is read exactly as it was.
+DEC_RECORDS = ["AUTO 79", "AUTO 79.1", "AUTO-79.2", "auto 79.3", "AUTO 55.0", "ENGL 101.0", "FS 98.2", "FS 98.20"]
+DEC_INDEX = {"url": "https://example.curriqunet.com/", read.index_mod.DECIMAL_MARK: True, "index": {
+    "AUTO 79": [{"course_id": 1, "title": "Basic Engine Performance", "reports": _rep(1)}],
+    "AUTO 79.1": [{"course_id": 2, "title": "Advanced Engine Performance", "reports": _rep(2)}],
+    "AUTO 79.2": [{"course_id": 3, "title": "Pico Lab Scopes Introduction", "reports": _rep(3)}],
+    "AUTO 79.3": [{"course_id": 4, "title": "Pico Lab Scopes Advanced Level", "reports": _rep(4)}],
+    "AUTO 55": [{"course_id": 5, "title": "Manual Transmission", "reports": _rep(5)}],
+    "FS 98.2": [{"course_id": 6, "title": "Fire Topics 2", "reports": _rep(6)}],
+    "FS 98.20": [{"course_id": 7, "title": "Fire Topics 20", "reports": _rep(7)}],
+}}
+OLD_INDEX = {"url": "https://example.curriqunet.com/", "index": {
+    "AUTO 79": [{"course_id": i, "title": "Course %d" % i, "reports": _rep(i)} for i in (1, 2, 3, 4)],
+    "AUTO 55": [{"course_id": 5, "title": "Manual Transmission", "reports": _rep(5)}]}}
+
+
+def _dec_codes(slugs, decimals=True):
+    return {s: sorted({read.index_mod.norm_code(c, decimals) for c in DEC_RECORDS}) for s in slugs}
+
+
+def _dec_suffixes(slugs, decimals=True):
+    out = {}
+    for c in DEC_RECORDS:
+        out.setdefault(read.index_mod.norm_code(c, decimals), set()).add(read.index_mod.code_suffix(c, decimals))
+    return out
+
+
+try:
+    read.index_mod.record_codes, read.index_mod.record_code_suffixes = _dec_codes, _dec_suffixes
+    dec_wanted = {w["code"]: w["course_id"] for w in read.wanted_courses(DEC_INDEX, ["example"])}
+    dec_unread = read.folded_unread(DEC_INDEX, ["example"])
+    old_wanted = {w["code"] for w in read.wanted_courses(OLD_INDEX, ["example"])}
+    old_unread = {u["code"]: len(u["courses"]) for u in read.folded_unread(OLD_INDEX, ["example"])}
+finally:
+    read.index_mod.record_codes, read.index_mod.record_code_suffixes = _rc, _rs
+check("9 on an index that keeps decimals the read asks for each decimal course under its own code and leaves none unread",
+      dec_wanted == {"AUTO 79": 1, "AUTO 79.1": 2, "AUTO 79.2": 3, "AUTO 79.3": 4, "AUTO 55": 5, "FS 98.2": 6,
+                     "FS 98.20": 7} and dec_unread == [], (dec_wanted, dec_unread))
+check("9 a record's zero decimal (AUTO 55.0) asks for the whole number the index holds; ENGL 101.0, which the index "
+      "does not hold, asks for nothing", "AUTO 55" in dec_wanted and not any(c.startswith("ENGL") for c in dec_wanted))
+check("9 an index filed without the mark is read as before: AUTO 79 holds four courses, is left unread and is named; "
+      "AUTO 55 is asked", old_wanted == {"AUTO 55"} and old_unread == {"AUTO 79": 4}, (old_wanted, old_unread))
+vv_index = json.load(open(os.path.join(IDX, "index_49990609488.json")))
+vv_unread = read.folded_unread(vv_index, ["victor_valley"])
+check("9 Victor Valley's filed index carries no mark and still names AUTO 79 unread, with its courses",
+      not read.index_mod.index_decimals(vv_index) and any(u["code"] == "AUTO 79" for u in vv_unread)
+      and len(vv_unread) >= 12, [u["code"] for u in vv_unread])
 
 failed = [r for r in results if not r[1]]
 for name, ok, why in results:

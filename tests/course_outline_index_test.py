@@ -356,6 +356,45 @@ check("10 the letter rule is Napa Valley's alone: every other link-list host rea
       [h for h, sp in idx.LINK_LIST_HOSTS.items() if sp.get("letter_from_file")] == ["www.napavalley.edu"]
       and idx.LINK_LIST_HOSTS["www.napavalley.edu"]["folder"] == "napa_valley")
 
+# 11. S853: a decimal course number is its own course. Victor Valley's index 49990609488 held AUTO 79, 79.1, 79.2 and
+#     79.3 under "AUTO 79" and read 50213577983 left them unread; thirteen colleges' records print such numbers.
+dec_cases = {"AUTO 79.1": "AUTO 79.1", "auto-79.2": "AUTO 79.2", "AUTO79.3": "AUTO 79.3", "AHOM 020.1": "AHOM 020.1",
+             "AED 22.06": "AED 22.06", "FS 98.2": "FS 98.2", "FS 98.20": "FS 98.20", "KINA9.01": "KINA 9.01",
+             "AUTO 55.0": "AUTO 55.0", "ADED 731.1 Basic Skills": "ADED 731.1",
+             # A point that ends a number, or a units figure after the code, is not a decimal course number.
+             "ACC 1. Principles of Accounting": "ACC 1", "ENGL 1A 4.0 units": "ENGL 1A", "MATH 5 3.00 Units": "MATH 5",
+             "ART 10.125": "ART 10"}
+dec_got = {k: idx.norm_code(k) for k in dec_cases}
+check("11 a decimal number stays in the code, as printed; a sentence's point and a units figure do not join it",
+      dec_got == dec_cases, {k: v for k, v in dec_got.items() if v != dec_cases[k]})
+check("11 decimals=False reads a code as an index filed before S853 holds it",
+      idx.norm_code("AUTO 79.1", False) == "AUTO 79" and idx.norm_code("ACC-1A", False) == "ACC 1A"
+      and idx.code_suffix("AUTO 79.1", False) == "1" and idx.code_suffix("AUTO 79.1") == ""
+      and idx.code_suffix("HOND 045-1") == "1")
+dec_rows = [{"CourseId": 7267 + i, "SubjectCode": "AUTO", "CourseNumber": n, "Title": "Course %s" % n,
+             "StatusTitle": "Active", "ProposalTypeTitle": "New Course",
+             "MetaReports": [{"Id": 97, "Title": "Course Outline"}]} for i, n in enumerate(["79", "79.1", "79.2", "79.3"])]
+dec_index = idx.build_index(dec_rows, "https://example.curriqunet.com/")
+check("11 the host's four AUTO 79 rows build four codes, one course each",
+      sorted(dec_index) == ["AUTO 79", "AUTO 79.1", "AUTO 79.2", "AUTO 79.3"]
+      and all(len(v) == 1 and v[0]["reports"] for v in dec_index.values()), {k: len(v) for k, v in dec_index.items()})
+check("11 index_key: a zero decimal reads the whole number only where the index holds just that",
+      idx.index_key("AUTO 55.0", {"AUTO 55": []}, None) == "AUTO 55"
+      and idx.index_key("AUTO 55.0", {"AUTO 55": [], "AUTO 55.0": []}, None) == "AUTO 55.0"
+      and idx.index_key("AUTO 55.00A", {"AUTO 55A": []}, None) == "AUTO 55A"
+      and idx.index_key("AUTO 55.1", {"AUTO 55": []}, None) == "AUTO 55.1"
+      and idx.index_key("FS 98.20", {"FS 98.2": []}, None) == "FS 98.20")
+check("11 an index file says whether its keys keep decimals: the three writers set the mark, a filed index has none",
+      open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "kb",
+                        "_course_outline_index.py")).read().count('DECIMAL_MARK: True, "index": index}') == 3
+      and idx.index_decimals({idx.DECIMAL_MARK: True}) and not idx.index_decimals({"index": {}})
+      and not idx.index_decimals(None))
+vv = idx.record_codes(["victor_valley"])["victor_valley"]
+vv_old = idx.record_codes(["victor_valley"], False)["victor_valley"]
+check("11 Victor Valley's records name AUTO 79.1 as its own code, and folded they read as the filed index keys them",
+      "AUTO 79.1" in vv and "AUTO 79" in vv and "AUTO 79.1" not in vv_old and len(vv) > len(vv_old),
+      (len(vv), len(vv_old)))
+
 passed = sum(1 for _, ok, _ in results if ok)
 for name, ok, why in results:
     print(("  ok   " if ok else "  FAIL ") + name + ("" if ok or not why else " — " + str(why)))
