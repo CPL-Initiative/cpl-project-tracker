@@ -102,6 +102,9 @@ import build_coci_offerings as O  # noqa: E402
 check("the code inside the closing parentheses is the subject",
       [O.subject_code(x) for x in ("Accounting (ACCTG)", "Administration of Justice (AJ)", "Dance (DANCE) ",
                                    "Computer Information Systems (CIS)")] == ["ACCTG", "AJ", "DANCE", "CIS"])
+check("a code entered before its name reads as the code, and a name in the parentheses is never the code (COBIx, #5231)",
+      [O.subject_code(x) for x in ("PSYCH (Psychology)", "Kinesiology-Athletics, Men (KINAM)", "Art (Studio)")]
+      == ["PSYCH", "KINAM", "Art (Studio)"])
 check("a subject printed as a code, an empty one and a code with no name before it stay as printed",
       [O.subject_code(x) for x in ("NURS", "A S L", "", None, "(ABC)", "KIN-A", "E.S.L.")]
       == ["NURS", "A S L", "", "", "(ABC)", "KIN-A", "E.S.L."])
