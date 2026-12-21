@@ -73,9 +73,11 @@ SBVC_PAIRS = {"CDEV160": "CD160", "SOCI110": "SOC110", "SOCI110H": "SOC110H", "S
 SBVC_S720 = {"CDEV108": "CD108", "CDEV111": "CD111", "CDEV113": "CD113", "CDEV114": "CD114", "CDEV115": "CD115",
              "CDEV126": "CD126", "CDEV138": "CD138", "CDEV185": "CD185", "CDEV205": "CD205"}
 SJCC_PAIRS = {"ACCTG20": "ACCOUNTINGAC", "BUS71": "BUSINESSBUS0", "CA5": "COMPUTERAPPL", "FMT123": "FACILITIESMA",
-              "FMT105": S.norm_code("Facilities Maintenance Technology (FMT)"), "THEAT33": "THEATREARTST",
-              "SOLAR102": "SOLARRENEWAB", "CIS24A": "COMPUTERINFO", "KINPE23": "KINPE2", "KINPE41": "KINPE4",
-              "KINPE56": "KINPE9B"}
+              "THEAT33": "THEATREARTST", "SOLAR102": "SOLARRENEWAB", "CIS24A": "COMPUTERINFO", "KINPE56": "KINPE9B"}
+# S856: three of S740's eleven retired. Since #5231 the course list reads San Jose City's Subject by its code, so the
+# file rows these named (the name-first spelling cut at 40 characters) now read the printed code itself. Each
+# citation stays, with its `retired` record.
+SJCC_RETIRED = {"FMT105": "FMT105", "KINPE23": "KINPE23", "KINPE41": "KINPE41"}
 SOLANO_PAIRS = {"SOCI2": "SOC2", "SOCI23": "SOC23", "SOCI40": "SOC40", "SOCI45": "SOC45", "SOCI75": "SOC75"}
 # Either state (p-older-pile-tests-pin-runs-later-plans-move-s739): S742 adds one pair at San Jose City, JOURN 138 for
 # the state's one unnamed row 'JournalismJO Work Experience' (CCC000438429, in 38499's list alone), cited by the line
@@ -89,13 +91,13 @@ check(norm(sb.get("course_renumbers")) == dict(SBVC_S720, **SBVC_PAIRS),
       "San Bernardino Valley's renumbers are S720's nine and S740's six (%r)" % norm(sb.get("course_renumbers")))
 check(sb.get("prefix_aliases") == {"ANTH": "ANTHRO", "ARTH": "ART"}, "its prefix aliases stay S652's two")
 check(norm(sj.get("course_renumbers")) in (SJCC_PAIRS, dict(SJCC_PAIRS, **SJCC_S742)) and not sj.get("prefix_aliases"),
-      "San Jose City's renumbers are the eleven (and S742's one), and no prefix is aliased (%r)"
+      "San Jose City's renumbers are S740's eight left (and S742's one), and no prefix is aliased (%r)"
       % norm(sj.get("course_renumbers")))
 check(norm(so.get("course_renumbers")) == SOLANO_PAIRS and not so.get("prefix_aliases") and so.get("steps") == [],
       "Solano's renumbers are the five, with no prefix alias and no step (%r)" % norm(so.get("course_renumbers")))
 for college, conf, pairs in ((SBVC, sb, SBVC_PAIRS), (SJCC, sj, SJCC_PAIRS), (SOLANO, so, SOLANO_PAIRS)):
     cited = {S.norm_code(c["printed"]): c for c in conf.get("course_renumbers_cited") or []
-             if c.get("session") != "S742"}
+             if c.get("session") != "S742" and not c.get("retired")}
     check(set(cited) == set(pairs) and all(S.norm_code(c["file"]) == pairs[k] for k, c in cited.items()),
           "%s: each S740 pair carries its citation" % college)
     check(all(c.get("title") and c.get("units") and c.get("session") == "S740" and c.get("date") == "2026-11-26"
@@ -383,6 +385,10 @@ for f in records(SJCC):
         by_key.setdefault(S.norm_code(c.get("code")), set()).add(c.get("ccn"))
 check(all(len(by_key.get(v) or ()) == 1 for v in vals),
       "each file row a San Jose City pair names is one control number across every program's list")
+retired = {S.norm_code(c["printed"]): c for c in sj.get("course_renumbers_cited") or [] if c.get("retired")}
+check(set(retired) == set(SJCC_RETIRED) and all(len(by_key.get(k) or ()) == 1
+                                                 and S.norm_code(retired[k]["retired"]["file_now"]) == k for k in retired),
+      "each retired San Jose City pair's printed code is now its own file row, one control number (S856, #5231)")
 
 print("%d checks, %d failures" % (checks[0], len(failures)))
 for m in failures:

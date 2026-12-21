@@ -4377,12 +4377,9 @@
     "BUS71": "BusinessBUS0",
     "CA5": "ComputerAppl",
     "FMT123": "FacilitiesMa",
-    "FMT105": "Facilities Maintenance Technology (FMT)",
     "THEAT33": "TheatreArtsT",
     "SOLAR102": "SolarRenewab",
     "CIS24A": "ComputerInfo",
-    "KINPE23": "KINPE 2",
-    "KINPE41": "KINPE 4",
     "KINPE56": "KINPE 009B",
     "JOURN138": "JournalismJO"
    },
@@ -4425,6 +4422,7 @@
     },
     {
      "printed": "FMT105",
+     "retired": {"on": "2026-12-21", "session": "S856", "file_now": "FMT 105", "why": "S856, 2026-12-21: retired. Since #5231 the state's course list reads this college's Subject by its code, so the program-course file row for this control number reads FMT 105, the printed code itself; the pair's file row ('Facilities Maintenance Technology (FMT)', the old name-first spelling cut at 40 characters) is in no list any more, and no rename is needed."},
      "file": "Facilities Maintenance Technology (FMT)",
      "title": "Introduction to Industrial Electronics and Controls",
      "units": 2.5,
@@ -4462,6 +4460,7 @@
     },
     {
      "printed": "KINPE23",
+     "retired": {"on": "2026-12-21", "session": "S856", "file_now": "KINPE 23", "why": "S856, 2026-12-21: retired. Since #5231 the state's course list reads this college's Subject by its code, so the program-course file row for this control number reads KINPE 23, the printed code itself; the pair's file row ('KINPE 2', the old name-first spelling cut at 40 characters) is in no list any more, and no rename is needed."},
      "file": "KINPE 2",
      "title": "Cardio Kickboxing",
      "units": 1,
@@ -4471,6 +4470,7 @@
     },
     {
      "printed": "KINPE41",
+     "retired": {"on": "2026-12-21", "session": "S856", "file_now": "KINPE 41", "why": "S856, 2026-12-21: retired. Since #5231 the state's course list reads this college's Subject by its code, so the program-course file row for this control number reads KINPE 41, the printed code itself; the pair's file row ('KINPE 4', the old name-first spelling cut at 40 characters) is in no list any more, and no rename is needed."},
      "file": "KINPE 4",
      "title": "Pilates Mat Workout",
      "units": 1,
