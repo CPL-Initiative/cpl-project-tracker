@@ -30,6 +30,8 @@ live rows with supabase-rekey.yml from the receipt.
     python3 kb/_misfile_split_apply.py --apply --fresh-read <live.json>
     python3 kb/_misfile_split_apply.py --rekey-skyview           # after the apply, SkyView's point ids
     python3 kb/_misfile_split_apply.py --rollback                # the five files back from apply/rollback.json
+Undo order: supabase-rekey.yml with apply/undo_rekey_map.json FIRST (the live ids back), then the _rollback.sql, then
+--rollback; report.md step 4 spells it out.
 """
 import argparse
 import csv
@@ -360,6 +362,13 @@ def alias_doc(plan, applied=None):
                                     "discipline": p["discipline"], "members": len(p["members"]),
                                     "cards_merged_in": sorted(p["children"])} for p in g["parts"]]
         aliases[cid] = e
+    # The homes a split re-keys onto their part's code are moves outside any group (COBIx on #5204): without them the
+    # live re-key would leave the pointers the migration writes at the home's old id.
+    for cid, x in sorted(plan["moves"].items()):
+        if cid not in aliases:
+            aliases[cid] = {"new_id": x["new_id"], "route": x["route"], "discipline": x["discipline"],
+                            "home_of": x["why"]}
+    aliases = dict(sorted(aliases.items()))
     return {"_status": "The misfile split (%s, re-mint step 5) old->new alias (receipt + rollback inverse) - %s"
                        % (SESSION, "APPLIED" if applied else "DRY RUN, not applied"),
             "_at": plan["date"], "_scope": [SCOPE], "_go": GO, "_count": len(aliases),
@@ -480,16 +489,35 @@ def report(plan, applied=None):
           "2. After the merge: the migration first (`kb/migrations/.apply` names it, so supabase-migrate.yml applies it on main), then dispatch `supabase-rekey.yml` with `alias_map_path=kb/misfile_remint_out/%s/apply/alias_map.json`, "
           "once it reads applied (its guards name the pre-re-key ids): `kb/migrations/%s.sql`." % (plan["date"], MIGRATION_STEM),
           "3. Dispatch the daily build; one live SELECT on the receipt shows the rows (Done means live).",
-          "4. Undo: `python3 kb/_misfile_split_apply.py --rollback` restores the five files from `apply/rollback.json`; "
-          "`kb/migrations/%s_rollback.sql` restores the pointers; drop the map from ALIAS_MAPS." % MIGRATION_STEM, ""]
+          "4. Undo, in this order: (a) dispatch `supabase-rekey.yml` with `alias_map_path=kb/misfile_remint_out/%s/apply/undo_rekey_map.json` "
+          "(every re-key read right to left, new id back to old, keys and merge_into values alike), so the live rows stand on the ids "
+          "the rollback's guards name; (b) apply `kb/migrations/%s_rollback.sql`, which puts every pointer back on its hub and the "
+          "bot titles back; (c) `python3 kb/_misfile_split_apply.py --rollback` restores the five files from `apply/rollback.json`; "
+          "(d) drop the map from ALIAS_MAPS." % (plan["date"], MIGRATION_STEM), ""]
     return "\n".join(L)
+
+
+def undo_rekey_doc(aliases_doc):
+    """The live re-keys read right to left (new -> old), in the shape supabase-rekey.yml reads. A hub mapped to itself
+    moves nothing and is left out. Never registered in ALIAS_MAPS: it exists only to undo the live re-key."""
+    inv = {}
+    for old, v in sorted(aliases_doc["aliases"].items()):
+        new = v["new_id"]
+        if new and new != old:
+            assert new not in inv, "two old ids re-key onto %s: no undo is well defined" % new
+            inv[new] = {"new_id": old, "undoes": "%s -> %s" % (old, new)}
+    return {"_status": "The undo of the misfile split's live re-keys (%s): run supabase-rekey.yml with this file BEFORE "
+                       "kb/migrations/%s_rollback.sql" % (SESSION, MIGRATION_STEM),
+            "_count": len(inv), "aliases": inv}
 
 
 def write_outputs(plan, root=ROOT, applied=None):
     d = out_dir(root)
     os.makedirs(d, exist_ok=True)
     er.dump(os.path.join(d, "plan.json"), plan)
-    er.dump(os.path.join(d, "alias_map.json"), alias_doc(plan, applied))
+    adoc = alias_doc(plan, applied)
+    er.dump(os.path.join(d, "alias_map.json"), adoc)
+    er.dump(os.path.join(d, "undo_rekey_map.json"), undo_rekey_doc(adoc))
     er.dump(os.path.join(d, "split_manifest.json"), {"_status": "member-level split manifest" + (" - APPLIED" if applied else ""),
                                                      "_at": plan["date"], "members": plan["manifest"]})
     for name, text in (("mid_forwarding.csv", forwarding_csv(plan)), ("fresh_read.sql", fresh_read_sql(plan)),

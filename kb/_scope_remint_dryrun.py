@@ -229,6 +229,15 @@ def load_inputs(root=ROOT):
         seed = json.load(f)["disciplines"]
     members, _ = comp.load_members(root)
     docs = er.load_docs()
+    # Ruling 8 (S850, after the misfile split moved ELEC M9003 and three more): the readiness file keys M-IDs as its
+    # sources stored them, so an id a later re-mint moved resolves through kb/alias_chain.py before it is compared
+    # with the live records. A live id is current (the allocator never reuses a vacated id), so only a dead one moves.
+    import alias_chain as ac
+    live = set(docs["courses"]["courses"]) | set(docs["singletons"]["courses"])
+    maps = ac.load_maps(ac.ALIAS_MAPS)
+    for sc in (readiness.get("scopes") or {}).values():
+        by = sc.get("by_mid") or {}
+        sc["by_mid"] = {(k if k in live else ac.resolve_id(k, maps)): v for k, v in by.items()}
     return readiness, seed, members, docs, rec.load_id_reservations(), er.ever_minted_ids(), er.skyview_ids(root)
 
 

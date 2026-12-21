@@ -107,12 +107,24 @@ check("3 the held groups stand on their ids (%s)" % ", ".join(g["id"] for g in h
 
 check("4 the receipt is APPLIED and registered in ALIAS_MAPS",
       receipt.get("_applied_at") == msa.DATE and msa.OWN_RECEIPT in ac.ALIAS_MAPS)
+missing = sorted(k for k, x in plan["moves"].items() if (receipt["aliases"].get(k) or {}).get("new_id") != x["new_id"])
+check("4a every re-key in the plan, the homes included, is in the receipt's alias map with its new id (%d)"
+      % len(plan["moves"]), not missing, missing[:5])
 with open(os.path.join(ROOT, "kb", "migrations", msa.MIGRATION_STEM + ".sql"), encoding="utf-8") as f:
     sql = f.read()
 olds = set(re.findall(r"value = '([A-Z]{3,4} M[0-9A-Z]{4})' and reviewer_email", sql))
 check("4b the migration's guards name pre-re-key ids and run before supabase-rekey.yml",
       olds and not (olds & set(receipt["aliases"][k]["new_id"] for k in receipt["aliases"] if receipt["aliases"][k]["new_id"] != k))
       and "BEFORE supabase-rekey.yml" in sql)
+
+# The undo (second reader, S850): the rollback's guards name the hub ids, so the live re-key is undone FIRST, with a
+# map that reads every re-key right to left; one that misses a re-key leaves a row on an id the rollback never finds.
+with open(os.path.join(ROOT, os.path.dirname(msa.OWN_RECEIPT), "undo_rekey_map.json"), encoding="utf-8") as f:
+    undo = json.load(f)["aliases"]
+fwd = {k: v["new_id"] for k, v in receipt["aliases"].items() if v["new_id"] != k}
+check("4c the undo map reads every live re-key right to left (%d), and the receipt's report runs it before the rollback SQL"
+      % len(fwd), {v["new_id"]: k for k, v in undo.items()} == fwd
+      and "undo_rekey_map.json" in open(os.path.join(ROOT, os.path.dirname(msa.OWN_RECEIPT), "report.md"), encoding="utf-8").read())
 
 print("\n%d/%d passed" % (passed, passed + failed))
 sys.exit(1 if failed else 0)

@@ -5,7 +5,7 @@
     "misfile-split"
   ],
   "_go": "Sam, 2026-12-19 (r-remint-moves-only-agreeing-groups-sam-2026-12-19, 'Build with the check'): a mixed group is held for a split; the split list kb/remint_dryrun/s849_split_list.json (S849, #5202) places each member course",
-  "_count": 45,
+  "_count": 50,
   "_note": "A re-key maps old -> new and keeps the number where free. A split id that stays maps to itself; its other parts ride in `splits` (a new id for own member rows, or the home card merged in), so a stored id resolves to the kept part through kb/alias_chain.py.",
   "_applied_at": "2026-12-21",
   "aliases": {
@@ -303,6 +303,12 @@
       "route": "KINE",
       "discipline": "Kinesiology"
     },
+    "EDUC M10AI": {
+      "new_id": "KINE M14QS",
+      "route": "KINE",
+      "discipline": "Kinesiology",
+      "home_of": "the home of the Kinesiology part of EDUC M1053; no card of the part carries KINE"
+    },
     "ELEC M1097": {
       "new_id": "PLMB M1097",
       "route": "PLMB",
@@ -487,6 +493,24 @@
         }
       ]
     },
+    "ELEC M90AF": {
+      "new_id": "ENGL M90FU",
+      "route": "ENGL",
+      "discipline": "English",
+      "home_of": "the home of the English part of ELEC M9054; no card of the part carries ENGL"
+    },
+    "ELEC M90BH": {
+      "new_id": "MATH M90LO",
+      "route": "MATH",
+      "discipline": "Mathematics",
+      "home_of": "the home of the Mathematics part of ELEC M9058; no card of the part carries MATH"
+    },
+    "ETHS M1100": {
+      "new_id": "MUSI M1653",
+      "route": "MUSI",
+      "discipline": "Music",
+      "home_of": "the home of the Music part of ARTS M1075; no card of the part carries MUSI"
+    },
     "ETHS M1249": {
       "new_id": "KINE M2029",
       "route": "KINE",
@@ -560,6 +584,12 @@
       "new_id": "AGPS M1034",
       "route": "AGPS",
       "discipline": "Agricultural Production"
+    },
+    "FIRE M11DV": {
+      "new_id": "FTVE M11DV",
+      "route": "FTVE",
+      "discipline": "Film and Media Studies",
+      "home_of": "the home of the Film and Media Studies part of MATH M1350; no card of the part carries FTVE"
     },
     "HIST M1128": {
       "new_id": "HIST M1128",

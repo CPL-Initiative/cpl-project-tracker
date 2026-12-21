@@ -1,0 +1,190 @@
+{
+  "_status": "The undo of the misfile split's live re-keys (S850): run supabase-rekey.yml with this file BEFORE kb/migrations/2026-12-21_s850_misfile_split_pointers_rollback.sql",
+  "_count": 46,
+  "aliases": {
+    "DANC M1516": {
+      "new_id": "ARTH M1035",
+      "undoes": "ARTH M1035 -> DANC M1516"
+    },
+    "MUSI M1652": {
+      "new_id": "ARTH M1620",
+      "undoes": "ARTH M1620 -> MUSI M1652"
+    },
+    "THTR M1520": {
+      "new_id": "ARTS M1520",
+      "undoes": "ARTS M1520 -> THTR M1520"
+    },
+    "DANC M1604": {
+      "new_id": "ARTS M1604",
+      "undoes": "ARTS M1604 -> DANC M1604"
+    },
+    "MATH M1363": {
+      "new_id": "CHEM M1088",
+      "undoes": "CHEM M1088 -> MATH M1363"
+    },
+    "PEDS M1053": {
+      "new_id": "EDUC M1053",
+      "undoes": "EDUC M1053 -> PEDS M1053"
+    },
+    "KINE M2026": {
+      "new_id": "EDUC M1056",
+      "undoes": "EDUC M1056 -> KINE M2026"
+    },
+    "KINE M2027": {
+      "new_id": "EDUC M1058",
+      "undoes": "EDUC M1058 -> KINE M2027"
+    },
+    "KINE M2028": {
+      "new_id": "EDUC M1062",
+      "undoes": "EDUC M1062 -> KINE M2028"
+    },
+    "KINE M14QS": {
+      "new_id": "EDUC M10AI",
+      "undoes": "EDUC M10AI -> KINE M14QS"
+    },
+    "PLMB M1097": {
+      "new_id": "ELEC M1097",
+      "undoes": "ELEC M1097 -> PLMB M1097"
+    },
+    "PLMB M1098": {
+      "new_id": "ELEC M1098",
+      "undoes": "ELEC M1098 -> PLMB M1098"
+    },
+    "PLMB M1099": {
+      "new_id": "ELEC M1099",
+      "undoes": "ELEC M1099 -> PLMB M1099"
+    },
+    "SPAN M9011": {
+      "new_id": "ELEC M9003",
+      "undoes": "ELEC M9003 -> SPAN M9011"
+    },
+    "SPAN M9012": {
+      "new_id": "ELEC M9007",
+      "undoes": "ELEC M9007 -> SPAN M9012"
+    },
+    "KINE M9029": {
+      "new_id": "ELEC M9008",
+      "undoes": "ELEC M9008 -> KINE M9029"
+    },
+    "ESLN M9054": {
+      "new_id": "ELEC M9054",
+      "undoes": "ELEC M9054 -> ESLN M9054"
+    },
+    "ENGL M9058": {
+      "new_id": "ELEC M9058",
+      "undoes": "ELEC M9058 -> ENGL M9058"
+    },
+    "ENGL M90FU": {
+      "new_id": "ELEC M90AF",
+      "undoes": "ELEC M90AF -> ENGL M90FU"
+    },
+    "MATH M90LO": {
+      "new_id": "ELEC M90BH",
+      "undoes": "ELEC M90BH -> MATH M90LO"
+    },
+    "MUSI M1653": {
+      "new_id": "ETHS M1100",
+      "undoes": "ETHS M1100 -> MUSI M1653"
+    },
+    "KINE M2029": {
+      "new_id": "ETHS M1249",
+      "undoes": "ETHS M1249 -> KINE M2029"
+    },
+    "KINE M2030": {
+      "new_id": "ETHS M1250",
+      "undoes": "ETHS M1250 -> KINE M2030"
+    },
+    "ATHL M1458": {
+      "new_id": "ETHS M1251",
+      "undoes": "ETHS M1251 -> ATHL M1458"
+    },
+    "KINE M2031": {
+      "new_id": "ETHS M1272",
+      "undoes": "ETHS M1272 -> KINE M2031"
+    },
+    "KINE M2032": {
+      "new_id": "ETHS M1284",
+      "undoes": "ETHS M1284 -> KINE M2032"
+    },
+    "FDNT M1136": {
+      "new_id": "FASH M1136",
+      "undoes": "FASH M1136 -> FDNT M1136"
+    },
+    "KINE M2033": {
+      "new_id": "FCSH M1018",
+      "undoes": "FCSH M1018 -> KINE M2033"
+    },
+    "KINE M2034": {
+      "new_id": "FCSH M1033",
+      "undoes": "FCSH M1033 -> KINE M2034"
+    },
+    "AGPS M1033": {
+      "new_id": "FDNT M1013",
+      "undoes": "FDNT M1013 -> AGPS M1033"
+    },
+    "AGPS M1034": {
+      "new_id": "FDNT M1014",
+      "undoes": "FDNT M1014 -> AGPS M1034"
+    },
+    "FTVE M11DV": {
+      "new_id": "FIRE M11DV",
+      "undoes": "FIRE M11DV -> FTVE M11DV"
+    },
+    "AUTB M1072": {
+      "new_id": "HVAC M1002",
+      "undoes": "HVAC M1002 -> AUTB M1072"
+    },
+    "MULT M1350": {
+      "new_id": "MATH M1350",
+      "undoes": "MATH M1350 -> MULT M1350"
+    },
+    "DANC M1586": {
+      "new_id": "MUSI M1586",
+      "undoes": "MUSI M1586 -> DANC M1586"
+    },
+    "AGPS M1090": {
+      "new_id": "POLS M1090",
+      "undoes": "POLS M1090 -> AGPS M1090"
+    },
+    "KINE M2035": {
+      "new_id": "WELD M1124",
+      "undoes": "WELD M1124 -> KINE M2035"
+    },
+    "KINE M2036": {
+      "new_id": "WELD M1132",
+      "undoes": "WELD M1132 -> KINE M2036"
+    },
+    "KINE M2037": {
+      "new_id": "WELD M1136",
+      "undoes": "WELD M1136 -> KINE M2037"
+    },
+    "KINE M2038": {
+      "new_id": "WELD M1139",
+      "undoes": "WELD M1139 -> KINE M2038"
+    },
+    "KINE M2039": {
+      "new_id": "WELD M1153",
+      "undoes": "WELD M1153 -> KINE M2039"
+    },
+    "KINE M2040": {
+      "new_id": "WELD M1154",
+      "undoes": "WELD M1154 -> KINE M2040"
+    },
+    "KINE M2041": {
+      "new_id": "WELD M1157",
+      "undoes": "WELD M1157 -> KINE M2041"
+    },
+    "KINE M2042": {
+      "new_id": "WELD M1160",
+      "undoes": "WELD M1160 -> KINE M2042"
+    },
+    "KINE M2043": {
+      "new_id": "WELD M1175",
+      "undoes": "WELD M1175 -> KINE M2043"
+    },
+    "KINE M2044": {
+      "new_id": "WELD M1176",
+      "undoes": "WELD M1176 -> KINE M2044"
+    }
+  }
+}
