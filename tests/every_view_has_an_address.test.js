@@ -23,7 +23,7 @@ const SESSION = fs.readFileSync("cpl_session.js", "utf8");
 /* Each tab with views: its id and the module(s) holding the pair. The six Commons tabs reported first (#2775) and
    read their own sub-addresses through routeFromHash, so for them (C) asks only the report. */
 const TABS = [
-  ["exhibits", ["exhibits.js"]], ["cr-reference", ["cr_reference.js"]], ["program-requirements", ["program_requirements.js"]],
+  ["exhibits", ["exhibits.js"]], ["program-requirements", ["program_requirements.js"]],
   ["credential-reference", ["credential_reference.js"]], ["coci-lookup", ["coci_lookup.js"]],
   ["letters", ["comms.js"]], ["implementation-funding", ["cpl_funding.js"]], ["csm-workspace", ["csm_workspace.js"]],
   ["tmc-builder", ["tmc_builder.js"]], ["exhibit-adoption", ["statewide_interactive.js"]], ["cip-crosswalk", ["cip_crosswalk.js"]],
@@ -34,7 +34,7 @@ const TABS = [
   ["activities-projects", ["dashboard_filters.js"]], ["contracts", ["contracts.js"]], ["map-queue", ["map_team_queue.js"]],
   ["first-light", ["first_light_tab.js"]], ["library", ["library.js"]], ["cpl-stories", ["cpl_stories.js"]]
 ];
-const READS_OWN_ROUTE = { "exhibits": 1, "cr-reference": 1, "program-requirements": 1, "credential-reference": 1, "coci-lookup": 1, "letters": 1, "library": 1 };
+const READS_OWN_ROUTE = { "exhibits": 1, "program-requirements": 1, "credential-reference": 1, "coci-lookup": 1, "letters": 1, "library": 1 };
 
 (function () {
   // ── (A) the keeper ───────────────────────────────────────────────────────
@@ -87,6 +87,8 @@ const READS_OWN_ROUTE = { "exhibits": 1, "cr-reference": 1, "program-requirement
   const TABSJS = fs.readFileSync("tabs.js", "utf8");
   check("(E) ⭐ a Common Subjects Reference bookmark rewrites to #commons/lists/subjects",
     /function redirectCsr/.test(TABSJS) && /#commons\/lists\/subjects/.test(TABSJS));
+  check("(E) ⭐ a Common CR Reference bookmark rewrites to #commons/lists/crs, and a queue filter keeps its place",
+    /function redirectCcrr/.test(TABSJS) && /#commons\/lists\/crs/.test(TABSJS) && /filters\[part\]/.test(TABSJS));
   check("(E) ⭐ #commons/lists/subjects is the Subjects list address",
     /LISTS\.tab/.test(COMMONS) && /commons\/lists/.test(fs.readFileSync("commons_canonical_lists.js", "utf8")));
   check("(E) the retired CSR tab is gone from both HTMLs",
@@ -138,7 +140,8 @@ const READS_OWN_ROUTE = { "exhibits": 1, "cr-reference": 1, "program-requirement
   const LISTSJS = fs.readFileSync("commons_canonical_lists.js", "utf8");
   check("(E) ⭐ commons/lists[/<tab>] opens from its arrival and reports its address",
     /a\[0\] === "lists"/.test(COMMONS) && /CPL_CANONICAL_LISTS\.address\(\) : "commons\/lists"/.test(COMMONS)
-    && /return "commons\/lists\/" \+ \(state\.tab \|\| "subjects"\)/.test(LISTSJS));
+    && /return "commons\/lists\/" \+ tab \+ tail/.test(LISTSJS)
+    && /state\.queueFilter/.test(LISTSJS));
   // The held codes (S695): #commons/subjects/held, the same address path; the round trip is in
   // tests/commons_subjects_held.test.js (1, 5).
   check("(E) commons/subjects/held is a view of the Subjects list's address", /var HELD = "held"/.test(SUBJJS) && /S\.view === HELD/.test(SUBJJS));

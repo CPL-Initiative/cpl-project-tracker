@@ -547,7 +547,7 @@ def live_cr_rows(root):
 
 
 def row_cr(root):
-    tab = "#cr-reference"
+    tab = "#commons/lists/crs"
     W = load_json(root, "kb/cr_reference_worklist.json")
     G, st = W["groups"], W["_stats"]
     decided, verdicts, reached = {}, 0, 0
@@ -595,11 +595,10 @@ def row_cr(root):
                   "join it once they are copied here" % through)
     return {
         "key": "cr", "title": "Common CR Reference", "tab": tab,
-        # The card opens the reference's List (Sam, 2026-11-03); its issues keep the worklist's filters, which the
-        # List's filters do not match (the worklist's open is not the List's Needs a decision).
-        "links": [{"href": tab + "/list", "text": "Open the tab"}],
+        # The card opens the Common CRs list (Wave 2 PR 9). Its issues open that list's queue filters.
+        "links": [{"href": tab, "text": "Open the tab"}],
         "status_file": "kb/status/cr.json" if exists(root, "kb/status/cr.json") else None,
-        "pair": [{"n": len(settled), "of": len(rows_of), "words": words, "open": tab + "/list"}],
+        "pair": [{"n": len(settled), "of": len(rows_of), "words": words, "open": tab}],
         "tests": ["rule-settled", "curator-decided"],
         # An issue leaves at zero, as the other rows' do: Sam's college wording rule (2026-11-19) settled the 36 names.
         "issues": [i for i in [
@@ -759,7 +758,7 @@ ROWS = [
     ("requirements", "Program Requirements", "#program-requirements", row_requirements),
     ("exhibit", "Common Exhibit Reference", "#exhibits", row_exhibit),
     ("course", "Common Course Reference", "#coci-lookup/courses", row_course),
-    ("cr", "Common CR Reference", "#cr-reference", row_cr),
+    ("cr", "Common CR Reference", "#commons/lists/crs", row_cr),
     ("subjects", "Common Subjects Reference", "#commons/lists/subjects", row_subjects),
 ]
 
@@ -1033,6 +1032,10 @@ OPEN_BEFORE = {
     ("subjects", "curated anchor entries keyed off a Common SUBJ that changed, or in the dead key format"): "#canonical-subj4/progress",
     ("subjects", "missed alignments with an authority code"): "#canonical-subj4/chip",
     ("subjects", "identity codes that are neither a Common SUBJ nor an umbrella code"): "#coci-lookup/list/stray",
+    # Wave 2 PR 9: CR issues now open #commons/lists/crs/<filter>. History keys keep the old
+    # Common CR Reference addresses so a stall keeps its first day.
+    ("cr", "wordings no rule places and no curator has decided"): "#cr-reference/open",
+    ("cr", "groups an official number reaches whose title shares no word"): "#cr-reference/names",
 }
 
 

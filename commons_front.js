@@ -4535,20 +4535,20 @@
     /* kb/reference/industry_credential_skills.json, through kb/status/commons.json */
     industry_skills: function (M) { var B = M.building || {}; return B.skillsCreds == null ? null : { n: B.skillsCreds, of: B.industry, words: "industry credentials", href: "#commons/lists/credentials/Automotive%20Service%20Excellence" }; },
     /* kb/status/commons.json cr facts, with a signed-in reviewer's newer decisions on top (crNow) */
-    cr_wordings_settled: function (M) { var R = crNow(M); return R.settled == null ? null : { n: R.settled, of: R.wordings, words: "wordings", href: "#cr-reference" }; },
-    cr_rows_settled: function (M) { var R = crNow(M); return R.settledRows == null ? null : { n: R.settledRows, of: R.rows, words: "rows", href: "#cr-reference" }; },
+    cr_wordings_settled: function (M) { var R = crNow(M); return R.settled == null ? null : { n: R.settled, of: R.wordings, words: "wordings", href: "#commons/lists/crs" }; },
+    cr_rows_settled: function (M) { var R = crNow(M); return R.settledRows == null ? null : { n: R.settledRows, of: R.rows, words: "rows", href: "#commons/lists/crs" }; },
     /* kb/status/cr_pair_match.json (Sam, 2026-12-16, D11): MAP's distinct (exhibit, wording) pairs against ACE's text on
        the same exhibit, counted by the nightly MAP Custom Report load and built on main; TBA while the file is absent. */
     cr_pairs_matched: function (M) {
       var P = M.pairMatch;
-      return P ? { n: P.matched, of: P.map_pairs, words: "MAP pairs", href: "#cr-reference",
+      return P ? { n: P.matched, of: P.map_pairs, words: "MAP pairs", href: "#commons/lists/crs",
         tail: ", " + Math.round(pct(P.matched, P.map_pairs)) + " percent, as of " + P.asOf } : null;
     },
     cr_pairs_open: function (M) {
       var P = M.pairMatch;
       return P ? { n: P.differs + P.ace_missing, words: "MAP pairs",
-        parts: [{ n: P.differs, words: "differ from ACE’s text", href: "#cr-reference" },
-          { n: P.ace_missing, words: "have no ACE text on their exhibit", href: "#cr-reference" }],
+        parts: [{ n: P.differs, words: "differ from ACE’s text", href: "#commons/lists/crs" },
+          { n: P.ace_missing, words: "have no ACE text on their exhibit", href: "#commons/lists/crs" }],
         tail: ", as of " + P.asOf } : null;
     },
     /* kb/status/cdc_integrations.json */
@@ -4806,7 +4806,7 @@
               act: [["The credential list", "#exhibits/list"]] },
             { ref: "status", name: "Each credential’s credit status", fig: figOf(K.credit, " articulated on the CPL list"),
               line: statusWords2(K, B) + " One count for each credential across both lists waits on a stable credential id and a link from each credential to its exhibits. Proposed: exhibits are the evaluations under each credential (one evaluation can carry one or more credit recommendations).",
-              act: [["The credential list", "#exhibits/list"], ["Credit Recommendations", "#cr-reference"]] }],
+              act: [["The credential list", "#exhibits/list"], ["Credit Recommendations", "#commons/lists/crs"]] }],
           Connect: [
             { ref: "skills", name: "Issuer-published skills on each credential", fig: figOf(B.skillsCreds, " of " + fmt(B.industry)), meter: meterOf(B.skillsCreds, B.industry, "industry credentials with skills"),
               line: "Issuer-published skills on " + fmt(B.skillsCreds) + " of " + fmt(B.industry) + " industry credentials so far.",
@@ -4814,12 +4814,12 @@
               act: [["The ASE credentials", "#commons/lists/credentials/Automotive%20Service%20Excellence"]] }] },
         method: [p([fmt(K.of) + " is the count of titles filed under one name. " + fmt(K.credit) + " of them have at least one college giving credit: " + fmt(K.one) + " at one college, " + fmt(K.two5) + " at 2–5, " + fmt(K.six10) + " at 6–10, and " + fmt(K.eleven) + " at 11 or more (max " + K.max + "), across " + fmt(K.lines) + " articulation lines. " + statusWords2(K, B) + " The two lists are counted separately until they are merged; one count for each credential across both waits on a stable credential id and a link from each credential to its exhibits. ", a("#exhibits/list", "Open the list"), "."])],
         links: [["Open the credential list", "#exhibits/list"]] }),
-      checksCard({ key: "cr", list: "#cr-reference", title: "Credit Recommendations", pill: "In progress",
+      checksCard({ key: "cr", list: "#commons/lists/crs", title: "Credit Recommendations", pill: "In progress",
         /* Sam's card goals (2026-12-02): the November 19 settled figure is dropped. Until the cr_inventory table lands, the
            headline is the wordings the Commons tracks (kb/status/commons.json). Under the goal, the pair-match measure
            (Sam, 2026-12-16, D11: cr_pairs_matched and cr_pairs_open over kb/status/cr_pair_match.json). */
         big: R.settled == null ? "TBA" : fmt(R.settled) + " of " + fmt(R.wordings), rest: [" wordings the Commons tracks settled"],
-        sub: ["The full inventory’s settled rows wait on the cr_inventory table", "#cr-reference"],
+        sub: ["The full inventory’s settled rows wait on the cr_inventory table", "#commons/lists/crs"],
         defs: [["Why", "one wording for each credit recommendation, so the same credit reads the same everywhere."],
           ["Finished when", "every CR row has one settled wording: MAP matches ACE, a logged light fix makes it match, or the difference is recorded with its cause."],
           ["Scale", fmt(X.rows) + " rows as of " + X.at + ": " + fmt(X.pairs) + " exhibit-plus-wording pairs and " + fmt(X.noExhibit) + " worklist wordings with no exhibit."]],
@@ -4828,25 +4828,25 @@
             { ref: "settled", name: "One settled wording for every row", fig: [NOT_MEASURED], extra: [crBar, crLegend],
               line: "Colleges’ wording kept: a ruling said yes on November 19, and the 36 groups are recorded. In cases like POST Basic Academy the course-number link itself may be wrong, so the rule flags those links for a check.",
               next: "A curator works the top 50 groups first.",
-              act: [["Wordings still open", "#cr-reference/open"]] },
+              act: [["Wordings still open", "#commons/lists/crs/open"]] },
             { ref: "rule", name: "The cleanup rule applied", fig: figOf(X.rule, " rows"),
               line: "A typographic cleanup rule would settle them; it ran as a dry run and is not applied yet.",
-              act: [["Open Credit Recommendations", "#cr-reference"]] },
+              act: [["Open Credit Recommendations", "#commons/lists/crs"]] },
             { ref: "cannot", name: "Every row matching cannot clear, settled", fig: figOf(X.cannot, " rows"),
               line: fmt(X.cannotNoExhibit) + " worklist wordings with no exhibit, " + fmt(X.cannotTruncated) + " truncated or run-on, " + fmt(X.cannotNoId) + " with no exhibit id.",
-              act: [["Wordings still open", "#cr-reference/open"]] },
+              act: [["Wordings still open", "#commons/lists/crs/open"]] },
             { ref: "tracked", name: "The wordings the Commons tracks", fig: figOf(R.settled, " of " + fmt(R.wordings)), meter: meterOf(R.settled, R.wordings, "wordings settled"),
               line: fmt(R.rule) + " settled by a rule and " + fmt(R.curator) + " more by a curator. " + (R.fresh
                 ? "The curator count reads the decisions table, " + plural(R.fresh, "decision", "decisions") + " newer than the last receipt among them."
                 : "The count has not moved since " + X.since + ": human credit-recommendation curation is paused, and rule-settled counts grow only when a new rule ships."),
-              act: [["Open Credit Recommendations", "#cr-reference"]] }],
+              act: [["Open Credit Recommendations", "#commons/lists/crs"]] }],
           Connect: [
             { ref: "ace", name: "ACE’s recommendation text matched to its rows", fig: figOf(X.ace, " rows wait"),
               line: "ACE’s recommendation text is saved; matching it to these rows remains.",
               next: "match the saved text to these rows.",
-              act: [["Wordings still open", "#cr-reference/open"]] }] },
-        method: [p([fmt(X.rows) + " is " + fmt(X.pairs) + " exhibit-plus-wording pairs plus " + fmt(X.noExhibit) + " worklist wordings with no exhibit. This is the inventory that rules actually move; it is not in the tracker on main yet. Two other counts measure different things: " + fmt(X.crm) + " is the count in MAP’s Custom Reporting Module, and the Commons page today tracks a narrower set — " + fmt(R.settled) + " of " + fmt(R.wordings) + " wordings settled (" + fmt(R.rule) + " by a rule, " + fmt(R.curator) + " more by a curator). Those " + fmt(R.settled) + " have not moved since " + X.since + " because human credit-recommendation curation is paused, and rule-settled counts only grow when a new rule ships. The credit-recommendation line should later point at this " + fmt(X.rows) + "-row inventory. On the " + fmt(R.groups) + " groups: a ruling said yes on November 19 to keeping the colleges’ wording, and the 36 are recorded; each course-number link is flagged for a check. In the POST Basic Academy group, " + X.post.colleges + " colleges (" + X.post.rows + " rows) wrote “3 hours in Physical Training and Health Education (CSU GE Area E),” linked to C-ID AJ 110, whose official title is “Introduction to Criminal Justice.” In cases like POST Basic Academy the course-number link itself may be wrong, so the rule flags those links for a check. ", a("#cr-reference/open", "Wordings still open"), "."]), p([LIVE_WORDS.cr])],
-        links: [["Open Credit Recommendations", "#cr-reference"], ["Name-check groups", "#cr-reference/names"]] }),
+              act: [["Wordings still open", "#commons/lists/crs/open"]] }] },
+        method: [p([fmt(X.rows) + " is " + fmt(X.pairs) + " exhibit-plus-wording pairs plus " + fmt(X.noExhibit) + " worklist wordings with no exhibit. This is the inventory that rules actually move; it is not in the tracker on main yet. Two other counts measure different things: " + fmt(X.crm) + " is the count in MAP’s Custom Reporting Module, and the Commons page today tracks a narrower set — " + fmt(R.settled) + " of " + fmt(R.wordings) + " wordings settled (" + fmt(R.rule) + " by a rule, " + fmt(R.curator) + " more by a curator). Those " + fmt(R.settled) + " have not moved since " + X.since + " because human credit-recommendation curation is paused, and rule-settled counts only grow when a new rule ships. The credit-recommendation line should later point at this " + fmt(X.rows) + "-row inventory. On the " + fmt(R.groups) + " groups: a ruling said yes on November 19 to keeping the colleges’ wording, and the 36 are recorded; each course-number link is flagged for a check. In the POST Basic Academy group, " + X.post.colleges + " colleges (" + X.post.rows + " rows) wrote “3 hours in Physical Training and Health Education (CSU GE Area E),” linked to C-ID AJ 110, whose official title is “Introduction to Criminal Justice.” In cases like POST Basic Academy the course-number link itself may be wrong, so the rule flags those links for a check. ", a("#commons/lists/crs/open", "Wordings still open"), "."]), p([LIVE_WORDS.cr])],
+        links: [["Open Credit Recommendations", "#commons/lists/crs"], ["Name-check groups", "#commons/lists/crs/names"]] }),
       /* Every figure here is a count of a list (Sam's card goals, 2026-12-02: compute from the list, never literals): the
          integrations list (kb/status/cdc_integrations.json, built from kb/cdc_integrations.json) for the headline, the
          pill and the datasets check, and the card's own lists below for its other checks. */
@@ -4869,7 +4869,7 @@
             act: [["The APIs", "#collect/apis"], ["Integrations", "#collect/integrations"]] },
           { ref: "blocked", name: "Every blocked connection cleared", fig: figOf(BLOCKED.length, " blocked"),
             extra: [el("ul", { cls: "cmf-list" }, BLOCKED.map(function (t) { return el("li", { text: t }); }))],
-            act: [["COR still needed", "#collect/outlines-blocked"], ["Open Credit Recommendations", "#cr-reference"]] },
+            act: [["COR still needed", "#collect/outlines-blocked"], ["Open Credit Recommendations", "#commons/lists/crs"]] },
           /* eLumen guest sign-in is no longer blocked (Sam, 2026-11-29): its line is the registry record's own words. */
           { ref: "elumen", name: "eLumen guest sign-in (eLumen, a curriculum system some colleges use)", fig: M.elumenGuest ? figOf(1, " " + M.elumenGuest.status) : ["TBA"],
             line: M.elumenGuest ? M.elumenGuest.page : "TBA: the eLumen guest sign-in ruling is not in the committed file.",

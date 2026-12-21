@@ -66,9 +66,22 @@
     try { history.replaceState(history.state, '', location.pathname + location.search + to); }
     catch (e) { location.replace(to); }
   }
+  /* Wave 2 PR 9: Common CR Reference retired into #commons/lists/crs. A queue address
+     (#cr-reference/open, /names, /auto, …) keeps that filter. Progress, the list, and the
+     old worklist open the list. */
+  function redirectCcrr() {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (h !== 'cr-reference' && h.indexOf('cr-reference/') !== 0) return;
+    var part = h.slice('cr-reference'.length).replace(/^\//, '').split('/')[0];
+    var filters = { todo: 1, suggested: 1, auto: 1, held: 1, done: 1, open: 1, names: 1, solo: 1, flagged: 1 };
+    var to = '#commons/lists/crs' + (filters[part] ? '/' + part : '');
+    try { history.replaceState(history.state, '', location.pathname + location.search + to); }
+    catch (e) { location.replace(to); }
+  }
   function parseHash() {
     redirectOld();
     redirectCsr();
+    redirectCcrr();
     var h = (location.hash || '').replace(/^#/, '');
     var parts = h.split('/');
     if (FOLDED[parts[0]]) parts = FOLDED[parts[0]].concat(parts.slice(1));

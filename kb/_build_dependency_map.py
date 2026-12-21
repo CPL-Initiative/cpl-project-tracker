@@ -133,6 +133,13 @@ WORKER_SOURCES = {"cloudflare-worker-proxy.js", "worker-to-paste.js"}
 # longer matches, the seed's edges are dropped and a warning lands in the
 # output — a seed can go stale loudly, never silently.
 SEEDS = [
+    {   # commons_canonical_lists.js: S.decide("cr_reference_decisions", …). The table name is an
+        # argument, so a literal REST scan never sees the write. The old cr_reference.js path did.
+        "file": "commons_canonical_lists.js",
+        "anchor": r'decide\("cr_reference_decisions"',
+        "datasets": [("supabase:cr_reference_decisions", "write")],
+        "why": "the Common CRs list saves a decision through commons_save.decide; the table name is an argument",
+    },
     {   # coci_lookup.js line ~206: loadScript("coci_lookup_desc_" + key + ".js")
         "file": "coci_lookup.js",
         "anchor": r'loadScript\("coci_lookup_desc_"\s*\+',

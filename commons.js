@@ -752,7 +752,11 @@
   function showLists(root) {
     function go() {
       if (!window.CPL_CANONICAL_LISTS) { notice(root, "Canonical lists (commons_canonical_lists.js) could not be loaded. Reload the tab to try again."); return null; }
-      return CPL_CANONICAL_LISTS.boot(root, LISTS.tab, { noted: function (h) { seenHash = h; } });
+      return CPL_CANONICAL_LISTS.boot(root, LISTS.tab, { noted: function (h) {
+        seenHash = h;
+        var rest = String(h || "").replace(/^#/, "");
+        if (rest.indexOf("commons/lists/") === 0) LISTS.tab = rest.slice("commons/lists/".length);
+      } });
     }
     if (window.CPL_CANONICAL_LISTS || !(window.CPL_TABS && CPL_TABS.loadScript)) return Promise.resolve(go());
     return new Promise(function (res) { CPL_TABS.loadScript("commons_canonical_lists.js", "CPL_CANONICAL_LISTS", function () { res(go()); }); });

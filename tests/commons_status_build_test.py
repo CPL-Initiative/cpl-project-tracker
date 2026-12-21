@@ -233,7 +233,7 @@ crf = cr.get("facts") or {}
 # settled reference of every wording, a rule's placements and a curator's beyond them summing to it.
 check("CR: settled wordings of every wording first, opening the List (Sam, 2026-11-03)",
       cr["pair"][0]["n"] == crf.get("settled") and cr["pair"][0]["of"] == crf.get("wordings")
-      and cr["pair"][0]["open"] == "#cr-reference/list" and cr["links"][0]["href"] == "#cr-reference/list" and cr["tests"] == ["rule-settled", "curator-decided"])
+      and cr["pair"][0]["open"] == "#commons/lists/crs" and cr["links"][0]["href"] == "#commons/lists/crs" and cr["tests"] == ["rule-settled", "curator-decided"])
 check("CR: a rule's wordings and a curator's beyond them sum to the settled count, the rest unsettled",
       crf.get("rule_wordings") + crf.get("curator_only") == crf.get("settled")
       and crf.get("settled") + crf.get("unsettled") == crf.get("wordings")
@@ -242,7 +242,12 @@ check("CR: the head bands nest (top 50, 100, 250) and none settles more than it 
       all(crf["head"][k]["settled"] <= crf["head"][k]["of"] for k in ("50", "100", "250"))
       and crf["head"]["50"]["settled"] <= crf["head"]["100"]["settled"] <= crf["head"]["250"]["settled"])
 check("CR: every count opens a filter of the tab",
-      all(i["open"] in ("#cr-reference/open", "#cr-reference/names") for i in cr["issues"]) and cr["procedures"][0]["open"] == "#cr-reference/auto")
+      all(i["open"] in ("#commons/lists/crs/open", "#commons/lists/crs/names") for i in cr["issues"]) and cr["procedures"][0]["open"] == "#commons/lists/crs/auto")
+check("CR: history keys keep the old Common CR Reference opens so a stall keeps its first day",
+      B.issue_key("cr", {"open": "#commons/lists/crs/open", "words": "wordings no rule places and no curator has decided, where a curator judges across groups"})
+      == "cr|#cr-reference/open|wordings no rule places and no curator has decided, where a curator judges across groups"
+      and B.issue_key("cr", {"open": "#commons/lists/crs/names", "words": "groups an official number reaches whose title shares no word with the wordings, held for a check"})
+      == "cr|#cr-reference/names|groups an official number reaches whose title shares no word with the wordings, held for a check")
 # The settling rule on a fixture: a confirmed decision settles its members less the ones it split out,
 # a folded wording settles though its own group carries no decision, and a deferred decision settles nothing.
 with tempfile.TemporaryDirectory() as fx:

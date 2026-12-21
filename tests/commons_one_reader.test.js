@@ -12,14 +12,12 @@ const { JSDOM } = require("jsdom");
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
 
-const EX = fs.readFileSync("exhibits.js", "utf8"), CRP = fs.readFileSync("cr_progress.js", "utf8"), LIST = fs.readFileSync("commons_list.js", "utf8");
+const EX = fs.readFileSync("exhibits.js", "utf8"), LIST = fs.readFileSync("commons_list.js", "utf8");
 function block(src, from, to) { const i = src.indexOf(from); return i < 0 ? "" : src.slice(i, src.indexOf(to, i)); }
 const exRead = block(EX, "function readCommonsJson()", "function loadCommons()");
-const crRead = block(CRP, "function readCommonsSoft()", "function load()");
 check("(1) Exhibits reads the Commons file through the engine's reader when it is loaded", /CLM\.readCommons\(true\)/.test(exRead)
   && /readStatusJson\(COMMONS_URL\)/.test(exRead) && /readCommonsJson\(\)/.test(block(EX, "function loadCommons()", "function cmDate")));
-check("(1) the CR Progress view does too", /CLM\.readCommons\(true\)/.test(crRead) && /readSoft\(COMMONS_URL, cr_row\)/.test(crRead)
-  && /readCommonsSoft\(\)/.test(block(CRP, "function load()", "var TO")));
+check("(1) the retired Common CR Reference progress module is gone", !fs.existsSync("cr_progress.js"));
 
 (async function () {
   const dom = new JSDOM("<!doctype html><html><body></body></html>", { url: "https://example.org/", runScripts: "dangerously" });

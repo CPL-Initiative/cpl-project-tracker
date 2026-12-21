@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Build a standalone preview of the Common CR Reference's List view for a Claude artifact.
+"""Build a standalone preview of the Common CRs list for a Claude artifact.
 
-The List is the Catalog Commons' shared engine (commons_list.js, S542) with the CR Reference's spec (cr_reference.js).
-The page runs both against kb/cr_reference_worklist.json, with First Light's tokens copied from index.html, so the link
-shows what ships. Saves stay in the page: a shim answers the tab's cr_reference_decisions calls in memory (an empty table
-to start, each save echoed back) and says so in a banner, so nothing reaches Supabase from the preview. The helpers are
-the Exhibits List preview's (scripts/build_exhibits_list_preview.py).
+Wave 2 PR 9 folded the Common CR Reference into #commons/lists/crs. The page runs
+commons_canonical_lists.js against kb/cr_reference_worklist.json, with First Light's
+tokens copied from index.html. Saves stay in the page: a shim answers the list's
+cr_reference_decisions and kb_curation calls in memory and says so in a banner.
 
     python3 scripts/build_cr_list_preview.py OUT.html
 
@@ -30,7 +29,7 @@ SHIM = r"""
   }
   window.fetch = function (url, init) {
     url = String(url); init = init || {};
-    if (url.split("?")[0] === "kb/cr_reference_worklist.json") return ok(WORKLIST);
+    if (/cr_reference_worklist\.json/.test(url)) return ok(WORKLIST);
     if (/\/rest\/v1\/(cr_reference_decisions|kb_curation)/.test(url)) {
       if ((init.method || "GET") === "GET") return ok([]);
       var rows = [];
@@ -40,43 +39,41 @@ SHIM = r"""
       if (n) n.textContent = saved.length + " save" + (saved.length === 1 ? "" : "s") + " kept in this page";
       return ok(rows, 201);
     }
-    return Promise.resolve({ ok: false, status: 404, json: function () { return Promise.resolve({}); } });
+    return Promise.resolve({ ok: false, status: 404, json: function () { return Promise.resolve({}); },
+      text: function () { return Promise.resolve("{}"); } });
   };
-  // The tab reads a team phrase as a sign-in; the preview holds a stand-in so edits can be tried.
   try { localStorage.setItem("cpl_team_pass", "preview"); } catch (e) {}
-  // A stand-in reviewer for the flag, which only a reviewer's sign-in sets; its saves stay in the page too.
-  window.CPL_SESSION = { ensureFresh: function () { return Promise.resolve({ access_token: "preview.preview.preview", email: "preview@this-page" }); } };
-  window.CPL_TABS = { loadScript: function (src, name, cb) { setTimeout(cb, 0); } };
-  try { history.replaceState(null, "", "#cr-reference/list"); } catch (e) { location.hash = "cr-reference/list"; }
+  window.CPL_SESSION = { get: function () { return null; }, isFresh: function () { return false; },
+    ensureFresh: function () { return Promise.resolve(null); },
+    authHeaders: function (extra) { var h = { apikey: "preview", Authorization: "Bearer preview" }; extra = extra || {}; for (var k in extra) h[k] = extra[k]; return h; } };
 })();
 """
 
 PAGE = """<meta charset="utf-8">
-<title>CR Reference List</title>
+<title>Common CRs</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
 {tokens}
-  /* The page around COBI's view: First Light's ground and type, the side gutter, nothing else. */
   body {{ font-family: 'Source Sans 3', Arial, sans-serif; background-color: var(--bg-off-white); color: var(--text-gray);
     line-height: 1.6; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
     padding-block: 12px 32px; }}
   .pv-banner {{ display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; border: 1px solid var(--border);
     border-radius: 6px; padding: 6px 10px; margin: 0 0 10px; font-size: .8125rem; color: var(--text-body); background: var(--surface-opaque); }}
   .pv-banner strong {{ color: var(--text-strong); }}
-  #cr-reference-root {{ min-width: 0; }}
+  #root {{ min-width: 0; }}
   :focus-visible {{ outline: 2px solid var(--cobalt, currentColor); outline-offset: 2px; }}
   @media (prefers-reduced-motion: reduce) {{ * {{ transition: none !important; animation: none !important; }} }}
 </style>
-<p class="pv-banner" role="note"><strong>Preview of COBI's Common CR Reference List.</strong>
-<span>The wordings as of the daily build. Edits work here, but saves stay in this page and reach nothing; reload to start over.</span>
-<span id="pv-saved" class="pv-saved"></span></p>
-<div id="tab-cr-reference" class="cpl-tab-pane"><div id="cr-reference-root">Loading the wordings…</div></div>
+<p class="pv-banner" role="note"><strong>Preview of the Common CRs list.</strong>
+<span>The groups as of the daily build. Edits work here, but saves stay in this page and reach nothing; reload to start over.</span>
+<span id="pv-saved"></span></p>
+<div id="root"></div>
 <script type="application/json" id="cr-data">{worklist}</script>
 <script>{shim}</script>
-<script>{commons_list}</script>
-<script>{cr_reference}</script>
-<script>window.CPL_CR_REFERENCE && window.CPL_CR_REFERENCE.activate();</script>
+<script>{save}</script>
+<script>{lists}</script>
+<script>window.CPL_CANONICAL_LISTS && window.CPL_CANONICAL_LISTS.boot(document.getElementById("root"), "crs");</script>
 """
 
 
@@ -86,8 +83,8 @@ def main(out):
         tokens=token_css(),
         worklist=script_safe(json.dumps(worklist, ensure_ascii=False, separators=(",", ":"))),
         shim=SHIM,
-        commons_list=script_safe((ROOT / "commons_list.js").read_text(encoding="utf-8")),
-        cr_reference=script_safe((ROOT / "cr_reference.js").read_text(encoding="utf-8")),
+        save=script_safe((ROOT / "commons_save.js").read_text(encoding="utf-8")),
+        lists=script_safe((ROOT / "commons_canonical_lists.js").read_text(encoding="utf-8")),
     )
     pathlib.Path(out).write_text(page, encoding="utf-8")
     print("wrote %s (%.1f MB)" % (out, len(page.encode("utf-8")) / 1e6))

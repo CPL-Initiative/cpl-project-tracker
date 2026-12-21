@@ -57,15 +57,15 @@ function stashed(local) { return (json(local.cpl_sb_return_tab) || {}).tab; }
     check("(B) a provider that throws keeps the tab's name", stashed(local) === "exhibits", stashed(local));
   }
   {
-    const { w, local } = page("#cr-reference");
+    const { w, local } = page("#contracts");
     w.eval(SESSION);
     w.CPL_SESSION.viewAddress("exhibits", () => "exhibits/progress");
-    w.CPL_SESSION.stashReturnTab("cr-reference");
-    check("(B) another tab's provider is never asked", stashed(local) === "cr-reference", stashed(local));
+    w.CPL_SESSION.stashReturnTab("contracts");
+    check("(B) another tab's provider is never asked", stashed(local) === "contracts", stashed(local));
   }
 
   // ── (C) every Commons tab registers its view ─────────────────────────────
-  const TABS = [["exhibits.js", '"exhibits"'], ["cr_reference.js", '"cr-reference"'], ["program_requirements.js", '"program-requirements"'],
+  const TABS = [["exhibits.js", '"exhibits"'], ["program_requirements.js", '"program-requirements"'],
     ["credential_reference.js", '"credential-reference"'], ["coci_lookup.js", "TAB"], ["commons.js", '"commons"']];
   TABS.forEach(function (t) {
     const s = fs.readFileSync(t[0], "utf8");

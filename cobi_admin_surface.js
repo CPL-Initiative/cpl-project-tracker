@@ -443,30 +443,11 @@ window.COBI_ADMIN_SURFACE = {
       "rpcs": [],
       "measured": true
     },
-    "cr-reference": {
-      "modules": [
-        "commons_list.js",
-        "commons_page.js",
-        "commons_progress.js",
-        "cr_progress.js",
-        "cr_reference.js"
-      ],
-      "reads": [
-        "map_exhibit_cr_side_by_side"
-      ],
-      "writes": [
-        "cr_reference_decisions",
-        "kb_curation"
-      ],
-      "rpcs": [],
-      "measured": true
-    },
     "coci-lookup": {
       "modules": [
         "coci_lookup.js",
         "coci_lookup_data.js",
         "commons.js",
-        "commons_ase.js",
         "commons_canonical_lists.js",
         "commons_curation_eta.js",
         "commons_data.js",
@@ -482,6 +463,7 @@ window.COBI_ADMIN_SURFACE = {
         "queue_todo_done"
       ],
       "writes": [
+        "cr_reference_decisions",
         "kb_curation"
       ],
       "rpcs": [
@@ -523,7 +505,6 @@ window.COBI_ADMIN_SURFACE = {
     "commons": {
       "modules": [
         "commons.js",
-        "commons_ase.js",
         "commons_back.js",
         "commons_canonical_lists.js",
         "commons_curation_eta.js",
@@ -538,6 +519,7 @@ window.COBI_ADMIN_SURFACE = {
         "queue_todo_done"
       ],
       "writes": [
+        "cr_reference_decisions",
         "kb_curation"
       ],
       "rpcs": [

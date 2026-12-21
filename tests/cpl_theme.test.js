@@ -254,7 +254,7 @@ check("⭐ --gold-accent is NOT redefined dark either — the pair only works if
 const surfaces = ["CPL_Dashboard.html", "index.html", "excel_to_dashboard.py",
                   "admin.js", "raci.js", "tmc_builder.js",
                   "workplan_goals.js", "unified_courses.js", "credential_reference.js",
-                  "cr_reference.js", "contracts.js", "nc_learning_partners.js",
+                  "contracts.js", "nc_learning_partners.js",
                   "sierra_training.js", "mission_control.js", "cpl_pathways.js",
                   "map_users.js", "cpl_news.js", "team_phrases.js",
                   "card_updates.js", "project_lifecycle.js",

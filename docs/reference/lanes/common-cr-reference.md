@@ -1,7 +1,7 @@
 ---
 title: "Common CR Reference — lane state"
 created: 2026-08-28
-updated: 2026-12-19
+updated: 2026-12-21
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -16,6 +16,13 @@ related:
 > When a finding contradicts it, DELETE the superseded text.
 
 ## Status
+
+✅ **The tab folded into the Common CRs list (Wave 2 PR 9, 2026-12-21).** `#cr-reference` and its queue
+addresses (`/open`, `/names`, `/auto`, and the rest) open `#commons/lists/crs` on that filter. Confirm, Edit,
+Not a topic, Hold, and Flag still write the same rows (`cr_reference_decisions`, `list_hold`, `list_flag`).
+The worklist builder, the daily job, and the decisions table stay. Split and pull-in, which changed a group's
+membership from the old panel, are not on the list; a confirm still sends the members and excluded the row
+already holds, so it does not wipe a split.
 
 ✅ **DECIDED: the queue is cleared, and the final rules (Sam, 2026-12-18; cpl_memory
 `r-common-cr-reference-final-rules-sam-2026-12-18`).** Sam cleared every group live in `cr_reference_decisions`: 1,931

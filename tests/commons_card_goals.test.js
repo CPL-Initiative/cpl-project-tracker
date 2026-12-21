@@ -241,11 +241,11 @@ const goalLine = (x, k, metric) => x.d.querySelector('.cmf-card[data-key="' + k 
   check("(G12) ⭐ the matched line reads matched of map_pairs from the file, its share, and the Pacific day it was measured",
     mv === "24,058 of 30,560 MAP pairs, 79 percent, as of December 16, 2026", mv);
   check("(G12) ⭐ the matched figure opens the CR Reference, which holds what it counts",
-    !!mLine && (mLine.querySelector(".cmf-goal-v a") || {}).getAttribute && mLine.querySelector(".cmf-goal-v a").getAttribute("href") === "#cr-reference"
+    !!mLine && (mLine.querySelector(".cmf-goal-v a") || {}).getAttribute && mLine.querySelector(".cmf-goal-v a").getAttribute("href") === "#commons/lists/crs"
       && txt(mLine.querySelector(".cmf-goal-v a")) === "24,058 of 30,560 MAP pairs", mLine && mLine.innerHTML);
   check("(G12) the open line reads the differing and missing counts from the same file, each a link",
     ov === "5,464 differ from ACE’s text and 1,038 have no ACE text on their exhibit, as of December 16, 2026"
-      && oLine.querySelectorAll('.cmf-goal-v a[href="#cr-reference"]').length === 2, ov);
+      && oLine.querySelectorAll('.cmf-goal-v a[href="#commons/lists/crs"]').length === 2, ov);
   const moved = load({ [PAIRS]: Object.assign(clone(PMX), { exact: 2600, matched: 24122, differs: 5400 }) });
   await moved.M.boot(); await settle();
   check("(G12) ⭐ the figure is computed from the file: a new count moves it",

@@ -12,18 +12,12 @@
 //     top of the queue. A normalisation and the screens that judge it have to
 //     see the same text.
 //
-//  B. THE TAB. The worklist view retired into the List on 2026-11-04; its
-//     silent-failure guards (a failed gated READ rendering as an empty queue, a
-//     policy-filtered WRITE returning 200 with an empty body, open state lost to a
-//     repaint) were ported first and now drive the List in
-//     tests/cr_list_worklist_port.test.js (B1 to B16). B17 stays here.
+//  The tab retired into #commons/lists/crs (Wave 2 PR 9). This file keeps the
+//     worklist artifact and the builder fixture. The list's saves and queue filters
+//     are tests/canonical_lists_saves.test.js and tests/ccrr_retired_redirect.test.js.
 //
 // Run from repo root: `npm test` (or `node tests/cr_reference.test.js`).
 const fs = require("fs");
-const { JSDOM } = require("jsdom");
-
-const SRC = fs.readFileSync("cr_reference.js", "utf8");
-
 const results = [];
 function check(name, cond) { results.push([name, !!cond]); }
 
@@ -166,27 +160,6 @@ if (!haveArtifact) {
   // fixture checks C1-C11 below.
 }
 
-// ═════════ B. The tab ══════════════════════════════════════════════════════
-const HTML = `<!doctype html><html><body><div id="cr-reference-root"></div></body></html>`;
-
-function makeWin(opts) {
-  opts = opts || {};
-  const dom = new JSDOM(HTML, { url: "https://example.org/", runScripts: "dangerously" });
-  const w = dom.window;
-  if (opts.teamPass) w.localStorage.setItem("cpl_team_pass", opts.teamPass);
-  w.fetch = opts.fetch || function () { return new Promise(function () {}); };
-  w.eval(SRC);
-  return w;
-}
-
-// ── B17. Re-reads when the sign-in state changes ──────────────────────────
-// The decisions are a gated read; a curator who unlocks after opening the tab
-// would otherwise keep seeing an empty queue until a hard reload.
-(function () {
-  check("B17 activate() re-loads when sign-in state changed since last load",
-    /loadedSignedIn\s*!==\s*signedIn\(\)/.test(SRC));
-})();
-
 // ═════════ C. Units never split an identity (Sam, 2026-09-27) ═══════════════
 // Cards 13 and 14 of his sheet of 2026-09-29, both "as proposed":
 //   13  a group whose wordings award different units, named by a wording, is
@@ -200,6 +173,19 @@ function makeWin(opts) {
 // a code-only PR ships the builder while the committed file still predates it.
 // A25-A29 then check the real corpus once daily-dashboard.yml rebuilds it.
 const { execFileSync } = require("child_process");
+const _rangeCache = new Map();
+function pyUnitRange(members) {
+  const key = JSON.stringify(members);
+  if (_rangeCache.has(key)) return _rangeCache.get(key);
+  const raw = execFileSync("python3", ["-B", "-c",
+    "import sys, json\nsys.path.insert(0, 'kb')\nimport _build_cr_reference as b\n"
+    + "v=b.unit_range_label(json.load(sys.stdin))\n"
+    + "sys.stdout.write('' if v is None else v)"],
+    { input: key }).toString();
+  const v = raw === "" ? null : raw;
+  _rangeCache.set(key, v);
+  return v;
+}
 
 const FIXTURE_PY = String.raw`
 import sys, json, os, tempfile
@@ -330,12 +316,12 @@ function fixtureRun(seed) {
   check("C14 the label: 0 alone is noncredit, 0 beside figures joins them as \"or noncredit\"",
     L.zero === "noncredit" && L.zero_mix === "2 units or noncredit"
       && L.zero_range === "2\u20133 units or noncredit");
-  const ur = makeWin().CPL_CR_REFERENCE._unitRange;
+  const ur = pyUnitRange;
   const Uj = (lo, hi) => ({ units_lo: lo, units_hi: hi });
-  check("C15 the tab's unitRange() is the same rule",
+  check("C15 the builder's unit_range_label is the fixture's label",
     ur([Uj(0, 0)]) === L.zero && ur([Uj(0, 0), Uj(2, 2)]) === L.zero_mix
       && ur([Uj(0, 0), Uj(2, 2), Uj(3, 3)]) === L.zero_range
-      && ur([Uj(4, 4), Uj(5, 5)]) === "4\u20135 units" && ur([Uj(null, null)]) === "units vary");
+      && ur([Uj(4, 4), Uj(5, 5)]) === "4\u20135 units" && ur([Uj(null, null)]) === L.none);
   // Seeds 1, 2, 4, 5 and 6 read Pre-Calculus Mathematics as divergent from
   // MATH 155 "Precalculus" under the set-order squash; seeds 0, 3 and 7 did not.
   const again = [1, 2, 3].map(fixtureRun);
@@ -357,9 +343,9 @@ function fixtureRun(seed) {
       + "daily-dashboard.yml rebuilds it (C1-C11 prove the builder meanwhile)\n");
     return;
   }
-  // The tab's own range, so the name and the line beside it are compared,
+  // The builder's own range, so the name and the line beside it are compared,
   // never a third derivation written here.
-  const unitRange = makeWin().CPL_CR_REFERENCE._unitRange;
+  const unitRange = pyUnitRange;
   const named = groups.filter(g => g.units_differ && !g.official_applied);
   // Card 3 changed how a 0 reads. A worklist without its stamp was named by the
   // rule before it, so its groups that state a 0 are compared once the next

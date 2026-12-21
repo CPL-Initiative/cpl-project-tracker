@@ -4,9 +4,9 @@
     python3 tests/cr_recommended_test.py
 
 D4 keeps ACE's text untouched and title-cases a lowercase military-style line in the Recommended column only; D7 keeps
-the X on a C-ID number; D8 says "and", never "&". recommended_wording in kb/cr_typographic.py and crRecommended in
-cr_reference.js are one rule in two languages: tests/fixtures/cr_recommended_cases.json holds the cases both must
-agree on, and tests/cr_recommended.test.js runs the same file there. Change both, and the fixture, together.
+the X on a C-ID number; D8 says "and", never "&". recommended_wording in kb/cr_typographic.py is the rule.
+tests/fixtures/cr_recommended_cases.json holds the cases. The Common CRs list shows the canonical text the
+builder stored and does not keep a second copy of the rule.
 
 The failure modes: a frame ACE wrote rewritten, a C-ID's X dropped or a random word uppercased, an "&" left in a
 builder-chosen name, and the source text changed instead of shown beside its Recommended form.

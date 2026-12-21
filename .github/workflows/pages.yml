@@ -226,11 +226,10 @@ jobs:
             "_site/kb/unclassified_preseed.json"
             "_site/kb/unclassified_suggestions.json"
             "_site/kb/issuer_preseed.json"
-            # The Common CR Reference worklist. The tab is USELESS without it —
+            # The Common CR Reference worklist. The Common CRs list is useless without it —
             # a prune that drops it renders an empty queue rather than an error,
             # which reads as "nothing left to curate".
             "_site/kb/cr_reference_worklist.json"
-            "_site/cr_reference.js"
             # Sierra's built-in rules, GENERATED from cpl-chat/index.ts. Same
             # reason as the worklist above: without it the built-in rules pane
             # renders "could not load" instead of the ten rules governing Sierra.
