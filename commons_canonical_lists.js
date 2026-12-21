@@ -364,13 +364,11 @@
       confirm: function (row) {
         var code = esc(row.code).trim();
         if (!SUBJ4_RE.test(code)) return { error: "This discipline has no common subject code to confirm. Use Edit to file one." };
-        if (canonCollision(row, code) === "declined") return { error: "The code was left as it stands." };
         return { put: [{ course_id: ADAPTERS.subjects.key(row), field: "canonical_subj4", value: code }], shown: code };
       },
       edit: function (row, text) {
         var code = esc(text).trim().toUpperCase();
         if (!SUBJ4_RE.test(code)) return { error: "A common subject code is four capital letters, like ENGL." };
-        if (canonCollision(row, code) === "declined") return { error: "The code was left as it stands." };
         return { put: [{ course_id: ADAPTERS.subjects.key(row), field: "canonical_subj4", value: code }], shown: code };
       },
       note: function (row, text) {
@@ -568,11 +566,19 @@
       var discs = j.disciplines || {};
       state.subjCodes = Object.keys(discs).map(function (name) { return discs[name].canonical_subj4; }).filter(Boolean);
       state.subjCodes = state.subjCodes.filter(function (c, i) { return state.subjCodes.indexOf(c) === i; }).sort();
+      var codeCount = {};
+      Object.keys(discs).forEach(function (name) {
+        var c = esc((discs[name] || {}).canonical_subj4);
+        if (c) codeCount[c] = (codeCount[c] || 0) + 1;
+      });
       var rows = Object.keys(discs).map(function (name) {
         var d = discs[name] || {};
         var who = esc(d.reviewed_by);
         var person = who && !/@bot\b/i.test(who) && !/^csr-/i.test(who);
-        var raw = d.canonical_subj4 ? (person ? "Settled, confirmed by a person" : "Settled, on the authority rule") : "Needs review";
+        /* A code two disciplines share is not settled: Curate still has to confirm or change it, and Confirm
+           as it stands then asks before the write (COBIx, #5249). Production held 0 shared codes on 2026-12-21. */
+        var shared = d.canonical_subj4 && codeCount[d.canonical_subj4] > 1;
+        var raw = (!d.canonical_subj4 || shared) ? "Needs review" : (person ? "Settled, confirmed by a person" : "Settled, on the authority rule");
         var dr = drafts[name] || {};
         var top6 = d.top_modal_6digit || "";
         var cip = top6 && cipMap[top6] ? cipMap[top6] : null;
@@ -1763,8 +1769,8 @@
   function markSaved(tab, row, kind, plan, note) {
     var rk = rowKey(tab, row);
     if (kind === "hold") { state.held[rk] = note || "held"; return; }
-    delete state.held[rk];
     if (tab === "subjects" && kind === "note") { row.note = plan.shown; return; }
+    delete state.held[rk];
     if (tab === "subjects") { row.code = row.primary = plan.shown; row.statusRaw = "Settled, confirmed by a person"; }
     else state.curated[rk] = plan.shown;
   }
@@ -1790,6 +1796,12 @@
     rows.forEach(function (r) {
       var plan = kind === "confirm" ? a.confirm(r) : (kind === "edit" ? a.edit(r, text) : (kind === "note" && a.note ? a.note(r, text) : a.hold(r, text || "")));
       if (plan.error) { state.msg[rowKey(tab, r)] = plan.error; return; }
+      /* Collision confirm is a save-time dialog. confirm()/edit() stay side-effect-free so paint() and AI Assist
+         can ask whether a row is confirmable without popping window.confirm (COBIx, #5249). */
+      if (tab === "subjects" && (kind === "confirm" || kind === "edit")) {
+        var code = kind === "edit" ? esc(text).trim().toUpperCase() : esc(r.code).trim();
+        if (canonCollision(r, code) === "declined") { state.msg[rowKey(tab, r)] = "The code was left as it stands."; return; }
+      }
       /* A Confirm or Edit settles a held row, so the same batch files an empty hold for this person. The newest
          person's hold is the one that counts and an empty one reads as no hold, so the row stops showing held
          on the next load even when someone else held it, and nothing is deleted. */
@@ -1934,6 +1946,10 @@
     var a = adapterFor(tab), r = m.item, rk = rowKey(tab, r);
     var plan = kind === "accept" ? a.confirm(r) : (kind === "change" ? a.edit(r, text) : a.hold(r, text || "held"));
     if (plan.error) { st.msg = plan.error; paint(); return Promise.resolve(); }
+    if (tab === "subjects" && (kind === "accept" || kind === "change")) {
+      var code = kind === "change" ? esc(text).trim().toUpperCase() : esc(r.code).trim();
+      if (canonCollision(r, code) === "declined") { st.msg = "The code was left as it stands."; paint(); return Promise.resolve(); }
+    }
     if (kind !== "hold") plan = withHoldCleared(tab, r, plan);
     var before = { code: r.code, primary: r.primary, statusRaw: r.statusRaw, curated: state.curated[rk], held: state.held[rk] };
     st.busy = true; st.msg = "Saving…"; paint();

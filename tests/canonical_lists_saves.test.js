@@ -7,7 +7,9 @@
 //   (5) person-settled read-back: a person's live save marks the row curated; a machine row alone does not;
 //   (6) CRs Confirm keeps the text as it stands (never the cleaned-up guess); the guess only prefills Edit;
 //   (7) a refused save says so, and the row stays uncurated;
-//   (8) while commons_save.js is loading, or if it fails, Curate never falls back to the in-memory panel (COBIx, #5147).
+//   (8) while commons_save.js is loading, or if it fails, Curate never falls back to the in-memory panel (COBIx, #5147);
+//   (10) a shared Subjects code never pops window.confirm on render; Confirm/Edit ask only on save (COBIx, #5249);
+//   (11) saving a note on a held row keeps the hold badge.
 // Run from repo root: node tests/canonical_lists_saves.test.js
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -19,6 +21,11 @@ function check(name, cond) { results.push([name, !!cond]); }
 
 const SUBJECTS = { disciplines: {
   "Ethnic Studies": { canonical_subj4: "", reviewed_by: "", total_mids: 4 },
+  "English": { canonical_subj4: "ENGL", reviewed_by: "slee@cccco.edu", total_mids: 9 }
+} };
+const COLLIDE = { disciplines: {
+  "Cabinet Making": { canonical_subj4: "CNSC", reviewed_by: "slee@cccco.edu", total_mids: 3 },
+  "Construction": { canonical_subj4: "CNSC", reviewed_by: "slee@cccco.edu", total_mids: 5 },
   "English": { canonical_subj4: "ENGL", reviewed_by: "slee@cccco.edu", total_mids: 9 }
 } };
 function jsonRes(body, status) {
@@ -46,6 +53,8 @@ function mount(hash, opts) {
     authHeaders: function (extra) { const h = { apikey: "anon", Authorization: "Bearer " + (s ? s.access_token : "anon") }; for (const k in extra || {}) h[k] = extra[k]; return h; }
   };
   w.prompt = function () { return opts.holdNote == null ? "check with faculty" : opts.holdNote; };
+  const confirms = [];
+  w.confirm = function (msg) { confirms.push(String(msg || "")); return opts.confirmAnswer !== false; };
   const writes = [];
   w.fetch = function (url, init) {
     const u = String(url), method = (init && init.method) || "GET";
@@ -56,7 +65,7 @@ function mount(hash, opts) {
       if (method === "DELETE") return Promise.resolve(jsonRes([{ course_id: "x", field: "list_hold" }]));
       return Promise.resolve(jsonRes(body));
     }
-    if (/discipline_canonical_subj4\.json/.test(u)) return Promise.resolve(jsonRes(SUBJECTS));
+    if (/discipline_canonical_subj4\.json/.test(u)) return Promise.resolve(jsonRes(opts.subjects || SUBJECTS));
     if (/kb_curation\?select=course_id,field,value,reviewed_at,reviewer_label/.test(u)) return Promise.resolve(jsonRes(opts.live || []));
     if (/cr_reference_decisions/.test(u)) return Promise.resolve(jsonRes(opts.crs || []));
     return Promise.resolve(jsonRes([], 404));
@@ -67,7 +76,7 @@ function mount(hash, opts) {
     el.textContent = src;
     w.document.body.appendChild(el);
   });
-  return { w: w, d: w.document, writes: writes };
+  return { w: w, d: w.document, writes: writes, confirms: confirms };
 }
 const tick = function () { return new Promise(function (r) { setTimeout(r, 0); }); };
 async function settle() { for (let i = 0; i < 25; i++) await tick(); }
@@ -232,6 +241,70 @@ async function openCurate(m, tab) {
   m = mount("#commons/lists/subjects", { phrase: true });
   await openCurate(m, "subjects");
   check("(9) phrase only: Note is not drawn and nothing is sent", !button(m.d, "Note") && m.writes.length === 0);
+
+  // (10) shared code: confirm() is a render-time predicate, the dialog waits for the save
+  m = mount("#commons/lists/subjects", { signedIn: true, subjects: COLLIDE, confirmAnswer: false });
+  await openCurate(m, "subjects");
+  check("(10) ⭐ opening Curate on two disciplines that share CNSC does not call window.confirm",
+    m.confirms.length === 0);
+  check("(10) Confirm as it stands stays enabled for a colliding code",
+    button(m.d, "Confirm as it stands") && button(m.d, "Confirm as it stands").disabled === false);
+  button(m.d, "Confirm as it stands").click();
+  await settle();
+  check("(10) ⭐ declining Confirm asks once and sends no write",
+    m.confirms.length === 1 && /CNSC is already the Common SUBJ of/.test(m.confirms[0]) &&
+    m.writes.length === 0 && /left as it stands/.test(m.d.querySelector(".ccl-side").textContent));
+
+  m = mount("#commons/lists/subjects", { signedIn: true, subjects: COLLIDE, confirmAnswer: true });
+  await openCurate(m, "subjects");
+  button(m.d, "Confirm as it stands").click();
+  await settle();
+  const c1 = m.writes[0];
+  check("(10) ⭐ accepting Confirm saves the shared code",
+    m.confirms.length === 1 && c1 && c1.body[0].field === "canonical_subj4" && c1.body[0].value === "CNSC" &&
+    /_CANON_SUBJ4::/.test(c1.body[0].course_id));
+
+  m = mount("#commons/lists/subjects", { signedIn: true, confirmAnswer: false });
+  await openCurate(m, "subjects");
+  check("(10) opening Curate on a discipline with no code does not call window.confirm", m.confirms.length === 0);
+  button(m.d, "Edit").click();
+  await settle();
+  input = m.d.querySelector(".ccl-side input");
+  input.value = "ENGL"; input.dispatchEvent(new m.w.Event("input"));
+  button(m.d, "Save").click();
+  await settle();
+  check("(10) ⭐ declining Edit of Ethnic Studies onto ENGL asks once and sends no write",
+    m.confirms.length === 1 && /ENGL is already the Common SUBJ of English/.test(m.confirms[0]) &&
+    m.writes.length === 0 && /left as it stands/.test(m.d.querySelector(".ccl-side").textContent));
+
+  m = mount("#commons/lists/subjects", { signedIn: true, confirmAnswer: true });
+  await openCurate(m, "subjects");
+  button(m.d, "Edit").click();
+  await settle();
+  input = m.d.querySelector(".ccl-side input");
+  input.value = "ENGL"; input.dispatchEvent(new m.w.Event("input"));
+  button(m.d, "Save").click();
+  await settle();
+  const e1 = m.writes[0];
+  check("(10) ⭐ accepting Edit saves ENGL onto Ethnic Studies",
+    m.confirms.length === 1 && e1 && e1.body[0].course_id === "_CANON_SUBJ4::Ethnic Studies" &&
+    e1.body[0].field === "canonical_subj4" && e1.body[0].value === "ENGL");
+
+  // (11) a note on a held row keeps the hold badge
+  m = mount("#commons/lists/subjects", { signedIn: true });
+  await openCurate(m, "subjects");
+  button(m.d, "Hold").click();
+  await settle();
+  button(m.d, "Note").click();
+  await settle();
+  input = m.d.querySelector(".ccl-side input");
+  input.value = "kept while held"; input.dispatchEvent(new m.w.Event("input"));
+  button(m.d, "Save note").click();
+  await settle();
+  const noteHold = m.writes[1];
+  check("(11) ⭐ saving a note on a held row writes the note and leaves the hold badge",
+    noteHold && noteHold.body.length === 1 && noteHold.body[0].field === "canonical_subj4_notes" &&
+    /held: check with faculty/.test(m.d.querySelector(".ccl-side").textContent));
 
   const failed = results.filter(function (r) { return !r[1]; });
   results.forEach(function (r) { console.log((r[1] ? "ok   " : "FAIL ") + r[0]); });
