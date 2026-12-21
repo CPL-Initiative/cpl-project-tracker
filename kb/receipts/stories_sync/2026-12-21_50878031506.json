@@ -1,0 +1,49 @@
+{
+ "at": "2026-12-21T19:14:57Z",
+ "run_id": "50878031506",
+ "rows": 42,
+ "by_status": {
+  "Published": 34,
+  "Draft": 8
+ },
+ "before": 38,
+ "after": 38,
+ "changes": [
+  {
+   "k": "david",
+   "action": "updated",
+   "fields": [
+    "crops",
+    "focus",
+    "frame"
+   ],
+   "photo": null,
+   "logo": null,
+   "not_published": "Draft"
+  },
+  {
+   "k": "johnr",
+   "action": "updated",
+   "fields": [
+    "crops",
+    "focus",
+    "frame"
+   ],
+   "photo": null,
+   "logo": null,
+   "not_published": "Draft"
+  }
+ ],
+ "updated_not_published": [
+  {
+   "k": "david",
+   "status": "Draft"
+  },
+  {
+   "k": "johnr",
+   "status": "Draft"
+  }
+ ],
+ "kept_blank_not_published": [],
+ "undo": "git revert the commit that carries this receipt"
+}

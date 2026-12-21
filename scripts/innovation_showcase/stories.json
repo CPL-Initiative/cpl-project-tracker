@@ -386,7 +386,38 @@
   "src": "web (16) = deck course list; deck text says 13",
   "fullName": "David B.",
   "pos": "50% 70%",
-  "logo": "logos/san-bernardino-valley-college.png"
+  "logo": "logos/san-bernardino-valley-college.png",
+  "frame": {
+   "x": 47,
+   "y": 57,
+   "py": 57,
+   "z": 100,
+   "fit": false
+  },
+  "crops": {
+   "hero_desktop": {
+    "x": 0.0,
+    "y": 0.3466,
+    "w": 1.0,
+    "h": 0.5161
+   },
+   "story_desktop": {
+    "x": 0.0,
+    "y": 0.1111,
+    "w": 1.0,
+    "h": 0.8889
+   },
+   "website_card": {
+    "x": 0.0,
+    "y": 0.4509,
+    "w": 1.0,
+    "h": 0.2667
+   }
+  },
+  "focus": {
+   "x": 0.47,
+   "y": 0.57
+  }
  },
  {
   "k": "julio",
@@ -483,11 +514,29 @@
   "photoFrom": "stories/johnr-1797135369422-1.png",
   "logo": "logos/norco-college.png",
   "frame": {
-   "x": 54,
-   "y": 65,
-   "py": 65,
+   "x": 52,
+   "y": 48,
+   "py": 48,
    "z": 100,
    "fit": false
+  },
+  "crops": {
+   "hero_desktop": {
+    "x": 0.01,
+    "y": 0.2906,
+    "w": 0.8619,
+    "h": 0.4301
+   },
+   "website_card": {
+    "x": 0.0,
+    "y": 0.3331,
+    "w": 1.0,
+    "h": 0.2578
+   }
+  },
+  "focus": {
+   "x": 0.52,
+   "y": 0.48
   }
  },
  {
