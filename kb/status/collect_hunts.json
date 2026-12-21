@@ -2,15 +2,15 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 329,
-    "frees": 26262,
+    "rows": 330,
+    "frees": 26596,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 18,
-      "courses": 26262,
+      "courses": 26596,
       "credentials": 846,
-      "other": 6252,
+      "other": 6227,
       "programs": 2509
     },
     "kinds": {
@@ -62,6 +62,10 @@
         "rows": 1,
         "frees": 319
       },
+      "outline_gap_split": {
+        "rows": 1,
+        "frees": 292
+      },
       "subject_remint_evidence_bar": {
         "rows": 1,
         "frees": 259
@@ -95,8 +99,8 @@
         "frees": 319
       },
       "rechecks_not_run": {
-        "rows": 3,
-        "frees": 192
+        "rows": 2,
+        "frees": 167
       },
       "reader_build_item": {
         "rows": 1,
@@ -141,6 +145,10 @@
       "programs_filed_not_live": {
         "rows": 3,
         "frees": 77
+      },
+      "census_verdict_drop": {
+        "rows": 1,
+        "frees": 42
       },
       "outline_page_no_outcomes": {
         "rows": 1,
@@ -1355,8 +1363,8 @@
       ],
       "from": "S803n night run, the 12:12Z firing of 2026-12-13",
       "found_on": "2026-12-13",
-      "recheck_on": "2026-12-21",
-      "recheck_note": "S830, 2026-12-17: not done. Thursday's five captures went to the three colleges owed one, Lake Tahoe and Fresno City; the new provenance record and its capture wait for Monday's rotation. Outcome not recorded."
+      "recheck_on": "2026-12-22",
+      "recheck_note": "S851, 2026-12-21 (the 07:12Z firing): not rechecked. The rotation is the first firing of Monday Dec 21 Pacific (06:12Z Dec 22), as S847n recorded; this firing ran on Sunday night Pacific. Outcome not recorded."
     },
     {
       "kind": "outline_verdict",
@@ -1560,6 +1568,36 @@
           "recheck_on": "2026-12-10"
         }
       ]
+    },
+    {
+      "area": "courses",
+      "pillar": "Collect",
+      "found_on": "2026-12-21",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "id": "hunt-courses-palomar-active-codes-no-outline-carries-s851",
+      "key": "hunt-courses-palomar-active-codes-no-outline-carries-s851",
+      "kind": "outline_gap_split",
+      "college": "Palomar College",
+      "source": "New-only reread 50750366432 and load 50752683398 (receipt kb/receipts/course_outcomes_palomar_50752683398.json); live SELECT 2026-12-21T07:44:08Z; the queue's live count of 2026-12-20T20:44:37Z",
+      "reason": "Palomar holds 1,118 SLO rows live, and the queue counts SLOs on 791 of 1,093 Active-program courses (302 left). The new-only reread found only 10 courses no filed read held (PRE 901 to PRE 940, all now loaded): the read's own count is 1,118 wanted, 1,108 already read. So about 290 of the 302 are codes the Active programs name that no filed outline carries under that code. Which are renumbered codes, which are retired courses and which the index lacks has not been counted: outcome not recorded.",
+      "examples": [
+        "new_only: wanted_all 1,118, already_read 1,108, asked 10",
+        "Loaded tonight: PRE 901 Introduction to the Construction Trades Industry, PRE 902 OSHA 10 Certification, PRE 940 Sheet Metal - Hands On Skills",
+        "Live: 1,118 SLO rows against 791 Active-program courses counted with SLOs"
+      ],
+      "recheck_on": "2026-12-23",
+      "owner": "COBI (Courses)",
+      "frees": {
+        "n": 292,
+        "what": "courses"
+      },
+      "from": "S851, the 07:12Z firing of 2026-12-21",
+      "leaves_when": "The Active-program course codes with no SLO row are listed from a live read and each is named as a renumbered code, a course with no outline in the index, or an outline that prints none."
     },
     {
       "kind": "outline_reread",
@@ -1963,7 +2001,7 @@
         "Fourteen rows dated 2026-12-20, ten of them owned by Sky (Programs)"
       ],
       "found_on": "2026-12-20",
-      "recheck_on": "2026-12-21",
+      "recheck_on": "2026-12-22",
       "owner": "COBI (Programs)",
       "leaves_when": "every row past its date has a recheck note from a firing, or the list is sorted so each firing takes the oldest dates first and the count past date is printed in the night section",
       "frees": {
@@ -1978,7 +2016,8 @@
       ],
       "pillar": "Build",
       "from": "S847n (the 06:12Z firing of 2026-12-20)",
-      "key": "hunt-hunt-rows-167-past-their-recheck-date-s847n"
+      "key": "hunt-hunt-rows-167-past-their-recheck-date-s847n",
+      "recheck_note": "S851, 2026-12-21 (the 07:12Z firing): 129 of 226 rows carried a date of Dec 21 or earlier at the start. The firing worked 12 on evidence (two closed, three added, the anon-reads row re-read from edge_logs, seven rotation rows moved to Monday Pacific with the reason); 119 of 227 remain past their date, not rechecked: outcome not recorded."
     },
     {
       "area": "courses",
@@ -3317,8 +3356,8 @@
       "pillar": "Collect",
       "from": "S796n night run, the 08:13Z firing of 2026-12-12",
       "found_on": "2026-12-12",
-      "recheck_on": "2026-12-21",
-      "recheck_note": "S830, 2026-12-17 (the 09:12Z firing, Thursday's rotation): free capture 50018910432 on claude/s830-capture-southwestern met the same answer a third time (Dec 12, Dec 13, Dec 17): robots.txt answered a challenge, 0 pages read in 5.9 seconds, 233 programs not_found. Nothing was tried around it and the preview is not a capture. The challenge has now stood for five days; docs/reference/blocked_sources.md holds no other route for catalog.swccd.edu. Next: Monday's rotation (Dec 21) tries once more; if it meets the challenge again, a new row passes it to Sam with the Nov 30 capture as the example."
+      "recheck_on": "2026-12-22",
+      "recheck_note": "S851, 2026-12-21 (the 07:12Z firing): not rechecked. The rotation is the first firing of Monday Dec 21 Pacific (06:12Z Dec 22), as S847n recorded; this firing ran on Sunday night Pacific. Outcome not recorded."
     },
     {
       "kind": "outline_reread",
@@ -3399,6 +3438,37 @@
       "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:44Z: 0 of the 45 hold a record. The loader's rule is unchanged, and the three pages to read by hand were not read."
     },
     {
+      "area": "courses",
+      "pillar": "Collect",
+      "found_on": "2026-12-21",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "id": "hunt-courses-crafton-hills-census-reads-test-record-s851",
+      "key": "hunt-courses-crafton-hills-census-reads-test-record-s851",
+      "kind": "census_verdict_drop",
+      "college": "Crafton Hills College",
+      "source": "kb/course_outline_census/census_49204036771.json (Dec 14) against census_50645261109.json (Dec 20); kb/course_outline_index/index_44477383894.json; python3 scripts/next_slo_colleges.py --all",
+      "reason": "The comparison of the two full censuses shows 13 colleges with a better outline verdict and one with a worse one: Crafton Hills went from outline_with_slos to outline, and the outline queue stopped offering it a reread ('the census's craftonhills.curriqunet.com outline printed no SLO heading') with 42 Active-program courses still without SLOs. The census now starts from the index's first course in code order, ABC 222 (course 9269, titled 'eee', a test record), filed under report 337, which prints an outline and no SLO heading; 1,076 of the index's 1,849 courses carry report 343, which the Dec 14 census read with its SLO heading. #5214 sends the census to the next indexed course after an outline with no SLO heading and keeps the best try.",
+      "examples": [
+        "Dec 14: craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1?entityType=Course&reportId=343 read outline_with_slos",
+        "Dec 20: .../AllFieldsReportByEntity/9269?entityType=Course&reportId=337 read outline, no SLO heading",
+        "The queue's line: SLOs on 492 of 534 Active-program courses, 42 left; no reread to offer"
+      ],
+      "recheck_on": "2026-12-22",
+      "owner": "COBI (Courses)",
+      "frees": {
+        "n": 42,
+        "what": "courses"
+      },
+      "from": "S851, the 07:12Z firing of 2026-12-21",
+      "leaves_when": "#5214 is on main and a census run with only=Crafton Hills reads outline_with_slos again, so the queue offers the college its reread.",
+      "recheck_note": "S851, 2026-12-21 08:03Z: #5214 merged at 07:56Z on COBIx's No blockers. Census 50756073731 (only=Crafton Hills, #5218) tried course 9269 on report 337, then ACCT 010 (course 11256) on report 343, and reads outline_with_slos. The row leaves once #5218 is on main and the queue's line for the college offers the reread."
+    },
+    {
       "area": "programs",
       "id": "hunt-programs-anon-reads-of-program-records-time-out-s836n",
       "kind": "failed_read",
@@ -3411,7 +3481,7 @@
         "11:16Z Dec 17: program_requirement_records and coci_college_programs, the minute the nightly click-through opened the Programs List"
       ],
       "found_on": "2026-12-18",
-      "recheck_on": "2026-12-21",
+      "recheck_on": "2026-12-23",
       "owner": "COBI (Programs)",
       "leaves_when": "A 24-hour read of edge_logs shows no HTTP 500 on program_requirement_records or coci_college_programs, or each remaining one is explained on this row.",
       "frees": {
@@ -3425,7 +3495,7 @@
       "pillar": "Collect",
       "from": "S836n, the 10:12Z firing, 2026-12-18 (docs/session_836_handoff.md, night section)",
       "key": "hunt-programs-anon-reads-of-program-records-time-out-s836n",
-      "recheck_note": "S847n, 2026-12-20 (the 07:12Z firing), edge_logs from 2026-12-19T12:35Z (after #5121's indexes) to 2026-12-20T07:20Z: no HTTP 500 on program_requirement_records or coci_college_programs under any role. Anon read program_requirement_records 49 times (slowest 2,517 ms, under the 3-second limit by a sixth) and coci_college_programs 46 times (slowest 1,449 ms). The nightly click-through, whose headless browser made the 8 failures of the 10:00Z hour on Dec 19 before the indexes, has not opened the Programs List since; it is the test this row waits on. Left in the 24 hours: course_outcomes answered 500 to anon 5 times (4 keyset pages at 07:00Z Dec 19, one select=id count at 06:27Z Dec 20, beside outcome loads). Before this: S841n, 12:12Z Dec 19, measured the two reads and added the indexes (419 and 119 buffers after)."
+      "recheck_note": "S851, 2026-12-21 (the 07:12Z firing), edge_logs 2026-12-20T07:20Z to 2026-12-21T07:20Z: anon read program_requirement_records 62 times (slowest 1,375 ms) and coci_college_programs 69 times (slowest 2,452 ms) with no HTTP 500, the second clean day. One 500 under a signed-in person: 05:49:02Z Dec 21, the Programs List's read ordered by college and control_number (9,249 ms, a statement timeout at 05:49:11Z), in the same seconds the daily build's keyset read of course_outcomes also timed out (05:49:06Z); the page's one retry answered. Still owed: the nightly click-through opening the Programs List."
     },
     {
       "id": "hunt-programs-s796n-lookup-found-unfiled-by-rule",
@@ -4119,35 +4189,6 @@
       ],
       "pillar": "Collect",
       "from": "S776n night run, the 10:12Z firing of 2026-12-07 (docs/session_777_handoff.md)"
-    },
-    {
-      "area": "courses",
-      "id": "hunt-courses-census-after-5008-not-run-s829",
-      "key": "hunt-courses-census-after-5008-not-run-s829",
-      "kind": "rechecks_not_run",
-      "college": "Statewide",
-      "source": "PR #5008 (the census follow-up to #5003); course-outline-census.yml; kb/course_outline_census/census_49204036771.json",
-      "reason": "Sam's Connect rulings of 2026-12-16, item 2. #5003 merged at 06:39Z and no census has run since. #5008 (high-risk, waiting on COBIx at the end of the 07:12Z firing) takes COBIx's three notes: the widest index, the next course after a report with no outline, a same-host sign-in flip. Owed after it merges: one census with only=Victor Valley,Berkeley City, which should show both rows public; then a comparison of the first full census with census 49204036771 for any host whose outline verdict drops, since about 25 indexed hosts now start from a report (COBIx's note 1).",
-      "examples": [
-        "Victor Valley College: sign_in on census 49204036771, index 49990609488 holds 1,267 report addresses",
-        "Berkeley City College: sign_in beside an outline the census read",
-        "Saddleback College: reads index_44887971233.json (1,676 courses) under #5008"
-      ],
-      "found_on": "2026-12-17",
-      "recheck_on": "2026-12-21",
-      "owner": "The CPL queue (nightly)",
-      "leaves_when": "A census run after #5008's merge shows Victor Valley and Berkeley City public, and the comparison with census 49204036771 is recorded.",
-      "frees": {
-        "n": 25,
-        "what": "indexed curriQunet and CurricUNET hosts whose census row now starts from a report"
-      },
-      "actions": [
-        "Read the examples and the file named in the source",
-        "Recheck on the date; if nothing moved, keep the row and record 'outcome not recorded'"
-      ],
-      "pillar": "Collect",
-      "from": "S829 (SkyStilt), the 07:12Z firing, 2026-12-17 (docs/session_830_handoff.md)",
-      "recheck_note": "S836n, 2026-12-18 (the 09:12Z firing): the first half is met: census 50003304807 (Dec 17 07:47Z, only= Victor Valley and Berkeley City) shows both rows public with an outline. No full census has run since #5008: the newest full one is 49204036771 (Dec 14). The workflow runs a full census on main each Sunday about 2 AM PT, so the comparison is owed after the Dec 20 run; no extra dispatch was sent (about 105 minutes over every host)."
     },
     {
       "area": "exhibits",
@@ -5100,7 +5141,7 @@
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-21",
+      "recheck_on": "2026-12-27",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -5117,11 +5158,11 @@
       "key": "outline_reread|Coalinga College",
       "also": [
         {
-          "key": "elumen_guest|Coalinga College",
-          "source": "eLumen public view (trial shell), read with the guest sign-in as Sam's delegate",
-          "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (ruling, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
-          "owner": "COBI, as the CPL curator's eLumen delegate",
-          "recheck_on": "2026-12-21"
+          "key": "hunt-courses-coalinga-guest-read-leftovers-s851",
+          "source": "eLumen guest full read 50749830513 (2026-12-21T07:35Z) and load 50753140334 (receipt kb/receipts/course_outcomes_elumen_westhillscoalinga_50753140334.json); live SELECT 2026-12-21T07:44:08Z",
+          "reason": "Coalinga's full guest read is loaded: 464 SLO rows and 468 objective rows live under the college. What it left: (1) the walk listed and read 569 courses and filed 541 rows; which 28 read courses filed no row is not in the walk file: outcome not recorded. (2) 28 outlines answered 200 and the reader parsed no SLO; their objectives loaded. Whether each prints an SLO section the reader missed has not been read. (3) 49 outlines print no SLOs and no objectives. (4) 381 loaded rows carry no_code_match at confidence 30 (260 courses in the read): no loaded Coalinga program record names the printed code, and several codes print with no space (AET016, AET10).",
+          "owner": "COBI (Courses)",
+          "recheck_on": "2026-12-28"
         }
       ]
     },
@@ -5310,8 +5351,8 @@
       ],
       "from": "S796n night run, the 10:12Z firing of 2026-12-12",
       "found_on": "2026-12-12",
-      "recheck_on": "2026-12-21",
-      "recheck_note": "S830, 2026-12-17 (Thursday's rotation): free capture 50018919815 answered 143 of 153 listed pages (143 on Dec 13 and Nov 30, 136 on Dec 12); ten still do not answer. It lists 19789, 19790, 19791, 33075 and 33824 at the coverage each already holds (0.972, 0.98, 0.955, 0.9, 0.925), and 21937 Real Estate with no closed list at 0.0. None gained, so no paid read was sent: the five rereads are recorded as no gain. Still open: the ten pages' statuses."
+      "recheck_on": "2026-12-22",
+      "recheck_note": "S851, 2026-12-21 (the 07:12Z firing): not rechecked. The rotation is the first firing of Monday Dec 21 Pacific (06:12Z Dec 22), as S847n recorded; this firing ran on Sunday night Pacific. Outcome not recorded."
     },
     {
       "area": "programs",
@@ -6679,8 +6720,8 @@
       "pillar": "Collect",
       "from": "S803n night run, the 08:12Z firing of 2026-12-13",
       "found_on": "2026-12-13",
-      "recheck_on": "2026-12-21",
-      "recheck_note": "S830, 2026-12-17: Thursday's five, sent by the 09:12Z firing (the 08:12Z one stood down), each extract=0, $0: Southwestern 50018910432 (challenge, 0 pages), College of Marin 50018919815 (143 of 153; 56 kept, 39 held at no gain, 6 listed, none gained), College of San Mateo 50018928959 (241 of 277; 60 kept, 4 listed), Lake Tahoe 50018939172 (99 of 99; 79 kept, none listed; 4 general education patterns not found), Fresno City 50018948582 (304 of 304; 221 kept, 12 held at no gain, 5 listed, each a pin refused on its heading: #5016). Next five on Monday Dec 21, by newest loaded_at (live read 09:16Z): Palo Verde, Reedley, Santa Barbara City, Cypress, Chabot (each Nov 30)."
+      "recheck_on": "2026-12-22",
+      "recheck_note": "S851, 2026-12-21 (the 07:12Z firing): not rechecked. The rotation is the first firing of Monday Dec 21 Pacific (06:12Z Dec 22), as S847n recorded; this firing ran on Sunday night Pacific. Outcome not recorded."
     },
     {
       "area": "exhibits",
@@ -6799,8 +6840,8 @@
       ],
       "from": "S803n night run, the 13:12Z firing of 2026-12-13",
       "found_on": "2026-12-13",
-      "recheck_on": "2026-12-21",
-      "recheck_note": "S830, 2026-12-17 (Thursday's rotation): free capture 50018928959 answered 241 of 277 pages again and lists the same four (30818 no text; 41970 at 0.2, 42023 at 0.462, 42137 at 0.571). Every page did not answer, so no paid read was sent. The capture names none of the 36 pages: hunt-programs-san-mateo-unanswered-pages-carry-no-status-s830 carries the reader fault."
+      "recheck_on": "2026-12-22",
+      "recheck_note": "S851, 2026-12-21 (the 07:12Z firing): not rechecked. The rotation is the first firing of Monday Dec 21 Pacific (06:12Z Dec 22), as S847n recorded; this firing ran on Sunday night Pacific. Outcome not recorded."
     },
     {
       "kind": "outline_by_hand",
@@ -7241,7 +7282,7 @@
         "read 49116775662 (2026-12-13, only=41970,42023): priced at $0.21, no extraction, 'the capture is partial (241 of 277 pages answered)'"
       ],
       "found_on": "2026-12-17",
-      "recheck_on": "2026-12-21",
+      "recheck_on": "2026-12-22",
       "owner": "COBI (Programs)",
       "leaves_when": "A capture of College of San Mateo files each unanswered page with its address and status, and 41970, 42023 and 42137 are read or each carries a recorded reason.",
       "frees": {
@@ -7254,7 +7295,7 @@
       ],
       "pillar": "Collect",
       "from": "S830 (SkyRuff), the 09:12Z firing, 2026-12-17 (docs/session_831_handoff.md)",
-      "recheck_note": "S831, 2026-12-17 (11:12Z firing): #5018 (high-risk, waits on COBIx) makes the capture file each listed page that did not answer: pages_unanswered, a tally by access and status, and the first 100 addresses. No capture ran and nothing was spent. Monday Dec 21's rotation captures College of San Mateo once #5018 is on main; its preview then names the 36, and 41970, 42023 and 42137 are read or each takes a recorded reason."
+      "recheck_note": "S851, 2026-12-21 (the 07:12Z firing): not rechecked. The rotation is the first firing of Monday Dec 21 Pacific (06:12Z Dec 22), as S847n recorded; this firing ran on Sunday night Pacific. Outcome not recorded."
     },
     {
       "area": "programs",
@@ -9474,8 +9515,8 @@
       ],
       "from": "S803n night run, the 12:12Z firing of 2026-12-13",
       "found_on": "2026-12-13",
-      "recheck_on": "2026-12-21",
-      "recheck_note": "S830, 2026-12-17: not rechecked this firing; no capture of Evergreen Valley was in Thursday's five. Outcome not recorded."
+      "recheck_on": "2026-12-22",
+      "recheck_note": "S851, 2026-12-21 (the 07:12Z firing): not rechecked. The rotation is the first firing of Monday Dec 21 Pacific (06:12Z Dec 22), as S847n recorded; this firing ran on Sunday night Pacific. Outcome not recorded."
     },
     {
       "area": "library",
