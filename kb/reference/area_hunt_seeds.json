@@ -2,12 +2,12 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 230,
+  "rows": 229,
   "by_area": {
    "exhibits": 26,
    "subjects": 7,
    "common_crs": 2,
-   "courses": 61,
+   "courses": 60,
    "programs": 109,
    "skyview": 4,
    "library": 5,
@@ -7095,37 +7095,6 @@
   },
   {
    "area": "courses",
-   "pillar": "Collect",
-   "found_on": "2026-12-21",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "owner": "Sky (Courses)",
-   "from": "S855, the 14:12Z firing of 2026-12-21",
-   "id": "hunt-courses-guest-loaded-colleges-have-no-new-only-reread-s855",
-   "kind": "reader_fix",
-   "college": null,
-   "source": "python3 scripts/next_slo_colleges.py --all at 2026-12-21T15:00Z on the S855 branch; kb/course_outcomes/queue.json's catalog verdicts; the live count of 2026-12-21T08:05Z",
-   "reason": "Five colleges whose SLOs an eLumen guest read loaded have Active-program courses left and no reread the queue can offer: Bakersfield 11, De Anza 60, Lemoore 14, College of Marin 7 and Antelope Valley 8, 100 courses. A new-only catalog reread counts none of the guest read's SLOs, so it would ask for every record course. At three of the five the catalog is recorded as printing none: Lemoore (S627, 0 of 12 pages), College of Marin (S647) and Antelope Valley (S680), in queue.json. De Anza's catalog answered 1 of 12 trial pages, with SLOs on that one (S641), so the courses left may be ones its new codes print. Bakersfield has no catalog verdict and no catalog trial on file: a 12-page catalog trial would settle it, and the reader's stop does not block a trial. S855 stops that read in the reader and takes the offer out of the queue. The guest road reads a whole tenant by dispatch (course-outcomes-read.yml, road guest) and has no new-only mode, so a reread there asks for 1,100 to 1,800 outlines to reach a handful of courses. Not measured: whether the courses left are in the tenant's public view at all.",
-   "examples": [
-    "De Anza: guest read 46312672023 under kb/course_outcomes/elumen_deanza; SLOs on 743 of 803 Active-program courses, 60 left",
-    "Bakersfield: guest read 46306454606 under elumen_bakersfield; 934 of 945, 11 left",
-    "Lemoore: guest read 46312672023 under elumen_westhillslemoore; 274 of 288, 14 left; its catalog verdict is none (S627, 0 of 12 pages print SLOs)"
-   ],
-   "recheck_on": "2026-12-23",
-   "frees": {
-    "n": 100,
-    "what": "courses"
-   },
-   "leaves_when": "The guest reader takes a new-only list (the courses on Active programs with no SLO row, matched on the Commons key) with a test and the queue offers it, or each college's courses left are shown absent from its tenant's public view.",
-   "key": "hunt-courses-guest-loaded-colleges-have-no-new-only-reread-s855",
-   "replaces": "hunt-courses-elumen-guest-colleges-new-only-reread-asks-whole-catalog-s854"
-  },
-  {
-   "area": "courses",
    "title": "San Jose City College: 24 program courses carry the program file's 12-character code, the subject's name with no number",
    "actions": [
     "Paste a URL",
@@ -7628,6 +7597,22 @@
     "leaves_when": "San Jose City College's program-course rows carry the code alone (the writer fixed at its source and the 1,296 rows corrected on a receipt with their before-values), and one live read shows its SLO count on Active-program courses near the 603 loaded.",
     "frees": {
      "n": 327,
+     "what": "courses"
+    },
+    "owner": "Sky (Courses)"
+   },
+   "area": "courses"
+  },
+  {
+   "id": "hunt-courses-guest-loaded-colleges-have-no-new-only-reread-s855",
+   "kind": "close",
+   "reason": "The guest road's new-only mode (#5235) ran for the five colleges on 2026-12-21 (run 50883119244): De Anza's listing holds 1 course not yet read and its outline prints no SLO, Antelope Valley and Lemoore gave nothing new, College of Marin gave 5 rows (loaded, receipt elumen_marin_50890442578), and Bakersfield's catalog prints none (#5252, 12 of 12 pages). The Active-program courses still left are ones each college's tenant does not list.",
+   "on": "2026-12-21",
+   "by": "S859",
+   "before": {
+    "leaves_when": "The guest reader takes a new-only list (the courses on Active programs with no SLO row, matched on the Commons key) with a test and the queue offers it, or each college's courses left are shown absent from its tenant's public view.",
+    "frees": {
+     "n": 100,
      "what": "courses"
     },
     "owner": "Sky (Courses)"
