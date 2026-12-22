@@ -124,6 +124,10 @@ def read_transcript(path):
                 except (ValueError, TypeError):
                     continue
                 if has_bound and rec.get("subtype") == "compact_boundary":
+                    # Every reading before a compact is spent. Until the first turn after it is written, the size is
+                    # unknown: on 2026-12-22 (S864) a hook ran two seconds after the boundary, read the old 366,840
+                    # as live and called an emergency with 188,373 tokens left.
+                    live = None
                     meta = rec.get("compactMetadata") or {}
                     pre = meta.get("preTokens")
                     if isinstance(pre, int) and pre > 0:
@@ -263,11 +267,12 @@ def run_hook(payload):
 
         # First pass (no compact yet): ride through it. Warn is silent; the
         # emergency line only says "push what is in flight". Keyed by pass so
-        # the c1 warning still speaks after a c0 announcement.
+        # the c1 warning still speaks after a c0 announcement, and a warning
+        # in one pass never mutes the next.
         first_pass = m.get("compactions_seen", 0) == 0
         if first_pass and m["status"] == WARN:
             return 0
-        key = "c0-" + m["status"] if first_pass else m["status"]
+        key = "%s-%s" % (m["pass"], m["status"])
 
         sp = state_path(payload.get("session_id"))
         try:
@@ -275,7 +280,7 @@ def run_hook(payload):
         except OSError:
             prev = ""
         # Escalation speaks; a repeat, or a fall back to warn, stays quiet.
-        if prev == key or (prev == EMERGENCY and m["status"] == WARN):
+        if prev in (key, "%s-%s" % (m["pass"], EMERGENCY)):
             return 0
         try:
             os.makedirs(os.path.dirname(sp), exist_ok=True)
