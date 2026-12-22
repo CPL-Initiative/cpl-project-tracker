@@ -21,42 +21,6 @@
    "slugs": "chaffey"
   },
   {
-   "path": "kb/course_outcomes/ccsf/read_48058005429_p1of4.json",
-   "at": "2026-12-08T12:47:20Z",
-   "wanted": 1422,
-   "slice": 356,
-   "trial": false,
-   "branch": "claude/slo-city_of_san_francisco",
-   "slugs": "city_of_san_francisco"
-  },
-  {
-   "path": "kb/course_outcomes/ccsf/read_48058005429_p2of4.json",
-   "at": "2026-12-08T13:15:49Z",
-   "wanted": 1422,
-   "slice": 356,
-   "trial": false,
-   "branch": "claude/slo-city_of_san_francisco",
-   "slugs": "city_of_san_francisco"
-  },
-  {
-   "path": "kb/course_outcomes/ccsf/read_48058005429_p3of4.json",
-   "at": "2026-12-08T13:44:25Z",
-   "wanted": 1422,
-   "slice": 355,
-   "trial": false,
-   "branch": "claude/slo-city_of_san_francisco",
-   "slugs": "city_of_san_francisco"
-  },
-  {
-   "path": "kb/course_outcomes/ccsf/read_48058005429_p4of4.json",
-   "at": "2026-12-08T14:13:54Z",
-   "wanted": 1422,
-   "slice": 355,
-   "trial": false,
-   "branch": "claude/slo-city_of_san_francisco",
-   "slugs": "city_of_san_francisco"
-  },
-  {
    "path": "kb/course_outcomes/clovis/read_48546903287_p1of2.json",
    "at": "2026-12-10T12:51:50Z",
    "wanted": 428,
