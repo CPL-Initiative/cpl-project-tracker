@@ -1,8 +1,8 @@
-run=2026-12-19T06:30Z S841 Napa Valley College: the committee page that links every course outline PDF (host entry from #5054; page read 50241451455; hunt-courses-napa-valley-committee-pdfs-not-indexed-s828)
+run=2026-12-22T00:10Z S860 Victor Valley College, a fresh index that keeps decimal codes (the index of run 49990609488 folds them; hunt-courses-victor-valley-decimal-codes-fold-in-index-s852)
 discover=
-index=
-pdflist=https://www.napavalley.edu/programs-and-academics/academic-affairs/academic-senate/committees/course-outlines-of-record/index.html
-slugs=napa_valley
-report=
+index=https://victorvalley.curriqunet.com/
+pdflist=
+slugs=victor_valley
+report=outline
 status=
 client=
