@@ -103,3 +103,39 @@ record is this section.
 **Let go:** no PR subscription, check-in or artifact watch was made.
 
 Mode: single (3 programs ready, floor 25; 7 free captures). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 06:12-07:35 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 1. Waiting on COBIx: none. Hunt rows added: 0.
+
+### The 08:12Z firing (S862n)
+
+No session was live (no open PR; `main`'s last session commit was #5284 at 07:39Z) and the dashboard had its run
+(50934083873). Lock `S862n 2026-12-22T08:12Z`, released at the end. #5284 and #5285 are merged; no PR was open at the start.
+
+Mode: one session, tail mode (3 programs ready against a floor of 25, census of Dec 21 23:53Z, 30 more waiting on a
+reader change; the UTC day's outline runs were used by S860, and outline work stays with its wake at 00:07Z Dec 23).
+
+- **College of San Mateo is done, with no paid read** (lane `program-requirements-harvest`). A live read at 08:15Z found the college holding 75 rows, 41970,
+  42023 and 42137 among them, each loaded Dec 16 from the staged batch `hand_filed_20261214_rounds` (S819). The census
+  sets 30818 aside as not in the catalog. The preview lists the three because it compares with the page reads in
+  `sources.json`, and their records were filed by hand. Read 51008418891 (`claude/s862n-read-san-mateo`) was
+  dispatched before that live read and canceled at checkout, before pricing: $0, nothing filed. Both San Mateo hunt
+  rows are closed; neither San Mateo branch is to be landed. Tail mode in `scheduled_sessions.md` now says to read the
+  live row of a listed program before a paid read.
+- **Chabot** (50989280709, finished 07:51Z): 288 of 288 pages, 234 kept, lists none. Nothing to read.
+- **The CER procedures workflow** had not started its Dec 22 run at 08:15Z (newest: 50855404600, the Dec 21 failure
+  before #5266): outcome not recorded; the next firing reads it.
+- **Steps 6 to 10** (live read 08:14Z): no to-do marked done since Dec 21; the same six Library records read
+  `requested`; no Exhibits-tab rule and no re-analysis request open; the contacts harvest is weekly, on Sundays.
+
+**Hunt rows: added 0, closed 3, rechecked 4.** Closed: San Mateo's two and
+`hunt-library-contents-id-starting-with-digit-refused-s841n` (deploy run 50647041932 shipped `library-revise-draft`
+with #5181 on Dec 20). Rechecked: the rotation row (Chabot; Dec 25), the credential links (451 unverified and 66 never
+checked on Dec 21; Dec 26), American River (not in Monday's seven; Thursday's rotation, Dec 25) and the past-date row
+(127 of 227 rows remain past their date).
+
+One `cpl_memory` row: `f-capture-preview-lists-hand-filed-live-rows-s862n`.
+
+**For the next firing.** 1. The CER procedures run for Dec 22. 2. Thursday's rotation (06:12Z Dec 25) takes American
+River's provenance record first. 3. Outline work at S860's wake, 00:07Z Dec 23.
+
+**Let go:** no PR subscription, check-in or artifact watch was made.
+
+Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 08:12-08:30 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0.
