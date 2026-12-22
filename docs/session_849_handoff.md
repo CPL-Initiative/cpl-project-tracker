@@ -5,6 +5,8 @@ updated: 2026-12-21
 tags: [handoff, session]
 kb-status: internal
 superseded_by: none
+superseded: true
+superseded_by: session_865_handoff.md
 ---
 
 # You are Sky 849

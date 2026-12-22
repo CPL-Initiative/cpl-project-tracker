@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_865_handoff.md
+---
+
 # Session 864 handoff (from Sky 863, 2026-12-22)
 
 **EMERGENCY CHECKPOINT.** Written: this file, the `cpl_memory` rows and two rows in `sam_rulings.md`. Not refreshed: lane files, INDEX, To-Do feed, pipeline tab, kb/README, root README, lessons, KB notes, roadmap, vault session note, docs lint.

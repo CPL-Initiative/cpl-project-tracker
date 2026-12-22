@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_865_handoff.md
+---
+
 # Session 858 handoff (from Sky 857): EMERGENCY checkpoint
 
 Context ran out at c1. This handoff is the only artifact refreshed. NOT refreshed (deferred to Sky 858): lane files (library, adult-ed), cpl_memory rows (the S857 row `d-could-adopt-reads-articulated-identities-s857` still carries pre-WEXP figures 68,674; correct is 54,959 statewide, 1,468 page), INDEX rebuild, To-Do feed, pipeline tab, kb/README, root README, lessons doc, kb-notes, vault session note, decision sheet.

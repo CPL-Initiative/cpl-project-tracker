@@ -4,6 +4,8 @@ created: 2026-12-22
 updated: 2026-12-22
 tags: [handoff]
 kb-status: internal
+superseded: true
+superseded_by: session_865_handoff.md
 ---
 
 # Session 862 handoff, from Sky 861

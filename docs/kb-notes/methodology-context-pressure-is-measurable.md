@@ -1,7 +1,7 @@
 ---
 title: Context pressure is measurable — the counter was on disk the whole time
 created: 2026-08-29
-updated: 2026-08-29
+updated: 2026-12-22
 tags: [methodology, session-memory, checkpoint, tooling, observability]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -170,3 +170,12 @@ tokens), which produce no commits. The hook now lives in the repo's own
 it leaves. The lesson is the same shape as the one this note already carries:
 **recording a measurement and having it fire are two events**, and an install
 step is a third.
+
+## Correction (2026-12-22): a reading from before a compaction is not the live size
+
+A hook can run after the compact boundary is written and before the first turn that follows it. The newest usage row is
+then the old one. In S864 the two were two seconds apart: the meter read 366,840 of 367,874 tokens as live when 188,373
+were left, and called an emergency. It then recorded the emergency as announced, which would have kept the real one
+silent. A boundary now clears the reading, so the size is unknown until the next turn is written, and the announce-once
+state is keyed by pass (#5311). The general lesson: **a last-known value needs to know what ended its validity**, and a
+false alarm that silences the true one costs more than the alarm.

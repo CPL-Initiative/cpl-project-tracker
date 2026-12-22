@@ -6926,7 +6926,7 @@
      ],
      "title": "Context pressure is measurable \u2014 the counter was on disk the whole time",
      "type": "methodology",
-     "updated": "2026-08-29"
+     "updated": "2026-12-22"
     },
     {
      "created": "2026-06-09",
@@ -18469,8 +18469,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 813,
+   "count": 814,
    "docs": [
+    {
+     "created": "",
+     "governs": [],
+     "n": 865,
+     "path": "docs/session_865_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 865 handoff (written by Sky 864)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "",
      "governs": [],
@@ -31535,5 +31549,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1757
+ "total": 1758
 }

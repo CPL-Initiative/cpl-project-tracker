@@ -3,6 +3,8 @@ title: "Session 863 handoff (from Sky 862)"
 created: 2026-12-22
 tags: [handoff]
 kb-status: internal
+superseded: true
+superseded_by: session_865_handoff.md
 ---
 # Session 863 handoff
 
