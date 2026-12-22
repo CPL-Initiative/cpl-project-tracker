@@ -87,10 +87,11 @@ function lines(x) {
     return { at: row ? "job:" + row.getAttribute("data-job") : c ? "card:" + c.getAttribute("data-key") : "?", which: n.getAttribute("data-live-fail") || "", text: txt(n), n: n };
   });
 }
-const ERRORS = ["doubtLiveError", "heldLiveError", "nosubjLiveError", "foldretireLiveError", "foldlookLiveError", "crLiveError", "subjectsLiveError"];
-/* Each overlay: the REST read it makes, the error it records, the job rows and the cards its figures feed. */
+const ERRORS = ["doubtLiveError", "heldLiveError", "nosubjLiveError", "foldretireLiveError", "foldlookLiveError", "misfileLiveError", "crLiveError", "subjectsLiveError"];
+/* Each overlay: the REST read it makes, the error it records, the job rows and the cards its figures feed. shared: another
+   job that reads the same rows and records its own error (misfile reads the Courses List rulings the doubt job reads). */
 const OVERLAYS = [
-  { name: "doubt", fail: "field=eq.ccr_procedure_request", err: "doubtLiveError", at: ["job:doubt", "card:courses"] },
+  { name: "doubt", fail: "field=eq.ccr_procedure_request", err: "doubtLiveError", at: ["job:doubt", "job:misfile", "card:courses"], shared: { "job:misfile": "misfileLiveError" } },
   { name: "held titles", fail: "field=eq.unified_title_assignment", err: "heldLiveError", at: ["job:exhibit", "card:exhibit"] },
   { name: "nosubj", fail: "field=eq.subj_override", err: "nosubjLiveError", at: ["job:nosubj", "card:exhibit"] },
   { name: "foldretire", fail: "field=eq.cid_pattern_fold_retire", err: "foldretireLiveError", at: ["job:foldretire"] },
@@ -103,13 +104,13 @@ const OVERLAYS = [
   for (const o of OVERLAYS) {
     const x = load({ fail: o.fail });
     await x.T.boot(); await settle();
-    const M = x.w.CPL_COMMONS_FRONT.NOW.M, L = lines(x), where = L.map((l) => l.at).sort();
-    check("(L1) ⭐ " + o.name + ": the failed read is recorded on the model, and only it", M && M[o.err] && ERRORS.every((e) => e === o.err || !M[e]),
+    const M = x.w.CPL_COMMONS_FRONT.NOW.M, L = lines(x), where = L.map((l) => l.at).sort(), errs = [o.err].concat(Object.values(o.shared || {}));
+    check("(L1) ⭐ " + o.name + ": the failed read is recorded on the model, and only it", M && errs.every((e) => M[e]) && ERRORS.every((e) => errs.indexOf(e) >= 0 || !M[e]),
       M && ERRORS.filter((e) => M[e]));
     check("(L1) ⭐ " + o.name + ": the line shows on " + o.at.join(" and ") + " and nowhere else",
       JSON.stringify(where) === JSON.stringify(o.at.slice().sort()), where);
     check("(L1) " + o.name + ": each line names " + o.err + " and reads the plain words",
-      L.length && L.every((l) => l.which === o.err && l.text === WORDS), L.map((l) => l.which + " " + l.text));
+      L.length && L.every((l) => l.which === ((o.shared || {})[l.at] || o.err) && l.text === WORDS), L.map((l) => l.which + " " + l.text));
     const card = L.find((l) => /^card:/.test(l.at));
     if (card) check("(L1) " + o.name + ": a card's line sits right under its headline", card.n.previousElementSibling && card.n.previousElementSibling.classList.contains("cmf-headline"));
     x.w.close();
@@ -122,7 +123,7 @@ const OVERLAYS = [
   check("(L2) ⭐ every read answering draws no line anywhere", lines(ok).length === 0, lines(ok).map((l) => l.at));
   check("(L2) ⭐ …and leaves no error on the model", M0 && ERRORS.every((e) => !M0[e]), M0 && ERRORS.filter((e) => M0[e]));
   const front = ok.w.CPL_COMMONS_FRONT;
-  check("(L2) every overlay's job and card is drawn, so no line is missing for lack of a row", ["doubt", "exhibit", "nosubj", "foldretire", "foldlook", "titles"]
+  check("(L2) every overlay's job and card is drawn, so no line is missing for lack of a row", ["doubt", "exhibit", "nosubj", "foldretire", "foldlook", "misfile", "titles"]
     .every((k) => front.droplist.JOBS.all.some((it) => it.key === k)) && ["courses", "exhibit", "cr", "subjects"].every((k) => ok.d.querySelector('.cmf-card[data-key="' + k + '"]')),
     front.droplist.JOBS.all.map((it) => it.key));
   ok.w.close();
