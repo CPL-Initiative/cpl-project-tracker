@@ -8,6 +8,8 @@
 //   (3) the List's first subject is the Catalog's subjOf() answer on every fixture row (subjOf is lifted from
 //       credential_reference.js and run beside it, so a change to one reader fails here until the other follows);
 //   (4) the No Common SUBJ filter, where the Commons count opens, shows only the credentials with none.
+//   (5) the No Common SUBJ word shows no count until the stored subjects have arrived (S836n: the List drew 1,556 for
+//       two to three seconds, then 20, and the nightly click-through read the first figure), and none when they fail.
 // Run from repo root: `npm test` (or `node tests/exhibits_list_subject.test.js`).
 const fs = require("fs");
 const vm = require("vm");
@@ -31,7 +33,7 @@ const OVERLAY = [
   { course_id: "_CREDENTIAL_REVIEW::Overridden", field: "subj_override", value: "MGMT", reviewed_at: "2026-11-01" }
 ];
 
-function load(hash) {
+function load(hash, hold) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="exhibits-root">Loading</div></body></html>',
     { url: "https://example.org/" + (hash || "#exhibits/list"), runScripts: "dangerously" });
   const w = dom.window, calls = [];
@@ -41,7 +43,11 @@ function load(hash) {
     const ok = function (o) { return Promise.resolve({ ok: true, status: 200, json: function () { return Promise.resolve(JSON.parse(JSON.stringify(o))); } }); };
     if (url === "kb/exhibits_review.json") return ok({ schema: 1, written_at: "2026-11-11T05:22:00Z", sources: {}, tiles: {}, steps: {}, colleges: [], held: [] });
     if (url === "kb/exhibits_adoption.json") return ok({ schema: 1, cip_sectors: {}, colleges: [], credentials: {} });
-    if (/\/rest\/v1\/kb_curation/.test(url) && /subj_override/.test(url)) return ok(OVERLAY);
+    if (/\/rest\/v1\/kb_curation/.test(url) && /subj_override/.test(url)) {
+      if (hold && hold.fail) return Promise.resolve({ ok: false, status: 500, json: function () { return Promise.resolve({}); } });
+      if (hold) return new Promise(function (res) { hold.release = function () { res(ok(OVERLAY)); }; });
+      return ok(OVERLAY);
+    }
     if (/\/rest\/v1\/kb_curation/.test(url)) return ok([]);
     return Promise.resolve({ ok: false, status: 404, json: function () { return Promise.resolve({}); } });
   };
@@ -96,6 +102,23 @@ function catalogSubjOf() {
   const nsIssue = ((cm.rows.find((r) => r.key === "exhibit") || {}).issues || []).find((i) => /no Common SUBJ/.test(i.words));
   check("(4) the Commons count for credentials with no Common SUBJ links to that address",
     !nsIssue || nsIssue.open === "#exhibits/list/nosubj", nsIssue && JSON.stringify(nsIssue));
+
+  // (5) The stored subjects held back: the word is drawn with no count; once they arrive it counts the blank one.
+  const word = (d) => txt(Array.from(d.querySelectorAll("button, option")).find((b) => /^No Common SUBJ/.test(txt(b))));
+  const hold = {};
+  const slow = load("#exhibits/list", hold);
+  slow.M.boot(); await settle();
+  slow.M.render(); await settle();   // any redraw mid-read (the review file, the collisions, a hash change) draws the List
+  check("(5) the List is drawn while the stored subjects are still being read", typeof hold.release === "function" && rows(slow.d).length > 0, String(rows(slow.d).length));
+  check("(5) ⭐ No Common SUBJ shows no count before the stored subjects arrive", word(slow.d) === "No Common SUBJ", word(slow.d));
+  if (hold.release) hold.release();
+  await settle(); await settle();
+  check("(5) ⭐ once they arrive the word counts the credentials with none (1 of 5, where the articulations alone give 2)",
+    word(slow.d) === "No Common SUBJ (1)", word(slow.d));
+  const bad = load("#exhibits/list", { fail: true });
+  await bad.M.boot(); await settle();
+  check("(5) a failed read of the stored subjects leaves the word with no count, never the articulations' figure",
+    word(bad.d) === "No Common SUBJ", word(bad.d));
 
   const subjOf = catalogSubjOf();
   check("(3) the Catalog's subjOf() is found in credential_reference.js", typeof subjOf === "function");

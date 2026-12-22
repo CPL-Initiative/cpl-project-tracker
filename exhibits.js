@@ -5056,6 +5056,9 @@
         if (id === "suggested") return !L.aiData;
         if (id === "outcomes") return !(L.slo && L.slo.neighbors);
         if (id === "mine" || id === "waiting") return state.cs.overlayOk !== true;
+        /* No Common SUBJ counts the stored subjects too (listSubj reads subj_override first), so it waits for them:
+           before they arrive the count is the articulations' alone (1,556 for two to three seconds, then 20, S836n). */
+        if (id === "nosubj") return state.cs.overlayOk !== true;
         if (id === "left") return !LEFT.by;
         if (id === "cplai") return !CPJ.data;
         return false;
