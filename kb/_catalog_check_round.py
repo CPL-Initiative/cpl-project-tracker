@@ -103,6 +103,13 @@ RETIRED = {("los_medanos", "32882"), ("los_medanos", "32883"), ("los_medanos", "
            ("college_of_the_siskiyous", "19000"), ("college_of_the_siskiyous", "19001"),
            ("hartnell", "19106"), ("hartnell", "19107")}
 
+# A row a later ruling moved, over the verdict as read (verdict_as_read keeps it). Diablo Valley 12143, Art Digital
+# Media 3D Modeling & Animation, is 36 units; the page COBIx matched it to totals 21, which is 15839 Animation's own
+# certificate and its filed source. Sam, 2026-12-22: "Looks to me like the animations are not dupes but two diff certs".
+RERULED = {("diablo_valley", "12143"): ("NOT LISTED", "Sam, 2026-12-22: a different certificate from 15839 Animation. "
+                                        "The page first matched totals 21 units, 15839's; 12143 is 36, and the catalog "
+                                        "prints no page for it.")}
+
 # The bars. EXACT adds no factor: the record's own scores set its bar, which is what "a high bar" asks (the check
 # never lowers it). CLOSE is CLOSE_BAR, and the four COBIx named weakest score lowest, weakest first as named.
 CLOSE_BAR = 40
@@ -277,6 +284,8 @@ def verdict_of(row: dict, key: tuple) -> str:
     v = (row.get("verdict") or "").strip().upper()
     if key in RETIRED:
         return "RETIRED"
+    if key in RERULED:
+        return RERULED[key][0]
     return {"EXACT": "EXACT", "CLOSE": "CLOSE", "NOT LISTED": "NOT LISTED"}[v]
 
 
@@ -339,6 +348,10 @@ def build(rows: list[dict] | None = None) -> dict:
             e["shape"] = SHAPES[key]
         if key in NOTES:
             e["note"] = NOTES[key]
+        if key in RERULED:
+            e["note"] = RERULED[key][1]
+            e["catalog_title"] = e["url"] = None
+            e["call"] = "keep Active, low bar, flag \"not in current catalog\""
         if action == "pin":
             e["pin"] = pin_of(e)
             if key in NOTES:

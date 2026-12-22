@@ -59,8 +59,8 @@ for r in rows:
     verdicts[r["verdict"]] = verdicts.get(r["verdict"], 0) + 1
 check(len(rows) == 120 and verdicts == {"EXACT": 59, "CLOSE": 33, "NOT LISTED": 28},
       "the TSV holds COBIx's 120: 59 EXACT, 33 CLOSE (26 and the 7 GE certificates), 28 NOT LISTED: %r" % verdicts)
-check(built["totals"] == {"CLOSE": 26, "EXACT": 59, "NOT LISTED": 28, "RETIRED": 7},
-      "the round files 59 EXACT, 26 CLOSE, 7 retired and 28 NOT LISTED: %r" % built["totals"])
+check(built["totals"] == {"CLOSE": 25, "EXACT": 59, "NOT LISTED": 29, "RETIRED": 7},
+      "the round files 59 EXACT, 25 CLOSE, 7 retired and 29 NOT LISTED (DVC 12143, Sam 2026-12-22): %r" % built["totals"])
 check(len({(e["slug"], e["cn"]) for e in built["programs"]}) == 120
       and all(os.path.isdir(os.path.join(ROOT, "kb", "program_requirements_college", e["slug"]))
               for e in built["programs"]),
@@ -74,11 +74,11 @@ check({(e["slug"], e["cn"]) for e in built["programs"] if e["verdict"] == "RETIR
 P = [e for e in built["programs"] if e["action"] == "pin"]
 by_action = built["actions"]
 check(by_action == {"already_read": 9, "ge_pattern_collected": 2, "held_parent_page": 2, "listed_twice": 18,
-                    "not_in_catalog": 28, "pin": 54, "retire": 7},
-      "54 pins (49 EXACT, 5 CLOSE); 9 already read from their page, 18 on a page another program holds, 2 on a "
-      "parent page (Taft, S758), 2 GE patterns, 7 retired, 28 not listed: %r"
+                    "not_in_catalog": 29, "pin": 53, "retire": 7},
+      "53 pins (49 EXACT, 4 CLOSE); 9 already read from their page, 18 on a page another program holds, 2 on a "
+      "parent page (Taft, S758), 2 GE patterns, 7 retired, 29 not listed: %r"
       % by_action)
-check(sum(1 for e in P if e["verdict"] == "EXACT") == 49 and sum(1 for e in P if e["verdict"] == "CLOSE") == 5,
+check(sum(1 for e in P if e["verdict"] == "EXACT") == 49 and sum(1 for e in P if e["verdict"] == "CLOSE") == 4,
       "the pins are EXACT and CLOSE rows alone")
 # S758 (Sam's afternoon note, Part 5 item 3): a parent or department index is never pinned as the program's page.
 held = {e["cn"]: e for e in built["programs"] if e["action"] == "held_parent_page"}
@@ -94,12 +94,12 @@ check(by_cn[("mission", "18067")].get("shape") == "ge_pointer" and by_cn[("missi
 check(by_cn[("hartnell", "19518")]["pin"].get("note", "").startswith("list unverified"),
       "Hartnell 19518's pin carries the list-unverified note")
 READY = {"citrus": {"11234", "11240", "31430", "31431", "36543", "44410", "44462", "46167"},
-         "diablo_valley": {"12143", "12144", "18918", "31151", "39371", "39430", "43757", "46431"},
+         "diablo_valley": {"12144", "18918", "31151", "39371", "39430", "43757", "46431"},
          "los_medanos": {"36611", "36616", "38619", "39636", "39637", "42909", "45774"}, "mission": {"06325"}}
 ready = [by_cn[(s_, c)] for s_, cs in READY.items() for c in cs]
-check(len(ready) == 24 and all(e["action"] == "pin" for e in ready)
-      and sum(e["verdict"] == "EXACT" for e in ready) == 20 and sum(e["verdict"] == "CLOSE" for e in ready) == 4,
-      "the note's 24 ready pins are pinned: 20 EXACT, 4 CLOSE")
+check(len(ready) == 23 and all(e["action"] == "pin" for e in ready)
+      and sum(e["verdict"] == "EXACT" for e in ready) == 20 and sum(e["verdict"] == "CLOSE" for e in ready) == 3,
+      "the note's ready pins are pinned, less DVC 12143 (Sam, 2026-12-22): 20 EXACT, 3 CLOSE")
 check(by_cn[("diablo_valley", "39430")]["pin"].get("printed_title") == "Photography",
       "DVC 39430 binds on the heading as printed (Photography), the state's typo kept on the record")
 check(all(e["url"] and e["url"].startswith(("http://", "https://")) for e in P)
@@ -159,17 +159,10 @@ for e in P:
     who = holders(e) - repointed(e)
     if who - {e["cn"]}:
         clash.append((e["slug"], e["cn"], sorted(who)))
-# One pin stays on a held page, by Sam's call for its row (2026-11-28: file, low bar, flag "close match, verify"):
-# Diablo Valley 12143 on the page headed "Certificate of Achievement in Animation", 15839 Animation's filed source.
-# The two had never compared equal: the pin writes program/<slug> and the filed source program,<slug>, one page
-# (S862n, _page_key). A session does not move his call to listed_twice; the hunt row
-# hunt-programs-diablo-valley-12143-pin-address-form carries it to him.
-SAM_CALLED = [("diablo_valley", "12143", ["15839"])]
-check(by_cn[("diablo_valley", "12143")]["call"].startswith("file, low bar"),
-      "12143's pin is Sam's call for its row")
-check(clash == SAM_CALLED,
-      "no round pin names a page another program's filed source holds at its college, but the one Sam called: %r"
-      % clash)
+check(not clash, "no round pin names a page another program's filed source holds at its college: %r" % clash)
+d = by_cn[("diablo_valley", "12143")]
+check(d["action"] == "not_in_catalog" and "pin" not in d and d["url"] is None and d["verdict_as_read"] == "CLOSE",
+      "DVC 12143 (36 units) takes no pin on 15839 Animation's 21-unit page: two certificates (Sam, 2026-12-22)")
 twice = {(e["slug"], e["cn"]): e for e in built["programs"] if e["action"] == "listed_twice"}
 named = {k: e["holder"] for k, e in twice.items()}
 check(named == CR.HELD and all(
@@ -205,7 +198,10 @@ check(all(e.get("printed_title") for e in P if e["verdict"] == "CLOSE" and not b
       "a CLOSE pin whose heading misses our title names the catalog's own (printed_title)")
 
 # ── 4. printed_title is the round's alone ──
-fit = next(e for e in P if e["cn"] == "12143")
+# 12143 as COBIx read it, before Sam ruled it a different certificate: the fixture for a CLOSE pin.
+reruled, CR.RERULED = CR.RERULED, {}
+fit = next(e for e in CR.build()["programs"] if e["cn"] == "12143")
+CR.RERULED = reruled
 hand = dict(fit["pin"])
 hand.pop("round")
 check(fit["pin"].get("printed_title") == "Animation" and C.pin_printed(fit["pin"]) and not C.pin_printed(hand),
@@ -302,8 +298,8 @@ letters = {}
 for v in NIC.values():
     letters[v["recommendation"]] = letters.get(v["recommendation"], 0) + 1
 nl = [(e["slug"], e["cn"]) for e in built["programs"] if e["verdict"] == "NOT LISTED"]
-check(letters == {"A": 27, "B": 77, "C": 309} and all(NIC[k]["recommendation"] == "B" for k in nl),
-      "the rounds hold the 385 (27 A, 49 B, 309 C) and the 28 NOT LISTED as B: %r" % letters)
+check(letters == {"A": 27, "B": 78, "C": 309} and all(NIC[k]["recommendation"] == "B" for k in nl),
+      "the rounds hold the 385 (27 A, 49 B, 309 C) and the 29 NOT LISTED as B: %r" % letters)
 f = B.not_in_catalog_fields(NIC[nl[0]])
 check(f == {"not_in_catalog": "B", "bar": 25, "flags": ["not_in_current_catalog"]},
       "a NOT LISTED row carries the B flag and bar 25, never a status: %r" % f)
