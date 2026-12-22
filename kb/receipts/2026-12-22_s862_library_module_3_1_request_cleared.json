@@ -1,0 +1,19 @@
+{
+ "what": "The change request on the Library piece Module 3.1 is cleared. The piece, its ready draft (bb9be6ee-963b-4a95-a233-5395ee148b4b) and the full instructions under Documents to work from stay.",
+ "ruling": "Sam, in session 2026-12-22 about 7:14 AM PT (S862): 'PD Library Module 3.1: Clear and drop the stuck Dec 13 revision request.'",
+ "table": "public.cpl_library",
+ "slug": "module-3-1-leads-and-coordinators-mxl0iowq",
+ "guard": "updated_at = 2026-12-13T22:36:24.118682+00:00 and refresh_note is not null",
+ "rows_changed": 1,
+ "before": {
+  "refresh_note": "1. make the Module contents section a list of links that jump down to the section\n2. left justify the cpl initiative logo in masthead\n3. add collapse all and default collapse all sections except the toc\n4. add a Take the quiz button that opens a sidebar for a quiz that you create based on the learning goals and using your best judgement\n5. add links that jump to an important passage throughout\n6. provide a back to top chip near the Ask Sierra chip\n7. set it as a template for other learning modules\n8. we will want… The whole instructions are under Documents to work from.",
+  "updated_by": "Sam",
+  "updated_at": "2026-12-13T22:36:24.118682+00:00"
+ },
+ "after": {
+  "refresh_note": null,
+  "updated_by": "COBI, on Sam's ruling of 2026-12-22",
+  "updated_at": "2026-12-22T15:43:57.202568+00:00"
+ },
+ "undo": "update public.cpl_library set refresh_note = <before.refresh_note>, updated_by = 'Sam' where slug = 'module-3-1-leads-and-coordinators-mxl0iowq' and refresh_note is null;"
+}
