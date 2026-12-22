@@ -67,7 +67,8 @@ with the same file at origin/main and keeps the better one.
        why names both runs. A wave loads from its branch before it merges, so the live row can come from a run main
        lacks, and "better" judged against main would judge the wrong record.
     5. no filed record keeps the new one; otherwise the order of "better" below.
-  A control number live_runs omits has no live row to protect. Without live_runs the script runs as before and the
+  A control number live_runs omits has no live row to protect, so a supplied live_runs must hold every live row of
+  the college: its count must equal the database's (read_live_runs), or the run stops. Without live_runs the script runs as before and the
   account says live_runs: "not supplied". A control number in either list is a string of five ASCII digits and a
   run is ASCII digits; anything else stops the run.
 
@@ -97,8 +98,8 @@ account marks each restored program with what held() says at the next read of th
 lists the rest as `next_read_pays`.
 
 --checked is required: the conductor's live read of checked rows, {"by_college": {"<college>": ["<control number>",
-...]}, "live_runs": {"<college>": {"<control number>": "<extracted_run>"}}}; a college absent from by_college has
-no checked rows, and one absent from a supplied live_runs has no live rows. live_runs is optional. It writes <folder>/reread_keep_better.json, prints one line a
+...]}, "live_runs": {"<college>": {"<control number>": "<extracted_run>"}}, "count": {"<college>": <live rows>}}; a
+college absent from by_college has no checked rows. live_runs is optional; supplied, it needs count. It writes <folder>/reread_keep_better.json, prints one line a
 program, writes nothing to Supabase and calls no model.
 
 Run from the repo root, after extract=1 filed the college on its branch:
@@ -600,8 +601,13 @@ def read_checked(path: str | None, college: str | None) -> set[str]:
 def read_live_runs(path: str | None, college: str | None) -> dict | None:
     """The live row's extracted_run for each control number of `college`, from the conductor's live read's optional
     "live_runs" key: {"live_runs": {"<college>": {"<control number>": "<run>"}}}. None when the key is absent (the
-    script then compares as before); {} when it is supplied without the college (no live rows there). Malformed
-    stops the run."""
+    script then compares as before). Malformed stops the run.
+
+    A supplied live_runs must cover the college: the file's "count" names how many live rows the database holds there
+    ({"count": {"<college>": <rows>}}, which kb/_live_read_expand.py writes), and it must equal the rows handed in. A
+    control number live_runs omits is read as having no live row, so a read of one night's rereads alone named a load
+    for 21 kept Cuyamaca records and 1 at Los Angeles Trade-Technical that were live all along (2026-12-08, found
+    2026-12-22). A college with no live rows says so with a count of 0."""
     if not path:
         return None
     with open(path) as fh:
@@ -620,6 +626,15 @@ def read_live_runs(path: str | None, college: str | None) -> dict | None:
         control_number(k, "live_runs[%r]" % college)
         if not is_run(v):
             raise SystemExit("live_runs[%r][%r]: %r is not an extraction run (ASCII digits)" % (college, k, v))
+    counts = got.get("count")
+    n = counts.get(college) if isinstance(counts, dict) else None
+    if not isinstance(n, int) or isinstance(n, bool):
+        raise SystemExit("%s: live_runs is supplied and count[%r] is not a row count. Read every live row of the "
+                         "college and give the database's count beside them (the compact form, "
+                         "kb/_live_read_expand.py, carries it)" % (path, college))
+    if n != len(rows):
+        raise SystemExit("%s: live_runs[%r] holds %d rows and the database counted %d: a partial live read would "
+                         "name loads for records already live" % (path, college, len(rows), n))
     return {k: str(v) for k, v in rows.items()}
 
 
@@ -963,7 +978,8 @@ def main(argv=None) -> int:
     ap.add_argument("folder", help="kb/program_requirements_college/<slug>, after extract=1 filed it")
     ap.add_argument("--checked", required=True,
                     help="the conductor's live read: {\"by_college\": {college: [control numbers]}, optional "
-                         "\"live_runs\": {college: {control number: extracted_run}}, optional \"read_at\": "
+                         "\"live_runs\": {college: {control number: extracted_run}} with \"count\": {college: "
+                         "the database's live rows}, optional \"read_at\": "
                          "the read's UTC time}")
     ap.add_argument("--base", default="origin/main", help="the ref holding the filed records (default origin/main)")
     ap.add_argument("--run", default=None, help="the extraction run (default: capture.json's run)")
