@@ -72,7 +72,11 @@ def build():
         s, sug, disc = score(r, sw)
         r["confidence"] = str(s)
         r["suggested_common_subject"] = sug
-        if not r.get("discipline") and disc:
+        # A suggestion the statewide model makes carries the model's own label, reread every run: a kept label outlived
+        # its code (Rio Hondo RDIO printed "WEXP Communication Studies"; COBIx on #5296). A proposed subject keeps its own.
+        if not r.get("proposed_common_subject"):
+            r["discipline"] = disc or ""
+        elif not r.get("discipline") and disc:
             r["discipline"] = disc
         r.pop("level", None)
     fields = ["college", "local_subject", "local_subject_title", "proposed_common_subject", "suggested_common_subject",
