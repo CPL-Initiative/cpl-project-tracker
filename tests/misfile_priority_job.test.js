@@ -35,7 +35,7 @@ const job = (doc) => doc.items.find((x) => x.id === "misfile");
     && none.pillar === "Curate" && none.to === "#coci-lookup/courses" && none.sam_acted.length === 0, none && [none.n, none.list, none.card]);
   check("(1) ⭐ Start with leads with the surest call both readers agree on", none && none.prompt.indexOf("\nStart with: " + ROWS[0].mid + " " + ROWS[0].title) > 0 && ROWS[0].group === "likely", none && none.prompt);
   check("(1) ⭐ the prompt carries the round's rules, not one at a time", none && /Ten courses per message/.test(none.prompt) && /recommendation and its confidence/.test(none.prompt)
-    && /never a TOP code/.test(none.prompt) && !/Go one item at a time/.test(none.prompt));
+    && /never a TOP code/.test(none.prompt) && /one home subject that also lists the course under the other, and a true split/.test(none.prompt) && !/Go one item at a time/.test(none.prompt));
   check("(1) owned by Courses, assisted by Subjects; the overlay is named", none && none.owner_bot.area === "Courses" && none.assist_bots.some((b) => b.area === "Subjects")
     && none.live_overlay === B.LIVE_OVERLAY.misfile && none.order.stage === 3, none && [none.owner_bot, none.assist_bots]);
 

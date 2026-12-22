@@ -1507,7 +1507,7 @@
   };
   function jobName(to, fallback) { return JOB_NAMES[to] || fallback; }
   /* A job worked in batches says so in its own words (it.round); COBIx's placement of the misfile job, #3055, 2026-12-22. */
-  var MISFILE_ROUND = "Ten courses per message, in the file's order. Lead each with your recommendation and its confidence, then the course titles and the local departments that teach them, never a TOP code. For a split, show the subjects side by side. I answer with a subject, split, keep or skip. Record each answer in kb/reference/misfile_rulings.json; it waits for the next re-mint and moves nothing itself.";
+  var MISFILE_ROUND = "Ten courses per message, in the file's order. Lead each with your recommendation and its confidence, then the course titles and the local departments that teach them, never a TOP code. For a split, show the subjects side by side, so I can choose between one home subject that also lists the course under the other, and a true split. I answer with a subject, also list, split, keep or skip. Record each answer in kb/reference/misfile_rulings.json; it waits for the next re-mint and moves nothing itself.";
   var LIGHTNING = "Go one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.";
   /* The Collect hunt rows (kb/_collect_hunts.py; Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT): every source COBI
      cannot reach or read by machine, with its reason, the date found and a recheck date. A passed recheck date is due. */
@@ -2030,7 +2030,7 @@
         : plural(MF.ruled.length, "course", "courses") + " ruled, waiting for the next re-mint",
       counted: "kb/reference/misfile_held.json (kb/_build_misfile_held.py), less each course ruled in kb/reference/misfile_rulings.json or in the Courses List since (read live)",
       first: MF.open.length ? MF.open.slice(0, 3).map(misfileLine).join("; ") + "." : "No course left to rule on; the next re-mint takes the ruled ones off.",
-      rule: "Per course: move it to the subject named, split it, or keep it where it is.",
+      rule: "Per course: move it to the subject named, split it, keep it where it is, or keep it and also list it under a second subject.",
       holds: "A ruling is saved for the next re-mint, which runs under the re-mint playbook. Nothing moves before it.",
       round: MISFILE_ROUND, x: MF.open.length,
       cobiLine: "every course ruled; the next re-mint moves them" });
