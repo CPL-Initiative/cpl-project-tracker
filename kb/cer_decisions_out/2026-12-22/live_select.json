@@ -1,0 +1,13 @@
+{
+ "what": "cer-decision-apply.yml commit, run 51117292379: 12 inserted, 0 skipped, 0 replaced, 0 retired",
+ "at": "2026-12-22T17:06:22Z",
+ "live_select": {
+  "at": "2026-12-22T17:07:51Z",
+  "reviewer_email": "exhibits-another-look-s862@bot",
+  "rows": 12,
+  "unified_title_assignment": 6,
+  "issuing_agency_assignment": 6
+ },
+ "receipt": "The run wrote applied_2026-12-22T17-06-22Z.json but its push to main was refused (main had moved), so the file was lost with the runner. This record stands in for it.",
+ "undo": "cer-decision-apply.yml with mode=rollback on this plan: every row is an insert under the cohort"
+}

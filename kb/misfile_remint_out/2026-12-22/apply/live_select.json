@@ -1,0 +1,9 @@
+{
+ "what": "The live check after supabase-rekey.yml run 51117777464 (success, 2026-12-22 17:04Z)",
+ "at": "2026-12-22T17:07:51Z",
+ "rows": 487,
+ "md5_live": "8bd28fbddb67c1c72c3243ada4701156",
+ "md5_expected": "8bd28fbddb67c1c72c3243ada4701156",
+ "how": "md5 of course_id|field|value, newline joined and sorted, over the kb_curation rows on the 235 new ids or pointing to them by merge_into or honors_of; expected is fresh_read_live.json carried through alias_map.json in one step",
+ "old_ids_left": "none of the 213 ids retired for good (the workflow's own check)"
+}
