@@ -236,8 +236,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-22T19:52:06Z",
- "head": "854ee3c14de3f76410e4ede2b1dfd3277306de34",
+ "generated_at": "2026-12-22T20:53:28Z",
+ "head": "23819b66032993b9867aa5f66328ea5264fbdefa",
  "items": [
   {
    "id": "confirm",
@@ -580,17 +580,17 @@
    "pillar": "Curate",
    "wave": false,
    "card": "courses",
-   "metric": "130 courses to rule on: 59 where both readers agree, 32 to split, 39 to look at",
-   "n": 130,
+   "metric": "71 courses to rule on: 32 to split, 39 to look at; acted on 59 more: PHSC M1003 Dec 22, 2026, ARCH M1009 Dec 22, 2026, EDUC M1054 Dec 22, 2026 and 56 more",
+   "n": 71,
    "list": "sam",
    "list_n": 6,
    "rank": {
     "unit": "M-ID",
-    "n": 130,
+    "n": 71,
     "weight": 5.57,
-    "courses": 724,
+    "courses": 396,
     "ready": 1,
-    "score": 724,
+    "score": 396,
     "pin": false
    },
    "order": {
@@ -617,8 +617,304 @@
     "why": "A person's curation: Per course: move it to the subject named, split it, keep it where it is, or keep it and also list it under a second subject."
    },
    "parked": [],
-   "sam_acted": [],
-   "prompt": "COBI, lightning round: job 6 of 13 (misfile) on CPL Commons (Curate).\nJob: Common courses that may be under the wrong common subject.\nMetric: 130 courses to rule on: 59 where both readers agree, 32 to split, 39 to look at.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/reference/misfile_held.json (kb/_build_misfile_held.py), less each course ruled in kb/reference/misfile_rulings.json or in the Courses List since (read live).\nStart with: PHSC M1003 Astronomy the Solar System, under Physical Sciences: move to Astronomy (93); ARCH M1009 Advanced AutoCAD, under Architecture: move to Drafting/CADD (91); EDUC M1054 Outdoor & Adventure Activities, under Education: move to Recreation Administration (90).\nI can rule on: Per course: move it to the subject named, split it, keep it where it is, or keep it and also list it under a second subject.\nHolds: A ruling is saved for the next re-mint, which runs under the re-mint playbook. Nothing moves before it.\nTen courses per message, in the file's order. Lead each with your recommendation and its confidence, then the course titles and the local departments that teach them, never a TOP code. For a split, show the subjects side by side, so I can choose between one home subject that also lists the course under the other, and a true split. I answer with a subject, also list, split, keep or skip. Record each answer in kb/reference/misfile_rulings.json; it waits for the next re-mint and moves nothing itself.",
+   "sam_acted": [
+    {
+     "id": "PHSC M1003",
+     "date": "2026-12-22",
+     "what": "ruled PHSC M1003 to Astronomy"
+    },
+    {
+     "id": "ARCH M1009",
+     "date": "2026-12-22",
+     "what": "ruled ARCH M1009 to Drafting/CADD"
+    },
+    {
+     "id": "EDUC M1054",
+     "date": "2026-12-22",
+     "what": "ruled EDUC M1054 to Recreation Administration"
+    },
+    {
+     "id": "INDT M1056",
+     "date": "2026-12-22",
+     "what": "ruled INDT M1056 to Engineering"
+    },
+    {
+     "id": "HVAC M9004",
+     "date": "2026-12-22",
+     "what": "ruled HVAC M9004 to Construction Technology"
+    },
+    {
+     "id": "AGRI M1095",
+     "date": "2026-12-22",
+     "what": "ruled AGRI M1095 to Forestry/Natural Resources"
+    },
+    {
+     "id": "ITIS M1605",
+     "date": "2026-12-22",
+     "what": "ruled ITIS M1605 to Electronics"
+    },
+    {
+     "id": "EDUC M1059",
+     "date": "2026-12-22",
+     "what": "ruled EDUC M1059 to Recreation Administration"
+    },
+    {
+     "id": "READ M1022",
+     "date": "2026-12-22",
+     "what": "kept READ M1022 in Reading"
+    },
+    {
+     "id": "BUSI M1266",
+     "date": "2026-12-22",
+     "what": "ruled BUSI M1266 to Learning Disabilities: Disabled Student Programs and Services"
+    },
+    {
+     "id": "PUBS M9007",
+     "date": "2026-12-22",
+     "what": "ruled PUBS M9007 to Foreign Languages"
+    },
+    {
+     "id": "ARTS M1385",
+     "date": "2026-12-22",
+     "what": "ruled ARTS M1385 to Film and Media Studies"
+    },
+    {
+     "id": "ARTS M1420",
+     "date": "2026-12-22",
+     "what": "ruled ARTS M1420 to Cabinet Making"
+    },
+    {
+     "id": "ARTS M1487",
+     "date": "2026-12-22",
+     "what": "ruled ARTS M1487 to Film and Media Studies"
+    },
+    {
+     "id": "BIOL M1251",
+     "date": "2026-12-22",
+     "what": "ruled BIOL M1251 to Agriculture"
+    },
+    {
+     "id": "CNST M1106",
+     "date": "2026-12-22",
+     "what": "ruled CNST M1106 to Industrial Safety"
+    },
+    {
+     "id": "COMM M9006",
+     "date": "2026-12-22",
+     "what": "ruled COMM M9006 to Computer Information Systems"
+    },
+    {
+     "id": "COMM M9007",
+     "date": "2026-12-22",
+     "what": "ruled COMM M9007 to Computer Information Systems"
+    },
+    {
+     "id": "COMM M9016",
+     "date": "2026-12-22",
+     "what": "ruled COMM M9016 to Computer Information Systems"
+    },
+    {
+     "id": "EDTC M1002",
+     "date": "2026-12-22",
+     "what": "ruled EDTC M1002 to Graphic Arts"
+    },
+    {
+     "id": "FCSH M9050",
+     "date": "2026-12-22",
+     "what": "ruled FCSH M9050 to Ornamental Horticulture"
+    },
+    {
+     "id": "HVAC M1121",
+     "date": "2026-12-22",
+     "what": "ruled HVAC M1121 to Plumbing"
+    },
+    {
+     "id": "ITIS M1608",
+     "date": "2026-12-22",
+     "what": "ruled ITIS M1608 to Telecommunication Technology"
+    },
+    {
+     "id": "ARTS M1434",
+     "date": "2026-12-22",
+     "what": "ruled ARTS M1434 to Cabinet Making"
+    },
+    {
+     "id": "ECON M1033",
+     "date": "2026-12-22",
+     "what": "ruled ECON M1033 to Mathematics"
+    },
+    {
+     "id": "ELEC M9059",
+     "date": "2026-12-22",
+     "what": "ruled ELEC M9059 to Construction Technology"
+    },
+    {
+     "id": "BUSI M9139",
+     "date": "2026-12-22",
+     "what": "ruled BUSI M9139 to Health Care Ancillaries"
+    },
+    {
+     "id": "COMM M9005",
+     "date": "2026-12-22",
+     "what": "ruled COMM M9005 to Computer Information Systems"
+    },
+    {
+     "id": "AUTO M9068",
+     "date": "2026-12-22",
+     "what": "ruled AUTO M9068 to Motorcycle Repair"
+    },
+    {
+     "id": "BUSI M9007",
+     "date": "2026-12-22",
+     "what": "ruled BUSI M9007 to Health Care Ancillaries"
+    },
+    {
+     "id": "COMM M1105",
+     "date": "2026-12-22",
+     "what": "ruled COMM M1105 to Speech Language Pathology: Disabled Student Programs and Services"
+    },
+    {
+     "id": "ENGL M1095",
+     "date": "2026-12-22",
+     "what": "ruled ENGL M1095 to Drafting/CADD"
+    },
+    {
+     "id": "BUSI M1475",
+     "date": "2026-12-22",
+     "what": "ruled BUSI M1475 to Office Technologies"
+    },
+    {
+     "id": "COMM M9002",
+     "date": "2026-12-22",
+     "what": "ruled COMM M9002 to Computer Information Systems"
+    },
+    {
+     "id": "ELEC M9060",
+     "date": "2026-12-22",
+     "what": "ruled ELEC M9060 to Construction Technology"
+    },
+    {
+     "id": "FCSH M9022",
+     "date": "2026-12-22",
+     "what": "ruled FCSH M9022 to Art"
+    },
+    {
+     "id": "MULT M9026",
+     "date": "2026-12-22",
+     "what": "ruled MULT M9026 to Computer Information Systems"
+    },
+    {
+     "id": "SOCI M1064",
+     "date": "2026-12-22",
+     "what": "kept SOCI M1064 in Sociology"
+    },
+    {
+     "id": "ANTH M1015",
+     "date": "2026-12-22",
+     "what": "kept ANTH M1015 and also listed it as Native American/American Indian Studies and Ethnic Studies"
+    },
+    {
+     "id": "EDUC M9043",
+     "date": "2026-12-22",
+     "what": "ruled EDUC M9043 to Public Safety"
+    },
+    {
+     "id": "EDUC M9049",
+     "date": "2026-12-22",
+     "what": "ruled EDUC M9049 to Public Safety"
+    },
+    {
+     "id": "HVAC M1082",
+     "date": "2026-12-22",
+     "what": "ruled HVAC M1082 to Steamfitting"
+    },
+    {
+     "id": "CNSM M1020",
+     "date": "2026-12-22",
+     "what": "ruled CNSM M1020 to Industrial Maintenance"
+    },
+    {
+     "id": "COMM M1106",
+     "date": "2026-12-22",
+     "what": "ruled COMM M1106 to Speech Language Pathology: Disabled Student Programs and Services"
+    },
+    {
+     "id": "ENGR M1065",
+     "date": "2026-12-22",
+     "what": "ruled ENGR M1065 to Robotics"
+    },
+    {
+     "id": "CARP M1008",
+     "date": "2026-12-22",
+     "what": "ruled CARP M1008 to Health"
+    },
+    {
+     "id": "COUN M9008",
+     "date": "2026-12-22",
+     "what": "ruled COUN M9008 to Gerontology"
+    },
+    {
+     "id": "COUN M9017",
+     "date": "2026-12-22",
+     "what": "ruled COUN M9017 to Counseling: Mental Health"
+    },
+    {
+     "id": "COUN M9018",
+     "date": "2026-12-22",
+     "what": "ruled COUN M9018 to Counseling: Mental Health"
+    },
+    {
+     "id": "BUSI M9137",
+     "date": "2026-12-22",
+     "what": "ruled BUSI M9137 to Furniture Making"
+    },
+    {
+     "id": "COMM M9022",
+     "date": "2026-12-22",
+     "what": "ruled COMM M9022 to Multimedia"
+    },
+    {
+     "id": "ITIS M1136",
+     "date": "2026-12-22",
+     "what": "ruled ITIS M1136 to Media Production"
+    },
+    {
+     "id": "BIOL M1007",
+     "date": "2026-12-22",
+     "what": "ruled BIOL M1007 to Agriculture"
+    },
+    {
+     "id": "MUSI M1081",
+     "date": "2026-12-22",
+     "what": "ruled MUSI M1081 to Drama/Theater Arts"
+    },
+    {
+     "id": "ITIS M1595",
+     "date": "2026-12-22",
+     "what": "ruled ITIS M1595 to Robotics"
+    },
+    {
+     "id": "PUBS M9001",
+     "date": "2026-12-22",
+     "what": "ruled PUBS M9001 to Disabled Student Programs and Services: Noncredit"
+    },
+    {
+     "id": "PUBS M9002",
+     "date": "2026-12-22",
+     "what": "ruled PUBS M9002 to Disabled Student Programs and Services: Noncredit"
+    },
+    {
+     "id": "PUBS M9003",
+     "date": "2026-12-22",
+     "what": "ruled PUBS M9003 to Disabled Student Programs and Services: Noncredit"
+    },
+    {
+     "id": "PUBS M9005",
+     "date": "2026-12-22",
+     "what": "ruled PUBS M9005 to Disabled Student Programs and Services: Noncredit"
+    }
+   ],
+   "prompt": "COBI, lightning round: job 6 of 13 (misfile) on CPL Commons (Curate).\nActed on this Dec 22, 2026: ruled PHSC M1003 to Astronomy; ruled ARCH M1009 to Drafting/CADD; ruled EDUC M1054 to Recreation Administration; ruled INDT M1056 to Engineering; ruled HVAC M9004 to Construction Technology; ruled AGRI M1095 to Forestry/Natural Resources; ruled ITIS M1605 to Electronics; ruled EDUC M1059 to Recreation Administration; kept READ M1022 in Reading; ruled BUSI M1266 to Learning Disabilities: Disabled Student Programs and Services; ruled PUBS M9007 to Foreign Languages; ruled ARTS M1385 to Film and Media Studies; ruled ARTS M1420 to Cabinet Making; ruled ARTS M1487 to Film and Media Studies; ruled BIOL M1251 to Agriculture; ruled CNST M1106 to Industrial Safety; ruled COMM M9006 to Computer Information Systems; ruled COMM M9007 to Computer Information Systems; ruled COMM M9016 to Computer Information Systems; ruled EDTC M1002 to Graphic Arts; ruled FCSH M9050 to Ornamental Horticulture; ruled HVAC M1121 to Plumbing; ruled ITIS M1608 to Telecommunication Technology; ruled ARTS M1434 to Cabinet Making; ruled ECON M1033 to Mathematics; ruled ELEC M9059 to Construction Technology; ruled BUSI M9139 to Health Care Ancillaries; ruled COMM M9005 to Computer Information Systems; ruled AUTO M9068 to Motorcycle Repair; ruled BUSI M9007 to Health Care Ancillaries; ruled COMM M1105 to Speech Language Pathology: Disabled Student Programs and Services; ruled ENGL M1095 to Drafting/CADD; ruled BUSI M1475 to Office Technologies; ruled COMM M9002 to Computer Information Systems; ruled ELEC M9060 to Construction Technology; ruled FCSH M9022 to Art; ruled MULT M9026 to Computer Information Systems; kept SOCI M1064 in Sociology; kept ANTH M1015 and also listed it as Native American/American Indian Studies and Ethnic Studies; ruled EDUC M9043 to Public Safety; ruled EDUC M9049 to Public Safety; ruled HVAC M1082 to Steamfitting; ruled CNSM M1020 to Industrial Maintenance; ruled COMM M1106 to Speech Language Pathology: Disabled Student Programs and Services; ruled ENGR M1065 to Robotics; ruled CARP M1008 to Health; ruled COUN M9008 to Gerontology; ruled COUN M9017 to Counseling: Mental Health; ruled COUN M9018 to Counseling: Mental Health; ruled BUSI M9137 to Furniture Making; ruled COMM M9022 to Multimedia; ruled ITIS M1136 to Media Production; ruled BIOL M1007 to Agriculture; ruled MUSI M1081 to Drama/Theater Arts; ruled ITIS M1595 to Robotics; ruled PUBS M9001 to Disabled Student Programs and Services: Noncredit; ruled PUBS M9002 to Disabled Student Programs and Services: Noncredit; ruled PUBS M9003 to Disabled Student Programs and Services: Noncredit; ruled PUBS M9005 to Disabled Student Programs and Services: Noncredit.\nJob: Common courses that may be under the wrong common subject, what is still open.\nMetric: 71 courses to rule on: 32 to split, 39 to look at; acted on 59 more: PHSC M1003 Dec 22, 2026, ARCH M1009 Dec 22, 2026, EDUC M1054 Dec 22, 2026 and 56 more.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nNext need: Curate: needs action; Connect: waits on Curate.\nStart with: PSYC M1119 Special Populations, under Psychology: split between Psychology and Emergency Medical Technologies and Dental Technology and Kinesiology and Licensed Vocational Nursing and Physical Therapy Assisting (93); CDEV M9029 Observation Made Easy, under Child Development/Early Childhood Education: split between Child Development/Early Childhood Education and Art and Culinary Arts/Food Technology (92); RSPT M1064 Evidence-Based Practice in Occupational Therapy Interventions, under Respiratory Technologies: split between Occupational Therapy Assisting and Physical Therapy Assisting and Respiratory Technologies (92).\nHolds: A ruling is saved for the next re-mint, which runs under the re-mint playbook. Nothing moves before it.\nTen courses per message, in the file's order. Lead each with your recommendation and its confidence, then the course titles and the local departments that teach them, never a TOP code. For a split, show the subjects side by side, so I can choose between one home subject that also lists the course under the other, and a true split. I answer with a subject, also list, split, keep or skip. Record each answer in kb/reference/misfile_rulings.json; it waits for the next re-mint and moves nothing itself.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
@@ -630,7 +926,7 @@
      "id": "fc69e60c-acc4-43ab-a643-bdcb91bc21f2"
     }
    ],
-   "state_hash": "594385afd4badd94bdf8ade17af16132081ecb844bd7e15dfd8fa389392b0ec3",
+   "state_hash": "38895ad0785b80717b192231fe02ae9bef628643c702eefc715dd37528653e8d",
    "live_overlay": "the rulings in kb/reference/misfile_rulings.json, and any newer Courses List ruling read live (kb_curation, field ccr_procedure_request, Range-paged): a ruled course leaves the count, and the job leaves the numbered list once every course is ruled"
   },
   {
