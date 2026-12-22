@@ -5,8 +5,8 @@ tags: [handoff, session]
 
 # Session 865 handoff: Sky 864's emergency checkpoint, 2026-12-22
 
-**This was an EMERGENCY checkpoint.** The context hook reported 1,034 tokens left. Moments earlier
-`kb/_context_budget.py` had printed 188,373 left; the two disagree and the cause is not known. Only this file, the
+**This was an EMERGENCY checkpoint.** The context hook reported 1,034 tokens left. `kb/_context_budget.py` printed
+188,373 left just before it and 179,590 just after, so the hook's figure looks wrong; the cause is not known. Only this file, the
 lane line in `common-subjects-reference.md` and the memory rows named below were written.
 
 **Not refreshed:** docs index, To-Do feed, pipeline tab, `kb/README`, root README, lessons doc, KB notes, the vault
@@ -47,6 +47,11 @@ session note and wiki touch, `sam_rulings.md`, the docs lint, the standing decis
    (`...-tie-drops-later-work`, `...-replaces-pinned-record`) are in the same script. 108 hunt rows are past their
    recheck date.
 5. The CER procedures run of Dec 22 (51093788856) succeeded, after the Dec 21 failure.
+
+## Memory rows (insert-only; undo by deleting these two slugs)
+
+- `sam-misfile-likely-59-ruled-2026-12-22`
+- `d-misfile-held-is-one-priority-job-s864`
 
 ## Watches
 
