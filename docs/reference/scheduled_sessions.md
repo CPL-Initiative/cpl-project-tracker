@@ -50,6 +50,10 @@ newer than the routine prompt of 2026-12-02 and wins where they differ, until Sa
   limit. The other event is a hunt row that frees a batch: a merged reader fix that names its programs, a current
   catalog link, a pin, a reply. Below 25 and with no freed batch, no capture and no paid read is sent, and the night
   section says so in one line with the count.
+  **A preview's list is not the count (S862n, 2026-12-22).** A capture preview compares with the page reads filed in
+  the college's `sources.json`, so it lists a program whose record was filed by hand and is already live (College of
+  San Mateo 41970, 42023 and 42137, live since Dec 16 from the staged batch). Before a paid read of a listed program,
+  read its live row; the census's count decides the read.
 - **Free rotation captures run twice a week,** on the first firing of Monday and Thursday (Pacific), five colleges
   each, oldest capture first; no other firing sends one. A capture that lists a program whose page was not found
   before adds it to the next census, which is the event above.
