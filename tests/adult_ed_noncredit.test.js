@@ -195,7 +195,9 @@ t("an Approved COCI noncredit program is listed and its page row joins it (Mt. S
   // a row whose region has no college giving credit still carries the chip, opening the statewide list
   seg.value = ""; seg.dispatchEvent(new w.Event("change"));
   w.location.hash = "#adopt"; w.dispatchEvent(new w.HashChangeEvent("hashchange"));
-  const rowNoLocal = [...d.querySelectorAll(".qt tbody tr")].find((tr) => /None yet/.test(tr.textContent));
+  // (a credential no college gives credit for anywhere has no chip at all, so the check reads one that some college credits)
+  const credited = new Set(core.fams.filter((x) => x.builders.length).map((x) => x.id));
+  const rowNoLocal = [...d.querySelectorAll(".qt tbody tr")].find((tr) => /None yet/.test(tr.textContent) && credited.has(tr.querySelector("button[data-qfam]").dataset.qfam));
   if (rowNoLocal) {
     const c2 = rowNoLocal.querySelector(".cplchip");
     assert.ok(c2 && c2.dataset.creg === "", "a row with no college giving credit in its region has no statewide chip");
