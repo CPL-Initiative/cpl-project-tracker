@@ -1,7 +1,7 @@
 ---
 title: Sam's rulings — one place to look up what he has ruled, in his words
 date: 2026-11-14
-updated: 2026-12-21
+updated: 2026-12-22
 tags: [reference, rulings, governance-team-enablement, decide-and-record]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -37,6 +37,10 @@ Columns: **Date** · **Sam's words** · **Where** · **Governs** · **`cpl_memor
 
 | Date | Sam's words | Where | Governs | `cpl_memory` | Replaced by |
 |---|---|---|---|---|---|
+| 2026-12-22 | "Misfiled common subjects (235 unanimous moves): Approved. Execute all 235 rows in the `ready` group ... Hold the remaining 130 rows (59 likely, 32 splits, 39 look) until Sam rules on them." | In session, S862, about 7:14 AM PT | The misfiled common subject moves: [common-subjects-reference](lanes/common-subjects-reference.md) | `sam-misfiled-235-approved-2026-12-22` | |
+| 2026-12-22 | "Approved to publish all 5,332 rows publicly in the Commons now. Include program descriptions from the CAEP workbook and general site/office contact email addresses ... but strip out employee names (and named individual staff contacts/phone numbers)." | In session, S862, about 7:14 AM PT | The CAEP offerings list: [nc-learning-partners](lanes/nc-learning-partners.md) | `sam-caep-list-public-2026-12-22` | |
+| 2026-12-22 | "Approved all 6 cleanups dropping `(Industry Certification)`" | In session, S862, about 7:14 AM PT | Six Another look exhibit titles: `kb/cer_decisions_out/2026-12-22/plan.json` | `sam-another-look-six-2026-12-22` | |
+| 2026-12-22 | "Clear and drop the stuck Dec 13 revision request." | In session, S862, about 7:14 AM PT | The Library piece Module 3.1: [library](lanes/library.md) | `sam-module-3-1-request-dropped-2026-12-22` | |
 | 2026-12-21 | "yah, close out anything needed. giving your note now" | Grok Bot chat with COBIx, 2:22 PM PT, answering whether to close duplicate [#5264](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5264) and launch Wave 2 PR 9 | Go-ahead to close the duplicate ASE-slice retirement [#5264](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5264) and launch Wave 2 PR 9, which retired Common CR Reference into `#commons/lists/crs` in [#5270](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5270): [commons_views_retirement_plan](commons_views_retirement_plan.md) |  |  |
 | 2026-12-21 | "go" | Grok Bot chat with COBIx, 12:21 PM PT, after COBIx offered to push the Hartnell AY 2026-27 outline handover for Sky | Go-ahead to push the Hartnell AY 2026-27 course-outline handover: [#5254](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5254) |  |  |
 | 2026-12-21 | "Go wave 2" | Grok Bot chat with COBIx, 10:07 AM PT, after the Commons phases status named Wave 2 as the next retirement step | Go-ahead to start Commons views retirement Wave 2: [commons_views_retirement_plan](commons_views_retirement_plan.md); first Wave 2 retirement [#5249](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5249) |  |  |

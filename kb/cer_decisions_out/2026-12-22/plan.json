@@ -1,0 +1,85 @@
+{
+ "about": "The six Another look cards whose proposal drops '(Industry Certification)' from a course's title. Each local title is an unreviewed machine draft of 2026-05-20 that no person placed, so each row is insert-only and holds unless kb/unified_titles.json still carries that draft. The nightly fold then moves the title.",
+ "ruling": "Sam, in session 2026-12-22 about 7:14 AM PT (S862): 'Exhibits \"Another look\" batch (6 course-code titles): Approved all 6 cleanups dropping `(Industry Certification)` (`14eb3ec6945b`, `83a7471d0898`, `740d5ae6b9c0`, `da7c1bbc297b`, `5cb3c106a388`, `282fc5ca51c3`).'",
+ "cohort": "exhibits-another-look-s862@bot",
+ "rows": [
+  {
+   "course_id": "_UNCLASSIFIED::AGM 211\tAdvanced Agricultural Welding - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Advanced Agricultural Welding",
+   "over_machine_draft": "Advanced Agricultural Welding (Industry Certification)",
+   "card": "14eb3ec6945b"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AGM 211\tAdvanced Agricultural Welding - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "card": "14eb3ec6945b"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AGM 210\tAgricultural Welding - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Agricultural Welding",
+   "over_machine_draft": "Agricultural Welding (Industry Certification)",
+   "card": "83a7471d0898"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AGM 210\tAgricultural Welding - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "card": "83a7471d0898"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::WELD 200\tArc & Gas Welding - Industry Certificate",
+   "field": "unified_title_assignment",
+   "value": "Arc and Gas Welding",
+   "over_machine_draft": "Arc and Gas Welding (Industry Certification)",
+   "card": "740d5ae6b9c0"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::WELD 200\tArc & Gas Welding - Industry Certificate",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "card": "740d5ae6b9c0"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Auto 603 Completion",
+   "field": "unified_title_assignment",
+   "value": "Automotive Brake Inspection",
+   "over_machine_draft": "Automotive Brake Inspection (Industry Certification)",
+   "card": "da7c1bbc297b"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Auto 603 Completion",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "card": "da7c1bbc297b"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AUTEC 311\tBasic Automotive Systems - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Basic Automotive Systems",
+   "over_machine_draft": "Basic Automotive Systems (Industry Certification)",
+   "card": "5cb3c106a388"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AUTEC 311\tBasic Automotive Systems - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "card": "5cb3c106a388"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::BIM and Sustainable Design Strategies I",
+   "field": "unified_title_assignment",
+   "value": "BIM and Sustainable Design Strategies 1",
+   "over_machine_draft": "BIM and Sustainable Design Strategies 1 (Industry Certification)",
+   "card": "282fc5ca51c3"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::BIM and Sustainable Design Strategies I",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "card": "282fc5ca51c3"
+  }
+ ]
+}

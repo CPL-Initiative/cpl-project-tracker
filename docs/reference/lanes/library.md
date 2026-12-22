@@ -1,7 +1,7 @@
 ---
 title: "Library / where decks, films and documents live — lane state"
 created: 2026-10-05
-updated: 2026-12-21
+updated: 2026-12-22
 tags: [reference, roadmap-lane, library, drive, deliverables]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -23,6 +23,9 @@ truth for wording and behavior; path `docs/reference/library_mock/library-mock-s
 change except the replace step: the gold view tabs, one 13px size, Find a document, the six-column List with None and
 the Public tag, the bottom bar with Copy link, the Publish step on `cpl_library_set_public()`, and Ask a session to
 redraft. Replace with a new version opens a panel that says the step ships in PR B, which holds the database work.
+
+**RULED (Sam, 2026-12-22), done (S862):** the stuck Dec 13 change request on Module 3.1 is cleared; the piece, its draft and
+his instructions stay (`kb/receipts/2026-12-22_s862_library_module_3_1_request_cleared.json`).
 
 **S807 (2026-12-14): the open piece (#4761), the team-only lock (#4762, #4763) and the accessibility line (#4764) are LIVE;** the block as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S810 checkpoint)*. It stands: `cpl_library.public_allowed` No is refused by the trigger `cpl_library_team_only_trg` for every writer (no listing, no `publish_target='public'`, no Library Pages url), and No blocks Internal too; tests `tests/library_open_piece.test.js`, `tests/library_team_only_lock_ui.test.js`, `tests/library_check_footer.test.js` E.
 **S808 (#4786, #4789): a long piece's contents list is its h2 headings, built by COBI** (RULED, Sam, 2026-12-14); the paragraph as it stood: [`library_lessons`](../../library_lessons.md), *S813*. **S841n (2026-12-19): Module 4.1 is published** (Version 1, not on the public list; run 50500280690, its check passed with 0 findings). Sam approved it on Dec 14 and every publish run to Dec 19 refused it for "the tag `<nav>`": the publisher's allowlist ran on the page with COBI's own contents list in it. #5126 takes that one fixed form out first (`strip_contents`, `tests/library_publish_test.py`). Read `library-publish.yml`'s `skipped` list each night: an approved draft it refuses says so only there. **NEXT:** Sam looks at the published Module 4.1 and confirms; then record it as the long-piece template; a heading whose id starts with a digit (`hunt-library-contents-id-starting-with-digit-refused-s841n`).
