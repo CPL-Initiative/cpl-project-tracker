@@ -13,7 +13,11 @@
 //  (11) a tab with no save adapter (Courses) groups by the code family, shows the group read-only and writes nothing;
 //  (12) Credentials groups by issuer; (13) Exhibits groups by the one issuer the classified records name, and a title
 //       with two issuers holds the seed alone and says why (P0.4c, S847);
-//  (10) with CPL_COMMONS.confBar loaded, the match bar shows the 0-100 score as given (75 reads 75, never 100).
+//  (10) with CPL_COMMONS.confBar loaded, the match bar shows the 0-100 score as given (75 reads 75, never 100);
+//  (14) AI Assist leads every Curate card, saving and local alike, as a filled button (Sam, 2026-12-22: he could not find
+//       the underlined word at the card's foot), and still shows only where it did (signed in on a saving tab, never mid-edit);
+//  (15) it also leads the Details card of a row still to curate, and one press opens the round with no Curate press
+//       first; on a tab that saves, a phrase-only reader (no magic link) sees none.
 // Run from repo root: node tests/canonical_lists_assist.test.js
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -50,11 +54,11 @@ function mount(hash, opts) {
     { url: "https://cpl-initiative.github.io/cpl-project-tracker/index.html" + hash, runScripts: "dangerously" });
   const w = dom.window;
   const store = {};
+  if (opts.phrase) store.cpl_team_pass = "correct-horse";
   Object.defineProperty(w, "localStorage", { value: {
     getItem: function (k) { return k in store ? store[k] : null; },
     setItem: function (k, v) { store[k] = String(v); }, removeItem: function (k) { delete store[k]; }
   }, configurable: true });
-  if (opts.phrase) store.cpl_team_pass = "correct-horse";
   const s = opts.signedIn ? { access_token: "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0In0.signaturevalueextra-long-enough", email: "reviewer@example.edu" } : null;
   w.CPL_SESSION = {
     get: function () { return s; }, isFresh: function () { return !!s; },
@@ -292,6 +296,54 @@ async function openAssist(m, tab, text) {
     !!m.w.CPL_COMMONS && seedBar && seedBar.getAttribute("data-conf") === "100" &&
     bar75 && bar75.getAttribute("data-conf") === "75" && bar75.querySelector(".cmn-cbar-n").textContent === "75" &&
     /confidence 75 of 100/.test(bar75.getAttribute("aria-label")));
+
+  // (14) AI Assist at the top of each card, a filled button, first control
+  const leads = function (d) {
+    const cards = Array.prototype.slice.call(d.querySelectorAll(".ccl-card"));
+    return cards.length > 0 && cards.every(function (c) {
+      const first = c.querySelector("button"), top = c.firstElementChild;
+      return first && first.textContent.trim() === "AI Assist" && first.className === "ccl-assist" &&
+        top && top.classList.contains("ccl-card-top") && top.contains(first);
+    });
+  };
+  m = mount("#commons/lists/crs", { signedIn: true, crs: CRS });
+  await openCurate(m, "crs");
+  const crsLead = leads(m.d);
+  const css = Array.prototype.map.call(m.d.querySelectorAll("style"), function (x) { return x.textContent; }).join("");
+  m = mount("#commons/lists/courses", { signedIn: true, files: { "unified_courses_index\\.js": INDEX } });
+  await openCurate(m, "courses");
+  const localLead = leads(m.d);
+  check("(14) ⭐ AI Assist is the first control of every Curate card, in its top row, on a saving tab and a local one",
+    crsLead && localLead);
+  check("(14) it is a filled Chancellor's Office blue button with white lettering, never the underlined word",
+    /\.ccl-assist\{[^}]*background:var\(--seal-blue\)[^}]*color:var\(--on-seal-blue\)/.test(css) &&
+    /\.ccl-assist:hover\{/.test(css) && /\.ccl-assist:focus-visible\{/.test(css) && !/#002F6D/i.test(css.match(/\.ccl-assist[^}]*\}/g).join("")));
+
+  // (15) the Details sidebar: AI Assist on top for an uncurated row, one press to the round
+  const bootOnly = async function (m, tab) { await m.w.CPL_CANONICAL_LISTS.boot(m.d.getElementById("commons-root"), tab); await settle(); };
+  const detailsLead = function (d) {
+    const sd = d.querySelector(".ccl-side"), body = sd && sd.querySelector(".ccl-side-b"), first = body && body.querySelector("button");
+    return sd && sd.getAttribute("aria-label") === "Details" && first && first.className === "ccl-assist" &&
+      first.textContent.trim() === "AI Assist" && body.firstElementChild.contains(first);
+  };
+  m = mount("#commons/lists/crs", { signedIn: true, crs: CRS });
+  await bootOnly(m, "crs");
+  const crsDetails = detailsLead(m.d);
+  m.d.querySelector(".ccl-side .ccl-assist").click();
+  await settle();
+  check("(15) ⭐ signed in, the Details card of an uncurated CR leads with AI Assist, and one press opens the round",
+    crsDetails && m.d.querySelector(".ccl-side").getAttribute("aria-label") === "Curate" && !!button(m.d, "Accept"));
+  m = mount("#commons/lists/courses", { signedIn: true, files: { "unified_courses_index\\.js": INDEX } });
+  await bootOnly(m, "courses");
+  const crsLocal = detailsLead(m.d);
+  m.d.querySelector(".ccl-side .ccl-assist").click();
+  await settle();
+  check("(15) on Courses (no save) the Details card leads with AI Assist and opens the read-only round",
+    crsLocal && /does not save from the page yet/.test(side(m.d)) && !button(m.d, "Accept"));
+  m = mount("#commons/lists/crs", { phrase: true, crs: CRS });
+  await bootOnly(m, "crs");
+  check("(15) phrase only (no magic link) on a tab that saves, the Details card draws no AI Assist (the save guard stands)",
+    !!m.d.querySelector(".ccl-side") && !m.d.querySelector(".ccl-side .ccl-assist"));
 
   const failed = results.filter(function (r) { return !r[1]; });
   results.forEach(function (r) { console.log((r[1] ? "ok   " : "FAIL ") + r[0]); });

@@ -1265,6 +1265,21 @@ async function seedCommonsCrs(page, theme) {
   await page.waitForTimeout(300);
 }
 
+// The Courses list's Details card (Sam, 2026-12-22): Courses saves nothing from the page, so a phrase reader sees AI
+// Assist leading the card, the filled Chancellor's Office blue button; measured light and dark.
+async function seedCommonsListsAssist(page, theme) {
+  await page.evaluate(() => { try { localStorage.setItem("cpl_team_pass", "seed"); } catch (e) {} window.dispatchEvent(new Event("cpl-team-pass-unlocked")); });
+  await page.evaluate(() => { if (!/^commons\/lists\/courses/.test(location.hash.replace(/^#/, ""))) location.hash = "commons/lists/courses"; });
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await page.waitForSelector("#commons-root .ccl-side .ccl-assist", { state: "attached", timeout: 90000 });
+  await page.evaluate(() => {
+    try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
+    const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
+    if (x) x.click();
+  });
+  await page.waitForTimeout(300);
+}
+
 // Learning partner offerings (CAEP), the read-only list with its own filter words, on Matched to a credential so the
 // confidence bars are drawn.
 async function seedCommonsOfferings(page, theme) {
@@ -3954,6 +3969,22 @@ module.exports = {
     routes: [{ hash: "commons/lists/crs/open", name: "lists-crs-open" }],
     widths: [390, 1440],
     seed: (page) => seedCommonsCrs(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-assist": {
+    file: "index.html",
+    title: "CPL Commons: the Courses list, a row's Details card led by the AI Assist button",
+    routes: [{ hash: "commons/lists/courses", name: "lists-courses-assist" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsAssist(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-assist-dark": {
+    file: "index.html",
+    title: "CPL Commons: the Courses list, a row's Details card led by the AI Assist button, dark",
+    routes: [{ hash: "commons/lists/courses", name: "lists-courses-assist" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsAssist(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-lists-offerings": {
