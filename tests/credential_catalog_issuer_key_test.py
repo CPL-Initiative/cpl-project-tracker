@@ -15,6 +15,7 @@ The failure modes:
 
 Run: python3 tests/credential_catalog_issuer_key_test.py
 """
+import glob
 import json
 import os
 import re
@@ -219,6 +220,17 @@ class JoinCheck(unittest.TestCase):
                 self.assertEqual(r["map_status"], "not in MAP", c)
 
 
+def titles_assigned(x):
+    """Every title a ruled exhibit decision's applied receipt assigned."""
+    if isinstance(x, list):
+        return set().union(*map(titles_assigned, x)) if x else set()
+    if not isinstance(x, dict):
+        return set()
+    if x.get("field") == "unified_title_assignment":
+        return {x.get("value")}
+    return set().union(*map(titles_assigned, x.values())) if x else set()
+
+
 class RetiredKeys(unittest.TestCase):
     """Stale kb/credentials.json keys move to kb/credentials_retired.json, records intact: 23 on Dec 2 (S766), and 9
     on Dec 11 (S793) when the daily export stopped naming them (six were old spellings whose new titles are keyed), and 5
@@ -250,13 +262,18 @@ class RetiredKeys(unittest.TestCase):
         creds = load("kb/credentials.json")
         # A retired key stays out of the reference unless a ruled rename since made it a title again (S776 moved
         # "Automotive Maintenance & Light Repair" onto "Automotive Maintenance and Light Repair"): then some earlier
-        # title names it now, and the retired record stays in the file as it was.
+        # title names it now, and the retired record stays in the file as it was. A ruled exhibit decision does the same
+        # (S863: Sam's ruling of 2026-12-22 titled "Auto 603 Completion" as "Automotive Brake Inspection"): an applied
+        # receipt under kb/cer_decisions_out then holds that title assignment.
         sys.path.insert(0, os.path.join(REPO, "kb"))
         import credential_aliases
         renamed_onto = {m["now"] for m in credential_aliases.moves(REPO).values()}
+        assigned = set()
+        for p in glob.glob(os.path.join(REPO, "kb/cer_decisions_out/*/applied_*.json")):
+            assigned |= titles_assigned(json.load(open(p, encoding="utf-8")))
         for t, v in ret.items():
             if t in creds:
-                self.assertIn(t, renamed_onto, "%r is live again and no rename names it" % t)
+                self.assertIn(t, renamed_onto | assigned, "%r is live again and no rename or ruled decision names it" % t)
             self.assertTrue(v["records"])
         reviewed = sum(1 for v in ret.values() if v["retired_on"] == "2026-12-02" and "map@rccd.edu" in json.dumps(v["records"]))
         self.assertEqual(reviewed, 16)
