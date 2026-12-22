@@ -6460,7 +6460,7 @@
     "WELD A100 (local code; https://catalog.cccd.edu/courses/weld-a100/ answered 404; no row live)"
    ],
    "found_on": "2026-12-16",
-   "recheck_on": "2026-12-22",
+   "recheck_on": "2026-12-23",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 60,
@@ -6474,7 +6474,7 @@
    ],
    "pillar": "Collect",
    "from": "S821n night run, 2026-12-16 (the 11:12Z firing; docs/session_821_handoff.md, the night section)",
-   "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing): no run sent. The UTC day's outline slots were used by S841 (Merced's guest read 50444419293, Napa Valley's index 50453950194 and read 50456744835), and Glendale's full guest read is the first outline run of Dec 20 UTC and Coalinga's of Dec 21. Outcome not recorded. The new-only reread of catalog.cccd.edu from a runner takes the first full-read slot after Coalinga's (Dec 22 UTC).",
+   "recheck_note": "S860, 2026-12-22: the address is known. Read 50931913799 asked the 90 at /courses/<code>/ and all answered 404. Page read 50934432836: the district moved outlines under each college, and /orange-coast/courses/ links every one at /orange-coast/courses/<code>/, common numbers included (STAT C1000 at stat-c1000); PSYC A100's old address is gone. The reader now asks the college's own path first (Golden West's and Coastline's follow the same shape, not yet opened). Owed: the new-only rereads of the three colleges, one host run a day, Orange Coast first (Dec 23 UTC).",
    "examples_note": "the 60 with no row: ANTH C1001, C1001H, C1001L; ARTH C1100, C1100H, C1200, C1200H; COMM C1000, C1004; ECON C2001, C2001H, C2002, C2002H; ENGL C1000, C1001, C1001H, C1002, C1002H, C1003, C1003H; HIST C1001, C1001H, C1002, C1002H; POLS C1000, C1000H; PSYC C1000, C1000H; STAT C1000; ARTHC 1100, 1100H, 1200, 1200H; ENGLC 1001; ART A100, A100H, A101, A101H; CIS A132, A263; CMST A100; DVP A180; GEOG A101; HLED A136; KIN A118, A139; MATH A182H; MRSC A291, A291H, A292, A292H; PHOTA 100; PHYS A185H; PHYSICS A120, A185, A280, A285; RLST A135; SPAN A190; WELD A100"
   },
   {
@@ -6491,7 +6491,7 @@
     "CHEM C180 (Coastline local code, three digits; https://catalog.cccd.edu/courses/chem-c180/ answered 404 on 2026-11-17; no row live)"
    ],
    "found_on": "2026-12-16",
-   "recheck_on": "2026-12-22",
+   "recheck_on": "2026-12-23",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 91,
@@ -6505,7 +6505,7 @@
    ],
    "pillar": "Collect",
    "from": "S821n night run, 2026-12-16 (the 12:12Z firing; docs/session_821_handoff.md, the night section)",
-   "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing): no run sent. The UTC day's outline slots were used by S841 (Merced's guest read 50444419293, Napa Valley's index 50453950194 and read 50456744835), and Glendale's full guest read is the first outline run of Dec 20 UTC and Coalinga's of Dec 21. Outcome not recorded. It rides the same new-only reread as hunt-courses-orange-coast-outline-404s-s821n (Dec 22 UTC).",
+   "recheck_note": "S860, 2026-12-22: the address is known. Read 50931913799 asked the 90 at /courses/<code>/ and all answered 404. Page read 50934432836: the district moved outlines under each college, and /orange-coast/courses/ links every one at /orange-coast/courses/<code>/, common numbers included (STAT C1000 at stat-c1000); PSYC A100's old address is gone. The reader now asks the college's own path first (Golden West's and Coastline's follow the same shape, not yet opened). Owed: the new-only rereads of the three colleges, one host run a day, Orange Coast first (Dec 23 UTC).",
    "examples_note": "Golden West, the 63: ACCT G210; ART G105, G106; ARTH C1100, C1200; ATHL G235, G236; BUS G110; CJ G146, G151, G152; COLL G100; COMM C1000; COUN G103; CS G135; DANC G135, G136; DART G105, G222; ECON C2001, C2002; ENGL C1000, C1000E, C1002, C1003, G280, G281; ENGLG 127; ESLG 087; ETHS G101, G111, G121, G135, G136, G137, G150, G255; HIST C1001, C1002; KIN G110; MGMT G140, G152; PE G101, G108, G114, G127, G158, G176, G195; PEAC G100, G110, G150, G230; POLS C1000; PSCI G105, G120, G205; PSYC C1000, G167; SOC G101, G135; STAT C1000, C1000E. Coastline, the 28: ART C100, C101; ARTH C1100, C1200; CHEM C180, C180L, C185, C185L; COMM C1000; CST C104; CYBR C256; DMD C131; ECON C2001, C2002; EMGT C283; ENGL C1000, C1001; ESL C085N; FREN C280, C285; HIST C1001, C1002; MCOM C140; PE C102; PEC 115; POLS C1000; PSYC C1000; STAT C1000"
   },
   {

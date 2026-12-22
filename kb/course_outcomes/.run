@@ -1,3 +1,4 @@
-catalog=bakersfield
-trial=12
-run=2026-12-21T19:50Z S858 Bakersfield College 12-page catalog trial: does its eLumen catalog print course SLOs (the Nov 29 trial 46305239588 was a 4-course guest read, so the catalog is untried; handoff 857 item 7)
+catalog=orange_coast
+parts=1
+new_only=1
+run=2026-12-22T00:10Z S860 Orange Coast College new-only reread, 90 courses (the 65 unanswered pages of read 42585338847 were all HTTP 404 on 2026-11-09: common-course codes and malformed codes)

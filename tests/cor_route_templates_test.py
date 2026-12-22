@@ -106,8 +106,10 @@ check("(4) Foothill's index fills its recorded template and parses as CourseLeaf
       fi["host"] == "foothill" and url.startswith("https://catalog.foothill.edu/course-outlines/")
       and R.page_system(url) == "courseleaf", (fi["host"], url, R.page_system(url)))
 cc = R.catalog_index("coastline_community")
-check("(4) the Coast district's index is unchanged",
-      cc["host"] == "cccd" and next(iter(cc["index"].values()))[0]["reports"][0].startswith("https://catalog.cccd.edu/courses/"))
+cc1 = next(iter(cc["index"].values()))[0]
+check("(4) a Coast district college's index asks its own path first and the shared one after a 404 (S860)",
+      cc["host"] == "cccd" and cc1["reports"][0].startswith("https://catalog.cccd.edu/coastline/courses/")
+      and cc1["alt_reports"][0].startswith("https://catalog.cccd.edu/courses/"), cc1)
 
 # (5) A zero-padded number (COBIx on #4111: read 47057296881 answered 404 on all 50 of Foothill's zero-padded codes).
 FH = "https://catalog.foothill.edu/course-outlines/{CODE}/"

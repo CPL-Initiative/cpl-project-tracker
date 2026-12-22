@@ -374,10 +374,15 @@ def _():
 
 @check("a Coast district college's index names each course's outline of record by its code, filed under the district")
 def _():
-    # College page read 38507237083 (S387): Coastline's ACCT C116 at /courses/acct-c116/.
+    # Page read 50934432836 (S860): Orange Coast's outline list links STAT C1000 at /orange-coast/courses/stat-c1000/,
+    # and the shared /courses/ address answers 404 for it (read 50931913799, 90 of 90).
+    oc = {c["code"]: c for c in reader.wanted_courses(reader.catalog_index("orange_coast"), ["orange_coast"])}
+    assert oc["STAT C1000"]["report"] == "https://catalog.cccd.edu/orange-coast/courses/stat-c1000/", oc["STAT C1000"]
+    assert oc["STAT C1000"]["alt_reports"] == ["https://catalog.cccd.edu/courses/stat-c1000/"], oc["STAT C1000"]
+    # College page read 38507237083 (S387): Coastline's ACCT C116 at /courses/acct-c116/, now the second address.
     ix = reader.catalog_index("coastline_community")
     want = {c["code"]: c for c in reader.wanted_courses(ix, ["coastline_community"])}
-    assert want["ACCT C116"]["report"] == "https://catalog.cccd.edu/courses/acct-c116/", want["ACCT C116"]
+    assert want["ACCT C116"]["report"] == "https://catalog.cccd.edu/coastline/courses/acct-c116/", want["ACCT C116"]
     assert ix["host"] == "cccd" and reader.page_system(want["ACCT C116"]["report"]) == "courseleaf"
     assert reader.page_system(reader.catalog_index("cabrillo")["url"]) == "elumen"
 
