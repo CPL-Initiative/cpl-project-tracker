@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 850,
-  "moniker": "Sky 850",
+  "session": 864,
+  "moniker": "Sky 864",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_851_handoff.md",
+  "handoff": "docs/session_865_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,13 +62,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-21T05:49:51Z",
+  "written_at": "2026-12-22T20:59:54Z",
   "project": "subjects",
   "next_step": {
-    "title": "A view for the weaker misfile flags",
-    "text": "Once the review list merges (pull request 5207), build a Commons view where a person works its 365 open flags; none moves without a decision (as of 2026-12-21)."
+    "title": "The misfiled courses to split",
+    "text": "Thirty-two lump together courses from different subjects. They come up five at a time, with every college's course and the subject each belongs in; 39 more to look at follow, and all of them wait for the next renumbering (as of 2026-12-22)."
   },
   "changes": [
+    {
+      "at": "2026-12-22T20:44Z",
+      "text": "Session 864 filed rulings on 59 misfiled common courses: 56 move, two stay, and one stays in Anthropology with two second listings (pull request 5309). Nothing moves until the next renumbering."
+    },
     {
       "at": "2026-12-21T05:43Z",
       "text": "Session 850 recorded the live check of the split: 0 old keys and 0 old pointers remain, and 33 new keys and 79 new pointers stand (pull request 5206)."

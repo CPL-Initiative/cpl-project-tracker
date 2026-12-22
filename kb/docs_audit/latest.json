@@ -10,14 +10,14 @@
     "other": 150000
   },
   "summary": {
-    "files": 1775,
-    "bytes": 21233196,
+    "files": 1778,
+    "bytes": 21276355,
     "over_budget": 12,
-    "handoff_max": 862,
+    "handoff_max": 865,
     "always_loaded_files": 1,
     "always_loaded_bytes": 50264,
-    "superseded_files": 13,
-    "superseded_bytes": 79553,
+    "superseded_files": 16,
+    "superseded_bytes": 117915,
     "lanes": {
       "always_loaded": {
         "files": 1,
@@ -26,47 +26,46 @@
       },
       "other": {
         "files": 193,
-        "bytes": 7645637,
+        "bytes": 7650048,
         "over": 3
       },
       "index": {
         "files": 1,
-        "bytes": 11779,
+        "bytes": 12043,
         "over": 0
       },
       "lessons": {
         "files": 90,
-        "bytes": 3013233,
+        "bytes": 3014117,
         "over": 1
       },
       "kb_note": {
         "files": 634,
-        "bytes": 3065669,
+        "bytes": 3066417,
         "over": 0
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 603739,
+        "bytes": 607352,
         "over": 7
       },
       "handoff": {
-        "files": 811,
-        "bytes": 6842875,
+        "files": 814,
+        "bytes": 6876114,
         "over": 1
       }
     },
     "by_rule": {
       "oversized_doc": 12,
       "house_voice": 1,
-      "superseded_handoff": 13,
-      "vault_heavy_path": 125,
-      "handoff_drops_active_lane": 1
+      "superseded_handoff": 16,
+      "vault_heavy_path": 122
     },
     "vault": {
-      "files": 35531,
-      "bytes": 2082357417,
-      "heavy_bytes": 1419262306,
-      "heavy_share": 0.682,
+      "files": 35559,
+      "bytes": 1973161128,
+      "heavy_bytes": 1365732219,
+      "heavy_share": 0.692,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
         "cpl-project-tracker/kb/regional_cpl_out",
@@ -97,17 +96,12 @@
         "cpl-project-tracker/prototype/funding_video/20260926_CPL_Funding_in_Motion_Narrated_Draft_4.mp4",
         "cpl-project-tracker/prototype/funding_video/20260930_CPL_Funding_in_Motion_Scenario_2_Narrated_Draft_7.mp4",
         "cpl-project-tracker/prototype/funding_video/20260930_CPL_Funding_in_Motion_Scenario_2_Narrated_Draft_5.mp4",
-        "cpl-project-tracker/prototype/funding_video/20260930_CPL_Funding_in_Motion_Scenario_2_Narrated_Draft_4.mp4",
         "cpl-project-tracker/unified_courses_standalone.js",
         "cpl-project-tracker/kb/subj4_dryrun/collisions.json",
         "cpl-project-tracker/unified_courses_members.js",
-        "cpl-project-tracker/prototype/funding_video/20260930_CPL_Funding_in_Motion_Scenario_2_Narrated_Draft_3.mp4",
         "cpl-project-tracker/statewide_data.js",
         "cpl-project-tracker/prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v13.mp4",
-        "cpl-project-tracker/prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v12.mp4",
         "cpl-project-tracker/prototype/funding_video/20260926_CPL_Funding_in_Motion_v4.mp4",
-        "cpl-project-tracker/prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v11.mp4",
-        "cpl-project-tracker/prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v10.mp4",
         "cpl-project-tracker/kb/row_audit/latest.json",
         "cpl-project-tracker/prototype/noncredit_video/20261005_Noncredit_Summit_in_Motion_v1.mp4",
         "cpl-project-tracker/unified_courses_data.js",
@@ -130,6 +124,7 @@
         "cpl-project-tracker/kb/status/local_subject_titles.json",
         "cpl-project-tracker/coci_lookup_desc_M.js",
         "cpl-project-tracker/kb/content_remint_out/2026-12-18/plan.json",
+        "cpl-project-tracker/kb/misfile_remint_out/2026-12-22/apply/rollback.json",
         "cpl-project-tracker/kb/reference/cid_articulations_raw.csv",
         "cpl-project-tracker/kb/status/mid_outcomes_compare_2026-11-12.json",
         "cpl-project-tracker/kb/misfile_remint_out/2026-12-19/apply/rollback.json",
@@ -161,7 +156,7 @@
         "cpl-project-tracker/kb/status/statewide_subject_codes.json",
         "cpl-project-tracker/kb/course_outcomes/elumen_mccd/read_50444419293_p1of1.json",
         "cpl-project-tracker/coci_lookup_desc_D.js",
-        "cpl-project-tracker/kb/status/mid_outcomes_compare_2026-12-21.json.gz",
+        "cpl-project-tracker/kb/status/mid_outcomes_compare_2026-12-22.json.gz",
         "cpl-project-tracker/prototype/noncredit_video/narration.mp3",
         "cpl-project-tracker/kb/course_outcomes/elumen_westvalley/read_46312672023_p1of1.json",
         "cpl-project-tracker/kb/course_outcomes/chaffey/read_48755220313_p1of1.json",
@@ -177,13 +172,14 @@
         "cpl-project-tracker/kb/course_outcomes/elumen_solano/read_46312672023_p1of1.json",
         "cpl-project-tracker/coci_programs_data.js",
         "cpl-project-tracker/library/adopt/adopt_data.json",
+        "cpl-project-tracker/kb/caep_descriptions.json",
         "cpl-project-tracker/kb/course_outcomes/grok_santa_rosa_junior/read_20261210194601_p1of1.json",
         "cpl-project-tracker/kb/course_outcomes/mtsac_webcms/read_20261202215206_p1of3.json",
         "cpl-project-tracker/coci_lookup_desc_F.js",
         "cpl-project-tracker/kb/course_outcomes/mtsac_webcms/read_20261202215206_p2of3.json",
         "cpl-project-tracker/kb/course_outcomes/monterey_peninsula_handover/mpc_cor.csv",
-        "cpl-project-tracker/kb/course_outcomes/elumen_deanza/read_46312672023_p2of2.json",
         "cpl-project-tracker/kb/dependency_map.json",
+        "cpl-project-tracker/kb/course_outcomes/elumen_deanza/read_46312672023_p2of2.json",
         "cpl-project-tracker/kb/receipts/program_requirement_records_named_gaps_2026-11-22_s703.json",
         "cpl-project-tracker/kb/course_outcomes/elumen_deanza/read_46312672023_p1of2.json",
         "cpl-project-tracker/kb/course_outcomes/elumen_sccollege/read_47765423972_p1of2.json",
@@ -214,13 +210,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 518822,
+        "bytes": 519870,
         "limit": 150000,
         "lane": "other",
-        "over_by": 368822,
-        "ratio": 3.46
+        "over_by": 369870,
+        "ratio": 3.47
       },
-      "message": "518,822 B is 3.5× the other budget (150,000 B) — candidate for compaction",
+      "message": "519,870 B is 3.5× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/dependency_map.md"
     },
     {
@@ -240,13 +236,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 21812,
+        "bytes": 23523,
         "limit": 20000,
         "lane": "roadmap_lane",
-        "over_by": 1812,
-        "ratio": 1.09
+        "over_by": 3523,
+        "ratio": 1.18
       },
-      "message": "21,812 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "message": "23,523 B is 1.2× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/common-subjects-reference.md"
     },
     {
@@ -292,26 +288,26 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 20610,
+        "bytes": 20831,
         "limit": 20000,
         "lane": "roadmap_lane",
-        "over_by": 610,
-        "ratio": 1.03
+        "over_by": 831,
+        "ratio": 1.04
       },
-      "message": "20,610 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "message": "20,831 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/library.md"
     },
     {
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 21593,
+        "bytes": 21940,
         "limit": 20000,
         "lane": "roadmap_lane",
-        "over_by": 1593,
-        "ratio": 1.08
+        "over_by": 1940,
+        "ratio": 1.1
       },
-      "message": "21,593 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "message": "21,940 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/program-requirements-harvest.md"
     },
     {
@@ -330,13 +326,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 213796,
+        "bytes": 215920,
         "limit": 150000,
         "lane": "other",
-        "over_by": 63796,
-        "ratio": 1.43
+        "over_by": 65920,
+        "ratio": 1.44
       },
-      "message": "213,796 B is 1.4× the other budget (150,000 B) — candidate for compaction",
+      "message": "215,920 B is 1.4× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/sam_rulings.md"
     },
     {
@@ -370,10 +366,10 @@
       "fixable": true,
       "detail": {
         "session": 849,
-        "authoritative": 862,
+        "authoritative": 865,
         "has_frontmatter": true
       },
-      "message": "handoff 849 is below the authoritative 862 but is not stamped `superseded: true`",
+      "message": "handoff 849 is below the authoritative 865 but is not stamped `superseded: true`",
       "path": "docs/session_849_handoff.md"
     },
     {
@@ -381,10 +377,10 @@
       "fixable": true,
       "detail": {
         "session": 850,
-        "authoritative": 862,
+        "authoritative": 865,
         "has_frontmatter": true
       },
-      "message": "handoff 850 is below the authoritative 862 but is not stamped `superseded: true`",
+      "message": "handoff 850 is below the authoritative 865 but is not stamped `superseded: true`",
       "path": "docs/session_850_handoff.md"
     },
     {
@@ -392,10 +388,10 @@
       "fixable": true,
       "detail": {
         "session": 851,
-        "authoritative": 862,
+        "authoritative": 865,
         "has_frontmatter": true
       },
-      "message": "handoff 851 is below the authoritative 862 but is not stamped `superseded: true`",
+      "message": "handoff 851 is below the authoritative 865 but is not stamped `superseded: true`",
       "path": "docs/session_851_handoff.md"
     },
     {
@@ -403,10 +399,10 @@
       "fixable": true,
       "detail": {
         "session": 852,
-        "authoritative": 862,
+        "authoritative": 865,
         "has_frontmatter": true
       },
-      "message": "handoff 852 is below the authoritative 862 but is not stamped `superseded: true`",
+      "message": "handoff 852 is below the authoritative 865 but is not stamped `superseded: true`",
       "path": "docs/session_852_handoff.md"
     },
     {
@@ -414,10 +410,10 @@
       "fixable": true,
       "detail": {
         "session": 853,
-        "authoritative": 862,
+        "authoritative": 865,
         "has_frontmatter": true
       },
-      "message": "handoff 853 is below the authoritative 862 but is not stamped `superseded: true`",
+      "message": "handoff 853 is below the authoritative 865 but is not stamped `superseded: true`",
       "path": "docs/session_853_handoff.md"
     },
     {
@@ -425,10 +421,10 @@
       "fixable": true,
       "detail": {
         "session": 854,
-        "authoritative": 862,
+        "authoritative": 865,
         "has_frontmatter": true
       },
-      "message": "handoff 854 is below the authoritative 862 but is not stamped `superseded: true`",
+      "message": "handoff 854 is below the authoritative 865 but is not stamped `superseded: true`",
       "path": "docs/session_854_handoff.md"
     },
     {
@@ -436,10 +432,10 @@
       "fixable": true,
       "detail": {
         "session": 855,
-        "authoritative": 862,
+        "authoritative": 865,
         "has_frontmatter": true
       },
-      "message": "handoff 855 is below the authoritative 862 but is not stamped `superseded: true`",
+      "message": "handoff 855 is below the authoritative 865 but is not stamped `superseded: true`",
       "path": "docs/session_855_handoff.md"
     },
     {
@@ -447,10 +443,10 @@
       "fixable": true,
       "detail": {
         "session": 856,
-        "authoritative": 862,
+        "authoritative": 865,
         "has_frontmatter": true
       },
-      "message": "handoff 856 is below the authoritative 862 but is not stamped `superseded: true`",
+      "message": "handoff 856 is below the authoritative 865 but is not stamped `superseded: true`",
       "path": "docs/session_856_handoff.md"
     },
     {
@@ -458,10 +454,10 @@
       "fixable": true,
       "detail": {
         "session": 857,
-        "authoritative": 862,
+        "authoritative": 865,
         "has_frontmatter": true
       },
-      "message": "handoff 857 is below the authoritative 862 but is not stamped `superseded: true`",
+      "message": "handoff 857 is below the authoritative 865 but is not stamped `superseded: true`",
       "path": "docs/session_857_handoff.md"
     },
     {
@@ -469,10 +465,10 @@
       "fixable": true,
       "detail": {
         "session": 858,
-        "authoritative": 862,
+        "authoritative": 865,
         "has_frontmatter": false
       },
-      "message": "handoff 858 is below the authoritative 862 but is not stamped `superseded: true`",
+      "message": "handoff 858 is below the authoritative 865 but is not stamped `superseded: true`",
       "path": "docs/session_858_handoff.md"
     },
     {
@@ -480,10 +476,10 @@
       "fixable": true,
       "detail": {
         "session": 859,
-        "authoritative": 862,
+        "authoritative": 865,
         "has_frontmatter": false
       },
-      "message": "handoff 859 is below the authoritative 862 but is not stamped `superseded: true`",
+      "message": "handoff 859 is below the authoritative 865 but is not stamped `superseded: true`",
       "path": "docs/session_859_handoff.md"
     },
     {
@@ -491,10 +487,10 @@
       "fixable": true,
       "detail": {
         "session": 860,
-        "authoritative": 862,
+        "authoritative": 865,
         "has_frontmatter": true
       },
-      "message": "handoff 860 is below the authoritative 862 but is not stamped `superseded: true`",
+      "message": "handoff 860 is below the authoritative 865 but is not stamped `superseded: true`",
       "path": "docs/session_860_handoff.md"
     },
     {
@@ -502,11 +498,44 @@
       "fixable": true,
       "detail": {
         "session": 861,
-        "authoritative": 862,
+        "authoritative": 865,
         "has_frontmatter": true
       },
-      "message": "handoff 861 is below the authoritative 862 but is not stamped `superseded: true`",
+      "message": "handoff 861 is below the authoritative 865 but is not stamped `superseded: true`",
       "path": "docs/session_861_handoff.md"
+    },
+    {
+      "rule": "superseded_handoff",
+      "fixable": true,
+      "detail": {
+        "session": 862,
+        "authoritative": 865,
+        "has_frontmatter": true
+      },
+      "message": "handoff 862 is below the authoritative 865 but is not stamped `superseded: true`",
+      "path": "docs/session_862_handoff.md"
+    },
+    {
+      "rule": "superseded_handoff",
+      "fixable": true,
+      "detail": {
+        "session": 863,
+        "authoritative": 865,
+        "has_frontmatter": true
+      },
+      "message": "handoff 863 is below the authoritative 865 but is not stamped `superseded: true`",
+      "path": "docs/session_863_handoff.md"
+    },
+    {
+      "rule": "superseded_handoff",
+      "fixable": true,
+      "detail": {
+        "session": 864,
+        "authoritative": 865,
+        "has_frontmatter": false
+      },
+      "message": "handoff 864 is below the authoritative 865 but is not stamped `superseded: true`",
+      "path": "docs/session_864_handoff.md"
     },
     {
       "rule": "vault_heavy_path",
@@ -533,10 +562,10 @@
       "fixable": false,
       "path": "kb/unclassified_fold",
       "detail": {
-        "bytes": 78160232,
+        "bytes": 78163297,
         "kind": "dir"
       },
-      "message": "directory totals 78,160,232 B inside the vault"
+      "message": "directory totals 78,163,297 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -633,40 +662,40 @@
       "fixable": false,
       "path": "kb/status/statewide_code_courses",
       "detail": {
-        "bytes": 10509186,
+        "bytes": 10509205,
         "kind": "dir"
       },
-      "message": "directory totals 10,509,186 B inside the vault"
+      "message": "directory totals 10,509,205 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
       "fixable": false,
       "path": "kb/status/commons_data_programs",
       "detail": {
-        "bytes": 10284744,
+        "bytes": 10284809,
         "kind": "dir"
       },
-      "message": "directory totals 10,284,744 B inside the vault"
+      "message": "directory totals 10,284,809 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
       "fixable": false,
       "path": "unified_courses_member_desc.js",
       "detail": {
-        "bytes": 47947871,
+        "bytes": 47947518,
         "kind": "file"
       },
-      "message": "47,947,871 B single file inside the vault"
+      "message": "47,947,518 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
       "fixable": false,
       "path": "kb/coci_minted_courses.json",
       "detail": {
-        "bytes": 38944767,
+        "bytes": 38956218,
         "kind": "file"
       },
-      "message": "38,944,767 B single file inside the vault"
+      "message": "38,956,218 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -801,16 +830,6 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
-      "path": "prototype/funding_video/20260930_CPL_Funding_in_Motion_Scenario_2_Narrated_Draft_4.mp4",
-      "detail": {
-        "bytes": 15054609,
-        "kind": "file"
-      },
-      "message": "15,054,609 B single file inside the vault"
-    },
-    {
-      "rule": "vault_heavy_path",
-      "fixable": false,
       "path": "unified_courses_standalone.js",
       "detail": {
         "bytes": 14791867,
@@ -833,30 +852,20 @@
       "fixable": false,
       "path": "unified_courses_members.js",
       "detail": {
-        "bytes": 14331972,
+        "bytes": 14331861,
         "kind": "file"
       },
-      "message": "14,331,972 B single file inside the vault"
-    },
-    {
-      "rule": "vault_heavy_path",
-      "fixable": false,
-      "path": "prototype/funding_video/20260930_CPL_Funding_in_Motion_Scenario_2_Narrated_Draft_3.mp4",
-      "detail": {
-        "bytes": 14148729,
-        "kind": "file"
-      },
-      "message": "14,148,729 B single file inside the vault"
+      "message": "14,331,861 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
       "fixable": false,
       "path": "statewide_data.js",
       "detail": {
-        "bytes": 13968815,
+        "bytes": 13961992,
         "kind": "file"
       },
-      "message": "13,968,815 B single file inside the vault"
+      "message": "13,961,992 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -871,16 +880,6 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
-      "path": "prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v12.mp4",
-      "detail": {
-        "bytes": 10598480,
-        "kind": "file"
-      },
-      "message": "10,598,480 B single file inside the vault"
-    },
-    {
-      "rule": "vault_heavy_path",
-      "fixable": false,
       "path": "prototype/funding_video/20260926_CPL_Funding_in_Motion_v4.mp4",
       "detail": {
         "bytes": 10563038,
@@ -891,32 +890,12 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
-      "path": "prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v11.mp4",
-      "detail": {
-        "bytes": 10558231,
-        "kind": "file"
-      },
-      "message": "10,558,231 B single file inside the vault"
-    },
-    {
-      "rule": "vault_heavy_path",
-      "fixable": false,
-      "path": "prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v10.mp4",
-      "detail": {
-        "bytes": 10492818,
-        "kind": "file"
-      },
-      "message": "10,492,818 B single file inside the vault"
-    },
-    {
-      "rule": "vault_heavy_path",
-      "fixable": false,
       "path": "kb/row_audit/latest.json",
       "detail": {
-        "bytes": 10337359,
+        "bytes": 10340834,
         "kind": "file"
       },
-      "message": "10,337,359 B single file inside the vault"
+      "message": "10,340,834 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -933,10 +912,10 @@
       "fixable": false,
       "path": "unified_courses_data.js",
       "detail": {
-        "bytes": 10025472,
+        "bytes": 10026718,
         "kind": "file"
       },
-      "message": "10,025,472 B single file inside the vault"
+      "message": "10,026,718 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1003,10 +982,10 @@
       "fixable": false,
       "path": "kb/coci_articulations.json",
       "detail": {
-        "bytes": 7575340,
+        "bytes": 7575189,
         "kind": "file"
       },
-      "message": "7,575,340 B single file inside the vault"
+      "message": "7,575,189 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1043,10 +1022,10 @@
       "fixable": false,
       "path": "exports/unified_courses.xlsx",
       "detail": {
-        "bytes": 6739396,
+        "bytes": 6740870,
         "kind": "file"
       },
-      "message": "6,739,396 B single file inside the vault"
+      "message": "6,740,870 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1093,10 +1072,10 @@
       "fixable": false,
       "path": "kb/exhibits_adoption.json",
       "detail": {
-        "bytes": 4986294,
+        "bytes": 4985505,
         "kind": "file"
       },
-      "message": "4,986,294 B single file inside the vault"
+      "message": "4,985,505 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1127,6 +1106,16 @@
         "kind": "file"
       },
       "message": "4,884,579 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
+      "path": "kb/misfile_remint_out/2026-12-22/apply/rollback.json",
+      "detail": {
+        "bytes": 4872179,
+        "kind": "file"
+      },
+      "message": "4,872,179 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1223,10 +1212,10 @@
       "fixable": false,
       "path": "kb/side_by_side.json",
       "detail": {
-        "bytes": 4156543,
+        "bytes": 4159401,
         "kind": "file"
       },
-      "message": "4,156,543 B single file inside the vault"
+      "message": "4,159,401 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1243,10 +1232,10 @@
       "fixable": false,
       "path": "credential_reference_data.js",
       "detail": {
-        "bytes": 3972115,
+        "bytes": 3968590,
         "kind": "file"
       },
-      "message": "3,972,115 B single file inside the vault"
+      "message": "3,968,590 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1293,20 +1282,20 @@
       "fixable": false,
       "path": "kb/cr_reference_worklist.json",
       "detail": {
-        "bytes": 3585262,
+        "bytes": 3584729,
         "kind": "file"
       },
-      "message": "3,585,262 B single file inside the vault"
+      "message": "3,584,729 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
       "fixable": false,
       "path": "unified_courses_suggestions.js",
       "detail": {
-        "bytes": 3492363,
+        "bytes": 3494849,
         "kind": "file"
       },
-      "message": "3,492,363 B single file inside the vault"
+      "message": "3,494,849 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1383,10 +1372,10 @@
       "fixable": false,
       "path": "kb/exhibit_audit/latest.json",
       "detail": {
-        "bytes": 2734795,
+        "bytes": 2733934,
         "kind": "file"
       },
-      "message": "2,734,795 B single file inside the vault"
+      "message": "2,733,934 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1413,10 +1402,10 @@
       "fixable": false,
       "path": "kb/status/statewide_subject_codes.json",
       "detail": {
-        "bytes": 2621654,
+        "bytes": 2621780,
         "kind": "file"
       },
-      "message": "2,621,654 B single file inside the vault"
+      "message": "2,621,780 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1441,12 +1430,12 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
-      "path": "kb/status/mid_outcomes_compare_2026-12-21.json.gz",
+      "path": "kb/status/mid_outcomes_compare_2026-12-22.json.gz",
       "detail": {
-        "bytes": 2582892,
+        "bytes": 2582942,
         "kind": "file"
       },
-      "message": "2,582,892 B single file inside the vault"
+      "message": "2,582,942 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1553,10 +1542,10 @@
       "fixable": false,
       "path": "kb/unified_titles.json",
       "detail": {
-        "bytes": 2497358,
+        "bytes": 2498775,
         "kind": "file"
       },
-      "message": "2,497,358 B single file inside the vault"
+      "message": "2,498,775 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1593,10 +1582,20 @@
       "fixable": false,
       "path": "library/adopt/adopt_data.json",
       "detail": {
-        "bytes": 2438864,
+        "bytes": 2440635,
         "kind": "file"
       },
-      "message": "2,438,864 B single file inside the vault"
+      "message": "2,440,635 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
+      "path": "kb/caep_descriptions.json",
+      "detail": {
+        "bytes": 2429204,
+        "kind": "file"
+      },
+      "message": "2,429,204 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1651,22 +1650,22 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
+      "path": "kb/dependency_map.json",
+      "detail": {
+        "bytes": 2286804,
+        "kind": "file"
+      },
+      "message": "2,286,804 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
       "path": "kb/course_outcomes/elumen_deanza/read_46312672023_p2of2.json",
       "detail": {
         "bytes": 2284378,
         "kind": "file"
       },
       "message": "2,284,378 B single file inside the vault"
-    },
-    {
-      "rule": "vault_heavy_path",
-      "fixable": false,
-      "path": "kb/dependency_map.json",
-      "detail": {
-        "bytes": 2283322,
-        "kind": "file"
-      },
-      "message": "2,283,322 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1753,24 +1752,10 @@
       "fixable": false,
       "path": "kb/ccr_seed_recheck_dryrun/verdicts.json",
       "detail": {
-        "bytes": 2008923,
+        "bytes": 2010481,
         "kind": "file"
       },
-      "message": "2,008,923 B single file inside the vault"
-    },
-    {
-      "rule": "handoff_drops_active_lane",
-      "fixable": false,
-      "path": "docs/session_862_handoff.md",
-      "detail": {
-        "lanes": [
-          "common-cr-reference",
-          "common-subjects-reference",
-          "nc-learning-partners"
-        ],
-        "days": 7
-      },
-      "message": "`docs/session_862_handoff.md` never names 3 lane(s) worked in the last 7 days that still carry a NEXT: common-cr-reference, common-subjects-reference, nc-learning-partners. Build the open work from each lane's NEXT line, or say in the handoff why the lane waits (name it by slug). Copying the last handoff's list is how five firings found an empty queue (S583)."
+      "message": "2,010,481 B single file inside the vault"
     }
   ]
 }

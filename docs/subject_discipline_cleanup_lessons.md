@@ -150,3 +150,18 @@ The two minting holes (pile mint, content-remint split), then the split list for
 
 ### (d) Next step
 The post-merge Supabase steps in `lanes/common-subjects-reference.md`.
+
+## 2026-12-22 (S864): the held 130 ruled in lightning rounds, and a job instead of a view
+
+### (a) What was learned
+- Two readers who agree make a fast round: Sam ruled 59 courses in six answers, changing one row. The 71 left are where
+  the readers differ or where one common course holds two subjects.
+- One row needed a home and two second listings, so a `crosslist` ruling takes a list of subjects.
+- A subject name can be right and absent from `mq_disciplines.json`: the 20th edition list holds Counseling: Mental
+  Health and Disabled Student Programs and Services: Noncredit. Check both lists before calling a name wrong.
+### (b) State
+`kb/reference/misfile_rulings.json` holds 59 rulings (56 moves, two keeps, one second listing). Nothing has moved.
+### (c) Roadmap
+32 splits, 39 to look at, then the re-mint.
+### (d) Next step
+The first five splits, when Sam asks for them.

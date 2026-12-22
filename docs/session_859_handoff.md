@@ -1,3 +1,8 @@
+---
+superseded: true
+superseded_by: session_865_handoff.md
+---
+
 # Session 859 handoff (from Sky 858) — EMERGENCY checkpoint
 
 Context hit the emergency line. NOT refreshed: INDEX rebuild, To-Do feed, pipeline tab, kb/README, root README, lessons doc, KB notes, lane files, cpl_memory rows, vault note, decision sheet.
