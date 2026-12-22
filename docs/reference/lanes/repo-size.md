@@ -167,6 +167,11 @@ The deployed site was 1,011 MB until #4541 (S791) published `kb/course_outcomes/
    runs after NEXT 2 empties HEAD of the listed files: dry-run first, then rewrite on a quiet night with no PRs open.
 2. **Recheck 2026-12-11.** The spreadsheet export and the videos out of the tree; the PR that moves them lowers `TOTAL_CAP_MB` (1,500 MB, then
    1,000 after Phase 3).
+   - **Started S863 (2026-12-22):** five superseded, unlinked cuts of the funding film left the tree (Scenario 2 v10, v11,
+     v12 and narrated drafts 3 and 4; 58 MB). `git show <parent>:<path>` returns one until the history rewrite.
+   - **Before the rewrite:** the Noncredit Summit film (both cuts) and the linked funding cuts need a copy outside git,
+     and the Library records that link a pinned commit need new links. The tree grew about 45 MB in the week to
+     2026-12-22, most of it `kb/content_remint_out/` and `kb/misfile_remint_out/` receipts.
 3. Cap the timed workflows' commits (once a day), in a plain session (`d-slimming-to-plain-session-s683`: Sam's routine
    prompt of 2026-11-17 keeps conductor runs to collection; S683 left this, 4 and 5 untouched).
 4. The session trim (Part 3A), with COBIx in a plain session: as written it assumes a session rooted at the repo, while
