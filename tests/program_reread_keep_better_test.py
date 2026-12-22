@@ -244,7 +244,7 @@ def test_folder(tmp):
     check(isinstance(d, list) and len(d) == 1 and d[0]["inputs"] == {"college": COLLEGE, "step": "reread",
                                                                      "force": str(NEW)} and d[0]["posts"] == 5
           and d[0]["ref"] == "claude/fixture-wave", "dispatch %r" % (d,))
-    check(len(lines) == 23, "one line a program, a total and the dispatch: %d lines" % len(lines))
+    check(len(lines) == 24, "one line a program, a total, the tests to run (S865) and the dispatch: %d lines" % len(lines))
     # A second pass over the same run keeps every decision, the held one included.
     again = K.keep_better(folder, base="base", checked={"10015"}, out=lambda *_: None)
     check(again["counts"]["restored"] == 15 and again["counts"]["reread"] == 21

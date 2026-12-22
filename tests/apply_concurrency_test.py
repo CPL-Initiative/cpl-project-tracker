@@ -596,6 +596,9 @@ SEARCH_DIRS = ["", "kb", "funding", "fact-sheet", "prototype", "scripts"]
 NAMED_NOT_READ = {
     ("kb/_build_cr_reference.py", "docs/common_cr_reference_scope.md"):
         "the worklist's `_doc` field, a pointer written into kb/cr_reference_worklist.json",
+    ("kb/_program_reread_keep_better.py", "tests"):
+        "pin_tests' directory (S865), read only inside keep_better(), which a conductor runs after a paid re-read; "
+        "the build imports the module for page_words, plural_longer and singular and never calls keep_better()",
     ("kb/test_mix.py", "tests"):
         "an ASE test mix's field name (`out[\"tests\" if _is_ase(p) else \"with\"]`), never a directory",
 }

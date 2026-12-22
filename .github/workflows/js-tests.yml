@@ -1908,6 +1908,11 @@ jobs:
       - name: Program re-read, keep the better record
         if: matrix.shard == 3
         run: python3 tests/program_reread_keep_better_test.py
+      # S865: a tie keeps a filed record's later work (named gaps, renumbers, a later run) and a test-pinned record is
+      # restored; self-recall on Clovis's six and the pinned examples, then a fixture git repo.
+      - name: Program re-read, keep later work and pinned records
+        if: matrix.shard == 3
+        run: python3 tests/program_keep_better_later_work_s865_test.py
       # Why a program has no closed list (S644): one reason per program, from the committed
       # Program Course File and program export. Pure stdlib.
       - name: Harvest no-closed-list diagnosis (one reason per program)
