@@ -1,5 +1,5 @@
 {
- "_what": "The common courses that may sit under the wrong common subject and that Sam held on 2026-12-22 (the Priority List job misfile). group: likely (the session and COBIx agree on a move), split (the course holds courses from more than one subject), look (the reads differ, or say stay). call, subject and confidence are the session's recommendation; cobix is COBIx's own read. Nothing here is a ruling and nothing moves from this file: rulings go in kb/reference/misfile_rulings.json and wait for the next re-mint. Built by kb/_build_misfile_held.py.",
+ "_what": "The common courses that may sit under the wrong common subject and that Sam held on 2026-12-22 (the Priority List job misfile). group: likely (the session and COBIx agree, nearly always on a move), split (the course holds courses from more than one subject), look (the reads differ, or say stay). call, subject and confidence are the session's recommendation; cobix is COBIx's own read. Nothing here is a ruling and nothing moves from this file: rulings go in kb/reference/misfile_rulings.json and wait for the next re-mint. Built by kb/_build_misfile_held.py.",
  "members_as_of": "2026-12-22 17:56",
  "counts": {
   "likely": 59,

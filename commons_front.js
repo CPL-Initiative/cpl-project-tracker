@@ -3295,7 +3295,7 @@
   }
   function misfileGroups(open) {
     var n = function (g) { return open.filter(function (x) { return x.group === g; }).length; };
-    return [[n("likely"), "likely to move"], [n("split"), "to split"], [n("look"), "to look at"]].filter(function (x) { return x[0]; })
+    return [[n("likely"), "where both readers agree"], [n("split"), "to split"], [n("look"), "to look at"]].filter(function (x) { return x[0]; })
       .map(function (x) { return fmt(x[0]) + " " + x[1]; }).join(", ");
   }
   function misfileLine(x) {

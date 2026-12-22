@@ -2,7 +2,7 @@
 // wrong common subject, as one Curate job on the Priority List, ruled in lightning rounds and never in a view of its own.
 //
 // WHAT THIS GUARDS, each on fixture rulings so a real ruling never turns it red:
-//   (1) ⭐ with no ruling, every held course counts, the likely moves lead, and the prompt carries the round's own rules
+//   (1) ⭐ with no ruling, every held course counts, the surest agreed calls lead, and the prompt carries the round's own rules
 //       (ten per message, the recommendation first, departments and never TOP). Red when the job falls back to one at a time;
 //   (2) ⭐ a file ruling takes its course off the count and off Start with, and reads as an act;
 //   (3) ⭐ a ruling saved in the Courses List (ccr_procedure_request, value.mid) counts too, and another course's does not;
@@ -33,7 +33,7 @@ const job = (doc) => doc.items.find((x) => x.id === "misfile");
   const none = job(await build([]));
   check("(1) ⭐ with no ruling every held course counts, on Sam's list, on the Courses card", none && none.n === N && none.list === "sam" && none.card === "courses"
     && none.pillar === "Curate" && none.to === "#coci-lookup/courses" && none.sam_acted.length === 0, none && [none.n, none.list, none.card]);
-  check("(1) ⭐ Start with leads with the surest likely move", none && none.prompt.indexOf("\nStart with: " + ROWS[0].mid + " " + ROWS[0].title) > 0 && ROWS[0].group === "likely", none && none.prompt);
+  check("(1) ⭐ Start with leads with the surest call both readers agree on", none && none.prompt.indexOf("\nStart with: " + ROWS[0].mid + " " + ROWS[0].title) > 0 && ROWS[0].group === "likely", none && none.prompt);
   check("(1) ⭐ the prompt carries the round's rules, not one at a time", none && /Ten courses per message/.test(none.prompt) && /recommendation and its confidence/.test(none.prompt)
     && /never a TOP code/.test(none.prompt) && !/Go one item at a time/.test(none.prompt));
   check("(1) owned by Courses, assisted by Subjects; the overlay is named", none && none.owner_bot.area === "Courses" && none.assist_bots.some((b) => b.area === "Subjects")

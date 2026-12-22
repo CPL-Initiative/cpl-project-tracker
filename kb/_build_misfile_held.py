@@ -3,7 +3,7 @@
 
 Sam ruled the 235 ready moves and held the other 130 of kb/remint_dryrun/s861_misfile_recommendations.json "until Sam
 rules on them". He also ruled out another curation view: "We're doing all these rulings by lightning round now". COBIx
-placed them (issue #3055, 2026-12-22): one Curate job on the Priority List, the likely moves first, then the splits,
+placed them (issue #3055, 2026-12-22): one Curate job on the Priority List, the ones both readers agree on first, then the splits,
 then the ones to look at, each shown with its real course titles and local departments.
 
 This writes kb/reference/misfile_held.json: the held rows in that order, each with its member courses (college, code,
@@ -29,7 +29,7 @@ MEMBERS = os.path.join(ROOT, "unified_courses_members.js")
 TITLES = os.path.join(HERE, "status", "local_subject_titles.json")
 ORDER = {"likely": 0, "split": 1, "look": 2}
 WHAT = ("The common courses that may sit under the wrong common subject and that Sam held on 2026-12-22 (the Priority List "
-        "job misfile). group: likely (the session and COBIx agree on a move), split (the course holds courses from more than "
+        "job misfile). group: likely (the session and COBIx agree, nearly always on a move), split (the course holds courses from more than "
         "one subject), look (the reads differ, or say stay). call, subject and confidence are the session's recommendation; "
         "cobix is COBIx's own read. Nothing here is a ruling and nothing moves from this file: rulings go in "
         "kb/reference/misfile_rulings.json and wait for the next re-mint. Built by kb/_build_misfile_held.py.")
