@@ -18469,8 +18469,19 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 812,
+   "count": 813,
    "docs": [
+    {
+     "created": "",
+     "governs": [],
+     "n": 864,
+     "path": "docs/session_864_handoff.md",
+     "status": null,
+     "tags": [],
+     "title": "Session 864 handoff (from Sky 863, 2026-12-22)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "2026-12-22",
      "governs": [],
@@ -31524,5 +31535,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1756
+ "total": 1757
 }
