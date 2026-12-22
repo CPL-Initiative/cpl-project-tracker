@@ -87,7 +87,8 @@ check("every card that reads none is among those that differ", k["scorer_reads_n
 # and the daily of 2026-11-19 held none. So the check builds one: the smallest exhibit the Review builder sets a
 # course aside for (an industry certification, MAP id path ic, aligned to a college course), run through the Review
 # builder's own rule (course_title_fits) and the side by side builder's own build_exhibits on constructed inputs.
-SET_ASIDE = re.compile(r"[A-Z][^()]+ [A-Z]{2,6} ?\d+[A-Z]? \([^()]+\) was set aside: this exhibit is an industry "
+# A college subject code runs past six letters: Chaffey files FIRETEC 9 (2026-12-22).
+SET_ASIDE = re.compile(r"[A-Z][^()]+ [A-Z]{2,8} ?\d+[A-Z]? \([^()]+\) was set aside: this exhibit is an industry "
                        r"certification, not credit by exam\.")
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import importlib.util  # noqa: E402
