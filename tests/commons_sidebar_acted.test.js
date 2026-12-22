@@ -8,7 +8,7 @@
 //   (S2) ⭐ the Subjects card shows "Acted on this Dec 1, 2026", 30 earlier in Earlier actions; the titles row shows
 //        none of them (Sam, 2026-12-16: a row shows only its own acts);
 //   (S3) ⭐ every row whose card holds acts renders the marker, and every row whose card holds none renders none;
-//   (S4) the Courses card shows "Acted on this Dec 3, 2026";
+//   (S4) the Courses card shows "Acted on this" with the date of its newest act (Dec 3 when written);
 //   (S5) Prompt Bot sits on the title row, after Detailed View;
 //   (S6) ⭐ the sb opens collapsed: details hidden (never removed), the acted lead visible, Earlier actions closed;
 //   (S7) ⭐ Collapse all after expanding two rows collapses every row and closes the prompt; it then reads Expand all;
@@ -142,7 +142,10 @@ const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(
     ownOnly.map((li) => li.getAttribute("data-job")).join());
 
   // (S4)
-  check("(S4) the Courses card shows Acted on this Dec 3, 2026", lead(cardActed(x, "courses")).indexOf("Acted on this Dec 3, 2026:") === 0, lead(cardActed(x, "courses")));
+  /* The card's newest act, read from the rulings the page loads: Dec 3 when this was written, Dec 22 once Sam's
+     misfiled-course rulings landed (#5309). A typed-in date turns main red on the next ruling. */
+  const ca = F.cardActs("courses"), caDay = ca.length ? actDay(ca[0].date) : "";
+  check("(S4) the Courses card shows Acted on this <its newest act's date>", !!caDay && lead(cardActed(x, "courses")).indexOf("Acted on this " + caDay + ":") === 0, caDay + " | " + lead(cardActed(x, "courses")));
 
   // (S5)
   const first = rows()[0];
