@@ -595,7 +595,12 @@ def elumen_index(slug: str) -> dict:
 # Record at /courses/<subject>-<number>/, its SLOs under Course Level Student
 # Learning Outcome(s) (college page read 38507237083, S387: Coastline ACCT C116 and
 # BUS C100). Golden West and Orange Coast share the host.
+# S860, 2026-12-22: the district moved the outlines under each college. Its shared /courses/<code>/ answers 404 for every
+# common-numbered course (83 of 83 asked), all 90 of read 50931913799, and PSYC A100, which it served on Nov 9; Orange
+# Coast's own outline list (page read 50934432836) links each course at /orange-coast/courses/<code>/. That address is
+# asked first, on the college's own path from its capture, and the shared one only after a 404 (retry_alternates).
 CCCD_COURSE = "https://catalog.cccd.edu/courses/%s/"
+CCCD_COLLEGE_COURSE = "%s/courses/%s/"
 CATALOG_COURSE_HOSTS = {"catalog.cccd.edu": "courseleaf"}
 
 
@@ -608,7 +613,8 @@ def cccd_index(slug: str) -> dict:
     index = {}
     for code in index_mod.record_codes([slug])[slug]:
         path = "-".join(re.sub(r"[^a-z0-9 ]", "", code.lower()).split())
-        index[code] = [{"title": None, "course_id": None, "reports": [CCCD_COURSE % path]}]
+        index[code] = [{"title": None, "course_id": None, "alt_reports": [CCCD_COURSE % path],
+                        "reports": [CCCD_COLLEGE_COURSE % (cap["catalog_url"].rstrip("/"), path)]}]
     # Filed under the district (the first label of catalog.cccd.edu names nothing).
     return {"url": cap["catalog_url"], "host": "cccd", index_mod.DECIMAL_MARK: True, "index": index}
 
