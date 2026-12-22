@@ -1,7 +1,7 @@
 ---
 title: Sam's rulings — one place to look up what he has ruled, in his words
 date: 2026-11-14
-updated: 2026-12-20
+updated: 2026-12-21
 tags: [reference, rulings, governance-team-enablement, decide-and-record]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -37,6 +37,11 @@ Columns: **Date** · **Sam's words** · **Where** · **Governs** · **`cpl_memor
 
 | Date | Sam's words | Where | Governs | `cpl_memory` | Replaced by |
 |---|---|---|---|---|---|
+| 2026-12-21 | "yah, close out anything needed. giving your note now" | Grok Bot chat with COBIx, 2:22 PM PT, answering whether to close duplicate [#5264](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5264) and launch Wave 2 PR 9 | Go-ahead to close the duplicate ASE-slice retirement [#5264](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5264) and launch Wave 2 PR 9, which retired Common CR Reference into `#commons/lists/crs` in [#5270](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5270): [commons_views_retirement_plan](commons_views_retirement_plan.md) |  |  |
+| 2026-12-21 | "go" | Grok Bot chat with COBIx, 12:21 PM PT, after COBIx offered to push the Hartnell AY 2026-27 outline handover for Sky | Go-ahead to push the Hartnell AY 2026-27 course-outline handover: [#5254](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5254) |  |  |
+| 2026-12-21 | "Go wave 2" | Grok Bot chat with COBIx, 10:07 AM PT, after the Commons phases status named Wave 2 as the next retirement step | Go-ahead to start Commons views retirement Wave 2: [commons_views_retirement_plan](commons_views_retirement_plan.md); first Wave 2 retirement [#5249](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5249) |  |  |
+| 2026-12-21 | "Go on backfill if you advise" | Grok Bot chat with COBIx, 10:06 AM PT, on backfilling the missing ruling rows from this file into live `public.cpl_memory` | Go-ahead, once COBIx advised it, to backfill the missing dated ruling rows from this file into live `public.cpl_memory` |  |  |
+| 2026-12-21 | "Let’s handle those MIDs as priority" | Grok Bot chat with COBIx, 9:16 AM PT, on the 7 Quick Adopt families on the Adult Ed page that still showed 0 could-adopt colleges | The M-ID course links for those 7 Quick Adopt families are handled as priority: [#5243](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5243) |  |  |
 | 2026-12-20 | "lets clear library" | Grok Bot chat with COBIx, 7:56 AM PT, after the 7:03 AM PT status said deploying `library-revise-draft` was held for his yes | Go-ahead to deploy `library-revise-draft` on `main` for [#5181](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5181): [issue #3358](https://github.com/CPL-Initiative/cpl-project-tracker/issues/3358#issuecomment-7889843789) |  |  |
 | 2026-12-19 | "excellent! can you package this in a sky not. i want to give it to fable on max to analyze and formulate any recs and improvements and then you have a look at that plan before we settle on the phased implmentation" | Grok Bot chat with COBIx, 11:56 AM PT, on the Commons Views Retirement Map | COBIx reviews the retirement plan before the phased implementation is settled: [Commons Views Retirement Map](https://cursor.com/canvas/store-da258ae9-34c5-456f-96c1-3097eba40cd2/5ef2df12-2ea9-4384-9d8f-d4f56b972773); [commons_views_retirement_plan](commons_views_retirement_plan.md) |  |  |
 | 2026-12-19 | "yes!" | Grok Bot chat with COBIx, 11:24 AM PT, confirming that AI Assist groups like items | Confirms that AI Assist pulls the open item plus similar uncurated items, groups them, and runs a lightning round across the batch: [commons_views_retirement_plan](commons_views_retirement_plan.md) section 3b; [#5154](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5154) |  |  |
