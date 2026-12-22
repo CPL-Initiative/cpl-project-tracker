@@ -35,6 +35,19 @@ README, the Roadmap rows.
 - Watched to merge: #5301, #5302, #5303, #5305, #5307.
 
 ## Next, in order
+0. **Sam's side job, first (2026-12-22; coordinate with COBIx on #3055):** *"for adult ed opportunities (both vers), have it
+   not filter on the initial load but show all the credentials in the list view and make sure there is a button for show
+   all...or whatever is the best method to keep it simple. you can still have the default view the most common or most
+   impactful or most opportunity credentials--the exact formula is not important, just what you'd guess the adult ed and
+   noncredit community would find most important."* Then: *"one version in public library and other version on cobi share
+   section"*, and *"ok, we can take it to the next session"*.
+   **Not started; no code exists.** COBI's Share link (`adult-ed-starting-points` in `nav_groups.js`, `index.html`) opens
+   the same page as the Library, `library/adult-ed-cpl-starting-points/`, so one fix covers both. Its source is the vault's
+   `04-projects/cpl-initiative/20261125_Adult_Ed_CPL_Starting_Points/`: change it there and copy with
+   `scripts/library_page.py`, or a rebuild undoes it. Today status tabs split the credentials, and one list has a
+   *Show all N* button (`QSHOW`). Build: one unfiltered list, led by what the most schools teach, the order said in one
+   plain line, one *Show all* that also clears filters, and a jsdom test that every credential is reachable. Read
+   COBIx's replies on #3055 first. Memory: `sam-adult-ed-opportunities-show-all-2026-12-22`.
 1. **The splits, when Sam is back.** Offered five at a time, each with every college's course, the subject each belongs
    in, and which part keeps the number; he said he will say when. Rows 60 to 91 of `kb/reference/misfile_held.json`,
    answers in `kb/reference/misfile_rulings.json` (`split` takes a list; `crosslist` keeps the home and adds others).
@@ -67,7 +80,9 @@ README, the Roadmap rows.
 `p-context-meter-read-before-first-turn-after-compact-s864` · `d-keep-better-needs-whole-live-read-s864`
 
 ## Watches
-Subscribed to #5310 and #5312; one check-in at 21:39Z Dec 22 (`trig_01XfrsXmGzaGcd8WfaJd6SUp`). Sky 864 drops them at
-sign-off. No artifact watch.
+All let go at sign-off: #5310 and #5312 unsubscribed, the 21:39Z check-in deleted, the adult ed worker stopped. **Confirm
+both PRs merged.** At 21:10Z #5312 had a green `test` and COBIx's No blockers; #5310 was testing.
 
-Spend: not available; 2026-12-22T19:07Z to 2026-12-22T21:05Z.
+**Counting compacts:** the meter logs one (20:38Z). A summary stamped 20:12Z may be an earlier one it does not count.
+
+Spend: not available; 2026-12-22T19:07Z to 2026-12-22T21:12Z.
