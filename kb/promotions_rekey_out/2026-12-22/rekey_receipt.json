@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-22",
+ "baseline": "kb/promotions.json",
+ "maps_applied": [
+  "kb/misfile_remint_out/2026-12-22/apply/alias_map.json"
+ ],
+ "witness_total": 9826,
+ "targets": 446,
+ "stamp_gate": {
+  "checked": 0,
+  "conflicts": 0
+ },
+ "counts": {
+  "rekeyed": 4,
+  "folded": 0,
+  "unresolved": 0,
+  "unchanged": 1982
+ },
+ "rekeyed": [
+  {
+   "old": "COUN M1010",
+   "new": "ADDS M1010",
+   "hops": [
+    "ADDS M1010"
+   ]
+  },
+  {
+   "old": "COUN M1012",
+   "new": "ADDS M1012",
+   "hops": [
+    "ADDS M1012"
+   ]
+  },
+  {
+   "old": "COUN M1014",
+   "new": "ADDS M1014",
+   "hops": [
+    "ADDS M1014"
+   ]
+  },
+  {
+   "old": "COUN M1066",
+   "new": "ADDS M1066",
+   "hops": [
+    "ADDS M1066"
+   ]
+  }
+ ],
+ "folded": [],
+ "unresolved": [],
+ "unchanged": 1982
+}

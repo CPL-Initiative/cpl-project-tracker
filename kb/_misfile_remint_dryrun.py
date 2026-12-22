@@ -115,10 +115,13 @@ def person_marks(curations):
 
 
 def compute_plan(courses, singletons, curations, seed, flags, reservations, vacated=frozenset(), drawn=frozenset(),
-                 checks=None, min_confidence=MIN_CONFIDENCE, rekey_same=False):
+                 checks=None, min_confidence=MIN_CONFIDENCE, rekey_same=False, ruled=None):
     """Pure. -> the plan the report and the tests read. `checks` is the member check's {mid: {verdict}}; when given, a
     planned move needs `agree` (None skips the check, the S842 plan's shape). `rekey_same` also plans a course whose
-    discipline is already the target but whose id still carries another subject's code (S862)."""
+    discipline is already the target but whose id still carries another subject's code (S862). `ruled` is
+    {mid: {why, code?}}: Sam ruled these moves by name, so a person's title, a mixed group or a target with several
+    codes (then `code` says which) does not hold them."""
+    ruled = ruled or {}
     rows = {**courses, **singletons}
     person_on = person_marks(curations)
     moves = {}
@@ -131,7 +134,7 @@ def compute_plan(courses, singletons, curations, seed, flags, reservations, vaca
         entry = seed.get(target) or {}
         m = {"old_id": cid, "title": f["title"], "confidence": f["confidence"], "why": f["why"],
              "college_code": f.get("college_code"), "discipline_before": None, "discipline_after": target,
-             "code_before": prefix(cid), "code_after": entry.get("canonical_subj4"),
+             "code_before": prefix(cid), "code_after": (ruled.get(cid) or {}).get("code") or entry.get("canonical_subj4"),
              "top_code": None, "top_fit": None, "members": None, "person": person_on.get(cid, []),
              "status": "planned", "new_id": None, "how": None}
         if r is None:
@@ -142,18 +145,18 @@ def compute_plan(courses, singletons, curations, seed, flags, reservations, vaca
             m["top_fit"] = top_fit(r.get("top_code"), entry)
             m["members"] = r.get("corroboration_members")
             kind = rec.parse_id(cid)[4]
-            if m["person"]:
+            if m["person"] and cid not in ruled:
                 m["status"] = "held_person"
             elif not kind:
                 m["status"] = "held_honors"
             elif m["discipline_before"] == target and not (rekey_same and prefix(cid) not in codes_of(entry)):
                 m["status"] = "held_same"
-            elif not entry.get("canonical_subj4") or entry.get("umbrella_codes"):
+            elif not m["code_after"] or (entry.get("umbrella_codes") and not (ruled.get(cid) or {}).get("code")):
                 m["status"] = "held_no_code"
             elif checks is not None:
                 verdict = (checks.get(cid) or {}).get("verdict")
                 m["member_check"] = (checks.get(cid) or {}).get("note")
-                if verdict != "agree":
+                if verdict != "agree" and cid not in ruled:
                     m["status"] = CHECK_STATUS.get(verdict, "held_unchecked")
         moves[cid] = m
     planned = {k: v for k, v in moves.items() if v["status"] == "planned"}
@@ -178,13 +181,13 @@ def compute_plan(courses, singletons, curations, seed, flags, reservations, vaca
             "pass": len(set(new_ids)) == len(new_ids) and not (set(new_ids) & (real - set(planned))) and not off,
             "duplicates": [x for x, n in Counter(new_ids).items() if n > 1][:10], "off_code": off[:10]},
         "V2_only_strong_flags": {"pass": all(v["confidence"] >= min_confidence for v in moves.values())},
-        "V3_person_rows_held": {"pass": all(v["status"] == "held_person" for v in moves.values() if v["person"])},
+        "V3_person_rows_held": {"pass": all(v["status"] == "held_person" or k in ruled for k, v in moves.items() if v["person"])},
         "V4_target_is_a_known_discipline": {
             "pass": all(v["discipline_after"] in seed for v in moves.values()),
             "unknown": sorted({v["discipline_after"] for v in moves.values() if v["discipline_after"] not in seed})},
     }
     validation["V5_member_check_agrees"] = {
-        "pass": checks is None or all((checks.get(k) or {}).get("verdict") == "agree" for k in planned)}
+        "pass": checks is None or all((checks.get(k) or {}).get("verdict") == "agree" or k in ruled for k in planned)}
     return {"ask": ASK, "date": ASK_DATE, "min_confidence": min_confidence, "moves": moves, "alias": alias,
             "validation": validation, "gapfilled": sum(1 for v in planned.values() if v["how"] == "gap-filled")}
 

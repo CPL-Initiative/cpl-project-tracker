@@ -2,6 +2,50 @@
  "_about": "Split manifest: minted titles whose other members carry an official C-ID/CCN. Remnant stays minted (above); these promote in step 1b.",
  "count": 1986,
  "promotions": {
+  "ADDS M1010": {
+   "minted_remnant_members": 4,
+   "official_targets": {
+    "C-ID:PH 103": {
+     "members": 1,
+     "colleges": [
+      "West Los Angeles College"
+     ]
+    }
+   }
+  },
+  "ADDS M1012": {
+   "minted_remnant_members": 3,
+   "official_targets": {
+    "C-ID:ADS 180 X": {
+     "members": 1,
+     "colleges": [
+      "Imperial Valley College"
+     ]
+    }
+   }
+  },
+  "ADDS M1014": {
+   "minted_remnant_members": 7,
+   "official_targets": {
+    "C-ID:ADS 110 X": {
+     "members": 1,
+     "colleges": [
+      "Palo Verde College"
+     ]
+    }
+   }
+  },
+  "ADDS M1066": {
+   "minted_remnant_members": 14,
+   "official_targets": {
+    "C-ID:ADS 190 X": {
+     "members": 1,
+     "colleges": [
+      "Imperial Valley College"
+     ]
+    }
+   }
+  },
   "AGAB M1001": {
    "minted_remnant_members": 4,
    "official_targets": {
@@ -8074,39 +8118,6 @@
     }
    }
   },
-  "COUN M1010": {
-   "minted_remnant_members": 4,
-   "official_targets": {
-    "C-ID:PH 103": {
-     "members": 1,
-     "colleges": [
-      "West Los Angeles College"
-     ]
-    }
-   }
-  },
-  "COUN M1012": {
-   "minted_remnant_members": 3,
-   "official_targets": {
-    "C-ID:ADS 180 X": {
-     "members": 1,
-     "colleges": [
-      "Imperial Valley College"
-     ]
-    }
-   }
-  },
-  "COUN M1014": {
-   "minted_remnant_members": 7,
-   "official_targets": {
-    "C-ID:ADS 110 X": {
-     "members": 1,
-     "colleges": [
-      "Palo Verde College"
-     ]
-    }
-   }
-  },
   "COUN M1051": {
    "minted_remnant_members": 6,
    "official_targets": {
@@ -8126,17 +8137,6 @@
      "members": 1,
      "colleges": [
       "Rio Hondo College"
-     ]
-    }
-   }
-  },
-  "COUN M1066": {
-   "minted_remnant_members": 14,
-   "official_targets": {
-    "C-ID:ADS 190 X": {
-     "members": 1,
-     "colleges": [
-      "Imperial Valley College"
      ]
     }
    }
@@ -31033,7 +31033,7 @@
    }
   }
  },
- "_rekeyed_at": "2026-12-21",
+ "_rekeyed_at": "2026-12-22",
  "_rekeyed_through": [
   "kb/subj4_apply/alias_map.json",
   "kb/crossdisc_out/alias_map.json",
@@ -31070,7 +31070,8 @@
   "kb/blueprint_rekey_out/2026-12-17/alias_map.json",
   "kb/content_remint_out/2026-12-18/apply/alias_map.json",
   "kb/misfile_remint_out/2026-12-19/apply/alias_map.json",
-  "kb/misfile_remint_out/2026-12-21/apply/alias_map.json"
+  "kb/misfile_remint_out/2026-12-21/apply/alias_map.json",
+  "kb/misfile_remint_out/2026-12-22/apply/alias_map.json"
  ],
  "_rekey_note": "keys re-keyed to current ids through the applied alias chain (chronological single-step per map — an alias map is a simultaneous permutation, never iterated; see the module docstring of kb/_rekey_promotions.py); folded keys sum witnesses; _unresolved entries kept for investigation; receipt: kb/promotions_rekey_out/"
 }

@@ -1,7 +1,7 @@
 {
-  "_status": "DRY RUN, not applied (S862). Waits on Sam.",
+  "_status": "The approved plan (S862). The apply is kb/_misfile_ready_apply.py.",
   "_generated_by": "kb/_misfile_ready_dryrun.py",
-  "ask": "Sam has not decided: the page of 2026-12-22 asks him. A plan only",
+  "ask": "Sam, in session 2026-12-22 (S862): 'Execute all 235 rows in the `ready` group'",
   "date": "2026-12-22",
   "min_confidence": 75,
   "validation": {
@@ -34,14 +34,15 @@
     "ARTD M1010": "ARTS M1090",
     "ARTD M1011": "ARTS M1091",
     "ARTD M1519": "ARTS M1095",
-    "ARTD M1569": "ARTS M1169",
-    "ARTD M1635": "ARTS M1218",
-    "ARTD M1636": "ARTS M1279",
-    "ARTD M1648": "ARTS M1581",
-    "ARTD M1657": "ARTS M1669",
+    "ARTD M1569": "ARTS M1096",
+    "ARTD M1635": "ARTS M1169",
+    "ARTD M1636": "ARTS M1218",
+    "ARTD M1648": "ARTS M1279",
+    "ARTD M1657": "ARTS M1581",
     "ARTS M1090": "INTD M1090",
     "ARTS M1091": "INTD M1091",
     "ARTS M1095": "INTD M1095",
+    "ARTS M1096": "INTD M1096",
     "ARTS M1169": "JOUR M1169",
     "ARTS M1218": "INTD M1218",
     "ARTS M1279": "INTD M1279",
@@ -90,6 +91,7 @@
     "CNST M1026": "HVAC M1077",
     "CNST M1079": "WELD M1183",
     "CNST M1108": "WWKF M1108",
+    "CNST M1133": "HVAC M1133",
     "COMM M1001": "ESOL M1380",
     "COMM M1003": "ESOL M1381",
     "COMM M1005": "ESOL M1382",
@@ -161,6 +163,7 @@
     "DRAF M1072": "MULT M1185",
     "DRAF M9001": "FASH M9026",
     "DRAF M9007": "FASH M9027",
+    "EDUC M1057": "KINE M1143",
     "EDUC M1061": "MATH M1364",
     "EDUC M9015": "ARTS M9042",
     "EDUC M9040": "ITIS M9067",
@@ -224,7 +227,7 @@
     "IMNT M1012": "WELD M1186",
     "INDT M1054": "ENGR M1003",
     "INDT M1076": "ENGR M1018",
-    "INDT M1120": "ITIS M1192",
+    "INDT M1120": "ITIS M1123",
     "INDT M1122": "ELMC M1122",
     "INDT M1124": "PRNT M1124",
     "INDT M1134": "ELMC M1134",
@@ -232,6 +235,8 @@
     "INDT M1142": "PRNT M1142",
     "INDT M9005": "MREN M9005",
     "INDT M9008": "MREN M9008",
+    "ITIS M1123": "GEOG M1123",
+    "ITIS M1124": "GEOG M1124",
     "ITIS M1192": "ELET M1192",
     "ITIS M1342": "UASY M1342",
     "ITIS M1520": "GEOG M1520",
@@ -537,9 +542,9 @@
       "top_fit": "different",
       "members": 2,
       "person": [],
-      "status": "held_mixed",
-      "new_id": null,
-      "how": null,
+      "status": "planned",
+      "new_id": "INTD M1096",
+      "how": "kept number",
       "member_check": "two Ohlone interior design courses beside Evergreen Valley DESGN 31 Design Modelmaking, a general design course"
     },
     "ARTS M1218": {
@@ -1393,7 +1398,7 @@
       "members": 2,
       "person": [],
       "status": "planned",
-      "new_id": "ARTS M1169",
+      "new_id": "ARTS M1096",
       "how": "gap-filled",
       "member_check": "every member course fits Art"
     },
@@ -1412,7 +1417,7 @@
       "members": 2,
       "person": [],
       "status": "planned",
-      "new_id": "ARTS M1218",
+      "new_id": "ARTS M1169",
       "how": "gap-filled",
       "member_check": "every member course fits Art"
     },
@@ -1431,7 +1436,7 @@
       "members": 2,
       "person": [],
       "status": "planned",
-      "new_id": "ARTS M1279",
+      "new_id": "ARTS M1218",
       "how": "gap-filled",
       "member_check": "every member course fits Art"
     },
@@ -1450,7 +1455,7 @@
       "members": 2,
       "person": [],
       "status": "planned",
-      "new_id": "ARTS M1581",
+      "new_id": "ARTS M1279",
       "how": "gap-filled",
       "member_check": "every member course fits Art"
     },
@@ -1469,7 +1474,7 @@
       "members": 2,
       "person": [],
       "status": "planned",
-      "new_id": "ARTS M1669",
+      "new_id": "ARTS M1581",
       "how": "gap-filled",
       "member_check": "every member course fits Art"
     },
@@ -1832,9 +1837,10 @@
         "map@rccd.edu curated ITIS M1123",
         "map@rccd.edu points ITIS M90CQ at it (merge_into)"
       ],
-      "status": "held_person",
-      "new_id": null,
-      "how": null
+      "status": "planned",
+      "new_id": "GEOG M1123",
+      "how": "kept number",
+      "member_check": "every member course fits Geography"
     },
     "ITIS M1124": {
       "old_id": "ITIS M1124",
@@ -1853,9 +1859,10 @@
         "map@rccd.edu curated ITIS M1124",
         "map@rccd.edu points ITIS M90CR at it (merge_into)"
       ],
-      "status": "held_person",
-      "new_id": null,
-      "how": null
+      "status": "planned",
+      "new_id": "GEOG M1124",
+      "how": "kept number",
+      "member_check": "every member course fits Geography"
     },
     "ITIS M1520": {
       "old_id": "ITIS M1520",
@@ -2004,9 +2011,9 @@
       "top_fit": "same TOP division",
       "members": 2,
       "person": [],
-      "status": "held_mixed",
-      "new_id": null,
-      "how": null,
+      "status": "planned",
+      "new_id": "HVAC M1133",
+      "how": "kept number",
       "member_check": "Laney ECT 19 Psychrometrics (air conditioning) beside Victor Valley CT 119 Load Calculations and Circuit Design, whose title reads as electrical wiring and which has no description on file"
     },
     "CNST M1108": {
@@ -3106,9 +3113,10 @@
       "top_fit": "same TOP code",
       "members": 2,
       "person": [],
-      "status": "held_no_code",
-      "new_id": null,
-      "how": null
+      "status": "planned",
+      "new_id": "KINE M1143",
+      "how": "gap-filled",
+      "member_check": "every member course fits Kinesiology"
     },
     "EDUC M1061": {
       "old_id": "EDUC M1061",
@@ -4094,7 +4102,7 @@
       "members": 2,
       "person": [],
       "status": "planned",
-      "new_id": "ITIS M1192",
+      "new_id": "ITIS M1123",
       "how": "gap-filled",
       "member_check": "every member course fits Computer Information Systems"
     },

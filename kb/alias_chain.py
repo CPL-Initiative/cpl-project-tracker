@@ -101,6 +101,7 @@ ALIAS_MAPS = [
     "kb/content_remint_out/2026-12-18/apply/alias_map.json",  # 2026-12-18 (the Batch-1 content remint, S839 — stamps: _content_remint_b1_from, _content_remint_b1_split_from; COBIx's discipline gate of 2026-12-18 relayed by Sam: 23 re-keys on the live disciplines and r-electricity-electronics-cross-list-sam-2026-12-18, 10 splits each mapping to itself with its other parts in `splits`)
     "kb/misfile_remint_out/2026-12-19/apply/alias_map.json",  # 2026-12-19 (the misfiled-subject re-mint, S842 dry run #5132, applied S843 SkyKittiwake — stamps: _misfile_remint_from; 123 whole moves of M-IDs the June 12 fold filed by a code's statewide meaning (DENT M1009 Advanced Tap Dance -> DANC), each member course read first; Sam, in session S842 "Build the fix and the renumbering plan" and S843 "Build with the check")
     "kb/misfile_remint_out/2026-12-21/apply/alias_map.json",  # 2026-12-21 (the misfile split, re-mint step 5, S850 — stamps: _misfile_split_from, _misfile_split_part_from; the S849 split list #5202 applied: 46 re-keys (26 umbrella groups whole, hub cards to their own title's subject, 5 homes onto their part's code) and the MANU M1016 split; r-remint-moves-only-agreeing-groups-sam-2026-12-19, d-misfile-split-id-follows-its-title-s850)
+    "kb/misfile_remint_out/2026-12-22/apply/alias_map.json",  # 2026-12-22 (the 235 ready misfile moves, S862 — stamps: _misfile_ready_from; 235 whole moves three readers agree on, each member course read first; Sam, 2026-12-22 "Execute all 235 rows in the `ready` group")
 ]
 
 
@@ -184,6 +185,31 @@ def pending_maps(applied_already, baseline_through=None, chain=None):
     if chain[k:] != pending or not all(p in applied_already for p in chain[:k]):
         raise SystemExit(f"ERA FAIL: _rekeyed_through {applied_already} is not a prefix of ALIAS_MAPS")
     return pending, chain[:k] + pending
+
+
+def lagging(keyed, maps=None):
+    """The newest re-mints a daily-built file ({M-ID: value}) was built before, oldest first, each as {old id: new id}.
+
+    For a file only the daily build writes (unified_courses_members.js), which carries no era key: between a re-mint and
+    the next daily its keys are the old ids, and an old id may already be another card's (S862: 22 of 235). A map is
+    still to apply when most of the ids it retired for good are keys here; once the file is rebuilt they are gone. Only
+    a run of the newest maps can lag, each applied as one simultaneous step."""
+    maps = load_maps(ALIAS_MAPS) if maps is None else maps
+    lag = []
+    for m in reversed(maps):
+        hop = {k: step(v) or k for k, v in m.items()}
+        gone = set(hop) - set(hop.values())
+        if not gone or 2 * sum(k in keyed for k in gone) <= len(gone):
+            break
+        lag.append(hop)
+    return lag[::-1]
+
+
+def catch_up(keyed, maps=None):
+    """`keyed` moved onto today's ids when `lagging` says its file predates the newest re-mints."""
+    for hop in lagging(keyed, maps):
+        keyed = {hop.get(k, k): v for k, v in keyed.items()}
+    return keyed
 
 
 def selftest():

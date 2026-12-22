@@ -98,7 +98,8 @@ def list_members():
             conv.append((colleges[c] if isinstance(c, int) and 0 <= c < len(colleges) else "",
                          r.get("cn") or "", subj, str(r.get("p") or "")))
         out[mid] = conv
-    return out, doc.get("topmap") or {}
+    import alias_chain  # the file is the daily build's: until it is rebuilt after a re-mint, its ids are the old ones
+    return alias_chain.catch_up(out), doc.get("topmap") or {}
 
 
 def scorer_members():

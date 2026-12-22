@@ -1,0 +1,4 @@
+The live read before the apply: 2026-12-22 15:47:40Z, Supabase, 235 ids.
+Rows: 487 (merge_into 347, unified_title 136, discipline 4), 4 of them saved by a person.
+md5 of course_id|field|value, live and committed overlay alike: e1657e27fd32e3d83d8ea42d38a75493
+fresh_read_live.json is the overlay those rows equal; its reviewer_email comes from the overlay.

@@ -1,0 +1,2924 @@
+[
+{
+"course_id": "AGRI M1013",
+"field": "unified_title",
+"value": "Outdoor Rec Asst. (Alt)",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AGRI M1027",
+"field": "unified_title",
+"value": "Introduction to Beer and Brewing",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "AGRI M1030",
+"field": "unified_title",
+"value": "Whitewater Rafting: Beginning",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "AGRI M1033",
+"field": "unified_title",
+"value": "Introduction to Rock Climbing and Guiding",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AGRI M1038",
+"field": "unified_title",
+"value": "Introduction to Sea Kayaking",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AGRI M10FK",
+"field": "merge_into",
+"value": "AGRI M1013",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AGRI M10KC",
+"field": "merge_into",
+"value": "AGRI M1027",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "AGRI M10KN",
+"field": "merge_into",
+"value": "AGRI M1030",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "AGRI M10LW",
+"field": "merge_into",
+"value": "AGRI M1033",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AGRI M10LX",
+"field": "merge_into",
+"value": "AGRI M1033",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AGRI M10UQ",
+"field": "merge_into",
+"value": "AGRI M1038",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AGRI M10UU",
+"field": "merge_into",
+"value": "AGRI M1038",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AGRI M10VS",
+"field": "merge_into",
+"value": "AGRI M1013",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARCH M10ED",
+"field": "merge_into",
+"value": "COUN M1025",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTD M1010",
+"field": "unified_title",
+"value": "Wood and Stone Sculpture 2",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTD M1011",
+"field": "unified_title",
+"value": "Printmaking: Introduction to Screenprinting",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTD M10AJ",
+"field": "merge_into",
+"value": "ARTD M1569",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTD M10BE",
+"field": "merge_into",
+"value": "ARTD M1635",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "ARTD M10BF",
+"field": "merge_into",
+"value": "ARTD M1636",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTD M10BQ",
+"field": "merge_into",
+"value": "ARTD M1519",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTD M10BR",
+"field": "merge_into",
+"value": "ARTD M1519",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTD M10BU",
+"field": "merge_into",
+"value": "ARTD M1657",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTD M10BV",
+"field": "merge_into",
+"value": "ARTD M1010",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTD M10BW",
+"field": "merge_into",
+"value": "ARTD M1010",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTD M10CC",
+"field": "merge_into",
+"value": "ARTD M1648",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "ARTD M10CD",
+"field": "merge_into",
+"value": "ARTD M1011",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTD M10CF",
+"field": "merge_into",
+"value": "ARTD M1011",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTD M1519",
+"field": "unified_title",
+"value": "Wood and Stone Sculpture 1",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTD M1569",
+"field": "unified_title",
+"value": "Human Anatomy for Artists",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTD M1635",
+"field": "unified_title",
+"value": "Drawing the Head and Hands",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "ARTD M1636",
+"field": "unified_title",
+"value": "Drawing: Intermediate Heads and Hands",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTD M1648",
+"field": "unified_title",
+"value": "Intermediate Printmaking in Intaglio and Relief",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "ARTD M1657",
+"field": "unified_title",
+"value": "Mold Making Sculptor",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTS M1031",
+"field": "merge_into",
+"value": "ARTS M1169",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTS M1096",
+"field": "unified_title",
+"value": "Architectural Modelmaking for Interior Design",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTS M10NM",
+"field": "merge_into",
+"value": "ARTD M1569",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTS M10UB",
+"field": "merge_into",
+"value": "ARTS M1581",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTS M1169",
+"field": "unified_title",
+"value": "Advanced Photography/Graphic Arts Newspaper Staff",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTS M11PE",
+"field": "merge_into",
+"value": "ARTD M1519",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTS M11SC",
+"field": "merge_into",
+"value": "ARTD M1635",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "ARTS M11SD",
+"field": "merge_into",
+"value": "ARTD M1636",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTS M11ZF",
+"field": "merge_into",
+"value": "ARTD M1519",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTS M12AW",
+"field": "merge_into",
+"value": "ARTD M1010",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTS M12BV",
+"field": "merge_into",
+"value": "ARTD M1648",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "ARTS M12EQ",
+"field": "merge_into",
+"value": "ARTD M1657",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ARTS M1581",
+"field": "unified_title",
+"value": "Film as an International Art Form",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AUTO M1055",
+"field": "unified_title",
+"value": "Arc & Oxyacetylene Welding Practice Level 1",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AUTO M10LH",
+"field": "merge_into",
+"value": "AUTO M1277",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AUTO M10LW",
+"field": "merge_into",
+"value": "AUTO M1277",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AUTO M10QY",
+"field": "merge_into",
+"value": "AUTO M1276",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AUTO M10QZ",
+"field": "merge_into",
+"value": "AUTO M1276",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AUTO M10RA",
+"field": "merge_into",
+"value": "AUTO M1276",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AUTO M10RV",
+"field": "merge_into",
+"value": "AUTO M1277",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AUTO M11ES",
+"field": "merge_into",
+"value": "AUTO M1277",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AUTO M1276",
+"field": "unified_title",
+"value": "Automotive Paint: Waterborne, Clear Coat, and Detailing Troubleshooting",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AUTO M1277",
+"field": "unified_title",
+"value": "Automotive Dent and Damage Repair Workshop",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AUTO M9071",
+"field": "unified_title",
+"value": "Volvo Penta-Basic Diesel",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AVIA M1011",
+"field": "unified_title",
+"value": "Small Unmanned Aircraft Systems Procedures and Regulations",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AVIA M1014",
+"field": "merge_into",
+"value": "AVIA M1011",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AVIA M1056",
+"field": "unified_title",
+"value": "Control 5: Aircraft Rescue and Fire Fighting (1988) - FC50027",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AVIA M1059",
+"field": "unified_title",
+"value": "Unmanned Aircraft Systems Advanced Lab",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AVIA M1089",
+"field": "unified_title",
+"value": "UAS Drone Basic Flight",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AVIA M1091",
+"field": "unified_title",
+"value": "UAS Flight Operations and Flight Planning",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AVIA M10BJ",
+"field": "merge_into",
+"value": "AVIA M1059",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AVIA M10BK",
+"field": "merge_into",
+"value": "AVIA M1011",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AVIA M10BM",
+"field": "merge_into",
+"value": "AVIA M1011",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AVIA M10BW",
+"field": "merge_into",
+"value": "AVIA M1091",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AVIA M10BX",
+"field": "merge_into",
+"value": "AVIA M1091",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AVIA M10BY",
+"field": "merge_into",
+"value": "AVIA M1091",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AVIA M10DX",
+"field": "merge_into",
+"value": "AVIA M1056",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AVIA M10EI",
+"field": "merge_into",
+"value": "AVIA M1011",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AVIA M10EO",
+"field": "merge_into",
+"value": "AVIA M1011",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AVIA M10FX",
+"field": "merge_into",
+"value": "AVIA M1059",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AVIA M10GI",
+"field": "merge_into",
+"value": "AVIA M1011",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AVIA M10ML",
+"field": "merge_into",
+"value": "AVIA M1089",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AVIA M10MM",
+"field": "merge_into",
+"value": "AVIA M1089",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AVIA M10NK",
+"field": "merge_into",
+"value": "AVIA M1091",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AVIA M10NM",
+"field": "merge_into",
+"value": "AVIA M1091",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "AVIA M10OI",
+"field": "merge_into",
+"value": "AVIA M1091",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BARB M10AF",
+"field": "merge_into",
+"value": "COSM M1001",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BIOL M10BM",
+"field": "merge_into",
+"value": "COUN M1025",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "BIOL M10BN",
+"field": "merge_into",
+"value": "COUN M1025",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "BIOL M10DL",
+"field": "merge_into",
+"value": "BIOL M1315",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BIOL M10XL",
+"field": "merge_into",
+"value": "BIOL M1315",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BIOL M1171",
+"field": "merge_into",
+"value": "COUN M1109",
+"reviewer_email": "trailcrew-ccr3-s112@bot"
+},
+{
+"course_id": "BIOL M1315",
+"field": "unified_title",
+"value": "Equine Physiology and Exercise",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BRDC M10DV",
+"field": "merge_into",
+"value": "COMM M1018",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BRDC M10DW",
+"field": "merge_into",
+"value": "COMM M1018",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BRDC M10LF",
+"field": "merge_into",
+"value": "COMM M1018",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BSKL M9048",
+"field": "merge_into",
+"value": "ELEC M9047",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "BSOT M10DK",
+"field": "merge_into",
+"value": "BSOT M1249",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BSOT M10FZ",
+"field": "merge_into",
+"value": "BSOT M1249",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BSOT M10GF",
+"field": "merge_into",
+"value": "BSOT M1469",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BSOT M1249",
+"field": "unified_title",
+"value": "Assistive Technology Instruction",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BSOT M1469",
+"field": "unified_title",
+"value": "Introduction to Banking and Financial Services",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BUSI M10NC",
+"field": "merge_into",
+"value": "BSOT M1469",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BUSI M10OP",
+"field": "merge_into",
+"value": "BUSI M1471",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "BUSI M10WY",
+"field": "merge_into",
+"value": "BUSI M1487",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "BUSI M1125",
+"field": "unified_title",
+"value": "Basic Appraisal Principles and Procedures",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BUSI M11DC",
+"field": "merge_into",
+"value": "BUSI M1451",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BUSI M11DF",
+"field": "merge_into",
+"value": "BUSI M1451",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BUSI M11GX",
+"field": "merge_into",
+"value": "BUSI M1514",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BUSI M11LS",
+"field": "merge_into",
+"value": "BUSI M1510",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BUSI M11LT",
+"field": "merge_into",
+"value": "BUSI M1510",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BUSI M11PE",
+"field": "merge_into",
+"value": "BUSI M1514",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BUSI M1451",
+"field": "unified_title",
+"value": "Mastery Skill Development 7",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BUSI M1471",
+"field": "unified_title",
+"value": "Medical Coding and Billing",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "BUSI M1487",
+"field": "unified_title",
+"value": "Property Management in California",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "BUSI M1510",
+"field": "unified_title",
+"value": "Intro to Hospitality/Tourism Management",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BUSI M1514",
+"field": "unified_title",
+"value": "Military Leadership: The Small Unit Leader",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BUSI M9006",
+"field": "merge_into",
+"value": "BUSI M9115",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BUSI M9115",
+"field": "unified_title",
+"value": "Cruise Sales from Home Part 2",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "BUSI M9116",
+"field": "merge_into",
+"value": "BUSI M9115",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "CDEV M1070",
+"field": "unified_title",
+"value": "Bilingual Education in the United States: Yesterday and Today",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "CDEV M10IR",
+"field": "merge_into",
+"value": "CDEV M1239",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "CDEV M10IS",
+"field": "merge_into",
+"value": "CDEV M1239",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "CDEV M10MU",
+"field": "merge_into",
+"value": "CDEV M1239",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "CDEV M1239",
+"field": "unified_title",
+"value": "Registered Behavior Tech: Knowledge Skills & Clinical Applications",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "CNSM M1004",
+"field": "unified_title",
+"value": "Electric Motor Control I for Apprentices",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "CNST M1079",
+"field": "unified_title",
+"value": "SMAW/GMAW Pipe Welding Fundamentals",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "CNST M10CM",
+"field": "merge_into",
+"value": "CNST M1108",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "CNST M10HI",
+"field": "merge_into",
+"value": "CNST M1133",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "CNST M10QF",
+"field": "merge_into",
+"value": "CNST M1108",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "CNST M1108",
+"field": "unified_title",
+"value": "Advanced Project Furniture Making",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "CNST M1133",
+"field": "unified_title",
+"value": "Psychrometrics and Load Calculations",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COMM M1018",
+"field": "unified_title",
+"value": "News, Sports, and Live Remote Broadcasting for Radio & Television",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COMM M1093",
+"field": "unified_title",
+"value": "Journalism Lab A",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COMM M10AT",
+"field": "merge_into",
+"value": "COMM M1114",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COMM M10BW",
+"field": "merge_into",
+"value": "COMM M1018",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COMM M10BX",
+"field": "merge_into",
+"value": "COMM M1018",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COMM M10HH",
+"field": "merge_into",
+"value": "COMM M1113",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COMM M10HI",
+"field": "merge_into",
+"value": "COMM M1104",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COMM M10HO",
+"field": "merge_into",
+"value": "COMM M1114",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COMM M10HP",
+"field": "merge_into",
+"value": "COMM M1104",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COMM M10HT",
+"field": "merge_into",
+"value": "COMM M1114",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COMM M10HW",
+"field": "merge_into",
+"value": "COMM M1104",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COMM M1104",
+"field": "unified_title",
+"value": "Student News Media Staff Editing 2",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COMM M1113",
+"field": "unified_title",
+"value": "Magazine Production: Intermediate Staff",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COMM M1114",
+"field": "unified_title",
+"value": "Magazine Production: Leadership Staff",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COSM M1001",
+"field": "unified_title",
+"value": "Freshman Barbering 1",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COSM M1004",
+"field": "unified_title",
+"value": "Barbering: Level 2",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COSM M10AX",
+"field": "merge_into",
+"value": "COSM M1004",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M1011",
+"field": "unified_title",
+"value": "Professional Skills for Addiction and Recovery Counselors",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M1013",
+"field": "discipline",
+"value": "Addiction Paraprofessional Training",
+"reviewer_email": "trailcrew-ccr3-s112@bot"
+},
+{
+"course_id": "COUN M1014",
+"field": "discipline",
+"value": "Addiction Paraprofessional Training",
+"reviewer_email": "trailcrew-ccr3-s112@bot"
+},
+{
+"course_id": "COUN M1015",
+"field": "unified_title",
+"value": "Introduction to Addiction Studies: Intervention, Treatment & Recovery",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M1017",
+"field": "unified_title",
+"value": "Introduction to Laws and Ethics for Addictions Counselors",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M1022",
+"field": "unified_title",
+"value": "Alcohol and Drug Abuse Counseling: Professional and Personal Growth",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M1024",
+"field": "unified_title",
+"value": "Pharmacology of Alcohol and Other Drugs",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "COUN M1025",
+"field": "unified_title",
+"value": "Pharmacology and Physiology of Alcohol and Other Drugs",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "COUN M1026",
+"field": "merge_into",
+"value": "COUN M1015",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M1056",
+"field": "merge_into",
+"value": "COUN M1063",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M1057",
+"field": "unified_title",
+"value": "Chemical Dependency Counseling Case Management and Treatment",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M1059",
+"field": "discipline",
+"value": "Addiction Paraprofessional Training",
+"reviewer_email": "trailcrew-ccr3-s112@bot"
+},
+{
+"course_id": "COUN M1061",
+"field": "merge_into",
+"value": "COUN M1063",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M1063",
+"field": "unified_title",
+"value": "Co-Occurring Disorders: Addictions and Mental Health",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M1065",
+"field": "merge_into",
+"value": "COUN M1063",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M1066",
+"field": "discipline",
+"value": "Addiction Paraprofessional Training",
+"reviewer_email": "trailcrew-ccr3-s112@bot"
+},
+{
+"course_id": "COUN M10AG",
+"field": "merge_into",
+"value": "COUN M1164",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10AH",
+"field": "merge_into",
+"value": "COUN M1164",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10AJ",
+"field": "merge_into",
+"value": "COUN M1022",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10AL",
+"field": "merge_into",
+"value": "COUN M1022",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10CF",
+"field": "merge_into",
+"value": "COUN M1165",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10CG",
+"field": "merge_into",
+"value": "COUN M1165",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10CH",
+"field": "merge_into",
+"value": "COUN M1166",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10CK",
+"field": "merge_into",
+"value": "COUN M1015",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10CM",
+"field": "merge_into",
+"value": "COUN M1166",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10CP",
+"field": "merge_into",
+"value": "COUN M1166",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10CQ",
+"field": "merge_into",
+"value": "COUN M1063",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10CU",
+"field": "merge_into",
+"value": "COUN M1166",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10DA",
+"field": "merge_into",
+"value": "COUN M1167",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10DB",
+"field": "merge_into",
+"value": "COUN M1167",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10DD",
+"field": "merge_into",
+"value": "COUN M1172",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10DG",
+"field": "merge_into",
+"value": "COUN M1166",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10DH",
+"field": "merge_into",
+"value": "COUN M1166",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10DJ",
+"field": "merge_into",
+"value": "COUN M1166",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10DM",
+"field": "merge_into",
+"value": "COUN M1015",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10DQ",
+"field": "merge_into",
+"value": "COUN M1180",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10DT",
+"field": "merge_into",
+"value": "COUN M1166",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10DX",
+"field": "merge_into",
+"value": "COUN M1057",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10DY",
+"field": "merge_into",
+"value": "COUN M1063",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10EA",
+"field": "merge_into",
+"value": "COUN M1017",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10EM",
+"field": "merge_into",
+"value": "COUN M1022",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10FK",
+"field": "merge_into",
+"value": "COUN M1022",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10FL",
+"field": "merge_into",
+"value": "COUN M1025",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10FM",
+"field": "merge_into",
+"value": "COUN M1022",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10FN",
+"field": "merge_into",
+"value": "COUN M1171",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10FO",
+"field": "merge_into",
+"value": "COUN M1025",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10FS",
+"field": "merge_into",
+"value": "COUN M1022",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10FU",
+"field": "merge_into",
+"value": "COUN M1022",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10FV",
+"field": "merge_into",
+"value": "COUN M1172",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10FW",
+"field": "merge_into",
+"value": "COUN M1172",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10FY",
+"field": "merge_into",
+"value": "COUN M1025",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10FZ",
+"field": "merge_into",
+"value": "COUN M1025",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10GA",
+"field": "merge_into",
+"value": "COUN M1024",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "COUN M10GB",
+"field": "merge_into",
+"value": "COUN M1025",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10HY",
+"field": "merge_into",
+"value": "COUN M1180",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10IK",
+"field": "merge_into",
+"value": "COUN M1182",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10KD",
+"field": "merge_into",
+"value": "COUN M1057",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10KQ",
+"field": "merge_into",
+"value": "COUN M1057",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10KR",
+"field": "merge_into",
+"value": "COUN M1057",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10KS",
+"field": "merge_into",
+"value": "COUN M1057",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10KT",
+"field": "merge_into",
+"value": "COUN M1057",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10LI",
+"field": "merge_into",
+"value": "COUN M1063",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10LJ",
+"field": "merge_into",
+"value": "COUN M1063",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10NE",
+"field": "merge_into",
+"value": "COUN M1167",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10PC",
+"field": "merge_into",
+"value": "COUN M1015",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10QM",
+"field": "merge_into",
+"value": "COUN M1182",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10QN",
+"field": "merge_into",
+"value": "COUN M1182",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10QY",
+"field": "merge_into",
+"value": "COUN M1171",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10RM",
+"field": "merge_into",
+"value": "COUN M1156",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10VO",
+"field": "merge_into",
+"value": "COUN M1156",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M10WJ",
+"field": "merge_into",
+"value": "COUN M1182",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M1109",
+"field": "unified_title",
+"value": "The Physiology and Pharmacology of Psychoactive Drugs",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "COUN M1156",
+"field": "unified_title",
+"value": "Prevention, Education and Relapse Prevention",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M1164",
+"field": "unified_title",
+"value": "Substance Abuse in Children and Adolescents",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M1165",
+"field": "unified_title",
+"value": "Treatment and Interventions for the Addicted Offender",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M1166",
+"field": "unified_title",
+"value": "Intro to Addiction Studies: Addiction and the Community",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M1167",
+"field": "unified_title",
+"value": "Addiction Prevention Education and Outreach/Referral",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M1171",
+"field": "unified_title",
+"value": "Introduction to Alcohol and Drugs in the Criminal Justice System",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M1172",
+"field": "unified_title",
+"value": "Pharmacological and Physiological Effects of Alcohol and Other Drugs",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M1180",
+"field": "unified_title",
+"value": "CONTINUING &nbsp;recovery: &nbsp;strategies &nbsp;and &nbsp;basic &nbsp;skills &nbsp;",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M1182",
+"field": "unified_title",
+"value": "The Physical, Chemical, and Behavioral Effects of Substance Use Disorders",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M9028",
+"field": "unified_title",
+"value": "The Physical, Chemical, and Behavioral Effects of Substance Use Disorders - NC",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M90AL",
+"field": "merge_into",
+"value": "COUN M9028",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M90AZ",
+"field": "merge_into",
+"value": "COUN M9028",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M90BA",
+"field": "merge_into",
+"value": "COUN M9028",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M90BC",
+"field": "merge_into",
+"value": "COUN M9028",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "COUN M90BF",
+"field": "merge_into",
+"value": "COUN M9028",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "DANC M11JD",
+"field": "merge_into",
+"value": "DANC M1439",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "DANC M1439",
+"field": "unified_title",
+"value": "Stagecraft Lab 2 (Theatre, Television, Dance)",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "DENT M10DK",
+"field": "merge_into",
+"value": "HLTH M1029",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "DENT M10DM",
+"field": "merge_into",
+"value": "HLTH M1029",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "DENT M10DN",
+"field": "merge_into",
+"value": "HLTH M1029",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "DENT M10DO",
+"field": "merge_into",
+"value": "HLTH M1029",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "DENT M10RC",
+"field": "merge_into",
+"value": "RADT M1027",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "DESG M10AE",
+"field": "merge_into",
+"value": "ARTS M1096",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "DIES M9003",
+"field": "merge_into",
+"value": "AUTO M9071",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "DRAF M1009",
+"field": "unified_title",
+"value": "3D Animation: Modeling and Rigging",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "DRAF M1064",
+"field": "unified_title",
+"value": "Intermediate 3D Modeling and Animation (RVPA)",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "DRAF M1065",
+"field": "unified_title",
+"value": "3D Animation Using Maya",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "DRAF M1067",
+"field": "unified_title",
+"value": "3D Layout and Lighting (RVPA)",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "DRAF M1072",
+"field": "unified_title",
+"value": "Performance Animation (RVPA)",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "DRAF M10BI",
+"field": "merge_into",
+"value": "DRAF M1064",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "DRAF M10BJ",
+"field": "merge_into",
+"value": "DRAF M1064",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "DRAF M10BK",
+"field": "merge_into",
+"value": "DRAF M1065",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "DRAF M10CB",
+"field": "merge_into",
+"value": "DRAF M1009",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "DRAF M10CD",
+"field": "merge_into",
+"value": "DRAF M1067",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "DRAF M10CE",
+"field": "merge_into",
+"value": "DRAF M1065",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "DRAF M10EM",
+"field": "merge_into",
+"value": "DRAF M1072",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "DRAF M9001",
+"field": "unified_title",
+"value": "2D Digital Patternmaking",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "EDUC M1057",
+"field": "unified_title",
+"value": "Advanced Spring Spirit Training",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "EDUC M1061",
+"field": "unified_title",
+"value": "Mathematical Reasoning for Liberal Arts",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "EDUC M10AU",
+"field": "merge_into",
+"value": "EDUC M1057",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "EDUC M10BA",
+"field": "merge_into",
+"value": "EDUC M1057",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "EDUC M10CZ",
+"field": "merge_into",
+"value": "CDEV M1070",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "EDUC M10DA",
+"field": "merge_into",
+"value": "CDEV M1070",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "EDUC M10HC",
+"field": "merge_into",
+"value": "EDUC M1061",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "EDUC M9040",
+"field": "unified_title",
+"value": "Ms 2000/Des. Dir. Serv. Infras",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "EDUC M90AQ",
+"field": "merge_into",
+"value": "EDUC M9040",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "EDUC M90AS",
+"field": "merge_into",
+"value": "EDUC M9040",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ELCT M10CG",
+"field": "merge_into",
+"value": "ITIS M1192",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "ELEC M9047",
+"field": "unified_title",
+"value": "GED Preparation - A",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "ELEC M9057",
+"field": "unified_title",
+"value": "Basic Skills (Rancho)",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "ELEC M90BN",
+"field": "merge_into",
+"value": "ELEC M9057",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "ELET M1082",
+"field": "unified_title",
+"value": "Hazardous Materials Management (HMM) Applications",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "ELET M1091",
+"field": "unified_title",
+"value": "Solid Waste and Hazardous Waste Management",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ELET M10DT",
+"field": "merge_into",
+"value": "ELET M1082",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "ELET M10DU",
+"field": "merge_into",
+"value": "ELET M1091",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ELET M10JF",
+"field": "merge_into",
+"value": "CNSM M1004",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ELMT M10BE",
+"field": "merge_into",
+"value": "CNSM M1004",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ENGR M1002",
+"field": "merge_into",
+"value": "ENGR M1003",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ENGR M1003",
+"field": "unified_title",
+"value": "Robotic Welding Operations and Programming (Advanced)",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ENGR M10GZ",
+"field": "merge_into",
+"value": "ELET M1091",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ENVS M1088",
+"field": "unified_title",
+"value": "Haz Mat Technician 1B: Applied Chemistry",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ENVS M1089",
+"field": "unified_title",
+"value": "Haz Mat Technician 1C: Incident Considerations",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ENVS M1090",
+"field": "unified_title",
+"value": "Haz Mat Technician 1D: Tactical Field Operations",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ENVS M10CY",
+"field": "merge_into",
+"value": "ELET M1082",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "ENVS M10GJ",
+"field": "merge_into",
+"value": "ENVS M1089",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ENVS M10OP",
+"field": "merge_into",
+"value": "ELET M1091",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ENVS M10SB",
+"field": "merge_into",
+"value": "ENVS M1088",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ENVS M10SD",
+"field": "merge_into",
+"value": "ENVS M1088",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ENVS M10SE",
+"field": "merge_into",
+"value": "ENVS M1089",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ENVS M10SF",
+"field": "merge_into",
+"value": "ENVS M1090",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ENVS M10SH",
+"field": "merge_into",
+"value": "ENVS M1090",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "FASH M9027",
+"field": "unified_title",
+"value": "Advanced Upholstery Trade",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "FASH M90AD",
+"field": "merge_into",
+"value": "FASH M9027",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "FASH M90CG",
+"field": "merge_into",
+"value": "FASH M9027",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "FCSH M9009",
+"field": "merge_into",
+"value": "DRAF M9001",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "FDNT M10ED",
+"field": "merge_into",
+"value": "AGRI M1027",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "FDNT M9034",
+"field": "unified_title",
+"value": "Dim Sum 1",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "FDNT M9038",
+"field": "unified_title",
+"value": "Garnishing and Fruit Carving",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "FDNT M90CF",
+"field": "merge_into",
+"value": "FDNT M9038",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "FDNT M90CG",
+"field": "merge_into",
+"value": "FDNT M9038",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "FDNT M90CH",
+"field": "merge_into",
+"value": "FDNT M9038",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "FDNT M90EO",
+"field": "merge_into",
+"value": "FDNT M9034",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "FDNT M90EP",
+"field": "merge_into",
+"value": "FDNT M9034",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "FIRE M10CU",
+"field": "merge_into",
+"value": "AVIA M1056",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "FIRE M11BW",
+"field": "merge_into",
+"value": "ENVS M1089",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "FMED M10RK",
+"field": "merge_into",
+"value": "COMM M1018",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "FTVE M1088",
+"field": "merge_into",
+"value": "MULT M1114",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "FTVE M10GE",
+"field": "merge_into",
+"value": "COMM M1018",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "FTVE M10GG",
+"field": "merge_into",
+"value": "COMM M1018",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "FTVE M10OD",
+"field": "merge_into",
+"value": "FTVE M1149",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "FTVE M1149",
+"field": "unified_title",
+"value": "Introduction to Investigative Reporting",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M1009",
+"field": "unified_title",
+"value": "PTA Skills Lab - Advanced",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M1029",
+"field": "unified_title",
+"value": "Local Anesthesia and Nitrous Oxide for Dental Hygiene",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M1034",
+"field": "unified_title",
+"value": "Diagnostic Procedures 2, Adult Echocardiography",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M1054",
+"field": "unified_title",
+"value": "Interventional Procedures 1: Invasive Cardiology",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10AL",
+"field": "merge_into",
+"value": "HLTH M1169",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "HLTH M10BE",
+"field": "merge_into",
+"value": "HLTH M1173",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "HLTH M10BO",
+"field": "merge_into",
+"value": "HLTH M1175",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10BQ",
+"field": "merge_into",
+"value": "HLTH M1176",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "HLTH M10CS",
+"field": "merge_into",
+"value": "COUN M1015",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10CT",
+"field": "merge_into",
+"value": "COUN M1011",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10CV",
+"field": "merge_into",
+"value": "COUN M1015",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10DJ",
+"field": "merge_into",
+"value": "HLTH M1034",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10EN",
+"field": "merge_into",
+"value": "HLTH M1175",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10ES",
+"field": "merge_into",
+"value": "HLTH M1179",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10HJ",
+"field": "merge_into",
+"value": "HLTH M1029",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10KS",
+"field": "merge_into",
+"value": "HLTH M1009",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10MO",
+"field": "merge_into",
+"value": "HLTH M1054",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10OE",
+"field": "merge_into",
+"value": "HLTH M1196",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10PQ",
+"field": "merge_into",
+"value": "HLTH M1165",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10SP",
+"field": "merge_into",
+"value": "HLTH M1205",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "HLTH M10TC",
+"field": "merge_into",
+"value": "HLTH M1165",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10TE",
+"field": "merge_into",
+"value": "HLTH M1196",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10TF",
+"field": "merge_into",
+"value": "HLTH M1196",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10TY",
+"field": "merge_into",
+"value": "HLTH M1206",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10UO",
+"field": "merge_into",
+"value": "HLTH M1208",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10UP",
+"field": "merge_into",
+"value": "HLTH M1208",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10UQ",
+"field": "merge_into",
+"value": "HLTH M1208",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10VI",
+"field": "merge_into",
+"value": "HLTH M1211",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10VL",
+"field": "merge_into",
+"value": "HLTH M1211",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10XI",
+"field": "merge_into",
+"value": "HLTH M1164",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10XY",
+"field": "merge_into",
+"value": "HLTH M1215",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10XZ",
+"field": "merge_into",
+"value": "HLTH M1179",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10YA",
+"field": "merge_into",
+"value": "HLTH M1215",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M10YT",
+"field": "merge_into",
+"value": "COUN M1015",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M1164",
+"field": "unified_title",
+"value": "Introduction to Inpatient Pharmacy & Sterile Products",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M1165",
+"field": "unified_title",
+"value": "Contact Lens Clinical Lab 1",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M1169",
+"field": "unified_title",
+"value": "Licensed Vocational Nursing - 1",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "HLTH M1173",
+"field": "unified_title",
+"value": "Licensed Vocational Nursing - 2",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "HLTH M1175",
+"field": "unified_title",
+"value": "Echocardiography Clinical Lab 3",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M1176",
+"field": "unified_title",
+"value": "Licensed Vocational Nursing - 3",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "HLTH M1179",
+"field": "unified_title",
+"value": "Advanced Fixed Prosthodontics",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M1196",
+"field": "unified_title",
+"value": "Review Course for National Contact Lens Certification Exam",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M11CG",
+"field": "merge_into",
+"value": "HLTH M1208",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M11DR",
+"field": "merge_into",
+"value": "HLTH M1223",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "HLTH M11DY",
+"field": "merge_into",
+"value": "HLTH M1224",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "HLTH M11EO",
+"field": "merge_into",
+"value": "COUN M1015",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M11ES",
+"field": "merge_into",
+"value": "HLTH M1225",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "HLTH M11FO",
+"field": "merge_into",
+"value": "HLTH M1164",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M1205",
+"field": "unified_title",
+"value": "Dispensing and Compounding",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "HLTH M1206",
+"field": "unified_title",
+"value": "Service Delivery Issues for the SLPA",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M1208",
+"field": "unified_title",
+"value": "Optical Dispensing and Materials",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M1211",
+"field": "unified_title",
+"value": "Intermediate Echocardiography Professional Practice",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M1215",
+"field": "unified_title",
+"value": "Intermediate Fixed Prosthodontics",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M1223",
+"field": "unified_title",
+"value": "Kinesiology for the PTA",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "HLTH M1224",
+"field": "unified_title",
+"value": "Principles of Mammography and Procedures",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "HLTH M1225",
+"field": "unified_title",
+"value": "Neurorehabilitation for the PTA",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "HLTH M9074",
+"field": "unified_title",
+"value": "PTA Skills Lab - Beginning",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M90EH",
+"field": "merge_into",
+"value": "HLTH M9074",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HLTH M90IX",
+"field": "merge_into",
+"value": "HLTH M9074",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HTEC M10FA",
+"field": "merge_into",
+"value": "BUSI M1471",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "HTEC M10FZ",
+"field": "merge_into",
+"value": "HTEC M1103",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HTEC M1103",
+"field": "unified_title",
+"value": "Certified Surgical Technologist (CST) Exam Preparation",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HVAC M1077",
+"field": "unified_title",
+"value": "Sf 102 Related Math, Drawing & Rigging",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HVAC M10AP",
+"field": "merge_into",
+"value": "HVAC M1077",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HVAC M10LR",
+"field": "merge_into",
+"value": "CNST M1133",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HVAC M10PW",
+"field": "merge_into",
+"value": "HVAC M1114",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HVAC M10SF",
+"field": "merge_into",
+"value": "HVAC M1119",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HVAC M10SG",
+"field": "merge_into",
+"value": "HVAC M1119",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HVAC M10TR",
+"field": "merge_into",
+"value": "HVAC M1122",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HVAC M10UC",
+"field": "merge_into",
+"value": "HVAC M1122",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HVAC M1114",
+"field": "unified_title",
+"value": "Natural Gas Installation, Drainage",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HVAC M1119",
+"field": "unified_title",
+"value": "Residential Gas & Water Installations",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "HVAC M1122",
+"field": "unified_title",
+"value": "Intro to Microprocessors",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "IDST M90RF",
+"field": "merge_into",
+"value": "ELEC M9057",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "IMNT M1012",
+"field": "unified_title",
+"value": "Oxyfuel Gas Cutting",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "IMNT M10BV",
+"field": "merge_into",
+"value": "IMNT M1012",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "IMNT M10DW",
+"field": "merge_into",
+"value": "ELET M1091",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M1076",
+"field": "unified_title",
+"value": "Introduction to Engineering: The Profession",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "INDT M10DJ",
+"field": "merge_into",
+"value": "INDT M1120",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M10DK",
+"field": "merge_into",
+"value": "INDT M1120",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M10DT",
+"field": "merge_into",
+"value": "INDT M1122",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M10EF",
+"field": "merge_into",
+"value": "INDT M1122",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M10EG",
+"field": "merge_into",
+"value": "INDT M1122",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M10EH",
+"field": "merge_into",
+"value": "INDT M1122",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M10EP",
+"field": "merge_into",
+"value": "INDT M1124",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M10EQ",
+"field": "merge_into",
+"value": "INDT M1124",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M10FQ",
+"field": "merge_into",
+"value": "INDT M1122",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M10IO",
+"field": "merge_into",
+"value": "INDT M1134",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M10IZ",
+"field": "merge_into",
+"value": "INDT M1122",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M10PR",
+"field": "merge_into",
+"value": "INDT M1140",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M10PS",
+"field": "merge_into",
+"value": "INDT M1140",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M10QX",
+"field": "merge_into",
+"value": "INDT M1122",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M10QY",
+"field": "merge_into",
+"value": "INDT M1134",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M10RA",
+"field": "merge_into",
+"value": "INDT M1122",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M10RB",
+"field": "merge_into",
+"value": "INDT M1122",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M10RC",
+"field": "merge_into",
+"value": "INDT M1142",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M10RD",
+"field": "merge_into",
+"value": "INDT M1142",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M10RS",
+"field": "merge_into",
+"value": "INDT M1076",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "INDT M1120",
+"field": "unified_title",
+"value": "Installing, Configuring, and Administering Linux Operating System",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M1122",
+"field": "unified_title",
+"value": "Advanced Techniques in Biological Electron Microscopy",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M1124",
+"field": "unified_title",
+"value": "Advanced Sheetfed Offset Presswork",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M1134",
+"field": "unified_title",
+"value": "Electron Microscopy Basic Equipment Maintenance",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M1140",
+"field": "unified_title",
+"value": "Principles of Surface\u00adSupplied Diving",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M1142",
+"field": "unified_title",
+"value": "Introduction to Electronic Prepress",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M9005",
+"field": "unified_title",
+"value": "Volvo/X-Dp Ocean Series Drive",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "INDT M9006",
+"field": "merge_into",
+"value": "INDT M9005",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ITIS M10KK",
+"field": "merge_into",
+"value": "ITIS M1547",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ITIS M10LW",
+"field": "merge_into",
+"value": "ITIS M1520",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ITIS M10LX",
+"field": "merge_into",
+"value": "ITIS M1520",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ITIS M10VV",
+"field": "merge_into",
+"value": "ITIS M1547",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ITIS M10XW",
+"field": "merge_into",
+"value": "BSOT M1469",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ITIS M1123",
+"field": "unified_title",
+"value": "ArcGIS Desktop",
+"reviewer_email": "map@rccd.edu"
+},
+{
+"course_id": "ITIS M1124",
+"field": "unified_title",
+"value": "ArcGIS Online",
+"reviewer_email": "map@rccd.edu"
+},
+{
+"course_id": "ITIS M1192",
+"field": "unified_title",
+"value": "Digital Devices and Circuits",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "ITIS M12CN",
+"field": "merge_into",
+"value": "MATH M1335",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ITIS M1520",
+"field": "unified_title",
+"value": "Advanced Geographic Information Systems: Mobile GIS",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ITIS M1547",
+"field": "unified_title",
+"value": "Introduction to Assistive Computer Instruction Lab",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ITIS M9054",
+"field": "unified_title",
+"value": "Advanced Geographic Information Systems: Mobile GIS",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ITIS M90BU",
+"field": "merge_into",
+"value": "ITIS M9054",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ITIS M90BV",
+"field": "merge_into",
+"value": "ITIS M9054",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "ITIS M90CQ",
+"field": "merge_into",
+"value": "ITIS M1123",
+"reviewer_email": "map@rccd.edu"
+},
+{
+"course_id": "ITIS M90CR",
+"field": "merge_into",
+"value": "ITIS M1124",
+"reviewer_email": "map@rccd.edu"
+},
+{
+"course_id": "JOUR M10CI",
+"field": "merge_into",
+"value": "COMM M1093",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "JOUR M10DW",
+"field": "merge_into",
+"value": "COMM M1093",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "JOUR M10EO",
+"field": "merge_into",
+"value": "COMM M1104",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "JOUR M10ET",
+"field": "merge_into",
+"value": "COMM M1113",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "JOUR M10GT",
+"field": "merge_into",
+"value": "FTVE M1149",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "JOUR M10JF",
+"field": "merge_into",
+"value": "COMM M1104",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "MACH M1044",
+"field": "unified_title",
+"value": "Welding 2",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "MANU M10AJ",
+"field": "merge_into",
+"value": "CNSM M1004",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "MATH M10OJ",
+"field": "merge_into",
+"value": "MATH M1335",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "MATH M10OK",
+"field": "merge_into",
+"value": "MATH M1335",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "MATH M10PT",
+"field": "merge_into",
+"value": "EDUC M1061",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "MATH M1335",
+"field": "unified_title",
+"value": "Programming for Animation, Interactivity, and Games",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "MULT M10EM",
+"field": "merge_into",
+"value": "DRAF M1067",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "MULT M10II",
+"field": "merge_into",
+"value": "DRAF M1072",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "MULT M10KY",
+"field": "merge_into",
+"value": "COMM M1018",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "MULT M10XC",
+"field": "merge_into",
+"value": "MATH M1335",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "MULT M1114",
+"field": "unified_title",
+"value": "Women and Film",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "NRSR M11HV",
+"field": "merge_into",
+"value": "HLTH M1169",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "NRSR M11JE",
+"field": "merge_into",
+"value": "HLTH M1173",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "NRSR M11KG",
+"field": "merge_into",
+"value": "HLTH M1176",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "PHMT M10BD",
+"field": "merge_into",
+"value": "HLTH M1205",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "PHMT M10BK",
+"field": "merge_into",
+"value": "HLTH M1164",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "PHMT M10BX",
+"field": "merge_into",
+"value": "HLTH M1164",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "PHSC M1051",
+"field": "unified_title",
+"value": "Electromagnetism Laboratory for Scientists and Engineers",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "PHSC M10EK",
+"field": "merge_into",
+"value": "PHSC M1051",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "PHSC M10ER",
+"field": "merge_into",
+"value": "PHSC M1051",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "PLMB M10CL",
+"field": "merge_into",
+"value": "HVAC M1114",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "PLMB M10DV",
+"field": "merge_into",
+"value": "HVAC M1077",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "PTAS M10CU",
+"field": "merge_into",
+"value": "HLTH M1223",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "PTAS M10DG",
+"field": "merge_into",
+"value": "HLTH M1225",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "RADT M1027",
+"field": "unified_title",
+"value": "Dental Radiography Lab",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "RADT M10NU",
+"field": "merge_into",
+"value": "HLTH M1224",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "REAL M1009",
+"field": "merge_into",
+"value": "BUSI M1125",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "REAL M10CC",
+"field": "merge_into",
+"value": "BUSI M1125",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "REAL M10DA",
+"field": "merge_into",
+"value": "BUSI M1487",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "ROBO M10BP",
+"field": "merge_into",
+"value": "ENGR M1003",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "SLPA M10BK",
+"field": "merge_into",
+"value": "HLTH M1206",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "SONO M10BA",
+"field": "merge_into",
+"value": "HLTH M1034",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "SONO M10CU",
+"field": "merge_into",
+"value": "HLTH M1211",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "STMF M1001",
+"field": "merge_into",
+"value": "MACH M1044",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "SURG M10AT",
+"field": "merge_into",
+"value": "HTEC M1103",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "THTR M10CR",
+"field": "merge_into",
+"value": "DANC M1439",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "THTR M10RA",
+"field": "merge_into",
+"value": "ARTS M1581",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "VOCE M9085",
+"field": "unified_title",
+"value": "Automatic Transmission/Transaxle (A2) ASE Preparation",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "VOCE M90CO",
+"field": "merge_into",
+"value": "VOCE M9085",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "VOCE M90CP",
+"field": "merge_into",
+"value": "VOCE M9085",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10AM",
+"field": "merge_into",
+"value": "AUTO M1055",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10CQ",
+"field": "merge_into",
+"value": "AUTO M1055",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10DZ",
+"field": "merge_into",
+"value": "ENGR M1003",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10EQ",
+"field": "merge_into",
+"value": "ENGR M1003",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10ND",
+"field": "merge_into",
+"value": "AGRI M1030",
+"reviewer_email": "automerge-v1@bot"
+},
+{
+"course_id": "WELD M10OV",
+"field": "merge_into",
+"value": "CNST M1079",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10PW",
+"field": "merge_into",
+"value": "IMNT M1012",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10TA",
+"field": "merge_into",
+"value": "CNST M1079",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10XF",
+"field": "merge_into",
+"value": "AUTO M1055",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10YH",
+"field": "merge_into",
+"value": "CNST M1079",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M10YI",
+"field": "merge_into",
+"value": "CNST M1079",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M1108",
+"field": "merge_into",
+"value": "ENGR M1003",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WELD M1116",
+"field": "merge_into",
+"value": "AUTO M1055",
+"reviewer_email": "automerge-titlelane-v1@bot"
+},
+{
+"course_id": "WWKF M10DJ",
+"field": "merge_into",
+"value": "CNST M1108",
+"reviewer_email": "automerge-titlelane-v1@bot"
+}
+]

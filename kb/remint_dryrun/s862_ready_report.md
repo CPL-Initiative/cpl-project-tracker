@@ -1,14 +1,11 @@
-# The 235 ready misfile moves: DRY RUN (S862, 2026-12-22)
+# The 235 ready misfile moves: the approved plan (S862, 2026-12-22)
 
-Sam has not decided: the page of 2026-12-22 asks him. A plan only. Nothing is applied. Each course below was read as misfiled by all three readers, then every member course was read.
+Sam, in session 2026-12-22 (S862): 'Execute all 235 rows in the `ready` group'. Each course below was read as misfiled by all three readers, then every member course was read. The apply's own record is `kb/misfile_remint_out/2026-12-22/apply/`.
 
 ## Totals
 
-- held_mixed: 2
-- held_no_code: 1
-- held_person: 2
-- planned: 230
-- keep their number: 157; take the next free number: 73
+- planned: 235
+- keep their number: 161; take the next free number: 74
 
 ## Checks
 
@@ -18,15 +15,18 @@ Sam has not decided: the page of 2026-12-22 asks him. A plan only. Nothing is ap
 - V4_target_is_a_known_discipline: pass
 - V5_member_check_agrees: pass
 
+## Moved on Sam's ruling, past a hold
+
+- ARTS M1096 Architectural Modelmaking for Interior Design: mixed: Evergreen Valley's DESGN 31 Design Modelmaking sits beside two interior design courses; the group moves whole and that course is a later split
+- CNST M1133 Psychrometrics and Load Calculations: mixed: Victor Valley's CT 119 Load Calculations and Circuit Design sits beside an air conditioning course; the group moves whole and that course is a later split
+- ITIS M1123 ArcGIS Desktop: Sam's own title save moves with it, unchanged
+- ITIS M1124 ArcGIS Online: Sam's own title save moves with it, unchanged
+- EDUC M1057 Advanced Spring Spirit Training: Kinesiology uses ATHL and KINE; KINE, as the 2026-12-21 split used
+
 ## Held
 
 | M-ID | Title | Target | Status | Why |
 |---|---|---|---|---|
-| ARTS M1096 | Architectural Modelmaking for Interior Design | Interior Design | held_mixed | two Ohlone interior design courses beside Evergreen Valley DESGN 31 Design Modelmaking, a general design course |
-| CNST M1133 | Psychrometrics and Load Calculations | Air Conditioning, Refrigeration, Heating | held_mixed | Laney ECT 19 Psychrometrics (air conditioning) beside Victor Valley CT 119 Load Calculations and Circuit Design, whose title reads as electrical wiring and which has no description on file |
-| EDUC M1057 | Advanced Spring Spirit Training | Kinesiology | held_no_code | the target has split codes |
-| ITIS M1123 | ArcGIS Desktop | Geography | held_person | map@rccd.edu curated ITIS M1123; map@rccd.edu points ITIS M90CQ at it (merge_into) |
-| ITIS M1124 | ArcGIS Online | Geography | held_person | map@rccd.edu curated ITIS M1124; map@rccd.edu points ITIS M90CR at it (merge_into) |
 
 ## Planned
 
@@ -41,14 +41,15 @@ Sam has not decided: the page of 2026-12-22 asks him. A plan only. Nothing is ap
 | ARTD M1010 | Wood and Stone Sculpture 2 | Commercial Art | Art | ARTS M1090 | gap-filled | 88 |
 | ARTD M1011 | Printmaking: Introduction to Screenprinting | Commercial Art | Art | ARTS M1091 | gap-filled | 85 |
 | ARTD M1519 | Wood and Stone Sculpture 1 | Commercial Art | Art | ARTS M1095 | gap-filled | 87 |
-| ARTD M1569 | Human Anatomy for Artists | Commercial Art | Art | ARTS M1169 | gap-filled | 86 |
-| ARTD M1635 | Drawing the Head and Hands | Commercial Art | Art | ARTS M1218 | gap-filled | 86 |
-| ARTD M1636 | Drawing: Intermediate Heads and Hands | Commercial Art | Art | ARTS M1279 | gap-filled | 86 |
-| ARTD M1648 | Intermediate Printmaking in Intaglio and Relief | Commercial Art | Art | ARTS M1581 | gap-filled | 88 |
-| ARTD M1657 | Mold Making Sculptor | Commercial Art | Art | ARTS M1669 | gap-filled | 84 |
+| ARTD M1569 | Human Anatomy for Artists | Commercial Art | Art | ARTS M1096 | gap-filled | 86 |
+| ARTD M1635 | Drawing the Head and Hands | Commercial Art | Art | ARTS M1169 | gap-filled | 86 |
+| ARTD M1636 | Drawing: Intermediate Heads and Hands | Commercial Art | Art | ARTS M1218 | gap-filled | 86 |
+| ARTD M1648 | Intermediate Printmaking in Intaglio and Relief | Commercial Art | Art | ARTS M1279 | gap-filled | 88 |
+| ARTD M1657 | Mold Making Sculptor | Commercial Art | Art | ARTS M1581 | gap-filled | 84 |
 | ARTS M1090 | Applied Design: Color for the Home | Art | Interior Design | INTD M1090 | kept number | 87 |
 | ARTS M1091 | Applied Design: Residential Lighting | Art | Interior Design | INTD M1091 | kept number | 88 |
 | ARTS M1095 | Architectural Drafting for Interior Design | Art | Interior Design | INTD M1095 | kept number | 88 |
+| ARTS M1096 | Architectural Modelmaking for Interior Design | Art | Interior Design | INTD M1096 | kept number | 84 |
 | ARTS M1169 | Photography/Graphic Arts Newspaper Staff | Art | Journalism | JOUR M1169 | kept number | 82 |
 | ARTS M1218 | Intermediate CAD for Interior Design | Art | Interior Design | INTD M1218 | kept number | 88 |
 | ARTS M1279 | Contemporary Home Design | Art | Interior Design | INTD M1279 | kept number | 82 |
@@ -97,6 +98,7 @@ Sam has not decided: the page of 2026-12-22 asks him. A plan only. Nothing is ap
 | CNST M1026 | HVAC Circuits and Controls | Construction Technology | Air Conditioning, Refrigeration, Heating | HVAC M1077 | gap-filled | 91 |
 | CNST M1079 | Welding 2 SMAW | Construction Technology | Welding | WELD M1183 | gap-filled | 85 |
 | CNST M1108 | Advanced Project Furniture Making | Construction Technology | Furniture Making | WWKF M1108 | kept number | 82 |
+| CNST M1133 | Psychrometrics and Load Calculations | Construction Technology | Air Conditioning, Refrigeration, Heating | HVAC M1133 | kept number | 90 |
 | COMM M1001 | Introduction to Academic Speaking Skills | Communication Studies | English as a Second Language | ESOL M1380 | gap-filled | 86 |
 | COMM M1003 | Beginning American English Pronunciation Skills | Communication Studies | English as a Second Language | ESOL M1381 | gap-filled | 88 |
 | COMM M1005 | Intermediate American English Pronunciation Skills | Communication Studies | English as a Second Language | ESOL M1382 | gap-filled | 88 |
@@ -168,6 +170,7 @@ Sam has not decided: the page of 2026-12-22 asks him. A plan only. Nothing is ap
 | DRAF M1072 | Performance Animation (RVPA) | Drafting/CADD | Multimedia | MULT M1185 | gap-filled | 84 |
 | DRAF M9001 | 2D Digital Patternmaking | Drafting/CADD | Fashion and Related Technologies | FASH M9026 | gap-filled | 91 |
 | DRAF M9007 | Patternmaking Fundamentals | Drafting/CADD | Fashion and Related Technologies | FASH M9027 | gap-filled | 92 |
+| EDUC M1057 | Advanced Spring Spirit Training | Education | Kinesiology | KINE M1143 | gap-filled | 77 |
 | EDUC M1061 | Mathematical Reasoning for Liberal Arts | Education | Mathematics | MATH M1364 | gap-filled | 86 |
 | EDUC M9015 | Exploring Calligraphy | Education | Art | ARTS M9042 | gap-filled | 76 |
 | EDUC M9040 | Ms 2000/Des. Dir. Serv. Infras | Education | Computer Information Systems | ITIS M9067 | gap-filled | 86 |
@@ -231,7 +234,7 @@ Sam has not decided: the page of 2026-12-22 asks him. A plan only. Nothing is ap
 | IMNT M1012 | Oxyfuel Gas Cutting | Industrial Maintenance | Welding | WELD M1186 | gap-filled | 82 |
 | INDT M1054 | Computational Methods in Engineering | Industrial Technology | Engineering | ENGR M1003 | gap-filled | 91 |
 | INDT M1076 | Introduction to the Engineering Profession | Industrial Technology | Engineering | ENGR M1018 | gap-filled | 93 |
-| INDT M1120 | Installing, Configuring, and Administering Linux Operating System | Industrial Technology | Computer Information Systems | ITIS M1192 | gap-filled | 78 |
+| INDT M1120 | Installing, Configuring, and Administering Linux Operating System | Industrial Technology | Computer Information Systems | ITIS M1123 | gap-filled | 78 |
 | INDT M1122 | Advanced Techniques in Biological Electron Microscopy | Industrial Technology | Electromicroscopy | ELMC M1122 | kept number | 96 |
 | INDT M1124 | Advanced Sheetfed Offset Presswork | Industrial Technology | Printing Technology | PRNT M1124 | kept number | 94 |
 | INDT M1134 | Electron Microscopy Basic Equipment Maintenance | Industrial Technology | Electromicroscopy | ELMC M1134 | kept number | 96 |
@@ -239,6 +242,8 @@ Sam has not decided: the page of 2026-12-22 asks him. A plan only. Nothing is ap
 | INDT M1142 | Introduction to Electronic Prepress | Industrial Technology | Printing Technology | PRNT M1142 | kept number | 88 |
 | INDT M9005 | Volvo-Dp-E/Dp-G Series Drive | Industrial Technology | Marine Engine Technology | MREN M9005 | kept number | 88 |
 | INDT M9008 | Outboard Eng/Stern Drive | Industrial Technology | Marine Engine Technology | MREN M9008 | kept number | 91 |
+| ITIS M1123 | ArcGIS Desktop | Computer Information Systems | Geography | GEOG M1123 | kept number | 85 |
+| ITIS M1124 | ArcGIS Online | Computer Information Systems | Geography | GEOG M1124 | kept number | 82 |
 | ITIS M1192 | Digital Devices and Circuits | Computer Information Systems | Electronics | ELET M1192 | kept number | 84 |
 | ITIS M1342 | Introduction to Drones | Computer Information Systems | Uncrewed Aircraft System (UAS) Technology | UASY M1342 | kept number | 88 |
 | ITIS M1520 | Advanced Geographic Information Systems: Mobile GIS | Computer Information Systems | Geography | GEOG M1520 | kept number | 82 |

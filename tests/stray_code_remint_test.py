@@ -86,11 +86,12 @@ check("scope: 95 and 90 are in, 89 and a blank are out",
 real_scope, real_all = sr.read_scope(os.path.join(ROOT, sr.RESCORE))
 # 66 and 50 until 2026-12-17, when D1 of the 2026-12-16 rulings filed LIBSKL statewide as LIBR
 # (kb/reference/subjects_d1_peer_votes_2026-12-16.csv): Madera's and Reedley's LIBSKL read 100 and leave the picks.
+# 68 and 48 until 2026-12-22, when the 235 ruled moves changed the course counts the score reads and two more reached 90.
 # The applied re-mint keeps its own scope in kb/stray_code_remint_out/2026-11-25/retire.json.
-check("scope: the committed rescore gives 68 local subjects, every one at 90 or more",
-      len(real_scope) == 68 and all(int(r["confidence"]) >= sr.THRESHOLD for r in real_scope.values()))
+check("scope: the committed rescore gives 70 local subjects, every one at 90 or more",
+      len(real_scope) == 70 and all(int(r["confidence"]) >= sr.THRESHOLD for r in real_scope.values()))
 check("scope: no committed row under 90 is taken, and the rescore carries no level column",
-      len([r for r in real_all.values() if int(r["confidence"] or 0) < sr.THRESHOLD]) == 48
+      len([r for r in real_all.values() if int(r["confidence"] or 0) < sr.THRESHOLD]) == 46
       and all("level" not in r for r in real_all.values()))
 
 plan = sr.compute_plan(fixture(), scope, all_rows, pins=None)
