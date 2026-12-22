@@ -271,7 +271,9 @@ RELEASED = {
     "SUBJ:college_of_san_mateo|DGME|credit": 2, "SUBJ:folsom_lake|TAFILM|credit": 2,
     "SUBJ:glendale_community|FTVM|credit": 3, "SUBJ:golden_west|DART|credit": 1,
     "SUBJ:los_angeles_trade_technical|SGNGRPH|credit": 7, "SUBJ:los_angeles_trade_technical|VISCOM|credit": 1,
-    "SUBJ:moorpark|FTMA|credit": 1, "SUBJ:mt_san_antonio|ARTC|credit": 3, "SUBJ:mt_san_antonio|ARTG|credit": 2,
+    # S863: ARTC 90 Digital Drawing for Commercial Art is a possible match of ARTS M10TC in the files of 2026-12-22,
+    # so the mint leaves it for a match (a_strong_or_possible_match) and ARTC releases two courses, not three.
+    "SUBJ:moorpark|FTMA|credit": 1, "SUBJ:mt_san_antonio|ARTC|credit": 2, "SUBJ:mt_san_antonio|ARTG|credit": 2,
     "SUBJ:palomar|ARTI|credit": 2, "SUBJ:porterville|CGRA|credit": 1, "SUBJ:sacramento_city|FLTEC|credit": 4,
     "SUBJ:sacramento_city|TAFILM|credit": 3, "SUBJ:saddleback|CTVR|credit": 1, "SUBJ:santa_barbara_city|RT|credit": 1,
     "SUBJ:santa_monica|DESIGN|credit": 1, "SUBJ:skyline|ESTI|credit": 4,
@@ -284,11 +286,12 @@ RELEASED = {
 got = {k: e["courses"] for k, e in rel.items()}
 check("(4) the saves release the pinned credit ordinary-title courses, key by key", got == RELEASED,
       sorted(set(got.items()) ^ set(RELEASED.items()))[:4])
-check("(4) 56 released (51, since S763 the three Hancock course saves, since S764 the two noncredit-band saves)",
-      sum(got.values()) == 56, sum(got.values()))
+check("(4) 55 released (51, since S763 the three Hancock course saves, since S764 the two noncredit-band saves, less "
+      "ARTC 90 since S863)",
+      sum(got.values()) == 55, sum(got.values()))
 released_cns = {cn for e in rel.values() for cn in e["control_numbers"]}
-check("(4) the held count drops by exactly 56, and the courses that left are the released ones",
-      len(held_b) - len(held_a) == 56 and held_b - held_a == released_cns and not (held_a - held_b),
+check("(4) the held count drops by exactly 55, and the courses that left are the released ones",
+      len(held_b) - len(held_a) == 55 and held_b - held_a == released_cns and not (held_a - held_b),
       (len(held_b), len(held_a)))
 NC_HELD = {"CCC000582454": "Hancock PHTO 7200", "CCC000608222": "Hancock PHTO 7202B",
            "CCC000588306": "Hancock PHTO 7204B", "CCC000444207": "Coastline SPED C022N"}
