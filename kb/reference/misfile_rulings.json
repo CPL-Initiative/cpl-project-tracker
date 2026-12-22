@@ -1102,6 +1102,158 @@
    "who": "Sam",
    "words": "Y all. You're cooking!",
    "source": "Sam, in session S865, splits round 2 (items 65 to 69), approved as recommended; the secondaries are the session's, at his word"
+  },
+  {
+   "mid": "ENGR M1089",
+   "title": "Medical Gas and Vacuum Systems",
+   "ruling": "split",
+   "to": [
+    "Engineering",
+    "Plumbing"
+   ],
+   "parts": [
+    {
+     "subject": "Engineering",
+     "keeps_number": true,
+     "courses": [
+      "Foothill ENGR 061B"
+     ]
+    },
+    {
+     "subject": "Plumbing",
+     "keeps_number": false,
+     "courses": [
+      "American River PLUMB 168"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T15:45:00-08:00",
+   "who": "Sam",
+   "words": "Y all but what's atch 147?",
+   "source": "Sam, in session S865, splits round 3 (items 70 to 74), approved as recommended"
+  },
+  {
+   "mid": "HTEC M1072",
+   "title": "Physical Examination Procedures",
+   "ruling": "split",
+   "to": [
+    "Health Care Ancillaries",
+    "Respiratory Technologies"
+   ],
+   "parts": [
+    {
+     "subject": "Health Care Ancillaries",
+     "keeps_number": true,
+     "courses": [
+      "Saddleback MA 211B",
+      "Saddleback MA 411NC",
+      "San Jose City MA 20"
+     ]
+    },
+    {
+     "subject": "Respiratory Technologies",
+     "keeps_number": false,
+     "courses": [
+      "El Camino RC 296"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T15:45:00-08:00",
+   "who": "Sam",
+   "words": "Y all but what's atch 147?",
+   "source": "Sam, in session S865, splits round 3 (items 70 to 74), approved as recommended"
+  },
+  {
+   "mid": "HLTH M1219",
+   "title": "Integrative Study in Radiography",
+   "ruling": "split",
+   "to": [
+    "Radiological Technology",
+    "Diagnostic Medical Technology"
+   ],
+   "parts": [
+    {
+     "subject": "Radiological Technology",
+     "keeps_number": true,
+     "courses": [
+      "Merced RADT 18A"
+     ]
+    },
+    {
+     "subject": "Diagnostic Medical Technology",
+     "keeps_number": false,
+     "courses": [
+      "Merced SONO 45A"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T15:45:00-08:00",
+   "who": "Sam",
+   "words": "Y all but what's atch 147?",
+   "source": "Sam, in session S865, splits round 3 (items 70 to 74), approved as recommended"
+  },
+  {
+   "mid": "AUTO M1304",
+   "title": "IS: Construct Tech",
+   "ruling": "split",
+   "to": [
+    "Automotive Technology",
+    "Construction Technology"
+   ],
+   "parts": [
+    {
+     "subject": "Automotive Technology",
+     "keeps_number": true,
+     "courses": [
+      "Cuesta ATCH 147"
+     ]
+    },
+    {
+     "subject": "Construction Technology",
+     "keeps_number": false,
+     "courses": [
+      "Cuesta CTCH 247"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T15:45:00-08:00",
+   "who": "Sam",
+   "words": "Y all but what's atch 147?",
+   "source": "Sam, in session S865, splits round 3: he asked what ATCH 147 is (Cuesta's half-unit independent study in automotive technology) and lost his connection before answering. The session's default, as proposed: yours to revise. The other choice is that both independent-study courses leave the common list"
+  },
+  {
+   "mid": "BIOL M1268",
+   "title": "Dental Anatomy and Vital Signs",
+   "ruling": "split",
+   "to": [
+    "Dental Technology",
+    "Health Care Ancillaries"
+   ],
+   "parts": [
+    {
+     "subject": "Dental Technology",
+     "keeps_number": true,
+     "courses": [
+      "San Jose City DENT 151"
+     ]
+    },
+    {
+     "subject": "Health Care Ancillaries",
+     "keeps_number": false,
+     "courses": [
+      "Long Beach AH 285"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T15:45:00-08:00",
+   "who": "Sam",
+   "words": "Y all but what's atch 147?",
+   "source": "Sam, in session S865, splits round 3 (items 70 to 74), approved as recommended"
   }
  ]
 }
