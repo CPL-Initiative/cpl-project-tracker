@@ -52,7 +52,9 @@ THE RULES, each the repo's own and never restated:
 
 FAIL SOFT. A read that fails writes {"state": "failed", "error_class", "http_status", "error"} and exits 0; the
 builder then keeps the previous committed block and records the attempt (last_attempt), so the page shows the older
-read_at. The class comes from the fixed ERROR_CLASSES, never an exception's text, which can carry the request's
+read_at. A read that fails as "upstream 5xx" or "timeout" is tried again first, after 60 and then 240
+seconds (RETRY_WAITS), so one passing database fault after a load never holds the page at the older counts; every
+other class is recorded at once. The class comes from the fixed ERROR_CLASSES, never an exception's text, which can carry the request's
 headers (the review of #3232, finding 1). The key is stripped when read and refused, by class alone, if it still
 holds whitespace or a control character; the export refuses to write anything that holds the key or a SCRUB_RUN-
 character run of it, and the live-counts job runs --scrub over out/ before its upload (a hit deletes the file). For
@@ -74,6 +76,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 
@@ -606,12 +609,35 @@ def scrub(paths: list[str], key: str | None, public: tuple | list | None = None)
     return hits
 
 
-def export(src, resolve, run_id: str | None) -> dict:
-    at = iso_now()
-    try:
-        r = read(src, resolve)
-    except (Exception, SystemExit) as e:   # the dated reads' pager stops with SystemExit when a count moves
-        return failed(at, run_id, *error_class(e))
+# A read that meets a passing database fault is tried again (hunt-courses-census-live-read-500-after-load-s847n). On
+# 2026-12-20 the one read after Glendale's load got HTTP 500 (run 50595813290); the run kept the older counts and
+# nothing tried again until the daily run, so the Commons read Glendale as SLOs on 0 of 1,004 courses for seven
+# hours. Only these two classes are tried again: every other class (unauthorized, bad header, a moved count, a short
+# read) answers the same way a minute later. The waits are the seconds before the second and third tries.
+RETRY_CLASSES = ("upstream 5xx", "timeout")
+RETRY_WAITS = (60, 240)
+
+
+def export(src, resolve, run_id: str | None, waits=RETRY_WAITS, sleep=time.sleep) -> dict:
+    tries = 0
+    while True:
+        at = iso_now()
+        tries += 1
+        src.log = []           # each try counts its own reads
+        try:
+            r = read(src, resolve)
+            break
+        except (Exception, SystemExit) as e:   # the dated reads' pager stops with SystemExit when a count moves
+            cls, status = error_class(e)
+            if cls in RETRY_CLASSES and tries <= len(waits):
+                print("::warning::the live counts read failed (%s%s), try %d of %d; trying again in %d seconds"
+                      % (cls, " HTTP %d" % status if isinstance(status, int) else "", tries, len(waits) + 1,
+                         waits[tries - 1]))
+                sleep(waits[tries - 1])
+                continue
+            return failed(at, run_id, cls, status)
+    if tries > 1:
+        print("the live counts read on try %d" % tries)
     return {"schema": SCHEMA, "basis": "live", "state": "read", "read_at": at, "run_id": run_id,
             "source": "kb/_commons_data_live.py in the live-counts job of harvest-gap-census.yml (the live-counts environment)",
             "tables": TABLES, "rule": RULE, "reads": {"counts": sum(1 for m, *_ in src.log if m == "count"),
