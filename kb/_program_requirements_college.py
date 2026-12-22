@@ -3891,11 +3891,28 @@ def el_index_links(reader, step: dict, catalog: str, host: str, cache: dict,
                  "areas_failed": area_failed, "index_programs": len(out)}
 
 
-def el_pages_fast(reader, start: str, report: dict, procedure=None, cache: dict | None = None) -> list[dict]:
+def el_pin_slugs(pins: dict[str, dict] | None, start: str) -> list[str]:
+    """The program slugs the college's site_pages pins name in the catalog being read, each once, in control-number
+    order. A pin on another host or another catalog (an older edition) names none: a pin is read in the catalog
+    being read alone, as ac_site_pins() holds for Acalog."""
+    host, catalog = urllib.parse.urlparse(start).netloc.lower(), el_catalog(start)
+    out: list[str] = []
+    for _, pin in sorted((pins or {}).items()):
+        u = urllib.parse.urlparse((pin or {}).get("url") or "")
+        m = re.match(r"^/catalog/([^/,]+)/program[/,]([^/,?#]+)/?$", u.path or "", re.I)
+        if m and catalog and u.netloc.lower() == host and m.group(1) == catalog and m.group(2) not in out:
+            out.append(m.group(2))
+    return out
+
+
+def el_pages_fast(reader, start: str, report: dict, procedure=None, cache: dict | None = None,
+                  pins: dict[str, dict] | None = None) -> list[dict]:
     """The catalog's program pages from its own publish calls: the full call
     once for the menu, then the content call per program. An empty list sends
     capture() to the rendered read. A procedure record's program-index step
-    (el_index_step) adds the programs the college's own site links."""
+    (el_index_step) adds the programs the college's own site links, and pins
+    (the college's site_pages pins) adds each pinned page of this catalog that
+    none of those lists names, counted as pinned_pages."""
     errors: list = []
     catalog = el_catalog(start)
     shell = el_html(el_fetch(reader, el_publish_url(start, el_start_parts(start)), errors))
@@ -3934,6 +3951,16 @@ def el_pages_fast(reader, start: str, report: dict, procedure=None, cache: dict 
         report["elumen"].update(el_walk(reader, start, shell, catalog, slugs,
                                         set(hubs) | set(el_start_parts(start)), errors, seps))
     slugs = slugs[:MAX_PAGES]
+    # A pinned page the menu, the hubs and the index do not list is read by its own content call (S862n). Diablo
+    # Valley's capture 46520468806 listed 266 pages and none of seven pinned ones (31151 Plumbing among them), so
+    # each pin read "the pinned page was not read"; Los Medanos left six the same way. Each answers the content call
+    # (read 2026-12-22). It takes the separator the catalog's listed pages write, and is read past MAX_PAGES: a
+    # person named it.
+    if slugs and pins:
+        listed_sep = max(("/", ","), key=list(seps.values()).count)
+        extra = [s for s in el_pin_slugs(pins, start) if s not in seps]
+        take((s, listed_sep) for s in extra)
+        report["elumen"]["pinned_pages"] = len(extra)
     # pages_account(): listed beside answered, and the menu, department, hub and index calls that failed.
     report["elumen"].update(program_pages_listed=len(slugs), listing_failed=failed_calls(errors))
     pages = []
@@ -6438,10 +6465,20 @@ def site_pin_entries(college: str, item1: bool = True) -> dict[str, dict]:
     return {str(cn): pin for cn, pin in pins.items() if isinstance(pin, dict) and pin.get("url")}
 
 
+# An eLumen catalog writes a program's page as program/<slug> or program,<slug> (Diablo Valley; EL_PROGRAM_PATH),
+# and both forms open one page. A pin written program/<slug> never met the page the capture read as program,<slug>:
+# Diablo Valley 12143's pin read "the pinned page was not read" while 15839 held that page (capture 46520468806).
+EL_PIN_SEP = re.compile(r"^(/catalog/[^/,]+/program),(?=[^/,]+$)", re.I)
+
+
 def _page_key(url: str | None) -> str:
-    """An address as a pin compares it: the host in lower case, no fragment, no trailing slash."""
+    """An address as a pin compares it: the host in lower case, no fragment, no trailing slash, and an eLumen
+    program page in one form (program/<slug>) whichever separator its catalog writes."""
     u = urllib.parse.urlparse(url or "")
-    return "%s://%s%s%s" % (u.scheme, (u.hostname or "").lower(), u.path.rstrip("/"), "?" + u.query if u.query else "")
+    host, path = (u.hostname or "").lower(), u.path.rstrip("/")
+    if host.endswith(".elumenapp.com"):
+        path = EL_PIN_SEP.sub(r"\1/", path)
+    return "%s://%s%s%s" % (u.scheme, host, path, "?" + u.query if u.query else "")
 
 
 # A page title that opens with the site's name and a dash ("Crafton Hills College - Teacher Certificate of
@@ -7054,13 +7091,14 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
             print("%s: %d programs (%d with a course list), %d curriQunet program pages, %.1f s between loads"
                   % (college, len(programs), report["with_closed_list"], len(pages), delay / 1000), flush=True)
         elif platform == "elumen":
-            urls, pages = [], el_pages_fast(reader, start, report, reg.get("procedure"), cache)
+            # A site_pages pin on an eLumen catalog (S721): the publish calls read every page the menu lists and
+            # each pinned page of this catalog beside them (S862n), so a pin is refused as not read only where its
+            # page did not answer or sits in another catalog; the rendered road queues it.
+            site_pins = site_pin_entries(college)
+            urls, pages = [], el_pages_fast(reader, start, report, reg.get("procedure"), cache, site_pins)
             if not pages:
                 # The publish calls gave no program: read the menu's pages rendered.
                 urls = el_pages(reader, start, cache, report)
-            # A site_pages pin on an eLumen catalog (S721): the publish calls read every page the menu lists, so a
-            # pin binds on a page among them and is refused as not read otherwise; the rendered road queues it.
-            site_pins = site_pin_entries(college)
             if urls:
                 urls += [pin["url"] for _, pin in sorted(site_pins.items()) if pin["url"] not in urls]
             print("%s: %d programs (%d with a course list), %d eLumen program pages (%s), %.1f s between loads"
