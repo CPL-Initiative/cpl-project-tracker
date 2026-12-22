@@ -1,7 +1,7 @@
 ---
 title: "Repo size — what lives in the tree, what lives in the bucket, and the limits — lane state"
 created: 2026-11-18
-updated: 2026-12-11
+updated: 2026-12-22
 tags: [reference, roadmap-lane, repo-size, receipts, infrastructure]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -45,6 +45,11 @@ make sure we don't allow to go beyond a limit."* and *"As cto you can restructur
   its index entry is written; a same-day rewrite of the newest report is stored beside the first (`supersedes`). It is
   time-boxed and can never fail the daily run. `kb/row_audit/latest.json` stays committed. The daily commit stages the
   removals and the entries in two `git add` commands, because a pathspec that matches nothing fails its whole command.
+
+- **Fixed S863 (2026-12-22): three reports blocked the daily move.** The bucket held other bytes under the names of
+  2026-11-24, 2026-12-02 and 2026-12-09, with no index entry in the tree, so the prune refused them every day and they
+  spent all three daily uploads; the tree reached 2,000.6 MB. Such a report is now stored beside the older object, which
+  the entry lists. `receipt-slim.yml` (`mode=apply`) clears a backlog in one run.
 
 ## How a stored file comes back
 

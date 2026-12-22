@@ -129,6 +129,25 @@ with open(os.path.join(folder, days(3)[0]), "a") as f:
 res = quiet(P.prune, folder, storage=store, index_path=index)
 check("an older report whose bytes changed still stays", days(3)[0] in res["stayed"], res)
 
+# 3c. A report with no entry whose name the bucket holds with other bytes (a run stored it, its entry never
+#     reached main, a second run rewrote it) is stored beside the old object (S863). Three such reports, oldest
+#     first, once spent the whole daily upload limit every day, so nothing behind them left the tree.
+folder, index = fixture(5)
+store = FakeStore()
+stuck = days(5)[:3]
+for name in stuck:
+    store.objects["row_audit/row_audit_" + name] = b"an earlier run's bytes\n"
+res = quiet(P.prune, folder, storage=store, index_path=index, max_store=3)
+ents = [RS.read_entry("row_audit_" + n, index) for n in stuck]
+check("reports the bucket holds with other bytes and no entry leave the tree", sorted(res["removed"]) == stuck, res)
+check("each such entry is sound, names this file's bytes and lists what it supersedes",
+      all(e and not RS.entry_problems(e) and RS.sha256_bytes(store.objects[e["object"]]) == e["sha256"]
+          and [x["object"] for x in e["supersedes"]] == ["row_audit/" + e["name"]] for e in ents), ents)
+check("the earlier bytes stay in the bucket",
+      all(store.objects["row_audit/row_audit_" + n] == b"an earlier run's bytes\n" for n in stuck))
+res = quiet(P.prune, folder, storage=store, index_path=index, max_store=3)
+check("the next run reaches the reports behind them", sorted(res["removed"]) == days(5)[3:], res)
+
 # 4. The daily run's limits: at most --max-store uploads, and an entry for each.
 folder, index = fixture(20)
 res = quiet(P.prune, folder, storage=FakeStore(), index_path=index, max_store=2)
