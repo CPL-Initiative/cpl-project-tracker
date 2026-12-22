@@ -6993,14 +6993,15 @@
     "College of San Mateo: FITN 201.1 to 201.4 are four outline links; the Dec 10 index keeps the first under FITN 201",
     "Irvine Valley: ACCT 112.1 and 112.2 sit under ACCT 112 on saddleback.curriqunet.com"
    ],
-   "recheck_on": "2026-12-22",
+   "recheck_on": "2026-12-23",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 39,
     "what": "courses"
    },
    "from": "S852, the 09:12Z firing of 2026-12-21",
-   "leaves_when": "The index keeps each course's printed number so a decimal number is its own code (with a test and a second reader), a fresh Victor Valley index and a new-only reread load the 25 folded codes and the 14 indexed codes no record names, and the 86 codes the index does not hold are checked against that fresh index."
+   "leaves_when": "The index keeps each course's printed number so a decimal number is its own code (with a test and a second reader), a fresh Victor Valley index and a new-only reread load the 25 folded codes and the 14 indexed codes no record names, and the 86 codes the index does not hold are checked against that fresh index.",
+   "recheck_note": "S860, 2026-12-22: index run 50931905814 keeps decimal codes (1,299 Active codes; 845 of 956 record codes hold an outline). AUTO 79.1 and 79.2 are their own codes, AUTO 079.0 is a third course, and the Active list holds no AUTO 79.3. Owed: the new-only reread (41 courses, index_50931905814.json) in the Dec 23 UTC full-read slot, its load, and the check of the codes the index does not hold (111)."
   },
   {
    "area": "courses",
