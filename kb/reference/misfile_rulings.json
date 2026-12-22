@@ -1,5 +1,5 @@
 {
- "_what": "Sam's rulings on the common courses that may sit under the wrong common subject (the Priority List job misfile; kb/reference/misfile_held.json is the inventory). One row per course: move it to the subject named, split it between the subjects named, keep it where it is, or keep it and also list it under a second subject (crosslist). A ruling moves nothing: it waits for the next re-mint, run under docs/coursecontrolnumber_remint.md, and the course leaves the job's count meanwhile. A later ruling in the Courses List (kb_curation field ccr_procedure_request, whose value names the mid) wins over this file. An unsure or a skip is not a ruling. Row shape: mid, title, ruling (move, split, keep or crosslist), to (a common subject for a move or a crosslist, a list of them for a split, null for a keep), date (Pacific, YYYY-MM-DD), at (ISO with offset), who (Sam), words (his answer, verbatim), source. Times are America/Los_Angeles.",
+ "_what": "Sam's rulings on the common courses that may sit under the wrong common subject (the Priority List job misfile; kb/reference/misfile_held.json is the inventory). One row per course: move it to the subject named, split it between the subjects named, keep it where it is, or keep it and also list it under one or more other subjects (crosslist). A ruling moves nothing: it waits for the next re-mint, run under docs/coursecontrolnumber_remint.md, and the course leaves the job's count meanwhile. A later ruling in the Courses List (kb_curation field ccr_procedure_request, whose value names the mid) wins over this file. An unsure or a skip is not a ruling. Row shape: mid, title, ruling (move, split, keep or crosslist), to (a common subject for a move, a list of them for a split or a crosslist, null for a keep), date (Pacific, YYYY-MM-DD), at (ISO with offset), who (Sam), words (his answer, verbatim), source. Times are America/Los_Angeles.",
  "schema": 1,
  "rulings": [
   {
@@ -331,6 +331,119 @@
    "who": "Sam",
    "words": "Y all",
    "source": "Sam, in session S864, lightning round 3, approving all ten as recommended"
+  },
+  {
+   "mid": "COMM M1105",
+   "title": "Speech-Language-Hearing Assistance",
+   "ruling": "move",
+   "to": "Speech Language Pathology: Disabled Student Programs and Services",
+   "date": "2026-12-22",
+   "at": "2026-12-22T12:11:29-08:00",
+   "who": "Sam",
+   "words": "Y all but 9 primary anthro, 2ndary native; and ethnic studies",
+   "source": "Sam, in session S864, lightning round 4, as recommended"
+  },
+  {
+   "mid": "ENGL M1095",
+   "title": "Computer Augmented Design Techniques 1",
+   "ruling": "move",
+   "to": "Drafting/CADD",
+   "date": "2026-12-22",
+   "at": "2026-12-22T12:11:29-08:00",
+   "who": "Sam",
+   "words": "Y all but 9 primary anthro, 2ndary native; and ethnic studies",
+   "source": "Sam, in session S864, lightning round 4, as recommended"
+  },
+  {
+   "mid": "BUSI M1475",
+   "title": "Shorthand Speed Building and Transcription",
+   "ruling": "move",
+   "to": "Office Technologies",
+   "date": "2026-12-22",
+   "at": "2026-12-22T12:11:29-08:00",
+   "who": "Sam",
+   "words": "Y all but 9 primary anthro, 2ndary native; and ethnic studies",
+   "source": "Sam, in session S864, lightning round 4, as recommended"
+  },
+  {
+   "mid": "COMM M9002",
+   "title": "Content Management Basics",
+   "ruling": "move",
+   "to": "Computer Information Systems",
+   "date": "2026-12-22",
+   "at": "2026-12-22T12:11:29-08:00",
+   "who": "Sam",
+   "words": "Y all but 9 primary anthro, 2ndary native; and ethnic studies",
+   "source": "Sam, in session S864, lightning round 4, as recommended"
+  },
+  {
+   "mid": "ELEC M9060",
+   "title": "Detailing for Reinforcing Iron",
+   "ruling": "move",
+   "to": "Construction Technology",
+   "date": "2026-12-22",
+   "at": "2026-12-22T12:11:29-08:00",
+   "who": "Sam",
+   "words": "Y all but 9 primary anthro, 2ndary native; and ethnic studies",
+   "source": "Sam, in session S864, lightning round 4, as recommended"
+  },
+  {
+   "mid": "FCSH M9022",
+   "title": "Air Brush Your Creative Design",
+   "ruling": "move",
+   "to": "Art",
+   "date": "2026-12-22",
+   "at": "2026-12-22T12:11:29-08:00",
+   "who": "Sam",
+   "words": "Y all but 9 primary anthro, 2ndary native; and ethnic studies",
+   "source": "Sam, in session S864, lightning round 4, as recommended"
+  },
+  {
+   "mid": "MULT M9026",
+   "title": "How to Use a Palm Os Pda",
+   "ruling": "move",
+   "to": "Computer Information Systems",
+   "date": "2026-12-22",
+   "at": "2026-12-22T12:11:29-08:00",
+   "who": "Sam",
+   "words": "Y all but 9 primary anthro, 2ndary native; and ethnic studies",
+   "source": "Sam, in session S864, lightning round 4, as recommended"
+  },
+  {
+   "mid": "SOCI M1064",
+   "title": "Introduction to Research Methods",
+   "ruling": "keep",
+   "to": null,
+   "date": "2026-12-22",
+   "at": "2026-12-22T12:11:29-08:00",
+   "who": "Sam",
+   "words": "Y all but 9 primary anthro, 2ndary native; and ethnic studies",
+   "source": "Sam, in session S864, lightning round 4, as recommended"
+  },
+  {
+   "mid": "ANTH M1015",
+   "title": "Honors: Introduction to Native American Studies",
+   "ruling": "crosslist",
+   "to": [
+    "Native American/American Indian Studies",
+    "Ethnic Studies"
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T12:11:29-08:00",
+   "who": "Sam",
+   "words": "Y all but 9 primary anthro, 2ndary native; and ethnic studies",
+   "source": "Sam, in session S864, lightning round 4, his own ruling in place of the recommendation"
+  },
+  {
+   "mid": "EDUC M9043",
+   "title": "Ocean Lifeguard Academy Orientation",
+   "ruling": "move",
+   "to": "Public Safety",
+   "date": "2026-12-22",
+   "at": "2026-12-22T12:11:29-08:00",
+   "who": "Sam",
+   "words": "Y all but 9 primary anthro, 2ndary native; and ethnic studies",
+   "source": "Sam, in session S864, lightning round 4, as recommended"
   }
  ]
 }
