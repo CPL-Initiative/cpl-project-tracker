@@ -776,6 +776,13 @@ step "Rebuild the Innovation Showcase pages" <<'STEP'
 python3 scripts/innovation_showcase/build.py || echo "::warning title=Showcase pages not rebuilt::scripts/innovation_showcase/build.py failed; the pages keep their previous figures and JS tests' --check reads them stale. Check the step log."
 STEP
 
+# The Adult Ed CPL Starting Points page's college noncredit block reads this run's statewide_data.js (MAP's exhibits),
+# so it is rebuilt here, after the refresh, or JS tests' freshness check turns main red every evening the exhibits
+# move (issue #5274, S861). cer-procedures.yml rebuilds it again beside the could-adopt lists. Committed files only.
+step "Rebuild the Adult Ed page's college noncredit block" <<'STEP'
+python3 kb/_build_adult_ed_noncredit_exam.py || echo "::warning title=Adult Ed noncredit not rebuilt::kb/_build_adult_ed_noncredit_exam.py failed; the page reads the previous block and JS tests' freshness check reads it stale. Check the step log."
+STEP
+
 step "Copy dashboard to index.html" <<'STEP'
 cp CPL_Dashboard.html index.html
 STEP

@@ -25,8 +25,8 @@ name: CER procedures
 # kb/exhibits_adoption.json, exhibits_review.json, exhibits_related.json and kb/status/commons.json
 # too (COBIx #3110 finding 7), so a refused push carries this run's files onto the new tip
 # (scripts/push_run_files.sh, S860), never a rebase; the 07:47 cron sits clear of the
-# daily ladder (06:17, 09:17, 12:17). This run alone commits library/adult-ed-cpl-starting-points/caep_core.json,
-# the Adult Ed page's could-adopt lists (S856).
+# daily ladder (06:17, 09:17, 12:17). The daily also commits library/adult-ed-cpl-starting-points/caep_core.json
+# (its college noncredit block, S861); this run alone builds that file's could-adopt lists (S856).
 
 on:
   schedule:

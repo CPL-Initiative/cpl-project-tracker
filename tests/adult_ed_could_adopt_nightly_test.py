@@ -30,5 +30,11 @@ nc = wf.find("python3 kb/_build_adult_ed_noncredit_exam.py")
 check("S857: the nightly run builds the page's college noncredit block (Sam, 2026-12-21)", nc > 0)
 check("S857: it runs before the commit that adds caep_core.json", 0 < nc < commit)
 check("S857: a failed noncredit build warns and lets the run go on", "::warning title=Adult Ed noncredit not rebuilt::" in wf)
-print("%d checks, %d failed" % (7, fails))
+daily = open(os.path.join(ROOT, "scripts", "daily_build.sh"), encoding="utf-8").read()
+stage = open(os.path.join(ROOT, ".github", "workflows", "daily-dashboard.yml"), encoding="utf-8").read()
+check("S861: the daily build rebuilds the noncredit block after its refresh steps (issue #5274)",
+      0 < daily.find('step "Build the Exhibits List') < daily.find("python3 kb/_build_adult_ed_noncredit_exam.py"))
+check("S861: the daily run commits caep_core.json",
+      "git add library/adult-ed-cpl-starting-points/caep_core.json" in stage)
+print("%d checks, %d failed" % (9, fails))
 sys.exit(1 if fails else 0)
