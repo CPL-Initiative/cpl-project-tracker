@@ -8,22 +8,22 @@ window.CPL_FUNDING_PERF = {
  "basis": "MAP View_StudentAggregatedValues_APIDataset — distinct students per college; Test students and test colleges excluded; P2 = transcribed CPL units >= 6, P3 = any transcribed CPL, PE = any eligible CPL units identified, PA = any APPLIED CPL units (the middle funnel rung: eligible -> applied -> transcribed; unlike eligible it does not carry the ACE/JST skill-level duplication, and unlike eligible it is an action the college took), PP = portal-origin (Potential Student = Yes) with any transcribed CPL (the CPL Student Portal / Landing Page metric; small & mostly test until launch), PPA = APPLIED units among those same portal-origin students — the measure the Access metric asks for, and NOT a subset of PA: pe/pa/p2/p3 all EXCLUDE Potential Student = Yes, so PA and PPA describe disjoint cohorts (per MAP). PAC/PTC = APPLIED/TRANSCRIBED units for students whose Counselor step is checked (Counselor_Verified), both cohorts; present only when the pull carries that column. NC_PE/NC_PA/NC_PT = the same three rungs among students whose LocID2 resolves to a known noncredit origin (present only when the pull carries LocID2; see the `origination` block for the per-origin scoped cuts). *_u keys are UNIT sums over exactly the same students as their count (first row per college+student, matching the count dedupe); statewide unit sums are the plain sum of the per-college sums, NOT sid-deduped, because units are awarded per college",
  "suppress_below": 10,
  "statewide": {
-  "pe": 58161,
-  "pa": 52570,
-  "ppa": 126,
-  "p2": 6897,
-  "p3": 23590,
+  "pe": 58200,
+  "pa": 52559,
+  "ppa": 127,
+  "p2": 6887,
+  "p3": 23594,
   "pp": 7,
   "ppe": 138,
   "pac": 10991,
-  "ptc": 10266,
-  "pe_u": 1792724.75,
-  "pa_u": 317742.7,
-  "ppa_u": 805.0,
-  "ppe_u": 7614.0,
-  "pac_u": 94597.2,
-  "ptc_u": 87950.45,
-  "p3_u": 153886.15,
+  "ptc": 10265,
+  "pe_u": 1793177.2,
+  "pa_u": 315255.9,
+  "ppa_u": 819.0,
+  "ppe_u": 7626.0,
+  "pac_u": 94233.7,
+  "ptc_u": 87910.95,
+  "p3_u": 153815.65,
   "pp_u": 78.5,
   "nc_exh": 546,
   "nc_course": 0,
@@ -83,10 +83,10 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "American River": {
-   "pe": 233,
-   "pe_u": 13416.0,
-   "pa": 233,
-   "pa_u": 699.0,
+   "pe": 235,
+   "pe_u": 13567.0,
+   "pa": 235,
+   "pa_u": 705.0,
    "ppa": 0,
    "ppa_u": 0.0,
    "p2": 0,
@@ -132,12 +132,12 @@ window.CPL_FUNDING_PERF = {
   },
   "Bakersfield": {
    "pe": 670,
-   "pe_u": 28709.0,
+   "pe_u": 28707.5,
    "pa": 660,
-   "pa_u": 9297.5,
+   "pa_u": 9276.5,
    "ppa": null,
    "ppa_suppressed": true,
-   "ppa_u": 95.0,
+   "ppa_u": 100.0,
    "p2": 77,
    "p3": 79,
    "p3_u": 1358.5,
@@ -145,9 +145,9 @@ window.CPL_FUNDING_PERF = {
    "pp_u": 0.0,
    "ppe": null,
    "ppe_suppressed": true,
-   "ppe_u": 339.0,
+   "ppe_u": 344.0,
    "pac": 245,
-   "pac_u": 3287.5,
+   "pac_u": 3278.5,
    "ptc": 79,
    "ptc_u": 1358.5,
    "nc_exh": 13,
@@ -233,22 +233,22 @@ window.CPL_FUNDING_PERF = {
   },
   "Cabrillo": {
    "pe": 2195,
-   "pe_u": 18267.5,
+   "pe_u": 18283.5,
    "pa": 2190,
-   "pa_u": 10353.75,
+   "pa_u": 10344.75,
    "ppa": 0,
    "ppa_u": 0.0,
    "p2": 311,
    "p3": 1811,
-   "p3_u": 7587.5,
+   "p3_u": 7578.0,
    "pp": 0,
    "pp_u": 0.0,
    "ppe": 0,
    "ppe_u": 0.0,
    "pac": 2032,
-   "pac_u": 9318.25,
+   "pac_u": 9308.25,
    "ptc": 1811,
-   "ptc_u": 7587.5,
+   "ptc_u": 7578.0,
    "nc_exh": 100,
    "nc_course": 0,
    "nc_cdcp": 166,
@@ -383,10 +383,10 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Chaffey": {
-   "pe": 4111,
-   "pe_u": 53132.0,
-   "pa": 4106,
-   "pa_u": 34387.5,
+   "pe": 4112,
+   "pe_u": 53125.0,
+   "pa": 4108,
+   "pa_u": 34393.5,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 15.0,
@@ -398,8 +398,8 @@ window.CPL_FUNDING_PERF = {
    "ppe": null,
    "ppe_suppressed": true,
    "ppe_u": 91.0,
-   "pac": 3664,
-   "pac_u": 30606.5,
+   "pac": 3665,
+   "pac_u": 30609.5,
    "ptc": 3660,
    "ptc_u": 30587.5,
    "nc_exh": 5,
@@ -488,7 +488,7 @@ window.CPL_FUNDING_PERF = {
    "pe": 37,
    "pe_u": 2068.5,
    "pa": 36,
-   "pa_u": 280.5,
+   "pa_u": 277.5,
    "ppa": 0,
    "ppa_u": 0.0,
    "p2": 0,
@@ -637,7 +637,7 @@ window.CPL_FUNDING_PERF = {
   },
   "Cuyamaca": {
    "pe": 157,
-   "pe_u": 10566.0,
+   "pe_u": 10564.0,
    "pa": 0,
    "pa_u": 0.0,
    "ppa": 0,
@@ -713,10 +713,10 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Desert": {
-   "pe": 476,
-   "pe_u": 18933.5,
-   "pa": 476,
-   "pa_u": 2822.5,
+   "pe": 482,
+   "pe_u": 19169.5,
+   "pa": 482,
+   "pa_u": 2846.5,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 4.0,
@@ -821,10 +821,10 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Evergreen Valley": {
-   "pe": 137,
-   "pe_u": 6857.5,
-   "pa": 136,
-   "pa_u": 957.5,
+   "pe": 134,
+   "pe_u": 6293.5,
+   "pa": 105,
+   "pa_u": 399.5,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 6.0,
@@ -946,8 +946,8 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Gavilan": {
-   "pe": 177,
-   "pe_u": 6464.5,
+   "pe": 204,
+   "pe_u": 7612.5,
    "pa": 0,
    "pa_u": 0.0,
    "ppa": 0,
@@ -971,7 +971,7 @@ window.CPL_FUNDING_PERF = {
   },
   "Glendale": {
    "pe": 231,
-   "pe_u": 10209.5,
+   "pe_u": 10203.5,
    "pa": 231,
    "pa_u": 1651.5,
    "ppa": 0,
@@ -1296,10 +1296,10 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Laney": {
-   "pe": 82,
-   "pe_u": 3439.0,
-   "pa": 82,
-   "pa_u": 492.0,
+   "pe": 83,
+   "pe_u": 3733.0,
+   "pa": 83,
+   "pa_u": 786.0,
    "ppa": 0,
    "ppa_u": 0.0,
    "p2": 0,
@@ -1321,9 +1321,9 @@ window.CPL_FUNDING_PERF = {
   },
   "Las Positas": {
    "pe": 171,
-   "pe_u": 8877.0,
+   "pe_u": 8872.0,
    "pa": 171,
-   "pa_u": 1050.0,
+   "pa_u": 1044.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 18.0,
@@ -1376,7 +1376,7 @@ window.CPL_FUNDING_PERF = {
    "pa_u": 6147.5,
    "ppa": null,
    "ppa_suppressed": true,
-   "ppa_u": 53.0,
+   "ppa_u": 56.0,
    "p2": 0,
    "p3": 0,
    "p3_u": 0.0,
@@ -1384,7 +1384,7 @@ window.CPL_FUNDING_PERF = {
    "pp_u": 0.0,
    "ppe": null,
    "ppe_suppressed": true,
-   "ppe_u": 428.0,
+   "ppe_u": 431.0,
    "pac": 0,
    "pac_u": 0.0,
    "ptc": 0,
@@ -1397,9 +1397,9 @@ window.CPL_FUNDING_PERF = {
   },
   "Los Medanos": {
    "pe": 254,
-   "pe_u": 10295.0,
-   "pa": 28,
-   "pa_u": 99.0,
+   "pe_u": 10279.0,
+   "pa": 24,
+   "pa_u": 86.0,
    "ppa": 0,
    "ppa_u": 0.0,
    "p2": null,
@@ -1425,7 +1425,7 @@ window.CPL_FUNDING_PERF = {
   },
   "Madera": {
    "pe": 51,
-   "pe_u": 2038.0,
+   "pe_u": 2039.25,
    "pa": 51,
    "pa_u": 210.0,
    "ppa": null,
@@ -1507,10 +1507,10 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Merritt": {
-   "pe": 65,
-   "pe_u": 3106.0,
-   "pa": 65,
-   "pa_u": 586.0,
+   "pe": 67,
+   "pe_u": 3145.0,
+   "pa": 67,
+   "pa_u": 667.0,
    "ppa": 0,
    "ppa_u": 0.0,
    "p2": 0,
@@ -1560,9 +1560,9 @@ window.CPL_FUNDING_PERF = {
   },
   "Mission": {
    "pe": 176,
-   "pe_u": 8218.0,
-   "pa": 176,
-   "pa_u": 1575.0,
+   "pe_u": 8212.0,
+   "pa": 175,
+   "pa_u": 1569.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 6.0,
@@ -1570,7 +1570,7 @@ window.CPL_FUNDING_PERF = {
    "p2_suppressed": true,
    "p3": null,
    "p3_suppressed": true,
-   "p3_u": 12.0,
+   "p3_u": 6.0,
    "pp": 0,
    "pp_u": 0.0,
    "ppe": null,
@@ -1590,15 +1590,15 @@ window.CPL_FUNDING_PERF = {
   },
   "Modesto": {
    "pe": 424,
-   "pe_u": 9834.0,
+   "pe_u": 9817.0,
    "pa": 412,
-   "pa_u": 2755.0,
+   "pa_u": 2738.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 19.5,
-   "p2": 90,
+   "p2": 88,
    "p3": 232,
-   "p3_u": 1730.5,
+   "p3_u": 1713.5,
    "pp": null,
    "pp_suppressed": true,
    "pp_u": 8.5,
@@ -1606,9 +1606,9 @@ window.CPL_FUNDING_PERF = {
    "ppe_suppressed": true,
    "ppe_u": 19.5,
    "pac": 239,
-   "pac_u": 1807.5,
+   "pac_u": 1790.5,
    "ptc": 233,
-   "ptc_u": 1739.0,
+   "ptc_u": 1722.0,
    "nc_exh": 0,
    "nc_course": 0,
    "nc_cdcp": 37,
@@ -1668,16 +1668,16 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Moreno Valley": {
-   "pe": 2601,
-   "pe_u": 57325.0,
-   "pa": 2275,
-   "pa_u": 13941.0,
+   "pe": 2602,
+   "pe_u": 57339.0,
+   "pa": 2276,
+   "pa_u": 13947.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 58.5,
-   "p2": 533,
-   "p3": 2196,
-   "p3_u": 13208.5,
+   "p2": 535,
+   "p3": 2201,
+   "p3_u": 13235.5,
    "pp": null,
    "pp_suppressed": true,
    "pp_u": 38.5,
@@ -1770,9 +1770,9 @@ window.CPL_FUNDING_PERF = {
   },
   "Norco College": {
    "pe": 898,
-   "pe_u": 29653.0,
+   "pe_u": 29638.5,
    "pa": 897,
-   "pa_u": 8165.5,
+   "pa_u": 7875.0,
    "ppa": 12,
    "ppa_u": 73.0,
    "p2": 153,
@@ -1783,7 +1783,7 @@ window.CPL_FUNDING_PERF = {
    "ppe": 12,
    "ppe_u": 585.0,
    "pac": 409,
-   "pac_u": 4796.5,
+   "pac_u": 4506.0,
    "ptc": 302,
    "ptc_u": 3249.0,
    "nc_exh": 6,
@@ -2020,15 +2020,15 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Riverside": {
-   "pe": 1162,
-   "pe_u": 50770.0,
-   "pa": 1130,
-   "pa_u": 5840.0,
+   "pe": 1163,
+   "pe_u": 50798.0,
+   "pa": 1131,
+   "pa_u": 5782.0,
    "ppa": 0,
    "ppa_u": 0.0,
-   "p2": 23,
-   "p3": 995,
-   "p3_u": 4906.0,
+   "p2": 15,
+   "p3": 996,
+   "p3_u": 4854.0,
    "pp": 0,
    "pp_u": 0.0,
    "ppe": null,
@@ -2097,7 +2097,7 @@ window.CPL_FUNDING_PERF = {
   },
   "San Bernardino": {
    "pe": 325,
-   "pe_u": 9763.0,
+   "pe_u": 9765.0,
    "pa": 319,
    "pa_u": 2720.0,
    "ppa": 0,
@@ -2198,26 +2198,26 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "San Francisco": {
-   "pe": 1944,
-   "pe_u": 87150.0,
-   "pa": 1942,
-   "pa_u": 15012.0,
+   "pe": 1945,
+   "pe_u": 86271.5,
+   "pa": 1943,
+   "pa_u": 13069.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 10.5,
-   "p2": 18,
-   "p3": 35,
-   "p3_u": 249.0,
+   "p2": 17,
+   "p3": 34,
+   "p3_u": 236.0,
    "pp": null,
    "pp_suppressed": true,
    "pp_u": 10.5,
    "ppe": null,
    "ppe_suppressed": true,
    "ppe_u": 29.5,
-   "pac": 69,
-   "pac_u": 607.0,
-   "ptc": 35,
-   "ptc_u": 249.0,
+   "pac": 68,
+   "pac_u": 567.0,
+   "ptc": 34,
+   "ptc_u": 236.0,
    "nc_exh": 4,
    "nc_course": 0,
    "nc_cdcp": 141,
@@ -2251,12 +2251,12 @@ window.CPL_FUNDING_PERF = {
   },
   "San Jose City": {
    "pe": 258,
-   "pe_u": 6718.0,
-   "pa": 249,
-   "pa_u": 1238.0,
+   "pe_u": 6749.0,
+   "pa": 258,
+   "pa_u": 1277.0,
    "ppa": null,
    "ppa_suppressed": true,
-   "ppa_u": 6.0,
+   "ppa_u": 12.0,
    "p2": 22,
    "p3": 142,
    "p3_u": 581.0,
@@ -2264,7 +2264,7 @@ window.CPL_FUNDING_PERF = {
    "pp_u": 0.0,
    "ppe": null,
    "ppe_suppressed": true,
-   "ppe_u": 187.0,
+   "ppe_u": 191.0,
    "pac": 142,
    "pac_u": 581.0,
    "ptc": 142,
@@ -2303,9 +2303,9 @@ window.CPL_FUNDING_PERF = {
   },
   "Santa Ana": {
    "pe": 573,
-   "pe_u": 17780.3,
+   "pe_u": 17771.0,
    "pa": 567,
-   "pa_u": 2490.0,
+   "pa_u": 2480.7,
    "ppa": 12,
    "ppa_u": 47.0,
    "p2": 11,
@@ -2407,7 +2407,7 @@ window.CPL_FUNDING_PERF = {
    "pe": 962,
    "pe_u": 40884.0,
    "pa": 959,
-   "pa_u": 18061.0,
+   "pa_u": 18058.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 7.0,
@@ -2732,9 +2732,9 @@ window.CPL_FUNDING_PERF = {
   },
   "West LA": {
    "pe": 785,
-   "pe_u": 15483.0,
+   "pe_u": 15488.0,
    "pa": 785,
-   "pa_u": 9172.5,
+   "pa_u": 9166.5,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 38.5,
@@ -2785,7 +2785,7 @@ window.CPL_FUNDING_PERF = {
   },
   "Woodland": {
    "pe": 37,
-   "pe_u": 1079.0,
+   "pe_u": 1093.0,
    "pa": 37,
    "pa_u": 99.0,
    "ppa": 0,
@@ -2899,8 +2899,8 @@ window.CPL_FUNDING_PERF = {
   },
   "American River": {
    "Military": {
-    "pe": 233,
-    "pa": 233,
+    "pe": 235,
+    "pa": 235,
     "p3": 0
    }
   },
@@ -3136,8 +3136,8 @@ window.CPL_FUNDING_PERF = {
     "p3": 0
    },
    "Military": {
-    "pe": 434,
-    "pa": 431,
+    "pe": 435,
+    "pa": 433,
     "p3": 18
    },
    "Other": {
@@ -3345,8 +3345,8 @@ window.CPL_FUNDING_PERF = {
     "p3_suppressed": true
    },
    "Military": {
-    "pe": 423,
-    "pa": 423,
+    "pe": 429,
+    "pa": 429,
     "p3": 0
    },
    "Portfolio Review": {
@@ -3382,8 +3382,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Evergreen Valley": {
    "Military": {
-    "pe": 137,
-    "pa": 136,
+    "pe": 134,
+    "pa": 105,
     "p3": 0
    }
   },
@@ -3418,7 +3418,7 @@ window.CPL_FUNDING_PERF = {
   },
   "Gavilan": {
    "Military": {
-    "pe": 177,
+    "pe": 204,
     "pa": 0,
     "p3": 0
    }
@@ -3584,8 +3584,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Laney": {
    "Military": {
-    "pe": 82,
-    "pa": 82,
+    "pe": 83,
+    "pa": 83,
     "p3": 0
    }
   },
@@ -3738,7 +3738,7 @@ window.CPL_FUNDING_PERF = {
   "Mission": {
    "Military": {
     "pe": 176,
-    "pa": 176,
+    "pa": 175,
     "p3": null,
     "p3_suppressed": true
    }
@@ -3980,9 +3980,9 @@ window.CPL_FUNDING_PERF = {
     "p3_suppressed": true
    },
    "Military": {
-    "pe": 1079,
-    "pa": 1079,
-    "p3": 1018
+    "pe": 1080,
+    "pa": 1080,
+    "p3": 1023
    },
    "Standardized Assessment": {
     "pe": 270,
@@ -4209,9 +4209,9 @@ window.CPL_FUNDING_PERF = {
     "p3_suppressed": true
    },
    "Military": {
-    "pe": 1138,
-    "pa": 1106,
-    "p3": 971
+    "pe": 1139,
+    "pa": 1107,
+    "p3": 972
    }
   },
   "Sacramento City": {
@@ -4411,8 +4411,8 @@ window.CPL_FUNDING_PERF = {
     "p3_suppressed": true
    },
    "Military": {
-    "pe": 1911,
-    "pa": 1910,
+    "pe": 1913,
+    "pa": 1912,
     "p3": 15
    },
    "Military | Standardized Assessment": {
@@ -4474,7 +4474,7 @@ window.CPL_FUNDING_PERF = {
    },
    "Military": {
     "pe": 116,
-    "pa": 107,
+    "pa": 116,
     "p3": 0
    },
    "Portfolio Review": {
@@ -4940,9 +4940,9 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Military": {
-   "pe": 34465,
-   "pa": 30656,
-   "p3": 3128
+   "pe": 34505,
+   "pa": 30646,
+   "p3": 3133
   },
   "Military | Other": {
    "pe": null,
@@ -4987,9 +4987,9 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Standardized Assessment": {
-   "pe": 5928,
-   "pa": 4570,
-   "p3": 4397
+   "pe": 5927,
+   "pa": 4569,
+   "p3": 4396
   }
  },
  "cpl_types_note": "Distinct-student counts per college per `CPL Type Description`, for the funnel rungs pe/pa/p3. COUNTS ONLY — no unit sums, because each source row carries the student's TOTAL credits rather than that type's portion, so a per-type unit sum would attribute the whole total to every type a student carries. A student holding two types counts once under each, so the types do NOT sum to the college's undifferentiated count. Batch Cx/AP/IB uploads arrive already-transcribed by construction (students already in the college SIS, surfaced in MAP), so read p3 by type before treating a transcribed figure as lifecycle work.",
@@ -4997,29 +4997,29 @@ window.CPL_FUNDING_PERF = {
   "source": "View_CreditDistributionByCollege_APIDataset",
   "note": "MAP's own per-college totals, which include Test/Potential rows we exclude — so a small positive gap is expected. A ratio near 2.0 would mean our per-student rows are partitions, not repeats, and the first-seen reducer is dropping units.",
   "ours": {
-   "pe_u": 1792724.75,
-   "pa_u": 317742.7,
-   "p3_u": 153886.15
+   "pe_u": 1793177.2,
+   "pa_u": 315255.9,
+   "p3_u": 153815.65
   },
   "map": {
-   "pe_u": 1800338.75,
-   "pa_u": 318547.7,
-   "p3_u": 153964.65
+   "pe_u": 1800803.2,
+   "pa_u": 316074.9,
+   "p3_u": 153894.15
   },
   "ratio": {
-   "pe_u": 1.0042,
-   "pa_u": 1.0025,
+   "pe_u": 1.0043,
+   "pa_u": 1.0026,
    "p3_u": 1.0005
   }
  },
  "vet_star": {
+  "Santiago Canyon": true,
   "Chaffey": true,
   "LA Pierce": true,
-  "Santiago Canyon": true,
-  "San Francisco": true,
-  "San Diego Mesa": true,
-  "San Diego City": true,
   "Moreno Valley": true,
+  "San Diego Mesa": true,
+  "San Francisco": true,
+  "San Diego City": true,
   "Merced": true,
   "San Diego Miramar": true,
   "Bakersfield": true,
@@ -5058,35 +5058,35 @@ window.CPL_FUNDING_PERF = {
   "Clovis": true,
   "Shasta": true,
   "Antelope Valley": true,
+  "San Jose City": true,
   "Cerro Coso": true,
   "Fullerton": true,
-  "San Jose City": true,
   "Las Positas": true,
   "Ventura": true,
   "Victor Valley": true,
   "Golden West": true,
-  "Evergreen Valley": true,
   "LA Mission": true,
   "Napa": true,
   "Sequoias": false,
   "Citrus": true,
   "West Hills Lemoore": false,
   "Rio Hondo": false,
+  "Laney": true,
   "Pasadena": true,
-  "American River": false,
+  "American River": true,
   "Oxnard": true,
+  "Merritt": true,
   "Cerritos": true,
   "LA Harbor": true,
-  "Merritt": true,
   "Allan Hancock": false,
   "Diablo Valley": true,
   "San Mateo": true,
   "Reedley College": true,
-  "Laney": true,
   "West Valley": true,
   "Porterville": true,
   "Lassen": true,
   "Palo Verde": true,
+  "Evergreen Valley": true,
   "West Hills Coalinga": true,
   "Hartnell": true,
   "Skyline": true,
@@ -5099,9 +5099,9 @@ window.CPL_FUNDING_PERF = {
   "Alameda": true,
   "Compton": true,
   "Cuesta": true,
-  "Los Medanos": true,
   "Woodland": true,
   "Canada": false,
+  "Los Medanos": true,
   "Mendocino": false,
   "Chabot": false,
   "Moorpark": true,
@@ -5112,7 +5112,7 @@ window.CPL_FUNDING_PERF = {
   "MiraCosta": false,
   "Grossmont": true,
   "LA City": true,
-  "Gavilan": false,
+  "Gavilan": true,
   "Butte": false,
   "Cuyamaca": true,
   "Ohlone": true,
@@ -5126,13 +5126,18 @@ window.CPL_FUNDING_PERF = {
   "Imperial": false,
   "Marin": false,
   "Folsom Lake": false,
-  "Cosumnes River": false,
-  "Palomar": false
+  "Palomar": false,
+  "Cosumnes River": false
  },
  "vet_star_as_of": "2026-12-22",
  "vet_star_threshold": 0.75,
- "vet_star_n": 89,
+ "vet_star_n": 91,
  "vet_jst": {
+  "Santiago Canyon": {
+   "vets": 232,
+   "jst": 374,
+   "pct": 1.6121
+  },
   "Chaffey": {
    "vets": 207,
    "jst": 443,
@@ -5143,30 +5148,25 @@ window.CPL_FUNDING_PERF = {
    "jst": 221,
    "pct": 0.7727
   },
-  "Santiago Canyon": {
-   "vets": 232,
-   "jst": 374,
-   "pct": 1.6121
-  },
-  "San Francisco": {
-   "vets": 1326,
-   "jst": 1919,
-   "pct": 1.4472
+  "Moreno Valley": {
+   "vets": 938,
+   "jst": 1103,
+   "pct": 1.1759
   },
   "San Diego Mesa": {
    "vets": 1151,
    "jst": 1686,
    "pct": 1.4648
   },
+  "San Francisco": {
+   "vets": 1326,
+   "jst": 1921,
+   "pct": 1.4487
+  },
   "San Diego City": {
    "vets": 810,
    "jst": 1605,
    "pct": 1.9815
-  },
-  "Moreno Valley": {
-   "vets": 938,
-   "jst": 1103,
-   "pct": 1.1759
   },
   "Merced": {
    "vets": 231,
@@ -5200,8 +5200,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Riverside": {
    "vets": 1508,
-   "jst": 1141,
-   "pct": 0.7566
+   "jst": 1142,
+   "pct": 0.7573
   },
   "Long Beach": {
    "vets": 880,
@@ -5255,8 +5255,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Desert": {
    "vets": 264,
-   "jst": 431,
-   "pct": 1.6326
+   "jst": 437,
+   "pct": 1.6553
   },
   "Modesto": {
    "vets": 223,
@@ -5358,6 +5358,11 @@ window.CPL_FUNDING_PERF = {
    "jst": 285,
    "pct": 0.9965
   },
+  "San Jose City": {
+   "vets": 153,
+   "jst": 119,
+   "pct": 0.7778
+  },
   "Cerro Coso": {
    "vets": 158,
    "jst": 187,
@@ -5367,11 +5372,6 @@ window.CPL_FUNDING_PERF = {
    "vets": 306,
    "jst": 565,
    "pct": 1.8464
-  },
-  "San Jose City": {
-   "vets": 153,
-   "jst": 119,
-   "pct": 0.7778
   },
   "Las Positas": {
    "vets": 234,
@@ -5392,11 +5392,6 @@ window.CPL_FUNDING_PERF = {
    "vets": 227,
    "jst": 180,
    "pct": 0.793
-  },
-  "Evergreen Valley": {
-   "vets": 92,
-   "jst": 141,
-   "pct": 1.5326
   },
   "LA Mission": {
    "vets": 103,
@@ -5428,6 +5423,11 @@ window.CPL_FUNDING_PERF = {
    "jst": 134,
    "pct": 0.6601
   },
+  "Laney": {
+   "vets": 68,
+   "jst": 83,
+   "pct": 1.2206
+  },
   "Pasadena": {
    "vets": 428,
    "jst": 377,
@@ -5435,13 +5435,18 @@ window.CPL_FUNDING_PERF = {
   },
   "American River": {
    "vets": 311,
-   "jst": 233,
-   "pct": 0.7492
+   "jst": 236,
+   "pct": 0.7588
   },
   "Oxnard": {
    "vets": 149,
    "jst": 170,
    "pct": 1.1409
+  },
+  "Merritt": {
+   "vets": 39,
+   "jst": 64,
+   "pct": 1.641
   },
   "Cerritos": {
    "vets": 204,
@@ -5452,11 +5457,6 @@ window.CPL_FUNDING_PERF = {
    "vets": 114,
    "jst": 206,
    "pct": 1.807
-  },
-  "Merritt": {
-   "vets": 39,
-   "jst": 64,
-   "pct": 1.641
   },
   "Allan Hancock": {
    "vets": 403,
@@ -5478,11 +5478,6 @@ window.CPL_FUNDING_PERF = {
    "jst": 136,
    "pct": 1.36
   },
-  "Laney": {
-   "vets": 68,
-   "jst": 83,
-   "pct": 1.2206
-  },
   "West Valley": {
    "vets": 58,
    "jst": 75,
@@ -5502,6 +5497,11 @@ window.CPL_FUNDING_PERF = {
    "vets": 15,
    "jst": 12,
    "pct": 0.8
+  },
+  "Evergreen Valley": {
+   "vets": 92,
+   "jst": 141,
+   "pct": 1.5326
   },
   "West Hills Coalinga": {
    "vets": 26,
@@ -5563,11 +5563,6 @@ window.CPL_FUNDING_PERF = {
    "jst": 181,
    "pct": 0.8702
   },
-  "Los Medanos": {
-   "vets": 154,
-   "jst": 265,
-   "pct": 1.7208
-  },
   "Woodland": {
    "vets": 24,
    "jst": 36,
@@ -5577,6 +5572,11 @@ window.CPL_FUNDING_PERF = {
    "vets": 52,
    "jst": 30,
    "pct": 0.5769
+  },
+  "Los Medanos": {
+   "vets": 154,
+   "jst": 265,
+   "pct": 1.7208
   },
   "Mendocino": {
    "vets": 61,
@@ -5630,8 +5630,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Gavilan": {
    "vets": 269,
-   "jst": 179,
-   "pct": 0.6654
+   "jst": 206,
+   "pct": 0.7658
   },
   "Butte": {
    "vets": 315,
@@ -5659,8 +5659,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Siskiyous": {
    "vets": 65,
-   "jst": 35,
-   "pct": 0.5385
+   "jst": 36,
+   "pct": 0.5538
   },
   "Lake Tahoe": {
    "vets": 57,
@@ -5697,13 +5697,13 @@ window.CPL_FUNDING_PERF = {
    "jst": 0,
    "pct": 0.0
   },
-  "Cosumnes River": {
-   "vets": 138,
+  "Palomar": {
+   "vets": 1091,
    "jst": 0,
    "pct": 0.0
   },
-  "Palomar": {
-   "vets": 1091,
+  "Cosumnes River": {
+   "vets": 138,
    "jst": 0,
    "pct": 0.0
   }

@@ -62,10 +62,10 @@
         "Introduction to Baking",
         "Supervision"
       ],
-      "same_prefix_identities": 8,
+      "same_prefix_identities": 9,
       "they_are_filed_under": "Hotel and Motel Services",
-      "how_many_agree": 2,
-      "corroboration": "2 of 8 identities"
+      "how_many_agree": 3,
+      "corroboration": "3 of 9 identities"
     },
     {
       "subj4": "WWTR",
@@ -346,10 +346,10 @@
       "titles": [
         "Media Literacy"
       ],
-      "same_prefix_identities": 55,
+      "same_prefix_identities": 56,
       "they_are_filed_under": "Broadcasting Technology",
-      "how_many_agree": 55,
-      "corroboration": "55 of 55 identities"
+      "how_many_agree": 56,
+      "corroboration": "56 of 56 identities"
     },
     {
       "subj4": "CMRT",
@@ -472,10 +472,10 @@
       "titles": [
         "Introduction to Virtual Production"
       ],
-      "same_prefix_identities": 73,
+      "same_prefix_identities": 74,
       "they_are_filed_under": "Graphic Arts",
-      "how_many_agree": 73,
-      "corroboration": "73 of 73 identities"
+      "how_many_agree": 74,
+      "corroboration": "74 of 74 identities"
     },
     {
       "subj4": "HOSM",

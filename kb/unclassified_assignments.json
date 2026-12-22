@@ -1,8 +1,8 @@
 {
   "_about": "CER unclassified-triage assignments synced from Supabase kb_curation (_UNCLASSIFIED::<raw_title> namespace). Each entry assigns a raw MAP exhibit title a unified credential title (+ optional issuer). RECORDED here for durability/review; the fold into kb/unified_titles.json + kb/credentials.json is PR-3 (dry-run-first, since it mutates the curated credential KB).",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-16T21:08:53Z",
-  "count": 3536,
+  "_synced_at": "2026-12-22T17:30:04Z",
+  "count": 3545,
   "assignments": {
     "1st Receiver Ops & Decon": {
       "issuing_agency": "",
@@ -233,6 +233,18 @@
       "reviewed_by": "cer-procedure-course-identity@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "Elements of Landscape Horticulture"
+    },
+    "AGM 210\tAgricultural Welding - Industry Certification": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s862@bot",
+      "reviewed_at": "2026-12-22T17:06:23.167029+00:00",
+      "unified_title": "Agricultural Welding"
+    },
+    "AGM 211\tAdvanced Agricultural Welding - Industry Certification": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s862@bot",
+      "reviewed_at": "2026-12-22T17:06:23.167029+00:00",
+      "unified_title": "Advanced Agricultural Welding"
     },
     "AGMA-05 AGRICULTURAL AND INDUSTRIAL TECHNICAL SKILLS": {
       "issuing_agency": "California Community Colleges",
@@ -4323,6 +4335,12 @@
       "reviewed_at": "2026-07-09T23:38:17.371947+00:00",
       "unified_title": "Preparing for Employment Opportunities"
     },
+    "AUTEC 311\tBasic Automotive Systems - Industry Certification": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s862@bot",
+      "reviewed_at": "2026-12-22T17:06:23.167029+00:00",
+      "unified_title": "Basic Automotive Systems"
+    },
     "AUTO 600 Completion": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "map@rccd.edu",
@@ -4633,6 +4651,12 @@
       "reviewed_at": "2026-12-16T03:16:30.771255+00:00",
       "unified_title": "Heartsaver Pediatric First Aid CPR AED"
     },
+    "American Heart Association Heartsaver Pediatric First Aid/CPR/AED": {
+      "issuing_agency": "American Heart Association (AHA)",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-22T15:24:15.660706+00:00",
+      "unified_title": "Heartsaver Pediatric First Aid CPR AED"
+    },
     "American National Standard Institute (ANSI) Food Manager Certificate": {
       "unified_title": "ANSI-Accredited Food Protection Manager Certification",
       "reviewed_by": "map@rccd.edu",
@@ -4931,6 +4955,12 @@
       "reviewed_by": "slee@cccco.edu",
       "reviewed_at": "2026-10-31T14:01:01.108182+00:00",
       "unified_title": "Athletic Training: Injury Prevention, Evaluation and Care"
+    },
+    "Auto 603 Completion": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s862@bot",
+      "reviewed_at": "2026-12-22T17:06:23.167029+00:00",
+      "unified_title": "Automotive Brake Inspection"
     },
     "Auto 617 Completion": {
       "unified_title": "ASE A7 — Heating and Air Conditioning",
@@ -5279,6 +5309,12 @@
       "reviewed_by": "cer-procedure-course-identity@bot",
       "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
       "unified_title": "Baking Skills and Principles"
+    },
+    "BIM and Sustainable Design Strategies I": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s862@bot",
+      "reviewed_at": "2026-12-22T17:06:23.167029+00:00",
+      "unified_title": "BIM and Sustainable Design Strategies 1"
     },
     "BIOL 40B: Human Anatomy & Physiology II": {
       "issuing_agency": "California Community Colleges",
@@ -8155,6 +8191,12 @@
       "reviewed_at": "2026-07-08T00:04:27.243741+00:00",
       "unified_title": "California Residential Code Certification"
     },
+    "California State Fire Marshall Certification - Fire Fighter 2": {
+      "issuing_agency": "California State Fire Training (SFT)",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-22T15:24:15.660706+00:00",
+      "unified_title": "Firefighter 2"
+    },
     "California State Water Resources Control Board D2, D3, D4, or D5 certification": {
       "issuing_agency": "California State Water Resources Control Board (SWRCB)",
       "reviewed_by": "map@rccd.edu",
@@ -10965,6 +11007,12 @@
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-07-09T23:38:17.858232+00:00",
       "unified_title": "Dental Hygiene Bachelors Degree Completion"
+    },
+    "Design Fundamentals-PHOT 100": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-22T15:24:15.660706+00:00",
+      "unified_title": "Design Fundamentals"
     },
     "Design Fundamentals-VMD 101": {
       "issuing_agency": "California Community Colleges",
@@ -21054,6 +21102,12 @@
       "unified_title": "Welding (WELD 045)",
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-06-03T17:55:58.840521+00:00"
+    },
+    "WELD 200\tArc & Gas Welding - Industry Certificate": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s862@bot",
+      "reviewed_at": "2026-12-22T17:06:23.167029+00:00",
+      "unified_title": "Arc and Gas Welding"
     },
     "WELD 770B (Non-Credit) Advanced Welding": {
       "issuing_agency": "California Community Colleges",

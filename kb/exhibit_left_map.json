@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "built_from": {
-  "audit": "2026-12-22T00:53:31+00:00",
-  "unified_titles": 6274
+  "audit": "2026-12-22T17:40:50+00:00",
+  "unified_titles": 6277
  },
  "rule": {
   "graded": [
@@ -24,10 +24,10 @@
   "nothing_points": 57,
   "still_used": 319,
   "reviewed": 11,
-  "nothing_points_with_twin": 1,
-  "nothing_points_no_twin": 56,
-  "nothing_points_no_twin_only_local": 46,
-  "with_twin": 106
+  "nothing_points_with_twin": 2,
+  "nothing_points_no_twin": 55,
+  "nothing_points_no_twin_only_local": 45,
+  "with_twin": 107
  },
  "titles": {
   "AAG Industry Recognized Training": {
@@ -642,9 +642,12 @@
    "group": "",
    "used": false,
    "where": [],
-   "twin": null,
+   "twin": {
+    "title": "American Heart Association Heartsaver Pediatric First Aid/CPR/AED",
+    "how": "the same wording"
+   },
    "reviewed": false,
-   "only_local": true
+   "only_local": false
   },
   "Apprenticeship Carpentry, Acoustical Installer, AS": {
    "canonical": "Carpenters Apprenticeship: Acoustical Installer",
@@ -5436,12 +5439,8 @@
    "group": "graded"
   },
   "Advanced Agricultural Welding": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "Advanced Agricultural Welding (Industry Certification)": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "Credit By Exam and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "Advanced Agricultural Welding (Military)": {
    "type": "Military",
@@ -5580,12 +5579,8 @@
    "group": ""
   },
   "Agricultural Welding": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "Agricultural Welding (Industry Certification)": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "Credit By Exam and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "Agricultural Work Experience": {
    "type": "Portfolio Review and Industry Certification (mixed)",
@@ -5896,12 +5891,8 @@
    "group": ""
   },
   "Arc and Gas Welding": {
-   "type": "Credit By Exam and Portfolio Review (mixed)",
-   "group": "graded"
-  },
-  "Arc and Gas Welding (Industry Certification)": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "Archaeology: An Introduction to Prehistory": {
    "type": "Credit By Exam",
@@ -6083,7 +6074,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Automotive Brake Inspection (Industry Certification)": {
+  "Automotive Brake Inspection": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -6223,7 +6214,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "BIM and Sustainable Design Strategies 1 (Industry Certification)": {
+  "BIM and Sustainable Design Strategies 1": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -6256,12 +6247,8 @@
    "group": ""
   },
   "Basic Automotive Systems": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "Basic Automotive Systems (Industry Certification)": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "Credit By Exam and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "Basic Baking and Pastry": {
    "type": "CPL type not recorded",

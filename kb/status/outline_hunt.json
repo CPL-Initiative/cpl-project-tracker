@@ -2,7 +2,7 @@
  "_what": "The course outlines of record worth finding by hand, so kb/_mid_outcomes_compare.py can read the most-shared CTE M-IDs it cannot read today. Written by kb/_outline_hunt.py, read by the Commons SLOs and objectives view (commons_data.js). Sam's ask, 2026-11-23 (S711).",
  "_rule": "M-IDs only, never C-ID or CCN; CTE by the TOP manual's asterisk; credit; at least 5 districts; fewer than two districts print enough outcome text; no shell titles. Ranked by districts reached per outline needed. Each course is a member in a district with no outcome text for its M-ID yet, at a college already read where one is, nearest the M-ID's title.",
  "_sources": {
-  "members": "unified_courses_members.js generated 2026-12-22 00:45",
+  "members": "unified_courses_members.js generated 2026-12-22 17:32",
   "compare": "kb/status/mid_outcomes_compare_2026-12-22.json.gz",
   "compare_date": "2026-12-22",
   "cte": "kb/coci_minted_courses.json"
@@ -10,13 +10,13 @@
  "totals": {
   "listed": 50,
   "mids": 50,
-  "candidate_mids": 60,
+  "candidate_mids": 72,
   "skipped": {
    "not an M-ID": 564,
-   "not CTE": 40514,
-   "not credit": 1293,
+   "not CTE": 40349,
+   "not credit": 1325,
    "shell title": 16,
-   "few districts": 5836,
+   "few districts": 5960,
    "already comparable": 1084
   }
  },
@@ -823,7 +823,7 @@
   }
  ],
  "folds_not_applied": {
-  "n": 3,
+  "n": 28,
   "examples": [
    {
     "college": "Citrus College",
@@ -833,18 +833,18 @@
     "why": "the course is no longer under COMM M1043"
    },
    {
-    "college": "Citrus College",
-    "course": "MATH 955",
-    "from_mid": "MATH M1295",
-    "target": "MATH 955",
-    "why": "the course is no longer under MATH M1295"
+    "college": "Los Angeles Pierce College",
+    "course": "ADDICST 10",
+    "from_mid": "COUN M1013",
+    "target": "ADS 180 X",
+    "why": "its M-ID COUN M1013 is not in the members file"
    },
    {
-    "college": "Citrus College",
-    "course": "GEOG 10",
-    "from_mid": "GEOG M1022",
-    "target": "GEOG 140",
-    "why": "the course is no longer under GEOG M1022"
+    "college": "West Los Angeles College",
+    "course": "ADDICST 10",
+    "from_mid": "COUN M1013",
+    "target": "ADS 180 X",
+    "why": "its M-ID COUN M1013 is not in the members file"
    }
   ]
  }

@@ -1,11 +1,163 @@
 {
-  "folded": [],
-  "superseded": [],
+  "folded": [
+    {
+      "raw": "American Heart Association Heartsaver Pediatric First Aid/CPR/AED",
+      "assigned": "Heartsaver Pediatric First Aid CPR AED",
+      "issuer": "American Heart Association (AHA)",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-22T15:24:15.660706+00:00"
+    },
+    {
+      "raw": "California State Fire Marshall Certification - Fire Fighter 2",
+      "assigned": "Firefighter 2",
+      "issuer": "California State Fire Training (SFT)",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-22T15:24:15.660706+00:00"
+    },
+    {
+      "raw": "Design Fundamentals-PHOT 100",
+      "assigned": "Design Fundamentals",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-22T15:24:15.660706+00:00"
+    }
+  ],
+  "superseded": [
+    {
+      "raw": "AGM 210\tAgricultural Welding - Industry Certification",
+      "assigned": "Agricultural Welding",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s862@bot",
+      "reviewed_at": "2026-12-22T17:06:23.167029+00:00",
+      "spellings": [
+        "AGM 210\tAgricultural Welding - Industry Certification"
+      ],
+      "disagreeing": [
+        "AGM 210\tAgricultural Welding - Industry Certification"
+      ],
+      "displaced": [
+        "Agricultural Welding (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "AGM 211\tAdvanced Agricultural Welding - Industry Certification",
+      "assigned": "Advanced Agricultural Welding",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s862@bot",
+      "reviewed_at": "2026-12-22T17:06:23.167029+00:00",
+      "spellings": [
+        "AGM 211\tAdvanced Agricultural Welding - Industry Certification"
+      ],
+      "disagreeing": [
+        "AGM 211\tAdvanced Agricultural Welding - Industry Certification"
+      ],
+      "displaced": [
+        "Advanced Agricultural Welding (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "AUTEC 311\tBasic Automotive Systems - Industry Certification",
+      "assigned": "Basic Automotive Systems",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s862@bot",
+      "reviewed_at": "2026-12-22T17:06:23.167029+00:00",
+      "spellings": [
+        "AUTEC 311\tBasic Automotive Systems - Industry Certification"
+      ],
+      "disagreeing": [
+        "AUTEC 311\tBasic Automotive Systems - Industry Certification"
+      ],
+      "displaced": [
+        "Basic Automotive Systems (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "Auto 603 Completion",
+      "assigned": "Automotive Brake Inspection",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s862@bot",
+      "reviewed_at": "2026-12-22T17:06:23.167029+00:00",
+      "spellings": [
+        "Auto 603 Completion"
+      ],
+      "disagreeing": [
+        "Auto 603 Completion"
+      ],
+      "displaced": [
+        "Automotive Brake Inspection (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "BIM and Sustainable Design Strategies I",
+      "assigned": "BIM and Sustainable Design Strategies 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s862@bot",
+      "reviewed_at": "2026-12-22T17:06:23.167029+00:00",
+      "spellings": [
+        "BIM and Sustainable Design Strategies I"
+      ],
+      "disagreeing": [
+        "BIM and Sustainable Design Strategies I"
+      ],
+      "displaced": [
+        "BIM and Sustainable Design Strategies 1 (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "WELD 200\tArc & Gas Welding - Industry Certificate",
+      "assigned": "Arc and Gas Welding",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s862@bot",
+      "reviewed_at": "2026-12-22T17:06:23.167029+00:00",
+      "spellings": [
+        "WELD 200\tArc & Gas Welding - Industry Certificate"
+      ],
+      "disagreeing": [
+        "WELD 200\tArc & Gas Welding - Industry Certificate"
+      ],
+      "displaced": [
+        "Arc and Gas Welding (Industry Certification)"
+      ]
+    }
+  ],
   "revised": [],
   "credential_moved": [],
   "credential_retired": [],
   "held": [],
-  "credential_added": [],
+  "credential_added": [
+    {
+      "raw": "Auto 603 Completion",
+      "assigned": "Automotive Brake Inspection",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s862@bot",
+      "reviewed_at": "2026-12-22T17:06:23.167029+00:00",
+      "spellings": [
+        "Auto 603 Completion"
+      ],
+      "disagreeing": [
+        "Auto 603 Completion"
+      ],
+      "displaced": [
+        "Automotive Brake Inspection (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "BIM and Sustainable Design Strategies I",
+      "assigned": "BIM and Sustainable Design Strategies 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s862@bot",
+      "reviewed_at": "2026-12-22T17:06:23.167029+00:00",
+      "spellings": [
+        "BIM and Sustainable Design Strategies I"
+      ],
+      "disagreeing": [
+        "BIM and Sustainable Design Strategies I"
+      ],
+      "displaced": [
+        "BIM and Sustainable Design Strategies 1 (Industry Certification)"
+      ]
+    }
+  ],
   "credential_issuer_fills": [],
   "credential_issuer_adds": [
     {
@@ -37,9 +189,16 @@
       "reviewed_at": "2026-11-13T20:27:25.290928+00:00"
     }
   ],
-  "credential_pruned": [],
-  "articulations_repointed": 0,
+  "credential_pruned": [
+    "Advanced Agricultural Welding (Industry Certification)",
+    "Agricultural Welding (Industry Certification)",
+    "Arc and Gas Welding (Industry Certification)",
+    "Automotive Brake Inspection (Industry Certification)",
+    "BIM and Sustainable Design Strategies 1 (Industry Certification)",
+    "Basic Automotive Systems (Industry Certification)"
+  ],
+  "articulations_repointed": 6,
   "title_anchors_stamped": 0,
-  "audit_pruned": 0,
-  "unified_titles_count": 6274
+  "audit_pruned": 3,
+  "unified_titles_count": 6277
 }

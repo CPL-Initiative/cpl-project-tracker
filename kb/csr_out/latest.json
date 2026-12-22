@@ -1,6 +1,6 @@
 {
  "_scanned_at": "2026-12-22",
- "_registry_synced_at": "2026-12-22T00:43:14Z",
+ "_registry_synced_at": "2026-12-22T17:30:00Z",
  "_disciplines": 247,
  "_official_ccn_prefixes": {
   "ANTH": 50,
@@ -31,14 +31,15 @@
  },
  "_mid_codes": {
   "ids": 75545,
-  "codes": 266,
-  "canonical": 164,
+  "codes": 279,
+  "canonical": 177,
   "umbrella": 31,
   "stray_codes": 71,
   "stray_ids": 158,
   "codes_seen": [
    "ACCT",
    "ADCT",
+   "ADDS",
    "AFXX",
    "AGAB",
    "AGAS",
@@ -67,6 +68,7 @@
    "ARTZ",
    "ASTR",
    "ATHL",
+   "ATTR",
    "ATXX",
    "AUTB",
    "AUTO",
@@ -105,6 +107,7 @@
    "CSRV",
    "CTRP",
    "CULN",
+   "CVTE",
    "DANC",
    "DART",
    "DBAX",
@@ -122,6 +125,7 @@
    "ELCT",
    "ELEC",
    "ELET",
+   "ELMC",
    "ELMT",
    "EMER",
    "EMST",
@@ -143,6 +147,7 @@
    "FASH",
    "FCSH",
    "FDNT",
+   "FINA",
    "FIRE",
    "FJMP",
    "FLAM",
@@ -180,6 +185,7 @@
    "HNDI",
    "HORT",
    "HOSM",
+   "HOSP",
    "HTEC",
    "HUMA",
    "HUMN",
@@ -217,11 +223,13 @@
    "MBSK",
    "MCOM",
    "MCTV",
+   "MDTC",
    "MEDI",
    "MGMT",
    "MILS",
    "MIRE",
    "MORT",
+   "MREN",
    "MRKT",
    "MSCM",
    "MULT",
@@ -254,14 +262,17 @@
    "POLS",
    "PORT",
    "PREL",
+   "PRNT",
    "PSYC",
    "PTAS",
    "PUBS",
    "RADT",
+   "RBTC",
    "RDIO",
    "READ",
    "REAL",
    "RECR",
+   "RETL",
    "RLST",
    "RMGT",
    "ROBO",
@@ -272,6 +283,7 @@
    "SLNA",
    "SLNG",
    "SLPA",
+   "SMEN",
    "SMTL",
    "SOCI",
    "SOCS",
@@ -297,6 +309,7 @@
    "VIET",
    "VNRS",
    "VOCE",
+   "VSCT",
    "WELD",
    "WEXP",
    "WMST",
@@ -1042,15 +1055,6 @@
   {
    "id": "CSR0027",
    "rule": "cs6_mnemonic_noted",
-   "item": "Cardiovascular Technology",
-   "evidence": "canonical CVTE not derivable from name or variants; the note records why: Common SUBJ CVTE from CVTC (S749): the 2026-11-28 ruling, every official MQ discipline its own common code, COBIx's minted list (#3951): Cardiovascular Technolo",
-   "suggestion": "settled by the curator's note",
-   "needs_judgment": false,
-   "group": null
-  },
-  {
-   "id": "CSR0028",
-   "rule": "cs6_mnemonic_noted",
    "item": "Community College Counselor of Students with Disabilities",
    "evidence": "canonical CDSC not derivable from name or variants; the note records why: Common SUBJ CDSC from DSCS (S749): the 2026-11-28 ruling, every official MQ discipline its own common code, COBIx's minted list (#3951): Counselor of Disabled S",
    "suggestion": "settled by the curator's note",
@@ -1058,7 +1062,7 @@
    "group": null
   },
   {
-   "id": "CSR0029",
+   "id": "CSR0028",
    "rule": "cs6_mnemonic_noted",
    "item": "Counseling: Extended Opportunity",
    "evidence": "canonical EOPS not derivable from name or variants; the note records why: Assigned at Confident (95%): the local code colleges already use. EOPS is the program's own name, and the local code at 1 college. No M-ID is minted under it ye",
@@ -1067,7 +1071,7 @@
    "group": null
   },
   {
-   "id": "CSR0030",
+   "id": "CSR0029",
    "rule": "cs6_mnemonic_noted",
    "item": "Electromechanical Technology",
    "evidence": "canonical ELMT not derivable from name or variants; the note records why: keep this as the best alternative",
@@ -1076,7 +1080,7 @@
    "group": null
   },
   {
-   "id": "CSR0031",
+   "id": "CSR0030",
    "rule": "cs6_mnemonic_noted",
    "item": "Fluid Mechanics Technology",
    "evidence": "canonical FLMT not derivable from name or variants; the note records why: Assigned at Likely (82%): four letters minted from the discipline's name. Fluid Mechanics Technology. No M-ID is minted under it yet.",
@@ -1085,7 +1089,7 @@
    "group": null
   },
   {
-   "id": "CSR0032",
+   "id": "CSR0031",
    "rule": "cs6_mnemonic_noted",
    "item": "Furniture Making",
    "evidence": "canonical WWKF not derivable from name or variants; the note records why: changed code to better align with cabinet making",
@@ -1094,7 +1098,7 @@
    "group": null
   },
   {
-   "id": "CSR0033",
+   "id": "CSR0032",
    "rule": "cs6_mnemonic_noted",
    "item": "Graphic Arts",
    "evidence": "canonical GFCD not derivable from name or variants; the note records why: changed code to better align with local discipline use",
@@ -1103,7 +1107,7 @@
    "group": null
   },
   {
-   "id": "CSR0034",
+   "id": "CSR0033",
    "rule": "cs6_mnemonic_noted",
    "item": "Homeland Security",
    "evidence": "canonical HLMS not derivable from name or variants; the note records why: Common SUBJ HLMS from HSEC (S749): the 2026-11-28 ruling, every official MQ discipline its own common code, COBIx's minted list (#3951): Homeland Security MQ. A",
@@ -1112,16 +1116,16 @@
    "group": null
   },
   {
-   "id": "CSR0035",
-   "rule": "cs6_mnemonic_noted",
-   "item": "Hotel and Motel Services",
-   "evidence": "canonical HOSP not derivable from name or variants; the note records why: Common SUBJ HOSP from HOTL (S776): the CPL curator approved the Subjects bot's exhibit common-subject audit, 2026-12-06 7:13 AM PT (relayed by COBIx). Common SU",
-   "suggestion": "settled by the curator's note",
-   "needs_judgment": false,
+   "id": "CSR0034",
+   "rule": "cs6_weak_mnemonic",
+   "item": "Industrial Safety",
+   "evidence": "canonical OSHA not derivable from name and absent from 1 observed variants",
+   "suggestion": "confirm or improve mnemonic (re-key evidence only)",
+   "needs_judgment": true,
    "group": null
   },
   {
-   "id": "CSR0036",
+   "id": "CSR0035",
    "rule": "cs6_mnemonic_noted",
    "item": "Interdisciplinary Studies",
    "evidence": "canonical IDST not derivable from name or variants; the note records why: keep this as the best alternative. Note that Interdisciplinary Studies is an MQ that allows any discipline  to teach it and is used for Supervised Tutoring cour",
@@ -1130,7 +1134,7 @@
    "group": null
   },
   {
-   "id": "CSR0037",
+   "id": "CSR0036",
    "rule": "cs6_mnemonic_noted",
    "item": "Masonry",
    "evidence": "canonical CNMA not derivable from name or variants; the note records why: keep this as the best alternative",
@@ -1139,7 +1143,7 @@
    "group": null
   },
   {
-   "id": "CSR0038",
+   "id": "CSR0037",
    "rule": "cs6_mnemonic_noted",
    "item": "Media Production",
    "evidence": "canonical FMED not derivable from name or variants; the note records why: Changed to better align with disciplines. Previously Recoded FIMP -> FTVE (2026-09-03 rulings, item 13; the fourteen readings ruled yes to all the same day). Ap",
@@ -1148,7 +1152,7 @@
    "group": null
   },
   {
-   "id": "CSR0039",
+   "id": "CSR0038",
    "rule": "cs6_mnemonic_noted",
    "item": "Military Studies",
    "evidence": "canonical MILS not derivable from name or variants; the note records why: Assigned at Likely (82%): four letters minted from the discipline's name. Military Studies. No M-ID is minted under it yet.",
@@ -1157,7 +1161,7 @@
    "group": null
   },
   {
-   "id": "CSR0040",
+   "id": "CSR0039",
    "rule": "cs6_mnemonic_noted",
    "item": "Native American/American Indian Studies",
    "evidence": "canonical ETHA not derivable from name or variants; the note records why: keep this as the best alternative",
@@ -1166,7 +1170,7 @@
    "group": null
   },
   {
-   "id": "CSR0041",
+   "id": "CSR0040",
    "rule": "cs6_mnemonic_noted",
    "item": "Peace Studies",
    "evidence": "canonical PCST not derivable from name or variants; the note records why: Assigned at Likely (82%): four letters minted from the discipline's name. Peace Studies. No M-ID is minted under it yet.",
@@ -1175,7 +1179,7 @@
    "group": null
   },
   {
-   "id": "CSR0042",
+   "id": "CSR0041",
    "rule": "cs6_mnemonic_noted",
    "item": "Religious Studies",
    "evidence": "canonical RLST not derivable from name or variants; the note records why: Assigned at Confident (95%): the local code colleges already use. RLST is the local code at 5 colleges (RELS and RELG at 4 each). No M-ID is minted under it yet",
@@ -1184,16 +1188,7 @@
    "group": null
   },
   {
-   "id": "CSR0043",
-   "rule": "cs6_mnemonic_noted",
-   "item": "Vision Care Technology",
-   "evidence": "canonical VSCT not derivable from name or variants; the note records why: Common SUBJ VSCT from VISN (S749): the 2026-11-28 ruling, every official MQ discipline its own common code, COBIx's minted list (#3951): Vision Care Technology ",
-   "suggestion": "settled by the curator's note",
-   "needs_judgment": false,
-   "group": null
-  },
-  {
-   "id": "CSR0044",
+   "id": "CSR0042",
    "rule": "cs9_anchor_dead_format",
    "item": "common_courses.json",
    "evidence": "3 anchor entries keyed in the dead pre-remint 'M-ID SUBJ NNN' format",
@@ -1202,7 +1197,7 @@
    "group": "anchor"
   },
   {
-   "id": "CSR0045",
+   "id": "CSR0043",
    "rule": "cs9_anchor_subj_diverge",
    "item": "M-ID HOSP 100",
    "evidence": "anchor id prefix HOSP vs CSR canonical TRVL",
@@ -1211,7 +1206,7 @@
    "group": "anchor"
   },
   {
-   "id": "CSR0046",
+   "id": "CSR0044",
    "rule": "cs9_anchor_subj_diverge",
    "item": "M-ID HOSP 104",
    "evidence": "anchor id prefix HOSP vs CSR canonical TRVL",

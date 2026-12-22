@@ -6,9 +6,9 @@ The 46 local subjects behind the stray M-ID codes whose common subject scores un
 |---|---|---|---|---|---|---|
 | 76 | Mt. San Antonio College | AIRT | Air Traffic Control | 1 | Enroute Radar Laboratory | AVIA Aviation |
 | 74 | Santa Monica College | IXD | Interaction Design | 1 | Product Design | ARTS Art |
-| 67 | San Joaquin Delta College | DMEDIA | Digital Media | 1 | Fundamentals of Audio Production | FTVE Film and Media Studies |
-| 66 | Cosumnes River College | ENGWR | English - Writing | 1 | Introduction to Technical and Professional Writing | ENGL English |
-| 65 | Palomar College | GCIP | Graphic Communications - Imaging and Publishing | 1 | PAGE LAYOUT AND DESIGN I | ARTS Art |
+| 66 | San Joaquin Delta College | DMEDIA | Digital Media | 1 | Fundamentals of Audio Production | FTVE Film and Media Studies |
+| 65 | Cosumnes River College | ENGWR | English - Writing | 1 | Introduction to Technical and Professional Writing | ENGL English |
+| 64 | Palomar College | GCIP | Graphic Communications - Imaging and Publishing | 1 | PAGE LAYOUT AND DESIGN I | ARTS Art |
 | 62 | Santa Ana College | INFO | Information Studies | 4 | AI Literacy; Library Research Fundamentals; Researching in the Digital Age | LIBR Library Science |
 | 62 | Santiago Canyon College | INFO | Information Studies | 5 | AI Literacy; Library Research Fundamentals; Researching in the Digital Age | LIBR Library Science |
 | 61 | Palomar College | GCMW | Graphic Communications - Multimedia and Web | 3 | MULTIMEDIA FOR SOCIAL NETWORKING; SEARCH ENGINE OPTIMIZATION (SEO) FOR WEB DESIGN; WEB PAG | ARTS Art |
@@ -22,19 +22,19 @@ The 46 local subjects behind the stray M-ID codes whose common subject scores un
 | 50 | Santiago Canyon College | VBUS | (none) | 1 | Introduction to Mobile and Social Media Tools | VOCE Vocational |
 | 50 | Santiago Canyon College | VCST | (none) | 1 | Custodial Technician | VOCE Vocational |
 | 50 | West Valley College | NCID | (none) | 2 | Intro to Design for Advanced Manufacturing I; Introduction to Design for Advanced Manufact | VOCE Vocational |
-| 47 | Los Angeles Valley College | LIB SCI | (none) | 1 | MEDIA AND INFORMATION LITERACY: RESEARCH STRATEGIES AND BEYOND | LIBR Library Science |
+| 46 | Los Angeles Valley College | LIB SCI | (none) | 1 | MEDIA AND INFORMATION LITERACY: RESEARCH STRATEGIES AND BEYOND | LIBR Library Science |
+| 46 | Rio Hondo College | RDIO | Radio | 1 | Introduction to Radio News Writing | BRDC Communication Studies |
 | 45 | Coastline Community College | SPED | Special Education | 4 | Exhibition; Guest Services Basics; Maintenance Basics | DSPN Disabled Student Programs and Services: Noncredit |
-| 42 | Chabot College | LIBS | Library Studies | 1 | Library Research and Information Literacy Skills via Popular Culture | LIBR Library Science |
+| 41 | Chabot College | LIBS | Library Studies | 1 | Library Research and Information Literacy Skills via Popular Culture | LIBR Library Science |
 | 38 | Monterey Peninsula College | ARTV | Art - Video | 1 | Introduction to Film/Video | FTVE Film and Media Studies |
-| 32 | Las Positas College | NAVI | Noncredit Aviation | 2 | FAA Remote Pilot Certificate Exam Preparation; Orientation to Drones and Unoccupied Aerial | AVIA Aviation |
-| 30 | Orange Coast College | ARLN | Airline and Travel Careers | 2 | Airline Service Excellence; Operations, Terminology & Safety | CULN Culinary Arts/Food Technology |
-| 22 | Rio Hondo College | RDIO | Radio | 1 | Introduction to Radio News Writing | WEXP Communication Studies |
+| 31 | Las Positas College | NAVI | Noncredit Aviation | 2 | FAA Remote Pilot Certificate Exam Preparation; Orientation to Drones and Unoccupied Aerial | AVIA Aviation |
+| 29 | Orange Coast College | ARLN | Airline and Travel Careers | 2 | Airline Service Excellence; Operations, Terminology & Safety | CULN Culinary Arts/Food Technology |
 | 20 | Grossmont College | TELE | (none) | 1 | FILM ADAPTATIONS OF LITERATURE | ENGL English |
 | 18 | Bakersfield College | OFFT | Office Technology | 1 | Product Design | VOCE Vocational |
-| 17 | College of the Sequoias | CINA | Cinema Arts | 2 | Film Appreciation-American; Film Appreciation-International | FTVE Film and Media Studies |
-| 16 | American River College | TECCOM | (none) | 2 | Introduction to Technical/Professional Communication; Writing Technical Manuals | BUSI English as a Second Language |
+| 16 | College of the Sequoias | CINA | Cinema Arts | 2 | Film Appreciation-American; Film Appreciation-International | FTVE Film and Media Studies |
+| 15 | American River College | TECCOM | (none) | 2 | Introduction to Technical/Professional Communication; Writing Technical Manuals | BUSI English as a Second Language |
 | 12 | Saddleback College | TOUR | Travel and Tourism | 8 | ADVANCED AIRLINE COMPUTER TRAINING; AIRLINE COMPUTER TRAINING; WORLD DESTINATIONS-PACIFIC, | TRVL History |
-| 10 | Sacramento City College | SURVY | Surveying | 1 | Photogrammetry | BSOT Office Technologies |
+| 9 | Sacramento City College | SURVY | Surveying | 1 | Photogrammetry | BSOT Office Technologies |
 | 8 | Allan Hancock College | LBRY | Library Skills | 1 | Advanced Research | LIBR Library Science |
 | 7 | Mt. San Antonio College | ARTZ | Art: Special Studio Arts | 1 | Specialized Studio-Art Studies | ARTS Art |
 | 6 | Citrus College | ESTH | Esthetician | 2 | Salon Success - Full-time; Salon Success Part I - Part-time | COSM Cosmetology |

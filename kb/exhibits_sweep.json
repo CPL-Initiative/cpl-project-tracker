@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-16T03:08:46Z",
+ "generated_at": "2026-12-22T17:41:36Z",
  "generated_by": "kb/_sweep_exhibit_titles.py",
  "rules": [
   {
@@ -56,174 +56,12 @@
   "ase": 0,
   "numerals": 0,
   "language": 0,
-  "course-code": 55,
+  "course-code": 49,
   "level": 0,
-  "fold": 0
+  "fold": 1
  },
- "local_titles": 55,
+ "local_titles": 50,
  "cards": [
-  {
-   "current": "Advanced Agricultural Welding (Industry Certification)",
-   "proposed": "Advanced Agricultural Welding",
-   "rules": [
-    "course-code"
-   ],
-   "why": [
-    "drops a method word"
-   ],
-   "locals": [
-    {
-     "raw": "AGM 211\tAdvanced Agricultural Welding - Industry Certification",
-     "colleges": [
-      "Modesto Junior College"
-     ],
-     "course": "AGM 211",
-     "credit": "3 hours in Advanced Agricultural Welding"
-    }
-   ],
-   "id": "14eb3ec6945b",
-   "issuer": "California Community Colleges",
-   "proposed_exists": true,
-   "proposed_locals": 1,
-   "proposed_issuer": "California Community Colleges",
-   "current_locals": 1,
-   "moves_all": true
-  },
-  {
-   "current": "Agricultural Welding (Industry Certification)",
-   "proposed": "Agricultural Welding",
-   "rules": [
-    "course-code"
-   ],
-   "why": [
-    "drops a method word"
-   ],
-   "locals": [
-    {
-     "raw": "AGM 210\tAgricultural Welding - Industry Certification",
-     "colleges": [
-      "Modesto Junior College"
-     ],
-     "course": "AGM 210",
-     "credit": "3 hours in Agricultural Welding"
-    }
-   ],
-   "id": "83a7471d0898",
-   "issuer": "California Community Colleges",
-   "proposed_exists": true,
-   "proposed_locals": 1,
-   "proposed_issuer": "California Community Colleges",
-   "current_locals": 1,
-   "moves_all": true
-  },
-  {
-   "current": "Arc and Gas Welding (Industry Certification)",
-   "proposed": "Arc and Gas Welding",
-   "rules": [
-    "course-code"
-   ],
-   "why": [
-    "drops a method word"
-   ],
-   "locals": [
-    {
-     "raw": "WELD 200\tArc & Gas Welding - Industry Certificate",
-     "colleges": [
-      "Modesto Junior College"
-     ],
-     "course": "WELD 200",
-     "credit": "3 hours in Arc & Gas Welding"
-    }
-   ],
-   "id": "740d5ae6b9c0",
-   "issuer": "California Community Colleges",
-   "proposed_exists": true,
-   "proposed_locals": 3,
-   "proposed_issuer": "California Community Colleges",
-   "current_locals": 1,
-   "moves_all": true
-  },
-  {
-   "current": "Automotive Brake Inspection (Industry Certification)",
-   "proposed": "Automotive Brake Inspection",
-   "rules": [
-    "course-code"
-   ],
-   "why": [
-    "drops a method word"
-   ],
-   "locals": [
-    {
-     "raw": "Auto 603 Completion",
-     "colleges": [
-      "Long Beach City College"
-     ],
-     "course": "AUTO 203",
-     "credit": "1 hour in Automotive Brake Inspection"
-    }
-   ],
-   "id": "da7c1bbc297b",
-   "issuer": "California Community Colleges",
-   "proposed_exists": false,
-   "proposed_locals": 0,
-   "proposed_issuer": "",
-   "current_locals": 1,
-   "moves_all": true
-  },
-  {
-   "current": "Basic Automotive Systems (Industry Certification)",
-   "proposed": "Basic Automotive Systems",
-   "rules": [
-    "course-code"
-   ],
-   "why": [
-    "drops a method word"
-   ],
-   "locals": [
-    {
-     "raw": "AUTEC 311\tBasic Automotive Systems - Industry Certification",
-     "colleges": [
-      "Modesto Junior College"
-     ],
-     "course": "AUTEC 311",
-     "credit": "4 hours in Basic Automotive Systems"
-    }
-   ],
-   "id": "5cb3c106a388",
-   "issuer": "California Community Colleges",
-   "proposed_exists": true,
-   "proposed_locals": 3,
-   "proposed_issuer": "California Community Colleges",
-   "current_locals": 1,
-   "moves_all": true
-  },
-  {
-   "current": "BIM and Sustainable Design Strategies 1 (Industry Certification)",
-   "proposed": "BIM and Sustainable Design Strategies 1",
-   "rules": [
-    "course-code"
-   ],
-   "why": [
-    "drops a method word"
-   ],
-   "locals": [
-    {
-     "raw": "BIM and Sustainable Design Strategies I",
-     "colleges": [
-      "Cabrillo College"
-     ],
-     "course": "ETECH 75",
-     "credit": "3 hours in BIM and Sustainable Design Strategies I"
-    }
-   ],
-   "id": "282fc5ca51c3",
-   "issuer": "California Community Colleges",
-   "proposed_exists": false,
-   "proposed_locals": 0,
-   "proposed_issuer": "",
-   "current_locals": 1,
-   "moves_all": true
-  },
   {
    "current": "Building Construction for Fire Protection (Industry Certification)",
    "proposed": "Building Construction for Fire Protection",
@@ -1550,6 +1388,33 @@
    "proposed_issuer": "California Community Colleges",
    "current_locals": 1,
    "moves_all": true
+  },
+  {
+   "current": "Design Fundamentals",
+   "proposed": "Photography",
+   "rules": [
+    "fold"
+   ],
+   "why": [
+    "“Design Fundamentals” holds different courses at City College of San Francisco; this one is “Photography”"
+   ],
+   "locals": [
+    {
+     "raw": "Design Fundamentals-PHOT 100",
+     "colleges": [
+      "City College of San Francisco"
+     ],
+     "course": "PHOT 100",
+     "credit": "3 hours in Photography"
+    }
+   ],
+   "id": "d30700c8de50",
+   "issuer": "California Community Colleges",
+   "proposed_exists": false,
+   "proposed_locals": 0,
+   "proposed_issuer": "",
+   "current_locals": 2,
+   "moves_all": false
   }
  ]
 }

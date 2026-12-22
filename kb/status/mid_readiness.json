@@ -6,7 +6,7 @@
   "the outcomes comparison saw every member the reads now give text (per M-ID), and no strong or partial split waits on an answer"
  ],
  "_sources": {
-  "members": "unified_courses_members.js generated 2026-12-22 00:45",
+  "members": "unified_courses_members.js generated 2026-12-22 17:32",
   "courses": "kb/status/subject_courses/<slug>.json",
   "decisions": "kb/status/subject_decisions.json",
   "subject_map": "kb/reference/subject_discipline_map.json",
@@ -16,11 +16,11 @@
   "outcomes_compare": "kb/status/mid_outcomes_compare_2026-12-22.json.gz",
   "outcomes_compare_rows": 144967,
   "outcomes_reads_rows": 145720,
-  "outcomes_current": true,
-  "outcomes_stale_mids": 0
+  "outcomes_current": false,
+  "outcomes_stale_mids": 1
  },
  "folds_not_applied": {
-  "n": 3,
+  "n": 28,
   "examples": [
    {
     "college": "Citrus College",
@@ -30,18 +30,18 @@
     "why": "the course is no longer under COMM M1043"
    },
    {
-    "college": "Citrus College",
-    "course": "MATH 955",
-    "from_mid": "MATH M1295",
-    "target": "MATH 955",
-    "why": "the course is no longer under MATH M1295"
+    "college": "Los Angeles Pierce College",
+    "course": "ADDICST 10",
+    "from_mid": "COUN M1013",
+    "target": "ADS 180 X",
+    "why": "its M-ID COUN M1013 is not in the members file"
    },
    {
-    "college": "Citrus College",
-    "course": "GEOG 10",
-    "from_mid": "GEOG M1022",
-    "target": "GEOG 140",
-    "why": "the course is no longer under GEOG M1022"
+    "college": "West Los Angeles College",
+    "course": "ADDICST 10",
+    "from_mid": "COUN M1013",
+    "target": "ADS 180 X",
+    "why": "its M-ID COUN M1013 is not in the members file"
    }
   ]
  },
@@ -51,17 +51,17 @@
    "code": "AED",
    "why": "AED (Adult Education) gave 45 shared M-IDs an ELEC prefix through the subject map (f-aed-electricity-gave-elec-m90-s707); AED is unmapped since #3693.",
    "mids": 129,
-   "ready": 77,
-   "held": 52,
+   "ready": 78,
+   "held": 51,
    "members": 3074,
    "member_status": {
-    "settled": 2799,
+    "settled": 2802,
     "college not read": 35,
-    "call below Confident": 18,
+    "call below Confident": 15,
     "category has no common code": 24,
     "no noncredit category": 198
    },
-   "fully_settled_mids": 77,
+   "fully_settled_mids": 78,
    "codes_to_settle": [
     {
      "college": "Cerritos College",
@@ -264,14 +264,6 @@
      "members": 2
     },
     {
-     "college": "Santa Rosa Junior College",
-     "code": "DRD",
-     "band": "credit",
-     "status": "call below Confident",
-     "subject_map_draft": null,
-     "members": 2
-    },
-    {
      "college": "Santiago Canyon College",
      "code": "READ",
      "band": "credit",
@@ -444,14 +436,6 @@
      "code": "COLL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Fresno City College",
-     "code": "DEVSER",
-     "band": "credit",
-     "status": "call below Confident",
      "subject_map_draft": null,
      "members": 1
     },
@@ -638,6 +622,57 @@
      "reasons": [],
      "held": []
     },
+    "BSKL M9053": {
+     "ready": true,
+     "members": 2,
+     "settled": 2,
+     "held_members": {},
+     "codes": {
+      "BSKL": 2
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [],
+     "held": []
+    },
+    "BSKL M9054": {
+     "ready": false,
+     "members": 6,
+     "settled": 5,
+     "held_members": {
+      "no noncredit category": 1
+     },
+     "codes": {
+      "BSKL": 5
+     },
+     "shape": "one code",
+     "outcomes": null,
+     "reasons": [
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads (2 members read since)"
+     ],
+     "held": [
+      [
+       "Los Angeles Mission College",
+       "BSICSKL 038CE",
+       "no noncredit category"
+      ]
+     ]
+    },
+    "BSKL M9057": {
+     "ready": true,
+     "members": 2,
+     "settled": 2,
+     "held_members": {},
+     "codes": {
+      "DSPN": 1,
+      "BSKL": 1
+     },
+     "shape": "splits along code",
+     "outcomes": null,
+     "reasons": [],
+     "held": []
+    },
     "ELEC M1018": {
      "ready": true,
      "members": 2,
@@ -705,19 +740,6 @@
        "category has no common code"
       ]
      ]
-    },
-    "ELEC M9010": {
-     "ready": true,
-     "members": 2,
-     "settled": 2,
-     "held_members": {},
-     "codes": {
-      "BSKL": 2
-     },
-     "shape": "one code",
-     "outcomes": null,
-     "reasons": [],
-     "held": []
     },
     "ELEC M9012": {
      "ready": true,
@@ -823,27 +845,18 @@
      ]
     },
     "ELEC M9025": {
-     "ready": false,
+     "ready": true,
      "members": 2,
-     "settled": 1,
-     "held_members": {
-      "call below Confident": 1
-     },
+     "settled": 2,
+     "held_members": {},
      "codes": {
-      "OLAD": 1
+      "OLAD": 1,
+      "COUN": 1
      },
-     "shape": "one code",
+     "shape": "splits along code",
      "outcomes": null,
-     "reasons": [
-      "1 call below Confident"
-     ],
-     "held": [
-      [
-       "Santa Rosa Junior College",
-       "DRD 390.2",
-       "call below Confident"
-      ]
-     ]
+     "reasons": [],
+     "held": []
     },
     "ELEC M9026": {
      "ready": false,
@@ -1039,32 +1052,6 @@
      "reasons": [],
      "held": []
     },
-    "ELEC M9047": {
-     "ready": false,
-     "members": 6,
-     "settled": 5,
-     "held_members": {
-      "no noncredit category": 1
-     },
-     "codes": {
-      "BSKL": 5
-     },
-     "shape": "one code",
-     "outcomes": {
-      "class": "Split",
-      "level": "limited"
-     },
-     "reasons": [
-      "1 no noncredit category"
-     ],
-     "held": [
-      [
-       "Los Angeles Mission College",
-       "BSICSKL 038CE",
-       "no noncredit category"
-      ]
-     ]
-    },
     "ELEC M9048": {
      "ready": false,
      "members": 3,
@@ -1191,20 +1178,6 @@
       "VOCE": 2
      },
      "shape": "one code",
-     "outcomes": null,
-     "reasons": [],
-     "held": []
-    },
-    "ELEC M9057": {
-     "ready": true,
-     "members": 2,
-     "settled": 2,
-     "held_members": {},
-     "codes": {
-      "DSPN": 1,
-      "BSKL": 1
-     },
-     "shape": "splits along code",
      "outcomes": null,
      "reasons": [],
      "held": []
@@ -2469,10 +2442,10 @@
     "ESOL M9168": {
      "ready": false,
      "members": 1780,
-     "settled": 1636,
+     "settled": 1638,
      "held_members": {
       "college not read": 19,
-      "call below Confident": 13,
+      "call below Confident": 11,
       "category has no common code": 2,
       "no noncredit category": 110
      },
@@ -2483,12 +2456,12 @@
       "CTZN": 7,
       "AUTO": 4,
       "DSPN": 3,
+      "COUN": 3,
       "FLNG": 2,
       "ENGL": 1,
       "COMM": 1,
       "THTR": 1,
-      "PHOT": 1,
-      "COUN": 1
+      "PHOT": 1
      },
      "shape": "splits along code",
      "outcomes": {
@@ -2497,7 +2470,7 @@
      },
      "reasons": [
       "19 college not read",
-      "13 call below Confident",
+      "11 call below Confident",
       "2 category has no common code",
       "110 no noncredit category"
      ],

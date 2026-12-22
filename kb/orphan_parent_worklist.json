@@ -3,10 +3,10 @@
   "_generated_by": "kb/_build_orphan_parent_worklist.py",
   "_read_this_first": "`decidable` is the column that matters. A false there means the payload holds nothing to check a proposed discipline against — the members disagree, or every signal rests on a one or two character subject code, or the row carries an approved identifier. Filling those from the modal member would reproduce the `ES`-reads-Ethnic-Studies error in reverse. ⚠ And `members_say` is what the colleges typed, never a verdict on the parent: AUTD M1040 Medium and Heavy Truck Drivetrain Service is recorded Diesel Mechanics while its members read Automotive Technology, and Diesel Mechanics is arguably the better answer. A decidable row is one a curator can settle from what is here, whichever way they settle it.",
   "_counts": {
-    "orphan_parents": 120,
-    "decidable": 16,
-    "undecidable": 104,
-    "members_disagree": 101,
+    "orphan_parents": 127,
+    "decidable": 20,
+    "undecidable": 107,
+    "members_disagree": 104,
     "short_codes_only": 3,
     "carries_an_approved_identifier": 0
   },
@@ -289,6 +289,27 @@
       "members_say": "Kinesiology"
     },
     {
+      "id": "BREW M1027",
+      "title": "Introduction to Beer and Brewing",
+      "id_system": "M-ID",
+      "recorded_discipline": "Brewing,Fermentation and Distillery Sciences",
+      "members": 3,
+      "subject_codes": [
+        "AG",
+        "NUTRI"
+      ],
+      "member_disciplines": {
+        "Agriculture": 1,
+        "Dietetics/Nutritional Science": 1
+      },
+      "member_disciplines_on_long_codes": {
+        "Dietetics/Nutritional Science": 1
+      },
+      "decidable": true,
+      "why": "every member that resolves on a code longer than 2 characters reads Dietetics/Nutritional Science (1 of them)",
+      "members_say": "Dietetics/Nutritional Science"
+    },
+    {
       "id": "PEDS M1018",
       "title": "Personalized Fitness Planning for Lifetime Wellness",
       "id_system": "M-ID",
@@ -308,6 +329,69 @@
       "decidable": true,
       "why": "every member that resolves on a code longer than 2 characters reads Kinesiology (1 of them)",
       "members_say": "Kinesiology"
+    },
+    {
+      "id": "VNRS M1169",
+      "title": "Licensed Vocational Nursing - 1",
+      "id_system": "M-ID",
+      "recorded_discipline": "Licensed Vocational Nursing",
+      "members": 3,
+      "subject_codes": [
+        "AH",
+        "NURS"
+      ],
+      "member_disciplines": {
+        "Health": 1,
+        "Nursing": 1
+      },
+      "member_disciplines_on_long_codes": {
+        "Nursing": 1
+      },
+      "decidable": true,
+      "why": "every member that resolves on a code longer than 2 characters reads Nursing (1 of them)",
+      "members_say": "Nursing"
+    },
+    {
+      "id": "VNRS M1173",
+      "title": "Licensed Vocational Nursing - 2",
+      "id_system": "M-ID",
+      "recorded_discipline": "Licensed Vocational Nursing",
+      "members": 3,
+      "subject_codes": [
+        "AH",
+        "NURS"
+      ],
+      "member_disciplines": {
+        "Health": 1,
+        "Nursing": 1
+      },
+      "member_disciplines_on_long_codes": {
+        "Nursing": 1
+      },
+      "decidable": true,
+      "why": "every member that resolves on a code longer than 2 characters reads Nursing (1 of them)",
+      "members_say": "Nursing"
+    },
+    {
+      "id": "VNRS M1176",
+      "title": "Licensed Vocational Nursing - 3",
+      "id_system": "M-ID",
+      "recorded_discipline": "Licensed Vocational Nursing",
+      "members": 3,
+      "subject_codes": [
+        "AH",
+        "NURS"
+      ],
+      "member_disciplines": {
+        "Health": 1,
+        "Nursing": 1
+      },
+      "member_disciplines_on_long_codes": {
+        "Nursing": 1
+      },
+      "decidable": true,
+      "why": "every member that resolves on a code longer than 2 characters reads Nursing (1 of them)",
+      "members_say": "Nursing"
     },
     {
       "id": "THTR M1121",
@@ -589,6 +673,33 @@
       },
       "decidable": false,
       "why": "the members disagree among themselves (Commercial Music and Theater Arts), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
+      "members_say": null
+    },
+    {
+      "id": "BRDC M1063",
+      "title": "News, Sports, and Live Remote Broadcasting for Radio & Television",
+      "id_system": "M-ID",
+      "recorded_discipline": "Broadcasting Technology",
+      "members": 10,
+      "subject_codes": [
+        "COMM",
+        "DM",
+        "MEDIA",
+        "RTVF"
+      ],
+      "member_disciplines": {
+        "Communication Studies": 1,
+        "Multimedia": 1,
+        "Media Production": 1,
+        "Film and Media Studies": 1
+      },
+      "member_disciplines_on_long_codes": {
+        "Communication Studies": 1,
+        "Media Production": 1,
+        "Film and Media Studies": 1
+      },
+      "decidable": false,
+      "why": "the members disagree among themselves (Communication Studies and Film and Media Studies and Media Production), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
       "members_say": null
     },
     {
@@ -2241,6 +2352,28 @@
       "members_say": null
     },
     {
+      "id": "FTVE M1581",
+      "title": "Film as an International Art Form",
+      "id_system": "M-ID",
+      "recorded_discipline": "Film and Media Studies",
+      "members": 3,
+      "subject_codes": [
+        "ART",
+        "DRAMA"
+      ],
+      "member_disciplines": {
+        "Art": 1,
+        "Drama/Theater Arts": 1
+      },
+      "member_disciplines_on_long_codes": {
+        "Art": 1,
+        "Drama/Theater Arts": 1
+      },
+      "decidable": false,
+      "why": "the members disagree among themselves (Art and Drama/Theater Arts), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
+      "members_say": null
+    },
+    {
       "id": "HLTH M1113",
       "title": "Occupational Therapy Skills in Physical Rehabilitation, Orthopedic, and Medical Intervention",
       "id_system": "M-ID",
@@ -2411,6 +2544,28 @@
       },
       "decidable": false,
       "why": "the members disagree among themselves (Automotive Technology and Fire Technology), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
+      "members_say": null
+    },
+    {
+      "id": "ELET M1192",
+      "title": "Digital Devices and Circuits",
+      "id_system": "M-ID",
+      "recorded_discipline": "Electronics",
+      "members": 2,
+      "subject_codes": [
+        "CNET",
+        "EET"
+      ],
+      "member_disciplines": {
+        "Computer Information Systems": 1,
+        "Electronic Technology": 1
+      },
+      "member_disciplines_on_long_codes": {
+        "Computer Information Systems": 1,
+        "Electronic Technology": 1
+      },
+      "decidable": false,
+      "why": "the members disagree among themselves (Computer Information Systems and Electronic Technology), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
       "members_say": null
     },
     {
