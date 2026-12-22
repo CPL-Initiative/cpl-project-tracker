@@ -407,10 +407,12 @@ check("a comment starts a sweep only from cobi-cto, or samueltlee opening a Read
 check("the comment body is read only inside the job's if, never in a run: step or env (item 2)",
       _ifs and code.count("github.event.comment.body") == 1 and "github.event.comment.body" in _ifs
       and "comment.body" not in code.replace(_ifs, ""))
-check("a JS tests run starts a sweep on a pull request or a push to main, and nothing else (item 3)",
+# A run on main sweeps whatever started it (S862n, 2026-12-22): main_is_red counts every MAIN_EVENTS run on main, so a
+# scheduled run that turns main green must sweep too (six cleared PRs waited 05:52Z to 07:14Z on 2026-12-08).
+check("a JS tests run starts a sweep on a pull request or on main by any event, and nothing else (item 3)",
       re.sub(r"\s+", " ", _ifs).find("(github.event_name != 'workflow_run' || (github.event.workflow_run.event == "
-                                      "'pull_request' || (github.event.workflow_run.event == 'push' && "
-                                      "github.event.workflow_run.head_branch == 'main')))") >= 0, _ifs)
+                                      "'pull_request' || github.event.workflow_run.head_branch == 'main'))") >= 0
+      and _ifs.count("github.event.workflow_run.") == 2 and "workflow_run.event == 'push'" not in _ifs, _ifs)
 check("no doc or header cites the cron's minutes as the schedule (item 5)",
       not re.search(r":07( and |/|, ):37", wf) and not re.search(
           r":07( and |/|, ):37", open(os.path.join(HERE, "..", "docs", "ci_merge_lessons.md"), encoding="utf-8").read())
