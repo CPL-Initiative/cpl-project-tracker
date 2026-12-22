@@ -38,9 +38,9 @@
   "NOT LISTED": "the 385 round's letter B (kb/_program_confidence_bar.py NOT_IN_CATALOG)"
  },
  "totals": {
-  "CLOSE": 26,
+  "CLOSE": 25,
   "EXACT": 59,
-  "NOT LISTED": 28,
+  "NOT LISTED": 29,
   "RETIRED": 7
  },
  "actions": {
@@ -48,8 +48,8 @@
   "ge_pattern_collected": 2,
   "held_parent_page": 2,
   "listed_twice": 18,
-  "not_in_catalog": 28,
-  "pin": 54,
+  "not_in_catalog": 29,
+  "pin": 53,
   "retire": 7
  },
  "programs": [
@@ -537,22 +537,15 @@
    "cn": "12143",
    "our_title": "Art Digital Media 3D Modeling & Animation",
    "our_award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-   "verdict": "CLOSE",
+   "verdict": "NOT LISTED",
    "verdict_as_read": "CLOSE",
-   "call": "file, low bar, flag \"close match, verify\"",
-   "catalog_title": "Certificate of Achievement in Animation",
-   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-animation-fall-2020",
-   "action": "pin",
-   "catalog_heading": "Certificate of Achievement in Animation",
-   "printed_title": "Animation",
-   "bar": 40,
-   "pin": {
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-animation-fall-2020",
-    "evidence": "Art Digital Media 3D Modeling & Animation Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u 12143: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, low bar, flag \"close match, verify\"). The heading prints 'Certificate of Achievement in Animation'.",
-    "catalog_check": "close",
-    "round": "blocked-catalog-120-2026-11-28",
-    "printed_title": "Animation"
-   }
+   "call": "keep Active, low bar, flag \"not in current catalog\"",
+   "catalog_title": null,
+   "url": null,
+   "action": "not_in_catalog",
+   "why_no_pin": "kept Active in the gap, flagged not in the current catalog (letter B)",
+   "recommendation": "B",
+   "note": "Sam, 2026-12-22: a different certificate from 15839 Animation. The page first matched totals 21 units, 15839's; 12143 is 36, and the catalog prints no page for it."
   },
   {
    "college": "Diablo Valley College",

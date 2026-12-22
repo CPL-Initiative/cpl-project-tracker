@@ -50,6 +50,10 @@ CONFIRM_TO = 0.8  # a confirm-as-is row lifts confidence_title to at least the r
 
 # Sam's reviewer identities in the committed records (credentials.json, the kb_curation overlay, unified_titles.json).
 SAM_IDS = {"slee@cccco.edu", "samueltlee"}
+# A title a person, or a ruled decision's cohort, assigned through the exhibit decisions: kb/unified_titles.json stamps
+# it so. A row written before that decision never moves it back (S863: Sam's six titles of 2026-12-22, which this list's
+# cert_twin rows would have returned to "(Industry Certification)").
+CURATOR_ASSIGNED = "curator (CER unclassified-triage"
 
 GRADED_TYPES = {"Credit By Exam", "Portfolio Review"}
 CERT_TYPES = {"Industry Certification", "Standardized Assessment", "Military", "Other"}
@@ -263,6 +267,8 @@ def plan(rows, ut, creds, arts, with_exhibit_grain=False, slash_plan=None, no_co
                 held = "exhibit id not seen on this local title"
             elif r.get("to") == r.get("from"):
                 held = "target is the current canonical"
+            elif r["action"] == "repoint" and str((ut.get(key) or {}).get("classified_by") or "").startswith(CURATOR_ASSIGNED):
+                held = "a curator's decision set this title; a bot row never moves it"
             elif r["action"] == "repoint":
                 held = slash_wait(r["to"], creds, slash_plan)
         decided.append([r, key, grain, held])

@@ -2,13 +2,13 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 223,
+  "rows": 222,
   "by_area": {
    "exhibits": 25,
    "subjects": 7,
    "common_crs": 2,
    "courses": 60,
-   "programs": 106,
+   "programs": 105,
    "skyview": 4,
    "library": 3,
    "credentials": 9,
@@ -4296,35 +4296,6 @@
   },
   {
    "area": "programs",
-   "id": "hunt-programs-diablo-valley-12143-pin-address-form",
-   "key": "hunt-programs-diablo-valley-12143-pin-address-form",
-   "kind": "reader_fix",
-   "college": "Diablo Valley College",
-   "source": "The S785n page-finder worker's report on issue #3358 (2026-12-09T08:08Z); not read again by the 09:12Z firing of S786n",
-   "reason": "As the S785n finder worker reported: Diablo Valley's pin for 12143 misses on the form of the address. The capture reads the page as program,<slug> and the pin names it program/<slug>, so the pin never binds; 15839 holds the page. A reader build item: compare a pin and a read page on one address form, with a test, then a free capture. It leaves when 12143's pin binds or the capture account says why 15839 keeps the page.",
-   "examples": [
-    "12143 (pinned as program/<slug>, read as program,<slug>)",
-    "15839 (holds the page)"
-   ],
-   "found_on": "2026-12-09",
-   "recheck_on": "2026-12-25",
-   "owner": "Sky (Programs)",
-   "frees": {
-    "n": 1,
-    "what": "programs"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S786n night run, the 09:12Z firing of 2026-12-09",
-   "recheck_note": "#5291 gives the pin and the page one address form. The pin names 15839 Animation's filed page (10 of 10, passing); it is Sam's call of 2026-11-28 and stays. Owner Sam: keep the pin (the default), or file 12143 listed_twice under 15839. Thursday's capture of Diablo Valley writes the account."
-  },
-  {
-   "area": "programs",
    "id": "hunt-programs-capture-lists-passing-first-reads",
    "key": "hunt-programs-capture-lists-passing-first-reads",
    "kind": "reader_fix",
@@ -7586,6 +7557,21 @@
     "owner": "Sky"
    },
    "area": "library"
+  },
+  {
+   "id": "hunt-programs-diablo-valley-12143-pin-address-form",
+   "kind": "close",
+   "reason": "Sam, 2026-12-22: 'Looks to me like the animations are not dupes but two diff certs'. The page totals 21 units, 15839's own; 12143 is 36 and takes no pin.",
+   "on": "2026-12-22",
+   "by": "S863",
+   "before": {
+    "frees": {
+     "n": 1,
+     "what": "programs"
+    },
+    "owner": "Sky (Programs)"
+   },
+   "area": "programs"
   }
  ]
 }
