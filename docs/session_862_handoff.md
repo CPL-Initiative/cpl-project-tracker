@@ -211,3 +211,42 @@ No `cpl_memory` row: the hunt row's close record holds the change. The docs lint
 **Let go:** no PR subscription, check-in or artifact watch was made.
 
 Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 10:12-10:50 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0.
+
+### The 11:12Z firing (S862n)
+
+No session was live (no open PR; #5288, the Exhibits List count, merged at 10:48Z) and the dashboard had its run
+(50934083873). Lock `S862n 2026-12-22T11:12Z`, released at the end. COBIx's newest comment on #3358 is still the
+misfiled-subjects read of 04:52Z; the newest comment of all is the 09:12Z firing's own.
+
+Mode: one session, tail mode (3 programs ready against a floor of 25, census of Dec 21 23:53Z, 30 more waiting on a
+reader change; no open PR; the UTC day's outline runs were used by S860, and outline work stays with its wake at
+00:07Z Dec 23). With the queue quiet, the firing took two Sky-owned hunt rows due Dec 10.
+
+- **A JS tests run on main starts a merge sweep whatever started it** (this PR; high-risk, since it changes
+  `cobix-merge.yml`, so it waits on COBIx). Only a push to main counted, so a scheduled run, the run after the
+  dashboard or a dispatch that turned main green started no sweep: six cleared PRs waited 05:52Z to 07:14Z on Dec 8
+  for the backstop. The job's condition now reads a pull request or `head_branch == 'main'`, the same events
+  `main_is_red` counts. `tests/cobix_merge_test.py` item 3 pins it (185 of 185). It closes
+  `hunt-queue-cobix-merge-no-sweep-on-scheduled-green`.
+- **Why keep-better named a load with nothing to load: found, not changed.** The two filed accounts show the live
+  read handed to it on Dec 8 held only that night's reread (4 control numbers at Cuyamaca, 8 at Los Angeles
+  Trade-Technical), and the script reads a control number `live_runs` omits as having no live row. So it named
+  `step=load` for the kept records of earlier, carried runs: 21 at Cuyamaca, 1 at Los Angeles Trade-Technical. A live
+  read (database time 11:14Z) finds all 22 live at the run their account names. The dispatch was never run and
+  would have inserted nothing. The row's reason and what it waits for now say this; rechecked to Dec 29. No code
+  change: tail mode sends no reread, so no account is written this way until one runs again.
+- **The CER procedures workflow** had not started its Dec 22 run at 11:15Z (newest: 50855404600, the Dec 21 failure
+  before #5266; Dec 18 to 21 started between 13:36Z and 17:14Z): outcome not recorded.
+
+**Hunt rows: added 0, closed 1, rechecked 1.** 112 rows remain past their recheck date
+(`hunt-hunt-rows-167-past-their-recheck-date-s847n`).
+
+One `cpl_memory` row: `f-keep-better-partial-live-read-names-load-s862n`. Steps 6 to 10 were read at 10:20Z and not
+read again. The docs lint was not run (a light checkpoint).
+
+**For the next firing.** 1. This PR: COBIx's verdict, then the merge workflow. 2. The CER procedures run for Dec 22.
+3. Thursday's rotation (06:12Z Dec 25) takes American River first. 4. Outline work at S860's wake, 00:07Z Dec 23.
+
+**Let go:** no PR subscription, check-in or artifact watch was made.
+
+Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 11:12-11:40 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: this PR (its head is named on #3358). Hunt rows added: 0.

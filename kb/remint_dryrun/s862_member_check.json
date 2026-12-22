@@ -1,0 +1,1185 @@
+{
+ "_about": "The member check (S862, 2026-12-22) of the 235 ready misfile moves: every member course in unified_courses_members.js (generated 2026-12-22 00:45) read by code and title, with its description where the title left doubt. agree = every member fits the target; mixed = one does not, so the group waits for a split. Read by kb/_misfile_ready_dryrun.py.",
+ "_read_by": "Sky 862",
+ "counts": {
+  "agree": 233,
+  "mixed": 2
+ },
+ "checks": {
+  "AGRI M1013": {
+   "verdict": "agree",
+   "target": "Recreation Administration",
+   "note": "every member course fits Recreation Administration"
+  },
+  "AGRI M1027": {
+   "verdict": "agree",
+   "target": "Brewing,Fermentation and Distillery Sciences",
+   "note": "every member course fits Brewing,Fermentation and Distillery Sciences"
+  },
+  "AGRI M1030": {
+   "verdict": "agree",
+   "target": "Recreation Administration",
+   "note": "every member course fits Recreation Administration"
+  },
+  "AGRI M1033": {
+   "verdict": "agree",
+   "target": "Recreation Administration",
+   "note": "every member course fits Recreation Administration"
+  },
+  "AGRI M1038": {
+   "verdict": "agree",
+   "target": "Recreation Administration",
+   "note": "every member course fits Recreation Administration"
+  },
+  "AGRI M1053": {
+   "verdict": "agree",
+   "target": "Recreation Administration",
+   "note": "every member course fits Recreation Administration"
+  },
+  "ARTD M1010": {
+   "verdict": "agree",
+   "target": "Art",
+   "note": "every member course fits Art"
+  },
+  "ARTD M1011": {
+   "verdict": "agree",
+   "target": "Art",
+   "note": "every member course fits Art"
+  },
+  "ARTD M1519": {
+   "verdict": "agree",
+   "target": "Art",
+   "note": "every member course fits Art"
+  },
+  "ARTD M1569": {
+   "verdict": "agree",
+   "target": "Art",
+   "note": "every member course fits Art"
+  },
+  "ARTD M1635": {
+   "verdict": "agree",
+   "target": "Art",
+   "note": "every member course fits Art"
+  },
+  "ARTD M1636": {
+   "verdict": "agree",
+   "target": "Art",
+   "note": "every member course fits Art"
+  },
+  "ARTD M1648": {
+   "verdict": "agree",
+   "target": "Art",
+   "note": "every member course fits Art"
+  },
+  "ARTD M1657": {
+   "verdict": "agree",
+   "target": "Art",
+   "note": "every member course fits Art"
+  },
+  "ARTS M1090": {
+   "verdict": "agree",
+   "target": "Interior Design",
+   "note": "every member course fits Interior Design"
+  },
+  "ARTS M1091": {
+   "verdict": "agree",
+   "target": "Interior Design",
+   "note": "every member course fits Interior Design"
+  },
+  "ARTS M1095": {
+   "verdict": "agree",
+   "target": "Interior Design",
+   "note": "every member course fits Interior Design"
+  },
+  "ARTS M1096": {
+   "verdict": "mixed",
+   "target": "Interior Design",
+   "note": "two Ohlone interior design courses beside Evergreen Valley DESGN 31 Design Modelmaking, a general design course"
+  },
+  "ARTS M1169": {
+   "verdict": "agree",
+   "target": "Journalism",
+   "note": "every member course fits Journalism"
+  },
+  "ARTS M1218": {
+   "verdict": "agree",
+   "target": "Interior Design",
+   "note": "every member course fits Interior Design"
+  },
+  "ARTS M1279": {
+   "verdict": "agree",
+   "target": "Interior Design",
+   "note": "every member course fits Interior Design"
+  },
+  "ARTS M1581": {
+   "verdict": "agree",
+   "target": "Film and Media Studies",
+   "note": "every member course fits Film and Media Studies"
+  },
+  "AUTO M1055": {
+   "verdict": "agree",
+   "target": "Welding",
+   "note": "every member course fits Welding"
+  },
+  "AUTO M1203": {
+   "verdict": "agree",
+   "target": "Small Engine Mechanics",
+   "note": "every member course fits Small Engine Mechanics"
+  },
+  "AUTO M1276": {
+   "verdict": "agree",
+   "target": "Auto Body Technology",
+   "note": "every member course fits Auto Body Technology"
+  },
+  "AUTO M1277": {
+   "verdict": "agree",
+   "target": "Auto Body Technology",
+   "note": "every member course fits Auto Body Technology"
+  },
+  "AUTO M9002": {
+   "verdict": "agree",
+   "target": "Auto Body Technology",
+   "note": "every member course fits Auto Body Technology"
+  },
+  "AUTO M9026": {
+   "verdict": "agree",
+   "target": "Auto Body Technology",
+   "note": "every member course fits Auto Body Technology"
+  },
+  "AUTO M9043": {
+   "verdict": "agree",
+   "target": "Upholstering",
+   "note": "every member course fits Upholstering"
+  },
+  "AUTO M9044": {
+   "verdict": "agree",
+   "target": "Upholstering",
+   "note": "every member course fits Upholstering"
+  },
+  "AUTO M9049": {
+   "verdict": "agree",
+   "target": "Transportation",
+   "note": "every member course fits Transportation"
+  },
+  "AUTO M9071": {
+   "verdict": "agree",
+   "target": "Marine Engine Technology",
+   "note": "every member course fits Marine Engine Technology"
+  },
+  "AVIA M1011": {
+   "verdict": "agree",
+   "target": "Uncrewed Aircraft System (UAS) Technology",
+   "note": "every member course fits Uncrewed Aircraft System (UAS) Technology"
+  },
+  "AVIA M1021": {
+   "verdict": "agree",
+   "target": "Uncrewed Aircraft System (UAS) Technology",
+   "note": "every member course fits Uncrewed Aircraft System (UAS) Technology"
+  },
+  "AVIA M1023": {
+   "verdict": "agree",
+   "target": "Uncrewed Aircraft System (UAS) Technology",
+   "note": "every member course fits Uncrewed Aircraft System (UAS) Technology"
+  },
+  "AVIA M1056": {
+   "verdict": "agree",
+   "target": "Fire Technology",
+   "note": "every member course fits Fire Technology"
+  },
+  "AVIA M1059": {
+   "verdict": "agree",
+   "target": "Uncrewed Aircraft System (UAS) Technology",
+   "note": "every member course fits Uncrewed Aircraft System (UAS) Technology"
+  },
+  "AVIA M1089": {
+   "verdict": "agree",
+   "target": "Uncrewed Aircraft System (UAS) Technology",
+   "note": "every member course fits Uncrewed Aircraft System (UAS) Technology"
+  },
+  "AVIA M1091": {
+   "verdict": "agree",
+   "target": "Uncrewed Aircraft System (UAS) Technology",
+   "note": "every member course fits Uncrewed Aircraft System (UAS) Technology"
+  },
+  "BIOL M1154": {
+   "verdict": "agree",
+   "target": "Biotechnology",
+   "note": "every member course fits Biotechnology"
+  },
+  "BIOL M1210": {
+   "verdict": "agree",
+   "target": "Earth Science",
+   "note": "every member course fits Earth Science"
+  },
+  "BIOL M1227": {
+   "verdict": "agree",
+   "target": "Nutritional Science/Dietetics",
+   "note": "every member course fits Nutritional Science/Dietetics"
+  },
+  "BIOL M1257": {
+   "verdict": "agree",
+   "target": "Photography",
+   "note": "every member course fits Photography"
+  },
+  "BIOL M1315": {
+   "verdict": "agree",
+   "target": "Equine Science",
+   "note": "every member course fits Equine Science"
+  },
+  "BSOT M1249": {
+   "verdict": "agree",
+   "target": "Adapted Computer Technology: Disabled Students Programs and Services",
+   "note": "every member course fits Adapted Computer Technology: Disabled Students Programs and Services"
+  },
+  "BSOT M1469": {
+   "verdict": "agree",
+   "target": "Banking and Finance",
+   "note": "every member course fits Banking and Finance"
+  },
+  "BUSI M1003": {
+   "verdict": "agree",
+   "target": "Industrial Safety",
+   "note": "every member course fits Industrial Safety"
+  },
+  "BUSI M1125": {
+   "verdict": "agree",
+   "target": "Real Estate",
+   "note": "every member course fits Real Estate"
+  },
+  "BUSI M1366": {
+   "verdict": "agree",
+   "target": "Legal Assisting",
+   "note": "every member course fits Legal Assisting"
+  },
+  "BUSI M1383": {
+   "verdict": "agree",
+   "target": "Military Studies",
+   "note": "every member course fits Military Studies"
+  },
+  "BUSI M1451": {
+   "verdict": "agree",
+   "target": "Court Reporting",
+   "note": "every member course fits Court Reporting"
+  },
+  "BUSI M1471": {
+   "verdict": "agree",
+   "target": "Health Information Technology",
+   "note": "every member course fits Health Information Technology"
+  },
+  "BUSI M1487": {
+   "verdict": "agree",
+   "target": "Real Estate",
+   "note": "every member course fits Real Estate"
+  },
+  "BUSI M1510": {
+   "verdict": "agree",
+   "target": "Hotel and Motel Services",
+   "note": "every member course fits Hotel and Motel Services"
+  },
+  "BUSI M1514": {
+   "verdict": "agree",
+   "target": "Military Studies",
+   "note": "every member course fits Military Studies"
+  },
+  "BUSI M9115": {
+   "verdict": "agree",
+   "target": "Travel Services",
+   "note": "every member course fits Travel Services"
+  },
+  "BUSI M9128": {
+   "verdict": "agree",
+   "target": "Real Estate",
+   "note": "every member course fits Real Estate"
+  },
+  "CDEV M1070": {
+   "verdict": "agree",
+   "target": "Education",
+   "note": "every member course fits Education"
+  },
+  "CDEV M1204": {
+   "verdict": "agree",
+   "target": "Mathematics",
+   "note": "every member course fits Mathematics"
+  },
+  "CDEV M1213": {
+   "verdict": "agree",
+   "target": "Education",
+   "note": "every member course fits Education"
+  },
+  "CDEV M1239": {
+   "verdict": "agree",
+   "target": "Registered Behavior Technician",
+   "note": "every member course fits Registered Behavior Technician"
+  },
+  "CHEM M1003": {
+   "verdict": "agree",
+   "target": "Nutritional Science/Dietetics",
+   "note": "every member course fits Nutritional Science/Dietetics"
+  },
+  "CNSM M1004": {
+   "verdict": "agree",
+   "target": "Electricity",
+   "note": "every member course fits Electricity"
+  },
+  "CNST M1026": {
+   "verdict": "agree",
+   "target": "Air Conditioning, Refrigeration, Heating",
+   "note": "every member course fits Air Conditioning, Refrigeration, Heating"
+  },
+  "CNST M1079": {
+   "verdict": "agree",
+   "target": "Welding",
+   "note": "every member course fits Welding"
+  },
+  "CNST M1108": {
+   "verdict": "agree",
+   "target": "Furniture Making",
+   "note": "every member course fits Furniture Making"
+  },
+  "CNST M1133": {
+   "verdict": "mixed",
+   "target": "Air Conditioning, Refrigeration, Heating",
+   "note": "Laney ECT 19 Psychrometrics (air conditioning) beside Victor Valley CT 119 Load Calculations and Circuit Design, whose title reads as electrical wiring and which has no description on file"
+  },
+  "COMM M1001": {
+   "verdict": "agree",
+   "target": "English as a Second Language",
+   "note": "every member course fits English as a Second Language"
+  },
+  "COMM M1003": {
+   "verdict": "agree",
+   "target": "English as a Second Language",
+   "note": "every member course fits English as a Second Language"
+  },
+  "COMM M1005": {
+   "verdict": "agree",
+   "target": "English as a Second Language",
+   "note": "every member course fits English as a Second Language"
+  },
+  "COMM M1016": {
+   "verdict": "agree",
+   "target": "Journalism",
+   "note": "every member course fits Journalism"
+  },
+  "COMM M1018": {
+   "verdict": "agree",
+   "target": "Broadcasting Technology",
+   "note": "every member course fits Broadcasting Technology"
+  },
+  "COMM M1079": {
+   "verdict": "agree",
+   "target": "Journalism",
+   "note": "every member course fits Journalism"
+  },
+  "COMM M1093": {
+   "verdict": "agree",
+   "target": "Journalism",
+   "note": "every member course fits Journalism"
+  },
+  "COMM M1104": {
+   "verdict": "agree",
+   "target": "Journalism",
+   "note": "every member course fits Journalism"
+  },
+  "COMM M1113": {
+   "verdict": "agree",
+   "target": "Journalism",
+   "note": "every member course fits Journalism"
+  },
+  "COMM M1114": {
+   "verdict": "agree",
+   "target": "Journalism",
+   "note": "every member course fits Journalism"
+  },
+  "COMM M9008": {
+   "verdict": "agree",
+   "target": "Computer Information Systems",
+   "note": "every member course fits Computer Information Systems"
+  },
+  "COMM M9010": {
+   "verdict": "agree",
+   "target": "Graphic Arts",
+   "note": "every member course fits Graphic Arts"
+  },
+  "COMM M9013": {
+   "verdict": "agree",
+   "target": "Graphic Arts",
+   "note": "every member course fits Graphic Arts"
+  },
+  "COMM M9015": {
+   "verdict": "agree",
+   "target": "Computer Information Systems",
+   "note": "every member course fits Computer Information Systems"
+  },
+  "COMM M9018": {
+   "verdict": "agree",
+   "target": "Computer Information Systems",
+   "note": "every member course fits Computer Information Systems"
+  },
+  "COMM M9019": {
+   "verdict": "agree",
+   "target": "Photography",
+   "note": "every member course fits Photography"
+  },
+  "COMP M9025": {
+   "verdict": "agree",
+   "target": "Drafting/CADD",
+   "note": "every member course fits Drafting/CADD"
+  },
+  "COMP M9026": {
+   "verdict": "agree",
+   "target": "Drafting/CADD",
+   "note": "every member course fits Drafting/CADD"
+  },
+  "COSM M1001": {
+   "verdict": "agree",
+   "target": "Barbering",
+   "note": "every member course fits Barbering"
+  },
+  "COSM M1004": {
+   "verdict": "agree",
+   "target": "Barbering",
+   "note": "every member course fits Barbering"
+  },
+  "COSM M1007": {
+   "verdict": "agree",
+   "target": "Barbering",
+   "note": "every member course fits Barbering"
+  },
+  "COSM M1009": {
+   "verdict": "agree",
+   "target": "Barbering",
+   "note": "every member course fits Barbering"
+  },
+  "COSM M1011": {
+   "verdict": "agree",
+   "target": "Barbering",
+   "note": "every member course fits Barbering"
+  },
+  "COSM M1023": {
+   "verdict": "agree",
+   "target": "Barbering",
+   "note": "every member course fits Barbering"
+  },
+  "COUN M1008": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1009": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1010": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1011": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1012": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1013": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1014": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1015": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1016": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1017": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1020": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1021": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1022": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1023": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1024": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1025": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1032": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1034": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1057": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1059": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1063": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1064": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1066": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1092": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1109": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1142": {
+   "verdict": "agree",
+   "target": "Administration of Justice",
+   "note": "every member course fits Administration of Justice"
+  },
+  "COUN M1156": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1157": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1164": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1165": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1166": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1167": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1171": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1172": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1180": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M1182": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "COUN M9028": {
+   "verdict": "agree",
+   "target": "Addiction Paraprofessional Training",
+   "note": "every member course fits Addiction Paraprofessional Training"
+  },
+  "CULN M1051": {
+   "verdict": "agree",
+   "target": "Brewing,Fermentation and Distillery Sciences",
+   "note": "every member course fits Brewing,Fermentation and Distillery Sciences"
+  },
+  "DANC M1439": {
+   "verdict": "agree",
+   "target": "Stagecraft",
+   "note": "every member course fits Stagecraft"
+  },
+  "DRAF M1009": {
+   "verdict": "agree",
+   "target": "Multimedia",
+   "note": "every member course fits Multimedia"
+  },
+  "DRAF M1024": {
+   "verdict": "agree",
+   "target": "Multimedia",
+   "note": "every member course fits Multimedia"
+  },
+  "DRAF M1064": {
+   "verdict": "agree",
+   "target": "Multimedia",
+   "note": "every member course fits Multimedia"
+  },
+  "DRAF M1065": {
+   "verdict": "agree",
+   "target": "Multimedia",
+   "note": "every member course fits Multimedia"
+  },
+  "DRAF M1067": {
+   "verdict": "agree",
+   "target": "Multimedia",
+   "note": "every member course fits Multimedia"
+  },
+  "DRAF M1072": {
+   "verdict": "agree",
+   "target": "Multimedia",
+   "note": "every member course fits Multimedia"
+  },
+  "DRAF M9001": {
+   "verdict": "agree",
+   "target": "Fashion and Related Technologies",
+   "note": "every member course fits Fashion and Related Technologies"
+  },
+  "DRAF M9007": {
+   "verdict": "agree",
+   "target": "Fashion and Related Technologies",
+   "note": "every member course fits Fashion and Related Technologies"
+  },
+  "EDUC M1057": {
+   "verdict": "agree",
+   "target": "Kinesiology",
+   "note": "every member course fits Kinesiology"
+  },
+  "EDUC M1061": {
+   "verdict": "agree",
+   "target": "Mathematics",
+   "note": "every member course fits Mathematics"
+  },
+  "EDUC M9015": {
+   "verdict": "agree",
+   "target": "Art",
+   "note": "every member course fits Art"
+  },
+  "EDUC M9040": {
+   "verdict": "agree",
+   "target": "Computer Information Systems",
+   "note": "every member course fits Computer Information Systems"
+  },
+  "ELEC M9010": {
+   "verdict": "agree",
+   "target": "Interdisciplinary-Basic Skills: Noncredit",
+   "note": "every member course fits Interdisciplinary-Basic Skills: Noncredit"
+  },
+  "ELEC M9047": {
+   "verdict": "agree",
+   "target": "Interdisciplinary-Basic Skills: Noncredit",
+   "note": "every member course fits Interdisciplinary-Basic Skills: Noncredit"
+  },
+  "ELEC M9057": {
+   "verdict": "agree",
+   "target": "Interdisciplinary-Basic Skills: Noncredit",
+   "note": "every member course fits Interdisciplinary-Basic Skills: Noncredit"
+  },
+  "ELET M1082": {
+   "verdict": "agree",
+   "target": "Environmental Technologies",
+   "note": "every member course fits Environmental Technologies"
+  },
+  "ELET M1091": {
+   "verdict": "agree",
+   "target": "Environmental Technologies",
+   "note": "every member course fits Environmental Technologies"
+  },
+  "ENGL M1354": {
+   "verdict": "agree",
+   "target": "Journalism",
+   "note": "every member course fits Journalism"
+  },
+  "ENGR M1003": {
+   "verdict": "agree",
+   "target": "Welding",
+   "note": "every member course fits Welding"
+  },
+  "ENGR M1018": {
+   "verdict": "agree",
+   "target": "Welding",
+   "note": "every member course fits Welding"
+  },
+  "ENVS M1088": {
+   "verdict": "agree",
+   "target": "Fire Technology",
+   "note": "every member course fits Fire Technology"
+  },
+  "ENVS M1089": {
+   "verdict": "agree",
+   "target": "Fire Technology",
+   "note": "every member course fits Fire Technology"
+  },
+  "ENVS M1090": {
+   "verdict": "agree",
+   "target": "Fire Technology",
+   "note": "every member course fits Fire Technology"
+  },
+  "ETHS M1181": {
+   "verdict": "agree",
+   "target": "Religious Studies",
+   "note": "every member course fits Religious Studies"
+  },
+  "FASH M9026": {
+   "verdict": "agree",
+   "target": "Upholstering",
+   "note": "every member course fits Upholstering"
+  },
+  "FASH M9027": {
+   "verdict": "agree",
+   "target": "Upholstering",
+   "note": "every member course fits Upholstering"
+  },
+  "FCSH M9030": {
+   "verdict": "agree",
+   "target": "Ornamental Horticulture",
+   "note": "every member course fits Ornamental Horticulture"
+  },
+  "FCSH M9037": {
+   "verdict": "agree",
+   "target": "Art",
+   "note": "every member course fits Art"
+  },
+  "FCSH M9038": {
+   "verdict": "agree",
+   "target": "Art",
+   "note": "every member course fits Art"
+  },
+  "FCSH M9062": {
+   "verdict": "agree",
+   "target": "Ornamental Horticulture",
+   "note": "every member course fits Ornamental Horticulture"
+  },
+  "FDNT M9034": {
+   "verdict": "agree",
+   "target": "Culinary Arts/Food Technology",
+   "note": "every member course fits Culinary Arts/Food Technology"
+  },
+  "FDNT M9038": {
+   "verdict": "agree",
+   "target": "Culinary Arts/Food Technology",
+   "note": "every member course fits Culinary Arts/Food Technology"
+  },
+  "FTVE M1149": {
+   "verdict": "agree",
+   "target": "Journalism",
+   "note": "every member course fits Journalism"
+  },
+  "GFCD M1047": {
+   "verdict": "agree",
+   "target": "Photography",
+   "note": "every member course fits Photography"
+  },
+  "HLTH M1009": {
+   "verdict": "agree",
+   "target": "Physical Therapy Assisting",
+   "note": "every member course fits Physical Therapy Assisting"
+  },
+  "HLTH M1029": {
+   "verdict": "agree",
+   "target": "Dental Technology",
+   "note": "every member course fits Dental Technology"
+  },
+  "HLTH M1034": {
+   "verdict": "agree",
+   "target": "Cardiovascular Technology",
+   "note": "every member course fits Cardiovascular Technology"
+  },
+  "HLTH M1040": {
+   "verdict": "agree",
+   "target": "Athletic Training",
+   "note": "every member course fits Athletic Training"
+  },
+  "HLTH M1041": {
+   "verdict": "agree",
+   "target": "Athletic Training",
+   "note": "every member course fits Athletic Training"
+  },
+  "HLTH M1054": {
+   "verdict": "agree",
+   "target": "Cardiovascular Technology",
+   "note": "every member course fits Cardiovascular Technology"
+  },
+  "HLTH M1086": {
+   "verdict": "agree",
+   "target": "Nursing",
+   "note": "every member course fits Nursing"
+  },
+  "HLTH M1155": {
+   "verdict": "agree",
+   "target": "Physical Therapy Assisting",
+   "note": "every member course fits Physical Therapy Assisting"
+  },
+  "HLTH M1164": {
+   "verdict": "agree",
+   "target": "Pharmacy Technology",
+   "note": "every member course fits Pharmacy Technology"
+  },
+  "HLTH M1165": {
+   "verdict": "agree",
+   "target": "Vision Care Technology",
+   "note": "every member course fits Vision Care Technology"
+  },
+  "HLTH M1169": {
+   "verdict": "agree",
+   "target": "Licensed Vocational Nursing",
+   "note": "every member course fits Licensed Vocational Nursing"
+  },
+  "HLTH M1173": {
+   "verdict": "agree",
+   "target": "Licensed Vocational Nursing",
+   "note": "every member course fits Licensed Vocational Nursing"
+  },
+  "HLTH M1175": {
+   "verdict": "agree",
+   "target": "Cardiovascular Technology",
+   "note": "every member course fits Cardiovascular Technology"
+  },
+  "HLTH M1176": {
+   "verdict": "agree",
+   "target": "Licensed Vocational Nursing",
+   "note": "every member course fits Licensed Vocational Nursing"
+  },
+  "HLTH M1179": {
+   "verdict": "agree",
+   "target": "Dental Technology",
+   "note": "every member course fits Dental Technology"
+  },
+  "HLTH M1196": {
+   "verdict": "agree",
+   "target": "Vision Care Technology",
+   "note": "every member course fits Vision Care Technology"
+  },
+  "HLTH M1205": {
+   "verdict": "agree",
+   "target": "Pharmacy Technology",
+   "note": "every member course fits Pharmacy Technology"
+  },
+  "HLTH M1206": {
+   "verdict": "agree",
+   "target": "Speech Language Pathology",
+   "note": "every member course fits Speech Language Pathology"
+  },
+  "HLTH M1208": {
+   "verdict": "agree",
+   "target": "Vision Care Technology",
+   "note": "every member course fits Vision Care Technology"
+  },
+  "HLTH M1211": {
+   "verdict": "agree",
+   "target": "Cardiovascular Technology",
+   "note": "every member course fits Cardiovascular Technology"
+  },
+  "HLTH M1215": {
+   "verdict": "agree",
+   "target": "Dental Technology",
+   "note": "every member course fits Dental Technology"
+  },
+  "HLTH M1223": {
+   "verdict": "agree",
+   "target": "Physical Therapy Assisting",
+   "note": "every member course fits Physical Therapy Assisting"
+  },
+  "HLTH M1224": {
+   "verdict": "agree",
+   "target": "Radiological Technology",
+   "note": "every member course fits Radiological Technology"
+  },
+  "HLTH M1225": {
+   "verdict": "agree",
+   "target": "Physical Therapy Assisting",
+   "note": "every member course fits Physical Therapy Assisting"
+  },
+  "HLTH M9022": {
+   "verdict": "agree",
+   "target": "Mortuary Science",
+   "note": "every member course fits Mortuary Science"
+  },
+  "HLTH M9024": {
+   "verdict": "agree",
+   "target": "Occupational Therapy Assisting",
+   "note": "every member course fits Occupational Therapy Assisting"
+  },
+  "HLTH M9027": {
+   "verdict": "agree",
+   "target": "Registered Behavior Technician",
+   "note": "every member course fits Registered Behavior Technician"
+  },
+  "HLTH M9074": {
+   "verdict": "agree",
+   "target": "Physical Therapy Assisting",
+   "note": "every member course fits Physical Therapy Assisting"
+  },
+  "HTEC M1103": {
+   "verdict": "agree",
+   "target": "Surgical Technology",
+   "note": "every member course fits Surgical Technology"
+  },
+  "HVAC M1077": {
+   "verdict": "agree",
+   "target": "Steamfitting",
+   "note": "every member course fits Steamfitting"
+  },
+  "HVAC M1114": {
+   "verdict": "agree",
+   "target": "Plumbing",
+   "note": "every member course fits Plumbing"
+  },
+  "HVAC M1119": {
+   "verdict": "agree",
+   "target": "Plumbing",
+   "note": "every member course fits Plumbing"
+  },
+  "HVAC M1122": {
+   "verdict": "agree",
+   "target": "Electronics",
+   "note": "every member course fits Electronics"
+  },
+  "IDST M9071": {
+   "verdict": "agree",
+   "target": "Geography",
+   "note": "every member course fits Geography"
+  },
+  "IDST M9257": {
+   "verdict": "agree",
+   "target": "Geography",
+   "note": "every member course fits Geography"
+  },
+  "IMNT M1012": {
+   "verdict": "agree",
+   "target": "Welding",
+   "note": "every member course fits Welding"
+  },
+  "INDT M1054": {
+   "verdict": "agree",
+   "target": "Engineering",
+   "note": "every member course fits Engineering"
+  },
+  "INDT M1076": {
+   "verdict": "agree",
+   "target": "Engineering",
+   "note": "every member course fits Engineering"
+  },
+  "INDT M1120": {
+   "verdict": "agree",
+   "target": "Computer Information Systems",
+   "note": "every member course fits Computer Information Systems"
+  },
+  "INDT M1122": {
+   "verdict": "agree",
+   "target": "Electromicroscopy",
+   "note": "every member course fits Electromicroscopy"
+  },
+  "INDT M1124": {
+   "verdict": "agree",
+   "target": "Printing Technology",
+   "note": "every member course fits Printing Technology"
+  },
+  "INDT M1134": {
+   "verdict": "agree",
+   "target": "Electromicroscopy",
+   "note": "every member course fits Electromicroscopy"
+  },
+  "INDT M1140": {
+   "verdict": "agree",
+   "target": "Marine Diving Technology",
+   "note": "every member course fits Marine Diving Technology"
+  },
+  "INDT M1142": {
+   "verdict": "agree",
+   "target": "Printing Technology",
+   "note": "every member course fits Printing Technology"
+  },
+  "INDT M9005": {
+   "verdict": "agree",
+   "target": "Marine Engine Technology",
+   "note": "every member course fits Marine Engine Technology"
+  },
+  "INDT M9008": {
+   "verdict": "agree",
+   "target": "Marine Engine Technology",
+   "note": "every member course fits Marine Engine Technology"
+  },
+  "ITIS M1123": {
+   "verdict": "agree",
+   "target": "Geography",
+   "note": "every member course fits Geography"
+  },
+  "ITIS M1124": {
+   "verdict": "agree",
+   "target": "Geography",
+   "note": "every member course fits Geography"
+  },
+  "ITIS M1192": {
+   "verdict": "agree",
+   "target": "Electronics",
+   "note": "every member course fits Electronics"
+  },
+  "ITIS M1342": {
+   "verdict": "agree",
+   "target": "Uncrewed Aircraft System (UAS) Technology",
+   "note": "every member course fits Uncrewed Aircraft System (UAS) Technology"
+  },
+  "ITIS M1520": {
+   "verdict": "agree",
+   "target": "Geography",
+   "note": "every member course fits Geography"
+  },
+  "ITIS M1547": {
+   "verdict": "agree",
+   "target": "Adapted Computer Technology: Disabled Students Programs and Services",
+   "note": "every member course fits Adapted Computer Technology: Disabled Students Programs and Services"
+  },
+  "ITIS M9054": {
+   "verdict": "agree",
+   "target": "Geography",
+   "note": "every member course fits Geography"
+  },
+  "KINE M1143": {
+   "verdict": "agree",
+   "target": "Physical Therapy Assisting",
+   "note": "every member course fits Physical Therapy Assisting"
+  },
+  "MACH M1041": {
+   "verdict": "agree",
+   "target": "Welding",
+   "note": "every member course fits Welding"
+  },
+  "MACH M1044": {
+   "verdict": "agree",
+   "target": "Welding",
+   "note": "every member course fits Welding"
+  },
+  "MATH M1335": {
+   "verdict": "agree",
+   "target": "Multimedia",
+   "note": "every member course fits Multimedia"
+  },
+  "MRKT M1015": {
+   "verdict": "agree",
+   "target": "Retailing",
+   "note": "every member course fits Retailing"
+  },
+  "MULT M1114": {
+   "verdict": "agree",
+   "target": "Film and Media Studies",
+   "note": "every member course fits Film and Media Studies"
+  },
+  "MULT M9029": {
+   "verdict": "agree",
+   "target": "Office Technologies",
+   "note": "every member course fits Office Technologies"
+  },
+  "PHSC M1025": {
+   "verdict": "agree",
+   "target": "Earth Science",
+   "note": "every member course fits Earth Science"
+  },
+  "PHSC M1027": {
+   "verdict": "agree",
+   "target": "Earth Science",
+   "note": "every member course fits Earth Science"
+  },
+  "PHSC M1051": {
+   "verdict": "agree",
+   "target": "Physics/Astronomy",
+   "note": "every member course fits Physics/Astronomy"
+  },
+  "PLMB M1002": {
+   "verdict": "agree",
+   "target": "Welding",
+   "note": "every member course fits Welding"
+  },
+  "RADT M1027": {
+   "verdict": "agree",
+   "target": "Dental Technology",
+   "note": "every member course fits Dental Technology"
+  },
+  "VOCE M9017": {
+   "verdict": "agree",
+   "target": "Welding",
+   "note": "every member course fits Welding"
+  },
+  "VOCE M9021": {
+   "verdict": "agree",
+   "target": "Welding",
+   "note": "every member course fits Welding"
+  },
+  "VOCE M9039": {
+   "verdict": "agree",
+   "target": "Welding",
+   "note": "every member course fits Welding"
+  },
+  "VOCE M9045": {
+   "verdict": "agree",
+   "target": "Welding",
+   "note": "every member course fits Welding"
+  },
+  "VOCE M9049": {
+   "verdict": "agree",
+   "target": "Welding",
+   "note": "every member course fits Welding"
+  },
+  "VOCE M9085": {
+   "verdict": "agree",
+   "target": "Automotive Technology",
+   "note": "every member course fits Automotive Technology"
+  }
+ }
+}
