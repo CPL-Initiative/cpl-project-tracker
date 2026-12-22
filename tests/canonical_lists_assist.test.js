@@ -30,6 +30,13 @@ const SUBJECTS = { disciplines: {
   "Ethnic Studies": { canonical_subj4: "", reviewed_by: "", total_mids: 4 },
   "English": { canonical_subj4: "ENGL", reviewed_by: "slee@cccco.edu", total_mids: 9 }
 } };
+function worklistOf(rows) {
+  return { _stats: {}, groups: (rows || []).map(function (r) {
+    return { key: r.group_key, canonical: r.canonical, decision: r.decision || null, wordings: 2,
+      members: [{ rec: r.canonical, rows: 1 }], screens_objecting: [], acts_automatically: false,
+      official_id: null, title_divergent: false, recommended_subject: {}, secondary_subjects: [] };
+  }) };
+}
 function jsonRes(body, status) {
   const text = JSON.stringify(body);
   return { ok: (status || 200) < 300, status: status || 200,
@@ -73,6 +80,7 @@ function mount(hash, opts) {
     if (/discipline_canonical_subj4\.json/.test(u)) return Promise.resolve(jsonRes(opts.subjects || SUBJECTS));
     if (/title_abbreviations\.json/.test(u)) return Promise.resolve(opts.noFolds ? jsonRes({}, 404) : jsonRes(FOLDS));
     if (/kb_curation\?select=course_id,field,value,reviewed_at,reviewer_label/.test(u)) return Promise.resolve(jsonRes(opts.live || []));
+    if (/cr_reference_worklist\.json/.test(u)) return Promise.resolve(jsonRes(opts.worklist || worklistOf(opts.crs)));
     if (/cr_reference_decisions/.test(u)) return Promise.resolve(jsonRes(opts.crs || []));
     return Promise.resolve(jsonRes([], 404));
   };

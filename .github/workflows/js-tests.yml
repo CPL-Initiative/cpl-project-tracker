@@ -2067,13 +2067,13 @@ jobs:
       - name: MAP Custom Report loader guard (mapping, minimization, read-back)
         if: matrix.shard == 3
         run: python3 tests/map_custom_report_sync_test.py
-      # ACE's catalog CR text (S678): keyed on AceID, one row per pair, the typographic rule agreeing with
-      # cr_reference.js on one fixture, a side by side that adds up, and the migration's grants closed.
+      # ACE's catalog CR text (S678): keyed on AceID, one row per pair, the typographic rule on one fixture,
+      # a side by side that adds up, and the migration's grants closed.
       - name: ACE catalog CR text guard (key, typographic rule, grants)
         if: matrix.shard == 3
         run: python3 tests/map_ace_catalog_cr_test.py
-      # Sam's Commons rulings D4, D7, D8 (2026-12-16): the CR List's Recommended wording title-cases a lowercase line,
-      # keeps a C-ID's X and says "and", beside the source text it never replaces; one fixture with cr_reference.js.
+      # Sam's Commons rulings D4, D7, D8 (2026-12-16): the Recommended wording title-cases a lowercase line,
+      # keeps a C-ID's X and says "and", beside the source text it never replaces.
       - name: CR Recommended wording guard (D4, D7, D8)
         if: matrix.shard == 3
         run: python3 tests/cr_recommended_test.py

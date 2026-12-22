@@ -1101,41 +1101,6 @@ async function seedCerProgress(page, theme) {
   await page.waitForTimeout(300);
 }
 
-// The Common CR Reference's Progress view (S437), opened by its own word the way a reader
-// opens it, then drawn once the shared module and the figures are in.
-async function seedCrProgress(page, theme) {
-  await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "cr-reference") location.hash = "cr-reference"; });
-  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForSelector('#tab-cr-reference button.crr-view[data-view="progress"]', { timeout: 60000 });
-  await page.evaluate(() => document.querySelector('#tab-cr-reference button.crr-view[data-view="progress"]').focus());
-  await page.keyboard.press("Enter");
-  // The opened page (S556) draws first; the milestones and parts sit under Details, opened here so both are measured.
-  await page.waitForSelector("#tab-cr-reference #cq-progress .cq-pg-groups .cq-pg-bar", { timeout: 60000 });
-  await page.evaluate(() => { const d = document.querySelector("#tab-cr-reference details.cq-more"); if (d) d.open = true; });
-  await page.waitForSelector("#tab-cr-reference #cq-progress .prh-pg-part", { timeout: 60000 });
-  await page.waitForTimeout(300);
-}
-
-// The Common CR Reference's List (S542, the Catalog Commons' shared List): every wording A to Z, the first wording's side
-// panel open with its fold (2026-11-03), its Reference drawer open and Edit every row's boxes on, so the table, the
-// panel, the drawer and the boxes are measured.
-async function seedCrList(page, theme) {
-  await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "cr-reference") location.hash = "cr-reference"; });
-  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForSelector('#tab-cr-reference button.crr-view[data-view="list"]', { timeout: 60000 });
-  await page.evaluate(() => document.querySelector('#tab-cr-reference button.crr-view[data-view="list"]').click());
-  await page.waitForSelector("#tab-cr-reference .crl-table tbody tr", { timeout: 60000 });
-  await page.evaluate(() => { const b = document.querySelector("#tab-cr-reference .crl-table tbody tr td.crl-title button.crl-open"); if (b) b.click(); });
-  await page.waitForSelector("#crl-panel", { timeout: 10000 });
-  await page.evaluate(() => { document.querySelectorAll("#crl-panel details.crl-pn-fold").forEach((d) => { d.open = true; }); });
-  await page.waitForTimeout(200);
-  await page.evaluate(() => { const b = document.querySelector("#tab-cr-reference .crl-table tbody tr td:nth-child(4) button.crl-open"); if (b) b.click(); });
-  await page.waitForSelector("#tab-cr-reference .crl-drawer", { timeout: 10000 });
-  await page.evaluate(() => { document.getElementById("crl-editall").click(); });
-  await page.waitForSelector("#tab-cr-reference .crl-cellin", { timeout: 10000 });
-  await page.waitForTimeout(300);
-}
-
 // The Courses List (S542, the Catalog Commons' shared List in COCI Lookup): every local course from the real
 // coci_lookup_data.js and unified_courses_members.js the origin serves (141,738 rows), banded by M-ID, with the first
 // band's Identities drawer open, so the table, the bands, the chips, the filter words, the lede and a drawer are measured.
@@ -1278,6 +1243,20 @@ async function seedCommonsAse(page, theme) {
   await page.evaluate(() => { if (!/^commons\/lists\/credentials/.test(location.hash.replace(/^#/, ""))) location.hash = "commons/lists/credentials/" + encodeURIComponent("ASE A5: Brakes"); });
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
   await page.waitForSelector(/Service%20Excellence/.test(page.url()) ? "#commons-root .ccl-side-h" : "#commons-root .cas-gaps", { state: "attached", timeout: 60000 });
+  await page.evaluate(() => {
+    try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
+    const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
+    if (x) x.click();
+  });
+  await page.waitForTimeout(300);
+}
+
+// The Common CRs list (Wave 2 PR 9): the queue that was the Common CR Reference, on No rule or decision.
+async function seedCommonsCrs(page, theme) {
+  await page.evaluate(() => { try { localStorage.setItem("cpl_team_pass", "seed"); } catch (e) {} window.dispatchEvent(new Event("cpl-team-pass-unlocked")); });
+  await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "commons/lists/crs/open") location.hash = "commons/lists/crs/open"; });
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await page.waitForSelector("#commons-root .ccl-table tbody tr", { timeout: 90000 });
   await page.evaluate(() => {
     try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
     const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
@@ -3925,22 +3904,6 @@ module.exports = {
   /* The Common CR Reference's Progress view (S437): the Commons' dash for the reference,
      drawn once the module, the definitions, the run log and the Commons figures are in. The
      cobi sweep lands on the List, so the view needs its own target. */
-  "cr-progress": {
-    file: "index.html",
-    title: "Common CR Reference: Progress, the Commons' dash",
-    routes: [{ hash: "cr-reference", name: "progress" }],
-    widths: [320, 390, 1440],
-    seed: (page) => seedCrProgress(page, "light"),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  "cr-list": {
-    file: "index.html",
-    title: "Common CR Reference: List, every wording banded by group, a wording's side panel, a drawer and the boxes open",
-    routes: [{ hash: "cr-reference", name: "list" }],
-    widths: [390, 768, 1440],
-    seed: (page) => seedCrList(page, "light"),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
   /* ── COCI Lookup: the Courses List (S542, the Catalog Commons' shared List) ──
      Every local course in COCI banded by M-ID, an Identities drawer open; one per theme. */
   "coci-lookup-list": {
@@ -3970,6 +3933,14 @@ module.exports = {
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   /* ── The canonical lists (#commons/lists): the Subjects list with Curate open (P0.3, commons_save.js saves) ── */
+  "commons-lists-crs": {
+    file: "index.html",
+    title: "CPL Commons: Common CRs, the queue for groups with no rule or decision",
+    routes: [{ hash: "commons/lists/crs/open", name: "lists-crs-open" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsCrs(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
   "commons-lists": {
     file: "index.html",
     title: "CPL Commons: the canonical lists, Subjects with Curate open",
@@ -4461,22 +4432,6 @@ module.exports = {
     routes: [{ hash: "coci-lookup/progress", name: "progress-dark" }],
     widths: [390, 1440],
     seed: (page) => seedCociProgress(page, "dark"),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  "cr-list-dark": {
-    file: "index.html",
-    title: "Common CR Reference: List, dark",
-    routes: [{ hash: "cr-reference", name: "list-dark" }],
-    widths: [390, 1440],
-    seed: (page) => seedCrList(page, "dark"),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  "cr-progress-dark": {
-    file: "index.html",
-    title: "Common CR Reference: Progress, dark",
-    routes: [{ hash: "cr-reference", name: "progress-dark" }],
-    widths: [390, 1440],
-    seed: (page) => seedCrProgress(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cer-reference-dark": {

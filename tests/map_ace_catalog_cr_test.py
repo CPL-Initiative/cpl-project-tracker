@@ -11,7 +11,6 @@ map_ace_catalog_cr. The failure modes guarded here all pass silently if they hap
   * the typographic rule folding wordings that differ in substance (AR-0102-0007's truncation and run-on),
   * the rule rewriting the source text it only compares,
   * the side by side counting a MAP wording twice, so its buckets stop adding up,
-  * Python and cr_reference.js disagreeing on the rule (the shared fixture; tests/cr_ace_side_by_side.test.js),
   * the loader failing the nightly MAP load when the migration is not applied yet,
   * a failed ACE check (the all-digit stop, the sum check) holding back the MAP load, or passing as green,
   * the load function left callable by an API role, or service_role losing it (Rule 10 b2).

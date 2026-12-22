@@ -65,7 +65,7 @@ function runLog(key) {
     q.calls = q.calls.filter((c) => c.todo_id !== WORDING);
     q.calls.unshift({ title: "The college wording rule: keep the colleges' wording where an official number reaches a group whose title shares no word with it?",
       text: "36 groups. One example: the POST Basic Academy wording \"3 hours in Physical Training and Health Education (CSU GE Area E)\" is tied to C-ID AJ 110, \"Introduction to Criminal Justice.\" These 36 are a different list from the 36 exhibit titles a person saved this morning; they share only the count.",
-      if_no_reply: "The 36 groups wait for a check.", view: { href: "#cr-reference/names", text: "Open the 36 groups" }, todo_id: WORDING });
+      if_no_reply: "The 36 groups wait for a check.", view: { href: "#commons/lists/crs/names", text: "Open the 36 groups" }, todo_id: WORDING });
   }
   return q;
 }
@@ -128,7 +128,7 @@ const count = (hay, needle) => hay.split(needle).length - 1;
      link opens the decision itself. Its words are the decision record's, one press away. */
   const decList = f.d.querySelectorAll("#cmf-jobs-list > li[data-todo]");
   check("(A) ⭐ the college wording rule leads the decisions in the Jobs list while it has no answer", decList.length >= 1 && decList[0].getAttribute("data-todo") === WORDING
-    && txt(decList[0].querySelector(".cmf-job-v")) === "view: #cr-reference/names" && /^Decision waiting: /.test(txt(decList[0])));
+    && txt(decList[0].querySelector(".cmf-job-v")) === "view: #commons/lists/crs/names" && /^Decision waiting: /.test(txt(decList[0])));
   check("(A) ⭐ the Jobs list shows only what waits: no None waiting, no empty box", !/None waiting|No college waits|No still-taught course waits|No term report waits/.test(txt(needs))
     && !f.d.getElementById("cmf-need-decisions") && !f.d.getElementById("cmf-need-rows") && !f.d.getElementById("cmf-need-catalogs") && !f.d.getElementById("cmf-need-titles"));
   check("(A) ⭐ the slash ruling is nowhere on the Jobs list, open or closed", needs && !/slash/i.test(txt(needs)));
@@ -255,7 +255,7 @@ const count = (hay, needle) => hay.split(needle).length - 1;
     "collect/outlines-blocked": /"outlines-blocked": "COR still needed"/.test(DATA),
     "collect/unread": /unread: \{ word: "Not collected yet"/.test(DATA),
     "exhibits/held": /ROUTE_WORDS = \{ held:/.test(fs.readFileSync("exhibits.js", "utf8")),
-    "cr-reference/names": /FILTERS = \[[^\]]*"names"/.test(fs.readFileSync("cr_reference.js", "utf8")),
+    "commons/lists/crs/names": /id: "names", label: "Name to check"/.test(fs.readFileSync("commons_canonical_lists.js", "utf8")),
     "coci-lookup/list/doubt": /\["doubt", "Common subject in doubt", null\]/.test(fs.readFileSync("coci_lookup.js", "utf8")),   // Fixes owed's list (S723)
     /* The Jobs list's views (S756): College Data Collection's own filters, the Subjects list's titles to check, the
        Exhibits filter for no common subject, the programs list. */
@@ -331,8 +331,8 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   check("(B) a view opened without the Jobs list carries no back link, and nothing is stored for it", !plain.d.getElementById("cpl-back-needs") && !/localStorage\.setItem|sessionStorage/.test(BACK.slice(BACK.indexOf("var BACK = "), BACK.indexOf("function ensureBackCss"))) && BACK.indexOf("var BACK = ") > 0);
   const away = load("#commons");
   await away.M.boot(); await settle();
-  (await linkTo(away, "#cr-reference/names")).dispatchEvent(new away.w.MouseEvent("click", { bubbles: true, cancelable: true }));
-  await go(away, "#cr-reference/names");
+  (await linkTo(away, "#commons/lists/crs/names")).dispatchEvent(new away.w.MouseEvent("click", { bubbles: true, cancelable: true }));
+  await go(away, "#commons/lists/crs/names");
   await go(away, "#cpl-pathways");   // a tab outside the Commons (was #exhibits until S747)
   check("(B) leaving the tab a the Jobs list link opened drops the link", !away.d.getElementById("cpl-back-needs"));
 

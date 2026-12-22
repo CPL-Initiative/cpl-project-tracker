@@ -35,7 +35,8 @@
     { id: "curator", word: "A second curator", factor: 2, tip: "A second curator working the same queues is assumed to double what people confirm each day. This is a projection, not a commitment." }];
   /* The procedure each no-procedure block waits on, in words (the block's own words come from the queue). */
   var PROC_WORDS = { "course|#coci-lookup/list/seedless": "Seed the disciplines", "course|#coci-lookup/list/units": "A unit-range rule",
-    "cr|#cr-reference/open": "A rule for the open wordings" };
+    "cr|#cr-reference/open": "A rule for the open wordings",
+    "cr|#commons/lists/crs/open": "A rule for the open wordings" };
 
   function fmt(n) { return n == null ? "" : Number(n).toLocaleString("en-US"); }
   function dnum(s) { var p = String(s).split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }

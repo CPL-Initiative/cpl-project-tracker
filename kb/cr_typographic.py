@@ -13,10 +13,10 @@ THE SOURCE TEXT IS NEVER CHANGED. `clean_rec` returns a comparison form and `typ
 is written over MAP's `credit_rec` or ACE's `CreditRecommendation`; the loader stores ACE's text as the catalog
 sent it (trimmed, the loader's one convention) and the key beside it.
 
-ONE RULE IN TWO LANGUAGES. `cr_reference.js` carries the same rule (`crTypoKey`) so the #cr-reference panel can
-say that two wordings differ only in type. tests/fixtures/cr_typographic_cases.json holds the cases both must
-agree on; tests/map_ace_catalog_cr_test.py runs it here and tests/cr_ace_side_by_side.test.js runs it there.
-Change both, and the fixture, together.
+The nightly counts use this module. The Common CR Reference panel that carried the same rule in
+JavaScript retired into the Common CRs list (Wave 2 PR 9); that list shows the worklist's canonical
+text and does not reimplement the comparison. tests/fixtures/cr_typographic_cases.json holds the cases,
+and tests/map_ace_catalog_cr_test.py runs them here.
 
 COBIx's `clean_rec` lives in its own workspace (build_inventory.py), not in this repo; this is a port of the
 fixes its ranking lists, checked against the three cases it tested (AR-0702-0030, MAPCBEN-BDL-1-001,
@@ -93,9 +93,9 @@ def clean_rec(text: str) -> str:
 # ── The Recommended wording (Sam's Commons rulings D4, D7, D8, 2026-12-16) ──
 # What a person sees in the CR List's Recommended column, beside the source text it never replaces. D4: ACE's own
 # text stays untouched and a lowercase military-style line is title-cased. D7: a C-ID number keeps its X suffix
-# (a CTE C-ID, which needs no intersegmental agreement). D8: "and", never "&". cr_reference.js carries the same rule
-# (`crRecommended`); tests/fixtures/cr_recommended_cases.json holds the cases both must agree on
-# (tests/cr_recommended_test.py here, tests/cr_recommended.test.js there). Change both, and the fixture, together.
+# (a CTE C-ID, which needs no intersegmental agreement). D8: "and", never "&". The Common CRs list shows the
+# canonical text this builder already stored. tests/fixtures/cr_recommended_cases.json holds the cases, and
+# tests/cr_recommended_test.py runs them here.
 
 # Lowercase acronyms the Recommended wording restores to capitals; a word not listed is only capitalized.
 REC_ACRONYMS = frozenset("ac dc emt osha csu ccna cpr hvac".split())

@@ -88,8 +88,8 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
   const labels = Array.from(d.querySelectorAll(".cmf h2, .cmf h3, .cmf h4, .cmf summary, .cmf button, .cmf-links a")).map(txt);
   check("⭐ no label opens on What, When, How or Why, and none is a question", labels.length > 20 && labels.every((l) => !/^(what|when|how|why)\b/i.test(l) && !/\?$/.test(l)));
   check("no bare issue number in the visible text", !/#\d{3,}/.test(txt(d.querySelector(".cmf"))));
-  check("the Credit Recommendations card links to #cr-reference and does not embed it", d.querySelector('.cmf-card[data-key="cr"] .cmf-links a[href="#cr-reference"]') && !d.querySelector("#tab-commons script[src*=cr_reference]"));
-  check("Name-check groups is linked once, in the link row", Array.from(d.querySelectorAll('a[href="#cr-reference/names"]')).length === 1);
+  check("the Credit Recommendations card links to the Common CRs list and does not embed the retired tab", d.querySelector('.cmf-card[data-key="cr"] .cmf-links a[href="#commons/lists/crs"]') && !d.querySelector("#tab-commons script[src*=cr_reference]"));
+  check("Name-check groups is linked once, in the link row", Array.from(d.querySelectorAll('a[href="#commons/lists/crs/names"]')).length === 1);
   check("Interconnectivity keeps an empty, reserved link row", d.querySelector('.cmf-card[data-key="interconnect"] .cmf-links') && !d.querySelector('.cmf-card[data-key="interconnect"] .cmf-links a'));
   /* S723: the five "ruled" cards held no ruling (Sam: "I don't remember anything about those rulings..."), so the card
      no longer points at a Backfill fix; the doubt list is a check of its own. */

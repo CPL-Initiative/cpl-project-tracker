@@ -20,13 +20,14 @@ const txt = H.txt;
   const u = H.boot({ hash: "#exhibits/list", local: { cplCommonsTopFolded: "1" } });
   await u.boot();
   check("(2) ⭐ a new visit opens with the top folded", u.d.getElementById("exh-fold").hidden && txt(u.d.getElementById("exh-fold-w")) === "Show the top");
-  const tabs = { "exhibits.js": "exh-fold", "cr_reference.js": "crl-fold", "program_requirements.js": "prl-fold", "coci_lookup.js": "ccl-fold" };
+  const tabs = { "exhibits.js": "exh-fold", "program_requirements.js": "prl-fold", "coci_lookup.js": "ccl-fold" };
   Object.keys(tabs).forEach((f) => {
     const src = fs.readFileSync(f, "utf8");
     check("(3) " + f + " reads the stored fold as a visit starts and passes its top", /CPL_COMMONS_LIST\.topFolded/.test(src)
       && new RegExp('foldId: "' + tabs[f] + '"').test(src));
   });
   check("(3) the retired CSR module is gone", !fs.existsSync("canonical_subj4.js"));
+  check("(3) the retired Common CR Reference module is gone", !fs.existsSync("cr_reference.js"));
   check("(3) the Exhibits fold word is the engine's Hide the top", /Hide the top|Show the top/.test(txt(word())));
   H.report(results);
 })().catch((e) => { console.error(e); process.exit(1); });

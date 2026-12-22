@@ -143,7 +143,7 @@ const jobRow = (d, key) => d.querySelector('#cmf-jobs-list > li[data-job="' + ke
 
   // (6) the Commons is home base (the anchor page, step 3): a card's title is its fold control.
   const LISTS = { subjects: "#commons/subjects", colleges: "#collect", programs: "#program-requirements/list", "courses-data": "#coci-lookup/courses/common",
-    courses: "#coci-lookup/courses", exhibit: "#exhibits/list", credentials: "#exhibits/list", cr: "#cr-reference" };
+    courses: "#coci-lookup/courses", exhibit: "#exhibits/list", credentials: "#exhibits/list", cr: "#commons/lists/crs" };
   Object.keys(LISTS).forEach((k) => {
     const t = d.querySelector('.cmf-card[data-key="' + k + '"] .cmf-card-t'), l = t && t.querySelector("a.cmf-card-tl");
     check("(6) ⭐ the " + k + " card's title folds the page to it", !!l && l.getAttribute("href") === "#commons/card/" + k && l.getAttribute("data-fold") === k

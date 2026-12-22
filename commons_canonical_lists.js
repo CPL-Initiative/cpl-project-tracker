@@ -21,7 +21,22 @@
   var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
   var PAGE = 40;
   var TABS = ["subjects", "courses", "crs", "exhibits", "credentials", "programs", "slos", "course_slos", "plos", "program_plos", "skills", "ppm", "agency_issuers", "training_agencies"];
-  var SERVER = { crs: 1, programs: 1, slos: 1, course_slos: 1, plos: 1, program_plos: 1 };
+  var SERVER = { programs: 1, slos: 1, course_slos: 1, plos: 1, program_plos: 1 };
+  /* Wave 2 PR 9: the Common CR Reference's queue, now filters on this list. Ids are the old
+     #cr-reference/<id> addresses, so a bookmark lands on the same rows. */
+  var CR_FILTERS = [
+    { id: "todo", label: "Needs a decision" },
+    { id: "suggested", label: "Suggested groups" },
+    { id: "auto", label: "Folded by a rule" },
+    { id: "held", label: "Held by a screen" },
+    { id: "done", label: "Decided" },
+    { id: "open", label: "No rule or decision" },
+    { id: "names", label: "Name to check" },
+    { id: "solo", label: "Single wording" },
+    { id: "flagged", label: "Your flags" }
+  ];
+  var CR_QUEUE_IDS = {};
+  CR_FILTERS.forEach(function (f) { CR_QUEUE_IDS[f.id] = 1; });
   var FILTERS = { course_slos: 1, program_plos: 1 };
   var SUBJECT_COL = { courses: 1, crs: 1, exhibits: 1, programs: 1, course_slos: 1, program_plos: 1 };
   /* TOP area to a Common SUBJ, display only. TOP never decides a discipline;
@@ -56,9 +71,9 @@
       label: "Common CRs",
       codeLabel: "Group key",
       canonical: "Yes, the rows a reviewer confirmed.",
-      source: "live public.cr_reference_decisions",
-      where: "public.cr_reference_decisions",
-      caption: "Confirmed credit-recommendation rows, paged from the live table. The item is the canonical text stored on the row. A C-ID and units appear when that text or the saved note carries them.",
+      source: "kb/cr_reference_worklist.json, with live public.cr_reference_decisions over it",
+      where: "kb/cr_reference_worklist.json, public.cr_reference_decisions",
+      caption: "Every credit-recommendation group from the daily worklist. A queue filter keeps the rows that still need a decision, that a rule folded, or that a person already decided. The item is the canonical text. A signed-out read keeps the worklist's own decision, so a group a person already confirmed does not show as uncurated.",
       relies: "Matching MAP exhibits to college courses, the articulations CPL Pathways suggests a college adopt, and linking military and industry training to common courses."
     },
     exhibits: {
@@ -185,6 +200,7 @@
     tab: "subjects",
     query: "",
     statusFilter: "all",
+    queueFilter: "all",
     wrap: false,
     sortCol: null,
     sortDir: 1,
@@ -314,7 +330,7 @@
   function baseStatus(raw) {
     var s = esc(raw).trim();
     if (/^Settled\b/.test(s) || s === "Confirmed by reviewer" || s === "Confirmed by Sam" ||
-        s === "Batch-1 confirmed" || s === "Discipline confirmed" || s === "Reviewed by a person" ||
+        s === "Not a topic" || s === "Batch-1 confirmed" || s === "Discipline confirmed" || s === "Reviewed by a person" ||
         s === "AI-checked" || s === "Stamped by a procedure" || s === "In MAP, articulated") return "Curated";
     return "Not curated";
   }
@@ -342,6 +358,10 @@
      cr_reference_decisions row (cr_reference.js saveDecision). A Hold is a list_hold save under the tab's key.
      Wave 2 PR 7: the Subjects adapter also writes CSR's note field, canonical_subj4_notes, under the same key.
      validated_at and validated_by stay on the row for read-back; the validate control left CSR on Sheet 99.
+     Wave 2 PR 9: a CR confirm, edit, or Not a topic writes the decision row the old tab wrote
+     (group_key, decision, canonical, members, excluded, note). updated_by and updated_at are stamped
+     by commons_save.js. A flag is a list_flag on the group's first wording, the old list's key.
+     confirm(), edit(), aside(), and flag() never fetch and never open a dialog.
      The other tabs keep their in-page marks until their own retirement PR gives them an adapter. */
   var SUBJ4_RE = /^[A-Z]{4}$/;
   function otherOwners(code, discipline) {
@@ -384,16 +404,25 @@
       holdKey: function (row) { return "_CR_LIST::" + esc(row.code); },
       confirm: function (row) {
         if (!esc(row.code)) return { error: "This row has no group key to save under." };
-        return { decide: [{ group_key: esc(row.code), decision: "confirmed", canonical: esc(row.title) }], shown: esc(row.title) };
+        return { decide: [crPayload(row, "confirmed", esc(row.title))], shown: esc(row.title) };
       },
       edit: function (row, text) {
         var t = esc(text).trim();
         if (!t) return { error: "Type the canonical text first." };
         if (!esc(row.code)) return { error: "This row has no group key to save under." };
-        return { decide: [{ group_key: esc(row.code), decision: "confirmed", canonical: t }], shown: t };
+        return { decide: [crPayload(row, "confirmed", t)], shown: t };
+      },
+      aside: function (row) {
+        if (!esc(row.code)) return { error: "This row has no group key to save under." };
+        return { decide: [crPayload(row, "not_a_topic", esc(row.title))], shown: esc(row.title) };
+      },
+      flag: function (row, on) {
+        var rec = (row.cr && row.cr.own && row.cr.own[0]) || "";
+        if (!rec) return { error: "This group has no wording to flag." };
+        return { put: [{ course_id: "_CR_LIST::" + rec, field: "list_flag", value: on ? new Date().toISOString() : "" }] };
       },
       hold: function (row, note) { return { put: [saver().holdRow(ADAPTERS.crs.holdKey(row), note)] }; },
-      read: function () { return readCuration("_CR_LIST::", ["list_hold"]); },
+      read: function () { return readCuration("_CR_LIST::", ["list_hold", "list_flag"]); },
       editLabel: "Canonical text",
       editValue: function (row) { return syntheticTitle("crs", row) || esc(row.title); }
     }
@@ -459,6 +488,17 @@
           if (noted && noted.row && noted.row.value != null) row.note = String(noted.row.value);
         }
       });
+      if (tab === "crs") {
+        var flags = {};
+        (live || []).forEach(function (r) {
+          if (r.field === "list_flag" && String(r.value || "") !== "") flags[r.course_id] = 1;
+        });
+        rows.forEach(function (row) {
+          var own = (row.cr && row.cr.own) || [];
+          row.flagged = own.some(function (rec) { return flags["_CR_LIST::" + rec]; });
+          if (row.queues) row.queues.flagged = !!row.flagged;
+        });
+      }
       return rows;
     }, function () { return rows; });
   }
@@ -708,31 +748,158 @@
     }).catch(function () { /* the course list still draws; the cross-list read is named in the source line */ });
   }
 
-  function loadCrs(ctx) {
-    var off = ctx.offset || 0;
-    var q = "cr_reference_decisions?select=group_key,canonical,decision,note&order=canonical.asc";
-    if (ctx.query) q += "&canonical=ilike.*" + encodeURIComponent(ctx.query) + "*";
-    return restGet(q, { count: !ctx.query, range: off + "-" + (off + PAGE - 1) }).then(function (res) {
-      var rows = res.rows.map(function (r) {
-        var note = cleanDetail(r.note || "");
-        var cid = /C-ID\s+[A-Z]{2,4}\s+\d+/i.exec((r.canonical || "") + " " + note);
-        return {
-          title: r.canonical || r.group_key || "",
-          statusRaw: r.decision === "confirmed" ? "Confirmed by reviewer" : (r.decision || "Needs review"),
-          code: r.group_key || "",
-          primary: "",
-          secondary: "",
-          fields: fieldsOf([
-            ["Group key", r.group_key || ""],
-            ["Saved note", note],
-            ["C-ID", cid ? cid[0] : ""]
-          ])
-        };
+  /* A read that never answers must not leave "Reading this list" up (the old tab's deadline, COBIx #2921). */
+  function crTimed(url, what, head) {
+    var ms = Number(window.CPL_READ_TIMEOUT_MS) > 0 ? Number(window.CPL_READ_TIMEOUT_MS) : 45000;
+    var ctl = typeof AbortController === "function" ? new AbortController() : null;
+    return new Promise(function (resolve, reject) {
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (ctl) { try { ctl.abort(); } catch (e) { /* already settled */ } }
+        fail(new Error(what + " did not answer within " + Math.round(ms / 1000) + " seconds. Reload to try again."));
+      }, ms);
+      function ok(v) { if (settled) return; settled = true; clearTimeout(timer); resolve(v); }
+      function fail(e) { if (settled) return; settled = true; clearTimeout(timer); reject(e); }
+      fetch(url, { headers: head || headers(), signal: ctl ? ctl.signal : undefined }).then(function (r) {
+        if (!r.ok) throw new Error(what + " (" + r.status + ")");
+        return readBody(r).then(function (body) { return { rows: Array.isArray(body) ? body : [], body: body }; });
+      }).then(ok, function (e) {
+        fail(e && e.name === "AbortError"
+          ? new Error(what + " did not answer within " + Math.round(ms / 1000) + " seconds. Reload to try again.")
+          : e);
       });
-      if (res.total === 0) {
-        return { rows: [], total: 0, done: true, error: "The credit recommendation table returned no rows. The team phrase or the reviewer sign-in was not accepted for that read." };
-      }
-      return { rows: rows, total: res.total, done: rows.length < PAGE };
+    });
+  }
+  function crPayload(row, decision, canonical) {
+    return {
+      group_key: esc(row.code),
+      decision: decision,
+      canonical: canonical,
+      members: (row.members || []).slice(),
+      excluded: (row.excluded || []).slice(),
+      note: row.note ? String(row.note) : null
+    };
+  }
+  function crSettles(decision) { return decision === "confirmed" || decision === "not_a_topic"; }
+  function crStatus(decision, auto) {
+    if (decision === "confirmed") return "Confirmed by reviewer";
+    if (decision === "not_a_topic") return "Not a topic";
+    if (decision === "split") return "Split";
+    if (decision === "deferred") return "Needs review";
+    if (auto) return "Folded by a rule";
+    return "Needs review";
+  }
+  function crQueue(row, named) {
+    var c = row.cr || {};
+    var decision = c.decision && c.decision !== "cleared" ? c.decision : "";
+    var added = (c.members || []).filter(function (rec) { return (c.own || []).indexOf(rec) < 0; });
+    var needs = c.wordings > 1 || added.length > 0;
+    var settles = crSettles(decision);
+    var open = !c.acts_automatically && !settles && (c.own || []).some(function (rec) { return !named[rec]; });
+    return {
+      todo: needs && !decision,
+      suggested: !!(c.acts_automatically && needs && !decision),
+      auto: !!(c.acts_automatically && needs),
+      held: (c.screens || []).length > 0,
+      done: !!decision,
+      open: open,
+      names: !!(c.official_id && c.title_divergent && !settles),
+      solo: !needs,
+      flagged: !!row.flagged
+    };
+  }
+  function crNamed(rows) {
+    var named = {};
+    rows.forEach(function (row) {
+      var c = row.cr;
+      if (!c || !crSettles(c.decision)) return;
+      var ex = c.excluded || [];
+      (c.members || []).forEach(function (rec) { if (ex.indexOf(rec) < 0) named[rec] = 1; });
+    });
+    return named;
+  }
+  function crStampQueues(rows) {
+    var named = crNamed(rows);
+    state.crNamed = named;
+    rows.forEach(function (row) { row.queues = crQueue(row, named); });
+    return rows;
+  }
+  function crGroupRow(g, live) {
+    var d = live || null;
+    var decision = "";
+    if (d) decision = d.decision && d.decision !== "cleared" ? d.decision : "";
+    else if (g.decision && g.decision !== "cleared") decision = g.decision;
+    var canonical = (d && d.canonical) || g.canonical || g.modal_wording || g.key || "";
+    var own = (g.members || []).map(function (m) { return m && m.rec ? m.rec : ""; }).filter(Boolean);
+    var members = d && Array.isArray(d.members) && d.members.length ? d.members.slice() : own.slice();
+    var excluded = d && Array.isArray(d.excluded) ? d.excluded.slice() : [];
+    var note = d && d.note != null ? cleanDetail(d.note) : "";
+    var subj = (g.recommended_subject && g.recommended_subject.subject) || g.primary_subject || "";
+    var sec = (g.secondary_subjects || []).filter(Boolean).join(", ");
+    var cid = g.cid || "";
+    return {
+      title: canonical,
+      statusRaw: crStatus(decision, !!g.acts_automatically && !decision),
+      code: g.key || "",
+      primary: subj,
+      secondary: sec,
+      members: members,
+      excluded: excluded,
+      note: note,
+      cr: {
+        acts_automatically: !!g.acts_automatically,
+        wordings: g.wordings || own.length,
+        screens: g.screens_objecting || [],
+        official_id: g.official_id || "",
+        title_divergent: !!g.title_divergent,
+        own: own,
+        decision: decision,
+        members: members,
+        excluded: excluded
+      },
+      fields: fieldsOf([
+        ["Group key", g.key || ""],
+        ["Wordings", g.wordings != null ? fmt(g.wordings) : ""],
+        ["Articulations", g.rows != null ? fmt(g.rows) : ""],
+        ["Colleges", g.colleges != null ? fmt(g.colleges) : ""],
+        ["Recommended units", g.recommended_units || ""],
+        ["Common subject", subj],
+        ["C-ID", cid],
+        ["Saved note", note],
+        ["Why this group", g.rung_why || ""]
+      ])
+    };
+  }
+  function loadCrDecisions() {
+    if (!session()) return Promise.resolve({ by: {}, mode: "baked" });
+    var by = {}, size = 1000;
+    function page(from) {
+      var q = "cr_reference_decisions?select=group_key,decision,canonical,members,excluded,note,updated_by,updated_at&order=group_key";
+      var h = headers();
+      h.Range = from + "-" + (from + size - 1);
+      return crTimed(REST + q, "The curators' decisions", h).then(function (pack) {
+        var rows = pack.rows || [];
+        rows.forEach(function (r) { if (r && r.group_key) by[r.group_key] = r; });
+        if (rows.length === size) return page(from + size);
+        return { by: by, mode: rows.length || from ? "live" : "baked" };
+      });
+    }
+    return page(0).then(function (pack) { return pack; }, function () { return { by: by, mode: "failed" }; });
+  }
+  function loadCrs() {
+    return crTimed("kb/cr_reference_worklist.json", "The credit recommendation worklist").then(function (pack) {
+      var W = pack.body || {};
+      var groups = W.groups || [];
+      if (!Array.isArray(groups)) throw new Error("The credit recommendation worklist has no groups.");
+      return loadCrDecisions().then(function (dec) {
+        var rows = groups.map(function (g) { return crGroupRow(g, dec.by[g.key] || null); });
+        crStampQueues(rows);
+        var error = "";
+        if (dec.mode === "failed") error = "Could not read the decisions table, so a decision saved since the last build is not shown. This is a failed read, not an empty table.";
+        return { rows: rows, total: rows.length, error: error };
+      });
+    }).catch(function (e) {
+      throw new Error("Could not load the credit recommendation worklist. " + (e && e.message || e));
     });
   }
 
@@ -1121,6 +1288,7 @@
     }
     if (bag.done && append) return Promise.resolve(bag);
     bag.loading = true;
+    if (state.host && state.tab === tab) paint();
     var ctx = ctxNow();
     ctx.offset = bag.offset;
     var job;
@@ -1174,6 +1342,7 @@
     var rows = bag.rows.filter(function (r) {
       var st = rowStatus(tab, r);
       if (state.statusFilter !== "all" && st !== state.statusFilter) return false;
+      if (tab === "crs" && state.queueFilter !== "all" && !(r.queues && r.queues[state.queueFilter])) return false;
       if (FILTERS[tab] && state.college !== "all" && SERVER[tab] && r.college && r.college !== state.college) return false;
       if (FILTERS[tab] && state.subject !== "all" && r.subject && r.subject !== state.subject && esc(r.topCode).indexOf(Object.keys(TOP_TO_SUBJ).filter(function (k) { return TOP_TO_SUBJ[k] === state.subject; })[0] || "\u0000") !== 0) {
         if (tab === "course_slos" && r.subject !== state.subject) return false;
@@ -1333,7 +1502,22 @@
     } catch (e) { location.hash = next; }
     if (state.noted) state.noted(next);
   }
-  function address() { return "commons/lists/" + (state.tab || "subjects") + (state.words ? "/" + encodeURIComponent(state.words) : ""); }
+  function address() {
+    var tab = state.tab || "subjects";
+    var tail = "";
+    if (tab === "crs" && state.queueFilter && state.queueFilter !== "all") tail = "/" + state.queueFilter;
+    else if (state.words) tail = "/" + encodeURIComponent(state.words);
+    return "commons/lists/" + tab + tail;
+  }
+  function noteAddress() {
+    var next = "#" + address();
+    if (String(location.hash || "") === next) return;
+    try {
+      if (history.replaceState) history.replaceState(null, "", next);
+      else location.hash = next;
+    } catch (e) { location.hash = next; }
+    if (state.noted) state.noted(next);
+  }
   /* #commons/lists/<tab>/<words> puts the words in Find, and opens the row they name when one does. An older ASE title
      is read as the title it became. The words last while the address does; a tab press or a typed Find drops them. */
   function openWords() {
@@ -1482,6 +1666,7 @@
         state.tab = key;
         state.query = state.words = "";
         state.statusFilter = "all";
+        state.queueFilter = "all";
         state.college = "all";
         state.subject = "all";
         state.visible = PAGE;
@@ -1539,11 +1724,35 @@
     statusBtn("all", "All", bag.total != null ? bag.total : bag.rows.length);
     if (counts.Curated) statusBtn("Curated", "Curated", counts.Curated);
     if (counts["Not curated"] || state.statusFilter === "Not curated") statusBtn("Not curated", "Not curated", counts["Not curated"]);
+    if (tab === "crs") {
+      var qCounts = {};
+      CR_FILTERS.forEach(function (f) { qCounts[f.id] = 0; });
+      bag.rows.forEach(function (r) {
+        CR_FILTERS.forEach(function (f) { if (r.queues && r.queues[f.id]) qCounts[f.id] += 1; });
+      });
+      var qrow = el("div", { class: "ccl-tools", role: "group", "aria-label": "Queue" });
+      function qBtn(id, label, n) {
+        var b = el("button", { type: "button", class: "ccl-word", "aria-pressed": state.queueFilter === id ? "true" : "false", text: label + " (" + fmt(n) + ")" });
+        b.addEventListener("click", function () {
+          state.queueFilter = id;
+          state.visible = PAGE;
+          state.words = "";
+          noteAddress();
+          paint();
+        });
+        qrow.appendChild(b);
+      }
+      qBtn("all", "All queues", bag.rows.length);
+      CR_FILTERS.forEach(function (f) {
+        if (qCounts[f.id] || state.queueFilter === f.id) qBtn(f.id, f.label, qCounts[f.id]);
+      });
+    }
     var queue = uncurated(SERVER[tab] ? bag.rows : rowsAll);
     var cur = el("button", { type: "button", class: "ccl-curate", text: state.curateOpen ? "Close Curate" : ("Curate (" + queue.length + ")") });
     cur.addEventListener("click", function () { state.curateOpen = !state.curateOpen; paint(); });
     tools.appendChild(cur);
     panel.appendChild(tools);
+    if (tab === "crs" && qrow) panel.appendChild(qrow);
 
     if (FILTERS[tab]) {
       var filters = el("div", { class: "ccl-tools" });
@@ -1793,6 +2002,17 @@
         edit.addEventListener("click", function () { state.editing = rk; state.draft = A.editValue(r); paint(); });
         card.appendChild(ok);
         card.appendChild(edit);
+        if (tab === "crs" && typeof A.aside === "function") {
+          var asideBtn = el("button", { type: "button", class: "ccl-word", text: "Not a topic" });
+          asideBtn.addEventListener("click", function () { act(tab, [r], "aside"); });
+          card.appendChild(asideBtn);
+        }
+        if (tab === "crs" && typeof A.flag === "function") {
+          var flagged = !!r.flagged;
+          var flagBtn = el("button", { type: "button", class: "ccl-word", text: flagged ? "Clear flag" : "Flag" });
+          flagBtn.addEventListener("click", function () { act(tab, [r], "flag", flagged ? "" : "on"); });
+          card.appendChild(flagBtn);
+        }
         if (tab === "subjects" && typeof A.note === "function") {
           var noteBtn = el("button", { type: "button", class: "ccl-act ccl-quiet", text: "Note" });
           noteBtn.addEventListener("click", function () { state.editingNote = rk; state.draftNote = esc(r.note); paint(); });
@@ -1831,10 +2051,32 @@
   function markSaved(tab, row, kind, plan, note) {
     var rk = rowKey(tab, row);
     if (kind === "hold") { state.held[rk] = note || "held"; return; }
+    if (kind === "flag") {
+      row.flagged = !!(plan.put && plan.put[0] && plan.put[0].value);
+      if (row.queues) row.queues.flagged = !!row.flagged;
+      return;
+    }
     if (tab === "subjects" && kind === "note") { row.note = plan.shown; return; }
     delete state.held[rk];
     if (tab === "subjects") { row.code = row.primary = plan.shown; row.statusRaw = "Settled, confirmed by a person"; }
     else state.curated[rk] = plan.shown;
+    if (tab === "crs" && row.cr && (kind === "confirm" || kind === "edit" || kind === "aside")) {
+      row.cr.decision = kind === "aside" ? "not_a_topic" : "confirmed";
+      row.statusRaw = kind === "aside" ? "Not a topic" : "Confirmed by reviewer";
+      if (plan.decide && plan.decide[0]) {
+        row.members = plan.decide[0].members;
+        row.excluded = plan.decide[0].excluded;
+        row.cr.members = plan.decide[0].members;
+        row.cr.excluded = plan.decide[0].excluded;
+      }
+      if (row.queues) {
+        row.queues.todo = false;
+        row.queues.suggested = false;
+        row.queues.open = false;
+        row.queues.names = false;
+        row.queues.done = true;
+      }
+    }
   }
   function withHoldCleared(tab, row, plan) {
     var a = adapterFor(tab);
@@ -1856,7 +2098,7 @@
     var a = adapterFor(tab);
     var plans = [], keep = [];
     rows.forEach(function (r) {
-      var plan = kind === "confirm" ? a.confirm(r) : (kind === "edit" ? a.edit(r, text) : (kind === "note" && a.note ? a.note(r, text) : a.hold(r, text || "")));
+      var plan = kind === "confirm" ? a.confirm(r) : (kind === "edit" ? a.edit(r, text) : (kind === "note" && a.note ? a.note(r, text) : (kind === "aside" && a.aside ? a.aside(r) : (kind === "flag" && a.flag ? a.flag(r, text === "on") : a.hold(r, text || "")))));
       if (plan.error) { state.msg[rowKey(tab, r)] = plan.error; return; }
       /* Collision confirm is a save-time dialog. confirm()/edit() stay side-effect-free so paint() and AI Assist
          can ask whether a row is confirmable without popping window.confirm (COBIx, #5249). */
@@ -1867,7 +2109,7 @@
       /* A Confirm or Edit settles a held row, so the same batch files an empty hold for this person. The newest
          person's hold is the one that counts and an empty one reads as no hold, so the row stops showing held
          on the next load even when someone else held it, and nothing is deleted. */
-      if (kind !== "hold" && kind !== "note") plan = withHoldCleared(tab, r, plan);
+      if (kind !== "hold" && kind !== "note" && kind !== "flag") plan = withHoldCleared(tab, r, plan);
       plans.push(plan); keep.push(r);
     });
     if (!plans.length) { paint(); return Promise.resolve(); }
@@ -1877,7 +2119,7 @@
       keep.forEach(function (r, i) {
         var rk = rowKey(tab, r);
         state.busy[rk] = false;
-        if (res.ok) { markSaved(tab, r, kind, plans[i], text); state.msg[rk] = kind === "hold" ? "Held. Saved." : "Saved."; }
+        if (res.ok) { markSaved(tab, r, kind, plans[i], text); state.msg[rk] = kind === "hold" ? "Held. Saved." : (kind === "flag" ? (text === "on" ? "Flagged. Saved." : "Flag cleared. Saved.") : "Saved."); }
         else state.msg[rk] = refusalText(res);
         if (res.ok && kind === "note") state.editingNote = null;
       });
@@ -2375,10 +2617,16 @@
     state.noted = opts && opts.noted;
     var parts = (tab || "subjects").split("/"), next = parts[0], words = parts.slice(1).join("/");
     if (TABS.indexOf(next) < 0) { next = "subjects"; words = ""; }
+    var queueWord = next === "crs" && CR_QUEUE_IDS[words] ? words : "";
+    if (queueWord) words = "";
     var changed = state.tab !== next || (!!SERVER[next] && !!words && words !== state.query);
     if (state.tab !== next && !words) state.query = "";
     state.tab = next;
     state.words = words;
+    if (next === "crs") {
+      state.queueFilter = queueWord || "all";
+      if (queueWord) { state.statusFilter = "all"; state.curateOpen = false; state.visible = PAGE; }
+    } else state.queueFilter = "all";
     if (words) { state.query = words; state.statusFilter = "all"; state.curateOpen = false; state.visible = PAGE; delete state.picked[next]; }
     if (!session()) {
       root.textContent = "";
