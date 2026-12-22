@@ -139,3 +139,39 @@ River's provenance record first. 3. Outline work at S860's wake, 00:07Z Dec 23.
 **Let go:** no PR subscription, check-in or artifact watch was made.
 
 Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 08:12-08:30 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0.
+
+### The 09:12Z firing (S862n)
+
+No session was live (no open PR; `main`'s last commit was the 08:50Z Commons rebuild) and the dashboard had its run
+(50934083873). Lock `S862n 2026-12-22T09:12Z`, released at the end. COBIx's newest comment on #3358 is still the
+misfiled-subjects read of 04:52Z.
+
+Mode: one session, tail mode (3 programs ready against a floor of 25, census of Dec 21 23:53Z, 30 more waiting on a
+reader change; no open PR; the UTC day's outline runs were used by S860, and outline work stays with its wake at
+00:07Z Dec 23). With the queue quiet, the firing took the Sky-owned hunt rows due Dec 22.
+
+- **The live-counts read tries again after a database fault** (this PR; high-risk by derivation, since
+  `harvest-gap-census.yml` runs the file with the service key, so it waits on COBIx). `kb/_commons_data_live.py`
+  now tries a read again after 60 and then 240 seconds when it fails as `upstream 5xx` or `timeout`, three tries in
+  all; every other class is recorded at once, as before. The block's shape is unchanged. On Dec 20 one HTTP 500
+  after Glendale's load left the Commons reading SLOs on 0 of 1,004 courses for seven hours.
+  `tests/commons_data_live_test.py` (5e) pins it, nine checks; 130 of 130 pass. It closes
+  `hunt-courses-census-live-read-500-after-load-s847n`.
+- **eLumen guest tenants, rechecked with the recorded method.** Calbright: signed in, 5 departments, 0 courses.
+  Compton: signed in, 50 departments, 0 courses. Both the same as Dec 18; nothing to load; both rows to Dec 29.
+- **The CER procedures workflow** had not started its Dec 22 run at 09:14Z (newest: 50855404600, the Dec 21 failure
+  before #5266; its runs on Dec 18 to 21 started between 13:36Z and 17:14Z): outcome not recorded.
+
+**Hunt rows: added 0, closed 1, rechecked 10.** Closed: the live-read row above. Rechecked: the two eLumen rows
+(Dec 29); Long Beach's 404 pages, the reread that repeats a loaded read and Diablo Valley's 39 empty pages (not
+worked: one writer on outlines; Dec 23, for S860's wake); San Mateo 21963 and El Camino 02529 and 02540 (the catalog
+pages not re-read, no person's answer in the repo; Dec 29); Canyons and Taft (no reply recorded; Dec 29).
+
+No `cpl_memory` row: the hunt row's close record holds the change. Steps 6 to 10 were read at 08:14Z and not read again.
+
+**For the next firing.** 1. This PR's COBIx verdict. 2. The CER procedures run for Dec 22. 3. Thursday's rotation
+(06:12Z Dec 25) takes American River first. 4. Outline work at S860's wake, 00:07Z Dec 23.
+
+**Let go:** no PR subscription, check-in or artifact watch was made.
+
+Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 09:12-09:40 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: this PR (number and head in the PR's comment on #3358). Hunt rows added: 0.

@@ -22,6 +22,8 @@ guards, each a way the export could break them:
       anon key is never a hit (two dummy JWTs sharing header and payload prefix);
   (5d) accept_active_shift takes one read outside the Active band, logged in the block with both counts and the
       run, and never waives the college floor or an empty read;
+  (5e) a read that fails as upstream 5xx or timeout is tried again after 60 and 240 seconds, three tries in all,
+      and every other class is recorded at once;
   (6) the overall bar is the quoted rule over the live block, basis live;
   (7) the workflow: every job naming the service key declares the live-counts environment (Sam's, restricted to
       main) and runs on main alone, every step naming it too; the key on steps alone; the export's file scrubbed
@@ -243,6 +245,48 @@ leaky = L.export(LeakyHeader({}), L.resolver(ROOT), "1234")
 check("(5) ⭐ an exception that carries the key is stored as its class alone ('bad header'), never its text",
       leaky["error_class"] == "bad header" and not L.holds_key(json.dumps(leaky), DUMMY), leaky)
 import urllib.error  # noqa: E402
+
+
+# (5e) a passing database fault is tried again (hunt-courses-census-live-read-500-after-load-s847n: on 2026-12-20 the
+# one read after Glendale's load got HTTP 500 and the Commons showed SLOs on 0 of 1,004 courses for seven hours)
+class Flaky(L.Fixture):
+    """Fails its first `n` reads with `exc`, then reads the fixture."""
+    def __init__(self, tables, n, exc):
+        super().__init__(tables)
+        self.left, self.exc = n, exc
+
+    def page(self, table, qs, start, size):
+        if self.left > 0:
+            self.left -= 1
+            raise self.exc
+        return super().page(table, qs, start, size)
+
+
+def http_error(code):
+    return urllib.error.HTTPError("https://x.invalid/rest/v1/t", code, "upstream", {}, None)
+
+
+plain = L.export(fixture(), L.resolver(ROOT), "1234")     # the same read with no fault, at the same page size
+slept = []
+once = L.export(Flaky(fixture().tables, 1, http_error(500)), L.resolver(ROOT), "1234", sleep=slept.append)
+check("(5e) ⭐ a read that meets HTTP 500 once is tried again after the first wait and is taken",
+      once["state"] == "read" and slept == [L.RETRY_WAITS[0]], (once.get("error"), slept))
+check("(5e) the read it takes equals a read with no fault, and counts only its own queries",
+      (once["colleges"], once["reads"]) == (plain["colleges"], plain["reads"]), (once["reads"], plain["reads"]))
+slept = []
+late = L.export(Flaky(fixture().tables, 1, TimeoutError()), L.resolver(ROOT), "1234", sleep=slept.append)
+check("(5e) a timeout is tried again too", late["state"] == "read" and len(slept) == 1, late.get("error"))
+slept = []
+down = L.export(Flaky(fixture().tables, 99, http_error(503)), L.resolver(ROOT), "1234", sleep=slept.append)
+check("(5e) ⭐ a database that stays down is tried %d times in all, then recorded by class with its status" % (len(L.RETRY_WAITS) + 1),
+      down["state"] == "failed" and (down["error_class"], down["http_status"]) == ("upstream 5xx", 503)
+      and slept == list(L.RETRY_WAITS), (down, slept))
+check("(5e) the waits keep every try inside the hour", sum(L.RETRY_WAITS) <= 600 and len(L.RETRY_WAITS) == 2, L.RETRY_WAITS)
+for label, exc in (("a refused key (401)", http_error(401)), ("a bad header", ValueError("Invalid header value")),
+                   ("a moved count", SystemExit("t changed while it was read")), ("any other fault", RuntimeError("x"))):
+    slept = []
+    one = L.export(Flaky(fixture().tables, 99, exc), L.resolver(ROOT), "1234", sleep=slept.append)
+    check("(5e) %s is never tried again" % label, one["state"] == "failed" and slept == [], (one.get("error_class"), slept))
 for exc, want in ((urllib.error.HTTPError("u", 401, "no", {}, None), ("unauthorized", 401)),
                   (urllib.error.HTTPError("u", 503, "down", {}, None), ("upstream 5xx", 503)),
                   (urllib.error.URLError(TimeoutError()), ("timeout", None)),
