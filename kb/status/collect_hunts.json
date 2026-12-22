@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 328,
+    "rows": 327,
     "frees": 26408,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -79,7 +79,7 @@
         "frees": 235
       },
       "count_fix": {
-        "rows": 8,
+        "rows": 7,
         "frees": 270
       },
       "programs_no_current_catalog": {
@@ -585,7 +585,7 @@
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-      "recheck_on": "2026-12-22",
+      "recheck_on": "2026-12-29",
       "owner": "CPL curator (hunting a source)",
       "pillar": "Collect",
       "examples": [
@@ -1039,7 +1039,7 @@
           "source": "eLumen public view (trial shell), read with the guest sign-in as Sam's delegate",
           "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (ruling, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
           "owner": "COBI, as the CPL curator's eLumen delegate",
-          "recheck_on": "2026-12-22"
+          "recheck_on": "2026-12-29"
         }
       ]
     },
@@ -1261,7 +1261,7 @@
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-      "recheck_on": "2026-12-22",
+      "recheck_on": "2026-12-29",
       "owner": "CPL curator (hunting a source)",
       "pillar": "Collect",
       "examples": [
@@ -2169,7 +2169,7 @@
         "City College of San Francisco read 48058005429: 1,422 pages for 2 new courses"
       ],
       "found_on": "2026-12-09",
-      "recheck_on": "2026-12-22",
+      "recheck_on": "2026-12-23",
       "owner": "COBI (Courses)",
       "frees": {
         "n": 151,
@@ -2183,7 +2183,7 @@
       ],
       "pillar": "Collect",
       "from": "S785n night run, the 06:12Z firing of 2026-12-09",
-      "recheck_note": "S796n, 2026-12-12 (the 06:12Z firing): the outline queue again offers City College of San Francisco the four-part reread on index_44696736058 (python3 scripts/next_slo_colleges.py --next). Not started, for the reason this row gives; no index run and no small load was started either, and the reader change that asks only for courses with no SLOs sits behind the Dec 10 reader hold (d-outline-readers-queued-behind-cobi-s791). | S808n, 2026-12-14 (the 07:12Z firing): #4770 builds the reread this row asks for. The reader's --new-only (new_only=1 in the trigger) asks only for the wanted courses no complete filed read holds SLOs for; measured on main's files it asks for 92 of 861 at Shasta, 67 of 935 at Allan Hancock, 4 of 681 at Cuesta and 3 of 1,422 at City College of San Francisco. #4770 touches the read workflow, so it waits on COBIx. The wanted list still comes from the loaded program records; the state's Active-program courses no record names (City College of San Francisco's 44) stay unasked until the wanted list takes them, which keeps this row open. | S821n, 2026-12-16 (the 07:12Z firing): the queue offered City College of San Francisco, then Cuesta and Long Beach City (all reread on Dec 14) and Diablo Valley (Dec 15) before Foothill; each was passed over with --skip and Foothill's new-only reread ran (#4907: 106 rows on 53 courses). The queue still ranks a college whose new-only reread found nothing new ahead of one never reread."
+      "recheck_note": "S862n, 2026-12-22 (the 09:12Z firing): not rechecked. Outline work has one writer, S860's wake at 00:07Z Dec 23 (docs/session_862_handoff.md, Next, item 3), which takes this row."
     },
     {
       "area": "programs",
@@ -3733,8 +3733,8 @@
       "source": "eLumen public view (trial shell), read with the guest sign-in as Sam's delegate",
       "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (ruling, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
       "found_on": "2026-11-28",
-      "recheck_on": "2026-12-22",
-      "recheck_note": "S836n, 2026-12-18 (the 09:12Z firing): rechecked with the recorded method (kb/_laccd_elumen_read.py --road guest --tenants calbright --trial 4, run locally). The guest sign-in worked; the tenant lists 5 departments and 0 courses (listed 0, read 0). Nothing to load; the row stays.",
+      "recheck_on": "2026-12-29",
+      "recheck_note": "S862n, 2026-12-22 (the 09:12Z firing): rechecked with the recorded method (kb/_laccd_elumen_read.py --road guest --tenants calbright --trial 4, run locally). The guest sign-in worked; the tenant lists 5 departments and 0 courses (listed 0, read 0), the same as Dec 18. Nothing to load; the row stays.",
       "owner": "COBI, as the CPL curator's eLumen delegate",
       "examples": [],
       "frees": {
@@ -3794,7 +3794,7 @@
           "source": "Course outcomes read 47279910629 (lbcc-public.courseleaf.com/courses/, four slices), loaded by run 47296008734",
           "reason": "25 of 1,381 course pages answer 404; 1,356 answer 200. The load (2,588 rows) skipped 34 pages with no outcomes to file: these 25 and 9 pages that print none. 8 of the 25 are HSET courses and 7 carry a common course number (ANTHC 1001, BIOLC 1001, SOCIC 1000 and their H and L forms), which the public site may print at another address. Each becomes an outline reread when its page is found.",
           "owner": "The CPL queue (nightly)",
-          "recheck_on": "2026-12-22"
+          "recheck_on": "2026-12-23"
         },
         {
           "key": "hunt-courses-lbcc-cor-w1-empty-pages",
@@ -8471,7 +8471,7 @@
         "21963 Computer Aided Drafting (Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u): listed in the ask, no staged record, left out of the load"
       ],
       "found_on": "2026-12-15",
-      "recheck_on": "2026-12-22",
+      "recheck_on": "2026-12-29",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 1,
@@ -8485,6 +8485,7 @@
         "No source"
       ],
       "from": "S819, 2026-12-16 (#4892; COBIx's review of head 1090d7a9)",
+      "recheck_note": "S862n, 2026-12-22 (the 09:12Z firing): the catalog page was not re-read at this firing, and no person has answered in the repo since Dec 16. The program still has no live record; the row stays.",
       "examples_note": "one item"
     },
     {
@@ -8527,7 +8528,7 @@
         "DRAMA 129 (THTR M1176)"
       ],
       "from": "kb/status/outline_hunt.json",
-      "recheck_on": "2026-12-22",
+      "recheck_on": "2026-12-23",
       "owner": "The CPL curator's lightning round",
       "pillar": "Collect",
       "actions": [
@@ -8543,7 +8544,7 @@
           "source": "Course outcomes read 49486489981 (2026-12-15, new-only, catalog DVC2026-2027Catalog on dvc.elumenapp.com; kb/course_outcomes/dvc/read_49486489981_p1of1.json) beside the November read 44252382792",
           "reason": "39 of the 61 courses Diablo Valley's new-only reread asked for answered HTTP 200 with an empty page (0 characters), so the reader had nothing to parse and the load skipped each with its reason. The ones the November read also asked for (BIOSC 101, ECON 220 and PLUMB 114 among them) were empty then too. 20 are BIOSC courses and 5 are PLUMB. Whether the 2026-27 catalog lists these courses under another code, or no longer lists them, is not recorded: the college's loaded program records still name them. It leaves when each course's page is found at another address and read, or the catalog's course list shows the course is gone.",
           "owner": "COBI (Courses)",
-          "recheck_on": "2026-12-22"
+          "recheck_on": "2026-12-23"
         }
       ],
       "examples_note": "one item"
@@ -8589,7 +8590,7 @@
         "02529 Physics (A.S. Degree): listed in the ask, no staged record, left out of the load"
       ],
       "found_on": "2026-12-15",
-      "recheck_on": "2026-12-22",
+      "recheck_on": "2026-12-29",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 1,
@@ -8603,6 +8604,7 @@
         "No source"
       ],
       "from": "S819, 2026-12-16 (#4892; COBIx's review of head 1090d7a9)",
+      "recheck_note": "S862n, 2026-12-22 (the 09:12Z firing): the catalog page was not re-read at this firing, and no person has answered in the repo since Dec 16. The program still has no live record; the row stays.",
       "examples_note": "one item"
     },
     {
@@ -8618,7 +8620,7 @@
         "02540 Geography (A.S. Degree): listed in the ask, no staged record, left out of the load"
       ],
       "found_on": "2026-12-15",
-      "recheck_on": "2026-12-22",
+      "recheck_on": "2026-12-29",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 1,
@@ -8632,6 +8634,7 @@
         "No source"
       ],
       "from": "S819, 2026-12-16 (#4892; COBIx's review of head 1090d7a9)",
+      "recheck_note": "S862n, 2026-12-22 (the 09:12Z firing): the catalog page was not re-read at this firing, and no person has answered in the repo since Dec 16. The program still has no live record; the row stays.",
       "examples_note": "one item"
     },
     {
@@ -9599,36 +9602,6 @@
       "pillar": "Curate",
       "what_is_unreachable": "A version of rule W that makes no wrong auto-accept on the decided cards",
       "key": "confidence_rule_wrong_accept|hunt-courses-rule-w-wrong-accept"
-    },
-    {
-      "area": "courses",
-      "id": "hunt-courses-census-live-read-500-after-load-s847n",
-      "kind": "count_fix",
-      "college": "Statewide",
-      "source": "kb/status/commons_data.json live block (read_at, last_attempt); harvest-gap-census.yml runs 50595813290 (2026-12-20T07:20Z) and 50636413207 (14:18Z); Glendale's load 50595551873",
-      "reason": "The census that follows a course-outcomes load reads the live counts once. On 2026-12-20 the read after Glendale's load (run 50595813290, 07:20Z) got HTTP 500 from the database; the run finished green, kept the 06:26Z counts and recorded the failure in last_attempt. Nothing tried again until the daily 17:47Z run, so the Commons read Glendale as SLOs on 0 of 1,004 courses for seven hours while 1,459 SLO rows and 1,461 objective rows were live. S847n dispatched the census at 14:18Z (run 50636413207): the read succeeded at 14:19Z and the Commons now counts 952 and 954. One failed read is on record; how often a post-load read fails has not been counted.",
-      "examples": [
-        "Glendale Community College, course SLOs: collected 0 of 1,004 in commons_data.json written 14:02Z; 952 of 1,004 after run 50636413207",
-        "Glendale Community College, course objectives: 0 of 1,004, then 954",
-        "last_attempt at 2026-12-20T07:20:56Z: ok false, error_class upstream 5xx, http_status 500, run 50595813290"
-      ],
-      "found_on": "2026-12-20",
-      "recheck_on": "2026-12-22",
-      "owner": "COBI (Courses)",
-      "leaves_when": "a failed live read after a load is tried again within the hour (a retry in the live-counts job, or the next Commons rebuild reading last_attempt and dispatching a recount), and a test pins it",
-      "frees": {
-        "n": 0,
-        "what": "colleges read as not loaded after a load"
-      },
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "pillar": "Collect",
-      "from": "S847n (the 14:12Z firing of 2026-12-20)",
-      "key": "hunt-courses-census-live-read-500-after-load-s847n"
     },
     {
       "area": "common_crs",
