@@ -19,6 +19,7 @@ import argparse
 import collections
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -33,15 +34,20 @@ CALLS = {"move", "stay", "split"}
 
 def subjects(row):
     s = row.get("subject")
-    return s if isinstance(s, list) else [x.strip() for x in (s or "").split(";") if x.strip()]
+    return s if isinstance(s, list) else [x.strip() for x in re.split(r";| / ", s or "") if x.strip()]
 
 
 def group(me, sweep_subject, cobix):
-    if me["call"] == "split" or (cobix and cobix["call"] == "split"):
+    """ready: every read agrees and the session is sure. likely: the session and COBIx agree, but the sweep differs or the
+    session is under READY. split: the session's call, read from each card's full membership (COBIx read the sweep's
+    shorter member list). look: the rest, including a split only COBIx names."""
+    if me["call"] == "split":
         return "split"
     others = [[sweep_subject]] + ([subjects(cobix) if cobix["call"] == "move" else []] if cobix else [])
     if me["call"] == "move" and me["confidence"] >= READY and all(o == subjects(me) for o in others):
         return "ready"
+    if cobix and cobix["call"] == me["call"] and subjects(cobix) == subjects(me):
+        return "likely"
     return "look"
 
 
@@ -64,21 +70,21 @@ def build(sweep, session, cobix=None):
                      "confidence": me["confidence"], "reason": me["reason"],
                      "sweep": {"subject": f["belongs_in"], "confidence": f["confidence"]},
                      "cobix": c and {k: c.get(k) for k in ("call", "subject", "confidence", "reason")}})
-    order = {"look": 0, "split": 1, "ready": 2}
+    order = {"look": 0, "split": 1, "likely": 2, "ready": 3}
     rows.sort(key=lambda r: (order[r["group"]], r["filed_under"], "; ".join(r["subject"]), r["mid_today"]))
     n = collections.Counter(r["group"] for r in rows)
     return {"_about": "Built by kb/_misfile_joint_read.py. Recommendations only: nothing moves until Sam decides.",
             "cobix_on_file": len(second), "cobix_unmatched": sorted(set(second) - set(flags)),
-            "counts": {k: n[k] for k in ("ready", "split", "look")}, "ready_at": READY, "rows": rows}
+            "counts": {k: n[k] for k in ("ready", "likely", "split", "look")}, "ready_at": READY, "rows": rows}
 
 
 def markdown(doc):
     c = doc["counts"]
     L = ["# Misfiled common courses: the recommendations (S861)", "",
-         "%d ready to move, %d to split, %d to look at. COBIx's read: %s. Nothing moves until Sam decides." % (
-             c["ready"], c["split"], c["look"],
+         "%d ready to move, %d likely, %d to split, %d to look at. COBIx's read: %s. Nothing moves until Sam decides." % (
+             c["ready"], c["likely"], c["split"], c["look"],
              "%d rows on file" % doc["cobix_on_file"] if doc["cobix_on_file"] else "not on file yet")]
-    for g, head in (("look", "To look at"), ("split", "To split"), ("ready", "Ready to move")):
+    for g, head in (("look", "To look at"), ("split", "To split"), ("likely", "Likely: the session and COBIx agree"), ("ready", "Ready to move")):
         L += ["", "## %s (%d)" % (head, c[g]), "",
               "| M-ID | Course | Filed under | Call | Subject | Confidence | Sweep | COBIx | Why |",
               "|---|---|---|---|---|---|---|---|---|"]
