@@ -4,9 +4,9 @@
   "supabase_tables": 538,
   "rpcs": 74,
   "edge_functions": 16,
-  "file_datasets": 1806,
+  "file_datasets": 1808,
   "external_services": 216,
-  "consumers": 873,
+  "consumers": 874,
   "workflows": 87,
   "data_js_files": 73,
   "tabs": 40
@@ -1147,7 +1147,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 5253,
+     "line": 5256,
      "tabs": [
       "exhibits"
      ]
@@ -7939,7 +7939,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5245,
+     "line": 5248,
      "tabs": [
       "exhibits"
      ]
@@ -8005,7 +8005,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5773,
+     "line": 5776,
      "tabs": [
       "exhibits"
      ]
@@ -10125,7 +10125,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6062,
+     "line": 6065,
      "tabs": [
       "exhibits"
      ]
@@ -11369,6 +11369,13 @@
    "consumers": [
     {
      "id": "workflow:cer-procedures.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    },
+    {
+     "id": "workflow:daily-dashboard.yml",
      "kind": "workflow",
      "direction": "run",
      "how": "yaml",
@@ -20254,7 +20261,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5277,
+     "line": 5280,
      "tabs": [
       "exhibits"
      ]
@@ -20448,7 +20455,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5273,
+     "line": 5276,
      "tabs": [
       "exhibits"
      ]
@@ -27096,6 +27103,13 @@
   "file:kb/remint_dryrun/s850_weak_flags_review.json": {
    "consumers": [
     {
+     "id": "script:kb/_misfile_joint_read.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 27
+    },
+    {
      "id": "script:kb/_misfile_weak_review.py",
      "kind": "script",
      "direction": "read",
@@ -27128,6 +27142,32 @@
      "direction": "write",
      "how": "literal",
      "line": 30
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/remint_dryrun/s861_cobix_misfile_read.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_misfile_joint_read.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 29
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/remint_dryrun/s861_session_misfile_read.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_misfile_joint_read.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 28
     }
    ],
    "served": false,
@@ -30651,10 +30691,16 @@
     {
      "by": "workflow:cer-procedures.yml",
      "how": "commit"
+    },
+    {
+     "by": "workflow:daily-dashboard.yml",
+     "how": "commit-to-main"
     }
    ],
    "served": true,
-   "main_committers": []
+   "main_committers": [
+    "workflow:daily-dashboard.yml"
+   ]
   },
   "file:library/cpl-innovation-showcase": {
    "consumers": [],
@@ -32979,7 +33025,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 547
+     "line": 550
     },
     {
      "id": "script:scripts/cobix_merge.py",
@@ -34617,7 +34663,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 547
+     "line": 550
     }
    ],
    "served": true,
@@ -99931,7 +99977,8 @@
     "kb/_build_adopt_align.py",
     "kb/_sync_program_checked.py",
     "kb/_build_commons_status.py",
-    "scripts/innovation_showcase/build.py"
+    "scripts/innovation_showcase/build.py",
+    "kb/_build_adult_ed_noncredit_exam.py"
    ],
    "adds": [
     "index.html",
@@ -100029,6 +100076,7 @@
     "kb/side_by_side.json",
     "library/cpl-innovation-showcase/index.html",
     "library/my-cpl-story/index.html",
+    "library/adult-ed-cpl-starting-points/caep_core.json",
     "library/adopt/adopt_data.json",
     "library/adopt/adopt_more.json",
     "library/adopt/adopt_align.json",
