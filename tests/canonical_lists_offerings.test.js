@@ -78,14 +78,18 @@ const n = (x) => x.toLocaleString("en-US");
     !v.d.querySelector(".ccl-curate") && !/Proposed title|Not curated/.test(v.d.querySelector("#ccl-panel .ccl-split").textContent));
   check("(read only) nothing was written", v.calls.every((m) => m === "GET"));
   const side = (m) => m.d.querySelector(".ccl-side").textContent.replace(/\s+/g, " ");
-  const first = DATA.rows.find((r) => get(r, "taught_by") !== "national_online_catalog" && TEXT.of[get(r, "id")] != null);
   const o = mount("#commons/lists/offerings");
   await o.w.CPL_CANONICAL_LISTS.boot(o.d.getElementById("commons-root"), "offerings");
   await settle();
-  Array.from(o.d.querySelectorAll(".ccl-item-btn")).find((b) => b.textContent === get(first, "program")).click();
-  await settle();
-  check("(descriptions) an opened row shows its own, read once",
-    side(o).includes(TEXT.texts[TEXT.of[get(first, "id")]].replace(/\s+/g, " ").slice(0, 120)) && o.asked.length === 1);
+  // The Record line at the foot of the panel says which record is open; the description has to be that record's.
+  const openId = () => Array.from(ids).find((id) => side(o).includes(id + "Official list"));
+  const own = () => { const id = openId(); return !!id && TEXT.of[id] != null && side(o).includes(TEXT.texts[TEXT.of[id]].replace(/\s+/g, " ").slice(0, 120)); };
+  const btns = () => Array.from(o.d.querySelectorAll(".ccl-item-btn"));
+  btns()[0].click(); await settle();
+  const one = openId(), oneOk = own();
+  btns()[1].click(); await settle();
+  check("(descriptions) each opened row shows its own, and the file is read once",
+    oneOk && own() && openId() !== one && o.asked.length === 1);
   const bad = mount("#commons/lists/offerings", true);
   await bad.w.CPL_CANONICAL_LISTS.boot(bad.d.getElementById("commons-root"), "offerings");
   await settle();
