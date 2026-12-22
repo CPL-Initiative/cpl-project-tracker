@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 323,
+    "rows": 322,
     "frees": 26408,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -10,7 +10,7 @@
       "colleges": 16,
       "courses": 26408,
       "credentials": 846,
-      "other": 6294,
+      "other": 6292,
       "programs": 2501
     },
     "kinds": {
@@ -31,8 +31,8 @@
         "frees": 1290
       },
       "programs_tool_gap": {
-        "rows": 9,
-        "frees": 1301
+        "rows": 8,
+        "frees": 1299
       },
       "outline_source_found": {
         "rows": 5,
@@ -8049,33 +8049,6 @@
       "pillar": "Build",
       "from": "S773n night run, the 08:12Z firing, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))",
       "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:28Z: Norco 30056 and College of the Sequoias 20064 hold no record. No capture and no paid read was sent (tail mode; 3 programs ready, floor 25)."
-    },
-    {
-      "area": "programs",
-      "id": "hunt-programs-keep-better-prints-load-dispatch",
-      "key": "hunt-programs-keep-better-prints-load-dispatch",
-      "kind": "programs_tool_gap",
-      "college": "Statewide",
-      "source": "kb/_program_reread_keep_better.py, the dispatch list it writes",
-      "reason": "Keep-better names a step=load for records already live at their run. Cause, read 2026-12-22 from the two filed accounts (reread_keep_better.json): the live read handed to --checked held only the control numbers of that night's reread (4 at Cuyamaca, 8 at Los Angeles Trade-Technical), and the script reads a control number live_runs omits as having no live row, so every kept record of an earlier, carried run was named for a load: 21 at Cuyamaca, 1 at Los Angeles Trade-Technical. A live read on 2026-12-22 (database time 11:14Z) finds all 22 live at the carried run their account names (Cuyamaca 44752892297, 45966682528 and 46017556328; Los Angeles Trade-Technical 02900 at 44475507447). The load would have inserted nothing, since step=load never touches a row already there. The dispatch was not run.",
-      "examples": [
-        "Cuyamaca run 48057993131, new 0",
-        "Los Angeles Trade-Technical run 48058926652, new 0"
-      ],
-      "found_on": "2026-12-08",
-      "owner": "COBI",
-      "recheck_on": "2026-12-29",
-      "frees": {
-        "n": 2,
-        "what": "accounts that name a load with nothing to load"
-      },
-      "actions": [
-        "No source"
-      ],
-      "pillar": "Build",
-      "from": "Sky, the S782n night run (2026-12-08)",
-      "leaves_when": "the live read handed to keep-better covers every kept or new record the folder's account carries, or the script tells a control number the read did not cover from one with no live row, with a test",
-      "recheck_note": "Cause found 2026-12-22 (S862n): the live read handed to both runs was partial (4 of Cuyamaca's 180 live rows, 8 of Trade-Technical's 199), and keep-better reads an absent control number as no live row, so carried runs' kept records were named on a load. All 22 are live at their carried runs (live SELECT 14:15Z). The build: keep-better requires the live read's count for the college and stops when it differs from the rows handed in. It leaves when that guard and its test merge."
     },
     {
       "area": "sierra",
