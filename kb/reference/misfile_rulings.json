@@ -899,6 +899,209 @@
    "who": "Sam",
    "words": "All y. Feel free to put secondaries on any of these at your discretion",
    "source": "Sam, in session S865, splits round 1 (items 60 to 64), approved as recommended; the secondaries are the session's, at his word"
+  },
+  {
+   "mid": "CHEM M1089",
+   "title": "Problem Solving and Technology for Physics 143",
+   "ruling": "split",
+   "to": [
+    "Chemistry",
+    "Physics/Astronomy"
+   ],
+   "parts": [
+    {
+     "subject": "Chemistry",
+     "keeps_number": true,
+     "courses": [
+      "Modesto CHEM 133",
+      "Laney CHEM 201A"
+     ]
+    },
+    {
+     "subject": "Physics/Astronomy",
+     "keeps_number": false,
+     "courses": [
+      "Modesto PHYS 153"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T15:35:00-08:00",
+   "who": "Sam",
+   "words": "Y all. You're cooking!",
+   "source": "Sam, in session S865, splits round 2 (items 65 to 69), approved as recommended; the secondaries are the session's, at his word"
+  },
+  {
+   "mid": "ETHS M1012",
+   "title": "Honors Chicano History to 1877",
+   "ruling": "split",
+   "to": [
+    "Ethnic Studies",
+    "History"
+   ],
+   "parts": [
+    {
+     "subject": "Ethnic Studies",
+     "keeps_number": true,
+     "courses": [
+      "Cabrillo HIST 21AH",
+      "Cabrillo ETHN 21AH"
+     ],
+     "secondary": [
+      "Chicano Studies",
+      "History"
+     ]
+    },
+    {
+     "subject": "History",
+     "keeps_number": false,
+     "courses": [
+      "Antelope Valley HIST 110H",
+      "Long Beach HIST 27AH"
+     ],
+     "secondary": [
+      "African American Studies"
+     ]
+    },
+    {
+     "subject": "History",
+     "keeps_number": false,
+     "courses": [
+      "Antelope Valley HIST 111H",
+      "Long Beach HIST 27BH"
+     ],
+     "secondary": [
+      "African American Studies"
+     ]
+    },
+    {
+     "subject": "History",
+     "keeps_number": false,
+     "courses": [
+      "Cerro Coso HIST C132H"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T15:35:00-08:00",
+   "who": "Sam",
+   "words": "Y all. You're cooking!",
+   "source": "Sam, in session S865, splits round 2 (items 65 to 69), approved as recommended; the secondaries are the session's, at his word"
+  },
+  {
+   "mid": "HTEC M1015",
+   "title": "Medical Asepsis and Surgical Procedures",
+   "ruling": "split",
+   "to": [
+    "Health Care Ancillaries",
+    "Nursing"
+   ],
+   "parts": [
+    {
+     "subject": "Health Care Ancillaries",
+     "keeps_number": true,
+     "courses": [
+      "Saddleback MA 213B",
+      "Saddleback MA 413NC",
+      "San Jose City MA 22",
+      "Sierra ALH 7"
+     ]
+    },
+    {
+     "subject": "Nursing",
+     "keeps_number": false,
+     "courses": [
+      "Mt. San Antonio NURS 7",
+      "Mt. San Antonio NURS 206"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T15:35:00-08:00",
+   "who": "Sam",
+   "words": "Y all. You're cooking!",
+   "source": "Sam, in session S865, splits round 2 (items 65 to 69), approved as recommended; the secondaries are the session's, at his word"
+  },
+  {
+   "mid": "ASTR M1051",
+   "title": "Field Exploration: California Coastal Mountains",
+   "ruling": "split",
+   "to": [
+    "Astronomy",
+    "Earth Science"
+   ],
+   "parts": [
+    {
+     "subject": "Astronomy",
+     "keeps_number": true,
+     "courses": [
+      "Cabrillo ASTRO 25"
+     ]
+    },
+    {
+     "subject": "Earth Science",
+     "keeps_number": false,
+     "courses": [
+      "Grossmont GEOL 175"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T15:35:00-08:00",
+   "who": "Sam",
+   "words": "Y all. You're cooking!",
+   "source": "Sam, in session S865, splits round 2 (items 65 to 69), approved as recommended; the secondaries are the session's, at his word"
+  },
+  {
+   "mid": "DIES M1029",
+   "title": "Construction Systems - Introduction to Low Voltage Building Systems 1",
+   "ruling": "split",
+   "to": [
+    "Diesel Mechanics",
+    "Automotive Technology",
+    "Electricity"
+   ],
+   "parts": [
+    {
+     "subject": "Diesel Mechanics",
+     "keeps_number": true,
+     "courses": [
+      "American River DCDT 108",
+      "Santa Ana DETT 168",
+      "Santa Ana DSL 214"
+     ],
+     "secondary": [
+      "Automotive Technology"
+     ]
+    },
+    {
+     "subject": "Automotive Technology",
+     "keeps_number": false,
+     "courses": [
+      "Rio Hondo AUTO 158",
+      "Palomar ZEVTEC 225",
+      "Long Beach ELECT 256"
+     ],
+     "secondary": [
+      "Electricity"
+     ]
+    },
+    {
+     "subject": "Electricity",
+     "keeps_number": false,
+     "courses": [
+      "San Diego City CONS 70A",
+      "Imperial Valley EWIR 90",
+      "San Jose City ELECT 155",
+      "Los Angeles Trade-Technical ECONMT 197"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T15:35:00-08:00",
+   "who": "Sam",
+   "words": "Y all. You're cooking!",
+   "source": "Sam, in session S865, splits round 2 (items 65 to 69), approved as recommended; the secondaries are the session's, at his word"
   }
  ]
 }
