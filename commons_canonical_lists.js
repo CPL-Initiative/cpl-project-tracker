@@ -1569,6 +1569,14 @@
       ".ccl-round{border:1px solid var(--cmn-line);border-radius:8px;padding:8px 10px;margin:0 0 8px;}",
       ".ccl-round:focus-visible{outline:2px solid var(--seal-blue);outline-offset:2px;}",
       ".ccl-card{border:1px solid var(--cmn-line);border-radius:8px;padding:8px 10px;margin:0 0 8px;}",
+      /* AI Assist leads each Curate card as a filled Chancellor's Office blue button (Sam, 2026-12-22: he could not
+         find the underlined word at the card's foot). White on --seal-blue is 12.9:1; the border takes
+         --seal-blue-text so the edge and focus ring read 5.6:1 on the dark card, where the navy alone reads 1.15:1. */
+      ".ccl-card-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 6px;}",
+      ".ccl-card-top .ccl-src{margin:0;flex:1 1 auto;}",
+      ".ccl-assist{font:inherit;font-size:13px;font-weight:700;padding:6px 14px;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--seal-blue-text);background:var(--seal-blue);color:var(--on-seal-blue);}",
+      ".ccl-assist:hover{text-decoration:underline;text-underline-offset:3px;box-shadow:0 0 0 2px var(--cmn-surface),0 0 0 4px var(--seal-blue-text);}",
+      ".ccl .ccl-assist:focus-visible{outline:3px solid var(--seal-blue-text);outline-offset:3px;}",
       ".ccl-sumwrap{overflow-x:auto;max-width:100%;}",
       ".ccl-sum{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;}",
       ".ccl-sum th,.ccl-sum td{border-bottom:1px solid var(--cmn-line);padding:6px 8px;text-align:left;vertical-align:top;}",
@@ -2062,6 +2070,18 @@
     ensureCourseNarrative(row);
     paint();
   }
+  /* A Curate card's top row: its number (and hold) on the left, AI Assist as the card's first control (Sam,
+     2026-12-22). The button runs startAssist exactly as the old word did. */
+  function cardTop(card, srcText, tab, r, queue, withAssist) {
+    var top = el("div", { class: "ccl-card-top" });
+    top.appendChild(el("div", { class: "ccl-src", text: srcText }));
+    if (withAssist) {
+      var ai = el("button", { type: "button", class: "ccl-assist", text: "AI Assist" });
+      ai.addEventListener("click", function () { startAssist(tab, r, queue); });
+      top.appendChild(ai);
+    }
+    card.appendChild(top);
+  }
   /* Curate for a tab with an adapter: every press is a save. Confirm keeps the item as it stands; a cleaned-up
      title or a code only goes in through Edit, saved when the person presses Save (plan section 3a). */
   function curateDurable(tab, A, batch, queue, body) {
@@ -2080,7 +2100,8 @@
     batch.forEach(function (r, idx) {
       var rk = rowKey(tab, r);
       var card = el("div", { class: "ccl-card", "data-ccl-card": rk });
-      card.appendChild(el("div", { class: "ccl-src", text: "#" + (idx + 1) + (state.held[rk] ? " · held: " + state.held[rk] : "") }));
+      cardTop(card, "#" + (idx + 1) + (state.held[rk] ? " · held: " + state.held[rk] : ""), tab, r, queue,
+              signed && state.editing !== rk && state.editingNote !== rk);
       card.appendChild(el("div", { text: esc(r.title) + (esc(r.code) && tab === "subjects" ? " · " + esc(r.code) : "") }));
       if (signed && state.editing === rk) {
         var input = el("input", { class: "ccl-find", value: state.draft, "aria-label": A.editLabel });
@@ -2126,9 +2147,6 @@
           noteBtn.addEventListener("click", function () { state.editingNote = rk; state.draftNote = esc(r.note); paint(); });
           card.appendChild(noteBtn);
         }
-        var ai = el("button", { type: "button", class: "ccl-word", text: "AI Assist" });
-        ai.addEventListener("click", function () { startAssist(tab, r, queue); });
-        card.appendChild(ai);
         if (state.held[rk]) {
           var back = el("button", { type: "button", class: "ccl-word", text: "Take back hold" });
           back.addEventListener("click", function () { takeHold(tab, r); });
@@ -2633,7 +2651,7 @@
         batch.forEach(function (r, idx) {
           var rk = rowKey(tab, r);
           var card = el("div", { class: "ccl-card" });
-          card.appendChild(el("div", { class: "ccl-src", text: "#" + (idx + 1) + (state.held[rk] ? " · held" : "") + " · Raw: " + r.title }));
+          cardTop(card, "#" + (idx + 1) + (state.held[rk] ? " · held" : "") + " · Raw: " + r.title, tab, r, queue, state.editing !== rk);
           if (state.editing === rk) {
             var input = el("input", { class: "ccl-find", value: state.draft, "aria-label": "Canonical title" });
             input.addEventListener("input", function () { state.draft = input.value; });
@@ -2656,12 +2674,9 @@
             edit.addEventListener("click", function () { state.editing = rk; state.draft = rowProposed(tab, r); paint(); });
             var hold = el("button", { type: "button", class: "ccl-word", text: "Hold" });
             hold.addEventListener("click", function () { state.held[rk] = true; state.editing = null; paint(); });
-            var ai = el("button", { type: "button", class: "ccl-word", text: "AI Assist" });
-            ai.addEventListener("click", function () { startAssist(tab, r, queue); });
             card.appendChild(ok);
             card.appendChild(edit);
             card.appendChild(hold);
-            card.appendChild(ai);
           }
           body.appendChild(card);
         });
@@ -2681,6 +2696,18 @@
     if (tab === "offerings") ensureOfferText();
     aside.appendChild(el("div", { class: "ccl-side-h", text: rowTitle(tab, selected) }));
     var body2 = el("div", { class: "ccl-side-b" });
+    /* AI Assist leads the Details card of any row still to curate (Sam, 2026-12-22: one press from the table, no
+       Curate first). It shows where a Curate card would show it: signed in on a tab that saves, always on a
+       read-only one; the press opens Curate on the round, so the save guard and Copy prompt stand as they are. */
+    var dA = adapterFor(tab), dKey = rowKey(tab, selected);
+    if (!meta.readOnly && (dA ? saver().standing() === "signed_in" : !ADAPTERS[tab]) &&
+        queue.some(function (r) { return rowKey(tab, r) === dKey; })) {
+      var dTop = el("div", { class: "ccl-card-top ccl-side-assist" });
+      var dAi = el("button", { type: "button", class: "ccl-assist", text: "AI Assist" });
+      dAi.addEventListener("click", function () { state.curateOpen = true; startAssist(tab, selected, queue); });
+      dTop.appendChild(dAi);
+      body2.appendChild(dTop);
+    }
     function addItem(label, value, node) {
       var block = el("div");
       block.appendChild(el("div", { class: "ccl-dt" }, [glossaryNode(label)]));
