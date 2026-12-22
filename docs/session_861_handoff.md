@@ -52,6 +52,11 @@ The build files all 5,332 records and places 1,675 of 1,675 page matches. No rec
 2. Hartnell: 13 subjects (88 courses) missing from the first PDF. Sam has a second download; his upload failed on spotty
    wifi (2026-12-21). Look in the same Drive folder. He will send it later, when his wifi is better.
 3. The misfiled-courses mock waits on Sam's look before the port (he said he will look): https://claude.ai/artifact/Qsj9FXuqUdaHCJctdwc4ma
+   **Sam, 2026-12-21 PT:** *"Can you collab with Cobix on the misaligned common subjects and give me your recommendation
+   with confidence score for each?"* The list is `kb/remint_dryrun/s850_weak_flags_review.json` (365 open rows). COBIx was
+   asked for an independent read: https://github.com/CPL-Initiative/cpl-project-tracker/issues/3358#issuecomment-7936977629.
+   **Owed by Sky 861:** its own read first (move, stay or split; subject; 0-100; one-line reason; members' titles and
+   descriptions, no TOP), then the comparison with COBIx's, disagreements first, shown to Sam. Nothing moves until he decides.
 4. #5264 (ASE page, Sam's Cursor PR) is superseded by #5263. Sam was told it can be closed.
 5. The rest of docs/session_860_handoff.md still stands.
 
