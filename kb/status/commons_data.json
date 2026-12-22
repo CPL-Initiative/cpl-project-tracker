@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "written_at": "2026-12-22T16:44:32Z",
+  "written_at": "2026-12-22T17:00:48Z",
   "sources": {
     "universe": "kb/college_identity/2026-11-10/crosswalk.json",
     "harvest": "kb/program_requirements_college/<slug>/",
@@ -24353,8 +24353,8 @@
         "group": "Planned",
         "stage": "Assessed",
         "owner": "The California Adult Education Program (CAEP); each consortium reports its own programs.",
-        "procedure_today": "A workbook handed over by hand. Only the rows matched to a credential are on file, in the Adult Education and Noncredit CPL Starting Points page's data; the workbook itself is not.",
-        "planned_improvement": "File every row of the workbook with its credential match and a 0-100 confidence; then a list of partners beside each credential.",
+        "procedure_today": "A workbook handed over by hand. Every record is on file in `kb/caep_offerings.json`, and 5,272 descriptions in `kb/caep_descriptions.json` with staff names, their contacts and phone numbers taken out. The workbook stays in the private vault.",
+        "planned_improvement": "A list of partners beside each credential.",
         "link": "docs/reference/data_dictionary.md#learning-partner-offerings-caep",
         "evidence": [
           "docs/reference/data_sources.md::### The CAEP noncredit inventory",
