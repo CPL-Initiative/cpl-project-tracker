@@ -163,6 +163,16 @@ for bad, label in (((["m1", "m3"], None, chain), "an era list that is not a pref
         raised = True
     check(f"era guard: refuses {label}", raised)
 
+# a daily-built file read between a re-mint and the next daily (S862): B moves to A's old slot as A moves on
+swap = {"A": {"new_id": "X"}, "B": {"new_id": "A"}, "C": {"new_id": "Y"}}
+check("catch_up moves a lagging file in one step, a reused slot to its new card",
+      ac.catch_up({"A": 1, "B": 2, "C": 3, "Z": 9}, [swap]) == {"X": 1, "A": 2, "Y": 3, "Z": 9})
+check("catch_up leaves a rebuilt file alone, also where one retired id was minted again",
+      ac.catch_up({"X": 1, "A": 2, "Y": 3, "C": 7}, [swap]) == {"X": 1, "A": 2, "Y": 3, "C": 7})
+check("catch_up applies only the newest maps the file lacks, oldest first",
+      ac.catch_up({"A": 1, "C": 2, "F": 4, "N": 3}, [{"M": "N"}, {"A": "B"}, {"B": "E", "C": "D", "F": "G"}])
+      == {"E": 1, "D": 2, "G": 4, "N": 3})
+
 failed = [n for n, ok in results if not ok]
 print(f"\n{len(results) - len(failed)}/{len(results)} passed")
 sys.exit(1 if failed else 0)

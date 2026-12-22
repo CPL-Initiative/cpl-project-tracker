@@ -187,6 +187,31 @@ def pending_maps(applied_already, baseline_through=None, chain=None):
     return pending, chain[:k] + pending
 
 
+def lagging(keyed, maps=None):
+    """The newest re-mints a daily-built file ({M-ID: value}) was built before, oldest first, each as {old id: new id}.
+
+    For a file only the daily build writes (unified_courses_members.js), which carries no era key: between a re-mint and
+    the next daily its keys are the old ids, and an old id may already be another card's (S862: 22 of 235). A map is
+    still to apply when most of the ids it retired for good are keys here; once the file is rebuilt they are gone. Only
+    a run of the newest maps can lag, each applied as one simultaneous step."""
+    maps = load_maps(ALIAS_MAPS) if maps is None else maps
+    lag = []
+    for m in reversed(maps):
+        hop = {k: step(v) or k for k, v in m.items()}
+        gone = set(hop) - set(hop.values())
+        if not gone or 2 * sum(k in keyed for k in gone) <= len(gone):
+            break
+        lag.append(hop)
+    return lag[::-1]
+
+
+def catch_up(keyed, maps=None):
+    """`keyed` moved onto today's ids when `lagging` says its file predates the newest re-mints."""
+    for hop in lagging(keyed, maps):
+        keyed = {hop.get(k, k): v for k, v in keyed.items()}
+    return keyed
+
+
 def selftest():
     """The two failure modes the corrected semantics must hold against. Called
     by every apply before it touches a file."""

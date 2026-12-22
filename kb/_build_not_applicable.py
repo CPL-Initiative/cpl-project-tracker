@@ -28,6 +28,7 @@ from collections import Counter
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import _flags as F  # noqa: E402
+import alias_chain  # noqa: E402
 import _not_applicable_rule as R  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
@@ -109,7 +110,10 @@ def main(argv):
     universe = F.card_universe((F._read(ROOT, INPUTS["cards"]) or {}).get("courses") or {}, curation,
                                (F._read(ROOT, INPUTS["one_course_cards"]) or {}).get("courses") or {})
     stats = {}
-    courses, cards, real_gaps = build(F.loadjs(p("coci_courses")), F.loadjs(p("list_members")), curation, universe, stats)
+    list_members = F.loadjs(p("list_members"))
+    # The daily build writes this file: after a re-mint it holds the old ids until the next one (S862).
+    list_members["members"] = alias_chain.catch_up(list_members.get("members") or {})
+    courses, cards, real_gaps = build(F.loadjs(p("coci_courses")), list_members, curation, universe, stats)
     by_kind = Counter(v[0] for v in courses.values())
     payload = {
         "_about": "Not-applicable courses and cards, kept for the record and out of every count, waiting pile, to-do "

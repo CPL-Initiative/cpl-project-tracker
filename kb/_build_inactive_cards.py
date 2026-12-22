@@ -28,6 +28,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import _flags as F  # noqa: E402
+import alias_chain  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 OUT = "kb/coci_inactive_cards.json"
@@ -123,8 +124,17 @@ def main(argv):
     arts = load("articulations")
     assert_current_era(arts)
     credref = F.loadjs(p("credential_reference"))
+    list_members = F.loadjs(p("list_members"))
+    # One daily build writes both files, so after a re-mint both hold the old ids until the next one: the Courses List
+    # says which re-mints they lack, and the same steps bring the credential reference to today's ids (S862).
+    for hop in alias_chain.lagging(list_members.get("members") or {}):
+        list_members["members"] = {hop.get(k, k): v for k, v in list_members["members"].items()}
+        for t in credref.get("unified_titles") or []:
+            for a in (t or {}).get("articulations") or []:
+                if (a or {}).get("cid"):
+                    a["cid"] = hop.get(a["cid"], a["cid"])
     assert_links_agree(arts, credref)
-    cards = build(courses, memberships, curation, F.loadjs(p("list_members")), arts,
+    cards = build(courses, memberships, curation, list_members, arts,
                   credref, load("one_course_cards").get("courses") or {})
     payload = {
         "_about": "Inactive shared courses, kept for the record and out of every count, waiting pile, to-do and "

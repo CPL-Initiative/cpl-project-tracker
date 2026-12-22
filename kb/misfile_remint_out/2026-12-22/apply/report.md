@@ -278,3 +278,7 @@ Sam, in session 2026-12-22 (S862): 'Execute all 235 rows in the `ready` group'; 
 1. `supabase-rekey.yml` with `alias_map_path` = `kb/misfile_remint_out/2026-12-22/apply/alias_map.json`, before the next cron's curation sync.
 2. No migration: no live discipline row disagrees with its target.
 3. One live SELECT on the receipt: no kb_curation row left on an old id, and the discipline row(s) read back.
+
+## Undo
+
+`python3 kb/_misfile_ready_apply.py --rollback` restores the five files from `rollback.json`. If the live re-key has run, replay the inverse map through `supabase-rekey.yml` too.
