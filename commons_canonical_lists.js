@@ -198,7 +198,7 @@
       find: "Find a program, school, county or credential",
       canonical: "No. Program names as each school recorded them.",
       source: "California Adult Education Program (CAEP) noncredit inventory, export of 2026-11-23",
-      where: "kb/caep_offerings.json",
+      where: "kb/caep_offerings.json, kb/caep_descriptions.json",
       caption: "Career programs that adult schools, regional occupational programs and college noncredit divisions reported to the California Adult Education Program. A credential shows when the school's record names it or the program's name matches it, with how sure the match is. The listings that schools resell from national online catalogs (ed2go, UGotClass) are hidden until you choose Online catalogs.",
       relies: "Finding which learning partner prepares students for a credential, and which partner's program could carry college credit."
     }
@@ -1250,6 +1250,21 @@
       });
       return { rows: rows, total: rows.length };
     });
+  }
+
+  /* A program's description, as the school wrote it with staff names taken out (Sam, 2026-12-22). They are read when a
+     row is opened, not with the list. */
+  var offerText = null, offerAsked = false;
+  function ensureOfferText() {
+    if (offerAsked) return;
+    offerAsked = true;
+    getJSON("kb/caep_descriptions.json").then(function (j) { offerText = j; }, function () { offerText = { failed: true }; })
+      .then(function () { if (state.host && state.tab === "offerings") paint(); });
+  }
+  function offerDescription(id) {
+    if (!offerText) return "Loading…";
+    if (offerText.failed) return "The descriptions could not be read. Reload the page to try again.";
+    return offerText.of[id] == null ? "None on file." : offerText.texts[offerText.of[id]];
   }
 
   function loadOfferings() {
@@ -2663,6 +2678,7 @@
     }
     if (!state.picked[tab]) state.picked[tab] = rowKey(tab, selected);
     ensureCourseNarrative(selected);
+    if (tab === "offerings") ensureOfferText();
     aside.appendChild(el("div", { class: "ccl-side-h", text: rowTitle(tab, selected) }));
     var body2 = el("div", { class: "ccl-side-b" });
     function addItem(label, value, node) {
@@ -2672,6 +2688,7 @@
       else block.appendChild(el("p", { class: "ccl-dd", text: value }));
       body2.appendChild(block);
     }
+    if (tab === "offerings") addItem("Description", "", el("p", { class: "ccl-dd", style: "white-space:pre-line", text: offerDescription(selected.code) }));
     if (!meta.readOnly) addItem("Status", rowStatus(tab, selected));
     if (!meta.readOnly && rowStatus(tab, selected) === "Not curated") addItem("Proposed title", rowProposed(tab, selected));
     // Sam, 2026-12-19: Subjects shows no Detail line; Status says all a reader needs.

@@ -1,6 +1,7 @@
 /* Learning partner offerings (CAEP), #commons/lists/offerings (S861). Guards: the online catalog listings start hidden
    with a filter that shows them (Sam, 2026-12-21); every record is in the list; the tab writes nothing; and the public
-   file carries no description, email, phone number or web address. */
+   file carries no email, phone number or web address. A program's description loads when a row is opened, with no staff
+   contact in it (Sam, 2026-12-22). */
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -9,6 +10,8 @@ const ROOT = path.join(__dirname, "..");
 const LISTS = fs.readFileSync(path.join(ROOT, "commons_canonical_lists.js"), "utf8");
 const RAW = fs.readFileSync(path.join(ROOT, "kb/caep_offerings.json"), "utf8");
 const DATA = JSON.parse(RAW);
+const TEXT_RAW = fs.readFileSync(path.join(ROOT, "kb/caep_descriptions.json"), "utf8");
+const TEXT = JSON.parse(TEXT_RAW);
 let failed = 0;
 function check(name, ok) { console.log((ok ? "PASS " : "FAIL ") + name); if (!ok) failed++; }
 const F = DATA.fields, T = DATA.tables;
@@ -16,26 +19,36 @@ const get = (row, f) => (T[f] ? T[f][row[F.indexOf(f)]] : row[F.indexOf(f)]);
 
 check("(file) every record is in it, each id once",
   DATA.rows.length === DATA.count && new Set(DATA.rows.map((r) => get(r, "id"))).size === DATA.count);
+const ids = new Set(DATA.rows.map((r) => get(r, "id")));
+check("(descriptions) each belongs to a record in the list, and points at a text",
+  Object.keys(TEXT.of).length === TEXT.count && Object.entries(TEXT.of).every(([k, i]) => ids.has(k) && !!TEXT.texts[i]));
+// An office inbox would be welcome; the 2026-11-23 export has none. A new one has to pass the build's OFFICE words.
+check("(descriptions) no email or phone number",
+  !TEXT.texts.some((t) => /[\w.+-]+@[\w.-]+|\(?\b\d{3}\)?[-. ]+\d{3}[-. ]\d{4}\b/.test(t)));
+check("(descriptions) no named instructor, coordinator or contact",
+  !TEXT.texts.some((t) => /\b(?:[Ii]nstructor|[Cc]oordinator:|[Cc]ontact|[Jj]ob [Cc]oach|email to)\s+[A-Z][a-z]+ [A-Z][a-z]+\b/.test(t.replace(/Contact Lens [A-Z]\w+/g, ""))));
 check("(file) no description field is copied", !F.some((f) => /desc|email|phone|contact/i.test(f)));
 check("(file) no email, phone number or web address",
   !DATA.rows.some((r) => F.slice(1).some((f) => /@|https?:|www\.|\(?\b\d{3}\)?[-. ]+\d{3}[-. ]\d{4}\b/.test(JSON.stringify(get(r, f))))));
 check("(file) a match has a confidence, and no match has none",
   DATA.rows.every((r) => (get(r, "credentials").length > 0) === (get(r, "match_confidence") > 0)));
 
-function mount(hash) {
+function mount(hash, textFails) {
   const dom = new JSDOM("<!doctype html><html><head></head><body><div id=\"commons-root\"></div></body></html>",
     { url: "https://cpl-initiative.github.io/cpl-project-tracker/index.html" + hash, runScripts: "dangerously" });
-  const w = dom.window, calls = [];
+  const w = dom.window, calls = [], asked = [];
   w.localStorage.setItem("cpl_team_pass", "correct-horse");
   w.fetch = function (url, init) {
     calls.push((init && init.method) || "GET");
-    const ok = /kb\/caep_offerings\.json$/.test(String(url));
+    const text = /kb\/caep_descriptions\.json$/.test(String(url));
+    if (text) asked.push(1);
+    const ok = text ? !textFails : /kb\/caep_offerings\.json$/.test(String(url)), body = text ? TEXT_RAW : RAW;
     return Promise.resolve({ ok: ok, status: ok ? 200 : 404, headers: { get: () => null },
-      text: () => Promise.resolve(ok ? RAW : ""), json: () => (ok ? Promise.resolve(JSON.parse(RAW)) : Promise.reject(new Error("404"))) });
+      text: () => Promise.resolve(ok ? body : ""), json: () => (ok ? Promise.resolve(JSON.parse(body)) : Promise.reject(new Error("404"))) });
   };
   ["cpl_team_phrase.js"].forEach((f) => { if (fs.existsSync(path.join(ROOT, f))) { const s = w.document.createElement("script"); s.textContent = fs.readFileSync(path.join(ROOT, f), "utf8"); w.document.body.appendChild(s); } });
   const s = w.document.createElement("script"); s.textContent = LISTS; w.document.body.appendChild(s);
-  return { w, d: w.document, calls };
+  return { w, d: w.document, calls, asked };
 }
 const settle = async () => { for (let i = 0; i < 25; i++) await new Promise((r) => setTimeout(r, 0)); };
 const n = (x) => x.toLocaleString("en-US");
@@ -64,6 +77,20 @@ const n = (x) => x.toLocaleString("en-US");
   check("(read only) no Curate, no Proposed title, no curation status",
     !v.d.querySelector(".ccl-curate") && !/Proposed title|Not curated/.test(v.d.querySelector("#ccl-panel .ccl-split").textContent));
   check("(read only) nothing was written", v.calls.every((m) => m === "GET"));
+  const side = (m) => m.d.querySelector(".ccl-side").textContent.replace(/\s+/g, " ");
+  const first = DATA.rows.find((r) => get(r, "taught_by") !== "national_online_catalog" && TEXT.of[get(r, "id")] != null);
+  const o = mount("#commons/lists/offerings");
+  await o.w.CPL_CANONICAL_LISTS.boot(o.d.getElementById("commons-root"), "offerings");
+  await settle();
+  Array.from(o.d.querySelectorAll(".ccl-item-btn")).find((b) => b.textContent === get(first, "program")).click();
+  await settle();
+  check("(descriptions) an opened row shows its own, read once",
+    side(o).includes(TEXT.texts[TEXT.of[get(first, "id")]].replace(/\s+/g, " ").slice(0, 120)) && o.asked.length === 1);
+  const bad = mount("#commons/lists/offerings", true);
+  await bad.w.CPL_CANONICAL_LISTS.boot(bad.d.getElementById("commons-root"), "offerings");
+  await settle();
+  check("(descriptions) a failed read says so, and the list still stands",
+    /descriptions could not be read/.test(side(bad)) && bad.d.querySelectorAll("tbody tr").length > 0);
   const a = mount("#commons/lists/offerings/rop");
   await a.w.CPL_CANONICAL_LISTS.boot(a.d.getElementById("commons-root"), "offerings/rop");
   await settle();

@@ -486,6 +486,8 @@ publish kb/exhibit_subject_out/worklist.json
 publish kb/exhibits_adoption.json
 publish kb/exhibits_ai_sort.json
 publish kb/exhibits_reanalysis
+publish kb/caep_descriptions.json
+publish kb/caep_offerings.json
 publish kb/exhibits_related.json
 publish kb/exhibits_review.json
 publish kb/exhibits_review_courses.json

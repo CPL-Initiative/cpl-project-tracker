@@ -1,7 +1,7 @@
 ---
 title: "Data sources: the register of datasets that could fill a Commons gap"
 created: 2026-11-04
-updated: 2026-12-21
+updated: 2026-12-22
 tags: [reference, commons, data-sources, wishlist, procedures]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -54,7 +54,7 @@ at least once), Scheduled (read on a routine). An entry states its current stage
 | WestEd | Asked | Courses, Subjects, Programs | The partner exchange's seed, with Malone |
 | PPM, the Program Pathways Mapper | Assessed; framed in a sketch (S745) | Programs | Send Craig Hayward's request (draft in the S745 vault note) |
 | ASSIST | Assessed; read plan on `claude/assist-capture` (S745); keys need an institutional API key | Courses, Programs | Send the ASSIST request (draft in the S745 vault note); measure the second-signal yield on public agreements |
-| The CAEP noncredit inventory | Connected by hand; every record on file (S861) | Credentials, Exhibits, learning partner offerings | Name the partners beside each credential; ask CAEP for a dated export |
+| The CAEP noncredit inventory | Connected by hand; every record and its description on file (S862) | Credentials, Exhibits, learning partner offerings | Name the partners beside each credential; ask CAEP for a dated export |
 | CVC, the California Virtual Campus | Assessed (S745) | Courses, Programs | Send Jory Hadsell's request (draft in the S745 vault note); the sketch waits on Sam's saved search |
 | Common Cloud Data Platform | Assessed; the January 2026 report names its four lakes and its deliverables | Courses, Programs, CPL counts | Ask the AI Strategy and Digital Transformation Division whether COBI or MAP can be a Deliverable 4 integration; draft a note for the lead |
 | Common Cloud: the Ellucian Insights lake (each district) | Found | Courses, Programs | Ask for a course, section and program view per district, no student records |
@@ -331,12 +331,13 @@ schools and 1,550 from colleges, at 190 institutions in 72 consortia, each with 
 consortium, credential named, CIP and training site (the page's own totals, as of its 2026-11-23 export). It is the one
 list we hold of what learning partners teach outside a college. **What is on file (S861):** every record, in
 `kb/caep_offerings.json`, built by `kb/_build_caep_offerings.py` from the workbook Sam handed over on 2026-12-21. The
-workbook and its descriptions stay in the private vault, because a few descriptions carry a staff member's email or phone
-number. The Commons list *Learning partner offerings (CAEP)* (`#commons/lists/offerings`) shows them; the 2,049 national
+descriptions (5,272 of the 5,332 have one) are in `kb/caep_descriptions.json`. Sam, 2026-12-22, approved publishing all of it:
+staff names, their emails and phone numbers are taken out by the vault's `build_descriptions.py`, and an office inbox may
+stay. The export has none: its three emails each belonged to a named person. The workbook itself stays in the private vault. The Commons list *Learning partner offerings (CAEP)* (`#commons/lists/offerings`) shows them; the 2,049 national
 online catalog listings (ed2go, UGotClass) start hidden, with a filter that shows them (Sam, 2026-12-21). Plug-in: a learning partner offerings collection in the Commons, beside each college's own noncredit programs;
 it would feed the Credentials list (which partner prepares for which credential) and the Exhibits list (which partner's
 program could carry credit). Connection: a new export replaces this one by date, through the vault's
-`build_offerings.py` and then the build above. Lane: [`nc-learning-partners`](lanes/nc-learning-partners.md).
+`build_offerings.py` and `build_descriptions.py`, then the build above. Lane: [`nc-learning-partners`](lanes/nc-learning-partners.md).
 
 ### WestEd's environmental scan of datasets and connections
 Sam, 2026-11-04 (S573): *"west ed has a whole environmental scan of datasets and connections I need to feed to you."*
