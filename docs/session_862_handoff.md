@@ -250,3 +250,74 @@ read again. The docs lint was not run (a light checkpoint).
 **Let go:** no PR subscription, check-in or artifact watch was made.
 
 Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 11:12-11:40 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: this PR (its head is named on #3358). Hunt rows added: 0.
+
+### The 12:12Z firing (S862n)
+
+No session was live (#5289's last activity was 11:35Z; no run in flight) and the dashboard had its run (50934083873). Lock `S862n 2026-12-22T12:12Z`, released at the end. COBIx's newest comment on #3358 is still the misfiled-subjects read of 04:52Z.
+
+Mode: one session, tail mode (3 programs ready against a floor of 25, census of Dec 21 23:53Z, 30 more waiting on a reader change; the UTC day's outline runs were used by S860, and outline work stays with its wake at 00:07Z Dec 23). With the queue quiet, the firing took one Sky-owned hunt row due Dec 10.
+
+- **Every page builder's `--check` reads past the Library's accessibility line** (#5290; low-risk, a test file alone). A scan of every Python file under `scripts/` and `kb/` finds one builder that compares a Library page, `scripts/innovation_showcase/build.py`, fixed in #4360; the Adult Ed and adoption builders compare JSON. `tests/library_builders_read_past_check_line.test.js` (9 of 9) fails a builder that offers `--check` on a Library page without reading past the block, and restamps the 22 stamped pages to their committed bytes. `test` is green on its head; marked ready at 12:33Z.
+- **The row's close is owed**, after #5289 merges: `python3 kb/hunt_rows.py close hunt-library-stamp-breaks-byte-check --by "Sky, the S862n night run (2026-12-22)" --reason "One builder compares a Library page (scripts/innovation_showcase/build.py, fixed in #4360); tests/library_builders_read_past_check_line.test.js holds every builder and all 22 stamped pages (#5290)."`
+- **The CER procedures workflow** had not started its Dec 22 run at 12:33Z (newest: 50855404600, the Dec 21 failure before #5266; Dec 18 to 21 started between 13:36Z and 17:14Z): outcome not recorded.
+- **Steps 6 to 10** (live read 12:16Z): no to-do marked done since Dec 22 00:00Z; the same six Library records read `requested`; no Exhibits-tab rule and no re-analysis request open.
+
+**Hunt rows: added 0, closed 0 (one close owed, above), rechecked 0.** 112 rows remain past their recheck date. No `cpl_memory` row. The docs lint was not run (no document changed).
+
+**For the next firing.** 1. #5289: COBIx's verdict, then the merge workflow. 2. Confirm #5290 merged; then the close and this section. 3. The CER procedures run for Dec 22. 4. Thursday's rotation (06:12Z Dec 25) takes American River first. 5. Outline work at S860's wake, 00:07Z Dec 23.
+
+**Let go:** no PR subscription, check-in or artifact watch was made.
+
+Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 12:12-12:35 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5289 @ 89d0cc93. Hunt rows added: 0.
+
+### The 13:12Z firing (S862n)
+
+No session was live (#5289's last activity was 11:35Z; no run in flight) and it was not the night's first firing. Lock `S862n 2026-12-22T13:12Z`, released at the end. COBIx's newest comment on #3358 is still the misfiled-subjects read of 04:52Z. #5290 (the Library builders' test) merged at 12:33Z.
+
+Mode: one session, tail mode (3 programs ready against a floor of 25, census of Dec 21 23:53Z, 30 more waiting on a reader change; the UTC day's outline runs were used by S860, and outline work stays with its wake at 00:07Z Dec 23). With the queue quiet, the firing took two Sky-owned hunt rows due Dec 16.
+
+- **An eLumen capture reads the pinned pages, in either address form** (#5291; high-risk by path, since `js-tests.yml` gains the test's step; `test` green, marked ready at 13:40Z). Diablo Valley's capture 46520468806 refused all eight pins as "the pinned page was not read", for two causes. 12143's page was read as `program,<slug>` and its pin is written `program/<slug>`; `_page_key` now gives an eLumen program page one key. The other seven pinned pages are in no menu, hub or index list, so the publish road never asked for them, and Los Medanos's six are the same; `el_pages_fast` now reads each pinned page of the catalog being read that no list names. All eight Diablo Valley pages and two of Los Medanos's answered the content call between 13:14Z and 13:20Z (HTTP 200, each with its heading and course codes). `tests/program_requirements_elumen_pins_s862n_test.py`, 18 of 18. No capture and no paid read was sent.
+- **For Sam, on 12143.** With one key, the round's held-page test sees that 12143's pin (Art Digital Media 3D Modeling & Animation) names the page headed "Certificate of Achievement in Animation", which is 15839 Animation's filed source (10 of 10 placed, passing). The round's rule files such a row `listed_twice`; the pin is Sam's call for the row (2026-11-28: file, low bar, flag "close match, verify"). It stays as he called it, and `tests/catalog_check_round_test.py` names it as the one exception. The default: the next capture reads 12143 from that page under his low bar. His other choice: file it `listed_twice` under 15839, one line in `HELD` in `kb/_catalog_check_round.py`.
+- **The CER procedures workflow** had not started its Dec 22 run at 13:40Z (newest: 50855404600, the Dec 21 failure before #5266; Dec 18 to 21 started between 13:36Z and 17:14Z): outcome not recorded.
+- **Steps 6 to 10** (live read 13:30Z): the same six Library records read `requested`; nothing drafted.
+
+**Hunt rows: added 0, closed 0, rechecked 0; four commands owed after #5289 merges** (the 12:12Z close and these three):
+
+    python3 kb/hunt_rows.py recheck hunt-programs-diablo-valley-12143-pin-address-form --on 2026-12-25 --note "#5291 gives the pin and the page one address form. The pin names 15839 Animation's filed page (10 of 10, passing); it is Sam's call of 2026-11-28 and stays. Owner Sam: keep the pin (the default), or file 12143 listed_twice under 15839. Thursday's capture of Diablo Valley writes the account."
+    python3 kb/hunt_rows.py recheck hunt-programs-diablo-valley-pinned-pages-not-listed --on 2026-12-25 --note "The seven are 12144, 18918, 31151, 39371, 39430, 43757 and 46431; each page answered the content call on 2026-12-22. #5291 reads a pinned page no list names. It leaves when a capture after #5291 names each pin bound or refused on its heading."
+    python3 kb/hunt_rows.py recheck hunt-programs-los-medanos-six-pins-not-read --on 2026-12-25 --note "The same fault as Diablo Valley's seven; 36611 and 42909 answered the content call on 2026-12-22. #5291 reads them. A capture after it merges writes the account."
+
+Thursday's rotation (06:12Z Dec 25) takes Diablo Valley and Los Medanos beside American River, once #5291 is merged: each is a free capture, and a pin that binds adds its program to the census.
+
+One `cpl_memory` row: `f-elumen-pins-unread-address-form-and-unlisted-s862n`. The docs lint was not run (no document changed).
+
+**For the next firing.** 1. #5289 and #5291: COBIx's verdict, then the merge workflow. 2. After #5289: the two held night sections and the four hunt-row commands, one small PR. 3. The CER procedures run for Dec 22. 4. Thursday's rotation: American River, Diablo Valley, Los Medanos first. 5. Outline work at S860's wake, 00:07Z Dec 23.
+
+**Let go:** no PR subscription, check-in or artifact watch was made.
+
+Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 13:12-13:45 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5289 @ 89d0cc93, #5291 @ 291975f7. Hunt rows added: 0.
+
+### The 14:12Z firing (S862n)
+
+No session was live (#5291's last activity was 13:40Z; the two runs in flight were main's own rebuild and tests) and it was not the night's first firing; the dashboard had its runs (50934083873 and the scheduled 51077722644). Lock `S862n 2026-12-22T14:12Z`, released at the end. COBIx's newest comment on #3358 is still the misfiled-subjects read of 04:52Z.
+
+Mode: one session, tail mode (3 programs ready against a floor of 25, census of Dec 21 23:53Z, 30 more waiting on a reader change; the UTC day's outline runs were used by S860, and outline work stays with its wake at 00:07Z Dec 23). No open PR could merge. With the queue quiet, the firing took one Sky-owned hunt row due Dec 10.
+
+- **Why keep-better named a load with nothing new, found; no code changed.** The Dec 8 accounts (Cuyamaca run 48057993131, Los Angeles Trade-Technical run 48058926652, each `new 0`) name `step=load` for 21 Cuyamaca records and for 02900. Each is a kept record of an earlier, carried run (44752892297, 45966682528, 46017556328; 44475507447). The live read handed to those two runs held 4 Cuyamaca rows and 8 Trade-Technical rows, the run's own rereads; keep-better reads a control number absent from `live_runs` as "no live row" (its stated contract), so every carried record outside the partial read was listed. A live SELECT at 14:15Z: Cuyamaca holds 180 rows and Trade-Technical 199, and all 22 named records are live at exactly their carried runs. A load is insert-only and touches no row already there, so the dispatch, had it run, would have changed nothing. The fault was the input: a hand-made live read that did not cover the college. The compact form (`kb/_live_read_expand.py`) carries each college's row count and md5.
+- **The build the row now names (not built: keep-better's contract is COBIx-reviewed, and tail mode runs it only to sort a read of new programs):** keep-better takes the live read's `count` for the college and stops when it is absent or differs from the rows handed in, so a partial read can no longer read as "no live row".
+- **The CER procedures workflow** had not started its Dec 22 run at 14:15Z (newest: 50855404600, the Dec 21 failure before #5266; Dec 18 to 21 started between 13:36Z and 17:14Z): outcome not recorded.
+- **Steps 6 to 10:** read at 13:30Z by the last firing and not read again.
+
+**Hunt rows: added 0, closed 0, rechecked 0; five commands owed after #5289 merges** (the 12:12Z close, the 13:12Z three, and this one):
+
+    python3 kb/hunt_rows.py recheck hunt-programs-keep-better-prints-load-dispatch --on 2026-12-29 --note "Cause found 2026-12-22 (S862n): the live read handed to both runs was partial (4 of Cuyamaca's 180 live rows, 8 of Trade-Technical's 199), and keep-better reads an absent control number as no live row, so carried runs' kept records were named on a load. All 22 are live at their carried runs (live SELECT 14:15Z). The build: keep-better requires the live read's count for the college and stops when it differs from the rows handed in. It leaves when that guard and its test merge."
+
+One `cpl_memory` row: `f-keep-better-load-named-on-partial-live-read-s862n`. The docs lint was not run (no document changed).
+
+**For the next firing.** 1. #5289 and #5291: COBIx's verdict, then the merge workflow. 2. After #5289: the three held night sections and the five hunt-row commands, one small PR. 3. The CER procedures run for Dec 22. 4. Thursday's rotation (06:12Z Dec 25): American River, Diablo Valley, Los Medanos first. 5. Outline work at S860's wake, 00:07Z Dec 23.
+
+**Let go:** no PR subscription, check-in or artifact watch was made.
+
+Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 14:12-14:20 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5289 @ 89d0cc93, #5291 @ 291975f7. Hunt rows added: 0.
+
+These three sections were held on issue #3358 until #5289 merged; S862 filed them and ran the five hunt-row commands.
