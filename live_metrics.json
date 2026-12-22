@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-22T17:12:05.257Z",
+  "scraped_at": "2026-12-22T17:52:14.493Z",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "college_count": 116,
@@ -1737,7 +1737,7 @@
           "transcribedUnits": 0
         },
         {
-          "college": "Palomar College",
+          "college": "Cosumnes River College",
           "students": 0,
           "units": 0,
           "avgUnits": 0,
@@ -1752,7 +1752,7 @@
           "transcribedUnits": 0
         },
         {
-          "college": "Cosumnes River College",
+          "college": "Palomar College",
           "students": 0,
           "units": 0,
           "avgUnits": 0,

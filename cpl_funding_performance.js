@@ -5126,8 +5126,8 @@ window.CPL_FUNDING_PERF = {
   "Imperial": false,
   "Marin": false,
   "Folsom Lake": false,
-  "Palomar": false,
-  "Cosumnes River": false
+  "Cosumnes River": false,
+  "Palomar": false
  },
  "vet_star_as_of": "2026-12-22",
  "vet_star_threshold": 0.75,
@@ -5697,13 +5697,13 @@ window.CPL_FUNDING_PERF = {
    "jst": 0,
    "pct": 0.0
   },
-  "Palomar": {
-   "vets": 1091,
+  "Cosumnes River": {
+   "vets": 138,
    "jst": 0,
    "pct": 0.0
   },
-  "Cosumnes River": {
-   "vets": 138,
+  "Palomar": {
+   "vets": 1091,
    "jst": 0,
    "pct": 0.0
   }

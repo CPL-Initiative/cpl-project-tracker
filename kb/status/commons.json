@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-22T17:44:40Z",
+ "written_at": "2026-12-22T18:03:56Z",
  "rows": [
   {
    "key": "requirements",
@@ -92,7 +92,7 @@
     {
      "n": 4246,
      "of": 6288,
-     "words": "titles carry a review stamp (1,064 AI-checked, each counted at 0.75), counting 11 titles MAP carries with no entry yet; 3,189 credentials, 2,797 of 3,611 records stamped",
+     "words": "titles carry a review stamp (1,064 AI-checked, each counted at 0.75), counting 11 titles MAP carries with no entry yet; 3,189 credentials, 2,798 of 3,612 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -152,7 +152,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-22T17:30:05Z",
+    "at": "2026-12-22T17:54:22Z",
     "every_hours": 24
    },
    "facts": {
@@ -166,10 +166,10 @@
     "ai_checked_weight": 0.75,
     "credited": 4246,
     "confirmed": 1569,
-    "records": 3611,
-    "records_stamped": 2797,
+    "records": 3612,
+    "records_stamped": 2798,
     "saved_at": "2026-12-22T15:24:15Z",
-    "fold_at": "2026-12-22T17:30:05Z",
+    "fold_at": "2026-12-22T17:54:22Z",
     "map_titles": 5909,
     "unclassified": 11,
     "left_map": 2,
@@ -280,7 +280,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-22T17:40:29+00:00",
+    "at": "2026-12-22T18:01:01+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -1928,7 +1928,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-20T07:24:42Z",
+    "at": "2026-12-22T17:44:56Z",
     "every_hours": null
    },
    "facts": {
@@ -1978,7 +1978,7 @@
     "named_by_range": 100,
     "named_noncredit": 7,
     "units_differ": 126,
-    "named_official": 297
+    "named_official": 298
    },
    "sources": [
     "kb/cr_reference_worklist.json",
@@ -2054,7 +2054,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-22T17:30:00Z",
+    "at": "2026-12-22T17:54:19Z",
     "every_hours": 24
    },
    "facts": {
@@ -2809,7 +2809,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4284,
-  "at": "2026-12-22T17:33:09+00:00",
+  "at": "2026-12-22T17:56:38+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {
