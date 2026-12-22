@@ -1,0 +1,9 @@
+{
+ "_readme": "S860, 2026-12-22. The Coast district catalog answered 404 for every common-numbered course the outline reads asked for (STAT C1000 at /courses/stat-c1000/): 83 of 83 across Orange Coast, Golden West and Coastline, and all 90 pages of read 50931913799. This read opens Orange Coast's own course list, which links each course, to see the address it gives those courses. One page load, no model call. The district's /courses/ index answered 403 (S730) and is not read.",
+ "college": "Orange Coast College",
+ "questions": {"address": "The address the course list links for STAT C1000, ENGL C1000, PSYC C1000 and the other common-numbered courses."},
+ "keywords": ["(STAT|ENGL|PSYC|ECON|HIST) C\\d{4}[A-Z]?"],
+ "pages": [
+  {"url": "https://catalog.cccd.edu/orange-coast/course-descriptions/credit-courses/", "answers": ["address"], "links": "C\\d{4}|c\\d{4}", "links_cap": 120}
+ ]
+}
