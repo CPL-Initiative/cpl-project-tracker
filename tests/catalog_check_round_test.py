@@ -159,7 +159,17 @@ for e in P:
     who = holders(e) - repointed(e)
     if who - {e["cn"]}:
         clash.append((e["slug"], e["cn"], sorted(who)))
-check(not clash, "no round pin names a page another program's filed source holds at its college: %r" % clash)
+# One pin stays on a held page, by Sam's call for its row (2026-11-28: file, low bar, flag "close match, verify"):
+# Diablo Valley 12143 on the page headed "Certificate of Achievement in Animation", 15839 Animation's filed source.
+# The two had never compared equal: the pin writes program/<slug> and the filed source program,<slug>, one page
+# (S862n, _page_key). A session does not move his call to listed_twice; the hunt row
+# hunt-programs-diablo-valley-12143-pin-address-form carries it to him.
+SAM_CALLED = [("diablo_valley", "12143", ["15839"])]
+check(by_cn[("diablo_valley", "12143")]["call"].startswith("file, low bar"),
+      "12143's pin is Sam's call for its row")
+check(clash == SAM_CALLED,
+      "no round pin names a page another program's filed source holds at its college, but the one Sam called: %r"
+      % clash)
 twice = {(e["slug"], e["cn"]): e for e in built["programs"] if e["action"] == "listed_twice"}
 named = {k: e["holder"] for k, e in twice.items()}
 check(named == CR.HELD and all(
