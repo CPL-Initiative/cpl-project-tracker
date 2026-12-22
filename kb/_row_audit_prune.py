@@ -24,6 +24,12 @@ report, when its entry names other bytes, is stored again beside the old object
 bucket), because a second run on the same day rewrites that day's report. An older report
 whose bytes changed still stays.
 
+A REPORT WITH NO ENTRY WHOSE NAME THE BUCKET ALREADY HOLDS WITH OTHER BYTES is stored beside that
+object the same way (S863). It happens when a run stored a report and its entry never reached main,
+then a second run that day rewrote it. Refused, such a report stayed for good, and three of them
+(2026-11-24, 2026-12-02, 2026-12-09), first in line, spent all of --max-store 3 every day, so no
+later report left and the tree passed its 2,000 MB limit on 2026-12-22.
+
 IT NEVER FAILS THE DAILY RUN. Without --strict it exits 0 whatever happens, and
 scripts/daily_build.sh adds `|| echo` beside it. --strict exits 1 when any report that should
 have gone stayed (the S680 one-time move ran it: run 44258551009 stored 165 reports; its
@@ -125,7 +131,7 @@ def prune(folder: str = FOLDER, *, storage=None, index_path: str | None = None, 
                     try:
                         RS.store_file(copy, kind=RS.ROW_AUDIT_KIND, build=None, built=REPORT.match(name).group(1),
                                       rows=lines, storage=storage, run=run, index_path=index_path, log=log,
-                                      supersede=again)
+                                      supersede=True)
                     except SystemExit as exc:
                         out["stayed"][name] = str(exc)
                         continue
