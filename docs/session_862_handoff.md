@@ -43,3 +43,63 @@ splits that matters: AVIA M1045 had 5 courses in one list and 13 in the other. I
 5. Hartnell's second PDF: the same Drive folder, when Sam sends it.
 6. #5264 is superseded by #5263. Commons retirement item 9 is COBIx's. After its PR lands, correct `lanes/commons.md` NEXT item 8.
 7. The refreshes this checkpoint skipped.
+
+## Night run (S862n), 2026-12-22
+
+The 06:12Z firing of the CPL Queue routine. No session was live (the last PR activity was 05:37Z); the dashboard had a
+successful run this UTC day (50934083873), so none was dispatched. Lock `S862n 2026-12-22T06:12Z`, released at the end.
+
+Mode: one session, tail mode (3 programs ready to read against a floor of 25, census of Dec 21 23:53Z, 30 more waiting
+on a reader change; the UTC day's one full outline read and one index were used by S860 on Orange Coast and Victor
+Valley; no outline host with 400 pages due; Monday's first firing in Pacific, so the rotation's free captures were due).
+
+**PRs.**
+- #5283 (merged 06:32Z): Sam's five Dec 21 chat rulings in `sam_rulings.md`, ported from COBIx's #5275 with the docs
+  index rebuilt (its `fast` job failed on the stale index alone). #5275 is closed with a pointer.
+- #5284 (ready, low-risk): the credential watch for Dec 22. Seven issuers read (Cisco, CompTIA, Databricks, ISACA,
+  ISC2, Microsoft, NVIDIA), no credential added, changed or retired; skills for six credentials (CompTIA AgentOps+, ISACA
+  COBIT 7 Foundation, ISC2's four AI Security Practitioner certificates; 239 to 245 entries). It conflicted with main on
+  `kb/status/commons.json` and main was merged in once (head `61c1ce5d`). Not merged when this was written: the next
+  firing confirms it. Seen and left: the row for Microsoft SC-730 reads `retired` while Microsoft's catalog lists it
+  as "(beta)"; the next Microsoft read settles it.
+- #5285 (this section): the rotation's hunt rows, the harvest and Commons lanes, the Fact Sheet UI pass in the ledger.
+
+**Monday's rotation (seven free captures, `extract=0`, $0; branches `claude/s862n-capture-<college>`).**
+
+| College | Run | Pages answered | Kept | Listed |
+|---|---|---|---|---|
+| Palo Verde | 50989230672 | 96 of 96 | 67 | 0 |
+| Reedley | 50989243313 | 214 of 214 | 206 | 1 (32018, at the coverage it holds) |
+| Santa Barbara City | 50989255651 | 345 of 346 (one 404) | 269 | 1 (35241, a page at coverage 0.0, nothing to read) |
+| Cypress | 50989268861 | 383 of 386 (three 404) | 269 | 0 |
+| Chabot | 50989280709 | still running at 07:25Z: outcome not recorded | | |
+| Southwestern | 50989291621 | 0: robots.txt answered a challenge, the fourth time since Dec 12 | 0 | 0; the preview is not a capture |
+| College of San Mateo | 50989301687 | 241 of 277; the 36 are now named, each a 404 | 60 | 4 (30818 no text; 41970, 42023, 42137) |
+
+No paid read was sent and no branch is landed (each holds `capture_preview.json` alone).
+
+**Hunt rows: added 0, rechecked 6** (`kb/hunt_rows.py recheck`): Southwestern's challenge, the rotation row, Marin and
+Copper Mountain and Evergreen Valley (not rechecked tonight), all to Dec 25; College of San Mateo's two rows to Dec 23.
+
+**For the next firing.**
+1. Confirm #5284 and #5285 merged.
+2. College of San Mateo: a paid read on `claude/s862n-capture-san-mateo`, `sources_from=50989301687`,
+   `only=41970,42023,42137`, under the $40 estimate; then keep-better and the load. A refusal as partial is a reader fault.
+3. Read Chabot's preview on `claude/s862n-capture-chabot`.
+4. The CER procedures workflow has not run since #5266 (its last run, 50855404600 on Dec 21 17:14Z, failed before the
+   fix merged at 22:43Z; issue #5241 is closed). Read the Dec 22 run when GitHub starts it.
+5. Outline work stays with S860's wake at 00:07Z Dec 23 (one writer), as the handoff above says.
+
+**Steps 6 to 10, read this firing (live read about 06:22Z).** Library: six records read `requested`, the same set
+earlier firings found waiting on a person or on Sam; nothing drafted. Exhibits-tab rules: none open. Re-analysis
+requests: none open. Credential watch: #5284. Contacts harvest (step 8): not read. **UI pass:** the Fact Sheet passes
+`npm run a11y` in light and dark, holds no raw hex outside its tokens and only the two ruled marks; recorded in the
+ledger; the on-screen wiring read against College Briefing and CPL Pathways was not opened.
+
+**Also done:** `lanes/commons.md` now says wave 2 items 8 (#5263) and 9 (#5270, merged 00:38Z Dec 22) are done and
+wave 3 item 10 is next (the handoff's item 6). Two `cpl_memory` rows, ending `-s862n`. No vault note: a night firing's
+record is this section.
+
+**Let go:** no PR subscription, check-in or artifact watch was made.
+
+Mode: single (3 programs ready, floor 25; 7 free captures). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 06:12-07:35 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 1. Waiting on COBIx: none. Hunt rows added: 0.

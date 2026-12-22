@@ -5116,8 +5116,8 @@
    "pillar": "Collect",
    "from": "S796n night run, the 08:13Z firing of 2026-12-12",
    "found_on": "2026-12-12",
-   "recheck_on": "2026-12-22",
-   "recheck_note": "S851, 2026-12-21 (the 07:12Z firing): not rechecked. The rotation is the first firing of Monday Dec 21 Pacific (06:12Z Dec 22), as S847n recorded; this firing ran on Sunday night Pacific. Outcome not recorded."
+   "recheck_on": "2026-12-25",
+   "recheck_note": "S862n, 2026-12-22 (the 06:12Z firing, Monday's rotation): free capture 50989291621 (claude/s862n-capture-southwestern) met the same answer, the fourth since Dec 12: https://catalog.swccd.edu/sitemap.xml, robots.txt answered a challenge, 0 pages read. Nothing was tried around it; the preview is not a capture. Thursday's rotation tries once more."
   },
   {
    "actions": [
@@ -5237,8 +5237,8 @@
    ],
    "from": "S796n night run, the 10:12Z firing of 2026-12-12",
    "found_on": "2026-12-12",
-   "recheck_on": "2026-12-22",
-   "recheck_note": "S851, 2026-12-21 (the 07:12Z firing): not rechecked. The rotation is the first firing of Monday Dec 21 Pacific (06:12Z Dec 22), as S847n recorded; this firing ran on Sunday night Pacific. Outcome not recorded."
+   "recheck_on": "2026-12-25",
+   "recheck_note": "S862n, 2026-12-22 (the 06:12Z firing, Monday's rotation): not rechecked. Monday's five went to the colleges with the oldest loads (Palo Verde, Reedley, Santa Barbara City, Cypress, Chabot), with Southwestern and College of San Mateo on their own rows. Outcome not recorded."
   },
   {
    "id": "hunt-programs-sjcc-18738-only-refused-s796n",
@@ -5331,8 +5331,8 @@
    "pillar": "Collect",
    "from": "S803n night run, the 08:12Z firing of 2026-12-13",
    "found_on": "2026-12-13",
-   "recheck_on": "2026-12-22",
-   "recheck_note": "S851, 2026-12-21 (the 07:12Z firing): not rechecked. The rotation is the first firing of Monday Dec 21 Pacific (06:12Z Dec 22), as S847n recorded; this firing ran on Sunday night Pacific. Outcome not recorded."
+   "recheck_on": "2026-12-25",
+   "recheck_note": "S862n, 2026-12-22 (the 06:12Z firing, Monday's rotation): five free captures by oldest loaded_at, extract=0, $0. Palo Verde 50989230672: 96 of 96 pages, kept 67, listed 0. Reedley 50989243313: 214 of 214, kept 206, listed 1 (32018 at the coverage it holds, no gain). Santa Barbara City 50989255651: 345 of 346 (one 404), kept 269, listed 1 (35241 Biology A.S.-T, a page found at coverage 0.0, no closed list; nothing to read). Cypress 50989268861: 383 of 386 (three 404), kept 269, listed 0. Chabot 50989280709 was still reading pages at 07:25Z: outcome not recorded; the next firing reads its preview on claude/s862n-capture-chabot. No paid read; no branch is landed (each holds capture_preview.json alone). Thursday's rotation is the first firing of Dec 24 Pacific (06:12Z Dec 25)."
   },
   {
    "area": "programs",
@@ -5516,8 +5516,8 @@
    ],
    "from": "S803n night run, the 12:12Z firing of 2026-12-13",
    "found_on": "2026-12-13",
-   "recheck_on": "2026-12-22",
-   "recheck_note": "S851, 2026-12-21 (the 07:12Z firing): not rechecked. The rotation is the first firing of Monday Dec 21 Pacific (06:12Z Dec 22), as S847n recorded; this firing ran on Sunday night Pacific. Outcome not recorded."
+   "recheck_on": "2026-12-25",
+   "recheck_note": "S862n, 2026-12-22 (the 06:12Z firing, Monday's rotation): not rechecked. Monday's five went to the colleges with the oldest loads (Palo Verde, Reedley, Santa Barbara City, Cypress, Chabot), with Southwestern and College of San Mateo on their own rows. Outcome not recorded."
   },
   {
    "area": "programs",
@@ -5547,8 +5547,8 @@
    ],
    "from": "S803n night run, the 13:12Z firing of 2026-12-13",
    "found_on": "2026-12-13",
-   "recheck_on": "2026-12-22",
-   "recheck_note": "S851, 2026-12-21 (the 07:12Z firing): not rechecked. The rotation is the first firing of Monday Dec 21 Pacific (06:12Z Dec 22), as S847n recorded; this firing ran on Sunday night Pacific. Outcome not recorded."
+   "recheck_on": "2026-12-23",
+   "recheck_note": "S862n, 2026-12-22 (the 06:12Z firing, Monday's rotation): free capture 50989301687 (claude/s862n-capture-san-mateo) answered 241 of 277 again and now names the 36: each answered 404 (not_found), so they are dead links and the capture is whole for the pages that exist. It lists four: 30818 (no text), 41970 (coverage 0.2), 42023 (0.462), 42137 (0.571). No paid read was sent tonight (the lock's 90 minutes were nearly spent). Next firing: a paid read on that branch, sources_from=50989301687, only=41970,42023,42137, under the $40 estimate; if it is refused as partial again, that refusal is a reader fault to file."
   },
   {
    "area": "programs",
@@ -6662,7 +6662,7 @@
     "read 49116775662 (2026-12-13, only=41970,42023): priced at $0.21, no extraction, 'the capture is partial (241 of 277 pages answered)'"
    ],
    "found_on": "2026-12-17",
-   "recheck_on": "2026-12-22",
+   "recheck_on": "2026-12-23",
    "owner": "Sky (Programs)",
    "leaves_when": "A capture of College of San Mateo files each unanswered page with its address and status, and 41970, 42023 and 42137 are read or each carries a recorded reason.",
    "frees": {
@@ -6675,7 +6675,7 @@
    ],
    "pillar": "Collect",
    "from": "S830 (SkyRuff), the 09:12Z firing, 2026-12-17 (docs/session_831_handoff.md)",
-   "recheck_note": "S851, 2026-12-21 (the 07:12Z firing): not rechecked. The rotation is the first firing of Monday Dec 21 Pacific (06:12Z Dec 22), as S847n recorded; this firing ran on Sunday night Pacific. Outcome not recorded."
+   "recheck_note": "S862n, 2026-12-22 (the 06:12Z firing, Monday's rotation): the reader fix works: capture 50989301687 files pages_unanswered_list with 36 addresses, each status 404. The row leaves when 41970, 42023 and 42137 are read or each takes a recorded reason (see hunt-programs-san-mateo-partial-capture-four-not-read-s803n for the read to send)."
   },
   {
    "area": "programs",
