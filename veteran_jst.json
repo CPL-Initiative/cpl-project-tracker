@@ -1,14 +1,14 @@
 {
-  "scraped_at": "2026-12-21T05:38:42.787816+00:00",
+  "scraped_at": "2026-12-22T00:26:54.725741+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 35072,
-    "star_colleges": 88
+    "jst": 35396,
+    "star_colleges": 89
   },
-  "computed_star_colleges": 89,
+  "computed_star_colleges": 90,
   "colleges": {
     "Chaffey College": {
       "vets": 207,
@@ -27,7 +27,7 @@
     },
     "City College of San Francisco": {
       "vets": 1326,
-      "jst": 1902,
+      "jst": 1919,
       "star": true
     },
     "San Diego Mesa College": {
@@ -42,7 +42,7 @@
     },
     "Moreno Valley College": {
       "vets": 938,
-      "jst": 1098,
+      "jst": 1103,
       "star": true
     },
     "Merced College": {
@@ -160,6 +160,11 @@
       "jst": 387,
       "star": true
     },
+    "Solano Community College": {
+      "vets": 293,
+      "jst": 270,
+      "star": true
+    },
     "Los Angeles Valley College": {
       "vets": 213,
       "jst": 364,
@@ -230,11 +235,6 @@
       "jst": 285,
       "star": true
     },
-    "Solano Community College": {
-      "vets": 293,
-      "jst": 270,
-      "star": true
-    },
     "Cerro Coso Community College": {
       "vets": 158,
       "jst": 187,
@@ -262,7 +262,7 @@
     },
     "Victor Valley College": {
       "vets": 74,
-      "jst": 337,
+      "jst": 339,
       "star": true
     },
     "Golden West College": {
@@ -305,6 +305,16 @@
       "jst": 134,
       "star": false
     },
+    "Pasadena City College": {
+      "vets": 428,
+      "jst": 377,
+      "star": true
+    },
+    "American River College": {
+      "vets": 311,
+      "jst": 233,
+      "star": false
+    },
     "Oxnard College": {
       "vets": 149,
       "jst": 170,
@@ -334,11 +344,6 @@
       "vets": 192,
       "jst": 186,
       "star": true
-    },
-    "American River College": {
-      "vets": 311,
-      "jst": 185,
-      "star": false
     },
     "College of San Mateo": {
       "vets": 181,
@@ -405,11 +410,6 @@
       "jst": 77,
       "star": false
     },
-    "Pasadena City College": {
-      "vets": 428,
-      "jst": 146,
-      "star": false
-    },
     "Columbia College": {
       "vets": 43,
       "jst": 37,
@@ -437,7 +437,7 @@
     },
     "Cuesta College": {
       "vets": 208,
-      "jst": 178,
+      "jst": 181,
       "star": true
     },
     "Los Medanos College": {
@@ -512,7 +512,7 @@
     },
     "Gavilan College": {
       "vets": 269,
-      "jst": 177,
+      "jst": 179,
       "star": false
     },
     "Butte College": {
@@ -542,7 +542,7 @@
     },
     "College of the Siskiyous": {
       "vets": 65,
-      "jst": 19,
+      "jst": 35,
       "star": false
     },
     "Lake Tahoe Community College": {

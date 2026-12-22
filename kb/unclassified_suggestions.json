@@ -1,9 +1,30 @@
 {
  "_about": "Identity-anchored title suggestions for the CER unclassified-triage worklist (kb/_suggest_unclassified.py). Precedence per skill Rule 5c: CCN > C-ID > (M-ID once stable) > modal local course title; plus CareerOneStop authority matches when the registry is synced. One-click FILL chips — the curator always confirms; never auto-applied. `aligned` names each title's aligned course: the course its exhibit's credit recommendation names, as CCN > C-ID > M-ID > the college's course title (Sam, 2026-10-30); exam brands keep their names.",
- "_generated_at": "2026-12-16T21:16:06Z",
+ "_generated_at": "2026-12-22T00:54:02Z",
  "count": 0,
  "suggestions": {},
  "aligned": {
+  "Portfolio: Fire Fighter": {
+   "kind": "mid",
+   "id": "FIRE M1297",
+   "title": "Wildland Fire Control",
+   "code": "FIRETEC 10",
+   "college": "Chaffey College"
+  },
+  "Fire Officer 3": {
+   "kind": "mid",
+   "id": "FIRE M1308",
+   "title": "Principles of Fire and Emergency Services Safety and Survival",
+   "code": "FIRETEC 9",
+   "college": "Chaffey College"
+  },
+  "Fire Officer 4 - Formerly Executive Chief Officer": {
+   "kind": "mid",
+   "id": "FIRE M1308",
+   "title": "Principles of Fire and Emergency Services Safety and Survival",
+   "code": "FIRETEC 9",
+   "college": "Chaffey College"
+  },
   "Visual Media Design Skills": {
    "kind": "course",
    "id": "GFCD M10GR",
@@ -24,6 +45,17 @@
    "title": "O.S.H.A Based Safety Standards: Construction & Industry",
    "code": "BLDGCTQ 102",
    "college": "Los Angeles Trade Technical College"
+  },
+  "Baldy View ROP Emergency Medical Technician Certification": {
+   "kind": "mid",
+   "id": "EMST M1058",
+   "title": "Emergency Medical Technician",
+   "code": "EMT 11",
+   "college": "Chaffey College",
+   "ambiguous": [
+    "EMST M1053",
+    "EMST M1058"
+   ]
   },
   "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700": {
    "kind": "course",

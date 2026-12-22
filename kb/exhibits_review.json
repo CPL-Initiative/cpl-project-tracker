@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "_about": "The Exhibits tab's Review queue (kb/_build_exhibits_review.py): one record per title the CER procedures held, with its proposed canonical title and where that came from, its exhibits, where it is articulated and who could adopt it. Students per title are a reviewer-only read (exhibit_title_students).",
- "written_at": "2026-12-21T05:58:34Z",
+ "written_at": "2026-12-22T00:54:14Z",
  "sources": {
   "procedures_run": "2026-12-20T13:53:46Z",
-  "suggestions": "2026-12-16T21:16:06Z",
-  "statewide": "2026-12-21T05:37:47",
-  "audit": "2026-12-21T05:58:05+00:00",
+  "suggestions": "2026-12-22T00:54:02Z",
+  "statewide": "2026-12-22T00:25:46",
+  "audit": "2026-12-22T00:53:31+00:00",
   "assignments": {
    "read": "live",
-   "at": "2026-12-21T05:58:30Z",
+   "at": "2026-12-22T00:54:08Z",
    "decided": []
   }
  },
  "tiles": {
   "names": {
    "n": 6274,
-   "of": 6280,
-   "waiting": 6
+   "of": 6288,
+   "waiting": 14
   },
   "aligned": {
    "n": 4,
@@ -529,7 +529,7 @@
   "Villa Park High School"
  ],
  "no_cr": {
-  "of": 3396,
+  "of": 3404,
   "owners_read": "2026-10-26T23:35Z",
   "rows": [
    {
@@ -933,6 +933,12 @@
     "title": "Credit by Exam- Diesel Electrical/Electronic Systems",
     "type": "Credit By Exam",
     "college": "Ventura College"
+   },
+   {
+    "id": "MAPICI-AHAH-1-001",
+    "title": "American Heart Association Heartsaver Pediatric First Aid/CPR/AED",
+    "type": "Industry Certification",
+    "college": ""
    },
    {
     "id": "MAPCXS-G1WD-1-001",
