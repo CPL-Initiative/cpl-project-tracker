@@ -1,5 +1,116 @@
 {
  "_what": "Sam's rulings on the common courses that may sit under the wrong common subject (the Priority List job misfile; kb/reference/misfile_held.json is the inventory). One row per course: move it to the subject named, split it between the subjects named, keep it where it is, or keep it and also list it under a second subject (crosslist). A ruling moves nothing: it waits for the next re-mint, run under docs/coursecontrolnumber_remint.md, and the course leaves the job's count meanwhile. A later ruling in the Courses List (kb_curation field ccr_procedure_request, whose value names the mid) wins over this file. An unsure or a skip is not a ruling. Row shape: mid, title, ruling (move, split, keep or crosslist), to (a common subject for a move or a crosslist, a list of them for a split, null for a keep), date (Pacific, YYYY-MM-DD), at (ISO with offset), who (Sam), words (his answer, verbatim), source. Times are America/Los_Angeles.",
  "schema": 1,
- "rulings": []
+ "rulings": [
+  {
+   "mid": "PHSC M1003",
+   "title": "Astronomy the Solar System",
+   "ruling": "move",
+   "to": "Astronomy",
+   "date": "2026-12-22",
+   "at": "2026-12-22T12:03:51-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S864, lightning round 1, approving all ten as recommended"
+  },
+  {
+   "mid": "ARCH M1009",
+   "title": "Advanced AutoCAD",
+   "ruling": "move",
+   "to": "Drafting/CADD",
+   "date": "2026-12-22",
+   "at": "2026-12-22T12:03:51-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S864, lightning round 1, approving all ten as recommended"
+  },
+  {
+   "mid": "EDUC M1054",
+   "title": "Outdoor & Adventure Activities",
+   "ruling": "move",
+   "to": "Recreation Administration",
+   "date": "2026-12-22",
+   "at": "2026-12-22T12:03:51-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S864, lightning round 1, approving all ten as recommended"
+  },
+  {
+   "mid": "INDT M1056",
+   "title": "Introduction to Programming Concepts and Methodologies for Engineers",
+   "ruling": "move",
+   "to": "Engineering",
+   "date": "2026-12-22",
+   "at": "2026-12-22T12:03:51-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S864, lightning round 1, approving all ten as recommended"
+  },
+  {
+   "mid": "HVAC M9004",
+   "title": "Basic Construction Skills",
+   "ruling": "move",
+   "to": "Construction Technology",
+   "date": "2026-12-22",
+   "at": "2026-12-22T12:03:51-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S864, lightning round 1, approving all ten as recommended"
+  },
+  {
+   "mid": "AGRI M1095",
+   "title": "Introduction to Wildland Fire",
+   "ruling": "move",
+   "to": "Forestry/Natural Resources",
+   "date": "2026-12-22",
+   "at": "2026-12-22T12:03:51-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S864, lightning round 1, approving all ten as recommended"
+  },
+  {
+   "mid": "ITIS M1605",
+   "title": "Electronic Systems Measurement and Troubleshooting",
+   "ruling": "move",
+   "to": "Electronics",
+   "date": "2026-12-22",
+   "at": "2026-12-22T12:03:51-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S864, lightning round 1, approving all ten as recommended"
+  },
+  {
+   "mid": "EDUC M1059",
+   "title": "AMGA Climbing Wall Instructor",
+   "ruling": "move",
+   "to": "Recreation Administration",
+   "date": "2026-12-22",
+   "at": "2026-12-22T12:03:51-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S864, lightning round 1, approving all ten as recommended"
+  },
+  {
+   "mid": "READ M1022",
+   "title": "Read Math Intro to Calculus",
+   "ruling": "keep",
+   "to": null,
+   "date": "2026-12-22",
+   "at": "2026-12-22T12:03:51-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S864, lightning round 1, approving all ten as recommended"
+  },
+  {
+   "mid": "BUSI M1266",
+   "title": "Introduction to Learning Disabilities",
+   "ruling": "move",
+   "to": "Learning Disabilities: Disabled Student Programs and Services",
+   "date": "2026-12-22",
+   "at": "2026-12-22T12:03:51-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S864, lightning round 1, approving all ten as recommended"
+  }
+ ]
 }
