@@ -16,12 +16,19 @@ standing sheet and the wiki. The vault note is in (CPLBrain #1088).
 4. **Library Module 3.1:** *"Clear and drop the stuck Dec 13 revision request."*
 
 ## State
-1. **The 235 moves: #5296,** ready, `test` green, COBIx's No blockers on its head 54ca50ab. It merges on the workflow's next sweep once `main` is not red.
-   - **After the merge, before the 10:17Z cron, in this order:** `supabase-rekey.yml` with
-     `alias_map_path=kb/misfile_remint_out/2026-12-22/apply/alias_map.json`; one live SELECT, saved as `live_select.json` beside the
-     alias map; dispatch `daily-dashboard.yml`. See "Live steps" below for what S862 did itself.
-   - 22 of the 235 old ids are now another moved card's new id. So "no row left on an old id" is the wrong check: compare each
-     card's rows with `fresh_read_live.json` carried through the map in one step.
+1. **The 235 moves: #5296 merged, and live.** `supabase-rekey.yml` run 51117777464; the live read of 17:07Z equals the expected 487 rows
+   (`kb/misfile_remint_out/2026-12-22/apply/live_select.json`). `daily-dashboard.yml` was dispatched after it: confirm it ended green
+   and that Introduction to Beer and Brewing reads BREW M1027 on the site.
+   - Later split: Evergreen Valley DESGN 31 and Victor Valley CT 119, named in the common-subjects lane.
+2. **The CAEP list: #5294, merged and live.** The published files hold no email address and no phone number (scanned 17:00Z).
+3. **The six exhibit titles: #5295 merged, and saved live** (12 rows, run 51117292379). The run's own receipt was lost when its push was
+   refused; `kb/cer_decisions_out/2026-12-22/live_select.json` stands in. The nightly fold moves the titles: confirm on Dec 23.
+4. **Library Module 3.1:** *"Clear and drop the stuck Dec 13 revision request."*
+
+## State
+1. **The 235 moves: #5296 merged, and live.** `supabase-rekey.yml` run 51117777464; the live read of 17:07Z equals the expected 487 rows
+   (`kb/misfile_remint_out/2026-12-22/apply/live_select.json`). `daily-dashboard.yml` was dispatched after it: confirm it ended green
+   and that Introduction to Beer and Brewing reads BREW M1027 on the site.
    - Later split: Evergreen Valley DESGN 31 and Victor Valley CT 119, named in the common-subjects lane.
 2. **The CAEP list: #5294, merged and live.** The published files hold no email address and no phone number (scanned 17:00Z).
 3. **The six exhibit titles: #5295 merged.** `cer-decision-apply.yml`: the dry run read 12 to write, 0 held (run 51116051534); the
@@ -40,6 +47,10 @@ standing sheet and the wiki. The vault note is in (CPLBrain #1088).
   come from different fields in `kb/_stray_code_rescore.py`.
 - **Outline reads:** S860's wake at 00:07Z Dec 23 owns them.
 
-## Live steps
-
-- None recorded yet when this was first written.
+## Next
+- **The repo is over its 2,000 MB limit, so every PR fails `size`** (2,000.6 MB on #5300; the merge workflow gates on `test`, not on `size`).
+  Likely cause: dated reports from Nov 24 to Dec 15 still sit in `kb/row_audit/`, about 7 MB each, and
+  `kb/_row_audit_prune.py` in the daily build is meant to store and remove each. Read its line in the dispatched daily (run 51118726919): if
+  it removed them, the limit is clear; if not, find why. Lane: `docs/reference/lanes/repo-size.md`. Take this first.
+- **`cer-decision-apply.yml` loses its receipt when `main` moves during the run:** its commit step pushes once. Give it a fetch, rebase and
+  retry, as the other apply workflows have.
