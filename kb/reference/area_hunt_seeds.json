@@ -2,7 +2,7 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 224,
+  "rows": 223,
   "by_area": {
    "exhibits": 25,
    "subjects": 7,
@@ -10,7 +10,7 @@
    "courses": 60,
    "programs": 106,
    "skyview": 4,
-   "library": 4,
+   "library": 3,
    "credentials": 9,
    "signin": 1,
    "sierra": 6
@@ -3720,7 +3720,7 @@
    "pillar": "Build",
    "from": "Sky, the S782n night run (2026-12-08)",
    "leaves_when": "the live read handed to keep-better covers every kept or new record the folder's account carries, or the script tells a control number the read did not cover from one with no live row, with a test",
-   "recheck_note": "Rechecked 2026-12-22 (S862n, 11:12Z): cause found and recorded in the reason; no code change tonight. In tail mode step=reread is not dispatched, so no account is written with a partial live read until a reread runs again; the script change waits for then."
+   "recheck_note": "Cause found 2026-12-22 (S862n): the live read handed to both runs was partial (4 of Cuyamaca's 180 live rows, 8 of Trade-Technical's 199), and keep-better reads an absent control number as no live row, so carried runs' kept records were named on a load. All 22 are live at their carried runs (live SELECT 14:15Z). The build: keep-better requires the live read's count for the college and stops when it differs from the rows handed in. It leaves when that guard and its test merge."
   },
   {
    "area": "courses",
@@ -3749,32 +3749,6 @@
    "pillar": "Build",
    "from": "Sky, the S782n night run (2026-12-08)",
    "leaves_when": "the rollback file carries the extra test, or the runner's backup table is named the only undo"
-  },
-  {
-   "area": "library",
-   "id": "hunt-library-stamp-breaks-byte-check",
-   "key": "hunt-library-stamp-breaks-byte-check",
-   "kind": "count_fix",
-   "college": null,
-   "source": "scripts/library_check.py and the page builders; #4360",
-   "reason": "The Library publish job stamps its accessibility line before </body> of a built page, and a builder's --check compares the page with a fresh build byte for byte. On 2026-12-08 that turned main red for two hours (commit 0359c34b). #4360 covers the two Innovation Showcase pages only.",
-   "examples": [
-    "library/cpl-innovation-showcase/index.html",
-    "library/my-cpl-story/index.html"
-   ],
-   "found_on": "2026-12-08",
-   "owner": "Sky",
-   "recheck_on": "2026-12-10",
-   "frees": {
-    "n": 2,
-    "what": "built pages covered so far"
-   },
-   "actions": [
-    "No source"
-   ],
-   "pillar": "Build",
-   "from": "Sky, the S782n night run (2026-12-08)",
-   "leaves_when": "every builder's check reads past the Library's block, with one test over all built pages under library/"
   },
   {
    "area": "library",
@@ -4244,8 +4218,8 @@
     "45774 Business Communications (bound; paid read owed)"
    ],
    "found_on": "2026-12-09",
-   "recheck_on": "2026-12-10",
-   "recheck_note": "S786n, 2026-12-09: 45774 is read (run 48269388257, $0.05), merged in #4432 and loaded (run 48273416781; live SELECT 09:44:07Z, Los Medanos 89 to 90). The row stays for the six pinned pages not read.",
+   "recheck_on": "2026-12-25",
+   "recheck_note": "The same fault as Diablo Valley's seven; 36611 and 42909 answered the content call on 2026-12-22. #5291 reads them. A capture after it merges writes the account.",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 7,
@@ -4304,7 +4278,7 @@
     "Los Medanos 42909 (same fault, its own row)"
    ],
    "found_on": "2026-12-09",
-   "recheck_on": "2026-12-16",
+   "recheck_on": "2026-12-25",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 7,
@@ -4317,7 +4291,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S786n night run, the 09:12Z firing of 2026-12-09"
+   "from": "S786n night run, the 09:12Z firing of 2026-12-09",
+   "recheck_note": "The seven are 12144, 18918, 31151, 39371, 39430, 43757 and 46431; each page answered the content call on 2026-12-22. #5291 reads a pinned page no list names. It leaves when a capture after #5291 names each pin bound or refused on its heading."
   },
   {
    "area": "programs",
@@ -4332,7 +4307,7 @@
     "15839 (holds the page)"
    ],
    "found_on": "2026-12-09",
-   "recheck_on": "2026-12-16",
+   "recheck_on": "2026-12-25",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 1,
@@ -4345,7 +4320,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S786n night run, the 09:12Z firing of 2026-12-09"
+   "from": "S786n night run, the 09:12Z firing of 2026-12-09",
+   "recheck_note": "#5291 gives the pin and the page one address form. The pin names 15839 Animation's filed page (10 of 10, passing); it is Sam's call of 2026-11-28 and stays. Owner Sam: keep the pin (the default), or file 12143 listed_twice under 15839. Thursday's capture of Diablo Valley writes the account."
   },
   {
    "area": "programs",
@@ -7594,6 +7570,22 @@
     "owner": "Sky"
    },
    "area": "programs"
+  },
+  {
+   "id": "hunt-library-stamp-breaks-byte-check",
+   "kind": "close",
+   "reason": "One builder compares a Library page (scripts/innovation_showcase/build.py, fixed in #4360); tests/library_builders_read_past_check_line.test.js holds every builder and all 22 stamped pages (#5290).",
+   "on": "2026-12-22",
+   "by": "Sky, the S862n night run (2026-12-22)",
+   "before": {
+    "leaves_when": "every builder's check reads past the Library's block, with one test over all built pages under library/",
+    "frees": {
+     "n": 2,
+     "what": "built pages covered so far"
+    },
+    "owner": "Sky"
+   },
+   "area": "library"
   }
  ]
 }
