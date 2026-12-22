@@ -158,7 +158,8 @@ def load_list_members(root=ROOT):
                          "control_number": r.get("cn"), "subject": subj, "course_number": num,
                          "units": r.get("u"), "top_code": str(r.get("p") or ""), "title": r.get("t")})
         out[mid] = conv
-    return out
+    import alias_chain  # the file is the daily build's: until it is rebuilt after a re-mint, its ids are the old ones
+    return alias_chain.catch_up(out)
 
 
 def fill_memberships(memberships, list_members=None, only=None, root=ROOT):

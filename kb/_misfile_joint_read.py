@@ -105,6 +105,12 @@ def load(p):
         return json.load(fh)
 
 
+def held_rows_that_moved(doc, courses):
+    """The rows still waiting on Sam whose card no longer stands at the id and subject he will read."""
+    return [r["mid_today"] for r in doc["rows"] if r["group"] != "ready" and
+            (courses.get(r["mid_today"]) or {}).get("discipline") != r["filed_under"]]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -112,6 +118,16 @@ def main():
     cobix = load(COBIX) if os.path.exists(COBIX) else None
     if isinstance(cobix, dict):
         cobix = cobix["rows"]
+    if load(OUT + ".json").get("ruled"):
+        # Sam ruled the ready group on 2026-12-22 and its 235 cards moved (kb/_misfile_ready_apply.py), so the flags are
+        # no longer all open: this file is the record of what he ruled on. The 130 he held must still read true.
+        import _eths_remint as er
+        docs = er.load_docs()
+        moved = held_rows_that_moved(load(OUT + ".json"), {**docs["courses"]["courses"], **docs["singletons"]["courses"]})
+        if moved:
+            sys.exit("held rows whose card moved since: %s" % moved[:10])
+        print("the recommendations are Sam's ruled record; the held rows still stand")
+        return
     doc = build(load(SWEEP), load(SESSION), cobix)
     texts = {OUT + ".json": json.dumps(doc, indent=1, ensure_ascii=False) + "\n", OUT + ".md": markdown(doc)}
     if a.check:

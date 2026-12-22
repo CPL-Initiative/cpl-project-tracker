@@ -57,7 +57,8 @@ trvl = D.get("Travel Services") or {}
 check("Travel Services keeps TRVL", trvl.get("canonical_subj4") == "TRVL")
 check("the receipt holds TRVL to TOUR for the re-mint playbook (12 M-IDs)",
       [h["from"] + ">" + h["to"] for h in receipt["held"]] == ["TRVL>TOUR"] and "12 M-ID" in receipt["held"][0]["why"])
-check("TRVL prefixes 12 M-IDs today", A.prefixes().get("TRVL") == 12, A.prefixes().get("TRVL"))
+# BUSI M9115 became TRVL M9115 on 2026-12-22 (Sam's ruling on the 235 misfiled cards).
+check("TRVL prefixes 13 M-IDs today", A.prefixes().get("TRVL") == 13, A.prefixes().get("TRVL"))
 check("the receipt's changes are the five swaps",
       sorted((c["from"], c["to"]) for c in receipt["changed"]) == sorted(SWAPPED.values()))
 

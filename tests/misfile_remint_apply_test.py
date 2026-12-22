@@ -84,5 +84,14 @@ with open(rpath, encoding="utf-8") as f:
 check(receipt.get("_applied_at") == ma.DATE and receipt["_count"] == len(receipt["aliases"]) == 123,
       "the committed receipt is applied, 123 moves")
 check(os.path.relpath(rpath, ROOT).replace(os.sep, "/") in ac.ALIAS_MAPS, "the receipt is registered in ALIAS_MAPS")
+
+# S862: the 235 ready moves, applied, registered after the split's map, with the identity files on the new ids.
+R2 = "kb/misfile_remint_out/2026-12-22/apply/alias_map.json"
+two = json.load(open(os.path.join(ROOT, R2), encoding="utf-8"))
+plan2 = json.load(open(os.path.join(ROOT, "kb/remint_dryrun/s862_ready_plan.json"), encoding="utf-8"))
+check(two.get("_applied_at") == "2026-12-22" and {k: v["new_id"] for k, v in two["aliases"].items()} == plan2["alias"]
+      and len(plan2["alias"]) == 235, "the S862 receipt is applied and equals the approved plan, 235 moves")
+check(R2 in ac.ALIAS_MAPS and ac.ALIAS_MAPS.index(R2) > ac.ALIAS_MAPS.index("kb/misfile_remint_out/2026-12-21/apply/alias_map.json"),
+      "the S862 receipt is registered, after the split's")
 if fails:
     sys.exit(1)

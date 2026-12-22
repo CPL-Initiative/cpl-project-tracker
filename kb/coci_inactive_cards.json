@@ -1,14 +1,14 @@
 {
 "_about":"Inactive shared courses, kept for the record and out of every count, waiting pile, to-do and fetch plan (Sam, 2026-11-17: flag the record, never delete it). Built by kb/_build_inactive_cards.py; read through kb/_flags.py.",
-"_ids_current_through":"kb/misfile_remint_out/2026-12-21/apply/alias_map.json",
+"_ids_current_through":"kb/misfile_remint_out/2026-12-22/apply/alias_map.json",
 "_inputs":{
 "articulations":{
 "path":"kb/coci_articulations.json",
-"sha256":"e3ae7b1024aae79b3a4032d6287eaf5ff3566bdb0b7a7b313689f47f8827c8a8"
+"sha256":"975b4f736ea76e44bcf3e750e86deaddcc6dc432300a69bf4227f0a60cd2718a"
 },
 "cards":{
 "path":"kb/coci_minted_courses.json",
-"sha256":"b9af068d2bb2f9ceed24a310426635aba933b4efaeff010b8c8fd4dbc63382ac"
+"sha256":"3de3d3dbf81c3524e891d56f1f22fbd0feef67d603ee4bcc65859b3b2d4122a4"
 },
 "credential_reference":{
 "path":"credential_reference_data.js",
@@ -16,7 +16,7 @@
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"374d9a320d6ea9535be90301597bd11e91dfbd66435220a1a6f358c136ed726f"
+"sha256":"8b1117a4ff111b2765dbb2d01d19d005eb59d8defbab03938b716b770acf804d"
 },
 "list_members":{
 "path":"unified_courses_members.js",
@@ -24,7 +24,7 @@
 },
 "memberships":{
 "path":"kb/coci_minted_memberships.json",
-"sha256":"5fcb1279cf82350cd8cc6cd1c6a95464c8472df74f89526f5598462668feac73"
+"sha256":"e5d55234a64f7a87d317c95f0472a0d3c7e180410e77cb14e576c4a24ecdfde1"
 },
 "one_course_cards":{
 "path":"kb/coci_minted_singletons.json",

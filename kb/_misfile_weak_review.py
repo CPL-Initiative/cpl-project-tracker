@@ -29,22 +29,26 @@ SWEEP = os.path.join(HERE, "remint_dryrun", "s842_misfile_sweep.json")
 OUT_JSON = os.path.join(HERE, "remint_dryrun", "s850_weak_flags_review.json")
 OUT_MD = os.path.join(HERE, "remint_dryrun", "s850_weak_flags_review.md")
 STRONG = 85
+# The sweep read the ids of 2026-12-19, so only the re-mints since then say where a flagged card stands today. The whole
+# chain would send an id through a June map that gave the same slot to another card (S862: AGRI M1027, Beer and Brewing,
+# read as AGRI M1029, Agriculture Systems), and an id that is live today may be a slot another card has moved into.
+FIRST_MAP_AFTER_SWEEP = "kb/misfile_remint_out/2026-12-19/apply/alias_map.json"
 
 
 def build(sweep=None, docs=None, maps=None):
     sweep = sweep or json.load(open(SWEEP, encoding="utf-8"))
     docs = docs or er.load_docs()
-    maps = maps if maps is not None else ac.load_maps(ac.ALIAS_MAPS)
+    maps = maps if maps is not None else ac.load_maps(
+        ac.ALIAS_MAPS[ac.ALIAS_MAPS.index(FIRST_MAP_AFTER_SWEEP):])
     courses, singles = docs["courses"]["courses"], docs["singletons"]["courses"]
     members = docs["memberships"]["memberships"] if "memberships" in docs["memberships"] else docs["memberships"]
-    live = set(courses) | set(singles)
     rows, skipped = [], collections.Counter()
     for f in sweep["flags"]:
         if f["confidence"] >= STRONG:
             skipped["strong (the re-mint took these)"] += 1
             continue
         mid = f["mid"]
-        cur = mid if mid in live else ac.resolve_id(mid, maps)
+        cur = ac.resolve_id(mid, maps)
         rec = courses.get(cur) or singles.get(cur)
         if rec is None:
             state, disc, title, n = "gone", None, f.get("title"), 0

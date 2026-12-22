@@ -160,6 +160,9 @@ sitting further down the same list.
   `kb/_build_noncredit_mirror_pairs.py` after registering the map, and commit their output with the re-keyed files
   (WEXP A1 #4320 and A2 #4404 both did). `kb/_wexp_remint.py`'s "Next:" message names them (`FLAG_BUILDERS`, S785); another
   re-mint script's may not.
+- **The daily build's own files hold the old ids until its next run (S862, 2026-12-22).** `unified_courses_members.js` and
+  `credential_reference_data.js` carry no era key, and a freed id may already be another card's (22 of 235). Read them
+  through `alias_chain.catch_up` (or `lagging`), as the flag builders, the side by side and the confidence scorer do.
 
 ### Curation: alias, do NOT regenerate
 
