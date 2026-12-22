@@ -23,7 +23,7 @@ The 46 local subjects behind the stray M-ID codes whose common subject scores un
 | 50 | Santiago Canyon College | VCST | (none) | 1 | Custodial Technician | VOCE Vocational |
 | 50 | West Valley College | NCID | (none) | 2 | Intro to Design for Advanced Manufacturing I; Introduction to Design for Advanced Manufact | VOCE Vocational |
 | 46 | Los Angeles Valley College | LIB SCI | (none) | 1 | MEDIA AND INFORMATION LITERACY: RESEARCH STRATEGIES AND BEYOND | LIBR Library Science |
-| 46 | Rio Hondo College | RDIO | Radio | 1 | Introduction to Radio News Writing | BRDC Communication Studies |
+| 46 | Rio Hondo College | RDIO | Radio | 1 | Introduction to Radio News Writing | BRDC Broadcasting Technology |
 | 45 | Coastline Community College | SPED | Special Education | 4 | Exhibition; Guest Services Basics; Maintenance Basics | DSPN Disabled Student Programs and Services: Noncredit |
 | 41 | Chabot College | LIBS | Library Studies | 1 | Library Research and Information Literacy Skills via Popular Culture | LIBR Library Science |
 | 38 | Monterey Peninsula College | ARTV | Art - Video | 1 | Introduction to Film/Video | FTVE Film and Media Studies |
@@ -32,15 +32,15 @@ The 46 local subjects behind the stray M-ID codes whose common subject scores un
 | 20 | Grossmont College | TELE | (none) | 1 | FILM ADAPTATIONS OF LITERATURE | ENGL English |
 | 18 | Bakersfield College | OFFT | Office Technology | 1 | Product Design | VOCE Vocational |
 | 16 | College of the Sequoias | CINA | Cinema Arts | 2 | Film Appreciation-American; Film Appreciation-International | FTVE Film and Media Studies |
-| 15 | American River College | TECCOM | (none) | 2 | Introduction to Technical/Professional Communication; Writing Technical Manuals | BUSI English as a Second Language |
-| 12 | Saddleback College | TOUR | Travel and Tourism | 8 | ADVANCED AIRLINE COMPUTER TRAINING; AIRLINE COMPUTER TRAINING; WORLD DESTINATIONS-PACIFIC, | TRVL History |
+| 15 | American River College | TECCOM | (none) | 2 | Introduction to Technical/Professional Communication; Writing Technical Manuals | BUSI Business |
+| 12 | Saddleback College | TOUR | Travel and Tourism | 8 | ADVANCED AIRLINE COMPUTER TRAINING; AIRLINE COMPUTER TRAINING; WORLD DESTINATIONS-PACIFIC, | TRVL Travel Services |
 | 9 | Sacramento City College | SURVY | Surveying | 1 | Photogrammetry | BSOT Office Technologies |
 | 8 | Allan Hancock College | LBRY | Library Skills | 1 | Advanced Research | LIBR Library Science |
 | 7 | Mt. San Antonio College | ARTZ | Art: Special Studio Arts | 1 | Specialized Studio-Art Studies | ARTS Art |
 | 6 | Citrus College | ESTH | Esthetician | 2 | Salon Success - Full-time; Salon Success Part I - Part-time | COSM Cosmetology |
 | 6 | San Jose City College | Broadcasting (BROAD) | Broadcasting | 1 | Intermediate Radio Production | FTVE Film and Media Studies |
-| 5 | Southwestern College | IDNM | (none) | 1 | TRENDS AND CAREERS IN NEW MEDIA | BUSI Media Production |
-| 3 | North Orange Continuing Education Credit | COSY | (none) | 2 | MANICURIST/PEDICURIST; NEW CONCEPTS IN HAIR DESIGN | HORT Architecture |
+| 5 | Southwestern College | IDNM | (none) | 1 | TRENDS AND CAREERS IN NEW MEDIA | BUSI Business |
+| 3 | North Orange Continuing Education Credit | COSY | (none) | 2 | MANICURIST/PEDICURIST; NEW CONCEPTS IN HAIR DESIGN | HORT Ornamental Horticulture |
 | 3 | Ohlone College | AF | (none) | 2 | Evolution of the U.S. Air Force Air and Space Power; Foundations of the U.S. Air Force | FIRE Fire Technology |
 | 0 | College of the Canyons | NC.COMM | Communications Studies | 3 | Public Speaking for Interviews; Public Speaking for Social Media; Strategies and Tactics o | COMM Communication Studies (Speech Communication) |
 | 0 | College of the Canyons | NC.PHOT | Photography | 2 | Fundamentals of Digital Camera Equipment; Lab Practices for the Digital Darkroom | PHOT Photography |

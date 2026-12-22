@@ -177,6 +177,17 @@ check("rescore: the committed CSV and picks list are current",
       subprocess.run([sys.executable, os.path.join(ROOT, "kb", "_stray_code_rescore.py"), "--check"],
                      capture_output=True).returncode == 0)
 
+# 3c. A suggested subject and its label come from one record: a label kept from an earlier run outlived its code (S863).
+import csv  # noqa: E402
+import _stray_code_rescore as rescore  # noqa: E402
+_sw, _bad = rescore.statewide(), []
+for _r in csv.DictReader(open(rescore.CSV, encoding="utf-8", newline="")):
+    if _r["suggested_common_subject"] and not _r["proposed_common_subject"]:
+        _rec = (_sw.get(rescore.code_key(_r["local_subject"])) or {}).get("recommend") or {}
+        if (_rec.get("common"), _rec.get("discipline") or "") != (_r["suggested_common_subject"], _r["discipline"]):
+            _bad.append((_r["college"], _r["local_subject"], _r["suggested_common_subject"], _r["discipline"]))
+check("rescore: each suggested subject carries its own label", not _bad)
+
 # 4. The apply. A fixture with each fate: STRY M1001 retires (X College STRY is filed), STRY M1004 is merged into it
 # and retires with it, STRY M1006 is a shell merged into ARTS M1001 (an M-ID that stays) and takes an alias, WSTR M1005
 # sits on W College WSTR, at 90 but with only the rescore's proposal, so it is held (DECIDED_UNFILED).
