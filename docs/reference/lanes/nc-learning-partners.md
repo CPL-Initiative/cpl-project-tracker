@@ -22,8 +22,10 @@ related:
 ## Status
 
 **The CAEP workbook arrived (S860, 2026-12-21, from Sam).** It is in the private vault beside the page's source, with a
-build that files all 5,332 records with who teaches each, a match flag and a confidence. Next: show Sam a few rows, then
-the Commons view ([handoff](../../session_861_handoff.md)). This replaces the wait on the workbook named below.
+build that files all 5,332 records with who teaches each, a match flag and a confidence. **The Commons list is built (S861):**
+*Learning partner offerings (CAEP)*, `#commons/lists/offerings`, read-only, from `kb/caep_offerings.json`. The 2,049 online
+catalog listings start hidden with a filter that shows them (Sam, 2026-12-21: *"1 y"*). A new export: the vault's
+`build_offerings.py`, then `kb/_build_caep_offerings.py`.
 
 ✅ **Thinking doc + tab + write layer DONE** (SkyPartner, #981–#989). **Next by value÷effort:** ① populate the 4 standalone NC institutions in MAP (at ZERO); ② EMS Corps landing page + 500-alumni outreach (28 colleges already articulated); ③ work the 49 dormant statewide exhibits; ④ the mirroring playbook; ⑤ the 26-college dental list. **6 "Needs Input" items open in-tab** — biggest is HS-articulation scale. ⭐ **Pre-apprenticeship CPL now has a named mechanism set (Sam, 2026-08-10)**: noncredit coursework · industry certifications · **clearing admission requirements for the apprenticeship itself** (the one nobody names — it speeds *entry*, not just completion). Sharpens this row: noncredit coursework is a *named source* of pre-apprenticeship CPL and the four standalone NC institutions are still at ZERO. `reference-cpl-at-the-pre-apprenticeship-stage`. **The funding metric is un-parked (Sam, 2026-10-22):** the noncredit share of each award keeps its FTES sizing and releases on outcomes a noncredit program can meet without the origination feed (a noncredit CPL coordinator and strike team; exhibits built or adopted for the program’s own courses; students awarded credit through them). The feasibility measurement of his 5% rule and the five calls sit with the [implementation-funding lane](implementation-funding.md) and Open Asks Sheet 113; this lane’s thinking doc §11 ladder (NC-1 standing articulations, NC-2 credit awarded through them) is the order the proposal keeps. The tagging convention that makes the measure countable is this lane’s to write: an exhibit whose training agency names the noncredit program (today 67 of 2,446 unified titles name a high school, ROP or adult school as trainer; none names a college noncredit program).
 
@@ -85,7 +87,7 @@ public field; the next `library-publish.yml` run lists it ([library lane](librar
 
 **NEXT:** (1) the listing above, on Sam's press; (2) join the CAEP inventory into the Commons as a
 learning partner offerings collection: registered S860 ([`data_sources`](../data_sources.md), *The CAEP noncredit
-inventory*); **waits on the 2026-11-23 workbook from Sam**, since only the 1,537 programs matched to a credential are on file; (3) widen the thin credentials (CNA, pharmacy tech, CDL) where an exhibit could
+inventory*); **built S861**, and next it names the partners beside each credential; (3) widen the thin credentials (CNA, pharmacy tech, CDL) where an exhibit could
 be built; (4) item ① of the value÷effort list above, the four standalone noncredit institutions at zero in MAP
 (S602, COBIx #2891). **Re-measured live S775** (`chatbox_exhibits`, synced 2026-12-04 20:52Z): North Orange Continuing
 Education 0, San Diego College of Continuing Education 0, Calbright College Non-Credit 0; Mt. San Antonio College 75,

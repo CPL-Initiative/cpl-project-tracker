@@ -1265,6 +1265,21 @@ async function seedCommonsCrs(page, theme) {
   await page.waitForTimeout(300);
 }
 
+// Learning partner offerings (CAEP), the read-only list with its own filter words, on Matched to a credential so the
+// confidence bars are drawn.
+async function seedCommonsOfferings(page, theme) {
+  await page.evaluate(() => { try { localStorage.setItem("cpl_team_pass", "seed"); } catch (e) {} window.dispatchEvent(new Event("cpl-team-pass-unlocked")); });
+  await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "commons/lists/offerings/credential") location.hash = "commons/lists/offerings/credential"; });
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await page.waitForSelector("#commons-root .ccl-table tbody tr", { timeout: 90000 });
+  await page.evaluate(() => {
+    try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
+    const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
+    if (x) x.click();
+  });
+  await page.waitForTimeout(300);
+}
+
 // The canonical lists (#commons/lists, P0.3 of the Commons views retirement plan): behind the team phrase, the Subjects
 // list with its Curate panel open, where a phrase-only reader is told a save needs the magic link.
 async function seedCommonsLists(page, theme) {
@@ -3939,6 +3954,14 @@ module.exports = {
     routes: [{ hash: "commons/lists/crs/open", name: "lists-crs-open" }],
     widths: [390, 1440],
     seed: (page) => seedCommonsCrs(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-offerings": {
+    file: "index.html",
+    title: "CPL Commons: Learning partner offerings (CAEP), matched to a credential",
+    routes: [{ hash: "commons/lists/offerings/credential", name: "lists-offerings" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsOfferings(page, "light"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-lists": {
