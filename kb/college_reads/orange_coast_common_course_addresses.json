@@ -1,28 +1,38 @@
 {
- "_readme": "S860, 2026-12-22. The Coast district catalog answered 404 for every common-numbered course the outline reads asked for (STAT C1000 at /courses/stat-c1000/): 83 of 83 across Orange Coast, Golden West and Coastline, and all 90 pages of read 50931913799. This read opens Orange Coast's own course list, which links each course, to see the address it gives those courses. A page load or two, no model call. The district's /courses/ index answered 403 (S730) and is not read. Read 50933710983: that page lists subjects only, so this round opens two subject pages (the DVP subject page is filed in the repo at this address).",
+ "_readme": "S860, 2026-12-22. The Coast district catalog answered 404 for every common-numbered course the outline reads asked for (STAT C1000 at /courses/stat-c1000/): 83 of 83 across Orange Coast, Golden West and Coastline, and all 90 pages of read 50931913799. This read opens Orange Coast's own course list, which links each course, to see the address it gives those courses. A page load or two, no model call. The district's /courses/ index answered 403 (S730) and is not read. Read 50933710983: that page lists subjects only, so this round opens two subject pages (the DVP subject page is filed in the repo at this address). Read 50934102055: the lists print the common number but link the old one (STAT C1000 to STAT A160; PSYC C1000 'Formerly: PSYC A100'), so this round opens the outlines at the old numbers and the college's own outline index.",
  "college": "Orange Coast College",
  "questions": {
   "address": "The address the course list links for STAT C1000, ENGL C1000, PSYC C1000 and the other common-numbered courses."
  },
  "keywords": [
-  "(STAT|ENGL|PSYC|ECON|HIST) C\\d{4}[A-Z]?"
+  "(STAT|ENGL|PSYC|ECON|HIST) C\\d{4}[A-Z]?",
+  "Learning Outcome",
+  "[Ff]ormerly"
  ],
  "pages": [
   {
-   "url": "https://catalog.cccd.edu/orange-coast/course-descriptions/credit-courses/stat/",
+   "url": "https://catalog.cccd.edu/courses/psyc-a100/",
    "answers": [
     "address"
    ],
-   "links": "C\\d{4}|c\\d{4}|/courses/|[Oo]utline",
-   "links_cap": 40
+   "links": "C\\d{4}|c\\d{4}|psyc-|stat-",
+   "links_cap": 60
   },
   {
-   "url": "https://catalog.cccd.edu/orange-coast/course-descriptions/credit-courses/psyc/",
+   "url": "https://catalog.cccd.edu/courses/stat-a160/",
    "answers": [
     "address"
    ],
-   "links": "C\\d{4}|c\\d{4}|/courses/|[Oo]utline",
-   "links_cap": 40
+   "links": "C\\d{4}|c\\d{4}|psyc-|stat-",
+   "links_cap": 60
+  },
+  {
+   "url": "https://catalog.cccd.edu/orange-coast/courses/",
+   "answers": [
+    "address"
+   ],
+   "links": "C\\d{4}|c\\d{4}|psyc-|stat-",
+   "links_cap": 60
   }
  ]
 }
