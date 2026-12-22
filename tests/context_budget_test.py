@@ -142,6 +142,24 @@ try:
           m_post.get("used") == 8_000 and m_post.get("status") == "ok",
           "reporting the pre-compaction peak would warn forever after")
 
+    # A hook can run after the boundary is written and before the first turn that follows it (2026-12-22, S864: two
+    # seconds apart). The only usage row on file is then the old size, a false emergency that also mutes the real one.
+    def gap_transcript(name, turns):
+        """turns: ints are usage rows, (pre, trigger) tuples are compact boundaries, in file order."""
+        p = os.path.join(tmp, name)
+        with open(p, "w") as fh:
+            for t in turns:
+                fh.write(json.dumps(
+                    {"type": "system", "subtype": "compact_boundary",
+                     "compactMetadata": {"preTokens": t[0], "trigger": t[1]}} if isinstance(t, tuple)
+                    else {"type": "assistant", "message": {"usage": {"input_tokens": t}}}) + "\n")
+        return p
+    gap_t = gap_transcript("gap.jsonl", [366_840, (367_874, "auto")])
+    code_gap, _ = meter(gap_t)
+    check("(3b) between a compact and the next turn the size is unknown, not the old size", code_gap == 1)
+    _, m_gap = meter(gap_transcript("gap2.jsonl", [366_840, (367_874, "auto"), 179_501]))
+    check("(3c) the next turn gives the real size", m_gap.get("used") == 179_501 and m_gap.get("status") == "ok")
+
     # ---- (4) fail soft ----------------------------------------------------
     empty = os.path.join(tmp, "empty.jsonl")
     open(empty, "w").close()
@@ -220,6 +238,13 @@ try:
     _, m0 = meter(w0)
     _, m1 = meter(warn_t)
     check("(5n) the meter names the pass", m0.get("pass") == "c0" and m1.get("pass") == "c1")
+
+    g1, _ = run_hook(home, gap_t, "G")
+    check("(5o) the hook is silent between a compact and the next turn", g1 == 0)
+    g2, h2 = run_hook(home, emerg_t, "G")
+    check("(5p) and the real c1 emergency still speaks", g2 == 2 and "DEFERRED" in h2)
+    g3, _ = run_hook(home, transcript(os.path.join(tmp, "w2.jsonl"), 700_000, C1 + C1), "G")
+    check("(5q) a c1 emergency does not mute the c2 warning", g3 == 2)
 
     # ---- (6) REGRESSION: the failure we actually had ---------------------
     # Real context values from session 29f0b5fd, 2026-08-29, which auto-
