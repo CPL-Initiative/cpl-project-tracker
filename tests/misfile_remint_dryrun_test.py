@@ -68,6 +68,26 @@ p4 = mr.compute_plan(C3, {}, {}, SEED, F3, {}, checks={"DENT M1009": {"verdict":
 check(p4["moves"]["DENT M1009"]["status"] == "held_wrong_target", "a wrong target is held")
 check(all(v["pass"] for v in p3["validation"].values()), "the checks pass with the member check")
 
+# S862: a course whose discipline a bot already corrected keeps the wrong code in its id; rekey_same plans it, the
+# default still holds it, and a lower floor is honored only when the caller asks for it.
+C5, CUR5 = {"DENT M1009": {"discipline": "Dental Technology"}}, {"DENT M1009": {"reviewed_by": "x@bot", "discipline": "Dance"}}
+F5 = [flag("DENT M1009", "Dance", 76)]
+check(mr.compute_plan(C5, {}, CUR5, SEED, F5, {})["moves"] == {}, "76 stays out at the default floor")
+check(mr.compute_plan(C5, {}, CUR5, SEED, F5, {}, min_confidence=75)["moves"]["DENT M1009"]["status"] == "held_same",
+      "a corrected discipline is held by default")
+check(mr.compute_plan(C5, {}, CUR5, SEED, F5, {}, min_confidence=75, rekey_same=True)["alias"] == {"DENT M1009": "DANC M1009"},
+      "rekey_same moves the id to its discipline's code")
+check(mr.compute_plan({"DANC M1027": {"discipline": "Dance"}}, {}, {}, SEED, [flag("DANC M1027", "Dance")], {},
+                      rekey_same=True)["alias"] == {}, "an id already on its code never moves")
+
+# S862: the committed ready plan covers exactly the ready rows, and moves only what the member check agrees on.
+import _misfile_ready_dryrun as rd  # noqa: E402
+_plan, _chk = mr.load(rd.PLAN), mr.load(rd.CHECK)["checks"]
+_ready = {f["mid"] for f in rd.flags_of(mr.load(rd.JOINT))}
+check(set(_plan["moves"]) == _ready == set(_chk), "the ready plan and its member check cover the ready rows")
+check(all(_chk[k]["verdict"] == "agree" for k in _plan["alias"]) and all(v["pass"] for v in _plan["validation"].values()),
+      "the ready plan moves only agreeing groups and passes its checks")
+
 import json  # noqa: E402
 import tempfile  # noqa: E402
 import _pile_mint_dryrun as pm  # noqa: E402

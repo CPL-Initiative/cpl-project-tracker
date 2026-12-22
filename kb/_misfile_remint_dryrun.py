@@ -115,14 +115,15 @@ def person_marks(curations):
 
 
 def compute_plan(courses, singletons, curations, seed, flags, reservations, vacated=frozenset(), drawn=frozenset(),
-                 checks=None):
+                 checks=None, min_confidence=MIN_CONFIDENCE, rekey_same=False):
     """Pure. -> the plan the report and the tests read. `checks` is the member check's {mid: {verdict}}; when given, a
-    planned move needs `agree` (None skips the check, the S842 plan's shape)."""
+    planned move needs `agree` (None skips the check, the S842 plan's shape). `rekey_same` also plans a course whose
+    discipline is already the target but whose id still carries another subject's code (S862)."""
     rows = {**courses, **singletons}
     person_on = person_marks(curations)
     moves = {}
     for f in flags:
-        if f["confidence"] < MIN_CONFIDENCE:
+        if f["confidence"] < min_confidence:
             continue
         cid = f["mid"]
         r = rows.get(cid)
@@ -145,7 +146,7 @@ def compute_plan(courses, singletons, curations, seed, flags, reservations, vaca
                 m["status"] = "held_person"
             elif not kind:
                 m["status"] = "held_honors"
-            elif m["discipline_before"] == target:
+            elif m["discipline_before"] == target and not (rekey_same and prefix(cid) not in codes_of(entry)):
                 m["status"] = "held_same"
             elif not entry.get("canonical_subj4") or entry.get("umbrella_codes"):
                 m["status"] = "held_no_code"
@@ -176,7 +177,7 @@ def compute_plan(courses, singletons, curations, seed, flags, reservations, vaca
         "V1_each_id_one_new_id_unique_and_free": {
             "pass": len(set(new_ids)) == len(new_ids) and not (set(new_ids) & (real - set(planned))) and not off,
             "duplicates": [x for x, n in Counter(new_ids).items() if n > 1][:10], "off_code": off[:10]},
-        "V2_only_strong_flags": {"pass": all(v["confidence"] >= MIN_CONFIDENCE for v in moves.values())},
+        "V2_only_strong_flags": {"pass": all(v["confidence"] >= min_confidence for v in moves.values())},
         "V3_person_rows_held": {"pass": all(v["status"] == "held_person" for v in moves.values() if v["person"])},
         "V4_target_is_a_known_discipline": {
             "pass": all(v["discipline_after"] in seed for v in moves.values()),
@@ -184,7 +185,7 @@ def compute_plan(courses, singletons, curations, seed, flags, reservations, vaca
     }
     validation["V5_member_check_agrees"] = {
         "pass": checks is None or all((checks.get(k) or {}).get("verdict") == "agree" for k in planned)}
-    return {"ask": ASK, "date": ASK_DATE, "min_confidence": MIN_CONFIDENCE, "moves": moves, "alias": alias,
+    return {"ask": ASK, "date": ASK_DATE, "min_confidence": min_confidence, "moves": moves, "alias": alias,
             "validation": validation, "gapfilled": sum(1 for v in planned.values() if v["how"] == "gap-filled")}
 
 
