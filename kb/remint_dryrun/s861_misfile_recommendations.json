@@ -1,0 +1,6994 @@
+{
+ "_about": "Built by kb/_misfile_joint_read.py. Recommendations only: nothing moves until Sam decides.",
+ "cobix_on_file": 0,
+ "cobix_unmatched": [],
+ "counts": {
+  "ready": 241,
+  "split": 32,
+  "look": 92
+ },
+ "ready_at": 75,
+ "rows": [
+  {
+   "group": "look",
+   "mid_flagged": "AGRI M1095",
+   "mid_today": "AGRI M1095",
+   "title": "Introduction to Wildland Fire",
+   "filed_under": "Agriculture",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Forestry/Natural Resources"
+   ],
+   "confidence": 82,
+   "reason": "Wildland fire ecology and management, taught by forestry programs",
+   "sweep": {
+    "subject": "Fire Technology",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "HVAC M9004",
+   "mid_today": "HVAC M9004",
+   "title": "Basic Construction Skills",
+   "filed_under": "Air Conditioning, Refrigeration, Heating",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Construction Technology"
+   ],
+   "confidence": 86,
+   "reason": "Basic wood construction and tool skills",
+   "sweep": {
+    "subject": "Carpentry",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "HVAC M1121",
+   "mid_today": "HVAC M1121",
+   "title": "Introduction to the Piping Industry",
+   "filed_under": "Air Conditioning, Refrigeration, Heating",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Plumbing"
+   ],
+   "confidence": 74,
+   "reason": "Plumbing apprenticeship; Barstow's is a general industrial piping course",
+   "sweep": {
+    "subject": "Plumbing",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "HVAC M1082",
+   "mid_today": "HVAC M1082",
+   "title": "Sf 402 Advanced Drawing & Blueprint Reading",
+   "filed_under": "Air Conditioning, Refrigeration, Heating",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Steamfitting"
+   ],
+   "confidence": 64,
+   "reason": "Piping drawings; one course is the steamfitter track, one the plumber track",
+   "sweep": {
+    "subject": "Steamfitting",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "ANTH M1002",
+   "mid_today": "ANTH M1002",
+   "title": "African American Culture and Experience",
+   "filed_under": "Anthropology",
+   "members": 2,
+   "call": "stay",
+   "subject": [
+    "Anthropology"
+   ],
+   "confidence": 58,
+   "reason": "Cross-listed with ethnic studies, and the description says it takes an anthropological view",
+   "sweep": {
+    "subject": "African American Studies",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "ANTH M1015",
+   "mid_today": "ANTH M1015",
+   "title": "Honors: Introduction to Native American Studies",
+   "filed_under": "Anthropology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Native American/American Indian Studies"
+   ],
+   "confidence": 64,
+   "reason": "Titled and described as Native American studies; anthropology is the cross-listing",
+   "sweep": {
+    "subject": "Native American/American Indian Studies",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "ARCH M1009",
+   "mid_today": "ARCH M1009",
+   "title": "Advanced AutoCAD",
+   "filed_under": "Architecture",
+   "members": 6,
+   "call": "move",
+   "subject": [
+    "Drafting/CADD"
+   ],
+   "confidence": 91,
+   "reason": "AutoCAD across ten programs, few of them architecture",
+   "sweep": {
+    "subject": "Steamfitting",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "ARTS M1420",
+   "mid_today": "ARTS M1420",
+   "title": "Wood Technology 1",
+   "filed_under": "Art",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Cabinet Making"
+   ],
+   "confidence": 74,
+   "reason": "Woodworking, furniture and cabinetry shop skills",
+   "sweep": {
+    "subject": "Furniture Making",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "ARTS M1434",
+   "mid_today": "ARTS M1434",
+   "title": "Wood Technology 2",
+   "filed_under": "Art",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Cabinet Making"
+   ],
+   "confidence": 72,
+   "reason": "Cabinet and furniture making; one course is design in wood",
+   "sweep": {
+    "subject": "Furniture Making",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "ARTS M1385",
+   "mid_today": "ARTS M1385",
+   "title": "Motion Picture Editing",
+   "filed_under": "Art",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Film and Media Studies"
+   ],
+   "confidence": 74,
+   "reason": "Film editing, mostly in film and media programs",
+   "sweep": {
+    "subject": "Film and Media Studies",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "ARTS M1487",
+   "mid_today": "ARTS M1487",
+   "title": "Motion Picture Production",
+   "filed_under": "Art",
+   "members": 4,
+   "call": "move",
+   "subject": [
+    "Film and Media Studies"
+   ],
+   "confidence": 74,
+   "reason": "Motion picture production in film and television programs",
+   "sweep": {
+    "subject": "Film and Media Studies",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "AUTB M1068",
+   "mid_today": "AUTB M1068",
+   "title": "Introduction to Automotive Claims Handling",
+   "filed_under": "Auto Body Technology",
+   "members": 0,
+   "call": "stay",
+   "subject": [
+    "Auto Body Technology"
+   ],
+   "confidence": 64,
+   "reason": "Claims handling taught inside the auto body program for that trade",
+   "sweep": {
+    "subject": "Insurance",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "AUTO M1291",
+   "mid_today": "AUTO M1291",
+   "title": "Basic Motorcycle Maintenance and Small Engine Repair",
+   "filed_under": "Automotive Technology",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Motorcycle Repair"
+   ],
+   "confidence": 82,
+   "reason": "Motorcycle engine service and repair",
+   "sweep": {
+    "subject": "Small Engine Mechanics",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "AUTO M9068",
+   "mid_today": "AUTO M9068",
+   "title": "Power Sprts Vch Maint/Repair",
+   "filed_under": "Automotive Technology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Motorcycle Repair"
+   ],
+   "confidence": 68,
+   "reason": "Power sports vehicles; no description on file",
+   "sweep": {
+    "subject": "Motorcycle Repair",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "BIOL M9005",
+   "mid_today": "BIOL M9005",
+   "title": "Beekeeping Basics and Bee Products",
+   "filed_under": "Biological Sciences",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Agricultural Production"
+   ],
+   "confidence": 66,
+   "reason": "Keeping bees and their products",
+   "sweep": {
+    "subject": "Agriculture",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "BIOL M1007",
+   "mid_today": "BIOL M1007",
+   "title": "Marin County Agriculture",
+   "filed_under": "Biological Sciences",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Agriculture"
+   ],
+   "confidence": 57,
+   "reason": "County agriculture, taught by biology and environmental studies",
+   "sweep": {
+    "subject": "Agriculture",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "BIOL M1251",
+   "mid_today": "BIOL M1251",
+   "title": "Soil Science and Management",
+   "filed_under": "Biological Sciences",
+   "members": 5,
+   "call": "move",
+   "subject": [
+    "Agriculture"
+   ],
+   "confidence": 74,
+   "reason": "Soil management in farm and horticulture programs",
+   "sweep": {
+    "subject": "Agriculture",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "BIOL M1234",
+   "mid_today": "BIOL M1234",
+   "title": "Medical Terminology 2",
+   "filed_under": "Biological Sciences",
+   "members": 4,
+   "call": "move",
+   "subject": [
+    "Health Information Technology"
+   ],
+   "confidence": 58,
+   "reason": "Medical language; the four colleges file it four ways",
+   "sweep": {
+    "subject": "Health Care Ancillaries",
+    "confidence": 55
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "BUSI M9036",
+   "mid_today": "BUSI M9036",
+   "title": "Antique Furniture 1",
+   "filed_under": "Business",
+   "members": 2,
+   "call": "stay",
+   "subject": [
+    "Business"
+   ],
+   "confidence": 42,
+   "reason": "Title only; it could be dealing in antiques or restoring them",
+   "sweep": {
+    "subject": "Furniture Making",
+    "confidence": 45
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "BUSI M1276",
+   "mid_today": "BUSI M1276",
+   "title": "Medical Interpretation and Translation-Spanish English",
+   "filed_under": "Business",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Court Interpreting"
+   ],
+   "confidence": 45,
+   "reason": "Interpreting skills, though medical; no closer subject on the list",
+   "sweep": {
+    "subject": "Court Interpreting",
+    "confidence": 50
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "BUSI M9137",
+   "mid_today": "BUSI M9137",
+   "title": "Revitalize Your Tired Furnitur",
+   "filed_under": "Business",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Furniture Making"
+   ],
+   "confidence": 58,
+   "reason": "Refinishing furniture, by title only",
+   "sweep": {
+    "subject": "Furniture Making",
+    "confidence": 50
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "BUSI M9007",
+   "mid_today": "BUSI M9007",
+   "title": "Med/Term Health Prof 2",
+   "filed_under": "Business",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Health Care Ancillaries"
+   ],
+   "confidence": 68,
+   "reason": "Medical terms for health jobs; no description on file",
+   "sweep": {
+    "subject": "Health Care Ancillaries",
+    "confidence": 50
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "BUSI M9139",
+   "mid_today": "BUSI M9139",
+   "title": "Medical Term for Hlthcare Prof",
+   "filed_under": "Business",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Health Care Ancillaries"
+   ],
+   "confidence": 70,
+   "reason": "Medical terms for health jobs; no description on file",
+   "sweep": {
+    "subject": "Health Care Ancillaries",
+    "confidence": 50
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "BUSI M1266",
+   "mid_today": "BUSI M1266",
+   "title": "Introduction to Learning Disabilities",
+   "filed_under": "Business",
+   "members": 4,
+   "call": "move",
+   "subject": [
+    "Learning Disabilities: Disabled Student Programs and Services"
+   ],
+   "confidence": 76,
+   "reason": "Learning disabilities, mostly in support programs",
+   "sweep": {
+    "subject": "Learning Disabilities: Specialist",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "BUSI M1475",
+   "mid_today": "BUSI M1475",
+   "title": "Shorthand Speed Building and Transcription",
+   "filed_under": "Business",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Office Technologies"
+   ],
+   "confidence": 66,
+   "reason": "Shorthand and transcription for office work; could be court reporting",
+   "sweep": {
+    "subject": "Court Reporting",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "CARP M1008",
+   "mid_today": "CARP M1008",
+   "title": "Standard First Aid",
+   "filed_under": "Carpentry",
+   "members": 4,
+   "call": "move",
+   "subject": [
+    "Health"
+   ],
+   "confidence": 60,
+   "reason": "First aid, taught to several building trades",
+   "sweep": {
+    "subject": "Health",
+    "confidence": 55
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "CDEV M1196",
+   "mid_today": "CDEV M1196",
+   "title": "Educational Psychology",
+   "filed_under": "Child Development/Early Childhood Education",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Education"
+   ],
+   "confidence": 62,
+   "reason": "Learning theory for schools; psychology is also fair",
+   "sweep": {
+    "subject": "Psychology",
+    "confidence": 55
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "MUSC M1360",
+   "mid_today": "MUSC M1360",
+   "title": "History of Hip Hop",
+   "filed_under": "Commercial Music",
+   "members": 2,
+   "call": "stay",
+   "subject": [
+    "Commercial Music"
+   ],
+   "confidence": 62,
+   "reason": "Antelope Valley's looks at the hip hop industry; Music is close",
+   "sweep": {
+    "subject": "Music",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "COMM M9002",
+   "mid_today": "COMM M9002",
+   "title": "Content Management Basics",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Computer Information Systems"
+   ],
+   "confidence": 66,
+   "reason": "Building websites with content software",
+   "sweep": {
+    "subject": "Computer Information Systems",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "COMM M9005",
+   "mid_today": "COMM M9005",
+   "title": "Content Management Systems 1",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Computer Information Systems"
+   ],
+   "confidence": 70,
+   "reason": "Content management systems",
+   "sweep": {
+    "subject": "Computer Information Systems",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "COMM M9006",
+   "mid_today": "COMM M9006",
+   "title": "Content Management Systems 2",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Computer Information Systems"
+   ],
+   "confidence": 74,
+   "reason": "Customizing website software",
+   "sweep": {
+    "subject": "Computer Information Systems",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "COMM M9007",
+   "mid_today": "COMM M9007",
+   "title": "Web Site Creation",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Computer Information Systems"
+   ],
+   "confidence": 74,
+   "reason": "Building web pages with HTML",
+   "sweep": {
+    "subject": "Computer Information Systems",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "COMM M9016",
+   "mid_today": "COMM M9016",
+   "title": "Modern Web Development Tools",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Computer Information Systems"
+   ],
+   "confidence": 74,
+   "reason": "Web development tools",
+   "sweep": {
+    "subject": "Computer Information Systems",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "COMM M9022",
+   "mid_today": "COMM M9022",
+   "title": "Virtual Reality",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Multimedia"
+   ],
+   "confidence": 58,
+   "reason": "Virtual reality, by title only",
+   "sweep": {
+    "subject": "Multimedia",
+    "confidence": 55
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "COMM M1105",
+   "mid_today": "COMM M1105",
+   "title": "Speech-Language-Hearing Assistance",
+   "filed_under": "Communication Studies",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Speech Language Pathology: Disabled Student Programs and Services"
+   ],
+   "confidence": 68,
+   "reason": "Individual speech help for students",
+   "sweep": {
+    "subject": "Speech Language Pathology",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "COMM M1106",
+   "mid_today": "COMM M1106",
+   "title": "Beg Cmptr Spch Lang/Cog Skills",
+   "filed_under": "Communication Studies",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Speech Language Pathology: Disabled Student Programs and Services"
+   ],
+   "confidence": 62,
+   "reason": "Computer practice for speech and thinking skills; title only",
+   "sweep": {
+    "subject": "Speech Language Pathology: Disabled Student Programs and Services",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "ITIS M1272",
+   "mid_today": "ITIS M1272",
+   "title": "Introduction to Programmable Logic Controllers",
+   "filed_under": "Computer Information Systems",
+   "members": 5,
+   "call": "move",
+   "subject": [
+    "Electromechanical Technology"
+   ],
+   "confidence": 62,
+   "reason": "Industrial control devices; five colleges, five departments",
+   "sweep": {
+    "subject": "Electromechanical Technology",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "ITIS M1605",
+   "mid_today": "ITIS M1605",
+   "title": "Electronic Systems Measurement and Troubleshooting",
+   "filed_under": "Computer Information Systems",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Electronics"
+   ],
+   "confidence": 82,
+   "reason": "Electronic measuring and testing",
+   "sweep": {
+    "subject": "Electronic Technology",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "ITIS M1136",
+   "mid_today": "ITIS M1136",
+   "title": "Digital Audio Production",
+   "filed_under": "Computer Information Systems",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Media Production"
+   ],
+   "confidence": 58,
+   "reason": "Audio production for several media",
+   "sweep": {
+    "subject": "Commercial Music",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "ITIS M1595",
+   "mid_today": "ITIS M1595",
+   "title": "Intermediate Robotics and Embedded System Design",
+   "filed_under": "Computer Information Systems",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Robotics"
+   ],
+   "confidence": 52,
+   "reason": "Robotics and embedded systems; computer science is also fair",
+   "sweep": {
+    "subject": "Robotics",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "ITIS M1608",
+   "mid_today": "ITIS M1608",
+   "title": "Introduction to Fiber Optics",
+   "filed_under": "Computer Information Systems",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Telecommunication Technology"
+   ],
+   "confidence": 74,
+   "reason": "Fiber optic cable and networks",
+   "sweep": {
+    "subject": "Telecommunication Technology",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "ITIS M1552",
+   "mid_today": "ITIS M1552",
+   "title": "Drone and Autonomous Device Coordination and Behavior",
+   "filed_under": "Computer Information Systems",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Uncrewed Aircraft System (UAS) Technology"
+   ],
+   "confidence": 72,
+   "reason": "Programming drones, in a drone degree",
+   "sweep": {
+    "subject": "Uncrewed Aircraft System (UAS) Technology",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "COMP M1074",
+   "mid_today": "COMP M1074",
+   "title": "Digital Video Post-Production",
+   "filed_under": "Computer Science",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Film and Media Studies"
+   ],
+   "confidence": 74,
+   "reason": "Video editing",
+   "sweep": {
+    "subject": "Media Production",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "CNSM M1020",
+   "mid_today": "CNSM M1020",
+   "title": "Steam Plant Operation 2",
+   "filed_under": "Construction Management",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Industrial Maintenance"
+   ],
+   "confidence": 62,
+   "reason": "Running steam plant equipment",
+   "sweep": {
+    "subject": "Steamfitting",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "CNSM M1027",
+   "mid_today": "CNSM M1027",
+   "title": "Industrial Electronics I for Apprentices",
+   "filed_under": "Construction Management",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Industrial Maintenance"
+   ],
+   "confidence": 58,
+   "reason": "Industrial controls; the two titles differ",
+   "sweep": {
+    "subject": "Electronic Technology",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "CNST M1106",
+   "mid_today": "CNST M1106",
+   "title": "Mine Safety & Health Admin.-New Miner Qual. Studies-Journeyman",
+   "filed_under": "Construction Technology",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Industrial Safety"
+   ],
+   "confidence": 74,
+   "reason": "Mine safety training",
+   "sweep": {
+    "subject": "Mining and Metallurgy",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "COUN M9001",
+   "mid_today": "COUN M9001",
+   "title": "Addiction and Substance Abuse 1",
+   "filed_under": "Counseling",
+   "members": 2,
+   "call": "stay",
+   "subject": [
+    "Counseling"
+   ],
+   "confidence": 56,
+   "reason": "Personal learning about addiction in a life skills program, not job training",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "COUN M9002",
+   "mid_today": "COUN M9002",
+   "title": "Addiction and Substance Abuse 2",
+   "filed_under": "Counseling",
+   "members": 2,
+   "call": "stay",
+   "subject": [
+    "Counseling"
+   ],
+   "confidence": 54,
+   "reason": "Personal learning about addiction, one for older adults, not job training",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "COUN M9017",
+   "mid_today": "COUN M9017",
+   "title": "Community Mental Health Preparation 1",
+   "filed_under": "Counseling",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Counseling: Mental Health"
+   ],
+   "confidence": 60,
+   "reason": "Training for community mental health work",
+   "sweep": {
+    "subject": "Counseling: Mental Health",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "COUN M9018",
+   "mid_today": "COUN M9018",
+   "title": "Community Mental Health Preparation 2",
+   "filed_under": "Counseling",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Counseling: Mental Health"
+   ],
+   "confidence": 60,
+   "reason": "Training for community mental health work",
+   "sweep": {
+    "subject": "Counseling: Mental Health",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "COUN M9008",
+   "mid_today": "COUN M9008",
+   "title": "Ombudsmanship/Long-Term Care",
+   "filed_under": "Counseling",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Gerontology"
+   ],
+   "confidence": 60,
+   "reason": "Advocating for people in long-term care; title only",
+   "sweep": {
+    "subject": "Gerontology",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "COUN M9016",
+   "mid_today": "COUN M9016",
+   "title": "Comm with Deaf",
+   "filed_under": "Counseling",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Sign Language, American"
+   ],
+   "confidence": 66,
+   "reason": "Communicating with deaf people; title only",
+   "sweep": {
+    "subject": "Sign Language, American",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "CULN M1069",
+   "mid_today": "CULN M1069",
+   "title": "Dietary Health Care",
+   "filed_under": "Culinary Arts/Food Technology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Nutritional Science/Dietetics"
+   ],
+   "confidence": 80,
+   "reason": "Running a health facility's dietary department",
+   "sweep": {
+    "subject": "Dietetic Technician",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "ECON M1033",
+   "mid_today": "ECON M1033",
+   "title": "Intro to Statistics",
+   "filed_under": "Economics",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Mathematics"
+   ],
+   "confidence": 72,
+   "reason": "Statistics, cross-listed in economics, psychology and sociology",
+   "sweep": {
+    "subject": "Mathematics",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "EDUC M9043",
+   "mid_today": "EDUC M9043",
+   "title": "Ocean Lifeguard Academy Orientation",
+   "filed_under": "Education",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Public Safety"
+   ],
+   "confidence": 64,
+   "reason": "Ocean lifeguard academy",
+   "sweep": {
+    "subject": "Public Safety",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "EDUC M9049",
+   "mid_today": "EDUC M9049",
+   "title": "Annual Ocean Lifeguard Recertification/Inservice - Professional",
+   "filed_under": "Education",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Public Safety"
+   ],
+   "confidence": 64,
+   "reason": "Ocean lifeguard recertification",
+   "sweep": {
+    "subject": "Public Safety",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "EDUC M1054",
+   "mid_today": "EDUC M1054",
+   "title": "Outdoor & Adventure Activities",
+   "filed_under": "Education",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Recreation Administration"
+   ],
+   "confidence": 90,
+   "reason": "Outdoor recreation in a recreation department",
+   "sweep": {
+    "subject": "Kinesiology",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "EDUC M1059",
+   "mid_today": "EDUC M1059",
+   "title": "AMGA Climbing Wall Instructor",
+   "filed_under": "Education",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Recreation Administration"
+   ],
+   "confidence": 78,
+   "reason": "Climbing instructor training in outdoor recreation",
+   "sweep": {
+    "subject": "Kinesiology",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "ELEC M9059",
+   "mid_today": "ELEC M9059",
+   "title": "Job Planning for Painting/Coating/Decorating Trades",
+   "filed_under": "Electricity",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Construction Technology"
+   ],
+   "confidence": 72,
+   "reason": "Painting trade apprenticeship; the list has no painting subject",
+   "sweep": {
+    "subject": "Construction Technology",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "ELEC M9060",
+   "mid_today": "ELEC M9060",
+   "title": "Detailing for Reinforcing Iron",
+   "filed_under": "Electricity",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Construction Technology"
+   ],
+   "confidence": 66,
+   "reason": "Reinforcing iron apprenticeship; the list has no ironworking subject",
+   "sweep": {
+    "subject": "Construction Technology",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "ELEC M9018",
+   "mid_today": "ELEC M9018",
+   "title": "Bloodborne Pathogens",
+   "filed_under": "Electricity",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Industrial Safety"
+   ],
+   "confidence": 66,
+   "reason": "Required workplace safety training; health is also fair",
+   "sweep": {
+    "subject": "Health and Safety: Noncredit",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "EMST M1078",
+   "mid_today": "EMST M1078",
+   "title": "Hazardous Material Response Technician 170",
+   "filed_under": "Emergency Medical Technologies",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Environmental Technologies"
+   ],
+   "confidence": 62,
+   "reason": "Hazardous material response apprenticeship; fire technology is also fair",
+   "sweep": {
+    "subject": "Fire Technology",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "ENGR M1065",
+   "mid_today": "ENGR M1065",
+   "title": "Intermediate Robotic Programming",
+   "filed_under": "Engineering",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Robotics"
+   ],
+   "confidence": 62,
+   "reason": "Half programs robots, half is robotic welding",
+   "sweep": {
+    "subject": "Welding",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "ENGL M1095",
+   "mid_today": "ENGL M1095",
+   "title": "Computer Augmented Design Techniques 1",
+   "filed_under": "English",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Drafting/CADD"
+   ],
+   "confidence": 68,
+   "reason": "Computer drafting by title; ENG GEN is engineering, not English",
+   "sweep": {
+    "subject": "Drafting/CADD",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "ETHS M1238",
+   "mid_today": "ETHS M1238",
+   "title": "Introduction to Sustainability",
+   "filed_under": "Ethnic Studies",
+   "members": 5,
+   "call": "move",
+   "subject": [
+    "Ecology"
+   ],
+   "confidence": 50,
+   "reason": "Sustainability is clearly not ethnic studies, but no subject on the list fits it well",
+   "sweep": {
+    "subject": "Environmental Technologies",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "FCSH M9022",
+   "mid_today": "FCSH M9022",
+   "title": "Air Brush Your Creative Design",
+   "filed_under": "Family and Consumer Studies/ Home Economics",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Art"
+   ],
+   "confidence": 66,
+   "reason": "Airbrush; title only",
+   "sweep": {
+    "subject": "Art",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "FCSH M1016",
+   "mid_today": "FCSH M1016",
+   "title": "Dietary Hlth Serv Clinical Exp",
+   "filed_under": "Family and Consumer Studies/ Home Economics",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Nutritional Science/Dietetics"
+   ],
+   "confidence": 77,
+   "reason": "Clinical practice in dietary services; title only",
+   "sweep": {
+    "subject": "Dietetic Technician",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "FCSH M9050",
+   "mid_today": "FCSH M9050",
+   "title": "Ikebana Design",
+   "filed_under": "Family and Consumer Studies/ Home Economics",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Ornamental Horticulture"
+   ],
+   "confidence": 74,
+   "reason": "Flower arranging; title only",
+   "sweep": {
+    "subject": "Ornamental Horticulture",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "INDT M1137",
+   "mid_today": "INDT M1137",
+   "title": "CompTIA Security+ Computer Hardware Systems",
+   "filed_under": "Industrial Technology",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Computer Service Technology"
+   ],
+   "confidence": 78,
+   "reason": "Computer technician certifications",
+   "sweep": {
+    "subject": "Computer Information Systems",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "INDT M1056",
+   "mid_today": "INDT M1056",
+   "title": "Introduction to Programming Concepts and Methodologies for Engineers",
+   "filed_under": "Industrial Technology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Engineering"
+   ],
+   "confidence": 88,
+   "reason": "Programming for engineers",
+   "sweep": {
+    "subject": "Computer Science",
+    "confidence": 62
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "INDT M1091",
+   "mid_today": "INDT M1091",
+   "title": "Gender, Race, Sexuality and the Law",
+   "filed_under": "Industrial Technology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Women’s Studies"
+   ],
+   "confidence": 72,
+   "reason": "Gender and the law; political science is the cross-listing",
+   "sweep": {
+    "subject": "Law",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "EDTC M1002",
+   "mid_today": "EDTC M1002",
+   "title": "Adobe Illustrator Overview",
+   "filed_under": "Instructional Design/Technology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Graphic Arts"
+   ],
+   "confidence": 74,
+   "reason": "Illustrator and Photoshop",
+   "sweep": {
+    "subject": "Graphic Arts",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "INTD M1034",
+   "mid_today": "INTD M1034",
+   "title": "Introduction to Textiles",
+   "filed_under": "Interior Design",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Fashion and Related Technologies"
+   ],
+   "confidence": 58,
+   "reason": "Textiles for both clothing and home; two of the three are interior design courses",
+   "sweep": {
+    "subject": "Fashion and Related Technologies",
+    "confidence": 72
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "MGMT M1003",
+   "mid_today": "MGMT M1003",
+   "title": "Fuel Your Body for Success: The Link Between Food, Quality Sleep, and Success",
+   "filed_under": "Management",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Nutritional Science/Dietetics"
+   ],
+   "confidence": 72,
+   "reason": "Eating and sleep, cross-listed with nutrition",
+   "sweep": {
+    "subject": "Health",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "MULT M9026",
+   "mid_today": "MULT M9026",
+   "title": "How to Use a Palm Os Pda",
+   "filed_under": "Multimedia",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Computer Information Systems"
+   ],
+   "confidence": 66,
+   "reason": "Using a handheld organizer; title only",
+   "sweep": {
+    "subject": "Computer Information Systems",
+    "confidence": 55
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "MUSI M1081",
+   "mid_today": "MUSI M1081",
+   "title": "Thea 290 F",
+   "filed_under": "Music",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Drama/Theater Arts"
+   ],
+   "confidence": 56,
+   "reason": "Shell cross-listed in music and theater; the only description is theater's",
+   "sweep": {
+    "subject": "Drama/Theater Arts",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "PHSC M1003",
+   "mid_today": "PHSC M1003",
+   "title": "Astronomy the Solar System",
+   "filed_under": "Physical Sciences",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Astronomy"
+   ],
+   "confidence": 93,
+   "reason": "Astronomy of the solar system",
+   "sweep": {
+    "subject": "Physics/Astronomy",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "PUBS M1021",
+   "mid_today": "PUBS M1021",
+   "title": "Vietnamese Consecutive Interpreting 2",
+   "filed_under": "Public Safety",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Court Interpreting"
+   ],
+   "confidence": 66,
+   "reason": "Interpreter training",
+   "sweep": {
+    "subject": "Court Interpreting",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "PUBS M1027",
+   "mid_today": "PUBS M1027",
+   "title": "Spanish Translation of Specialty Areas",
+   "filed_under": "Public Safety",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Court Interpreting"
+   ],
+   "confidence": 58,
+   "reason": "Translation training; foreign languages is also fair",
+   "sweep": {
+    "subject": "Court Interpreting",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "PUBS M1034",
+   "mid_today": "PUBS M1034",
+   "title": "Interpreting for Pediatric Genetic Disorders",
+   "filed_under": "Public Safety",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Court Interpreting"
+   ],
+   "confidence": 50,
+   "reason": "Health care interpreting; no closer subject on the list",
+   "sweep": {
+    "subject": "Court Interpreting",
+    "confidence": 72
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "PUBS M1037",
+   "mid_today": "PUBS M1037",
+   "title": "Spanish Reading and Writing for Interpreters and Translators",
+   "filed_under": "Public Safety",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Court Interpreting"
+   ],
+   "confidence": 58,
+   "reason": "Reading and writing for interpreters",
+   "sweep": {
+    "subject": "Court Interpreting",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "PUBS M9001",
+   "mid_today": "PUBS M9001",
+   "title": "Braille Transcribing: Advanced Symbols and Formatting Manuscripts",
+   "filed_under": "Public Safety",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Disabled Student Programs and Services: Noncredit"
+   ],
+   "confidence": 42,
+   "reason": "Braille transcribing; no subject on the list fits well",
+   "sweep": {
+    "subject": "Specialized Instruction: Vocational Noncredit",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "PUBS M9002",
+   "mid_today": "PUBS M9002",
+   "title": "Braille Transcribing: Basic Rules",
+   "filed_under": "Public Safety",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Disabled Student Programs and Services: Noncredit"
+   ],
+   "confidence": 42,
+   "reason": "Braille transcribing; no subject on the list fits well",
+   "sweep": {
+    "subject": "Specialized Instruction: Vocational Noncredit",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "PUBS M9003",
+   "mid_today": "PUBS M9003",
+   "title": "Braille Transcribing - Formatting Contracted Unified English Braille",
+   "filed_under": "Public Safety",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Disabled Student Programs and Services: Noncredit"
+   ],
+   "confidence": 42,
+   "reason": "Braille transcribing; no subject on the list fits well",
+   "sweep": {
+    "subject": "Specialized Instruction: Vocational Noncredit",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "PUBS M9005",
+   "mid_today": "PUBS M9005",
+   "title": "Braille Transcribing: Reading and Writing Contractions",
+   "filed_under": "Public Safety",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Disabled Student Programs and Services: Noncredit"
+   ],
+   "confidence": 42,
+   "reason": "Braille transcribing; no subject on the list fits well",
+   "sweep": {
+    "subject": "Specialized Instruction: Vocational Noncredit",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "PUBS M9007",
+   "mid_today": "PUBS M9007",
+   "title": "Introduction to Diné Language and Culture for the Workplace",
+   "filed_under": "Public Safety",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Foreign Languages"
+   ],
+   "confidence": 76,
+   "reason": "Navajo language",
+   "sweep": {
+    "subject": "Native American/American Indian Studies",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "READ M1022",
+   "mid_today": "READ M1022",
+   "title": "Read Math Intro to Calculus",
+   "filed_under": "Reading",
+   "members": 0,
+   "call": "stay",
+   "subject": [
+    "Reading"
+   ],
+   "confidence": 78,
+   "reason": "Teaches reading strategies, using math textbooks",
+   "sweep": {
+    "subject": "Mathematics",
+    "confidence": 55
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "SLNA M1087",
+   "mid_today": "SLNA M1087",
+   "title": "Intensive University Preparation - Academic Reading 1",
+   "filed_under": "Sign Language, American",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "English"
+   ],
+   "confidence": 58,
+   "reason": "Academic reading and writing for deaf students; title only",
+   "sweep": {
+    "subject": "Reading",
+    "confidence": 72
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "SLNA M1092",
+   "mid_today": "SLNA M1092",
+   "title": "Intensive University Preparation - Academic Reading 2",
+   "filed_under": "Sign Language, American",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "English"
+   ],
+   "confidence": 58,
+   "reason": "Academic reading and writing for deaf students; title only",
+   "sweep": {
+    "subject": "Reading",
+    "confidence": 72
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "SOCI M9001",
+   "mid_today": "SOCI M9001",
+   "title": "Statistics EDGE",
+   "filed_under": "Sociology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Mathematics"
+   ],
+   "confidence": 74,
+   "reason": "Preparing for college statistics",
+   "sweep": {
+    "subject": "Mathematics",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "SOCI M1064",
+   "mid_today": "SOCI M1064",
+   "title": "Introduction to Research Methods",
+   "filed_under": "Sociology",
+   "members": 11,
+   "call": "stay",
+   "subject": [
+    "Sociology"
+   ],
+   "confidence": 66,
+   "reason": "Social science research methods; six colleges, five departments",
+   "sweep": {
+    "subject": "Anthropology",
+    "confidence": 68
+   },
+   "cobix": null
+  },
+  {
+   "group": "look",
+   "mid_flagged": "THES M1009",
+   "mid_today": "THES M1009",
+   "title": "Television Drama Production",
+   "filed_under": "Stagecraft",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Broadcasting Technology"
+   ],
+   "confidence": 74,
+   "reason": "Producing drama for television",
+   "sweep": {
+    "subject": "Broadcasting Technology",
+    "confidence": 62
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "ASTR M1051",
+   "mid_today": "ASTR M1051",
+   "title": "Field Exploration: California Coastal Mountains",
+   "filed_under": "Astronomy",
+   "members": 0,
+   "call": "split",
+   "subject": [
+    "Astronomy",
+    "Earth Science"
+   ],
+   "confidence": 88,
+   "reason": "Cabrillo's is astronomy; Grossmont's is coastal geology",
+   "sweep": {
+    "subject": "Earth Science",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "AUTO M1260",
+   "mid_today": "AUTO M1260",
+   "title": "MIG Welding for Auto Collision Repair - Repairing Welds",
+   "filed_under": "Automotive Technology",
+   "members": 0,
+   "call": "split",
+   "subject": [
+    "Auto Body Technology",
+    "Welding"
+   ],
+   "confidence": 72,
+   "reason": "The collision repair courses are auto body; two are general MIG welding",
+   "sweep": {
+    "subject": "Auto Body Technology",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "AUTO M1304",
+   "mid_today": "AUTO M1304",
+   "title": "IS: Construct Tech",
+   "filed_under": "Automotive Technology",
+   "members": 0,
+   "call": "split",
+   "subject": [
+    "Automotive Technology",
+    "Construction Technology"
+   ],
+   "confidence": 86,
+   "reason": "Two independent study shells in two trades",
+   "sweep": {
+    "subject": "Construction Technology",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "AUTO M1206",
+   "mid_today": "AUTO M1206",
+   "title": "Occupational Safety and Health",
+   "filed_under": "Automotive Technology",
+   "members": 2,
+   "call": "split",
+   "subject": [
+    "Industrial Safety",
+    "Dental Technology"
+   ],
+   "confidence": 76,
+   "reason": "Two teach workplace safety; Santa Rosa's is dental office safety",
+   "sweep": {
+    "subject": "Industrial Safety",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "AVIA M1045",
+   "mid_today": "AVIA M1045",
+   "title": "Remote Pilot Ground School",
+   "filed_under": "Aviation",
+   "members": 5,
+   "call": "split",
+   "subject": [
+    "Uncrewed Aircraft System (UAS) Technology",
+    "Aviation"
+   ],
+   "confidence": 82,
+   "reason": "Eleven are drone pilot courses; Reedley 101 and one primary pilot course are airplane ground school",
+   "sweep": {
+    "subject": "Uncrewed Aircraft System (UAS) Technology",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "BIOL M1268",
+   "mid_today": "BIOL M1268",
+   "title": "Dental Anatomy and Vital Signs",
+   "filed_under": "Biological Sciences",
+   "members": 0,
+   "call": "split",
+   "subject": [
+    "Dental Technology",
+    "Health Care Ancillaries"
+   ],
+   "confidence": 86,
+   "reason": "One is dental anatomy, one is CPR and vital signs",
+   "sweep": {
+    "subject": "Dental Technology",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "CHEM M1093",
+   "mid_today": "CHEM M1093",
+   "title": "Ieat: Survey Course of Culinary Arts in the Food Sciences",
+   "filed_under": "Chemistry",
+   "members": 0,
+   "call": "split",
+   "subject": [
+    "Chemistry",
+    "Culinary Arts/Food Technology"
+   ],
+   "confidence": 82,
+   "reason": "One is food chemistry, one is cooking",
+   "sweep": {
+    "subject": "Culinary Arts/Food Technology",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "CHEM M1089",
+   "mid_today": "CHEM M1089",
+   "title": "Problem Solving and Technology for Physics 143",
+   "filed_under": "Chemistry",
+   "members": 0,
+   "call": "split",
+   "subject": [
+    "Chemistry",
+    "Physics/Astronomy"
+   ],
+   "confidence": 89,
+   "reason": "Two support chemistry; Modesto's supports physics",
+   "sweep": {
+    "subject": "Physics/Astronomy",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "CDEV M9029",
+   "mid_today": "CDEV M9029",
+   "title": "Observation Made Easy",
+   "filed_under": "Child Development/Early Childhood Education",
+   "members": 2,
+   "call": "split",
+   "subject": [
+    "Child Development/Early Childhood Education",
+    "Art",
+    "Culinary Arts/Food Technology"
+   ],
+   "confidence": 92,
+   "reason": "Joined by the words Made Easy: child observation, cartooning and cooking",
+   "sweep": {
+    "subject": "Culinary Arts/Food Technology",
+    "confidence": 50
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "CNSM M1087",
+   "mid_today": "CNSM M1087",
+   "title": "Advanced Compressor and Motor Theory",
+   "filed_under": "Construction Management",
+   "members": 0,
+   "call": "split",
+   "subject": [
+    "Air Conditioning, Refrigeration, Heating",
+    "Industrial Maintenance"
+   ],
+   "confidence": 74,
+   "reason": "One is refrigeration compressors, one industrial compressors",
+   "sweep": {
+    "subject": "Air Conditioning, Refrigeration, Heating",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "COUN M1190",
+   "mid_today": "COUN M1190",
+   "title": "Counseling of Residential Treatment Clients",
+   "filed_under": "Counseling",
+   "members": 0,
+   "call": "split",
+   "subject": [
+    "Counseling",
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 58,
+   "reason": "Moreno Valley 37 is disability counseling; 47 is residential treatment, not clearly addiction",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "DANC M1174",
+   "mid_today": "DANC M1174",
+   "title": "Stage Costuming for Dance",
+   "filed_under": "Dance",
+   "members": 2,
+   "call": "split",
+   "subject": [
+    "Dance",
+    "Stagecraft"
+   ],
+   "confidence": 82,
+   "reason": "San Diego's is costuming for dance; the other four are theater costuming",
+   "sweep": {
+    "subject": "Drama/Theater Arts",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "DIES M1029",
+   "mid_today": "DIES M1029",
+   "title": "Construction Systems - Introduction to Low Voltage Building Systems 1",
+   "filed_under": "Diesel Mechanics",
+   "members": 0,
+   "call": "split",
+   "subject": [
+    "Diesel Mechanics",
+    "Automotive Technology",
+    "Electricity"
+   ],
+   "confidence": 88,
+   "reason": "High voltage vehicles mixed with low voltage building wiring",
+   "sweep": {
+    "subject": "Construction Technology",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "ENGR M1089",
+   "mid_today": "ENGR M1089",
+   "title": "Medical Gas and Vacuum Systems",
+   "filed_under": "Engineering",
+   "members": 0,
+   "call": "split",
+   "subject": [
+    "Engineering",
+    "Plumbing"
+   ],
+   "confidence": 88,
+   "reason": "One is laboratory vacuum theory, one is medical gas piping",
+   "sweep": {
+    "subject": "Plumbing",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "ETHS M1016",
+   "mid_today": "ETHS M1016",
+   "title": "Asian American History to 1945",
+   "filed_under": "Ethnic Studies",
+   "members": 2,
+   "call": "split",
+   "subject": [
+    "Asian American Studies",
+    "History"
+   ],
+   "confidence": 90,
+   "reason": "Five are Asian American history; two are general U.S. history since 1945",
+   "sweep": {
+    "subject": "History",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "ETHS M1012",
+   "mid_today": "ETHS M1012",
+   "title": "Honors Chicano History to 1877",
+   "filed_under": "Ethnic Studies",
+   "members": 2,
+   "call": "split",
+   "subject": [
+    "Chicano Studies",
+    "African American Studies",
+    "History"
+   ],
+   "confidence": 89,
+   "reason": "Chicano history, African American history and one general U.S. history course",
+   "sweep": {
+    "subject": "History",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "HLTH M1219",
+   "mid_today": "HLTH M1219",
+   "title": "Integrative Study in Radiography",
+   "filed_under": "Health",
+   "members": 0,
+   "call": "split",
+   "subject": [
+    "Diagnostic Medical Technology",
+    "Radiological Technology"
+   ],
+   "confidence": 87,
+   "reason": "One is ultrasound, one is X-ray",
+   "sweep": {
+    "subject": "Radiological Technology",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "HLTH M1113",
+   "mid_today": "HLTH M1113",
+   "title": "Orthopedic Exercise and Rehabilitation",
+   "filed_under": "Health",
+   "members": 2,
+   "call": "split",
+   "subject": [
+    "Physical Therapy Assisting",
+    "Occupational Therapy Assisting"
+   ],
+   "confidence": 85,
+   "reason": "Three are physical therapy; Grossmont's is occupational therapy",
+   "sweep": {
+    "subject": "Occupational Therapy Assisting",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "HTEC M1015",
+   "mid_today": "HTEC M1015",
+   "title": "Medical Asepsis and Surgical Procedures",
+   "filed_under": "Health Care Ancillaries",
+   "members": 4,
+   "call": "split",
+   "subject": [
+    "Health Care Ancillaries",
+    "Nursing"
+   ],
+   "confidence": 89,
+   "reason": "Four are medical assisting; two are nursing",
+   "sweep": {
+    "subject": "Nursing",
+    "confidence": 78
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "HTEC M1072",
+   "mid_today": "HTEC M1072",
+   "title": "Physical Examination Procedures",
+   "filed_under": "Health Care Ancillaries",
+   "members": 3,
+   "call": "split",
+   "subject": [
+    "Health Care Ancillaries",
+    "Respiratory Technologies"
+   ],
+   "confidence": 88,
+   "reason": "Three are medical assisting; one is respiratory care",
+   "sweep": {
+    "subject": "Respiratory Technologies",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "HEIT M1053",
+   "mid_today": "HEIT M1053",
+   "title": "EMS Leadership and Continuous Quality Improvement",
+   "filed_under": "Health Information Technology",
+   "members": 0,
+   "call": "split",
+   "subject": [
+    "Emergency Medical Technologies",
+    "Health Information Technology",
+    "Respiratory Technologies"
+   ],
+   "confidence": 82,
+   "reason": "Joined by quality improvement across three health fields",
+   "sweep": {
+    "subject": "Emergency Medical Technologies",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "INDT M1014",
+   "mid_today": "INDT M1014",
+   "title": "Advanced Hydraulics",
+   "filed_under": "Industrial Technology",
+   "members": 2,
+   "call": "split",
+   "subject": [
+    "Industrial Technology",
+    "Heavy Duty Equipment Mechanics",
+    "Aeronautics",
+    "Diesel Mechanics"
+   ],
+   "confidence": 74,
+   "reason": "Hydraulics for heavy equipment, aircraft and general industry",
+   "sweep": {
+    "subject": "Aviation",
+    "confidence": 72
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "IDST M9324",
+   "mid_today": "IDST M9324",
+   "title": "Advanced Instrumental Music",
+   "filed_under": "Interdisciplinary Studies",
+   "members": 0,
+   "call": "split",
+   "subject": [
+    "Developmental Disabilities: Disabled Students Programs and Services",
+    "Music"
+   ],
+   "confidence": 78,
+   "reason": "One is for students with developmental delays; one trains professional musicians",
+   "sweep": {
+    "subject": "Music",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "JOUR M1095",
+   "mid_today": "JOUR M1095",
+   "title": "3D Animation: Introduction to Virtual Reality",
+   "filed_under": "Journalism",
+   "members": 0,
+   "call": "split",
+   "subject": [
+    "Journalism",
+    "Multimedia"
+   ],
+   "confidence": 80,
+   "reason": "One is reporting in virtual reality; one is 3D animation",
+   "sweep": {
+    "subject": "Multimedia",
+    "confidence": 72
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "MANU M1048",
+   "mid_today": "MANU M1048",
+   "title": "Hydraulic and Pneumatic Systems",
+   "filed_under": "Manufacturing Technology",
+   "members": 4,
+   "call": "split",
+   "subject": [
+    "Manufacturing Technology",
+    "Diesel Mechanics"
+   ],
+   "confidence": 72,
+   "reason": "Three Los Angeles Trade-Tech courses are rail vehicle repair; the rest is industrial fluid power",
+   "sweep": {
+    "subject": "Transportation",
+    "confidence": 50
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "PLMB M1034",
+   "mid_today": "PLMB M1034",
+   "title": "Welding Industry Project Planning and Estimation",
+   "filed_under": "Plumbing",
+   "members": 0,
+   "call": "split",
+   "subject": [
+    "Plumbing",
+    "Welding"
+   ],
+   "confidence": 64,
+   "reason": "One estimates plumbing jobs, one plans welded pipe work",
+   "sweep": {
+    "subject": "Welding",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "PSYC M1119",
+   "mid_today": "PSYC M1119",
+   "title": "Special Populations",
+   "filed_under": "Psychology",
+   "members": 5,
+   "call": "split",
+   "subject": [
+    "Psychology",
+    "Emergency Medical Technologies",
+    "Dental Technology",
+    "Kinesiology",
+    "Licensed Vocational Nursing",
+    "Physical Therapy Assisting"
+   ],
+   "confidence": 93,
+   "reason": "Joined by the words Special Populations across six fields",
+   "sweep": {
+    "subject": "Licensed Vocational Nursing",
+    "confidence": 82
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "RSPT M1064",
+   "mid_today": "RSPT M1064",
+   "title": "Evidence-Based Practice in Occupational Therapy Interventions",
+   "filed_under": "Respiratory Technologies",
+   "members": 0,
+   "call": "split",
+   "subject": [
+    "Occupational Therapy Assisting",
+    "Physical Therapy Assisting",
+    "Respiratory Technologies"
+   ],
+   "confidence": 92,
+   "reason": "Joined by the words Evidence Based across three fields",
+   "sweep": {
+    "subject": "Occupational Therapy Assisting",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "SLNA M1070",
+   "mid_today": "SLNA M1070",
+   "title": "Introduction to Digital Video Production",
+   "filed_under": "Sign Language, American",
+   "members": 2,
+   "call": "split",
+   "subject": [
+    "Media Production",
+    "Sign Language, American"
+   ],
+   "confidence": 62,
+   "reason": "Both teach video; Ohlone's is in its deaf studies program",
+   "sweep": {
+    "subject": "Media Production",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "SOCS M1072",
+   "mid_today": "SOCS M1072",
+   "title": "Political Science Indep Study",
+   "filed_under": "Social Science",
+   "members": 0,
+   "call": "split",
+   "subject": [
+    "Ethnic Studies",
+    "Political Science",
+    "Interdisciplinary Studies",
+    "Earth Science"
+   ],
+   "confidence": 90,
+   "reason": "Independent study shells in four subjects",
+   "sweep": {
+    "subject": "Political Science",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "STMF M1004",
+   "mid_today": "STMF M1004",
+   "title": "Oxygen/Acetylene Cutting",
+   "filed_under": "Steamfitting",
+   "members": 2,
+   "call": "split",
+   "subject": [
+    "Steamfitting",
+    "Automotive Technology",
+    "Welding"
+   ],
+   "confidence": 72,
+   "reason": "Two steamfitter courses, one automotive, three welding",
+   "sweep": {
+    "subject": "Automotive Technology",
+    "confidence": 78
+   },
+   "cobix": null
+  },
+  {
+   "group": "split",
+   "mid_flagged": "WELD M1062",
+   "mid_today": "WELD M1062",
+   "title": "Math for Automated Systems",
+   "filed_under": "Welding",
+   "members": 2,
+   "call": "split",
+   "subject": [
+    "Electromechanical Technology",
+    "Robotics"
+   ],
+   "confidence": 64,
+   "reason": "Norco's is math for automation; Ohlone's is robotics",
+   "sweep": {
+    "subject": "Robotics",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AGRI M1027",
+   "mid_today": "AGRI M1027",
+   "title": "Introduction to Beer and Brewing",
+   "filed_under": "Agriculture",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Brewing,Fermentation and Distillery Sciences"
+   ],
+   "confidence": 88,
+   "reason": "Both courses teach beer brewing",
+   "sweep": {
+    "subject": "Brewing,Fermentation and Distillery Sciences",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AGRI M1013",
+   "mid_today": "AGRI M1013",
+   "title": "Outdoor Rec Asst. (Alt)",
+   "filed_under": "Agriculture",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Recreation Administration"
+   ],
+   "confidence": 78,
+   "reason": "Outdoor recreation work experience, not farming",
+   "sweep": {
+    "subject": "Recreation Administration",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AGRI M1022",
+   "mid_today": "AGRI M1022",
+   "title": "Backpacking: Beginning (Tahoe)",
+   "filed_under": "Agriculture",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Recreation Administration"
+   ],
+   "confidence": 80,
+   "reason": "Backpacking skills in outdoor recreation programs",
+   "sweep": {
+    "subject": "Recreation Administration",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AGRI M1030",
+   "mid_today": "AGRI M1030",
+   "title": "Whitewater Rafting: Beginning",
+   "filed_under": "Agriculture",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Recreation Administration"
+   ],
+   "confidence": 80,
+   "reason": "Whitewater rafting in outdoor recreation programs",
+   "sweep": {
+    "subject": "Recreation Administration",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AGRI M1033",
+   "mid_today": "AGRI M1033",
+   "title": "Introduction to Rock Climbing and Guiding",
+   "filed_under": "Agriculture",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Recreation Administration"
+   ],
+   "confidence": 80,
+   "reason": "Rock climbing and guiding",
+   "sweep": {
+    "subject": "Recreation Administration",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AGRI M1038",
+   "mid_today": "AGRI M1038",
+   "title": "Introduction to Sea Kayaking",
+   "filed_under": "Agriculture",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Recreation Administration"
+   ],
+   "confidence": 80,
+   "reason": "Sea kayaking in an outdoor recreation program",
+   "sweep": {
+    "subject": "Recreation Administration",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AGRI M1053",
+   "mid_today": "AGRI M1053",
+   "title": "Beginning Mountaineering",
+   "filed_under": "Agriculture",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Recreation Administration"
+   ],
+   "confidence": 80,
+   "reason": "Mountaineering in outdoor recreation programs",
+   "sweep": {
+    "subject": "Recreation Administration",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HVAC M1122",
+   "mid_today": "HVAC M1122",
+   "title": "Intro to Microprocessors",
+   "filed_under": "Air Conditioning, Refrigeration, Heating",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Electronics"
+   ],
+   "confidence": 84,
+   "reason": "Microprocessors, from an electronics department",
+   "sweep": {
+    "subject": "Electronics",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HVAC M1114",
+   "mid_today": "HVAC M1114",
+   "title": "Natural Gas Installation, Drainage",
+   "filed_under": "Air Conditioning, Refrigeration, Heating",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Plumbing"
+   ],
+   "confidence": 84,
+   "reason": "Gas and drainage work in the plumbing trade",
+   "sweep": {
+    "subject": "Plumbing",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HVAC M1119",
+   "mid_today": "HVAC M1119",
+   "title": "Residential Gas & Water Installations",
+   "filed_under": "Air Conditioning, Refrigeration, Heating",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Plumbing"
+   ],
+   "confidence": 83,
+   "reason": "Medical gas, water and fuel gas piping in the plumbing trade",
+   "sweep": {
+    "subject": "Plumbing",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HVAC M1077",
+   "mid_today": "HVAC M1077",
+   "title": "Sf 102 Related Math, Drawing & Rigging",
+   "filed_under": "Air Conditioning, Refrigeration, Heating",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Steamfitting"
+   ],
+   "confidence": 76,
+   "reason": "Pipe measuring and rigging for steamfitter apprentices",
+   "sweep": {
+    "subject": "Steamfitting",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ARTS M1581",
+   "mid_today": "ARTS M1581",
+   "title": "Film as an International Art Form",
+   "filed_under": "Art",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Film and Media Studies"
+   ],
+   "confidence": 90,
+   "reason": "Critical study of film",
+   "sweep": {
+    "subject": "Film and Media Studies",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ARTS M1090",
+   "mid_today": "ARTS M1090",
+   "title": "Applied Design: Color for the Home",
+   "filed_under": "Art",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Interior Design"
+   ],
+   "confidence": 87,
+   "reason": "Color for the home, cross-listed with interior design",
+   "sweep": {
+    "subject": "Interior Design",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ARTS M1091",
+   "mid_today": "ARTS M1091",
+   "title": "Applied Design: Residential Lighting",
+   "filed_under": "Art",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Interior Design"
+   ],
+   "confidence": 88,
+   "reason": "Residential lighting, cross-listed with interior design",
+   "sweep": {
+    "subject": "Interior Design",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ARTS M1095",
+   "mid_today": "ARTS M1095",
+   "title": "Architectural Drafting for Interior Design",
+   "filed_under": "Art",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Interior Design"
+   ],
+   "confidence": 88,
+   "reason": "Drafting for interior design",
+   "sweep": {
+    "subject": "Interior Design",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ARTS M1096",
+   "mid_today": "ARTS M1096",
+   "title": "Architectural Modelmaking for Interior Design",
+   "filed_under": "Art",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Interior Design"
+   ],
+   "confidence": 84,
+   "reason": "Model making for interior spaces",
+   "sweep": {
+    "subject": "Interior Design",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ARTS M1218",
+   "mid_today": "ARTS M1218",
+   "title": "Intermediate CAD for Interior Design",
+   "filed_under": "Art",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Interior Design"
+   ],
+   "confidence": 88,
+   "reason": "CAD for interior design",
+   "sweep": {
+    "subject": "Interior Design",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ARTS M1279",
+   "mid_today": "ARTS M1279",
+   "title": "Contemporary Home Design",
+   "filed_under": "Art",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Interior Design"
+   ],
+   "confidence": 82,
+   "reason": "Home design, cross-listed with interior design",
+   "sweep": {
+    "subject": "Interior Design",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ARTS M1169",
+   "mid_today": "ARTS M1169",
+   "title": "Photography/Graphic Arts Newspaper Staff",
+   "filed_under": "Art",
+   "members": 4,
+   "call": "move",
+   "subject": [
+    "Journalism"
+   ],
+   "confidence": 82,
+   "reason": "Staff work on the college newspaper",
+   "sweep": {
+    "subject": "Journalism",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AUTO M1276",
+   "mid_today": "AUTO M1276",
+   "title": "Automotive Paint: Waterborne, Clear Coat, and Detailing Troubleshooting",
+   "filed_under": "Automotive Technology",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Auto Body Technology"
+   ],
+   "confidence": 92,
+   "reason": "Automotive paint and refinishing",
+   "sweep": {
+    "subject": "Auto Body Technology",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AUTO M1277",
+   "mid_today": "AUTO M1277",
+   "title": "Automotive Dent and Damage Repair Workshop",
+   "filed_under": "Automotive Technology",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Auto Body Technology"
+   ],
+   "confidence": 93,
+   "reason": "Dent and collision damage repair",
+   "sweep": {
+    "subject": "Auto Body Technology",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AUTO M9002",
+   "mid_today": "AUTO M9002",
+   "title": "Icar / Cr 2000",
+   "filed_under": "Automotive Technology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Auto Body Technology"
+   ],
+   "confidence": 78,
+   "reason": "I-CAR is collision repair training; no description on file",
+   "sweep": {
+    "subject": "Auto Body Technology",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AUTO M9026",
+   "mid_today": "AUTO M9026",
+   "title": "Auto Color Matching",
+   "filed_under": "Automotive Technology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Auto Body Technology"
+   ],
+   "confidence": 84,
+   "reason": "Matching paint color in collision repair",
+   "sweep": {
+    "subject": "Auto Body Technology",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AUTO M9071",
+   "mid_today": "AUTO M9071",
+   "title": "Volvo-Penta Series",
+   "filed_under": "Automotive Technology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Marine Engine Technology"
+   ],
+   "confidence": 82,
+   "reason": "Volvo Penta makes boat engines",
+   "sweep": {
+    "subject": "Marine Engine Technology",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AUTO M1203",
+   "mid_today": "AUTO M1203",
+   "title": "Small Gas Engines, Outdoor Power Equipment",
+   "filed_under": "Automotive Technology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Small Engine Mechanics"
+   ],
+   "confidence": 89,
+   "reason": "Small gas engine repair",
+   "sweep": {
+    "subject": "Small Engine Mechanics",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AUTO M9049",
+   "mid_today": "AUTO M9049",
+   "title": "Bus Operator/Driver Training",
+   "filed_under": "Automotive Technology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Transportation"
+   ],
+   "confidence": 86,
+   "reason": "Commercial bus driver training",
+   "sweep": {
+    "subject": "Transportation",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AUTO M9043",
+   "mid_today": "AUTO M9043",
+   "title": "Automotive Upholstery",
+   "filed_under": "Automotive Technology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Upholstering"
+   ],
+   "confidence": 83,
+   "reason": "Auto upholstery and trim",
+   "sweep": {
+    "subject": "Upholstering",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AUTO M9044",
+   "mid_today": "AUTO M9044",
+   "title": "Basic Upholstery Skills",
+   "filed_under": "Automotive Technology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Upholstering"
+   ],
+   "confidence": 87,
+   "reason": "Auto and furniture upholstery",
+   "sweep": {
+    "subject": "Upholstering",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AUTO M1055",
+   "mid_today": "AUTO M1055",
+   "title": "Oxyacetylene-Arc Welding",
+   "filed_under": "Automotive Technology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Welding"
+   ],
+   "confidence": 91,
+   "reason": "Welding skills; seven of the nine are welding courses",
+   "sweep": {
+    "subject": "Welding",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AVIA M1056",
+   "mid_today": "AVIA M1056",
+   "title": "Control 5: Aircraft Rescue and Fire Fighting (1988) - FC50027",
+   "filed_under": "Aviation",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Fire Technology"
+   ],
+   "confidence": 89,
+   "reason": "Aircraft rescue and firefighting",
+   "sweep": {
+    "subject": "Fire Technology",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AVIA M1011",
+   "mid_today": "AVIA M1011",
+   "title": "Introduction to Unmanned Aircraft Systems",
+   "filed_under": "Aviation",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Uncrewed Aircraft System (UAS) Technology"
+   ],
+   "confidence": 89,
+   "reason": "All drone systems courses",
+   "sweep": {
+    "subject": "Uncrewed Aircraft System (UAS) Technology",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AVIA M1021",
+   "mid_today": "AVIA M1021",
+   "title": "Introduction to Drone Technology and Applications",
+   "filed_under": "Aviation",
+   "members": 5,
+   "call": "move",
+   "subject": [
+    "Uncrewed Aircraft System (UAS) Technology"
+   ],
+   "confidence": 89,
+   "reason": "Drone technology and use",
+   "sweep": {
+    "subject": "Uncrewed Aircraft System (UAS) Technology",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AVIA M1023",
+   "mid_today": "AVIA M1023",
+   "title": "Introduction to UAS Automation",
+   "filed_under": "Aviation",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Uncrewed Aircraft System (UAS) Technology"
+   ],
+   "confidence": 88,
+   "reason": "Automating drone flight",
+   "sweep": {
+    "subject": "Uncrewed Aircraft System (UAS) Technology",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AVIA M1059",
+   "mid_today": "AVIA M1059",
+   "title": "Unmanned Aircraft Systems Advanced Lab",
+   "filed_under": "Aviation",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Uncrewed Aircraft System (UAS) Technology"
+   ],
+   "confidence": 89,
+   "reason": "Drone flight labs",
+   "sweep": {
+    "subject": "Uncrewed Aircraft System (UAS) Technology",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AVIA M1089",
+   "mid_today": "AVIA M1089",
+   "title": "UAS Drone Basic Flight",
+   "filed_under": "Aviation",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Uncrewed Aircraft System (UAS) Technology"
+   ],
+   "confidence": 89,
+   "reason": "Basic drone flight",
+   "sweep": {
+    "subject": "Uncrewed Aircraft System (UAS) Technology",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "AVIA M1091",
+   "mid_today": "AVIA M1091",
+   "title": "UAS Flight Operations and Flight Planning",
+   "filed_under": "Aviation",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Uncrewed Aircraft System (UAS) Technology"
+   ],
+   "confidence": 89,
+   "reason": "Drone flight planning and operation",
+   "sweep": {
+    "subject": "Uncrewed Aircraft System (UAS) Technology",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "BIOL M1221",
+   "mid_today": "BIOL M1221",
+   "title": "Grapevine Physiology",
+   "filed_under": "Biological Sciences",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Agricultural Production"
+   ],
+   "confidence": 78,
+   "reason": "Growing grapes for wine",
+   "sweep": {
+    "subject": "Agricultural Production",
+    "confidence": 55
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "BIOL M1154",
+   "mid_today": "BIOL M1154",
+   "title": "Business & Government Regulation",
+   "filed_under": "Biological Sciences",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Biotechnology"
+   ],
+   "confidence": 88,
+   "reason": "Biotechnology manufacturing and its regulation",
+   "sweep": {
+    "subject": "Biotechnology",
+    "confidence": 55
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "BIOL M1210",
+   "mid_today": "BIOL M1210",
+   "title": "Fundamentals of Oceanography",
+   "filed_under": "Biological Sciences",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Earth Science"
+   ],
+   "confidence": 85,
+   "reason": "Oceanography is an earth science",
+   "sweep": {
+    "subject": "Earth Science",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "BIOL M1315",
+   "mid_today": "BIOL M1315",
+   "title": "Equine Physiology and Exercise",
+   "filed_under": "Biological Sciences",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Equine Science"
+   ],
+   "confidence": 84,
+   "reason": "Horse anatomy and physiology",
+   "sweep": {
+    "subject": "Equine Science",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "BIOL M1227",
+   "mid_today": "BIOL M1227",
+   "title": "Introduction to Human Nutrition",
+   "filed_under": "Biological Sciences",
+   "members": 7,
+   "call": "move",
+   "subject": [
+    "Nutritional Science/Dietetics"
+   ],
+   "confidence": 92,
+   "reason": "Human nutrition",
+   "sweep": {
+    "subject": "Nutritional Science/Dietetics",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "BIOL M1257",
+   "mid_today": "BIOL M1257",
+   "title": "Nature Photography",
+   "filed_under": "Biological Sciences",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Photography"
+   ],
+   "confidence": 78,
+   "reason": "Photography technique with nature as the subject",
+   "sweep": {
+    "subject": "Photography",
+    "confidence": 55
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "BUSI M1451",
+   "mid_today": "BUSI M1451",
+   "title": "Mastery Skill Development 7",
+   "filed_under": "Business",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Court Reporting"
+   ],
+   "confidence": 90,
+   "reason": "Court reporting speed building",
+   "sweep": {
+    "subject": "Court Reporting",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "BUSI M1471",
+   "mid_today": "BUSI M1471",
+   "title": "Medical Coding and Billing",
+   "filed_under": "Business",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Health Information Technology"
+   ],
+   "confidence": 81,
+   "reason": "Medical coding and billing",
+   "sweep": {
+    "subject": "Health Information Technology",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "BUSI M1510",
+   "mid_today": "BUSI M1510",
+   "title": "Intro to Hospitality/Tourism Management",
+   "filed_under": "Business",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Hotel and Motel Services"
+   ],
+   "confidence": 78,
+   "reason": "Hospitality and tourism management",
+   "sweep": {
+    "subject": "Hotel and Motel Services",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "BUSI M1003",
+   "mid_today": "BUSI M1003",
+   "title": "OSHA General Industry 30 Hour Training",
+   "filed_under": "Business",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Industrial Safety"
+   ],
+   "confidence": 89,
+   "reason": "OSHA 30 hour safety training",
+   "sweep": {
+    "subject": "Industrial Safety",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "BUSI M1366",
+   "mid_today": "BUSI M1366",
+   "title": "Introduction to Legal Research",
+   "filed_under": "Business",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Legal Assisting"
+   ],
+   "confidence": 87,
+   "reason": "Legal research for paralegals",
+   "sweep": {
+    "subject": "Legal Assisting",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "BUSI M1383",
+   "mid_today": "BUSI M1383",
+   "title": "Military Leadership: The Professional Warfighter",
+   "filed_under": "Business",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Military Studies"
+   ],
+   "confidence": 90,
+   "reason": "Marine leadership training",
+   "sweep": {
+    "subject": "Military Studies",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "BUSI M1514",
+   "mid_today": "BUSI M1514",
+   "title": "Military Leadership: The Small Unit Leader",
+   "filed_under": "Business",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Military Studies"
+   ],
+   "confidence": 90,
+   "reason": "Marine small unit leadership",
+   "sweep": {
+    "subject": "Military Studies",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "BUSI M1125",
+   "mid_today": "BUSI M1125",
+   "title": "Appraisal: Principles and Procedures",
+   "filed_under": "Business",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Real Estate"
+   ],
+   "confidence": 93,
+   "reason": "Real estate appraisal",
+   "sweep": {
+    "subject": "Real Estate",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "BUSI M1487",
+   "mid_today": "BUSI M1487",
+   "title": "Property Management in California",
+   "filed_under": "Business",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Real Estate"
+   ],
+   "confidence": 92,
+   "reason": "Managing rental property under real estate law",
+   "sweep": {
+    "subject": "Real Estate",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "BUSI M9128",
+   "mid_today": "BUSI M9128",
+   "title": "Escrow Procedures and Processing",
+   "filed_under": "Business",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Real Estate"
+   ],
+   "confidence": 92,
+   "reason": "Real estate escrow",
+   "sweep": {
+    "subject": "Real Estate",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "BUSI M9115",
+   "mid_today": "BUSI M9115",
+   "title": "Group Cruise Sales",
+   "filed_under": "Business",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Travel Services"
+   ],
+   "confidence": 90,
+   "reason": "Selling cruises",
+   "sweep": {
+    "subject": "Travel Services",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "CHEM M1003",
+   "mid_today": "CHEM M1003",
+   "title": "Nutrition 1A",
+   "filed_under": "Chemistry",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Nutritional Science/Dietetics"
+   ],
+   "confidence": 78,
+   "reason": "Nutrition by title; no description on file",
+   "sweep": {
+    "subject": "Nutritional Science/Dietetics",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "CDEV M1070",
+   "mid_today": "CDEV M1070",
+   "title": "Introduction to Bilingual Education",
+   "filed_under": "Child Development/Early Childhood Education",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Education"
+   ],
+   "confidence": 84,
+   "reason": "Bilingual education for teachers",
+   "sweep": {
+    "subject": "Education",
+    "confidence": 50
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "CDEV M1213",
+   "mid_today": "CDEV M1213",
+   "title": "Secondary School Teaching",
+   "filed_under": "Child Development/Early Childhood Education",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Education"
+   ],
+   "confidence": 89,
+   "reason": "Secondary school teaching",
+   "sweep": {
+    "subject": "Education",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "CDEV M1204",
+   "mid_today": "CDEV M1204",
+   "title": "Practical Mathematics 1",
+   "filed_under": "Child Development/Early Childhood Education",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Mathematics"
+   ],
+   "confidence": 85,
+   "reason": "Arithmetic and elementary algebra",
+   "sweep": {
+    "subject": "Mathematics",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "CDEV M1239",
+   "mid_today": "CDEV M1239",
+   "title": "Registered Behavior Tech: Knowledge Skills & Clinical Applications",
+   "filed_under": "Child Development/Early Childhood Education",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Registered Behavior Technician"
+   ],
+   "confidence": 95,
+   "reason": "Named for the credential",
+   "sweep": {
+    "subject": "Registered Behavior Technician",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ARTD M1010",
+   "mid_today": "ARTD M1010",
+   "title": "Wood and Stone Sculpture 2",
+   "filed_under": "Commercial Art",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Art"
+   ],
+   "confidence": 88,
+   "reason": "Wood and stone sculpture",
+   "sweep": {
+    "subject": "Art",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ARTD M1011",
+   "mid_today": "ARTD M1011",
+   "title": "Printmaking: Introduction to Screenprinting",
+   "filed_under": "Commercial Art",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Art"
+   ],
+   "confidence": 85,
+   "reason": "Fine art screenprinting",
+   "sweep": {
+    "subject": "Art",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ARTD M1519",
+   "mid_today": "ARTD M1519",
+   "title": "Wood and Stone Sculpture 1",
+   "filed_under": "Commercial Art",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Art"
+   ],
+   "confidence": 87,
+   "reason": "Wood and stone sculpture",
+   "sweep": {
+    "subject": "Art",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ARTD M1569",
+   "mid_today": "ARTD M1569",
+   "title": "Human Anatomy for Artists",
+   "filed_under": "Commercial Art",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Art"
+   ],
+   "confidence": 86,
+   "reason": "Drawing the figure",
+   "sweep": {
+    "subject": "Art",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ARTD M1635",
+   "mid_today": "ARTD M1635",
+   "title": "Drawing the Head and Hands",
+   "filed_under": "Commercial Art",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Art"
+   ],
+   "confidence": 86,
+   "reason": "Drawing",
+   "sweep": {
+    "subject": "Art",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ARTD M1636",
+   "mid_today": "ARTD M1636",
+   "title": "Drawing: Intermediate Heads and Hands",
+   "filed_under": "Commercial Art",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Art"
+   ],
+   "confidence": 86,
+   "reason": "Drawing",
+   "sweep": {
+    "subject": "Art",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ARTD M1648",
+   "mid_today": "ARTD M1648",
+   "title": "Intermediate Printmaking in Intaglio and Relief",
+   "filed_under": "Commercial Art",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Art"
+   ],
+   "confidence": 88,
+   "reason": "Fine art printmaking",
+   "sweep": {
+    "subject": "Art",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ARTD M1657",
+   "mid_today": "ARTD M1657",
+   "title": "Mold Making Sculptor",
+   "filed_under": "Commercial Art",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Art"
+   ],
+   "confidence": 84,
+   "reason": "Mold making for sculpture",
+   "sweep": {
+    "subject": "Art",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COMM M1018",
+   "mid_today": "COMM M1018",
+   "title": "Sports Broadcasting",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Broadcasting Technology"
+   ],
+   "confidence": 84,
+   "reason": "Sports broadcasting for radio and television",
+   "sweep": {
+    "subject": "Broadcasting Technology",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COMM M9008",
+   "mid_today": "COMM M9008",
+   "title": "Web Programming: HTML and CSS",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Computer Information Systems"
+   ],
+   "confidence": 84,
+   "reason": "HTML and CSS",
+   "sweep": {
+    "subject": "Computer Information Systems",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COMM M9015",
+   "mid_today": "COMM M9015",
+   "title": "Web Development Fundamentals",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Computer Information Systems"
+   ],
+   "confidence": 80,
+   "reason": "Web development",
+   "sweep": {
+    "subject": "Computer Information Systems",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COMM M9018",
+   "mid_today": "COMM M9018",
+   "title": "WordPress Theme Development",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Computer Information Systems"
+   ],
+   "confidence": 84,
+   "reason": "Coding WordPress themes",
+   "sweep": {
+    "subject": "Computer Information Systems",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COMM M1001",
+   "mid_today": "COMM M1001",
+   "title": "Introduction to Academic Speaking Skills",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "English as a Second Language"
+   ],
+   "confidence": 86,
+   "reason": "Speaking skills for students learning English",
+   "sweep": {
+    "subject": "English as a Second Language",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COMM M1003",
+   "mid_today": "COMM M1003",
+   "title": "Beginning American English Pronunciation Skills",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "English as a Second Language"
+   ],
+   "confidence": 88,
+   "reason": "Pronunciation for students learning English",
+   "sweep": {
+    "subject": "English as a Second Language",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COMM M1005",
+   "mid_today": "COMM M1005",
+   "title": "Intermediate American English Pronunciation Skills",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "English as a Second Language"
+   ],
+   "confidence": 88,
+   "reason": "Pronunciation for students learning English",
+   "sweep": {
+    "subject": "English as a Second Language",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COMM M9010",
+   "mid_today": "COMM M9010",
+   "title": "Page Layout Design",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Graphic Arts"
+   ],
+   "confidence": 78,
+   "reason": "Page layout and graphic design",
+   "sweep": {
+    "subject": "Graphic Arts",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COMM M9013",
+   "mid_today": "COMM M9013",
+   "title": "Vector Design",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Graphic Arts"
+   ],
+   "confidence": 78,
+   "reason": "Vector graphics",
+   "sweep": {
+    "subject": "Graphic Arts",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COMM M1016",
+   "mid_today": "COMM M1016",
+   "title": "Journalism Lab B",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Journalism"
+   ],
+   "confidence": 91,
+   "reason": "Producing the school newspaper",
+   "sweep": {
+    "subject": "Journalism",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COMM M1079",
+   "mid_today": "COMM M1079",
+   "title": "Fundamentals of Journalism",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Journalism"
+   ],
+   "confidence": 93,
+   "reason": "Journalism",
+   "sweep": {
+    "subject": "Journalism",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COMM M1093",
+   "mid_today": "COMM M1093",
+   "title": "Journalism Lab A",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Journalism"
+   ],
+   "confidence": 92,
+   "reason": "Journalism lab",
+   "sweep": {
+    "subject": "Journalism",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COMM M1104",
+   "mid_today": "COMM M1104",
+   "title": "Student News Media Staff Editing 2",
+   "filed_under": "Communication Studies",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Journalism"
+   ],
+   "confidence": 89,
+   "reason": "Producing the student newspaper",
+   "sweep": {
+    "subject": "Journalism",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COMM M1113",
+   "mid_today": "COMM M1113",
+   "title": "Magazine Production: Intermediate Staff",
+   "filed_under": "Communication Studies",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Journalism"
+   ],
+   "confidence": 87,
+   "reason": "Producing the college magazine",
+   "sweep": {
+    "subject": "Journalism",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COMM M1114",
+   "mid_today": "COMM M1114",
+   "title": "Magazine Production: Leadership Staff",
+   "filed_under": "Communication Studies",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Journalism"
+   ],
+   "confidence": 87,
+   "reason": "Producing the college magazine",
+   "sweep": {
+    "subject": "Journalism",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COMM M9001",
+   "mid_today": "COMM M9001",
+   "title": "Advanced Photo Processing",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Photography"
+   ],
+   "confidence": 78,
+   "reason": "Photo editing and workflow",
+   "sweep": {
+    "subject": "Photography",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COMM M9019",
+   "mid_today": "COMM M9019",
+   "title": "Photo Editing",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Photography"
+   ],
+   "confidence": 76,
+   "reason": "Photo editing and workflow",
+   "sweep": {
+    "subject": "Photography",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ITIS M1547",
+   "mid_today": "ITIS M1547",
+   "title": "Introduction to Assistive Computer Instruction Lab",
+   "filed_under": "Computer Information Systems",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Adapted Computer Technology: Disabled Students Programs and Services"
+   ],
+   "confidence": 90,
+   "reason": "Assistive computer lab for students with disabilities",
+   "sweep": {
+    "subject": "Adapted Computer Technology: Disabled Students Programs and Services",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ITIS M1192",
+   "mid_today": "ITIS M1192",
+   "title": "Digital Devices and Circuits",
+   "filed_under": "Computer Information Systems",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Electronics"
+   ],
+   "confidence": 84,
+   "reason": "Digital circuits",
+   "sweep": {
+    "subject": "Electronics",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ITIS M1123",
+   "mid_today": "ITIS M1123",
+   "title": "ArcGIS Desktop",
+   "filed_under": "Computer Information Systems",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Geography"
+   ],
+   "confidence": 85,
+   "reason": "Geographic mapping software, cross-listed with geography",
+   "sweep": {
+    "subject": "Geography",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ITIS M1124",
+   "mid_today": "ITIS M1124",
+   "title": "ArcGIS Online",
+   "filed_under": "Computer Information Systems",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Geography"
+   ],
+   "confidence": 82,
+   "reason": "Geographic mapping software",
+   "sweep": {
+    "subject": "Geography",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ITIS M1520",
+   "mid_today": "ITIS M1520",
+   "title": "Advanced Geographic Information Systems: Mobile GIS",
+   "filed_under": "Computer Information Systems",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Geography"
+   ],
+   "confidence": 82,
+   "reason": "Geographic mapping software",
+   "sweep": {
+    "subject": "Geography",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ITIS M9054",
+   "mid_today": "ITIS M9054",
+   "title": "Advanced Geographic Information Systems: Mobile GIS",
+   "filed_under": "Computer Information Systems",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Geography"
+   ],
+   "confidence": 82,
+   "reason": "Geographic mapping software",
+   "sweep": {
+    "subject": "Geography",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ITIS M1342",
+   "mid_today": "ITIS M1342",
+   "title": "Introduction to Drones",
+   "filed_under": "Computer Information Systems",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Uncrewed Aircraft System (UAS) Technology"
+   ],
+   "confidence": 88,
+   "reason": "Drones",
+   "sweep": {
+    "subject": "Uncrewed Aircraft System (UAS) Technology",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COMP M9025",
+   "mid_today": "COMP M9025",
+   "title": "AutoCAD - Intermediate",
+   "filed_under": "Computer Science",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Drafting/CADD"
+   ],
+   "confidence": 88,
+   "reason": "AutoCAD",
+   "sweep": {
+    "subject": "Drafting/CADD",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COMP M9026",
+   "mid_today": "COMP M9026",
+   "title": "Intro to AutoCAD",
+   "filed_under": "Computer Science",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Drafting/CADD"
+   ],
+   "confidence": 88,
+   "reason": "AutoCAD",
+   "sweep": {
+    "subject": "Drafting/CADD",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "CNSM M1004",
+   "mid_today": "CNSM M1004",
+   "title": "Electric Motor Control I for Apprentices",
+   "filed_under": "Construction Management",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Electricity"
+   ],
+   "confidence": 82,
+   "reason": "Electric motor control",
+   "sweep": {
+    "subject": "Electricity",
+    "confidence": 78
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "CNST M1026",
+   "mid_today": "CNST M1026",
+   "title": "HVAC Circuits and Controls",
+   "filed_under": "Construction Technology",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Air Conditioning, Refrigeration, Heating"
+   ],
+   "confidence": 91,
+   "reason": "Heating and cooling controls",
+   "sweep": {
+    "subject": "Air Conditioning, Refrigeration, Heating",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "CNST M1133",
+   "mid_today": "CNST M1133",
+   "title": "Psychrometrics and Load Calculations",
+   "filed_under": "Construction Technology",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Air Conditioning, Refrigeration, Heating"
+   ],
+   "confidence": 90,
+   "reason": "Sizing cooling and heating loads",
+   "sweep": {
+    "subject": "Air Conditioning, Refrigeration, Heating",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "CNST M1108",
+   "mid_today": "CNST M1108",
+   "title": "Advanced Project Furniture Making",
+   "filed_under": "Construction Technology",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Furniture Making"
+   ],
+   "confidence": 82,
+   "reason": "Furniture making",
+   "sweep": {
+    "subject": "Furniture Making",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "CNST M1079",
+   "mid_today": "CNST M1079",
+   "title": "Welding 2 SMAW",
+   "filed_under": "Construction Technology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Welding"
+   ],
+   "confidence": 85,
+   "reason": "Stick welding; two are for building trade apprentices",
+   "sweep": {
+    "subject": "Welding",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COSM M1001",
+   "mid_today": "COSM M1001",
+   "title": "Barbering: Level 1",
+   "filed_under": "Cosmetology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Barbering"
+   ],
+   "confidence": 91,
+   "reason": "Barbering",
+   "sweep": {
+    "subject": "Barbering",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COSM M1004",
+   "mid_today": "COSM M1004",
+   "title": "Barbering: Level 2",
+   "filed_under": "Cosmetology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Barbering"
+   ],
+   "confidence": 91,
+   "reason": "Barbering",
+   "sweep": {
+    "subject": "Barbering",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COSM M1007",
+   "mid_today": "COSM M1007",
+   "title": "Barbering: Level 3",
+   "filed_under": "Cosmetology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Barbering"
+   ],
+   "confidence": 91,
+   "reason": "Barbering",
+   "sweep": {
+    "subject": "Barbering",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COSM M1009",
+   "mid_today": "COSM M1009",
+   "title": "Barbering: Level 4",
+   "filed_under": "Cosmetology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Barbering"
+   ],
+   "confidence": 91,
+   "reason": "Barbering",
+   "sweep": {
+    "subject": "Barbering",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COSM M1011",
+   "mid_today": "COSM M1011",
+   "title": "Barbering: Level 5",
+   "filed_under": "Cosmetology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Barbering"
+   ],
+   "confidence": 91,
+   "reason": "Barbering",
+   "sweep": {
+    "subject": "Barbering",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COSM M1023",
+   "mid_today": "COSM M1023",
+   "title": "Barbering",
+   "filed_under": "Cosmetology",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Barbering"
+   ],
+   "confidence": 91,
+   "reason": "Barbering",
+   "sweep": {
+    "subject": "Barbering",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1008",
+   "mid_today": "COUN M1008",
+   "title": "Counseling Techniques for the Chemically Addicted",
+   "filed_under": "Counseling",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 90,
+   "reason": "Training addiction counselors",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1009",
+   "mid_today": "COUN M1009",
+   "title": "Alcohol, Other Drugs, and Addiction",
+   "filed_under": "Counseling",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 76,
+   "reason": "Survey of drugs and addiction; also listed in sociology and psychology",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1010",
+   "mid_today": "COUN M1010",
+   "title": "Understanding Addiction and Counseling",
+   "filed_under": "Counseling",
+   "members": 4,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 93,
+   "reason": "First course for addiction counselors",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1011",
+   "mid_today": "COUN M1011",
+   "title": "Group Skills for Addiction Counselors",
+   "filed_under": "Counseling",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 93,
+   "reason": "Group skills for addiction counselors",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1012",
+   "mid_today": "COUN M1012",
+   "title": "Family Dynamics of Addiction",
+   "filed_under": "Counseling",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 88,
+   "reason": "Addiction in families",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1013",
+   "mid_today": "COUN M1013",
+   "title": "Addiction and the Family",
+   "filed_under": "Counseling",
+   "members": 7,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 91,
+   "reason": "Addiction in families",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1014",
+   "mid_today": "COUN M1014",
+   "title": "Introduction to Addiction Studies",
+   "filed_under": "Counseling",
+   "members": 7,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 90,
+   "reason": "Introduction to addiction studies",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1015",
+   "mid_today": "COUN M1015",
+   "title": "Addiction Treatment and Recovery",
+   "filed_under": "Counseling",
+   "members": 5,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 91,
+   "reason": "Addiction treatment methods",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1016",
+   "mid_today": "COUN M1016",
+   "title": "Women and Addiction",
+   "filed_under": "Counseling",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 89,
+   "reason": "Women and addiction treatment",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1017",
+   "mid_today": "COUN M1017",
+   "title": "Introduction to Laws and Ethics for Addictions Counselors",
+   "filed_under": "Counseling",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 94,
+   "reason": "Law and ethics for addiction counselors",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1020",
+   "mid_today": "COUN M1020",
+   "title": "Case Management in Alcohol and Other Drug Counseling",
+   "filed_under": "Counseling",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 92,
+   "reason": "Case management in drug counseling",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1021",
+   "mid_today": "COUN M1021",
+   "title": "Co-Occurring Disorders in Alcohol and Other Drug Counseling",
+   "filed_under": "Counseling",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 89,
+   "reason": "Addiction with mental illness",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1022",
+   "mid_today": "COUN M1022",
+   "title": "Introduction to Alcohol and Other Drug Studies",
+   "filed_under": "Counseling",
+   "members": 4,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 85,
+   "reason": "Alcohol and drug studies; some surveys are cross-listed",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1023",
+   "mid_today": "COUN M1023",
+   "title": "Introduction to Alcohol & Drug Studies",
+   "filed_under": "Counseling",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 85,
+   "reason": "Introduction to alcohol and drug studies",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1024",
+   "mid_today": "COUN M1024",
+   "title": "Pharmacology of Alcohol and Other Drugs",
+   "filed_under": "Counseling",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 85,
+   "reason": "How addictive drugs act, in addiction programs",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1025",
+   "mid_today": "COUN M1025",
+   "title": "Physiology and Pharmacology: Alcohol & Other Drugs",
+   "filed_under": "Counseling",
+   "members": 4,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 86,
+   "reason": "How addictive drugs act, in addiction programs",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1032",
+   "mid_today": "COUN M1032",
+   "title": "Continuing Recovery: Strategies and Basic Skills",
+   "filed_under": "Counseling",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 90,
+   "reason": "Recovery counseling skills",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1034",
+   "mid_today": "COUN M1034",
+   "title": "Drugs, the Brain, and the Body",
+   "filed_under": "Counseling",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 76,
+   "reason": "How drugs act; also listed in psychology",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1057",
+   "mid_today": "COUN M1057",
+   "title": "Chemical Dependency Family Counseling",
+   "filed_under": "Counseling",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 90,
+   "reason": "Chemical dependency counseling",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1059",
+   "mid_today": "COUN M1059",
+   "title": "Introduction to Chemical Dependency",
+   "filed_under": "Counseling",
+   "members": 8,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 87,
+   "reason": "Introduction to chemical dependency",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1063",
+   "mid_today": "COUN M1063",
+   "title": "Co-Occurring Disorders: Engagement",
+   "filed_under": "Counseling",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 83,
+   "reason": "Addiction with mental illness",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1064",
+   "mid_today": "COUN M1064",
+   "title": "Co-Occurring Disorders 1: Recognition and Referral",
+   "filed_under": "Counseling",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 85,
+   "reason": "Addiction with mental illness",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1066",
+   "mid_today": "COUN M1066",
+   "title": "Co-Occurring Disorders",
+   "filed_under": "Counseling",
+   "members": 14,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 83,
+   "reason": "Addiction with mental illness",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1092",
+   "mid_today": "COUN M1092",
+   "title": "Group Counseling for Treatment and Recovery",
+   "filed_under": "Counseling",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 90,
+   "reason": "Group counseling for recovery",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1109",
+   "mid_today": "COUN M1109",
+   "title": "Physiology and Pharmacology of Psychoactive Drugs",
+   "filed_under": "Counseling",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 84,
+   "reason": "How psychoactive drugs act, in addiction programs",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1156",
+   "mid_today": "COUN M1156",
+   "title": "Relapse Prevention",
+   "filed_under": "Counseling",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 91,
+   "reason": "Relapse prevention in addiction programs",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1157",
+   "mid_today": "COUN M1157",
+   "title": "Prevention Specialist Training",
+   "filed_under": "Counseling",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 90,
+   "reason": "Preventing drug and alcohol problems",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1164",
+   "mid_today": "COUN M1164",
+   "title": "Substance Abuse in Children and Adolescents",
+   "filed_under": "Counseling",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 88,
+   "reason": "Substance abuse in young people",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1165",
+   "mid_today": "COUN M1165",
+   "title": "Treatment and Interventions for the Addicted Offender",
+   "filed_under": "Counseling",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 86,
+   "reason": "Addiction treatment in the justice system",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1166",
+   "mid_today": "COUN M1166",
+   "title": "Intro to Addiction Studies: Addiction and the Community",
+   "filed_under": "Counseling",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 91,
+   "reason": "Addiction studies",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1167",
+   "mid_today": "COUN M1167",
+   "title": "Addiction Prevention Education and Outreach/Referral",
+   "filed_under": "Counseling",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 91,
+   "reason": "Addiction prevention and outreach",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1171",
+   "mid_today": "COUN M1171",
+   "title": "Introduction to Alcohol and Drugs in the Criminal Justice System",
+   "filed_under": "Counseling",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 83,
+   "reason": "Drugs and the justice system, in addiction programs",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1172",
+   "mid_today": "COUN M1172",
+   "title": "Pharmacological and Physiological Effects of Alcohol and Other Drugs",
+   "filed_under": "Counseling",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 87,
+   "reason": "How drugs affect the body, in addiction programs",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1180",
+   "mid_today": "COUN M1180",
+   "title": "CONTINUING &nbsp;recovery: &nbsp;strategies &nbsp;and &nbsp;basic &nbsp;skills &nbsp;",
+   "filed_under": "Counseling",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 92,
+   "reason": "Addiction treatment and recovery",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1182",
+   "mid_today": "COUN M1182",
+   "title": "The Physical, Chemical, and Behavioral Effects of Substance Use Disorders",
+   "filed_under": "Counseling",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 88,
+   "reason": "Substance use disorders",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M9028",
+   "mid_today": "COUN M9028",
+   "title": "The Physical, Chemical, and Behavioral Effects of Substance Use Disorders - NC",
+   "filed_under": "Counseling",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 87,
+   "reason": "Substance use disorders, noncredit",
+   "sweep": {
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "COUN M1142",
+   "mid_today": "COUN M1142",
+   "title": "Introduction to Victimology",
+   "filed_under": "Counseling",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Administration of Justice"
+   ],
+   "confidence": 76,
+   "reason": "The study of crime victims; the three departments differ",
+   "sweep": {
+    "subject": "Administration of Justice",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "CULN M1050",
+   "mid_today": "CULN M1050",
+   "title": "Basic Wine Grape Viticulture",
+   "filed_under": "Culinary Arts/Food Technology",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Agricultural Production"
+   ],
+   "confidence": 80,
+   "reason": "Growing wine grapes",
+   "sweep": {
+    "subject": "Agricultural Production",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "CULN M1051",
+   "mid_today": "CULN M1051",
+   "title": "Basic Winemaking",
+   "filed_under": "Culinary Arts/Food Technology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Brewing,Fermentation and Distillery Sciences"
+   ],
+   "confidence": 78,
+   "reason": "Making wine",
+   "sweep": {
+    "subject": "Brewing,Fermentation and Distillery Sciences",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "DANC M1439",
+   "mid_today": "DANC M1439",
+   "title": "Stagecraft Lab 2 (Theatre, Television, Dance)",
+   "filed_under": "Dance",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Stagecraft"
+   ],
+   "confidence": 89,
+   "reason": "Stagecraft lab",
+   "sweep": {
+    "subject": "Stagecraft",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "DRAF M9001",
+   "mid_today": "DRAF M9001",
+   "title": "2D Digital Patternmaking",
+   "filed_under": "Drafting/CADD",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Fashion and Related Technologies"
+   ],
+   "confidence": 91,
+   "reason": "Clothing patternmaking",
+   "sweep": {
+    "subject": "Fashion and Related Technologies",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "DRAF M9007",
+   "mid_today": "DRAF M9007",
+   "title": "Patternmaking Fundamentals",
+   "filed_under": "Drafting/CADD",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Fashion and Related Technologies"
+   ],
+   "confidence": 92,
+   "reason": "Clothing patternmaking",
+   "sweep": {
+    "subject": "Fashion and Related Technologies",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "DRAF M1009",
+   "mid_today": "DRAF M1009",
+   "title": "3D Animation: Modeling and Rigging",
+   "filed_under": "Drafting/CADD",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Multimedia"
+   ],
+   "confidence": 80,
+   "reason": "Character modeling for film and games",
+   "sweep": {
+    "subject": "Multimedia",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "DRAF M1024",
+   "mid_today": "DRAF M1024",
+   "title": "Computer Modeling and Animation",
+   "filed_under": "Drafting/CADD",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Multimedia"
+   ],
+   "confidence": 79,
+   "reason": "3D modeling and animation",
+   "sweep": {
+    "subject": "Multimedia",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "DRAF M1064",
+   "mid_today": "DRAF M1064",
+   "title": "Intermediate 3D Modeling and Animation (RVPA)",
+   "filed_under": "Drafting/CADD",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Multimedia"
+   ],
+   "confidence": 79,
+   "reason": "3D modeling and animation",
+   "sweep": {
+    "subject": "Multimedia",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "DRAF M1065",
+   "mid_today": "DRAF M1065",
+   "title": "3D Animation Using Maya",
+   "filed_under": "Drafting/CADD",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Multimedia"
+   ],
+   "confidence": 82,
+   "reason": "3D animation for film and games",
+   "sweep": {
+    "subject": "Multimedia",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "DRAF M1067",
+   "mid_today": "DRAF M1067",
+   "title": "3D Layout and Lighting (RVPA)",
+   "filed_under": "Drafting/CADD",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Multimedia"
+   ],
+   "confidence": 82,
+   "reason": "Animation backgrounds and lighting",
+   "sweep": {
+    "subject": "Multimedia",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "DRAF M1072",
+   "mid_today": "DRAF M1072",
+   "title": "Performance Animation (RVPA)",
+   "filed_under": "Drafting/CADD",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Multimedia"
+   ],
+   "confidence": 84,
+   "reason": "Character animation",
+   "sweep": {
+    "subject": "Multimedia",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "EDUC M9015",
+   "mid_today": "EDUC M9015",
+   "title": "Exploring Calligraphy",
+   "filed_under": "Education",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Art"
+   ],
+   "confidence": 76,
+   "reason": "Calligraphy; title only",
+   "sweep": {
+    "subject": "Art",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "EDUC M9040",
+   "mid_today": "EDUC M9040",
+   "title": "Ms 2000/Des. Dir. Serv. Infras",
+   "filed_under": "Education",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Computer Information Systems"
+   ],
+   "confidence": 86,
+   "reason": "Microsoft server certification; title only",
+   "sweep": {
+    "subject": "Computer Information Systems",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "EDUC M1057",
+   "mid_today": "EDUC M1057",
+   "title": "Advanced Spring Spirit Training",
+   "filed_under": "Education",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Kinesiology"
+   ],
+   "confidence": 77,
+   "reason": "Spirit squad training in physical education",
+   "sweep": {
+    "subject": "Kinesiology",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "EDUC M1063",
+   "mid_today": "EDUC M1063",
+   "title": "Beginning Spring Spirit Training",
+   "filed_under": "Education",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Kinesiology"
+   ],
+   "confidence": 78,
+   "reason": "Spirit squad training in physical education",
+   "sweep": {
+    "subject": "Kinesiology",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "EDUC M1061",
+   "mid_today": "EDUC M1061",
+   "title": "Mathematical Reasoning for Liberal Arts",
+   "filed_under": "Education",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Mathematics"
+   ],
+   "confidence": 86,
+   "reason": "Mathematical reasoning",
+   "sweep": {
+    "subject": "Mathematics",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ELEC M9010",
+   "mid_today": "ELEC M9010",
+   "title": "GED Preparation - B",
+   "filed_under": "Electricity",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Interdisciplinary-Basic Skills: Noncredit"
+   ],
+   "confidence": 86,
+   "reason": "GED preparation",
+   "sweep": {
+    "subject": "Interdisciplinary-Basic Skills: Noncredit",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ELEC M9031",
+   "mid_today": "ELEC M9031",
+   "title": "Literacy Skills for General Education Development (GED) Success",
+   "filed_under": "Electricity",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Interdisciplinary-Basic Skills: Noncredit"
+   ],
+   "confidence": 83,
+   "reason": "GED preparation in reading and writing",
+   "sweep": {
+    "subject": "Interdisciplinary-Basic Skills: Noncredit",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ELEC M9047",
+   "mid_today": "ELEC M9047",
+   "title": "GED Preparation - A",
+   "filed_under": "Electricity",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Interdisciplinary-Basic Skills: Noncredit"
+   ],
+   "confidence": 87,
+   "reason": "GED preparation",
+   "sweep": {
+    "subject": "Interdisciplinary-Basic Skills: Noncredit",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ELEC M9057",
+   "mid_today": "ELEC M9057",
+   "title": "Basic Skills (Rancho)",
+   "filed_under": "Electricity",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Interdisciplinary-Basic Skills: Noncredit"
+   ],
+   "confidence": 82,
+   "reason": "Basic skills; title only",
+   "sweep": {
+    "subject": "Interdisciplinary-Basic Skills: Noncredit",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ELET M1082",
+   "mid_today": "ELET M1082",
+   "title": "Hazardous Materials Management (HMM) Applications",
+   "filed_under": "Electronics",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Environmental Technologies"
+   ],
+   "confidence": 89,
+   "reason": "Hazardous materials rules",
+   "sweep": {
+    "subject": "Environmental Technologies",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ELET M1091",
+   "mid_today": "ELET M1091",
+   "title": "Solid Waste and Hazardous Waste Management",
+   "filed_under": "Electronics",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Environmental Technologies"
+   ],
+   "confidence": 87,
+   "reason": "Solid and hazardous waste",
+   "sweep": {
+    "subject": "Environmental Technologies",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ENGR M1003",
+   "mid_today": "ENGR M1003",
+   "title": "Advanced Robotic Welding",
+   "filed_under": "Engineering",
+   "members": 4,
+   "call": "move",
+   "subject": [
+    "Welding"
+   ],
+   "confidence": 80,
+   "reason": "Robotic welding",
+   "sweep": {
+    "subject": "Welding",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ENGR M1018",
+   "mid_today": "ENGR M1018",
+   "title": "Beginning Robotic Welding",
+   "filed_under": "Engineering",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Welding"
+   ],
+   "confidence": 79,
+   "reason": "Robotic welding",
+   "sweep": {
+    "subject": "Welding",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ENGL M1354",
+   "mid_today": "ENGL M1354",
+   "title": "Reporting for the News Media",
+   "filed_under": "English",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Journalism"
+   ],
+   "confidence": 90,
+   "reason": "Newspaper reporting",
+   "sweep": {
+    "subject": "Journalism",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ENVS M1088",
+   "mid_today": "ENVS M1088",
+   "title": "Haz Mat Technician 1B: Applied Chemistry",
+   "filed_under": "Environmental Technologies",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Fire Technology"
+   ],
+   "confidence": 78,
+   "reason": "Hazardous materials certification in a fire program",
+   "sweep": {
+    "subject": "Fire Technology",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ENVS M1089",
+   "mid_today": "ENVS M1089",
+   "title": "Haz Mat Technician 1C: Incident Considerations",
+   "filed_under": "Environmental Technologies",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Fire Technology"
+   ],
+   "confidence": 82,
+   "reason": "Hazardous materials command in fire programs",
+   "sweep": {
+    "subject": "Fire Technology",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ENVS M1090",
+   "mid_today": "ENVS M1090",
+   "title": "Haz Mat Technician 1D: Tactical Field Operations",
+   "filed_under": "Environmental Technologies",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Fire Technology"
+   ],
+   "confidence": 80,
+   "reason": "Hazardous materials field work in a fire program",
+   "sweep": {
+    "subject": "Fire Technology",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "ETHS M1181",
+   "mid_today": "ETHS M1181",
+   "title": "Judaism, Christianity and Islam",
+   "filed_under": "Ethnic Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Religious Studies"
+   ],
+   "confidence": 87,
+   "reason": "Study of three religions",
+   "sweep": {
+    "subject": "Religious Studies",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "FCSH M9037",
+   "mid_today": "FCSH M9037",
+   "title": "Mixed Media: Collage & Beyond",
+   "filed_under": "Family and Consumer Studies/ Home Economics",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Art"
+   ],
+   "confidence": 83,
+   "reason": "Mixed media collage",
+   "sweep": {
+    "subject": "Art",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "FCSH M9038",
+   "mid_today": "FCSH M9038",
+   "title": "Calligraphy",
+   "filed_under": "Family and Consumer Studies/ Home Economics",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Art"
+   ],
+   "confidence": 78,
+   "reason": "Calligraphy",
+   "sweep": {
+    "subject": "Art",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "FCSH M9030",
+   "mid_today": "FCSH M9030",
+   "title": "Fresh Holiday Arrangements",
+   "filed_under": "Family and Consumer Studies/ Home Economics",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Ornamental Horticulture"
+   ],
+   "confidence": 77,
+   "reason": "Flower arranging; title only",
+   "sweep": {
+    "subject": "Ornamental Horticulture",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "FCSH M9062",
+   "mid_today": "FCSH M9062",
+   "title": "Flower Shop Management",
+   "filed_under": "Family and Consumer Studies/ Home Economics",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Ornamental Horticulture"
+   ],
+   "confidence": 77,
+   "reason": "Running a flower shop; title only",
+   "sweep": {
+    "subject": "Ornamental Horticulture",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "FASH M9026",
+   "mid_today": "FASH M9026",
+   "title": "Upholstery",
+   "filed_under": "Fashion and Related Technologies",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Upholstering"
+   ],
+   "confidence": 91,
+   "reason": "Furniture upholstery",
+   "sweep": {
+    "subject": "Upholstering",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "FASH M9027",
+   "mid_today": "FASH M9027",
+   "title": "Advanced Upholstery Trade",
+   "filed_under": "Fashion and Related Technologies",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Upholstering"
+   ],
+   "confidence": 92,
+   "reason": "Upholstery trade",
+   "sweep": {
+    "subject": "Upholstering",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "FTVE M1149",
+   "mid_today": "FTVE M1149",
+   "title": "Introduction to Investigative Reporting",
+   "filed_under": "Film and Media Studies",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Journalism"
+   ],
+   "confidence": 90,
+   "reason": "Investigative reporting",
+   "sweep": {
+    "subject": "Journalism",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "GFCD M1047",
+   "mid_today": "GFCD M1047",
+   "title": "Studio Photography 1",
+   "filed_under": "Graphic Arts",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Photography"
+   ],
+   "confidence": 87,
+   "reason": "Studio photography",
+   "sweep": {
+    "subject": "Photography",
+    "confidence": 62
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1040",
+   "mid_today": "HLTH M1040",
+   "title": "Athletic Training 1",
+   "filed_under": "Health",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Athletic Training"
+   ],
+   "confidence": 91,
+   "reason": "Athletic training",
+   "sweep": {
+    "subject": "Athletic Training",
+    "confidence": 62
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1041",
+   "mid_today": "HLTH M1041",
+   "title": "Athletic Training 2",
+   "filed_under": "Health",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Athletic Training"
+   ],
+   "confidence": 91,
+   "reason": "Athletic training",
+   "sweep": {
+    "subject": "Athletic Training",
+    "confidence": 62
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1034",
+   "mid_today": "HLTH M1034",
+   "title": "Diagnostic Procedures 2, Adult Echocardiography",
+   "filed_under": "Health",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Cardiovascular Technology"
+   ],
+   "confidence": 93,
+   "reason": "Heart ultrasound",
+   "sweep": {
+    "subject": "Cardiovascular Technology",
+    "confidence": 72
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1054",
+   "mid_today": "HLTH M1054",
+   "title": "Introduction to Invasive Cardiology",
+   "filed_under": "Health",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Cardiovascular Technology"
+   ],
+   "confidence": 93,
+   "reason": "Heart procedures",
+   "sweep": {
+    "subject": "Cardiovascular Technology",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1175",
+   "mid_today": "HLTH M1175",
+   "title": "Echocardiography Clinical Lab 3",
+   "filed_under": "Health",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Cardiovascular Technology"
+   ],
+   "confidence": 93,
+   "reason": "Heart ultrasound",
+   "sweep": {
+    "subject": "Cardiovascular Technology",
+    "confidence": 72
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1211",
+   "mid_today": "HLTH M1211",
+   "title": "Intermediate Echocardiography Professional Practice",
+   "filed_under": "Health",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Cardiovascular Technology"
+   ],
+   "confidence": 92,
+   "reason": "Heart ultrasound practice",
+   "sweep": {
+    "subject": "Cardiovascular Technology",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1029",
+   "mid_today": "HLTH M1029",
+   "title": "Local Anesthesia and Nitrous Oxide",
+   "filed_under": "Health",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Dental Technology"
+   ],
+   "confidence": 88,
+   "reason": "Dental hygiene",
+   "sweep": {
+    "subject": "Dental Technology",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1179",
+   "mid_today": "HLTH M1179",
+   "title": "Advanced Fixed Prosthodontics",
+   "filed_under": "Health",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Dental Technology"
+   ],
+   "confidence": 91,
+   "reason": "Making crowns and bridges",
+   "sweep": {
+    "subject": "Dental Technology",
+    "confidence": 72
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1215",
+   "mid_today": "HLTH M1215",
+   "title": "Intermediate Fixed Prosthodontics",
+   "filed_under": "Health",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Dental Technology"
+   ],
+   "confidence": 91,
+   "reason": "Making crowns and bridges",
+   "sweep": {
+    "subject": "Dental Technology",
+    "confidence": 72
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1169",
+   "mid_today": "HLTH M1169",
+   "title": "Licensed Vocational Nursing - 1",
+   "filed_under": "Health",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Licensed Vocational Nursing"
+   ],
+   "confidence": 95,
+   "reason": "Vocational nursing program",
+   "sweep": {
+    "subject": "Licensed Vocational Nursing",
+    "confidence": 78
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1173",
+   "mid_today": "HLTH M1173",
+   "title": "Licensed Vocational Nursing - 2",
+   "filed_under": "Health",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Licensed Vocational Nursing"
+   ],
+   "confidence": 95,
+   "reason": "Vocational nursing program",
+   "sweep": {
+    "subject": "Licensed Vocational Nursing",
+    "confidence": 78
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1176",
+   "mid_today": "HLTH M1176",
+   "title": "Licensed Vocational Nursing - 3",
+   "filed_under": "Health",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Licensed Vocational Nursing"
+   ],
+   "confidence": 95,
+   "reason": "Vocational nursing program",
+   "sweep": {
+    "subject": "Licensed Vocational Nursing",
+    "confidence": 78
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M9022",
+   "mid_today": "HLTH M9022",
+   "title": "Communication Skills for the Funeral Assistant",
+   "filed_under": "Health",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Mortuary Science"
+   ],
+   "confidence": 89,
+   "reason": "Funeral assistant training",
+   "sweep": {
+    "subject": "Mortuary Science",
+    "confidence": 72
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1086",
+   "mid_today": "HLTH M1086",
+   "title": "Registered Nurse Competency Refresher Course",
+   "filed_under": "Health",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Nursing"
+   ],
+   "confidence": 88,
+   "reason": "Refresher for registered nurses",
+   "sweep": {
+    "subject": "Nursing",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M9024",
+   "mid_today": "HLTH M9024",
+   "title": "Exam Preparation for Occupational Therapy Assistants",
+   "filed_under": "Health",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Occupational Therapy Assisting"
+   ],
+   "confidence": 95,
+   "reason": "Occupational therapy assistant exam preparation",
+   "sweep": {
+    "subject": "Occupational Therapy Assisting",
+    "confidence": 72
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1164",
+   "mid_today": "HLTH M1164",
+   "title": "Sterile Products",
+   "filed_under": "Health",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Pharmacy Technology"
+   ],
+   "confidence": 94,
+   "reason": "Sterile drug preparation",
+   "sweep": {
+    "subject": "Pharmacy Technology",
+    "confidence": 72
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1205",
+   "mid_today": "HLTH M1205",
+   "title": "Dispensing and Compounding",
+   "filed_under": "Health",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Pharmacy Technology"
+   ],
+   "confidence": 94,
+   "reason": "Preparing medicines",
+   "sweep": {
+    "subject": "Pharmacy Technology",
+    "confidence": 72
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1009",
+   "mid_today": "HLTH M1009",
+   "title": "PTA Skills Lab - Advanced",
+   "filed_under": "Health",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Physical Therapy Assisting"
+   ],
+   "confidence": 95,
+   "reason": "Physical therapist assistant lab",
+   "sweep": {
+    "subject": "Physical Therapy Assisting",
+    "confidence": 72
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1155",
+   "mid_today": "HLTH M1155",
+   "title": "PTA Skills Lab - Intermediate",
+   "filed_under": "Health",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Physical Therapy Assisting"
+   ],
+   "confidence": 95,
+   "reason": "Physical therapist assistant lab",
+   "sweep": {
+    "subject": "Physical Therapy Assisting",
+    "confidence": 72
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1223",
+   "mid_today": "HLTH M1223",
+   "title": "Kinesiology for the PTA",
+   "filed_under": "Health",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Physical Therapy Assisting"
+   ],
+   "confidence": 93,
+   "reason": "Movement science for physical therapist assistants",
+   "sweep": {
+    "subject": "Physical Therapy Assisting",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1225",
+   "mid_today": "HLTH M1225",
+   "title": "Neurorehabilitation for the PTA",
+   "filed_under": "Health",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Physical Therapy Assisting"
+   ],
+   "confidence": 94,
+   "reason": "Rehabilitation for physical therapist assistants",
+   "sweep": {
+    "subject": "Physical Therapy Assisting",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M9074",
+   "mid_today": "HLTH M9074",
+   "title": "PTA Skills Lab - Beginning",
+   "filed_under": "Health",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Physical Therapy Assisting"
+   ],
+   "confidence": 94,
+   "reason": "Physical therapist assistant lab",
+   "sweep": {
+    "subject": "Physical Therapy Assisting",
+    "confidence": 72
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1224",
+   "mid_today": "HLTH M1224",
+   "title": "Principles of Mammography and Procedures",
+   "filed_under": "Health",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Radiological Technology"
+   ],
+   "confidence": 92,
+   "reason": "Mammography",
+   "sweep": {
+    "subject": "Radiological Technology",
+    "confidence": 78
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M9027",
+   "mid_today": "HLTH M9027",
+   "title": "Introduction to the Behavior Technician Program",
+   "filed_under": "Health",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Registered Behavior Technician"
+   ],
+   "confidence": 91,
+   "reason": "Behavior technician training",
+   "sweep": {
+    "subject": "Registered Behavior Technician",
+    "confidence": 68
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1206",
+   "mid_today": "HLTH M1206",
+   "title": "Service Delivery Issues for the SLPA",
+   "filed_under": "Health",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Speech Language Pathology"
+   ],
+   "confidence": 90,
+   "reason": "Speech-language pathology assistants",
+   "sweep": {
+    "subject": "Speech Language Pathology",
+    "confidence": 78
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1165",
+   "mid_today": "HLTH M1165",
+   "title": "Contact Lens Clinical Lab 1",
+   "filed_under": "Health",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Vision Care Technology"
+   ],
+   "confidence": 93,
+   "reason": "Contact lens fitting",
+   "sweep": {
+    "subject": "Vision Care Technology",
+    "confidence": 78
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1196",
+   "mid_today": "HLTH M1196",
+   "title": "Review Course for National Contact Lens Certification Exam",
+   "filed_under": "Health",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Vision Care Technology"
+   ],
+   "confidence": 93,
+   "reason": "Contact lens certification",
+   "sweep": {
+    "subject": "Vision Care Technology",
+    "confidence": 78
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HLTH M1208",
+   "mid_today": "HLTH M1208",
+   "title": "Optical Dispensing and Materials",
+   "filed_under": "Health",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Vision Care Technology"
+   ],
+   "confidence": 93,
+   "reason": "Eyeglass dispensing",
+   "sweep": {
+    "subject": "Vision Care Technology",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "HTEC M1103",
+   "mid_today": "HTEC M1103",
+   "title": "Certified Surgical Technologist (CST) Exam Preparation",
+   "filed_under": "Health Care Ancillaries",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Surgical Technology"
+   ],
+   "confidence": 94,
+   "reason": "Surgical technologist exam preparation",
+   "sweep": {
+    "subject": "Surgical Technology",
+    "confidence": 72
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "IMNT M1012",
+   "mid_today": "IMNT M1012",
+   "title": "Oxyfuel Gas Cutting",
+   "filed_under": "Industrial Maintenance",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Welding"
+   ],
+   "confidence": 82,
+   "reason": "Gas cutting, a welding skill",
+   "sweep": {
+    "subject": "Welding",
+    "confidence": 58
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "INDT M1120",
+   "mid_today": "INDT M1120",
+   "title": "Installing, Configuring, and Administering Linux Operating System",
+   "filed_under": "Industrial Technology",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Computer Information Systems"
+   ],
+   "confidence": 78,
+   "reason": "Installing and running operating systems",
+   "sweep": {
+    "subject": "Computer Information Systems",
+    "confidence": 72
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "INDT M1122",
+   "mid_today": "INDT M1122",
+   "title": "Advanced Techniques in Biological Electron Microscopy",
+   "filed_under": "Industrial Technology",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Electromicroscopy"
+   ],
+   "confidence": 96,
+   "reason": "Electron microscopy",
+   "sweep": {
+    "subject": "Electromicroscopy",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "INDT M1134",
+   "mid_today": "INDT M1134",
+   "title": "Electron Microscopy Basic Equipment Maintenance",
+   "filed_under": "Industrial Technology",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Electromicroscopy"
+   ],
+   "confidence": 96,
+   "reason": "Electron microscopy",
+   "sweep": {
+    "subject": "Electromicroscopy",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "INDT M1054",
+   "mid_today": "INDT M1054",
+   "title": "Computational Methods in Engineering",
+   "filed_under": "Industrial Technology",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Engineering"
+   ],
+   "confidence": 91,
+   "reason": "Computing methods for engineers",
+   "sweep": {
+    "subject": "Engineering",
+    "confidence": 62
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "INDT M1076",
+   "mid_today": "INDT M1076",
+   "title": "Introduction to the Engineering Profession",
+   "filed_under": "Industrial Technology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Engineering"
+   ],
+   "confidence": 93,
+   "reason": "The engineering profession",
+   "sweep": {
+    "subject": "Engineering",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "INDT M1140",
+   "mid_today": "INDT M1140",
+   "title": "Principles of Surface­Supplied Diving",
+   "filed_under": "Industrial Technology",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Marine Diving Technology"
+   ],
+   "confidence": 96,
+   "reason": "Commercial diving",
+   "sweep": {
+    "subject": "Marine Diving Technology",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "INDT M9005",
+   "mid_today": "INDT M9005",
+   "title": "Volvo-Dp-E/Dp-G Series Drive",
+   "filed_under": "Industrial Technology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Marine Engine Technology"
+   ],
+   "confidence": 88,
+   "reason": "Volvo boat drives; title only",
+   "sweep": {
+    "subject": "Marine Engine Technology",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "INDT M9008",
+   "mid_today": "INDT M9008",
+   "title": "Outboard Eng/Stern Drive",
+   "filed_under": "Industrial Technology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Marine Engine Technology"
+   ],
+   "confidence": 91,
+   "reason": "Boat engines; title only",
+   "sweep": {
+    "subject": "Marine Engine Technology",
+    "confidence": 72
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "INDT M1124",
+   "mid_today": "INDT M1124",
+   "title": "Advanced Sheetfed Offset Presswork",
+   "filed_under": "Industrial Technology",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Printing Technology"
+   ],
+   "confidence": 94,
+   "reason": "Offset printing",
+   "sweep": {
+    "subject": "Printing Technology",
+    "confidence": 78
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "INDT M1142",
+   "mid_today": "INDT M1142",
+   "title": "Introduction to Electronic Prepress",
+   "filed_under": "Industrial Technology",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Printing Technology"
+   ],
+   "confidence": 88,
+   "reason": "Preparing files for print",
+   "sweep": {
+    "subject": "Printing Technology",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "IDST M9071",
+   "mid_today": "IDST M9071",
+   "title": "GIS: Adv. Vector and Raster",
+   "filed_under": "Interdisciplinary Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Geography"
+   ],
+   "confidence": 83,
+   "reason": "Geographic mapping; title only",
+   "sweep": {
+    "subject": "Geography",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "IDST M9257",
+   "mid_today": "IDST M9257",
+   "title": "Intro to Geographic Info Systm",
+   "filed_under": "Interdisciplinary Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Geography"
+   ],
+   "confidence": 84,
+   "reason": "Geographic mapping; title only",
+   "sweep": {
+    "subject": "Geography",
+    "confidence": 72
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "KINE M1143",
+   "mid_today": "KINE M1143",
+   "title": "Introduction to Physical Therapy Aide",
+   "filed_under": "Kinesiology",
+   "members": 4,
+   "call": "move",
+   "subject": [
+    "Physical Therapy Assisting"
+   ],
+   "confidence": 84,
+   "reason": "Physical therapy aide training",
+   "sweep": {
+    "subject": "Physical Therapy Assisting",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "MACH M1041",
+   "mid_today": "MACH M1041",
+   "title": "Welding 1",
+   "filed_under": "Machine Tool Technology",
+   "members": 7,
+   "call": "move",
+   "subject": [
+    "Welding"
+   ],
+   "confidence": 88,
+   "reason": "Basic welding, mostly for building trades",
+   "sweep": {
+    "subject": "Welding",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "MACH M1044",
+   "mid_today": "MACH M1044",
+   "title": "Welding 2",
+   "filed_under": "Machine Tool Technology",
+   "members": 7,
+   "call": "move",
+   "subject": [
+    "Welding"
+   ],
+   "confidence": 87,
+   "reason": "Second welding course, mostly for building trades",
+   "sweep": {
+    "subject": "Welding",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "MRKT M1015",
+   "mid_today": "MRKT M1015",
+   "title": "Retailing",
+   "filed_under": "Marketing",
+   "members": 4,
+   "call": "move",
+   "subject": [
+    "Retailing"
+   ],
+   "confidence": 87,
+   "reason": "Retailing",
+   "sweep": {
+    "subject": "Retailing",
+    "confidence": 50
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "MATH M1335",
+   "mid_today": "MATH M1335",
+   "title": "Programming for Animation, Interactivity, and Games",
+   "filed_under": "Mathematics",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Multimedia"
+   ],
+   "confidence": 78,
+   "reason": "Interactive media and games",
+   "sweep": {
+    "subject": "Multimedia",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "MULT M1114",
+   "mid_today": "MULT M1114",
+   "title": "Women in Film",
+   "filed_under": "Multimedia",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Film and Media Studies"
+   ],
+   "confidence": 89,
+   "reason": "Women in film",
+   "sweep": {
+    "subject": "Film and Media Studies",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "MULT M9029",
+   "mid_today": "MULT M9029",
+   "title": "MS PowerPoint",
+   "filed_under": "Multimedia",
+   "members": 4,
+   "call": "move",
+   "subject": [
+    "Office Technologies"
+   ],
+   "confidence": 80,
+   "reason": "PowerPoint for office work",
+   "sweep": {
+    "subject": "Office Technologies",
+    "confidence": 55
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "FDNT M9034",
+   "mid_today": "FDNT M9034",
+   "title": "Dim Sum 1",
+   "filed_under": "Nutritional Science/Dietetics",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Culinary Arts/Food Technology"
+   ],
+   "confidence": 87,
+   "reason": "Cooking; title only",
+   "sweep": {
+    "subject": "Culinary Arts/Food Technology",
+    "confidence": 50
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "FDNT M9038",
+   "mid_today": "FDNT M9038",
+   "title": "Garnishing and Fruit Carving",
+   "filed_under": "Nutritional Science/Dietetics",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Culinary Arts/Food Technology"
+   ],
+   "confidence": 88,
+   "reason": "Food carving; title only",
+   "sweep": {
+    "subject": "Culinary Arts/Food Technology",
+    "confidence": 55
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "BSOT M1249",
+   "mid_today": "BSOT M1249",
+   "title": "Assistive Technology Instruction",
+   "filed_under": "Office Technologies",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Adapted Computer Technology: Disabled Students Programs and Services"
+   ],
+   "confidence": 85,
+   "reason": "Assistive technology for students with disabilities",
+   "sweep": {
+    "subject": "Adapted Computer Technology: Disabled Students Programs and Services",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "BSOT M1469",
+   "mid_today": "BSOT M1469",
+   "title": "Introduction to Banking and Financial Services",
+   "filed_under": "Office Technologies",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Banking and Finance"
+   ],
+   "confidence": 91,
+   "reason": "Banking",
+   "sweep": {
+    "subject": "Banking and Finance",
+    "confidence": 75
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "PHSC M1025",
+   "mid_today": "PHSC M1025",
+   "title": "Introductory Field Geology",
+   "filed_under": "Physical Sciences",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Earth Science"
+   ],
+   "confidence": 90,
+   "reason": "Field geology",
+   "sweep": {
+    "subject": "Earth Science",
+    "confidence": 60
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "PHSC M1027",
+   "mid_today": "PHSC M1027",
+   "title": "Physical Geology and Laboratory",
+   "filed_under": "Physical Sciences",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Earth Science"
+   ],
+   "confidence": 91,
+   "reason": "Physical geology",
+   "sweep": {
+    "subject": "Earth Science",
+    "confidence": 65
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "PHSC M1051",
+   "mid_today": "PHSC M1051",
+   "title": "Electromagnetism Laboratory for Scientists and Engineers",
+   "filed_under": "Physical Sciences",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Physics/Astronomy"
+   ],
+   "confidence": 93,
+   "reason": "Physics laboratory",
+   "sweep": {
+    "subject": "Physics/Astronomy",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "PLMB M1002",
+   "mid_today": "PLMB M1002",
+   "title": "Advanced Arc Welding",
+   "filed_under": "Plumbing",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Welding"
+   ],
+   "confidence": 86,
+   "reason": "Arc welding; one of three is for plumbers",
+   "sweep": {
+    "subject": "Welding",
+    "confidence": 70
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "RADT M1027",
+   "mid_today": "RADT M1027",
+   "title": "Dental Radiography Lab",
+   "filed_under": "Radiological Technology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Dental Technology"
+   ],
+   "confidence": 88,
+   "reason": "Dental X-rays in dental programs",
+   "sweep": {
+    "subject": "Dental Technology",
+    "confidence": 80
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "VOCE M9085",
+   "mid_today": "VOCE M9085",
+   "title": "Automatic Transmission/Transaxle (A2) ASE Preparation",
+   "filed_under": "Vocational",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Automotive Technology"
+   ],
+   "confidence": 93,
+   "reason": "Automotive certification practice",
+   "sweep": {
+    "subject": "Automotive Technology",
+    "confidence": 55
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "VOCE M9017",
+   "mid_today": "VOCE M9017",
+   "title": "Semiautomatic Arc Welding Process",
+   "filed_under": "Vocational",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Welding"
+   ],
+   "confidence": 94,
+   "reason": "Welding",
+   "sweep": {
+    "subject": "Welding",
+    "confidence": 55
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "VOCE M9021",
+   "mid_today": "VOCE M9021",
+   "title": "Automotive Welding, Cutting and Modification",
+   "filed_under": "Vocational",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Welding"
+   ],
+   "confidence": 89,
+   "reason": "Welding for automotive work",
+   "sweep": {
+    "subject": "Welding",
+    "confidence": 55
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "VOCE M9039",
+   "mid_today": "VOCE M9039",
+   "title": "Certification for Welders",
+   "filed_under": "Vocational",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Welding"
+   ],
+   "confidence": 94,
+   "reason": "Welder certification",
+   "sweep": {
+    "subject": "Welding",
+    "confidence": 55
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "VOCE M9045",
+   "mid_today": "VOCE M9045",
+   "title": "Print Reading and Computations for Welders",
+   "filed_under": "Vocational",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Welding"
+   ],
+   "confidence": 91,
+   "reason": "Reading prints for welders",
+   "sweep": {
+    "subject": "Welding",
+    "confidence": 55
+   },
+   "cobix": null
+  },
+  {
+   "group": "ready",
+   "mid_flagged": "VOCE M9049",
+   "mid_today": "VOCE M9049",
+   "title": "Construction Fabrication and Welding",
+   "filed_under": "Vocational",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Welding"
+   ],
+   "confidence": 93,
+   "reason": "Welding fabrication",
+   "sweep": {
+    "subject": "Welding",
+    "confidence": 55
+   },
+   "cobix": null
+  }
+ ]
+}
