@@ -1,89 +1,38 @@
 {
  "_about": "Built by kb/_misfile_joint_read.py. Recommendations only: nothing moves until Sam decides.",
- "cobix_on_file": 0,
+ "cobix_on_file": 365,
  "cobix_unmatched": [],
  "counts": {
-  "ready": 241,
+  "ready": 235,
+  "likely": 59,
   "split": 32,
-  "look": 92
+  "look": 39
  },
  "ready_at": 75,
  "rows": [
   {
    "group": "look",
-   "mid_flagged": "AGRI M1095",
-   "mid_today": "AGRI M1095",
-   "title": "Introduction to Wildland Fire",
+   "mid_flagged": "AGRI M1022",
+   "mid_today": "AGRI M1022",
+   "title": "Backpacking: Beginning (Tahoe)",
    "filed_under": "Agriculture",
-   "members": 3,
-   "call": "move",
-   "subject": [
-    "Forestry/Natural Resources"
-   ],
-   "confidence": 82,
-   "reason": "Wildland fire ecology and management, taught by forestry programs",
-   "sweep": {
-    "subject": "Fire Technology",
-    "confidence": 75
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "HVAC M9004",
-   "mid_today": "HVAC M9004",
-   "title": "Basic Construction Skills",
-   "filed_under": "Air Conditioning, Refrigeration, Heating",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Construction Technology"
-   ],
-   "confidence": 86,
-   "reason": "Basic wood construction and tool skills",
-   "sweep": {
-    "subject": "Carpentry",
-    "confidence": 75
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "HVAC M1121",
-   "mid_today": "HVAC M1121",
-   "title": "Introduction to the Piping Industry",
-   "filed_under": "Air Conditioning, Refrigeration, Heating",
    "members": 0,
    "call": "move",
    "subject": [
-    "Plumbing"
+    "Recreation Administration"
    ],
-   "confidence": 74,
-   "reason": "Plumbing apprenticeship; Barstow's is a general industrial piping course",
+   "confidence": 80,
+   "reason": "Backpacking skills in outdoor recreation programs",
    "sweep": {
-    "subject": "Plumbing",
+    "subject": "Recreation Administration",
     "confidence": 70
    },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "HVAC M1082",
-   "mid_today": "HVAC M1082",
-   "title": "Sf 402 Advanced Drawing & Blueprint Reading",
-   "filed_under": "Air Conditioning, Refrigeration, Heating",
-   "members": 0,
-   "call": "move",
-   "subject": [
-    "Steamfitting"
-   ],
-   "confidence": 64,
-   "reason": "Piping drawings; one course is the steamfitter track, one the plumber track",
-   "sweep": {
-    "subject": "Steamfitting",
-    "confidence": 65
-   },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Kinesiology",
+    "confidence": 84,
+    "reason": "One-unit beginning wilderness backpacking activity course (trip planning, gear, navigation) belongs in Kinesiology, not Agriculture."
+   }
   },
   {
    "group": "look",
@@ -102,121 +51,12 @@
     "subject": "African American Studies",
     "confidence": 65
    },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "ANTH M1015",
-   "mid_today": "ANTH M1015",
-   "title": "Honors: Introduction to Native American Studies",
-   "filed_under": "Anthropology",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Native American/American Indian Studies"
-   ],
-   "confidence": 64,
-   "reason": "Titled and described as Native American studies; anthropology is the cross-listing",
-   "sweep": {
-    "subject": "Native American/American Indian Studies",
-    "confidence": 70
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "ARCH M1009",
-   "mid_today": "ARCH M1009",
-   "title": "Advanced AutoCAD",
-   "filed_under": "Architecture",
-   "members": 6,
-   "call": "move",
-   "subject": [
-    "Drafting/CADD"
-   ],
-   "confidence": 91,
-   "reason": "AutoCAD across ten programs, few of them architecture",
-   "sweep": {
-    "subject": "Steamfitting",
-    "confidence": 60
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "ARTS M1420",
-   "mid_today": "ARTS M1420",
-   "title": "Wood Technology 1",
-   "filed_under": "Art",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Cabinet Making"
-   ],
-   "confidence": 74,
-   "reason": "Woodworking, furniture and cabinetry shop skills",
-   "sweep": {
-    "subject": "Furniture Making",
-    "confidence": 65
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "ARTS M1434",
-   "mid_today": "ARTS M1434",
-   "title": "Wood Technology 2",
-   "filed_under": "Art",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Cabinet Making"
-   ],
-   "confidence": 72,
-   "reason": "Cabinet and furniture making; one course is design in wood",
-   "sweep": {
-    "subject": "Furniture Making",
-    "confidence": 65
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "ARTS M1385",
-   "mid_today": "ARTS M1385",
-   "title": "Motion Picture Editing",
-   "filed_under": "Art",
-   "members": 3,
-   "call": "move",
-   "subject": [
-    "Film and Media Studies"
-   ],
-   "confidence": 74,
-   "reason": "Film editing, mostly in film and media programs",
-   "sweep": {
-    "subject": "Film and Media Studies",
-    "confidence": 70
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "ARTS M1487",
-   "mid_today": "ARTS M1487",
-   "title": "Motion Picture Production",
-   "filed_under": "Art",
-   "members": 4,
-   "call": "move",
-   "subject": [
-    "Film and Media Studies"
-   ],
-   "confidence": 74,
-   "reason": "Motion picture production in film and television programs",
-   "sweep": {
-    "subject": "Film and Media Studies",
-    "confidence": 70
-   },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "African American Studies",
+    "confidence": 92,
+    "reason": "Cross-listed ANTH R114/ETHS R114 explores African American culture, history, and diaspora, matching canonical African American Studies."
+   }
   },
   {
    "group": "look",
@@ -235,7 +75,12 @@
     "subject": "Insurance",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Insurance",
+    "confidence": 84,
+    "reason": "Introduces processing automotive insurance claims rather than hands-on auto body collision repair."
+   }
   },
   {
    "group": "look",
@@ -254,26 +99,36 @@
     "subject": "Small Engine Mechanics",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Small Engine Mechanics",
+    "confidence": 92,
+    "reason": "Covers two- and four-cycle small engine maintenance, tune-up, and repair for landscaping equipment and motorcycles."
+   }
   },
   {
    "group": "look",
-   "mid_flagged": "AUTO M9068",
-   "mid_today": "AUTO M9068",
-   "title": "Power Sprts Vch Maint/Repair",
-   "filed_under": "Automotive Technology",
+   "mid_flagged": "BIOL M1221",
+   "mid_today": "BIOL M1221",
+   "title": "Grapevine Physiology",
+   "filed_under": "Biological Sciences",
    "members": 2,
    "call": "move",
    "subject": [
-    "Motorcycle Repair"
+    "Agricultural Production"
    ],
-   "confidence": 68,
-   "reason": "Power sports vehicles; no description on file",
+   "confidence": 78,
+   "reason": "Growing grapes for wine",
    "sweep": {
-    "subject": "Motorcycle Repair",
-    "confidence": 60
+    "subject": "Agricultural Production",
+    "confidence": 55
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Agriculture",
+    "confidence": 92,
+    "reason": "VEN 135/VIT 130 are advanced viticulture courses on grapevine physiology and phenology for wine-grape vineyard operations."
+   }
   },
   {
    "group": "look",
@@ -292,45 +147,12 @@
     "subject": "Agriculture",
     "confidence": 75
    },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "BIOL M1007",
-   "mid_today": "BIOL M1007",
-   "title": "Marin County Agriculture",
-   "filed_under": "Biological Sciences",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Agriculture"
-   ],
-   "confidence": 57,
-   "reason": "County agriculture, taught by biology and environmental studies",
-   "sweep": {
+   "cobix": {
+    "call": "move",
     "subject": "Agriculture",
-    "confidence": 65
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "BIOL M1251",
-   "mid_today": "BIOL M1251",
-   "title": "Soil Science and Management",
-   "filed_under": "Biological Sciences",
-   "members": 5,
-   "call": "move",
-   "subject": [
-    "Agriculture"
-   ],
-   "confidence": 74,
-   "reason": "Soil management in farm and horticulture programs",
-   "sweep": {
-    "subject": "Agriculture",
-    "confidence": 70
-   },
-   "cobix": null
+    "confidence": 84,
+    "reason": "Hands-on beekeeping, hive equipment, bee products, and apiculture laws align with Agriculture rather than general Biological Sciences."
+   }
   },
   {
    "group": "look",
@@ -349,7 +171,12 @@
     "subject": "Health Care Ancillaries",
     "confidence": 55
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Health Care Ancillaries",
+    "confidence": 86,
+    "reason": "HIT 50B/MEDA 166/BIOL 202/BUS 205 teach clinical medical terminology, abbreviations, and diagnostic/operative terms for allied health careers."
+   }
   },
   {
    "group": "look",
@@ -368,7 +195,12 @@
     "subject": "Furniture Making",
     "confidence": 45
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Furniture Making",
+    "confidence": 75,
+    "reason": "Antique Furniture 1 relates to furniture craft/restoration rather than general Business."
+   }
   },
   {
    "group": "look",
@@ -387,121 +219,12 @@
     "subject": "Court Interpreting",
     "confidence": 50
    },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "BUSI M9137",
-   "mid_today": "BUSI M9137",
-   "title": "Revitalize Your Tired Furnitur",
-   "filed_under": "Business",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Furniture Making"
-   ],
-   "confidence": 58,
-   "reason": "Refinishing furniture, by title only",
-   "sweep": {
-    "subject": "Furniture Making",
-    "confidence": 50
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "BUSI M9007",
-   "mid_today": "BUSI M9007",
-   "title": "Med/Term Health Prof 2",
-   "filed_under": "Business",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Health Care Ancillaries"
-   ],
-   "confidence": 68,
-   "reason": "Medical terms for health jobs; no description on file",
-   "sweep": {
-    "subject": "Health Care Ancillaries",
-    "confidence": 50
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "BUSI M9139",
-   "mid_today": "BUSI M9139",
-   "title": "Medical Term for Hlthcare Prof",
-   "filed_under": "Business",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Health Care Ancillaries"
-   ],
-   "confidence": 70,
-   "reason": "Medical terms for health jobs; no description on file",
-   "sweep": {
-    "subject": "Health Care Ancillaries",
-    "confidence": 50
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "BUSI M1266",
-   "mid_today": "BUSI M1266",
-   "title": "Introduction to Learning Disabilities",
-   "filed_under": "Business",
-   "members": 4,
-   "call": "move",
-   "subject": [
-    "Learning Disabilities: Disabled Student Programs and Services"
-   ],
-   "confidence": 76,
-   "reason": "Learning disabilities, mostly in support programs",
-   "sweep": {
-    "subject": "Learning Disabilities: Specialist",
-    "confidence": 80
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "BUSI M1475",
-   "mid_today": "BUSI M1475",
-   "title": "Shorthand Speed Building and Transcription",
-   "filed_under": "Business",
-   "members": 0,
-   "call": "move",
-   "subject": [
-    "Office Technologies"
-   ],
-   "confidence": 66,
-   "reason": "Shorthand and transcription for office work; could be court reporting",
-   "sweep": {
-    "subject": "Court Reporting",
-    "confidence": 65
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "CARP M1008",
-   "mid_today": "CARP M1008",
-   "title": "Standard First Aid",
-   "filed_under": "Carpentry",
-   "members": 4,
-   "call": "move",
-   "subject": [
-    "Health"
-   ],
-   "confidence": 60,
-   "reason": "First aid, taught to several building trades",
-   "sweep": {
-    "subject": "Health",
-    "confidence": 55
-   },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Foreign Languages",
+    "confidence": 84,
+    "reason": "BA 57/132 train bilingual Spanish/English medical interpreters and translators rather than general Business."
+   }
   },
   {
    "group": "look",
@@ -520,7 +243,12 @@
     "subject": "Psychology",
     "confidence": 55
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Psychology",
+    "confidence": 88,
+    "reason": "PSYC 150/CDE 31 cover psychological learning theories, intelligence, and human development applied to educational settings."
+   }
   },
   {
    "group": "look",
@@ -539,159 +267,36 @@
     "subject": "Music",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Music",
+    "confidence": 84,
+    "reason": "MUSC 108/MUST 152 survey the historical, cultural, and musical evolution of hip hop, fitting general Music history/appreciation."
+   }
   },
   {
    "group": "look",
-   "mid_flagged": "COMM M9002",
-   "mid_today": "COMM M9002",
-   "title": "Content Management Basics",
+   "mid_flagged": "COMM M9001",
+   "mid_today": "COMM M9001",
+   "title": "Advanced Photo Processing",
    "filed_under": "Communication Studies",
    "members": 2,
    "call": "move",
    "subject": [
-    "Computer Information Systems"
+    "Photography"
    ],
-   "confidence": 66,
-   "reason": "Building websites with content software",
+   "confidence": 78,
+   "reason": "Photo editing and workflow",
    "sweep": {
-    "subject": "Computer Information Systems",
-    "confidence": 60
+    "subject": "Photography",
+    "confidence": 80
    },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "COMM M9005",
-   "mid_today": "COMM M9005",
-   "title": "Content Management Systems 1",
-   "filed_under": "Communication Studies",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Computer Information Systems"
-   ],
-   "confidence": 70,
-   "reason": "Content management systems",
-   "sweep": {
-    "subject": "Computer Information Systems",
-    "confidence": 65
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "COMM M9006",
-   "mid_today": "COMM M9006",
-   "title": "Content Management Systems 2",
-   "filed_under": "Communication Studies",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Computer Information Systems"
-   ],
-   "confidence": 74,
-   "reason": "Customizing website software",
-   "sweep": {
-    "subject": "Computer Information Systems",
-    "confidence": 65
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "COMM M9007",
-   "mid_today": "COMM M9007",
-   "title": "Web Site Creation",
-   "filed_under": "Communication Studies",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Computer Information Systems"
-   ],
-   "confidence": 74,
-   "reason": "Building web pages with HTML",
-   "sweep": {
-    "subject": "Computer Information Systems",
-    "confidence": 65
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "COMM M9016",
-   "mid_today": "COMM M9016",
-   "title": "Modern Web Development Tools",
-   "filed_under": "Communication Studies",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Computer Information Systems"
-   ],
-   "confidence": 74,
-   "reason": "Web development tools",
-   "sweep": {
-    "subject": "Computer Information Systems",
-    "confidence": 70
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "COMM M9022",
-   "mid_today": "COMM M9022",
-   "title": "Virtual Reality",
-   "filed_under": "Communication Studies",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Multimedia"
-   ],
-   "confidence": 58,
-   "reason": "Virtual reality, by title only",
-   "sweep": {
-    "subject": "Multimedia",
-    "confidence": 55
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "COMM M1105",
-   "mid_today": "COMM M1105",
-   "title": "Speech-Language-Hearing Assistance",
-   "filed_under": "Communication Studies",
-   "members": 0,
-   "call": "move",
-   "subject": [
-    "Speech Language Pathology: Disabled Student Programs and Services"
-   ],
-   "confidence": 68,
-   "reason": "Individual speech help for students",
-   "sweep": {
-    "subject": "Speech Language Pathology",
-    "confidence": 75
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "COMM M1106",
-   "mid_today": "COMM M1106",
-   "title": "Beg Cmptr Spch Lang/Cog Skills",
-   "filed_under": "Communication Studies",
-   "members": 0,
-   "call": "move",
-   "subject": [
-    "Speech Language Pathology: Disabled Student Programs and Services"
-   ],
-   "confidence": 62,
-   "reason": "Computer practice for speech and thinking skills; title only",
-   "sweep": {
-    "subject": "Speech Language Pathology: Disabled Student Programs and Services",
-    "confidence": 65
-   },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Photographic Technology/ Commercial Photography",
+    "confidence": 88,
+    "reason": "Noncredit course trains professional photographers in RAW/JPEG photo management and editing workflows."
+   }
   },
   {
    "group": "look",
@@ -710,83 +315,12 @@
     "subject": "Electromechanical Technology",
     "confidence": 70
    },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "ITIS M1605",
-   "mid_today": "ITIS M1605",
-   "title": "Electronic Systems Measurement and Troubleshooting",
-   "filed_under": "Computer Information Systems",
-   "members": 0,
-   "call": "move",
-   "subject": [
-    "Electronics"
-   ],
-   "confidence": 82,
-   "reason": "Electronic measuring and testing",
-   "sweep": {
-    "subject": "Electronic Technology",
-    "confidence": 75
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "ITIS M1136",
-   "mid_today": "ITIS M1136",
-   "title": "Digital Audio Production",
-   "filed_under": "Computer Information Systems",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Media Production"
-   ],
-   "confidence": 58,
-   "reason": "Audio production for several media",
-   "sweep": {
-    "subject": "Commercial Music",
-    "confidence": 65
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "ITIS M1595",
-   "mid_today": "ITIS M1595",
-   "title": "Intermediate Robotics and Embedded System Design",
-   "filed_under": "Computer Information Systems",
-   "members": 0,
-   "call": "move",
-   "subject": [
-    "Robotics"
-   ],
-   "confidence": 52,
-   "reason": "Robotics and embedded systems; computer science is also fair",
-   "sweep": {
-    "subject": "Robotics",
-    "confidence": 60
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "ITIS M1608",
-   "mid_today": "ITIS M1608",
-   "title": "Introduction to Fiber Optics",
-   "filed_under": "Computer Information Systems",
-   "members": 0,
-   "call": "move",
-   "subject": [
-    "Telecommunication Technology"
-   ],
-   "confidence": 74,
-   "reason": "Fiber optic cable and networks",
-   "sweep": {
-    "subject": "Telecommunication Technology",
-    "confidence": 60
-   },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Electronics",
+    "confidence": 86,
+    "reason": "ELTEC 232/ELEC 37/CSIS 255/TECH 135 F cover Programmable Logic Controllers, ladder logic, electronic circuits, and industrial automation."
+   }
   },
   {
    "group": "look",
@@ -805,7 +339,12 @@
     "subject": "Uncrewed Aircraft System (UAS) Technology",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Robotics",
+    "confidence": 80,
+    "reason": "Covers coordination and behavioral programming of drones and autonomous devices rather than general CIS."
+   }
   },
   {
    "group": "look",
@@ -824,26 +363,12 @@
     "subject": "Media Production",
     "confidence": 60
    },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "CNSM M1020",
-   "mid_today": "CNSM M1020",
-   "title": "Steam Plant Operation 2",
-   "filed_under": "Construction Management",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Industrial Maintenance"
-   ],
-   "confidence": 62,
-   "reason": "Running steam plant equipment",
-   "sweep": {
-    "subject": "Steamfitting",
-    "confidence": 60
-   },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Media Production",
+    "confidence": 92,
+    "reason": "FILM 127/CS 74.22/CS 774.2 teach non-linear digital video editing, color correction, and post-production rather than Computer Science."
+   }
   },
   {
    "group": "look",
@@ -862,26 +387,12 @@
     "subject": "Electronic Technology",
     "confidence": 75
    },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "CNST M1106",
-   "mid_today": "CNST M1106",
-   "title": "Mine Safety & Health Admin.-New Miner Qual. Studies-Journeyman",
-   "filed_under": "Construction Technology",
-   "members": 0,
-   "call": "move",
-   "subject": [
-    "Industrial Safety"
-   ],
-   "confidence": 74,
-   "reason": "Mine safety training",
-   "sweep": {
-    "subject": "Mining and Metallurgy",
-    "confidence": 75
-   },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Electronics",
+    "confidence": 82,
+    "reason": "Industrial Electronics I covers electromechanical and electronic control devices in manufacturing and environmental process control."
+   }
   },
   {
    "group": "look",
@@ -900,7 +411,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 92,
+    "reason": "NC.LSKL 90/LSKL 8 introduce dynamics of addiction, substance abuse, and treatment options."
+   }
   },
   {
    "group": "look",
@@ -919,64 +435,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "COUN M9017",
-   "mid_today": "COUN M9017",
-   "title": "Community Mental Health Preparation 1",
-   "filed_under": "Counseling",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Counseling: Mental Health"
-   ],
-   "confidence": 60,
-   "reason": "Training for community mental health work",
-   "sweep": {
-    "subject": "Counseling: Mental Health",
-    "confidence": 60
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "COUN M9018",
-   "mid_today": "COUN M9018",
-   "title": "Community Mental Health Preparation 2",
-   "filed_under": "Counseling",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Counseling: Mental Health"
-   ],
-   "confidence": 60,
-   "reason": "Training for community mental health work",
-   "sweep": {
-    "subject": "Counseling: Mental Health",
-    "confidence": 60
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "COUN M9008",
-   "mid_today": "COUN M9008",
-   "title": "Ombudsmanship/Long-Term Care",
-   "filed_under": "Counseling",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Gerontology"
-   ],
-   "confidence": 60,
-   "reason": "Advocating for people in long-term care; title only",
-   "sweep": {
-    "subject": "Gerontology",
-    "confidence": 60
-   },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 92,
+    "reason": "NC.LSKL 91/LSKL 9 examine drug and alcohol abuse, detox processes, recovery, and support groups."
+   }
   },
   {
    "group": "look",
@@ -995,7 +459,36 @@
     "subject": "Sign Language, American",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Deaf and Hearing Impaired: Disabled Students Programs and Services",
+    "confidence": 85,
+    "reason": "Noncredit Communicating with Deaf course (COUNS 906/908) fits DSPS Deaf and Hearing Impaired services."
+   }
+  },
+  {
+   "group": "look",
+   "mid_flagged": "CULN M1050",
+   "mid_today": "CULN M1050",
+   "title": "Basic Wine Grape Viticulture",
+   "filed_under": "Culinary Arts/Food Technology",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Agricultural Production"
+   ],
+   "confidence": 80,
+   "reason": "Growing wine grapes",
+   "sweep": {
+    "subject": "Agricultural Production",
+    "confidence": 60
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Agriculture",
+    "confidence": 92,
+    "reason": "VIT 55/CAHM 77/177 cover wine grape viticulture, vine biology, vineyard management, propagation, and pest control."
+   }
   },
   {
    "group": "look",
@@ -1014,140 +507,36 @@
     "subject": "Dietetic Technician",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Dietetic Technician",
+    "confidence": 90,
+    "reason": "NUTR 118/CULIN 118 studies healthcare facility dietary department operations and therapeutic menus for disease conditions."
+   }
   },
   {
    "group": "look",
-   "mid_flagged": "ECON M1033",
-   "mid_today": "ECON M1033",
-   "title": "Intro to Statistics",
-   "filed_under": "Economics",
-   "members": 3,
-   "call": "move",
-   "subject": [
-    "Mathematics"
-   ],
-   "confidence": 72,
-   "reason": "Statistics, cross-listed in economics, psychology and sociology",
-   "sweep": {
-    "subject": "Mathematics",
-    "confidence": 60
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "EDUC M9043",
-   "mid_today": "EDUC M9043",
-   "title": "Ocean Lifeguard Academy Orientation",
+   "mid_flagged": "EDUC M1063",
+   "mid_today": "EDUC M1063",
+   "title": "Beginning Spring Spirit Training",
    "filed_under": "Education",
    "members": 0,
    "call": "move",
    "subject": [
-    "Public Safety"
-   ],
-   "confidence": 64,
-   "reason": "Ocean lifeguard academy",
-   "sweep": {
-    "subject": "Public Safety",
-    "confidence": 60
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "EDUC M9049",
-   "mid_today": "EDUC M9049",
-   "title": "Annual Ocean Lifeguard Recertification/Inservice - Professional",
-   "filed_under": "Education",
-   "members": 0,
-   "call": "move",
-   "subject": [
-    "Public Safety"
-   ],
-   "confidence": 64,
-   "reason": "Ocean lifeguard recertification",
-   "sweep": {
-    "subject": "Public Safety",
-    "confidence": 60
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "EDUC M1054",
-   "mid_today": "EDUC M1054",
-   "title": "Outdoor & Adventure Activities",
-   "filed_under": "Education",
-   "members": 0,
-   "call": "move",
-   "subject": [
-    "Recreation Administration"
-   ],
-   "confidence": 90,
-   "reason": "Outdoor recreation in a recreation department",
-   "sweep": {
-    "subject": "Kinesiology",
-    "confidence": 65
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "EDUC M1059",
-   "mid_today": "EDUC M1059",
-   "title": "AMGA Climbing Wall Instructor",
-   "filed_under": "Education",
-   "members": 0,
-   "call": "move",
-   "subject": [
-    "Recreation Administration"
+    "Kinesiology"
    ],
    "confidence": 78,
-   "reason": "Climbing instructor training in outdoor recreation",
+   "reason": "Spirit squad training in physical education",
    "sweep": {
     "subject": "Kinesiology",
-    "confidence": 75
+    "confidence": 80
    },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "ELEC M9059",
-   "mid_today": "ELEC M9059",
-   "title": "Job Planning for Painting/Coating/Decorating Trades",
-   "filed_under": "Electricity",
-   "members": 0,
-   "call": "move",
-   "subject": [
-    "Construction Technology"
-   ],
-   "confidence": 72,
-   "reason": "Painting trade apprenticeship; the list has no painting subject",
-   "sweep": {
-    "subject": "Construction Technology",
-    "confidence": 70
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "ELEC M9060",
-   "mid_today": "ELEC M9060",
-   "title": "Detailing for Reinforcing Iron",
-   "filed_under": "Electricity",
-   "members": 0,
-   "call": "move",
-   "subject": [
-    "Construction Technology"
-   ],
-   "confidence": 66,
-   "reason": "Reinforcing iron apprenticeship; the list has no ironworking subject",
-   "sweep": {
-    "subject": "Construction Technology",
-    "confidence": 65
-   },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Dance",
+    "confidence": 80,
+    "reason": "Focuses on beginning Hip Hop and Jazz performance skills for athletic and community events rather than Education."
+   }
   },
   {
    "group": "look",
@@ -1166,7 +555,36 @@
     "subject": "Health and Safety: Noncredit",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Health and Safety: Noncredit",
+    "confidence": 88,
+    "reason": "Noncredit OSHA-mandated Bloodborne Pathogens workplace safety training was misfiled under Electricity."
+   }
+  },
+  {
+   "group": "look",
+   "mid_flagged": "ELEC M9031",
+   "mid_today": "ELEC M9031",
+   "title": "Literacy Skills for General Education Development (GED) Success",
+   "filed_under": "Electricity",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Interdisciplinary-Basic Skills: Noncredit"
+   ],
+   "confidence": 83,
+   "reason": "GED preparation in reading and writing",
+   "sweep": {
+    "subject": "Interdisciplinary-Basic Skills: Noncredit",
+    "confidence": 80
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Reading-Basic Skills: Noncredit",
+    "confidence": 85,
+    "reason": "Noncredit GED literacy preparation for the Reasoning Through Language Arts subtest belongs in noncredit basic skills, not Electricity."
+   }
   },
   {
    "group": "look",
@@ -1185,45 +603,12 @@
     "subject": "Fire Technology",
     "confidence": 70
    },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "ENGR M1065",
-   "mid_today": "ENGR M1065",
-   "title": "Intermediate Robotic Programming",
-   "filed_under": "Engineering",
-   "members": 3,
-   "call": "move",
-   "subject": [
-    "Robotics"
-   ],
-   "confidence": 62,
-   "reason": "Half programs robots, half is robotic welding",
-   "sweep": {
-    "subject": "Welding",
-    "confidence": 60
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "ENGL M1095",
-   "mid_today": "ENGL M1095",
-   "title": "Computer Augmented Design Techniques 1",
-   "filed_under": "English",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Drafting/CADD"
-   ],
-   "confidence": 68,
-   "reason": "Computer drafting by title; ENG GEN is engineering, not English",
-   "sweep": {
-    "subject": "Drafting/CADD",
-    "confidence": 80
-   },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Fire Technology",
+    "confidence": 82,
+    "reason": "Apprenticeship training for Hazardous Material Response Technicians aligns with Fire Technology/HazMat response rather than EMS."
+   }
   },
   {
    "group": "look",
@@ -1242,26 +627,12 @@
     "subject": "Environmental Technologies",
     "confidence": 70
    },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "FCSH M9022",
-   "mid_today": "FCSH M9022",
-   "title": "Air Brush Your Creative Design",
-   "filed_under": "Family and Consumer Studies/ Home Economics",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Art"
-   ],
-   "confidence": 66,
-   "reason": "Airbrush; title only",
-   "sweep": {
-    "subject": "Art",
-    "confidence": 70
-   },
-   "cobix": null
+   "cobix": {
+    "call": "split",
+    "subject": "Environmental Technologies / Geography",
+    "confidence": 92,
+    "reason": "Mixes four Introduction to Sustainability courses (E S 2, SUST 101) with San Jose City's GLOBL 3 (World Regions in a Global Context, regional geography)."
+   }
   },
   {
    "group": "look",
@@ -1280,26 +651,12 @@
     "subject": "Dietetic Technician",
     "confidence": 70
    },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "FCSH M9050",
-   "mid_today": "FCSH M9050",
-   "title": "Ikebana Design",
-   "filed_under": "Family and Consumer Studies/ Home Economics",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Ornamental Horticulture"
-   ],
-   "confidence": 74,
-   "reason": "Flower arranging; title only",
-   "sweep": {
-    "subject": "Ornamental Horticulture",
-    "confidence": 75
-   },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Dietetic Technician",
+    "confidence": 88,
+    "reason": "Dietary Health Services Clinical Experience (FACS 259/260) is supervised clinical practice for dietetic/dietary services technicians."
+   }
   },
   {
    "group": "look",
@@ -1318,26 +675,12 @@
     "subject": "Computer Information Systems",
     "confidence": 70
    },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "INDT M1056",
-   "mid_today": "INDT M1056",
-   "title": "Introduction to Programming Concepts and Methodologies for Engineers",
-   "filed_under": "Industrial Technology",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Engineering"
-   ],
-   "confidence": 88,
-   "reason": "Programming for engineers",
-   "sweep": {
-    "subject": "Computer Science",
-    "confidence": 62
-   },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Computer Information Systems",
+    "confidence": 95,
+    "reason": "CompTIA Security+ and modern computer networking (protocols, topologies, hardware, network OS) belong in Computer Information Systems."
+   }
   },
   {
    "group": "look",
@@ -1356,26 +699,12 @@
     "subject": "Law",
     "confidence": 75
    },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "EDTC M1002",
-   "mid_today": "EDTC M1002",
-   "title": "Adobe Illustrator Overview",
-   "filed_under": "Instructional Design/Technology",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Graphic Arts"
-   ],
-   "confidence": 74,
-   "reason": "Illustrator and Photoshop",
-   "sweep": {
-    "subject": "Graphic Arts",
-    "confidence": 60
-   },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Political Science",
+    "confidence": 88,
+    "reason": "Cross-listed PS 60/GSS 60 investigates how law, public policy, and politics define citizenship and democratic rights."
+   }
   },
   {
    "group": "look",
@@ -1394,7 +723,12 @@
     "subject": "Fashion and Related Technologies",
     "confidence": 72
    },
-   "cobix": null
+   "cobix": {
+    "call": "stay",
+    "subject": "Interior Design",
+    "confidence": 82,
+    "reason": "Both members (Chabot ID 55, Las Positas INTD 10) are Interior Design courses covering textiles for home furnishings and apparel."
+   }
   },
   {
    "group": "look",
@@ -1413,64 +747,12 @@
     "subject": "Health",
     "confidence": 60
    },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "MULT M9026",
-   "mid_today": "MULT M9026",
-   "title": "How to Use a Palm Os Pda",
-   "filed_under": "Multimedia",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Computer Information Systems"
-   ],
-   "confidence": 66,
-   "reason": "Using a handheld organizer; title only",
-   "sweep": {
-    "subject": "Computer Information Systems",
-    "confidence": 55
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "MUSI M1081",
-   "mid_today": "MUSI M1081",
-   "title": "Thea 290 F",
-   "filed_under": "Music",
-   "members": 0,
-   "call": "move",
-   "subject": [
-    "Drama/Theater Arts"
-   ],
-   "confidence": 56,
-   "reason": "Shell cross-listed in music and theater; the only description is theater's",
-   "sweep": {
-    "subject": "Drama/Theater Arts",
-    "confidence": 70
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "PHSC M1003",
-   "mid_today": "PHSC M1003",
-   "title": "Astronomy the Solar System",
-   "filed_under": "Physical Sciences",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Astronomy"
-   ],
-   "confidence": 93,
-   "reason": "Astronomy of the solar system",
-   "sweep": {
-    "subject": "Physics/Astronomy",
-    "confidence": 60
-   },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Health",
+    "confidence": 84,
+    "reason": "Cross-listed NUTR 52N/MGMT 52N focuses on healthy eating, sleep habits, and personal wellness rather than Management."
+   }
   },
   {
    "group": "look",
@@ -1489,7 +771,12 @@
     "subject": "Court Interpreting",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Foreign Languages",
+    "confidence": 84,
+    "reason": "Advanced Vietnamese consecutive interpreting and note-taking belongs in Foreign Languages, not Public Safety."
+   }
   },
   {
    "group": "look",
@@ -1508,7 +795,12 @@
     "subject": "Court Interpreting",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Foreign Languages",
+    "confidence": 90,
+    "reason": "English-to-Spanish specialty translation across healthcare, legal, literary, and business texts belongs in Foreign Languages."
+   }
   },
   {
    "group": "look",
@@ -1527,7 +819,12 @@
     "subject": "Court Interpreting",
     "confidence": 72
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Health Care Ancillaries",
+    "confidence": 76,
+    "reason": "Trains healthcare interpreters in pediatric genetic disorder terminology and clinical communication, not Public Safety."
+   }
   },
   {
    "group": "look",
@@ -1546,121 +843,12 @@
     "subject": "Court Interpreting",
     "confidence": 75
    },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "PUBS M9001",
-   "mid_today": "PUBS M9001",
-   "title": "Braille Transcribing: Advanced Symbols and Formatting Manuscripts",
-   "filed_under": "Public Safety",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Disabled Student Programs and Services: Noncredit"
-   ],
-   "confidence": 42,
-   "reason": "Braille transcribing; no subject on the list fits well",
-   "sweep": {
-    "subject": "Specialized Instruction: Vocational Noncredit",
-    "confidence": 70
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "PUBS M9002",
-   "mid_today": "PUBS M9002",
-   "title": "Braille Transcribing: Basic Rules",
-   "filed_under": "Public Safety",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Disabled Student Programs and Services: Noncredit"
-   ],
-   "confidence": 42,
-   "reason": "Braille transcribing; no subject on the list fits well",
-   "sweep": {
-    "subject": "Specialized Instruction: Vocational Noncredit",
-    "confidence": 70
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "PUBS M9003",
-   "mid_today": "PUBS M9003",
-   "title": "Braille Transcribing - Formatting Contracted Unified English Braille",
-   "filed_under": "Public Safety",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Disabled Student Programs and Services: Noncredit"
-   ],
-   "confidence": 42,
-   "reason": "Braille transcribing; no subject on the list fits well",
-   "sweep": {
-    "subject": "Specialized Instruction: Vocational Noncredit",
-    "confidence": 70
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "PUBS M9005",
-   "mid_today": "PUBS M9005",
-   "title": "Braille Transcribing: Reading and Writing Contractions",
-   "filed_under": "Public Safety",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Disabled Student Programs and Services: Noncredit"
-   ],
-   "confidence": 42,
-   "reason": "Braille transcribing; no subject on the list fits well",
-   "sweep": {
-    "subject": "Specialized Instruction: Vocational Noncredit",
-    "confidence": 70
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "PUBS M9007",
-   "mid_today": "PUBS M9007",
-   "title": "Introduction to Diné Language and Culture for the Workplace",
-   "filed_under": "Public Safety",
-   "members": 0,
-   "call": "move",
-   "subject": [
-    "Foreign Languages"
-   ],
-   "confidence": 76,
-   "reason": "Navajo language",
-   "sweep": {
-    "subject": "Native American/American Indian Studies",
-    "confidence": 80
-   },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "READ M1022",
-   "mid_today": "READ M1022",
-   "title": "Read Math Intro to Calculus",
-   "filed_under": "Reading",
-   "members": 0,
-   "call": "stay",
-   "subject": [
-    "Reading"
-   ],
-   "confidence": 78,
-   "reason": "Teaches reading strategies, using math textbooks",
-   "sweep": {
-    "subject": "Mathematics",
-    "confidence": 55
-   },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Foreign Languages",
+    "confidence": 92,
+    "reason": "Spanish reading, writing, grammar, and text analysis for Spanish/English interpreters and translators belongs in Foreign Languages."
+   }
   },
   {
    "group": "look",
@@ -1679,7 +867,12 @@
     "subject": "Reading",
     "confidence": 72
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Reading",
+    "confidence": 72,
+    "reason": "Title Intensive University Preparation - Academic Reading 1 indicates college-prep academic reading rather than American Sign Language."
+   }
   },
   {
    "group": "look",
@@ -1698,7 +891,12 @@
     "subject": "Reading",
     "confidence": 72
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Reading",
+    "confidence": 72,
+    "reason": "Title Intensive University Preparation - Academic Reading 2 indicates college-prep academic reading rather than American Sign Language."
+   }
   },
   {
    "group": "look",
@@ -1717,26 +915,12 @@
     "subject": "Mathematics",
     "confidence": 65
    },
-   "cobix": null
-  },
-  {
-   "group": "look",
-   "mid_flagged": "SOCI M1064",
-   "mid_today": "SOCI M1064",
-   "title": "Introduction to Research Methods",
-   "filed_under": "Sociology",
-   "members": 11,
-   "call": "stay",
-   "subject": [
-    "Sociology"
-   ],
-   "confidence": 66,
-   "reason": "Social science research methods; six colleges, five departments",
-   "sweep": {
-    "subject": "Anthropology",
-    "confidence": 68
-   },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Mathematics-Basic Skills: Noncredit",
+    "confidence": 88,
+    "reason": "Noncredit Statistics EDGE prepares incoming students for college-level statistical calculations and interpretation."
+   }
   },
   {
    "group": "look",
@@ -1755,7 +939,12 @@
     "subject": "Broadcasting Technology",
     "confidence": 62
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Media Production",
+    "confidence": 90,
+    "reason": "TVR 125A/125B cover three-camera and film-style television drama production, directing, lighting, and post-production."
+   }
   },
   {
    "group": "split",
@@ -1775,7 +964,12 @@
     "subject": "Earth Science",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Earth Science",
+    "confidence": 90,
+    "reason": "Field study of natural processes, geology, and tectonics of the California coastal mountains, not astronomy."
+   }
   },
   {
    "group": "split",
@@ -1795,7 +989,12 @@
     "subject": "Auto Body Technology",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Auto Body Technology",
+    "confidence": 92,
+    "reason": "ACRT 107C teaches MIG welding specifically for auto body collision repair rather than general automotive mechanics."
+   }
   },
   {
    "group": "split",
@@ -1815,7 +1014,12 @@
     "subject": "Construction Technology",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Construction Technology",
+    "confidence": 95,
+    "reason": "Title and description explicitly specify independent study/practicum in construction technology, not Automotive Technology."
+   }
   },
   {
    "group": "split",
@@ -1835,7 +1039,12 @@
     "subject": "Industrial Safety",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Industrial Safety",
+    "confidence": 94,
+    "reason": "AT 21/LABR 123A cover OSHA legislation, workplace health and safety, industrial hygiene, PPE, and machine guarding."
+   }
   },
   {
    "group": "split",
@@ -1855,7 +1064,12 @@
     "subject": "Uncrewed Aircraft System (UAS) Technology",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Uncrewed Aircraft System (UAS) Technology",
+    "confidence": 98,
+    "reason": "All five members prepare students for FAA Part 107 Remote Pilot certification and small UAS operations."
+   }
   },
   {
    "group": "split",
@@ -1875,7 +1089,12 @@
     "subject": "Dental Technology",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Dental Technology",
+    "confidence": 92,
+    "reason": "Focuses on head/neck anatomy, oral cavity, human dentition, tooth morphology, and oral histology for dental students."
+   }
   },
   {
    "group": "split",
@@ -1895,7 +1114,12 @@
     "subject": "Culinary Arts/Food Technology",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Culinary Arts/Food Technology",
+    "confidence": 90,
+    "reason": "Introduces food sciences with a focus on hands-on culinary preparation and food safety rather than general Chemistry."
+   }
   },
   {
    "group": "split",
@@ -1915,7 +1139,12 @@
     "subject": "Physics/Astronomy",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "stay",
+    "subject": "Chemistry",
+    "confidence": 92,
+    "reason": "Despite 'Physics 143' in the title, the description explicitly supplements CHEM 143 (dimensional analysis, nomenclature, concurrent with CHEM 143)."
+   }
   },
   {
    "group": "split",
@@ -1936,7 +1165,12 @@
     "subject": "Culinary Arts/Food Technology",
     "confidence": 50
    },
-   "cobix": null
+   "cobix": {
+    "call": "stay",
+    "subject": "Child Development/Early Childhood Education",
+    "confidence": 82,
+    "reason": "ECSN 7313/ELDV 7313 apply child growth observation and assessment skills directly to prepare students for Early Child Care Studies."
+   }
   },
   {
    "group": "split",
@@ -1956,7 +1190,12 @@
     "subject": "Air Conditioning, Refrigeration, Heating",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Air Conditioning, Refrigeration, Heating",
+    "confidence": 95,
+    "reason": "Covers reciprocating compressor disassembly, refrigerant gas, starters, and troubleshooting in HVAC/R systems."
+   }
   },
   {
    "group": "split",
@@ -1976,7 +1215,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 80,
+    "reason": "HMS-47 introduces residential treatment counseling in diversion programs, group homes, halfway houses, and correctional settings."
+   }
   },
   {
    "group": "split",
@@ -1996,7 +1240,12 @@
     "subject": "Drama/Theater Arts",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "stay",
+    "subject": "Dance",
+    "confidence": 80,
+    "reason": "Both members (DANC 271A at SD City and SD Mesa) are Dance production courses teaching costume design specifically for dance productions."
+   }
   },
   {
    "group": "split",
@@ -2017,7 +1266,12 @@
     "subject": "Construction Technology",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Electricity",
+    "confidence": 86,
+    "reason": "Covers low-voltage building electrical systems (fire/security alarms, voice/data, signaling, fiber optics), not Diesel Mechanics."
+   }
   },
   {
    "group": "split",
@@ -2037,7 +1291,12 @@
     "subject": "Plumbing",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Plumbing",
+    "confidence": 96,
+    "reason": "UA Union Plumbers/Fitters apprenticeship course on medical gas and vacuum piping system installation and maintenance."
+   }
   },
   {
    "group": "split",
@@ -2057,7 +1316,12 @@
     "subject": "History",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Asian American Studies",
+    "confidence": 92,
+    "reason": "Both members (ASAME 045A) teach Asian American history to 1945 and match the canonical Asian American Studies subject."
+   }
   },
   {
    "group": "split",
@@ -2078,7 +1342,12 @@
     "subject": "History",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Chicano Studies",
+    "confidence": 82,
+    "reason": "Honors Chicano History to 1877 (cross-listed HIST 21AH/ETHN 21AH) fits the specific canonical Chicano Studies subject."
+   }
   },
   {
    "group": "split",
@@ -2098,7 +1367,12 @@
     "subject": "Radiological Technology",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Diagnostic Medical Technology",
+    "confidence": 92,
+    "reason": "Description explicitly covers comprehensive review of diagnostic medical sonography coursework for national registry exams."
+   }
   },
   {
    "group": "split",
@@ -2118,7 +1392,12 @@
     "subject": "Occupational Therapy Assisting",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Physical Therapy Assisting",
+    "confidence": 97,
+    "reason": "PHYR 275/276 train Physical Therapist Assistant students in orthopedic clinical treatment and rehabilitation."
+   }
   },
   {
    "group": "split",
@@ -2138,7 +1417,12 @@
     "subject": "Nursing",
     "confidence": 78
    },
-   "cobix": null
+   "cobix": {
+    "call": "stay",
+    "subject": "Health Care Ancillaries",
+    "confidence": 88,
+    "reason": "All four members are Medical Assisting / Allied Health clinical office courses (minor office surgery, asepsis, wound care), which live under Health Care Ancillaries."
+   }
   },
   {
    "group": "split",
@@ -2158,7 +1442,12 @@
     "subject": "Respiratory Technologies",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "stay",
+    "subject": "Health Care Ancillaries",
+    "confidence": 90,
+    "reason": "All three members are Medical Assisting clinical courses (vital signs, patient intake, assisting with physical exams), which live under Health Care Ancillaries."
+   }
   },
   {
    "group": "split",
@@ -2179,7 +1468,12 @@
     "subject": "Emergency Medical Technologies",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "stay",
+    "subject": "Health Information Technology",
+    "confidence": 70,
+    "reason": "Description focuses on healthcare continuous quality improvement, medical staff peer review, utilization review, and risk management (title mentions EMS Leadership)."
+   }
   },
   {
    "group": "split",
@@ -2201,7 +1495,12 @@
     "subject": "Aviation",
     "confidence": 72
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Fluid Mechanics Technology",
+    "confidence": 82,
+    "reason": "Both members (AOE 34, DIES 49) focus on hydraulic and pneumatic fluid power systems, circuitry, and repair."
+   }
   },
   {
    "group": "split",
@@ -2221,7 +1520,12 @@
     "subject": "Music",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Developmental Disabilities: Disabled Students Programs and Services",
+    "confidence": 92,
+    "reason": "Noncredit music course specifically designed for students with developmental delays under individualized educational contracts."
+   }
   },
   {
    "group": "split",
@@ -2241,7 +1545,12 @@
     "subject": "Multimedia",
     "confidence": 72
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Multimedia",
+    "confidence": 88,
+    "reason": "Covers 3D animation, 360-degree video production, and immersive virtual reality content creation rather than traditional Journalism."
+   }
   },
   {
    "group": "split",
@@ -2261,7 +1570,12 @@
     "subject": "Transportation",
     "confidence": 50
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Fluid Mechanics Technology",
+    "confidence": 86,
+    "reason": "All four members teach hydraulic and pneumatic fluid power systems, circuits, pumps, valves, and actuators."
+   }
   },
   {
    "group": "split",
@@ -2281,7 +1595,12 @@
     "subject": "Welding",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "stay",
+    "subject": "Plumbing",
+    "confidence": 88,
+    "reason": "Despite 'Welding Industry' in the title, the description explicitly serves California plumbing apprentices learning to estimate plumbing projects."
+   }
   },
   {
    "group": "split",
@@ -2305,7 +1624,12 @@
     "subject": "Licensed Vocational Nursing",
     "confidence": 82
    },
-   "cobix": null
+   "cobix": {
+    "call": "split",
+    "subject": "Emergency Medical Technologies / Psychology",
+    "confidence": 95,
+    "reason": "Mixes paramedic and emergency-management disaster-response courses (EMGT C150, EMTP 98, EMS 81) with a mental-illness special populations psychology course (PSY 21/821)."
+   }
   },
   {
    "group": "split",
@@ -2326,7 +1650,12 @@
     "subject": "Occupational Therapy Assisting",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Occupational Therapy Assisting",
+    "confidence": 88,
+    "reason": "Evidence-Based Practice in Occupational Therapy Interventions belongs in Occupational Therapy Assisting, not Respiratory Technologies."
+   }
   },
   {
    "group": "split",
@@ -2346,7 +1675,12 @@
     "subject": "Media Production",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Media Production",
+    "confidence": 90,
+    "reason": "Both MULTIMD 610 and DEAF 168 teach digital video production (lighting, camera, editing); ASL is the delivery language for one section."
+   }
   },
   {
    "group": "split",
@@ -2368,7 +1702,12 @@
     "subject": "Political Science",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Political Science",
+    "confidence": 95,
+    "reason": "Title explicitly identifies Political Science Independent Study, matching canonical Political Science."
+   }
   },
   {
    "group": "split",
@@ -2389,7 +1728,12 @@
     "subject": "Automotive Technology",
     "confidence": 78
    },
-   "cobix": null
+   "cobix": {
+    "call": "stay",
+    "subject": "Steamfitting",
+    "confidence": 76,
+    "reason": "Both members (STMFT 141, STMFT 114) are union Steamfitting apprenticeship courses teaching oxy-acetylene cutting for pipe/plate layout."
+   }
   },
   {
    "group": "split",
@@ -2409,7 +1753,1428 @@
     "subject": "Robotics",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Engineering Technology",
+    "confidence": 88,
+    "reason": "ENE 62/862 applies arithmetic, algebra, and geometry to electrical/mechanical automation systems across engineering technology."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "AGRI M1095",
+   "mid_today": "AGRI M1095",
+   "title": "Introduction to Wildland Fire",
+   "filed_under": "Agriculture",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Forestry/Natural Resources"
+   ],
+   "confidence": 82,
+   "reason": "Wildland fire ecology and management, taught by forestry programs",
+   "sweep": {
+    "subject": "Fire Technology",
+    "confidence": 75
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Forestry/Natural Resources",
+    "confidence": 86,
+    "reason": "All three members (FNR 77, FOR 7, AGNR 57) teach wildland fire ecology, fuels, and forest/rangeland fire management rather than general agriculture."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "HVAC M9004",
+   "mid_today": "HVAC M9004",
+   "title": "Basic Construction Skills",
+   "filed_under": "Air Conditioning, Refrigeration, Heating",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Construction Technology"
+   ],
+   "confidence": 86,
+   "reason": "Basic wood construction and tool skills",
+   "sweep": {
+    "subject": "Carpentry",
+    "confidence": 75
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Construction Technology",
+    "confidence": 95,
+    "reason": "Both members (CEM 450, CT 104) teach basic residential wood construction, carpentry, framing, and hand/power tools, not HVAC."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "HVAC M1121",
+   "mid_today": "HVAC M1121",
+   "title": "Introduction to the Piping Industry",
+   "filed_under": "Air Conditioning, Refrigeration, Heating",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Plumbing"
+   ],
+   "confidence": 74,
+   "reason": "Plumbing apprenticeship; Barstow's is a general industrial piping course",
+   "sweep": {
+    "subject": "Plumbing",
+    "confidence": 70
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Plumbing",
+    "confidence": 95,
+    "reason": "Explicitly the first-year course of the Plumbing and Pipefitting Apprenticeship program covering plumbing materials, tools, and standards."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "HVAC M1082",
+   "mid_today": "HVAC M1082",
+   "title": "Sf 402 Advanced Drawing & Blueprint Reading",
+   "filed_under": "Air Conditioning, Refrigeration, Heating",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Steamfitting"
+   ],
+   "confidence": 64,
+   "reason": "Piping drawings; one course is the steamfitter track, one the plumber track",
+   "sweep": {
+    "subject": "Steamfitting",
+    "confidence": 65
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Steamfitting",
+    "confidence": 92,
+    "reason": "SF 402 covers advanced piping drawings, isometric pipe drawings, and coordinated mechanical submittals for steamfitting apprentices."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "ANTH M1015",
+   "mid_today": "ANTH M1015",
+   "title": "Honors: Introduction to Native American Studies",
+   "filed_under": "Anthropology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Native American/American Indian Studies"
+   ],
+   "confidence": 64,
+   "reason": "Titled and described as Native American studies; anthropology is the cross-listing",
+   "sweep": {
+    "subject": "Native American/American Indian Studies",
+    "confidence": 70
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Native American/American Indian Studies",
+    "confidence": 94,
+    "reason": "Cross-listed ANTH R107H/ETHS R107H directly matches the canonical Native American/American Indian Studies subject."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "ARCH M1009",
+   "mid_today": "ARCH M1009",
+   "title": "Advanced AutoCAD",
+   "filed_under": "Architecture",
+   "members": 6,
+   "call": "move",
+   "subject": [
+    "Drafting/CADD"
+   ],
+   "confidence": 91,
+   "reason": "AutoCAD across ten programs, few of them architecture",
+   "sweep": {
+    "subject": "Steamfitting",
+    "confidence": 60
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Drafting/CADD",
+    "confidence": 96,
+    "reason": "All six members across engineering, steamfitting, and architecture departments teach advanced AutoCAD drafting and 3D CAD modeling."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "ARTS M1420",
+   "mid_today": "ARTS M1420",
+   "title": "Wood Technology 1",
+   "filed_under": "Art",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Cabinet Making"
+   ],
+   "confidence": 74,
+   "reason": "Woodworking, furniture and cabinetry shop skills",
+   "sweep": {
+    "subject": "Furniture Making",
+    "confidence": 65
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Cabinet Making",
+    "confidence": 86,
+    "reason": "WDTEC 10/ART 879A introduce woodworking trades, woodshop machinery, and furniture/cabinetry fabrication rather than studio Art."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "ARTS M1434",
+   "mid_today": "ARTS M1434",
+   "title": "Wood Technology 2",
+   "filed_under": "Art",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Cabinet Making"
+   ],
+   "confidence": 72,
+   "reason": "Cabinet and furniture making; one course is design in wood",
+   "sweep": {
+    "subject": "Furniture Making",
+    "confidence": 65
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Cabinet Making",
+    "confidence": 86,
+    "reason": "WDTEC 20/ART 879B cover 32mm cabinet-making systems, advanced woodworking, and custom cabinetry/furniture fabrication."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "ARTS M1385",
+   "mid_today": "ARTS M1385",
+   "title": "Motion Picture Editing",
+   "filed_under": "Art",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Film and Media Studies"
+   ],
+   "confidence": 74,
+   "reason": "Film editing, mostly in film and media programs",
+   "sweep": {
+    "subject": "Film and Media Studies",
+    "confidence": 70
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Film and Media Studies",
+    "confidence": 90,
+    "reason": "FILM 107/MEDIA 112/ART 193 cover motion picture editing history, aesthetics, and non-linear video editing craft."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "ARTS M1487",
+   "mid_today": "ARTS M1487",
+   "title": "Motion Picture Production",
+   "filed_under": "Art",
+   "members": 4,
+   "call": "move",
+   "subject": [
+    "Film and Media Studies"
+   ],
+   "confidence": 74,
+   "reason": "Motion picture production in film and television programs",
+   "sweep": {
+    "subject": "Film and Media Studies",
+    "confidence": 70
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Film and Media Studies",
+    "confidence": 92,
+    "reason": "RTVF 167/FTMA 112/ART 132/HUM 25 teach motion picture production, cinematography, directing, sound, and editing for film and television."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "AUTO M9068",
+   "mid_today": "AUTO M9068",
+   "title": "Power Sprts Vch Maint/Repair",
+   "filed_under": "Automotive Technology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Motorcycle Repair"
+   ],
+   "confidence": 68,
+   "reason": "Power sports vehicles; no description on file",
+   "sweep": {
+    "subject": "Motorcycle Repair",
+    "confidence": 60
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Motorcycle Repair",
+    "confidence": 80,
+    "reason": "Power Sports Vehicle Maintenance/Repair covers motorcycles and powersports vehicles rather than standard Automotive Technology."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "BIOL M1007",
+   "mid_today": "BIOL M1007",
+   "title": "Marin County Agriculture",
+   "filed_under": "Biological Sciences",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Agriculture"
+   ],
+   "confidence": 57,
+   "reason": "County agriculture, taught by biology and environmental studies",
+   "sweep": {
+    "subject": "Agriculture",
+    "confidence": 65
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Agriculture",
+    "confidence": 88,
+    "reason": "Cross-listed ENVS 148/BIOL 148 focuses specifically on Marin County agriculture and agricultural land use."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "BIOL M1251",
+   "mid_today": "BIOL M1251",
+   "title": "Soil Science and Management",
+   "filed_under": "Biological Sciences",
+   "members": 5,
+   "call": "move",
+   "subject": [
+    "Agriculture"
+   ],
+   "confidence": 74,
+   "reason": "Soil management in farm and horticulture programs",
+   "sweep": {
+    "subject": "Agriculture",
+    "confidence": 70
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Agriculture",
+    "confidence": 88,
+    "reason": "HORT 53/AGOR 50/VOC AGR50/BIO 14 cover agricultural soil properties, fertility, conservation, and soil management."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "BUSI M9137",
+   "mid_today": "BUSI M9137",
+   "title": "Revitalize Your Tired Furnitur",
+   "filed_under": "Business",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Furniture Making"
+   ],
+   "confidence": 58,
+   "reason": "Refinishing furniture, by title only",
+   "sweep": {
+    "subject": "Furniture Making",
+    "confidence": 50
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Furniture Making",
+    "confidence": 78,
+    "reason": "Revitalize Your Tired Furniture covers furniture restoration/refinishing rather than Business."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "BUSI M9007",
+   "mid_today": "BUSI M9007",
+   "title": "Med/Term Health Prof 2",
+   "filed_under": "Business",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Health Care Ancillaries"
+   ],
+   "confidence": 68,
+   "reason": "Medical terms for health jobs; no description on file",
+   "sweep": {
+    "subject": "Health Care Ancillaries",
+    "confidence": 50
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Health Care Ancillaries",
+    "confidence": 90,
+    "reason": "MEOC 110 Medical Terminology for Health Professionals 2 is allied health terminology under Health Care Ancillaries."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "BUSI M9139",
+   "mid_today": "BUSI M9139",
+   "title": "Medical Term for Hlthcare Prof",
+   "filed_under": "Business",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Health Care Ancillaries"
+   ],
+   "confidence": 70,
+   "reason": "Medical terms for health jobs; no description on file",
+   "sweep": {
+    "subject": "Health Care Ancillaries",
+    "confidence": 50
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Health Care Ancillaries",
+    "confidence": 90,
+    "reason": "MEOC 105 Medical Terminology for Healthcare Professionals is allied health terminology under Health Care Ancillaries."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "BUSI M1266",
+   "mid_today": "BUSI M1266",
+   "title": "Introduction to Learning Disabilities",
+   "filed_under": "Business",
+   "members": 4,
+   "call": "move",
+   "subject": [
+    "Learning Disabilities: Disabled Student Programs and Services"
+   ],
+   "confidence": 76,
+   "reason": "Learning disabilities, mostly in support programs",
+   "sweep": {
+    "subject": "Learning Disabilities: Specialist",
+    "confidence": 80
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Learning Disabilities: Disabled Student Programs and Services",
+    "confidence": 90,
+    "reason": "All four members provide learning-disability diagnostic assessment, accommodations, and individualized academic strategies."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "BUSI M1475",
+   "mid_today": "BUSI M1475",
+   "title": "Shorthand Speed Building and Transcription",
+   "filed_under": "Business",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Office Technologies"
+   ],
+   "confidence": 66,
+   "reason": "Shorthand and transcription for office work; could be court reporting",
+   "sweep": {
+    "subject": "Court Reporting",
+    "confidence": 65
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Office Technologies",
+    "confidence": 86,
+    "reason": "Shorthand speed building and transcription is administrative/secretarial office skills coursework under Office Technologies."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "CARP M1008",
+   "mid_today": "CARP M1008",
+   "title": "Standard First Aid",
+   "filed_under": "Carpentry",
+   "members": 4,
+   "call": "move",
+   "subject": [
+    "Health"
+   ],
+   "confidence": 60,
+   "reason": "First aid, taught to several building trades",
+   "sweep": {
+    "subject": "Health",
+    "confidence": 55
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Health",
+    "confidence": 86,
+    "reason": "All four members teach American Red Cross Standard First Aid and emergency injury care across workplace contexts."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "COMM M9002",
+   "mid_today": "COMM M9002",
+   "title": "Content Management Basics",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Computer Information Systems"
+   ],
+   "confidence": 66,
+   "reason": "Building websites with content software",
+   "sweep": {
+    "subject": "Computer Information Systems",
+    "confidence": 60
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Computer Information Systems",
+    "confidence": 90,
+    "reason": "COMM 669 teaches designing and managing websites using content management software rather than Communication Studies."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "COMM M9005",
+   "mid_today": "COMM M9005",
+   "title": "Content Management Systems 1",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Computer Information Systems"
+   ],
+   "confidence": 70,
+   "reason": "Content management systems",
+   "sweep": {
+    "subject": "Computer Information Systems",
+    "confidence": 65
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Computer Information Systems",
+    "confidence": 90,
+    "reason": "Teaches building, installing, and managing websites using Content Management Systems (CMS), not Communication Studies."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "COMM M9006",
+   "mid_today": "COMM M9006",
+   "title": "Content Management Systems 2",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Computer Information Systems"
+   ],
+   "confidence": 74,
+   "reason": "Customizing website software",
+   "sweep": {
+    "subject": "Computer Information Systems",
+    "confidence": 65
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Computer Information Systems",
+    "confidence": 90,
+    "reason": "Teaches customizing CMS websites and developing child themes rather than Communication Studies."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "COMM M9007",
+   "mid_today": "COMM M9007",
+   "title": "Web Site Creation",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Computer Information Systems"
+   ],
+   "confidence": 74,
+   "reason": "Building web pages with HTML",
+   "sweep": {
+    "subject": "Computer Information Systems",
+    "confidence": 65
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Computer Information Systems",
+    "confidence": 90,
+    "reason": "Hands-on HTML web page planning, design, and creation belongs in Computer Information Systems, not Communication Studies."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "COMM M9016",
+   "mid_today": "COMM M9016",
+   "title": "Modern Web Development Tools",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Computer Information Systems"
+   ],
+   "confidence": 74,
+   "reason": "Web development tools",
+   "sweep": {
+    "subject": "Computer Information Systems",
+    "confidence": 70
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Computer Information Systems",
+    "confidence": 88,
+    "reason": "Focuses on modern web development tools and digital web deliverables rather than Communication Studies."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "COMM M9022",
+   "mid_today": "COMM M9022",
+   "title": "Virtual Reality",
+   "filed_under": "Communication Studies",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Multimedia"
+   ],
+   "confidence": 58,
+   "reason": "Virtual reality, by title only",
+   "sweep": {
+    "subject": "Multimedia",
+    "confidence": 55
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Multimedia",
+    "confidence": 84,
+    "reason": "SDCE COMM 610 Virtual Reality is interactive digital media coursework rather than Communication Studies."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "COMM M1105",
+   "mid_today": "COMM M1105",
+   "title": "Speech-Language-Hearing Assistance",
+   "filed_under": "Communication Studies",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Speech Language Pathology: Disabled Student Programs and Services"
+   ],
+   "confidence": 68,
+   "reason": "Individual speech help for students",
+   "sweep": {
+    "subject": "Speech Language Pathology",
+    "confidence": 75
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Speech Language Pathology: Disabled Student Programs and Services",
+    "confidence": 90,
+    "reason": "Provides individualized speech, language, and hearing assessment and learning-strategy support for students needing speech/language assistance."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "COMM M1106",
+   "mid_today": "COMM M1106",
+   "title": "Beg Cmptr Spch Lang/Cog Skills",
+   "filed_under": "Communication Studies",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Speech Language Pathology: Disabled Student Programs and Services"
+   ],
+   "confidence": 62,
+   "reason": "Computer practice for speech and thinking skills; title only",
+   "sweep": {
+    "subject": "Speech Language Pathology: Disabled Student Programs and Services",
+    "confidence": 65
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Speech Language Pathology: Disabled Student Programs and Services",
+    "confidence": 88,
+    "reason": "Beginning computer-assisted speech, language, and cognitive skills instruction belongs in DSPS Speech Language Pathology."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "ITIS M1605",
+   "mid_today": "ITIS M1605",
+   "title": "Electronic Systems Measurement and Troubleshooting",
+   "filed_under": "Computer Information Systems",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Electronics"
+   ],
+   "confidence": 82,
+   "reason": "Electronic measuring and testing",
+   "sweep": {
+    "subject": "Electronic Technology",
+    "confidence": 75
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Electronics",
+    "confidence": 88,
+    "reason": "Covers operating principles, calibration, and troubleshooting of electronic testing equipment and Automated Test Equipment (ATE)."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "ITIS M1136",
+   "mid_today": "ITIS M1136",
+   "title": "Digital Audio Production",
+   "filed_under": "Computer Information Systems",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Media Production"
+   ],
+   "confidence": 58,
+   "reason": "Audio production for several media",
+   "sweep": {
+    "subject": "Commercial Music",
+    "confidence": 65
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Media Production",
+    "confidence": 90,
+    "reason": "CIS 25/DGME 118 cover studio and field audio production, microphones, and broadcast audio equipment."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "ITIS M1595",
+   "mid_today": "ITIS M1595",
+   "title": "Intermediate Robotics and Embedded System Design",
+   "filed_under": "Computer Information Systems",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Robotics"
+   ],
+   "confidence": 52,
+   "reason": "Robotics and embedded systems; computer science is also fair",
+   "sweep": {
+    "subject": "Robotics",
+    "confidence": 60
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Robotics",
+    "confidence": 90,
+    "reason": "Focuses on robotics and embedded system design for real-world hardware devices rather than general CIS."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "ITIS M1608",
+   "mid_today": "ITIS M1608",
+   "title": "Introduction to Fiber Optics",
+   "filed_under": "Computer Information Systems",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Telecommunication Technology"
+   ],
+   "confidence": 74,
+   "reason": "Fiber optic cable and networks",
+   "sweep": {
+    "subject": "Telecommunication Technology",
+    "confidence": 60
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Telecommunication Technology",
+    "confidence": 95,
+    "reason": "Covers fiber optic connectors, splicing, patch panels, OTDR testing, and fiber cabling under Telecommunication Technology."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "CNSM M1020",
+   "mid_today": "CNSM M1020",
+   "title": "Steam Plant Operation 2",
+   "filed_under": "Construction Management",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Industrial Maintenance"
+   ],
+   "confidence": 62,
+   "reason": "Running steam plant equipment",
+   "sweep": {
+    "subject": "Steamfitting",
+    "confidence": 60
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Industrial Maintenance",
+    "confidence": 88,
+    "reason": "OPMAINT 229/229A cover steam engines, turbines, boiler water treatment, and stationary power plant operation and maintenance."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "CNST M1106",
+   "mid_today": "CNST M1106",
+   "title": "Mine Safety & Health Admin.-New Miner Qual. Studies-Journeyman",
+   "filed_under": "Construction Technology",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Industrial Safety"
+   ],
+   "confidence": 74,
+   "reason": "Mine safety training",
+   "sweep": {
+    "subject": "Mining and Metallurgy",
+    "confidence": 75
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Industrial Safety",
+    "confidence": 82,
+    "reason": "Covers MSHA 5000-23 miner safety, statutory rights, hazard recognition, health risks, and emergency response."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "COUN M9017",
+   "mid_today": "COUN M9017",
+   "title": "Community Mental Health Preparation 1",
+   "filed_under": "Counseling",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Counseling: Mental Health"
+   ],
+   "confidence": 60,
+   "reason": "Training for community mental health work",
+   "sweep": {
+    "subject": "Counseling: Mental Health",
+    "confidence": 60
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Counseling: Mental Health",
+    "confidence": 90,
+    "reason": "COUN 942/HLTH 105 introduce the behavioral health care model, recovery, and community mental health careers."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "COUN M9018",
+   "mid_today": "COUN M9018",
+   "title": "Community Mental Health Preparation 2",
+   "filed_under": "Counseling",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Counseling: Mental Health"
+   ],
+   "confidence": 60,
+   "reason": "Training for community mental health work",
+   "sweep": {
+    "subject": "Counseling: Mental Health",
+    "confidence": 60
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Counseling: Mental Health",
+    "confidence": 90,
+    "reason": "COUN 943/HLTH 106 cover behavioral health care management systems, confidentiality, and community mental health practice."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "COUN M9008",
+   "mid_today": "COUN M9008",
+   "title": "Ombudsmanship/Long-Term Care",
+   "filed_under": "Counseling",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Gerontology"
+   ],
+   "confidence": 60,
+   "reason": "Advocating for people in long-term care; title only",
+   "sweep": {
+    "subject": "Gerontology",
+    "confidence": 60
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Gerontology",
+    "confidence": 82,
+    "reason": "Long-Term Care Ombudsmanship prepares advocates for older adults in long-term care facilities, fitting Gerontology."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "ECON M1033",
+   "mid_today": "ECON M1033",
+   "title": "Intro to Statistics",
+   "filed_under": "Economics",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Mathematics"
+   ],
+   "confidence": 72,
+   "reason": "Statistics, cross-listed in economics, psychology and sociology",
+   "sweep": {
+    "subject": "Mathematics",
+    "confidence": 60
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Mathematics",
+    "confidence": 90,
+    "reason": "Cross-listed ECON/PSYCH/SOC 107 Introduction to Statistics belongs in Mathematics as the primary quantitative discipline."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "EDUC M9043",
+   "mid_today": "EDUC M9043",
+   "title": "Ocean Lifeguard Academy Orientation",
+   "filed_under": "Education",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Public Safety"
+   ],
+   "confidence": 64,
+   "reason": "Ocean lifeguard academy",
+   "sweep": {
+    "subject": "Public Safety",
+    "confidence": 60
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Public Safety",
+    "confidence": 86,
+    "reason": "Ocean Lifeguard Academy Orientation covers lifeguard operations, NFIRS, radio communications, and EMS operations under Public Safety."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "EDUC M9049",
+   "mid_today": "EDUC M9049",
+   "title": "Annual Ocean Lifeguard Recertification/Inservice - Professional",
+   "filed_under": "Education",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Public Safety"
+   ],
+   "confidence": 64,
+   "reason": "Ocean lifeguard recertification",
+   "sweep": {
+    "subject": "Public Safety",
+    "confidence": 60
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Public Safety",
+    "confidence": 86,
+    "reason": "Annual Ocean Lifeguard Recertification covers permanent lifeguard rescue skills, medical updates, and emergency operations."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "EDUC M1054",
+   "mid_today": "EDUC M1054",
+   "title": "Outdoor & Adventure Activities",
+   "filed_under": "Education",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Recreation Administration"
+   ],
+   "confidence": 90,
+   "reason": "Outdoor recreation in a recreation department",
+   "sweep": {
+    "subject": "Kinesiology",
+    "confidence": 65
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Recreation Administration",
+    "confidence": 95,
+    "reason": "Directly introduces outdoor and adventure recreation activities, agencies, and resource management."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "EDUC M1059",
+   "mid_today": "EDUC M1059",
+   "title": "AMGA Climbing Wall Instructor",
+   "filed_under": "Education",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Recreation Administration"
+   ],
+   "confidence": 78,
+   "reason": "Climbing instructor training in outdoor recreation",
+   "sweep": {
+    "subject": "Kinesiology",
+    "confidence": 75
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Recreation Administration",
+    "confidence": 80,
+    "reason": "AMGA certified climbing wall instructor training aligns with outdoor recreation leadership rather than Education."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "ELEC M9059",
+   "mid_today": "ELEC M9059",
+   "title": "Job Planning for Painting/Coating/Decorating Trades",
+   "filed_under": "Electricity",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Construction Technology"
+   ],
+   "confidence": 72,
+   "reason": "Painting trade apprenticeship; the list has no painting subject",
+   "sweep": {
+    "subject": "Construction Technology",
+    "confidence": 70
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Construction Technology",
+    "confidence": 90,
+    "reason": "Apprenticeship course on job planning for the painting, coating, and decorating construction trades belongs in Construction Technology."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "ELEC M9060",
+   "mid_today": "ELEC M9060",
+   "title": "Detailing for Reinforcing Iron",
+   "filed_under": "Electricity",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Construction Technology"
+   ],
+   "confidence": 66,
+   "reason": "Reinforcing iron apprenticeship; the list has no ironworking subject",
+   "sweep": {
+    "subject": "Construction Technology",
+    "confidence": 65
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Construction Technology",
+    "confidence": 95,
+    "reason": "Ironworker apprenticeship course on interpreting reinforcing iron plans, codes, schedules, and specifications belongs in Construction Technology."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "ENGR M1065",
+   "mid_today": "ENGR M1065",
+   "title": "Intermediate Robotic Programming",
+   "filed_under": "Engineering",
+   "members": 3,
+   "call": "move",
+   "subject": [
+    "Robotics"
+   ],
+   "confidence": 62,
+   "reason": "Half programs robots, half is robotic welding",
+   "sweep": {
+    "subject": "Welding",
+    "confidence": 60
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Robotics",
+    "confidence": 92,
+    "reason": "ENGR/WELD/MNFG 157B teach industrial robot controller setup and advanced Teach Pendant programming."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "ENGL M1095",
+   "mid_today": "ENGL M1095",
+   "title": "Computer Augmented Design Techniques 1",
+   "filed_under": "English",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Drafting/CADD"
+   ],
+   "confidence": 68,
+   "reason": "Computer drafting by title; ENG GEN is engineering, not English",
+   "sweep": {
+    "subject": "Drafting/CADD",
+    "confidence": 80
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Drafting/CADD",
+    "confidence": 88,
+    "reason": "ENG GEN056A/B Computer Augmented Design Techniques I is an engineering CAD course misfiled under English due to the ENG prefix."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "FCSH M9022",
+   "mid_today": "FCSH M9022",
+   "title": "Air Brush Your Creative Design",
+   "filed_under": "Family and Consumer Studies/ Home Economics",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Art"
+   ],
+   "confidence": 66,
+   "reason": "Airbrush; title only",
+   "sweep": {
+    "subject": "Art",
+    "confidence": 70
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Art",
+    "confidence": 86,
+    "reason": "CRAE 108 Air Brush Your Creative Design is studio visual art rather than Home Economics."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "FCSH M9050",
+   "mid_today": "FCSH M9050",
+   "title": "Ikebana Design",
+   "filed_under": "Family and Consumer Studies/ Home Economics",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Ornamental Horticulture"
+   ],
+   "confidence": 74,
+   "reason": "Flower arranging; title only",
+   "sweep": {
+    "subject": "Ornamental Horticulture",
+    "confidence": 75
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Ornamental Horticulture",
+    "confidence": 90,
+    "reason": "FLOR 116 Ikebana Design is Japanese floral arrangement under Ornamental Horticulture."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "INDT M1056",
+   "mid_today": "INDT M1056",
+   "title": "Introduction to Programming Concepts and Methodologies for Engineers",
+   "filed_under": "Industrial Technology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Engineering"
+   ],
+   "confidence": 88,
+   "reason": "Programming for engineers",
+   "sweep": {
+    "subject": "Computer Science",
+    "confidence": 62
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Engineering",
+    "confidence": 96,
+    "reason": "ENGN 38/ENE 38 teach structured programming, algorithms, and sensor interfacing for engineering problem-solving."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "EDTC M1002",
+   "mid_today": "EDTC M1002",
+   "title": "Adobe Illustrator Overview",
+   "filed_under": "Instructional Design/Technology",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Graphic Arts"
+   ],
+   "confidence": 74,
+   "reason": "Illustrator and Photoshop",
+   "sweep": {
+    "subject": "Graphic Arts",
+    "confidence": 60
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Graphic Arts",
+    "confidence": 94,
+    "reason": "LINC 073H/MATW NC009 teach Adobe Illustrator vector drawing, typography, layers, and print/web graphics."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "MULT M9026",
+   "mid_today": "MULT M9026",
+   "title": "How to Use a Palm Os Pda",
+   "filed_under": "Multimedia",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Computer Information Systems"
+   ],
+   "confidence": 66,
+   "reason": "Using a handheld organizer; title only",
+   "sweep": {
+    "subject": "Computer Information Systems",
+    "confidence": 55
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Computer Information Systems",
+    "confidence": 82,
+    "reason": "Hands-on personal digital assistant (Palm OS PDA) device usage belongs in Computer Information Systems rather than Multimedia."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "MUSI M1081",
+   "mid_today": "MUSI M1081",
+   "title": "Thea 290 F",
+   "filed_under": "Music",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Drama/Theater Arts"
+   ],
+   "confidence": 56,
+   "reason": "Shell cross-listed in music and theater; the only description is theater's",
+   "sweep": {
+    "subject": "Drama/Theater Arts",
+    "confidence": 70
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Drama/Theater Arts",
+    "confidence": 95,
+    "reason": "THEA 290 F has exclusively theater prerequisites (THEA 123–235) and theater auditions/interviews."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "PHSC M1003",
+   "mid_today": "PHSC M1003",
+   "title": "Astronomy the Solar System",
+   "filed_under": "Physical Sciences",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Astronomy"
+   ],
+   "confidence": 93,
+   "reason": "Astronomy of the solar system",
+   "sweep": {
+    "subject": "Physics/Astronomy",
+    "confidence": 60
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Astronomy",
+    "confidence": 98,
+    "reason": "AST 105/ASTR 3 survey the Solar System, planetary science, spectroscopy, and telescope optics, matching canonical Astronomy."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "PUBS M9001",
+   "mid_today": "PUBS M9001",
+   "title": "Braille Transcribing: Advanced Symbols and Formatting Manuscripts",
+   "filed_under": "Public Safety",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Disabled Student Programs and Services: Noncredit"
+   ],
+   "confidence": 42,
+   "reason": "Braille transcribing; no subject on the list fits well",
+   "sweep": {
+    "subject": "Specialized Instruction: Vocational Noncredit",
+    "confidence": 70
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Disabled Student Programs and Services: Noncredit",
+    "confidence": 84,
+    "reason": "Noncredit advanced Braille transcription course was misfiled under Public Safety."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "PUBS M9002",
+   "mid_today": "PUBS M9002",
+   "title": "Braille Transcribing: Basic Rules",
+   "filed_under": "Public Safety",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Disabled Student Programs and Services: Noncredit"
+   ],
+   "confidence": 42,
+   "reason": "Braille transcribing; no subject on the list fits well",
+   "sweep": {
+    "subject": "Specialized Instruction: Vocational Noncredit",
+    "confidence": 70
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Disabled Student Programs and Services: Noncredit",
+    "confidence": 84,
+    "reason": "Noncredit basic Braille transcription rules course was misfiled under Public Safety."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "PUBS M9003",
+   "mid_today": "PUBS M9003",
+   "title": "Braille Transcribing - Formatting Contracted Unified English Braille",
+   "filed_under": "Public Safety",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Disabled Student Programs and Services: Noncredit"
+   ],
+   "confidence": 42,
+   "reason": "Braille transcribing; no subject on the list fits well",
+   "sweep": {
+    "subject": "Specialized Instruction: Vocational Noncredit",
+    "confidence": 70
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Disabled Student Programs and Services: Noncredit",
+    "confidence": 84,
+    "reason": "Noncredit Unified English Braille formatting and certification manuscript course was misfiled under Public Safety."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "PUBS M9005",
+   "mid_today": "PUBS M9005",
+   "title": "Braille Transcribing: Reading and Writing Contractions",
+   "filed_under": "Public Safety",
+   "members": 2,
+   "call": "move",
+   "subject": [
+    "Disabled Student Programs and Services: Noncredit"
+   ],
+   "confidence": 42,
+   "reason": "Braille transcribing; no subject on the list fits well",
+   "sweep": {
+    "subject": "Specialized Instruction: Vocational Noncredit",
+    "confidence": 70
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Disabled Student Programs and Services: Noncredit",
+    "confidence": 84,
+    "reason": "Noncredit intermediate Braille contractions transcription course was misfiled under Public Safety."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "PUBS M9007",
+   "mid_today": "PUBS M9007",
+   "title": "Introduction to Diné Language and Culture for the Workplace",
+   "filed_under": "Public Safety",
+   "members": 0,
+   "call": "move",
+   "subject": [
+    "Foreign Languages"
+   ],
+   "confidence": 76,
+   "reason": "Navajo language",
+   "sweep": {
+    "subject": "Native American/American Indian Studies",
+    "confidence": 80
+   },
+   "cobix": {
+    "call": "move",
+    "subject": "Foreign Languages",
+    "confidence": 88,
+    "reason": "Teaches Diné (Navajo) language structure, vocabulary, and cultural values for workplace conversations, not Public Safety."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "READ M1022",
+   "mid_today": "READ M1022",
+   "title": "Read Math Intro to Calculus",
+   "filed_under": "Reading",
+   "members": 0,
+   "call": "stay",
+   "subject": [
+    "Reading"
+   ],
+   "confidence": 78,
+   "reason": "Teaches reading strategies, using math textbooks",
+   "sweep": {
+    "subject": "Mathematics",
+    "confidence": 55
+   },
+   "cobix": {
+    "call": "stay",
+    "subject": "Reading",
+    "confidence": 88,
+    "reason": "Explicitly focuses on applying reading strategies to comprehend calculus textbooks and word problems rather than teaching calculus."
+   }
+  },
+  {
+   "group": "likely",
+   "mid_flagged": "SOCI M1064",
+   "mid_today": "SOCI M1064",
+   "title": "Introduction to Research Methods",
+   "filed_under": "Sociology",
+   "members": 11,
+   "call": "stay",
+   "subject": [
+    "Sociology"
+   ],
+   "confidence": 66,
+   "reason": "Social science research methods; six colleges, five departments",
+   "sweep": {
+    "subject": "Anthropology",
+    "confidence": 68
+   },
+   "cobix": {
+    "call": "stay",
+    "subject": "Sociology",
+    "confidence": 82,
+    "reason": "All members teach the same core social/behavioral science empirical research methods curriculum, with Sociology as the modal primary discipline."
+   }
   },
   {
    "group": "ready",
@@ -2428,7 +3193,12 @@
     "subject": "Brewing,Fermentation and Distillery Sciences",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Brewing,Fermentation and Distillery Sciences",
+    "confidence": 95,
+    "reason": "Description focuses on biochemical/microbiological brewing science, beer styles, and commercial/home brewing protocols rather than general agriculture."
+   }
   },
   {
    "group": "ready",
@@ -2447,26 +3217,12 @@
     "subject": "Recreation Administration",
     "confidence": 60
    },
-   "cobix": null
-  },
-  {
-   "group": "ready",
-   "mid_flagged": "AGRI M1022",
-   "mid_today": "AGRI M1022",
-   "title": "Backpacking: Beginning (Tahoe)",
-   "filed_under": "Agriculture",
-   "members": 0,
-   "call": "move",
-   "subject": [
-    "Recreation Administration"
-   ],
-   "confidence": 80,
-   "reason": "Backpacking skills in outdoor recreation programs",
-   "sweep": {
+   "cobix": {
+    "call": "move",
     "subject": "Recreation Administration",
-    "confidence": 70
-   },
-   "cobix": null
+    "confidence": 86,
+    "reason": "Outdoor Rec Asst. (Outdoor Recreation Assistant) belongs in Recreation Administration rather than Agriculture."
+   }
   },
   {
    "group": "ready",
@@ -2485,7 +3241,12 @@
     "subject": "Recreation Administration",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Recreation Administration",
+    "confidence": 82,
+    "reason": "Outdoor whitewater rafting and safe river travel field course aligns with outdoor recreation rather than Agriculture."
+   }
   },
   {
    "group": "ready",
@@ -2504,7 +3265,12 @@
     "subject": "Recreation Administration",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Recreation Administration",
+    "confidence": 88,
+    "reason": "Three-unit rock climbing and outdoor guiding course belongs in Recreation Administration, not Agriculture."
+   }
   },
   {
    "group": "ready",
@@ -2523,7 +3289,12 @@
     "subject": "Recreation Administration",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Recreation Administration",
+    "confidence": 82,
+    "reason": "Introductory outdoor sea kayaking course aligns with outdoor recreation rather than Agriculture."
+   }
   },
   {
    "group": "ready",
@@ -2542,7 +3313,12 @@
     "subject": "Recreation Administration",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Recreation Administration",
+    "confidence": 86,
+    "reason": "ORL 162/WLD 117A alpine mountaineering and wilderness risk management belong in Recreation Administration, not Agriculture."
+   }
   },
   {
    "group": "ready",
@@ -2561,7 +3337,12 @@
     "subject": "Electronics",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Electronics",
+    "confidence": 82,
+    "reason": "Intro to Microprocessors is digital/electronic hardware coursework rather than HVAC."
+   }
   },
   {
    "group": "ready",
@@ -2580,7 +3361,12 @@
     "subject": "Plumbing",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Plumbing",
+    "confidence": 97,
+    "reason": "Explicitly covers natural gas installations and drainage required for journeyman plumber certification."
+   }
   },
   {
    "group": "ready",
@@ -2599,7 +3385,12 @@
     "subject": "Plumbing",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Plumbing",
+    "confidence": 94,
+    "reason": "Covers residential gas/water and medical gas/vacuum piping installations and brazing for plumbing/pipefitting apprentices."
+   }
   },
   {
    "group": "ready",
@@ -2618,7 +3409,12 @@
     "subject": "Steamfitting",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Steamfitting",
+    "confidence": 92,
+    "reason": "SF 102 covers pipe measuring, offsets, isometric pipe drawing, and rigging for steamfitting apprentices."
+   }
   },
   {
    "group": "ready",
@@ -2637,7 +3433,12 @@
     "subject": "Film and Media Studies",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Film and Media Studies",
+    "confidence": 94,
+    "reason": "Critical study of international film integrating filmmaking techniques, aesthetics, and film genres belongs in Film and Media Studies."
+   }
   },
   {
    "group": "ready",
@@ -2656,7 +3457,12 @@
     "subject": "Interior Design",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Interior Design",
+    "confidence": 90,
+    "reason": "Cross-listed ID 159B/ART 159B Applied Design: Color for the Home is residential interior design coursework."
+   }
   },
   {
    "group": "ready",
@@ -2675,7 +3481,12 @@
     "subject": "Interior Design",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Interior Design",
+    "confidence": 92,
+    "reason": "Cross-listed ID 159A/ART 159A covers planning and placing residential lighting fixtures to define interior home spaces."
+   }
   },
   {
    "group": "ready",
@@ -2694,7 +3505,12 @@
     "subject": "Interior Design",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Interior Design",
+    "confidence": 84,
+    "reason": "Cross-listed ID 155A/ART 155A teaches architectural working drawings and construction procedures specifically for interior design."
+   }
   },
   {
    "group": "ready",
@@ -2713,7 +3529,12 @@
     "subject": "Interior Design",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Interior Design",
+    "confidence": 86,
+    "reason": "Cross-listed ID 156/ART 156 builds scale models specifically for presenting and studying architectural interior spaces."
+   }
   },
   {
    "group": "ready",
@@ -2732,7 +3553,12 @@
     "subject": "Interior Design",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Interior Design",
+    "confidence": 84,
+    "reason": "Continuation of ID-155B teaching CAD skills specifically for interior design and architectural interior drawings."
+   }
   },
   {
    "group": "ready",
@@ -2751,7 +3577,12 @@
     "subject": "Interior Design",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Interior Design",
+    "confidence": 90,
+    "reason": "Cross-listed ID 154/ART 154 Contemporary Home Design is residential interior design coursework."
+   }
   },
   {
    "group": "ready",
@@ -2770,7 +3601,12 @@
     "subject": "Journalism",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Journalism",
+    "confidence": 90,
+    "reason": "Cross-listed JOUR 146/148 trains college newspaper/magazine staff in photojournalism and publication graphics for mass media."
+   }
   },
   {
    "group": "ready",
@@ -2789,7 +3625,12 @@
     "subject": "Auto Body Technology",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Auto Body Technology",
+    "confidence": 96,
+    "reason": "ACRT 201C covers automotive spot painting, waterborne/clear coat refinishing, and detailing repair."
+   }
   },
   {
    "group": "ready",
@@ -2808,7 +3649,12 @@
     "subject": "Auto Body Technology",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Auto Body Technology",
+    "confidence": 95,
+    "reason": "ACRT 161A is an automotive dent and collision damage repair workshop."
+   }
   },
   {
    "group": "ready",
@@ -2827,7 +3673,12 @@
     "subject": "Auto Body Technology",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Auto Body Technology",
+    "confidence": 88,
+    "reason": "ACRT 180 covers I-CAR collision repair standards (CR 2000) under Auto Collision Repair Technology."
+   }
   },
   {
    "group": "ready",
@@ -2846,7 +3697,12 @@
     "subject": "Auto Body Technology",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Auto Body Technology",
+    "confidence": 95,
+    "reason": "ACRT 154 covers automotive paint and color matching for collision refinishing."
+   }
   },
   {
    "group": "ready",
@@ -2865,7 +3721,12 @@
     "subject": "Marine Engine Technology",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Marine Engine Technology",
+    "confidence": 88,
+    "reason": "Volvo-Penta Series refers to marine propulsion engines and belongs in Marine Engine Technology."
+   }
   },
   {
    "group": "ready",
@@ -2884,7 +3745,12 @@
     "subject": "Small Engine Mechanics",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Small Engine Mechanics",
+    "confidence": 95,
+    "reason": "Covers operational theory, servicing, and maintenance of 2-cycle and 4-cycle small gas engines and outdoor power equipment."
+   }
   },
   {
    "group": "ready",
@@ -2903,7 +3769,12 @@
     "subject": "Transportation",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Transportation",
+    "confidence": 92,
+    "reason": "Prepares bus operators for the California Commercial Learner's Permit (CLP) with behind-the-wheel driving rather than automotive repair."
+   }
   },
   {
    "group": "ready",
@@ -2922,7 +3793,12 @@
     "subject": "Upholstering",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Upholstering",
+    "confidence": 90,
+    "reason": "Provides competency-based hands-on training for entry-level employment in automotive trim and upholstery."
+   }
   },
   {
    "group": "ready",
@@ -2941,7 +3817,12 @@
     "subject": "Upholstering",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Upholstering",
+    "confidence": 95,
+    "reason": "Covers foundational upholstery skills across automotive, furniture, and related upholstery industries."
+   }
   },
   {
    "group": "ready",
@@ -2960,7 +3841,12 @@
     "subject": "Welding",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Welding",
+    "confidence": 95,
+    "reason": "Occupational oxyacetylene and arc welding processes (explicitly cross-listed with Welding 108) belong in Welding."
+   }
   },
   {
    "group": "ready",
@@ -2979,7 +3865,12 @@
     "subject": "Fire Technology",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Fire Technology",
+    "confidence": 96,
+    "reason": "Airport crash fire rescue course covering Aircraft Rescue Firefighting (ARFF) apparatus and extinguishing agents."
+   }
   },
   {
    "group": "ready",
@@ -2998,7 +3889,12 @@
     "subject": "Uncrewed Aircraft System (UAS) Technology",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Uncrewed Aircraft System (UAS) Technology",
+    "confidence": 98,
+    "reason": "APT A131/AVIA 030B directly cover Unmanned Aircraft Systems operations, airspace, payloads, and mission planning."
+   }
   },
   {
    "group": "ready",
@@ -3017,7 +3913,12 @@
     "subject": "Uncrewed Aircraft System (UAS) Technology",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Uncrewed Aircraft System (UAS) Technology",
+    "confidence": 98,
+    "reason": "All five cross-listed members teach remotely operated aircraft (drone) flight, safety, maintenance, and multispectral data acquisition."
+   }
   },
   {
    "group": "ready",
@@ -3036,7 +3937,12 @@
     "subject": "Uncrewed Aircraft System (UAS) Technology",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Uncrewed Aircraft System (UAS) Technology",
+    "confidence": 98,
+    "reason": "CIS A160/APT A160 teach Unmanned Aircraft Systems automation, flight control, telemetry, and mission management."
+   }
   },
   {
    "group": "ready",
@@ -3055,7 +3961,12 @@
     "subject": "Uncrewed Aircraft System (UAS) Technology",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Uncrewed Aircraft System (UAS) Technology",
+    "confidence": 98,
+    "reason": "Hands-on flight and simulation lab for advanced Unmanned Aircraft Systems piloting and mission planning."
+   }
   },
   {
    "group": "ready",
@@ -3074,7 +3985,12 @@
     "subject": "Uncrewed Aircraft System (UAS) Technology",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Uncrewed Aircraft System (UAS) Technology",
+    "confidence": 98,
+    "reason": "Directly prepares students for FAA commercial UAV/drone certification under 55 pounds."
+   }
   },
   {
    "group": "ready",
@@ -3093,26 +4009,12 @@
     "subject": "Uncrewed Aircraft System (UAS) Technology",
     "confidence": 65
    },
-   "cobix": null
-  },
-  {
-   "group": "ready",
-   "mid_flagged": "BIOL M1221",
-   "mid_today": "BIOL M1221",
-   "title": "Grapevine Physiology",
-   "filed_under": "Biological Sciences",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Agricultural Production"
-   ],
-   "confidence": 78,
-   "reason": "Growing grapes for wine",
-   "sweep": {
-    "subject": "Agricultural Production",
-    "confidence": 55
-   },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Uncrewed Aircraft System (UAS) Technology",
+    "confidence": 98,
+    "reason": "Examines core UAS technologies, power plants, flight operations, and flight planning."
+   }
   },
   {
    "group": "ready",
@@ -3131,7 +4033,12 @@
     "subject": "Biotechnology",
     "confidence": 55
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Biotechnology",
+    "confidence": 96,
+    "reason": "BIOT M02E/BIOL M12E train students in industrial biotechnology, pharmaceutical manufacturing, and drug/device regulatory practices."
+   }
   },
   {
    "group": "ready",
@@ -3150,7 +4057,12 @@
     "subject": "Earth Science",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Earth Science",
+    "confidence": 94,
+    "reason": "OCEAN 101/BIOL 102 cover geological, chemical, physical, and biological oceanography, plate tectonics, and marine geology."
+   }
   },
   {
    "group": "ready",
@@ -3169,7 +4081,12 @@
     "subject": "Equine Science",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Equine Science",
+    "confidence": 96,
+    "reason": "Investigates gross anatomy and physiology of the horse, directly matching canonical Equine Science."
+   }
   },
   {
    "group": "ready",
@@ -3188,7 +4105,12 @@
     "subject": "Nutritional Science/Dietetics",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Nutritional Science/Dietetics",
+    "confidence": 95,
+    "reason": "All seven members cover human nutrition, nutrients, lifespan dietary needs, and nutrition-related disease."
+   }
   },
   {
    "group": "ready",
@@ -3207,7 +4129,12 @@
     "subject": "Photography",
     "confidence": 55
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Photography",
+    "confidence": 94,
+    "reason": "DDP 133/BIOL 118 teach camera operation, lighting, composition, and field methods for nature and wildlife photography."
+   }
   },
   {
    "group": "ready",
@@ -3226,7 +4153,12 @@
     "subject": "Court Reporting",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Court Reporting",
+    "confidence": 97,
+    "reason": "COUR 225 develops stenotype machine dictation speed and mastery for court reporting."
+   }
   },
   {
    "group": "ready",
@@ -3245,7 +4177,12 @@
     "subject": "Health Information Technology",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Health Information Technology",
+    "confidence": 95,
+    "reason": "Covers national diagnostic/procedural medical coding systems, claims filing, and healthcare reimbursement."
+   }
   },
   {
    "group": "ready",
@@ -3264,7 +4201,12 @@
     "subject": "Hotel and Motel Services",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Hotel and Motel Services",
+    "confidence": 86,
+    "reason": "Hospitality and tourism management overview aligns with COBI's hospitality discipline (Hotel and Motel Services) rather than general Business."
+   }
   },
   {
    "group": "ready",
@@ -3283,7 +4225,12 @@
     "subject": "Industrial Safety",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Industrial Safety",
+    "confidence": 92,
+    "reason": "OSHA 30-hour general industry workplace health and safety standards course belongs in Industrial Safety."
+   }
   },
   {
    "group": "ready",
@@ -3302,7 +4249,12 @@
     "subject": "Legal Assisting",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Legal Assisting",
+    "confidence": 94,
+    "reason": "LAW 11/BUS 143 C train paralegals in legal research tools, uniform citation, legal analysis, and legal memoranda."
+   }
   },
   {
    "group": "ready",
@@ -3321,7 +4273,12 @@
     "subject": "Military Studies",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Military Studies",
+    "confidence": 95,
+    "reason": "MIL 195/197 OJT for active-duty Marines studying warfighting philosophy and military leadership."
+   }
   },
   {
    "group": "ready",
@@ -3340,7 +4297,12 @@
     "subject": "Military Studies",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Military Studies",
+    "confidence": 95,
+    "reason": "Supervised OJT for active-duty Marines reflecting on Marine Corps values, ethics, and small-unit leadership."
+   }
   },
   {
    "group": "ready",
@@ -3359,7 +4321,12 @@
     "subject": "Real Estate",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Real Estate",
+    "confidence": 96,
+    "reason": "Covers residential real property appraisal principles and procedures for BREA and DRE real estate licensing."
+   }
   },
   {
    "group": "ready",
@@ -3378,7 +4345,12 @@
     "subject": "Real Estate",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Real Estate",
+    "confidence": 96,
+    "reason": "Covers California income-property management, leases, and real estate licensing education requirements."
+   }
   },
   {
    "group": "ready",
@@ -3397,7 +4369,12 @@
     "subject": "Real Estate",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Real Estate",
+    "confidence": 97,
+    "reason": "REAL 130/NC.REAL 130 covers California real estate escrow procedures satisfying BRE licensing requirements."
+   }
   },
   {
    "group": "ready",
@@ -3416,7 +4393,12 @@
     "subject": "Travel Services",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Travel Services",
+    "confidence": 92,
+    "reason": "Group Cruise Sales is travel-industry sales coursework belonging in Travel Services."
+   }
   },
   {
    "group": "ready",
@@ -3435,7 +4417,12 @@
     "subject": "Nutritional Science/Dietetics",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Nutritional Science/Dietetics",
+    "confidence": 90,
+    "reason": "Title Nutrition 1A (cross-listed RESMGT 51/CHEM 51) is an introductory nutrition course rather than chemistry."
+   }
   },
   {
    "group": "ready",
@@ -3454,7 +4441,12 @@
     "subject": "Education",
     "confidence": 50
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Education",
+    "confidence": 92,
+    "reason": "ECE 307/EDUC 342 study K-12 bilingual education, English Learner legislation, and language acquisition pedagogy."
+   }
   },
   {
    "group": "ready",
@@ -3473,7 +4465,12 @@
     "subject": "Education",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Education",
+    "confidence": 95,
+    "reason": "All three members cover history, philosophy, and teaching in grades 6-12 secondary schools, not early childhood education."
+   }
   },
   {
    "group": "ready",
@@ -3492,7 +4489,12 @@
     "subject": "Mathematics",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Mathematics",
+    "confidence": 94,
+    "reason": "Covers arithmetic, elementary algebra, and quantitative problem-solving rather than Child Development."
+   }
   },
   {
    "group": "ready",
@@ -3511,7 +4513,12 @@
     "subject": "Registered Behavior Technician",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Registered Behavior Technician",
+    "confidence": 97,
+    "reason": "Directly covers Registered Behavior Technician core tasks including measurement, skill acquisition, behavior reduction, and scope of practice."
+   }
   },
   {
    "group": "ready",
@@ -3530,7 +4537,12 @@
     "subject": "Art",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Art",
+    "confidence": 95,
+    "reason": "Intermediate fine-art 3D subtractive sculpture in wood and stone belongs in Art rather than Commercial Art."
+   }
   },
   {
    "group": "ready",
@@ -3549,7 +4561,12 @@
     "subject": "Art",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Art",
+    "confidence": 96,
+    "reason": "Fine-art screenprinting and serigraphy printmaking belongs in Art rather than Commercial Art."
+   }
   },
   {
    "group": "ready",
@@ -3568,7 +4585,12 @@
     "subject": "Art",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Art",
+    "confidence": 95,
+    "reason": "Fine-art bas-relief subtractive wood and stone sculpture belongs in Art rather than Commercial Art."
+   }
   },
   {
    "group": "ready",
@@ -3587,7 +4609,12 @@
     "subject": "Art",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Art",
+    "confidence": 95,
+    "reason": "Figure drawing and human anatomy for fine-art majors (advisory Art A120) belongs in Art rather than Commercial Art."
+   }
   },
   {
    "group": "ready",
@@ -3606,7 +4633,12 @@
     "subject": "Art",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Art",
+    "confidence": 96,
+    "reason": "Studio figure drawing of human head and hand anatomy belongs in Art rather than Commercial Art."
+   }
   },
   {
    "group": "ready",
@@ -3625,7 +4657,12 @@
     "subject": "Art",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Art",
+    "confidence": 96,
+    "reason": "Studio drawing of the head and hands from a live figure model belongs in Art rather than Commercial Art."
+   }
   },
   {
    "group": "ready",
@@ -3644,7 +4681,12 @@
     "subject": "Art",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Art",
+    "confidence": 96,
+    "reason": "Explicitly the second course of the Fine Arts Printmaking family (intaglio and relief), belonging in Art."
+   }
   },
   {
    "group": "ready",
@@ -3663,7 +4705,12 @@
     "subject": "Art",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Art",
+    "confidence": 92,
+    "reason": "Fine-art sculpture mold-making (two-piece and mother molds in silicone/polyurethane) belongs in Art rather than Commercial Art."
+   }
   },
   {
    "group": "ready",
@@ -3682,7 +4729,12 @@
     "subject": "Broadcasting Technology",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Broadcasting Technology",
+    "confidence": 90,
+    "reason": "FTVM 134/COMM 1550 teach writing, producing, and delivering live TV and radio sports broadcasts."
+   }
   },
   {
    "group": "ready",
@@ -3701,7 +4753,12 @@
     "subject": "Computer Information Systems",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Computer Information Systems",
+    "confidence": 90,
+    "reason": "Teaches web programming with HTML, CSS, and website development tools rather than Communication Studies."
+   }
   },
   {
    "group": "ready",
@@ -3720,7 +4777,12 @@
     "subject": "Computer Information Systems",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Computer Information Systems",
+    "confidence": 90,
+    "reason": "Introduces web development concepts, architecture, and web technologies rather than Communication Studies."
+   }
   },
   {
    "group": "ready",
@@ -3739,7 +4801,12 @@
     "subject": "Computer Information Systems",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Computer Information Systems",
+    "confidence": 92,
+    "reason": "Teaches custom WordPress theme development using HTML, CSS, JavaScript, and PHP."
+   }
   },
   {
    "group": "ready",
@@ -3758,7 +4825,12 @@
     "subject": "English as a Second Language",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "English as a Second Language",
+    "confidence": 94,
+    "reason": "Cross-listed EMLS N49 is explicitly a beginning listening, pronunciation, and speaking course for non-native ESL students."
+   }
   },
   {
    "group": "ready",
@@ -3777,7 +4849,12 @@
     "subject": "English as a Second Language",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "English as a Second Language",
+    "confidence": 90,
+    "reason": "Cross-listed EMLS N52A teaches foundational American English sound pronunciation and spelling patterns for multilingual learners."
+   }
   },
   {
    "group": "ready",
@@ -3796,7 +4873,12 @@
     "subject": "English as a Second Language",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "English as a Second Language",
+    "confidence": 90,
+    "reason": "Cross-listed EMLS N52B teaches intermediate American English pronunciation, sound blends, and syllable/word stress."
+   }
   },
   {
    "group": "ready",
@@ -3815,7 +4897,12 @@
     "subject": "Graphic Arts",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Graphic Arts",
+    "confidence": 95,
+    "reason": "COMM 662 teaches foundational graphic design and desktop page layout for print publishing."
+   }
   },
   {
    "group": "ready",
@@ -3834,7 +4921,12 @@
     "subject": "Graphic Arts",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Graphic Arts",
+    "confidence": 95,
+    "reason": "COMM 661 teaches vector-based graphic design tools and visual design principles."
+   }
   },
   {
    "group": "ready",
@@ -3853,7 +4945,12 @@
     "subject": "Journalism",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Journalism",
+    "confidence": 96,
+    "reason": "Cross-listed JOUR 108LB laboratory focuses on intermediate writing, editing, and producing the school newspaper."
+   }
   },
   {
    "group": "ready",
@@ -3872,7 +4969,12 @@
     "subject": "Journalism",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Journalism",
+    "confidence": 95,
+    "reason": "Cross-listed JOUR 108/CMST 188 teaches news and feature reporting, writing, and interviewing."
+   }
   },
   {
    "group": "ready",
@@ -3891,7 +4993,12 @@
     "subject": "Journalism",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Journalism",
+    "confidence": 96,
+    "reason": "Cross-listed JOUR 108LA laboratory covers journalism copy editing, newspaper design, and layout."
+   }
   },
   {
    "group": "ready",
@@ -3910,7 +5017,12 @@
     "subject": "Journalism",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Journalism",
+    "confidence": 97,
+    "reason": "Advanced journalism staff leadership course producing the college's student news media publication."
+   }
   },
   {
    "group": "ready",
@@ -3929,7 +5041,12 @@
     "subject": "Journalism",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Journalism",
+    "confidence": 96,
+    "reason": "Hands-on reporting, writing, photography, and production of the college magazine belongs in Journalism."
+   }
   },
   {
    "group": "ready",
@@ -3948,26 +5065,12 @@
     "subject": "Journalism",
     "confidence": 65
    },
-   "cobix": null
-  },
-  {
-   "group": "ready",
-   "mid_flagged": "COMM M9001",
-   "mid_today": "COMM M9001",
-   "title": "Advanced Photo Processing",
-   "filed_under": "Communication Studies",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Photography"
-   ],
-   "confidence": 78,
-   "reason": "Photo editing and workflow",
-   "sweep": {
-    "subject": "Photography",
-    "confidence": 80
-   },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Journalism",
+    "confidence": 97,
+    "reason": "Explicitly an advanced journalism leadership course producing the college magazine, website, and social media."
+   }
   },
   {
    "group": "ready",
@@ -3986,7 +5089,12 @@
     "subject": "Photography",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Photography",
+    "confidence": 90,
+    "reason": "Focuses on digital photography editing, organization, and photo workflow rather than Communication Studies."
+   }
   },
   {
    "group": "ready",
@@ -4005,7 +5113,12 @@
     "subject": "Adapted Computer Technology: Disabled Students Programs and Services",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Adapted Computer Technology: Disabled Students Programs and Services",
+    "confidence": 95,
+    "reason": "Designed for DSPS-eligible students to learn adaptive software and improve academic skills via assistive computer technology."
+   }
   },
   {
    "group": "ready",
@@ -4024,7 +5137,12 @@
     "subject": "Electronics",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Electronics",
+    "confidence": 94,
+    "reason": "CNET 125/CO TECH 36 cover digital logic circuits, integrated circuits, A/D conversion, and oscilloscope lab testing."
+   }
   },
   {
    "group": "ready",
@@ -4043,7 +5161,12 @@
     "subject": "Geography",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Geography",
+    "confidence": 94,
+    "reason": "Cross-listed GEG 135/CIS 135B teaches ArcGIS Desktop spatial data analysis and GIS mapping."
+   }
   },
   {
    "group": "ready",
@@ -4062,7 +5185,12 @@
     "subject": "Geography",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Geography",
+    "confidence": 94,
+    "reason": "Cross-listed GEG 134/CIS 135A teaches cloud-based ArcGIS Online mapping and spatial data."
+   }
   },
   {
    "group": "ready",
@@ -4081,7 +5209,12 @@
     "subject": "Geography",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Geography",
+    "confidence": 95,
+    "reason": "Advanced Mobile GIS coursework belongs in Geography rather than Computer Information Systems."
+   }
   },
   {
    "group": "ready",
@@ -4100,7 +5233,12 @@
     "subject": "Geography",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Geography",
+    "confidence": 95,
+    "reason": "Noncredit Advanced Mobile GIS coursework belongs in Geography rather than Computer Information Systems."
+   }
   },
   {
    "group": "ready",
@@ -4119,7 +5257,12 @@
     "subject": "Uncrewed Aircraft System (UAS) Technology",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Uncrewed Aircraft System (UAS) Technology",
+    "confidence": 96,
+    "reason": "All three members (DRON 1, FLTEC 202, BA 158) cover unmanned aerial systems operations and FAA Part 107 Remote Pilot preparation."
+   }
   },
   {
    "group": "ready",
@@ -4138,7 +5281,12 @@
     "subject": "Drafting/CADD",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Drafting/CADD",
+    "confidence": 96,
+    "reason": "Intermediate AutoCAD training belongs in Drafting/CADD rather than Computer Science."
+   }
   },
   {
    "group": "ready",
@@ -4157,7 +5305,12 @@
     "subject": "Drafting/CADD",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Drafting/CADD",
+    "confidence": 96,
+    "reason": "Introductory AutoCAD training belongs in Drafting/CADD rather than Computer Science."
+   }
   },
   {
    "group": "ready",
@@ -4176,7 +5329,12 @@
     "subject": "Electricity",
     "confidence": 78
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Electricity",
+    "confidence": 92,
+    "reason": "Apprenticeship course on electric motor control fundamentals, controller components, and symbols."
+   }
   },
   {
    "group": "ready",
@@ -4195,7 +5353,12 @@
     "subject": "Air Conditioning, Refrigeration, Heating",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Air Conditioning, Refrigeration, Heating",
+    "confidence": 96,
+    "reason": "HVAC 136/CT 136/CT 36 teach electrical fundamentals and control circuitry specifically for HVAC/R systems."
+   }
   },
   {
    "group": "ready",
@@ -4214,7 +5377,12 @@
     "subject": "Air Conditioning, Refrigeration, Heating",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Air Conditioning, Refrigeration, Heating",
+    "confidence": 98,
+    "reason": "Directly covers psychrometrics and HVAC/R heating and cooling load calculations."
+   }
   },
   {
    "group": "ready",
@@ -4233,7 +5401,12 @@
     "subject": "Furniture Making",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Furniture Making",
+    "confidence": 86,
+    "reason": "Covers woodworking, carcase, face-frame, and door/drawer construction for furniture and cabinetry projects."
+   }
   },
   {
    "group": "ready",
@@ -4252,7 +5425,12 @@
     "subject": "Welding",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Welding",
+    "confidence": 92,
+    "reason": "Both members teach shielded metal arc welding (SMAW), groove joints, and AWS welding standards rather than general construction."
+   }
   },
   {
    "group": "ready",
@@ -4271,7 +5449,12 @@
     "subject": "Barbering",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Barbering",
+    "confidence": 97,
+    "reason": "Barbering Level 1 prepares students for the California Board of Barbering license examination."
+   }
   },
   {
    "group": "ready",
@@ -4290,7 +5473,12 @@
     "subject": "Barbering",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Barbering",
+    "confidence": 97,
+    "reason": "Barbering Level 2 covers shaving, haircutting, trichology, and sanitation for the California barbering license."
+   }
   },
   {
    "group": "ready",
@@ -4309,7 +5497,12 @@
     "subject": "Barbering",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Barbering",
+    "confidence": 97,
+    "reason": "Barbering Level 3 covers intermediate barbering theory, hair replacement, and scalp treatment for barbering licensure."
+   }
   },
   {
    "group": "ready",
@@ -4328,7 +5521,12 @@
     "subject": "Barbering",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Barbering",
+    "confidence": 97,
+    "reason": "Barbering Level 4 covers advanced barbering haircutting, shaving, chemical services, and licensing preparation."
+   }
   },
   {
    "group": "ready",
@@ -4347,7 +5545,12 @@
     "subject": "Barbering",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Barbering",
+    "confidence": 97,
+    "reason": "Barbering Level 5 covers barbershop operations, advanced barbering lab practice, and barbering licensure preparation."
+   }
   },
   {
    "group": "ready",
@@ -4366,7 +5569,12 @@
     "subject": "Barbering",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Barbering",
+    "confidence": 97,
+    "reason": "All three members (BARB 67, COSM 77, COSM 70) deliver California state barbering license training."
+   }
   },
   {
    "group": "ready",
@@ -4385,7 +5593,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 97,
+    "reason": "Explicitly prepares chemical dependency counseling paraprofessionals for alcohol and drug abuse treatment facilities."
+   }
   },
   {
    "group": "ready",
@@ -4404,7 +5617,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 92,
+    "reason": "Covers alcohol and other drug use, misuse, addiction, prevention, intervention, and treatment."
+   }
   },
   {
    "group": "ready",
@@ -4423,7 +5641,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 98,
+    "reason": "All four ADDICST 1 members survey addiction, psychoactive drugs, prevention, treatment, and certified addiction counselor practice."
+   }
   },
   {
    "group": "ready",
@@ -4442,7 +5665,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 98,
+    "reason": "All three ADDICST 5 members train addiction counselors in group facilitation and counseling interventions."
+   }
   },
   {
    "group": "ready",
@@ -4461,7 +5689,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 97,
+    "reason": "ADST C107X/ADS 6/HUMSV 134 cover family dynamics of substance use disorders and family-oriented addiction recovery."
+   }
   },
   {
    "group": "ready",
@@ -4480,7 +5713,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 97,
+    "reason": "All seven ADDICST/ADS/HUSEV members examine codependency, family systems, and counseling in chemical dependency."
+   }
   },
   {
    "group": "ready",
@@ -4499,7 +5737,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 98,
+    "reason": "All seven ADST/ADCT/ADS/SWHS/SOSC members introduce addiction studies and substance use disorder treatment."
+   }
   },
   {
    "group": "ready",
@@ -4518,7 +5761,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 98,
+    "reason": "ADDICST 7/HUSV 111 cover intervention, treatment planning, case management, and relapse prevention in addiction recovery."
+   }
   },
   {
    "group": "ready",
@@ -4537,7 +5785,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 96,
+    "reason": "HUSV 113/ADDICST 17 examine substance use disorders, addiction treatment, and recovery issues specific to women."
+   }
   },
   {
    "group": "ready",
@@ -4556,7 +5809,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 98,
+    "reason": "AD 15/15A cover ethical, legal, confidentiality, and clinical standards specifically for addictions counselors."
+   }
   },
   {
    "group": "ready",
@@ -4575,7 +5833,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 97,
+    "reason": "AODS 156/SWHS 156 train students in case management and clinical evaluation for alcohol and other drug treatment."
+   }
   },
   {
    "group": "ready",
@@ -4594,7 +5857,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 96,
+    "reason": "AODS 159/SWHS 116 focus on co-occurring substance use and mental health disorders in alcohol and drug counseling."
+   }
   },
   {
    "group": "ready",
@@ -4613,7 +5881,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 95,
+    "reason": "AODS 150/PSY 102/PSYC 150/SOC 150 introduce chemical dependency, addiction, and substance use treatment."
+   }
   },
   {
    "group": "ready",
@@ -4632,7 +5905,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 97,
+    "reason": "HSAD 1/HUMS 61 survey alcohol and drug addiction, treatment/prevention approaches, and the addiction counseling profession."
+   }
   },
   {
    "group": "ready",
@@ -4651,7 +5929,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 95,
+    "reason": "Both members (ADCT 11, HHS 221) cover pharmacology of addictive substances, withdrawal, and overdose treatment."
+   }
   },
   {
    "group": "ready",
@@ -4670,7 +5953,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 88,
+    "reason": "HSER/SWHS/PSYC alcohol and psychoactive drug physiology and pharmacology is core addiction-studies coursework."
+   }
   },
   {
    "group": "ready",
@@ -4689,7 +5977,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 97,
+    "reason": "ADDICST 16 trains students in counseling skills and recovery strategies for chemically dependent clients."
+   }
   },
   {
    "group": "ready",
@@ -4708,7 +6001,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 94,
+    "reason": "HUSV 132/PSY 132 cover pharmacology of drugs in substance use disorders, tolerance, and physiologic aspects of addiction."
+   }
   },
   {
    "group": "ready",
@@ -4727,7 +6025,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 97,
+    "reason": "AODS 260/SWHS 260/PSY 107 teach family counseling modalities specifically for families of chemically dependent individuals."
+   }
   },
   {
    "group": "ready",
@@ -4746,7 +6049,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 98,
+    "reason": "All eight HSER/SWHS/AODS/ADS/ADHS/PSYC members survey chemical dependency, biopsychosocial addiction models, and treatment."
+   }
   },
   {
    "group": "ready",
@@ -4765,7 +6073,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 95,
+    "reason": "HUSV 142/PSY 142 teach engagement strategies for clients with co-occurring substance use and mental health disorders."
+   }
   },
   {
    "group": "ready",
@@ -4784,7 +6097,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 96,
+    "reason": "SOSC 319/ADC 125 focus on recognizing and referring clients with co-occurring substance abuse and psychiatric disorders."
+   }
   },
   {
    "group": "ready",
@@ -4803,7 +6121,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 97,
+    "reason": "All fourteen ADST/AOD/ADS/AD/HHS/HUSR/COU/HLTH members train addiction workers in recognizing and managing co-occurring disorders."
+   }
   },
   {
    "group": "ready",
@@ -4822,7 +6145,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 97,
+    "reason": "HLTH 99/ADS 13 teach group facilitation skills specifically within substance use disorder (SUD) treatment and recovery."
+   }
   },
   {
    "group": "ready",
@@ -4841,7 +6169,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 95,
+    "reason": "All three members are ADDICST 2 courses covering pharmacology, physiology, tolerance, and dependence on alcohol and psychoactive drugs."
+   }
   },
   {
    "group": "ready",
@@ -4860,7 +6193,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 97,
+    "reason": "ADHS 1013/ADS 152 cover relapse warning signs, aftercare, and relapse prevention programs for addiction recovery."
+   }
   },
   {
    "group": "ready",
@@ -4879,7 +6217,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 97,
+    "reason": "ADDICST 22 trains alcohol and drug prevention specialists across schools, workplaces, communities, and rehabilitation centers."
+   }
   },
   {
    "group": "ready",
@@ -4898,7 +6241,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 96,
+    "reason": "Focuses on screening, assessment, detoxification, case management, and treatment of substance-abusing children and adolescents."
+   }
   },
   {
    "group": "ready",
@@ -4917,7 +6265,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 95,
+    "reason": "Covers motivational interviewing, treatment, and addiction interventions for substance-dependent criminal justice clients."
+   }
   },
   {
    "group": "ready",
@@ -4936,7 +6289,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 98,
+    "reason": "Introduces foundational addiction assessment, intervention, and substance use disorder treatment counseling skills."
+   }
   },
   {
    "group": "ready",
@@ -4955,7 +6313,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 97,
+    "reason": "Covers primary, secondary, tertiary, and evidence-based substance use disorder prevention and outreach models."
+   }
   },
   {
    "group": "ready",
@@ -4974,7 +6337,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 88,
+    "reason": "Examines alcohol and drug use, abuse, and drug policy in the criminal justice system rather than academic Counseling."
+   }
   },
   {
    "group": "ready",
@@ -4993,7 +6361,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 94,
+    "reason": "Examines physiological, neurological, and pharmacological effects of drug and alcohol addiction."
+   }
   },
   {
    "group": "ready",
@@ -5012,7 +6385,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 97,
+    "reason": "Applies counseling methodology and recovery skills specifically to chemical dependency and addictive disorders."
+   }
   },
   {
    "group": "ready",
@@ -5031,7 +6409,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 95,
+    "reason": "Covers assessment, treatment planning, and case management for chemically dependent clients with substance use disorders."
+   }
   },
   {
    "group": "ready",
@@ -5050,7 +6433,12 @@
     "subject": "Addiction Paraprofessional Training",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 95,
+    "reason": "Noncredit mirror of substance use disorder treatment, client assessment, and recovery coursework."
+   }
   },
   {
    "group": "ready",
@@ -5069,26 +6457,12 @@
     "subject": "Administration of Justice",
     "confidence": 70
    },
-   "cobix": null
-  },
-  {
-   "group": "ready",
-   "mid_flagged": "CULN M1050",
-   "mid_today": "CULN M1050",
-   "title": "Basic Wine Grape Viticulture",
-   "filed_under": "Culinary Arts/Food Technology",
-   "members": 3,
-   "call": "move",
-   "subject": [
-    "Agricultural Production"
-   ],
-   "confidence": 80,
-   "reason": "Growing wine grapes",
-   "sweep": {
-    "subject": "Agricultural Production",
-    "confidence": 60
-   },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Administration of Justice",
+    "confidence": 84,
+    "reason": "CRIM 16/HUSR 270 C/SW 7 study crime victims, victimization impact, and justice system responses rather than academic Counseling."
+   }
   },
   {
    "group": "ready",
@@ -5107,7 +6481,12 @@
     "subject": "Brewing,Fermentation and Distillery Sciences",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Brewing,Fermentation and Distillery Sciences",
+    "confidence": 94,
+    "reason": "CAHM 76/176 teach winemaking science, fermentation, cellar practices, aging, blending, and bottling."
+   }
   },
   {
    "group": "ready",
@@ -5126,7 +6505,12 @@
     "subject": "Stagecraft",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Stagecraft",
+    "confidence": 98,
+    "reason": "Technical production lab covering set construction, lighting, sound, projection, costuming, and stage management matches Stagecraft."
+   }
   },
   {
    "group": "ready",
@@ -5145,7 +6529,12 @@
     "subject": "Fashion and Related Technologies",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Fashion and Related Technologies",
+    "confidence": 92,
+    "reason": "CLTX 662 teaches apparel/clothing 2D digital patternmaking using CAD software for garment product development."
+   }
   },
   {
    "group": "ready",
@@ -5164,7 +6553,12 @@
     "subject": "Fashion and Related Technologies",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Fashion and Related Technologies",
+    "confidence": 95,
+    "reason": "CLTX 661 combines traditional flat patternmaking and draping with CAD for apparel/clothing development."
+   }
   },
   {
    "group": "ready",
@@ -5183,7 +6577,12 @@
     "subject": "Multimedia",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Multimedia",
+    "confidence": 92,
+    "reason": "3D character modeling, rigging, and animation in 3ds Max/Mudbox for film, broadcast, and video games belongs in Multimedia."
+   }
   },
   {
    "group": "ready",
@@ -5202,7 +6601,12 @@
     "subject": "Multimedia",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Multimedia",
+    "confidence": 92,
+    "reason": "APTE 43/743 teach 3D computer modeling, texturing, and keyframe animation in 3ds Max/Maya/Blender."
+   }
   },
   {
    "group": "ready",
@@ -5221,7 +6625,12 @@
     "subject": "Multimedia",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Multimedia",
+    "confidence": 92,
+    "reason": "Intermediate 3D animation, texture mapping, facial topology, and particle effects belong in Multimedia, not Drafting/CADD."
+   }
   },
   {
    "group": "ready",
@@ -5240,7 +6649,12 @@
     "subject": "Multimedia",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Multimedia",
+    "confidence": 92,
+    "reason": "3D polygon/surface modeling and animation in Maya for film and video games belongs in Multimedia, not Drafting/CADD."
+   }
   },
   {
    "group": "ready",
@@ -5259,7 +6673,12 @@
     "subject": "Multimedia",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Multimedia",
+    "confidence": 90,
+    "reason": "3D environment layout, camera staging, visual storytelling, and lighting belong in Multimedia rather than Drafting/CADD."
+   }
   },
   {
    "group": "ready",
@@ -5278,7 +6697,12 @@
     "subject": "Multimedia",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Multimedia",
+    "confidence": 85,
+    "reason": "Teaches character animation, scene construction, storytelling, and movement rather than technical Drafting/CADD."
+   }
   },
   {
    "group": "ready",
@@ -5297,7 +6721,12 @@
     "subject": "Art",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Art",
+    "confidence": 88,
+    "reason": "ARTC 101 Exploring Calligraphy is a visual studio/lettering art course rather than Education."
+   }
   },
   {
    "group": "ready",
@@ -5316,7 +6745,12 @@
     "subject": "Computer Information Systems",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Computer Information Systems",
+    "confidence": 90,
+    "reason": "Microsoft Windows 2000 Designing a Directory Services Infrastructure is an IT systems administration course, not Education."
+   }
   },
   {
    "group": "ready",
@@ -5335,26 +6769,12 @@
     "subject": "Kinesiology",
     "confidence": 80
    },
-   "cobix": null
-  },
-  {
-   "group": "ready",
-   "mid_flagged": "EDUC M1063",
-   "mid_today": "EDUC M1063",
-   "title": "Beginning Spring Spirit Training",
-   "filed_under": "Education",
-   "members": 0,
-   "call": "move",
-   "subject": [
-    "Kinesiology"
-   ],
-   "confidence": 78,
-   "reason": "Spirit squad training in physical education",
-   "sweep": {
+   "cobix": {
+    "call": "move",
     "subject": "Kinesiology",
-    "confidence": 80
-   },
-   "cobix": null
+    "confidence": 88,
+    "reason": "Athletic spirit-leader training and physical conditioning for school athletic events belongs in Kinesiology, not Education."
+   }
   },
   {
    "group": "ready",
@@ -5373,7 +6793,12 @@
     "subject": "Mathematics",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Mathematics",
+    "confidence": 96,
+    "reason": "Liberal arts mathematical reasoning and applied quantitative problem-solving belongs in Mathematics, not Education."
+   }
   },
   {
    "group": "ready",
@@ -5392,26 +6817,12 @@
     "subject": "Interdisciplinary-Basic Skills: Noncredit",
     "confidence": 80
    },
-   "cobix": null
-  },
-  {
-   "group": "ready",
-   "mid_flagged": "ELEC M9031",
-   "mid_today": "ELEC M9031",
-   "title": "Literacy Skills for General Education Development (GED) Success",
-   "filed_under": "Electricity",
-   "members": 2,
-   "call": "move",
-   "subject": [
-    "Interdisciplinary-Basic Skills: Noncredit"
-   ],
-   "confidence": 83,
-   "reason": "GED preparation in reading and writing",
-   "sweep": {
+   "cobix": {
+    "call": "move",
     "subject": "Interdisciplinary-Basic Skills: Noncredit",
-    "confidence": 80
-   },
-   "cobix": null
+    "confidence": 95,
+    "reason": "Noncredit GED Preparation (science, literature, mathematics, test strategies) was misfiled under Electricity."
+   }
   },
   {
    "group": "ready",
@@ -5430,7 +6841,12 @@
     "subject": "Interdisciplinary-Basic Skills: Noncredit",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Interdisciplinary-Basic Skills: Noncredit",
+    "confidence": 95,
+    "reason": "Noncredit GED Preparation (writing, social studies, basic skills) was misfiled under Electricity."
+   }
   },
   {
    "group": "ready",
@@ -5449,7 +6865,12 @@
     "subject": "Interdisciplinary-Basic Skills: Noncredit",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Interdisciplinary-Basic Skills: Noncredit",
+    "confidence": 88,
+    "reason": "Noncredit Basic Skills course was misfiled under Electricity."
+   }
   },
   {
    "group": "ready",
@@ -5468,7 +6889,12 @@
     "subject": "Environmental Technologies",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Environmental Technologies",
+    "confidence": 95,
+    "reason": "Covers federal/state/local hazardous materials laws, OSHA Hazard Communication, and EPA compliance, not Electronics."
+   }
   },
   {
    "group": "ready",
@@ -5487,7 +6913,12 @@
     "subject": "Environmental Technologies",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Environmental Technologies",
+    "confidence": 95,
+    "reason": "Covers solid and hazardous waste management, recycling, treatment, disposal, and environmental regulations, not Electronics."
+   }
   },
   {
    "group": "ready",
@@ -5506,7 +6937,12 @@
     "subject": "Welding",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Welding",
+    "confidence": 90,
+    "reason": "MFG 42/MTFAB 281/ENGR 156C/MNFG 156C teach production GMAW and six-axis robotic welding applications."
+   }
   },
   {
    "group": "ready",
@@ -5525,7 +6961,12 @@
     "subject": "Welding",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Welding",
+    "confidence": 92,
+    "reason": "WELD 156A/ENGR 156A/MNFG 156A teach robotic teach-pendant programming for GMAW and FCAW arc welding."
+   }
   },
   {
    "group": "ready",
@@ -5544,7 +6985,12 @@
     "subject": "Journalism",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Journalism",
+    "confidence": 96,
+    "reason": "Cross-listed JOURN 23A/ENGL 23A teaches newsgathering, reporting, and producing the college newspaper."
+   }
   },
   {
    "group": "ready",
@@ -5563,7 +7009,12 @@
     "subject": "Fire Technology",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Fire Technology",
+    "confidence": 88,
+    "reason": "HazMat Technician 1B (Applied Chemistry) is part of the emergency-response HazMat Technician series for field chemical identification."
+   }
   },
   {
    "group": "ready",
@@ -5582,7 +7033,12 @@
     "subject": "Fire Technology",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Fire Technology",
+    "confidence": 88,
+    "reason": "HazMat Technician 1C trains emergency responders in Incident Command System (ICS) implementation for hazardous materials incidents."
+   }
   },
   {
    "group": "ready",
@@ -5601,7 +7057,12 @@
     "subject": "Fire Technology",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Fire Technology",
+    "confidence": 88,
+    "reason": "HazMat Technician 1D trains emergency responders in tactical field operations and DOT Emergency Response Guidebook use."
+   }
   },
   {
    "group": "ready",
@@ -5620,7 +7081,12 @@
     "subject": "Religious Studies",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Religious Studies",
+    "confidence": 95,
+    "reason": "Cross-listed JEWISH 35/PHILOS 35 is a scholarly comparative study of Judaism, Christianity, and Islam."
+   }
   },
   {
    "group": "ready",
@@ -5639,7 +7105,12 @@
     "subject": "Art",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Art",
+    "confidence": 92,
+    "reason": "ARTC 132 Mixed Media: Collage & Beyond is studio fine art rather than Home Economics."
+   }
   },
   {
    "group": "ready",
@@ -5658,7 +7129,12 @@
     "subject": "Art",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Art",
+    "confidence": 88,
+    "reason": "Covers calligraphic tools, historical/contemporary lettering styles, and visual layout art."
+   }
   },
   {
    "group": "ready",
@@ -5677,7 +7153,12 @@
     "subject": "Ornamental Horticulture",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Ornamental Horticulture",
+    "confidence": 90,
+    "reason": "FLOR 125 Fresh Holiday Arrangements is floral design coursework under Ornamental Horticulture."
+   }
   },
   {
    "group": "ready",
@@ -5696,7 +7177,12 @@
     "subject": "Ornamental Horticulture",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Ornamental Horticulture",
+    "confidence": 88,
+    "reason": "FLOR 126 Flower Shop Management is floriculture/floral business coursework under Ornamental Horticulture."
+   }
   },
   {
    "group": "ready",
@@ -5715,7 +7201,12 @@
     "subject": "Upholstering",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Upholstering",
+    "confidence": 96,
+    "reason": "Competency-based furniture upholstery training belongs in the canonical Upholstering subject."
+   }
   },
   {
    "group": "ready",
@@ -5734,7 +7225,12 @@
     "subject": "Upholstering",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Upholstering",
+    "confidence": 97,
+    "reason": "Advanced upholstery trade covering furniture restoration, headboards, and lambrequins belongs in Upholstering."
+   }
   },
   {
    "group": "ready",
@@ -5753,7 +7249,12 @@
     "subject": "Journalism",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Journalism",
+    "confidence": 97,
+    "reason": "Investigative journalism and watchdog reporting course (prereq JOUR 101 F) belongs in Journalism."
+   }
   },
   {
    "group": "ready",
@@ -5772,7 +7273,12 @@
     "subject": "Photography",
     "confidence": 62
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Photography",
+    "confidence": 94,
+    "reason": "GDS 75/875 covers studio camera operation, artificial lighting, exposure, portraiture, and product photography."
+   }
   },
   {
    "group": "ready",
@@ -5791,7 +7297,12 @@
     "subject": "Athletic Training",
     "confidence": 62
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Athletic Training",
+    "confidence": 98,
+    "reason": "KIN 141/ALDH 141 introduces athletic injury prevention, evaluation, treatment, and rehabilitation, matching canonical Athletic Training."
+   }
   },
   {
    "group": "ready",
@@ -5810,7 +7321,12 @@
     "subject": "Athletic Training",
     "confidence": 62
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Athletic Training",
+    "confidence": 98,
+    "reason": "KIN 142/ALDH 142 covers advanced taping, protective devices, emergency procedures, and athletic injury management."
+   }
   },
   {
    "group": "ready",
@@ -5829,7 +7345,12 @@
     "subject": "Cardiovascular Technology",
     "confidence": 72
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Cardiovascular Technology",
+    "confidence": 98,
+    "reason": "Continuation of Cardiovascular Technology 221 covering advanced adult echocardiography and cardiovascular imaging."
+   }
   },
   {
    "group": "ready",
@@ -5848,7 +7369,12 @@
     "subject": "Cardiovascular Technology",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Cardiovascular Technology",
+    "confidence": 98,
+    "reason": "CVTE 116/CVT A130 teach cardiac catheterization, hemodynamics, and invasive cardiology clinical procedures."
+   }
   },
   {
    "group": "ready",
@@ -5867,7 +7393,12 @@
     "subject": "Cardiovascular Technology",
     "confidence": 72
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Cardiovascular Technology",
+    "confidence": 96,
+    "reason": "Clinical echocardiography and Doppler scanning lab for cardiovascular pathology belongs in Cardiovascular Technology."
+   }
   },
   {
    "group": "ready",
@@ -5886,7 +7417,12 @@
     "subject": "Cardiovascular Technology",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Cardiovascular Technology",
+    "confidence": 98,
+    "reason": "Supervised clinical practice performing cardiac ultrasound and echocardiography procedures in critical care."
+   }
   },
   {
    "group": "ready",
@@ -5905,7 +7441,12 @@
     "subject": "Dental Technology",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Dental Technology",
+    "confidence": 96,
+    "reason": "Both members (DNTL 20, DNTL 2020) train dental hygiene students in oral local anesthesia and nitrous oxide administration."
+   }
   },
   {
    "group": "ready",
@@ -5924,7 +7465,12 @@
     "subject": "Dental Technology",
     "confidence": 72
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Dental Technology",
+    "confidence": 96,
+    "reason": "Restorative Dentistry laboratory fabricating metal-ceramic crowns and multi-unit dental prosthetics belongs in Dental Technology."
+   }
   },
   {
    "group": "ready",
@@ -5943,7 +7489,12 @@
     "subject": "Dental Technology",
     "confidence": 72
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Dental Technology",
+    "confidence": 97,
+    "reason": "Restorative Dentistry lab fabricating fixed prosthodontics belongs in Dental Technology."
+   }
   },
   {
    "group": "ready",
@@ -5962,7 +7513,12 @@
     "subject": "Licensed Vocational Nursing",
     "confidence": 78
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Licensed Vocational Nursing",
+    "confidence": 98,
+    "reason": "Core LVN patient care and nursing fundamentals course belongs in Licensed Vocational Nursing."
+   }
   },
   {
    "group": "ready",
@@ -5981,7 +7537,12 @@
     "subject": "Licensed Vocational Nursing",
     "confidence": 78
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Licensed Vocational Nursing",
+    "confidence": 98,
+    "reason": "Second-term vocational nursing course covering medication administration, gerontology, and adult care belongs in Licensed Vocational Nursing."
+   }
   },
   {
    "group": "ready",
@@ -6000,7 +7561,12 @@
     "subject": "Licensed Vocational Nursing",
     "confidence": 78
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Licensed Vocational Nursing",
+    "confidence": 98,
+    "reason": "Third-term vocational nursing course covering perioperative and medical-surgical nursing belongs in Licensed Vocational Nursing."
+   }
   },
   {
    "group": "ready",
@@ -6019,7 +7585,12 @@
     "subject": "Mortuary Science",
     "confidence": 72
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Mortuary Science",
+    "confidence": 95,
+    "reason": "FSRV 110 prepares funeral assistants for grief/bereavement family communication and funeralization practices."
+   }
   },
   {
    "group": "ready",
@@ -6038,7 +7609,12 @@
     "subject": "Nursing",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Nursing",
+    "confidence": 97,
+    "reason": "Registered Nurse Competency Refresher Course directly updates clinical RN knowledge and skills."
+   }
   },
   {
    "group": "ready",
@@ -6057,7 +7633,12 @@
     "subject": "Occupational Therapy Assisting",
     "confidence": 72
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Occupational Therapy Assisting",
+    "confidence": 98,
+    "reason": "OTA 232 prepares Occupational Therapy Assistant students for the national OTA certification exam."
+   }
   },
   {
    "group": "ready",
@@ -6076,7 +7657,12 @@
     "subject": "Pharmacy Technology",
     "confidence": 72
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Pharmacy Technology",
+    "confidence": 98,
+    "reason": "Both members (PHAR 60, PHRMCTK 37) teach USP 797 sterile compounding, laminar flow hood use, and parenteral calculations."
+   }
   },
   {
    "group": "ready",
@@ -6095,7 +7681,12 @@
     "subject": "Pharmacy Technology",
     "confidence": 72
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Pharmacy Technology",
+    "confidence": 98,
+    "reason": "Covers non-sterile pharmaceutical dosage form compounding, dispensing, and pharmacy record keeping."
+   }
   },
   {
    "group": "ready",
@@ -6114,7 +7705,12 @@
     "subject": "Physical Therapy Assisting",
     "confidence": 72
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Physical Therapy Assisting",
+    "confidence": 98,
+    "reason": "Both members (PHTA B90C, NC.PTA 90) are advanced Physical Therapist Assistant clinical skills labs."
+   }
   },
   {
    "group": "ready",
@@ -6133,7 +7729,12 @@
     "subject": "Physical Therapy Assisting",
     "confidence": 72
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Physical Therapy Assisting",
+    "confidence": 98,
+    "reason": "Both members (PHTA B90B, NC.PTA 85) are intermediate Physical Therapist Assistant clinical skills labs."
+   }
   },
   {
    "group": "ready",
@@ -6152,7 +7753,12 @@
     "subject": "Physical Therapy Assisting",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Physical Therapy Assisting",
+    "confidence": 98,
+    "reason": "Kinesiology and biomechanics instruction and lab specifically for Physical Therapist Assistant (PTA) students."
+   }
   },
   {
    "group": "ready",
@@ -6171,7 +7777,12 @@
     "subject": "Physical Therapy Assisting",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Physical Therapy Assisting",
+    "confidence": 98,
+    "reason": "Neurorehabilitation treatment principles (NDT, Neuro-IFRAH, PNF) specifically for PTA students."
+   }
   },
   {
    "group": "ready",
@@ -6190,7 +7801,12 @@
     "subject": "Physical Therapy Assisting",
     "confidence": 72
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Physical Therapy Assisting",
+    "confidence": 98,
+    "reason": "Hands-on clinical skills lab for Physical Therapist Assistant (PTA) students belongs in Physical Therapy Assisting."
+   }
   },
   {
    "group": "ready",
@@ -6209,7 +7825,12 @@
     "subject": "Radiological Technology",
     "confidence": 78
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Radiological Technology",
+    "confidence": 95,
+    "reason": "Covers technical and procedural mammography imaging, positioning, compression, and quality assurance."
+   }
   },
   {
    "group": "ready",
@@ -6228,7 +7849,12 @@
     "subject": "Registered Behavior Technician",
     "confidence": 68
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Registered Behavior Technician",
+    "confidence": 97,
+    "reason": "All three members directly introduce Applied Behavior Analysis (ABA) and frontline Registered Behavior Technician certification."
+   }
   },
   {
    "group": "ready",
@@ -6247,7 +7873,12 @@
     "subject": "Speech Language Pathology",
     "confidence": 78
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Speech Language Pathology",
+    "confidence": 96,
+    "reason": "Directly prepares Speech-Language Pathology Assistants (SLPA) for service delivery in communicative disorders."
+   }
   },
   {
    "group": "ready",
@@ -6266,7 +7897,12 @@
     "subject": "Vision Care Technology",
     "confidence": 78
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Vision Care Technology",
+    "confidence": 96,
+    "reason": "Clinical opticianry lab applying Contact Lens Theory I to prescriptions, refraction, prism, and contact lens selection."
+   }
   },
   {
    "group": "ready",
@@ -6285,7 +7921,12 @@
     "subject": "Vision Care Technology",
     "confidence": 78
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Vision Care Technology",
+    "confidence": 96,
+    "reason": "Optical technology apprenticeship course covering contact lens fitting, design, materials, and national certification exam prep."
+   }
   },
   {
    "group": "ready",
@@ -6304,7 +7945,12 @@
     "subject": "Vision Care Technology",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Vision Care Technology",
+    "confidence": 97,
+    "reason": "Optical technology program course covering opticianry lens theory, frames, optical measurements, and dispensing."
+   }
   },
   {
    "group": "ready",
@@ -6323,7 +7969,12 @@
     "subject": "Surgical Technology",
     "confidence": 72
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Surgical Technology",
+    "confidence": 98,
+    "reason": "Exam preparation specifically for the Certified Surgical Technologist (CST) credential belongs in Surgical Technology."
+   }
   },
   {
    "group": "ready",
@@ -6342,7 +7993,12 @@
     "subject": "Welding",
     "confidence": 58
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Welding",
+    "confidence": 94,
+    "reason": "Fundamental skills for safely operating oxyfuel gas cutting equipment belong in Welding."
+   }
   },
   {
    "group": "ready",
@@ -6361,7 +8017,12 @@
     "subject": "Computer Information Systems",
     "confidence": 72
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Computer Information Systems",
+    "confidence": 95,
+    "reason": "Covers operating system installation, configuration, PC architecture, and troubleshooting rather than Industrial Technology."
+   }
   },
   {
    "group": "ready",
@@ -6380,7 +8041,12 @@
     "subject": "Electromicroscopy",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Electromicroscopy",
+    "confidence": 97,
+    "reason": "Advanced biological electron microscopy lab troubleshooting and subsystem maintenance matches canonical Electromicroscopy."
+   }
   },
   {
    "group": "ready",
@@ -6399,7 +8065,12 @@
     "subject": "Electromicroscopy",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Electromicroscopy",
+    "confidence": 98,
+    "reason": "Electron microscopy instrumentation platforms and equipment maintenance directly match canonical Electromicroscopy."
+   }
   },
   {
    "group": "ready",
@@ -6418,7 +8089,12 @@
     "subject": "Engineering",
     "confidence": 62
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Engineering",
+    "confidence": 97,
+    "reason": "ENGE 116 teaches computational modeling and numerical problem-solving specifically for engineers."
+   }
   },
   {
    "group": "ready",
@@ -6437,7 +8113,12 @@
     "subject": "Engineering",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Engineering",
+    "confidence": 97,
+    "reason": "ENGG 110A/ENGR 10 directly introduce the engineering profession, educational requirements, and engineering roles in society."
+   }
   },
   {
    "group": "ready",
@@ -6456,7 +8137,12 @@
     "subject": "Marine Diving Technology",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Marine Diving Technology",
+    "confidence": 98,
+    "reason": "Covers surface-supplied tethered ocean diving, dive profiles, and decompression schedules."
+   }
   },
   {
    "group": "ready",
@@ -6475,7 +8161,12 @@
     "subject": "Marine Engine Technology",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Marine Engine Technology",
+    "confidence": 96,
+    "reason": "MOER 131 Volvo DP-E/DP-G Series Drive covers Volvo Penta marine stern drives under Marine Engine Technology."
+   }
   },
   {
    "group": "ready",
@@ -6494,7 +8185,12 @@
     "subject": "Marine Engine Technology",
     "confidence": 72
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Marine Engine Technology",
+    "confidence": 97,
+    "reason": "MOER 106 Outboard Engine/Stern Drive belongs directly in Marine Engine Technology."
+   }
   },
   {
    "group": "ready",
@@ -6513,7 +8209,12 @@
     "subject": "Printing Technology",
     "confidence": 78
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Printing Technology",
+    "confidence": 97,
+    "reason": "Advanced sheetfed offset presswork printing production course (prereq PRNT 172 F) belongs in Printing Technology."
+   }
   },
   {
    "group": "ready",
@@ -6532,7 +8233,12 @@
     "subject": "Printing Technology",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Printing Technology",
+    "confidence": 97,
+    "reason": "Electronic prepress, preflight, imposition, and computer-to-plate imaging for sheetfed offset presswork (advisory PRNT 101 F)."
+   }
   },
   {
    "group": "ready",
@@ -6551,7 +8257,12 @@
     "subject": "Geography",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Geography",
+    "confidence": 95,
+    "reason": "GPHY 150 GIS Advanced Vector and Raster is geographic information systems coursework under Geography."
+   }
   },
   {
    "group": "ready",
@@ -6570,7 +8281,12 @@
     "subject": "Geography",
     "confidence": 72
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Geography",
+    "confidence": 96,
+    "reason": "GPHY 140 Intro to Geographic Information Systems belongs in Geography."
+   }
   },
   {
    "group": "ready",
@@ -6589,7 +8305,12 @@
     "subject": "Physical Therapy Assisting",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Physical Therapy Assisting",
+    "confidence": 94,
+    "reason": "All four members directly prepare students for employment as Physical Therapy Aides in rehabilitation and clinical settings."
+   }
   },
   {
    "group": "ready",
@@ -6608,7 +8329,12 @@
     "subject": "Welding",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Welding",
+    "confidence": 97,
+    "reason": "All seven members across local trade departments teach foundational Welding I (safety, arc welding, electrodes, cutting)."
+   }
   },
   {
    "group": "ready",
@@ -6627,7 +8353,12 @@
     "subject": "Welding",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Welding",
+    "confidence": 97,
+    "reason": "All seven members across local trade departments teach intermediate Welding II (SMAW, FCAW, gas shielded-arc, certification)."
+   }
   },
   {
    "group": "ready",
@@ -6646,7 +8377,12 @@
     "subject": "Retailing",
     "confidence": 50
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Retailing",
+    "confidence": 95,
+    "reason": "All four MKT 312/MKTG 14 members cover retail operations, store layout, merchandising, and multichannel retailing, matching canonical Retailing."
+   }
   },
   {
    "group": "ready",
@@ -6665,7 +8401,12 @@
     "subject": "Multimedia",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Multimedia",
+    "confidence": 86,
+    "reason": "Creative coding in JavaScript/Processing for 2D games, web, and interactive multimedia within visual arts, not Mathematics."
+   }
   },
   {
    "group": "ready",
@@ -6684,7 +8425,12 @@
     "subject": "Film and Media Studies",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Film and Media Studies",
+    "confidence": 95,
+    "reason": "MDIA 008B/RTVF 162 study women filmmakers, directors, and representation in world and mainstream cinema."
+   }
   },
   {
    "group": "ready",
@@ -6703,7 +8449,12 @@
     "subject": "Office Technologies",
     "confidence": 55
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Office Technologies",
+    "confidence": 95,
+    "reason": "BSOT C127/CAOT R807/VBUS 304 teach Microsoft PowerPoint business presentation creation under Office Technologies."
+   }
   },
   {
    "group": "ready",
@@ -6722,7 +8473,12 @@
     "subject": "Culinary Arts/Food Technology",
     "confidence": 50
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Culinary Arts/Food Technology",
+    "confidence": 95,
+    "reason": "Dim Sum 1 is hands-on culinary preparation coursework rather than Nutritional Science/Dietetics."
+   }
   },
   {
    "group": "ready",
@@ -6741,7 +8497,12 @@
     "subject": "Culinary Arts/Food Technology",
     "confidence": 55
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Culinary Arts/Food Technology",
+    "confidence": 94,
+    "reason": "Garnishing and Fruit Carving is hands-on culinary presentation training rather than Nutritional Science/Dietetics."
+   }
   },
   {
    "group": "ready",
@@ -6760,7 +8521,12 @@
     "subject": "Adapted Computer Technology: Disabled Students Programs and Services",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Adapted Computer Technology: Disabled Students Programs and Services",
+    "confidence": 97,
+    "reason": "Directly covers screen readers, voice recognition, magnification, and text-to-speech assistive technology for students with disabilities."
+   }
   },
   {
    "group": "ready",
@@ -6779,7 +8545,12 @@
     "subject": "Banking and Finance",
     "confidence": 75
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Banking and Finance",
+    "confidence": 97,
+    "reason": "Comprehensive introduction to banking operations, loans, deposit accounts, payment processing, and banking regulations."
+   }
   },
   {
    "group": "ready",
@@ -6798,7 +8569,12 @@
     "subject": "Earth Science",
     "confidence": 60
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Earth Science",
+    "confidence": 97,
+    "reason": "GEOL A137/ERTH 137 provide hands-on field geology methods, Brunton compass mapping, and geologic data interpretation."
+   }
   },
   {
    "group": "ready",
@@ -6817,7 +8593,12 @@
     "subject": "Earth Science",
     "confidence": 65
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Earth Science",
+    "confidence": 97,
+    "reason": "GEOLOGY 4 Physical Geology and Laboratory (minerals, rocks, plate tectonics, earthquakes) belongs in Earth Science."
+   }
   },
   {
    "group": "ready",
@@ -6836,7 +8617,12 @@
     "subject": "Physics/Astronomy",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Physics/Astronomy",
+    "confidence": 97,
+    "reason": "Calculus-based modern physics/electromagnetism lab (Michelson interferometer, photoelectric effect, Zeeman effect, atomic spectra) belongs in Physics/Astronomy."
+   }
   },
   {
    "group": "ready",
@@ -6855,7 +8641,12 @@
     "subject": "Welding",
     "confidence": 70
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Welding",
+    "confidence": 96,
+    "reason": "PLUMB 122, W 152A, and WLD 154 all teach advanced arc welding (SMAW/GTAW/GMAW/FCAW) and AWS code qualification."
+   }
   },
   {
    "group": "ready",
@@ -6874,7 +8665,12 @@
     "subject": "Dental Technology",
     "confidence": 80
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Dental Technology",
+    "confidence": 95,
+    "reason": "DENA 129L/138L trains dental assisting students to expose, process, mount, and evaluate dental radiographs."
+   }
   },
   {
    "group": "ready",
@@ -6893,7 +8689,12 @@
     "subject": "Automotive Technology",
     "confidence": 55
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Automotive Technology",
+    "confidence": 98,
+    "reason": "Directly prepares technicians for the ASE A2 Automatic Transmission/Transaxle automotive certification exam."
+   }
   },
   {
    "group": "ready",
@@ -6912,7 +8713,12 @@
     "subject": "Welding",
     "confidence": 55
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Welding",
+    "confidence": 97,
+    "reason": "WELD 90B/VOC WL90B teach semiautomatic arc welding processes (GMAW, FCAW, SAW) across all weld positions."
+   }
   },
   {
    "group": "ready",
@@ -6931,7 +8737,12 @@
     "subject": "Welding",
     "confidence": 55
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Welding",
+    "confidence": 97,
+    "reason": "WELD 91/VOC WL91 teach GMAW/MIG, GTAW/TIG, plasma arc, and oxy-fuel welding and cutting for automotive fabrication."
+   }
   },
   {
    "group": "ready",
@@ -6950,7 +8761,12 @@
     "subject": "Welding",
     "confidence": 55
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Welding",
+    "confidence": 97,
+    "reason": "WELD 70C/VOC WL70C prepare advanced arc welding students for AWS D1.1 and D1.3 welder certification."
+   }
   },
   {
    "group": "ready",
@@ -6969,7 +8785,12 @@
     "subject": "Welding",
     "confidence": 55
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Welding",
+    "confidence": 97,
+    "reason": "WELD 60/VOC WL60 cover reading welding fabrication blueprints, welding symbols, and material/cost computations."
+   }
   },
   {
    "group": "ready",
@@ -6988,7 +8809,12 @@
     "subject": "Welding",
     "confidence": 55
    },
-   "cobix": null
+   "cobix": {
+    "call": "move",
+    "subject": "Welding",
+    "confidence": 97,
+    "reason": "WELD 80/VOC WL80 cover industrial and construction welding fabrication skills and ornamental iron projects."
+   }
   }
  ]
 }
