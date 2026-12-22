@@ -150,7 +150,7 @@ Mode: one session, tail mode (3 programs ready against a floor of 25, census of 
 reader change; no open PR; the UTC day's outline runs were used by S860, and outline work stays with its wake at
 00:07Z Dec 23). With the queue quiet, the firing took the Sky-owned hunt rows due Dec 22.
 
-- **The live-counts read tries again after a database fault** (this PR; high-risk by derivation, since
+- **The live-counts read tries again after a database fault** (#5287; high-risk by derivation, since
   `harvest-gap-census.yml` runs the file with the service key, so it waits on COBIx). `kb/_commons_data_live.py`
   now tries a read again after 60 and then 240 seconds when it fails as `upstream 5xx` or `timeout`, three tries in
   all; every other class is recorded at once, as before. The block's shape is unchanged. On Dec 20 one HTTP 500
@@ -169,9 +169,9 @@ pages not re-read, no person's answer in the repo; Dec 29); Canyons and Taft (no
 
 No `cpl_memory` row: the hunt row's close record holds the change. Steps 6 to 10 were read at 08:14Z and not read again.
 
-**For the next firing.** 1. This PR's COBIx verdict. 2. The CER procedures run for Dec 22. 3. Thursday's rotation
+**For the next firing.** 1. #5287: COBIx's verdict, then the merge workflow. 2. The CER procedures run for Dec 22. 3. Thursday's rotation
 (06:12Z Dec 25) takes American River first. 4. Outline work at S860's wake, 00:07Z Dec 23.
 
 **Let go:** no PR subscription, check-in or artifact watch was made.
 
-Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 09:12-09:40 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: this PR (number and head in the PR's comment on #3358). Hunt rows added: 0.
+Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 09:12-09:40 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5287 (its head is named on #3358). Hunt rows added: 0.
