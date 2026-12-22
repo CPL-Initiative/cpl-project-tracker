@@ -6811,6 +6811,24 @@
    "hints": "4f53cda18c",
    "asked": "2026-12-16"
   },
+  "American Heart Association Heartsaver Pediatric First Aid/CPR/AED": {
+   "raw_title": "American Heart Association Heartsaver Pediatric First Aid/CPR/AED",
+   "unified_title": "Heartsaver Pediatric First Aid CPR AED",
+   "issuing_agency": "American Heart Association (AHA)",
+   "training_agency": null,
+   "confidence_title": 0.96,
+   "confidence_issuer": 0.97,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "brand-family",
+    "Rule 1",
+    "Rule 6"
+   ],
+   "_notes": null,
+   "rules": "9e81e13014ba",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-22"
+  },
   "American Sign Language Beginner Level - Credit by Exam": {
    "raw_title": "American Sign Language Beginner Level - Credit by Exam",
    "unified_title": "American Sign Language 1",
@@ -8450,6 +8468,25 @@
    "rules": "e9d6bb7f8641",
    "hints": "dd50d6485a",
    "asked": "2026-10-31"
+  },
+  "Baldy View ROP Emergency Medical Technician Certification": {
+   "raw_title": "Baldy View ROP Emergency Medical Technician Certification",
+   "unified_title": "Emergency Medical Technician",
+   "issuing_agency": "California Emergency Medical Services Authority (EMSA)",
+   "training_agency": "Baldy View Regional Occupational Program",
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.72,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "brand-family",
+    "issuer-issues-the-card",
+    "local-trainer-is-agency",
+    "Rule 7"
+   ],
+   "_notes": "Industry-certification EMT row with the ROP named as trainer; the card itself comes from the state EMS system (EMSA, possibly via a local EMS agency or NREMT), so the ROP is the training agency, not the issuer.",
+   "rules": "9e81e13014ba",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-22"
   },
   "Basic Automotive Painting - Refinishing - Credit by Exam (ACRP 2A )": {
    "raw_title": "Basic Automotive Painting - Refinishing - Credit by Exam (ACRP 2A )",
@@ -11272,6 +11309,24 @@
    "rules": "575c290d755b",
    "hints": "4f53cda18c",
    "asked": "2026-10-29"
+  },
+  "California State Fire Marshall Certification - Fire Fighter 2": {
+   "raw_title": "California State Fire Marshall Certification - Fire Fighter 2",
+   "unified_title": "Firefighter 2",
+   "issuing_agency": "California State Fire Training (SFT)",
+   "training_agency": null,
+   "confidence_title": 0.93,
+   "confidence_issuer": 0.86,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "brand-family",
+    "Rule 4",
+    "Rule 6"
+   ],
+   "_notes": null,
+   "rules": "9e81e13014ba",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-22"
   },
   "California State Water Resources Control Board D3, D4, or D5 certification": {
    "raw_title": "California State Water Resources Control Board D3, D4, or D5 certification",
@@ -17752,6 +17807,24 @@
    "rules": "575c290d755b",
    "asked": "2026-10-18"
   },
+  "Design Fundamentals-PHOT 100": {
+   "raw_title": "Design Fundamentals-PHOT 100",
+   "unified_title": "Design Fundamentals",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": "Hint carried the course code; stripped PHOT 100 and joined the existing CCC family Design Fundamentals.",
+   "rules": "9e81e13014ba",
+   "hints": "8ef921fca2",
+   "asked": "2026-12-22"
+  },
   "Design Fundamentals-VMD 101": {
    "raw_title": "Design Fundamentals-VMD 101",
    "unified_title": "Design Fundamentals",
@@ -20367,6 +20440,42 @@
    "rules": "e9d6bb7f8641",
    "hints": "4f53cda18c",
    "asked": "2026-10-31"
+  },
+  "Fire Officer 3": {
+   "raw_title": "Fire Officer 3",
+   "unified_title": "Fire Officer 3",
+   "issuing_agency": "California State Fire Training (SFT)",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.7,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "arabic-level-numerals",
+    "Rule 4",
+    "Rule 6"
+   ],
+   "_notes": "Styled like the house Fire Officer 2; SFT assumed as issuer from the Chaffey fire-certification siblings (SFT's restructured Fire Officer track), though IFSAC/Pro Board or NFPA are possible.",
+   "rules": "9e81e13014ba",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-22"
+  },
+  "Fire Officer 4 - Formerly Executive Chief Officer": {
+   "raw_title": "Fire Officer 4 - Formerly Executive Chief Officer",
+   "unified_title": "Fire Officer 4",
+   "issuing_agency": "California State Fire Training (SFT)",
+   "training_agency": null,
+   "confidence_title": 0.82,
+   "confidence_issuer": 0.72,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "arabic-level-numerals",
+    "Rule 3",
+    "Rule 6"
+   ],
+   "_notes": "The 'Formerly Executive Chief Officer' rider is a renaming note dropped per Rule 3; that SFT lineage suggests SFT as issuer.",
+   "rules": "9e81e13014ba",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-22"
   },
   "Fire Protection Org High School Articulation": {
    "raw_title": "Fire Protection Org High School Articulation",
@@ -33896,6 +34005,23 @@
    "rules": "575c290d755b",
    "asked": "2026-10-18"
   },
+  "Plan Examiner": {
+   "raw_title": "Plan Examiner",
+   "unified_title": "Plans Examiner",
+   "issuing_agency": "California State Fire Training (SFT)",
+   "training_agency": null,
+   "confidence_title": 0.6,
+   "confidence_issuer": 0.5,
+   "confidence_trainer": 0.8,
+   "procedures": [
+    "Rule 8",
+    "Rule 9"
+   ],
+   "_notes": "Ambiguous: could be SFT's fire Plans Examiner or ICC Building Plans Examiner. Chose SFT from the Chaffey fire-certification context; needs review.",
+   "rules": "9e81e13014ba",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-22"
+  },
   "Plumbers Pipefitters Apprenticeship Level 1": {
    "raw_title": "Plumbers Pipefitters Apprenticeship Level 1",
    "unified_title": "UA Plumbers and Pipefitters Apprenticeship — Level 1",
@@ -36867,6 +36993,24 @@
    "rules": "e9d6bb7f8641",
    "hints": "92a89d8999",
    "asked": "2026-10-31"
+  },
+  "Portfolio: Fire Fighter": {
+   "raw_title": "Portfolio: Fire Fighter",
+   "unified_title": "Firefighter",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.6,
+   "confidence_issuer": 0.8,
+   "confidence_trainer": 0.8,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "mechanism-collapses"
+   ],
+   "_notes": "Portfolio mechanism stripped and 'Fire Fighter' normalized to Firefighter. The target course or level (e.g. Firefighter 1) is unknown, so the title is low confidence.",
+   "rules": "9e81e13014ba",
+   "hints": "274ec3cb4a",
+   "asked": "2026-12-22"
   },
   "Pre Apprenticeship Construction Trades Noncredit Certificate of Completion": {
    "raw_title": "Pre Apprenticeship Construction Trades Noncredit Certificate of Completion",

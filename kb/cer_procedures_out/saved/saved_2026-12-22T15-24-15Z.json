@@ -1,0 +1,102 @@
+{
+ "table": "kb_curation",
+ "mode": "save",
+ "at": "2026-12-22T15-24-15Z",
+ "run_id": "51093788856",
+ "ruling": "Open Asks Sheet 94 card 2 (Sam, 2026-10-18, 'save'): a result the classifier is sure of saves under its procedure, reversible by procedure",
+ "procedures_hash": "9e81e13014ba",
+ "cohorts": [
+  "cer-procedure-classifier@bot"
+ ],
+ "held_live": [],
+ "rows": [
+  {
+   "course_id": "_UNCLASSIFIED::American Heart Association Heartsaver Pediatric First Aid/CPR/AED",
+   "field": "unified_title_assignment",
+   "value": "Heartsaver Pediatric First Aid CPR AED",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::American Heart Association Heartsaver Pediatric First Aid/CPR/AED",
+   "field": "issuing_agency_assignment",
+   "value": "American Heart Association (AHA)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::California State Fire Marshall Certification - Fire Fighter 2",
+   "field": "unified_title_assignment",
+   "value": "Firefighter 2",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::California State Fire Marshall Certification - Fire Fighter 2",
+   "field": "issuing_agency_assignment",
+   "value": "California State Fire Training (SFT)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Design Fundamentals-PHOT 100",
+   "field": "unified_title_assignment",
+   "value": "Design Fundamentals",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Design Fundamentals-PHOT 100",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  }
+ ],
+ "result": "written",
+ "inserted": [
+  {
+   "course_id": "_UNCLASSIFIED::American Heart Association Heartsaver Pediatric First Aid/CPR/AED",
+   "field": "unified_title_assignment",
+   "value": "Heartsaver Pediatric First Aid CPR AED",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::American Heart Association Heartsaver Pediatric First Aid/CPR/AED",
+   "field": "issuing_agency_assignment",
+   "value": "American Heart Association (AHA)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::California State Fire Marshall Certification - Fire Fighter 2",
+   "field": "unified_title_assignment",
+   "value": "Firefighter 2",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::California State Fire Marshall Certification - Fire Fighter 2",
+   "field": "issuing_agency_assignment",
+   "value": "California State Fire Training (SFT)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Design Fundamentals-PHOT 100",
+   "field": "unified_title_assignment",
+   "value": "Design Fundamentals",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Design Fundamentals-PHOT 100",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  }
+ ],
+ "skipped_as_duplicate": []
+}

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-22T14:17:21Z",
+ "written_at": "2026-12-22T15:24:47Z",
  "rows": [
   {
    "key": "requirements",
@@ -102,9 +102,9 @@
    ],
    "issues": [
     {
-     "n": 6,
+     "n": 11,
      "words": "titles held for a person",
-     "owner": "a curator (the classifier is unsure 5, the classifier's title has a course code left in 1)",
+     "owner": "a curator (the classifier is unsure 10, the classifier's title has a course code left in 1)",
      "carry": "unsure",
      "open": "#exhibits/held",
      "error": null
@@ -152,7 +152,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-22T00:43:19Z",
+    "at": "2026-12-22T15:24:15Z",
     "every_hours": 24
    },
    "facts": {
@@ -168,7 +168,7 @@
     "confirmed": 1569,
     "records": 3615,
     "records_stamped": 2795,
-    "saved_at": "2026-12-16T03:16:30Z",
+    "saved_at": "2026-12-22T15:24:15Z",
     "fold_at": "2026-12-22T00:43:19Z",
     "map_titles": 5909,
     "unclassified": 14,
@@ -1810,7 +1810,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-21T18:09:43Z",
+    "at": "2026-12-20T07:24:42Z",
     "every_hours": null
    },
    "facts": {
@@ -2202,9 +2202,9 @@
      {
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
-      "n": 6,
+      "n": 11,
       "words": "titles held for a person",
-      "owner": "a curator (the classifier is unsure 5, the classifier's title has a course code left in 1)",
+      "owner": "a curator (the classifier is unsure 10, the classifier's title has a course code left in 1)",
       "open": "#exhibits/held"
      },
      {
@@ -2348,13 +2348,13 @@
    "procedures": [
     {
      "name": "classifier",
-     "placed": 1229,
+     "placed": 1232,
      "untouched": 1056,
      "kept": 3,
      "renamed": 48,
      "moved": 0,
      "by_procedure": 19,
-     "left": 103,
+     "left": 106,
      "looked": 51
     },
     {
@@ -2436,13 +2436,13 @@
     }
    ],
    "total": {
-    "placed": 1860,
+    "placed": 1863,
     "untouched": 1619,
     "kept": 24,
     "renamed": 87,
     "moved": 0,
     "by_procedure": 24,
-    "left": 106,
+    "left": 109,
     "looked": 111
    }
   },

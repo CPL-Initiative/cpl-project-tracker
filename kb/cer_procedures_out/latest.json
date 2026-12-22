@@ -1,12 +1,12 @@
 {
  "_about": "The CER procedures run (kb/_cer_procedures.py): what each procedure settled and held, and the titles that need a person. A pre-fill no reason holds saves under its procedure (Open Asks Sheet 94 card 2); a held one pre-fills the tab and waits for a person.",
- "_generated_at": "2026-12-20T13:53:46Z",
+ "_generated_at": "2026-12-22T15:24:13Z",
  "procedures_hash": "9e81e13014ba",
- "queue": 6,
+ "queue": 14,
  "saved_not_folded": 0,
- "waiting": 6,
- "proposed": 5,
- "needs_you_count": 6,
+ "waiting": 14,
+ "proposed": 13,
+ "needs_you_count": 11,
  "not_yet_asked": 0,
  "fold_held": 0,
  "procedures": [
@@ -21,8 +21,8 @@
     "words": "it would be helpful to have a procedure that pre-seeds the common exhibit titles and issuing agencies -- all the APs should be an easy win, right?",
     "skill": "Rule 5d"
    },
-   "settled": 0,
-   "held": 1,
+   "settled": 2,
+   "held": 2,
    "sample": []
   },
   {
@@ -111,8 +111,8 @@
     "words": "Sam's Cx procedure: CCN title, then C-ID, then the course's own title",
     "skill": "Rule 5c"
    },
-   "settled": 0,
-   "held": 4,
+   "settled": 1,
+   "held": 5,
    "sample": []
   },
   {
@@ -158,7 +158,7 @@
     "also": "Open Asks Sheet 39 card 2 (2026-10-05): the OSHA issuer's name across the CER"
    },
    "settled": 0,
-   "held": 1,
+   "held": 2,
    "sample": []
   },
   {
@@ -173,7 +173,7 @@
     "skill": "Rule 5f"
    },
    "settled": 0,
-   "held": 0,
+   "held": 1,
    "sample": []
   },
   {
@@ -218,7 +218,7 @@
     "skill": "Rule 5h"
    },
    "settled": 0,
-   "held": 0,
+   "held": 2,
    "sample": []
   },
   {
@@ -247,8 +247,8 @@
     "words": "the credential-merge doctrine: what folds and what stays distinct",
     "skill": "Rule 8c"
    },
-   "settled": 0,
-   "held": 0,
+   "settled": 1,
+   "held": 1,
    "sample": []
   },
   {
@@ -276,27 +276,91 @@
     "date": "2026-10-18",
     "words": "have you classify and complete common exhibit titles"
    },
-   "settled": 0,
-   "held": 6,
-   "sample": []
+   "settled": 3,
+   "held": 11,
+   "sample": [
+    [
+     "American Heart Association Heartsaver Pediatric First Aid/CPR/AED",
+     "Heartsaver Pediatric First Aid CPR AED"
+    ],
+    [
+     "California State Fire Marshall Certification - Fire Fighter 2",
+     "Firefighter 2"
+    ],
+    [
+     "Design Fundamentals-PHOT 100",
+     "Design Fundamentals"
+    ]
+   ]
   }
  ],
  "classifier_run": {
-  "ran": false,
-  "reason": "nothing to ask: every waiting title no rule settles already has an answer under tonight's procedures and hints",
-  "at": "2026-12-20T13:53:46Z",
-  "offered": 0,
-  "asked": 0,
-  "calls": 0,
-  "answered": 0,
-  "titles_answered": 0,
+  "ran": true,
+  "reason": "ran: 1 calls answered",
+  "at": "2026-12-22T15:24:13Z",
+  "offered": 8,
+  "asked": 8,
+  "calls": 1,
+  "answered": 1,
+  "titles_answered": 8,
   "error_count": 0,
   "first_error": null,
   "errors": [],
-  "cost_usd": 0,
-  "spend": {}
+  "cost_usd": 0.46,
+  "spend": {
+   "estimate_usd": 5.99,
+   "limit_usd": 40.0,
+   "calls_priced": 1,
+   "asked": 8,
+   "remaining": 0,
+   "ceiling_usd": 40.0,
+   "charge_usd": 0.46453,
+   "in_flight_usd": 0.0,
+   "stopped": false,
+   "sent": 1,
+   "posts_held": 0
+  }
  },
  "needs_you": [
+  {
+   "raw_title": "Baldy View ROP Emergency Medical Technician Certification",
+   "why": "the classifier is unsure (0.72)",
+   "proposal": {
+    "title": "Emergency Medical Technician",
+    "issuer": "California Emergency Medical Services Authority (EMSA)",
+    "confidence": 0.72,
+    "note": "Industry-certification EMT row with the ROP named as trainer; the card itself comes from the state EMS system (EMSA, possibly via a local EMS agency or NREMT), so the ROP is the training agency, not the issuer."
+   },
+   "colleges": [
+    "Chaffey College"
+   ]
+  },
+  {
+   "raw_title": "Fire Officer 3",
+   "why": "the classifier is unsure (0.70)",
+   "proposal": {
+    "title": "Fire Officer 3",
+    "issuer": "California State Fire Training (SFT)",
+    "confidence": 0.7,
+    "note": "Styled like the house Fire Officer 2; SFT assumed as issuer from the Chaffey fire-certification siblings (SFT's restructured Fire Officer track), though IFSAC/Pro Board or NFPA are possible."
+   },
+   "colleges": [
+    "Chaffey College"
+   ]
+  },
+  {
+   "raw_title": "Fire Officer 4 - Formerly Executive Chief Officer",
+   "why": "the classifier is unsure (0.72)",
+   "proposal": {
+    "title": "Fire Officer 4",
+    "issuer": "California State Fire Training (SFT)",
+    "confidence": 0.72,
+    "note": "The 'Formerly Executive Chief Officer' rider is a renaming note dropped per Rule 3; that SFT lineage suggests SFT as issuer."
+   },
+   "colleges": [
+    "Chaffey College"
+   ]
+  },
   {
    "raw_title": "Incident Commander- Cal OES",
    "why": "the classifier is unsure (0.55)",
@@ -324,6 +388,19 @@
    ]
   },
   {
+   "raw_title": "Plan Examiner",
+   "why": "the classifier is unsure (0.50)",
+   "proposal": {
+    "title": "Plans Examiner",
+    "issuer": "California State Fire Training (SFT)",
+    "confidence": 0.5,
+    "note": "Ambiguous: could be SFT's fire Plans Examiner or ICC Building Plans Examiner. Chose SFT from the Chaffey fire-certification context; needs review."
+   },
+   "colleges": [
+    "Chaffey College"
+   ]
+  },
+  {
    "raw_title": "Portfolio - Materials Of Construction",
    "why": "the classifier is unsure (0.80)",
    "proposal": {
@@ -347,6 +424,19 @@
    },
    "colleges": [
     "Los Angeles Trade Technical College"
+   ]
+  },
+  {
+   "raw_title": "Portfolio: Fire Fighter",
+   "why": "the classifier is unsure (0.60)",
+   "proposal": {
+    "title": "Firefighter",
+    "issuer": "California Community Colleges",
+    "confidence": 0.6,
+    "note": "Portfolio mechanism stripped and 'Fire Fighter' normalized to Firefighter. The target course or level (e.g. Firefighter 1) is unknown, so the title is low confidence."
+   },
+   "colleges": [
+    "Chaffey College"
    ]
   },
   {
