@@ -49,8 +49,17 @@ with the same file at origin/main and keeps the better one.
        plain order restored the filed records. An unequal record whose own major equals holds the general
        education units an incomplete re-read lost, so it stays above the incomplete one, as before (the second
        reader's finding: 79 filed records at 27 colleges read unequal at the degree with the major equal).
-  A record with no score (an extraction error) loses every step. A tie keeps the re-read: it is the current catalog
-  text. A program with no filed record keeps its new record.
+  A record with no score (an extraction error) loses every step. A tie keeps the re-read, the current catalog text,
+  unless the filed record carries later work the scores do not show (later_work, S865): a named gap in score.gaps,
+  score.course_renumbers, or a run later than the college's first read at the base (a plan's or a targeted pass's
+  record). Clovis's six ties of 2026-12-07 (hunt-programs-keep-better-tie-drops-later-work) were each such a record
+  and were restored by hand. A program with no filed record keeps its new record.
+
+  A filed record a test pins is restored whatever the order says (pin_tests, S865): a test file under tests/ that
+  names the college (its name or its folder) and the control number as a quoted string holds the record to what is
+  filed, so replacing it turns the merge red (COBIx's blockers on #4363, #4367 and #4368, 2026-12-08:
+  hunt-programs-keep-better-replaces-pinned-record). The why names the tests, and the account and the last line list
+  every test that names one of this run's programs, to run before the PR.
 
   The order of the holds and tests, first that applies decides (COBIx on #3544 and #3547, S684 and S685):
     1. a program whose live row a person checked is never replaced. With a filed record it is restored; with no
@@ -119,6 +128,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 ACCOUNT = "reread_keep_better.json"
+TIE = "equal on every step: the re-read is the current catalog text"
 HELD_DIR = "held_for_person"
 WORKFLOW = "program-requirements-college.yml"
 RUN_INPUT = "force"   # the workflow's input that pins step=reread to one extraction run (EXTRACTED_RUN)
@@ -196,7 +206,7 @@ def compare(filed: dict | None, reread: dict | None) -> tuple[str, str]:
         fs, rs = arith_key(f, r), arith_key(r, f)
         return ("filed", "the filed arithmetic reads %s, the re-read's %s" % (fs, rs)) if a < b else \
                ("reread", "the re-read's arithmetic reads %s, the filed record's %s" % (rs, fs))
-    return "reread", "equal on every step: the re-read is the current catalog text"
+    return "reread", TIE
 
 
 def _page(url: str | None) -> str:
@@ -703,6 +713,79 @@ def folder_college(folder: str) -> str | None:
     return None
 
 
+def first_read(root: str, base: str, rel_records: str) -> str | None:
+    """The earliest extracted_run among the college's records at the base: the college's first read (None if none)."""
+    listed = git(root, "ls-tree", "--name-only", "%s:%s" % (base, rel_records))
+    runs = []
+    for name in (listed.stdout.decode().split() if listed.returncode == 0 else []):
+        if not name.endswith(".json"):
+            continue
+        got = base_bytes(root, base, "%s/%s" % (rel_records, name))
+        try:
+            r = str(json.loads(got).get("extracted_run") or "") if got else ""
+        except ValueError:
+            r = ""
+        if RUN.fullmatch(r):
+            runs.append(int(r))
+    return str(min(runs)) if runs else None
+
+
+def later_work(filed: dict | None, first: str | None) -> list[str]:
+    """What a filed record carries that its stored score does not rank (S865): named gaps, course renumbers, a run
+    later than the college's first read. A tie restores a filed record that carries any of them."""
+    if not filed:
+        return []
+    sc, out = filed.get("score") or {}, []
+    gaps = [g.get("gap") if isinstance(g, dict) else str(g) for g in (sc.get("gaps") or [])]
+    if gaps:
+        out.append("a named gap (%s)" % ", ".join(str(g) for g in gaps))
+    if sc.get("course_renumbers"):
+        out.append("course renumbers")
+    run = str(filed.get("extracted_run") or "")
+    if first and RUN.fullmatch(run) and int(run) > int(first):
+        out.append("run %s, later than the college's first read %s" % (run, first))
+    return out
+
+
+def name_forms(college: str | None) -> list[str]:
+    """The college's name as a test may write it: lower case, punctuation folded to spaces ("Trade-Technical" and
+    "Trade Technical" alike), and without a trailing "College" or "Community College" where two words or more remain
+    ("los angeles trade technical", "clovis community"; "Fullerton College" keeps its word, "fullerton" alone being
+    one word)."""
+    if not college:
+        return []
+    words = re.findall(r"[a-z0-9]+", college.lower())
+    forms = [" ".join(words)]
+    for tail in (["community", "college"], ["college"]):
+        if words[-len(tail):] == tail and len(words) - len(tail) >= 2:
+            forms.append(" ".join(words[:-len(tail)]))
+    return forms
+
+
+def pin_tests(root: str, college: str | None, slug: str) -> dict[str, list[str]]:
+    """{control number: [test files]} for the tests under <root>/tests that name this college (its name or its
+    folder) and a control number as a quoted string (S865). Such a test holds the filed record; a file that names
+    neither the college nor its folder pins nothing here."""
+    tdir = os.path.join(root, "tests")
+    pins: dict[str, list[str]] = {}
+    names = name_forms(college)
+    if not os.path.isdir(tdir):
+        return pins
+    for path in sorted(glob.glob(os.path.join(tdir, "*.py")) + glob.glob(os.path.join(tdir, "*.js"))):
+        try:
+            with open(path, encoding="utf-8") as fh:
+                text = fh.read()
+        except (OSError, UnicodeDecodeError):
+            continue
+        flat = " " + " ".join(re.findall(r"[a-z0-9]+", text.lower())) + " "
+        if not any((" %s " % n) in flat for n in names) and ("program_requirements_college/%s/" % slug) not in text:
+            continue
+        rel = os.path.relpath(path, root)
+        for cn in set(re.findall(r"""["']([0-9]{5})["']""", text)):
+            pins.setdefault(cn, []).append(rel)
+    return pins
+
+
 def keep_better(folder: str, base: str = "origin/main", run: str | None = None, checked: set[str] | None = None,
                 dry_run: bool = False, out=print, live_runs: dict | None = None,
                 live_read_at: str | None = None) -> dict:
@@ -732,6 +815,10 @@ def keep_better(folder: str, base: str = "origin/main", run: str | None = None, 
             runs = json.load(fh).get("runs") or {}
     earlier = {e["control_number"]: e for e in (runs.get(run) or {}).get("programs") or []}
     sources = read_sources(folder)
+    # Later work a tie must not drop, and the tests that pin a filed record (S865).
+    rel_records = os.path.relpath(os.path.join(folder, "records"), root)
+    first = first_read(root, base, rel_records)
+    pins: dict[str, list[str]] | None = None
     # The college's programs, for a no-ending address two awards share (page_is_own; COBIx on #3557).
     siblings = list(sources.values())
     rows, college = [], None
@@ -740,6 +827,8 @@ def keep_better(folder: str, base: str = "origin/main", run: str | None = None, 
             raw = fh.read()
         rec = json.loads(raw)
         college = college or rec.get("college")
+        if pins is None:
+            pins = pin_tests(root, college, os.path.basename(folder))
         cn = rec.get("control_number") or os.path.basename(path)[:-5]
         if str(rec.get("extracted_run")) != run:
             if cn in earlier:   # restored by an earlier pass over this run: it stays listed as it was decided
@@ -801,9 +890,19 @@ def keep_better(folder: str, base: str = "origin/main", run: str | None = None, 
                            ("the live row holds run %s and %s files no record: a person compares them" % (live, base)))
         elif filed is None:
             row.update(outcome="new", why="no filed record on %s" % base)
+        # A test pins the filed record: replacing it turns the merge red (S865; COBIx on #4363, #4367, #4368).
+        elif pins.get(str(cn)):
+            row.update(outcome="restored", pinned_by=pins[str(cn)],
+                       why="a test pins the filed record (%s): update the pin before keeping a re-read"
+                           % ", ".join(pins[str(cn)]))
         else:
             side, why = compare(filed_score, new_score)
-            row.update(outcome="restored" if side == "filed" else "kept", why=why)
+            work = later_work(filed, first) if why == TIE else []
+            if work:
+                row.update(outcome="restored", later_work=work,
+                           why="equal on every step, and the filed record carries later work: " + "; ".join(work))
+            else:
+                row.update(outcome="restored" if side == "filed" else "kept", why=why)
         if not dry_run and row["outcome"] == "held":
             os.makedirs(os.path.join(folder, HELD_DIR), exist_ok=True)
             with open(os.path.join(folder, HELD_DIR, cn + ".json"), "wb") as fh:
@@ -843,7 +942,6 @@ def keep_better(folder: str, base: str = "origin/main", run: str | None = None, 
     # Records main files that this filing dropped (the capture found no page for a failing one): reread never
     # deletes a live row, so each stays live as main holds it; named here so nobody counts them as re-read.
     have = {os.path.basename(p) for p in glob.glob(os.path.join(folder, "records", "*.json"))}
-    rel_records = os.path.relpath(os.path.join(folder, "records"), root)
     listed = git(root, "ls-tree", "--name-only", "%s:%s" % (base, rel_records))
     dropped = []
     for name in (listed.stdout.decode().split() if listed.returncode == 0 else []):
@@ -856,6 +954,8 @@ def keep_better(folder: str, base: str = "origin/main", run: str | None = None, 
         "reread": len(rows), "kept": sum(r["outcome"] == "kept" for r in rows), "restored": len(restored),
         "restored_filed_pass": sum(bool((r.get("filed") or {}).get("passes_live")) for r in restored),
         "restored_not_own_program": sum(bool(r.get("not_own_program")) for r in restored),
+        "restored_pinned": sum(bool(r.get("pinned_by")) for r in restored),
+        "restored_later_work": sum(bool(r.get("later_work")) for r in restored),
         "held_for_person": sum(r["outcome"] == "held" for r in rows),
         "held_checked": sum(bool(r.get("held_checked")) for r in rows),
         "held_live_run": sum(bool(r.get("held_live_run")) for r in rows),
@@ -933,6 +1033,7 @@ def keep_better(folder: str, base: str = "origin/main", run: str | None = None, 
         dispatch.append({"workflow": WORKFLOW, "ref": branch, "inputs": {"college": college, "step": "load"},
                          "posts": len(needs_load), "control_numbers": needs_load, "needs_load": needs_load,
                          **({"load_skips": load_skips} if load_skips else {})})
+    tests_to_run = sorted({t for r in rows for t in (pins or {}).get(str(r["control_number"]), [])})
     acct = {
         "college": college, "run": run, "written": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "rule": "a checked live row restores, or is held where the base files none; then own program (a heading "
@@ -942,9 +1043,12 @@ def keep_better(folder: str, base: str = "origin/main", run: str | None = None, 
                 "its record and names no dispatch; then a supplied live run other than the filed record's is held "
                 "for a person; then first difference decides: score.pass, passes_live, coverage.pass, none_placed "
                 "false, higher share, arithmetic equal / unstated passing / unequal / unstated failing / incomplete; "
-                "a tie keeps the re-read; no filed record keeps the new one (d-reread-keep-the-better-s683; COBIx on "
-                "#3544 and #3547)",
+                "a tie keeps the re-read unless the filed record carries later work (named gaps, course renumbers, a run "
+                "later than the college's first read); a filed record a test pins is restored; no filed record keeps "
+                "the new one (d-reread-keep-the-better-s683; COBIx on #3544 and #3547; S865)",
         "checked": sorted(checked),
+        # Every test that names one of this run's programs: run them before the PR (S865).
+        "tests_to_run": tests_to_run,
         "live_runs": "not supplied" if live_runs is None else {str(k): str(v) for k, v in sorted(live_runs.items())},
         **({"live_read_at": live_read_at} if live_read_at else {}),
         # Records with no live row that a load would not insert, with load_rows' reason: for a person, never a dispatch.
@@ -966,6 +1070,7 @@ def keep_better(folder: str, base: str = "origin/main", run: str | None = None, 
            counts["plain_reread_would_lose_pass"], counts["kept_by_extraction_guard"], counts["dropped_by_filing"],
            counts["dropped_filed_passes"], counts["run_places_none_after"], counts["folder_places_none_after"],
            counts["records_after"], " (dry run: nothing written)" if dry_run else ""))
+    out("tests to run before the PR: " + (", ".join(tests_to_run) if tests_to_run else "none name these programs"))
     for d in dispatch:
         out("dispatch: %s on %s, %s" % (d["workflow"], d["ref"], ", ".join("%s=%s" % kv for kv in d["inputs"].items())))
     if not dispatch:
