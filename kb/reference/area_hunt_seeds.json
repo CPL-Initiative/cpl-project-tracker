@@ -2,9 +2,9 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 226,
+  "rows": 225,
   "by_area": {
-   "exhibits": 26,
+   "exhibits": 25,
    "subjects": 7,
    "common_crs": 2,
    "courses": 60,
@@ -6653,34 +6653,6 @@
    "recheck_note": "S851, 2026-12-21 (the 07:12Z firing), edge_logs 2026-12-20T07:20Z to 2026-12-21T07:20Z: anon read program_requirement_records 62 times (slowest 1,375 ms) and coci_college_programs 69 times (slowest 2,452 ms) with no HTTP 500, the second clean day. One 500 under a signed-in person: 05:49:02Z Dec 21, the Programs List's read ordered by college and control_number (9,249 ms, a statement timeout at 05:49:11Z), in the same seconds the daily build's keyset read of course_outcomes also timed out (05:49:06Z); the page's one retry answered. Still owed: the nightly click-through opening the Programs List."
   },
   {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosubj-filter-word-draws-before-subjects-s836n",
-   "kind": "count_fix",
-   "college": null,
-   "source": "The Exhibits List's No Common SUBJ filter word (exhibits.js, listSubj and loadCredOverlay); click-through run 50276165585; issue #3555",
-   "reason": "The Exhibits List draws its filter words before the stored subjects arrive from kb_curation (1,849 subj_override rows live on 2026-12-18). A person who opens the No Common SUBJ filter reads 1,556 for two to three seconds, then 20. The nightly click-through read the first figure and failed on Dec 16 and Dec 17; #5064 makes the check wait. The page itself is unchanged.",
-   "examples": [
-    "Run 50276165585, #commons > #exhibits/list/nosubj: first \"No Common SUBJ (1,556)\", last \"No Common SUBJ (20)\" after 2 seconds",
-    "The same run, #commons/details > #exhibits/list/nosubj: 1,556, then 20 after 3 seconds",
-    "Dec 17's nightly run 50039832724: the Commons says 19 and the List says 1556"
-   ],
-   "found_on": "2026-12-18",
-   "recheck_on": "2026-12-21",
-   "owner": "Sky (Exhibits)",
-   "leaves_when": "The Exhibits List shows no count on its No Common SUBJ word until the stored subjects have arrived, or says the count is still loading.",
-   "frees": {
-    "n": 1,
-    "what": "filter word that shows a count it has not finished reading"
-   },
-   "actions": [
-    "Read the examples and the file named in the source",
-    "Recheck on the date; if nothing moved, keep the row and record 'outcome not recorded'"
-   ],
-   "pillar": "Curate",
-   "from": "S836n, the 10:12Z firing, 2026-12-18 (docs/session_836_handoff.md, night section)",
-   "key": "hunt-exhibits-nosubj-filter-word-draws-before-subjects-s836n"
-  },
-  {
    "area": "courses",
    "id": "hunt-courses-membership-count-links-needs-an-mid-filter-s836n",
    "kind": "count_fix",
@@ -6691,7 +6663,7 @@
     "Run 50276165585: the card says 4,044 cards; the List's Needs an M-ID word says 1,881"
    ],
    "found_on": "2026-12-18",
-   "recheck_on": "2026-12-21",
+   "recheck_on": "2026-12-29",
    "owner": "Sky (Courses)",
    "leaves_when": "The 4,044 figure links a view that lists those cards, or stays plain.",
    "frees": {
@@ -6704,7 +6676,8 @@
    ],
    "pillar": "Curate",
    "from": "S836n, the 10:12Z firing, 2026-12-18 (docs/session_836_handoff.md, night section)",
-   "key": "hunt-courses-membership-count-links-needs-an-mid-filter-s836n"
+   "key": "hunt-courses-membership-count-links-needs-an-mid-filter-s836n",
+   "recheck_note": "S862n, 10:12Z Dec 22: read, not fixed. kb/status/commons.json reads 4,044 of 19,607 cards missing; no view lists those cards (the Courses List holds no membership filter), and tests/commons_card_goals.test.js G9 requires every measured figure to be a link, so making the figure plain fails that test. The fix is a Courses List filter that lists the cards missing from kb/coci_minted_memberships.json, with the card's link moved to it."
   },
   {
    "area": "exhibits",
@@ -7600,6 +7573,22 @@
     "owner": "Sky (Courses)"
    },
    "area": "courses"
+  },
+  {
+   "id": "hunt-exhibits-nosubj-filter-word-draws-before-subjects-s836n",
+   "kind": "close",
+   "reason": "The Exhibits List's No Common SUBJ word shows no count until the stored subjects have arrived, and none when their read fails (exhibits.js, uncounted; tests/exhibits_list_subject.test.js check 5).",
+   "on": "2026-12-22",
+   "by": "S862n, the 10:12Z firing, 2026-12-22",
+   "before": {
+    "leaves_when": "The Exhibits List shows no count on its No Common SUBJ word until the stored subjects have arrived, or says the count is still loading.",
+    "frees": {
+     "n": 1,
+     "what": "filter word that shows a count it has not finished reading"
+    },
+    "owner": "Sky (Exhibits)"
+   },
+   "area": "exhibits"
   }
  ]
 }

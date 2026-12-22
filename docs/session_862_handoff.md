@@ -175,3 +175,39 @@ No `cpl_memory` row: the hunt row's close record holds the change. Steps 6 to 10
 **Let go:** no PR subscription, check-in or artifact watch was made.
 
 Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 09:12-09:40 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5287 (its head is named on #3358). Hunt rows added: 0.
+
+### The 10:12Z firing (S862n)
+
+No session was live (no open PR; #5287, the live-counts retry, merged at 09:43Z on COBIx's No blockers) and the
+dashboard had its run (50934083873). Lock `S862n 2026-12-22T10:12Z`, released at the end. COBIx's newest comment on
+#3358 is still the misfiled-subjects read of 04:52Z.
+
+Mode: one session, tail mode (3 programs ready against a floor of 25, census of Dec 21 23:53Z, 30 more waiting on a
+reader change; no open PR; the UTC day's outline runs were used by S860, and outline work stays with its wake at
+00:07Z Dec 23). With the queue quiet, the firing took the two Sky-owned hunt rows due Dec 21.
+
+- **The Exhibits List's No Common SUBJ word waits for the stored subjects** (this PR; low-risk). The word showed the
+  articulations' count (1,556) for two to three seconds, then 20 once `subj_override` arrived. `uncounted` in
+  `exhibits.js` now holds the count until the stored subjects are read, and shows none when their read fails, as
+  Your flags does. `tests/exhibits_list_subject.test.js` check 5 pins it (16 of 16; it fails without the change).
+  It closes `hunt-exhibits-nosubj-filter-word-draws-before-subjects-s836n`. The full `npm test` was not run to its
+  end in the sandbox (over ten minutes); the twelve Exhibits List and list-count tests pass, and CI runs the rest.
+- **The Courses card's membership figure, read and not fixed.** 4,044 of 19,607 cards are missing from the membership
+  file (`kb/status/commons.json`), and its link still opens Needs an M-ID, a different count. No view lists those
+  cards, and `tests/commons_card_goals.test.js` G9 requires every measured figure to be a link, so a plain figure
+  fails it. The fix is a Courses List filter that lists those cards; the row is rechecked to Dec 29 with that note.
+- **The CER procedures workflow** had not started its Dec 22 run at 10:14Z (newest: 50855404600, the Dec 21 failure
+  before #5266): outcome not recorded.
+- **Steps 6 to 10** (live read 10:20Z): the same six Library records read `requested`; nothing drafted.
+
+**Hunt rows: added 0, closed 1, rechecked 1.** 114 rows remain past their recheck date
+(`hunt-hunt-rows-167-past-their-recheck-date-s847n`).
+
+No `cpl_memory` row: the hunt row's close record holds the change. The docs lint was not run (a light checkpoint).
+
+**For the next firing.** 1. Confirm this PR merged. 2. The CER procedures run for Dec 22. 3. Thursday's rotation
+(06:12Z Dec 25) takes American River first. 4. Outline work at S860's wake, 00:07Z Dec 23.
+
+**Let go:** no PR subscription, check-in or artifact watch was made.
+
+Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 10:12-10:50 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0.
