@@ -364,14 +364,27 @@ def test_live_runs_file(tmp):
     """The conductor's file: live_runs beside by_college, optional; malformed stops the run."""
     path = os.path.join(tmp, "c.json")
     write(path, {"by_college": {COLLEGE: []}, "live_runs": {COLLEGE: {"10001": "38990001", "10002": 38990002},
-                                                            "Other College": {"1": "2"}}})
+                                                            "Other College": {"1": "2"}},
+                 "count": {COLLEGE: 2}})
     check(K.read_live_runs(path, COLLEGE) == {"10001": "38990001", "10002": "38990002"}, "live_runs not read")
-    check(K.read_live_runs(path, "Mendocino College") == {}, "a college absent from live_runs has live rows")
+    # The read must cover the college (2026-12-22): a control number it omits is read as having no live row, so a
+    # partial read named a load for 22 records that were live. The database's count beside the rows tells the two apart.
+    part = {"by_college": {COLLEGE: []}, "live_runs": {COLLEGE: {"10001": "38990001"}}}
+    for why, count in (("no count", None), ("a count for another college", {"Mendocino College": 1}),
+                       ("4 of 180", {COLLEGE: 180}), ("more rows than counted", {COLLEGE: 0}),
+                       ("a count in words", {COLLEGE: "1"}), ("true for a count", {COLLEGE: True})):
+        write(path, dict(part, **({} if count is None else {"count": count})))
+        check(stops(K.read_live_runs, path, COLLEGE), "a partial live read was taken: %s" % why)
+    write(path, dict(part, count={COLLEGE: 1}))
+    check(K.read_live_runs(path, COLLEGE) == {"10001": "38990001"}, "a whole live read was refused")
+    check(stops(K.read_live_runs, path, "Mendocino College"), "a college the read never covered has no live rows")
+    write(path, dict(part, count={COLLEGE: 1, "Mendocino College": 0}))
+    check(K.read_live_runs(path, "Mendocino College") == {}, "a college counted at 0 has live rows")
     write(path, {"by_college": {}})
     check(K.read_live_runs(path, COLLEGE) is None, "an absent live_runs is not None")
     for bad in ({"by_college": {}, "live_runs": []}, {"by_college": {}, "live_runs": {COLLEGE: ["10001"]}},
-                {"by_college": {}, "live_runs": {COLLEGE: {"10001": "x"}}},
-                {"by_college": {}, "live_runs": {COLLEGE: {"abc": "1"}}}):
+                {"by_college": {}, "live_runs": {COLLEGE: {"10001": "x"}}, "count": {COLLEGE: 1}},
+                {"by_college": {}, "live_runs": {COLLEGE: {"abc": "1"}}, "count": {COLLEGE: 1}}):
         write(path, bad)
         try:
             K.read_live_runs(path, COLLEGE)
@@ -395,13 +408,13 @@ def test_control_number_shape(tmp):
                 {"by_college": {COLLEGE: ["058390"]}}):
         write(path, bad)
         check(stops(K.read_checked, path, COLLEGE), "read_checked read %r" % (bad,))
-    for bad in ({"by_college": {}, "live_runs": {COLLEGE: {"5839": "999"}}},
-                {"by_college": {}, "live_runs": {COLLEGE: {"058390": "999"}}}):
+    for bad in ({"by_college": {}, "live_runs": {COLLEGE: {"5839": "999"}}, "count": {COLLEGE: 1}},
+                {"by_college": {}, "live_runs": {COLLEGE: {"058390": "999"}}, "count": {COLLEGE: 1}}):
         write(path, bad)
         check(stops(K.read_live_runs, path, COLLEGE), "read_live_runs read %r" % (bad,))
     worse = score(False, False, 1, 10, "incomplete")
     folder, rdir = fixture_folder(tmp, {"05839": worse, "05840": worse}, {"05839": PASS, "05840": PASS})
-    write(path, {"by_college": {COLLEGE: ["05839"]}, "live_runs": {COLLEGE: {"05840": "999"}}})
+    write(path, {"by_college": {COLLEGE: ["05839"]}, "live_runs": {COLLEGE: {"05840": "999"}}, "count": {COLLEGE: 1}})
     acct = K.keep_better(folder, base="base", checked=K.read_checked(path, COLLEGE),
                          live_runs=K.read_live_runs(path, COLLEGE), out=lambda *_: None)
     got = {r["control_number"]: r["outcome"] for r in acct["runs"][str(NEW)]["programs"]}
@@ -412,7 +425,7 @@ def test_control_number_shape(tmp):
 def test_ascii_runs(tmp):
     """Second reader on #3547, finding 3: a run is ASCII digits; another script's digits stop the run."""
     path = os.path.join(tmp, "c.json")
-    write(path, {"by_college": {}, "live_runs": {COLLEGE: {"10001": "٣٨٩"}}})
+    write(path, {"by_college": {}, "live_runs": {COLLEGE: {"10001": "٣٨٩"}}, "count": {COLLEGE: 1}})
     check(stops(K.read_live_runs, path, COLLEGE), "read_live_runs read a run in Arabic-Indic digits")
     folder, _ = fixture_folder(tmp, {}, {"60001": PASS})
     check(stops(K.keep_better, folder, base="base", run="٢٢٢", checked=set(), dry_run=True,
