@@ -4,9 +4,9 @@
   "supabase_tables": 538,
   "rpcs": 74,
   "edge_functions": 16,
-  "file_datasets": 1808,
+  "file_datasets": 1815,
   "external_services": 216,
-  "consumers": 874,
+  "consumers": 877,
   "workflows": 87,
   "data_js_files": 73,
   "tabs": 40
@@ -1386,7 +1386,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1867
+     "line": 1882
     },
     {
      "id": "module:admin.js",
@@ -2170,7 +2170,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2528
+     "line": 2543
     }
    ],
    "main_committers": []
@@ -2877,7 +2877,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1432
+     "line": 1447
     }
    ],
    "main_committers": []
@@ -2896,7 +2896,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1777
+     "line": 1792
     },
     {
      "id": "module:college_briefing.js",
@@ -3714,7 +3714,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1878
+     "line": 1893
     },
     {
      "id": "module:dashboard_filters.js",
@@ -3761,7 +3761,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 167
+     "line": 174
     }
    ],
    "main_committers": []
@@ -5037,7 +5037,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1826
+     "line": 1841
     },
     {
      "id": "module:cip_crosswalk.js",
@@ -5209,7 +5209,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2192
+     "line": 2207
     }
    ],
    "main_committers": []
@@ -6774,7 +6774,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 2076
+     "line": 2091
     },
     {
      "id": "module:admin.js",
@@ -6978,7 +6978,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 36
+     "line": 37
     },
     {
      "id": "script:kb/_build_oc_medical_assistant_crosswalk.py",
@@ -7781,7 +7781,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 987,
+     "line": 1020,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -7798,7 +7798,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2200,
+     "line": 2308,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -8054,7 +8054,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 441,
+     "line": 474,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -8324,7 +8324,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2467
+     "line": 2482
     },
     {
      "id": "module:college_briefing.js",
@@ -8537,7 +8537,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 1492
+     "line": 1507
     },
     {
      "id": "module:cpl_funding.js",
@@ -9141,7 +9141,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 41
+     "line": 42
     },
     {
      "id": "script:kb/_build_it_ai_credential_catalog.py",
@@ -10189,7 +10189,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8735
+     "line": 8773
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -10209,7 +10209,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8811
+     "line": 8849
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -13836,6 +13836,32 @@
     "workflow:daily-dashboard.yml"
    ]
   },
+  "file:kb/caep_descriptions.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_build_caep_offerings.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 19
+    }
+   ],
+   "served": true,
+   "main_committers": []
+  },
+  "file:kb/caep_offerings.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_build_caep_offerings.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 18
+    }
+   ],
+   "served": true,
+   "main_committers": []
+  },
   "file:kb/catalog_framing.json": {
    "consumers": [
     {
@@ -14362,7 +14388,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 40
+     "line": 41
     },
     {
      "id": "script:kb/_build_left_map.py",
@@ -14397,7 +14423,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 280
+     "line": 281
     },
     {
      "id": "script:kb/_ccr_trail.py",
@@ -14896,14 +14922,14 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 38
+     "line": 39
     },
     {
      "id": "script:kb/_build_not_applicable.py",
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 38
+     "line": 39
     },
     {
      "id": "script:kb/_build_remint_blast_radius.py",
@@ -14924,7 +14950,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 171
+     "line": 172
     },
     {
      "id": "script:kb/_ccr_confidence_score.py",
@@ -15319,7 +15345,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 33
+     "line": 34
     },
     {
      "id": "script:kb/_flags.py",
@@ -15515,14 +15541,14 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 35
+     "line": 36
     },
     {
      "id": "script:kb/_build_not_applicable.py",
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 39
+     "line": 40
     },
     {
      "id": "script:kb/_build_roep_display.py",
@@ -15536,7 +15562,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 170
+     "line": 171
     },
     {
      "id": "script:kb/_card_descriptions.py",
@@ -16134,7 +16160,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 37
+     "line": 38
     },
     {
      "id": "script:kb/_build_noncredit_mirror_pairs.py",
@@ -16162,7 +16188,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 106
+     "line": 107
     },
     {
      "id": "script:kb/_card_descriptions.py",
@@ -16608,21 +16634,21 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 36
+     "line": 37
     },
     {
      "id": "script:kb/_build_not_applicable.py",
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 40
+     "line": 41
     },
     {
      "id": "script:kb/_build_side_by_side.py",
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 285
+     "line": 286
     },
     {
      "id": "script:kb/_card_descriptions.py",
@@ -17064,7 +17090,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 34
+     "line": 35
     },
     {
      "id": "script:kb/_closest_mid.py",
@@ -20404,7 +20430,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 282
+     "line": 283
     },
     {
      "id": "script:kb/_exhibit_subject_fill.py",
@@ -20782,7 +20808,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 279
+     "line": 280
     },
     {
      "id": "script:kb/_build_standards_rename_plan.py",
@@ -20996,7 +21022,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 283
+     "line": 284
     },
     {
      "id": "script:kb/_mid_outcomes_compare.py",
@@ -21907,7 +21933,7 @@
      "kind": "script",
      "direction": "write",
      "how": "literal",
-     "line": 243
+     "line": 244
     },
     {
      "id": "script:kb/_misfile_split_apply.py",
@@ -22000,6 +22026,13 @@
   },
   "file:kb/misfile_remint_out/<date>/apply/alias_map.json": {
    "consumers": [
+    {
+     "id": "script:kb/_misfile_weak_review.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 35
+    },
     {
      "id": "script:kb/alias_chain.py",
      "kind": "script",
@@ -22506,7 +22539,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 4398
+     "line": 4425
     }
    ],
    "served": false,
@@ -22519,7 +22552,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 9710
+     "line": 9748
     }
    ],
    "served": false,
@@ -24644,7 +24677,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 292
+     "line": 293
     },
     {
      "id": "script:kb/_overmerge_dryrun.py",
@@ -24843,7 +24876,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 289
+     "line": 290
     },
     {
      "id": "script:kb/_csr_propose_codes.py",
@@ -26513,7 +26546,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 131
+     "line": 132
     },
     {
      "id": "script:kb/_ccr_confidence_score.py",
@@ -26868,7 +26901,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 133
+     "line": 134
     },
     {
      "id": "script:kb/_content_remint.py",
@@ -27160,6 +27193,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:kb/remint_dryrun/s861_misfile_recommendations.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_misfile_ready_dryrun.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 33
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/remint_dryrun/s861_session_misfile_read.json": {
    "consumers": [
     {
@@ -27168,6 +27214,59 @@
      "direction": "read",
      "how": "literal",
      "line": 28
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/remint_dryrun/s862_member_check.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_misfile_ready_apply.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 24
+    },
+    {
+     "id": "script:kb/_misfile_ready_dryrun.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 34
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/remint_dryrun/s862_ready_plan.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_misfile_ready_dryrun.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 35
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/remint_dryrun/s862_ready_report.md": {
+   "consumers": [
+    {
+     "id": "script:kb/_misfile_ready_dryrun.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 36
+    },
+    {
+     "id": "script:kb/_misfile_ready_dryrun.py",
+     "kind": "script",
+     "direction": "write",
+     "how": "literal",
+     "line": 36
     }
    ],
    "served": false,
@@ -29362,7 +29461,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 132
+     "line": 133
     },
     {
      "id": "script:kb/_ccr_confidence_score.py",
@@ -29896,7 +29995,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 281
+     "line": 282
     },
     {
      "id": "script:kb/_build_standards_rename_plan.py",
@@ -30305,7 +30404,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 9305
+     "line": 9343
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -30325,7 +30424,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8146
+     "line": 8184
     }
    ],
    "served": false,
@@ -31273,7 +31372,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 9577
+     "line": 9615
     }
    ],
    "served": false,
@@ -31286,7 +31385,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8773
+     "line": 8811
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -40762,6 +40861,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/program_requirements_elumen_pins_s862n_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/program_requirements_elumen_sister_award_s727_test.py": {
    "consumers": [
     {
@@ -43413,7 +43525,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 718,
+     "line": 751,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -43804,14 +43916,14 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 39
+     "line": 40
     },
     {
      "id": "script:kb/_build_not_applicable.py",
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 37
+     "line": 38
     },
     {
      "id": "script:kb/_build_roep_display.py",
@@ -45417,7 +45529,7 @@
      "kind": "script",
      "direction": "call",
      "how": "literal",
-     "line": 9684
+     "line": 9722
     }
    ],
    "main_committers": []
@@ -45429,7 +45541,7 @@
      "kind": "script",
      "direction": "call",
      "how": "literal",
-     "line": 9844
+     "line": 9882
     }
    ],
    "main_committers": []
@@ -82864,7 +82976,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 1235,
+     "line": 1321,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -100585,6 +100697,7 @@
     "tests/program_reconcile_s748_cosumnes_test.py",
     "tests/program_requirements_pins_s741_test.py",
     "tests/program_requirements_pins_passed_over_s773n_test.py",
+    "tests/program_requirements_elumen_pins_s862n_test.py",
     "tests/program_discontinued_test.py",
     "tests/reader_page_checks_test.py",
     "tests/reader_page_checks_recall_test.py",

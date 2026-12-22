@@ -1189,6 +1189,8 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/blank_stray_remint_out/<date>/alias_map.json` | scripts: `kb/alias_chain.py` | — |
 | `kb/blueprint_rekey_out/<date>/alias_map.json` | scripts: `kb/alias_chain.py` | — |
 | `kb/budget_snapshot.json` | scripts: `kb/_load_budget.py` | scripts: `kb/_load_budget.py` · committed by: `daily-dashboard.yml` |
+| `kb/caep_descriptions.json` | scripts: `kb/_build_caep_offerings.py` | — |
+| `kb/caep_offerings.json` | scripts: `kb/_build_caep_offerings.py` | — |
 | `kb/catalog_framing.json` | tabs: `program-requirements` | — |
 | `kb/ccr_cpl_funnel.json` | scripts: `kb/_build_ccr_cpl.py` | — |
 | `kb/ccr_curator_precedent.json` | scripts: `kb/_ccr_confidence_score.py` | — |
@@ -1383,7 +1385,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/migrations/<date>_s771_subjects_job6_saves_receipt.json` | scripts: `kb/_file_subjects_job6_saves.py` | — |
 | `kb/migrations/<date>_subjects_dec16_rulings_receipt.json` | scripts: `kb/_file_subjects_dec16_rulings.py` | — |
 | `kb/misfile_remint_out/2026-12-21/apply/undo_rekey_map.json` | none found | scripts: `kb/_misfile_split_apply.py` |
-| `kb/misfile_remint_out/<date>/apply/alias_map.json` | scripts: `kb/alias_chain.py` | — |
+| `kb/misfile_remint_out/<date>/apply/alias_map.json` | scripts: `kb/_misfile_weak_review.py`, `kb/alias_chain.py` | — |
 | `kb/morph_variant_out/2026-06-24/dryrun.json` | none found | scripts: `kb/_morphological_variant_dryrun.py` |
 | `kb/nc_learning_partners.json` | tabs: `nc-learning-partners` | — |
 | `kb/non_ccc_institutions.json` | scripts: `excel_to_dashboard.py`, `funding/_build_funding_performance.py`, `kb/_build_college_identity_crosswalk.py` | — |
@@ -1629,7 +1631,11 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/remint_dryrun/s850_weak_flags_review.json` | scripts: `kb/_misfile_joint_read.py`, `kb/_misfile_weak_review.py` | scripts: `kb/_misfile_weak_review.py` |
 | `kb/remint_dryrun/s850_weak_flags_review.md` | scripts: `kb/_misfile_weak_review.py` | scripts: `kb/_misfile_weak_review.py` |
 | `kb/remint_dryrun/s861_cobix_misfile_read.json` | scripts: `kb/_misfile_joint_read.py` | — |
+| `kb/remint_dryrun/s861_misfile_recommendations.json` | scripts: `kb/_misfile_ready_dryrun.py` | — |
 | `kb/remint_dryrun/s861_session_misfile_read.json` | scripts: `kb/_misfile_joint_read.py` | — |
+| `kb/remint_dryrun/s862_member_check.json` | scripts: `kb/_misfile_ready_apply.py`, `kb/_misfile_ready_dryrun.py` | — |
+| `kb/remint_dryrun/s862_ready_plan.json` | scripts: `kb/_misfile_ready_dryrun.py` | — |
+| `kb/remint_dryrun/s862_ready_report.md` | scripts: `kb/_misfile_ready_dryrun.py` | scripts: `kb/_misfile_ready_dryrun.py` |
 | `kb/returned_titles_acknowledged.json` | scripts: `kb/_build_commons_status.py`, `kb/credential_aliases.py` | — |
 | `kb/row_audit` | none found | committed by: `receipt-slim.yml` |
 | `kb/row_audit/latest.json` | tabs: `pipeline`, `unified-courses` · scripts: `kb/_build_commons_status.py`, `kb/_disciplines_to_confirm.py`, `kb/_mapped_remint.py` · workflows: `overmerge-apply.yml`, `phase-1e-apply.yml` | committed by: `commons-data-main.yml`, `daily-dashboard.yml`, `overmerge-apply.yml`, `phase-1e-apply.yml` |
@@ -2398,6 +2404,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/program_requirements_dated_reads_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_display_apply_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_elumen_own_page_s730_test.py` | workflows: `js-tests.yml` | — |
+| `tests/program_requirements_elumen_pins_s862n_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_elumen_sister_award_s727_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_extract_halt_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_extract_schema_test.py` | workflows: `js-tests.yml` | — |
@@ -2828,5 +2835,5 @@ check these BY HAND before trusting an absence:
 - `library_export.js`
 - `scripts/supabase_migrate.py`
 
-Coverage: 538 Supabase tables · 74 RPCs · 16 edge functions · 1808 file
-datasets · 216 external services · 874 consumers · 87 workflows · 40 tabs.
+Coverage: 538 Supabase tables · 74 RPCs · 16 edge functions · 1815 file
+datasets · 216 external services · 877 consumers · 87 workflows · 40 tabs.
