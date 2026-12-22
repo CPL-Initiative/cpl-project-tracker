@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 331,
+    "rows": 328,
     "frees": 26408,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -10,8 +10,8 @@
       "colleges": 16,
       "courses": 26408,
       "credentials": 846,
-      "other": 6304,
-      "programs": 2509
+      "other": 6303,
+      "programs": 2502
     },
     "kinds": {
       "cr_map_cr_id": {
@@ -19,8 +19,8 @@
         "frees": 31055
       },
       "reader_fix": {
-        "rows": 9,
-        "frees": 1778
+        "rows": 8,
+        "frees": 1777
       },
       "outline_source": {
         "rows": 18,
@@ -55,8 +55,8 @@
         "frees": 1347
       },
       "failed_read": {
-        "rows": 3,
-        "frees": 404
+        "rows": 2,
+        "frees": 400
       },
       "outline_verdict": {
         "rows": 1,
@@ -115,8 +115,8 @@
         "frees": 137
       },
       "programs_reader_fault": {
-        "rows": 4,
-        "frees": 176
+        "rows": 3,
+        "frees": 173
       },
       "programs_lookup_off": {
         "rows": 1,
@@ -1117,7 +1117,7 @@
       "source": "kb/reference/credential_link_checks.json (kb/_check_credential_links.py)",
       "reason": "Issuer links the link check could not confirm (a 403, a bot challenge, a 5xx, a soft 404 or a first-seen 404): 700 as of the 2026-12-02 audit. The committed file is a seed: this sandbox's proxy refused 87% of the hosts, so the first run wrote no results. Run the check where the hosts are reachable, nightly.",
       "found_on": "2026-12-02",
-      "recheck_on": "2026-12-22",
+      "recheck_on": "2026-12-26",
       "owner": "Credentials area bot; recheck nightly via the link check",
       "examples": [
         "aaham.org/page/CRCP (403)",
@@ -1135,7 +1135,7 @@
       ],
       "pillar": "Collect",
       "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766",
-      "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing). Recorded outcome: credential-link-check.yml ran on schedule on Dec 17, 18 and 19 (runs 50015220387, 50260962525, 50466641375, each a success). The file's _stats on Dec 19: 4,780 URLs, 3,706 ok, 98 broken, 527 unverified, 449 never checked; the Dec 19 run checked 1,481 (1,250 ok, 44 broken, 187 unverified; 71 answered 403, 98 a first or second 404, 28 a 502). The count on this row is restated from it (700 to 527). The 449 never checked are over the per-host or per-run cap and take one more night; recheck Dec 22, when every URL has a line."
+      "recheck_note": "S862n, 2026-12-22 (the 08:12Z firing). Recorded outcome: credential-link-check.yml ran on schedule on Dec 20 and 21 (runs 50603648922, 50773566687, each a success); the Dec 22 run had not started at 08:15Z. The file's _stats on Dec 21: 4,794 URLs, 4,114 ok, 163 broken, 451 unverified, 66 never checked; the Dec 21 run checked 1,478 (1,308 ok, 57 broken, 113 unverified; 91 answered 403). The count on this row is restated from it (527 to 451). The 66 never checked take one more night."
     },
     {
       "kind": "outline_source",
@@ -1370,8 +1370,8 @@
       ],
       "from": "S803n night run, the 12:12Z firing of 2026-12-13",
       "found_on": "2026-12-13",
-      "recheck_on": "2026-12-22",
-      "recheck_note": "S851, 2026-12-21 (the 07:12Z firing): not rechecked. The rotation is the first firing of Monday Dec 21 Pacific (06:12Z Dec 22), as S847n recorded; this firing ran on Sunday night Pacific. Outcome not recorded."
+      "recheck_on": "2026-12-25",
+      "recheck_note": "S862n, 2026-12-22 (the 08:12Z firing): Monday's rotation (06:12Z) sent seven captures and American River was not among them, so the provenance record was not refiled and no capture ran: outcome not recorded. The lane names it for Thursday's rotation (06:12Z Dec 25): retire kb/hand_filed_catalogs/american_river.json to retired/, file a new record with an empty sha256 for the pin step, then one free capture."
     },
     {
       "kind": "outline_verdict",
@@ -1968,7 +1968,7 @@
         "Fourteen rows dated 2026-12-20, ten of them owned by Sky (Programs)"
       ],
       "found_on": "2026-12-20",
-      "recheck_on": "2026-12-22",
+      "recheck_on": "2026-12-23",
       "owner": "COBI (Programs)",
       "leaves_when": "every row past its date has a recheck note from a firing, or the list is sorted so each firing takes the oldest dates first and the count past date is printed in the night section",
       "frees": {
@@ -1984,7 +1984,7 @@
       "pillar": "Build",
       "from": "S847n (the 06:12Z firing of 2026-12-20)",
       "key": "hunt-hunt-rows-167-past-their-recheck-date-s847n",
-      "recheck_note": "S851, 2026-12-21 (the 07:12Z firing): 129 of 226 rows carried a date of Dec 21 or earlier at the start. The firing worked 12 on evidence (two closed, three added, the anon-reads row re-read from edge_logs, seven rotation rows moved to Monday Pacific with the reason); 119 of 227 remain past their date, not rechecked: outcome not recorded."
+      "recheck_note": "S862n, 2026-12-22 (the 08:12Z firing): 133 of 230 rows carried a date of Dec 22 or earlier at the start. The firing worked six on evidence (three closed: College of San Mateo's two and the Library contents id; three rechecked with a recorded outcome: the rotation, the credential links, American River); 127 of 227 remain past their date, not rechecked: outcome not recorded."
     },
     {
       "area": "courses",
@@ -6713,7 +6713,7 @@
       "from": "S803n night run, the 08:12Z firing of 2026-12-13",
       "found_on": "2026-12-13",
       "recheck_on": "2026-12-25",
-      "recheck_note": "S862n, 2026-12-22 (the 06:12Z firing, Monday's rotation): five free captures by oldest loaded_at, extract=0, $0. Palo Verde 50989230672: 96 of 96 pages, kept 67, listed 0. Reedley 50989243313: 214 of 214, kept 206, listed 1 (32018 at the coverage it holds, no gain). Santa Barbara City 50989255651: 345 of 346 (one 404), kept 269, listed 1 (35241 Biology A.S.-T, a page found at coverage 0.0, no closed list; nothing to read). Cypress 50989268861: 383 of 386 (three 404), kept 269, listed 0. Chabot 50989280709 was still reading pages at 07:25Z: outcome not recorded; the next firing reads its preview on claude/s862n-capture-chabot. No paid read; no branch is landed (each holds capture_preview.json alone). Thursday's rotation is the first firing of Dec 24 Pacific (06:12Z Dec 25)."
+      "recheck_note": "S862n, the 08:12Z firing of 2026-12-22: Chabot's capture 50989280709 finished at 07:51Z: 288 of 288 pages answered, 234 kept, lists none, so Chabot needs no further step. College of San Mateo's three listed programs (41970, 42023, 42137) already hold live rows from the staged batch of 2026-12-16: a capture preview compares with the page reads filed in the college's sources.json, so it lists a program whose record was filed by hand. Read the live row of every program a preview lists before a paid read; the gap census (scripts/programs_ready_to_read.py) is the count that decides one. Monday's seven captures (Dec 22): Palo Verde, Reedley, Santa Barbara City, Cypress and Chabot list nothing to read; Southwestern met its robots.txt challenge; San Mateo is done. Thursday's rotation is the first firing of Dec 24 Pacific (06:12Z Dec 25)."
     },
     {
       "area": "exhibits",
@@ -6803,37 +6803,6 @@
         "No source"
       ],
       "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
-    },
-    {
-      "area": "programs",
-      "id": "hunt-programs-san-mateo-partial-capture-four-not-read-s803n",
-      "key": "hunt-programs-san-mateo-partial-capture-four-not-read-s803n",
-      "kind": "failed_read",
-      "college": "College of San Mateo",
-      "pillar": "Collect",
-      "source": "Free capture 49114075630 (extract=0) on claude/s803n-capture-san-mateo; paid-read dispatches 49116619936 and 49116775662 on claude/s803n-read-san-mateo, 2026-12-13",
-      "reason": "The rotation capture answered 241 of 277 pages and listed four programs with no filed record and no live row (60 rows live at this firing's read, none checked). Read 49116619936 (only= the four) ended red before any model call: 30818 and 42137 have no text in the capture. Read 49116775662 (only=41970,42023) staged the capture, priced it at $0.21 and ran no extraction, because the capture is partial (241 of 277 pages answered); it filed a preview alone. Nothing was spent and no row changed. Why 36 pages did not answer was not determined: outcome not recorded. Neither run was sent again. Next: one free capture; if every page answers, a paid read on a sibling branch with sources_from= that capture and only= the listed programs that hold text, then keep-better and step=load. S808n, 2026-12-14 (the 13:12Z firing): Tail mode sends a free capture only on Monday's and Thursday's first firing, and Monday's five did not include this college, so none was sent. Thursday's rotation (Dec 17) takes it first.",
-      "examples": [
-        "42023 International Business (A.S.): programs/international-business-as.php, coverage 0.462, page not found before",
-        "41970 International Business (certificate): programs/international-business-ca.php, coverage 0.2, page not found before",
-        "30818 Mathematics (A.S.-T) and 42137 Business Analytics: a page address is listed and the capture holds no text for either"
-      ],
-      "owner": "The CPL queue (nightly)",
-      "frees": {
-        "n": 4,
-        "what": "programs with no live record at College of San Mateo"
-      },
-      "leaves_when": "a whole capture of College of San Mateo is read and each of the four is loaded, held with its reason, or named as not in the catalog",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "from": "S803n night run, the 13:12Z firing of 2026-12-13",
-      "found_on": "2026-12-13",
-      "recheck_on": "2026-12-23",
-      "recheck_note": "S862n, 2026-12-22 (the 06:12Z firing, Monday's rotation): free capture 50989301687 (claude/s862n-capture-san-mateo) answered 241 of 277 again and now names the 36: each answered 404 (not_found), so they are dead links and the capture is whole for the pages that exist. It lists four: 30818 (no text), 41970 (coverage 0.2), 42023 (0.462), 42137 (0.571). No paid read was sent tonight (the lock's 90 minutes were nearly spent). Next firing: a paid read on that branch, sources_from=50989301687, only=41970,42023,42137, under the $40 estimate; if it is refused as partial again, that refusal is a reader fault to file."
     },
     {
       "kind": "outline_by_hand",
@@ -7259,35 +7228,6 @@
           "recheck_on": "2026-12-27"
         }
       ]
-    },
-    {
-      "area": "programs",
-      "id": "hunt-programs-san-mateo-unanswered-pages-carry-no-status-s830",
-      "key": "hunt-programs-san-mateo-unanswered-pages-carry-no-status-s830",
-      "kind": "programs_reader_fault",
-      "college": "College of San Mateo",
-      "source": "The free capture of 2026-12-13 (the run hunt-programs-san-mateo-partial-capture-four-not-read-s803n names) and capture 50018928959 of 2026-12-17 (claude/s830-capture-san-mateo, kb/program_requirements_college/college_of_san_mateo/capture_preview.json); kb/_program_requirements_college.py, the listed and answered page counts",
-      "reason": "Two free captures four days apart answered the same 241 of 277 listed pages, so the 36 are not a passing fault. The capture files no address and no status for a page that does not answer on a custom HTML catalog: the preview holds the two counts and nothing else, and the run log prints no HTTP status. A read with only= is refused while the capture is partial (read 49116775662, Dec 13), so three programs with text wait behind pages nobody can name: 41970 (coverage 0.2), 42023 (0.462) and 42137 (0.571). 30818 Mathematics A.S.-T holds no text. A reader fault: the capture should file each listed page that did not answer with its address and what it returned, so a dead link reads as a dead link and a partial capture as partial. No paid read was sent on Dec 17 and nothing was spent.",
-      "examples": [
-        "run 50018928959 (2026-12-17): pages_listed 277, pages_answered 241, 294 loads in 1,426 seconds; the preview names none of the 36",
-        "42137 Business Analytics: was not_found, coverage 0.571 in this capture; estimate $0.42 for the four listed",
-        "read 49116775662 (2026-12-13, only=41970,42023): priced at $0.21, no extraction, 'the capture is partial (241 of 277 pages answered)'"
-      ],
-      "found_on": "2026-12-17",
-      "recheck_on": "2026-12-23",
-      "owner": "COBI (Programs)",
-      "leaves_when": "A capture of College of San Mateo files each unanswered page with its address and status, and 41970, 42023 and 42137 are read or each carries a recorded reason.",
-      "frees": {
-        "n": 3,
-        "what": "programs with text in the capture and no record (41970, 42023, 42137)"
-      },
-      "actions": [
-        "Read the examples and the file named in the source",
-        "Recheck on the date; if nothing moved, keep the row and record 'outcome not recorded'"
-      ],
-      "pillar": "Collect",
-      "from": "S830 (SkyRuff), the 09:12Z firing, 2026-12-17 (docs/session_831_handoff.md)",
-      "recheck_note": "S862n, 2026-12-22 (the 06:12Z firing, Monday's rotation): the reader fix works: capture 50989301687 files pages_unanswered_list with 36 addresses, each status 404. The row leaves when 41970, 42023 and 42137 are read or each takes a recorded reason (see hunt-programs-san-mateo-partial-capture-four-not-read-s803n for the read to send)."
     },
     {
       "area": "programs",
@@ -9516,35 +9456,6 @@
       "found_on": "2026-12-13",
       "recheck_on": "2026-12-25",
       "recheck_note": "S862n, 2026-12-22 (the 06:12Z firing, Monday's rotation): not rechecked. Monday's five went to the colleges with the oldest loads (Palo Verde, Reedley, Santa Barbara City, Cypress, Chabot), with Southwestern and College of San Mateo on their own rows. Outcome not recorded."
-    },
-    {
-      "area": "library",
-      "id": "hunt-library-contents-id-starting-with-digit-refused-s841n",
-      "kind": "reader_fix",
-      "college": "Statewide",
-      "source": "chatbox/supabase/functions/library-revise-draft/contents.mjs, slug(); scripts/library_publish.py, CONTENTS and main_problems; COBIx on #5126 (2026-12-19 14:40Z)",
-      "reason": "The contents list links each main heading by its id. slug() makes an id from the heading's words and can start it with a digit (a heading such as 1. Welcome gives #1-welcome). The publisher takes a link to #id only when the id starts with a letter, in the contents list and anywhere else on the page, so a long new piece with such a heading would be refused when a person approves it. No piece has met it: Module 4.1's ids start h-.",
-      "examples": [
-        "contents.mjs: slug = lowercased words, non-alphanumerics to -, first 60 characters; nothing puts a letter first",
-        "library_publish.py: an href must match #[A-Za-z][A-Za-z0-9_-]* in CONTENTS and in main_problems",
-        "Module 4.1 (published 2026-12-19, run 50500280690): its links read #h-welcome, #h-take-a-quiz and the like, and passed"
-      ],
-      "found_on": "2026-12-19",
-      "recheck_on": "2026-12-22",
-      "owner": "COBI (Library)",
-      "leaves_when": "contents.mjs puts a letter first on an id that would start with a digit (deployed), or both publisher rules take a digit first, with a test for a heading that starts with a number.",
-      "frees": {
-        "n": 1,
-        "what": "refusal a long new piece can meet on approval"
-      },
-      "actions": [
-        "Read the examples and the file named in the source",
-        "Recheck on the date; if nothing moved, keep the row and record 'outcome not recorded'"
-      ],
-      "pillar": "Build",
-      "from": "S841n, the 14:12Z firing, 2026-12-19 (docs/session_841_handoff.md, night section)",
-      "key": "hunt-library-contents-id-starting-with-digit-refused-s841n",
-      "recheck_note": "2026-12-20 (S847n, the 12:12Z firing): #5181 merged at 11:39Z (slug() opens an id with a letter). The deploy is not a session's to send: cpl-chat-deploy.yml asks its caller to type DEPLOY, and the Sierra lane leaves that dispatch to Sam or COBIx. The 11:12Z firing asked COBIx on issue #3358 at 11:39Z; at 12:15Z the workflow's newest run is still 50319356294 of Dec 18. The row closes when a run of cpl-chat-deploy.yml with function library-revise-draft is recorded here. No Library piece has a heading that opens with a digit, so nothing waits on it tonight."
     },
     {
       "area": "programs",
