@@ -18,27 +18,36 @@ root README, the lessons doc, KB notes, the vault session note, the wiki touch, 
   Confirm the next run of each, then close issue #5241.
 - #5267 merged: 41 split course cards carry their own description.
 - #5268 merged: the CAEP inventory registered as a source.
-- Four cpl_memory rows (status proposed), all ending -s860. The CAEP workbook row
-  (f-caep-workbook-not-on-file-s860) is now out of date: the workbook arrived the same day.
+- Four cpl_memory rows (status proposed), all ending -s860; the workbook row now says it is on file.
 
 ## In hand: the CAEP workbook
 
 Sam put it on Google Drive on 2026-12-21. It is in the private vault, with build_offerings.py and offerings.json
-(vault branch claude/vibrant-bohr-j1i7km), under 04-projects/cpl-initiative/20261125_Adult_Ed_CPL_Starting_Points/.
+(samueltlee/CPLBrain#1085, merged), under 04-projects/cpl-initiative/20261125_Adult_Ed_CPL_Starting_Points/.
 The build files all 5,332 records and places 1,675 of 1,675 page matches. No record is dropped.
 
-- Next: merge the vault PR (vault rule: the opening session squash-merges), show Sam a few real rows, then build the
-  Commons view "Learning partner offerings (CAEP)". Sam was told he would see rows before the view is built.
+- Sam saw three rows and the counts on 2026-12-21. Asked, unanswered: hide the 2,049 online catalog listings at first,
+  with a filter to show them (recommended: yes). Next is the Commons view "Learning partner offerings (CAEP)".
 - A same-title match needs the name itself matched at two or more districts (two wrong Accounting matches showed why).
 - 2,049 records are national online catalog listings (ed2go, UGotClass), kept and flagged, never matched.
 - This repo is public. Descriptions carry a few staff emails and phone numbers, so they stay in the vault.
 - After it: move data_sources.md, data_dictionary.md and the lane off "workbook not on file".
 
+## Outline work of Dec 22 UTC (S860)
+
+- **Victor Valley, #5271 (ready):** index 50931905814 keeps decimal codes; 845 of 956 record codes hold an outline. AUTO
+  79.1 and 79.2 are separate, and the Active list holds no AUTO 79.3. Owed: the 41-course new-only reread and its load.
+- **Orange Coast, #5272 (ready, low-risk):** the 65 unanswered pages were an address change. The Coast district moved its
+  outlines to /<college>/courses/<code>/, so read 50931913799 got a 404 for all 90. The reader now asks the college's own
+  path first, the old one after a 404. Golden West's and Coastline's new paths are not opened yet. Correct any note that
+  says these outlines sit under old course numbers: STAT C1000 has its own page.
+- One full read and one index a UTC day, never two runs on one host. The queue lock is released.
+
 ## Queue
 
-1. After 00:00Z Dec 22 (S860's wake trig_0151bxpkHipNajCQK5cajRh3 fires 00:06Z in S860; delete it if you take this):
-   take the queue lock, then fresh Victor Valley and Palomar indexes through kb/course_outline_index/.run. Look at Orange
-   Coast's 65 unanswered pages (run 42585338847) before a full read.
+1. From 00:07Z Dec 23 (S860's wake trig_01GeV5Eu44wMwj8tUpcQRAbJ; delete it if you take this): take the lock, then the
+   Orange Coast new-only reread (after #5272 merges) and the Palomar index. Then Victor Valley's 41, Golden West,
+   Coastline. Check each read, then load it.
 2. Hartnell: 13 subjects (88 courses) missing from the first PDF. Sam has a second download; his upload failed on spotty
    wifi (2026-12-21). Look in the same Drive folder.
 3. The misfiled-courses mock waits on Sam's look before the port: https://claude.ai/artifact/Qsj9FXuqUdaHCJctdwc4ma
