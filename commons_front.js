@@ -51,7 +51,7 @@
     held: "kb/status/held_subject_codes.json", readiness: "kb/status/mid_readiness.json", history: "kb/status/commons_history.json", spend: "kb/reference/model_spend_daily.json",
     doubt: "kb/ccr_doubt.json", integ: "kb/status/cdc_integrations.json", bots: "kb/reference/cobi_area_bots.json",
     hunts: "kb/status/collect_hunts.json", goals: "kb/reference/commons_card_goals.json",
-    folds: "kb/reference/cid_pattern_folds.json", mapped: "kb/status/mapped_remint_readiness.json",
+    folds: "kb/reference/cid_pattern_folds.json", mapped: "kb/status/mapped_remint_readiness.json", misfile: "kb/reference/misfile_held.json",
     pairs: "kb/status/cr_pair_match.json" };
   /* Collect / Curate / Connect, then the Plan (Sam, 2026-11-21, item 4: "check every card sits under the right one"):
      Credentials and Credit Recommendations are curated references, so they sit under Curate. College Data Collection
@@ -191,7 +191,7 @@
      overlay. */
   var LIVE_FAIL = { words: "Live read failed; showing the last nightly build.",
     jobs: { doubt: ["doubtLiveError"], owed: ["doubtLiveError"], exhibit: ["heldLiveError"], nosubj: ["nosubjLiveError"],
-      foldretire: ["foldretireLiveError"], foldlook: ["foldlookLiveError"], titles: ["subjectsLiveError"], held: ["subjectsLiveError"] },
+      foldretire: ["foldretireLiveError"], foldlook: ["foldlookLiveError"], misfile: ["misfileLiveError"], titles: ["subjectsLiveError"], held: ["subjectsLiveError"] },
     cards: { courses: ["doubtLiveError"], exhibit: ["heldLiveError", "nosubjLiveError"], cr: ["crLiveError"], subjects: ["subjectsLiveError"] } };
   function liveFailOf(M, fields) { return (fields || []).filter(function (f) { return M && M[f]; }).join(" "); }
   function liveFailEl(which, cls) { return which ? el("p", { cls: "cmf-livefail" + (cls ? " " + cls : ""), "data-live-fail": which, text: LIVE_FAIL.words }) : null; }
@@ -1506,6 +1506,8 @@
     "#collect/hunts": "Sources COBI cannot read"
   };
   function jobName(to, fallback) { return JOB_NAMES[to] || fallback; }
+  /* A job worked in batches says so in its own words (it.round); COBIx's placement of the misfile job, #3055, 2026-12-22. */
+  var MISFILE_ROUND = "Ten courses per message, in the file's order. Lead each with your recommendation and its confidence, then the course titles and the local departments that teach them, never a TOP code. For a split, show the subjects side by side. I answer with a subject, split, keep or skip. Record each answer in kb/reference/misfile_rulings.json; it waits for the next re-mint and moves nothing itself.";
   var LIGHTNING = "Go one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.";
   /* The Collect hunt rows (kb/_collect_hunts.py; Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT): every source COBI
      cannot reach or read by machine, with its reason, the date found and a recheck date. A passed recheck date is due. */
@@ -1660,7 +1662,7 @@
   var JOB_OWNER = { held: "CPL curator", hunt: "CPL curator", titles: "CPL curator", doubt: "CPL curator", confirm: "CPL curator", subjrule: "COBI",
     exhibit: "CPL curator", nosubj: "CPL curator", terms: "CPL curator (hands over each term report)",
     signin: "CPL curator (asks the college for access)", catalogs: "COBI", cor: "COBI", stuck: "COBI", hunts: "COBI",
-    programs: "COBI", catalogdata: "COBI", topfix: "COBI", skills: "Credentials bot", owed: "COBI", foldretire: "CPL curator", foldlook: "CPL curator",
+    programs: "COBI", catalogdata: "COBI", topfix: "COBI", skills: "Credentials bot", owed: "COBI", foldretire: "CPL curator", foldlook: "CPL curator", misfile: "CPL curator",
     foldstale: "COBI" };
   function jobOwner(it) { return String(it.owner || JOB_OWNER[it.key] || (/^decision-/.test(it.key) ? CURATOR : "COBI")).replace(/\bSky\b/g, "COBI").replace(/^Sam\b/, CURATOR).replace(/\bSam's\b/g, "the CPL curator's").replace(/\bSam\b/g, "a curator"); }   /* Sky is internal; pages say COBI. An owner names a role, never a person */
   /* A job leaves Sam's numbered list when nothing on it still awaits him (Sam, 2026-12-06, 3:52 PM PT; the drop-when-ruled
@@ -2018,6 +2020,20 @@
         : "No course left to rule on; the fold file's next build takes the ruled ones off.",
       rule: "Per course: fold it into the C-ID group, or keep it in its M-ID.",
       holds: "A With Support course stays separate from the base C-ID group." });
+    /* The common courses held on Dec 22 that may sit under the wrong common subject (COBIx's placement, #3055). A ruled
+       course leaves the count; with none left the job goes under COBI is working on, since only the re-mint remains. */
+    var MF = M.misfile && M.misfile.rows.length ? misfileSplit(M.misfile, M.misfileRulings || null) : null;
+    if (MF) add({ key: "misfile", pillar: "Curate", n: MF.open.length || MF.ruled.length, to: "#coci-lookup/courses",
+      name: "Common courses that may be under the wrong common subject",
+      metric: MF.open.length ? plural(MF.open.length, "course", "courses") + " to rule on: " + misfileGroups(MF.open)
+          + (MF.ruled.length ? "; acted on " + fmt(MF.ruled.length) + " more: " + capNames(MF.ruled.map(function (x) { return x.row.mid + " " + actDay(x.r.date || x.r.at); })) : "")
+        : plural(MF.ruled.length, "course", "courses") + " ruled, waiting for the next re-mint",
+      counted: "kb/reference/misfile_held.json (kb/_build_misfile_held.py), less each course ruled in kb/reference/misfile_rulings.json or in the Courses List since (read live)",
+      first: MF.open.length ? MF.open.slice(0, 3).map(misfileLine).join("; ") + "." : "No course left to rule on; the next re-mint takes the ruled ones off.",
+      rule: "Per course: move it to the subject named, split it, or keep it where it is.",
+      holds: "A ruling is saved for the next re-mint, which runs under the re-mint playbook. Nothing moves before it.",
+      round: MISFILE_ROUND, x: MF.open.length,
+      cobiLine: "every course ruled; the next re-mint moves them" });
     /* A fold whose course is no longer under its M-ID is not applied, and it is said here, never skipped in silence
        (COBIx's review of #4101): kb/_mid_readiness.py writes the count and up to 3 examples from load_members. */
     var FN = M.foldsNotApplied;
@@ -2186,7 +2202,7 @@
      unit with no measured size counts 1. Readiness: a ruling a curator can make now 1 (the job is on the ruling list),
      COBI is on it 0.5, a college or another outside hand 0.2. */
   var RANK_UNIT = { held: "course", hunt: "course", hunts: "course", foldlook: "course", catalogs: "college", cor: "college", stuck: "college",
-    topfix: "college", signin: "college", programs: "program", catalogdata: "item", titles: "code", doubt: "M-ID", owed: "M-ID", remint: "M-ID",
+    topfix: "college", signin: "college", programs: "program", catalogdata: "item", titles: "code", doubt: "M-ID", owed: "M-ID", remint: "M-ID", misfile: "M-ID",
     confirm: "M-ID", subjrule: "M-ID" };
   var RANK_OUTSIDE = { terms: true, signin: true };
   function rankWeights(M) {
@@ -2256,7 +2272,7 @@
       "Next need: " + nextNeed(it) + ".",
       "Start with: " + it.first,
       "Holds: " + it.holds,
-      LIGHTNING]).join("\n");
+      it.round || LIGHTNING]).join("\n");
     return ["COBI, lightning round: job " + n + " of " + of + " (" + it.key + ") on CPL Commons (" + it.pillar + ").",
       "Job: " + it.name + ".",
       "Metric: " + it.metric + "."].concat(it.sub ? [it.sub] : [], [   /* the one-save line, its own line under the metric */
@@ -2265,7 +2281,7 @@
       "Start with: " + it.first,
       "I can rule on: " + it.rule,
       "Holds: " + it.holds,
-      LIGHTNING]).join("\n");
+      it.round || LIGHTNING]).join("\n");
   }
   /* ── The Priority List (Sam, 2026-11-30, his calls of 6:12, 6:18 and 6:19 AM PT): the Jobs sidebar renamed, each job
      a plain name with Detailed View beside it and Prompt Bot under it. Detailed View opens the job's work in a
@@ -3251,6 +3267,52 @@
     });
     return { open: open, ruled: ruled };
   }
+  /* ── misfile: Sam's rulings on the common courses that may sit under the wrong common subject (S864) ──
+     kb/reference/misfile_held.json is the inventory and is never edited by a ruling. The rulings are
+     kb/reference/misfile_rulings.json, then the Courses List's own rulings read live: the same kb_curation rows the doubt
+     job reads (field ccr_procedure_request), whose value names the card (mid), the ruling and the subject. So a person
+     who rules on one of these courses in the Courses List settles it here too, and no second place to save exists. */
+  var MISFILE = { file: "kb/reference/misfile_rulings.json", field: "ccr_procedure_request", prefix: "_CCR_PROCEDURE_REQUEST::",
+    words: ["move", "split", "keep", "crosslist"], keyOf: function (r) { return r.mid || null; }, data: null, ready: null };
+  function misfileOf(F) { return F && Array.isArray(F.rows) ? { rows: F.rows } : null; }
+  function misfileRead() {
+    MISFILE.data = null;
+    MISFILE.ready = foldRulingsFile(MISFILE).then(function (D) { MISFILE.data = D; return D; });
+    return MISFILE.ready;
+  }
+  function misfileLive(M) {
+    return (MISFILE.ready || Promise.resolve(null)).then(function (D) {
+      if (!D) return null;
+      M.misfileRulings = D; redrawJobs(M);
+      return foldRulingsLive(MISFILE, D).then(function (L) { MISFILE.data = M.misfileRulings = L; M.misfileLiveError = null; redrawJobs(M); return L; },
+        function (e) { M.misfileLiveError = String(e && e.message || e); redrawJobs(M); return D; });
+    });
+  }
+  function misfileSplit(H, D) {
+    var open = [], ruled = [];
+    H.rows.forEach(function (x) { if (foldRuled(MISFILE, D, x.mid)) ruled.push({ row: x, r: D.by[x.mid] }); else open.push(x); });
+    return { open: open, ruled: ruled };
+  }
+  function misfileGroups(open) {
+    var n = function (g) { return open.filter(function (x) { return x.group === g; }).length; };
+    return [[n("likely"), "likely to move"], [n("split"), "to split"], [n("look"), "to look at"]].filter(function (x) { return x[0]; })
+      .map(function (x) { return fmt(x[0]) + " " + x[1]; }).join(", ");
+  }
+  function misfileLine(x) {
+    var to = x.subject.join(" and ");
+    return x.mid + " " + x.title + ", under " + x.filed_under + ": "
+      + (x.call === "move" ? "move to " + to : x.call === "split" ? "split between " + to : "keep") + " (" + x.confidence + ")";
+  }
+  /* The job's acts: only rulings on the held courses. The live rows also carry every other course's ruling. */
+  function misfileActs(M) {
+    if (!M || !M.misfile) return [];
+    return misfileSplit(M.misfile, MISFILE.data).ruled.map(function (x) {
+      var r = x.r, to = [].concat(r.to || r.subject || []).join(" and ");
+      return { id: x.row.mid, date: String(r.date || r.at || "").slice(0, 10),
+        what: r.ruling === "move" ? "ruled " + x.row.mid + " to " + to : r.ruling === "split" ? "split " + x.row.mid + (to ? " between " + to : "")
+          : r.ruling === "crosslist" ? "kept " + x.row.mid + " and also listed it as " + to : "kept " + x.row.mid + " in " + x.row.filed_under };
+    });
+  }
   /* A ruled list in a job's metric names 3 and counts the rest (COBIx's note on #4276 and #4277): "a, b, c and 4 more". */
   var CAP_NAMES = 3;
   function capNames(names) {
@@ -3578,6 +3640,7 @@
     (RULED.list || []).forEach(function (e) { if (e.job === it.key) out.push({ date: e.live_at ? String(e.live_at).slice(0, 10) : e.date, what: actWhat(e) }); });
     if (it.key === "cor") corActs().forEach(function (a) { out.push(a); });
     if (it.key === "foldlook") foldlookActs().forEach(function (a) { out.push(a); });
+    if (it.key === "misfile" && NOW.M) misfileActs(NOW.M).forEach(function (a) { out.push(a); });
     if (it.key === "doubt" && NOW.M) doubtActsAll(NOW.M).forEach(function (a) { out.push(a); });
     if (it.key === "nosubj") nosubjActs().forEach(function (a) { out.push(a); });
     if (it.key === "exhibit" && NOW.M) exhibitActs(NOW.M).forEach(function (a) { out.push(a); });
@@ -4154,7 +4217,7 @@
   var JOB_CARD = { held: "subjects", titles: "subjects", subjrule: "subjects", doubt: "courses", confirm: "courses", owed: "courses", nosubj: "exhibit", exhibit: "exhibit",
     skills: "credentials", cor: "colleges", catalogs: "colleges", programs: "programs", terms: "courses-data", hunt: "courses-data",
     stuck: "colleges", catalogdata: "colleges", topfix: "colleges", hunts: "colleges", signin: "interconnect",
-    foldretire: "courses", foldlook: "courses", foldstale: "courses", remint: "courses" };
+    foldretire: "courses", foldlook: "courses", misfile: "courses", foldstale: "courses", remint: "courses" };
   /* Acts filed under a key that is never a Priority List job, and the card that carries them: the statewide Replace
      (rulings_waiting.json job "statewide") belongs on the Subjects card. Read only by cardActs. */
   var ACT_CARD = { statewide: "subjects" };
@@ -5629,9 +5692,11 @@
     var integ = readJson(FILES.integ).then(null, function () { return null; });
     var bots = readJson(FILES.bots).then(null, function () { return null; });   /* the Priority List's area bots; none read, the COBI chat line */
     var hunts = readJson(FILES.hunts).then(null, function () { return null; });   /* the Collect hunt rows (Sam, 2026-12-02) */
+    misfileRead();   /* the rulings on the courses that may sit under the wrong common subject, the same way */
     foldlookRead();   /* Sam's fold-or-keep rulings on the flagged folds; liveReads puts them and the live saves on the list */
     var goals = readJson(FILES.goals).then(null, function () { return null; });   /* each card's 100 percent means line (Sam, 2026-12-02) */
     var folds = readJson(FILES.folds).then(null, function () { return null; });   /* the C-ID/CCN pattern folds (Sam, 2026-12-02) */
+    var misfile = readJson(FILES.misfile).then(null, function () { return null; });   /* the courses held on Dec 22 (S864) */
     var mapped = readJson(FILES.mapped).then(null, function () { return null; });   /* ready to remint as mapped (#4414) */
     var pairs = readJson(FILES.pairs).then(null, function () { return null; });   /* the CR card's pair match (D11) */
     foldretireRead();   /* Sam's retire-or-keep rulings on the emptied M-IDs; liveReads puts them and the live saves on the list */
@@ -5641,7 +5706,7 @@
     var ruled = rulingsLoad(rulingsMoved).then(null, function () { return []; });
     CORR.promise = null;   /* Sam's hunt-or-ask rulings for the cor job, read before the first draw */
     ruled = Promise.all([ruled, corRulingsLoad(function () { if (NOW.M) redrawJobs(NOW.M); }).then(null, function () { return []; })]).then(function (r) { return r[0]; });
-    return Promise.all([readJson(FILES.program), readJson(FILES.data), readJson(FILES.skills), titles, heldCodes, history, spend, readiness, doubt, integ, bots, ruled, hunts, goals, folds, mapped, pairs]).then(function (r) {
+    return Promise.all([readJson(FILES.program), readJson(FILES.data), readJson(FILES.skills), titles, heldCodes, history, spend, readiness, doubt, integ, bots, ruled, hunts, goals, folds, mapped, pairs, misfile]).then(function (r) {
       var M = model(C, r[0], r[1], r[2], r[3], r[4], r[5], r[6]);
       M._heldFile = r[4] && r[4].totals ? r[4] : null;
       M.laOutlines = laOutlines(r[9]);
@@ -5667,6 +5732,7 @@
           function (e) { M.nosubjLiveError = String(e && e.message || e); redrawJobs(M); redrawCards(M, ["exhibit"]); });
       });
       M.folds = foldsOf(r[14]);
+      M.misfile = misfileOf(r[17]);
       M.mapped = mappedOf(r[15]);
       M.pairMatch = pairMatchOf(r[16]);
       M.foldsNotApplied = r[7] && r[7].folds_not_applied || null;   /* kb/_mid_readiness.py: folds whose course left its M-ID */
@@ -5723,6 +5789,7 @@
       if (M.doubtN !== was) { redrawJobs(M); redrawCards(M, ["courses"]); }   /* the job, Ask COBI to find the rulings and the card move together */
       return D;
     }, function (e) { M.doubtLiveError = String(e && e.message || e); redrawJobs(M); redrawCards(M, ["courses"]); return null; });
+    misfileLive(M);
     foldlookLive(M);   /* the foldlook rulings: the file, then kb_curation on top; each redraws the list */
     M.ready = held; M.crReady = cr; M.doubtReady = doubt;
     var round = M._round = { held: held, cr: cr, doubt: doubt, done: Promise.all([held, cr, doubt]).then(function () { M._round = null; }) };
@@ -6333,6 +6400,7 @@
   /* scripts/build_priority_items.js writes kb/status/priority_items.json from this same code on main (COBIx, Dec 2). */
   window.CPL_COMMONS_FRONT.foldlook = { FOLDLOOK: FOLDLOOK, key: foldlookKey, split: foldlookSplit, acts: foldlookActs, live: foldlookLive, read: foldlookRead,
     merge: foldRulingsMerge, fileOf: foldRulingsFile, liveOf: foldRulingsLive };
+  window.CPL_COMMONS_FRONT.misfile = { MISFILE: MISFILE, of: misfileOf, split: misfileSplit, acts: misfileActs, live: misfileLive, line: misfileLine, ROUND: MISFILE_ROUND };
   window.CPL_COMMONS_FRONT.jobCard = jobCard;
   window.CPL_COMMONS_FRONT.nosubj = { NOSUBJ: NOSUBJ, of: nosubjOf, apply: nosubjApply, figures: nosubjFigures, metric: nosubjMetric, acts: nosubjActs, load: nosubjLoad, live: nosubjLive };
   window.CPL_COMMONS_FRONT.capNames = capNames;

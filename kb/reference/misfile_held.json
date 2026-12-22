@@ -1,0 +1,5071 @@
+{
+ "_what": "The common courses that may sit under the wrong common subject and that Sam held on 2026-12-22 (the Priority List job misfile). group: likely (the session and COBIx agree on a move), split (the course holds courses from more than one subject), look (the reads differ, or say stay). call, subject and confidence are the session's recommendation; cobix is COBIx's own read. Nothing here is a ruling and nothing moves from this file: rulings go in kb/reference/misfile_rulings.json and wait for the next re-mint. Built by kb/_build_misfile_held.py.",
+ "members_as_of": "2026-12-22 17:56",
+ "counts": {
+  "likely": 59,
+  "split": 32,
+  "look": 39
+ },
+ "rows": [
+  {
+   "mid": "PHSC M1003",
+   "title": "Astronomy the Solar System",
+   "group": "likely",
+   "filed_under": "Physical Sciences",
+   "call": "move",
+   "subject": [
+    "Astronomy"
+   ],
+   "confidence": 93,
+   "reason": "Astronomy of the solar system",
+   "cobix": {
+    "call": "move",
+    "subject": "Astronomy",
+    "confidence": 98
+   },
+   "courses": [
+    {
+     "college": "Palo Verde College",
+     "code": "AST 105",
+     "title": "Astronomy The Solar System",
+     "department": "Astronomy"
+    },
+    {
+     "college": "Shasta College",
+     "code": "ASTR 3",
+     "title": "Astronomy: The Solar System",
+     "department": "Astronomy"
+    },
+    {
+     "college": "Cabrillo College",
+     "code": "ASTRO 3",
+     "title": "Solar System Astronomy",
+     "department": "Astronomy"
+    },
+    {
+     "college": "De Anza College",
+     "code": "ASTR 4",
+     "title": "Solar System Astronomy",
+     "department": "Astronomy"
+    },
+    {
+     "college": "Evergreen Valley College",
+     "code": "ASTRO 14",
+     "title": "Solar System Astronomy",
+     "department": "Astronomy"
+    },
+    {
+     "college": "Southwestern College",
+     "code": "ASTR 120",
+     "title": "SOLAR SYSTEM ASTRONOMY",
+     "department": "Astronomy"
+    },
+    {
+     "college": "West Valley College",
+     "code": "ASTR 10",
+     "title": "Solar System Astronomy",
+     "department": "Astronomy"
+    },
+    {
+     "college": "Glendale Community College",
+     "code": "ASTRO 110",
+     "title": "Astronomy Of The Solar System",
+     "department": "Astronomy"
+    },
+    {
+     "college": "San Joaquin Delta College",
+     "code": "ASTRO 11",
+     "title": "Astronomy of the Solar System",
+     "department": "Astronomy"
+    },
+    {
+     "college": "Santa Rosa Junior College",
+     "code": "ASTR 4",
+     "title": "Astronomy of the Solar System",
+     "department": "Astronomy"
+    }
+   ]
+  },
+  {
+   "mid": "ARCH M1009",
+   "title": "Advanced AutoCAD",
+   "group": "likely",
+   "filed_under": "Architecture",
+   "call": "move",
+   "subject": [
+    "Drafting/CADD"
+   ],
+   "confidence": 91,
+   "reason": "AutoCAD across ten programs, few of them architecture",
+   "cobix": {
+    "call": "move",
+    "subject": "Drafting/CADD",
+    "confidence": 96
+   },
+   "courses": [
+    {
+     "college": "Cabrillo College",
+     "code": "ETECH 41",
+     "title": "Advanced AutoCAD",
+     "department": "Engineering Technology"
+    },
+    {
+     "college": "Diablo Valley College",
+     "code": "STMFT 126",
+     "title": "Advanced AutoCAD",
+     "department": "Steamfitting"
+    },
+    {
+     "college": "Long Beach City College",
+     "code": "ARCHT 37",
+     "title": "Advanced AutoCAD",
+     "department": "Architectural Design"
+    },
+    {
+     "college": "Long Beach City College",
+     "code": "ARCHT 637",
+     "title": "Advanced AutoCAD",
+     "department": "Architectural Design"
+    },
+    {
+     "college": "Ohlone College",
+     "code": "ENGI 915",
+     "title": "Advanced AutoCAD",
+     "department": "Engineering"
+    },
+    {
+     "college": "Santa Rosa Junior College",
+     "code": "APTE 57",
+     "title": "Advanced AutoCAD",
+     "department": "Applied Technology"
+    },
+    {
+     "college": "Ventura College",
+     "code": "ARCH V24",
+     "title": "Advanced Operations of AutoCAD",
+     "department": "Architecture"
+    },
+    {
+     "college": "Ventura College",
+     "code": "DRFT V05B",
+     "title": "Advanced Operations of AutoCAD",
+     "department": "Drafting"
+    },
+    {
+     "college": "City College of San Francisco",
+     "code": "CAD 99B",
+     "title": "Advanced AutoCAD Techniques",
+     "department": "Computer Aided Drafting"
+    },
+    {
+     "college": "American River College",
+     "code": "STMFT 114",
+     "title": "Advanced AutoCAD for Steamfitters",
+     "department": "Steamfitting Apprenticeship"
+    }
+   ]
+  },
+  {
+   "mid": "EDUC M1054",
+   "title": "Outdoor & Adventure Activities",
+   "group": "likely",
+   "filed_under": "Education",
+   "call": "move",
+   "subject": [
+    "Recreation Administration"
+   ],
+   "confidence": 90,
+   "reason": "Outdoor recreation in a recreation department",
+   "cobix": {
+    "call": "move",
+    "subject": "Recreation Administration",
+    "confidence": 95
+   },
+   "courses": [
+    {
+     "college": "Allan Hancock College",
+     "code": "REC 179A",
+     "title": "Outdoor & Adventure Activities",
+     "department": "Recreation"
+    },
+    {
+     "college": "Allan Hancock College",
+     "code": "REC 109",
+     "title": "Outdoor & Adventure Recreation",
+     "department": "Recreation"
+    }
+   ]
+  },
+  {
+   "mid": "INDT M1056",
+   "title": "Introduction to Programming Concepts and Methodologies for Engineers",
+   "group": "likely",
+   "filed_under": "Industrial Technology",
+   "call": "move",
+   "subject": [
+    "Engineering"
+   ],
+   "confidence": 88,
+   "reason": "Programming for engineers",
+   "cobix": {
+    "call": "move",
+    "subject": "Engineering",
+    "confidence": 96
+   },
+   "courses": [
+    {
+     "college": "City College of San Francisco",
+     "code": "ENGN 38",
+     "title": "Introduction to Programming Concepts and Methodologies for Engineers",
+     "department": "Engineering"
+    }
+   ]
+  },
+  {
+   "mid": "HVAC M9004",
+   "title": "Basic Construction Skills",
+   "group": "likely",
+   "filed_under": "Air Conditioning, Refrigeration, Heating",
+   "call": "move",
+   "subject": [
+    "Construction Technology"
+   ],
+   "confidence": 86,
+   "reason": "Basic wood construction and tool skills",
+   "cobix": {
+    "call": "move",
+    "subject": "Construction Technology",
+    "confidence": 95
+   },
+   "courses": [
+    {
+     "college": "Cabrillo College",
+     "code": "CEM 450",
+     "title": "Basic Construction Skills",
+     "department": "Construction and Energy Management"
+    },
+    {
+     "college": "Santa Barbara City College",
+     "code": "CT 104",
+     "title": "Basic Construction Skills",
+     "department": "Construction Technology"
+    }
+   ]
+  },
+  {
+   "mid": "AGRI M1095",
+   "title": "Introduction to Wildland Fire",
+   "group": "likely",
+   "filed_under": "Agriculture",
+   "call": "move",
+   "subject": [
+    "Forestry/Natural Resources"
+   ],
+   "confidence": 82,
+   "reason": "Wildland fire ecology and management, taught by forestry programs",
+   "cobix": {
+    "call": "move",
+    "subject": "Forestry/Natural Resources",
+    "confidence": 86
+   },
+   "courses": [
+    {
+     "college": "College of the Redwoods",
+     "code": "FNR 77",
+     "title": "Introduction to Wildland Fire",
+     "department": "Forestry & Natural Resources"
+    },
+    {
+     "college": "Lassen College",
+     "code": "FOR 7",
+     "title": "Introduction to Wildland Fire",
+     "department": "Forestry"
+    },
+    {
+     "college": "Shasta College",
+     "code": "AGNR 57",
+     "title": "Introduction to Wildland Fire",
+     "department": "Ag – Natural Resources"
+    }
+   ]
+  },
+  {
+   "mid": "ITIS M1605",
+   "title": "Electronic Systems Measurement and Troubleshooting",
+   "group": "likely",
+   "filed_under": "Computer Information Systems",
+   "call": "move",
+   "subject": [
+    "Electronics"
+   ],
+   "confidence": 82,
+   "reason": "Electronic measuring and testing",
+   "cobix": {
+    "call": "move",
+    "subject": "Electronics",
+    "confidence": 88
+   },
+   "courses": [
+    {
+     "college": "Allan Hancock College",
+     "code": "CNET 135",
+     "title": "Electronic Measurement and Instrument",
+     "department": "Computer Networking & Electronics Technology"
+    },
+    {
+     "college": "Mission College",
+     "code": "MTT 12",
+     "title": "Electronic Systems Measurement and Troubleshooting",
+     "department": "Mechatronic Technology"
+    }
+   ]
+  },
+  {
+   "mid": "EDUC M1059",
+   "title": "AMGA Climbing Wall Instructor",
+   "group": "likely",
+   "filed_under": "Education",
+   "call": "move",
+   "subject": [
+    "Recreation Administration"
+   ],
+   "confidence": 78,
+   "reason": "Climbing instructor training in outdoor recreation",
+   "cobix": {
+    "call": "move",
+    "subject": "Recreation Administration",
+    "confidence": 80
+   },
+   "courses": [
+    {
+     "college": "Feather River College",
+     "code": "ORL 159",
+     "title": "Climbing Wall Instructor",
+     "department": "Outdoor Recreation Leadership"
+    },
+    {
+     "college": "Lake Tahoe Community College",
+     "code": "WLD 123A",
+     "title": "AMGA Climbing Wall Instructor",
+     "department": "Wilderness Education and Outdoor Leadership"
+    }
+   ]
+  },
+  {
+   "mid": "READ M1022",
+   "title": "Read Math Intro to Calculus",
+   "group": "likely",
+   "filed_under": "Reading",
+   "call": "stay",
+   "subject": [
+    "Reading"
+   ],
+   "confidence": 78,
+   "reason": "Teaches reading strategies, using math textbooks",
+   "cobix": {
+    "call": "stay",
+    "subject": "Reading",
+    "confidence": 88
+   },
+   "courses": [
+    {
+     "college": "Cabrillo College",
+     "code": "READ 152",
+     "title": "Read Math Intro to Calculus ",
+     "department": "Reading"
+    },
+    {
+     "college": "Cabrillo College",
+     "code": "READ 153",
+     "title": "Read Math Statistics ",
+     "department": "Reading"
+    }
+   ]
+  },
+  {
+   "mid": "BUSI M1266",
+   "title": "Introduction to Learning Disabilities",
+   "group": "likely",
+   "filed_under": "Business",
+   "call": "move",
+   "subject": [
+    "Learning Disabilities: Disabled Student Programs and Services"
+   ],
+   "confidence": 76,
+   "reason": "Learning disabilities, mostly in support programs",
+   "cobix": {
+    "call": "move",
+    "subject": "Learning Disabilities: Disabled Student Programs and Services",
+    "confidence": 90
+   },
+   "courses": [
+    {
+     "college": "Copper Mountain College",
+     "code": "ACC  301",
+     "title": "Introduction to Learning Disabilities",
+     "department": "Access"
+    },
+    {
+     "college": "Los Angeles City College",
+     "code": "LRNFDTN 40",
+     "title": "INTRODUCTION TO LEARNING DISABILITIES",
+     "department": "Learning Foundation"
+    },
+    {
+     "college": "Los Angeles Valley College",
+     "code": "LRNSKIL 40",
+     "title": "INTRODUCTION TO LEARNING DISABILITIES",
+     "department": "Learning Skills"
+    },
+    {
+     "college": "Pasadena City College",
+     "code": "SET 108",
+     "title": "Introduction to Learning Disabilities ",
+     "department": "Special Education"
+    }
+   ]
+  },
+  {
+   "mid": "PUBS M9007",
+   "title": "Introduction to Diné Language and Culture for the Workplace",
+   "group": "likely",
+   "filed_under": "Public Safety",
+   "call": "move",
+   "subject": [
+    "Foreign Languages"
+   ],
+   "confidence": 76,
+   "reason": "Navajo language",
+   "cobix": {
+    "call": "move",
+    "subject": "Foreign Languages",
+    "confidence": 88
+   },
+   "courses": [
+    {
+     "college": "College of the Canyons",
+     "code": "NC.DINE 2",
+     "title": "Intermediate Diné Language and Culture for the Workplace",
+     "department": "Diné Language and Culture"
+    },
+    {
+     "college": "College of the Canyons",
+     "code": "NC.DINE 1",
+     "title": "Introduction to Diné Language and Culture for the Workplace",
+     "department": "Diné Language and Culture"
+    }
+   ]
+  },
+  {
+   "mid": "ARTS M1385",
+   "title": "Motion Picture Editing",
+   "group": "likely",
+   "filed_under": "Art",
+   "call": "move",
+   "subject": [
+    "Film and Media Studies"
+   ],
+   "confidence": 74,
+   "reason": "Film editing, mostly in film and media programs",
+   "cobix": {
+    "call": "move",
+    "subject": "Film and Media Studies",
+    "confidence": 90
+   },
+   "courses": [
+    {
+     "college": "Cerritos College",
+     "code": "ART 193",
+     "title": "Motion Picture Editing",
+     "department": "Art and Design"
+    },
+    {
+     "college": "Cerritos College",
+     "code": "FILM 107",
+     "title": "Motion Picture Editing",
+     "department": "Film"
+    },
+    {
+     "college": "Glendale Community College",
+     "code": "MEDIA 112",
+     "title": "Motion Picture Editing",
+     "department": "TV Studio Production"
+    },
+    {
+     "college": "Cerritos College",
+     "code": "ART 194A",
+     "title": "Advanced Motion Picture Editing",
+     "department": "Art and Design"
+    },
+    {
+     "college": "Cerritos College",
+     "code": "ART 193A",
+     "title": "The Art and History of Motion Picture Editing",
+     "department": "Art and Design"
+    }
+   ]
+  },
+  {
+   "mid": "ARTS M1420",
+   "title": "Wood Technology 1",
+   "group": "likely",
+   "filed_under": "Art",
+   "call": "move",
+   "subject": [
+    "Cabinet Making"
+   ],
+   "confidence": 74,
+   "reason": "Woodworking, furniture and cabinetry shop skills",
+   "cobix": {
+    "call": "move",
+    "subject": "Cabinet Making",
+    "confidence": 86
+   },
+   "courses": [
+    {
+     "college": "Laney College",
+     "code": "WDTEC 10",
+     "title": "Wood Technology I",
+     "department": "Wood Technology"
+    },
+    {
+     "college": "Mission College",
+     "code": "ART 879A",
+     "title": "Wood Technology I",
+     "department": "Art"
+    },
+    {
+     "college": "College of the Redwoods",
+     "code": "CT 21A",
+     "title": "Survey of Wood Technology",
+     "department": "Construction Technology"
+    },
+    {
+     "college": "Palomar College",
+     "code": "CFT 180",
+     "title": "WOOD BENDING AND LAMINATION/WOOD TECHNOLOGY",
+     "department": "Cabinet and Furniture Technology"
+    }
+   ]
+  },
+  {
+   "mid": "ARTS M1487",
+   "title": "Motion Picture Production",
+   "group": "likely",
+   "filed_under": "Art",
+   "call": "move",
+   "subject": [
+    "Film and Media Studies"
+   ],
+   "confidence": 74,
+   "reason": "Motion picture production in film and television programs",
+   "cobix": {
+    "call": "move",
+    "subject": "Film and Media Studies",
+    "confidence": 92
+   },
+   "courses": [
+    {
+     "college": "Gavilan College",
+     "code": "HUM 25",
+     "title": "Motion Picture Production",
+     "department": "Humanities"
+    },
+    {
+     "college": "San Diego City College",
+     "code": "RTVF 167",
+     "title": "MOTION PICTURE PRODUCTION",
+     "department": "Radio, Television and Film"
+    },
+    {
+     "college": "Southwestern College",
+     "code": "ART 132",
+     "title": "MOTION PICTURE PRODUCTION",
+     "department": "Art"
+    },
+    {
+     "college": "Southwestern College",
+     "code": "FTMA 112",
+     "title": "MOTION PICTURE PRODUCTION",
+     "department": "Film, Television, and Media Arts"
+    }
+   ]
+  },
+  {
+   "mid": "BIOL M1251",
+   "title": "Soil Science and Management",
+   "group": "likely",
+   "filed_under": "Biological Sciences",
+   "call": "move",
+   "subject": [
+    "Agriculture"
+   ],
+   "confidence": 74,
+   "reason": "Soil management in farm and horticulture programs",
+   "cobix": {
+    "call": "move",
+    "subject": "Agriculture",
+    "confidence": 88
+   },
+   "courses": [
+    {
+     "college": "Monterey Peninsula College",
+     "code": "HORT 53",
+     "title": "Soil Science and Management",
+     "department": "Horticulture"
+    },
+    {
+     "college": "Mt. San Antonio College",
+     "code": "VOC AGR50",
+     "title": "Soil Science and Management",
+     "department": "Vocational"
+    },
+    {
+     "college": "Mt. San Jacinto College",
+     "code": "HORT 504",
+     "title": "Soil Science and Management (formerly HORT-104)",
+     "department": "Horticulture"
+    }
+   ]
+  },
+  {
+   "mid": "CNST M1106",
+   "title": "Mine Safety & Health Admin.-New Miner Qual. Studies-Journeyman",
+   "group": "likely",
+   "filed_under": "Construction Technology",
+   "call": "move",
+   "subject": [
+    "Industrial Safety"
+   ],
+   "confidence": 74,
+   "reason": "Mine safety training",
+   "cobix": {
+    "call": "move",
+    "subject": "Industrial Safety",
+    "confidence": 82
+   },
+   "courses": [
+    {
+     "college": "Santiago Canyon College",
+     "code": "ACA 091J",
+     "title": "Mine Safety & Health Admin.-New Miner Qual. Studies-Journeyman",
+     "department": "Carpentry - Apprenticeship"
+    },
+    {
+     "college": "Santiago Canyon College",
+     "code": "ACA 090J",
+     "title": "Mine Safety and Health Administration - New Miner - Journeyman ",
+     "department": "Carpentry - Apprenticeship"
+    }
+   ]
+  },
+  {
+   "mid": "COMM M9006",
+   "title": "Content Management Systems 2",
+   "group": "likely",
+   "filed_under": "Communication Studies",
+   "call": "move",
+   "subject": [
+    "Computer Information Systems"
+   ],
+   "confidence": 74,
+   "reason": "Customizing website software",
+   "cobix": {
+    "call": "move",
+    "subject": "Computer Information Systems",
+    "confidence": 90
+   },
+   "courses": [
+    {
+     "college": "San Diego College of Continuing Education",
+     "code": "COMM 682",
+     "title": "Content Management Systems II",
+     "department": "Communications"
+    },
+    {
+     "college": "San Diego College of Continuing Education Credit",
+     "code": "COMM 682",
+     "title": "Content Management Systems II",
+     "department": "Communications"
+    }
+   ]
+  },
+  {
+   "mid": "COMM M9007",
+   "title": "Web Site Creation",
+   "group": "likely",
+   "filed_under": "Communication Studies",
+   "call": "move",
+   "subject": [
+    "Computer Information Systems"
+   ],
+   "confidence": 74,
+   "reason": "Building web pages with HTML",
+   "cobix": {
+    "call": "move",
+    "subject": "Computer Information Systems",
+    "confidence": 90
+   },
+   "courses": [
+    {
+     "college": "San Diego College of Continuing Education",
+     "code": "COMM 618",
+     "title": "WEB SITE CREATION",
+     "department": "Communications"
+    },
+    {
+     "college": "San Diego College of Continuing Education Credit",
+     "code": "COMM 618",
+     "title": "WEB SITE CREATION",
+     "department": "Communications"
+    }
+   ]
+  },
+  {
+   "mid": "COMM M9016",
+   "title": "Modern Web Development Tools",
+   "group": "likely",
+   "filed_under": "Communication Studies",
+   "call": "move",
+   "subject": [
+    "Computer Information Systems"
+   ],
+   "confidence": 74,
+   "reason": "Web development tools",
+   "cobix": {
+    "call": "move",
+    "subject": "Computer Information Systems",
+    "confidence": 88
+   },
+   "courses": [
+    {
+     "college": "San Diego College of Continuing Education",
+     "code": "COMM 674",
+     "title": "Modern Web Development Tools",
+     "department": "Communications"
+    },
+    {
+     "college": "San Diego College of Continuing Education Credit",
+     "code": "COMM 674",
+     "title": "Modern Web Development Tools",
+     "department": "Communications"
+    }
+   ]
+  },
+  {
+   "mid": "EDTC M1002",
+   "title": "Adobe Illustrator Overview",
+   "group": "likely",
+   "filed_under": "Instructional Design/Technology",
+   "call": "move",
+   "subject": [
+    "Graphic Arts"
+   ],
+   "confidence": 74,
+   "reason": "Illustrator and Photoshop",
+   "cobix": {
+    "call": "move",
+    "subject": "Graphic Arts",
+    "confidence": 94
+   },
+   "courses": [
+    {
+     "college": "Foothill College",
+     "code": "LINC 073H",
+     "title": "ADOBE ILLUSTRATOR OVERVIEW",
+     "department": "Learning in New Media Classrooms"
+    },
+    {
+     "college": "Santa Barbara City College",
+     "code": "MATW NC009",
+     "title": "Adobe Illustrator Overview",
+     "department": "Multimedia Arts and Technologies Workforce"
+    },
+    {
+     "college": "Foothill College",
+     "code": "LINC 73",
+     "title": "ADOBE PHOTOSHOP OVERVIEW",
+     "department": "Learning in New Media Classrooms"
+    }
+   ]
+  },
+  {
+   "mid": "FCSH M9050",
+   "title": "Ikebana Design",
+   "group": "likely",
+   "filed_under": "Family and Consumer Studies/ Home Economics",
+   "call": "move",
+   "subject": [
+    "Ornamental Horticulture"
+   ],
+   "confidence": 74,
+   "reason": "Flower arranging; title only",
+   "cobix": {
+    "call": "move",
+    "subject": "Ornamental Horticulture",
+    "confidence": 90
+   },
+   "courses": [
+    {
+     "college": "North Orange Continuing Education",
+     "code": "FLOR 116",
+     "title": "IKEBANA DESIGN",
+     "department": "Floral Design"
+    },
+    {
+     "college": "North Orange Continuing Education Credit",
+     "code": "FLOR 116",
+     "title": "IKEBANA DESIGN",
+     "department": "Floral Design"
+    }
+   ]
+  },
+  {
+   "mid": "HVAC M1121",
+   "title": "Introduction to the Piping Industry",
+   "group": "likely",
+   "filed_under": "Air Conditioning, Refrigeration, Heating",
+   "call": "move",
+   "subject": [
+    "Plumbing"
+   ],
+   "confidence": 74,
+   "reason": "Plumbing apprenticeship; Barstow's is a general industrial piping course",
+   "cobix": {
+    "call": "move",
+    "subject": "Plumbing",
+    "confidence": 95
+   },
+   "courses": [
+    {
+     "college": "Foothill College",
+     "code": "APPT 161",
+     "title": "INTRODUCTION TO THE PIPING INDUSTRY",
+     "department": "Apprenticeship: Pipe Trades"
+    },
+    {
+     "college": "Barstow Community College",
+     "code": "IMMT 71",
+     "title": "Introduction to Piping",
+     "department": "Industrial Maintenance Mechanic Technology"
+    }
+   ]
+  },
+  {
+   "mid": "ITIS M1608",
+   "title": "Introduction to Fiber Optics",
+   "group": "likely",
+   "filed_under": "Computer Information Systems",
+   "call": "move",
+   "subject": [
+    "Telecommunication Technology"
+   ],
+   "confidence": 74,
+   "reason": "Fiber optic cable and networks",
+   "cobix": {
+    "call": "move",
+    "subject": "Telecommunication Technology",
+    "confidence": 95
+   },
+   "courses": [
+    {
+     "college": "Los Angeles Harbor College",
+     "code": "CIS 228",
+     "title": "Introduction to Fiber Optics",
+     "department": "Computer Information Systems"
+    },
+    {
+     "college": "Skyline College",
+     "code": "NETX 411",
+     "title": "Fiber Optics Technology",
+     "department": "Network Engineering Technologies"
+    }
+   ]
+  },
+  {
+   "mid": "ARTS M1434",
+   "title": "Wood Technology 2",
+   "group": "likely",
+   "filed_under": "Art",
+   "call": "move",
+   "subject": [
+    "Cabinet Making"
+   ],
+   "confidence": 72,
+   "reason": "Cabinet and furniture making; one course is design in wood",
+   "cobix": {
+    "call": "move",
+    "subject": "Cabinet Making",
+    "confidence": 86
+   },
+   "courses": [
+    {
+     "college": "Laney College",
+     "code": "WDTEC 20",
+     "title": "Wood Technology II",
+     "department": "Wood Technology"
+    },
+    {
+     "college": "Mission College",
+     "code": "ART 879B",
+     "title": "Wood Technology II",
+     "department": "Art"
+    },
+    {
+     "college": "Southwestern College",
+     "code": "ART 183",
+     "title": "DESIGN IN WOOD II",
+     "department": "Art"
+    }
+   ]
+  },
+  {
+   "mid": "ECON M1033",
+   "title": "Intro to Statistics",
+   "group": "likely",
+   "filed_under": "Economics",
+   "call": "move",
+   "subject": [
+    "Mathematics"
+   ],
+   "confidence": 72,
+   "reason": "Statistics, cross-listed in economics, psychology and sociology",
+   "cobix": {
+    "call": "move",
+    "subject": "Mathematics",
+    "confidence": 90
+   },
+   "courses": [
+    {
+     "college": "Glendale Community College",
+     "code": "ECON 107",
+     "title": "INTRO TO STATISTICS",
+     "department": "Economics"
+    },
+    {
+     "college": "Glendale Community College",
+     "code": "PSYCH 107",
+     "title": "INTRO TO STATISTICS",
+     "department": "Psychology"
+    },
+    {
+     "college": "Glendale Community College",
+     "code": "SOC 107",
+     "title": "INTRO TO STATISTICS",
+     "department": "Sociology"
+    }
+   ]
+  },
+  {
+   "mid": "ELEC M9059",
+   "title": "Job Planning for Painting/Coating/Decorating Trades",
+   "group": "likely",
+   "filed_under": "Electricity",
+   "call": "move",
+   "subject": [
+    "Construction Technology"
+   ],
+   "confidence": 72,
+   "reason": "Painting trade apprenticeship; the list has no painting subject",
+   "cobix": {
+    "call": "move",
+    "subject": "Construction Technology",
+    "confidence": 90
+   },
+   "courses": [
+    {
+     "college": "Cerritos College",
+     "code": "AED 39.01",
+     "title": "Introduction to Painting/Coating/Decorating Trades",
+     "department": "Adult Education"
+    },
+    {
+     "college": "Cerritos College",
+     "code": "AED 39.05",
+     "title": "Job Planning for Painting/Coating/Decorating Trades",
+     "department": "Adult Education"
+    }
+   ]
+  },
+  {
+   "mid": "BUSI M9139",
+   "title": "Medical Term for Hlthcare Prof",
+   "group": "likely",
+   "filed_under": "Business",
+   "call": "move",
+   "subject": [
+    "Health Care Ancillaries"
+   ],
+   "confidence": 70,
+   "reason": "Medical terms for health jobs; no description on file",
+   "cobix": {
+    "call": "move",
+    "subject": "Health Care Ancillaries",
+    "confidence": 90
+   },
+   "courses": [
+    {
+     "college": "North Orange Continuing Education",
+     "code": "MEOC 105",
+     "title": "MEDICAL TERM FOR HLTHCARE PROF",
+     "department": "Medical Occupations-Clerical"
+    },
+    {
+     "college": "North Orange Continuing Education Credit",
+     "code": "MEOC 105",
+     "title": "MEDICAL TERM FOR HLTHCARE PROF",
+     "department": "Medical Occupations-Clerical"
+    }
+   ]
+  },
+  {
+   "mid": "COMM M9005",
+   "title": "Content Management Systems 1",
+   "group": "likely",
+   "filed_under": "Communication Studies",
+   "call": "move",
+   "subject": [
+    "Computer Information Systems"
+   ],
+   "confidence": 70,
+   "reason": "Content management systems",
+   "cobix": {
+    "call": "move",
+    "subject": "Computer Information Systems",
+    "confidence": 90
+   },
+   "courses": [
+    {
+     "college": "San Diego College of Continuing Education",
+     "code": "COMM 681",
+     "title": "Content Management Systems I",
+     "department": "Communications"
+    },
+    {
+     "college": "San Diego College of Continuing Education Credit",
+     "code": "COMM 681",
+     "title": "Content Management Systems I",
+     "department": "Communications"
+    }
+   ]
+  },
+  {
+   "mid": "AUTO M9068",
+   "title": "Power Sprts Vch Maint/Repair",
+   "group": "likely",
+   "filed_under": "Automotive Technology",
+   "call": "move",
+   "subject": [
+    "Motorcycle Repair"
+   ],
+   "confidence": 68,
+   "reason": "Power sports vehicles; no description on file",
+   "cobix": {
+    "call": "move",
+    "subject": "Motorcycle Repair",
+    "confidence": 80
+   },
+   "courses": [
+    {
+     "college": "North Orange Continuing Education",
+     "code": "ACRT 138",
+     "title": "POWER SPRTS VCH MAINT/REPAIR",
+     "department": "Automotive Technology"
+    },
+    {
+     "college": "North Orange Continuing Education Credit",
+     "code": "ACRT 138",
+     "title": "POWER SPRTS VCH MAINT/REPAIR",
+     "department": "Automotive Technology"
+    }
+   ]
+  },
+  {
+   "mid": "BUSI M9007",
+   "title": "Med/Term Health Prof 2",
+   "group": "likely",
+   "filed_under": "Business",
+   "call": "move",
+   "subject": [
+    "Health Care Ancillaries"
+   ],
+   "confidence": 68,
+   "reason": "Medical terms for health jobs; no description on file",
+   "cobix": {
+    "call": "move",
+    "subject": "Health Care Ancillaries",
+    "confidence": 90
+   },
+   "courses": [
+    {
+     "college": "North Orange Continuing Education",
+     "code": "MEOC 110",
+     "title": "Med/Term Health Prof 2",
+     "department": "Medical Occupations-Clerical"
+    },
+    {
+     "college": "North Orange Continuing Education Credit",
+     "code": "MEOC 110",
+     "title": "Med/Term Health Prof 2",
+     "department": "Medical Occupations-Clerical"
+    }
+   ]
+  },
+  {
+   "mid": "COMM M1105",
+   "title": "Speech-Language-Hearing Assistance",
+   "group": "likely",
+   "filed_under": "Communication Studies",
+   "call": "move",
+   "subject": [
+    "Speech Language Pathology: Disabled Student Programs and Services"
+   ],
+   "confidence": 68,
+   "reason": "Individual speech help for students",
+   "cobix": {
+    "call": "move",
+    "subject": "Speech Language Pathology: Disabled Student Programs and Services",
+    "confidence": 90
+   },
+   "courses": [
+    {
+     "college": "Southwestern College",
+     "code": "SPCH 1",
+     "title": "SPEECH-LANGUAGE-HEARING ASSISTANCE",
+     "department": "Speech"
+    },
+    {
+     "college": "Southwestern College",
+     "code": "PD 1",
+     "title": "Speech Language Hearing Assessment",
+     "department": "Personal Development"
+    }
+   ]
+  },
+  {
+   "mid": "ENGL M1095",
+   "title": "Computer Augmented Design Techniques 1",
+   "group": "likely",
+   "filed_under": "English",
+   "call": "move",
+   "subject": [
+    "Drafting/CADD"
+   ],
+   "confidence": 68,
+   "reason": "Computer drafting by title; ENG GEN is engineering, not English",
+   "cobix": {
+    "call": "move",
+    "subject": "Drafting/CADD",
+    "confidence": 88
+   },
+   "courses": [
+    {
+     "college": "Los Angeles Southwest College",
+     "code": "ENG GEN056A",
+     "title": "COMPUTER AUGMENTED DESIGN TECHNIQUES I",
+     "department": "Science, Engineering and Technology"
+    },
+    {
+     "college": "Los Angeles Southwest College",
+     "code": "ENG GEN056B",
+     "title": "COMPUTER AUGMENTED DESIGN TECHNIQUES I",
+     "department": "Science, Engineering and Technology"
+    }
+   ]
+  },
+  {
+   "mid": "BUSI M1475",
+   "title": "Shorthand Speed Building and Transcription",
+   "group": "likely",
+   "filed_under": "Business",
+   "call": "move",
+   "subject": [
+    "Office Technologies"
+   ],
+   "confidence": 66,
+   "reason": "Shorthand and transcription for office work; could be court reporting",
+   "cobix": {
+    "call": "move",
+    "subject": "Office Technologies",
+    "confidence": 86
+   },
+   "courses": [
+    {
+     "college": "Southwestern College",
+     "code": "BUS 202",
+     "title": "SHORTHAND SPEED BUILDING AND TRANSCRIPTION",
+     "department": "Business"
+    },
+    {
+     "college": "Glendale Community College",
+     "code": "BUSOT 130",
+     "title": "SHORTHAND SPEED",
+     "department": "Business Office Technology"
+    }
+   ]
+  },
+  {
+   "mid": "COMM M9002",
+   "title": "Content Management Basics",
+   "group": "likely",
+   "filed_under": "Communication Studies",
+   "call": "move",
+   "subject": [
+    "Computer Information Systems"
+   ],
+   "confidence": 66,
+   "reason": "Building websites with content software",
+   "cobix": {
+    "call": "move",
+    "subject": "Computer Information Systems",
+    "confidence": 90
+   },
+   "courses": [
+    {
+     "college": "San Diego College of Continuing Education",
+     "code": "COMM 669",
+     "title": "Content Management Basics",
+     "department": "Communications"
+    },
+    {
+     "college": "San Diego College of Continuing Education Credit",
+     "code": "COMM 669",
+     "title": "Content Management Basics",
+     "department": "Communications"
+    }
+   ]
+  },
+  {
+   "mid": "ELEC M9060",
+   "title": "Detailing for Reinforcing Iron",
+   "group": "likely",
+   "filed_under": "Electricity",
+   "call": "move",
+   "subject": [
+    "Construction Technology"
+   ],
+   "confidence": 66,
+   "reason": "Reinforcing iron apprenticeship; the list has no ironworking subject",
+   "cobix": {
+    "call": "move",
+    "subject": "Construction Technology",
+    "confidence": 95
+   },
+   "courses": [
+    {
+     "college": "Cerritos College",
+     "code": "AED 40.53",
+     "title": "Detailing for Reinforcing Iron",
+     "department": "Adult Education"
+    },
+    {
+     "college": "Cerritos College",
+     "code": "AED 40.12",
+     "title": "I.W. Reinforcing Iron I",
+     "department": "Adult Education"
+    }
+   ]
+  },
+  {
+   "mid": "FCSH M9022",
+   "title": "Air Brush Your Creative Design",
+   "group": "likely",
+   "filed_under": "Family and Consumer Studies/ Home Economics",
+   "call": "move",
+   "subject": [
+    "Art"
+   ],
+   "confidence": 66,
+   "reason": "Airbrush; title only",
+   "cobix": {
+    "call": "move",
+    "subject": "Art",
+    "confidence": 86
+   },
+   "courses": [
+    {
+     "college": "North Orange Continuing Education",
+     "code": "CRAE 108",
+     "title": "AIR BRUSH YOUR CREATIVE DESIGN",
+     "department": "Creative Arts"
+    },
+    {
+     "college": "North Orange Continuing Education Credit",
+     "code": "CRAE 108",
+     "title": "AIR BRUSH YOUR CREATIVE DESIGN",
+     "department": "Creative Arts"
+    }
+   ]
+  },
+  {
+   "mid": "MULT M9026",
+   "title": "How to Use a Palm Os Pda",
+   "group": "likely",
+   "filed_under": "Multimedia",
+   "call": "move",
+   "subject": [
+    "Computer Information Systems"
+   ],
+   "confidence": 66,
+   "reason": "Using a handheld organizer; title only",
+   "cobix": {
+    "call": "move",
+    "subject": "Computer Information Systems",
+    "confidence": 82
+   },
+   "courses": [
+    {
+     "college": "North Orange Continuing Education",
+     "code": "DIG 125",
+     "title": "HOW TO USE A PALM OS PDA",
+     "department": "Digital"
+    },
+    {
+     "college": "North Orange Continuing Education Credit",
+     "code": "DIG 125",
+     "title": "HOW TO USE A PALM OS PDA",
+     "department": "Digital"
+    }
+   ]
+  },
+  {
+   "mid": "SOCI M1064",
+   "title": "Introduction to Research Methods",
+   "group": "likely",
+   "filed_under": "Sociology",
+   "call": "stay",
+   "subject": [
+    "Sociology"
+   ],
+   "confidence": 66,
+   "reason": "Social science research methods; six colleges, five departments",
+   "cobix": {
+    "call": "stay",
+    "subject": "Sociology",
+    "confidence": 82
+   },
+   "courses": [
+    {
+     "college": "College of Alameda",
+     "code": "SOC 120",
+     "title": "INTRODUCTION TO RESEARCH METHODS",
+     "department": "Sociology"
+    },
+    {
+     "college": "College of Marin",
+     "code": "BEHS 150",
+     "title": "Introduction to Research Methods",
+     "department": "Behavioral Science"
+    },
+    {
+     "college": "College of Marin",
+     "code": "ANTH 150",
+     "title": "Introduction to Research Methods",
+     "department": "Anthropology"
+    },
+    {
+     "college": "College of San Mateo",
+     "code": "PSYC 120",
+     "title": "Introduction to Research Methods",
+     "department": "Psychology"
+    },
+    {
+     "college": "Gavilan College",
+     "code": "POLS 32",
+     "title": "Introduction to Research Methods",
+     "department": "Political Science"
+    },
+    {
+     "college": "Golden West College",
+     "code": "SOC G200",
+     "title": "Introduction to Research Methods",
+     "department": "Sociology"
+    }
+   ]
+  },
+  {
+   "mid": "ANTH M1015",
+   "title": "Honors: Introduction to Native American Studies",
+   "group": "likely",
+   "filed_under": "Anthropology",
+   "call": "move",
+   "subject": [
+    "Native American/American Indian Studies"
+   ],
+   "confidence": 64,
+   "reason": "Titled and described as Native American studies; anthropology is the cross-listing",
+   "cobix": {
+    "call": "move",
+    "subject": "Native American/American Indian Studies",
+    "confidence": 94
+   },
+   "courses": [
+    {
+     "college": "Oxnard College",
+     "code": "ANTH R107H",
+     "title": "Honors: Introduction to Native American Studies",
+     "department": "Anthropology"
+    },
+    {
+     "college": "Oxnard College",
+     "code": "ETHS R107H",
+     "title": "Honors: Introduction to Native American Studies",
+     "department": "Ethnic Studies"
+    }
+   ]
+  },
+  {
+   "mid": "EDUC M9043",
+   "title": "Ocean Lifeguard Academy Orientation",
+   "group": "likely",
+   "filed_under": "Education",
+   "call": "move",
+   "subject": [
+    "Public Safety"
+   ],
+   "confidence": 64,
+   "reason": "Ocean lifeguard academy",
+   "cobix": {
+    "call": "move",
+    "subject": "Public Safety",
+    "confidence": 86
+   },
+   "courses": [
+    {
+     "college": "College of the Canyons",
+     "code": "NC.LFGD 001A",
+     "title": "Ocean Lifeguard Academy Orientation ",
+     "department": "Lifeguard Training"
+    },
+    {
+     "college": "College of the Canyons",
+     "code": "NC.LFGD 17",
+     "title": "Ocean Lifeguard Specialist Academy",
+     "department": "Lifeguard Training"
+    }
+   ]
+  },
+  {
+   "mid": "EDUC M9049",
+   "title": "Annual Ocean Lifeguard Recertification/Inservice - Professional",
+   "group": "likely",
+   "filed_under": "Education",
+   "call": "move",
+   "subject": [
+    "Public Safety"
+   ],
+   "confidence": 64,
+   "reason": "Ocean lifeguard recertification",
+   "cobix": {
+    "call": "move",
+    "subject": "Public Safety",
+    "confidence": 86
+   },
+   "courses": [
+    {
+     "college": "College of the Canyons",
+     "code": "NC.LFGD 5",
+     "title": "Annual Ocean Lifeguard Recertification/Inservice - Professional",
+     "department": "Lifeguard Training"
+    },
+    {
+     "college": "College of the Canyons",
+     "code": "NC.LFGD 006A",
+     "title": "Annual Ocean Lifeguard Recertification/Inservice – Recurrent",
+     "department": "Lifeguard Training"
+    }
+   ]
+  },
+  {
+   "mid": "HVAC M1082",
+   "title": "Sf 402 Advanced Drawing & Blueprint Reading",
+   "group": "likely",
+   "filed_under": "Air Conditioning, Refrigeration, Heating",
+   "call": "move",
+   "subject": [
+    "Steamfitting"
+   ],
+   "confidence": 64,
+   "reason": "Piping drawings; one course is the steamfitter track, one the plumber track",
+   "cobix": {
+    "call": "move",
+    "subject": "Steamfitting",
+    "confidence": 92
+   },
+   "courses": [
+    {
+     "college": "Foothill College",
+     "code": "APPT 138",
+     "title": "P-402 ADVANCED DRAWING & BLUEPRINT READING",
+     "department": "Apprenticeship: Pipe Trades"
+    },
+    {
+     "college": "Foothill College",
+     "code": "APPT 148",
+     "title": "SF 402 ADVANCED DRAWING & BLUEPRINT READING",
+     "department": "Apprenticeship: Pipe Trades"
+    }
+   ]
+  },
+  {
+   "mid": "CNSM M1020",
+   "title": "Steam Plant Operation 2",
+   "group": "likely",
+   "filed_under": "Construction Management",
+   "call": "move",
+   "subject": [
+    "Industrial Maintenance"
+   ],
+   "confidence": 62,
+   "reason": "Running steam plant equipment",
+   "cobix": {
+    "call": "move",
+    "subject": "Industrial Maintenance",
+    "confidence": 88
+   },
+   "courses": [
+    {
+     "college": "Los Angeles Trade Technical College",
+     "code": "OPMAINT 229",
+     "title": "Steam Plant Operation II",
+     "department": "Engineer-Operator/Maintenance"
+    },
+    {
+     "college": "Los Angeles Trade Technical College",
+     "code": "OPMAINT 229A",
+     "title": "STEAM PLANT OPERATION II",
+     "department": "Engineer-Operator/Maintenance"
+    }
+   ]
+  },
+  {
+   "mid": "COMM M1106",
+   "title": "Beg Cmptr Spch Lang/Cog Skills",
+   "group": "likely",
+   "filed_under": "Communication Studies",
+   "call": "move",
+   "subject": [
+    "Speech Language Pathology: Disabled Student Programs and Services"
+   ],
+   "confidence": 62,
+   "reason": "Computer practice for speech and thinking skills; title only",
+   "cobix": {
+    "call": "move",
+    "subject": "Speech Language Pathology: Disabled Student Programs and Services",
+    "confidence": 88
+   },
+   "courses": [
+    {
+     "college": "Grossmont College",
+     "code": "SPCH 108",
+     "title": "BEG CMPTR SPCH LANG/COG SKILLS",
+     "department": "Communication Studies"
+    },
+    {
+     "college": "Grossmont College",
+     "code": "SPCH 109",
+     "title": "INT CMPTR SPCH LANG/COG SKILLS",
+     "department": "Communication Studies"
+    }
+   ]
+  },
+  {
+   "mid": "ENGR M1065",
+   "title": "Intermediate Robotic Programming",
+   "group": "likely",
+   "filed_under": "Engineering",
+   "call": "move",
+   "subject": [
+    "Robotics"
+   ],
+   "confidence": 62,
+   "reason": "Half programs robots, half is robotic welding",
+   "cobix": {
+    "call": "move",
+    "subject": "Robotics",
+    "confidence": 92
+   },
+   "courses": [
+    {
+     "college": "Santa Ana College",
+     "code": "ENGR 157B",
+     "title": "Intermediate Robotic Programming",
+     "department": "Engineering"
+    },
+    {
+     "college": "Santa Ana College",
+     "code": "WELD 157B",
+     "title": "Intermediate Robotic Programming",
+     "department": "Welding"
+    },
+    {
+     "college": "Santa Ana College",
+     "code": "MNFG 157B",
+     "title": "Intermediate Robotic Programming",
+     "department": "Manufacturing Technology"
+    },
+    {
+     "college": "Santa Ana College",
+     "code": "ENGR 156B",
+     "title": "Intermediate Robotic Welding",
+     "department": "Engineering"
+    },
+    {
+     "college": "Santa Ana College",
+     "code": "MNFG 156B",
+     "title": "Intermediate Robotic Welding",
+     "department": "Manufacturing Technology"
+    },
+    {
+     "college": "College of the Canyons",
+     "code": "WELD 114B",
+     "title": "Intermediate Robotic Welding Automation",
+     "department": "Welding"
+    }
+   ]
+  },
+  {
+   "mid": "CARP M1008",
+   "title": "Standard First Aid",
+   "group": "likely",
+   "filed_under": "Carpentry",
+   "call": "move",
+   "subject": [
+    "Health"
+   ],
+   "confidence": 60,
+   "reason": "First aid, taught to several building trades",
+   "cobix": {
+    "call": "move",
+    "subject": "Health",
+    "confidence": 86
+   },
+   "courses": [
+    {
+     "college": "Chabot College",
+     "code": "APRO 9710",
+     "title": "Standard First Aid",
+     "department": "Apprenticeship: Roofing"
+    },
+    {
+     "college": "Norco College",
+     "code": "CRP 430A",
+     "title": "Standard First Aid",
+     "department": "Carpentry"
+    },
+    {
+     "college": "Santiago Canyon College",
+     "code": "ASV 40",
+     "title": "Standard First Aid",
+     "department": "Surveying - Apprenticeship"
+    },
+    {
+     "college": "Santiago Canyon College",
+     "code": "ACA 030A",
+     "title": "Standard First Aid",
+     "department": "Carpentry - Apprenticeship"
+    }
+   ]
+  },
+  {
+   "mid": "COUN M9008",
+   "title": "Ombudsmanship/Long-Term Care",
+   "group": "likely",
+   "filed_under": "Counseling",
+   "call": "move",
+   "subject": [
+    "Gerontology"
+   ],
+   "confidence": 60,
+   "reason": "Advocating for people in long-term care; title only",
+   "cobix": {
+    "call": "move",
+    "subject": "Gerontology",
+    "confidence": 82
+   },
+   "courses": [
+    {
+     "college": "San Diego College of Continuing Education",
+     "code": "PASV 557",
+     "title": "OMBUDSMANSHIP/LONG-TERM CARE",
+     "department": "Public Affairs and Services"
+    },
+    {
+     "college": "San Diego College of Continuing Education Credit",
+     "code": "PASV 557",
+     "title": "OMBUDSMANSHIP/LONG-TERM CARE",
+     "department": "Public Affairs and Services"
+    }
+   ]
+  },
+  {
+   "mid": "COUN M9017",
+   "title": "Community Mental Health Preparation 1",
+   "group": "likely",
+   "filed_under": "Counseling",
+   "call": "move",
+   "subject": [
+    "Counseling: Mental Health"
+   ],
+   "confidence": 60,
+   "reason": "Training for community mental health work",
+   "cobix": {
+    "call": "move",
+    "subject": "Counseling: Mental Health",
+    "confidence": 90
+   },
+   "courses": [
+    {
+     "college": "Ohlone College",
+     "code": "COUN 942",
+     "title": "Community Mental Health Preparation I",
+     "department": "Counseling"
+    },
+    {
+     "college": "Victor Valley College",
+     "code": "HLTH 105",
+     "title": "Community Mental Health Preparation I",
+     "department": "Health"
+    }
+   ]
+  },
+  {
+   "mid": "COUN M9018",
+   "title": "Community Mental Health Preparation 2",
+   "group": "likely",
+   "filed_under": "Counseling",
+   "call": "move",
+   "subject": [
+    "Counseling: Mental Health"
+   ],
+   "confidence": 60,
+   "reason": "Training for community mental health work",
+   "cobix": {
+    "call": "move",
+    "subject": "Counseling: Mental Health",
+    "confidence": 90
+   },
+   "courses": [
+    {
+     "college": "Ohlone College",
+     "code": "COUN 943",
+     "title": "Community Mental Health Preparation II",
+     "department": "Counseling"
+    },
+    {
+     "college": "Victor Valley College",
+     "code": "HLTH 106",
+     "title": "Community Mental Health Preparation II",
+     "department": "Health"
+    }
+   ]
+  },
+  {
+   "mid": "BUSI M9137",
+   "title": "Revitalize Your Tired Furnitur",
+   "group": "likely",
+   "filed_under": "Business",
+   "call": "move",
+   "subject": [
+    "Furniture Making"
+   ],
+   "confidence": 58,
+   "reason": "Refinishing furniture, by title only",
+   "cobix": {
+    "call": "move",
+    "subject": "Furniture Making",
+    "confidence": 78
+   },
+   "courses": [
+    {
+     "college": "North Orange Continuing Education",
+     "code": "BUSN 212",
+     "title": "REVITALIZE YOUR TIRED FURNITUR",
+     "department": "Business"
+    },
+    {
+     "college": "North Orange Continuing Education Credit",
+     "code": "BUSN 212",
+     "title": "REVITALIZE YOUR TIRED FURNITUR",
+     "department": "Business"
+    }
+   ]
+  },
+  {
+   "mid": "COMM M9022",
+   "title": "Virtual Reality",
+   "group": "likely",
+   "filed_under": "Communication Studies",
+   "call": "move",
+   "subject": [
+    "Multimedia"
+   ],
+   "confidence": 58,
+   "reason": "Virtual reality, by title only",
+   "cobix": {
+    "call": "move",
+    "subject": "Multimedia",
+    "confidence": 84
+   },
+   "courses": [
+    {
+     "college": "San Diego College of Continuing Education",
+     "code": "COMM 610",
+     "title": "VIRTUAL REALITY",
+     "department": "Communications"
+    },
+    {
+     "college": "San Diego College of Continuing Education Credit",
+     "code": "COMM 610",
+     "title": "VIRTUAL REALITY",
+     "department": "Communications"
+    }
+   ]
+  },
+  {
+   "mid": "ITIS M1136",
+   "title": "Digital Audio Production",
+   "group": "likely",
+   "filed_under": "Computer Information Systems",
+   "call": "move",
+   "subject": [
+    "Media Production"
+   ],
+   "confidence": 58,
+   "reason": "Audio production for several media",
+   "cobix": {
+    "call": "move",
+    "subject": "Media Production",
+    "confidence": 90
+   },
+   "courses": [
+    {
+     "college": "Coalinga College",
+     "code": "CIS 25",
+     "title": "Digital Audio Production",
+     "department": "Computer Information Systems"
+    }
+   ]
+  },
+  {
+   "mid": "BIOL M1007",
+   "title": "Marin County Agriculture",
+   "group": "likely",
+   "filed_under": "Biological Sciences",
+   "call": "move",
+   "subject": [
+    "Agriculture"
+   ],
+   "confidence": 57,
+   "reason": "County agriculture, taught by biology and environmental studies",
+   "cobix": {
+    "call": "move",
+    "subject": "Agriculture",
+    "confidence": 88
+   },
+   "courses": [
+    {
+     "college": "College of Marin",
+     "code": "ENVS 148",
+     "title": "Marin County Agriculture",
+     "department": "Environmental Science"
+    },
+    {
+     "college": "College of Marin",
+     "code": "BIOL 148",
+     "title": "Marin County Agriculture",
+     "department": "Biology"
+    }
+   ]
+  },
+  {
+   "mid": "MUSI M1081",
+   "title": "Thea 290 F",
+   "group": "likely",
+   "filed_under": "Music",
+   "call": "move",
+   "subject": [
+    "Drama/Theater Arts"
+   ],
+   "confidence": 56,
+   "reason": "Shell cross-listed in music and theater; the only description is theater's",
+   "cobix": {
+    "call": "move",
+    "subject": "Drama/Theater Arts",
+    "confidence": 95
+   },
+   "courses": [
+    {
+     "college": "Fullerton College",
+     "code": "MUS 290 F",
+     "title": "MUS 290 F",
+     "department": "Music"
+    },
+    {
+     "college": "Fullerton College",
+     "code": "THEA 290 F",
+     "title": "THEA 290 F",
+     "department": "Theatre Arts"
+    }
+   ]
+  },
+  {
+   "mid": "ITIS M1595",
+   "title": "Intermediate Robotics and Embedded System Design",
+   "group": "likely",
+   "filed_under": "Computer Information Systems",
+   "call": "move",
+   "subject": [
+    "Robotics"
+   ],
+   "confidence": 52,
+   "reason": "Robotics and embedded systems; computer science is also fair",
+   "cobix": {
+    "call": "move",
+    "subject": "Robotics",
+    "confidence": 90
+   },
+   "courses": [
+    {
+     "college": "Santa Monica College",
+     "code": "CS 25",
+     "title": "Embedded Systems",
+     "department": "Computer Science"
+    },
+    {
+     "college": "Mission College",
+     "code": "CIS 34",
+     "title": "Intermediate Robotics and Embedded System Design",
+     "department": "Computer Information Systems"
+    },
+    {
+     "college": "Mission College",
+     "code": "CIS 33",
+     "title": "Robotics and Embedded Systems",
+     "department": "Computer Information Systems"
+    },
+    {
+     "college": "Santiago Canyon College",
+     "code": "CMPR 257",
+     "title": "Applied Robotics and Embedded Programming",
+     "department": "Computer Science"
+    }
+   ]
+  },
+  {
+   "mid": "PUBS M9001",
+   "title": "Braille Transcribing: Advanced Symbols and Formatting Manuscripts",
+   "group": "likely",
+   "filed_under": "Public Safety",
+   "call": "move",
+   "subject": [
+    "Disabled Student Programs and Services: Noncredit"
+   ],
+   "confidence": 42,
+   "reason": "Braille transcribing; no subject on the list fits well",
+   "cobix": {
+    "call": "move",
+    "subject": "Disabled Student Programs and Services: Noncredit",
+    "confidence": 84
+   },
+   "courses": [
+    {
+     "college": "North Orange Continuing Education",
+     "code": "ENCO 539",
+     "title": "Braille Transcribing: Advanced Symbols and Formatting Manuscripts",
+     "department": "English/Communications"
+    },
+    {
+     "college": "North Orange Continuing Education Credit",
+     "code": "ENCO 539",
+     "title": "Braille Transcribing: Advanced Symbols and Formatting Manuscripts",
+     "department": "English/Communications"
+    }
+   ]
+  },
+  {
+   "mid": "PUBS M9002",
+   "title": "Braille Transcribing: Basic Rules",
+   "group": "likely",
+   "filed_under": "Public Safety",
+   "call": "move",
+   "subject": [
+    "Disabled Student Programs and Services: Noncredit"
+   ],
+   "confidence": 42,
+   "reason": "Braille transcribing; no subject on the list fits well",
+   "cobix": {
+    "call": "move",
+    "subject": "Disabled Student Programs and Services: Noncredit",
+    "confidence": 84
+   },
+   "courses": [
+    {
+     "college": "North Orange Continuing Education",
+     "code": "ENCO 535",
+     "title": "Braille Transcribing: Basic Rules",
+     "department": "English/Communications"
+    },
+    {
+     "college": "North Orange Continuing Education Credit",
+     "code": "ENCO 535",
+     "title": "Braille Transcribing: Basic Rules",
+     "department": "English/Communications"
+    }
+   ]
+  },
+  {
+   "mid": "PUBS M9003",
+   "title": "Braille Transcribing - Formatting Contracted Unified English Braille",
+   "group": "likely",
+   "filed_under": "Public Safety",
+   "call": "move",
+   "subject": [
+    "Disabled Student Programs and Services: Noncredit"
+   ],
+   "confidence": 42,
+   "reason": "Braille transcribing; no subject on the list fits well",
+   "cobix": {
+    "call": "move",
+    "subject": "Disabled Student Programs and Services: Noncredit",
+    "confidence": 84
+   },
+   "courses": [
+    {
+     "college": "North Orange Continuing Education",
+     "code": "ENCO 201",
+     "title": "Braille Transcribing - Formatting Contracted Unified English Braille",
+     "department": "English/Communications"
+    },
+    {
+     "college": "North Orange Continuing Education Credit",
+     "code": "ENCO 201",
+     "title": "Braille Transcribing - Formatting Contracted Unified English Braille",
+     "department": "English/Communications"
+    },
+    {
+     "college": "North Orange Continuing Education",
+     "code": "ENCO 200",
+     "title": "Braille Transcribing - Reading & Writing Uncontracted and Contracted",
+     "department": "English/Communications"
+    },
+    {
+     "college": "North Orange Continuing Education Credit",
+     "code": "ENCO 200",
+     "title": "Braille Transcribing - Reading & Writing Uncontracted and Contracted",
+     "department": "English/Communications"
+    }
+   ]
+  },
+  {
+   "mid": "PUBS M9005",
+   "title": "Braille Transcribing: Reading and Writing Contractions",
+   "group": "likely",
+   "filed_under": "Public Safety",
+   "call": "move",
+   "subject": [
+    "Disabled Student Programs and Services: Noncredit"
+   ],
+   "confidence": 42,
+   "reason": "Braille transcribing; no subject on the list fits well",
+   "cobix": {
+    "call": "move",
+    "subject": "Disabled Student Programs and Services: Noncredit",
+    "confidence": 84
+   },
+   "courses": [
+    {
+     "college": "North Orange Continuing Education",
+     "code": "ENCO 537",
+     "title": "Braille Transcribing: Reading and Writing Contractions",
+     "department": "English/Communications"
+    },
+    {
+     "college": "North Orange Continuing Education Credit",
+     "code": "ENCO 537",
+     "title": "Braille Transcribing: Reading and Writing Contractions",
+     "department": "English/Communications"
+    }
+   ]
+  },
+  {
+   "mid": "PSYC M1119",
+   "title": "Special Populations",
+   "group": "split",
+   "filed_under": "Psychology",
+   "call": "split",
+   "subject": [
+    "Psychology",
+    "Emergency Medical Technologies",
+    "Dental Technology",
+    "Kinesiology",
+    "Licensed Vocational Nursing",
+    "Physical Therapy Assisting"
+   ],
+   "confidence": 93,
+   "reason": "Joined by the words Special Populations across six fields",
+   "cobix": {
+    "call": "split",
+    "subject": "Emergency Medical Technologies / Psychology",
+    "confidence": 95
+   },
+   "courses": [
+    {
+     "college": "Coastline Community College",
+     "code": "EMGT C150",
+     "title": "Special Populations",
+     "department": "Emergency Management"
+    },
+    {
+     "college": "College of the Desert",
+     "code": "EMTP 98",
+     "title": "Special Populations",
+     "department": "Emergency Medical Technician Paramedics"
+    },
+    {
+     "college": "Mission College",
+     "code": "PSY 21",
+     "title": "Special Populations",
+     "department": "Psychology"
+    },
+    {
+     "college": "Mission College",
+     "code": "PSY 821",
+     "title": "Special Populations",
+     "department": "Psychology"
+    },
+    {
+     "college": "Moreno Valley College",
+     "code": "EMS 81",
+     "title": "Special Populations",
+     "department": "Emergency Medical Services"
+    },
+    {
+     "college": "Foothill College",
+     "code": "D A 63",
+     "title": "SPECIAL PATIENT POPULATIONS",
+     "department": "Dental Assisting"
+    },
+    {
+     "college": "Glendale Community College",
+     "code": "EMS 246",
+     "title": "Diverse Patient Populations",
+     "department": "Emergency Medical Services"
+    },
+    {
+     "college": "Antelope Valley College",
+     "code": "EMT 129",
+     "title": "EMS Operations and Special Populations",
+     "department": "Emergency Medical Technology"
+    },
+    {
+     "college": "City College of San Francisco",
+     "code": "EMTP 129",
+     "title": "Special Populations, EMS Ops",
+     "department": "Paramedic Training"
+    },
+    {
+     "college": "East Los Angeles College",
+     "code": "KIN MAJ 122",
+     "title": "Health and Physical Activity in Diverse Populations",
+     "department": "Kinesiology Major"
+    },
+    {
+     "college": "Rio Hondo College",
+     "code": "KIN 146",
+     "title": "Training Principles for Special Populations",
+     "department": "Kinesiology Theory"
+    },
+    {
+     "college": "College of the Desert",
+     "code": "NVN 30",
+     "title": "Vocational Nursing Care of Clients in Special Populations",
+     "department": "Nursing, Vocational"
+    },
+    {
+     "college": "College of the Canyons",
+     "code": "PTA 244",
+     "title": "Physical Therapy for Special Populations",
+     "department": "Physical Therapist Assistant"
+    }
+   ]
+  },
+  {
+   "mid": "CDEV M9029",
+   "title": "Observation Made Easy",
+   "group": "split",
+   "filed_under": "Child Development/Early Childhood Education",
+   "call": "split",
+   "subject": [
+    "Child Development/Early Childhood Education",
+    "Art",
+    "Culinary Arts/Food Technology"
+   ],
+   "confidence": 92,
+   "reason": "Joined by the words Made Easy: child observation, cartooning and cooking",
+   "cobix": {
+    "call": "stay",
+    "subject": "Child Development/Early Childhood Education",
+    "confidence": 82
+   },
+   "courses": [
+    {
+     "college": "Allan Hancock College",
+     "code": "ELDV 7313",
+     "title": "Observation Made Easy",
+     "department": "English Language Development Vocational (NC)"
+    },
+    {
+     "college": "Allan Hancock College",
+     "code": "ECSN 7313",
+     "title": "Observation Made Easy",
+     "department": "Early Childhood Studies (NC)"
+    },
+    {
+     "college": "North Orange Continuing Education",
+     "code": "ARTC 137",
+     "title": "CARICATURING MADE EASY",
+     "department": "Arts & Crafts"
+    },
+    {
+     "college": "North Orange Continuing Education Credit",
+     "code": "ARTC 137",
+     "title": "CARICATURING MADE EASY",
+     "department": "Arts & Crafts"
+    },
+    {
+     "college": "North Orange Continuing Education",
+     "code": "ARTC 136",
+     "title": "CARTOONING MADE EASY",
+     "department": "Arts & Crafts"
+    },
+    {
+     "college": "North Orange Continuing Education Credit",
+     "code": "ARTC 136",
+     "title": "CARTOONING MADE EASY",
+     "department": "Arts & Crafts"
+    },
+    {
+     "college": "North Orange Continuing Education Credit",
+     "code": "FN 614",
+     "title": "BASICS: SUSHI MADE EASY",
+     "department": "Cooking"
+    },
+    {
+     "college": "North Orange Continuing Education Credit",
+     "code": "FN 582",
+     "title": "COOKING MADE EASY",
+     "department": "Cooking"
+    },
+    {
+     "college": "North Orange Continuing Education Credit",
+     "code": "FN 564",
+     "title": "FRENCH PASTRY MADE EASY",
+     "department": "Cooking"
+    }
+   ]
+  },
+  {
+   "mid": "RSPT M1064",
+   "title": "Evidence-Based Practice in Occupational Therapy Interventions",
+   "group": "split",
+   "filed_under": "Respiratory Technologies",
+   "call": "split",
+   "subject": [
+    "Occupational Therapy Assisting",
+    "Physical Therapy Assisting",
+    "Respiratory Technologies"
+   ],
+   "confidence": 92,
+   "reason": "Joined by the words Evidence Based across three fields",
+   "cobix": {
+    "call": "move",
+    "subject": "Occupational Therapy Assisting",
+    "confidence": 88
+   },
+   "courses": [
+    {
+     "college": "College of the Canyons",
+     "code": "OTA 212",
+     "title": "Evidence-Based Practice in Occupational Therapy Interventions",
+     "department": "Occupational Therapy Assistant"
+    },
+    {
+     "college": "Grossmont College",
+     "code": "OTA 205",
+     "title": "Evidence Based Practice",
+     "department": "Occupational Therapy Assistant"
+    },
+    {
+     "college": "College of the Canyons",
+     "code": "PTA 130",
+     "title": "Evidence-Based Physical Therapy",
+     "department": "Physical Therapist Assistant"
+    },
+    {
+     "college": "Los Angeles Valley College",
+     "code": "RESP TH 350",
+     "title": "Evidence Based Critical Care Research in Respiratory Therapy",
+     "department": "Therapy"
+    },
+    {
+     "college": "El Camino College",
+     "code": "BSRC 377",
+     "title": "Respiratory Care Management Using Evidence Based Medicine",
+     "department": "Bachelor's Degree in Respiratory Care"
+    },
+    {
+     "college": "El Camino College",
+     "code": "BSRC 371",
+     "title": "Principles of Evidence Based Medicine",
+     "department": "Bachelor's Degree in Respiratory Care"
+    }
+   ]
+  },
+  {
+   "mid": "ETHS M1016",
+   "title": "Asian American History to 1945",
+   "group": "split",
+   "filed_under": "Ethnic Studies",
+   "call": "split",
+   "subject": [
+    "Asian American Studies",
+    "History"
+   ],
+   "confidence": 90,
+   "reason": "Five are Asian American history; two are general U.S. history since 1945",
+   "cobix": {
+    "call": "move",
+    "subject": "Asian American Studies",
+    "confidence": 92
+   },
+   "courses": [
+    {
+     "college": "College of Alameda",
+     "code": "ASAME 045A",
+     "title": "Asian American History to 1945",
+     "department": "Asian & Asian-American Studies"
+    },
+    {
+     "college": "Merritt College",
+     "code": "ASAME 045A",
+     "title": "Asian-American History to 1945",
+     "department": "Asian & Asian American Studies"
+    },
+    {
+     "college": "Chabot College",
+     "code": "ES 42",
+     "title": "Asian American History: 18th Century to 1945",
+     "department": "Ethnic Studies"
+    },
+    {
+     "college": "Chabot College",
+     "code": "HIS 42",
+     "title": "Asian American History: 18th Century to 1945",
+     "department": "History"
+    },
+    {
+     "college": "Sierra College",
+     "code": "HIST 0008A",
+     "title": "Asian American History: 18th Century to 1945",
+     "department": "History"
+    },
+    {
+     "college": "Ohlone College",
+     "code": "HIST 118",
+     "title": "Contemporary American History: 1945 - Present",
+     "department": "History"
+    },
+    {
+     "college": "Chaffey College",
+     "code": "HIST 20",
+     "title": "History of the United States from 1945-Present",
+     "department": "History"
+    }
+   ]
+  },
+  {
+   "mid": "SOCS M1072",
+   "title": "Political Science Indep Study",
+   "group": "split",
+   "filed_under": "Social Science",
+   "call": "split",
+   "subject": [
+    "Ethnic Studies",
+    "Political Science",
+    "Interdisciplinary Studies",
+    "Earth Science"
+   ],
+   "confidence": 90,
+   "reason": "Independent study shells in four subjects",
+   "cobix": {
+    "call": "move",
+    "subject": "Political Science",
+    "confidence": 95
+   },
+   "courses": [
+    {
+     "college": "Santa Barbara City College",
+     "code": "ETHS 299",
+     "title": "Indep Study In Ethnic Studies",
+     "department": "American Ethnic Studies"
+    },
+    {
+     "college": "Fullerton College",
+     "code": "F POSC299",
+     "title": "Political Science Indep Study",
+     "department": null
+    },
+    {
+     "college": "Santa Barbara City College",
+     "code": "GLST 299",
+     "title": "Indep Study In Global Studies",
+     "department": "Global Studies"
+    },
+    {
+     "college": "Santa Monica College",
+     "code": "ERTHSC 88C",
+     "title": "INDEP STUDY",
+     "department": "Earth Science"
+    }
+   ]
+  },
+  {
+   "mid": "CHEM M1089",
+   "title": "Problem Solving and Technology for Physics 143",
+   "group": "split",
+   "filed_under": "Chemistry",
+   "call": "split",
+   "subject": [
+    "Chemistry",
+    "Physics/Astronomy"
+   ],
+   "confidence": 89,
+   "reason": "Two support chemistry; Modesto's supports physics",
+   "cobix": {
+    "call": "stay",
+    "subject": "Chemistry",
+    "confidence": 92
+   },
+   "courses": [
+    {
+     "college": "Modesto Junior College",
+     "code": "CHEM 133",
+     "title": "Problem Solving Skills for CHEM 143",
+     "department": "Chemistry"
+    },
+    {
+     "college": "Laney College",
+     "code": "CHEM 201A",
+     "title": "Problem Solving for CHEM 1A",
+     "department": "Chemistry"
+    },
+    {
+     "college": "Modesto Junior College",
+     "code": "PHYS 153",
+     "title": "Problem Solving and Technology for Physics 143",
+     "department": "Physics"
+    }
+   ]
+  },
+  {
+   "mid": "ETHS M1012",
+   "title": "Honors Chicano History to 1877",
+   "group": "split",
+   "filed_under": "Ethnic Studies",
+   "call": "split",
+   "subject": [
+    "Chicano Studies",
+    "African American Studies",
+    "History"
+   ],
+   "confidence": 89,
+   "reason": "Chicano history, African American history and one general U.S. history course",
+   "cobix": {
+    "call": "move",
+    "subject": "Chicano Studies",
+    "confidence": 82
+   },
+   "courses": [
+    {
+     "college": "Cabrillo College",
+     "code": "HIST 21AH",
+     "title": "Honors Chicano History to 1877",
+     "department": "History"
+    },
+    {
+     "college": "Cabrillo College",
+     "code": "ETHN 21AH",
+     "title": "Honors Chicano History to 1877",
+     "department": "Ethnic Studies"
+    },
+    {
+     "college": "Antelope Valley College",
+     "code": "HIST 110H",
+     "title": "African-American History, 1450-1877 Honors",
+     "department": "History"
+    },
+    {
+     "college": "Long Beach City College",
+     "code": "HIST 27BH",
+     "title": "Honors African American History fro 1877",
+     "department": "History"
+    },
+    {
+     "college": "Long Beach City College",
+     "code": "HIST 27AH",
+     "title": "Honors African American History to 1877",
+     "department": "History"
+    },
+    {
+     "college": "Antelope Valley College",
+     "code": "HIST 111H",
+     "title": "African-American History, 1877-Present Honors",
+     "department": "History"
+    },
+    {
+     "college": "Cerro Coso Community College",
+     "code": "HIST C132H",
+     "title": "History of the U.S. from 1877 to Present Honors",
+     "department": "History"
+    }
+   ]
+  },
+  {
+   "mid": "HTEC M1015",
+   "title": "Medical Asepsis and Surgical Procedures",
+   "group": "split",
+   "filed_under": "Health Care Ancillaries",
+   "call": "split",
+   "subject": [
+    "Health Care Ancillaries",
+    "Nursing"
+   ],
+   "confidence": 89,
+   "reason": "Four are medical assisting; two are nursing",
+   "cobix": {
+    "call": "stay",
+    "subject": "Health Care Ancillaries",
+    "confidence": 88
+   },
+   "courses": [
+    {
+     "college": "Saddleback College",
+     "code": "MA 213B",
+     "title": "MEDICAL ASEPSIS AND SURGICAL PROCEDURES",
+     "department": "Medical Assisting"
+    },
+    {
+     "college": "Saddleback College",
+     "code": "MA 413NC",
+     "title": "MEDICAL ASEPSIS AND SURGICAL PROCEDURES",
+     "department": "Medical Assisting"
+    },
+    {
+     "college": "San Jose City College",
+     "code": "Medical Assisting (MA) 22",
+     "title": "Medical Asepsis and Surgical Procedures",
+     "department": "Medical Assisting"
+    },
+    {
+     "college": "Sierra College",
+     "code": "ALH 7",
+     "title": "Medical Asepsis and Surgical Procedures",
+     "department": "Allied Health"
+    },
+    {
+     "college": "Mt. San Antonio College",
+     "code": "NURS 7",
+     "title": "Medical-Surgical Nursing: Nutrition, Elimination, Surgical Asepis",
+     "department": "Nursing"
+    },
+    {
+     "college": "Mt. San Antonio College",
+     "code": "NURS 206",
+     "title": "Medical-Surgical Nursing: Nutrition/Elimination/ Surgical Asepsis",
+     "department": "Nursing"
+    }
+   ]
+  },
+  {
+   "mid": "ASTR M1051",
+   "title": "Field Exploration: California Coastal Mountains",
+   "group": "split",
+   "filed_under": "Astronomy",
+   "call": "split",
+   "subject": [
+    "Astronomy",
+    "Earth Science"
+   ],
+   "confidence": 88,
+   "reason": "Cabrillo's is astronomy; Grossmont's is coastal geology",
+   "cobix": {
+    "call": "move",
+    "subject": "Earth Science",
+    "confidence": 90
+   },
+   "courses": [
+    {
+     "college": "Cabrillo College",
+     "code": "ASTRO 25",
+     "title": "Field Astronomy in the California Mountains",
+     "department": "Astronomy"
+    },
+    {
+     "college": "Grossmont College",
+     "code": "GEOL 175",
+     "title": "Field Exploration: California Coastal Mountains",
+     "department": "Geology"
+    }
+   ]
+  },
+  {
+   "mid": "DIES M1029",
+   "title": "Construction Systems - Introduction to Low Voltage Building Systems 1",
+   "group": "split",
+   "filed_under": "Diesel Mechanics",
+   "call": "split",
+   "subject": [
+    "Diesel Mechanics",
+    "Automotive Technology",
+    "Electricity"
+   ],
+   "confidence": 88,
+   "reason": "High voltage vehicles mixed with low voltage building wiring",
+   "cobix": {
+    "call": "move",
+    "subject": "Electricity",
+    "confidence": 86
+   },
+   "courses": [
+    {
+     "college": "Rio Hondo College",
+     "code": "AUTO 158",
+     "title": "Automotive High Voltage Safety",
+     "department": "Automotive Technology"
+    },
+    {
+     "college": "San Diego City College",
+     "code": "CONS 70A",
+     "title": "Construction Systems - Introduction to Low Voltage Building Systems I",
+     "department": "Construction"
+    },
+    {
+     "college": "American River College",
+     "code": "DCDT 108",
+     "title": "Hybrid Diesel High Voltage Systems",
+     "department": "Diesel/Clean Diesel Technology"
+    },
+    {
+     "college": "Santa Ana College",
+     "code": "DETT 168",
+     "title": "High Voltage and Electrical Systems",
+     "department": "Diesel Electric Transportation Technology"
+    },
+    {
+     "college": "Santa Ana College",
+     "code": "DSL 214",
+     "title": "Fuel Cell High Voltage Systems",
+     "department": "Diesel"
+    },
+    {
+     "college": "Imperial Valley College",
+     "code": "EWIR 90",
+     "title": "Low Voltage Systems",
+     "department": "Electrical Wiring"
+    },
+    {
+     "college": "Long Beach City College",
+     "code": "ELECT 256",
+     "title": "High Voltage Safety Awareness",
+     "department": "Electricity"
+    },
+    {
+     "college": "San Jose City College",
+     "code": "Electrician (ELECT) 155",
+     "title": "Low Voltage Specialty Systems",
+     "department": "Electrician"
+    },
+    {
+     "college": "Los Angeles Trade Technical College",
+     "code": "ECONMT 197",
+     "title": "LOW VOLTAGE ELECTRICAL PRACTICES",
+     "department": "Electrical Construction and Maintenance"
+    },
+    {
+     "college": "Palomar College",
+     "code": "ZEVTEC 225",
+     "title": "TROUBLESHOOTING & REPAIR OF HIGH-VOLTAGE SYSTEMS",
+     "department": "Zero Emissions Vehicle Technology"
+    }
+   ]
+  },
+  {
+   "mid": "ENGR M1089",
+   "title": "Medical Gas and Vacuum Systems",
+   "group": "split",
+   "filed_under": "Engineering",
+   "call": "split",
+   "subject": [
+    "Engineering",
+    "Plumbing"
+   ],
+   "confidence": 88,
+   "reason": "One is laboratory vacuum theory, one is medical gas piping",
+   "cobix": {
+    "call": "move",
+    "subject": "Plumbing",
+    "confidence": 96
+   },
+   "courses": [
+    {
+     "college": "Foothill College",
+     "code": "ENGR 061B",
+     "title": "VACUUM SYSTEMS",
+     "department": "Engineering"
+    },
+    {
+     "college": "American River College",
+     "code": "PLUMB 168",
+     "title": "Medical Gas and Vacuum Systems",
+     "department": "Apprenticeship – Plumbing"
+    }
+   ]
+  },
+  {
+   "mid": "HTEC M1072",
+   "title": "Physical Examination Procedures",
+   "group": "split",
+   "filed_under": "Health Care Ancillaries",
+   "call": "split",
+   "subject": [
+    "Health Care Ancillaries",
+    "Respiratory Technologies"
+   ],
+   "confidence": 88,
+   "reason": "Three are medical assisting; one is respiratory care",
+   "cobix": {
+    "call": "stay",
+    "subject": "Health Care Ancillaries",
+    "confidence": 90
+   },
+   "courses": [
+    {
+     "college": "Saddleback College",
+     "code": "MA 211B",
+     "title": "PHYSICAL-EXAMINATION PROCEDURES",
+     "department": "Medical Assisting"
+    },
+    {
+     "college": "Saddleback College",
+     "code": "MA 411NC",
+     "title": "PHYSICAL EXAMINATION PROCEDURES",
+     "department": "Medical Assisting"
+    },
+    {
+     "college": "San Jose City College",
+     "code": "Medical Assisting (MA) 20",
+     "title": "Physical Examination Procedures",
+     "department": "Medical Assisting"
+    },
+    {
+     "college": "El Camino College",
+     "code": "RC 296",
+     "title": "Physical Examination in Advanced Respiratory Care",
+     "department": "Respiratory Care"
+    }
+   ]
+  },
+  {
+   "mid": "HLTH M1219",
+   "title": "Integrative Study in Radiography",
+   "group": "split",
+   "filed_under": "Health",
+   "call": "split",
+   "subject": [
+    "Diagnostic Medical Technology",
+    "Radiological Technology"
+   ],
+   "confidence": 87,
+   "reason": "One is ultrasound, one is X-ray",
+   "cobix": {
+    "call": "move",
+    "subject": "Diagnostic Medical Technology",
+    "confidence": 92
+   },
+   "courses": [
+    {
+     "college": "Merced College",
+     "code": "SONO 45A",
+     "title": "Integrative Study in Sonography",
+     "department": "Sonography, Diagnostic Medical"
+    },
+    {
+     "college": "Merced College",
+     "code": "RADT 18A",
+     "title": "Integrative Study in Radiography",
+     "department": "Radiologic Technology, Diagnostic"
+    }
+   ]
+  },
+  {
+   "mid": "AUTO M1304",
+   "title": "IS: Construct Tech",
+   "group": "split",
+   "filed_under": "Automotive Technology",
+   "call": "split",
+   "subject": [
+    "Automotive Technology",
+    "Construction Technology"
+   ],
+   "confidence": 86,
+   "reason": "Two independent study shells in two trades",
+   "cobix": {
+    "call": "move",
+    "subject": "Construction Technology",
+    "confidence": 95
+   },
+   "courses": [
+    {
+     "college": "Cuesta College",
+     "code": "ATCH 147",
+     "title": "IS: Auto Tech",
+     "department": "Automotive Technology"
+    },
+    {
+     "college": "Cuesta College",
+     "code": "CTCH 247",
+     "title": "IS: Construct Tech",
+     "department": "Construction Technology"
+    }
+   ]
+  },
+  {
+   "mid": "BIOL M1268",
+   "title": "Dental Anatomy and Vital Signs",
+   "group": "split",
+   "filed_under": "Biological Sciences",
+   "call": "split",
+   "subject": [
+    "Dental Technology",
+    "Health Care Ancillaries"
+   ],
+   "confidence": 86,
+   "reason": "One is dental anatomy, one is CPR and vital signs",
+   "cobix": {
+    "call": "move",
+    "subject": "Dental Technology",
+    "confidence": 92
+   },
+   "courses": [
+    {
+     "college": "San Jose City College",
+     "code": "Dental Assisting (DENT) 151",
+     "title": "Dental Anatomy and Vital Signs",
+     "department": "Dental Assisting"
+    },
+    {
+     "college": "Long Beach City College",
+     "code": "AH 285",
+     "title": "Health Care CPR & Vital Signs",
+     "department": "Allied Health"
+    }
+   ]
+  },
+  {
+   "mid": "HLTH M1113",
+   "title": "Orthopedic Exercise and Rehabilitation",
+   "group": "split",
+   "filed_under": "Health",
+   "call": "split",
+   "subject": [
+    "Physical Therapy Assisting",
+    "Occupational Therapy Assisting"
+   ],
+   "confidence": 85,
+   "reason": "Three are physical therapy; Grossmont's is occupational therapy",
+   "cobix": {
+    "call": "move",
+    "subject": "Physical Therapy Assisting",
+    "confidence": 97
+   },
+   "courses": [
+    {
+     "college": "San Diego Mesa College",
+     "code": "PHYR 275",
+     "title": "Orthopedic Exercise and Rehabilitation",
+     "department": "Physical Therapist Assistant"
+    },
+    {
+     "college": "San Diego Mesa College",
+     "code": "PHYR 276",
+     "title": "Orthopedic Exercise and Rehabilitation",
+     "department": "Physical Therapist Assistant"
+    },
+    {
+     "college": "Grossmont College",
+     "code": "OTA 135",
+     "title": "Occupational Therapy Skills in Physical Rehabilitation, Orthopedic, and Medical Intervention",
+     "department": "Occupational Therapy Assistant"
+    },
+    {
+     "college": "College of the Canyons",
+     "code": "PTA 220",
+     "title": "Orthopedic Rehabilitation",
+     "department": "Physical Therapist Assistant"
+    }
+   ]
+  },
+  {
+   "mid": "AVIA M1045",
+   "title": "Remote Pilot Ground School",
+   "group": "split",
+   "filed_under": "Aviation",
+   "call": "split",
+   "subject": [
+    "Uncrewed Aircraft System (UAS) Technology",
+    "Aviation"
+   ],
+   "confidence": 82,
+   "reason": "Eleven are drone pilot courses; Reedley 101 and one primary pilot course are airplane ground school",
+   "cobix": {
+    "call": "move",
+    "subject": "Uncrewed Aircraft System (UAS) Technology",
+    "confidence": 98
+   },
+   "courses": [
+    {
+     "college": "Sacramento City College",
+     "code": "FLTEC 206",
+     "title": "Remote Pilot Ground School",
+     "department": "Flight Technology"
+    },
+    {
+     "college": "San Diego Miramar College",
+     "code": "AVIA 161",
+     "title": "Remote Pilot Ground School",
+     "department": "Aviation"
+    },
+    {
+     "college": "Southwestern College",
+     "code": "GEOG 107",
+     "title": "Remote Pilot Ground School",
+     "department": "Geography"
+    },
+    {
+     "college": "Southwestern College",
+     "code": "AERO 107",
+     "title": "Remote Pilot Ground School",
+     "department": "Aeronautics"
+    },
+    {
+     "college": "Southwestern College",
+     "code": "NC 327",
+     "title": "Remote Pilot Ground School",
+     "department": "Noncredit"
+    },
+    {
+     "college": "Reedley College",
+     "code": "FLGHT 104",
+     "title": "Remote Pilot Ground School for small Unmanned Aircraft Systems (sUAS)",
+     "department": "Flight Science"
+    },
+    {
+     "college": "Reedley College",
+     "code": "FLGHT 304",
+     "title": "Remote Pilot Ground School for small Unmanned Aircraft Systems (sUAS)",
+     "department": "Flight Science"
+    },
+    {
+     "college": "Reedley College",
+     "code": "FLGHT 101",
+     "title": "Private Pilot 1 Ground School",
+     "department": "Flight Science"
+    },
+    {
+     "college": "Mt. San Antonio College",
+     "code": "AERO 160",
+     "title": "Unmanned Aircraft Systems Basic",
+     "department": "Aeronautics"
+    },
+    {
+     "college": "Sacramento City College",
+     "code": "FLTEC 303",
+     "title": "Remote Pilot - Small Unmanned Aircraft Systems",
+     "department": "Flight Technology"
+    },
+    {
+     "college": "Sacramento City College",
+     "code": "FLTEC 305",
+     "title": "Remote Pilot Flight Operations",
+     "department": "Flight Technology"
+    },
+    {
+     "college": "Sacramento City College",
+     "code": "FLTEC 208",
+     "title": "Remote Pilot Flight School",
+     "department": "Flight Technology"
+    },
+    {
+     "college": "Mt. San Antonio College",
+     "code": "AERO 100",
+     "title": "Primary Pilot Ground School",
+     "department": "Aeronautics"
+    }
+   ]
+  },
+  {
+   "mid": "CHEM M1093",
+   "title": "Ieat: Survey Course of Culinary Arts in the Food Sciences",
+   "group": "split",
+   "filed_under": "Chemistry",
+   "call": "split",
+   "subject": [
+    "Chemistry",
+    "Culinary Arts/Food Technology"
+   ],
+   "confidence": 82,
+   "reason": "One is food chemistry, one is cooking",
+   "cobix": {
+    "call": "move",
+    "subject": "Culinary Arts/Food Technology",
+    "confidence": 90
+   },
+   "courses": [
+    {
+     "college": "Laney College",
+     "code": "CHEM 274",
+     "title": "iEat: Survey Course of Chemistry in the Food Sciences",
+     "department": "Chemistry"
+    },
+    {
+     "college": "Laney College",
+     "code": "CULIN 271",
+     "title": "iEat: Survey Course of Culinary Arts in the Food Sciences",
+     "department": "Culinary Arts"
+    }
+   ]
+  },
+  {
+   "mid": "DANC M1174",
+   "title": "Stage Costuming for Dance",
+   "group": "split",
+   "filed_under": "Dance",
+   "call": "split",
+   "subject": [
+    "Dance",
+    "Stagecraft"
+   ],
+   "confidence": 82,
+   "reason": "San Diego's is costuming for dance; the other four are theater costuming",
+   "cobix": {
+    "call": "stay",
+    "subject": "Dance",
+    "confidence": 80
+   },
+   "courses": [
+    {
+     "college": "San Diego City College",
+     "code": "DANC 271A",
+     "title": "Stage Costuming for Dance",
+     "department": "Dance"
+    },
+    {
+     "college": "San Diego Mesa College",
+     "code": "DANC 271A",
+     "title": "Stage Costuming for Dance",
+     "department": "Dance"
+    },
+    {
+     "college": "Cerritos College",
+     "code": "TH 221A",
+     "title": "Advanced Costuming for the Stage",
+     "department": "Theatre Arts"
+    },
+    {
+     "college": "Santa Rosa Junior College",
+     "code": "THAR 121.1",
+     "title": "Stage Costuming: Introduction to Historical Draping",
+     "department": "Theatre Arts"
+    },
+    {
+     "college": "Santa Rosa Junior College",
+     "code": "THAR 121.2",
+     "title": "Stage Costuming: Introduction to Millinery",
+     "department": "Theatre Arts"
+    },
+    {
+     "college": "Santa Rosa Junior College",
+     "code": "THAR 121.4",
+     "title": "Stage Costuming: Tailoring Techniques",
+     "department": "Theatre Arts"
+    }
+   ]
+  },
+  {
+   "mid": "HEIT M1053",
+   "title": "EMS Leadership and Continuous Quality Improvement",
+   "group": "split",
+   "filed_under": "Health Information Technology",
+   "call": "split",
+   "subject": [
+    "Emergency Medical Technologies",
+    "Health Information Technology",
+    "Respiratory Technologies"
+   ],
+   "confidence": 82,
+   "reason": "Joined by quality improvement across three health fields",
+   "cobix": {
+    "call": "stay",
+    "subject": "Health Information Technology",
+    "confidence": 70
+   },
+   "courses": [
+    {
+     "college": "College of the Siskiyous",
+     "code": "EMS 3420",
+     "title": "EMS Leadership and Continuous Quality Improvement",
+     "department": "Emergency Medical Services"
+    },
+    {
+     "college": "Cosumnes River College",
+     "code": "HIT 150",
+     "title": "Continuous Quality Improvement",
+     "department": "Health Information Technology"
+    },
+    {
+     "college": "City College of San Francisco",
+     "code": "HIT 74",
+     "title": "Intro to Quality Improvement",
+     "department": "Health Information Technology"
+    },
+    {
+     "college": "Crafton Hills College",
+     "code": "RESP 401",
+     "title": "Quality Improvement in Health Care",
+     "department": "Respiratory Care"
+    }
+   ]
+  },
+  {
+   "mid": "JOUR M1095",
+   "title": "3D Animation: Introduction to Virtual Reality",
+   "group": "split",
+   "filed_under": "Journalism",
+   "call": "split",
+   "subject": [
+    "Journalism",
+    "Multimedia"
+   ],
+   "confidence": 80,
+   "reason": "One is reporting in virtual reality; one is 3D animation",
+   "cobix": {
+    "call": "move",
+    "subject": "Multimedia",
+    "confidence": 88
+   },
+   "courses": [
+    {
+     "college": "Fullerton College",
+     "code": "JOUR 230 F",
+     "title": "Virtual Reality Storytelling",
+     "department": "Journalism"
+    },
+    {
+     "college": "Santa Rosa Junior College",
+     "code": "APTE 168",
+     "title": "3D Animation: Introduction to Virtual Reality",
+     "department": "Applied Technology"
+    }
+   ]
+  },
+  {
+   "mid": "IDST M9324",
+   "title": "Advanced Instrumental Music",
+   "group": "split",
+   "filed_under": "Interdisciplinary Studies",
+   "call": "split",
+   "subject": [
+    "Developmental Disabilities: Disabled Students Programs and Services",
+    "Music"
+   ],
+   "confidence": 78,
+   "reason": "One is for students with developmental delays; one trains professional musicians",
+   "cobix": {
+    "call": "move",
+    "subject": "Developmental Disabilities: Disabled Students Programs and Services",
+    "confidence": 92
+   },
+   "courses": [
+    {
+     "college": "Coastline Community College",
+     "code": "SPED C025N",
+     "title": "Advanced Instrumental Music",
+     "department": "Special Education"
+    },
+    {
+     "college": "Bakersfield College",
+     "code": "MUSC B60NC",
+     "title": "Instrumental Music Academy",
+     "department": "Music"
+    }
+   ]
+  },
+  {
+   "mid": "AUTO M1206",
+   "title": "Occupational Safety and Health",
+   "group": "split",
+   "filed_under": "Automotive Technology",
+   "call": "split",
+   "subject": [
+    "Industrial Safety",
+    "Dental Technology"
+   ],
+   "confidence": 76,
+   "reason": "Two teach workplace safety; Santa Rosa's is dental office safety",
+   "cobix": {
+    "call": "move",
+    "subject": "Industrial Safety",
+    "confidence": 94
+   },
+   "courses": [
+    {
+     "college": "Fresno City College",
+     "code": "AT 21",
+     "title": "Occupational Safety and Health",
+     "department": "Applied Technology"
+    },
+    {
+     "college": "San Diego City College",
+     "code": "LABR 123A",
+     "title": "Occupational Safety and Health",
+     "department": "Labor Studies"
+    },
+    {
+     "college": "Santa Rosa Junior College",
+     "code": "DE 51",
+     "title": "Occupational Health and Safety",
+     "department": "Dental Edu (Assist & Hygiene)"
+    }
+   ]
+  },
+  {
+   "mid": "CNSM M1087",
+   "title": "Advanced Compressor and Motor Theory",
+   "group": "split",
+   "filed_under": "Construction Management",
+   "call": "split",
+   "subject": [
+    "Air Conditioning, Refrigeration, Heating",
+    "Industrial Maintenance"
+   ],
+   "confidence": 74,
+   "reason": "One is refrigeration compressors, one industrial compressors",
+   "cobix": {
+    "call": "move",
+    "subject": "Air Conditioning, Refrigeration, Heating",
+    "confidence": 95
+   },
+   "courses": [
+    {
+     "college": "Santiago Canyon College",
+     "code": "AMW 39",
+     "title": "Compressor Theory and Maintenance",
+     "department": "Millwright - Apprenticeship"
+    },
+    {
+     "college": "American River College",
+     "code": "HVACR 154",
+     "title": "Advanced Compressor and Motor Theory",
+     "department": "Heating, Ventilation, Air Conditioning and Refrigeration"
+    }
+   ]
+  },
+  {
+   "mid": "INDT M1014",
+   "title": "Advanced Hydraulics",
+   "group": "split",
+   "filed_under": "Industrial Technology",
+   "call": "split",
+   "subject": [
+    "Industrial Technology",
+    "Heavy Duty Equipment Mechanics",
+    "Aeronautics",
+    "Diesel Mechanics"
+   ],
+   "confidence": 74,
+   "reason": "Hydraulics for heavy equipment, aircraft and general industry",
+   "cobix": {
+    "call": "move",
+    "subject": "Fluid Mechanics Technology",
+    "confidence": 82
+   },
+   "courses": [
+    {
+     "college": "Santiago Canyon College",
+     "code": "AOE 34",
+     "title": "Advanced Hydraulics",
+     "department": "Operating Engineers - Apprenticeship"
+    },
+    {
+     "college": "Shasta College",
+     "code": "DIES 49",
+     "title": "Advanced Hydraulics",
+     "department": "Diesel Technology"
+    },
+    {
+     "college": "Modesto Junior College",
+     "code": "AGM 262",
+     "title": "Hydraulics/Pneumatics",
+     "department": "Agriculture"
+    },
+    {
+     "college": "Cerritos College",
+     "code": "AUTO 105",
+     "title": "Hydraulics and Pneumatics",
+     "department": "Automotive Technology"
+    },
+    {
+     "college": "College of the Sequoias",
+     "code": "ITEC 224",
+     "title": "Hydraulics and Pneumatics",
+     "department": "Industry and Technology"
+    },
+    {
+     "college": "Orange Coast College",
+     "code": "AMT A163",
+     "title": "Airframe Hydraulics and Landing Gear - FAA",
+     "department": "Aviation Maintenance Tech"
+    },
+    {
+     "college": "Mt. San Antonio College",
+     "code": "AIRM 92A",
+     "title": "Airframe Hydraulics and Pneumatics",
+     "department": "Aircraft Maintenance Technology"
+    },
+    {
+     "college": "City College of San Francisco",
+     "code": "AIRC 107",
+     "title": "Landing Gear, Hydraulics, and Pneumatics",
+     "department": "Air Conditioning and Refrigeration"
+    },
+    {
+     "college": "Ventura College",
+     "code": "AIT V03",
+     "title": "Fluid Power: Hydraulics and Pneumatics",
+     "department": "Applied Industrial Technology"
+    },
+    {
+     "college": "Rio Hondo College",
+     "code": "OENG 54",
+     "title": "Advanced Hydraulics/Pneumatics",
+     "department": "Operating Engineers"
+    }
+   ]
+  },
+  {
+   "mid": "AUTO M1260",
+   "title": "MIG Welding for Auto Collision Repair - Repairing Welds",
+   "group": "split",
+   "filed_under": "Automotive Technology",
+   "call": "split",
+   "subject": [
+    "Auto Body Technology",
+    "Welding"
+   ],
+   "confidence": 72,
+   "reason": "The collision repair courses are auto body; two are general MIG welding",
+   "cobix": {
+    "call": "move",
+    "subject": "Auto Body Technology",
+    "confidence": 92
+   },
+   "courses": [
+    {
+     "college": "College of Marin",
+     "code": "ACRT 107A",
+     "title": "MIG Welding for Auto Collision Repair Fundamentals",
+     "department": "Automotive Collision Repair Technology"
+    },
+    {
+     "college": "College of Marin",
+     "code": "ACRT 107C",
+     "title": "MIG Welding for Auto Collision Repair - Repairing Welds",
+     "department": "Automotive Collision Repair Technology"
+    },
+    {
+     "college": "College of Marin",
+     "code": "ACRT 107B",
+     "title": "MIG Welding for Auto Collision Repair Troubleshooting",
+     "department": "Automotive Collision Repair Technology"
+    },
+    {
+     "college": "College of Marin",
+     "code": "MACH 107A",
+     "title": "MIG Welding for Auto Collision Repair ",
+     "department": "Machine and Metals Technology"
+    },
+    {
+     "college": "College of Marin",
+     "code": "WELD 103",
+     "title": "Advanced GMAW/MIG Welding",
+     "department": "Welding"
+    },
+    {
+     "college": "Cabrillo College",
+     "code": "W 152B",
+     "title": "Advanced MIG Welding",
+     "department": "Welding"
+    }
+   ]
+  },
+  {
+   "mid": "MANU M1048",
+   "title": "Hydraulic and Pneumatic Systems",
+   "group": "split",
+   "filed_under": "Manufacturing Technology",
+   "call": "split",
+   "subject": [
+    "Manufacturing Technology",
+    "Diesel Mechanics"
+   ],
+   "confidence": 72,
+   "reason": "Three Los Angeles Trade-Tech courses are rail vehicle repair; the rest is industrial fluid power",
+   "cobix": {
+    "call": "move",
+    "subject": "Fluid Mechanics Technology",
+    "confidence": 86
+   },
+   "courses": [
+    {
+     "college": "Butte College",
+     "code": "AET 43",
+     "title": "Hydraulic and Pneumatic Systems",
+     "department": "Agricultural Engineering Technology"
+    },
+    {
+     "college": "Cypress College",
+     "code": "ENGT 125 C",
+     "title": "Hydraulic and Pneumatic Systems",
+     "department": "Engineering Technology"
+    },
+    {
+     "college": "Norco College",
+     "code": "MAN 60",
+     "title": "Hydraulic and Pneumatic Systems",
+     "department": "Manufacturing Technology"
+    },
+    {
+     "college": "Norco College",
+     "code": "MAN 860",
+     "title": "Hydraulic and Pneumatic Systems",
+     "department": "Manufacturing Technology"
+    },
+    {
+     "college": "San Bernardino Valley College",
+     "code": "ELEC 215C",
+     "title": "Electrical Control of Hydraulic-Pneumatic Systems",
+     "department": "Electricity"
+    },
+    {
+     "college": "Los Angeles Trade Technical College",
+     "code": "DIESLTK 403",
+     "title": "Rail Vehicle Pneumatic & Hydraulic Controls, HVAC & Car Body ",
+     "department": "Diesel and Related Technology"
+    },
+    {
+     "college": "Los Angeles Trade Technical College",
+     "code": "DIESLTK 403B",
+     "title": "Rail Vehicle HVAC and Car Body",
+     "department": "Diesel and Related Technology"
+    },
+    {
+     "college": "Lemoore College",
+     "code": "MM 051E",
+     "title": "Hydraulic and Pneumatic Systems 1",
+     "department": "Maintenance Mechanics"
+    },
+    {
+     "college": "Diablo Valley College",
+     "code": "ENGTC 175",
+     "title": "Hydraulic and Pneumatic Systems and Components",
+     "department": "Engineering Technology"
+    },
+    {
+     "college": "Barstow Community College",
+     "code": "IMEI 90I",
+     "title": "Hydraulic and Pneumatic Controls",
+     "department": "Industrial Maintenance Electrical and Instrumentation"
+    },
+    {
+     "college": "Chaffey College",
+     "code": "IETELMT 432",
+     "title": "Electrical Control of Hydraulic Systems",
+     "department": "Industrial Electrical Technology: Electromechanical Technology"
+    },
+    {
+     "college": "Chaffey College",
+     "code": "IETELMT 438",
+     "title": "Electrical Control of Pneumatic Systems",
+     "department": "Industrial Electrical Technology: Electromechanical Technology"
+    },
+    {
+     "college": "Los Angeles Trade Technical College",
+     "code": "DIESLTK 403A",
+     "title": "Rail Vehicle Pneumatic & Hydraulic Controls",
+     "department": "Diesel and Related Technology"
+    }
+   ]
+  },
+  {
+   "mid": "STMF M1004",
+   "title": "Oxygen/Acetylene Cutting",
+   "group": "split",
+   "filed_under": "Steamfitting",
+   "call": "split",
+   "subject": [
+    "Steamfitting",
+    "Automotive Technology",
+    "Welding"
+   ],
+   "confidence": 72,
+   "reason": "Two steamfitter courses, one automotive, three welding",
+   "cobix": {
+    "call": "stay",
+    "subject": "Steamfitting",
+    "confidence": 76
+   },
+   "courses": [
+    {
+     "college": "American River College",
+     "code": "STMFT 141",
+     "title": "Oxygen Acetylene Cutting",
+     "department": "Steamfitting Apprenticeship"
+    },
+    {
+     "college": "Diablo Valley College",
+     "code": "STMFT 114",
+     "title": "Oxygen/Acetylene Cutting",
+     "department": "Steamfitting"
+    },
+    {
+     "college": "Skyline College",
+     "code": "AUTO 665S1",
+     "title": "Oxygen/Acetylene Basics for the Automotive Technician",
+     "department": "Automotive Technology"
+    },
+    {
+     "college": "Foothill College",
+     "code": "APPT 189",
+     "title": "WELDING/OXYGEN-ACETYLENE",
+     "department": "Apprenticeship: Pipe Trades"
+    },
+    {
+     "college": "Bakersfield College",
+     "code": "WELD B1A",
+     "title": "Oxygen-Acetylene Welding and Cutting",
+     "department": "Welding"
+    },
+    {
+     "college": "Laney College",
+     "code": "WELD 221B",
+     "title": "Intermediate Oxygen-Acetylene Welding (OAW)",
+     "department": "Welding"
+    }
+   ]
+  },
+  {
+   "mid": "PLMB M1034",
+   "title": "Welding Industry Project Planning and Estimation",
+   "group": "split",
+   "filed_under": "Plumbing",
+   "call": "split",
+   "subject": [
+    "Plumbing",
+    "Welding"
+   ],
+   "confidence": 64,
+   "reason": "One estimates plumbing jobs, one plans welded pipe work",
+   "cobix": {
+    "call": "stay",
+    "subject": "Plumbing",
+    "confidence": 88
+   },
+   "courses": [
+    {
+     "college": "Rio Hondo College",
+     "code": "PLMB 040T",
+     "title": "Project Estimation",
+     "department": "Plumbing"
+    },
+    {
+     "college": "Cerritos College",
+     "code": "WELD 155",
+     "title": "Welding Industry Project Planning and Estimation",
+     "department": "Welding Technology"
+    }
+   ]
+  },
+  {
+   "mid": "WELD M1062",
+   "title": "Math for Automated Systems",
+   "group": "split",
+   "filed_under": "Welding",
+   "call": "split",
+   "subject": [
+    "Electromechanical Technology",
+    "Robotics"
+   ],
+   "confidence": 64,
+   "reason": "Norco's is math for automation; Ohlone's is robotics",
+   "cobix": {
+    "call": "move",
+    "subject": "Engineering Technology",
+    "confidence": 88
+   },
+   "courses": [
+    {
+     "college": "Norco College",
+     "code": "ENE 62",
+     "title": "Math for Automated Systems",
+     "department": "Engineering"
+    },
+    {
+     "college": "Norco College",
+     "code": "ENE 862",
+     "title": "Math for Automated Systems",
+     "department": "Engineering"
+    },
+    {
+     "college": "Ohlone College",
+     "code": "ENGI 135",
+     "title": "Introduction to Robotics and Automated Systems",
+     "department": "Engineering"
+    }
+   ]
+  },
+  {
+   "mid": "SLNA M1070",
+   "title": "Introduction to Digital Video Production",
+   "group": "split",
+   "filed_under": "Sign Language, American",
+   "call": "split",
+   "subject": [
+    "Media Production",
+    "Sign Language, American"
+   ],
+   "confidence": 62,
+   "reason": "Both teach video; Ohlone's is in its deaf studies program",
+   "cobix": {
+    "call": "move",
+    "subject": "Media Production",
+    "confidence": 90
+   },
+   "courses": [
+    {
+     "college": "Los Angeles Mission College",
+     "code": "MULTIMD 610",
+     "title": "INTRODUCTION TO DIGITAL VIDEO PRODUCTION",
+     "department": "Multimedia"
+    },
+    {
+     "college": "Ohlone College",
+     "code": "DEAF 168",
+     "title": "Introduction to Digital Video Production",
+     "department": "Deaf Preparatory Program"
+    }
+   ]
+  },
+  {
+   "mid": "COUN M1190",
+   "title": "Counseling of Residential Treatment Clients",
+   "group": "split",
+   "filed_under": "Counseling",
+   "call": "split",
+   "subject": [
+    "Counseling",
+    "Addiction Paraprofessional Training"
+   ],
+   "confidence": 58,
+   "reason": "Moreno Valley 37 is disability counseling; 47 is residential treatment, not clearly addiction",
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 80
+   },
+   "courses": [
+    {
+     "college": "Moreno Valley College",
+     "code": "HMS 37",
+     "title": "Counseling Clients with Disabilities",
+     "department": "Social Work, Human Services & Counseling Practices"
+    },
+    {
+     "college": "Moreno Valley College",
+     "code": "HMS 47",
+     "title": "Counseling of Residential Treatment Clients",
+     "department": "Social Work, Human Services & Counseling Practices"
+    }
+   ]
+  },
+  {
+   "mid": "ELEC M9031",
+   "title": "Literacy Skills for General Education Development (GED) Success",
+   "group": "look",
+   "filed_under": "Electricity",
+   "call": "move",
+   "subject": [
+    "Interdisciplinary-Basic Skills: Noncredit"
+   ],
+   "confidence": 83,
+   "reason": "GED preparation in reading and writing",
+   "cobix": {
+    "call": "move",
+    "subject": "Reading-Basic Skills: Noncredit",
+    "confidence": 85
+   },
+   "courses": [
+    {
+     "college": "Cerritos College",
+     "code": "AED 42.2",
+     "title": "Literacy Skills for General Education Development (GED) Success",
+     "department": "Adult Education"
+    },
+    {
+     "college": "Cerritos College",
+     "code": "AED 42.2",
+     "title": "Literacy Skills for General Education Development (GED) Success",
+     "department": "Adult Education"
+    }
+   ]
+  },
+  {
+   "mid": "AUTO M1291",
+   "title": "Basic Motorcycle Maintenance and Small Engine Repair",
+   "group": "look",
+   "filed_under": "Automotive Technology",
+   "call": "move",
+   "subject": [
+    "Motorcycle Repair"
+   ],
+   "confidence": 82,
+   "reason": "Motorcycle engine service and repair",
+   "cobix": {
+    "call": "move",
+    "subject": "Small Engine Mechanics",
+    "confidence": 92
+   },
+   "courses": [
+    {
+     "college": "MiraCosta College",
+     "code": "AUTO 100",
+     "title": "Basic Motorcycle Maintenance and Small Engine Repair",
+     "department": "Automotive Technology"
+    },
+    {
+     "college": "Victor Valley College",
+     "code": "AUTO 71",
+     "title": "MOTORCYCLE ENGINE REPAIR",
+     "department": "Automotive"
+    }
+   ]
+  },
+  {
+   "mid": "AGRI M1022",
+   "title": "Backpacking: Beginning (Tahoe)",
+   "group": "look",
+   "filed_under": "Agriculture",
+   "call": "move",
+   "subject": [
+    "Recreation Administration"
+   ],
+   "confidence": 80,
+   "reason": "Backpacking skills in outdoor recreation programs",
+   "cobix": {
+    "call": "move",
+    "subject": "Kinesiology",
+    "confidence": 84
+   },
+   "courses": [
+    {
+     "college": "Feather River College",
+     "code": "ORL 160",
+     "title": "BEGINNING BACKPACKING",
+     "department": "Outdoor Recreation Leadership"
+    },
+    {
+     "college": "Lake Tahoe Community College",
+     "code": "WLD 114A",
+     "title": "Backpacking: Beginning  (Tahoe)",
+     "department": "Wilderness Education and Outdoor Leadership"
+    }
+   ]
+  },
+  {
+   "mid": "CULN M1050",
+   "title": "Basic Wine Grape Viticulture",
+   "group": "look",
+   "filed_under": "Culinary Arts/Food Technology",
+   "call": "move",
+   "subject": [
+    "Agricultural Production"
+   ],
+   "confidence": 80,
+   "reason": "Growing wine grapes",
+   "cobix": {
+    "call": "move",
+    "subject": "Agriculture",
+    "confidence": 92
+   },
+   "courses": [
+    {
+     "college": "Cabrillo College",
+     "code": "CAHM 177",
+     "title": "Basic Wine Grape Viticulture",
+     "department": "Culinary Arts and Hospitality Management"
+    },
+    {
+     "college": "Cabrillo College",
+     "code": "CAHM 77",
+     "title": "Basic Wine Grape Viticulture",
+     "department": "Culinary Arts and Hospitality Management"
+    },
+    {
+     "college": "Santa Rosa Junior College",
+     "code": "VIT 55",
+     "title": "Basic Wine Grape Viticulture",
+     "department": "Viticulture"
+    }
+   ]
+  },
+  {
+   "mid": "CULN M1069",
+   "title": "Dietary Health Care",
+   "group": "look",
+   "filed_under": "Culinary Arts/Food Technology",
+   "call": "move",
+   "subject": [
+    "Nutritional Science/Dietetics"
+   ],
+   "confidence": 80,
+   "reason": "Running a health facility's dietary department",
+   "cobix": {
+    "call": "move",
+    "subject": "Dietetic Technician",
+    "confidence": 90
+   },
+   "courses": [
+    {
+     "college": "Glendale Community College",
+     "code": "CULIN 118",
+     "title": "DIETARY HEALTH CARE",
+     "department": "Culinary Arts"
+    },
+    {
+     "college": "Glendale Community College",
+     "code": "NUTR 118",
+     "title": "Dietary Health Care",
+     "department": "Nutrition"
+    },
+    {
+     "college": "American River College",
+     "code": "NUTRI 132",
+     "title": "Management of the Dietary Department in Health Care Facilities",
+     "department": "Nutrition"
+    }
+   ]
+  },
+  {
+   "mid": "BIOL M1221",
+   "title": "Grapevine Physiology",
+   "group": "look",
+   "filed_under": "Biological Sciences",
+   "call": "move",
+   "subject": [
+    "Agricultural Production"
+   ],
+   "confidence": 78,
+   "reason": "Growing grapes for wine",
+   "cobix": {
+    "call": "move",
+    "subject": "Agriculture",
+    "confidence": 92
+   },
+   "courses": [
+    {
+     "college": "Allan Hancock College",
+     "code": "VEN 135",
+     "title": "Grapevine Physiology",
+     "department": "Viticulture and Enology"
+    },
+    {
+     "college": "Santa Rosa Junior College",
+     "code": "VIT 130",
+     "title": "Grapevine Physiology",
+     "department": "Viticulture"
+    }
+   ]
+  },
+  {
+   "mid": "COMM M9001",
+   "title": "Advanced Photo Processing",
+   "group": "look",
+   "filed_under": "Communication Studies",
+   "call": "move",
+   "subject": [
+    "Photography"
+   ],
+   "confidence": 78,
+   "reason": "Photo editing and workflow",
+   "cobix": {
+    "call": "move",
+    "subject": "Photographic Technology/ Commercial Photography",
+    "confidence": 88
+   },
+   "courses": [
+    {
+     "college": "San Diego College of Continuing Education",
+     "code": "COMM 652",
+     "title": "Advanced Photo Processing",
+     "department": "Communications"
+    },
+    {
+     "college": "San Diego College of Continuing Education Credit",
+     "code": "COMM 652",
+     "title": "Advanced Photo Processing",
+     "department": "Communications"
+    }
+   ]
+  },
+  {
+   "mid": "EDUC M1063",
+   "title": "Beginning Spring Spirit Training",
+   "group": "look",
+   "filed_under": "Education",
+   "call": "move",
+   "subject": [
+    "Kinesiology"
+   ],
+   "confidence": 78,
+   "reason": "Spirit squad training in physical education",
+   "cobix": {
+    "call": "move",
+    "subject": "Dance",
+    "confidence": 80
+   },
+   "courses": [
+    {
+     "college": "San Joaquin Delta College",
+     "code": "PEACTIV 18A",
+     "title": "Beginning Fall Spirit Training",
+     "department": "P E Activities"
+    },
+    {
+     "college": "San Joaquin Delta College",
+     "code": "PEACTIV 19A",
+     "title": "Beginning Spring Spirit Training",
+     "department": "P E Activities"
+    },
+    {
+     "college": "Chaffey College",
+     "code": "KINTM 16",
+     "title": "Beginning Dance/Spirit Team",
+     "department": "Kinesiology: Team"
+    }
+   ]
+  },
+  {
+   "mid": "INDT M1137",
+   "title": "CompTIA Security+ Computer Hardware Systems",
+   "group": "look",
+   "filed_under": "Industrial Technology",
+   "call": "move",
+   "subject": [
+    "Computer Service Technology"
+   ],
+   "confidence": 78,
+   "reason": "Computer technician certifications",
+   "cobix": {
+    "call": "move",
+    "subject": "Computer Information Systems",
+    "confidence": 95
+   },
+   "courses": [
+    {
+     "college": "El Camino College",
+     "code": "ECHT 146",
+     "title": "CompTIA Network+ Computer Hardware Systems",
+     "department": "Electronics and Computer Hardware Technology"
+    },
+    {
+     "college": "El Camino College",
+     "code": "ECHT 148",
+     "title": "CompTIA Security+ Computer Hardware Systems",
+     "department": "Electronics and Computer Hardware Technology"
+    },
+    {
+     "college": "East Los Angeles College",
+     "code": "ELECTRN 125",
+     "title": "CompTIA Network+ Certification Training",
+     "department": "Electronics"
+    },
+    {
+     "college": "El Camino College",
+     "code": "ECHT 142",
+     "title": "CompTIA Server+ Computer Hardware Systems II",
+     "department": "Electronics and Computer Hardware Technology"
+    },
+    {
+     "college": "El Camino College",
+     "code": "ECHT 144",
+     "title": "CompTIA A+ Computer Hardware Systems",
+     "department": "Electronics and Computer Hardware Technology"
+    }
+   ]
+  },
+  {
+   "mid": "FCSH M1016",
+   "title": "Dietary Hlth Serv Clinical Exp",
+   "group": "look",
+   "filed_under": "Family and Consumer Studies/ Home Economics",
+   "call": "move",
+   "subject": [
+    "Nutritional Science/Dietetics"
+   ],
+   "confidence": 77,
+   "reason": "Clinical practice in dietary services; title only",
+   "cobix": {
+    "call": "move",
+    "subject": "Dietetic Technician",
+    "confidence": 88
+   },
+   "courses": [
+    {
+     "college": "Grossmont College",
+     "code": "FACS 260",
+     "title": "DIETARY HLTH SERV CLINICAL EXP",
+     "department": "The Nanny Profession"
+    },
+    {
+     "college": "Grossmont College",
+     "code": "FACS 259",
+     "title": "DIETARY HLTH SERV CLINICAL EXP",
+     "department": "The Nanny Profession"
+    }
+   ]
+  },
+  {
+   "mid": "COMP M1074",
+   "title": "Digital Video Post-Production",
+   "group": "look",
+   "filed_under": "Computer Science",
+   "call": "move",
+   "subject": [
+    "Film and Media Studies"
+   ],
+   "confidence": 74,
+   "reason": "Video editing",
+   "cobix": {
+    "call": "move",
+    "subject": "Media Production",
+    "confidence": 92
+   },
+   "courses": [
+    {
+     "college": "Allan Hancock College",
+     "code": "FILM 127",
+     "title": "Digital Video Post-Production",
+     "department": "Film and Video Production"
+    },
+    {
+     "college": "Santa Rosa Junior College",
+     "code": "CS 74.22",
+     "title": "Digital Video Post-Production",
+     "department": "Computer Studies"
+    },
+    {
+     "college": "Santa Rosa Junior College",
+     "code": "CS 774.2",
+     "title": "Digital Video Post-Production",
+     "department": "Computer Studies"
+    }
+   ]
+  },
+  {
+   "mid": "SOCI M9001",
+   "title": "Statistics EDGE",
+   "group": "look",
+   "filed_under": "Sociology",
+   "call": "move",
+   "subject": [
+    "Mathematics"
+   ],
+   "confidence": 74,
+   "reason": "Preparing for college statistics",
+   "cobix": {
+    "call": "move",
+    "subject": "Mathematics-Basic Skills: Noncredit",
+    "confidence": 88
+   },
+   "courses": [
+    {
+     "college": "College of the Desert",
+     "code": "SOC 300",
+     "title": "Statistics EDGE",
+     "department": "Sociology"
+    }
+   ]
+  },
+  {
+   "mid": "THES M1009",
+   "title": "Television Drama Production",
+   "group": "look",
+   "filed_under": "Stagecraft",
+   "call": "move",
+   "subject": [
+    "Broadcasting Technology"
+   ],
+   "confidence": 74,
+   "reason": "Producing drama for television",
+   "cobix": {
+    "call": "move",
+    "subject": "Media Production",
+    "confidence": 90
+   },
+   "courses": [
+    {
+     "college": "Pasadena City College",
+     "code": "TVR 125A",
+     "title": "Television Drama Production ",
+     "department": "Television and Radio"
+    },
+    {
+     "college": "Pasadena City College",
+     "code": "TVR 125B",
+     "title": "Television Drama Production ",
+     "department": "Television and Radio"
+    }
+   ]
+  },
+  {
+   "mid": "INDT M1091",
+   "title": "Gender, Race, Sexuality and the Law",
+   "group": "look",
+   "filed_under": "Industrial Technology",
+   "call": "move",
+   "subject": [
+    "Women’s Studies"
+   ],
+   "confidence": 72,
+   "reason": "Gender and the law; political science is the cross-listing",
+   "cobix": {
+    "call": "move",
+    "subject": "Political Science",
+    "confidence": 88
+   },
+   "courses": [
+    {
+     "college": "Saddleback College",
+     "code": "GSS 60",
+     "title": "GENDER, RACE, SEXUALITY AND THE LAW",
+     "department": "Gender and Sexuality Studies"
+    },
+    {
+     "college": "Saddleback College",
+     "code": "PS 60",
+     "title": "GENDER, RACE, SEXUALITY AND THE LAW",
+     "department": "Political Science"
+    }
+   ]
+  },
+  {
+   "mid": "ITIS M1552",
+   "title": "Drone and Autonomous Device Coordination and Behavior",
+   "group": "look",
+   "filed_under": "Computer Information Systems",
+   "call": "move",
+   "subject": [
+    "Uncrewed Aircraft System (UAS) Technology"
+   ],
+   "confidence": 72,
+   "reason": "Programming drones, in a drone degree",
+   "cobix": {
+    "call": "move",
+    "subject": "Robotics",
+    "confidence": 80
+   },
+   "courses": [
+    {
+     "college": "Fullerton College",
+     "code": "CIS 361 F",
+     "title": "Drone and Autonomous Device Programming Advanced",
+     "department": "Computer Information Systems"
+    },
+    {
+     "college": "Fullerton College",
+     "code": "CIS 462 F",
+     "title": "Drone and Autonomous Device Coordination and Behavior",
+     "department": "Computer Information Systems"
+    },
+    {
+     "college": "Fullerton College",
+     "code": "CIS 461 F",
+     "title": "Drone and Autonomous Device Communications",
+     "department": "Computer Information Systems"
+    },
+    {
+     "college": "Fullerton College",
+     "code": "CIS 261 F",
+     "title": "Drone and Autonomous Device Programming",
+     "department": "Computer Information Systems"
+    }
+   ]
+  },
+  {
+   "mid": "MGMT M1003",
+   "title": "Fuel Your Body for Success: The Link Between Food, Quality Sleep, and Success",
+   "group": "look",
+   "filed_under": "Management",
+   "call": "move",
+   "subject": [
+    "Nutritional Science/Dietetics"
+   ],
+   "confidence": 72,
+   "reason": "Eating and sleep, cross-listed with nutrition",
+   "cobix": {
+    "call": "move",
+    "subject": "Health",
+    "confidence": 84
+   },
+   "courses": [
+    {
+     "college": "Merced College",
+     "code": "MGMT 52N",
+     "title": "Fuel Your Body for Success: The Link Between Food, Quality Sleep, and Success",
+     "department": "Management"
+    },
+    {
+     "college": "Merced College",
+     "code": "NUTR 52N",
+     "title": "Fuel Your Body  for Success: The Link Between Food, Quality Sleep, and Success",
+     "department": "Nutrition"
+    }
+   ]
+  },
+  {
+   "mid": "BIOL M9005",
+   "title": "Beekeeping Basics and Bee Products",
+   "group": "look",
+   "filed_under": "Biological Sciences",
+   "call": "move",
+   "subject": [
+    "Agricultural Production"
+   ],
+   "confidence": 66,
+   "reason": "Keeping bees and their products",
+   "cobix": {
+    "call": "move",
+    "subject": "Agriculture",
+    "confidence": 84
+   },
+   "courses": [
+    {
+     "college": "Irvine Valley College",
+     "code": "BIO 511",
+     "title": "BEEKEEPING BASICS AND BEE PRODUCTS",
+     "department": "Biology"
+    },
+    {
+     "college": "Irvine Valley College",
+     "code": "BIO 512",
+     "title": "Beekeeping Equipment and Bee Needs",
+     "department": "Biology"
+    }
+   ]
+  },
+  {
+   "mid": "COUN M9016",
+   "title": "Comm with Deaf",
+   "group": "look",
+   "filed_under": "Counseling",
+   "call": "move",
+   "subject": [
+    "Sign Language, American"
+   ],
+   "confidence": 66,
+   "reason": "Communicating with deaf people; title only",
+   "cobix": {
+    "call": "move",
+    "subject": "Deaf and Hearing Impaired: Disabled Students Programs and Services",
+    "confidence": 85
+   },
+   "courses": [
+    {
+     "college": "Santa Monica College",
+     "code": "COUNS 906",
+     "title": "COMM WITH DEAF",
+     "department": "Counseling"
+    },
+    {
+     "college": "Santa Monica College",
+     "code": "COUNS 908",
+     "title": "COMM WITH DEAF",
+     "department": "Counseling"
+    }
+   ]
+  },
+  {
+   "mid": "ELEC M9018",
+   "title": "Bloodborne Pathogens",
+   "group": "look",
+   "filed_under": "Electricity",
+   "call": "move",
+   "subject": [
+    "Industrial Safety"
+   ],
+   "confidence": 66,
+   "reason": "Required workplace safety training; health is also fair",
+   "cobix": {
+    "call": "move",
+    "subject": "Health and Safety: Noncredit",
+    "confidence": 88
+   },
+   "courses": [
+    {
+     "college": "Citrus College",
+     "code": "NC 690",
+     "title": "Bloodborne Pathogens",
+     "department": "Non-Credit"
+    },
+    {
+     "college": "Foothill College",
+     "code": "JRYM 434F",
+     "title": "BLOODBORNE PATHOGENS",
+     "department": "Journeypersons"
+    }
+   ]
+  },
+  {
+   "mid": "PUBS M1021",
+   "title": "Vietnamese Consecutive Interpreting 2",
+   "group": "look",
+   "filed_under": "Public Safety",
+   "call": "move",
+   "subject": [
+    "Court Interpreting"
+   ],
+   "confidence": 66,
+   "reason": "Interpreter training",
+   "cobix": {
+    "call": "move",
+    "subject": "Foreign Languages",
+    "confidence": 84
+   },
+   "courses": [
+    {
+     "college": "Evergreen Valley College",
+     "code": "TI 056B",
+     "title": "Consecutive Interpreting II",
+     "department": "Translation and Interpretation"
+    },
+    {
+     "college": "Evergreen Valley College",
+     "code": "TI 045B",
+     "title": "Vietnamese Consecutive Interpreting 2",
+     "department": "Translation and Interpretation"
+    }
+   ]
+  },
+  {
+   "mid": "AUTB M1068",
+   "title": "Introduction to Automotive Claims Handling",
+   "group": "look",
+   "filed_under": "Auto Body Technology",
+   "call": "stay",
+   "subject": [
+    "Auto Body Technology"
+   ],
+   "confidence": 64,
+   "reason": "Claims handling taught inside the auto body program for that trade",
+   "cobix": {
+    "call": "move",
+    "subject": "Insurance",
+    "confidence": 84
+   },
+   "courses": [
+    {
+     "college": "Cerritos College",
+     "code": "AB 288",
+     "title": "Advanced Automotive Claims",
+     "department": "Automotive Collision Repair"
+    },
+    {
+     "college": "Cerritos College",
+     "code": "AB 188",
+     "title": "Introduction to Automotive Claims Handling",
+     "department": "Automotive Collision Repair"
+    }
+   ]
+  },
+  {
+   "mid": "CDEV M1196",
+   "title": "Educational Psychology",
+   "group": "look",
+   "filed_under": "Child Development/Early Childhood Education",
+   "call": "move",
+   "subject": [
+    "Education"
+   ],
+   "confidence": 62,
+   "reason": "Learning theory for schools; psychology is also fair",
+   "cobix": {
+    "call": "move",
+    "subject": "Psychology",
+    "confidence": 88
+   },
+   "courses": [
+    {
+     "college": "Glendale Community College",
+     "code": "PSYC 150",
+     "title": "Educational Psychology",
+     "department": "Psychology"
+    },
+    {
+     "college": "Saddleback College",
+     "code": "CDE 31",
+     "title": "EDUCATIONAL PSYCHOLOGY",
+     "department": "Child Development and Education"
+    }
+   ]
+  },
+  {
+   "mid": "EMST M1078",
+   "title": "Hazardous Material Response Technician 170",
+   "group": "look",
+   "filed_under": "Emergency Medical Technologies",
+   "call": "move",
+   "subject": [
+    "Environmental Technologies"
+   ],
+   "confidence": 62,
+   "reason": "Hazardous material response apprenticeship; fire technology is also fair",
+   "cobix": {
+    "call": "move",
+    "subject": "Fire Technology",
+    "confidence": 82
+   },
+   "courses": [
+    {
+     "college": "American River College",
+     "code": "CALJA 170",
+     "title": "Hazardous Material Response Technician 170",
+     "department": "Cal-JACs Firefighter Apprenticeship"
+    },
+    {
+     "college": "American River College",
+     "code": "CALJA 171",
+     "title": "Hazardous Material Response Technician 171",
+     "department": "Cal-JACs Firefighter Apprenticeship"
+    },
+    {
+     "college": "American River College",
+     "code": "CALJA 172",
+     "title": "Hazardous Material Response Technician 172",
+     "department": "Cal-JACs Firefighter Apprenticeship"
+    },
+    {
+     "college": "American River College",
+     "code": "CALJA 173",
+     "title": "Hazardous Material Response Technician 173",
+     "department": "Cal-JACs Firefighter Apprenticeship"
+    }
+   ]
+  },
+  {
+   "mid": "ITIS M1272",
+   "title": "Introduction to Programmable Logic Controllers",
+   "group": "look",
+   "filed_under": "Computer Information Systems",
+   "call": "move",
+   "subject": [
+    "Electromechanical Technology"
+   ],
+   "confidence": 62,
+   "reason": "Industrial control devices; five colleges, five departments",
+   "cobix": {
+    "call": "move",
+    "subject": "Electronics",
+    "confidence": 86
+   },
+   "courses": [
+    {
+     "college": "Fullerton College",
+     "code": "TECH 135 F",
+     "title": "Introduction to Programmable Logic Controllers",
+     "department": "Technology-Related Courses"
+    },
+    {
+     "college": "Grossmont College",
+     "code": "CSIS 255",
+     "title": "Introduction to Programmable Logic Controllers",
+     "department": "Computer Science Information Systems"
+    },
+    {
+     "college": "Modesto Junior College",
+     "code": "ELTEC 232",
+     "title": "Introduction to Programmable Logic Controllers",
+     "department": "Electronics Technology"
+    },
+    {
+     "college": "San Joaquin Delta College",
+     "code": "ELEC 37",
+     "title": "Introduction to Programmable Logic Controllers",
+     "department": "Electrical Technology"
+    },
+    {
+     "college": "San Jose City College",
+     "code": "FMT 122",
+     "title": "Introduction to Programmable Logic Controllers",
+     "department": "Facilities Maintenance Technology"
+    }
+   ]
+  },
+  {
+   "mid": "MUSC M1360",
+   "title": "History of Hip Hop",
+   "group": "look",
+   "filed_under": "Commercial Music",
+   "call": "stay",
+   "subject": [
+    "Commercial Music"
+   ],
+   "confidence": 62,
+   "reason": "Antelope Valley's looks at the hip hop industry; Music is close",
+   "cobix": {
+    "call": "move",
+    "subject": "Music",
+    "confidence": 84
+   },
+   "courses": [
+    {
+     "college": "Antelope Valley College",
+     "code": "MUSC 108",
+     "title": "History of Hip Hop",
+     "department": "Commercial Music"
+    },
+    {
+     "college": "Rio Hondo College",
+     "code": "MUST 152",
+     "title": "History of Hip Hop",
+     "department": "Music and Integrated Technology"
+    }
+   ]
+  },
+  {
+   "mid": "ANTH M1002",
+   "title": "African American Culture and Experience",
+   "group": "look",
+   "filed_under": "Anthropology",
+   "call": "stay",
+   "subject": [
+    "Anthropology"
+   ],
+   "confidence": 58,
+   "reason": "Cross-listed with ethnic studies, and the description says it takes an anthropological view",
+   "cobix": {
+    "call": "move",
+    "subject": "African American Studies",
+    "confidence": 92
+   },
+   "courses": [
+    {
+     "college": "Oxnard College",
+     "code": "ANTH R114",
+     "title": "African American Culture and Experience",
+     "department": "Anthropology"
+    },
+    {
+     "college": "Oxnard College",
+     "code": "ETHS R114",
+     "title": "African American Culture and Experience",
+     "department": "Ethnic Studies"
+    }
+   ]
+  },
+  {
+   "mid": "BIOL M1234",
+   "title": "Medical Terminology 2",
+   "group": "look",
+   "filed_under": "Biological Sciences",
+   "call": "move",
+   "subject": [
+    "Health Information Technology"
+   ],
+   "confidence": 58,
+   "reason": "Medical language; the four colleges file it four ways",
+   "cobix": {
+    "call": "move",
+    "subject": "Health Care Ancillaries",
+    "confidence": 86
+   },
+   "courses": [
+    {
+     "college": "City College of San Francisco",
+     "code": "HIT 50B",
+     "title": "Medical Terminology II",
+     "department": "Health Information Technology"
+    },
+    {
+     "college": "College of Marin",
+     "code": "MEDA 166",
+     "title": "Medical Terminology II",
+     "department": "Medical Assisting"
+    },
+    {
+     "college": "Laney College",
+     "code": "BIOL 202",
+     "title": "Medical Terminology II",
+     "department": "Biology"
+    },
+    {
+     "college": "Southwestern College",
+     "code": "BUS 205",
+     "title": "MEDICAL TERMINOLOGY II",
+     "department": "Business"
+    }
+   ]
+  },
+  {
+   "mid": "CNSM M1027",
+   "title": "Industrial Electronics I for Apprentices",
+   "group": "look",
+   "filed_under": "Construction Management",
+   "call": "move",
+   "subject": [
+    "Industrial Maintenance"
+   ],
+   "confidence": 58,
+   "reason": "Industrial controls; the two titles differ",
+   "cobix": {
+    "call": "move",
+    "subject": "Electronics",
+    "confidence": 82
+   },
+   "courses": [
+    {
+     "college": "Los Angeles Trade Technical College",
+     "code": "OPMA AP 727",
+     "title": "Industrial Mechanics for Apprentices",
+     "department": "Engineer-Opr/Maint-Apprentice"
+    },
+    {
+     "college": "Los Angeles Trade Technical College",
+     "code": "OPMA AP727",
+     "title": "INDUSTRIAL ELECTRONICS I FOR APPRENTICES",
+     "department": "Engineer-Operator/Maintenance - Apprentice"
+    }
+   ]
+  },
+  {
+   "mid": "INTD M1034",
+   "title": "Introduction to Textiles",
+   "group": "look",
+   "filed_under": "Interior Design",
+   "call": "move",
+   "subject": [
+    "Fashion and Related Technologies"
+   ],
+   "confidence": 58,
+   "reason": "Textiles for both clothing and home; two of the three are interior design courses",
+   "cobix": {
+    "call": "stay",
+    "subject": "Interior Design",
+    "confidence": 82
+   },
+   "courses": [
+    {
+     "college": "Chabot College",
+     "code": "ID 55",
+     "title": "Introduction to Textiles",
+     "department": "Interior Design"
+    },
+    {
+     "college": "Las Positas College",
+     "code": "INTD 10",
+     "title": "Introduction to Textiles",
+     "department": "Interior Design"
+    },
+    {
+     "college": "College of the Sequoias",
+     "code": "FASH 76",
+     "title": "Introduction to Textiles and Apparel",
+     "department": "Fashion"
+    }
+   ]
+  },
+  {
+   "mid": "PUBS M1027",
+   "title": "Spanish Translation of Specialty Areas",
+   "group": "look",
+   "filed_under": "Public Safety",
+   "call": "move",
+   "subject": [
+    "Court Interpreting"
+   ],
+   "confidence": 58,
+   "reason": "Translation training; foreign languages is also fair",
+   "cobix": {
+    "call": "move",
+    "subject": "Foreign Languages",
+    "confidence": 90
+   },
+   "courses": [
+    {
+     "college": "Santa Barbara City College",
+     "code": "TIS 105",
+     "title": "English Translation of Specialty Areas",
+     "department": "Translation and Interpretation"
+    },
+    {
+     "college": "Santa Barbara City College",
+     "code": "TIS 106",
+     "title": "Spanish Translation of Specialty Areas",
+     "department": "Translation and Interpretation"
+    }
+   ]
+  },
+  {
+   "mid": "PUBS M1037",
+   "title": "Spanish Reading and Writing for Interpreters and Translators",
+   "group": "look",
+   "filed_under": "Public Safety",
+   "call": "move",
+   "subject": [
+    "Court Interpreting"
+   ],
+   "confidence": 58,
+   "reason": "Reading and writing for interpreters",
+   "cobix": {
+    "call": "move",
+    "subject": "Foreign Languages",
+    "confidence": 92
+   },
+   "courses": [
+    {
+     "college": "Laney College",
+     "code": "LCI 214D",
+     "title": "English Reading and Writing for Interpreters and Translators",
+     "department": "Legal and Community Interpreting"
+    },
+    {
+     "college": "Laney College",
+     "code": "LCI 214C",
+     "title": "Spanish Reading and Writing for Interpreters and Translators",
+     "department": "Legal and Community Interpreting"
+    }
+   ]
+  },
+  {
+   "mid": "SLNA M1087",
+   "title": "Intensive University Preparation - Academic Reading 1",
+   "group": "look",
+   "filed_under": "Sign Language, American",
+   "call": "move",
+   "subject": [
+    "English"
+   ],
+   "confidence": 58,
+   "reason": "Academic reading and writing for deaf students; title only",
+   "cobix": {
+    "call": "move",
+    "subject": "Reading",
+    "confidence": 72
+   },
+   "courses": [
+    {
+     "college": "Ohlone College",
+     "code": "DEAF 189A",
+     "title": "Intensive University Preparation - Academic Reading I",
+     "department": "Deaf Preparatory Program"
+    },
+    {
+     "college": "Ohlone College",
+     "code": "DEAF 188A",
+     "title": "Intensive University Preparation - Academic Writing I",
+     "department": "Deaf Preparatory Program"
+    }
+   ]
+  },
+  {
+   "mid": "SLNA M1092",
+   "title": "Intensive University Preparation - Academic Reading 2",
+   "group": "look",
+   "filed_under": "Sign Language, American",
+   "call": "move",
+   "subject": [
+    "English"
+   ],
+   "confidence": 58,
+   "reason": "Academic reading and writing for deaf students; title only",
+   "cobix": {
+    "call": "move",
+    "subject": "Reading",
+    "confidence": 72
+   },
+   "courses": [
+    {
+     "college": "Ohlone College",
+     "code": "DEAF 189B",
+     "title": "Intensive University Preparation - Academic Reading II",
+     "department": "Deaf Preparatory Program"
+    },
+    {
+     "college": "Ohlone College",
+     "code": "DEAF 188B",
+     "title": "Intensive University Preparation - Academic Writing II",
+     "department": "Deaf Preparatory Program"
+    }
+   ]
+  },
+  {
+   "mid": "COUN M9001",
+   "title": "Addiction and Substance Abuse 1",
+   "group": "look",
+   "filed_under": "Counseling",
+   "call": "stay",
+   "subject": [
+    "Counseling"
+   ],
+   "confidence": 56,
+   "reason": "Personal learning about addiction in a life skills program, not job training",
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 92
+   },
+   "courses": [
+    {
+     "college": "College of the Canyons",
+     "code": "NC.LSKL 90",
+     "title": "Addiction and Substance Abuse I",
+     "department": "Life Skills"
+    },
+    {
+     "college": "Compton College",
+     "code": "LSKL 8",
+     "title": "Addiction and Substance Abuse I",
+     "department": "Life Skills"
+    }
+   ]
+  },
+  {
+   "mid": "COUN M9002",
+   "title": "Addiction and Substance Abuse 2",
+   "group": "look",
+   "filed_under": "Counseling",
+   "call": "stay",
+   "subject": [
+    "Counseling"
+   ],
+   "confidence": 54,
+   "reason": "Personal learning about addiction, one for older adults, not job training",
+   "cobix": {
+    "call": "move",
+    "subject": "Addiction Paraprofessional Training",
+    "confidence": 92
+   },
+   "courses": [
+    {
+     "college": "College of the Canyons",
+     "code": "NC.LSKL 91",
+     "title": "Addiction and Substance Abuse II",
+     "department": "Life Skills"
+    },
+    {
+     "college": "Compton College",
+     "code": "LSKL 9",
+     "title": "Addiction and Substance Abuse II",
+     "department": "Life Skills"
+    },
+    {
+     "college": "Saddleback College",
+     "code": "EHSR 500",
+     "title": "SUBSTANCE ABUSE EDUCATION (EI)",
+     "department": "Emeritus Human Services (Noncredit)"
+    }
+   ]
+  },
+  {
+   "mid": "ETHS M1238",
+   "title": "Introduction to Sustainability",
+   "group": "look",
+   "filed_under": "Ethnic Studies",
+   "call": "move",
+   "subject": [
+    "Ecology"
+   ],
+   "confidence": 50,
+   "reason": "Sustainability is clearly not ethnic studies, but no subject on the list fits it well",
+   "cobix": {
+    "call": "split",
+    "subject": "Environmental Technologies / Geography",
+    "confidence": 92
+   },
+   "courses": [
+    {
+     "college": "De Anza College",
+     "code": "E S 2",
+     "title": "Introduction to Sustainability",
+     "department": null
+    },
+    {
+     "college": "San Diego City College",
+     "code": "SUST 101",
+     "title": "Introduction to Sustainability",
+     "department": "Sustainability"
+    },
+    {
+     "college": "San Diego Mesa College",
+     "code": "SUST 101",
+     "title": "Introduction to Sustainability",
+     "department": "Sustainability"
+    },
+    {
+     "college": "San Diego Miramar College",
+     "code": "SUST 101",
+     "title": "Introduction to Sustainability",
+     "department": "Sustainability"
+    },
+    {
+     "college": "San Jose City College",
+     "code": "Global Studies (GLOBL) 3",
+     "title": "Introduction to Sustainability",
+     "department": "Global Studies"
+    },
+    {
+     "college": "Orange Coast College",
+     "code": "ARCH A101",
+     "title": "Introduction to Environmental Sustainability",
+     "department": "Architecture"
+    },
+    {
+     "college": "College of the Canyons",
+     "code": "ENVRMT 101",
+     "title": "Introduction to Environmental Studies: Environmental Change and Sustainability",
+     "department": "Environmental Sciences"
+    },
+    {
+     "college": "Irvine Valley College",
+     "code": "SRM 80",
+     "title": "INTRODUCTION TO PRINCIPLES OF SUSTAINABILITY",
+     "department": "Sustainable Resource Management"
+    },
+    {
+     "college": "Cosumnes River College",
+     "code": "GEOG 302",
+     "title": "Environmental Studies & Sustainability",
+     "department": "Geography"
+    },
+    {
+     "college": "Sacramento City College",
+     "code": "GEOG 302",
+     "title": "Environmental Studies & Sustainability",
+     "department": "Geography"
+    }
+   ]
+  },
+  {
+   "mid": "PUBS M1034",
+   "title": "Interpreting for Pediatric Genetic Disorders",
+   "group": "look",
+   "filed_under": "Public Safety",
+   "call": "move",
+   "subject": [
+    "Court Interpreting"
+   ],
+   "confidence": 50,
+   "reason": "Health care interpreting; no closer subject on the list",
+   "cobix": {
+    "call": "move",
+    "subject": "Health Care Ancillaries",
+    "confidence": 76
+   },
+   "courses": [
+    {
+     "college": "Laney College",
+     "code": "LCI 212B",
+     "title": "Interpreting for Pediatric Genetic Disorders",
+     "department": "Legal and Community Interpreting"
+    },
+    {
+     "college": "Laney College",
+     "code": "LCI 212A",
+     "title": "Interpreting for Prenatal Genetic Disorders",
+     "department": "Legal and Community Interpreting"
+    }
+   ]
+  },
+  {
+   "mid": "BUSI M1276",
+   "title": "Medical Interpretation and Translation-Spanish English",
+   "group": "look",
+   "filed_under": "Business",
+   "call": "move",
+   "subject": [
+    "Court Interpreting"
+   ],
+   "confidence": 45,
+   "reason": "Interpreting skills, though medical; no closer subject on the list",
+   "cobix": {
+    "call": "move",
+    "subject": "Foreign Languages",
+    "confidence": 84
+   },
+   "courses": [
+    {
+     "college": "Santa Ana College",
+     "code": "BA 57",
+     "title": "Medical Interpretation and Translation-Spanish English",
+     "department": "Business Applications"
+    },
+    {
+     "college": "Santa Ana College",
+     "code": "BA 132",
+     "title": "Medical Interpretation and Translation - Spanish / English",
+     "department": "Business Applications"
+    }
+   ]
+  },
+  {
+   "mid": "BUSI M9036",
+   "title": "Antique Furniture 1",
+   "group": "look",
+   "filed_under": "Business",
+   "call": "stay",
+   "subject": [
+    "Business"
+   ],
+   "confidence": 42,
+   "reason": "Title only; it could be dealing in antiques or restoring them",
+   "cobix": {
+    "call": "move",
+    "subject": "Furniture Making",
+    "confidence": 75
+   },
+   "courses": [
+    {
+     "college": "North Orange Continuing Education",
+     "code": "BUSN 253",
+     "title": "ANTIQUE FURNITURE I",
+     "department": "Business"
+    },
+    {
+     "college": "North Orange Continuing Education Credit",
+     "code": "BUSN 253",
+     "title": "ANTIQUE FURNITURE I",
+     "department": "Business"
+    }
+   ]
+  }
+ ]
+}

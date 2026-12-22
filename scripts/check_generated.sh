@@ -111,6 +111,7 @@ run "noncredit mirror pairs"    "python3 kb/_build_noncredit_mirror_pairs.py --c
 # The weaker misfile flags as a review list (S850) shows each M-ID as it stands today, so a re-mint stales it.
 run "misfile weak review list"  "python3 tests/misfile_weak_review_test.py"
 run "misfile joint read"  "python3 tests/misfile_joint_read_test.py"
+run "misfile held list"  "python3 kb/_build_misfile_held.py --check"
 run "docs corpus lint"        "python3 tests/docs_audit_test.py"
 run "docs index builder"      "python3 tests/docs_index_build_test.py"
 run "American spelling"       "python3 tests/american_spelling_test.py"
