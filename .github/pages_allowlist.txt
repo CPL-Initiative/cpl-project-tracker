@@ -428,6 +428,8 @@ publish kb/activity_reorg_alias_map.json
 publish kb/addenda_reads
 publish kb/budget_snapshot.json
 publish kb/build_cip_status_counts.js
+publish kb/caep_descriptions.json
+publish kb/caep_offerings.json
 publish kb/catalog_framing.json
 publish kb/ccr_articulation_disagreements.json
 publish kb/ccr_cpl_funnel.json

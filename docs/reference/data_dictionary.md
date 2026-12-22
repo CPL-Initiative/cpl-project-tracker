@@ -467,9 +467,9 @@ connected). Stages are the register's: Found, Assessed, Asked, Connected, Schedu
 - **Owner / steward:** The California Adult Education Program (CAEP); each consortium reports its own programs.
 - **Grain:** One row per institution and program.
 - **Refresh:** By export; the one read is dated 2026-11-23.
-- **How we procure or connect today:** A workbook handed over by hand. Only the rows matched to a credential are on file, in the Adult Education and Noncredit CPL Starting Points page's data; the workbook itself is not.
-- **Access and terms:** Program listings, no student data. Terms for a wider reuse *to confirm* with CAEP.
-- **Planned improvements:** File every row of the workbook with its credential match and a 0-100 confidence; then a list of partners beside each credential.
+- **How we procure or connect today:** A workbook handed over by hand. Every record is on file in `kb/caep_offerings.json`, and 5,272 descriptions in `kb/caep_descriptions.json` with staff names, their contacts and phone numbers taken out. The workbook stays in the private vault.
+- **Access and terms:** Program listings, no student data. Published in full on Sam's go (2026-12-22), descriptions included; an office inbox may be shown, a person's name, email or phone number may not.
+- **Planned improvements:** A list of partners beside each credential.
 - **Confidence method:** Not connected.
 - **Evidence in the repo:** `docs/reference/data_sources.md::### The CAEP noncredit inventory`, `library/adult-ed-cpl-starting-points/caep_core.json`.
 
@@ -479,7 +479,9 @@ connected). Stages are the register's: Found, Assessed, Asked, Connected, Schedu
 | consortium, county, region | text | Where it sits | region joins the college's region |
 | credential named | text | The credential the program says it prepares for | the credential's name in the Credentials list |
 | CIP code and title | text | The program's own classification; labels the program, never decides a match |  |
-| who teaches it | text | `ae` adult school, `rop` regional occupational program, `nc` college noncredit |  |
+| who teaches it | text | `adult_school`, `rop`, `college_noncredit`, `outside_provider`, `national_online_catalog` or `not_recorded` |  |
+| description | text | The program in the school's own words, staff names and contacts removed; 60 records have none |  |
+| match flag, match confidence | text, 0-100 | How the credential was matched (`stated_credential` 95, `program_name` 80, `same_title` 50 to 70, `no_match` 0) |  |
 
 ### CVC offerings
 

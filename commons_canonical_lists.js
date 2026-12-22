@@ -1,6 +1,6 @@
 /* commons_canonical_lists.js — Commons Canonical Lists.
  *
- * #commons/lists and #commons/lists/<tab> open the fourteen collection lists.
+ * #commons/lists and #commons/lists/<tab> open the fifteen collection lists.
  * The view stays closed until a COBI team phrase (localStorage cpl_team_pass,
  * CPL_TEAM_PHRASE) or a magic-link session (cpl_session.js / sessionStorage
  * cpl_sb) is present. It does not invent a password. Reads use
@@ -20,7 +20,7 @@
      that helper has not loaded (a bare test). */
   var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
   var PAGE = 40;
-  var TABS = ["subjects", "courses", "crs", "exhibits", "credentials", "programs", "slos", "course_slos", "plos", "program_plos", "skills", "ppm", "agency_issuers", "training_agencies"];
+  var TABS = ["subjects", "courses", "crs", "exhibits", "credentials", "programs", "slos", "course_slos", "plos", "program_plos", "skills", "ppm", "agency_issuers", "training_agencies", "offerings"];
   var SERVER = { programs: 1, slos: 1, course_slos: 1, plos: 1, program_plos: 1 };
   /* Wave 2 PR 9: the Common CR Reference's queue, now filters on this list. Ids are the old
      #cr-reference/<id> addresses, so a bookmark lands on the same rows. */
@@ -35,8 +35,31 @@
     { id: "solo", label: "Single wording" },
     { id: "flagged", label: "Your flags" }
   ];
-  var CR_QUEUE_IDS = {};
-  CR_FILTERS.forEach(function (f) { CR_QUEUE_IDS[f.id] = 1; });
+  /* Learning partner offerings: who teaches each program. The national online catalog listings (ed2go, UGotClass) that
+     schools resell start hidden, with a filter that shows them (Sam, 2026-12-21). */
+  var OFFER_FILTERS = [
+    { id: "adult_school", label: "Adult schools" },
+    { id: "rop", label: "ROPs" },
+    { id: "college_noncredit", label: "College noncredit" },
+    { id: "outside_provider", label: "Outside providers" },
+    { id: "not_recorded", label: "Not recorded" },
+    { id: "credential", label: "Matched to a credential" },
+    { id: "national_online_catalog", label: "Online catalogs" }
+  ];
+  var OFFER_WORD = { adult_school: "Adult school", rop: "ROP", college_noncredit: "College noncredit", outside_provider: "Outside provider",
+    not_recorded: "Not recorded", national_online_catalog: "National online catalog" };
+  var OFFER_WHY = { stated_credential: "The school's record names the credential.", program_name: "The program's name matches the credential.",
+    same_title: "Most programs with this title match the credential.", no_match: "No credential matched yet." };
+  /* A tab with filter words of its own: the words, their group's name, and the word for no filter. */
+  var QUEUES = {
+    crs: { list: CR_FILTERS, name: "Queue", all: "All queues" },
+    offerings: { list: OFFER_FILTERS, name: "Show", all: "All but online catalogs" }
+  };
+  function queueIs(tab, id) { return !!QUEUES[tab] && QUEUES[tab].list.some(function (f) { return f.id === id; }); }
+  function inQueue(tab, r, id) {
+    if (id === "all") return !(tab === "offerings" && r.queues && r.queues.national_online_catalog);
+    return !!(r.queues && r.queues[id]);
+  }
   var FILTERS = { course_slos: 1, program_plos: 1 };
   var SUBJECT_COL = { courses: 1, crs: 1, exhibits: 1, programs: 1, course_slos: 1, program_plos: 1 };
   /* TOP area to a Common SUBJ, display only. TOP never decides a discipline;
@@ -168,6 +191,16 @@
       where: "kb/credentials.json, credential_reference_data.js, public.chatbox_credentials",
       caption: "Distinct training agency names recorded on MAP exhibits. COBI has no training-agency table. The names include high schools, districts, ROPs, apprenticeship sponsors, academies, and a few placeholders.",
       relies: "Telling the agency that issues a credential apart from the one that trains for it, articulating apprenticeships and academies, and credit by exam with high schools and ROPs."
+    },
+    offerings: {
+      label: "Learning partner offerings (CAEP)",
+      readOnly: true,
+      find: "Find a program, school, county or credential",
+      canonical: "No. Program names as each school recorded them.",
+      source: "California Adult Education Program (CAEP) noncredit inventory, export of 2026-11-23",
+      where: "kb/caep_offerings.json, kb/caep_descriptions.json",
+      caption: "Career programs that adult schools, regional occupational programs and college noncredit divisions reported to the California Adult Education Program. A credential shows when the school's record names it or the program's name matches it, with how sure the match is. The listings that schools resell from national online catalogs (ed2go, UGotClass) are hidden until you choose Online catalogs.",
+      relies: "Finding which learning partner prepares students for a credential, and which partner's program could carry college credit."
     }
   };
 
@@ -1219,6 +1252,59 @@
     });
   }
 
+  /* A program's description, as the school wrote it with staff names taken out (Sam, 2026-12-22). They are read when a
+     row is opened, not with the list. */
+  var offerText = null, offerAsked = false;
+  function ensureOfferText() {
+    if (offerAsked) return;
+    offerAsked = true;
+    getJSON("kb/caep_descriptions.json").then(function (j) { offerText = j; }, function () { offerText = { failed: true }; })
+      .then(function () { if (state.host && state.tab === "offerings") paint(); });
+  }
+  function offerDescription(id) {
+    if (!offerText) return "Loading…";
+    if (offerText.failed) return "The descriptions could not be read. Reload the page to try again.";
+    return offerText.of[id] == null ? "None on file." : offerText.texts[offerText.of[id]];
+  }
+
+  function loadOfferings() {
+    return getJSON("kb/caep_offerings.json").then(function (j) {
+      var F = j.fields, T = j.tables;
+      var rows = j.rows.map(function (raw) {
+        var o = {}, q = {};
+        F.forEach(function (f, i) { o[f] = T[f] ? T[f][raw[i]] : raw[i]; });
+        q[o.taught_by] = 1;
+        if (o.credentials.length) q.credential = 1;
+        return {
+          title: esc(o.program),
+          statusRaw: "",
+          code: o.id,
+          queues: q,
+          school: esc(o.institution),
+          county: esc(o.county),
+          taughtBy: OFFER_WORD[o.taught_by] || o.taught_by,
+          credential: o.credentials.join("; "),
+          sure: o.credentials.length ? o.match_confidence : null,
+          fields: fieldsOf([
+            ["School or college", o.institution],
+            ["Taught by", OFFER_WORD[o.taught_by] || o.taught_by],
+            ["Provider, as recorded", o.provider],
+            ["Credential it matches", o.credentials.join("; ")],
+            ["Why it matches", OFFER_WHY[o.match_flag] || o.match_flag],
+            ["Credential the school names", o.credential_stated],
+            ["Hours", o.hours],
+            ["Area of study", o.cip_title],
+            ["Consortium", o.consortium],
+            ["County", o.county],
+            ["Record", o.id]
+          ])
+        };
+      });
+      if (rows.length !== j.count) throw new Error("The file says " + fmt(j.count) + " programs and holds " + fmt(rows.length) + ".");
+      return { rows: rows, total: rows.length };
+    });
+  }
+
   var registryPromise = null;
   function registry() {
     if (!registryPromise) registryPromise = getJSON("kb/status/canonical_lists_registry.json");
@@ -1303,6 +1389,7 @@
     else if (tab === "plos") job = loadPlos(ctx);
     else if (tab === "program_plos") job = loadProgramPlos(ctx);
     else if (tab === "skills") job = loadSkills();
+    else if (tab === "offerings") job = loadOfferings();
     else job = loadRegistry(tab);
     if (ADAPTERS[tab]) {
       /* The list draws first; the live saves read back after and repaint, so a slow read never holds the list. */
@@ -1342,7 +1429,7 @@
     var rows = bag.rows.filter(function (r) {
       var st = rowStatus(tab, r);
       if (state.statusFilter !== "all" && st !== state.statusFilter) return false;
-      if (tab === "crs" && state.queueFilter !== "all" && !(r.queues && r.queues[state.queueFilter])) return false;
+      if (QUEUES[tab] && !inQueue(tab, r, state.queueFilter)) return false;
       if (FILTERS[tab] && state.college !== "all" && SERVER[tab] && r.college && r.college !== state.college) return false;
       if (FILTERS[tab] && state.subject !== "all" && r.subject && r.subject !== state.subject && esc(r.topCode).indexOf(Object.keys(TOP_TO_SUBJ).filter(function (k) { return TOP_TO_SUBJ[k] === state.subject; })[0] || "\u0000") !== 0) {
         if (tab === "course_slos" && r.subject !== state.subject) return false;
@@ -1366,6 +1453,9 @@
         }
         if (state.sortCol === "proposed") return alphaKey(rowProposed(tab, r) || "\uffff");
         if (state.sortCol === "status") return alphaKey(rowStatus(tab, r));
+        if (state.sortCol === "taught") return alphaKey(r.taughtBy || "\uffff");
+        if (state.sortCol === "credential") return alphaKey(r.credential || "\uffff");
+        if (state.sortCol === "sure") return String(100 - (r.sure == null ? -1 : r.sure)).padStart(3, "0");
         return alphaKey(rowTitle(tab, r));
       }
       if (state.sortCol == null) return alphaKey(rowTitle(tab, a)).localeCompare(alphaKey(rowTitle(tab, b)));
@@ -1505,7 +1595,7 @@
   function address() {
     var tab = state.tab || "subjects";
     var tail = "";
-    if (tab === "crs" && state.queueFilter && state.queueFilter !== "all") tail = "/" + state.queueFilter;
+    if (QUEUES[tab] && state.queueFilter && state.queueFilter !== "all") tail = "/" + state.queueFilter;
     else if (state.words) tail = "/" + encodeURIComponent(state.words);
     return "commons/lists/" + tab + tail;
   }
@@ -1610,6 +1700,7 @@
   }
   function hideableCols(tab) {
     var c = [];
+    if (META[tab].readOnly) return c;
     if (SUBJECT_COL[tab]) c.push("subject");
     c.push("proposed", "status");
     return c;
@@ -1673,6 +1764,7 @@
         state.curateOpen = false;
         state.editing = null;
         if (state.sortCol === "subject" && !SUBJECT_COL[key]) state.sortCol = null;
+        if (META[key].readOnly ? /^(proposed|status)$/.test(state.sortCol) : /^(taught|credential|sure)$/.test(state.sortCol)) state.sortCol = null;
         setHash(key);
         if (!bagFor(key).ready) loadTab(key, false).then(paint);
         else paint();
@@ -1700,7 +1792,7 @@
       }
     }
     var tools = el("div", { class: "ccl-tools" });
-    var find = el("input", { class: "ccl-find", type: "search", value: state.query, "aria-label": "Find in " + meta.label, placeholder: "Find in " + meta.label.toLowerCase() });
+    var find = el("input", { class: "ccl-find", type: "search", value: state.query, "aria-label": "Find in " + meta.label, placeholder: meta.find || ("Find in " + meta.label.toLowerCase()) });
     find.addEventListener("input", function () {
       state.query = find.value;
       state.words = "";
@@ -1714,23 +1806,23 @@
       else { paint(); refocus(); }
     });
     tools.appendChild(find);
-    var show = el("span", { text: "Show " });
-    tools.appendChild(show);
+    if (!meta.readOnly) tools.appendChild(el("span", { text: "Show " }));
     function statusBtn(id, label, n) {
       var b = el("button", { type: "button", class: "ccl-word", "aria-pressed": state.statusFilter === id ? "true" : "false", text: label + " (" + fmt(n) + ")" });
       b.addEventListener("click", function () { state.statusFilter = id; state.visible = PAGE; paint(); });
       tools.appendChild(b);
     }
-    statusBtn("all", "All", bag.total != null ? bag.total : bag.rows.length);
+    if (!meta.readOnly) statusBtn("all", "All", bag.total != null ? bag.total : bag.rows.length);
     if (counts.Curated) statusBtn("Curated", "Curated", counts.Curated);
-    if (counts["Not curated"] || state.statusFilter === "Not curated") statusBtn("Not curated", "Not curated", counts["Not curated"]);
-    if (tab === "crs") {
+    if (!meta.readOnly && counts["Not curated"] || state.statusFilter === "Not curated") statusBtn("Not curated", "Not curated", counts["Not curated"]);
+    if (QUEUES[tab]) {
+      var Q = QUEUES[tab];
       var qCounts = {};
-      CR_FILTERS.forEach(function (f) { qCounts[f.id] = 0; });
+      Q.list.forEach(function (f) { qCounts[f.id] = 0; });
       bag.rows.forEach(function (r) {
-        CR_FILTERS.forEach(function (f) { if (r.queues && r.queues[f.id]) qCounts[f.id] += 1; });
+        Q.list.forEach(function (f) { if (r.queues && r.queues[f.id]) qCounts[f.id] += 1; });
       });
-      var qrow = el("div", { class: "ccl-tools", role: "group", "aria-label": "Queue" });
+      var qrow = el("div", { class: "ccl-tools", role: "group", "aria-label": Q.name });
       function qBtn(id, label, n) {
         var b = el("button", { type: "button", class: "ccl-word", "aria-pressed": state.queueFilter === id ? "true" : "false", text: label + " (" + fmt(n) + ")" });
         b.addEventListener("click", function () {
@@ -1742,17 +1834,17 @@
         });
         qrow.appendChild(b);
       }
-      qBtn("all", "All queues", bag.rows.length);
-      CR_FILTERS.forEach(function (f) {
+      qBtn("all", Q.all, bag.rows.filter(function (r) { return inQueue(tab, r, "all"); }).length);
+      Q.list.forEach(function (f) {
         if (qCounts[f.id] || state.queueFilter === f.id) qBtn(f.id, f.label, qCounts[f.id]);
       });
     }
     var queue = uncurated(SERVER[tab] ? bag.rows : rowsAll);
     var cur = el("button", { type: "button", class: "ccl-curate", text: state.curateOpen ? "Close Curate" : ("Curate (" + queue.length + ")") });
     cur.addEventListener("click", function () { state.curateOpen = !state.curateOpen; paint(); });
-    tools.appendChild(cur);
+    if (!meta.readOnly) tools.appendChild(cur);
     panel.appendChild(tools);
-    if (tab === "crs" && qrow) panel.appendChild(qrow);
+    if (qrow) panel.appendChild(qrow);
 
     if (FILTERS[tab]) {
       var filters = el("div", { class: "ccl-tools" });
@@ -1789,7 +1881,7 @@
     wrap.addEventListener("click", function () { state.wrap = !state.wrap; paint(); });
     note.appendChild(wrap);
     var cols = el("span", { class: "ccl-cols", role: "group", "aria-label": "Columns" });
-    cols.appendChild(el("span", { text: "Columns:" }));
+    if (hideableCols(tab).length) cols.appendChild(el("span", { text: "Columns:" }));
     hideableCols(tab).forEach(function (col) {
       var off = colHidden(tab, col);
       var label = (col === "subject" && !FILTERS[tab]) ? "Common subject" : COL_LABEL[col];
@@ -1813,13 +1905,18 @@
     var table = el("table", { class: "ccl-table " + (state.wrap ? "ccl-wrap" : "ccl-nowrap") });
     var colg = el("colgroup");
     var showSubject = SUBJECT_COL[tab] && !colHidden(tab, "subject");
-    var showProposed = !colHidden(tab, "proposed");
-    var showStatus = !colHidden(tab, "status");
+    var showProposed = !meta.readOnly && !colHidden(tab, "proposed");
+    var showStatus = !meta.readOnly && !colHidden(tab, "status");
     function px(w) { return typeof w === "number" ? w + "px" : w; }
-    var itemDefault = showProposed ? (SUBJECT_COL[tab] ? "38%" : "44%") : (showSubject ? "60%" : "75%");
+    var itemDefault = meta.readOnly ? "39%" : showProposed ? (SUBJECT_COL[tab] ? "38%" : "44%") : (showSubject ? "60%" : "75%");
     colg.appendChild(el("col", { style: "width:" + px(state.widths.item || itemDefault) }));
     if (showSubject) colg.appendChild(el("col", { style: "width:" + px(state.widths.subject || "16%") }));
     if (tab === "ppm") colg.appendChild(el("col", { style: "width:26%" }));
+    if (tab === "offerings") {
+      colg.appendChild(el("col", { style: "width:" + px(state.widths.taught || "19%") }));
+      colg.appendChild(el("col", { style: "width:" + px(state.widths.credential || "23%") }));
+      colg.appendChild(el("col"));
+    }
     if (showProposed) colg.appendChild(el("col", showStatus ? { style: "width:" + px(state.widths.proposed || (SUBJECT_COL[tab] ? "32%" : "40%")) } : {}));
     if (showStatus) colg.appendChild(el("col"));
     table.appendChild(colg);
@@ -1829,7 +1926,7 @@
       var cell = el("th", { scope: "col", class: cls || "", "aria-sort": state.sortCol === col ? (state.sortDir === 1 ? "ascending" : "descending") : "none" });
       var wrapH = el("div", { style: "position:relative;padding-right:12px" });
       wrapH.appendChild(headerBtn(col, label));
-      if (col !== "status") wrapH.appendChild(grip(col === "item" ? "item" : col === "subject" ? "subject" : "proposed"));
+      if (col !== "status" && col !== "sure") wrapH.appendChild(grip(col));
       cell.appendChild(wrapH);
       return cell;
     }
@@ -1839,6 +1936,11 @@
       var ep = el("th", { scope: "col", text: "" });
       ep.appendChild(glossaryNode("Entry point"));
       hr.appendChild(ep);
+    }
+    if (tab === "offerings") {
+      hr.appendChild(th("", "taught", "Taught by"));
+      hr.appendChild(th("", "credential", "Credential it matches"));
+      hr.appendChild(th("", "sure", "How sure"));
     }
     if (showProposed) hr.appendChild(th("", "proposed", "Proposed title"));
     if (showStatus) hr.appendChild(th("", "status", "Status"));
@@ -1857,7 +1959,13 @@
       if (r.code && (tab === "courses" || tab === "credentials")) td.appendChild(el("span", { class: "ccl-code", text: r.code }));
       if (!SUBJECT_COL[tab] && r.also) td.appendChild(el("span", { class: "ccl-code", text: "Also: " + r.also }));
       if (FILTERS[tab] && (r.college || r.code)) td.appendChild(el("span", { class: "ccl-code", text: [r.college, r.code].filter(Boolean).join(" · ") }));
+      if (tab === "offerings") td.appendChild(el("span", { class: "ccl-code", text: [r.school, r.county ? r.county + " County" : ""].filter(Boolean).join(" · ") }));
       tr.appendChild(td);
+      if (tab === "offerings") {
+        tr.appendChild(el("td", { class: "ccl-left", text: r.taughtBy }));
+        tr.appendChild(el("td", { class: "ccl-left", text: r.credential || "None yet" }));
+        tr.appendChild(el("td", { class: "ccl-center" }, [r.sure == null ? "—" : bar100(r.sure, r.credential)]));
+      }
       if (showSubject) tr.appendChild(el("td", { class: "ccl-center", text: commonSubject(tab, r) }));
       if (tab === "ppm") {
         var linkTd = el("td");
@@ -2326,9 +2434,9 @@
     });
   }
   // score is 0-100 (commons_assist.js rounds j * 100); confBar takes 0-1 and multiplies by 100.
-  function bar100(score) {
+  function bar100(score, about) {
     var C = window.CPL_COMMONS;
-    if (C && typeof C.confBar === "function") { try { var n = C.confBar(score / 100, "Match with the item you started from"); if (n && n.nodeType) return n; } catch (e) { /* fall back to the number */ } }
+    if (C && typeof C.confBar === "function") { try { var n = C.confBar(score / 100, about || "Match with the item you started from"); if (n && n.nodeType) return n; } catch (e) { /* fall back to the number */ } }
     return el("span", { class: "ccl-cap", text: "Match " + score + " of 100" });
   }
   /* P0.4c: a tab with no save adapter gets the group and Copy prompt; nothing in it saves from the page. */
@@ -2474,7 +2582,7 @@
     var aside = el("aside", { class: "ccl-side", "aria-label": state.curateOpen ? "Curate" : "Details" });
     aside.style.width = state.widths.side + "px";
     aside.style.flex = "0 0 " + state.widths.side + "px";
-    if (state.curateOpen) {
+    if (state.curateOpen && !meta.readOnly) {
       var head = el("div", { class: "ccl-side-h" });
       head.appendChild(document.createTextNode("Curate · " + meta.label + " (" + queue.length + " left)"));
       var back = el("button", { type: "button", class: "ccl-word", text: "Details" });
@@ -2570,6 +2678,7 @@
     }
     if (!state.picked[tab]) state.picked[tab] = rowKey(tab, selected);
     ensureCourseNarrative(selected);
+    if (tab === "offerings") ensureOfferText();
     aside.appendChild(el("div", { class: "ccl-side-h", text: rowTitle(tab, selected) }));
     var body2 = el("div", { class: "ccl-side-b" });
     function addItem(label, value, node) {
@@ -2579,10 +2688,11 @@
       else block.appendChild(el("p", { class: "ccl-dd", text: value }));
       body2.appendChild(block);
     }
-    addItem("Status", rowStatus(tab, selected));
-    if (rowStatus(tab, selected) === "Not curated") addItem("Proposed title", rowProposed(tab, selected));
+    if (tab === "offerings") addItem("Description", "", el("p", { class: "ccl-dd", style: "white-space:pre-line", text: offerDescription(selected.code) }));
+    if (!meta.readOnly) addItem("Status", rowStatus(tab, selected));
+    if (!meta.readOnly && rowStatus(tab, selected) === "Not curated") addItem("Proposed title", rowProposed(tab, selected));
     // Sam, 2026-12-19: Subjects shows no Detail line; Status says all a reader needs.
-    if (tab !== "subjects") addItem("Detail", state.curated[rowKey(tab, selected)] ? "Curated in this session" : cleanDetail(selected.statusRaw));
+    if (tab !== "subjects" && !meta.readOnly) addItem("Detail", state.curated[rowKey(tab, selected)] ? "Curated in this session" : cleanDetail(selected.statusRaw));
     if (selected.entryUrl && meta.codeLabel) {
       var a = el("a", { href: selected.entryUrl, target: "_blank", rel: "noopener noreferrer", text: entryLabel(selected.entryUrl) });
       a.setAttribute("aria-label", entryLabel(selected.entryUrl) + ", opens in a new tab");
@@ -2594,7 +2704,7 @@
     if (tab === "subjects" && selected.note) addItem("Note", selected.note);
     if (selected.secondary) addItem("Secondary subjects", selected.secondary);
     if (selected.ase) addItem("Credit at each college", "", aseBlock(selected));
-    else narrativeBlocks(selected).forEach(function (n) { body2.appendChild(n); });
+    else if (!meta.readOnly) narrativeBlocks(selected).forEach(function (n) { body2.appendChild(n); });
     (selected.fields || []).forEach(function (f) {
       if (f.label === "Reviewed by" || /email/i.test(f.label)) return;
       addItem(f.label, f.value);
@@ -2617,13 +2727,13 @@
     state.noted = opts && opts.noted;
     var parts = (tab || "subjects").split("/"), next = parts[0], words = parts.slice(1).join("/");
     if (TABS.indexOf(next) < 0) { next = "subjects"; words = ""; }
-    var queueWord = next === "crs" && CR_QUEUE_IDS[words] ? words : "";
+    var queueWord = queueIs(next, words) ? words : "";
     if (queueWord) words = "";
     var changed = state.tab !== next || (!!SERVER[next] && !!words && words !== state.query);
     if (state.tab !== next && !words) state.query = "";
     state.tab = next;
     state.words = words;
-    if (next === "crs") {
+    if (QUEUES[next]) {
       state.queueFilter = queueWord || "all";
       if (queueWord) { state.statusFilter = "all"; state.curateOpen = false; state.visible = PAGE; }
     } else state.queueFilter = "all";
