@@ -80,13 +80,26 @@ check(mr.compute_plan(C5, {}, CUR5, SEED, F5, {}, min_confidence=75, rekey_same=
 check(mr.compute_plan({"DANC M1027": {"discipline": "Dance"}}, {}, {}, SEED, [flag("DANC M1027", "Dance")], {},
                       rekey_same=True)["alias"] == {}, "an id already on its code never moves")
 
-# S862: the committed ready plan covers exactly the ready rows, and moves only what the member check agrees on.
+# S862: a move Sam ruled by name passes a person's title, a mixed group and a target with several codes; any other is held.
+C6 = {"DENT M1009": {"discipline": "Dental Technology"}, "DENT M1030": {"discipline": "Dental Technology"}}
+CUR6 = {k: {"unified_title": "T", "reviewed_by": "p@x.org"} for k in C6}
+p6 = mr.compute_plan(C6, {}, CUR6, SEED, [flag("DENT M1009", "Dance"), flag("DENT M1030", "Dance")], {},
+                     checks={k: {"verdict": "mixed"} for k in C6}, ruled={"DENT M1009": {"why": "ruled"}})
+check(p6["alias"] == {"DENT M1009": "DANC M1009"} and p6["moves"]["DENT M1030"]["status"] == "held_person"
+      and all(v["pass"] for v in p6["validation"].values()), "only the move a ruling names passes a hold")
+SEED6 = {**SEED, "Dance": {**SEED["Dance"], "umbrella_codes": ["DANC", "BALL"]}}
+one = lambda r: mr.compute_plan(C6, {}, {}, SEED6, [flag("DENT M1009", "Dance")], {}, ruled=r)["alias"]  # noqa: E731
+check(one({"DENT M1009": {"why": "x"}}) == {} and one({"DENT M1009": {"why": "x", "code": "BALL"}}) == {"DENT M1009": "BALL M1009"},
+      "a target with several codes moves only when the ruling names the code")
+
+# S862: the committed ready plan covers exactly the ready rows, and moves all of them, the five holds by Sam's ruling.
 import _misfile_ready_dryrun as rd  # noqa: E402
 _plan, _chk = mr.load(rd.PLAN), mr.load(rd.CHECK)["checks"]
 _ready = {f["mid"] for f in rd.flags_of(mr.load(rd.JOINT))}
 check(set(_plan["moves"]) == _ready == set(_chk), "the ready plan and its member check cover the ready rows")
-check(all(_chk[k]["verdict"] == "agree" for k in _plan["alias"]) and all(v["pass"] for v in _plan["validation"].values()),
-      "the ready plan moves only agreeing groups and passes its checks")
+check(set(_plan["alias"]) == _ready and len(_ready) == 235 and all(v["pass"] for v in _plan["validation"].values())
+      and all(_chk[k]["verdict"] == "agree" or k in rd.RULED for k in _plan["alias"]),
+      "the ready plan moves all 235: agreeing groups, and the ones Sam's ruling carries")
 
 import json  # noqa: E402
 import tempfile  # noqa: E402

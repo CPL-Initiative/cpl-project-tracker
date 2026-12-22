@@ -55,6 +55,11 @@ try:
     check("a flag nobody read stops the build", False)
 except SystemExit:
     check("a flag nobody read stops the build", True)
+import _misfile_joint_read as jr  # noqa: E402
+_held = {"rows": [{"group": "look", "mid_today": "A", "filed_under": "Art"}, {"group": "ready", "mid_today": "B", "filed_under": "Art"}]}
+check("a held row whose card changed subject is named, a ready one is not",
+      jr.held_rows_that_moved(_held, {"A": {"discipline": "Dance"}}) == ["A"]
+      and jr.held_rows_that_moved(_held, {"A": {"discipline": "Art"}}) == [])
 r = subprocess.run([sys.executable, os.path.join(ROOT, "kb", "_misfile_joint_read.py"), "--check"],
                    capture_output=True, text=True)
 check("the committed files are current", r.returncode == 0)

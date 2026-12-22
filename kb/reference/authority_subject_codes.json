@@ -1,6 +1,6 @@
 {
   "_about": "Every C-ID / CCN subject code in kb/reference, the disciplines its rows sit under in kb/promotions.json (evidence), and where it is attributed (basis: ruled | canonical | majority | name); dismissed pairs are item 17 of the 2026-09-03 rulings. Built by kb/_seed_authority_codes.py.",
-  "_built_at": "2026-12-21",
+  "_built_at": "2026-12-22",
   "_rules": {
     "majority_floor": 4,
     "dismissed_pairs": [
@@ -102,15 +102,15 @@
       "system": "c-id",
       "code": "ADS",
       "evidence": {
-        "Counseling": 6,
-        "Addiction Paraprofessional Training": 3,
+        "Counseling": 5,
+        "Addiction Paraprofessional Training": 4,
         "Health": 1
       },
       "attributed": [],
       "dismissed": [
         {
           "discipline": "Counseling",
-          "rows": 6
+          "rows": 5
         }
       ],
       "name_home_reason": null
@@ -1216,7 +1216,7 @@
       "code": "PH",
       "evidence": {
         "Health": 31,
-        "Counseling": 1,
+        "Addiction Paraprofessional Training": 1,
         "Kinesiology": 1,
         "Psychology": 1,
         "Respiratory Technologies": 1

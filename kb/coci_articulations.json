@@ -14437,7 +14437,7 @@
       "colleges_offering_count": 2,
       "_identities_rekeyed_from": "CAHM M1002"
     },
-    "CULN M1051": {
+    "BREW M1051": {
       "identity_system": "M-ID",
       "title": "Basic Winemaking",
       "discipline": "Culinary Arts/Food Technology",
@@ -42637,7 +42637,7 @@
       "colleges_offering_count": 4,
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "CNST M1079": {
+    "WELD M1183": {
       "identity_system": "M-ID",
       "title": "Welding 2 SMAW",
       "discipline": "Construction Technology",
@@ -44170,7 +44170,7 @@
       "colleges_offering_count": 4,
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "COSM M1023": {
+    "BARB M1023": {
       "identity_system": "M-ID",
       "title": "Barbering",
       "discipline": "Cosmetology",
@@ -48950,7 +48950,7 @@
       "colleges_offering_count": 4,
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "MACH M1041": {
+    "WELD M1187": {
       "identity_system": "M-ID",
       "title": "Welding 1",
       "discipline": "Machine Tool Technology",
@@ -48970,7 +48970,7 @@
       "colleges_offering_count": 4,
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "MACH M1044": {
+    "WELD M1188": {
       "identity_system": "M-ID",
       "title": "Welding 2",
       "discipline": "Machine Tool Technology",
@@ -103708,7 +103708,7 @@
       "_remint_from": "M-ID CAHM 102"
     },
     {
-      "course_id": "CULN M1051",
+      "course_id": "BREW M1051",
       "identity_system": "M-ID",
       "identity_confidence": 0.68,
       "exhibit_id": "MAPICI-W&SE1-1-001",
@@ -103737,7 +103737,7 @@
       "_remint_from": "M-ID CAHM 104"
     },
     {
-      "course_id": "CULN M1051",
+      "course_id": "BREW M1051",
       "identity_system": "M-ID",
       "identity_confidence": 0.68,
       "exhibit_id": "MAPICI-W&SE2-1-001",
@@ -105122,7 +105122,7 @@
       "_remint_from": "M-ID CARPT 100"
     },
     {
-      "course_id": "CNST M1079",
+      "course_id": "WELD M1183",
       "identity_system": "M-ID",
       "identity_confidence": 0.68,
       "exhibit_id": "MAPICA-CTCC10-1-001",
@@ -123234,7 +123234,7 @@
       "_remint_from": "M-ID COSA 138"
     },
     {
-      "course_id": "COSM M1023",
+      "course_id": "BARB M1023",
       "identity_system": "M-ID",
       "identity_confidence": 0.85,
       "exhibit_id": "MAPICI-BL1-1-001",
@@ -190793,7 +190793,7 @@
       "_remint_from": "M-ID MACH 118"
     },
     {
-      "course_id": "MACH M1041",
+      "course_id": "WELD M1187",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPICA-CTCC10-1-001",
@@ -190826,7 +190826,7 @@
       "_remint_from": "M-ID MACH 140"
     },
     {
-      "course_id": "MACH M1041",
+      "course_id": "WELD M1187",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPICA-IWTC7-1-001",
@@ -190859,7 +190859,7 @@
       "_remint_from": "M-ID MACH 140"
     },
     {
-      "course_id": "MACH M1044",
+      "course_id": "WELD M1188",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPICA-CTCC10-1-001",
@@ -190896,7 +190896,7 @@
       "_remint_from": "M-ID MACH 142"
     },
     {
-      "course_id": "MACH M1044",
+      "course_id": "WELD M1188",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPICA-IWTC8-1-001",

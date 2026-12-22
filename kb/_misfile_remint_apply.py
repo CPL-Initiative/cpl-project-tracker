@@ -231,7 +231,8 @@ def report(plan, applied=None):
     L += ["", "## After the merge", "",
           "1. `supabase-rekey.yml` with `alias_map_path` = `kb/misfile_remint_out/%s/apply/alias_map.json`, before the "
           "next cron's curation sync." % DATE,
-          "2. `kb/migrations/%s.sql` runs through `supabase-migrate.yml`." % MIGRATION_STEM,
+          "2. `kb/migrations/%s.sql` runs through `supabase-migrate.yml`." % MIGRATION_STEM if plan["discipline_fixes"]
+          else "2. No migration: no live discipline row disagrees with its target.",
           "3. One live SELECT on the receipt: no kb_curation row left on an old id, and the discipline row(s) read back.", ""]
     return "\n".join(L)
 
@@ -246,6 +247,8 @@ def write_outputs(plan, root=ROOT, applied=None):
         f.write(fresh_read_sql(plan))
     with open(os.path.join(d, "report.md"), "w", encoding="utf-8") as f:
         f.write(report(plan, applied))
+    if not plan["discipline_fixes"]:      # nothing live disagrees, so no migration is written (S862)
+        return d
     a, r = migrations(plan)
     mig = os.path.join(root, "kb", "migrations")
     with open(os.path.join(mig, MIGRATION_STEM + ".sql"), "w", encoding="utf-8") as f:

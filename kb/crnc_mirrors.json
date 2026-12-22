@@ -1121,7 +1121,7 @@
     ]
    ]
   },
-  "AVIA M1021": {
+  "UASY M1021": {
    "class": "band_mix",
    "nc_total": 1,
    "nc_mirrored": 0,
@@ -1814,7 +1814,7 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "DRAF M1009": {
+  "MULT M1114": {
    "class": "mirror",
    "nc_total": 1,
    "nc_mirrored": 1,
@@ -1832,7 +1832,7 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "DRAF M1024": {
+  "MULT M1181": {
    "class": "mirror",
    "nc_total": 1,
    "nc_mirrored": 1,
@@ -4377,7 +4377,7 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "BIOL M1227": {
+  "FDNT M1227": {
    "class": "mirror",
    "nc_total": 1,
    "nc_mirrored": 0,
@@ -5080,7 +5080,7 @@
     ]
    ]
   },
-  "BUSI M1003": {
+  "OSHA M1015": {
    "class": "band_mix",
    "nc_total": 1,
    "nc_mirrored": 0,
@@ -7874,7 +7874,7 @@
     ]
    ]
   },
-  "FCSH M9038": {
+  "ARTS M9044": {
    "class": "band_mix",
    "nc_total": 2,
    "nc_mirrored": 0,
@@ -16029,7 +16029,7 @@
     ]
    ]
   },
-  "GFCD M1047": {
+  "PHOT M1144": {
    "class": "mirror",
    "nc_total": 1,
    "nc_mirrored": 1,
@@ -17260,7 +17260,7 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "COUN M1066": {
+  "ADDS M1066": {
    "class": "band_mix",
    "nc_total": 1,
    "nc_mirrored": 0,
@@ -18280,7 +18280,7 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "KINE M1143": {
+  "PTAS M1143": {
    "class": "band_mix",
    "nc_total": 1,
    "nc_mirrored": 0,
@@ -20593,7 +20593,7 @@
     ]
    ]
   },
-  "HLTH M9024": {
+  "OCTA M9024": {
    "class": "mirror",
    "nc_total": 1,
    "nc_mirrored": 1,
@@ -20605,7 +20605,7 @@
     ]
    ]
   },
-  "BUSI M9128": {
+  "REAL M9128": {
    "class": "mirror",
    "nc_total": 1,
    "nc_mirrored": 1,
@@ -22222,13 +22222,13 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "HLTH M1009": {
+  "PTAS M1037": {
    "class": "band_mix",
    "nc_total": 1,
    "nc_mirrored": 0,
    "pairs": []
   },
-  "HLTH M1155": {
+  "PTAS M1155": {
    "class": "band_mix",
    "nc_total": 1,
    "nc_mirrored": 0,
@@ -23295,7 +23295,7 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "MULT M9029": {
+  "BSOT M9131": {
    "class": "band_mix",
    "nc_total": 3,
    "nc_mirrored": 0,
@@ -23307,7 +23307,7 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "VOCE M9021": {
+  "WELD M9021": {
    "class": "mirror",
    "nc_total": 1,
    "nc_mirrored": 1,
@@ -23325,7 +23325,7 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "VOCE M9039": {
+  "WELD M9039": {
    "class": "mirror",
    "nc_total": 1,
    "nc_mirrored": 1,
@@ -23337,7 +23337,7 @@
     ]
    ]
   },
-  "VOCE M9049": {
+  "WELD M9049": {
    "class": "mirror",
    "nc_total": 1,
    "nc_mirrored": 1,
@@ -23367,7 +23367,7 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "VOCE M9045": {
+  "WELD M9045": {
    "class": "mirror",
    "nc_total": 1,
    "nc_mirrored": 1,
@@ -23379,7 +23379,7 @@
     ]
    ]
   },
-  "VOCE M9017": {
+  "WELD M9017": {
    "class": "mirror",
    "nc_total": 1,
    "nc_mirrored": 1,
@@ -24425,8 +24425,9 @@
   "kb/blueprint_rekey_out/2026-12-17/alias_map.json",
   "kb/content_remint_out/2026-12-18/apply/alias_map.json",
   "kb/misfile_remint_out/2026-12-19/apply/alias_map.json",
-  "kb/misfile_remint_out/2026-12-21/apply/alias_map.json"
+  "kb/misfile_remint_out/2026-12-21/apply/alias_map.json",
+  "kb/misfile_remint_out/2026-12-22/apply/alias_map.json"
  ],
- "_rekeyed_at": "2026-12-21",
+ "_rekeyed_at": "2026-12-22",
  "_rekeyed_by": "kb/_rekey_crnc_mirrors.py"
 }
