@@ -1,0 +1,20 @@
+{
+ "about": "The sixth Another look card of the 2026-12-22T17:41:36Z batch, left out of kb/cer_decisions_out/2026-12-23 because the nightly AI-checked stamp held it. The stamp now gives way to a newer row, so the approved title can be written. The course's two other local titles (Credit by Exam, Portfolio Review) already read the clean title.",
+ "ruling": "Sam, 2026-12-23 at 7:37 AM PT, the Dec 23 morning brief, item 3: '3 y' (card 32a963481282 among the six). And Sam in session, 2026-12-23: \"We shouldn't have a rule that only a person can save. It we've already put it through and it's high confidence, it should be good to go.\"",
+ "cohort": "exhibits-ftech-304-s867@bot",
+ "rows": [
+  {
+   "course_id": "_UNCLASSIFIED::FTECH 304\tBuilding Construction for Fire Protection - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Building Construction for Fire Protection",
+   "over_machine_draft": "Building Construction for Fire Protection (Industry Certification)",
+   "card": "32a963481282"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FTECH 304\tBuilding Construction for Fire Protection - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "card": "32a963481282"
+  }
+ ]
+}
