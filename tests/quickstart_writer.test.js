@@ -48,6 +48,20 @@ function ask(dom, text) {
   check("the system prompt leaves out the house voice", sent && !/house voice/i.test(sent.body.system));
   check("the route lands: the hash names the tab", /#budget$/.test(dom.window.location.href), dom.window.location.href);
 
+  // The Common Course Reference retired into the Courses List (wave 3 item 10): course questions route there.
+  const QA = dom.window.CPL_QS;
+  check("no route names the retired Common Course Reference tab", !/unified-courses/.test(QS));
+  check("a course job opens its own List address; other words keep the tab's", QA.addressOf("coci-lookup", { job: "nodesc" }) === "coci-lookup/list/nodesc"
+    && QA.addressOf("coci-lookup", { job: "made-up" }) === "coci-lookup" && QA.addressOf("coci-lookup", { search: "welding" }) === "coci-lookup" && QA.addressOf("budget", { job: "nodesc" }) === "budget");
+  const COCI = fs.readFileSync("coci_lookup.js", "utf8"), jobs = (COCI.match(/var JOB_FILTERS = \[([\s\S]*?)\];/)[1].match(/\["[a-z]+", "/g) || []).map((v) => v.slice(2, -4));
+  check("every job the router may name is a filter the Courses List has", QA.vocab["coci-lookup"].job.length > 0 && QA.vocab["coci-lookup"].job.every((j) => jobs.indexOf(j) >= 0));
+  const course = page(true);
+  course.window.fetch = () => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ content: [{ type: "text",
+    text: JSON.stringify({ tab: "coci-lookup", filter_hint: { search: "welding" }, message: "Opening the Courses List." }) }] }) });
+  await ask(course, "find welding courses");
+  check("course words are handed over in cpl_coci_focus, not as a hint nobody reads", /#coci-lookup$/.test(course.window.location.href)
+    && course.window.sessionStorage.getItem("cpl_coci_focus") === "welding" && !course.window.sessionStorage.getItem("cpl_qs_hint_coci-lookup"));
+
   const bare = page(false);
   check("no writer: the bar still mounts", !!bare.window.document.getElementById("qs-chat"));
   await ask(bare, "show me the budget");

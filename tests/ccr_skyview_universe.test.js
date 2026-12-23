@@ -164,16 +164,16 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
     !!q("#u-full #u-nav-subject") && /By subject/.test(text("#u-nav-subject")) &&
     !!q("#u-full #u-nav-comp") && /Comprehensive view/.test(text("#u-nav-comp")),
     qa("#u-views-menu .linkish, #u-views-menu .u-views-here").map((e) => e.textContent).join(" | "));
-  /* Sam, 2026-09-04, item 2: "I meant CCR List View." That view is COBI's Common
-     Course Reference tab, not anything in this prototype — so it is a link OUT,
+  /* Sam, 2026-09-04, item 2: "I meant CCR List View." Since wave 3 item 10 (2026-12-23) that view is
+     COBI's Courses List, not anything in this prototype — so it is a link OUT,
      and it must be an anchor with a real href rather than a button that would
      need script this page does not have. */
-  check("(A) ⭐ the CCR list view is one click away, as a real link out to COBI's tab — to its LIST, since the tab lands on this map",
+  check("(A) ⭐ COBI's Courses List is one click away, as a real link out (it carries the retired Common Course Reference list's work)",
     !!q("#u-full #u-ccr-list") && q("#u-ccr-list").tagName === "A" &&
-    /index\.html#unified-courses\/list$/.test(q("#u-ccr-list").getAttribute("href")) &&
+    /index\.html#coci-lookup\/courses$/.test(q("#u-ccr-list").getAttribute("href")) &&
     q("#u-ccr-list").getAttribute("target") === "_blank" &&
     /noopener/.test(q("#u-ccr-list").getAttribute("rel") || "") &&
-    /CCR table view/.test(text("#u-ccr-list")),
+    /Courses List/.test(text("#u-ccr-list")),
     q("#u-ccr-list") ? q("#u-ccr-list").outerHTML.slice(0, 120) : "∅");
   /* ⚠️ Inside COBI the CCR tab IS the page this map is framed in, so a link out
      would open the page the reader is already on. Framed, the item is a BUTTON

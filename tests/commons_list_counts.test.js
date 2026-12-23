@@ -80,7 +80,8 @@ function words(d, t) { return Array.from(d.querySelectorAll("button")).find((b) 
   // (1c) the Courses List's order (issue 2997): the jobs first, Discipline in doubt leading; then the census words.
   {
     const COCI = fs.readFileSync("coci_lookup.js", "utf8");
-    const m = COCI.match(/filterGroups: \[\{ label: "To do", ids: \[([^\]]*)\] \},\s*\{ label: "Browse", ids: \[([^\]]*)\] \}\]/);
+    const m = COCI.match(/filterGroups: \[\{ label: "To do", ids: \[([^\]]*)\] \},\s*\{ label: "Other audit flags", ids: AUDIT_FLAGS \},\s*\{ label: "Browse", ids: \[([^\]]*)\] \}\]/);
+    const flags = (COCI.match(/var AUDIT_FLAGS = \[([^\]]*)\]/) || [])[1];
     const ids = (x) => (x || "").split(",").map((v) => v.trim().replace(/"/g, ""));
     const all = (COCI.match(/var LIST_FILTERS = \[([\s\S]*?)\];/)[1].match(/\["[^"]*"/g) || []).map((v) => v.slice(2, -1))
       .concat((COCI.match(/var JOB_FILTERS = \[([\s\S]*?)\];/)[1].match(/\["[a-z]+", "/g) || []).map((v) => v.slice(2, -4)));
@@ -88,7 +89,7 @@ function words(d, t) { return Array.from(d.querySelectorAll("button")).find((b) 
     check("(1c) To do is the five jobs in Sam's order; Browse is the nine census words, then Kept, not counted",
       !!m && ids(m[1]).join() === "doubt,stray,nodesc,units,seedless" && ids(m[2]).join() === ",mid,nomid,cid,ccn,any,C,N,E,kept", m && m[1]);
     check("(1c) every filter the list has sits in exactly one group",
-      !!m && all.slice().sort().join() === ids(m[1]).concat(ids(m[2])).sort().join(), all.join());
+      !!m && all.slice().sort().join() === ids(m[1]).concat(ids(flags), ids(m[2])).sort().join(), all.join());
   }
 
   // (2)

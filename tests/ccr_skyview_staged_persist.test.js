@@ -168,7 +168,7 @@ const CX = 480, CY = 300, K = 3;
   check("(10) …skips a dead target", !sv.some((s) => s.cn === "CCC000000117") && !("CCC000000117" in st().movedTo), JSON.stringify(sv));
   check("(11) …and skips a row already true on the map", !sv.some((s) => s.cn === "CCC000000901"), JSON.stringify(sv));
   check("(12) the hint says where a saved move is undone",
-    /saved move is shown at its new home, saved, waiting for the next rebuild; undo one in COBI’s Common Course Reference tab/.test(text("#u-hint")),
+    /saved move is shown at its new home, saved, waiting for the next rebuild; undo one in COBI’s Courses List/.test(text("#u-hint")),
     text("#u-hint"));
   check("(13) a saved move is not staged: nothing to save twice", st().moves.length === 1);
 

@@ -72,8 +72,8 @@
   // ── Supabase config (shared with the credential / common-course tabs) ──
   // Edits to the EACR card-level flag write to kb_curation under the
   // synthesized namespace `_EACR_FLAG::<exhibit_card_key>`. Auth piggybacks
-  // on the unified_courses.js session (sessionStorage `cpl_sb`); curators
-  // sign in via that tab once and the flag select lights up here.
+  // on COBI's shared session (cpl_session.js, sessionStorage `cpl_sb`); a curator
+  // signs in on any COBI tab once and the flag select lights up here.
   var SUPABASE_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co";
   var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
   var FLAG_KEY_PREFIX = "_EACR_FLAG::";
@@ -1800,7 +1800,7 @@
       '<th>Exhibit &amp; Credit Recommendations</th><th>Type</th><th>CPL Type</th><th>Discipline</th>' +
       '<th>Adopted</th><th>Potential</th>' +
       '<th>Colleges Adopted</th><th title="Colleges that have not adopted it, under the scope selected above.">Colleges — Could Adopt</th>' +
-      '<th style="width:78px;" title="Curator flag — sign in via the Common Course Reference or Credential Reference tab to flag stale or duplicate cards.">Flag</th>' +
+      '<th style="width:78px;" title="Curator flag: sign in on the Courses and Programs or Common Exhibit Reference tab to flag stale or duplicate cards.">Flag</th>' +
       '</tr></thead><tbody id="sw-tbody"></tbody></table>';
 
     // Pagination
@@ -2120,7 +2120,7 @@
       } else if (currentFlag) {
         flagCell = '<span class="sw-flag-readonly" title="' + escAttr(flagTitle) + '">' + esc(currentFlag) + '</span>';
       } else {
-        flagCell = '<span class="sw-flag-none" title="Sign in via the Common Course Reference tab to flag cards.">—</span>';
+        flagCell = '<span class="sw-flag-none" title="Sign in on the Courses and Programs tab to flag cards.">—</span>';
       }
 
       // Title cell — PR-C2 layout: unified_title + issuer subtitle + confidence/quality badges

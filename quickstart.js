@@ -39,7 +39,7 @@
     {hash: 'workplan-goals',       label: 'Annual Workplan Goals',    desc: 'Five-year CPL goals with annual progress'},
     {hash: 'budget',               label: 'Budget',                   desc: 'CPL budget and expenditure plan'},
     {hash: 'vision-2030',          label: 'Vision 2030',              desc: 'Alignment cards showing CPL contribution to Vision 2030'},
-    {hash: 'unified-courses',      label: 'Common Course Reference',  desc: 'Curate common-course identities (CCN-ID / C-ID / M-ID), disciplines, descriptions'},
+    {hash: 'coci-lookup',          label: 'Courses and Programs',     desc: 'Every local course and the Common Course Reference identity it sits under (CCN-ID / C-ID / M-ID), with its common subject; colleges\' programs too'},
     {hash: 'commons',              label: 'CPL Commons',                    desc: 'Curate the 4-letter subject code per MQ discipline on the Subjects list'},
     {hash: 'credential-reference', label: 'Common Exhibit Reference',     desc: 'Curate exhibit/credential identities — unified credential names, issuing agencies'},
     {hash: 'exhibit-adoption',     label: 'Exhibit Adoption',     desc: 'Statewide CPL exhibit adoption & credit recommendations by unified credential identity'},
@@ -91,26 +91,11 @@
       quality_flag_only: [true],
       search: '<free-form search string>',
     },
-    'unified-courses': {
-      kind: ['Course', 'Cluster', 'Stand-Alone'],
-      source: ['C-ID', 'CCN-ID', 'M-ID', 'Cluster'],
-      status: ['Verified', 'Generated'],
-      credit: ['Credit', 'Noncredit', 'Noncredit Enhanced'],
-      conf: ['high', 'medium', 'low'],
-      artic: ['Has earned articulation', 'No articulation yet'],
-      official: ['Has CID match', 'Has CCN match', 'CID conflict'],
-      prov: ['by subject-code', 'by title-keyword', 'by description', 'by TOP code'],
-      triage: [
-        'Any audit flag', '3+ findings',
-        'Title mismatch (likely misassigned)', 'TOP mismatch',
-        'Description mismatch', "Generic title (can't justify discipline)",
-        'Subject collision (Phase 1e re-mint target)',
-        'Seed untouched (never reviewed)', 'Cluster issues',
-      ],
-      flagged_only: [true],
-      blanks_only: [true],
-      disc: '<free-form MQ discipline name, exact match>',
-      search: '<free-form search string>',
+    'coci-lookup': {
+      // The Courses List's job filters (coci_lookup.js JOB_FILTERS); the route opens #coci-lookup/list/<job>.
+      job: ['doubt', 'stray', 'nodesc', 'units', 'seedless', 'title', 'outlier', 'words', 'generic', 'span', 'collision'],
+      // Handed over as sessionStorage.cpl_coci_focus, the List's one-time find box. Use job or search, never both.
+      search: '<free-form search string, e.g. a course title or number>',
     },
     'commons': {
       search: '<free-form search string>',
@@ -154,7 +139,7 @@
       'If the user\'s intent is ambiguous, pick the closest match and make the message briefly explain why.',
       'If the user just asks a general question or wants to explore, route to "dashboard".',
       'If the user asks about credentials, certifications, exhibits, or industry certs → "credential-reference".',
-      'If the user asks about courses, course identities, C-ID / M-ID / CCN → "unified-courses".',
+      'If the user asks about courses, programs, course identities, the Common Course Reference (CCR), C-ID / M-ID / CCN → "coci-lookup".',
       'If the user asks about discipline codes or subject abbreviations → "commons".',
       '',
       'filter_hint vocabulary — only these keys are recognized, and only the listed values per key. Use the EXACT strings shown; multiple keys may be combined in one object. Other tabs (dashboard / workplan-goals / budget / vision-2030 / pipeline / letters) accept no filter_hint — omit it.',
@@ -167,7 +152,8 @@
       '  "AI in CPL" → {"tab":"activities-projects","filter_hint":{"search":"AI"},"message":"Opening Activities filtered to AI-related projects."}',
       '  "review unclassified credentials" → {"tab":"credential-reference","filter_hint":{"audit_tag":"unclassified_in_map"},"message":"Opening Common Exhibit Reference with the unclassified-in-MAP queue."}',
       '  "find Adobe credentials" → {"tab":"credential-reference","filter_hint":{"search":"Adobe"},"message":"Opening Common Exhibit Reference filtered to Adobe."}',
-      '  "title-keyword Generated rows in CCR" → {"tab":"unified-courses","filter_hint":{"status":"Generated","prov":"by title-keyword"},"message":"Opening the Common Course Reference with title-keyword Generated rows."}',
+      '  "find welding courses" → {"tab":"coci-lookup","filter_hint":{"search":"welding"},"message":"Opening the Courses List filtered to welding."}',
+      '  "common courses with no description" → {"tab":"coci-lookup","filter_hint":{"job":"nodesc"},"message":"Opening the Courses List on courses with no catalog description."}',
       '  "subjects needing review" → {"tab":"commons","message":"Opening the Commons Subjects list."}',
       '  "show me the budget" → {"tab":"budget","message":"Opening the Budget tab."}',
       '  "draft a letter to the CEOs" → {"tab":"letters","message":"Opening Letters, Memos & Reports."}',
@@ -197,11 +183,26 @@
   // sessionStorage means a refresh doesn't keep re-applying a stale hint.
   function stashAndDispatch(tab, hint) {
     if (!hint || typeof hint !== 'object') return;
-    try { sessionStorage.setItem('cpl_qs_hint_' + tab, JSON.stringify(hint)); }
+    // The Courses List reads its words from one key every tab shares, and a job from its address (addressOf), so
+    // neither is stashed as a hint; a job wins over words. The event tells a List already open.
+    if (tab === COURSES_HASH) {
+      if (typeof hint.search !== 'string' || !hint.search.trim() || courseJob(hint)) return;
+      try { sessionStorage.setItem('cpl_coci_focus', hint.search.trim()); } catch (e) { return; }
+    } else try { sessionStorage.setItem('cpl_qs_hint_' + tab, JSON.stringify(hint)); }
     catch (e) { /* private mode — event still fires */ }
     try {
       window.dispatchEvent(new CustomEvent('cpl-qs-hint', { detail: { tab: tab, hint: hint } }));
     } catch (e) { /* CustomEvent unavailable — extremely old browser; skip */ }
+  }
+  var COURSES_HASH = 'coci-lookup';
+  function courseJob(hint) {
+    var j = hint && hint.job;
+    return typeof j === 'string' && HINT_VOCAB[COURSES_HASH].job.indexOf(j) !== -1 ? j : '';
+  }
+  // The address a route opens: a Courses List job has its own; every other tab opens on its hash.
+  function addressOf(tab, hint) {
+    var j = tab === COURSES_HASH ? courseJob(hint) : '';
+    return j ? COURSES_HASH + '/list/' + j : tab;
   }
   function consumeHint(tab) {
     var k = 'cpl_qs_hint_' + tab;
@@ -217,6 +218,7 @@
     // Exposed for tab-internal applyHint() functions that want to validate
     // hint keys/values against the same vocabulary the router was told about.
     vocab: HINT_VOCAB,
+    addressOf: addressOf,
   };
 
   // The router's system prompt: a role line, the writer's spelling and naming words (its
@@ -443,7 +445,7 @@
           // (already-mounted case) or consumes the sessionStorage value
           // (cold-load case after a refresh on a deep link).
           if (routed.filter_hint) stashAndDispatch(routed.tab, routed.filter_hint);
-          navigateTo(routed.tab, q, input);
+          navigateTo(addressOf(routed.tab, routed.filter_hint), q, input);
           input.disabled = false;
           resetBox();
         }, 350);

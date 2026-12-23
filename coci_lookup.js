@@ -722,7 +722,24 @@
      The Commons counts common courses (cards); a filter here lists their local courses, banded by M-ID. */
   var JOB_FILTERS = [["seedless", "Discipline no seed has touched", "seed_untouched_discipline"], ["units", "A unit anomaly", "unit_anomaly"],
     ["nodesc", "No catalog description", "blank_description"], ["stray", "On a stray identity code", null],
-    ["doubt", "Common subject in doubt", null]];
+    ["doubt", "Common subject in doubt", null],
+    // The auditor's other flags, carried from the Common Course Reference tab's triage filter before it retires (wave 3
+    // item 10, 2026-12-23). TOP mismatch stays behind: TOP is a last-in-line signal and never a job of its own (Rule 7).
+    ["title", "Title points to another common subject", "discipline_title_mismatch"],
+    ["outlier", "Local subject points to another common subject", "subject_discipline_outlier"],
+    ["words", "Description points to another common subject", "description_discipline_disagreement"],
+    ["generic", "Title too generic for its common subject", "generic_title_concrete_discipline"],
+    ["span", "Local courses span several common subjects", "member_top_divergence"],
+    ["collision", "Code is not its common subject's", "subject_collision_signal"],
+    ["orphan", "Merged into a course that is gone", "merge_into_orphan"],
+    ["unified", "A merged course with a gap", "cluster_*"]];
+  /* The auditor's tag a filter reads. "cluster_*" is the family the old tab called Unified issues, less
+     cluster_blanks_when_aggregatable: a blank the build fills from the members itself, on 6,760 of 6,770 cards. */
+  function jobTag(j, t) {
+    if (j[2] !== "cluster_*") return !!j[2] && j[2] === t;
+    return t !== "cluster_blanks_when_aggregatable" && (t.indexOf("cluster_") === 0 || t === "uc_cur_ripe_for_promotion");
+  }
+  var AUDIT_FLAGS = ["title", "outlier", "words", "generic", "span", "collision", "orphan", "unified"];
   LIST_FILTERS = LIST_FILTERS.concat(JOB_FILTERS.map(function (f) { return [f[0], f[1]]; }));
   var JOBS = { by: null, strays: null, error: null, strayError: null, loading: null, doubt: null, doubtError: null, rulings: null };
   /* Discipline in doubt (Sam, 2026-11-09: "make a built in way for me to rule on them so our procedures can be adjusted
@@ -765,7 +782,7 @@
         (A.rows || []).forEach(function (row) {
           if (row.nc) return;   // a course flag keeps the card on record and out of every to-do (kb/_flags.py)
           if (typeof row.fts === "number" && !(fts[row.id] >= row.fts)) fts[row.id] = row.fts;
-          (row.tags || []).forEach(function (t) { JOB_FILTERS.forEach(function (j) { if (j[2] === t) by[j[0]].add(row.id); }); });
+          (row.tags || []).forEach(function (t) { JOB_FILTERS.forEach(function (j) { if (jobTag(j, t)) by[j[0]].add(row.id); }); });
         });
         JOBS.by = by;
       }, function (e) { JOBS.error = String(e && e.message || e); }),
@@ -2605,6 +2622,7 @@
       // in order of priority for me to act on ... categorize the ones that need action and the others that are just
       // convenient filters"). No filter's meaning moves.
       filterGroups: [{ label: "To do", ids: ["doubt", "stray", "nodesc", "units", "seedless"] },
+        { label: "Other audit flags", ids: AUDIT_FLAGS },
         { label: "Browse", ids: ["", "mid", "nomid", "cid", "ccn", "any", "C", "N", "E", "kept"] }],
       // The job filters count by the engine's own pass once their file is read; until then they show no count.
       uncounted: function (id) { return isJob(id) && !jobReady(id); },
@@ -2764,7 +2782,8 @@
         tabs: commonTabs, tab: commonTab },
       titleLink: true,
       filters: COMMON_FILTERS.concat(JOB_FILTERS.map(function (f) { return [f[0], f[1]]; })), counts: commonCounts,
-      filterGroups: [{ label: "To do", ids: ["doubt", "stray", "nodesc", "units", "seedless"] }, { label: "Browse", ids: ["", "C", "N", "E", "one"] }],
+      filterGroups: [{ label: "To do", ids: ["doubt", "stray", "nodesc", "units", "seedless"] }, { label: "Other audit flags", ids: AUDIT_FLAGS },
+        { label: "Browse", ids: ["", "C", "N", "E", "one"] }],
       uncounted: function (id) { return isJob(id) && !jobReady(id); },
       filterUnit: "Each count is common courses (one per M-ID), the Commons' unit. Rows: Local courses counts the same work in local courses.",
       onFilter: function (id) { return isJob(id) ? loadJobs() : null; }
@@ -3288,13 +3307,31 @@
     /* #coci-lookup/progress opens the Progress view (the Commons' Common Courses card links there); the tab still
        opens on the Courses List. */
     var parts = String(location.hash || "").replace(/^#/, "").split("/");
-    if (parts[0] === TAB && (parts[1] === "progress" || parts[1] === "courses" || parts[1] === "programs")) state.view = parts[1];
-    if (parts[0] === TAB && parts[1] === "courses") state.grain = parts[2] === "common" ? "common" : "local";
+    routeView();
     if (parts[0] === TAB && /^gather(\?|$)/.test(parts[1] || "")) state.view = "gather";
-    routeList();
+    if (!routeList()) focusView();
     renderShell();
   }
 
+  /* #coci-lookup/<view> opens that view, at the first boot, on a later arrival and on a hash change, so an address
+     (the retired Common Course Reference's bookmarks land on /courses) never opens on the view the tab was left on. */
+  function routeView() {
+    var parts = String(location.hash || "").replace(/^#/, "").split("/");
+    if (parts[0] !== TAB || !/^(progress|courses|programs)$/.test(parts[1] || "")) return false;
+    var was = state.view + "|" + state.grain;
+    state.view = parts[1];
+    if (parts[1] === "courses") state.grain = parts[2] === "common" ? "common" : "local";
+    return was !== state.view + "|" + state.grain;
+  }
+  /* Words waiting from another tab or Quick Start (cpl_coci_focus) are for the Courses List, so it opens for them;
+     listState() reads them once and clears them. */
+  function focusView() {
+    var waiting = false;
+    try { waiting = !!sessionStorage.getItem("cpl_coci_focus"); } catch (e) {}
+    if (!waiting) return false;
+    state.view = "courses"; state.grain = "local"; state.ls = null;
+    return true;
+  }
   /* #coci-lookup/list/<filter> opens the Courses List on one (a Commons count names the job, S574): at the first boot,
      on a later arrival after its reset, and on a hash change while the tab is open. */
   function routeList() {
@@ -3311,7 +3348,7 @@
   }
   window.addEventListener("hashchange", function () {
     if (!_booted || !state.data) return;
-    if (routeList()) { renderShell(); return; }
+    if (routeList() || routeView()) { renderShell(); return; }
     // A gather address opens Gather on its words (a linked or rerun gather); the view's own address writes never fire this.
     var h = String(location.hash || "").replace(/^#/, ""), p = h.split("/");
     if (p[0] === TAB && /^gather(\?|$)/.test(p[1] || "") && !(GATHER.api && GATHER.api.address() === h)) { GATHER.api = null; state.view = "gather"; renderShell(); }
@@ -3334,8 +3371,15 @@
     if (t !== TAB) { awayFromTab = true; return; }
     if (!awayFromTab || !_booted) return;
     awayFromTab = false; state.ls = null; state.cls = null; state.grain = "local"; CONF.open = false; CONF.pick = ""; CONF.scope = "batch"; CONF.said = "";
-    if (state.data && routeList()) { renderShell(); return; }
-    if (state.data && state.view === "courses") mountList();
+    if (!state.data) return;
+    var moved = routeView();
+    if (routeList() || focusView() || moved) { renderShell(); return; }
+    if (state.view === "courses") mountList();
+  });
+  // Quick Start sends its words while this tab is already open: no tab change follows, so the List opens on them here.
+  window.addEventListener("cpl-qs-hint", function (e) {
+    if (!e || !e.detail || e.detail.tab !== TAB || !_booted || awayFromTab || !state.data) return;
+    if (focusView()) renderShell();
   });
 
   var _booted = false;
