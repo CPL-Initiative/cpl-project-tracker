@@ -249,6 +249,12 @@ it touches writes, sign-in, workflows or pages.yml, which makes it high-risk and
     place; the guarded delete with a receipt is under **Last**.
 11. Exhibits assignments to `#commons/lists/exhibits` (the `tests/_cer_views.js`-free part); Requests and CPL-AI
     stay as lean views reached from the sidebar.
+    **PR one of two (S870), the saves:** the Exhibits list holds *Waiting for a title* (`/titles`) and *Another look*
+    (`/look`), read from the two nightly files the Exhibits tab reads. Use the proposed title, Edit (title and issuer),
+    Keep the current title and Hold save the same `_UNCLASSIFIED::` rows the nightly fold already takes; every row
+    carries the time of the save, because an upsert otherwise keeps the first save's time and the fold's revise lane
+    asks for a newer one. A title already in the reference is not renamed here: that is the override, item 12. PR two
+    takes Review and *Another look* off the Exhibits tab and redirects their addresses.
 12. CER: overrides into the Exhibits and Credentials adapters; `exhibit_progress.js` retires here; Procedures stays;
     `tests/_cer_views.js` and its about 30 tests are rewritten or deleted with it; the eager tag and the
     `fold_issuer_single_source_test` order assertion.
