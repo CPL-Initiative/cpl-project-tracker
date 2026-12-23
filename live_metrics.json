@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-23T01:50:50.483Z",
+  "scraped_at": "2026-12-23T15:40:28.022Z",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "college_count": 116,
@@ -169,8 +169,8 @@
         {
           "college": "San Diego Miramar College",
           "students": 3659,
-          "units": 13320.699999999993,
-          "avgUnits": 3.6405301995080603,
+          "units": 13320.699999999995,
+          "avgUnits": 3.6405301995080612,
           "transcriptionRate": 47.3,
           "avgTranscribed": 1.7225198141568738,
           "criteriaMetCount": 3,
@@ -1737,7 +1737,7 @@
           "transcribedUnits": 0
         },
         {
-          "college": "Palomar College",
+          "college": "Cosumnes River College",
           "students": 0,
           "units": 0,
           "avgUnits": 0,
@@ -1752,7 +1752,7 @@
           "transcribedUnits": 0
         },
         {
-          "college": "Cosumnes River College",
+          "college": "Palomar College",
           "students": 0,
           "units": 0,
           "avgUnits": 0,
