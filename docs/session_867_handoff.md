@@ -197,3 +197,48 @@ West's new-only reread from 00:00Z Dec 24: if #5334 has merged, read the receipt
 **Let go:** no PR subscription, check-in or artifact watch was made.
 
 Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 07:12-07:45 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5334 @ 3fb22855. Hunt rows added: 0.
+
+**The 08:12Z firing.** No session was live: no PR was open, and the newest activity was the 07:12Z firing's own
+merges (#5334 at 07:43Z, #5335 at 07:47Z), with its lock released. Not the night's first firing. Lock
+`S867n 2026-12-23T08:12Z` (named for the handoff's number by mistake; the run is S866n), released at the end.
+COBIx's newest comment on #3358 is still the misfiled-subjects read of Dec 22 04:52Z. #5334 merged on COBIx's
+No blockers of 07:38Z.
+
+Mode: one session, tail mode (3 programs ready against a floor of 25, census of Dec 23 06:41Z, 30 more waiting on a
+reader change; no rotation capture until 06:12Z Dec 25; the UTC day's one full outline read and one index were used
+by the 06:12Z firing). With the queue quiet, the firing took COBIx's note on #5334 and four hunt rows due today.
+
+- **#5336, the course outcomes load reads the page past the last live row as empty (high-risk by path: a data-write
+  apply path; waiting on COBIx).** COBIx's non-blocking note on #5334: when the live rows of a batch of read runs are
+  an exact multiple of 1,000, PostgREST answers HTTP 416 on the trailing page and the load refused with exit 2.
+  `_get_page` now returns an empty page there, as `kb/_apply_left_map.py` does; a 416 on the first page and every
+  other error still raise, so the load still posts nothing. `tests/course_outcomes_load_test.py` 33 of 33, the
+  objectives standing test 30 of 30. It writes no data.
+- **Long Beach City College's seven common-numbered 404s are read and live under the spaced code.** The program
+  records name ANTHC 1001, BIOLC 1001, SOCIC 1000 and their H and L forms; read 47279910629 answered 200 at
+  ANTH C1001, BIOL C1001 and SOCI C1000 and theirs, and a live SELECT at 08:18Z finds an SLO row and an objective row
+  for each of the seven. Reread 49326428411 asked for the closed-up codes again and got 404s, so the outline queue
+  counts seven courses missing that hold SLOs. This is the course-key gap of the Palomar prefix row
+  (`hunt-courses-palomar-coci-prefix-codes-counted-missing-s866n`); its alias should carry these seven.
+- **Three outline rows were not read again.** The sandbox cannot reach `catalog.foothill.edu` or
+  `lbcc-public.courseleaf.com` (the session's network settings refuse both hosts), and the day's runner slots were
+  used. Foothill's 20, Diablo Valley's 39 and Santiago Canyon's two read "outcome not recorded" and move to Dec 26;
+  Diablo Valley's 39 codes are compared with Thursday's rotation capture of its 2026-27 catalog.
+- **Steps 5 to 9** (live read 08:18Z): no to-do marked done since Dec 22; the same six Library records read
+  `requested`, the newest of Dec 16; no Library request changed since Dec 22 15:43Z. Step 10 was done at 06:12Z.
+- **Not rechecked:** 140 other hunt rows carry a recheck date of today or earlier
+  (`hunt-hunt-rows-167-past-their-recheck-date-s847n` holds that count; 144 at this firing's start).
+
+Hunt rows: added 0, closed 0, rechecked 4 (`hunt-courses-lbcc-404-pages` to Dec 30;
+`hunt-courses-foothill-404-pages`, `hunt-courses-diablo-valley-39-empty-pages-s812n` and
+`hunt-courses-santiago-canyon-outline-host` to Dec 26). One `cpl_memory` row:
+`f-lbcc-seven-common-numbered-404s-live-under-spaced-code-s866n`. The docs lint ran (see this PR).
+
+**For the next firing.** 1. #5336: COBIx's verdict (about 09:00Z or 13:00Z), then the merge workflow. 2. Golden
+West's new-only reread from 00:00Z Dec 24; read the receipt's `reparsed_held` (#5334 is merged). 3. Thursday's
+rotation, 06:12Z Dec 25. 4. The credential watch for Dec 24. 5. The course-key alias for Palomar's 130, City College
+of San Francisco's 28 and Long Beach's seven, with a second reader.
+
+**Let go:** no PR subscription, check-in or artifact watch was made.
+
+Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 08:12-08:30 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5336 @ fea52a7c. Hunt rows added: 0.
