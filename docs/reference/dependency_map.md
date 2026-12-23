@@ -897,7 +897,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `coci_lookup_desc_*.js` | tabs: `coci-lookup` · scripts: `kb/_audit_cid_claims.py`, `kb/_build_oc_medical_assistant_crosswalk.py`, `kb/_build_openclassrooms_crosswalk.py`, `kb/_ccr_desc_signal.py`, `kb/_closest_mid.py`, `kb/_pile_mint_dryrun.py` | — |
 | `coci_program_export_*.csv` | scripts: `chatbox/build_coci_offerings.py`, `kb/_harvest_no_closed_list_diagnosis.py` | — |
 | `coci_program_export_<date>.csv` | scripts: `kb/_build_adult_ed_noncredit_exam.py`, `kb/_build_baccalaureate_pathways.py`, `kb/_build_coci_programs.py`, `kb/_build_futuro_hth_crosswalk.py`, `kb/_build_program_course_graph.py`, `kb/_build_program_ladders.py`, `kb/_classify_noncredit_programs.py`, `tmc/_build_college_adts.py` | — |
-| `code_rekey_plan_*.json` | scripts: `kb/_course_outcomes_load.py` | — |
+| `code_rekey_plan_*.json` | scripts: `kb/_course_outcomes_load.py`, `kb/_course_outcomes_read.py` | — |
 | `college_activity.js` | pages: `CPL_Dashboard.html` · scripts: `excel_to_dashboard.py` | committed by: `daily-dashboard.yml` |
 | `college_activity_template.html` | scripts: `excel_to_dashboard.py`, `kb/_test_light_theme.py` | committed by: `daily-dashboard.yml` |
 | `college_briefing.js` | tabs: `cpl-pathways` · pages: `CPL_Dashboard.html` · scripts: `scripts/stamp_asset_versions.py` | — |
@@ -2003,6 +2003,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/ccr_universe_cid_test.py` | workflows: `js-tests.yml` | — |
 | `tests/ccr_universe_members_test.py` | workflows: `js-tests.yml` | — |
 | `tests/ccr_universe_orbits_test.py` | workflows: `js-tests.yml` | — |
+| `tests/ccsf_code_rekey_s866n_test.py` | workflows: `js-tests.yml` | — |
 | `tests/ccsf_curricunet_route_test.py` | workflows: `js-tests.yml` | — |
 | `tests/ccsf_outcomes_only_test.py` | workflows: `js-tests.yml` | — |
 | `tests/cdc_sharing_build_test.py` | workflows: `js-tests.yml` | — |
@@ -2011,6 +2012,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/cer_decision_apply_test.py` | workflows: `js-tests.yml` | — |
 | `tests/cer_procedures_test.py` | workflows: `js-tests.yml` | — |
 | `tests/cert_naming_test.py` | workflows: `js-tests.yml` | — |
+| `tests/chabot_code_rekey_s866n_test.py` | workflows: `js-tests.yml` | — |
 | `tests/chatbox_exhibits_sync_test.py` | workflows: `js-tests.yml` | — |
 | `tests/chatbox_ghost_delete_test.py` | workflows: `js-tests.yml` | — |
 | `tests/check_generated_covers_status_test.py` | workflows: `js-tests.yml` | — |
@@ -2846,5 +2848,5 @@ check these BY HAND before trusting an absence:
 - `library_export.js`
 - `scripts/supabase_migrate.py`
 
-Coverage: 546 Supabase tables · 74 RPCs · 16 edge functions · 1818 file
+Coverage: 546 Supabase tables · 74 RPCs · 16 edge functions · 1820 file
 datasets · 216 external services · 878 consumers · 87 workflows · 40 tabs.

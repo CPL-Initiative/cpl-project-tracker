@@ -4,7 +4,7 @@
   "supabase_tables": 546,
   "rpcs": 74,
   "edge_functions": 16,
-  "file_datasets": 1818,
+  "file_datasets": 1820,
   "external_services": 216,
   "consumers": 878,
   "workflows": 87,
@@ -7401,7 +7401,14 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 574
+     "line": 579
+    },
+    {
+     "id": "script:kb/_course_outcomes_read.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 820
     }
    ],
    "served": false,
@@ -17920,7 +17927,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1195
+     "line": 1223
     }
    ],
    "served": false,
@@ -17933,7 +17940,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1208
+     "line": 1236
     }
    ],
    "served": false,
@@ -17959,7 +17966,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1205
+     "line": 1233
     }
    ],
    "served": false,
@@ -18003,7 +18010,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1198
+     "line": 1226
     }
    ],
    "served": false,
@@ -18055,7 +18062,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1203
+     "line": 1231
     }
    ],
    "served": false,
@@ -18088,7 +18095,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1196
+     "line": 1224
     }
    ],
    "served": false,
@@ -18101,7 +18108,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1197
+     "line": 1225
     }
    ],
    "served": false,
@@ -18138,7 +18145,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 3330
+     "line": 3358
     }
    ],
    "served": false,
@@ -28034,7 +28041,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 399
+     "line": 402
     }
    ],
    "producers": [
@@ -32885,14 +32892,14 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 279
+     "line": 284
     },
     {
      "id": "script:kb/_course_outcomes_read.py",
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 800
+     "line": 802
     },
     {
      "id": "script:kb/_laccd_elumen_read.py",
@@ -33171,7 +33178,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 550
+     "line": 553
     },
     {
      "id": "script:scripts/cobix_merge.py",
@@ -34809,7 +34816,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 550
+     "line": 553
     }
    ],
    "served": true,
@@ -35504,6 +35511,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/ccsf_code_rekey_s866n_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/ccsf_curricunet_route_test.py": {
    "consumers": [
     {
@@ -35596,6 +35616,19 @@
    "main_committers": []
   },
   "file:tests/cert_naming_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/chabot_code_rekey_s866n_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -44848,7 +44881,7 @@
      "kind": "script",
      "direction": "call",
      "how": "literal",
-     "line": 45
+     "line": 50
     }
    ],
    "main_committers": []
@@ -101928,6 +101961,8 @@
     "tests/hartnell_handover_convert_test.py",
     "tests/outcome_read_order_test.py",
     "tests/deanza_code_rekey_s781n_test.py",
+    "tests/ccsf_code_rekey_s866n_test.py",
+    "tests/chabot_code_rekey_s866n_test.py",
     "tests/laccd_elumen_read_test.py",
     "tests/simple_syllabus_read_test.py",
     "tests/delta_handover_convert_test.py",
