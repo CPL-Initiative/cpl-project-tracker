@@ -512,3 +512,33 @@ files, the lessons, the INDEX line and `kb/status/subjects.json`) is still owed 
 **Let go:** no PR subscription, check-in or artifact watch was made.
 
 Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 13:12-13:25 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0.
+
+**The 14:12Z firing.** No session was live: no PR was open and the 13:12Z firing had released its lock. Not the
+night's first firing (today's dashboard run succeeded at 13:52Z). Lock `S867n 2026-12-23T14:12Z` (named 867 by
+mistake before the handoff was read; this firing is S866n), released at the end. COBIx's newest comment on #3358 is
+still the misfiled-subjects read of Dec 22 04:52Z. No tracker PR was open to dispose of; `main` is green.
+
+Mode: one session, tail mode (3 programs ready against a floor of 25, census of Dec 23 06:41Z; no rotation capture
+until 06:12Z Dec 25; the UTC day's one full outline read and one index were used by the 06:12Z firing; the queue's
+next preparation run is San Jose City College, from 00:00Z Dec 24). Nothing on the last firing's list is due before
+00:00Z Dec 24, so this firing built nothing. No worker agent and no second reader ran.
+
+- **Steps 5 to 10** (live read 14:14Z): no to-do marked done since Dec 22; the same six Library records read
+  `requested`; no Exhibits-tab rule and no re-analysis request open.
+- **Found: the vault holds 74 open pull requests** (read about 14:16Z, each file list compared with the vault's
+  main). They were opened 2026-07-07 to 2026-12-03, 50 of them in November, and 69 are drafts. 47 add exactly one
+  session note that main does not hold (#901, #896, #895), 3 hold only files main already has (#700), and 24 change
+  more than one file (#18 touches `CLAUDE.md`). All predate the auto-merge rule of 2026-12-03, which has worked
+  since (#1088 to #1092). No rule lets a night run merge a pull request another session opened, so none was merged.
+
+Hunt rows: added 1 (`hunt-queue-vault-74-open-prs-47-session-notes-not-on-main-s866n`, owner Sam, recheck Dec 24;
+the default: the day session merges the 47 as they stand, closes the 3 with a pointer and lists the 24 for Sam).
+One `cpl_memory` row: `f-vault-74-open-prs-47-session-notes-not-on-main-s866n`. The docs lint ran: only its
+standing counts (122 heavy vault paths, 8 oversized documents).
+
+**For the next firing.** The 13:12Z firing's list stands as written. This handoff is near 48,000 bytes: the next
+night section goes in `docs/session_866n_2026-12-23.md` (or the next date's file) with one pointer line here.
+
+**Let go:** no PR subscription, check-in or artifact watch was made.
+
+Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 14:12-14:30 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 1.
