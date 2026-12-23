@@ -2,15 +2,15 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 320,
-    "frees": 26390,
+    "rows": 324,
+    "frees": 26553,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 16,
-      "courses": 26390,
+      "courses": 26553,
       "credentials": 846,
-      "other": 6284,
+      "other": 6288,
       "programs": 2501
     },
     "kinds": {
@@ -19,8 +19,8 @@
         "frees": 31055
       },
       "reader_fix": {
-        "rows": 7,
-        "frees": 1776
+        "rows": 8,
+        "frees": 1804
       },
       "outline_source": {
         "rows": 18,
@@ -79,8 +79,8 @@
         "frees": 235
       },
       "count_fix": {
-        "rows": 5,
-        "frees": 267
+        "rows": 8,
+        "frees": 406
       },
       "programs_no_current_catalog": {
         "rows": 1,
@@ -1508,7 +1508,7 @@
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2026-12-27",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -1525,11 +1525,11 @@
       "key": "outline_reread|Palomar College",
       "also": [
         {
-          "key": "hunt-courses-palomar-active-codes-no-outline-carries-s851",
-          "source": "New-only reread 50750366432 and load 50752683398 (receipt kb/receipts/course_outcomes_palomar_50752683398.json); live SELECT 2026-12-21T07:44:08Z; the queue's live count of 2026-12-20T20:44:37Z",
-          "reason": "Palomar holds 1,118 SLO rows live, and the queue counts SLOs on 791 of 1,093 Active-program courses (302 left). The new-only reread found only 10 courses no filed read held (PRE 901 to PRE 940, all now loaded): the read's own count is 1,118 wanted, 1,108 already read. So about 290 of the 302 are codes the Active programs name that no filed outline carries under that code. Which are renumbered codes, which are retired courses and which the index lacks has not been counted: outcome not recorded.",
+          "key": "hunt-courses-palomar-172-codes-not-active-in-outline-list-s866n",
+          "source": "Outline index 51263994726 (kb/course_outline_index/index_51263994726.json: 13,731 rows on the host, 1,710 Active and 12,021 Historical; 1,503 Active codes kept); live SELECT 2026-12-23T06:28Z",
+          "reason": "172 of Palomar's Active-program course codes hold no SLO row and have no Active row in the college's outline list (palomar.curriqunet.com), under the full code or with the AP prefix dropped. 59 are carpentry apprenticeship (AP C 701 to AP C 797), 4 sound and communication (AP SC 702, 703, 704, 706), 4 sheet metal (AP SM 701, 703, 704, 711), and 105 are credit courses: ART (22), MUS (28), ARTD and ARTI (8), NURS with a lettered suffix (8), DA (5), DMT (5), ACR (5), TA (5), CHEM (3) and others. The index keeps Active rows only, so whether each has a Historical outline, a newer code, or no outline at all is not known: the 12,021 Historical rows were not read. NURS 117-MS has an Active row as NURS 117, and CHEM 115 General Chemistry may be CHEM 110 in the list; neither is joined on a guess.",
           "owner": "COBI (Courses)",
-          "recheck_on": "2026-12-23"
+          "recheck_on": "2026-12-30"
         }
       ]
     },
@@ -2344,6 +2344,33 @@
       ]
     },
     {
+      "area": "courses",
+      "id": "hunt-courses-palomar-coci-prefix-codes-counted-missing-s866n",
+      "key": "hunt-courses-palomar-coci-prefix-codes-counted-missing-s866n",
+      "found_on": "2026-12-23",
+      "from": "Sky, the S866n night run (2026-12-23)",
+      "pillar": "Collect",
+      "kind": "count_fix",
+      "college": "Palomar College",
+      "source": "Live SELECT 2026-12-23T06:28Z (coci_program_courses on Active coci_college_programs against course_outcomes kind slo, on kb/course_key.py's raw key); outline index 51263994726",
+      "reason": "130 of the 302 Active-program courses the queue counts as lacking SLOs at Palomar hold SLO rows live under the college's own code. The program records spell the code with a prefix the outlines do not print: AP for apprenticeship (92 courses: AP AC 701 is live as AC 701, AP DL 701 as DL 701, AP WE 733 as WE 733), N for noncredit (30: N ESL 901 is live as ESL 901, N READ 990 as READ 990) and NAP (8: NAPPRE901 is live as PRE 901). The course key (upper case, spaces and hyphens removed, leading zeros folded) does not join them, so the Commons counts 791 of 1,093 where 921 hold SLOs. A statewide read of the same shape finds the prefix only at Palomar. The build: a Palomar alias in the course key and its SQL mirror that drops a leading AP, N or NAP from a program-record code when no outline carries the full code and one carries the rest, with a test; it is a matcher change, so it takes a second reader and COBIx's review.",
+      "examples": [
+        "AP AC 701 ORIENTATION (6 Active programs): live as AC 701",
+        "N ESL 901 BEGINNING ESL I: live as ESL 901",
+        "NAPPRE901 INTRODUCTION TO THE CONSTRUCTION TRADES: live as PRE 901 (loaded 2026-12-21, receipt course_outcomes_palomar_50752683398.json)"
+      ],
+      "recheck_on": "2026-12-24",
+      "owner": "COBI (Courses)",
+      "frees": {
+        "n": 130,
+        "what": "courses counted as lacking SLOs that hold them"
+      },
+      "actions": [
+        "No source"
+      ],
+      "leaves_when": "The course key joins Palomar's AP, N and NAP program-record codes to the outline codes, with a test, and the live count of Palomar's SLO courses on Active programs rises by the courses it joins."
+    },
+    {
       "area": "programs",
       "id": "hunt-programs-a2",
       "kind": "programs_lookup_off",
@@ -2616,7 +2643,7 @@
         "CHEM C180 (Coastline local code, three digits; https://catalog.cccd.edu/courses/chem-c180/ answered 404 on 2026-11-17; no row live)"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2026-12-24",
       "owner": "The CPL queue (nightly)",
       "frees": {
         "n": 91,
@@ -2630,7 +2657,7 @@
       ],
       "pillar": "Collect",
       "from": "S821n night run, 2026-12-16 (the 12:12Z firing; docs/session_821_handoff.md, the night section)",
-      "recheck_note": "S860, 2026-12-22: the address is known. Read 50931913799 asked the 90 at /courses/<code>/ and all answered 404. Page read 50934432836: the district moved outlines under each college, and /orange-coast/courses/ links every one at /orange-coast/courses/<code>/, common numbers included (STAT C1000 at stat-c1000); PSYC A100's old address is gone. The reader now asks the college's own path first (Golden West's and Coastline's follow the same shape, not yet opened). Owed: the new-only rereads of the three colleges, one host run a day, Orange Coast first (Dec 23 UTC)."
+      "recheck_note": "S866n, 2026-12-23: Orange Coast's reread ran at the new address (54 of 90 answered) and is live. Golden West is next (one host run a UTC day), then Coastline. Before either load: a load of host cccd posts every filed Coast read again, and tonight it added five re-parsed Orange Coast blocks beside their old rows (hunt-courses-orange-coast-five-slo-blocks-live-twice-s866n). Run the loader with --dry first and read its inserted count against the new read's rows."
     },
     {
       "kind": "outline_reread",
@@ -3918,6 +3945,33 @@
       "key": "outline_source|Calbright College Credit"
     },
     {
+      "area": "courses",
+      "id": "hunt-courses-ccsf-outline-codes-lost-first-letter-s866n",
+      "key": "hunt-courses-ccsf-outline-codes-lost-first-letter-s866n",
+      "found_on": "2026-12-23",
+      "from": "Sky, the S866n night run (2026-12-23)",
+      "pillar": "Collect",
+      "kind": "reader_fix",
+      "college": "City College of San Francisco",
+      "source": "Live SELECT 2026-12-23T06:31Z on course_outcomes (reads 44748015052 and 49321901121, ccsf.curricunet.com) against coci_program_courses on Active programs",
+      "reason": "City College of San Francisco's SLO rows for its Fire Science and Physical Science courses are live under a code that lost its first letter: the program records name F SC 106 and the live row reads SC 106 (Fire Safety Director); P SC 11 is live as SC 11 (Conceptual Physical Science). 28 Active-program courses (26 F SC, 2 P SC) are counted as lacking SLOs for it, and a Fire Science and a Physical Science course with one number would share a code. Whether the college's outline list prints the subject as two fields, or the index cut it, is not read yet. A live row with a wrong code is a guarded update with before-values, after the reader or index is fixed.",
+      "examples": [
+        "F SC 106: live as SC 106 Fire Safety Director (report 12602, read 44748015052)",
+        "P SC 11L: live as SC 11L Physical Science Laboratory (report 14384, read 49321901121)",
+        "F SC 75F: live as SC 75F Instructor I - State Fire Trng (report 9773)"
+      ],
+      "recheck_on": "2026-12-24",
+      "owner": "COBI (Courses)",
+      "frees": {
+        "n": 28,
+        "what": "courses whose live SLO rows carry a cut code"
+      },
+      "actions": [
+        "No source"
+      ],
+      "leaves_when": "The index or reader keeps the two-part subject, with a test on a filed page, and the 28 courses' live rows carry the full code through a guarded update whose receipt holds the before-values."
+    },
+    {
       "area": "programs",
       "id": "hunt-programs-item1-grossmont",
       "key": "programs_item1_page_not_found|grossmont",
@@ -4102,7 +4156,7 @@
         "ART A100 (HTTP 404)",
         "ART A100H (HTTP 404)"
       ],
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2026-12-24",
       "owner": "COBI (reader fix)",
       "pillar": "Build",
       "actions": [
@@ -4114,11 +4168,11 @@
       "key": "outline_read_fault|Orange Coast College",
       "also": [
         {
-          "key": "hunt-courses-orange-coast-outline-404s-s821n",
-          "source": "Full read 42585338847 (2026-11-09, catalog.cccd.edu, CourseLeaf; kb/course_outcomes/cccd/read_42585338847_p1of4.json to p4of4.json); the outline queue's line for the college (python3 scripts/next_slo_colleges.py --all)",
-          "reason": "65 of the 1,584 Orange Coast outline pages the Nov 9 full read asked for answered HTTP 404 at catalog.cccd.edu/courses/{code}/, and no later read asked again; the queue has printed 'look at the read' with no hunt row. Live read 2026-12-16T11:30Z: 60 of the 65 codes hold no row in course_outcomes (5 do: CDEA 201, MATHA 170, MATHA 180, MATHA 185, PHYSA 185). Of the 60, 29 are common course numbers (ENGL C1000, COMM C1000, PSYC C1000, STAT C1000, POLS C1000 among them), 5 are a records spelling with the C run into the subject (ARTHC 1100, ARTHC 1100H, ARTHC 1200, ARTHC 1200H, ENGLC 1001), and 26 are local codes (ART A100, PHYSICS A185, WELD A100). The read predates #4389, which taught the reader to try a second address after a 404 at Citrus; whether Coast's catalog addresses its common numbers another way is not known. The sandbox cannot reach catalog.cccd.edu (the session's network settings refuse the host), so no page was opened tonight: the recheck is a new-only reread from an Actions runner, as Foothill's was (#4907). It leaves when the reread loads the pages that answer and names the ones that still do not.",
-          "owner": "The CPL queue (nightly)",
-          "recheck_on": "2026-12-23"
+          "key": "hunt-courses-orange-coast-36-codes-404-at-both-addresses-s866n",
+          "source": "New-only reread 51263988881 (kb/course_outcomes/cccd/read_51263988881_p1of1.json, 2026-12-23) and its load 51266654355 (kb/receipts/course_outcomes_cccd_51266654355.json)",
+          "reason": "The reread asked 90 Orange Coast courses at the college's own address (#5272). 54 answered: 51 print SLOs and are live, and ENGL A270, MUS A285 and PSCI A190 print objectives and no SLOs (the objectives are live). 36 answered HTTP 404 at /orange-coast/courses/<code>/ and at the old /courses/<code>/. Seven are records spellings with the letter run into the subject (ARTHC 1100, ARTHC 1100H, ARTHC 1200, ARTHC 1200H, ENGLC 1001, PHOTA 100, PHYSA 185), four spell the subject out (PHYSICS A120, A185, A280, A285), and 25 are local codes (ART A100, CIS A132, MRSC A291, WELD A100). The queue still offers a new-only reread of 39 courses, the same 36 and the three that print none, so a reread tomorrow would ask the same pages. The build: the queue leaves out a code whose newest read answered 404 at every address it tried, until the records or the reader change, and the records spellings join the college's code (ARTHC 1100 to ARTH C1100) in the course key.",
+          "owner": "COBI (Courses)",
+          "recheck_on": "2026-12-30"
         }
       ]
     },
@@ -6574,6 +6628,33 @@
       "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
     },
     {
+      "area": "courses",
+      "id": "hunt-courses-orange-coast-five-slo-blocks-live-twice-s866n",
+      "key": "hunt-courses-orange-coast-five-slo-blocks-live-twice-s866n",
+      "found_on": "2026-12-23",
+      "from": "Sky, the S866n night run (2026-12-23)",
+      "pillar": "Collect",
+      "college": "Orange Coast College",
+      "kind": "count_fix",
+      "source": "Load 51266654355 (receipt kb/receipts/course_outcomes_cccd_51266654355.json, inserted ids 167779, 167923, 169236, 169440, 169454); live SELECT 2026-12-23T06:38Z",
+      "reason": "The Coast district files every college under one folder, so tonight's load of Orange Coast's reread posted the Nov 9 read (42585338847) again. Five of its SLO blocks were re-parsed after Nov 9 (the stray '.' item is gone: KIN A206 holds 3 outcomes where the Nov 9 row holds 4), so their fingerprints differ and the insert-only load added the corrected block beside the old one. FILM A210, KIN A247, ENGL A152H, KIN A206 and KIN A284 each hold two SLO rows from one read: the old ids 12891, 13035, 14348, 14552 and 14566, and the new ids above. The new blocks are the better text. Nothing was deleted tonight: removing the five old rows is a guarded delete with a backup of the rows, through a reviewed PR. The loader's side: a block whose college, course, kind and read are live under another fingerprint should be named on the receipt, never added beside it.",
+      "examples": [
+        "KIN A206: id 14552 (4 outcomes, the last one '.') and id 169440 (3 outcomes)",
+        "FILM A210: id 12891 (4 outcomes) and id 167779 (3 outcomes)",
+        "Undo of tonight's five: delete from public.course_outcomes where id in (167779, 167923, 169236, 169440, 169454)"
+      ],
+      "recheck_on": "2026-12-24",
+      "owner": "COBI (Courses)",
+      "frees": {
+        "n": 5,
+        "what": "courses holding two SLO blocks from one read"
+      },
+      "actions": [
+        "No source"
+      ],
+      "leaves_when": "Each of the five courses holds one SLO block from read 42585338847, by a guarded delete whose receipt backs up the removed rows, and the loader names a re-parsed block on its receipt."
+    },
+    {
       "area": "programs",
       "id": "hunt-programs-item1-porterville",
       "key": "programs_item1_page_not_found|porterville",
@@ -6901,6 +6982,33 @@
       ],
       "pillar": "Build",
       "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+    },
+    {
+      "area": "library",
+      "id": "hunt-library-four-december-requests-not-drafted-s866n",
+      "key": "hunt-library-four-december-requests-not-drafted-s866n",
+      "found_on": "2026-12-23",
+      "from": "Sky, the S866n night run (2026-12-23)",
+      "pillar": "Build",
+      "kind": "count_fix",
+      "college": "Statewide",
+      "source": "Live SELECT 2026-12-23T06:24Z on cpl_library (status requested, not retired); the night sections of S862n (2026-12-22), which read the same six rows at five firings and drafted nothing",
+      "reason": "Four Library records started in December read requested and no draft exists: Module 3.1 - Leads and Coordinators (ruling, 2026-12-12: a view for the public library in the new format, wording kept), Module 4.5 - Awarding and Transcribing CPL (ruling, 2026-12-14: a view in the Module 3.3 format, wording and quiz kept), and two from Kristen Himmerick on 2026-12-16 (ESS 26-75, whose brief says TEST, and Module 4.5 as a document with no edits). Each holds its source text in the row. Since 2026-12-15 Start only files the record and the person's Make the draft in the sidebar drafts it, as Sam did for Module 3.3; the routine's step 6 still reads a requested row as a session's queue item. The night runs have read these rows and drafted nothing without saying which rule holds. The default: they wait for the person's Make the draft, and step 6 is reworded to say so. Sam's other choice: a night session drafts Module 3.1 and Module 4.5 in the Module 3.3 format and hands him the drafts. Ally Barker's two rows of 2026-11-12 are separate and wait on her (d-library-four-wait-on-people-s650).",
+      "examples": [
+        "module-4-5-awarding-and-transcribing-cpl-mxnxmzdq (ruling, 2026-12-14, a visual, seen by the public once listed)",
+        "module-3-1-leads-and-coordinators-mxl0iowq (ruling, 2026-12-12; its stuck Dec 13 change request was cleared on 2026-12-22)",
+        "ess-26-75-credit-for-prior-learning-initiative-implementatio-mxqgkqfz (Kristen Himmerick, 2026-12-16; the brief ends TEST)"
+      ],
+      "recheck_on": "2026-12-24",
+      "owner": "CPL curator",
+      "frees": {
+        "n": 4,
+        "what": "Library records waiting for a draft"
+      },
+      "actions": [
+        "No source"
+      ],
+      "leaves_when": "Each of the four records holds a draft, is retired, or Sam says which of the two ways drafts them and step 6 says the same."
     },
     {
       "area": "exhibits",
