@@ -309,3 +309,61 @@ subject fix for City College of San Francisco, with a second reader.
 **Let go:** no PR subscription, check-in or artifact watch was made. The second reader reported once and is done.
 
 Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 09:12-09:50 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5336 @ fea52a7c, #5338 @ 7137a728, #5339 @ ba6eeeb2. Hunt rows added: 0.
+
+**The 10:12Z firing.** No session was live: no PR was open and the 09:12Z firing had released its lock. Not the
+night's first firing. Lock `S866n 2026-12-23T10:12Z`, released at the end. COBIx's newest comment on #3358 is still
+the misfiled-subjects read of Dec 22 04:52Z. #5336, #5338, #5339 and #5340 had merged.
+
+Mode: one session, tail mode (3 programs ready against a floor of 25, census of Dec 23 06:41Z, 30 more waiting on a
+reader change; no rotation capture until 06:12Z Dec 25; the UTC day's one full outline read and one index were used
+by the 06:12Z firing). With the queue quiet, the firing closed #5338 on live data and built the index fix the last
+firing read to its cause. One second reader ran; no worker agent ran.
+
+- **#5338 is live.** `supabase-migrate.yml` run 51300626359 applied the guarded delete from `main` (success). Live
+  SELECT 10:14Z: 0 of the old ids 12891, 13035, 14348, 14552 and 14566, and 5 of the new ids 167779, 167923, 169236,
+  169440 and 169454. `hunt-courses-orange-coast-five-slo-blocks-live-twice-s866n` is closed.
+- **#5341, the outline index keys a two-part subject whole for City College of San Francisco (low-risk by path;
+  ready, merges on its `test`).** `norm_code()` and its callers in `kb/_course_outline_index.py` take the college's
+  two-part subjects, read from its own loaded records and only for a college in `TWO_PART_COLLEGES` (one today). An
+  index built so carries `two_part_subjects`, and `kb/_course_outcomes_read.py` keys the records with the list its
+  index carries, so every filed index and every other college key as before. Local run: the college's record codes
+  go from 1,486 to 1,577; the 30 cut codes (28 F SC, 2 P SC) become full codes and 91 that had no key gain one
+  (TH A 29, O H 18, R F 18, PE A 16, R E 10). A separator must stand before the number, so a common-numbered
+  ARTH C1100 stays ARTH C1100. It writes no data.
+- **The cut is live at two colleges, not statewide (live read 10:17Z).** Over every college's Active-program courses
+  whose code holds two words before the number, outline rows are live only under the code without its first word at
+  City College of San Francisco (28), Chabot (16) and Palomar (122, the prefix rule of #5339). The Los Angeles
+  district, Santa Monica, Foothill and De Anza join under the full code. Chabot's is a second shape, a number that
+  starts with letters (DANC BAL1 is live as BAL 1, PEAC AQA1 as AQA 1, read 44472580748); #5341 does not cover it and
+  it has its own hunt row.
+- **The Pathways follow-up to #5339 was looked at and not built.** `cpl_pathways.js` reads a college's outline codes
+  and has no Active-course list beside them, so a prefix join there cannot keep the rule's third guard (no Active
+  course owns the rest). It needs that list first; it stays on the Palomar hunt row.
+- **Steps 5 to 10:** read at 09:30Z by the last firing and not read again.
+
+**The second reader on #5341: merge after two fixes, both on the head (928f5b11).** It compared both versions over
+118 colleges (212,162 codes, 257,199 synthetic rows through `row_code`) with no difference, and found the 121 changed
+codes at the college correct with no collision. Fixed: `tests/ccsf_outcomes_only_test.py`'s two stubs take the new
+argument (the test crashed), and `tests/course_outcomes_read_test.py` now guards the read's half and `write_index`'s
+mark (it fails with the read's change removed). Its third finding sets the order of the data step: **re-key the live
+rows under SC codes first**, since a new-only reread of a fresh index asks 31 courses, 30 of them already read under
+SC codes, and the load would put F SC rows beside them. Minor, not fixed: `scripts/next_slo_colleges.py` line 603
+counts the college's courses without the subjects (1,486, display only).
+
+Hunt rows: added 1 (`hunt-courses-chabot-lettered-numbers-live-under-cut-code-s866n`, Sky (Courses), Dec 30), closed
+1 (the Orange Coast row above), rechecked 2 (`hunt-courses-ccsf-outline-codes-lost-first-letter-s866n` to Dec 24 with
+#5341 and the order; `hunt-courses-palomar-coci-prefix-codes-counted-missing-s866n` to Dec 24 with the follow-up).
+Three `cpl_memory` rows: `d-outline-index-two-part-subjects-per-college-s866n`,
+`f-cut-code-live-rows-ccsf-28-chabot-16-no-third-college-s866n`,
+`m-orange-coast-five-old-slo-blocks-deleted-live-s866n`. The docs lint ran: only its standing counts (122 heavy
+vault paths, 8 oversized documents).
+
+**For the next firing.** 1. #5341 merges on its `test`. 2. City College of San Francisco, in order: the guarded
+re-key of the live SC rows (its own reviewed PR), then a fresh index (a preparation run from 00:00Z Dec 24), then
+the new-only reread with `--dry` before the load. 3. Golden West's new-only reread from 00:00Z Dec 24; read the
+receipt's `reparsed_held`. 4. Thursday's rotation, 06:12Z Dec 25. 5. The credential watch for Dec 24. 6. Chabot's
+lettered numbers in the index, with a second reader.
+
+**Let go:** no PR subscription, check-in or artifact watch was made. The second reader reported once and is done.
+
+Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 10:12-10:35 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 1.
