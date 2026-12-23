@@ -584,9 +584,15 @@ def code_moves(host: str) -> dict[str, dict]:
 
 
 def moved(r: dict, moves: dict[str, dict]) -> dict:
-    """The filed row under the code, confidence and flags its live rows carry; a row no plan names is unchanged."""
+    """The filed row under the code, confidence and flags its live rows carry; a row no plan names is unchanged. A
+    plan that moves the code alone (City College of San Francisco, S866n: "SC 106" to "F SC 106") names no confidence,
+    and the row keeps its own."""
     p = moves.get(r.get("code"))
-    return dict(r, code=p["new_code"], confidence=p["confidence"], flags=list(p["flags"])) if p else r
+    if not p:
+        return r
+    if "confidence" not in p:
+        return dict(r, code=p["new_code"])
+    return dict(r, code=p["new_code"], confidence=p["confidence"], flags=list(p["flags"]))
 
 
 def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]:
