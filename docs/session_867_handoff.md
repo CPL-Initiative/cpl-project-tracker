@@ -1,0 +1,163 @@
+---
+title: "Session 867 handoff (written by Sky 866)"
+tags: [handoff, session]
+---
+
+# Session 867 handoff (from Sky 866, 2026-12-22 to 23)
+
+You are Sky 867. This was a PARTIAL checkpoint, run at the c1 WARN line. Written: this handoff, the `cpl_memory` rows,
+the docs lint, the docs index build and the vault note. **Owed, see item 2:** the lane files, the lessons, the INDEX
+history line and `kb/status/subjects.json`. Skipped as not moved: the Pipeline tab, `kb/README`, the root README, KB notes.
+
+Spend: not available; 2026-12-23T00:08Z to 2026-12-23T02:20Z.
+
+## Standing block
+1. Restart the COBIx watcher in the background: `bash scripts/cobix_watch.sh [state dir]`; act on each new
+   `<!-- cobix -->` comment. Clone with `git clone --filter=blob:none` (or `--depth=1`), never in full.
+2. **Merges are the workflow's.** Low-risk: not a draft and `test` green. High-risk or labeled `cobix-review`: also the
+   newest `cobi-cto` "No blockers" on the head. Never push to a cleared PR; merge `main` in only when GitHub reads it
+   `dirty`; commit no generated status file and no dependency map; a load PR loads after its merge.
+3. Collection comes first, and its fixes rank by the M-ID cards they unblock (`r-collection-first-sam-2026-11-20`,
+   `r-collect-for-mids-work-order-sam-2026-11-20`).
+4. **Merge order:** #5324 (rulings on items 80 to 99, ready), then the dashboard accessibility fix (branch
+   `claude/star-table-heading-s866`; its PR opens when its generated-files check passes, so confirm it exists), then
+   this checkpoint (`claude/checkpoint-s866`).
+
+## Sam's rulings, 2026-12-22 (do not re-ask)
+- **Misfiled courses, items 80 to 99:** *"Y all"* to each of the four rounds, as proposed. 99 of the 130 are ruled.
+- **The Apprenticeship Sprint card:** *"Should find 4 goals for the sprint"*. Built on the four goals in the vault's
+  `04-projects/cpl-initiative/20260719_Apprenticeship_Sprint_Plan.md`.
+
+## Shown to Sam, not answered
+- **Items 100 to 104,** proposed as moves of the whole course. Record them when he answers:
+  - 100, CompTIA Security+ Computer Hardware Systems: Computer Service Technology, secondary Computer Information
+    Systems. Note for the re-mint: it bundles A+, Network+, Security+ and Server+.
+  - 101, Dietary Health Services Clinical Experience: Dietetic Technician, secondary Nutritional Science/Dietetics.
+  - 102, Digital Video Post-Production: Media Production, secondary Film and Media Studies.
+  - 103, Statistics EDGE: Mathematics-Basic Skills: Noncredit.
+  - 104, Television Drama Production: Broadcasting Technology, secondary Media Production.
+- **The apprentice goal for 2026-27:** the Sprint plan says 10,000, workplan 3.1.3 says 2,500. The card uses 10,000,
+  his to revise (`d-apprenticeship-card-goal-10000-and-goal2-count-s866`).
+
+## What shipped
+- **#5323, merged and live (checked 2026-12-23T02:14Z; both HTML copies match):** Applied and Transcribed Units show the
+  average per student while closed, Veteran Sprint shows JSTs uploaded, each with its 30-day and quarterly change; a new
+  Apprenticeship Sprint card; the printed reports stop calling the star-college count JSTs.
+- **#5324, ready:** the rulings above. A move may carry `secondary`; any row may carry a `note` for the re-mint (COUN
+  M1190: Moreno Valley HMS 37 may be its own course).
+- **The accessibility fix:** star table headings in order, and the trends footnote readable in dark. The dashboard tab
+  passes `node scripts/a11y.js cobi:dashboard` in light and dark with it. The footnote needs a dashboard refresh.
+
+## Next, in order
+1. **Misfiled courses with Sam:** record 100 to 104, then items 105 to 130 five at a time (`misfile_held.json` order),
+   each with every college's course, the move, a secondary, and COBIx's read where it differs. Then the re-mint under
+   Rule 7's playbook, after adding CNMH, DSPN and UAS Technology to `kb/reference/mq_disciplines.json`.
+2. **The documents this checkpoint owes.** The permission check refused the edit, so nothing below was written:
+   - `docs/reference/lanes/common-subjects-reference.md`: its RULED paragraph and NEXT (a) still stop at item 79. The
+     file is near its 20,000-byte budget, so retire the round-by-round text into `docs/commons_lessons.md`.
+   - `docs/reference/lanes/workplan-annual-goals.md`: the 10,000 and 2,500 difference.
+   - The lessons for both workstreams, the INDEX update-history line, and `kb/status/subjects.json` (session, handoff,
+     next step, the change).
+3. **MAP team question:** apprentice applied units rose from 12,505 to 28,766 on Dec 22 with no new apprentices, nearly
+   all at Santiago Canyon College (24,706 against the college's own 18,065). The card names it
+   (`p-map-apprenticeship-tag-and-santiago-applied-units-s866`).
+4. **Veteran Sprint's "Course credit only for basic training" row is held:** the default-credit reading is missing or
+   over two days old. Look at `map_dash_student_totals_daily`.
+5. **The lanes' own NEXT lines:** [`common-subjects-reference`](reference/lanes/common-subjects-reference.md) (item 1) ·
+   [`program-requirements-harvest`](reference/lanes/program-requirements-harvest.md): Thursday's rotation at 06:12Z
+   Dec 25 · [`library`](reference/lanes/library.md): COBIx's scoring of the 185 unreviewed credentials ·
+   [`nc-learning-partners`](reference/lanes/nc-learning-partners.md): the CAEP inventory names the partners ·
+   [`repo-size`](reference/lanes/repo-size.md): the Noncredit Summit film needs a SharePoint copy from Sam ·
+   [`commons`](reference/lanes/commons.md): retirement wave 3 item 10.
+
+## What worked
+- Five items a round, each saying what the session was least sure of, took one short answer each.
+- The college's own outcomes settled a disagreement with COBIx's read faster than its title did.
+
+## Safety patterns to honor
+- The privacy plugin refuses a shell command that touches or names the dashboard generator, because the file holds a
+  contact email. Respect a refusal; do not reword a command to get past it.
+- A new file under `kb/reference/` needs a line in `.github/pages_allowlist.txt`; run `tests/pages_allowlist.test.js`.
+- Check the live page for the changed element itself, not its name, which can appear elsewhere on the page.
+
+## Watches
+#5324's subscription and the COBIx watcher are dropped at sign-off. No check-ins and no artifact watch.
+
+## Next session
+Sky 867.
+
+## Night run (S866n), 2026-12-23
+
+**The 06:12Z firing (the night's first).** No session was live: #5326's last activity was 02:29Z and no run was in
+flight. The dashboard had its run for the UTC day (51221254714), so none was dispatched. Lock
+`S866n 2026-12-23T06:12Z`, released at the end. COBIx's newest comment on #3358 is still the misfiled-subjects read
+of Dec 22 04:52Z. This section sits in handoff 867 because Sky 866's checkpoint (#5326) was open with a failed
+`test`; this firing ported it as #5330.
+
+Mode: one session, tail mode (3 programs ready against a floor of 25, census of Dec 22 22:32Z, 30 more waiting on a
+reader change; Tuesday in Pacific time, so no rotation capture; the outline lane had its one full read and one index).
+
+- **#5330, the checkpoint port.** #5326's `test` failed on one line of the generated-files check: the daily spend
+  file's sessions were stale. #5330 holds #5326's commits, the rebuilt `kb/reference/model_spend_daily.json`, this
+  section and the hunt rows below. #5326 closes with a pointer when #5330 merges. Item 2 above (the lane files, the
+  lessons, the INDEX line and `kb/status/subjects.json`) is still owed by Sky 867; this firing did not write them.
+- **#5333, Orange Coast's new-only outline reread, loaded.** Read 51263988881 asked 90 courses at the college's own
+  address (#5272): 54 answered, 51 print SLOs, three print objectives only, and 36 answered HTTP 404 at both
+  addresses. Load 51266654355 (insert-only; the standing test passed in the job) inserted 110 rows: 51 SLO rows and
+  54 objective rows from this read, and five SLO rows from the Nov 9 read. Live SELECT 06:38Z: all 110 are there.
+  Undo: the receipt's `rollback` line (`kb/receipts/course_outcomes_cccd_51266654355.json`).
+- **Five Orange Coast courses now hold two SLO blocks, and nothing was deleted.** A load of host `cccd` posts every
+  filed Coast read again. Five blocks of the Nov 9 read were re-parsed after it loaded (a stray "." item is gone), so
+  the load added the corrected block beside the old one: FILM A210, KIN A247, ENGL A152H, KIN A206, KIN A284 (old ids
+  12891, 13035, 14348, 14552, 14566; new ids 167779, 167923, 169236, 169440, 169454). The guarded delete of the five
+  old rows is owed through a reviewed PR. **Before Golden West's or Coastline's load, run the loader with `--dry`.**
+- **#5332, Palomar's fresh outline index (run 51263994726), the preparation run.** The host lists 1,710 Active rows
+  and 12,021 Historical; 1,118 of the 1,248 record codes hold an Active outline, the same 1,118 already read, so it
+  offers no reread.
+- **Palomar's 302 courses without SLOs, split from a live read (06:28Z).** 130 hold SLO rows under the college's own
+  code: the program records add AP (92), N (30) or NAP (8) to it (AP AC 701 is live as AC 701, N ESL 901 as ESL 901,
+  NAPPRE901 as PRE 901), and the course key does not join them, so the Commons counts 791 of 1,093 where 921 hold
+  SLOs. The other 172 have no Active row in Palomar's outline list (59 carpentry apprenticeship, 8 more
+  apprenticeship, 105 credit courses led by MUS 28 and ART 22). The same live read found City College of San
+  Francisco's Fire Science and Physical Science rows live under a code that lost its first letter (F SC 106 as
+  SC 106): 28 courses.
+- **#5331, the credential watch for Dec 23 (step 10).** Seven issuers read: Amazon Web Services, IBM, Salesforce,
+  GIAC, IAPP, Anthropic and Microsoft. One added: IBM Certified DataStax for Apache Cassandra v5.0 Developer -
+  Associate, with its skills (catalog 7,512 to 7,513). Oracle gave an empty reply three times and is under
+  `_issuers_unread` (tried again from Dec 30). Microsoft's page for SC-730 still says it will not be released, so the
+  row's `retired` stands. No material event.
+- **Steps 6 to 9** (live read 06:24Z): no to-do marked done since Dec 22; no Exhibits-tab rule and no re-analysis
+  request open; the same six Library records read `requested`. Four of them, started Dec 12 to 16, have had no draft
+  and no stated reason; the hunt row below asks Sam which way drafts them.
+- **The vault note:** none. A night firing writes no vault note since 2026-12-19 (the vault's rule, memory Phase 1);
+  this section is the record.
+
+### Hunt rows
+
+Added 6, closed 2, rechecked 1 (`kb/reference/area_hunt_seeds.json`, through `kb/hunt_rows.py`; 223 rows).
+
+| Row | Owner | Recheck | What |
+|---|---|---|---|
+| `hunt-courses-palomar-coci-prefix-codes-counted-missing-s866n` | Sky (Courses) | Dec 24 | 130 Palomar courses hold SLOs under a code without the AP, N or NAP prefix; a course-key alias, with a second reader |
+| `hunt-courses-palomar-172-codes-not-active-in-outline-list-s866n` | Sky (Courses) | Dec 30 | 172 Palomar codes have no Active outline row; the Historical rows are unread |
+| `hunt-courses-ccsf-outline-codes-lost-first-letter-s866n` | Sky (Courses) | Dec 24 | 28 City College of San Francisco courses are live under a cut code (F SC 106 as SC 106) |
+| `hunt-courses-orange-coast-36-codes-404-at-both-addresses-s866n` | Sky (Courses) | Dec 30 | 36 codes answer 404 at both addresses; the queue still offers the reread |
+| `hunt-courses-orange-coast-five-slo-blocks-live-twice-s866n` | Sky (Courses) | Dec 24 | five courses hold two SLO blocks from one read; a guarded delete is owed |
+| `hunt-library-four-december-requests-not-drafted-s866n` | Sam | Dec 24 | four Library records wait for a draft; the default is the person's *Make the draft* |
+
+Closed: `hunt-courses-palomar-active-codes-no-outline-carries-s851` (its split is done, above) and
+`hunt-courses-orange-coast-outline-404s-s821n` (the reread loaded). Rechecked:
+`hunt-courses-coast-district-outline-404s-s821n` to Dec 24, with the `--dry` warning.
+
+`cpl_memory` rows: `m-orange-coast-new-only-reread-loaded-s866n`, `f-palomar-302-split-prefix-130-not-active-172-s866n`,
+`p-cccd-load-reposts-reparsed-blocks-twice-s866n`.
+
+**For the next firing.** 1. #5330, #5331, #5332 and #5333 merge on their checks; then close #5326 with a pointer to
+#5330 if this firing could not. 2. Golden West's new-only reread at `/golden-west/courses/<code>/` is the next UTC
+day's full read (from 00:00Z Dec 24), with `--dry` before its load. 3. Thursday's rotation, 06:12Z Dec 25: American
+River, Diablo Valley, Los Medanos, Southwestern. 4. The credential watch for Dec 24 retries EC-Council, OpenAI and
+Meta.
+
+**Let go:** no PR subscription, check-in or artifact watch was made.
+
+Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 06:12-06:45 UTC. Collected: 110/0 rows; outline rows 110. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 6.
