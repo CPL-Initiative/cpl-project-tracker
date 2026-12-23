@@ -18,6 +18,9 @@ Usage:  python3 kb/_build_ccr_atlas_extract.py [--out PATH] [--disc NAME ...]
 import argparse, json, os, re, sys
 from collections import Counter, defaultdict
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _text_repair import fix_moji  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLANK = "(no discipline yet)"
 
@@ -50,7 +53,7 @@ def main():
     data = load_js("unified_courses_data.js")
     rows = data["rows"]
     members = load_js("unified_courses_members.js")
-    colleges = members["colleges"]
+    colleges = [fix_moji(c) for c in members["colleges"]]  # "CaÃ±ada College" in the source (S870)
     mem = members["members"]
     sugg = load_js("unified_courses_suggestions.js")
 
