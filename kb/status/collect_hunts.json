@@ -2368,7 +2368,8 @@
       "actions": [
         "No source"
       ],
-      "leaves_when": "The course key joins Palomar's AP, N and NAP program-record codes to the outline codes, with a test, and the live count of Palomar's SLO courses on Active programs rises by the courses it joins."
+      "leaves_when": "The course key joins Palomar's AP, N and NAP program-record codes to the outline codes, with a test, and the live count of Palomar's SLO courses on Active programs rises by the courses it joins.",
+      "recheck_note": "S866n, 2026-12-23 (the 09:12Z firing): built in #5339 (label cobix-review, waiting on COBIx). kb/course_key.py prefix_aliases() and its SQL mirror join a Palomar program code to the outline that carries it without AP, N or NAP, only when no outline carries the full code, no Active course owns the rest and no second code lands there. Read-only live run 09:21Z to 09:27Z: Palomar 791 to 921 of 1,093 (AP 92, N 30, NAP 8), statewide 63,716 to 63,846, program courses 88,735 before and after. The second reader's verdict was merge: Python and SQL agreed on 1,500 random colleges, and 134 of 139 AP and N joins in Palomar's course file carry identical titles (the other five are noncredit retitles). Three follow-ups it named keep this row open after the merge, in one PR: (1) cpl_pathways.js (the college status line near line 4950, and outcomeIndex) and kb/_build_adopt_align.py match without the alias, so Pathways will show Palomar lower than the Commons; (2) the SQL test restates the string and should run the SQL on CI's Postgres; (3) the title recall becomes a test."
     },
     {
       "area": "programs",
@@ -3969,7 +3970,8 @@
       "actions": [
         "No source"
       ],
-      "leaves_when": "The index or reader keeps the two-part subject, with a test on a filed page, and the 28 courses' live rows carry the full code through a guarded update whose receipt holds the before-values."
+      "leaves_when": "The index or reader keeps the two-part subject, with a test on a filed page, and the 28 courses' live rows carry the full code through a guarded update whose receipt holds the before-values.",
+      "recheck_note": "S866n, 2026-12-23 (the 09:12Z firing): the cut is the index's, and it is read now. kb/_course_outline_index.py norm_code() matches CODE, whose subject is one run of letters, so a two-part subject keeps only its last part: norm_code('F SC 106') returns 'SC 106' and 'P SC 11L' returns 'SC 11L'; where the last part is one letter it returns None ('O H 50', 'TH A 30', 'LI S 10', 'R E 181', 'R F 101', 'PE A 100'; run locally at this head). The filed reads already carry the cut code (kb/course_outcomes/ccsf/read_44748015052_p1of2.json: code 'SC 106', course_id 12602), so the reader read what the index keyed. City College of San Francisco's Active programs name the two-part subjects LI S, O H, R E, R F, TH A and PE A beside F SC and P SC (live read 09:33Z), so the fix's test covers all eight, and the count of affected courses is measured again then. The build: CODE accepts a subject of two letter runs where the college's records spell it so, with a test on these inputs and a second reader (shared reader code); then the guarded update of the live rows' codes."
     },
     {
       "area": "programs",
@@ -6653,7 +6655,7 @@
         "No source"
       ],
       "leaves_when": "Each of the five courses holds one SLO block from read 42585338847, by a guarded delete whose receipt backs up the removed rows, and the loader names a re-parsed block on its receipt.",
-      "recheck_note": "S866n, 2026-12-23 (the 07:12Z firing): the loader's side is built in #5334, waiting on COBIx. The load reads the table for its read runs first and holds a block whose college, course, kind, page and read run are live under a text it no longer files; the receipt names it (reparsed_held_rows). A replay on the filed Coast reads against the table before load 51266654355 holds exactly these five. A live SELECT at 07:19Z finds no other key in the table holding two rows of one read run. Still owed: the guarded delete of ids 12891, 13035, 14348, 14552 and 14566, with a backup of the rows, through a reviewed PR."
+      "recheck_note": "S866n, 2026-12-23 (the 09:12Z firing): the loader's side merged (#5334). The guarded delete of ids 12891, 13035, 14348, 14552 and 14566 is #5338 (a migration with its apply, waiting on COBIx): it pairs each old id with its corrected row and deletes only when the old row is the new row plus a last '.' item; a read-only run of the guard at 09:16Z counted 5 of 5. The row leaves when the apply has run and a live SELECT finds none of the five old ids."
     },
     {
       "area": "programs",
