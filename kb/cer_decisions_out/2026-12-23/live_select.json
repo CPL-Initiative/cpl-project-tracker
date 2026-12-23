@@ -1,0 +1,13 @@
+{
+ "what": "cer-decision-apply.yml commit, run 51379504372: 10 inserted, 0 skipped, 0 replaced, 0 retired",
+ "at": "2026-12-23T16:21:41Z",
+ "live_select": {
+  "reviewer_email": "exhibits-another-look-s867@bot",
+  "rows": 10,
+  "unified_title_assignment": 5,
+  "issuing_agency_assignment": 5
+ },
+ "receipt": "applied_2026-12-23T16-21-41Z.json, on main in d4773d7b",
+ "not_in_this_plan": "32a963481282 (FTECH 304, Building Construction for Fire Protection): its title moves only on a person's own save in Exhibits, Another look",
+ "undo": "cer-decision-apply.yml with mode=rollback on this plan: every row is an insert under the cohort"
+}
