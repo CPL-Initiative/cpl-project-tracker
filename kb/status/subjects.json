@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 864,
-  "moniker": "Sky 864",
+  "session": 867,
+  "moniker": "Sky 867",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_865_handoff.md",
+  "handoff": "docs/session_867_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,13 +62,21 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-22T20:59:54Z",
+  "written_at": "2026-12-23T15:42:03Z",
   "project": "subjects",
   "next_step": {
-    "title": "The misfiled courses to split",
-    "text": "Thirty-two lump together courses from different subjects. They come up five at a time, with every college's course and the subject each belongs in; 39 more to look at follow, and all of them wait for the next renumbering (as of 2026-12-22)."
+    "title": "The last misfiled courses",
+    "text": "One hundred and four of the 130 are ruled. The other 26 come up five at a time, with every college's course and the subject each belongs in; all of them wait for the next renumbering (as of 2026-12-23)."
   },
   "changes": [
+    {
+      "at": "2026-12-23T15:37Z",
+      "text": "Rulings on misfiled common courses 100 to 104: all five move. Nothing moves until the next renumbering."
+    },
+    {
+      "at": "2026-12-23T01:49Z",
+      "text": "Session 866 filed rulings on misfiled common courses 80 to 99: ten are split, nine move, and one stays in Counseling with a second listing (pull request 5324). Nothing moves until the next renumbering."
+    },
     {
       "at": "2026-12-22T20:44Z",
       "text": "Session 864 filed rulings on 59 misfiled common courses: 56 move, two stay, and one stays in Anthropology with two second listings (pull request 5309). Nothing moves until the next renumbering."

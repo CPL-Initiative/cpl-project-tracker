@@ -247,24 +247,22 @@ one batched fetch (#3543), so the size check needs nothing more.
    handoff's: do what its note makes possible (a parked college restarts; a file he attached is read),
    then at the checkpoint write the call's `answer` ({by, at, words}: his note) into the status file.
    The schedule is the alert: a mark made in the day waits for the night's first firing.
-6. **Requested briefs from the Library.** Anyone on the team can start a piece
-   from the Library tab (*Create or Remediate a Document*, which saves the brief; built 2026-10-06 as
-   *Start a piece*, one panel since 2026-10-29). Read them:
+6. **Requested briefs from the Library wait for the person's *Make the draft*** (Sam, 2026-12-23, 7:37 AM PT).
+   Anyone on the team can start a piece from the Library tab (*Create or Remediate a Document*, which saves the
+   brief). Since 2026-12-15 starting only files the record, and the person's *Make the draft* in its sidebar drafts
+   it. So a row that reads `requested` is not a queue item: no session drafts it, and an old one is not a hunt row.
+   To see what waits:
 
    ```sql
    select slug, title, kind, occasion, seen_by, brief, created_at from cpl_library
    where status = 'requested' and retired_at is null order by created_at;
    ```
 
-   Each row is a queue item. Work it after the item the handoff names first; one
-   whose `brief.due` falls within the week goes first. The brief's words are the
-   ask (the tab's *Copy the brief* gives the same paste). Hand the draft to Sam
-   for the Drafts folder of the Library's SharePoint folder (by hand for now, Sam,
-   Open Asks Sheet 49, 2026-10-08), then file its link with **File it**: the record
-   moves to Draft ([`lanes/library.md`](lanes/library.md)). A draft is never
-   outward, so it needs no hold; approving it is Sam's.
+   A session drafts one only when Sam or the requester asks for it by name. It then hands the draft to Sam for the
+   Drafts folder of the Library's SharePoint folder (Open Asks Sheet 49, 2026-10-08) and files its link with
+   **File it** ([`lanes/library.md`](lanes/library.md)).
 
-   **Revise and remediate requests** are queue items too (Sam, 2026-10-26, S490, as
+   **Revise and remediate requests** on a piece that already has a draft or a link are queue items (Sam, 2026-10-26, S490, as
    Regenerate; moved into the one box 2026-10-29). Anyone picks a piece in the tab's
    *Create, Revise or Remediate a Document* box, or presses *Revise and remediate* on its
    card: it saves what to change (`refresh_note`; instructions past its 600 characters go
@@ -276,6 +274,7 @@ one batched fetch (#3543), so the size check needs nothing more.
    select slug, title, kind, for_kind, for_name, url, public_listed, rebuild_from, refresh_note,
           sources, regen, updated_by, updated_at from cpl_library
    where (regen is not null or refresh_note is not null) and retired_at is null
+     and status is distinct from 'requested'
    order by coalesce(regen->>'approved_at', regen->>'requested_at', updated_at::text);
    ```
 
@@ -540,7 +539,7 @@ session worked in the past week that still carries a NEXT goes on the list, or t
 about one a week, so step 6 of each overnight firing covers them. The prompt below stays for when requests pick up.
 
 Sam ruled *two-hours*: a run every two hours on weekdays, 7 a.m. to 5 p.m. Pacific, working only the Library's
-requests (step 6's two queries). It needs the three repos and the Supabase connector, which a session's
+requests (step 6's revise query; a requested row waits for the person's Make the draft). It needs the three repos and the Supabase connector, which a session's
 `create_trigger` cannot attach here (S490), so Sam creates it on claude.ai's routines page: the same repos and
 connectors as the CPL queue routine, the schedule `CRON_TZ=America/Los_Angeles 34 6,8,10,12,14,16 * * 1-5`, a fresh
 session each time, and this prompt:

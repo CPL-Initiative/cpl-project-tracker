@@ -1946,6 +1946,74 @@
    "who": "Sam",
    "words": "Y all",
    "source": "Sam, in session S866, round 8 (items 95 to 99), approved as proposed"
+  },
+  {
+   "mid": "INDT M1137",
+   "title": "CompTIA Security+ Computer Hardware Systems",
+   "ruling": "move",
+   "to": "Computer Service Technology",
+   "secondary": [
+    "Computer Information Systems"
+   ],
+   "note": "Bundles A+, Network+, Security+ and Server+; look at whether these are one course before the re-mint",
+   "date": "2026-12-23",
+   "at": "2026-12-23T07:37:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, Dec 23 morning brief, items 100 to 104, approved as proposed"
+  },
+  {
+   "mid": "FCSH M1016",
+   "title": "Dietary Hlth Serv Clinical Exp",
+   "ruling": "move",
+   "to": "Dietetic Technician",
+   "secondary": [
+    "Nutritional Science/Dietetics"
+   ],
+   "date": "2026-12-23",
+   "at": "2026-12-23T07:37:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, Dec 23 morning brief, items 100 to 104, approved as proposed"
+  },
+  {
+   "mid": "COMP M1074",
+   "title": "Digital Video Post-Production",
+   "ruling": "move",
+   "to": "Media Production",
+   "secondary": [
+    "Film and Media Studies"
+   ],
+   "date": "2026-12-23",
+   "at": "2026-12-23T07:37:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, Dec 23 morning brief, items 100 to 104, approved as proposed"
+  },
+  {
+   "mid": "SOCI M9001",
+   "title": "Statistics EDGE",
+   "ruling": "move",
+   "to": "Mathematics-Basic Skills: Noncredit",
+   "date": "2026-12-23",
+   "at": "2026-12-23T07:37:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, Dec 23 morning brief, items 100 to 104, approved as proposed"
+  },
+  {
+   "mid": "THES M1009",
+   "title": "Television Drama Production",
+   "ruling": "move",
+   "to": "Broadcasting Technology",
+   "secondary": [
+    "Media Production"
+   ],
+   "date": "2026-12-23",
+   "at": "2026-12-23T07:37:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, Dec 23 morning brief, items 100 to 104, approved as proposed"
   }
  ]
 }
