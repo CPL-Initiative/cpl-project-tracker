@@ -20,7 +20,7 @@ Spend: not available; 2026-12-23T18:50Z to the checkpoint.
    `dirty`; commit no generated status file and no dependency map; a load PR loads after its merge.
 3. Collection comes first, and its fixes rank by the M-ID cards they unblock (`r-collection-first-sam-2026-11-20`,
    `r-collect-for-mids-work-order-sam-2026-11-20`).
-4. **Merge order:** #5355, #5359, #5360 and this checkpoint all touch `docs/`. A later one may read `dirty`: merge
+4. **Merge order:** #5355, #5360 and this checkpoint all touch `docs/`. A later one may read `dirty`: merge
    `main` in once, run `python3 kb/_build_docs_index.py`, and push.
 5. **Open every reply with the first line of `python3 kb/_context_budget.py`, word for word.**
 
@@ -36,17 +36,19 @@ every point in it is done, except the two generated files below.
 - **#5358, merged:** the public memory digest and Sky 869's checkpoint.
 - **#5351, merged and loaded:** the approved FTECH 304 title is saved, 2 rows live
   (`kb/cer_decisions_out/2026-12-23-2/live_select.json`).
-- **#5359, open, `cobix-review`:** item 11, first PR. The Exhibits list saves titles and issuers for the titles waiting
+- **#5359, merged (COBIx: No blockers):** item 11, first PR. The Exhibits list saves titles and issuers for the titles waiting
   (11) and *Another look* (45).
 - **#5360, open:** SkyView shows Cañada College's name clean everywhere; the SkyView lane records #5354 as done.
 - **#5355, open:** Sky 868's checkpoint, with `main` merged in.
 
 ## Next, in order
-1. **Land #5359, #5360, #5355 and this one.** When `test` passes on #5359, post "Ready for COBIx review on <head SHA>"
-   if this session had not, and answer COBIx. After it merges, open `#commons/lists/exhibits/titles` on the live site.
+1. **Land #5360, #5355 and this one (#5361).** Then open `#commons/lists/exhibits/titles` and `/look` on the live site:
+   both filters should show their counts.
 2. **Item 11, second PR: Review and *Another look* leave the Exhibits tab,** in two steps, the ways in first
-   (`d-exhibits-review-retires-in-two-steps-s870`). Start it only after #5359 merges, because the addresses it points to
-   arrive there. Scoped:
+   (`d-exhibits-review-retires-in-two-steps-s870`). Scoped:
+   - **COBIx's note on #5359, to tighten here:** Undo on a *conflict* card writes its old title back with a new
+     `reviewed_at`, so after a reload `settleExhibits` reads the card as decided until the next nightly build. The fold
+     stays right. No conflict card waits today. (`commons_canonical_lists.js`, `undo` and `settleExhibits`.)
    - **The ways in:** `commons_front.js` `#exhibits/held` near lines 538 (a history key), 1504 (its name) and 1976 (the
      lightning round job); `kb/_build_commons_status.py` `row_exhibit` (`/held`, `/conflict`, `/renamed`, near line 304)
      and the batch at 1514 (`#exhibits/another-look/batch`). A changed address needs an `OPEN_BEFORE` entry (near line
@@ -93,7 +95,7 @@ every point in it is done, except the two generated files below.
 - `kb/_fold_unclassified.py` with no flag still rewrites the day's report; restore it before committing.
 
 ## Watches
-At sign-off the COBIx watcher and the subscription on #5359 are dropped. No check-in or artifact watch remains.
+The COBIx watcher and the subscription on #5359 were dropped at sign-off. No check-in or artifact watch remains.
 
 ## Next session
 Sky 871.
