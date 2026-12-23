@@ -1098,7 +1098,7 @@
         sec.id = 'caStarTables';
         sec.setAttribute('aria-labelledby', 'caStarTablesHead');
         sec.style.cssText = 'margin-top:1.25rem;';
-        let h = '<h3 id="caStarTablesHead" style="font-size:0.95rem;color:var(--text-strong);margin:0 0 0.25rem;">How the stars are counted</h3>'
+        let h = '<h2 id="caStarTablesHead" style="font-size:0.95rem;color:var(--text-strong);margin:0 0 0.25rem;">How the stars are counted</h2>'
           + '<p style="font-size:0.75rem;color:var(--text-muted);margin:0 0 0.5rem;max-width:var(--cpl-measure,none);">The MAP team sees these stars here only; colleges do not see them yet. '
           + 'The first three stars are the Veteran Sprint goals. ' + all.length + ' colleges are counted.'
           + (hasStarDoors ? '' : ' Stars four and five are not measured until the nightly run reads each college\'s doors.') + '</p>'
@@ -1115,7 +1115,7 @@
         });
         h += '</tbody></table></div>';
         const rows = all.slice().sort((a, b) => starCount(b) - starCount(a) || String(a.college).localeCompare(String(b.college)));
-        h += '<h3 style="font-size:0.95rem;color:var(--text-strong);margin:1rem 0 0.25rem;">Each college\'s stars</h3>'
+        h += '<h2 style="font-size:0.95rem;color:var(--text-strong);margin:1rem 0 0.25rem;">Each college\'s stars</h2>'
           + '<div role="region" aria-label="Each college\'s stars" tabindex="0" style="overflow:auto;max-height:28rem;">'
           + '<table class="ca-star-colleges" style="width:100%;border-collapse:collapse;table-layout:fixed;">'
           + '<colgroup><col style="width:26%"><col style="width:7%"><col><col><col><col><col><col style="width:9%"><col style="width:9%"></colgroup>'

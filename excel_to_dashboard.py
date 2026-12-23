@@ -4934,7 +4934,7 @@ def render_kpi_history_card(history, kpi_params=None, live_raw=None):
           <tbody>{rows_html}</tbody>
         </table>
       </div>
-      <p class="kpi-trends-fn" style="margin:0;padding:0.4rem 1.5rem 0.8rem;font-size:0.75rem;line-height:1.4;color:#4A5565;">The 30-day increase compares today with the value 30 days ago, and the quarterly increase compares today with Aug 8, 2026, the first snapshot after August&rsquo;s duplicate-record cleanup. Each change shows the number and the percent; green is an increase and red a decrease. The trend line is the daily value from Aug 8 to today, in Chancellor&rsquo;s Office blue. Applied units are credit units applied to students&rsquo; CPL plans; transcribed units are units posted to the transcript. Aug 8, 2026 is the date from which unduplicated headcount in MAP is measured, and the quarterly increase is measured from that date.</p>
+      <p class="kpi-trends-fn" style="margin:0;padding:0.4rem 1.5rem 0.8rem;font-size:0.75rem;line-height:1.4;color:var(--text-muted);">The 30-day increase compares today with the value 30 days ago, and the quarterly increase compares today with Aug 8, 2026, the first snapshot after August&rsquo;s duplicate-record cleanup. Each change shows the number and the percent; green is an increase and red a decrease. The trend line is the daily value from Aug 8 to today, in Chancellor&rsquo;s Office blue. Applied units are credit units applied to students&rsquo; CPL plans; transcribed units are units posted to the transcript. Aug 8, 2026 is the date from which unduplicated headcount in MAP is measured, and the quarterly increase is measured from that date.</p>
       <div style="padding:0 1.5rem 1rem;">{render_algo_details("kpi_trends", params=kpi_params)}</div>
     </div>
 """
