@@ -125,9 +125,7 @@ check("shape: MATH M1036 takes MATH M1036H", ho.honors_id_for("MATH M1036") == "
 for official in ("ENGL C1000", "ACCT 110", "ENGL C1000H", "MATH M1036H"):
     check(f"shape: {official} takes no minted H", ho.honors_id_for(official) is None)
 gen = open(os.path.join(ROOT, "excel_to_dashboard.py"), encoding="utf-8").read()
-ucjs = open(os.path.join(ROOT, "unified_courses.js"), encoding="utf-8").read()
 check("shape: the generator's id-system regex takes the H", r'r"\sM[0-9A-Z]{4}H?\b"' in gen)
-check("shape: the CCR's applyMergeLocal regex takes the H", r"/\sM[0-9A-Z]{4}H?\b/" in ucjs)
 check("shape: the claim audit skips an Honors M-ID",
       r'r" M\d{3,}H?$"' in open(os.path.join(KB, "_audit_cid_claims.py"), encoding="utf-8").read())
 

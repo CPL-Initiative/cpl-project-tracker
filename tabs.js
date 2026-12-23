@@ -78,9 +78,19 @@
     try { history.replaceState(history.state, '', location.pathname + location.search + to); }
     catch (e) { location.replace(to); }
   }
+  /* Wave 3 item 10: the Common Course Reference tab retired into the Courses List (Sam, 2026-12-23). Every old address
+     (#unified-courses, /list, /map) opens it, so a bookmark or a link in an old message still lands. */
+  function redirectCcr() {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (h !== 'unified-courses' && h.indexOf('unified-courses/') !== 0) return;
+    var to = '#coci-lookup/courses';
+    try { history.replaceState(history.state, '', location.pathname + location.search + to); }
+    catch (e) { location.replace(to); }
+  }
   function parseHash() {
     redirectOld();
     redirectCsr();
+    redirectCcr();
     redirectCcrr();
     var h = (location.hash || '').replace(/^#/, '');
     var parts = h.split('/');
@@ -360,9 +370,7 @@
   /* name -> "name?v=<hash>" when the deploy stamped a manifest for it.
    * Exposed on CPL_TABS so any other runtime loader can opt in without growing a
    * second copy of this logic — the repo already pays for one assistant living in
-   * three files. `unified_courses.js` deliberately does NOT use it: its _eraSrc()
-   * pins to the DATASET era, which is a join-correctness guard a content hash
-   * cannot express. */
+   * three files. */
   function assetUrl(src) {
     try {
       var m = window.CPL_ASSET_V;

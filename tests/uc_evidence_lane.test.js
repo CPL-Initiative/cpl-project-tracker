@@ -12,21 +12,14 @@
 //     auto-folded into the SPAN 200/210 anchors via Phase B and are NOT
 //     separate rows. M-IDs are derived by TITLE at runtime (slot reuse).
 //
-//  B. jsdom drive of the real consumer (unified_courses.js) with a stubbed
-//     suggestions payload: the 🧾 evidence section renders; witness chips
-//     show; the contested member starts UNCHECKED; the official title is the
-//     dialog default; Confirm writes merge_into -> the official id for the
-//     checked claimant ONLY, and never writes unified_title/discipline on
-//     the official target.
+//  The half that drove the Common Course Reference tab went with the tab (2026-12-23); this file still guards what the
+//  daily build writes.
 //
 // Run from repo root: `npm test` (or `node tests/uc_evidence_lane.test.js`).
 const fs = require("fs");
-const { JSDOM } = require("jsdom");
 
 const results = [];
 function check(name, cond) { results.push([name, !!cond]); }
-function txt(el) { return (el && el.textContent || "").trim(); }
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function loadPayload(file, globalName) {
   const src = fs.readFileSync(file, "utf8");
@@ -99,123 +92,7 @@ check("the bare 'Intermediate Spanish' M-ID stays a row, conflict-badged with th
   bareRow && /^intermediate spanish$/i.test((bareRow.title || "").trim())
     && (bareRow.match || {}).cid_conflict && (bareRow.match || {}).evidence);
 
-// ── B. jsdom consumer drive (stubbed payload — UI mechanics) ───────────────
-const src = fs.readFileSync("unified_courses.js", "utf8");
-const rows = [
-  { kind: "Course", id: "FLSP M1379", title: "Intermediate Spanish", id_system: "M-ID",
-    disc: "Foreign Languages", credit: "Credit", units: 4.0, top: "1105.00", subj: ["SPAN"],
-    members: 24, adopted: [], potential: [], conf: 0.8, locked: false,
-    match: { cid_conflict: ["SPAN 200", "SPAN 210"],
-             evidence: { "C-ID:SPAN 200": 8, "C-ID:SPAN 210": 6 } },
-    flags: { over_merged: false, credit_mixed: false, top_mixed: false, ncc_mixed: false } },
-  { kind: "Course", id: "FLSP M1246", title: "Third Course in Spanish", id_system: "M-ID",
-    disc: "Foreign Languages", credit: "Credit", units: 5.0, top: "1105.00", subj: ["SPAN"],
-    members: 5, adopted: [], potential: [], conf: 0.8, locked: false,
-    match: { cid: "SPAN 200", evidence: { "C-ID:SPAN 200": 1 } },
-    flags: { over_merged: false, credit_mixed: false, top_mixed: false, ncc_mixed: false } },
-];
-const sugStub = {
-  groups: [], singleton_groups: [], family_groups: [],
-  evidence_count: 1,
-  evidence_groups: [{
-    sig: "SPAN 200", official: "Intermediate Spanish I", n: 3, score: 9,
-    members: [
-      { id: "SPAN 200", t: "Intermediate Spanish I", s: "SPAN", u: null, k: "C-ID" },
-      { id: "FLSP M1246", t: "Third Course in Spanish", s: "SPAN", u: 5.0, k: "M-ID",
-        ev: { "SPAN 200": 1 } },
-      { id: "FLSP M1379", t: "Intermediate Spanish", s: "SPAN", u: 4.0, k: "M-ID",
-        ev: { "SPAN 200": 8, "SPAN 210": 6 }, x: 1 },
-    ],
-  }],
-};
-const html = `<!DOCTYPE html><html><head></head><body>
-<div id="tab-unified-courses">
-  <div id="uc-toolbar"></div><div id="uc-summary"></div><div id="uc-table-wrap"></div>
-</div>
-<script>
-  window.CPL_UNIFIED_COURSES = ${JSON.stringify({ rows: rows, colleges: ["A"], mq_disciplines: ["Foreign Languages"], topmap: {} })};
-  window.CPL_UC_SUGGESTIONS = ${JSON.stringify(sugStub)};
-</script>
-</body></html>`;
-
-const dom = new JSDOM(html, { runScripts: "dangerously", url: "https://example.org/" });
-const { window } = dom;
-window.sessionStorage.setItem("cpl_sb", JSON.stringify({
-  access_token: "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0In0.c2lnbmF0dXJl",
-  refresh_token: "r", email: "test@rccd.edu", exp: Date.now() + 3600000,
-}));
-const calls = [];
-window.fetch = (url, opts) => {
-  const method = (opts && opts.method) || "GET";
-  calls.push({ url: String(url), method: method, body: opts && opts.body ? JSON.parse(opts.body) : null });
-  return Promise.resolve({ ok: true, status: method === "GET" ? 200 : 201, json: () => Promise.resolve([]) });
-};
-window.alert = () => {};
-
-let threw = false;
-try { window.eval(src); } catch (e) { threw = true; console.error("init threw:", e); }
-check("consumer init does not throw", !threw);
-
-(async function main() {
-  await sleep(120);
-  const doc = window.document;
-
-  // R2 witness counts in the match badge tooltips (signed-out-visible UI)
-  const badges = Array.from(doc.querySelectorAll(".uc-badge"));
-  const conflictBadge = badges.find((b) => /CID conflict/.test(txt(b)));
-  check("conflict badge carries the witness distribution in its tooltip",
-    conflictBadge && /SPAN 200 ×8/.test(conflictBadge.getAttribute("title") || "")
-                  && /SPAN 210 ×6/.test(conflictBadge.getAttribute("title") || ""));
-  const cidBadge = badges.find((b) => /→ CID SPAN 200/.test(txt(b)));
-  check("CID match badge carries its witness count in the tooltip",
-    cidBadge && /SPAN 200 ×1/.test(cidBadge.getAttribute("title") || ""));
-
-  // Open the ✨ worklist — the stub has ONLY the evidence group.
-  const sugBtn = Array.from(doc.querySelectorAll("button, a")).find((b) => /Suggested merges/.test(txt(b)));
-  check("✨ Suggested merges control present", !!sugBtn);
-  sugBtn.dispatchEvent(new window.Event("click"));
-  await sleep(250);
-
-  check("evidence section badge renders with the target id",
-    /COCI evidence/.test(doc.body.textContent) && /fold into SPAN 200/.test(doc.body.textContent));
-  check("witness chips render (🧾 SPAN 200 ×8 · SPAN 210 ×6)",
-    /SPAN 200 ×8/.test(doc.body.textContent) && /SPAN 210 ×6/.test(doc.body.textContent));
-
-  const dialogBoxes = Array.from(doc.querySelectorAll("div")).filter((d) => /Proposed unified title/.test(txt(d)));
-  const box = dialogBoxes[dialogBoxes.length - 1];
-  const cbRows = Array.from(box.querySelectorAll("input[type=checkbox]"));
-  check("3 member checkboxes render", cbRows.length === 3);
-  const rowOf = (id) => cbRows.find((cb) => (cb.parentNode.textContent || "").indexOf(id) >= 0);
-  // Candidates start UNCHECKED (Sam, S70); only the official ★ target is pre-checked.
-  check("official target starts CHECKED; clean claimant starts UNCHECKED (curator opts in)",
-    rowOf("SPAN 200") && rowOf("SPAN 200").checked && rowOf("FLSP M1246") && !rowOf("FLSP M1246").checked);
-  check("contested claimant (x:1) starts UNCHECKED",
-    rowOf("FLSP M1379") && !rowOf("FLSP M1379").checked);
-  const titleIn = box.querySelector("input[type=text]");
-  check("dialog title defaults to the OFFICIAL descriptor title",
-    titleIn && titleIn.value === "Intermediate Spanish I");
-
-  // Opt the CLEAN claimant in; leave the contested (x:1) member unchecked.
-  rowOf("FLSP M1246").checked = true;
-  rowOf("FLSP M1246").dispatchEvent(new window.Event("change"));
-  await sleep(20);
-
-  // Confirm: checked = official + clean claimant; contested stays out.
-  const goBtn = Array.from(box.querySelectorAll("button")).find((b) => /Confirm merge/.test(txt(b)));
-  check("Confirm button present", !!goBtn);
-  goBtn.dispatchEvent(new window.Event("click"));
-  await sleep(150);
-  const post = calls.find((c) => c.method === "POST" && c.url.indexOf("kb_curation") >= 0 && Array.isArray(c.body));
-  check("confirm wrote a curation batch", !!post);
-  check("clean claimant got merge_into -> SPAN 200",
-    post && post.body.some((i) => i.course_id === "FLSP M1246" && i.field === "merge_into" && i.value === "SPAN 200"));
-  check("contested claimant got NO write (stayed unchecked)",
-    post && !post.body.some((i) => i.course_id === "FLSP M1379"));
-  check("official target got NO unified_title/discipline writes",
-    post && !post.body.some((i) => i.course_id === "SPAN 200" && (i.field === "unified_title" || i.field === "discipline")));
-
-  let pass = 0;
-  for (const [n, ok] of results) { console.log((ok ? "PASS" : "FAIL") + "  " + n); if (ok) pass++; }
-  console.log(`\n${pass}/${results.length} assertions passed`);
-  process.exit(pass === results.length && results.length > 0 ? 0 : 1);
-})();
+let pass = 0;
+results.forEach(([n, ok]) => { console.log((ok ? "PASS  " : "FAIL  ") + n); if (ok) pass++; });
+console.log("\n" + pass + "/" + results.length + " checks passed");
+process.exit(pass === results.length && results.length > 0 ? 0 : 1);

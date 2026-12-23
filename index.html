@@ -5256,12 +5256,9 @@ body::before {
             <button class="cpl-tab" data-tab="college-briefing">My College</button>
             <button class="cpl-tab" data-tab="college-identity">College Identity</button>
             <button class="cpl-tab" data-tab="annual-report">Annual Report</button>
-            <button class="cpl-tab" data-tab="unified-courses">Common Course Reference</button>
             <!-- External launch: SkyView in its own FULL WINDOW (Sam, 2026-09-04: "open Skyview from CCR
-                 side menu link directly to the full window version of SkyView, not another view"). Inside the
-                 Common Course Reference tab SkyView is an IFRAME beside the list, which is the right shape
-                 there and the wrong one when the map is the whole job. NOT a tab (no data-tab) so tabs.js
-                 ignores it; keyed by data-nav-link so cobi_orgs.js and the Admin overlay can govern it like
+                 side menu link directly to the full window version of SkyView, not another view"). NOT a
+                 tab (no data-tab) so tabs.js ignores it; keyed by data-nav-link so cobi_orgs.js and the Admin overlay can govern it like
                  any other entry. Mirror this block in the sibling HTML (Rule 4). -->
             <a class="cpl-tab cpl-tab-external" data-nav-link="skyview" href="prototype/skyview.html" target="_blank" rel="noopener"
                style="text-decoration:none;display:block"
@@ -10352,126 +10349,6 @@ The work is intended to accelerate CPL exploration while preserving local curric
         <!-- /main-container for Vision 2030 tab -->
     </div>
     <!-- /tab-vision-2030 -->
-
-    <div class="cpl-tab-pane" id="tab-unified-courses" data-tab="unified-courses">
-        <div class="main-container">
-        <style>
-            #tab-unified-courses .uc-beta-banner { background:var(--surface-subtle); border:1px solid var(--mustard-fill); color:var(--text-body); padding:10px 14px; border-radius:8px; font-size:.9rem; margin-bottom:14px; }
-            #tab-unified-courses h2 { margin-bottom:4px; }
-            /* SkyView launcher — Sam, 2026-08-24: "a button on the CCR Tab top right and
-               prominent". It opens prototype/skyview.html, which is the SERVED entry point:
-               the self-contained build is 9.9 MB and gitignored, so a button could not have
-               linked to it. New tab, because SkyView is a workspace you keep open beside
-               this table, not a page you bounce through. */
-            #tab-unified-courses .uc-head { display:flex; flex-wrap:wrap; align-items:flex-start;
-                gap:12px; justify-content:space-between; }
-            #tab-unified-courses .uc-head h2 { flex:1 1 auto; min-width:0; }
-            /* An underlined word that goes (Sam, 2026-10-09: controls are underlined words). */
-            #tab-unified-courses .uc-skyview { flex:0 0 auto; display:inline-flex; align-items:center;
-                min-height:24px; color:var(--cobalt); font-weight:600; font-size:.95rem;
-                text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
-            #tab-unified-courses .uc-skyview:hover { text-decoration-thickness:2px; }
-            #tab-unified-courses .uc-sv-sub { font-weight:400; font-size:.95rem; color:var(--text-muted); }
-            #tab-unified-courses .uc-sub { font-weight:400; color:var(--text-muted); font-size:1rem; }
-            #tab-unified-courses .uc-intro { color:var(--text-muted); margin:0 0 14px; }
-            #tab-unified-courses .uc-toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px; }
-            #tab-unified-courses .uc-filter { padding:6px 8px; border:1px solid var(--border-strong); border-radius:6px; font-size:.85rem; background:var(--surface-opaque); }
-            #tab-unified-courses input.uc-filter { min-width:200px; }
-            #tab-unified-courses .uc-flag-toggle { font-size:.85rem; color:var(--text-body); display:flex; align-items:center; gap:4px; min-height:24px; }
-            /* Toolbar controls are underlined words; a pressed toggle carries weight and aria-pressed. */
-            #tab-unified-courses .uc-word { font:inherit; font-size:.88rem; font-weight:600; color:var(--cobalt);
-                background:none; border:0; padding:2px 0; min-height:24px; cursor:pointer;
-                display:inline-flex; align-items:center; text-decoration:underline;
-                text-decoration-thickness:1px; text-underline-offset:3px; }
-            #tab-unified-courses .uc-word:hover { text-decoration-thickness:2px; }
-            #tab-unified-courses .uc-word[aria-pressed="true"] { color:var(--text-strong); font-weight:700; text-decoration-thickness:2px; }
-            #tab-unified-courses .uc-export { margin-left:auto; }
-            #tab-unified-courses .uc-summary { color:var(--text-muted); font-size:.82rem; margin-bottom:8px; }
-            #tab-unified-courses .uc-table-wrap { overflow:auto; max-height:70vh; border:1px solid var(--border); border-radius:8px; }
-            #tab-unified-courses table.uc-table { border-collapse:collapse; width:100%; font-size:.78rem; }
-            /* #5 economize + #3 fit-on-open: tight padding, wrappable headers, and
-               width-capped text columns (Title col 3, Discipline col 5 — Subject(s)
-               moved to col 4, just left of Discipline, 2026-06-10) so all 15
-               columns fit without horizontal scroll. The wrap stays overflow:auto, so
-               zooming (or a narrow viewport) still scrolls — nothing is lost. */
-            #tab-unified-courses .uc-table th { position:sticky; top:0; background:var(--seal-blue); color:var(--gold-accent); text-align:center; vertical-align:middle; padding:5px 5px; line-height:1.15; z-index:1; }
-            #tab-unified-courses .uc-table td { padding:4px 5px; border-top:1px solid var(--border); text-align:center; vertical-align:middle; }
-            /* Truncation under table-layout:auto needs an inner inline-block — max-width
-               on a <td> is spec-undefined and ignored by Chrome/Firefox (it would just
-               grow the column and force horizontal scroll). The .uc-trunc span caps Title
-               (col 3) and the Discipline NAME (col 5) with an ellipsis, while the cell —
-               and the Discipline cell's cross-list badges + propose-correction link — stay
-               fully visible. Full text is on the cell/span title hover. */
-            #tab-unified-courses .uc-table .uc-trunc { display:inline-block; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; vertical-align:middle; }
-            #tab-unified-courses .uc-table td:nth-child(3) .uc-trunc { max-width:24ch; }
-            #tab-unified-courses .uc-table td:nth-child(5) .uc-trunc { max-width:15ch; }
-            /* CSC-G: center-except-first per CSC-F prototype, with per-column
-               opt-outs for the long-text identifier columns (Title col 3,
-               Discipline col 5) where natural left-read beats centering. */
-            #tab-unified-courses .uc-table th:first-child,
-            #tab-unified-courses .uc-table td:first-child,
-            #tab-unified-courses .uc-table th:nth-child(3),
-            #tab-unified-courses .uc-table td:nth-child(3),
-            #tab-unified-courses .uc-table th:nth-child(5),
-            #tab-unified-courses .uc-table td:nth-child(5) { text-align:left; }
-            #tab-unified-courses .uc-table td.uc-kind-cell { white-space:nowrap; }
-            #tab-unified-courses .uc-table tr:hover td { background:var(--surface-subtle); }
-            #tab-unified-courses .uc-id { font-family:ui-monospace,Menlo,monospace; color:var(--text-body); }
-            #tab-unified-courses .uc-info { text-decoration:none; color:var(--cobalt); cursor:pointer; font-size:.95rem; }
-            /* The row's two controls reach the 24px target (WCAG 2.2, 2.5.8). */
-            #tab-unified-courses .uc-info, #tab-unified-courses .uc-caret { display:inline-flex; align-items:center; justify-content:center; min-width:24px; min-height:24px; }
-            #tab-unified-courses .uc-info:hover { color:var(--text-strong); }
-            #tab-unified-courses .uc-caret { text-decoration:none; color:var(--text-muted); cursor:pointer; font-size:.8rem; }
-            #tab-unified-courses .uc-caret:hover { color:var(--cobalt); }
-            #tab-unified-courses .uc-member-cell { background:var(--surface-subtle); padding:8px 14px 12px; }
-            #tab-unified-courses .uc-member-count { font-size:.78rem; color:var(--text-muted); margin:2px 0 6px; }
-            #tab-unified-courses .uc-member-table { width:100%; border-collapse:collapse; font-size:.82rem; background:var(--surface-opaque); border:1px solid var(--border); border-radius:6px; }
-            #tab-unified-courses .uc-member-table th { text-align:left; padding:5px 8px; color:var(--text-muted); font-weight:600; border-bottom:1px solid var(--border); }
-            #tab-unified-courses .uc-member-table td { text-align:left; padding:5px 8px; border-top:1px solid var(--border); }
-            #tab-unified-courses .uc-member-empty { font-size:.82rem; color:var(--text-muted); }
-            #tab-unified-courses .uc-adopt { font-weight:600; cursor:default; }
-            #tab-unified-courses .uc-adopt.adopted { color:var(--hunter); }
-            #tab-unified-courses .uc-adopt.potential { color:var(--mustard-text); }
-            #tab-unified-courses .uc-badge { display:inline-block; font-size:.72rem; font-weight:600; padding:1px 7px; border-radius:8px; margin:1px 3px 1px 0; white-space:nowrap; background:var(--glass-quiet, rgba(255,255,255,.5)); border:1px solid var(--border-strong); }
-            /* Flags chips wrap inside a width-capped inner block (left-aligned) so the
-               chip column stacks 2-up instead of stringing the row past the viewport —
-               the nowrap version was the remaining horizontal-scroll culprit. */
-            #tab-unified-courses td.uc-flags-cell { white-space:normal; text-align:left; }
-            #tab-unified-courses .uc-flags-wrap { display:inline-block; max-width:180px; text-align:left; line-height:1.7; }
-            #tab-unified-courses .uc-flags-wrap .uc-merge-link { margin-right:6px; }
-            #tab-unified-courses .uc-badge.warn { color:var(--crimson); }
-            #tab-unified-courses .uc-badge.mix { color:var(--mustard-text); }
-            #tab-unified-courses .uc-badge.muted { color:var(--text-muted); }
-            #tab-unified-courses .uc-badge.ok { color:var(--hunter); }
-            #tab-unified-courses .uc-auth { font-size:.82rem; color:var(--text-body); margin-left:6px; }
-            #tab-unified-courses .uc-auth-link { color:var(--cobalt); font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer; font-size:.82rem; display:inline-flex; align-items:center; min-height:24px; }
-            #tab-unified-courses .uc-auth-on { color:var(--hunter); font-weight:600; }
-            /* Sign-in feedback panel — inline replacement for alert() */
-            #tab-unified-courses .uc-auth-panel { display:inline-block; padding:8px 12px; border-radius:6px; max-width:420px; font-size:.78rem; line-height:1.5; vertical-align:top; text-align:left; }
-            #tab-unified-courses .uc-auth-panel strong { display:block; font-size:.88rem; margin-bottom:3px; }
-            #tab-unified-courses .uc-auth-panel-detail { opacity:.9; margin-bottom:5px; }
-            #tab-unified-courses .uc-auth-panel .uc-auth-link { font-size:.73rem; }
-            #tab-unified-courses .uc-auth-panel-ok  { background:var(--surface-subtle); border:1px solid var(--hunter); color:var(--text-body); }
-            #tab-unified-courses .uc-auth-panel-ok strong { color:var(--hunter); }
-            #tab-unified-courses .uc-auth-panel-err { background:var(--surface-subtle); border:1px solid var(--crimson); color:var(--text-body); }
-            #tab-unified-courses .uc-auth-panel-err strong { color:var(--crimson); }
-            #tab-unified-courses .uc-disc-edit { border-bottom:1px dashed var(--border-strong); cursor:pointer; }
-            #tab-unified-courses .uc-disc-edit:hover { background:var(--reading-flag); }
-        </style>
-        <div class="uc-beta-banner"><strong>Beta / draft</strong> — AI-assisted course unification, pending human review. Per-row quality flags (over-merge, mixed-attribute, unreviewed) are shown so you can vet the data.</div>
-        <div class="uc-head">
-        <h2>Common Course Reference <span class="uc-sub">— a cross-college course identity reference for faculty review</span></h2>
-        <span class="uc-sv-line"><a class="uc-skyview" href="prototype/skyview.html" target="_blank" rel="noopener"
-           title="Open SkyView — the whole reference as one map: every course identity by subject area, each stand-alone course in orbit around its closest match, and the college courses underneath. Opens in a new tab.">Open SkyView</a><span class="uc-sv-sub"> · the whole reference as a map</span></span>
-        </div>
-        <p class="uc-intro">Consolidated course identities (M-IDs) and variant clusters with discipline, credit status, units, TOP code, and cross-college articulation adoption. <strong>Adopted</strong> = colleges that earned a CPL articulation on the course; <strong>Adoptable</strong> = colleges teaching a like course that haven't yet (hover a number for college names). Stand-Alone (single-college) courses aren't listed as rows here — they're in the Excel export, and searchable in the Unify dialog to consolidate.</p>
-        <div id="uc-toolbar" class="uc-toolbar"></div>
-        <div id="uc-summary" class="uc-summary"></div>
-        <div id="uc-table-wrap" class="uc-table-wrap"></div>
-        </div>
-        <!-- /main-container for Unified Courses tab -->
-    </div>
-    <!-- /tab-unified-courses -->
 
     <div class="cpl-tab-pane" id="tab-credential-reference" data-tab="credential-reference">
         <div class="main-container">
@@ -18261,6 +18138,5 @@ The work is intended to accelerate CPL exploration while preserving local curric
     <script src="college_lookup.js"></script>
     <script src="statewide_interactive.js"></script>
     <script src="college_report_generator.js"></script>
-    <script src="unified_courses.js"></script>
 </body>
 </html>

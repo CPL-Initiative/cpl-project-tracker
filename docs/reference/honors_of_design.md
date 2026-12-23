@@ -146,7 +146,7 @@ must do.
    (`HONORS_OF_STRICT=1`) it fails the run, and the daily run prints the named warning `honors-pair-joined`. Proof: a
    property test over 400 random merge maps (1,467 writes, 58 refused) finds no accepted write that joins a pair.
    With no row carrying the field the output is byte-identical to `main` apart from timestamps.
-3. **`unified_courses.js`** (the CCR worklist and `applyMergeLocal`). `fetchHonorsOf` reads the live rows and each
+3. **`unified_courses.js`** (the CCR worklist and `applyMergeLocal`; retired with its tab on 2026-12-23). `fetchHonorsOf` reads the live rows and each
    base's live merge hops; `liveMembers` drops an Honors member whose base, or any id along the base's chain, sits in
    the same group. No `honors_of` row, no second read. Done. Proof: `tests/uc_honors_of_worklist.test.js`.
 4. **`kb/_auto_merge_worklist.py`**. Reads the field from the overlay, base resolved and read at its merge end; an

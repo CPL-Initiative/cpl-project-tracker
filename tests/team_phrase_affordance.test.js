@@ -21,10 +21,7 @@
 // three banners that were incorrect or actively misleading:
 //   1. gr-priorities validates with rpc/gr_pass_ok, not team_pass_ok — a
 //      site-scoped phrase is still a phrase, and it HAS an unlock.
-//   2. unified-courses gates merge_doctrine_notes on a MAGIC LINK, not the
-//      phrase; a phrase box there would never succeed, and an input that
-//      cannot work reads as a wrong phrase.
-//   3. cpl-pathways only INSERTs to cpl_adoption_interest anonymously (a
+//   2. cpl-pathways only INSERTs to cpl_adoption_interest anonymously (a
 //      public intake form). Nobody needs to unlock anything to use it.
 // This is the same shape as the Admin tab's "five ways a static scan says
 // nothing to protect": on a gating surface, every clean result is a CLAIM.
@@ -46,7 +43,6 @@ const SURFACE = w.COBI_ADMIN_SURFACE;
 // the reason it is exempt. A new entry here is a claim a reviewer can see.
 const ALLOW_LIST = {
   "cpl-pathways": "cpl_adoption_interest is anon INSERT-only — a public intake form, nothing to unlock.",
-  "unified-courses": "merge_doctrine_notes is gated on a MAGIC LINK, not the phrase; the tab carries its own reviewer sign-in.",
   "annual-report": "Touches gated tables for WRITES only; nothing on the page is hidden without a phrase.",
 };
 

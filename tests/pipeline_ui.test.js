@@ -4,7 +4,7 @@
 //   - Mermaid is pinned to an exact version (a floating @10 changed what painted).
 //   - The two diagram boxes are named, keyboard-reachable regions.
 //   - Statuses are words: no check marks or ≥ in what the tab writes.
-//   - Wiring: every audit tag the Unified Courses triage filter names is counted
+//   - Wiring: every audit tag the Courses List's filters name is counted
 //     here under the same label, so a count names the filter that lists its rows.
 //   - Failure mode: dark COBI kept a light diagram. The diagrams draw their
 //     theme from the tokens and render again on cpl:themechange.
@@ -42,13 +42,13 @@ check("Mermaid pinned to an exact version", /mermaid@\d+\.\d+\.\d+\//.test(src))
 check("no check mark in pipeline.js", src.indexOf("✓") === -1);
 check("no ≥ in pipeline.js", src.indexOf("≥") === -1);
 
-// The Unified Courses triage filter: label → tag.
-const uc = fs.readFileSync("unified_courses.js", "utf8");
-const ucPairs = [];
-const re = /"([^"]+)":\s*function \(c\) \{ return c\.tags\.indexOf\("([a-z_]+)"\) >= 0; \}/g;
+// The Courses List's job filters: [key, label, the auditor's tag].
+const jobs = (/var JOB_FILTERS = \[([\s\S]*?)\]\];/.exec(fs.readFileSync("coci_lookup.js", "utf8")) || ["", ""])[1] + "]";
+const listPairs = [];
+const re = /\["[a-z]+", "([^"]+)", "([a-z_]+)"\]/g;
 let mm;
-while ((mm = re.exec(uc))) ucPairs.push({ label: mm[1], tag: mm[2] });
-check("read the Unified Courses triage tags (at least 10)", ucPairs.length >= 10);
+while ((mm = re.exec(jobs))) listPairs.push({ label: mm[1], tag: mm[2] });
+check("read the Courses List's audit filters (at least 10)", listPairs.length >= 10, String(listPairs.length));
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Part B — behaviour in jsdom, with Mermaid and the audit file stubbed
@@ -101,10 +101,10 @@ const api = window.CPL_PIPELINE || {};
 const supporting = api.SUPPORTING_RULES || [];
 const byTag = {};
 supporting.forEach(function (r) { byTag[r.tag] = r.label; });
-const receiptLabel = "Subject collision (Phase 1e re-mint target)";
-ucPairs.forEach(function (p) {
+const receiptLabel = "Code is not its common subject's";
+listPairs.forEach(function (p) {
   const here = p.tag === "subject_collision_signal" ? receiptLabel : byTag[p.tag];
-  check("UC's \"" + p.label + "\" is counted here under the same label", here === p.label);
+  check("The List's \"" + p.label + "\" is counted here under the same label", here === p.label);
 });
 
 function settle() { return new Promise(function (r) { setTimeout(r, 30); }); }
@@ -130,8 +130,8 @@ function settle() { return new Promise(function (r) { setTimeout(r, 30); }); }
   check("the off-scheme row with a blank discipline is not counted, in words",
     offScheme && offScheme.classList.contains("at") && /At target 0; 1 more with a blank discipline is not counted/.test(offScheme.textContent));
   const labels = stats.map(function (s) { return s.querySelector(".pl-stat-label").textContent; });
-  check("supporting cards use UC's labels", labels.indexOf("Cross-discipline over-merge (member TOP)") >= 0 &&
-    labels.indexOf("Subject-code outlier (likely mis-mint)") >= 0 && labels.indexOf("Unit anomaly (high member-unit variance)") >= 0);
+  check("supporting cards use the Courses List's words", labels.indexOf("Local courses span several common subjects") >= 0 &&
+    labels.indexOf("Local subject points to another common subject") >= 0 && labels.indexOf("A unit anomaly") >= 0);
   const status = document.getElementById("pl-receipt-status").textContent;
   check("status line in words, time in UTC", /2026-10-18, 11:15 UTC/.test(status) && /with at least one flag/.test(status));
 

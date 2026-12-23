@@ -13,20 +13,14 @@
 //     same_college ones; the marquee smog families surface (the combined
 //     L1&2 family reunites "Level 1 & 2" with "Level One and Level Two";
 //     the Level-2 family crosses SUBJ4 via TOP corroboration).
-//  B. jsdom drive of the real consumer with a stubbed payload: the 🏷 badge
-//     renders; the explainer carries similarity + the units-spread note;
-//     members start CHECKED; Confirm writes merge_into pointing at the
-//     M-ID (never the Stand-Alone) and advances; the same_college group
-//     shows the amber banner.
+//  The half that drove the Common Course Reference tab went with the tab (2026-12-23); this file still guards what the
+//  daily build writes.
 //
 // Run from repo root: `npm test` (or `node tests/uc_title_lane.test.js`).
 const fs = require("fs");
-const { JSDOM } = require("jsdom");
 
 const results = [];
 function check(name, cond) { results.push([name, !!cond]); }
-function txt(el) { return (el && el.textContent || "").trim(); }
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function loadPayload(file, globalName) {
   const src = fs.readFileSync(file, "utf8");
@@ -109,114 +103,7 @@ const CONSUMED_TITLES = new Set([
 check("consumed smog variants no longer appear in any title group",
   !tg.some((g) => g.members.some((m) => CONSUMED_TITLES.has((m.t || "").toLowerCase()))));
 
-// ── B. jsdom consumer drive (stubbed payload — UI mechanics) ───────────────
-const src = fs.readFileSync("unified_courses.js", "utf8");
-const rows = [
-  { kind: "Course", id: "AUTO M9101", title: "Smog Check Training Level 2", id_system: "M-ID",
-    disc: "Automotive Technology", credit: "Credit", units: 1.0, top: "0948.00", subj: ["AUTO"],
-    members: 2, adopted: [], potential: [], conf: 0.7, locked: false,
-    flags: { over_merged: false, credit_mixed: false, top_mixed: false, ncc_mixed: false } },
-  { kind: "Course", id: "AUTO M9103", title: "Honda Skills Training Session A", id_system: "M-ID",
-    disc: "Automotive Technology", credit: "Credit", units: 1.5, top: "0948.00", subj: ["AUTO"],
-    members: 2, adopted: [], potential: [], conf: 0.7, locked: false,
-    flags: { over_merged: false, credit_mixed: false, top_mixed: false, ncc_mixed: false } },
-  { kind: "Course", id: "AUTO M9104", title: "Honda Skills Lab Session A", id_system: "M-ID",
-    disc: "Automotive Technology", credit: "Credit", units: 1.5, top: "0948.00", subj: ["AUTO"],
-    members: 2, adopted: [], potential: [], conf: 0.7, locked: false,
-    flags: { over_merged: false, credit_mixed: false, top_mixed: false, ncc_mixed: false } },
-];
-const sugStub = {
-  groups: [], singleton_groups: [], family_groups: [], desc_groups: [], evidence_groups: [],
-  title_count: 2,
-  title_groups: [
-    { sig: "Smog Check Training Level 2", n: 2, score: 0.81, cos_max: 0.81,
-      same_college: false, spread: 1.5, terms: ["smog", "check", "2"],
-      members: [
-        { id: "AUTO M9101", t: "Smog Check Training Level 2", s: "AUTO", u: 1.0, k: "M-ID" },
-        { id: "AUTO M9102", t: "Level 2 Smog Technician Training", s: "AUTO", u: 2.5, k: "Stand-Alone", g: 1 },
-      ] },
-    { sig: "Honda Skills Training Session A", n: 2, score: 0.93, cos_max: 0.93,
-      same_college: true, spread: 0, terms: ["honda", "session"],
-      members: [
-        { id: "AUTO M9103", t: "Honda Skills Training Session A", s: "AUTO", u: 1.5, k: "M-ID" },
-        { id: "AUTO M9104", t: "Honda Skills Lab Session A", s: "AUTO", u: 1.5, k: "M-ID" },
-      ] },
-  ],
-};
-const html = `<!DOCTYPE html><html><head></head><body>
-<div id="tab-unified-courses">
-  <div id="uc-toolbar"></div><div id="uc-summary"></div><div id="uc-table-wrap"></div>
-</div>
-<script>
-  window.CPL_UNIFIED_COURSES = ${JSON.stringify({ rows: rows, colleges: ["A", "B"], mq_disciplines: ["Automotive Technology"], topmap: {} })};
-  window.CPL_UC_SUGGESTIONS = ${JSON.stringify(sugStub)};
-</script>
-</body></html>`;
-
-const dom = new JSDOM(html, { runScripts: "dangerously", url: "https://example.org/" });
-const { window } = dom;
-window.sessionStorage.setItem("cpl_sb", JSON.stringify({
-  access_token: "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0In0.c2lnbmF0dXJl",
-  refresh_token: "r", email: "test@rccd.edu", exp: Date.now() + 3600000,
-}));
-const posts = [];
-window.fetch = (url, opts) => {
-  const method = (opts && opts.method) || "GET";
-  if (method !== "GET") posts.push({ url: String(url), method, body: opts && opts.body });
-  return Promise.resolve({ ok: true, status: method === "GET" ? 200 : 201, json: () => Promise.resolve([]) });
-};
-window.alert = () => {};
-
-let threw = false;
-try { window.eval(src); } catch (e) { threw = true; console.error("init threw:", e); }
-check("consumer init does not throw", !threw);
-
-(async function main() {
-  await sleep(120);
-  const doc = window.document;
-
-  const sugBtn = Array.from(doc.querySelectorAll("button, a")).find((b) => /Suggested merges/.test(txt(b)));
-  check("✨ Suggested merges control present", !!sugBtn);
-  sugBtn.dispatchEvent(new window.Event("click"));
-  await sleep(250);
-
-  check("🏷 Title-evidence badge renders",
-    /Title evidence · near-duplicate course titles/.test(doc.body.textContent));
-  check("explainer carries the similarity score and units-spread note",
-    /TITLES are near-duplicates/.test(doc.body.textContent)
-    && /0\.81/.test(doc.body.textContent)
-    && /spread here: 1\.5u/.test(doc.body.textContent));
-  const candCbs = Array.from(doc.querySelectorAll(".uc-cand-cb"));
-  check("both members render with candidate checkboxes (target pre-checked, others opt-in)",
-    candCbs.length === 2 && candCbs.filter((cb) => cb.checked).length === 1);
-  check("Stand-Alone member is labelled", /Stand-Alone/.test(doc.body.textContent));
-  check("cross-college group shows NO same-college banner",
-    !/resolve to ONE college/.test(doc.body.textContent));
-
-  // Candidates start UNCHECKED (Sam, S70) — opt every member into this merge.
-  for (const cb of candCbs) {
-    if (!cb.checked) { cb.checked = true; cb.dispatchEvent(new window.Event("change")); }
-  }
-  await sleep(20);
-
-  // Confirm the merge — merge_into must point at the M-ID, not the Stand-Alone.
-  const go = Array.from(doc.querySelectorAll("button")).find((b) => /Confirm merge/.test(txt(b)));
-  check("Confirm merge button present", !!go);
-  go.dispatchEvent(new window.Event("click"));
-  await sleep(300);
-  check("Confirm fired the curation write (fetch POST)", posts.length >= 1);
-  const allBodies = posts.map((p) => String(p.body || "")).join(" ");
-  check("merge_into targets the M-ID (Stand-Alone folds INTO it)",
-    /"field":\s*"merge_into"/.test(allBodies)
-    && /"value":\s*"AUTO M9101"/.test(allBodies)
-    && /"course_id":\s*"AUTO M9102"/.test(allBodies));
-  check("worklist advanced to the same_college group",
-    /2 of 2/.test(doc.body.textContent));
-  check("same_college title group shows the amber banner",
-    /resolve to ONE college/.test(doc.body.textContent));
-
-  let pass = 0;
-  for (const [n, ok] of results) { console.log((ok ? "PASS" : "FAIL") + "  " + n); if (ok) pass++; }
-  console.log(`\n${pass}/${results.length} assertions passed`);
-  process.exit(pass === results.length && results.length > 0 ? 0 : 1);
-})();
+let pass = 0;
+results.forEach(([n, ok]) => { console.log((ok ? "PASS  " : "FAIL  ") + n); if (ok) pass++; });
+console.log("\n" + pass + "/" + results.length + " checks passed");
+process.exit(pass === results.length && results.length > 0 ? 0 : 1);
