@@ -1,0 +1,1435 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "cccd",
+ "load_run": "51266654355",
+ "reads": [
+  "kb/course_outcomes/cccd/read_42585338847_p1of4.json",
+  "kb/course_outcomes/cccd/read_42585338847_p2of4.json",
+  "kb/course_outcomes/cccd/read_42585338847_p3of4.json",
+  "kb/course_outcomes/cccd/read_42585338847_p4of4.json",
+  "kb/course_outcomes/cccd/read_51263988881_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 3140,
+ "inserted": 110,
+ "kept": 3030,
+ "skipped": 107,
+ "skipped_rows": [
+  {
+   "course_code": "ANTH C1001H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART A101",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARTH C1200",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARTHC 1200",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CIS A263",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "COMM C1000",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ECON C2002",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ENGL C1001",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ENGL C1003",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "HIST C1002H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "KIN A139",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "MATHA 170",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "MRSC A292H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PHOTA 100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PHYSICS A280",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PSCI A190",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 14 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSYC C1000H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ANTH C1001L",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART A101H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARTH C1200H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARTHC 1200H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CDEA 201",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CMST A100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "COMM C1004",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ECON C2002H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ENGL C1001H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ENGL C1003H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "GEOG A101",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "HIST C1001",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "HLED A136",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "MATH A182H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "MATHA 180",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "MRSC A291",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PHYSA 185",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PHYSICS A285",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART A100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARTH C1100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARTHC 1100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ECON C2001",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ENGL C1002",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ENGLC 1001",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "HIST C1001H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "MATHA 185",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "MRSC A291H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "MUS A285",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PHYS A185H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PHYSICS A120",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "POLS C1000",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "RLST A135",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "SPAN A190",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ANTH C1001",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART A100H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARTH C1100H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARTHC 1100H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CIS A132",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DVP A180",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ECON C2001H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ENGL A270",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL C1000",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ENGL C1002H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "HIST C1002",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "KIN A118",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "MRSC A292",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PHYSICS A185",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "POLS C1000H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PSYC C1000",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "STAT C1000",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "WELD A100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ANTH A285",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART A100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART A100H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART A101",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART A101H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARTHC 1100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARTHC 1100H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARTHC 1200",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARTHC 1200H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CDEA 201",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CIS A132",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CIS A263",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CMST A100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DVP A180",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ENGL A270",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGLC 1001",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "GEOG A101",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "HLED A136",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "KIN A118",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "KIN A139",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "MATH A182H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "MRSC A291",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "MRSC A291H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "MRSC A292",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "MRSC A292H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "MUS A285",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PHOTA 100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PHYS A185H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PHYSA 185",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PHYSICS A120",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PHYSICS A185",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PHYSICS A280",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PHYSICS A285",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "POLS A180",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "POLS A180H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PSCI A190",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 14 objective(s) load as their own row"
+  },
+  {
+   "course_code": "RLST A135",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "SPAN A190",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "WELD A100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 167779,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "FILM A210"
+  },
+  {
+   "id": 167923,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "KIN A247"
+  },
+  {
+   "id": 169236,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "ENGL A152H"
+  },
+  {
+   "id": 169440,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "KIN A206"
+  },
+  {
+   "id": 169454,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "KIN A284"
+  },
+  {
+   "id": 170423,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 170424,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 170425,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "ANTH C1001H"
+  },
+  {
+   "id": 170426,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "ANTH C1001H"
+  },
+  {
+   "id": 170427,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "ANTH C1001L"
+  },
+  {
+   "id": 170428,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "ANTH C1001L"
+  },
+  {
+   "id": 170429,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 170430,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 170431,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "ARTH C1100H"
+  },
+  {
+   "id": 170432,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "ARTH C1100H"
+  },
+  {
+   "id": 170433,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 170434,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 170435,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "ARTH C1200H"
+  },
+  {
+   "id": 170436,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "ARTH C1200H"
+  },
+  {
+   "id": 170437,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "BUS A171"
+  },
+  {
+   "id": 170438,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "BUS A171"
+  },
+  {
+   "id": 170439,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "CHIN A180"
+  },
+  {
+   "id": 170440,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "CHIN A180"
+  },
+  {
+   "id": 170441,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 170442,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 170443,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 170444,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 170445,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 170446,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 170447,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "ECON C2001H"
+  },
+  {
+   "id": 170448,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "ECON C2001H"
+  },
+  {
+   "id": 170449,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 170450,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 170451,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "ECON C2002H"
+  },
+  {
+   "id": 170452,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "ECON C2002H"
+  },
+  {
+   "id": 170453,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "ENGL A270"
+  },
+  {
+   "id": 170454,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 170455,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 170456,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 170457,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 170458,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "ENGL C1001H"
+  },
+  {
+   "id": 170459,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "ENGL C1001H"
+  },
+  {
+   "id": 170460,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 170461,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 170462,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "ENGL C1002H"
+  },
+  {
+   "id": 170463,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "ENGL C1002H"
+  },
+  {
+   "id": 170464,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "ENGL C1003"
+  },
+  {
+   "id": 170465,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "ENGL C1003"
+  },
+  {
+   "id": 170466,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "ENGL C1003H"
+  },
+  {
+   "id": 170467,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "ENGL C1003H"
+  },
+  {
+   "id": 170468,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "ESL A192"
+  },
+  {
+   "id": 170469,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "ESL A192"
+  },
+  {
+   "id": 170470,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "ETHS A110"
+  },
+  {
+   "id": 170471,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "ETHS A110"
+  },
+  {
+   "id": 170472,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "ETHS A115"
+  },
+  {
+   "id": 170473,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "ETHS A115"
+  },
+  {
+   "id": 170474,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "HIST A151"
+  },
+  {
+   "id": 170475,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "HIST A151"
+  },
+  {
+   "id": 170476,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "HIST A152"
+  },
+  {
+   "id": 170477,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "HIST A152"
+  },
+  {
+   "id": 170478,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 170479,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 170480,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "HIST C1001H"
+  },
+  {
+   "id": 170481,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "HIST C1001H"
+  },
+  {
+   "id": 170482,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 170483,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 170484,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "HIST C1002H"
+  },
+  {
+   "id": 170485,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "HIST C1002H"
+  },
+  {
+   "id": 170486,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "JOUR A125"
+  },
+  {
+   "id": 170487,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "JOUR A125"
+  },
+  {
+   "id": 170488,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "JOUR A215"
+  },
+  {
+   "id": 170489,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "JOUR A215"
+  },
+  {
+   "id": 170490,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "MARA A210"
+  },
+  {
+   "id": 170491,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "MARA A210"
+  },
+  {
+   "id": 170492,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "MUS A285"
+  },
+  {
+   "id": 170493,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 170494,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 170495,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "POLS C1000H"
+  },
+  {
+   "id": 170496,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "POLS C1000H"
+  },
+  {
+   "id": 170497,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "PORT A180"
+  },
+  {
+   "id": 170498,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "PORT A180"
+  },
+  {
+   "id": 170499,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "PORT A185"
+  },
+  {
+   "id": 170500,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "PORT A185"
+  },
+  {
+   "id": 170501,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "PSCI A190"
+  },
+  {
+   "id": 170502,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "PSYC A110"
+  },
+  {
+   "id": 170503,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "PSYC A110"
+  },
+  {
+   "id": 170504,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 170505,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 170506,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "PSYC C1000H"
+  },
+  {
+   "id": 170507,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "PSYC C1000H"
+  },
+  {
+   "id": 170508,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 170509,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 170510,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "THEA A132"
+  },
+  {
+   "id": 170511,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "THEA A132"
+  },
+  {
+   "id": 170512,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "THEA A133"
+  },
+  {
+   "id": 170513,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "THEA A133"
+  },
+  {
+   "id": 170514,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "THEA A134"
+  },
+  {
+   "id": 170515,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "THEA A134"
+  },
+  {
+   "id": 170516,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "THEA A172"
+  },
+  {
+   "id": 170517,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "THEA A172"
+  },
+  {
+   "id": 170518,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "THEA A182"
+  },
+  {
+   "id": 170519,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "THEA A182"
+  },
+  {
+   "id": 170520,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "THEA A206"
+  },
+  {
+   "id": 170521,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "THEA A206"
+  },
+  {
+   "id": 170522,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "THEA A207"
+  },
+  {
+   "id": 170523,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "THEA A207"
+  },
+  {
+   "id": 170524,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "THEA A215"
+  },
+  {
+   "id": 170525,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "THEA A215"
+  },
+  {
+   "id": 170526,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "THEA A285"
+  },
+  {
+   "id": 170527,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "THEA A285"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (167779, 167923, 169236, 169440, 169454, 170423, 170424, 170425, 170426, 170427, 170428, 170429, 170430, 170431, 170432, 170433, 170434, 170435, 170436, 170437, 170438, 170439, 170440, 170441, 170442, 170443, 170444, 170445, 170446, 170447, 170448, 170449, 170450, 170451, 170452, 170453, 170454, 170455, 170456, 170457, 170458, 170459, 170460, 170461, 170462, 170463, 170464, 170465, 170466, 170467, 170468, 170469, 170470, 170471, 170472, 170473, 170474, 170475, 170476, 170477, 170478, 170479, 170480, 170481, 170482, 170483, 170484, 170485, 170486, 170487, 170488, 170489, 170490, 170491, 170492, 170493, 170494, 170495, 170496, 170497, 170498, 170499, 170500, 170501, 170502, 170503, 170504, 170505, 170506, 170507, 170508, 170509, 170510, 170511, 170512, 170513, 170514, 170515, 170516, 170517, 170518, 170519, 170520, 170521, 170522, 170523, 170524, 170525, 170526, 170527);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}

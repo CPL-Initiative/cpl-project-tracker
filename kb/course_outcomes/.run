@@ -1,4 +1,4 @@
 catalog=orange_coast
 parts=1
 new_only=1
-run=2026-12-22T00:10Z S860 Orange Coast College new-only reread, 90 courses (the 65 unanswered pages of read 42585338847 were all HTTP 404 on 2026-11-09: common-course codes and malformed codes)
+run=2026-12-23T06:30Z S866n Orange Coast College new-only reread, 90 courses, after #5272 (the reader asks /orange_coast/courses/<code>/ first; read 50931913799 got HTTP 404 for all 90 at the old address)
