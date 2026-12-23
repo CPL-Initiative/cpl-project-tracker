@@ -1,29 +1,29 @@
 {
  "_about": "Snapshot-tier metrics for the public CPL Fact Sheet (fact-sheet/). Sourced from the same MAP Custom Reporting Module exhibit data as COBI's headline KPI cards, so the two never diverge. Refreshed by the daily dashboard cron.",
- "_as_of": "2026-12-23T15:40:28.022Z",
+ "_as_of": "2026-12-23T17:37:53.574Z",
  "credit_recommendations": {
-  "total": "372,580",
-  "ccc": "14,139",
-  "local": "358,441",
+  "total": "372,604",
+  "ccc": "14,155",
+  "local": "358,449",
   "by_type": [
    "Standardized Assessment: 347,140",
-   "Industry Certification: 19,639",
+   "Industry Certification: 19,659",
    "Credit By Exam: 4,085",
    "Military: 898",
    "Portfolio Review: 686"
   ]
  },
  "map_exhibits": {
-  "total": "3,003",
+  "total": "2,998",
   "ccc": "160",
-  "local": "2,843",
+  "local": "2,838",
   "originating_colleges": "111"
  },
  "statewide_exhibits": {
   "total": "160",
   "program_areas": "12",
   "distinct_credit_recs": "1,318",
-  "adoptions": "14,126",
+  "adoptions": "14,142",
   "adopting_colleges": "69",
   "by_sector": [
    {
@@ -51,7 +51,7 @@
     "sector": "Computer Information Systems",
     "exhibits": 14,
     "credit_recs": 130,
-    "adoptions": 1539,
+    "adoptions": 1555,
     "could_adopt": 91
    },
    {

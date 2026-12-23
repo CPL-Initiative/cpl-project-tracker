@@ -1,5 +1,5 @@
 {
-  "_generated_at": "2026-12-23T15:43:10Z",
+  "_generated_at": "2026-12-23T17:52:59Z",
   "mode": "apply",
   "gates": {
     "V2_target_credential": true,
@@ -27681,7 +27681,88 @@
       "why": "already classified to the same target"
     }
   ],
-  "supersede": [],
+  "supersede": [
+    {
+      "raw": "ADJU 310\tCommunications in Criminal Justice - Industry Certificate",
+      "assigned": "Communications in Criminal Justice",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s867@bot",
+      "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
+      "spellings": [
+        "ADJU 310\tCommunications in Criminal Justice - Industry Certificate"
+      ],
+      "disagreeing": [
+        "ADJU 310\tCommunications in Criminal Justice - Industry Certificate"
+      ],
+      "displaced": [
+        "Communications in Criminal Justice (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "AGM 241\tDiesel Engine Principles - Industry Certification",
+      "assigned": "Diesel Engine Principles",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s867@bot",
+      "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
+      "spellings": [
+        "AGM 241\tDiesel Engine Principles - Industry Certification"
+      ],
+      "disagreeing": [
+        "AGM 241\tDiesel Engine Principles - Industry Certification"
+      ],
+      "displaced": [
+        "Diesel Engine Principles (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "ANSC 228\tDairy Management - Industry Certification",
+      "assigned": "Dairy Management",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s867@bot",
+      "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
+      "spellings": [
+        "ANSC 228\tDairy Management - Industry Certification"
+      ],
+      "disagreeing": [
+        "ANSC 228\tDairy Management - Industry Certification"
+      ],
+      "displaced": [
+        "Dairy Management (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "ENSCI 110\tCalifornia Water - Industry Certification",
+      "assigned": "California Water",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s867@bot",
+      "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
+      "spellings": [
+        "ENSCI 110\tCalifornia Water - Industry Certification"
+      ],
+      "disagreeing": [
+        "ENSCI 110\tCalifornia Water - Industry Certification"
+      ],
+      "displaced": [
+        "California Water (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "MATH 111\tCollege Algebra - Industry Certificate",
+      "assigned": "College Algebra",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s867@bot",
+      "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
+      "spellings": [
+        "MATH 111\tCollege Algebra - Industry Certificate"
+      ],
+      "disagreeing": [
+        "MATH 111\tCollege Algebra - Industry Certificate"
+      ],
+      "displaced": [
+        "College Algebra (Industry Certification)"
+      ]
+    }
+  ],
   "revise": [],
   "credential_moves": [],
   "credential_retires": [],
@@ -28409,8 +28490,76 @@
       "reviewed_at": "2026-11-13T20:27:25.290928+00:00"
     }
   ],
-  "credential_prunes": [],
-  "articulation_ripples": [],
-  "articulation_ripples_resolved": [],
+  "credential_prunes": [
+    "California Water (Industry Certification)",
+    "College Algebra (Industry Certification)",
+    "Communications in Criminal Justice (Industry Certification)",
+    "Dairy Management (Industry Certification)",
+    "Diesel Engine Principles (Industry Certification)"
+  ],
+  "articulation_ripples": [
+    {
+      "idx": 101,
+      "raw": "ADJU 310\tCommunications in Criminal Justice - Industry Certificate",
+      "has": "Communications in Criminal Justice (Industry Certification)",
+      "want": "Communications in Criminal Justice"
+    },
+    {
+      "idx": 194,
+      "raw": "AGM 241\tDiesel Engine Principles - Industry Certification",
+      "has": "Diesel Engine Principles (Industry Certification)",
+      "want": "Diesel Engine Principles"
+    },
+    {
+      "idx": 458,
+      "raw": "ANSC 228\tDairy Management - Industry Certification",
+      "has": "Dairy Management (Industry Certification)",
+      "want": "Dairy Management"
+    },
+    {
+      "idx": 2018,
+      "raw": "ENSCI 110\tCalifornia Water - Industry Certification",
+      "has": "California Water (Industry Certification)",
+      "want": "California Water"
+    },
+    {
+      "idx": 3587,
+      "raw": "MATH 111\tCollege Algebra - Industry Certificate",
+      "has": "College Algebra (Industry Certification)",
+      "want": "College Algebra"
+    }
+  ],
+  "articulation_ripples_resolved": [
+    {
+      "idx": 101,
+      "raw": "ADJU 310\tCommunications in Criminal Justice - Industry Certificate",
+      "has": "Communications in Criminal Justice (Industry Certification)",
+      "want": "Communications in Criminal Justice"
+    },
+    {
+      "idx": 194,
+      "raw": "AGM 241\tDiesel Engine Principles - Industry Certification",
+      "has": "Diesel Engine Principles (Industry Certification)",
+      "want": "Diesel Engine Principles"
+    },
+    {
+      "idx": 458,
+      "raw": "ANSC 228\tDairy Management - Industry Certification",
+      "has": "Dairy Management (Industry Certification)",
+      "want": "Dairy Management"
+    },
+    {
+      "idx": 2018,
+      "raw": "ENSCI 110\tCalifornia Water - Industry Certification",
+      "has": "California Water (Industry Certification)",
+      "want": "California Water"
+    },
+    {
+      "idx": 3587,
+      "raw": "MATH 111\tCollege Algebra - Industry Certificate",
+      "has": "College Algebra (Industry Certification)",
+      "want": "College Algebra"
+    }
+  ],
   "articulation_ripples_blocking": []
 }

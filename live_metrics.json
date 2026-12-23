@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-23T15:40:28.022Z",
+  "scraped_at": "2026-12-23T17:37:53.574Z",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "college_count": 116,
@@ -48,18 +48,18 @@
         },
         {
           "college": "Moreno Valley College",
-          "students": 2525,
-          "units": 14125.5,
-          "avgUnits": 5.594257425742574,
-          "transcriptionRate": 94.2,
-          "avgTranscribed": 5.272277227722772,
+          "students": 2464,
+          "units": 14103.5,
+          "avgUnits": 5.7238230519480515,
+          "transcriptionRate": 94.3,
+          "avgTranscribed": 5.398741883116883,
           "criteriaMetCount": 5,
-          "militaryStudents": 1103,
-          "nonMilitaryStudents": 1445,
+          "militaryStudents": 1101,
+          "nonMilitaryStudents": 1386,
           "apprenticeStudents": 0,
-          "savings": 21399420,
-          "yearImpact": 86152612,
-          "transcribedUnits": 13312.5
+          "savings": 21360125,
+          "yearImpact": 85986461,
+          "transcribedUnits": 13302.5
         },
         {
           "college": "Norco College",
@@ -683,17 +683,17 @@
         },
         {
           "college": "Glendale Community College",
-          "students": 233,
-          "units": 1651.5,
-          "avgUnits": 7.087982832618025,
+          "students": 234,
+          "units": 1661.5,
+          "avgUnits": 7.10042735042735,
           "transcriptionRate": 0,
           "avgTranscribed": 0,
           "criteriaMetCount": 1,
-          "militaryStudents": 231,
+          "militaryStudents": 232,
           "nonMilitaryStudents": 2,
           "apprenticeStudents": 0,
-          "savings": 2857095,
-          "yearImpact": 10019650.5,
+          "savings": 2874395,
+          "yearImpact": 10080320.5,
           "transcribedUnits": 0
         },
         {
@@ -1117,6 +1117,21 @@
           "transcribedUnits": 0
         },
         {
+          "college": "Monterey Peninsula College",
+          "students": 241,
+          "units": 4,
+          "avgUnits": 0.016597510373443983,
+          "transcriptionRate": 0,
+          "avgTranscribed": 0,
+          "criteriaMetCount": 0,
+          "militaryStudents": 241,
+          "nonMilitaryStudents": 0,
+          "apprenticeStudents": 0,
+          "savings": 6920,
+          "yearImpact": 24268,
+          "transcribedUnits": 0
+        },
+        {
           "college": "American River College",
           "students": 236,
           "units": 705,
@@ -1129,21 +1144,6 @@
           "apprenticeStudents": 0,
           "savings": 1219650,
           "yearImpact": 4277235,
-          "transcribedUnits": 0
-        },
-        {
-          "college": "Monterey Peninsula College",
-          "students": 223,
-          "units": 4,
-          "avgUnits": 0.017937219730941704,
-          "transcriptionRate": 0,
-          "avgTranscribed": 0,
-          "criteriaMetCount": 0,
-          "militaryStudents": 223,
-          "nonMilitaryStudents": 0,
-          "apprenticeStudents": 0,
-          "savings": 6920,
-          "yearImpact": 24268,
           "transcribedUnits": 0
         },
         {
@@ -1448,17 +1448,17 @@
         },
         {
           "college": "Copper Mountain College",
-          "students": 87,
-          "units": 309,
-          "avgUnits": 3.5517241379310347,
+          "students": 88,
+          "units": 312,
+          "avgUnits": 3.5454545454545454,
           "transcriptionRate": 0,
           "avgTranscribed": 0,
           "criteriaMetCount": 0,
-          "militaryStudents": 86,
+          "militaryStudents": 87,
           "nonMilitaryStudents": 1,
           "apprenticeStudents": 0,
-          "savings": 524190,
-          "yearImpact": 1838301,
+          "savings": 529380,
+          "yearImpact": 1856502,
           "transcribedUnits": 0
         },
         {
@@ -1737,7 +1737,7 @@
           "transcribedUnits": 0
         },
         {
-          "college": "Cosumnes River College",
+          "college": "Palomar College",
           "students": 0,
           "units": 0,
           "avgUnits": 0,
@@ -1752,7 +1752,7 @@
           "transcribedUnits": 0
         },
         {
-          "college": "Palomar College",
+          "college": "Cosumnes River College",
           "students": 0,
           "units": 0,
           "avgUnits": 0,
@@ -1772,15 +1772,15 @@
   "metrics": [
     {
       "title": "STUDENTS SERVED",
-      "value": "64,812",
+      "value": "64,771",
       "breakdowns": [
         {
           "label": "Military",
-          "value": "35,531"
+          "value": "35,549"
         },
         {
           "label": "Workforce/Other",
-          "value": "29,414"
+          "value": "29,355"
         },
         {
           "label": "Apprentice",
@@ -1854,7 +1854,7 @@
         },
         {
           "label": "Workforce/Other",
-          "value": "$1.12B"
+          "value": "$1.11B"
         },
         {
           "label": "Apprentice",
@@ -1892,15 +1892,15 @@
     }
   ],
   "raw": {
-    "Students": 64812,
-    "Units": 316251.4,
-    "TranscribedUnits": 153932.65,
-    "Savings": 485165962.75,
-    "YearImpact": 1980616980.6499999,
-    "MilitaryStudents": 35531,
-    "NonMilitaryStudents": 29414,
+    "Students": 64771,
+    "Units": 316242.4,
+    "TranscribedUnits": 153922.65,
+    "Savings": 485149157.75,
+    "YearImpact": 1980529700.6499999,
+    "MilitaryStudents": 35549,
+    "NonMilitaryStudents": 29355,
     "AprenticeStudents": 992,
-    "AverageUnits": 4.879519224834907,
-    "TranscribedAverage": 2.3750640313522187
+    "AverageUnits": 4.882469006191043,
+    "TranscribedAverage": 2.376413055225332
   }
 }

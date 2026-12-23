@@ -1,8 +1,8 @@
 {
   "_about": "CER unclassified-triage assignments synced from Supabase kb_curation (_UNCLASSIFIED::<raw_title> namespace). Each entry assigns a raw MAP exhibit title a unified credential title (+ optional issuer). RECORDED here for durability/review; the fold into kb/unified_titles.json + kb/credentials.json is PR-3 (dry-run-first, since it mutates the curated credential KB).",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-22T17:30:04Z",
-  "count": 3545,
+  "_synced_at": "2026-12-23T17:52:59Z",
+  "count": 3550,
   "assignments": {
     "1st Receiver Ops & Decon": {
       "issuing_agency": "",
@@ -61,6 +61,12 @@
       "reviewed_by": "cer-procedure-course-identity@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "Applied Accounting"
+    },
+    "ADJU 310\tCommunications in Criminal Justice - Industry Certificate": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s867@bot",
+      "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
+      "unified_title": "Communications in Criminal Justice"
     },
     "ADJUS 23 Principles and Procedures of the Justice System": {
       "issuing_agency": "California Community Colleges",
@@ -246,6 +252,12 @@
       "reviewed_at": "2026-12-22T17:06:23.167029+00:00",
       "unified_title": "Advanced Agricultural Welding"
     },
+    "AGM 241\tDiesel Engine Principles - Industry Certification": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s867@bot",
+      "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
+      "unified_title": "Diesel Engine Principles"
+    },
     "AGMA-05 AGRICULTURAL AND INDUSTRIAL TECHNICAL SKILLS": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-course-identity@bot",
@@ -304,6 +316,12 @@
       "reviewed_by": "cer-procedure-course-identity@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "Medical Terminology"
+    },
+    "ANSC 228\tDairy Management - Industry Certification": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s867@bot",
+      "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
+      "unified_title": "Dairy Management"
     },
     "AOJ 006: Correctional Interviewing & Counseling": {
       "issuing_agency": "California Community Colleges",
@@ -11530,6 +11548,12 @@
       "reviewed_at": "2026-10-23T12:57:52.618597+00:00",
       "unified_title": "Academic Reading and Writing"
     },
+    "ENSCI 110\tCalifornia Water - Industry Certification": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s867@bot",
+      "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
+      "unified_title": "California Water"
+    },
     "ENV 101 - Foundations of Design I": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "slee@cccco.edu",
@@ -16632,6 +16656,12 @@
       "unified_title": "CompTIA Linux+",
       "reviewed_by": "slee@cccco.edu",
       "reviewed_at": "2026-12-14T16:35:00+00:00"
+    },
+    "MATH 111\tCollege Algebra - Industry Certificate": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s867@bot",
+      "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
+      "unified_title": "College Algebra"
     },
     "MATH 203 Intermediate Algebra": {
       "issuing_agency": "California Community Colleges",
