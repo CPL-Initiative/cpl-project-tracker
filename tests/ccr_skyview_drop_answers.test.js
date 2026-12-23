@@ -143,6 +143,7 @@ const CX = 480, CY = 300;
 
   w.__ccrUniverse({ solo: true });
   await tick();
+  w.__ccrSetMode("move");                              // SkyView opens on Pan (Sam, 2026-12-23); this suite carries courses
 
   // ══ 1. A CARRY PUT BACK WHERE IT STARTED STILL SAYS SO ═════════════════════
   // The stand-alone's own node is `fromNode`, so this is the gesture the click
