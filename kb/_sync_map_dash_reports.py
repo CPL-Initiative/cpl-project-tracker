@@ -36,6 +36,11 @@ nothing here raises out of run().
 MINIMIZATION. MAP Internal StudentID becomes the dense surrogate map_student_credit
 uses (assign_student_keys in kb/_sync_map_custom_reports.py, the same function) and
 is then discarded. The request already leaves out names, StudentID and birth dates.
+
+A BLANK ID (S867). MAP sends a few rows whose MAP Internal StudentID is empty (2 of 66,691 on
+2026-12-20, 3 of 66,774 on 2026-12-21; none on 2026-12-19 or 12-23). The view holds one row per student, so
+each such row takes the next surrogate and counts as one student, and the log says how many. Above
+MAX_BLANK_IDS the key stays null and the promotion's gate A6 refuses the pull, as it did for two blanks.
 """
 
 from __future__ import annotations
@@ -121,6 +126,7 @@ BMS_TYPES = {
     "Credit for Basic Military Service-Elective": "elective",
 }
 UNIT_TOL = 0.005
+MAX_BLANK_IDS = 25    # more rows than this with no student id is a broken pull, left for gate A6 to refuse
 CHIP_WORDS = "No default credit set up"
 
 
@@ -250,6 +256,11 @@ def parse_student_aggregated(report: list, college_ids: dict) -> tuple[list, dic
     # The same surrogate map_student_credit uses, from the same function; the raw
     # id is read inside it and never copied onto a row.
     rows, kstats = sync.assign_student_keys(ds, rows, index, key_column=SAV_KEY_COLUMN)
+    if 0 < kstats["rows_without_key"] <= MAX_BLANK_IDS:
+        blank = (rec for rec in rows if rec["student_key"] is None)
+        for k, rec in enumerate(blank, start=kstats["distinct_students"] + 1):
+            rec["student_key"] = k
+        kstats["distinct_students"] += kstats["rows_without_key"]
     for i, rec in enumerate(rows, start=1):
         rec["source_row_id"] = i
     return rows, {"parsed": len(raw), "data_count": ds.get("dataCount"),
@@ -717,6 +728,10 @@ def run(report: list, details_rows: list | None, key: str | None, dry_run: bool 
               + (f"; {sum(sav_stats['unresolved_colleges'].values()):,} row(s) at a college Credit Distribution "
                  f"does not name, kept with no college_id: {sav_stats['unresolved_colleges']}"
                  if sav_stats["unresolved_colleges"] else "")
+              + (f"; {sav_stats['rows_without_key']:,} row(s) with no student id, "
+                 + ("each counted as one student" if sav_stats["rows_without_key"] <= MAX_BLANK_IDS else
+                    f"more than {MAX_BLANK_IDS}, left without a key")
+                 if sav_stats["rows_without_key"] else "")
               + (f"; absent: {sav_stats['absent_optional']}" if sav_stats["absent_optional"] else ""))
     # The feed is read first: its college list scopes the headline students (#4308 item 2).
     feed, label = ({}, "no feed")
