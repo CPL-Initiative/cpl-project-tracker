@@ -10,7 +10,7 @@
       "colleges": 16,
       "courses": 26564,
       "credentials": 846,
-      "other": 6309,
+      "other": 6297,
       "programs": 2501
     },
     "kinds": {
@@ -174,10 +174,6 @@
         "rows": 1,
         "frees": 25
       },
-      "unlanded_branch": {
-        "rows": 2,
-        "frees": 40
-      },
       "programs_held_for_person": {
         "rows": 25,
         "frees": 211
@@ -201,6 +197,10 @@
       "programs_named_holds": {
         "rows": 1,
         "frees": 17
+      },
+      "unlanded_branch": {
+        "rows": 2,
+        "frees": 28
       },
       "programs_item1_pin_no_text": {
         "rows": 3,
@@ -4143,33 +4143,6 @@
       "from": "COBIx on #4148 (PR B of the noncredit mirror chip), 2026-12-03"
     },
     {
-      "area": "programs",
-      "id": "hunt-queue-vault-25-multi-file-prs-for-sam-s867",
-      "key": "hunt-queue-vault-25-multi-file-prs-for-sam-s867",
-      "found_on": "2026-12-23",
-      "from": "Sky 867, Sam's session (2026-12-23)",
-      "pillar": "Build",
-      "kind": "unlanded_branch",
-      "college": "Statewide",
-      "source": "GitHub's list of open pull requests on the vault repository (CPLBrain), read 2026-12-23 about 16:00Z after the 47 single-note merges, each file compared with the vault's main by content",
-      "reason": "Twenty-five vault pull requests from before 2026-12-03 stay open and hold work the vault's main lacks: #16, #17, #18, #19, #32, #133, #217, #277, #326, #538, #671, #750, #797, #808, #830, #834, #835, #836, #853, #866, #870, #879, #884, #889 and #891. Sam asked for the multi-file ones as a list, neither merged nor closed. The night's count was 24; #326 is the one more: it corrects a handoff number in a note main holds, and main does not carry the correction. #750 and #797 add one file each outside 07-session-notes/. The default: they stay open until Sam says which land.",
-      "examples": [
-        "CPLBrain #797: one braindump of 2026-11-15 on catalog rights and program versions, not on main",
-        "CPLBrain #18 (2026-07-10): six files, CLAUDE.md and AGENTS.md among them",
-        "CPLBrain #671 (2026-11-05): the first LLM wiki layer, 46 files; main has since built its own wiki"
-      ],
-      "recheck_on": "2026-12-30",
-      "owner": "CPL curator",
-      "frees": {
-        "n": 25,
-        "what": "open vault pull requests"
-      },
-      "actions": [
-        "No source"
-      ],
-      "leaves_when": "Each of the 25 is merged or closed, or Sam says to leave them open."
-    },
-    {
       "kind": "outline_read_fault",
       "college": "Orange Coast College",
       "source": "Course outlines, read run 51263988881",
@@ -5066,6 +5039,33 @@
       "pillar": "Collect",
       "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
       "recheck_note": "S847n, 2026-12-20 (the 08:12Z firing), live read of program_requirement_records at 08:15Z against the pins kb/_item1_round.py a_pins lists on main: 0 of San Jose City's 13 pinned programs hold a live record (06200, 08863, 10595, 10837, 10838, 11849, 14894, 15113, 18738, 18920, 22235, 22236, 22238). Unchanged since Dec 3. 18738 waits on the matcher change for a title that opens with its department (hunt-programs-sjcc-18738-only-refused-s796n); the other 12 pins were not read again tonight."
+    },
+    {
+      "area": "programs",
+      "id": "hunt-queue-vault-25-multi-file-prs-for-sam-s867",
+      "key": "hunt-queue-vault-25-multi-file-prs-for-sam-s867",
+      "found_on": "2026-12-23",
+      "from": "Sky 867, Sam's session (2026-12-23)",
+      "pillar": "Build",
+      "kind": "unlanded_branch",
+      "college": "Statewide",
+      "source": "GitHub's list of open pull requests on the vault repository (CPLBrain), read 2026-12-23 about 16:00Z after the 47 single-note merges, each file compared with the vault's main by content",
+      "reason": "Thirteen vault pull requests from before 2026-12-03 stay open for Sam and hold work the vault's main lacks. Project work: #16 and #19 (Board and Title 5 drafts), #17 (July documents), #217 (San Joaquin carpenters), #277 (North/Far North slide), #538 (Cal-JAC flyer), #750 (CSM checklist), #808 (Foothill flyers), #870 and #884 (adult education). Older setup changes: #18, #32 and #671. Twelve others landed on 2026-12-23 on Sam's word: #133, #326, #797, #830, #866, #879, #889 and #891 as they stood, and #834, #835, #836 and #853 combined in #1093. The suggestion with Sam: check the project work one by one and close the setup changes. The default: they stay open until he says which land.",
+      "examples": [
+        "CPLBrain #217: the San Joaquin carpenters work, not on main",
+        "CPLBrain #18 (2026-07-10): six files, CLAUDE.md and AGENTS.md among them",
+        "CPLBrain #671 (2026-11-05): the first LLM wiki layer, 46 files; main has since built its own wiki"
+      ],
+      "recheck_on": "2026-12-30",
+      "owner": "CPL curator",
+      "frees": {
+        "n": 13,
+        "what": "open vault pull requests"
+      },
+      "actions": [
+        "No source"
+      ],
+      "leaves_when": "Each of the 13 is merged or closed, or Sam says to leave them open."
     },
     {
       "kind": "outline_reread",
