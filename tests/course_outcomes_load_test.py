@@ -686,6 +686,121 @@ def _():
     assert all("source_san_mateo_outline_pdf" in (r.get("flags") or []) and r.get("confidence") == 60 for r in rows)
 
 
+# ── Re-parsed blocks (S866n, 2026-12-23) ─────────────────────────────────────────────────────────────────────────
+# Load 51266654355 posted Orange Coast's Nov 9 read again beside its reread. Five of that read's SLO blocks had been
+# cleaned since they loaded, so the insert-only load added each beside the old row under one read run, where neither
+# is the current one. The load now reads the table first and holds such a block, named on the receipt.
+def _row(code="KIN A206", outcomes=("One.", "Two.", "Three."), run="42585338847", kind="slo",
+         college="Orange Coast College"):
+    outs = list(outcomes)
+    return {"college": college, "course_code": code, "kind": kind, "outcomes": outs, "read_run": run,
+            "fingerprint": load.fingerprint(outs), "source_url": "https://catalog.cccd.edu/courses/%s/" % code.lower()}
+
+
+def _live(*pairs):
+    live = {}
+    for i, r in enumerate(pairs, 14552):
+        live.setdefault(load._block_key(r), {})[r["fingerprint"]] = i
+    return live
+
+
+@check("a block the same read already holds under another fingerprint is held and names the live id; the rest post")
+def _():
+    old = _row(outcomes=("One.", "Two.", "Three.", "."))
+    new, other = _row(), _row(code="KIN A100")
+    post, held = load.reparsed_split([new, other], _live(old))
+    assert post == [other], post
+    assert len(held) == 1 and held[0]["course_code"] == "KIN A206" and held[0]["live_ids"] == [14552], held
+    assert held[0]["fingerprint"] == new["fingerprint"] and held[0]["items"] == 3, held
+
+
+@check("a reread's changed text (a new read run) is never held: it loads beside the old, as the table's rule says")
+def _():
+    old = _row(outcomes=("One.", "Two.", "Three.", "."))
+    reread = _row(run="51263988881")
+    post, held = load.reparsed_split([reread], _live(old))
+    assert post == [reread] and held == [], (post, held)
+
+
+@check("a page that prints two blocks, one loaded and one not, is not held; nor is a block live under both texts")
+def _():
+    a, b = _row(), _row(outcomes=("Another list.",))
+    post, held = load.reparsed_split([a, b], _live(a))
+    assert post == [a, b] and held == [], held
+    old = _row(outcomes=("One.", "Two.", "Three.", "."))
+    post, held = load.reparsed_split([a], _live(old, a))   # tonight's five: the function keeps it, nothing new is added
+    assert post == [a] and held == [], held
+    assert load.reparsed_split([a, _row(kind="objective")], _live(_row(kind="objective", outcomes=("x y",))))[1][0][
+        "kind"] == "objective", "the kind is part of the block's key"
+
+
+@check("the live read takes every page of the read runs and stops on an answer that is not rows")
+def _():
+    rows = [_row(code="KIN A%d" % i) for i in range(2500)]
+    asked = []
+
+    def get(path, key, start):
+        asked.append((path, start))
+        return [dict(r, id=i) for i, r in enumerate(rows)][start:start + load.LIVE_PAGE]
+    live = load.live_blocks(rows[:1], "k", get)
+    assert len(live) == 2500 and [s for _, s in asked] == [0, 1000, 2000], asked
+    assert "read_run=in.(42585338847)" in asked[0][0] and "order=id" in asked[0][0], asked[0][0]
+    for bad in ({"message": "JWT expired"}, [{"id": 1}]):
+        try:
+            load.live_blocks(rows[:1], "k", lambda p, k, s: bad)
+            raise AssertionError("an answer that is not rows was read as an empty table")
+        except ValueError:
+            pass
+
+
+def _main_with(live_get, argv):
+    """load.main against the pinned trial read, a recording post and a given live read: (exit, receipt, posted rows)."""
+    saved = (load.read_files, load._rpc, load.RECEIPTS, load._get_page, load._probe,
+             os.environ.get("SUPABASE_SERVICE_KEY"))
+    tmp, posted = tempfile.mkdtemp(prefix="co_reparsed_"), []
+
+    def rpc(body, key):
+        posted.extend(body["p_rows"])
+        return {"inserted_keys": [{"id": 9000 + i, "kind": r["kind"], "college": r["college"],
+                                   "course_code": r["course_code"]} for i, r in enumerate(body["p_rows"])], "kept": 0}
+    load.read_files = lambda host, slugs=None: [TRIAL]
+    load._rpc, load.RECEIPTS, load._get_page, load._probe = rpc, tmp, live_get, (lambda path, key: 200)
+    os.environ["SUPABASE_SERVICE_KEY"] = "dummy"
+    try:
+        code = load.main(argv)
+    finally:
+        load.read_files, load._rpc, load.RECEIPTS, load._get_page, load._probe = saved[:5]
+        if saved[5] is None:
+            os.environ.pop("SUPABASE_SERVICE_KEY", None)
+        else:
+            os.environ["SUPABASE_SERVICE_KEY"] = saved[5]
+    files = glob.glob(os.path.join(tmp, "*.json"))
+    return code, (json.load(open(files[0])) if files else None), posted
+
+
+@check("main(): a held block is not posted and the receipt names it; a live read that fails posts nothing")
+def _():
+    rows, _ = load.rows_from([TRIAL], "rccd")
+    first = rows[0]
+    stale = dict(first, outcomes=first["outcomes"] + ["."], id=14552)
+    stale["fingerprint"] = load.fingerprint(stale["outcomes"])
+    code, rec, posted = _main_with(lambda p, k, s: [stale] if s == 0 else [], ["--host", "rccd", "--run", "1234567"])
+    assert code == 0 and rec, (code, rec)
+    assert rec["reparsed_held"] == 1 and rec["reparsed_held_rows"][0]["live_ids"] == [14552], rec["reparsed_held_rows"]
+    assert rec["reparsed_held_rows"][0]["course_code"] == first["course_code"]
+    assert len(posted) == len(rows) - 1 == rec["posted"], (len(posted), len(rows), rec["posted"])
+    assert not any(load._block_key(r) == load._block_key(first) and r["fingerprint"] == first["fingerprint"]
+                   for r in posted), "the held block was posted"
+
+    def down(p, k, s):
+        raise OSError("network is unreachable")
+    code, rec, posted = _main_with(down, ["--host", "rccd", "--run", "1234567"])
+    assert code == 2 and rec is None and posted == [], (code, rec, len(posted))
+    src = open(os.path.join(ROOT, "kb", "_course_outcomes_load.py")).read()
+    body = src[src.index("def main("):]
+    assert body.index("reparsed_split(rows, live_blocks(rows, key))") < body.index("_rpc("), "checked after the post"
+
+
 def main():
     failed = 0
     for i, (name, fn) in enumerate(checks, 1):
