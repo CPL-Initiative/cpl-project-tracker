@@ -44,6 +44,9 @@ check("a ruling on the rulings page is left out", left["already on the rulings p
 check("a title with an email address is left out", left["a contact detail in the title"] == 1 and "example.org" not in text, left)
 check("shows no summary", "one cell break" not in text and "Pages serves from main" not in text)
 check("escapes a pipe inside a title", "Keep A \\| B" in text)
+british = mod.render([dict(kept[0], slug="d-the-colour-rule", title="The colour rule")], updated="2026-12-20")
+check("a title prints in American spelling and its slug is untouched",
+      "The color rule" in british and "`d-the-colour-rule`" in british, british[-300:])
 check("frontmatter names the generator", "kb/_build_cpl_memory_doc.py" in text)
 
 with tempfile.TemporaryDirectory() as tmp:

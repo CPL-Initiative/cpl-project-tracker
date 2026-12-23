@@ -180,7 +180,7 @@ Listed: **734**, as of 2026-12-23.
 | 2026-12-10 | `r-commons-dash-clarity-redesign-sam-2026-12-10` | Clarity's Commons dash redesign is approved as one PR, after its figures are fixed |
 | 2026-12-10 | `r-db-writes-through-migrations-only-sam-2026-12-10` | Database writes go only through kb/migrations and the .apply runner |
 | 2026-12-10 | `r-funding-p2-gated-on-published-measure-sam-2026-12-10` | New P2 funding pieces wait on the published nc_transition measure; early wording moves to PR 4 |
-| 2026-12-10 | `r-skip-superseded-main-js-runs-sam-2026-12-10` | A newer main push cancels a waiting JS-tests run; main-green readers skip cancelled runs |
+| 2026-12-10 | `r-skip-superseded-main-js-runs-sam-2026-12-10` | A newer main push cancels a waiting JS-tests run; main-green readers skip canceled runs |
 | 2026-12-10 | `r-withhold-unlinked-video-drafts-sam-2026-12-10` | Withhold the seven unlinked video drafts from the Pages site |
 | 2026-12-08 | `d-web-session-main-s782` | The web session is the main S782; the phone session hands over |
 | 2026-12-07 | `d-citrus-common-subjects-sam-2026-12-07` | Citrus College common subjects (Sam, Dec 7) |
