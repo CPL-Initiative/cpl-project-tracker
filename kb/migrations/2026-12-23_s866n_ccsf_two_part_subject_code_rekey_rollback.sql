@@ -2,9 +2,10 @@
 -- Rollback for 2026-12-23_s866n_ccsf_two_part_subject_code_rekey.sql: puts the cut course code back on the 30 City College of San Francisco
 -- SLO rows it moved (F SC 106 to SC 106, P SC 11 to SC 11). The forward run's backup table
 -- (course_outcomes_backup_m<version>) holds each whole row as it stood; this file restores the one column from the
--- plan. It touches only a listed id that still carries its planned full code, so a row a later load or a person
--- changed stays. Remove kb/course_outcomes/ccsf/code_rekey_plan_s866n.json in the same PR, or the loader keeps
--- posting the full code.
+-- plan. It touches only a listed id that still carries its planned full code. If a later load or a person has
+-- changed one of the 30, fewer rows match, and the runner refuses the whole file on the declared count: lower the
+-- count to the rows that still match, or restore from the backup table. Remove
+-- kb/course_outcomes/ccsf/code_rekey_plan_s866n.json in the same PR, or the loader keeps posting the full code.
 with plan(id, new_code, old_code) as (values
   (42414::bigint, 'F SC 106', 'SC 106'),
   (43123, 'F SC 107A', 'SC 107A'),

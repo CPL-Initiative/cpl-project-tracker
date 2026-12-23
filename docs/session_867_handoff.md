@@ -367,3 +367,52 @@ lettered numbers in the index, with a second reader.
 **Let go:** no PR subscription, check-in or artifact watch was made. The second reader reported once and is done.
 
 Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 10:12-10:35 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 1.
+
+**The 11:12Z firing.** No session was live: no PR was open and the 10:12Z firing had released its lock. Not the
+night's first firing. Lock `S866n 2026-12-23T11:12Z`, released at the end. COBIx's newest comment on #3358 is still
+the misfiled-subjects read of Dec 22 04:52Z. #5341 and #5342 had merged.
+
+Mode: one session, tail mode (3 programs ready against a floor of 25, census of Dec 23 06:41Z, 30 more waiting on a
+reader change; no rotation capture until 06:12Z Dec 25; the UTC day's one full outline read and one index were used
+by the 06:12Z firing). With the queue quiet, the firing built the first step of the last firing's order for City
+College of San Francisco. One second reader ran; no worker agent ran.
+
+- **#5343, the guarded re-key of City College of San Francisco's 30 live SLO rows (high-risk by path: a migration
+  with its apply; waiting on COBIx).** `SC 106` becomes `F SC 106` on 28 Fire Science rows and `SC 11` becomes
+  `P SC 11` on two Physical Science rows; `course_code` only, nothing inserted or deleted. The guard wants the 30
+  listed ids, each under its cut code, read run and fingerprint, no other row of the college under an `SC ` code and
+  no row already at a full code. Live guard, read-only, 11:22Z: 30 of 30, 0 taken. Undo: the `_rollback.sql` beside
+  it and the runner's backup table.
+- **How the 30 were mapped.** The college's loaded program records print exactly 30 codes under F SC and P SC and no
+  number under both. A live read at 11:20Z finds 28 of the 30 titles under the full code in `coci_program_courses`;
+  F SC 120 and F SC 125 (Incident Command System 300 and 400) are not in that table and rest on the program records.
+- **The plan file keeps the move.** `kb/course_outcomes/ccsf/code_rekey_plan_s866n.json` is read by the loader (the
+  De Anza road of S781n), so a later load of host `ccsf` posts the full code; `moved()` adds no confidence where the
+  plan names none. `filed_with_outcomes()` in the reader holds a moved course under both codes, so a new-only reread
+  of a fresh index asks for none of the 30 again and the filed index asks as before.
+  `tests/ccsf_code_rekey_s866n_test.py` 19 of 19, in `js-tests.yml`.
+- **Steps 5 to 10:** read at 09:30Z by the 09:12Z firing and not read again.
+
+**The second reader on #5343: merge and apply, with two small fixes, both on the head.** It ran the migration through
+the runner's wrapper on a scratch Postgres: the forward file changed exactly 30 rows and backed up 30, raised and
+left the table unchanged on six broken cases (a 31st SC row, a taken full code, a missing row, a changed
+fingerprint, a row turned objective, a second run), and the rollback restored the table. Over all 78 host folders
+the loader differs only at `ccsf` (1,428 rows both ways, 30 changed, `course_code` only); the outline queue prints
+the same on both trees; a simulated later load adds no row beside a moved one and holds none. Fixed: the rollback's
+header now says the runner refuses the file when a later change leaves fewer than 30 rows to restore, and the test
+asserts the guard's clauses (21 of 21). The live counts and titles are this firing's own reads.
+
+Hunt rows: added 0, closed 0, rechecked 1 (`hunt-courses-ccsf-outline-codes-lost-first-letter-s866n` to Dec 24,
+naming #5343 and the order). One `cpl_memory` row: `d-ccsf-two-part-subject-live-rekey-s866n`. The docs lint ran:
+only its standing counts (122 heavy vault paths, 8 oversized documents).
+
+**For the next firing.** 1. #5343: COBIx's verdict (about 13:00Z), then the merge workflow; after it merges, record
+the migrate run id and the live SELECT (expect 30 rows under F SC or P SC and 0 under `SC `). 2. City College of
+San Francisco, after that: a fresh index (a preparation run from 00:00Z Dec 24), then the new-only reread with
+`--dry` before the load. 3. Golden West's new-only reread from 00:00Z Dec 24; read the receipt's `reparsed_held`.
+4. Thursday's rotation, 06:12Z Dec 25. 5. The credential watch for Dec 24. 6. Chabot's lettered numbers in the
+index, with a second reader.
+
+**Let go:** no PR subscription, check-in or artifact watch was made. The second reader reported once and is done.
+
+Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 11:12-11:45 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5343 @ its head (this section rides in it; the sha is on #3358). Hunt rows added: 0.

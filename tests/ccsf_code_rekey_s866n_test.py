@@ -91,6 +91,16 @@ check("the files update one column and write nothing else",
       and re.findall(r"\bset\s+(\w+) = \S+$", code(fwd), re.I | re.M) == ["course_code"]
       and re.findall(r"\bset\s+(\w+) = \S+$", code(back), re.I | re.M) == ["course_code"])
 
+flat = lambda sql: re.sub(r"\s+", " ", code(sql))
+check("GUARD: the update runs only under the guard, on the planned ids, and the guard reads the fingerprint and "
+      "every SC row",
+      "from target t, guard g where g.ok and o.id = t.id" in flat(fwd)
+      and "join plan p on p.id = o.id" in flat(fwd) and "o.fingerprint = p.fingerprint" in flat(fwd)
+      and "o.course_code = p.old_code" in flat(fwd) and "o.read_run = p.read_run" in flat(fwd)
+      and "o.course_code like 'SC %'" in flat(fwd) and "join plan p on p.new_code = o.course_code" in flat(fwd))
+check("GUARD: the rollback touches a listed id that still carries its full code, at this college",
+      "where o.id = p.id and o.college = 'City College of San Francisco' and o.course_code = p.new_code" in flat(back))
+
 # The loader posts the plan's codes, and a code-only plan adds no confidence.
 load = mod("load", "kb/_course_outcomes_load.py")
 got, _ = load.rows_from(paths, "ccsf")
