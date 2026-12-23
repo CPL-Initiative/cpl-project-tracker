@@ -1,0 +1,25 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-23_s866n_orange_coast_old_slo_blocks.sql",
+ "name": "s866n_orange_coast_old_slo_blocks",
+ "version": "20261223094355",
+ "sha256": "6da6db7e3b30d9daed26403e7945ec74c67009bab8ee0a5309d127324e8c7fd5",
+ "run": "51300626359",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.course_outcomes": 5
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.course_outcomes": "public.course_outcomes_backup_m20261223094355"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[{\"result\":{\"ids\":[12891,13035,14348,14552,14566],\"deleted\":5}}]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
