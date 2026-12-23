@@ -1,5 +1,5 @@
 {
- "_what": "Sam's rulings on the common courses that may sit under the wrong common subject (the Priority List job misfile; kb/reference/misfile_held.json is the inventory). One row per course: move it to the subject named, split it between the subjects named, keep it where it is, or keep it and also list it under one or more other subjects (crosslist). A ruling moves nothing: it waits for the next re-mint, run under docs/coursecontrolnumber_remint.md, and the course leaves the job's count meanwhile. A later ruling in the Courses List (kb_curation field ccr_procedure_request, whose value names the mid) wins over this file. An unsure or a skip is not a ruling. Row shape: mid, title, ruling (move, split, keep or crosslist), to (a common subject for a move, a list of them for a split or a crosslist, null for a keep), date (Pacific, YYYY-MM-DD), at (ISO with offset), who (Sam), words (his answer, verbatim), source. Times are America/Los_Angeles. A split may also carry parts: one per subject, with keeps_number (the part that keeps the M-ID), its courses (college and code) and any secondary subjects.",
+ "_what": "Sam's rulings on the common courses that may sit under the wrong common subject (the Priority List job misfile; kb/reference/misfile_held.json is the inventory). One row per course: move it to the subject named, split it between the subjects named, keep it where it is, or keep it and also list it under one or more other subjects (crosslist). A ruling moves nothing: it waits for the next re-mint, run under docs/coursecontrolnumber_remint.md, and the course leaves the job's count meanwhile. A later ruling in the Courses List (kb_curation field ccr_procedure_request, whose value names the mid) wins over this file. An unsure or a skip is not a ruling. Row shape: mid, title, ruling (move, split, keep or crosslist), to (a common subject for a move, a list of them for a split or a crosslist, null for a keep), date (Pacific, YYYY-MM-DD), at (ISO with offset), who (Sam), words (his answer, verbatim), source. Times are America/Los_Angeles. A split may also carry parts: one per subject, with keeps_number (the part that keeps the M-ID), its courses (college and code) and any secondary subjects. A move may carry secondary, the subjects it is also listed under, and any row may carry a note for the re-mint.",
  "schema": 1,
  "rulings": [
   {
@@ -1432,6 +1432,520 @@
    "who": "Sam",
    "words": "Go as proposed",
    "source": "Sam, in session S865, splits round 4 (items 75 to 79), approved as proposed"
+  },
+  {
+   "mid": "JOUR M1095",
+   "title": "3D Animation: Introduction to Virtual Reality",
+   "ruling": "split",
+   "to": [
+    "Journalism",
+    "Multimedia"
+   ],
+   "parts": [
+    {
+     "subject": "Journalism",
+     "keeps_number": true,
+     "courses": [
+      "Fullerton JOUR 230 F"
+     ]
+    },
+    {
+     "subject": "Multimedia",
+     "keeps_number": false,
+     "courses": [
+      "Santa Rosa APTE 168"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:43:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, splits round 5 (items 80 to 84), approved as proposed"
+  },
+  {
+   "mid": "IDST M9324",
+   "title": "Advanced Instrumental Music",
+   "ruling": "split",
+   "to": [
+    "Developmental Disabilities: Disabled Students Programs and Services",
+    "Music"
+   ],
+   "parts": [
+    {
+     "subject": "Developmental Disabilities: Disabled Students Programs and Services",
+     "keeps_number": true,
+     "courses": [
+      "Coastline SPED C025N"
+     ]
+    },
+    {
+     "subject": "Music",
+     "keeps_number": false,
+     "courses": [
+      "Bakersfield MUSC B60NC"
+     ],
+     "secondary": [
+      "Commercial Music"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:43:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, splits round 5 (items 80 to 84), approved as proposed"
+  },
+  {
+   "mid": "AUTO M1206",
+   "title": "Occupational Safety and Health",
+   "ruling": "split",
+   "to": [
+    "Industrial Safety",
+    "Dental Technology"
+   ],
+   "parts": [
+    {
+     "subject": "Industrial Safety",
+     "keeps_number": true,
+     "courses": [
+      "Fresno City AT 21",
+      "San Diego City LABR 123A"
+     ]
+    },
+    {
+     "subject": "Dental Technology",
+     "keeps_number": false,
+     "courses": [
+      "Santa Rosa DE 51"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:43:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, splits round 5 (items 80 to 84), approved as proposed"
+  },
+  {
+   "mid": "CNSM M1087",
+   "title": "Advanced Compressor and Motor Theory",
+   "ruling": "split",
+   "to": [
+    "Air Conditioning, Refrigeration, Heating",
+    "Industrial Maintenance"
+   ],
+   "parts": [
+    {
+     "subject": "Air Conditioning, Refrigeration, Heating",
+     "keeps_number": true,
+     "courses": [
+      "American River HVACR 154"
+     ]
+    },
+    {
+     "subject": "Industrial Maintenance",
+     "keeps_number": false,
+     "courses": [
+      "Santiago Canyon AMW 39"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:43:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, splits round 5 (items 80 to 84), approved as proposed"
+  },
+  {
+   "mid": "INDT M1014",
+   "title": "Advanced Hydraulics",
+   "ruling": "split",
+   "to": [
+    "Industrial Technology",
+    "Heavy Duty Equipment Mechanics",
+    "Aeronautics",
+    "Diesel Mechanics",
+    "Agricultural Engineering",
+    "Automotive Technology"
+   ],
+   "parts": [
+    {
+     "subject": "Industrial Technology",
+     "keeps_number": true,
+     "courses": [
+      "College of the Sequoias ITEC 224",
+      "Ventura AIT V03"
+     ],
+     "secondary": [
+      "Fluid Mechanics Technology"
+     ]
+    },
+    {
+     "subject": "Heavy Duty Equipment Mechanics",
+     "keeps_number": false,
+     "courses": [
+      "Santiago Canyon AOE 34",
+      "Rio Hondo OENG 54"
+     ]
+    },
+    {
+     "subject": "Aeronautics",
+     "keeps_number": false,
+     "courses": [
+      "Orange Coast AMT A163",
+      "Mt. San Antonio AIRM 92A",
+      "City College of San Francisco AIRC 107"
+     ]
+    },
+    {
+     "subject": "Diesel Mechanics",
+     "keeps_number": false,
+     "courses": [
+      "Shasta DIES 49"
+     ]
+    },
+    {
+     "subject": "Agricultural Engineering",
+     "keeps_number": false,
+     "courses": [
+      "Modesto AGM 262"
+     ]
+    },
+    {
+     "subject": "Automotive Technology",
+     "keeps_number": false,
+     "courses": [
+      "Cerritos AUTO 105"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:43:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, splits round 5 (items 80 to 84), approved as proposed"
+  },
+  {
+   "mid": "AUTO M1260",
+   "title": "MIG Welding for Auto Collision Repair - Repairing Welds",
+   "ruling": "split",
+   "to": [
+    "Auto Body Technology",
+    "Welding"
+   ],
+   "parts": [
+    {
+     "subject": "Auto Body Technology",
+     "keeps_number": true,
+     "courses": [
+      "Marin ACRT 107A",
+      "Marin ACRT 107B",
+      "Marin ACRT 107C",
+      "Marin MACH 107A"
+     ]
+    },
+    {
+     "subject": "Welding",
+     "keeps_number": false,
+     "courses": [
+      "Marin WELD 103",
+      "Cabrillo W 152B"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:46:19-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, splits round 6 (items 85 to 89), approved as proposed"
+  },
+  {
+   "mid": "MANU M1048",
+   "title": "Hydraulic and Pneumatic Systems",
+   "ruling": "split",
+   "to": [
+    "Manufacturing Technology",
+    "Diesel Mechanics"
+   ],
+   "parts": [
+    {
+     "subject": "Manufacturing Technology",
+     "keeps_number": true,
+     "courses": [
+      "Norco MAN 60",
+      "Norco MAN 860",
+      "Butte AET 43",
+      "Cypress ENGT 125 C",
+      "Diablo Valley ENGTC 175",
+      "Lemoore MM 051E",
+      "Barstow IMEI 90I",
+      "San Bernardino Valley ELEC 215C",
+      "Chaffey IETELMT 432",
+      "Chaffey IETELMT 438"
+     ],
+     "secondary": [
+      "Fluid Mechanics Technology",
+      "Industrial Maintenance"
+     ]
+    },
+    {
+     "subject": "Diesel Mechanics",
+     "keeps_number": false,
+     "courses": [
+      "Los Angeles Trade-Tech DIESLTK 403",
+      "Los Angeles Trade-Tech DIESLTK 403A",
+      "Los Angeles Trade-Tech DIESLTK 403B"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:46:19-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, splits round 6 (items 85 to 89), approved as proposed"
+  },
+  {
+   "mid": "STMF M1004",
+   "title": "Oxygen/Acetylene Cutting",
+   "ruling": "split",
+   "to": [
+    "Steamfitting",
+    "Welding",
+    "Automotive Technology"
+   ],
+   "parts": [
+    {
+     "subject": "Steamfitting",
+     "keeps_number": true,
+     "courses": [
+      "American River STMFT 141",
+      "Diablo Valley STMFT 114",
+      "Foothill APPT 189"
+     ],
+     "secondary": [
+      "Welding"
+     ]
+    },
+    {
+     "subject": "Welding",
+     "keeps_number": false,
+     "courses": [
+      "Bakersfield WELD B1A",
+      "Laney WELD 221B"
+     ]
+    },
+    {
+     "subject": "Automotive Technology",
+     "keeps_number": false,
+     "courses": [
+      "Skyline AUTO 665S1"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:46:19-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, splits round 6 (items 85 to 89), approved as proposed"
+  },
+  {
+   "mid": "PLMB M1034",
+   "title": "Welding Industry Project Planning and Estimation",
+   "ruling": "split",
+   "to": [
+    "Plumbing",
+    "Welding"
+   ],
+   "parts": [
+    {
+     "subject": "Plumbing",
+     "keeps_number": true,
+     "courses": [
+      "Rio Hondo PLMB 040T"
+     ]
+    },
+    {
+     "subject": "Welding",
+     "keeps_number": false,
+     "courses": [
+      "Cerritos WELD 155"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:46:19-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, splits round 6 (items 85 to 89), approved as proposed"
+  },
+  {
+   "mid": "WELD M1062",
+   "title": "Math for Automated Systems",
+   "ruling": "split",
+   "to": [
+    "Electromechanical Technology",
+    "Robotics"
+   ],
+   "parts": [
+    {
+     "subject": "Electromechanical Technology",
+     "keeps_number": true,
+     "courses": [
+      "Norco ENE 62",
+      "Norco ENE 862"
+     ],
+     "secondary": [
+      "Engineering Technology"
+     ]
+    },
+    {
+     "subject": "Robotics",
+     "keeps_number": false,
+     "courses": [
+      "Ohlone ENGI 135"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:46:19-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, splits round 6 (items 85 to 89), approved as proposed"
+  },
+  {
+   "mid": "SLNA M1070",
+   "title": "Introduction to Digital Video Production",
+   "ruling": "move",
+   "to": "Media Production",
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:47:29-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, round 7 (items 90 to 94), approved as proposed"
+  },
+  {
+   "mid": "COUN M1190",
+   "title": "Counseling of Residential Treatment Clients",
+   "ruling": "crosslist",
+   "to": [
+    "Addiction Paraprofessional Training"
+   ],
+   "note": "Moreno Valley HMS 37 (Counseling Clients with Disabilities) may be a separate course from HMS 47; look before the re-mint",
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:47:29-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, round 7 (items 90 to 94), approved as proposed"
+  },
+  {
+   "mid": "ELEC M9031",
+   "title": "Literacy Skills for General Education Development (GED) Success",
+   "ruling": "move",
+   "to": "Interdisciplinary-Basic Skills: Noncredit",
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:47:29-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, round 7 (items 90 to 94), approved as proposed"
+  },
+  {
+   "mid": "AUTO M1291",
+   "title": "Basic Motorcycle Maintenance and Small Engine Repair",
+   "ruling": "move",
+   "to": "Motorcycle Repair",
+   "secondary": [
+    "Small Engine Mechanics"
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:47:29-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, round 7 (items 90 to 94), approved as proposed"
+  },
+  {
+   "mid": "AGRI M1022",
+   "title": "Backpacking: Beginning (Tahoe)",
+   "ruling": "move",
+   "to": "Recreation Administration",
+   "secondary": [
+    "Kinesiology"
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:47:29-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, round 7 (items 90 to 94), approved as proposed"
+  },
+  {
+   "mid": "CULN M1050",
+   "title": "Basic Wine Grape Viticulture",
+   "ruling": "move",
+   "to": "Agricultural Production",
+   "secondary": [
+    "Agriculture"
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:49:01-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, round 8 (items 95 to 99), approved as proposed"
+  },
+  {
+   "mid": "CULN M1069",
+   "title": "Dietary Health Care",
+   "ruling": "move",
+   "to": "Nutritional Science/Dietetics",
+   "secondary": [
+    "Dietetic Technician"
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:49:01-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, round 8 (items 95 to 99), approved as proposed"
+  },
+  {
+   "mid": "BIOL M1221",
+   "title": "Grapevine Physiology",
+   "ruling": "move",
+   "to": "Agricultural Production",
+   "secondary": [
+    "Agriculture"
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:49:01-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, round 8 (items 95 to 99), approved as proposed"
+  },
+  {
+   "mid": "COMM M9001",
+   "title": "Advanced Photo Processing",
+   "ruling": "move",
+   "to": "Photography",
+   "secondary": [
+    "Photographic Technology/ Commercial Photography"
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:49:01-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, round 8 (items 95 to 99), approved as proposed"
+  },
+  {
+   "mid": "EDUC M1063",
+   "title": "Beginning Spring Spirit Training",
+   "ruling": "move",
+   "to": "Kinesiology",
+   "secondary": [
+    "Dance"
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:49:01-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, round 8 (items 95 to 99), approved as proposed"
   }
  ]
 }
