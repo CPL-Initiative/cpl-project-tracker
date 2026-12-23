@@ -1,11 +1,11 @@
 {
  "_about": "The CER procedures run (kb/_cer_procedures.py): what each procedure settled and held, and the titles that need a person. A pre-fill no reason holds saves under its procedure (Open Asks Sheet 94 card 2); a held one pre-fills the tab and waits for a person.",
- "_generated_at": "2026-12-22T15:24:13Z",
+ "_generated_at": "2026-12-23T15:18:45Z",
  "procedures_hash": "9e81e13014ba",
- "queue": 14,
+ "queue": 11,
  "saved_not_folded": 0,
- "waiting": 14,
- "proposed": 13,
+ "waiting": 11,
+ "proposed": 10,
  "needs_you_count": 11,
  "not_yet_asked": 0,
  "fold_held": 0,
@@ -21,7 +21,7 @@
     "words": "it would be helpful to have a procedure that pre-seeds the common exhibit titles and issuing agencies -- all the APs should be an easy win, right?",
     "skill": "Rule 5d"
    },
-   "settled": 2,
+   "settled": 0,
    "held": 2,
    "sample": []
   },
@@ -111,7 +111,7 @@
     "words": "Sam's Cx procedure: CCN title, then C-ID, then the course's own title",
     "skill": "Rule 5c"
    },
-   "settled": 1,
+   "settled": 0,
    "held": 5,
    "sample": []
   },
@@ -247,7 +247,7 @@
     "words": "the credential-merge doctrine: what folds and what stays distinct",
     "skill": "Rule 8c"
    },
-   "settled": 1,
+   "settled": 0,
    "held": 1,
    "sample": []
   },
@@ -276,50 +276,25 @@
     "date": "2026-10-18",
     "words": "have you classify and complete common exhibit titles"
    },
-   "settled": 3,
+   "settled": 0,
    "held": 11,
-   "sample": [
-    [
-     "American Heart Association Heartsaver Pediatric First Aid/CPR/AED",
-     "Heartsaver Pediatric First Aid CPR AED"
-    ],
-    [
-     "California State Fire Marshall Certification - Fire Fighter 2",
-     "Firefighter 2"
-    ],
-    [
-     "Design Fundamentals-PHOT 100",
-     "Design Fundamentals"
-    ]
-   ]
+   "sample": []
   }
  ],
  "classifier_run": {
-  "ran": true,
-  "reason": "ran: 1 calls answered",
-  "at": "2026-12-22T15:24:13Z",
-  "offered": 8,
-  "asked": 8,
-  "calls": 1,
-  "answered": 1,
-  "titles_answered": 8,
+  "ran": false,
+  "reason": "nothing to ask: every waiting title no rule settles already has an answer under tonight's procedures and hints",
+  "at": "2026-12-23T15:18:45Z",
+  "offered": 0,
+  "asked": 0,
+  "calls": 0,
+  "answered": 0,
+  "titles_answered": 0,
   "error_count": 0,
   "first_error": null,
   "errors": [],
-  "cost_usd": 0.46,
-  "spend": {
-   "estimate_usd": 5.99,
-   "limit_usd": 40.0,
-   "calls_priced": 1,
-   "asked": 8,
-   "remaining": 0,
-   "ceiling_usd": 40.0,
-   "charge_usd": 0.46453,
-   "in_flight_usd": 0.0,
-   "stopped": false,
-   "sent": 1,
-   "posts_held": 0
-  }
+  "cost_usd": 0,
+  "spend": {}
  },
  "needs_you": [
   {

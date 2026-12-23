@@ -1,27 +1,14 @@
 {
  "_about": "Pre-fills for the CER's unclassified titles, written each night by kb/_cer_procedures.py from the procedures in kb/cer_procedures.json and the classifier. credential_reference.js pre-fills each row. A pre-fill no reason holds is also saved to kb_curation under its procedure's cohort (Open Asks Sheet 94 card 2, 2026-10-18); a held one waits for the curator's Save. Rows with a saved assignment are never here.",
- "_generated_at": "2026-12-22T15:24:13Z",
- "_queue_count": 14,
+ "_generated_at": "2026-12-23T15:18:45Z",
+ "_queue_count": 11,
  "_counts": {
-  "staged": 13,
+  "staged": 10,
   "needs_you": 11,
   "not_yet_asked": 0
  },
  "_residual": [],
  "staged": {
-  "American Heart Association Heartsaver Pediatric First Aid/CPR/AED": {
-   "title": "Heartsaver Pediatric First Aid CPR AED",
-   "issuer": "American Heart Association (AHA)",
-   "via": "classifier",
-   "confidence": 0.96,
-   "note": "",
-   "procedure": "classifier",
-   "rests_on": [
-    "brand-family",
-    "Rule 1",
-    "Rule 6"
-   ]
-  },
   "Baldy View ROP Emergency Medical Technician Certification": {
    "title": "Emergency Medical Technician",
    "issuer": "California Emergency Medical Services Authority (EMSA)",
@@ -36,32 +23,6 @@
     "Rule 7"
    ],
    "trainer": "Baldy View Regional Occupational Program"
-  },
-  "California State Fire Marshall Certification - Fire Fighter 2": {
-   "title": "Firefighter 2",
-   "issuer": "California State Fire Training (SFT)",
-   "via": "classifier",
-   "confidence": 0.86,
-   "note": "",
-   "procedure": "classifier",
-   "rests_on": [
-    "brand-family",
-    "Rule 4",
-    "Rule 6"
-   ]
-  },
-  "Design Fundamentals-PHOT 100": {
-   "title": "Design Fundamentals",
-   "issuer": "California Community Colleges",
-   "via": "classifier",
-   "confidence": 0.86,
-   "note": "Hint carried the course code; stripped PHOT 100 and joined the existing CCC family Design Fundamentals.",
-   "procedure": "classifier",
-   "rests_on": [
-    "course-identity",
-    "Rule 5c",
-    "mechanism-collapses"
-   ]
   },
   "Fire Officer 3": {
    "title": "Fire Officer 3",

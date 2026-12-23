@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-23T06:56:56Z",
+ "written_at": "2026-12-23T15:19:19Z",
  "rows": [
   {
    "key": "requirements",
@@ -110,8 +110,8 @@
      "error": null
     },
     {
-     "n": 20,
-     "words": "credentials with no Common SUBJ (22 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+     "n": 19,
+     "words": "credentials with no Common SUBJ (21 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
      "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
      "recheck_on": "2026-12-09",
      "carry": "routine",
@@ -179,7 +179,7 @@
     "left_map_open_still_used": 0,
     "below_80": 1067,
     "below_60": 215,
-    "no_subject": 20,
+    "no_subject": 19,
     "review_list": 22,
     "returned_unacknowledged": 0
    },
@@ -2407,8 +2407,8 @@
    {
     "ref": "exhibit",
     "title": "Common Exhibit Reference",
-    "n": 20,
-    "words": "credentials with no Common SUBJ (22 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+    "n": 19,
+    "words": "credentials with no Common SUBJ (21 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
     "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
     "open": "#exhibits/list/nosubj",
     "recheck_on": "2026-12-09"
@@ -2438,10 +2438,10 @@
     "ref": "exhibit",
     "title": "Common Exhibit Reference",
     "kind": "not_shrinking",
-    "n": 20,
+    "n": 19,
     "was": 19,
     "since": "2026-12-16",
-    "words": "credentials with no Common SUBJ (22 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+    "words": "credentials with no Common SUBJ (21 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
     "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
     "open": "#exhibits/list/nosubj",
     "recheck_on": "2026-12-09"
