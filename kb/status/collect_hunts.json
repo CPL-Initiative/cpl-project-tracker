@@ -2175,7 +2175,7 @@
         "City College of San Francisco read 48058005429: 1,422 pages for 2 new courses"
       ],
       "found_on": "2026-12-09",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2026-12-30",
       "owner": "COBI (Courses)",
       "frees": {
         "n": 151,
@@ -2189,7 +2189,7 @@
       ],
       "pillar": "Collect",
       "from": "S785n night run, the 06:12Z firing of 2026-12-09",
-      "recheck_note": "S862n, 2026-12-22 (the 09:12Z firing): not rechecked. Outline work has one writer, S860's wake at 00:07Z Dec 23 (docs/session_862_handoff.md, Next, item 3), which takes this row."
+      "recheck_note": "S866n, 2026-12-23 (the 07:12Z firing): looked at, not built. What keeps the row open is unchanged: the wanted list leaves out the state's Active-program courses no program record names. Last night's Orange Coast reread asked 90 courses from the records' list (#5333)."
     },
     {
       "area": "programs",
@@ -2657,7 +2657,7 @@
       ],
       "pillar": "Collect",
       "from": "S821n night run, 2026-12-16 (the 12:12Z firing; docs/session_821_handoff.md, the night section)",
-      "recheck_note": "S866n, 2026-12-23: Orange Coast's reread ran at the new address (54 of 90 answered) and is live. Golden West is next (one host run a UTC day), then Coastline. Before either load: a load of host cccd posts every filed Coast read again, and tonight it added five re-parsed Orange Coast blocks beside their old rows (hunt-courses-orange-coast-five-slo-blocks-live-twice-s866n). Run the loader with --dry first and read its inserted count against the new read's rows."
+      "recheck_note": "S866n, 2026-12-23 (the 07:12Z firing): Golden West is next (from 00:00Z Dec 24), then Coastline. #5334 makes the load hold a re-parsed block of an earlier Coast read and name it on the receipt. If #5334 has not merged when Golden West's read is filed, run the loader with --dry first and read its inserted count against the new read's rows; once it has merged, read the receipt's reparsed_held."
     },
     {
       "kind": "outline_reread",
@@ -6652,7 +6652,8 @@
       "actions": [
         "No source"
       ],
-      "leaves_when": "Each of the five courses holds one SLO block from read 42585338847, by a guarded delete whose receipt backs up the removed rows, and the loader names a re-parsed block on its receipt."
+      "leaves_when": "Each of the five courses holds one SLO block from read 42585338847, by a guarded delete whose receipt backs up the removed rows, and the loader names a re-parsed block on its receipt.",
+      "recheck_note": "S866n, 2026-12-23 (the 07:12Z firing): the loader's side is built in #5334, waiting on COBIx. The load reads the table for its read runs first and holds a block whose college, course, kind, page and read run are live under a text it no longer files; the receipt names it (reparsed_held_rows). A replay on the filed Coast reads against the table before load 51266654355 holds exactly these five. A live SELECT at 07:19Z finds no other key in the table holding two rows of one read run. Still owed: the guarded delete of ids 12891, 13035, 14348, 14552 and 14566, with a backup of the rows, through a reviewed PR."
     },
     {
       "area": "programs",
