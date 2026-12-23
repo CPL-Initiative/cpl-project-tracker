@@ -798,6 +798,7 @@ def filed_with_outcomes(host_dir: str, objectives_count: bool = False, void=()) 
     run queue.json's never_load names) printed SLOs for; on an objectives-only host, objectives. A slice not filed
     complete counts for nothing, so a read that stopped is asked again whole."""
     out: dict[tuple, str] = {}
+    moves = filed_code_moves(host_dir)
     for path in sorted(glob.glob(os.path.join(host_dir, "read_*_p*of*.json"))):
         d = json.load(open(path))
         if not d.get("complete") or str(d.get("run")) in void:
@@ -805,6 +806,23 @@ def filed_with_outcomes(host_dir: str, objectives_count: bool = False, void=()) 
         for row in d.get("rows") or []:
             if row.get("status") == 200 and (row.get("outcomes") or (objectives_count and row.get("objectives"))):
                 out.setdefault(_read_key(row), str(d.get("run")))
+                if row.get("code") in moves:
+                    # Held under both spellings: an index filed before the move still asks by the filed one.
+                    out.setdefault(_read_key(dict(row, code=moves[row["code"]])), str(d.get("run")))
+    return out
+
+
+def filed_code_moves(host_dir: str) -> dict[str, str]:
+    """{code as a filed read spells it: the code its live rows carry now}, from host_dir's code_rekey_plan_*.json (the
+    plans kb/_course_outcomes_load.py's code_moves() posts by). A filed read keeps the code it was read under, so
+    without this a new-only reread of a fresh index asks again for every course whose live rows a plan moved: City
+    College of San Francisco's F SC and P SC courses, filed as SC 106 before the index kept a two-part subject whole
+    (#5341). filed_with_outcomes() holds such a course under both codes."""
+    out: dict[str, str] = {}
+    for path in sorted(glob.glob(os.path.join(host_dir, "code_rekey_plan_*.json"))):
+        for p in json.load(open(path)).get("plan") or []:
+            if out.setdefault(p["old_code"], p["new_code"]) != p["new_code"]:
+                raise SystemExit("%s: two code plans move %s to different codes" % (host_dir, p["old_code"]))
     return out
 
 

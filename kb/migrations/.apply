@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-23_s866n_orange_coast_old_slo_blocks.sql
-name=s866n_orange_coast_old_slo_blocks
+file=kb/migrations/2026-12-23_s866n_ccsf_two_part_subject_code_rekey.sql
+name=s866n_ccsf_two_part_subject_code_rekey

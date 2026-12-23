@@ -60,9 +60,9 @@
       "vault_heavy_path": 122
     },
     "vault": {
-      "files": 35577,
-      "bytes": 1953919955,
-      "heavy_bytes": 1367386539,
+      "files": 35584,
+      "bytes": 1953960456,
+      "heavy_bytes": 1367394433,
       "heavy_share": 0.7,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -380,10 +380,10 @@
       "fixable": false,
       "path": "kb/migrations",
       "detail": {
-        "bytes": 17032657,
+        "bytes": 17040551,
         "kind": "dir"
       },
-      "message": "directory totals 17,032,657 B inside the vault"
+      "message": "directory totals 17,040,551 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
