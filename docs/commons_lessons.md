@@ -1,7 +1,7 @@
 ---
 title: "The Commons — lessons"
 date: 2026-10-18
-updated: 2026-12-16
+updated: 2026-12-23
 tags: [lessons, commons, program-requirements, cer-procedures, skyview, common-cr-reference]
 artifacts:
   - commons_progress.js
@@ -938,3 +938,18 @@ Verbatim in [`commons_lessons_archive_2`](commons_lessons_archive_2.md), *Moved 
 ### Moved from the common-subjects lane (S867)
 
 **RULED (Sam, 2026-12-22, S864 and S865): items 1 to 79 of the 130 held** (`misfile_held.json` order), in `kb/reference/misfile_rulings.json`, moving nothing until the next re-mint. Items 1 to 59, the `likely` rows (#5309): 56 moves, two keeps (READ M1022, SOCI M1064), and ANTH M1015 stays in Anthropology and is also listed under Native American/American Indian Studies and Ethnic Studies. Items 60 to 74, the first splits (#5318, #5319), in three rounds of five, each approved as recommended: *"All y. Feel free to put secondaries on any of these at your discretion"*; *"Y all. You're cooking!"*; *"Y all but what's atch 147?"*. A split ruling carries `parts` (`subject`, `keeps_number`, `courses`, `secondary`). **Item 73, his to revise:** AUTO M1304 (Cuesta ATCH 147 and CTCH 247, half-unit independent-study shells) is recorded on the session's default, auto keeps the number and CTCH 247 goes to Construction Technology; the other choice is that both leave the common list. Round 4 (items 75 to 79) was shown and not answered. Items 75 to 79 and item 73 confirmed (#5321): *"Go as proposed"*.
+
+## S870 (2026-12-23): exhibit titles save from the list, and what the old tab still held
+
+- **An upsert keeps a row's first `reviewed_at`.** The nightly title fold replaces a reviewed title only for a newer
+  one, so a second save on the same title changed the value and did nothing. `commons_save.js` now stamps a row marked
+  `stamp`, in its own batch, because rows in one bulk request must share their keys (#5359).
+- **Prove a new save path through the consumer's own code.** The rows the list would write for all 56 waiting titles
+  went through `kb/_fold_unclassified.py`'s functions before anything was saved: 157 rows, 0 stale, 0 conflicts.
+- **An accessibility target can pass on the wrong card.** The first run measured the Details card, because a click on
+  Curate was skipped when a sidebar was already open. The seed now waits for the save button by its words; a screenshot
+  is what showed it.
+- **"Nothing else reads it" needs the builders too.** No page loads the old tab's two leftover files, and four builders
+  do, so both keep being written (`commons_views_retirement_plan.md`, item 10).
+- **Repair a garbled name where it is written.** SkyView repaired Cañada College for one filter in December; the other
+  readers still showed it garbled until both builders repaired it (#5360).

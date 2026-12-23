@@ -68,7 +68,7 @@ cert-based guard on Move and an accepted combine. `kb/_build_left_map.py` writes
 
 **APPLIED (2026-12-15, S819 on Sam's go; never apply it again): the pair re-point** (`kb/cred_rename_out/2026-12-15-pairs/`, digest `e0149e7c75046f47`; the runner `cred-pairs-apply.yml` stays for the next batch). The paragraph as it stood at S822, with S820's four fixes and S821's retire-at-source (#4931), verbatim in [`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/cer-procedures.md (S823 checkpoint)*. **NEXT:** (1) the subject carry at the source: a re-point that creates a twin carries the title's saved common subject (a `kb_curation` write, Rule 10). (2) The three new canonical titles' own records (the WELD M10DB pair and Building Construction for Fire Protection) still read California Community Colleges as issuer; default: leave until Sam says. (3) The two held rows' hunt row rechecks 2026-12-23; the nightly subject-fill still owes them. (4) Rule 2's 4 other keeps wait until `exhibit_repoint.Index.key_of` maps every key to itself.
 
-**NEXT:** (2) #3524 and #3522 in a plain session. (3) Read the first nightly's receipt and the leftover count once Sam's first decisions land.
+**LOADED (#5351, S870):** the FTECH 304 title (`kb/cer_decisions_out/2026-12-23-2`), live 2 rows. **NEXT:** (2) #3524 and #3522 in a plain session. (3) Read the first nightly's receipt and the leftover count once Sam's first decisions land.
 
 ## The exhibit subject fill (S774, S775; 2026-12-04 to 12-05)
 

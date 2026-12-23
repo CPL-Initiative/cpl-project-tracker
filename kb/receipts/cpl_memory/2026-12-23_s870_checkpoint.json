@@ -1,0 +1,17 @@
+{
+ "what": "cpl_memory rows for S870's checkpoint: one pitfall and two decisions, insert-only, with their create rows in cpl_memory_log.",
+ "written_at": "2026-12-23",
+ "row_count": 3,
+ "slugs": [
+  "p-upsert-keeps-first-reviewed-at-stamp-the-row-s870",
+  "d-standalone-and-suggestions-files-stay-s870",
+  "d-exhibits-review-retires-in-two-steps-s870"
+ ],
+ "ids": [
+  "b7804737-ba3b-4b71-9214-d042cb2fcd5e",
+  "fc1e18ae-611b-4d7a-aa7c-e4c7fc1336cf",
+  "371fac83-b3c4-4200-8cb3-30c3d19874a9"
+ ],
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('p-upsert-keeps-first-reviewed-at-stamp-the-row-s870','d-standalone-and-suggestions-files-stay-s870','d-exhibits-review-retires-in-two-steps-s870')); delete from public.cpl_memory where slug in ('p-upsert-keeps-first-reviewed-at-stamp-the-row-s870','d-standalone-and-suggestions-files-stay-s870','d-exhibits-review-retires-in-two-steps-s870');",
+ "live_select": "the insert returned the three ids and slugs above and 3 create rows in the log"
+}
