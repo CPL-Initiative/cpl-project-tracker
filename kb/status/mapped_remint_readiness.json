@@ -13,20 +13,21 @@
  "target_high": 500,
  "pool": 2617,
  "ready": 797,
- "needs_text": 616,
- "held": 1204,
+ "needs_text": 615,
+ "held": 1205,
  "held_by": {
-  "weak_agreement": 1057,
+  "weak_agreement": 1058,
   "over_merge": 55,
   "split": 92
  },
- "on_the_bar": 168,
- "outlines_not_in_pairs": 1,
- "mids_with_outlines_not_in_pairs": 1,
+ "on_the_bar": 167,
+ "outlines_not_in_pairs": 2,
+ "mids_with_outlines_not_in_pairs": 2,
  "ready_with_outlines_not_in_pairs": 0,
  "needs_text_bar_only_with_unpaired": 0,
  "not_in_pairs_by_mid": {
-  "BIOL M1122": 1
+  "BIOL M1122": 1,
+  "PHSC M1040": 1
  },
  "split_pending": [],
  "ready_ids": [
@@ -918,7 +919,6 @@
   "FIRE M1170",
   "FIRE M1233",
   "FIRE M1299",
-  "FIRE M1387",
   "FTVE M1067",
   "GEOG M1027",
   "GEOL M1006",
@@ -1948,6 +1948,7 @@
    "PHOT M1114",
    "PHSC M1003",
    "PHSC M1008",
+   "PHSC M1045",
    "PHYS M1012",
    "PHYS M1019",
    "PHYS M1021",
