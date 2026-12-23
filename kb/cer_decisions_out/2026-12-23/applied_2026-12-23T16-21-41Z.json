@@ -1,0 +1,343 @@
+{
+  "table": "kb_curation",
+  "mode": "commit",
+  "at": "2026-12-23T16-21-41Z",
+  "ruling": "Sam, 2026-12-23 at 7:37 AM PT, the Dec 23 morning brief, item 3: '3 y', approving all six cleanups dropping `(Industry Certification)` (`32a963481282`, `940060d927ba`, `ec6b2fc1cf98`, `57d72d090967`, `1387e083d8ec`, `e9f6824a3ede`).",
+  "cohort": "exhibits-another-look-s867@bot",
+  "read": [
+    {
+      "course_id": "_UNCLASSIFIED::ENSCI 110\tCalifornia Water - Industry Certification",
+      "field": "unified_title_assignment",
+      "value": "California Water",
+      "state": "write",
+      "why": "",
+      "live": null
+    },
+    {
+      "course_id": "_UNCLASSIFIED::ENSCI 110\tCalifornia Water - Industry Certification",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "state": "write",
+      "why": "",
+      "live": null
+    },
+    {
+      "course_id": "_UNCLASSIFIED::MATH 111\tCollege Algebra - Industry Certificate",
+      "field": "unified_title_assignment",
+      "value": "College Algebra",
+      "state": "write",
+      "why": "",
+      "live": null
+    },
+    {
+      "course_id": "_UNCLASSIFIED::MATH 111\tCollege Algebra - Industry Certificate",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "state": "write",
+      "why": "",
+      "live": null
+    },
+    {
+      "course_id": "_UNCLASSIFIED::ADJU 310\tCommunications in Criminal Justice - Industry Certificate",
+      "field": "unified_title_assignment",
+      "value": "Communications in Criminal Justice",
+      "state": "write",
+      "why": "",
+      "live": null
+    },
+    {
+      "course_id": "_UNCLASSIFIED::ADJU 310\tCommunications in Criminal Justice - Industry Certificate",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "state": "write",
+      "why": "",
+      "live": null
+    },
+    {
+      "course_id": "_UNCLASSIFIED::ANSC 228\tDairy Management - Industry Certification",
+      "field": "unified_title_assignment",
+      "value": "Dairy Management",
+      "state": "write",
+      "why": "",
+      "live": null
+    },
+    {
+      "course_id": "_UNCLASSIFIED::ANSC 228\tDairy Management - Industry Certification",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "state": "write",
+      "why": "",
+      "live": null
+    },
+    {
+      "course_id": "_UNCLASSIFIED::AGM 241\tDiesel Engine Principles - Industry Certification",
+      "field": "unified_title_assignment",
+      "value": "Diesel Engine Principles",
+      "state": "write",
+      "why": "",
+      "live": null
+    },
+    {
+      "course_id": "_UNCLASSIFIED::AGM 241\tDiesel Engine Principles - Industry Certification",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "state": "write",
+      "why": "",
+      "live": null
+    }
+  ],
+  "rows": [
+    {
+      "course_id": "_UNCLASSIFIED::ENSCI 110\tCalifornia Water - Industry Certification",
+      "field": "unified_title_assignment",
+      "value": "California Water",
+      "reviewer_email": "exhibits-another-look-s867@bot"
+    },
+    {
+      "course_id": "_UNCLASSIFIED::ENSCI 110\tCalifornia Water - Industry Certification",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "reviewer_email": "exhibits-another-look-s867@bot"
+    },
+    {
+      "course_id": "_UNCLASSIFIED::MATH 111\tCollege Algebra - Industry Certificate",
+      "field": "unified_title_assignment",
+      "value": "College Algebra",
+      "reviewer_email": "exhibits-another-look-s867@bot"
+    },
+    {
+      "course_id": "_UNCLASSIFIED::MATH 111\tCollege Algebra - Industry Certificate",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "reviewer_email": "exhibits-another-look-s867@bot"
+    },
+    {
+      "course_id": "_UNCLASSIFIED::ADJU 310\tCommunications in Criminal Justice - Industry Certificate",
+      "field": "unified_title_assignment",
+      "value": "Communications in Criminal Justice",
+      "reviewer_email": "exhibits-another-look-s867@bot"
+    },
+    {
+      "course_id": "_UNCLASSIFIED::ADJU 310\tCommunications in Criminal Justice - Industry Certificate",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "reviewer_email": "exhibits-another-look-s867@bot"
+    },
+    {
+      "course_id": "_UNCLASSIFIED::ANSC 228\tDairy Management - Industry Certification",
+      "field": "unified_title_assignment",
+      "value": "Dairy Management",
+      "reviewer_email": "exhibits-another-look-s867@bot"
+    },
+    {
+      "course_id": "_UNCLASSIFIED::ANSC 228\tDairy Management - Industry Certification",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "reviewer_email": "exhibits-another-look-s867@bot"
+    },
+    {
+      "course_id": "_UNCLASSIFIED::AGM 241\tDiesel Engine Principles - Industry Certification",
+      "field": "unified_title_assignment",
+      "value": "Diesel Engine Principles",
+      "reviewer_email": "exhibits-another-look-s867@bot"
+    },
+    {
+      "course_id": "_UNCLASSIFIED::AGM 241\tDiesel Engine Principles - Industry Certification",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "reviewer_email": "exhibits-another-look-s867@bot"
+    }
+  ],
+  "replaces": [],
+  "retires": [],
+  "result": "written",
+  "inserted": [
+    {
+      "course_id": "_UNCLASSIFIED::ENSCI 110\tCalifornia Water - Industry Certification",
+      "field": "unified_title_assignment",
+      "value": "California Water",
+      "reviewer_email": "exhibits-another-look-s867@bot"
+    },
+    {
+      "course_id": "_UNCLASSIFIED::ENSCI 110\tCalifornia Water - Industry Certification",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "reviewer_email": "exhibits-another-look-s867@bot"
+    },
+    {
+      "course_id": "_UNCLASSIFIED::MATH 111\tCollege Algebra - Industry Certificate",
+      "field": "unified_title_assignment",
+      "value": "College Algebra",
+      "reviewer_email": "exhibits-another-look-s867@bot"
+    },
+    {
+      "course_id": "_UNCLASSIFIED::MATH 111\tCollege Algebra - Industry Certificate",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "reviewer_email": "exhibits-another-look-s867@bot"
+    },
+    {
+      "course_id": "_UNCLASSIFIED::ADJU 310\tCommunications in Criminal Justice - Industry Certificate",
+      "field": "unified_title_assignment",
+      "value": "Communications in Criminal Justice",
+      "reviewer_email": "exhibits-another-look-s867@bot"
+    },
+    {
+      "course_id": "_UNCLASSIFIED::ADJU 310\tCommunications in Criminal Justice - Industry Certificate",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "reviewer_email": "exhibits-another-look-s867@bot"
+    },
+    {
+      "course_id": "_UNCLASSIFIED::ANSC 228\tDairy Management - Industry Certification",
+      "field": "unified_title_assignment",
+      "value": "Dairy Management",
+      "reviewer_email": "exhibits-another-look-s867@bot"
+    },
+    {
+      "course_id": "_UNCLASSIFIED::ANSC 228\tDairy Management - Industry Certification",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "reviewer_email": "exhibits-another-look-s867@bot"
+    },
+    {
+      "course_id": "_UNCLASSIFIED::AGM 241\tDiesel Engine Principles - Industry Certification",
+      "field": "unified_title_assignment",
+      "value": "Diesel Engine Principles",
+      "reviewer_email": "exhibits-another-look-s867@bot"
+    },
+    {
+      "course_id": "_UNCLASSIFIED::AGM 241\tDiesel Engine Principles - Industry Certification",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "reviewer_email": "exhibits-another-look-s867@bot"
+    }
+  ],
+  "skipped_as_duplicate": [],
+  "replaced": [],
+  "replace_missed": [],
+  "retire_missed": [],
+  "retired": [],
+  "read_back": [
+    {
+      "course_id": "_UNCLASSIFIED::ENSCI 110\tCalifornia Water - Industry Certification",
+      "field": "unified_title_assignment",
+      "value": "California Water",
+      "state": "written",
+      "why": "already holds this value (by exhibits-another-look-s867@bot)",
+      "live": {
+        "value": "California Water",
+        "reviewer_email": "exhibits-another-look-s867@bot",
+        "reviewed_at": "2026-12-23T16:21:41.813576+00:00"
+      }
+    },
+    {
+      "course_id": "_UNCLASSIFIED::ENSCI 110\tCalifornia Water - Industry Certification",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "state": "written",
+      "why": "already holds this value (by exhibits-another-look-s867@bot)",
+      "live": {
+        "value": "California Community Colleges",
+        "reviewer_email": "exhibits-another-look-s867@bot",
+        "reviewed_at": "2026-12-23T16:21:41.813576+00:00"
+      }
+    },
+    {
+      "course_id": "_UNCLASSIFIED::MATH 111\tCollege Algebra - Industry Certificate",
+      "field": "unified_title_assignment",
+      "value": "College Algebra",
+      "state": "written",
+      "why": "already holds this value (by exhibits-another-look-s867@bot)",
+      "live": {
+        "value": "College Algebra",
+        "reviewer_email": "exhibits-another-look-s867@bot",
+        "reviewed_at": "2026-12-23T16:21:41.813576+00:00"
+      }
+    },
+    {
+      "course_id": "_UNCLASSIFIED::MATH 111\tCollege Algebra - Industry Certificate",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "state": "written",
+      "why": "already holds this value (by exhibits-another-look-s867@bot)",
+      "live": {
+        "value": "California Community Colleges",
+        "reviewer_email": "exhibits-another-look-s867@bot",
+        "reviewed_at": "2026-12-23T16:21:41.813576+00:00"
+      }
+    },
+    {
+      "course_id": "_UNCLASSIFIED::ADJU 310\tCommunications in Criminal Justice - Industry Certificate",
+      "field": "unified_title_assignment",
+      "value": "Communications in Criminal Justice",
+      "state": "written",
+      "why": "already holds this value (by exhibits-another-look-s867@bot)",
+      "live": {
+        "value": "Communications in Criminal Justice",
+        "reviewer_email": "exhibits-another-look-s867@bot",
+        "reviewed_at": "2026-12-23T16:21:41.813576+00:00"
+      }
+    },
+    {
+      "course_id": "_UNCLASSIFIED::ADJU 310\tCommunications in Criminal Justice - Industry Certificate",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "state": "written",
+      "why": "already holds this value (by exhibits-another-look-s867@bot)",
+      "live": {
+        "value": "California Community Colleges",
+        "reviewer_email": "exhibits-another-look-s867@bot",
+        "reviewed_at": "2026-12-23T16:21:41.813576+00:00"
+      }
+    },
+    {
+      "course_id": "_UNCLASSIFIED::ANSC 228\tDairy Management - Industry Certification",
+      "field": "unified_title_assignment",
+      "value": "Dairy Management",
+      "state": "written",
+      "why": "already holds this value (by exhibits-another-look-s867@bot)",
+      "live": {
+        "value": "Dairy Management",
+        "reviewer_email": "exhibits-another-look-s867@bot",
+        "reviewed_at": "2026-12-23T16:21:41.813576+00:00"
+      }
+    },
+    {
+      "course_id": "_UNCLASSIFIED::ANSC 228\tDairy Management - Industry Certification",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "state": "written",
+      "why": "already holds this value (by exhibits-another-look-s867@bot)",
+      "live": {
+        "value": "California Community Colleges",
+        "reviewer_email": "exhibits-another-look-s867@bot",
+        "reviewed_at": "2026-12-23T16:21:41.813576+00:00"
+      }
+    },
+    {
+      "course_id": "_UNCLASSIFIED::AGM 241\tDiesel Engine Principles - Industry Certification",
+      "field": "unified_title_assignment",
+      "value": "Diesel Engine Principles",
+      "state": "written",
+      "why": "already holds this value (by exhibits-another-look-s867@bot)",
+      "live": {
+        "value": "Diesel Engine Principles",
+        "reviewer_email": "exhibits-another-look-s867@bot",
+        "reviewed_at": "2026-12-23T16:21:41.813576+00:00"
+      }
+    },
+    {
+      "course_id": "_UNCLASSIFIED::AGM 241\tDiesel Engine Principles - Industry Certification",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "state": "written",
+      "why": "already holds this value (by exhibits-another-look-s867@bot)",
+      "live": {
+        "value": "California Community Colleges",
+        "reviewer_email": "exhibits-another-look-s867@bot",
+        "reviewed_at": "2026-12-23T16:21:41.813576+00:00"
+      }
+    }
+  ]
+}
