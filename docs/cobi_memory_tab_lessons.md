@@ -878,3 +878,14 @@ is retire. Both fixes went out as one same-day PR and one republish.
   `execute_sql` rule present, and the LIVE line's own caveat that the one tool still asks per call). The dozen prompts were
   this session's twelve `execute_sql` calls and one `list_projects`; five calls would have done. The ruling sits in
   `docs/reference/approval_prompt_hooks.md` and beside its pointer in `CLAUDE.md`.
+
+## 2026-12-23: Sky 869, the digest, the rulings page and the open rows
+
+- **A public page of an internal table needs a test each row can pass on its own.** Every `cpl_memory` row is marked
+  internal and the repo is public, so the digest had waited since July on a scope. The test that settled it: list a row
+  only when its slug already stands in another committed file. That publishes a pointer to what is already public.
+- **Sweep by kind.** Of 3,069 proposed rows, only questions, risks, opportunities and wishes (99) are written to be
+  answered. Ten of those were settled, most of them months ago, and nothing had marked them. A dated pitfall or fact
+  stays true of its date.
+- **A word-by-word scan of the repo took 88 seconds; handing grep the list of slugs took under 10,** with the same
+  answer plus 17 slugs that stand inside longer names.
