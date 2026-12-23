@@ -243,7 +243,7 @@ properties to preserve:
   xlsx export carries all ~2,355 identities. **No subject-spread gate (Sam,
   2026-12-18):** could-adopt is a clean articulation bridge. If college A
   articulates a course in an M-ID to a credential, every college B teaching any
-  course in that M-ID could adopt it; the card shows the real leverage for every
+  course in that M-ID could adopt it; the card shows the real adoption count for every
   identity. Subject spread stays a plain number on the course, for information
   only, and TOP/CIP stay last-in-line signals that never gate it. The
   outline-based check in `kb/_mid_mapped_readiness.py` (one college split across
