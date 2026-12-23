@@ -1897,7 +1897,7 @@
     "DANC 002A"
    ],
    "found_on": "2026-12-03",
-   "recheck_on": "2026-12-23",
+   "recheck_on": "2026-12-26",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 20,
@@ -1911,7 +1911,7 @@
    ],
    "pillar": "Collect",
    "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
-   "recheck_note": "S821n, 2026-12-16 (the 07:12Z firing): Foothill's new-only reread (49742113829, #4907) asked for the same 20 and each answered HTTP 404 again: APPT 190, APSM 132, APSM 154C, APSM 155B, APSM 159B, APSM 179A, ART 004J, CHLD 91, eight DANC courses, DANC 14, KINS 82, KINS 84 and PHOT 71. The other 64 courses it asked for all answered and loaded. Whether the 2026-27 catalog still lists the 20 is not recorded."
+   "recheck_note": "S866n, 2026-12-23 (the 08:12Z firing): not read again. The sandbox cannot reach catalog.foothill.edu (the session's network settings refuse the host), and the UTC day's one full outline read and one index were used at 06:12Z; Golden West holds Dec 24's read. Outcome not recorded. The 20 codes and their 404s stand as S821n wrote them on Dec 16."
   },
   {
    "area": "exhibits",
@@ -2403,7 +2403,7 @@
     "ESL 612, KINPP 17, PSYCH 41: not named on the public course list"
    ],
    "found_on": "2026-12-04",
-   "recheck_on": "2026-12-23",
+   "recheck_on": "2026-12-30",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 10,
@@ -2417,7 +2417,7 @@
    ],
    "pillar": "Collect",
    "from": "S773n night run, the 08:12Z firing, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))",
-   "recheck_note": "S862n, 2026-12-22 (the 09:12Z firing): not rechecked. Outline work has one writer, S860's wake at 00:07Z Dec 23 (docs/session_862_handoff.md, Next, item 3), which takes this row."
+   "recheck_note": "S866n, 2026-12-23 (the 08:12Z firing): the seven common-numbered codes are read and live under the spaced form. The program records name ANTHC 1001, ANTHC 1001H, ANTHC 1001L, BIOLC 1001, BIOLC 1001L, SOCIC 1000 and SOCIC 1000H; read 47279910629 answered 200 at ANTH C1001, ANTH C1001H, ANTH C1001L, BIOL C1001, BIOL C1001L, SOCI C1000 and SOCI C1000H, and a live SELECT at 08:18Z finds an SLO row and an objective row for each of those seven. Reread 49326428411 still asked for the seven closed-up codes and each answered 404, so the queue counts them missing: the same course-key gap as hunt-courses-palomar-coci-prefix-codes-counted-missing-s866n, and that row's alias should carry them. The other ten (ADN 11AL to PSYCH 41) were not read again: the sandbox cannot reach lbcc-public.courseleaf.com and the UTC day's outline runs were used at 06:12Z."
   },
   {
    "area": "programs",
@@ -2798,7 +2798,7 @@
     "CINE 122, CINE 124 and WKPR600 fold two versions each, so 1,445 courses file as 1,442 rows"
    ],
    "found_on": "2026-12-05",
-   "recheck_on": "2026-12-23",
+   "recheck_on": "2026-12-26",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 2,
@@ -2812,7 +2812,7 @@
    ],
    "pillar": "Collect",
    "from": "S776n night run, the 08:12Z firing, 2026-12-07 (first filed 2026-12-05)",
-   "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing): no run sent. The UTC day's outline slots were used by S841 (Merced's guest read 50444419293, Napa Valley's index 50453950194 and read 50456744835), and Glendale's full guest read is the first outline run of Dec 20 UTC and Coalinga's of Dec 21. Outcome not recorded. The two courses need the reader to file the unread course's code first (a build item), then one new-only guest read of sccollege.elumenapp.com; the first slot after the Coast district's (Dec 23 UTC)."
+   "recheck_note": "S866n, 2026-12-23 (the 08:12Z firing): no run sent. The UTC day's outline runs were used at 06:12Z (Orange Coast's reread, Palomar's index) and Golden West holds Dec 24's read. Outcome not recorded. Still owed first: the guest reader files the unread course's code (a build item), then one new-only guest read."
   },
   {
    "area": "courses",
@@ -5520,7 +5520,7 @@
     "ECON 220 and 221, HIST 120 and 121, ENGL 123, SOCIO 120, PHYS 111: empty, though each is a common transfer course"
    ],
    "found_on": "2026-12-15",
-   "recheck_on": "2026-12-23",
+   "recheck_on": "2026-12-26",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 39,
@@ -5534,7 +5534,7 @@
    ],
    "pillar": "Collect",
    "from": "S812n night run, the 07:12Z firing, 2026-12-15 (docs/session_812_handoff.md, Night run (S812n))",
-   "recheck_note": "S862n, 2026-12-22 (the 09:12Z firing): not rechecked. Outline work has one writer, S860's wake at 00:07Z Dec 23 (docs/session_862_handoff.md, Next, item 3), which takes this row."
+   "recheck_note": "S866n, 2026-12-23 (the 08:12Z firing): not read again. The UTC day's outline runs were used at 06:12Z and Diablo Valley is in Thursday's rotation capture (06:12Z Dec 25), which reads its 2026-27 catalog; compare the 39 codes with that capture's course list. Outcome not recorded."
   },
   {
    "area": "programs",
