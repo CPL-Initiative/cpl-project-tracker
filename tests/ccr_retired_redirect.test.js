@@ -42,5 +42,5 @@ check("the data files kept pages read are still here", ["index", "details", "mem
 
 const failed = results.filter(function (r) { return !r[1]; });
 results.forEach(function (r) { console.log((r[1] ? "ok   " : "FAIL ") + r[0] + (r[1] || !r[2] ? "" : " — " + r[2])); });
-console.log(failed.length ? failed.length + " failed" : "all passed (" + results.length + ")");
+console.log(failed.length ? failed.length + " failed" : results.length + "/" + results.length + " passed");
 process.exit(failed.length ? 1 : 0);
