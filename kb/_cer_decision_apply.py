@@ -55,7 +55,7 @@ Rule 10, enforced here rather than by recall:
     that save. A retire's `because` lands in the receipt beside the row it removed (S638, 2026-11-11).
   - an assignment for a local title no person placed: `over_machine_draft` names the unreviewed machine draft it
     displaces, and it holds unless every kb/unified_titles.json spelling still carries exactly that draft with no
-    reviewer. Insert-only; the fold's supersede lane re-points the title (S638, 2026-11-11).
+    reviewer, or with only the nightly AI-checked stamp (Sam, 2026-12-23). Insert-only; the fold's supersede lane re-points the title (S638, 2026-11-11).
   - a REINSTATE puts back a row an earlier plan retired, exactly as that plan's receipt kept it: `reinstates` names
     each row with `from_receipt` (an applied_*.json under kb/cer_decisions_out/) and its whole before-row (value,
     reviewer_email, reviewed_at, and validated_* when set), and load_plan refuses an entry that differs from the
@@ -89,6 +89,9 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import exhibit_ai_checked  # noqa: E402
 
 TABLE = "kb_curation"
 PREFIX = "_CREDENTIAL_REVIEW::"
@@ -325,8 +328,8 @@ def _same_stamp(guard, live):
 
 
 def machine_draft_state(raw, draft, ut=None):
-    """None while every kb/unified_titles.json spelling of a local title is an unreviewed machine draft holding
-    exactly `draft` (the fold's supersede lane then re-points it on a plain assignment); else why it is held."""
+    """None while every kb/unified_titles.json spelling of a local title is a machine draft (unreviewed, or carrying
+    only the AI-checked stamp) holding exactly `draft` (the fold's supersede lane then re-points it on a plain assignment); else why it is held."""
     if ut is None:
         with open(UT_PATH, encoding="utf-8") as fh:
             ut = json.load(fh)
@@ -335,8 +338,10 @@ def machine_draft_state(raw, draft, ut=None):
         return "no kb/unified_titles.json entry holds %r" % raw
     for k in spell:
         e = ut[k]
-        if (e.get("reviewed_by") or "") or e.get("classified_by") == CURATOR:
-            return "%r is a person's classification (%s), not a machine draft" % (k, e.get("reviewed_by") or CURATOR)
+        if exhibit_ai_checked.is_ai_checked(e):
+            pass  # the nightly stamp is a machine's mark, and the fold lets this newer row re-point it (Sam, 2026-12-23)
+        elif (e.get("reviewed_by") or "") or e.get("classified_by") == CURATOR:
+            return "%r is already placed (by %s), not a machine draft" % (k, e.get("reviewed_by") or CURATOR)
         if (e.get("unified_title") or "") != draft:
             return "%r holds %r, not the draft %r the plan names" % (k, e.get("unified_title"), draft)
     return None

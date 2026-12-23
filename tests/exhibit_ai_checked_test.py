@@ -9,8 +9,9 @@ Pinned:
   2. THE STAMP AND ITS RECEIPT. reviewed_at, reviewed_by (the cohort) and review_kind land together; the receipt names
      every title with its before-values; a second night changes nothing and writes no receipt.
   3. HUMAN OVERRIDE. A person's same-title save takes the stamp over (full credit); a person's different-title save
-     re-points the entry through the fold's supersede lane; a cohort's save never displaces it; a person's own
-     review still stands as a conflict.
+     re-points the entry through the fold's supersede lane; a cohort's save displaces it only when newer than
+     the stamp (Sam, 2026-12-23), and never displaces a person's save or an earlier cohort's; a person's own review
+     still stands as a conflict.
   4. UNDO. --undo unstamps exactly the AI-checked titles, keeps every other stamp, and holds the nightly.
   5. THE MEASURE. The Commons Exhibit row's pair counts an AI-checked stamp at the one weight kb/_row_audit.py reads
      (0.75 by default), and its facts keep the stamped count, the AI-checked count and the weight.
@@ -151,8 +152,17 @@ try:
     check("the fold: a person's different title supersedes an AI-checked stamp (human override)",
           [r["raw"] for r in sup] == ["Serv Safe"] and not con, (sup, con))
     c, sk, sup, rev, st, con = fu.classify({"Serv Safe": bot_row}, ref)
-    check("the fold: a cohort's different title never supersedes it", not sup and [r["raw"] for r in con + st] == ["Serv Safe"],
-          (sup, con, st))
+    check("the fold: a cohort's title newer than the stamp supersedes it (Sam, 2026-12-23)",
+          [r["raw"] for r in sup] == ["Serv Safe"] and not con and not st, (sup, con, st))
+    for at in ("2026-07-07T10:00:00+00:00", "2026-12-16T23:59:59+00:00", None):
+        c, sk, sup, rev, st, con = fu.classify({"Serv Safe": dict(bot_row, reviewed_at=at)}, ref)
+        check("the fold: a cohort's title older than the stamp is stale (%s)" % at,
+              not sup and [r["raw"] for r in st] == ["Serv Safe"], (sup, con, st))
+    for who in (PERSON, "cer-clep-fold-skyteaberry@bot"):
+        c, sk, sup, rev, st, con = fu.classify({"Serv Safe": bot_row}, {"Serv Safe": may(
+            "ServSafe Food Protection Manager", 0.9, reviewed_at="2026-10-31", reviewed_by=who)})
+        check("the fold: a newer cohort title never supersedes a title saved by %s" % who,
+              not sup and [r["raw"] for r in con] == ["Serv Safe"], (sup, con, st))
     c, sk, sup, rev, st, con = fu.classify({"Mine": dict(person_row, unified_title="Other")}, ref)
     check("the fold: a person's own review still stands as a conflict", not sup and [r["raw"] for r in con] == ["Mine"], (sup, con))
 

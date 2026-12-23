@@ -47,6 +47,9 @@ orphaned by a supersede (no raw maps to them anymore, record unreviewed) are
 pruned. A target credential record that is unreviewed-machine with a NULL
 issuer gains the assignment's issuer (stamped curator).
 
+An AI-CHECKED stamp (kb/exhibit_ai_checked.py, ruling D13) is a machine's mark, so it gives way too: to any
+person's save, and to a cohort's row newer than the stamp (Sam, 2026-12-23). An older cohort row is stale.
+
 A HOLD IS PER ASSIGNMENT (Sam, Open Asks Sheet 94 card 1, 2026-10-18: "apply").
 Until then the fold applied nothing while any assignment conflicted (V1 was
 all-or-nothing): 18 conflicts held 176 clean assignments from 2026-07-08 to
@@ -117,11 +120,17 @@ def _machine_unreviewed(entry):
     return not (entry.get("reviewed_by") or "") and entry.get("classified_by") != CLASSIFIED_BY
 
 
-def _draft_against(entry, reviewer):
-    """A classification this assignment may supersede: an unreviewed machine draft, or, against a person's save, a
-    title carrying only the nightly AI-checked stamp (ruling D13: human override)."""
-    person = bool((reviewer or "").strip()) and not (reviewer or "").strip().lower().endswith("@bot")
-    return _machine_unreviewed(entry) or (person and exhibit_ai_checked.is_ai_checked(entry))
+def _draft_against(entry, rec):
+    """A classification this assignment may supersede: an unreviewed machine draft, or a title carrying only the
+    nightly AI-checked stamp. A person's save beats that stamp whenever it was made (ruling D13: human override); a
+    cohort's row beats it only when it is NEWER than the stamp (Sam, 2026-12-23: "We shouldn't have a rule that only a
+    person can save."). The date is what keeps the July CLEP preseed rows from undoing the later CLEP fold's titles
+    if the rule ever widens. A person's own save, and an earlier cohort's fold, still stand."""
+    if _machine_unreviewed(entry):
+        return True
+    if not exhibit_ai_checked.is_ai_checked(entry):
+        return False
+    return exhibit_ai_checked.is_person(rec["reviewed_by"]) or (rec["reviewed_at"] or "") > _entry_ts(entry)
 
 
 def _spellings_of(raw, ut):
@@ -171,11 +180,11 @@ def classify(assignments, ut, now=None, retired=frozenset()):
             clean.append(rec)
         elif not disagreeing:
             skip.append({**rec, "why": "already classified to the same target"})
-        elif all(_draft_against(ut[s], rec["reviewed_by"]) for s in disagreeing):
+        elif all(_draft_against(ut[s], rec) for s in disagreeing):
             supersede.append({**rec, "spellings": spellings, "disagreeing": disagreeing,
                               "displaced": sorted({ut[s].get("unified_title") or "" for s in disagreeing})})
         else:
-            held = [(s, ut[s]) for s in disagreeing if not _draft_against(ut[s], rec["reviewed_by"])]
+            held = [(s, ut[s]) for s in disagreeing if not _draft_against(ut[s], rec)]
             newest = max(_entry_ts(e) for _, e in held)
             sup = now((a.get("supersedes") or "").strip())
             # Only a person revises a person's title: a machine row naming `supersedes` never brings a title back
@@ -501,7 +510,8 @@ def main():
             old = ut[s]
             e = new_entry(r)
             e["source_exhibit_ids"] = old.get("source_exhibit_ids")
-            e["_notes"] = (f"Curator triage superseded the unreviewed machine "
+            kind = "AI-checked" if exhibit_ai_checked.is_ai_checked(old) else "unreviewed"
+            e["_notes"] = (f"Curator triage superseded the {kind} machine "
                            f"classification {old.get('unified_title')!r} "
                            f"(conf {old.get('confidence_title')}).")
             ut[s] = e

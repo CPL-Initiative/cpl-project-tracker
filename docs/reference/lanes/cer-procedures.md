@@ -28,7 +28,9 @@ reviewed, under `exhibit-ai-checked-d13@bot` with `review_kind: ai_checked`; rep
 (`kb/status/confidence_settings.json`, 0.75); `facts.stamped` still counts every stamp. 1,130 May titles at 0.9+ had no
 stamp on 2026-12-17; 57 have left MAP, leaving the ruling's 1,073; 9 of those carry a person's saved assignment and are
 not stamped (person-settled wins), so the first night stamps 1,064. **Override:** a person's same-title save takes the
-stamp over; a different title re-points it through the fold's supersede lane; a cohort's save never displaces it.
+stamp over; a different title re-points it through the fold's supersede lane; a cohort's row does too when it is newer than
+the stamp (Sam, 2026-12-23: *"We shouldn't have a rule that only a person can save."*). A person's save and an earlier
+cohort's save still stand.
 **Undo:** `python3 kb/exhibit_ai_checked.py --undo` unstamps them all and writes `kb/exhibit_ai_checked_hold.json`,
 which holds the nightly until a PR removes it. Tests: `tests/exhibit_ai_checked_test.py`.
 
