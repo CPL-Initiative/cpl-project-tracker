@@ -2014,6 +2014,77 @@
    "who": "Sam",
    "words": "Y all",
    "source": "Sam, Dec 23 morning brief, items 100 to 104, approved as proposed"
+  },
+  {
+   "mid": "INDT M1091",
+   "title": "Gender, Race, Sexuality and the Law",
+   "ruling": "move",
+   "to": "Women’s Studies",
+   "secondary": [
+    "Political Science"
+   ],
+   "date": "2026-12-23",
+   "at": "2026-12-23T08:40:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S867, items 105 to 109, approved as proposed"
+  },
+  {
+   "mid": "ITIS M1552",
+   "title": "Drone and Autonomous Device Coordination and Behavior",
+   "ruling": "move",
+   "to": "Uncrewed Aircraft System (UAS) Technology",
+   "secondary": [
+    "Computer Information Systems"
+   ],
+   "note": "Holds four separate Fullerton courses (CIS 261, 361, 461, 462); look at whether these are one course before the re-mint",
+   "date": "2026-12-23",
+   "at": "2026-12-23T08:40:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S867, items 105 to 109, approved as proposed"
+  },
+  {
+   "mid": "MGMT M1003",
+   "title": "Fuel Your Body for Success: The Link Between Food, Quality Sleep, and Success",
+   "ruling": "move",
+   "to": "Nutritional Science/Dietetics",
+   "secondary": [
+    "Health"
+   ],
+   "date": "2026-12-23",
+   "at": "2026-12-23T08:40:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S867, items 105 to 109, approved as proposed"
+  },
+  {
+   "mid": "BIOL M9005",
+   "title": "Beekeeping Basics and Bee Products",
+   "ruling": "move",
+   "to": "Agricultural Production",
+   "secondary": [
+    "Agriculture"
+   ],
+   "date": "2026-12-23",
+   "at": "2026-12-23T08:40:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S867, items 105 to 109, approved as proposed"
+  },
+  {
+   "mid": "COUN M9016",
+   "title": "Comm with Deaf",
+   "ruling": "move",
+   "to": "Sign Language, American",
+   "secondary": [
+    "Deaf and Hearing Impaired: Disabled Students Programs and Services"
+   ],
+   "date": "2026-12-23",
+   "at": "2026-12-23T08:40:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S867, items 105 to 109, approved as proposed"
   }
  ]
 }
