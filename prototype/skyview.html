@@ -604,6 +604,8 @@ details.u-views:not([open]) .u-views-menu{display:none}   /* the flat list in th
    sized off that height, so padding here would push the legend off a phone.
    Inline-flex + min-height rather than vertical padding does it. */
 .u-ro-line .linkish{min-height:24px;display:inline-flex;align-items:center}
+.u-hint .linkish{min-height:24px;display:inline-flex;align-items:center}
+.u-top #u-undo[hidden]{display:none}
 .u-ro-line button[disabled]{opacity:.6;cursor:default}
 /* The sign-in host sits INSIDE #u-full so browser full screen still paints it.
    Absolute so it cannot change the band's height and re-size the canvas under
@@ -3023,7 +3025,73 @@ function resetPanelScroll(){
  * move an item or reposition the focus — when zoom, I couldn't see how to move
  * the screen to keep the subject in view"). "move" carries a course or a
  * subject; "pan" moves the view whatever is under the pointer. */
-var mode="move";
+/* ⭐ IT OPENS ON PAN (Sam, 2026-12-23: "often when I mean to reposition I end up
+ * grabbing a course and dragging it somewhere unintended and there's no easy way
+ * to let go or undo"). Repositioning is what a drag is for most of the time, so
+ * carrying a course is the mode a curator chooses. The choice holds for the visit. */
+var mode="pan";
+/* ── let go, and undo (Sam, 2026-12-23) ─────────────────────────────────────
+ * LET GO: Esc ends a carry from anywhere on the page, and the course is where it
+ * was before it was picked up. UNDO: every drop that changed something on this
+ * page leaves one step here (a course left on open ground, a course staged, a
+ * discipline pulled aside), and Undo or Ctrl+Z takes the last one back exactly:
+ * the course's earlier resting place and its earlier staged target included. It
+ * never touches a saved row: Save and Put back drop the steps they settle. */
+var undos=[], UNDO_MAX=50;
+function undoCourse(cn, code, words){
+  return {cn:cn, code:code, words:words, park:parkedMem[cn]||null, to:(cn in movedTo)?movedTo[cn]:null, rec:stagedMoveOf(cn)};
+}
+/* A step belongs to the map it was made on: the CPL map never undoes a course. */
+function lastUndo(){ for(var i=undos.length-1;i>=0;i--) if(undos[i].uni===universe) return i; return -1; }
+function pushUndo(u){ u.uni=universe; undos.push(u); if(undos.length>UNDO_MAX) undos.shift(); paintUndo(); }
+function dropUndo(test){ undos=undos.filter(function(u){ return !test(u); }); paintUndo(); }
+function paintUndo(){
+  var b=document.getElementById("u-undo"), u=undos[lastUndo()]; if(!b) return;
+  b.hidden=!u;
+  b.title=u ? "Undo: "+u.words+" (Ctrl+Z)" : "";
+}
+/* The one word that sits in the hint, where the reader is told what a drop did. */
+function undoWord(){ return ' <button class="linkish" type="button" data-u-undo="1">Undo</button>'; }
+function undoLast(){
+  if(drag && drag.kind==="course") return letGo();
+  var at=lastUndo(), u=undos[at]; if(!u) return false;
+  undos.splice(at,1);
+  if(u.isl){ u.isl.dx=u.dx; u.isl.dy=u.dy; }
+  else {
+    if(u.park) parkedMem[u.cn]=u.park; else parkClear(u.cn);
+    moves=moves.filter(function(m){ return m.cn!==u.cn; });
+    if(u.rec) moves.push(u.rec);
+    if(u.to!=null) movedTo[u.cn]=u.to; else delete movedTo[u.cn];
+    drawWrites(); if(selNode) renderNode();
+  }
+  setHint("Undone: "+esc(u.words)+"."+(lastUndo()>=0?undoWord()+" the one before it.":""));
+  paintUndo(); draw();
+  return true;
+}
+function letGo(){
+  if(!drag || drag.kind!=="course") return false;
+  var code=drag.code; drag=null;
+  setHint("Let go of <strong>"+esc(code)+"</strong> \u2014 it is where it was, and nothing moved.");
+  if(selNode) renderNode();
+  draw(); return true;
+}
+/* One listener for the page: Esc must reach a carry begun from the panel's Drag…
+ * button, whose focus is in the panel, so the canvas's own Esc never saw it. It
+ * runs first (capture) so an open menu does not take the key from the carry. */
+function undoKeys(e){
+  var c=document.getElementById("u-cvs"); if(!c) return;
+  if(e.key==="Escape" && letGo()){ e.preventDefault(); e.stopPropagation(); return; }
+  if((e.ctrlKey||e.metaKey) && !e.shiftKey && !e.altKey && String(e.key).toLowerCase()==="z"){
+    var t=e.target, tag=t&&t.tagName;
+    if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||(t&&t.isContentEditable)) return;   // the text's own undo
+    if(undoLast()){ e.preventDefault(); e.stopPropagation(); }
+  }
+}
+document.addEventListener("keydown", undoKeys, true);
+document.addEventListener("click", function(e){
+  var t=e.target; if(t && t.closest && t.closest("[data-u-undo]")){ e.preventDefault(); undoLast(); }
+});
+window.__ccrUndo=undoLast; window.__ccrLetGo=letGo;
 /* SkyView ALONE is the default (Sam, 2026-09-05: "The full screen SkyView …
  * I would like to henceforth refer to as SkyView"): body.u-solo paints the map
  * section and nothing else. `solo` is module memory so a bare __ccrUniverse()
@@ -3147,6 +3215,20 @@ var memberPts=[];
  * course is actually staged somewhere (applyMove) or put back (unstageMove) —
  * parking is a resting place, never a record of anything. */
 var parkedMem={};
+/* A STAND-ALONE STAYS WHERE IT WAS LEFT TOO (Sam's 2026-09-09 ruling, found
+ * 2026-12-23). Its course is the dot itself, never a square on a ring, so
+ * drawMembers never drew the resting place and the dot went home while the hint
+ * said "left where you dropped it". Every reader of a dot's place asks nodeXY. */
+var parkNodes=null;
+function refreshParks(){
+  parkNodes=null;
+  for(var cn in parkedMem){ if(cn in movedTo) continue; var id=originOf(cn); if(id) (parkNodes=parkNodes||{})[id]=parkedMem[cn]; }
+}
+function parkedNode(nd){ return (parkNodes && nd.a && parkNodes[nd.i])||null; }
+function nodeXY(nd, isl){
+  var q=parkedNode(nd);
+  return q ? w2s(q.wx, q.wy, q.isl) : w2s(nd.x+(isl.dx||0), nd.y+(isl.dy||0), isl);
+}
 function parkClear(cn){ if(cn in parkedMem){ delete parkedMem[cn]; return true; } return false; }
 /* The pale discs of the open identities — reserved ground for label placement. */
 var discBoxes=[];            // the member squares drawn this frame — {x,y,m,nd,isl} — for hit-testing
@@ -3178,8 +3260,10 @@ var NODE_ZOOM=0.20;
  * 318px -> 101px. */
 /* 7,000%: Sam, 2026-09-05, at the end of the session — "need to be able to zoom
  * to 7k — needed when working on a single course". The taper below keeps a dot
- * a dot up there; the positions keep spreading. */
-var K_MIN=0.03, K_MAX=70, RAD_KNEE=4;
+ * a dot up there; the positions keep spreading.
+ * 28,000%: Sam, 2026-12-23: "it doesn't zoom in quite enough before maxing out."
+ * Four times closer on all three projections (SKY_HALF_MIN, GLOBE_DIST_MIN). */
+var K_MIN=0.03, K_MAX=280, RAD_KNEE=4;
 /* What a search result flies to, read straight off the zoom readout
  * (view.k * 100 is the percentage the corner shows). Sam, 2026-09-04. */
 var COURSE_ZOOM=10, SUBJECT_ZOOM=1.5;
@@ -3490,7 +3574,7 @@ function bindCpl(j){ CPL=j; cplState="ok"; cplIslCache=null; cplIndexCache=null;
  * goes-in.html) and he answered yes to all eight. What this block builds:
  *
  *   sky    the reader stands at the center and looks out — the night sky
- *          through a window (a stereographic projection, 4° to 240° across,
+ *          through a window (a stereographic projection, 1° to 240° across,
  *          so a round island stays round wherever it sits). THE VIEW THAT OPENS.
  *   globe  the sphere seen from outside, at a distance you choose (an
  *          orthographic view; the far half is behind the body).
@@ -3541,7 +3625,7 @@ var SKY_URL = window.CPL_SKYVIEW_SKY_URL || "ccr_sky.json";
  * is a step wider with a real margin, so nothing winks out mid-turn. */
 var OPEN_HALF=Math.PI*94/180;                                            // 188° across, measured at 1440px
 var sph={yaw:0, pitch:0.15, half:OPEN_HALF, dist:3.0, spin:0};   // where you look, how wide, how far, how far it has turned
-var SKY_HALF_MIN=Math.PI*2/180, SKY_HALF_MAX=Math.PI*120/180;            // 4° to 240° across
+var SKY_HALF_MIN=Math.PI*0.5/180, SKY_HALF_MAX=Math.PI*120/180;          // 1° to 240° across
 /* ⭐ ON A PHONE THE OPENING HOLDS THE DESKTOP'S SCALE, NOT ITS ANGLE (Sam's
  * ruling "narrow", 2026-09-22; measured S301, 2026-09-29, on the served page).
  * The stereographic scale is proportional to the canvas's width, so 188° across
@@ -3567,7 +3651,7 @@ function openingHalf(){
   var w=Math.min(cw(), window.innerWidth);
   return Math.max(SKY_HALF_MIN, Math.min(OPEN_HALF, 2*Math.atan(Math.tan(OPEN_HALF/2)*w/OPEN_REF_W)));
 }
-var GLOBE_DIST_MIN=0.15, GLOBE_DIST_MAX=6;
+var GLOBE_DIST_MIN=0.0375, GLOBE_DIST_MAX=6;
 // Radians per second. Sam, 2026-09-09: "Slow the rotation". 0.045 turned the
 // sky in ~140 s, which reads as motion you watch rather than drift you stop
 // noticing — and this is a canvas you stare at while curating. 0.018 is one
@@ -4143,8 +4227,8 @@ function paintProj(){
 }
 function paintZoomRead(){
   var z=document.getElementById("u-zoom"); if(!z) return;
-  if(proj==="sky"){ z.textContent=Math.round(sph.half*2*180/Math.PI)+"\u00b0 across"; z.title="How much of the sky the window holds, across"; }
-  else if(proj==="globe"){ z.textContent=(Math.round(sph.dist*10)/10).toFixed(1)+" R"; z.title="Your distance from the globe, in globe radii"; }
+  if(proj==="sky"){ var deg=sph.half*2*180/Math.PI; z.textContent=(deg<9.95 ? String(Math.round(deg*10)/10) : Math.round(deg))+"\u00b0 across"; z.title="How much of the sky the window holds, across"; }
+  else if(proj==="globe"){ z.textContent=sph.dist.toFixed(sph.dist<0.995?2:1)+" R"; z.title="Your distance from the globe, in globe radii"; }
   else { z.textContent=Math.round(view.k*100)+"%"; z.title="The current magnification"; }
 }
 function setProj(p, quiet){
@@ -5470,6 +5554,7 @@ function unstageMove(cn){
   }
   if(saved[cn]) movedTo[cn]=saved[cn].to; else delete movedTo[cn];
   moves=moves.filter(function(m){ return m.cn!==cn; });
+  dropUndo(function(u){ return u.cn===cn; });
   setHint("Put back <strong>"+esc(mv?mv.code:cn)+"</strong> \u2014 nothing is staged for it now."+
           (moves.length?" "+moves.length+" move"+(moves.length===1?"":"s")+" still staged.":""));
   drawWrites(); if(selNode) renderNode(); draw();
@@ -5636,6 +5721,7 @@ function draw(){
 }
 function drawFrame(){
   var W=cw(), H=ch();
+  refreshParks();
   ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.clearRect(0,0,W,H);
   pal=readPal();
@@ -5769,8 +5855,8 @@ function drawFrame(){
           if(!nd.a||!nd.o) return;
           if(focus && focus[nd.i] && focus[nd.o]) return;   // a lit tie, drawn below
           var par=nodeById(nd.o); if(!par) return;
-          var p=w2s(nd.x+(isl.dx||0), nd.y+(isl.dy||0), isl);
-          var q=w2s(par.nd.x+(par.isl.dx||0), par.nd.y+(par.isl.dy||0), par.isl);
+          var p=nodeXY(nd, isl);
+          var q=nodeXY(par.nd, par.isl);
           if(!p||!q) return;
           ctx.moveTo(p[0],p[1]); ctx.lineTo(q[0],q[1]);
         });
@@ -5781,8 +5867,8 @@ function drawFrame(){
           isl.p.forEach(function(nd){
             if(!nd.a||!nd.o||!(focus[nd.i]&&focus[nd.o])) return;
             var par=nodeById(nd.o); if(!par) return;
-            var p=w2s(nd.x+(isl.dx||0), nd.y+(isl.dy||0), isl);
-            var q=w2s(par.nd.x+(par.isl.dx||0), par.nd.y+(par.isl.dy||0), par.isl);
+            var p=nodeXY(nd, isl);
+            var q=nodeXY(par.nd, par.isl);
             if(!p||!q) return;
             ctx.moveTo(p[0],p[1]); ctx.lineTo(q[0],q[1]);
           });
@@ -5797,7 +5883,7 @@ function drawFrame(){
         var rad=nodeRad(nd, k), dr=dotRad(nd, rad);
         var dimmed = !!(focus && !focus[nd.i]) || colFade(nd) || (colIso() && !colHit(nd) && colDropGhost(nd));   // outside the clicked neighborhood, or not the chosen colleges'
         var tw=twOn ? twinkleOf(nd) : 1;
-        if(fast && !(lit && nd.ar>0) && !hitSet[nd.i] && nd!==selNode && !colRing(nd) && !(isNC(nd) && dr>1.8) &&
+        if(fast && !parkedNode(nd) && !(lit && nd.ar>0) && !hitSet[nd.i] && nd!==selNode && !colRing(nd) && !(isNC(nd) && dr>1.8) &&
            !(emitsLight(nd) && dr>=2.2 && !dimmed) && !(nd.a && emptied(nd))){
           var ddx=nd.x-ox, ddy=nd.y-oy;
           var sx=S.px+ddx*S.ex[0]+ddy*S.ey[0], sy=S.py+ddx*S.ex[1]+ddy*S.ey[1];
@@ -5823,7 +5909,7 @@ function drawFrame(){
                    sx, sy, dr);
           return;
         }
-        var p=w2s(nd.x+(isl.dx||0), nd.y+(isl.dy||0), isl);
+        var p=nodeXY(nd, isl); if(!p) return;
         if(dimmed || tw<1){ ctx.save(); ctx.globalAlpha=ctx.globalAlpha*(dimmed?DIM_ALPHA:1)*tw; }
         var s=sysPal(nd);
         // Membership emits light; a loner reflects it (see emitsLight).
@@ -5934,7 +6020,7 @@ function drawFrame(){
     // The identity the release would write to, ringed on the map and named in
     // the label — so "nothing happened" can be seen coming rather than reported.
     if(drag.over && drag.overIsl){
-      var dp=w2s(drag.over.x+(drag.overIsl.dx||0), drag.over.y+(drag.overIsl.dy||0), drag.overIsl);
+      var dp=nodeXY(drag.over, drag.overIsl);
       if(dp){
         /* ⭐ THE MERGE READS AS A LINE BETWEEN TWO THINGS, NOT AS TWO MARKS THAT
          * HAPPEN TO BE LIT (Sam, 2026-09-10: "the connecting line should be more
@@ -6548,6 +6634,15 @@ function placeNodeLabels(queue, boxes){
  * a CIRCLE on the map" — so that is what a drop is allowed to land on. */
 function pick(px,py,forDrop){
   var best=null;
+  refreshParks();
+  /* A dot left outside its own discipline's circle is still a dot to pick up;
+   * the walk below only looks inside the circle the pointer is in. */
+  if(parkNodes && !forDrop) for(var pid in parkNodes){
+    var ph=nodeById(pid); if(!ph || !ph.nd.a || !creditShown(ph.nd)) continue;
+    var pks=islScale(ph.isl); if(!(pks>0) || !nodesOnScreen(ph.isl,pks) || (!islandPass(ph.isl) && !colGhostIsl(ph.isl))) continue;
+    var pp=nodeXY(ph.nd, ph.isl);
+    if(pp && Math.hypot(px-pp[0],py-pp[1])<=Math.max(3.2,nodeRad(ph.nd,pks))+3) return {isl:ph.isl, nd:ph.nd};
+  }
   for(var i=U.islands.length-1;i>=0;i--){
     var isl=U.islands[i];
     var c=islCenter(isl); if(!c) continue;
@@ -6571,8 +6666,9 @@ function pick(px,py,forDrop){
        * reading. Reading is unchanged. */
       var dIn=null, dInD=1e9, dNear=null, dNearD=1e9, dSat=null, dSatD=1e9;
       for(var j=0;j<isl.p.length;j++){
-        var nd=isl.p[j], p=w2s(nd.x+(isl.dx||0), nd.y+(isl.dy||0), isl);
+        var nd=isl.p[j], p=nodeXY(nd, isl);
         if(!creditShown(nd)) continue;
+        if(!p) continue;
         var rad=Math.max(3.2,nodeRad(nd, kk));
         var d=Math.hypot(px-p[0],py-p[1]);
         if(d<=rad+3 && d<fd){ found=nd; fd=d; inside=d<=rad; }
@@ -6768,9 +6864,10 @@ window.__ccrUniverse = function(opts){
             '<button class="btn mode" type="button" id="u-rotate" aria-pressed="false" title="Turn the sky slowly on its own; it stops at your first touch">Rotate</button>'+
           '</span>'+
           '<span class="u-modes" role="group" aria-label="What a drag does">'+
-            '<button class="btn mode" type="button" id="u-mode-pan" aria-pressed="false">Pan</button>'+
-            '<button class="btn mode" type="button" id="u-mode-move" aria-pressed="true">Move</button>'+
+            '<button class="btn mode" type="button" id="u-mode-pan" aria-pressed="'+(mode==="pan")+'" title="A drag moves the view and never picks a course up">Pan</button>'+
+            '<button class="btn mode" type="button" id="u-mode-move" aria-pressed="'+(mode==="move")+'" title="A drag carries the course under it; Esc lets go">Move</button>'+
           '</span>'+
+          '<button class="btn mode" type="button" id="u-undo" hidden>Undo</button>'+
           '<span class="u-zgroup" role="group" aria-label="Zoom">'+
             '<button class="u-ico" type="button" id="u-out" aria-label="Zoom out" title="Zoom out">\u2212</button>'+
             '<b class="u-zread" id="u-zoom" title="The current magnification">12%</b>'+
@@ -6886,15 +6983,14 @@ window.__ccrUniverse = function(opts){
          * still while a course is carried. */
         '<div class="u-hint" id="u-hint">Hover for a quick look; click a discipline or a course for details. '+
           (sphereOn()
-            ? '<strong>Move</strong>: drag a stand-alone course or a college course onto the identity it belongs to '+
-              '\u2014 the sky holds still while you carry one; drag the sky itself to turn it. <strong>Pan</strong>: drag '+
-              'anywhere to turn the sky. Scroll to zoom; the buttons zoom on what you searched for or selected. '+
+            ? '<strong>Pan</strong>: drag anywhere to turn the sky. <strong>Move</strong>: drag a stand-alone course or a '+
+              'college course onto the identity it belongs to; <kbd>Esc</kbd> lets go and Undo takes a drop back. Scroll to zoom; the buttons zoom on what you searched for or selected. '+
               'The sky turns on its own until you touch it; <strong>Rotate</strong> starts it again. '+
               'From the keyboard: <kbd>Tab</kbd> steps through disciplines, <kbd>Enter</kbd> goes into one, '+
               '<kbd>Esc</kbd> comes back out, arrows turn the sky.'
-            : '<strong>Move</strong>: drag a stand-alone course or a college course onto the identity it belongs to, '+
-              'drag a discipline to pull it next to another, drag the background to pan. <strong>Pan</strong>: drag '+
-              'anywhere to move the view. Scroll to zoom; the buttons zoom on what you searched for or selected. '+
+            : '<strong>Pan</strong>: drag anywhere to move the view. <strong>Move</strong>: drag a stand-alone course or a '+
+              'college course onto the identity it belongs to, or a discipline to pull it next to another; '+
+              '<kbd>Esc</kbd> lets go and Undo takes a drop back. Scroll to zoom; the buttons zoom on what you searched for or selected. '+
               'From the keyboard: <kbd>Tab</kbd> steps through disciplines, <kbd>Enter</kbd> goes into one, '+
               '<kbd>Esc</kbd> comes back out, arrows pan.')+'</div>'+
       '</div>'+
@@ -8005,7 +8101,7 @@ window.__ccrUniverseState = function(){
           tokens:tokens.map(function(t){ return t.label; }),
           show:(function(){ var o={}; showKeys().forEach(function(k){ o[k]=!!show[k]; }); return o; })(),   // this universe's switches
           winState:winState(), legendOpen:legendOpen, hostDocked:hostDocked, dark:dark,
-          carrying:(drag&&drag.kind==="course")?drag.code:null,
+          carrying:(drag&&drag.kind==="course")?drag.code:null, undos:undos.map(function(u){ return u.words; }),
           // Where the release would write. A ring painted on a canvas cannot be
           // asked about, and this is the thing that tells a curator a drop will
           // land at all — the state Sam had no reading of when he reported the
@@ -8180,12 +8276,15 @@ function wire(){
           ? "<strong>Pan</strong>: drag to turn the sky; scroll to zoom; a click still selects. Switch to <strong>Move</strong> to carry a course."
           : "<strong>Pan</strong>: drag anywhere to move the view; a click still selects. Switch to <strong>Move</strong> to carry a course.")
       : (sphereOn()
-          ? "<strong>Move</strong>: drag a stand-alone course or a college course onto the identity it belongs to \u2014 the sky holds still while you carry one; drag the sky itself to turn it."
-          : "<strong>Move</strong>: drag a stand-alone course or a college course onto the identity it belongs to; drag a discipline to pull it next to another; drag the background to pan."));
+          ? "<strong>Move</strong>: drag a stand-alone course or a college course onto the identity it belongs to \u2014 the sky holds still while you carry one; drag the sky itself to turn it. <kbd>Esc</kbd> lets go."
+          : "<strong>Move</strong>: drag a stand-alone course or a college course onto the identity it belongs to; drag a discipline to pull it next to another; drag the background to pan. <kbd>Esc</kbd> lets go."));
   }
   var mpan=document.getElementById("u-mode-pan"), mmove=document.getElementById("u-mode-move");
   if(mpan) mpan.onclick=function(){ setMode("pan"); };
   if(mmove) mmove.onclick=function(){ setMode("move"); };
+  cvs.style.cursor = mode==="pan"?"grab":"default";
+  var ub=document.getElementById("u-undo"); if(ub) ub.onclick=function(){ undoLast(); };
+  paintUndo();
   window.__ccrSetMode=setMode;
   /* ── the CPL face and the light ───────────────────────────────────────── */
   var fc=document.getElementById("u-face-courses"), fp=document.getElementById("u-face-cpl"), lb=document.getElementById("u-lit");
@@ -8542,7 +8641,7 @@ function wire(){
         var mem=drag.mem, mgate=canMove(mem.cn);
         if(!mgate.ok){ setHint(sharedKeyReason(mem.cn, mem.n, mgate.others)); drag={kind:"pan", x0:px, y0:py, vx:view.x, vy:view.y, moved:true}; return; }
         drag={kind:"course", cn:mem.cn, d:mem.d, code:mem.n, college:mem.c, px:px, py:py, sx:drag.x0, sy:drag.y0, fromNode:drag.nd, fromIsl:drag.isl};
-        setHint("Carrying <strong>"+esc(mem.n)+"</strong> ("+esc(mem.c)+") — drop it on the identity it belongs to.");
+        setHint("Carrying <strong>"+esc(mem.n)+"</strong> ("+esc(mem.c)+") — drop it on the identity it belongs to, or press <kbd>Esc</kbd> to let go.");
         draw();
       }
     } else if(drag.kind==="island"){
@@ -8575,7 +8674,7 @@ function wire(){
             var gate=canMove(m.cn);
             if(!gate.ok){ setHint(sharedKeyReason(m.cn, m.n, gate.others)); drag={kind:"pan", x0:px, y0:py, vx:view.x, vy:view.y}; return; }
             drag={kind:"course", cn:m.cn, d:m.d, code:m.n, college:m.c, px:px, py:py, sx:drag.x0, sy:drag.y0, fromNode:drag.nd, fromIsl:drag.isl};
-            setHint("Carrying <strong>"+esc(m.n)+"</strong> ("+esc(m.c)+") — drop it on the identity it belongs to.");
+            setHint("Carrying <strong>"+esc(m.n)+"</strong> ("+esc(m.c)+") — drop it on the identity it belongs to, or press <kbd>Esc</kbd> to let go.");
             draw();
           }
         }
@@ -8642,9 +8741,10 @@ function wire(){
         var pisl=(hit&&hit.isl)||drag.fromIsl||null;
         var w=s2w(px, py, pisl);
         if(w){
+          pushUndo(undoCourse(drag.cn, drag.code, drag.code+" left on open ground"));
           parkedMem[drag.cn]={wx:w[0], wy:w[1], isl:pisl};
-          setHint("<strong>"+esc(drag.code)+"</strong> left where you dropped it — nothing merged. "+
-                  "Drag it onto an identity to merge it, or open it and press Put back.");
+          setHint("<strong>"+esc(drag.code)+"</strong> left where you dropped it — nothing merged."+undoWord()+
+                  ", or drag it onto an identity to merge it.");
         } else {
           setHint("Dropped on empty space — nothing moved.");
         }
@@ -8659,6 +8759,10 @@ function wire(){
     }
     else if(drag && drag.kind==="member" && !drag.moved){ selNode=drag.nd; selIsl=drag.isl; memFilter=drag.mem.n; showNode(drag.nd, drag.isl, true); }
     else if(drag && drag.kind==="node" && !drag.moved){ selNode=drag.nd; selIsl=drag.isl; showNode(drag.nd, drag.isl); }
+    else if(drag && drag.kind==="island" && drag.moved){
+      pushUndo({isl:drag.isl, dx:drag.ox, dy:drag.oy, words:drag.isl.d+" pulled aside"});
+      setHint("<strong>"+esc(drag.isl.d)+"</strong> pulled aside in this view; nothing is staged."+undoWord());
+    }
     else if(drag && drag.kind==="island" && !drag.moved){ selIsl=drag.isl; selNode=null; showIsland(drag.isl); }
     /* A click on empty ground drops the selected point and with it the click
      * highlight (Obsidian does the same); the panel keeps what it was showing. */
@@ -8674,6 +8778,10 @@ function wire(){
   cvs.addEventListener("pointercancel", function(e){
     delete pts[e.pointerId];
     if(pinch && ptList().length<2){ endPinch(); drag=null; }
+    /* A drag the system took away is let go, never left in the hand. A carry with
+     * no press point (the panel's Drag… button) was not this pointer's to end. */
+    if(drag && drag.kind==="course" && drag.sx!=null) letGo();
+    else if(drag && drag.kind!=="course"){ drag=null; draw(); }
     hideTip();
   });
   cvs.addEventListener("pointerleave", function(){ hideTip(); });
@@ -8756,7 +8864,6 @@ function wire(){
       return;
     }
     if(e.key==="Escape"){
-      if(drag && drag.kind==="course"){ drag=null; setHint("Put the course back — nothing moved."); draw(); e.preventDefault(); return; }
       if(kbInside){
         kbInside=false; kbNode=-1; selNode=null;
         var isl=U.islands[kbIsl];
@@ -9957,6 +10064,7 @@ function applyMove(cn, code, college, toId, d){
   if(cidNo){ setHint(cidNo); return; }
   var from=movedTo[cn]||originOf(cn);
   if(from===toId){ setHint("That course is already there."); return; }
+  pushUndo(undoCourse(cn, code, code+" staged to move"));
   movedTo[cn]=toId;
   moves=moves.filter(function(m){return m.cn!==cn;});
   moves.push({cn:cn, d:d||(byCn[cn]&&byCn[cn].d)||"", code:code, college:college, to:toId, from:from, home:originOf(cn)||from});
@@ -9983,7 +10091,7 @@ function applyMove(cn, code, college, toId, d){
    * where they are standing. */
   var solo=document.body.classList.contains("u-solo");
   setHint("Staged to move <strong>"+esc(code)+"</strong> ("+esc(college)+") to <strong>"+
-          esc(t?(t.nd.t||toId):toId)+"</strong>"+(t?" in "+esc(t.isl.d):"")+" \u2014 not saved. "+
+          esc(t?(t.nd.t||toId):toId)+"</strong>"+(t?" in "+esc(t.isl.d):"")+" \u2014 not saved."+undoWord()+" "+
           ((t && (t.nd.s===1||t.nd.s===2) && !cidOf(cn))
             ? "A course without a C-ID may fold into a C-ID or CCN group; that direction is fine. " : "")+
           (solo ? moves.length+" move"+(moves.length===1?"":"s")+" staged in this browser, listed under the map in the comprehensive view."
@@ -10177,6 +10285,7 @@ function saveStagedMerges(){
     });
     savedN=Object.keys(saved).length;
     moves=moves.filter(function(m){ return batch.indexOf(m)<0; });
+    dropUndo(function(u){ return batch.some(function(m){ return m.cn===u.cn; }); });   // a saved row is not this page's to undo
     setHint("Saved <strong>"+batch.length+"</strong> merge"+(batch.length===1?"":"s")+
             " to the Common Course Reference. Each stays where you put it, "+SAVED_WORDS+"; "+
             "undo one in COBI’s Common Course Reference tab."+heldWords);

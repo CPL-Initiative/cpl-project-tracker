@@ -180,6 +180,19 @@ member ring spreads over its neighbors and `pick()` gives those stars absolute
 priority — right for reading, wrong for aiming. `pick(px,py,forDrop)` resolves
 circles only while carrying. ⚠️ Neither rule may be widened onto the other.
 
+⭐ **A DRAG REPOSITIONS UNTIL A CURATOR CHOOSES MOVE** (Sam, 2026-12-23: *"often when I
+mean to reposition I end up grabbing a course and dragging it somewhere unintended and
+there's no easy way to let go or undo"*). SkyView opens on Pan. **Esc lets go from
+anywhere on the page** (one capture-phase document listener, because the panel's
+Drag… button leaves the focus in the panel), and `pointercancel` lets go too. **Undo**
+(the bar, the word in the hint, Ctrl+Z) restores the exact earlier state, a course's
+earlier resting place and staged target included. It covers this page only: Save and
+Put back drop the steps they settle, and a saved merge is taken back in COBI.
+⚠️ **A dot's place is `nodeXY()`, never `w2s(nd.x…)`**: a stand-alone left on open ground
+is drawn and picked up where it was left, and a reader that skips it sends the dot home.
+The closest zoom is 28,000%, 1° across, 0.04 R (*"it doesn't zoom in quite enough"*).
+Pinned by `tests/ccr_skyview_let_go_undo.test.js`.
+
 ⚠️ **A MOUSE CLICK ON *Drag…* IS `pointerdown` THEN `click`, AND THE CLICK BRANCH
 MUST NOT BE DEAD** (S252). `pointerdown` picks the course up and `preventDefault`
 keeps focus where it was; a click handler that acts only when nothing is carried

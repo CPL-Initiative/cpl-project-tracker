@@ -248,6 +248,7 @@ const loaded = (d, w) => new Promise((r) => { if (d.readyState === "complete") r
   const before = { shown: st().coursesShown, islands: st().islandsShown, word: q("#u-show-word").textContent, sig: col().sig, hit: col().hit };
   const moves0 = st().moves.length;
   const [sx, sy] = scr("WELD M10SA");
+  w.__ccrSetMode("move");                              // SkyView opens on Pan (Sam, 2026-12-23)
   pointer("pointerdown", sx, sy); pointer("pointermove", sx + 12, sy + 2); await tick();
   check("(31) dragging the stand-alone carries its course", st().carrying === "WELD 5", String(st().carrying));
   check("(32) ⭐ carrying: the identity is drawn (faded) and pickable",
