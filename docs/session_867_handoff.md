@@ -85,3 +85,79 @@ Spend: not available; 2026-12-23T00:08Z to 2026-12-23T02:20Z.
 
 ## Next session
 Sky 867.
+
+## Night run (S866n), 2026-12-23
+
+**The 06:12Z firing (the night's first).** No session was live: #5326's last activity was 02:29Z and no run was in
+flight. The dashboard had its run for the UTC day (51221254714), so none was dispatched. Lock
+`S866n 2026-12-23T06:12Z`, released at the end. COBIx's newest comment on #3358 is still the misfiled-subjects read
+of Dec 22 04:52Z. This section sits in handoff 867 because Sky 866's checkpoint (#5326) was open with a failed
+`test`; this firing ported it as #5330.
+
+Mode: one session, tail mode (3 programs ready against a floor of 25, census of Dec 22 22:32Z, 30 more waiting on a
+reader change; Tuesday in Pacific time, so no rotation capture; the outline lane had its one full read and one index).
+
+- **#5330, the checkpoint port.** #5326's `test` failed on one line of the generated-files check: the daily spend
+  file's sessions were stale. #5330 holds #5326's commits, the rebuilt `kb/reference/model_spend_daily.json`, this
+  section and the hunt rows below. #5326 closes with a pointer when #5330 merges. Item 2 above (the lane files, the
+  lessons, the INDEX line and `kb/status/subjects.json`) is still owed by Sky 867; this firing did not write them.
+- **#5333, Orange Coast's new-only outline reread, loaded.** Read 51263988881 asked 90 courses at the college's own
+  address (#5272): 54 answered, 51 print SLOs, three print objectives only, and 36 answered HTTP 404 at both
+  addresses. Load 51266654355 (insert-only; the standing test passed in the job) inserted 110 rows: 51 SLO rows and
+  54 objective rows from this read, and five SLO rows from the Nov 9 read. Live SELECT 06:38Z: all 110 are there.
+  Undo: the receipt's `rollback` line (`kb/receipts/course_outcomes_cccd_51266654355.json`).
+- **Five Orange Coast courses now hold two SLO blocks, and nothing was deleted.** A load of host `cccd` posts every
+  filed Coast read again. Five blocks of the Nov 9 read were re-parsed after it loaded (a stray "." item is gone), so
+  the load added the corrected block beside the old one: FILM A210, KIN A247, ENGL A152H, KIN A206, KIN A284 (old ids
+  12891, 13035, 14348, 14552, 14566; new ids 167779, 167923, 169236, 169440, 169454). The guarded delete of the five
+  old rows is owed through a reviewed PR. **Before Golden West's or Coastline's load, run the loader with `--dry`.**
+- **#5332, Palomar's fresh outline index (run 51263994726), the preparation run.** The host lists 1,710 Active rows
+  and 12,021 Historical; 1,118 of the 1,248 record codes hold an Active outline, the same 1,118 already read, so it
+  offers no reread.
+- **Palomar's 302 courses without SLOs, split from a live read (06:28Z).** 130 hold SLO rows under the college's own
+  code: the program records add AP (92), N (30) or NAP (8) to it (AP AC 701 is live as AC 701, N ESL 901 as ESL 901,
+  NAPPRE901 as PRE 901), and the course key does not join them, so the Commons counts 791 of 1,093 where 921 hold
+  SLOs. The other 172 have no Active row in Palomar's outline list (59 carpentry apprenticeship, 8 more
+  apprenticeship, 105 credit courses led by MUS 28 and ART 22). The same live read found City College of San
+  Francisco's Fire Science and Physical Science rows live under a code that lost its first letter (F SC 106 as
+  SC 106): 28 courses.
+- **#5331, the credential watch for Dec 23 (step 10).** Seven issuers read: Amazon Web Services, IBM, Salesforce,
+  GIAC, IAPP, Anthropic and Microsoft. One added: IBM Certified DataStax for Apache Cassandra v5.0 Developer -
+  Associate, with its skills (catalog 7,512 to 7,513). Oracle gave an empty reply three times and is under
+  `_issuers_unread` (tried again from Dec 30). Microsoft's page for SC-730 still says it will not be released, so the
+  row's `retired` stands. No material event.
+- **Steps 6 to 9** (live read 06:24Z): no to-do marked done since Dec 22; no Exhibits-tab rule and no re-analysis
+  request open; the same six Library records read `requested`. Four of them, started Dec 12 to 16, have had no draft
+  and no stated reason; the hunt row below asks Sam which way drafts them.
+- **The vault note:** none. A night firing writes no vault note since 2026-12-19 (the vault's rule, memory Phase 1);
+  this section is the record.
+
+### Hunt rows
+
+Added 6, closed 2, rechecked 1 (`kb/reference/area_hunt_seeds.json`, through `kb/hunt_rows.py`; 223 rows).
+
+| Row | Owner | Recheck | What |
+|---|---|---|---|
+| `hunt-courses-palomar-coci-prefix-codes-counted-missing-s866n` | Sky (Courses) | Dec 24 | 130 Palomar courses hold SLOs under a code without the AP, N or NAP prefix; a course-key alias, with a second reader |
+| `hunt-courses-palomar-172-codes-not-active-in-outline-list-s866n` | Sky (Courses) | Dec 30 | 172 Palomar codes have no Active outline row; the Historical rows are unread |
+| `hunt-courses-ccsf-outline-codes-lost-first-letter-s866n` | Sky (Courses) | Dec 24 | 28 City College of San Francisco courses are live under a cut code (F SC 106 as SC 106) |
+| `hunt-courses-orange-coast-36-codes-404-at-both-addresses-s866n` | Sky (Courses) | Dec 30 | 36 codes answer 404 at both addresses; the queue still offers the reread |
+| `hunt-courses-orange-coast-five-slo-blocks-live-twice-s866n` | Sky (Courses) | Dec 24 | five courses hold two SLO blocks from one read; a guarded delete is owed |
+| `hunt-library-four-december-requests-not-drafted-s866n` | Sam | Dec 24 | four Library records wait for a draft; the default is the person's *Make the draft* |
+
+Closed: `hunt-courses-palomar-active-codes-no-outline-carries-s851` (its split is done, above) and
+`hunt-courses-orange-coast-outline-404s-s821n` (the reread loaded). Rechecked:
+`hunt-courses-coast-district-outline-404s-s821n` to Dec 24, with the `--dry` warning.
+
+`cpl_memory` rows: `m-orange-coast-new-only-reread-loaded-s866n`, `f-palomar-302-split-prefix-130-not-active-172-s866n`,
+`p-cccd-load-reposts-reparsed-blocks-twice-s866n`.
+
+**For the next firing.** 1. #5330, #5331, #5332 and #5333 merge on their checks; then close #5326 with a pointer to
+#5330 if this firing could not. 2. Golden West's new-only reread at `/golden-west/courses/<code>/` is the next UTC
+day's full read (from 00:00Z Dec 24), with `--dry` before its load. 3. Thursday's rotation, 06:12Z Dec 25: American
+River, Diablo Valley, Los Medanos, Southwestern. 4. The credential watch for Dec 24 retries EC-Council, OpenAI and
+Meta.
+
+**Let go:** no PR subscription, check-in or artifact watch was made.
+
+Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 06:12-06:45 UTC. Collected: 110/0 rows; outline rows 110. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 6.
