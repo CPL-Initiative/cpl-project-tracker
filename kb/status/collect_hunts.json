@@ -3971,7 +3971,7 @@
         "No source"
       ],
       "leaves_when": "The index or reader keeps the two-part subject, with a test on a filed page, and the 28 courses' live rows carry the full code through a guarded update whose receipt holds the before-values.",
-      "recheck_note": "S866n 11:12Z firing: #5343 holds the guarded re-key of the 30 live rows (28 to F SC, 2 to P SC; live guard 30 of 30 at 11:22Z), the plan file the loader posts by, and the reader's held set under both codes. It waits on COBIx and applies from main. Then, in order: a fresh index (a preparation run from 00:00Z Dec 24), the new-only reread, --dry before the load."
+      "recheck_note": "S866n 12:12Z, 2026-12-23: #5343 merged at 11:51Z and supabase-migrate run 51325315057 applied it (success). Live SELECT 12:14Z: 0 rows of the college under an SC code, 30 under F SC or P SC, all 30 planned ids at their full code. Left on this row: a fresh index (a preparation run from 00:00Z Dec 24), which also keys the 91 codes that had none, then the new-only reread with --dry before the load."
     },
     {
       "area": "programs",
@@ -4644,7 +4644,7 @@
         "PEAC AQA1: live as AQA 1 Aqua Aerobics (read 44472580748)",
         "PEAC TEN1: live as TEN 1 Introduction to Tennis (read 44472580748)"
       ],
-      "recheck_on": "2026-12-30",
+      "recheck_on": "2026-12-24",
       "owner": "COBI (Courses)",
       "frees": {
         "n": 16,
@@ -4653,7 +4653,8 @@
       "actions": [
         "No source"
       ],
-      "leaves_when": "The index keeps Chabot's lettered numbers under their subject, with a test on these codes and a second reader, and the 16 courses' live rows carry the full code through a reread or a guarded update whose receipt holds the before-values."
+      "leaves_when": "The index keeps Chabot's lettered numbers under their subject, with a test on these codes and a second reader, and the 16 courses' live rows carry the full code through a reread or a guarded update whose receipt holds the before-values.",
+      "recheck_note": "S866n 12:12Z, 2026-12-23: the count is wider than this row's 16. A live read at 12:15Z finds 34 courses (12 ATHL, 1 DANC, 21 PEAC), each with an SLO row and an objective row of read 44472580748 under the cut code: 68 rows; coci_program_courses holds all 34 under the full code. #5344 is the guarded update of the 68 (waiting on COBIx), with its plan file so a later load posts the full code and a reread asks for none again. Left on this row after it applies: the index's own fix (a lettered number stays under its subject), with a second reader. It is not built: no filed index or read keeps the host's own subject and number fields for these rows (PEAC and AQA1, or another split), and the sandbox cannot reach chabot.curriqunet.com (the session's network settings refuse the host), so the fix is written against a row printed by a runner's preparation run. With the plan file in place it matters only for a lettered course the records add later."
     },
     {
       "area": "programs",
