@@ -1,0 +1,12 @@
+{
+  "_about": "The Apprenticeship Sprint's four goals and their 2026-27 targets, read by the dashboard's Apprenticeship Sprint card (excel_to_dashboard.py, apprenticeship_sprint_inputs). The targets are the Year 1 targets already published in the 4.2 Apprenticeship Sprint activity update. Change a target here, never in the generator.",
+  "source": "Apprenticeship Sprint plan, refreshed 2026-07-19; the same Year 1 targets are in the 4.2 activity update dated 2026-07-02",
+  "as_of": "2026-07-19",
+  "year": "2026-27",
+  "goals": {
+    "1": {"name": "Upload apprentices into MAP", "apprentices": 10000},
+    "2": {"name": "Build crosswalks and exhibits", "exhibits": 200, "sections": 1000, "colleges": 35},
+    "3": {"name": "Complete the statewide outreach plan"},
+    "4": {"name": "Make apprentices visible by college, trade, union and region"}
+  }
+}

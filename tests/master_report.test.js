@@ -45,7 +45,7 @@ const DATA = {
     eligible_units: { value: "601,204" },
     credit_recommendations: { value: "1,241" },
     active_colleges: { value: 88 },
-    veteran_sprint: { value: "33,904" },
+    veteran_sprint: { value: "91", head2: { label: "JSTs uploaded", value: "33,904" } },
     estimated_savings: { value: "$46M" },
     twenty_year_impact: { value: "$1.3B" },
   },
@@ -161,6 +161,10 @@ function makeWin(opts) {
     return p.update === "creation-era update" && p.lead === "Old Lead" && fullModel.partial === false;
   })());
   check("model: kpis flattened ({value} unwrapped)", fullModel.kpis.cumulative_students === "43,321");
+  // The card's headline is star colleges, so the report printed "has uploaded 91 JSTs" (S866).
+  check("model: JSTs uploaded come from the card's second figure, never the star count", fullModel.kpis.veteran_jsts === "33,904");
+  check("both reports print the JST figure from veteran_jsts",
+    [SRC, fs.readFileSync("generate_reports.js", "utf8")].every(function (t) { return /veteran_jsts/.test(t) && !/kpis\.veteran_sprint \|\|/.test(t); }));
 
   // (e) renderDocx with the real local docx UMD build → a packable document
   w.docx = require("../docx.min.js");

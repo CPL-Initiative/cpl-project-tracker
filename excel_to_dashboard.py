@@ -142,6 +142,8 @@ VETERAN_JST_FILE = os.path.join(SCRIPT_DIR, "veteran_jst.json")
 # Sprint figures (read once from git history; see the file's _about). Optional: a missing file
 # shows no change line for those rows (nothing is invented).
 AUG8_BASELINE_FILE = os.path.join(SCRIPT_DIR, "kb", "reference", "dash_aug8_baseline.json")
+# The Apprenticeship Sprint's four goals and their targets (Sam, 2026-12-22: "Should find 4 goals for the sprint").
+APPRENTICE_GOALS_FILE = os.path.join(SCRIPT_DIR, "kb", "reference", "apprenticeship_sprint_goals.json")
 # The MAP dashboard feed kept whole (fetch_dashboard_feed.py on the daily runner,
 # dash source fix 1, 2026-12-06). Optional: kpi_history's six population-unit
 # keys are recorded only on a day the file's feed_date is today.
@@ -385,7 +387,14 @@ ALGO_DESCRIPTIONS = {
         "formula":     "Headline = the number of Star Colleges. A college earns a star when the JSTs (Joint Services Transcripts, the military record of training and experience) uploaded to MAP are at least 75% of the veterans the college reported to MIS. JSTs uploaded is shown against the 30,000 Veteran Sprint goal. Course credit only for basic training = the credit colleges whose default credit for Basic Military Service in MAP gives units for a course and nothing else, which meets Veteran Sprint Goal 2. A course combined with area or elective units is the old style and does not count; area or elective units alone, the traditional way, do not count either; continuing education and partner entities stay out of the count. Military applied units = the feed's military population units. Each change compares today with Aug 8, 2026.",
         "assumptions": "Vet Sprint goal = 30,000 JSTs uploaded. A college's default is the set of default credit rows most of its JST students carry. The Aug 8 military applied units are the MAP card's own figure rounded to the nearest 1,000, so that row's change is approximate.",
         "caveats":     "The headline counts colleges, not students. The course credit only for basic training count has no stored Aug 8 value, so it shows no change, and it is held when the default credit reading is more than 2 days old.",
-        "last_modified": "2026-12-16",
+        "last_modified": "2026-12-22",
+    },
+    "apprenticeship_sprint": {
+        "source":      "Live CCCCO MAP CPL Dashboard feed (apprentice students and units, statewide and by college), the MAP Custom Report's articulated exhibits (View_ArticulatedMAPExhibits) and the four sprint goals in kb/reference/apprenticeship_sprint_goals.json. Changes read kpi_history.json.",
+        "formula":     "Headline = the apprentices MAP counts, against the Goal 1 target. Goal 2 = distinct exhibits that MAP tags with the apprenticeship and work-based learning mode and whose title names an apprenticeship, a journeyperson or a union program, with the distinct college courses they articulate to and the colleges that articulate them. Goal 4 = colleges with at least one apprentice in MAP. Each average is the apprentices' units divided by the apprentices.",
+        "assumptions": "MAP's learning mode also covers internships, portfolios and work experience, so the title test keeps those out. The Aug 8 unit figures are the MAP card's own, rounded to the nearest 1,000, so their changes are whole percents and approximate.",
+        "caveats":     "The Goal 2 counts are a lower bound: a trade exhibit whose title names no apprenticeship is left out. They count every such exhibit on file, including those built before the sprint year. Goal 3, and trade, union and region under Goal 4, have no measure in MAP yet and read TBA.",
+        "last_modified": "2026-12-22",
     },
     "twenty_year_impact": {
         "source":      "CCCCO MAP CPL Dashboard (live scrape).",
@@ -2008,6 +2017,7 @@ CARD_KEYS = {
     "statewide_exhibits": "statewideExhibits", "active_colleges": "activeColleges",
     "articulation_colleges": "articulatingColleges", "estimated_savings": "estimatedSavings",
     "veteran_sprint": "veteranSprint", "pathways_with_cpl": "pathwaysWithCpl",
+    "apprenticeship_sprint": "apprenticeshipSprint",
 }
 STAR_ICON = ('<svg class="kpi-star" role="img" aria-label="Star colleges" viewBox="0 0 24 24" width="18" height="18" '
              'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">'
@@ -2119,8 +2129,10 @@ def apply_headline_units(kpis, live_data, history):
                 per_then = b_total / students_base
                 s30, t30 = base30("students"), base30(hist_key)
                 per_30 = (t30 / s30) if (s30 and t30) else None
-                bds.append({"label": "Per student", "value": f"{per_now:.2f}",
-                            "chg": _row_change(per_now, per_then, f"{per_then:.2f}", base30=per_30)})
+                # In the card's head, shown while the card is closed (Sam, 2026-12-22: "Add those above
+                # the collapsed level, so headline level").
+                k["head2"] = {"label": "Average per student", "value": f"{per_now:.2f}", "fmt": "avg",
+                              "chg": _row_change(per_now, per_then, f"{per_then:.2f}", base30=per_30)}
             k["breakdowns"] = bds
         trend(card, int(round(total)), hist_key)
 
@@ -2170,6 +2182,170 @@ def _trend_line_html(kpi, trend=None):
     num = t["diff_s"] if t.get("text") else _signed(t["diff"])
     lines += _inc_html("Quarterly increase", num, t["pct"], t["diff"])
     return f'<div class="kpi-trend kpi-keep">{lines}</div>'
+
+
+def _head2_html(h2):
+    """A second figure in the card's head, with its own 30-day and quarterly change (Sam, 2026-12-22): the
+    average per student on the two unit cards, JSTs uploaded on Veteran Sprint, transcribed units on
+    Apprenticeship Sprint. A 30-day change with too little history reads TBA."""
+    if not h2:
+        return ""
+    c = h2.get("chg")
+    lines = ""
+    if c:
+        def num(d):
+            if h2.get("fmt") != "avg":
+                return _signed(d)
+            return ("+" if d > 0 else "\u2212") + f"{abs(d):.2f}" if round(d, 2) else "0"
+        if c.get("d30"):
+            lines += _inc_html("30-day increase", num(c["d30"][0]), c["d30"][1], c["d30"][0])
+        else:
+            lines += '<div class="kpi-inc"><span class="kpi-inc-l">30-day increase</span> <span class="kpi-chg zero">TBA</span></div>'
+        if c.get("approx"):
+            r = round(c["pct"])
+            pct = "0%" if r == 0 else (("+" if r > 0 else "\u2212") + f"{abs(r)}%")
+            lines += (f'<div class="kpi-inc"><span class="kpi-inc-l">Quarterly increase</span> '
+                      f'<span class="kpi-chg {_chg_class(r)}">about {pct}</span></div>')
+        else:
+            lines += _inc_html("Quarterly increase", num(c["diff"]), c["pct"], c["diff"])
+        lines = f'<div class="kpi-trend">{lines}</div>'
+    note = f'<div class="kpi-head2-note">{h2["note"]}</div>' if h2.get("note") else ""
+    return (f'<div class="kpi-keep kpi-head2"><div class="kpi-extra"><span class="kpi-extra-l">{h2["label"]}</span> '
+            f'<span class="kpi-extra-v">{h2["value"]}</span></div>{note}{lines}</div>')
+
+
+# MAP's learning mode for apprenticeships also covers internships, portfolios and work experience, so an
+# exhibit counts toward the sprint only when its title also names an apprenticeship, a journeyperson, a joint
+# apprenticeship committee, the corrections academy standard or a building-trades union.
+_APPRENTICE_MODE = re.compile(r"^apprenticeships?\b", re.I)
+_APPRENTICE_TITLE = re.compile(
+    r"apprentic|journey ?(?:man|men|person|woman|worker|level)|\bJATC\b|\bCal[- ]?JAC\b|\bC-?POST\b|\bIBEW\b|"
+    r"electrical workers|iron ?workers?\b|^IW ?-|\bcarpenters\b|\blocal \d+", re.I)
+
+
+def count_apprenticeship_exhibits(rows, cm):
+    """Apprenticeship Sprint Goal 2 from the articulated-exhibit rows: {exhibits, sections, colleges}.
+    sections = distinct (college, course) articulations. None when the report has no learning mode column."""
+    if "CPL Mode of Learning" not in cm:
+        return None
+    i_mode, i_title, i_ex = cm["CPL Mode of Learning"], cm.get("Exhibit Title", 2), cm.get("ExhibitID", 1)
+    i_artic, i_course = cm.get("Articulation College", 4), cm.get("Course", 5)
+    exhibits, sections, colleges = set(), set(), set()
+    for row in rows:
+        if not _APPRENTICE_MODE.search(str(row[i_mode] or "").strip()) or not _APPRENTICE_TITLE.search(str(row[i_title] or "").strip()):
+            continue
+        college, course, ex = ((str(row[i] or "")).strip() for i in (i_artic, i_course, i_ex))
+        if not college or not ex:
+            continue    # an exhibit no college has articulated yet
+        exhibits.add(ex)
+        colleges.add(college)
+        if course:
+            sections.add((college, course))
+    return {"exhibits": len(exhibits), "sections": len(sections), "colleges": len(colleges)}
+
+
+def apprenticeship_sprint_inputs(exhibit_data=None, feed_path=None, goals_path=None):
+    """What the Apprenticeship Sprint card reads beside the statewide feed: the goals file, the colleges with an
+    apprentice, the colleges whose apprentice units exceed their own total, and the Goal 2 exhibit counts."""
+    def load(path):
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                d = json.load(f)
+            return d if isinstance(d, dict) else {}
+        except (OSError, ValueError):
+            return {}
+    cols = load(feed_path or DASHBOARD_FEED_FILE).get("colleges") or []
+    return {
+        "goals": load(goals_path or APPRENTICE_GOALS_FILE),
+        "colleges": sum(1 for c in cols if (c.get("AprenticeStudents") or 0) > 0) or None,
+        "over": [(c.get("College"), c["ApprenticeshipCredits"], c.get("Units") or 0) for c in cols
+                 if (c.get("ApprenticeshipCredits") or 0) > (c.get("Units") or 0)],
+        "exhibits": (exhibit_data or {}).get("apprenticeship_exhibits"),
+    }
+
+
+def apprenticeship_sprint_card(raw, history, aug8, inputs):
+    """The Apprenticeship Sprint card, built like Veteran Sprint around the sprint's four goals (Sam, 2026-12-22:
+    "Add an apprenticeship sprint kpi card as well...similar to vet sprint"). None without an apprentice count."""
+    n = int(raw.get("AprenticeStudents") or 0)
+    if not n:
+        return None
+    inputs = inputs or {}
+    goals = (inputs.get("goals") or {}).get("goals") or {}
+    year = (inputs.get("goals") or {}).get("year") or ""
+    g1, g2 = goals.get("1") or {}, goals.get("2") or {}
+    last = history[-1] if history else {}
+
+    def base(key):
+        return _history_lookup(history, key, date_str=TREND_BASELINE_DATE)
+
+    def base30(key):
+        return _history_lookup(history, key, days_ago=30)
+
+    def against(target):
+        return f"goal {target:,} for {year}" if target and year else None
+
+    target = g1.get("apprentices")
+    card = {"value": f"{n:,}", "label": "Apprenticeship Sprint",
+            "sub": f"Apprentices in MAP, {against(target)}" if against(target) else "Apprentices in MAP"}
+    b = base("students_apprentice")
+    ch = _trend_change(n, b)
+    if ch:
+        card["trend"] = {"from": b, "to": n, "diff": ch[0], "pct": ch[1], "d30": _trend_change(n, base30("students_apprentice"))}
+
+    def units_change(key, rounded_key, today):
+        exact = base(key)
+        if exact:
+            return _row_change(today, exact, _fmt_whole(exact), base30=base30(key))
+        text = (aug8.get(rounded_key) or {}).get("apprentice")
+        out = _row_change(today, _parse_rounded(text), text, approx=True)
+        b30 = base30(key)
+        if out and b30:     # today and 30 days ago are both exact even while the Aug 8 figure is rounded
+            out["d30"] = (today - b30, (today - b30) / b30 * 100)
+        return out
+
+    applied, transcribed = last.get("units_apprentice"), last.get("transcribed_units_apprentice")
+    if transcribed:
+        card["head2"] = {"label": "Transcribed units", "value": _fmt_whole(transcribed),
+                         "chg": units_change("transcribed_units_apprentice", "transcribed_units", transcribed)}
+
+    rows = []
+    if target:
+        rows.append({"label": "Goal 1: apprentices uploaded", "value": f"{n / target * 100:.0f}%", "note": f"{n:,} of {target:,} for {year}"})
+    ex = inputs.get("exhibits")
+    for key, label, hkey in (("exhibits", "Goal 2: apprenticeship exhibits", "apprentice_exhibits"),
+                             ("sections", "Goal 2: college courses articulated", "apprentice_sections"),
+                             ("colleges", "Goal 2: colleges articulating", "apprentice_colleges")):
+        row = {"label": label, "value": f"{ex[key]:,}" if ex else "TBA", "note": against(g2.get(key))}
+        if ex and base(hkey):
+            row["chg"] = _row_change(ex[key], base(hkey), f"{base(hkey):,}", base30=base30(hkey))
+        rows.append(row)
+    rows.append({"label": "Goal 3: statewide outreach plan", "value": "TBA", "note": f"due in {year}" if year else None})
+    if inputs.get("colleges"):
+        rows.append({"label": "Goal 4: colleges with apprentices in MAP", "value": f"{inputs['colleges']:,}"})
+    rows.append({"label": "Goal 4: apprentices by trade, union and region", "value": "TBA"})
+    if transcribed:
+        rows.append({"label": "Average transcribed units per apprentice", "value": f"{transcribed / n:.2f}"})
+    if applied:
+        rows.append({"label": "Applied units", "value": _fmt_whole(applied),
+                     "chg": units_change("units_apprentice", "units", applied)})
+        rows.append({"label": "Average applied units per apprentice", "value": f"{applied / n:.2f}"})
+    card["breakdowns"] = rows
+
+    calc = [f"Apprentices, {n:,}: MAP's own count of apprentice students, the same figure as the Apprentice row on the headcount card."]
+    if ex:
+        calc.append(f"Goal 2 counts the exhibits MAP tags as apprenticeship and work-based learning whose title names an apprenticeship, a journeyperson or a union program: "
+                    f"{ex['exhibits']:,} exhibits, {ex['sections']:,} college courses, {ex['colleges']:,} colleges. It counts every such exhibit on file, including those built before {year or 'the sprint year'}, "
+                    f"and leaves out trade exhibits whose title names no apprenticeship.")
+    calc.append("Goal 3, and trade, union and region under Goal 4, read TBA until MAP or the sprint team records them.")
+    for name, a, total in inputs.get("over") or []:
+        calc.append(f"At {name}, MAP's apprentice applied units ({a:,.0f}) are more than the college's total applied units ({total:,.0f}), so read the apprentice applied figures with care.")
+    calc.append("The 30-day increase reads TBA until the daily record holds 30 days of apprentice units. The Aug 8 unit figures are the MAP card's own, rounded to the nearest 1,000, so those changes are approximate.")
+    card["calc"] = calc
+    src = (inputs.get("goals") or {}).get("as_of")
+    if src:
+        card["footnote"] = [f"Goals from the Apprenticeship Sprint plan as of {src}."]
+    return card
 
 
 def read_aug8_baseline(path=None):
@@ -2239,7 +2415,7 @@ def _money_short(v):
     return f"${v / 1e9:.1f}B" if v >= 1e9 else f"${v / 1e6:,.0f}M"
 
 
-def apply_headline_cards(kpis, live_data, history, veteran_jst=None, pathways=None, basic_training=None):
+def apply_headline_cards(kpis, live_data, history, veteran_jst=None, pathways=None, basic_training=None, apprenticeship=None):
     """Veteran Sprint and Estimated savings in the same slim format as the headcount card, with the
     20-year impact folded into Estimated savings, and the College Pathways with CPL count card
     (Sam, 2026-12-07). Every figure is a feed or repo value; a row with no stored Aug 8 value shows
@@ -2323,10 +2499,11 @@ def apply_headline_cards(kpis, live_data, history, veteran_jst=None, pathways=No
         mil_units = ((history[-1] if history else {}).get("units_military"))
         rows = []
         if jst:
+            # Above the fold (Sam, 2026-12-22). MAP's JST count is its military student count
+            # (fetch_veteran_jst.py), so students_military holds the 30-day value.
             b = vb.get("jsts_uploaded")
-            rows.append({"label": "JSTs uploaded", "value": f"{jst:,}",
-                         "note": "of the 30,000 Veteran Sprint goal",
-                         "chg": _row_change(jst, b, f"{b:,}") if b else None})
+            card["head2"] = {"label": "JSTs uploaded", "value": f"{jst:,}", "note": "goal 30,000",
+                             "chg": _row_change(jst, b, f"{b:,}", base30=_history_lookup(history, "students_military", days_ago=30)) if b else None}
         if vets:
             b = vb.get("vets_reported")
             rows.append({"label": "Veterans reported", "value": f"{vets:,}", "note": "reported to MIS by colleges",
@@ -2363,6 +2540,12 @@ def apply_headline_cards(kpis, live_data, history, veteran_jst=None, pathways=No
         calc.append("Veterans reported, JSTs uploaded and the star count on Aug 8 are exact counts from veteran_jst.json and kpi_history.json.")
         card["calc"] = calc
         card["footnote"] = ["A star marks a college whose JSTs uploaded are at least 75% of the veterans it reported to MIS."]
+
+    # ── Apprenticeship Sprint ──
+    if apprenticeship:
+        card = apprenticeship_sprint_card(raw, history, aug8, apprenticeship)
+        if card:
+            kpis["apprenticeship_sprint"] = card
 
     # ── College Pathways with CPL ──
     if pathways:
@@ -2404,8 +2587,8 @@ def render_kpi_section_html(kpis, kpi_display_order=None, kpi_params=None):
                      'map_exhibits',
                      'statewide_exhibits',
                      'active_colleges', 'articulation_colleges',
-                     'estimated_savings', 'veteran_sprint', 'pathways_with_cpl']
-    display_keys = kpi_display_order if kpi_display_order else default_order
+                     'estimated_savings', 'veteran_sprint', 'apprenticeship_sprint', 'pathways_with_cpl']
+    display_keys =kpi_display_order if kpi_display_order else default_order
     # Credit Recommendations is dropped from the headline cards (Sam, 2026-12-07) and the 20-year
     # impact lives inside Estimated savings. Their data stays in kpis for the workplan sync and exports.
     display_keys = [k for k in display_keys if k not in RETIRED_HEADLINE_KPIS]
@@ -2419,7 +2602,7 @@ def render_kpi_section_html(kpis, kpi_display_order=None, kpi_params=None):
         # ── Standard KPI card rendering ──
         sub_html = ""
         if kpi.get("sub"):
-            keep = " kpi-keep" if (str(kpi["sub"]).startswith("Target:") or key == "veteran_sprint") else ""
+            keep = " kpi-keep" if (str(kpi["sub"]).startswith("Target:") or key in ("veteran_sprint", "apprenticeship_sprint")) else ""
             sub_html = f'<div class="kpi-sub{keep}" style="font-size:0.75rem;opacity:0.85;margin-top:2px;color:var(--text-muted);">{kpi["sub"]}</div>'
         trend_html = _trend_line_html(kpi)
         bd_html = ""
@@ -2475,6 +2658,7 @@ def render_kpi_section_html(kpis, kpi_display_order=None, kpi_params=None):
             f'            {extra_head}\n'
             f'            {sub_html}\n'
             f'            {trend_html}\n'
+            f'            {_head2_html(kpi.get("head2"))}\n'
             f'            {bd_html}\n'
             f'            {extra_html}\n'
             f'            {fn_html}\n'
@@ -4479,6 +4663,9 @@ def log_daily_snapshot(live_data, exhibit_data):
     # College Pathways with CPL (COCI programs with a CPL course): a NEW key, so no existing series moves.
     if _PATHWAYS_RESULT.get("programs_with_cpl"):
         snapshot["pathways_with_cpl"] = int(_PATHWAYS_RESULT["programs_with_cpl"])
+    # Apprenticeship Sprint Goal 2: NEW keys, recorded so their own 30-day and quarterly changes can accrue.
+    for name, n in ((exhibit_data or {}).get("apprenticeship_exhibits") or {}).items():
+        snapshot[f"apprentice_{name}"] = n
 
     history = _write_kpi_history(HISTORY_FILE, snapshot, _committed_history_length(HISTORY_FILE))
     print(f"  Logged daily KPI snapshot ({len(history)} total entries in kpi_history.json)")
@@ -6045,6 +6232,7 @@ def _parse_exhibits(datasets):
                 "common_titles": len(common_titles - ccc_common_titles),
             },
             "cpl_type_breakdown": cpl_type_counts,
+            "apprenticeship_exhibits": count_apprenticeship_exhibits(rows, cm),
         }
 
     # ── Fallback: ArticulatedCollegeCourses (no Collaborative Type) ──
@@ -12731,6 +12919,11 @@ body::before {
 .kpi-bd-chg .kpi-chg.zero { font-weight:400; }
 .kpi-card .kpi-extra { text-align:center; font-size:0.78rem; color:var(--text-body); margin:-0.2rem 0 0.35rem; }
 .kpi-card .kpi-extra-v { font-family:'Playfair Display', Georgia, serif; font-weight:700; font-size:1.05rem; color:var(--text-strong); }
+.kpi-card .kpi-head2 { margin-top:0.55rem; padding-top:0.5rem; border-top:1px solid var(--border); text-align:center; }
+.kpi-card .kpi-head2 .kpi-extra { margin:0; }
+.kpi-card .kpi-head2-note { font-size:0.75rem; color:var(--text-muted); }
+/* "APPRENTICESHIP" is one long word: at the shared letter-spacing it runs past the card's text box. */
+.kpi-card[data-card-key="apprenticeshipSprint"] .kpi-label { letter-spacing:0; font-size:0.72rem; }
 .kpi-extra-body { margin-top:0.6rem; }
 .kpi-extra-title { font-weight:600; font-size:0.78rem; color:var(--text-body); }
 .kpi-star-wrap { display:inline-block; margin-left:0.2em; vertical-align:0.3em; color:var(--mustard-text, #7A5B00); line-height:1; }
@@ -14814,7 +15007,7 @@ def main():
                         'map_exhibits',
                         'statewide_exhibits',
                         'active_colleges', 'articulation_colleges',
-                        'estimated_savings', 'veteran_sprint', 'pathways_with_cpl']
+                        'estimated_savings', 'veteran_sprint', 'apprenticeship_sprint', 'pathways_with_cpl']
         for dk in default_keys:
             if dk not in kpi_display_order:
                 kpi_display_order.append(dk)
@@ -14882,7 +15075,8 @@ def main():
     # One read of the default credit rows for the Veteran Sprint row and the College Activity card.
     dash_totals = fetch_dash_student_totals()
     apply_headline_cards(kpis, live_data, kpi_history, veteran_jst=veteran_jst, pathways=_PATHWAYS_RESULT,
-                         basic_training=basic_training_course_credit(dash_totals, _now_pt().date()))
+                         basic_training=basic_training_course_credit(dash_totals, _now_pt().date()),
+                         apprenticeship=apprenticeship_sprint_inputs(exhibit_data))
     trends_card_html   = render_kpi_history_card(kpi_history, kpi_params=kpi_params,
                                                  live_raw=(live_data or {}).get("raw"))
     college_last_activity    = exhibit_data.get("college_last_activity",    {}) if exhibit_data else {}
