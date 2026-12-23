@@ -838,12 +838,19 @@ def _block_key(r: dict) -> tuple:
 
 
 def _get_page(path: str, key: str, start: int) -> list[dict]:
-    """One Range page of a PostgREST read (Rule 10 b: a read of this table is paginated, never one capped call)."""
+    """One Range page of a PostgREST read (Rule 10 b: a read of this table is paginated, never one capped call).
+    When the live rows are an exact multiple of LIVE_PAGE, the page after the last answers HTTP 416; that page is
+    empty. A 416 on the first page is not that case and raises, so the load stops."""
     req = urllib.request.Request(SUPABASE_URL + "/rest/v1/" + path,
                                  headers={"apikey": key, "Authorization": "Bearer " + key, "Range-Unit": "items",
                                           "Range": "%d-%d" % (start, start + LIVE_PAGE - 1)})
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        return json.loads(resp.read().decode() or "[]")
+    try:
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            return json.loads(resp.read().decode() or "[]")
+    except urllib.error.HTTPError as e:
+        if e.code == 416 and start > 0:  # the range starts past the last row: the read is complete (#5334)
+            return []
+        raise
 
 
 def live_blocks(rows: list[dict], key: str, get=None) -> dict[tuple, dict[str, int]]:

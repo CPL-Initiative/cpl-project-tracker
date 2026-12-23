@@ -753,6 +753,39 @@ def _():
             pass
 
 
+@check("a page past the last row (HTTP 416) is an empty page; a 416 on the first page, or any other error, raises")
+def _():
+    import io
+    import urllib.error
+    import urllib.request
+    asked = []
+
+    def opener(code):
+        def urlopen(req, timeout=None):
+            asked.append(req.get_header("Range"))
+            raise urllib.error.HTTPError(req.full_url, code, "refused", {}, io.BytesIO(b"{}"))
+        return urlopen
+    saved = urllib.request.urlopen
+    try:
+        urllib.request.urlopen = opener(416)
+        assert load._get_page("course_outcomes?select=id", "k", 1000) == [], "the page after the last row"
+        assert asked == ["1000-1999"], asked
+        for start, code in ((0, 416), (1000, 401), (1000, 500)):
+            urllib.request.urlopen = opener(code)
+            try:
+                load._get_page("course_outcomes?select=id", "k", start)
+                raise AssertionError("HTTP %d at row %d was read as an empty page" % (code, start))
+            except urllib.error.HTTPError:
+                pass
+    finally:
+        urllib.request.urlopen = saved
+    rows = [_row(code="KIN A%d" % i) for i in range(2000)]   # an exact multiple: the third page is the 416
+
+    def get(path, key, start):
+        return [dict(r, id=i) for i, r in enumerate(rows)][start:start + load.LIVE_PAGE]
+    assert len(load.live_blocks(rows[:1], "k", get)) == 2000
+
+
 def _main_with(live_get, argv):
     """load.main against the pinned trial read, a recording post and a given live read: (exit, receipt, posted rows)."""
     saved = (load.read_files, load._rpc, load.RECEIPTS, load._get_page, load._probe,
