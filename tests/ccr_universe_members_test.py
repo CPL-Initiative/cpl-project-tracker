@@ -51,7 +51,7 @@ print("1. write_members() — the two counts that must never be silently zero")
 tmp = os.path.join(ROOT, "kb", "_tmp_universe_members_test.json")
 synthetic = {
     "generated_at": "2026-01-01 00:00",
-    "colleges": ["Alpha College", "Beta College"],
+    "colleges": ["Alpha College", "Beta College", "CaÃ±ada College"],
     "members": {
         "AAAA M1001": [
             {"c": 0, "n": "AAA 100", "t": "T", "cn": "CCC000000123"},
@@ -83,7 +83,9 @@ check("the CCC prefix is stripped to an integer",
 check("the record is [control number, code, college index] and carries no title",
       all(len(r) == 3 for v in out["m"].values() for r in v))
 check("colleges travel with the payload so an index can be resolved",
-      out["colleges"] == ["Alpha College", "Beta College"])
+      out["colleges"][:2] == ["Alpha College", "Beta College"])
+check("a college name the source garbled is written clean (Cañada College)",
+      out["colleges"][2] == "Cañada College", str(out["colleges"][2:]))
 
 # ── 2. the committed artifact ────────────────────────────────────────────────
 print("\n2. the committed payload against the layout it belongs to")
@@ -97,6 +99,8 @@ else:
     placed = {p["i"] for isl in U["islands"] for p in isl["p"]}
     ids = list(M["m"])
     ncol = len(M["colleges"])
+    check("the committed payload names Cañada College, and no college name is garbled",
+          "Cañada College" in M["colleges"] and not [c for c in M["colleges"] if "Ã" in c or "Â" in c])
 
     check("every identity carrying members is one the map places",
           all(i in placed for i in ids),
