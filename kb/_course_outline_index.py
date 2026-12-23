@@ -122,11 +122,72 @@ STRUCTURE_JS = """() => {
 }"""
 
 
-def norm_code(text: str, decimals: bool = True) -> str | None:
+# A subject of two letter runs (S866n, 2026-12-23; hunt-courses-ccsf-outline-codes-lost-first-letter-s866n). CODE's
+# subject is one run of letters, so City College of San Francisco's F SC 106 keyed as SC 106 and P SC 11L as SC 11L
+# (index 44696736058; 28 Active-program courses were live under the cut code), and a subject whose last part is one
+# letter returned nothing (O H 50, TH A 30, R E 181), so the index never held those courses. The rule is the
+# college's, never statewide: the Los Angeles district's ADM JUS 1 and Santa Monica's COM ST 11 already join under
+# their own readers, and their filed indexes keep their keys. For a listed college the subjects are the ones its own
+# loaded records print (two_part_subjects); an index built with them carries TWO_PART_MARK, the list itself, and a
+# read keys the records with the list its index carries (index_subjects), so a filed index asks what it asked before.
+TWO_PART_MARK = "two_part_subjects"
+TWO_PART_COLLEGES = {"city_of_san_francisco"}
+# A separator stands between the subject and the number, so a common-numbered ARTH C1100 stays ARTH C1100.
+TWO_PART_RAW = re.compile(r"^\s*([A-Z&/]{1,4})\s+([A-Z&/]{1,4})[ \-]+(?=(?:NC|[A-Z])?\d)")
+_NUMBER = r"((?:NC|[A-Z])?\d{1,4}%s(?:[A-Z]{1,3}\d{0,2})?)\b"
+_TWO_PART_RE: dict = {}
+
+
+def _two_part_re(subjects: tuple, decimals: bool):
+    key = (subjects, decimals)
+    if key not in _TWO_PART_RE:
+        alts = "|".join(r"\s+".join(re.escape(w) for w in s.split()) for s in sorted(subjects, key=len, reverse=True))
+        _TWO_PART_RE[key] = re.compile(r"\b(%s)[ \-]+" % alts + _NUMBER % (r"(?:\.\d{1,2}(?!\d))?" if decimals else ""))
+    return _TWO_PART_RE[key]
+
+
+def _code_match(up: str, decimals: bool = True, subjects=()) -> tuple[str, int] | None:
+    """(the code, where it ends in the text) for the first course code an upper-case text prints. A listed two-part
+    subject wins where it starts at or before the one-run match, so 'F SC 106' reads F SC 106 and never SC 106."""
+    m = (CODE if decimals else CODE_FOLDED).search(up)
+    if subjects:
+        t = _two_part_re(tuple(subjects), decimals).search(up)
+        if t and (not m or t.start() <= m.start()):
+            return "%s %s" % (" ".join(t.group(1).split()), t.group(2)), t.end()
+    return ("%s %s" % (m.group(1).strip(), m.group(2)), m.end()) if m else None
+
+
+def norm_code(text: str, decimals: bool = True, subjects=()) -> str | None:
     """One spelling per course: 'ACC-1A', 'ACC 1A' and 'acc 1a' read 'ACC 1A'; 'AUTO 79.1' keeps its decimal.
-    decimals=False reads it as an index filed before S853 does ('AUTO 79')."""
-    m = (CODE if decimals else CODE_FOLDED).search((text or "").upper())
-    return "%s %s" % (m.group(1).strip(), m.group(2)) if m else None
+    decimals=False reads it as an index filed before S853 does ('AUTO 79'). subjects: the two-part subjects of a
+    TWO_PART_COLLEGES college ('F SC 106' reads 'F SC 106'); empty reads as before."""
+    m = _code_match((text or "").upper(), decimals, subjects)
+    return m[0] if m else None
+
+
+def _record_raw_codes(slug: str):
+    """Each course code a college's loaded program records print, as printed."""
+    for path in glob.glob(os.path.join(HERE, "program_requirements_college", slug, "records", "*.json")):
+        text = json.dumps((json.load(open(path)) or {}).get("record") or {})
+        yield from re.findall(r'"(?:code|course_code|course)"\s*:\s*"([^"]+)"', text)
+
+
+def two_part_subjects(slugs: list[str]) -> list[str]:
+    """The two-part subjects the loaded records of the TWO_PART_COLLEGES among slugs print before a course number
+    ('F SC' from 'F SC 106'), sorted. Empty for any other college, so its keys do not change."""
+    out = set()
+    for slug in slugs:
+        if slug in TWO_PART_COLLEGES:
+            for raw in _record_raw_codes(slug):
+                m = TWO_PART_RAW.match(raw.upper())
+                if m:
+                    out.add("%s %s" % (m.group(1), m.group(2)))
+    return sorted(out)
+
+
+def index_subjects(index_file: dict) -> tuple:
+    """The two-part subjects an index file's keys were built with (TWO_PART_MARK); none for a file without the mark."""
+    return tuple((index_file or {}).get(TWO_PART_MARK) or ())
 
 
 def index_decimals(index_file: dict) -> bool:
@@ -135,30 +196,31 @@ def index_decimals(index_file: dict) -> bool:
     return bool((index_file or {}).get(DECIMAL_MARK))
 
 
-def record_codes(slugs: list[str], decimals: bool = True) -> dict[str, list[str]]:
-    """Every course the loaded program records name, per college slug, normalized (decimals: see norm_code)."""
+def record_codes(slugs: list[str], decimals: bool = True, subjects=()) -> dict[str, list[str]]:
+    """Every course the loaded program records name, per college slug, normalized (decimals, subjects: see
+    norm_code)."""
     out = {}
     for slug in slugs:
         codes = set()
         for path in glob.glob(os.path.join(HERE, "program_requirements_college", slug, "records", "*.json")):
             text = json.dumps((json.load(open(path)) or {}).get("record") or {})
             for raw in re.findall(r'"(?:code|course_code|course)"\s*:\s*"([^"]+)"', text):
-                c = norm_code(raw, decimals)
+                c = norm_code(raw, decimals, subjects)
                 if c:
                     codes.add(c)
         out[slug] = sorted(codes)
     return out
 
 
-def code_suffix(raw: str, decimals: bool = True) -> str:
+def code_suffix(raw: str, decimals: bool = True, subjects=()) -> str:
     """What a record's code prints past the subject and number norm_code keeps: HOND 045-1 keeps HOND 045 and leaves
     "1". Letters and digits only, so 'ACC-1A' and 'ACC 1A' leave the same (nothing)."""
     up = (raw or "").upper()
-    m = (CODE if decimals else CODE_FOLDED).search(up)
-    return re.sub(r"[^A-Z0-9]", "", up[m.end():]) if m else ""
+    m = _code_match(up, decimals, subjects)
+    return re.sub(r"[^A-Z0-9]", "", up[m[1]:]) if m else ""
 
 
-def record_code_suffixes(slugs: list[str], decimals: bool = True) -> dict[str, set[str]]:
+def record_code_suffixes(slugs: list[str], decimals: bool = True, subjects=()) -> dict[str, set[str]]:
     """Each normalized code the loaded program records name, with the suffixes its printed spellings carry past it
     (code_suffix). Two suffixes under one code are two printed codes that norm_code folds into one (Rio Hondo's HOND
     045 and HOND 045-1, S691's second reader)."""
@@ -167,9 +229,9 @@ def record_code_suffixes(slugs: list[str], decimals: bool = True) -> dict[str, s
         for path in glob.glob(os.path.join(HERE, "program_requirements_college", slug, "records", "*.json")):
             text = json.dumps((json.load(open(path)) or {}).get("record") or {})
             for raw in re.findall(r'"(?:code|course_code|course)"\s*:\s*"([^"]+)"', text):
-                c = norm_code(raw, decimals)
+                c = norm_code(raw, decimals, subjects)
                 if c:
-                    out.setdefault(c, set()).add(code_suffix(raw, decimals))
+                    out.setdefault(c, set()).add(code_suffix(raw, decimals, subjects))
     return out
 
 
@@ -370,21 +432,21 @@ def keep_row(row: dict, status: str = STATUS_KEEP, client: str = "") -> bool:
     return True
 
 
-def row_code(row: dict) -> str | None:
+def row_code(row: dict, subjects=()) -> str | None:
     """The row's course code: its subject and number, or the row's own full code where that is the same subject and
     number with a suffix the number field leaves off. Saddleback's search returns CourseNumber "1" for both ACCT 1A
     and ACCT 1B (index run 44882665427: 95 codes held two or three courses), and its Code field carries the suffix.
     A host whose Code is the subject and number again keys as before."""
-    base = norm_code("%s %s" % (row.get("SubjectCode") or "", row.get("CourseNumber") or ""))
+    base = norm_code("%s %s" % (row.get("SubjectCode") or "", row.get("CourseNumber") or ""), subjects=subjects)
     if not base:
         return None
-    subj, num = base.split(" ", 1)
+    subj, num = base.rsplit(" ", 1)  # the number is the last word: a two-part subject (F SC) holds a space
     for cand in (row.get("Code"), "%s %s" % (row.get("district-subject") or "", row.get("district-coursenumber") or ""),
                  row.get("PublicEntityTitle"), row.get("ProposalTitle")):
-        c = norm_code(cand if isinstance(cand, str) else "")
+        c = norm_code(cand if isinstance(cand, str) else "", subjects=subjects)
         if not c or c == base:
             continue
-        csubj, cnum = c.split(" ", 1)
+        csubj, cnum = c.rsplit(" ", 1)
         n, cn = num.lstrip("0"), cnum.lstrip("0")
         if csubj == subj and cn.startswith(n) and len(cn) > len(n) and cn[len(n)].isalpha():
             return c
@@ -499,13 +561,14 @@ def report_titles(rows: list[dict], title: str = REPORT_TITLE, ids=None) -> list
 
 
 def build_index(rows: list[dict], base: str, form: str = LEGACY_FORM, title: str = REPORT_TITLE, ids=None,
-                status: str = STATUS_KEEP, client: str = "") -> dict:
-    """norm_code -> the current outline rows for it (keep_row: the host's status words, the .run's client)."""
+                status: str = STATUS_KEEP, client: str = "", subjects=()) -> dict:
+    """norm_code -> the current outline rows for it (keep_row: the host's status words, the .run's client).
+    subjects: the college's two-part subjects (two_part_subjects), so F SC 106 keys whole."""
     index = {}
     for row in rows:
         if not keep_row(row, status, client):
             continue
-        code = row_code(row)
+        code = row_code(row, subjects)
         if not code:
             continue
         index.setdefault(code, []).append({
@@ -601,7 +664,7 @@ def search_all(reader, url: str, delay_ms: int) -> dict:
 
 
 def write_index(url: str, searched: dict, wanted: dict, loads: int, title: str = REPORT_TITLE,
-                status: str = STATUS_KEEP, client: str = "") -> int:
+                status: str = STATUS_KEEP, client: str = "", subjects=()) -> int:
     base = url if url.endswith("/") else url + "/"
     rows = searched.pop("rows", [])
     rec = known_search(url) or {}
@@ -610,7 +673,7 @@ def write_index(url: str, searched: dict, wanted: dict, loads: int, title: str =
     form_from = ("the checked record (%s)" % rec["source"] if rec.get("form") else
                  "the page's own outline links" if learned else "RCCD's default")
     ids = rec.get("report_ids")
-    index = build_index(rows, base, form, title, ids, status, client)
+    index = build_index(rows, base, form, title, ids, status, client, subjects)
     # Each record code under the index's key (index_key), so AUTO 55.0 counts under the AUTO 55 the host holds.
     wanted = {slug: sorted({index_key(c, index, url) for c in codes}) for slug, codes in wanted.items()}
     union = set().union(*wanted.values()) if wanted else set()
@@ -627,7 +690,8 @@ def write_index(url: str, searched: dict, wanted: dict, loads: int, title: str =
                           ("CourseId", "SubjectCode", "CourseNumber", "StatusTitle", "ProposalTypeTitle", "MetaReports")},
            "active_codes": len(index), "active_with_report": len(with_report),
            "wanted_union": len(union), "wanted_with_outline": len(union & with_report),
-           "coverage": coverage, "missing": sorted(union - with_report), DECIMAL_MARK: True, "index": index}
+           "coverage": coverage, "missing": sorted(union - with_report),
+           **({TWO_PART_MARK: list(subjects)} if subjects else {}), DECIMAL_MARK: True, "index": index}
     os.makedirs(OUT_DIR, exist_ok=True)
     path = os.path.join(OUT_DIR, "index_%s.json" % run)
     with open(path, "w") as f:
@@ -1054,7 +1118,10 @@ def main(argv=None) -> int:
     list_host = urllib.parse.urlparse(a.pdf_list).netloc.lower() if a.pdf_list else ""
     if a.pdf_list and list_host not in PDF_LIST_HOSTS and list_host not in LINK_LIST_HOSTS:
         ap.error("--pdf-list: %s is not in PDF_LIST_HOSTS or LINK_LIST_HOSTS" % a.pdf_list)
-    wanted = record_codes([s for s in a.slugs.split(",") if s])
+    slugs = [s for s in a.slugs.split(",") if s]
+    # Two-part subjects key a search index only (write_index): the list pages read a link's text or a file's name.
+    subjects = tuple(two_part_subjects(slugs)) if a.index else ()
+    wanted = record_codes(slugs, True, subjects)
 
     from playwright.sync_api import sync_playwright  # runner only
     with sync_playwright() as p:
@@ -1085,7 +1152,7 @@ def main(argv=None) -> int:
         return write_pdf_list(a.pdf_list, listed, wanted, reader.loads)
     if a.index:
         return write_index(a.index, searched, wanted, reader.loads, a.report or REPORT_TITLE,
-                           a.status or STATUS_KEEP, a.client)
+                           a.status or STATUS_KEEP, a.client, subjects)
 
     run = os.environ.get("GITHUB_RUN_ID", "local")
     listed = {norm_code(r["row"]) for r in (found.get("rows_at_load") or {}).get("rows", [])} - {None}
