@@ -798,7 +798,7 @@ def filed_with_outcomes(host_dir: str, objectives_count: bool = False, void=()) 
     run queue.json's never_load names) printed SLOs for; on an objectives-only host, objectives. A slice not filed
     complete counts for nothing, so a read that stopped is asked again whole."""
     out: dict[tuple, str] = {}
-    moves = filed_code_moves(host_dir)
+    moves, only = filed_code_moves(host_dir), filed_code_move_only(host_dir)
     for path in sorted(glob.glob(os.path.join(host_dir, "read_*_p*of*.json"))):
         d = json.load(open(path))
         if not d.get("complete") or str(d.get("run")) in void:
@@ -806,10 +806,19 @@ def filed_with_outcomes(host_dir: str, objectives_count: bool = False, void=()) 
         for row in d.get("rows") or []:
             if row.get("status") == 200 and (row.get("outcomes") or (objectives_count and row.get("objectives"))):
                 out.setdefault(_read_key(row), str(d.get("run")))
-                if row.get("code") in moves:
+                if row.get("code") in moves and only.get(row["code"], str(row.get("course_id"))) == str(row.get("course_id")):
                     # Held under both spellings: an index filed before the move still asks by the filed one.
                     out.setdefault(_read_key(dict(row, code=moves[row["code"]])), str(d.get("run")))
     return out
+
+
+def filed_code_move_only(host_dir: str) -> dict[str, str]:
+    """{cut code: the one outline id a plan moves it for}, for a plan entry that names only_course_id: a cut code two
+    courses share (Chabot's FT 1 is football, outline 7150, and a Fire Technology course, 8924; S866n). The loader's
+    moved() keeps the same rule."""
+    return {p["old_code"]: str(p["only_course_id"])
+            for path in sorted(glob.glob(os.path.join(host_dir, "code_rekey_plan_*.json")))
+            for p in json.load(open(path)).get("plan") or [] if "only_course_id" in p}
 
 
 def filed_code_moves(host_dir: str) -> dict[str, str]:

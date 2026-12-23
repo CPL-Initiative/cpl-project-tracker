@@ -416,3 +416,68 @@ index, with a second reader.
 **Let go:** no PR subscription, check-in or artifact watch was made. The second reader reported once and is done.
 
 Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 11:12-11:45 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5343 @ its head (this section rides in it; the sha is on #3358). Hunt rows added: 0.
+
+**The 12:12Z firing.** No session was live: no PR was open and the 11:12Z firing had released its lock at 11:51Z.
+Not the night's first firing. Lock `S866n 2026-12-23T12:12Z`, released at the end. COBIx's newest comment on #3358
+is still the misfiled-subjects read of Dec 22 04:52Z. #5343 had merged at 11:51Z.
+
+Mode: one session, tail mode (3 programs ready against a floor of 25, census of Dec 23 06:41Z, 30 more waiting on a
+reader change; no rotation capture until 06:12Z Dec 25; the UTC day's one full outline read and one index were used
+by the 06:12Z firing). With the queue quiet, the firing closed #5343 on live data and built the data step of the
+Chabot row. One second reader ran; no worker agent ran.
+
+- **#5343 is live.** `supabase-migrate.yml` run 51325315057 applied the guarded update from `main` (success). Live
+  SELECT 12:14Z: 0 rows of City College of San Francisco under an `SC ` code, 30 under F SC or P SC, and all 30
+  planned ids at their full code. The hunt row stays open for the fresh index and the new-only reread.
+- **#5344, the guarded re-key of Chabot's 68 live outline rows (high-risk by path: a migration with its apply;
+  waiting on COBIx).** `AQA 1` becomes `PEAC AQA1`, `BB 13` becomes `ATHL BB13` and `BAL 1` becomes `DANC BAL1`:
+  34 courses (12 ATHL, 1 DANC, 21 PEAC), an SLO row and an objective row each, all of read 44472580748;
+  `course_code` only, nothing inserted or deleted. The guard wants the 68 listed ids, each under its cut code, kind
+  and fingerprint, no other row of the college under a planned cut code and no row already at a full code. Live
+  read 12:17Z: the 68 rows equal the plan by an md5 digest over id, code, kind, fingerprint, read run and source
+  system, and 0 rows sit at a full code. Undo: the `_rollback.sql` beside it and the runner's backup table.
+- **The count is 34 courses, not the 16 of the 10:17Z read.** The college's loaded program records print exactly 34
+  codes whose number starts with letters, each reads as a different cut code, and `coci_program_courses` holds all
+  34 under the full code with the live row's title.
+- **The plan file keeps the move.** `kb/course_outcomes/chabot/code_rekey_plan_s866n.json` is read by the loader
+  and the reader as City College of San Francisco's is (#5343), so a later load of host `chabot` posts the full
+  code and a new-only reread asks for none of the 34 again. `tests/chabot_code_rekey_s866n_test.py` 20 of 20, in
+  `js-tests.yml`. No reader code changes.
+- **The index's own fix for Chabot is not built, and the hunt row says why.** No filed index or read keeps the
+  host's subject and number fields for these rows, and the sandbox cannot reach `chabot.curriqunet.com` (the
+  session's network settings refuse the host), so the fix waits for a row printed by a runner's preparation run.
+  With the plan file in place it matters only for a lettered course the records add later.
+- **Steps 5 to 10:** the Library read again at 12:20Z (the same six records read `requested`; no record changed
+  since Dec 22 15:43Z); the rest as read at 09:30Z.
+
+**The second reader on #5344: fix first, then merge and apply; the fixes are on the head.** It ran the migration
+through the runner's wrapper on a scratch Postgres: the forward file changed exactly 68 rows and backed up 68,
+raised and left the table unchanged on every broken case (an extra cut row, a taken full code, a missing row, a
+changed fingerprint, a swapped kind, a changed read run, a second run), and the rollback restored the table. Over
+all 78 host folders the loader differs only at `chabot` (68 of 2,026 rows, `course_code` only); the outline queue
+prints the same on both trees; a new-only reread of the filed index asks for none of the 34. **Its one major
+finding: FT 1 is two courses.** Chabot's index holds Intercollegiate Football (outline 7150, ATHL FT1) and Fire
+Technology's Principles of Emergency Services (outline 8924) under FT 1, and five program records print FT 1 bare.
+The two live rows are football's, so the SQL stands; the plan would have filed a later read of 8924 as ATHL FT1.
+Fixed: the FT 1 entry carries `only_course_id` 7150, and `moved()` in the loader and `filed_with_outcomes()` in the
+reader honor it (so both files are in this PR after all). Also fixed: the rollback's read-back comment, and the
+test now pins each clause's college, the source system, the raise and the direction of each `set` (24 of 24).
+Not fixed, noted: `kb/_mid_outcomes_compare.py` re-keys only De Anza when it reads committed files (the workflow
+reads live); and **no load of host `chabot` between the merge and the apply** (`.load` names `cccd` today).
+
+Hunt rows: added 0, closed 0, rechecked 2 (`hunt-courses-ccsf-outline-codes-lost-first-letter-s866n` to Dec 24 with
+the live result and what is left; `hunt-courses-chabot-lettered-numbers-live-under-cut-code-s866n` to Dec 24 with
+the wider count, #5344 and why the index fix waits). Two `cpl_memory` rows:
+`m-ccsf-two-part-subject-rekey-live-s866n`, `d-chabot-lettered-number-live-rekey-s866n`. The docs lint ran: only
+its standing counts (122 heavy vault paths, 8 oversized documents).
+
+**For the next firing.** 1. #5344: COBIx's verdict (about 13:00Z), then the merge workflow; after it merges, record
+the migrate run id and the live SELECT (expect 68 rows of Chabot under ATHL, DANC or PEAC lettered codes and 0 of
+the 68 ids under a cut code). 2. City College of San Francisco: a fresh index (a preparation run from 00:00Z
+Dec 24), then the new-only reread with `--dry` before the load. 3. Golden West's new-only reread from 00:00Z
+Dec 24; read the receipt's `reparsed_held`. 4. Thursday's rotation, 06:12Z Dec 25. 5. The credential watch for
+Dec 24. 6. Chabot's index fix, from a row a runner's preparation run prints.
+
+**Let go:** no PR subscription, check-in or artifact watch was made. The second reader reported once and is done.
+
+Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 12:12-12:45 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5344 @ its head (this section rides in it; the sha is on #3358). Hunt rows added: 0.

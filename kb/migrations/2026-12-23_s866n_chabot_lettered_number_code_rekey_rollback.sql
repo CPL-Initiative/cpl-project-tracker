@@ -84,5 +84,5 @@ back as (
   returning o.id
 )
 select count(*) as restored from back;
--- Read back: expect 68.
+-- Read back: expect 8 (two rows under each of the four codes named).
 --   select count(*) from public.course_outcomes where college = 'Chabot College' and course_code in ('AQA 1', 'BB 13', 'BAL 1', 'SOC 1');

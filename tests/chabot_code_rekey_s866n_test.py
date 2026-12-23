@@ -101,6 +101,12 @@ check("GUARD: the update runs only under the guard, on the planned ids, and the 
       and "o.course_code in (select old_code from plan)" in flat(fwd)
       and "join plan p on p.new_code = o.course_code" in flat(fwd)
       and "(select count(*) from target) = 68 and (select n from cut) = 68 and (select n from taken) = 0 as ok" in flat(fwd))
+check("GUARD: every clause reads this college, the target reads the source system, a refusal raises, and each file "
+      "sets the code the right way",
+      flat(fwd).count("o.college = 'Chabot College'") == 3 and "o.source_system = 'curriqunet'" in flat(fwd)
+      and "::int::text::jsonb" in flat(fwd) and "set course_code = t.new_code" in flat(fwd)
+      and "select o.id, p.new_code from public.course_outcomes o join plan p on p.id = o.id" in flat(fwd)
+      and "set course_code = p.old_code" in flat(back) and "with plan(id, new_code, old_code) as" in flat(back))
 check("GUARD: the rollback touches a listed id that still carries its full code, at this college",
       "where o.id = p.id and o.college = 'Chabot College' and o.course_code = p.new_code" in flat(back))
 
@@ -120,6 +126,19 @@ check("the plan changes the code of the 68 rows and nothing else the load posts"
       len(before) == len(got) and sum(a != b for a, b in zip(before, got)) == 68
       and all(a == b or dict(a, course_code=b["course_code"]) == b for a, b in zip(before, got)), len(got))
 
+# FT 1 is two courses: football (outline 7150) moves, Fire Technology's own FT 1 (outline 8924) stays.
+shared = collections.Counter(index.norm_code(raw) for raw in index._record_raw_codes("chabot")
+                             if re.fullmatch(r"\s*[A-Z]{2,4}[ \-]?\d{1,3}[A-Z]?\s*", raw.upper()))
+check("the records print one planned cut code bare, FT 1, and its entry alone names the outline it moves for",
+      {c for c in OLD if shared.get(c)} == {"FT 1"}
+      and {p["old_code"]: p["only_course_id"] for p in P if "only_course_id" in p} == {"FT 1": 7150}
+      and [p["course_id"] for p in P if p["old_code"] == "FT 1"] == [7150], sorted(c for c in OLD if shared.get(c)))
+moves = load.code_moves("chabot")
+check("GUARD: the loader moves football's FT 1 and leaves a read of outline 8924 at FT 1",
+      load.moved({"code": "FT 1", "course_id": 7150}, moves)["code"] == "ATHL FT1"
+      and load.moved({"code": "FT 1", "course_id": 8924}, moves)["code"] == "FT 1"
+      and load.moved({"code": "AQA 1", "course_id": 99999}, moves)["code"] == "PEAC AQA1")
+
 # The reader's new-only count: a course whose live rows a plan moved is held under both codes.
 reader = mod("reader", "kb/_course_outcomes_read.py")
 have = reader.filed_with_outcomes(folder)
@@ -130,6 +149,10 @@ check("GUARD: a new-only reread holds the 34 courses under the full code (an ind
 old_index = json.load(open(os.path.join(ROOT, "kb", "course_outline_index", "index_44253437890.json"), encoding="utf-8"))
 asked = {c["code"] for c in reader.new_only(reader.wanted_courses(old_index, ["chabot"]), have)[0]}
 check("GUARD: on the filed index the reread asks for none of the 34 cut codes", not (asked & OLD), sorted(asked & OLD))
+check("GUARD: Fire Technology's FT 1 (outline 8924) is not held by football's read: a reread asks for it when "
+      "the index offers it", ("FT 1", "8924", "") not in have and ("ATHL FT1", "8924", "") not in have
+      and reader.filed_code_move_only(folder) == {"FT 1": "7150"}
+      and reader.filed_code_move_only(os.path.join(ROOT, "kb", "course_outcomes", "ccsf")) == {})
 fresh = dict(old_index, index=dict(old_index["index"]))
 for p in P:
     fresh["index"][p["new_code"]] = fresh["index"].pop(p["old_code"])

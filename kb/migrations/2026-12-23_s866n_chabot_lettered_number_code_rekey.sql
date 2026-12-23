@@ -118,7 +118,7 @@ select case when g.ok and (select count(*) from moved) = 68
        end as result
 from guard g;
 
--- Read back: expect 68 and 0.
+-- Read back: expect 68 and 0 (FT 1 may later hold Fire Technology's own course, outline 8924; it is not football's).
 --   select count(*) filter (where course_code ~ '^(ATHL|DANC|PEAC) [A-Z]{2,4}[0-9]') full_code,
 --          count(*) filter (where course_code in ('AQA 1', 'BB 13', 'BAL 1')) cut
 --   from public.course_outcomes where college = 'Chabot College';

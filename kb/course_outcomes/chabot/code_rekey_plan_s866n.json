@@ -4,7 +4,7 @@
  "college": "Chabot College",
  "host": "chabot",
  "cause": "kb/_course_outline_index.py reads a course number as digits behind at most one letter, so a number that starts with two to four letters (PEAC AQA1) keyed as those letters and the digits (AQA 1); index 44253437890 and reads 44264136885 and 44472580748 filed the cut code, and read 44472580748 is the one loaded",
- "rule": "a live cut code moves to the one code the college's loaded program records print that reads as it (12 ATHL, 1 DANC, 21 PEAC; no cut code is printed under two subjects), spelled as the records and coci_program_courses spell it",
+ "rule": "a live cut code moves to the one lettered code the college's loaded program records print that reads as it (12 ATHL, 1 DANC, 21 PEAC), spelled as the records and coci_program_courses spell it. One cut code is also a course of its own: FT 1 is Fire Technology's Principles of Emergency Services (outline 8924, printed bare by five program records) beside Intercollegiate Football (outline 7150, ATHL FT1). The two live FT 1 rows are football's, and the entry carries only_course_id 7150 so a later read of 8924 stays FT 1",
  "codes": 34,
  "rows": 68,
  "live_check": {
@@ -44,7 +44,8 @@
    "objective_fingerprint": "920b4943609ba4e851d5c0a0fce10a58",
    "slo_id": 36350,
    "slo_fingerprint": "c5783b03e29a74a9b4bf9be381579ae7",
-   "title_check": "coci_program_courses"
+   "title_check": "coci_program_courses",
+   "only_course_id": 7150
   },
   {
    "old_code": "MCC 7",
