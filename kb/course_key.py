@@ -22,7 +22,9 @@ Palomar's program records spell a code with a prefix its outlines do not print: 
 the outline AC 701), N for noncredit (N ESL 901 is ESL 901) and NAP (NAPPRE901 is PRE 901). 130 Active-program
 courses held SLO rows and were counted as lacking them (live read 2026-12-23T09:18Z: AP 92, N 30, NAP 8; the same
 read found the shape at no other college). prefix_aliases() joins such a code to its outline, and only when every
-one of these holds, so it never moves a code that could be a course of its own:
+one of these holds, so it never moves a code that is a course of its own on an Active program or in the outlines
+(one gap is left open on purpose: N MATH 15 would join a credit MATH 15 that holds an outline and sits on no
+Active program; no such pair is live at Palomar, where every N target is a noncredit outline, second read of #5339):
   - the college is listed in PROGRAM_CODE_PREFIXES (the rule is the college's, never statewide);
   - no outline carries the full code;
   - an outline carries the code without the prefix (the longest listed prefix that fits wins);
