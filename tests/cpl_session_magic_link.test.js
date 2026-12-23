@@ -115,11 +115,6 @@ function json(s) { try { return JSON.parse(s); } catch (e) { return null; } }
   {
     check("(E) the keeper lands the link before its first tick",
       /consumeAuthHash\(\);\s*\n\s*start\(\);/.test(src));
-    const uc = fs.readFileSync("unified_courses.js", "utf8");
-    check("(E) ⭐ the old Common Course Reference tab no longer lands the link",
-      !/indexOf\(\s*["']access_token=/.test(uc) && !/consumeAuthHash/.test(uc));
-    check("(E) a curator who signed in there still returns to its list",
-      /stashReturnTab\("unified-courses"\)/.test(uc) && /split\("\/"\)\[0\] === "unified-courses"/.test(uc));
     // cpl_news.js keeps its own capture for the lazy news view; it runs only after the keeper, on a hash already read.
     const readers = fs.readdirSync(".").filter((f) => /\.js$/.test(f) && f !== "cpl_session.js" && f !== "cpl_news.js")
       .filter((f) => /indexOf\(\s*["']access_token=["']\s*\)/.test(fs.readFileSync(f, "utf8")));

@@ -360,7 +360,7 @@ The dashboard renders a left-rail nav of top-level tabs, navigated via URL
 hash so they are linkable and survive a refresh. `tabs.js` **auto-derives
 `VALID_TABS` from the rendered nav buttons** — adding a tab is "drop a nav
 button + a pane," no whitelist edit. The core data tabs (the rest —
-`unified-courses`/CCR, `canonical-subj4`/CSR, `credential-reference`/CER,
+`credential-reference`/CER,
 `exhibit-adoption`, `tmc-builder`/TMC Builder (§7d), `pipeline`, `letters` —
 are documented elsewhere; Sierra AI, which replaced the `chatbot`/CPL Assistant
 tab on 2026-10-16, is detailed in §7c):

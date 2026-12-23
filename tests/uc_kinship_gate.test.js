@@ -12,19 +12,14 @@
 //     rows exist. Lane: AUTO 120 X no longer queues (its evidence folds);
 //     FLSP M1379 stays contested; kin-failed members are pre-unchecked.
 //
-//  B. jsdom drive of the real consumer: the ⚠ title-mismatch chip renders and
-//     the member starts UNCHECKED; the all-mismatched group banner shows; the
-//     "🧾 stale evidence" badge renders on a gated row; the Session-41 CSS
-//     (title wrap + white member-table headers) is injected.
+//  The half that drove the Common Course Reference tab went with the tab (2026-12-23); this file still guards what the
+//  daily build writes.
 //
 // Run from repo root: `npm test` (or `node tests/uc_kinship_gate.test.js`).
 const fs = require("fs");
-const { JSDOM } = require("jsdom");
 
 const results = [];
 function check(name, cond) { results.push([name, !!cond]); }
-function txt(el) { return (el && el.textContent || "").trim(); }
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function loadPayload(file, globalName) {
   const src = fs.readFileSync(file, "utf8");
@@ -158,98 +153,7 @@ const firstZero = eg.findIndex((g) => g.score === 0);
 check("score-0 (stale-receipt) groups rank after every kin-backed group",
   firstZero === -1 || eg.slice(firstZero).every((g) => g.score === 0));
 
-// ── B. jsdom consumer drive (stubbed payload — UI mechanics) ───────────────
-const src = fs.readFileSync("unified_courses.js", "utf8");
-const rows = [
-  { kind: "Course", id: "AUTO M9901", title: "Advanced Engine Performance", id_system: "M-ID",
-    disc: "Automotive Technology", credit: "Credit", units: 6.0, top: "0948.00", subj: ["AUT"],
-    members: 2, adopted: [], potential: [], conf: 0.7, locked: false,
-    match: { evidence: { "C-ID:AUTO 999 X": 1 }, kin: {} },
-    flags: { over_merged: false, credit_mixed: false, top_mixed: false, ncc_mixed: false } },
-];
-const sugStub = {
-  groups: [], singleton_groups: [], family_groups: [],
-  evidence_count: 1,
-  evidence_groups: [{
-    sig: "AUTO 999 X", official: "Automatic Transmissions and Transaxles", n: 2,
-    score: 0, tm: 1,
-    members: [
-      { id: "AUTO 999 X", t: "Automatic Transmissions and Transaxles", s: "AUTO", u: null, k: "C-ID" },
-      { id: "AUTO M9901", t: "Advanced Engine Performance", s: "AUT", u: 6.0, k: "M-ID",
-        ev: { "AUTO 999 X": 1 }, tm: 1, x: 1 },
-    ],
-  }],
-};
-const html = `<!DOCTYPE html><html><head></head><body>
-<div id="tab-unified-courses">
-  <div id="uc-toolbar"></div><div id="uc-summary"></div><div id="uc-table-wrap"></div>
-</div>
-<script>
-  window.CPL_UNIFIED_COURSES = ${JSON.stringify({ rows: rows, colleges: ["A"], mq_disciplines: ["Automotive Technology"], topmap: {} })};
-  window.CPL_UC_SUGGESTIONS = ${JSON.stringify(sugStub)};
-</script>
-</body></html>`;
-
-const dom = new JSDOM(html, { runScripts: "dangerously", url: "https://example.org/" });
-const { window } = dom;
-window.sessionStorage.setItem("cpl_sb", JSON.stringify({
-  access_token: "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0In0.c2lnbmF0dXJl",
-  refresh_token: "r", email: "test@rccd.edu", exp: Date.now() + 3600000,
-}));
-window.fetch = (url, opts) => {
-  const method = (opts && opts.method) || "GET";
-  return Promise.resolve({ ok: true, status: method === "GET" ? 200 : 201, json: () => Promise.resolve([]) });
-};
-window.alert = () => {};
-
-let threw = false;
-try { window.eval(src); } catch (e) { threw = true; console.error("init threw:", e); }
-check("consumer init does not throw", !threw);
-
-(async function main() {
-  await sleep(120);
-  const doc = window.document;
-
-  // Session-41 CSS injection: title wrap + white member-table headers.
-  const fixCss = doc.getElementById("uc-fix-css");
-  check("uc-fix-css injected", !!fixCss);
-  check("title column wraps instead of ellipsis",
-    fixCss && /td:nth-child\(3\) \.uc-trunc\{white-space:normal/.test(fixCss.textContent));
-  // ⚠️ The ink is --on-accent, not a literal #fff (S248). The band is
-  // var(--navy-primary), which is on the INK scale: #1C1C1A in light but
-  // #ECE9E2 in dark, so a fixed white vanished on it at 1.21:1. --on-accent is
-  // #FFFFFF in light — this rule renders identically to before — and #141413 in
-  // dark. The check still guards the ORIGINAL intent (Session 41: the headers
-  // must carry an explicit ink and not inherit); it no longer pins the spelling.
-  check("member-table headers carry an explicit ink that travels with the band",
-    fixCss && /\.uc-member-table th\{color:var\(--on-accent\)/.test(fixCss.textContent));
-
-  // The gated row's badge: evidence present, nothing folds, all witnesses
-  // failed → "🧾 stale evidence" with the mismatch count in the tooltip.
-  const badges = Array.from(doc.querySelectorAll(".uc-badge"));
-  const stale = badges.find((b) => /stale evidence/.test(txt(b)));
-  check("'🧾 stale evidence' badge renders on the gated row", !!stale);
-  check("its tooltip carries the title-mismatch annotation",
-    stale && /title-mismatched/.test(stale.getAttribute("title") || ""));
-
-  // Open the worklist: banner + ⚠ chip + pre-unchecked member.
-  const sugBtn = Array.from(doc.querySelectorAll("button, a")).find((b) => /Suggested merges/.test(txt(b)));
-  check("✨ Suggested merges control present", !!sugBtn);
-  sugBtn.dispatchEvent(new window.Event("click"));
-  await sleep(250);
-
-  check("all-mismatched group banner renders",
-    /Every witness in this group is title-mismatched/.test(doc.body.textContent));
-  const chips = Array.from(doc.querySelectorAll("span")).filter((s) => /title mismatch/.test(txt(s)));
-  check("⚠ title-mismatch chip renders on the kin-failed member", chips.length >= 1);
-  const dialogBoxes = Array.from(doc.querySelectorAll("div")).filter((d) => /Proposed unified title/.test(txt(d)));
-  const box = dialogBoxes[dialogBoxes.length - 1];
-  const cbRows = box ? Array.from(box.querySelectorAll("input[type=checkbox]")) : [];
-  const mismatchCb = cbRows.find((cb) => (cb.parentNode.textContent || "").indexOf("AUTO M9901") >= 0);
-  check("kin-failed member starts UNCHECKED", mismatchCb && !mismatchCb.checked);
-
-  let pass = 0;
-  for (const [n, ok] of results) { console.log((ok ? "PASS" : "FAIL") + "  " + n); if (ok) pass++; }
-  console.log(`\n${pass}/${results.length} assertions passed`);
-  process.exit(pass === results.length && results.length > 0 ? 0 : 1);
-})();
+let pass = 0;
+results.forEach(([n, ok]) => { console.log((ok ? "PASS  " : "FAIL  ") + n); if (ok) pass++; });
+console.log("\n" + pass + "/" + results.length + " checks passed");
+process.exit(pass === results.length && results.length > 0 ? 0 : 1);

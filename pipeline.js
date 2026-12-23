@@ -290,25 +290,24 @@
   // end of a re-mint cycle. They get top billing. The other tag counts are
   // shown as supporting context.
   var CLEANUP_RECEIPT_RULES = [
-    { tag: "subject_collision_signal", label: "Subject collision (Phase 1e re-mint target)", target: 0 },
+    { tag: "subject_collision_signal", label: "Code is not its common subject's", target: 0 },
     { tag: "mid_id_off_scheme",        label: "MID off-scheme",                     target: 0, tolerate_blank_discipline: true },
   ];
-  // Labels match the Unified Courses tab's triage filter (unified_courses.js,
-  // TRIAGE_PRED), so a count read here names the filter that lists its rows.
-  // Every tag that filter names is here; tests/pipeline_ui.test.js holds the two
-  // lists together.
+  // A tag the Courses List filters by carries that filter's words (coci_lookup.js,
+  // JOB_FILTERS), so a count read here names the filter that lists its rows;
+  // tests/pipeline_ui.test.js holds the two lists together.
   var SUPPORTING_RULES = [
     { tag: "blank_discipline",                    label: "Blank discipline (curator backlog)" },
-    { tag: "blank_description",                   label: "Blank description" },
-    { tag: "seed_untouched_discipline",           label: "Seed untouched (never reviewed)" },
+    { tag: "blank_description",                   label: "No catalog description" },
+    { tag: "seed_untouched_discipline",           label: "Discipline no seed has touched" },
     { tag: "top_discipline_disagreement",         label: "TOP mismatch" },
-    { tag: "discipline_title_mismatch",           label: "Title mismatch (likely misassigned)" },
-    { tag: "description_discipline_disagreement", label: "Description mismatch" },
-    { tag: "generic_title_concrete_discipline",   label: "Generic title (can't justify discipline)" },
-    { tag: "subject_discipline_outlier",          label: "Subject-code outlier (likely mis-mint)" },
-    { tag: "unit_anomaly",                        label: "Unit anomaly (high member-unit variance)" },
-    { tag: "member_top_divergence",               label: "Cross-discipline over-merge (member TOP)" },
-    { tag: "merge_into_orphan",                   label: "Orphan merge target (dangling pointer)" },
+    { tag: "discipline_title_mismatch",           label: "Title points to another common subject" },
+    { tag: "description_discipline_disagreement", label: "Description points to another common subject" },
+    { tag: "generic_title_concrete_discipline",   label: "Title too generic for its common subject" },
+    { tag: "subject_discipline_outlier",          label: "Local subject points to another common subject" },
+    { tag: "unit_anomaly",                        label: "A unit anomaly" },
+    { tag: "member_top_divergence",               label: "Local courses span several common subjects" },
+    { tag: "merge_into_orphan",                   label: "Merged into a course that is gone" },
   ];
 
   function countTags(rows) {

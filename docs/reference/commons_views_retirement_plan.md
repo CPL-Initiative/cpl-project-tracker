@@ -237,8 +237,8 @@ it touches writes, sign-in, workflows or pages.yml, which makes it high-risk and
 
 **Wave 3.**
 
-10. CCR: the courses handoff's step 3 (the ways in), then step 4 (delete the tab, about 67 `uc_*` tests). Retire the
-    merge editor. **Correction to the handoff's step 4:** it calls `unified_courses_index.js` and
+10. **DONE (S868 #5353, S869): the tab is deleted; `#unified-courses` opens `#coci-lookup/courses`.** CCR: the courses
+    handoff's step 3 (the ways in), then step 4 (delete the tab, about 67 `uc_*` tests). Retire the merge editor. **Correction to the handoff's step 4:** it calls `unified_courses_index.js` and
     `unified_courses_details.js` tab-only; `#commons/lists/courses` reads both, so both keep being written. A
     separate PR stops writing only `unified_courses_standalone.js` and `unified_courses_suggestions.js`, after a check
     that nothing else reads them. This PR marks `docs/courses_retirement_handoff.md` superseded.

@@ -37,7 +37,7 @@ for (const f of files) {
 }
 check("(1) ⭐ no kb_curation select literal names reviewer_email or validated_by", bad.length === 0, bad.join(", "));
 
-const READERS = ["exhibits.js", "unified_courses.js", "statewide_interactive.js", "credential_reference.js"];
+const READERS = ["exhibits.js", "statewide_interactive.js", "credential_reference.js"];
 const HELPER_RE = /function curationWho\(\) \{[\s\S]*?\n  \}\n  var CURATION_ANON[\s\S]*?function curationFetch\(url, headers, st\) \{[\s\S]*?\n  \}\n  function curationRows\(arr\) \{[\s\S]*?\n  \}\n/;
 const missing = READERS.filter((f) => !HELPER_RE.test(fs.readFileSync(path.join(ROOT, f), "utf8")));
 check("(2) each email reader defines curationWho, curationFetch and curationRows", missing.length === 0, missing.join(", "));

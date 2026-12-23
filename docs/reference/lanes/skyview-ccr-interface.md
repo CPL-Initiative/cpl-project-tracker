@@ -59,7 +59,7 @@ Cañada's mojibake label is repaired for display only. "X Credit" folds into "X"
   restore once after the roster loads, drop and name stale entries, and arm a `beforeunload` guard
   only while a move is staged. *Saved moves stay* where they were saved, "saved, waiting for the next
   rebuild" (`--row-saved`); one anon, Range-paged GET of `kb_curation` merge_into `CN:` rows overlays
-  saves the map has not rebuilt yet. Saved rows are undone in COBI's Common Course Reference tab.
+  saves the map has not rebuilt yet. Saved rows are undone in COBI's Courses List.
 - *C-ID/CCN rule.* C-ID and CCN courses are not mapped to M-IDs. `prototype/ccr_universe_cid.json`
   (`kb/_build_ccr_universe.py --cid-only`, an exact join to `cid_articulations.json`, sequence and
   archived rows out) flags 18,449 control numbers; 234 sit inside 175 M-ID points today. A C-ID course

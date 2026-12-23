@@ -253,7 +253,7 @@ check("⭐ --gold-accent is NOT redefined dark either — the pair only works if
 // when it starts painting an accent fill.
 const surfaces = ["CPL_Dashboard.html", "index.html", "excel_to_dashboard.py",
                   "admin.js", "raci.js", "tmc_builder.js",
-                  "workplan_goals.js", "unified_courses.js", "credential_reference.js",
+                  "workplan_goals.js", "credential_reference.js",
                   "contracts.js", "nc_learning_partners.js",
                   "sierra_training.js", "mission_control.js", "cpl_pathways.js",
                   "map_users.js", "cpl_news.js", "team_phrases.js",
@@ -519,9 +519,9 @@ check("⭐ no raw slate ink on a themed ground (#374151/#3A3A36/#4B5563/#5A6478/
 // removal, so the light value moved into the fallback slot of
 // `var(--glass-quiet, rgba(255,255,255,.5))` and light renders unchanged.
 // This guard is the general form: a BARE translucent white must not come back
-// on any of the three, whatever the recipe is called next.
-for (const [file, sel] of [["index.html", ".uc-badge {"],
-                           ["credential_reference.js", ".cr-chip{"]]) {
+// on what is left of the three, whatever the recipe is called next.
+// .cs-badge and .uc-badge went with their retired tabs (2026-12-23).
+for (const [file, sel] of [["credential_reference.js", ".cr-chip{"]]) {
   const src = stripComments(fs.readFileSync(file, "utf8"));
   const rule = src.split("\n").find((ln) => ln.includes(sel) && /background/.test(ln)) || "";
   check("⭐ " + file + " " + sel.trim() + " does not fill with a BARE translucent white"

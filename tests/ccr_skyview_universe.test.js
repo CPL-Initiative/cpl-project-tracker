@@ -175,15 +175,8 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
     /noopener/.test(q("#u-ccr-list").getAttribute("rel") || "") &&
     /Courses List/.test(text("#u-ccr-list")),
     q("#u-ccr-list") ? q("#u-ccr-list").outerHTML.slice(0, 120) : "∅");
-  /* ⚠️ Inside COBI the CCR tab IS the page this map is framed in, so a link out
-     would open the page the reader is already on. Framed, the item is a BUTTON
-     that posts to the page around the frame (unified_courses.js listens and
-     swaps the frame for the list), and the close does the same. jsdom cannot
-     frame the page, so the mechanism is asserted at the source — deleting
-     either branch is the failure mode. */
-  check("(A) ⭐ framed inside that very tab, the CCR item and the close hand off to the page around the frame",
-    /if\(framed\(\)\)\{[\s\S]{0,240}id="u-ccr-list"/.test(ujs) && /tellParent\("list"\)/.test(ujs) &&
-    /tellParent\("close"\)/.test(ujs) && /postMessage\(\{type:"skyview", action:action\}/.test(ujs));
+  check("(A) ⭐ SkyView is always its own window: no code for the tab that used to frame it",
+    !/framed\(|postMessage|skyview-host/.test(ujs));
   /* One word, and it stops looking like a different grain: an island is a
      DISCIPLINE, while COBI spends "subject" on SUBJ4 codes in its Common
      Subjects Reference tab — the grain the workspace's By subject view now
@@ -426,8 +419,8 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
     // internal curation tool, and Share would put the map a whole group away
     // from the reference it is a view of.
     const nav = fs.readFileSync(path.join(ROOT, "nav_groups.js"), "utf8");
-    check("(A) ⭐ SkyView is grouped with the Common Course Reference, not with Share",
-      /id: 'reference'[^}]*'unified-courses', 'skyview'/.test(nav) &&
+    check("(A) ⭐ SkyView is grouped with Courses and Programs, not with Share",
+      /id: 'reference'[^}]*'skyview', 'coci-lookup'/.test(nav) &&
       !/id: 'share'[^}]*'skyview'/.test(nav));
   }
 

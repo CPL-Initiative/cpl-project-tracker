@@ -3,8 +3,11 @@ title: "Courses retirement handoff: the old Common Course Reference tab into the
 date: 2026-11-04
 session: Courses retirement, side session (SkyJujube)
 tags: [handoff, commons, commons-list, courses-list, ccr, signin, views]
-status: current
+status: superseded
 ---
+
+> **Superseded 2026-12-23 (S869): the retirement is finished.** The tab is deleted and `#unified-courses` opens the
+> Courses List. What is left is in [`commons_views_retirement_plan`](reference/commons_views_retirement_plan.md), Wave 3.
 
 # You are SkyKumquat, the Courses retirement's next build
 

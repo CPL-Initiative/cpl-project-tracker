@@ -34,7 +34,7 @@ const NAV = `
   <button class="cpl-tab" data-tab="vision-2030">Vision 2030</button>
   <button class="cpl-tab" data-tab="military-partnerships">Military Partnerships</button>
   <button class="cpl-tab" data-tab="annual-report">Annual Report</button>
-  <button class="cpl-tab" data-tab="unified-courses">Common Course Reference</button>
+  <button class="cpl-tab" data-tab="coci-lookup">Courses and Programs</button>
   <button class="cpl-tab" data-tab="credential-reference">Common Exhibit Reference</button>
   <button class="cpl-tab" data-tab="exhibit-adoption">Exhibit Adoption</button>
   <button class="cpl-tab" data-tab="tmc-builder">TMC Builder</button>
@@ -74,8 +74,8 @@ function makeWin() {
     doc.querySelector('[data-tab="dashboard"]').closest(".cpl-nav-group") === null);
   check("Activities lands in the Workplan group",
     doc.querySelector('[data-tab="activities-projects"]').closest('[data-nav-group="workplan"]') !== null);
-  check("CCR lands in Reference & Curation",
-    doc.querySelector('[data-tab="unified-courses"]').closest('[data-nav-group="reference"]') !== null);
+  check("Courses and Programs lands in Reference & Curation",
+    doc.querySelector('[data-tab="coci-lookup"]').closest('[data-nav-group="reference"]') !== null);
   check("externals land in Share",
     doc.querySelector('a[href="sierra/"]').closest('[data-nav-group="share"]') !== null);
 
@@ -94,8 +94,8 @@ function makeWin() {
     nav.querySelector('[data-nav-group="reference"]').classList.contains("collapsed"));
 
   // (d) activation force-opens the group
-  w.dispatchEvent(new w.CustomEvent("cpl-tab-activated", { detail: { tab: "unified-courses" } }));
-  check("activating CCR opens Reference & Curation",
+  w.dispatchEvent(new w.CustomEvent("cpl-tab-activated", { detail: { tab: "coci-lookup" } }));
+  check("activating Courses and Programs opens Reference & Curation",
     !nav.querySelector('[data-nav-group="reference"]').classList.contains("collapsed"));
 
   // (e) header click persists state
