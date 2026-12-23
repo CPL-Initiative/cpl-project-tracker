@@ -481,3 +481,34 @@ Dec 24. 6. Chabot's index fix, from a row a runner's preparation run prints.
 **Let go:** no PR subscription, check-in or artifact watch was made. The second reader reported once and is done.
 
 Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 12:12-12:45 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5344 @ its head (this section rides in it; the sha is on #3358). Hunt rows added: 0.
+
+**The 13:12Z firing.** No session was live: no PR was open and the 12:12Z firing had released its lock. Not the
+night's first firing. Lock `S866n 2026-12-23T13:12Z`, released at the end. COBIx's newest comment on #3358 is still
+the misfiled-subjects read of Dec 22 04:52Z. #5344 had merged at 12:50Z on COBIx's read of its head (12:33Z).
+
+Mode: one session, tail mode (3 programs ready against a floor of 25, census of Dec 23 06:41Z, 30 more waiting on a
+reader change; no rotation capture until 06:12Z Dec 25; the UTC day's one full outline read and one index were used
+by the 06:12Z firing). The firing closed #5344 on live data and built nothing new. No worker agent and no second
+reader ran.
+
+- **#5344 is live.** `supabase-migrate.yml` run 51336476676 applied the guarded update from `main` (success; the
+  receipt reads 68 updated). Live SELECT 13:13Z: all 68 planned ids sit under an ATHL, DANC or PEAC lettered code
+  (34 codes), 0 sit under a cut code, and the backup table `course_outcomes_backup_m20261223125233` holds 68 rows.
+  No load of host `chabot` ran between the merge and the apply.
+- **Steps 5 to 10** (live read 13:13Z): no to-do marked done since Dec 22; the same six Library records read
+  `requested`, the newest of Dec 16. The rest as read at 09:30Z.
+
+Hunt rows: added 0, closed 0, rechecked 1 (`hunt-courses-chabot-lettered-numbers-live-under-cut-code-s866n` to
+Dec 30 with the live result; the index's own fix is what is left on it). One `cpl_memory` row:
+`m-chabot-lettered-number-rekey-live-s866n`. The docs lint ran: only its standing counts (122 heavy vault paths,
+8 oversized documents).
+
+**For the next firing.** 1. City College of San Francisco: a fresh index (a preparation run from 00:00Z Dec 24),
+then the new-only reread with `--dry` before the load. 2. Golden West's new-only reread from 00:00Z Dec 24; read
+the receipt's `reparsed_held`. 3. Thursday's rotation, 06:12Z Dec 25. 4. The credential watch for Dec 24.
+5. Chabot's index fix, from a row a runner's preparation run prints. 6. Item 2 at the top of this handoff (the lane
+files, the lessons, the INDEX line and `kb/status/subjects.json`) is still owed by Sky 867.
+
+**Let go:** no PR subscription, check-in or artifact watch was made.
+
+Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 13:12-13:25 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0.
