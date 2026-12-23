@@ -15406,7 +15406,6 @@ def main():
             '<script src="college_lookup.js"></script>',
             '<script src="statewide_interactive.js"></script>',
             '<script src="college_report_generator.js"></script>',
-            '<script src="unified_courses.js"></script>',
         ]
         # Remove any existing statewide script tags first to guarantee correct order
         for sw_tag in sw_scripts:
