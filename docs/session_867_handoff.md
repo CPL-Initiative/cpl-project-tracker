@@ -242,3 +242,70 @@ of San Francisco's 28 and Long Beach's seven, with a second reader.
 **Let go:** no PR subscription, check-in or artifact watch was made.
 
 Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 08:12-08:30 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5336 @ fea52a7c. Hunt rows added: 0.
+
+**The 09:12Z firing.** No session was live: #5336 was the one open PR, last touched at 08:39Z by the 08:12Z firing,
+whose lock was released. Not the night's first firing. Lock `S867n 2026-12-23T09:12Z` (the same slip as the last
+firing's: named for the handoff's number; the run is S866n), released at the end. COBIx's newest comment on #3358 is
+still the misfiled-subjects read of Dec 22 04:52Z; it has not yet read #5336.
+
+Mode: one session, tail mode (3 programs ready against a floor of 25, census of Dec 23 06:41Z, 30 more waiting on a
+reader change; no rotation capture until 06:12Z Dec 25; the UTC day's one full outline read and one index were used
+by the 06:12Z firing). With the queue quiet, the firing built the two fixes the night's hunt rows named and read a
+third to its cause. One second reader ran on the matcher change; no worker agent ran.
+
+- **#5338, the guarded delete of Orange Coast's five old SLO blocks (a migration with its apply; waiting on
+  COBIx).** Ids 12891, 13035, 14348, 14552 and 14566 are the Nov 9 blocks that end in a stray "." item. The file
+  pairs each with its corrected row (167779, 167923, 169236, 169440, 169454) and deletes only when the old row is the
+  new row plus that last item; otherwise it raises. A read-only run of the guard at 09:16Z counted 5 of 5, and the
+  runner's `--dry` passes with `declared-rows 5`. The undo re-inserts the five rows as read at 09:16Z (under new ids:
+  the id column is generated; the backup table keeps the old ones). **Done means live:** after the merge,
+  `supabase-migrate.yml` applies it from `main`; the next firing records the run id and one live SELECT (0 old ids,
+  5 new) and closes `hunt-courses-orange-coast-five-slo-blocks-live-twice-s866n`.
+- **#5339, the course key joins Palomar's AP, N and NAP program codes to their outlines (label `cobix-review`;
+  waiting on COBIx).** `kb/course_key.py` `prefix_aliases()` joins a listed college's prefixed program code to the
+  outline that carries it without the prefix, only when no outline carries the full code, no Active course owns the
+  rest and no second code lands there; `PREFIX_SQL` mirrors it in the harvest row. Read-only live runs, 09:21Z to
+  09:27Z: Palomar's SLO courses on Active programs go from 791 to 921 of 1,093 (AP 92, N 30, NAP 8), statewide from
+  63,716 to 63,846, and program courses stay 88,735. The harvest SQL took 49 seconds with the joined keys inlined
+  and 21 with `crk` materialized, so it is materialized. It writes no data.
+- **Long Beach's seven need no alias: a correction to the 08:12Z section.** ANTHC 1001 and ANTH C1001 share the
+  course key (spaces removed), and a live read at 09:18Z finds all seven Active-program codes counted as holding
+  SLOs. The reread still asks the closed-up address and gets 404s; that stays on `hunt-courses-lbcc-404-pages`.
+  So item 5 of the last firing's list is Palomar's 130 only (#5339), and City College of San Francisco's 28 are the
+  row below.
+- **City College of San Francisco's cut codes are the index's, read to the line.** `norm_code()` in
+  `kb/_course_outline_index.py` matches `CODE`, whose subject is one run of letters, so `F SC 106` keys as `SC 106`
+  and `P SC 11L` as `SC 11L`, and a subject whose last part is one letter returns nothing (`O H 50`, `TH A 30`,
+  `LI S 10`, `R E 181`, `R F 101`, `PE A 100`). The college's Active programs name all eight two-part subjects, so
+  the affected count is wider than 28 and is measured again with the fix. The fix changes shared reader code, so
+  it is its own PR with a second reader, then the guarded update of the live codes. Not built this firing.
+- **Steps 5 to 9** (live read 09:30Z): no to-do marked done since Dec 22; the same six Library records read
+  `requested`; no Library record changed since Dec 22 15:43Z; the one Exhibits-tab rule request has its built row.
+  Step 10 was done at 06:12Z.
+
+Hunt rows: added 0, closed 0, rechecked 4 (`hunt-courses-orange-coast-five-slo-blocks-live-twice-s866n` and
+`hunt-courses-palomar-coci-prefix-codes-counted-missing-s866n` to Dec 24, naming #5338 and #5339;
+`hunt-courses-ccsf-outline-codes-lost-first-letter-s866n` to Dec 24 with the cause;
+`hunt-courses-lbcc-404-pages`, still Dec 30, with the correction). Three `cpl_memory` rows:
+`d-palomar-prefix-alias-in-course-key-s866n`, `m-orange-coast-five-old-slo-blocks-guarded-delete-s866n`,
+`f-lbcc-seven-already-join-on-course-key-s866n`. The docs lint ran: only its standing counts (122 heavy vault paths,
+8 oversized documents), nothing from this firing.
+
+**The second reader on #5339: merge, four minor findings.** It ran the harvest SQL on a scratch Postgres and
+the Python rule on 1,500 random colleges with no difference, and found 134 of 139 AP and N joins in Palomar's
+course file carry identical titles (the other five are noncredit retitles; the eight NAP codes are not in that
+file). Fixed in the PR: the docstring now states the one gap (N MATH 15 would join a credit MATH 15 that holds an
+outline and sits on no Active program; none is live). Follow-ups, one PR, kept on the Palomar hunt row:
+`cpl_pathways.js` (the college status line and `outcomeIndex`) and `kb/_build_adopt_align.py` match without the
+alias, so Pathways will show Palomar lower than the Commons; the SQL test restates the string; the title recall
+should be a test.
+
+**For the next firing.** 1. #5336, #5338 and #5339: COBIx's verdict (about 13:00Z), then the merge workflow. After
+#5338 merges, record the migrate run id and the live SELECT, and close its hunt row. 2. Golden West's new-only
+reread from 00:00Z Dec 24; read the receipt's `reparsed_held`. 3. Thursday's rotation, 06:12Z Dec 25. 4. The
+credential watch for Dec 24. 5. The follow-up PR to #5339 (Pathways and the two tests). 6. The index's two-part
+subject fix for City College of San Francisco, with a second reader.
+
+**Let go:** no PR subscription, check-in or artifact watch was made. The second reader reported once and is done.
+
+Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 09:12-09:50 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5336 @ fea52a7c, #5338 @ 7137a728, #5339 @ ba6eeeb2. Hunt rows added: 0.
