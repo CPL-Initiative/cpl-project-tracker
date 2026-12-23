@@ -461,6 +461,9 @@ def read(src, resolve) -> dict:
         courses, slo, obj = e.pop("_courses"), e.pop("_slo"), e.pop("_obj")
         keyer = CK.Keyer(courses, slo | obj)   # one source each: an ambiguous fold keeps both raw keys
         courses, slo, obj = ({keyer.key(k) for k in x} for x in (courses, slo, obj))
+        # A program-record prefix the outlines leave out (Palomar's AP, N and NAP): the code joins its outline.
+        alias = CK.prefix_aliases(e["names"], courses, slo | obj)
+        courses = {alias.get(k, k) for k in courses}
         e["program_courses"]["key_collisions"] = len(keyer.ambiguous)   # folded keys left unfolded (a count only)
         e["program_courses"]["active_courses"] = len(courses)
         e["outcomes"].update({"slo_courses": len(slo), "slo_courses_on_active": len(slo & courses),

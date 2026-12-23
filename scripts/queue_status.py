@@ -312,7 +312,10 @@ amb as (select college, """ + FOLD_SQL % "raw" + """ f from pcr group by 1, 2 ha
 crs as (select distinct p.college, case when m.f is null then """ + FOLD_SQL % "p.raw" + """ else p.raw end code_key
         from pcr p left join amb m on m.college = p.college and m.f = """ + FOLD_SQL % "p.raw" + """),
 slo as (select distinct o.college, case when m.f is null then """ + FOLD_SQL % "o.raw" + """ else o.raw end code_key
-        from ocr o left join amb m on m.college = o.college and m.f = """ + FOLD_SQL % "o.raw" + """ where o.kind = 'slo')
+        from ocr o left join amb m on m.college = o.college and m.f = """ + FOLD_SQL % "o.raw" + """ where o.kind = 'slo'),
+outl as (select distinct o.college, case when m.f is null then """ + FOLD_SQL % "o.raw" + """ else o.raw end code_key
+         from ocr o left join amb m on m.college = o.college and m.f = """ + FOLD_SQL % "o.raw" + """),
+""" + CK.PREFIX_SQL + """
 select (select count(*) from program_source_registry) colleges,
   (select count(*) from program_source_registry where catalog_url is not null) catalog_links,
   (select count(*) from program_source_registry where cor_access is not null) cms_links,
@@ -323,7 +326,7 @@ select (select count(*) from program_source_registry) colleges,
   (select count(*) from rec where record->'program' ? 'outcomes') plo_read,
   (select count(*) from rec where record->'program' ? 'careers') careers_read,
   (select count(*) from crs) program_courses,
-  (select count(*) from crs c join slo s on s.college = c.college and s.code_key = c.code_key) slo_courses;"""
+  (select count(*) from crk c join slo s on s.college = c.college and s.code_key = c.code_key) slo_courses;"""
 HARVEST_KEYS = ("colleges", "catalog_links", "cms_links", "ppm_links", "active_programs", "roep_programs",
                 "coci_compared", "plo_read", "careers_read", "program_courses", "slo_courses")
 WHOLE_PARTS = {"links": ("catalog", "cms", "ppm"), "roep": None, "coci": None,

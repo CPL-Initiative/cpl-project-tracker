@@ -89,6 +89,41 @@ check("counts_toward_loaded names exactly the two misfiled flags",
       not LO.counts_toward_loaded(["tenant_college_differs"]) and not LO.counts_toward_loaded(["x", "control_number_conflict"])
       and LO.counts_toward_loaded(["queue_verdict_stale"]) and LO.counts_toward_loaded(None))
 
+# (2b) a program-record prefix the outlines leave out (Palomar's AP, N and NAP; S866n)
+PAL = "Palomar College"
+A = lambda c, o, names=(PAL,): CK.prefix_aliases(names, set(c), set(o))
+check("⭐ Palomar: AP AC 701, N ESL 901 and NAPPRE901 join the outlines AC 701, ESL 901 and PRE 901",
+      A({"APAC701", "NESL901", "NAPPRE901", "ART100"}, {"AC701", "ESL901", "PRE901", "ART100"})
+      == {"APAC701": "AC701", "NESL901": "ESL901", "NAPPRE901": "PRE901"})
+check("⭐ GUARD: the longest prefix wins, so NAPPRE901 never reads as N + APPRE901 or as the bare 901",
+      A({"NAPPRE901"}, {"PRE901", "APPRE901"}) == {"NAPPRE901": "PRE901"}
+      and A({"N901", "AP1"}, {"901", "1", "PRE901"}) == {"N901": "901", "AP1": "1"} and A({"AP", "N"}, {"", "P"}) == {})
+check("⭐ GUARD: a code an outline carries in full never moves (NURS 103 is not N + URS 103; APPL 10 is not AP + PL 10)",
+      A({"NURS103", "APPL10"}, {"NURS103", "URS103", "APPL10", "PL10"}) == {})
+check("⭐ GUARD: a code never joins an outline that is another Active-program course's own code",
+      A({"NESL901", "ESL901"}, {"ESL901"}) == {})
+check("⭐ GUARD: two program codes landing on one outline both stay put",
+      A({"NAC701", "APAC701"}, {"AC701"}) == {})
+check("⭐ GUARD: the rule is the listed college's alone; no outline for the rest, no move",
+      A({"APAC701"}, {"AC701"}, names=("Solano Community College",)) == {} and A({"APAC701"}, {"AC702"}) == {}
+      and CK.prefixes_for(("Palomar College",)) == ("NAP", "AP", "N") and CK.prefixes_for(()) == ()
+      and set(CK.PROGRAM_CODE_PREFIXES) == {"Palomar College"})
+pprogs = [{"college": n, "control_number": "Q" + str(i), "status": "Active"} for i, n in enumerate((PAL, SOL))]
+pcourses = [{"college": n, "program_control_number": q, "course_code": c, "course_control_number": c}
+            for n, q, cs in ((PAL, "Q0", ("AP AC 701", "N ESL 901", "NAPPRE901", "NURS 103", "MUS 28")),
+                             (SOL, "Q1", ("AP AC 701", "N ESL 901"))) for c in cs]
+pouts = [{"id": j, "college": n, "course_code": c, "kind": kd, "loaded_at": "2026-12-21T00:00:00Z", "flags": None}
+         for j, (n, c, kd) in enumerate(((PAL, "AC 701", "slo"), (PAL, "ESL 901", "slo"), (PAL, "PRE 901", "objective"),
+                                         (PAL, "NURS 103", "slo"), (SOL, "AC 701", "slo"), (SOL, "ESL 901", "slo")), 1)]
+pblock = L.read(L.Fixture({"coci_college_programs": pprogs, "coci_program_courses": pcourses, "course_outcomes": pouts,
+                           "program_requirement_records": [], "program_source_registry": []}), resolve)
+pal, sol2 = (pblock["colleges"].get(str(resolve(n))) for n in (PAL, SOL))
+check("⭐ the live read: Palomar's five Active courses stay five, three hold SLOs and one objectives; the same codes "
+      "at Solano join nothing",
+      pal["program_courses"]["active_courses"] == 5 and pal["outcomes"]["slo_courses_on_active"] == 3
+      and pal["outcomes"]["objective_courses_on_active"] == 1 and sol2["program_courses"]["active_courses"] == 2
+      and sol2["outcomes"]["slo_courses_on_active"] == 0, (pal, sol2))
+
 # (3) precedence and dated notes
 check("⭐ state: a held note with loaded courses is progress; held with 0 loaded is stuck; all loaded is done",
       LO.state([612, 613], 620, "held") == "progress" and LO.state([0, 0], 620, "held") == "stuck"
