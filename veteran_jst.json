@@ -1,14 +1,14 @@
 {
-  "scraped_at": "2026-12-22T17:52:14.753097+00:00",
+  "scraped_at": "2026-12-23T01:50:50.967896+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 35436,
-    "star_colleges": 91
+    "jst": 35531,
+    "star_colleges": 92
   },
-  "computed_star_colleges": 92,
+  "computed_star_colleges": 93,
   "colleges": {
     "Santiago Canyon College": {
       "vets": 232,
@@ -77,7 +77,7 @@
     },
     "Riverside City College": {
       "vets": 1508,
-      "jst": 1142,
+      "jst": 1144,
       "star": true
     },
     "Long Beach City College": {
@@ -250,14 +250,14 @@
       "jst": 565,
       "star": true
     },
+    "Ventura College": {
+      "vets": 238,
+      "jst": 207,
+      "star": true
+    },
     "Las Positas College": {
       "vets": 234,
       "jst": 179,
-      "star": true
-    },
-    "Ventura College": {
-      "vets": 238,
-      "jst": 204,
       "star": true
     },
     "Victor Valley College": {
@@ -327,7 +327,7 @@
     },
     "Cerritos College": {
       "vets": 204,
-      "jst": 175,
+      "jst": 176,
       "star": true
     },
     "Los Angeles Harbor College": {
@@ -412,7 +412,7 @@
     },
     "Columbia College": {
       "vets": 43,
-      "jst": 37,
+      "jst": 39,
       "star": true
     },
     "College of the Redwoods": {
@@ -477,8 +477,8 @@
     },
     "Monterey Peninsula College": {
       "vets": 269,
-      "jst": 136,
-      "star": false
+      "jst": 223,
+      "star": true
     },
     "Contra Costa College": {
       "vets": 36,
@@ -580,13 +580,13 @@
       "jst": 0,
       "star": false
     },
-    "Cosumnes River College": {
-      "vets": 138,
+    "Palomar College": {
+      "vets": 1091,
       "jst": 0,
       "star": false
     },
-    "Palomar College": {
-      "vets": 1091,
+    "Cosumnes River College": {
+      "vets": 138,
       "jst": 0,
       "star": false
     }

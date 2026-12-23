@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "built_from": {
-  "audit": "2026-12-22T18:01:16+00:00",
+  "audit": "2026-12-23T02:03:40+00:00",
   "unified_titles": 6277
  },
  "rule": {
@@ -19,15 +19,15 @@
   "twin": "a title still in MAP with the same wording once spaces and punctuation are ignored, or already under the same canonical title, or a longer form of the same wording; a noncredit title is never a twin of an industry title"
  },
  "counts": {
-  "titles": 376,
-  "credentials": 320,
-  "nothing_points": 57,
+  "titles": 375,
+  "credentials": 319,
+  "nothing_points": 56,
   "still_used": 319,
   "reviewed": 11,
-  "nothing_points_with_twin": 2,
+  "nothing_points_with_twin": 1,
   "nothing_points_no_twin": 55,
   "nothing_points_no_twin_only_local": 45,
-  "with_twin": 107
+  "with_twin": 106
  },
  "titles": {
   "AAG Industry Recognized Training": {
@@ -622,19 +622,6 @@
    "twin": null,
    "reviewed": false,
    "only_local": true
-  },
-  "American Heart Association Basic Life Support (BLS)": {
-   "canonical": "Basic Life Support (BLS) Certification",
-   "type": "CPL type not recorded",
-   "group": "",
-   "used": false,
-   "where": [],
-   "twin": {
-    "title": "Basic Life Support (BLS) Certification",
-    "how": "already under the same title"
-   },
-   "reviewed": false,
-   "only_local": false
   },
   "American Heart Association Heartsaver Pediatric First Aid CPR AED": {
    "canonical": "Heartsaver Pediatric First Aid CPR AED",

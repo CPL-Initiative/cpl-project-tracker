@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-23T00:05:03Z",
+ "written_at": "2026-12-23T02:07:38Z",
  "rows": [
   {
    "key": "requirements",
@@ -119,7 +119,7 @@
      "error": null
     },
     {
-     "n": 2,
+     "n": 1,
      "words": "local exhibit titles MAP no longer lists in this exact spelling, with no decision yet (0 of them still named on a course-credit listing or a Common CR worklist row): each stays under its canonical CER title while it waits; keep, move or remove each link",
      "owner": "CPL curator (keep, move or remove each link; the local title never changes)",
      "recheck_on": "2026-12-09",
@@ -152,7 +152,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-22T17:54:22Z",
+    "at": "2026-12-23T01:53:21Z",
     "every_hours": 24
    },
    "facts": {
@@ -169,11 +169,11 @@
     "records": 3612,
     "records_stamped": 2798,
     "saved_at": "2026-12-22T15:24:15Z",
-    "fold_at": "2026-12-22T17:54:22Z",
-    "map_titles": 5909,
+    "fold_at": "2026-12-23T01:53:21Z",
+    "map_titles": 5910,
     "unclassified": 11,
-    "left_map": 2,
-    "left_map_titles": 376,
+    "left_map": 1,
+    "left_map_titles": 375,
     "left_map_decided": 374,
     "left_map_still_used": 319,
     "left_map_open_still_used": 0,
@@ -280,7 +280,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-22T18:18:42+00:00",
+    "at": "2026-12-23T02:03:12+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -2054,7 +2054,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-22T17:54:19Z",
+    "at": "2026-12-23T01:53:15Z",
     "every_hours": 24
    },
    "facts": {
@@ -2067,7 +2067,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-22",
+    "scanned_at": "2026-12-23",
     "procedures_on": 6
    },
    "sources": [
@@ -2370,7 +2370,7 @@
      {
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
-      "n": 2,
+      "n": 1,
       "words": "local exhibit titles MAP no longer lists in this exact spelling, with no decision yet (0 of them still named on a course-credit listing or a Common CR worklist row): each stays under its canonical CER title while it waits; keep, move or remove each link",
       "owner": "CPL curator (keep, move or remove each link; the local title never changes)",
       "open": "#exhibits/list/left",
@@ -2729,7 +2729,7 @@
   {
    "kind": "job",
    "ref": "exhibit",
-   "n": 2,
+   "n": 1,
    "title": "Common Exhibit Reference",
    "words": "local exhibit titles MAP no longer lists in this exact spelling, with no decision yet (0 of them still named on a course-credit listing or a Common CR worklist row): each stays under its canonical CER title while it waits; keep, move or remove each link",
    "teaches": "CPL curator (keep, move or remove each link; the local title never changes)",
@@ -2809,7 +2809,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4284,
-  "at": "2026-12-22T17:56:38+00:00",
+  "at": "2026-12-23T01:56:26+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {
