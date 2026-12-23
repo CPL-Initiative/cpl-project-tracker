@@ -3409,6 +3409,12 @@ jobs:
       - name: City College of San Francisco code re-key (SC 106 to F SC 106; the SQL, the plan, the load and the reread)
         if: matrix.shard == 4
         run: python3 tests/ccsf_code_rekey_s866n_test.py
+      # Chabot's live athletics, dance and physical education activity outlines gain the subject the index cut
+      # (S866n): the guarded UPDATE, its rollback and the plan agree with the loaded read and the records, the load
+      # posts the full code, and a new-only reread asks for none of the 34 again. No network.
+      - name: Chabot College code re-key (AQA 1 to PEAC AQA1; the SQL, the plan, the load and the reread)
+        if: matrix.shard == 4
+        run: python3 tests/chabot_code_rekey_s866n_test.py
       # The eLumen roads (Sam, 2026-11-28 and 2026-11-29): LACCD's public outline library and the eLumen public
       # view. No staff field, email or guest token is filed, no outline is dropped, the join reads its confidence,
       # and the load takes the read. Made-up records, no network. Pure-stdlib python.
