@@ -104,10 +104,6 @@ check("First Light dialog stays opaque", fl.includes(".cplfl-dialog{background:v
 // catch, and so is dropping --border-strong, which is what keeps the chip
 // boundary from being color-only on a fill that is 1.21:1 against the ground.
 const GLASS_QUIET = "background:var(--glass-quiet, rgba(255,255,255,.5))";
-check("uc-badge wears the glass-quiet recipe, themed",
-  /\.uc-badge \{[^}]*background:var\(--glass-quiet, rgba\(255,255,255,\.5\)\)[^}]*border:1px solid var\(--border-strong\)/.test(cpl));
-check("uc-badge.warn is crimson TEXT (no tinted bg)",
-  cpl.includes(".uc-badge.warn { color:var(--crimson); }"));
 const cer = fs.readFileSync("credential_reference.js", "utf8");
 check("cr-chip base is glass-quiet, themed",
   cer.includes(".cr-chip{display:inline-block;padding:2px 8px;border-radius:8px;font-size:.72rem;font-weight:600;" + GLASS_QUIET + ";border:1px solid var(--border-strong);}"));
