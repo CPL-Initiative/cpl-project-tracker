@@ -445,15 +445,21 @@ class FakeTable:
             raise TimeoutError("timed out")
         return {"inserted_keys": ins, "kept": kept}
 
+    def page(self, path, key, start):
+        """The live read main() makes before it posts (re-parsed blocks, S866n): this table's rows, a page at a time."""
+        rows = sorted(self.rows.values(), key=lambda r: r["id"])
+        return [dict(r, kind=r.get("kind", "slo")) for r in rows[start:start + load.LIVE_PAGE]]
+
 
 def run_main(table, argv, batch=None):
     """load.main against the pinned Cuesta read and a fake table, receipts in a temp dir: (exit, receipt)."""
     saved = (load.read_files, load._rpc, load.RECEIPTS, load.BATCH, os.environ.get("SUPABASE_SERVICE_KEY"),
-             load.whole_run_problem)
+             load.whole_run_problem, load._get_page)
     tmp = tempfile.mkdtemp(prefix="co_load_")
     load.read_files = lambda host, slugs=None: [CUESTA]
     load.whole_run_problem = lambda host, slugs, paths: None  # a trial file is no run; the refusal has its own check
     load._rpc = table.rpc
+    load._get_page = table.page
     load.RECEIPTS = tmp
     if batch:
         load.BATCH = batch
@@ -462,7 +468,7 @@ def run_main(table, argv, batch=None):
         code = load.main(argv)
     finally:
         load.read_files, load._rpc, load.RECEIPTS, load.BATCH = saved[:4]
-        load.whole_run_problem = saved[5]
+        load.whole_run_problem, load._get_page = saved[5], saved[6]
         if saved[4] is None:
             os.environ.pop("SUPABASE_SERVICE_KEY", None)
         else:

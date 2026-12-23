@@ -17,6 +17,11 @@ its receipt (Rule 10 a2).
 and counted in the receipt (held_back), so an SLO block that changed since its first load is never posted beside
 the loaded one by an objectives load. The load is insert-only either way: an objective row never replaces an SLO row.
 
+Before it posts, the load reads the table for the read runs it carries and holds a re-parsed block: one whose
+college, course, kind, page and read run are live under another text that this load no longer files (S866n,
+2026-12-23). The receipt names each one with the live ids (reparsed_held_rows); replacing the old text is a guarded
+change through a reviewed PR, never this load's. If the table cannot be read, nothing is posted.
+
 Usage (runner): python3 kb/_course_outcomes_load.py --host rccd
                 python3 kb/_course_outcomes_load.py --host rccd --dry   (counts, no post)
                 python3 kb/_course_outcomes_load.py --host rccd --kind objective   (the objectives reread)
@@ -824,17 +829,89 @@ def rollback_by_key(sent: list[dict]) -> str | None:
             % (", ".join(_lit(k) for k in kinds), ", ".join("(%s, %s)" % (_lit(c), int(run)) for c, run in pairs)))
 
 
+LIVE_PAGE = 1000
+LIVE_SELECT = "course_outcomes?select=id,college,course_code,kind,source_url,fingerprint,read_run&order=id&read_run=in.(%s)"
+
+
+def _block_key(r: dict) -> tuple:
+    return (r["college"], r["course_code"], r.get("kind") or "slo", r["source_url"], str(r["read_run"]))
+
+
+def _get_page(path: str, key: str, start: int) -> list[dict]:
+    """One Range page of a PostgREST read (Rule 10 b: a read of this table is paginated, never one capped call)."""
+    req = urllib.request.Request(SUPABASE_URL + "/rest/v1/" + path,
+                                 headers={"apikey": key, "Authorization": "Bearer " + key, "Range-Unit": "items",
+                                          "Range": "%d-%d" % (start, start + LIVE_PAGE - 1)})
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        return json.loads(resp.read().decode() or "[]")
+
+
+def live_blocks(rows: list[dict], key: str, get=None) -> dict[tuple, dict[str, int]]:
+    """The live blocks of the read runs these rows carry: (college, course, kind, source, read run) -> {fingerprint:
+    id}. Every page is read; an answer that is not a list of rows raises, so the load stops rather than guess."""
+    runs = sorted({str(r["read_run"]) for r in rows if str(r.get("read_run") or "").isdigit()}, key=int)
+    live: dict[tuple, dict[str, int]] = {}
+    for i in range(0, len(runs), 40):
+        path, start = LIVE_SELECT % ",".join(runs[i:i + 40]), 0
+        while True:
+            page = (get or _get_page)(path, key, start)
+            if not isinstance(page, list) or any(not isinstance(x, dict) or "fingerprint" not in x for x in page):
+                raise ValueError("the live read of course_outcomes did not answer with rows")
+            for x in page:
+                live.setdefault(_block_key(x), {})[x["fingerprint"]] = x["id"]
+            if len(page) < LIVE_PAGE:
+                break
+            start += LIVE_PAGE
+    return live
+
+
+def reparsed_split(rows: list[dict], live: dict[tuple, dict[str, int]]) -> tuple[list[dict], list[dict]]:
+    """(rows to post, re-parsed blocks held). A block is held when the table already holds, from the same read run of
+    the same page, a block for its college, course and kind that this load no longer files, and does not hold this
+    one: the filed read was parsed or cleaned again after it loaded, and an insert-only load would add the new text
+    beside the old under one read run, where neither is the current one (Orange Coast, load 51266654355: five SLO
+    blocks of read 42585338847 live twice; hunt-courses-orange-coast-five-slo-blocks-live-twice-s866n). A reread
+    carries a new read run and is never held: its changed text loads beside the old, as the table's rule says. A
+    page that prints two blocks, one loaded and one not, is not held either: the loaded one is still filed."""
+    filed: dict[tuple, set] = {}
+    for r in rows:
+        filed.setdefault(_block_key(r), set()).add(r["fingerprint"])
+    post, held = [], []
+    for r in rows:
+        there = live.get(_block_key(r)) or {}
+        gone = sorted(i for fp, i in there.items() if fp not in filed[_block_key(r)])
+        if gone and r["fingerprint"] not in there:
+            held.append({"college": r["college"], "course_code": r["course_code"], "kind": r.get("kind") or "slo",
+                         "read_run": str(r["read_run"]), "source_url": r["source_url"],
+                         "fingerprint": r["fingerprint"], "items": len(r["outcomes"]), "live_ids": gone,
+                         "why": "the same read's block is live under another fingerprint; not added beside it"})
+        else:
+            post.append(r)
+    return post, held
+
+
+def reparsed_lines(held: list[dict]) -> list[str]:
+    out = ["re-parsed blocks held, not posted: %d" % len(held)]
+    for h in held:
+        out.append("  held: %s %s (%s), read %s: %d item(s) filed; live id(s) %s hold another text"
+                   % (h["college"], h["course_code"], h["kind"], h["read_run"], h["items"],
+                      ", ".join(map(str, h["live_ids"]))))
+    return out
+
+
 def receipt_of(host: str, run: str, paths: list[str], rows: list[dict], skipped: list[dict],
                results: list[dict], error: str | None, kind: str = "all", held_back: int = 0,
-               sent: list[dict] | None = None) -> dict:
+               sent: list[dict] | None = None, reparsed: list[dict] | None = None) -> dict:
     """sent: the rows in batches actually posted (a batch that raised is counted: it may have committed).
-    Default every row."""
+    Default every row. reparsed: the blocks reparsed_split held, each named with the live ids it would have stood
+    beside."""
     sent = rows if sent is None else sent
     ids = [k["id"] for res in results for k in res.get("inserted_keys") or []]
     return {
         "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
         "host": host, "load_run": run, "reads": [os.path.relpath(p, os.path.dirname(HERE)) for p in paths],
         "kind": kind, "held_back": held_back,
+        "reparsed_held": len(reparsed or []), "reparsed_held_rows": reparsed or [],
         "posted": len(sent), "inserted": len(ids), "kept": sum(res.get("kept", 0) for res in results),
         "skipped": len(skipped), "skipped_rows": skipped, "error": error,
         "inserted_keys": [k for res in results for k in res.get("inserted_keys") or []],
@@ -908,12 +985,23 @@ def main(argv=None) -> int:
         print("labels cleaned: %(colon)d leading colon(s) stripped; %(scans)d SCANS line(s), %(part)d Part heading(s), "
               "%(placeholder)d placeholder(s) and %(note)d system note(s) dropped; %(rows)d block(s) left with none"
               % LABEL_CLEANED)
-    if a.dry:
-        return 0
     key = os.environ.get("SUPABASE_SERVICE_KEY")
+    if a.dry and not key:
+        print("re-parsed blocks: not checked (no SUPABASE_SERVICE_KEY, so the table was not read)")
+        return 0
     if not key:
         print("SUPABASE_SERVICE_KEY is not set; the load function takes only the service role.")
         return 2
+    try:
+        rows, reparsed = reparsed_split(rows, live_blocks(rows, key))
+    except Exception as exc:  # the check could not read the table: stop, never post unchecked
+        print("load refused: the table could not be read for re-parsed blocks (%s); nothing was posted."
+              % (str(exc).splitlines() or [type(exc).__name__])[0][:200])
+        return 2
+    for line in reparsed_lines(reparsed):
+        print(line)
+    if a.dry:
+        return 0
     if not a.run.isdigit():
         print("a numeric run id is required (--run, or GITHUB_RUN_ID)")
         return 2
@@ -930,14 +1018,15 @@ def main(argv=None) -> int:
         except Exception as exc:  # the receipt still files what loaded before it
             error = "batch %d: %s" % (i // BATCH + 1, (str(exc).splitlines() or [type(exc).__name__])[0][:300])
             break
-    receipt = receipt_of(a.host, a.run, paths, rows, skipped, results, error, a.kind, held_back, sent)
+    receipt = receipt_of(a.host, a.run, paths, rows, skipped, results, error, a.kind, held_back, sent, reparsed)
     os.makedirs(RECEIPTS, exist_ok=True)
     path = os.path.join(RECEIPTS, "course_outcomes_%s_%s.json" % (a.host, a.run))
     with open(path, "w") as f:
         json.dump(receipt, f, ensure_ascii=False, indent=1)
         f.write("\n")
-    print("load: %d posted, %d inserted, %d kept%s; receipt %s"
-          % (receipt["posted"], receipt["inserted"], receipt["kept"], "; STOPPED at " + error if error else "",
+    print("load: %d posted, %d inserted, %d kept, %d re-parsed held%s; receipt %s"
+          % (receipt["posted"], receipt["inserted"], receipt["kept"], receipt["reparsed_held"],
+             "; STOPPED at " + error if error else "",
              os.path.relpath(path, os.path.dirname(HERE))))
     return 1 if error else 0
 
