@@ -588,7 +588,9 @@ def moved(r: dict, moves: dict[str, dict]) -> dict:
     plan that moves the code alone (City College of San Francisco, S866n: "SC 106" to "F SC 106") names no confidence,
     and the row keeps its own."""
     p = moves.get(r.get("code"))
-    if not p:
+    # A cut code two courses share moves for the one the plan names (Chabot, S866n: FT 1 is Intercollegiate Football,
+    # outline 7150, and Fire Technology's Principles of Emergency Services, outline 8924; only 7150 is ATHL FT1).
+    if not p or ("only_course_id" in p and str(r.get("course_id")) != str(p["only_course_id"])):
         return r
     if "confidence" not in p:
         return dict(r, code=p["new_code"])
