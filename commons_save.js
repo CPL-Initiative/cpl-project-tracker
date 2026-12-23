@@ -97,18 +97,22 @@
   }
 
   /* put(rows): kb_curation saves, each { course_id, field, value }. The value is sent as given (a string; an object
-     is JSON-encoded the way commons_subjects.js writes it). reviewer_email is always the signed-in email. */
+     is JSON-encoded the way commons_subjects.js writes it). reviewer_email is always the signed-in email.
+     A row with stamp: true also carries reviewed_at, this moment: an upsert keeps a row's FIRST reviewed_at, and the
+     nightly exhibit fold re-points a reviewed title only for a newer save (kb/_fold_unclassified.py, its revise lane).
+     Stamped and plain rows go in separate batches, because PostgREST refuses a batch whose rows differ in keys. */
   function put(rows) {
     rows = keyed(rows);
     if (!rows.length) return Promise.resolve(refusal("empty"));
     return reviewer().then(function (s) {
       if (!s) return notSignedIn();
-      var payload = rows.map(function (r) {
-        var v = r.value;
-        return { course_id: String(r.course_id), field: String(r.field),
+      var now = new Date().toISOString(), stamped = [], plain = [];
+      rows.forEach(function (r) {
+        var v = r.value, o = { course_id: String(r.course_id), field: String(r.field),
           value: v != null && typeof v === "object" ? JSON.stringify(v) : v, reviewer_email: s.email };
+        if (r.stamp === true) { o.reviewed_at = now; stamped.push(o); } else plain.push(o);
       });
-      return sendBatches(chunks(payload), function (batch) {
+      return sendBatches(chunks(stamped).concat(chunks(plain)), function (batch) {
         return fetch(REST + "/kb_curation?on_conflict=course_id,field&select=" + KB_SELECT, { method: "POST",
           headers: headers({ "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=representation" }),
           body: JSON.stringify(batch) });

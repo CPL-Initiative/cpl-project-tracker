@@ -8,6 +8,7 @@
 //   (6) person-settled wins: a person's row outranks a newer machine row; a bot row carrying a person's ruling is a
 //       person's; a via of ai-assist never raises a machine row;
 //   (7) no write asks kb_curation for reviewer_email back.
+//   (8) a stamped row carries reviewed_at (an upsert keeps the first one), and never shares a batch with a plain row.
 // Run from repo root: `npm test` (or `node tests/commons_save.test.js`).
 const fs = require("fs");
 const path = require("path");
@@ -69,6 +70,15 @@ function rows(n) { const out = []; for (let i = 0; i < n; i++) out.push({ course
   check("(1) phrase only: rpc sends nothing", !r.ok && r.reason === "phrase_only" && m.calls.length === 0);
   check("(1) the sign-in words name the magic link", /magic link/.test(m.S.SIGN_IN_TEXT));
 
+  // (8) stamp
+  m = mount({ signedIn: true });
+  r = await m.S.put([{ course_id: "_UNCLASSIFIED::a", field: "unified_title_assignment", value: "A", stamp: true },
+    { course_id: "_EXHIBIT_LIST::a", field: "list_hold", value: "" }, { course_id: "_UNCLASSIFIED::a", field: "issuing_agency_assignment", value: "B", stamp: true }]);
+  check("(8) a stamped row carries reviewed_at, a plain row does not, and neither sends the word stamp",
+    r.ok && r.saved === 3 && m.calls.length === 2 && m.calls.every(function (c) {
+      const keys = c.body.map(function (x) { return Object.keys(x).sort().join(); });
+      return keys.every(function (k) { return k === keys[0]; }) && !/stamp/.test(keys[0]); }) &&
+    m.calls[0].body.length === 2 && !isNaN(Date.parse(m.calls[0].body[0].reviewed_at)) && !("reviewed_at" in m.calls[1].body[0]));
   // (2) an empty representation is a refusal
   m = mount({ signedIn: true, answer: function () { return { status: 201, rows: [] }; } });
   r = await m.S.put(rows(1));
