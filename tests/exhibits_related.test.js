@@ -70,7 +70,7 @@ const RELATED = { schema: 1, generated_at: "2026-11-11T07:55:00Z",
 function load(opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="exhibits-root">Loading</div></body></html>',
-    { url: "https://example.org/" + (opts.hash || "#exhibits"), runScripts: "dangerously" });
+    { url: "https://example.org/" + (opts.hash || "#exhibits/held"), runScripts: "dangerously" });
   const w = dom.window;
   const calls = [];
   w.fetch = function (url, init) {
@@ -107,6 +107,9 @@ function rowsOf(t) { return writes(t).reduce(function (a, c) { return a.concat(c
 function panel(d) { return d.querySelector("aside.exh-rel:not(.exh-cdsum)"); }
 function panelTitles(d) { return Array.from(panel(d).querySelectorAll(".exh-rel-t")).map(txt); }
 function item(d, title) { return Array.from(panel(d).querySelectorAll(".exh-rel-list li")).find(function (li) { return txt(li.querySelector(".exh-rel-t")) === title; }); }
+
+/* The rename batch's own page carries no other step, so Another look is reached by its route. */
+function lookAgain(t) { t.w.location.hash = "#exhibits/another-look"; t.M._routeFromHash(); t.M.render(); }
 
 (async function () {
   // ── the ASE P1 card in Another look ──
@@ -243,7 +246,7 @@ function item(d, title) { return Array.from(panel(d).querySelectorAll(".exh-rel-
   check("the saved rows leave the batch and the note says nothing a college sees has changed",
     txt(t.d.querySelector("section.exh-rb h3")) === "ASE titles to rename (1)" && /Saved 2 renames and 1 skipped\./.test(txt(t.d.querySelector(".exh-status")))
     && /each old title stays a search alias/.test(txt(t.d.querySelector(".exh-status"))));
-  stepTile(t.d, "Another look").click(); await settle();
+  lookAgain(t); await settle();
   check("a decided title is no longer marked Rename pending in the panel", !/Rename pending/.test(txt(item(t.d, "ASE A5 — Brakes"))));
 
   // Two titles for one certification, both approved: the one that leads is saved first, the other with a merge confirm.

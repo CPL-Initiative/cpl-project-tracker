@@ -535,7 +535,8 @@
       if (o.objective_courses > 0) objColleges += 1;
     });
     var course = facts("course"), ex = facts("exhibit"), cr = facts("cr"), subj = facts("subjects"), cred = facts("credentials"), out = facts("outcomes");
-    var held = queue["exhibit|#exhibits/held"] || {};
+    /* The second key is the address the status file carried before the job moved to the Commons list (item 11). */
+    var held = queue["exhibit|" + HELD_AT] || queue["exhibit|#exhibits/held"] || {};
     /* The owner names the three reasons in any order ("a merge would join two issuers 19, the classifier is unsure 12, ..."). */
     var ow = String(held.owner || ""), pick = function (re) { var m = ow.match(re); return m ? +m[1] : null; };
     var heldParts = [null, pick(/unsure (\d+)/), pick(/issuers (\d+)/), pick(/left in (\d+)/)];
@@ -1491,6 +1492,7 @@
      name (JOB_NAMES). Note writes the job's note for COBI in the note column. A job whose count reads zero leaves.
      The figures that are November 19 constants (ASKED.cr: the 859 rule rows, the 25,984 ACE rows) are never a job. */
   var PILLARS = ["Collect", "Curate", "Connect"];
+  var HELD_AT = "#commons/lists/exhibits/titles";
   var SITE = "https://cpl-initiative.github.io/cpl-project-tracker/";
   /* A job's name where its view is the job's own list: the card's link to that view reads the same words. */
   var JOB_NAMES = {
@@ -1501,7 +1503,7 @@
     "#commons/subjects/disagree": "Subject titles to check",
     "#coci-lookup/list/doubt": "Common subject in doubt",
     "#coci-lookup/list/seedless": "Disciplines to confirm",
-    "#exhibits/held": "Held exhibit titles",
+    "#commons/lists/exhibits/titles": "Held exhibit titles",
     "#exhibits/list/nosubj": "Credentials with no common subject code",
     "#collect/hunts": "Sources COBI cannot read"
   };
@@ -1973,7 +1975,7 @@
         holds: "A filing never changes a college's local subject code. Until a filing is saved, its cards stay out of the confirm by common subject action and its remint groups stay held." });
     }
     var L = M.heldLive, open = L ? L.open : (M.held && M.held.n) || 0;
-    if (open > 0) add({ key: "exhibit", pillar: "Curate", n: open, to: "#exhibits/held",
+    if (open > 0) add({ key: "exhibit", pillar: "Curate", n: open, to: HELD_AT,
       metric: plural(open, "title", "titles") + " to name",
       counted: "kb/exhibits_review.json's held titles, less each one saved since (read live, Range-paged)",
       first: L && L.first ? "“" + L.first + "”." : "The first title on the view.", rule: "The unified title for each held exhibit title.",

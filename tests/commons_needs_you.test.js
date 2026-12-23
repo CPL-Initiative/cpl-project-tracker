@@ -160,7 +160,7 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   const some = load("#commons", { files: { "kb/exhibits_review.json": Object.assign({}, REVIEW, { held: REVIEW.held.concat([{ raw: "A title no one saved", step: "Proposed" }]) }) } });
   await some.M.boot(); await settle();
   check("(C) a title still unsaved keeps its job, its view the held titles, opened in place by Detailed View", /^1 title to name$/.test(txt(heldRank(some).querySelector(".cmf-job-m")))
-    && txt(heldRank(some).querySelector(".cmf-job-v")) === "view: #exhibits/held" && !!heldRank(some).querySelector("button.cmf-job-dv") && !heldRank(some).querySelector(".cmf-job-name a") && !heldCheck(some));
+    && txt(heldRank(some).querySelector(".cmf-job-v")) === "view: #commons/lists/exhibits/titles" && !!heldRank(some).querySelector("button.cmf-job-dv") && !heldRank(some).querySelector(".cmf-job-name a") && !heldCheck(some));
   const folded = load("#commons", { files: { "kb/exhibits_review.json": Object.assign({}, REVIEW, { held: [] }) } });
   await folded.M.boot(); await settle();
   check("(C) once the fold lands the the Jobs list link goes", !heldRank(folded));
@@ -254,7 +254,7 @@ const count = (hay, needle) => hay.split(needle).length - 1;
     "commons/details/decisions": /RECORD\.on = !!\(a && a\[0\] === "details" && a\[1\] === "decisions"\)/.test(COMMONS),
     "collect/outlines-blocked": /"outlines-blocked": "COR still needed"/.test(DATA),
     "collect/unread": /unread: \{ word: "Not collected yet"/.test(DATA),
-    "exhibits/held": /ROUTE_WORDS = \{ held:/.test(fs.readFileSync("exhibits.js", "utf8")),
+    "commons/lists/exhibits/titles": /id: "titles", label: "Waiting for a title"/.test(fs.readFileSync("commons_canonical_lists.js", "utf8")),
     "commons/lists/crs/names": /id: "names", label: "Name to check"/.test(fs.readFileSync("commons_canonical_lists.js", "utf8")),
     "coci-lookup/list/doubt": /\["doubt", "Common subject in doubt", null\]/.test(fs.readFileSync("coci_lookup.js", "utf8")),   // Fixes owed's list (S723)
     /* The Jobs list's views (S756): College Data Collection's own filters, the Subjects list's titles to check, the

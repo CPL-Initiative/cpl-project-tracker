@@ -112,7 +112,7 @@ function exhibit(x) {
   /* Sam's card goals (2026-12-02) dropped "held" from the card: the stamp check is 1, and the held count lives on the
      Jobs list's row alone. The card must name no held count and link no held list. */
   return { big: txt(c.querySelector(".cmf-big")), stamp: fig(x, "exhibit", 1), unstamped: ofLeft(fig(x, "exhibit", 1)),
-    held: job(x, "exhibit"), cardHeld: /held/i.test(txt(c)) || !!c.querySelector('a[href="#exhibits/held"]'),
+    held: job(x, "exhibit"), cardHeld: /held/i.test(txt(c)) || !!c.querySelector('a[href="#exhibits/held"], a[href="#commons/lists/exhibits/titles"]'),
     line: txt(x.d.querySelector("#cmf-exhibit-check-1 .cmf-check-line")) };
 }
 /* The Jobs list's row for the held titles (S756): the titles still to name, or 0 when the row is gone. */

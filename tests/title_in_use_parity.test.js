@@ -30,7 +30,7 @@ function boot(card, opts) {
   opts = opts || {};
   const posts = [];
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="exhibits-root">Loading</div></body></html>',
-    { url: "https://example.org/#exhibits", runScripts: "dangerously" });
+    { url: "https://example.org/#exhibits/held", runScripts: "dangerously" });
   const w = dom.window;
   w.fetch = function (url, init) {
     url = String(url); init = init || {};
