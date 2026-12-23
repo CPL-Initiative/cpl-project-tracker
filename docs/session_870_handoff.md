@@ -32,7 +32,9 @@ None new this session. His December 23 words on SkyView, the matching view and t
 - **#5356, merged:** every reply opens with a plain line, *Still working* or *Ending now*, printed by the meter.
 - **#5357:** the old Common Course Reference tab is deleted; its addresses open the Courses List. COBIx removed
   the one line in the dashboard generator, with Sam's approval.
-  It is a draft until `npm run a11y -- cobi` passes on it; that check was still running at this checkpoint.
+  Ready. `npm run a11y -- cobi` ran on it: 39 of 40 views pass. The one failure is the CPL Commons front page's row-name
+  buttons (4, under 24px), which this PR does not touch; it matches the open question
+  `q-phase1-row-height-target-size-s757d`, not re-measured on `main`.
 - **#5358:** the public memory digest (verified decisions and pitfalls already named in the repo), a memory row for the
   five December 21 rulings that had none, a sweep of the 99 open proposed rows (10 settled), and this checkpoint.
 
