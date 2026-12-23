@@ -1,5 +1,5 @@
 {
- "_what": "Sam's rulings on the common courses that may sit under the wrong common subject (the Priority List job misfile; kb/reference/misfile_held.json is the inventory). One row per course: move it to the subject named, split it between the subjects named, keep it where it is, or keep it and also list it under one or more other subjects (crosslist). A ruling moves nothing: it waits for the next re-mint, run under docs/coursecontrolnumber_remint.md, and the course leaves the job's count meanwhile. A later ruling in the Courses List (kb_curation field ccr_procedure_request, whose value names the mid) wins over this file. An unsure or a skip is not a ruling. Row shape: mid, title, ruling (move, split, keep or crosslist), to (a common subject for a move, a list of them for a split or a crosslist, null for a keep), date (Pacific, YYYY-MM-DD), at (ISO with offset), who (Sam), words (his answer, verbatim), source. Times are America/Los_Angeles. A split may also carry parts: one per subject, with keeps_number (the part that keeps the M-ID), its courses (college and code) and any secondary subjects.",
+ "_what": "Sam's rulings on the common courses that may sit under the wrong common subject (the Priority List job misfile; kb/reference/misfile_held.json is the inventory). One row per course: move it to the subject named, split it between the subjects named, keep it where it is, or keep it and also list it under one or more other subjects (crosslist). A ruling moves nothing: it waits for the next re-mint, run under docs/coursecontrolnumber_remint.md, and the course leaves the job's count meanwhile. A later ruling in the Courses List (kb_curation field ccr_procedure_request, whose value names the mid) wins over this file. An unsure or a skip is not a ruling. Row shape: mid, title, ruling (move, split, keep or crosslist), to (a common subject for a move, a list of them for a split or a crosslist, null for a keep), date (Pacific, YYYY-MM-DD), at (ISO with offset), who (Sam), words (his answer, verbatim), source. Times are America/Los_Angeles. A split may also carry parts: one per subject, with keeps_number (the part that keeps the M-ID), its courses (college and code) and any secondary subjects. A move may carry secondary, the subjects it is also listed under, and any row may carry a note for the re-mint.",
  "schema": 1,
  "rulings": [
   {
@@ -1812,6 +1812,70 @@
    "who": "Sam",
    "words": "Y all",
    "source": "Sam, in session S866, splits round 6 (items 85 to 89), approved as proposed"
+  },
+  {
+   "mid": "SLNA M1070",
+   "title": "Introduction to Digital Video Production",
+   "ruling": "move",
+   "to": "Media Production",
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:47:29-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, round 7 (items 90 to 94), approved as proposed"
+  },
+  {
+   "mid": "COUN M1190",
+   "title": "Counseling of Residential Treatment Clients",
+   "ruling": "crosslist",
+   "to": [
+    "Addiction Paraprofessional Training"
+   ],
+   "note": "Moreno Valley HMS 37 (Counseling Clients with Disabilities) may be a separate course from HMS 47; look before the re-mint",
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:47:29-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, round 7 (items 90 to 94), approved as proposed"
+  },
+  {
+   "mid": "ELEC M9031",
+   "title": "Literacy Skills for General Education Development (GED) Success",
+   "ruling": "move",
+   "to": "Interdisciplinary-Basic Skills: Noncredit",
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:47:29-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, round 7 (items 90 to 94), approved as proposed"
+  },
+  {
+   "mid": "AUTO M1291",
+   "title": "Basic Motorcycle Maintenance and Small Engine Repair",
+   "ruling": "move",
+   "to": "Motorcycle Repair",
+   "secondary": [
+    "Small Engine Mechanics"
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:47:29-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, round 7 (items 90 to 94), approved as proposed"
+  },
+  {
+   "mid": "AGRI M1022",
+   "title": "Backpacking: Beginning (Tahoe)",
+   "ruling": "move",
+   "to": "Recreation Administration",
+   "secondary": [
+    "Kinesiology"
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:47:29-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, round 7 (items 90 to 94), approved as proposed"
   }
  ]
 }
