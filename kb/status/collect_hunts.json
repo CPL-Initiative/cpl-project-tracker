@@ -4644,7 +4644,7 @@
         "PEAC AQA1: live as AQA 1 Aqua Aerobics (read 44472580748)",
         "PEAC TEN1: live as TEN 1 Introduction to Tennis (read 44472580748)"
       ],
-      "recheck_on": "2026-12-24",
+      "recheck_on": "2026-12-30",
       "owner": "COBI (Courses)",
       "frees": {
         "n": 16,
@@ -4654,7 +4654,7 @@
         "No source"
       ],
       "leaves_when": "The index keeps Chabot's lettered numbers under their subject, with a test on these codes and a second reader, and the 16 courses' live rows carry the full code through a reread or a guarded update whose receipt holds the before-values.",
-      "recheck_note": "S866n 12:12Z, 2026-12-23: the count is wider than this row's 16. A live read at 12:15Z finds 34 courses (12 ATHL, 1 DANC, 21 PEAC), each with an SLO row and an objective row of read 44472580748 under the cut code: 68 rows; coci_program_courses holds all 34 under the full code. #5344 is the guarded update of the 68 (waiting on COBIx), with its plan file so a later load posts the full code and a reread asks for none again. Left on this row after it applies: the index's own fix (a lettered number stays under its subject), with a second reader. It is not built: no filed index or read keeps the host's own subject and number fields for these rows (PEAC and AQA1, or another split), and the sandbox cannot reach chabot.curriqunet.com (the session's network settings refuse the host), so the fix is written against a row printed by a runner's preparation run. With the plan file in place it matters only for a lettered course the records add later."
+      "recheck_note": "S866n 13:12Z, 2026-12-23: #5344 is live. It merged at 12:50Z on COBIx's read of its head; supabase-migrate run 51336476676 applied the guarded update (68 updated; backup table course_outcomes_backup_m20261223125233 holds 68). Live SELECT 13:13Z: all 68 ids sit under an ATHL, DANC or PEAC lettered code (34 codes) and 0 under a cut code. The plan file kb/course_outcomes/chabot/code_rekey_plan_s866n.json keeps a later load and a new-only reread on the full code (FT 1 only for outline 7150). Left on this row: the outline index's own fix (a lettered number stays under its subject), with a second reader. It waits for a row a runner's preparation run prints, since no filed index or read keeps the host's subject and number fields and the sandbox cannot reach chabot.curriqunet.com (the session's network settings refuse the host). It matters only for a lettered course the records add later."
     },
     {
       "area": "programs",
