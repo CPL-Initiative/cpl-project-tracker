@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-23T17:30:42Z",
+ "written_at": "2026-12-23T18:05:23Z",
  "rows": [
   {
    "key": "requirements",
@@ -90,9 +90,9 @@
    "status_file": "kb/status/exhibit.json",
    "pair": [
     {
-     "n": 4246,
+     "n": 4251,
      "of": 6288,
-     "words": "titles carry a review stamp (1,064 AI-checked, each counted at 0.75), counting 11 titles MAP carries with no entry yet; 3,189 credentials, 2,798 of 3,612 records stamped",
+     "words": "titles carry a review stamp (1,064 AI-checked, each counted at 0.75), counting 11 titles MAP carries with no entry yet; 3,184 credentials, 2,798 of 3,607 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -152,24 +152,24 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-23T15:43:10Z",
+    "at": "2026-12-23T17:52:59Z",
     "every_hours": 24
    },
    "facts": {
     "titles": 6277,
     "backlog": 11,
-    "stamped": 4512,
+    "stamped": 4517,
     "person": 1569,
-    "cohort": 2943,
-    "credentials": 3189,
+    "cohort": 2948,
+    "credentials": 3184,
     "ai_checked": 1064,
     "ai_checked_weight": 0.75,
-    "credited": 4246,
+    "credited": 4251,
     "confirmed": 1569,
-    "records": 3612,
+    "records": 3607,
     "records_stamped": 2798,
     "saved_at": "2026-12-22T15:24:15Z",
-    "fold_at": "2026-12-23T15:43:10Z",
+    "fold_at": "2026-12-23T17:52:59Z",
     "map_titles": 5910,
     "unclassified": 11,
     "left_map": 1,
@@ -177,7 +177,7 @@
     "left_map_decided": 374,
     "left_map_still_used": 319,
     "left_map_open_still_used": 0,
-    "below_80": 1067,
+    "below_80": 1065,
     "below_60": 215,
     "no_subject": 19,
     "review_list": 22,
@@ -280,7 +280,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-23T16:15:42+00:00",
+    "at": "2026-12-23T18:00:58+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -1896,7 +1896,7 @@
     {
      "n": 2392,
      "of": 2457,
-     "words": "wordings resolve to a settled reference; 11,225 of 11,474 articulations",
+     "words": "wordings resolve to a settled reference; 11,220 of 11,469 articulations",
      "open": "#commons/lists/crs"
     }
    ],
@@ -1928,14 +1928,14 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-22T19:25:59Z",
+    "at": "2026-12-22T18:04:07Z",
     "every_hours": null
    },
    "facts": {
     "groups": 2241,
     "by_rule": 173,
     "rung_5": 1995,
-    "rows": 11474,
+    "rows": 11469,
     "decided": 1932,
     "decisions_through": null,
     "live_rows": 1932,
@@ -1944,15 +1944,15 @@
     "receipts": 2,
     "wordings": 2457,
     "settled": 2392,
-    "settled_rows": 11225,
+    "settled_rows": 11220,
     "rule_wordings": 462,
-    "rule_rows": 6657,
+    "rule_rows": 6656,
     "rule_groups": 246,
     "curator_wordings": 1995,
     "curator_only": 1930,
     "confirmed": 1995,
     "confirmed_settled": 1995,
-    "curator_only_rows": 4568,
+    "curator_only_rows": 4564,
     "unsettled": 65,
     "unsettled_rows": 249,
     "head": {
@@ -2054,7 +2054,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-23T15:43:03Z",
+    "at": "2026-12-23T17:52:55Z",
     "every_hours": 24
    },
    "facts": {
@@ -2662,7 +2662,7 @@
   {
    "kind": "another-look",
    "n": 6,
-   "of": 50,
+   "of": 45,
    "open": "#exhibits/another-look/batch",
    "title": "Another look at 6 exhibit titles",
    "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
@@ -2679,42 +2679,42 @@
      ]
     },
     {
-     "id": "940060d927ba",
-     "current": "California Water (Industry Certification)",
+     "id": "9b8ceab963af",
+     "current": "Digital Principles and Circuits (Industry Certification)",
      "keys": [
-      "_UNCLASSIFIED::ENSCI 110\tCalifornia Water - Industry Certification"
+      "_UNCLASSIFIED::ELTEC 212\tDigital Principles and Circuits - Industry Certification"
      ]
     },
     {
-     "id": "ec6b2fc1cf98",
-     "current": "College Algebra (Industry Certification)",
+     "id": "fdcb733bf8ce",
+     "current": "Electrical Safety (Industry Certification)",
      "keys": [
-      "_UNCLASSIFIED::MATH 111\tCollege Algebra - Industry Certificate"
+      "_UNCLASSIFIED::ELTEC 320\tElectrical Safety - Industry Certification"
      ]
     },
     {
-     "id": "57d72d090967",
-     "current": "Communications in Criminal Justice (Industry Certification)",
+     "id": "986ffe02e4b7",
+     "current": "Equipment Service and Safety (Industry Certification)",
      "keys": [
-      "_UNCLASSIFIED::ADJU 310\tCommunications in Criminal Justice - Industry Certificate"
+      "_UNCLASSIFIED::AGM 214\tEquipment Service and Safety - Industry Certification"
      ]
     },
     {
-     "id": "1387e083d8ec",
-     "current": "Dairy Management (Industry Certification)",
+     "id": "39437e4339e7",
+     "current": "Field Studies and Seminar 1 (Industry Certification)",
      "keys": [
-      "_UNCLASSIFIED::ANSC 228\tDairy Management - Industry Certification"
+      "_UNCLASSIFIED::HUMSR-147\tField Studies & Seminar I - Industry Certificate"
      ]
     },
     {
-     "id": "e9f6824a3ede",
-     "current": "Diesel Engine Principles (Industry Certification)",
+     "id": "e30f466f67b6",
+     "current": "Fire Behavior and Combustion (Industry Certification)",
      "keys": [
-      "_UNCLASSIFIED::AGM 241\tDiesel Engine Principles - Industry Certification"
+      "_UNCLASSIFIED::FTECH 305\tFire Behavior and Combustion - Industry Certification"
      ]
     }
    ],
-   "at": "2026-12-22T17:41:36Z"
+   "at": "2026-12-23T18:01:50Z"
   },
   {
    "kind": "job",
@@ -2740,7 +2740,7 @@
  "next_batch": {
   "kind": "another-look",
   "n": 6,
-  "of": 50,
+  "of": 45,
   "open": "#exhibits/another-look/batch",
   "title": "Another look at 6 exhibit titles",
   "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
@@ -2757,59 +2757,59 @@
     ]
    },
    {
-    "id": "940060d927ba",
-    "current": "California Water (Industry Certification)",
+    "id": "9b8ceab963af",
+    "current": "Digital Principles and Circuits (Industry Certification)",
     "keys": [
-     "_UNCLASSIFIED::ENSCI 110\tCalifornia Water - Industry Certification"
+     "_UNCLASSIFIED::ELTEC 212\tDigital Principles and Circuits - Industry Certification"
     ]
    },
    {
-    "id": "ec6b2fc1cf98",
-    "current": "College Algebra (Industry Certification)",
+    "id": "fdcb733bf8ce",
+    "current": "Electrical Safety (Industry Certification)",
     "keys": [
-     "_UNCLASSIFIED::MATH 111\tCollege Algebra - Industry Certificate"
+     "_UNCLASSIFIED::ELTEC 320\tElectrical Safety - Industry Certification"
     ]
    },
    {
-    "id": "57d72d090967",
-    "current": "Communications in Criminal Justice (Industry Certification)",
+    "id": "986ffe02e4b7",
+    "current": "Equipment Service and Safety (Industry Certification)",
     "keys": [
-     "_UNCLASSIFIED::ADJU 310\tCommunications in Criminal Justice - Industry Certificate"
+     "_UNCLASSIFIED::AGM 214\tEquipment Service and Safety - Industry Certification"
     ]
    },
    {
-    "id": "1387e083d8ec",
-    "current": "Dairy Management (Industry Certification)",
+    "id": "39437e4339e7",
+    "current": "Field Studies and Seminar 1 (Industry Certification)",
     "keys": [
-     "_UNCLASSIFIED::ANSC 228\tDairy Management - Industry Certification"
+     "_UNCLASSIFIED::HUMSR-147\tField Studies & Seminar I - Industry Certificate"
     ]
    },
    {
-    "id": "e9f6824a3ede",
-    "current": "Diesel Engine Principles (Industry Certification)",
+    "id": "e30f466f67b6",
+    "current": "Fire Behavior and Combustion (Industry Certification)",
     "keys": [
-     "_UNCLASSIFIED::AGM 241\tDiesel Engine Principles - Industry Certification"
+     "_UNCLASSIFIED::FTECH 305\tFire Behavior and Combustion - Industry Certification"
     ]
    }
   ],
-  "at": "2026-12-22T17:41:36Z"
+  "at": "2026-12-23T18:01:50Z"
  },
  "credential_list": {
-  "of": 3189,
-  "credit": 1633,
-  "with_issuer": 3068,
+  "of": 3184,
+  "credit": 1628,
+  "with_issuer": 3063,
   "rec_only": 0,
   "potential": 1556,
   "with_ctid": 0,
   "with_cip": 0,
   "with_soc": 0,
-  "one": 1284,
+  "one": 1279,
   "two5": 253,
   "six10": 56,
   "eleven": 40,
   "max": 32,
-  "lines": 4284,
-  "at": "2026-12-23T15:46:21+00:00",
+  "lines": 4279,
+  "at": "2026-12-23T17:56:00+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T17:41:36Z",
+ "generated_at": "2026-12-23T18:01:50Z",
  "generated_by": "kb/_sweep_exhibit_titles.py",
  "rules": [
   {
@@ -56,11 +56,11 @@
   "ase": 0,
   "numerals": 0,
   "language": 0,
-  "course-code": 49,
+  "course-code": 44,
   "level": 0,
   "fold": 1
  },
- "local_titles": 50,
+ "local_titles": 45,
  "cards": [
   {
    "current": "Building Construction for Fire Protection (Industry Certification)",
@@ -86,141 +86,6 @@
    "issuer": "California Community Colleges",
    "proposed_exists": true,
    "proposed_locals": 8,
-   "proposed_issuer": "California Community Colleges",
-   "current_locals": 1,
-   "moves_all": true
-  },
-  {
-   "current": "California Water (Industry Certification)",
-   "proposed": "California Water",
-   "rules": [
-    "course-code"
-   ],
-   "why": [
-    "drops a method word"
-   ],
-   "locals": [
-    {
-     "raw": "ENSCI 110\tCalifornia Water - Industry Certification",
-     "colleges": [
-      "Modesto Junior College"
-     ],
-     "course": "ENSCI 110",
-     "credit": "3 hours in California Water"
-    }
-   ],
-   "id": "940060d927ba",
-   "issuer": "California Community Colleges",
-   "proposed_exists": true,
-   "proposed_locals": 2,
-   "proposed_issuer": "California Community Colleges",
-   "current_locals": 1,
-   "moves_all": true
-  },
-  {
-   "current": "College Algebra (Industry Certification)",
-   "proposed": "College Algebra",
-   "rules": [
-    "course-code"
-   ],
-   "why": [
-    "drops a method word"
-   ],
-   "locals": [
-    {
-     "raw": "MATH 111\tCollege Algebra - Industry Certificate",
-     "colleges": [
-      "Modesto Junior College"
-     ],
-     "course": "MATH 111",
-     "credit": "3 hours in College Algebra"
-    }
-   ],
-   "id": "ec6b2fc1cf98",
-   "issuer": "California Community Colleges",
-   "proposed_exists": true,
-   "proposed_locals": 3,
-   "proposed_issuer": "California Community Colleges",
-   "current_locals": 1,
-   "moves_all": true
-  },
-  {
-   "current": "Communications in Criminal Justice (Industry Certification)",
-   "proposed": "Communications in Criminal Justice",
-   "rules": [
-    "course-code"
-   ],
-   "why": [
-    "drops a method word"
-   ],
-   "locals": [
-    {
-     "raw": "ADJU 310\tCommunications in Criminal Justice - Industry Certificate",
-     "colleges": [
-      "Modesto Junior College"
-     ],
-     "course": "ADJU 310",
-     "credit": "3 hours in Communications in Criminal Justice"
-    }
-   ],
-   "id": "57d72d090967",
-   "issuer": "California Community Colleges",
-   "proposed_exists": true,
-   "proposed_locals": 1,
-   "proposed_issuer": "California Community Colleges",
-   "current_locals": 1,
-   "moves_all": true
-  },
-  {
-   "current": "Dairy Management (Industry Certification)",
-   "proposed": "Dairy Management",
-   "rules": [
-    "course-code"
-   ],
-   "why": [
-    "drops a method word"
-   ],
-   "locals": [
-    {
-     "raw": "ANSC 228\tDairy Management - Industry Certification",
-     "colleges": [
-      "Modesto Junior College"
-     ],
-     "course": "ANSC 228",
-     "credit": "3 hours in Dairy Management"
-    }
-   ],
-   "id": "1387e083d8ec",
-   "issuer": "California Community Colleges",
-   "proposed_exists": true,
-   "proposed_locals": 2,
-   "proposed_issuer": "California Community Colleges",
-   "current_locals": 1,
-   "moves_all": true
-  },
-  {
-   "current": "Diesel Engine Principles (Industry Certification)",
-   "proposed": "Diesel Engine Principles",
-   "rules": [
-    "course-code"
-   ],
-   "why": [
-    "drops a method word"
-   ],
-   "locals": [
-    {
-     "raw": "AGM 241\tDiesel Engine Principles - Industry Certification",
-     "colleges": [
-      "Modesto Junior College"
-     ],
-     "course": "AGM 241",
-     "credit": "3 hours in Diesel Engine Principles"
-    }
-   ],
-   "id": "e9f6824a3ede",
-   "issuer": "California Community Colleges",
-   "proposed_exists": true,
-   "proposed_locals": 1,
    "proposed_issuer": "California Community Colleges",
    "current_locals": 1,
    "moves_all": true
