@@ -229,10 +229,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   ok("Globe keeps turning (a place to stand, not a stop)", s.rotating === true);
   await page.click("#u-proj-sky"); await sleep(400); s = await st(page);
   ok("Sky: back to #skyview and degrees across", s.proj === "sky" && s.hash === "#skyview" && /° across$/.test(await zoom(page)));
+  ok("a drag repositions until Move is chosen (Sam, 2026-12-23)", (await pressed(page, "#u-mode-pan")) === "true" && s.mode === "pan" && !(await visible(page, "#u-undo")));
   await page.click("#u-mode-pan"); await sleep(120);
   ok("Pan: pressed, grab cursor, the hint says what a drag does", (await pressed(page, "#u-mode-pan")) === "true" && (await page.evaluate(() => document.getElementById("u-cvs").style.cursor)) === "grab" && /^Pan:/.test(await hint(page)), (await hint(page)).slice(0, 60));
   await page.click("#u-mode-move"); await sleep(120);
-  ok("Move: pressed again, the hint says so", (await pressed(page, "#u-mode-move")) === "true" && /^Move:/.test(await hint(page)));
+  ok("Move: pressed, the hint says so", (await pressed(page, "#u-mode-move")) === "true" && /^Move:/.test(await hint(page)));
   const z0 = await zoom(page);
   await page.click("#u-in"); await sleep(200); const zIn = await zoom(page);
   await page.click("#u-out"); await sleep(200); const zOut = await zoom(page);
@@ -269,8 +270,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
    * links render only when NOT framed — only on the stand-alone page, which is
    * exactly the page shared outside the team. The sweep holds the phrase (see
    * grantStageRung), so it starts on the curator's side of the gate. */
-  ok("with the team phrase both COBI links appear", goto.includes("CCR table view") && goto.includes("COBI"), goto.join(" · "));
-  ok("…as links out to COBI in a new tab", await page.evaluate(() => { const a = document.getElementById("u-ccr-list"), c = document.getElementById("u-cobi"); return a && a.tagName === "A" && /index\.html#unified-courses\/list$/.test(a.getAttribute("href")) && a.target === "_blank" && c && c.tagName === "A"; }));
+  ok("with the team phrase both COBI links appear", goto.includes("Courses List") && goto.includes("COBI"), goto.join(" · "));
+  ok("…as links out to COBI in a new tab", await page.evaluate(() => { const a = document.getElementById("u-ccr-list"), c = document.getElementById("u-cobi"); return a && a.tagName === "A" && /index\.html#coci-lookup\/courses$/.test(a.getAttribute("href")) && a.target === "_blank" && c && c.tagName === "A"; }));
 
   /* Now stand where a shared-link reader stands. This is the half that matters
    * for what Sam asked: the page he hands to people outside the team must not
@@ -281,7 +282,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   });
   await sleep(150);
   const gotoAnon = await gotoOf();
-  ok("no rung: neither COBI link is offered", !gotoAnon.includes("CCR table view") && !gotoAnon.includes("COBI"), gotoAnon.join(" · "));
+  ok("no rung: neither COBI link is offered", !gotoAnon.includes("Courses List") && !gotoAnon.includes("COBI"), gotoAnon.join(" · "));
   /* ⚠️ THESE TWO FLIPPED ON 2026-09-19 AND THE REASON BELONGS HERE. Until then
    * the contract was that the in-page views stay open to everyone — they are
    * views of THIS page, and this page is what Sam shares. He then named the
@@ -598,6 +599,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const bb2 = await cvsBox(page);
   await page.mouse.move(from2.x, from2.y); await page.mouse.down(); await page.mouse.move(from2.x + 6, from2.y + 6, { steps: 2 }); await page.mouse.move(bb2.x + 30, bb2.y + 30, { steps: 10 }); await sleep(100); await page.mouse.up(); await sleep(300); s = await st(page);
   ok("a drop on empty space PARKS the course where it was left (nothing merged)", s.parked.includes(plan.orbCn) && s.moves.length === 0 && /left where you dropped it/.test(await hint(page)));
+  ok("…and the bar offers Undo", await visible(page, "#u-undo"));
+  await page.click("#u-undo"); await sleep(250); s = await st(page);
+  ok("Undo takes the course back home (Sam, 2026-12-23)", !s.parked.includes(plan.orbCn) && s.moves.length === 0 && /^Undone/.test(await hint(page)) && !(await visible(page, "#u-undo")), await hint(page));
+  await page.mouse.move(from2.x, from2.y); await page.mouse.down(); await page.mouse.move(from2.x + 40, from2.y + 40, { steps: 4 });
+  await page.keyboard.press("Escape"); await sleep(150); await page.mouse.up(); await sleep(200); s = await st(page);
+  ok("Esc in mid-drag lets go, and the release does nothing", s.carrying === null && s.moves.length === 0 && s.parked.length === 0, await hint(page));
   // panel path: Drag… then click a destination in the Similar list; then Move here
   await clickId(page, plan.id, 3.4);
   const mvBtn = page.locator("#u-detail .mlist .mv").first();
@@ -623,7 +630,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await mvBtn2.click(); await sleep(200); s = await st(page);
   ok("a SECOND Drag… still works after a panel move (the carry was released)", s.carrying !== null);
   await page.focus("#u-cvs"); await page.keyboard.press("Escape"); await sleep(200); s = await st(page);
-  ok("Escape puts a carried course back", s.carrying === null && /Put the course back/.test(await hint(page)));
+  ok("Escape puts a carried course back", s.carrying === null && /^Let go of/.test(await hint(page)));
   const acc = page.locator("#u-detail .orbits [data-accept]").first();
   if (await acc.count()) {
     const accCn = await acc.getAttribute("data-cn");
@@ -900,7 +907,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await run("O. Close, stand-alone", async () => {
   { const { ctx: c3, page: p3 } = await openPage(); await load(p3, "skyview");
     await p3.click("#u-close"); await sleep(1500);
-    ok("Close leaves for COBI's Common Course Reference list", /index\.html#unified-courses\/list$/.test(p3.url()), p3.url());
+    ok("Close leaves for COBI's Courses List", /index\.html#coci-lookup\/courses$/.test(p3.url()), p3.url());
     await c3.close(); }
 
   /* ── a phone ──────────────────────────────────────────────────────────── */

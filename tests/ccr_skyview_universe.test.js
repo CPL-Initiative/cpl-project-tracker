@@ -164,16 +164,16 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
     !!q("#u-full #u-nav-subject") && /By subject/.test(text("#u-nav-subject")) &&
     !!q("#u-full #u-nav-comp") && /Comprehensive view/.test(text("#u-nav-comp")),
     qa("#u-views-menu .linkish, #u-views-menu .u-views-here").map((e) => e.textContent).join(" | "));
-  /* Sam, 2026-09-04, item 2: "I meant CCR List View." That view is COBI's Common
-     Course Reference tab, not anything in this prototype — so it is a link OUT,
+  /* Sam, 2026-09-04, item 2: "I meant CCR List View." Since wave 3 item 10 (2026-12-23) that view is
+     COBI's Courses List, not anything in this prototype — so it is a link OUT,
      and it must be an anchor with a real href rather than a button that would
      need script this page does not have. */
-  check("(A) ⭐ the CCR list view is one click away, as a real link out to COBI's tab — to its LIST, since the tab lands on this map",
+  check("(A) ⭐ COBI's Courses List is one click away, as a real link out (it carries the retired Common Course Reference list's work)",
     !!q("#u-full #u-ccr-list") && q("#u-ccr-list").tagName === "A" &&
-    /index\.html#unified-courses\/list$/.test(q("#u-ccr-list").getAttribute("href")) &&
+    /index\.html#coci-lookup\/courses$/.test(q("#u-ccr-list").getAttribute("href")) &&
     q("#u-ccr-list").getAttribute("target") === "_blank" &&
     /noopener/.test(q("#u-ccr-list").getAttribute("rel") || "") &&
-    /CCR table view/.test(text("#u-ccr-list")),
+    /Courses List/.test(text("#u-ccr-list")),
     q("#u-ccr-list") ? q("#u-ccr-list").outerHTML.slice(0, 120) : "∅");
   /* ⚠️ Inside COBI the CCR tab IS the page this map is framed in, so a link out
      would open the page the reader is already on. Framed, the item is a BUTTON
@@ -191,9 +191,10 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
   check("(A) ⭐ nothing rendered calls a discipline a subject",
     !/id="u-list">Subjects as a list/.test(ujs) && !/<h1>Every subject area<\/h1>/.test(ujs) &&
     !/setHint\("Subject <strong>"\+esc\((I|pick)\.d\)/.test(ujs) && /kindWord:"discipline"/.test(ujs));
-  check("(A) ⭐ Pan and Move are word chips, Move pressed by default",
+  // Sam, 2026-12-23: "often when I mean to reposition I end up grabbing a course".
+  check("(A) ⭐ Pan and Move are word chips, Pan pressed by default",
     /^Pan$/.test(text("#u-mode-pan").trim()) && /^Move$/.test(text("#u-mode-move").trim())
-    && q("#u-mode-move").getAttribute("aria-pressed") === "true" && st().mode === "move");
+    && q("#u-mode-pan").getAttribute("aria-pressed") === "true" && q("#u-mode-move").getAttribute("aria-pressed") === "false" && st().mode === "pan");
   /* ⭐ AND THE TAG NAMES THE DATA, NOT A VERSION (2026-09-06). It read
    * "— prototype v1", and that label is what made a view swap read to Sam as
    * landing in an old prototype: "It opens this prototype V1... I have lost sky
@@ -315,7 +316,8 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
     const S = st();
     check("(A) ⭐ the zoom ceiling is well past the old 9x (900%)", S.kMax > 9, `K_MAX=${S.kMax}`);
     // Sam, 2026-09-05 (end of session): "need to be able to zoom to 7k — needed when working on a single course"
-    check("(A) ⭐ the zoom ceiling is 7,000%", S.kMax === 70, `K_MAX=${S.kMax}`);
+    // Sam, 2026-12-23: "it doesn't zoom in quite enough before maxing out" — four times closer
+    check("(A) ⭐ the zoom ceiling is 28,000%", S.kMax === 280, `K_MAX=${S.kMax}`);
     // ⭐ THE TAPER IS THE POINT, not the bigger number. Radius used to scale
     // LINEARLY with zoom while orbit positions did too, so the ratio of a
     // circle's size to the gap between circles was CONSTANT at every zoom —
@@ -654,6 +656,7 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
   // Fresh view: Art's stand-alone has not been moved yet. Fly so ARTS M10ZZ is
   // at the centre; ARTS M1001 sits 40 world units above it = 120 px at k=3.
   w.__ccrUniverseFly(AT("ARTS M10ZZ")[0], AT("ARTS M10ZZ")[1], 3.0);
+  w.__ccrSetMode("move");
   const before = st().moves.length;
   pointer("pointerdown", 480, 300);
   pointer("pointermove", 480, 250);

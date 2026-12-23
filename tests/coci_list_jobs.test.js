@@ -10,6 +10,9 @@
 //   (6) the List first, SkyView beside it (Sam, 2026-11-04: "I want to be able to use list or skyview. Skyview is still
 //       too buggy to make the main workspace"): the Commons row's home and links, the Progress page's links, and the
 //       List's own line, whose counts set its filters.
+//   (7) the auditor's other flags, carried from the Common Course Reference tab's triage filter before it retired
+//       (wave 3 item 10, 2026-12-23), each list their courses; TOP alone is never one of them;
+//   (8) #coci-lookup/<view>, and words waiting in cpl_coci_focus, open that view whatever view the tab was left on.
 // Run from repo root: `npm test` (or `node tests/coci_list_jobs.test.js`).
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -86,8 +89,9 @@ function titles(d) { return dataRows(d).map((tr) => txt(cell(tr, d, "Title"))); 
 function word(d, re) { return Array.from(d.querySelectorAll("button")).find((b) => re.test(txt(b))); }
 function input(w, node, v) { node.value = v; node.dispatchEvent(new w.Event("input")); }
 
-const AUDIT = { rows: [{ id: "ENGL M1001", k: "C", tags: ["unit_anomaly", "blank_description"] }, { id: "WELD M1109", k: "C", tags: ["seed_untouched_discipline"] },
-  { id: "MANF M1200", k: "C", tags: [] }] };
+const AUDIT = { rows: [{ id: "ENGL M1001", k: "C", tags: ["unit_anomaly", "blank_description"] }, { id: "WELD M1109", k: "C", tags: ["seed_untouched_discipline", "discipline_title_mismatch"] },
+  { id: "CNST M1009", k: "X", tags: ["cluster_member_unresolved", "top_discipline_disagreement"] },
+  { id: "MANF M1200", k: "X", tags: ["cluster_blanks_when_aggregatable"] }] };
 const SCAN = { _mid_codes: { strays: [{ code: "CNST", ids: 1, disciplines: { "(no discipline)": 1 } }] }, findings: [] };
 const auditReads = (t) => t.fetches.filter((u) => /row_audit/.test(u)).length;
 
@@ -116,6 +120,30 @@ const auditReads = (t) => t.fetches.filter((u) => /row_audit/.test(u)).length;
   plain.w.location.hash = "#coci-lookup/list/seedless";
   plain.w.dispatchEvent(new plain.w.CustomEvent("cpl-tab-activated", { detail: { tab: "coci-lookup" } })); await sleep(40);
   check("(4) a later arrival's reset keeps the address's job", titles(plain.d).sort().join("|") === "Intro to Welding|Welding I", titles(plain.d).join("|"));
+
+  // (7) the flags carried from the Common Course Reference tab before it retired (wave 3 item 10).
+  const fl = tab({ hash: "#coci-lookup/list/title" });
+  await sleep(40);
+  check("(7) ⭐ #coci-lookup/list/title lists the courses whose common course the auditor's title check marks", titles(fl.d).sort().join("|") === "Intro to Welding|Welding I", titles(fl.d).join("|"));
+  word(fl.d, /^A merged course with a gap/).click(); await sleep(20);
+  check("(7) the merged-course flags read as one filter, without the blanks the build fills itself", titles(fl.d).join("|") === "Tool and Equipment Applications", titles(fl.d).join("|"));
+  check("(7) TOP alone is never a job (Rule 7)", !/top_discipline_disagreement/.test(SRC.match(/var JOB_FILTERS = \[([\s\S]*?)\];/)[1]) && !word(fl.d, /\bTOP\b.*mismatch/i));
+
+  // (8) an address and a hand-off open the Courses List whatever view the tab was left on.
+  const go = tab({ hash: "#coci-lookup/progress" });
+  await sleep(40);
+  const view = () => (Array.from(go.d.querySelectorAll(".cplcoci-viewbtn")).find((b) => b.getAttribute("aria-pressed") === "true") || {}).textContent;
+  const leave = () => go.w.dispatchEvent(new go.w.CustomEvent("cpl-tab-activated", { detail: { tab: "commons" } }));
+  const arrive = () => go.w.dispatchEvent(new go.w.CustomEvent("cpl-tab-activated", { detail: { tab: "coci-lookup" } }));
+  check("(8) the tab was left on Progress", view() === "Progress", view());
+  leave(); go.w.location.hash = "#coci-lookup/courses"; arrive(); await sleep(40);
+  check("(8) ⭐ #coci-lookup/courses opens Courses on a later arrival", view() === "Courses", view());
+  go.w.location.hash = "#coci-lookup/progress"; go.w.dispatchEvent(new go.w.HashChangeEvent("hashchange")); await sleep(20);
+  leave(); go.w.location.hash = "#coci-lookup"; go.w.sessionStorage.setItem("cpl_coci_focus", "rigging"); arrive(); await sleep(40);
+  check("(8) ⭐ waiting words switch the tab to Courses and filter it, once", view() === "Courses" && titles(go.d).join("|") === "Rigging" && !go.w.sessionStorage.getItem("cpl_coci_focus"), view() + ": " + titles(go.d).join("|"));
+  go.w.sessionStorage.setItem("cpl_coci_focus", "conversation");
+  go.w.dispatchEvent(new go.w.CustomEvent("cpl-qs-hint", { detail: { tab: "coci-lookup", hint: { search: "conversation" } } })); await sleep(40);
+  check("(8) Quick Start's words reach a List already open", titles(go.d).join("|") === "Conversation", titles(go.d).join("|"));
 
   const bad = tab({ hash: "#coci-lookup/list/units", auditFail: true });
   await sleep(40);

@@ -148,9 +148,13 @@ function input(w, node, v) { node.value = v; node.dispatchEvent(new w.Event("inp
   // The words sit in two groups, the jobs first (Sam, 2026-11-09, issue 2997): To do, then Browse.
   const fwords = Array.from(d.querySelectorAll("." + P + "fgroup > :not(." + P + "fglabel)")).map(txt);
   const fgroups = Array.from(d.querySelectorAll("." + P + "filters > ." + P + "fgroup")).map((g) => txt(g.firstElementChild));
-  check("the filter words carry their counts", fgroups.join("|") === "To do|Browse" &&
+  check("the filter words carry their counts", fgroups.join("|") === "To do|Other audit flags|Browse" &&
     // S574: the Commons' jobs, uncounted until their file is read (commons_jobs_filtered guards them).
     fwords.join(" | ") === "Common subject in doubt | On a stray identity code | No catalog description | A unit anomaly | Discipline no seed has touched"
+    // Wave 3 item 10: the auditor's other flags, from the retired Common Course Reference tab.
+    + " | Title points to another common subject | Local subject points to another common subject | Description points to another common subject"
+    + " | Title too generic for its common subject | Local courses span several common subjects | Code is not its common subject's"
+    + " | Merged into a course that is gone | A merged course with a gap"
     + " | All (9) | Has an M-ID (6) | Needs an M-ID (3) | Has a C-ID (2) | Has a CCN (1) | Has any identity (6) | Credit (7) | Noncredit (1) | Noncredit enhanced (1)"
     + " | Kept, not counted (0)", fwords.join(" | "));
   // Sam, 2026-11-20: the No M-ID pile "includes courses with cid and ccn, which don't need a mid". One gap pile now.
