@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 839,
-  "moniker": "SkyShearwater",
+  "session": 865,
+  "moniker": "Sky 865",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_840_handoff.md",
+  "handoff": "docs/session_866_handoff.md",
   "calls": [
     {
       "title": "Confirm Kinesiology's 627 where the descriptions and TOP both agree?",
@@ -103,13 +103,21 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-19T00:27:36Z",
+  "written_at": "2026-12-23T00:15:16Z",
   "project": "course",
   "next_step": {
-    "title": "Place the new split courses on SkyView",
-    "text": "The Batch-1 content re-mint is applied. Next, give the new split course ids (DENT M1143, CNST M1188 and CNST M1189) their layout points on SkyView, and reorder the daily build so the subject recommendations are built after the cards are rewritten."
+    "title": "Rule on the rest of the misfiled-course splits",
+    "text": "74 of the 130 held misfiled courses are ruled. Next, offer items 75 to 91, the remaining splits, five at a time, each with every college's course, the subject it belongs in and the part that keeps the number; then the 39 courses to look at, then the re-mint of every ruled course."
   },
   "changes": [
+    {
+      "at": "2026-12-23T00:07:48Z",
+      "text": "Session 865 recorded the rulings on misfiled-course splits 70 to 74 (pull request 5319). Item 73, Cuesta ATCH 147 and CTCH 247, is recorded on the proposed default and is open to revision."
+    },
+    {
+      "at": "2026-12-22T23:55:50Z",
+      "text": "Session 865 recorded the rulings on misfiled-course splits 60 to 69, each approved as recommended (pull request 5318). A split ruling now names each part's subject, its courses, whether it keeps the number, and any second subject. Rulings move nothing until the next re-mint."
+    },
     {
       "at": "2026-12-18T18:30:00Z",
       "text": "Session 839 applied the Batch-1 content re-mint: 23 course ids re-keyed, 7 held cards split plus ELEC M1047, 80 cross-lists, three Electricity cards moved to Welding and none retired; 109 guarded curation rows written and read back live (pull requests 4893, 5091 and 5093). Electricity, Electronics and their technology discipline stay separate and cross-list, by the Dec 18 ruling."

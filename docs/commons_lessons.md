@@ -917,3 +917,11 @@ Verbatim in [`commons_lessons_archive_2`](commons_lessons_archive_2.md), *Moved 
 - **A grouping signal must exist on the items still to curate.** Subjects has none: the code is what is being decided, and every discipline with a code is settled. The round holds the seed alone and says why, instead of grouping by a signal that is always empty.
 - **A record of how a save was made lives under its own prefix.** `_apply_canonical_subj4.py` reads every field under `_CANON_SUBJ4::`, so the AI Assist note goes under `_ASSIST::<tab>::<key>`, where no build reads it.
 - **A hold is cleared by a newer empty hold, never a delete.** The newest person's hold counts and an empty one reads as no hold, so a Confirm or Edit clears a hold placed by anyone and deletes nothing (#5161).
+
+## 2026-12-22 (Sky 865): the first misfile splits, AI Assist as the card's next step, a test that typed in "latest"
+
+- **Splits go five at a time, each with every college's course.** Sam ruled items 60 to 74 in three rounds of five, each approved as shown, once he could see every member course, the subject each belongs in and which part keeps the number. The part that keeps the number is the one whose course codes match the card's prefix, or the one the card's own common title came from; a lone course that fits nowhere else becomes its own course. A split ruling carries `parts` in `kb/reference/misfile_rulings.json`.
+- **Secondaries are the session's call.** Sam: *"Feel free to put secondaries on any of these at your discretion."* A part names a `secondary` where a second discipline teaches the same content.
+- **A question in an approval holds only its item.** *"Y all but what's atch 147?"* approved the round; item 73 (Cuesta ATCH 147, CTCH 247) is recorded on the default and marked his to revise, and asked once.
+- **AI Assist moved to the top as a filled button (#5317).** Sam could not find it: it was an underlined word under Confirm, Edit and Hold, and absent from the Details card. It is the card's next step, so it takes the one filled button (`--seal-blue`, white words) the presentation rules allow.
+- **A test that types in "the latest" date breaks on the next act (#5315).** `tests/commons_sidebar_acted.test.js` pinned Dec 3 as the Courses card's newest act; the first new act turned `main` red. Read the newest date from the card's own data.

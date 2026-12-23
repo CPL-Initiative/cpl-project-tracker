@@ -1,7 +1,7 @@
 ---
 title: cpl-project-tracker docs — Index
 created: 2026-05-27
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [meta, index, obsidian-target]
 kb-status: internal
 obsidian-folder: cpl-project-tracker
@@ -81,8 +81,8 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lessons docs | 98 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 123 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 85 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 814 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1758** | |
+| Session handoffs | 815 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1759** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -133,6 +133,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-23 (Sky 865, Sam's session, full checkpoint at WARN): #5314 (the adult ed page lists all 68 credentials, Show all clears every filter), #5315 (`fixes-main`: the Courses card check reads its newest act), #5316 (keep-better keeps a tied record with later work and restores a pinned one), #5317 (AI Assist a filled blue button at the top of Details and Curate), #5318 and #5319 (Sam's rulings on misfile splits 60 to 74). Lanes compacted: `commons`, `common-subjects-reference`, `library`, `program-requirements-harvest`; `docs/session_866_handoff.md`.
 - 2026-12-22 (Sky 864, Sam's session, full checkpoint at WARN): #5308 (the 130 held misfiled courses as one Priority List job), #5309 (Sam's 59 rulings), #5311 (no false context emergency after a compaction), #5312 (keep-better refuses a partial live read, open).
 - 2026-12-21 (Sky 856, Sam's ask from spotty wifi, full checkpoint): #5233 and #5237 (`fixes-main`: the reader's tree walks named; three San Jose City renumber pairs retired), #5231 (San Jose City's course codes from the COCI Subject column), #5234 (guest reread rows name the guest read; a San Jose City hunt row), #5235 (the guest road's new-only reread), #5238 (the Adult Ed page: one Quick Adopt row per credential, Could adopt built from the Exhibits data); open: #5239 (the page's Share sidebar link), #5240 (could adopt nightly); `docs/session_857_handoff.md`.
 - 2026-12-21 (Sky 850, Sam's session, full checkpoint): #5204 (re-mint step 5, the misfile split list applied: 46 re-keys, one split, 49 pointer and title rows; live 0 old keys left), #5206 (its live SELECT on the receipt), #5205 (step 6, the pile mint reads `kb/split_codes.py`), #5190 (the Library hero sizes from the page beside Ask Sierra), #5207 (step 7, the weak-flags review list, open); `docs/session_851_handoff.md`.
@@ -140,5 +141,3 @@ Authoritative external sources we've cached:
 - 2026-12-21 (Sky 848, Sam's session, full checkpoint at WARN): #5192 (the hero header type takes the funding look, one shared hug), #5193 (story editor: crop and focus under the preview, Save and Publish say when done), #5195 (pile-mint guard, re-mint step 2), #5186 (59 learning-outcome rows, `main` merged in); Sky 847's handoff carried in from #5191.
 - 2026-12-20 (Sky 846, Sam's session, full checkpoint): #5147 (lists saves Subjects and CRs), #5150 (`fixes-main`: publish line and 300 floors), #5151 and #5157 (Commons lane, memory rows), #5152 and #5154 (AI Assist grouping and lightning round), #5153 (S842 and S843 docs salvaged), #5158 (Start here block), #5159 and #5161 (follow-ups), #5156 (this handoff).
 - 2026-12-19 (S839 SkyShearwater, Sam's session, full checkpoint): #5083 (ride through one compact, hand off before the second), #5082 and #5087 (`fixes-main`: the hero test counts stories; a floor), #5085 and #5088 (Stories Organization and Audience, eight audiences seeded), #5092 (a crop per view), #4893, #5091 and #5093 (the Batch-1 content re-mint applied: 23 ids re-keyed, 80 cross-lists, 109 guarded rows), #5095 (`fixes-main`: subject recommendations after the re-mint), #5096 (a 60-minute ceiling on the JS jobs), #5097 (the Common CR Reference reads the decisions live under Sam's final rules).
-- 2026-12-18 (S838 SkyPetrel, Sam's session, full checkpoint at WARN): #5076 and #5077 (the KIN, ART and CHICANO statewide subject filings applied, run 50304266348, 3 rows live), #5078 (Refresh now falls back to the Library dispatch token; Sam's press returned 200), #5071 applied (the program-records `loaded_at` index); open: #5045 (Stories photo editor with the focal-point lens and the Refresh progress popup, draft), the over_merged removal (Sam's ruling); next SkyShearwater.
-- 2026-12-17 (S835 SkyMerlin, Sam's session, full checkpoint): #5030 (the public funding page's Dec 17 changes, approved for prod), #5038 (ten stories' logos on), #5040 (`fixes-main`: the subjects pointer check), #5041 (COCI Lookup refresh and the subject family); open: #5042 (funding lane line). Lane compacted: `implementation-funding`; `docs/session_836_handoff.md`.

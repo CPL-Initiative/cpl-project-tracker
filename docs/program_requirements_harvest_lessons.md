@@ -552,3 +552,8 @@ Sam (Dec 14): unblock wherever possible, on COBIx's write-up `handoffs/20261214/
 - **Learned: compare a hand-over's subjects with the program records' subjects before calling it the college's outlines.** The PDF calls itself the active outlines and holds none for Math, Music and 11 more subjects. The converter's receipt now lists the missing subjects.
 - **Learned: a guarded move of live rows changes what a reload posts.** S781n moved 1,705 De Anza rows to the records' codes and left the filed read as printed. The load is insert-only on (college, code, url, kind, fingerprint), so any reload of that folder would insert all 1,705 again, and S858's did. The dry run said "3,572 rows filed against 3,571 live, so 1 new": equal totals hid 1,705 different keys. Compare keys, never totals, before a reload.
 - **The guest road's new-only mode (#5235)** found what S856 predicted: almost nothing, since most of the gap is courses the tenants do not list.
+
+## S865 Sky 865 (2026-12-22): keep-better on a tie, and records a test pins
+
+- **A tie is not a reason to replace.** Keep-better replaced a filed record with a fresh read of equal score even when the filed one carried later work: a named gap, a renumber, or a run after the first read. On a tie that record now stands (`restored_later_work`, #5316).
+- **A pinned record is restored byte for byte.** A test that names the college and quotes the control number pins the record; 1,183 of 20,081 filed records (6%) at 103 colleges are pinned. Keep-better restores them unchanged (`restored_pinned`) and prints the tests to run before the PR, so a reread never turns a test red on `main`.
