@@ -3365,14 +3365,15 @@
   });
   // A new visit drops the List's filters, sort, selection and open drawer (tabs never remember a
   // filter, Sam, 2026-10-21); the engine keeps its sorted order, so the repaint is a filter pass.
-  var awayFromTab = false;
+  var awayFromTab = false, leftHash = null;
   window.addEventListener("cpl-tab-activated", function (e) {
     var t = e && e.detail && e.detail.tab;
-    if (t !== TAB) { awayFromTab = true; return; }
+    if (t !== TAB) { if (!awayFromTab) leftHash = location.hash; awayFromTab = true; return; }
     if (!awayFromTab || !_booted) return;
     awayFromTab = false; state.ls = null; state.cls = null; state.grain = "local"; CONF.open = false; CONF.pick = ""; CONF.scope = "batch"; CONF.said = "";
     if (!state.data) return;
-    var moved = routeView();
+    // The address it was left on is the last visit's choice, not an arrival, so it is not read again (Sam, 2026-10-21).
+    var moved = location.hash !== leftHash && routeView();
     if (routeList() || focusView() || moved) { renderShell(); return; }
     if (state.view === "courses") mountList();
   });
