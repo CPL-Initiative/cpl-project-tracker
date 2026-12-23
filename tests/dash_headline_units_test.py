@@ -64,8 +64,8 @@ check("applied units headline is the whole number 295,093", k["eligible_units"][
 check("transcribed units headline rounds 88,941.65 to 88,942", k["transcripted_units"]["value"] == "88,942")
 check("label Applied units", k["eligible_units"]["label"] == "Applied units")
 check("label Transcribed units", k["transcripted_units"]["label"] == "Transcribed units")
-check("population units are whole numbers (then Per student)", [b["value"] for b in k["eligible_units"]["breakdowns"]] == ["151,950", "153,002", "11,869", "4.78"])
-check("transcribed population units are whole numbers (then Per student)", [b["value"] for b in k["transcripted_units"]["breakdowns"]] == ["17,090", "71,849", "6,110", "1.44"])
+check("population units are whole numbers", [b["value"] for b in k["eligible_units"]["breakdowns"]] == ["151,950", "153,002", "11,869"])
+check("transcribed population units are whole numbers", [b["value"] for b in k["transcripted_units"]["breakdowns"]] == ["17,090", "71,849", "6,110"])
 check("no Applied Credits row on the Transcribed card", not any("pplied" in b["label"] for b in k["transcripted_units"]["breakdowns"]))
 check("students change since Aug 8 is +12,001", k["cumulative_students"]["trend"]["diff"] == 12001)
 check("applied units change since Aug 8 is +78,730", k["eligible_units"]["trend"]["diff"] == 78730)
@@ -73,12 +73,16 @@ check("transcribed units change since Aug 8 is +12,680", k["transcripted_units"]
 
 html = gen.render_kpi_section_html(k, ["cumulative_students", "eligible_units", "transcripted_units"])
 check("each headline card shows the 30-day increase then the Quarterly increase, with no 'X to Y' line and no 'since Aug 8'",
-      html.count('class="kpi-trend kpi-keep"') == 3 and html.count('<div class="kpi-inc"><span class="kpi-inc-l">30-day increase<') == 3 and html.count('<div class="kpi-inc"><span class="kpi-inc-l">Quarterly increase<') == 3
+      html.count('class="kpi-trend kpi-keep"') == 3 and html.count('<div class="kpi-inc"><span class="kpi-inc-l">30-day increase<') == 5 and html.count('<div class="kpi-inc"><span class="kpi-inc-l">Quarterly increase<') == 5
       and "since Aug 8" not in html and "49,694 to" not in html and "216,363 to" not in html)
 check("on each card the 30-day increase comes before the Quarterly increase",
       all(seg.index("30-day increase") < seg.index("Quarterly increase") for seg in html.split('class="kpi-trend kpi-keep"')[1:]))
 check("30-day increase figures: students +2,229, applied +10,121, transcribed +4,070",
       "+2,229 \u00b7 +3.7%" in html and "+10,121 \u00b7 +3.6%" in html and "+4,070 \u00b7 +4.8%" in html)
+check("the average per student sits in the head of both unit cards (kpi-keep), with its number and percent (Sam, 2026-12-22)",
+      html.count('class="kpi-keep kpi-head2"') == 2 and html.count("Average per student") == 2
+      and "+0.43 \u00b7 +9.9%" in html and "\u22120.09 \u00b7 \u22126.1%" in html)
+check("the average is not repeated as a row", 'kpi-bd-label">Per student' not in html and 'kpi-bd-label">Average per student' not in html)
 check("green change class on an increase", 'kpi-chg up' in html)
 check("the ledger figure 54,047 appears nowhere", "54,047" not in html)
 check("no 'Eligible' word on the cards", "ligible" not in re.sub(r"<details.*?</details>", "", html, flags=re.S))
@@ -129,12 +133,13 @@ check("Applied units: the Military row has an Aug 8 change from MAP's 123k", by[
 check("Applied units: Military is +24% (151,950 against 123,000)", round(by["Military"]["chg"]["pct"]) == 24)
 check("Applied units: Workforce +56% and Apprentice +70% from 98k and 7k",
       round(by["Workforce/Other"]["chg"]["pct"]) == 56 and round(by["Apprentice"]["chg"]["pct"]) == 70)
-check("Applied units: Per student 4.78 from 4.35, +9.9%", by["Per student"]["value"] == "4.78" and by["Per student"]["chg"]["from"] == "4.35" and round(by["Per student"]["chg"]["pct"], 1) == 9.9)
+check("Applied units: Per student 4.78 from 4.35, +9.9%", k["eligible_units"]["head2"]["value"] == "4.78" and k["eligible_units"]["head2"]["chg"]["from"] == "4.35" and round(k["eligible_units"]["head2"]["chg"]["pct"], 1) == 9.9)
 bt = {b["label"]: b for b in k["transcripted_units"]["breakdowns"]}
 check("Transcribed units: Military from 14k, Workforce from 62k, Apprentice from 2k",
       [bt[x]["chg"]["from"] for x in ("Military", "Workforce/Other", "Apprentice")] == ["14k", "62k", "2k"])
-check("Transcribed units: Per student 1.44 from 1.53, down 6.1% (red)", bt["Per student"]["value"] == "1.44" and bt["Per student"]["chg"]["from"] == "1.53"
-      and round(bt["Per student"]["chg"]["pct"], 1) == -6.1 and bt["Per student"]["chg"]["dir"] == -1)
+ht = k["transcripted_units"]["head2"]
+check("Transcribed units: Per student 1.44 from 1.53, down 6.1% (red)", ht["value"] == "1.44" and ht["chg"]["from"] == "1.53"
+      and round(ht["chg"]["pct"], 1) == -6.1 and ht["chg"]["dir"] == -1)
 sb = {b["label"]: b for b in k["cumulative_students"]["breakdowns"]}
 k_st = gen.apply_headline_units({"cumulative_students": {"value": "61,695", "label": "x", "breakdowns": [
     {"label": "Military", "value": "33,271"}, {"label": "Workforce/Other", "value": "28,540"}, {"label": "Apprentice", "value": "967"}]}},
@@ -152,10 +157,10 @@ bx = {b["label"]: b for b in k_ex["eligible_units"]["breakdowns"]}
 check("an exact Aug 8 population value in kpi_history beats the rounded baseline", bx["Military"]["chg"]["from"] == "123,456" and not bx["Military"]["chg"]["approx"])
 
 html_rows = gen.render_kpi_section_html(k, ["eligible_units", "transcripted_units"])
-check("population rows render a quiet change line", html_rows.count('class="kpi-bd-chg"') >= 8)
+check("population rows render a quiet change line", html_rows.count('class="kpi-bd-chg"') >= 6)
 check("approximate population rows show the quarterly increase only, as a whole-number percent",
       'kpi-inc-l">Quarterly increase</span> <span class="kpi-chg up">+24%</span>' in html_rows and "from 123k" not in html_rows)
-check("a decrease renders in the red class", 'kpi-chg down">\u22126.1%' in html_rows)
+check("a decrease renders in the red class", 'kpi-chg down">\u22120.09 \u00b7 \u22126.1%' in html_rows)
 check("exact population rows show both increases with the number and the percent",
       'kpi-inc-l">30-day increase</span> <span class="kpi-chg up">+2,147 \u00b7 +6.9%</span>' in gen.render_kpi_section_html(k_st, ["cumulative_students"])
       and 'kpi-inc-l">Quarterly increase</span> <span class="kpi-chg up">+6,582 \u00b7 +24.7%</span>' in gen.render_kpi_section_html(k_st, ["cumulative_students"]))
@@ -197,6 +202,10 @@ check("savings population rows show the quarterly increase only (no 30-day value
 check("the savings calculation names the per-unit factor and the multiple", "implies $1,430 per unit" in card_html and "4.03 times" in card_html and "3.96 times" in card_html)
 check("Veteran Sprint reads 78 star colleges, quarterly increase +23, +41.8%, no '55 to 78'", 'kpi-label">Veteran Sprint' in card_html and "55 to 78" not in card_html and "+23 \u00b7 +41.8%" in card_html)
 check("Veteran Sprint JSTs quarterly increase +24.7% and veterans +1.3%, no 'since Aug 8'", "+24.7%" in card_html and "+1.3%" in card_html and "since Aug 8" not in card_html)
+vs0 = gen.render_kpi_section_html(kp, ["veteran_sprint"])
+check("JSTs uploaded is in the Veteran Sprint head, not a row, with its 30-day and quarterly change",
+      'class="kpi-keep kpi-head2"' in vs0 and "JSTs uploaded</span>" in vs0 and "goal 30,000" in vs0 and 'kpi-extra-v">33,271<' in vs0
+      and 'kpi-bd-label">JSTs uploaded' not in vs0 and "+2,147 \u00b7 +6.9%" in vs0 and "+6,582 \u00b7 +24.7%" in vs0)
 check("Veteran Sprint with no default credit reading holds the row: no old stand-in, no count",
       "93 Colleges" not in card_html and "Basic training credit" not in card_html and "Course credit only for basic training is held today" in card_html
       and 'kpi-bd-label">Course credit' not in card_html)
@@ -298,6 +307,52 @@ check("College Pathways has no trend, change or sparkline, and keeps the lower-b
 check("College Pathways collapsed head is the total and the label only (its subtitle is not a kept line)", not re.search(r'class="kpi-sub kpi-keep"[^>]*>COCI programs', pw_html))
 check("every card has a stable card key for its saved state", all(('data-card-key="%s"' % c) in card_html for c in ("cplHeadcount", "appliedUnits", "transcribedUnits", "estimatedSavings", "veteranSprint", "pathwaysWithCpl")))
 check("footnote font is the one small size", re.search(r"\.kpi-card \.kpi-footnote \.kpi-fn-item[^}]*font-size:0\.75rem", gen.EXHIBIT_ANALYSIS_CSS))
+# ── Apprenticeship Sprint (Sam, 2026-12-22: "similar to vet sprint"; "Should find 4 goals for the sprint") ──
+COLS = ["College", "ExhibitID", "Exhibit Title", "CPL Type", "Articulation College", "Course", "Credit Recommendation",
+        "Collaborative Type", "TOP Code", "CID Number", "x", "CPL Mode of Learning"]
+CM = {c: i for i, c in enumerate(COLS)}
+_A = "Apprenticeships, internships, work-based learning, industry-based experiential learning (A)"
+def _ex(eid, title, college, course, mode=_A):
+    r = [""] * len(COLS)
+    r[1], r[2], r[4], r[5], r[11] = eid, title, college, course, mode
+    return r
+_EX = [_ex("1", "Carpentry Apprenticeship", "Alpha", "CARP 1"), _ex("1", "Carpentry Apprenticeship", "Alpha", "CARP 1"),
+       _ex("1", "Carpentry Apprenticeship", "Beta", "CARP 1"), _ex("2", "Ironworkers Union Journeyperson", "Alpha", "IW 9"),
+       _ex("3", "IBEW Year 2", "Beta", "ELEC 2"),
+       _ex("4", "JOURN 020 Photojournalism I", "Gamma", "JOURN 20"),            # the mode alone is not an apprenticeship
+       _ex("5", "Portfolio for Child Growth", "Gamma", "CHDV 1"),
+       _ex("6", "Pharmacy Apprenticeship", "Delta", "PHAR 1", mode="Industry training (I)"),   # another mode
+       _ex("7", "Plumbing Apprenticeship", "", "PLUM 1")]                        # no college has articulated it
+_cnt = gen.count_apprenticeship_exhibits(_EX, CM)
+check("Goal 2 counts distinct exhibits, college courses and colleges, and needs the mode and the title",
+      _cnt == {"exhibits": 3, "sections": 4, "colleges": 2})
+check("Goal 2 is None, never zero, when the report has no learning mode", gen.count_apprenticeship_exhibits(_EX, {"College": 0}) is None)
+
+_inp = gen.apprenticeship_sprint_inputs({"apprenticeship_exhibits": _cnt})
+_goals = _inp["goals"]["goals"]
+check("the goals file names four goals", sorted(_goals) == ["1", "2", "3", "4"])
+_inp.update({"colleges": 19, "over": [("Alpha College", 24706, 18065)]})
+kp3 = cards()
+gen.apply_headline_cards(kp3, LIVE3, HIST3, veteran_jst=VJ, pathways=PW, apprenticeship=_inp)
+ap = gen.render_kpi_section_html(kp3, None)
+ap = ap[ap.index('data-card-key="apprenticeshipSprint"'):ap.index('data-card-key="pathwaysWithCpl"')]
+check("the Apprenticeship Sprint headline is the apprentice count with both changes",
+      '<div class="kpi-number">967</div>' in ap and 'kpi-label">Apprenticeship Sprint' in ap and "+8 \u00b7 +0.8%" in ap and "+378 \u00b7 +64.2%" in ap)
+check("its subtitle stays in the head and carries the Goal 1 target from the file",
+      re.search(r'kpi-sub kpi-keep"[^>]*>Apprentices in MAP, goal %s for ' % format(_goals["1"]["apprentices"], ","), ap))
+check("transcribed units sit in the head: 30-day TBA with no 30 days of history, quarterly approximate",
+      'class="kpi-keep kpi-head2"' in ap and 'kpi-extra-v">6,110<' in ap and 'kpi-chg zero">TBA' in ap and "about +205%" in ap)
+check("all four goals show, and what has no measure reads TBA",
+      all(f'kpi-bd-label">Goal {n}: ' in ap for n in (1, 2, 3, 4))
+      and re.search(r"Goal 3: statewide outreach plan.*?kpi-bd-value\">TBA", ap) and re.search(r"trade, union and region.*?kpi-bd-value\">TBA", ap))
+check("a college whose apprentice units exceed its own total is named with both figures", "At Alpha College" in ap and "24,706" in ap and "18,065" in ap)
+check("Apprenticeship Sprint follows Veteran Sprint in the default order",
+      gen.render_kpi_section_html(kp3 | {"veteran_sprint": {"value": "78", "label": "Veteran Sprint"}}, None).index('"veteranSprint"')
+      < gen.render_kpi_section_html(kp3 | {"veteran_sprint": {"value": "78", "label": "Veteran Sprint"}}, None).index('"apprenticeshipSprint"'))
+_none = dict(_inp, exhibits=None)
+ap2 = gen.apprenticeship_sprint_card(RAW3, HIST3, BASE, _none)
+check("no exhibit report: the three Goal 2 rows read TBA, never 0", [b["value"] for b in ap2["breakdowns"] if b["label"].startswith("Goal 2")] == ["TBA"] * 3)
+check("no apprentice count: no card", gen.apprenticeship_sprint_card({}, HIST3, BASE, _inp) is None)
 check("the 54,047 ledger figure is still nowhere", "54,047" not in card_html)
 no_base = gen.read_aug8_baseline("/nonexistent.json")
 check("a missing baseline file reads as empty", no_base == {})

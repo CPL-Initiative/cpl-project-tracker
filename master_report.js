@@ -128,6 +128,9 @@
       var v = rawKpis[k];
       kpis[k] = (typeof v === 'object' && v !== null) ? (v.value || v) : v;
     });
+    // The Veteran Sprint card's headline is its star colleges; the JSTs uploaded are its second figure.
+    var vs = (rawKpis || {}).veteran_sprint;
+    kpis.veteran_jsts = (vs && vs.head2 && vs.head2.value) || '';
     return kpis;
   }
 
@@ -408,7 +411,7 @@
       (kpis.eligible_units || 'N/A') + ' CPL units transcripted across the system.',
       (kpis.active_colleges || 'N/A') + ' colleges meeting active participation thresholds, exceeding the goal of 50.',
       (kpis.credit_recommendations || 'N/A') + ' statewide credit recommendations, driven by faculty discipline workgroups spanning high-demand fields.',
-      'The Veteran Sprint has uploaded ' + (kpis.veteran_sprint || 'N/A') + ' JSTs to MAP, with estimated student savings of ' + (kpis.estimated_savings || 'N/A') + ' and projected 20-year economic impact of ' + (kpis.twenty_year_impact || 'N/A') + '.',
+      'The Veteran Sprint has uploaded ' + (kpis.veteran_jsts || 'N/A') + ' JSTs to MAP, with estimated student savings of ' + (kpis.estimated_savings || 'N/A') + ' and projected 20-year economic impact of ' + (kpis.twenty_year_impact || 'N/A') + '.',
       'Technology development has advanced significantly, including enhancements to the MAP platform, AI-assisted JST processing, and the CPL Student Portal nearing release.',
     ];
     highlights.forEach(function (h) {
@@ -429,7 +432,7 @@
       ['CPL Units Transcripted', kpis.eligible_units || 'N/A'],
       ['Statewide Credit Recommendations', kpis.credit_recommendations || 'N/A'],
       ['Active Colleges', String(kpis.active_colleges || 'N/A')],
-      ['Veteran Sprint JSTs Uploaded', kpis.veteran_sprint || 'N/A'],
+      ['Veteran Sprint JSTs Uploaded', kpis.veteran_jsts || 'N/A'],
       ['Estimated Student Savings', kpis.estimated_savings || 'N/A'],
       ['Projected 20-Year Economic Impact', kpis.twenty_year_impact || 'N/A'],
     ];
