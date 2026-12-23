@@ -25,12 +25,12 @@ function land(hash) {
 }
 function open(w, tab) { return w.document.querySelector('.cpl-tab-pane[data-tab="' + tab + '"]').classList.contains("active"); }
 
-[["#exhibits/held", "titles"], ["#exhibits/conflict", "titles"], ["#exhibits/another-look", "look"], ["#exhibits/another-look/batch", "look"]].forEach(function (p) {
+[["#exhibits/held", "titles"], ["#exhibits/conflict", "titles"], ["#exhibits/another-look", "look"], ["#exhibits/another-look/batch", "look"],
+  ["#exhibits/renamed", "renamed"], ["#exhibits/renamed/unacknowledged", "renamed"], ["#exhibits/rename-batch", "rename"]].forEach(function (p) {
   const w = land(p[0]);
   check(p[0] + " opens the Commons Exhibits list on " + p[1], w.location.hash === "#commons/lists/exhibits/" + p[1] && open(w, "commons"), w.location.hash);
 });
-["#exhibits", "#exhibits/list", "#exhibits/list/nosubj", "#exhibits/renamed", "#exhibits/renamed/unacknowledged", "#exhibits/rename-batch",
-  "#exhibits/requests", "#exhibits/rules", "#exhibits/cpl-ai", "#exhibits/helder"].forEach(function (h) {
+["#exhibits", "#exhibits/list", "#exhibits/list/nosubj", "#exhibits/requests", "#exhibits/rules", "#exhibits/cpl-ai", "#exhibits/helder"].forEach(function (h) {
   const w = land(h);
   check(h + " stays on the Exhibits tab", w.location.hash === h && open(w, "exhibits"), w.location.hash);
 });
@@ -64,16 +64,8 @@ function word(w, re) { return Array.from(w.document.querySelectorAll("button")).
   const nav = w.document.querySelector(".exh-views");
   check("the tab opens on the List", w.CPL_EXHIBITS._state.view === "list" && /^List/.test(nav.querySelector("[aria-current=page]").textContent));
   check("the views name Renamed titles with its count, and no Review", /Renamed titles 1/.test(nav.textContent) && !/Review/.test(nav.textContent), nav.textContent);
-  word(w, /^Renamed titles/).click();
-  await settle();
-  const root = w.document.getElementById("exhibits-root");
-  check("Renamed titles shows its list open and the rename batch, and none of the held steps",
-    root.querySelector("#exh-renamed").open && /Arc and Gas Welding/.test(root.textContent) && /Rename batch/.test(root.textContent) &&
-    !/All held|Another look|Students waiting/.test(root.textContent), root.textContent.slice(0, 400));
-  check("its address is #exhibits/renamed", w.__addr() === "exhibits/renamed", w.__addr());
-  word(w, /Rename batch/).click();
-  await settle();
-  check("the rename batch opens with its rows", /ASE A1: Engine Repair/.test(root.textContent) && w.__addr() === "exhibits/rename-batch", w.__addr());
+  const link = Array.from(nav.querySelectorAll("a")).filter(function (x) { return /^Renamed titles/.test(x.textContent); })[0];
+  check("Renamed titles opens the Commons list", link && link.getAttribute("href") === "#commons/lists/exhibits/renamed");
 
   w = await tab("#exhibits/queue");
   word(w, /^Decide them/).click();

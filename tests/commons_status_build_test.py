@@ -152,7 +152,7 @@ check("Exhibits: the card and its counts open the List; held titles and conflict
       # S643: the renamed titles on the review list and the unacknowledged returned titles open the Review view's list.
       # Wave 3 item 11: the held titles and the conflicts are worked on the Commons Exhibits list.
       and all(i["open"] in ("#commons/lists/exhibits/titles", "#exhibits/list/left", "#exhibits/list/nosubj",
-                            "#exhibits/renamed", "#exhibits/renamed/unacknowledged") for i in _ex["issues"])
+                            "#commons/lists/exhibits/renamed") for i in _ex["issues"])
       and _ex["procedures"][0]["open"] == "#exhibits/rules",
       (_ex["links"], [p_["open"] for p_ in _ex["pair"]], [i["open"] for i in _ex["issues"]], _ex["procedures"][0].get("open")))
 check("Exhibits: the held titles and the conflicts keep their old history keys, so a stall keeps its first day (Wave 3 item 11)",

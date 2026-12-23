@@ -54,7 +54,8 @@
   var QUEUES = {
     crs: { list: CR_FILTERS, name: "Queue", all: "All queues" },
     offerings: { list: OFFER_FILTERS, name: "Show", all: "All but online catalogs" },
-    exhibits: { list: [{ id: "titles", label: "Waiting for a title" }, { id: "look", label: "Another look" }], name: "Queue", all: "All exhibits" }
+    exhibits: { list: [{ id: "titles", label: "Waiting for a title" }, { id: "look", label: "Another look" },
+      { id: "rename", label: "Waiting for a rename" }, { id: "renamed", label: "Renamed titles" }], name: "Queue", all: "All exhibits" }
   };
   function queueIs(tab, id) { return !!QUEUES[tab] && QUEUES[tab].list.some(function (f) { return f.id === id; }); }
   function inQueue(tab, r, id) {
@@ -105,7 +106,7 @@
       canonical: "Yes, the Common Exhibit Reference.",
       source: "kb/unified_titles.json",
       where: "kb/unified_titles.json",
-      caption: "Canonical exhibit titles, one row per unified title, folded from the local MAP titles in kb/unified_titles.json. Local titles still waiting for a canonical title, and titles the nightly check asks about, are rows too until someone decides them.",
+      caption: "Canonical exhibit titles, one row per unified title, folded from the local MAP titles in kb/unified_titles.json. Local titles still waiting for a canonical title, titles the nightly check asks about, and titles waiting for a rename are rows too until someone decides them. Renamed titles are the ones that came back, or whose new title has since left the reference.",
       relies: "Statewide counts of what colleges have articulated, the articulations CPL Pathways suggests a college adopt, and linking industry and military credentials to credit recommendations."
     },
     credentials: {
@@ -386,7 +387,7 @@
   /* uid sets apart a waiting row whose words match a row already in the list (an Another look card is titled by the
      canonical title it asks about). */
   function rowKey(tab, row) { return tab + "|" + esc(row.title) + "|" + esc(row.code) + (row.uid ? "|" + row.uid : ""); }
-  function rowStatus(tab, row) { return state.curated[rowKey(tab, row)] ? "Curated" : baseStatus(row.statusRaw); }
+  function rowStatus(tab, row) { return row.record || state.curated[rowKey(tab, row)] ? "Curated" : baseStatus(row.statusRaw); }
   function rowProposed(tab, row) { return rowStatus(tab, row) === "Curated" ? "" : syntheticTitle(tab, row); }
   function rowTitle(tab, row) { return state.curated[rowKey(tab, row)] || esc(row.title); }
 
@@ -424,6 +425,9 @@
   var EXH_PREFIX = "_UNCLASSIFIED::", EXH_HOLD = "_EXHIBIT_LIST::";
   var EXH_TITLE = "unified_title_assignment", EXH_ISSUER = "issuing_agency_assignment",
     EXH_SUPERSEDES = "unified_title_supersedes", EXH_KEPT = "title_sweep_kept";
+  /* A title already in the reference that waits for a new name (kb/exhibits_related.json, one batch an issuer). Its rows
+     are the credential override the daily rename dry run reads, and the keep that takes it out of the next batch. */
+  var CRED_PREFIX = "_CREDENTIAL_REVIEW::", CRED_TITLE = "unified_title_override", CRED_KEPT = "cert_rename_kept";
   var EXH_CONFLICT = "Conflict with the reference";
   /* An ASE certification's title brings ASE as its issuer. The same two patterns as exhibits.js, which
      tests/canonical_lists_exhibits.test.js holds equal; that copy goes when the Exhibits tab's Review does. */
@@ -450,24 +454,40 @@
     if (off) return "Saving is off: the titles saved since this list was built could not be read, and a save could replace one. Reload to read them.";
     return "";
   }
+  /* A rename needs a name of its own. One the reference holds, or one another title here was just given, would combine
+     two titles, which is the Exhibits tab's Related titles. */
+  function exhNameTaken(row, title) {
+    var rows = (state.bags && state.bags.exhibits && state.bags.exhibits.rows) || [];
+    return !!(state.exhTitles && state.exhTitles[title]) || rows.some(function (r) {
+      return r !== row && r.pending && r.pending.kind === "rename" && (state.curated[rowKey("exhibits", r)] || r.savedTitle) === title;
+    });
+  }
+  function exhRename(row, title) {
+    var p = row.pending;
+    if (title === p.current) return exhKept(row);
+    if (exhNameTaken(row, title)) return { error: title + " is already in the reference. A rename here keeps two titles apart; combining them is a decision for the List on the Exhibits tab." };
+    return { put: [{ course_id: CRED_PREFIX + p.current, field: CRED_TITLE, value: title, stamp: true }], shown: title };
+  }
   function exhKept(row) {
     var p = row.pending;
+    if (p.kind === "rename") return { put: [{ course_id: CRED_PREFIX + p.current, field: CRED_KEPT, value: p.proposed || p.current, stamp: true }], shown: p.current };
     return { put: p.raws.map(function (raw) { return { course_id: EXH_PREFIX + raw, field: EXH_KEPT, value: p.proposed, stamp: true }; }), shown: p.current };
   }
   function exhSave(row, title, issuer) {
+    if (row.pending.kind === "rename") return exhRename(row, title);
     var p = row.pending, iss = issuer == null ? exhIssuer(title, p.issuer) : esc(issuer).trim();
     return { put: exhRows(p, title, iss, p.current || null), shown: title };
   }
   var ADAPTERS = {
     exhibits: {
       saves: function (row) { return !!row.pending; },
-      key: function (row) { return row.pending && row.pending.raws.length === 1 ? EXH_PREFIX + row.pending.raws[0] : EXH_HOLD + esc(row.uid); },
+      key: function (row) { return row.pending && row.pending.kind === "rename" ? CRED_PREFIX + row.pending.current : row.pending && row.pending.raws.length === 1 ? EXH_PREFIX + row.pending.raws[0] : EXH_HOLD + esc(row.uid); },
       holdKey: function (row) { return EXH_HOLD + esc(row.uid); },
       confirmLabel: "Use the proposed title",
       confirmAllLabel: function (n) { return n === 1 ? "Use the proposed title" : "Use the proposed titles for all " + n; },
       asideLabel: "Keep the current title",
       /* A conflict, a title someone already saved, and a name with no official source each wait for their own press. */
-      bulk: function (row) { var p = row.pending; return !!p && p.kind === "look" || (!!p && !p.conflict && !p.saved && !p.needsName); },
+      bulk: function (row) { var p = row.pending; return !!p && p.kind !== "title" || (!!p && !p.conflict && !p.saved && !p.needsName); },
       confirm: function (row) {
         var stop = exhStop(row);
         if (stop) return { error: stop };
@@ -484,7 +504,7 @@
       aside: function (row) {
         var stop = exhStop(row), p = row.pending;
         if (stop) return { error: stop };
-        if (p.kind === "look") return exhKept(row);
+        if (p.kind !== "title") return exhKept(row);
         return exhSave(row, p.saved || p.raws[0].trim());
       },
       hold: function (row, note) {
@@ -500,6 +520,7 @@
           p.raws.forEach(function (raw) { fields.forEach(function (f) { out.push({ course_id: EXH_PREFIX + raw, field: f }); }); });
           return out;
         }
+        if (p.kind === "rename") return { take: [{ course_id: CRED_PREFIX + p.current, field: (plan && plan.put && plan.put[0] || {}).field || CRED_TITLE }] };
         if (p.kind === "look" && (kind === "aside" || keptOnly)) return { take: keys([EXH_KEPT]) };
         if (p.kind === "look" || p.conflict) return { put: exhRows(p, p.kind === "look" ? p.current : p.saved, esc(p.issuer), "") };
         return { take: keys([EXH_TITLE, EXH_ISSUER]) };
@@ -507,8 +528,9 @@
       read: function (rows) { return readExhibitSaves(rows || []); },
       settle: settleExhibits,
       editLabel: "Canonical title",
-      editValue: function (row) { return row.pending ? row.pending.proposed || row.pending.raws[0].trim() : ""; },
-      secondLabel: "Issuer",
+      editValue: function (row) { return row.pending ? row.pending.proposed || row.pending.current || row.pending.raws[0].trim() : ""; },
+      /* A rename carries the title's name only; its issuer stays as the reference has it. */
+      secondLabel: function (row) { return row.pending && row.pending.kind === "rename" ? "" : "Issuer"; },
       secondValue: function (row) { return row.pending ? exhIssuer(row.pending.proposed, row.pending.issuer) : ""; }
     },
     subjects: {
@@ -599,11 +621,15 @@
      no answer in 20 seconds fails, and a failed read turns saving off (exhStop). */
   function readExhibitSaves(rows) {
     var ids = [], jobs = [readCuration(EXH_HOLD, ["list_hold"])], timer = null;
-    rows.forEach(function (r) { if (r.pending) r.pending.raws.forEach(function (raw) { ids.push(EXH_PREFIX + raw); }); });
+    rows.forEach(function (r) {
+      if (!r.pending) return;
+      if (r.pending.kind === "rename") ids.push(CRED_PREFIX + r.pending.current);
+      else r.pending.raws.forEach(function (raw) { ids.push(EXH_PREFIX + raw); });
+    });
     for (var i = 0; i < ids.length; i += 40) {
       var list = ids.slice(i, i + 40).map(function (id) { return encodeURIComponent('"' + id.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"'); });
       jobs.push(restGet("kb_curation?select=course_id,field,value,reviewed_at,reviewer_label&course_id=in.(" + list.join(",") + ")&field=in.(" +
-        [EXH_TITLE, EXH_SUPERSEDES, EXH_KEPT].join(",") + ")&order=course_id,field", { range: "0-999" }).then(function (res) { return res.rows || []; }));
+        [EXH_TITLE, EXH_SUPERSEDES, EXH_KEPT, CRED_TITLE, CRED_KEPT].join(",") + ")&order=course_id,field", { range: "0-999" }).then(function (res) { return res.rows || []; }));
     }
     var late = new Promise(function (ok, no) { timer = setTimeout(function () { no(new Error("no answer")); }, 20000); });
     return Promise.race([Promise.all(jobs), late]).then(function (parts) { clearTimeout(timer); return [].concat.apply([], parts); },
@@ -618,7 +644,11 @@
     rows.forEach(function (row) {
       var p = row.pending, done = false, title = "";
       if (!p) return;
-      if (p.kind === "look") {
+      if (p.kind === "rename") {
+        var name = by[CRED_PREFIX + p.current + "|" + CRED_TITLE], keep = by[CRED_PREFIX + p.current + "|" + CRED_KEPT];
+        if (at(name) > p.built && esc(name.value) && esc(name.value) !== p.current) { done = true; title = row.savedTitle = esc(name.value); }
+        else if (at(keep) > p.built && esc(keep.value) === (p.proposed || p.current)) { done = true; title = p.current; }
+      } else if (p.kind === "look") {
         done = p.raws.some(function (raw) {
           var kept = by[EXH_PREFIX + raw + "|" + EXH_KEPT], sup = by[EXH_PREFIX + raw + "|" + EXH_SUPERSEDES], t = by[EXH_PREFIX + raw + "|" + EXH_TITLE];
           if (at(kept) > p.built && esc(kept.value)) { title = p.current; return true; }
@@ -1094,7 +1124,8 @@
       });
     }
     return Promise.all([read("kb/exhibits_review.json", "The titles waiting for a canonical title"),
-      read("kb/exhibits_sweep.json", "The Another look titles")]).then(function (got) {
+      read("kb/exhibits_sweep.json", "The Another look titles"),
+      read("kb/exhibits_related.json", "The titles waiting for a rename")]).then(function (got) {
       var rows = [], names = got[0].colleges || [], built = Date.parse(got[0].written_at || "") || 0, swept = Date.parse(got[1].generated_at || "") || 0;
       (got[0].held || []).forEach(function (h) {
         if (!h || !esc(h.raw).trim()) return;
@@ -1128,7 +1159,46 @@
             ["Credit recommendations", c.locals.map(function (l) { return [l.course, l.credit].filter(Boolean).join(": "); }).filter(Boolean).join("; ")]
           ]) });
       });
-      return rows;
+      return rows.concat(renameRows(got[2]), renamedRows(got[0].review_list));
+    });
+  }
+  /* The reference's titles not named the way certifications now are, one batch an issuer, and any family title whose mix
+     the parser cannot read, which waits for a person to name it. */
+  function renameRows(rel) {
+    var built = Date.parse(rel.generated_at || "") || 0, out = [], rule = rel.rule || {};
+    state.exhTitles = {};
+    (rel.titles || []).forEach(function (t) { state.exhTitles[t[0]] = 1; });
+    function add(r, why, fields) {
+      if (!r.current) return;
+      out.push({ title: r.current, uid: "rename:" + r.current, code: "", primary: "", queues: { rename: true },
+        statusRaw: "Waiting for a rename" + (why ? ": " + why : ""),
+        pending: { kind: "rename", raws: [], proposed: esc(r.proposed).trim(), issuer: esc(r.issuer), current: r.current, built: built },
+        fields: fieldsOf([["Issuer", r.issuer]].concat(fields, [
+          ["What a rename does", "The old title stays as a search alias, and its local titles, colleges and students move with it."]])) });
+    }
+    (rel.batches || []).forEach(function (b) {
+      (b.rows || []).forEach(function (r) {
+        add(r, esc(r.kind_label).toLowerCase() + (r.why ? ", " + r.why : ""), [
+          ["How this issuer's titles read", b.format],
+          ["The ruling", rule.words ? (rule.date ? rule.date + ": " : "") + rule.words : ""],
+          ["Local titles", fmt(r.locals)],
+          ["Colleges that articulate it", r.adopted ? fmt(r.adopted) : "None yet"]]);
+      });
+    });
+    Object.keys(rel.families || {}).forEach(function (name) {
+      (rel.families[name].exceptions || []).forEach(function (e) {
+        add({ current: e.title, proposed: "", issuer: rel.families[name].issuer }, "the parser cannot read its mix" + (e.why ? ", " + e.why : ""), [
+          ["Family", name], ["Its mix as written", e.mix], ["ASE tests", (e.tests || []).join(", ")], ["With", (e.with || []).join(", ")]]);
+      });
+    });
+    return out;
+  }
+  /* Titles renamed once that a person should look at (kb/credential_aliases.py review_list(), by way of the review
+     file): one that came back, and one whose new title has since left the reference. A record to read, so it saves nothing. */
+  function renamedRows(list) {
+    return (list || []).filter(function (r) { return r && r.title; }).map(function (r) {
+      return { title: r.title, uid: "renamed:" + r.title, code: "", primary: "", queues: { renamed: true }, record: "kb/exhibits_review.json",
+        statusRaw: "Renamed title: " + r.kind, fields: fieldsOf([["What happened", r.words]]) };
     });
   }
   function loadExhibits() {
@@ -2314,13 +2384,14 @@
         var input = el("input", { class: "ccl-find", value: state.draft, "aria-label": A.editLabel });
         input.addEventListener("input", function () { state.draft = input.value; });
         card.appendChild(input);
-        if (A.secondLabel) {
-          var second = el("input", { class: "ccl-find", value: state.draft2, "aria-label": A.secondLabel });
+        var second2 = A.secondLabel ? A.secondLabel(r) : "";
+        if (second2) {
+          var second = el("input", { class: "ccl-find", value: state.draft2, "aria-label": second2 });
           second.addEventListener("input", function () { state.draft2 = second.value; });
           card.appendChild(second);
         }
         var save = el("button", { type: "button", class: "ccl-act", text: "Save" });
-        save.addEventListener("click", function () { act(tab, [r], "edit", state.draft, A.secondLabel ? state.draft2 : null); });
+        save.addEventListener("click", function () { act(tab, [r], "edit", state.draft, second2 ? state.draft2 : null); });
         var cancel = el("button", { type: "button", class: "ccl-act ccl-quiet", text: "Cancel" });
         cancel.addEventListener("click", function () { state.editing = null; paint(); });
         card.appendChild(save);
@@ -2754,7 +2825,7 @@
       no.addEventListener("click", function () { st.rest = false; paint(); });
       round.appendChild(go); round.appendChild(no);
     } else {
-      var m = st.members[st.i], r = m.item;
+      var m = st.members[st.i], r = m.item, label2 = a.secondLabel ? a.secondLabel(r) : "";
       round.appendChild(el("div", { class: "ccl-src", text: "Item " + (st.i + 1) + " of " + n + (st.i === 0 ? ", the item you started from" : "") }));
       round.appendChild(el("div", { text: esc(r.title) + (tab === "subjects" && esc(r.code) ? " · " + esc(r.code) : "") }));
       if (r.pending) waitingLines(r).forEach(function (x) { round.appendChild(x); });
@@ -2762,15 +2833,15 @@
       if (st.editing) {
         var input = el("input", { class: "ccl-find", value: st.draft, "aria-label": a.editLabel });
         input.addEventListener("input", function () { st.draft = input.value; });
-        input.addEventListener("keydown", function (ev) { if (ev.key === "Enter") assistAct(tab, "change", st.draft, a.secondLabel ? st.draft2 : null); });
+        input.addEventListener("keydown", function (ev) { if (ev.key === "Enter") assistAct(tab, "change", st.draft, label2 ? st.draft2 : null); });
         round.appendChild(input);
-        if (a.secondLabel) {
-          var in2 = el("input", { class: "ccl-find", value: st.draft2, "aria-label": a.secondLabel });
+        if (label2) {
+          var in2 = el("input", { class: "ccl-find", value: st.draft2, "aria-label": label2 });
           in2.addEventListener("input", function () { st.draft2 = in2.value; });
           round.appendChild(in2);
         }
         var sv = el("button", { type: "button", class: "ccl-act", text: "Save" });
-        sv.addEventListener("click", function () { assistAct(tab, "change", st.draft, a.secondLabel ? st.draft2 : null); });
+        sv.addEventListener("click", function () { assistAct(tab, "change", st.draft, label2 ? st.draft2 : null); });
         var cn = el("button", { type: "button", class: "ccl-word", text: "Cancel" });
         cn.addEventListener("click", function () { st.editing = false; paint(); });
         round.appendChild(sv); round.appendChild(cn);
@@ -2972,7 +3043,7 @@
     });
     addItem("Official list", meta.canonical);
     addItem("Source", selected.ase ? "kb/exhibits_related.json, the credential reference's titles" :
-      selected.pending ? (selected.pending.kind === "look" ? "kb/exhibits_sweep.json" : "kb/exhibits_review.json") : meta.source);
+      selected.pending ? { look: "kb/exhibits_sweep.json", rename: "kb/exhibits_related.json" }[selected.pending.kind] || "kb/exhibits_review.json" : selected.record || meta.source);
     addItem("What depends on this list", meta.relies);
     if (selected.basis && selected.basis.length) {
       var bnode = el("div");

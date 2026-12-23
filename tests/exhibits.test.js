@@ -535,7 +535,7 @@ function current(d) { const li = d.querySelector(".exh-now"); return li ? txt(li
   // do). Its guards stand here against the List's columns and a row's side panel.
   t = load({ overlay: OVERLAY });
   await t.M.boot(); await settle();
-  check("the views name List and Renamed titles, and no Review or Credentials view", txt(t.d.querySelector('.exh-views [aria-current="page"]')).indexOf("Renamed titles") === 0
+  check("the views name List and Renamed titles, and no Review or Credentials view", t.d.querySelector('.exh-views a[href="#commons/lists/exhibits/renamed"]')
     && viewBtn(t.d, "List") && !viewBtn(t.d, "Review") && !viewBtn(t.d, "Credentials"));
   check("the credential file is not read until the List opens", !t.calls.some(function (c) { return c.url === "loadScript:credential_reference_data.js"; }));
   viewBtn(t.d, "List").click(); await settle();
@@ -622,7 +622,7 @@ function current(d) { const li = d.querySelector(".exh-now"); return li ? txt(li
     && !t.calls.some(function (c) { return /kb_curation$/.test(c.url) && c.method === "POST"; }));
 
   t.w.dispatchEvent(new t.w.CustomEvent("cpl-tab-activated", { detail: { tab: "exhibits" } })); await settle();
-  check("a new visit reads its address and starts with no panel open", /Renamed titles/.test(txt(t.d.querySelector('.exh-views [aria-current="page"]'))) && !pn(t.d)
+  check("a new visit reads its address and starts with no panel open", t.M._state.view === "review" && !pn(t.d)
     && !t.M._state.ls);
 
   // signed in: the save
@@ -688,7 +688,7 @@ function current(d) { const li = d.querySelector(".exh-now"); return li ? txt(li
   check("the List still opens the credential the title joins", txt(t.d.getElementById("exh-l-panel-t")) === "Exhibit: " + JLP
     && t.d.getElementById("exh-pn-site-0").value === "Regional Academy North" && t.d.getElementById("exh-pn-col-0").value === "Norco College");
   t.d.getElementById("exh-pn-issuer").value = "Draft issuer"; t.d.getElementById("exh-pn-issuer").dispatchEvent(new t.w.Event("input"));
-  viewBtn(t.d, "Renamed titles").click(); await settle();
+  viewBtn(t.d, "Rules").click(); await settle();
   viewBtn(t.d, "List").click(); await settle();
   check("a panel draft outlives leaving the view", t.d.getElementById("exh-pn-issuer") && t.d.getElementById("exh-pn-issuer").value === "Draft issuer");
   await t.M.openCredential("Not In The Reference"); await settle();

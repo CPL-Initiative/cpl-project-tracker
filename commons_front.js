@@ -4802,7 +4802,7 @@
               line: "The nightly run applies the rules, then the classifier settles the rest."
                 + (E.fresh ? " The count holds " + plural(E.fresh, "title a person named", "titles a person named") + " since the last nightly build, which adds " + (E.fresh === 1 ? "it" : "them") + " to the reference next." : ""),
               next: "the Exhibits rename batch goes to a ruling.",
-              act: [["Open Exhibits", "#exhibits/list"], ["Renamed titles", "#exhibits/renamed"]] },
+              act: [["Open Exhibits", "#exhibits/list"], ["Renamed titles", "#commons/lists/exhibits/renamed"]] },
             { ref: "old", name: "Every old title retired", fig: figOf(E.left, " old titles"),
               line: "A local wording the Commons still files under a shared name, though no college’s current MAP exhibit uses it any more; nothing breaks while it stays.",
               act: [["Old titles", "#exhibits/list/left"]] }],

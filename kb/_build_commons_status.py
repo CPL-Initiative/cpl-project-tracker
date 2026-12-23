@@ -288,7 +288,7 @@ def row_exhibit(root):
     return {
         "key": "exhibit", "title": "Common Exhibit Reference", "tab": tab,
         # The card opens Exhibits' List (Sam, 2026-11-03); Progress is a word away. Held titles and the fold's
-        # conflicts keep the Review card, where Change to Proposed Title and Teach a rule live.
+        # conflicts open the Commons Exhibits list (wave 3 item 11).
         "links": [{"href": tab + "/list", "text": "Open Exhibits"}],
         "status_file": "kb/status/exhibit.json" if exists(root, "kb/status/exhibit.json") else None,
         "pair": [{"n": credited, "of": universe,
@@ -329,13 +329,13 @@ def row_exhibit(root):
                          fmt(len(mv.get("dead_retires") or [])), fmt(unack_n)) if review_n is not None
                       else "renamed titles on the Exhibits review list",
              "owner": "a curator (kb/credential_title_moves.json)",
-             "carry": "keep_call", "open": tab + "/renamed", "error": review_err},
+             "carry": "keep_call", "open": "#commons/lists/exhibits/renamed", "error": review_err},
             # Its own line only above zero: the S343 rule (no figure is a bare zero, tests/commons_status_build_test.py)
             # drops a zero line, so the review list's words carry the 0 and facts.returned_unacknowledged holds it.
             {"n": unack_n, "words": "unacknowledged returned titles, target 0: titles back in the reference with no "
                                     "record of who brought each back or why; retire one, or add it to "
                                     "kb/returned_titles_acknowledged.json",
-             "owner": "a curator", "carry": "keep_call", "open": tab + "/renamed/unacknowledged", "error": review_err},
+             "owner": "a curator", "carry": "keep_call", "open": "#commons/lists/exhibits/renamed", "error": review_err},
         ] if i["n"] != 0],
         "procedures": [
             {"n": len(procs["n"]) if procs["n"] is not None else None,
@@ -1039,6 +1039,8 @@ OPEN_BEFORE = {
     # Wave 3 item 11: the titles waiting for a name are worked on the Commons Exhibits list.
     ("exhibit", "titles held for a person"): "#exhibits/held",
     ("exhibit", "saved assignments the fold holds"): "#exhibits/conflict",
+    ("exhibit", "renamed titles on the Exhibits review list"): "#exhibits/renamed",
+    ("exhibit", "unacknowledged returned titles"): "#exhibits/renamed/unacknowledged",
 }
 
 

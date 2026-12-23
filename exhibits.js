@@ -5632,14 +5632,11 @@
     listState().cellNote = text;
   }
 
-  /* The renamed titles and the rename batch keep the view that was Review until they move to the Commons list. */
+  /* The renamed titles and the rename batch are on the Commons Exhibits list; the word keeps its count here. */
   function renamedWord() {
     var n = state.data && state.data.review_list ? state.data.review_list.length : null;
     var kids = ["Renamed titles ", el("span", { cls: "exh-n", text: n == null ? "" : fmt(n) })];
-    if (state.view === "review") return el("span", { cls: "exh-view-on", "aria-current": "page" }, kids);
-    var b = el("button", { type: "button", cls: "exh-w" }, kids);
-    b.addEventListener("click", function () { state.rlOpen = true; cmGo("renamed"); });
-    return b;
+    return el("a", { cls: "exh-w", href: MOVED.renamed }, kids);
   }
   function viewsNav() {
     function v(id, label, n) {
@@ -6779,7 +6776,8 @@
     rules: ["rules", ""], list: ["list", ""], progress: ["progress", ""], queue: ["queue", ""], requests: ["requests", ""], "cpl-ai": ["cpl-ai", ""] };
   /* Titles waiting and Another look left this tab for the Commons Exhibits list (Commons retirement, item 11). tabs.js
      sends their old addresses there; a word on this tab that opened them goes there too. */
-  var MOVED = { held: "#commons/lists/exhibits/titles", conflict: "#commons/lists/exhibits/titles", "another-look": "#commons/lists/exhibits/look" };
+  var MOVED = { held: "#commons/lists/exhibits/titles", conflict: "#commons/lists/exhibits/titles", "another-look": "#commons/lists/exhibits/look",
+    renamed: "#commons/lists/exhibits/renamed", "rename-batch": "#commons/lists/exhibits/rename" };
   function goOut(route) {
     if (!MOVED[route]) return false;
     location.hash = MOVED[route];
