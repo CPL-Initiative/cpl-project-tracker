@@ -270,8 +270,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
    * links render only when NOT framed — only on the stand-alone page, which is
    * exactly the page shared outside the team. The sweep holds the phrase (see
    * grantStageRung), so it starts on the curator's side of the gate. */
-  ok("with the team phrase both COBI links appear", goto.includes("CCR table view") && goto.includes("COBI"), goto.join(" · "));
-  ok("…as links out to COBI in a new tab", await page.evaluate(() => { const a = document.getElementById("u-ccr-list"), c = document.getElementById("u-cobi"); return a && a.tagName === "A" && /index\.html#unified-courses\/list$/.test(a.getAttribute("href")) && a.target === "_blank" && c && c.tagName === "A"; }));
+  ok("with the team phrase both COBI links appear", goto.includes("Courses List") && goto.includes("COBI"), goto.join(" · "));
+  ok("…as links out to COBI in a new tab", await page.evaluate(() => { const a = document.getElementById("u-ccr-list"), c = document.getElementById("u-cobi"); return a && a.tagName === "A" && /index\.html#coci-lookup\/courses$/.test(a.getAttribute("href")) && a.target === "_blank" && c && c.tagName === "A"; }));
 
   /* Now stand where a shared-link reader stands. This is the half that matters
    * for what Sam asked: the page he hands to people outside the team must not
@@ -282,7 +282,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   });
   await sleep(150);
   const gotoAnon = await gotoOf();
-  ok("no rung: neither COBI link is offered", !gotoAnon.includes("CCR table view") && !gotoAnon.includes("COBI"), gotoAnon.join(" · "));
+  ok("no rung: neither COBI link is offered", !gotoAnon.includes("Courses List") && !gotoAnon.includes("COBI"), gotoAnon.join(" · "));
   /* ⚠️ THESE TWO FLIPPED ON 2026-09-19 AND THE REASON BELONGS HERE. Until then
    * the contract was that the in-page views stay open to everyone — they are
    * views of THIS page, and this page is what Sam shares. He then named the
@@ -907,7 +907,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await run("O. Close, stand-alone", async () => {
   { const { ctx: c3, page: p3 } = await openPage(); await load(p3, "skyview");
     await p3.click("#u-close"); await sleep(1500);
-    ok("Close leaves for COBI's Common Course Reference list", /index\.html#unified-courses\/list$/.test(p3.url()), p3.url());
+    ok("Close leaves for COBI's Courses List", /index\.html#coci-lookup\/courses$/.test(p3.url()), p3.url());
     await c3.close(); }
 
   /* ── a phone ──────────────────────────────────────────────────────────── */

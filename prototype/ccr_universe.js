@@ -2653,7 +2653,7 @@ function unstageMove(cn){
   var mv=stagedMoveOf(cn);
   /* A SAVED move is not this page's to undo: it is a kb_curation row. */
   if(!mv && saved[cn]){
-    setHint("<strong>"+esc(saved[cn].code)+"</strong> is "+SAVED_WORDS+"; undo it in COBI’s Common Course Reference tab.");
+    setHint("<strong>"+esc(saved[cn].code)+"</strong> is "+SAVED_WORDS+"; undo it in COBI’s Courses List.");
     return false;
   }
   if(saved[cn]) movedTo[cn]=saved[cn].to; else delete movedTo[cn];
@@ -2787,7 +2787,7 @@ function applySavedOverlay(rows){
   if(n){
     var el=document.getElementById("u-hint");
     if(el) el.innerHTML+=" "+n+" saved move"+(n===1?" is":"s are")+" shown at "+(n===1?"its":"their")+
-      " new home"+(n===1?"":"s")+", "+SAVED_WORDS+"; undo one in COBI’s Common Course Reference tab.";
+      " new home"+(n===1?"":"s")+", "+SAVED_WORDS+"; undo one in COBI’s Courses List.";
     if(selNode) renderNode();
     draw();
   }
@@ -5435,7 +5435,7 @@ function wire(){
   /* ── item 5: close ───────────────────────────────────────────────────────
    * Walks down until something is true, so it is never a control that does
    * nothing: leave full screen · close a tab that another page opened · fall
-   * back to the Common Course Reference. */
+   * back to the Courses List. */
   var xb=document.getElementById("u-close");
   if(xb) xb.onclick=function(){
     if(document.fullscreenElement){ if(document.exitFullscreen) document.exitFullscreen(); return; }
@@ -5443,7 +5443,7 @@ function wire(){
      * owns the list; it listens for this and swaps the frame for the table. */
     if(framed()){ tellParent("close"); return; }
     if(window.opener && !window.opener.closed){ window.close(); return; }
-    location.href="../index.html#unified-courses/list";
+    location.href="../index.html#coci-lookup/courses";
   };
   /* ── Show (2026-09-05): what the map draws, as switches ───────────────────
    * The 2026-09-04 CR / NC toggle had three positions because 73 identities
@@ -6658,7 +6658,7 @@ function memberRow(m, isl, nd, moved){
     '<span class="co" title="'+esc(m.c)+'">'+esc(shortCollege(m.c))+"</span>"+
     (info&&info.units!=null?'<span class="un">'+esc(unitsWord(info.units))+"</span>":"")+
     (moved?(savedRec(m.cn)&&!stagedMoveOf(m.cn)
-      ? ' <span class="chip saved" title="Saved to the Common Course Reference; the map moves it at the next rebuild. Undo it in COBI’s Common Course Reference tab.">'+esc(SAVED_WORDS)+'</span>'
+      ? ' <span class="chip saved" title="Saved to the Common Course Reference; the map moves it at the next rebuild. Undo it in COBI’s Courses List.">'+esc(SAVED_WORDS)+'</span>'
       : ' <span class="chip ok">'+esc(stagedWords(stagedMoveOf(m.cn),"here"))+'</span>'):"")+
     cidChip(m.cn)+
     ((nd && nd.s===0 && cidOf(m.cn))?' <span class="cidnote">carries a C-ID; does not belong in an M-ID</span>':"")+
@@ -6951,7 +6951,7 @@ function renderNode(){
   var savedAway=savedAwayFrom(nd.i);
   if(savedAway.length){
     h+='<h4 style="margin:.9em 0 .3em">Saved to move away ('+num(savedAway.length)+')</h4>'+
-      '<p class="sub">Each is '+esc(SAVED_WORDS)+'. Undo one in COBI’s Common Course Reference tab.</p>'+
+      '<p class="sub">Each is '+esc(SAVED_WORDS)+'. Undo one in COBI’s Courses List.</p>'+
       '<ul class="mlist">'+savedAway.map(function(s){
         var t=nodeById(s.to);
         return '<li class="saved" data-cn="'+esc(s.cn)+'"><span class="cd">'+esc(s.code)+'</span>'+
@@ -7315,8 +7315,8 @@ function openSigninSheet(){
     });
   } else {
     mount.innerHTML='<p>Sign-in is unavailable on this page. Curate in '+
-      '<a href="../index.html#unified-courses/list" target="_blank" rel="noopener">'+
-      'COBI’s Common Course Reference tab</a>.</p>';
+      '<a href="../index.html#coci-lookup/courses" target="_blank" rel="noopener">'+
+      'COBI’s Courses List</a>.</p>';
   }
 }
 
@@ -7392,7 +7392,7 @@ function saveStagedMerges(){
     dropUndo(function(u){ return batch.some(function(m){ return m.cn===u.cn; }); });   // a saved row is not this page's to undo
     setHint("Saved <strong>"+batch.length+"</strong> merge"+(batch.length===1?"":"s")+
             " to the Common Course Reference. Each stays where you put it, "+SAVED_WORDS+"; "+
-            "undo one in COBI’s Common Course Reference tab."+heldWords);
+            "undo one in COBI’s Courses List."+heldWords);
     drawWrites(); if(selNode) renderNode(); draw();
   }).catch(function(e){
     var why=(e&&e.message)||"network error";
@@ -7483,8 +7483,8 @@ function viewsMenuInto(host){
     items.push('<a class="linkish" id="u-own-tab" href="'+esc(ownUrl())+'" target="_blank" rel="noopener" '+
       'title="Open SkyView in its own browser tab, to keep it beside the list">Open in its own tab</a>');
   } else if(canStage()){
-    items.push('<a class="linkish" id="u-ccr-list" href="../index.html#unified-courses/list" target="_blank" rel="noopener" '+
-      'title="The Common Course Reference table in COBI — filters, quality flags and the Merge actions">CCR table view</a>');
+    items.push('<a class="linkish" id="u-ccr-list" href="../index.html#coci-lookup/courses" target="_blank" rel="noopener" '+
+      'title="The Courses List in COBI: every local course and the common course it sits under, with the audit flags as filters">Courses List</a>');
     /* The way back to the rest of the work (Sam, 2026-09-07: "Need a COBI link
      * on the 3-dot menu"). Stand-alone, SkyView is a page on its own with no
      * route to COBI but the browser's history — and a reader who arrived on a

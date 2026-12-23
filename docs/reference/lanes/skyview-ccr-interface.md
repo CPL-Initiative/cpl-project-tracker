@@ -1,7 +1,7 @@
 ---
 title: "SkyView / the CCR curation interface — lane state"
 created: 2026-08-28
-updated: 2026-12-11
+updated: 2026-12-23
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -179,6 +179,10 @@ emit from, a radius, and a ghost lifetime. ⚠️ Do **not** "fix" it in `island
 
 ## NEXT
 
+**The next round is Sam's (2026-12-23):** *"I'll keep working on lighting round for a while and then jump over to
+SkyView for the next round and make sure it functions seamlessly. Will want to have a credentials view added to it."*
+The CPL word already draws the credentials (S252): show him that map first and ask what his view adds.
+
 **Open (COBIx on #4105, 2026-12-03; recheck 2026-12-10):** (a) the C-ID join keys on a subject with spaces; a space-free
 subject key is the follow-up; (b) the dead overlay targets skipped at `prototype/ccr_universe.js` near :2637 are skipped
 in silence, so count and show them; (c) while the C-ID list is loading, a Save's hold says "could not be read" (`:7164`,
@@ -198,8 +202,6 @@ were not rebuilt; the next `kb/_build_ccr_universe.py` run after the daily regen
 `kb/status/subject_courses/citrus.json` (`kb/_build_subject_courses.py`) and `coci_lookup_data.js`
 (`kb/_build_coci_lookup.py`), both built from the same xlsx. Open checks: the three `area: skyview` rows in
 `kb/reference/area_hunt_seeds.json` (recheck 2026-12-09).
-
-**The CCR list's UI pass (S378) left two items:** the Merge, Unify and worklist dialogs still paint about 90 inline hex colors in `unified_courses.js`, and the list's 15 column headers clip (*Commo*, *Memb*). Measure with `npm run a11y ccr-list ccr-list-dark` (the cobi sweep sees only the map).
 
 ⭐ **CPL MODE IS A SECOND UNIVERSE, NOT A RELABELING** (Sam's ruling, 2026-09-10).
 Exhibits grouped into discipline islands the way courses are, CER canonical titles
