@@ -26,9 +26,12 @@ Spend: $20.55 (Opus 5.5 $20.55); curation $6.00, infrastructure $14.55; 2026-12-
   *"a standard primary button with Chancellor's Office blue background (`#002F6D`) and white lettering"*. Done, #5317.
 - **Misfile splits, items 60 to 74,** each approved as recommended: round 1 *"All y. Feel free to put secondaries on
   any of these at your discretion"*; round 2 *"Y all. You're cooking!"*; round 3 *"Y all but what's atch 147?"*.
-- **Item 73, his to revise:** AUTO M1304 (Cuesta ATCH 147 and CTCH 247, half-unit independent-study shells) is recorded
-  on the default: auto keeps the number, CTCH 247 goes to Construction Technology. The other choice is that both leave
-  the common list. He lost his connection before answering.
+- **Item 73 and round 4 (4:38 PM PT):** *"Go as proposed"*. AUTO M1304 stands as recorded (auto keeps the number,
+  CTCH 247 to Construction Technology), and items 75 to 79 are ruled as proposed (79 rulings in all).
+- **Side ask, the COBI dashboard (4:38 PM PT), verbatim:** *"add average applied and transcribed units to the COBI dash
+  kpi cards along with the 30 day and quarterly increase or change. Add those above the collapsed level, so headline
+  level. Add the total JSTs uploaded above the fold for vet sprint card as well. Add an apprenticeship sprint kpi card
+  as well...similar to vet sprint"* (he corrected "bone" to "above"), then *"Next sess:)"*.
 
 ## What shipped (all merged)
 - **#5314:** the Adult Ed CPL Starting Points page (the Library and COBI Share open the same page) opens on one
@@ -49,19 +52,16 @@ Spend: $20.55 (Opus 5.5 $20.55); curation $6.00, infrastructure $14.55; 2026-12-
 3. `docs/commons_lessons.md`, its 2026-12-22 section (how the splits are offered).
 
 ## Next, in order
-1. **The misfile splits with Sam.** Re-offer round 4, shown and not answered:
-   - 75 HLTH M1113: Physical Therapy Assisting keeps the number (Mesa PHYR 275, 276; Canyons PTA 220); Occupational
-     Therapy Assisting takes Grossmont OTA 135.
-   - 76 AVIA M1045: the 11 drone courses keep it under Aviation (UAS Technology is not on the discipline list; add it as
-     a secondary once it is); Reedley FLGHT 101 and Mt. San Antonio AERO 100, airplane ground school, become their own
-     Aviation course.
-   - 77 CHEM M1093: Chemistry keeps Laney CHEM 274; Culinary takes CULIN 271.
-   - 78 DANC M1174: Dance keeps San Diego City and Mesa DANC 271A; Stagecraft takes Cerritos TH 221A and Santa Rosa
-     THAR 121.1, 121.2, 121.4, secondary Theater Arts.
-   - 79 HEIT M1053: Health Information Technology keeps Cosumnes HIT 150 and CCSF HIT 74; Emergency Medical Technology
-     takes Siskiyous EMS 3420; Respiratory takes Crafton RESP 401.
-   Then items 80 to 91 five at a time, each with every college's course, the subject each belongs in, which part keeps
-   the number, and secondaries at the session's discretion (Sam's standing word). Ask once about item 73. Then the 39
+0. **Sam's COBI dashboard ask, first (his words under his rulings above; "Next sess").** On the dashboard's KPI cards,
+   at the headline level (shown without expanding): average applied units and average transcribed units, each with
+   its 30-day and quarterly change; the total JSTs uploaded on the Veteran Sprint card, above the fold; and a new
+   Apprenticeship Sprint KPI card built like the Veteran Sprint card. Rule 1: `excel_to_dashboard.py` regenerates the
+   KPI section, so change the generator, never the HTML, and keep `CPL_Dashboard.html` and `index.html` identical
+   (Rule 4). Read the live sources first (`live_metrics.json`, the CCCCO API, `kpi_history.json` for the 30-day and
+   quarterly changes); no typed-in figures, and a change with too little history reads TBA. Show Sam a mock early.
+1. **The misfile splits with Sam: items 80 to 91** (60 to 79 are ruled, #5321), five at a time, each with every
+   college's course, the subject each belongs in, which part keeps the number, and secondaries at the session's
+   discretion (Sam's standing word). Then the 39
    to look at (items 92 to 130), then the re-mint under Rule 7's playbook, after adding CNMH, DSPN and UAS Technology to
    `kb/reference/mq_disciplines.json` (none is there).
 2. **The lanes' own NEXT lines:**

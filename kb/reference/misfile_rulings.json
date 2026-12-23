@@ -1222,8 +1222,8 @@
    "date": "2026-12-22",
    "at": "2026-12-22T15:45:00-08:00",
    "who": "Sam",
-   "words": "Y all but what's atch 147?",
-   "source": "Sam, in session S865, splits round 3: he asked what ATCH 147 is (Cuesta's half-unit independent study in automotive technology) and lost his connection before answering. The session's default, as proposed: yours to revise. The other choice is that both independent-study courses leave the common list"
+   "words": "Y all but what's atch 147? ... Go as proposed",
+   "source": "Sam, in session S865, splits round 3: he asked what ATCH 147 is (Cuesta's half-unit independent study in automotive technology), then confirmed the proposal: \"Go as proposed\" (2026-12-22, 4:38 PM PT)"
   },
   {
    "mid": "BIOL M1268",
@@ -1254,6 +1254,184 @@
    "who": "Sam",
    "words": "Y all but what's atch 147?",
    "source": "Sam, in session S865, splits round 3 (items 70 to 74), approved as recommended"
+  },
+  {
+   "mid": "HLTH M1113",
+   "title": "Orthopedic Exercise and Rehabilitation",
+   "ruling": "split",
+   "to": [
+    "Physical Therapy Assisting",
+    "Occupational Therapy Assisting"
+   ],
+   "parts": [
+    {
+     "subject": "Physical Therapy Assisting",
+     "keeps_number": true,
+     "courses": [
+      "San Diego Mesa PHYR 275",
+      "San Diego Mesa PHYR 276",
+      "College of the Canyons PTA 220"
+     ]
+    },
+    {
+     "subject": "Occupational Therapy Assisting",
+     "keeps_number": false,
+     "courses": [
+      "Grossmont OTA 135"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T16:38:00-08:00",
+   "who": "Sam",
+   "words": "Go as proposed",
+   "source": "Sam, in session S865, splits round 4 (items 75 to 79), approved as proposed"
+  },
+  {
+   "mid": "AVIA M1045",
+   "title": "Remote Pilot Ground School",
+   "ruling": "split",
+   "to": [
+    "Aviation"
+   ],
+   "parts": [
+    {
+     "subject": "Aviation",
+     "keeps_number": true,
+     "courses": [
+      "Sacramento City FLTEC 206",
+      "Sacramento City FLTEC 303",
+      "Sacramento City FLTEC 305",
+      "Sacramento City FLTEC 208",
+      "San Diego Miramar AVIA 161",
+      "Southwestern GEOG 107",
+      "Southwestern AERO 107",
+      "Southwestern NC 327",
+      "Reedley FLGHT 104",
+      "Reedley FLGHT 304",
+      "Mt. San Antonio AERO 160"
+     ]
+    },
+    {
+     "subject": "Aviation",
+     "keeps_number": false,
+     "courses": [
+      "Reedley FLGHT 101",
+      "Mt. San Antonio AERO 100"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T16:38:00-08:00",
+   "who": "Sam",
+   "words": "Go as proposed",
+   "source": "Sam, in session S865, splits round 4 (items 75 to 79), approved as proposed; the drone courses take Uncrewed Aircraft System (UAS) Technology as a secondary once that subject is on the discipline list"
+  },
+  {
+   "mid": "CHEM M1093",
+   "title": "Ieat: Survey Course of Culinary Arts in the Food Sciences",
+   "ruling": "split",
+   "to": [
+    "Chemistry",
+    "Culinary Arts/Food Technology"
+   ],
+   "parts": [
+    {
+     "subject": "Chemistry",
+     "keeps_number": true,
+     "courses": [
+      "Laney CHEM 274"
+     ]
+    },
+    {
+     "subject": "Culinary Arts/Food Technology",
+     "keeps_number": false,
+     "courses": [
+      "Laney CULIN 271"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T16:38:00-08:00",
+   "who": "Sam",
+   "words": "Go as proposed",
+   "source": "Sam, in session S865, splits round 4 (items 75 to 79), approved as proposed"
+  },
+  {
+   "mid": "DANC M1174",
+   "title": "Stage Costuming for Dance",
+   "ruling": "split",
+   "to": [
+    "Dance",
+    "Stagecraft"
+   ],
+   "parts": [
+    {
+     "subject": "Dance",
+     "keeps_number": true,
+     "courses": [
+      "San Diego City DANC 271A",
+      "San Diego Mesa DANC 271A"
+     ]
+    },
+    {
+     "subject": "Stagecraft",
+     "keeps_number": false,
+     "courses": [
+      "Cerritos TH 221A",
+      "Santa Rosa THAR 121.1",
+      "Santa Rosa THAR 121.2",
+      "Santa Rosa THAR 121.4"
+     ],
+     "secondary": [
+      "Theater Arts"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T16:38:00-08:00",
+   "who": "Sam",
+   "words": "Go as proposed",
+   "source": "Sam, in session S865, splits round 4 (items 75 to 79), approved as proposed"
+  },
+  {
+   "mid": "HEIT M1053",
+   "title": "EMS Leadership and Continuous Quality Improvement",
+   "ruling": "split",
+   "to": [
+    "Health Information Technology",
+    "Emergency Medical Technologies",
+    "Respiratory Technologies"
+   ],
+   "parts": [
+    {
+     "subject": "Health Information Technology",
+     "keeps_number": true,
+     "courses": [
+      "Cosumnes River HIT 150",
+      "City College of San Francisco HIT 74"
+     ]
+    },
+    {
+     "subject": "Emergency Medical Technologies",
+     "keeps_number": false,
+     "courses": [
+      "Siskiyous EMS 3420"
+     ]
+    },
+    {
+     "subject": "Respiratory Technologies",
+     "keeps_number": false,
+     "courses": [
+      "Crafton Hills RESP 401"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T16:38:00-08:00",
+   "who": "Sam",
+   "words": "Go as proposed",
+   "source": "Sam, in session S865, splits round 4 (items 75 to 79), approved as proposed"
   }
  ]
 }
