@@ -189,6 +189,22 @@ check("key_column=SAV_KEY_COLUMN" in open(os.path.join(ROOT, "kb/_sync_map_dash_
       and "def assign_student_keys(ds: dict, rows: list, index: dict,\n                        key_column" in src_sync,
       "the surrogate comes from map_student_credit's own assign_student_keys, not a copy")
 
+# A few rows with a blank id (S867: 2 of 66,691 on 2026-12-20 made gate A6 refuse the whole pull).
+blank_ds = [cd_ds(), sav_ds(SAV_ROWS + [sav_row(GROSS, None, applied=2, eligible=2), sav_row(LAC, "  ", eligible=1)])]
+b_rows, b_stats = dash.parse_student_aggregated(blank_ds, ids)
+b_keys = sorted({r["student_key"] for r in b_rows if r["student_key"] is not None})
+check(len(b_rows) == len(SAV_ROWS) + 2 and b_stats["rows_without_key"] == 2
+      and all(r["student_key"] is not None for r in b_rows)
+      and b_keys == list(range(1, len(keys) + 3)) and b_stats["distinct_students"] == len(keys) + 2,
+      f"two rows with a blank id are kept, each its own student, and the key stays dense: {b_stats['distinct_students']}")
+check([r["student_key"] for r in b_rows[:len(SAV_ROWS)]] == [r["student_key"] for r in sav_rows],
+      "a blank id changes no other row's key")
+many = [sav_row(GROSS, "") for _ in range(dash.MAX_BLANK_IDS + 1)]
+m_rows, m_stats = dash.parse_student_aggregated([cd_ds(), sav_ds(SAV_ROWS + many)], ids)
+check(sum(1 for r in m_rows if r["student_key"] is None) == dash.MAX_BLANK_IDS + 1
+      and m_stats["distinct_students"] == len(keys),
+      "more blanks than the limit keep a null key, so gate A6 refuses the pull")
+
 # ── 3. The snapshot: the JST-everywhere rule and default credit ───────────
 snap = dash.compute_snapshot(cd_rows, sav_rows, DETAILS, LOAD_DATE)
 by = {r["college_id"]: r for r in snap}
@@ -385,6 +401,14 @@ check(err is None and res["stored"] == {"cd": True, "sav": True, "totals": True}
       and (dash.CD_TABLE, len(FEED_COLLEGES) + 1) in ups and (dash.TOTALS_TABLE, len(snap)) in ups,
       f"a clean night stores all three: {res and res.get('stored')}, {ups}, {err}")
 check("no_default_credit:" in out and "::warning::" not in out, "a clean night logs the comparison and no warning")
+
+check("no student id" not in out, "a clean night says nothing about blank ids")
+
+res, err, ups, out = run_with(Fake(), report=blank_ds)
+b_g = {r["college_id"]: r for r in res["snapshot"]}[GROSS] if res else {}
+check(err is None and res["stored"]["totals"] and b_g["students"] == g["students"] + 1
+      and "2 row(s) with no student id, each counted as one student" in out,
+      f"a night with two blank ids stores, counts them and says so: {b_g.get('students')} ({err})")
 
 res, err, ups, out = run_with(Fake(missing=True), upsert_fail=True)
 check(err is None and "::warning::" in out and "not in the database yet" in out
