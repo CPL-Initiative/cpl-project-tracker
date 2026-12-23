@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 325,
+    "rows": 326,
     "frees": 26564,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -10,7 +10,7 @@
       "colleges": 16,
       "courses": 26564,
       "credentials": 846,
-      "other": 6288,
+      "other": 6362,
       "programs": 2501
     },
     "kinds": {
@@ -138,6 +138,10 @@
         "rows": 1,
         "frees": 77
       },
+      "unlanded_branch": {
+        "rows": 2,
+        "frees": 89
+      },
       "programs_addenda_unread": {
         "rows": 1,
         "frees": 71
@@ -197,10 +201,6 @@
       "programs_named_holds": {
         "rows": 1,
         "frees": 17
-      },
-      "unlanded_branch": {
-        "rows": 1,
-        "frees": 15
       },
       "programs_item1_pin_no_text": {
         "rows": 3,
@@ -2871,6 +2871,33 @@
       "pillar": "Collect",
       "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
       "leaves_when": "a trial of three of the 77 files their page text, the cut is set by what the pages print, and the 77 rows load with kind=objective or a verdict says they are not objectives"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-queue-vault-74-open-prs-47-session-notes-not-on-main-s866n",
+      "key": "hunt-queue-vault-74-open-prs-47-session-notes-not-on-main-s866n",
+      "found_on": "2026-12-23",
+      "from": "Sky, the S866n night run, the 14:12Z firing (2026-12-23)",
+      "pillar": "Build",
+      "kind": "unlanded_branch",
+      "college": "Statewide",
+      "source": "GitHub's list of open pull requests on the vault repository (CPLBrain), read about 2026-12-23T14:16Z, each one's file list compared with the vault's main",
+      "reason": "The vault holds 74 open pull requests, opened 2026-07-07 to 2026-12-03 (50 of them in November); 69 are drafts. 47 add exactly one session note under 07-session-notes/ that the vault's main does not hold, so those sessions' notes are not in the memory layer a session greps at its start. 3 hold only files main already has. 24 change more than one file (a few touch CLAUDE.md or dozens of files). All predate Sam's ruling of 2026-12-03 that the session opening a vault PR merges it at once; the newest merged vault PRs (#1088 to #1092, Dec 22 to 23) show the rule working since. No rule lets a night run merge a pull request another session opened, so none was merged. The default: the day session merges the 47 single-note PRs as they stand (each adds one file; git revert undoes it), closes the 3 with a pointer, and lists the 24 for Sam. Sam's other choice: close them all unmerged.",
+      "examples": [
+        "CPLBrain #901 (draft, 2026-12-03): 07-session-notes/2026-12-03-s768n-night-run-1212z.md, not on main",
+        "CPLBrain #895 (ready, 2026-12-02, GitHub reads it clean): 07-session-notes/2026-12-02-s764-skyprion.md, not on main",
+        "CPLBrain #18 (draft, 2026-07-10): six files, CLAUDE.md and AGENTS.md among them"
+      ],
+      "recheck_on": "2026-12-24",
+      "owner": "CPL curator",
+      "frees": {
+        "n": 74,
+        "what": "open vault pull requests"
+      },
+      "actions": [
+        "No source"
+      ],
+      "leaves_when": "The vault's open pull requests opened before 2026-12-04 are each merged or closed with a pointer, or Sam says to leave them."
     },
     {
       "area": "programs",
