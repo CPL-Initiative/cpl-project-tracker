@@ -47,6 +47,20 @@ Spend: not available; 2026-12-23T16:55Z to 2026-12-23T18:15Z.
 - **#5354, SkyView:** it opens on Pan, Esc lets go of a carried course, Undo takes a drop back, the closest zoom is four
   times closer, and a stand-alone course left on open ground stays there.
 
+## First job: a plain line that says whether the session is ending (Sam, 2026-12-23)
+
+Sam: *"The whole autocompact thing is nice but also a pain since I'm never sure if you're ending a session after the first
+(which has happened many times) or truly the 2nd--seems you don't have a sure fire way to always know"*. To the fix below
+he said: *"yes, add it to the handoff as the first job"*. Do it before anything else, and use the line by hand until it lands.
+- Every reply opens with one of these, in place of the `S868 · c1` tag:
+  *Autocompacts: 1. Room left: 60%. **Still working.*** or *Autocompacts: 1. Room left: 13%. **Ending now.***
+- `kb/_context_budget.py` prints the line, so no session judges it. The count is already sound: it reads the
+  `compact_boundary` records in the session's log. *Ending now* needs one autocompact and the WARN line (110,000 tokens
+  left, about 30%). Two exceptions, each said in words: Sam ends the session, or the work runs out.
+- Change with it: Rule 9a in `CLAUDE.md` (the tag sentence), the hook text the meter feeds
+  (`docs/reference/context_pressure_hook.md`) and the meter's test. His December 18 rule stands: ride through one
+  autocompact, hand off before the second.
+
 ## Next, in order
 1. **Retire `#unified-courses`, part 2: delete the tab.** Start from `main` once #5353 merges. Sam's go and scope are in
    [`session_868_handoff`](session_868_handoff.md) (*First job*); his full message is in Sky 867's transcript
