@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 324,
+    "rows": 325,
     "frees": 26564,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -235,7 +235,7 @@
         "frees": 9
       },
       "outline_by_hand": {
-        "rows": 22,
+        "rows": 23,
         "frees": 50
       },
       "routine_step_not_run": {
@@ -6014,33 +6014,6 @@
     },
     {
       "kind": "outline_by_hand",
-      "college": "Allan Hancock College",
-      "source": "The course outline of record for LE 428, LE 367, LE 427, LE 357, NURS 416 and 2 more",
-      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1072, CRIM M1097, CRIM M1101)",
-      "found_on": "2026-12-23",
-      "frees": {
-        "n": 7,
-        "what": "courses"
-      },
-      "examples": [
-        "LE 428 (CRIM M1101)",
-        "LE 367 (CRIM M1072)",
-        "LE 427 (CRIM M1097)"
-      ],
-      "from": "kb/status/outline_hunt.json",
-      "recheck_on": "2026-12-30",
-      "owner": "The CPL curator's lightning round",
-      "pillar": "Collect",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_by_hand|Allan Hancock College"
-    },
-    {
-      "kind": "outline_by_hand",
       "college": "American River College",
       "source": "The course outline of record for FIRE 1143, FFS 1562, FFS 1510, FIRE 1150, FIRE 1152 and 2 more",
       "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (FIRE M1143, FIRE M1155, FIRE M1179)",
@@ -6095,6 +6068,33 @@
       "pillar": "Collect",
       "from": "S786n night run, the 09:12Z firing of 2026-12-09",
       "recheck_note": "The seven are 12144, 18918, 31151, 39371, 39430, 43757 and 46431; each page answered the content call on 2026-12-22. #5291 reads a pinned page no list names. It leaves when a capture after #5291 names each pin bound or refused on its heading."
+    },
+    {
+      "kind": "outline_by_hand",
+      "college": "Gavilan College",
+      "source": "The course outline of record for COS 205, JLE 140, JLE 159, JLE 155S, JLE 208 and 2 more",
+      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (COSM M1029, CRIM M1050, CRIM M1232)",
+      "found_on": "2026-12-23",
+      "frees": {
+        "n": 7,
+        "what": "courses"
+      },
+      "examples": [
+        "COS 205 (COSM M1029)",
+        "JLE 140 (CRIM M1310)",
+        "JLE 159 (CRIM M1050)"
+      ],
+      "from": "kb/status/outline_hunt.json",
+      "recheck_on": "2026-12-30",
+      "owner": "The CPL curator's lightning round",
+      "pillar": "Collect",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_by_hand|Gavilan College"
     },
     {
       "area": "exhibits",
@@ -6220,6 +6220,33 @@
       "key": "hunt-contacts-weekly-read-missed-five-sundays-s847n"
     },
     {
+      "kind": "outline_by_hand",
+      "college": "Allan Hancock College",
+      "source": "The course outline of record for LE 428, LE 367, LE 427, LE 357, NURS 416 and 1 more",
+      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1072, CRIM M1097, CRIM M1101)",
+      "found_on": "2026-12-23",
+      "frees": {
+        "n": 6,
+        "what": "courses"
+      },
+      "examples": [
+        "LE 428 (CRIM M1101)",
+        "LE 367 (CRIM M1072)",
+        "LE 427 (CRIM M1097)"
+      ],
+      "from": "kb/status/outline_hunt.json",
+      "recheck_on": "2026-12-30",
+      "owner": "The CPL curator's lightning round",
+      "pillar": "Collect",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_by_hand|Allan Hancock College"
+    },
+    {
       "area": "courses",
       "id": "hunt-courses-citrus-outline-stubs",
       "key": "hunt-courses-citrus-outline-stubs",
@@ -6332,33 +6359,6 @@
       ],
       "pillar": "Build",
       "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
-    },
-    {
-      "kind": "outline_by_hand",
-      "college": "Gavilan College",
-      "source": "The course outline of record for COS 205, JLE 140, JLE 159, JLE 155S, JLE 208 and 1 more",
-      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (COSM M1029, CRIM M1050, CRIM M1232)",
-      "found_on": "2026-12-23",
-      "frees": {
-        "n": 6,
-        "what": "courses"
-      },
-      "examples": [
-        "COS 205 (COSM M1029)",
-        "JLE 140 (CRIM M1310)",
-        "JLE 159 (CRIM M1050)"
-      ],
-      "from": "kb/status/outline_hunt.json",
-      "recheck_on": "2026-12-30",
-      "owner": "The CPL curator's lightning round",
-      "pillar": "Collect",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_by_hand|Gavilan College"
     },
     {
       "area": "programs",
@@ -7255,42 +7255,6 @@
       "recheck_note": "S796n, 2026-12-12 (the 08:13Z firing): programs due were counted for the first time: 2,479 Active programs hold no live record (40 colleges with 25 or more), and kb/_ncl_lookup_per_college.py on today's main reads 604 lookup candidates at colleges whose lookup is on. Work order 2 ran: four free captures (hunt-programs-s796n-lookup-captures-to-read). Rereads by district, an outline preparation run and steps 6 to 10 did not run at this firing. S796n, 2026-12-12 (the 09:12Z firing): 2,471 Active programs hold no live record (live count, 09:18Z; 40 colleges with 25 or more). Work order 2 ran (six more free captures, two paid reads). Work order 3 ran once: Coalinga, whose filed capture was the oldest at a college with the lookup on (2026-11-13), took 8 rereads by keep-better. No counter ranks rereads by district and oldest read; this firing ranked by the started date in each college's capture.json. An outline run and steps 7 to 10 did not run. S796n, 2026-12-12 (the 10:12Z firing): work order 2 ran (four more free captures, Miramar's load and reread); no reread by district beyond the previews' own, no outline run (the queue still offers only rereads that repeat a loaded read), steps 6 to 10 not run; 2,465 Active programs had no live record at 10:14Z."
     },
     {
-      "kind": "outline_by_hand",
-      "college": "City College of San Francisco",
-      "source": "The course outline of record for F SC 125, CNST 130B, F SC 34A",
-      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CNST M1132, FIRE M1027, FIRE M1436)",
-      "found_on": "2026-12-23",
-      "frees": {
-        "n": 3,
-        "what": "courses"
-      },
-      "examples": [
-        "F SC 125 (FIRE M1436)",
-        "CNST 130B (CNST M1132)",
-        "F SC 34A (FIRE M1027)"
-      ],
-      "from": "kb/status/outline_hunt.json",
-      "recheck_on": "2026-12-27",
-      "owner": "The CPL curator's lightning round",
-      "pillar": "Collect",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_by_hand|City College of San Francisco",
-      "also": [
-        {
-          "key": "hunt-courses-ccsf-248-no-slo-split",
-          "source": "Live read 2026-12-09T06:20Z (coci_program_courses on Active programs against course_outcomes, kind slo: 1,563 courses, 1,315 with SLOs, 248 without), set against kb/course_outline_index/index_44696736058.json (built Nov 20) and read 45128775065 (Nov 23); COBIx on #4365",
-          "reason": "City College of San Francisco's 248 Active-program courses with no SLOs, split by cause. 154 are not in the Nov 20 outline index under that code at all (AIRC 103, AIRC 104, AIRC 105, AIRC 106). 49 are on the index's own missing list: wanted, with no outline found (BCST 163, BSEN 74, BTEC 21A, BTEC 21B). 44 are in the index and were never asked for, because the read takes its wanted list from the loaded program records and the state's course list names more (ACCT 57, AMS 5, AMSL 2A, ART 140D). 1 was read and prints an empty SLO section (ENGL 1B). A reread on the same index repeats the Nov 23 read (#4365: four slices, two new courses), so none of the four groups leaves by a reread. It leaves when the index is rebuilt and the read's wanted list takes the state's Active-program courses, or each group has a recorded reason.",
-          "owner": "COBI (Courses)",
-          "recheck_on": "2026-12-27"
-        }
-      ]
-    },
-    {
       "area": "programs",
       "id": "hunt-programs-compton-three-lookup-reads-empty-s803n",
       "key": "hunt-programs-compton-three-lookup-reads-empty-s803n",
@@ -7634,6 +7598,41 @@
       "found_on": "2026-12-13",
       "recheck_on": "2026-12-27",
       "recheck_note": "S847n, 2026-12-20 (the 07:12Z firing): read, not worked. No reader or lookup change since Dec 13 moves the PDF window to the program's own section, so no second paid read of the same window was sent."
+    },
+    {
+      "kind": "outline_by_hand",
+      "college": "City College of San Francisco",
+      "source": "The course outline of record for CNST 130B, F SC 34A",
+      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CNST M1132, FIRE M1027)",
+      "found_on": "2026-12-23",
+      "frees": {
+        "n": 2,
+        "what": "courses"
+      },
+      "examples": [
+        "CNST 130B (CNST M1132)",
+        "F SC 34A (FIRE M1027)"
+      ],
+      "from": "kb/status/outline_hunt.json",
+      "recheck_on": "2026-12-27",
+      "owner": "The CPL curator's lightning round",
+      "pillar": "Collect",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_by_hand|City College of San Francisco",
+      "also": [
+        {
+          "key": "hunt-courses-ccsf-248-no-slo-split",
+          "source": "Live read 2026-12-09T06:20Z (coci_program_courses on Active programs against course_outcomes, kind slo: 1,563 courses, 1,315 with SLOs, 248 without), set against kb/course_outline_index/index_44696736058.json (built Nov 20) and read 45128775065 (Nov 23); COBIx on #4365",
+          "reason": "City College of San Francisco's 248 Active-program courses with no SLOs, split by cause. 154 are not in the Nov 20 outline index under that code at all (AIRC 103, AIRC 104, AIRC 105, AIRC 106). 49 are on the index's own missing list: wanted, with no outline found (BCST 163, BSEN 74, BTEC 21A, BTEC 21B). 44 are in the index and were never asked for, because the read takes its wanted list from the loaded program records and the state's course list names more (ACCT 57, AMS 5, AMSL 2A, ART 140D). 1 was read and prints an empty SLO section (ENGL 1B). A reread on the same index repeats the Nov 23 read (#4365: four slices, two new courses), so none of the four groups leaves by a reread. It leaves when the index is rebuilt and the read's wanted list takes the state's Active-program courses, or each group has a recorded reason.",
+          "owner": "COBI (Courses)",
+          "recheck_on": "2026-12-27"
+        }
+      ]
     },
     {
       "area": "programs",
@@ -9092,6 +9091,32 @@
       "pillar": "Build",
       "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
       "leaves_when": "the reader picks the newer of two Active rows by a stated rule with a test, and BMS 100's loaded rows are checked against it"
+    },
+    {
+      "kind": "outline_by_hand",
+      "college": "Santa Rosa Junior College",
+      "source": "The course outline of record for AJ 363",
+      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1315)",
+      "found_on": "2026-12-23",
+      "frees": {
+        "n": 1,
+        "what": "courses"
+      },
+      "examples": [
+        "AJ 363 (CRIM M1315)"
+      ],
+      "from": "kb/status/outline_hunt.json",
+      "recheck_on": "2026-12-30",
+      "owner": "The CPL curator's lightning round",
+      "pillar": "Collect",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_by_hand|Santa Rosa Junior College",
+      "examples_note": "one item"
     },
     {
       "area": "skyview",
