@@ -1876,6 +1876,76 @@
    "who": "Sam",
    "words": "Y all",
    "source": "Sam, in session S866, round 7 (items 90 to 94), approved as proposed"
+  },
+  {
+   "mid": "CULN M1050",
+   "title": "Basic Wine Grape Viticulture",
+   "ruling": "move",
+   "to": "Agricultural Production",
+   "secondary": [
+    "Agriculture"
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:49:01-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, round 8 (items 95 to 99), approved as proposed"
+  },
+  {
+   "mid": "CULN M1069",
+   "title": "Dietary Health Care",
+   "ruling": "move",
+   "to": "Nutritional Science/Dietetics",
+   "secondary": [
+    "Dietetic Technician"
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:49:01-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, round 8 (items 95 to 99), approved as proposed"
+  },
+  {
+   "mid": "BIOL M1221",
+   "title": "Grapevine Physiology",
+   "ruling": "move",
+   "to": "Agricultural Production",
+   "secondary": [
+    "Agriculture"
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:49:01-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, round 8 (items 95 to 99), approved as proposed"
+  },
+  {
+   "mid": "COMM M9001",
+   "title": "Advanced Photo Processing",
+   "ruling": "move",
+   "to": "Photography",
+   "secondary": [
+    "Photographic Technology/ Commercial Photography"
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:49:01-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, round 8 (items 95 to 99), approved as proposed"
+  },
+  {
+   "mid": "EDUC M1063",
+   "title": "Beginning Spring Spirit Training",
+   "ruling": "move",
+   "to": "Kinesiology",
+   "secondary": [
+    "Dance"
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:49:01-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, round 8 (items 95 to 99), approved as proposed"
   }
  ]
 }
