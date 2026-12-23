@@ -1,0 +1,10 @@
+{
+  "check_id": "afb7f5d4-525c-49e4-ae12-7709eee6e831",
+  "library_id": "bc20bfc0-292c-4dec-9187-a2726345fed7",
+  "version_key": "version:1",
+  "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/adult-ed-cpl-starting-points/",
+  "result": "pass",
+  "sha256": "614d7537d111b1de2ef6b13af111bcabdcf6d56d225ff2c9d11cc56a2a3bee51",
+  "report": "https://cpl-initiative.github.io/cpl-project-tracker/library/adult-ed-cpl-starting-points/accessibility/20261223-014525Z.txt",
+  "_about": "The page this check saw: sha256 of library/adult-ed-cpl-starting-points/index.html with the accessibility line taken out (scripts/library_check.py content_hash). The line prints this check's pass only while the page still has this hash."
+}

@@ -1,0 +1,19 @@
+{
+  "_about": "Library check receipt (scripts/library_check.py): the cpl_library_checks rows this run inserted and each listing's before-values, written before the listing's update. Roll back a listing by writing its before-values with the service key; roll back the rows with: delete from public.cpl_library_checks where created_by = '<created_by>' (the table's owner; no role may delete a check).",
+  "at": "2026-12-23T01:45:25.768180+00:00",
+  "created_by": "library-publish.yml run 51221274028 attempt 1",
+  "checks": [
+    {
+      "id": "afb7f5d4-525c-49e4-ae12-7709eee6e831",
+      "library_id": "bc20bfc0-292c-4dec-9187-a2726345fed7",
+      "version_key": "version:1",
+      "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/adult-ed-cpl-starting-points/",
+      "result": "pass",
+      "findings": 0,
+      "checked_at": "2026-12-23T01:45:39.587392+00:00",
+      "report_url": "https://cpl-initiative.github.io/cpl-project-tracker/library/adult-ed-cpl-starting-points/accessibility/20261223-014525Z.txt"
+    }
+  ],
+  "listed": [],
+  "unlisted": []
+}
