@@ -178,7 +178,7 @@ by the 06:12Z firing). With the queue quiet, the firing built the loader's side 
   each with the live ids. A reread's new read run is never held; a table read that fails stops the load with nothing
   posted. It writes no data and deletes nothing.
 - **Checked.** A replay on the filed Coast reads against the table as it stood before load 51266654355 holds exactly
-  the five (FILM A210, KIN A247, ENGL A152H, KIN A206, KIN A284). Live SELECT 07:35Z: those five are the only keys
+  the five (FILM A210, KIN A247, ENGL A152H, KIN A206, KIN A284). Live SELECT 07:19Z: those five are the only keys
   in the whole table holding two rows of one read run, so the rule holds no block of any other load to date.
   `tests/course_outcomes_load_test.py` 32 of 32, the objectives standing test 30 of 30.
 - **Still owed on that row:** the guarded delete of ids 12891, 13035, 14348, 14552 and 14566, with a backup of the
@@ -196,4 +196,4 @@ West's new-only reread from 00:00Z Dec 24: if #5334 has merged, read the receipt
 
 **Let go:** no PR subscription, check-in or artifact watch was made.
 
-Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 07:12-08:00 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5334 @ 3fb22855. Hunt rows added: 0.
+Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 07:12-07:45 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5334 @ 3fb22855. Hunt rows added: 0.
