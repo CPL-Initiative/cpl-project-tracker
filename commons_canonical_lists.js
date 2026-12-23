@@ -53,7 +53,8 @@
   /* A tab with filter words of its own: the words, their group's name, and the word for no filter. */
   var QUEUES = {
     crs: { list: CR_FILTERS, name: "Queue", all: "All queues" },
-    offerings: { list: OFFER_FILTERS, name: "Show", all: "All but online catalogs" }
+    offerings: { list: OFFER_FILTERS, name: "Show", all: "All but online catalogs" },
+    exhibits: { list: [{ id: "titles", label: "Waiting for a title" }, { id: "look", label: "Another look" }], name: "Queue", all: "All exhibits" }
   };
   function queueIs(tab, id) { return !!QUEUES[tab] && QUEUES[tab].list.some(function (f) { return f.id === id; }); }
   function inQueue(tab, r, id) {
@@ -104,7 +105,7 @@
       canonical: "Yes, the Common Exhibit Reference.",
       source: "kb/unified_titles.json",
       where: "kb/unified_titles.json",
-      caption: "Canonical exhibit titles, one row per unified title, folded from the local MAP titles in kb/unified_titles.json.",
+      caption: "Canonical exhibit titles, one row per unified title, folded from the local MAP titles in kb/unified_titles.json. Local titles still waiting for a canonical title, and titles the nightly check asks about, are rows too until someone decides them.",
       relies: "Statewide counts of what colleges have articulated, the articulations CPL Pathways suggests a college adopt, and linking industry and military credentials to credit recommendations."
     },
     credentials: {
@@ -244,11 +245,13 @@
     curateOpen: false,
     curated: {},
     held: {},
+    readOff: {},
     msg: {},
     busy: {},
     editing: null,
     editingNote: null,
     draft: "",
+    draft2: "",
     draftNote: "",
     assist: null,
     widths: { item: null, subject: null, proposed: null, side: 420 },
@@ -369,6 +372,7 @@
   }
   function alphaKey(s) { return esc(s).trim().replace(/^[^0-9A-Za-z]+/, "").toLowerCase(); }
   function syntheticTitle(tab, row) {
+    if (row.pending) return esc(row.pending.proposed);
     var raw = esc(row.title).trim();
     var cleaned = raw
       .replace(/^\d+\s*[-.)]\s*/, "")
@@ -379,7 +383,9 @@
     if (cleaned.length > 82) cleaned = cleaned.slice(0, 79).replace(/\s+\S*$/, "") + "…";
     return cleaned;
   }
-  function rowKey(tab, row) { return tab + "|" + esc(row.title) + "|" + esc(row.code); }
+  /* uid sets apart a waiting row whose words match a row already in the list (an Another look card is titled by the
+     canonical title it asks about). */
+  function rowKey(tab, row) { return tab + "|" + esc(row.title) + "|" + esc(row.code) + (row.uid ? "|" + row.uid : ""); }
   function rowStatus(tab, row) { return state.curated[rowKey(tab, row)] ? "Curated" : baseStatus(row.statusRaw); }
   function rowProposed(tab, row) { return rowStatus(tab, row) === "Curated" ? "" : syntheticTitle(tab, row); }
   function rowTitle(tab, row) { return state.curated[rowKey(tab, row)] || esc(row.title); }
@@ -395,6 +401,9 @@
      (group_key, decision, canonical, members, excluded, note). updated_by and updated_at are stamped
      by commons_save.js. A flag is a list_flag on the group's first wording, the old list's key.
      confirm(), edit(), aside(), and flag() never fetch and never open a dialog.
+     Wave 3 item 11: Exhibits saves the titles that wait for a person, with the rows the Exhibits tab writes
+     (exhibits.js saveAssignment, saveRevision, sweepRows), so kb/_fold_unclassified.py folds them unchanged. Only a
+     row carrying `pending` saves; a title already in the reference is renamed on the Exhibits tab until item 12.
      The other tabs keep their in-page marks until their own retirement PR gives them an adapter. */
   var SUBJ4_RE = /^[A-Z]{4}$/;
   function otherOwners(code, discipline) {
@@ -411,7 +420,97 @@
       "Save anyway (e.g. an intentional convergence)?") === false) return "declined";
     return "";
   }
+  /* ── Exhibits: the titles that wait for a person ── */
+  var EXH_PREFIX = "_UNCLASSIFIED::", EXH_HOLD = "_EXHIBIT_LIST::";
+  var EXH_TITLE = "unified_title_assignment", EXH_ISSUER = "issuing_agency_assignment",
+    EXH_SUPERSEDES = "unified_title_supersedes", EXH_KEPT = "title_sweep_kept";
+  var EXH_CONFLICT = "Conflict with the reference";
+  /* An ASE certification's title brings ASE as its issuer. The same two patterns as exhibits.js, which
+     tests/canonical_lists_exhibits.test.js holds equal; that copy goes when the Exhibits tab's Review does. */
+  var ASE_ISSUER = "National Institute for Automotive Service Excellence (ASE)";
+  var ASE_CERT_TITLE = /^\s*(?:ASE\b|Automotive Services? Excellence\b|National Institute for Automotive Service Excellence\b)/i;
+  var ASE_CERT_FORM = /\(ASE\s+(?:[A-Z]\d|xEV)\)\s*$/;
+  function exhIssuer(title, issuer) { return ASE_CERT_TITLE.test(title) || ASE_CERT_FORM.test(title) ? ASE_ISSUER : esc(issuer); }
+  /* One decided title: its assignment and issuer for each local title, and, over a title a person reviewed, the title
+     it replaces. Every row is stamped: the fold moves a reviewed title only for a save newer than its review. */
+  function exhRows(p, title, issuer, supersedes) {
+    var out = [];
+    p.raws.forEach(function (raw) {
+      out.push({ course_id: EXH_PREFIX + raw, field: EXH_TITLE, value: title, stamp: true });
+      out.push({ course_id: EXH_PREFIX + raw, field: EXH_ISSUER, value: issuer, stamp: true });
+      if (supersedes != null) out.push({ course_id: EXH_PREFIX + raw, field: EXH_SUPERSEDES, value: supersedes, stamp: true });
+    });
+    return out;
+  }
+  /* Why a press may not save now, or "". A save made before the saved titles are read could replace one unseen. */
+  function exhStop(row) {
+    if (!row.pending) return "This title is already in the reference. Rename or combine it on the Exhibits tab.";
+    var off = state.readOff.exhibits;
+    if (off === "reading") return "Saving waits until the saved titles are read.";
+    if (off) return "Saving is off: the titles saved since this list was built could not be read, and a save could replace one. Reload to read them.";
+    return "";
+  }
+  function exhKept(row) {
+    var p = row.pending;
+    return { put: p.raws.map(function (raw) { return { course_id: EXH_PREFIX + raw, field: EXH_KEPT, value: p.proposed, stamp: true }; }), shown: p.current };
+  }
+  function exhSave(row, title, issuer) {
+    var p = row.pending, iss = issuer == null ? exhIssuer(title, p.issuer) : esc(issuer).trim();
+    return { put: exhRows(p, title, iss, p.current || null), shown: title };
+  }
   var ADAPTERS = {
+    exhibits: {
+      saves: function (row) { return !!row.pending; },
+      key: function (row) { return row.pending && row.pending.raws.length === 1 ? EXH_PREFIX + row.pending.raws[0] : EXH_HOLD + esc(row.uid); },
+      holdKey: function (row) { return EXH_HOLD + esc(row.uid); },
+      confirmLabel: "Use the proposed title",
+      confirmAllLabel: function (n) { return n === 1 ? "Use the proposed title" : "Use the proposed titles for all " + n; },
+      asideLabel: "Keep the current title",
+      /* A conflict, a title someone already saved, and a name with no official source each wait for their own press. */
+      bulk: function (row) { var p = row.pending; return !!p && p.kind === "look" || (!!p && !p.conflict && !p.saved && !p.needsName); },
+      confirm: function (row) {
+        var stop = exhStop(row);
+        if (stop) return { error: stop };
+        if (!row.pending.proposed) return { error: "No title is proposed. Use Edit to type one." };
+        return exhSave(row, row.pending.proposed);
+      },
+      edit: function (row, text, issuer) {
+        var stop = exhStop(row), title = esc(text).replace(/\s+/g, " ").trim(), p = row.pending;
+        if (stop) return { error: stop };
+        if (!title) return { error: "Type a canonical title first." };
+        if (p.kind === "look" && title === p.current) return exhKept(row);
+        return exhSave(row, title, issuer);
+      },
+      aside: function (row) {
+        var stop = exhStop(row), p = row.pending;
+        if (stop) return { error: stop };
+        if (p.kind === "look") return exhKept(row);
+        return exhSave(row, p.saved || p.raws[0].trim());
+      },
+      hold: function (row, note) {
+        if (!row.pending) return { error: exhStop(row) };
+        return { put: [saver().holdRow(EXH_HOLD + esc(row.uid), note)] };
+      },
+      /* A first title is taken back whole. Over a reviewed title the earlier rows are written again, with nothing
+         superseded, so the reference reads as it did and the card stays open. */
+      undo: function (row, kind, plan) {
+        var p = row.pending, keptOnly = plan && plan.put && plan.put[0] && plan.put[0].field === EXH_KEPT;
+        function keys(fields) {
+          var out = [];
+          p.raws.forEach(function (raw) { fields.forEach(function (f) { out.push({ course_id: EXH_PREFIX + raw, field: f }); }); });
+          return out;
+        }
+        if (p.kind === "look" && (kind === "aside" || keptOnly)) return { take: keys([EXH_KEPT]) };
+        if (p.kind === "look" || p.conflict) return { put: exhRows(p, p.kind === "look" ? p.current : p.saved, esc(p.issuer), "") };
+        return { take: keys([EXH_TITLE, EXH_ISSUER]) };
+      },
+      read: function (rows) { return readExhibitSaves(rows || []); },
+      settle: settleExhibits,
+      editLabel: "Canonical title",
+      editValue: function (row) { return row.pending ? row.pending.proposed || row.pending.raws[0].trim() : ""; },
+      secondLabel: "Issuer",
+      secondValue: function (row) { return row.pending ? exhIssuer(row.pending.proposed, row.pending.issuer) : ""; }
+    },
     subjects: {
       key: function (row) { return "_CANON_SUBJ4::" + esc(row.title); },
       confirm: function (row) {
@@ -467,6 +566,9 @@
     if (!a._checked) { S.adapter(a); a._checked = true; }
     return a;
   }
+  /* A tab may save some of its rows only (Exhibits: the waiting ones). The rest keep the read-only round. */
+  function savesRow(tab, row) { var a = ADAPTERS[tab]; return !!a && (!a.saves || a.saves(row)); }
+  function bulkOk(a, row) { return !a.confirm(row).error && (!a.bulk || a.bulk(row)); }
   function loadSaver() {
     if (saver()) return Promise.resolve(saver());
     return new Promise(function (res) {
@@ -493,6 +595,47 @@
     }
     return page(0);
   }
+  /* The live saves behind the waiting exhibit titles: their own keys only, 40 to a request, and the holds. A read with
+     no answer in 20 seconds fails, and a failed read turns saving off (exhStop). */
+  function readExhibitSaves(rows) {
+    var ids = [], jobs = [readCuration(EXH_HOLD, ["list_hold"])], timer = null;
+    rows.forEach(function (r) { if (r.pending) r.pending.raws.forEach(function (raw) { ids.push(EXH_PREFIX + raw); }); });
+    for (var i = 0; i < ids.length; i += 40) {
+      var list = ids.slice(i, i + 40).map(function (id) { return encodeURIComponent('"' + id.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"'); });
+      jobs.push(restGet("kb_curation?select=course_id,field,value,reviewed_at,reviewer_label&course_id=in.(" + list.join(",") + ")&field=in.(" +
+        [EXH_TITLE, EXH_SUPERSEDES, EXH_KEPT].join(",") + ")&order=course_id,field", { range: "0-999" }).then(function (res) { return res.rows || []; }));
+    }
+    var late = new Promise(function (ok, no) { timer = setTimeout(function () { no(new Error("no answer")); }, 20000); });
+    return Promise.race([Promise.all(jobs), late]).then(function (parts) { clearTimeout(timer); return [].concat.apply([], parts); },
+      function (e) { clearTimeout(timer); throw e; });
+  }
+  /* A waiting title someone decided since the nightly files were built is decided here too: the same tests as
+     exhibits.js reconcileReview and reconcileSweep. */
+  function settleExhibits(rows, live) {
+    var by = {};
+    live.forEach(function (r) { by[r.course_id + "|" + r.field] = r; });
+    function at(r) { return (r && Date.parse(r.reviewed_at || "")) || 0; }
+    rows.forEach(function (row) {
+      var p = row.pending, done = false, title = "";
+      if (!p) return;
+      if (p.kind === "look") {
+        done = p.raws.some(function (raw) {
+          var kept = by[EXH_PREFIX + raw + "|" + EXH_KEPT], sup = by[EXH_PREFIX + raw + "|" + EXH_SUPERSEDES], t = by[EXH_PREFIX + raw + "|" + EXH_TITLE];
+          if (at(kept) > p.built && esc(kept.value)) { title = p.current; return true; }
+          if (at(sup) > p.built && esc(sup.value) === p.current) { title = t ? esc(t.value) : ""; return true; }
+          return false;
+        });
+      } else {
+        var saved = by[EXH_PREFIX + p.raws[0] + "|" + EXH_TITLE], v = saved ? esc(saved.value).trim() : "";
+        done = p.conflict ? (!v || at(saved) > p.built) : !!v;
+        title = v || p.current || "";
+      }
+      if (!done) return;
+      row.statusRaw = "Reviewed by a person";
+      row.queues = {};
+      if (title) row.fields = [{ label: "Saved title", value: title }].concat(row.fields || []);
+    });
+  }
   function holdNote(v) {
     var o = v;
     if (typeof v === "string") { try { o = JSON.parse(v); } catch (e) { o = { note: v }; } }
@@ -504,7 +647,9 @@
     var a = ADAPTERS[tab], S = saver();
     if (!a || !S || !rows) return Promise.resolve(rows);
     var saves = {};
-    return a.read().then(function (live) {
+    if (a.settle) state.readOff[tab] = "reading";
+    return a.read(rows).then(function (live) {
+      if (a.settle) { state.readOff[tab] = ""; a.settle(rows, live || []); }
       (live || []).forEach(function (r) { var k = r.course_id + "|" + r.field; (saves[k] = saves[k] || []).push(r); });
       rows.forEach(function (row) {
         var rk = rowKey(tab, row);
@@ -533,7 +678,7 @@
         });
       }
       return rows;
-    }, function () { return rows; });
+    }, function () { if (a.settle) state.readOff[tab] = "failed"; return rows; });
   }
   function fmt(n) {
     if (n == null || n === "") return "";
@@ -936,8 +1081,57 @@
     });
   }
 
+  /* The titles that wait for a person: the held local titles (kb/exhibits_review.json) and the nightly check's cards
+     (kb/exhibits_sweep.json). A file that does not load is named above the list, and the reference still draws. */
+  function exhibitWaiting() {
+    state.exhibitErr = "";
+    function read(url, what) {
+      return getJSON(url).then(function (d) { return d && typeof d === "object" ? d : {}; }, function () {
+        state.exhibitErr += (state.exhibitErr ? " " : "") + what + " could not be read, so they are not in this list. Reload to try again.";
+        return {};
+      });
+    }
+    return Promise.all([read("kb/exhibits_review.json", "The titles waiting for a canonical title"),
+      read("kb/exhibits_sweep.json", "The Another look titles")]).then(function (got) {
+      var rows = [], names = got[0].colleges || [], built = Date.parse(got[0].written_at || "") || 0, swept = Date.parse(got[1].generated_at || "") || 0;
+      (got[0].held || []).forEach(function (h) {
+        if (!h || !esc(h.raw).trim()) return;
+        var conflict = h.step === EXH_CONFLICT;
+        rows.push({ title: h.raw, uid: "title:" + h.raw, code: "", primary: esc(h.subject), queues: { titles: true },
+          statusRaw: conflict ? "Waiting: a saved title and the reference disagree" : "Waiting for a title" + (h.why ? ": " + h.why : ""),
+          pending: { kind: "title", raws: [h.raw], proposed: esc(h.title).trim(), issuer: esc(h.issuer), conflict: conflict, saved: esc(h.saved),
+            current: conflict ? esc(h.title).trim() : "", needsName: !!h.needs_official_name, built: built },
+          fields: fieldsOf([
+            ["Proposed issuer", h.issuer],
+            ["Where the proposal comes from", h.from],
+            ["Official name", h.needs_official_name ? "No issuer page on file names it yet. Check the name before you save it." : ""],
+            ["Title someone saved", h.saved],
+            ["Colleges that hold it", ((h.colleges && h.colleges.length ? h.colleges : h.art) || []).map(function (i) { return names[i] || ""; }).filter(Boolean).join(", ")],
+            ["Credit recommendations", (h.credit_recs || []).map(function (c) { return [].concat(c).filter(Boolean).join(": "); }).join("; ")]
+          ]) });
+      });
+      (got[1].cards || []).forEach(function (c) {
+        var raws = ((c && c.locals) || []).map(function (l) { return l.raw; }).filter(Boolean);
+        if (!raws.length || !c.current) return;
+        var where = {};
+        c.locals.forEach(function (l) { (l.colleges || []).forEach(function (n) { where[n] = 1; }); });
+        rows.push({ title: c.current, uid: "look:" + c.id, code: "", primary: "", queues: { look: true },
+          statusRaw: "Another look" + (c.why && c.why.length ? ": " + c.why.join("; ") : ""),
+          pending: { kind: "look", raws: raws, proposed: esc(c.proposed).trim(), issuer: esc(c.issuer), current: esc(c.current), built: swept },
+          fields: fieldsOf([
+            ["Issuer", c.issuer],
+            ["Local titles that would move", raws.join("; ")],
+            ["The proposed title", c.proposed_exists ? "Already in the reference, with " + fmt(c.proposed_locals) + " local title" + (c.proposed_locals === 1 ? "" : "s") : "New to the reference"],
+            ["Colleges that hold it", Object.keys(where).sort().join(", ")],
+            ["Credit recommendations", c.locals.map(function (l) { return [l.course, l.credit].filter(Boolean).join(": "); }).filter(Boolean).join("; ")]
+          ]) });
+      });
+      return rows;
+    });
+  }
   function loadExhibits() {
-    return getJSON("kb/unified_titles.json").then(function (j) {
+    return Promise.all([getJSON("kb/unified_titles.json"), exhibitWaiting()]).then(function (got) {
+      var j = got[0], waiting = got[1];
       var by = {};
       Object.keys(j || {}).forEach(function (local) {
         if (local.charAt(0) === "_") return;
@@ -962,7 +1156,8 @@
           ])
         };
       });
-      return { rows: rows, total: rows.length };
+      /* The list's own count is the reference's titles; the waiting rows are beside them, never in it. */
+      return { rows: waiting.concat(rows), total: rows.length + waiting.length, inList: rows.length };
     });
   }
 
@@ -1328,6 +1523,7 @@
   // the dated database count a tab names, never a guess.
   function tabCount(key) {
     var b = bagFor(key);
+    if (b.inList != null) return fmt(b.inList);
     if (b.total != null) return fmt(b.total);
     if (META[key].asOfCount) return fmt(META[key].asOfCount);
     if (b.ready && !b.error) return fmt(b.rows.length) + (SERVER[key] && !b.done ? "+" : "");
@@ -1370,7 +1566,7 @@
     var bag = bagFor(tab);
     if (bag.loading) return Promise.resolve(bag);
     if (!append) {
-      bag.rows = []; bag.offset = 0; bag.done = false; bag.error = ""; bag.total = null; bag.ready = false;
+      bag.rows = []; bag.offset = 0; bag.done = false; bag.error = ""; bag.total = bag.inList = null; bag.ready = false;
     }
     if (bag.done && append) return Promise.resolve(bag);
     bag.loading = true;
@@ -1409,6 +1605,7 @@
       bag.rows = append ? bag.rows.concat(res.rows || []) : (res.rows || []);
       bag.offset += SERVER[tab] ? (tab === "slos" ? 25 : PAGE) : (res.rows || []).length;
       if (res.total != null) bag.total = res.total;
+      if (res.inList != null) bag.inList = res.inList;
       else if (!SERVER[tab]) bag.total = bag.rows.length;
       bag.done = SERVER[tab] ? !!res.done : true;
       return bag;
@@ -1646,6 +1843,10 @@
     var pending = rows.filter(function (r) { return rowStatus(tab, r) === "Not curated"; });
     var active = pending.filter(function (r) { return !state.held[rowKey(tab, r)]; });
     var held = pending.filter(function (r) { return state.held[rowKey(tab, r)]; });
+    var a = ADAPTERS[tab];
+    if (a && a.saves) {   // what a press can decide comes first
+      active = active.filter(a.saves).concat(active.filter(function (r) { return !a.saves(r); }));
+    }
     return active.concat(held);
   }
 
@@ -1788,6 +1989,7 @@
     panel.appendChild(cap);
     if (bag.error) panel.appendChild(el("p", { class: "ccl-err", role: "status", text: bag.error }));
     if (tab === "credentials" && state.aseError) panel.appendChild(el("p", { class: "ccl-err", role: "status", text: state.aseError }));
+    if (tab === "exhibits" && state.exhibitErr) panel.appendChild(el("p", { class: "ccl-err", role: "status", text: state.exhibitErr }));
     if (!bag.ready) panel.appendChild(el("p", { class: "ccl-cap", text: bag.loading ? "Reading this list…" : "This list has not loaded." }));
 
     var rowsAll = shownRows();
@@ -2039,7 +2241,7 @@
     TABS.forEach(function (key) {
       var b = bagFor(key);
       var m = META[key];
-      var count = b.total != null ? fmt(b.total) : (b.ready ? fmt(b.rows.length) : (m.asOf || "Not loaded yet"));
+      var count = b.inList != null ? fmt(b.inList) : b.total != null ? fmt(b.total) : (b.ready ? fmt(b.rows.length) : (m.asOf || "Not loaded yet"));
       var tr = el("tr");
       tr.appendChild(el("th", { scope: "row", text: m.label }));
       tr.appendChild(el("td", { text: count }));
@@ -2090,25 +2292,33 @@
     if (!batch.length) { body.appendChild(el("p", { class: "ccl-empty", text: "Everything loaded in this list is curated." })); return; }
     var bar = el("div", { class: "ccl-tools" });
     bar.appendChild(el("span", { text: "Next " + batch.length + " of " + queue.length + " to curate" }));
-    var confirmable = batch.filter(function (r) { return !A.confirm(r).error && !state.held[rowKey(tab, r)]; });
+    var confirmable = batch.filter(function (r) { return bulkOk(A, r) && !state.held[rowKey(tab, r)]; });
     if (signed && confirmable.length) {
-      var all = el("button", { type: "button", class: "ccl-act", text: "Confirm all " + confirmable.length + " as they stand" });
+      var all = el("button", { type: "button", class: "ccl-act", text: A.confirmAllLabel ? A.confirmAllLabel(confirmable.length) : "Confirm all " + confirmable.length + " as they stand" });
       all.addEventListener("click", function () { act(tab, confirmable, "confirm"); });
       bar.appendChild(all);
     }
     body.appendChild(bar);
+    if (A.settle && state.readOff[tab] === "failed") body.appendChild(el("p", { class: "ccl-err", role: "status", text: exhStop({ pending: {} }) }));
     batch.forEach(function (r, idx) {
-      var rk = rowKey(tab, r);
+      var rk = rowKey(tab, r), may = savesRow(tab, r);
       var card = el("div", { class: "ccl-card", "data-ccl-card": rk });
       cardTop(card, "#" + (idx + 1) + (state.held[rk] ? " · held: " + state.held[rk] : ""), tab, r, queue,
-              signed && state.editing !== rk && state.editingNote !== rk);
+              (signed || !may) && state.editing !== rk && state.editingNote !== rk);
       card.appendChild(el("div", { text: esc(r.title) + (esc(r.code) && tab === "subjects" ? " · " + esc(r.code) : "") }));
-      if (signed && state.editing === rk) {
+      if (r.pending) waitingLines(r).forEach(function (n) { card.appendChild(n); });
+      if (!may) card.appendChild(el("p", { class: "ccl-cap", text: A.confirm(r).error }));
+      else if (signed && state.editing === rk) {
         var input = el("input", { class: "ccl-find", value: state.draft, "aria-label": A.editLabel });
         input.addEventListener("input", function () { state.draft = input.value; });
         card.appendChild(input);
+        if (A.secondLabel) {
+          var second = el("input", { class: "ccl-find", value: state.draft2, "aria-label": A.secondLabel });
+          second.addEventListener("input", function () { state.draft2 = second.value; });
+          card.appendChild(second);
+        }
         var save = el("button", { type: "button", class: "ccl-act", text: "Save" });
-        save.addEventListener("click", function () { act(tab, [r], "edit", state.draft); });
+        save.addEventListener("click", function () { act(tab, [r], "edit", state.draft, A.secondLabel ? state.draft2 : null); });
         var cancel = el("button", { type: "button", class: "ccl-act ccl-quiet", text: "Cancel" });
         cancel.addEventListener("click", function () { state.editing = null; paint(); });
         card.appendChild(save);
@@ -2124,15 +2334,15 @@
         card.appendChild(nSave);
         card.appendChild(nCancel);
       } else if (signed) {
-        var ok = el("button", { type: "button", class: "ccl-act", text: "Confirm as it stands" });
+        var ok = el("button", { type: "button", class: "ccl-act", text: A.confirmLabel || "Confirm as it stands" });
         if (A.confirm(r).error || state.busy[rk]) ok.disabled = true;
         ok.addEventListener("click", function () { act(tab, [r], "confirm"); });
         var edit = el("button", { type: "button", class: "ccl-act ccl-quiet", text: "Edit" });
-        edit.addEventListener("click", function () { state.editing = rk; state.draft = A.editValue(r); paint(); });
+        edit.addEventListener("click", function () { state.editing = rk; state.draft = A.editValue(r); state.draft2 = A.secondValue ? A.secondValue(r) : ""; paint(); });
         card.appendChild(ok);
         card.appendChild(edit);
-        if (tab === "crs" && typeof A.aside === "function") {
-          var asideBtn = el("button", { type: "button", class: "ccl-word", text: "Not a topic" });
+        if (typeof A.aside === "function") {
+          var asideBtn = el("button", { type: "button", class: "ccl-word", text: A.asideLabel || "Not a topic" });
           asideBtn.addEventListener("click", function () { act(tab, [r], "aside"); });
           card.appendChild(asideBtn);
         }
@@ -2165,6 +2375,12 @@
       body.appendChild(card);
     });
   }
+  /* What a waiting exhibit card shows beside its title: the proposal and why it waits, before any press. */
+  function waitingLines(r) {
+    var p = r.pending, iss = exhIssuer(p.proposed, p.issuer);
+    return [el("p", { class: "ccl-dd", text: p.proposed ? "Proposed: " + p.proposed + (iss ? " · " + iss : "") : "No title is proposed." }),
+      el("p", { class: "ccl-cap", text: cleanDetail(r.statusRaw) + "." + (p.needsName ? " No issuer page on file names it yet." : "") })];
+  }
   function refusalText(res) {
     var r = res && res.reason;
     if (r === "signed_out" || r === "phrase_only") return saver().SIGN_IN_TEXT;
@@ -2186,6 +2402,7 @@
     delete state.held[rk];
     if (tab === "subjects") { row.code = row.primary = plan.shown; row.statusRaw = "Settled, confirmed by a person"; }
     else state.curated[rk] = plan.shown;
+    if (row.pending) row.queues = {};
     if (tab === "crs" && row.cr && (kind === "confirm" || kind === "edit" || kind === "aside")) {
       row.cr.decision = kind === "aside" ? "not_a_topic" : "confirmed";
       row.statusRaw = kind === "aside" ? "Not a topic" : "Confirmed by reviewer";
@@ -2220,11 +2437,11 @@
       return bad || all[0] || { ok: false, reason: "empty" };
     });
   }
-  function act(tab, rows, kind, text) {
+  function act(tab, rows, kind, text, second) {
     var a = adapterFor(tab);
     var plans = [], keep = [];
     rows.forEach(function (r) {
-      var plan = kind === "confirm" ? a.confirm(r) : (kind === "edit" ? a.edit(r, text) : (kind === "note" && a.note ? a.note(r, text) : (kind === "aside" && a.aside ? a.aside(r) : (kind === "flag" && a.flag ? a.flag(r, text === "on") : a.hold(r, text || "")))));
+      var plan = kind === "confirm" ? a.confirm(r) : (kind === "edit" ? a.edit(r, text, second) : (kind === "note" && a.note ? a.note(r, text) : (kind === "aside" && a.aside ? a.aside(r) : (kind === "flag" && a.flag ? a.flag(r, text === "on") : a.hold(r, text || "")))));
       if (plan.error) { state.msg[rowKey(tab, r)] = plan.error; return; }
       /* Collision confirm is a save-time dialog. confirm()/edit() stay side-effect-free so paint() and AI Assist
          can ask whether a row is confirmable without popping window.confirm (COBIx, #5249). */
@@ -2286,10 +2503,13 @@
       signal: function (r) { return esc(r.also).trim().toLowerCase(); },
       detail: function (r) { return esc(r.also); } },
     exhibits: { label: "the same issuer", none: "No classified record names one issuer for this exhibit, so the round holds it alone.",
-      title: function (r) { return esc(r.title); },
+      title: function (r) { return (r.pending && r.pending.proposed) || esc(r.title); },
       prepare: function () { return exhibitIssuers(); },
-      signal: function (r) { return (state.exhibitIssuers && state.exhibitIssuers[esc(r.title)]) || ""; },
-      detail: function (r) { return (state.exhibitIssuers && state.exhibitIssuers[esc(r.title)]) || ""; } }
+      signal: function (r) { return r.pending ? esc(r.pending.issuer) : (state.exhibitIssuers && state.exhibitIssuers[esc(r.title)]) || ""; },
+      detail: function (r) {
+        if (r.pending) return "proposed: " + (r.pending.proposed || "none") + "; issuer: " + (r.pending.issuer || "none");
+        return (state.exhibitIssuers && state.exhibitIssuers[esc(r.title)]) || "";
+      } }
   };
   /* Every other tab has no second signal yet, and shared words alone never group (COBIx's guard on #5140). */
   var ASSIST_NONE = { label: "a shared signal", none: "This list has no signal to group by yet, so the round holds this item alone.",
@@ -2334,7 +2554,8 @@
   /* Seed a group from one item and open the round. The pool is the tab's Curate queue as loaded: uncurated,
      unheld rows only. */
   function startAssist(tab, seed, queue) {
-    state.assist = { tab: tab, loading: true, members: [], i: 0, log: [], msg: "", rest: false, error: "" };
+    var saves = savesRow(tab, seed);
+    state.assist = { tab: tab, readOnly: !saves, loading: true, members: [], i: 0, log: [], msg: "", rest: false, error: "" };
     paint();
     return loadAssist().then(function (X) {
       var st = state.assist;
@@ -2344,7 +2565,7 @@
       var sig = assistSignal(tab);
       return (sig.prepare ? sig.prepare() : Promise.resolve()).then(function () {
         if (state.assist !== st) return;
-        var pool = queue.filter(function (r) { return !state.held[rowKey(tab, r)]; });
+        var pool = queue.filter(function (r) { return !state.held[rowKey(tab, r)] && savesRow(tab, r) === saves; });
         var opts = { title: sig.title, key: function (r) { return rowKey(tab, r); } }, alone;
         if (sig.signal) { opts.signal = sig.signal; alone = !sig.signal(seed); }
         else { var related = sig.related(seed, pool); opts.related = related || function () { return false; }; alone = !related; }
@@ -2368,25 +2589,26 @@
         function () { said.textContent = "Copy was blocked. Select the prompt below and copy it."; });
     } else said.textContent = "Select the prompt below and copy it.";
   }
-  /* One press in the round. kind: accept (Confirm as it stands), change (Edit with the typed text), hold, skip. */
-  function assistAct(tab, kind, text) {
+  /* One press in the round. kind: accept (Confirm as it stands), change (Edit with the typed text), aside (Keep the
+     current title, where the tab has it), hold, skip. */
+  function assistAct(tab, kind, text, second) {
     var st = state.assist, m = st.members[st.i];
     if (!m) return Promise.resolve();
     if (kind === "skip") { st.log.push({ kind: "skip", i: st.i }); st.i++; st.editing = false; paint(); return Promise.resolve(); }
     var a = adapterFor(tab), r = m.item, rk = rowKey(tab, r);
-    var plan = kind === "accept" ? a.confirm(r) : (kind === "change" ? a.edit(r, text) : a.hold(r, text || "held"));
+    var plan = kind === "accept" ? a.confirm(r) : (kind === "change" ? a.edit(r, text, second) : (kind === "aside" ? a.aside(r) : a.hold(r, text || "held")));
     if (plan.error) { st.msg = plan.error; paint(); return Promise.resolve(); }
     if (tab === "subjects" && (kind === "accept" || kind === "change")) {
       var code = kind === "change" ? esc(text).trim().toUpperCase() : esc(r.code).trim();
       if (canonCollision(r, code) === "declined") { st.msg = "The code was left as it stands."; paint(); return Promise.resolve(); }
     }
     if (kind !== "hold") plan = withHoldCleared(tab, r, plan);
-    var before = { code: r.code, primary: r.primary, statusRaw: r.statusRaw, curated: state.curated[rk], held: state.held[rk] };
+    var before = { code: r.code, primary: r.primary, statusRaw: r.statusRaw, queues: r.queues, curated: state.curated[rk], held: state.held[rk] };
     st.busy = true; st.msg = "Saving…"; paint();
     return sendPlans(tab, [plan]).then(function (res) {
       st.busy = false;
       if (!res.ok) { st.msg = refusalText(res); paint(); return; }
-      var saveKind = kind === "hold" ? "hold" : (kind === "accept" ? "confirm" : "edit");
+      var saveKind = { hold: "hold", accept: "confirm", aside: "aside" }[kind] || "edit";
       markSaved(tab, r, saveKind, plan, text);
       var entry = { kind: saveKind, i: st.i, row: r, before: before, plan: plan };
       st.log.push(entry); st.i++; st.editing = false;
@@ -2403,10 +2625,10 @@
   /* Accept the rest: the remaining values are shown first, then saved in one batch. */
   function assistRest(tab) {
     var st = state.assist, a = adapterFor(tab);
-    var rest = st.members.slice(st.i).filter(function (m) { return !a.confirm(m.item).error; });
+    var rest = st.members.slice(st.i).filter(function (m) { return bulkOk(a, m.item); });
     if (!rest.length) return Promise.resolve();
     var befores = rest.map(function (m) { var r = m.item, rk = rowKey(tab, r);
-      return { code: r.code, primary: r.primary, statusRaw: r.statusRaw, curated: state.curated[rk], held: state.held[rk] }; });
+      return { code: r.code, primary: r.primary, statusRaw: r.statusRaw, queues: r.queues, curated: state.curated[rk], held: state.held[rk] }; });
     st.busy = true; paint();
     return act(tab, rest.map(function (m) { return m.item; }), "confirm").then(function () {
       st.busy = false; st.rest = false;
@@ -2433,16 +2655,19 @@
     if (e.kind === "skip") { st.log.pop(); st.i = e.i; st.msg = ""; paint(); return Promise.resolve(); }
     if (tab === "crs" && e.kind !== "hold") { st.msg = "A CR confirm cannot be undone here. Change it with Edit in Curate."; paint(); return Promise.resolve(); }
     var a = adapterFor(tab), r = e.row, rk = rowKey(tab, r);
+    var via = { course_id: assistKey(tab, r), field: "assist_via" };
+    var back = e.kind !== "hold" && a.undo ? a.undo(r, e.kind, e.plan) : null;
     var keys = e.kind === "hold" ? [{ course_id: a.holdKey ? a.holdKey(r) : a.key(r), field: "list_hold" }]
-      : [{ course_id: a.key(r), field: "canonical_subj4" }, { course_id: assistKey(tab, r), field: "assist_via" }];
+      : back ? (back.take || []).concat(via) : [{ course_id: a.key(r), field: "canonical_subj4" }, via];
     st.busy = true; paint();
-    return saver().take(keys).then(function (res) {
+    var job = back && back.put ? saver().put(back.put).then(function (res) { if (res.ok) saver().take([via]); return res; }) : saver().take(keys);
+    return job.then(function (res) {
       st.busy = false;
       if (!res.ok) { st.msg = refusalText(res); paint(); return; }
       st.log.pop();
       /* The save cleared a hold (withHoldCleared), so Undo files that hold again under this person. */
       if (e.kind !== "hold" && e.before && e.before.held) saver().put([saver().holdRow(a.holdKey ? a.holdKey(r) : a.key(r), e.before.held)]);
-      if (e.before) { r.code = e.before.code; r.primary = e.before.primary; r.statusRaw = e.before.statusRaw;
+      if (e.before) { r.code = e.before.code; r.primary = e.before.primary; r.statusRaw = e.before.statusRaw; if (e.before.queues) r.queues = e.before.queues;
         if (e.before.curated) state.curated[rk] = e.before.curated; else delete state.curated[rk];
         if (e.before.held) state.held[rk] = e.before.held; else delete state.held[rk]; }
       else { delete state.curated[rk]; delete state.held[rk]; }
@@ -2471,7 +2696,7 @@
     var n = st.members.length, sig = assistSignal(tab);
     body.appendChild(el("p", { class: "ccl-cap", text: n + " like item" + (n === 1 ? "" : "s") + ", grouped by shared words and " + sig.label + "." }));
     if (st.msg) body.appendChild(el("p", { class: "ccl-cap", role: "status", text: st.msg }));
-    body.appendChild(el("p", { class: "ccl-cap", text: "This list does not save from the page yet. Copy the prompt and work the group with the area bot." }));
+    body.appendChild(el("p", { class: "ccl-cap", text: ADAPTERS[tab] ? "These titles are already in the reference, so this round saves nothing. Copy the prompt and work the group with the area bot." : "This list does not save from the page yet. Copy the prompt and work the group with the area bot." }));
     var said = el("p", { class: "ccl-cap", role: "status" }), pre = el("pre", { class: "ccl-cap ccl-prompt" });
     var cp = el("button", { type: "button", class: "ccl-act", text: "Copy prompt" });
     cp.addEventListener("click", function () { copyAssist(tab, pre, said); });
@@ -2515,10 +2740,10 @@
       undoLast.addEventListener("click", function () { assistUndo(tab); });
       round.appendChild(undoLast);
     } else if (st.rest) {
-      var rest = st.members.slice(st.i).filter(function (m) { return !a.confirm(m.item).error; });
-      round.appendChild(el("p", { text: "Accept the rest: these " + rest.length + " values save as they stand." }));
+      var rest = st.members.slice(st.i).filter(function (m) { return bulkOk(a, m.item); });
+      round.appendChild(el("p", { text: a.asideLabel ? "Accept the rest: these " + rest.length + " take their proposed titles." : "Accept the rest: these " + rest.length + " values save as they stand." }));
       var ul = el("ul", { class: "ccl-cap" });
-      rest.forEach(function (m) { ul.appendChild(el("li", { text: esc(m.item.title) + (tab === "subjects" ? " · " + esc(m.item.code) : "") })); });
+      rest.forEach(function (m) { ul.appendChild(el("li", { text: esc(m.item.title) + (tab === "subjects" ? " · " + esc(m.item.code) : (m.item.pending ? " becomes " + m.item.pending.proposed : "")) })); });
       round.appendChild(ul);
       var go = el("button", { type: "button", class: "ccl-act", text: "Save these " + rest.length });
       if (!rest.length || st.busy || !signed) go.disabled = true;
@@ -2530,14 +2755,20 @@
       var m = st.members[st.i], r = m.item;
       round.appendChild(el("div", { class: "ccl-src", text: "Item " + (st.i + 1) + " of " + n + (st.i === 0 ? ", the item you started from" : "") }));
       round.appendChild(el("div", { text: esc(r.title) + (tab === "subjects" && esc(r.code) ? " · " + esc(r.code) : "") }));
+      if (r.pending) waitingLines(r).forEach(function (x) { round.appendChild(x); });
       round.appendChild(bar100(m.score));
       if (st.editing) {
         var input = el("input", { class: "ccl-find", value: st.draft, "aria-label": a.editLabel });
         input.addEventListener("input", function () { st.draft = input.value; });
-        input.addEventListener("keydown", function (ev) { if (ev.key === "Enter") assistAct(tab, "change", st.draft); });
+        input.addEventListener("keydown", function (ev) { if (ev.key === "Enter") assistAct(tab, "change", st.draft, a.secondLabel ? st.draft2 : null); });
         round.appendChild(input);
+        if (a.secondLabel) {
+          var in2 = el("input", { class: "ccl-find", value: st.draft2, "aria-label": a.secondLabel });
+          in2.addEventListener("input", function () { st.draft2 = in2.value; });
+          round.appendChild(in2);
+        }
         var sv = el("button", { type: "button", class: "ccl-act", text: "Save" });
-        sv.addEventListener("click", function () { assistAct(tab, "change", st.draft); });
+        sv.addEventListener("click", function () { assistAct(tab, "change", st.draft, a.secondLabel ? st.draft2 : null); });
         var cn = el("button", { type: "button", class: "ccl-word", text: "Cancel" });
         cn.addEventListener("click", function () { st.editing = false; paint(); });
         round.appendChild(sv); round.appendChild(cn);
@@ -2551,7 +2782,8 @@
         }
         var busy = st.busy || !signed;
         btn("Accept", "a", function () { assistAct(tab, "accept"); }, busy || !!a.confirm(r).error, "ccl-act");
-        btn("Change", "c", function () { st.editing = true; st.draft = a.editValue(r); paint(); }, busy);
+        btn("Change", "c", function () { st.editing = true; st.draft = a.editValue(r); st.draft2 = a.secondValue ? a.secondValue(r) : ""; paint(); }, busy);
+        if (a.asideLabel) btn(a.asideLabel, "k", function () { assistAct(tab, "aside"); }, busy || !!a.aside(r).error);
         btn("Skip", "s", function () { assistAct(tab, "skip"); }, st.busy);
         btn("Hold", "h", function () {
           var note = typeof window.prompt === "function" ? window.prompt("Why hold it? (optional)", "") : "";
@@ -2561,13 +2793,13 @@
         btn("Undo", "u", function () { assistUndo(tab); }, st.busy || !st.log.length);
         if (n - st.i > 1) btn("Accept the rest", "r", function () { st.rest = true; paint(); }, busy);
         round.appendChild(acts);
-        round.appendChild(el("p", { class: "ccl-cap", text: "Keys: a Accept, c Change, s Skip, h Hold, u Undo, r Accept the rest." }));
+        round.appendChild(el("p", { class: "ccl-cap", text: "Keys: a Accept, c Change, " + (a.asideLabel ? "k Keep, " : "") + "s Skip, h Hold, u Undo, r Accept the rest." }));
       }
     }
     if (st.msg) round.appendChild(el("p", { class: "ccl-cap", role: "status", text: st.msg }));
     round.addEventListener("keydown", function (ev) {
       if (ev.target && /^(INPUT|TEXTAREA)$/.test(ev.target.tagName)) return;
-      var k = (ev.key || "").toLowerCase(), want = { a: "Accept", c: "Change", s: "Skip", h: "Hold", u: "Undo", r: "Accept the rest" }[k];
+      var k = (ev.key || "").toLowerCase(), want = { a: "Accept", c: "Change", s: "Skip", h: "Hold", u: "Undo", r: "Accept the rest", k: a.asideLabel }[k];
       if (!want) return;
       var b = Array.prototype.filter.call(round.querySelectorAll("button"), function (x) { return x.textContent === want && !x.disabled; })[0];
       if (b) { ev.preventDefault(); b.click(); }
@@ -2611,7 +2843,7 @@
       var batch = queue.slice(0, 10);
       var A = adapterFor(tab);
       if (state.assist && state.assist.tab === tab && (A || !ADAPTERS[tab])) {
-        if (A) assistPanel(tab, body); else assistReadOnly(tab, body);
+        if (A && !state.assist.readOnly) assistPanel(tab, body); else assistReadOnly(tab, body);
         aside.appendChild(body);
         return aside;
       }
@@ -2700,7 +2932,7 @@
        Curate first). It shows where a Curate card would show it: signed in on a tab that saves, always on a
        read-only one; the press opens Curate on the round, so the save guard and Copy prompt stand as they are. */
     var dA = adapterFor(tab), dKey = rowKey(tab, selected);
-    if (!meta.readOnly && (dA ? saver().standing() === "signed_in" : !ADAPTERS[tab]) &&
+    if (!meta.readOnly && (dA && savesRow(tab, selected) ? saver().standing() === "signed_in" : dA || !ADAPTERS[tab]) &&
         queue.some(function (r) { return rowKey(tab, r) === dKey; })) {
       var dTop = el("div", { class: "ccl-card-top ccl-side-assist" });
       var dAi = el("button", { type: "button", class: "ccl-assist", text: "AI Assist" });
@@ -2731,13 +2963,14 @@
     if (tab === "subjects" && selected.note) addItem("Note", selected.note);
     if (selected.secondary) addItem("Secondary subjects", selected.secondary);
     if (selected.ase) addItem("Credit at each college", "", aseBlock(selected));
-    else if (!meta.readOnly) narrativeBlocks(selected).forEach(function (n) { body2.appendChild(n); });
+    else if (!meta.readOnly && !selected.pending) narrativeBlocks(selected).forEach(function (n) { body2.appendChild(n); });
     (selected.fields || []).forEach(function (f) {
       if (f.label === "Reviewed by" || /email/i.test(f.label)) return;
       addItem(f.label, f.value);
     });
     addItem("Official list", meta.canonical);
-    addItem("Source", selected.ase ? "kb/exhibits_related.json, the credential reference's titles" : meta.source);
+    addItem("Source", selected.ase ? "kb/exhibits_related.json, the credential reference's titles" :
+      selected.pending ? (selected.pending.kind === "look" ? "kb/exhibits_sweep.json" : "kb/exhibits_review.json") : meta.source);
     addItem("What depends on this list", meta.relies);
     if (selected.basis && selected.basis.length) {
       var bnode = el("div");
@@ -2785,6 +3018,10 @@
     if (!state.subjCodes && FILTERS[state.tab]) loadSubjects().catch(function () { return null; });
     var bag = bagFor(state.tab);
     if (!bag.ready || changed) return loadTab(state.tab, false).then(openWords).then(function () { paint(); prefetchCounts(); return true; });
+    /* Back on a list whose nightly files hold waiting titles: read the saves again, so a title decided meanwhile, here
+       or by someone else, is not offered twice. */
+    var A = adapterFor(state.tab), at = state.tab;
+    if (A && A.settle) applyLive(at, bag.rows).then(function () { if (state.host && state.tab === at) paint(); });
     return openWords().then(function () { paint(); prefetchCounts(); return true; });
   }
 
