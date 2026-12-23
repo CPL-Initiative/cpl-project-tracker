@@ -1432,6 +1432,199 @@
    "who": "Sam",
    "words": "Go as proposed",
    "source": "Sam, in session S865, splits round 4 (items 75 to 79), approved as proposed"
+  },
+  {
+   "mid": "JOUR M1095",
+   "title": "3D Animation: Introduction to Virtual Reality",
+   "ruling": "split",
+   "to": [
+    "Journalism",
+    "Multimedia"
+   ],
+   "parts": [
+    {
+     "subject": "Journalism",
+     "keeps_number": true,
+     "courses": [
+      "Fullerton JOUR 230 F"
+     ]
+    },
+    {
+     "subject": "Multimedia",
+     "keeps_number": false,
+     "courses": [
+      "Santa Rosa APTE 168"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:43:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, splits round 5 (items 80 to 84), approved as proposed"
+  },
+  {
+   "mid": "IDST M9324",
+   "title": "Advanced Instrumental Music",
+   "ruling": "split",
+   "to": [
+    "Developmental Disabilities: Disabled Students Programs and Services",
+    "Music"
+   ],
+   "parts": [
+    {
+     "subject": "Developmental Disabilities: Disabled Students Programs and Services",
+     "keeps_number": true,
+     "courses": [
+      "Coastline SPED C025N"
+     ]
+    },
+    {
+     "subject": "Music",
+     "keeps_number": false,
+     "courses": [
+      "Bakersfield MUSC B60NC"
+     ],
+     "secondary": [
+      "Commercial Music"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:43:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, splits round 5 (items 80 to 84), approved as proposed"
+  },
+  {
+   "mid": "AUTO M1206",
+   "title": "Occupational Safety and Health",
+   "ruling": "split",
+   "to": [
+    "Industrial Safety",
+    "Dental Technology"
+   ],
+   "parts": [
+    {
+     "subject": "Industrial Safety",
+     "keeps_number": true,
+     "courses": [
+      "Fresno City AT 21",
+      "San Diego City LABR 123A"
+     ]
+    },
+    {
+     "subject": "Dental Technology",
+     "keeps_number": false,
+     "courses": [
+      "Santa Rosa DE 51"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:43:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, splits round 5 (items 80 to 84), approved as proposed"
+  },
+  {
+   "mid": "CNSM M1087",
+   "title": "Advanced Compressor and Motor Theory",
+   "ruling": "split",
+   "to": [
+    "Air Conditioning, Refrigeration, Heating",
+    "Industrial Maintenance"
+   ],
+   "parts": [
+    {
+     "subject": "Air Conditioning, Refrigeration, Heating",
+     "keeps_number": true,
+     "courses": [
+      "American River HVACR 154"
+     ]
+    },
+    {
+     "subject": "Industrial Maintenance",
+     "keeps_number": false,
+     "courses": [
+      "Santiago Canyon AMW 39"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:43:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, splits round 5 (items 80 to 84), approved as proposed"
+  },
+  {
+   "mid": "INDT M1014",
+   "title": "Advanced Hydraulics",
+   "ruling": "split",
+   "to": [
+    "Industrial Technology",
+    "Heavy Duty Equipment Mechanics",
+    "Aeronautics",
+    "Diesel Mechanics",
+    "Agricultural Engineering",
+    "Automotive Technology"
+   ],
+   "parts": [
+    {
+     "subject": "Industrial Technology",
+     "keeps_number": true,
+     "courses": [
+      "College of the Sequoias ITEC 224",
+      "Ventura AIT V03"
+     ],
+     "secondary": [
+      "Fluid Mechanics Technology"
+     ]
+    },
+    {
+     "subject": "Heavy Duty Equipment Mechanics",
+     "keeps_number": false,
+     "courses": [
+      "Santiago Canyon AOE 34",
+      "Rio Hondo OENG 54"
+     ]
+    },
+    {
+     "subject": "Aeronautics",
+     "keeps_number": false,
+     "courses": [
+      "Orange Coast AMT A163",
+      "Mt. San Antonio AIRM 92A",
+      "City College of San Francisco AIRC 107"
+     ]
+    },
+    {
+     "subject": "Diesel Mechanics",
+     "keeps_number": false,
+     "courses": [
+      "Shasta DIES 49"
+     ]
+    },
+    {
+     "subject": "Agricultural Engineering",
+     "keeps_number": false,
+     "courses": [
+      "Modesto AGM 262"
+     ]
+    },
+    {
+     "subject": "Automotive Technology",
+     "keeps_number": false,
+     "courses": [
+      "Cerritos AUTO 105"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:43:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, splits round 5 (items 80 to 84), approved as proposed"
   }
  ]
 }
