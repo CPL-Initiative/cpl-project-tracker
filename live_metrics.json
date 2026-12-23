@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-23T17:37:53.574Z",
+  "scraped_at": "2026-12-23T19:44:13.154Z",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "college_count": 116,
@@ -169,8 +169,8 @@
         {
           "college": "San Diego Miramar College",
           "students": 3659,
-          "units": 13320.699999999995,
-          "avgUnits": 3.6405301995080612,
+          "units": 13320.699999999992,
+          "avgUnits": 3.64053019950806,
           "transcriptionRate": 47.3,
           "avgTranscribed": 1.7225198141568738,
           "criteriaMetCount": 3,
@@ -698,17 +698,17 @@
         },
         {
           "college": "Ventura College",
-          "students": 207,
-          "units": 1056,
-          "avgUnits": 5.101449275362318,
+          "students": 208,
+          "units": 1061,
+          "avgUnits": 5.100961538461538,
           "transcriptionRate": 0,
           "avgTranscribed": 0,
           "criteriaMetCount": 1,
-          "militaryStudents": 207,
+          "militaryStudents": 208,
           "nonMilitaryStudents": 0,
           "apprenticeStudents": 0,
-          "savings": 1826880,
-          "yearImpact": 6406752,
+          "savings": 1835530,
+          "yearImpact": 6437087,
           "transcribedUnits": 0
         },
         {
@@ -1118,13 +1118,13 @@
         },
         {
           "college": "Monterey Peninsula College",
-          "students": 241,
+          "students": 254,
           "units": 4,
-          "avgUnits": 0.016597510373443983,
+          "avgUnits": 0.015748031496062992,
           "transcriptionRate": 0,
           "avgTranscribed": 0,
           "criteriaMetCount": 0,
-          "militaryStudents": 241,
+          "militaryStudents": 254,
           "nonMilitaryStudents": 0,
           "apprenticeStudents": 0,
           "savings": 6920,
@@ -1772,11 +1772,11 @@
   "metrics": [
     {
       "title": "STUDENTS SERVED",
-      "value": "64,771",
+      "value": "64,785",
       "breakdowns": [
         {
           "label": "Military",
-          "value": "35,549"
+          "value": "35,563"
         },
         {
           "label": "Workforce/Other",
@@ -1892,15 +1892,15 @@
     }
   ],
   "raw": {
-    "Students": 64771,
-    "Units": 316242.4,
+    "Students": 64785,
+    "Units": 316247.4,
     "TranscribedUnits": 153922.65,
-    "Savings": 485149157.75,
-    "YearImpact": 1980529700.6499999,
-    "MilitaryStudents": 35549,
+    "Savings": 485157807.75,
+    "YearImpact": 1980560035.6499999,
+    "MilitaryStudents": 35563,
     "NonMilitaryStudents": 29355,
     "AprenticeStudents": 992,
-    "AverageUnits": 4.882469006191043,
-    "TranscribedAverage": 2.376413055225332
+    "AverageUnits": 4.881491085899514,
+    "TranscribedAverage": 2.375899513776337
   }
 }

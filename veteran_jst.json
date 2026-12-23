@@ -1,11 +1,11 @@
 {
-  "scraped_at": "2026-12-23T17:37:53.901032+00:00",
+  "scraped_at": "2026-12-23T19:44:13.452781+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 35549,
+    "jst": 35563,
     "star_colleges": 92
   },
   "computed_star_colleges": 93,
@@ -252,7 +252,7 @@
     },
     "Ventura College": {
       "vets": 238,
-      "jst": 207,
+      "jst": 208,
       "star": true
     },
     "Las Positas College": {
@@ -477,7 +477,7 @@
     },
     "Monterey Peninsula College": {
       "vets": 269,
-      "jst": 241,
+      "jst": 254,
       "star": true
     },
     "Contra Costa College": {
