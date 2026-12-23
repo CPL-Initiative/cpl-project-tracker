@@ -53,6 +53,10 @@ Spend: not available; 2026-12-23T16:55Z to 2026-12-23T18:15Z.
    a drag or two clicks makes a line, a press on a faint line accepts it, Undo removes it, and one Save writes them all.
    Hover shows title, units, college and description. Dragging one common course into another asks which one stays (a
    C-ID or CCN course always does) and waits for the re-mint, since it changes an identity (Rule 7).
+   **Build it from the Details panel** (Sam: *"There's a sidebar now that shows related courses, so maybe could work
+   with that"*). For one common course the panel already lists both columns, one above the other: *Stand-alone courses in
+   orbit* with Move here (`orbitsOf`), and *Similar courses* by title (`similarTo`, common courses only). The mockup lays
+   those two lists side by side, opened by a word in that panel.
    Material, measured: 31,465 of 33,377 stand-alone courses already carry a nearest common course in
    `prototype/ccr_universe.json` (9,277 common courses; `o` the match, `q` its score). `KINE M1750` Swimming -
    Intermediate is a good example. `kb/coci_closest_mid.json` holds the first three matches for 1,860 courses with no
