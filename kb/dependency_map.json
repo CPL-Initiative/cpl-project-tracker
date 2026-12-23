@@ -4,9 +4,9 @@
   "supabase_tables": 538,
   "rpcs": 74,
   "edge_functions": 16,
-  "file_datasets": 1815,
+  "file_datasets": 1817,
   "external_services": 216,
-  "consumers": 877,
+  "consumers": 878,
   "workflows": 87,
   "data_js_files": 73,
   "tabs": 40
@@ -1119,7 +1119,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 4251
+     "line": 4314
     },
     {
      "id": "module:commons_subjects.js",
@@ -1386,7 +1386,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1882
+     "line": 1897
     },
     {
      "id": "module:admin.js",
@@ -2170,7 +2170,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2543
+     "line": 2558
     }
    ],
    "main_committers": []
@@ -2189,7 +2189,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 132
+     "line": 133
     },
     {
      "id": "module:scripts/funding_map_row_landing.js",
@@ -2877,7 +2877,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1447
+     "line": 1462
     }
    ],
    "main_committers": []
@@ -2896,7 +2896,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1792
+     "line": 1807
     },
     {
      "id": "module:college_briefing.js",
@@ -3714,7 +3714,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1893
+     "line": 1908
     },
     {
      "id": "module:dashboard_filters.js",
@@ -5037,7 +5037,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1841
+     "line": 1856
     },
     {
      "id": "module:cip_crosswalk.js",
@@ -5209,7 +5209,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2207
+     "line": 2222
     }
    ],
    "main_committers": []
@@ -6277,7 +6277,7 @@
      "kind": "page",
      "direction": "read",
      "how": "inline",
-     "line": 463
+     "line": 473
     }
    ],
    "served": false,
@@ -6774,7 +6774,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 2091
+     "line": 2106
     },
     {
      "id": "module:admin.js",
@@ -7798,7 +7798,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2308,
+     "line": 2326,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -8089,7 +8089,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2684
+     "line": 2700
     }
    ],
    "served": true,
@@ -8324,7 +8324,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2482
+     "line": 2497
     },
     {
      "id": "module:college_briefing.js",
@@ -8537,7 +8537,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 1507
+     "line": 1522
     },
     {
      "id": "module:cpl_funding.js",
@@ -26102,6 +26102,26 @@
    "served": true,
    "main_committers": []
   },
+  "file:kb/reference/misfile_held.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_build_misfile_held.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 27
+    },
+    {
+     "id": "script:kb/_build_misfile_held.py",
+     "kind": "script",
+     "direction": "write",
+     "how": "literal",
+     "line": 27
+    }
+   ],
+   "served": true,
+   "main_committers": []
+  },
   "file:kb/reference/moc_crosswalk.json": {
    "consumers": [
     {
@@ -27196,6 +27216,13 @@
   "file:kb/remint_dryrun/s861_misfile_recommendations.json": {
    "consumers": [
     {
+     "id": "script:kb/_build_misfile_held.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 26
+    },
+    {
      "id": "script:kb/_misfile_ready_dryrun.py",
      "kind": "script",
      "direction": "read",
@@ -28207,6 +28234,13 @@
      "direction": "read",
      "how": "literal",
      "line": 53
+    },
+    {
+     "id": "script:kb/_build_misfile_held.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 29
     },
     {
      "id": "script:kb/_build_subject_courses.py",
@@ -33682,7 +33716,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 175
+     "line": 176
     }
    ],
    "served": false,
@@ -34153,7 +34187,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 749
+     "line": 759
     },
     {
      "id": "page:library/cable-splicer-cpl-opportunities-mwmo31a1/index.html",
@@ -39210,6 +39244,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/program_keep_better_later_work_s865_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/program_keep_better_plural_s741_test.py": {
    "consumers": [
     {
@@ -43917,6 +43964,13 @@
      "direction": "read",
      "how": "literal",
      "line": 40
+    },
+    {
+     "id": "script:kb/_build_misfile_held.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 28
     },
     {
      "id": "script:kb/_build_not_applicable.py",
@@ -58218,7 +58272,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3873
+     "line": 3936
     },
     {
      "id": "script:kb/_sync_map_custom_reports.py",
@@ -72934,7 +72988,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1626
+     "line": 1628
     },
     {
      "id": "module:commons_save.js",
@@ -100702,6 +100756,7 @@
     "tests/reader_page_checks_test.py",
     "tests/reader_page_checks_recall_test.py",
     "tests/program_reread_keep_better_test.py",
+    "tests/program_keep_better_later_work_s865_test.py",
     "tests/harvest_no_closed_list_diagnosis_test.py",
     "tests/program_course_file_sample_compare_test.py",
     "tests/harvest_ncl_lookup_census_test.py",
@@ -102124,11 +102179,6 @@
   "map",
   "news",
   "nudges",
-  "prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v10.mp4",
-  "prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v11.mp4",
-  "prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v12.mp4",
-  "prototype/funding_video/20260930_CPL_Funding_in_Motion_Scenario_2_Narrated_Draft_3.mp4",
-  "prototype/funding_video/20260930_CPL_Funding_in_Motion_Scenario_2_Narrated_Draft_4.mp4",
   "prototype/noncredit_video/20261005_Noncredit_Summit_in_Motion_Narrated_v1.mp4",
   "prototype/noncredit_video/20261005_Noncredit_Summit_in_Motion_v1.mp4",
   "reflections",
