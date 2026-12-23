@@ -21,17 +21,12 @@
   "split": 92
  },
  "on_the_bar": 168,
- "outlines_not_in_pairs": 6,
- "mids_with_outlines_not_in_pairs": 6,
- "ready_with_outlines_not_in_pairs": 1,
+ "outlines_not_in_pairs": 1,
+ "mids_with_outlines_not_in_pairs": 1,
+ "ready_with_outlines_not_in_pairs": 0,
  "needs_text_bar_only_with_unpaired": 0,
  "not_in_pairs_by_mid": {
-  "BIOL M1122": 1,
-  "CHIN M1012": 1,
-  "ETHS M1080": 1,
-  "PORT M1001": 1,
-  "PORT M1003": 1,
-  "THTR M1052": 1
+  "BIOL M1122": 1
  },
  "split_pending": [],
  "ready_ids": [
