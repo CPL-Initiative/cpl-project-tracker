@@ -623,7 +623,7 @@
     "seal_blue_fallback.test.js": 7,
     "served_out_files.test.js": 5,
     "service_caller_check.test.js": 30,
-    "session_one_refresher.test.js": 37,
+    "session_one_refresher.test.js": 34,
     "shard.test.js": 14,
     "share_credential_catalog.test.js": 11,
     "share_public_funding.test.js": 12,
