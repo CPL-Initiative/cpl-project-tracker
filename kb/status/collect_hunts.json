@@ -2625,7 +2625,7 @@
           "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532); first seen in course outcomes reread 47078468453 (#4111)",
           "reason": "Wave 1 of the COR collection (2026-12-05) still finds 20 of its 31 Foothill remainder outlines answering 404; the first reread (47078468453, 2026-12-03) found 20 of 1,253. Several are DANC or APSM courses, which may be retired. Each becomes an outline_reread row when its page is found.",
           "owner": "The CPL queue (nightly)",
-          "recheck_on": "2026-12-23"
+          "recheck_on": "2026-12-26"
         }
       ]
     },
@@ -3791,7 +3791,7 @@
           "source": "Course outcomes read 47279910629 (lbcc-public.courseleaf.com/courses/, four slices), loaded by run 47296008734",
           "reason": "25 of 1,381 course pages answer 404; 1,356 answer 200. The load (2,588 rows) skipped 34 pages with no outcomes to file: these 25 and 9 pages that print none. 8 of the 25 are HSET courses and 7 carry a common course number (ANTHC 1001, BIOLC 1001, SOCIC 1000 and their H and L forms), which the public site may print at another address. Each becomes an outline reread when its page is found.",
           "owner": "The CPL queue (nightly)",
-          "recheck_on": "2026-12-23"
+          "recheck_on": "2026-12-30"
         },
         {
           "key": "hunt-courses-lbcc-cor-w1-empty-pages",
@@ -7974,7 +7974,7 @@
         "CINE 122, CINE 124 and WKPR600 fold two versions each, so 1,445 courses file as 1,442 rows"
       ],
       "found_on": "2026-12-05",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2026-12-26",
       "owner": "The CPL queue (nightly)",
       "frees": {
         "n": 2,
@@ -7988,7 +7988,7 @@
       ],
       "pillar": "Collect",
       "from": "S776n night run, the 08:12Z firing, 2026-12-07 (first filed 2026-12-05)",
-      "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing): no run sent. The UTC day's outline slots were used by S841 (Merced's guest read 50444419293, Napa Valley's index 50453950194 and read 50456744835), and Glendale's full guest read is the first outline run of Dec 20 UTC and Coalinga's of Dec 21. Outcome not recorded. The two courses need the reader to file the unread course's code first (a build item), then one new-only guest read of sccollege.elumenapp.com; the first slot after the Coast district's (Dec 23 UTC)."
+      "recheck_note": "S866n, 2026-12-23 (the 08:12Z firing): no run sent. The UTC day's outline runs were used at 06:12Z (Orange Coast's reread, Palomar's index) and Golden West holds Dec 24's read. Outcome not recorded. Still owed first: the guest reader files the unread course's code (a build item), then one new-only guest read."
     },
     {
       "area": "programs",
@@ -8509,7 +8509,7 @@
         "DRAMA 129 (THTR M1176)"
       ],
       "from": "kb/status/outline_hunt.json",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2026-12-26",
       "owner": "The CPL curator's lightning round",
       "pillar": "Collect",
       "actions": [
@@ -8525,7 +8525,7 @@
           "source": "Course outcomes read 49486489981 (2026-12-15, new-only, catalog DVC2026-2027Catalog on dvc.elumenapp.com; kb/course_outcomes/dvc/read_49486489981_p1of1.json) beside the November read 44252382792",
           "reason": "39 of the 61 courses Diablo Valley's new-only reread asked for answered HTTP 200 with an empty page (0 characters), so the reader had nothing to parse and the load skipped each with its reason. The ones the November read also asked for (BIOSC 101, ECON 220 and PLUMB 114 among them) were empty then too. 20 are BIOSC courses and 5 are PLUMB. Whether the 2026-27 catalog lists these courses under another code, or no longer lists them, is not recorded: the college's loaded program records still name them. It leaves when each course's page is found at another address and read, or the catalog's course list shows the course is gone.",
           "owner": "COBI (Courses)",
-          "recheck_on": "2026-12-23"
+          "recheck_on": "2026-12-26"
         }
       ],
       "examples_note": "one item"
