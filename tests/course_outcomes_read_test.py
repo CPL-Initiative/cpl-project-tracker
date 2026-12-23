@@ -85,6 +85,36 @@ def _():
     assert not {"BIO 32L", "SC 11L"} - {c["code"] for c in courses} or {"BIO 32L", "SC 11L"} <= {c["code"] for c in left}, left[:5]
 
 
+@check("GUARD: a read of an index that carries two-part subjects asks for F SC 106 and O H 50, and a filed index asks "
+       "for SC 106 as it did (S866n, #5341)")
+def _():
+    im = reader.index_mod
+    subs = im.two_part_subjects(["city_of_san_francisco"])
+    rep = lambda i: ["https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/%d?entityType=Course&reportId=28" % i]
+    entries = {"F SC 106": [{"course_id": 12602, "title": "Fire Safety Director", "reports": rep(12602)}],
+               "O H 50": [{"course_id": 2, "title": "Introduction to Horticulture", "reports": rep(2)}],
+               "SC 106": [{"course_id": 9, "title": "A cut key", "reports": rep(9)}]}
+    marked = {"url": "https://ccsf.curricunet.com/", im.DECIMAL_MARK: True, im.TWO_PART_MARK: subs, "index": entries}
+    asked = {c["code"] for c in reader.wanted_courses(marked, ["city_of_san_francisco"])}
+    assert {"F SC 106", "O H 50"} <= asked and "SC 106" not in asked, sorted(asked)
+    assert reader.folded_unread(marked, ["city_of_san_francisco"]) == []
+    filed = {"url": "https://ccsf.curricunet.com/", im.DECIMAL_MARK: True, "index": entries}
+    asked = {c["code"] for c in reader.wanted_courses(filed, ["city_of_san_francisco"])}
+    assert asked == {"SC 106"}, sorted(asked)
+    # write_index stores the list it keyed with, and nothing for a college with none.
+    import tempfile
+    rows = [{"CourseId": 12602, "SubjectCode": "F SC", "CourseNumber": "106", "StatusTitle": "Active", "Title": "t"}]
+    keep, im.OUT_DIR = im.OUT_DIR, tempfile.mkdtemp()
+    try:
+        for s_, want in ((tuple(subs), list(subs)), ((), None)):
+            im.write_index("https://ccsf.curricunet.com/", {"rows": list(rows)}, {"x": ["F SC 106"]}, 1, subjects=s_)
+            out = json.load(open(os.path.join(im.OUT_DIR, "index_%s.json" % os.environ.get("GITHUB_RUN_ID", "local"))))
+            assert out.get(im.TWO_PART_MARK) == want, out.get(im.TWO_PART_MARK)
+            assert sorted(out["index"]) == (["F SC 106"] if want else ["SC 106"]), sorted(out["index"])
+    finally:
+        im.OUT_DIR = keep
+
+
 @check("GUARD: a new-only part past the asked courses files an empty slice marked complete, so the run reads as filed "
        "whole (COBIx on #4770)")
 def _():

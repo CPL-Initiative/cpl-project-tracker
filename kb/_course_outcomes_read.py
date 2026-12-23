@@ -770,7 +770,8 @@ def shared_code_unread(index: dict, slugs: list[str]) -> list[dict]:
     if not pats:
         return []
     out = []
-    for slug, codes in index_mod.record_codes(slugs, index_mod.index_decimals(index)).items():
+    for slug, codes in index_mod.record_codes(slugs, index_mod.index_decimals(index),
+                                                index_mod.index_subjects(index)).items():
         for code in sorted(set(codes)):
             entries = [e for e in index["index"].get(code) or [] if e.get("reports")]
             if entries and not any(re.search(pats.get(slug) or r"(?!)", e.get("proposal_type") or "")
@@ -836,14 +837,14 @@ def wanted_courses(index: dict, slugs: list[str]) -> list[dict]:
     colleges (by slug) whose records name it; on a shared-code host, once per college (shared_code_rows)."""
     by_code: dict[str, list[str]] = {}
     dec = index_mod.index_decimals(index)  # an index filed before S853 holds folded keys: key its records the same
-    for slug, codes in index_mod.record_codes(slugs, dec).items():
+    for slug, codes in index_mod.record_codes(slugs, dec, index_mod.index_subjects(index)).items():
         # A record's code under the index's key: on Sierra's host AAD 28 reads AAD 0028 (index_key, S791), once a slug.
         for c in sorted({index_mod.index_key(x, index.get("index") or {}, index.get("url")) for x in codes}):
             by_code.setdefault(c, []).append(slug)
     pats = SHARED_CODE_HOSTS.get(urllib.parse.urlparse(index.get("url") or "").netloc.lower())
     if pats:
         return shared_code_rows(index, by_code, pats)
-    suffixes = index_mod.record_code_suffixes(slugs, dec)
+    suffixes = index_mod.record_code_suffixes(slugs, dec, index_mod.index_subjects(index))
     out = []
     for code in sorted(by_code):
         entries = index["index"].get(code) or []
@@ -866,9 +867,9 @@ def folded_unread(index: dict, slugs: list[str]) -> list[dict]:
     if SHARED_CODE_HOSTS.get(urllib.parse.urlparse(index.get("url") or "").netloc.lower()):
         return []
     dec = index_mod.index_decimals(index)
-    suffixes = index_mod.record_code_suffixes(slugs, dec)
+    suffixes = index_mod.record_code_suffixes(slugs, dec, index_mod.index_subjects(index))
     out = []
-    for slug, codes in index_mod.record_codes(slugs, dec).items():
+    for slug, codes in index_mod.record_codes(slugs, dec, index_mod.index_subjects(index)).items():
         for code in sorted({index_mod.index_key(x, index.get("index") or {}, index.get("url")) for x in codes}):
             entries = [e for e in (index.get("index") or {}).get(code) or [] if e.get("reports")]
             if not entries:

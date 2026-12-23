@@ -7,6 +7,7 @@ them, and the courses the loaded records name for the three RCCD colleges. Pure
 stdlib; run from the repo root.
 """
 import importlib.util
+import json
 import os
 import sys
 
@@ -395,6 +396,41 @@ vv_old = idx.record_codes(["victor_valley"], False)["victor_valley"]
 check("11 Victor Valley's records name AUTO 79.1 as its own code, and folded they read as the filed index keys them",
       "AUTO 79.1" in vv and "AUTO 79" in vv and "AUTO 79.1" not in vv_old and len(vv) > len(vv_old),
       (len(vv), len(vv_old)))
+
+# S866n: a subject of two letter runs keys whole for a listed college (City College of San Francisco's F SC 106 was
+# live as SC 106, and O H 50 was never keyed), and nothing changes without the list.
+subs = tuple(idx.two_part_subjects(["city_of_san_francisco"]))
+check("12 the listed college's records give its two-part subjects, and no other college gives any",
+      subs == ("F SC", "O H", "P SC", "PE A", "R E", "R F", "TH A")
+      and idx.two_part_subjects(["palomar", "los_angeles_city", "santa_monica", "foothill"]) == [], subs)
+check("12 norm_code keeps a listed two-part subject, and reads as before without the list",
+      [idx.norm_code(t, True, subs) for t in ("F SC 106", "P SC 11L", "O H 50", "TH A 30", "R E 181", "f  sc-17")]
+      == ["F SC 106", "P SC 11L", "O H 50", "TH A 30", "R E 181", "F SC 17"]
+      and [idx.norm_code(t) for t in ("F SC 106", "P SC 11L", "O H 50")] == ["SC 106", "SC 11L", None])
+check("12 the list moves no other code: a common-numbered code, a longer subject and the first code printed stand",
+      [idx.norm_code(t, True, subs) for t in ("ARTH C1100", "PE A100", "MATH A 30", "ENGL 1A", "AUTO 79.1",
+                                              "CHEM 101A or F SC 17", "F SC 17 or CHEM 101A")]
+      == ["ARTH C1100", "PE A100", None, "ENGL 1A", "AUTO 79.1", "CHEM 101A", "F SC 17"]
+      and idx.code_suffix("F SC 106-1", True, subs) == "1" and idx.code_suffix("O H 50", True, subs) == "")
+sf_old = set(idx.record_codes(["city_of_san_francisco"])["city_of_san_francisco"])
+sf_new = set(idx.record_codes(["city_of_san_francisco"], True, subs)["city_of_san_francisco"])
+check("12 City College of San Francisco's records: each cut code becomes its full code, and the rest are new keys",
+      sf_old - sf_new and all(c.startswith("SC ") for c in sf_old - sf_new)
+      and {c.split(" ", 1)[1] for c in sf_old - sf_new}
+      == {c.rsplit(" ", 1)[1] for c in sf_new - sf_old if c.startswith(("F SC ", "P SC "))}
+      and all(c.rsplit(" ", 1)[0] in subs for c in sf_new - sf_old), (sorted(sf_old - sf_new)[:5], len(sf_new - sf_old)))
+tp_rows = [{"CourseId": 12602, "SubjectCode": "F SC", "CourseNumber": "106", "StatusTitle": "Active", "Title": "Fire Safety Director"},
+           {"CourseId": 2, "SubjectCode": "O H", "CourseNumber": "50", "StatusTitle": "Active", "Title": "Intro"},
+           {"CourseId": 3, "SubjectCode": "F SC", "CourseNumber": "107", "Code": "F SC 107A", "StatusTitle": "Active"},
+           {"CourseId": 4, "SubjectCode": "ACCT", "CourseNumber": "1", "Code": "ACCT 1A", "StatusTitle": "Active"}]
+check("12 build_index keys a two-part subject whole with the list and cut without it; a suffix from Code still joins",
+      sorted(idx.build_index(tp_rows, "https://x.example/", subjects=subs)) == ["ACCT 1A", "F SC 106", "F SC 107A", "O H 50"]
+      and sorted(idx.build_index(tp_rows, "https://x.example/")) == ["ACCT 1A", "SC 106", "SC 107A"])
+check("12 an index file carries its two-part subjects, and a filed index carries none, so its reads key as before",
+      idx.index_subjects({idx.TWO_PART_MARK: list(subs)}) == subs and idx.index_subjects({"index": {}}) == ()
+      and idx.index_subjects(None) == ()
+      and idx.index_subjects(json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                                         "kb", "course_outline_index", "index_44696736058.json")))) == ())
 
 passed = sum(1 for _, ok, _ in results if ok)
 for name, ok, why in results:

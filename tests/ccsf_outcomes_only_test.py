@@ -663,11 +663,11 @@ OLD_INDEX = {"url": "https://example.curriqunet.com/", "index": {
     "AUTO 55": [{"course_id": 5, "title": "Manual Transmission", "reports": _rep(5)}]}}
 
 
-def _dec_codes(slugs, decimals=True):
+def _dec_codes(slugs, decimals=True, subjects=()):
     return {s: sorted({read.index_mod.norm_code(c, decimals) for c in DEC_RECORDS}) for s in slugs}
 
 
-def _dec_suffixes(slugs, decimals=True):
+def _dec_suffixes(slugs, decimals=True, subjects=()):
     out = {}
     for c in DEC_RECORDS:
         out.setdefault(read.index_mod.norm_code(c, decimals), set()).add(read.index_mod.code_suffix(c, decimals))
