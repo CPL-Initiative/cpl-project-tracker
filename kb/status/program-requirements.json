@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-23T00:28:12Z",
-  "session": 865,
-  "moniker": "Sky 865",
+  "written_at": "2026-12-23T16:47:56Z",
+  "session": 867,
+  "moniker": "Sky 867",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_866_handoff.md",
+  "handoff": "docs/session_868_handoff.md",
   "next_step": {
     "title": "The next outline runs",
-    "text": "The outline runs reopen after midnight UTC on Dec 23, starting with Victor Valley, Palomar and Orange Coast where each is still due. Thursday's program reads take American River, Diablo Valley and Los Medanos first."
+    "text": "The outline runs reopen after midnight UTC on Dec 24, starting with City College of San Francisco and then Golden West. Thursday's program reads take American River, Diablo Valley and Los Medanos first."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-23T15:37Z",
+      "text": "No program record moved in session 867; it fixed the nightly student totals and filed rulings on other cards."
+    },
     {
       "at": "2026-12-22T23:20Z",
       "text": "Session 865 made the keep-better step keep a filed program record on a tie when it carries a named gap, a renumbered course or a later read, and restore any record a test names, so a reread never drops later work (pull request 5316, merged)."
@@ -1778,7 +1782,7 @@
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-23T06:12:00Z"
+    "at": "2026-12-24T06:12:00Z"
   },
   "harvest": {
     "day": "2026-12-23",
@@ -1808,7 +1812,7 @@
       ],
       "outcomes": {
         "slo": [
-          63688,
+          63890,
           88735
         ],
         "plo": [

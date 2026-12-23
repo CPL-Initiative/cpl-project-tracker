@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 821,
-  "moniker": "SkyPhalarope",
+  "session": 867,
+  "moniker": "Sky 867",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_822_handoff.md",
+  "handoff": "docs/session_868_handoff.md",
   "calls": [
     {
       "title": "Apply the pair re-point plan?",
@@ -99,13 +99,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-16T19:43:45Z",
+  "written_at": "2026-12-23T16:47:57Z",
   "project": "exhibit",
   "next_step": {
-    "title": "Carry a saved common subject at the source",
-    "text": "The pair re-point is applied and must not be applied again. An apply that empties a canonical title now retires it at the source. Next, a re-point that creates a twin title carries the common subject a person saved, and the two held exhibits wait on their hunt row until December 23."
+    "title": "An approved title no longer waits on a person's save",
+    "text": "A title the nightly check marked gives way to a newer approved change, with a review open (pull request 5351). Then the approved title for FTECH 304, Building Construction for Fire Protection, is written."
   },
   "changes": [
+    {
+      "at": "2026-12-23T16:21Z",
+      "text": "Five exhibit titles dropped (Industry Certification) and name California Community Colleges as the issuer; the list shows them after the nightly update (pull requests 5349 and 5350)."
+    },
     {
       "at": "2026-12-16T19:40:00Z",
       "text": "Session 821 made the pair apply retire a canonical title it empties, with its ledger line, and the undo put it back (pull request 4931, merged). On the December 15 receipt the rule names the same five titles retired by hand. The two held exhibits get a hunt row (pull request 4930)."
