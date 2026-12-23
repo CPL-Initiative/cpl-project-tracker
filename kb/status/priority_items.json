@@ -126,8 +126,8 @@
     "direction": "at_least",
     "threshold": 0.8,
     "counts_manual_grabs": false,
-    "n": 11225,
-    "of": 11474,
+    "n": 11220,
+    "of": 11469,
     "value": 0.9783,
     "measured": true,
     "met": true,
@@ -236,8 +236,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-23T17:30:45Z",
- "head": "54e77633d57e69968f2d9f52b60eb5f22fb13970",
+ "generated_at": "2026-12-23T18:14:11Z",
+ "head": "11f324e2e4f3832bc5de62ace52b90017febc597",
  "items": [
   {
    "id": "confirm",
@@ -3994,9 +3994,9 @@
     {
      "label": "Local titles reviewed and filed",
      "metric": "titles_filed",
-     "n": 4512,
+     "n": 4517,
      "of": 6288,
-     "value": "4512 of 6288 local titles",
+     "value": "4517 of 6288 local titles",
      "met": false
     },
     {
@@ -4063,15 +4063,15 @@
      "label": "The two lists, counted separately until they are merged",
      "metric": "credential_lists",
      "of": null,
-     "value": "3189 titles on the CPL list; 7513 rows in the industry catalog",
+     "value": "3184 titles on the CPL list; 7513 rows in the industry catalog",
      "met": false
     },
     {
      "label": "Credit at one or more colleges",
      "metric": "credentials_with_credit",
-     "n": 1633,
-     "of": 3189,
-     "value": "1633 of 3189 credentials",
+     "n": 1628,
+     "of": 3184,
+     "value": "1628 of 3184 credentials",
      "met": false
     },
     {
@@ -4086,14 +4086,14 @@
      "label": "Stable id (Credential Engine ID)",
      "metric": "credentials_ctid",
      "of": null,
-     "value": "51 of 7513 industry catalog rows; 0 of 3189 titles on the CPL list",
+     "value": "51 of 7513 industry catalog rows; 0 of 3184 titles on the CPL list",
      "met": false
     },
     {
      "label": "Credit status on the CPL list",
      "metric": "credit_status_cpl",
      "of": null,
-     "value": "1633 articulated; 0 with a credit recommendation and no college yet; 1556 potential",
+     "value": "1628 articulated; 0 with a credit recommendation and no college yet; 1556 potential",
      "met": false
     },
     {
@@ -4107,14 +4107,14 @@
      "label": "Issuing agency",
      "metric": "credentials_issuer",
      "of": null,
-     "value": "3068 of 3189 titles on the CPL list; 7513 of 7513 industry catalog rows",
+     "value": "3063 of 3184 titles on the CPL list; 7513 of 7513 industry catalog rows",
      "met": false
     },
     {
      "label": "CIP and SOC codes",
      "metric": "credentials_cip_soc",
      "of": null,
-     "value": "4970 of 7513 industry catalog rows with a CIP code; 20 of 7513 with a SOC occupation code; 0 of 3189 titles on the CPL list with a CIP code; 0 of 3189 with a SOC occupation code",
+     "value": "4970 of 7513 industry catalog rows with a CIP code; 20 of 7513 with a SOC occupation code; 0 of 3184 titles on the CPL list with a CIP code; 0 of 3184 with a SOC occupation code",
      "met": false
     }
    ],

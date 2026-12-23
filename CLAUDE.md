@@ -179,8 +179,10 @@ already decided about files you read), **exhibit-canonicalization**
    [`context_pressure_hook`](docs/reference/context_pressure_hook.md#moved-from-claudemd-s778-2026-12-07).
    - **Ride through ONE compact; hand off before the second (Sam, 2026-12-18, S839).** Before
      the first compact (**c0**) keep working: no checkpoint, only commit and push what is in
-     flight at the emergency line. After it (**c1**) the lines below apply. Open every reply
-     with a tag such as `S839 · c0` or `S839 · c1`; the meter prints the pass.
+     flight at the emergency line. After it (**c1**) the lines below apply.
+   - **Open every reply with the meter's first line, word for word (Sam, 2026-12-23):** *Autocompacts: 1. Room left:
+     60%. **Still working.*** or ***Ending now.*** The meter decides, never the session. If Sam ends it or the work runs
+     out first, write *Ending now* and say which.
    - **WARN (c1) — ≤110,000 tokens left.** Finish the thought you are on, then run a
      FULL `/checkpoint`, never a light one. After it, finish only the merges and Ready
      lines the handoff names, start no new work, and **say the number to Sam**; he may
