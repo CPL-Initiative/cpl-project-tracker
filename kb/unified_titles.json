@@ -392,17 +392,16 @@
     "_notes": null
   },
   "ADJU 310\tCommunications in Criminal Justice - Industry Certificate": {
-    "unified_title": "Communications in Criminal Justice (Industry Certification)",
-    "confidence_title": 0.7,
-    "classified_at": "2026-05-20",
-    "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "unified_title": "Communications in Criminal Justice",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-23",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
+    "reviewed_by": "exhibits-another-look-s867@bot",
     "source_exhibit_ids": [
       "MAPICI-A3IC-1-001"
     ],
-    "quality_flag": "suspect_course_as_exhibit",
-    "_notes": null
+    "_notes": "Curator triage superseded the unreviewed machine classification 'Communications in Criminal Justice (Industry Certification)' (conf 0.7)."
   },
   "ADJU 310\tCommunications in Criminal Justice - Portfolio": {
     "unified_title": "Communications in Criminal Justice",
@@ -1158,17 +1157,16 @@
     "_notes": "Local college course credential."
   },
   "AGM 241\tDiesel Engine Principles - Industry Certification": {
-    "unified_title": "Diesel Engine Principles (Industry Certification)",
-    "confidence_title": 0.8,
-    "classified_at": "2026-05-20",
-    "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "unified_title": "Diesel Engine Principles",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-23",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
+    "reviewed_by": "exhibits-another-look-s867@bot",
     "source_exhibit_ids": [
       "MAPICI-A2EP-1-001"
     ],
-    "quality_flag": "suspect_course_as_exhibit",
-    "_notes": "Same credential delivered via industry-cert pathway; specific industry cert not named."
+    "_notes": "Curator triage superseded the unreviewed machine classification 'Diesel Engine Principles (Industry Certification)' (conf 0.8)."
   },
   "AGM 242\tDiesel Engine Overhaul - Credit by Exam": {
     "unified_title": "Diesel Engine Overhaul",
@@ -1411,17 +1409,16 @@
     "review_kind": "ai_checked"
   },
   "ANSC 228\tDairy Management - Industry Certification": {
-    "unified_title": "Dairy Management (Industry Certification)",
-    "confidence_title": 0.8,
-    "classified_at": "2026-05-20",
-    "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "unified_title": "Dairy Management",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-23",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
+    "reviewed_by": "exhibits-another-look-s867@bot",
     "source_exhibit_ids": [
       "MAPICI-A2M--1-001"
     ],
-    "quality_flag": "suspect_course_as_exhibit",
-    "_notes": "Industry-cert pathway, cert unnamed."
+    "_notes": "Curator triage superseded the unreviewed machine classification 'Dairy Management (Industry Certification)' (conf 0.8)."
   },
   "ANSC 228\tDairy Management - Portfolio": {
     "unified_title": "Dairy Management",
@@ -23713,17 +23710,16 @@
     "_notes": "Local college course."
   },
   "ENSCI 110\tCalifornia Water - Industry Certification": {
-    "unified_title": "California Water (Industry Certification)",
-    "confidence_title": 0.8,
-    "classified_at": "2026-05-20",
-    "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "unified_title": "California Water",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-23",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
+    "reviewed_by": "exhibits-another-look-s867@bot",
     "source_exhibit_ids": [
       "MAPICI-E1W--1-001"
     ],
-    "quality_flag": "suspect_course_as_exhibit",
-    "_notes": "Same credential as CBE variant per Rule 2."
+    "_notes": "Curator triage superseded the unreviewed machine classification 'California Water (Industry Certification)' (conf 0.8)."
   },
   "EPA Section 608 Certification": {
     "unified_title": "EPA Section 608 Technician Certification",
@@ -32983,17 +32979,16 @@
     "review_kind": "ai_checked"
   },
   "MATH 111\tCollege Algebra - Industry Certificate": {
-    "unified_title": "College Algebra (Industry Certification)",
-    "confidence_title": 0.78,
-    "classified_at": "2026-05-20",
-    "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "unified_title": "College Algebra",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-23",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
+    "reviewed_by": "exhibits-another-look-s867@bot",
     "source_exhibit_ids": [
       "MAPICI-M1A--1-001"
     ],
-    "quality_flag": "suspect_course_as_exhibit",
-    "_notes": "Industry cert mechanism is unusual for College Algebra; cert not specified."
+    "_notes": "Curator triage superseded the unreviewed machine classification 'College Algebra (Industry Certification)' (conf 0.78)."
   },
   "MATH 128\tBusiness Statistics - Advanced Placement": {
     "unified_title": "Business Statistics",

@@ -251,10 +251,6 @@ var SHOW_WORDS={cr:"CR \u2014 credit", nc:"NC \u2014 noncredit", nce:"NCE \u2014
  * term and pressing Enter is a fresh search: it replaces the selection with one
  * term token, so the keyword search keeps its old meaning. */
 var tokens=[];
-/* What the page around the frame says about the window (COBI, via postMessage):
- * whether it has docked the map back inside its own chrome, and whether its
- * side menu is open. Stand-alone both stay false and the page is the window. */
-var hostDocked=false, hostMenu=false;
 /* Below this the row folds behind the word Controls and the legend starts shut
  * (Sam, 2026-09-09). ⚠️ IT MUST EQUAL THE STYLESHEET'S BREAKPOINT — the CSS
  * decides whether the Controls word is visible and this decides whether the
@@ -3457,9 +3453,9 @@ function drawMembers(nd, isl, p, rad, k, queue, focus){
  * entry, so a college missing from the lookup still reads short. */
 function shortCollege(name){
   if(!name) return "";
-  /* COBI's own resolver when the map is framed inside it (college_short_names.js
-   * is generated from the curator-provided seed, MAP@rccd.edu). SkyView served
-   * stand-alone does not load it, so the fallback has to be good on its own —
+  /* COBI's own resolver where a page loads it (college_short_names.js is
+   * generated from the curator-provided seed). SkyView does not load it, so the
+   * fallback has to be good on its own —
    * trimming the suffix gives `American River`, `Mt. San Antonio`, `Long Beach
    * City`, which is what the seed says anyway for all but a handful. */
   var f = window.cplCollegeShort;
@@ -3892,17 +3888,13 @@ window.__ccrUniverse = function(opts){
          * incorporating features like your own header"): small ghosted icon
          * actions, a title field, ONE More menu for the secondary items, and
          * expand + close at the right. Left to right:
-         *   menu (framed) · More · SkyView · search · Pan|Move · − % + ↺ ·
+         *   More · SkyView · search · Pan|Move · − % + ↺ ·
          *   Show · step down · step up · close
          * The icons here are his explicit asks (the OS window controls, the
          * menu, and now the header's own vocabulary), each named by words for a
          * screen reader and a tooltip; the text controls stay words in boxes.
          * The More panel holds Go to (every other view), Show or hide (the
          * sidebar, the legend, the dark canvas) and the doors out. */
-        (framed()
-          ? '<button class="u-ico u-menu" type="button" id="u-menu" aria-expanded="false" '+
-              'aria-label="Open the COBI menu" title="Open the COBI menu">\u2630</button>'
-          : '')+
         /* ⚠️ Not id="u-more": that is the forest's host under the map, and a
          * second element with the id put the whole forest INSIDE this menu. */
         '<details class="u-more" id="u-more-menu">'+
@@ -4009,7 +4001,7 @@ window.__ccrUniverse = function(opts){
             'title="Show the page around the map">\u2014</button>'+
           '<button class="u-ico u-win" type="button" id="u-win-up" aria-label="Full screen" title="Full screen">\u2922</button>'+
           '<button class="u-ico u-win u-close" type="button" id="u-close" aria-label="Close SkyView" '+
-            'title="Close SkyView \u2014 leaves full screen, or returns to the Common Course Reference">'+
+            'title="Close SkyView \u2014 leaves full screen, or returns to the Courses List">'+
             '\u2715</button>'+
         '</span>'+
       '</div>'+
@@ -4017,7 +4009,7 @@ window.__ccrUniverse = function(opts){
        * looking. Inside #u-full so it exists in browser full screen. */
       '<p class="u-face-line" id="u-face-line" hidden></p>'+
       /* Plain words, in the reader's own place. The link goes where curation is
-       * actually SAVED — unified_courses.js POSTs kb_curation under a magic-link
+       * actually SAVED — kb_curation, under a magic-link
        * reviewer session with RLS on every row — so "how do I log in to curate"
        * has an answer on the surface rather than only in the repo. */
       /* Plain words, in the reader's own place \u2014 now the curation line, which
@@ -4150,7 +4142,6 @@ window.__ccrUniverse = function(opts){
   /* The course jump from an exhibit card: the other universe is drawn now, so
    * open the identity it named and say where the reader came from. */
   if(pendingOpen){ var po=pendingOpen; pendingOpen=null; if(nodeById(po.id)){ goNode(po.id); if(po.words) setHint(po.words); } }
-  tellParent("ready");          // the page around the frame answers with its state
   if(typeof window.__ccrForestInto==="function")
     window.__ccrForestInto(document.getElementById("u-more"));
 };
@@ -5201,10 +5192,10 @@ window.__ccrUniverseState = function(){
           })(),
           islandsTotal:U?U.islands.length:0,
           coursesShown:(function(){ var n=0; if(U) U.islands.forEach(function(I){ n+=islandPass(I); }); return n; })(),
-          solo:solo, curView:curView, framed:framed(), ringMax:RING_MAX,
+          solo:solo, curView:curView, ringMax:RING_MAX,
           tokens:tokens.map(function(t){ return t.label; }),
           show:(function(){ var o={}; showKeys().forEach(function(k){ o[k]=!!show[k]; }); return o; })(),   // this universe's switches
-          winState:winState(), legendOpen:legendOpen, hostDocked:hostDocked, dark:dark,
+          winState:winState(), legendOpen:legendOpen, dark:dark,
           carrying:(drag&&drag.kind==="course")?drag.code:null, undos:undos.map(function(u){ return u.words; }),
           // Where the release would write. A ring painted on a canvas cannot be
           // asked about, and this is the thing that tells a curator a drop will
@@ -5439,9 +5430,6 @@ function wire(){
   var xb=document.getElementById("u-close");
   if(xb) xb.onclick=function(){
     if(document.fullscreenElement){ if(document.exitFullscreen) document.exitFullscreen(); return; }
-    /* Inside COBI's Common Course Reference tab the page around this frame
-     * owns the list; it listens for this and swaps the frame for the table. */
-    if(framed()){ tellParent("close"); return; }
     if(window.opener && !window.opener.closed){ window.close(); return; }
     location.href="../index.html#coci-lookup/courses";
   };
@@ -5615,13 +5603,9 @@ function wire(){
    *     seeded from the box). The links belong hard left, clear of the dropdown. */
 
   /* ── the window controls (Sam, 2026-09-05) ───────────────────────────────
-   * Browser full screen is still the browser's own, on the map section; inside
-   * COBI the frame carries allow="fullscreen" (unified_courses.js). The chip
+   * Browser full screen is still the browser's own, on the map section. The chip
    * that used to ask for it is gone: the middle control steps UP from the map
-   * alone into full screen, the left one steps DOWN — into COBI's chrome when
-   * framed (the page around the frame docks the map), into the comprehensive
-   * view stand-alone. The menu control opens COBI's side bar, collapsed by
-   * default on open (Sam: "should be default collapsed on open"). */
+   * alone into full screen, the left one steps DOWN into the comprehensive view. */
   function goFullscreen(){
     var full=document.getElementById("u-full");
     if(document.fullscreenElement){ if(document.exitFullscreen) document.exitFullscreen(); return; }
@@ -5630,14 +5614,12 @@ function wire(){
     }
     var p=full.requestFullscreen();
     if(p && p.catch) p.catch(function(){
-      setHint("Full screen was not allowed in this frame \u2014 open SkyView in its own tab "+
-              "(Go To menu) and try again.");
+      setHint("Full screen was not allowed here. The map already fills the window.");
     });
   }
-  var wd=document.getElementById("u-win-down"), wu=document.getElementById("u-win-up"), wm=document.getElementById("u-menu");
+  var wd=document.getElementById("u-win-down"), wu=document.getElementById("u-win-up");
   if(wd) wd.onclick=function(){ stepWindow(-1); };
   if(wu) wu.onclick=function(){ stepWindow(+1); };
-  if(wm) wm.onclick=function(){ tellParent("menu"); };
   window.__ccrGoFullscreen=goFullscreen;
   paintWins();
   var dk=document.getElementById("u-dark");
@@ -6395,26 +6377,25 @@ function renderTokens(){
 /* ── the window: three states, two steps ─────────────────────────────────── */
 function winState(){
   if(document.fullscreenElement) return 2;
-  if(framed()) return hostDocked ? 0 : 1;
   return solo ? 1 : 0;
 }
 function stepWindow(dir){
   var st=winState();
   if(dir<0){
     if(st===2){ if(document.exitFullscreen) document.exitFullscreen(); return; }
-    if(st===1){ if(framed()) tellParent("dock"); else window.__ccrUniverse({solo:false}); }
+    if(st===1) window.__ccrUniverse({solo:false});
     return;
   }
-  if(st===0){ if(framed()) tellParent("undock"); else window.__ccrUniverse({solo:true}); return; }
+  if(st===0){ window.__ccrUniverse({solo:true}); return; }
   if(st===1){ if(window.__ccrGoFullscreen) window.__ccrGoFullscreen(); return; }
   if(document.exitFullscreen) document.exitFullscreen();
 }
 function paintWins(){
   var st=winState();
-  var d=document.getElementById("u-win-down"), u=document.getElementById("u-win-up"), m=document.getElementById("u-menu");
+  var d=document.getElementById("u-win-down"), u=document.getElementById("u-win-up");
   if(d){
     d.hidden = st===0;               // nothing to step down to: not dimmed, not painted
-    var dw = st===2 ? "Leave full screen" : framed() ? "Show COBI around the map" : "Show the page around the map";
+    var dw = st===2 ? "Leave full screen" : "Show the page around the map";
     d.setAttribute("aria-label", dw); d.title=dw;
   }
   if(u){
@@ -6422,22 +6403,8 @@ function paintWins(){
     var uw = st===0 ? "Fill the window" : st===1 ? "Full screen" : "Leave full screen";
     u.setAttribute("aria-label", uw); u.title=uw;
   }
-  if(m){
-    m.hidden = hostDocked;           // docked, COBI's own rail is on screen already
-    m.setAttribute("aria-expanded", hostMenu?"true":"false");
-    m.title = hostMenu ? "Close the COBI menu" : "Open the COBI menu"; m.setAttribute("aria-label", m.title);
-  }
 }
 document.addEventListener("fullscreenchange", function(){
-  paintWins();
-  if(cvs && document.getElementById("u-cvs")===cvs){ fitCanvas(); draw(); }
-});
-/* The page around the frame reports its state (unified_courses.js): docked or
- * not, menu open or not. Only the parent window is believed. */
-window.addEventListener("message", function(e){
-  var m=e&&e.data; if(!m || m.type!=="skyview-host") return;
-  if(!framed() || e.source!==window.parent) return;
-  hostDocked=!!m.docked; hostMenu=!!m.menu;
   paintWins();
   if(cvs && document.getElementById("u-cvs")===cvs){ fitCanvas(); draw(); }
 });
@@ -7339,14 +7306,14 @@ function cidHold(list){
   return {held:held, batch:batch, words:words};
 }
 /* ══ THE WRITE ══════════════════════════════════════════════════════════════
- * The SAME row unified_courses.js has always written: kb_curation, one
+ * The SAME row COBI's course edits have always written: kb_curation, one
  * merge_into row per member, course_id "CN:<cn>", under a magic-link reviewer
  * session with RLS deciding per row. Nothing new is invented here — a second
  * shape for the same decision would be a second thing to keep true.
  *
  * Reversible from its receipt (Rule 10 a2): each row is deleted by its
  * (course_id, field) pair, which is exactly what the panel's Put back already
- * does locally and what unified_courses.js's Undo does remotely.
+ * does locally.
  *
  * ⚠️ ensureFresh() BEFORE the write, never the cached session: a Supabase
  * access token lives about an hour, and the failure this avoids is the one
@@ -7447,13 +7414,6 @@ var VIEWS=[
 ];
 function eslAvailable(){ return !!window.CPL_ATLAS_ESL && typeof window.__ccrEslInto==="function"; }
 function boxValue(){ var b=document.getElementById("gq"); return b ? b.value : ""; }
-function framed(){ try{ return window.top!==window.self; }catch(e){ return true; } }
-function ownUrl(){ return String(location.href).replace(/#.*$/,""); }
-/* Framed inside COBI's Common Course Reference tab, the page around this frame
- * listens for these (unified_courses.js) and swaps the frame for the list. */
-function tellParent(action){
-  try{ window.parent.postMessage({type:"skyview", action:action}, "*"); }catch(e){}
-}
 function viewsMenuInto(host){
   if(!host) return;
   /* ⚠️ A VIEW WITH A `rung` LEAVES THE MENU ENTIRELY BELOW IT (Sam, 2026-09-19:
@@ -7471,26 +7431,16 @@ function viewsMenuInto(host){
       return '<span class="u-views-here" aria-current="page" title="'+esc(v.title)+'">'+esc(v.label)+'</span>';
     return '<button class="linkish" type="button" id="'+v.id+'" data-view="'+v.key+'" title="'+esc(v.title)+'">'+esc(v.label)+'</button>';
   });
-  /* The CCR TABLE VIEW is COBI's Common Course Reference tab, not a view of this
-   * page (item 2, 2026-09-04). Stand-alone it is a link out to that tab's LIST —
-   * the tab itself lands on this map, which would be a door onto the room you
-   * are in. Framed inside that tab it is a message to the page around the
-   * frame, which swaps the frame for the list; and a way to open this page in
-   * its own tab, to keep it beside the list. */
-  if(framed()){
-    items.push('<button class="linkish" type="button" id="u-ccr-list" '+
-      'title="Show the Common Course Reference table in this tab">CCR table view</button>');
-    items.push('<a class="linkish" id="u-own-tab" href="'+esc(ownUrl())+'" target="_blank" rel="noopener" '+
-      'title="Open SkyView in its own browser tab, to keep it beside the list">Open in its own tab</a>');
-  } else if(canStage()){
+  /* The COURSES LIST is a tab in COBI, not a view of this page, so it is a link
+   * out. It took over the old Common Course Reference tab, which used to frame
+   * this map (retired 2026-12-23); SkyView is always its own window now. */
+  if(canStage()){
     items.push('<a class="linkish" id="u-ccr-list" href="../index.html#coci-lookup/courses" target="_blank" rel="noopener" '+
       'title="The Courses List in COBI: every local course and the common course it sits under, with the audit flags as filters">Courses List</a>');
     /* The way back to the rest of the work (Sam, 2026-09-07: "Need a COBI link
      * on the 3-dot menu"). Stand-alone, SkyView is a page on its own with no
      * route to COBI but the browser's history — and a reader who arrived on a
-     * shared link has no history to go back through. Only when NOT framed:
-     * inside COBI this would be a door onto the room you are standing in, the
-     * same reason the CCR table view is a message rather than a link there. */
+     * shared link has no history to go back through. */
     items.push('<a class="linkish" id="u-cobi" href="../index.html" target="_blank" rel="noopener" '+
       'title="COBI — the dashboard SkyView belongs to">COBI</a>');
   } else {
@@ -7499,10 +7449,9 @@ function viewsMenuInto(host){
      * links", answering his own earlier "expand auth to other controls like
      * the navigation to other non-public pages").
      *
-     * Both go to ../index.html, and they render ONLY when not framed — that
-     * is, only on the stand-alone page, which is exactly the page Sam shares
-     * with people outside the team. So a shared link was offering every
-     * recipient a door into COBI.
+     * Both go to ../index.html, and this is exactly the page Sam shares with
+     * people outside the team. So a shared link was offering every recipient a
+     * door into COBI.
      *
      * The views above stay open to everyone: they are views of THIS page, and
      * this page is what he shares.
@@ -7535,8 +7484,6 @@ function viewsMenuInto(host){
     var v=VIEWS.filter(function(x){ return x.key===b.getAttribute("data-view"); })[0];
     b.addEventListener("click", function(){ closeAll(); if(v) v.go(); });
   });
-  var cl=vw.querySelector("#u-ccr-list");
-  if(cl && cl.tagName==="BUTTON") cl.addEventListener("click", function(){ closeAll(); tellParent("list"); });
   Array.prototype.forEach.call(vw.querySelectorAll("a.linkish"), function(a){
     a.addEventListener("click", function(){ closeAll(); });
   });
@@ -7599,14 +7546,10 @@ document.addEventListener("pointerdown", function(e){
  * screen, and a refresh silently discarded the work. Sam: "there's no way for
  * me to get back now to sky view. I have lost sky view. I am stuck."
  *
- * ⚠️ replaceState FRAMED, pushState STAND-ALONE. An assignment or a push adds an
- * entry to the JOINT session history, which inside COBI's Common Course
- * Reference tab is an entry on COBI's own back button — the hazard the original
- * comment here named, and it still holds. Stand-alone there is no host to
- * confuse and Back is the control he reached for, so a view that carries a
- * subject pushes. Either way the hash tracks the screen, which is what the
- * Views menu, a refresh and a shared link actually read. The way back is a
- * CRUMB in both, because a crumb is visible and Back is not. */
+ * A view that carries a subject pushes, because Back is the control he reached
+ * for; every other write replaces. Either way the hash tracks the screen, which
+ * is what the Views menu, a refresh and a shared link actually read. The way
+ * back is also a CRUMB, because a crumb is visible and Back is not. */
 function syncHash(arg, replace){
   if(!curView || !HASH_OF[curView]) return;
   var key = curView==="skyview" ? projKeyOf(proj) : HASH_OF[curView];
@@ -7618,7 +7561,7 @@ function syncHash(arg, replace){
   if(String(location.hash||"")===h) return;
   try{
     if(!window.history) return;
-    if(arg && !replace && !framed() && history.pushState) history.pushState(null, "", h);
+    if(arg && !replace && history.pushState) history.pushState(null, "", h);
     else if(history.replaceState) history.replaceState(null, "", h);
   }catch(e){}
 }

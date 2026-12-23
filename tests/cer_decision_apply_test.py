@@ -456,6 +456,22 @@ for label, ut_edit in [("a person reviewed it since", lambda u: u["Brakes"].upda
     code, lines = run(d, "commit", r)
     check("an assignment over a machine draft holds when " + label, code == 1 and r.rows == [], lines)
     shutil.rmtree(d)
+# The nightly AI-checked stamp is a machine's mark, so a plan may write over it (Sam, 2026-12-23); an earlier cohort's
+# save is not, and still holds.
+STAMP = {"reviewed_by": "exhibit-ai-checked-d13@bot", "reviewed_at": "2026-12-17", "review_kind": "ai_checked"}
+for label, edit, want in [
+    ("writes when both twins carry only the AI-checked stamp", dict(STAMP), 0),
+    ("holds when an earlier cohort placed it", {"reviewed_by": "sam-rulings-s749@bot", "reviewed_at": "2026-12-01"}, 1),
+    ("holds when a person took the stamp over", {"reviewed_by": SAM, "reviewed_at": "2026-12-18"}, 1)]:
+    u = copy.deepcopy(UT)
+    for k in ("Brakes", "Brakes "):
+        u[k].update(edit)
+    json.dump(u, open(app.UT_PATH, "w"))
+    d = plan_dir(MPL)
+    r = FakeRest([], plan_dir=d)
+    code, lines = run(d, "commit", r)
+    check("an assignment over a machine draft " + label, code == want and len(r.rows) == 1 - want, lines)
+    shutil.rmtree(d)
 json.dump(UT, open(app.UT_PATH, "w"))
 for label, mutate in [
     ("a machine-draft assignment that also replaces a row",

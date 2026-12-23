@@ -431,18 +431,6 @@ window.COBI_ADMIN_SURFACE = {
       "rpcs": [],
       "measured": true
     },
-    "unified-courses": {
-      "modules": [
-        "unified_courses.js"
-      ],
-      "reads": [],
-      "writes": [
-        "kb_curation",
-        "merge_doctrine_notes"
-      ],
-      "rpcs": [],
-      "measured": true
-    },
     "coci-lookup": {
       "modules": [
         "coci_lookup.js",

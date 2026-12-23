@@ -237,11 +237,16 @@ it touches writes, sign-in, workflows or pages.yml, which makes it high-risk and
 
 **Wave 3.**
 
-10. CCR: the courses handoff's step 3 (the ways in), then step 4 (delete the tab, about 67 `uc_*` tests). Retire the
-    merge editor. **Correction to the handoff's step 4:** it calls `unified_courses_index.js` and
+10. **DONE (S868 #5353, S869): the tab is deleted; `#unified-courses` opens `#coci-lookup/courses`.** CCR: the courses
+    handoff's step 3 (the ways in), then step 4 (delete the tab, about 67 `uc_*` tests). Retire the merge editor. **Correction to the handoff's step 4:** it calls `unified_courses_index.js` and
     `unified_courses_details.js` tab-only; `#commons/lists/courses` reads both, so both keep being written. A
-    separate PR stops writing only `unified_courses_standalone.js` and `unified_courses_suggestions.js`, after a check
-    that nothing else reads them. This PR marks `docs/courses_retirement_handoff.md` superseded.
+    separate PR was to stop writing `unified_courses_standalone.js` and `unified_courses_suggestions.js`, after a check
+    that nothing else reads them. **The check failed (S870), so both keep being written.** No page loads either, but the
+    builds do: `kb/_build_ccr_universe.py` (SkyView), `kb/_closest_mid.py` and `kb/_build_commons_status.py` read the
+    stand-alone file, and `kb/_build_ccr_atlas_extract.py` (SkyView's Decisions column) reads the suggestions. The
+    suggestions file can stop once that reader is gone and the matching view has settled whether it uses it.
+    `docs/courses_retirement_handoff.md` is marked superseded. The hidden `cobi_nav` row `unified-courses` is left in
+    place; the guarded delete with a receipt is under **Last**.
 11. Exhibits assignments to `#commons/lists/exhibits` (the `tests/_cer_views.js`-free part); Requests and CPL-AI
     stay as lean views reached from the sidebar.
 12. CER: overrides into the Exhibits and Credentials adapters; `exhibit_progress.js` retires here; Procedures stays;

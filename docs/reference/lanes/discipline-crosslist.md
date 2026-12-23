@@ -77,7 +77,7 @@ display** — and it is what lets a cross-list ship without touching a counting
 surface.
 
 The blast radius if it did not hold: `unified_courses_data.js` feeds the
-`unified-courses` tab and ten scripts, among them `kb/_build_ccr_sky.py`,
+Courses List (`#coci-lookup/courses`) and ten scripts, among them `kb/_build_ccr_sky.py`,
 `kb/_build_ccr_atlas_extract.py`, `kb/_build_discipline_blanks_worklist.py`,
 `kb/_esl_ladder_relevel_dryrun.py` and `kb/_merge_candidate_queue.py`. A course
 carrying two disciplines with no primary makes every discipline count ambiguous

@@ -62,7 +62,7 @@ ok("it names the way up: sign in", /Sign in to position courses and save merges/
 ok("the shipped markup hands nobody a COBI link",
   !/href="\.\.\/index\.html/.test(band), band);
 ok("…and no link at all, so nothing else creeps back in", !/<a\s/.test(band), band);
-const uc = fs.readFileSync(path.join(ROOT, "unified_courses.js"), "utf8");
+const uc = fs.readFileSync(path.join(ROOT, "coci_lookup.js"), "utf8");
 ok("the surface it points at is the one that actually writes kb_curation",
   /kb_curation/.test(uc) && /method:\s*"POST"/.test(uc));
 
@@ -124,7 +124,7 @@ ok("the first is the Ask calling cpl-chat, a drafting surface that inserts nothi
 const restPaths = [...new Set((sv.match(/\/rest\/v1\/[a-z_]+/g) || []))];
 ok("the second is the only PostgREST path, and it is kb_curation",
   restPaths.length === 1 && restPaths[0] === "/rest/v1/kb_curation", restPaths.join(", "));
-ok("…writing the same field unified_courses.js writes, not a second shape",
+ok("…writing the same field the Courses List writes, not a second shape",
   /field:"merge_into"/.test(sv) && /field:\s*"merge_into"/.test(uc));
 
 /* ── every gate reads ONE function ───────────────────────────────────────── */
@@ -225,10 +225,9 @@ ok("the sign-in host lives inside #u-full, so full screen still paints it",
 
 /* ── the two ways OUT of the page need a rung (Sam, 2026-09-18) ──────────── */
 /* "Team code or magic should be able to navigate to all links." Both COBI
- * links render only when NOT framed — that is, only on the stand-alone page,
- * which is precisely the page shared outside the team. */
+ * links are on precisely the page shared outside the team. */
 const menuFn = univ.slice(univ.indexOf("function viewsMenuInto("), univ.indexOf("window.__ccrViewsMenu"));
-ok("the COBI links sit inside the canStage() branch", /\}\s*else if\(canStage\(\)\)\{/.test(menuFn));
+ok("the COBI links sit inside the canStage() branch", /\n  if\(canStage\(\)\)\{/.test(menuFn));
 /* The wording widened on 2026-09-19 when the four curation views joined COBI
  * behind the rung: ONE note now covers both, so the menu never lists what it
  * is withholding. The requirement is unchanged — name the remedy, describe

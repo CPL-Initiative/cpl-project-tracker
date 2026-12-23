@@ -8,22 +8,22 @@ window.CPL_FUNDING_PERF = {
  "basis": "MAP View_StudentAggregatedValues_APIDataset — distinct students per college; Test students and test colleges excluded; P2 = transcribed CPL units >= 6, P3 = any transcribed CPL, PE = any eligible CPL units identified, PA = any APPLIED CPL units (the middle funnel rung: eligible -> applied -> transcribed; unlike eligible it does not carry the ACE/JST skill-level duplication, and unlike eligible it is an action the college took), PP = portal-origin (Potential Student = Yes) with any transcribed CPL (the CPL Student Portal / Landing Page metric; small & mostly test until launch), PPA = APPLIED units among those same portal-origin students — the measure the Access metric asks for, and NOT a subset of PA: pe/pa/p2/p3 all EXCLUDE Potential Student = Yes, so PA and PPA describe disjoint cohorts (per MAP). PAC/PTC = APPLIED/TRANSCRIBED units for students whose Counselor step is checked (Counselor_Verified), both cohorts; present only when the pull carries that column. NC_PE/NC_PA/NC_PT = the same three rungs among students whose LocID2 resolves to a known noncredit origin (present only when the pull carries LocID2; see the `origination` block for the per-origin scoped cuts). *_u keys are UNIT sums over exactly the same students as their count (first row per college+student, matching the count dedupe); statewide unit sums are the plain sum of the per-college sums, NOT sid-deduped, because units are awarded per college",
  "suppress_below": 10,
  "statewide": {
-  "pe": 58161,
+  "pe": 58133,
   "pa": 52581,
   "ppa": 127,
   "p2": 6892,
-  "p3": 23592,
+  "p3": 23590,
   "pp": 7,
   "ppe": 138,
   "pac": 11013,
   "ptc": 10268,
-  "pe_u": 1796585.2,
-  "pa_u": 315429.4,
+  "pe_u": 1797389.2,
+  "pa_u": 315425.4,
   "ppa_u": 819.0,
   "ppe_u": 7626.0,
   "pac_u": 94394.2,
   "ptc_u": 87951.95,
-  "p3_u": 153854.15,
+  "p3_u": 153844.15,
   "pp_u": 78.5,
   "nc_exh": 546,
   "nc_course": 0,
@@ -558,10 +558,10 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Copper Mountain": {
-   "pe": 85,
-   "pe_u": 3940.0,
-   "pa": 84,
-   "pa_u": 303.0,
+   "pe": 86,
+   "pe_u": 3996.0,
+   "pa": 85,
+   "pa_u": 306.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 6.0,
@@ -970,10 +970,10 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Glendale": {
-   "pe": 231,
-   "pe_u": 10203.5,
-   "pa": 231,
-   "pa_u": 1651.5,
+   "pe": 232,
+   "pe_u": 10233.5,
+   "pa": 232,
+   "pa_u": 1661.5,
    "ppa": 0,
    "ppa_u": 0.0,
    "p2": 0,
@@ -1616,8 +1616,8 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Monterey": {
-   "pe": 209,
-   "pe_u": 8985.0,
+   "pe": 237,
+   "pe_u": 9891.0,
    "pa": null,
    "pa_suppressed": true,
    "pa_u": 4.0,
@@ -1668,16 +1668,16 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Moreno Valley": {
-   "pe": 2472,
-   "pe_u": 57015.0,
-   "pa": 2290,
-   "pa_u": 14067.0,
+   "pe": 2413,
+   "pe_u": 56757.0,
+   "pa": 2287,
+   "pa_u": 14045.0,
    "ppa": null,
    "ppa_suppressed": true,
    "ppa_u": 58.5,
    "p2": 540,
-   "p3": 2199,
-   "p3_u": 13274.0,
+   "p3": 2197,
+   "p3_u": 13264.0,
    "pp": null,
    "pp_suppressed": true,
    "pp_u": 38.5,
@@ -2631,10 +2631,10 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Ventura": {
-   "pe": 207,
-   "pe_u": 12092.0,
-   "pa": 207,
-   "pa_u": 1056.0,
+   "pe": 208,
+   "pe_u": 12162.0,
+   "pa": 208,
+   "pa_u": 1061.0,
    "ppa": 0,
    "ppa_u": 0.0,
    "p2": 0,
@@ -3214,7 +3214,7 @@ window.CPL_FUNDING_PERF = {
    },
    "Military": {
     "pe": null,
-    "pa": 84,
+    "pa": 85,
     "p3": 0,
     "pe_suppressed": true
    }
@@ -3425,8 +3425,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Glendale": {
    "Military": {
-    "pe": 231,
-    "pa": 231,
+    "pe": 232,
+    "pa": 232,
     "p3": 0
    }
   },
@@ -3870,7 +3870,7 @@ window.CPL_FUNDING_PERF = {
   },
   "Monterey": {
    "Military": {
-    "pe": 209,
+    "pe": 237,
     "pa": null,
     "pa_suppressed": true,
     "p3": 0
@@ -3901,7 +3901,7 @@ window.CPL_FUNDING_PERF = {
   },
   "Moreno Valley": {
    "Credit By Exam": {
-    "pe": 920,
+    "pe": 864,
     "pa": 739,
     "p3": 738
    },
@@ -3938,8 +3938,8 @@ window.CPL_FUNDING_PERF = {
     "p3_suppressed": true
    },
    "Industry Certification": {
-    "pe": 171,
-    "pa": 170,
+    "pe": 170,
+    "pa": 169,
     "p3": 140
    },
    "Industry Certification | Military": {
@@ -3988,9 +3988,9 @@ window.CPL_FUNDING_PERF = {
     "p3_suppressed": true
    },
    "Military": {
-    "pe": 1077,
-    "pa": 1077,
-    "p3": 1021
+    "pe": 1075,
+    "pa": 1075,
+    "p3": 1019
    },
    "Standardized Assessment": {
     "pe": 266,
@@ -4694,8 +4694,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Ventura": {
    "Military": {
-    "pe": 207,
-    "pa": 207,
+    "pe": 208,
+    "pa": 208,
     "p3": 0
    }
   },
@@ -4810,7 +4810,7 @@ window.CPL_FUNDING_PERF = {
  },
  "cpl_types_statewide": {
   "Credit By Exam": {
-   "pe": 13938,
+   "pe": 13882,
    "pa": 13729,
    "p3": 13242
   },
@@ -4893,8 +4893,8 @@ window.CPL_FUNDING_PERF = {
    "p3": 1191
   },
   "Industry Certification": {
-   "pe": 1637,
-   "pa": 1611,
+   "pe": 1636,
+   "pa": 1610,
    "p3": 1357
   },
   "Industry Certification | Military": {
@@ -4948,9 +4948,9 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Military": {
-   "pe": 34593,
-   "pa": 30651,
-   "p3": 3131
+   "pe": 34622,
+   "pa": 30652,
+   "p3": 3129
   },
   "Military | Other": {
    "pe": null,
@@ -5005,14 +5005,14 @@ window.CPL_FUNDING_PERF = {
   "source": "View_CreditDistributionByCollege_APIDataset",
   "note": "MAP's own per-college totals, which include Test/Potential rows we exclude — so a small positive gap is expected. A ratio near 2.0 would mean our per-student rows are partitions, not repeats, and the first-seen reducer is dropping units.",
   "ours": {
-   "pe_u": 1796585.2,
-   "pa_u": 315429.4,
-   "p3_u": 153854.15
+   "pe_u": 1797389.2,
+   "pa_u": 315425.4,
+   "p3_u": 153844.15
   },
   "map": {
-   "pe_u": 1804211.2,
-   "pa_u": 316248.4,
-   "p3_u": 153932.65
+   "pe_u": 1805015.2,
+   "pa_u": 316244.4,
+   "p3_u": 153922.65
   },
   "ratio": {
    "pe_u": 1.0042,
@@ -5098,8 +5098,8 @@ window.CPL_FUNDING_PERF = {
   "West Hills Coalinga": true,
   "Hartnell": true,
   "Skyline": true,
-  "Berkeley City": true,
   "Copper Mountain": true,
+  "Berkeley City": true,
   "Foothill": false,
   "Columbia": true,
   "Redwoods": true,
@@ -5134,8 +5134,8 @@ window.CPL_FUNDING_PERF = {
   "Imperial": false,
   "Marin": false,
   "Folsom Lake": false,
-  "Cosumnes River": false,
-  "Palomar": false
+  "Palomar": false,
+  "Cosumnes River": false
  },
  "vet_star_as_of": "2026-12-23",
  "vet_star_threshold": 0.75,
@@ -5158,8 +5158,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Moreno Valley": {
    "vets": 938,
-   "jst": 1103,
-   "pct": 1.1759
+   "jst": 1101,
+   "pct": 1.1738
   },
   "San Diego Mesa": {
    "vets": 1151,
@@ -5313,8 +5313,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Glendale": {
    "vets": 192,
-   "jst": 231,
-   "pct": 1.2031
+   "jst": 232,
+   "pct": 1.2083
   },
   "Sierra": {
    "vets": 344,
@@ -5383,8 +5383,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Ventura": {
    "vets": 238,
-   "jst": 207,
-   "pct": 0.8697
+   "jst": 208,
+   "pct": 0.8739
   },
   "Las Positas": {
    "vets": 234,
@@ -5526,15 +5526,15 @@ window.CPL_FUNDING_PERF = {
    "jst": 105,
    "pct": 0.7609
   },
+  "Copper Mountain": {
+   "vets": 83,
+   "jst": 87,
+   "pct": 1.0482
+  },
   "Berkeley City": {
    "vets": 29,
    "jst": 52,
    "pct": 1.7931
-  },
-  "Copper Mountain": {
-   "vets": 83,
-   "jst": 86,
-   "pct": 1.0361
   },
   "Foothill": {
    "vets": 301,
@@ -5608,8 +5608,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Monterey": {
    "vets": 269,
-   "jst": 223,
-   "pct": 0.829
+   "jst": 254,
+   "pct": 0.9442
   },
   "Contra Costa": {
    "vets": 36,
@@ -5705,13 +5705,13 @@ window.CPL_FUNDING_PERF = {
    "jst": 0,
    "pct": 0.0
   },
-  "Cosumnes River": {
-   "vets": 138,
+  "Palomar": {
+   "vets": 1091,
    "jst": 0,
    "pct": 0.0
   },
-  "Palomar": {
-   "vets": 1091,
+  "Cosumnes River": {
+   "vets": 138,
    "jst": 0,
    "pct": 0.0
   }

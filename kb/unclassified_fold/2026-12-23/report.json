@@ -1,5 +1,5 @@
 {
-  "_generated_at": "2026-12-23T15:43:10Z",
+  "_generated_at": "2026-12-23T19:46:22Z",
   "mode": "apply",
   "gates": {
     "V2_target_credential": true,
@@ -86,6 +86,14 @@
       "issuer": "California Community Colleges",
       "reviewed_by": "cer-procedure-course-identity@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "ADJU 310\tCommunications in Criminal Justice - Industry Certificate",
+      "assigned": "Communications in Criminal Justice",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s867@bot",
+      "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -337,6 +345,14 @@
       "why": "already classified to the same target"
     },
     {
+      "raw": "AGM 241\tDiesel Engine Principles - Industry Certification",
+      "assigned": "Diesel Engine Principles",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s867@bot",
+      "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
+      "why": "already classified to the same target"
+    },
+    {
       "raw": "AGMA-05 AGRICULTURAL AND INDUSTRIAL TECHNICAL SKILLS",
       "assigned": "Agricultural and Industrial Technical Skills",
       "issuer": "California Community Colleges",
@@ -414,6 +430,14 @@
       "issuer": "California Community Colleges",
       "reviewed_by": "cer-procedure-course-identity@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "ANSC 228\tDairy Management - Industry Certification",
+      "assigned": "Dairy Management",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s867@bot",
+      "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -14881,6 +14905,14 @@
       "why": "already classified to the same target"
     },
     {
+      "raw": "ENSCI 110\tCalifornia Water - Industry Certification",
+      "assigned": "California Water",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s867@bot",
+      "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
+      "why": "already classified to the same target"
+    },
+    {
       "raw": "ENV 101 - Foundations of Design I",
       "assigned": "Foundations of Design 1",
       "issuer": "California Community Colleges",
@@ -21670,6 +21702,14 @@
       "issuer": "",
       "reviewed_by": "slee@cccco.edu",
       "reviewed_at": "2026-12-14T16:35:00+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "MATH 111\tCollege Algebra - Industry Certificate",
+      "assigned": "College Algebra",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s867@bot",
+      "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
       "why": "already classified to the same target"
     },
     {

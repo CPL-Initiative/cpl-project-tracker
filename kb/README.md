@@ -274,8 +274,9 @@ rot is rare; the staleness is semantic. Guarded by `tests/memory_audit_test.py`
 compact Obsidian mirror `docs/memory/cpl_memory.md` from a JSON snapshot
 (`--from-json`). `--check` fails when a rebuild would change the output.
 CI uses fixture data (`tests/cpl_memory_doc_build_test.py`); it never needs
-live database credentials. The July 2026 hand-written prototype stays until a
-session rebuilds the file from a fresh export.
+live database credentials. The repo is public, so it lists only verified decisions
+and pitfalls whose slug another committed file already names, by date, slug and
+title; rulings stay on `docs/reference/sam_rulings.md`.
 
 **sam_rulings parity checker (`kb/_check_sam_rulings_parity.py`)** — read-only
 comparison of dated rows on `docs/reference/sam_rulings.md` against a

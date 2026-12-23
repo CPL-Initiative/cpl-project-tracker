@@ -77,8 +77,8 @@ bake = src[src.index("# ---- typical-units RANGE"):src.index("# Official-ID row 
 check("the M-ID bake reads the displayed members (_row_ents) and hands them over",
       bool(re.search(r"shown = \[e\[\"u\"\] for e in _row_ents\(r\) .*\n\s+lo, hi, u = _units_from_members\(\s*shown, mus,",
                      bake)), True)
-uc = open(os.path.join(ROOT, "unified_courses.js"), encoding="utf-8").read()
-check("the Units cell calls no spread an over-merge to split",
+uc = open(os.path.join(ROOT, "coci_lookup.js"), encoding="utf-8").read()
+check("the Courses List calls no spread an over-merge to split",
       [p for p in ("Unit spread > 2", "over-merge of different unit-load variants") if p in uc], [])
 
 print(f"\n{'FAILED: ' + ', '.join(fails) if fails else 'all checks passed'}")

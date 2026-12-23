@@ -1,7 +1,7 @@
 ---
 title: Playbook — auto-write cpl_memory at every checkpoint (Phase 3 of the memory loop)
 created: 2026-07-24
-updated: 2026-09-24
+updated: 2026-12-23
 tags: [playbook, memory, supabase, checkpoint, governance, obsidian-target]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -198,8 +198,8 @@ from public.cpl_memory m where m.slug in ('<slug1>','<slug2>');
   a committed receipt with one `cpl_memory_log` row per write
   (`kb/memory_audit/2026-09-05-receipt.json`, Session 229).
 - **Optionally** regenerate the Obsidian mirror `docs/memory/cpl_memory.md` from
-  the live table at checkpoint (keeps the vault copy fresh) — nice-to-have, not
-  required.
+  the live table at checkpoint with `kb/_build_cpl_memory_doc.py` (its docstring gives
+  the export; it lists only what is already public) — nice-to-have, not required.
 
 ## See also
 

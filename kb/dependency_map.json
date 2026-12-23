@@ -90,14 +90,14 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 4973
+     "line": 5067
     },
     {
      "id": "module:prototype/check_skyview_sweep.js",
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 464
+     "line": 465
     },
     {
      "id": "module:sierra/sierra.js",
@@ -1109,7 +1109,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2589,
+     "line": 2606,
      "tabs": [
       "coci-lookup"
      ]
@@ -2499,7 +2499,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2236,
+     "line": 2253,
      "tabs": [
       "coci-lookup"
      ]
@@ -2826,7 +2826,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 6575
+     "line": 6680
     }
    ],
    "main_committers": []
@@ -6105,7 +6105,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 515
+     "line": 520
     },
     {
      "id": "script:kb/_esl_monthly_pass.py",
@@ -6362,7 +6362,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2307
+     "line": 2389
     },
     {
      "id": "page:prototype/skyview.html",
@@ -7295,7 +7295,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3109,
+     "line": 3128,
      "tabs": [
       "coci-lookup"
      ]
@@ -7765,7 +7765,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2245,
+     "line": 2262,
      "tabs": [
       "coci-lookup"
      ]
@@ -7893,7 +7893,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2916,
+     "line": 2935,
      "tabs": [
       "coci-lookup"
      ]
@@ -7926,7 +7926,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2650,
+     "line": 2668,
      "tabs": [
       "coci-lookup"
      ]
@@ -8002,7 +8002,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2987,
+     "line": 3006,
      "tabs": [
       "coci-lookup"
      ]
@@ -8875,7 +8875,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 2115
+     "line": 2117
     },
     {
      "id": "page:prototype/skyview.html",
@@ -9364,7 +9364,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 61
+     "line": 66
     }
    ],
    "producers": [
@@ -9487,7 +9487,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 42
+     "line": 55
     }
    ],
    "served": false,
@@ -14500,14 +14500,14 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 98
+     "line": 101
     },
     {
      "id": "script:kb/_fold_unclassified.py",
      "kind": "script",
      "direction": "write",
      "how": "literal",
-     "line": 98
+     "line": 101
     },
     {
      "id": "script:kb/_honors_two_row_delete_s652.py",
@@ -18643,7 +18643,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 99
+     "line": 102
     },
     {
      "id": "script:kb/exhibit_blocker_rules.py",
@@ -18918,14 +18918,14 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 96
+     "line": 99
     },
     {
      "id": "script:kb/_fold_unclassified.py",
      "kind": "script",
      "direction": "write",
      "how": "literal",
-     "line": 96
+     "line": 99
     },
     {
      "id": "script:kb/_ib_fold_apply.py",
@@ -19430,7 +19430,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1829,
+     "line": 1846,
      "tabs": [
       "coci-lookup"
      ]
@@ -20533,7 +20533,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 48
+     "line": 50
     },
     {
      "id": "script:kb/exhibit_blocker_rules.py",
@@ -25000,7 +25000,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2409
+     "line": 2491
     },
     {
      "id": "page:prototype/skyview.html",
@@ -27443,7 +27443,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2096,
+     "line": 2113,
      "tabs": [
       "coci-lookup"
      ]
@@ -28466,7 +28466,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1423,
+     "line": 1440,
      "tabs": [
       "coci-lookup"
      ]
@@ -28779,7 +28779,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2235,
+     "line": 2252,
      "tabs": [
       "coci-lookup"
      ]
@@ -29771,7 +29771,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 93
+     "line": 96
     },
     {
      "id": "script:kb/_preseed_unclassified.py",
@@ -29792,7 +29792,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 49
+     "line": 51
     }
    ],
    "producers": [
@@ -29920,7 +29920,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 94
+     "line": 97
     },
     {
      "id": "script:kb/_suggest_unclassified.py",
@@ -30063,7 +30063,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 302
+     "line": 305
     },
     {
      "id": "script:kb/_cer_procedures.py",
@@ -30161,14 +30161,14 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 95
+     "line": 98
     },
     {
      "id": "script:kb/_fold_unclassified.py",
      "kind": "script",
      "direction": "write",
      "how": "literal",
-     "line": 95
+     "line": 98
     },
     {
      "id": "script:kb/_ib_fold_apply.py",
@@ -30245,7 +30245,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 47
+     "line": 49
     },
     {
      "id": "script:kb/exhibit_blocker_rules.py",
@@ -33164,7 +33164,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 2116
+     "line": 2118
     },
     {
      "id": "page:prototype/skyview.html",
@@ -33211,7 +33211,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 500
+     "line": 505
     }
    ],
    "served": false,
@@ -34802,7 +34802,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 2114
+     "line": 2116
     },
     {
      "id": "page:prototype/skyview.html",
@@ -43398,7 +43398,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1853,
+     "line": 1870,
      "tabs": [
       "coci-lookup"
      ]
@@ -43608,7 +43608,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1447,
+     "line": 1464,
      "tabs": [
       "coci-lookup"
      ]
@@ -43905,7 +43905,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2651,
+     "line": 2669,
      "tabs": [
       "coci-lookup"
      ]
@@ -45421,7 +45421,7 @@
      "kind": "script",
      "direction": "call",
      "how": "literal",
-     "line": 71
+     "line": 76
     }
    ],
    "main_committers": []
@@ -45547,7 +45547,7 @@
      "kind": "script",
      "direction": "call",
      "how": "literal",
-     "line": 72
+     "line": 77
     }
    ],
    "main_committers": []
@@ -73595,14 +73595,14 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2673
+     "line": 2756
     },
     {
      "id": "module:prototype/ccr_universe.js",
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 7265
+     "line": 7371
     },
     {
      "id": "module:statewide_interactive.js",
@@ -73705,7 +73705,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 114
+     "line": 117
     },
     {
      "id": "script:kb/_cer_procedures.py",

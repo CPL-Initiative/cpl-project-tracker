@@ -1,0 +1,87 @@
+{
+  "table": "kb_curation",
+  "mode": "commit",
+  "at": "2026-12-23T20-16-52Z",
+  "ruling": "Sam, 2026-12-23 at 7:37 AM PT, the Dec 23 morning brief, item 3: '3 y' (card 32a963481282 among the six). And Sam in session, 2026-12-23: \"We shouldn't have a rule that only a person can save. It we've already put it through and it's high confidence, it should be good to go.\"",
+  "cohort": "exhibits-ftech-304-s867@bot",
+  "read": [
+    {
+      "course_id": "_UNCLASSIFIED::FTECH 304\tBuilding Construction for Fire Protection - Industry Certification",
+      "field": "unified_title_assignment",
+      "value": "Building Construction for Fire Protection",
+      "state": "write",
+      "why": "",
+      "live": null
+    },
+    {
+      "course_id": "_UNCLASSIFIED::FTECH 304\tBuilding Construction for Fire Protection - Industry Certification",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "state": "write",
+      "why": "",
+      "live": null
+    }
+  ],
+  "rows": [
+    {
+      "course_id": "_UNCLASSIFIED::FTECH 304\tBuilding Construction for Fire Protection - Industry Certification",
+      "field": "unified_title_assignment",
+      "value": "Building Construction for Fire Protection",
+      "reviewer_email": "exhibits-ftech-304-s867@bot"
+    },
+    {
+      "course_id": "_UNCLASSIFIED::FTECH 304\tBuilding Construction for Fire Protection - Industry Certification",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "reviewer_email": "exhibits-ftech-304-s867@bot"
+    }
+  ],
+  "replaces": [],
+  "retires": [],
+  "result": "written",
+  "inserted": [
+    {
+      "course_id": "_UNCLASSIFIED::FTECH 304\tBuilding Construction for Fire Protection - Industry Certification",
+      "field": "unified_title_assignment",
+      "value": "Building Construction for Fire Protection",
+      "reviewer_email": "exhibits-ftech-304-s867@bot"
+    },
+    {
+      "course_id": "_UNCLASSIFIED::FTECH 304\tBuilding Construction for Fire Protection - Industry Certification",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "reviewer_email": "exhibits-ftech-304-s867@bot"
+    }
+  ],
+  "skipped_as_duplicate": [],
+  "replaced": [],
+  "replace_missed": [],
+  "retire_missed": [],
+  "retired": [],
+  "read_back": [
+    {
+      "course_id": "_UNCLASSIFIED::FTECH 304\tBuilding Construction for Fire Protection - Industry Certification",
+      "field": "unified_title_assignment",
+      "value": "Building Construction for Fire Protection",
+      "state": "written",
+      "why": "already holds this value (by exhibits-ftech-304-s867@bot)",
+      "live": {
+        "value": "Building Construction for Fire Protection",
+        "reviewer_email": "exhibits-ftech-304-s867@bot",
+        "reviewed_at": "2026-12-23T20:16:52.518393+00:00"
+      }
+    },
+    {
+      "course_id": "_UNCLASSIFIED::FTECH 304\tBuilding Construction for Fire Protection - Industry Certification",
+      "field": "issuing_agency_assignment",
+      "value": "California Community Colleges",
+      "state": "written",
+      "why": "already holds this value (by exhibits-ftech-304-s867@bot)",
+      "live": {
+        "value": "California Community Colleges",
+        "reviewer_email": "exhibits-ftech-304-s867@bot",
+        "reviewed_at": "2026-12-23T20:16:52.518393+00:00"
+      }
+    }
+  ]
+}

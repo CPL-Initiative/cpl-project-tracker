@@ -17,6 +17,8 @@ Human override:
   - a person's saved assignment naming another title re-points the entry through the fold's supersede lane
     (kb/_fold_unclassified.py treats an AI-checked stamp as a machine draft against a person's save), and the new
     entry carries the person's stamp;
+  - a cohort's row naming another title re-points the entry only when it is newer than the stamp (Sam, 2026-12-23:
+    "We shouldn't have a rule that only a person can save.");
   - a person's saved assignment naming the same title hands the stamp to that person (full credit), here, nightly.
 Undo: `--undo` takes every AI-checked stamp back off and writes HOLD, so the nightly stamps nothing until a change
 removes it. A stamp a person took over is a person's and stays.

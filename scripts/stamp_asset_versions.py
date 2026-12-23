@@ -52,12 +52,6 @@ manifest, one consumer, no per-tab bookkeeping.
 
 WHAT THIS DELIBERATELY DOES NOT TOUCH
 -------------------------------------
-`unified_courses.js` builds its lazy URLs through its own `_eraSrc()`, which pins
-them to the DATASET era rather than to file content (Session 42). That is not a
-cache trick: re-mint slot reuse means one id can denote a different course family
-in a different era, so an era-mixed join renders another family's members under a
-row. A content hash cannot express that, so `_eraSrc` is left exactly as it is.
-
 The three `docx.min.js` injections (annual_report, master_report,
 college_report_generator) are a vendor bundle that changes ~never; left alone
 rather than threaded through a helper for no benefit.

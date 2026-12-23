@@ -13,6 +13,9 @@ related:
   - docs/ccr_cluster_cleanup_lessons.md
 ---
 
+> **2026-12-23:** the Common Course Reference tab and `unified_courses.js` are retired. The fold described here still
+> runs; saves now come from SkyView and the Courses List (`coci_lookup.js`). The parts about the tab's own replay are history.
+
 # CCR curation sync & live-merge durability
 
 The recurring confusion (Sam hit it Session 69 after a 12→1 merge): *"do I lose my

@@ -27,7 +27,7 @@ const DATA_FILES = [
   "statewide_prescriptive.js",
   "credential_reference_data.js",
 ];
-const CONSUMERS = ["unified_courses.js", "statewide_interactive.js", "credential_reference.js"];
+const CONSUMERS = ["statewide_interactive.js", "credential_reference.js"];
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Part A — static invariants on the shipped HTML + sources
@@ -48,11 +48,8 @@ CONSUMERS.forEach(function (f) {
 });
 
 // Each consumer wires the lazy boot for its tab + data file(s).
-const ucSrc = fs.readFileSync("unified_courses.js", "utf8");
 const swSrc = fs.readFileSync("statewide_interactive.js", "utf8");
 const crSrc = fs.readFileSync("credential_reference.js", "utf8");
-check("unified_courses.js: onActivate(unified-courses)", /CPL_TABS\.onActivate\("unified-courses"/.test(ucSrc));
-check("unified_courses.js: loadScript(unified_courses_data.js)", /CPL_TABS\.loadScript\("unified_courses_data\.js"/.test(ucSrc));
 check("statewide_interactive.js: onActivate(exhibit-adoption)", /CPL_TABS\.onActivate\("exhibit-adoption"/.test(swSrc));
 check("statewide_interactive.js: loadScript(statewide_data.js)", /CPL_TABS\.loadScript\("statewide_data\.js"/.test(swSrc));
 check("statewide_interactive.js: loadScript(statewide_prescriptive.js)", /CPL_TABS\.loadScript\("statewide_prescriptive\.js"/.test(swSrc));
@@ -66,6 +63,9 @@ const swListStart = py.indexOf("sw_scripts = [");
 const swListEnd = py.indexOf("]", swListStart);
 const swList = swListStart !== -1 ? py.slice(swListStart, swListEnd) : "";
 check("generator sw_scripts excludes unified_courses_data.js", swList.indexOf("unified_courses_data.js") === -1);
+// The retired Common Course Reference tab (2026-12-23): were the daily build to put its script tag back, every page
+// would ask for a file that is gone.
+check("generator sw_scripts excludes the retired unified_courses.js", swListStart !== -1 && swList.indexOf("src=\"unified_courses.js\"") === -1);
 check("generator sw_scripts excludes statewide_data.js", swList.indexOf("statewide_data.js") === -1);
 check("generator strips deprecated eager data tags", /Strip the deprecated EAGER data/.test(py));
 DATA_FILES.forEach(function (f) {
@@ -79,12 +79,12 @@ const tabsSrc = fs.readFileSync("tabs.js", "utf8");
 const html = `<!DOCTYPE html><html><body>
   <nav class="cpl-tabs">
     <button class="cpl-tab" data-tab="dashboard">Dashboard</button>
-    <button class="cpl-tab" data-tab="unified-courses">CCR</button>
+    <button class="cpl-tab" data-tab="coci-lookup">Courses</button>
     <button class="cpl-tab" data-tab="exhibit-adoption">EACR</button>
     <button class="cpl-tab" data-tab="credential-reference">CER</button>
   </nav>
   <div class="cpl-tab-pane" data-tab="dashboard">D</div>
-  <div class="cpl-tab-pane" data-tab="unified-courses">U</div>
+  <div class="cpl-tab-pane" data-tab="coci-lookup">U</div>
   <div class="cpl-tab-pane" data-tab="exhibit-adoption">E</div>
   <div class="cpl-tab-pane" data-tab="credential-reference">C</div>
 </body></html>`;
@@ -106,19 +106,19 @@ check("default active tab is dashboard", T && T.current() === "dashboard");
 // onActivate for a NON-default tab must NOT fire while dashboard is active —
 // THIS is the perf guarantee (the heavy data isn't pulled on the default load).
 let ccrBoots = 0;
-T.onActivate("unified-courses", function () { ccrBoots++; });
-check("CCR boot does NOT fire on default (dashboard) load", ccrBoots === 0);
+T.onActivate("coci-lookup", function () { ccrBoots++; });
+check("Courses boot does NOT fire on default (dashboard) load", ccrBoots === 0);
 
 // onActivate for the CURRENTLY active tab fires immediately (deep-link/refresh).
 let dashBoots = 0;
 T.onActivate("dashboard", function () { dashBoots++; });
 check("onActivate fires immediately when its tab is already active", dashBoots === 1);
 
-// Activating the CCR tab fires its boot exactly once; re-activating doesn't repeat.
-T.navigate("unified-courses");
-check("CCR boot fires when its tab is activated", ccrBoots === 1);
-T.navigate("unified-courses");
-check("CCR boot does not re-fire on re-activation", ccrBoots === 1);
+// Activating the Courses tab fires its boot exactly once; re-activating doesn't repeat.
+T.navigate("coci-lookup");
+check("Courses boot fires when its tab is activated", ccrBoots === 1);
+T.navigate("coci-lookup");
+check("Courses boot does not re-fire on re-activation", ccrBoots === 1);
 
 // loadScript injects the data script once, on demand, and fires cb on load.
 let loaded = 0;

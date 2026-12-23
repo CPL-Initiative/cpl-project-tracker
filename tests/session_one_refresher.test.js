@@ -217,8 +217,9 @@ function boot() {
       }
     })(".");
     const others = found.filter((f) => f !== "cpl_session.js").sort();
-    check("the scan finds cpl_session.js and the seven module refreshers (" + found.length + " files)",
-      found.includes("cpl_session.js") && others.length >= 7);
+    // Seven until 2026-12-23, when unified_courses.js retired with its tab.
+    check("the scan finds cpl_session.js and the six module refreshers (" + found.length + " files)",
+      found.includes("cpl_session.js") && others.length >= 6);
 
     for (const f of others) {
       const src = fs.readFileSync(f, "utf8");

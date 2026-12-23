@@ -15,10 +15,11 @@ related:
 
 One per session, newest first. **Only the highest-numbered handoff is authoritative** — the rest are history.
 
-818 document(s).
+819 document(s).
 
 | N | Handoff | Created |
 |---|---|---|
+| 870 | [Session 870 handoff (written by Sky 869)](../session_870_handoff.md) |  |
 | 869 | [Session 869 handoff (written by Sky 868)](../session_869_handoff.md) |  |
 | 868 | [Session 868 handoff (written by Sky 867)](../session_868_handoff.md) |  |
 | 867 | [Session 867 handoff (written by Sky 866)](../session_867_handoff.md) |  |

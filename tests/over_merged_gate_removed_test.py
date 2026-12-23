@@ -117,8 +117,5 @@ found = {os.path.relpath(p, ROOT): code_hits(p) for p in files}
 found = {k: v for k, v in found.items() if v}
 check("no code in excel_to_dashboard.py or kb/*.py reads the flag", not found, found)
 
-js = open(os.path.join(ROOT, "unified_courses.js"), encoding="utf-8").read()
-check("unified_courses.js reads no flag of that name", not re.search(r"\." + FLAG + r"\b", js))
-
 print(f"\n{'ALL PASSED' if not failures else str(len(failures)) + ' FAILED'}")
 sys.exit(1 if failures else 0)

@@ -263,12 +263,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   ok("Go to names where you are and offers every other view of this page",
     goto[0] === "[here] SkyView" && goto.includes("Comprehensive view") && goto.includes("By discipline") &&
     goto.includes("By subject") && goto.includes("ESL packaging") && goto.includes("How SkyView works"), goto.join(" · "));
-  ok("stand-alone there is no 'Open in its own tab' (that is the framed door)", !goto.includes("Open in its own tab"));
 
   /* ── the two ways OUT need a rung (Sam, 2026-09-18) ──────────────────────
    * "Team code or magic should be able to navigate to all links." Both COBI
-   * links render only when NOT framed — only on the stand-alone page, which is
-   * exactly the page shared outside the team. The sweep holds the phrase (see
+   * links are on exactly the page shared outside the team. The sweep holds the phrase (see
    * grantStageRung), so it starts on the curator's side of the gate. */
   ok("with the team phrase both COBI links appear", goto.includes("Courses List") && goto.includes("COBI"), goto.join(" · "));
   ok("…as links out to COBI in a new tab", await page.evaluate(() => { const a = document.getElementById("u-ccr-list"), c = document.getElementById("u-cobi"); return a && a.tagName === "A" && /index\.html#coci-lookup\/courses$/.test(a.getAttribute("href")) && a.target === "_blank" && c && c.tagName === "A"; }));

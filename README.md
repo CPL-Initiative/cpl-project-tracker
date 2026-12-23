@@ -51,9 +51,7 @@ The whole ecosystem, end-to-end:
    work-item Projects grid — sub-activities render once, as Activity cards,
    and are immune to project Table/Archive; a ＋ Add-project flow creates new
    work items), Annual Goals (+ a Projects section listing the work items), Budget, Vision 2030, a
-   per-college **Common Course Reference** curation tab (expand a course → an
-   **inverse view** of the EACR: the aligned exhibits/credentials that articulate
-   to it), a **Common Subjects Reference** tab (opening on its Progress dash since S425, a card per step with its procedure, the table as the Reference view; faculty-facing per-discipline
+   **Courses List** with SkyView, its map, a **Common Subjects Reference** tab (opening on its Progress dash since S425, a card per step with its procedure, the table as the Reference view; faculty-facing per-discipline
    curation with validate workflow + TOP/CTE/CIP columns + collapsible category
    groupings; a **"CPL opportunities"** column rolls up how many credentials
    articulate to each discipline; Variants column shows the raw local college
@@ -229,10 +227,11 @@ The whole ecosystem, end-to-end:
    title and discipline as a catalog course, the catalog course proposed as
    the survivor, recomputed every build — never merged by a script. The rules in plain language:
    [`docs/ccr_rules_brief.md`](docs/ccr_rules_brief.md).
-4. **The Common Course Reference curation tab** (formerly "Unified Courses" —
-   renamed to avoid UC/University-of-California confusion and to signal that
-   the tab is a *reference faculty consult*, not an authority replacing them).
-   **It opens on SkyView** — the whole reference as one map, filling the
+4. **SkyView and the Courses List: the Common Course Reference** (named to signal
+   a *reference faculty consult*, not an authority replacing them). The tab that
+   carried its table retired on 2026-12-23: its work, filters and edits are in
+   *Courses and Programs*' Courses List, and its old address opens there.
+   **SkyView** is the whole reference as one map, filling the
    window on its own (2026-09-05) — and since 2026-09-07 **as the Sky**: the
    reference as the night sky seen through a window, with the **Globe** one
    click away on the same canvas (the flat **Map** is still routable at
@@ -240,12 +239,11 @@ The whole ecosystem, end-to-end:
    Day one control away, a slow turn that stops at the first touch, and drag
    and drop on the curve. **On a phone** (2026-09-09) the control row folds
    behind the word *Controls* and opens as a sheet at the bottom, the legend
-   starts closed and the map takes 86% of the window; **pinch zooms**. COBI's header and side menu fold away and
-   the ☰ at the map's top left brings the menu back, while the window controls
-   at the row's right step between the map inside COBI, the map alone and the
+   starts closed and the map takes 86% of the window; **pinch zooms**. The window controls
+   at the row's right step between the comprehensive view, the map alone and the
    browser's full screen; the map's More menu reaches the comprehensive view,
-   the *Disciplines and subjects* workspace, *How SkyView works* and the table,
-   and `#unified-courses/list` opens the table directly. Two words next to
+   the *Disciplines and subjects* workspace, *How SkyView works* and the Courses
+   List. Two words next to
    *Show*: **Courses | CPL** (2026-09-10) swaps the map's universe — the
    courses, or the 1,987 curated credentials with the local MAP exhibits
    folded into each, the courses articulated to them (each a door back onto
@@ -257,39 +255,18 @@ The whole ecosystem, end-to-end:
    SkyView, which turns it into a selection on the map — the map answers by
    moving, and anything it cannot find on the map it says so rather than
    quietly leaving out. Its answer prints **beside the search box**, where you
-   typed. **Isolate** draws only what you selected, a discipline included —
-   authenticated reviewers (Supabase
-   magic-link auth) curate disciplines, merge variants, and verify
-   inferred values. Edits write to a live Supabase table and overlay the
-   git-tracked KB. **Eligible-units + Students columns + a 🎯 Cleanup-impact
-   preset** (Session 37) rank the cleanup queue by real CPL student-credit
-   payoff (rolled up from the Common Exhibit Reference via the articulation
-   crosswalk), not just a structural proxy. **Session 38:** the Subject
-   column/filter shows the **canonical SUBJ4** (raw local codes on hover), a
-   surfaced **"⚇ Merge"** affordance leads each row's actions cell, the
-   expanded member table is **click-to-sort**, and Units shows a **range**
-   (e.g. `1–1.5`) with a ⚠ alarm when the spread exceeds 2.0 — a likely
-   over-merge signal. **Session 70 — the merge workspace:** the per-row ⚇ Merge
-   dialog can now **re-discipline** the surviving course (its Common SUBJ shows
-   the new canonical immediately with a ⟲ "re-keys at the next fold" marker; a
-   course with **no** discipline now shows a blank Common SUBJ instead of a
-   non-canonical local code, and the **Triage** worklist has a **"Subject-code
-   outlier"** lane that flags courses a title keyword likely mis-disciplined,
-   each with a suggested fix — Session 113), and
-   the ✨ Suggested-merges worklist gained **Beg/Int/Adv/Lab/WkExp level filters**,
-   a global **Conservative↔Aggressive** slider, **opt-in checkboxes** (only the ★
-   target pre-checked), and a **morphological fold** so word-order/suffix variants
-   (Conversational ↔ Conversation) group together, with an amber **"⚠ Spans N
-   disciplines"** flag on cross-discipline groups.
+   typed. **Isolate** draws only what you selected, a discipline included.
+   A signed-in reviewer saves moves and merges to a live table that overlays the
+   git-tracked KB; the Courses List renames a common course, sets its common
+   subject, confirms it, and takes a saved merge back.
 5. **The row Trust-Card auditor** (`kb/_row_audit.py`) — produces a per-row
    Trust Card for every M-ID + Cluster with a `faculty_trust_score` (the
    bar for cross-college articulation adoption) and an `mc_ready_score`
    (the destination — Model Curriculum readiness for ASCCC C-ID
    submission). 11 active rules cross-validate discipline assignments
    against title, TOP code, description, and member aggregation. The
-   UCL surfaces findings as a "⚠ N · 0.XX" chip color-graded by severity,
-   with a `Triage:` filter to carve the cleanup queue (8 modes including
-   "3+ findings" for the high-confidence misassignment subset). Full
+   Courses List carries its findings as filters, and the Pipeline tab counts
+   them under the same words. Full
    decisions + lessons: [`docs/unified_courses_audit_lessons.md`](docs/unified_courses_audit_lessons.md).
    See `CLAUDE.md §11` for the M-ID → CIDx pipeline framing.
 6. **Custom Word reports** — a per-college "[College Name] CPL Update"

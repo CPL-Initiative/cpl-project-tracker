@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "built_from": {
-  "audit": "2026-12-23T15:52:40+00:00",
+  "audit": "2026-12-23T19:54:20+00:00",
   "unified_titles": 6277
  },
  "rule": {
@@ -7178,12 +7178,8 @@
    "group": ""
   },
   "California Water": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "California Water (Industry Certification)": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "Credit By Exam and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "California Wines": {
    "type": "Credit By Exam",
@@ -7718,12 +7714,8 @@
    "group": ""
   },
   "College Algebra": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "College Algebra (Industry Certification)": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "Credit By Exam and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "College Algebra for Liberal Arts": {
    "type": "Credit By Exam",
@@ -7834,12 +7826,8 @@
    "group": ""
   },
   "Communications in Criminal Justice": {
-   "type": "Portfolio Review",
-   "group": "graded"
-  },
-  "Communications in Criminal Justice (Industry Certification)": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "Portfolio Review and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "Community Health Worker Certificate": {
    "type": "CPL type not recorded",
@@ -8582,12 +8570,8 @@
    "group": "cert"
   },
   "Dairy Management": {
-   "type": "Credit By Exam and Portfolio Review (mixed)",
-   "group": "graded"
-  },
-  "Dairy Management (Industry Certification)": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "Dairy Products, Breakfast Foods, Salads, and Appetizers": {
    "type": "Credit By Exam",
@@ -8726,12 +8710,8 @@
    "group": "graded"
   },
   "Diesel Engine Principles": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "Diesel Engine Principles (Industry Certification)": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "Credit By Exam and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "Diesel Engines": {
    "type": "Credit By Exam",

@@ -30,19 +30,38 @@ def check(name, cond, detail=""):
 
 
 rows = mod.load_rows(FIXTURE)
-text = mod.render(rows, updated="2026-12-20")
+verified = {"pr-edit-generator-not-html", "p-never-force-push-main", "r-pipe-in-title"}
+kept, left = mod.select(rows, verified | {"f-kpi-history-no-gaps", "d-old-naming", "d-contact-in-title", "d-on-the-rulings-page"},
+                        {"d-on-the-rulings-page"})
+text = mod.render(kept, updated="2026-12-20")
 
-check("loads five fixture rows", len(rows) == 5, len(rows))
-check("default digest omits superseded rows", "d-old-naming" not in text)
-check("keeps a proposed row, labeled", "`f-kpi-history-no-gaps`" in text and "| proposed |" in text)
-check("keeps a verified procedure", "`pr-edit-generator-not-html`" in text)
-check("escapes a pipe inside a summary", "Keep A \\| B as two labels" in text)
+check("loads the fixture rows", len(rows) == 8, len(rows))
+check("lists only verified decisions and pitfalls",
+      sorted(r["slug"] for r in kept) == ["p-never-force-push-main", "r-pipe-in-title"], [r["slug"] for r in kept])
+check("a proposed or superseded row is left out", left["not verified"] == 2 and "d-old-naming" not in text, left)
+check("a slug no committed file names is left out", left["not public yet"] == 1 and "d-internal-only" not in text, left)
+check("a ruling on the rulings page is left out", left["already on the rulings page"] == 1, left)
+check("a title with an email address is left out", left["a contact detail in the title"] == 1 and "example.org" not in text, left)
+check("shows no summary", "one cell break" not in text and "Pages serves from main" not in text)
+check("escapes a pipe inside a title", "Keep A \\| B" in text)
+british = mod.render([dict(kept[0], slug="d-the-colour-rule", title="The colour rule")], updated="2026-12-20")
+check("a title prints in American spelling and its slug is untouched",
+      "The color rule" in british and "`d-the-colour-rule`" in british, british[-300:])
 check("frontmatter names the generator", "kb/_build_cpl_memory_doc.py" in text)
-check("groups procedures before facts", text.index("## Procedures") < text.index("## Facts"))
-check("does not dump superseded heading content", "must not appear in the default digest" not in text)
 
-with_super = mod.render(rows, include_superseded=True, updated="2026-12-20")
-check("include-superseded keeps the retired row", "d-old-naming" in with_super)
+with tempfile.TemporaryDirectory() as tmp:
+    subprocess.check_call(["git", "init", "-q"], cwd=tmp)
+    os.makedirs(os.path.join(tmp, "docs", "memory"))
+    for rel, body in (("a.md", "see `d-one-two`"), ("docs/memory/cpl_memory.md", "`d-only-in-the-digest`"),
+                      ("b.json", '{"slug": "d-long-slug-with-tail"}'), ("c.txt", "d-in-a-text-file")):
+        with open(os.path.join(tmp, rel), "w") as fh:
+            fh.write(body)
+    subprocess.check_call(["git", "add", "-A"], cwd=tmp)
+    with open(os.path.join(tmp, "new.md"), "w") as fh:
+        fh.write("`d-not-committed`")
+    got = mod.public_slugs({"d-one-two", "d-only-in-the-digest", "d-in-a-text-file", "d-not-committed",
+                            "d-long-slug", "d-long-slug-with-tail"}, tmp)
+    check("public means a tracked file other than the digest", got == {"d-one-two", "d-long-slug-with-tail"}, got)
 
 # MCP envelope
 envelope = {"result": "ok " + json.dumps(rows)}
@@ -50,7 +69,7 @@ with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
     json.dump(envelope, fh)
     env_path = fh.name
 try:
-    check("accepts the MCP result envelope", len(mod.load_rows(env_path)) == 5)
+    check("accepts the MCP result envelope", len(mod.load_rows(env_path)) == 8)
 finally:
     os.unlink(env_path)
 
@@ -61,7 +80,7 @@ with tempfile.TemporaryDirectory() as tmp:
     )
     check("write mode exits 0", rc == 0, rc)
     written = open(out, encoding="utf-8").read()
-    check("write mode matches render()", written == text)
+    check("write mode wrote the digest", written.startswith("---\ntitle: CPL unified memory"))
     rc_ok = subprocess.call(
         [sys.executable, SCRIPT, "--from-json", FIXTURE, "--out", out, "--updated", "2026-12-20", "--check"]
     )

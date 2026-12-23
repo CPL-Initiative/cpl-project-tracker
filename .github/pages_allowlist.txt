@@ -728,7 +728,6 @@ publish tmc_college_adts.js
 publish tmc_college_courses.js
 publish tmc_ge_patterns.js
 publish tmc_templates.js
-publish unified_courses.js
 publish unified_courses_aligned.js
 publish unified_courses_data.js
 publish unified_courses_details.js
