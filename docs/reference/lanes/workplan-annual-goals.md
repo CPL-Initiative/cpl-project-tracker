@@ -1,7 +1,7 @@
 ---
 title: "Annual Workplan Goals / adding, moving and counting sub-activities — lane state"
 created: 2026-10-12
-updated: 2026-11-14
+updated: 2026-12-23
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -18,6 +18,10 @@ related:
 **What this lane is:** the Annual Workplan Goals tab as the one editor of the workplan's structure (add, move, set targets, say what each number counts), wired to the Activities tab and the report generator, plus the Activities tab's generated activity summaries.
 
 ## Status
+
+**RULED (Sam, 2026-12-23, 7:37 AM PT): the Apprenticeship Sprint card keeps 10,000 apprentices for 2026-27.** That is the
+Sprint plan's figure (2026-07-19); workplan 3.1.3 says 2,500 and this tab still holds it. The dashboard card (#5323) is
+unchanged (`d-apprenticeship-card-goal-10000-and-goal2-count-s866`).
 
 ✅ **S438 SkySumac (2026-10-20): no Total column, the details folded, gray borders only, links to the cards (#2291,
 live after dashboard run 619).** Sam's asks of the morning: the Total column *"mis-states the 2030 target"* (most

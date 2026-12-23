@@ -96,8 +96,9 @@ WORK ORDER (tail mode, Sam, Dec 13)
    in one line with the count.
 4. Free rotation captures: the first firing of Monday and Thursday only, five colleges, oldest capture first.
 5. No keep-better reread: never dispatch step=reread. A wrong live row is a hunt row.
-6. Time left: the waiting Library briefs, Exhibits-tab rules, re-analysis and credential requests
-   (scheduled_sessions steps 6-10), oldest first.
+6. Time left: the Library's revise requests, Exhibits-tab rules, re-analysis and credential requests
+   (scheduled_sessions steps 6-10), oldest first. A Library row that reads requested waits for the person's
+   Make the draft; no session drafts it.
 No outreach to a college without Sam's explicit OK.
 ```
 

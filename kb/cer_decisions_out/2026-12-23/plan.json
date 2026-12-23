@@ -1,0 +1,72 @@
+{
+ "about": "Five of the six Another look cards (kb/status/commons.json, batch of 2026-12-22T17:41:36Z) whose proposal drops '(Industry Certification)' from a course's title. Each local title is an unreviewed machine draft of 2026-05-20 that no person placed, so each row is insert-only and holds unless kb/unified_titles.json still carries that draft. The nightly fold then moves the title. The sixth card, 32a963481282 (FTECH 304, Building Construction for Fire Protection), is approved and not in this plan: exhibit-ai-checked-d13@bot stamped its title on 2026-12-17, the applier holds a stamped title, and the fold moves one only for a person's own save.",
+ "ruling": "Sam, 2026-12-23 at 7:37 AM PT, the Dec 23 morning brief, item 3: '3 y', approving all six cleanups dropping `(Industry Certification)` (`32a963481282`, `940060d927ba`, `ec6b2fc1cf98`, `57d72d090967`, `1387e083d8ec`, `e9f6824a3ede`).",
+ "cohort": "exhibits-another-look-s867@bot",
+ "rows": [
+  {
+   "course_id": "_UNCLASSIFIED::ENSCI 110\tCalifornia Water - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "California Water",
+   "over_machine_draft": "California Water (Industry Certification)",
+   "card": "940060d927ba"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ENSCI 110\tCalifornia Water - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "card": "940060d927ba"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::MATH 111\tCollege Algebra - Industry Certificate",
+   "field": "unified_title_assignment",
+   "value": "College Algebra",
+   "over_machine_draft": "College Algebra (Industry Certification)",
+   "card": "ec6b2fc1cf98"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::MATH 111\tCollege Algebra - Industry Certificate",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "card": "ec6b2fc1cf98"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ADJU 310\tCommunications in Criminal Justice - Industry Certificate",
+   "field": "unified_title_assignment",
+   "value": "Communications in Criminal Justice",
+   "over_machine_draft": "Communications in Criminal Justice (Industry Certification)",
+   "card": "57d72d090967"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ADJU 310\tCommunications in Criminal Justice - Industry Certificate",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "card": "57d72d090967"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ANSC 228\tDairy Management - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Dairy Management",
+   "over_machine_draft": "Dairy Management (Industry Certification)",
+   "card": "1387e083d8ec"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ANSC 228\tDairy Management - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "card": "1387e083d8ec"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AGM 241\tDiesel Engine Principles - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Diesel Engine Principles",
+   "over_machine_draft": "Diesel Engine Principles (Industry Certification)",
+   "card": "e9f6824a3ede"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AGM 241\tDiesel Engine Principles - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "card": "e9f6824a3ede"
+  }
+ ]
+}
