@@ -46,7 +46,7 @@ evidence). `OBSERVED_COMPACT_AT` below is only the fallback for a session that
 has not compacted yet, and it is an observation with a date, not a constant.
 
 USAGE
-    python3 kb/_context_budget.py                  # human-readable report
+    python3 kb/_context_budget.py                  # line 1 opens every reply to Sam; line 2 is the detail
     python3 kb/_context_budget.py --json           # machine-readable
     python3 kb/_context_budget.py --transcript P   # explicit transcript
     <hook-json-on-stdin> python3 kb/_context_budget.py --hook
@@ -155,9 +155,11 @@ def measure(path=None):
         return {"status": UNKNOWN, "reason": "no transcript found"}
 
     used, boundaries = read_transcript(path)
+    # A /compact a person ran is not an autocompact, so it does not end the first pass.
+    autocompacts = sum(1 for b in boundaries if b["trigger"] != "manual")
     if used is None:
         return {"status": UNKNOWN, "reason": "no usage rows in transcript",
-                "transcript": path}
+                "transcript": path, "autocompacts": autocompacts}
 
     # Calibrate from real evidence when the session has actually compacted.
     auto = [b["pre"] for b in boundaries if b["trigger"] == "auto"]
@@ -189,10 +191,25 @@ def measure(path=None):
         "warn_below": warn_at,
         "emergency_below": emerg_at,
         "compactions_seen": len(boundaries),
+        "autocompacts": autocompacts,
+        "room_left_pct": max(0, int(100 * remaining / limit)) if limit else 0,
         # Sam, 2026-12-18 (S839): ride through ONE compact, hand off before the
         # second. "c0" = before any compact, "c1" = after the first, and so on.
-        "pass": "c%d" % len(boundaries),
+        "pass": "c%d" % autocompacts,
+        # Sam, 2026-12-23 (S868): a session hands off once, at the warning line of a pass that follows an autocompact.
+        "ending": autocompacts >= 1 and status in (WARN, EMERGENCY),
     }
+
+
+def reply_line(m):
+    """The line every reply to Sam opens with (Sam, 2026-12-23): he could not tell whether a session was ending. The
+    meter prints it so that no session judges it."""
+    if m["status"] == UNKNOWN:
+        room = "not measured yet"
+    else:
+        room = "%d%%" % m["room_left_pct"]
+    return "Autocompacts: %d. Room left: %s. **%s**" % (
+        m.get("autocompacts", 0), room, "Ending now." if m.get("ending") else "Still working.")
 
 
 BANNER = {
@@ -203,8 +220,8 @@ BANNER = {
 
 def human(m):
     if m["status"] == UNKNOWN:
-        return "context budget: unmeasurable (%s)" % m.get("reason", "?")
-    head = "{pass} · context: {used:,} / {limit:,} ({pct}%) — {remaining:,} left, " \
+        return "%s\ncontext budget: unmeasurable (%s)" % (reply_line(m), m.get("reason", "?"))
+    head = reply_line(m) + "\ncontext: {used:,} / {limit:,} ({pct}%) — {remaining:,} left, " \
            "{checkpoints_of_runway} checkpoint(s) of runway".format(**m)
     if m["status"] == OK:
         return head
@@ -213,14 +230,18 @@ def human(m):
 
 EXIT = {OK: 0, WARN: 3, EMERGENCY: 4, UNKNOWN: 1}
 
-WARN_TEXT = """Runway is down to about one heavy turn plus one checkpoint. Finish the thought
+WARN_TEXT = """Open the next reply with the "Ending now." line above, word for word.
+
+Runway is down to about one heavy turn plus one checkpoint. Finish the thought
 you are on, then run /checkpoint -- a full one, while it still fits. Tell Sam the
 number rather than checkpointing silently; he may want to redirect the runway.
 
 At one checkpoint of runway this escalates to EMERGENCY and the full list no
 longer fits."""
 
-EMERGENCY_TEXT = """EMERGENCY CHECKPOINT -- do this now, before the next substantive tool call.
+EMERGENCY_TEXT = """Open the next reply with the "Ending now." line above, word for word.
+
+EMERGENCY CHECKPOINT -- do this now, before the next substantive tool call.
 There is room for roughly ONE checkpoint and nothing else, and a single heavy
 turn has been measured at 50,425 tokens, so "one more thing first" can cost the
 whole margin.
@@ -241,10 +262,11 @@ Tell Sam you are doing this and why. Do not ask permission first; a compaction
 mid-question loses the answer."""
 
 
-C0_TEXT = """c0: FIRST PASS -- ride through this compact (Sam, 2026-12-18, S839).
+C0_TEXT = """STILL WORKING: no autocompact yet, so ride through this one (Sam, 2026-12-18, S839).
 No checkpoint yet. Commit and push whatever is in flight so the compact cannot
 strand it, then keep working. The checkpoint and handoff come at the warning
-line of the NEXT pass (c1), before a second compact."""
+line after it, before a second autocompact. The session is not ending: keep the
+"Still working." line on each reply."""
 
 
 def state_path(session):
@@ -269,10 +291,11 @@ def run_hook(payload):
         # emergency line only says "push what is in flight". Keyed by pass so
         # the c1 warning still speaks after a c0 announcement, and a warning
         # in one pass never mutes the next.
-        first_pass = m.get("compactions_seen", 0) == 0
+        first_pass = m.get("autocompacts", 0) == 0
         if first_pass and m["status"] == WARN:
             return 0
-        key = "%s-%s" % (m["pass"], m["status"])
+        stretch = "c%d" % m.get("compactions_seen", 0)
+        key = "%s-%s" % (stretch, m["status"])
 
         sp = state_path(payload.get("session_id"))
         try:
@@ -280,7 +303,7 @@ def run_hook(payload):
         except OSError:
             prev = ""
         # Escalation speaks; a repeat, or a fall back to warn, stays quiet.
-        if prev in (key, "%s-%s" % (m["pass"], EMERGENCY)):
+        if prev in (key, "%s-%s" % (stretch, EMERGENCY)):
             return 0
         try:
             os.makedirs(os.path.dirname(sp), exist_ok=True)

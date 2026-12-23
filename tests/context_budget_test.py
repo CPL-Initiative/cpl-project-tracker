@@ -229,11 +229,12 @@ try:
     d2, _ = run_hook(home, e0, "P")
     check("(5j) c0: the warning line is silent (ride through the compact)", d0 == 0)
     check("(5k) c0: the emergency line says push, not checkpoint",
-          d1 == 2 and "c0" in f1 and "push" in f1 and "DEFERRED" not in f1, f1)
+          d1 == 2 and "**Still working.**" in f1 and "push" in f1 and "DEFERRED" not in f1
+          and "Ending now" not in f1, f1)
     check("(5l) c0: the push note speaks once", d2 == 0)
     d3, f3 = run_hook(home, warn_t, "P")
     check("(5m) after the first compact the c1 warning still speaks",
-          d3 == 2 and "CONTEXT PRESSURE" in f3 and "c1" in f3,
+          d3 == 2 and "CONTEXT PRESSURE" in f3 and "**Ending now.**" in f3,
           "a c0 announcement must not mute the hand-off warning")
     _, m0 = meter(w0)
     _, m1 = meter(warn_t)
@@ -245,6 +246,32 @@ try:
     check("(5p) and the real c1 emergency still speaks", g2 == 2 and "DEFERRED" in h2)
     g3, _ = run_hook(home, transcript(os.path.join(tmp, "w2.jsonl"), 700_000, C1 + C1), "G")
     check("(5q) a c1 emergency does not mute the c2 warning", g3 == 2)
+
+    # ---- (5r) the line that opens every reply (Sam, 2026-12-23, S868) -----
+    # He could not tell whether a session was ending: many ended after the first autocompact. The meter prints the
+    # verdict, so both ways of being wrong are pinned: ending on the first pass, and working past the c1 warning.
+    def first_line(path):
+        r = subprocess.run([sys.executable, METER, "--transcript", path], capture_output=True, text=True, cwd=ROOT)
+        hits = [ln for ln in r.stdout.splitlines() if ln.startswith("Autocompacts:")]
+        return hits[0] if len(hits) == 1 else r.stdout
+    SMALL = [(367_874, "auto")]
+    for tag, want, args in (
+        ("(5r) before any autocompact, even at the emergency line, it is still working",
+         "Autocompacts: 0. Room left: 3%. **Still working.**", (760_000,)),
+        ("(5s) after one autocompact with room, it is still working",
+         "Autocompacts: 1. Room left: 60%. **Still working.**", (147_000, SMALL)),
+        ("(5t) after one autocompact at the warning line, it is ending",
+         "Autocompacts: 1. Room left: 29%. **Ending now.**", (258_000, SMALL)),
+        ("(5u) a /compact a person ran is not an autocompact",
+         "Autocompacts: 0. Room left: 10%. **Still working.**", (700_000, [(200_000, "manual")])),
+    ):
+        got = first_line(transcript(os.path.join(tmp, "line.jsonl"), *args))
+        check(tag, got == want, got)
+    got = first_line(gap_t)
+    check("(5v) between an autocompact and the next turn the line says the room is not measured",
+          got == "Autocompacts: 1. Room left: not measured yet. **Still working.**", got)
+    m0c, n0c = run_hook(home, transcript(os.path.join(tmp, "m.jsonl"), 700_000, [(200_000, "manual")]), "M")
+    check("(5w) after only a manual compact the warning line stays silent, as the reply line says", m0c == 0, n0c)
 
     # ---- (6) REGRESSION: the failure we actually had ---------------------
     # Real context values from session 29f0b5fd, 2026-08-29, which auto-

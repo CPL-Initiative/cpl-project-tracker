@@ -132,6 +132,13 @@ install for exactly the user who needs it most.
   with no human turn, which a per-prompt hook sleeps straight through.
 - **Announce-once per threshold**, keyed by session id, escalating WARN →
   EMERGENCY. A hook that shouts on every tool call gets tuned out.
+- **The first line opens every reply to Sam (2026-12-23, S868):** *Autocompacts: 1. Room left: 60%. **Still
+  working.*** or *Autocompacts: 1. Room left: 13%. **Ending now.*** His words: *"I'm never sure if you're ending a
+  session after the first (which has happened many times) or truly the 2nd"*. *Ending now* needs one autocompact and
+  the WARN line; before the first autocompact it reads *Still working* even at the emergency line. A `/compact` a
+  person runs does not count. It replaced the `S839 · c1` tag. The meter prints the line, and the hook's message
+  carries it, so no session judges it. Two endings the meter cannot see are said in words: Sam ends the session, or
+  the work runs out.
 - **Fail soft, always** — missing transcript, garbage stdin, meter not found:
   every path exits 0. Exit **2** is what surfaces the message to the session.
 - **Self-calibrating**: the ceiling comes from any `compact_boundary` the
