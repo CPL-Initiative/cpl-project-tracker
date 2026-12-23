@@ -1,0 +1,21 @@
+{
+ "what": "Sky 869's sweep of the proposed cpl_memory rows that ask or warn (question, risk, opportunity, wishlist: 99 rows). Ten are settled: three superseded by the row that answers them, seven stale. Every row was proposed, with no human verifier and superseded_by null, before the write.",
+ "written_at": "2026-12-23",
+ "superseded": {
+  "acalog-reader-needed-2026-10-14": "palo-verde-acalog-catalog-2026-2027-2026-10-22",
+  "open-asks-sheet-78-2026-10-14": "sam-sheet-78-rulings-2026-10-14",
+  "q-library-export-and-edit-on-every-doc-sc-2026-12-15": "d-library-export-and-edit-on-every-doc-built-s819"
+ },
+ "stale": {
+  "the-old-public-funding-page-awaits-retirement": "cpl_funding_public.html is now a redirect to funding-model/",
+  "salt-sketch-read-capped-keeps-39-pulls-2026-10-02": "S611 paged the read and deletes by date",
+  "coci-sync-wrote-production-from-a-feature-branch": "the workflow carries branches: [main] since S272",
+  "advice-execute-sql-allowlist-needs-a-pretooluse-hook-2026-09-18": "scripts/supabase_sql_guard.py is the hook",
+  "apply-migration-timeouts-2026-10-12": "supabase-migrate.yml is the second path",
+  "apply-migration-timeouts-2026-10-13": "supabase-migrate.yml is the second path",
+  "eths-mixup-reaches-85-more-ids-2026-09-28": "ruled 2026-09-29, applied in S302"
+ },
+ "updated": 10,
+ "logged": 10,
+ "rollback": "update public.cpl_memory set status='proposed', superseded_by=null where slug in ('acalog-reader-needed-2026-10-14','open-asks-sheet-78-2026-10-14','q-library-export-and-edit-on-every-doc-sc-2026-12-15','the-old-public-funding-page-awaits-retirement','salt-sketch-read-capped-keeps-39-pulls-2026-10-02','coci-sync-wrote-production-from-a-feature-branch','advice-execute-sql-allowlist-needs-a-pretooluse-hook-2026-09-18','apply-migration-timeouts-2026-10-12','apply-migration-timeouts-2026-10-13','eths-mixup-reaches-85-more-ids-2026-09-28');"
+}

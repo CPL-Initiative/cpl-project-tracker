@@ -1,0 +1,17 @@
+{
+ "what": "cpl_memory rows for S869's checkpoint: three decisions, insert-only, with their create rows in cpl_memory_log.",
+ "written_at": "2026-12-23",
+ "row_count": 3,
+ "slugs": [
+  "d-memory-digest-lists-only-public-rows-s869",
+  "d-sam-rulings-page-stays-hand-kept-s869",
+  "d-proposed-rows-swept-by-kind-s869"
+ ],
+ "ids": [
+  "2dc2a3db-551d-4f58-a83c-4af47bff592f",
+  "d34766ee-8db3-41fa-9367-bb34e49814ba",
+  "732428ba-904d-4c26-bbe7-791b924a82c6"
+ ],
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('d-memory-digest-lists-only-public-rows-s869','d-sam-rulings-page-stays-hand-kept-s869','d-proposed-rows-swept-by-kind-s869')); delete from public.cpl_memory where slug in ('d-memory-digest-lists-only-public-rows-s869','d-sam-rulings-page-stays-hand-kept-s869','d-proposed-rows-swept-by-kind-s869');",
+ "live_select": "the insert returned the three ids and slugs above and 3 create rows in the log"
+}

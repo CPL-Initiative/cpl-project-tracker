@@ -11067,7 +11067,7 @@
      ],
      "title": "Playbook \u2014 auto-write cpl_memory at every checkpoint (Phase 3 of the memory loop)",
      "type": "playbook",
-     "updated": "2026-09-24"
+     "updated": "2026-12-23"
     },
     {
      "created": "2026-07-20",
@@ -17597,7 +17597,7 @@
      ],
      "title": "Memory tab / Autogenerate + the Briefing \u2014 lane state",
      "type": null,
-     "updated": "2026-09-24"
+     "updated": "2026-12-23"
     },
     {
      "created": "2026-08-28",
@@ -18293,7 +18293,7 @@
      ],
      "title": "Sam's rulings \u2014 one place to look up what he has ruled, in his words",
      "type": null,
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     },
     {
      "created": "2026-10-04",
@@ -18469,8 +18469,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 817,
+   "count": 818,
    "docs": [
+    {
+     "created": "",
+     "governs": [],
+     "n": 870,
+     "path": "docs/session_870_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 870 handoff (written by Sky 869)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "",
      "governs": [],
@@ -31591,5 +31605,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1761
+ "total": 1762
 }

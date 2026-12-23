@@ -1,0 +1,21 @@
+{
+ "what": "cpl_memory rows for S869: the five Dec 21 rulings on docs/reference/sam_rulings.md that had no memory row, insert-only, with their create rows in cpl_memory_log. The Dec 22 AI Assist row and the Nov 18 dependency-map row were already backed (d-ai-assist-filled-button-top-of-card-s865, d-dependency-map-on-main-s683), so only their slugs were written to the page.",
+ "written_at": "2026-12-23",
+ "row_count": 5,
+ "slugs": [
+  "r-close-duplicate-ase-retirement-5264-sam-2026-12-21",
+  "r-push-hartnell-outline-handover-sam-2026-12-21",
+  "r-commons-retirement-wave-2-go-sam-2026-12-21",
+  "r-backfill-ruling-rows-to-cpl-memory-sam-2026-12-21",
+  "r-quick-adopt-mids-priority-sam-2026-12-21"
+ ],
+ "ids": [
+  "4cdeeb86-a280-4798-9b36-b7d628dfabc7",
+  "6f824031-cc93-4f58-868d-db7847ca4fb6",
+  "bb4df4e3-abfd-4887-a107-77b0ef0337f9",
+  "7e33b803-2c6d-441c-b21e-845f0709506f",
+  "e4282800-5be3-436e-a00d-f6ea6eecd883"
+ ],
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('r-close-duplicate-ase-retirement-5264-sam-2026-12-21','r-push-hartnell-outline-handover-sam-2026-12-21','r-commons-retirement-wave-2-go-sam-2026-12-21','r-backfill-ruling-rows-to-cpl-memory-sam-2026-12-21','r-quick-adopt-mids-priority-sam-2026-12-21')); delete from public.cpl_memory where slug in ('r-close-duplicate-ase-retirement-5264-sam-2026-12-21','r-push-hartnell-outline-handover-sam-2026-12-21','r-commons-retirement-wave-2-go-sam-2026-12-21','r-backfill-ruling-rows-to-cpl-memory-sam-2026-12-21','r-quick-adopt-mids-priority-sam-2026-12-21');",
+ "live_select": "the insert returned the five ids and slugs above and 5 create rows in the log"
+}
