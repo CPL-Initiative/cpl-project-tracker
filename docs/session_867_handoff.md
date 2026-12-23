@@ -161,3 +161,39 @@ Meta.
 **Let go:** no PR subscription, check-in or artifact watch was made.
 
 Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 06:12-06:45 UTC. Collected: 110/0 rows; outline rows 110. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 6.
+
+**The 07:12Z firing.** No session was live: no PR was open, the 06:12Z firing had released its lock, and #5326 was
+closed with its pointer to #5330. Not the night's first firing. Lock `S866n 2026-12-23T07:12Z`, released at the end.
+COBIx's newest comment on #3358 is still the misfiled-subjects read of Dec 22 04:52Z. #5330, #5331, #5332 and #5333
+had merged.
+
+Mode: one session, tail mode (3 programs ready against a floor of 25, census of Dec 23 06:41Z, 30 more waiting on a
+reader change; no rotation capture until 06:12Z Dec 25; the UTC day's one full outline read and one index were used
+by the 06:12Z firing). With the queue quiet, the firing built the loader's side of last hour's Orange Coast row.
+
+- **#5334, the course outcomes load holds a re-parsed block and names it on the receipt (high-risk by path: a
+  data-write apply path; waiting on COBIx).** Before it posts, `kb/_course_outcomes_load.py` reads `course_outcomes`
+  for the read runs it carries (Range pages of 1,000) and holds a block whose college, course, kind, page and read
+  run are live under a text the load no longer files. The receipt gains `reparsed_held` and `reparsed_held_rows`,
+  each with the live ids. A reread's new read run is never held; a table read that fails stops the load with nothing
+  posted. It writes no data and deletes nothing.
+- **Checked.** A replay on the filed Coast reads against the table as it stood before load 51266654355 holds exactly
+  the five (FILM A210, KIN A247, ENGL A152H, KIN A206, KIN A284). Live SELECT 07:35Z: those five are the only keys
+  in the whole table holding two rows of one read run, so the rule holds no block of any other load to date.
+  `tests/course_outcomes_load_test.py` 32 of 32, the objectives standing test 30 of 30.
+- **Still owed on that row:** the guarded delete of ids 12891, 13035, 14348, 14552 and 14566, with a backup of the
+  rows, through its own reviewed PR.
+- **Steps 6 to 10:** read at 06:24Z by the last firing and not read again.
+
+Hunt rows: added 0, closed 0, rechecked 3 (`hunt-courses-orange-coast-five-slo-blocks-live-twice-s866n` and
+`hunt-courses-coast-district-outline-404s-s821n` to Dec 24, each naming #5334;
+`hunt-courses-reread-repeats-loaded-read` to Dec 30, looked at and not built). One `cpl_memory` row:
+`d-outcomes-load-holds-reparsed-block-s866n`. The docs lint ran (see this PR).
+
+**For the next firing.** 1. #5334: COBIx's verdict (about 09:00Z or 13:00Z), then the merge workflow. 2. Golden
+West's new-only reread from 00:00Z Dec 24: if #5334 has merged, read the receipt's `reparsed_held`; if it has not,
+`--dry` before the load. 3. Thursday's rotation, 06:12Z Dec 25. 4. The credential watch for Dec 24.
+
+**Let go:** no PR subscription, check-in or artifact watch was made.
+
+Mode: single (3 programs ready, floor 25; 0 captures, 0 paid reads). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0 paid reads; 07:12-08:00 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #5334 @ 3fb22855. Hunt rows added: 0.
