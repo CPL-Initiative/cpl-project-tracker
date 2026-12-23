@@ -1625,6 +1625,193 @@
    "who": "Sam",
    "words": "Y all",
    "source": "Sam, in session S866, splits round 5 (items 80 to 84), approved as proposed"
+  },
+  {
+   "mid": "AUTO M1260",
+   "title": "MIG Welding for Auto Collision Repair - Repairing Welds",
+   "ruling": "split",
+   "to": [
+    "Auto Body Technology",
+    "Welding"
+   ],
+   "parts": [
+    {
+     "subject": "Auto Body Technology",
+     "keeps_number": true,
+     "courses": [
+      "Marin ACRT 107A",
+      "Marin ACRT 107B",
+      "Marin ACRT 107C",
+      "Marin MACH 107A"
+     ]
+    },
+    {
+     "subject": "Welding",
+     "keeps_number": false,
+     "courses": [
+      "Marin WELD 103",
+      "Cabrillo W 152B"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:46:19-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, splits round 6 (items 85 to 89), approved as proposed"
+  },
+  {
+   "mid": "MANU M1048",
+   "title": "Hydraulic and Pneumatic Systems",
+   "ruling": "split",
+   "to": [
+    "Manufacturing Technology",
+    "Diesel Mechanics"
+   ],
+   "parts": [
+    {
+     "subject": "Manufacturing Technology",
+     "keeps_number": true,
+     "courses": [
+      "Norco MAN 60",
+      "Norco MAN 860",
+      "Butte AET 43",
+      "Cypress ENGT 125 C",
+      "Diablo Valley ENGTC 175",
+      "Lemoore MM 051E",
+      "Barstow IMEI 90I",
+      "San Bernardino Valley ELEC 215C",
+      "Chaffey IETELMT 432",
+      "Chaffey IETELMT 438"
+     ],
+     "secondary": [
+      "Fluid Mechanics Technology",
+      "Industrial Maintenance"
+     ]
+    },
+    {
+     "subject": "Diesel Mechanics",
+     "keeps_number": false,
+     "courses": [
+      "Los Angeles Trade-Tech DIESLTK 403",
+      "Los Angeles Trade-Tech DIESLTK 403A",
+      "Los Angeles Trade-Tech DIESLTK 403B"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:46:19-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, splits round 6 (items 85 to 89), approved as proposed"
+  },
+  {
+   "mid": "STMF M1004",
+   "title": "Oxygen/Acetylene Cutting",
+   "ruling": "split",
+   "to": [
+    "Steamfitting",
+    "Welding",
+    "Automotive Technology"
+   ],
+   "parts": [
+    {
+     "subject": "Steamfitting",
+     "keeps_number": true,
+     "courses": [
+      "American River STMFT 141",
+      "Diablo Valley STMFT 114",
+      "Foothill APPT 189"
+     ],
+     "secondary": [
+      "Welding"
+     ]
+    },
+    {
+     "subject": "Welding",
+     "keeps_number": false,
+     "courses": [
+      "Bakersfield WELD B1A",
+      "Laney WELD 221B"
+     ]
+    },
+    {
+     "subject": "Automotive Technology",
+     "keeps_number": false,
+     "courses": [
+      "Skyline AUTO 665S1"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:46:19-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, splits round 6 (items 85 to 89), approved as proposed"
+  },
+  {
+   "mid": "PLMB M1034",
+   "title": "Welding Industry Project Planning and Estimation",
+   "ruling": "split",
+   "to": [
+    "Plumbing",
+    "Welding"
+   ],
+   "parts": [
+    {
+     "subject": "Plumbing",
+     "keeps_number": true,
+     "courses": [
+      "Rio Hondo PLMB 040T"
+     ]
+    },
+    {
+     "subject": "Welding",
+     "keeps_number": false,
+     "courses": [
+      "Cerritos WELD 155"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:46:19-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, splits round 6 (items 85 to 89), approved as proposed"
+  },
+  {
+   "mid": "WELD M1062",
+   "title": "Math for Automated Systems",
+   "ruling": "split",
+   "to": [
+    "Electromechanical Technology",
+    "Robotics"
+   ],
+   "parts": [
+    {
+     "subject": "Electromechanical Technology",
+     "keeps_number": true,
+     "courses": [
+      "Norco ENE 62",
+      "Norco ENE 862"
+     ],
+     "secondary": [
+      "Engineering Technology"
+     ]
+    },
+    {
+     "subject": "Robotics",
+     "keeps_number": false,
+     "courses": [
+      "Ohlone ENGI 135"
+     ]
+    }
+   ],
+   "date": "2026-12-22",
+   "at": "2026-12-22T17:46:19-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam, in session S866, splits round 6 (items 85 to 89), approved as proposed"
   }
  ]
 }
