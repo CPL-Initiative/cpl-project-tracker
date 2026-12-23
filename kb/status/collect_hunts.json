@@ -3971,7 +3971,7 @@
         "No source"
       ],
       "leaves_when": "The index or reader keeps the two-part subject, with a test on a filed page, and the 28 courses' live rows carry the full code through a guarded update whose receipt holds the before-values.",
-      "recheck_note": "S866n, 2026-12-23 (the 10:12Z firing): the index fix is #5341 (shared reader code; a second reader ran and its two fixes are on the head). For this college alone, norm_code keeps the two-part subjects its own records print (F SC, O H, P SC, PE A, R E, R F, TH A); an index built so carries two_part_subjects and its reads key the records the same way, so every filed index keys as before. Measured locally: the record codes go from 1,486 to 1,577; the 30 cut codes (28 F SC, 2 P SC) become full codes and 91 that had no key gain one (TH A 29, O H 18, R F 18, PE A 16, R E 10). Live read 10:17Z: 28 Active-program courses are live only under the cut code. ORDER, from the second reader: re-key the live rows under SC codes first (a guarded update with before-values and a code_rekey_plan, De Anza's pattern), because a new-only reread of a fresh index asks 31 courses, 30 of them already read under SC codes, and the load would put F SC rows beside the SC rows. Then the fresh index of ccsf.curricunet.com and the reread, with --dry before the load."
+      "recheck_note": "S866n 11:12Z firing: #5343 holds the guarded re-key of the 30 live rows (28 to F SC, 2 to P SC; live guard 30 of 30 at 11:22Z), the plan file the loader posts by, and the reader's held set under both codes. It waits on COBIx and applies from main. Then, in order: a fresh index (a preparation run from 00:00Z Dec 24), the new-only reread, --dry before the load."
     },
     {
       "area": "programs",
