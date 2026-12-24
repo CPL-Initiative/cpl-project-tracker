@@ -97,6 +97,7 @@ const entry = (t, re) => Array.from(t.d.querySelectorAll(".exh-qs .exh-qe")).fin
   check("no Blocked on COBI line while every read answered", !t.d.querySelector(".exh-qb"));
   clickWord(t, batch, "Start"); await settle();
   check("Start opens Another look on the Commons Exhibits list (Wave 3 item 11)", t.w.location.hash === "#commons/lists/exhibits/look", t.w.location.hash);
+  check("and this tab stays on the Queue, with no card of its own", t.M._state.view === "queue" && !t.d.querySelector(".exh-batch-pos"));
 
   // Ready to check: Review's Proposed and Wording check, and the process waits held apart
   const r = load({ hash: "#exhibits/queue/ready" });

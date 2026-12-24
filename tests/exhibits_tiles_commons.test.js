@@ -179,8 +179,8 @@ function fmt(n) { return Number(n).toLocaleString("en-US"); }
 
   // ── the counts open the matching view ──
   const held = issues[0].querySelector("a.exh-tcount");
-  check("the held count is a link that opens the titles waiting on the Commons Exhibits list (Wave 3 item 11)", held && txt(held) === "351"
-    && held.getAttribute("href") === "#commons/lists/exhibits/titles" && /Opens its list/.test(held.getAttribute("aria-label")));
+  check("the held count is a link naming where it goes", held && txt(held) === "351" && /Opens its list/.test(held.getAttribute("aria-label")));
+  check("the held count opens the titles waiting on the Commons Exhibits list (Wave 3 item 11)", held && held.getAttribute("href") === "#commons/lists/exhibits/titles");
   t = await boot();
   check("the fold's holds open the same list", tiles(t.d, "Known issue")[1].querySelector("a.exh-tcount").getAttribute("href") === "#commons/lists/exhibits/titles");
   t = await boot();
