@@ -42,18 +42,41 @@ Spend: not available.
   *"put programs card before subjects and exhibits before CRs / add a connections card"*.
 - *"Yes, let's get the memory clean"* (Dec 23, relayed in the message below).
 
-## Where things stand (17:20Z, Dec 24; Sky 873 still working)
+## Start here (Sky 873 closed at Sam's word, 2026-12-24, about 18:10Z)
+
+1. **#5397** (Repo size as one note, and this handoff) was open with its tests starting. See it merged; fix it if it is red.
+2. **Free room in the repo, before anything else.** The tree is 1,962 MB of 2,000; past the limit every pull request fails.
+   - **First:** `kb/unclassified_fold/<date>/`, 159 dated folders since June, about 80 MB, growing daily. Keep `retires.json`
+     (an append-only ledger that is read) and the newest few folders. The readers found take the newest `report.json`:
+     `_build_commons_status.py`, `_sweep_exhibit_titles.py`, and `fold_held` in `_cer_procedures.py` (read its body first).
+     54 folders also hold an `applied.json`: check whether anything uses one as an undo. Build it like
+     `kb/_row_audit_prune.py`: a new kind in `kb/_receipt_store.py`, an index entry per file, the move gate, a daily step.
+   - **Second:** `kb/regional_cpl_out/`, 93 MB. The 2026-09-30 runs are named as sources by `regional_cpl_opportunity_*.js`; the
+     09-16 and 09-17 runs look superseded.
+   - `receipt-slim.yml` failed 2026-12-22 at *Fail when a file stayed*: read why. Never raise the limit.
+3. **Then the memory sweep,** next workstream in the table below. Phase 3 stays held until Sam signs off.
+
+**Asked of Sam, unanswered:** are the student permissions signed for all 38 public stories? If yes, mark them Agreed in the
+manager; 36 read *Not recorded*. Do not mark any without that yes.
+
+## Where things stand (18:10Z, Dec 24)
 - **Merged:** #5391 (main's repair), #5390 (Rule 9a), #5388, #5387, and **#5392** (the look of `#commons/lists` Sam signed
   off on, and learning partners inside Credentials).
 - **The debut look is live** (#5393, merged 17:43Z). **NEXT:** Sam's look at the page, signed in: do Programs, Course SLOs and
   the two PLO lists show their counts? A session cannot reach the live data.
-- **Adult Ed on the Public Library:** Sam listed it Dec 9; the check took it off Dec 21 and a fault kept it off. #5395 fixes
-  that. **NEXT:** read `public_listed` for `adult-ed-cpl-starting-points` after the first `library-publish.yml` run past its merge.
+- **Adult Ed is back on the Public Library** (#5395; listed 17:53Z, library-publish run 51638361024). Its record still carries
+  the first title; the longer one is Sam's to set on the card.
 - **Asked of Sam, open:** whether the student permissions are signed for all 38 public stories, so they can be marked Agreed.
 - **Memory sweep, one workstream per pull request.** Done: **My CPL Stories** (lane = the one note; the lessons doc closed
   with a banner; the old lane verbatim in `roadmap_archive_11`; answered or replaced `cpl_memory` rows marked superseded).
   **Noncredit** (the same shape).
-  Next: the rest of the table in item 2, smallest first.
+  Both merged (#5394, #5396). **Repo size** (its pull request is open).
+  **Before more sweeping: free room in the repo.** The tree is 1,962 MB of 2,000 (2026-12-24); past the limit every pull request
+  fails. `lanes/repo-size.md` Next 1 names what to move. Then the rest of the table in item 2, smallest first.
+  The shape: read the lane, its lessons and its proposed `cpl_memory` rows; check each open item live; move the old lane
+  word for word to `roadmap_archive_11` with its links re-pointed; write the lane as the one note (status, how it works,
+  rulings, what we learned, next); close the lessons doc with a banner; supersede only rows a later row answers, and log each.
+  One branch at a time, cut from main after the last one merges: stacking the second on the first left merge conflicts.
 
 ## What shipped
 - **#5387, open, low-risk:** the three tools above on `#commons/lists`. State: [`commons`](reference/lanes/commons.md),
