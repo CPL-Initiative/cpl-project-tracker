@@ -52,12 +52,8 @@ Spend: not available.
 - **Asked of Sam, open:** whether the student permissions are signed for all 38 public stories, so they can be marked Agreed.
 - **Memory sweep, one workstream per pull request.** Done: **My CPL Stories** (lane = the one note; the lessons doc closed
   with a banner; the old lane verbatim in `roadmap_archive_11`; answered or replaced `cpl_memory` rows marked superseded).
-<<<<<<< HEAD
   **Noncredit** (the same shape).
   Next: the rest of the table in item 2, smallest first.
-=======
-  Use the same shape for the next: Noncredit, then the rest of the table in item 2.
->>>>>>> origin/main
 
 ## What shipped
 - **#5387, open, low-risk:** the three tools above on `#commons/lists`. State: [`commons`](reference/lanes/commons.md),
