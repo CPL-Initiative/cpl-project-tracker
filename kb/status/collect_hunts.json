@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 323,
+    "rows": 319,
     "frees": 26571,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -10,7 +10,7 @@
       "colleges": 16,
       "courses": 26571,
       "credentials": 846,
-      "other": 6294,
+      "other": 5004,
       "programs": 2501
     },
     "kinds": {
@@ -25,10 +25,6 @@
       "outline_source": {
         "rows": 18,
         "frees": 12611
-      },
-      "programs_source_stale": {
-        "rows": 1,
-        "frees": 1290
       },
       "programs_tool_gap": {
         "rows": 5,
@@ -71,8 +67,8 @@
         "frees": 259
       },
       "programs_record_on_sibling_page": {
-        "rows": 3,
-        "frees": 251
+        "rows": 4,
+        "frees": 253
       },
       "programs_old_edition": {
         "rows": 1,
@@ -326,10 +322,6 @@
         "rows": 1,
         "frees": 1
       },
-      "sierra_smoke_fail": {
-        "rows": 2,
-        "frees": 2
-      },
       "wrong_live_row": {
         "rows": 1,
         "frees": 1
@@ -382,14 +374,6 @@
         "rows": 1,
         "frees": 0
       },
-      "sierra_ip_header": {
-        "rows": 1,
-        "frees": 0
-      },
-      "sierra_secret_missing": {
-        "rows": 1,
-        "frees": 0
-      },
       "signin_magic_link_template": {
         "rows": 1,
         "frees": 0
@@ -433,7 +417,7 @@
     {
       "area": "courses",
       "id": "hunt-courses-deanza-rekey-rollback-where",
-      "recheck_note": "S786n, 2026-12-09 (the 10:12Z firing), live read: the move is applied (run 48092704015, 1,705 updated; backup table course_outcomes_backup_m20261208153142 holds 1,705). Of the 1,705 moved rows 1,645 carry campus_prefix_dropped and the other 60 carry confidence 95, so the proposed WHERE (the flag or confidence = 95) reaches all 1,705. The fix is still owed.",
+      "recheck_note": "S872n, 2026-12-24 (the 13:12Z firing): the rollback file is unchanged (its WHERE still names the read, the source system and the new code alone). The runner's backup table course_outcomes_backup_m20261208153142 holds 1,705 rows (live read 13:16Z), so the undo exists. The fix is still owed: the file is built from the plan, so the extra test goes in its builder with tests/deanza_code_rekey_s781n_test.py. Earlier: S786n, 2026-12-09 (the 10:12Z firing), live read: the move is applied (run 48092704015, 1,705 updated; backup table course_outcomes_backup_m20261208153142 holds 1,705). Of the 1,705 moved rows 1,645 carry campus_prefix_dropped and the other 60 carry confidence 95, so the proposed WHERE (the flag or confidence = 95) reaches all 1,705. The fix is still owed.",
       "key": "hunt-courses-deanza-rekey-rollback-where",
       "kind": "reader_fix",
       "college": "De Anza College",
@@ -446,7 +430,7 @@
       ],
       "found_on": "2026-12-08",
       "owner": "COBI (Courses)",
-      "recheck_on": "2026-12-10",
+      "recheck_on": "2026-12-31",
       "frees": {
         "n": 1705,
         "what": "rows the rollback reaches"
@@ -541,33 +525,6 @@
         "No source"
       ],
       "key": "outline_source|Santa Monica College"
-    },
-    {
-      "area": "programs",
-      "id": "hunt-programs-program-course-file-refresh",
-      "key": "hunt-programs-program-course-file-refresh",
-      "kind": "programs_source_stale",
-      "college": "Statewide",
-      "source": "kb/status/harvest_gap_census.json (written 2026-12-06 06:34Z), lever program_course_file_refresh; .github/workflows/program-course-fetch.yml; coci-offerings-sync",
-      "reason": "The gap census gives 1,290 of the 2,342 Active programs with a gap one cause, no course list in the state's Program Course File, and one free lever, a refresh of that file. The refresh has not run since it was written: program-course-fetch.yml was dispatched three times on 2026-07-16, failed each time, and its weekly cron is commented out; the copy the offerings sync loads (kb/reference/coci_program_course_file.csv.gz) was last synced on 2026-10-02 (run 37055885613). Not measured: whether a fresh file would list courses for any of the 1,290. Next: read why the three July runs failed, fetch a small sample (limit=3) from a runner, and count how many of those colleges' no-list programs gain a list; if any do, the refresh goes ahead of the lookup for them. The title-and-award lookup stays the lever for programs the state lists no course for.",
-      "examples": [
-        "Saddleback 38813 Home Health Aide: no state course list; read from its own page on 2026-12-06 with the flag no_state_course_list",
-        "Imperial Valley 45036 Cal-GETC certificate: no state course list; collected as a general education pattern certificate",
-        "Saddleback 04091 Human Development A.A. and 04111 Social Sciences: no state course list, and the lookup matched no page"
-      ],
-      "found_on": "2026-12-06",
-      "owner": "COBI (Programs)",
-      "recheck_on": "2026-12-10",
-      "frees": {
-        "n": 1290,
-        "what": "Active programs with no state course list (how many a refresh moves is not measured)"
-      },
-      "actions": [
-        "No source"
-      ],
-      "leaves_when": "a sample fetch shows whether a fresh Program Course File lists courses for these programs, and the result is recorded",
-      "pillar": "Build",
-      "from": "S776n night run, the 11:12Z firing of 2026-12-06 (COBIx's brief of 2026-12-05, section 5, program lane item 1)"
     },
     {
       "kind": "outline_source",
@@ -1050,7 +1007,7 @@
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-09",
+      "recheck_on": "2026-12-28",
       "owner": "Courses (COBI)",
       "pillar": "Collect",
       "examples": [
@@ -1071,7 +1028,7 @@
           "source": "Mt. SAC outline 42543, Work Experience in Office Technology, number 81: subject blank in Pedro's extract",
           "reason": "Subject missing in the WebCMS extract; no COCI match for CCC000606893 in program courses or the CB file; cannot key a course_code. Ask Pedro or read the Mt. SAC catalog for the subject.",
           "owner": "Courses (resolves the subject); the Collect hunt is the CPL curator's",
-          "recheck_on": "2026-12-09"
+          "recheck_on": "2026-12-31"
         }
       ],
       "reworded_by": "hunt-courses-mtsac-slo-fetch"
@@ -1989,7 +1946,7 @@
       "pillar": "Build",
       "from": "S847n (the 06:12Z firing of 2026-12-20)",
       "key": "hunt-hunt-rows-167-past-their-recheck-date-s847n",
-      "recheck_note": "S862n, 2026-12-22 (the 08:12Z firing): 133 of 230 rows carried a date of Dec 22 or earlier at the start. The firing worked six on evidence (three closed: College of San Mateo's two and the Library contents id; three rechecked with a recorded outcome: the rotation, the credential links, American River); 127 of 227 remain past their date, not rechecked: outcome not recorded. S872n, 2026-12-24 (the 11:12Z firing): 142 of 224 rows carried a date of Dec 24 or earlier at the start. The firing worked sixteen on evidence (three closed: Sierra's retention jobs, Sierra's scrub of existing rows, the lock left held on Dec 8; thirteen rechecked with a recorded outcome, eleven outline rows from the live count, G1346's subject and the capture waves). 125 of 221 remain past their date, not rechecked: outcome not recorded. Oldest first next: hunt-courses-rule-w-wrong-accept (Dec 5), then the programs rows dated Dec 8 and 9."
+      "recheck_note": "S862n, 2026-12-22 (the 08:12Z firing): 133 of 230 rows carried a date of Dec 22 or earlier at the start. The firing worked six on evidence (three closed: College of San Mateo's two and the Library contents id; three rechecked with a recorded outcome: the rotation, the credential links, American River); 127 of 227 remain past their date, not rechecked: outcome not recorded. S872n, 2026-12-24 (the 11:12Z firing): 142 of 224 rows carried a date of Dec 24 or earlier at the start. The firing worked sixteen on evidence (three closed: Sierra's retention jobs, Sierra's scrub of existing rows, the lock left held on Dec 8; thirteen rechecked with a recorded outcome, eleven outline rows from the live count, G1346's subject and the capture waves). 125 of 221 remain past their date, not rechecked: outcome not recorded. Oldest first next: hunt-courses-rule-w-wrong-accept (Dec 5), then the programs rows dated Dec 8 and 9. S872n, 2026-12-24 (the 13:12Z firing): 115 of 221 at the start. Thirteen worked on evidence: five closed (the Program Course File sample and four Sierra hardening rows the lane recorded as done on Dec 10), one replaced by a new row with its verdict (Monterey Peninsula's two Chemistry records are read from each other's page), seven rechecked with a recorded outcome. 102 of 217 remain past their date, not rechecked: outcome not recorded."
     },
     {
       "area": "courses",
@@ -4077,7 +4034,7 @@
       ],
       "found_on": "2026-12-06",
       "owner": "COBI (Programs)",
-      "recheck_on": "2026-12-10",
+      "recheck_on": "2026-12-31",
       "frees": {
         "n": 26,
         "what": "program records whose reconcile note cites another program's lines (Monterey Peninsula; other colleges not counted)"
@@ -4087,7 +4044,8 @@
       ],
       "leaves_when": "the reconciler writes the matched line and the 26 records cite it, with the other colleges counted",
       "pillar": "Build",
-      "from": "COBIx, 2026-12-06 (#4252, note 2); added by the S776n night run, the 11:12Z firing"
+      "from": "COBIx, 2026-12-06 (#4252, note 2); added by the S776n night run, the 11:12Z firing",
+      "recheck_note": "S872n, 2026-12-24 (the 13:12Z firing): unchanged on main. The alternative_units note in kb/_program_requirements_reconcile.py still takes the step's source_words (about line 1081), so the 26 Monterey Peninsula notes still cite another program's lines."
     },
     {
       "area": "courses",
@@ -4757,7 +4715,7 @@
         "Santa Rosa Junior 16986, 32357, 37016 (restored)"
       ],
       "found_on": "2026-12-09",
-      "recheck_on": "2026-12-10",
+      "recheck_on": "2026-12-31",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 15,
@@ -4770,7 +4728,8 @@
         "No source"
       ],
       "pillar": "Collect",
-      "from": "S786n night run, the 09:12Z firing of 2026-12-09"
+      "from": "S786n night run, the 09:12Z firing of 2026-12-09",
+      "recheck_note": "S872n, 2026-12-24 (the 13:12Z firing): the ten claude/s786n-reread-* branches still stand on the remote, none landed. Tail mode (ruling, 2026-12-13) dispatches no keep-better reread; keep-better's tie rule: outcome not recorded."
     },
     {
       "area": "programs",
@@ -7242,7 +7201,7 @@
       ],
       "found_on": "2026-12-02",
       "owner": "The CPL queue (nightly)",
-      "recheck_on": "2026-12-09",
+      "recheck_on": "2026-12-31",
       "frees": {
         "n": 4,
         "what": "colleges (23 programs listed to reread)"
@@ -7255,7 +7214,8 @@
       ],
       "pillar": "Build",
       "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
-      "leaves_when": "each of the six captures is sent and kept-better, or closed with a recorded reason"
+      "leaves_when": "each of the six captures is sent and kept-better, or closed with a recorded reason",
+      "recheck_note": "S872n, 2026-12-24 (the 13:12Z firing): the five wave branches still stand on the remote (claude/s763n-wave-cuyamaca, -lamission, -latradetech, -santarosa, -shasta), none landed. Tail mode (ruling, 2026-12-13) dispatches no keep-better reread, so they wait on that rule; whether each is closed with a recorded reason instead: outcome not recorded."
     },
     {
       "area": "programs",
@@ -7884,6 +7844,37 @@
       "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
     },
     {
+      "area": "programs",
+      "id": "hunt-programs-mpc-36656-39344-chemistry-filed-from-each-others-page-s872n",
+      "key": "hunt-programs-mpc-36656-39344-chemistry-filed-from-each-others-page-s872n",
+      "kind": "programs_record_on_sibling_page",
+      "college": "Monterey Peninsula College",
+      "source": "kb/program_requirements_college/monterey_peninsula/records/36656.json and 39344.json (their own reviewer notes and scores); a live read of program_requirement_records at 2026-12-24, about 13:20Z",
+      "reason": "Monterey Peninsula's two Chemistry A.S. records are each read from the other's catalog page, and both are live. 36656 Chemistry (A.S. Degree) is filed from chemistry-as-uc-t, whose page title is 'Chemistry, Associate in Science for UC Transfer': the record's heading reads 'Associate in Science for UC Transfer Degree Major Requirements', 48 major units and a degree total of 69, and it lists MATH 32, which the state's list for 36656 does not hold. 39344 UCTP Chemistry (A.S.-T Degree) is filed from chemistry-as, 'Chemistry, Associate in Science': 36 units, a degree total of 60, MATH 32 missing from the state's 11, and the reading's own note says 'Award mismatch'. Each page's course list equals the other program's state list. So the lookup's open answer for 36656 (chemistry-as) is its own page, and tests/program_requirements_found_pages_s748_test.py holds the pair in OPEN_WRONG the wrong way round. Neither live row is checked by a person (checked false). Not read tonight: the two pages themselves (catalog.mpc.edu is outside this session's network); the verdict rests on the filed records and the capture's page titles. Next: pin 36656 to chemistry-as and 39344 to chemistry-as-uc-t, read both from a runner (two programs, well under the $40 limit), replace the two live rows through the load with its receipt, and take 36656 out of OPEN_WRONG.",
+      "examples": [
+        "36656 Chemistry A.S. Degree, live from https://catalog.mpc.edu/programs-study/chemistry/chemistry-as-uc-t/ (run 38675240344): heading 'Associate in Science for UC Transfer Degree Major Requirements', 48 units, degree total 69",
+        "39344 UCTP Chemistry A.S.-T Degree, live from https://catalog.mpc.edu/programs-study/chemistry/chemistry-as/ (run 41192567009): heading 'CHEMISTRY, ASSOCIATE IN SCIENCE', 36 units, degree total 60, MATH 32 missing",
+        "the capture's source entry for 36656 carries the page title 'Chemistry, Associate in Science for UC Transfer < Monterey Peninsula College'"
+      ],
+      "found_on": "2026-12-24",
+      "recheck_on": "2026-12-26",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 2,
+        "what": "live program records that carry the other program's requirements"
+      },
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "pillar": "Collect",
+      "from": "S872n night run, 2026-12-24 (the 13:12Z firing; docs/session_873_handoff.md, the night section)",
+      "leaves_when": "36656 is live from chemistry-as and 39344 from chemistry-as-uc-t, each with its receipt, and OPEN_WRONG no longer names 36656.",
+      "replaces": "hunt-programs-mpc-36656-chemistry-two-pages"
+    },
+    {
       "kind": "outline_by_hand",
       "college": "Napa Valley College",
       "source": "The course outline of record for CFS 292, CFS 296",
@@ -8299,7 +8290,7 @@
       ],
       "found_on": "2026-12-08",
       "owner": "COBI",
-      "recheck_on": "2026-12-10",
+      "recheck_on": "2026-12-31",
       "frees": {
         "n": 1,
         "what": "page to bring under the public header before it is listed"
@@ -8310,34 +8301,7 @@
       "pillar": "Build",
       "from": "Sky, the S782n night run (2026-12-08)",
       "leaves_when": "the page carries the public header, or the record stays team-only by a recorded decision",
-      "examples_note": "one item"
-    },
-    {
-      "area": "sierra",
-      "id": "hunt-sierra-smoke-7t-roep-display",
-      "key": "hunt-sierra-smoke-7t-roep-display",
-      "kind": "sierra_smoke_fail",
-      "college": "Cerritos College",
-      "source": "chatbox/smoke_test.sh mode 7t; kb/_build_roep_display.py",
-      "reason": "Smoke 7t failed after the 18:10Z deploy: the anon key reads Cerritos College control number 42158 (Field Ironworkers A.S.) with display.figure.up_to 38.0, where the test expects 31.5. The ROEP display build the page carries was not applied to the live table. python3 kb/_build_roep_display.py --verify-sql gives the read that shows which build is live.",
-      "examples": [
-        "Cerritos 42158 up_to 38.0, expected 31.5"
-      ],
-      "found_on": "2026-12-09",
-      "owner": "COBI",
-      "recheck_on": "2026-12-10",
-      "frees": {
-        "n": 1,
-        "what": "smoke checks (7t)"
-      },
-      "actions": [
-        "Run the display build's verify SQL",
-        "Apply the build",
-        "No source"
-      ],
-      "pillar": "Build",
-      "from": "chatbox/smoke_test.sh after the cpl-chat deploy of 2026-12-09 18:10Z (run 48368410611); added by Sky (S787)",
-      "leaves_when": "smoke 7t passes on a fresh run",
+      "recheck_note": "S872n, 2026-12-24 (the 13:12Z firing): the page on main still carries no public header. Its Library record cpl-pathways-cerritos-iron-and-steel reads draft, seen by the team, not publicly listed (live read 13:16Z), so nothing public shows it.",
       "examples_note": "one item"
     },
     {
@@ -8887,7 +8851,7 @@
       ],
       "found_on": "2026-12-06",
       "owner": "COBI (Programs)",
-      "recheck_on": "2026-12-10",
+      "recheck_on": "2026-12-26",
       "frees": {
         "n": 1,
         "what": "programs"
@@ -8899,7 +8863,8 @@
         "No source"
       ],
       "pillar": "Build",
-      "from": "S776n night run, the 12:12Z firing of 2026-12-06"
+      "from": "S776n night run, the 12:12Z firing of 2026-12-06",
+      "recheck_note": "S872n, 2026-12-24 (the 13:12Z firing): the verdict is recorded on hunt-programs-mpc-36656-39344-chemistry-filed-from-each-others-page-s872n, which replaces this row: 36656's own page is chemistry-as, and the two filed records are read from each other's page."
     },
     {
       "kind": "outline_by_hand",
@@ -9422,33 +9387,6 @@
       "from": "S794n night run, the 09:12Z firing of 2026-12-11"
     },
     {
-      "area": "sierra",
-      "id": "hunt-sierra-smoke-7v-coci-word",
-      "key": "hunt-sierra-smoke-7v-coci-word",
-      "kind": "sierra_smoke_fail",
-      "college": "Statewide",
-      "source": "chatbox/smoke_test.sh mode 7v; cpl-chat's rule on the source's name",
-      "reason": "Smoke 7v failed after the 18:10Z deploy: a follow-up answer named the source 'COCI', an internal Chancellor's Office system name. ruling, 2026-09-18: say 'the catalog data'. The rule is in cpl-chat's prompt, so the follow-up turn either loses it or a source section carries the word into the answer.",
-      "examples": [
-        "a 7v follow-up answer that says COCI"
-      ],
-      "found_on": "2026-12-09",
-      "owner": "COBI",
-      "recheck_on": "2026-12-10",
-      "frees": {
-        "n": 1,
-        "what": "smoke checks (7v)"
-      },
-      "actions": [
-        "Find where the word enters the follow-up",
-        "No source"
-      ],
-      "pillar": "Build",
-      "from": "chatbox/smoke_test.sh after the cpl-chat deploy of 2026-12-09 18:10Z (run 48368410611); added by Sky (S787)",
-      "leaves_when": "smoke 7v passes on a fresh run",
-      "examples_note": "one item"
-    },
-    {
       "area": "programs",
       "id": "hunt-programs-west-valley-held-below-80-s819",
       "key": "hunt-programs-west-valley-held-below-80-s819",
@@ -9777,61 +9715,6 @@
       "from": "S788n night run (the 06:12Z and 08:12Z firings of 2026-12-10)",
       "leaves_when": "a job on main runs kb/_collection_paths_from_receipts.py after each census, so no load leaves the registry behind",
       "recheck_note": "2026-12-20 (S847n, the 14:12Z firing): the fix at the source is built, kb/_collection_paths_from_receipts.py. A course SLOs or course objectives record whose path_state says not loaded takes its loaded state from the newest load receipt, only when the receipt inserted 20 or more rows of that kind for the college and kb/status/commons_data.json counts collected courses for it. It rewrote 38 records at 23 colleges (23 course SLOs, 15 course objectives), Butte's and College of the Sequoias's four among them, and kept each before value on the record. Measured by path_state, where the 12:12Z note measured by method: nine of that note's 16 colleges (Antelope Valley, Bakersfield, College of Marin, De Anza, Lemoore, Porterville, Santiago Canyon, Solano, West Valley) read sign_in and loaded_and_repeatable, which is the eLumen guest road written correctly, and were never behind. Left as written and printed by the step: Mt. San Antonio's course SLOs (partial, a judgment) and the single misfiled rows under Diablo Valley and Pasadena City. What remains: the step runs by hand. A job on main that runs it after each census would keep the registry current; that is a workflow change for COBIx's read. Until then each firing that loads outlines runs the step in its load PR."
-    },
-    {
-      "area": "sierra",
-      "id": "hunt-sierra-x-forwarded-for-check",
-      "key": "hunt-sierra-x-forwarded-for-check",
-      "kind": "sierra_ip_header",
-      "college": "Statewide",
-      "source": "cpl-chat handler, the ip from x-forwarded-for's first entry (chatbox/supabase/functions/cpl-chat/index.ts)",
-      "reason": "Both the per-minute limiter and the daily per-IP quota key on the first x-forwarded-for entry. Whether the Supabase edge gateway sets that entry itself or passes on what the visitor sent decides whether the per-IP limits hold. The check reads which entry the gateway appends and keys on that one.",
-      "examples": [
-        "req.headers.get(\"x-forwarded-for\")?.split(\",\")[0]",
-        "the per-minute limiter and takeDailyQuota share the key"
-      ],
-      "found_on": "2026-12-09",
-      "owner": "COBI",
-      "recheck_on": "2026-12-10",
-      "frees": {
-        "n": 0,
-        "what": "per-IP limits (not counted)"
-      },
-      "actions": [
-        "Read the gateway's header",
-        "No source"
-      ],
-      "pillar": "Build",
-      "from": "COBIx on #4451 (comment 7557996066, follow-ups due 2026-12-10); added by Sky (S787)",
-      "leaves_when": "a test pins the entry the gateway sets, and both limits key on it"
-    },
-    {
-      "area": "sierra",
-      "id": "hunt-sierra-quota-salt-secret",
-      "key": "hunt-sierra-quota-salt-secret",
-      "kind": "sierra_secret_missing",
-      "college": "Statewide",
-      "source": "cpl-chat ipDigest (chatbox/supabase/functions/cpl-chat/index.ts); deploy run 48368410611 (2026-12-09 18:10Z)",
-      "reason": "cpl-chat salts the per-day IP digest with the CPL_CHAT_QUOTA_SALT secret and falls back to an empty salt. The deploy of 2026-12-09 18:10Z ran before the secret was set, so the daily quota's IP digests are unsalted. Sam enters a fresh random value in the Supabase dashboard (Edge Functions, Secrets); no machine prints or sets it. cpl-chat is redeployed after, and the three post-deploy checks on #4451 run again.",
-      "examples": [
-        "CPL_CHAT_QUOTA_SALT absent at the 18:10Z deploy",
-        "chat_quota rows written since that deploy carry unsalted digests"
-      ],
-      "found_on": "2026-12-09",
-      "owner": "COBI",
-      "recheck_on": "2026-12-10",
-      "frees": {
-        "n": 0,
-        "what": "salted IP digests (not counted)"
-      },
-      "actions": [
-        "Enter the secret",
-        "Redeploy cpl-chat",
-        "No source"
-      ],
-      "pillar": "Build",
-      "from": "COBIx on #4451 (comment 7557996066, follow-ups due 2026-12-10); added by Sky (S787)",
-      "leaves_when": "the secret is set, cpl-chat is redeployed, and the three checks on #4451 pass"
     },
     {
       "area": "signin",
