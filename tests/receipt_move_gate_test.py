@@ -357,7 +357,8 @@ finally:
 slim = open(os.path.join(ROOT, ".github", "workflows", "receipt-slim.yml"), encoding="utf-8").read()
 order = [slim.index(x) for x in ("store-applied --tracked |", "_row_audit_prune.py --keep 0 --strict",
                                  "_dated_output_prune.py --strict",
-                                 "git add -A -- kb/receipts kb/row_audit", "git commit -q",
+                                 "git add -A -- kb/receipts kb/row_audit",
+                                 "_build_commons_data_status.py --evidence || {", "git commit -q",
                                  "RECEIPT_GATE_BASE=HEAD~1 python3 tests/receipt_move_gate_test.py",
                                  "git push origin HEAD:main")]
 check(order == sorted(order) and "workflow_dispatch:" in slim and "push:" not in slim and "schedule:" not in slim

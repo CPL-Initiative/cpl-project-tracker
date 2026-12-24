@@ -17282,7 +17282,7 @@
   },
   {
    "blurb": "Deep reference `CLAUDE.md` points at rather than carries: the pipeline and build-status pare-downs, and one file per \u00a711 roadmap lane under `reference/lanes/`. PULL \u2014 read the one lane you are working.",
-   "count": 85,
+   "count": 86,
    "docs": [
     {
      "created": "2026-08-28",
@@ -17818,7 +17818,7 @@
      ],
      "title": "Row-auditor rules (\u00a711 phase 1c) \u2014 lane state",
      "type": null,
-     "updated": "2026-08-28"
+     "updated": "2026-12-24"
     },
     {
      "created": "2026-08-28",
@@ -18194,6 +18194,16 @@
      "updated": "2026-08-15"
     },
     {
+     "created": "",
+     "governs": [],
+     "path": "docs/reference/friction_loop.md",
+     "status": null,
+     "tags": [],
+     "title": "Friction loop (agents complain)",
+     "type": null,
+     "updated": ""
+    },
+    {
      "created": "2026-10-21",
      "governs": [],
      "path": "docs/reference/funding_vocabulary.md",
@@ -18339,7 +18349,7 @@
      ],
      "title": "Sam's rulings \u2014 one place to look up what he has ruled, in his words",
      "type": null,
-     "updated": "2026-12-23"
+     "updated": "2026-12-24"
     },
     {
      "created": "2026-10-04",
@@ -31735,5 +31745,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1771
+ "total": 1772
 }

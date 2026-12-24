@@ -34,7 +34,7 @@ Allow-Once storm) ·
 behind these rules) · cobix_pr_loop ·
 [credential_watch_agent](docs/reference/credential_watch_agent.md) (the
 industry-credential watch) · [roep_display_structured_fields_design](docs/reference/roep_display_structured_fields_design.md)
-· [collection_rules](docs/reference/collection_rules.md) (the checklists behind the Collection rules) · `lanes/`.
+· [collection_rules](docs/reference/collection_rules.md) (the checklists behind the Collection rules) · [friction_loop](docs/reference/friction_loop.md) (end-of-session friction issues and the weekly sweep) · `lanes/`.
 
 **Skills** (`.claude/skills/`) are pull-side too, fired by their own
 `description`, not by a pointer: **consult-doctrine** (what this repo

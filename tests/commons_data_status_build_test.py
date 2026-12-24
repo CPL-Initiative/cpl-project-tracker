@@ -28,7 +28,9 @@ What it guards, each a way the page could mislead:
 
 Run from the repo root: python3 tests/commons_data_status_build_test.py
 """
+import contextlib
 import importlib.util
+import io
 import json
 import os
 import shutil
@@ -244,6 +246,35 @@ check("(11) every entry names its owner, today's procedure, the planned improvem
       all(e["owner"] and e["procedure_today"] and e["planned_improvement"] and e["stage"] in B.STAGES for e in D))
 check("(11) every entry's evidence exists in the repo", all(e["evidence"] and not e["evidence_missing"] for e in D),
       [(e["name"], e["evidence_missing"]) for e in D if e["evidence_missing"] or not e["evidence"]][:3])
+# (11) a move that empties a folder the dictionary names (2026-12-24) stops on --evidence, in datasets and in APIs.
+# The move deletes the files and their dated subfolder; the named folder stays on the runner's disk, empty.
+with tempfile.TemporaryDirectory() as td:
+    p = os.path.join(td, B.DICTIONARY_DOC)
+    os.makedirs(os.path.dirname(p))
+    kept, moved = (os.path.join(td, "kb", n, "2026-09-30-bay", "crosswalk.json") for n in ("kept", "moved"))
+    item = "- **Evidence in the repo:** `kb/kept/`, `kb/moved/`"
+    row = "| X | y | z | connected | priority | `kb/moved/` | n |"
+
+    def evidence():
+        with contextlib.redirect_stdout(io.StringIO()) as o:
+            return B.main(["--root", td, "--evidence"]), o.getvalue()
+
+    for kind, body in (("dataset", B.DICT_SECTION + "\n\n### One\n" + item), ("API", B.API_SECTION + "\n\n" + row)):
+        with open(p, "w", encoding="utf-8") as f:
+            f.write("# Doc\n\n" + body + "\n")
+        for f in (kept, moved):
+            os.makedirs(os.path.dirname(f), exist_ok=True)
+            open(f, "w").close()
+        there = evidence()
+        os.remove(moved)
+        os.rmdir(os.path.dirname(moved))
+        folder = os.path.join(td, "kb", "moved")
+        emptied = os.path.isdir(folder), evidence()
+        os.rmdir(folder)
+        gone = evidence()
+        check("(11) ⭐ --evidence, %s: 0 while the file is there, 1 once its folder is empty on disk, 1 once it is gone" % kind,
+              there[0] == 0 and emptied[0] and all(r == 1 and "names kb/moved/" in o and "kb/kept/" not in o
+                                                   for r, o in (emptied[1], gone)), (there, emptied, gone))
 anchors = [e["link"].split("#", 1)[1] for e in D]
 check("(11) each entry links its own anchor in the doc", len(set(anchors)) == len(D) and all(e["link"].startswith(B.DICTIONARY_DOC + "#") for e in D))
 check("(11) the register links the dictionary, and the dictionary the register",

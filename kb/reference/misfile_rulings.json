@@ -2085,6 +2085,76 @@
    "who": "Sam",
    "words": "Y all",
    "source": "Sam, in session S867, items 105 to 109, approved as proposed"
+  },
+  {
+   "mid": "ELEC M9018",
+   "title": "Bloodborne Pathogens",
+   "ruling": "move",
+   "to": "Industrial Safety",
+   "secondary": [
+    "Health and Safety: Noncredit"
+   ],
+   "date": "2026-12-24",
+   "at": "2026-12-24T07:02:00-08:00",
+   "who": "Sam",
+   "words": "1 y all",
+   "source": "Sam, Dec 24 morning brief, items 110 to 114, approved as proposed"
+  },
+  {
+   "mid": "PUBS M1021",
+   "title": "Vietnamese Consecutive Interpreting 2",
+   "ruling": "move",
+   "to": "Court Interpreting",
+   "secondary": [
+    "Foreign Languages"
+   ],
+   "date": "2026-12-24",
+   "at": "2026-12-24T07:02:00-08:00",
+   "who": "Sam",
+   "words": "1 y all",
+   "source": "Sam, Dec 24 morning brief, items 110 to 114, approved as proposed"
+  },
+  {
+   "mid": "AUTB M1068",
+   "title": "Introduction to Automotive Claims Handling",
+   "ruling": "crosslist",
+   "to": [
+    "Insurance"
+   ],
+   "date": "2026-12-24",
+   "at": "2026-12-24T07:02:00-08:00",
+   "who": "Sam",
+   "words": "1 y all",
+   "source": "Sam, Dec 24 morning brief, items 110 to 114, approved as proposed"
+  },
+  {
+   "mid": "CDEV M1196",
+   "title": "Educational Psychology",
+   "ruling": "move",
+   "to": "Psychology",
+   "secondary": [
+    "Education",
+    "Child Development/Early Childhood Education"
+   ],
+   "date": "2026-12-24",
+   "at": "2026-12-24T07:02:00-08:00",
+   "who": "Sam",
+   "words": "1 y all",
+   "source": "Sam, Dec 24 morning brief, items 110 to 114, approved as proposed"
+  },
+  {
+   "mid": "EMST M1078",
+   "title": "Hazardous Material Response Technician 170",
+   "ruling": "move",
+   "to": "Fire Technology",
+   "secondary": [
+    "Environmental Technologies"
+   ],
+   "date": "2026-12-24",
+   "at": "2026-12-24T07:02:00-08:00",
+   "who": "Sam",
+   "words": "1 y all",
+   "source": "Sam, Dec 24 morning brief, items 110 to 114, approved as proposed"
   }
  ]
 }

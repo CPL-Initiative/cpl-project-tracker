@@ -4,7 +4,7 @@
   "supabase_tables": 545,
   "rpcs": 74,
   "edge_functions": 16,
-  "file_datasets": 1818,
+  "file_datasets": 1821,
   "external_services": 216,
   "consumers": 877,
   "workflows": 87,
@@ -1386,7 +1386,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1854
+     "line": 1878
     },
     {
      "id": "module:admin.js",
@@ -1407,6 +1407,17 @@
      "tabs": [
       "college-briefing",
       "cpl-pathways"
+     ]
+    },
+    {
+     "id": "module:commons_canonical_lists.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "url",
+     "line": 2553,
+     "tabs": [
+      "coci-lookup",
+      "commons"
      ]
     },
     {
@@ -2170,7 +2181,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2515
+     "line": 2539
     }
    ],
    "main_committers": []
@@ -2465,7 +2476,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 422
+     "line": 436
     },
     {
      "id": "workflow:history-rewrite.yml",
@@ -2857,7 +2868,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1419
+     "line": 1443
     }
    ],
    "main_committers": []
@@ -2876,7 +2887,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1764
+     "line": 1788
     },
     {
      "id": "module:college_briefing.js",
@@ -3694,7 +3705,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1865
+     "line": 1889
     },
     {
      "id": "module:dashboard_filters.js",
@@ -5017,7 +5028,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1813
+     "line": 1837
     },
     {
      "id": "module:cip_crosswalk.js",
@@ -5189,7 +5200,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2179
+     "line": 2203
     }
    ],
    "main_committers": []
@@ -5974,7 +5985,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 282
+     "line": 292
     }
    ],
    "served": false,
@@ -5987,7 +5998,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 257
+     "line": 267
     }
    ],
    "served": false,
@@ -6647,7 +6658,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 121
+     "line": 124
     }
    ],
    "producers": [
@@ -6754,7 +6765,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 2063
+     "line": 2087
     },
     {
      "id": "module:admin.js",
@@ -7758,7 +7769,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1369,
+     "line": 1464,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -7775,7 +7786,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2702,
+     "line": 3287,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -8031,7 +8042,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 598,
+     "line": 619,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -8301,7 +8312,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2454
+     "line": 2478
     },
     {
      "id": "module:college_briefing.js",
@@ -8514,7 +8525,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 1479
+     "line": 1503
     },
     {
      "id": "module:cpl_funding.js",
@@ -9535,7 +9546,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 991
+     "line": 994
     }
    ],
    "served": false,
@@ -11516,6 +11527,13 @@
      "direction": "run",
      "how": "yaml",
      "line": 0
+    },
+    {
+     "id": "workflow:receipt-slim.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
     }
    ],
    "served": false,
@@ -12489,6 +12507,26 @@
    "consumers": [
     {
      "id": "workflow:daily-dashboard.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/_dated_output_prune.py": {
+   "consumers": [
+    {
+     "id": "workflow:daily-dashboard.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    },
+    {
+     "id": "workflow:receipt-slim.yml",
      "kind": "workflow",
      "direction": "run",
      "how": "yaml",
@@ -26801,7 +26839,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 145
+     "line": 148
     },
     {
      "id": "script:kb/_emit_swp_region_data.py",
@@ -26915,6 +26953,19 @@
    ],
    "served": false,
    "main_committers": []
+  },
+  "file:kb/regional_cpl_out": {
+   "consumers": [],
+   "producers": [
+    {
+     "by": "workflow:receipt-slim.yml",
+     "how": "commit-to-main"
+    }
+   ],
+   "served": false,
+   "main_committers": [
+    "workflow:receipt-slim.yml"
+   ]
   },
   "file:kb/remint_blast_worklist.json": {
    "consumers": [
@@ -29716,11 +29767,16 @@
     {
      "by": "workflow:daily-dashboard.yml",
      "how": "commit-to-main"
+    },
+    {
+     "by": "workflow:receipt-slim.yml",
+     "how": "commit-to-main"
     }
    ],
    "served": false,
    "main_committers": [
-    "workflow:daily-dashboard.yml"
+    "workflow:daily-dashboard.yml",
+    "workflow:receipt-slim.yml"
    ]
   },
   "file:kb/unclassified_fold/*/report.json": {
@@ -33141,7 +33197,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 413
+     "line": 426
     }
    ],
    "served": false,
@@ -33653,7 +33709,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 413
+     "line": 426
     }
    ],
    "served": false,
@@ -36845,6 +36901,19 @@
    "main_committers": []
   },
   "file:tests/dashboard_feed_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/dated_output_prune_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -43472,7 +43541,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 928,
+     "line": 949,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -45785,7 +45854,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 497
+     "line": 525
     }
    ],
    "main_committers": []
@@ -73293,7 +73362,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 631,
+     "line": 652,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -83428,7 +83497,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 1670,
+     "line": 1803,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -100859,6 +100928,7 @@
     "kb/_ccr_seed_recheck_dryrun.py",
     "kb/_row_audit.py",
     "kb/_row_audit_prune.py",
+    "kb/_dated_output_prune.py",
     "kb/_audit_exhibits.py",
     "kb/_build_left_map.py",
     "kb/_exhibit_title_spacing.py",
@@ -101522,6 +101592,7 @@
     "tests/program_requirements_display_apply_test.py",
     "tests/display_receipt_store_test.py",
     "tests/row_audit_prune_test.py",
+    "tests/dated_output_prune_test.py",
     "tests/receipt_move_gate_test.py",
     "tests/college_page_read_test.py",
     "tests/college_page_read_frame_test.py",
@@ -102217,12 +102288,16 @@
    "crons": [],
    "scripts": [
     "kb/_receipt_store.py",
+    "kb/_dated_output_prune.py",
     "kb/_row_audit_prune.py",
+    "kb/_build_commons_data_status.py",
     "tests/receipt_move_gate_test.py"
    ],
    "adds": [
     "kb/receipts",
     "kb/row_audit",
+    "kb/unclassified_fold",
+    "kb/regional_cpl_out",
     ".github/repo_size_exceptions.txt"
    ],
    "push": "main",
