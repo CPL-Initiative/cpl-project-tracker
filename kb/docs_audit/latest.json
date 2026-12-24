@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23",
+  "generated": "2026-12-24",
   "thresholds": {
     "always_loaded": 60000,
     "kb_note": 40000,
@@ -10,14 +10,14 @@
     "other": 150000
   },
   "summary": {
-    "files": 1783,
-    "bytes": 21493364,
+    "files": 1787,
+    "bytes": 21528495,
     "over_budget": 10,
-    "handoff_max": 872,
+    "handoff_max": 873,
     "always_loaded_files": 1,
     "always_loaded_bytes": 50454,
-    "superseded_files": 2,
-    "superseded_bytes": 15941,
+    "superseded_files": 1,
+    "superseded_bytes": 8184,
     "lanes": {
       "always_loaded": {
         "files": 1,
@@ -25,8 +25,8 @@
         "over": 0
       },
       "other": {
-        "files": 193,
-        "bytes": 7786536,
+        "files": 194,
+        "bytes": 7813502,
         "over": 3
       },
       "index": {
@@ -36,7 +36,7 @@
       },
       "lessons": {
         "files": 90,
-        "bytes": 3021831,
+        "bytes": 3000080,
         "over": 1
       },
       "kb_note": {
@@ -46,25 +46,25 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 597071,
+        "bytes": 597551,
         "over": 5
       },
       "handoff": {
-        "files": 819,
-        "bytes": 6957689,
+        "files": 822,
+        "bytes": 6987125,
         "over": 1
       }
     },
     "by_rule": {
       "oversized_doc": 10,
       "citation_drift": 1,
-      "superseded_handoff": 2,
+      "superseded_handoff": 1,
       "vault_heavy_path": 122
     },
     "vault": {
-      "files": 35552,
-      "bytes": 1953510950,
-      "heavy_bytes": 1367399293,
+      "files": 35558,
+      "bytes": 1953549445,
+      "heavy_bytes": 1367399287,
       "heavy_share": 0.7,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -234,26 +234,26 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 20303,
+        "bytes": 20401,
         "limit": 20000,
         "lane": "roadmap_lane",
-        "over_by": 303,
+        "over_by": 401,
         "ratio": 1.02
       },
-      "message": "20,303 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "message": "20,401 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/cer-procedures.md"
     },
     {
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 20078,
+        "bytes": 20466,
         "limit": 20000,
         "lane": "roadmap_lane",
-        "over_by": 78,
-        "ratio": 1.0
+        "over_by": 466,
+        "ratio": 1.02
       },
-      "message": "20,078 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "message": "20,466 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/commons.md"
     },
     {
@@ -338,23 +338,12 @@
       "rule": "superseded_handoff",
       "fixable": true,
       "detail": {
-        "session": 868,
-        "authoritative": 872,
+        "session": 872,
+        "authoritative": 873,
         "has_frontmatter": true
       },
-      "message": "handoff 868 is below the authoritative 872 but is not stamped `superseded: true`",
-      "path": "docs/session_868_handoff.md"
-    },
-    {
-      "rule": "superseded_handoff",
-      "fixable": true,
-      "detail": {
-        "session": 870,
-        "authoritative": 872,
-        "has_frontmatter": true
-      },
-      "message": "handoff 870 is below the authoritative 872 but is not stamped `superseded: true`",
-      "path": "docs/session_870_handoff.md"
+      "message": "handoff 872 is below the authoritative 873 but is not stamped `superseded: true`",
+      "path": "docs/session_872_handoff.md"
     },
     {
       "rule": "vault_heavy_path",
@@ -1061,10 +1050,10 @@
       "fixable": false,
       "path": "prototype/ccr_universe_members.json",
       "detail": {
-        "bytes": 3846266,
+        "bytes": 3846260,
         "kind": "file"
       },
-      "message": "3,846,266 B single file inside the vault"
+      "message": "3,846,260 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",

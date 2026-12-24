@@ -255,6 +255,10 @@ it touches writes, sign-in, workflows or pages.yml, which makes it high-risk and
     carries the time of the save, because an upsert otherwise keeps the first save's time and the fold's revise lane
     asks for a newer one. A title already in the reference is not renamed here: that is the override, item 12. PR two
     takes Review and *Another look* off the Exhibits tab and redirects their addresses.
+    **As built (S872), five PRs:** #5359 the saves; #5364 the ways in; then renames and renamed titles; then Details
+    (possible duplicate, course descriptions, MAP exhibits) with Teach a rule in the Rules view; then the removal of the
+    Review code and the tests that covered only it. `kb/exhibits_review_courses.json` has no page reader after the last
+    one; its builder stays until a pass confirms no other reader.
 12. CER: overrides into the Exhibits and Credentials adapters; `exhibit_progress.js` retires here; Procedures stays;
     `tests/_cer_views.js` and its about 30 tests are rewritten or deleted with it; the eager tag and the
     `fold_issuer_single_source_test` order assertion.
