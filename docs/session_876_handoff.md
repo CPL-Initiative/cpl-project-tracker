@@ -15,12 +15,13 @@ kb-status: internal
   the generator reads `kb/reference/project_note_history.json`: replace the body of `read_update_log` with a loader of that file's
   `notes`, and delete `archive_updates_to_log` with its call. This session's privacy check refused a command naming the
   generator, so it was left alone. Sam was asked; without a yes, ask COBIx on the pull request.
-- **This file's own pull request** carries the new `public-private-repo-split` lane. Documentation only.
+- **This file's own pull request** carries the new `cpl-cleanup-worklist` lane. Documentation only.
 - **Merged this session:** #5408 (Sky 874's handoff), #5409 (the two Excel seed jobs retired), #5411 (the Excel lane as one note), #5412 (the
-  `ess-25-82-tab` lane as one note, and the tenth course-audit rule closed).
+  `ess-25-82-tab` lane as one note, and the tenth course-audit rule closed), #5413 (the
+  `public-private-repo-split` lane as one note).
 
 ## Next
-1. Memory sweep, tenth workstream: `cpl-cleanup-worklist`, then `college-cr-evidence`, the smallest left.
+1. Memory sweep, eleventh workstream: `college-cr-evidence`, then `noncredit-cip-categories`, the smallest left.
    **Phase 3 stays held until Sam signs off.**
 2. `audit-rules`: read the 31 mixed courses listed in its *Next*. (The tenth rule was measured and closed, not built.)
 3. The rest of the queue in `session_875_handoff`.
