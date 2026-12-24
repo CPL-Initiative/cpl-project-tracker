@@ -57,6 +57,15 @@
    "slugs": "cuyamaca"
   },
   {
+   "path": "kb/course_outcomes/cccd/read_51525361657_p1of1.json",
+   "at": "2026-12-24T06:28:08Z",
+   "wanted": 58,
+   "slice": 58,
+   "trial": false,
+   "branch": "claude/slo-golden-west-s872n",
+   "slugs": "golden_west"
+  },
+  {
    "path": "kb/course_outcomes/trial_48627014345/read.json",
    "at": "2026-12-10T19:24:29Z",
    "wanted": 758,

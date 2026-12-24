@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-24T06:33:59Z",
+ "written_at": "2026-12-24T06:47:38Z",
  "rows": [
   {
    "key": "requirements",
@@ -106,7 +106,7 @@
      "words": "titles held for a person",
      "owner": "a curator (the classifier is unsure 10, the classifier's title has a course code left in 1)",
      "carry": "unsure",
-     "open": "#exhibits/held",
+     "open": "#commons/lists/exhibits/titles",
      "error": null
     },
     {
@@ -280,7 +280,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-24T06:30:54+00:00",
+    "at": "2026-12-24T06:46:37+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -1928,7 +1928,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-23T18:05:39Z",
+    "at": "2026-12-24T06:34:15Z",
     "every_hours": null
    },
    "facts": {
@@ -2323,7 +2323,7 @@
       "n": 11,
       "words": "titles held for a person",
       "owner": "a curator (the classifier is unsure 10, the classifier's title has a course code left in 1)",
-      "open": "#exhibits/held"
+      "open": "#commons/lists/exhibits/titles"
      },
      {
       "ref": "course",
@@ -2662,7 +2662,7 @@
    "kind": "another-look",
    "n": 6,
    "of": 44,
-   "open": "#exhibits/another-look/batch",
+   "open": "#commons/lists/exhibits/look",
    "title": "Another look at 6 exhibit titles",
    "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
    "stop": "The batch ends when its cards are decided.",
@@ -2740,7 +2740,7 @@
   "kind": "another-look",
   "n": 6,
   "of": 44,
-  "open": "#exhibits/another-look/batch",
+  "open": "#commons/lists/exhibits/look",
   "title": "Another look at 6 exhibit titles",
   "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
   "stop": "The batch ends when its cards are decided.",
