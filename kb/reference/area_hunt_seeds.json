@@ -6809,7 +6809,7 @@
     "N ESL 901 BEGINNING ESL I: live as ESL 901",
     "NAPPRE901 INTRODUCTION TO THE CONSTRUCTION TRADES: live as PRE 901 (loaded 2026-12-21, receipt course_outcomes_palomar_50752683398.json)"
    ],
-   "recheck_on": "2026-12-24",
+   "recheck_on": "2026-12-26",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 130,
@@ -6819,7 +6819,7 @@
     "No source"
    ],
    "leaves_when": "The course key joins Palomar's AP, N and NAP program-record codes to the outline codes, with a test, and the live count of Palomar's SLO courses on Active programs rises by the courses it joins.",
-   "recheck_note": "S866n, 2026-12-23 (the 10:12Z firing): #5339 merged at 09:53Z. Still owed, one PR: cpl_pathways.js (the college status line and outcomeIndex) and kb/_build_adopt_align.py match without the alias; the SQL test restates the string; the title recall should be a test."
+   "recheck_note": "S872n, 2026-12-24 (the 06:12Z firing): the outline queue's live count of 2026-12-23T22:12Z reads SLOs on 921 of 1,093 Active-program courses at Palomar, 172 left, so the count rose by the 130 the key joins. Still owed, one PR, not started tonight: cpl_pathways.js (the college status line and outcomeIndex) and kb/_build_adopt_align.py match without the alias; the SQL test restates the string; the title recall should be a test."
   },
   {
    "area": "courses",
@@ -6866,7 +6866,7 @@
     "P SC 11L: live as SC 11L Physical Science Laboratory (report 14384, read 49321901121)",
     "F SC 75F: live as SC 75F Instructor I - State Fire Trng (report 9773)"
    ],
-   "recheck_on": "2026-12-24",
+   "recheck_on": "2026-12-25",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 28,
@@ -6876,7 +6876,7 @@
     "No source"
    ],
    "leaves_when": "The index or reader keeps the two-part subject, with a test on a filed page, and the 28 courses' live rows carry the full code through a guarded update whose receipt holds the before-values.",
-   "recheck_note": "S866n 12:12Z, 2026-12-23: #5343 merged at 11:51Z and supabase-migrate run 51325315057 applied it (success). Live SELECT 12:14Z: 0 rows of the college under an SC code, 30 under F SC or P SC, all 30 planned ids at their full code. Left on this row: a fresh index (a preparation run from 00:00Z Dec 24), which also keys the 91 codes that had none, then the new-only reread with --dry before the load."
+   "recheck_note": "S872n, 2026-12-24 (the 06:12Z firing): the fresh index is filed (run 51527791427, #5370): 1,941 Active codes, seven two-part subjects keyed whole (F SC, O H, P SC, PE A, R E, R F, TH A), an outline for 1,519 of 1,577 record courses. The new-only reread now asks for 91 courses. Left on this row: that reread as a day's full read, with --dry and a count of blocks other reads already hold before the load (hunt-courses-golden-west-second-blocks-beside-older-read-s872n)."
   },
   {
    "area": "courses",
