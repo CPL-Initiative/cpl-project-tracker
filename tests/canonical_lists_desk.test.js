@@ -72,7 +72,7 @@ async function settle() { for (let i = 0; i < 40; i++) await new Promise((r) => 
   check("(K) the figure and its words share one size, with nothing else on the card", /\.ccl-kn-n\{[^}]*font-size:inherit/.test($("#ccl-css").textContent) && $$("#ccl-keys-exhibits > *").every((e) => e.className === "ccl-kn"));
   check("(K) the expander keeps the focus and says it is open", d.activeElement === $('[data-keys="exhibits"]') && d.activeElement.getAttribute("aria-expanded") === "true");
   check("(K) program outcomes are read from the job's own figure", x.L.keyNumbers("plos")[0].n === 4500);
-  check("(K) a list with no key number says so", (click('[data-keys="ppm"]'), /No key number is set/.test(txt($("#ccl-keys-ppm")))));
+  check("(K) a list with no key number says so", (click('[data-keys="ppm"]'), /No number is set/.test(txt($("#ccl-keys-ppm")))));
 
   /* (A) */
   click("#ccl-ai-open");
