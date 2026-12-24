@@ -146,6 +146,10 @@ async function settle() { for (let i = 0; i < 40; i++) await new Promise((r) => 
   check("(C) numbers are not bold", /\.ccl-kn-n\{[^}]*font-weight:400/.test(css) && /\.ccl-pill\{[^}]*font-weight:400/.test(css));
   check("(C) links show no underline at rest, and one under the pointer or on focus", /:not\(:hover\):not\(:focus-visible\),#tab-commons[^{]*\{text-decoration:none;\}/.test(css));
   await w.go("offerings");
+  check("(L) a card says how far along its list is, from the Priority List's measure, and one with no measure says nothing",
+    /^71% of titles filed$/.test(txt(w.$('[data-prog="exhibits"]'))) && w.$('[data-prog="exhibits"]').title === "4,517 of 6,292" && txt(w.$('[data-prog="ppm"]')) === "");
+  check("(L) the arrow stands for Numbers: no word on the card, its name said to a screen reader", w.$$(".ccl-open").length === w.L.TABS.length
+    && w.$$(".ccl-open").every((b) => txt(b) === "" && /^Numbers for /.test(b.getAttribute("aria-label"))));
   check("(C) learning partner offerings opens inside Credentials: no card of its own, its address stands", !w.$("#ccl-tab-offerings") && w.$("#ccl-tab-credentials").getAttribute("aria-current") === "true" && w.$('[data-part="offerings"]').getAttribute("aria-pressed") === "true" && w.L.address() === "commons/lists/offerings");
   w.click('[data-part="credentials"]');
   check("(C) and its switch goes back to Credentials", w.L.address() === "commons/lists/credentials" && w.$('[data-part="credentials"]').getAttribute("aria-pressed") === "true");
