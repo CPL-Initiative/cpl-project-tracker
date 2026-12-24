@@ -2119,6 +2119,34 @@
       ".ccl-err{color:var(--cmn-ink);background:var(--cmn-ask-bg);padding:8px 10px;border-radius:6px;}",
       ".ccl-table tr[aria-current=true]{background:var(--cmn-head-bg);}",
       ".ccl :focus-visible{outline:2px solid var(--cmn-accent);outline-offset:2px;}",
+      /* The debut look (Sam, 2026-12-24): a masthead, the cards as one sheet rising out of it, AI Assist the only gold. */
+      ".ccl{background:var(--cmn-surface);padding:0 32px 36px;}",
+      ".ccl:not(:has(.ccl-head)){padding-top:16px;}",
+      ".ccl-head{margin:0 -32px;padding:28px 32px 92px;background:var(--seal-blue);color:var(--on-seal-blue);border-radius:12px 12px 0 0;}",
+      ".ccl .ccl-head h2{font-size:38px;line-height:1.1;color:var(--on-seal-blue);}",
+      ".ccl-intro{margin:6px 0 0;font-size:15px;color:color-mix(in srgb,var(--on-seal-blue) 82%,var(--seal-blue));}",
+      ".ccl-head .ccl-word,.ccl-head .ccl-hid{color:var(--on-seal-blue);font-size:14px;}",
+      ".ccl .ccl-head :focus-visible{outline-color:var(--on-seal-blue);}",
+      "#ccl-ai-open{font-size:14px;padding:8px 18px;background:var(--cmn-gold);border-color:var(--cmn-gold);color:var(--cmn-ask-fg);}",
+      ".ccl-frame{margin-top:-64px;position:relative;}",
+      ".ccl-tabs{gap:1px;padding:0;border:0;background:var(--cmn-line);border-radius:8px;overflow:hidden;align-items:stretch;margin-bottom:32px;box-shadow:0 12px 32px color-mix(in srgb,var(--seal-blue) 14%,transparent);}",
+      ".ccl-lc{position:relative;border:0;border-radius:0;padding:12px 6px;min-height:92px;}",
+      ".ccl-lc:has(>[aria-current=true]){background:var(--cmn-head-bg);box-shadow:inset 0 0 0 1.5px var(--seal-blue-text);}",
+      ".ccl-lc .ccl-tab,.ccl-lc .ccl-tab[aria-current=true]{background:none;font-size:16px;font-weight:600;color:var(--seal-blue-text);}",
+      ".ccl-lc .ccl-tab .ccl-pill,.ccl-lc .ccl-tab[aria-current=true] .ccl-pill{border:0;background:none;padding:0;font-size:13px;color:var(--cmn-ink-2);}",
+      ".ccl-prog{height:38px;margin:2px 10px 0;font-size:13px;line-height:24px;color:var(--cmn-ink-2);white-space:nowrap;}",
+      ".ccl-prog i{display:block;height:3px;margin-top:8px;border-radius:2px;background:color-mix(in srgb,var(--seal-blue-text) 16%,transparent);}",
+      ".ccl-prog b{display:block;height:3px;border-radius:2px;background:var(--seal-blue-text);}",
+      ".ccl-open{position:absolute;right:9px;top:39px;width:28px;height:24px;padding:0;border:0;background:none;cursor:pointer;}",
+      ".ccl-open::before{content:'';position:absolute;right:8px;top:6px;width:7px;height:7px;border:solid var(--cmn-muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .15s;}",
+      ".ccl-open:hover::before{border-color:var(--seal-blue-text);}",
+      ".ccl-open[aria-expanded=true]::before{transform:translateY(4px) rotate(225deg);}",
+      ".ccl-keys{padding:8px 10px 4px;}.ccl-kn{font-size:13px;line-height:18px;}.ccl-kn:has(a){grid-template-columns:52px minmax(0,1fr);}",
+      ".ccl-panel-top h3{font-size:24px;}",
+      ".ccl-scroller{border:0;border-radius:0;}.ccl-table{font-size:13px;}.ccl-table td{padding:5px 12px;}.ccl-table th{background:var(--cmn-surface);border-bottom:2px solid var(--seal-blue-text);padding:8px 12px;}",
+      ".ccl-side-h{background:none;font-size:18px;padding:12px 16px 8px;border:0;}",
+      "@media (max-width:900px){.ccl{padding:0 14px 24px;}.ccl-head{margin:0 -14px;padding:22px 16px 86px;}.ccl .ccl-head h2{font-size:32px;}.ccl-lc{padding:10px 2px;}.ccl-prog{font-size:12px;white-space:normal;height:auto;min-height:38px;padding-right:22px;line-height:16px;}.ccl-prog i{margin-right:-22px;}}",
+      "@media (prefers-reduced-motion:reduce){.ccl-open::before{transition:none;}}",
       "@media (max-width:900px){.ccl-frame{flex-direction:column-reverse;align-items:stretch;}.ccl-frame>.ccl-sidegrip{display:none;}.ccl-frame>.ccl-side{margin:0 0 12px;}.ccl-main{flex:none;}.ccl-split{flex-wrap:wrap;}.ccl-side{position:static;flex:1 1 100% !important;width:100% !important;max-width:none;}.ccl-scroller{min-width:0;flex:1 1 100%;}}",
       "@media (prefers-reduced-motion:reduce){.ccl-side,.ccl-scroller{scroll-behavior:auto;}}"
     ].join("\n");
@@ -2437,6 +2465,28 @@
     });
     return box;
   }
+  /* How far along a list is, from the Priority List's own measures; a list with no measure shows nothing. The words say what
+     was counted, since that is not always the count beside the name (Sam, 2026-12-24: the debut look). */
+  var PROGRESS = {
+    programs: ["programs", "programs_collected", "collected"], courses: ["courses", "cards_ready", "ready"],
+    exhibits: ["exhibit", "titles_filed", "of titles filed"], crs: ["cr", "cr_pairs_matched", "match ACE"],
+    credentials: ["credentials", "credentials_with_credit", "of CPL list earns credit"], course_slos: ["courses-data", "slo_courses", "of courses collected"],
+    skills: ["credentials", "industry_skills", "have issuer skills"], connections: ["interconnect", "integrations_live", "live"]
+  };
+  function progressLine(key) {
+    var p = PROGRESS[key], l = p && goalLine(p[0], p[1]);
+    if (!l || l.n == null || !l.of) return el("div", { class: "ccl-prog", "data-prog": key });
+    var pc = Math.floor(100 * l.n / l.of);
+    return el("div", { class: "ccl-prog", "data-prog": key, title: fmt(l.n) + " of " + fmt(l.of) }, [
+      el("span", { text: pc + "% " + p[2] }), el("i", { "aria-hidden": "true" }, [el("b", { style: "width:" + pc + "%" })])]);
+  }
+  /* A small arrow in place of the word Numbers on every card (Sam, 2026-12-24: "a more elegant way with a muted glyph"). */
+  function openBtn(key, open) {
+    var b = el("button", { type: "button", class: "ccl-open", "data-keys": key, "aria-expanded": open ? "true" : "false",
+      "aria-label": "Numbers for " + META[key].label, title: open ? "Hide numbers" : "Show numbers" });
+    b.addEventListener("click", function () { toggle(layout().open, key); keepLayout(); repaint('[data-keys="' + key + '"]'); });
+    return b;
+  }
   function listCards(tab) {
     var L = layout(), openN = shownLists().filter(function (k) { return L.open.indexOf(k) >= 0; }).length;
     /* Expanded cards share one height (Sam, 2026-12-24): one row's do by stretching, two rows' by equal rows. */
@@ -2448,8 +2498,7 @@
       b.appendChild(el("span", { class: "ccl-pill", text: tabCount(key) }));
       b.addEventListener("click", function () { openList(key); });
       ul.appendChild(el("li", { class: "ccl-lc", "data-list": key, "data-open": open ? "true" : null }, [b,
-        wordBtn("Numbers", function () { toggle(L.open, key); keepLayout(); repaint('[data-keys="' + key + '"]'); },
-          { "data-keys": key, "aria-expanded": open ? "true" : "false", "aria-label": "Numbers for " + META[key].label }),
+        progressLine(key), openBtn(key, open),
         open ? keyBody(key) : null]));
     });
     return ul;
@@ -2459,6 +2508,7 @@
     var host = state.host;
     if (!host || !host.querySelectorAll) return;
     function swap(old, now) { if (old && old.textContent !== now.textContent && !old.contains(document.activeElement)) old.parentNode.replaceChild(now, old); }
+    shownLists().forEach(function (k) { swap(host.querySelector('[data-prog="' + k + '"]'), progressLine(k)); });
     layout().open.forEach(function (k) { swap(host.querySelector("#ccl-keys-" + k), keyBody(k)); });
     if (state.desk === "assist") swap(host.querySelector("#ccl-ai"), assistDesk());
   }
@@ -2466,7 +2516,8 @@
     var L = layout(), all = shownLists().every(function (k) { return L.open.indexOf(k) >= 0; });
     var ai = el("button", { type: "button", class: "ccl-assist", id: "ccl-ai-open", "aria-expanded": state.desk === "assist" ? "true" : "false", text: "AI Assist" });
     ai.addEventListener("click", function () { openAssist(""); });
-    return el("div", { class: "ccl-head" }, [el("h2", { id: "ccl-h", text: "Canonical lists" }), el("span", { class: "ccl-head-acts" }, [
+    return el("div", { class: "ccl-head" }, [el("div", {}, [el("h2", { id: "ccl-h", text: "Canonical lists" }),
+      el("p", { class: "ccl-intro", text: "The shared names behind credit for prior learning, one list for each." })]), el("span", { class: "ccl-head-acts" }, [
       wordBtn(all ? "Hide numbers" : "Show numbers", function () {
         L.open = all ? [] : TABS.slice(); keepLayout(); repaint("#ccl-keys-all");
       }, { id: "ccl-keys-all" }),
