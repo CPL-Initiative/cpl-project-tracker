@@ -17,7 +17,7 @@ actually run, and getting the team started as it grows past Sam.
 
 **Kept elsewhere:** the working rules are in `CLAUDE.md`; the merge gate is [`branch_policy`](../branch_policy.md); scheduled
 runs are [`scheduled_sessions`](../scheduled_sessions.md); model spend is [`model_spend`](../model_spend.md); the banner is
-[`live_session_banner`](../live_session_banner.md); the team's own guide is
+[`docs/reference/live_session_banner.md`](../live_session_banner.md); the team's own guide is
 [`working_with_claude_code`](../../working_with_claude_code.md); the retired conductor rules are in
 [`conductor_mode`](../conductor_mode.md). **History, closed:**
 [`governance_lessons`](../../governance_lessons.md), and this lane as it stood before the sweep in
