@@ -18,6 +18,9 @@ related:
 
 # COBI Memory tab + MAP Data Quality register — lessons
 
+> **Closed 2026-12-24 (Sky 874).** History. What is still true is in the one note for this workstream,
+> [`lanes/memory-tab.md`](reference/lanes/memory-tab.md). Add nothing here.
+
 Workstream scratchpad for the 🧠 Memory tab polish, the 🩺 MAP Data Quality
 register, and the license correction. Continues SkyKnow's memory-loop build.
 

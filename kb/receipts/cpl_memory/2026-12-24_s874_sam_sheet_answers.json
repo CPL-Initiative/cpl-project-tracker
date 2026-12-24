@@ -1,0 +1,65 @@
+{
+ "what": "Sam's 118 answers on the 2026-09-05 memory sheet (artifact a233dd0c-d5ad-40e9-b85a-bae8f9f05217, collection replies), carried out. They were read and planned in docs/session_231_handoff.md and never written. Every row was unchanged since 2026-09-05 at write time (updated_at guard), and every change has a cpl_memory_log row holding its before-values.",
+ "written_at": "2026-12-24",
+ "actor": "Sky874",
+ "logged": {
+  "supersede": 17,
+  "stale": 8,
+  "verify": 415,
+  "update": 37,
+  "create": 1
+ },
+ "superseded": {
+  "bog-amendment-is-funding-authority": "one-pool-model-adopted",
+  "nc-funding-targeted-plus-advisory-column": "one-pool-model-adopted",
+  "nc-equalization-floor-plus-factor": "one-pool-model-adopted",
+  "noncredit-is-111-institutions-not-4": "one-pool-model-adopted",
+  "q1": "sam-roles-not-groups-keep-the-phrase",
+  "funding-rural-allowance-guaranteed-floor-first": "rural-allowance-was-the-pools-only-unconditional-money",
+  "p1-scores-applied-not-eligible": "sam-ruled-three-bands-and-the-accepted-dials",
+  "three-kinds-of-zero": "sam-public-view-masks-under-10-but-funding-computes-on-true-numbers",
+  "a-manager-ui-must-not-be-able-to-hide-itself": "guard-belongs-on-the-narrowest-axis",
+  "cobi-nav-manager-wishlist": "the-cobi-side-menu-is-data-now-cobi-nav",
+  "cobi-nav-manager-lives-in-an-admin-tab": "nav-visibility-is-a-display-control-not-a-security-control",
+  "member-rehome-cn-verb-exists-and-is-unused": "sam-drag-rehomes-membership-remints-stay-batched",
+  "sam-nc-row-shows-zero-earned-not-an-advance": "f1-resolved-and-never-design-for-missing-feeds",
+  "sam-career-attainment-sits-with-the-project-pool": "sam-ruled-goal-c-demonstrated-equity-in-3yr-reports"
+ },
+ "superseded_by_his_later_act": {
+  "why": "Sam verified these three on the sheet, then published Scenario 4 on 2026-10-23, whose noncredit outcomes lane replaces them.",
+  "rows": {
+   "sam-nc-lane-earns-like-credit": "scenario-4-published-by-sam-2026-10-23",
+   "sam-nc-shares-match-credit": "scenario-4-published-by-sam-2026-10-23",
+   "sam-nc-keeps-credit-factor-0point5": "scenario-4-published-by-sam-2026-10-23"
+  }
+ },
+ "stale": [
+  "w2",
+  "funding-35m-apportionment",
+  "cpl-funding-plan-2026-29-bog-amendment",
+  "cpr-aed-family-is-42pct-of-cpl-students",
+  "allocation-floor-waterfall-not-proportional",
+  "never-assert-an-elapsed-time-you-did-not-measure",
+  "a-measure-everyone-clears-pays-automatically",
+  "common-subj-to-discipline-is-many-to-one-not-the-reverse"
+ ],
+ "verified": {
+  "item 1": "348 of the 352 rows in kb/memory_audit/2026-09-05-receipt.json held_for_sam; the other 4 no longer met the guard. verified_by names the S229 check and its date, and verified_at is 2026-09-05, so no row claims a check made today.",
+  "items 2 and 26": "67 rows; an existing verifier's name is kept, otherwise 'Sam Lee (sheet, 2026-09-05)'"
+ },
+ "updated": {
+  "item 27": "36 verified rows with no verifier now name their author; 2 with an unknown author are left",
+  "item 28": "funding-overlay-holds-the-live-priorities: the verification stamp is cleared"
+ },
+ "created": {
+  "item 20": "award-is-asked-from-the-model-never-multiplied-2026-12-24"
+ },
+ "already_done": {
+  "item 40": "cpl_funding_public.html already redirects to funding-model/ (S869)"
+ },
+ "not_done": {
+  "item 29": "dead paths and dangling pointers: the September list is old, re-run the lint first",
+  "five flagged rows with no verdict": "left proposed"
+ },
+ "rollback": "update public.cpl_memory m set status=l.before->>'status', verified_by=l.before->>'verified_by', verified_at=(l.before->>'verified_at')::timestamptz, superseded_by=case when l.before ? 'superseded_by' then l.before->>'superseded_by' else m.superseded_by end from public.cpl_memory_log l where l.memory_id=m.id and l.actor='Sky874' and l.at::date='2026-12-24' and l.action in ('supersede','stale','verify','update'); the created row goes by its slug"
+}

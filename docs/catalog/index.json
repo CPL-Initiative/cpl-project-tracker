@@ -17626,7 +17626,7 @@
      ],
      "title": "Memory tab / Autogenerate + the Briefing \u2014 lane state",
      "type": null,
-     "updated": "2026-12-23"
+     "updated": "2026-12-24"
     },
     {
      "created": "2026-08-28",
@@ -18498,8 +18498,21 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 823,
+   "count": 824,
    "docs": [
+    {
+     "created": "2026-12-24",
+     "governs": [],
+     "n": 875,
+     "path": "docs/session_875_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff"
+     ],
+     "title": "short notes from Sky 874",
+     "type": null,
+     "updated": "2026-12-24"
+    },
     {
      "created": "",
      "governs": [],
@@ -31704,5 +31717,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1769
+ "total": 1770
 }
