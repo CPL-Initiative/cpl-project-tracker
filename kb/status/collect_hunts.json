@@ -3,12 +3,12 @@
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
     "rows": 327,
-    "frees": 26596,
+    "frees": 26595,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 16,
-      "courses": 26596,
+      "courses": 26595,
       "credentials": 846,
       "other": 6297,
       "programs": 2501
@@ -132,7 +132,7 @@
       },
       "outline_read_fault": {
         "rows": 5,
-        "frees": 245
+        "frees": 244
       },
       "outline_reread_404": {
         "rows": 2,
@@ -4094,35 +4094,6 @@
       "from": "COBIx, 2026-12-06 (#4252, note 2); added by the S776n night run, the 11:12Z firing"
     },
     {
-      "kind": "outline_read_fault",
-      "college": "Coastline Community College",
-      "source": "Course outlines, read run 43984094171",
-      "reason": "a new-only reread asks for 35 courses (the records name 571 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 536); its newest read (run 43984094171) shows a read fault, 28 pages not HTTP 200: look at the read; it is not ranked lower",
-      "found_on": "2026-11-17",
-      "frees": {
-        "n": 25,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py reread_gains() over the filed reads and load receipts",
-      "examples": [
-        "ART C100 (HTTP 404)",
-        "ARTH C1200 (HTTP 404)",
-        "CHEM C185 (HTTP 404)"
-      ],
-      "recheck_on": "2026-12-09",
-      "recheck_was": "2026-11-18",
-      "recheck_cause": "outcome not recorded: no newer read of this college has been filed since the faulted read of 2026-11-17, and the reader fix that read needs is COBI's",
-      "owner": "COBI (reader fix)",
-      "pillar": "Build",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_read_fault|Coastline Community College"
-    },
-    {
       "area": "courses",
       "id": "hunt-courses-wave-reader-files-crosslisted-outline-under-partner",
       "key": "hunt-courses-wave-reader-files-crosslisted-outline-under-partner",
@@ -4177,6 +4148,35 @@
       ],
       "pillar": "Build",
       "from": "COBIx on #4148 (PR B of the noncredit mirror chip), 2026-12-03"
+    },
+    {
+      "kind": "outline_read_fault",
+      "college": "Coastline Community College",
+      "source": "Course outlines, read run 43984094171",
+      "reason": "a new-only reread asks for 35 courses (the records name 571 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 536); its newest read (run 43984094171) shows a read fault, 28 pages not HTTP 200: look at the read; it is not ranked lower",
+      "found_on": "2026-11-17",
+      "frees": {
+        "n": 24,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py reread_gains() over the filed reads and load receipts",
+      "examples": [
+        "ART C100 (HTTP 404)",
+        "ARTH C1200 (HTTP 404)",
+        "CHEM C185 (HTTP 404)"
+      ],
+      "recheck_on": "2026-12-09",
+      "recheck_was": "2026-11-18",
+      "recheck_cause": "outcome not recorded: no newer read of this college has been filed since the faulted read of 2026-11-17, and the reader fix that read needs is COBI's",
+      "owner": "COBI (reader fix)",
+      "pillar": "Build",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_read_fault|Coastline Community College"
     },
     {
       "area": "courses",
