@@ -2016,6 +2016,11 @@ jobs:
       - name: Row audit prune (latest.json kept, indexed before removed, daily run unharmed)
         if: matrix.shard == 4
         run: python3 tests/row_audit_prune_test.py
+      # Dated run output (S874, #3476): the newest fold reports, applied.json and retires.json stay; an older report
+      # or a regional crosswalk leaves only once the bucket reads it back; a store failure never fails the daily run.
+      - name: Dated output prune (newest kept, stored before removed, daily run unharmed)
+        if: matrix.shard == 4
+        run: python3 tests/dated_output_prune_test.py
       # The one-time move of the display receipts committed before S680 (#3476
       # Part 4 step 4): every display receipt main tracks that this tree removed
       # must have an index entry naming its blob. It fetches main's trees alone

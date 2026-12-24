@@ -87,6 +87,10 @@ KINDS = {
     # The name keeps it out of kind_of(), which answers for the display receipts alone.
     "display_applied": ("display/applied/", r"^program_requirement_records_display_\d{4}-\d{2}-\d{2}_[0-9a-f]{12}"
                                             r"\.applied_[0-9A-Za-z_-]+\.json$"),
+    # S874 (#3476): dated run output a newer run replaces (kb/_dated_output_prune.py). Named by folder, since every
+    # folder's file has the one name (report.json, crosswalk.json).
+    "unclassified_fold": ("unclassified_fold/", r"^unclassified_fold_\d{4}-\d{2}-\d{2}\.json$"),
+    "regional_cpl": ("regional_cpl/", r"^regional_cpl_\d{4}-\d{2}-\d{2}-[0-9a-z-]+\.json$"),
 }
 # ---- end of the kinds
 # ---- The kinds a run may hand out as an artifact (COBIx on #3495, 2026-11-18). The repository is public, so
@@ -103,6 +107,10 @@ PUBLIC_SAFE = {
     # An applied record names program keys (college, control number) and display builds, and no person column;
     # all 139 committed before S695 were published in this public repository.
     "display_applied": "a display apply's plan and rollback: program keys and build ids, already published here",
+    # A regional crosswalk holds colleges, occupations, programs and exhibits, and no person (read S874). A fold report
+    # ("unclassified_fold") names who reviewed each title, so it is not here; git history keeps every one.
+    "regional_cpl": "a regional CPL crosswalk: colleges, occupations, programs and exhibits, the source of the "
+                    "regional_cpl_opportunity_*.js files this public repository serves",
 }
 # ---- end of the public-safe kinds
 # A display build's full receipt; a delta (…_delta.sql.gz) never stands for a build.
@@ -238,6 +246,8 @@ def entry_problems(e: dict) -> list:
         out.extend(row_audit_problems(e))
     if kind == APPLIED_KIND:
         out.extend(applied_problems(e))
+    if kind in DATED_KINDS:
+        out.extend(dated_problems(e))
     return out
 
 
@@ -285,6 +295,24 @@ def applied_problems(e: dict) -> list:
         out.append("a display_applied entry's built and build are the name's date and build")
     if e.get("gzip") is not True or "repo_blob" not in e:
         out.append("a display_applied entry is stored gzipped and names the repo file's sha256, size and blob")
+    return out
+
+
+# ── Kinds: unclassified_fold and regional_cpl (S874, #3476) ─────────────────────
+# Dated run output kb/_dated_output_prune.py moves out of the tree: the nightly fold's
+# kb/unclassified_fold/<date>/report.json past the newest few, and the regional crosswalks
+# kb/regional_cpl_out/<date>-<slug>/crosswalk.json. Stored gzipped, so `gzip` and the repo_*
+# fields are always present. `built` is the name's date, `build` is null.
+DATED_KINDS = ("unclassified_fold", "regional_cpl")
+
+
+def dated_problems(e: dict) -> list:
+    m = re.match(r"^(?:unclassified_fold_|regional_cpl_)(\d{4}-\d{2}-\d{2})", str(e.get("name") or ""))
+    out = []
+    if not m or e.get("built") != m.group(1) or e.get("build") is not None:
+        out.append("a %s entry's built is the name's date and its build is null" % e.get("kind"))
+    if e.get("gzip") is not True or "repo_blob" not in e:
+        out.append("a %s entry is stored gzipped and names the repo file's sha256, size and blob" % e.get("kind"))
     return out
 
 
