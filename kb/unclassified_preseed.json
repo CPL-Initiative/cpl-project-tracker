@@ -1,9 +1,9 @@
 {
  "_about": "Pre-fills for the CER's unclassified titles, written each night by kb/_cer_procedures.py from the procedures in kb/cer_procedures.json and the classifier. credential_reference.js pre-fills each row. A pre-fill no reason holds is also saved to kb_curation under its procedure's cohort (Open Asks Sheet 94 card 2, 2026-10-18); a held one waits for the curator's Save. Rows with a saved assignment are never here.",
- "_generated_at": "2026-12-23T15:18:45Z",
- "_queue_count": 11,
+ "_generated_at": "2026-12-24T15:11:45Z",
+ "_queue_count": 15,
  "_counts": {
-  "staged": 10,
+  "staged": 14,
   "needs_you": 11,
   "not_yet_asked": 0
  },
@@ -114,6 +114,63 @@
     "course-identity",
     "Rule 5c",
     "mechanism-collapses"
+   ]
+  },
+  "REAL ES004-Real Estate Office Administration- Credit by Exam": {
+   "title": "Real Estate Office Administration",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.9,
+   "note": "Cx hint mended: course code REAL ES004 and mechanism stripped; local course title used (no CCN/C-ID known).",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "course-exam-title",
+    "Rule 5c",
+    "Rule 1"
+   ]
+  },
+  "REAL ES012-Escrow Practices - Credit by Exam": {
+   "title": "Escrow Practices",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.9,
+   "note": "Cx hint mended: course code REAL ES012 and mechanism stripped; local course title used.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "course-exam-title",
+    "Rule 5c",
+    "Rule 1"
+   ]
+  },
+  "REAL ES013-Escrow Case Problems- Credit By Exam": {
+   "title": "Escrow Case Problems",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.9,
+   "note": "Cx hint mended: course code REAL ES013 and mechanism stripped; local course title used.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "course-exam-title",
+    "Rule 5c",
+    "Rule 1"
+   ]
+  },
+  "REAL ES018-Real Estate Investments I - Credit By Exam": {
+   "title": "Real Estate Investments 1",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "Cx hint mended: course code and mechanism stripped; Roman level numeral I converted to Arabic 1.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "course-exam-title",
+    "arabic-level-numerals",
+    "Rule 5c",
+    "Rule 1"
    ]
   },
   "Visual Media Design Skills": {

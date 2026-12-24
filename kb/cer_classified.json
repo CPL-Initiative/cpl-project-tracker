@@ -37511,6 +37511,83 @@
    "rules": "575c290d755b",
    "asked": "2026-10-18"
   },
+  "REAL ES004-Real Estate Office Administration- Credit by Exam": {
+   "raw_title": "REAL ES004-Real Estate Office Administration- Credit by Exam",
+   "unified_title": "Real Estate Office Administration",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "course-exam-title",
+    "Rule 5c",
+    "Rule 1"
+   ],
+   "_notes": "Cx hint mended: course code REAL ES004 and mechanism stripped; local course title used (no CCN/C-ID known).",
+   "rules": "9e81e13014ba",
+   "hints": "bcebe5a233",
+   "asked": "2026-12-24"
+  },
+  "REAL ES012-Escrow Practices - Credit by Exam": {
+   "raw_title": "REAL ES012-Escrow Practices - Credit by Exam",
+   "unified_title": "Escrow Practices",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "course-exam-title",
+    "Rule 5c",
+    "Rule 1"
+   ],
+   "_notes": "Cx hint mended: course code REAL ES012 and mechanism stripped; local course title used.",
+   "rules": "9e81e13014ba",
+   "hints": "6830fcb66e",
+   "asked": "2026-12-24"
+  },
+  "REAL ES013-Escrow Case Problems- Credit By Exam": {
+   "raw_title": "REAL ES013-Escrow Case Problems- Credit By Exam",
+   "unified_title": "Escrow Case Problems",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "course-exam-title",
+    "Rule 5c",
+    "Rule 1"
+   ],
+   "_notes": "Cx hint mended: course code REAL ES013 and mechanism stripped; local course title used.",
+   "rules": "9e81e13014ba",
+   "hints": "e25b0c1067",
+   "asked": "2026-12-24"
+  },
+  "REAL ES018-Real Estate Investments I - Credit By Exam": {
+   "raw_title": "REAL ES018-Real Estate Investments I - Credit By Exam",
+   "unified_title": "Real Estate Investments 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "course-exam-title",
+    "arabic-level-numerals",
+    "Rule 5c",
+    "Rule 1"
+   ],
+   "_notes": "Cx hint mended: course code and mechanism stripped; Roman level numeral I converted to Arabic 1.",
+   "rules": "9e81e13014ba",
+   "hints": "76643092fe",
+   "asked": "2026-12-24"
+  },
   "Radiographic Positioning 1A - Credit by Exam (RTEC 123 )": {
    "raw_title": "Radiographic Positioning 1A - Credit by Exam (RTEC 123 )",
    "unified_title": "Radiographic Positioning 1A",

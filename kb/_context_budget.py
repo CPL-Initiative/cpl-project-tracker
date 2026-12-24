@@ -193,28 +193,23 @@ def measure(path=None):
         "compactions_seen": len(boundaries),
         "autocompacts": autocompacts,
         "room_left_pct": max(0, int(100 * remaining / limit)) if limit else 0,
-        # Sam, 2026-12-18 (S839): ride through ONE compact, hand off before the
-        # second. "c0" = before any compact, "c1" = after the first, and so on.
+        # "c0" = before any autocompact, "c1" = after the first, and so on. The pass is a count, never an ending: a
+        # compact never ends a session (Sam, 2026-12-24, S873, replacing the S839 hand-off before the second).
         "pass": "c%d" % autocompacts,
-        # Sam, 2026-12-23 (S868): a session hands off once, at the warning line of a pass that follows an autocompact.
-        "ending": autocompacts >= 1 and status in (WARN, EMERGENCY),
     }
 
 
 def reply_line(m):
-    """The line every reply to Sam opens with (Sam, 2026-12-23): he could not tell whether a session was ending. The
-    meter prints it so that no session judges it."""
-    if m["status"] == UNKNOWN:
-        room = "not measured yet"
-    else:
-        room = "%d%%" % m["room_left_pct"]
-    return "Autocompacts: %d. Room left: %s. **%s**" % (
-        m.get("autocompacts", 0), room, "Ending now." if m.get("ending") else "Still working.")
+    """The line every reply to Sam opens with (Sam, 2026-12-23; reworded 2026-12-24). The meter knows how often the
+    session compacted. It never says a session is ending: only Sam, or finished work, ends one."""
+    n = m.get("autocompacts", 0)
+    said = {0: "Not compacted yet", 1: "Compacted once", 2: "Compacted twice"}.get(n, "Compacted %d times" % n)
+    return said + ". **Still working.**"
 
 
 BANNER = {
-    WARN: "CONTEXT PRESSURE — checkpoint while you still can",
-    EMERGENCY: "CONTEXT EMERGENCY — checkpoint NOW, nothing else",
+    WARN: "CONTEXT PRESSURE — save short notes, then keep working",
+    EMERGENCY: "CONTEXT EMERGENCY — push what is in flight, then keep working",
 }
 
 
@@ -230,43 +225,21 @@ def human(m):
 
 EXIT = {OK: 0, WARN: 3, EMERGENCY: 4, UNKNOWN: 1}
 
-WARN_TEXT = """Open the next reply with the "Ending now." line above, word for word.
+WARN_TEXT = """A compact is coming. It does not end the session (Sam, 2026-12-24).
 
-Runway is down to about one heavy turn plus one checkpoint. Finish the thought
-you are on, then run /checkpoint -- a full one, while it still fits. Tell Sam the
-number rather than checkpointing silently; he may want to redirect the runway.
+Save short notes now, commit and push them, then keep working:
+  1. docs/session_<N+1>_handoff.md -- a few lines: what is open, what is next,
+     and Sam's words this stretch. Update the same file each time.
+  2. The lane files this stretch actually moved.
+  3. cpl_memory rows for his rulings and any durable learning.
 
-At one checkpoint of runway this escalates to EMERGENCY and the full list no
-longer fits."""
+This is not a /checkpoint and not a hand-off. Do not tell Sam to open a new
+session. Run the full /checkpoint on Rule 9's commit count, or when Sam ends the
+session or the work is finished."""
 
-EMERGENCY_TEXT = """Open the next reply with the "Ending now." line above, word for word.
-
-EMERGENCY CHECKPOINT -- do this now, before the next substantive tool call.
-There is room for roughly ONE checkpoint and nothing else, and a single heavy
-turn has been measured at 50,425 tokens, so "one more thing first" can cost the
-whole margin.
-
-Write ONLY these four, then commit and push:
-  1. docs/session_<N+1>_handoff.md  -- the artifact that makes this session
-     recoverable at all. Say in it, explicitly, that this was an EMERGENCY
-     checkpoint and list which of the 13 Rule 9 artifacts were NOT refreshed.
-  2. docs/reference/lanes/<lane>.md -- only the lanes this run actually moved.
-  3. cpl_memory rows for this run's durable, uncaptured learnings.
-  4. git commit + push.
-
-Everything else in the Rule 9 list (INDEX rebuild, To-Do feed, pipeline tab,
-kb/README, root README, lessons doc, KB notes, vault note) is DEFERRED to the
-next session -- which is why the handoff has to name them.
-
-Tell Sam you are doing this and why. Do not ask permission first; a compaction
-mid-question loses the answer."""
-
-
-C0_TEXT = """STILL WORKING: no autocompact yet, so ride through this one (Sam, 2026-12-18, S839).
-No checkpoint yet. Commit and push whatever is in flight so the compact cannot
-strand it, then keep working. The checkpoint and handoff come at the warning
-line after it, before a second autocompact. The session is not ending: keep the
-"Still working." line on each reply."""
+EMERGENCY_TEXT = """The compact is close. Commit and push whatever is in flight, with the short notes
+if they are not saved yet, then keep working through it. The session is not
+ending. After the compact, read the notes and carry on."""
 
 
 def state_path(session):
@@ -287,13 +260,8 @@ def run_hook(payload):
         if m["status"] not in (WARN, EMERGENCY):
             return 0
 
-        # First pass (no compact yet): ride through it. Warn is silent; the
-        # emergency line only says "push what is in flight". Keyed by pass so
-        # the c1 warning still speaks after a c0 announcement, and a warning
-        # in one pass never mutes the next.
-        first_pass = m.get("autocompacts", 0) == 0
-        if first_pass and m["status"] == WARN:
-            return 0
+        # Every pass is the same: notes at the warning line, a push at the last
+        # line. Keyed by pass, so a warning in one never mutes the next.
         stretch = "c%d" % m.get("compactions_seen", 0)
         key = "%s-%s" % (stretch, m["status"])
 
@@ -312,10 +280,7 @@ def run_hook(payload):
         except OSError:
             pass  # unwritable state only costs us a repeat, never silence
 
-        if first_pass:
-            body = C0_TEXT
-        else:
-            body = EMERGENCY_TEXT if m["status"] == EMERGENCY else WARN_TEXT
+        body = EMERGENCY_TEXT if m["status"] == EMERGENCY else WARN_TEXT
         sys.stderr.write("%s\n\n%s\n" % (human(m), body))
         return 2
     except Exception:
