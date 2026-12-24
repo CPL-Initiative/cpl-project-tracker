@@ -32,7 +32,8 @@ Ed page's Library record is the [library lane](library.md)'s. **History, closed:
 - ✅ **The Adult Ed page is built** (`library/adult-ed-cpl-starting-points/`): where an adult school or noncredit student can
   get credit now, and which college could adopt an exhibit. 1,733 adult school programs, 1,550 noncredit programs, 68
   credentials; its College noncredit block covers 2,807 programs at 106 colleges, rebuilt nightly in `cer-procedures.yml`.
-  **It is not on the Public Library list yet** (live read, 2026-12-24).
+  Sam listed it in the Public Library on 2026-12-09; the automatic check took it off on Dec 21 when the page changed, and a
+  fault kept it off after it passed. #5395 fixes that and lists it again on the next run after merge.
 - ✅ **The noncredit chip is live:** *"the credit version of this course"*, from 3,738 course pairs at 104 colleges
   (`kb/_build_noncredit_mirror_pairs.py`, `kb/noncredit_mirror_pairs.json`). A pair scored under 100 says the college has not
   confirmed it.
@@ -76,10 +77,10 @@ Ed page's Library record is the [library lane](library.md)'s. **History, closed:
 
 ## Next
 
-- **Sam:** *Publish to Public Library* on the Adult Ed page's card, with the title *Adult Education and Noncredit CPL
-  Starting Points*; who enters exhibits in MAP for the three institutions (hunt row
-  `hunt-nc-standalone-institutions-map-zero`, whose recheck date of 2026-12-19 has passed); the six questions in the tab,
-  high school articulation scale first.
+- **A session:** read the Adult Ed page back on the Public Library after #5395 merges.
+- **Sam:** the page's title, if *Adult Education and Noncredit CPL Starting Points* is still wanted; who enters exhibits in MAP for the three institutions (hunt row
+  `hunt-nc-standalone-institutions-map-zero`, whose recheck date of 2026-12-19 has passed); the six questions in the tab.
+  On the first, Sam (2026-12-24): almost all colleges have high school articulation for CTE courses; the counts are still needed.
 - **A person's match:** partner credential names broader than the catalog's stand as their own rows in Credentials; some may
   repeat an entry under another name.
 - **A session:** more exhibits for the thin credentials (CNA, pharmacy technician, CDL); the mirroring playbook; the EMS
