@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 867,
-  "moniker": "Sky 867",
+  "session": 871,
+  "moniker": "Sky 871",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_868_handoff.md",
+  "handoff": "docs/session_872_handoff.md",
   "calls": [
     {
       "title": "Apply the pair re-point plan?",
@@ -99,13 +99,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-23T16:47:57Z",
+  "written_at": "2026-12-23T23:19:28Z",
   "project": "exhibit",
   "next_step": {
-    "title": "An approved title no longer waits on a person's save",
-    "text": "A title the nightly check marked gives way to a newer approved change, with a review open (pull request 5351). Then the approved title for FTECH 304, Building Construction for Fire Protection, is written."
+    "title": "The old Review screen goes",
+    "text": "Titles waiting for a name and Another look open on the Commons Exhibits list (pull request 5364). The renames follow, and then the old Review code is removed."
   },
   "changes": [
+    {
+      "at": "2026-12-23T23:09Z",
+      "text": "Titles waiting for a canonical title, and Another look, open on the Commons Exhibits list; old links still work (pull request 5364, open)."
+    },
     {
       "at": "2026-12-23T16:21Z",
       "text": "Five exhibit titles dropped (Industry Certification) and name California Community Colleges as the issuer; the list shows them after the nightly update (pull requests 5349 and 5350)."

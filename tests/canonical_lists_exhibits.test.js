@@ -1,0 +1,243 @@
+// #commons/lists/exhibits saves the titles that wait for a person (Commons views retirement plan, wave 3 item 11). Guards:
+//   (1) the held titles and the Another look cards are rows still to curate, and the list's count stays the reference's;
+//   (2) Use the proposed title and Keep the current title write the Exhibits tab's own rows, under _UNCLASSIFIED::<raw>;
+//   (3) every such row carries reviewed_at: an upsert keeps the FIRST one, and the fold moves a reviewed title only for
+//       a newer save; Another look and a conflict also name the title they replace;
+//   (4) Edit saves a typed title and issuer; an ASE title brings ASE;
+//   (5) a title decided since the nightly files were built is settled, and nothing saves until that read answers, or
+//       after it failed;
+//   (6) the all-in-one press leaves out a name with no official source and a conflict;
+//   (7) a title already in the reference cannot be saved here, and its AI Assist round stays read-only;
+//   (8) Hold sits under the list's own key; Undo takes a first title back and restores a reviewed one;
+//   (9) the ASE patterns equal exhibits.js's.
+// Run from repo root: node tests/canonical_lists_exhibits.test.js
+const fs = require("fs");
+const { JSDOM } = require("jsdom");
+const LISTS = fs.readFileSync("commons_canonical_lists.js", "utf8");
+const SAVE = fs.readFileSync("commons_save.js", "utf8");
+const ASSIST = fs.readFileSync("commons_assist.js", "utf8");
+const results = [];
+function check(name, cond, extra) { results.push([name, !!cond]); if (!cond) console.log("FAIL " + name + (extra ? "  " + String(extra).slice(0, 400) : "")); }
+
+const RAW_EMT = "Baldy View ROP Emergency Medical Technician Certification";
+const RAW_LOOK = "FTECH 304\tBuilding Construction for Fire Protection - Industry Certification";
+const CUR = "Building Construction for Fire Protection (Industry Certification)";
+const UT = {
+  "emt": { unified_title: "Emergency Medical Technician", reviewed_at: "2026-10-01" },
+  "ff": { unified_title: "Firefighter Basic Academy" },
+  [RAW_LOOK]: { unified_title: CUR, reviewed_at: "2026-10-01" }
+};
+const REVIEW = { written_at: "2026-12-23T19:54:55Z", colleges: ["Chaffey College", "Modesto Junior College"], held: [
+  { raw: RAW_EMT, step: "Proposed", why: "the classifier is unsure (0.72)", colleges: [0], title: "Emergency Medical Technician", issuer: "California EMSA", credit_recs: [["EMT 11", "7 hours"]] },
+  { raw: "Fire Officer 3 ", step: "Proposed", why: "the classifier is unsure (0.70)", title: "Fire Officer 3", issuer: "California State Fire Training", needs_official_name: true },
+  { raw: "Auto \"Parts\"", step: "Conflict with the reference", why: "", title: "Parts Specialist", saved: "Truck Parts", issuer: "ASE Board" }
+] };
+const SWEEP = { generated_at: "2026-12-23T18:01:50Z", cards: [
+  { id: "32a", current: CUR, proposed: "Building Construction for Fire Protection", why: ["drops a method word"], issuer: "California Community Colleges",
+    proposed_exists: true, proposed_locals: 8, locals: [{ raw: RAW_LOOK, colleges: ["Modesto Junior College"], course: "FIR 104", credit: "3 hours" }] }
+] };
+/* A conflict exists because a title was saved: its older row is live. With no row the save was cleared, which settles it. */
+const PARTS = { course_id: "_UNCLASSIFIED::Auto \"Parts\"", field: "unified_title_assignment", value: "Truck Parts", reviewed_at: "2026-12-01T00:00:00Z" };
+function jsonRes(body, status) {
+  const text = JSON.stringify(body);
+  return { ok: (status || 200) < 300, status: status || 200, headers: { get: function () { return null; } },
+    text: function () { return Promise.resolve(text); }, json: function () { return Promise.resolve(body); } };
+}
+function mount(opts) {
+  opts = opts || {};
+  const dom = new JSDOM("<!doctype html><html><head></head><body><div id=\"commons-root\"></div></body></html>",
+    { url: "https://cpl-initiative.github.io/cpl-project-tracker/index.html#commons/lists/exhibits", runScripts: "dangerously" });
+  const w = dom.window;
+  Object.defineProperty(w, "localStorage", { value: { getItem: function (k) { return k === "cpl_team_pass" ? "p" : null; }, setItem: function () {}, removeItem: function () {} }, configurable: true });
+  const s = opts.signedOut ? null : { access_token: "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0In0.signaturevalueextra-long-enough", email: "reviewer@example.edu" };
+  w.CPL_SESSION = { get: function () { return s; }, isFresh: function () { return !!s; }, ensureFresh: function () { return Promise.resolve(s); },
+    authHeaders: function (extra) { return Object.assign({ apikey: "anon" }, extra || {}); } };
+  w.prompt = function () { return "ask the college"; };
+  const writes = [], reads = [];
+  w.fetch = function (url, init) {
+    const u = String(url), method = (init && init.method) || "GET";
+    if (method !== "GET") {
+      const body = init.body ? JSON.parse(init.body) : null;
+      writes.push({ url: decodeURIComponent(u), method: method, body: body });
+      return Promise.resolve(jsonRes(method === "DELETE" ? [{ course_id: "x", field: "y" }] : body));
+    }
+    if (/unified_titles\.json/.test(u)) return Promise.resolve(jsonRes(UT));
+    if (/exhibits_review\.json/.test(u)) return Promise.resolve(opts.noReview ? jsonRes({}, 404) : jsonRes(REVIEW));
+    if (/exhibits_sweep\.json/.test(u)) return Promise.resolve(jsonRes(SWEEP));
+    if (/title_abbreviations\.json/.test(u)) return Promise.resolve(jsonRes(JSON.parse(fs.readFileSync("kb/title_abbreviations.json", "utf8"))));
+    if (/cer_classified\.json/.test(u)) return Promise.resolve(jsonRes({ records: {} }));
+    if (/rest\/v1\/kb_curation/.test(u)) {
+      reads.push(decodeURIComponent(u));
+      if (opts.hang) return new Promise(function () {});
+      if (opts.failRead) return Promise.resolve(jsonRes({ message: "no" }, 500));
+      return Promise.resolve(jsonRes(/course_id=in\./.test(u) ? (opts.live || [PARTS]) : (opts.holds || [])));
+    }
+    return Promise.resolve(jsonRes([], 404));
+  };
+  [SAVE, ASSIST, LISTS].forEach(function (src) { const el = w.document.createElement("script"); el.textContent = src; w.document.body.appendChild(el); });
+  return { w: w, d: w.document, writes: writes, reads: reads };
+}
+const tick = function () { return new Promise(function (r) { setTimeout(r, 0); }); };
+async function settle() { for (let i = 0; i < 30; i++) await tick(); }
+async function open(m, tail) {
+  await m.w.CPL_CANONICAL_LISTS.boot(m.d.getElementById("commons-root"), "exhibits" + (tail || ""));
+  await settle();
+}
+async function curate(m, tail) { await open(m, tail); m.d.querySelector(".ccl-curate").click(); await settle(); }
+function card(m, words) { return Array.prototype.filter.call(m.d.querySelectorAll(".ccl-side .ccl-card[data-ccl-card]"), function (c) { return c.getAttribute("data-ccl-card").indexOf(words) >= 0; })[0]; }
+function btn(node, text) { return Array.prototype.filter.call(node.querySelectorAll("button"), function (b) { return b.textContent.trim() === text; })[0]; }
+async function press(node, text) { btn(node, text).click(); await settle(); }
+function side(m) { return m.d.querySelector(".ccl-side"); }
+function rowsOf(m) { return m.writes.filter(function (x) { return x.method === "POST"; }).reduce(function (a, x) { return a.concat(x.body); }, []); }
+function val(rows, raw, f) { const r = rows.filter(function (x) { return x.course_id === "_UNCLASSIFIED::" + raw && x.field === f; })[0]; return r && r.value; }
+const fresh = function (r) { return r.reviewed_at && Math.abs(Date.now() - Date.parse(r.reviewed_at)) < 60000; };
+
+(async function () {
+  // (1)
+  let m = mount();
+  await open(m);
+  check("(1) ⭐ the pill counts the reference's titles, never the waiting rows", m.d.querySelector("#ccl-tab-exhibits .ccl-pill").textContent === "3");
+  const words = m.d.querySelector("[aria-label=\"Queue\"]").textContent;
+  check("(1) ⭐ the two queues are filters with their counts", /Waiting for a title \(3\)/.test(words) && /Another look \(1\)/.test(words), words);
+  m = mount();
+  await open(m, "/look");
+  check("(1) #commons/lists/exhibits/look opens on the Another look rows alone, with the proposed title in the row",
+    m.d.querySelectorAll(".ccl-table tbody tr").length === 1 && /Not curated/.test(m.d.querySelector(".ccl-table tbody").textContent) &&
+    /drops a method word/.test(side(m).textContent) && m.w.CPL_CANONICAL_LISTS.address() === "commons/lists/exhibits/look");
+
+  // (2) (3) a first title
+  m = mount();
+  await curate(m);
+  check("(2) a waiting title comes before a title already in the reference", /title:|look:/.test(m.d.querySelector(".ccl-side .ccl-card[data-ccl-card]").getAttribute("data-ccl-card")));
+  await press(card(m, RAW_EMT), "Use the proposed title");
+  let r = rowsOf(m);
+  check("(2) ⭐ the proposed title and its issuer save under the raw title", r.length === 2 &&
+    val(r, RAW_EMT, "unified_title_assignment") === "Emergency Medical Technician" && val(r, RAW_EMT, "issuing_agency_assignment") === "California EMSA", JSON.stringify(r));
+  check("(3) ⭐ both rows carry this moment as reviewed_at and the signed-in email", r.every(fresh) && r.every(function (x) { return x.reviewer_email === "reviewer@example.edu"; }));
+  check("(2) the saved title leaves the queue and its filter count", !card(m, RAW_EMT) && /Waiting for a title \(2\)/.test(m.d.querySelector("[aria-label=\"Queue\"]").textContent));
+  m = mount();
+  await curate(m);
+  await press(card(m, "Fire Officer 3 "), "Keep the current title");
+  r = rowsOf(m);
+  check("(2) ⭐ Keep saves the title as its own, trimmed, under the raw key with its trailing space",
+    val(r, "Fire Officer 3 ", "unified_title_assignment") === "Fire Officer 3" && !r.some(function (x) { return x.field === "unified_title_supersedes"; }));
+
+  // (3) Another look, and a conflict
+  m = mount();
+  await curate(m, "/look");
+  await press(card(m, "look:32a"), "Use the proposed title");
+  r = rowsOf(m);
+  check("(3) ⭐ Another look's change names the title it replaces, newer than the review", r.length === 3 && r.every(fresh) &&
+    val(r, RAW_LOOK, "unified_title_assignment") === "Building Construction for Fire Protection" && val(r, RAW_LOOK, "unified_title_supersedes") === CUR, JSON.stringify(r));
+  m = mount();
+  await curate(m, "/look");
+  await press(card(m, "look:32a"), "Keep the current title");
+  r = rowsOf(m);
+  check("(2) ⭐ Another look's keep saves the proposal declined, and no assignment", r.length === 1 && r[0].field === "title_sweep_kept" &&
+    r[0].value === "Building Construction for Fire Protection" && fresh(r[0]));
+  m = mount();
+  await curate(m);
+  await press(card(m, "Auto \"Parts\""), "Keep the current title");
+  r = rowsOf(m);
+  check("(3) ⭐ a conflict kept: the saved title over the reviewed one, which it names",
+    val(r, "Auto \"Parts\"", "unified_title_assignment") === "Truck Parts" && val(r, "Auto \"Parts\"", "unified_title_supersedes") === "Parts Specialist" && r.every(fresh));
+
+  // (4) Edit
+  m = mount();
+  await curate(m);
+  await press(card(m, RAW_EMT), "Edit");
+  let boxes = card(m, RAW_EMT).querySelectorAll("input");
+  check("(4) Edit opens the title and the issuer, each labeled", boxes.length === 2 && boxes[0].getAttribute("aria-label") === "Canonical title" &&
+    boxes[1].getAttribute("aria-label") === "Issuer" && boxes[1].value === "California EMSA");
+  boxes[0].value = "Emergency  Medical Responder "; boxes[0].dispatchEvent(new m.w.Event("input"));
+  boxes[1].value = "NREMT"; boxes[1].dispatchEvent(new m.w.Event("input"));
+  await press(card(m, RAW_EMT), "Save");
+  r = rowsOf(m);
+  check("(4) ⭐ the typed title and issuer save", val(r, RAW_EMT, "unified_title_assignment") === "Emergency Medical Responder" && val(r, RAW_EMT, "issuing_agency_assignment") === "NREMT");
+
+  // (5) decided since the build; the read pending or failed
+  const live = [{ course_id: "_UNCLASSIFIED::" + RAW_EMT, field: "unified_title_assignment", value: "EMT", reviewed_at: "2026-12-23T20:00:00Z" },
+    PARTS, { course_id: "_UNCLASSIFIED::" + RAW_LOOK, field: "unified_title_supersedes", value: CUR, reviewed_at: "2026-12-01T00:00:00Z" }];
+  m = mount({ live: live });
+  await curate(m);
+  check("(5) ⭐ a title saved since the build is settled; an older conflict and an older look stay open",
+    !card(m, RAW_EMT) && card(m, "Auto \"Parts\"") && card(m, "look:32a"));
+  check("(5) the read asks only for the waiting titles' own keys, quotes escaped, and never the reviewer's email",
+    m.reads.some(function (u) { return u.indexOf('"_UNCLASSIFIED::Auto \\"Parts\\""') >= 0; }) && !m.reads.some(function (u) { return /reviewer_email/.test(u); }));
+  m = mount({ live: [] });
+  await curate(m);
+  check("(5) a conflict whose saved title was cleared is settled", !card(m, "Auto \"Parts\"") && card(m, RAW_EMT));
+  m = mount({ live: [{ course_id: "_UNCLASSIFIED::" + RAW_LOOK, field: "title_sweep_kept", value: "x", reviewed_at: "2026-12-23T19:00:00Z" }] });
+  await curate(m, "/look");
+  check("(5) a keep made after the nightly check closes its card", !card(m, "look:32a"));
+  m = mount({ hang: true });
+  await curate(m);
+  check("(5) ⭐ while the saved titles are being read, no title can be saved", btn(card(m, RAW_EMT), "Use the proposed title").disabled === true);
+  await press(card(m, RAW_EMT), "Keep the current title");
+  check("(5) and a press says why, writing nothing", m.writes.length === 0 && /Saving waits until/.test(card(m, RAW_EMT).textContent));
+  m = mount({ failRead: true });
+  await curate(m);
+  await press(card(m, RAW_EMT), "Keep the current title");
+  check("(5) ⭐ after a failed read saving stays off, in words, and nothing is written", m.writes.length === 0 && /Saving is off/.test(side(m).textContent));
+  m = mount({ noReview: true });
+  await open(m);
+  check("(5) a queue file that does not load is named, and the reference still draws",
+    /could not be read/.test(m.d.querySelector(".ccl-err").textContent) && m.d.querySelector("#ccl-tab-exhibits .ccl-pill").textContent === "3");
+
+  // (6)
+  m = mount();
+  await curate(m);
+  await press(side(m), "Use the proposed titles for all 2");
+  r = rowsOf(m);
+  check("(6) ⭐ the press for all leaves out the unsourced name, the conflict and the reference's own titles",
+    val(r, RAW_EMT, "unified_title_assignment") && val(r, RAW_LOOK, "unified_title_assignment") && !val(r, "Fire Officer 3 ", "unified_title_assignment") &&
+    !val(r, "Auto \"Parts\"", "unified_title_assignment") && r.length === 5);
+
+  // (7)
+  m = mount();
+  await curate(m);
+  const own = card(m, "Firefighter Basic Academy");
+  check("(7) ⭐ a title already in the reference has no save control here, and says where to change it",
+    own && !btn(own, "Use the proposed title") && !btn(own, "Edit") && !btn(own, "Hold") && /on the Exhibits tab/.test(own.textContent));
+  await press(own, "AI Assist");
+  check("(7) its AI Assist round saves nothing", !btn(side(m), "Accept") && /this round saves nothing/.test(side(m).textContent));
+  m = mount({ signedOut: true });
+  await curate(m);
+  check("(7) with the team phrase alone no save control is drawn", !btn(side(m), "Use the proposed title") && /Sign in to save/.test(side(m).textContent));
+
+  // (8)
+  m = mount();
+  await curate(m);
+  await press(card(m, RAW_EMT), "Hold");
+  r = rowsOf(m);
+  check("(8) ⭐ Hold sits under the list's own key, never the raw title's", r.length === 1 && r[0].course_id === "_EXHIBIT_LIST::title:" + RAW_EMT && r[0].field === "list_hold");
+  m = mount();
+  await curate(m);
+  await press(card(m, RAW_EMT), "AI Assist");
+  await press(side(m), "Accept");
+  await press(side(m), "Undo");
+  const del = m.writes.filter(function (x) { return x.method === "DELETE"; }).map(function (x) { return x.url; }).join("\n");
+  check("(8) ⭐ Undo takes back the first title and its issuer, the person's own rows only",
+    /field=eq\.unified_title_assignment/.test(del) && /field=eq\.issuing_agency_assignment/.test(del) && !/canonical_subj4/.test(del) &&
+    /reviewer_email=eq\.reviewer@example\.edu/.test(del), del);
+  m = mount();
+  await curate(m, "/look");
+  await press(card(m, "look:32a"), "AI Assist");
+  await press(side(m), "Accept");
+  const before = rowsOf(m).length;
+  await press(side(m), "Undo");
+  r = rowsOf(m).slice(before);
+  check("(8) ⭐ Undo over a reviewed title writes the reviewed title back, superseding nothing",
+    val(r, RAW_LOOK, "unified_title_assignment") === CUR && val(r, RAW_LOOK, "unified_title_supersedes") === "" && r.every(fresh), JSON.stringify(r));
+
+  // (9)
+  const EXH = fs.readFileSync("exhibits.js", "utf8");
+  ["ASE_CERT_TITLE", "ASE_CERT_FORM", "ASE_ISSUER"].forEach(function (n) {
+    const pick = function (src) { return (src.match(new RegExp("var " + n + " = ([^\\n]+);")) || [])[1]; };
+    check("(9) " + n + " equals exhibits.js's", pick(LISTS) && pick(LISTS) === pick(EXH), pick(LISTS) + " | " + pick(EXH));
+  });
+
+  const bad = results.filter(function (x) { return !x[1]; });
+  console.log((results.length - bad.length) + "/" + results.length + " passed");
+  process.exit(bad.length ? 1 : 0);
+})().catch(function (e) { console.error(e); process.exit(1); });

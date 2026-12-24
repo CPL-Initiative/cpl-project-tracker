@@ -178,9 +178,13 @@ check("branch_policy.md: `behind` no longer gates", "**`behind` no longer gates*
 for slug in DEC3:
     check("sam_rulings.md: the Dec 3 row %s sits above the vault-rule row" % slug,
           0 <= rulings_raw.find("| `%s` |" % slug) < rulings_raw.find("r-vault-prs-auto-merge-sam-2026-12-03"))
-for slug in (SLUG, "r-cor-wave-merge-on-cobix-check-sam-2026-11-30", "r-internal-commons-merge-on-cobix-check-sam-2026-11-30",
-             "d-dependency-map-on-main-s683"):
-    row = next((l for l in rulings_raw.split("\n") if l.startswith("| 20") and "| `%s` |" % slug in l), "")
+# One cpl_memory row can stand behind two table rows: d-dependency-map-on-main-s683 names both the map rule, which still
+# stands, and the cap of three open PRs, which Dec 3 replaced. So a slug may carry the words of the row it means (#5358).
+for slug, words in ((SLUG, ""), ("r-cor-wave-merge-on-cobix-check-sam-2026-11-30", ""),
+                    ("r-internal-commons-merge-on-cobix-check-sam-2026-11-30", ""),
+                    ("d-dependency-map-on-main-s683", "At most 3 open PRs")):
+    row = next((l for l in rulings_raw.split("\n")
+                if l.startswith("| 20") and "| `%s` |" % slug in l and words in l), "")
     last = row.rstrip().rstrip("|").rsplit("|", 1)[-1] if row else ""
     check("sam_rulings.md: %s is marked Replaced by a Dec 3 ruling" % slug, any(s in last for s in DEC3))
 check("sam_rulings.md: #4119's single loop row is gone", "r-end-review-merge-loop-sam-2026-12-03" not in rulings_raw)

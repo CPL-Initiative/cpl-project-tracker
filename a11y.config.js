@@ -1258,6 +1258,46 @@ async function seedCommonsCrs(page, theme) {
   await page.waitForTimeout(300);
 }
 
+// The Exhibits list's two save queues (Wave 3 item 11): a signed-in reviewer on Waiting for a title, or Another look, with
+// Curate open. The two nightly files and the reviewer's saved rows are answered here, so the pass measures the save
+// controls whatever tonight's files hold. The seed presses no save.
+async function seedCommonsExhibits(page, theme, where) {
+  const CCC = "California Community Colleges";
+  const json = (body) => (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
+  await page.route("**/rest/v1/kb_curation*", json([]));
+  await page.route("**/kb/exhibits_review.json*", json({ schema: 1, written_at: "2026-12-23T06:21:00Z", colleges: ["Las Positas College", "Hartnell College"], issuers: [CCC, "CompTIA"],
+    steps: { "Wording check": 2 }, held: [
+      { raw: "Industry Training Evidence for CNT 7285", step: "Wording check", why: "the classifier's title has a course code left in", colleges: [0],
+        title: "CompTIA Cloud+", issuer: "CompTIA", from: "the classifier", ids: ["MAPICI-IFC7-1-001"], art: [0], could: [], basis: "", same: false },
+      { raw: "Noncredit Course for ESL 501", step: "Wording check", why: "the classifier's title has a course code left in", colleges: [1],
+        title: "English as a Second Language", issuer: CCC, from: "the classifier", ids: ["MAPCXS-ESL5-1-001"], art: [1], could: [], basis: "", same: false }] }));
+  await page.route("**/kb/exhibits_sweep.json*", json({ schema: 1, generated_at: "2026-12-23T07:52:00Z", rules: [{ id: "ase", label: "ASE", tip: "An automotive exhibit named for an ASE test." }], counts: { ase: 1 },
+    cards: [{ id: "c-p1", rules: ["ase"], current: "Automotive Technology (ASE P1 Medium-Heavy Truck Parts Specialist certification)",
+      proposed: "Medium/Heavy Truck Parts Specialist (ASE P1)", why: ["ASE P1's official name is Medium/Heavy Truck Parts Specialist"], issuer: CCC,
+      locals: [{ raw: "Noncredit for AUTO P1", colleges: [], course: "", credit: "" }],
+      proposed_exists: false, proposed_locals: 0, proposed_issuer: "", current_locals: 1, moves_all: true }] }));
+  await page.evaluate(() => {
+    try { localStorage.setItem("cpl_team_pass", "seed"); } catch (e) { /* storage blocked */ }
+    const S = window.CPL_SESSION, s = { access_token: "seed", email: "reviewer@example.org", expires_at: 4102444800 };
+    if (S) { S.get = () => s; S.isFresh = () => true; S.ensureFresh = () => Promise.resolve(s); }
+    window.dispatchEvent(new Event("cpl-team-pass-unlocked"));
+  });
+  const hash = "commons/lists/exhibits/" + where;
+  await page.evaluate((h) => { if (location.hash.replace(/^#/, "") !== h) location.hash = h; }, hash);
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await page.waitForSelector("#commons-root .ccl-table tbody tr", { timeout: 90000 });
+  await page.evaluate(() => {
+    try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
+    const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
+    if (x) x.click();
+    const c = document.querySelector("#commons-root .ccl-curate");
+    if (c) c.click();
+  });
+  await page.waitForFunction(() => Array.prototype.some.call(document.querySelectorAll("#commons-root .ccl-side button"),
+    (b) => b.textContent.trim() === "Use the proposed title"), null, { timeout: 60000 });
+  await page.waitForTimeout(500);
+}
+
 // The Courses list's Details card (Sam, 2026-12-22): Courses saves nothing from the page, so a phrase reader sees AI
 // Assist leading the card, the filled Chancellor's Office blue button; measured light and dark.
 async function seedCommonsListsAssist(page, theme) {
@@ -3978,6 +4018,30 @@ module.exports = {
     routes: [{ hash: "commons/lists/courses", name: "lists-courses-assist" }],
     widths: [390, 1440],
     seed: (page) => seedCommonsListsAssist(page, "dark"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-exhibits": {
+    file: "index.html",
+    title: "CPL Commons: the Exhibits list, Waiting for a title, signed in, with Curate open",
+    routes: [{ hash: "commons/lists/exhibits/titles", name: "lists-exhibits-titles" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsExhibits(page, "light", "titles"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-exhibits-look": {
+    file: "index.html",
+    title: "CPL Commons: the Exhibits list, Another look, signed in, with Curate open",
+    routes: [{ hash: "commons/lists/exhibits/look", name: "lists-exhibits-look" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsExhibits(page, "light", "look"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-exhibits-dark": {
+    file: "index.html",
+    title: "CPL Commons: the Exhibits list, Waiting for a title, signed in, with Curate open, dark",
+    routes: [{ hash: "commons/lists/exhibits/titles", name: "lists-exhibits-titles" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsExhibits(page, "dark", "titles"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-lists-offerings": {
