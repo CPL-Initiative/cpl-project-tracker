@@ -53,8 +53,9 @@ Spend: not available.
 - **Memory sweep, one workstream per pull request.** Done: **My CPL Stories** (lane = the one note; the lessons doc closed
   with a banner; the old lane verbatim in `roadmap_archive_11`; answered or replaced `cpl_memory` rows marked superseded).
   **Noncredit** (the same shape).
-  Both merged (#5394, #5396). **Next: Repo size,
-  on `claude/memory-sweep-repo-size-s873`, not yet read;** then the rest of the table in item 2, smallest first.
+  Both merged (#5394, #5396). **Repo size** (its pull request is open).
+  **Before more sweeping: free room in the repo.** The tree is 1,962 MB of 2,000 (2026-12-24); past the limit every pull request
+  fails. `lanes/repo-size.md` Next 1 names what to move. Then the rest of the table in item 2, smallest first.
   The shape: read the lane, its lessons and its proposed `cpl_memory` rows; check each open item live; move the old lane
   word for word to `roadmap_archive_11` with its links re-pointed; write the lane as the one note (status, how it works,
   rulings, what we learned, next); close the lessons doc with a banner; supersede only rows a later row answers, and log each.
