@@ -21,11 +21,13 @@ this lane as it stood before the sweep, in [`roadmap_archive_11`](../../roadmap_
 
 ## Status
 
-- 🔨 **Scoped, not built.** None of the five build phases has its file on `main`. What shipped in August was a blanket rule, live for about
-  20 minutes and taken back (#1192, #1194).
+- ✅ **Phases 1 and 2 have their code:** the ten categories as data (`kb/noncredit_cip_categories.json`, with its builder and test) and
+  the classifier (`kb/_classify_noncredit_programs.py`). A blanket rule that shipped in August was taken back (#1192, #1194).
+- 🔨 **Phase 3, the picker, is not built.**
 - ✅ **Where a confirmed category is saved is settled:** its own table (Sam, Sheet 169, 2026-11-07). The migration is written and held in
   `kb/migrations/2026-11-07_nc_cip_category_decisions.sql` until the picker is ready to write to it.
-- ⏳ **It waits on Jenni** for the Basic Skills codes, below.
+- ✅ **The Basic Skills codes are answered:** the data file records that Jenni confirmed the pairing on 2026-08-14. The old lane and the
+  scope document still list it as open.
 
 ## Decided
 
@@ -46,8 +48,8 @@ this lane as it stood before the sweep, in [`roadmap_archive_11`](../../roadmap_
 
 ## Next
 
-1. **Ask Jenni for the Basic Skills codes and labels.** That answer alone opens phases 1 to 3: the categories as data, the count by
-   category, and the picker, whose pull request also applies the held migration.
-2. **Then ask her three more:** are `32.0199` and `35.0101`, in use and off her list, allowed; will the second CIP become a COCI field;
+1. **Build the picker** (scope document, section 5). Its pull request also applies the held migration. Run the classifier first for
+   today's counts.
+2. **Ask Jenni three things:** are `32.0199` and `35.0101`, in use and off her list, allowed; will the second CIP become a COCI field;
    and can a category that is not CDCP be CTE. Phases 4 and 5 wait on the last two.
 3. **Do not ship the rule *a noncredit TOP must start with 49*.** It would flag 1,601 programs whose goal is CTE.
