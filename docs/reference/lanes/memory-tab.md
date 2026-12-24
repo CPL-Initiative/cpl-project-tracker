@@ -1,7 +1,7 @@
 ---
 title: "Memory tab / Autogenerate + the Briefing — lane state"
 created: 2026-08-28
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -11,29 +11,82 @@ related:
 
 # Memory tab / Autogenerate + the Briefing
 
-> **Relocated verbatim from `CLAUDE.md` §11 on 2026-08-28** (Session 206, the
-> consolidation). This is **always-current lane state, not an archive** —
-> update it at every checkpoint that moves this lane, exactly as you used to
-> update the §11 cell. `CLAUDE.md` keeps the one-line pointer; the detail is
-> here.
+**This is the one note for this workstream.** Add to it here: change a line that is no longer true, and do not open a new
+lessons section elsewhere. **What the lane is:** `cpl_memory`, the shared table of what the team and its sessions know, and
+the COBI tab (`cpl_memory.js`) where a person drafts an entry from a typed topic, reads entries back and curates them.
 
-**What this lane is:** Drafting a memory row from a typed topic, reading the entries back, and curating them.
+**Kept elsewhere:** when a session writes a row is the checkpoint command's step 10 and
+[`playbook-cpl-memory-auto-write-at-checkpoint`](../../kb-notes/playbook-cpl-memory-auto-write-at-checkpoint.md); who may
+decide what is the [governance lane](governance-team-enablement.md)'s. **History, closed:**
+[`cobi_memory_tab_lessons`](../../cobi_memory_tab_lessons.md), and this lane as it stood before the sweep in
+[`roadmap_archive_11`](../../roadmap_archive_11.md).
 
 ## Status
 
-✅ **THE PUBLIC DIGEST AND THE RULINGS PAGE (Sky 869, 2026-12-23).** DECIDED, Sam's to revise:
-- **What `docs/memory/cpl_memory.md` may show.** The repo is public and every row is internal, so
-  `kb/_build_cpl_memory_doc.py` lists a row only when it is verified, is a decision or a pitfall, and its slug already
-  stands in another committed file; it shows the date, slug and title. Rebuild it at a full checkpoint from the export
-  its docstring gives. It replaced the July hand-written page.
-- **`docs/reference/sam_rulings.md` stays written by hand** and is not generated from the table. Its *Where* and
-  *Governs* cells hold links the table does not, and `kb/_check_sam_rulings_parity.py` finds any row that parts from
-  the table. Every dated row names its slug as of this date.
-- **The proposed rows are swept by kind.** Of 3,069, the 99 that ask or warn (question, risk, opportunity, wishlist)
-  were read against the code and the lanes: 10 are settled and marked so (receipt
-  `kb/receipts/cpl_memory/2026-12-23_s869_open_row_sweep.json`). The dated pitfalls, facts and decisions stay as they
-  are; a session that finds one wrong marks it then. **NEXT:** reread the open rows that are left at a full checkpoint.
+- ✅ **The tab is live:** Autogenerate, the Report, the Briefing (Sam confirmed it in his browser, 2026-08-25; do not ask
+  again) and the curate actions, *Mark inactive* first and delete as the last resort.
+- ✅ **Sam's 118 answers of 2026-09-05 are carried out (Sky 874, 2026-12-24).** They had been read and planned in S231 and
+  never written: 477 rows changed and one lesson re-filed, from the receipt
+  [`2026-12-24_s874_sam_sheet_answers`](../../../kb/receipts/cpl_memory/2026-12-24_s874_sam_sheet_answers.json). It names what was
+  held back.
+- **Rows on 2026-12-24, after that write:** 2,640 proposed, 2,198 verified, 144 superseded, 29 stale.
+- ✅ **The public digest** ([`docs/memory/cpl_memory.md`](../../memory/cpl_memory.md)): `kb/_build_cpl_memory_doc.py` lists a
+  row only when it is verified, is a decision or a pitfall, and its slug already stands in another committed file. It shows
+  the date, slug and title (Sky 869, Sam's to revise). Rebuild it at a full checkpoint.
+- ✅ **The table has a lint:** `kb/_memory_audit.py`, twelve rules, reports in `kb/memory_audit/`. It reads an export, since the
+  sandbox cannot reach the database.
 
-✅ **AUTOGENERATE + BRIEFING + CURATE ACTIONS LIVE; BRIEFING CONFIRMED BY SAM IN A BROWSER (2026-08-25) — do not re-ask.** Corpus after the 2026-09-05 audit: **496 proposed / 303 verified / 14 stale / 39 inactive.** ⭐ **THE HOPPER WAS TESTED END TO END (SkyGrain S229, 2026-09-05, Sam's ask: *"test all the unverified memories … against what we know is most current knowledge and clear out anything stale"*).** All 527 proposed rows were read against current truth (lane files, `CLAUDE.md`, code, the live tables, verified rows) by thirteen read-only auditors, one per workstream, every verdict carrying a file:line, a query or a slug; a mechanical spot-check found 1,150 of 1,240 file citations verbatim. **31 rows cleared** (11 stale, 20 superseded with a pointer to the newer row), every write one guarded statement keyed on `id`, logged with its before-image under actor `SkyGrain S229` (receipt: [`kb/memory_audit/2026-09-05-receipt.json`](../../../kb/memory_audit/2026-09-05-receipt.json)). **352 rows corroborated at high confidence and HELD** — the corroboration gate lets a second session promote them, but that doubles the tab's default list and thins the Briefing's share per entry, so it waits for Sam's yes. **144 rows on a plain-English sheet**: 86 human-sourced (his own rulings overturned by his later ones, mostly the funding model), 13 open direction items, the rest medium-confidence. ⭐ **Structural rot is RARE, staleness is SEMANTIC:** 3 dead paths in 653 citations and 1 near-duplicate pair, against 31 claims a later ruling overturned. ⭐ **THE TABLE HAS A LINT NOW** — `kb/_memory_audit.py` (twelve rules, receipts under `kb/memory_audit/`, 47-check guard in CI) closes the gap DR-19 recorded. ⚠️ **Sam's two rulings this run (2026-09-05):** the OLDER memories are the concern, not the recent ones (202 rows were over three weeks old; 131 of them are now cleared or corroborated) — and **a decision sheet reads in PLAIN ENGLISH**, since the entries are technical. ⚠️ **Paging a slice with `order by created_at` is unstable on ties** (two auditors got a duplicate and a skip); order by `(created_at, id)`. ⚠️ **The auto-mode permission layer declined a bulk write handed to a subagent and the command that prepared it; the direct, receipted, status-guarded statement went through** — a bulk write is the session's own hand, one statement, never delegated. **Still open from before:** the false stamp (`funding-overlay-holds-the-live-priorities`: stale, `verified_by` "measured live + merged PR"), 38 verified rows naming no verifier, 28 proposed rows already carrying a human verifier (real attribution, never swept — Sam's to promote), 6 rows with no slug, 2 pre-existing `superseded_by` pointers naming no row, 9 dead paths and 8 dangling `related` pointers. ⭐ **THE SHEET TAKES REPLIES (SkyKeep S230, 2026-09-05, #1481; Sam: *"add decision chips on each memory decision sheet item so I can record my responses for you and add any clarifying notes needed"*).** Every item carries reply chips (Yes takes the recommendation; Keep · Retire · Edit · Later; item 1 offers *Older only*; the class rulings Yes · No; the 31 retired rows *Undo*), a **Follow up** toggle independent of the verdict, and a note — **and so does every memory a batch item lists** (Sam: *"I need the response controls on each memory, not just on the whole batch"*): 76 compact blocks under items 2 and 3, ids `<item>.<reference>` (`2.o3`), chips read off the batch's ask (Verify · Hold out · Rewrite · Later under a verify batch; Retire · Keep · Later under a retire batch — the first chip NAMES the action because Sam found a Yes under a claim-shaped title reads both ways, 2026-09-05; a reply saved before that relabel carries `v: "yes"` on an entry and means the batch's recommendation for that memory). On the artifact the replies save to its own store (`replies/<item>`: `item`, `ref`, `v`, `note`, `fu`, `t`) and the session reads them back with the Artifact tool's `read_db`; opened from the repo they stay in the browser and *Copy replies* builds the numbered line the how-to box describes. Added by `kb/_decision_sheet_replies.py --inject` (idempotent, marker-guarded) because ⚠️ **the committed sheet builder predates the sheet** — S229 evolved it in-session and the version that produced item 2 and the section order was never committed, so re-running it would REGRESS the sheet; never re-run it over the committed file. The artifact's wake subscription was refused by the service (a session credential is required), so no session is woken by a reply: the next session reads the store on arrival. ⚠️ **The store's echo is FROZEN** — the first script adopted it as state and silently lost every click after an item's first save (Sam: *"it doesn't turn blue but does say response was saved"*; the store showed memories at versions 2 to 6 with one `t` each); fixed the same day by copying in both directions, strict mode and a state line in words (*Saved to the sheet: Retire, follow up.*), guarded by `tests/decision_sheet_replies.test.js` against the committed sheet with a store stub that freezes. **Sam's in-chat replies of 2026-09-05 are replies too:** `3.bog-amendment-is-funding-authority` is retire + follow up (his Follow up click was lost to the bug), and his Yes on `3.nc-funding-targeted-plus-advisory-column` means retire (*"Yes to mean means that I agree it is no longer true"*). ✅ **THE FIFTEEN ROWS S281 AND S283 STAGED LANDED 2026-09-24** (receipt `kb/receipts/cpl_memory_2026-09-24_s285.sql`; each re-read against the day, six changed, one written superseded). ⭐ **ONE CALL PER WRITE (Sam's SQL budget ruling, 2026-09-24):** rows, log and verify as three statements in one `execute_sql` call; only a data-modifying CTE hides its rows. **NEXT:** ① READ Sam's replies from the store first (`read_db`, collection `replies`; a reply names `item`, `ref`, `v`, `note`, `fu`, `kind` item / entry / done, `parent`) — the 352 promotions are item 1, and an entry reply (`2.o3`) overrides its batch for that one memory; ② execute his verdicts from the receipt; ③ a second reading of the 33 medium-confidence confirmations; ④ raising the 20,000 cap needs a `cpl-chat` deploy (his call); ⑤ run the lint whenever the hopper is worked. Story: [`docs/cobi_memory_tab_lessons.md`](../../cobi_memory_tab_lessons.md); durable [`a-memory-table-goes-stale-in-its-claims-not-its-links`](../../kb-notes/methodology-a-memory-table-goes-stale-in-its-claims-not-its-links.md) · [`a-silent-input-cap-is-a-content-swap`](../../kb-notes/methodology-a-silent-input-cap-is-a-content-swap.md) · [`when-a-corpus-does-not-fit-the-order-is-the-selection`](../../kb-notes/methodology-when-a-corpus-does-not-fit-the-order-is-the-selection.md).
+## Rulings in force
 
-⚠️ **A SESSION LOGS ITS MEMORY WRITES THROUGH `execute_sql` (Sam's yes, 2026-09-23, evening sheet item 3).** The playbook's step 6 logs every write to `cpl_memory_log` and checks the log landed. `scripts/supabase_sql_guard.py` lets a session write `cpl_memory` and INSERT into the log; an update or a delete of the log keeps the deny. Until that day the guard denied the log insert: S280 logged through `apply_migration` (its log note says so), which S281 ruled out, and S284's eight rows sat unlogged until the change merged. A session's edit to its own guard draws the auto-mode classifier's `[Self-Modification]` refusal; this one went through on Sam's direct yes.
+- **Who verified a row is a label, never a gate on use (Sam, 2026-12-19,
+  `r-memory-verification-is-a-qualifier-sam-2026-12-19`).** No row is downgraded by age. A session may verify a row it
+  checks against code or data, naming itself. A person's row stays protected: supersede it only by saying so.
+- **The Briefing reads in plain language, cites with superscript numbers, and a click opens the entry (Sam, 2026-08-24).**
+- **The title is for the reader (Sam, 2026-08-26):** the Report prints it above every paragraph.
+- **A decision sheet reads in plain English, and every item on it takes its own reply (Sam, 2026-09-05).**
+- **A session logs its writes** to `cpl_memory_log` (Sam, 2026-09-23), with rows, log and check in one `execute_sql` call
+  (his SQL budget, 2026-09-24).
+- [`sam_rulings.md`](../sam_rulings.md) **stays written by hand;** `kb/_check_sam_rulings_parity.py` finds a row that parts from
+  the table.
+
+## How it works
+
+- **`plain` and `title` are the reader's text; `summary` and `detail` are the working text.** The Report and the Briefing read
+  `plain` first. The live table caps a summary at 400 characters and a detail at 4,000.
+- **The Briefing reads what the Report shows, up to 20,000 characters** (`QUERY_CAP_BRIEFING` in `cpl-chat`). Only a small part
+  of the verified rows fits, so `briefOrder()` takes a proportional share of each kind, oldest first, and the panel says how
+  many it read. Raising the cap takes a `cpl-chat` deploy.
+- **Sierra never reads `cpl_memory`.** The only bridge is a `sierra_guidance` row on the `memory-briefing` surface.
+- **Supersede points forward, stale does not.** Superseded names the newer row's slug; stale clears the stamp.
+- **A rule on UPDATE that is stricter than the one on INSERT locks the curator out:** the write matches no row and reads as a
+  refusal. A new team-curated table gives the team SELECT, INSERT and UPDATE from the start.
+- **MAP Data Quality register** (`map_data_quality.js`): built beside this tab, for problems to raise with the MAP developers.
+
+## What we learned
+
+- **An answer is not carried out until the row reads it.** The 118 answers were filed as "read and interpreted", the next
+  handoff turned to another subject, and the retired rows were used as current for 110 days. After a sheet, query the rows it
+  names.
+- **A memory goes stale in its claims, not its links.** The audit found 3 dead paths in 653 citations, and 31 claims a later
+  ruling had overturned ([the note](../../kb-notes/methodology-a-memory-table-goes-stale-in-its-claims-not-its-links.md)).
+- **When a corpus does not fit, the order is the selection**
+  ([the note](../../kb-notes/methodology-when-a-corpus-does-not-fit-the-order-is-the-selection.md)), and
+  [a silent input cap swaps the content](../../kb-notes/methodology-a-silent-input-cap-is-a-content-swap.md).
+- **Sweep by kind.** Questions, risks, opportunities and wishes are written to be answered; a dated fact stays true of its date.
+- **Half of this feature deploys itself:** the page ships with Pages, and `cpl-chat` ships only when its workflow is run.
+- **Page an export by `(created_at, id)`;** `created_at` alone repeats and skips rows on ties.
+- **A bulk write is the session's own hand,** one guarded statement, never handed to a worker.
+
+## Next
+
+1. **The entries Sam flagged to come back to on that sheet, still open:** auto-generated findings and a follow-up nudge for the
+   MAP Data Quality register (`w3`, `w4`), a MAP recent-activity view (`w5`), each college's own link to its page
+   (`my-college-access-shape-is-an-rls-decision`), the credit recommendation backlog (`cr-backlog-two-free-wins`,
+   `cr-curation-is-head-heavy-work-the-head`), 4,196 students marked transcribed with no units
+   (`four-thousand-students-marked-transcribed-with-no-units`), and Stagecraft as a discipline
+   (`a-bot-cohort-wrote-a-non-mq-discipline-stagecraft-on-thes-m1087`). Each belongs to its own lane: re-measure it there,
+   then answer the row.
+2. **Item 29 of that sheet:** the dead paths and dangling `related` pointers the lint lists. Re-run the lint on a fresh export
+   first; the September list is old.
+3. **At a full checkpoint:** rebuild the digest and reread the open rows by kind. Six rows have no slug, and 245 verified rows
+   written since September name no verifier.
