@@ -876,3 +876,15 @@ Verbatim in [`commons_lessons_archive_2`](commons_lessons_archive_2.md), *Moved 
   have failed after the next rebuild. Run `python3 kb/_build_commons_status.py`, run the tests, then restore `kb/status`.
 - **A seeded browser page reads its files before the seed answers them.** On `/titles` the list drew every title until
   Curate opened and read the files again. A Details target for the Exhibits list still does not finish for this reason.
+
+## 2026-12-24 (Sky 873): AI Assist, key numbers and Arrange lists
+
+- **Ask which Commons view when Sam says "the Commons page".** The first build went on the front page; Sam meant the
+  canonical lists. New features go on `#commons/lists`.
+- **One published figure can serve two views.** `priority_items.json` carries each goal's count, so the lists show
+  1,775 exhibit titles to completion without loading the front page's code. Name the job that covers a number (`by`)
+  instead of matching figures in text, which failed on small counts.
+- **A test over a file `main` rebuilds checks that the measure exists, never its value.** A night that cannot read one
+  source shows TBA; that must not turn `main` red.
+- **A tablist may own only tabs.** Once each list card held a second control, the cards became a plain list of buttons
+  with `aria-current`.
