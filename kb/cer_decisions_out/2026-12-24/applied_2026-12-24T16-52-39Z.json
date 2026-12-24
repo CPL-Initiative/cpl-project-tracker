@@ -1,0 +1,415 @@
+{
+ "table": "kb_curation",
+ "mode": "commit",
+ "at": "2026-12-24T16-52-39Z",
+ "ruling": "Sam, 2026-12-24 morning, the Dec 24 morning brief, item 2: '2 yall', approving all six cleanups dropping `(Industry Certification)` (`9b8ceab963af`, `fdcb733bf8ce`, `986ffe02e4b7`, `39437e4339e7`, `e30f466f67b6`, `3cf476f6e3f3`).",
+ "cohort": "exhibits-another-look-s873@bot",
+ "written_by": "COBIx, Supabase execute_sql: INSERT only (course_id, field, value, reviewer_email = cohort), ON CONFLICT (course_id, field) DO NOTHING, the same insert-ignore shape kb/_cer_decision_apply.py writes. Not run through cer-decision-apply.yml; filed here in that workflow's receipt shape.",
+ "sign_off": "Sam, Dec 24, 2026, 8:50 AM PT: \"Go on 2 and 3\"",
+ "pre_read": {
+  "at": "2026-12-24 ~16:52Z",
+  "keys_read": 6,
+  "rows_on_those_keys_exact_or_case_insensitive": 0,
+  "machine_draft_check": "origin/main kb/unified_titles.json: every spelling of all six raws still holds the named '(Industry Certification)' draft, unreviewed (FTECH 305 with only the nightly AI-checked stamp), so no row is held"
+ },
+ "read": [
+  {
+   "course_id": "_UNCLASSIFIED::ELTEC 212\tDigital Principles and Circuits - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Digital Principles and Circuits",
+   "state": "write",
+   "why": "",
+   "live": null
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ELTEC 212\tDigital Principles and Circuits - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "state": "write",
+   "why": "",
+   "live": null
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ELTEC 320\tElectrical Safety - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Electrical Safety",
+   "state": "write",
+   "why": "",
+   "live": null
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ELTEC 320\tElectrical Safety - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "state": "write",
+   "why": "",
+   "live": null
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AGM 214\tEquipment Service and Safety - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Equipment Service and Safety",
+   "state": "write",
+   "why": "",
+   "live": null
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AGM 214\tEquipment Service and Safety - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "state": "write",
+   "why": "",
+   "live": null
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HUMSR-147\tField Studies & Seminar I - Industry Certificate",
+   "field": "unified_title_assignment",
+   "value": "Field Studies and Seminar 1",
+   "state": "write",
+   "why": "",
+   "live": null
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HUMSR-147\tField Studies & Seminar I - Industry Certificate",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "state": "write",
+   "why": "",
+   "live": null
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FTECH 305\tFire Behavior and Combustion - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Fire Behavior and Combustion",
+   "state": "write",
+   "why": "",
+   "live": null
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FTECH 305\tFire Behavior and Combustion - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "state": "write",
+   "why": "",
+   "live": null
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FTECH 303\tFire Protection Systems - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Fire Protection Systems",
+   "state": "write",
+   "why": "",
+   "live": null
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FTECH 303\tFire Protection Systems - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "state": "write",
+   "why": "",
+   "live": null
+  }
+ ],
+ "rows": [
+  {
+   "course_id": "_UNCLASSIFIED::ELTEC 212\tDigital Principles and Circuits - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Digital Principles and Circuits",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ELTEC 212\tDigital Principles and Circuits - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ELTEC 320\tElectrical Safety - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Electrical Safety",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ELTEC 320\tElectrical Safety - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AGM 214\tEquipment Service and Safety - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Equipment Service and Safety",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AGM 214\tEquipment Service and Safety - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HUMSR-147\tField Studies & Seminar I - Industry Certificate",
+   "field": "unified_title_assignment",
+   "value": "Field Studies and Seminar 1",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HUMSR-147\tField Studies & Seminar I - Industry Certificate",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FTECH 305\tFire Behavior and Combustion - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Fire Behavior and Combustion",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FTECH 305\tFire Behavior and Combustion - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FTECH 303\tFire Protection Systems - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Fire Protection Systems",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FTECH 303\tFire Protection Systems - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  }
+ ],
+ "replaces": [],
+ "retires": [],
+ "result": "written",
+ "inserted": [
+  {
+   "course_id": "_UNCLASSIFIED::ELTEC 212\tDigital Principles and Circuits - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Digital Principles and Circuits",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ELTEC 212\tDigital Principles and Circuits - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ELTEC 320\tElectrical Safety - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Electrical Safety",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ELTEC 320\tElectrical Safety - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AGM 214\tEquipment Service and Safety - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Equipment Service and Safety",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AGM 214\tEquipment Service and Safety - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HUMSR-147\tField Studies & Seminar I - Industry Certificate",
+   "field": "unified_title_assignment",
+   "value": "Field Studies and Seminar 1",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HUMSR-147\tField Studies & Seminar I - Industry Certificate",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FTECH 305\tFire Behavior and Combustion - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Fire Behavior and Combustion",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FTECH 305\tFire Behavior and Combustion - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FTECH 303\tFire Protection Systems - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Fire Protection Systems",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FTECH 303\tFire Protection Systems - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "exhibits-another-look-s873@bot"
+  }
+ ],
+ "skipped_as_duplicate": [],
+ "replaced": [],
+ "replace_missed": [],
+ "retire_missed": [],
+ "retired": [],
+ "read_back": [
+  {
+   "course_id": "_UNCLASSIFIED::ELTEC 212\tDigital Principles and Circuits - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Digital Principles and Circuits",
+   "state": "written",
+   "why": "already holds this value (by exhibits-another-look-s873@bot)",
+   "live": {
+    "value": "Digital Principles and Circuits",
+    "reviewer_email": "exhibits-another-look-s873@bot",
+    "reviewed_at": "2026-12-24T16:52:39.385791+00:00"
+   }
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ELTEC 212\tDigital Principles and Circuits - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "state": "written",
+   "why": "already holds this value (by exhibits-another-look-s873@bot)",
+   "live": {
+    "value": "California Community Colleges",
+    "reviewer_email": "exhibits-another-look-s873@bot",
+    "reviewed_at": "2026-12-24T16:52:39.385791+00:00"
+   }
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ELTEC 320\tElectrical Safety - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Electrical Safety",
+   "state": "written",
+   "why": "already holds this value (by exhibits-another-look-s873@bot)",
+   "live": {
+    "value": "Electrical Safety",
+    "reviewer_email": "exhibits-another-look-s873@bot",
+    "reviewed_at": "2026-12-24T16:52:39.385791+00:00"
+   }
+  },
+  {
+   "course_id": "_UNCLASSIFIED::ELTEC 320\tElectrical Safety - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "state": "written",
+   "why": "already holds this value (by exhibits-another-look-s873@bot)",
+   "live": {
+    "value": "California Community Colleges",
+    "reviewer_email": "exhibits-another-look-s873@bot",
+    "reviewed_at": "2026-12-24T16:52:39.385791+00:00"
+   }
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AGM 214\tEquipment Service and Safety - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Equipment Service and Safety",
+   "state": "written",
+   "why": "already holds this value (by exhibits-another-look-s873@bot)",
+   "live": {
+    "value": "Equipment Service and Safety",
+    "reviewer_email": "exhibits-another-look-s873@bot",
+    "reviewed_at": "2026-12-24T16:52:39.385791+00:00"
+   }
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AGM 214\tEquipment Service and Safety - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "state": "written",
+   "why": "already holds this value (by exhibits-another-look-s873@bot)",
+   "live": {
+    "value": "California Community Colleges",
+    "reviewer_email": "exhibits-another-look-s873@bot",
+    "reviewed_at": "2026-12-24T16:52:39.385791+00:00"
+   }
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HUMSR-147\tField Studies & Seminar I - Industry Certificate",
+   "field": "unified_title_assignment",
+   "value": "Field Studies and Seminar 1",
+   "state": "written",
+   "why": "already holds this value (by exhibits-another-look-s873@bot)",
+   "live": {
+    "value": "Field Studies and Seminar 1",
+    "reviewer_email": "exhibits-another-look-s873@bot",
+    "reviewed_at": "2026-12-24T16:52:39.385791+00:00"
+   }
+  },
+  {
+   "course_id": "_UNCLASSIFIED::HUMSR-147\tField Studies & Seminar I - Industry Certificate",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "state": "written",
+   "why": "already holds this value (by exhibits-another-look-s873@bot)",
+   "live": {
+    "value": "California Community Colleges",
+    "reviewer_email": "exhibits-another-look-s873@bot",
+    "reviewed_at": "2026-12-24T16:52:39.385791+00:00"
+   }
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FTECH 305\tFire Behavior and Combustion - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Fire Behavior and Combustion",
+   "state": "written",
+   "why": "already holds this value (by exhibits-another-look-s873@bot)",
+   "live": {
+    "value": "Fire Behavior and Combustion",
+    "reviewer_email": "exhibits-another-look-s873@bot",
+    "reviewed_at": "2026-12-24T16:52:39.385791+00:00"
+   }
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FTECH 305\tFire Behavior and Combustion - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "state": "written",
+   "why": "already holds this value (by exhibits-another-look-s873@bot)",
+   "live": {
+    "value": "California Community Colleges",
+    "reviewer_email": "exhibits-another-look-s873@bot",
+    "reviewed_at": "2026-12-24T16:52:39.385791+00:00"
+   }
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FTECH 303\tFire Protection Systems - Industry Certification",
+   "field": "unified_title_assignment",
+   "value": "Fire Protection Systems",
+   "state": "written",
+   "why": "already holds this value (by exhibits-another-look-s873@bot)",
+   "live": {
+    "value": "Fire Protection Systems",
+    "reviewer_email": "exhibits-another-look-s873@bot",
+    "reviewed_at": "2026-12-24T16:52:39.385791+00:00"
+   }
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FTECH 303\tFire Protection Systems - Industry Certification",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "state": "written",
+   "why": "already holds this value (by exhibits-another-look-s873@bot)",
+   "live": {
+    "value": "California Community Colleges",
+    "reviewer_email": "exhibits-another-look-s873@bot",
+    "reviewed_at": "2026-12-24T16:52:39.385791+00:00"
+   }
+  }
+ ]
+}

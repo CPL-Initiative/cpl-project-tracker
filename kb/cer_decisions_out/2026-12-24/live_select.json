@@ -1,0 +1,12 @@
+{
+ "what": "COBIx live apply (Supabase execute_sql, insert-only, same shape as cer-decision-apply.yml commit), on Sam's 8:50 AM PT sign-off \"Go on 2 and 3\": 12 inserted, 0 skipped, 0 replaced, 0 retired",
+ "at": "2026-12-24T16:52:39Z",
+ "live_select": {
+  "reviewer_email": "exhibits-another-look-s873@bot",
+  "rows": 12,
+  "unified_title_assignment": 6,
+  "issuing_agency_assignment": 6
+ },
+ "receipt": "applied_2026-12-24T16-52-39Z.json, on cobix/rulings-20261224 (PR #5389)",
+ "undo": "delete only rows still carrying reviewer_email exhibits-another-look-s873@bot and the value written (cer-decision-apply.yml mode=rollback on this plan does exactly that): every row is an insert under the cohort"
+}
