@@ -1,0 +1,17 @@
+{
+ "name": "regional_cpl_2026-09-16-santa-rosa-junior-college.json",
+ "kind": "regional_cpl",
+ "bucket": "cpl-receipts",
+ "object": "regional_cpl/regional_cpl_2026-09-16-santa-rosa-junior-college.json.gz",
+ "build": null,
+ "built": "2026-09-16",
+ "bytes": 21009,
+ "sha256": "f34eab07396b04a147bddfc3cfc369cf2aca5e4705676b14ab33cb8324400987",
+ "rows": 541,
+ "stored_at": "2026-12-24T18:42:30Z",
+ "run": "51645594991",
+ "gzip": true,
+ "repo_sha256": "7cd66e0f0bd44badb9188313689616e5416096aa62f4c5feb37c496e18b86185",
+ "repo_bytes": 303770,
+ "repo_blob": "4681658d3416d4211692ba3d99c7481e03d2e921"
+}

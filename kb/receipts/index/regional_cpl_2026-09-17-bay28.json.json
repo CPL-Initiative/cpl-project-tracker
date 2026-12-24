@@ -1,0 +1,17 @@
+{
+ "name": "regional_cpl_2026-09-17-bay28.json",
+ "kind": "regional_cpl",
+ "bucket": "cpl-receipts",
+ "object": "regional_cpl/regional_cpl_2026-09-17-bay28.json.gz",
+ "build": null,
+ "built": "2026-09-17",
+ "bytes": 1113652,
+ "sha256": "a2d5582f6c8dbdf1236c9ebe5c028499c753cb2ebdc827a65f7f0693ced3215f",
+ "rows": 569,
+ "stored_at": "2026-12-24T18:42:32Z",
+ "run": "51645594991",
+ "gzip": true,
+ "repo_sha256": "f19753d6ed07e343f3d23daac6bb875f1d14493d836f601db58e99f62c950096",
+ "repo_bytes": 16669399,
+ "repo_blob": "a2e2910359a0006f6517427ee845f6cd0af31e69"
+}

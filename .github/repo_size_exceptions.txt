@@ -21,13 +21,6 @@
 7251389 kb/reference/cid_articulations.json
 25569751 kb/reference/coci_course_list.xlsx
 8410443 kb/reference/coci_program_course_file.csv.gz
-16669399 kb/regional_cpl_out/2026-09-17-bay28/crosswalk.json
-16764509 kb/regional_cpl_out/2026-09-30-bay28/crosswalk.json
-9120478 kb/regional_cpl_out/2026-09-30-cvml15/crosswalk.json
-7322031 kb/regional_cpl_out/2026-09-30-ied12/crosswalk.json
-12943477 kb/regional_cpl_out/2026-09-30-la21/crosswalk.json
-6224583 kb/regional_cpl_out/2026-09-30-oc10/crosswalk.json
-6167380 kb/regional_cpl_out/2026-09-30-sdi10/crosswalk.json
 9371742 kb/remint_dryrun/alias_map.json
 10407325 kb/row_audit/latest.json
 19689335 kb/subj4_apply/alias_map.json

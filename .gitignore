@@ -93,6 +93,9 @@ kb/futuro_hth_out/**/*.xlsx
 kb/receipts/program_requirement_records_display_*
 !kb/receipts/program_requirement_records_display_*.applied_*.json
 kb/receipts/row_audit_*.md
+# Fetched back from the bucket (kb/_dated_output_prune.py, S874); their index entries stay tracked.
+kb/receipts/unclassified_fold_*.json
+kb/receipts/regional_cpl_*.json
 
 # Built by kb/_build_credential_recs.py from statewide_data.js (committed).
 # Rebuildable, ~1.2MB — the runner builds it before syncing.

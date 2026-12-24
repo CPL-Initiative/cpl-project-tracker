@@ -1,0 +1,17 @@
+{
+ "name": "regional_cpl_2026-09-30-ied12.json",
+ "kind": "regional_cpl",
+ "bucket": "cpl-receipts",
+ "object": "regional_cpl/regional_cpl_2026-09-30-ied12.json.gz",
+ "build": null,
+ "built": "2026-09-30",
+ "bytes": 492833,
+ "sha256": "e92de43bf90b5536c3fa94d8089b634be13a897c6824f050b3f82f397b5b036b",
+ "rows": 553,
+ "stored_at": "2026-12-24T18:42:38Z",
+ "run": "51645594991",
+ "gzip": true,
+ "repo_sha256": "b406c261a29aee3c3efb754d9092237dc0ad5af39882b46567c31c7074ca6d1c",
+ "repo_bytes": 7322031,
+ "repo_blob": "7ff37f28c857f1c7ad20ff8593cbb99c932b4dd6"
+}

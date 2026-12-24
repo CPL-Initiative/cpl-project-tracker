@@ -1,0 +1,17 @@
+{
+ "name": "unclassified_fold_2026-08-29.json",
+ "kind": "unclassified_fold",
+ "bucket": "cpl-receipts",
+ "object": "unclassified_fold/unclassified_fold_2026-08-29.json.gz",
+ "build": null,
+ "built": "2026-08-29",
+ "bytes": 27343,
+ "sha256": "74b29a863089ebee1566660e57767b2b4a2a343e20413b96020ac4b9431b005f",
+ "rows": 930,
+ "stored_at": "2026-12-24T18:41:17Z",
+ "run": "51645594991",
+ "gzip": true,
+ "repo_sha256": "16595f8b65d618b8799af07fe5130967cd0771b3d8c84a5bce2f26bfd26b1b88",
+ "repo_bytes": 289398,
+ "repo_blob": "ef662dc4f11cedb3c930a47a0db7f7cb83ca3ad6"
+}

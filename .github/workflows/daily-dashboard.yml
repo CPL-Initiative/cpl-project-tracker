@@ -168,6 +168,8 @@ jobs:
             # nothing fails its whole `git add`, which would leave the day's index entry unstaged.
             git add -A -- 'kb/row_audit/*.md' 2>/dev/null || true
             git add -A -- 'kb/receipts/index/row_audit_*.json' 2>/dev/null || true
+            # The older fold reports (S874): their entries here, their removals with kb/unclassified_fold/ below.
+            git add -A -- 'kb/receipts/index/unclassified_fold_*.json' 2>/dev/null || true
             # The seed re-check's per-card verdicts, the receipts the auditor scores from (S819).
             git add kb/ccr_seed_recheck_dryrun/verdicts.json 2>/dev/null || true
             # The Courses List's closest M-ID and exhibit links (kb/_closest_mid.py --if-changed, S694).

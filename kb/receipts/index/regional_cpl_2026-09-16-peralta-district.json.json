@@ -1,0 +1,17 @@
+{
+ "name": "regional_cpl_2026-09-16-peralta-district.json",
+ "kind": "regional_cpl",
+ "bucket": "cpl-receipts",
+ "object": "regional_cpl/regional_cpl_2026-09-16-peralta-district.json.gz",
+ "build": null,
+ "built": "2026-09-16",
+ "bytes": 90776,
+ "sha256": "6c6df9e90e594da8a81d2e63512c95b12aa07ad6cc827941ce851fea3716e0fc",
+ "rows": 545,
+ "stored_at": "2026-12-24T18:42:29Z",
+ "run": "51645594991",
+ "gzip": true,
+ "repo_sha256": "541511609a30e2d5b0fe0b16dcd53534c5b4ba3718d3d49b2c706328a8ba685b",
+ "repo_bytes": 1509051,
+ "repo_blob": "6529dcad7dceec2b0f9dc079321adcafd4901672"
+}
