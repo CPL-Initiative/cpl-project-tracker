@@ -2367,7 +2367,7 @@
   function assistDesk() {
     var A = state.ai, L = assistItems(A.scope, A.pillar), box = el("div", { id: "ccl-ai" });
     function choose(id, label, opts, val, on) {
-      var s = el("select", { id: id });
+      var s = el("select", { id: id, "aria-label": label });
       opts.forEach(function (o) { s.appendChild(el("option", { value: o[0], text: o[1] })); });
       s.value = val;
       s.addEventListener("change", function () { on(s.value); A.all = A.prompt = false; A.said = ""; repaint("#" + id); });
