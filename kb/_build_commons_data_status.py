@@ -1474,7 +1474,18 @@ def main(argv=None) -> int:
                          "college floor, never an empty one); the block records the override")
     ap.add_argument("--check", action="store_true", help="exit 1 when the committed file differs (written_at aside)")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--evidence", action="store_true",
+                    help="only check that every path the data dictionary names as evidence is in the tree; exit 1 when "
+                         "one is not. A job that moves files out runs it before it pushes (S874)")
     a = ap.parse_args(argv)
+    if a.evidence:
+        dictionary, apis = parse_dictionary(a.root)
+        gone = [(e["name"], x) for e in dictionary["datasets"] for x in e["evidence_missing"]]
+        gone += [("API " + r["api"], x) for r in apis["rows"] for x in r["evidence_missing"]]
+        for name, x in gone:
+            print("%s: %s names %s, which is not in the tree" % (DICTIONARY_DOC, name, x))
+        print("data dictionary evidence: %d missing" % len(gone))
+        return 1 if gone else 0
     d = build(a.root, a.live, accept_active_shift=a.accept_active_shift, census_path=a.census)
     out = a.out or os.path.join(a.root, OUT)
     pdir = programs_dir_for(a.root, a.out, a.programs_out)

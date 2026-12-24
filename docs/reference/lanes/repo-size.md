@@ -45,6 +45,9 @@ generated data into private storage and holding the tree under a limit on every 
   because a run's download on this public repo is public.
 - **A display receipt is never committed.** `step=display` stores it, files its index entry, and only then applies it.
 - **A file leaves the tree only after the bucket reads back the same bytes** (`tests/receipt_move_gate_test.py`).
+- **A move never takes a path the data dictionary names.** `receipt-slim.yml` runs
+  `python3 kb/_build_commons_data_status.py --evidence` before it commits, and stops when one is gone. On 2026-12-24 the first
+  crosswalk move emptied `kb/regional_cpl_out/`, which the COE entry named, and main's tests went red (fixed by #5406).
 - **Row audit reports** leave daily (`kb/_row_audit_prune.py`); `latest.json` stays. `receipt-slim.yml` clears a backlog.
 - **Dated run output** leaves through `kb/_dated_output_prune.py`: the fold reports (`kb/unclassified_fold/<date>/report.json`)
   every day, the newest 3 staying, and a regional crosswalk (`kb/regional_cpl_out/<run>/crosswalk.json`) on a

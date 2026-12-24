@@ -28,7 +28,9 @@ What it guards, each a way the page could mislead:
 
 Run from the repo root: python3 tests/commons_data_status_build_test.py
 """
+import contextlib
 import importlib.util
+import io
 import json
 import os
 import shutil
@@ -244,6 +246,23 @@ check("(11) every entry names its owner, today's procedure, the planned improvem
       all(e["owner"] and e["procedure_today"] and e["planned_improvement"] and e["stage"] in B.STAGES for e in D))
 check("(11) every entry's evidence exists in the repo", all(e["evidence"] and not e["evidence_missing"] for e in D),
       [(e["name"], e["evidence_missing"]) for e in D if e["evidence_missing"] or not e["evidence"]][:3])
+# (11) a move that empties a folder the dictionary names (2026-12-24) stops on --evidence, in datasets and in APIs
+with tempfile.TemporaryDirectory() as td:
+    p = os.path.join(td, B.DICTIONARY_DOC)
+    os.makedirs(os.path.dirname(p))
+    item = "- **Evidence in the repo:** `kb/kept/`, `kb/moved/`"
+    row = "| X | y | z | connected | priority | `kb/moved/` | n |"
+    for body, want in (("# Doc\n\n" + B.DICT_SECTION + "\n\n### One\n" + item + "\n", 1), ("# Doc\n\n" + B.API_SECTION + "\n\n" + row + "\n", 1)):
+        open(p, "w", encoding="utf-8").write(body)
+        os.makedirs(os.path.join(td, "kb", "kept"), exist_ok=True)
+        with contextlib.redirect_stdout(io.StringIO()) as o:
+            rc = B.main(["--root", td, "--evidence"])
+        os.makedirs(os.path.join(td, "kb", "moved"))
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc2 = B.main(["--root", td, "--evidence"])
+        os.rmdir(os.path.join(td, "kb", "moved"))
+        check("(11) ⭐ --evidence exits 1 and names the path that left the tree, 0 while it is there",
+              (rc, rc2) == (want, 0) and "names kb/moved/" in o.getvalue(), (rc, rc2, o.getvalue()[:200]))
 anchors = [e["link"].split("#", 1)[1] for e in D]
 check("(11) each entry links its own anchor in the doc", len(set(anchors)) == len(D) and all(e["link"].startswith(B.DICTIONARY_DOC + "#") for e in D))
 check("(11) the register links the dictionary, and the dictionary the register",
