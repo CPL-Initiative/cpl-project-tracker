@@ -197,3 +197,56 @@ from about 300k tokens of context, not measured) + $0; 06:12-07:55 UTC. Collecte
 Substantive PRs merged: 5 (#5364, #5371, #5372, #5370, #5374). Waiting on COBIx: #5375 @ b0f82e61. Hunt rows
 added: 1.
 
+**The 08:12Z firing (S872n, one session, no worker agents).** No pull request was open at the start (#5375 merged at
+07:57Z on its passing `test`) and no run was in flight. The lock was taken as `S872n 2026-12-24T08:12Z`. Not the
+night's first firing, so no dashboard dispatch. The night's one full read and one preparation run were already used,
+so no outline run was started; City College of San Francisco's 91-course reread is the next night's full read.
+
+- **The delete of Golden West's 24 older rows is not owed; this corrects the section above.** The table's rule is
+  that the newest read per college, course and kind is current, and each reader ranks a row by its `loaded_at`
+  (`kb/_outcome_read_order.py`). A live read at about 08:20Z shows the newer read's row is the current one in 24 of
+  24 pairs. In the 22 SLO pairs the older row is the Nov 2 read's, which carries the heading "Course Outcomes" as its
+  first outcome, so load 51527677957 put the cleaner Nov 18 block on top (CHEM G180: id 7520, 7 items, under id
+  170667, 6 items). Program Requirements, CPL Pathways and the course lookup show the newest read's block only.
+  Nothing was deleted. The gap was the receipt, which named none of the 24.
+- **#5377 open, high-risk, waiting on COBIx: the loader names and holds.** Before it posts, the load reads the table
+  by college. A newer read's block posted beside another read's row is named on the receipt
+  (`beside_other_read_rows`); an older read's block is held when a newer read's row is live
+  (`older_read_held_rows`), since its fresh `loaded_at` would make it the current one.
+  `tests/course_outcomes_load_test.py` 38 of 38 (five new); the 20 other test files that load the module pass. A
+  replay on Golden West's filed reads against the 24 older rows: 50 posted, 0 held, 24 named. Not checked: a full
+  `--dry` against the live table (no service key here). **Coastline's `cccd` load runs after #5377 merges, with
+  `--dry` first.** The PR asks COBIx whether the 24 older rows stay.
+- **One page does list both rows:** the Commons SLO lists read every `course_outcomes` row in id order
+  (`outcomeQuery` in `commons_canonical_lists.js`), so 148 courses statewide are listed twice. Its fix is the page's
+  query (a newest-read view or function, a migration), never a delete.
+- **Item 11 of *Next, in order* was looked at and left to Sky 873.** With #5375 merged no page reads
+  `kb/exhibits_review_courses.json`, but `scripts/build_exhibits_list_preview.py` still names it, three workflows
+  commit it (`daily-dashboard.yml`, `cer-procedures.yml`, `commons-data-main.yml`), and five test files pin those
+  lines. Dropping it is one high-risk pull request across the workflows, in the retirement plan's order.
+- **Steps 5 to 10** (live read 08:26Z): no to-do marked done since 06:00Z; the same six Library records read
+  `requested` (newest Dec 16); no revise, rule or re-analysis request since Dec 22.
+
+**Hunt rows.** Added 1: `hunt-courses-commons-slo-list-shows-superseded-reads-s872n` (owner Sky, recheck Dec 28,
+three Golden West examples). Corrected 1 through `kb/hunt_rows.py`:
+`hunt-courses-golden-west-second-blocks-beside-older-read-s872n` now leaves when #5377 merges (its earlier
+`leaves_when` is kept in `_row_edits`). Both ride in #5377. The backlog past its date was not rechecked.
+
+`cpl_memory` rows: `d-golden-west-24-older-rows-stay-newer-read-current-s872n`,
+`f-commons-slo-lists-show-superseded-reads-s872n` (undo: delete the two slugs). The earlier
+`p-load-adds-second-block-beside-another-reads-row-s872n` stands, with the decision row pointing at it.
+
+**For the next firing.** 1. #5377: merge follows COBIx's No blockers; then Coastline's `--dry` and load. 2. City
+College of San Francisco's new-only reread (91 courses) as the night's full read, with `--dry` first. 3. Thursday's
+rotation, 06:12Z Dec 25.
+
+**Open at the end:** #5377 (waiting on COBIx: #5377 @ `c5d4cb7174184691c54b8890e7999f305908b258`, posted on #3358) and the pull request that carries
+this section (docs only; it merges on a passing `test`).
+
+**Let go:** no PR subscription, check-in or artifact watch was made. No vault note (a night firing writes none).
+The queue lock is released.
+
+Mode: single (3 programs ready, 0 rotation captures, 0 outline runs left tonight, over 100 hunt rows past their
+date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$8 (an estimate from about
+200k tokens of context, not measured) + $0; 08:12-08:38 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs
+merged: 0. Waiting on COBIx: #5377 @ c5d4cb71. Hunt rows added: 1.
