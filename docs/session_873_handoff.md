@@ -102,3 +102,65 @@ Dropped at sign-off: the COBIx watcher and the subscription on #5364. No check-i
 
 ## Next session
 Sky 873.
+
+## Night run (S872n), 2026-12-24
+
+The 06:12Z firing, one session, no worker agents. No session was live: #5364 was the one open pull request (last
+updated 00:43Z) and no run was in flight. Sky 873 had not started, so this run claimed no number. The queue lock was
+taken as `S873n 2026-12-24T06:12Z` (the name is only a string; the run is S872n) and released at the end.
+`daily-dashboard.yml` was dispatched on main at 06:14Z (run 51524722637); no run of Dec 24 UTC existed.
+
+**Mode: single.** Programs ready to read: 3 (floor 25; 30 more wait on a reader change). No rotation tonight
+(Thursday's is 06:12Z Dec 25). Outline work due: one full read and one preparation run. Open hunt rows past their
+date: over 100 (`hunt-hunt-rows-167-past-their-recheck-date-s847n`). Under the provisional cutoff no lane holds 25
+programs due, so one session.
+
+- **#5364 merged (item 11, the ways in).** It read `dirty` and its `test` had failed: one conflict in the retirement
+  plan's item 11 paragraph, and a stale docs index. Main was merged in (main's *As built (S872), five PRs* text kept),
+  the docs index rebuilt, `test` passed on `32747658`, and the merge workflow merged it at about 06:42Z on COBIx's
+  carried clearance. Not done: the look at `#commons/lists/exhibits/titles`, `/look` and an old `#exhibits/held`
+  link on the live site (handoff Next, 1); this run has no browser on the signed-in Commons.
+- **#5372 opened: branch 1 of the three** (`claude/exhibits-renames-to-list-s871`, rebased onto main, head
+  `13e916e5`). One conflict, the same paragraph, main's text kept. On the rebased head: `canonical_lists_exhibits`
+  41 of 41, `exhibits` 207 of 207, `exhibit_progress` 31 of 31, `commons_status_build_test.py` 200 of 200. It is
+  high-risk (`kb/_build_commons_status.py`). Branches 2 and 3 wait for it, in the handoff's order.
+- **#5371 merged: Golden West College's new-only outline reread, loaded.** Read 51525361657 asked 58 courses at the
+  college's own address: 10 answered (8 print SLOs, 2 print objectives only) and 48 answered HTTP 404 at both
+  addresses. The standing test passed 30 of 30 and the loader's `--dry` filed 1,176 rows from three reads before the
+  trigger. Load 51527677957 posted 1,176, kept 1,126 and inserted 50. Live SELECT 06:50Z: all 50 ids are in
+  `course_outcomes`. Undo: the `rollback` line of `kb/receipts/course_outcomes_cccd_51527677957.json`.
+- **The load is not clean, and nothing was deleted.** 18 of the 50 rows are the new read's. The other 32 are SLO
+  blocks of the Nov 18 read 44251936045 that the table lacked: 10 give a course its first SLO row, and 22 sit beside
+  a Nov 2 read's row for the same course and page. Two of the new objective rows repeat a Nov 18 row at the page's new
+  address. So 22 Golden West courses hold two SLO blocks and 2 hold two objective blocks, where none did before. The
+  receipt reads `reparsed_held` 0, because #5334's hold looks inside one read only. Statewide, 148 courses hold SLO
+  rows from more than one read and 123 hold objective rows from more than one (live read 06:50Z). Course counts do
+  not move twice. **Owed:** a guarded delete of the 24 older rows through a reviewed migration with its backup, as
+  #5338 did, and a loader hold for a block another read already loaded, with its guard test. **No load of host
+  `cccd` for Coastline until then.**
+- **#5370: City College of San Francisco's fresh outline index (run 51527791427), the preparation run.** It holds
+  1,941 Active codes, keys seven two-part subjects whole (F SC, O H, P SC, PE A, R E, R F, TH A) and holds an outline
+  for 1,519 of the 1,577 record courses (58 missing). The new-only reread now asks for 91 courses, up from 1.
+  **A second run on the host, and why:** the night's first run, 51525356422, named `slugs=ccsf`; no harvest folder
+  has that name (it is `city_of_san_francisco`), so it keyed no two-part subject and matched 0 record courses. Its
+  file was removed and the index ran once more with the right name. Each index run is one grid load on the host.
+- **Steps 5 to 10** (live read 06:20Z): no to-do marked done since Dec 23; the same six Library records read
+  `requested` (newest Dec 16) and wait for the person's *Make the draft*; nothing new among the refresh, rule and
+  re-analysis requests since Dec 22.
+
+**Hunt rows.** Added 1: `hunt-courses-golden-west-second-blocks-beside-older-read-s872n` (owner Sky, recheck Dec 25;
+it names the 24 pairs by id). Rechecked 1: `hunt-courses-coast-district-outline-404s-s821n` to Dec 25 with the
+reread's result. Not rechecked tonight, and past their dates: `hunt-courses-ccsf-outline-codes-lost-first-letter-s866n`
+(the index above is its next step; its note is owed in a small pull request once #5370 merges),
+`hunt-courses-palomar-coci-prefix-codes-counted-missing-s866n` (#5339 is merged; the queue reads 921 of 1,093, so
+it can close on a live read) and the rest of the backlog the S847n row counts.
+
+`cpl_memory` rows: `m-golden-west-new-only-reread-loaded-s872n`,
+`p-load-adds-second-block-beside-another-reads-row-s872n`,
+`f-ccsf-fresh-index-keys-two-part-subjects-reread-asks-91-s872n`. The docs lint ran.
+
+**For the next firing.** 1. #5372: post "Ready for COBIx review on <head>" if this run did not, then branches 2 and
+3. 2. City College of San Francisco's new-only reread (91 courses; `python3 scripts/next_slo_colleges.py --college
+city_of_san_francisco` prints the file), with `--dry` and a count of blocks other reads already hold before any
+load. 3. The guarded delete of Golden West's 24 older rows and the loader hold. 4. Thursday's rotation, 06:12Z
+Dec 25. 5. The two hunt rows named above.

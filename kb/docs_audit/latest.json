@@ -11,13 +11,13 @@
   },
   "summary": {
     "files": 1787,
-    "bytes": 21528495,
+    "bytes": 21540299,
     "over_budget": 10,
     "handoff_max": 873,
     "always_loaded_files": 1,
     "always_loaded_bytes": 50454,
-    "superseded_files": 1,
-    "superseded_bytes": 8184,
+    "superseded_files": 0,
+    "superseded_bytes": 0,
     "lanes": {
       "always_loaded": {
         "files": 1,
@@ -26,7 +26,7 @@
       },
       "other": {
         "files": 194,
-        "bytes": 7813502,
+        "bytes": 7819071,
         "over": 3
       },
       "index": {
@@ -46,25 +46,25 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 597551,
+        "bytes": 598129,
         "over": 5
       },
       "handoff": {
         "files": 822,
-        "bytes": 6987125,
+        "bytes": 6992782,
         "over": 1
       }
     },
     "by_rule": {
       "oversized_doc": 10,
       "citation_drift": 1,
-      "superseded_handoff": 1,
-      "vault_heavy_path": 122
+      "vault_heavy_path": 122,
+      "checkpoint_overdue": 1
     },
     "vault": {
-      "files": 35558,
-      "bytes": 1953549445,
-      "heavy_bytes": 1367399287,
+      "files": 35562,
+      "bytes": 1954172352,
+      "heavy_bytes": 1368007144,
       "heavy_share": 0.7,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -221,13 +221,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 524976,
+        "bytes": 524468,
         "limit": 150000,
         "lane": "other",
-        "over_by": 374976,
+        "over_by": 374468,
         "ratio": 3.5
       },
-      "message": "524,976 B is 3.5× the other budget (150,000 B) — candidate for compaction",
+      "message": "524,468 B is 3.5× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/dependency_map.md"
     },
     {
@@ -299,13 +299,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 232068,
+        "bytes": 238145,
         "limit": 150000,
         "lane": "other",
-        "over_by": 82068,
-        "ratio": 1.55
+        "over_by": 88145,
+        "ratio": 1.59
       },
-      "message": "232,068 B is 1.5× the other budget (150,000 B) — candidate for compaction",
+      "message": "238,145 B is 1.6× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/sam_rulings.md"
     },
     {
@@ -333,17 +333,6 @@
       },
       "message": "108,778 B is 1.8× the handoff budget (60,000 B) — candidate for compaction",
       "path": "docs/session_777_handoff.md"
-    },
-    {
-      "rule": "superseded_handoff",
-      "fixable": true,
-      "detail": {
-        "session": 872,
-        "authoritative": 873,
-        "has_frontmatter": true
-      },
-      "message": "handoff 872 is below the authoritative 873 but is not stamped `superseded: true`",
-      "path": "docs/session_872_handoff.md"
     },
     {
       "rule": "vault_heavy_path",
@@ -420,10 +409,10 @@
       "fixable": false,
       "path": "kb/course_outline_index",
       "detail": {
-        "bytes": 19291615,
+        "bytes": 19902785,
         "kind": "dir"
       },
-      "message": "directory totals 19,291,615 B inside the vault"
+      "message": "directory totals 19,902,785 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1430,10 +1419,10 @@
       "fixable": false,
       "path": "kb/dependency_map.json",
       "detail": {
-        "bytes": 2311337,
+        "bytes": 2308024,
         "kind": "file"
       },
-      "message": "2,311,337 B single file inside the vault"
+      "message": "2,308,024 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1564,6 +1553,17 @@
         "kind": "file"
       },
       "message": "2,010,481 B single file inside the vault"
+    },
+    {
+      "rule": "checkpoint_overdue",
+      "fixable": false,
+      "path": "docs/session_873_handoff.md",
+      "detail": {
+        "commits_since": 7,
+        "budget": 6,
+        "handoff": "session_873_handoff.md"
+      },
+      "message": "7 commit(s) have landed since `docs/session_873_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
     }
   ]
 }

@@ -1,7 +1,7 @@
 ---
 title: "Program requirements harvest — lane state"
 created: 2026-10-03
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -21,7 +21,7 @@ it: which courses a learner qualifies for through CPL, and the units saved.
 
 ## Status
 
-**Course outlines and the guest road, S828 to S856:** verbatim in [`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/program-requirements-harvest.md (S865 checkpoint)* (S856's paragraph) and *(S856 checkpoint)*. Standing: **DECIDED** `d-second-preparation-run-in-unused-full-read-slot-s828`, `d-outline-index-keeps-decimal-codes-mark-s853`, `d-outline-queue-counts-reread-files-outrank-census-s854`, `d-guest-loaded-colleges-get-no-catalog-reread-s855`; Connect item 3 is HELD ([`commons`](commons.md)). **NEXT** stands there: the day's outline runs by `python3 scripts/next_slo_colleges.py --next`; College of San Mateo's 23 whole-number rows; Rio Hondo's reread; Copper Mountain (Sam) and Ohlone on their hunt rows. S866n (2026-12-23): Orange Coast's reread is live (#5333) and Palomar's fresh index adds none (#5332); Golden West is next, with `--dry` before any `cccd` load (five blocks loaded twice).
+**Course outlines and the guest road, S828 to S856:** verbatim in [`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/program-requirements-harvest.md (S865 checkpoint)* (S856's paragraph) and *(S856 checkpoint)*. Standing: **DECIDED** `d-second-preparation-run-in-unused-full-read-slot-s828`, `d-outline-index-keeps-decimal-codes-mark-s853`, `d-outline-queue-counts-reread-files-outrank-census-s854`, `d-guest-loaded-colleges-get-no-catalog-reread-s855`; Connect item 3 is HELD ([`commons`](commons.md)). **NEXT** stands there: the day's outline runs by `python3 scripts/next_slo_colleges.py --next`; College of San Mateo's 23 whole-number rows; Rio Hondo's reread; Copper Mountain (Sam) and Ohlone on their hunt rows. S866n (2026-12-23): Orange Coast's reread is live (#5333) and Palomar's fresh index adds none (#5332); Golden West is next, with `--dry` before any `cccd` load (five blocks loaded twice). S872n (2026-12-24): Golden West's reread is live (#5371: 58 asked, 10 answered, load 51527677957 inserted 50 rows) and left 24 second blocks beside older reads' rows, so no Coastline `cccd` load until the guarded delete and the loader hold land (`hunt-courses-golden-west-second-blocks-beside-older-read-s872n`, `p-load-adds-second-block-beside-another-reads-row-s872n`); City College of San Francisco's fresh index 51527791427 (#5370) keys seven two-part subjects and its new-only reread asks for 91 courses, the next full read (the harvest folder is `city_of_san_francisco`).
 
 **S858 and S859 (Hartnell's 578 outlines live; De Anza's double load undone, #5257; Bakersfield, San Jose City):** verbatim in [`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/program-requirements-harvest.md (S865 checkpoint)*. Open: `hunt-courses-hartnell-handover-lacks-thirteen-subjects-s859`.
 
