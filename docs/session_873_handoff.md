@@ -174,3 +174,26 @@ Mode: single (3 programs ready, 0 rotation captures, 1 full read and 1 preparati
 their date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$15 (an estimate
 from about 250k tokens of context, not measured) + $0; 06:12-07:10 UTC. Collected: 50/0 rows; outline rows 50.
 Substantive PRs merged: 2. Waiting on COBIx: #5372 @ 13e916e5. Hunt rows added: 1.
+
+**Later the same firing (07:02Z to 07:50Z), which corrects three lines above.** The merge workflow reads #5372 as
+low-risk (`kb/_build_commons_status.py` is not on `HIGH_RISK_PATHS`) and merged it at 07:02Z on its passing `test`,
+so it never waited on COBIx; the note on #3358 and the closing line above say otherwise. The lock was taken again as
+`S872n 2026-12-24T07:05Z`. #5370 and #5373 merged at about 07:13Z and 07:17Z.
+
+- **#5374 merged at 07:27Z: branch 2** (`claude/exhibits-details-fields-s872`, rebased with no conflict, head
+  `4cde9dd2`): `canonical_lists_exhibits` 46 of 46, `exhibits_rules` 32 of 32, `exhibits` 207 of 207. The Details
+  card's accessibility target is still not built (handoff, *Not checked*).
+- **#5375 open: branch 3** (`claude/exhibits-review-code-out-s872`, rebased with no conflict, head `b0f82e61`). It
+  changes `.github/workflows/js-tests.yml`, so it is high-risk and waits on COBIx. On the rebased head: 65 JS test
+  files run five at a time, none failing and none under its recorded count; `title_in_use_test.py` 58 of 58;
+  `commons_status_build_test.py` 200 of 200; `scripts/check_generated.sh` current. The full suite runs on it (the
+  workflow file changed). Item 11 of *Next, in order* follows its merge.
+
+Handoff Next, 1 to 3 are done up to #5375's review; Sky 873 starts at the live-site look of Next, 1 and at Next, 4.
+
+Mode: single (3 programs ready, 0 rotation captures, 1 full read and 1 preparation run due, over 100 hunt rows past
+their date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$25 (an estimate
+from about 300k tokens of context, not measured) + $0; 06:12-07:55 UTC. Collected: 50/0 rows; outline rows 50.
+Substantive PRs merged: 5 (#5364, #5371, #5372, #5370, #5374). Waiting on COBIx: #5375 @ b0f82e61. Hunt rows
+added: 1.
+
