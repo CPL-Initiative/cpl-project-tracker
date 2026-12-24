@@ -1932,8 +1932,8 @@
       ".ccl-lc{min-width:0;margin:0;box-sizing:border-box;border:1px solid var(--cmn-line);border-radius:6px;background:var(--cmn-surface);}",
       ".ccl-lc[data-open]{align-self:stretch;}",
       ".ccl-lc:has(>[aria-current=true]){border-color:var(--seal-blue);}",
-      ".ccl-lc .ccl-tab{width:100%;border:0;border-radius:5px 5px 0 0;}",
-      ".ccl-lc>.ccl-word{font-size:12px;margin:2px 7px;}",
+      ".ccl-lc .ccl-tab{width:100%;border:0;border-radius:5px 5px 0 0;min-height:30px;padding:4px 10px 3px;}",
+      ".ccl-lc>.ccl-word{font-size:12px;margin:0 7px 2px;}",
       ".ccl-keys{padding:2px 10px 6px;}",
       ".ccl-kn{margin:0 0 4px;font-size:12px;line-height:16px;}",
       "a.ccl-kn-n+span{padding-top:4px;}",
@@ -2331,8 +2331,8 @@
      keeping all the same size. I want as clea a looks as possible"). What is done, and AI Assist for one list, are in
      AI Assist and beside the open list's name. */
   function keyBody(key) {
-    var L = keyNumbers(key), box = el("div", { class: "ccl-keys", id: "ccl-keys-" + key, role: "group", "aria-label": "Key numbers for " + META[key].label });
-    if (!L.length) box.appendChild(el("p", { class: "ccl-kn", text: "No key number is set for this list yet." }));
+    var L = keyNumbers(key), box = el("div", { class: "ccl-keys", id: "ccl-keys-" + key, role: "group", "aria-label": "Numbers for " + META[key].label });
+    if (!L.length) box.appendChild(el("p", { class: "ccl-kn", text: "No number is set for this list yet." }));
     L.forEach(function (q) {
       box.appendChild(el("p", { class: "ccl-kn" }, [
         el("a", { class: "ccl-kn-n", href: q.href, text: q.n == null ? "TBA" : fmt(q.n), "aria-label": (q.n == null ? "TBA" : fmt(q.n)) + " " + q.words }),
@@ -2351,8 +2351,8 @@
       b.appendChild(el("span", { class: "ccl-pill", text: tabCount(key) }));
       b.addEventListener("click", function () { openList(key); });
       ul.appendChild(el("li", { class: "ccl-lc", "data-list": key, "data-open": open ? "true" : null }, [b,
-        wordBtn("Key numbers", function () { toggle(L.open, key); keepLayout(); repaint('[data-keys="' + key + '"]'); },
-          { "data-keys": key, "aria-expanded": open ? "true" : "false", "aria-label": "Key numbers for " + META[key].label }),
+        wordBtn("Numbers", function () { toggle(L.open, key); keepLayout(); repaint('[data-keys="' + key + '"]'); },
+          { "data-keys": key, "aria-expanded": open ? "true" : "false", "aria-label": "Numbers for " + META[key].label }),
         open ? keyBody(key) : null]));
     });
     return ul;
@@ -2370,7 +2370,7 @@
     var ai = el("button", { type: "button", class: "ccl-assist", id: "ccl-ai-open", "aria-expanded": state.desk === "assist" ? "true" : "false", text: "AI Assist" });
     ai.addEventListener("click", function () { openAssist(""); });
     return el("div", { class: "ccl-head" }, [el("h2", { id: "ccl-h", text: "Canonical lists" }), el("span", { class: "ccl-head-acts" }, [
-      wordBtn(all ? "Hide key numbers" : "Show key numbers", function () {
+      wordBtn(all ? "Hide numbers" : "Show numbers", function () {
         L.open = all ? [] : TABS.slice(); keepLayout(); repaint("#ccl-keys-all");
       }, { id: "ccl-keys-all" }),
       wordBtn("Arrange lists", function () { state.desk = "arrange"; state.deskSaid = ""; repaint("#ccl-desk-h"); }, { id: "ccl-arrange", "aria-expanded": state.desk === "arrange" ? "true" : "false" }), ai]),
@@ -2405,7 +2405,7 @@
   function absolute(h) { return !h ? "" : h.charAt(0) === "#" ? "https://cpl-initiative.github.io/cpl-project-tracker/" + h : h; }
   function deskPrompt(L) {
     var A = state.ai, X = assist(), lines = ["AI Assist on the CPL Commons canonical lists, " + (A.scope ? META[A.scope].label : "all lists") + (A.pillar ? ", " + A.pillar + " only" : "") + ": what needs attention next?",
-      "Page: " + absolute("#commons/lists" + (A.scope ? "/" + A.scope : "")), asOfWords(), "Key numbers:"];
+      "Page: " + absolute("#commons/lists" + (A.scope ? "/" + A.scope : "")), asOfWords(), "Numbers:"];
     (A.scope ? [A.scope] : layout().order).forEach(function (k) {
       var K = keyNumbers(k).filter(function (q) { return !A.pillar || q.pillar === A.pillar; });
       if (K.length) lines.push("- " + META[k].label + ": " + K.map(function (q) { return (q.n == null ? "TBA" : fmt(q.n)) + " " + q.words + (q.done ? " (" + q.done + ")" : ""); }).join("; "));
@@ -2446,7 +2446,7 @@
     });
     box.appendChild(ol);
     if (L.items.length > shown.length) box.appendChild(wordBtn("Show all " + fmt(L.items.length), function () { A.all = true; repaint("#ccl-desk-h"); }, { id: "ccl-ai-all" }));
-    if (L.unread) box.appendChild(el("p", { class: "ccl-src", text: fmt(L.unread) + (L.unread === 1 ? " key number reads TBA: its source is not read yet." : " key numbers read TBA: their source is not read yet.") }));
+    if (L.unread) box.appendChild(el("p", { class: "ccl-src", text: fmt(L.unread) + (L.unread === 1 ? " number reads TBA: its source is not read yet." : " numbers read TBA: their source is not read yet.") }));
     box.appendChild(el("p", { class: "ccl-src", text: "This order comes from set rules and the figures above. For Claude’s own judgment, copy the prompt and paste it into a Claude chat. " + asOfWords() }));
     box.appendChild(wordBtn("Copy prompt", function () {
       A.prompt = true; A.said = "Select the prompt below and copy it.";
