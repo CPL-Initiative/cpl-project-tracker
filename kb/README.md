@@ -1106,6 +1106,10 @@ one file an entry, under `receipts/index/`. The 141 committed before S680 moved
 to the bucket. Re-apply, fetch and the size limits:
 [`docs/reference/lanes/repo-size.md`](../docs/reference/lanes/repo-size.md).
 
+**Dated run output leaves too (S874, #5398).** `kb/_dated_output_prune.py` stores older fold reports
+(`unclassified_fold/<date>/report.json`, the newest 3 stay, every day) and regional crosswalks
+(`regional_cpl_out/<run>/crosswalk.json`, on a `receipt-slim.yml` run) in the same bucket.
+
 ## Course flags, the confidence apply and the exhibits blocker list (2026-11-18, S683 daytime)
 
 - `_flags.py`: the one reader of the course flags (merged, retired, inactive, not applicable): `load_flags()` and

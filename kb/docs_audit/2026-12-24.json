@@ -10,65 +10,63 @@
     "other": 150000
   },
   "summary": {
-    "files": 1788,
-    "bytes": 21584299,
-    "over_budget": 10,
-    "handoff_max": 874,
+    "files": 1791,
+    "bytes": 21631012,
+    "over_budget": 9,
+    "handoff_max": 875,
     "always_loaded_files": 1,
-    "always_loaded_bytes": 50454,
+    "always_loaded_bytes": 49964,
     "superseded_files": 0,
     "superseded_bytes": 0,
     "lanes": {
       "always_loaded": {
         "files": 1,
-        "bytes": 50454,
+        "bytes": 49964,
         "over": 0
       },
       "other": {
-        "files": 194,
-        "bytes": 7819241,
+        "files": 195,
+        "bytes": 7895527,
         "over": 3
       },
       "index": {
         "files": 1,
-        "bytes": 13276,
+        "bytes": 10979,
         "over": 0
       },
       "lessons": {
         "files": 90,
-        "bytes": 3001794,
+        "bytes": 3002411,
         "over": 1
       },
       "kb_note": {
-        "files": 634,
-        "bytes": 3066740,
+        "files": 635,
+        "bytes": 3069004,
         "over": 0
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 599716,
-        "over": 5
+        "bytes": 561039,
+        "over": 4
       },
       "handoff": {
-        "files": 823,
-        "bytes": 7033078,
+        "files": 824,
+        "bytes": 7042088,
         "over": 1
       }
     },
     "by_rule": {
-      "oversized_doc": 10,
+      "oversized_doc": 9,
       "citation_drift": 1,
-      "vault_heavy_path": 122
+      "vault_heavy_path": 120
     },
     "vault": {
-      "files": 35569,
-      "bytes": 1955391219,
-      "heavy_bytes": 1369214492,
-      "heavy_share": 0.7,
+      "files": 35578,
+      "bytes": 1787346597,
+      "heavy_bytes": 1195970617,
+      "heavy_share": 0.669,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
-        "cpl-project-tracker/kb/regional_cpl_out",
-        "cpl-project-tracker/kb/unclassified_fold",
         "cpl-project-tracker/cip_fitcheck",
         "cpl-project-tracker/kb/course_outcomes/laccd",
         "cpl-project-tracker/prototype/landing_page_video",
@@ -220,13 +218,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 524468,
+        "bytes": 524372,
         "limit": 150000,
         "lane": "other",
-        "over_by": 374468,
+        "over_by": 374372,
         "ratio": 3.5
       },
-      "message": "524,468 B is 3.5× the other budget (150,000 B) — candidate for compaction",
+      "message": "524,372 B is 3.5× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/dependency_map.md"
     },
     {
@@ -246,27 +244,14 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 21565,
+        "bytes": 22767,
         "limit": 20000,
         "lane": "roadmap_lane",
-        "over_by": 1565,
-        "ratio": 1.08
+        "over_by": 2767,
+        "ratio": 1.14
       },
-      "message": "21,565 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "message": "22,767 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/commons.md"
-    },
-    {
-      "rule": "oversized_doc",
-      "fixable": false,
-      "detail": {
-        "bytes": 20302,
-        "limit": 20000,
-        "lane": "roadmap_lane",
-        "over_by": 302,
-        "ratio": 1.02
-      },
-      "message": "20,302 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
-      "path": "docs/reference/lanes/governance-team-enablement.md"
     },
     {
       "rule": "oversized_doc",
@@ -342,26 +327,6 @@
         "kind": "dir"
       },
       "message": "directory totals 169,339,759 B inside the vault"
-    },
-    {
-      "rule": "vault_heavy_path",
-      "fixable": false,
-      "path": "kb/regional_cpl_out",
-      "detail": {
-        "bytes": 92716700,
-        "kind": "dir"
-      },
-      "message": "directory totals 92,716,700 B inside the vault"
-    },
-    {
-      "rule": "vault_heavy_path",
-      "fixable": false,
-      "path": "kb/unclassified_fold",
-      "detail": {
-        "bytes": 80526123,
-        "kind": "dir"
-      },
-      "message": "directory totals 80,526,123 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1418,10 +1383,10 @@
       "fixable": false,
       "path": "kb/dependency_map.json",
       "detail": {
-        "bytes": 2308024,
+        "bytes": 2306972,
         "kind": "file"
       },
-      "message": "2,308,024 B single file inside the vault"
+      "message": "2,306,972 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
