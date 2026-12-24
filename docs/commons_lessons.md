@@ -876,3 +876,25 @@ Verbatim in [`commons_lessons_archive_2`](commons_lessons_archive_2.md), *Moved 
   have failed after the next rebuild. Run `python3 kb/_build_commons_status.py`, run the tests, then restore `kb/status`.
 - **A seeded browser page reads its files before the seed answers them.** On `/titles` the list drew every title until
   Curate opened and read the files again. A Details target for the Exhibits list still does not finish for this reason.
+
+## 2026-12-24 (Sky 873): AI Assist, key numbers and Arrange lists
+
+- **Ask which Commons view when Sam says "the Commons page".** The first build went on the front page; Sam meant the
+  canonical lists. New features go on `#commons/lists`.
+- **One published figure can serve two views.** `priority_items.json` carries each goal's count, so the lists show
+  1,775 exhibit titles to completion without loading the front page's code. Name the job that covers a number (`by`)
+  instead of matching figures in text, which failed on small counts.
+- **A test over a file `main` rebuilds checks that the measure exists, never its value.** A night that cannot read one
+  source shows TBA; that must not turn `main` red.
+- **A tablist may own only tabs.** Once each list card held a second control, the cards became a plain list of buttons
+  with `aria-current`.
+
+### Later the same day: the card boxes, and a red main
+- **A handle that repaints its own table loses the drag.** Each column handle held its drag on itself, and the first move
+  replaced it, so every drag stopped after a few pixels. The document now holds the drag, and a key press gives the focus
+  back to the new handle. jsdom passed the old code; a real browser showed it at once.
+- **A test that pins a date on a live row turns main red the day someone works the row.** Pin the first date or a later one
+  that carries its note (`tests/hunt_recheck.py`).
+- **When merges stop, read the merge workflow's own log first.** It said "main's JS tests are red" 40 minutes before
+  anyone looked, while three green pull requests sat waiting.
+- **A new helper under `tests/` needs its line in `tests/every_test_runs_test.py`.** Run that test before pushing one.

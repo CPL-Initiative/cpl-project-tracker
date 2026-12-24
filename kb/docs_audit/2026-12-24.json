@@ -10,10 +10,10 @@
     "other": 150000
   },
   "summary": {
-    "files": 1787,
-    "bytes": 21571564,
+    "files": 1788,
+    "bytes": 21584299,
     "over_budget": 10,
-    "handoff_max": 873,
+    "handoff_max": 874,
     "always_loaded_files": 1,
     "always_loaded_bytes": 50454,
     "superseded_files": 0,
@@ -26,17 +26,17 @@
       },
       "other": {
         "files": 194,
-        "bytes": 7819158,
+        "bytes": 7819241,
         "over": 3
       },
       "index": {
         "files": 1,
-        "bytes": 13043,
+        "bytes": 13276,
         "over": 0
       },
       "lessons": {
         "files": 90,
-        "bytes": 3000080,
+        "bytes": 3001794,
         "over": 1
       },
       "kb_note": {
@@ -46,12 +46,12 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 598617,
+        "bytes": 599716,
         "over": 5
       },
       "handoff": {
-        "files": 822,
-        "bytes": 7023472,
+        "files": 823,
+        "bytes": 7033078,
         "over": 1
       }
     },
@@ -61,8 +61,8 @@
       "vault_heavy_path": 122
     },
     "vault": {
-      "files": 35566,
-      "bytes": 1955343471,
+      "files": 35569,
+      "bytes": 1955391219,
       "heavy_bytes": 1369214492,
       "heavy_share": 0.7,
       "ignore_filters": [
@@ -246,13 +246,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 20466,
+        "bytes": 21565,
         "limit": 20000,
         "lane": "roadmap_lane",
-        "over_by": 466,
-        "ratio": 1.02
+        "over_by": 1565,
+        "ratio": 1.08
       },
-      "message": "20,466 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "message": "21,565 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/commons.md"
     },
     {

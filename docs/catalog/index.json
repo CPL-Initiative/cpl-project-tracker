@@ -17859,7 +17859,7 @@
      ],
      "title": "The Commons \u2014 one tracking system for the common references, and a Commons dash \u2014 lane state",
      "type": null,
-     "updated": "2026-12-23"
+     "updated": "2026-12-24"
     },
     {
      "created": "2026-08-28",
@@ -18483,8 +18483,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 822,
+   "count": 823,
    "docs": [
+    {
+     "created": "",
+     "governs": [],
+     "n": 874,
+     "path": "docs/session_874_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 874 handoff (written by Sky 873)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "",
      "governs": [],
@@ -31675,5 +31689,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1767
+ "total": 1768
 }
