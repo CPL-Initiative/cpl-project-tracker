@@ -1891,8 +1891,10 @@
       ".ccl-lc .ccl-tab{width:100%;}",
       ".ccl-lc>.ccl-word{font-size:12px;}",
       ".ccl-keys{padding:0 2px;margin:0 0 6px;}",
-      ".ccl-kn{margin:0 0 4px;font-size:12px;line-height:1.35;overflow-wrap:anywhere;}",
-      ".ccl-kn-n{display:inline-block;min-height:24px;min-width:24px;font-size:inherit;line-height:24px;font-weight:600;color:var(--cmn-link);text-decoration:underline;text-underline-offset:3px;}",
+      ".ccl-kn{margin:0 0 4px;font-size:12px;line-height:16px;}",
+      "a.ccl-kn-n+span{padding-top:4px;}",
+      ".ccl-kn:has(a){display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 4px;align-items:start;}",
+      ".ccl-kn-n{display:block;justify-self:start;min-height:24px;min-width:24px;font-size:inherit;line-height:24px;font-weight:600;color:var(--cmn-link);text-decoration:underline;text-underline-offset:3px;}",
       ".ccl-desk-top{display:flex;align-items:center;justify-content:space-between;gap:12px;}",
       ".ccl-desk-top h3{margin:0;font-size:16px;}",
       ".ccl-ai-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px;}",
@@ -2279,7 +2281,7 @@
     L.forEach(function (q) {
       box.appendChild(el("p", { class: "ccl-kn" }, [
         el("a", { class: "ccl-kn-n", href: q.href, text: q.n == null ? "TBA" : fmt(q.n), "aria-label": (q.n == null ? "TBA" : fmt(q.n)) + " " + q.words }),
-        " " + q.words]));
+        " ", el("span", { text: q.words })]));
     });
     return box;
   }
