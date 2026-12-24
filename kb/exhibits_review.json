@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "_about": "The Exhibits tab's Review queue (kb/_build_exhibits_review.py): one record per title the CER procedures held, with its proposed canonical title and where that came from, its exhibits, where it is articulated and who could adopt it. Students per title are a reviewer-only read (exhibit_title_students).",
- "written_at": "2026-12-24T15:11:53Z",
+ "written_at": "2026-12-24T16:54:48Z",
  "sources": {
   "procedures_run": "2026-12-24T15:11:45Z",
   "suggestions": "2026-12-22T00:54:02Z",
@@ -9,8 +9,20 @@
   "audit": "2026-12-24T06:31:12+00:00",
   "assignments": {
    "read": "live",
-   "at": "2026-12-24T15:11:49Z",
-   "decided": []
+   "at": "2026-12-24T16:54:44Z",
+   "decided": [
+    "Baldy View ROP Emergency Medical Technician Certification",
+    "Fire Officer 3",
+    "Fire Officer 4 - Formerly Executive Chief Officer",
+    "Incident Commander- Cal OES",
+    "Industry Training Evidence for CNT 8001",
+    "Plan Examiner",
+    "Portfolio - Materials Of Construction",
+    "Portfolio - O.S.H.A. Based Safety Standards: Construction & Industry",
+    "Portfolio: Fire Fighter",
+    "Visual Media Design Skills",
+    "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700"
+   ]
   }
  },
  "tiles": {
@@ -20,11 +32,11 @@
    "waiting": 15
   },
   "aligned": {
-   "n": 8,
-   "of": 11
+   "n": 0,
+   "of": 0
   },
   "saved_not_folded": 0,
-  "settled_since_run": 0,
+  "settled_since_run": 11,
   "review_list": {
    "n": 22,
    "unacknowledged": 0
@@ -143,78 +155,12 @@
   }
  ],
  "steps": {
-  "Proposed": 10,
-  "Wording check": 1,
+  "Proposed": 0,
+  "Wording check": 0,
   "Two issuers": 0,
   "Conflict with the reference": 0
  },
- "colleges": [
-  "Allan Hancock College",
-  "American River College",
-  "Antelope Valley College",
-  "Bakersfield College",
-  "Butte College",
-  "Cabrillo College",
-  "Cerro Coso Community College",
-  "Chaffey College",
-  "City College of San Francisco",
-  "College of San Mateo",
-  "College of the Canyons",
-  "College of the Desert",
-  "College of the Redwoods",
-  "College of the Siskiyous",
-  "Columbia College",
-  "Compton College",
-  "Contra Costa College",
-  "Copper Mountain College",
-  "Cosumnes River College",
-  "Crafton Hills College",
-  "East Los Angeles College",
-  "El Camino College",
-  "Feather River College",
-  "Fresno City College",
-  "Gavilan College",
-  "Glendale Community College",
-  "Hartnell College",
-  "Lake Tahoe Community College",
-  "Las Positas College",
-  "Lemoore College",
-  "Long Beach City College",
-  "Los Angeles Harbor College",
-  "Los Angeles Pierce College",
-  "Los Angeles Southwest College",
-  "Los Angeles Trade Technical College",
-  "Los Angeles Valley College",
-  "Los Medanos College",
-  "Mendocino College",
-  "MiraCosta College",
-  "Mission College",
-  "Modesto Junior College",
-  "Monterey Peninsula College",
-  "Moorpark College",
-  "Moreno Valley College",
-  "Mt. San Antonio College",
-  "Mt. San Jacinto College",
-  "Ohlone College",
-  "Orange Coast College",
-  "Oxnard College",
-  "Palo Verde College",
-  "Palomar College",
-  "Rio Hondo College",
-  "San Diego Mesa College",
-  "San Joaquin Delta College",
-  "Santa Ana College",
-  "Santa Rosa Junior College",
-  "Sierra College",
-  "Solano Community College",
-  "Southwestern College",
-  "Taft College",
-  "Ventura College",
-  "Victor Valley College",
-  "West Los Angeles College",
-  "Woodland Community College",
-  "Yuba College"
- ],
+ "colleges": [],
  "issuers": [
   "A.B. Miller High School",
   "Adobe",
@@ -1028,16 +974,6 @@
   ]
  },
  "held": [
-  {"raw": "Baldy View ROP Emergency Medical Technician Certification", "step": "Proposed", "why": "the classifier is unsure (0.72)", "colleges": [7], "title": "Emergency Medical Technician", "issuer": "California Emergency Medical Services Authority (EMSA)", "from": "the statewide exhibit in use (40 local titles, at 37 colleges)", "proposal_source": "in_use_statewide", "ids": ["MAPICI-BVRE-1-001"], "art": [7], "could": [2, 3, 4, 5, 6, 8, 10, 12, 13, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 33, 35, 37, 40, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 53, 54, 55, 56, 59, 60, 61, 63, 64], "basis": "M-ID EMST M1058", "same": true, "courses_key": "EMST M1058", "credit_recs": [["EMT 11", "7 hours in Emergency Medical Technician"], ["EMT 405", "3 hours in Emergency Medical Technician Preparation"]], "local_courses": [[7, "EMT 11", "Emergency Medical Technician", 7, "CCC000568071", "7 hours in Emergency Medical Technician", "This course will provide EMT students with training to recognize the signs and symptoms of illness and traumatic injuries, as well as instruction on how to perform life-saving skills. This course meets requirements as defined in the California Code of Regulations (CCR) Title 22, and is approved by the State of California EMS Authority, and local EMSA Inland…"], [7, "EMT 405", "Emergency Medical Technician Preparation", 3, "CCC000517711", "3 hours in Emergency Medical Technician Preparation", "This course provides students with a foundation in CPR, medical terminology, anatomy, physiology, legal issues, pharmacology, and patient assessment. This course is a prerequisite for EMT 11 - Emergency Medical Technician course, which fulfills California Code of Regulations Title 22 requirements. Emergency care knowledge and skills are required for…"]], "subject": "Emergency Medical Technologies", "subject_course": 0, "confidence": 0.72, "in_use": {"title": "Emergency Medical Technician", "locals": 40, "adopted": 37}, "name_source": {"url": "", "level": "partial"}, "course_title_set_aside": {"title": "Emergency Medical Technician", "basis": "M-ID EMST M1058", "why": "industry certification, not credit by exam"}, "aligned_id": "EMST M1058", "course": "EMT 11", "course_college": "Chaffey College", "ambiguous": ["EMST M1053", "EMST M1058"], "under": ["CA EMT Credit by Exam 2", "California Emergency Medical Technician (EMT)", "California EMT Certificate and American Heart Association BLS Providers card", "Current EMT Certification or Paramedic License", "Current NREMT certification or State of California EMT license AND current American Heart Association ‘BLS Provider' certification", "Emergency Medical Technician", "Emergency Medical Technician  (2 Semesters) -Los Alamitos HS / North Orange County ROP", "Emergency Medical Technician (2 Semesters) La Habra H.S./North Orange County ROP", "EMERGENCY MEDICAL TECHNICIAN (EMS-50/51)", "Emergency Medical Technician (EMT)", "Emergency Medical Technician (EMT) Certification", "Emergency Medical Technician 1, Module A", "Emergency Medical Technician 1, Module B", "Emergency Medical Technician 100- Credit by Exam", "Emergency Medical Technician Certificate", "Emergency Medical Technician Health and Fitness", "Emergency Medical Technician NRE and CPR", "Emergency Medical Technician Preparation", "Emergency Medical Technician ROP", "Emergency Medical Technician: Basic Training", "Emergency Medical Technician: Basic Training Application", "EMS 389\tEmergency Medical Technician 1- Clinical - Credit by Exam", "EMS 389\tEmergency Medical Technician 1- Clinical - Industry Certification", "EMS 389 Emergency Medical Technician 1- Clinical - Military", "EMS 390\tEmergency Medical Technician 1 - Credit by Exam", "EMS 390\tEmergency Medical Technician 1 - Industry Certification", "EMS 390 Emergency Medical Technician 1", "EMT 1 Module A and B", "EMT 1, Module A", "EMT 1, Module B", "EMT Card/Certification - EMT 405 EMT Preparation and EMT 11 Emergency Medical Technician", "FIRET 131: Emergency Medical Technician Basic", "FONTANA HIGH SCHOOL- Emergency Medical Technician", "Fontana Unified - Fontana Adult School - EMT Bridge", "Fontana Unified -Fontana HS Kaiser HS - EMT Fundamental", "HealthPro EMS Training + Basic Life Support Card", "Industry Training Evidence for EMS 20", "National Registry EMS Certification-EMT Level", "RCOE Emergency Medical Technician (HS: RCOE)", "State or County EMT Certification"], "under_count": 40, "exists": true, "trainers": ["Fontana Adult School", "Fontana High School", "Fontana USD (Fontana HS / Kaiser HS)", "U.S. Armed Forces"]},
-  {"raw": "Fire Officer 3", "step": "Proposed", "why": "the classifier is unsure (0.70)", "colleges": [7], "title": "Fire Officer 3", "issuer": "California State Fire Training (SFT)", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICI-FO3-1-001"], "art": [7], "could": [0, 2, 3, 8, 23, 24, 27, 36, 39, 41, 43, 45, 51, 55, 57], "basis": "M-ID FIRE M1308", "same": true, "courses_key": "FIRE M1308", "credit_recs": [["FIRETEC 7", "3 hours in Strategies and Tactics"], ["FIRETEC 1", "3 hours in Principles of Emergency Services"], ["FIRETEC 9", "3 hours in Principles of Fire and Emergency Services Safety & Survival"]], "local_courses": [[7, "FIRETEC 7", "Strategies and Tactics", 3, "CCC000446316", "3 hours in Strategies and Tactics", "Principles of fire control, through utilization of personnel, equipment, extinguishing agents, and fire command and control procedures. Use of information on building construction types in fire control. Pre-fire planning and the organized approach to decision making on the fire ground. This course is identified by the National Fire Academy and FESHE as an…"], [7, "FIRETEC 1", "Principles of Emergency Services", 3, "CCC000411759", "3 hours in Principles of Emergency Services", "This course provides an overview to fire protection and emergency services; career opportunities in fire protection and related fields; culture and history of emergency services; fire loss analysis; organization and function of public and private fire protection services; fire departments as part of local government; laws and regulations affecting the fire…"], [7, "FIRETEC 9", "Principles of Fire and Emergency Services Safety & Survival", 3, "CCC000536139", "3 hours in Principles of Fire and Emergency Services Safety & Survival", "This course introduces the basic principles and history related to the national firefighter life safety initiatives, focusing on the need for cultural and behavioral change throughout the emergency services. This course curriculum is approved by the National Fire Academy (FESHE)."]], "subject": "Fire Technology", "subject_course": 0, "confidence": 0.7, "needs_official_name": true, "course_title_set_aside": {"title": "Principles of Fire and Emergency Services Safety and Survival", "basis": "M-ID FIRE M1308", "why": "industry certification, not credit by exam"}, "aligned_id": "FIRE M1308", "course": "FIRETEC 9", "course_college": "Chaffey College"},
-  {"raw": "Fire Officer 4 - Formerly Executive Chief Officer", "step": "Proposed", "why": "the classifier is unsure (0.72)", "colleges": [7], "title": "Fire Officer 4", "issuer": "California State Fire Training (SFT)", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICI-FO4--1-001"], "art": [7], "could": [0, 2, 3, 8, 23, 24, 27, 36, 39, 41, 43, 45, 51, 55, 57], "basis": "M-ID FIRE M1308", "same": true, "courses_key": "FIRE M1308", "credit_recs": [["FIRETEC 7", "3 hours in Strategies and Tactics"], ["FIRETEC 1", "3 hours in Principles of Emergency Services"], ["FIRETEC 9", "3 hours in Principles of Fire and Emergency Services Safety & Survival"]], "local_courses": [[7, "FIRETEC 7", "Strategies and Tactics", 3, "CCC000446316", "3 hours in Strategies and Tactics", "Principles of fire control, through utilization of personnel, equipment, extinguishing agents, and fire command and control procedures. Use of information on building construction types in fire control. Pre-fire planning and the organized approach to decision making on the fire ground. This course is identified by the National Fire Academy and FESHE as an…"], [7, "FIRETEC 1", "Principles of Emergency Services", 3, "CCC000411759", "3 hours in Principles of Emergency Services", "This course provides an overview to fire protection and emergency services; career opportunities in fire protection and related fields; culture and history of emergency services; fire loss analysis; organization and function of public and private fire protection services; fire departments as part of local government; laws and regulations affecting the fire…"], [7, "FIRETEC 9", "Principles of Fire and Emergency Services Safety & Survival", 3, "CCC000536139", "3 hours in Principles of Fire and Emergency Services Safety & Survival", "This course introduces the basic principles and history related to the national firefighter life safety initiatives, focusing on the need for cultural and behavioral change throughout the emergency services. This course curriculum is approved by the National Fire Academy (FESHE)."]], "subject": "Fire Technology", "subject_course": 0, "confidence": 0.72, "needs_official_name": true, "course_title_set_aside": {"title": "Principles of Fire and Emergency Services Safety and Survival", "basis": "M-ID FIRE M1308", "why": "industry certification, not credit by exam"}, "aligned_id": "FIRE M1308", "course": "FIRETEC 9", "course_college": "Chaffey College"},
-  {"raw": "Incident Commander- Cal OES", "step": "Proposed", "why": "the classifier is unsure (0.55)", "colleges": [49], "title": "Incident Commander HAZMAT", "issuer": "California Governor's Office of Emergency Services (Cal OES)", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICI-ICCO-1-001"], "art": [49], "could": [], "basis": "", "same": false, "credit_recs": [], "confidence": 0.55, "under": ["Incident Commander HAZMAT"], "under_count": 1, "exists": true},
-  {"raw": "Industry Training Evidence for CNT 8001", "step": "Wording check", "why": "the classifier's title has a course code left in", "colleges": [28], "title": "Computer Networking Technology (CNT 8001)", "issuer": "California Community Colleges", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICI-ITEF17-1-001"], "art": [28], "could": [], "basis": "", "same": false, "credit_recs": [["CNT 8001", "3 units in CNT 8001 Cisco CCNA1/3 Introduction to Networks (ITN)"]], "local_courses": [[28, "CNT 8001", "Cisco CCNA1/3 Introduction to Networks (ITN)", 3, "CCC000584323", "3 units in CNT 8001 Cisco CCNA1/3 Introduction to Networks (ITN)", "This is course 1 of 3 of the Cisco CCNA Routing and Switching Certification Objectives. The concepts covered in this course include advances in modern network technologies; Protocols and Models: how network protocols enable devices to access local and remote network resources; Physical Layer: how physical layer protocols, services, and network media support…"]], "subject": "Computer Information Systems", "subject_course": 0, "confidence": 0.45},
-  {"raw": "Plan Examiner", "step": "Proposed", "why": "the classifier is unsure (0.50)", "colleges": [7], "title": "Plans Examiner", "issuer": "California State Fire Training (SFT)", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICI-PE-1-001"], "art": [7], "could": [], "basis": "", "same": false, "credit_recs": [["FIRETEC 3", "3 hours in Fire Protection Systems"], ["FIRETEC 1", "3 hours in Principles of Emergency Services"]], "local_courses": [[7, "FIRETEC 3", "Fire Protection Systems", 3, "CCC000424585", "3 hours in Fire Protection Systems", "This course provides information relating to the design features and operation of fire detection and alarm systems, heat and smoke control systems, special protection and sprinkler systems, water supply for fire protection, and portable fire extinguishers. This course is identified by the National Fire Academy and FESHE as an approved course as listed in…"], [7, "FIRETEC 1", "Principles of Emergency Services", 3, "CCC000411759", "3 hours in Principles of Emergency Services", "This course provides an overview to fire protection and emergency services; career opportunities in fire protection and related fields; culture and history of emergency services; fire loss analysis; organization and function of public and private fire protection services; fire departments as part of local government; laws and regulations affecting the fire…"]], "subject": "Fire Technology", "subject_course": 0, "confidence": 0.5, "needs_official_name": true},
-  {"raw": "Portfolio - Materials Of Construction", "step": "Proposed", "why": "the classifier is unsure (0.80)", "colleges": [34], "title": "Materials of Construction", "issuer": "California Community Colleges", "from": "M-ID ARCH M1107", "proposal_source": "course", "ids": ["MAPPRI-P-MO-1-001"], "art": [34], "could": [3, 11, 20, 23, 31, 32, 38, 52, 53], "basis": "M-ID ARCH M1107", "same": true, "courses_key": "ARCH M1107", "credit_recs": [["ARC 151", "3 hours in MATERIALS OF CONSTRUCTION"]], "local_courses": [[34, "ARC 151", "MATERIALS OF CONSTRUCTION", 3, "CCC000271943", "3 hours in MATERIALS OF CONSTRUCTION", ""]], "subject": "Architecture", "subject_course": 0, "confidence": 0.8, "aligned_id": "ARCH M1107", "course": "ARC 151", "course_college": "Los Angeles Trade Technical College", "under": ["Carpenter’s Training Center CTCNC CARP 860", "Credit by Exam - Materials Of Construction"], "under_count": 2, "exists": true, "trainers": ["Carpenters Training Committee for Northern California (CTCNC)"]},
-  {"raw": "Portfolio - O.S.H.A. Based Safety Standards: Construction & Industry", "step": "Proposed", "why": "the classifier is unsure (0.80)", "colleges": [34], "title": "OSHA-Based Safety Standards: Construction and Industry", "issuer": "California Community Colleges", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPPRI-P-OB-1-001"], "art": [34], "could": [], "basis": "M-ID CNST M1113", "same": false, "credit_recs": [["BLDGCTQ 102", "2 hours in O.S.H.A Based Safety Standards: Construction & Industry"]], "local_courses": [[34, "BLDGCTQ 102", "O.S.H.A Based Safety Standards: Construction & Industry", 2, "CCC000526947", "2 hours in O.S.H.A Based Safety Standards: Construction & Industry", "This course provides instruction on industry safety and health rules as it applies to workers and employers within the construction industry. Topics such as fall protection, lock out tag out procedures, PPE, excavations, etc. are covered. Participants that meet the required hourly attendance and successfully pass the final exam will be eligible to receive…"]], "subject": "Construction Technology", "subject_course": 0, "confidence": 0.8, "alternates": ["O.S.H.A Based Safety Standards: Construction & Industry"], "aligned_id": "CNST M1113", "course": "BLDGCTQ 102", "course_college": "Los Angeles Trade Technical College", "under": ["Credit by Exam - O.S.H.A. Based Safety Standards: Construction & Industry"], "under_count": 1, "exists": true},
-  {"raw": "Portfolio: Fire Fighter", "step": "Proposed", "why": "the classifier is unsure (0.60)", "colleges": [7], "title": "Wildland Fire Control", "issuer": "California Community Colleges", "from": "M-ID FIRE M1297", "proposal_source": "course", "ids": ["MAPPRI-PFF-1-001"], "art": [7], "could": [1, 2, 8, 9, 14, 19, 20, 25, 31, 33, 44, 48, 56, 58, 61, 62], "basis": "M-ID FIRE M1297", "same": true, "courses_key": "FIRE M1297", "credit_recs": [["FIRETEC 7", "3 hours in Strategies and Tactics"], ["FIRETEC 10", "3 hours in Wildland Fire Control"]], "local_courses": [[7, "FIRETEC 7", "Strategies and Tactics", 3, "CCC000446316", "3 hours in Strategies and Tactics", "Principles of fire control, through utilization of personnel, equipment, extinguishing agents, and fire command and control procedures. Use of information on building construction types in fire control. Pre-fire planning and the organized approach to decision making on the fire ground. This course is identified by the National Fire Academy and FESHE as an…"], [7, "FIRETEC 10", "Wildland Fire Control", 3, "CCC000559854", "3 hours in Wildland Fire Control", "This course provides students with a fundamental knowledge of the factors affecting wildland fires including fuel, weather, topography, prevention, fire behavior, and public education. Students also learn about control techniques common to all agencies involved in wildland fire control."]], "subject": "Fire Technology", "subject_course": 0, "confidence": 0.6, "alternates": ["Firefighter"], "aligned_id": "FIRE M1297", "course": "FIRETEC 10", "course_college": "Chaffey College", "under": ["Wildland Fire Control"], "under_count": 1, "exists": true},
-  {"raw": "Visual Media Design Skills", "step": "Proposed", "why": "the classifier is unsure (0.65)", "colleges": [8], "title": "Visual Media Digital Skills", "issuer": "California Community Colleges", "from": "the course VMD 105", "proposal_source": "course", "ids": ["MAPPRA-VMDS-1-001"], "art": [8], "could": [], "basis": "the course VMD 105", "same": false, "credit_recs": [["VMD 105", "3 hours in Visual Media Digital Skills"]], "local_courses": [[8, "VMD 105", "Visual Media Digital Skills", 3, "CCC000358724", "3 hours in Visual Media Digital Skills", "A foundational hands-on Mac computer class for all Visual Media Design students. Topics of instruction will include computer hardware and OS software, networks, type and text formatting, raster and vector graphics, time-based media, layout for print and web, and best practices. Topics will be covered through lecture and practical exercises."]], "subject": "Graphic Arts", "subject_course": 0, "confidence": 0.65, "alternates": ["Visual Media Design Skills"], "aligned_id": "GFCD M10GR", "course": "VMD 105", "course_college": "City College of San Francisco"},
-  {"raw": "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700", "step": "Proposed", "why": "the classifier is unsure (0.72)", "colleges": [22], "title": "Basic Wildland Firefighter (S-130/S-190 Bundle)", "issuer": "National Wildfire Coordinating Group (NWCG)", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICI-WFBT-1-001"], "art": [22], "could": [], "basis": "the course ENVR 045", "same": false, "credit_recs": [["ENVR 045", "2 hours in Seasonal Firefighting Basic"]], "confidence": 0.72, "course_title_set_aside": {"title": "SEASONAL FIRE FIGHTING BASIC", "basis": "the course ENVR 045", "why": "industry certification, not credit by exam"}, "aligned_id": "FIRE M10YC", "course": "ENVR 045", "course_college": "Feather River College", "under": ["Basic Wildland Firefighter"], "under_count": 1, "exists": true}
+
  ]
 }
