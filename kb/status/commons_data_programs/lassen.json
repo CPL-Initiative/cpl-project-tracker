@@ -1,4 +1,4 @@
-{"schema":1,"college":"Lassen College","slug":"lassen","basis":"live","census_at":"2026-12-24 07:41Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Lassen College","slug":"lassen","basis":"live","census_at":"2026-12-24 09:29Z","correction_rules":true,"programs":[
 {"cn":"35223","title":"Career Pathway Entry","award":null,"cause":"no_closed_list","lever":"capture_title_lookup","url":null},
 {"cn":"07168","title":"Drug & Alcohol Paraprofessional","award":"A.S. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
 {"cn":"35216","title":"High School Equivalency","award":null,"cause":"no_closed_list","lever":"capture_title_lookup","url":null},
