@@ -43,6 +43,8 @@ TESTS = os.path.join(REPO, "tests")
 
 # file -> why CI does not run it. One line each. Add a file here only when a workflow cannot run it.
 UNRUN = {
+    "hunt_recheck.py":
+        "a helper, not a test: the recheck-date rule four tests import (tests/item1_round_test.py runs it)",
     "misfile_remint_dryrun_test.py":
         "run by tests/pile_mint_dryrun_test.py",
     "misfile_remint_apply_test.py":
