@@ -1,11 +1,11 @@
 {
- "_what": "Receipt for kb/migrations/2026-12-24_held_titles_11_item3.sql: Sam's rulings on the 11 held exhibit titles (morning brief item 3, Dec 24, 2026). STAGED ONLY, not applied.",
+ "_what": "Receipt for kb/migrations/2026-12-24_held_titles_11_item3.sql: Sam's rulings on the 11 held exhibit titles (morning brief item 3, Dec 24, 2026). APPLIED live on Dec 24, 2026 at 8:52 AM PT (16:52Z), on Sam's 8:50 AM PT sign-off \"Go on 2 and 3\".",
  "migration": "kb/migrations/2026-12-24_held_titles_11_item3.sql",
  "rollback": "kb/migrations/2026-12-24_held_titles_11_item3_rollback.sql",
  "table": "public.kb_curation",
  "declared_rows": "-- declared-rows: public.kb_curation 11 max",
  "shape": "INSERT only, ON CONFLICT (course_id, field) DO NOTHING; field unified_title_assignment; reviewer_email slee@cccco.edu (a person's save); reviewed_at 2026-12-24T15:46:00Z (Sam's 7:46 AM PT confirmation)",
- "approval": "Sam, Dec 24, 2026: '3 y' (morning brief item 3), 'yes, keep my dec 17 rulings' (7:46 AM PT). Applying it live still waits for Sam's sign-off.",
+ "approval": "Sam, Dec 24, 2026: '3 y' (morning brief item 3), 'yes, keep my dec 17 rulings' (7:46 AM PT); live apply signed off by Sam, Dec 24, 2026, 8:50 AM PT: \"Go on 2 and 3\".",
  "pre_read": {
   "at": "2026-12-24 16:11Z",
   "by": "COBIx, Supabase execute_sql, read only",
@@ -71,5 +71,23 @@
    "ruling": "today's pre-fill on the Commons list, Sam Dec 24 item 3"
   }
  ],
- "applied": null
+ "applied": {
+  "by": "COBIx, Supabase execute_sql, the exact INSERT from the migration file",
+  "at": "2026-12-24T16:52:28Z (8:52 AM PT)",
+  "sign_off": "Sam, Dec 24, 2026, 8:50 AM PT: \"Go on 2 and 3\"",
+  "pre_read_before_apply": {
+   "at": "2026-12-24 ~16:52Z",
+   "keys_read": 11,
+   "rows_on_those_keys_exact_or_case_insensitive": 0,
+   "merge_rows_naming_a_ruled_title": 0
+  }
+ },
+ "live_select": "select course_id, value, reviewer_email, reviewed_at from public.kb_curation where field = 'unified_title_assignment' and reviewer_email = 'slee@cccco.edu' and reviewed_at::timestamptz = '2026-12-24T15:46:00Z' and course_id like '\\_UNCLASSIFIED::%';",
+ "live_select_result": {
+  "at": "2026-12-24 ~16:53Z",
+  "rows": 11,
+  "exact_match_on_key_value_reviewer_and_stamp": 11,
+  "of_keys": 11
+ },
+ "undo": "apply kb/migrations/2026-12-24_held_titles_11_item3_rollback.sql: deletes only rows still holding exactly what this load wrote; then revert the nightly fold's kb/unified_titles.json entries for these raws"
 }

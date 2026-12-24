@@ -7,7 +7,8 @@
 -- sync and fold read them as his saves. None of the 11 raws has an entry in kb/unified_titles.json, so a
 -- kb/cer_decisions_out plan would hold every row; this follows the Dec 14 load of the 103 held titles instead.
 -- INSERT only, ON CONFLICT (course_id, field) DO NOTHING: a row saved on a key first stays as saved, and the receipt names it. Add-only.
--- STAGED ONLY: not applied. The live apply waits for Sam's sign-off, through kb/migrations/.apply after this PR merges.
+-- APPLIED live by COBIx (Supabase execute_sql) on 2026-12-24 16:52Z (8:52 AM PT), on Sam's 8:50 AM PT sign-off "Go on 2 and 3";
+-- 11 of 11 rows read back. kb/migrations/.apply is NOT pointed at this file, so a merge does not run it again.
 -- ROLLBACK: kb/migrations/2026-12-24_held_titles_11_item3_rollback.sql
 -- Pre-read (COBIx, live, 2026-12-24 16:11Z, Supabase, read only): no kb_curation row on any of the 11 keys, exact or
 -- case-insensitive, and no unified_title_merge_* row names any of the 11 ruled titles.
