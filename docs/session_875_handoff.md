@@ -35,3 +35,5 @@ Short notes, saved while Sky 874 is still working. They follow
 4. **Memory sweep, sixth workstream:** take the next row of [`roadmap`](reference/roadmap.md) whose lane does not open with
    *This is the one note for this workstream*. Look first for sheet answers that were read and never written.
 5. The rest of the queue is in [`session_874_handoff`](session_874_handoff.md).
+6. **`program-requirements-harvest`** waits behind the memory sweep: its open work is the lane's own NEXT lines, and the night
+   runs keep it moving.
