@@ -834,6 +834,123 @@ def _():
     assert body.index("reparsed_split(rows, live_blocks(rows, key))") < body.index("_rpc("), "checked after the post"
 
 
+
+# ── A block beside another read's row (S872n, 2026-12-24) ────────────────────────────────────────────────────────
+# Golden West's load 51527677957 put 22 SLO blocks of the Nov 18 read beside rows of the Nov 2 read, and 2 objective
+# blocks of the reread beside the Nov 18 read's. Each is the newer read, so each is rightly the current block; the
+# receipt named none of them. The load now names every such block, and holds the other direction: an older read's
+# block is never posted on top of a newer read's row, where its fresh loaded_at would make it the current one.
+def _when(text):
+    from datetime import datetime
+    return datetime.fromisoformat(text)
+
+
+DATES = {"41399075269": (_when("2026-11-02T10:00:00+00:00"), 41399075269),
+         "44251936045": (_when("2026-11-18T10:00:00+00:00"), 44251936045),
+         "51525361657": (_when("2026-12-24T06:20:00+00:00"), 51525361657)}
+
+
+def _there(*pairs):
+    """(college, course, kind) -> live rows, each pair a (row, id, loaded_at)."""
+    live = {}
+    for r, i, at in pairs:
+        live.setdefault((r["college"], r["course_code"], r["kind"]), []).append(
+            {"id": i, "read_run": str(r["read_run"]), "fingerprint": r["fingerprint"], "loaded_at": at})
+    return live
+
+
+@check("a newer read's block beside an older read's row posts and is named with the live id (Golden West's 24)")
+def _():
+    gw = "Golden West College"
+    old = _row("CHEM G180", ("Course Outcomes", "One.", "Two."), run="41399075269", college=gw)
+    new = _row("CHEM G180", ("One.", "Two."), run="44251936045", college=gw)
+    first = _row("COUN G100", run="44251936045", college=gw)                      # the course's first SLO block
+    post, held, named = load.other_read_split([new, first], _there((old, 7520, "2026-11-02T12:00:00+00:00")), DATES)
+    assert post == [new, first] and held == [], (post, held)
+    assert len(named) == 1 and named[0]["course_code"] == "CHEM G180" and named[0]["live_ids"] == [7520], named
+    assert named[0]["live_read_runs"] == ["41399075269"] and "current" in named[0]["why"], named
+
+
+@check("an older read's block is held when a newer read's row is live for the course, by filed date or by loaded_at")
+def _():
+    gw = "Golden West College"
+    stale = _row("MATH G115S", ("An older list.",), run="44251936045", kind="objective", college=gw)
+    reread = _row("MATH G115S", ("The new list.",), run="51525361657", kind="objective", college=gw)
+    post, held, named = load.other_read_split([stale], _there((reread, 171701, "2026-12-24T06:36:47+00:00")), DATES)
+    assert post == [] and named == [] and len(held) == 1, (post, held, named)
+    assert held[0]["live_ids"] == [171701] and held[0]["live_read_runs"] == ["51525361657"], held
+    # a live row of a read this host does not file (a Grok wave, a guest read): its loaded_at stands for its date
+    grok = dict(reread, read_run="20261201120000")
+    post, held, named = load.other_read_split([stale], _there((grok, 9, "2026-12-01T12:00:00+00:00")), DATES)
+    assert post == [] and len(held) == 1 and held[0]["live_ids"] == [9], (post, held)
+    post, held, named = load.other_read_split([stale], _there((grok, 9, "2026-11-10T12:00:00+00:00")), DATES)
+    assert post == [stale] and held == [] and len(named) == 1, "a row loaded before this block's read is the older one"
+    # an SLO row of a newer read never holds an objective block: the kind is part of the key
+    slo = dict(reread, kind="slo")
+    assert load.other_read_split([stale], _there((slo, 3, "2026-12-24T06:36:47+00:00")), DATES) == ([stale], [], [])
+
+
+@check("a block that is live already, or beside rows of its own read only, is posted and neither held nor named")
+def _():
+    a = _row(run="44251936045")
+    newer = _row(outcomes=("Other.",), run="51525361657")
+    live = _there((a, 5, "2026-11-18T12:00:00+00:00"), (newer, 6, "2026-12-24T06:36:47+00:00"))
+    assert load.other_read_split([a], live, DATES) == ([a], [], []), "live already: the function keeps it"
+    b = _row(outcomes=("A second block of the page.",), run="44251936045")
+    assert load.other_read_split([b], _there((a, 5, "2026-11-18T12:00:00+00:00")), DATES) == ([b], [], [])
+    # no filed date for this block's read, or no readable date on the live row: nothing is held, the block is named
+    post, held, named = load.other_read_split([b], _there((newer, 6, "2026-12-24T06:36:47+00:00")), {})
+    assert post == [b] and held == [] and "not judged" in named[0]["why"], named
+    unknown = dict(newer, read_run="777")
+    post, held, named = load.other_read_split([b], _there((unknown, 6, None)), DATES)
+    assert post == [b] and held == [] and len(named) == 1, (held, named)
+
+
+@check("the live read by college takes every page, quotes the college and stops on an answer that is not rows")
+def _():
+    rows = [_row(code="KIN A%d" % i) for i in range(1500)]
+    asked = []
+
+    def get(path, key, start):
+        asked.append((path, start))
+        return [dict(r, id=i, loaded_at="2026-11-09T00:00:00+00:00") for i, r in enumerate(rows)][start:start + load.LIVE_PAGE]
+    live = load.live_courses(rows[:1], "k", get)
+    assert len(live) == 1500 and [s for _, s in asked] == [0, 1000], asked
+    assert "college=in.(%22Orange%20Coast%20College%22)" in asked[0][0] and "order=id" in asked[0][0], asked[0][0]
+    assert live[("Orange Coast College", "KIN A7", "slo")][0]["id"] == 7
+    for bad in ({"message": "JWT expired"}, [{"id": 1}]):
+        try:
+            load.live_courses(rows[:1], "k", lambda p, k, s: bad)
+            raise AssertionError("an answer that is not rows was read as an empty table")
+        except ValueError:
+            pass
+
+
+@check("main(): an older-read block is not posted, a beside block is, and the receipt names both before any post")
+def _():
+    rows, _ = load.rows_from([TRIAL], "rccd")
+    a, b = rows[0], rows[1]
+    saved = load.read_ranks
+    mine = _when("2026-11-18T10:00:00+00:00")
+    load.read_ranks = lambda heads: {str(a["read_run"]): (mine, 1)}
+    live = [dict(a, id=501, read_run="999", fingerprint="other", loaded_at="2026-12-01T00:00:00+00:00"),   # newer
+            dict(b, id=502, read_run="998", fingerprint="other", loaded_at="2026-11-02T00:00:00+00:00")]   # older
+    try:
+        code, rec, posted = _main_with(lambda p, k, s: live if s == 0 and "college=in." in p else [],
+                                       ["--host", "rccd", "--run", "1234567"])
+    finally:
+        load.read_ranks = saved
+    assert code == 0 and rec, (code, rec)
+    assert rec["older_read_held"] == 1 and rec["older_read_held_rows"][0]["live_ids"] == [501], rec["older_read_held_rows"]
+    assert rec["beside_other_read"] == 1 and rec["beside_other_read_rows"][0]["live_ids"] == [502], rec
+    assert len(posted) == len(rows) - 1 == rec["posted"], (len(posted), len(rows), rec["posted"])
+    assert not any(r["college"] == a["college"] and r["course_code"] == a["course_code"] and r["kind"] == a["kind"]
+                   and r["fingerprint"] == a["fingerprint"] for r in posted), "the held block was posted"
+    src = open(os.path.join(ROOT, "kb", "_course_outcomes_load.py")).read()
+    body = src[src.index("def main("):]
+    assert body.index("other_read_split(rows, live_courses(rows, key)") < body.index("_rpc("), "checked after the post"
+
+
 def main():
     failed = 0
     for i, (name, fn) in enumerate(checks, 1):
