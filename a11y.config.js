@@ -1270,6 +1270,20 @@ async function seedCommonsLists(page, theme) {
   await page.waitForTimeout(300);
 }
 
+// The canonical lists' own tools (Sam, 2026-12-24): every list's key numbers open and one list hidden, then the AI Assist
+// panel with every item and its prompt, or Arrange lists.
+async function seedCommonsListsDesk(page, theme, which) {
+  await seedCommonsLists(page, theme);
+  await page.evaluate((w) => {
+    const one = (s) => { const b = document.querySelector("#commons-root " + s); if (b) b.click(); };
+    one("#ccl-keys-all"); one("#ccl-arrange"); one('[data-arr="ppm:hide"]');
+    if (w === "ai") { one("#ccl-ai-open"); }
+  }, which);
+  await page.waitForTimeout(1500);
+  if (which === "ai") await page.evaluate(() => ["#ccl-ai-all", "#ccl-ai-copy"].forEach((s) => { const b = document.querySelector("#commons-root " + s); if (b) b.click(); }));
+  await page.waitForTimeout(400);
+}
+
 // The Commons data dashboard (#3215, slice 1): opened by its address, as the Commons' first view links to it.
 async function seedCommonsData(page, theme) {
   /* #collect opens College Data Collection in the CPL Commons bottom bar (Sam, 2026-12-04): the list is its Colleges tab. */
@@ -3922,10 +3936,42 @@ module.exports = {
   /* ── The canonical lists (#commons/lists): the Subjects list with Curate open (P0.3, commons_save.js saves) ── */
   "commons-lists-crs": {
     file: "index.html",
-    title: "CPL Commons: Common CRs, the queue for groups with no rule or decision",
+    title: "CPL Commons: Credit Recs, the queue for groups with no rule or decision",
     routes: [{ hash: "commons/lists/crs/open", name: "lists-crs-open" }],
     widths: [390, 1440],
     seed: (page) => seedCommonsCrs(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-ai": {
+    file: "index.html",
+    title: "CPL Commons canonical lists: AI Assist for every list, with its prompt, key numbers open",
+    routes: [{ hash: "commons/lists/subjects", name: "lists-ai" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsDesk(page, "light", "ai"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-ai-dark": {
+    file: "index.html",
+    title: "CPL Commons canonical lists: AI Assist for every list, with its prompt, key numbers open, dark",
+    routes: [{ hash: "commons/lists/subjects", name: "lists-ai-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsDesk(page, "dark", "ai"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-arrange": {
+    file: "index.html",
+    title: "CPL Commons canonical lists: Arrange lists, one list hidden, key numbers open",
+    routes: [{ hash: "commons/lists/subjects", name: "lists-arrange" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsDesk(page, "light", "arrange"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-arrange-dark": {
+    file: "index.html",
+    title: "CPL Commons canonical lists: Arrange lists, one list hidden, key numbers open, dark",
+    routes: [{ hash: "commons/lists/subjects", name: "lists-arrange-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsDesk(page, "dark", "arrange"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-lists-assist": {

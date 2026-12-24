@@ -93,7 +93,7 @@
       relies: "Creating and renumbering common courses, the articulations CPL Pathways suggests a college adopt, matching credit recommendations to courses, statewide counts of articulations, and attaching outcome statements to a course."
     },
     crs: {
-      label: "Common CRs",
+      label: "Credit Recs",
       codeLabel: "Group key",
       canonical: "Yes, the rows a reviewer confirmed.",
       source: "kb/cr_reference_worklist.json, with live public.cr_reference_decisions over it",
@@ -211,7 +211,7 @@
     { re: "\\bsplit\\b", def: "Held back from merging into one common course or credit recommendation because colleges teach different content under a similar title." },
     { re: "CPL Pathways Adopt", def: "The COBI view that shows a college which articulated credentials and courses it already offers locally and can adopt for credit for prior learning." },
     { re: "Common SUBJ|Common subject", def: "COBI's 4-letter subject code for a discipline (for example, HIST). An M-ID's prefix matches its primary Common SUBJ." },
-    { re: "Common CRs|Common CR", def: "Common credit recommendation: a canonical statement of college credit for military, industry, or exam learning." },
+    { re: "Credit Recs|Common CRs|Common CR", def: "Common credit recommendation: a canonical statement of college credit for military, industry, or exam learning." },
     { re: "Auditor score", def: "An automated 0.00 to 1.00 score of how cleanly local courses sit inside a common course. This list shows a score only when a source row carries one." },
     { re: "Proposed title", def: "A draft canonical title for an item that is not curated yet. Review, edit, or confirm it in the Curate panel. Nothing is written from this page." },
     { re: "TOP codes|TOP code|TOP category|TOP area", def: "Taxonomy of Programs: the California Community Colleges' classification code for courses and programs. It is informational and never decides a discipline." },
@@ -261,6 +261,10 @@
     colleges: null,
     subjCodes: null,
     tip: null,
+    desk: "",         /* the page's own sidebar: "assist", "arrange" or none */
+    deskSaid: "",
+    ai: { scope: "", pillar: "", all: false, prompt: false, said: "" },
+    layout: null,
     host: null,
     noted: null
   };
@@ -1707,6 +1711,7 @@
       var pill = host.querySelector("#ccl-tab-" + k + " .ccl-pill");
       if (pill) pill.textContent = tabCount(k);
     });
+    paintKeys();
   }
 
   function bagFor(tab) {
@@ -1873,13 +1878,45 @@
       ".ccl{font-family:'Source Sans 3',var(--cmn-sans),sans-serif;color:var(--cmn-ink);background:linear-gradient(180deg,var(--cmn-surface) 0%,var(--cmn-page) 35%,var(--cmn-head-bg) 100%);border-radius:12px;padding:16px clamp(10px,2vw,24px) 24px;}",
       ".ccl h2,.ccl h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--seal-blue-text);}",
       ".ccl-back{margin:0 0 8px;}",
-      ".ccl-tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;border-bottom:1px solid var(--cmn-line);padding-bottom:10px;margin:0 0 12px;}",
+      ".ccl-tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;border-bottom:1px solid var(--cmn-line);padding:0 0 10px;margin:0 0 12px;list-style:none;align-items:start;}",
+      ".ccl-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin:0 0 10px;}",
+      ".ccl-head h2{margin:0;}",
+      ".ccl-head-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;}",
+      ".ccl-hid{flex:1 1 100%;margin:0;font-size:13px;color:var(--cmn-muted);}",
+      ".ccl-panel-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;}",
+      ".ccl-panel-top h3{margin-bottom:4px;}",
+      ".ccl-frame{display:flex;align-items:flex-start;}",
+      ".ccl-main{flex:1 1 0%;min-width:0;container-type:inline-size;}",
+      ".ccl-lc{min-width:0;margin:0;}",
+      ".ccl-lc .ccl-tab{width:100%;}",
+      ".ccl-lc>.ccl-word{font-size:12px;}",
+      ".ccl-keys{padding:0 2px;margin:0 0 6px;}",
+      ".ccl-kn{margin:0 0 4px;font-size:12px;line-height:16px;}",
+      "a.ccl-kn-n+span{padding-top:4px;}",
+      ".ccl-kn:has(a){display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 4px;align-items:start;}",
+      ".ccl-kn-n{display:block;justify-self:start;min-height:24px;min-width:24px;font-size:inherit;line-height:24px;font-weight:600;color:var(--cmn-link);text-decoration:underline;text-underline-offset:3px;}",
+      ".ccl-desk-top{display:flex;align-items:center;justify-content:space-between;gap:12px;}",
+      ".ccl-desk-top h3{margin:0;font-size:16px;}",
+      ".ccl-ai-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px;}",
+      ".ccl-ai-pick span{display:block;font-size:12px;color:var(--cmn-muted);}",
+      ".ccl-ai-pick select{font:inherit;width:100%;min-height:32px;border:1px solid var(--cmn-muted);border-radius:6px;background:var(--cmn-surface);color:inherit;}",
+      "#ccl-ai-list{margin:0 0 8px;padding-left:22px;line-height:1.45;}",
+      "#ccl-ai-list li{margin:0 0 12px;}",
+      ".ccl-ai-name{font-weight:700;}",
+      "#ccl-ai-list .ccl-src{margin:0;}",
+      ".ccl-ai-go{display:inline-block;min-height:24px;line-height:24px;color:var(--cmn-link);text-decoration:underline;text-underline-offset:2px;}",
+      ".ccl-arr{list-style:none;margin:0 0 8px;padding:0;}",
+      ".ccl-arr li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px;padding:4px 0;border-bottom:1px solid var(--cmn-line-soft);}",
+      ".ccl-arr-n{flex:1 1 140px;}",
+      ".ccl-arr-b{display:flex;gap:12px;}",
+      ".ccl-arr-b .ccl-word{min-width:28px;}",
+      ".ccl-word[disabled]{color:var(--cmn-muted);text-decoration:none;cursor:default;}",
       ".ccl-tab{font:inherit;font-size:13px;font-weight:600;padding:7px 10px;cursor:pointer;border-radius:6px;border:1px solid var(--cmn-line);background:var(--cmn-surface);color:var(--cmn-ink);display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:36px;min-width:0;text-align:left;}",
-      "@media (max-width:1100px){.ccl-tabs{grid-template-columns:repeat(4,minmax(0,1fr));}}",
-      "@media (max-width:560px){.ccl-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}}",
-      ".ccl-tab[aria-selected=true]{font-weight:700;border-color:var(--seal-blue);background:var(--seal-blue);color:var(--on-seal-blue);}",
+      "@container (max-width:1000px){.ccl-tabs{grid-template-columns:repeat(4,minmax(0,1fr));}}",
+      "@container (max-width:560px){.ccl-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}}",
+      ".ccl-tab[aria-current=true]{font-weight:700;border-color:var(--seal-blue);background:var(--seal-blue);color:var(--on-seal-blue);}",
       ".ccl-pill{font-size:11px;font-weight:600;padding:1px 6px;border-radius:999px;background:var(--cmn-surface);color:var(--cmn-muted);border:1px solid var(--cmn-line);}",
-      ".ccl-tab[aria-selected=true] .ccl-pill{background:transparent;color:var(--on-seal-blue);border-color:var(--on-seal-blue);}",
+      ".ccl-tab[aria-current=true] .ccl-pill{background:transparent;color:var(--on-seal-blue);border-color:var(--on-seal-blue);}",
       ".ccl-cap{font-size:13px;color:var(--cmn-muted);line-height:1.45;margin:0 0 8px;}",
       ".ccl-tools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:4px 0 8px;}",
       ".ccl-find{flex:1 1 280px;max-width:520px;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--cmn-line);border-radius:6px;background:var(--cmn-surface);color:inherit;}",
@@ -1936,7 +1973,7 @@
       ".ccl-err{color:var(--cmn-ink);background:var(--cmn-ask-bg);padding:8px 10px;border-radius:6px;}",
       ".ccl-table tr[aria-current=true]{box-shadow:inset 3px 0 0 var(--seal-blue);background:var(--cmn-head-bg);}",
       ".ccl :focus-visible{outline:2px solid var(--cmn-accent);outline-offset:2px;}",
-      "@media (max-width:900px){.ccl-split{flex-wrap:wrap;}.ccl-side{position:static;flex:1 1 100% !important;width:100% !important;max-width:none;}.ccl-scroller{min-width:0;flex:1 1 100%;}}",
+      "@media (max-width:900px){.ccl-frame{flex-direction:column-reverse;align-items:stretch;}.ccl-frame>.ccl-sidegrip{display:none;}.ccl-frame>.ccl-side{margin:0 0 12px;}.ccl-main{flex:none;}.ccl-split{flex-wrap:wrap;}.ccl-side{position:static;flex:1 1 100% !important;width:100% !important;max-width:none;}.ccl-scroller{min-width:0;flex:1 1 100%;}}",
       "@media (prefers-reduced-motion:reduce){.ccl-side,.ccl-scroller{scroll-behavior:auto;}}"
     ].join("\n");
     var s = el("style", { id: "ccl-css", text: css });
@@ -2099,6 +2136,358 @@
     return g;
   }
 
+  /* ── The page's own tools: key numbers, AI Assist and Arrange lists (Sam, 2026-12-24) ──
+     "an AI Assist button at the page level that allows for ai prioritization of what needs curation or collection or
+     connection attention next AND allows for the AI assist to be limited to the card I'm on"; "more key numbers for each
+     card if I expand ... only key metrics that we prioritize"; "Allow me to reorder the cards and show or hide them".
+     Every figure is read, never typed: kb/status/priority_items.json (the Priority List and each goal's measure, rebuilt on
+     main after each merge) or the rows this page loaded. The order is the Priority List's own, then the key numbers no job
+     covers: set rules, no model call (Commons views retirement plan, P0.4, section 3b). */
+  var PRIORITY = "kb/status/priority_items.json", LAYOUT_KEY = "cplCommons.listsLayout.v1";
+  var PRIO = { data: null, error: "", asked: null };
+  var PILLARS = ["Collect", "Curate", "Connect"];
+  /* A key number: its words (w, and o for one), what it needs (p), where its items are (href), the job that already
+     covers it (by), and its source: a goal line (card + metric, left = the total less what is done), a stage gate
+     (gate), a job's own count (job, or the figure re finds in its metric), or this page's rows (live). */
+  var KEYS = {
+    subjects: [
+      { job: "confirm", w: "common courses with a discipline to confirm", o: "common course with a discipline to confirm", p: "Curate", href: "#coci-lookup/list/seedless", by: "confirm" },
+      { card: "subjects", metric: "courses_held_for_code", w: "courses held until a code is picked", o: "course held until a code is picked", p: "Curate", href: "#commons/subjects/held" }],
+    courses: [
+      { card: "courses", metric: "cards_ready", left: true, w: "common courses to ready", o: "common course to ready", p: "Curate", href: "#coci-lookup/courses", by: "remint" },
+      { card: "courses", metric: "cards_in_doubt", w: "common courses waiting on a person", o: "common course waiting on a person", p: "Curate", href: "#coci-lookup/list/seedless", by: "confirm" },
+      { card: "courses", metric: "cards_blank_description", w: "common courses with no description", o: "common course with no description", p: "Collect", href: "#coci-lookup/courses" }],
+    crs: [
+      { live: function () { return queued("crs", "todo"); }, w: "groups that need a decision", o: "group that needs a decision", p: "Curate", href: "#commons/lists/crs/todo" },
+      { card: "cr", metric: "cr_pairs_open", w: "MAP wordings that differ from ACE’s text or have none", o: "MAP wording that differs from ACE’s text or has none", p: "Curate", href: "#commons/lists/crs" }],
+    exhibits: [
+      { card: "exhibit", metric: "titles_filed", left: true, w: "exhibit titles to completion", o: "exhibit title to completion", p: "Curate", href: "#exhibits/list" },
+      { live: function () { return queued("exhibits", "titles"); }, w: "titles waiting for a common title", o: "title waiting for a common title", p: "Curate", href: "#commons/lists/exhibits/titles", by: "exhibit" },
+      { card: "exhibit", metric: "credentials_no_subject", w: "credentials with no common subject", o: "credential with no common subject", p: "Curate", href: "#exhibits/list/nosubj", by: "nosubj" }],
+    credentials: [
+      { gate: "credentials", left: true, w: "credentials in MAP with no skills from their issuer", o: "credential in MAP with no skills from its issuer", p: "Collect", href: "#commons/lists/skills", by: "skills" },
+      { card: "credentials", metric: "credentials_with_credit", left: true, w: "credentials with no college giving credit yet", o: "credential with no college giving credit yet", p: "Connect", href: "#exhibits/list" }],
+    programs: [
+      { card: "programs", metric: "programs_neither", w: "programs still to collect", o: "program still to collect", p: "Collect", href: "#program-requirements/list", by: "programs" },
+      { card: "colleges", metric: "catalogs_read_in_full", left: true, w: "colleges with programs left to collect", o: "college with programs left to collect", p: "Collect", href: "#collect", by: "topfix" }],
+    slos: [
+      { card: "courses-data", metric: "slo_courses", left: true, w: "courses with no SLOs yet", o: "course with no SLOs yet", p: "Collect", href: "#commons/bar/outlines", by: "catalogdata" }],
+    course_slos: [
+      { card: "courses-data", metric: "slo_courses", left: true, w: "courses with no SLOs yet", o: "course with no SLOs yet", p: "Collect", href: "#commons/bar/outlines", by: "catalogdata" },
+      { card: "courses-data", metric: "objective_courses", left: true, w: "courses with no objectives yet", o: "course with no objectives yet", p: "Collect", href: "#commons/bar/outlines", by: "catalogdata" },
+      { card: "colleges", metric: "outline_sources", left: true, w: "colleges with no course outline source", o: "college with no course outline source", p: "Collect", href: "#collect/outlines-blocked", by: "cor" }],
+    plos: [
+      { job: "catalogdata", re: /Program outcomes ([\d,]+)/, w: "programs with no outcomes yet", o: "program with no outcomes yet", p: "Collect", href: "#commons/bar/catalogs", by: "catalogdata" }],
+    program_plos: [
+      { job: "catalogdata", re: /Program outcomes ([\d,]+)/, w: "programs with no outcomes yet", o: "program with no outcomes yet", p: "Collect", href: "#commons/bar/catalogs", by: "catalogdata" }],
+    skills: [
+      { card: "credentials", metric: "industry_skills", left: true, w: "industry credentials with no skills from their issuer", o: "industry credential with no skills from its issuer", p: "Collect", href: "#commons/lists/credentials", by: "skills" }],
+    offerings: [
+      { live: unmatchedOffers, w: "programs with no credential matched", o: "program with no credential matched", p: "Connect", href: "#commons/lists/offerings" }]
+  };
+  /* The lists a job belongs to: by job where its card is wider or narrower than one list, else by its card. A job with
+     no list here (a source behind a sign-in) shows under All lists only. */
+  var JOB_LISTS = { confirm: ["courses", "subjects"], nosubj: ["exhibits", "subjects"], skills: ["credentials", "skills"], stuck: ["course_slos", "slos"],
+    hunts: ["course_slos", "slos", "programs"], cor: ["course_slos", "slos"], topfix: ["programs"], catalogdata: ["programs", "program_plos", "plos", "course_slos", "slos"], terms: ["courses"] };
+  var CARD_LISTS = { colleges: ["programs"], programs: ["programs"], "courses-data": ["course_slos", "slos"], subjects: ["subjects"], courses: ["courses"], exhibit: ["exhibits"], credentials: ["credentials"], cr: ["crs"] };
+  function jobLists(it) { return JOB_LISTS[it.id] || CARD_LISTS[it.card] || []; }
+
+  function queued(tab, q) {
+    var b = bagFor(tab);
+    return b.ready && !b.error ? { n: b.rows.filter(function (r) { return r.queues && r.queues[q]; }).length } : null;
+  }
+  function unmatchedOffers() {
+    var b = bagFor("offerings");
+    if (!b.ready || b.error) return null;
+    var rows = b.rows.filter(function (r) { return inQueue("offerings", r, "all"); });
+    return { n: rows.filter(function (r) { return !r.credential; }).length, of: rows.length };
+  }
+  function goalLine(card, metric) {
+    var c = ((PRIO.data || {}).card_items || []).filter(function (x) { return x.card === card; })[0];
+    return c && c.lines.filter(function (l) { return l.metric === metric; })[0];
+  }
+  function jobOf(id) { return ((PRIO.data || {}).items || []).filter(function (x) { return x.id === id; })[0]; }
+  /* A key number's figure: { n, done } where n is null when its source is unread, never a zero. */
+  function figureOf(q) {
+    var v = null, m;
+    if (q.live) v = q.live();
+    else if (q.job) {
+      m = jobOf(q.job);
+      if (m && q.re) { m = q.re.exec(m.metric || ""); v = m && { n: Number(m[1].replace(/,/g, "")) }; }
+      /* a job off the list is a job done, once the list is read */
+      else if (PRIO.data && !q.re) v = { n: m ? m.n : 0 };
+    } else if (q.gate) v = (((PRIO.data || {}).order_of_operations || {}).gates || {})[q.gate];
+    else v = goalLine(q.card, q.metric);
+    if (!v || typeof v.n !== "number" || (q.left && typeof v.of !== "number")) return { n: null, done: "" };
+    return q.left ? { n: Math.max(0, v.of - v.n), done: fmt(v.n) + " of " + fmt(v.of) + " done" } : { n: v.n, done: "" };
+  }
+  function keyNumbers(tab) {
+    return (KEYS[tab] || []).map(function (q) {
+      var f = figureOf(q);
+      return { n: f.n, done: f.done, words: f.n === 1 ? q.o : q.w, pillar: q.p, href: q.href, by: q.by || "" };
+    });
+  }
+  function asOfWords() {
+    var t = PRIO.data && new Date(PRIO.data.generated_at);
+    if (!t || isNaN(t)) return "";
+    return "Priority List figures as of " + t.toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) + " PT.";
+  }
+  function loadPriority() {
+    if (!PRIO.asked) PRIO.asked = getJSON(PRIORITY).then(function (j) {
+      if (!j || !Array.isArray(j.items) || !Array.isArray(j.card_items)) throw new Error("shape");
+      PRIO.data = j; PRIO.error = "";
+    }).catch(function () { PRIO.asked = null; PRIO.error = "The Priority List could not be read. Reload the page to try again."; })
+      .then(function () { paintKeys(); });
+    return PRIO.asked;
+  }
+
+  /* The arrangement: this browser's, by list. An unknown list is dropped and a new one joins at the end. */
+  function readLayout() {
+    var j = null;
+    try { j = JSON.parse(localStorage.getItem(LAYOUT_KEY) || "null"); } catch (e) { /* no storage, or damaged: the standard arrangement */ }
+    function known(a) { return (Array.isArray(a) ? a : []).filter(function (k, i, all) { return TABS.indexOf(k) >= 0 && all.indexOf(k) === i; }); }
+    var order = known(j && j.order), hidden = known(j && j.hidden);
+    if (hidden.length >= TABS.length) hidden = [];
+    return { order: order.concat(TABS.filter(function (k) { return order.indexOf(k) < 0; })), hidden: hidden, open: known(j && j.open) };
+  }
+  function layout() { return state.layout || (state.layout = readLayout()); }
+  function keepLayout() {
+    var L = layout();
+    try {
+      if (L.order.join() === TABS.join() && !L.hidden.length && !L.open.length) localStorage.removeItem(LAYOUT_KEY);
+      else localStorage.setItem(LAYOUT_KEY, JSON.stringify(L));
+    } catch (e) { /* it lasts this visit */ }
+  }
+  function shownLists() { var L = layout(); return L.order.filter(function (k) { return L.hidden.indexOf(k) < 0; }); }
+  function toggle(a, k) { var i = a.indexOf(k); if (i < 0) a.push(k); else a.splice(i, 1); }
+  /* paint() draws the page again, so the control just used takes the focus back. */
+  function repaint(sel) {
+    paint();
+    var n = sel && state.host && state.host.querySelector(sel);
+    if (n) n.focus();
+  }
+  function wordBtn(text, on, attrs) {
+    var b = el("button", Object.assign({ type: "button", class: "ccl-word", text: text }, attrs || {}));
+    b.addEventListener("click", on);
+    return b;
+  }
+
+  /* One small size for the figure and its words, nothing else on the card (Sam, 2026-12-24: "smaller font on metrics--
+     keeping all the same size. I want as clea a looks as possible"). What is done, and AI Assist for one list, are in
+     AI Assist and beside the open list's name. */
+  function keyBody(key) {
+    var L = keyNumbers(key), box = el("div", { class: "ccl-keys", id: "ccl-keys-" + key, role: "group", "aria-label": "Key numbers for " + META[key].label });
+    if (!L.length) box.appendChild(el("p", { class: "ccl-kn", text: "No key number is set for this list yet." }));
+    L.forEach(function (q) {
+      box.appendChild(el("p", { class: "ccl-kn" }, [
+        el("a", { class: "ccl-kn-n", href: q.href, text: q.n == null ? "TBA" : fmt(q.n), "aria-label": (q.n == null ? "TBA" : fmt(q.n)) + " " + q.words }),
+        " ", el("span", { text: q.words })]));
+    });
+    return box;
+  }
+  function listCards(tab) {
+    var L = layout(), ul = el("ul", { class: "ccl-tabs", "aria-label": "Canonical lists" });
+    shownLists().forEach(function (key) {
+      var on = key === tab, open = L.open.indexOf(key) >= 0;
+      var b = el("button", { type: "button", class: "ccl-tab", id: "ccl-tab-" + key, "aria-current": on ? "true" : null, "aria-controls": "ccl-panel" });
+      b.appendChild(el("span", { text: META[key].label }));
+      b.appendChild(el("span", { class: "ccl-pill", text: tabCount(key) }));
+      b.addEventListener("click", function () { openList(key); });
+      ul.appendChild(el("li", { class: "ccl-lc", "data-list": key }, [b,
+        wordBtn("Key numbers", function () { toggle(L.open, key); keepLayout(); repaint('[data-keys="' + key + '"]'); },
+          { "data-keys": key, "aria-expanded": open ? "true" : "false", "aria-label": "Key numbers for " + META[key].label }),
+        open ? keyBody(key) : null]));
+    });
+    return ul;
+  }
+  /* The figures alone, when a read lands: no focus moves and no typing is lost. */
+  function paintKeys() {
+    var host = state.host;
+    if (!host || !host.querySelectorAll) return;
+    function swap(old, now) { if (old && old.textContent !== now.textContent && !old.contains(document.activeElement)) old.parentNode.replaceChild(now, old); }
+    layout().open.forEach(function (k) { swap(host.querySelector("#ccl-keys-" + k), keyBody(k)); });
+    if (state.desk === "assist") swap(host.querySelector("#ccl-ai"), assistDesk());
+  }
+  function deskHead(tab) {
+    var L = layout(), all = shownLists().every(function (k) { return L.open.indexOf(k) >= 0; });
+    var ai = el("button", { type: "button", class: "ccl-assist", id: "ccl-ai-open", "aria-expanded": state.desk === "assist" ? "true" : "false", text: "AI Assist" });
+    ai.addEventListener("click", function () { openAssist(""); });
+    return el("div", { class: "ccl-head" }, [el("h2", { id: "ccl-h", text: "Canonical lists" }), el("span", { class: "ccl-head-acts" }, [
+      wordBtn(all ? "Hide key numbers" : "Show key numbers", function () {
+        L.open = all ? [] : TABS.slice(); keepLayout(); repaint("#ccl-keys-all");
+      }, { id: "ccl-keys-all" }),
+      wordBtn("Arrange lists", function () { state.desk = "arrange"; state.deskSaid = ""; repaint("#ccl-desk-h"); }, { id: "ccl-arrange", "aria-expanded": state.desk === "arrange" ? "true" : "false" }), ai]),
+      L.hidden.length ? el("p", { class: "ccl-hid" }, [fmt(L.hidden.length) + (L.hidden.length === 1 ? " list hidden: " : " lists hidden: ") + L.hidden.map(function (k) { return META[k].label; }).join(", ") + ". ",
+        wordBtn("Show all lists", function () { L.hidden = []; keepLayout(); repaint("#ccl-arrange"); })]) : null]);
+  }
+
+  /* AI Assist: the Priority List's open jobs in its order, then each key number above zero that no open job covers. */
+  function assistItems(scope, pillar) {
+    var out = [], unread = 0, seen = {}, jobs = (PRIO.data || {}).items || [];
+    var stages = (((PRIO.data || {}).order_of_operations || {}).stages || []).length;
+    jobs.forEach(function (it) {
+      var on = jobLists(it), o = it.order || {}, r = it.rank || {}, why = [];
+      if ((scope && on.indexOf(scope) < 0) || (pillar && it.pillar !== pillar)) return;
+      if (o.gate_job && !o.gate_met) why.push("It holds up stage " + o.stage + " (" + o.stage_name + ")" + (o.stage < stages ? " and the stages after it." : "."));
+      if (r.unit && r.courses > 0) why.push("It affects about " + fmt(r.courses) + " courses.");
+      out.push({ kind: "job", id: it.id, name: it.name, metric: it.metric, pillar: it.pillar, lists: on, who: it.list === "sam" ? "needs a person" : "COBI is working on it", why: why.join(" "), href: it.to });
+    });
+    layout().order.forEach(function (k) {
+      if (scope && k !== scope) return;
+      keyNumbers(k).forEach(function (q) {
+        if (pillar && q.pillar !== pillar) return;
+        if (q.n == null) { unread++; return; }
+        if (!q.n || (q.by && jobOf(q.by)) || seen[q.words]) return;
+        seen[q.words] = true;
+        out.push({ kind: "number", id: k + ":" + q.words, name: fmt(q.n) + " " + q.words, metric: q.done, pillar: q.pillar, lists: [k], who: "", why: "No job on the Priority List covers this yet.", href: q.href });
+      });
+    });
+    return { items: out, unread: unread };
+  }
+  function listWords(ks) { return ks.map(function (k) { return META[k].label; }).join(", "); }
+  function absolute(h) { return !h ? "" : h.charAt(0) === "#" ? "https://cpl-initiative.github.io/cpl-project-tracker/" + h : h; }
+  function deskPrompt(L) {
+    var A = state.ai, X = assist(), lines = ["AI Assist on the CPL Commons canonical lists, " + (A.scope ? META[A.scope].label : "all lists") + (A.pillar ? ", " + A.pillar + " only" : "") + ": what needs attention next?",
+      "Page: " + absolute("#commons/lists" + (A.scope ? "/" + A.scope : "")), asOfWords(), "Key numbers:"];
+    (A.scope ? [A.scope] : layout().order).forEach(function (k) {
+      var K = keyNumbers(k).filter(function (q) { return !A.pillar || q.pillar === A.pillar; });
+      if (K.length) lines.push("- " + META[k].label + ": " + K.map(function (q) { return (q.n == null ? "TBA" : fmt(q.n)) + " " + q.words + (q.done ? " (" + q.done + ")" : ""); }).join("; "));
+    });
+    lines.push("Open work, in the page's order:");
+    L.items.forEach(function (x, i) { lines.push((i + 1) + ". " + x.name + " [" + [x.pillar, listWords(x.lists), x.who].filter(Boolean).join("; ") + "]" + (x.metric ? ": " + x.metric + "." : "") + (x.why ? " " + x.why : "") + (x.href ? " " + absolute(x.href) : "")); });
+    if (!L.items.length) lines.push("None.");
+    lines.push("Check this order against the figures and the records behind them. Give me the three to do next and why, what can wait, and what COBI can do without me. Say where you disagree with the page's order.",
+      X && X.LIGHTNING || "Go one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.");
+    return lines.filter(Boolean).join("\n");
+  }
+  function openAssist(scope) {
+    state.desk = "assist"; state.ai = { scope: scope, pillar: "", all: false, prompt: false, said: "" };
+    repaint("#ccl-desk-h");
+  }
+  function assistDesk() {
+    var A = state.ai, L = assistItems(A.scope, A.pillar), box = el("div", { id: "ccl-ai" });
+    function choose(id, label, opts, val, on) {
+      var s = el("select", { id: id, "aria-label": label });
+      opts.forEach(function (o) { s.appendChild(el("option", { value: o[0], text: o[1] })); });
+      s.value = val;
+      s.addEventListener("change", function () { on(s.value); A.all = A.prompt = false; A.said = ""; repaint("#" + id); });
+      return el("label", { class: "ccl-ai-pick" }, [el("span", { text: label }), s]);
+    }
+    box.appendChild(el("div", { class: "ccl-ai-picks" }, [
+      choose("ccl-ai-scope", "Look at", [["", "All lists"]].concat(layout().order.map(function (k) { return [k, META[k].label]; })), A.scope, function (v) { A.scope = v; }),
+      choose("ccl-ai-pillar", "Needs", [["", "Any attention"]].concat(PILLARS.map(function (p) { return [p, p]; })), A.pillar, function (v) { A.pillar = v; })]));
+    if (PRIO.error) box.appendChild(el("p", { class: "ccl-err", role: "status", text: PRIO.error }));
+    else if (!PRIO.data) { box.appendChild(el("p", { class: "ccl-src", role: "status", text: "Reading the Priority List…" })); return box; }
+    var shown = A.all ? L.items : L.items.slice(0, 5);
+    box.appendChild(el("p", { class: "ccl-src", role: "status", text: L.items.length ? "Showing " + fmt(shown.length) + " of " + fmt(L.items.length) + ", the most pressing first." : L.unread || PRIO.error ? "Nothing to show from the figures this page could read." : "Nothing is waiting here." }));
+    var ol = el("ol", { id: "ccl-ai-list" });
+    shown.forEach(function (x) {
+      ol.appendChild(el("li", { "data-ai": x.id, "data-kind": x.kind }, [el("div", { class: "ccl-ai-name", text: x.name }),
+        el("div", { class: "ccl-src", text: [x.pillar, A.scope ? "" : listWords(x.lists), x.who].filter(Boolean).join(" · ") }),
+        x.metric ? el("div", { text: x.metric + (/[.)]$/.test(x.metric) ? "" : ".") }) : null, x.why ? el("div", { text: x.why }) : null,
+        x.href ? el("a", { class: "ccl-ai-go", href: x.href, text: x.kind === "job" ? "Open the job" : "Open the list", "aria-label": "Open: " + x.name }) : null]));
+    });
+    box.appendChild(ol);
+    if (L.items.length > shown.length) box.appendChild(wordBtn("Show all " + fmt(L.items.length), function () { A.all = true; repaint("#ccl-desk-h"); }, { id: "ccl-ai-all" }));
+    if (L.unread) box.appendChild(el("p", { class: "ccl-src", text: fmt(L.unread) + (L.unread === 1 ? " key number reads TBA: its source is not read yet." : " key numbers read TBA: their source is not read yet.") }));
+    box.appendChild(el("p", { class: "ccl-src", text: "This order comes from set rules and the figures above. For Claude’s own judgment, copy the prompt and paste it into a Claude chat. " + asOfWords() }));
+    box.appendChild(wordBtn("Copy prompt", function () {
+      A.prompt = true; A.said = "Select the prompt below and copy it.";
+      var t = deskPrompt(L), clip = typeof navigator !== "undefined" && navigator.clipboard;
+      repaint("#ccl-ai-copy");
+      if (clip && clip.writeText) clip.writeText(t).then(function () { A.said = "Copied. Paste it into a Claude chat."; if (state.desk === "assist" && state.ai === A) repaint("#ccl-ai-copy"); }, function () { /* the prompt shows below */ });
+    }, { id: "ccl-ai-copy" }));
+    if (A.prompt) {
+      box.appendChild(el("p", { class: "ccl-src", role: "status", text: A.said }));
+      box.appendChild(el("pre", { class: "ccl-prompt", id: "ccl-ai-prompt", tabindex: "0", role: "region", "aria-label": "The prompt", text: deskPrompt(L) }));
+    }
+    return box;
+  }
+
+  function arrangeDesk() {
+    var L = layout(), box = el("div", { id: "ccl-arr" }), shown = shownLists().length;
+    box.appendChild(el("p", { class: "ccl-src", text: "Move a list, or hide it. This browser remembers your choice; other people see their own. A hidden list’s work still shows in AI Assist." }));
+    function done(sel, said) { state.deskSaid = said; keepLayout(); repaint(sel); }
+    function at(k, to) { return '[data-arr="' + k + ":" + to + '"]:not([disabled])'; }
+    var ol = el("ol", { class: "ccl-arr" });
+    L.order.forEach(function (k, i) {
+      var hid = L.hidden.indexOf(k) >= 0, name = META[k].label;
+      function move(to, verb) {
+        var off = to < 0 || to >= L.order.length || to === i;
+        return wordBtn(verb, function () {
+          L.order.splice(i, 1); L.order.splice(to, 0, k);
+          done(at(k, verb.toLowerCase()) + "," + at(k, verb === "Down" ? "up" : "down"), name + " is now " + (to + 1) + " of " + L.order.length + ".");
+        }, { "data-arr": k + ":" + verb.toLowerCase(), "aria-label": verb + ": " + name, disabled: off ? "" : null });
+      }
+      ol.appendChild(el("li", { "data-arr-list": k }, [el("span", { class: "ccl-arr-n", text: name + (hid ? " (hidden)" : "") }), el("span", { class: "ccl-arr-b" }, [move(0, "Top"), move(i - 1, "Up"), move(i + 1, "Down"),
+        wordBtn(hid ? "Show" : "Hide", function () { toggle(L.hidden, k); done(at(k, "hide"), name + (hid ? " shows again." : " is hidden.")); },
+          { "data-arr": k + ":hide", "aria-label": (hid ? "Show: " : "Hide: ") + name, disabled: !hid && shown === 1 ? "" : null })])]));
+    });
+    box.appendChild(ol);
+    box.appendChild(wordBtn("Use the standard arrangement", function () { L.order = TABS.slice(); L.hidden = []; done("#ccl-arr-reset", "The standard arrangement is back."); }, { id: "ccl-arr-reset" }));
+    box.appendChild(el("p", { class: "ccl-src", role: "status", id: "ccl-arr-said", text: state.deskSaid || "" }));
+    return box;
+  }
+  function closeDesk() { var from = state.desk; state.desk = ""; repaint(from === "arrange" ? "#ccl-arrange" : "#ccl-ai-open"); }
+  function deskPanel() {
+    var ai = state.desk === "assist", aside = el("aside", { class: "ccl-side", id: "ccl-desk", "aria-labelledby": "ccl-desk-h" });
+    aside.style.width = state.widths.side + "px";
+    aside.style.flex = "0 0 " + state.widths.side + "px";
+    aside.appendChild(el("div", { class: "ccl-side-h ccl-desk-top" }, [el("h3", { id: "ccl-desk-h", tabindex: "-1", text: ai ? "What needs attention next" : "Arrange lists" }), wordBtn("Close", closeDesk, { id: "ccl-desk-close" })]));
+    aside.appendChild(el("div", { class: "ccl-side-b" }, [ai ? assistDesk() : arrangeDesk()]));
+    aside.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); closeDesk(); } });
+    return aside;
+  }
+
+  /* The sidebar's width: at least 280px, and 360px of the view is always left beside it. */
+  function clampSide(w) {
+    var room = state.host ? state.host.clientWidth : 0;
+    return Math.max(280, Math.min(760, room ? room - 420 : 760, w));
+  }
+  function sideGripEl() {
+    var sideGrip = el("div", { class: "ccl-sidegrip", role: "separator", "aria-orientation": "vertical", "aria-label": "Resize sidebar", tabindex: "0", title: "Drag to resize sidebar",
+      "aria-valuemin": "280", "aria-valuemax": "760", "aria-valuenow": String(Math.round(state.widths.side)) });
+    sideGrip.appendChild(el("i"));
+    var sideDrag = null;
+    sideGrip.addEventListener("pointerdown", function (e) {
+      sideDrag = { x: e.clientX, w: state.widths.side };
+      if (sideGrip.setPointerCapture) try { sideGrip.setPointerCapture(e.pointerId); } catch (err) { /* optional */ }
+      e.preventDefault();
+    });
+    sideGrip.addEventListener("pointermove", function (e) {
+      if (!sideDrag) return;
+      state.widths.side = clampSide(sideDrag.w - (e.clientX - sideDrag.x));
+      var aside = state.host.querySelector(".ccl-side");
+      if (aside) { aside.style.width = state.widths.side + "px"; aside.style.flex = "0 0 " + state.widths.side + "px"; }
+    });
+    sideGrip.addEventListener("pointerup", function () { sideDrag = null; });
+    sideGrip.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") state.widths.side = clampSide(state.widths.side + 24);
+      if (e.key === "ArrowRight") state.widths.side = clampSide(state.widths.side - 24);
+      paint();
+    });
+    return sideGrip;
+  }
+  function openList(key) {
+    if (state.desk === "assist" && state.ai.scope) state.ai = { scope: key, pillar: state.ai.pillar, all: false, prompt: false, said: "" };   /* AI Assist follows the list */
+    state.tab = key;
+    state.query = state.words = "";
+    state.statusFilter = "all";
+    state.queueFilter = "all";
+    state.college = "all";
+    state.subject = "all";
+    state.visible = PAGE;
+    state.curateOpen = false;
+    state.editing = null;
+    if (state.sortCol === "subject" && !SUBJECT_COL[key]) state.sortCol = null;
+    if (META[key].readOnly ? /^(proposed|status)$/.test(state.sortCol) : /^(taught|credential|sure)$/.test(state.sortCol)) state.sortCol = null;
+    setHash(key);
+    if (!bagFor(key).ready) loadTab(key, false).then(paint);
+    else paint();
+    var b = state.host && state.host.querySelector("#ccl-tab-" + key);
+    if (b) b.focus();
+  }
+
   function paint() {
     var host = state.host;
     if (!host) return;
@@ -2110,35 +2499,15 @@
     var meta = META[tab];
     var bag = bagFor(tab);
     root.appendChild(el("p", { class: "ccl-back" }, [el("a", { href: "#commons", class: "ccl-word", text: "Back to CPL Commons" })]));
-    root.appendChild(el("h2", { id: "ccl-h", text: "Canonical lists" }));
-    var tabs = el("div", { class: "ccl-tabs", role: "tablist", "aria-label": "Canonical lists" });
-    TABS.forEach(function (key) {
-      var on = key === tab;
-      var b = el("button", { type: "button", class: "ccl-tab", role: "tab", id: "ccl-tab-" + key, "aria-selected": on ? "true" : "false", "aria-controls": "ccl-panel" });
-      b.appendChild(el("span", { text: META[key].label }));
-      b.appendChild(el("span", { class: "ccl-pill", text: tabCount(key) }));
-      b.addEventListener("click", function () {
-        state.tab = key;
-        state.query = state.words = "";
-        state.statusFilter = "all";
-        state.queueFilter = "all";
-        state.college = "all";
-        state.subject = "all";
-        state.visible = PAGE;
-        state.curateOpen = false;
-        state.editing = null;
-        if (state.sortCol === "subject" && !SUBJECT_COL[key]) state.sortCol = null;
-        if (META[key].readOnly ? /^(proposed|status)$/.test(state.sortCol) : /^(taught|credential|sure)$/.test(state.sortCol)) state.sortCol = null;
-        setHash(key);
-        if (!bagFor(key).ready) loadTab(key, false).then(paint);
-        else paint();
-      });
-      tabs.appendChild(b);
-    });
-    root.appendChild(tabs);
-    var panel = el("div", { id: "ccl-panel", role: "tabpanel", "aria-labelledby": "ccl-tab-" + tab });
-    root.appendChild(panel);
-    panel.appendChild(el("h3", { text: meta.label }));
+    root.appendChild(deskHead(tab));
+    var frame = el("div", { class: "ccl-frame" }), main = el("div", { class: "ccl-main" });
+    root.appendChild(frame);
+    frame.appendChild(main);
+    main.appendChild(listCards(tab));
+    var panel = el("div", { id: "ccl-panel", role: "region", "aria-labelledby": "ccl-panel-h" });
+    main.appendChild(panel);
+    panel.appendChild(el("div", { class: "ccl-panel-top" }, [el("h3", { id: "ccl-panel-h", text: meta.label }),
+      wordBtn("AI Assist for this list", function () { openAssist(tab); }, { "data-assist": tab })]));
     var cap = el("p", { class: "ccl-cap" });
     cap.appendChild(glossaryNode(meta.caption));
     panel.appendChild(cap);
@@ -2205,8 +2574,8 @@
       });
     }
     var queue = uncurated(SERVER[tab] ? bag.rows : rowsAll);
-    var cur = el("button", { type: "button", class: "ccl-curate", text: state.curateOpen ? "Close Curate" : ("Curate (" + queue.length + ")") });
-    cur.addEventListener("click", function () { state.curateOpen = !state.curateOpen; paint(); });
+    var cur = el("button", { type: "button", class: "ccl-curate", text: state.curateOpen && !state.desk ? "Close Curate" : ("Curate (" + queue.length + ")") });
+    cur.addEventListener("click", function () { state.curateOpen = !(state.curateOpen && !state.desk); state.desk = ""; paint(); });
     if (!meta.readOnly) tools.appendChild(cur);
     panel.appendChild(tools);
     if (qrow) panel.appendChild(qrow);
@@ -2359,29 +2728,14 @@
     if (!shown.length && bag.ready) scroller.appendChild(el("p", { class: "ccl-cap", text: "No row in this read matches." }));
     split.appendChild(scroller);
 
-    var sideGrip = el("div", { class: "ccl-sidegrip", role: "separator", "aria-orientation": "vertical", "aria-label": "Resize sidebar", tabindex: "0", title: "Drag to resize sidebar",
-      "aria-valuemin": "280", "aria-valuemax": "760", "aria-valuenow": String(Math.round(state.widths.side)) });
-    sideGrip.appendChild(el("i"));
-    var sideDrag = null;
-    sideGrip.addEventListener("pointerdown", function (e) {
-      sideDrag = { x: e.clientX, w: state.widths.side };
-      if (sideGrip.setPointerCapture) try { sideGrip.setPointerCapture(e.pointerId); } catch (err) { /* optional */ }
-      e.preventDefault();
-    });
-    sideGrip.addEventListener("pointermove", function (e) {
-      if (!sideDrag) return;
-      state.widths.side = Math.max(280, Math.min(760, sideDrag.w - (e.clientX - sideDrag.x)));
-      var aside = host.querySelector(".ccl-side");
-      if (aside) { aside.style.width = state.widths.side + "px"; aside.style.flex = "0 0 " + state.widths.side + "px"; }
-    });
-    sideGrip.addEventListener("pointerup", function () { sideDrag = null; });
-    sideGrip.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowLeft") state.widths.side = Math.max(280, Math.min(760, state.widths.side + 24));
-      if (e.key === "ArrowRight") state.widths.side = Math.max(280, Math.min(760, state.widths.side - 24));
-      paint();
-    });
-    split.appendChild(sideGrip);
-    split.appendChild(sidebar(tab, meta, shown, queue));
+    /* AI Assist and Arrange lists take the sidebar's place beside the whole page; one sidebar at a time. */
+    if (state.desk) {
+      frame.appendChild(sideGripEl());
+      frame.appendChild(deskPanel());
+    } else {
+      split.appendChild(sideGripEl());
+      split.appendChild(sidebar(tab, meta, shown, queue));
+    }
     panel.appendChild(split);
 
     panel.appendChild(el("h3", { text: "COBI Collections (current status)" }));
@@ -2424,6 +2778,7 @@
   function pick(row) {
     state.picked[state.tab] = rowKey(state.tab, row);
     state.curateOpen = false;
+    state.desk = "";   /* the row's Details take the sidebar */
     ensureCourseNarrative(row);
     paint();
   }
@@ -3147,7 +3502,7 @@
     state.host = root;
     root.removeAttribute("style");   // the "Loading" placeholder's own look: a dashed frame and centered text
     state.noted = opts && opts.noted;
-    var parts = (tab || "subjects").split("/"), next = parts[0], words = parts.slice(1).join("/");
+    var parts = (tab || shownLists()[0]).split("/"), next = parts[0], words = parts.slice(1).join("/");
     if (TABS.indexOf(next) < 0) { next = "subjects"; words = ""; }
     var queueWord = queueIs(next, words) ? words : "";
     if (queueWord) words = "";
@@ -3176,6 +3531,7 @@
       root.appendChild(gate);
       return Promise.resolve(null);
     }
+    loadPriority();
     if (FILTERS[state.tab] && !state.colleges) loadColleges().then(function () { if (state.host) paint(); });
     if (!state.subjCodes && FILTERS[state.tab]) loadSubjects().catch(function () { return null; });
     var bag = bagFor(state.tab);
@@ -3201,6 +3557,10 @@
     cleanDetail: cleanDetail,
     parseCourseIndex: parseCourseIndex,
     commonSubject: commonSubject,
+    KEYS: KEYS,
+    keyNumbers: keyNumbers,
+    assistItems: assistItems,
+    LAYOUT_KEY: LAYOUT_KEY,
     TABS: TABS
   };
 })();
