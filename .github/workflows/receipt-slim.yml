@@ -97,6 +97,8 @@ jobs:
           if [ -n "$bad" ]; then echo "::error::unexpected staged changes:"; echo "$bad" | head -20; exit 1; fi
           if git diff --cached --quiet; then echo "nothing moved"; exit 0; fi
           echo "staged: $(git diff --cached --name-status | grep -c '^D') removals, $(git diff --cached --name-status | grep -c '^A') index entries" | tee -a "$GITHUB_STEP_SUMMARY"
+          # A move may not take away a path the data dictionary names: on 2026-12-24 one did, and main went red.
+          python3 kb/_build_commons_data_status.py --evidence || { echo "::error::update docs/reference/data_dictionary.md first; nothing was pushed"; exit 1; }
           git commit -q -m "Receipt slim: applied records, row audit reports and dated run output to cpl-receipts (run $GITHUB_RUN_ID)"
           RECEIPT_GATE_BASE=HEAD~1 python3 tests/receipt_move_gate_test.py | tail -3
           python3 kb/_receipt_store.py check | tail -1
