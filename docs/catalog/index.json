@@ -17760,11 +17760,12 @@
      "status": "internal",
      "tags": [
       "reference",
-      "roadmap-lane"
+      "roadmap-lane",
+      "repo-split"
      ],
      "title": "Public/private repo split \u2014 lane state",
      "type": null,
-     "updated": "2026-08-28"
+     "updated": "2026-12-24"
     },
     {
      "created": "2026-11-18",
