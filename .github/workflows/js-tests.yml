@@ -465,6 +465,11 @@ jobs:
       - name: Every-PR merge rule doctrine
         if: matrix.shard == 1
         run: python3 tests/every_pr_merge_rule_test.py
+      # The frozen project notes sit under today's project numbers, so the July renumbering cannot show one project's
+      # notes on another's card (S875). Pure stdlib.
+      - name: Project note history follows the renumbering
+        if: matrix.shard == 1
+        run: python3 tests/project_note_history_test.py
       # CPL Analytics, student first (t7, S793): the generator side of the student columns and the Path to 2030 chart
       # block. Both import excel_to_dashboard, so they run here after the openpyxl install, never in the suite job.
       - name: CPL Analytics t7 generator checks
