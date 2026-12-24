@@ -21,11 +21,14 @@ closed:** this lane as it stood before the sweep, in [`roadmap_archive_11`](../.
 
 ## Status
 
-- ✅ **Nine of the ten planned rules run every day.** The current counts are `stats.tag_counts` in
+- ✅ **Nine rules run every day.** The current counts are `stats.tag_counts` in
   [`kb/row_audit/latest.json`](../../../kb/row_audit/latest.json); read them there, since a count written here goes stale.
 - ✅ **The mis-mint the lane was built around is nearly gone:** `subject_collision_signal` read 7,203 before the re-mint and 88 on
   2026-12-24.
-- **Not built:** `cluster_title_drift`. It was put last because it would find little until more clusters exist.
+- ✅ **The tenth rule, `cluster_title_drift`, is closed without being built (Sky 875, 2026-12-24).** It would tag a course whose title
+  shares no word with most of its members' titles. Of 7,995 courses with three or more members, 28 fail that test. Ten are C-ID or
+  CCN courses, whose titles are the state's, and six are ESL or work experience, which hold many titles on purpose. Twelve are left,
+  too few for a daily rule. *Next* lists them, with nineteen near misses.
 
 ## The nine rules
 
@@ -52,5 +55,15 @@ closed:** this lane as it stood before the sweep, in [`roadmap_archive_11`](../.
 
 ## Next
 
-1. **`cluster_title_drift`:** measure what it would find on today's data before building it. If it finds little, close it here and
-   say so.
+1. **Read 31 common courses whose members look mixed,** and split or re-home what is wrong. In each, at least a quarter of the
+   members share no word with the course title. Two examples: COMP M1016 (*Advanced Data Structures &
+   Algorithms in Python*) holds *Advanced Java Programming* courses, and DENT M1094 (*Contemporary Dental Materials*) holds
+   *Periodontics*. The splits go through the re-mint playbook (Rule 7).
+   - Most members differ (12): KINE M1048, KINE M1669, INDT M1152, REAL M1021, MUSI M1477, BSOT M1257, COMP M1016, AGAS M1012,
+     CRIM M1072, CRIM M1371, DENT M1094, NRSR M1289.
+   - A quarter to a half differ (19): ATHL M1263, FLTA M1003, FTVE M1054, IDST M1096, MACH M1050, CRIM M1093, INDT M1090,
+     KINE M1504, COUN M1027, ENGL M1175, INDT M1126, FASH M1012, AUTO M1259, AUTO M1319, ELEC M9063, FASH M1124, INDT M1123,
+     KINE M1099, FIRE M1085.
+2. **How it was measured:** `unified_courses_index.js` against `unified_courses_members.js`; two titles agree when a word longer than
+   two letters matches on its first four letters, after dropping words such as *introduction* and *advanced*. An abbreviated title can
+   read as a mismatch, so each is a lead for a person.

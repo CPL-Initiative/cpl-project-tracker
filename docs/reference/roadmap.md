@@ -15,7 +15,7 @@ file). The rules in full: [`lanes/README.md`](lanes/README.md).
 
 | Phase | What | Status |
 |---|---|---|
-| 1c | More audit rules in `kb/_row_audit.py` — **9 of 10 landed**; `cluster_title_drift` still queued. | in progress — [lane state](lanes/audit-rules.md) |
+| 1c | More audit rules in `kb/_row_audit.py` — nine run daily; the tenth was measured and closed. | open work: 31 mixed courses to read — [lane state](lanes/audit-rules.md) |
 | **Excel→Supabase Phase 2-4** | Retire the master `.xlsx`; Supabase is the record. | 🔨 in progress · open work — [lane state](lanes/excel-to-supabase.md) |
 | **NC / Learning Partners** | Noncredit, not-for-credit, adult-school, ROP, HS-Cx and apprenticeship CPL: the six modes and the COBI register tab. | ✅ live · open work — [lane state](lanes/nc-learning-partners.md) |
 | **MAP Users / student contact** | Every college landing page routes a student's CPL request to a real person. MAP routes on `primary_contact_email`. | ✅ live · open work — [lane state](lanes/map-users-student-contact.md) |

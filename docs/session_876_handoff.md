@@ -22,7 +22,7 @@ kb-status: internal
 
 ## Next
 1. Finish the `ess-25-82-tab` sweep as above. **Phase 3 stays held until Sam signs off.**
-2. `audit-rules`: measure what `cluster_title_drift` would find.
+2. `audit-rules`: read the 31 mixed courses listed in its *Next*. (The tenth rule was measured and closed, not built.)
 3. The rest of the queue in `session_875_handoff`.
 
 ## Asked of Sam, unanswered
