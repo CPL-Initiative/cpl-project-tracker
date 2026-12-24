@@ -47,13 +47,18 @@ Spend: not available.
   off on, and learning partners inside Credentials).
 - **The debut look is live** (#5393, merged 17:43Z). **NEXT:** Sam's look at the page, signed in: do Programs, Course SLOs and
   the two PLO lists show their counts? A session cannot reach the live data.
-- **Adult Ed on the Public Library:** Sam listed it Dec 9; the check took it off Dec 21 and a fault kept it off. #5395 fixes
-  that. **NEXT:** read `public_listed` for `adult-ed-cpl-starting-points` after the first `library-publish.yml` run past its merge.
+- **Adult Ed is back on the Public Library** (#5395; listed 17:53Z, library-publish run 51638361024). Its record still carries
+  the first title; the longer one is Sam's to set on the card.
 - **Asked of Sam, open:** whether the student permissions are signed for all 38 public stories, so they can be marked Agreed.
 - **Memory sweep, one workstream per pull request.** Done: **My CPL Stories** (lane = the one note; the lessons doc closed
   with a banner; the old lane verbatim in `roadmap_archive_11`; answered or replaced `cpl_memory` rows marked superseded).
   **Noncredit** (the same shape).
-  Next: the rest of the table in item 2, smallest first.
+  Both merged (#5394, #5396). **Next: Repo size,
+  on `claude/memory-sweep-repo-size-s873`, not yet read;** then the rest of the table in item 2, smallest first.
+  The shape: read the lane, its lessons and its proposed `cpl_memory` rows; check each open item live; move the old lane
+  word for word to `roadmap_archive_11` with its links re-pointed; write the lane as the one note (status, how it works,
+  rulings, what we learned, next); close the lessons doc with a banner; supersede only rows a later row answers, and log each.
+  One branch at a time, cut from main after the last one merges: stacking the second on the first left merge conflicts.
 
 ## What shipped
 - **#5387, open, low-risk:** the three tools above on `#commons/lists`. State: [`commons`](reference/lanes/commons.md),
