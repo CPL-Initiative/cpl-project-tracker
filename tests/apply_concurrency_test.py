@@ -63,7 +63,7 @@ GROUP = "daily-dashboard"
 MEMBERS = {
     "cer-decision-apply.yml", "cred-rename-apply.yml", "credential-family-apply.yml", "daily-dashboard.yml",
     "esl-sheet-apply.yml", "library-publish.yml", "overmerge-apply.yml",
-    "phase-1e-apply.yml", "projects-seed-apply.yml", "workplan-goals-seed-apply.yml",
+    "phase-1e-apply.yml",
     # S695 (#3476 items 1 and 2): the one-time move of the applied records and row audit reports commits to main.
     "receipt-slim.yml",
     # S774 (#4187): the repo-size Part 5 history rewrite pushes main, so it queues behind every other main writer.
