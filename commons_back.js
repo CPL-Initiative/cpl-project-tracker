@@ -102,7 +102,8 @@
     ".cpl-back-needs a:focus-visible { outline:2px solid var(--seal-blue); outline-offset:2px; border-radius:2px; }",
     "#tab-commons .cpl-back-needs a { color:var(--cmn-link); }",
     "#tab-commons .cpl-back-needs a:focus-visible { outline-color:var(--cmn-accent); }",
-    "@media (max-width: 560px) { .cpl-back-needs { padding:12px 16px 0; } }"
+    /* below 900px the menu button sits at the top left, over whatever scrolls under it */
+    "@media (max-width: 900px) { .cpl-back-needs { padding:12px 16px 0 60px; } }"
   ].join("\n");
   function ensureBackCss() {
     if (document.getElementById("cpl-back-needs-css")) return;
