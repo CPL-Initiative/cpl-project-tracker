@@ -910,7 +910,8 @@ def reparsed_split(rows: list[dict], live: dict[tuple, dict[str, int]]) -> tuple
     return post, held
 
 
-OTHER_SELECT = "course_outcomes?select=id,college,course_code,kind,fingerprint,read_run,loaded_at&order=id&college=in.(%s)"
+OTHER_SELECT = ("course_outcomes?select=id,college,course_code,kind,source_url,fingerprint,read_run,loaded_at"
+                "&order=id&college=in.(%s)")
 
 
 def live_courses(rows: list[dict], key: str, get=None) -> dict[tuple, list[dict]]:
@@ -928,7 +929,7 @@ def live_courses(rows: list[dict], key: str, get=None) -> dict[tuple, list[dict]
             for x in page:
                 live.setdefault((x.get("college"), x.get("course_code"), x.get("kind") or "slo"), []).append(
                     {"id": x.get("id"), "read_run": str(x.get("read_run")), "fingerprint": x["fingerprint"],
-                     "loaded_at": x.get("loaded_at")})
+                     "source_url": x.get("source_url"), "loaded_at": x.get("loaded_at")})
             if len(page) < LIVE_PAGE:
                 break
             start += LIVE_PAGE
@@ -949,13 +950,21 @@ def other_read_split(rows: list[dict], live: dict[tuple, list[dict]],
 
     HELD is the other direction: the live row comes from a read newer than this block's read, so posting would put
     the older read's text on top of it. The live row's date is its read's filed date when this host files that read,
-    else its loaded_at. A date that cannot be read holds nothing: the block posts and is named."""
+    else its loaded_at. A date that cannot be read holds nothing: the block posts and is named.
+
+    A block whose text is already live at its own address, from any read, is left out of both lists: the load
+    function keeps the live row, so nothing is posted beside anything."""
     post, held, named = [], [], []
     for r in rows:
         there = live.get((r["college"], r["course_code"], r.get("kind") or "slo")) or []
         run = str(r["read_run"])
-        if not there or any(x["read_run"] == run and x["fingerprint"] == r["fingerprint"] for x in there):
-            post.append(r)  # nothing live for the course, or this block is live already (the function keeps it)
+        if not there or any(x["fingerprint"] == r["fingerprint"]
+                            and (x["read_run"] == run or x.get("source_url") == r["source_url"]) for x in there):
+            # Nothing live for the course, or this block is live already: from this read, or from another read at
+            # the same address with the same text. The table's key is (college, course, address, kind,
+            # fingerprint), so the function keeps the live row and inserts nothing; such a block is neither named
+            # nor held (Coastline, load 51554374572: 522 named where 16 were inserted beside an older row).
+            post.append(r)
             continue
         others = [x for x in there if x["read_run"] != run]
         if not others:

@@ -855,7 +855,8 @@ def _there(*pairs):
     live = {}
     for r, i, at in pairs:
         live.setdefault((r["college"], r["course_code"], r["kind"]), []).append(
-            {"id": i, "read_run": str(r["read_run"]), "fingerprint": r["fingerprint"], "loaded_at": at})
+            {"id": i, "read_run": str(r["read_run"]), "fingerprint": r["fingerprint"],
+             "source_url": r.get("source_url"), "loaded_at": at})
     return live
 
 
@@ -904,6 +905,29 @@ def _():
     unknown = dict(newer, read_run="777")
     post, held, named = load.other_read_split([b], _there((unknown, 6, None)), DATES)
     assert post == [b] and held == [] and len(named) == 1, (held, named)
+
+
+@check("a block another read already holds at the same address with the same text is neither named nor held "
+       "(Coastline, load 51554374572: 522 named, 16 inserted beside)")
+def _():
+    cc = "Coastline Community College"
+    oct_same = _row("ACCT C100", ("One.", "Two."), run="41399075269", college=cc)
+    nov_same = dict(oct_same, read_run="44251936045")                  # the same text at the same address
+    oct_old = _row("BIOL C283", ("An older list.",), run="41399075269", college=cc)
+    nov_new = _row("BIOL C283", ("The new list.",), run="44251936045", college=cc)
+    live = _there((oct_same, 6929, "2026-10-14T12:00:00+00:00"), (oct_old, 6974, "2026-10-14T12:00:00+00:00"))
+    post, held, named = load.other_read_split([nov_same, nov_new], live, DATES)
+    assert post == [nov_same, nov_new] and held == [], (post, held)
+    assert [n["course_code"] for n in named] == ["BIOL C283"] and named[0]["live_ids"] == [6974], named
+    # the other direction: an older read's block whose text a newer read holds at the same address is not held
+    dec_same = dict(oct_same, read_run="51525361657")
+    post, held, named = load.other_read_split([nov_same], _there((dec_same, 9, "2026-12-24T06:36:47+00:00")), DATES)
+    assert post == [nov_same] and held == [] and named == [], (held, named)
+    # the same text at another address is a block the function would insert: it is still named
+    moved = dict(oct_same, source_url=oct_same["source_url"] + "moved/")
+    post, held, named = load.other_read_split([nov_same], _there((moved, 6929, "2026-10-14T12:00:00+00:00")), DATES)
+    assert post == [nov_same] and len(named) == 1 and named[0]["live_ids"] == [6929], named
+    assert "source_url" in load.OTHER_SELECT, "the live read by college must carry the address"
 
 
 @check("the live read by college takes every page, quotes the college and stops on an answer that is not rows")
