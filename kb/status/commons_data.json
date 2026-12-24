@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "written_at": "2026-12-24T19:47:25Z",
+  "written_at": "2026-12-24T20:17:26Z",
   "sources": {
     "universe": "kb/college_identity/2026-11-10/crosswalk.json",
     "harvest": "kb/program_requirements_college/<slug>/",
@@ -24187,20 +24187,17 @@
         "group": "Connected",
         "stage": "Connected",
         "owner": "The Centers of Excellence for Labor Market Research (COE, coeccc.net), funded by the CCCCO; the underlying data comes from Lightcast, BLS and EDD, and CO MIS supply.",
-        "procedure_today": "The COE \"Lookup: Occupational Demand\" export, supplied by the team, in `kb/reference/coe_occupation_demand_2024_2029.json`; `kb/_build_regional_cpl_opportunity.py` writes `kb/regional_cpl_out/2026-09-30-*/crosswalk.json`.",
+        "procedure_today": "The COE \"Lookup: Occupational Demand\" export, supplied by the team, in `kb/reference/coe_occupation_demand_2024_2029.json`; `kb/_build_regional_cpl_opportunity.py` writes a dated crosswalk for each region. The dated crosswalks, those of September 30, 2026 among them, moved to the private bucket `cpl-receipts` on December 24, 2026.",
         "planned_improvement": "Refresh to 2025-2030; add COE supply by TOP; use COE's TOP-CIP-SOC crosswalk; per-college matches reviewed by a person.",
         "link": "docs/reference/data_dictionary.md#coe-labor-market-data",
         "evidence": [
           "kb/reference/coe_occupation_demand_2024_2029.json",
           "kb/_build_regional_cpl_opportunity.py",
-          "kb/regional_cpl_out/",
           "kb/reference/swp_region_roster.json"
         ],
         "evidence_cited": [],
         "repo_verifiable": true,
-        "evidence_missing": [
-          "kb/regional_cpl_out/"
-        ],
+        "evidence_missing": [],
         "unverified_claims": 1
       },
       {
