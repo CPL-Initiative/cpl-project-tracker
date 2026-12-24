@@ -125,6 +125,23 @@ async function settle() { for (let i = 0; i < 40; i++) await new Promise((r) => 
   const z = mount({ [KEY]: '{"order":"x","hidden":["nope"],"open":7}' }, null); await z.go();
   check("(R) a damaged arrangement reads as none", order(z).join() === z.L.TABS.join());
 
+  /* the card box, the resize handles and the one way back (Sam, 2026-12-24) */
+  const w = mount({}, FIX); await w.go("subjects");
+  const box = (k) => w.$('.ccl-lc[data-list="' + k + '"]');
+  w.click('[data-keys="exhibits"]');
+  check("(B) the key numbers sit inside the card's own box, and only an open card stretches", box("exhibits").contains(w.$("#ccl-keys-exhibits")) && box("exhibits").hasAttribute("data-open") && !box("courses").hasAttribute("data-open") && !w.$(".ccl-even"));
+  w.click('[data-keys="ppm"]');
+  check("(B) two open cards share one height", !!w.$(".ccl-tabs.ccl-even"));
+  check("(B) every column of the bottom table has a handle", w.$$(".ccl-sum thead th").length === 4 && w.$$(".ccl-sum thead th").every((h) => !!h.querySelector(".ccl-grip")));
+  const D = w.$("#ccl-panel").ownerDocument, W = D.defaultView;
+  const ev = (t, n, x) => t.dispatchEvent(new W.MouseEvent(n, { bubbles: true, cancelable: true, clientX: x }));
+  const at = () => +w.$('[data-grip="sum1"]').getAttribute("aria-valuenow");
+  ev(w.$('[data-grip="sum1"]'), "pointerdown", 100); ev(D, "pointermove", 110); ev(D, "pointermove", 160); ev(D, "pointerup", 160); ev(D, "pointermove", 300);
+  check("(B) a drag holds through every repaint and ends on release", at() === 260, at());
+  w.$('[data-grip="sum1"]').dispatchEvent(new W.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+  check("(B) an arrow key resizes and keeps the focus on the handle", at() === 236 && D.activeElement === w.$('[data-grip="sum1"]'), at());
+  check("(B) the page adds no second way back", !w.$(".ccl-back"));
+
   /* a failed read */
   z.click("#ccl-ai-open");
   check("(A) a failed read says so, never that nothing waits", /could not be read/.test(txt(z.$("#ccl-ai"))) && !/Nothing is waiting/.test(txt(z.$("#ccl-ai"))));

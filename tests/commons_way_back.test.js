@@ -65,7 +65,7 @@ function withHunt() { const d = JSON.parse(JSON.stringify(FILES["kb/status/commo
 
 (async function () {
   // ── (9) the way back ──
-  for (const hash of ["#collect", "#collect/outlines-blocked", "#collect/catalogs_stuck", "#commons/details/decisions", "#commons/subjects", "#commons/subjects/held"]) {
+  for (const hash of ["#collect", "#collect/outlines-blocked", "#collect/catalogs_stuck", "#commons/details/decisions", "#commons/subjects", "#commons/subjects/held", "#commons/lists/subjects"]) {
     const x = load(hash);
     await x.M.boot(); await settle();
     const l = back(x, "commons");

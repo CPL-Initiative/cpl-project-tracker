@@ -1877,8 +1877,8 @@
     var css = [
       ".ccl{font-family:'Source Sans 3',var(--cmn-sans),sans-serif;color:var(--cmn-ink);background:linear-gradient(180deg,var(--cmn-surface) 0%,var(--cmn-page) 35%,var(--cmn-head-bg) 100%);border-radius:12px;padding:16px clamp(10px,2vw,24px) 24px;}",
       ".ccl h2,.ccl h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--seal-blue-text);}",
-      ".ccl-back{margin:0 0 8px;}",
       ".ccl-tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;border-bottom:1px solid var(--cmn-line);padding:0 0 10px;margin:0 0 12px;list-style:none;align-items:start;}",
+      ".ccl-tabs.ccl-even{grid-auto-rows:1fr;}",
       ".ccl-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin:0 0 10px;}",
       ".ccl-head h2{margin:0;}",
       ".ccl-head-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;}",
@@ -1887,10 +1887,12 @@
       ".ccl-panel-top h3{margin-bottom:4px;}",
       ".ccl-frame{display:flex;align-items:flex-start;}",
       ".ccl-main{flex:1 1 0%;min-width:0;container-type:inline-size;}",
-      ".ccl-lc{min-width:0;margin:0;}",
-      ".ccl-lc .ccl-tab{width:100%;}",
-      ".ccl-lc>.ccl-word{font-size:12px;}",
-      ".ccl-keys{padding:0 2px;margin:0 0 6px;}",
+      ".ccl-lc{min-width:0;margin:0;box-sizing:border-box;border:1px solid var(--cmn-line);border-radius:6px;background:var(--cmn-surface);}",
+      ".ccl-lc[data-open]{align-self:stretch;}",
+      ".ccl-lc:has(>[aria-current=true]){border-color:var(--seal-blue);}",
+      ".ccl-lc .ccl-tab{width:100%;border:0;border-radius:5px 5px 0 0;}",
+      ".ccl-lc>.ccl-word{font-size:12px;margin:2px 7px;}",
+      ".ccl-keys{padding:2px 10px 6px;}",
       ".ccl-kn{margin:0 0 4px;font-size:12px;line-height:16px;}",
       "a.ccl-kn-n+span{padding-top:4px;}",
       ".ccl-kn:has(a){display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 4px;align-items:start;}",
@@ -1967,7 +1969,7 @@
       ".ccl-assist:hover{text-decoration:underline;text-underline-offset:3px;box-shadow:0 0 0 2px var(--cmn-surface),0 0 0 4px var(--seal-blue-text);}",
       ".ccl .ccl-assist:focus-visible{outline:3px solid var(--seal-blue-text);outline-offset:3px;}",
       ".ccl-sumwrap{overflow-x:auto;max-width:100%;}",
-      ".ccl-sum{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;}",
+      ".ccl-sum{width:100%;min-width:480px;table-layout:fixed;overflow-wrap:anywhere;border-collapse:collapse;font-size:13px;margin-top:8px;}",
       ".ccl-sum th,.ccl-sum td{border-bottom:1px solid var(--cmn-line);padding:6px 8px;text-align:left;vertical-align:top;}",
       ".ccl-sum th{font-weight:600;}",
       ".ccl-err{color:var(--cmn-ink);background:var(--cmn-ask-bg);padding:8px 10px;border-radius:6px;}",
@@ -2107,31 +2109,36 @@
     return c;
   }
 
-  function grip(col) {
-    var g = el("span", { class: "ccl-grip", role: "separator", "aria-orientation": "vertical", "aria-label": "Resize the " + col + " column", tabindex: "0", title: "Drag to resize",
-      "aria-valuemin": String(COL_MIN), "aria-valuemax": String(COL_MAX), "aria-valuenow": String(Math.round(state.widths[col] != null ? state.widths[col] : (col === "item" ? 360 : col === "subject" ? 160 : 280))) });
+  function gripWidth(col) { return { item: 360, subject: 160, status: 120, sure: 120 }[col] || (/^sum/.test(col) ? 200 : 280); }
+  function grip(col, label) {
+    var g = el("span", { class: "ccl-grip", "data-grip": col, role: "separator", "aria-orientation": "vertical", "aria-label": "Resize the " + (label || col) + " column", tabindex: "0", title: "Drag to resize",
+      "aria-valuemin": String(COL_MIN), "aria-valuemax": String(COL_MAX), "aria-valuenow": String(Math.round(state.widths[col] != null ? state.widths[col] : gripWidth(col))) });
     function width() {
       if (state.widths[col] != null) return state.widths[col];
       var cell = g.closest ? g.closest("th") : null;
       if (cell && cell.offsetWidth) return cell.offsetWidth;
-      return col === "item" ? 360 : col === "subject" ? 160 : 280;
+      return gripWidth(col);
     }
     function set(w) {
       // Sam, 2026-12-19: a column resizes to any width, down to a sliver.
       state.widths[col] = Math.max(COL_MIN, Math.min(w, COL_MAX));
       paint();
     }
-    var drag = null;
+    /* A paint replaces this handle, so the page holds the drag, and the new handle takes the focus back. */
     g.addEventListener("pointerdown", function (e) {
-      drag = { x: e.clientX, w: width() };
-      if (g.setPointerCapture) try { g.setPointerCapture(e.pointerId); } catch (err) { /* optional */ }
+      var x = e.clientX, w = width();
+      function move(ev) { set(w + (ev.clientX - x)); }
+      function up() { ["pointerup", "pointercancel"].forEach(function (n) { document.removeEventListener(n, up); }); document.removeEventListener("pointermove", move); }
+      document.addEventListener("pointermove", move);
+      ["pointerup", "pointercancel"].forEach(function (n) { document.addEventListener(n, up); });
       e.preventDefault();
     });
-    g.addEventListener("pointermove", function (e) { if (drag) set(drag.w + (e.clientX - drag.x)); });
-    g.addEventListener("pointerup", function () { drag = null; });
     g.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowLeft") { e.preventDefault(); set(width() - 24); }
-      if (e.key === "ArrowRight") { e.preventDefault(); set(width() + 24); }
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      set(width() + (e.key === "ArrowLeft" ? -24 : 24));
+      var now = state.host && state.host.querySelector('[data-grip="' + col + '"]');
+      if (now) now.focus();
     });
     return g;
   }
@@ -2286,14 +2293,16 @@
     return box;
   }
   function listCards(tab) {
-    var L = layout(), ul = el("ul", { class: "ccl-tabs", "aria-label": "Canonical lists" });
+    var L = layout(), openN = shownLists().filter(function (k) { return L.open.indexOf(k) >= 0; }).length;
+    /* Expanded cards share one height (Sam, 2026-12-24): one row's do by stretching, two rows' by equal rows. */
+    var ul = el("ul", { class: "ccl-tabs" + (openN > 1 ? " ccl-even" : ""), "aria-label": "Canonical lists" });
     shownLists().forEach(function (key) {
       var on = key === tab, open = L.open.indexOf(key) >= 0;
       var b = el("button", { type: "button", class: "ccl-tab", id: "ccl-tab-" + key, "aria-current": on ? "true" : null, "aria-controls": "ccl-panel" });
       b.appendChild(el("span", { text: META[key].label }));
       b.appendChild(el("span", { class: "ccl-pill", text: tabCount(key) }));
       b.addEventListener("click", function () { openList(key); });
-      ul.appendChild(el("li", { class: "ccl-lc", "data-list": key }, [b,
+      ul.appendChild(el("li", { class: "ccl-lc", "data-list": key, "data-open": open ? "true" : null }, [b,
         wordBtn("Key numbers", function () { toggle(L.open, key); keepLayout(); repaint('[data-keys="' + key + '"]'); },
           { "data-keys": key, "aria-expanded": open ? "true" : "false", "aria-label": "Key numbers for " + META[key].label }),
         open ? keyBody(key) : null]));
@@ -2498,7 +2507,6 @@
     var tab = state.tab;
     var meta = META[tab];
     var bag = bagFor(tab);
-    root.appendChild(el("p", { class: "ccl-back" }, [el("a", { href: "#commons", class: "ccl-word", text: "Back to CPL Commons" })]));
     root.appendChild(deskHead(tab));
     var frame = el("div", { class: "ccl-frame" }), main = el("div", { class: "ccl-main" });
     root.appendChild(frame);
@@ -2643,16 +2651,16 @@
     var showStatus = !meta.readOnly && !colHidden(tab, "status");
     function px(w) { return typeof w === "number" ? w + "px" : w; }
     var itemDefault = meta.readOnly ? "39%" : showProposed ? (SUBJECT_COL[tab] ? "38%" : "44%") : (showSubject ? "60%" : "75%");
-    colg.appendChild(el("col", { style: "width:" + px(state.widths.item || itemDefault) }));
+    colg.appendChild(el("col", state.widths.item || !(state.widths.status || state.widths.sure) ? { style: "width:" + px(state.widths.item || itemDefault) } : {}));
     if (showSubject) colg.appendChild(el("col", { style: "width:" + px(state.widths.subject || "16%") }));
     if (tab === "ppm") colg.appendChild(el("col", { style: "width:26%" }));
     if (tab === "offerings") {
       colg.appendChild(el("col", { style: "width:" + px(state.widths.taught || "19%") }));
       colg.appendChild(el("col", { style: "width:" + px(state.widths.credential || "23%") }));
-      colg.appendChild(el("col"));
+      colg.appendChild(el("col", state.widths.sure ? { style: "width:" + px(state.widths.sure) } : {}));
     }
     if (showProposed) colg.appendChild(el("col", showStatus ? { style: "width:" + px(state.widths.proposed || (SUBJECT_COL[tab] ? "32%" : "40%")) } : {}));
-    if (showStatus) colg.appendChild(el("col"));
+    if (showStatus) colg.appendChild(el("col", state.widths.status ? { style: "width:" + px(state.widths.status) } : {}));
     table.appendChild(colg);
     var thead = el("thead");
     var hr = el("tr");
@@ -2660,7 +2668,7 @@
       var cell = el("th", { scope: "col", class: cls || "", "aria-sort": state.sortCol === col ? (state.sortDir === 1 ? "ascending" : "descending") : "none" });
       var wrapH = el("div", { style: "position:relative;padding-right:12px" });
       wrapH.appendChild(headerBtn(col, label));
-      if (col !== "status" && col !== "sure") wrapH.appendChild(grip(col));
+      wrapH.appendChild(grip(col, col === "sure" ? "How sure" : ""));
       cell.appendChild(wrapH);
       return cell;
     }
@@ -2743,7 +2751,13 @@
     var sum = el("table", { class: "ccl-sum" });
     var sh = el("thead");
     var shr = el("tr");
-    ["List", "In COBI", "Official list?", "Where it lives"].forEach(function (h) { shr.appendChild(el("th", { scope: "col", text: h })); });
+    var sumCols = el("colgroup");
+    ["List", "In COBI", "Official list?", "Where it lives"].forEach(function (h, i) {
+      var w = state.widths["sum" + i];
+      sumCols.appendChild(el("col", w || i < 3 ? { style: "width:" + px(w || ["20%", "16%", "24%"][i]) } : {}));
+      shr.appendChild(el("th", { scope: "col" }, [el("div", { style: "position:relative;padding-right:12px" }, [el("span", { text: h }), grip("sum" + i, h)])]));
+    });
+    sum.appendChild(sumCols);
     sh.appendChild(shr);
     sum.appendChild(sh);
     var sb = el("tbody");
