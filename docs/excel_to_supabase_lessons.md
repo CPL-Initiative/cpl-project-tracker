@@ -20,6 +20,9 @@ related:
 
 # Excel → Supabase Migration — Workstream Lessons
 
+> **Closed 2026-12-24 (Sky 875).** History. What is still true is in the one note for this workstream,
+> [`lanes/excel-to-supabase.md`](reference/lanes/excel-to-supabase.md). Add nothing here.
+
 A live notebook for the Phase 1 work (Workplan Goals tab) and the larger
 4-phase project. Append a dated section at every checkpoint.
 
