@@ -2,7 +2,7 @@
 
 Issue #2962, COBIx's operational brief of 2026-11-12, Sam's go relayed by COBIx ("yes, let's roll!", cpl_memory sam-mid-reclustering-step-1-go-2026-11-12). A no-write comparison: nothing here changes an M-ID, a table or a generated file. Built by `kb/_mid_outcomes_compare.py`; every M-ID's result is in the JSON beside this file.
 
-Source of the outcomes text: the live `course_outcomes` table (source: live; PostgREST with the anon key, read-only, 145095 rows after the newest read per course, the exact count matched). Membership: `unified_courses_members.js` (generated 2026-12-24 06:24), descriptions `unified_courses_member_desc.js`, titles `unified_courses_index.js`, exhibit reach `unified_courses_aligned.js` and `kb/exhibits_review.json`, districts `kb/college_identity/2026-11-10/crosswalk.json`, subjects `kb/reference/subject_discipline_map.json`.
+Source of the outcomes text: the live `course_outcomes` table (source: live; PostgREST with the anon key, read-only, 145097 rows after the newest read per course, the exact count matched). Membership: `unified_courses_members.js` (generated 2026-12-24 06:24), descriptions `unified_courses_member_desc.js`, titles `unified_courses_index.js`, exhibit reach `unified_courses_aligned.js` and `kb/exhibits_review.json`, districts `kb/college_identity/2026-11-10/crosswalk.json`, subjects `kb/reference/subject_discipline_map.json`.
 
 This report replaces the first run of this date (#3165, `41eeb44a`). COBIx read it and gave four findings (#2962, comment 6829696579), taken as given: the district guard now covers splits and merges, every case carries its exhibit reach, the cases for Sam are chosen by that reach, and a structural check reads subject codes. The first run's six cases stay below as examples, re-rated.
 
@@ -12,7 +12,7 @@ Course outcomes live in one table, `course_outcomes` on Supabase, and every row 
 
 | Source | Rows | Courses | Colleges |
 |---|---|---|---|
-| SLOs | 79966 | 78848 | 95 |
+| SLOs | 79968 | 78850 | 95 |
 | Course objectives | 65129 | 63989 | 78 |
 | PLOs | 0 | 0 | 0 |
 | Descriptions (COCI) | one per member | 108199 members in the M-IDs read here | statewide |
@@ -23,9 +23,9 @@ Of 82335 courses with outcomes text, 74837 match a member of an M-ID (college an
 
 Each course's outcome and objective statements become word stems, with the lead-ins and generic verbs removed and each stem weighted by how rare it is across all harvested courses; two courses agree when the cosine of their weighted stems reaches 0.30. Inside an M-ID the agreeing courses form groups, and more than one group is a proposed split only when the descriptions or the titles also disagree.
 
-Thresholds: agree at 0.30; strong confirmation at a mean of 0.50 with a second signal; merge candidate at 0.55 across two M-IDs of one Common SUBJ; descriptions agree at 0.30; titles agree at a stem overlap of 0.50, and a strong merge of two titles that each name something the other lacks needs descriptions at 0.50. A course with fewer than 12 stems after stripping is thin and treated as having no text; 9634 statements printed word for word by 4 or more courses were dropped as outline boilerplate.
+Thresholds: agree at 0.30; strong confirmation at a mean of 0.50 with a second signal; merge candidate at 0.55 across two M-IDs of one Common SUBJ; descriptions agree at 0.30; titles agree at a stem overlap of 0.50, and a strong merge of two titles that each name something the other lacks needs descriptions at 0.50. A course with fewer than 12 stems after stripping is thin and treated as having no text; 9635 statements printed word for word by 4 or more courses were dropped as outline boilerplate.
 
-Where the data is strong, the method agrees with the M-IDs: 224628 pairs of same-titled courses at two colleges inside one M-ID score a median of 0.291, and 47% of them reach the agree line. 1935 sampled pairs of differently titled courses in different M-IDs of one Common SUBJ score a median of 0.052, and 2% of them reach it (95th percentile 0.224).
+Where the data is strong, the method agrees with the M-IDs: 224631 pairs of same-titled courses at two colleges inside one M-ID score a median of 0.291, and 47% of them reach the agree line. 1951 sampled pairs of differently titled courses in different M-IDs of one Common SUBJ score a median of 0.057, and 2% of them reach it (95th percentile 0.214).
 
 Confidence uses Sam's three match levels (Open Asks Sheet 181, 2026-11-11): strong, partial and limited. A split the outcomes alone propose is limited, a flag for a person, since an SLO never overrides on its own. A member with no text joins no group and is never the reason for a split. TOP and units are shown and read by nothing.
 
@@ -358,5 +358,5 @@ What a good call needs: outlines from the colleges that hold most of these cours
 
 ## Partial or whole
 
-This report reads the live `course_outcomes` table (source: live; PostgREST with the anon key, read-only, 145095 rows after the newest read per course, the exact count matched). The committed reads hold every row the load receipts record, so this pass covers the outcomes the table held at the last load (18 colleges). A dispatch of `mid-outcomes-compare.yml` reads the table itself and rewrites this report, which matters once a load lands that was not filed here first.
+This report reads the live `course_outcomes` table (source: live; PostgREST with the anon key, read-only, 145097 rows after the newest read per course, the exact count matched). The committed reads hold every row the load receipts record, so this pass covers the outcomes the table held at the last load (18 colleges). A dispatch of `mid-outcomes-compare.yml` reads the table itself and rewrites this report, which matters once a load lands that was not filed here first.
 
