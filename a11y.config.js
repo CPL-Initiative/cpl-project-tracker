@@ -1284,6 +1284,16 @@ async function seedCommonsListsDesk(page, theme, which) {
   await page.waitForTimeout(400);
 }
 
+// Credentials that learning partners teach: the filter on, one credential open with its programs listed.
+async function seedCommonsListsTaught(page, theme) {
+  await seedCommonsLists(page, theme);
+  await page.evaluate(() => { if (location.hash !== "#commons/lists/credentials/taught") location.hash = "commons/lists/credentials/taught"; });
+  const row = page.locator("#commons-root .ccl-item-btn", { hasText: "Certified Nursing Assistant (CNA)" }).first();
+  await row.waitFor({ state: "attached", timeout: 60000 });
+  await row.evaluate((b) => b.click());
+  await page.waitForSelector("#commons-root .ccl-taught li", { state: "attached", timeout: 20000 });
+}
+
 // The Commons data dashboard (#3215, slice 1): opened by its address, as the Commons' first view links to it.
 async function seedCommonsData(page, theme) {
   /* #collect opens College Data Collection in the CPL Commons bottom bar (Sam, 2026-12-04): the list is its Colleges tab. */
@@ -3940,6 +3950,22 @@ module.exports = {
     routes: [{ hash: "commons/lists/crs/open", name: "lists-crs-open" }],
     widths: [390, 1440],
     seed: (page) => seedCommonsCrs(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-taught": {
+    file: "index.html",
+    title: "CPL Commons canonical lists: credentials learning partners teach, one open",
+    routes: [{ hash: "commons/lists/credentials/taught", name: "lists-taught" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsTaught(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-taught-dark": {
+    file: "index.html",
+    title: "CPL Commons canonical lists: credentials learning partners teach, one open, dark",
+    routes: [{ hash: "commons/lists/credentials/taught", name: "lists-taught-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsTaught(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-lists-ai": {

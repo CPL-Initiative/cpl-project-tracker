@@ -20,7 +20,12 @@
      that helper has not loaded (a bare test). */
   var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
   var PAGE = 40;
-  var TABS = ["subjects", "courses", "crs", "exhibits", "credentials", "programs", "slos", "course_slos", "plos", "program_plos", "skills", "ppm", "agency_issuers", "training_agencies", "offerings"];
+  /* The cards in their standard order: Programs before Subjects, Exhibits before Credit Recs, Connections last
+     (Sam, 2026-12-24). Learning partner offerings opens inside the Credentials card (Sam, same day), at its own address. */
+  var TABS = ["programs", "subjects", "courses", "exhibits", "crs", "credentials", "slos", "course_slos", "plos", "program_plos", "skills", "ppm", "agency_issuers", "training_agencies", "connections"];
+  var INSIDE = { offerings: "credentials" };
+  var LISTS = TABS.concat(Object.keys(INSIDE));
+  function cardOf(tab) { return INSIDE[tab] || tab; }
   var SERVER = { programs: 1, slos: 1, course_slos: 1, plos: 1, program_plos: 1 };
   /* Wave 2 PR 9: the Common CR Reference's queue, now filters on this list. Ids are the old
      #cr-reference/<id> addresses, so a bookmark lands on the same rows. */
@@ -54,6 +59,8 @@
   var QUEUES = {
     crs: { list: CR_FILTERS, name: "Queue", all: "All queues" },
     offerings: { list: OFFER_FILTERS, name: "Show", all: "All but online catalogs" },
+    credentials: { list: [{ id: "taught", label: "Taught by learning partners" }], name: "Show", all: "All credentials" },
+    connections: { list: [{ id: "live", label: "Live" }, { id: "todo", label: "Not live yet" }], name: "Show", all: "All connections" },
     exhibits: { list: [{ id: "titles", label: "Waiting for a title" }, { id: "look", label: "Another look" },
       { id: "rename", label: "Waiting for a rename" }, { id: "renamed", label: "Renamed titles" }], name: "Queue", all: "All exhibits" }
   };
@@ -115,7 +122,7 @@
       canonical: "A catalog, with names as each issuer publishes them.",
       source: "kb/it_ai_credential_catalog.json",
       where: "kb/it_ai_credential_catalog.json",
-      caption: "Industry credentials from the credential catalog. Issuer skill text is shown only when the catalog or library/adopt/credential_skills.json stores it. The ASE automotive certifications colleges use in MAP are listed too; open one to see which colleges list credit for it, which likely match, and how to ask.",
+      caption: "Industry credentials from the credential catalog. Issuer skill text is shown only when the catalog or library/adopt/credential_skills.json stores it. The ASE automotive certifications colleges use in MAP are listed too; open one to see which colleges list credit for it, which likely match, and how to ask. So are the credentials learning partners teach; open one to see the programs.",
       relies: "Matching a credential's skills to courses, linking credentials to MAP exhibits, the articulations CPL Pathways suggests a college adopt, and lining credentials up with workforce certifications."
     },
     programs: {
@@ -193,6 +200,16 @@
       where: "kb/credentials.json, credential_reference_data.js, public.chatbox_credentials",
       caption: "Distinct training agency names recorded on MAP exhibits. COBI has no training-agency table. The names include high schools, districts, ROPs, apprenticeship sponsors, academies, and a few placeholders.",
       relies: "Telling the agency that issues a credential apart from the one that trains for it, articulating apprenticeships and academies, and credit by exam with high schools and ROPs."
+    },
+    connections: {
+      label: "Connections",
+      readOnly: true,
+      find: "Find a connection or its owner",
+      canonical: "Yes. One entry for each connection.",
+      source: "COBI's record of its integrations",
+      where: "kb/cdc_integrations.json",
+      caption: "Outside datasets and platforms that share information with COBI, or could. Each row says where the connection stands, who owns it, and what it replaces or would replace.",
+      relies: "How quickly the Commons can collect, what collecting costs, and how much still has to be gathered by hand."
     },
     offerings: {
       label: "Learning partner offerings (CAEP)",
@@ -1335,7 +1352,8 @@
     return Promise.all([
       getJSON("kb/it_ai_credential_catalog.json"),
       getJSON("library/adopt/credential_skills.json").catch(function () { return { skills: {} }; }),
-      aseRows()
+      aseRows(),
+      taughtCredentials()
     ]).then(function (pair) {
       var cat = pair[0] || {}, extra = (pair[1] && pair[1].skills) || {};
       var rows = (cat.credentials || []).map(function (c) {
@@ -1362,8 +1380,81 @@
         };
       });
       rows = rows.concat(pair[2]);
+      rows = rows.concat(placeTaught(rows, pair[3]));
       return { rows: rows, total: rows.length };
     });
+  }
+  /* The credentials learning partners teach, inside Credentials (Sam, 2026-12-24: "integrate all these in credentials").
+     Each program's record names the credential it matches. That name joins a catalog row only when exactly one row has
+     the same name; any other stands as a row of its own, like the ASE titles, and is never guessed onto one. Listings
+     resold from the national online catalogs are left out, as the partner list leaves them out until asked. */
+  function taughtCredentials() {
+    return offeringRows().then(function (rows) {
+      var by = {};
+      rows.forEach(function (r) {
+        if (inQueue("offerings", r, "all")) r.credentials.forEach(function (c) { (by[c] = by[c] || []).push(r); });
+      });
+      state.partnerError = "";
+      return by;
+    }, function (e) {
+      state.partnerError = "The learning partner programs did not load (" + (e && e.message || e) + "). Reload the page to try again.";
+      return {};
+    });
+  }
+  function placeTaught(rows, by) {
+    var named = {}, added = [];
+    rows.forEach(function (r) { var k = esc(r.title).trim().toLowerCase(); (named[k] = named[k] || []).push(r); });
+    Object.keys(by).sort().forEach(function (c) {
+      var same = named[c.trim().toLowerCase()] || [], row = same.length === 1 ? same[0] : null;
+      if (!row) {
+        row = { title: c, statusRaw: "Named in learning partner records", code: "", also: "", partner: true, narrative: {}, fields: [] };
+        added.push(row);
+      }
+      row.taught = by[c];
+      row.queues = { taught: 1 };
+    });
+    return added;
+  }
+  /* Open one row of a list, whichever list is on screen. */
+  function openRow(tab, find) {
+    var bag = bagFor(tab);
+    (bag.ready && !bag.error ? Promise.resolve() : loadTab(tab, false)).then(function () {
+      var row = bagFor(tab).rows.filter(find)[0];
+      openList(tab);
+      if (!row) return;
+      state.query = esc(row.title);
+      pick(row);
+      focusRow();
+    });
+  }
+  function focusRow() {
+    var b = state.host && state.host.querySelector('.ccl-table tr[aria-current="true"] .ccl-item-btn');
+    if (b) b.focus();
+  }
+  function taughtBlock(list) {
+    var box = el("div", { "data-taught": "" }), schools = {};
+    list.forEach(function (r) { schools[r.school] = 1; });
+    var n = Object.keys(schools).length;
+    box.appendChild(el("p", { class: "ccl-dd", text: fmt(list.length) + (list.length === 1 ? " program" : " programs") + " at " + fmt(n) + (n === 1 ? " school" : " schools") }));
+    var ul = el("ul", { class: "ccl-taught" });
+    function add(rows) {
+      rows.forEach(function (r) {
+        ul.appendChild(el("li", {}, [wordBtn(r.title, function () { openRow("offerings", function (x) { return x.code === r.code; }); }),
+          el("span", { class: "ccl-code", text: [r.school, r.county ? r.county + " County" : "", r.taughtBy].filter(Boolean).join(" · ") })]));
+      });
+    }
+    var sorted = list.slice().sort(function (a, b) { return a.school.localeCompare(b.school) || a.title.localeCompare(b.title); });
+    add(sorted.slice(0, 8));
+    box.appendChild(ul);
+    if (sorted.length > 8) {
+      var all = wordBtn("Show all " + fmt(sorted.length), function () {
+        add(sorted.slice(8));
+        all.remove();
+        ul.children[8].querySelector("button").focus();
+      });
+      box.appendChild(all);
+    }
+    return box;
   }
   /* The ASE titles colleges use in MAP, each a row whose sidebar shows every college's credit state (Wave 2 item 8 folded
      #commons/ase in here). They stand beside the catalog's own ASE tests, never matched to them: the two name the tests
@@ -1612,7 +1703,12 @@
     if (offerAsked) return;
     offerAsked = true;
     getJSON("kb/caep_descriptions.json").then(function (j) { offerText = j; }, function () { offerText = { failed: true }; })
-      .then(function () { if (state.host && state.tab === "offerings") paint(); });
+      .then(function () {
+        if (!state.host || state.tab !== "offerings") return;
+        var on = document.activeElement, held = !!on && on.classList.contains("ccl-item-btn");
+        paint();
+        if (held) focusRow();
+      });
   }
   function offerDescription(id) {
     if (!offerText) return "Loading…";
@@ -1620,7 +1716,40 @@
     return offerText.of[id] == null ? "None on file." : offerText.texts[offerText.of[id]];
   }
 
+  function loadConnections() {
+    function cap(w) { w = String(w || ""); return w.charAt(0).toUpperCase() + w.slice(1); }
+    return getJSON("kb/status/cdc_integrations.json").then(function (j) {
+      var rows = j.integrations.map(function (x) {
+        var live = x.status === "live";
+        return {
+          title: esc(x.name), statusRaw: "", code: x.id, stands: cap(x.status), owner: x.owner_role || "Not named",
+          queues: live ? { live: 1 } : x.status === "not needed" ? {} : { todo: 1 },
+          fields: fieldsOf([
+            ["Where it stands", cap(x.status)],
+            [live ? "What it replaces" : "What it would replace", x.replaces],
+            ["Who owns it", x.owner_role],
+            ["Covers", { statewide: "Statewide", district: "One district", per_college: "Each college on its own" }[x.scope] || ""],
+            ["How often it updates", x.cadence],
+            ["Agreement", x.agreement_name ? x.agreement_name + " (" + x.agreement_status + ")" : ""]
+          ])
+        };
+      });
+      return { rows: rows, total: rows.length };
+    });
+  }
+
+  var offerRows = null;
+  function offeringRows() {
+    if (!offerRows) {
+      offerRows = readOfferings();
+      offerRows.catch(function () { offerRows = null; });
+    }
+    return offerRows;
+  }
   function loadOfferings() {
+    return offeringRows().then(function (rows) { return { rows: rows, total: rows.length }; });
+  }
+  function readOfferings() {
     return getJSON("kb/caep_offerings.json").then(function (j) {
       var F = j.fields, T = j.tables;
       var rows = j.rows.map(function (raw) {
@@ -1637,12 +1766,12 @@
           county: esc(o.county),
           taughtBy: OFFER_WORD[o.taught_by] || o.taught_by,
           credential: o.credentials.join("; "),
+          credentials: o.credentials,
           sure: o.credentials.length ? o.match_confidence : null,
           fields: fieldsOf([
             ["School or college", o.institution],
             ["Taught by", OFFER_WORD[o.taught_by] || o.taught_by],
             ["Provider, as recorded", o.provider],
-            ["Credential it matches", o.credentials.join("; ")],
             ["Why it matches", OFFER_WHY[o.match_flag] || o.match_flag],
             ["Credential the school names", o.credential_stated],
             ["Hours", o.hours],
@@ -1654,7 +1783,7 @@
         };
       });
       if (rows.length !== j.count) throw new Error("The file says " + fmt(j.count) + " programs and holds " + fmt(rows.length) + ".");
-      return { rows: rows, total: rows.length };
+      return rows;
     });
   }
 
@@ -1691,7 +1820,7 @@
   function prefetchCounts() {
     if (prefetching) return;
     prefetching = true;
-    var keys = TABS.filter(function (k) { return !bagFor(k).ready; });
+    var keys = LISTS.filter(function (k) { return !bagFor(k).ready; });
     (function next() {
       var k = keys.shift();
       if (!k) return;
@@ -1707,7 +1836,9 @@
   function paintTabs() {
     var host = state.host;
     if (!host || !host.querySelectorAll) return;
-    TABS.forEach(function (k) {
+    LISTS.forEach(function (k) {
+      var part = host.querySelector('[data-part="' + k + '"] span');
+      if (part) part.textContent = tabCount(k);
       var pill = host.querySelector("#ccl-tab-" + k + " .ccl-pill");
       if (pill) pill.textContent = tabCount(k);
     });
@@ -1745,6 +1876,7 @@
     else if (tab === "program_plos") job = loadProgramPlos(ctx);
     else if (tab === "skills") job = loadSkills();
     else if (tab === "offerings") job = loadOfferings();
+    else if (tab === "connections") job = loadConnections();
     else job = loadRegistry(tab);
     if (ADAPTERS[tab]) {
       /* The list draws first; the live saves read back after and repaint, so a slow read never holds the list. */
@@ -1810,6 +1942,7 @@
         if (state.sortCol === "proposed") return alphaKey(rowProposed(tab, r) || "\uffff");
         if (state.sortCol === "status") return alphaKey(rowStatus(tab, r));
         if (state.sortCol === "taught") return alphaKey(r.taughtBy || "\uffff");
+        if (state.sortCol === "stands" || state.sortCol === "owner") return alphaKey(r[state.sortCol] || "\uffff");
         if (state.sortCol === "credential") return alphaKey(r.credential || "\uffff");
         if (state.sortCol === "sure") return String(100 - (r.sure == null ? -1 : r.sure)).padStart(3, "0");
         return alphaKey(rowTitle(tab, r));
@@ -1877,8 +2010,8 @@
     var css = [
       ".ccl{font-family:'Source Sans 3',var(--cmn-sans),sans-serif;color:var(--cmn-ink);background:linear-gradient(180deg,var(--cmn-surface) 0%,var(--cmn-page) 35%,var(--cmn-head-bg) 100%);border-radius:12px;padding:16px clamp(10px,2vw,24px) 24px;}",
       ".ccl h2,.ccl h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--seal-blue-text);}",
-      ".ccl-back{margin:0 0 8px;}",
-      ".ccl-tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;border-bottom:1px solid var(--cmn-line);padding:0 0 10px;margin:0 0 12px;list-style:none;align-items:start;}",
+      ".ccl-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;border-bottom:1px solid var(--cmn-line);padding:0 0 10px;margin:0 0 12px;list-style:none;align-items:start;}",
+      ".ccl-tabs.ccl-even{grid-auto-rows:1fr;}",
       ".ccl-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin:0 0 10px;}",
       ".ccl-head h2{margin:0;}",
       ".ccl-head-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;}",
@@ -1887,14 +2020,16 @@
       ".ccl-panel-top h3{margin-bottom:4px;}",
       ".ccl-frame{display:flex;align-items:flex-start;}",
       ".ccl-main{flex:1 1 0%;min-width:0;container-type:inline-size;}",
-      ".ccl-lc{min-width:0;margin:0;}",
-      ".ccl-lc .ccl-tab{width:100%;}",
-      ".ccl-lc>.ccl-word{font-size:12px;}",
-      ".ccl-keys{padding:0 2px;margin:0 0 6px;}",
+      ".ccl-lc{min-width:0;margin:0;box-sizing:border-box;border:1px solid var(--cmn-line);border-radius:6px;background:var(--cmn-surface);}",
+      ".ccl-lc[data-open]{align-self:stretch;}",
+      ".ccl-lc:has(>[aria-current=true]){border-color:var(--seal-blue);}",
+      ".ccl-lc .ccl-tab{width:100%;border:0;border-radius:5px 5px 0 0;min-height:0;padding:4px 10px 0;}",
+      ".ccl-lc>.ccl-word{font-size:12px;margin:-1px 7px 2px;}",
+      ".ccl-keys{padding:2px 10px 6px;}",
       ".ccl-kn{margin:0 0 4px;font-size:12px;line-height:16px;}",
       "a.ccl-kn-n+span{padding-top:4px;}",
       ".ccl-kn:has(a){display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 4px;align-items:start;}",
-      ".ccl-kn-n{display:block;justify-self:start;min-height:24px;min-width:24px;font-size:inherit;line-height:24px;font-weight:600;color:var(--cmn-link);text-decoration:underline;text-underline-offset:3px;}",
+      ".ccl-kn-n{display:block;justify-self:start;min-height:24px;min-width:24px;font-size:inherit;line-height:24px;font-weight:400;color:var(--cmn-link);text-decoration:underline;text-underline-offset:3px;}",
       ".ccl-desk-top{display:flex;align-items:center;justify-content:space-between;gap:12px;}",
       ".ccl-desk-top h3{margin:0;font-size:16px;}",
       ".ccl-ai-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px;}",
@@ -1912,23 +2047,34 @@
       ".ccl-arr-b .ccl-word{min-width:28px;}",
       ".ccl-word[disabled]{color:var(--cmn-muted);text-decoration:none;cursor:default;}",
       ".ccl-tab{font:inherit;font-size:13px;font-weight:600;padding:7px 10px;cursor:pointer;border-radius:6px;border:1px solid var(--cmn-line);background:var(--cmn-surface);color:var(--cmn-ink);display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:36px;min-width:0;text-align:left;}",
-      "@container (max-width:1000px){.ccl-tabs{grid-template-columns:repeat(4,minmax(0,1fr));}}",
+      "@container (max-width:1000px){.ccl-tabs{grid-template-columns:repeat(3,minmax(0,1fr));}}",
       "@container (max-width:560px){.ccl-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}}",
       ".ccl-tab[aria-current=true]{font-weight:700;border-color:var(--seal-blue);background:var(--seal-blue);color:var(--on-seal-blue);}",
-      ".ccl-pill{font-size:11px;font-weight:600;padding:1px 6px;border-radius:999px;background:var(--cmn-surface);color:var(--cmn-muted);border:1px solid var(--cmn-line);}",
+      ".ccl-parts{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 6px;}",
+      ".ccl-parts span{font-weight:400;}",
+      ".ccl-taught{list-style:none;margin:4px 0;padding:0;}",
+      ".ccl-taught li{margin:0 0 6px;}",
+      "[data-taught] .ccl-word{text-align:left;padding-left:0;padding-right:0;}",
+      ".ccl-taught .ccl-code{display:block;margin:0;}",
+      ".ccl-pill{font-size:11px;font-weight:400;padding:1px 6px;border-radius:999px;background:var(--cmn-surface);color:var(--cmn-muted);border:1px solid var(--cmn-line);}",
       ".ccl-tab[aria-current=true] .ccl-pill{background:transparent;color:var(--on-seal-blue);border-color:var(--on-seal-blue);}",
       ".ccl-cap{font-size:13px;color:var(--cmn-muted);line-height:1.45;margin:0 0 8px;}",
       ".ccl-tools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:4px 0 8px;}",
       ".ccl-find{flex:1 1 280px;max-width:520px;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--cmn-line);border-radius:6px;background:var(--cmn-surface);color:inherit;}",
       ".ccl-word{font:inherit;font-size:13px;background:none;border:none;padding:0 2px;cursor:pointer;color:var(--cmn-link);text-decoration:underline;text-underline-offset:2px;min-height:24px;}",
+      /* A trial on this page alone (Sam, 2026-12-24): "we could get away with just the blue font and no underline to
+         indicate clickable. let's try". The underline comes back under the pointer and on focus. */
+      ".ccl :is(.ccl-word,.ccl-kn-n,.ccl-ai-go,.ccl-item-btn,.ccl-dd a):not(:hover):not(:focus-visible),#tab-commons:has(.ccl) .cpl-back-needs a:not(:hover):not(:focus-visible){text-decoration:none;}",
       ".ccl-word[aria-pressed=true]{color:inherit;text-decoration:none;font-weight:600;}",
       ".ccl-curate{font:inherit;font-size:13px;font-weight:600;padding:7px 16px;margin-left:6px;border-radius:6px;cursor:pointer;border:1px solid var(--seal-blue);background:var(--seal-blue);color:var(--on-seal-blue);min-height:32px;}",
       ".ccl-note{font-size:12px;color:var(--cmn-muted);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0 0 6px;}",
       ".ccl-split{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:0;}",
       ".ccl-scroller{flex:1 1 0%;min-width:320px;border:1px solid var(--cmn-line);border-radius:6px;overflow:auto;max-height:75vh;}",
       ".ccl-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;line-height:1.35;}",
-      ".ccl-table th{position:sticky;top:0;z-index:1;background:var(--cmn-head-bg);color:var(--cmn-heading);text-align:center;font-weight:400;padding:6px 8px;border-bottom:1px solid var(--cmn-line);}",
+      ".ccl-table th{position:sticky;top:0;z-index:1;background:var(--cmn-head-bg);color:var(--cmn-heading);text-align:center;font-weight:700;padding:6px 8px;border-bottom:1px solid var(--cmn-line);}",
+      ".ccl-table th button{font-weight:700;}",
       ".ccl-table th.ccl-item{text-align:left;}",
+      ".ccl-table tbody tr{background:var(--cmn-surface);}",
       ".ccl-table td{padding:3px 8px;border-bottom:1px solid var(--cmn-line-soft);vertical-align:middle;}",
       ".ccl-nowrap td,.ccl-nowrap th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
       ".ccl-wrap td{white-space:normal;overflow-wrap:anywhere;vertical-align:top;}",
@@ -1967,11 +2113,11 @@
       ".ccl-assist:hover{text-decoration:underline;text-underline-offset:3px;box-shadow:0 0 0 2px var(--cmn-surface),0 0 0 4px var(--seal-blue-text);}",
       ".ccl .ccl-assist:focus-visible{outline:3px solid var(--seal-blue-text);outline-offset:3px;}",
       ".ccl-sumwrap{overflow-x:auto;max-width:100%;}",
-      ".ccl-sum{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;}",
+      ".ccl-sum{width:100%;min-width:480px;table-layout:fixed;overflow-wrap:anywhere;border-collapse:collapse;font-size:13px;margin-top:8px;}",
       ".ccl-sum th,.ccl-sum td{border-bottom:1px solid var(--cmn-line);padding:6px 8px;text-align:left;vertical-align:top;}",
-      ".ccl-sum th{font-weight:600;}",
+      ".ccl-sum th{font-weight:700;}",
       ".ccl-err{color:var(--cmn-ink);background:var(--cmn-ask-bg);padding:8px 10px;border-radius:6px;}",
-      ".ccl-table tr[aria-current=true]{box-shadow:inset 3px 0 0 var(--seal-blue);background:var(--cmn-head-bg);}",
+      ".ccl-table tr[aria-current=true]{background:var(--cmn-head-bg);}",
       ".ccl :focus-visible{outline:2px solid var(--cmn-accent);outline-offset:2px;}",
       "@media (max-width:900px){.ccl-frame{flex-direction:column-reverse;align-items:stretch;}.ccl-frame>.ccl-sidegrip{display:none;}.ccl-frame>.ccl-side{margin:0 0 12px;}.ccl-main{flex:none;}.ccl-split{flex-wrap:wrap;}.ccl-side{position:static;flex:1 1 100% !important;width:100% !important;max-width:none;}.ccl-scroller{min-width:0;flex:1 1 100%;}}",
       "@media (prefers-reduced-motion:reduce){.ccl-side,.ccl-scroller{scroll-behavior:auto;}}"
@@ -2107,31 +2253,36 @@
     return c;
   }
 
-  function grip(col) {
-    var g = el("span", { class: "ccl-grip", role: "separator", "aria-orientation": "vertical", "aria-label": "Resize the " + col + " column", tabindex: "0", title: "Drag to resize",
-      "aria-valuemin": String(COL_MIN), "aria-valuemax": String(COL_MAX), "aria-valuenow": String(Math.round(state.widths[col] != null ? state.widths[col] : (col === "item" ? 360 : col === "subject" ? 160 : 280))) });
+  function gripWidth(col) { return { item: 360, subject: 160, status: 120, sure: 120 }[col] || (/^sum/.test(col) ? 200 : 280); }
+  function grip(col, label) {
+    var g = el("span", { class: "ccl-grip", "data-grip": col, role: "separator", "aria-orientation": "vertical", "aria-label": "Resize the " + (label || col) + " column", tabindex: "0", title: "Drag to resize",
+      "aria-valuemin": String(COL_MIN), "aria-valuemax": String(COL_MAX), "aria-valuenow": String(Math.round(state.widths[col] != null ? state.widths[col] : gripWidth(col))) });
     function width() {
       if (state.widths[col] != null) return state.widths[col];
       var cell = g.closest ? g.closest("th") : null;
       if (cell && cell.offsetWidth) return cell.offsetWidth;
-      return col === "item" ? 360 : col === "subject" ? 160 : 280;
+      return gripWidth(col);
     }
     function set(w) {
       // Sam, 2026-12-19: a column resizes to any width, down to a sliver.
       state.widths[col] = Math.max(COL_MIN, Math.min(w, COL_MAX));
       paint();
     }
-    var drag = null;
+    /* A paint replaces this handle, so the page holds the drag, and the new handle takes the focus back. */
     g.addEventListener("pointerdown", function (e) {
-      drag = { x: e.clientX, w: width() };
-      if (g.setPointerCapture) try { g.setPointerCapture(e.pointerId); } catch (err) { /* optional */ }
+      var x = e.clientX, w = width();
+      function move(ev) { set(w + (ev.clientX - x)); }
+      function up() { ["pointerup", "pointercancel"].forEach(function (n) { document.removeEventListener(n, up); }); document.removeEventListener("pointermove", move); }
+      document.addEventListener("pointermove", move);
+      ["pointerup", "pointercancel"].forEach(function (n) { document.addEventListener(n, up); });
       e.preventDefault();
     });
-    g.addEventListener("pointermove", function (e) { if (drag) set(drag.w + (e.clientX - drag.x)); });
-    g.addEventListener("pointerup", function () { drag = null; });
     g.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowLeft") { e.preventDefault(); set(width() - 24); }
-      if (e.key === "ArrowRight") { e.preventDefault(); set(width() + 24); }
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      set(width() + (e.key === "ArrowLeft" ? -24 : 24));
+      var now = state.host && state.host.querySelector('[data-grip="' + col + '"]');
+      if (now) now.focus();
     });
     return g;
   }
@@ -2166,7 +2317,8 @@
       { card: "exhibit", metric: "credentials_no_subject", w: "credentials with no common subject", o: "credential with no common subject", p: "Curate", href: "#exhibits/list/nosubj", by: "nosubj" }],
     credentials: [
       { gate: "credentials", left: true, w: "credentials in MAP with no skills from their issuer", o: "credential in MAP with no skills from its issuer", p: "Collect", href: "#commons/lists/skills", by: "skills" },
-      { card: "credentials", metric: "credentials_with_credit", left: true, w: "credentials with no college giving credit yet", o: "credential with no college giving credit yet", p: "Connect", href: "#exhibits/list" }],
+      { card: "credentials", metric: "credentials_with_credit", left: true, w: "credentials with no college giving credit yet", o: "credential with no college giving credit yet", p: "Connect", href: "#exhibits/list" },
+      { live: unmatchedOffers, w: "learning partner programs with no credential matched", o: "learning partner program with no credential matched", p: "Connect", href: "#commons/lists/offerings" }],
     programs: [
       { card: "programs", metric: "programs_neither", w: "programs still to collect", o: "program still to collect", p: "Collect", href: "#program-requirements/list", by: "programs" },
       { card: "colleges", metric: "catalogs_read_in_full", left: true, w: "colleges with programs left to collect", o: "college with programs left to collect", p: "Collect", href: "#collect", by: "topfix" }],
@@ -2182,8 +2334,8 @@
       { job: "catalogdata", re: /Program outcomes ([\d,]+)/, w: "programs with no outcomes yet", o: "program with no outcomes yet", p: "Collect", href: "#commons/bar/catalogs", by: "catalogdata" }],
     skills: [
       { card: "credentials", metric: "industry_skills", left: true, w: "industry credentials with no skills from their issuer", o: "industry credential with no skills from its issuer", p: "Collect", href: "#commons/lists/credentials", by: "skills" }],
-    offerings: [
-      { live: unmatchedOffers, w: "programs with no credential matched", o: "program with no credential matched", p: "Connect", href: "#commons/lists/offerings" }]
+    connections: [
+      { live: function () { return queued("connections", "todo"); }, w: "connections not live yet", o: "connection not live yet", p: "Connect", href: "#commons/lists/connections/todo" }]
   };
   /* The lists a job belongs to: by job where its card is wider or narrower than one list, else by its card. A job with
      no list here (a source behind a sign-in) shows under All lists only. */
@@ -2276,8 +2428,8 @@
      keeping all the same size. I want as clea a looks as possible"). What is done, and AI Assist for one list, are in
      AI Assist and beside the open list's name. */
   function keyBody(key) {
-    var L = keyNumbers(key), box = el("div", { class: "ccl-keys", id: "ccl-keys-" + key, role: "group", "aria-label": "Key numbers for " + META[key].label });
-    if (!L.length) box.appendChild(el("p", { class: "ccl-kn", text: "No key number is set for this list yet." }));
+    var L = keyNumbers(key), box = el("div", { class: "ccl-keys", id: "ccl-keys-" + key, role: "group", "aria-label": "Numbers for " + META[key].label });
+    if (!L.length) box.appendChild(el("p", { class: "ccl-kn", text: "No numbers set for this list yet." }));
     L.forEach(function (q) {
       box.appendChild(el("p", { class: "ccl-kn" }, [
         el("a", { class: "ccl-kn-n", href: q.href, text: q.n == null ? "TBA" : fmt(q.n), "aria-label": (q.n == null ? "TBA" : fmt(q.n)) + " " + q.words }),
@@ -2286,16 +2438,18 @@
     return box;
   }
   function listCards(tab) {
-    var L = layout(), ul = el("ul", { class: "ccl-tabs", "aria-label": "Canonical lists" });
+    var L = layout(), openN = shownLists().filter(function (k) { return L.open.indexOf(k) >= 0; }).length;
+    /* Expanded cards share one height (Sam, 2026-12-24): one row's do by stretching, two rows' by equal rows. */
+    var ul = el("ul", { class: "ccl-tabs" + (openN > 1 ? " ccl-even" : ""), "aria-label": "Canonical lists" });
     shownLists().forEach(function (key) {
-      var on = key === tab, open = L.open.indexOf(key) >= 0;
+      var on = key === cardOf(tab), open = L.open.indexOf(key) >= 0;
       var b = el("button", { type: "button", class: "ccl-tab", id: "ccl-tab-" + key, "aria-current": on ? "true" : null, "aria-controls": "ccl-panel" });
       b.appendChild(el("span", { text: META[key].label }));
       b.appendChild(el("span", { class: "ccl-pill", text: tabCount(key) }));
       b.addEventListener("click", function () { openList(key); });
-      ul.appendChild(el("li", { class: "ccl-lc", "data-list": key }, [b,
-        wordBtn("Key numbers", function () { toggle(L.open, key); keepLayout(); repaint('[data-keys="' + key + '"]'); },
-          { "data-keys": key, "aria-expanded": open ? "true" : "false", "aria-label": "Key numbers for " + META[key].label }),
+      ul.appendChild(el("li", { class: "ccl-lc", "data-list": key, "data-open": open ? "true" : null }, [b,
+        wordBtn("Numbers", function () { toggle(L.open, key); keepLayout(); repaint('[data-keys="' + key + '"]'); },
+          { "data-keys": key, "aria-expanded": open ? "true" : "false", "aria-label": "Numbers for " + META[key].label }),
         open ? keyBody(key) : null]));
     });
     return ul;
@@ -2313,7 +2467,7 @@
     var ai = el("button", { type: "button", class: "ccl-assist", id: "ccl-ai-open", "aria-expanded": state.desk === "assist" ? "true" : "false", text: "AI Assist" });
     ai.addEventListener("click", function () { openAssist(""); });
     return el("div", { class: "ccl-head" }, [el("h2", { id: "ccl-h", text: "Canonical lists" }), el("span", { class: "ccl-head-acts" }, [
-      wordBtn(all ? "Hide key numbers" : "Show key numbers", function () {
+      wordBtn(all ? "Hide numbers" : "Show numbers", function () {
         L.open = all ? [] : TABS.slice(); keepLayout(); repaint("#ccl-keys-all");
       }, { id: "ccl-keys-all" }),
       wordBtn("Arrange lists", function () { state.desk = "arrange"; state.deskSaid = ""; repaint("#ccl-desk-h"); }, { id: "ccl-arrange", "aria-expanded": state.desk === "arrange" ? "true" : "false" }), ai]),
@@ -2348,7 +2502,7 @@
   function absolute(h) { return !h ? "" : h.charAt(0) === "#" ? "https://cpl-initiative.github.io/cpl-project-tracker/" + h : h; }
   function deskPrompt(L) {
     var A = state.ai, X = assist(), lines = ["AI Assist on the CPL Commons canonical lists, " + (A.scope ? META[A.scope].label : "all lists") + (A.pillar ? ", " + A.pillar + " only" : "") + ": what needs attention next?",
-      "Page: " + absolute("#commons/lists" + (A.scope ? "/" + A.scope : "")), asOfWords(), "Key numbers:"];
+      "Page: " + absolute("#commons/lists" + (A.scope ? "/" + A.scope : "")), asOfWords(), "Numbers:"];
     (A.scope ? [A.scope] : layout().order).forEach(function (k) {
       var K = keyNumbers(k).filter(function (q) { return !A.pillar || q.pillar === A.pillar; });
       if (K.length) lines.push("- " + META[k].label + ": " + K.map(function (q) { return (q.n == null ? "TBA" : fmt(q.n)) + " " + q.words + (q.done ? " (" + q.done + ")" : ""); }).join("; "));
@@ -2389,7 +2543,7 @@
     });
     box.appendChild(ol);
     if (L.items.length > shown.length) box.appendChild(wordBtn("Show all " + fmt(L.items.length), function () { A.all = true; repaint("#ccl-desk-h"); }, { id: "ccl-ai-all" }));
-    if (L.unread) box.appendChild(el("p", { class: "ccl-src", text: fmt(L.unread) + (L.unread === 1 ? " key number reads TBA: its source is not read yet." : " key numbers read TBA: their source is not read yet.") }));
+    if (L.unread) box.appendChild(el("p", { class: "ccl-src", text: fmt(L.unread) + (L.unread === 1 ? " number reads TBA: its source is not read yet." : " numbers read TBA: their source is not read yet.") }));
     box.appendChild(el("p", { class: "ccl-src", text: "This order comes from set rules and the figures above. For Claude’s own judgment, copy the prompt and paste it into a Claude chat. " + asOfWords() }));
     box.appendChild(wordBtn("Copy prompt", function () {
       A.prompt = true; A.said = "Select the prompt below and copy it.";
@@ -2469,7 +2623,7 @@
     return sideGrip;
   }
   function openList(key) {
-    if (state.desk === "assist" && state.ai.scope) state.ai = { scope: key, pillar: state.ai.pillar, all: false, prompt: false, said: "" };   /* AI Assist follows the list */
+    if (state.desk === "assist" && state.ai.scope) state.ai = { scope: cardOf(key), pillar: state.ai.pillar, all: false, prompt: false, said: "" };   /* AI Assist follows the list */
     state.tab = key;
     state.query = state.words = "";
     state.statusFilter = "all";
@@ -2480,11 +2634,11 @@
     state.curateOpen = false;
     state.editing = null;
     if (state.sortCol === "subject" && !SUBJECT_COL[key]) state.sortCol = null;
-    if (META[key].readOnly ? /^(proposed|status)$/.test(state.sortCol) : /^(taught|credential|sure)$/.test(state.sortCol)) state.sortCol = null;
+    if (META[key].readOnly ? /^(proposed|status)$/.test(state.sortCol) : /^(taught|credential|sure|stands|owner)$/.test(state.sortCol)) state.sortCol = null;
     setHash(key);
     if (!bagFor(key).ready) loadTab(key, false).then(paint);
     else paint();
-    var b = state.host && state.host.querySelector("#ccl-tab-" + key);
+    var b = state.host && state.host.querySelector(INSIDE[key] ? '[data-part="' + key + '"]' : "#ccl-tab-" + key);
     if (b) b.focus();
   }
 
@@ -2498,7 +2652,6 @@
     var tab = state.tab;
     var meta = META[tab];
     var bag = bagFor(tab);
-    root.appendChild(el("p", { class: "ccl-back" }, [el("a", { href: "#commons", class: "ccl-word", text: "Back to CPL Commons" })]));
     root.appendChild(deskHead(tab));
     var frame = el("div", { class: "ccl-frame" }), main = el("div", { class: "ccl-main" });
     root.appendChild(frame);
@@ -2507,12 +2660,19 @@
     var panel = el("div", { id: "ccl-panel", role: "region", "aria-labelledby": "ccl-panel-h" });
     main.appendChild(panel);
     panel.appendChild(el("div", { class: "ccl-panel-top" }, [el("h3", { id: "ccl-panel-h", text: meta.label }),
-      wordBtn("AI Assist for this list", function () { openAssist(tab); }, { "data-assist": tab })]));
+      wordBtn("AI Assist for this list", function () { openAssist(cardOf(tab)); }, { "data-assist": cardOf(tab) })]));
+    var parts = [cardOf(tab)].concat(Object.keys(INSIDE).filter(function (k) { return INSIDE[k] === cardOf(tab); }));
+    if (parts.length > 1) panel.appendChild(el("div", { class: "ccl-parts", role: "group", "aria-label": "Lists in " + META[cardOf(tab)].label }, parts.map(function (k) {
+      var b = el("button", { type: "button", class: "ccl-word", "data-part": k, "aria-pressed": k === tab ? "true" : "false" }, [META[k].label + " (", el("span", { text: tabCount(k) }), ")"]);
+      b.addEventListener("click", function () { openList(k); var n = state.host.querySelector('[data-part="' + k + '"]'); if (n) n.focus(); });
+      return b;
+    })));
     var cap = el("p", { class: "ccl-cap" });
     cap.appendChild(glossaryNode(meta.caption));
     panel.appendChild(cap);
     if (bag.error) panel.appendChild(el("p", { class: "ccl-err", role: "status", text: bag.error }));
     if (tab === "credentials" && state.aseError) panel.appendChild(el("p", { class: "ccl-err", role: "status", text: state.aseError }));
+    if (tab === "credentials" && state.partnerError) panel.appendChild(el("p", { class: "ccl-err", role: "status", text: state.partnerError }));
     if (tab === "exhibits" && state.exhibitErr) panel.appendChild(el("p", { class: "ccl-err", role: "status", text: state.exhibitErr }));
     if (!bag.ready) panel.appendChild(el("p", { class: "ccl-cap", text: bag.loading ? "Reading this list…" : "This list has not loaded." }));
 
@@ -2560,7 +2720,7 @@
       function qBtn(id, label, n) {
         var b = el("button", { type: "button", class: "ccl-word", "aria-pressed": state.queueFilter === id ? "true" : "false", text: label + " (" + fmt(n) + ")" });
         b.addEventListener("click", function () {
-          state.queueFilter = id;
+          state.queueFilter = tab === "credentials" && state.queueFilter === id ? "all" : id;
           state.visible = PAGE;
           state.words = "";
           noteAddress();
@@ -2568,7 +2728,8 @@
         });
         qrow.appendChild(b);
       }
-      qBtn("all", Q.all, bag.rows.filter(function (r) { return inQueue(tab, r, "all"); }).length);
+      if (tab === "credentials") qrow = tools;
+      else qBtn("all", Q.all, bag.rows.filter(function (r) { return inQueue(tab, r, "all"); }).length);
       Q.list.forEach(function (f) {
         if (qCounts[f.id] || state.queueFilter === f.id) qBtn(f.id, f.label, qCounts[f.id]);
       });
@@ -2578,7 +2739,7 @@
     cur.addEventListener("click", function () { state.curateOpen = !(state.curateOpen && !state.desk); state.desk = ""; paint(); });
     if (!meta.readOnly) tools.appendChild(cur);
     panel.appendChild(tools);
-    if (qrow) panel.appendChild(qrow);
+    if (qrow && qrow !== tools) panel.appendChild(qrow);
 
     if (FILTERS[tab]) {
       var filters = el("div", { class: "ccl-tools" });
@@ -2643,16 +2804,20 @@
     var showStatus = !meta.readOnly && !colHidden(tab, "status");
     function px(w) { return typeof w === "number" ? w + "px" : w; }
     var itemDefault = meta.readOnly ? "39%" : showProposed ? (SUBJECT_COL[tab] ? "38%" : "44%") : (showSubject ? "60%" : "75%");
-    colg.appendChild(el("col", { style: "width:" + px(state.widths.item || itemDefault) }));
+    colg.appendChild(el("col", state.widths.item || !(state.widths.status || state.widths.sure) ? { style: "width:" + px(state.widths.item || itemDefault) } : {}));
     if (showSubject) colg.appendChild(el("col", { style: "width:" + px(state.widths.subject || "16%") }));
     if (tab === "ppm") colg.appendChild(el("col", { style: "width:26%" }));
+    if (tab === "connections") {
+      colg.appendChild(el("col", { style: "width:" + px(state.widths.stands || "20%") }));
+      colg.appendChild(el("col", state.widths.owner ? { style: "width:" + px(state.widths.owner) } : {}));
+    }
     if (tab === "offerings") {
       colg.appendChild(el("col", { style: "width:" + px(state.widths.taught || "19%") }));
       colg.appendChild(el("col", { style: "width:" + px(state.widths.credential || "23%") }));
-      colg.appendChild(el("col"));
+      colg.appendChild(el("col", state.widths.sure ? { style: "width:" + px(state.widths.sure) } : {}));
     }
     if (showProposed) colg.appendChild(el("col", showStatus ? { style: "width:" + px(state.widths.proposed || (SUBJECT_COL[tab] ? "32%" : "40%")) } : {}));
-    if (showStatus) colg.appendChild(el("col"));
+    if (showStatus) colg.appendChild(el("col", state.widths.status ? { style: "width:" + px(state.widths.status) } : {}));
     table.appendChild(colg);
     var thead = el("thead");
     var hr = el("tr");
@@ -2660,7 +2825,7 @@
       var cell = el("th", { scope: "col", class: cls || "", "aria-sort": state.sortCol === col ? (state.sortDir === 1 ? "ascending" : "descending") : "none" });
       var wrapH = el("div", { style: "position:relative;padding-right:12px" });
       wrapH.appendChild(headerBtn(col, label));
-      if (col !== "status" && col !== "sure") wrapH.appendChild(grip(col));
+      wrapH.appendChild(grip(col, { sure: "How sure", stands: "Where it stands", owner: "Who owns it" }[col] || ""));
       cell.appendChild(wrapH);
       return cell;
     }
@@ -2670,6 +2835,10 @@
       var ep = el("th", { scope: "col", text: "" });
       ep.appendChild(glossaryNode("Entry point"));
       hr.appendChild(ep);
+    }
+    if (tab === "connections") {
+      hr.appendChild(th("", "stands", "Where it stands"));
+      hr.appendChild(th("", "owner", "Who owns it"));
     }
     if (tab === "offerings") {
       hr.appendChild(th("", "taught", "Taught by"));
@@ -2691,10 +2860,15 @@
       btn.addEventListener("click", function (e) { e.stopPropagation(); pick(r); });
       td.appendChild(btn);
       if (r.code && (tab === "courses" || tab === "credentials")) td.appendChild(el("span", { class: "ccl-code", text: r.code }));
+      if (tab === "credentials" && r.taught) td.appendChild(el("span", { class: "ccl-code", text: fmt(r.taught.length) + (r.taught.length === 1 ? " program" : " programs") }));
       if (!SUBJECT_COL[tab] && r.also) td.appendChild(el("span", { class: "ccl-code", text: "Also: " + r.also }));
       if (FILTERS[tab] && (r.college || r.code)) td.appendChild(el("span", { class: "ccl-code", text: [r.college, r.code].filter(Boolean).join(" · ") }));
       if (tab === "offerings") td.appendChild(el("span", { class: "ccl-code", text: [r.school, r.county ? r.county + " County" : ""].filter(Boolean).join(" · ") }));
       tr.appendChild(td);
+      if (tab === "connections") {
+        tr.appendChild(el("td", { class: "ccl-left", text: r.stands }));
+        tr.appendChild(el("td", { class: "ccl-left", text: r.owner }));
+      }
       if (tab === "offerings") {
         tr.appendChild(el("td", { class: "ccl-left", text: r.taughtBy }));
         tr.appendChild(el("td", { class: "ccl-left", text: r.credential || "None yet" }));
@@ -2743,11 +2917,17 @@
     var sum = el("table", { class: "ccl-sum" });
     var sh = el("thead");
     var shr = el("tr");
-    ["List", "In COBI", "Official list?", "Where it lives"].forEach(function (h) { shr.appendChild(el("th", { scope: "col", text: h })); });
+    var sumCols = el("colgroup");
+    ["List", "In COBI", "Official list?", "Where it lives"].forEach(function (h, i) {
+      var w = state.widths["sum" + i];
+      sumCols.appendChild(el("col", w || i < 3 ? { style: "width:" + px(w || ["20%", "16%", "24%"][i]) } : {}));
+      shr.appendChild(el("th", { scope: "col" }, [el("div", { style: "position:relative;padding-right:12px" }, [el("span", { text: h }), grip("sum" + i, h)])]));
+    });
+    sum.appendChild(sumCols);
     sh.appendChild(shr);
     sum.appendChild(sh);
     var sb = el("tbody");
-    TABS.forEach(function (key) {
+    LISTS.forEach(function (key) {
       var b = bagFor(key);
       var m = META[key];
       var count = b.inList != null ? fmt(b.inList) : b.total != null ? fmt(b.total) : (b.ready ? fmt(b.rows.length) : (m.asOf || "Not loaded yet"));
@@ -3458,6 +3638,9 @@
       else block.appendChild(el("p", { class: "ccl-dd", text: value }));
       body2.appendChild(block);
     }
+    if (tab === "offerings" && selected.credentials.length) addItem("Credential it matches", "", el("div", {}, selected.credentials.map(function (c) {
+      return wordBtn(c, function () { openRow("credentials", function (x) { return x.taught && x.taught.some(function (y) { return y.code === selected.code; }) && esc(x.title).trim().toLowerCase() === c.trim().toLowerCase(); }); });
+    })));
     if (tab === "offerings") addItem("Description", "", el("p", { class: "ccl-dd", style: "white-space:pre-line", text: offerDescription(selected.code) }));
     if (!meta.readOnly) addItem("Status", rowStatus(tab, selected));
     if (!meta.readOnly && rowStatus(tab, selected) === "Not curated") addItem("Proposed title", rowProposed(tab, selected));
@@ -3473,8 +3656,9 @@
     if (selected.primary) addItem("Primary subject", selected.primary);
     if (tab === "subjects" && selected.note) addItem("Note", selected.note);
     if (selected.secondary) addItem("Secondary subjects", selected.secondary);
+    if (tab === "credentials" && selected.taught) addItem("Learning partners that teach it", "", taughtBlock(selected.taught));
     if (selected.ase) addItem("Credit at each college", "", aseBlock(selected));
-    else if (!meta.readOnly && !selected.pending) narrativeBlocks(selected).forEach(function (n) { body2.appendChild(n); });
+    else if (!meta.readOnly && !selected.pending && !selected.partner) narrativeBlocks(selected).forEach(function (n) { body2.appendChild(n); });
     (selected.fields || []).forEach(function (f) {
       if (f.label === "Reviewed by" || /email/i.test(f.label)) return;
       addItem(f.label, f.value);
@@ -3485,8 +3669,8 @@
       if (behind && behind.courses.length) addItem("Courses behind this title", "", coursesBlock(behind));
       if (behind && behind.ids.length) addItem("In MAP", "", mapIdsBlock(behind.ids));
     }
-    addItem("Official list", meta.canonical);
-    addItem("Source", selected.ase ? "kb/exhibits_related.json, the credential reference's titles" :
+    addItem("Official list", selected.partner ? "No. The name learning partner programs are matched to; no single catalog entry has it." : meta.canonical);
+    addItem("Source", selected.partner ? META.offerings.source : selected.ase ? "kb/exhibits_related.json, the credential reference's titles" :
       selected.pending ? { look: "kb/exhibits_sweep.json", rename: "kb/exhibits_related.json" }[selected.pending.kind] || "kb/exhibits_review.json" : selected.record || meta.source);
     addItem("What depends on this list", meta.relies);
     if (selected.basis && selected.basis.length) {
@@ -3503,7 +3687,7 @@
     root.removeAttribute("style");   // the "Loading" placeholder's own look: a dashed frame and centered text
     state.noted = opts && opts.noted;
     var parts = (tab || shownLists()[0]).split("/"), next = parts[0], words = parts.slice(1).join("/");
-    if (TABS.indexOf(next) < 0) { next = "subjects"; words = ""; }
+    if (LISTS.indexOf(next) < 0) { next = "subjects"; words = ""; }
     var queueWord = queueIs(next, words) ? words : "";
     if (queueWord) words = "";
     var changed = state.tab !== next || (!!SERVER[next] && !!words && words !== state.query);
@@ -3511,7 +3695,7 @@
     state.tab = next;
     state.words = words;
     if (QUEUES[next]) {
-      state.queueFilter = queueWord || "all";
+      state.queueFilter = queueWord || (opts && opts.again && state.queueFilter) || "all";
       if (queueWord) { state.statusFilter = "all"; state.curateOpen = false; state.visible = PAGE; }
     } else state.queueFilter = "all";
     if (words) { state.query = words; state.statusFilter = "all"; state.curateOpen = false; state.visible = PAGE; delete state.picked[next]; }
@@ -3543,11 +3727,16 @@
     return openWords().then(function () { paint(); prefetchCounts(); return true; });
   }
 
+  /* Signing in on a filtered address, or on one that names a row, opens what it asked for. */
+  function bootAgain() {
+    var at = bagFor(state.tab).ready ? state.tab : address().replace("commons/lists/", "");
+    boot(state.host, at, { noted: state.noted, again: true });
+  }
   window.addEventListener("cpl-team-pass-unlocked", function () {
-    if (state.host) boot(state.host, state.tab, { noted: state.noted });
+    if (state.host) bootAgain();
   });
   window.addEventListener("cpl-session-changed", function () {
-    if (state.host) boot(state.host, state.tab, { noted: state.noted });
+    if (state.host) bootAgain();
   });
 
   window.CPL_CANONICAL_LISTS = {
@@ -3561,6 +3750,7 @@
     keyNumbers: keyNumbers,
     assistItems: assistItems,
     LAYOUT_KEY: LAYOUT_KEY,
-    TABS: TABS
+    TABS: TABS,
+    LISTS: LISTS
   };
 })();

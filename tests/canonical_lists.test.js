@@ -137,7 +137,7 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
   check("(status) Curated and Not curated are the status words, and Settled is not shown",
     /Curated/.test(page) && /Not curated/.test(page) && !/\bSettled\b/.test(page));
   check("(names) a reviewer email is not shown", !/slee@cccco\.edu/.test(d.body.textContent) && /Reviewer/.test(d.body.textContent));
-  check("(nav) Back to CPL Commons is on the page", !!d.querySelector('a[href="#commons"]'));
+  check("(nav) the page adds no second Back to CPL Commons; commons_back.js places the one (tests/commons_way_back.test.js)", !d.querySelector('a[href="#commons"]'));
   check("(summary) the fifteen collections are listed", /COBI Collections/.test(d.body.textContent) && /Training Agencies/.test(d.body.textContent) && /Unique PLOs/.test(d.body.textContent));
   check("(lazy) forty rows render and Load more reveals the rest", d.querySelectorAll(".ccl-table tbody tr").length === 40);
   d.querySelector(".ccl-more button").click();
