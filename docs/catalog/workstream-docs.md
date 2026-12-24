@@ -15,7 +15,7 @@ related:
 
 Scopes, plans, specs, briefs and workstream handoffs — everything in `docs/` that is not a lessons doc or a session handoff.
 
-124 document(s).
+125 document(s).
 
 | Title | File | Created | Updated |
 |---|---|---|---|
@@ -50,6 +50,7 @@ Scopes, plans, specs, briefs and workstream handoffs — everything in `docs/` t
 | [CPL presentations — workstream handoff (StarBOG)](../cpl_presentations_handoff.md) | `cpl_presentations_handoff.md` | 2026-07-20 |  |
 | [CPL Project Tracker — Roadmap Archive (completed work)](../roadmap_archive.md) | `roadmap_archive.md` | 2026-06-04 |  |
 | [CPL Project Tracker — Roadmap Archive, part 10](../roadmap_archive_10.md) | `roadmap_archive_10.md` | 2026-12-15 |  |
+| [CPL Project Tracker — Roadmap Archive, part 11](../roadmap_archive_11.md) | `roadmap_archive_11.md` | 2026-12-24 |  |
 | [CPL Project Tracker — Roadmap Archive, part 2](../roadmap_archive_2.md) | `roadmap_archive_2.md` | 2026-10-25 |  |
 | [CPL Project Tracker — Roadmap Archive, part 3](../roadmap_archive_3.md) | `roadmap_archive_3.md` | 2026-10-25 |  |
 | [CPL Project Tracker — Roadmap Archive, part 4](../roadmap_archive_4.md) | `roadmap_archive_4.md` | 2026-10-25 |  |
