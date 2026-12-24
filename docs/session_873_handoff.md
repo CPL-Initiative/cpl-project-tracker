@@ -486,3 +486,57 @@ Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost:
 tokens of context, not measured) + $0 paid reads (one Sierra smoke run, two billed answers); 13:12-13:45 UTC.
 Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 1 (5
 closed, 9 rechecked).
+
+**The 14:12Z firing (S872n, one session, no worker agents; the night's last).** No pull request was open at the
+start (#5384 merged at 13:35Z) and no run of a session was in flight. The lock was taken as
+`S873n 2026-12-24T14:12Z` (the name is only a string). Not the night's first firing, so no dashboard dispatch (two
+good runs today already); the night's one full read and one preparation run were used at 06:12Z. COBIx's newest
+comment on #3358 is still that of Dec 22. This firing took the programs finder rows and the item-1 rows dated Dec 9.
+
+- **Hunt rows past their date: 102 of 217 at the start, 91 of 217 at the end.** Eleven rechecked on evidence
+  through `kb/hunt_rows.py`, each to Dec 31; none closed.
+- **The item-1 round's unpinned programs, read live at 14:15Z** (`program_requirement_records`, by college and
+  control number; no record is checked by a person):
+
+| Hunt row | Programs | Hold a live record | Hold none |
+|---|---|---|---|
+| `hunt-programs-item1-page-held` | 98 | 20 | 78 |
+| `hunt-programs-item1-pdf-page-candidate` | 29 | 9 | 20 |
+| `hunt-programs-item1-other-college-page` | 21 | 0 | 21 |
+| `hunt-programs-item1-weak-heading` | 11 | 0 | 11 |
+| `hunt-programs-item1-short-listing` | 18 | 0 | 18 |
+
+  The 29 that are live are named on their two rows. Mt. San Antonio 24088 Landscape Irrigation still holds no
+  record and 08049 is live from the same certificate page, so the duplicate-control-number question is open.
+- **Three finder rows name no program** (`hunt-programs-finder-not-in-catalog` 31, `-sibling-claimed` 29,
+  `-near-miss` 15): their source gives only the Dec 2 counts, so each reads "outcome not recorded" with the step
+  that names its programs from the census. Not done tonight: that naming.
+- **Named examples that are live:** Hartnell 08871, 31592 and 31593; Allan Hancock 05849 and 05863; San Jose City
+  18449 and 22225, San Diego City 22352 and Cabrillo 11293 (`hunt-programs-h`). Not tested tonight: whether rule A
+  still refuses Hartnell's "Info" heading and rule B Allan Hancock's degree pages. The list of the 17 named holds is
+  in a workspace file the repo does not hold; the other 14 read "outcome not recorded".
+- **Steps 5 and 6** (live read 14:14Z): no to-do marked done since 13:16Z; the same six Library records read
+  `requested` (newest Dec 16). Steps 7 to 9 were not read again this firing (last read 13:16Z). Step 10 ran at
+  10:12Z. Programs ready to read: 3 (census of 09:29Z; floor 25), so no paid read.
+
+**Hunt rows.** Added 0, closed 0, rechecked 11.
+
+`cpl_memory` row: `m-hunt-rows-item1-buckets-remeasured-s872n` (undo: delete the slug). The docs lint ran.
+
+**For the next firing.** 1. City College of San Francisco's new-only reread (91 courses) as the next night's full
+read; compare its blocks with the live table before the load. 2. Thursday's rotation, 06:12Z Dec 25. 3. Step 10 for
+Dec 25 UTC. 4. Monterey Peninsula's two Chemistry records: the pins, the read and the replace. 5. Name the programs
+behind the three finder rows and the 17 named holds, then fold or close. 6. Hunt rows oldest first:
+`hunt-subjects-1` and `-2` are Sam's to rule (Dec 4), `hunt-signin-magic-link-template` is a person's paste,
+`hunt-crs-map-cr-id` is Malone's, then `hunt-courses-acalog-parser` and the three SkyView rows of Dec 9 (COBIx's).
+
+**Open at the end:** the pull request that carries this section (hunt rows and this section; low-risk, it merges on
+a passing `test`).
+
+**Let go:** no PR subscription, check-in or artifact watch was made. No vault note (a night firing writes none).
+The queue lock is released.
+
+Mode: single (3 programs ready, 0 rotation captures, 0 outline runs left tonight, 102 hunt rows past their date).
+Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$3 (an estimate from about 150k
+tokens of context, not measured) + $0 paid reads; 14:12-14:30 UTC. Collected: 0/0 rows; outline rows 0.
+Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0 (0 closed, 11 rechecked).
