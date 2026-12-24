@@ -2,13 +2,13 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 326,
-    "frees": 26448,
+    "rows": 327,
+    "frees": 26596,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 16,
-      "courses": 26448,
+      "courses": 26596,
       "credentials": 846,
       "other": 6297,
       "programs": 2501
@@ -105,6 +105,10 @@
       "reader_build_item": {
         "rows": 1,
         "frees": 151
+      },
+      "reader_shows_superseded_row": {
+        "rows": 1,
+        "frees": 148
       },
       "programs_item1_pin_untried": {
         "rows": 4,
@@ -2196,6 +2200,36 @@
       "recheck_note": "S866n, 2026-12-23 (the 07:12Z firing): looked at, not built. What keeps the row open is unchanged: the wanted list leaves out the state's Active-program courses no program record names. Last night's Orange Coast reread asked 90 courses from the records' list (#5333)."
     },
     {
+      "area": "courses",
+      "id": "hunt-courses-commons-slo-list-shows-superseded-reads-s872n",
+      "key": "hunt-courses-commons-slo-list-shows-superseded-reads-s872n",
+      "kind": "reader_shows_superseded_row",
+      "source": "commons_canonical_lists.js, outcomeQuery (course_outcomes, kind slo, order id.asc, no pick of the newest read); a live read of course_outcomes at 2026-12-24, about 08:20Z",
+      "reason": "The Commons lists of course SLO statements and of course SLOs read every course_outcomes row in id order, so a course with SLO rows from two reads is listed twice, once with its superseded text. The second list's caption reads \"one row per college and course code\". Program Requirements, CPL Pathways and the course lookup pick the newest read's block; this page does not. The S872n 06:12Z firing counted 148 courses statewide with SLO rows from more than one read (live read 06:52Z). The fix is at the page's query (a view or a function that answers the newest read's row per college, course and kind, which is a migration and so a reviewed pull request), never a delete of the older rows.",
+      "examples": [
+        "Golden West College CHEM G180: id 7520 (read 41399075269, 7 items, the first is the heading \"Course Outcomes\") and id 170667 (read 44251936045, 6 items, the current one)",
+        "Golden West College ENGL G110: id 7587 (4 items) and id 170813 (3 items, the current one)",
+        "Golden West College MUS G261: id 7945 (7 items, with institutional outcomes) and id 171539 (4 items, the current one)"
+      ],
+      "found_on": "2026-12-24",
+      "recheck_on": "2026-12-28",
+      "owner": "COBI (Courses)",
+      "frees": {
+        "n": 148,
+        "what": "courses listed twice"
+      },
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "pillar": "Collect",
+      "from": "S872n night run, 2026-12-24 (the 08:12Z firing; docs/session_873_handoff.md, the night section)",
+      "leaves_when": "The Commons SLO lists show one row per college and course, the newest read's, with a test that fails on a second row.",
+      "college": "Statewide"
+    },
+    {
       "area": "programs",
       "id": "hunt-programs-i1read-pins-not-tried-s773n",
       "key": "hunt-programs-i1read-pins-not-tried-s773n",
@@ -4172,7 +4206,8 @@
       ],
       "pillar": "Collect",
       "from": "S872n night run, 2026-12-24 (the 06:12Z firing; docs/session_873_handoff.md, the night section)",
-      "leaves_when": "The 24 older rows are deleted by a reviewed, guarded migration with a backup, and the loader holds or names a second block from another read, with its guard test."
+      "leaves_when": "The loader names a block posted beside another read's row and holds an older read's block under a newer read's row, with its guard tests, merged on main. The 24 older rows stay: each is superseded by the newer read's row, as the table's rule says.",
+      "recheck_note": "S872n, 2026-12-24 (the 08:12Z firing): a second look reverses the delete this row asked for. The table's rule is that the newest read per college, course and kind is current, and every reader ranks a row by its loaded_at. A live read at about 08:20Z shows the newer read's row is the current one in 24 of 24 pairs. In the 22 SLO pairs the older row is the Nov 2 read's, which carries the heading \"Course Outcomes\" as its first outcome (22 of the 476 header rows of f-golden-west-476-header-rows-s690), so the load put the cleaner Nov 18 block on top. Program Requirements, CPL Pathways and the course lookup each show the newest read's block only (currentOutcomes, currentOutcomeRows, newestReadRun). No row is deleted. Left on this row: the loader change in the pull request of branch claude/s872n-loader-older-read-hold, which names every block posted beside another read's row on the receipt and holds an older read's block when a newer read's row is live; a replay on Golden West's filed reads names exactly these 24 and holds 0. Coastline's cccd load runs after that change merges, with --dry first. The one page that lists both rows is the Commons list (hunt-courses-commons-slo-list-shows-superseded-reads-s872n)."
     },
     {
       "kind": "outline_read_fault",
