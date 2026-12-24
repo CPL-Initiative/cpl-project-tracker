@@ -111,7 +111,7 @@ const open = (x) => txt(x.d.querySelector(".ccl-side-h"));
   const o = load("#commons/ase");
   await o.M.boot(); await settle();
   check("link 1 ⭐: #commons/ase opens the Credentials list on the ASE rows", o.w.location.hash === "#" + at("Automotive Service Excellence")
-    && o.d.querySelector("#ccl-tab-credentials").getAttribute("aria-selected") === "true" && o.d.querySelector(".ccl-find").value === "Automotive Service Excellence");
+    && o.d.querySelector("#ccl-tab-credentials").getAttribute("aria-current") === "true" && o.d.querySelector(".ccl-find").value === "Automotive Service Excellence");
   check("link 2: the view reports the address it shows", reported(o) === at("Automotive Service Excellence"));
 
   check("look: the Loading placeholder's centered style is cleared", !o.d.getElementById("commons-root").hasAttribute("style"));

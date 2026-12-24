@@ -1,0 +1,137 @@
+// The canonical lists' own tools (#commons/lists): key numbers per list, AI Assist for every list or one, and Arrange
+// lists (Sam, 2026-12-24: "an AI Assist button at the page level ... AND allows for the AI assist to be limited to the
+// card I'm on"; "more key numbers for each card if I expand"; "Allow me to reorder the cards and show or hide them").
+//
+// WHAT THIS GUARDS:
+//   (K) every key number finds its source in the committed priority_items.json, reads TBA when unread and never a zero,
+//       and a live figure counts this page's rows;
+//   (A) AI Assist keeps the Priority List's order, then the numbers no open job covers; the list and need limits hold in
+//       the list and in the prompt; it follows the list opened; a failed read says so;
+//   (R) a move, a hide and the open key numbers last across a visit; an address opens a hidden list; the last list shown
+//       cannot be hidden; a damaged arrangement reads as none;
+//   (S) one sidebar at a time: a row's Details or Curate take the panel's place.
+// Run from repo root: node tests/canonical_lists_desk.test.js
+const fs = require("fs");
+const { JSDOM } = require("jsdom");
+const results = [];
+function check(n, c, why) { results.push([n, !!c, why]); }
+const txt = (e) => ((e && e.textContent) || "").replace(/\s+/g, " ").trim();
+const SRC = ["team_phrase.js", "commons_canonical_lists.js"].map((f) => fs.readFileSync(f, "utf8"));
+const REAL = JSON.parse(fs.readFileSync("kb/status/priority_items.json", "utf8"));
+const KEY = "cplCommons.listsLayout.v1";
+
+const line = (metric, n, of) => ({ label: metric, metric: metric, n: n, of: of == null ? null : of });
+const job = (id, card, pillar, list, extra) => Object.assign({ id: id, name: "Job " + id, card: card, pillar: pillar, list: list, metric: "5 things", n: 5, to: "#there/" + id,
+  order: { stage: 2, stage_name: "Subjects", gate_job: false, gate_met: true }, rank: { unit: null, courses: 0 } }, extra || {});
+const FIX = { generated_at: "2026-12-24T14:39:02Z",
+  order_of_operations: { stages: [1, 2, 3, 4, 5, 6], gates: { credentials: { n: 36, of: 220 } } },
+  items: [job("confirm", "courses", "Curate", "sam", { n: 7, order: { stage: 2, stage_name: "Subjects", gate_job: true, gate_met: false }, rank: { unit: "M-ID", courses: 1200 } }),
+    job("skills", "credentials", "Collect", "sam"), job("exhibit", "exhibit", "Curate", "sam"),
+    job("catalogdata", "colleges", "Collect", "cobi", { metric: "68,576 items: Programs 1,124, Program outcomes 4,500, Course SLOs 24,834" }), job("signin", "interconnect", "Connect", "cobi")],
+  card_items: [{ card: "exhibit", lines: [line("titles_filed", 4517, 6292), line("credentials_no_subject", 1)] },
+    { card: "credentials", lines: [line("credentials_with_credit", 1627, 3183), line("industry_skills", 252, 7522)] },
+    { card: "programs", lines: [line("programs_neither", 1124, 19803)] }, { card: "subjects", lines: [line("courses_held_for_code", 0)] }] };
+
+function mount(store, prio) {
+  const dom = new JSDOM('<!doctype html><html><head></head><body><div id="commons-root"></div></body></html>', { url: "https://example.org/index.html#commons/lists", runScripts: "dangerously" });
+  const w = dom.window;
+  store.cpl_team_pass = "phrase";
+  Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
+  const files = { "kb/status/priority_items.json": prio, "kb/status/canonical_lists_registry.json": {},
+    "kb/discipline_canonical_subj4.json": { disciplines: { Biology: { canonical_subj4: "BIOL" }, Chemistry: { canonical_subj4: "CHEM" } } } };
+  w.fetch = (url) => {
+    const p = String(url).replace(/^https?:\/\/[^/]+/, "").replace(/^\//, "").split("?")[0], j = files[p];
+    if (!j) return Promise.resolve({ ok: false, status: 404, headers: { get: () => null }, text: () => Promise.resolve(""), json: () => Promise.reject(new Error("404")) });
+    return Promise.resolve({ ok: true, status: 200, headers: { get: () => null }, text: () => Promise.resolve(JSON.stringify(j)), json: () => Promise.resolve(JSON.parse(JSON.stringify(j))) });
+  };
+  SRC.forEach((s) => { const t = w.document.createElement("script"); t.textContent = s; w.document.body.appendChild(t); });
+  const d = w.document, L = w.CPL_CANONICAL_LISTS, $ = (s) => d.querySelector(s), $$ = (s) => Array.from(d.querySelectorAll(s));
+  return { w, d, L, $, $$, store, go: async (tab) => { await L.boot($("#commons-root"), tab || ""); await settle(); },
+    click: (s) => { const b = $(s); if (!b) throw new Error("no control " + s); b.click(); },
+    pick: (s, v) => { const e = $(s); e.value = v; e.dispatchEvent(new w.Event("change", { bubbles: true })); } };
+}
+async function settle() { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 0)); }
+
+(async function () {
+  /* (K) the committed file */
+  const r = mount({}, REAL); await r.go();
+  /* By name, not by figure: a nightly build that could not read one measure shows TBA and must not turn main red. */
+  const has = (q) => q.live || (q.gate && REAL.order_of_operations.gates[q.gate]) || (q.job && (!q.re || !REAL.items.some((i) => i.id === q.job) || q.re.test(REAL.items.find((i) => i.id === q.job).metric)))
+    || (q.card && REAL.card_items.some((c) => c.card === q.card && c.lines.some((l) => l.metric === q.metric)));
+  const lost = r.L.TABS.reduce((all, k) => all.concat((r.L.KEYS[k] || []).filter((q) => !has(q)).map((q) => k + ": " + q.w)), []);
+  check("(K) every key number finds its source in the committed file", !lost.length, lost.join("; "));
+  check("(K) every key number has its words, a need and a place", Object.keys(r.L.KEYS).every((k) => r.L.TABS.includes(k) && r.L.KEYS[k].every((q) => q.w && q.o && /^(Collect|Curate|Connect)$/.test(q.p) && /^#/.test(q.href))));
+
+  const store = {}, x = mount(store, FIX); await x.go();
+  const { $, $$, click, pick, d } = x;
+  check("(K) key numbers start closed", !$(".ccl-keys") && $('[data-keys="exhibits"]').getAttribute("aria-expanded") === "false");
+  click('[data-keys="exhibits"]');
+  check("(K) an expanded list shows titles to completion, the total less what is done", /^1,775 ?exhibit titles to completion ?4,517 of 6,292 done/.test(txt($("#ccl-keys-exhibits .ccl-kn"))), txt($("#ccl-keys-exhibits")));
+  check("(K) one is one, and an unread list reads TBA, never a zero", /1 ?credential with no common subject/.test(txt($("#ccl-keys-exhibits"))) && /TBA ?titles waiting for a common title/.test(txt($("#ccl-keys-exhibits"))));
+  check("(K) the expander keeps the focus and says it is open", d.activeElement === $('[data-keys="exhibits"]') && d.activeElement.getAttribute("aria-expanded") === "true");
+  check("(K) program outcomes are read from the job's own figure", x.L.keyNumbers("plos")[0].n === 4500);
+  check("(K) a list with no key number says so", (click('[data-keys="ppm"]'), /No key number is set/.test(txt($("#ccl-keys-ppm")))));
+
+  /* (A) */
+  click("#ccl-ai-open");
+  const ids = () => $$("#ccl-ai-list > li").map((l) => l.getAttribute("data-ai"));
+  check("(A) five first, then Show all", ids().length === 5 && !!$("#ccl-ai-all"));
+  click("#ccl-ai-all");
+  check("(A) the Priority List's order leads", ids().slice(0, 5).join() === "confirm,skills,exhibit,catalogdata,signin");
+  check("(A) then only numbers no open job covers, and none at zero", ids().slice(5).join("|") === "exhibits:exhibit titles to completion|exhibits:credential with no common subject|credentials:credentials with no college giving credit yet|programs:programs still to collect", ids().slice(5).join("|"));
+  check("(A) a job says what it holds up and what it affects", /It holds up stage 2 \(Subjects\) and the stages after it\. It affects about 1,200 courses\./.test(txt($('[data-ai="confirm"]'))));
+  pick("#ccl-ai-pillar", "Connect");
+  check("(A) Connect alone", ids().length === 2 && $$("#ccl-ai-list .ccl-src").every((e) => /^Connect/.test(txt(e))));
+  pick("#ccl-ai-pillar", ""); pick("#ccl-ai-scope", "subjects");
+  check("(A) one list alone", ids().join() === "confirm");
+  click("#ccl-ai-copy");
+  const p = $("#ccl-ai-prompt").textContent;
+  check("(A) the prompt names the list and carries only its figures", /canonical lists, Subjects:/.test(p) && /- Subjects: 7 common courses/.test(p) && !/- Exhibits:/.test(p) && /1\. Job confirm/.test(p) && !/Sky|COBIx/.test(p));
+  click("#ccl-tab-exhibits"); await settle();
+  check("(A) limited to one list, it follows the list opened", $("#ccl-ai-scope").value === "exhibits" && !!$("#ccl-desk"));
+  click("#ccl-desk-close");
+  check("(A) Close gives the focus back", d.activeElement.id === "ccl-ai-open" && !$("#ccl-desk") && !!$(".ccl-side"));
+  click('.ccl-panel-top [data-assist]');
+  check("(A) the open list's own AI Assist is limited to it", $("#ccl-ai-scope").value === "exhibits");
+  click("#ccl-tab-subjects"); await settle();
+
+  /* (S) */
+  check("(S) one sidebar at a time", $$(".ccl-side").length === 1);
+  click(".ccl-table tbody .ccl-item-btn");
+  check("(S) a row's Details take its place", !$("#ccl-desk") && $(".ccl-side").getAttribute("aria-label") === "Details");
+  click("#ccl-ai-open"); click(".ccl-curate");
+  check("(S) and so does Curate", !$("#ccl-desk") && $(".ccl-side").getAttribute("aria-label") === "Curate");
+  click("#ccl-ai-open"); click(".ccl-curate");
+  check("(S) Curate under the panel opens on the first press", $(".ccl-side").getAttribute("aria-label") === "Curate");
+
+  /* (R) */
+  const order = (m) => m.$$(".ccl-lc").map((l) => l.getAttribute("data-list"));
+  click("#ccl-arrange");
+  click('[data-arr="exhibits:top"]');
+  check("(R) Top moves the list first, says so and keeps the focus on its row", order(x)[0] === "exhibits" && /Exhibits is now 1 of 15/.test(txt($("#ccl-arr-said"))) && /^exhibits:/.test(d.activeElement.getAttribute("data-arr")));
+  click('[data-arr="subjects:down"]'); click('[data-arr="ppm:hide"]');
+  check("(R) Down and Hide", order(x).slice(0, 3).join() === "exhibits,courses,subjects" && !order(x).includes("ppm") && /1 list hidden: PPM/.test(txt($(".ccl-hid"))));
+  const y = mount(store, FIX); await y.go();
+  check("(R) it lasts across a visit, and the address with no list opens the first", order(y).join() === order(x).join() && y.$("#ccl-tab-exhibits").getAttribute("aria-current") === "true" && !!y.$("#ccl-keys-exhibits"));
+  await y.go("ppm");
+  check("(R) an address opens a hidden list", txt(y.$("#ccl-panel-h")) === "PPM" && !y.$("#ccl-tab-ppm"));
+  y.click(".ccl-hid button");
+  check("(R) Show all lists", order(y).length === 15);
+  y.click("#ccl-arrange"); y.L.TABS.slice(1).forEach((k) => y.click('[data-arr="' + k + ':hide"]'));
+  check("(R) the last list shown cannot be hidden", order(y).length === 1 && y.$('[data-arr="subjects:hide"]').hasAttribute("disabled"));
+  y.click("#ccl-arr-reset"); y.click('[data-keys="exhibits"]'); y.click('[data-keys="ppm"]');
+  check("(R) the standard arrangement clears what was saved", order(y).join() === y.L.TABS.join() && !(KEY in store));
+  const z = mount({ [KEY]: '{"order":"x","hidden":["nope"],"open":7}' }, null); await z.go();
+  check("(R) a damaged arrangement reads as none", order(z).join() === z.L.TABS.join());
+
+  /* a failed read */
+  z.click("#ccl-ai-open");
+  check("(A) a failed read says so, never that nothing waits", /could not be read/.test(txt(z.$("#ccl-ai"))) && !/Nothing is waiting/.test(txt(z.$("#ccl-ai"))));
+  z.click('[data-keys="exhibits"]');
+  check("(K) and its key numbers read TBA", z.$$("#ccl-keys-exhibits .ccl-kn-n").every((n) => txt(n) === "TBA"));
+
+  let bad = 0;
+  results.forEach((q) => { console.log((q[1] ? "PASS " : "FAIL ") + q[0] + (q[1] || q[2] == null ? "" : "  [" + q[2] + "]")); if (!q[1]) bad++; });
+  console.log(results.length - bad + "/" + results.length + " passed");
+  process.exit(bad ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

@@ -132,7 +132,7 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
   await open.w.CPL_CANONICAL_LISTS.boot(open.d.getElementById("commons-root"), "subjects");
   await settle();
   const d = open.d;
-  check("(tabs) fifteen tabs, Subjects selected", d.querySelectorAll(".ccl-tab").length === 15 && d.querySelector("#ccl-tab-subjects").getAttribute("aria-selected") === "true");
+  check("(tabs) fifteen tabs, Subjects selected", d.querySelectorAll(".ccl-tab").length === 15 && d.querySelector("#ccl-tab-subjects").getAttribute("aria-current") === "true");
   const page = txt(d.querySelector(".ccl"));
   check("(status) Curated and Not curated are the status words, and Settled is not shown",
     /Curated/.test(page) && /Not curated/.test(page) && !/\bSettled\b/.test(page));
