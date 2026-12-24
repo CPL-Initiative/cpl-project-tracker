@@ -428,8 +428,7 @@ const AUDIT = { title_cards: [
   check("(8) one choke point: Accept, Combine and Re-point call foldWrite, the guard's words live once, and the old chain-type walk is gone",
     /function listSuggestAccept\(r, sg\) \{ return foldWrite\(r, sg\.to\); \}/.test(src) && /function leftCombineBox[\s\S]*?foldWrite\(r, to,/.test(src)
     && /function listRepoint[\s\S]*?foldWrite\(r, pf\.to,/.test(src) && !/chainType|sg\.via|via: to/.test(src)
-    && (src.match(/combine across groups: /g) || []).length === 1 && (src.match(/function foldLanding\(/g) || []).length === 1
-    && /function relSave[\s\S]*?foldGate\(/.test(src) && /function approveRename[\s\S]*?foldGate\(/.test(src));
+    && (src.match(/combine across groups: /g) || []).length === 1 && (src.match(/function foldLanding\(/g) || []).length === 1);
 
   // (9) S679, the second reader's third pass. (a) The guard fails closed: a 404 on the CPL types file holds the List's
   //     Accept with nothing written, the next press fetches the file again, and the guard then reads the types.
@@ -506,7 +505,7 @@ const AUDIT = { title_cards: [
     fieldOf(postsOf(s9), "unified_title_merge_confirm").some((b) => b.value === "Paramedic") && fieldOf(postsOf(s9), "cpl_type_group_override").length === 1, JSON.stringify(postsOf(s9)));
   check("(9c) every arm and read of the override goes through guardKey, keyed by a surface",
     /function guardKey\(surface, key\)/.test(src) && !(src.match(/LEFT\.guard\[(?!gk\]|k\]|guardKey\()/g) || []).length
-    && /surface: "combine"/.test(src) && /surface: "repoint"/.test(src) && /"related"\)/.test(src) && /"batch"\)/.test(src) && /guardKey\("move"/.test(src));
+    && /surface: "combine"/.test(src) && /surface: "repoint"/.test(src) && /guardKey\("move"/.test(src));
 
   const failed = results.filter(function (r) { return !r[1]; });
   results.forEach(function (r) { console.log((r[1] ? "PASS " : "FAIL ") + r[0] + (r[1] || !r[2] ? "" : "\n     " + r[2])); });

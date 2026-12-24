@@ -14,7 +14,6 @@
 //
 // What it reads:
 //   kb/exhibits_review.json          the held titles, written nightly by kb/_build_exhibits_review.py
-//   kb/exhibits_review_courses.json  the courses behind a could-adopt chip, fetched on the first click
 //   kb/exhibits_adoption.json        Exhibit Adoption's per-credential view (Sheet 147 step 3), read with the
 //                                    List: what each college articulated, the courses each
 //                                    could-adopt college already teaches, the exhibits, the field, the peer median
@@ -26,14 +25,9 @@
 //                                    database (the student-detail ADR), so this page never holds a count
 //                                    under ten. Without a reviewer sign-in the queue keeps the builder's
 //                                    order, the most widely articulated title first.
-// What it writes, signed in as a reviewer: the CER's own kb_curation rows, _UNCLASSIFIED::<local title>
-// with unified_title_assignment and issuing_agency_assignment, exactly as the CER's Unclassified Save
-// writes them. The nightly fold adds them to the reference. A conflict's Change to Proposed Title clears
-// the saved assignment (the CER's "Keep the reference's title"); re-keying a person-reviewed entry stays
-// a session's reviewed change.
-//
-// The buttons, read from Sam's words: the current title is the exhibit's latest decision (its local title,
-// or the title a person saved for a conflict); the proposed title is the box, which he may edit first.
+// The cards that name a waiting title, settle a conflict, take another look and rename a batch left this tab for the
+// Commons Exhibits list (commons_canonical_lists.js; Commons retirement, item 11, 2026-12-23), which writes the same
+// _UNCLASSIFIED::<local title> rows. This tab still reads those saves, so its Queue and Progress count what is open.
 //
 // The credential's issuer and training sites (Sheet 147's order, step 2): every credential in the reference, from
 // credential_reference_data.js (loaded on the first visit to the List) and the live _CREDENTIAL_REVIEW::
@@ -47,30 +41,11 @@
 // set to the sites joined, so a reader that takes one trainer (the bake, MAP export, the CER tab) stays
 // right. kb/_apply_credential_review.py resolves the two the way resolveSites() does here.
 //
-// Another look (Sam, 2026-10-31, after his pass through Review): "build an audit process as part of the
-// overall procedure to look for opportunities to take another look at exhibits that look the same but
-// still have differences and things we can fold and correct". kb/_sweep_exhibit_titles.py writes
-// kb/exhibits_sweep.json nightly: cards of titles already in the reference, each with its proposed title,
-// why, and the local titles it moves. Change to Proposed Title saves each local title's _UNCLASSIFIED::
-// assignment and issuer as Review does, and unified_title_supersedes, the title it replaces: the fold
-// re-points a title a person approved only while that title still stands. Keep Current Title saves
-// title_sweep_kept, the proposal declined, which the sweep never shows again.
-//
-// Sam, 2026-10-31, at the last card of his pass, a conflict that would not save: "anything with an ASE cert in
-// the title should auto-populate the issuer and allow me to accept it. When I enter text in the issuer or
-// trainer box, it should search for text matches for existing items and present option to click with each
-// text entry". So a conflict card's Change and Keep save the way Another look does, with
-// unified_title_supersedes naming the reviewed title (the fold re-points it only while that title still
-// stands); a title that is an ASE certification fills its issuer box with ASE until he types his own (a course
-// aligned to a test keeps its college or school, Sam's later word that day); and the issuer
-// and training-site boxes offer the names already in the reference (kb/exhibits_review.json's issuers and
-// sites, and the credential view's rows once read).
-//
 // Rules (Sam, 2026-10-31: "can you add a link to a view of all the rules used to suggest or fold exhibit
 // titles?"): the view lists every procedure in kb/cer_procedures.json (its words, who set it and when, what
 // it settled and held on the last procedures run, kb/cer_procedures_out/latest.json) and Another look's
-// rules (kb/exhibits_sweep.json), then the rules sent to the routine. Linked from the views row and from
-// Another look's rule filter, at #exhibits/rules.
+// rules (kb/exhibits_sweep.json), then the rules sent to the routine. Linked from the views row, at
+// #exhibits/rules.
 //
 // Rules sent to the routine (Sam, Open Asks Sheet 149 card 2, 2026-10-31, "routine": "Can we, should we be able to run this added
 // rule from the Exhibits tab rather than a session? ... Or have an agent run the rule and return the results?").
@@ -89,12 +64,10 @@
 
   var ROOT_ID = "exhibits-root";
   var DATA_URL = "kb/exhibits_review.json";
-  var COURSES_URL = "kb/exhibits_review_courses.json";
   var ADOPTION_URL = "kb/exhibits_adoption.json";
   var SUPABASE_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co";
   var UNCLASS_PREFIX = "_UNCLASSIFIED::";
   var FIELD_TITLE = "unified_title_assignment";
-  var FIELD_ISSUER = "issuing_agency_assignment";
   var CRED_DATA = "credential_reference_data.js";
   var CRED_PREFIX = "_CREDENTIAL_REVIEW::";
   var FIELD_CRED_ISSUER = "issuing_agency_override";
@@ -171,19 +144,19 @@
     if (!x.t) return "No CPL type on the record or in the exhibit id";
     return x.t + (x.k ? ", " + x.k : "") + (x.ts === "id" ? " (read from the exhibit id; MAP's type is not on the record)" : "");
   }
-  /* rows: [{ id, title }] in the order the view holds them; proposed: the Review card's proposed name, when there is one. */
-  function exhSbsBody(rows, label, proposed) {
+  /* rows: [{ id, title }] in the order the view holds them. */
+  function exhSbsBody(rows, label) {
     if (EXH_SBS.failed) return [el("p", { cls: "exh-muted exh-small", text: "The side by side file (" + EXH_SBS_URL + ") did not arrive: " + EXH_SBS.failed + ". Close the view and open it again to try once more." })];
     if (!EXH_SBS.data) return [el("p", { cls: "exh-muted exh-small", text: "Reading the side by side file…" })];
     var by = EXH_SBS.data.exhibits || {};
-    var cols = [["MAP exhibit", 14], ["Local title, as the college entered it", 22], [proposed ? "Proposed canonical title" : "Canonical title", 18],
+    var cols = [["MAP exhibit", 14], ["Local title, as the college entered it", 22], ["Canonical title", 18],
       ["Official source", 30], ["CPL type", 16]];
     var body = el("tbody", null, rows.map(function (m) {
       var x = by[m.id] || {};
       return el("tr", null, [
         el("td", null, [el("a", { href: mapUrl(m.id), target: "_blank", rel: "noopener", cls: "exh-pn-id", text: m.id, "aria-label": m.id + " in MAP (opens a new tab)" })]),
         el("td", { text: m.title || x.l || "" }),
-        el("td", { text: proposed || x.c || "Not under a canonical title in the file" }),
+        el("td", { text: x.c || "Not under a canonical title in the file" }),
         el("td", { text: exhSbsSource(x) }),
         el("td", { text: exhSbsType(x) })
       ]);
@@ -192,34 +165,16 @@
       el("table", { cls: "exh-sbs-table" }, [el("colgroup", null, cols.map(function (c) { return el("col", { style: "width:" + c[1] + "%" }); })),
         el("thead", null, [el("tr", null, cols.map(function (c) { return el("th", { scope: "col", text: c[0] }); }))]), body])])];
   }
-  var IN_REF = "In the reference";
   var MAP_PAGE = "https://cpldashboardcccco.azurewebsites.net/insights/exhibit-courses";
   var MAP_VIEW = "&View=Non-Military";
-  var CHIP_MAX = 10;
   var CONFLICT = "Conflict with the reference";
-  var STEPS = ["Proposed", "Wording check", "Two issuers", CONFLICT];
   var SWEEP = "Another look";
   var SWEEP_URL = "kb/exhibits_sweep.json";
-  /* The titles beside a Review card and the rename batch (kb/_build_exhibits_related.py; Sam, 2026-11-11). */
+  /* The reference's titles, families and earlier names (kb/_build_exhibits_related.py; Sam, 2026-11-11). */
   var RELATED_URL = "kb/exhibits_related.json";
-  /* The Same subject list beside a Review card (kb/_build_exhibits_review.py; Sam, 3:16 PM PT 2026-11-18). */
-  var SUBJECTS_URL = "kb/exhibits_review_subjects.json";
-  var RENAME = "Rename batch";
-  var RENAMED = "Renamed titles";
-  /* A rename batch row skipped: the proposal declined, so the batch does not offer it again. */
-  var FIELD_RENAME_KEPT = "cert_rename_kept";
   var FIELD_SUPERSEDES = "unified_title_supersedes";
   var FIELD_KEPT = "title_sweep_kept";
   var ASE_ISSUER = "National Institute for Automotive Service Excellence (ASE)";
-  /* The certification itself opens with ASE (ASE A8 — Engine Performance). A course aligned to a test names it in
-     parentheses and keeps its college or school as issuer (Sam, 2026-10-31: "Agree on your call on the college as
-     issuer"). */
-  var ASE_CERT_TITLE = /^\s*(?:ASE\b|Automotive Services? Excellence\b|National Institute for Automotive Service Excellence\b)/i;
-  /* The certification named the way Sam ruled on 2026-11-11 (kb/cert_naming.py): its official name first, its code in
-     parentheses, "Medium/Heavy Truck Parts Specialist (ASE P1)". The title carries the credential's issuer, ASE (his
-     ruling 1 on #3110 the same day, which replaced "keep the college as issuer on the P1 title"); the college that
-     gives the credit by its own exam shows on its local exhibit, as that exhibit's assessor. */
-  var ASE_CERT_FORM = /\(ASE\s+(?:[A-Z]\d|xEV)\)\s*$/;
   var OPTS_MAX = 8;
   var REQ_PREFIX = "_CER_PROCEDURE_REQUEST::";
   var FIELD_REQ = "cer_procedure_request";
@@ -229,53 +184,22 @@
   var PROC_REPORT_URL = "kb/cer_procedures_out/latest.json";
   var PR_BASE = "https://github.com/CPL-Initiative/cpl-project-tracker/pull/";
   var ROUTINE_WHEN = "The CPL queue routine's first run of the night, at 10:12 PM Pacific";
-  /* What each CER step means, in a sentence or two (the chip's hover; the mock-up's words). */
-  var TIPS = {
-    "": "Every held title, most students first.",
-    "Proposed": "A rule or the classifier suggested a title, but not surely enough to save it. It waits for a person to keep, change or edit it.",
-    "Wording check": "The suggested title is likely right, but a word in it failed a quality check: a leftover course code, a dangling word or a method word. A person confirms it.",
-    "Two issuers": "The suggested title would join this exhibit to a credential the reference gives another issuer. A person decides whether they are one credential or two.",
-    "Saved, not folded": "A person or a rule saved the title. The nightly run adds it to the reference, and no one needs to act.",
-    "In the reference": "Settled. The exhibit sits under its canonical credential, and the tabs and public pages show that name.",
-    "Conflict with the reference": "The title saved for this exhibit disagrees with one a person already approved. The nightly run never overwrites a person's decision, so it waits for you.",
-    "Rename batch": "Titles in the reference that are not named the way certifications now are: the official name first, the code in parentheses. Nothing is renamed until you approve the batch.",
-    "Another look": "Titles already in the reference that still differ from their neighbors: an ASE test to name, Roman numerals, a language level, a course number left in, a level that disagrees, or two titles to combine. Built nightly."
-  };
 
   var state = {
-    data: null, error: null, filter: "", cur: 0,
-    students: null, studentsWord: "", total: null,
-    done: {}, decidedHere: {}, reviewReadErr: "", reviewReading: false, reviewSettled: {}, note: "", courses: null, coursesErr: false, drafts: {}, teachDraft: "",
-    // Back (Sam, 2026-10-31): the cards decided or skipped this visit, newest last, as {raw, saved}.
-    history: [], bulkAsk: false, bulkBusy: false,
-    // Previous and Next move through the cards without writing anything (Sam, 2026-11-22: "a navigation method to advance
-    // forward and back without changing any data"): fwd holds the cards Previous stepped back over, newest last.
-    fwd: [],
-    // Changes this visit (Sam, 2026-11-22: "show a simple list of all session before and after changes at the bottom of
-    // the view"), oldest first: {raw, proposed, saved, issuer, choice, sites, at, undone}. A visit's, never stored.
-    log: [], credPanel: null, siteMoves: {},
-    teach: false, openCollege: null, showAllArt: false, showAllCould: false, showUnder: false,
-    view: "list",
+    data: null, error: null, view: "list", note: "",
+    students: null, studentsWord: "",
+    done: {}, reviewReadErr: "", reviewSettled: {},
     // Rules sent to the routine: the request rows grouped by request, and the procedures store.
     rq: { rows: null, store: null, report: null, error: null, busy: "", note: "" },
     // Public requests to prioritize a credential (Sam, Sheet 162): the Credential Catalog's statewide route, read here.
     pq: { rows: null, error: null, loading: null },
-    // Credentials the public added (Sam, 2026-11-06: "yes, build the add your credential route"), decided here.
-    cs: { rows: null, error: null, loading: null, busy: "", note: "", mergeFor: "" },
-    // Another look: the sweep's cards, decided this visit by card id.
-    sw: { data: null, error: null, rule: "", cur: 0, done: {}, saved: {}, drafts: {}, issuers: {}, history: [], bulkAsk: false, bulkBusy: false,
-      batchMode: false, batch: null },
+    // Another look: the sweep's cards, and the ones a save has decided since it was built, by card id.
+    sw: { data: null, error: null, done: {} },
     cs: { rows: null, error: null, loading: null, overlay: {}, overlayOk: null,
           drafts: {},
           adopt: null, adoptErr: false, open: null, links: null },
-    // Related titles and the rename batch: the file, its titles indexed, and this visit's edits and decisions.
-    rel: { data: null, error: null, idx: [], by: {}, all: null, plans: null, act: null, folded: {} },
-    // Same subject: the subjects file, read once on the first card that names a subject, and the card showing all.
-    ss: { data: null, error: null, loading: null, all: null },
-    // The files a title's details read beside a Review card (Sam, 2026-11-12 and 2026-11-21), read once.
-    cd: { ready: false, loading: null, err: "", byId: {}, byCourse: {}, topmap: {}, byTitle: {}, members: {}, colleges: [], recs: null },
-    det: {},   /* the titles whose details are open beside a Review card, by key; a visit's, never stored */
-    rb: { drafts: {}, skip: {}, done: {}, ask: false, busy: false, students: null, studentsWord: "" },
+    // The credential reference's titles as kb/exhibits_related.json carries them: families and earlier names.
+    rel: { data: null, error: null, idx: [], by: {} },
     // The Commons' row and its run log, read fresh each visit (commonsFresh()).
     cm: null
   };
@@ -321,17 +245,8 @@
     } catch (e) { return stamp(v); }
   }
   function pct(n, of) { return of ? Math.round(1000 * n / of) / 10 : 0; }
-  function college(i) { return ((state.data && state.data.colleges) || [])[i] || ""; }
   function shortName(name) {
     return typeof window.cplCollegeShort === "function" ? (window.cplCollegeShort(name) || name) : name;
-  }
-  function shortList(idx) {
-    var names = (idx || []).map(function (i) { return shortName(college(i)); }).filter(Boolean);
-    if (!names.length) return "";
-    if (names.length === 1) return names[0];
-    if (names.length === 2) return names[0] + " and " + names[1];
-    if (names.length === 3) return names[0] + ", " + names[1] + " and " + names[2];
-    return names[0] + ", " + names[1] + " and " + (names.length - 2) + " more";
   }
   /* The one MAP address is map_links.js's (CPL_MAP_LINKS.url), which COBI loads first; MAP_PAGE and MAP_VIEW are its
      copy for a page without it, held equal by tests/exhibits.test.js. */
@@ -339,33 +254,6 @@
     var L = typeof window !== "undefined" && window.CPL_MAP_LINKS;
     return L && typeof L.url === "function" ? L.url(id) : MAP_PAGE + "?Exhibit=" + encodeURIComponent(id) + MAP_VIEW;
   }
-  function whoBuilt(h) { return h.colleges && h.colleges.length ? h.colleges : h.art; }
-  /* The name source's level in words (kb/_build_exhibits_review.py name_source): strong, the issuer's own page; partial, a
-     sibling exhibit carries it; limited, anything else, including a record whose source is missing or unreadable. Only a
-     record the builder marked (an official name or a title in use) gets a line. */
-  var NAME_SOURCE_WORDS = { strong: "the issuer's own page names it", partial: "another exhibit in the reference carries it",
-    limited: "no issuer page or other exhibit names it yet" };
-  function nameSourceLevel(src) {
-    var lv = src && typeof src === "object" ? src.level : "";
-    return Object.prototype.hasOwnProperty.call(NAME_SOURCE_WORDS, lv) ? lv : "limited";
-  }
-  function seriesLine(h) {
-    var list = (h && Array.isArray(h.series_aliases) ? h.series_aliases : []).filter(function (s) { return typeof s === "string" && s; });
-    if (!list.length) return null;
-    return el("p", { cls: "exh-muted exh-small exh-series", text: "Exam series: " + list.join(", ")
-      + (list.length === 1 ? ", kept as a search alias" : ", kept as search aliases") });
-  }
-  function nameSourceLine(h) {
-    if (!h || !("name_source" in h)) return null;
-    var src = h.name_source, lv = nameSourceLevel(src);
-    var url = lv === "strong" && src && /^https?:\/\//i.test(src.url || "") ? src.url : "";
-    return el("p", { cls: "exh-muted exh-small exh-name-source" }, ["Name source: " + lv + ", " + NAME_SOURCE_WORDS[lv] + ".",
-      url ? " " : null, url ? el("a", { href: url, target: "_blank", rel: "noopener", text: "Open the issuer's page" }) : null]);
-  }
-  /* The issuer a title brings with it: an ASE certification's title names ASE, ahead of the proposal's issuer;
-     what a person typed in the box wins over both. */
-  function aseIssuer(title) { return ASE_CERT_TITLE.test(title || "") || ASE_CERT_FORM.test(title || "") ? ASE_ISSUER : ""; }
-  function issuerFor(title, issuer) { return aseIssuer(title) || issuer || ""; }
 
   /* ── names to pick from: the issuers and training sites already in the reference ── */
   function nameOptions(kind) {
@@ -436,30 +324,6 @@
     return list;
   }
 
-  /* ── the queue ── */
-  function studentsOf(h) { return state.students ? state.students[h._i] : null; }
-  /* Could adopt names a college only with a course behind it: the aligned identity's, else one mapped to the
-     proposed credential (the builder's courses_key). A file built before 2026-10-31 carried Exhibit Adoption's
-     TOP and C-ID overlap as a fallback, off every screen since Sam's ruling of 2026-09-24 (Rule 7): never shown. */
-  function coursesKey(h) { return h.courses_key || (h.same ? h.aligned_id : ""); }
-  function couldOf(h) { return coursesKey(h) ? h.could || [] : []; }
-  /* Most students first: a count of ten or more by its size, then the cells under ten, then none. */
-  function rank(h) {
-    var s = studentsOf(h);
-    if (!s) return -1;
-    if (s.suppressed) return 5;
-    return s.students || 0;
-  }
-  function shown() {
-    if (!state.data) return [];
-    var list = state.data.held.filter(function (h) {
-      return !state.done[h.raw] && (!state.filter || h.step === state.filter);
-    });
-    if (state.students) {
-      list = list.slice().sort(function (a, b) { return rank(b) - rank(a) || a._i - b._i; });
-    }
-    return list;
-  }
   function stepCount(step) {
     if (!state.data) return 0;
     return state.data.held.filter(function (h) { return !state.done[h.raw] && (!step || h.step === step); }).length;
@@ -529,7 +393,6 @@
     var late = new Promise(function (resolve, reject) {
       timer = setTimeout(function () { reject(new Error("no answer in " + Math.round(REVIEW_TIMEOUT_MS / 1000) + " seconds")); }, REVIEW_TIMEOUT_MS);
     });
-    state.reviewReading = true;
     reviewRead = Promise.race([Promise.resolve().then(readAll), late]).then(function (parts) {
       if (gen !== reviewGen) return;
       var row = {};
@@ -546,7 +409,7 @@
           /* Each read rebuilds what the reads settled (COBIx on #3260): a title an earlier read settled and someone
              has since cleared, in another browser tab or session, reopens its card without a reload. A card decided
              on this page stays decided; Back is how this page reopens one. */
-          if (state.reviewSettled[h.raw] && !state.decidedHere[h.raw]) {
+          if (state.reviewSettled[h.raw]) {
             delete state.reviewSettled[h.raw]; delete state.done[h.raw];
             if ("_fileSaved" in h) { h.saved = h._fileSaved; delete h._fileSaved; }
           }
@@ -561,7 +424,7 @@
     }).catch(function (e) { if (gen === reviewGen) state.reviewReadErr = String(e && e.message || e); })
       .then(function () {
         clearTimeout(timer);
-        if (gen === reviewGen) { state.reviewReading = false; reviewRead = null; }
+        if (gen === reviewGen) { reviewRead = null; }
       });
     return reviewRead;
   }
@@ -573,22 +436,6 @@
   /* Saved and not yet folded: the file's count and every title saved since it was built (#3223). */
   function savedNotFolded() {
     return ((state.data && state.data.tiles && state.data.tiles.saved_not_folded) || 0) + settledCount();
-  }
-  function namesNow(t) {
-    if (!t.names) return null;
-    var k = Math.min(settledCount(), t.names.waiting || 0);
-    return { n: (t.names.n || 0) + k, of: t.names.of, waiting: (t.names.waiting || 0) - k };
-  }
-  function alignedNow(d) {
-    var t = (d.tiles || {}).aligned, gone = (d.held || []).filter(function (h) { return state.reviewSettled[h.raw]; });
-    if (!t) return { n: null, of: null };
-    return { n: t.n - gone.filter(function (h) { return h.course; }).length, of: t.of - gone.length };
-  }
-  /* Why a control that saves a Review title is off, or "": the saved titles are unread, or not read yet. */
-  function reviewSaveOff() {
-    if (state.reviewReading) return "Saving waits until the saved titles are read.";
-    if (state.reviewReadErr) return "Saving a title is off: the titles saved since the file was built could not be read, and a save could replace one. Reload to read them.";
-    return "";
   }
   function session() {
     var S = window.CPL_SESSION;
@@ -611,7 +458,7 @@
   function loadStudents() {
     if (!state.data) return Promise.resolve();
     return session().then(function (sess) {
-      if (!sess) { state.students = null; state.total = null; state.studentsWord = "signin"; return; }
+      if (!sess) { state.students = null; state.studentsWord = "signin"; return; }
       var keys = [], ids = [];
       state.data.held.forEach(function (h) {
         // A title settled since the build waits on no one: it stays out of Students waiting (#3223).
@@ -669,30 +516,12 @@
       // The file's cards stand, and the view says so: a card decided since the build may show again (#3228).
       .catch(function (e) { state.sw.readErr = String(e && e.message || e); });
   }
-  function sweepRule(id) {
-    var rules = (state.sw.data && state.sw.data.rules) || [];
-    for (var i = 0; i < rules.length; i++) if (rules[i].id === id) return rules[i];
-    return { id: id, label: id, tip: "" };
-  }
-  /* The batch (Sam's Commons rulings, 2026-11-08, #2921 item 2): the Commons' Start opens #exhibits/another-look/batch,
-     the first six open cards, fixed for the visit, decided one by one with no bulk acceptance, then a stop. */
+  /* The Queue's batch (Sam's Commons rulings, 2026-11-08, #2921 item 2): six cards at most. */
   var BATCH_MAX = 6;
   function sweepShown(rule) {
     var d = state.sw.data;
     if (!d) return [];
-    if (state.sw.batchMode) {
-      if (!state.sw.batch) state.sw.batch = (d.cards || []).filter(function (c) { return !state.sw.done[c.id]; }).slice(0, BATCH_MAX).map(function (c) { return c.id; });
-      return (d.cards || []).filter(function (c) { return state.sw.batch.indexOf(c.id) >= 0 && !state.sw.done[c.id]; });
-    }
-    var r = rule == null ? state.sw.rule : rule;
-    return (d.cards || []).filter(function (c) { return !state.sw.done[c.id] && (!r || c.rules[0] === r); });
-  }
-  function loadCourses() {
-    if (state.courses || state.coursesErr) return Promise.resolve();
-    return fetch(COURSES_URL, { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (d) { state.courses = d; })
-      .catch(function () { state.coursesErr = true; });
+    return (d.cards || []).filter(function (c) { return !state.sw.done[c.id] && (!rule || c.rules[0] === rule); });
   }
 
   /* Rules sent to the routine: every _CER_PROCEDURE_REQUEST:: row (a handful; one page) and the store. */
@@ -863,14 +692,6 @@
     return (state.rq.rows || []).filter(function (r) { return r.state === "built"; }).length;
   }
 
-  /* ── writes: the CER's own kb_curation rows ── */
-  function saveRow(sess, raw, field, value) {
-    return fetch(SUPABASE_URL + "/rest/v1/kb_curation", {
-      method: "POST",
-      headers: headers(sess, { "Prefer": "resolution=merge-duplicates,return=minimal" }),
-      body: JSON.stringify({ course_id: UNCLASS_PREFIX + raw, field: field, value: value, reviewer_email: sess.email })
-    });
-  }
   /* A rule sent to the routine: one new request row. The key carries the moment and a tag, so two sends
      never share a row. */
   function sendRequest(words, raw, title, issuer) {
@@ -896,33 +717,6 @@
       });
     }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); });
   }
-  function saveAssignment(raw, title, issuer) {
-    return session().then(function (sess) {
-      if (!sess) throw new Error("signin");
-      return Promise.all([saveRow(sess, raw, FIELD_TITLE, title), saveRow(sess, raw, FIELD_ISSUER, issuer)]);
-    }).then(function (rs) {
-      if (!rs.every(function (r) { return r.ok; })) throw new Error("HTTP " + rs.map(function (r) { return r.status; }).join("/"));
-    });
-  }
-  /* A re-pick over a person-reviewed title (a conflict card): the assignment, its issuer, and the title it
-     replaces, as Another look writes them. The fold's revise lane applies it only while that title still
-     stands; the time goes with the rows, since an upsert keeps a row's first reviewed_at. */
-  function saveRevision(raw, title, issuer, replaces) {
-    return session().then(function (sess) {
-      if (!sess) throw new Error("signin");
-      var at = new Date().toISOString(), id = UNCLASS_PREFIX + raw;
-      return postRows(sess, [FIELD_TITLE, FIELD_ISSUER, FIELD_SUPERSEDES].map(function (f, k) {
-        return { course_id: id, field: f, value: [title, issuer, replaces][k], reviewer_email: sess.email, reviewed_at: at };
-      }));
-    });
-  }
-  function clearAssignment(raw) {
-    return session().then(function (sess) {
-      if (!sess) throw new Error("signin");
-      return fetch(SUPABASE_URL + "/rest/v1/kb_curation?course_id=eq." + encodeURIComponent(UNCLASS_PREFIX + raw),
-        { method: "DELETE", headers: headers(sess) });
-    }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); });
-  }
 
   /* kb_curation rows posted in batches of 200, each batch an upsert on (course_id, field). */
   function postRows(sess, rows) {
@@ -939,67 +733,13 @@
     }
     return chain;
   }
-  /* Accept all proposed titles: the same two rows per title, posted in batches of 100 titles. */
-  function saveMany(items) {
-    return session().then(function (sess) {
-      if (!sess) throw new Error("signin");
-      var rows = [];
-      items.forEach(function (it) {
-        rows.push({ course_id: UNCLASS_PREFIX + it.raw, field: FIELD_TITLE, value: it.title, reviewer_email: sess.email });
-        rows.push({ course_id: UNCLASS_PREFIX + it.raw, field: FIELD_ISSUER, value: it.issuer, reviewer_email: sess.email });
-      });
-      return postRows(sess, rows);
-    });
-  }
-  /* Another look's rows for one card. Change: each local title's assignment and issuer, and the title it
-     replaces, so the fold applies it only while that title stands. Keep: the proposal declined; after a
-     Change this visit, the assignment goes back to the current title too. */
-  /* Each row carries the time: an upsert keeps a row's first reviewed_at, and the fold re-points a title
-     only for an assignment newer than the reviewed entry. */
-  function sweepRows(email, c, kind, title, issuer, at) {
-    var rows = [], when = at || new Date().toISOString();
-    var iss = issuer != null ? issuer : sweepIssuer(c, title);
-    c.locals.forEach(function (l) {
-      var id = UNCLASS_PREFIX + l.raw;
-      if (kind === "change") {
-        rows.push({ course_id: id, field: FIELD_TITLE, value: title, reviewer_email: email, reviewed_at: when });
-        rows.push({ course_id: id, field: FIELD_ISSUER, value: iss, reviewer_email: email, reviewed_at: when });
-        rows.push({ course_id: id, field: FIELD_SUPERSEDES, value: c.current, reviewer_email: email, reviewed_at: when });
-      } else {
-        rows.push({ course_id: id, field: FIELD_KEPT, value: c.proposed, reviewer_email: email, reviewed_at: when });
-        if (state.sw.saved[c.id] === "change") {
-          rows.push({ course_id: id, field: FIELD_TITLE, value: c.current, reviewer_email: email, reviewed_at: when });
-          rows.push({ course_id: id, field: FIELD_SUPERSEDES, value: c.current, reviewer_email: email, reviewed_at: when });
-        }
-      }
-    });
-    return rows;
-  }
-  /* A card's issuer: what was typed in its box, else the ASE test the title names, else the card's own. */
-  function sweepIssuer(c, title) {
-    var typed = state.sw.issuers[c.id];
-    return typed != null ? String(typed).trim() : issuerFor(title, c.issuer);
-  }
-  function saveSweep(cards, kind, titles) {
-    return session().then(function (sess) {
-      if (!sess) throw new Error("signin");
-      var rows = [];
-      cards.forEach(function (c, i) { rows = rows.concat(sweepRows(sess.email, c, kind, titles[i])); });
-      return postRows(sess, rows);
-    });
-  }
 
-  /* ── Related titles, and the rename batch (Sam, 2026-11-11) ──
-     The noncredit Automotive cards kept returning to Another look ("Noncredit for AUTO P1"): he went back and forth
-     because the card did not show which canonical titles already exist for the same certification. So every Review
-     card carries a side panel of the titles in its certification family, each with Use this title, and an exhibit
-     based on a certification is named by the certification: its official name first, its code in parentheses,
-     "Medium/Heavy Truck Parts Specialist (ASE P1)" (kb/cert_naming.py holds the rule and its notes). A title already
-     in the reference under an older form is never renamed from a card: kb/_build_exhibits_related.py lists them in
-     one rename batch, which Review shows as one card. Approving it writes each row's unified_title_override (and,
-     where two titles are one certification, unified_title_merge_confirm), the rows the credential rename dry-run and
-     apply already carry; a skipped row writes cert_rename_kept, the proposal declined. Until a row is decided the
-     panel marks its title "Rename pending". An approved rename keeps the old title as a search alias. */
+  /* ── Families and earlier names (Sam, 2026-11-11) ──
+     kb/_build_exhibits_related.py lists each title's certification family and the names it had before. The List shows a
+     family title as Family set and finds a renamed title by its old name. The side panel of related titles and the
+     rename batch it also feeds are on the Commons Exhibits list (commons_canonical_lists.js). An exhibit based on a
+     certification is named by the certification: its official name first, its code in parentheses, "Medium/Heavy Truck
+     Parts Specialist (ASE P1)" (kb/cert_naming.py holds the rule and its notes). */
   function loadRelated() {
     return fetch(RELATED_URL, { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
@@ -1008,9 +748,6 @@
         (d.titles || []).forEach(function (row) {
           var issuer = row[1] >= 0 ? (d.issuers || [])[row[1]] || "" : "";
           var o = { t: row[0], issuer: issuer, locals: row[2] || 0, adopted: row[3] || 0, proposed: row[4] === 1, aka: row[5] || [], paths: row[6] || [] };
-          o.ase = /Automotive Service Excellence/i.test(issuer) || /(?:^|[^A-Za-z])ASE(?![A-Za-z])/.test(o.t);
-          o.codes = o.ase ? aseCodesIn(o.t) : [];
-          o.words = relWords(o.t + " " + o.aka.join(" "));
           idx.push(o); by[o.t] = o;
         });
         // The credential families (Sam, 2026-11-11: each ASE bundle stays its own title and carries the family; its tests
@@ -1023,32 +760,8 @@
         });
         state.rel.fam = fam; state.rel.famN = famN;
         state.rel.data = d; state.rel.idx = idx; state.rel.by = by; state.rel.error = null;
-        return reconcileRename(d);
       })
       .catch(function (e) { state.rel.data = null; state.rel.idx = []; state.rel.by = {}; state.rel.error = String(e && e.message || e); });
-  }
-  /* Each local exhibit's CPL path and who assessed the student (Sam's rulings on #3110, 2026-11-11: the canonical
-     title carries the credential's issuer, each local exhibit carries its path and assessor). The path is read from
-     the MAP exhibit id by kb/exhibit_paths.py; an industry certification or an exam score is assessed by the title's
-     issuer, a college's own exam or a portfolio by the college. One line a path: "9 by industry certification,
-     assessed by ASE". */
-  function shortIssuer(name) {
-    var m = /\(([^()]+)\)\s*$/.exec(name || "");
-    return m ? m[1] : (name || "");
-  }
-  function pathLines(paths, issuer) {
-    var defs = (state.rel.data && state.rel.data.paths) || {};
-    return (paths || []).map(function (p) {
-      var d = defs[p[0]] || { words: p[0], assessed_by: "" };
-      var who = d.assessed_by === "college" ? "the college"
-        : d.assessed_by === "issuer" ? (issuer && issuer !== LOCAL_ISSUER ? shortIssuer(issuer) : "the credential's issuer") : "";
-      return fmt(p[1]) + " by " + d.words + (who ? ", assessed by " + who : "");
-    });
-  }
-  function pathsNode(paths, issuer) {
-    var lines = pathLines(paths, issuer);
-    if (!lines.length) return null;
-    return el("span", { cls: "exh-muted exh-small exh-rel-paths" }, ["Local exhibits: " + lines.join("; ")]);
   }
   /* A title's credential family, or null. */
   function famOf(title) { return (state.rel.fam && state.rel.fam[title]) || null; }
@@ -1056,1431 +769,12 @@
   function famWords(name) { var n = famCount(name); return name + ", " + fmt(n) + (n === 1 ? " title" : " titles"); }
   /* The titles a credential carried before a rename or a merge: the List's finder searches them too. */
   function akaOf(title) { var o = state.rel.by && state.rel.by[title]; return o ? o.aka : []; }
-  function aseCodesIn(text) {
-    var out = [], m, re = /(?:^|[^A-Za-z0-9])([A-Z]\d|xEV)(?![A-Za-z0-9])/g;
-    while ((m = re.exec(text || ""))) if (out.indexOf(m[1]) < 0) out.push(m[1]);
-    return out;
-  }
-  var REL_STOP = { and: 1, the: 1, of: 1, "in": 1, "for": 1, to: 1, a: 1, an: 1, by: 1, on: 1, with: 1, or: 1, credit: 1, exam: 1, noncredit: 1,
-    certification: 1, certificate: 1, course: 1, level: 1, introduction: 1, intro: 1, basic: 1, advanced: 1 };
-  function relWords(text) {
-    var out = {}, list = String(text || "").toLowerCase().match(/[a-z][a-z0-9+#]{2,}/g) || [];
-    list.forEach(function (w) { if (!REL_STOP[w]) out[w.replace(/(?:es|s)$/, "")] = 1; });
-    return out;
-  }
-  /* The ASE test a card is about: the code its title names, else the one its local title does (AUTO P1, ASE A5). */
-  function aseOf(title, raw, issuer) {
-    var t = title || "", r = raw || "";
-    var isAse = !!aseIssuer(t) || /\(ASE\s/.test(t) || /Automotive Service Excellence/i.test(issuer || "")
-      || /(?:^|[^A-Za-z])ASE(?![A-Za-z])/.test(r) || /\bAUTO\w*\s+[A-Z]\d\b/.test(r);
-    if (!isAse) return null;
-    var m = /\(ASE\s+([A-Z]\d|xEV)/.exec(t) || /^\s*ASE\s+([A-Z]\d|xEV)\b/.exec(t) || /\bAUTO\w*\s+([A-Z]\d)\b/.exec(r)
-      || /(?:^|[^A-Za-z])ASE[^A-Za-z0-9]+(?:\w+\s+)?\(?([A-Z]\d)\b/.exec(r);
-    return { code: m ? m[1] : "" };
-  }
-  var LOCAL_ISSUER = "California Community Colleges";
-  /* The existing titles beside a card, nearest first. ASE: the same test, then the same series, then ASE's other
-     titles. Any other card: the same issuer and shared words, then shared words alone. */
-  function relatedFor(title, raw, issuer, skip) {
-    var idx = state.rel.idx || [], out = [], fam = aseOf(title, raw, issuer);
-    var skipSet = {};
-    (skip || []).forEach(function (s) { if (s) skipSet[s] = 1; });
-    if (fam) {
-      var series = fam.code ? fam.code.charAt(0) : "";
-      idx.forEach(function (o) {
-        if (!o.ase || skipSet[o.t]) return;
-        var tier = fam.code && o.codes.indexOf(fam.code) >= 0 ? 0
-          : series && o.codes.some(function (c) { return c.charAt(0) === series; }) ? 1 : 2;
-        // The test alone before a bundle that holds it.
-        out.push({ o: o, tier: tier, rank: tier === 0 ? o.codes.length : 0 });
-      });
-      out.sort(function (a, b) { return a.tier - b.tier || a.rank - b.rank || b.o.locals - a.o.locals || lowerCmp(a.o.t, b.o.t); });
-      return { family: "ASE", code: fam.code, rows: out,
-        tiers: [fam.code ? "The same test, ASE " + fam.code : "", series ? "The same series, ASE " + series : "", "Other ASE titles"] };
-    }
-    var words = relWords(title), keys = Object.keys(words), iss = (issuer || "").trim();
-    var named = iss && iss !== LOCAL_ISSUER;
-    idx.forEach(function (o) {
-      if (skipSet[o.t]) return;
-      var n = 0;
-      keys.forEach(function (k) { if (o.words[k]) n++; });
-      var same = named && o.issuer === iss;
-      var tier = same && n ? 0 : (n >= 2 || (n && n === keys.length)) ? 1 : same ? 2 : -1;
-      if (tier >= 0) out.push({ o: o, tier: tier, rank: -n });
-    });
-    out.sort(function (a, b) { return a.tier - b.tier || a.rank - b.rank || b.o.locals - a.o.locals || lowerCmp(a.o.t, b.o.t); });
-    return { family: "", code: "", rows: out, tiers: ["The same issuer, words in common", "Words in common", "The same issuer"] };
-  }
-  function renamePending(title) {
-    var p = state.rel.data && state.rel.data.pending;
-    return p && Object.prototype.hasOwnProperty.call(p, title) && !state.rb.done[title] ? { to: p[title] } : null;
-  }
-  var REL_MAX = 8;
 
-  /* ── Same subject (Sam, 3:16 PM PT 2026-11-18, relayed by COBIx on #3358 comment 6994477511) ──
-     The Las Positas card for MAPCXH-HSA(7-1-001, behind ECE 64 Play: Materials and Environments, showed three related
-     titles, and Sam suspected a widely used ECE title existed that he could not see without another tab. So a Review
-     card's panel lists every C-ID, CCN and M-ID title in the subject of the card's main local course
-     (kb/exhibits_review_subjects.json, from the course identity's SUBJ4 and the discipline its identities carry; TOP
-     stands in only where nothing else places the course, as a search aid), each with how many colleges hold it in the
-     identities map. Likeliest first: the words each title shares with the course's title, its COCI description and its
-     units, then with the credit recommendation, then with the card's title; the most colleges breaks a tie. The top
-     SS_MAX show, and Show all in this subject the rest. Use this title fills the canonical title box by the panel's
-     own path (o.use, the Related titles' Use this title); nothing is written until the card is saved, and Sam's
-     curation stays the decision. */
-  var SS_MAX = 10;
-  var SS_STOP = { hour: 1, unit: 1, through: 1, between: 1, student: 1, will: 1, including: 1, include: 1, use: 1, using: 1,
-    this: 1, that: 1, are: 1, from: 1, into: 1, their: 1, other: 1, such: 1, also: 1, how: 1, its: 1, all: 1 };
-  var SS_SYS = { "C-ID": "C-ID", "CCN-ID": "CCN", "CCN": "CCN", "M-ID": "M-ID" };
-  function loadSubjects() {
-    var ss = state.ss;
-    if (ss.data || ss.error) return Promise.resolve();
-    if (ss.loading) return ss.loading;
-    ss.loading = fetch(SUBJECTS_URL, { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (d) { ss.data = (d && d.subjects) || {}; })
-      .catch(function (e) { ss.error = String(e && e.message || e); })
-      .then(function () { ss.loading = null; });
-    return ss.loading;
-  }
-  /* A word reduced so "Children" meets "Child" and "Developmental" meets "Development". */
-  function ssStem(w) {
-    if (w === "children") return "child";
-    w = w.replace(/ies$/, "y").replace(/(?:es|s)$/, "");
-    if (w.length > 6) w = w.replace(/(?:al|ing|ed)$/, "");
-    return w;
-  }
-  function ssWords(text) {
-    var out = {}, list = String(text || "").toLowerCase().match(/[a-z][a-z0-9+#]{2,}/g) || [];
-    list.forEach(function (w) { if (!REL_STOP[w] && !SS_STOP[w]) { var k = ssStem(w); if (k.length > 2 && !SS_STOP[k]) out[k] = 1; } });
-    return out;
-  }
-  function ssShared(a, b) { var n = 0; for (var k in a) if (b[k]) n++; return n; }
-  /* The subject's rows, likeliest first, as { r: [id, title, colleges, lo, hi, system], score }. */
-  function ssRanked(h, rows, cardTitle) {
-    var c = (h.local_courses || [])[h.subject_course || 0] || [];
-    var ct = ssWords(c[2]), cd = ssWords(c[6]), cr = ssWords(c[5]), tw = ssWords(cardTitle || h.title || h.raw);
-    var u = typeof c[3] === "number" ? c[3] : null;
-    return rows.map(function (r) {
-      var w = ssWords(r[1]);
-      var fits = u != null && r[3] != null && r[4] != null && r[3] <= u && u <= r[4];
-      var score = 8 * ssShared(w, ct) + 3 * ssShared(w, cd) + (fits ? 2 : 0) + 1.5 * ssShared(w, cr) + ssShared(w, tw);
-      return { r: r, score: score };
-    }).sort(function (a, b) { return b.score - a.score || b.r[2] - a.r[2] || lowerCmp(a.r[1], b.r[1]) || (a.r[0] < b.r[0] ? -1 : a.r[0] > b.r[0] ? 1 : 0); });
-  }
-  function ssLabel(r) {
-    var n = r[2] || 0;
-    // Sam, 2026-11-21: the figure says what it counts, the colleges teaching the course.
-    return r[1] + " (" + (SS_SYS[r[5]] || r[5] || "M-ID") + " " + r[0] + ") (" + fmt(n) + (n === 1 ? " college teaches the course)" : " colleges teach the course)");
-  }
-  /* The Same subject section for a Review card, or null when the card names no subject. */
-  function sameSubject(o, redraw) {
-    var h = o.card;
-    if (!h || !h.subject) return null;
-    var ss = state.ss;
-    var sec = el("section", { cls: "exh-ss", "aria-labelledby": "exh-ss-h" },
-      [el("h5", { cls: "exh-rel-tier", id: "exh-ss-h", tabindex: "-1", text: "Same subject: " + h.subject })]);
-    if (!ss.data) {
-      sec.appendChild(el("p", { cls: "exh-muted exh-small", role: "status", text: ss.error
-        ? "The titles in this subject could not be read (" + ss.error + ")." : "Reading the titles in this subject…" }));
-      if (!ss.error) loadSubjects().then(redraw);
-      return sec;
-    }
-    /* Look in another subject (Sam, 2026-11-22: "looking at this course under business, but I suspect it should be under
-       CIS. Need to be able to change the Subject in the Course Sidebar so I can see if there is a common Introduction to
-       Computers course to use"). The pick changes what this panel lists, for the visit; nothing is written until the card
-       is saved, and Use this title fills the box as before. */
-    var picks = ss.pick || (ss.pick = {}), picked = picks[o.key] && ss.data[picks[o.key]] ? picks[o.key] : h.subject;
-    var names = Object.keys(ss.data).filter(function (k) { return k !== h.subject && (ss.data[k].rows || []).length; }).sort(lowerCmp);
-    var sel = el("select", { id: "exh-ss-pick", "aria-describedby": "exh-ss-pick-note exh-ss-find-count" });
-    /* Find a subject (Sam, 2026-11-22: "the change subjects filter is too limited. I need to see subjects with
-       'computer' and 'information tech'"). Every typed word must start a word of the name, so "information tech" finds
-       Computer Information Systems and Health Information Technology; this course's subject and the one picked stay. */
-    var find = el("input", { id: "exh-ss-find", type: "search", autocomplete: "off", value: ss.find || "",
-      "aria-describedby": "exh-ss-find-count", "aria-controls": "exh-ss-pick" });
-    var count = el("span", { cls: "exh-muted", id: "exh-ss-find-count", role: "status" });
-    function fill() {
-      var words = String(ss.find || "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-      var shown = names.filter(function (k) {
-        if (k === picked) return true;
-        var parts = k.toLowerCase().split(/[^a-z0-9]+/);
-        return words.every(function (w) { return parts.some(function (p) { return p.indexOf(w) === 0; }); });
-      });
-      while (sel.firstChild) sel.removeChild(sel.firstChild);
-      [h.subject].concat(shown).forEach(function (k) {
-        var op = el("option", { value: k, text: k + (k === h.subject ? " (this course's subject)" : "") });
-        if (k === picked) op.selected = true;
-        sel.appendChild(op);
-      });
-      var n = shown.length;
-      count.textContent = words.length ? fmt(n) + " of " + fmt(names.length) + " other subjects match" : fmt(names.length) + " other subjects";
-    }
-    fill();
-    find.addEventListener("input", function () { ss.find = find.value; fill(); });
-    sel.addEventListener("change", function () { picks[o.key] = sel.value === h.subject ? null : sel.value; ss.all = null; redraw();
-      var f = document.getElementById("exh-ss-pick"); if (f) f.focus(); });
-    var pickRow = el("p", { cls: "exh-small exh-ss-pickrow" }, [el("label", { "for": "exh-ss-find", text: "Find a subject " }), find,
-      el("label", { "for": "exh-ss-pick", text: "Look in the subject " }), sel, count]);
-    var pickNote = null;
-    if (picked !== h.subject) {
-      sec.firstChild.textContent = "Subject: " + picked;
-      pickNote = el("p", { cls: "exh-small", id: "exh-ss-pick-note", role: "status", text: "Looking in " + picked + ", beside this course's subject, "
-        + h.subject + ". The titles below are ranked against this course; nothing changes until you save the card." });
-    }
-    var subj = ss.data[picked];
-    if (!subj || !(subj.rows || []).length) {
-      sec.appendChild(pickRow);
-      sec.appendChild(el("p", { cls: "exh-empty exh-small", text: "No C-ID, CCN or M-ID title is on file for this subject yet." }));
-      return sec;
-    }
-    var c = (h.local_courses || [])[h.subject_course || 0] || [];
-    var from = [c[1], c[2]].filter(Boolean).join(" ");
-    sec.appendChild(el("p", { cls: "exh-muted exh-small", text: (/^TOP /.test(h.subject)
-      ? "Placed by the TOP code of " : "From ") + (from || "the card's course") + (c[0] != null && college(c[0]) ? " at " + college(c[0]) : "")
-      + ". Likeliest first: the course's title, COCI description and units, then the credit recommendation, then the card's title."
-      + (/^TOP /.test(h.subject) ? " A TOP code is a search aid only." : "") }));
-    sec.appendChild(pickRow);
-    if (pickNote) sec.appendChild(pickNote);
-    var ranked = ssRanked(h, subj.rows, o.title.value.trim());
-    var showAll = ss.all === o.key, list = showAll ? ranked : ranked.slice(0, SS_MAX);
-    var ul = el("ol", { cls: "exh-ss-list", id: "exh-ss-list" });
-    list.forEach(function (x) {
-      var r = x.r, label = ssLabel(r), dk = "c:" + r[0];
-      var li = el("li", null, [detailButton(label, dk, "exh-ss-t", redraw)]);
-      if (r[1] === o.title.value.trim()) li.appendChild(el("span", { cls: "exh-muted exh-small", text: "This is the proposed title." }));
-      else li.appendChild(word("Use this title", function () { o.use({ t: r[1] }); redraw(); }, { cls: "exh-w exh-small", "aria-label": "Use this title: " + label }));
-      if (state.det[dk]) li.appendChild(detailBox(label, dk, function () { return courseTitleDetails(r); }, redraw));
-      ul.appendChild(li);
-    });
-    sec.appendChild(ul);
-    var total = subj.total || subj.rows.length;
-    if (ranked.length > SS_MAX) {
-      sec.appendChild(word(showAll ? "Show the top " + SS_MAX : "Show all " + fmt(ranked.length) + " in this subject", function () {
-        ss.all = showAll ? null : o.key; redraw();
-        var f = document.getElementById("exh-ss-h"); if (f) f.focus();
-      }, { cls: "exh-w exh-small", "aria-controls": "exh-ss-list", "aria-expanded": showAll ? "true" : "false" }));
-    }
-    if (total > subj.rows.length) sec.appendChild(el("p", { cls: "exh-muted exh-small",
-      text: "The list holds the " + fmt(subj.rows.length) + " titles most colleges hold, of " + fmt(total) + " in this subject." }));
-    if (names.length < 20) sec.appendChild(el("p", { cls: "exh-muted exh-small", text: "The subjects listed are the ones held cards name today; every other subject joins the list at tonight's rebuild." }));
-    return sec;
-  }
-  /* The side panel. o.title and o.issuer are the card's boxes; o.use(row) fills them. The list follows the title as
-     it is edited. */
-  function relatedPanel(o) {
-    // A Review card's two panels (Sam, 2026-11-21): the related course titles sit in Course details, and this panel is
-    // Exhibits, the related exhibit titles. Another look's card keeps the one panel, Related titles.
-    var name = o.card ? "Exhibits" : "Related titles";
-    var box = el("aside", { cls: "exh-rel" + (o.card ? " exh-xp" : ""), "aria-label": name }, [el("h4", { cls: "exh-q exh-small", text: name })]);
-    var body = el("div", { cls: "exh-rel-body" });
-    box.appendChild(body);
-    function draw() {
-      while (body.firstChild) body.removeChild(body.firstChild);
-      if (o.card && o.ssHost) {
-        // Same subject, the related course titles, draws in the Course details panel and follows the title too.
-        while (o.ssHost.firstChild) o.ssHost.removeChild(o.ssHost.firstChild);
-        var ssec = sameSubject(o, draw);
-        if (ssec) o.ssHost.appendChild(ssec);
-      }
-      if (!state.rel.data) {
-        body.appendChild(el("p", { cls: "exh-muted exh-small", text: state.rel.error
-          ? "The titles in the reference could not be read (" + state.rel.error + ")." : "Reading the titles in the reference…" }));
-        return;
-      }
-      var got = relatedFor(o.title.value.trim(), o.raw, o.issuer.value.trim() || o.issuer0, o.skip);
-      body.appendChild(el("p", { cls: "exh-muted exh-small", text: got.family
-        ? "Canonical titles for " + got.family + (got.code ? " " + got.code : "") + " certifications. Use one for this card, or keep the proposed title."
-        : "Canonical titles with the same issuer or the same words. Use one for this card, or keep the proposed title." }));
-      if (!got.rows.length) { body.appendChild(el("p", { cls: "exh-empty exh-small", text: "No title in the reference is close to this one." })); return; }
-      // Review's panel names the statewide or most-used title and sorts it first (Sam, 2026-11-12).
-      var mark = o.actions ? relAligned(got, o.title.value, o.issuer.value.trim() || o.issuer0) : null, all = got.rows;
-      if (mark) all = [{ o: mark.o, tier: "mark" }].concat(got.rows.filter(function (x) { return x.o !== mark.o; }));
-      var act = o.actions ? relAct(o, got, mark, draw) : null;
-      if (act) body.appendChild(relActBar(o, act, draw));
-      var rows = state.rel.all === o.key ? all : all.slice(0, REL_MAX), last = -1, ul = null;
-      rows.forEach(function (x) {
-        if (x.tier !== last) {
-          last = x.tier;
-          var th = x.tier === "mark" ? (mark.kind === "popular" ? "The most used title" : "The statewide exhibit") : got.tiers[x.tier];
-          if (th) body.appendChild(el("h5", { cls: "exh-rel-tier", text: th }));
-          ul = el("ul", { cls: "exh-rel-list" });
-          body.appendChild(ul);
-        }
-        var r = x.o, pend = renamePending(r.t);
-        var rf = famOf(r.t);
-        var sw = o.actions && relStatewide(r.t);
-        // An Exhibits row names its colleges, issuer and statewide status (Sam, 2026-11-21).
-        var meta = [r.issuer || "No issuer named"].concat(o.card ? [fmt(r.adopted) + (r.adopted === 1 ? " college articulates it" : " colleges articulate it")] : [])
-          .concat([fmt(r.locals) + " local title" + (r.locals === 1 ? "" : "s"),
-            r.proposed ? "Proposed, not in the reference yet" : "In the reference"]).concat(o.card && !sw ? ["Not statewide"] : []).concat(rf ? ["Family: " + rf.name] : []).join(" · ");
-        var why = act ? relWhyNot(r.t, act) : null, can = act && why === "";
-        var dk = "x:" + r.t;
-        var head = o.card ? detailButton(r.t, dk, "exh-rel-t", draw) : el("b", { cls: "exh-rel-t", text: r.t });
-        if (can) {
-          var cb = el("input", { type: "checkbox", id: "exh-rel-cb-" + relIdOf(r.t), cls: "exh-rel-cb" });
-          cb.checked = !!act.checked[r.t];
-          cb.addEventListener("change", function () { if (cb.checked) act.checked[r.t] = true; else delete act.checked[r.t]; act.note = ""; });
-          // The title is a control of its own on a Review card, so the checkbox carries its name and sits beside it.
-          if (o.card) { cb.setAttribute("aria-label", "Check " + r.t); head = el("span", { cls: "exh-rel-pick" }, [cb, head]); }
-          else head = el("label", { cls: "exh-rel-pick", "for": cb.id }, [cb, head]);
-        }
-        var li = el("li", null, [head]);
-        var marks = [];
-        if (sw) marks.push("Statewide exhibit");
-        if (mark && mark.kind === "popular" && mark.o === r) marks.push("Most used");
-        if (marks.length) li.appendChild(el("span", { cls: "exh-rel-mark exh-small", text: marks.join(" · ") }));
-        var dup = o.card ? possibleDuplicate(o.title.value.trim(), r.t) : null;
-        if (dup) li.appendChild(el("span", { cls: "exh-rel-dup exh-small", text: dupWords(dup) }));
-        li.appendChild(el("span", { cls: "exh-muted exh-small", text: meta }));
-        var pn = pathsNode(r.paths, r.issuer);
-        if (pn) li.appendChild(pn);
-        if (pend) li.appendChild(el("span", { cls: "exh-rel-pend exh-small", text: "Rename pending" + (pend.to ? ": " + pend.to : "") }));
-        if (act && state.rel.folded[r.t]) li.appendChild(el("span", { cls: "exh-rel-pend exh-small",
-          text: "Saved this visit: combines into " + state.rel.folded[r.t] + ". The daily dry run pairs them, and a reviewed apply merges the records." }));
-        else if (act && r.t === act.target) li.appendChild(el("span", { cls: "exh-muted exh-small", text: "The checked titles change to this one." }));
-        else if (why) li.appendChild(el("span", { cls: "exh-rel-why exh-small", text: why }));
-        if (r.t === o.title.value.trim()) li.appendChild(el("span", { cls: "exh-muted exh-small", text: "This is the proposed title." }));
-        else li.appendChild(word("Use this title", function () { o.use(r); draw(); }, { cls: "exh-w exh-small", "aria-label": "Use this title: " + r.t }));
-        // Sam, 2026-11-12: "i need to be able to use this title on the sidebar candidates that need it". One row,
-        // the same confirmation and the same rows as the checked titles.
-        if (can && act.ok) li.appendChild(word("Change to " + act.target, function () { relAsk(act, [r.t]); }, { cls: "exh-w exh-small",
-          "aria-label": "Change " + r.t + " to " + act.target }));
-        if (o.card && state.det[dk]) li.appendChild(detailBox(r.t, dk, function () { return exhibitTitleDetails(r); }, draw));
-        ul.appendChild(li);
-      });
-      if (got.rows.length > REL_MAX) {
-        body.appendChild(word(state.rel.all === o.key ? "Show fewer" : "Show all " + fmt(got.rows.length), function () {
-          state.rel.all = state.rel.all === o.key ? null : o.key; draw();
-        }, { cls: "exh-w exh-small" }));
-      }
-    }
-    o.title.addEventListener("input", draw);
-    draw();
-    return box;
-  }
-  function withRelated(cardEl, o) {
-    // Two panels beside a Review card, shown together with no switch between them (Sam, 2026-11-21).
-    var side = o.top ? el("div", { cls: "exh-side" }, [o.top, relatedPanel(o)]) : relatedPanel(o);
-    return el("div", { cls: "exh-with-rel" + (o.top ? " exh-two" : "") }, [cardEl, side]);
-  }
-
-  /* ── A title's details, opened in place (Sam, 2026-11-21) ──
-     "Clicking any title in either panel opens its details (colleges, units, COCI description, credit recommendations,
-     exhibits) without leaving the card." A title in the Course details panel or the Exhibits panel is a button; its
-     details open under its own row and the card stays as it is. They read the files Course details already reads
-     (statewide_data.js, unified_courses_members.js and the COCI description shard), once, on the first title opened.
-     Use this title stays beside each title. */
-  function detailId(key) { return "exh-det-" + relIdOf(key); }
-  function detailButton(text, key, cls, redraw) {
-    var open = !!state.det[key];
-    return word(text, function () {
-      if (state.det[key]) delete state.det[key]; else {
-        state.det[key] = true;
-        // A read that failed is tried again when a person opens a title; a draw alone never retries, so it cannot loop.
-        if (state.cd.ready && state.cd.err) state.cd.ready = false;
-      }
-      redraw();
-      var b = document.getElementById(detailId(key) + "-b");
-      if (b) b.focus();
-    }, { cls: "exh-w exh-det-t " + cls, id: detailId(key) + "-b", "aria-expanded": open ? "true" : "false", "aria-controls": open ? detailId(key) : null });
-  }
-  function detailBox(text, key, build, redraw) {
-    var box = el("div", { cls: "exh-det exh-small", id: detailId(key), role: "group", "aria-label": "Details: " + text });
-    var cd = state.cd;
-    if (!cd.ready) {
-      box.appendChild(el("p", { cls: "exh-muted", role: "status", text: "Reading the details…" }));
-      loadCourseDetails().then(function () {
-        if (!state.det[key]) return;
-        // The redraw rebuilds the title's button, so focus goes back to it when it was there.
-        var id = detailId(key) + "-b", had = document.activeElement && document.activeElement.id === id;
-        redraw();
-        var b = had && document.getElementById(id);
-        if (b) b.focus();
-      });
-      return box;
-    }
-    if (cd.err) box.appendChild(el("p", { cls: "exh-muted", text: "Part of the data could not be read: " + cd.err + "." }));
-    build().forEach(function (n) { if (n) box.appendChild(n); });
-    return box;
-  }
-  function detailFacts(pairs) {
-    var dl = el("dl", { cls: "exh-cd-facts" });
-    pairs.forEach(function (p) { if (p[1]) { dl.appendChild(el("dt", { text: p[0] })); dl.appendChild(el("dd", null, [].concat(p[1]))); } });
-    return dl;
-  }
-  var DET_MAX = 8;
-  function detailMore(list, max, one, many) { return list.length > max ? " and " + fmt(list.length - max) + " more " + (list.length - max === 1 ? one : many) : ""; }
-  /* Every credit recommendation an exhibit carries for a course, by college and course code: built once. */
-  function detailRecs() {
-    var cd = state.cd;
-    if (cd.recs) return cd.recs;
-    var out = {}, seen = {};
-    Object.keys(cd.byId).forEach(function (id) {
-      var e = cd.byId[id];
-      if (seen[e.exhibit_id]) return;
-      seen[e.exhibit_id] = 1;
-      var recs = e.credit_recs || [], idx = e.adopter_rec_idx || {};
-      Object.keys(idx).forEach(function (name) {
-        (idx[name] || []).forEach(function (i) {
-          var r = recs[i];
-          if (!r || !r.course) return;
-          var k = cdName(name) + "|" + cdNorm(r.course);
-          var ids = e.exhibit_ids && e.exhibit_ids.length ? e.exhibit_ids : [e.exhibit_id];
-          (out[k] || (out[k] = [])).push({ title: e.unified_title || e.title, id: ids[0] + (ids.length > 1 ? " and " + (ids.length - 1) + " more" : ""), credit: r.credit || "" });
-        });
-      });
-    });
-    cd.recs = out;
-    return out;
-  }
-  /* One of the card's own courses: r = [college, code, title, units, control number, credit recommendation, description].
-     Its TOP code, M-ID and control number come from the course file, and the exhibits that award credit for it from
-     the exhibit file (the facts the earlier full Course details panel held). */
-  function localCourseDetails(r) {
-    var cd = state.cd, k = cdName(college(r[0])) + "|" + cdNorm(r[1]), c = cd.byCourse[k];
-    var found = detailRecs()[k] || [], titles = [], ts = {};
-    found.forEach(function (x) { if (!ts[x.title]) { ts[x.title] = 1; titles.push(x.title + " (" + x.id + ")"); } });
-    var out = [detailFacts([
-      ["TOP", c && c.p ? c.p + (cd.topmap[c.p] ? ", " + cd.topmap[c.p] : "") : ""],
-      ["M-ID", c ? c.mids.join(", ") : ""],
-      ["Control number", (c && c.cn) || r[4] || ""],
-      ["Exhibits", titles.length ? titles.slice(0, DET_MAX).join("; ") + detailMore(titles, DET_MAX, "exhibit", "exhibits") : "No exhibit on file awards credit for this course."]])];
-    if (!c) out.push(el("p", { cls: "exh-muted", text: "This course is not in the course data COBI reads, so its TOP code and M-ID are not listed." }));
-    return out;
-  }
-  /* A course title in Same subject: r = [id, title, colleges, units low, units high, system]. */
-  function courseTitleDetails(r) {
-    var cd = state.cd, mem = (cd.members[r[0]] || []).filter(function (m) { return m && m.n; });
-    var units = r[3] == null ? "" : r[3] === r[4] || r[4] == null ? String(r[3]) : r[3] + " to " + r[4];
-    var out = [];
-    if (!mem.length) {
-      out.push(detailFacts([["Colleges", r[2] ? fmt(r[2]) + (r[2] === 1 ? " college teaches the course" : " colleges teach the course") : ""], ["Units", units]]));
-      out.push(el("p", { cls: "exh-muted", text: "The colleges' own courses under " + r[0] + " are not in the course data COBI reads, so its description, credit recommendations and exhibits are not listed here." }));
-      return out;
-    }
-    var who = mem.map(function (m) { return (cd.colleges[m.c] || "A college") + " (" + m.n + ")"; });
-    var recs = detailRecs(), found = [], seen = {};
-    mem.forEach(function (m) {
-      (recs[cdName(cd.colleges[m.c]) + "|" + cdNorm(m.n)] || []).forEach(function (x) {
-        var k = x.title + "|" + x.credit;
-        if (!seen[k]) { seen[k] = 1; found.push(x); }
-      });
-    });
-    var titles = [], ts = {};
-    found.forEach(function (x) { if (!ts[x.title]) { ts[x.title] = 1; titles.push(x.title + " (" + x.id + ")"); } });
-    var credits = [], cs = {};
-    found.forEach(function (x) { if (x.credit && !cs[x.credit]) { cs[x.credit] = 1; credits.push(x.credit); } });
-    var desc = el("span", { text: "" }), first = mem.filter(function (m) { return m.cn; })[0];
-    out.push(detailFacts([
-      ["Colleges", fmt(mem.length) + ": " + who.slice(0, 12).join("; ") + detailMore(who, 12, "college", "colleges")],
-      ["Units", units],
-      ["COCI description", first ? desc : "No COCI description on file."],
-      ["Credit recommendations", credits.length ? credits.slice(0, DET_MAX).join("; ") + detailMore(credits, DET_MAX, "recommendation", "recommendations") : "No exhibit on file awards credit for this course."],
-      ["Exhibits", titles.length ? titles.slice(0, DET_MAX).join("; ") + detailMore(titles, DET_MAX, "exhibit", "exhibits") : "None on file."]]));
-    if (first) {
-      var key = /^[A-Za-z]/.test(first.n) ? first.n.charAt(0).toUpperCase() : "0";
-      var from = " (" + (cd.colleges[first.c] || "a college") + ", " + first.n + ")";
-      var put = function () { var d = window.CPL_COCI_DESC && window.CPL_COCI_DESC[key]; desc.textContent = d && d[first.cn] ? d[first.cn] + from : (d ? "No COCI description on file." : ""); };
-      if (window.CPL_COCI_DESC && window.CPL_COCI_DESC[key]) put();
-      else if (window.CPL_TABS && typeof window.CPL_TABS.loadScript === "function") {
-        desc.textContent = "Reading the COCI description…";
-        window.CPL_TABS.loadScript("coci_lookup_desc_" + key + ".js", null, put);
-      }
-    }
-    return out;
-  }
-  /* An exhibit title in the Exhibits panel: r is the related title's row (t, issuer, locals, adopted, proposed). */
-  function exhibitTitleDetails(r) {
-    var es = state.cd.byTitle[r.t] || [], out = [];
-    if (!es.length) {
-      out.push(el("p", { cls: "exh-muted", text: r.proposed ? "This title is proposed, so no exhibit sits under it yet."
-        : "No exhibit record is on file under this title in the data COBI reads." }));
-      return out;
-    }
-    var colleges = [], seen = {}, credits = [], cs = {}, recN = 0, courses = {}, units = [];
-    es.forEach(function (e) {
-      (e.adopter_names || []).forEach(function (n) { if (!seen[n]) { seen[n] = 1; colleges.push(n); } });
-      (e.credit_recs || []).forEach(function (c) {
-        recN++;
-        if (c.course) courses[cdNorm(c.course)] = 1;
-        if (c.credit && !cs[c.credit]) { cs[c.credit] = 1; credits.push(c.credit); }
-      });
-      if (typeof e.peer_units_median === "number" && e.peer_units_median > 0) units.push(e.peer_units_median);
-    });
-    colleges.sort(lowerCmp);
-    var recs = es.reduce(function (a, e) { return a.concat(e.exhibit_records || [{ id: e.exhibit_id, title: e.title }]); }, []);
-    var ex = el("span", null, []);
-    recs.slice(0, DET_MAX).forEach(function (x, i) {
-      if (i) ex.appendChild(document.createTextNode("; "));
-      ex.appendChild(document.createTextNode((x.title || r.t) + ", "));
-      ex.appendChild(el("a", { href: mapUrl(x.id), target: "_blank", rel: "noopener", text: x.id, "aria-label": "Open " + x.id + " in MAP, in a new tab" }));
-    });
-    if (recs.length > DET_MAX) ex.appendChild(document.createTextNode(detailMore(recs, DET_MAX, "exhibit", "exhibits")));
-    out.push(detailFacts([
-      ["Colleges", colleges.length ? fmt(colleges.length) + ": " + colleges.slice(0, 12).join("; ") + detailMore(colleges, 12, "college", "colleges") : "No college articulates it yet."],
-      ["Issuer", r.issuer || "No issuer named"],
-      ["Statewide", relStatewide(r.t) ? "A statewide exhibit" : "Not statewide"],
-      ["Units", units.length ? "A college awards " + fmt(Math.max.apply(null, units)) + " units at the median" : ""],
-      ["Credit recommendations", credits.length ? fmt(recN) + " on " + fmt(Object.keys(courses).length) + (Object.keys(courses).length === 1 ? " course: " : " courses: ")
-        + credits.slice(0, DET_MAX).join("; ") + detailMore(credits, DET_MAX, "recommendation", "recommendations") : "None on file."],
-      ["Exhibits", recs.length ? ex : ""]]));
-    return out;
-  }
-
-  /* ── Possible duplicate (Sam, 2026-11-21) ──
-     "'Possible duplicate' note when titles match on known aliases (CDF = CAL FIRE), e.g. MAPICI-CWFA-1-001 Fire CDF
-     Academy. Flag only; never merge." Two titles are flagged when they name one agency by two of its known names, or
-     read the same once each known name is written one way. Two names of one agency flag a pair only when the rest of
-     the two titles shares a word (fire and firefighter count as one), so two programs of one agency are left alone
-     (COBIx on #3643, 2026-11-21). The note is words on the card and on the Exhibits row;
-     nothing is saved, checked or merged by it. A new agency joins KNOWN_ALIASES with every name it is written under. */
-  var KNOWN_ALIASES = [
-    { name: "CAL FIRE", was: "CDF", forms: [["CDF", /(?:^|[^A-Za-z])CDF(?![A-Za-z])/], ["CAL FIRE", /(?:^|[^A-Za-z])Cal\s?Fire(?![A-Za-z])/i],
-      ["California Department of Forestry", /California Department of Forestry(?:\s+and\s+Fire\s+Protection)?/i]] }
-  ];
-  function aliasRead(title) {
-    var t = String(title || ""), hits = {};
-    KNOWN_ALIASES.forEach(function (a, i) {
-      a.forms.forEach(function (f) {
-        if (!f[1].test(t)) return;
-        if (!hits[a.name]) hits[a.name] = f[0];
-        t = t.replace(new RegExp(f[1].source, f[1].flags + (f[1].flags.indexOf("g") < 0 ? "g" : "")), " ~" + i + "~ ");
-      });
-    });
-    return { hits: hits, key: (t.toLowerCase().match(/~\d+~|[a-z0-9]+/g) || []).sort().join(" ") };
-  }
-  var DUP_SMALL = { a: 1, an: 1, and: 1, the: 1, of: 1, "in": 1, "for": 1, to: 1, at: 1, on: 1 };
-  function dupRest(key) { return key.split(" ").filter(function (w) { return w && w.charAt(0) !== "~" && !DUP_SMALL[w]; }); }
-  function dupShares(a, b) {
-    var A = dupRest(a), B = dupRest(b);
-    return A.some(function (x) {
-      return B.some(function (y) { return x === y || (x.length >= 4 && y.length >= 4 && (x.indexOf(y) === 0 || y.indexOf(x) === 0)); });
-    });
-  }
-  function possibleDuplicate(a, b) {
-    if (!a || !b || a === b) return null;
-    var A = aliasRead(a), B = aliasRead(b), found = null;
-    Object.keys(A.hits).forEach(function (name) {
-      if (found || !B.hits[name]) return;
-      if (A.key === B.key || (A.hits[name] !== B.hits[name] && dupShares(A.key, B.key))) found = { name: name, a: A.hits[name], b: B.hits[name] };
-    });
-    return found;
-  }
-  function dupWords(d) {
-    return "Possible duplicate: " + (d.a === d.b ? "both name " + d.name : d.a + " and " + d.b + " are one agency") + ". A flag only; nothing is merged.";
-  }
-  /* The titles in the reference, or proposed, that a card's title may duplicate. */
-  function duplicatesOf(title) {
-    return (state.rel.idx || []).filter(function (o) { return possibleDuplicate(title, o.t); });
-  }
-
-  /* ── The chips at the top of a Review card (Sam, 2026-11-21) ──
-     Cert-based or Course-based says which panel to read first. It follows kb/_build_exhibits_review.py
-     course_title_fits (Sam's rule of 2026-11-12): a course's title names the exhibit only when every exhibit behind the
-     local title is credit by exam and carries at most one credit recommendation, or the college is the issuer; the
-     path is read from the MAP id, as kb/exhibit_paths.py reads it. */
-  var EXH_ID_PATH = /^(?:MAP|CPL)(IC|CX|Cx|CBE|SA|PR|MM|O)/;
-  var EXH_PATH_KEY = { IC: "ic", CX: "cx", Cx: "cx", CBE: "cx", SA: "sa", PR: "pr", MM: "other", O: "other" };
-  var EXH_PATH_WORDS = { ic: "industry certification", cx: "credit by exam", pr: "portfolio", sa: "exam score", other: "another path" };
-  function idPath(id) { var m = EXH_ID_PATH.exec(id || ""); return m ? EXH_PATH_KEY[m[1]] : ""; }
-  function cardBasis(h, issuer) {
-    var paths = {}, recs = {};
-    (h.ids || []).forEach(function (id) { var k = idPath(id); if (k) paths[k] = 1; });
-    (h.local_courses || []).forEach(function (r) { if (r && r[5]) recs[r[1] + "|" + r[5]] = 1; });
-    var keys = Object.keys(paths).sort(), n = Object.keys(recs).length;
-    var type = keys.map(function (k) { return EXH_PATH_WORDS[k]; }).join(" and ");
-    var cbe = keys.length === 1 && keys[0] === "cx";
-    var course = !h.course_title_set_aside && (!keys.length || (cbe && n <= 1) || String(issuer || "").trim() === LOCAL_ISSUER);
-    return { cert: !course, type: type };
-  }
-  function basisChip(b) {
-    var label = b.cert ? "Cert-based" : "Course-based";
-    var tip = (b.type ? "CPL type: " + b.type + ". " : "") + (b.cert
-      ? "The title is the official name of the certification, license or training program. Read the Exhibits panel first."
-      : "One course stands behind the exhibit, so the course's title can name it. Read the Course details panel first.");
-    return el("span", { cls: "exh-chip exh-chip-key", id: "exh-chip-basis", role: "note", tabindex: "0", "data-tip": tip, "aria-label": label + ". " + tip }, [label]);
-  }
-
-  /* ── The statewide or most-used title, and related titles changed from the panel (Sam, 2026-11-12) ──
-     "for the firefighter academy example, it should be renamed "Firefighter 1" which is the statewide exhibit ... it
-     would be good to see some indication of the alignment with a statewide exhibit ... I would like to be able to
-     change all those needing it to firefighter 1 in the sidebar." And: "i need to be able to use this title on the
-     sidebar candidates that need it".
-     The alignment: among the related titles that share words with the card (an ASE card: the same test), in the
-     reference, a statewide exhibit wins (fact-sheet/statewide_recs.js, the List's Basis column's source; the
-     reference's own statewide flag stands in when that list did not load), the most local titles, then the most
-     colleges, leading. With none statewide, the most used title is named only when it has at least POPULAR_MIN local
-     titles and more than every other related title (a tie names none).
-     The change: a reference title combines into another reference title with the two rows the rename batch writes for a
-     fold (renameRows: unified_title_override and unified_title_merge_confirm, both naming the target, on the title's
-     _CREDENTIAL_REVIEW:: key, under the signed-in reviewer), posted by postRows. The daily dry run pairs them and the
-     reviewed rename apply merges the records; the old title stays a search alias (kb/credential_aliases.py). Before
-     the apply, the List's Edit back to the title's own name clears the rename (the override saved as "", which the dry
-     run skips); after it, kb/_cred_rename_undo.py on the apply's receipt. Nothing is checked by default, and a title
-     inside a ruled plan, the rename batch, a saved rename or fold, or one other titles wait to combine into, has no
-     checkbox and says why; the saved rows are read live before the confirmation is offered and again at the save. */
-  var DRYRUN_ALIAS_URL = "kb/cred_rename_dryrun/alias_map.json";
-  var POPULAR_MIN = 3;
-  function loadRelatedPlans() {
-    return fetch(DRYRUN_ALIAS_URL, { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (d) {
-        var b = {};
-        function block(t, why) { if (t && !b[t]) b[t] = why; }
-        var ruled = (d && d.ruled) || {};
-        (ruled.applied || []).concat(ruled.held || []).forEach(function (e) {
-          block(e.old, "In a ruled plan (" + (e.plan_id || "a decision sheet") + ") that renames it to " + e["new"] + ".");
-          block(e["new"], "A ruled plan (" + (e.plan_id || "a decision sheet") + ") renames another title to it.");
-        });
-        [["renames", "renamed"], ["merges", "combined"]].forEach(function (p) {
-          var m = (d && d[p[0]]) || {};
-          Object.keys(m).forEach(function (old) {
-            block(old, "Saved to be " + p[1] + " into " + m[old] + "; the rename apply carries it.");
-            block(m[old], "Another title is saved to be " + p[1] + " into it.");
-          });
-        });
-        ((d && d.held_family) || []).concat((d && d.held_emptied) || []).forEach(function (e) {
-          block(e.old, "Saved to combine into " + e.target + "; the rename run holds it (" + String(e.why || "").replace(/^held:\s*/, "") + ").");
-        });
-        state.rel.plans = { blocked: b, at: d && d._generated_at };
-      })
-      .catch(function (e) { state.rel.plans = { error: String(e && e.message || e) }; });
-  }
   function loadStatewideRecs() {
     if (window.CPL_STATEWIDE_RECS) return Promise.resolve();
     var T = window.CPL_TABS;
     if (!T || typeof T.loadScript !== "function") return Promise.resolve();
     return new Promise(function (res) { T.loadScript(STATEWIDE_RECS, "CPL_STATEWIDE_RECS", res); });
-  }
-  var swIdx = null;
-  function relStatewide(t) {
-    var S = window.CPL_STATEWIDE_RECS;
-    if (S) return Object.prototype.hasOwnProperty.call(S, t);
-    var R = window.CPL_CREDENTIAL_REFERENCE;
-    if (!R || !Array.isArray(R.unified_titles)) return false;
-    if (!swIdx) { swIdx = {}; R.unified_titles.forEach(function (x) { if (x.statewide) swIdx[x.ut] = 1; }); }
-    return !!swIdx[t];
-  }
-  /* The statewide exhibit or the most used title among the related titles, or null (the S642 review of #3160).
-     (a) A card whose own title is in the reference and statewide is that exhibit: { kind: "self" }, nothing else named.
-     (b) Otherwise a candidate shares the card's words (an ASE card: the same test), is in the reference, and has the
-         card's own issuer; a title from another issuer is never named, however many words it shares (measured: the
-         SMART welding card named AWS's SMAW, the UA refrigeration card an ESCO title).
-     (c) Several statewide candidates: the leader is named only on a clear lead, at least STATEWIDE_LEAD times the
-         local titles of the next one (Firefighter 1, 11, over Firefighter 1A, 2); else none, and the panel still
-         marks each one Statewide exhibit.
-     (d) None statewide, and the card's title not in the reference: the most used candidate, by the same issuer rule,
-         with at least POPULAR_MIN local titles and more than every other candidate. Outside an ASE test, every word of
-         the candidate's own title (earlier titles left out) is a word of the card's title; two shared words are not
-         enough, and a longer title holding the card's words is another thing (FST 1, the review of #3168).
-     (e) Outside an ASE test, a card whose title ends in a course code in parentheses ("Administration of Justice
-         (AJ 54)") names only a candidate carrying the same code.
-     (f) Levels (levelKey): the card and the candidate name the same levels, roman numerals read as numbers; a card
-         naming none reaches a statewide title naming one only through (c)'s lead (Firefighter Academy names
-         Firefighter 1; Firefighter 2 never does).
-     (g) A card whose own title is in the reference keeps it: only a statewide title with the same words and levels.
-     (h) A credit-by-exam card keeps its own issuer (cardIssuerFor): its ASE-form title does not make ASE its issuer.
-     Order: local titles descending, colleges descending, the lowercased title by code point (useCmp, lowerCmp).
-     ONE rule with the pipeline: kb/title_in_use.py makes the same choice the Review proposal (kb/_build_exhibits_review.py,
-     Sam's ruling of 2026-11-12, "suggest the best canonical title based on what's in use"). Both sides read
-     tests/fixtures/title_in_use_cases.json (tests/title_in_use_test.py, tests/title_in_use_parity.test.js), which pins
-     these constants, REL_STOP and the choices; change both or a test fails. */
-  var STATEWIDE_LEAD = 3;
-  var PAREN_CODE = /\(\s*([A-Z]{2,6})\s+([A-Z0-9]{1,6})\s*\)\s*$/;
-  function parenCode(t) { var m = PAREN_CODE.exec(t || ""); return m ? m[1] + " " + m[2] : ""; }
-  /* (f) the levels a title names: a number, a number and one letter A to H ("1A"), a roman numeral I to X read as its
-     number ("Firefighter I" is "Firefighter 1"). The same pattern as kb/title_in_use.py _LEVEL; no lookbehind. */
-  var LEVEL_TOKEN = /(?:^|[^A-Za-z0-9])(?:(\d+)([A-Ha-h])?|(X|IX|VIII|VII|VI|V|IV|III|II|I))(?![A-Za-z0-9])/g;
-  var ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10 };
-  function levelKey(t) {
-    var out = {}, m;
-    LEVEL_TOKEN.lastIndex = 0;
-    while ((m = LEVEL_TOKEN.exec(t || ""))) {
-      out[m[3] ? String(ROMAN[m[3]]) : String(parseInt(m[1], 10)) + (m[2] || "").toUpperCase()] = 1;
-    }
-    return Object.keys(out).sort().join(" ");
-  }
-  function wordsKey(t) { return Object.keys(relWords(t)).sort().join(" "); }
-  /* (i) kb/title_in_use.py both_halves: a statewide title shares at least half the card's words, and the card more
-     than half of the title's (Flux Cored Arc Welding never names Introduction to Gas Tungsten Arc Welding; #4791). */
-  function bothHalves(card, cand) {
-    var kc = Object.keys(card), n = kc.filter(function (k) { return cand[k]; }).length;
-    return !!kc.length && n * 2 >= kc.length && n * 2 > Object.keys(cand).length;
-  }
-  /* (d) every word of the candidate's own title is a word of the card's. */
-  function wordsWithin(card, cand) {
-    var kc = Object.keys(cand);
-    return !!Object.keys(card).length && !!kc.length && kc.every(function (k) { return card[k]; });
-  }
-  /* The one order both sides use: local titles descending, colleges descending, then the lowercased title by code
-     point (never a locale's collation). */
-  /* kb/title_in_use.py in_use: the title in use for a card, under the box's issuer (issuerFor), or under its own
-     (ownIssuer, a credit-by-exam card, rule h), where an ASE card names nothing: a precedent sits the other way (a
-     credit-by-exam AUTO A1 title is under ASE A1), so where it belongs is Sam's call. */
-  function relInUse(title, raw, issuer, ownIssuer) {
-    var t = (title || "").trim();
-    if (ownIssuer && aseOf(t, raw, issuer)) return null;
-    var iss = ownIssuer ? (issuer || "").trim() : (issuerFor(t, issuer).trim() || issuer || "");
-    return relAligned(relatedFor(t, raw, iss, []), t, iss);
-  }
-  /* (h) every exhibit behind the card is credit by exam by its MAP id (kb/exhibit_paths.py: CX, Cx, CBE). */
-  function cbeCard(h) {
-    var ids = (h && h.ids) || [];
-    return ids.length > 0 && ids.every(function (i) { return /^(?:MAP|CPL)(?:CX|Cx|CBE)/.test(i); });
-  }
-  function lowerCmp(a, b) { a = a.toLowerCase(); b = b.toLowerCase(); return a < b ? -1 : a > b ? 1 : 0; }
-  function useCmp(a, b) { return b.o.locals - a.o.locals || b.o.adopted - a.o.adopted || lowerCmp(a.o.t, b.o.t); }
-  function relAligned(got, cardTitle, cardIssuer) {
-    var t0 = (cardTitle || "").trim(), iss = (cardIssuer || "").trim();
-    if (t0 && relInRef(t0) && relStatewide(t0)) return { kind: "self", o: state.rel.by[t0] };
-    if (!iss) return null;
-    var inRef = relInRef(t0), mine = relWords(t0), mineKey = wordsKey(t0), levels = levelKey(t0);
-    var code = got.family ? "" : parenCode(t0);
-    var near = got.rows.filter(function (x) {
-      return !x.o.proposed && x.o.t !== t0 && x.o.issuer === iss && (got.family ? x.tier === 0 : x.tier <= 1)
-        && (!code || parenCode(x.o.t) === code);
-    });
-    // (f) the same levels; a card naming none may reach a statewide title that names one, under (c)'s lead alone.
-    // (i) outside an ASE test, the statewide title holds half the card's words and the card more than half of its own (#4791).
-    var sw = near.filter(function (x) { return relStatewide(x.o.t) && (!levels || levelKey(x.o.t) === levels) && (got.family || bothHalves(mine, x.o.words || relWords(x.o.t))); }).sort(useCmp);
-    // (g) a card already on a reference title keeps it, unless a statewide title has the same words and levels.
-    if (inRef) sw = sw.filter(function (x) { return wordsKey(x.o.t) === mineKey && levelKey(x.o.t) === levels; });
-    if (sw.length) {
-      if (sw.length > 1 && sw[0].o.locals < STATEWIDE_LEAD * sw[1].o.locals) return null;
-      return { kind: "statewide", o: sw[0].o };
-    }
-    if (inRef) return null;
-    var pool = near.filter(function (x) { return levelKey(x.o.t) === levels && (got.family || wordsWithin(mine, relWords(x.o.t))); });
-    var top = pool.slice().sort(useCmp)[0];
-    if (!top || top.o.locals < POPULAR_MIN) return null;
-    if (pool.some(function (x) { return x !== top && x.o.locals >= top.o.locals; })) return null;
-    return { kind: "popular", o: top.o };
-  }
-  function relAlignWords(a) {
-    var r = a.o, n = fmt(r.locals) + " local title" + (r.locals === 1 ? "" : "s")
-      + (r.adopted ? ", articulated at " + fmt(r.adopted) + " college" + (r.adopted === 1 ? "" : "s") : "");
-    if (a.kind === "self") return "This is a statewide exhibit.";
-    return a.kind === "statewide" ? "This looks like the statewide exhibit " + r.t + " (" + n + "). "
-      : "A popular title for this is " + r.t + " (" + n + "). ";
-  }
-  function relIdOf(t) { var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
-  function relInRef(t) { var x = state.rel.by && state.rel.by[t]; return !!(x && !x.proposed); }
-  /* This visit's state for one card's panel: the target, the checks, the confirmation, the live rows. Never stored. */
-  function relAct(o, got, mark, redraw) {
-    var a = state.rel.act;
-    if (!a || a.key !== o.key) a = state.rel.act = { key: o.key, target: "", checked: {}, ask: null, busy: false, note: "", live: null, liveKey: "" };
-    var box = o.title.value.trim(), seen = {}, opts = [];
-    function add(t) { if (t && !seen[t] && relInRef(t)) { seen[t] = 1; opts.push(t); } }
-    if (mark) add(mark.o.t);
-    add(box);
-    got.rows.forEach(function (x) { add(x.o.t); });
-    a.opts = opts;
-    // The target is the aligned title when one is named, else the card's title (when it is in the reference), else
-    // the reviewer's choice; a choice holds until the reviewer changes it.
-    if (a.target && opts.indexOf(a.target) < 0) { a.target = ""; a.picked = false; }
-    if (!a.picked) a.target = mark ? mark.o.t : relInRef(box) ? box : "";
-    delete a.checked[a.target];
-    // The live rows for every title the panel could change, and the target.
-    var want = opts.slice().sort(), k = want.join("\u0001");
-    if (a.liveKey !== k) { a.liveKey = k; a.live = null; relLiveLoad(want).then(function (live) { if (a.liveKey === k) { a.live = live; redraw(); } }); }
-    a.targetWhy = !opts.length ? "No related title is in the reference, so nothing can take the others in."
-      : !a.target ? "Choose the title the checked ones change to." : relTargetWhyNot(a.target, a);
-    a.ok = !a.targetWhy;
-    return a;
-  }
-  /* The saved rename rows on these titles, and the titles other rows rename or fold into them, read live. */
-  var REL_LIVE_CHUNK = 20;
-  function relLiveLoad(titles) {
-    var key = anonKey();
-    if (!key || !titles.length) return Promise.resolve({ error: key ? "" : "no reader key" , override: {}, merge: {}, into: {} });
-    function q(t) { return encodeURIComponent('"' + t.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"'); }
-    var base = SUPABASE_URL + "/rest/v1/kb_curation?select=course_id,field,value,reviewed_at&field=in.(" + FIELD_CRED_TITLE + "," + FIELD_MERGE_CONFIRM + ")"
-      + "&order=course_id.asc,field.asc";
-    function paged(url, from, acc) {
-      return fetch(url, { headers: { "apikey": key, "Range-Unit": "items", "Range": from + "-" + (from + 999) } })
-        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-        .then(function (rows) { acc = acc.concat(rows || []); return rows && rows.length === 1000 ? paged(url, from + 1000, acc) : acc; });
-    }
-    // In chunks of REL_LIVE_CHUNK titles, so a card with many related titles keeps each URL short; each chunk is
-    // Range-paged, and any chunk that fails fails the whole read, which holds every title.
-    var reads = [];
-    for (var i = 0; i < titles.length; i += REL_LIVE_CHUNK) {
-      var part = titles.slice(i, i + REL_LIVE_CHUNK);
-      reads.push(paged(base + "&course_id=in.(" + part.map(function (t) { return q(CRED_PREFIX + t); }).join(",") + ")", 0, []));
-      reads.push(paged(base + "&value=in.(" + part.map(q).join(",") + ")", 0, []));
-    }
-    return Promise.all(reads).then(function (got) {
-      var out = { error: "", override: {}, merge: {}, into: {} };
-      [].concat.apply([], got).forEach(function (row) {
-        var t = String(row.course_id || "");
-        if (t.indexOf(CRED_PREFIX) !== 0) return;
-        t = t.slice(CRED_PREFIX.length);
-        var v = row.value || "";
-        if (row.field === FIELD_CRED_TITLE && titles.indexOf(t) >= 0) out.override[t] = v;
-        if (row.field === FIELD_MERGE_CONFIRM && titles.indexOf(t) >= 0) out.merge[t] = v;
-        if (v && v !== t && titles.indexOf(v) >= 0) { (out.into[v] = out.into[v] || {})[t] = 1; }
-      });
-      return out;
-    }).catch(function (e) { return { error: String(e && e.message || e), override: {}, merge: {}, into: {} }; });
-  }
-  /* Why a related title cannot be checked, in words; "" when it can. */
-  function relWhyNot(t, a, live) {
-    live = live || a.live;
-    if (t === a.target || !relInRef(t)) return null;
-    if (state.rel.folded[t]) return null;
-    if (!state.rel.plans) return "Reading the ruled plans…";
-    if (state.rel.plans.error) return "The ruled plans could not be read (" + state.rel.plans.error + "), so it cannot be changed here.";
-    if (renamePending(t)) return "In the rename batch; it is decided there.";
-    if (state.rel.plans.blocked[t]) return state.rel.plans.blocked[t];
-    var f = famOf(t);
-    if (f) return "A member of " + f.name + "; the family's batch names it.";
-    if (!live) return "Reading its saved rows…";
-    if (live.error) return "Its saved rows could not be read (" + live.error + "), so it cannot be changed here.";
-    var v = live.override[t];
-    if (v && v !== t) return v === a.target && live.merge[t] === a.target ? "Already saved to combine into " + a.target + "."
-      : "Already saved to be renamed " + v + "; the rename apply carries it.";
-    // A merge confirm alone, naming another title, is a saved word too: it stays until a person settles it.
-    var m = live.merge[t];
-    if (m && m !== t && m !== a.target) return "A saved merge confirm combines it into " + m + ", with no rename beside it. It stays until a person "
-      + "clears it: in the List, Edit its title to " + m + " and Save, then Edit it back and Save; the second save clears both rows.";
-    var n = Object.keys(live.into[t] || {}).length;
-    if (n) return fmt(n) + (n === 1 ? " title is" : " titles are") + " saved to combine into it, so it stays until they land.";
-    return "";
-  }
-  function relTargetWhyNot(t, a, live) {
-    live = live || a.live;
-    if (!state.rel.plans || !live) return "Reading the saved rows…";
-    if (state.rel.plans.error) return "The ruled plans could not be read (" + state.rel.plans.error + "), so nothing can be changed here.";
-    if (live.error) return "The saved rows could not be read (" + live.error + "), so nothing can be changed here.";
-    var b = state.rel.plans.blocked[t];
-    if (b && !/into it\.$|to it\.$/.test(b)) return t + " cannot take the others in: " + b;
-    var v = live.override[t];
-    if (v && v !== t) return t + " is itself saved to be renamed " + v + "; choose that title.";
-    var m = live.merge[t];
-    if (m && m !== t) return t + " is itself saved to combine into " + m + "; choose that title.";
-    if (famOf(t)) return t + " is a family member; its family's batch names it.";
-    if (renamePending(t)) return t + " waits in the rename batch; decide it there first.";
-    return "";
-  }
-  function relLocalsOf(t) { var x = state.rel.by && state.rel.by[t]; return x ? x.locals : 0; }
-  function relAsk(a, titles) {
-    a.note = "";
-    if (!titles.length) { a.note = "Check one or more titles first."; render(); relFocus("exh-rel-note"); return; }
-    a.ask = titles.slice();
-    render();
-    relFocus("exh-rel-ask-h");
-  }
-  function relFocus(id) { var e = document.getElementById(id); if (e) e.focus(); }
-  /* The bar above the list: the target, the one control, the note, and the confirmation. */
-  function relActBar(o, a, draw) {
-    var bar = el("div", { cls: "exh-rel-acts" });
-    if (a.opts.length) {
-      var sel = el("select", { id: "exh-rel-target", cls: "exh-rel-sel" });
-      if (!a.target) sel.appendChild(el("option", { value: "", text: "Choose a title" }));
-      a.opts.forEach(function (t) { var op = el("option", { value: t, text: t }); if (t === a.target) op.selected = true; sel.appendChild(op); });
-      sel.value = a.target;
-      sel.addEventListener("change", function () { a.target = sel.value; a.picked = !!sel.value; a.ask = null; a.note = ""; render(); relFocus("exh-rel-target"); });
-      bar.appendChild(el("label", { cls: "exh-small exh-rel-lab", "for": "exh-rel-target" }, ["Change related titles to"]));
-      bar.appendChild(sel);
-    }
-    if (a.ok) bar.appendChild(word("Change the checked titles to " + a.target, function () {
-      relAsk(a, Object.keys(a.checked).filter(function (t) { return relWhyNot(t, a) === ""; }));
-    }, { cls: "exh-w exh-small", id: "exh-rel-go" }));
-    else if (a.targetWhy) bar.appendChild(el("p", { cls: "exh-muted exh-small", text: a.targetWhy }));
-    bar.appendChild(el("p", { cls: "exh-status exh-small", id: "exh-rel-note", role: "status", "aria-live": "polite", tabindex: "-1", text: a.note || "" }));
-    if (a.ask && a.ask.length) {
-      var n = a.ask.length, locals = a.ask.reduce(function (s, t) { return s + relLocalsOf(t); }, 0);
-      var box = el("div", { cls: "exh-rel-confirm", role: "group", "aria-labelledby": "exh-rel-ask-h" });
-      box.appendChild(el("p", { id: "exh-rel-ask-h", tabindex: "-1", role: "status", "aria-live": "polite", cls: "exh-strong exh-small",
-        text: fmt(n) + (n === 1 ? " title, " : " titles, ") + fmt(locals) + " local title" + (locals === 1 ? "" : "s") + ", will combine into " + a.target + "." }));
-      box.appendChild(el("ul", { cls: "exh-small exh-rel-asklist" }, a.ask.map(function (t) {
-        var k = relLocalsOf(t);
-        return el("li", { text: t + ", " + fmt(k) + " local title" + (k === 1 ? "" : "s") + ": combines into " + a.target + "; its name stays a search alias." });
-      })));
-      box.appendChild(el("p", { cls: "exh-muted exh-small", text: "The daily dry run pairs them and a reviewed rename apply merges the records. "
-        + "Nothing a college or a student sees changes until then." }));
-      box.appendChild(el("div", { cls: "exh-acts" }, [
-        word(a.busy ? "Saving…" : "Save", function () { if (!a.busy) relSave(a); }, a.busy ? { disabled: "disabled", id: "exh-rel-save" } : { id: "exh-rel-save" }),
-        word("Cancel", function () { a.ask = null; a.note = "Nothing was saved."; render(); relFocus(a.ok ? "exh-rel-go" : "exh-rel-note"); }, { id: "exh-rel-cancel" })]));
-      bar.appendChild(box);
-    }
-    return bar;
-  }
-  /* Save: the reviewer signed in, the rows read again, then the rename batch's fold rows for each title. */
-  function relSave(a) {
-    var titles = a.ask.slice(), target = a.target, ends = {};
-    a.busy = true; render(); relFocus("exh-rel-ask-h");
-    return session().then(function (sess) {
-      if (!sess) throw new Error("signin");
-      return relLiveLoad(titles.concat([target]).sort()).then(function (live) {
-        var why = relTargetWhyNot(target, a, live);
-        if (why) throw new Error("held:" + why);
-        titles.forEach(function (t) { var w = relWhyNot(t, a, live); if (w) throw new Error("held:" + t + ": " + w); });
-        // The fold's guard on Sam's graded and cert-based groups, read the way foldWrite reads it.
-        return foldGate(titles.map(function (t) { return [t, target]; }), "Press Save again", "related").then(function (g) {
-          if (g.words) throw new Error("guard:" + g.words);
-          // Each title writes the landing title the guard checked, the end of the target's chain of saved renames.
-          titles.forEach(function (t, i) { ends[t] = g.ends[i]; });
-          var plan = { renames: titles.map(function (t) { return { r: { current: t }, to: ends[t], merge: true }; }), skips: [] };
-          return postRows(sess, renameRows(sess.email, plan).concat(foldLogRows(sess.email, g.logs)));
-        });
-      });
-    }).then(function () {
-      var land = ends[titles[0]] || target;
-      titles.forEach(function (t) {
-        var to = ends[t] || target;
-        state.rel.folded[t] = to;
-        delete a.checked[t];
-        if (a.live) { a.live.override[t] = to; a.live.merge[t] = to; }
-        listApply({ ut: t }, [[FIELD_CRED_TITLE, to], [FIELD_MERGE_CONFIRM, to]]);
-      });
-      a.busy = false; a.ask = null;
-      a.note = "Saved: " + fmt(titles.length) + (titles.length === 1 ? " title combines" : " titles combine") + " into " + land
-        + (land !== target ? ", where " + target + "'s saved rename lands" : "") + ". The daily dry run pairs them and a reviewed rename apply merges the records; each old title stays a search alias. They are in the List's Changed this visit.";
-      render(); relFocus("exh-rel-note");
-    }).catch(function (e) {
-      var m = String(e && e.message || e);
-      a.busy = false;
-      if (m.indexOf("guard:") === 0) { a.note = m.slice(6); render(); relFocus("exh-rel-note"); return; }
-      a.ask = null;
-      a.note = m === "signin" ? "Sign in as a reviewer to save. Nothing was saved."
-        : m.indexOf("held:") === 0 ? "Nothing was saved: " + m.slice(5) + " The panel shows the rows as they stand now."
-        : "The save did not reach the reference (" + m + "). Nothing changed; try again.";
-      if (m.indexOf("held:") === 0) { a.liveKey = ""; }
-      render(); relFocus("exh-rel-note");
-    });
-  }
-
-  /* The rename batch. */
-  function renameBatches() { return (state.rel.data && state.rel.data.batches) || []; }
-  function renameOpen(b) { return (b.rows || []).filter(function (r) { return !state.rb.done[r.current]; }); }
-  function renameCount() { return renameBatches().reduce(function (n, b) { return n + renameOpen(b).length; }, 0); }
-  function renameTitle(r) { var d = state.rb.drafts[r.current]; return (d != null ? d : r.proposed || "").replace(/\s+/g, " ").trim(); }
-  function renameSkipped(r) { var s = state.rb.skip[r.current]; return s != null ? s : false; }
-  /* A row is renamed when it has a title to take and is not skipped; a row with no title is left as it is. */
-  function renamePlan(b) {
-    var open = renameOpen(b), renames = [], skips = [], left = [];
-    open.forEach(function (r) {
-      var t = renameTitle(r);
-      // A skip is saved for every row, one with no proposal too (its keep names the title kept as it is): before #3228
-      // a skipped row with no proposal saved nothing and came back with every rebuild.
-      if (renameSkipped(r)) skips.push(r);
-      else if (t && t !== r.current) renames.push({ r: r, to: t });
-      else left.push(r);
-    });
-    // Two titles that take one name: the certification's own issuer leads, then the most local titles; the rest
-    // fold into it on a confirmed merge. A name already in the reference is a merge for every row.
-    var groups = {};
-    renames.forEach(function (x) { (groups[x.to] = groups[x.to] || []).push(x); });
-    Object.keys(groups).forEach(function (to) {
-      var have = state.rel.by[to], exists = !!(have && !have.proposed);
-      groups[to].sort(function (a, c) {
-        return (a.r.issuer !== b.issuer) - (c.r.issuer !== b.issuer) || c.r.locals - a.r.locals || a.r.current.localeCompare(c.r.current);
-      }).forEach(function (x, k) { x.merge = exists || k > 0; });
-    });
-    return { renames: renames, skips: skips, left: left };
-  }
-  function renameRows(email, plan, at) {
-    var rows = [], t0 = at ? new Date(at) : new Date();
-    var lead = t0.toISOString(), rest = new Date(t0.getTime() + 1000).toISOString();
-    plan.renames.forEach(function (x) {
-      var id = CRED_PREFIX + x.r.current, when = x.merge ? rest : lead;
-      rows.push({ course_id: id, field: FIELD_CRED_TITLE, value: x.to, reviewer_email: email, reviewed_at: when });
-      // The title that leads is saved first, so the dry run renames it and folds the others into it.
-      if (x.merge) rows.push({ course_id: id, field: FIELD_MERGE_CONFIRM, value: x.to, reviewer_email: email, reviewed_at: when });
-    });
-    plan.skips.forEach(function (r) {
-      rows.push({ course_id: CRED_PREFIX + r.current, field: FIELD_RENAME_KEPT, value: r.proposed || r.current, reviewer_email: email, reviewed_at: lead });
-    });
-    return rows;
-  }
-  function approveRename(b) {
-    var plan = renamePlan(b);
-    if (!plan.renames.length && !plan.skips.length) { state.note = "Nothing to save: every row is left as it is."; state.rb.ask = false; render(); return Promise.resolve(); }
-    state.rb.busy = true; render();
-    var held = false;
-    return session().then(function (sess) {
-      if (!sess) throw new Error("signin");
-      // A merge in the batch folds one title into another: the fold's guard on Sam's groups, read the way foldWrite reads it.
-      var merges = plan.renames.filter(function (x) { return x.merge; });
-      return foldGate(merges.map(function (x) { return [x.r.current, x.to]; }), "Press Save the batch again", "batch").then(function (g) {
-        if (g.words) { held = g.words; return null; }
-        // Each merge writes the landing title the guard checked, the end of its target's chain of saved renames.
-        merges.forEach(function (x, i) { x.to = g.ends[i]; });
-        return postRows(sess, renameRows(sess.email, plan).concat(foldLogRows(sess.email, g.logs)));
-      });
-    }).then(function () {
-      if (held) { state.rb.busy = false; state.note = held; render(); return; }
-      plan.renames.forEach(function (x) { state.rb.done[x.r.current] = "renamed"; });
-      plan.skips.forEach(function (r) { state.rb.done[r.current] = "skipped"; });
-      state.rb.busy = false; state.rb.ask = false;
-      state.note = "Saved " + fmt(plan.renames.length) + " rename" + (plan.renames.length === 1 ? "" : "s")
-        + (plan.skips.length ? " and " + fmt(plan.skips.length) + " skipped" : "") + ". The daily dry run reads them and the rename apply moves "
-        + "the reference; each old title stays a search alias. Nothing a college or a student sees has changed yet.";
-      render();
-    }).catch(function (e) { state.rb.busy = false; failed(e); render(); });
-  }
-  /* A row decided since the file was built (an override or a skip saved on kb_curation) has left the batch. */
-  function reconcileRename(d) {
-    var key = anonKey(), since = d && d.generated_at, ids = [], byId = {};
-    ((d && d.batches) || []).forEach(function (b) { (b.rows || []).forEach(function (r) { byId[CRED_PREFIX + r.current] = r; }); });
-    ids = Object.keys(byId);
-    if (!key || !since || !ids.length) return Promise.resolve();
-    var quoted = ids.map(function (i) { return encodeURIComponent('"' + i.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"'); });
-    var url = SUPABASE_URL + "/rest/v1/kb_curation?select=course_id,field,value,reviewed_at"
-      + "&field=in.(" + [FIELD_CRED_TITLE, FIELD_RENAME_KEPT].join(",") + ")"
-      + "&reviewed_at=gt." + encodeURIComponent(since) + "&course_id=in.(" + quoted.join(",") + ")";
-    return fetch(url, { headers: { "apikey": key, "Range-Unit": "items", "Range": "0-999" } })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (rows) {
-        (rows || []).forEach(function (row) {
-          var r = byId[row.course_id];
-          if (!r || !row.value) return;
-          if (row.field === FIELD_CRED_TITLE && row.value !== r.current) state.rb.done[r.current] = "renamed";
-          if (row.field === FIELD_RENAME_KEPT && row.value === (r.proposed || r.current)) state.rb.done[r.current] = "skipped";
-        });
-        state.rb.readErr = "";
-      })
-      // The file's rows stand, and the batch says so: a decision saved since the build may show again (#3228).
-      .catch(function (e) { state.rb.readErr = String(e && e.message || e); });
-  }
-  /* Students who hold credit under each title in the batch: an allowed reviewer only, k=10 in the database. */
-  function loadRenameStudents() {
-    var keys = [], ids = [];
-    renameBatches().forEach(function (b) {
-      (b.rows || []).forEach(function (r) { (r.ids || []).forEach(function (id) { keys.push(r.current); ids.push(id); }); });
-    });
-    return session().then(function (sess) {
-      if (!sess) { state.rb.students = null; state.rb.studentsWord = "signin"; return; }
-      if (!ids.length) { state.rb.students = {}; state.rb.studentsWord = "ok"; return; }
-      return fetch(SUPABASE_URL + "/rest/v1/rpc/exhibit_title_students", {
-        method: "POST", headers: headers(sess), body: JSON.stringify({ p_keys: keys, p_ids: ids })
-      }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-        .then(function (rows) {
-          if (!rows.length) { state.rb.students = null; state.rb.studentsWord = "refused"; return; }
-          var by = {};
-          rows.forEach(function (row) { by[row.key] = { students: row.students, suppressed: !!row.suppressed }; });
-          state.rb.students = by; state.rb.studentsWord = "ok";
-        });
-    }).catch(function () { state.rb.students = null; state.rb.studentsWord = "error"; });
-  }
-  function renameStudents(r) {
-    var w = state.rb.studentsWord;
-    if (w !== "ok") return w === "signin" ? "Reviewers only" : w === "refused" ? "Reviewers only" : w === "error" ? "Not read" : "Reading";
-    var s = state.rb.students[r.current];
-    return !s ? "None" : s.suppressed ? "Fewer than 10" : s.students ? fmt(s.students) : "None";
-  }
-  function renameTile() {
-    var n = renameCount(), have = !!state.rel.data;
-    var b = el("button", {
-      type: "button", cls: "exh-step", "aria-pressed": state.filter === RENAME ? "true" : "false",
-      "data-tip": TIPS[RENAME], "aria-label": RENAME + ", " + (have ? fmt(n) : "not built yet") + ". " + TIPS[RENAME]
-    }, [el("span", { cls: "exh-sn", text: have ? fmt(n) : "–" }), el("span", { cls: "exh-sl", text: RENAME })]);
-    if (!have) b.disabled = true;
-    else b.addEventListener("click", function () { state.filter = RENAME; state.note = ""; state.rb.ask = false; render(); loadRenameStudents().then(render); });
-    return b;
-  }
-  function renameCard(b) {
-    var open = renameOpen(b), plan = renamePlan(b), rule = (state.rel.data && state.rel.data.rule) || {};
-    var box = el("section", { cls: "exh-card exh-rb", "aria-labelledby": "exh-rb-h-" + b.id });
-    box.appendChild(el("h3", { cls: "exh-q", id: "exh-rb-h-" + b.id, text: b.label + " titles to rename (" + fmt(open.length) + ")" }));
-    box.appendChild(el("p", { cls: "exh-small" }, ["Titles in the reference that do not read ", el("b", { text: b.format }), ". ",
-      rule.words ? el("span", { cls: "exh-muted", text: "Ruling" + (rule.date ? ", " + rule.date : "") + ": “" + rule.words + "”" }) : null]));
-    box.appendChild(el("p", { cls: "exh-small exh-muted", text: "Nothing is renamed until you approve. Edit a proposed title, or skip a row, before you do. "
-      + "An approved title keeps its old name as a search alias, and its local titles, colleges and students move with it. "
-      + "A row with no proposed title names more than one test or no test; it stays as it is unless you write a title. "
-      + "A title that combines into another keeps each local exhibit's own path and assessor, shown under it." }));
-    if (!open.length) { box.appendChild(el("p", { cls: "exh-empty", text: "Every title in this batch is decided." })); return box; }
-    var cols = el("colgroup", null, [["26%"], ["34%"], ["8%"], ["9%"], ["9%"], ["14%"]].map(function (w) { var c = el("col"); c.style.width = w[0]; return c; }));
-    var head = el("thead", null, [el("tr", null, ["Current title", "Proposed title", "Local titles", "Colleges", "Students", "Decision"].map(function (h) {
-      return el("th", { scope: "col", text: h });
-    }))]);
-    var tb = el("tbody");
-    open.forEach(function (r, i) {
-      var inp = el("input", { type: "text", cls: "exh-rb-in", id: "exh-rb-" + b.id + "-" + i, autocomplete: "off",
-        "aria-label": "Proposed title for " + r.current, placeholder: "No single certification name" });
-      inp.value = state.rb.drafts[r.current] != null ? state.rb.drafts[r.current] : r.proposed || "";
-      var skipped = renameSkipped(r);
-      var fate = el("span", { cls: "exh-small" });
-      function say() {
-        var t = renameTitle(r), x = null;
-        plan = renamePlan(b);
-        plan.renames.forEach(function (p) { if (p.r === r) x = p; });
-        // Until the batch is saved nothing is renamed, so the row says what approving will do (#3228: a row read
-        // "Renamed" before any save, and Sam took it for a decision that had not held).
-        fate.textContent = renameSkipped(r) ? "Skipped: keeps its title"
-          : !t || t === r.current ? "Left as it is" : x && x.merge ? "Combines into the title of that name on approval" : "Renames on approval";
-      }
-      inp.addEventListener("input", function () { state.rb.drafts[r.current] = inp.value; say(); count(); });
-      if (skipped) inp.disabled = true;
-      say();
-      tb.appendChild(el("tr", skipped ? { cls: "exh-rb-skip" } : null, [
-        el("th", { scope: "row" }, [el("span", { cls: "exh-rb-cur", text: r.current }),
-          el("span", { cls: "exh-muted exh-small", text: r.kind_label + (r.why ? ": " + r.why : "") + (r.issuer ? " · " + r.issuer : "") }),
-          pathsNode(r.paths, r.issuer)]),
-        el("td", null, [inp]),
-        el("td", { text: fmt(r.locals) }),
-        el("td", { text: r.adopted ? fmt(r.adopted) + " articulate it" : "None yet" }),
-        el("td", { text: renameStudents(r) }),
-        el("td", null, [fate, " ", word(skipped ? "Include" : "Skip", function () { state.rb.skip[r.current] = !skipped; state.rb.ask = false; render(); },
-          { cls: "exh-w exh-small", "aria-label": (skipped ? "Include " : "Skip ") + r.current })])]));
-    });
-    box.appendChild(el("div", { cls: "exh-rb-scroll", role: "region", tabindex: "0", "aria-label": b.label + " titles to rename" }, [
-      el("table", { cls: "exh-rb-table" }, [cols, head, tb])]));
-    var acts = el("div", { cls: "exh-acts" });
-    var go = word("", function () { state.rb.ask = true; render(); });
-    function count() {
-      plan = renamePlan(b);
-      go.textContent = "Approve the batch (" + fmt(plan.renames.length) + " rename" + (plan.renames.length === 1 ? "" : "s") + ")";
-    }
-    count();
-    if (!state.rb.ask) acts.appendChild(go);
-    else {
-      box.appendChild(el("p", { cls: "exh-small", role: "status" }, ["Save " + fmt(plan.renames.length) + " rename" + (plan.renames.length === 1 ? "" : "s")
-        + (plan.skips.length ? ", and " + fmt(plan.skips.length) + " skipped so they do not come back" : "") + "? "
-        + fmt(plan.renames.filter(function (x) { return x.merge; }).length) + " combine into another title of the same name. "
-        + fmt(plan.left.length) + " stay as they are, still in this batch."]));
-      acts.appendChild(word(state.rb.busy ? "Saving…" : "Save the batch", function () { if (!state.rb.busy) approveRename(b); }, state.rb.busy ? { disabled: "disabled" } : null));
-      acts.appendChild(word("Cancel", function () { state.rb.ask = false; render(); }));
-    }
-    box.appendChild(acts);
-    return box;
-  }
-  /* The saved decisions could not be read from COBI, so the file's cards or rows stand as built (#3228 fix 1). */
-  function unreadNote(built, err, what) {
-    return el("p", { cls: "exh-small exh-unread", role: "status", text: "The decisions saved since " + stamp(built)
-      + " could not be read from COBI (" + err + "), so a " + what + " decided since then may show again here. Your saves are kept; "
-      + "reload to read them, or wait for tonight's rebuild." });
-  }
-  function renderRename(wrap) {
-    var d = state.rel.data, bs = renameBatches();
-    wrap.appendChild(el("p", { cls: "exh-muted exh-small", text: "Built " + stamp(d.generated_at) + " from every title in the reference. "
-      + "One batch a certification issuer." + ((d.waiting || []).length ? " Waiting until this one is decided: " + d.waiting.join(", ") + "." : "") }));
-    if (state.rb.readErr) wrap.appendChild(unreadNote(d.generated_at, state.rb.readErr, "row"));
-    wrap.appendChild(el("p", { cls: "exh-status", role: "status", "aria-live": "polite", text: state.note || "" }));
-    if (state.rb.studentsWord === "signin" && window.CPL_REVIEWER_SIGNIN && typeof window.CPL_REVIEWER_SIGNIN.mountInto === "function") {
-      var mount = el("div", { cls: "exh-signin" });
-      wrap.appendChild(mount);
-      window.CPL_REVIEWER_SIGNIN.mountInto(mount, { title: "Sign in to approve",
-        blurb: "A reviewer's sign-in saves the batch and shows the students on each title.", returnTab: "exhibits" });
-    }
-    familyExceptionCards().forEach(function (c) { wrap.appendChild(c); });
-    if (!bs.length) { wrap.appendChild(el("p", { cls: "exh-empty", text: "No rename batch is built." })); return; }
-    bs.forEach(function (b) { wrap.appendChild(renameCard(b)); });
-  }
-  /* A family's members whose mix the parser cannot code fully, one list for a person to code (Sam's "family as a field",
-     as COBIx relayed it on #3110): an "or", or a part ASE does not award, which joins the bundle "with" its ASE tests.
-     Each carries the family all the same; the list only asks a person to say what the mix is. */
-  function familyExceptionCards() {
-    var fams = (state.rel.data && state.rel.data.families) || {}, out = [];
-    Object.keys(fams).forEach(function (name, i) {
-      var ex = fams[name].exceptions || [];
-      if (!ex.length) return;
-      var box = el("section", { cls: "exh-card exh-rb exh-famx", "aria-labelledby": "exh-famx-h-" + i });
-      box.appendChild(el("h3", { cls: "exh-q", id: "exh-famx-h-" + i, text: name + ": titles to code by hand (" + fmt(ex.length) + ")" }));
-      // Sam, 5:38 AM PT 2026-11-13 (#3228): "I would just defer to it's mix as written unless there was an obvious error".
-      // Every other member is named from its mix as written (kb/test_mix.py); these are the mixes the parser cannot read.
-      box.appendChild(el("p", { cls: "exh-small exh-muted", text: "Each title carries the family. Every other bundle is named from its mix "
-        + "as written, a part that is not an ASE test after “with” (ruling, 2026-11-13). The parser cannot read these, for the reason under "
-        + "each title, so none is in the batch below; each waits for a person to say what its mix is." }));
-      var cols = el("colgroup", null, ["40%", "24%", "18%", "18%"].map(function (w) { var c = el("col"); c.style.width = w; return c; }));
-      var head = el("thead", null, [el("tr", null, ["Title", "Its mix as written", "ASE tests", "With"].map(function (h) {
-        return el("th", { scope: "col", text: h }); }))]);
-      var tb = el("tbody");
-      ex.forEach(function (e) {
-        tb.appendChild(el("tr", null, [el("th", { scope: "row" }, [el("span", { text: e.title }),
-          e.why ? el("span", { cls: "exh-muted exh-small exh-famx-why", text: "Why: " + e.why }) : null]), el("td", { text: e.mix }),
-          el("td", { text: (e.tests || []).join(", ") || "None" }), el("td", { text: (e.with || []).join(", ") || "Nothing else" })]));
-      });
-      box.appendChild(el("div", { cls: "exh-rb-scroll", role: "region", tabindex: "0", "aria-label": name + " titles to code by hand" }, [
-        el("table", { cls: "exh-rb-table" }, [cols, head, tb])]));
-      out.push(box);
-    });
-    return out;
-  }
-
-  /* ── the actions ── */
-  function decided(h, note, saved, info) {
-    info = info || {};
-    var prev = h.saved || null;
-    state.history.push({ raw: h.raw, saved: saved == null ? null : saved, prev: prev, fresh: true });
-    state.fwd = [];
-    state.log.push({ raw: h.raw, proposed: h.title || "", saved: saved == null ? "" : saved, issuer: info.issuer || "", choice: info.choice || "",
-      sites: info.sites || "", prev: prev, at: new Date().toISOString(), undone: false });
-    h.saved = saved || h.saved;
-    state.done[h.raw] = true; state.decidedHere[h.raw] = true;
-    delete state.drafts[h.raw];
-    state.teachDraft = "";
-    state.note = note;
-    state.teach = false; state.openCollege = null;
-    state.showAllArt = state.showAllCould = state.showUnder = false;
-    render();
-    var t = document.getElementById("exh-title");
-    if (t) t.focus();
-  }
-  function failed(e) {
-    state.note = e && e.message === "signin"
-      ? "Sign in as a reviewer to save."
-      : "The save did not reach the reference (" + (e && e.message || "no answer") + "). Nothing changed; try again.";
-    render();
-  }
-  function keepCurrent(h, box, issuer) {
-    if (reviewSaveOff()) { state.note = reviewSaveOff(); render(); return; }
-    if (h.step === CONFLICT) {
-      var kept = h.saved || h.raw.trim();
-      saveRevision(h.raw, kept, issuer, h.title)
-        .then(function () { return movedSites(h, kept); })
-        .then(function (sites) { decided(h, "Saved “" + kept + "” over the reviewed title “" + h.title + "”. The nightly run moves it while that title still stands." + sitesNote(sites), kept, { issuer: issuer, choice: "Kept current title", sites: sites }); })
-        .catch(failed);
-      return;
-    }
-    saveAssignment(h.raw, h.raw.trim(), issuer)
-      .then(function () { return movedSites(h, h.raw.trim()); })
-      .then(function (sites) { decided(h, "Saved “" + h.raw.trim() + "” as its own title. The nightly run adds it to the reference." + sitesNote(sites), h.raw.trim(), { issuer: issuer, choice: "Kept current title", sites: sites }); })
-      .catch(failed);
-  }
-  function changeToProposed(h, box, issuer) {
-    if (reviewSaveOff()) { state.note = reviewSaveOff(); render(); return; }
-    var title = (box || "").trim();
-    if (!title) { state.note = "Write a canonical title first."; render(); return; }
-    if (h.step === CONFLICT) {
-      if (title !== h.title) {
-        saveRevision(h.raw, title, issuer, h.title)
-          .then(function () { return movedSites(h, title); })
-          .then(function (sites) { decided(h, "Saved “" + title + "” over the reviewed title “" + h.title + "”. The nightly run moves it while that title still stands." + sitesNote(sites), title, { issuer: issuer, choice: "Changed to edited title", sites: sites }); })
-          .catch(failed);
-        return;
-      }
-      clearAssignment(h.raw)
-        .then(function () { return movedSites(h, title); })
-        .then(function (sites) { decided(h, "Cleared the saved assignment; the reference's title “" + title + "” stands." + sitesNote(sites), title, { issuer: issuer, choice: "Cleared the saved assignment", sites: sites }); })
-        .catch(failed);
-      return;
-    }
-    saveAssignment(h.raw, title, issuer)
-      .then(function () { return movedSites(h, title); })
-      .then(function (sites) { decided(h, "Saved “" + title + "”. The nightly run adds it to the reference." + sitesNote(sites), title,
-        { issuer: issuer, choice: title === (h.title || "") ? "Changed to proposed title" : "Changed to edited title", sites: sites }); })
-      .catch(failed);
-  }
-  /* The credential a card's title names in the reference, once the credentials are read; null otherwise. */
-  function credOf(ut) {
-    ut = String(ut || "").trim();
-    return ((state.cs && state.cs.rows) || []).filter(function (r) { return r.ut === ut; })[0] || null;
-  }
-  /* Training sites moved down from the issuer on a card (Sam, 2026-11-22: "I wanted to copy the Issuer down to the
-     Training Site and change the Issuer to CCC"): saved with the card's choice, to the credential its saved title names,
-     beside the sites it already holds. Resolves to the sites it saved, joined, or "" where none moved. */
-  function movedSites(h, savedTitle) {
-    var mv = state.siteMoves[h.raw];
-    if (!mv || !mv.sites.length) return Promise.resolve("");
-    if (!state.cs.rows) return loadCredentials().then(function () { return movedSites(h, savedTitle); }, function () { return "(not saved: the reference could not be read)"; });
-    var r = credOf(savedTitle);
-    if (!r) { delete state.siteMoves[h.raw]; return Promise.resolve("(not saved: “" + savedTitle + "” is not in the reference yet)"); }
-    var cur = credCurrent(r).sites, have = cur.map(function (x) { return x.site.toLowerCase(); });
-    var sites = cur.concat(mv.sites.filter(function (x) { return have.indexOf(x.toLowerCase()) === -1; }).map(function (x) { return { site: x }; }));
-    return session().then(function (sess) {
-      if (!sess) throw new Error("signin");
-      return Promise.all([saveCredRow(sess, r.ut, FIELD_CRED_SITES, JSON.stringify(sites)), saveCredRow(sess, r.ut, FIELD_CRED_TRAINER, joinSites(sites))]);
-    }).then(function (rs) {
-      if (!rs.every(function (x) { return x.ok; })) throw new Error("HTTP " + rs.map(function (x) { return x.status; }).join("/"));
-      var o = state.cs.overlay[r.ut] = state.cs.overlay[r.ut] || {}, now = new Date().toISOString();
-      o.sites = JSON.stringify(sites); o.sitesAt = now; o.trainer = joinSites(sites); o.trainerAt = now;
-      delete state.siteMoves[h.raw];
-      return joinSites(sites);
-    }, function (e) { return "(not saved: " + (e && e.message || "no answer") + ")"; });
-  }
-  function sitesNote(sites) {
-    if (!sites) return "";
-    return /^\(not saved/.test(sites) ? " The training sites were " + sites.slice(1, -1) + "; set them under Training sites." : " Training sites saved: " + sites + ".";
-  }
-  function resetCard() {
-    state.teach = false; state.openCollege = null; state.teachDraft = ""; state.bulkAsk = false;
-    state.showAllArt = state.showAllCould = state.showUnder = false;
-  }
-  function skip(list) {
-    if (list[state.cur]) state.history.push({ raw: list[state.cur].raw, skipped: true });
-    state.cur = list.length ? (state.cur + 1) % list.length : 0;
-    state.note = "";
-    resetCard();
-    render();
-  }
-  /* Previous and Next (Sam, 2026-11-22: "The Back button seems to be an Undo button--when I go back it resets the
-     recommended title. It's good to have an Undo button but should not be confused with Back. Related to this I need a
-     navigation method to advance forward and back without changing any data"). Previous returns to the last card decided
-     or skipped this visit, its box holding what was saved for it; Next goes forward again over the cards Previous stepped
-     back over, then on to the next card. Neither writes anything: a saved card stays saved until a new choice replaces it.
-     Undo (below) is the one that clears a save. */
-  function openCard(raw, words) {
-    var h = state.data.held.filter(function (x) { return x.raw === raw; })[0];
-    if (!h) return null;
-    delete state.done[h.raw]; delete state.decidedHere[h.raw];
-    var list = shown();
-    if (list.indexOf(h) < 0) { state.filter = ""; list = shown(); }
-    state.cur = Math.max(0, list.indexOf(h));
-    if (h.saved && !state.drafts[h.raw]) state.drafts[h.raw] = { title: h.saved };
-    state.note = words;
-    resetCard();
-    return h;
-  }
-  function focusTitle() { var t = document.getElementById("exh-title"); if (t) t.focus(); }
-  /* A card Previous reopened that holds a save goes back to the done pile when Next moves on from it, as it was. */
-  function leaveCard(list) {
-    var h = list[state.cur];
-    if (!h) return null;
-    if (h.saved && state.history.concat(state.fwd).some(function (e) { return e.raw === h.raw && e.saved; })) { state.done[h.raw] = true; delete state.drafts[h.raw]; }
-    return h;
-  }
-  function prevCard() {
-    var last = state.history.pop();
-    if (!last) return;
-    var here = leaveCard(shown());
-    if (here) state.fwd.push({ raw: here.raw, saved: here.saved || null, nav: true });
-    var h = openCard(last.raw, "");
-    if (!h) { render(); return; }
-    if (last.saved) h.saved = last.saved;
-    state.note = "Previous: “" + h.raw + "”." + (h.saved ? " Saved this visit or earlier as “" + h.saved + "”; nothing changes unless you save again." : " Nothing was saved for it.");
-    render(); focusTitle();
-  }
-  function nextCard(list) {
-    var ahead = state.fwd.pop();
-    if (!ahead) { skip(list); return; }
-    var here = leaveCard(list);
-    if (here) state.history.push({ raw: here.raw, saved: here.saved || null, nav: true });
-    var h = openCard(ahead.raw, "");
-    if (!h) { render(); return; }
-    state.note = "Next: “" + h.raw + "”." + (h.saved ? " Saved as “" + h.saved + "”; nothing changes unless you save again." : "");
-    render(); focusTitle();
-  }
-  /* Undo the last save made this visit, where the card held no save before it: its rows are cleared and the card returns
-     to the queue as it was built. A save that replaced an earlier one is changed by choosing again, never cleared. */
-  function lastUndoable() {
-    for (var i = state.log.length - 1; i >= 0; i--) { var e = state.log[i]; if (!e.undone && e.saved && !e.prev && e.choice !== "Cleared the saved assignment") return e; }
-    return null;
-  }
-  function undo() {
-    var e = lastUndoable();
-    if (!e) return;
-    if (reviewSaveOff()) { state.note = reviewSaveOff(); render(); return; }
-    clearAssignment(e.raw).then(function () {
-      e.undone = true;
-      state.history = state.history.filter(function (x) { return x.raw !== e.raw; });
-      state.fwd = state.fwd.filter(function (x) { return x.raw !== e.raw; });
-      var h = state.data.held.filter(function (x) { return x.raw === e.raw; })[0];
-      if (h) { h.saved = null; delete state.drafts[h.raw]; }
-      openCard(e.raw, "");
-      state.note = "Undone: the save of “" + e.saved + "” for “" + e.raw + "” is cleared, and the card is back as it was built."
-        + (e.sites ? " The training sites saved with it stay; change them under Training sites." : "");
-      render(); focusTitle();
-    }).catch(failed);
-  }
-  /* ── Another look's actions ── */
-  function swDecided(c, kind, title, note) {
-    state.sw.history.push({ id: c.id, kind: kind, title: title });
-    state.sw.saved[c.id] = kind;
-    state.sw.done[c.id] = true;
-    delete state.sw.drafts[c.id];
-    delete state.sw.issuers[c.id];
-    state.sw.bulkAsk = false;
-    state.note = note;
-    render();
-    var t = document.getElementById("exh-sw-title");
-    if (t) t.focus();
-  }
-  function swChange(c, box) {
-    var title = (box || "").trim();
-    if (!title) { state.note = "Write a canonical title first."; render(); return; }
-    if (title === c.current) { swKeep(c); return; }
-    saveSweep([c], "change", [title])
-      .then(function () {
-        swDecided(c, "change", title, "Saved “" + title + "” for " + fmt(c.locals.length) + " local title"
-          + (c.locals.length === 1 ? "" : "s") + ". The nightly run moves them while “" + c.current + "” still stands.");
-      }).catch(failed);
-  }
-  function swKeep(c) {
-    saveSweep([c], "keep", [c.current])
-      .then(function () { swDecided(c, "keep", c.current, "Kept “" + c.current + "”. This proposal will not come back."); })
-      .catch(failed);
-  }
-  function swSkip(list) {
-    if (list[state.sw.cur]) state.sw.history.push({ id: list[state.sw.cur].id, skipped: true });
-    state.sw.cur = list.length ? (state.sw.cur + 1) % list.length : 0;
-    state.note = ""; state.sw.bulkAsk = false;
-    render();
-  }
-  function swBack() {
-    var last = state.sw.history.pop();
-    if (!last) return;
-    var c = ((state.sw.data && state.sw.data.cards) || []).filter(function (x) { return x.id === last.id; })[0];
-    if (!c) { render(); return; }
-    delete state.sw.done[c.id];
-    var list = sweepShown();
-    if (list.indexOf(c) < 0) { state.sw.rule = ""; list = sweepShown(); }
-    state.sw.cur = Math.max(0, list.indexOf(c));
-    state.note = "Back to “" + c.current + "”." + (last.kind === "change" ? " You saved “" + last.title + "”; a new choice replaces it."
-      : last.kind === "keep" ? " You kept the current title; a new choice replaces it." : "");
-    state.sw.bulkAsk = false;
-    render();
-  }
-  function swAcceptAll(list) {
-    var cards = list.slice();
-    var titles = cards.map(function (c) { var d = state.sw.drafts[c.id]; return String(d != null ? d : c.proposed).trim(); });
-    cards = cards.filter(function (c, i) { return titles[i] && titles[i] !== c.current; });
-    titles = titles.filter(function (t, i) { return t && t !== list[i].current; });
-    if (!cards.length) return;
-    state.sw.bulkBusy = true; render();
-    saveSweep(cards, "change", titles).then(function () {
-      cards.forEach(function (c, i) {
-        state.sw.history.push({ id: c.id, kind: "change", title: titles[i] });
-        state.sw.saved[c.id] = "change"; state.sw.done[c.id] = true; delete state.sw.drafts[c.id];
-      });
-      state.sw.bulkBusy = false; state.sw.bulkAsk = false; state.sw.cur = 0;
-      state.note = "Saved the proposed title for " + fmt(cards.length) + " cards. The nightly run moves them. Back returns to them one at a time.";
-      render();
-    }).catch(function (e) { state.sw.bulkBusy = false; state.sw.bulkAsk = false; failed(e); });
-  }
-
-  /* Accept all proposed titles (Sam, 2026-10-31): every title in the list on screen takes its proposed
-     title and issuer, a typed edit where there is one. A conflict with the reference stays for a person, and
-     a title someone already saved keeps that save: the bulk word never overwrites a person's decision. */
-  /* A card whose official name is not on file (kb/_build_exhibits_review.py needs_official_name) is never accepted in
-     bulk: its title waits for a person on its own card (the review of #3168). */
-  function bulkNoName(list) {
-    return list.filter(function (h) { return h.step !== CONFLICT && !h.saved && h.needs_official_name; }).length;
-  }
-  function bulkItems(list) {
-    return list.filter(function (h) { return h.step !== CONFLICT && !h.saved && !h.needs_official_name; }).map(function (h) {
-      var d = state.drafts[h.raw] || {};
-      var title = String(d.title != null ? d.title : (h.title || "")).trim();
-      return { h: h, raw: h.raw, title: title, issuer: String(d.issuer != null ? d.issuer : issuerFor(title, h.issuer)).trim() };
-    }).filter(function (it) { return !!it.title; });
-  }
-  function acceptAll(list) {
-    if (reviewSaveOff()) { state.note = reviewSaveOff(); render(); return; }
-    var items = bulkItems(list);
-    if (!items.length) return;
-    state.bulkBusy = true; render();
-    saveMany(items).then(function () {
-      items.forEach(function (it) {
-        state.history.push({ raw: it.raw, saved: it.title });
-        it.h.saved = it.title;
-        state.done[it.raw] = true; state.decidedHere[it.raw] = true;
-        delete state.drafts[it.raw];
-      });
-      state.bulkBusy = false; state.cur = 0;
-      resetCard();
-      state.note = "Saved the proposed title for " + fmt(items.length) + " titles. The nightly run adds them to the reference. Back returns to them one at a time.";
-      render();
-    }).catch(function (e) { state.bulkBusy = false; state.bulkAsk = false; failed(e); });
-  }
-  function teachText(h, words, box, issuer) {
-    return "Add a CER procedure (from the Exhibits tab, " + new Date().toISOString().slice(0, 10) + "): "
-      + (words || "").trim() + "\nExample: “" + h.raw + "” should read “" + (box || h.title) + "”"
-      + (issuer ? ", issued by " + issuer : "") + ".\nPaste the procedures run's dry run here; no investigation.";
-  }
-  function copy(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
-    return Promise.reject(new Error("no clipboard"));
   }
 
   /* ── the page ── */
@@ -2496,795 +790,6 @@
     kids.push(el("span", { cls: "exh-tt", text: words }));
     if (aside) kids.push(el("span", { cls: "exh-ts", text: aside }));
     return el("div", { cls: "exh-tile", role: "listitem" }, kids);
-  }
-  function studentsTile() {
-    var t = state.total;
-    if (state.studentsWord === "ok" && t) {
-      return tile("Students waiting", t.suppressed ? null : t.students, null,
-        "students hold credit on titles still held", "Most students first");
-    }
-    var w = state.studentsWord;
-    var why = w === "signin" ? "Sign in as a reviewer to see them"
-      : w === "refused" ? "Your sign-in is not a reviewer's" : w === "error" ? "The count did not load" : "";
-    var big = w === "signin" || w === "refused" ? "Reviewers only" : w === "error" ? "Could not be read"
-      : w === "ok" ? "Too few to show" : "Reading";
-    return tile("Students waiting", null, null, "students hold credit on titles still held", why, big);
-  }
-  /* Sam's Exhibits review list (COBIx, issue comment 6827701373, point 2): the renamed titles a person should look at,
-     from kb/credential_aliases.py review_list() by way of the review file. A tile with the count, and the titles in
-     plain words under it; a returned title no one acknowledged says so first. */
-  var REVIEW_KINDS = [["brought back, not acknowledged", "brought back with no record", "brought back with no record"],
-    ["brought back", "brought back", "brought back"], ["dead end", "dead end", "dead ends"], ["dead retire", "dead retire", "dead retires"]];
-  function reviewKinds(list) {
-    return REVIEW_KINDS.slice(1).map(function (k) {   // the unacknowledged count follows on its own, against its target
-      var n = list.filter(function (r) { return r.kind === k[0]; }).length;
-      return n ? fmt(n) + " " + (n === 1 ? k[1] : k[2]) : "";
-    }).filter(Boolean).join(", ");
-  }
-  function reviewListTile(d) {
-    var list = d.review_list;
-    if (!list) return tile("Renamed titles", null, null, "renamed titles a person should look at", "", "Not built yet");
-    var t = (d.tiles || {}).review_list || {};
-    return tile("Renamed titles", list.length, null, "renamed titles a person should look at",
-      reviewKinds(list) + (list.length ? "; " + fmt(t.unacknowledged || 0) + " brought back with no record (target 0)" : ""));
-  }
-  function reviewListBox(d) {
-    var list = d.review_list || [];
-    if (!list.length) return null;
-    var order = REVIEW_KINDS.map(function (k) { return k[0]; });
-    var rows = list.slice().sort(function (a, b) { return order.indexOf(a.kind) - order.indexOf(b.kind); });
-    var box = el("details", { cls: "exh-l-rxmore exh-small", id: "exh-renamed", open: state.rlOpen ? true : null }, [
-      el("summary", { text: "The " + fmt(list.length) + " renamed title" + (list.length === 1 ? "" : "s") + " to look at" }),
-      el("ul", { cls: "exh-l-rxlist", "aria-label": "Renamed titles to look at" }, rows.map(function (r) {
-        return el("li", null, [el("span", { cls: "exh-strong", text: r.title }),
-          el("span", { cls: "exh-muted", text: ", " + r.kind + ". " }), r.words]);
-      }))]);
-    box.addEventListener("toggle", function () { state.rlOpen = box.open; });
-    return box;
-  }
-  /* The held view's top line names its titles (Sam, 2026-12-02: "list the titles on the held view"): the count is the
-     list's length, so the line and the list cannot disagree, and each title opens its card. */
-  function heldListBox() {
-    var list = heldTitles();
-    if (!list.length) return el("p", { cls: "exh-note", id: "exh-held-list", text: "No title is held for a person." });
-    var order = shown();
-    return el("div", { cls: "exh-note", id: "exh-held-list" }, [
-      el("p", { cls: "exh-strong", id: "exh-held-h", text: "Name the " + fmt(list.length) + " held title" + (list.length === 1 ? "" : "s") + ":" }),
-      el("ol", { cls: "exh-l-rxlist", "aria-labelledby": "exh-held-h" }, list.map(function (h) {
-        var k = order.indexOf(h);
-        return el("li", null, [k < 0 ? el("span", { text: h.raw }) : word(h.raw, function () {
-          state.cur = k; state.note = ""; state.openCollege = null; state.teach = false; render();
-        }, { cls: "exh-w", "aria-label": "Open the card for " + h.raw }), el("span", { cls: "exh-muted", text: ", " + h.step + (h.why ? ": " + h.why : "") })]);
-      }))]);
-  }
-  function stepTile(step, label) {
-    var n = step === "Saved, not folded" ? savedNotFolded() : stepCount(step);
-    var b = el("button", {
-      type: "button", cls: "exh-step", "aria-pressed": state.filter === step ? "true" : "false",
-      "data-tip": TIPS[step], "aria-label": label + ", " + fmt(n) + ". " + TIPS[step]
-    }, [el("span", { cls: "exh-sn", text: fmt(n) }), el("span", { cls: "exh-sl", text: label })]);
-    if (step === "Saved, not folded") {
-      b.disabled = true;
-    } else {
-      b.addEventListener("click", function () {
-        state.filter = step; state.cur = 0; state.note = ""; state.openCollege = null; state.teach = false;
-        render();
-      });
-    }
-    return b;
-  }
-  function sweepTile() {
-    var n = sweepShown("").length;
-    var b = el("button", {
-      type: "button", cls: "exh-step", "aria-pressed": state.filter === SWEEP ? "true" : "false",
-      "data-tip": TIPS[SWEEP], "aria-label": SWEEP + ", " + (state.sw.data ? fmt(n) : "not built yet") + ". " + TIPS[SWEEP]
-    }, [el("span", { cls: "exh-sn", text: state.sw.data ? fmt(n) : "–" }), el("span", { cls: "exh-sl", text: SWEEP })]);
-    if (!state.sw.data) b.disabled = true;
-    else b.addEventListener("click", function () {
-      state.filter = SWEEP; state.sw.cur = 0; state.sw.rule = ""; state.note = ""; state.sw.bulkAsk = false;
-      render();
-    });
-    return b;
-  }
-  function sweepRules() {
-    var d = state.sw.data;
-    var box = el("div", { cls: "exh-views", role: "group", "aria-label": "Another look by rule" });
-    [{ id: "", label: "Every rule" }].concat(d.rules || []).forEach(function (r) {
-      var n = sweepShown(r.id).length;
-      if (r.id && !n && state.sw.rule !== r.id) return;
-      var b = word(r.label + " (" + fmt(n) + ")", function () { state.sw.rule = r.id; state.sw.cur = 0; state.note = ""; state.sw.bulkAsk = false; render(); },
-        { "aria-pressed": state.sw.rule === r.id ? "true" : "false", title: r.tip || "" });
-      if (state.sw.rule === r.id) b.className = "exh-w exh-view-on";
-      box.appendChild(b);
-    });
-    // Sam, 2026-10-31: "a link to a view of all the rules used to suggest or fold exhibit titles".
-    box.appendChild(word("Every rule, with its words", function () { state.view = "rules"; state.note = ""; render(); }, { cls: "exh-w" }));
-    return box;
-  }
-  function sweepCard(c, list) {
-    var box = el("section", { cls: "exh-card", "aria-label": "Take another look at one title" });
-    var row = el("div", { cls: "exh-chiprow" });
-    c.rules.forEach(function (id) {
-      var r = sweepRule(id);
-      row.appendChild(el("span", { cls: "exh-chip", role: "note", tabindex: "0", "data-tip": r.tip || "", "aria-label": r.label + ". " + (r.tip || "") }, [r.label]));
-    });
-    if (state.sw.saved[c.id]) row.appendChild(el("span", { cls: "exh-muted exh-small", text: state.sw.saved[c.id] === "change" ? "Changed earlier this visit" : "Kept earlier this visit" }));
-    box.appendChild(row);
-
-    var canon = el("div", { cls: "exh-canon" });
-    canon.appendChild(el("p", { cls: "exh-small" }, [el("span", { cls: "exh-muted", text: "Current title: " }), el("span", { cls: "exh-strong", text: c.current }),
-      el("span", { cls: "exh-muted", text: " · " + fmt(c.current_locals) + " local title" + (c.current_locals === 1 ? "" : "s") + (c.issuer ? " · " + c.issuer : "") })]));
-    canon.appendChild(el("label", { cls: "exh-muted exh-small", "for": "exh-sw-title", text: "Proposed title (edit it here)" }));
-    var title = el("input", { cls: "exh-edit", id: "exh-sw-title", type: "text", autocomplete: "off" });
-    title.value = state.sw.drafts[c.id] != null ? state.sw.drafts[c.id] : c.proposed;
-    canon.appendChild(title);
-    var iss = el("input", { id: "exh-sw-issuer", type: "text", autocomplete: "off", placeholder: "None named" });
-    iss.value = sweepIssuer(c, title.value);
-    var swAse = el("p", { cls: "exh-muted exh-small", text: "Issuer filled: the title is an ASE certification. Type another to change it." });
-    function swShowAse() { swAse.hidden = state.sw.issuers[c.id] != null || !aseIssuer(title.value); }
-    function swTyped() { state.sw.issuers[c.id] = iss.value; swShowAse(); }
-    iss.addEventListener("input", swTyped);
-    title.addEventListener("input", function () {
-      state.sw.drafts[c.id] = title.value;
-      if (state.sw.issuers[c.id] == null) iss.value = sweepIssuer(c, title.value);
-      swShowAse();
-    });
-    canon.appendChild(el("label", { cls: "exh-inbox", "for": "exh-sw-issuer" }, [el("span", { cls: "exh-pre", text: "Issuer:" }), iss]));
-    canon.appendChild(suggest(iss, "issuers", swTyped));
-    swShowAse();
-    canon.appendChild(swAse);
-    canon.appendChild(el("p", { cls: "exh-muted exh-small", text: c.proposed_exists
-      ? "Joins the credential already in the reference under this title (" + fmt(c.proposed_locals) + " local title" + (c.proposed_locals === 1 ? "" : "s") + ")."
-        + (c.proposed_issuer && c.issuer && c.proposed_issuer !== c.issuer ? " Its issuer is " + c.proposed_issuer + "; this one's is " + c.issuer + "." : "")
-      : "A new credential in the reference." }));
-    box.appendChild(canon);
-
-    box.appendChild(el("div", { cls: "exh-why" }, [el("h4", { cls: "exh-q exh-small", text: "Why" }),
-      el("ul", null, c.why.map(function (w) { return el("li", { text: w }); }))]));
-    var locals = el("ul", { cls: "exh-locals" }, c.locals.map(function (l) {
-      var meta = [shortListNames(l.colleges), l.course, l.credit].filter(Boolean).join(" · ");
-      return el("li", null, [el("b", { text: l.raw }), meta ? el("span", { cls: "exh-muted exh-small", text: " · " + meta }) : null]);
-    }));
-    box.appendChild(el("div", { cls: "exh-why" }, [el("h4", { cls: "exh-q exh-small", text: "Local titles that move (" + fmt(c.locals.length) + ")" }), locals,
-      c.moves_all ? null : el("p", { cls: "exh-muted exh-small", text: "The other " + fmt(c.current_locals - c.locals.length)
-        + " under “" + c.current + "” stay where they are." })]));
-
-    var acts = el("div", { cls: "exh-acts" });
-    acts.appendChild(word("Change to Proposed Title", function () { swChange(c, title.value); }));
-    acts.appendChild(word("Keep Current Title", function () { swKeep(c); }));
-    if (state.sw.history.length) acts.appendChild(word("Back", swBack, { "aria-label": "Back to the previous card" }));
-    acts.appendChild(word("Skip", function () { swSkip(list); }));
-    box.appendChild(acts);
-    if (list.length > 1 && !state.sw.batchMode) {
-      var bulk = el("div", { cls: "exh-bulk" });
-      if (!state.sw.bulkAsk) {
-        bulk.appendChild(word("Accept all proposed titles (" + fmt(list.length) + ")", function () { state.sw.bulkAsk = true; render(); },
-          { cls: "exh-w exh-small", "aria-expanded": "false" }));
-      } else {
-        bulk.appendChild(el("p", { cls: "exh-small", role: "status" }, ["Save the proposed title for the " + fmt(list.length)
-          + " cards in " + (state.sw.rule ? sweepRule(state.sw.rule).label : "every rule") + "? An edit you typed on a card counts as its proposal. "
-          + "Each moves only while its current title still stands."]));
-        bulk.appendChild(el("div", { cls: "exh-acts" }, [
-          word(state.sw.bulkBusy ? "Saving…" : "Save all " + fmt(list.length), function () { if (!state.sw.bulkBusy) swAcceptAll(list); },
-            state.sw.bulkBusy ? { disabled: "disabled" } : null),
-          word("Cancel", function () { state.sw.bulkAsk = false; render(); })]));
-      }
-      box.appendChild(bulk);
-    }
-    var next = list[state.sw.cur + 1];
-    box.appendChild(el("div", { cls: "exh-foot" }, [
-      el("span", { text: (state.sw.cur + 1) + " of " + fmt(list.length) + " in " + SWEEP }),
-      el("span", { text: next ? "Next: " + next.current + " → " + next.proposed : "" })]));
-    return withRelated(box, { key: "s:" + c.id, title: title, issuer: iss, issuer0: c.issuer, raw: (c.locals[0] || {}).raw || "", skip: [c.current],
-      use: function (r) {
-        title.value = r.t; state.sw.drafts[c.id] = r.t;
-        if (r.issuer) { iss.value = r.issuer; state.sw.issuers[c.id] = r.issuer; }
-        swShowAse();
-        title.focus();
-      } });
-  }
-  function renderBatch(wrap) {
-    var list = sweepShown(), size = state.sw.batch ? state.sw.batch.length : 0, decided = size - list.length;
-    wrap.appendChild(el("nav", { cls: "exh-trail exh-small", "aria-label": "Where you are" }, [
-      el("a", { href: "#commons", text: "CPL Commons" }), " / ", el("a", { href: "#exhibits/another-look", text: "Another look" }), " / ",
-      el("span", { "aria-current": "page", text: "Your next batch" })]));
-    if (state.sw.cur >= list.length) state.sw.cur = Math.max(0, list.length - 1);
-    wrap.appendChild(el("p", { cls: "exh-status", role: "status", "aria-live": "polite", text: state.note || "" }));
-    if (!list.length) {
-      wrap.appendChild(el("section", { cls: "exh-card exh-batch-done", "aria-label": "The batch is done" }, [
-        el("h3", { cls: "exh-q", text: size ? "This batch is done" : "Nothing waits for another look" }),
-        el("p", { text: size ? "You decided " + fmt(decided) + " of " + fmt(size) + ". Each choice is saved with your name and the time, "
-          + "and the nightly sweep reads it. Stop here." : "Every card the sweep built has been decided." }),
-        el("div", { cls: "exh-acts" }, [el("a", { href: "#commons", text: "Back to the Commons" }),
-          state.sw.history.length ? word("Back", swBack, { "aria-label": "Back to the last card" }) : null].filter(Boolean))]));
-      return;
-    }
-    wrap.appendChild(el("p", { cls: "exh-small exh-batch-pos" }, ["Card " + fmt(decided + 1) + " of " + fmt(size) + " in this batch. ",
-      el("span", { cls: "exh-muted", text: "Keep what works, change what does not, or skip it for now. The batch stops when its cards are decided." })]));
-    wrap.appendChild(sweepCard(list[state.sw.cur], list));
-  }
-  function shortListNames(names) {
-    var s = (names || []).map(shortName).filter(Boolean);
-    return s.length > 3 ? s.slice(0, 3).join(", ") + " and " + (s.length - 3) + " more" : s.join(", ");
-  }
-  function renderSweep(wrap) {
-    var d = state.sw.data;
-    if (state.sw.batchMode) return renderBatch(wrap);
-    wrap.appendChild(el("p", { cls: "exh-muted exh-small", text: "Built " + stamp(d.generated_at) + " from every title in the reference. "
-      + "Each card names its rule; a change moves its local titles at the nightly run." }));
-    if (state.sw.readErr) wrap.appendChild(unreadNote(d.generated_at, state.sw.readErr, "card"));
-    wrap.appendChild(sweepRules());
-    var list = sweepShown();
-    if (state.sw.cur >= list.length) state.sw.cur = Math.max(0, list.length - 1);
-    wrap.appendChild(el("p", { cls: "exh-status", role: "status", "aria-live": "polite", text: state.note || "" }));
-    if (!list.length) {
-      wrap.appendChild(el("p", { cls: "exh-empty", text: "Nothing waits for another look in this rule." }));
-      if (state.sw.history.length) wrap.appendChild(el("div", { cls: "exh-acts" }, [word("Back", swBack)]));
-      return;
-    }
-    wrap.appendChild(sweepCard(list[state.sw.cur], list));
-  }
-  function chips(idx, max, all, onMore, pick) {
-    var box = el("span", { cls: "exh-cchips" });
-    if (!idx.length) { box.appendChild(el("span", { cls: "exh-muted", text: "None yet" })); return box; }
-    (all ? idx : idx.slice(0, max)).forEach(function (i) {
-      var name = college(i);
-      if (pick) {
-        var b = el("button", { type: "button", cls: "exh-cchip", title: name, "aria-controls": "exh-adopt",
-          "aria-expanded": state.openCollege === i ? "true" : "false" }, [shortName(name)]);
-        b.addEventListener("click", function () { pick(i); });
-        box.appendChild(b);
-      } else {
-        box.appendChild(el("span", { cls: "exh-cchip", title: name, text: shortName(name) }));
-      }
-    });
-    if (idx.length > max) box.appendChild(word(all ? "Show fewer" : "and " + (idx.length - max) + " more", onMore, { cls: "exh-w exh-small" }));
-    return box;
-  }
-  function adoptPanel(h) {
-    var i = state.openCollege;
-    var box = el("div", { cls: "exh-adopt", id: "exh-adopt" });
-    if (i == null) { box.hidden = true; return box; }
-    var name = college(i);
-    box.appendChild(el("h4", { text: name }));
-    var key = coursesKey(h);
-    var rows = key && state.courses && state.courses.courses[key] ? state.courses.courses[key][String(i)] || [] : [];
-    var lead;
-    if (!state.courses && !state.coursesErr) lead = "Reading the courses…";
-    else if (state.coursesErr) lead = "The courses could not be read.";
-    else if (rows.length && h.same) lead = "Courses aligned to " + h.basis + " at this college:";
-    else if (rows.length) lead = "Courses at this college mapped to " + h.title + ":";
-    else lead = "No course on file here; the college's faculty choose the course.";
-    box.appendChild(el("p", { cls: "exh-muted", text: lead }));
-    if (rows.length) box.appendChild(courseList(rows));
-    if (h.ids && h.ids.length) {
-      var a = el("a", { href: mapUrl(h.ids[0]), target: "_blank", rel: "noopener", text: "Request Quick Adopt in MAP" });
-      box.appendChild(el("p", null, [a, ", from " + h.ids[0] + ", " + shortList(whoBuilt(h)) + "’s exhibit"]));
-    }
-    return box;
-  }
-  /* [code, title, units] rows; a prescriptive course carries no title. */
-  function courseList(rows) {
-    return el("ul", null, rows.map(function (r) {
-      var u = r[2] ? r[2] + (r[2] === 1 ? " unit" : " units") : "noncredit";
-      return el("li", { text: [r[0], r[1]].filter(Boolean).join(" ") + ", " + u });
-    }));
-  }
-  /* ── Course details (Sam, 2026-11-12: "need to see the course details for abt 133 so i can decide what the best
-     title should be. i suspect the ag and business tech title is just their area title and not the course title ...
-     add a link to course details that opens in sidebar view") ──
-     The courses come from files COBI already serves: the exhibit's credit recommendations (course and credit) from
-     statewide_data.js (Exhibit Adoption's file), each course's title, units, TOP and M-ID from
-     unified_courses_members.js, and its catalog description from the COCI Lookup's shard. Read once, on the first
-     press. The panel takes Related titles' place beside the card; Close or Escape gives it back. */
-  function cdNorm(code) { return String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
-  function cdName(n) { return String(n || "").trim().toLowerCase(); }
-  function loadCourseDetails() {
-    var cd = state.cd;
-    if (cd.ready) return Promise.resolve();
-    if (cd.loading) return cd.loading;
-    cd.loading = new Promise(function (resolve) {
-      var T = window.CPL_TABS;
-      if (!T || typeof T.loadScript !== "function") { resolve(); return; }
-      T.loadScript("statewide_data.js", "CPL_STATEWIDE", function () {
-        T.loadScript("unified_courses_members.js", "CPL_UC_MEMBERS", resolve);
-      });
-    }).then(function () {
-      var S = window.CPL_STATEWIDE, M = window.CPL_UC_MEMBERS;
-      var byId = {}, byCourse = {};
-      ((S && S.exhibits) || []).forEach(function (e) { (e.exhibit_ids || [e.exhibit_id]).forEach(function (id) { if (id) byId[id] = e; }); });
-      if (M && M.members) {
-        var names = (M.colleges || []).map(cdName);
-        Object.keys(M.members).forEach(function (mid) {
-          (M.members[mid] || []).forEach(function (m) {
-            if (!m || !m.n) return;
-            var k = names[m.c] + "|" + cdNorm(m.n);
-            var have = byCourse[k] || (byCourse[k] = { n: m.n, t: m.t, u: m.u, p: m.p, cn: m.cn, mids: [] });
-            if (have.mids.indexOf(mid) < 0) have.mids.push(mid);
-          });
-        });
-      }
-      var byTitle = {};
-      ((S && S.exhibits) || []).forEach(function (e) { var t = e.unified_title || e.title; if (t) (byTitle[t] || (byTitle[t] = [])).push(e); });
-      cd.byTitle = byTitle; cd.members = (M && M.members) || {}; cd.colleges = (M && M.colleges) || []; cd.recs = null;
-      cd.byId = byId; cd.byCourse = byCourse; cd.topmap = (M && M.topmap) || {};
-      cd.err = !S ? "the exhibit file (statewide_data.js) did not load" : !M ? "the course file (unified_courses_members.js) did not load" : "";
-      cd.ready = true; cd.loading = null;
-    });
-    return cd.loading;
-  }
-  /* Course details above Words in common (Sam, 4:57 AM PT 2026-11-13, #3223): "the course details link is very helpful but
-     should have the details listed in a section above Words in common on sidebar. the local course title has been the
-     most helpful thing for me to see in many of these decisions". The Review file carries each card's local courses
-     (kb/_build_exhibits_review.py local_courses), so the section draws with the card and reads nothing more; Course details
-     on the card still opens the full panel. Its MAP exhibits too (Sam, 5:04 AM PT: "is there a way to have the source:
-     mapid links open to the sidebar ... so the user is not taken out of the tab to get lost?"): each is named here from
-     what COBI holds, with Open in MAP, a new tab, for the rest (COBIx: a native summary first, no frame of MAP's page). */
-  var THIN_DESC = 80;
-  function courseSummary(h, ssHost) {
-    var rows = h.local_courses || [];
-    // The Course details panel (Sam, 2026-11-21): the card's own courses, then the related course titles (ssHost).
-    var box = el("aside", { cls: "exh-rel exh-cdsum", "aria-labelledby": "exh-cdsum-h" });
-    box.appendChild(el("h4", { cls: "exh-q exh-small", id: "exh-cdsum-h", text: "Course details" }));
-    if (!rows.length) box.appendChild(el("p", { cls: "exh-muted exh-small", text: "No local course is on file for this exhibit in the data COBI reads." }));
-    // Each of the card's courses redraws alone, so opening one's details leaves the card and its boxes as they are.
-    rows.forEach(function (r) {
-      var units = r[3] ? r[3] + (r[3] === 1 ? " unit" : " units") : "Noncredit";
-      var sec = el("div", { cls: "exh-cd-course" });
-      var dk = "l:" + r[0] + "|" + r[1], name = r[2] || "No course title on file";
-      function draw() {
-        while (sec.firstChild) sec.removeChild(sec.firstChild);
-        sec.appendChild(detailButton(name, dk, "exh-rel-t exh-cd-title", draw));
-        sec.appendChild(el("p", { cls: "exh-muted exh-small", text: [college(r[0]), r[1], units].filter(Boolean).join(" · ") }));
-        if (r[5]) sec.appendChild(el("p", { cls: "exh-small", text: "Credit recommendation: " + r[5] }));
-        var d = r[6] || "";
-        if (!d) sec.appendChild(el("p", { cls: "exh-muted exh-small", text: "No COCI description on file." }));
-        else {
-          sec.appendChild(el("p", { cls: "exh-small exh-cd-desc", text: "COCI description: " + d }));
-          // #3219: a COCI description is often unreliable for a noncredit course, and a thin one settles nothing.
-          if (!r[3] || d.length < THIN_DESC) sec.appendChild(el("p", { cls: "exh-muted exh-small exh-cd-lead", text: !r[3]
-            ? "Read it as a lead only: COCI descriptions of noncredit courses are often out of date or copied from another course."
-            : "Read it as a lead only: the description is too short to settle the title." }));
-        }
-        if (state.det[dk]) sec.appendChild(detailBox(name, dk, function () { return localCourseDetails(r); }, draw));
-      }
-      draw();
-      box.appendChild(sec);
-    });
-    if (h.ids && h.ids.length) {
-      var m = el("div", { cls: "exh-cdsum-map", id: "exh-cdsum-map", tabindex: "-1" }, [el("h5", { cls: "exh-rel-tier", text: "In MAP" })]);
-      h.ids.slice(0, 3).forEach(function (id) {
-        m.appendChild(el("p", { cls: "exh-small" }, [el("b", { text: id }), " · " + h.raw + ", " + shortList(whoBuilt(h)) + " · ",
-          el("a", { href: mapUrl(id), target: "_blank", rel: "noopener", text: "Open in MAP", "aria-label": "Open " + id + " in MAP, in a new tab" })]));
-      });
-      if (h.ids.length > 3) m.appendChild(el("p", { cls: "exh-muted exh-small", text: "and " + (h.ids.length - 3) + " more exhibits" }));
-      box.appendChild(m);
-    }
-    if (ssHost) box.appendChild(ssHost);
-    return box;
-  }
-  function studentsLine(h) {
-    var s = studentsOf(h);
-    var many = h.ids && h.ids.length > 1 ? "these exhibits" : "this exhibit";
-    if (state.studentsWord === "signin") return "Sign in as a reviewer to see students";
-    if (state.studentsWord === "refused") return "Students show to a reviewer's sign-in";
-    if (state.studentsWord === "error") return "Students could not be read";
-    if (!s) return "Reading students";
-    if (s.suppressed) return "Too few students to show";
-    if (!s.students) return "No students with credit yet";
-    return fmt(s.students) + " students have credit on " + many;
-  }
-
-  /* Articulated with: the college course each exhibit credits and its credit recommendation, on the card (Sam,
-     2026-11-22: "need to clearly see what college course this is articulated with (the credit recommendation) but don't
-     see it. if there is no cr on the exhibit that should be flagged clearly and would not be a valid exhibit and would
-     need map team follow up"). h.credit_recs is the exhibits' [course, credit] lines (kb/_build_exhibits_review.py); a
-     file built before it named them says nothing, rather than flag a card it cannot judge. */
-  function codeNorm(x) { return String(x || "").toUpperCase().replace(/\s+/g, ""); }
-  function articulatedWith(h) {
-    var lc = h.local_courses || [], crs = Array.isArray(h.credit_recs) ? h.credit_recs : null;
-    if (!lc.length && !crs) return null;
-    var box = el("div", { cls: "exh-artwith", id: "exh-artwith" }, [el("span", { cls: "exh-cl", text: "Articulated with" })]);
-    if (!lc.length && crs && !crs.length) {
-      box.appendChild(el("p", { cls: "exh-flag", id: "exh-nocr", role: "note" }, [el("strong", { text: "No credit recommendation is on this exhibit. " }),
-        "Without one it does not name the college course a student earns, so it is not a valid exhibit. It needs MAP team follow-up with "
-        + (shortList(whoBuilt(h)) || "the college") + " before a title is settled."]));
-      return box;
-    }
-    var ul = el("ul", { cls: "exh-artlist" }), have = {};
-    lc.forEach(function (r) {
-      have[codeNorm(r[1])] = true;
-      var units = r[3] ? r[3] + (r[3] === 1 ? " unit" : " units") : "noncredit";
-      ul.appendChild(el("li", null, [el("strong", { text: [shortName(college(r[0])), r[1]].filter(Boolean).join(" ") }), " " + (r[2] || "") + ", " + units + ". ",
-        r[5] ? "Credit recommendation: " + r[5] + "." : el("span", { cls: "exh-flag-word", text: "No credit recommendation is on file for this course." })]));
-    });
-    (crs || []).forEach(function (p) {
-      if (have[codeNorm(p[0])]) return;
-      ul.appendChild(el("li", null, [el("strong", { text: p[0] || "A course not named" }), ". " + (p[1] ? "Credit recommendation: " + p[1] + ". " : ""),
-        el("span", { cls: "exh-muted", text: "This course is not in the articulating college's course list on file." })]));
-    });
-    box.appendChild(ul);
-    return box;
-  }
-  function card(h, list) {
-    var c = el("section", { cls: "exh-card", "aria-label": "Review one title" });
-    var chip = el("span", { cls: "exh-chip", id: "exh-chip-step", role: "note", tabindex: "0", "data-tip": TIPS[h.step] || "",
-      "aria-label": "CER step: " + h.step + ". " + (TIPS[h.step] || "") }, ["CER step: " + h.step]);
-    // The chips every Review card opens with (Sam, 2026-11-21): the basis first, then Statewide and the CPL-AI
-    // recommendation where they hold for the title in the box.
-    var basis = cardBasis(h, h.issuer);
-    var swChip = el("span", { cls: "exh-chip exh-chip-key", id: "exh-chip-sw", role: "note", tabindex: "0",
-      "data-tip": "A statewide exhibit carries this title.", "aria-label": "Statewide. A statewide exhibit carries this title." }, ["Statewide"]);
-    var caiChip = el("span", { cls: "exh-chip exh-chip-key", id: "exh-chip-cai", role: "note", tabindex: "0" }, ["CPL-AI recommendation"]);
-    var row = el("div", { cls: "exh-chiprow" }, [basisChip(basis), swChip, caiChip, chip]);
-    if (h.saved) row.appendChild(el("span", { cls: "exh-muted exh-small", text: "Saved earlier as “" + h.saved + "”" }));
-    c.appendChild(row);
-    if (!CPJ.data && !CPJ.loading && !CPJ.error) listCplAiLoad().then(function () { if (state.view === "review" && CPJ.data) render(); });
-
-    var canon = el("div", { cls: "exh-canon" });
-    canon.appendChild(el("label", { cls: "exh-muted exh-small", "for": "exh-title",
-      text: "Canonical title, from " + (h.from || "the classifier") + " (edit it here)" }));
-    // An edit outlives a re-render (opening a chip, showing more colleges) until the title is decided.
-    var draft = state.drafts[h.raw] || {};
-    // The title wraps and the box grows to hold it (Sam, 2026-11-21); a title is one line of text, so Enter adds none.
-    var title = el("textarea", { cls: "exh-edit", id: "exh-title", rows: "1", autocomplete: "off", spellcheck: "true" });
-    title.value = draft.title != null ? draft.title : (h.title || "");
-    function fitTitle() { title.style.height = "auto"; if (title.scrollHeight) title.style.height = title.scrollHeight + "px"; }
-    title.addEventListener("keydown", function (e) { if (e.key === "Enter") e.preventDefault(); });
-    title.addEventListener("input", function () {
-      if (/[\r\n]/.test(title.value)) title.value = title.value.replace(/\s*[\r\n]+\s*/g, " ");
-      fitTitle();
-    });
-    canon.appendChild(title);
-    (window.requestAnimationFrame || setTimeout)(fitTitle);
-    function drawChips() {
-      var t = title.value.trim(), cs = listCplAi({ ut: t });
-      swChip.hidden = !relStatewide(t);
-      caiChip.hidden = !cs.length;
-      if (cs.length) {
-        var full = cs.map(cplAiSentence).join("; ") + ".";
-        caiChip.setAttribute("data-tip", full);
-        caiChip.setAttribute("aria-label", "CPL-AI recommendation. " + full);
-      }
-    }
-    title.addEventListener("input", drawChips);
-    drawChips();
-    // The course title the industry certification rule of November 12 set aside, in one line.
-    var aside = h.course_title_set_aside;
-    if (aside && aside.title) canon.appendChild(el("p", { cls: "exh-small exh-set-aside", id: "exh-set-aside",
-      text: "Course title set aside: " + aside.title + (aside.basis ? " (" + aside.basis + ")" : "") + ". "
-        + (/credit recommendations?$/.test(aside.why || "") ? "The exhibit carries " + aside.why : "The exhibit is by " + (aside.why || "a path other than credit by exam"))
-        + ", so it takes the credential's official name (the industry certification rule of November 12)." }));
-    // Possible duplicate (Sam, 2026-11-21): a flag in words, following the title; nothing merges.
-    var dupLine = el("p", { cls: "exh-small exh-dup", id: "exh-dup" });
-    function drawDup() {
-      var ds = duplicatesOf(title.value.trim());
-      dupLine.hidden = !ds.length;
-      dupLine.textContent = ds.length ? "Possible duplicate of " + ds.slice(0, 3).map(function (o) { return o.t; }).join("; ")
-        + detailMore(ds, 3, "title", "titles") + ": " + dupWords(possibleDuplicate(title.value.trim(), ds[0].t)).replace(/^Possible duplicate: /, "") : "";
-    }
-    title.addEventListener("input", drawDup);
-    drawDup();
-    canon.appendChild(dupLine);
-    // How well the proposed name is sourced, in words beside it (kb/_build_exhibits_review.py name_source; the S648
-    // conductor's d-official-name-source-confidence-s648). It never holds a proposal back; anything unknown reads limited.
-    var nameSrc = nameSourceLine(h);
-    if (nameSrc) canon.appendChild(nameSrc);
-    // A CompTIA exam series the builder took out of the title (cert_naming.series_aside), said in words.
-    var series = seriesLine(h);
-    if (series) canon.appendChild(series);
-    var issuer = el("input", { id: "exh-issuer", type: "text", autocomplete: "off", placeholder: "None named" });
-    // The issuer follows the title (an ASE test names ASE) until a person types or picks one.
-    var issuerTyped = draft.issuer != null;
-    issuer.value = issuerTyped ? draft.issuer : issuerFor(title.value, h.issuer);
-    function keepDraft() { var dd = { title: title.value }; if (issuerTyped) dd.issuer = issuer.value; state.drafts[h.raw] = dd; }
-    var aseNote = el("p", { cls: "exh-muted exh-small", text: "Issuer filled: the title is an ASE certification. Type another to change it." });
-    function showAse() { aseNote.hidden = issuerTyped || !aseIssuer(title.value); }
-    issuer.addEventListener("input", function () { issuerTyped = true; keepDraft(); showAse(); });
-    canon.appendChild(el("label", { cls: "exh-inbox", "for": "exh-issuer" }, [el("span", { cls: "exh-pre", text: "Issuer:" }), issuer]));
-    canon.appendChild(suggest(issuer, "issuers", function () { issuerTyped = true; keepDraft(); showAse(); }));
-    showAse();
-    canon.appendChild(aseNote);
-    /* Training sites, edited on the card (Sam, 2026-11-22: "I wanted to copy the Issuer down to the Training Site and
-       change the Issuer to CCC...but not possible from this view. I need to be able to edit directly on the view", and
-       "Set them in the List" stranded him in another view: "It should instead open another sidebar"). Move to training
-       sites carries the issuer down and empties the issuer for the one that awards the credit; the move is saved with the
-       card's choice, to the credential the saved title names. Edit opens the credential's issuer and sites in a side
-       panel over this view. */
-    // The credentials file is read only when a person asks for it here (Edit, or a save that carries moved sites).
-    var cr = credOf(title.value) || (h.exists ? credOf(h.title) : null);
-    var canEdit = !!cr || (!state.cs.rows && h.exists);
-    var curSites = cr ? credCurrent(cr).sites.map(function (x) { return x.site; }) : (h.trainers || []);
-    var mv = state.siteMoves[h.raw];
-    var moved = mv && mv.sites.length ? mv.sites : [];
-    var siteText = el("span", { cls: "exh-grow", id: "exh-sites-now" }, [curSites.length ? curSites.join("; ") + (moved.length ? "; " : "") : (moved.length ? "" : "None named"),
-      moved.length ? el("strong", { text: moved.join("; ") + " (moved from the issuer, saved with your choice)" }) : null]);
-    var moveW = word("Move the issuer to training sites", function () {
-      var name = issuer.value.trim();
-      if (!name) { state.note = "The issuer box is empty, so there is nothing to move."; render(); return; }
-      var m2 = state.siteMoves[h.raw] = state.siteMoves[h.raw] || { sites: [] };
-      if (m2.sites.indexOf(name) === -1) m2.sites.push(name);
-      issuerTyped = true; state.drafts[h.raw] = { title: title.value, issuer: "" };
-      state.note = "Moved “" + name + "” to the training sites. Name the issuer that awards the credit, then choose a title; the sites save with it.";
-      render();
-      var ni = document.getElementById("exh-issuer"); if (ni) ni.focus();
-    }, { cls: "exh-w exh-small", id: "exh-move-issuer" });
-    var editW = word("Edit training sites", function () {
-      var want = (cr && cr.ut) || (credOf(title.value) ? title.value.trim() : h.title);
-      state.credPanel = want; render();
-      (state.cs.rows ? Promise.resolve() : loadCredentials()).then(function () { render(); var pt = document.getElementById("exh-cp-h"); if (pt) pt.focus(); }, function () { render(); });
-    }, state.credPanel ? { cls: "exh-w exh-small", id: "exh-edit-sites", "aria-controls": "exh-credpanel", "aria-haspopup": "dialog" }
-      : { cls: "exh-w exh-small", id: "exh-edit-sites", "aria-haspopup": "dialog" });   // aria-controls only names a panel on the page (axe aria-valid-attr-value)
-    var undoMove = mv && mv.sites.length ? word("Put it back", function () { var back = mv.sites.pop(); if (!mv.sites.length) delete state.siteMoves[h.raw];
-      state.drafts[h.raw] = { title: title.value, issuer: back }; state.note = ""; render(); }, { cls: "exh-w exh-small", id: "exh-move-back" }) : null;
-    canon.appendChild(el("div", { cls: "exh-inbox exh-read exh-sitesline" }, [el("span", { cls: "exh-pre", text: "Training site:" }), siteText,
-      el("span", { cls: "exh-sitewords" }, [moveW, undoMove ? " " : null, undoMove, " ", canEdit ? editW
-        : el("span", { cls: "exh-muted exh-small", text: state.cs.rows ? "the side panel opens once the title joins the reference" : "reading the reference…" })])]));
-    var exists = el("p", { cls: "exh-muted exh-small" },
-      [h.exists ? "Joins the credential already in the reference under this title." : "A new credential in the reference."]);
-    /* The lines about the proposed title (it joins the reference; where its name comes from) show only while the box
-       holds that title: one helper for every way the title changes, typed or set in code (the review of #3241). */
-    function markTitle(changed) {
-      exists.hidden = !!changed || title.value.trim() !== (h.title || "");
-      if (nameSrc) nameSrc.hidden = exists.hidden;
-    }
-    markTitle();
-    title.addEventListener("input", function () {
-      if (!issuerTyped) issuer.value = issuerFor(title.value, h.issuer);
-      keepDraft(); showAse(); markTitle();
-    });
-    canon.appendChild(exists);
-    // Sam, 2026-11-12: a certification, license or training program takes its official name. When the repo holds none
-    // for it (kb/_build_exhibits_review.py needs_official_name), the card says so in words.
-    if (h.needs_official_name) canon.appendChild(el("p", { cls: "exh-muted exh-small exh-needs-name",
-      text: "The issuer's official name for this credential is not on file. Check this title against the issuer's own name." }));
-    (h.alternates || []).forEach(function (alt) {
-      canon.appendChild(el("p", { cls: "exh-muted exh-small" }, [
-        (h.step === CONFLICT ? "The reference also names: " : "Also proposed: ") + alt + " ",
-        word("Use it", function () { title.value = alt; keepDraft(); markTitle(true); title.focus(); }, { cls: "exh-w exh-small" })]));
-    });
-    // The statewide exhibit or the most used title among the related ones (Sam, 2026-11-12), in words; Use it does
-    // what the panel's Use this title does. Follows the title as it is edited.
-    var align = el("p", { cls: "exh-small exh-align" });
-    function drawAlign() {
-      while (align.firstChild) align.removeChild(align.firstChild);
-      // (h) a credit-by-exam card asks the rule under its own issuer, as the pipeline's proposal does, until a person types one.
-      var own = !issuerTyped && cbeCard(h);
-      var a = state.rel.data ? relInUse(title.value, h.raw, own ? h.issuer : (issuer.value.trim() || h.issuer), own) : null;
-      align.hidden = !a;
-      if (!a) return;
-      align.appendChild(document.createTextNode(relAlignWords(a)));
-      if (a.kind === "self") return;
-      align.appendChild(word("Use it", function () { useRow(a.o); title.dispatchEvent(new Event("input")); },
-        { cls: "exh-w exh-small", "aria-label": "Use it: " + a.o.t }));
-    }
-    title.addEventListener("input", drawAlign);
-    drawAlign();
-    canon.appendChild(align);
-    c.appendChild(canon);
-
-    var typed = el("div", { cls: "exh-typed" }, [el("span", { cls: "exh-cl", text: "Local titles" })]);
-    var nowLi = el("li", { cls: "exh-now" }, [
-      el("span", { cls: "exh-muted", text: "Deciding now, " + shortList(whoBuilt(h)) + ": " }),
-      el("strong", { text: h.raw })]);
-    if (h.course) nowLi.appendChild(el("span", { cls: "exh-muted", text: " · articulated to " + h.course }));
-    typed.appendChild(el("ul", null, [nowLi]));
-    var under = el("ul", { cls: "exh-under" });
-    var others = h.under || [];
-    if (!others.length) under.appendChild(el("li", { text: "No other local titles under it yet" }));
-    else {
-      if (state.showUnder) others.forEach(function (t) { under.appendChild(el("li", { text: t })); });
-      var more = (h.under_count || others.length) - (state.showUnder ? others.length : 0);
-      var label = state.showUnder ? (more > 0 ? "and " + more + " more not shown; Show fewer" : "Show fewer") : "and " + (h.under_count || others.length) + " more";
-      under.appendChild(el("li", null, [word(label, function () { state.showUnder = !state.showUnder; render(); }, { cls: "exh-w exh-small" })]));
-    }
-    typed.appendChild(under);
-    c.appendChild(typed);
-    var aw = articulatedWith(h);
-    if (aw) c.appendChild(aw);
-
-    var cc = el("div", { cls: "exh-colleges" });
-    cc.appendChild(el("div", { cls: "exh-ccrow" }, [
-      el("span", { cls: "exh-cl", text: "Articulated at (" + h.art.length + ")" }),
-      chips(h.art, CHIP_MAX, state.showAllArt, function () { state.showAllArt = !state.showAllArt; render(); })]));
-    var could = couldOf(h);
-    var basis = h.same ? ", same course as " + h.basis : ", teach a course mapped to it";
-    cc.appendChild(el("div", { cls: "exh-ccrow" }, [
-      el("span", { cls: "exh-cl", text: "Could adopt (" + could.length + ")" + (could.length ? basis : "") }),
-      chips(could, CHIP_MAX, state.showAllCould, function () { state.showAllCould = !state.showAllCould; render(); },
-        function (i) {
-          state.openCollege = state.openCollege === i ? null : i;
-          render();
-          if (state.openCollege != null && !state.courses) loadCourses().then(render);
-        })]));
-    cc.appendChild(adoptPanel(h));
-    c.appendChild(cc);
-
-    c.appendChild(el("p", { cls: "exh-why", text: studentsLine(h) + " · " + h.why }));
-    if (h.ids && h.ids.length) {
-      var src = el("p", { cls: "exh-small" }, ["Source: "]);
-      h.ids.slice(0, 3).forEach(function (id, k) {
-        if (k) src.appendChild(document.createTextNode(", "));
-        // Sam, 2026-11-13 (#3223): the id opens its summary in the side panel; Open in MAP there leaves the tab.
-        /* Sam, 2026-11-22: "Source (MAP ID link) doesn't work". It focused the Course details panel's In MAP box, which
-           is not drawn on every card; where it is not, the id opens the exhibit in MAP in a new tab. */
-        src.appendChild(word(id, function () {
-          var m = document.getElementById("exh-cdsum-map");
-          if (m) { if (m.scrollIntoView) m.scrollIntoView({ block: "center" }); m.focus(); return; }
-          window.open(mapUrl(id), "_blank", "noopener");
-        }, { cls: "exh-w exh-small", "data-exh-src": id, "aria-controls": "exh-cdsum-map", "aria-label": id + ": shown in the side panel where it is open, else opened in MAP in a new tab" }));
-      });
-      if (h.ids.length > 3) src.appendChild(document.createTextNode(" and " + (h.ids.length - 3) + " more"));
-      // Course details and Exhibits both show beside the card, so the line carries no switch (Sam, 2026-11-21).
-      c.appendChild(src);
-      // Side by side, read-only: each MAP exhibit behind the card with the proposed name and the official source.
-      var sbsBody = el("div", { cls: "exh-sbs-body" }, exhSbsBody(h.ids.map(function (id) { return { id: id, title: h.raw }; }),
-        "The MAP exhibits behind " + h.raw + ", side by side", h.title || ""));
-      var sbsD = el("details", { cls: "exh-sbs", id: "exh-sbs" }, [el("summary", { text: "Side by side: each exhibit's local title, proposed name, official source and CPL type" }), sbsBody]);
-      // Side by side opens expanded (Sam, 2026-11-21); a card a person closed stays closed for the visit.
-      // A read that failed is not asked for again on every redraw; closing and opening it asks once more.
-      if (EXH_SBS.open[h.raw] !== false) { sbsD.open = true; if (!EXH_SBS.failed) exhSbsLoad(render); }
-      sbsD.addEventListener("toggle", function () {
-        var was = EXH_SBS.open[h.raw];
-        EXH_SBS.open[h.raw] = sbsD.open;
-        if (sbsD.open && (was === false || !EXH_SBS.failed)) exhSbsLoad(render);
-      });
-      c.appendChild(sbsD);
-    }
-
-    var acts = el("div", { cls: "exh-acts" });
-    // Change to Proposed Title first (Sam, 2026-10-31: "to the left of keep current title").
-    var saveOff = reviewSaveOff(), offAttr = saveOff ? { disabled: "disabled", "aria-describedby": "exh-save-off" } : null;
-    /* Which title a press saves, said before the press (Sam, 2026-11-22: "When I change the recommended title in it's box,
-       it's not clear that when I click Change to Proposed Title that it will save my edited title or the original
-       recommended title"): the word reads Change to Edited Title once the box differs from the proposal, and the line
-       under the words names exactly what each one saves. */
-    var changeW = word("Change to Proposed Title", function () { changeToProposed(h, title.value, issuer.value.trim()); }, Object.assign({ id: "exh-change" }, offAttr || {}));
-    acts.appendChild(changeW);
-    acts.appendChild(word("Keep Current Title", function () { keepCurrent(h, title.value, issuer.value.trim()); }, Object.assign({ id: "exh-keep" }, offAttr || {})));
-    acts.appendChild(word("Teach a rule", function () { state.teach = !state.teach; render(); }, { "aria-expanded": state.teach ? "true" : "false", "aria-controls": "exh-teach" }));
-    var saves = el("p", { cls: "exh-small exh-saves", id: "exh-saves", "aria-live": "polite" });
-    function drawSaves() {
-      var t = title.value.trim(), edited = t !== (h.title || ""), iss = issuer.value.trim();
-      changeW.textContent = edited ? "Change to Edited Title" : "Change to Proposed Title";
-      while (saves.firstChild) saves.removeChild(saves.firstChild);
-      saves.appendChild(document.createTextNode((edited ? "Change to Edited Title saves your edit, " : "Change to Proposed Title saves ")));
-      saves.appendChild(el("strong", { text: "“" + (t || "(the box is empty)") + "”" }));
-      saves.appendChild(document.createTextNode((iss ? ", issuer " + iss : ", no issuer") + ". Keep Current Title saves "));
-      saves.appendChild(el("strong", { text: "“" + (h.step === CONFLICT ? (h.saved || h.raw.trim()) : h.raw.trim()) + "”" }));
-      saves.appendChild(document.createTextNode(". " + (edited ? "The proposal was “" + (h.title || "") + "”." : "")));
-    }
-    title.addEventListener("input", drawSaves);
-    issuer.addEventListener("input", drawSaves);
-    drawSaves();
-    c.appendChild(acts);
-    c.appendChild(saves);
-    var nav = el("div", { cls: "exh-acts exh-nav", role: "group", "aria-label": "Move between cards without saving" });
-    nav.appendChild(el("span", { cls: "exh-muted exh-small", text: "Move without saving:" }));
-    if (state.history.length) nav.appendChild(word("Previous", prevCard, { id: "exh-prev", "aria-label": "Previous card, " + state.history[state.history.length - 1].raw + ". Nothing is saved or cleared." }));
-    nav.appendChild(word("Next", function () { nextCard(list); }, { id: "exh-next", "aria-label": (state.fwd.length ? "Next card, " + state.fwd[state.fwd.length - 1].raw : "Next card") + ". Nothing is saved." }));
-    var un = lastUndoable();
-    if (un) nav.appendChild(word("Undo the last save", undo, { id: "exh-undo", "aria-label": "Undo the save of " + un.saved + " for " + un.raw + ": clears it" }));
-    c.appendChild(nav);
-    if (saveOff) c.appendChild(el("p", { cls: "exh-small exh-muted", id: "exh-save-off", text: saveOff }));
-    var many = saveOff ? [] : bulkItems(list), noName = bulkNoName(list);
-    var noNameWords = noName ? "The " + fmt(noName) + " whose official name is not on file stay for a card." : "";
-    if (many.length > 1) {
-      var bulk = el("div", { cls: "exh-bulk" });
-      if (!state.bulkAsk) {
-        bulk.appendChild(word("Accept all proposed titles (" + fmt(many.length) + ")", function () { state.bulkAsk = true; render(); },
-          { cls: "exh-w exh-small", "aria-expanded": "false" }));
-        if (noName) bulk.appendChild(el("span", { cls: "exh-muted exh-small exh-bulk-noname", text: " " + noNameWords }));
-      } else {
-        var steps = {};
-        many.forEach(function (it) { steps[it.h.step] = (steps[it.h.step] || 0) + 1; });
-        var held = list.length - many.length - noName;
-        bulk.appendChild(el("p", { cls: "exh-small", role: "status" }, [
-          "Save the proposed title and issuer for the " + fmt(many.length) + " titles in this list ("
-          + Object.keys(steps).map(function (k) { return fmt(steps[k]) + " " + k; }).join(", ") + ")? An edit you typed on a card counts as its proposal."
-          + (noNameWords ? " " + noNameWords : "")
-          + (held ? " The other " + fmt(held) + ", in conflict with the reference or saved earlier, stay as they are." : "")]));
-        bulk.appendChild(el("div", { cls: "exh-acts" }, [
-          word(state.bulkBusy ? "Saving…" : "Save all " + fmt(many.length), function () { if (!state.bulkBusy) acceptAll(list); },
-            state.bulkBusy ? { disabled: "disabled" } : null),
-          word("Cancel", function () { state.bulkAsk = false; render(); })]));
-      }
-      c.appendChild(bulk);
-    }
-    if (state.teach) {
-      var ta = el("textarea", { id: "exh-teach-words", rows: "3", cls: "exh-ta",
-        placeholder: "The rule in plain words, as you would tell a session" });
-      ta.value = state.teachDraft;
-      ta.addEventListener("input", function () { state.teachDraft = ta.value; });
-      var out = el("span", { cls: "exh-muted exh-small", "aria-live": "polite" });
-      c.appendChild(el("div", { cls: "exh-teach", id: "exh-teach" }, [
-        el("label", { "for": "exh-teach-words", cls: "exh-small", text: "Write the rule as you would tell a session. Send to the routine: "
-          + ROUTINE_WHEN.charAt(0).toLowerCase() + ROUTINE_WHEN.slice(1) + ", builds it switched off and returns its dry run under Rules, "
-          + "where you Turn it on or Discard it. Or copy the message for a session you drive." }),
-        ta,
-        el("div", { cls: "exh-acts" }, [word(state.rq.busy === "send" ? "Sending…" : "Send to the routine", function () {
-          if (state.rq.busy) return;
-          if (!ta.value.trim()) { out.textContent = "Write the rule first."; return; }
-          state.rq.busy = "send"; out.textContent = "Sending…";
-          sendRequest(ta.value, h.raw, title.value, issuer.value.trim()).then(function () {
-            state.rq.busy = ""; state.teachDraft = ""; state.teach = false;
-            state.note = "Sent to the routine. It waits under Rules until tonight's run builds it.";
-            return loadRules();
-          }).then(render).catch(function (e) {
-            state.rq.busy = "";
-            out.textContent = String(e && e.message) === "signin" ? "Sign in as a reviewer to send it, or copy it for a session."
-              : "It did not send (" + (e && e.message || e) + "). Copy it for a session instead.";
-          });
-        }, state.rq.busy ? { disabled: "disabled" } : null), word("Copy for a session", function () {
-          copy(teachText(h, ta.value, title.value, issuer.value.trim()))
-            .then(function () { out.textContent = "Copied. Paste it into a session."; })
-            .catch(function () { ta.value = teachText(h, ta.value, title.value, issuer.value.trim()); ta.select(); out.textContent = "Select and copy the message in the box."; });
-        }), out])]));
-    }
-    var next = list[state.cur + 1];
-    c.appendChild(el("div", { cls: "exh-foot" }, [
-      el("span", { text: (state.cur + 1) + " of " + fmt(list.length) + (state.filter ? " in " + state.filter : "")
-        + (state.students ? " · most students first" : " · most colleges first") }),
-      el("span", { text: next ? "Next: " + next.raw + ", " + shortList(whoBuilt(next)) : "" })]));
-    var ssHost = el("div", { cls: "exh-ss-host" });
-    return withRelated(c, { key: "r:" + h.raw, title: title, issuer: issuer, issuer0: h.issuer, raw: h.raw, skip: [], actions: true, top: courseSummary(h, ssHost), card: h,
-      ssHost: ssHost, use: function (r) { useRow(r); drawAlign(); drawChips(); drawDup(); fitTitle(); } });
-    function useRow(r) {
-      title.value = r.t;
-      // The title's own issuer comes with it, as if picked.
-      if (r.issuer) { issuer.value = r.issuer; issuerTyped = true; }
-      keepDraft(); showAse(); markTitle(true);
-      state.note = "";
-      title.focus();
-    }
-  }
-
-  function finder(list) {
-    var wrap = el("div", { cls: "exh-finder" });
-    wrap.appendChild(el("label", { cls: "exh-muted exh-small", "for": "exh-find", text: "Go to an exhibit" }));
-    var input = el("input", { cls: "exh-search", id: "exh-find", type: "search", autocomplete: "off",
-      placeholder: "Title, exhibit ID, college or course code", "aria-controls": "exh-results" });
-    var results = el("ul", { cls: "exh-results", id: "exh-results", role: "listbox", "aria-label": "Matching exhibits" });
-    results.hidden = true;
-    function draw() {
-      while (results.firstChild) results.removeChild(results.firstChild);
-      var q = input.value.trim().toLowerCase();
-      if (!q) { results.hidden = true; return; }
-      var hits = [];
-      list.forEach(function (h, i) {
-        var hay = [h.raw, h.title, h.course || "", (h.ids || []).join(" "),
-          whoBuilt(h).map(college).join(" "), whoBuilt(h).map(function (k) { return shortName(college(k)); }).join(" ")].join(" ").toLowerCase();
-        if (hay.indexOf(q) !== -1) hits.push([h, i]);
-      });
-      if (!hits.length) {
-        results.appendChild(el("li", { cls: "exh-none", text: state.filter
-          ? "No held exhibit in " + state.filter + " matches." : "No held exhibit matches. Settled credentials are in Credentials." }));
-      }
-      hits.slice(0, 40).forEach(function (p) {
-        var h = p[0];
-        var b = el("button", { type: "button", role: "option" }, [
-          el("span", { cls: "exh-rt", text: h.raw }),
-          el("span", { cls: "exh-chiprow" }, [
-            el("span", { cls: "exh-rm", text: shortList(whoBuilt(h)) + (h.ids && h.ids[0] ? " · " + h.ids[0] : "") + (h.course ? " · " + h.course : "") }),
-            el("span", { cls: "exh-chip", text: h.step })])]);
-        b.addEventListener("click", function () {
-          state.cur = p[1]; state.note = ""; state.openCollege = null; state.teach = false;
-          render();
-          var t = document.getElementById("exh-title");
-          if (t) t.focus();
-        });
-        results.appendChild(el("li", null, [b]));
-      });
-      results.hidden = false;
-    }
-    input.addEventListener("input", draw);
-    input.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") { var first = results.querySelector("button"); if (first) { e.preventDefault(); first.click(); } }
-      if (e.key === "Escape") results.hidden = true;
-    });
-    wrap.appendChild(input);
-    wrap.appendChild(results);
-    return wrap;
   }
 
   /* ── The credential's issuer and training sites (the side panel's editor) ── */
@@ -3645,8 +1150,7 @@
       ui.redraw(again);
     });
   }
-  /* The Review card's way in: the credential a held title joins, in the List's side panel with its issuer and
-     training sites open. A title not yet in the reference opens no panel; the List says so. */
+  /* Opens one credential in the List's side panel with its issuer and training sites open. A title not yet in the reference opens no panel; the List says so. */
   function openCredential(ut) {
     var L = listState();
     state.view = "list"; L.f = ""; L.limit = LIST_LIMIT; L.open = null; L.edit = null;
@@ -3670,7 +1174,7 @@
      (kb/status/exhibit.json). Nothing is copied by hand, so the two pages agree. A figure that could not be read says so,
      never a zero (the S343 rule). The List draws the same tiles above its table (the Catalog Commons List norms, norm 1:
      docs/kb-notes/reference-catalog-commons-list-norms.md). A count opens the List filtered to it where the List holds a
-     filter for it (#exhibits/list/<filter>), else the Exhibits view holding its list (held titles open Review), else
+     filter for it (#exhibits/list/<filter>), else the Exhibits view holding its list (held titles open the Commons Exhibits list), else
      where the Commons sends it. */
   var COMMONS_URL = "kb/status/commons.json";
   var COMMONS_KEY = "exhibit";
@@ -3680,8 +1184,7 @@
   var SESSION_STALE_HOURS = 7 * 24;            /* commons.js: a run log a week old reads stale */
   /* The Commons' procedures count opens the CER's list; here, the Rules view lists every procedure. */
   var COMMONS_EQUIV = { "#credential-reference/procs": "#exhibits/rules" };
-  var ROUTE_WORDS = { held: "Review, every held title", conflict: "Review, Conflict with the reference", "another-look": "Review, Another look",
-    credentials: "the List view", rules: "the Rules view", list: "the List view", progress: "the Progress view", queue: "the Queue view", requests: "the Requests view",
+  var ROUTE_WORDS = { credentials: "the List view", rules: "the Rules view", list: "the List view", progress: "the Progress view", queue: "the Queue view", requests: "the Requests view",
     "cpl-ai": "the CPL-AI recommendations view" };
 
   function commonsFresh() {
@@ -3783,18 +1286,17 @@
   /* The reference's own list is the List (#exhibits/credentials opens it too), so a count naming it is not a control there. */
   function cmHere(t) {
     if (t.filter) return state.view === "list" && listState().f === t.filter;
-    return ROUTES[t.route][0] === state.view;
+    return ROUTES[t.route] === state.view;
   }
   function cmGo(route, filter) {
     if (goOut(route)) return;
-    var r = ROUTES[route];
-    state.view = r[0]; state.filter = r[1]; state.cur = 0; state.note = ""; state.openCollege = null; state.teach = false;
-    state.sw.cur = 0; state.sw.rule = ""; state.sw.bulkAsk = false;
-    if (r[0] === "list") { var L = listState(); L.f = filter || ""; L.limit = LIST_LIMIT; }
+    var v = ROUTES[route];
+    state.view = v; state.note = "";
+    if (v === "list") { var L = listState(); L.f = filter || ""; L.limit = LIST_LIMIT; }
     render();
-    if (r[0] === "list" || r[0] === "progress") loadCredentials().then(render);
-    if (r[0] === "requests") loadRequests().then(render);
-    if (r[0] === "cpl-ai") loadCplAi();
+    if (v === "list" || v === "progress") loadCredentials().then(render);
+    if (v === "requests") loadRequests().then(render);
+    if (v === "cpl-ai") loadCplAi();
     var h = document.querySelector(".exh-h");
     if (h) { h.setAttribute("tabindex", "-1"); h.focus(); }
   }
@@ -4807,31 +2309,6 @@
           + " did not reach the reference (" + (e && e.message || "no answer") + "); nothing changed." };
       });
     });
-  }
-  /* The same guard for a save that folds many titles in one request (the related titles' Save and the rename batch):
-     foldLanding reads each pair's landing; any pair that crosses Sam's groups holds the whole save on the first try, and
-     a second try writes it with one override row per crossing pair. Resolves { words } to hold, or { logs, ends } to
-     write, where ends[i] is the title pair i lands on: the caller writes that title, so the title checked is the title
-     written. A pair held for want of a type holds the whole save. */
-  function foldGate(pairs, again, surface) {
-    return leftMapLoad().then(function () {
-      var all = pairs.map(function (p) { return { from: p[0], f: foldLanding(p[0], p[1]) }; });
-      var self = all.filter(function (x) { return x.f.end === x.from; })[0], held = all.filter(function (x) { return x.f.held; })[0];
-      if (self) return { words: self.f.pick + " is already saved to become " + self.from + ", so " + self.from + " cannot combine into it; nothing was saved." };
-      if (held) return { words: held.f.held };
-      var cross = all.filter(function (x) { return x.f.cross; });
-      var fresh = cross.filter(function (x) { return !LEFT.guard[guardKey(surface, x.f.key)]; });
-      if (fresh.length) {
-        fresh.forEach(function (x) { LEFT.guard[guardKey(surface, x.f.key)] = true; });
-        return { words: foldBlockWords(fresh[0].from, fresh[0].f, again) + (fresh.length > 1 ? " " + fmt(fresh.length - 1) + " more "
-          + (fresh.length === 2 ? "combination crosses" : "combinations cross") + " the groups the same way." : "") };
-      }
-      return { logs: cross.map(function (x) { return [x.from, foldOverride(x.from, x.f)]; }), ends: all.map(function (x) { return x.f.end; }) };
-    });
-  }
-  function foldLogRows(email, logs) {
-    var at = new Date().toISOString();
-    return logs.map(function (l) { return { course_id: CRED_PREFIX + l[0], field: FIELD_TYPE_OVERRIDE, value: l[1], reviewer_email: email, reviewed_at: at }; });
   }
   /* Re-point a waiting fold at the end of its chain, so the dry-run never holds it as stale. */
   function listRepoint(r, pf) {
@@ -6153,22 +3630,6 @@
     }
     return out;
   }
-  function queueGoReview(step) {
-    if (goOut("held")) return;
-    state.view = "review"; state.filter = step; state.cur = 0; state.note = ""; state.openCollege = null; state.teach = false;
-    state.sw.cur = 0; state.sw.rule = ""; state.sw.bulkAsk = false; state.sw.batchMode = false;
-    render();
-    var h = document.querySelector(".exh-h");
-    if (h) { h.setAttribute("tabindex", "-1"); h.focus(); }
-  }
-  function queueGoBatch() {
-    if (goOut("another-look")) return;
-    state.sw.batchMode = true; state.sw.batch = null; state.sw.cur = 0; state.sw.rule = ""; state.sw.bulkAsk = false;
-    state.view = "review"; state.filter = SWEEP; state.note = "";
-    render();
-    var h = document.querySelector(".exh-h");
-    if (h) { h.setAttribute("tabindex", "-1"); h.focus(); }
-  }
   /* The batch as the Start word opens it: the first six open cards. Counted without touching state.sw.batch, which
      only the batch view itself fixes for the visit. */
   function queueBatchSize() {
@@ -6201,17 +3662,17 @@
       var calls = Q && Array.isArray(Q.calls) ? Q.calls.filter(function (c) { return !(c.answer && c.answer.words); }).length : null;
       return { lead: "The judgments only a person can make, one small batch at a time. Each card says what is decided and on what evidence; Keep holds the title, Change records the correction, and the batch stops after its last card.",
         entries: [
-          queueEntry(queueBatchSize(), "Another look cards in your next batch, six at most.", "Start", state.sw.data ? queueGoBatch : null),
+          queueEntry(queueBatchSize(), "Another look cards in your next batch, six at most.", "Start", state.sw.data ? function () { goOut("another-look"); } : null),
           queueEntry(have ? stepCount(CONFLICT) : null, "saved titles that disagree with one a person approved.", "Decide them", have ? function () { cmGo("conflict"); } : null),
-          queueEntry(have ? stepCount("Two issuers") : null, "titles with two issuers whose roles the sources do not settle.", "Review them", have ? function () { queueGoReview("Two issuers"); } : null),
+          queueEntry(have ? stepCount("Two issuers") : null, "titles with two issuers whose roles the sources do not settle.", "Review them", have ? function () { goOut("held"); } : null),
           queueEntry(calls, calls === 1 ? "decision about the reference waits on a ruling." : "decisions about the reference wait on a ruling.", "Read them", Q ? function () { cmGo("progress"); } : null)
         ] };
     }
     if (lens === "ready") {
       return { lead: "Machine proposals with enough source evidence to check, and no open question of policy or identity. Checking one approves that title only; it is never faculty approval of credit or a bulk acceptance.",
         entries: [
-          queueEntry(have ? stepCount("Proposed") : null, "titles the nightly run proposed a name for.", "Check them", have ? function () { queueGoReview("Proposed"); } : null),
-          queueEntry(have ? stepCount("Wording check") : null, "titles held for a wording check.", "Check them", have ? function () { queueGoReview("Wording check"); } : null),
+          queueEntry(have ? stepCount("Proposed") : null, "titles the nightly run proposed a name for.", "Check them", have ? function () { goOut("held"); } : null),
+          queueEntry(have ? stepCount("Wording check") : null, "titles held for a wording check.", "Check them", have ? function () { goOut("held"); } : null),
           queueListEntry(lc, "suggested", "suggested combinations in the List.", "Open them")
         ],
         after: [el("h4", { cls: "exh-qh", text: "Waiting on a process, not on a check" }), el("ul", { cls: "exh-ql" }, [
@@ -6238,12 +3699,10 @@
     if (lens === "later") {
       return { lead: "What waits by choice. Local exhibit titles MAP no longer lists in this exact spelling stay under their canonical CER title, so a title that comes back finds its history.",
         entries: [queueListEntry(lc, "left", "canonical CER titles with a local exhibit title MAP no longer lists in this exact spelling and no decision yet.", "Open them")],
-        after: [el("p", { cls: "exh-small exh-muted", text: "Park is not yet a lasting status: Skip in Another look sets a card aside for this visit only, and the card returns on the next one." })] };
+        after: [el("p", { cls: "exh-small exh-muted", text: "Hold, on the Commons Exhibits list, sets a waiting title aside with a reason until someone takes it up again." })] };
     }
-    var visit = state.sw.history.length;
     return { lead: "What was decided and where it stands. This visit's decisions last only the visit; saved titles and rule runs are the lasting record.",
       entries: [
-        queueEntry(visit, visit === 1 ? "Another look decision this visit (this visit only)." : "Another look decisions this visit (this visit only).", "", null),
         queueListEntry(lc, "changed", "credentials changed in the List this visit (this visit only).", "Open them"),
         queueListEntry(lc, "waiting", "combinations saved and waiting for the reviewed apply (saved, not applied).", "Open them"),
         queueEntry(state.rq.rows ? state.rq.rows.length : null, "rule requests and their runs (lasting).", "Open the rules", function () { cmGo("rules"); })
@@ -6313,154 +3772,6 @@
       }
       return;
     }
-    if (state.error || !state.data) {
-      wrap.appendChild(el("p", { cls: "exh-empty", text: state.error
-        ? "The review file could not be read (" + state.error + ")." : "Reading the review queue…" }));
-      return;
-    }
-    var d = state.data, src = d.sources || {};
-    head.appendChild(el("span", { cls: "exh-muted exh-small", text: "The nightly procedures ran at " + (ptStamp(src.procedures_run) || "a time the file does not give")
-      + ", and the queue was built at " + (ptStamp(d.written_at) || "a time the file does not give") + "." }));
-
-    if (state.filter === RENAMED || state.filter === RENAME) {
-      wrap.appendChild(el("div", { cls: "exh-group" }, [el("h3", { cls: "exh-q", text: "Renamed titles" }),
-        el("div", { cls: "exh-dash", role: "list", "aria-label": "Renamed titles" }, [reviewListTile(d)]),
-        el("div", { cls: "exh-steps", role: "group", "aria-label": "The rename batch" }, [renameTile()]), reviewListBox(d)]));
-      wrap.appendChild(viewsNav());
-      if (state.filter === RENAME && state.rel.data) renderRename(wrap);
-      return;
-    }
-    var group = el("div", { cls: "exh-group" }, [el("h3", { cls: "exh-q", text: "What is it called?" })]);
-    var t = d.tiles || {}, al = alignedNow(d), named = namesNow(t);
-    group.appendChild(el("div", { cls: "exh-dash", role: "list", "aria-label": "What is it called" }, [
-      tile("Names", named && named.n, named && named.of, "MAP titles that carry the reference's shared credential name",
-        named ? fmt(named.waiting) + " wait for a title" : ""),
-      /* No held title left reads in words, never "0 of 0" (Sam's Commons Clarity list, S746 to S747). */
-      al.of === 0 ? tile("Aligned course", null, null, "no title is held for a person", "", "None held")
-        : tile("Aligned course", al.n, al.of, "held titles articulated to a course that names them", "The course names the proposal"),
-      studentsTile(), reviewListTile(d)]));
-    var rlBox = reviewListBox(d);
-    if (rlBox) group.appendChild(rlBox);
-    var steps = el("div", { cls: "exh-steps", role: "group", "aria-label": "Filter the review queue by CER step" },
-      [stepTile("", "All held")].concat(STEPS.map(function (s) { return stepTile(s, s); }),
-        /* Shown only while a save waits for the nightly run: a standing 0 told the reader nothing (Sam's Commons Clarity
-           list, S746 to S747). */
-        savedNotFolded() > 0 ? [stepTile("Saved, not folded", "Saved, waiting for the nightly run")] : [], [sweepTile(), renameTile()]));
-    group.appendChild(steps);
-    if (!state.filter && !state.reviewReading) group.appendChild(heldListBox());
-    wrap.appendChild(group);
-
-    wrap.appendChild(viewsNav());
-
-    if (state.filter === SWEEP && state.sw.data) {
-      renderSweep(wrap);
-      return;
-    }
-    if (state.filter === RENAME && state.rel.data) {
-      renderRename(wrap);
-      return;
-    }
-    // No card until the saved titles are read; the cards stand as built when they could not be read (#3223).
-    if (state.reviewReading) {
-      wrap.appendChild(el("p", { cls: "exh-empty", role: "status", text: "Reading the saved titles…" }));
-      return;
-    }
-    if (state.reviewReadErr) wrap.appendChild(el("p", { cls: "exh-small exh-unread", role: "status", text: "The titles saved since "
-      + stamp(d.written_at) + " could not be read from COBI (" + state.reviewReadErr + "), so a card decided since then may show "
-      + "again here. Saving a title is off until a reload reads them." }));
-    var list = shown();
-    if (state.cur >= list.length) state.cur = Math.max(0, list.length - 1);
-    wrap.appendChild(finder(list));
-    var status = el("p", { cls: "exh-status", role: "status", "aria-live": "polite", text: state.note || "" });
-    wrap.appendChild(status);
-    if (state.studentsWord === "signin" && window.CPL_REVIEWER_SIGNIN && typeof window.CPL_REVIEWER_SIGNIN.mountInto === "function") {
-      var mount = el("div", { cls: "exh-signin" });
-      wrap.appendChild(mount);
-      window.CPL_REVIEWER_SIGNIN.mountInto(mount, { title: "Sign in to review",
-        blurb: "A reviewer's sign-in saves titles and shows the students on each exhibit.", returnTab: "exhibits" });
-    }
-    if (!list.length) {
-      wrap.appendChild(el("p", { cls: "exh-empty", text: "Nothing waits in this step tonight." }));
-      return;
-    }
-    wrap.appendChild(card(list[state.cur], list));
-    if (state.credPanel) wrap.appendChild(credPanel(state.credPanel));
-    var lg = sessionLog();
-    if (lg) wrap.appendChild(lg);
-  }
-  /* The credential's issuer and training sites, in a side panel over the Review card (Sam, 2026-11-22: "The See them in
-     the List link takes me out of exhibits and drops me in another view and I get stranded with no easy way back to take
-     any action. It should instead open another sidebar"). The List's own editor (credEditor), its top row frozen and the
-     panel resizable from its left edge (r-sidebars-resize-and-frozen-top-sam-2026-11-22). */
-  var CP_KEY = "cplExhCredPanelW", cpMem;
-  function cpW() { if (cpMem === undefined) { try { cpMem = parseInt(window.localStorage.getItem(CP_KEY), 10) || null; } catch (e) { cpMem = null; } } return cpMem; }
-  function cpSetW(w) { cpMem = w || null; try { if (cpMem) window.localStorage.setItem(CP_KEY, String(cpMem)); else window.localStorage.removeItem(CP_KEY); } catch (e) { /* storage blocked */ } }
-  function credPanel(ut) {
-    var r = credOf(ut);
-    function close() { state.credPanel = null; render(); var b = document.getElementById("exh-edit-sites"); if (b) b.focus(); }
-    var body = el("div", { cls: "exh-cp-body" });
-    if (!r) body.appendChild(el("p", { cls: "exh-muted exh-small", text: state.cs.rows ? "“" + ut + "” is not in the reference yet; its sites are set once the nightly run adds it." : "Reading the reference…" }));
-    else {
-      var notes = state.cpNotes || (state.cpNotes = {});
-      var ui = { pf: "exh-cp-", note: notes[r.ut] || "",
-        redraw: function (fid) { render(); var n = fid && document.getElementById(fid); if (n) n.focus(); },
-        setNote: function (t) { notes[r.ut] = t; },
-        changed: function () { var cur = credCurrent(r); state.log.push({ raw: "", proposed: "", saved: r.ut, issuer: cur.issuer, choice: "Edited the credential's issuer and training sites",
-          sites: cur.sites.map(function (x) { return x.site; }).join("; "), prev: null, at: new Date().toISOString(), undone: false }); } };
-      credEditor(r, ui).forEach(function (n) { body.appendChild(n); });
-    }
-    var grip = el("span", { cls: "exh-cp-grip", id: "exh-cp-grip", role: "separator", tabindex: "0", "aria-orientation": "vertical", "aria-label": "Resize the panel",
-      "aria-valuemin": "360", "aria-valuemax": String(Math.max(360, (window.innerWidth || 1280) - 24)) });
-    var panel = el("aside", { cls: "exh-cp", id: "exh-credpanel", role: "dialog", "aria-labelledby": "exh-cp-h" }, [grip,
-      el("div", { cls: "exh-cp-in" }, [
-        el("div", { cls: "exh-cp-head" }, [
-          el("div", { cls: "exh-cp-top" }, [el("p", { cls: "exh-muted exh-small exh-cp-eyebrow", text: "Issuer and training sites" }), word("Close", close, { id: "exh-cp-close" })]),
-          el("h3", { cls: "exh-q", id: "exh-cp-h", tabindex: "-1", text: r ? r.ut : ut })]),
-        body])]);
-    function size() { var w = cpW(); panel.style.width = w ? Math.min(w, Math.max(360, (window.innerWidth || 1280) - 24)) + "px" : ""; grip.setAttribute("aria-valuenow", String(w || 560)); }
-    function set(w) { cpSetW(Math.max(360, Math.round(w))); size(); }
-    grip.addEventListener("keydown", function (e) {
-      var now = cpW() || Math.round(panel.getBoundingClientRect().width) || 560;
-      if (e.key === "ArrowLeft") set(now + 40); else if (e.key === "ArrowRight") set(now - 40); else if (e.key === "Home") { cpSetW(null); size(); } else return;
-      e.preventDefault(); e.stopPropagation();
-    });
-    grip.addEventListener("pointerdown", function (e) {
-      if (e.button !== undefined && e.button !== 0) return;
-      e.preventDefault();
-      var x0 = e.clientX, w0 = cpW() || Math.round(panel.getBoundingClientRect().width) || 560;
-      try { grip.setPointerCapture(e.pointerId); } catch (err) { /* an older engine */ }
-      function move(ev) { if (ev.pointerId === e.pointerId) set(w0 - (ev.clientX - x0)); }
-      function up() { document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); grip.removeEventListener("pointermove", move); }
-      grip.addEventListener("pointermove", move); document.addEventListener("pointermove", move); document.addEventListener("pointerup", up);
-    });
-    panel.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); close(); } });
-    size();
-    return panel;
-  }
-  /* Changes this visit, oldest first (Sam, 2026-11-22: "As changes are made, show a simple list of all session before and
-     after changes at the bottom of the view--this will be a nice confirmation of what the user intended ... where I can see
-     if I applied the changes inconsistently"). A visit's list, never stored; an undone save stays listed, marked undone. */
-  function sessionLog() {
-    if (!state.log.length) return null;
-    var rows = state.log.map(function (e, i) {
-      var tm = ""; try { tm = new Date(e.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }); } catch (x) { tm = ""; }
-      return el("tr", { "data-undone": e.undone ? "yes" : null }, [
-        el("td", { text: String(i + 1) }),
-        el("th", { scope: "row", text: e.raw || "(a credential)" }),
-        el("td", { text: e.raw ? (e.prev ? "Saved earlier as “" + e.prev + "”" : "Proposed “" + (e.proposed || "none") + "”") : "" }),
-        el("td", null, [e.undone ? el("s", { text: e.saved }) : e.saved, e.undone ? " (undone)" : ""]),
-        el("td", { text: e.issuer || "None named" }),
-        el("td", { text: e.sites || "" }),
-        el("td", { text: e.choice + (tm ? ", " + tm : "") })]);
-    });
-    var cols = el("colgroup", null, ["4%", "26%", "18%", "18%", "12%", "10%", "12%"].map(function (w) { var c = el("col"); c.style.width = w; return c; }));
-    return el("section", { cls: "exh-card exh-log", id: "exh-log", "aria-labelledby": "exh-log-h" }, [
-      el("h3", { cls: "exh-q", id: "exh-log-h", text: "Changes this visit (" + fmt(state.log.length) + ")" }),
-      el("p", { cls: "exh-muted exh-small", text: "Before and after, oldest first, so a choice made one way on one card and another way on the next shows side by side. The list lasts this visit." }),
-      el("div", { cls: "exh-rb-scroll", role: "region", tabindex: "0", "aria-label": "Changes this visit" }, [
-        el("table", { cls: "exh-rb-table exh-log-table" }, [cols,
-          el("thead", null, [el("tr", null, ["#", "Local title, as the college entered it", "Before", "After", "Issuer", "Training sites", "Choice"].map(function (t) { return el("th", { scope: "col", text: t }); }))]),
-          el("tbody", null, rows)])])]);
   }
 
   /* Every local title with spacing to correct in MAP, together, under the filter that counts its canonical CER titles. */
@@ -6483,31 +3794,6 @@
     ".exh-wrap { display:grid; gap:16px; min-width:0; }",
     ".exh-sp-raw { white-space:pre-wrap; overflow-wrap:anywhere; color:var(--text-strong); }",
     ".exh-sp-flag, .exh-l-spc { color:var(--text-strong); font-weight:600; }",
-    ".exh-ss-pickrow { display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; min-width:0; margin:4px 0; }",
-    ".exh-ss-pickrow select, .exh-ss-pickrow input { min-height:28px; max-width:100%; min-width:0; font:inherit; }",
-    ".exh-ss-pickrow input { width:16ch; }",
-    ".exh-saves { margin:4px 0 0; color:var(--text-muted); overflow-wrap:anywhere; }",
-    ".exh-artwith { display:grid; gap:4px; min-width:0; }",
-    ".exh-artlist { margin:0; padding-left:18px; display:grid; gap:2px; overflow-wrap:anywhere; }",
-    ".exh-flag { margin:0; padding:8px 12px; border-left:4px solid var(--red-alert); background:var(--surface-opaque); color:var(--text-strong); overflow-wrap:anywhere; }",
-    ".exh-flag-word { font-weight:600; color:var(--text-strong); }",
-    ".exh-saves strong { color:var(--text-strong); }",
-    ".exh-nav { align-items:baseline; }",
-    ".exh-sitesline { flex-wrap:wrap; }",
-    ".exh-sitewords { display:inline-flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline; }",
-    ".exh-log-table td, .exh-log-table th { overflow-wrap:anywhere; }",
-    ".exh-log-table tr[data-undone='yes'] td, .exh-log-table tr[data-undone='yes'] th { color:var(--text-muted); }",
-    ".exh-cp { position:fixed; top:0; right:0; bottom:0; z-index:1000; display:flex; width:min(560px, calc(100vw - 24px)); background:var(--surface-opaque); border-left:1px solid var(--border-strong); box-shadow:-12px 0 32px color-mix(in srgb, var(--text-strong) 16%, transparent); color:var(--text-strong); }",
-    ".exh-cp-grip { flex:0 0 12px; align-self:stretch; cursor:col-resize; touch-action:none; }",
-    ".exh-cp-grip:hover, .exh-cp-grip:focus-visible { background:var(--border-strong); }",
-    ".exh-cp-grip:focus-visible { outline:2px solid var(--seal-blue); outline-offset:-2px; }",
-    ".exh-cp-in { flex:1 1 auto; min-width:0; overflow-y:auto; overscroll-behavior:contain; display:grid; gap:10px; align-content:start; padding:0 16px 20px 12px; }",
-    ".exh-cp-head { position:sticky; top:0; z-index:2; display:grid; gap:4px; margin:0 -16px 0 -12px; padding:calc(12px + env(safe-area-inset-top, 0px)) 16px 8px 12px; background:var(--surface-opaque); border-bottom:1px solid var(--border); }",
-    ".exh-cp-top { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }",
-    ".exh-cp-eyebrow { margin:0; }",
-    ".exh-cp h3:focus-visible { outline:2px solid var(--seal-blue); outline-offset:2px; }",
-    ".exh-cp-body { display:grid; gap:8px; min-width:0; }",
-    "@media (max-width: 560px) { .exh-cp { width:calc(100vw - 12px) !important; } .exh-cp-grip { display:none; } }",
     ".exh-titlebar { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 18px; }",
     ".exh-h { margin:0; font-family:var(--f-display, Georgia, serif); color:var(--seal-blue-text); font-size:clamp(1.5rem, 3vw, 2rem); }",
     ".exh-q { margin:0; font-family:var(--f-display, Georgia, serif); color:var(--seal-blue-text); font-size:1.05rem; font-weight:600; }",
@@ -6529,7 +3815,7 @@
     ".exh-cs-acts input { min-height:28px; width:100%; padding:2px 6px; font:inherit; color:var(--text-body); background:var(--surface); border:1px solid var(--border); border-radius:4px; }",
     "@media (max-width:560px) { .exh-cs { table-layout:auto; min-width:640px; } }",
     ".exh-groups { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap:16px; min-width:0; }",
-    ".exh-dash, .exh-steps { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px; }",
+    ".exh-dash { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px; }",
     ".exh-tile { display:grid; gap:4px; align-content:start; padding:12px 14px; background:var(--surface); border:1px solid var(--border); border-radius:8px; min-width:0; }",
     ".exh-tl { font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); font-weight:600; }",
     ".exh-tn { color:var(--text-muted); font-variant-numeric:tabular-nums; }",
@@ -6538,17 +3824,9 @@
     ".exh-bar i { display:block; height:100%; background:var(--cobalt); }",
     ".exh-tt { font-size:.82rem; color:var(--text-muted); line-height:1.35; }",
     ".exh-ts { font-size:.85rem; color:var(--text-body); }",
-    ".exh-step { position:relative; display:grid; gap:2px; text-align:left; padding:8px 12px; background:var(--surface); border:1px solid var(--border); border-radius:8px; font:inherit; color:var(--text-body); cursor:pointer; min-width:0; min-height:24px; }",
-    ".exh-step:hover { border-color:var(--border-strong); }",
-    ".exh-step[disabled] { cursor:default; }",
-    ".exh-sn { font-size:1.25rem; font-weight:600; color:var(--text-strong); font-variant-numeric:tabular-nums; }",
-    ".exh-sl { font-size:.88rem; color:var(--cobalt); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }",
-    ".exh-step[disabled] .exh-sl { color:var(--text-muted); text-decoration:none; }",
-    ".exh-step[aria-pressed='true'] { border:2px solid var(--seal-blue-text); padding:7px 11px; background:var(--surface-subtle); }",
-    ".exh-step[aria-pressed='true'] .exh-sl { color:var(--text-strong); font-weight:600; text-decoration-thickness:2px; }",
     ".exh-chip { position:relative; display:inline-block; font-size:.75rem; font-weight:600; color:var(--text-muted); border:1px solid var(--border-strong); border-radius:999px; padding:1px 9px; background:var(--surface-subtle); white-space:nowrap; }",
     ".exh-chip[data-tip] { cursor:help; }",
-    ".exh-chip[data-tip]:hover::after, .exh-chip[data-tip]:focus-visible::after, .exh-step[data-tip]:hover::after, .exh-step[data-tip]:focus-visible::after { content:attr(data-tip); position:absolute; left:0; top:calc(100% + 6px); z-index:3; width:max-content; max-width:min(300px, 80vw); white-space:normal; font-size:.82rem; font-weight:400; line-height:1.4; color:var(--text-body); background:var(--surface); border:1px solid var(--border-strong); border-radius:6px; padding:8px 10px; }",
+    ".exh-chip[data-tip]:hover::after, .exh-chip[data-tip]:focus-visible::after { content:attr(data-tip); position:absolute; left:0; top:calc(100% + 6px); z-index:3; width:max-content; max-width:min(300px, 80vw); white-space:normal; font-size:.82rem; font-weight:400; line-height:1.4; color:var(--text-body); background:var(--surface); border:1px solid var(--border-strong); border-radius:6px; padding:8px 10px; }",
     ".exh-views { display:flex; flex-wrap:wrap; gap:6px 22px; align-items:baseline; border-bottom:1px solid var(--border); padding-bottom:8px; font-size:.95rem; }",
     ".exh-linebar { display:flex; flex-wrap:wrap; gap:6px 22px; align-items:baseline; justify-content:space-between; margin:12px 0 10px; }",
     ".exh-line { margin:0; display:flex; flex-wrap:wrap; gap:4px 0; align-items:baseline; color:var(--text-strong); }",
@@ -6566,67 +3844,23 @@
     ".exh-wrap a { color:var(--cobalt); text-underline-offset:3px; }",
     "button.exh-w { all:unset; cursor:pointer; min-height:24px; color:var(--cobalt); text-decoration:underline; text-underline-offset:3px; }",
     ".exh-acts button.exh-w { font-weight:600; }",
-    "button.exh-w:focus-visible, .exh-wrap a:focus-visible, .exh-step:focus-visible, .exh-cchip:focus-visible, .exh-chip:focus-visible, .exh-results button:focus-visible { outline:2px solid var(--seal-blue); outline-offset:2px; }",
-    ".exh-finder { position:relative; display:grid; gap:4px; }",
+    "button.exh-w:focus-visible, .exh-wrap a:focus-visible, .exh-cchip:focus-visible, .exh-chip:focus-visible { outline:2px solid var(--seal-blue); outline-offset:2px; }",
     ".exh-search { min-width:0; padding:8px 12px; border:1px solid var(--border-strong); border-radius:6px; background:var(--surface); color:var(--text-body); font:inherit; }",
-    ".exh-results { list-style:none; margin:0; padding:4px 0; position:absolute; top:100%; left:0; right:0; z-index:4; background:var(--surface); border:1px solid var(--border-strong); border-radius:6px; max-height:320px; overflow-y:auto; }",
-    ".exh-results[hidden] { display:none; }",
-    ".exh-results button { display:grid; gap:2px; width:100%; text-align:left; background:none; border:0; padding:8px 12px; font:inherit; color:var(--text-body); cursor:pointer; }",
-    ".exh-results button:hover { background:var(--surface-subtle); }",
-    ".exh-rt { color:var(--cobalt); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }",
-    ".exh-rm { font-size:.82rem; color:var(--text-muted); overflow-wrap:anywhere; }",
-    ".exh-none { padding:8px 12px; font-size:.88rem; color:var(--text-muted); }",
     ".exh-status { margin:0; min-height:1.2em; color:var(--text-body); }",
     ".exh-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:clamp(14px, 3vw, 24px); display:grid; gap:14px; min-width:0; }",
-    ".exh-chiprow { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; }",
-    ".exh-canon { display:grid; gap:6px; min-width:0; }",
-    ".exh-canon p { margin:0; }",
-    ".exh-edit { font-family:var(--f-display, Georgia, serif); font-size:clamp(1.3rem, 2.8vw, 1.8rem); font-weight:700; color:var(--seal-blue-text); background:var(--surface-subtle); border:1px solid var(--border-strong); border-radius:6px; padding:4px 8px; width:100%; min-width:0; box-sizing:border-box; }",
-    /* The canonical title wraps and grows to fit (Sam, 2026-11-21): the script sets its height to its text. */
-    "textarea.exh-edit { display:block; resize:none; overflow:hidden; line-height:1.25; overflow-wrap:anywhere; min-height:2.2em; }",
     /* Exhibits runs the full width of the window, as the Commons and CPL Pathways do (Sam, 2026-11-21). */
     "#tab-exhibits .main-container { max-width:none; padding-left:clamp(16px, 2vw, 32px); padding-right:clamp(16px, 2vw, 32px); }",
-    ".exh-chip-key { color:var(--seal-blue-text); border-color:var(--seal-blue-text); background:var(--surface); }",
     ".exh-chip[hidden] { display:none; }",
-    ".exh-set-aside, .exh-dup { color:var(--text-body); overflow-wrap:anywhere; }",
-    ".exh-dup, .exh-rel-dup { border-left:3px solid var(--seal-blue-text); padding-left:8px; }",
-    ".exh-dup[hidden] { display:none; }",
-    ".exh-rel-dup { color:var(--text-body); }",
-    ".exh-det-t { text-align:left; font-weight:600; color:var(--text-strong); overflow-wrap:anywhere; }",
-    ".exh-det { display:grid; gap:6px; justify-self:stretch; background:var(--surface-subtle); border:1px solid var(--border); border-radius:6px; padding:8px 10px; min-width:0; color:var(--text-body); }",
-    ".exh-det p { margin:0; overflow-wrap:anywhere; }",
-    ".exh-ss-host { display:grid; gap:8px; min-width:0; }",
     ".exh-card { grid-template-columns:minmax(0, 1fr); }",
-    ".exh-sbs, .exh-sbs-body { min-width:0; }",
-    ".exh-cdsum, .exh-xp { align-content:start; }",
-    ".exh-two > .exh-side { align-items:start; }",
-    ".exh-det .exh-cd-facts { grid-template-columns:minmax(0, 1fr); }",
-    ".exh-det .exh-cd-facts dt { font-weight:600; margin-top:4px; }",
-    ".exh-ss-host:empty { display:none; }",
-    "span.exh-rel-pick { display:flex; gap:6px; align-items:flex-start; min-width:0; }",
+    ".exh-sbs { min-width:0; }",
     ".exh-inbox { display:flex; align-items:center; gap:6px; background:var(--surface-subtle); border:1px solid var(--border-strong); border-radius:6px; padding:3px 8px; min-width:0; font-size:.9rem; }",
-    ".exh-inbox.exh-read { border-style:dashed; flex-wrap:wrap; }",
-    ".exh-grow { flex:1 1 auto; min-width:0; overflow-wrap:anywhere; }",
     ".exh-pre { color:var(--text-muted); white-space:nowrap; }",
     ".exh-inbox input { flex:1 1 auto; min-width:0; border:0; background:transparent; font:inherit; color:var(--text-body); padding:2px 0; }",
     ".exh-inbox:focus-within { outline:2px solid var(--seal-blue); outline-offset:1px; }",
-    ".exh-typed { display:grid; gap:4px; }",
-    ".exh-typed ul { list-style:none; margin:0; padding:0; display:grid; gap:2px; font-size:.9rem; }",
-    ".exh-now { background:var(--surface-subtle); border-left:3px solid var(--seal-blue-text); padding:4px 8px; color:var(--text-strong); overflow-wrap:anywhere; }",
-    ".exh-under li { color:var(--text-muted); padding:0 11px; overflow-wrap:anywhere; }",
     ".exh-cl { font-size:.82rem; color:var(--text-muted); padding-top:3px; }",
-    ".exh-colleges { display:grid; gap:8px; min-width:0; }",
-    ".exh-ccrow { display:grid; grid-template-columns:minmax(0, 12em) minmax(0, 1fr); gap:4px 12px; align-items:start; }",
-    ".exh-cchips { display:flex; flex-wrap:wrap; gap:4px 6px; min-width:0; align-items:center; }",
     ".exh-cchip { font-size:.82rem; color:var(--text-body); border:1px solid var(--border); border-radius:999px; padding:1px 9px; background:var(--surface-subtle); white-space:nowrap; }",
     "button.exh-cchip { font:inherit; font-size:.82rem; min-height:24px; color:var(--cobalt); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }",
     "button.exh-cchip[aria-expanded='true'] { color:var(--text-strong); text-decoration:none; border-color:var(--seal-blue-text); }",
-    ".exh-adopt { border-left:3px solid var(--seal-blue-text); background:var(--surface-subtle); padding:8px 12px; display:grid; gap:6px; font-size:.9rem; }",
-    ".exh-adopt[hidden] { display:none; }",
-    ".exh-adopt h4 { margin:0; font-size:.9rem; color:var(--text-strong); }",
-    ".exh-adopt ul { margin:0; padding-left:18px; display:grid; gap:2px; }",
-    ".exh-adopt p { margin:0; }",
-    ".exh-why { margin:0; color:var(--text-muted); border-left:2px solid var(--border-strong); padding-left:10px; overflow-wrap:anywhere; }",
     ".exh-card > p { margin:0; }",
     ".exh-acts { display:flex; flex-wrap:wrap; gap:8px 22px; align-items:center; }",
     ".exh-opts { list-style:none; margin:-2px 0 4px; padding:6px 12px; background:var(--surface); border:1px solid var(--border); border-radius:6px; max-height:240px; overflow-y:auto; display:grid; gap:2px; }",
@@ -6639,12 +3873,8 @@
     ".exh-rq-words { color:var(--text-strong); font-size:1.02rem; white-space:pre-wrap; overflow-wrap:anywhere; max-width:var(--cpl-measure,none); }",
     ".exh-rq-dry { display:grid; gap:4px; padding-top:6px; border-top:1px solid var(--border); }",
     ".exh-rq-ex { margin:2px 0 0; padding-left:1.2em; font-size:.88rem; color:var(--text-body); overflow-wrap:anywhere; }",
-    ".exh-bulk { display:grid; gap:6px; padding-top:8px; border-top:1px solid var(--border); }",
-    ".exh-bulk p { margin:0; color:var(--text-body); max-width:var(--cpl-measure,none); }",
     ".exh-teach { display:grid; gap:6px; border-top:1px solid var(--border); padding-top:10px; }",
     ".exh-ta { font:inherit; color:var(--text-body); background:var(--surface-subtle); border:1px solid var(--border-strong); border-radius:6px; padding:6px 8px; width:100%; box-sizing:border-box; min-width:0; }",
-    ".exh-foot { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; font-size:.88rem; color:var(--text-muted); }",
-    ".exh-foot span { overflow-wrap:anywhere; min-width:0; }",
     ".exh-empty { color:var(--text-muted); margin:0; }",
     ".exh-views button.exh-w { font-size:.95rem; }",
     ".exh-sites { border:0; margin:0; padding:0; display:grid; gap:6px; min-width:0; }",
@@ -6654,8 +3884,7 @@
     ".exh-siterow input { flex:3 1 14em; }",
     ".exh-siterow select, .exh-siterow input { min-width:0; font:inherit; font-size:.9rem; color:var(--text-body); background:var(--surface-subtle); border:1px solid var(--border-strong); border-radius:6px; padding:4px 6px; }",
     ".exh-siterow select:focus-visible, .exh-siterow input:focus-visible, .exh-search:focus-visible { outline:2px solid var(--seal-blue); outline-offset:1px; }",
-    "@media (max-width: 560px) { .exh-ccrow { grid-template-columns:minmax(0, 1fr); } .exh-dash, .exh-steps { grid-template-columns:repeat(2, minmax(0, 1fr)); } }",
-    ".exh-why { display:grid; gap:4px; min-width:0; }",
+    "@media (max-width: 560px) { .exh-dash { grid-template-columns:repeat(2, minmax(0, 1fr)); } }",
     /* The Commons' row on the tiles (Sam, 2026-11-01). */
     ".exh-tile.exh-wide { grid-column:1 / -1; }",
     ".exh-kept { grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr)); align-items:start; }",
@@ -6687,70 +3916,8 @@
     ".exh-run p { margin:0; font-size:.88rem; color:var(--text-body); overflow-wrap:anywhere; }",
     ".exh-age { color:var(--text-muted); }",
     ".exh-cm-warn { font-weight:600; color:var(--text-strong); }",
-    ".exh-why ul { margin:0; padding-left:1.2em; display:grid; gap:4px; }",
-    ".exh-locals li { overflow-wrap:anywhere; }",
-    ".exh-strong { color:var(--text-strong); font-weight:600; }",
-    /* Related titles: beside the card at desktop widths, under it on a narrow screen. */
-    ".exh-with-rel { display:grid; grid-template-columns:minmax(0, 1fr); gap:16px; align-items:start; min-width:0; }",
-    "@media (min-width: 980px) { .exh-with-rel { grid-template-columns:minmax(0, 1fr) minmax(260px, 30%); } }",
-    /* A Review card's two panels sit beside each other where the window has the room, and stack below that. */
-    "@media (min-width: 1400px) { .exh-with-rel.exh-two { grid-template-columns:minmax(0, 1fr) minmax(0, 1.15fr); } .exh-two > .exh-side { grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); } }",
-    ".exh-rel { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:clamp(12px, 2vw, 18px); display:grid; gap:10px; min-width:0; }",
-    ".exh-rel-body { display:grid; gap:8px; min-width:0; }",
-    ".exh-rel-body p { margin:0; }",
     ".exh-rel-tier { margin:6px 0 0; font-size:.82rem; font-weight:600; color:var(--text-muted); }",
-    ".exh-rel-list { list-style:none; margin:0; padding:0; display:grid; gap:10px; }",
-    ".exh-rel-list li { display:grid; gap:2px; justify-items:start; padding-bottom:8px; border-bottom:1px solid var(--border); min-width:0; }",
-    ".exh-rel-t { color:var(--text-strong); overflow-wrap:anywhere; }",
-    /* Same subject (2026-11-18): the subject's C-ID, CCN and M-ID titles above the related ones. */
-    ".exh-ss { display:grid; gap:6px; padding-bottom:8px; border-bottom:1px solid var(--border); min-width:0; }",
-    ".exh-ss p { margin:0; overflow-wrap:anywhere; }",
-    ".exh-ss h5:focus-visible { outline:2px solid var(--seal-blue); outline-offset:2px; }",
-    ".exh-ss-list { margin:0; padding-left:1.4em; display:grid; gap:6px; }",
-    ".exh-ss-list li { overflow-wrap:anywhere; }",
-    ".exh-ss-list li > .exh-w, .exh-ss-list li > .exh-muted { margin-left:6px; }",
-    ".exh-ss-t { color:var(--text-strong); }",
-    ".exh-rel-paths { overflow-wrap:anywhere; }",
-    ".exh-rb-table .exh-rel-paths { display:block; }",
-    ".exh-rel-pend { color:var(--text-strong); font-weight:600; overflow-wrap:anywhere; }",
-    /* The statewide or most-used mark, the reason a title cannot be checked, and the panel's change bar (2026-11-12). */
-    ".exh-rel-mark { color:var(--text-strong); font-weight:600; }",
-    ".exh-rel-why { color:var(--text-muted); overflow-wrap:anywhere; }",
-    ".exh-rel-pick { display:flex; align-items:flex-start; gap:8px; min-height:24px; cursor:pointer; min-width:0; }",
-    ".exh-rel-cb { width:18px; height:18px; margin:2px 0 0; flex:0 0 auto; accent-color:var(--seal-blue); }",
-    ".exh-rel-cb:focus-visible, .exh-rel-sel:focus-visible { outline:2px solid var(--seal-blue); outline-offset:2px; }",
-    ".exh-rel-acts { display:grid; gap:6px; padding:8px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); min-width:0; }",
-    ".exh-rel-acts p { margin:0; }",
-    ".exh-rel-lab { color:var(--text-muted); }",
-    ".exh-rel-sel { min-height:32px; max-width:100%; min-width:0; font:inherit; font-size:.9rem; color:var(--text-body); background:var(--surface-subtle); border:1px solid var(--border-strong); border-radius:6px; padding:2px 6px; }",
-    ".exh-rel-confirm { display:grid; gap:6px; border-left:3px solid var(--seal-blue-text); background:var(--surface-subtle); padding:8px 12px; min-width:0; }",
-    ".exh-rel-confirm p:focus-visible { outline:2px solid var(--seal-blue); outline-offset:2px; }",
-    ".exh-rel-asklist { margin:0; padding-left:1.1em; display:grid; gap:2px; overflow-wrap:anywhere; }",
-    ".exh-align { margin:0; color:var(--text-body); overflow-wrap:anywhere; }",
-    ".exh-align[hidden] { display:none; }",
-    ".exh-cd-course { display:grid; gap:4px; padding-bottom:8px; border-bottom:1px solid var(--border); min-width:0; }",
-    ".exh-cd-course p { margin:0; overflow-wrap:anywhere; }",
-    ".exh-cd-facts { display:grid; grid-template-columns:max-content minmax(0, 1fr); gap:2px 10px; margin:0; }",
-    ".exh-cd-facts dt { color:var(--text-muted); }",
-    ".exh-cd-facts dd { margin:0; color:var(--text-body); overflow-wrap:anywhere; }",
-    ".exh-cd-desc { color:var(--text-body); }",
-    /* The side column on a Review card: Course details above Related titles (issue 3223), and the notes of issue 3228. */
-    ".exh-side { display:grid; gap:16px; align-content:start; min-width:0; }",
-    ".exh-cdsum-map { display:grid; gap:4px; min-width:0; }",
-    ".exh-cdsum-map p { margin:0; overflow-wrap:anywhere; }",
-    ".exh-cdsum-map:focus-visible { outline:2px solid var(--seal-blue); outline-offset:2px; }",
-    ".exh-unread { margin:0 0 8px; border-left:3px solid var(--seal-blue-text); background:var(--surface-subtle); padding:6px 10px; color:var(--text-body); }",
-    ".exh-famx-why { display:block; }",
     ".exh-rule-notes p, .exh-rule-notes ol { margin:4px 0; }",
-    ".exh-rb-scroll { overflow-x:auto; min-width:0; }",
-    ".exh-rb-table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:.88rem; }",
-    ".exh-rb-table th, .exh-rb-table td { text-align:left; vertical-align:top; padding:8px 8px; border-bottom:1px solid var(--border); overflow-wrap:anywhere; font-weight:400; color:var(--text-body); }",
-    ".exh-rb-table thead th { font-weight:600; color:var(--text-muted); font-size:.82rem; }",
-    ".exh-rb-cur { display:block; color:var(--text-strong); font-weight:600; }",
-    ".exh-rb-in { width:100%; box-sizing:border-box; min-height:32px; font:inherit; color:var(--text-body); background:var(--surface-subtle); border:1px solid var(--border-strong); border-radius:6px; padding:4px 8px; }",
-    ".exh-rb-in:focus-visible { outline:2px solid var(--seal-blue); outline-offset:1px; }",
-    ".exh-rb-skip th .exh-rb-cur, .exh-rb-skip td { color:var(--text-muted); }",
-    "@media (max-width: 720px) { .exh-rb-table { min-width:640px; } }",
     ".exh-sbs { margin:8px 0; }",
     ".exh-sbs > summary { cursor:pointer; min-height:24px; line-height:24px; font-size:.86rem; color:var(--text-body); }",
     ".exh-sbs-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:8px; margin:6px 0; }",
@@ -6766,14 +3933,9 @@
   }
 
   var booted = false;
-  /* A visit starts on All held at the top (Sam, 2026-10-21: tabs never remember a filter); what was
-     saved stays saved. */
+  /* A visit starts on the List (Sam, 2026-10-21: tabs never remember a filter); what was saved stays saved. */
   function newVisit() {
-    state.filter = ""; state.cur = 0; state.openCollege = null; state.teach = false; state.note = "";
-    state.view = "list"; state.rlOpen = false;
-    state.sw.rule = ""; state.sw.cur = 0; state.sw.bulkAsk = false; state.sw.batchMode = false; state.sw.batch = null;
-    state.ls = null; state.qLens = "";
-    state.rb.ask = false; state.rel.all = null; state.rel.act = null; state.rel.folded = {}; state.det = {};
+    state.note = ""; state.view = "list"; state.ls = null; state.qLens = "";
     if (!state.cm || state.cm.done) state.cm = null;   /* the Commons' figures are read again each visit, as the Commons reads them */
     if (!routeFromHash()) loadCredentials().then(render);
     rereadReview();
@@ -6785,28 +3947,16 @@
   function settledKey() { return Object.keys(state.reviewSettled).sort().join("\n"); }
   function rereadReview() {
     if (!state.data) return Promise.resolve();
-    var before = settledKey(), was = shown()[state.cur], at = was && was.raw;
+    var before = settledKey();
     return reconcileReview(state.data).then(function () {
       // A title settled or reopened on this return moves in or out of Students waiting: read the counts again.
       if (settledKey() !== before) return loadStudents();
-    }).then(function () {
-      /* The reviewer stays on the card they were on, its Teach draft intact (the reread can reorder the queue, and
-         loadStudents starts it at the top). When that card has left the queue, nothing typed for it carries over. */
-      if (at != null) {
-        var list = shown(), k = -1;
-        for (var i = 0; i < list.length; i++) if (list[i].raw === at) { k = i; break; }
-        if (k >= 0) state.cur = k;
-        else { state.cur = Math.min(state.cur, Math.max(0, list.length - 1)); resetCard(); }
-      }
-      render();
-    });
+    }).then(render);
   }
   /* #exhibits/<route> opens one place, read once per visit (the Commons row's counts link here, the way
-     they linked into the retired CER tab): held = Review on all held, conflict = Review on Conflict with
-     the reference, credentials = the List (the Credentials view retired into it), rules = the rules sent to the routine, list = the List, and
+     they linked into the retired CER tab): credentials = the List (the Credentials view retired into it), rules = the rules sent to the routine, list = the List, and
      list/<filter> the List on that filter. The address is not a remembered filter. */
-  var ROUTES = { held: ["review", ""], renamed: ["review", RENAMED], conflict: ["review", CONFLICT], "another-look": ["review", SWEEP], "rename-batch": ["review", RENAME], credentials: ["list", ""],
-    rules: ["rules", ""], list: ["list", ""], progress: ["progress", ""], queue: ["queue", ""], requests: ["requests", ""], "cpl-ai": ["cpl-ai", ""] };
+  var ROUTES = { credentials: "list", rules: "rules", list: "list", progress: "progress", queue: "queue", requests: "requests", "cpl-ai": "cpl-ai" };
   /* Titles waiting and Another look left this tab for the Commons Exhibits list (Commons retirement, item 11). tabs.js
      sends their old addresses there; a word on this tab that opened them goes there too. */
   var MOVED = { held: "#commons/lists/exhibits/titles", conflict: "#commons/lists/exhibits/titles", "another-look": "#commons/lists/exhibits/look",
@@ -6818,20 +3968,16 @@
   }
   function routeFromHash() {
     var parts = String(location.hash || "").replace(/^#/, "").split("/");
-    var r = parts[0] === "exhibits" && ROUTES[parts[1]];
-    if (!r) return false;
-    state.view = r[0]; state.filter = r[1];
-    /* #exhibits/renamed opens the Review view with its renamed titles shown (the Commons' review-list counts). */
-    state.rlOpen = parts[1] === "renamed";
-    state.sw.batchMode = parts[1] === "another-look" && parts[2] === "batch";
-    if (state.sw.batchMode) { state.sw.batch = null; state.sw.cur = 0; state.sw.rule = ""; state.sw.bulkAsk = false; }
+    if (parts[0] === "exhibits" && goOut(parts[1])) return true;
+    var v = parts[0] === "exhibits" && ROUTES[parts[1]];
+    if (!v) return false;
+    state.view = v;
     /* #exhibits/list/<filter> opens the List on one of its filters (a Commons count, norm 1). */
-    if (r[0] === "list" && parts[2] && listFilterLabel(parts[2])) listState().f = parts[2];
-    if (state.filter === RENAME && state.rel.data) loadRenameStudents().then(render);
-    if (r[0] === "queue") { state.qLens = parts[2] || ""; loadCredentials().then(render); }
-    if (r[0] === "list" || r[0] === "progress") loadCredentials().then(render);
-    if (r[0] === "requests") loadRequests().then(render);
-    if (r[0] === "cpl-ai") { state.cplAiCode = parts[2] ? decodeURIComponent(parts[2]) : null; loadCplAi(); }
+    if (v === "list" && parts[2] && listFilterLabel(parts[2])) listState().f = parts[2];
+    if (v === "queue") { state.qLens = parts[2] || ""; loadCredentials().then(render); }
+    if (v === "list" || v === "progress") loadCredentials().then(render);
+    if (v === "requests") loadRequests().then(render);
+    if (v === "cpl-ai") { state.cplAiCode = parts[2] ? decodeURIComponent(parts[2]) : null; loadCplAi(); }
     return true;
   }
   /* The view a sign-in link returns to (cpl_session.js viewAddress): the address routeFromHash reads, built from
@@ -6842,8 +3988,6 @@
     if (v === "progress" || v === "rules" || v === "requests") return "exhibits/" + v;
     if (v === "queue") return "exhibits/queue/" + queueLens();
     if (v === "cpl-ai") return window.CPL_EXHIBITS_CPLAI ? window.CPL_EXHIBITS_CPLAI.address() : "exhibits/cpl-ai";
-    if (v === "review" && state.filter === RENAMED) return "exhibits/renamed";
-    if (v === "review") return "exhibits/" + (state.filter === CONFLICT ? "conflict" : state.filter === SWEEP ? (state.sw.batchMode ? "another-look/batch" : "another-look") : state.filter === RENAME ? "rename-batch" : "held");
     return "exhibits";
   });
   function boot() {
@@ -6862,32 +4006,28 @@
     });
     window.addEventListener("cpl-session-changed", function () {
       loadStudents().then(render);
-      if (state.filter === RENAME) loadRenameStudents().then(render);
     });
-    // The statewide list names the statewide exhibit on a Review card; a script that never answers holds nothing up.
-    loadStatewideRecs().then(function () { if (state.view === "review") render(); });
-    return Promise.all([load(), loadSweep(), loadRules(), loadRelated(), loadRelatedPlans()]).then(function () {
+    // The List's Basis column reads the statewide list; a script that never answers holds nothing up.
+    loadStatewideRecs();
+    return Promise.all([load(), loadSweep(), loadRules(), loadRelated()]).then(function () {
       render();
-      return Promise.all([loadStudents(), state.filter === RENAME ? loadRenameStudents() : null]);
+      return loadStudents();
     }).then(render);
   }
 
   window.CPL_EXHIBITS = {
     boot: boot, render: render, load: load, loadStudents: loadStudents, ensureCss: ensureCss,
-    _state: state, _shown: shown, _heldTitles: heldTitles, _teachText: teachText, _TIPS: TIPS,
+    _state: state, _heldTitles: heldTitles,
     _reviewTimeout: function (ms) { REVIEW_TIMEOUT_MS = ms; },
     loadCredentials: loadCredentials, openCredential: openCredential,
     _parseSites: parseSites, _joinSites: joinSites, _resolveSites: resolveSites, _credCurrent: credCurrent,
-    _credCould: credCould, _routeFromHash: routeFromHash, loadSweep: loadSweep, _sweepShown: sweepShown, _sweepRows: sweepRows,
-    _aseIssuer: aseIssuer, _loadCredOverlay: loadCredOverlay, _listVisible: listVisible, _listRawCount: listRawCount, _listStamp: listStamp, _issuerFor: issuerFor, _nameOptions: nameOptions, _nameMatches: nameMatches, _bulkItems: bulkItems,
-    _sweepIssuer: sweepIssuer,
+    _credCould: credCould, _routeFromHash: routeFromHash, loadSweep: loadSweep, _sweepShown: sweepShown,
+    _loadCredOverlay: loadCredOverlay, _listVisible: listVisible, _listRawCount: listRawCount, _listStamp: listStamp, _nameOptions: nameOptions, _nameMatches: nameMatches,
     loadRules: loadRules, _requestRows: requestRows, _requestState: requestState, _sendRequest: sendRequest,
     _switchRequest: switchRequest, _dryRunLines: dryRunLines, _listCsv: listCsv, _listRows: listRows,
     _progressSpec: progressSpec, _credCounts: credCounts, loadCommons: loadCommons,
     _spacingFaults: spacingFaults, _spacingNormalize: spacingNormalize, _spacingWords: spacingWords,
-    _listCplAi: listCplAi, _listCplAiLoad: listCplAiLoad, _possibleDuplicate: possibleDuplicate, _cardBasis: cardBasis,
-    loadRelated: loadRelated, _relatedFor: relatedFor, _relAligned: relAligned, _relWhyNot: relWhyNot, _POPULAR_MIN: POPULAR_MIN,
-    _STATEWIDE_LEAD: STATEWIDE_LEAD, _REL_STOP: REL_STOP, _LOCAL_ISSUER: LOCAL_ISSUER, _relInUse: relInUse, _levelKey: levelKey, _aseOf: aseOf, _renamePlan: renamePlan, _renameRows: renameRows, _nameSourceLine: nameSourceLine, _nameSourceLevel: nameSourceLevel, _seriesLine: seriesLine,
-    _renameCount: renameCount, _akaOf: akaOf, _appliedTo: listAppliedTo, _famOf: famOf, _listStatus: listStatus, loadRenameStudents: loadRenameStudents
+    _listCplAi: listCplAi, _listCplAiLoad: listCplAiLoad,
+    loadRelated: loadRelated, _akaOf: akaOf, _appliedTo: listAppliedTo, _famOf: famOf, _listStatus: listStatus
   };
 })();

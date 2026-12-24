@@ -52,8 +52,8 @@ check("fixture: a file under a published folder, and one published from inside a
 // The tab itself.
 const list = parse(fs.readFileSync(".github/pages_allowlist.txt", "utf8"));
 const paths = kbPaths(fs.readFileSync("exhibits.js", "utf8"));
-check("exhibits.js names its kb/ reads (at least the review file and the dry run's two)",
-  ["kb/exhibits_review.json", "kb/cred_rename_dryrun/alias_map.json", "kb/cred_rename_dryrun/collisions.json"].every((p) => paths.indexOf(p) >= 0));
+check("exhibits.js names its kb/ reads (at least the review file and the dry run's collisions)",
+  ["kb/exhibits_review.json", "kb/cred_rename_dryrun/collisions.json"].every((p) => paths.indexOf(p) >= 0));
 const bad = unserved(list, paths);
 check("every kb/ file exhibits.js reads is published by the Pages allowlist", bad.length === 0, bad.join(", "));
 ["kb/cred_rename_dryrun/alias_map.json", "kb/cred_rename_dryrun/collisions.json"].forEach((p) => {

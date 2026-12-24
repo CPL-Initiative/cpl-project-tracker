@@ -2340,8 +2340,8 @@ jobs:
       - name: Exhibits review queue builder
         if: matrix.shard == 6
         run: python3 tests/exhibits_review_build_test.py
-      # The title in use before a new one, and no course title on a certification (Sam, 2026-11-12): the one rule's
-      # Python side against the fixture exhibits.js is pinned to (tests/title_in_use_parity.test.js), and the proposal.
+      # The title in use before a new one, and no course title on a certification (Sam, 2026-11-12): the rule
+      # (kb/title_in_use.py) against its fixture, and the proposal.
       - name: Exhibits proposal, the title in use
         if: matrix.shard == 6
         run: python3 tests/title_in_use_test.py

@@ -7,11 +7,9 @@ in use...". The card that prompted it: American River's "Firefighter Recruit Aca
 Fire Training) was proposed the new title "Firefighter Academy" while the reference already holds the statewide exhibit
 "Firefighter 1" with 11 local titles. He said it should be renamed "Firefighter 1".
 
-This is the Python side of ONE rule. exhibits.js holds the other side (relatedFor and relAligned, #3160), which names
-the title on the Review card; kb/_build_exhibits_review.py calls this module to make it the proposal. The two are
-pinned to the same fixtures and the same constants by tests/fixtures/title_in_use_cases.json, which
-tests/title_in_use_test.py and tests/title_in_use_parity.test.js both read: a change to one side that the other does
-not follow fails a test. The rule, in words (the JS comment above relAligned says the same):
+kb/_build_exhibits_review.py calls this module to make that title the proposal. tests/title_in_use_test.py pins the
+rule to tests/fixtures/title_in_use_cases.json. The JS copy that named the title on the Exhibits Review card retired
+with that card (Commons retirement, item 11, 2026-12-23). The rule, in words:
 
   (a) A title in the reference that is itself a statewide exhibit is that exhibit ("self"); nothing else is named.
   (b) A candidate is in the reference, shares the card's words (an ASE card: the same test code), and has the card's

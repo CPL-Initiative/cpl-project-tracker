@@ -9,7 +9,6 @@
 //   (6) the all-in-one press leaves out a name with no official source and a conflict;
 //   (7) a title already in the reference cannot be saved here, and its AI Assist round stays read-only;
 //   (8) Hold sits under the list's own key; Undo takes a first title back and restores a reviewed one;
-//   (9) the ASE patterns equal exhibits.js's;
 //  (10) a title waiting for a rename saves the credential override the rename dry run reads, never onto a name the
 //       reference holds, and a renamed title is a record that saves nothing.
 //  (11) Details on a waiting title shows its courses with their descriptions, its MAP exhibits, and a title that names
@@ -244,13 +243,6 @@ const fresh = function (r) { return r.reviewed_at && Math.abs(Date.now() - Date.
   m = mount({ live: [undone[0], Object.assign({}, undone[1], { value: "Parts Specialist" })] });
   await curate(m);
   check("(8) a conflict kept since the build is settled", !card(m, "Auto \"Parts\"") && !!card(m, RAW_EMT));
-
-  // (9)
-  const EXH = fs.readFileSync("exhibits.js", "utf8");
-  ["ASE_CERT_TITLE", "ASE_CERT_FORM", "ASE_ISSUER"].forEach(function (n) {
-    const pick = function (src) { return (src.match(new RegExp("var " + n + " = ([^\\n]+);")) || [])[1]; };
-    check("(9) " + n + " equals exhibits.js's", pick(LISTS) && pick(LISTS) === pick(EXH), pick(LISTS) + " | " + pick(EXH));
-  });
 
   // (10)
   const REL = { generated_at: "2026-12-23T18:00:00Z", rule: { words: "The official name first", date: "2026-11-11" }, titles: [["ASE A1: Engine Repair"], ["Chassis: MIL4"], ["Taken (ASE MIL9)"]],

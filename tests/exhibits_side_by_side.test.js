@@ -1,12 +1,12 @@
 // The Exhibits tab's read-only side by side (exhibits.js exhSbsBody; S678, COBIx's item 7 on #3464,
 // exhibits/ask-sky-side-by-side.md): one row per MAP exhibit with its local title, canonical title, official source
-// and CPL type, in the List's side panel (under Members) and on the Review card (under its Source line).
+// and CPL type, in the List's side panel (under Members).
 //
 // WHAT THIS GUARDS:
-//   (1) the List panel and the Review card each carry a "Side by side" view, closed, and kb/exhibit_side_by_side.json
+//   (1) the List panel carries a "Side by side" view, closed, and kb/exhibit_side_by_side.json
 //       is read only when one opens, and once;
 //   (2) ⭐ one row per MAP exhibit: the id (a link to MAP), the local title as the college entered it, the canonical
-//       title (the proposed one on a Review card), the official source, and the CPL type with where it came from
+//       title the official source, and the CPL type with where it came from
 //       (MAP's cpl_type_description, or the path in the exhibit id when MAP's type is not on the record);
 //   (3) a certification's missing official name and a college course the Review builder set aside are said on the
 //       row, in words;
@@ -28,12 +28,12 @@ function txt(el) {
 }
 const src = fs.readFileSync("exhibits.js", "utf8");
 const SBS = JSON.parse(fs.readFileSync("kb/exhibit_side_by_side.json", "utf8"));
-// The Review card's fixture is the exhibit the builder set a course aside for as an industry certification:
-// MAPICA-AATA-1-001 while it sits on a Review card, else the first such row in the built file. Such a row lives only
+// The set-aside row's fixture is the exhibit the builder set a course aside for as an industry certification:
+// MAPICA-AATA-1-001 while the file holds it that way, else the first such row in the built file. Such a row lives only
 // until a curator settles its title: a CER procedures run settled the worked case (run 44350607385, 2026-11-18), and
 // Sam's curation of 2026-11-18 settled the last of the kind, so the daily of 2026-11-19 built none (#3542 found the same
-// for tests/side_by_side_test.py). When today's file holds one, the card reads it, picked by rule, never written in by
-// hand (COBIx on #3520); when it holds none, the card reads the smallest such row, built here in the builder's shape
+// for tests/side_by_side_test.py). When today's file holds one, the test reads it, picked by rule, never written in by
+// hand (COBIx on #3520); when it holds none, the test reads the smallest such row, built here in the builder's shape
 // (kb/_build_side_by_side.py; tests/side_by_side_test.py runs that builder on a constructed exhibit of this kind).
 const SET_ASIDE = /^(.+) ([A-Z]{2,6} ?\d+[A-Z]?) \(([^()]+)\) was set aside: this exhibit is an industry certification, not credit by exam\.$/;
 const isCase = (r) => r && r.n === 1 && r.k === "cert-based" && SET_ASIDE.test(r.a || "");
@@ -48,7 +48,7 @@ if (REV_ID === BUILT) {
 }
 const RR = SBS.exhibits[REV_ID] || {};
 const RM = SET_ASIDE.exec(RR.a || "") || [];
-check("(0) the Review card has a set-aside exhibit (today's file's, or the one built here)", isCase(RR) && RM.length === 4,
+check("(0) there is a set-aside exhibit (today's file's, or the one built here)", isCase(RR) && RM.length === 4,
   String(REV_ID));
 const css = src.slice(src.indexOf('".exh-sbs {'), src.indexOf('"@media (prefers-reduced-motion: reduce) { .exh-wrap'));
 check("(5) the view's CSS names no raw hex color", css.length > 50 && !/#[0-9a-fA-F]{3,8}\b/.test(css), css.slice(0, 120));
@@ -64,7 +64,7 @@ const CREDREF = { _generated_at: "2026-11-17T03:09:28Z", unified_titles: [
 const ADOPT = { schema: 1, written_at: "2026-11-17T03:09:28Z", colleges: ["Rio Hondo College"], cip_sectors: {},
   credentials: { [CANON]: { a: {}, c: {},
     x: [["MAPCXI-ACAO-1-001", "ASE Certifications: A6 or T6, L3 + Residency Units", 3], ["MAPICI-ACAO-1-001", "ASE Certifications: A6 or T6, L3 + Residency Units", 3],
-        ["MAPCXS-B0BL-1-001", "BUS 018: Business Law", 4]], s: "47", p: 3 } } };
+        ["MAPCXS-B0BL-1-001", "BUS 018: Business Law", 4], [REV_ID, RR.l, 1]], s: "47", p: 3 } } };
 const AATA = RR.l;
 const REVIEW = { schema: 1, written_at: "2026-11-17T07:50:00Z", sources: { procedures_run: "2026-11-17T07:47:00Z" },
   tiles: { names: { n: 10, of: 12, waiting: 2 }, aligned: { n: 0, of: 2 }, saved_not_folded: 0 }, steps: {},
@@ -126,7 +126,7 @@ async function openIt(t, sel) {
     const before = t.calls.length;
     f = await openIt(t, "#exh-l-panel details.exh-sbs");
     const r = rows(f);
-    check("(2) ⭐ one row per MAP exhibit", r.length === 3, JSON.stringify(r));
+    check("(2) ⭐ one row per MAP exhibit", r.length === 4, JSON.stringify(r));
     const cx = r.find((x) => x[0] === "MAPCXI-ACAO-1-001"), ic = r.find((x) => x[0] === "MAPICI-ACAO-1-001"), bl = r.find((x) => x[0] === "MAPCXS-B0BL-1-001");
     check("(2) the local title as the college entered it, and the canonical title", ic && ic[1] === "ASE Certifications: A6 or T6, L3 + Residency Units" && ic[2] === CANON, JSON.stringify(ic));
     check("(2) ⭐ a certification's official source: the issuer's official names, with the issuer",
@@ -135,6 +135,8 @@ async function openIt(t, sel) {
     check("(2) ⭐ graded credit's official source: the official course, its id in parentheses",
       cx && cx[3] === "Official course: Introduction to Alternative Fuels & Hybrid and Electric Vehicle Technology (AUTO M10IS).", cx && cx[3]);
     check("(2) the CPL type from MAP's own record, with graded or cert-based", cx && cx[4] === "Credit By Exam, graded" && ic && ic[4] === "Industry Certification, cert-based", JSON.stringify([cx && cx[4], ic && ic[4]]));
+    const sa = r.find((x) => x[0] === REV_ID);
+    check("(3) ⭐ the missing official name and the set-aside course, in words", sa && sa[3] === "The official certification name is not on file. " + RR.a, sa && sa[3]);
     check("(2) ⭐ the CPL type from the exhibit id when MAP's type is not on the record",
       bl && bl[4] === "Credit by exam, graded (read from the exhibit id; MAP's type is not on the record)", bl && bl[4]);
     const link = f.querySelector("tbody a.exh-pn-id");
@@ -145,29 +147,6 @@ async function openIt(t, sel) {
     check("(5) th scope on every header", Array.from(f.querySelectorAll("th")).every((th) => th.getAttribute("scope") === "col"));
     check("(4) ⭐ opening it sends no POST, PATCH or DELETE", t.calls.slice(before).every((c) => c.method === "GET") && t.calls.every((c) => c.method === "GET"), JSON.stringify(t.calls.filter((c) => c.method !== "GET")));
     check("(1) its file is read once", sbsReads(t) === 1, String(sbsReads(t)));
-  }
-  // ── the Review card ──
-  {
-    const t = load("#exhibits/held");
-    await t.M.boot(); await settle();
-    let f = t.d.getElementById("exh-sbs");
-    // Sam, 2026-11-21: Side by side opens expanded on a Review card, so its file is read once as the card draws.
-    check("(1) ⭐ the Review card carries the side by side, expanded", !!f && f.open, f ? txt(f) : "none");
-    check("(1) its file is read once for the card", sbsReads(t) === 1, String(sbsReads(t)));
-    if (f) {
-      f = await openIt(t, "#exh-sbs");
-      const r = rows(f);
-      check("(2) one row per exhibit behind the card", r.length === 1 && r[0][0] === REV_ID, JSON.stringify(r));
-      const x = r[0] || [];
-      check("(2) the local title and the proposed canonical", x[1] === AATA && x[2] === RR.c, JSON.stringify(x));
-      check("(2) the header says the canonical is proposed", /Proposed canonical title/.test(txt(f.querySelector("thead"))));
-      check("(3) ⭐ the missing official name and the set-aside course, in words",
-        x[3] === "The official certification name is not on file. " + RR.a, x[3]);
-      check("(2) its CPL type read from the id", x[4] === RR.t + ", cert-based" + (RR.ts === "id" ? " (read from the exhibit id; MAP's type is not on the record)" : ""), x[4]);
-      check("(4) ⭐ opening it sends no POST, PATCH or DELETE", t.calls.every((c) => c.method === "GET"), JSON.stringify(t.calls.filter((c) => c.method !== "GET")));
-      check("(4) and it holds no control", f.querySelectorAll("button, input, select, textarea").length === 0);
-      check("(1) its file is read once", sbsReads(t) === 1, String(sbsReads(t)));
-    }
   }
   const failed = results.filter(function (r) { return !r[1]; });
   results.forEach(function (r) { console.log((r[1] ? "PASS " : "FAIL ") + r[0] + (r[1] || !r[2] ? "" : "\n     " + r[2])); });

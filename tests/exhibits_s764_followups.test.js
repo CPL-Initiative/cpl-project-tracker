@@ -165,17 +165,11 @@ function loadCommons(hash) {
 
 (async function () {
   // ── (1) one held list ──
-  const x = loadExhibits("#exhibits/held");
+  const x = loadExhibits("#exhibits/progress");
   await x.X.boot(); await settle();
   const held = x.X._heldTitles().map((h) => h.raw);
   check("(1) the held titles are the file's cards less the one saved since and the conflict", JSON.stringify(held) === JSON.stringify(OPEN), JSON.stringify(held));
   check("(1) the conflict stays open in its own list", x.X._state.data.held.some((h) => h.raw === "ADJU 232" && !x.X._state.done[h.raw]));
-  const box = x.d.getElementById("exh-held-list");
-  const items = box ? Array.from(box.querySelectorAll("ol > li")) : [];
-  check("(1) ⭐ the held view lists its titles by name", items.length === OPEN.length && OPEN.every((t, i) => txt(items[i]).indexOf(t) === 0),
-    items.map(txt).join(" | "));
-  check("(1) ⭐ its top line counts the list it draws", txt(x.d.getElementById("exh-held-h")) === "Name the " + OPEN.length + " held titles:", txt(x.d.getElementById("exh-held-h")));
-  check("(1) a title opens its card", !!(items[0] && items[0].querySelector("button.exh-w")));
   const spec = x.X._progressSpec();
   const att = spec.attention.items.filter((i) => /held for a curator/.test(i.words))[0];
   check("(1) ⭐ Progress's Needs attention counts the same list", att && att.n === OPEN.length, JSON.stringify(att));
