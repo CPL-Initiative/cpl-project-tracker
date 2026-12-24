@@ -22,8 +22,9 @@ generated data into private storage and holding the tree under a limit on every 
 
 ## Status
 
-- ⛔ **The tree is at 1,962 MB of its 2,000 MB limit (measured 2026-12-24).** It grew about 45 MB in the week to Dec 22, so
-  the limit is likely within a week, and past it the size guard fails **every** pull request. Free room first (Next 1).
+- ✅ **The tree is at 1,794 MB of its 2,000 MB limit (measured 2026-12-24, after the move).** It stood at 1,962 MB that
+  morning and had grown about 45 MB in the week before. 170 dated files (168 MB) went to the private bucket: #5398, then
+  `receipt-slim.yml` run 51645594991, each copy read back first, none left behind.
 - ✅ The size guard, the private bucket and the display path through it are live.
 - 🔨 The history rewrite is built and has Sam's go; it has never run.
 
@@ -45,6 +46,12 @@ generated data into private storage and holding the tree under a limit on every 
 - **A display receipt is never committed.** `step=display` stores it, files its index entry, and only then applies it.
 - **A file leaves the tree only after the bucket reads back the same bytes** (`tests/receipt_move_gate_test.py`).
 - **Row audit reports** leave daily (`kb/_row_audit_prune.py`); `latest.json` stays. `receipt-slim.yml` clears a backlog.
+- **Dated run output** leaves through `kb/_dated_output_prune.py`: the fold reports (`kb/unclassified_fold/<date>/report.json`)
+  every day, the newest 3 staying, and a regional crosswalk (`kb/regional_cpl_out/<run>/crosswalk.json`) on a
+  `receipt-slim.yml` run. `applied.json` and `retires.json` always stay. A fold report names reviewers, so it is never in
+  `PUBLIC_SAFE`.
+- **A *Fail when a file stayed* on `receipt-slim.yml`** means the bucket already holds other bytes under that name. That was
+  the 2026-12-22 failure: three row audit reports, fixed in S863.
 
 ## How a stored file comes back
 
@@ -102,12 +109,9 @@ Never run yet (read 2026-12-24).
 
 ## Next, in order
 
-1. **Free room under the limit now.** The largest folders: `kb/course_outcomes` 249 MB, `kb/program_requirements_college` 169,
-   `kb/reference` 100, `kb/regional_cpl_out` 93, `kb/unclassified_fold` 81, `prototype/funding_video` 78. Best
-   candidates, dated run output: `kb/unclassified_fold/<date>/` (214 files, about 1.2 MB more every day) and the older dated
-   runs in `kb/regional_cpl_out/`. Check what reads each (`kb/_build_commons_status.py`, `kb/_apply_left_map.py`,
-   `kb/_emit_regional_opps_data.py` and tests name them), keep the newest, and move the rest to the bucket as receipts went. `receipt-slim.yml` last ran
-   2026-12-22 and failed at *Fail when a file stayed*: read why. Never raise the limit instead.
+1. **Keep the room.** At about 45 MB a week the limit is four to five weeks off, longer now that the fold reports leave daily.
+   Measure again in January. The largest folders left: `kb/course_outcomes` 249 MB, `kb/program_requirements_college` 169,
+   `kb/reference` 100, `prototype/funding_video` 78. Never raise the limit instead.
 2. **The videos and the spreadsheet export out of the tree** (155 MB), which the rewrite needs. First a copy outside git for
    the Noncredit Summit film and the linked funding cuts, and new links in the Library records that point at a pinned commit.
    The pull request that does it lowers `TOTAL_CAP_MB` to 1,500, then 1,000.

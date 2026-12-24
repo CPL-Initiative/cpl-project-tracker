@@ -21,17 +21,15 @@ Short notes, saved while Sky 874 is still working. They follow
 
 ## Open
 
-1. **#5398, room in the repo:** moves 170 older generated files (168 MB) to the private bucket. High-risk, so once `test` is
-   green on its head it takes a "Ready for COBIx review on <head SHA>" comment and COBIx's No blockers. After it merges:
-   dispatch `receipt-slim.yml` with `mode=dry-run`, then `mode=apply`, clear of 06:17, 09:17 and 12:17 UTC by 30 minutes;
-   confirm 170 files left; then update `lanes/repo-size.md` and the row `p-repo-tree-near-2000mb-limit-s873`.
+1. **Room in the repo is done.** #5398 merged and its move ran: 170 files (168 MB) are in the private bucket, and the tree is
+   at 1,794 of 2,000 MB. Next is the history rewrite's first step, Next 2 in `lanes/repo-size.md`.
 2. **Misfiled courses 115 to 119 wait on Sam's answer.** Recommended: 115 ITIS M1272 to Electronics (also Electromechanical
    Technology); 116 MUSC M1360 stays Commercial Music (also Music); 117 ANTH M1002 stays Anthropology (also African American
    Studies); 118 BIOL M1234 to Health Care Ancillaries (also Health Information Technology); 119 CNSM M1027 to Industrial
    Maintenance (also Electromechanical Technology). Answers go in `kb/reference/misfile_rulings.json`, after #5389's 110 to
    114, with a `cpl_memory` row. Next is 120, INTD M1034 *Introduction to Textiles*.
-3. **Asked of Sam:** whether the student permissions are signed for all 38 public stories, and how `#commons/lists` looks to
-   him signed in.
+3. **Asked of Sam:** whether the student permissions are signed for all 38 public stories; how `#commons/lists` looks to him
+   signed in; and whether to swap the staff names in one project update (`item_updates` 53) for roles.
 4. **Memory sweep, sixth workstream:** take the next row of [`roadmap`](reference/roadmap.md) whose lane does not open with
    *This is the one note for this workstream*. Look first for sheet answers that were read and never written.
 5. The rest of the queue is in [`session_874_handoff`](session_874_handoff.md).
