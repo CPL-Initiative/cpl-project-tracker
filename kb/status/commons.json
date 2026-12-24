@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-24T10:46:29Z",
+ "written_at": "2026-12-24T15:12:18Z",
  "rows": [
   {
    "key": "requirements",
@@ -152,7 +152,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-24T06:22:16Z",
+    "at": "2026-12-24T15:11:47Z",
     "every_hours": 24
    },
    "facts": {
@@ -168,7 +168,7 @@
     "confirmed": 1569,
     "records": 3606,
     "records_stamped": 2798,
-    "saved_at": "2026-12-22T15:24:15Z",
+    "saved_at": "2026-12-24T15:11:47Z",
     "fold_at": "2026-12-24T06:22:16Z",
     "map_titles": 5914,
     "unclassified": 15,
@@ -2465,13 +2465,13 @@
    "procedures": [
     {
      "name": "classifier",
-     "placed": 1232,
+     "placed": 1236,
      "untouched": 1059,
      "kept": 3,
      "renamed": 48,
      "moved": 0,
      "by_procedure": 19,
-     "left": 103,
+     "left": 107,
      "looked": 51
     },
     {
@@ -2553,13 +2553,13 @@
     }
    ],
    "total": {
-    "placed": 1863,
+    "placed": 1867,
     "untouched": 1622,
     "kept": 24,
     "renamed": 87,
     "moved": 0,
     "by_procedure": 24,
-    "left": 106,
+    "left": 110,
     "looked": 111
    }
   },

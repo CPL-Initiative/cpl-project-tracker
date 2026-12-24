@@ -1,0 +1,130 @@
+{
+ "table": "kb_curation",
+ "mode": "save",
+ "at": "2026-12-24T15-11-47Z",
+ "run_id": "51611314955",
+ "ruling": "Open Asks Sheet 94 card 2 (Sam, 2026-10-18, 'save'): a result the classifier is sure of saves under its procedure, reversible by procedure",
+ "procedures_hash": "9e81e13014ba",
+ "cohorts": [
+  "cer-procedure-classifier@bot"
+ ],
+ "held_live": [],
+ "rows": [
+  {
+   "course_id": "_UNCLASSIFIED::REAL ES004-Real Estate Office Administration- Credit by Exam",
+   "field": "unified_title_assignment",
+   "value": "Real Estate Office Administration",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::REAL ES004-Real Estate Office Administration- Credit by Exam",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::REAL ES012-Escrow Practices - Credit by Exam",
+   "field": "unified_title_assignment",
+   "value": "Escrow Practices",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::REAL ES012-Escrow Practices - Credit by Exam",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::REAL ES013-Escrow Case Problems- Credit By Exam",
+   "field": "unified_title_assignment",
+   "value": "Escrow Case Problems",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::REAL ES013-Escrow Case Problems- Credit By Exam",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::REAL ES018-Real Estate Investments I - Credit By Exam",
+   "field": "unified_title_assignment",
+   "value": "Real Estate Investments 1",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::REAL ES018-Real Estate Investments I - Credit By Exam",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  }
+ ],
+ "result": "written",
+ "inserted": [
+  {
+   "course_id": "_UNCLASSIFIED::REAL ES004-Real Estate Office Administration- Credit by Exam",
+   "field": "unified_title_assignment",
+   "value": "Real Estate Office Administration",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::REAL ES004-Real Estate Office Administration- Credit by Exam",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::REAL ES012-Escrow Practices - Credit by Exam",
+   "field": "unified_title_assignment",
+   "value": "Escrow Practices",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::REAL ES012-Escrow Practices - Credit by Exam",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::REAL ES013-Escrow Case Problems- Credit By Exam",
+   "field": "unified_title_assignment",
+   "value": "Escrow Case Problems",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::REAL ES013-Escrow Case Problems- Credit By Exam",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::REAL ES018-Real Estate Investments I - Credit By Exam",
+   "field": "unified_title_assignment",
+   "value": "Real Estate Investments 1",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::REAL ES018-Real Estate Investments I - Credit By Exam",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  }
+ ],
+ "skipped_as_duplicate": []
+}
