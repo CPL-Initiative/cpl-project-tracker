@@ -888,3 +888,13 @@ Verbatim in [`commons_lessons_archive_2`](commons_lessons_archive_2.md), *Moved 
   source shows TBA; that must not turn `main` red.
 - **A tablist may own only tabs.** Once each list card held a second control, the cards became a plain list of buttons
   with `aria-current`.
+
+### Later the same day: the card boxes, and a red main
+- **A handle that repaints its own table loses the drag.** Each column handle held its drag on itself, and the first move
+  replaced it, so every drag stopped after a few pixels. The document now holds the drag, and a key press gives the focus
+  back to the new handle. jsdom passed the old code; a real browser showed it at once.
+- **A test that pins a date on a live row turns main red the day someone works the row.** Pin the first date or a later one
+  that carries its note (`tests/hunt_recheck.py`).
+- **When merges stop, read the merge workflow's own log first.** It said "main's JS tests are red" 40 minutes before
+  anyone looked, while three green pull requests sat waiting.
+- **A new helper under `tests/` needs its line in `tests/every_test_runs_test.py`.** Run that test before pushing one.
