@@ -1147,7 +1147,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 5259,
+     "line": 2736,
      "tabs": [
       "exhibits"
      ]
@@ -1854,7 +1854,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 196,
+     "line": 168,
      "tabs": [
       "exhibits"
      ]
@@ -2535,7 +2535,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 230,
+     "line": 185,
      "tabs": [
       "exhibits"
      ]
@@ -7154,16 +7154,6 @@
      "tabs": [
       "cpl-pathways"
      ]
-    },
-    {
-     "id": "module:exhibits.js",
-     "kind": "module",
-     "direction": "read",
-     "how": "global",
-     "line": 1483,
-     "tabs": [
-      "exhibits"
-     ]
     }
    ],
    "served": true,
@@ -7381,7 +7371,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 579
+     "line": 584
     },
     {
      "id": "script:kb/_course_outcomes_read.py",
@@ -7594,7 +7584,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 4448,
+     "line": 1950,
      "tabs": [
       "exhibits"
      ]
@@ -7926,7 +7916,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5251,
+     "line": 2728,
      "tabs": [
       "exhibits"
      ]
@@ -7992,7 +7982,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5785,
+     "line": 3262,
      "tabs": [
       "exhibits"
      ]
@@ -9002,7 +8992,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 98,
+     "line": 71,
      "tabs": [
       "exhibits"
      ]
@@ -10112,7 +10102,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 6107,
+     "line": 3584,
      "tabs": [
       "exhibits"
      ]
@@ -10454,7 +10444,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 140,
+     "line": 113,
      "tabs": [
       "exhibits"
      ]
@@ -14045,7 +14035,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 228,
+     "line": 183,
      "tabs": [
       "exhibits"
      ]
@@ -14092,7 +14082,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 229,
+     "line": 184,
      "tabs": [
       "exhibits"
      ]
@@ -18138,7 +18128,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4136,
+     "line": 1638,
      "tabs": [
       "exhibits"
      ]
@@ -18323,16 +18313,6 @@
   "file:kb/cred_rename_dryrun/alias_map.json": {
    "consumers": [
     {
-     "id": "module:exhibits.js",
-     "kind": "module",
-     "direction": "read",
-     "how": "literal",
-     "line": 1622,
-     "tabs": [
-      "exhibits"
-     ]
-    },
-    {
      "id": "workflow:cred-rename-apply.yml",
      "kind": "workflow",
      "direction": "read",
@@ -18358,7 +18338,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 135,
+     "line": 108,
      "tabs": [
       "exhibits"
      ]
@@ -20248,7 +20228,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5283,
+     "line": 2760,
      "tabs": [
       "exhibits"
      ]
@@ -20367,7 +20347,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 143,
+     "line": 116,
      "tabs": [
       "exhibits"
      ]
@@ -20442,7 +20422,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5279,
+     "line": 2756,
      "tabs": [
       "exhibits"
      ]
@@ -20545,7 +20525,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 147,
+     "line": 120,
      "tabs": [
       "exhibits"
      ]
@@ -20602,7 +20582,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4131,
+     "line": 1633,
      "tabs": [
       "exhibits"
      ]
@@ -20703,7 +20683,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 93,
+     "line": 67,
      "tabs": [
       "exhibits"
      ]
@@ -20887,7 +20867,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4636,
+     "line": 2138,
      "tabs": [
       "exhibits"
      ]
@@ -20903,7 +20883,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 204,
+     "line": 174,
      "tabs": [
       "exhibits"
      ]
@@ -20952,7 +20932,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 91,
+     "line": 66,
      "tabs": [
       "exhibits"
      ]
@@ -21030,16 +21010,6 @@
   "file:kb/exhibits_review_courses.json": {
    "consumers": [
     {
-     "id": "module:exhibits.js",
-     "kind": "module",
-     "direction": "read",
-     "how": "literal",
-     "line": 92,
-     "tabs": [
-      "exhibits"
-     ]
-    },
-    {
      "id": "script:kb/_build_exhibits_review.py",
      "kind": "script",
      "direction": "read",
@@ -21076,16 +21046,6 @@
   },
   "file:kb/exhibits_review_subjects.json": {
    "consumers": [
-    {
-     "id": "module:exhibits.js",
-     "kind": "module",
-     "direction": "read",
-     "how": "literal",
-     "line": 206,
-     "tabs": [
-      "exhibits"
-     ]
-    },
     {
      "id": "script:kb/_build_exhibits_review.py",
      "kind": "script",
@@ -21128,7 +21088,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 202,
+     "line": 172,
      "tabs": [
       "exhibits"
      ]
@@ -27570,7 +27530,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4666,
+     "line": 2168,
      "tabs": [
       "exhibits"
      ]
@@ -32836,7 +32796,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 284
+     "line": 289
     },
     {
      "id": "script:kb/_course_outcomes_read.py",
@@ -34385,16 +34345,6 @@
      "tabs": [
       "college-briefing",
       "cpl-pathways"
-     ]
-    },
-    {
-     "id": "module:exhibits.js",
-     "kind": "module",
-     "direction": "read",
-     "how": "literal",
-     "line": 2789,
-     "tabs": [
-      "exhibits"
      ]
     },
     {
@@ -43796,16 +43746,6 @@
      ]
     },
     {
-     "id": "module:exhibits.js",
-     "kind": "module",
-     "direction": "read",
-     "how": "literal",
-     "line": 2790,
-     "tabs": [
-      "exhibits"
-     ]
-    },
-    {
      "id": "script:excel_to_dashboard.py",
      "kind": "script",
      "direction": "read",
@@ -44725,7 +44665,7 @@
      "kind": "script",
      "direction": "call",
      "how": "literal",
-     "line": 50
+     "line": 55
     }
    ],
    "main_committers": []
@@ -45017,7 +44957,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 734,
+     "line": 563,
      "tabs": [
       "exhibits"
      ]
@@ -45047,7 +44987,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 620,
+     "line": 467,
      "tabs": [
       "exhibits"
      ]
@@ -58422,7 +58362,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 710,
+     "line": 539,
      "tabs": [
       "exhibits"
      ]
@@ -58437,7 +58377,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 733,
+     "line": 562,
      "tabs": [
       "exhibits"
      ]
@@ -73420,7 +73360,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 525,
+     "line": 389,
      "tabs": [
       "exhibits"
      ]
@@ -73430,7 +73370,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 868,
+     "line": 703,
      "tabs": [
       "exhibits"
      ]
