@@ -25,7 +25,7 @@ Cloudflare Worker (cpl-proxy.slee-548.workers.dev)
         ▼  GET /scrape?secret=...
 live_metrics.json
         │
-        ├── CPL_Initiative_Project_List_v3.xlsx (project data, budget, workplan)
+        ├── Supabase (projects, yearly goals, budget, personnel), with a daily snapshot in kb/ behind it
         ▼
 excel_to_dashboard.py (Python pipeline)
         │
@@ -49,7 +49,7 @@ scraping proved unreliable.
 |------|---------|
 | `cloudflare-worker-proxy.js` | Dual-purpose Cloudflare Worker: POST `/` for Claude API proxy (Custom Reports), GET `/scrape` for KPI scraping |
 | `excel_to_dashboard.py` | Main pipeline: reads Excel + live_metrics.json → generates HTML, JS, Word reports |
-| `CPL_Initiative_Project_List_v3.xlsx` | Master project data: projects, budget, personnel, workplan goals |
+| `CPL_Initiative_Project_List_v3.xlsx` | Frozen since May 2026 and being retired. It still supplies the older project notes, the March 2026 budget averages and a last fallback ([lane](lanes/excel-to-supabase.md)) |
 | `live_metrics.json` | Latest scraped KPI data |
 | `CPL_Dashboard.html` | Generated dashboard HTML |
 | `index.html` | Mirror of `CPL_Dashboard.html` served by GitHub Pages |
@@ -138,8 +138,10 @@ volume stay Advancing.
 
 ### 5. Python Pipeline (excel_to_dashboard.py)
 
-1. Reads `CPL_Initiative_Project_List_v3.xlsx` (projects, budget, workplan,
-   update log)
+1. Reads projects, yearly goals, budget and personnel from Supabase (a daily
+   snapshot in `kb/` stands behind each), and opens the frozen workbook for the
+   older project notes and the budget averages
+   ([lane](lanes/excel-to-supabase.md))
 2. Reads `live_metrics.json`
 3. Merges live metrics into headline KPIs (replaces static values, adds LIVE
    badges)

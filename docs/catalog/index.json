@@ -17516,11 +17516,12 @@
      "status": "internal",
      "tags": [
       "reference",
-      "roadmap-lane"
+      "roadmap-lane",
+      "excel-to-supabase"
      ],
      "title": "Excel\u2192Supabase Phase 2-4 \u2014 lane state",
      "type": null,
-     "updated": "2026-08-28"
+     "updated": "2026-12-24"
     },
     {
      "created": "2026-08-28",

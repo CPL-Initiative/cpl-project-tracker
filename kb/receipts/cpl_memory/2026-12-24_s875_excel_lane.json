@@ -1,0 +1,18 @@
+{
+ "what": "cpl_memory rows for the Excel retirement lane: two decisions and one known fault, insert-only.",
+ "written_at": "2026-12-24",
+ "actor": "Sky 875",
+ "row_count": 3,
+ "slugs": [
+  "d-excel-seed-jobs-retired-s875",
+  "d-excel-update-history-is-a-frozen-file-s875",
+  "p-project-cards-list-another-projects-notes-s875"
+ ],
+ "ids": [
+  "c67705b5-ac28-410e-9961-39144abce3c7",
+  "5686d986-b483-468e-8c95-b0034a46e2e8",
+  "2efa07f9-31e6-4e2b-a6c1-a27fbc1c2d22"
+ ],
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('d-excel-seed-jobs-retired-s875','d-excel-update-history-is-a-frozen-file-s875','p-project-cards-list-another-projects-notes-s875')); delete from public.cpl_memory where slug in ('d-excel-seed-jobs-retired-s875','d-excel-update-history-is-a-frozen-file-s875','p-project-cards-list-another-projects-notes-s875');",
+ "live_select": "2026-12-24: all three slugs returned with the ids above, status proposed; three create rows in cpl_memory_log"
+}
