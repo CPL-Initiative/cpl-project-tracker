@@ -15,7 +15,10 @@ related:
 
 # Governance & team enablement — lessons
 
-Workstream scratchpad. Append a dated section per checkpoint.
+> **Closed 2026-12-24 (Sky 874).** History. What is still true is in the one note for this workstream,
+> [`lanes/governance-team-enablement.md`](reference/lanes/governance-team-enablement.md). Add nothing here.
+
+Workstream scratchpad.
 
 ---
 
