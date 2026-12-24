@@ -122,7 +122,7 @@
       canonical: "A catalog, with names as each issuer publishes them.",
       source: "kb/it_ai_credential_catalog.json",
       where: "kb/it_ai_credential_catalog.json",
-      caption: "Industry credentials from the credential catalog. Issuer skill text is shown only when the catalog or library/adopt/credential_skills.json stores it. The ASE automotive certifications colleges use in MAP are listed too; open one to see which colleges list credit for it, which likely match, and how to ask. So are the credentials learning partners teach; open one to see the programs.",
+      caption: "Industry credentials, the ASE tests colleges use in MAP, and what learning partners teach. Open one to see its skills, the colleges that give credit for it, or the programs that teach it.",
       relies: "Matching a credential's skills to courses, linking credentials to MAP exhibits, the articulations CPL Pathways suggests a college adopt, and lining credentials up with workforce certifications."
     },
     programs: {
@@ -2137,15 +2137,15 @@
       ".ccl-prog{height:38px;margin:2px 10px 0;font-size:13px;line-height:24px;color:var(--cmn-ink-2);white-space:nowrap;}",
       ".ccl-prog i{display:block;height:3px;margin-top:8px;border-radius:2px;background:color-mix(in srgb,var(--seal-blue-text) 16%,transparent);}",
       ".ccl-prog b{display:block;height:3px;border-radius:2px;background:var(--seal-blue-text);}",
-      ".ccl-open{position:absolute;right:9px;top:39px;width:28px;height:24px;padding:0;border:0;background:none;cursor:pointer;}",
-      ".ccl-open::before{content:'';position:absolute;right:8px;top:6px;width:7px;height:7px;border:solid var(--cmn-muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .15s;}",
+      ".ccl-open{position:absolute;right:9px;top:44px;width:28px;height:24px;padding:0;border:0;background:none;cursor:pointer;}",
+      ".ccl-open::before{content:'';position:absolute;right:8px;top:7px;width:7px;height:7px;border:solid var(--cmn-muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .15s;}",
       ".ccl-open:hover::before{border-color:var(--seal-blue-text);}",
       ".ccl-open[aria-expanded=true]::before{transform:translateY(4px) rotate(225deg);}",
       ".ccl-keys{padding:8px 10px 4px;}.ccl-kn{font-size:13px;line-height:18px;}.ccl-kn:has(a){grid-template-columns:52px minmax(0,1fr);}",
       ".ccl-panel-top h3{font-size:24px;}",
       ".ccl-scroller{border:0;border-radius:0;}.ccl-table{font-size:13px;}.ccl-table td{padding:5px 12px;}.ccl-table th{background:var(--cmn-surface);border-bottom:2px solid var(--seal-blue-text);padding:8px 12px;}",
       ".ccl-side-h{background:none;font-size:18px;padding:12px 16px 8px;border:0;}",
-      "@media (max-width:900px){.ccl{padding:0 14px 24px;}.ccl-head{margin:0 -14px;padding:22px 16px 86px;}.ccl .ccl-head h2{font-size:32px;}.ccl-lc{padding:10px 2px;}.ccl-prog{font-size:12px;white-space:normal;height:auto;min-height:38px;padding-right:22px;line-height:16px;}.ccl-prog i{margin-right:-22px;}}",
+      "@media (max-width:900px){.ccl{padding:0 14px 24px;}.ccl-head{margin:0 -14px;padding:22px 16px 86px;}.ccl .ccl-head h2{font-size:32px;}.ccl-lc{padding:10px 2px;}.ccl-prog{font-size:12px;white-space:normal;height:auto;min-height:38px;padding-right:22px;line-height:16px;}.ccl-prog i{margin-right:-22px;}.ccl-open{top:37px;}}",
       "@media (prefers-reduced-motion:reduce){.ccl-open::before{transition:none;}}",
       "@media (max-width:900px){.ccl-frame{flex-direction:column-reverse;align-items:stretch;}.ccl-frame>.ccl-sidegrip{display:none;}.ccl-frame>.ccl-side{margin:0 0 12px;}.ccl-main{flex:none;}.ccl-split{flex-wrap:wrap;}.ccl-side{position:static;flex:1 1 100% !important;width:100% !important;max-width:none;}.ccl-scroller{min-width:0;flex:1 1 100%;}}",
       "@media (prefers-reduced-motion:reduce){.ccl-side,.ccl-scroller{scroll-behavior:auto;}}"
@@ -2751,7 +2751,6 @@
       else { paint(); refocus(); }
     });
     tools.appendChild(find);
-    if (!meta.readOnly) tools.appendChild(el("span", { text: "Show " }));
     function statusBtn(id, label, n) {
       var b = el("button", { type: "button", class: "ccl-word", "aria-pressed": state.statusFilter === id ? "true" : "false", text: label + " (" + fmt(n) + ")" });
       b.addEventListener("click", function () { state.statusFilter = id; state.visible = PAGE; paint(); });
