@@ -21,13 +21,12 @@
   "split": 92
  },
  "on_the_bar": 166,
- "outlines_not_in_pairs": 3,
- "mids_with_outlines_not_in_pairs": 3,
+ "outlines_not_in_pairs": 2,
+ "mids_with_outlines_not_in_pairs": 2,
  "ready_with_outlines_not_in_pairs": 0,
  "needs_text_bar_only_with_unpaired": 0,
  "not_in_pairs_by_mid": {
   "BIOL M1122": 1,
-  "COSM M1003": 1,
   "PHSC M1040": 1
  },
  "split_pending": [],
