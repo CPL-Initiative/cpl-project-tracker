@@ -17,6 +17,7 @@ const results = [];
 function check(n, c, why) { results.push([n, !!c, why]); }
 const txt = (e) => ((e && e.textContent) || "").replace(/\s+/g, " ").trim();
 const SRC = ["team_phrase.js", "commons_canonical_lists.js"].map((f) => fs.readFileSync(f, "utf8"));
+const INTEG = JSON.parse(fs.readFileSync("kb/status/cdc_integrations.json", "utf8"));
 const REAL = JSON.parse(fs.readFileSync("kb/status/priority_items.json", "utf8"));
 const KEY = "cplCommons.listsLayout.v1";
 
@@ -37,7 +38,7 @@ function mount(store, prio) {
   const w = dom.window;
   store.cpl_team_pass = "phrase";
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
-  const files = { "kb/status/priority_items.json": prio, "kb/status/canonical_lists_registry.json": {},
+  const files = { "kb/status/priority_items.json": prio, "kb/status/cdc_integrations.json": INTEG, "kb/status/canonical_lists_registry.json": {},
     "kb/discipline_canonical_subj4.json": { disciplines: { Biology: { canonical_subj4: "BIOL" }, Chemistry: { canonical_subj4: "CHEM" } } } };
   w.fetch = (url) => {
     const p = String(url).replace(/^https?:\/\/[^/]+/, "").replace(/^\//, "").split("?")[0], j = files[p];
@@ -79,10 +80,10 @@ async function settle() { for (let i = 0; i < 40; i++) await new Promise((r) => 
   check("(A) five first, then Show all", ids().length === 5 && !!$("#ccl-ai-all"));
   click("#ccl-ai-all");
   check("(A) the Priority List's order leads", ids().slice(0, 5).join() === "confirm,skills,exhibit,catalogdata,signin");
-  check("(A) then only numbers no open job covers, and none at zero", ids().slice(5).join("|") === "exhibits:exhibit titles to completion|exhibits:credential with no common subject|credentials:credentials with no college giving credit yet|programs:programs still to collect", ids().slice(5).join("|"));
+  check("(A) then only numbers no open job covers, and none at zero", ids().slice(5).join("|") === "programs:programs still to collect|exhibits:exhibit titles to completion|exhibits:credential with no common subject|credentials:credentials with no college giving credit yet|connections:connections not live yet", ids().slice(5).join("|"));
   check("(A) a job says what it holds up and what it affects", /It holds up stage 2 \(Subjects\) and the stages after it\. It affects about 1,200 courses\./.test(txt($('[data-ai="confirm"]'))));
   pick("#ccl-ai-pillar", "Connect");
-  check("(A) Connect alone", ids().length === 2 && $$("#ccl-ai-list .ccl-src").every((e) => /^Connect/.test(txt(e))));
+  check("(A) Connect alone", ids().length === 3 && $$("#ccl-ai-list .ccl-src").every((e) => /^Connect/.test(txt(e))));
   pick("#ccl-ai-pillar", ""); pick("#ccl-ai-scope", "subjects");
   check("(A) one list alone", ids().join() === "confirm");
   click("#ccl-ai-copy");
@@ -111,7 +112,7 @@ async function settle() { for (let i = 0; i < 40; i++) await new Promise((r) => 
   click('[data-arr="exhibits:top"]');
   check("(R) Top moves the list first, says so and keeps the focus on its row", order(x)[0] === "exhibits" && /Exhibits is now 1 of 15/.test(txt($("#ccl-arr-said"))) && /^exhibits:/.test(d.activeElement.getAttribute("data-arr")));
   click('[data-arr="subjects:down"]'); click('[data-arr="ppm:hide"]');
-  check("(R) Down and Hide", order(x).slice(0, 3).join() === "exhibits,courses,subjects" && !order(x).includes("ppm") && /1 list hidden: PPM/.test(txt($(".ccl-hid"))));
+  check("(R) Down and Hide", order(x).slice(0, 3).join() === "exhibits,programs,courses" && order(x)[3] === "subjects" && !order(x).includes("ppm") && /1 list hidden: PPM/.test(txt($(".ccl-hid"))));
   const y = mount(store, FIX); await y.go();
   check("(R) it lasts across a visit, and the address with no list opens the first", order(y).join() === order(x).join() && y.$("#ccl-tab-exhibits").getAttribute("aria-current") === "true" && !!y.$("#ccl-keys-exhibits"));
   await y.go("ppm");
@@ -119,7 +120,7 @@ async function settle() { for (let i = 0; i < 40; i++) await new Promise((r) => 
   y.click(".ccl-hid button");
   check("(R) Show all lists", order(y).length === 15);
   y.click("#ccl-arrange"); y.L.TABS.slice(1).forEach((k) => y.click('[data-arr="' + k + ':hide"]'));
-  check("(R) the last list shown cannot be hidden", order(y).length === 1 && y.$('[data-arr="subjects:hide"]').hasAttribute("disabled"));
+  check("(R) the last list shown cannot be hidden", order(y).length === 1 && y.$('[data-arr="programs:hide"]').hasAttribute("disabled"));
   y.click("#ccl-arr-reset"); y.click('[data-keys="exhibits"]'); y.click('[data-keys="ppm"]');
   check("(R) the standard arrangement clears what was saved", order(y).join() === y.L.TABS.join() && !(KEY in store));
   const z = mount({ [KEY]: '{"order":"x","hidden":["nope"],"open":7}' }, null); await z.go();
@@ -140,6 +141,20 @@ async function settle() { for (let i = 0; i < 40; i++) await new Promise((r) => 
   check("(B) a drag holds through every repaint and ends on release", at() === 260, at());
   w.$('[data-grip="sum1"]').dispatchEvent(new W.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
   check("(B) an arrow key resizes and keeps the focus on the handle", at() === 236 && D.activeElement === w.$('[data-grip="sum1"]'), at());
+  const css = Array.from(D.querySelectorAll("style")).map((n) => n.textContent).join("\n");
+  check("(C) Programs comes before Subjects, Exhibits before Credit Recs, and Connections is a card", w.L.TABS.slice(0, 6).join() === "programs,subjects,courses,exhibits,crs,credentials" && w.L.TABS.includes("connections") && w.L.TABS.length === 15);
+  check("(C) numbers are not bold", /\.ccl-kn-n\{[^}]*font-weight:400/.test(css) && /\.ccl-pill\{[^}]*font-weight:400/.test(css));
+  check("(C) links show no underline at rest, and one under the pointer or on focus", /:not\(:hover\):not\(:focus-visible\),#tab-commons[^{]*\{text-decoration:none;\}/.test(css));
+  await w.go("offerings");
+  check("(C) learning partner offerings opens inside Credentials: no card of its own, its address stands", !w.$("#ccl-tab-offerings") && w.$("#ccl-tab-credentials").getAttribute("aria-current") === "true" && w.$('[data-part="offerings"]').getAttribute("aria-pressed") === "true" && w.L.address() === "commons/lists/offerings");
+  w.click('[data-part="credentials"]');
+  check("(C) and its switch goes back to Credentials", w.L.address() === "commons/lists/credentials" && w.$('[data-part="credentials"]').getAttribute("aria-pressed") === "true");
+  await w.go("connections");
+  const REG = INTEG.integrations;
+  const waits = REG.filter((r) => r.status !== "live" && r.status !== "not needed").length;
+  check("(C) Connections lists every connection on file, with where each stands", w.$$(".ccl-table tbody tr").length === REG.length && w.$$(".ccl-table tbody tr").every((t) => /^(Live|In progress|Proposed|Not started|Not needed)$/.test(txt(t.children[1]))), w.$$(".ccl-table tbody tr").length);
+  check("(C) its key number counts the ones not live yet", w.L.keyNumbers("connections")[0].n === waits);
+  check("(C) and shows no file path from the record", !/kb\/|\.py|\.yml/.test(txt(w.$(".ccl-side"))));
   check("(B) the page adds no second way back", !w.$(".ccl-back"));
 
   /* a failed read */
