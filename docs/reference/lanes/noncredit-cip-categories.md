@@ -1,8 +1,8 @@
 ---
 title: "Noncredit CIP categories — lane state"
 created: 2026-08-28
-updated: 2026-08-28
-tags: [reference, roadmap-lane]
+updated: 2026-12-24
+tags: [reference, roadmap-lane, noncredit-cip]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
 related:
@@ -11,16 +11,43 @@ related:
 
 # Noncredit CIP categories
 
-> **Relocated verbatim from `CLAUDE.md` §11 on 2026-08-28** (Session 206, the
-> consolidation). This is **always-current lane state, not an archive** —
-> update it at every checkpoint that moves this lane, exactly as you used to
-> update the §11 cell. `CLAUDE.md` keeps the one-line pointer; the detail is
-> here.
+**This is the one note for this workstream.** Add to it here: change a line that is no longer true, and do not open a new
+section for a session. **What the lane is:** which of the Chancellor's Office's ten noncredit categories a program belongs to, and what
+that means for CDCP eligibility and funding.
 
-**What this lane is:** Which of the CO's ten noncredit CIP categories a program belongs to — and what that means for CDCP eligibility and funding.
+**The authority on scope and numbers** is [`noncredit_cip_category_scope`](../../noncredit_cip_category_scope.md); its counts are
+August's and were not taken again for this note. **History, closed:** [`cip_crosswalk_lessons`](../../cip_crosswalk_lessons.md), and
+this lane as it stood before the sweep, in [`roadmap_archive_11`](../../roadmap_archive_11.md).
 
 ## Status
 
-🔨 **SCOPED + PARTLY BUILT; a blanket rule shipped and was reverted** (SkyCode, #1191 · #1192→**#1194** · #1198 · #1199). Read [`docs/noncredit_cip_category_scope.md`](docs/noncredit_cip_category_scope.md) before touching this — it is the authority and the numbers live there. ⚠️ **#1192 shipped "all noncredit programs → `32.0111`" and was live ~20 minutes.** Jenni clarified: **Short-Term Vocational ONLY** — ESL, Job Prep and some Basic Skills are CDCP-eligible on *other* codes, the rest of noncredit is leisure. The blanket rule was wrong for the **majority** of 3,187 programs. ⭐ **THE TOP IS NOT LOAD-BEARING.** Short-Term Vocational is `32.0111` **plus a secondary credit CIP** aligning with the subject, so the **1,796** programs on a "wrong" credit CIP are not errors — that code IS the secondary — and **1,789 of 1,796 (99.6%)** already sit inside their own TOP's crosswalk. A TOP-correction project was unnecessary. ⚠️ **TOP cannot decide the category even when correct**: only **28.8%** of programs are claimed by one category (Short-Term Vocational and Workforce Preparation are both "any vocational code" → **1,928 undecidable**); it blocks compliance for **17 programs / 13 colleges**; peer consensus repairs **38 of 3,187**. **Ladder:** 997 read to one category from their noncredit CIP · 76 off-list · 1,796 hold the secondary · 247 no CIP · 71 retired. Secondary CIP categories: CTE 1,327 · Both 177 · Non-CTE 292. ⚠️ **CTE IS FUNDING-BEARING** (CTE noncredit qualifies, non-CTE does not) → **category confirmed BEFORE CTE concluded**; the *"noncredit TOP must start with 49"* flag is **deliberately unshipped** (1,970 would flag, **1,601 of them `GOAL = CTE`**, and moving them off an asterisked TOP can strip the marker). ⚠️ **A relayed code table had its Basic Skills labels shifted by one, silently** — caught only by checking **all seven pairs** against the CO's certified catalog; the validator now runs on every rebuild. **Guards that survived the revert:** computed **never stored**; a proposal says `proposed · COCI has X`, never *"changed from"* (which claims a human decision); a proposed code must appear in the row's own option list. **BLOCKED ON JENNI:** the Basic Skills pairing (alone unblocks build phases 1–3) · `32.0199` (60) and `35.0101` (16) in use but off her list · is the 2026-07-15 crosswalk cut the locked one · is the secondary CIP becoming a COCI field · **can non-CDCP categories be CTE at all** (~1,300). Where a confirmed category is saved: **answered** (Sam, [Open Asks Sheet 169](https://claude.ai/artifact/42Wrb1UqxNE6tX3okfu1Re) card 2, 2026-11-07: *"table"*). Designed through Governance (DR-33; S603): `kb/migrations/2026-11-07_nc_cip_category_decisions.sql`, reviewer-signed writes with who and when from the sign-in, a history trigger, no anon read; held until the picker (phase 3) is its first writer. Design: the scope doc §8. Story: [`docs/cip_crosswalk_lessons.md`](docs/cip_crosswalk_lessons.md); durable [`methodology-the-record-may-already-hold-a-better-signal…`](docs/kb-notes/methodology-the-record-may-already-hold-a-better-signal-than-the-field-you-are-repairing.md).
+- 🔨 **Scoped, not built.** None of the five build phases has its file on `main`. What shipped in August was a blanket rule, live for about
+  20 minutes and taken back (#1192, #1194).
+- ✅ **Where a confirmed category is saved is settled:** its own table (Sam, Sheet 169, 2026-11-07). The migration is written and held in
+  `kb/migrations/2026-11-07_nc_cip_category_decisions.sql` until the picker is ready to write to it.
+- ⏳ **It waits on Jenni** for the Basic Skills codes, below.
 
-**NEXT:** the build order in [`docs/noncredit_cip_category_scope.md`](docs/noncredit_cip_category_scope.md) §7. Phases 1 to 3 wait only on Jenni's Q1 (the Basic Skills shift), and phase 3 applies the held category-table migration in the same PR; phases 4 and 5 wait on her Q4 and Q5. Read the scope doc for which phases shipped before building. (S602, 2026-11-07, COBIx #2891.)
+## Decided
+
+- **`32.0111` is for Short-Term Vocational only** (Jenni). ESL, job preparation and some Basic Skills are eligible on other codes.
+- **A credit CIP on a Short-Term Vocational program is not an error.** It is the second code, naming the subject. August found 1,789 of
+  1,796 already agree with the program's own TOP, so no TOP clean-up is needed.
+- **The category is confirmed before CTE is.** CTE decides funding.
+- **The final September 2026 CIP Taxonomy is the CTE authority** (2026-11-28), ahead of the July file. For the CTE re-mint, a code marked
+  *Both* counts as CTE only on a vocational TOP (Sam, 2026-11-29); ask before applying that here.
+- **A proposal says *proposed · COCI has X*,** never *changed from*, which claims a person decided. It is computed, never stored.
+
+## What we learned
+
+- **TOP cannot decide the category,** even when it is right: in August it pointed to one category for 28.8% of programs.
+- **Check every pair of a table passed along by hand.** One arrived with its Basic Skills labels shifted by one row.
+- **The record may already hold the better signal**
+  ([note](../../kb-notes/methodology-the-record-may-already-hold-a-better-signal-than-the-field-you-are-repairing.md)).
+
+## Next
+
+1. **Ask Jenni for the Basic Skills codes and labels.** That answer alone opens phases 1 to 3: the categories as data, the count by
+   category, and the picker, whose pull request also applies the held migration.
+2. **Then ask her three more:** are `32.0199` and `35.0101`, in use and off her list, allowed; will the second CIP become a COCI field;
+   and can a category that is not CDCP be CTE. Phases 4 and 5 wait on the last two.
+3. **Do not ship the rule *a noncredit TOP must start with 49*.** It would flag 1,601 programs whose goal is CTE.
