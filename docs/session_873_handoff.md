@@ -383,3 +383,50 @@ Mode: single (3 programs ready, 0 rotation captures, 0 outline runs left tonight
 Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$6 (an estimate from about 150k
 tokens of context, not measured) + $0; 11:12-11:40 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs
 merged: 0. Waiting on COBIx: none. Hunt rows added: 0 (3 closed, 14 rechecked).
+
+**The 12:12Z firing (S872n, one session, no worker agents).** No pull request was open at the start (#5382 merged at
+11:31Z) and no run of a session was in flight. The lock was taken as `S872n 2026-12-24T12:12Z`. Not the night's first
+firing, so no dashboard dispatch; the night's one full read and one preparation run were used at 06:12Z. This firing
+took the ten oldest hunt rows past their date, as the 11:12Z firing's item 4 names.
+
+- **Hunt rows past their date: 125 of 221 at the start, 115 at the end.** Ten rechecked, each with what was read
+  (about 12:17Z), through `kb/hunt_rows.py`; none closed.
+- **`hunt-courses-rule-w-wrong-accept` (to Dec 31):** the held-out calibration now reads 300 decided cards and rule W
+  makes 2 wrong auto-accepts beside 9 right (1 in 3 on 149 cards on Dec 5). W and D stay in `HELD_RULES`;
+  `tests/ccr_confidence_rules_test.py` 54 of 54. The second wrong card was not named.
+- **`hunt-crs-ace-military-guide` (to Dec 31): the permission is now readable, and it is a no.** ACE's robots.txt and
+  Terms of Use both answer HTTP 200 with text. The terms bar "any robot, spider, scraper, or other automated means"
+  without ACE's express written permission. Reading the guide needs that permission, a person's ask.
+  `militaryguide.acenet.edu` is outside this session's network and was not read. Nothing was scraped.
+- **`hunt-programs-i1read-pins-not-tried-s773n` (to Dec 27):** the pull request it names landed as #4817 (Dec 15,
+  `ncl_take_pins`). How many of its 146 programs hold a record since: outcome not recorded.
+- **`hunt-programs-unlanded-item1-paid-read` (to Dec 28):** College of the Desert is still not started; its catalog
+  host is outside this session's network, so an Actions runner is the next route. Twenty `claude/s768n-item1-*`
+  branches stand on the remote: outcome not recorded for each.
+- **`hunt-courses-rccd-renamed-subject-codes` (to Dec 28):** 137 courses left (Norco 24, Moreno Valley 36, Riverside
+  City 77; the queue's live count of 09:25Z), the figure the row was filed with.
+- **`hunt-programs-a`, `-a2`, `-b`, `-d` (to Dec 31): unchanged on main.** `-g` partly moved: the collection lane
+  holds four colleges, and `HELD_S681` still names 12 with no date or owner.
+- **Steps 5 to 9** (live read about 12:16Z): the same six Library records read `requested` (newest Dec 16); no rule
+  request since Nov 19 and no re-analysis request since Dec 15. Step 10 ran at 10:12Z.
+
+**Hunt rows.** Added 0, closed 0, rechecked 10.
+
+`cpl_memory` rows: `f-ace-terms-bar-automated-access-s872n`, `m-hunt-rows-ten-oldest-rechecked-s872n` (undo: delete
+the two slugs). The docs lint ran.
+
+**For the next firing.** 1. City College of San Francisco's new-only reread (91 courses) as the next night's full
+read; compare its blocks with the live table before the load. 2. Thursday's rotation, 06:12Z Dec 25. 3. Step 10 for
+Dec 25 UTC. 4. Hunt rows oldest first: `hunt-subjects-1` and `-2` are Sam's to rule (Dec 4), then
+`hunt-signin-magic-link-template` (a person's paste), then the rows dated Dec 9 and 10 that this firing did not reach.
+
+**Open at the end:** the pull request that carries this section (hunt rows and this section; low-risk, it merges on
+a passing `test`).
+
+**Let go:** no PR subscription, check-in or artifact watch was made. No vault note (a night firing writes none).
+The queue lock is released.
+
+Mode: single (3 programs ready, 0 rotation captures, 0 outline runs left tonight, 125 hunt rows past their date).
+Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$5 (an estimate from about 150k
+tokens of context, not measured) + $0; 12:12-12:25 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs
+merged: 0. Waiting on COBIx: none. Hunt rows added: 0 (10 rechecked).
