@@ -45,22 +45,12 @@ Spend: not available.
 ## Where things stand (17:20Z, Dec 24; Sky 873 still working)
 - **Merged:** #5391 (main's repair), #5390 (Rule 9a), #5388, #5387, and **#5392** (the look of `#commons/lists` Sam signed
   off on, and learning partners inside Credentials).
-- **The debut look, WAITING ON SAM.** Sam, 2026-12-24: *"do a round of playful experiments to see if through several mock
-  rounds you can improve upon yourself and give me a world class visual to be proud of when I debut to the CO team"*. Four
-  rounds were drawn on the real page and the pick was sent; Sam was asked whether to build it. **Do not build it before a
-  yes.** The pick: a `--seal-blue` masthead behind the title (Playfair 38px, white; one line under it, *The shared names
-  behind credit for prior learning, one list for each.*); AI Assist in `--cmn-gold`, the only gold; the fifteen cards joined
-  as one white sheet with 1px `--cmn-line` rules, 8px corners and a soft shadow, rising out of the masthead; on each card,
-  right of Numbers, a percent with its word, and a 3px line under both that stays put when the card opens; the selected card
-  `--cmn-head-bg` with a 1.5px `--seal-blue-text` edge; a borderless table with a 2px rule under its headings, one short
-  sentence above it, no "Show" label. The percents come from `kb/status/priority_items.json`: programs_collected, cards_ready,
-  titles_filed, cr_pairs_matched, credentials_with_credit, slo_courses (Course SLOs), industry_skills, integrations_live;
-  the other seven lists show none. Several measure a different set from the count beside them (credentials: 3,183 on the
-  CPL list, not 7,640), so word them plainly. Dropped: a flat white sheet, and cards that fill with color.
-- **Memory sweep, begun on `claude/memory-sweep-stories-s873`:** My CPL Stories first. Read so far, nothing folded: the lane
-  (14.7 KB, a log more than a current truth), `my_cpl_stories_lessons` (S803 to S848), `library_lessons` lines 852 to 890
-  (S800 to S802). The `cpl_memory` rows for it are mostly Sam's verified rulings, which stay.
-- **Owed:** a `cpl_memory` row for Sam's *"Seems we should integrate all these in credentials. I like this view though."*
+- **The debut look: Sam said yes; it is #5393** (percents on their own line, a muted arrow for the word Numbers, the line under
+  the title cut to *The shared names behind credit for prior learning.*). It merges when its tests pass. **NEXT:** Sam's look
+  at the live page, signed in; four lists showed "?" for their count in a session, which cannot reach the live data.
+- **Memory sweep, one workstream per pull request.** Done: **My CPL Stories** (lane = the one note; the lessons doc closed
+  with a banner; the old lane verbatim in `roadmap_archive_11`; answered or replaced `cpl_memory` rows marked superseded).
+  Use the same shape for the next: Noncredit, then the rest of the table in item 2.
 
 ## What shipped
 - **#5387, open, low-risk:** the three tools above on `#commons/lists`. State: [`commons`](reference/lanes/commons.md),
@@ -68,9 +58,9 @@ Spend: not available.
 - **Merged overnight:** #5364, #5372, #5374, #5375. Item 11 of the retirement plan is done.
 
 ## Next, in order
-1. **The debut look,** once Sam says yes (above), on its own pull request. Then ask how the links with no underline read on
-   the live page. Sam's to pick, not taken: hiding Status when every row says Curated; a tidier toolbar; 15 number links
-   still open older pages, the only ones that hold those items.
+1. **After #5393 merges,** ask Sam how the links with no underline read on the live page. Sam's to pick, not taken: hiding
+   Status when every row says Curated; a tidier toolbar; 15 number links still open older pages, the only ones that hold
+   those items.
 2. **Memory consolidation, Phase 2.** Not started. Sam's message, in short: one canonical Master Note per active
    workstream that later sessions append to, folding overlapping `docs/reference/lanes/` files, `docs/*_lessons.md`
    and duplicate `proposed` rows in `cpl_memory`. Each lane file stays current truth, not a log. Leave session

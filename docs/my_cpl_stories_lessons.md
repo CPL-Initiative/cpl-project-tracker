@@ -22,6 +22,9 @@ related:
 
 # My CPL Stories — Decisions & Lessons
 
+> **Closed history (S873, 2026-12-24).** What still holds was folded into the workstream's one note,
+> [`lanes/my-cpl-stories.md`](reference/lanes/my-cpl-stories.md). Add new lessons there, not here.
+
 The lane's state is [`lanes/my-cpl-stories.md`](reference/lanes/my-cpl-stories.md). The S800 to S802 record (the mock,
 the table, the seed, the manager v2) is in [`library_lessons`](library_lessons.md), *S800* to *S802*; this doc carries
 the workstream from S803 on.
