@@ -1,8 +1,8 @@
 ---
 title: "CPL clean-up worklist — lane state"
 created: 2026-08-28
-updated: 2026-08-28
-tags: [reference, roadmap-lane]
+updated: 2026-12-24
+tags: [reference, roadmap-lane, cleanup-worklist]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
 related:
@@ -11,14 +11,54 @@ related:
 
 # CPL clean-up worklist
 
-> **Relocated verbatim from `CLAUDE.md` §11 on 2026-08-28** (Session 206, the
-> consolidation). This is **always-current lane state, not an archive** —
-> update it at every checkpoint that moves this lane, exactly as you used to
-> update the §11 cell. `CLAUDE.md` keeps the one-line pointer; the detail is
-> here.
+**This is the one note for this workstream.** Add to it here: change a line that is no longer true, and do not open a new
+section for a session. **What the lane is:** what to fix in the CPL data in MAP, in what order, and who fixes it. It is built for the
+Customer Success team.
 
-**What this lane is:** What to fix in the CPL data, in what order, and who fixes it.
+**Kept elsewhere:** the method and the rules for each class are in [`map_cleanup_worklist`](../../map_cleanup_worklist.md), whose
+counts are August's; the student records behind it are the [student detail lane](disposition-grain-student-detail.md)'s.
+**History, closed:** this lane as it stood before the sweep, in [`roadmap_archive_11`](../../roadmap_archive_11.md).
 
 ## Status
 
-✅ **LIVE — `map_cleanup_worklist`**, a TABLE rebuilt inside the nightly promotion. Authority: [`docs/map_cleanup_worklist.md`](docs/map_cleanup_worklist.md) — **read it before acting; the numbers live there.** ⭐ **BUILT FOR THE CUSTOMER SUCCESS TEAM** (Natalie Powell lead, Chelsea Mirada, Ally Barker); carries the **college contact for that class of work**. ⚠️ **THEY NEED THE TEAM PHRASE, NOT REVIEWER ACCESS** — reviewer is all-or-nothing and also reaches `map_student_credit` (student grain), `kb_curation`, `gr_*` and **`team_access` itself**. ⭐ **The gate dropped by MATERIALISING, not by weakening**; **`G9` refuses to finish the promotion if the rebuilt table loses it.** ⚠️ **No k-anonymity — internal tool, NEVER public.** ⚠️ **12 colleges have work and NO contact to call.** ⭐ **RANKED BY DECISIONS, NOT ROWS** (`effort_shape` per class). ⚠️ **A class marked `one rule` must be checked against its own TEXT before one instruction is written for it** — that is how **5,311 ACE deferrals nearly got a refusal's instruction** ([`a-one-rule-class…`](docs/kb-notes/methodology-a-one-rule-class-must-be-checked-against-its-own-text.md)). **P1 cannot yield credit 12,283** · **P2 Transcribed-no-units 14,348** (94% LA Pierce + Merced, an **ingest gap**) · **P3 Applied-zero 413** · **P4 approval cascade 2,225** (Initiator 1,026 across only NINE) · **P5 Credit by Exam 5,311**. ✅ **P5 RULED (Sam, 2026-08-20): present to STUDENTS as Cx options, never bulk-close** — the only close reason is a college not permitting Cx for that course. **SPLIT the same day on his own challenge**: `cx-course-named` **1,310 / 89 colleges, sendable** vs `cx-no-course-named` **4,001 / 95, NOT SENDABLE**. ⚠️ **A Cx offer must NAME A COURSE TO CHALLENGE** — without one it collapses into *"you may request Cx"*, which every student can already do. ⭐ **`map_ace_exhibit_titles` (25,794) + `map_cx_exhibit_guidance` (225 exhibits) now say what each blank exhibit IS and where peers put it** — 219 of 225 resolve; tier **3 / 47 / 175**. ⚠️ **COUNTING AGREEING COLLEGES CANNOT TELL CORROBORATION FROM A BLANKET MAPPING** — the second axis is **SPECIFICITY** (`MAG-51` spans **33** exhibits, `ADJ-1` spans **1**) ([`agreement-is-not-corroboration`](docs/kb-notes/methodology-agreement-is-not-corroboration-when-the-behavior-is-systematic.md)). **The titles are the deliverable; peer precedent is mostly noise.** **NEXT:** ① **Sam picks the surface — the guidance list is LIVE and INVISIBLE** (recommend a lookup panel behind the P5 row on MAP Data Quality, not another queue) and rules whether **tier 2 earns its place**; ② P1 as one instruction to ~100 colleges; ③ the 1,310 `cx-course-named` as the Cx offer; ④ P2 to Pierce + Merced; ⑤ the nine Initiator colleges.
+- ✅ **Two lists are live on the MAP Data Quality tab** (`map_cleanup_views.js`): the worklist, by college and class, and the Credit by
+  Exam guidance, by ACE exhibit. Both are rebuilt every night and are read only: *COBI is where you find out what to change; MAP is
+  where you change it.* The guidance list, which the old lane called invisible, is the second one.
+- ✅ **All five classes are present.** An audit reported on 2026-09-05 that classes 1 and 5 had dropped out; both are back.
+- **Counted on 2026-12-24** in `map_cleanup_worklist`. Read the table for today's figures.
+
+| Class | Rows | Colleges | Where it sits |
+|---|---|---|---|
+| 1. Cannot yield credit | 18,724 | about 107 | One rule for each college |
+| 2. Transcribed with no units, from a batch upload | 13,071 | 5 | Los Angeles Pierce and Merced hold 99%; the upload is what needs repair |
+| 2. Transcribed with no units, one at a time | 1,071 | 8 | Row by row |
+| 3. Applied with zero units | 730 | 15 | Long Beach and Chaffey hold most |
+| 4. Waiting in the approval steps | 2,374 | 50 or more | The first step, initiator, has 1,158 at 10 colleges |
+| 5. Credit by Exam, course named | 1,984 | 101 | Can be offered to students now |
+| 5. Credit by Exam, no course named | 6,063 | 106 | Needs the exhibit's title first; the MAP team's |
+
+- ⚠️ **Three colleges with work have no contact to call** (12 in August).
+
+## Decided
+
+- **Class 5 is offered to students as Credit by Exam, never closed in bulk** (Sam, 2026-08-20). The one reason to close a row is a
+  college that does not permit an exam for that course.
+- **An offer names a course to challenge.** Without one it says only *you may request an exam*, which every student can already do.
+- **COBI guides, MAP holds the change** (Sam, 2026-08-20): no status, check-off or notes on these lists.
+- **The team opens them with the team phrase, not reviewer access,** which would also open student records and the access list. The
+  lists are internal and hold small counts, so they never go on a public page.
+
+## What we learned
+
+- **Rank by decisions, not rows.** The largest class by rows was two phone calls.
+- **Read a class's own text before writing one instruction for it.** 5,311 rows nearly got a refusal's instruction when ACE had only
+  deferred ([note](../../kb-notes/methodology-a-one-rule-class-must-be-checked-against-its-own-text.md)).
+- **Colleges agreeing is not proof.** One course can be mapped to 33 exhibits by habit
+  ([note](../../kb-notes/methodology-agreement-is-not-corroboration-when-the-behavior-is-systematic.md)).
+
+## Next
+
+1. **Class 2, two colleges:** a repaired upload for Los Angeles Pierce and Merced clears 12,971 rows, more than a quarter of the list.
+2. **Class 5, course named:** draft the offer the Customer Success team can send for the 1,984 rows. A person sends it.
+3. **Class 1:** one instruction for every college, checked against the rows' own text first.
+4. **Class 4:** the ten colleges whose rows wait on the initiator.
