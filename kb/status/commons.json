@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-24T00:00:02Z",
+ "written_at": "2026-12-24T06:33:59Z",
  "rows": [
   {
    "key": "requirements",
@@ -91,8 +91,8 @@
    "pair": [
     {
      "n": 4251,
-     "of": 6288,
-     "words": "titles carry a review stamp (1,064 AI-checked, each counted at 0.75), counting 11 titles MAP carries with no entry yet; 3,184 credentials, 2,798 of 3,607 records stamped",
+     "of": 6292,
+     "words": "titles carry a review stamp (1,063 AI-checked, each counted at 0.75), counting 15 titles MAP carries with no entry yet; 3,183 credentials, 2,798 of 3,606 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -152,26 +152,26 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-23T19:46:22Z",
+    "at": "2026-12-24T06:22:16Z",
     "every_hours": 24
    },
    "facts": {
     "titles": 6277,
-    "backlog": 11,
+    "backlog": 15,
     "stamped": 4517,
     "person": 1569,
     "cohort": 2948,
-    "credentials": 3184,
-    "ai_checked": 1064,
+    "credentials": 3183,
+    "ai_checked": 1063,
     "ai_checked_weight": 0.75,
     "credited": 4251,
     "confirmed": 1569,
-    "records": 3607,
+    "records": 3606,
     "records_stamped": 2798,
     "saved_at": "2026-12-22T15:24:15Z",
-    "fold_at": "2026-12-23T19:46:22Z",
-    "map_titles": 5910,
-    "unclassified": 11,
+    "fold_at": "2026-12-24T06:22:16Z",
+    "map_titles": 5914,
+    "unclassified": 15,
     "left_map": 1,
     "left_map_titles": 375,
     "left_map_decided": 374,
@@ -280,7 +280,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-23T20:19:48+00:00",
+    "at": "2026-12-24T06:30:54+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -1896,7 +1896,7 @@
     {
      "n": 2392,
      "of": 2457,
-     "words": "wordings resolve to a settled reference; 11,220 of 11,469 articulations",
+     "words": "wordings resolve to a settled reference; 11,216 of 11,465 articulations",
      "open": "#commons/lists/crs"
     }
    ],
@@ -1935,7 +1935,7 @@
     "groups": 2241,
     "by_rule": 173,
     "rung_5": 1995,
-    "rows": 11469,
+    "rows": 11465,
     "decided": 1932,
     "decisions_through": null,
     "live_rows": 1932,
@@ -1944,9 +1944,9 @@
     "receipts": 2,
     "wordings": 2457,
     "settled": 2392,
-    "settled_rows": 11220,
+    "settled_rows": 11216,
     "rule_wordings": 462,
-    "rule_rows": 6656,
+    "rule_rows": 6652,
     "rule_groups": 246,
     "curator_wordings": 1995,
     "curator_only": 1930,
@@ -1959,17 +1959,17 @@
      "50": {
       "settled": 49,
       "of": 50,
-      "rows": 5539
+      "rows": 5535
      },
      "100": {
       "settled": 98,
       "of": 100,
-      "rows": 6821
+      "rows": 6817
      },
      "250": {
       "settled": 238,
       "of": 250,
-      "rows": 8184
+      "rows": 8180
      }
     },
     "awaiting_look": 147,
@@ -2054,7 +2054,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-23T19:46:17Z",
+    "at": "2026-12-24T06:22:12Z",
     "every_hours": 24
    },
    "facts": {
@@ -2067,7 +2067,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-23",
+    "scanned_at": "2026-12-24",
     "procedures_on": 6
    },
    "sources": [
@@ -2661,7 +2661,7 @@
   {
    "kind": "another-look",
    "n": 6,
-   "of": 45,
+   "of": 44,
    "open": "#exhibits/another-look/batch",
    "title": "Another look at 6 exhibit titles",
    "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
@@ -2670,13 +2670,6 @@
     "course-code"
    ],
    "cards": [
-    {
-     "id": "32a963481282",
-     "current": "Building Construction for Fire Protection (Industry Certification)",
-     "keys": [
-      "_UNCLASSIFIED::FTECH 304\tBuilding Construction for Fire Protection - Industry Certification"
-     ]
-    },
     {
      "id": "9b8ceab963af",
      "current": "Digital Principles and Circuits (Industry Certification)",
@@ -2711,9 +2704,16 @@
      "keys": [
       "_UNCLASSIFIED::FTECH 305\tFire Behavior and Combustion - Industry Certification"
      ]
+    },
+    {
+     "id": "3cf476f6e3f3",
+     "current": "Fire Protection Systems (Industry Certification)",
+     "keys": [
+      "_UNCLASSIFIED::FTECH 303\tFire Protection Systems - Industry Certification"
+     ]
     }
    ],
-   "at": "2026-12-23T18:01:50Z"
+   "at": "2026-12-24T06:31:54Z"
   },
   {
    "kind": "job",
@@ -2739,7 +2739,7 @@
  "next_batch": {
   "kind": "another-look",
   "n": 6,
-  "of": 45,
+  "of": 44,
   "open": "#exhibits/another-look/batch",
   "title": "Another look at 6 exhibit titles",
   "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
@@ -2748,13 +2748,6 @@
    "course-code"
   ],
   "cards": [
-   {
-    "id": "32a963481282",
-    "current": "Building Construction for Fire Protection (Industry Certification)",
-    "keys": [
-     "_UNCLASSIFIED::FTECH 304\tBuilding Construction for Fire Protection - Industry Certification"
-    ]
-   },
    {
     "id": "9b8ceab963af",
     "current": "Digital Principles and Circuits (Industry Certification)",
@@ -2789,26 +2782,33 @@
     "keys": [
      "_UNCLASSIFIED::FTECH 305\tFire Behavior and Combustion - Industry Certification"
     ]
+   },
+   {
+    "id": "3cf476f6e3f3",
+    "current": "Fire Protection Systems (Industry Certification)",
+    "keys": [
+     "_UNCLASSIFIED::FTECH 303\tFire Protection Systems - Industry Certification"
+    ]
    }
   ],
-  "at": "2026-12-23T18:01:50Z"
+  "at": "2026-12-24T06:31:54Z"
  },
  "credential_list": {
-  "of": 3184,
-  "credit": 1628,
-  "with_issuer": 3063,
+  "of": 3183,
+  "credit": 1627,
+  "with_issuer": 3062,
   "rec_only": 0,
   "potential": 1556,
   "with_ctid": 0,
   "with_cip": 0,
   "with_soc": 0,
   "one": 1279,
-  "two5": 253,
+  "two5": 252,
   "six10": 56,
   "eleven": 40,
   "max": 32,
-  "lines": 4279,
-  "at": "2026-12-23T19:49:01+00:00",
+  "lines": 4277,
+  "at": "2026-12-24T06:25:07+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {

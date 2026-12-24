@@ -25340,18 +25340,16 @@
     "review_kind": "ai_checked"
   },
   "FTECH 304\tBuilding Construction for Fire Protection - Industry Certification": {
-    "unified_title": "Building Construction for Fire Protection (Industry Certification)",
-    "confidence_title": 0.9,
-    "classified_at": "2026-05-20",
-    "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": "2026-12-17",
-    "reviewed_by": "exhibit-ai-checked-d13@bot",
+    "unified_title": "Building Construction for Fire Protection",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-24",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-23T20:16:52.518393+00:00",
+    "reviewed_by": "exhibits-ftech-304-s867@bot",
     "source_exhibit_ids": [
       "MAPICI-F3CF-1-001"
     ],
-    "quality_flag": null,
-    "_notes": "FESHE core.",
-    "review_kind": "ai_checked"
+    "_notes": "Curator triage superseded the AI-checked machine classification 'Building Construction for Fire Protection (Industry Certification)' (conf 0.9)."
   },
   "FTECH 304 Building Construction for Fire Protection - Portfolio Review": {
     "unified_title": "Building Construction for Fire Protection",

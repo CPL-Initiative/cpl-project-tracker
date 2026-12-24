@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T18:01:50Z",
+ "generated_at": "2026-12-24T06:31:54Z",
  "generated_by": "kb/_sweep_exhibit_titles.py",
  "rules": [
   {
@@ -56,40 +56,12 @@
   "ase": 0,
   "numerals": 0,
   "language": 0,
-  "course-code": 44,
+  "course-code": 43,
   "level": 0,
   "fold": 1
  },
- "local_titles": 45,
+ "local_titles": 44,
  "cards": [
-  {
-   "current": "Building Construction for Fire Protection (Industry Certification)",
-   "proposed": "Building Construction for Fire Protection",
-   "rules": [
-    "course-code"
-   ],
-   "why": [
-    "drops a method word"
-   ],
-   "locals": [
-    {
-     "raw": "FTECH 304\tBuilding Construction for Fire Protection - Industry Certification",
-     "colleges": [
-      "Lake Tahoe Community College",
-      "Modesto Junior College"
-     ],
-     "course": "FIR 104",
-     "credit": "3 hours in Building Construction for Fire Protection"
-    }
-   ],
-   "id": "32a963481282",
-   "issuer": "California Community Colleges",
-   "proposed_exists": true,
-   "proposed_locals": 8,
-   "proposed_issuer": "California Community Colleges",
-   "current_locals": 1,
-   "moves_all": true
-  },
   {
    "current": "Digital Principles and Circuits (Industry Certification)",
    "proposed": "Digital Principles and Circuits",

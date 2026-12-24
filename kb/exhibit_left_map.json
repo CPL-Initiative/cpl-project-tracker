@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "built_from": {
-  "audit": "2026-12-23T19:54:20+00:00",
+  "audit": "2026-12-24T06:31:12+00:00",
   "unified_titles": 6277
  },
  "rule": {
@@ -6664,10 +6664,6 @@
   "Building Construction for Fire Protection": {
    "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
    "group": "mixed"
-  },
-  "Building Construction for Fire Protection (Industry Certification)": {
-   "type": "Industry Certification",
-   "group": "cert"
   },
   "Building Estimating 1": {
    "type": "CPL type not recorded",

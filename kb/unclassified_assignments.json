@@ -1,8 +1,8 @@
 {
   "_about": "CER unclassified-triage assignments synced from Supabase kb_curation (_UNCLASSIFIED::<raw_title> namespace). Each entry assigns a raw MAP exhibit title a unified credential title (+ optional issuer). RECORDED here for durability/review; the fold into kb/unified_titles.json + kb/credentials.json is PR-3 (dry-run-first, since it mutates the curated credential KB).",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-23T17:52:59Z",
-  "count": 3550,
+  "_synced_at": "2026-12-24T06:22:15Z",
+  "count": 3551,
   "assignments": {
     "1st Receiver Ops & Decon": {
       "issuing_agency": "",
@@ -12432,6 +12432,12 @@
       "unified_title": "Fire Prevention",
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-06-02T18:32:36.011415+00:00"
+    },
+    "FTECH 304\tBuilding Construction for Fire Protection - Industry Certification": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-ftech-304-s867@bot",
+      "reviewed_at": "2026-12-23T20:16:52.518393+00:00",
+      "unified_title": "Building Construction for Fire Protection"
     },
     "FTECH 323X Fire Service In-Service Training/Command & Control - Internship/Apprenticeship": {
       "unified_title": "Fire Service In-Service Training: Command and Control",
