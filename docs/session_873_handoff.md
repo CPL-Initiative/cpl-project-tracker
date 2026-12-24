@@ -336,3 +336,50 @@ Mode: single (3 programs ready, 0 rotation captures, 0 outline runs left tonight
 date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$6 (an estimate from about
 150k tokens of context, not measured) + $0; 10:12-10:35 UTC. Collected: 0/0 rows; outline rows 0. Credentials: 9
 added, 1 changed. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0.
+
+**The 11:12Z firing (S872n, one session, no worker agents).** No pull request was open at the start (#5381 merged at
+10:37Z) and no run was in flight. The lock was taken as `S872n 2026-12-24T11:12Z`. Not the night's first firing, so
+no dashboard dispatch; the night's one full read and one preparation run were used at 06:12Z, so no outline run was
+started. This firing worked the hunt rows past their date, which the five earlier firings had left.
+
+- **Hunt rows past their date: 142 of 224 at the start, 125 of 221 at the end.** Sixteen were worked on evidence and
+  one more (the backlog row) carries the count.
+- **Closed 3, each on a live read.** `hunt-sierra-chat-retention-apply`: `cron.job` holds both jobs, active, and each
+  succeeded on Dec 24 (03:17Z, 03:27Z); the oldest `chat_interactions` row is dated Sep 25, 90 days back.
+  `hunt-sierra-chat-log-scrub-existing`: the scrub's receipt row reads 0 and 0 left, a recount at 11:16Z finds 0 of
+  6,740 chat rows the redaction function would change, and no backup table is in the public schema.
+  `hunt-queue-firing-0912z-lock-left-held`: the cause was never named; no handoff from 850 to 873 records a stale lock
+  taken over, and the lock read released when this firing took it.
+- **Rechecked 13 with a recorded outcome** (each note keeps the earlier ones). G1346's subject is still unwritten
+  (no `subj_override` row for its title at 11:16Z; the one-title filing is not built), to Dec 28. From the outline
+  queue of 11:13Z (live count 09:25Z): the census-verdict row (Fresno City 233 left, Chaffey 160, Evergreen Valley
+  13; 406 still wait), Dec 27; Victor Valley's 41-course reread has not run (719 of 842), Dec 26, the slot after City
+  College of San Francisco's; the eLumen guest count and the link-list rereads are not built, Dec 28; Santa Barbara
+  City (1,269 of 1,397), Reedley (663 of 689, a fresh index first), College of the Desert (768 of 898), Evergreen
+  Valley (390 of 403), Cerro Coso (252 of 340), Lassen (164 of 205) and Mt. San Jacinto (514 of 806), Dec 28. The
+  capture waves row reads 3 programs ready and 30 waiting on a reader change (census 09:29Z), to Dec 25.
+- **Not rechecked: outcome not recorded** for the other 125, the seventeen held-below-80 rows of Dec 23 and the
+  anon-read time-outs row among them. `hunt-queue-vault-25-multi-file-prs-for-sam-s867` is current: the vault holds
+  13 open pull requests (11:25Z), as the row says, and stays dated Dec 30.
+- **Steps 5 to 9** (live read 11:14Z): no to-do marked done since 10:20Z; the same six Library records read
+  `requested` (newest Dec 16); no refresh, rule or re-analysis request newer than Dec 22. Step 10 ran at 10:12Z.
+
+**Hunt rows.** Added 0, closed 3, rechecked 14 (the backlog row included), all through `kb/hunt_rows.py`.
+
+`cpl_memory` row: `m-hunt-rows-sixteen-worked-three-closed-s872n` (undo: delete the slug). The docs lint ran.
+
+**For the next firing.** 1. City College of San Francisco's new-only reread (91 courses) as the next night's full
+read; compare its blocks with the live table before the load. 2. Thursday's rotation, 06:12Z Dec 25. 3. Step 10 for
+Dec 25 UTC. 4. Hunt rows oldest first: `hunt-courses-rule-w-wrong-accept` (Dec 5), then the programs rows dated
+Dec 8 and 9.
+
+**Open at the end:** the pull request that carries this section (hunt rows and this section; low-risk, it merges on
+a passing `test`).
+
+**Let go:** no PR subscription, check-in or artifact watch was made. No vault note (a night firing writes none).
+The queue lock is released.
+
+Mode: single (3 programs ready, 0 rotation captures, 0 outline runs left tonight, 142 hunt rows past their date).
+Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$6 (an estimate from about 150k
+tokens of context, not measured) + $0; 11:12-11:40 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs
+merged: 0. Waiting on COBIx: none. Hunt rows added: 0 (3 closed, 14 rechecked).
