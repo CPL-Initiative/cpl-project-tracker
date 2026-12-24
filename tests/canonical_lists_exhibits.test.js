@@ -12,6 +12,8 @@
 //   (9) the ASE patterns equal exhibits.js's;
 //  (10) a title waiting for a rename saves the credential override the rename dry run reads, never onto a name the
 //       reference holds, and a renamed title is a record that saves nothing.
+//  (11) Details on a waiting title shows its courses with their descriptions, its MAP exhibits, and a title that names
+//       the same agency by another of its names (CDF is CAL FIRE).
 // Run from repo root: node tests/canonical_lists_exhibits.test.js
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -283,6 +285,28 @@ const fresh = function (r) { return r.reviewed_at && Math.abs(Date.now() - Date.
   await open(m, "/renamed");
   check("(10) a renamed title is a record: one row, not waiting to be curated", m.d.querySelectorAll(".ccl-table tbody tr").length === 1 &&
     !/Not curated/.test(m.d.querySelector(".ccl-table tbody").textContent) && /no longer in the reference/.test(side(m).textContent));
+
+  // (11)
+  Object.assign(REVIEW.held[0], { ids: ["MAPICI-BVRE-1-001"], local_courses: [[0, "EMT 11", "Emergency Medical Technician", 7, "CCC1", "7 hours in EMT", "Trains students to recognize the signs and symptoms of illness and of traumatic injuries, and to give care."],
+    [1, "NC 5", "", 0, "", "", "Short."]] });
+  REVIEW.held.push({ raw: "Fire CDF Academy", step: "Proposed", title: "CDF Fire Academy", issuer: "" });
+  const DUP = { titles: [["CAL FIRE Firefighter Academy"], ["CAL FIRE Hazmat"], ["Welding"]] };
+  async function details(raw) {
+    const mm = mount({ related: DUP });
+    await open(mm, "/titles");
+    Array.from(mm.d.querySelectorAll(".ccl-table tbody tr")).find(function (tr) { return tr.textContent.indexOf(raw) >= 0; }).querySelector("button, a, td").click();
+    await settle();
+    return side(mm);
+  }
+  let det = await details(RAW_EMT), cb = det.querySelector("[data-courses]");
+  check("(11) ⭐ the courses behind a waiting title show their own title, college, units and description",
+    cb && /Emergency Medical Technician\nChaffey College, EMT 11, 7 units\nCredit recommendation: 7 hours in EMT\nCatalog description: Trains students/.test(cb.textContent), cb && cb.textContent);
+  check("(11) a noncredit course's description reads as a lead only", cb && /No course title on file\nModesto Junior College, NC 5, Noncredit[^]*lead only/.test(cb.textContent));
+  check("(11) its MAP exhibit is named", det.querySelector("[data-map-ids]") && /MAPICI-BVRE-1-001/.test(det.querySelector("[data-map-ids]").textContent));
+  check("(11) a title with no known alias is not flagged", !/Possible duplicate/.test(det.textContent));
+  det = await details("Fire CDF Academy");
+  check("(11) ⭐ a title naming the same agency another way is flagged, and another of its programs is not",
+    /Possible duplicateCAL FIRE Firefighter Academy\. CDF and CAL FIRE are one agency\. A flag only/.test(det.textContent), det.textContent.slice(0, 600));
 
   const bad = results.filter(function (x) { return !x[1]; });
   console.log((results.length - bad.length) + "/" + results.length + " passed");

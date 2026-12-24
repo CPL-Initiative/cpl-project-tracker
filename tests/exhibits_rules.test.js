@@ -7,6 +7,7 @@
 //     Another look's rule filter and at #exhibits/rules;
 //   - the writes: Send to the routine writes one request row (cer_procedure_request, JSON); Turn on and Discard
 //     write the request's switch row, merging on its key; signed out, nothing is written;
+//   - Teach a rule is a form in this view, since the Review card that carried it retired;
 //   - the record around it: Governance maps the three fields to DR-07.
 //
 // Run from repo root: `npm test` (or `node tests/exhibits_rules.test.js`).
@@ -172,26 +173,29 @@ function cardFor(d, words) { return Array.from(d.querySelectorAll("article.exh-r
     && S({ sw: "discard" }) === "discarded" && S({ built: { could_not: "x" } }) === "could-not" && S({ built: { procedure: "p" } }) === "built"
     && S({ proc: { on: false } }) === "built" && S({}) === "waiting");
 
-  // ── Send to the routine from a Review card ──
-  t = load({ signedIn: true });
+  // ── Teach a rule, in the Rules view since the Review card retired ──
+  t = load({ hash: "#exhibits/rules", signedIn: true });
   await t.M.boot(); await settle();
-  byText(t.d, ".exh-acts button", "Teach a rule").click(); await settle();
-  byText(t.d, ".exh-teach button", "Send to the routine").click(); await settle();
-  check("an empty rule asks for its words and writes nothing", writes(t).length === 0 && /Write the rule first/.test(txt(t.d.getElementById("exh-teach"))));
-  const ta = t.d.getElementById("exh-teach-words");
-  ta.value = "Drop a trailing for."; ta.dispatchEvent(new t.w.Event("input"));
-  byText(t.d, ".exh-teach button", "Send to the routine").click(); await settle();
+  const form = function () { return t.d.getElementById("exh-teach"); };
+  const type = function (id, v) { const n = t.d.getElementById(id); n.value = v; n.dispatchEvent(new t.w.Event("input")); };
+  check("every box in Teach a rule has its label", form() && Array.from(form().querySelectorAll("input, textarea")).length === 4
+    && Array.from(form().querySelectorAll("input, textarea")).every(function (n) { return !!form().querySelector('label[for="' + n.id + '"]'); }));
+  byText(form(), "button", "Send to the routine").click(); await settle();
+  check("an empty rule asks for its words and writes nothing", writes(t).length === 0 && /Write the rule first/.test(txt(form())));
+  type("exh-teach-words", "Drop a trailing for."); type("exh-teach-raw", "Held one "); type("exh-teach-title", "Held One");
+  byText(form(), "button", "Send to the routine").click(); await settle();
   w = writes(t);
   const ask = w.length === 1 ? JSON.parse(w[0].body.value) : {};
   check("Send to the routine writes one request row with the words, the example, its title and issuer",
     w.length === 1 && /^_CER_PROCEDURE_REQUEST::\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ-[0-9a-f]{1,4}$/.test(w[0].body.course_id)
     && w[0].body.field === "cer_procedure_request" && w[0].body.reviewer_email === "reviewer@example.org"
     && ask.words === "Drop a trailing for." && ask.raw === "Held one" && ask.title === "Held One" && ask.issuer === "");
-  check("the card says it waits under Rules", /Sent to the routine\. It waits under Rules/.test(txt(t.d.querySelector(".exh-status"))));
-  check("Copy for a session stays beside it", (function () {
-    byText(t.d, ".exh-acts button", "Teach a rule").click();
-    return !!byText(t.d, ".exh-teach button", "Copy for a session");
-  })());
+  check("the form says it was sent, and clears", /Sent to the routine\. It waits here/.test(txt(form())) && t.d.getElementById("exh-teach-words").value === "");
+  t = load({ hash: "#exhibits/rules" });
+  await t.M.boot(); await settle();
+  type("exh-teach-words", "Keep my words"); byText(form(), "button", "Send to the routine").click(); await settle();
+  check("signed out, it asks for a sign-in, writes nothing and keeps the words", writes(t).length === 0 && /Sign in as a reviewer/.test(txt(form()))
+    && t.d.getElementById("exh-teach-words").value === "Keep my words");
 
   // ── reached from Another look ──
   t = load({});

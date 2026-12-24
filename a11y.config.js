@@ -823,6 +823,19 @@ async function seedExhibitsProgress(page, theme) {
   await page.waitForTimeout(300);
 }
 
+/* The Exhibits tab's Rules view with the Teach a rule form (Commons retirement, item 11), opened by its address. */
+async function seedExhibitsRules(page, theme) {
+  await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "exhibits/rules") location.hash = "exhibits/rules"; });
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await page.waitForSelector("#exhibits-root #exh-teach", { timeout: 60000 });
+  await page.evaluate(() => {
+    try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
+    const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
+    if (x) x.click();
+  });
+  await page.waitForTimeout(300);
+}
+
 /* The Exhibits tab's Queue (S611, Sam's queue-first ruling, 2026-11-08, #2921): the six lenses, Needs Sam open, its
    entries and any Blocked on Sky line, opened by its address as the Commons links to it. */
 async function seedExhibitsQueue(page, theme) {
@@ -4648,6 +4661,22 @@ module.exports = {
     routes: [{ hash: "exhibits/progress", name: "progress-dark" }],
     widths: [390, 1440],
     seed: (page) => seedExhibitsProgress(page, "dark"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "exhibits-rules": {
+    file: "index.html",
+    title: "Exhibits: Rules, with Teach a rule",
+    routes: [{ hash: "exhibits/rules", name: "rules" }],
+    widths: [320, 390, 1024, 1440],
+    seed: (page) => seedExhibitsRules(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "exhibits-rules-dark": {
+    file: "index.html",
+    title: "Exhibits: Rules, with Teach a rule, dark",
+    routes: [{ hash: "exhibits/rules", name: "rules-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedExhibitsRules(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "exhibits-queue": {

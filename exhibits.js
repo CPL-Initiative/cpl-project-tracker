@@ -5892,6 +5892,38 @@
       el("p", { text: notes[0] }), el("ol", null, notes.slice(1, -1).map(function (n) { return el("li", { text: n }); })),
       notes.length > 1 ? el("p", { text: notes[notes.length - 1] }) : null]);
   }
+  /* Teach a rule, here since the Review card that carried it retired (Commons retirement, item 11): the rule in plain
+     words with one title it should change, sent as the same request row the routine reads. */
+  function teachForm() {
+    var T = state.tf || (state.tf = { words: "", raw: "", title: "", issuer: "", note: "" });
+    var out = el("p", { cls: "exh-small", role: "status", "aria-live": "polite", text: T.note });
+    function box(id, key, label, area) {
+      var n = el(area ? "textarea" : "input", area ? { id: id, rows: "3", cls: "exh-ta" } : { id: id, type: "text", cls: "exh-ta", autocomplete: "off" });
+      n.value = T[key];
+      n.addEventListener("input", function () { T[key] = n.value; });
+      return [el("label", { "for": id, cls: "exh-small", text: label }), n];
+    }
+    var send = word(state.rq.busy === "teach" ? "Sending…" : "Send to the routine", function () {
+      if (state.rq.busy) return;
+      if (!T.words.trim()) { out.textContent = T.note = "Write the rule first."; return; }
+      state.rq.busy = "teach"; out.textContent = T.note = "Sending…";
+      sendRequest(T.words, T.raw.trim(), T.title.trim(), T.issuer.trim()).then(function () {
+        state.tf = { words: "", raw: "", title: "", issuer: "", note: "Sent to the routine. It waits here until the next run builds it." };
+        state.rq.busy = "";
+        return loadRules();
+      }).catch(function (e) {
+        state.rq.busy = "";
+        T.note = String(e && e.message) === "signin" ? "Sign in as a reviewer to send it. Your words are kept here."
+          : "It did not send (" + (e && e.message || e) + "). Your words are kept here; try again.";
+      }).then(render);
+    }, state.rq.busy ? { disabled: "disabled" } : null);
+    return el("div", { cls: "exh-teach", id: "exh-teach", role: "group", "aria-labelledby": "exh-teach-h" }, [el("h4", { cls: "exh-q", id: "exh-teach-h", text: "Teach a rule" })]
+      .concat(box("exh-teach-words", "words", "The rule in plain words", true),
+        box("exh-teach-raw", "raw", "A local title it should change, as the college entered it (optional)"),
+        box("exh-teach-title", "title", "What that title should read (optional)"),
+        box("exh-teach-issuer", "issuer", "Its issuer (optional)"),
+        [el("div", { cls: "exh-acts" }, [send]), out]));
+  }
   function renderRules(wrap) {
     wrap.appendChild(viewsNav());
     wrap.appendChild(el("p", { cls: "exh-muted", text: "Every rule that suggests or combines an exhibit title. The procedures run each night, "
@@ -5939,12 +5971,13 @@
     var g3 = el("section", { cls: "exh-group", "aria-labelledby": "exh-rules-sent" }, [el("h3", { cls: "exh-q", id: "exh-rules-sent", text: "Rules sent to the routine" }),
       el("p", { cls: "exh-small exh-muted", text: ROUTINE_WHEN + " builds each one switched off and writes back what it would do. Turn on lets the nightly procedures run apply it." })]);
     if (state.rq.rows == null) g3.appendChild(el("p", { cls: "exh-empty", text: state.rq.error ? "The rules sent could not be read (" + state.rq.error + ")." : "Reading the rules sent…" }));
-    else if (!state.rq.rows.length) g3.appendChild(el("p", { cls: "exh-empty", text: "None sent yet. Teach a rule, on any card in Review, sends one." }));
+    else if (!state.rq.rows.length) g3.appendChild(el("p", { cls: "exh-empty", text: "None sent yet. Teach a rule, below, sends one." }));
     else {
       var list = el("div", { cls: "exh-rq-list" });
       state.rq.rows.forEach(function (r) { list.appendChild(requestCard(r)); });
       g3.appendChild(list);
     }
+    g3.appendChild(teachForm());
     wrap.appendChild(g3);
     if (state.studentsWord === "signin" && window.CPL_REVIEWER_SIGNIN && typeof window.CPL_REVIEWER_SIGNIN.mountInto === "function") {
       var mount = el("div", { cls: "exh-signin" });
