@@ -253,11 +253,12 @@ it touches writes, sign-in, workflows or pages.yml, which makes it high-risk and
     (`/look`), read from the two nightly files the Exhibits tab reads. Use the proposed title, Edit (title and issuer),
     Keep the current title and Hold save the same `_UNCLASSIFIED::` rows the nightly fold already takes; every row
     carries the time of the save, because an upsert otherwise keeps the first save's time and the fold's revise lane
-    asks for a newer one. A title already in the reference is not renamed here: that is the override, item 12.
-    **PR two, the ways in (S871):** `#exhibits/held`, `/conflict` and `/another-look` redirect to the list (`tabs.js`), the
-    front page and the status builder link it, and the issues keep their old history keys. The Exhibits tab opens on its
-    List, and *Renamed titles* (22 titles and the ASE rename batch) is what is left of Review.
-    **PR three:** those two move to the list, then the Review code and its tests go.
+    asks for a newer one. A title already in the reference is not renamed here: that is the override, item 12. PR two
+    takes Review and *Another look* off the Exhibits tab and redirects their addresses.
+    **As built (S872), five PRs:** #5359 the saves; #5364 the ways in; then renames and renamed titles; then Details
+    (possible duplicate, course descriptions, MAP exhibits) with Teach a rule in the Rules view; then the removal of the
+    Review code and the tests that covered only it. `kb/exhibits_review_courses.json` has no page reader after the last
+    one; its builder stays until a pass confirms no other reader.
 12. CER: overrides into the Exhibits and Credentials adapters; `exhibit_progress.js` retires here; Procedures stays;
     `tests/_cer_views.js` and its about 30 tests are rewritten or deleted with it; the eager tag and the
     `fold_issuer_single_source_test` order assertion.
