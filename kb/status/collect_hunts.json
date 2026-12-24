@@ -2,13 +2,13 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 327,
-    "frees": 26595,
+    "rows": 326,
+    "frees": 26571,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 16,
-      "courses": 26595,
+      "courses": 26571,
       "credentials": 846,
       "other": 6297,
       "programs": 2501
@@ -177,10 +177,6 @@
       "source_field": {
         "rows": 1,
         "frees": 25
-      },
-      "load_second_block": {
-        "rows": 1,
-        "frees": 24
       },
       "programs_held_for_person": {
         "rows": 25,
@@ -4177,37 +4173,6 @@
         "No source"
       ],
       "key": "outline_read_fault|Coastline Community College"
-    },
-    {
-      "area": "courses",
-      "id": "hunt-courses-golden-west-second-blocks-beside-older-read-s872n",
-      "key": "hunt-courses-golden-west-second-blocks-beside-older-read-s872n",
-      "kind": "load_second_block",
-      "college": "Golden West College",
-      "source": "Load 51527677957 of host cccd, slugs golden_west (kb/receipts/course_outcomes_cccd_51527677957.json, 2026-12-24T06:37Z); a live read of course_outcomes at 06:50Z on the receipt's 50 inserted ids, each joined to any other row of the same college, course and kind",
-      "reason": "The load posted Golden West's three filed reads and inserted 50 rows where the new read holds 18 (8 SLO, 10 objective). The other 32 are SLO blocks of the Nov 18 read 44251936045 that the table lacked. Ten of them give a course its first SLO row (CJ G054N, G089N, G090N; COSM G023N, G024N, G071N; COUN G100; ENGL G204, G205, G206). Twenty-two sit beside an SLO row of the Nov 2 read 41399075269 for the same course and page, so 22 courses now hold two SLO blocks, where none did before the load. The older block in each pair carries a heading as its first outcome (\"Course Outcomes\"; MUS G261 also carries institutional outcomes), and seven differ in wording from the newer one. Two objective rows of the new read (MATH G064N, MATH G115S; ids 171700, 171701) repeat the Nov 18 read's rows 26799 and 26804 with the same fingerprint at the page's new address. The receipt reads reparsed_held 0: the hold of #5334 looks only inside one read, never at a block another read already loaded for the course. Counts of courses with SLOs do not move twice (they count a course once); a page that lists blocks shows two. Statewide, a live read at 06:52Z finds 148 courses with SLO rows from more than one read and 123 with objective rows from more than one. It leaves when (1) a reviewed migration deletes the 24 older rows, each guarded by its pair and backed up, as #5338 did for Orange Coast, and (2) the loader holds or names a block when the table already holds one for the same college, course and kind from another read, with a guard test; until (2), run no load of host cccd for Coastline.",
-      "examples": [
-        "CHEM G180: old id 7520 (read 41399075269, 7 items, first item \"Course Outcomes\") beside new id 170667 (read 44251936045, 6 items)",
-        "ENGL G110: old id 7587 (4 items) beside new id 170813 (3 items, different wording: the outline changed between the two reads)",
-        "MATH G115S objectives: old id 26804 (read 44251936045, https://catalog.cccd.edu/courses/math-g115s/) beside new id 171701 (read 51525361657, same 13 items, same fingerprint)"
-      ],
-      "found_on": "2026-12-24",
-      "recheck_on": "2026-12-25",
-      "owner": "COBI (Courses)",
-      "frees": {
-        "n": 24,
-        "what": "course outline rows"
-      },
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "pillar": "Collect",
-      "from": "S872n night run, 2026-12-24 (the 06:12Z firing; docs/session_873_handoff.md, the night section)",
-      "leaves_when": "The loader names a block posted beside another read's row and holds an older read's block under a newer read's row, with its guard tests, merged on main. The 24 older rows stay: each is superseded by the newer read's row, as the table's rule says.",
-      "recheck_note": "S872n, 2026-12-24 (the 08:12Z firing): a second look reverses the delete this row asked for. The table's rule is that the newest read per college, course and kind is current, and every reader ranks a row by its loaded_at. A live read at about 08:20Z shows the newer read's row is the current one in 24 of 24 pairs. In the 22 SLO pairs the older row is the Nov 2 read's, which carries the heading \"Course Outcomes\" as its first outcome (22 of the 476 header rows of f-golden-west-476-header-rows-s690), so the load put the cleaner Nov 18 block on top. Program Requirements, CPL Pathways and the course lookup each show the newest read's block only (currentOutcomes, currentOutcomeRows, newestReadRun). No row is deleted. Left on this row: the loader change in the pull request of branch claude/s872n-loader-older-read-hold, which names every block posted beside another read's row on the receipt and holds an older read's block when a newer read's row is live; a replay on Golden West's filed reads names exactly these 24 and holds 0. Coastline's cccd load runs after that change merges, with --dry first. The one page that lists both rows is the Commons list (hunt-courses-commons-slo-list-shows-superseded-reads-s872n)."
     },
     {
       "kind": "outline_read_fault",
