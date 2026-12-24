@@ -37,6 +37,7 @@ import _receipt_store as S  # noqa: E402
 import _receipt_move_display as M  # noqa: E402
 import _program_requirements_display_apply as A  # noqa: E402
 import _row_audit_prune as P  # noqa: E402
+import _dated_output_prune as D  # noqa: E402
 
 passed = 0
 
@@ -355,6 +356,7 @@ finally:
 # ---- S695: receipt-slim.yml stores before it removes, gates before it pushes, and stages nothing else.
 slim = open(os.path.join(ROOT, ".github", "workflows", "receipt-slim.yml"), encoding="utf-8").read()
 order = [slim.index(x) for x in ("store-applied --tracked |", "_row_audit_prune.py --keep 0 --strict",
+                                 "_dated_output_prune.py --strict",
                                  "git add -A -- kb/receipts kb/row_audit", "git commit -q",
                                  "RECEIPT_GATE_BASE=HEAD~1 python3 tests/receipt_move_gate_test.py",
                                  "git push origin HEAD:main")]
@@ -362,7 +364,7 @@ check(order == sorted(order) and "workflow_dispatch:" in slim and "push:" not in
       and "group: daily-dashboard" in slim and "fetch-depth: 2" in slim and "set -o pipefail" in slim,
       "receipt-slim.yml is dispatch-only, in the apply group, and stores, stages, commits, gates and pushes in order")
 check("unexpected staged changes" in slim and "^D\tkb/receipts/program_requirement_records_display_" in slim,
-      "receipt-slim.yml refuses any staged change other than the two kinds' removals, entries and the list")
+      "receipt-slim.yml refuses any staged change other than the listed kinds' removals, entries and the list")
 check(slim.count("inputs.mode == 'apply'") == 3, "dry-run writes nothing: every writing step is apply-only")
 
 
@@ -415,5 +417,15 @@ else:
         print("  " + p)
     check(not ra_problems, "every row audit report this tree removed from %s is stored with its size and sha256 "
           "(%d problems)" % (base_ref, len(ra_problems)))
+    # S874: the fold reports and regional crosswalks, by blob, as the display receipts are.
+    code, do_base = g("ls-tree", "-r", base_ref, "--", "kb/unclassified_fold/", "kb/regional_cpl_out/")
+    check(code == 0, "the base tree %s lists the dated output folders" % base_ref)
+    code, do_head = g("ls-tree", "-r", "HEAD", "--", "kb/unclassified_fold/", "kb/regional_cpl_out/")
+    do_paths = {line.split("\t", 1)[1] for line in do_head.splitlines() if "\t" in line}
+    do_problems = M.gate(D.tracked(do_base), do_paths, read_blob=read_blob)
+    for p in do_problems[:20]:
+        print("  " + p)
+    check(not do_problems, "every fold report and regional crosswalk this tree removed from %s is stored and indexed "
+          "(%d problems)" % (base_ref, len(do_problems)))
 
 print("ok: receipt move gate pass (%d checks)" % passed)

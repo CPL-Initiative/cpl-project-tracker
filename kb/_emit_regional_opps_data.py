@@ -11,6 +11,9 @@ and a meeting cannot wait on it.
         --receipt kb/regional_cpl_out/2026-09-30-bay28/crosswalk.json \
         --receipt kb/regional_cpl_out/2026-09-30-sdi10/crosswalk.json ...
 
+A receipt that has left the tree (S874, kb/_dated_output_prune.py) is in the private bucket under its folder's name:
+dispatch step=fetch with force=regional_cpl_2026-09-30-bay28.json, and pass the file it hands back.
+
 ⚠️ ONE FILE PER REGION, NAMED FROM THE REGION CODE (Sam, 2026-09-30, asking why
 San Diego City College showed nothing). The register began as the Bay's 28
 colleges in one file, so every other college read "not in this set". All nine

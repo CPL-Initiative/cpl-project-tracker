@@ -216,7 +216,7 @@ const DYNAMIC = {
   "chatbox-ghost-delete.yml": "stages $RECEIPT, a kb/receipts/chatbox_ghost_delete_<UTC> folder inside the withheld kb/receipts",
   "cred-rename-apply.yml": "stages $RECEIPT, the apply's receipt folder under the withheld kb/receipts",
   "library-publish.yml": "stages library/$f for each folder --write removed (a piece deleted on its card; SLUG-validated names from publish.json) and kb/receipts/library_publish/removed/, the receipts of those removals",
-  "receipt-slim.yml": "stages the split kb/row_audit/ whole for its dated .md removals (withheld by pattern), and kb/receipts (withheld); a step refuses any staged change but those removals, index entries and the exceptions list",
+  "receipt-slim.yml": "stages the split kb/row_audit/ whole for its dated .md removals (withheld by pattern), kb/unclassified_fold and kb/regional_cpl_out for theirs, and kb/receipts (withheld); a step refuses any staged change but those removals, index entries and the exceptions list",
 };
 const wfDir = ".github/workflows";
 const sources = fs.readdirSync(wfDir).filter((f) => /\.ya?ml$/.test(f)).map((f) => [f, fs.readFileSync(path.join(wfDir, f), "utf8")]);

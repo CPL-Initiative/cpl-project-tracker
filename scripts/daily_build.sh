@@ -460,6 +460,14 @@ timeout 200 python3 kb/_row_audit_prune.py --max-store 3 --budget-seconds 180 \
   || echo "Row audit prune did not finish (non-fatal; the reports stay)"
 STEP
 
+# ── Step 4b1b: Store the older fold reports (S874, #3476) ──
+# The nightly fold (step 1e) writes kb/unclassified_fold/<date>/report.json, about 1.2 MB a day. Its readers take
+# the newest, so the newest 3 stay and each older one goes to cpl-receipts, the same way and with the same limits.
+step "Store the older fold reports" SUPABASE_SERVICE_KEY <<'STEP'
+timeout 100 python3 kb/_dated_output_prune.py --kind unclassified_fold --max-store 3 --budget-seconds 80 \
+  || echo "Fold report prune did not finish (non-fatal; the reports stay)"
+STEP
+
 # ── Step 4b2: Re-run the EXHIBIT auditor (credential layer) ───
 # Writes kb/exhibit_audit/{latest.json, <date>.md} — the CER's triage
 # worklist reads latest.json LIVE, and it had been frozen at 2026-05-24
