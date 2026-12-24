@@ -50,7 +50,8 @@ Spend: not available.
   at the live page, signed in; four lists showed "?" for their count in a session, which cannot reach the live data.
 - **Memory sweep, one workstream per pull request.** Done: **My CPL Stories** (lane = the one note; the lessons doc closed
   with a banner; the old lane verbatim in `roadmap_archive_11`; answered or replaced `cpl_memory` rows marked superseded).
-  Use the same shape for the next: Noncredit, then the rest of the table in item 2.
+  **Noncredit** (the same shape).
+  Next: the rest of the table in item 2, smallest first.
 
 ## What shipped
 - **#5387, open, low-risk:** the three tools above on `#commons/lists`. State: [`commons`](reference/lanes/commons.md),

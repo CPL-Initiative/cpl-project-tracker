@@ -18,8 +18,8 @@ related:
 
 # Noncredit & Learning-Partner CPL — workstream lessons
 
-Scratchpad for the noncredit / not-for-credit / adult-school / ROP / HS-CTE /
-apprenticeship CPL workstream. Append a dated section each checkpoint.
+> **Closed history (S873, 2026-12-24).** What still holds was folded into the workstream's one note,
+> [`lanes/nc-learning-partners.md`](reference/lanes/nc-learning-partners.md). Add new lessons there, not here.
 
 ---
 
