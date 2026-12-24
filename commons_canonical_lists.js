@@ -1134,13 +1134,14 @@
           statusRaw: conflict ? "Waiting: a saved title and the reference disagree" : "Waiting for a title" + (h.why ? ": " + h.why : ""),
           pending: { kind: "title", raws: [h.raw], proposed: esc(h.title).trim(), issuer: esc(h.issuer), conflict: conflict, saved: esc(h.saved),
             current: conflict ? esc(h.title).trim() : "", needsName: !!h.needs_official_name, built: built },
+          behind: { courses: h.local_courses || [], colleges: names, ids: h.ids || [] },
           fields: fieldsOf([
             ["Proposed issuer", h.issuer],
             ["Where the proposal comes from", h.from],
             ["Official name", h.needs_official_name ? "No issuer page on file names it yet. Check the name before you save it." : ""],
             ["Title someone saved", h.saved],
             ["Colleges that hold it", ((h.colleges && h.colleges.length ? h.colleges : h.art) || []).map(function (i) { return names[i] || ""; }).filter(Boolean).join(", ")],
-            ["Credit recommendations", (h.credit_recs || []).map(function (c) { return [].concat(c).filter(Boolean).join(": "); }).join("; ")]
+            ["Credit recommendations", (h.local_courses || []).length ? "" : (h.credit_recs || []).map(function (c) { return [].concat(c).filter(Boolean).join(": "); }).join("; ")]
           ]) });
       });
       (got[1].cards || []).forEach(function (c) {
@@ -1161,6 +1162,87 @@
       });
       return rows.concat(renameRows(got[2]), renamedRows(got[0].review_list));
     });
+  }
+  /* ── Possible duplicate (Sam, 2026-11-21) ──
+     "'Possible duplicate' note when titles match on known aliases (CDF = CAL FIRE), e.g. MAPICI-CWFA-1-001 Fire CDF
+     Academy. Flag only; never merge." Two titles are flagged when they name one agency by two of its known names and
+     share a word beside it (fire and firefighter count as one), or read the same once each known name is written one
+     way. Words in Details only; nothing is saved or merged by it. A new agency joins KNOWN_ALIASES with every name it is
+     written under. */
+  var KNOWN_ALIASES = [
+    { name: "CAL FIRE", forms: [["CDF", /(?:^|[^A-Za-z])CDF(?![A-Za-z])/g], ["CAL FIRE", /(?:^|[^A-Za-z])Cal\s?Fire(?![A-Za-z])/gi],
+      ["California Department of Forestry", /California Department of Forestry(?:\s+and\s+Fire\s+Protection)?/gi]] }
+  ];
+  var DUP_SMALL = { a: 1, an: 1, and: 1, the: 1, of: 1, "in": 1, "for": 1, to: 1, at: 1, on: 1 };
+  function aliasRead(title) {
+    var t = String(title || ""), hits = {};
+    KNOWN_ALIASES.forEach(function (a, i) {
+      a.forms.forEach(function (f) {
+        var was = t;
+        t = t.replace(f[1], " ~" + i + "~ ");
+        if (t !== was && !hits[a.name]) hits[a.name] = f[0];
+      });
+    });
+    return { hits: hits, key: (t.toLowerCase().match(/~\d+~|[a-z0-9]+/g) || []).sort().join(" ") };
+  }
+  function dupRest(key) { return key.split(" ").filter(function (w) { return w && w.charAt(0) !== "~" && !DUP_SMALL[w]; }); }
+  function possibleDuplicate(a, b) {
+    if (!a || !b || a === b) return null;
+    var A = aliasRead(a), names = Object.keys(A.hits);
+    if (!names.length) return null;
+    var B = aliasRead(b), restB = dupRest(B.key), found = null;
+    names.forEach(function (name) {
+      if (found || !B.hits[name]) return;
+      var shares = dupRest(A.key).some(function (x) {
+        return restB.some(function (y) { return x === y || (x.length >= 4 && y.length >= 4 && (x.indexOf(y) === 0 || y.indexOf(x) === 0)); });
+      });
+      if (A.key === B.key || (A.hits[name] !== B.hits[name] && shares)) found = { name: name, a: A.hits[name], b: B.hits[name] };
+    });
+    return found;
+  }
+  /* The reference's titles, and the other waiting proposals, that this waiting row's title may duplicate. */
+  function duplicateWords(row) {
+    var P = row.pending, title = P.proposed || P.current || row.title, seen = {}, hit = null;
+    if (!Object.keys(aliasRead(title).hits).length) return "";
+    var rows = (state.bags && state.bags.exhibits && state.bags.exhibits.rows) || [];
+    var out = Object.keys(state.exhTitles || {}).concat(rows.map(function (r) { return r === row ? "" : r.pending ? r.pending.proposed : r.title; })).filter(function (t) {
+      if (!t || seen[t] || t === row.title || t === P.current) return false;
+      seen[t] = 1;
+      var d = possibleDuplicate(title, t);
+      if (d && !hit) hit = d;
+      return !!d;
+    });
+    if (!hit) return "";
+    return out.slice(0, 3).join("; ") + (out.length > 3 ? "; and " + fmt(out.length - 3) + " more" : "") + ". "
+      + (hit.a === hit.b ? "Both name " + hit.name : hit.a + " and " + hit.b + " are one agency") + ". A flag only; nothing is merged.";
+  }
+  /* The local courses a waiting title was articulated to, with the college's own course title and the COCI description
+     (Sam, 2026-11-13: "the local course title has been the most helpful thing for me to see in many of these decisions"),
+     and the MAP exhibits behind it. The review file carries both, so nothing more is read. */
+  var THIN_DESC = 80;
+  function coursesBlock(b) {
+    var box = el("div", { "data-courses": "" });
+    b.courses.forEach(function (c) {
+      var units = c[3] ? c[3] + (c[3] === 1 ? " unit" : " units") : "Noncredit", d = esc(c[6]);
+      box.appendChild(el("p", { class: "ccl-dd" }, [el("strong", { text: esc(c[2]) || "No course title on file" }),
+        el("span", { text: "\n" + [b.colleges[c[0]] || "", c[1], units].filter(Boolean).join(", ") + (c[5] ? "\nCredit recommendation: " + c[5] : "")
+          + "\n" + (d ? "Catalog description: " + d : "No catalog description on file.")
+          + (d && !c[3] ? "\nRead it as a lead only: descriptions of noncredit courses are often out of date or copied from another course."
+            : d && d.length < THIN_DESC ? "\nRead it as a lead only: the description is too short to settle the title." : "") })]));
+    });
+    return box;
+  }
+  function mapIdsBlock(ids) {
+    var L = window.CPL_MAP_LINKS, box = el("div", { "data-map-ids": "" });
+    ids.slice(0, 5).forEach(function (id) {
+      var p = el("p", { class: "ccl-dd" });
+      if (L && typeof L.url === "function") {
+        p.appendChild(el("a", { href: L.url(id), target: "_blank", rel: "noopener noreferrer", text: id, "aria-label": "Open " + id + " in MAP, opens in a new tab" }));
+      } else p.textContent = id;
+      box.appendChild(p);
+    });
+    if (ids.length > 5) box.appendChild(el("p", { class: "ccl-dd", text: "and " + fmt(ids.length - 5) + " more" }));
+    return box;
   }
   /* The reference's titles not named the way certifications now are, one batch an issuer, and any family title whose mix
      the parser cannot read, which waits for a person to name it. */
@@ -1825,6 +1907,7 @@
       ".ccl-side-b{padding:12px 16px 16px;overflow:auto;font-size:13px;}",
       ".ccl-dt{font-size:11px;font-weight:600;color:var(--cmn-muted);margin:0 0 2px;}",
       ".ccl-dd{margin:0 0 8px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-line;}",
+      ".ccl-dd a{display:inline-block;min-height:24px;line-height:24px;color:var(--cobalt);text-decoration:underline;text-underline-offset:3px;}",
       ".ccl-src{font-size:12px;color:var(--cmn-muted);margin:2px 0 6px;}",
       ".ccl-empty{color:var(--cmn-muted);}",
       ".ccl-term{border-bottom:1px dotted var(--seal-blue-text);cursor:help;}",
@@ -3041,6 +3124,12 @@
       if (f.label === "Reviewed by" || /email/i.test(f.label)) return;
       addItem(f.label, f.value);
     });
+    if (tab === "exhibits" && selected.pending) {
+      var dup = duplicateWords(selected), behind = selected.behind;
+      if (dup) addItem("Possible duplicate", dup);
+      if (behind && behind.courses.length) addItem("Courses behind this title", "", coursesBlock(behind));
+      if (behind && behind.ids.length) addItem("In MAP", "", mapIdsBlock(behind.ids));
+    }
     addItem("Official list", meta.canonical);
     addItem("Source", selected.ase ? "kb/exhibits_related.json, the credential reference's titles" :
       selected.pending ? { look: "kb/exhibits_sweep.json", rename: "kb/exhibits_related.json" }[selected.pending.kind] || "kb/exhibits_review.json" : selected.record || meta.source);
