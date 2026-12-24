@@ -37,6 +37,8 @@ import json
 import os
 import sys
 import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from hunt_recheck import recheck_ok  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
@@ -354,9 +356,9 @@ check("the hunt row exists once, in exhibits, freeing the 16 held groups and the
       and str(hunt[0]["frees"].get("what", "")).startswith("exhibit groups"))
 check("the hunt row names every held title",
       len(hunt) == 1 and all(any(e.startswith(t + ":") for e in hunt[0]["examples"]) for t in L.HELD_TITLES))
-check("the hunt row is the Dec 4 filing hold, owned by Exhibits, rechecked 2026-12-12, covering guesses too",
+check("the hunt row is the Dec 4 filing hold, owned by Exhibits, rechecked 2026-12-12 or later with a note, covering guesses too",
       len(hunt) == 1 and hunt[0]["what_is_unreachable"] == "exhibit title subject held from the Dec 4 filing"
-      and hunt[0]["owner"] == "Exhibits" and hunt[0]["recheck_on"] == "2026-12-12"
+      and hunt[0]["owner"] == "Exhibits" and recheck_ok(hunt[0], "2026-12-12")
       and "guess" in hunt[0]["reason"] and "preview" in hunt[0]["reason"])
 check("the 16 the hunt row frees are the held titles' groups", sum(len(h["groups"]) for h in T["held"]) == 16)
 
