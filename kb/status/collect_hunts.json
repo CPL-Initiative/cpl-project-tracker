@@ -2,13 +2,13 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 325,
-    "frees": 26424,
+    "rows": 326,
+    "frees": 26448,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 16,
-      "courses": 26424,
+      "courses": 26448,
       "credentials": 846,
       "other": 6297,
       "programs": 2501
@@ -173,6 +173,10 @@
       "source_field": {
         "rows": 1,
         "frees": 25
+      },
+      "load_second_block": {
+        "rows": 1,
+        "frees": 24
       },
       "programs_held_for_person": {
         "rows": 25,
@@ -2359,7 +2363,7 @@
         "N ESL 901 BEGINNING ESL I: live as ESL 901",
         "NAPPRE901 INTRODUCTION TO THE CONSTRUCTION TRADES: live as PRE 901 (loaded 2026-12-21, receipt course_outcomes_palomar_50752683398.json)"
       ],
-      "recheck_on": "2026-12-24",
+      "recheck_on": "2026-12-26",
       "owner": "COBI (Courses)",
       "frees": {
         "n": 130,
@@ -2369,7 +2373,7 @@
         "No source"
       ],
       "leaves_when": "The course key joins Palomar's AP, N and NAP program-record codes to the outline codes, with a test, and the live count of Palomar's SLO courses on Active programs rises by the courses it joins.",
-      "recheck_note": "S866n, 2026-12-23 (the 10:12Z firing): #5339 merged at 09:53Z. Still owed, one PR: cpl_pathways.js (the college status line and outcomeIndex) and kb/_build_adopt_align.py match without the alias; the SQL test restates the string; the title recall should be a test."
+      "recheck_note": "S872n, 2026-12-24 (the 06:12Z firing): the outline queue's live count of 2026-12-23T22:12Z reads SLOs on 921 of 1,093 Active-program courses at Palomar, 172 left, so the count rose by the 130 the key joins. Still owed, one PR, not started tonight: cpl_pathways.js (the college status line and outcomeIndex) and kb/_build_adopt_align.py match without the alias; the SQL test restates the string; the title recall should be a test."
     },
     {
       "area": "programs",
@@ -2644,7 +2648,7 @@
         "CHEM C180 (Coastline local code, three digits; https://catalog.cccd.edu/courses/chem-c180/ answered 404 on 2026-11-17; no row live)"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-24",
+      "recheck_on": "2026-12-25",
       "owner": "The CPL queue (nightly)",
       "frees": {
         "n": 91,
@@ -2658,7 +2662,7 @@
       ],
       "pillar": "Collect",
       "from": "S821n night run, 2026-12-16 (the 12:12Z firing; docs/session_821_handoff.md, the night section)",
-      "recheck_note": "S866n, 2026-12-23 (the 07:12Z firing): Golden West is next (from 00:00Z Dec 24), then Coastline. #5334 makes the load hold a re-parsed block of an earlier Coast read and name it on the receipt. If #5334 has not merged when Golden West's read is filed, run the loader with --dry first and read its inserted count against the new read's rows; once it has merged, read the receipt's reparsed_held."
+      "recheck_note": "S872n, 2026-12-24 (the 06:12Z firing): Golden West's new-only reread 51525361657 asked 58 courses at /golden-west/courses/<code>/: 10 answered (8 print SLOs, 2 print objectives only) and 48 answered HTTP 404 at both addresses, the 11 common numbers ARTH C1100 to STAT C1000 among them (STAT C1000E and ENGL C1000E answered). Load 51527677957 inserted 50 rows (#5371). Coastline's reread is next, and its load waits on hunt-courses-golden-west-second-blocks-beside-older-read-s872n."
     },
     {
       "kind": "outline_reread",
@@ -2846,22 +2850,20 @@
     {
       "kind": "outline_read_fault",
       "college": "Golden West College",
-      "source": "Course outlines, read run 44251936045",
-      "reason": "a new-only reread asks for 58 courses (the records name 649 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 591); its newest read (run 44251936045) shows a read fault, 63 pages not HTTP 200: look at the read; it is not ranked lower",
-      "found_on": "2026-11-18",
+      "source": "Course outlines, read run 51525361657",
+      "reason": "a new-only reread asks for 50 courses (the records name 649 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 599); its newest read (run 51525361657) shows a read fault, 48 pages not HTTP 200: look at the read; it is not ranked lower",
+      "found_on": "2026-12-24",
       "frees": {
         "n": 75,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py reread_gains() over the filed reads and load receipts",
       "examples": [
-        "ART G106 (HTTP 404)",
-        "ARTH C1100 (HTTP 404)",
-        "ATHL G236 (HTTP 404)"
+        "ACCT G210 (HTTP 404)",
+        "ART G105 (HTTP 404)",
+        "ART G106 (HTTP 404)"
       ],
-      "recheck_on": "2026-12-09",
-      "recheck_was": "2026-11-19",
-      "recheck_cause": "outcome not recorded: no newer read of this college has been filed since the faulted read of 2026-11-18, and the reader fix that read needs is COBI's",
+      "recheck_on": "2026-12-25",
       "owner": "COBI (reader fix)",
       "pillar": "Build",
       "actions": [
@@ -3961,7 +3963,7 @@
         "P SC 11L: live as SC 11L Physical Science Laboratory (report 14384, read 49321901121)",
         "F SC 75F: live as SC 75F Instructor I - State Fire Trng (report 9773)"
       ],
-      "recheck_on": "2026-12-24",
+      "recheck_on": "2026-12-25",
       "owner": "COBI (Courses)",
       "frees": {
         "n": 28,
@@ -3971,7 +3973,7 @@
         "No source"
       ],
       "leaves_when": "The index or reader keeps the two-part subject, with a test on a filed page, and the 28 courses' live rows carry the full code through a guarded update whose receipt holds the before-values.",
-      "recheck_note": "S866n 12:12Z, 2026-12-23: #5343 merged at 11:51Z and supabase-migrate run 51325315057 applied it (success). Live SELECT 12:14Z: 0 rows of the college under an SC code, 30 under F SC or P SC, all 30 planned ids at their full code. Left on this row: a fresh index (a preparation run from 00:00Z Dec 24), which also keys the 91 codes that had none, then the new-only reread with --dry before the load."
+      "recheck_note": "S872n, 2026-12-24 (the 06:12Z firing): the fresh index is filed (run 51527791427, #5370): 1,941 Active codes, seven two-part subjects keyed whole (F SC, O H, P SC, PE A, R E, R F, TH A), an outline for 1,519 of 1,577 record courses. The new-only reread now asks for 91 courses. Left on this row: that reread as a day's full read, with --dry and a count of blocks other reads already hold before the load (hunt-courses-golden-west-second-blocks-beside-older-read-s872n)."
     },
     {
       "area": "programs",
@@ -4141,6 +4143,36 @@
       ],
       "pillar": "Build",
       "from": "COBIx on #4148 (PR B of the noncredit mirror chip), 2026-12-03"
+    },
+    {
+      "area": "courses",
+      "id": "hunt-courses-golden-west-second-blocks-beside-older-read-s872n",
+      "key": "hunt-courses-golden-west-second-blocks-beside-older-read-s872n",
+      "kind": "load_second_block",
+      "college": "Golden West College",
+      "source": "Load 51527677957 of host cccd, slugs golden_west (kb/receipts/course_outcomes_cccd_51527677957.json, 2026-12-24T06:37Z); a live read of course_outcomes at 06:50Z on the receipt's 50 inserted ids, each joined to any other row of the same college, course and kind",
+      "reason": "The load posted Golden West's three filed reads and inserted 50 rows where the new read holds 18 (8 SLO, 10 objective). The other 32 are SLO blocks of the Nov 18 read 44251936045 that the table lacked. Ten of them give a course its first SLO row (CJ G054N, G089N, G090N; COSM G023N, G024N, G071N; COUN G100; ENGL G204, G205, G206). Twenty-two sit beside an SLO row of the Nov 2 read 41399075269 for the same course and page, so 22 courses now hold two SLO blocks, where none did before the load. The older block in each pair carries a heading as its first outcome (\"Course Outcomes\"; MUS G261 also carries institutional outcomes), and seven differ in wording from the newer one. Two objective rows of the new read (MATH G064N, MATH G115S; ids 171700, 171701) repeat the Nov 18 read's rows 26799 and 26804 with the same fingerprint at the page's new address. The receipt reads reparsed_held 0: the hold of #5334 looks only inside one read, never at a block another read already loaded for the course. Counts of courses with SLOs do not move twice (they count a course once); a page that lists blocks shows two. Statewide, a live read at 06:52Z finds 148 courses with SLO rows from more than one read and 123 with objective rows from more than one. It leaves when (1) a reviewed migration deletes the 24 older rows, each guarded by its pair and backed up, as #5338 did for Orange Coast, and (2) the loader holds or names a block when the table already holds one for the same college, course and kind from another read, with a guard test; until (2), run no load of host cccd for Coastline.",
+      "examples": [
+        "CHEM G180: old id 7520 (read 41399075269, 7 items, first item \"Course Outcomes\") beside new id 170667 (read 44251936045, 6 items)",
+        "ENGL G110: old id 7587 (4 items) beside new id 170813 (3 items, different wording: the outline changed between the two reads)",
+        "MATH G115S objectives: old id 26804 (read 44251936045, https://catalog.cccd.edu/courses/math-g115s/) beside new id 171701 (read 51525361657, same 13 items, same fingerprint)"
+      ],
+      "found_on": "2026-12-24",
+      "recheck_on": "2026-12-25",
+      "owner": "COBI (Courses)",
+      "frees": {
+        "n": 24,
+        "what": "course outline rows"
+      },
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "pillar": "Collect",
+      "from": "S872n night run, 2026-12-24 (the 06:12Z firing; docs/session_873_handoff.md, the night section)",
+      "leaves_when": "The 24 older rows are deleted by a reviewed, guarded migration with a backup, and the loader holds or names a second block from another read, with its guard test."
     },
     {
       "kind": "outline_read_fault",

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-24T06:47:38Z",
+ "written_at": "2026-12-24T07:25:21Z",
  "rows": [
   {
    "key": "requirements",
@@ -132,7 +132,7 @@
      "words": "renamed titles on the Exhibits review list (5 brought back, 13 dead ends, 4 dead retires); 0 unacknowledged returned titles (target 0)",
      "owner": "a curator (kb/credential_title_moves.json)",
      "carry": "keep_call",
-     "open": "#exhibits/renamed",
+     "open": "#commons/lists/exhibits/renamed",
      "error": null
     }
    ],
@@ -2136,9 +2136,9 @@
    ],
    "pair": [
     {
-     "n": 133993,
+     "n": 134031,
      "of": null,
-     "words": "outcomes read from 77,317 courses at 93 colleges",
+     "words": "outcomes read from 77,325 courses at 93 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -2146,8 +2146,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 133993,
-    "courses": 77317,
+    "outcomes": 134031,
+    "courses": 77325,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -2243,11 +2243,11 @@
      "west_los_angeles",
      "west_valley"
     ],
-    "reads": 180
+    "reads": 181
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-23T06:26:39Z",
+    "at": "2026-12-24T06:28:08Z",
     "every_hours": null
    },
    "sources": [
@@ -2382,7 +2382,7 @@
       "n": 22,
       "words": "renamed titles on the Exhibits review list (5 brought back, 13 dead ends, 4 dead retires); 0 unacknowledged returned titles (target 0)",
       "owner": "a curator (kb/credential_title_moves.json)",
-      "open": "#exhibits/renamed"
+      "open": "#commons/lists/exhibits/renamed"
      }
     ]
    }
