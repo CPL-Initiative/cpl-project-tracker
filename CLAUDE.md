@@ -172,28 +172,19 @@ already decided about files you read), **exhibit-canonicalization**
    *"name the sessions Sky 844 (session number) instead of the monikers ... it will
    help me stay on track"*).** Older handoffs keep their monikers.
 
-9a. **Context pressure is measurable — warn Sam before the compact instead of
-   discovering it after.**
+9a. **A compact never ends a session (Sam, 2026-12-24, S873, replacing the hand-off before the second compact).**
    `kb/_context_budget.py` reads the live context size in ~50 ms. Run it at session start, after
-   every 10 PR wake-ups or merge sweeps, and before any "done". The hook that fires it:
+   every 10 PR wake-ups or merge sweeps. The hook that fires it:
    [`context_pressure_hook`](docs/reference/context_pressure_hook.md#moved-from-claudemd-s778-2026-12-07).
-   - **Ride through ONE compact; hand off before the second (Sam, 2026-12-18, S839).** Before
-     the first compact (**c0**) keep working: no checkpoint, only commit and push what is in
-     flight at the emergency line. After it (**c1**) the lines below apply.
-   - **Open every reply with the meter's first line, word for word (Sam, 2026-12-23):** *Autocompacts: 1. Room left:
-     60%. **Still working.*** or ***Ending now.*** The meter decides, never the session. If Sam ends it or the work runs
-     out first, write *Ending now* and say which.
-   - **WARN (c1) — ≤110,000 tokens left.** Finish the thought you are on, then run a
-     FULL `/checkpoint`, never a light one. After it, finish only the merges and Ready
-     lines the handoff names, start no new work, and **say the number to Sam**; he may
-     want to spend the runway differently.
-   - **EMERGENCY (c1) — ≤50,000 tokens left.** Room for one checkpoint and nothing
-     else. **Do not ask permission** — a compaction mid-question loses the
-     answer. Write only: **`docs/session_<N+1>_handoff.md`** (stating it was an
-     emergency checkpoint and naming which of Rule 9's 12 artifacts were not
-     refreshed) · the **lane files this run actually moved** · the **`cpl_memory`
-     rows** · **commit + push**. Everything else defers to the next session —
-     which is exactly why the handoff has to name it.
+   - **A session ends only when Sam says so or its work is finished.** Never tell Sam to open a new session because of room.
+     For an unrelated project, a new session is still the better choice; say so.
+   - **Open every reply with the meter's first line, word for word (Sam, 2026-12-23, reworded 2026-12-24):** *Compacted
+     once. **Still working.*** When Sam ends it or the work is done, write *Ending now* in its place and say which.
+   - **≤110,000 tokens left, on every stretch: save short notes,** commit, push, and keep working:
+     **`docs/session_<N+1>_handoff.md`** in a few lines (open, next, Sam's words; the same file each time) · the **lane
+     files this stretch moved** · the **`cpl_memory` rows**. It is not a `/checkpoint`; that runs on Rule 9's commit count
+     and at the end.
+   - **≤50,000 left: push what is in flight** and ride through. After the compact, read the notes and carry on.
    - **Never write "session done"** until `docs/session_<N+1>_handoff.md` is in an open,
      ready PR. Say its path and PR number in your last line. An unmerged handoff is fine.
    - **Night runs and reading the handoff at start:** [`doctrine_provenance`](docs/reference/doctrine_provenance.md#moved-from-claudemd-s840-2026-12-19).
