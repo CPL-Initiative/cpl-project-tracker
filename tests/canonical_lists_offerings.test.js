@@ -33,7 +33,7 @@ check("(file) no email, phone number or web address",
 check("(file) a match has a confidence, and no match has none",
   DATA.rows.every((r) => (get(r, "credentials").length > 0) === (get(r, "match_confidence") > 0)));
 
-function mount(hash, textFails) {
+function mount(hash, textFails, catalog) {
   const dom = new JSDOM("<!doctype html><html><head></head><body><div id=\"commons-root\"></div></body></html>",
     { url: "https://cpl-initiative.github.io/cpl-project-tracker/index.html" + hash, runScripts: "dangerously" });
   const w = dom.window, calls = [], asked = [];
@@ -42,7 +42,8 @@ function mount(hash, textFails) {
     calls.push((init && init.method) || "GET");
     const text = /kb\/caep_descriptions\.json$/.test(String(url));
     if (text) asked.push(1);
-    const ok = text ? !textFails : /kb\/caep_offerings\.json$/.test(String(url)), body = text ? TEXT_RAW : RAW;
+    const cat = !!catalog && /it_ai_credential_catalog\.json$/.test(String(url));
+    const ok = text ? !textFails : cat || /kb\/caep_offerings\.json$/.test(String(url)), body = text ? TEXT_RAW : cat ? JSON.stringify({ credentials: catalog }) : RAW;
     return Promise.resolve({ ok: ok, status: ok ? 200 : 404, headers: { get: () => null },
       text: () => Promise.resolve(ok ? body : ""), json: () => (ok ? Promise.resolve(JSON.parse(body)) : Promise.reject(new Error("404"))) });
   };
@@ -99,6 +100,40 @@ const n = (x) => x.toLocaleString("en-US");
   await a.w.CPL_CANONICAL_LISTS.boot(a.d.getElementById("commons-root"), "offerings/rop");
   await settle();
   check("(address) a filter's address opens on it", Array.from(a.d.querySelectorAll(".ccl-table tbody tr")).every((t) => /ROP/.test(t.children[1].textContent)) && a.d.querySelectorAll(".ccl-table tbody tr").length > 0);
+  /* Inside Credentials (Sam, 2026-12-24): each credential a partner teaches is there, with its programs. */
+  const shownRows = DATA.rows.filter((r) => get(r, "taught_by") !== "national_online_catalog");
+  const names = new Set([].concat(...shownRows.map((r) => get(r, "credentials"))));
+  const top = "Certified Nursing Assistant (CNA)", ofTop = shownRows.filter((r) => get(r, "credentials").includes(top)).length;
+  const c = mount("#commons/lists/credentials/taught", false, [{ id: "C1", name: "CompTIA Security+", issuer: "CompTIA" },
+    { id: "C2", name: "CompTIA Network+", issuer: "CompTIA" }, { id: "C3", name: "CompTIA Network+", issuer: "Another" }, { id: "C4", name: "Not taught", issuer: "X" }]);
+  await c.w.CPL_CANONICAL_LISTS.boot(c.d.getElementById("commons-root"), "credentials/taught");
+  await settle();
+  const button = (re, at) => Array.from(c.d.querySelectorAll((at || "#ccl-panel") + " button")).find((b) => re.test(b.textContent));
+  check("(credentials) each credential a partner teaches is in the list, once", c.d.querySelector(".ccl-note").textContent.includes("of " + n(names.size) + " loaded"));
+  check("(credentials) a name exactly one catalog row holds joins that row; two rows with it get no guess",
+    button(/^All \(/).textContent === "All (" + n(names.size + 3) + ")");
+  const row = () => Array.from(c.d.querySelectorAll(".ccl-table tbody tr")).find((t) => t.textContent.includes(top));
+  check("(credentials) a row says how many programs", row().textContent.includes(n(ofTop) + " programs"));
+  row().querySelector(".ccl-item-btn").click(); await settle();
+  const li = () => c.d.querySelectorAll(".ccl-taught li").length;
+  check("(credentials) its details list the first eight", li() === 8);
+  button(new RegExp("^Show all " + n(ofTop) + "$")).click();
+  check("(credentials) and then every one", li() === ofTop);
+  const one8 = c.d.querySelector(".ccl-taught button"), name8 = one8.textContent;
+  one8.click(); await settle();
+  check("(credentials) a program opens in the learning partner view", c.w.CPL_CANONICAL_LISTS.address().startsWith("commons/lists/offerings")
+    && c.d.querySelector(".ccl-side-h").textContent.trim().toLowerCase() === name8.trim().toLowerCase() && !!button(/Certified Nursing Assistant \(CNA\)/, ".ccl-side"));
+  button(/Certified Nursing Assistant \(CNA\)/, ".ccl-side").click(); await settle();
+  check("(credentials) and its credential leads back", c.w.CPL_CANONICAL_LISTS.address().startsWith("commons/lists/credentials") && c.d.querySelector(".ccl-side-h").textContent.includes(top) && li() === 8);
+  const l = mount("#commons/lists/offerings/rop");
+  l.w.localStorage.removeItem("cpl_team_pass");
+  await l.w.CPL_CANONICAL_LISTS.boot(l.d.getElementById("commons-root"), "offerings/rop");
+  const gated = !l.d.querySelector(".ccl-table");
+  const unlock = async () => { l.w.localStorage.setItem("cpl_team_pass", "correct-horse"); l.w.dispatchEvent(new l.w.Event("cpl-team-pass-unlocked")); await settle(); };
+  await unlock();
+  const held = l.w.CPL_CANONICAL_LISTS.address() === "commons/lists/offerings/rop" && /ROP/.test(l.d.querySelector(".ccl-table tbody tr").children[1].textContent);
+  await unlock();
+  check("(address) a filter opened before signing in is still on after it", gated && held && l.w.CPL_CANONICAL_LISTS.address() === "commons/lists/offerings/rop");
   console.log(failed + " failed");
   process.exit(failed ? 1 : 0);
 })();

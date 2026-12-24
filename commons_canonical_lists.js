@@ -59,6 +59,7 @@
   var QUEUES = {
     crs: { list: CR_FILTERS, name: "Queue", all: "All queues" },
     offerings: { list: OFFER_FILTERS, name: "Show", all: "All but online catalogs" },
+    credentials: { list: [{ id: "taught", label: "Taught by learning partners" }], name: "Show", all: "All credentials" },
     connections: { list: [{ id: "live", label: "Live" }, { id: "todo", label: "Not live yet" }], name: "Show", all: "All connections" },
     exhibits: { list: [{ id: "titles", label: "Waiting for a title" }, { id: "look", label: "Another look" },
       { id: "rename", label: "Waiting for a rename" }, { id: "renamed", label: "Renamed titles" }], name: "Queue", all: "All exhibits" }
@@ -121,7 +122,7 @@
       canonical: "A catalog, with names as each issuer publishes them.",
       source: "kb/it_ai_credential_catalog.json",
       where: "kb/it_ai_credential_catalog.json",
-      caption: "Industry credentials from the credential catalog. Issuer skill text is shown only when the catalog or library/adopt/credential_skills.json stores it. The ASE automotive certifications colleges use in MAP are listed too; open one to see which colleges list credit for it, which likely match, and how to ask.",
+      caption: "Industry credentials from the credential catalog. Issuer skill text is shown only when the catalog or library/adopt/credential_skills.json stores it. The ASE automotive certifications colleges use in MAP are listed too; open one to see which colleges list credit for it, which likely match, and how to ask. So are the credentials learning partners teach; open one to see the programs.",
       relies: "Matching a credential's skills to courses, linking credentials to MAP exhibits, the articulations CPL Pathways suggests a college adopt, and lining credentials up with workforce certifications."
     },
     programs: {
@@ -1351,7 +1352,8 @@
     return Promise.all([
       getJSON("kb/it_ai_credential_catalog.json"),
       getJSON("library/adopt/credential_skills.json").catch(function () { return { skills: {} }; }),
-      aseRows()
+      aseRows(),
+      taughtCredentials()
     ]).then(function (pair) {
       var cat = pair[0] || {}, extra = (pair[1] && pair[1].skills) || {};
       var rows = (cat.credentials || []).map(function (c) {
@@ -1378,8 +1380,81 @@
         };
       });
       rows = rows.concat(pair[2]);
+      rows = rows.concat(placeTaught(rows, pair[3]));
       return { rows: rows, total: rows.length };
     });
+  }
+  /* The credentials learning partners teach, inside Credentials (Sam, 2026-12-24: "integrate all these in credentials").
+     Each program's record names the credential it matches. That name joins a catalog row only when exactly one row has
+     the same name; any other stands as a row of its own, like the ASE titles, and is never guessed onto one. Listings
+     resold from the national online catalogs are left out, as the partner list leaves them out until asked. */
+  function taughtCredentials() {
+    return offeringRows().then(function (rows) {
+      var by = {};
+      rows.forEach(function (r) {
+        if (inQueue("offerings", r, "all")) r.credentials.forEach(function (c) { (by[c] = by[c] || []).push(r); });
+      });
+      state.partnerError = "";
+      return by;
+    }, function (e) {
+      state.partnerError = "The learning partner programs did not load (" + (e && e.message || e) + "). Reload the page to try again.";
+      return {};
+    });
+  }
+  function placeTaught(rows, by) {
+    var named = {}, added = [];
+    rows.forEach(function (r) { var k = esc(r.title).trim().toLowerCase(); (named[k] = named[k] || []).push(r); });
+    Object.keys(by).sort().forEach(function (c) {
+      var same = named[c.trim().toLowerCase()] || [], row = same.length === 1 ? same[0] : null;
+      if (!row) {
+        row = { title: c, statusRaw: "Named in learning partner records", code: "", also: "", partner: true, narrative: {}, fields: [] };
+        added.push(row);
+      }
+      row.taught = by[c];
+      row.queues = { taught: 1 };
+    });
+    return added;
+  }
+  /* Open one row of a list, whichever list is on screen. */
+  function openRow(tab, find) {
+    var bag = bagFor(tab);
+    (bag.ready && !bag.error ? Promise.resolve() : loadTab(tab, false)).then(function () {
+      var row = bagFor(tab).rows.filter(find)[0];
+      openList(tab);
+      if (!row) return;
+      state.query = esc(row.title);
+      pick(row);
+      focusRow();
+    });
+  }
+  function focusRow() {
+    var b = state.host && state.host.querySelector('.ccl-table tr[aria-current="true"] .ccl-item-btn');
+    if (b) b.focus();
+  }
+  function taughtBlock(list) {
+    var box = el("div", { "data-taught": "" }), schools = {};
+    list.forEach(function (r) { schools[r.school] = 1; });
+    var n = Object.keys(schools).length;
+    box.appendChild(el("p", { class: "ccl-dd", text: fmt(list.length) + (list.length === 1 ? " program" : " programs") + " at " + fmt(n) + (n === 1 ? " school" : " schools") }));
+    var ul = el("ul", { class: "ccl-taught" });
+    function add(rows) {
+      rows.forEach(function (r) {
+        ul.appendChild(el("li", {}, [wordBtn(r.title, function () { openRow("offerings", function (x) { return x.code === r.code; }); }),
+          el("span", { class: "ccl-code", text: [r.school, r.county ? r.county + " County" : "", r.taughtBy].filter(Boolean).join(" · ") })]));
+      });
+    }
+    var sorted = list.slice().sort(function (a, b) { return a.school.localeCompare(b.school) || a.title.localeCompare(b.title); });
+    add(sorted.slice(0, 8));
+    box.appendChild(ul);
+    if (sorted.length > 8) {
+      var all = wordBtn("Show all " + fmt(sorted.length), function () {
+        add(sorted.slice(8));
+        all.remove();
+        ul.children[8].querySelector("button").focus();
+      });
+      box.appendChild(all);
+    }
+    return box;
   }
   /* The ASE titles colleges use in MAP, each a row whose sidebar shows every college's credit state (Wave 2 item 8 folded
      #commons/ase in here). They stand beside the catalog's own ASE tests, never matched to them: the two name the tests
@@ -1628,7 +1703,12 @@
     if (offerAsked) return;
     offerAsked = true;
     getJSON("kb/caep_descriptions.json").then(function (j) { offerText = j; }, function () { offerText = { failed: true }; })
-      .then(function () { if (state.host && state.tab === "offerings") paint(); });
+      .then(function () {
+        if (!state.host || state.tab !== "offerings") return;
+        var on = document.activeElement, held = !!on && on.classList.contains("ccl-item-btn");
+        paint();
+        if (held) focusRow();
+      });
   }
   function offerDescription(id) {
     if (!offerText) return "Loading…";
@@ -1658,7 +1738,18 @@
     });
   }
 
+  var offerRows = null;
+  function offeringRows() {
+    if (!offerRows) {
+      offerRows = readOfferings();
+      offerRows.catch(function () { offerRows = null; });
+    }
+    return offerRows;
+  }
   function loadOfferings() {
+    return offeringRows().then(function (rows) { return { rows: rows, total: rows.length }; });
+  }
+  function readOfferings() {
     return getJSON("kb/caep_offerings.json").then(function (j) {
       var F = j.fields, T = j.tables;
       var rows = j.rows.map(function (raw) {
@@ -1675,12 +1766,12 @@
           county: esc(o.county),
           taughtBy: OFFER_WORD[o.taught_by] || o.taught_by,
           credential: o.credentials.join("; "),
+          credentials: o.credentials,
           sure: o.credentials.length ? o.match_confidence : null,
           fields: fieldsOf([
             ["School or college", o.institution],
             ["Taught by", OFFER_WORD[o.taught_by] || o.taught_by],
             ["Provider, as recorded", o.provider],
-            ["Credential it matches", o.credentials.join("; ")],
             ["Why it matches", OFFER_WHY[o.match_flag] || o.match_flag],
             ["Credential the school names", o.credential_stated],
             ["Hours", o.hours],
@@ -1692,7 +1783,7 @@
         };
       });
       if (rows.length !== j.count) throw new Error("The file says " + fmt(j.count) + " programs and holds " + fmt(rows.length) + ".");
-      return { rows: rows, total: rows.length };
+      return rows;
     });
   }
 
@@ -1961,6 +2052,10 @@
       ".ccl-tab[aria-current=true]{font-weight:700;border-color:var(--seal-blue);background:var(--seal-blue);color:var(--on-seal-blue);}",
       ".ccl-parts{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 6px;}",
       ".ccl-parts span{font-weight:400;}",
+      ".ccl-taught{list-style:none;margin:4px 0;padding:0;}",
+      ".ccl-taught li{margin:0 0 6px;}",
+      "[data-taught] .ccl-word{text-align:left;padding-left:0;padding-right:0;}",
+      ".ccl-taught .ccl-code{display:block;margin:0;}",
       ".ccl-pill{font-size:11px;font-weight:400;padding:1px 6px;border-radius:999px;background:var(--cmn-surface);color:var(--cmn-muted);border:1px solid var(--cmn-line);}",
       ".ccl-tab[aria-current=true] .ccl-pill{background:transparent;color:var(--on-seal-blue);border-color:var(--on-seal-blue);}",
       ".ccl-cap{font-size:13px;color:var(--cmn-muted);line-height:1.45;margin:0 0 8px;}",
@@ -2577,6 +2672,7 @@
     panel.appendChild(cap);
     if (bag.error) panel.appendChild(el("p", { class: "ccl-err", role: "status", text: bag.error }));
     if (tab === "credentials" && state.aseError) panel.appendChild(el("p", { class: "ccl-err", role: "status", text: state.aseError }));
+    if (tab === "credentials" && state.partnerError) panel.appendChild(el("p", { class: "ccl-err", role: "status", text: state.partnerError }));
     if (tab === "exhibits" && state.exhibitErr) panel.appendChild(el("p", { class: "ccl-err", role: "status", text: state.exhibitErr }));
     if (!bag.ready) panel.appendChild(el("p", { class: "ccl-cap", text: bag.loading ? "Reading this list…" : "This list has not loaded." }));
 
@@ -2624,7 +2720,7 @@
       function qBtn(id, label, n) {
         var b = el("button", { type: "button", class: "ccl-word", "aria-pressed": state.queueFilter === id ? "true" : "false", text: label + " (" + fmt(n) + ")" });
         b.addEventListener("click", function () {
-          state.queueFilter = id;
+          state.queueFilter = tab === "credentials" && state.queueFilter === id ? "all" : id;
           state.visible = PAGE;
           state.words = "";
           noteAddress();
@@ -2632,7 +2728,8 @@
         });
         qrow.appendChild(b);
       }
-      qBtn("all", Q.all, bag.rows.filter(function (r) { return inQueue(tab, r, "all"); }).length);
+      if (tab === "credentials") qrow = tools;
+      else qBtn("all", Q.all, bag.rows.filter(function (r) { return inQueue(tab, r, "all"); }).length);
       Q.list.forEach(function (f) {
         if (qCounts[f.id] || state.queueFilter === f.id) qBtn(f.id, f.label, qCounts[f.id]);
       });
@@ -2642,7 +2739,7 @@
     cur.addEventListener("click", function () { state.curateOpen = !(state.curateOpen && !state.desk); state.desk = ""; paint(); });
     if (!meta.readOnly) tools.appendChild(cur);
     panel.appendChild(tools);
-    if (qrow) panel.appendChild(qrow);
+    if (qrow && qrow !== tools) panel.appendChild(qrow);
 
     if (FILTERS[tab]) {
       var filters = el("div", { class: "ccl-tools" });
@@ -2763,6 +2860,7 @@
       btn.addEventListener("click", function (e) { e.stopPropagation(); pick(r); });
       td.appendChild(btn);
       if (r.code && (tab === "courses" || tab === "credentials")) td.appendChild(el("span", { class: "ccl-code", text: r.code }));
+      if (tab === "credentials" && r.taught) td.appendChild(el("span", { class: "ccl-code", text: fmt(r.taught.length) + (r.taught.length === 1 ? " program" : " programs") }));
       if (!SUBJECT_COL[tab] && r.also) td.appendChild(el("span", { class: "ccl-code", text: "Also: " + r.also }));
       if (FILTERS[tab] && (r.college || r.code)) td.appendChild(el("span", { class: "ccl-code", text: [r.college, r.code].filter(Boolean).join(" · ") }));
       if (tab === "offerings") td.appendChild(el("span", { class: "ccl-code", text: [r.school, r.county ? r.county + " County" : ""].filter(Boolean).join(" · ") }));
@@ -3540,6 +3638,9 @@
       else block.appendChild(el("p", { class: "ccl-dd", text: value }));
       body2.appendChild(block);
     }
+    if (tab === "offerings" && selected.credentials.length) addItem("Credential it matches", "", el("div", {}, selected.credentials.map(function (c) {
+      return wordBtn(c, function () { openRow("credentials", function (x) { return x.taught && x.taught.some(function (y) { return y.code === selected.code; }) && esc(x.title).trim().toLowerCase() === c.trim().toLowerCase(); }); });
+    })));
     if (tab === "offerings") addItem("Description", "", el("p", { class: "ccl-dd", style: "white-space:pre-line", text: offerDescription(selected.code) }));
     if (!meta.readOnly) addItem("Status", rowStatus(tab, selected));
     if (!meta.readOnly && rowStatus(tab, selected) === "Not curated") addItem("Proposed title", rowProposed(tab, selected));
@@ -3555,8 +3656,9 @@
     if (selected.primary) addItem("Primary subject", selected.primary);
     if (tab === "subjects" && selected.note) addItem("Note", selected.note);
     if (selected.secondary) addItem("Secondary subjects", selected.secondary);
+    if (tab === "credentials" && selected.taught) addItem("Learning partners that teach it", "", taughtBlock(selected.taught));
     if (selected.ase) addItem("Credit at each college", "", aseBlock(selected));
-    else if (!meta.readOnly && !selected.pending) narrativeBlocks(selected).forEach(function (n) { body2.appendChild(n); });
+    else if (!meta.readOnly && !selected.pending && !selected.partner) narrativeBlocks(selected).forEach(function (n) { body2.appendChild(n); });
     (selected.fields || []).forEach(function (f) {
       if (f.label === "Reviewed by" || /email/i.test(f.label)) return;
       addItem(f.label, f.value);
@@ -3567,8 +3669,8 @@
       if (behind && behind.courses.length) addItem("Courses behind this title", "", coursesBlock(behind));
       if (behind && behind.ids.length) addItem("In MAP", "", mapIdsBlock(behind.ids));
     }
-    addItem("Official list", meta.canonical);
-    addItem("Source", selected.ase ? "kb/exhibits_related.json, the credential reference's titles" :
+    addItem("Official list", selected.partner ? "No. The name learning partner programs are matched to; no single catalog entry has it." : meta.canonical);
+    addItem("Source", selected.partner ? META.offerings.source : selected.ase ? "kb/exhibits_related.json, the credential reference's titles" :
       selected.pending ? { look: "kb/exhibits_sweep.json", rename: "kb/exhibits_related.json" }[selected.pending.kind] || "kb/exhibits_review.json" : selected.record || meta.source);
     addItem("What depends on this list", meta.relies);
     if (selected.basis && selected.basis.length) {
@@ -3593,7 +3695,7 @@
     state.tab = next;
     state.words = words;
     if (QUEUES[next]) {
-      state.queueFilter = queueWord || "all";
+      state.queueFilter = queueWord || (opts && opts.again && state.queueFilter) || "all";
       if (queueWord) { state.statusFilter = "all"; state.curateOpen = false; state.visible = PAGE; }
     } else state.queueFilter = "all";
     if (words) { state.query = words; state.statusFilter = "all"; state.curateOpen = false; state.visible = PAGE; delete state.picked[next]; }
@@ -3625,11 +3727,16 @@
     return openWords().then(function () { paint(); prefetchCounts(); return true; });
   }
 
+  /* Signing in on a filtered address, or on one that names a row, opens what it asked for. */
+  function bootAgain() {
+    var at = bagFor(state.tab).ready ? state.tab : address().replace("commons/lists/", "");
+    boot(state.host, at, { noted: state.noted, again: true });
+  }
   window.addEventListener("cpl-team-pass-unlocked", function () {
-    if (state.host) boot(state.host, state.tab, { noted: state.noted });
+    if (state.host) bootAgain();
   });
   window.addEventListener("cpl-session-changed", function () {
-    if (state.host) boot(state.host, state.tab, { noted: state.noted });
+    if (state.host) bootAgain();
   });
 
   window.CPL_CANONICAL_LISTS = {
