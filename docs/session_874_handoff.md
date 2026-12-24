@@ -29,6 +29,8 @@ Spend: not available.
 - Then, mid-build: those three *"are for the **new canonical Commons view**, not the old Commons view."* New Commons
   features go on `#commons/lists`; the front page (`#commons`) gets none
   (`r-commons-ai-assist-key-numbers-arrange-sam-2026-12-24`).
+- On the picture of it: *"mock looks good. go with smaller font on metrics--keeping all the same size. I want as clea a looks as
+  possible"*, then *"change title Common CRs to Credit Recs"*. Both are in #5387.
 - *"Yes, let's get the memory clean"* (Dec 23, relayed in the message below).
 
 ## What shipped
