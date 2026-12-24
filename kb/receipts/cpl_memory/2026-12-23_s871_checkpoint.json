@@ -1,0 +1,13 @@
+{
+ "what": "cpl_memory row for S871's checkpoint: one decision, insert-only, with its create row in cpl_memory_log.",
+ "written_at": "2026-12-23",
+ "row_count": 1,
+ "slugs": [
+  "d-exhibits-renames-on-commons-list-s871"
+ ],
+ "ids": [
+  "6a1cca6c-49b1-4274-9195-67a069af8a8f"
+ ],
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug='d-exhibits-renames-on-commons-list-s871'); delete from public.cpl_memory where slug='d-exhibits-renames-on-commons-list-s871';",
+ "live_select": "the insert returned the id and slug above"
+}

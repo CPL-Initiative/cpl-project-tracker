@@ -1711,11 +1711,9 @@ function colSlug(n){
   return colSlugRaw(t);
 }
 function colSlugRaw(n){ return String(n||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""); }
-/* ⚠️ MOJIBAKE IN THE PAYLOAD (2026-12-02): ccr_universe_members.json writes
- * Cañada College as UTF-8 bytes read as Latin-1 ("CaÃ±ada"). The raw string
- * stays the match key, because roster rows carry it; only what a reader sees
- * is repaired, and only when the string carries the Ã or Â tell-tale. The
- * builder is fixed upstream, never here. */
+/* A safety net since S870: kb/_build_ccr_universe.py repairs the names it
+ * writes, so ccr_universe_members.json holds "Cañada College" clean. This
+ * still repairs a label that arrives as UTF-8 bytes read as Latin-1. */
 function colFixText(n){
   var t=String(n||"");
   if(!/[ÃÂ]/.test(t)) return t;

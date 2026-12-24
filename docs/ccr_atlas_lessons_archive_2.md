@@ -482,3 +482,11 @@ The status chips read `--chip-<role>` and `--chip-<role>-edge` by day and at nig
 seal-blue fill writes `var(--on-accent)`. White on the night canvas's `#7DA1D4` read 2.65:1 on the member-row
 hover, Put back's hover and the pressed Night word; no route reaches those states. Guard:
 `tests/ccr_skyview_first_light.test.js`.
+
+## Moved from lanes/skyview-ccr-interface.md (S870)
+
+Drop aim, the end of the entry as it stood (S766 batch 1, 2026-12-03):
+
+  nearest dot. On MUSI M1532 the orbiters sit 9.3 world units out, so at zoom 1 a pointer 6 px up
+  used to land MUSL 2A on an orbiter. Reading is unchanged. The ~9.5 px jump at first pickup was the
+  foot growing a hint line and the flat map re-centring; `fitCanvas` now anchors the top edge.

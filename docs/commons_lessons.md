@@ -953,3 +953,10 @@ Verbatim in [`commons_lessons_archive_2`](commons_lessons_archive_2.md), *Moved 
   do, so both keep being written (`commons_views_retirement_plan.md`, item 10).
 - **Repair a garbled name where it is written.** SkyView repaired Cañada College for one filter in December; the other
   readers still showed it garbled until both builders repaired it (#5360).
+
+## 2026-12-23 (Sky 871): Review leaves the Exhibits tab, and one slug behind two rows
+
+- **A test that looks a row up by slug must say which row (#5363).** A second rulings row filed under an existing slug turned `main` red and blocked every merge. The check now names the slug and the words it expects.
+- **Moving a view's address strands what only that view drew.** Once Review had no address, Related titles, Course details, side by side and possible duplicate went with it, though Sam had asked for each. List what a view alone draws before redirecting it, and say where each goes.
+- **A changed default view breaks tests that never named it.** Fourteen Exhibits tests relied on the tab opening on Review. A test should open the view it checks by its address.
+- **An accessibility target that clicks before the tab finishes opening is undone by the visit reset.** The Progress target timed out on `main` too; opening the view by address fixed it.

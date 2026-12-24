@@ -81,8 +81,8 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lessons docs | 98 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 123 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 85 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 819 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1763** | |
+| Session handoffs | 820 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1764** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -133,6 +133,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-23 (Sky 871, Sam's session, full checkpoint at WARN): #5363 (`fixes-main`: the merge-rule test reads the row it means), #5364 (exhibit titles waiting for a name open on the Commons list, open), and a pushed branch that moves the renames there. Handoff `session_872_handoff.md`.
 - 2026-12-23 (Sky 869, Sam's session, full checkpoint at WARN): #5356 (every reply opens with a plain line, still working or ending now), #5357 (the old Common Course Reference tab deleted), #5358 (the public memory digest, the last rulings without a memory row, the sweep of open rows).
 - 2026-12-23 (Sky 867, Sam's session, full checkpoint at WARN): #5348 (student totals keep a row with a blank student id), #5349 (Sam's Dec 23 rulings and the documents Sky 866 owed), #5350 (the live read of five exhibit titles), #5351 (a newer approved row beats the AI-checked stamp; with COBIx), rulings on misfiled courses 105 to 109; `docs/session_868_handoff.md`.
 - 2026-12-23 (Sky 866, Sam's session, PARTIAL checkpoint at WARN; its documents written by Sky 867): #5323 (dashboard cards: average units, JSTs uploaded, the Apprenticeship Sprint card), #5324 (Sam's rulings on misfiled courses 80 to 99), #5327 (star table headings in order, the trends footnote readable in dark); `docs/session_867_handoff.md`.

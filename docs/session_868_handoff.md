@@ -2,7 +2,7 @@
 title: "Session 868 handoff (written by Sky 867)"
 tags: [handoff, session]
 superseded: true
-superseded_by: session_871_handoff.md
+superseded_by: session_872_handoff.md
 ---
 
 # Session 868 handoff (from Sky 867, 2026-12-23)

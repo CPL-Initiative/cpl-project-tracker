@@ -81,8 +81,11 @@ gitignored (45 MB of derived text) and published to the public Supabase Storage
 bucket `ccr-desc` by .github/workflows/skyview-desc-shards.yml — Sam's lean,
 2026-08-24: "I expect we'll put the shards on supabase."
 """
-import argparse, json, math, os, re, unicodedata, zlib
+import argparse, json, math, os, re, sys, unicodedata, zlib
 from collections import defaultdict
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _text_repair import fix_moji  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLANK = "(no discipline yet)"
@@ -703,7 +706,8 @@ def write_members(mem_payload, placed_ids, out_rel):
                   "course code, college index]]. Control numbers are the CCC prefix "
                   "stripped; re-add it to write CN:CCC<9 digits>. READ-ONLY extract.",
         "_generated_from": mem_payload.get("generated_at"),
-        "colleges": mem_payload.get("colleges") or [],
+        # Repaired here, once, for every SkyView reader: the source writes Cañada College as "CaÃ±ada" (S870).
+        "colleges": [fix_moji(c) for c in mem_payload.get("colleges") or []],
         "counts": {
             "identities": len(out),
             "members": sum(len(v) for v in out.values()),

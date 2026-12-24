@@ -45,16 +45,14 @@ Points with no college are counted, faded or hidden, never assigned one. While a
 Isolate keeps the identity groups on its island drawn faded as drop targets, never counted (Sam, 2026-12-02,
 8:16 PM PT). College
 names are matched trimmed, because the course payload writes two of them with a trailing space.
-Cañada's mojibake label is repaired for display only. "X Credit" folds into "X" where both exist
+Cañada College is written clean by both builders since S870. "X Credit" folds into "X" where both exist
 (`collegeKey`: the North Orange and San Diego continuing education pairs, Sam, 2026-12-02, 4:23 PM PT).
 `tests/ccr_skyview_college.test.js` checks both indexes against the payloads.
 
 **Drops, saves and the C-ID rule (S766 batch 1, 2026-12-03).**
 - *Drop aim.* A drop takes, in order: an identity whose circle holds the pointer; an identity within
   radius+6 px over a stand-alone; a stand-alone only with the pointer inside its own dot; else the
-  nearest dot. On MUSI M1532 the orbiters sit 9.3 world units out, so at zoom 1 a pointer 6 px up
-  used to land MUSL 2A on an orbiter. Reading is unchanged. The ~9.5 px jump at first pickup was the
-  foot growing a hint line and the flat map re-centring; `fitCanvas` now anchors the top edge.
+  nearest dot. Why, measured on MUSI M1532: `ccr_atlas_lessons_archive_2`, *S870*.
 - *Staged moves persist* to localStorage `skyview:staged:<members _generated_from>` (moves only),
   restore once after the roster loads, drop and name stale entries, and arm a `beforeunload` guard
   only while a move is staged. *Saved moves stay* where they were saved, "saved, waiting for the next
@@ -67,6 +65,9 @@ Cañada's mojibake label is repaired for display only. "X Credit" folds into "X"
   a C-ID may fold into a C-ID or CCN group. The layout and members files are untouched by the build.
 - *Shared key.* `noteCourse` dedupes on `(code, collegeKey)`, so the 1,322 control numbers that only
   differed by a "Credit" label move again: refused keys fell from 1,761 to 439.
+
+**DONE (#5354, 2026-12-23):** SkyView opens on Pan; Move is one click; Esc lets go of a carried course; Undo (Ctrl+Z)
+takes unsaved drops back one at a time; the closest zoom is four times closer.
 
 **Swept end to end** (`npm run sweep`; not in `js-tests.yml`): verbatim in [`ccr_atlas_lessons_archive_2`](../../ccr_atlas_lessons_archive_2.md), *Moved from the lane (S792 checkpoint 2)*.
 
