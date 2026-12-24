@@ -18516,6 +18516,20 @@
     {
      "created": "",
      "governs": [],
+     "n": 869,
+     "path": "docs/session_869_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 869 handoff (written by Sky 868)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "",
+     "governs": [],
      "n": 868,
      "path": "docs/session_868_handoff.md",
      "status": null,

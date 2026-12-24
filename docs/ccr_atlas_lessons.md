@@ -1969,3 +1969,13 @@ Sam asked on 2026-09-21 for a sheet "to manage the adjustments to what we curren
 - **An attribution is part of a ruling.** S766 dated Isolate's drop targets to Sam's 4:23 PM words; his words covered
   the Credit-label fold only. The memory row was corrected by a receipted UPDATE, and `sam_rulings.md` now carries the
   day's rulings, so the next session reads them there before asking.
+
+## 2026-12-23 (S868): letting go, Undo, and a closer zoom (#5354)
+
+- **A message can be right about the code and wrong about the screen.** Since September a stand-alone course dropped on
+  open ground was recorded as left there, and the hint said so, while its dot was drawn back at home. The check read the
+  record, not the picture. The new test asks what sits under the pointer at both places.
+- **One place says where a dot is.** The fix was small because the drawing, the connecting lines and the clicking could
+  all ask `nodeXY()`. A new reader of a dot's place asks it too.
+- **The opening mode is the real fix for an accidental grab.** Undo repairs a stray drop; opening on Pan stops most of
+  them from happening.
