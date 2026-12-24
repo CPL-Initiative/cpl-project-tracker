@@ -782,7 +782,7 @@
    "source": "ACE Military Guide (acenet.edu)",
    "reason": "Page now returns HTTP 200 but robots.txt and terms return an empty app shell, so permission cannot be read; do not scrape (Nov 17 check was HTTP 500)",
    "found_on": "2026-11-17",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-31",
    "owner": "Common CRs (recorded recheck of robots and terms only, no scraping)",
    "examples": [
     "robots.txt returns app shell",
@@ -802,7 +802,8 @@
    "pillar": "Collect",
    "rank": null,
    "what_is_unreachable": "ACE credit recommendation text for military exhibits MAP does not send",
-   "note": "examples are status checks, not records"
+   "note": "examples are status checks, not records",
+   "recheck_note": "S872n, 2026-12-24 about 12:17Z: www.acenet.edu/robots.txt answers HTTP 200 as text (504 bytes; it disallows SharePoint form and list paths only) and www.acenet.edu/Pages/Terms-of-Use.aspx answers HTTP 200 with readable text. The terms' Prohibited Technical Uses bar 'any robot, spider, scraper, or other automated means to access the Sites for any purpose without our express written permission'. So the permission is now readable and it is a no: reading the guide by machine needs ACE's written permission, a person's ask. The guide's own host, militaryguide.acenet.edu, is outside this session's network (the proxy refused it), so its robots.txt was not read. Nothing was scraped."
   },
   {
    "area": "courses",
@@ -885,7 +886,7 @@
    "source": "kb/_ncl_lookup_per_college.py:65-69 HELD; kb/reference/ncl_lookup_per_college_s757.json",
    "reason": "14 lookup colleges held (verdict on, self-test passes) with no owner, expiry or hunt row; labels 'plain session' / 'off tonight' (Nov 30)",
    "found_on": "2026-12-02",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-31",
    "owner": "Sky (Programs)",
    "examples": [
     "El Camino 116/123",
@@ -907,7 +908,8 @@
    "pillar": "Curate",
    "rank": null,
    "what_is_unreachable": null,
-   "note": "suggested owner in the Programs check: Sky fix 4b (routed, not landed)"
+   "note": "suggested owner in the Programs check: Sky fix 4b (routed, not landed)",
+   "recheck_note": "S872n, 2026-12-24 about 12:17Z: unchanged on main. kb/_ncl_lookup_per_college.py still holds the same 14 colleges in HELD (seven 'plain session', seven 'off tonight', the labels of Nov 30) and kb/reference/ncl_lookup_per_college_s757.json reads 78 colleges on (14 of them held) and 40 off. No lookup ran for them tonight: 3 programs are ready to read, under tail mode's floor of 25."
   },
   {
    "area": "programs",
@@ -917,7 +919,7 @@
    "source": "kb/reference/ncl_lookup_per_college_s757.json (self-test 'off')",
    "reason": "5 colleges off with no recheck date; re-run after Mission and Madera's editions are fixed",
    "found_on": "2026-12-02",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-31",
    "owner": "Sky (Programs)",
    "examples": [
     "Cerritos 153/263",
@@ -939,7 +941,8 @@
    "pillar": "Collect",
    "rank": null,
    "what_is_unreachable": null,
-   "note": "suggested owner in the Programs check: Sky fix 4b (routed, not landed)"
+   "note": "suggested owner in the Programs check: Sky fix 4b (routed, not landed)",
+   "recheck_note": "S872n, 2026-12-24 about 12:17Z: unchanged on main. kb/_ncl_lookup_per_college.py still holds the same 14 colleges in HELD (seven 'plain session', seven 'off tonight', the labels of Nov 30) and kb/reference/ncl_lookup_per_college_s757.json reads 78 colleges on (14 of them held) and 40 off. No lookup ran for them tonight: 3 programs are ready to read, under tail mode's floor of 25."
   },
   {
    "area": "programs",
@@ -949,7 +952,7 @@
    "source": "kb/reference/not_in_catalog_round_2026-11-28.json (flag not_in_current_catalog_verify)",
    "reason": "No 2025-26 catalog was available to check from public fetch; 189 of the 309 'not in catalog, to verify', 49 colleges",
    "found_on": "2026-12-02",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-31",
    "owner": "Sky (Programs)",
    "examples": [
     "Cuesta 14",
@@ -971,7 +974,8 @@
    "pillar": "Collect",
    "rank": null,
    "what_is_unreachable": null,
-   "note": "suggested owner in the Programs check: Sky fix 4c (routed, not landed)"
+   "note": "suggested owner in the Programs check: Sky fix 4c (routed, not landed)",
+   "recheck_note": "S872n, 2026-12-24 about 12:17Z: unchanged. kb/reference/not_in_catalog_round_2026-11-28.json is still the only round filed; no later catalog check has run."
   },
   {
    "area": "programs",
@@ -1016,7 +1020,7 @@
    "source": "kb/status/program-requirements.json notes.addenda (reader skips addenda, kb/_program_requirements_college.py:6158)",
    "reason": "71 catalog addenda unread; one read only (kb/addenda_reads/read_38504437775.json, 8 rows, Oct 14)",
    "found_on": "2026-12-02",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-31",
    "owner": "Sky (Programs)",
    "examples": [
     "kb/addenda_reads/read_38504437775.json (the one read)"
@@ -1036,7 +1040,8 @@
    "pillar": "Collect",
    "rank": null,
    "what_is_unreachable": null,
-   "note": "suggested owner in the Programs check: Sky fix 4e (routed, not landed)"
+   "note": "suggested owner in the Programs check: Sky fix 4e (routed, not landed)",
+   "recheck_note": "S872n, 2026-12-24 about 12:17Z: unchanged. kb/addenda_reads holds the one read of Oct 14 (read_38504437775.json) and kb/status/program-requirements.json still reads 'The other 71 listed addenda wait for the reader to reach their colleges.'"
   },
   {
    "area": "programs",
@@ -1112,7 +1117,7 @@
    "source": "kb/collection_lane.py:15-22; kb/_program_named_gaps.py:2106 HELD_S681; kb/status/program_named_gaps.json held_colleges",
    "reason": "Collection lane and HELD_S681 (12 colleges) hold colleges with no date, owner or hunt row; docstring still says 'Tomorrow's run empties it'",
    "found_on": "2026-12-02",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-31",
    "owner": "Sky (Programs)",
    "examples": [
     "Lassen",
@@ -1134,7 +1139,8 @@
    "pillar": "Collect",
    "rank": null,
    "what_is_unreachable": null,
-   "note": "suggested owner in the Programs check: Sky fix 4h (routed, not landed)"
+   "note": "suggested owner in the Programs check: Sky fix 4h (routed, not landed)",
+   "recheck_note": "S872n, 2026-12-24 about 12:17Z: partly moved since this row was filed. kb/collection_lane.py now holds four colleges (Lassen, Allan Hancock, Chabot, Santiago Canyon; Cosumnes River left in S720). HELD_S681 in kb/_program_named_gaps.py still names 12, Cosumnes River among them, with no date or owner on any."
   },
   {
    "area": "programs",
@@ -1213,7 +1219,7 @@
    ],
    "found_on": "2026-12-02",
    "owner": "The CPL queue (nightly)",
-   "recheck_on": "2026-12-08",
+   "recheck_on": "2026-12-28",
    "frees": {
     "n": 0,
     "what": "programs (not counted)"
@@ -1225,7 +1231,8 @@
     "No source"
    ],
    "pillar": "Build",
-   "from": "COBIx review of #4094, 2026-12-02; added by Sky"
+   "from": "COBIx review of #4094, 2026-12-02; added by Sky",
+   "recheck_note": "S872n, 2026-12-24 about 12:17Z: College of the Desert is still not started. Its catalog host, catalog.collegeofthedesert.edu, is outside this session's network (the proxy refused it), so robots.txt was not re-read here; a read from an Actions runner is the next route. Twenty claude/s768n-item1-* branches still stand on the remote; whether each is landed or superseded: outcome not recorded."
   },
   {
    "area": "programs",
@@ -1586,7 +1593,7 @@
   {
    "area": "skyview",
    "found_on": "2026-12-03",
-   "recheck_on": "2026-12-05",
+   "recheck_on": "2026-12-31",
    "owner": "Sky (Courses)",
    "from": "S768n night run, 2026-12-03 (tests/ccr_confidence_rules_test.py check 6, red on main after the nightly sync 929d59c1)",
    "rank": null,
@@ -1613,7 +1620,8 @@
    ],
    "pillar": "Curate",
    "what_is_unreachable": "A version of rule W that makes no wrong auto-accept on the decided cards",
-   "key": "confidence_rule_wrong_accept|hunt-courses-rule-w-wrong-accept"
+   "key": "confidence_rule_wrong_accept|hunt-courses-rule-w-wrong-accept",
+   "recheck_note": "S872n, 2026-12-24 about 12:17Z: the held-out calibration on main now reads 300 decided cards and rule W makes 2 wrong auto-accepts beside 9 right (it was 1 wrong in 3 on 149 cards on Dec 5). W and D are still HELD_RULES, run() applies neither, and tests/ccr_confidence_rules_test.py passes 54 of 54. The rule's fix or a ruling is still owed; the second wrong card was not named tonight."
   },
   {
    "area": "subjects",
@@ -2314,7 +2322,7 @@
     "from the folded row, each with no closed course list and answered 'no page read names it by title and award' (among the 117): Mt. San Antonio 11595, 11596, 24402; Golden West 03911, 11432, 19385"
    ],
    "found_on": "2026-12-04",
-   "recheck_on": "2026-12-08",
+   "recheck_on": "2026-12-27",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 146,
@@ -2327,7 +2335,8 @@
     "No source"
    ],
    "pillar": "Build",
-   "from": "S773n night run, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))"
+   "from": "S773n night run, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))",
+   "recheck_note": "S872n, 2026-12-24 about 12:17Z: the next pull request this row names has landed: #4817 (merged 2026-12-15, S811) added ncl_take_pins to kb/_program_requirements_college.py, so a no-closed-list program whose pinned page was read takes that page as its answer. How many of the 146 programs have a record since: outcome not recorded (not measured tonight). Next: count them from the filed captures and close this row or restate what is left."
   },
   {
    "area": "programs",
@@ -2857,7 +2866,7 @@
     "Riverside City: BAK 65 to BAK 884, in the Oct 12 index, never asked for by a read"
    ],
    "found_on": "2026-12-05",
-   "recheck_on": "2026-12-08",
+   "recheck_on": "2026-12-28",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 137,
@@ -2870,7 +2879,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S776n night run, the 10:12Z firing, 2026-12-05"
+   "from": "S776n night run, the 10:12Z firing, 2026-12-05",
+   "recheck_note": "S872n, 2026-12-24 about 12:17Z: the outline queue's live count of 09:25Z reads 24 Active-program courses left at Norco, 36 at Moreno Valley and 77 at Riverside City, 137 in all, the figure this row was filed with. The queue offers new-only rereads of 6, 15 and 2 courses on index 38313849383 (Oct 12). Neither the 43 indexed courses' read nor the title-agreed match for the 94 renamed codes has been built."
   },
   {
    "area": "courses",
