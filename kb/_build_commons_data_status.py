@@ -973,10 +973,13 @@ def evidence_items(cell: str | None) -> list[str]:
 
 
 def evidence_ok(root: str, item: str) -> bool:
-    """A repo path that exists; `path::text` must also contain the text."""
+    """A repo path that exists; `path::text` must also contain the text. A folder with no file under it is missing:
+    git keeps no empty folder, so a move that deletes its last file leaves it on this disk alone (COBIx, #5407)."""
     path, _, needle = item.partition("::")
     full = os.path.join(root, path.strip())
     if not os.path.exists(full):
+        return False
+    if os.path.isdir(full) and not any(files for _, _, files in os.walk(full)):
         return False
     if not needle:
         return True
