@@ -14696,7 +14696,7 @@
      ],
      "title": "The Commons \u2014 lessons",
      "type": null,
-     "updated": "2026-12-23"
+     "updated": "2026-12-24"
     },
     {
      "created": "2026-11-14",
@@ -14944,7 +14944,7 @@
   },
   {
    "blurb": "Scopes, plans, specs, briefs and workstream handoffs \u2014 everything in `docs/` that is not a lessons doc or a session handoff.",
-   "count": 123,
+   "count": 124,
    "docs": [
     {
      "created": "2026-05-30",
@@ -16884,6 +16884,20 @@
      "updated": "2026-12-15"
     },
     {
+     "created": "2026-12-24",
+     "governs": [],
+     "path": "docs/commons_lessons_archive_3.md",
+     "status": "internal",
+     "tags": [
+      "lessons",
+      "archive",
+      "commons"
+     ],
+     "title": "The Commons \u2014 lessons archive, part 3 (S661 onward)",
+     "type": null,
+     "updated": "2026-12-24"
+    },
+    {
      "created": "2026-08-19",
      "governs": [
       "kb/supabase_map_cleanup_worklist.sql"
@@ -18469,8 +18483,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 820,
+   "count": 822,
    "docs": [
+    {
+     "created": "",
+     "governs": [],
+     "n": 873,
+     "path": "docs/session_873_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 873 handoff (written by Sky 872)",
+     "type": null,
+     "updated": ""
+    },
     {
      "created": "",
      "governs": [],
@@ -31647,5 +31675,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1764
+ "total": 1767
 }
