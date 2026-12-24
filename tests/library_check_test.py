@@ -253,6 +253,10 @@ try:
         check("report linked" in seen["pages"]["guide"] and "report linked" in seen["pages"]["flyer"],
               "C the engine checks the page with the line it will show on a pass, so the page checked is the page served")
 
+        again = [x["slug"] for x in lc.waiting_passes(*lc.read_state()[1:])]
+        check("changed" in again and "guide" not in again and not lc.waiting_passes(*lc.read_state()[1:], named={"id-" + s for s in again}),
+              "S873 ⭐ a waiting piece whose pass still stands is named again by a later run; a failed one is not: %s" % again)
+
         n_before = len(calls)
         with contextlib.redirect_stdout(io.StringIO()):
             lc.list_phase(str(tmp / "check.json"))
@@ -319,6 +323,24 @@ try:
             os.environ["GITHUB_RUN_ID"] = saved[3]
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
+
+# S873: --check's stdout is check.json. The engine's progress lines went into it, --list read the broken file as empty,
+# and a piece taken off for a page change never came back.
+_run, _seen = lc.subprocess.run, {}
+with tempfile.TemporaryDirectory() as _d:
+    _o = os.path.join(_d, "o.json"); Path(_o).write_text("{}", encoding="utf-8")
+    lc.subprocess.run = lambda *a, **k: _seen.update(k)
+    try:
+        lc.run_engine(["x"], _o)
+    finally:
+        lc.subprocess.run = _run
+    check(_seen.get("stdout") == 2, "S873 ⭐ the engine's progress lines never reach check.json")
+    _bad = os.path.join(_d, "check.json"); Path(_bad).write_text("progress\n{}\n", encoding="utf-8")
+    try:
+        lc.list_phase(_bad); _raised = False
+    except ValueError:
+        _raised = True
+    check(_raised, "S873 ⭐ --list fails on a check file it cannot read, instead of listing nothing")
 
 # B, pure: should_list
 w = rec("w", publish_target="public", public_summary="For the public.")

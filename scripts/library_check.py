@@ -377,6 +377,19 @@ def should_list(record, row):
                 and row.get("library_id") == record.get("id") and at and (since is None or at >= since))
 
 
+def waiting_passes(records, checks, named=(), root=None):
+    """The pieces still waiting to be listed whose latest check passed and still speaks for their page, less those
+    already named: what an earlier run passed and did not list. A piece with no public summary is left out."""
+    out = []
+    for r in records or []:
+        if r.get("id") in named or not waits_to_list(r) or not has_public_summary(r) or not on_pages(r, root):
+            continue
+        c = certified_check(r, checks, (Path(root or ROOT) / page_rel(r)).read_text(encoding="utf-8"), root)
+        if c and should_list(r, c):
+            out.append({"slug": r["slug"], "record_id": r["id"], "check_id": c.get("id")})
+    return out
+
+
 def list_update(record, now_iso):
     """The columns cpl_library_set_public() writes on a listing, written by the service role, whom the guard trigger
     admits. It keeps the public summary a person typed; it never copies the internal summary or the title. Pure."""
@@ -411,7 +424,8 @@ def read_state():
 def run_engine(slugs, out_path):
     env = dict(os.environ, LIBRARY_CHECK_PAGES=",".join(slugs))
     subprocess.run(["node", str(ROOT / "scripts" / "a11y.js"), "--config", str(ROOT / "scripts" / "library_check.config.js"),
-                    "--json", out_path], cwd=str(ROOT), env=env, check=False)
+                    "--json", out_path], cwd=str(ROOT), env=env, check=False,
+                   stdout=2)  # stderr: --check's stdout is check.json, which --list reads; progress lines there broke it
     with open(out_path, encoding="utf-8") as f:
         return json.load(f)
 
@@ -632,6 +646,8 @@ def check_phase(plan_path, engine=run_engine, now=None):
     passed = {g.get("library_id"): g for g in got if g.get("result") == "pass"}
     to_list = [{"slug": r["slug"], "record_id": r["id"], "check_id": passed[r["id"]].get("id")}
                for r in todo if r["id"] in passed and (r.get("publish_target") == "public" or r.get("public_listed"))]
+    # A piece an earlier run passed and never listed: its page has not changed, so no run checks it again.
+    to_list += waiting_passes(records, checks, {x["record_id"] for x in to_list})
     if insert_error is not None:
         errors.append("the insert answered %s; the rows that landed were read back by created_by" % str(insert_error)[:200])
     print(json.dumps({"checked": [{"slug": next((r["slug"] for r in todo if r["id"] == g.get("library_id")), ""),
@@ -649,7 +665,8 @@ def list_phase(check_file, now=None):
     --check named, fresh-read, listed when it holds a typed public summary and its latest check passed with a committed
     proof matching its page now."""
     now = now or datetime.now(timezone.utc)
-    names = _read_json(check_file).get("to_list") or []
+    # An unreadable file is an error, never "nothing to list": read as empty, it kept pieces off the list in silence.
+    names = json.loads(Path(check_file).read_text(encoding="utf-8")).get("to_list") or []
     _, records, checks = read_state()
     created_by, _ = run_label()
     receipt = {"_about": "Library listing receipt (scripts/library_check.py --list): each listing's before-values, written "
