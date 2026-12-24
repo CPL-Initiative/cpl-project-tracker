@@ -298,3 +298,41 @@ Mode: single (3 programs ready, 0 rotation captures, 0 outline runs left tonight
 date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$8 (an estimate from about
 200k tokens of context, not measured) + $0; 09:12-09:37 UTC. Collected: 18/0 rows; outline rows 18.
 Substantive PRs merged: 0. Waiting on COBIx: #5380 @ e88a2516. Hunt rows added: 0.
+
+**The 10:12Z firing (S872n, one session, no worker agents).** No pull request was open at the start (#5379 and #5380
+merged at about 09:45Z and 09:47Z) and no run was in flight. The lock was taken as `S872n 2026-12-24T10:12Z`. Not
+the night's first firing, so no dashboard dispatch; the night's one full read and one preparation run were used at
+06:12Z, so no outline run was started.
+
+- **Step 10, the credential watch for Dec 24 UTC, had not run:** no `claude/credential-watch-2026-12-24` pull
+  request existed, and the four earlier firings' sections name steps 5 to 10 without it. This firing ran it
+  (`claude/credential-watch-2026-12-24`, which carries this section). Slice read: Cisco, NVIDIA, Databricks, CompTIA,
+  ISC2, ISACA and Meta. **9 added, 1 changed:** Meta's Coursera partner page answered with its full list for the
+  first time since Dec 17 (16 certificates and specializations; seven were rows), so three professional certificates
+  and six specializations are new rows, each with its course list in the skills file (246 to 255 entries). None is a
+  new launch. ISACA's two beta rows carry their new dates (AAIG: registration opens 2 February 2027; CCS: 20
+  January 2027). The catalog holds 7,522 credentials (7,513 before). EC-Council (a bot challenge, HTTP 403) and
+  OpenAI (outside the session's network) stay under `_issuers_unread`, tried again from Dec 31. No material event.
+  Report: `kb/credential_watch_out/2026-12-24.md`. The stopping-rule count is ten nights under 25.
+- **Steps 5 to 9** (live read about 10:20Z): no to-do marked done since 09:20Z; the same six Library records read
+  `requested` (newest Dec 16); no open rule or re-analysis request.
+
+**Hunt rows.** Added 0, closed 0. The backlog past its date was not rechecked.
+
+`cpl_memory` row: `m-credential-watch-dec24-meta-nine-s872n` (undo: delete the slug). The docs lint ran.
+
+**For the next firing.** 1. City College of San Francisco's new-only reread (91 courses) as the next night's full
+read; compare its blocks with the live table before the load. 2. Thursday's rotation, 06:12Z Dec 25. 3. Step 10 for
+Dec 25 UTC: the slice starts with Google and Snowflake (tried again from Dec 25), then Microsoft, Amazon Web
+Services, IBM, Salesforce, GIAC.
+
+**Open at the end:** the credential watch pull request (reference data, one doc line and this section; low-risk, it
+merges on a passing `test`).
+
+**Let go:** no PR subscription, check-in or artifact watch was made. No vault note (a night firing writes none).
+The queue lock is released.
+
+Mode: single (3 programs ready, 0 rotation captures, 0 outline runs left tonight, over 100 hunt rows past their
+date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$6 (an estimate from about
+150k tokens of context, not measured) + $0; 10:12-10:35 UTC. Collected: 0/0 rows; outline rows 0. Credentials: 9
+added, 1 changed. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0.

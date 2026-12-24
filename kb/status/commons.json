@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-24T07:25:21Z",
+ "written_at": "2026-12-24T10:17:30Z",
  "rows": [
   {
    "key": "requirements",
@@ -1928,7 +1928,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-24T06:34:15Z",
+    "at": "2026-12-24T06:34:15+00:00",
     "every_hours": null
    },
    "facts": {
@@ -2090,7 +2090,7 @@
    ],
    "pair": [
     {
-     "n": 7513,
+     "n": 7522,
      "of": null,
      "words": "credentials from 1,502 issuers",
      "open": "#exhibits"
@@ -2100,20 +2100,20 @@
     "issuer-published"
    ],
    "facts": {
-    "credentials": 7513,
+    "credentials": 7522,
     "issuers": 1502,
     "in_map": 220,
     "articulated": 171,
-    "with_issuer_skills": 243,
+    "with_issuer_skills": 252,
     "in_map_with_issuer_skills": 36,
-    "tech_giant": 580,
+    "tech_giant": 589,
     "with_ctid": 51,
-    "with_issuer": 7513,
-    "with_cip": 4970,
+    "with_issuer": 7522,
+    "with_cip": 4979,
     "with_soc": 20,
     "in_map_with_ctid": 22,
     "exhibit_not_articulated": 49,
-    "not_in_map": 7293
+    "not_in_map": 7302
    },
    "machine": {
     "what": "the credential watch's catalog",
@@ -2261,7 +2261,7 @@
    "links": [],
    "pair": [
     {
-     "n": 243,
+     "n": 252,
      "of": null,
      "words": "credentials list their issuer's skills so far",
      "open": null
@@ -2271,7 +2271,7 @@
     "issuer-published"
    ],
    "facts": {
-    "with_issuer_skills": 243
+    "with_issuer_skills": 252
    },
    "machine": {
     "what": "the credential watch's catalog",
