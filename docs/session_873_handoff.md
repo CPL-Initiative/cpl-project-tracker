@@ -149,18 +149,28 @@ programs due, so one session.
   re-analysis requests since Dec 22.
 
 **Hunt rows.** Added 1: `hunt-courses-golden-west-second-blocks-beside-older-read-s872n` (owner Sky, recheck Dec 25;
-it names the 24 pairs by id). Rechecked 1: `hunt-courses-coast-district-outline-404s-s821n` to Dec 25 with the
-reread's result. Not rechecked tonight, and past their dates: `hunt-courses-ccsf-outline-codes-lost-first-letter-s866n`
-(the index above is its next step; its note is owed in a small pull request once #5370 merges),
-`hunt-courses-palomar-coci-prefix-codes-counted-missing-s866n` (#5339 is merged; the queue reads 921 of 1,093, so
-it can close on a live read) and the rest of the backlog the S847n row counts.
+it names the 24 pairs by id). Rechecked 3: `hunt-courses-coast-district-outline-404s-s821n` to Dec 25 with the
+reread's result (#5371); in #5373, `hunt-courses-ccsf-outline-codes-lost-first-letter-s866n` to Dec 25 (the index
+is filed; the reread is left) and `hunt-courses-palomar-coci-prefix-codes-counted-missing-s866n` to Dec 26 (the live
+count rose to 921 of 1,093; its one follow-up pull request is still owed). The rest of the backlog the S847n row
+counts was not rechecked tonight.
 
 `cpl_memory` rows: `m-golden-west-new-only-reread-loaded-s872n`,
 `p-load-adds-second-block-beside-another-reads-row-s872n`,
 `f-ccsf-fresh-index-keys-two-part-subjects-reread-asks-91-s872n`. The docs lint ran.
 
-**For the next firing.** 1. #5372: post "Ready for COBIx review on <head>" if this run did not, then branches 2 and
-3. 2. City College of San Francisco's new-only reread (91 courses; `python3 scripts/next_slo_colleges.py --college
+**For the next firing.** 1. #5372 waits on COBIx (the Ready line is posted on `13e916e5`); when it merges, branches 2 and 3. 2. City College of San Francisco's new-only reread (91 courses; `python3 scripts/next_slo_colleges.py --college
 city_of_san_francisco` prints the file), with `--dry` and a count of blocks other reads already hold before any
 load. 3. The guarded delete of Golden West's 24 older rows and the loader hold. 4. Thursday's rotation, 06:12Z
-Dec 25. 5. The two hunt rows named above.
+Dec 25. 5. Merge #5370 and #5373 if the workflow has not (both low-risk, not drafts).
+
+**Open at the end:** #5372 (waiting on COBIx: #5372 @ `13e916e50fdd9a1fda5d5ede6d8e99059c30aaba`, posted on #3358),
+#5370 (this section rides in it) and #5373 (two hunt rechecks); the last two merge on a passing `test`.
+
+**Let go:** no PR subscription, check-in or artifact watch was made. No vault note (a night firing writes none;
+this section is the record). The queue lock is released.
+
+Mode: single (3 programs ready, 0 rotation captures, 1 full read and 1 preparation run due, over 100 hunt rows past
+their date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$15 (an estimate
+from about 250k tokens of context, not measured) + $0; 06:12-07:10 UTC. Collected: 50/0 rows; outline rows 50.
+Substantive PRs merged: 2. Waiting on COBIx: #5372 @ 13e916e5. Hunt rows added: 1.
