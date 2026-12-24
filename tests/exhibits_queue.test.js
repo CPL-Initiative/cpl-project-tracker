@@ -120,10 +120,10 @@ const entry = (t, re) => Array.from(t.d.querySelectorAll(".exh-qs .exh-qe")).fin
   clickWord(c, bare, "Open them"); await settle();
   check("Open them opens the List on that filter", c.M._state.view === "list" && c.w.__addr() === "exhibits/list/bare");
 
-  // Later says Park is not yet lasting
+  // Later says where a title is set aside
   const l = load({ hash: "#exhibits/queue/later" });
   await l.M.boot(); await settle();
-  check("Later says Skip lasts the visit only", /Park is not yet a lasting status/.test(txt(root(l))));
+  check("Later says Hold, on the Commons Exhibits list, sets a title aside", /Hold, on the Commons Exhibits list, sets a waiting title aside with a reason/.test(txt(root(l))));
 
   // Blocked on COBI: the classifier's errors and a failed review read, in their own line
   const b = load({ report: { classifier_run: { answered: 0, errors: ["HTTP 413: rules are 251866 characters; the limit is 250000"] } }, reviewFails: true });

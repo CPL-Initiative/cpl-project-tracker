@@ -4,8 +4,9 @@
 // under _UNCLASSIFIED::<raw MAP title> as unified_title_assignment. On load, and on each return to the tab, the tab
 // reads those saves, Range-paged; a card whose raw title carries one leaves the queue; a clear (no row, or an empty
 // value) leaves it open; a conflict card leaves only for a save later than the file. No card shows until the read
-// answers. When COBI cannot be read the cards stand, the view says so in words, and no control that saves a title
-// is on (a save could replace one it cannot see).
+// answers. When COBI cannot be read the cards stand and the Queue says so in words. The Review view that drew the cards
+// retired (Commons retirement, item 11); the Queue and Progress count from this read, and the Commons Exhibits list
+// makes its own (tests/canonical_lists_exhibits.test.js, 5).
 // Fixtures only: never the committed kb/exhibits_review.json.
 // Run from repo root: `npm test` (or `node tests/exhibits_review_reconcile.test.js`).
 const fs = require("fs");
@@ -43,7 +44,7 @@ function idsOf(url) {
 function load(opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="exhibits-root">Loading</div></body></html>',
-    { url: "https://example.org/" + (opts.hash || "#exhibits/held"), runScripts: "dangerously" });
+    { url: "https://example.org/" + (opts.hash || "#exhibits/queue"), runScripts: "dangerously" });
   const w = dom.window;
   const reads = [], posts = [], studentReads = [];
   w.fetch = function (url, init) {
@@ -88,7 +89,7 @@ function load(opts) {
 const tick = () => new Promise((r) => setTimeout(r, 0));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 async function settle() { for (let i = 0; i < 12; i++) await tick(); }
-const shownRaws = (t) => t.M._shown().map((h) => h.raw);
+const shownRaws = (t) => t.M._state.data.held.filter((h) => !t.M._state.done[h.raw]).map((h) => h.raw);
 const rootOf = (t) => t.d.getElementById("exhibits-root");
 const button = (t, re) => Array.from(rootOf(t).querySelectorAll("button")).find((b) => re.test(txt(b)));
 const P = "_UNCLASSIFIED::";
@@ -112,16 +113,9 @@ const P = "_UNCLASSIFIED::";
     check("a title with no save stays open", raws.indexOf("Open Title") >= 0);
     check("a conflict card whose saved title predates the file stays (its saved title is the point)", raws.indexOf("Saved Conflict") >= 0);
     check("a conflict card re-picked after the file was built leaves the queue", raws.indexOf("Re-picked Conflict") < 0);
-    check("no unread notice when COBI answered", !t.d.querySelector(".exh-unread"));
     check("the read asks for the assignment field and its time, by the stable raw-title key", t.reads.length === 1
       && idsOf(t.reads[0].url).length === 6 && idsOf(t.reads[0].url).indexOf(P + ODD) >= 0);
     check("the read is Range-paged from the first row (Rule 10 b)", t.reads[0] && t.reads[0].range === "0-999");
-    const tileText = txt(rootOf(t).querySelector(".exh-dash"));
-    check("the Names tile counts the two settled titles as named, and two fewer wait",
-      /Names102 of 200/.test(tileText) && /98 wait for a title/.test(tileText));
-    check("the Aligned course tile leaves the settled cards out", /Aligned course1 of 3/.test(tileText));
-    const notFolded = Array.from(rootOf(t).querySelectorAll(".exh-steps button")).find((b) => /Saved, waiting for the nightly run/.test(txt(b)));
-    check("Saved, not folded counts the two titles saved since the build", notFolded && /^2Saved, waiting for the nightly run$/.test(txt(notFolded)));
     check("Students waiting leaves the settled cards' exhibits out", (function () {
       const last = t.studentReads[t.studentReads.length - 1];
       if (!last) return false;
@@ -162,38 +156,6 @@ const P = "_UNCLASSIFIED::";
     visible(t.w, true); await settle();
     check("on another COBI tab a return to the browser tab reads nothing", t.reads.length === readsBefore);
 
-    // The reviewer stays on their card across a reread (second reader on #3285): loadStudents starts the queue at the
-    // top, so without this the view jumped to card 1 with Teach open and card 3's draft under it.
-    const live = {};
-    t = load({ saved: live });
-    await t.M.boot(); await settle();
-    const S = t.M._state;
-    S.cur = 2; S.teach = true; S.teachDraft = "my words for this card";
-    const mine = t.M._shown()[2].raw, other = t.M._shown()[0].raw;
-    live[P + other] = "Saved Elsewhere";
-    visible(t.w, true); await settle();
-    check("a title settled elsewhere keeps the reviewer on the card they were on",
-      shownRaws(t).indexOf(other) < 0 && t.M._shown()[S.cur] && t.M._shown()[S.cur].raw === mine);
-    check("and their Teach draft stays open with what they typed", S.teach === true && S.teachDraft === "my words for this card");
-    live[P + mine] = "Saved Elsewhere Too";
-    visible(t.w, true); await settle();
-    check("when their own card is settled elsewhere it leaves the queue and its draft goes with it",
-      shownRaws(t).indexOf(mine) < 0 && S.teach === false && S.teachDraft === "");
-
-    // A card decided on this page stays decided when a later read finds its title cleared: Back reopens it, not a read.
-    t = load({ saved: {} });
-    await t.M.boot(); await settle();
-    const first = t.M._shown()[0].raw;
-    const changeHere = button(t, /^Change to Proposed Title$/);
-    if (changeHere) changeHere.click();
-    await settle();
-    check("a card decided on this page leaves the queue", changeHere && shownRaws(t).indexOf(first) < 0);
-    t.reads.length = 0;
-    t.M._state.reviewSettled[first] = true;  // as a read that found this page's save would leave it
-    visible(t.w, true); await settle();
-    check("a read that finds no row for a card decided on this page leaves it decided",
-      t.reads.length === 1 && shownRaws(t).indexOf(first) < 0);
-
     // A clear deletes the row. On an ordinary card that reopens it; a conflict card exists only because of a saved
     // title, so a cleared one is decided and never comes back.
     t = load({ saved: {} });
@@ -213,21 +175,19 @@ const P = "_UNCLASSIFIED::";
     t = load({ saved: saved, hang: 1, timeout: 40 });
     const hung = t.M.boot();
     await wait(10);
-    check("while the read hangs the queue waits", /Reading the saved titles/.test(txt(rootOf(t))));
     await hung; await wait(20); t.M.render(); await settle();
     check("a read with no answer in time fails, says so, and leaves the cards",
-      !t.M._state.reviewReading && /could not be read from COBI \(no answer in 0 seconds\)/.test(txt(t.d.querySelector(".exh-unread")))
-      && shownRaws(t).length === 6);
+      /no answer in 0 seconds/.test(t.M._state.reviewReadErr) && shownRaws(t).length === 6);
     t.w.dispatchEvent(new t.w.CustomEvent("cpl-tab-activated", { detail: { tab: "exhibits" } }));
     await settle();
     check("a return to the tab starts a fresh read, which settles the saved titles", t.reads.length === 2
-      && !t.d.querySelector(".exh-unread") && shownRaws(t).indexOf("Industry Training Evidence for EMS 10") < 0);
+      && !/could not be read from COBI/.test(txt(t.d.getElementById("exhibits-root"))) && shownRaws(t).indexOf("Industry Training Evidence for EMS 10") < 0);
 
     // A raw title the browser cannot encode fails the read, never the view.
     t = load({ review: reviewOf([heldOf("Bad \ud800 title", "Proposed", { ids: ["MAPCX-BAD-1"] }), heldOf("Fine Title", "Proposed")]) });
     await t.M.boot(); await settle();
-    check("a title the browser cannot encode puts the read in the failed state and the view still draws its cards",
-      !t.M._state.error && !t.M._state.reviewReading && /could not be read from COBI \(URI malformed\)/.test(txt(t.d.querySelector(".exh-unread")))
+    check("a title the browser cannot encode puts the read in the failed state and leaves the held titles",
+      !t.M._state.error && !t.M._state.reviewReading && /could not be read from COBI \(URI malformed\)/.test(txt(t.d.getElementById("exhibits-root")))
       && shownRaws(t).length === 2);
 
     // A full page asks for the next.
@@ -246,44 +206,14 @@ const P = "_UNCLASSIFIED::";
       && t.reads.every((r) => idsOf(r.url).length <= 40) && t.reads.reduce((n, r) => n + idsOf(r.url).length, 0) === 95);
     check("and a save in the last chunk is honored", shownRaws(t).indexOf("Many 90") < 0 && shownRaws(t).length === 94);
 
-    // No card while the read is out, though the statewide script renders first.
-    t = load({ saved: saved, delay: 60 });
-    const booting = t.M.boot();
-    await wait(20);
-    const early = txt(rootOf(t));
-    check("while the saved titles are read the queue says so and shows no card",
-      /Reading the saved titles/.test(early) && early.indexOf("Industry Training Evidence for EMS 10") < 0);
-    check("and offers no Accept all and no card action", !button(t, /^Accept all proposed titles/) && !button(t, /^Change to Proposed Title$/));
-    await booting; await settle();
-    check("the decided card never reaches the screen once the read answers",
-      txt(rootOf(t)).indexOf("Industry Training Evidence for EMS 10") < 0 && !/Reading the saved titles/.test(txt(rootOf(t))));
-
-    // COBI cannot be read: the cards stand, the view says so, and nothing can save over a title it cannot see.
+    // COBI cannot be read: the file's cards stand, and nothing here writes.
     t = load({ fail: true });
     await t.M.boot(); await settle();
-    const note = t.d.querySelector(".exh-unread");
     check("a failed read leaves the file's cards", shownRaws(t).length === 6);
-    check("the Review view says the saves could not be read, that a decided card may show again, and that saving is off",
-      note && note.getAttribute("role") === "status"
-      && /could not be read from COBI \(HTTP 503\), so a card decided since then may show again here\. Saving a title is off/.test(txt(note)));
-    check("the notice promises nothing about the saves", note && !/saves are kept/i.test(txt(note)));
-    check("the notice is words, with no glyph", note && !/[←-➿\u{1F300}-\u{1FAFF}]/u.test(txt(note)));
-    check("no Accept all while the saves are unread", !button(t, /^Accept all proposed titles/));
-    const change = button(t, /^Change to Proposed Title$/), keep = button(t, /^Keep Current Title$/);
-    check("Change to Proposed Title and Keep Current Title are off, with the reason in words",
-      change && change.disabled && keep && keep.disabled && /Saving a title is off/.test(txt(t.d.getElementById("exh-save-off"))));
-    t.M._state.bulkAsk = true; t.M.render(); await settle();
-    const saveAll = button(t, /^Save all/);
-    if (saveAll) saveAll.click();
-    if (change) { change.disabled = false; change.click(); }
-    await settle();
-    check("no save reaches kb_curation from a card or the bulk path", t.posts.length === 0);
-
-    // No key on the page: never silently current.
+    check("the state names why, and nothing is written", !!t.M._state.reviewReadErr && t.posts.length === 0);
     t = load({ noKey: true });
     await t.M.boot(); await settle();
-    check("with no COBI key the view says the saves could not be read",
-      /could not be read from COBI \(COBI could not be reached from this page\)/.test(txt(t.d.querySelector(".exh-unread"))));
+    check("with no COBI key the read is failed, never silently current", !!t.M._state.reviewReadErr);
 
     // The Queue's Blocked on COBI line names it too.
     t = load({ fail: true, hash: "#exhibits/queue" });

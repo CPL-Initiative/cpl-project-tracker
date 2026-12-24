@@ -11,7 +11,7 @@ Two rulings, verbatim:
 
 Guarded here:
   - kb/title_in_use.py gives every case in tests/fixtures/title_in_use_cases.json its expected answer and holds the
-    fixture's constants (exhibits.js is pinned to the same file by tests/title_in_use_parity.test.js);
+    fixture's constants;
   - the builder (kb/_build_exhibits_review.py): American River's Firefighter Recruit Academy Certificate (SFT),
     proposed "Firefighter Academy" from M-ID FIRE M1219, proposes joining Firefighter 1, with its reason recorded;
     the three SFT Fire Academy variants never get Fire Inspector 1A; a single-CR credit-by-exam exhibit keeps its

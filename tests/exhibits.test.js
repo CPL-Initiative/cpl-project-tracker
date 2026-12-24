@@ -1,11 +1,6 @@
-// The Exhibits tab (exhibits.js) — the Review queue, built first (Sam, Open Asks Sheet 147 card 1, 2026-10-31).
+// The Exhibits tab (exhibits.js) — the List, Queue, Progress, Rules and Requests (Sam, Open Asks Sheet 147 card 1, 2026-10-31).
 //   - Rule 4 (both HTMLs identical) + the nav button / pane / mount / lazy boot, the nav group, both
 //     workflows' build step and commit line, CI's builder test, the Commons row's link.
-//   - The card (mock-up version 26): the canonical title is the focus and editable; the local titles sit
-//     under it; the CER step chip carries its plain hover; the step tiles filter; the finder goes to any
-//     held exhibit; a could-adopt chip opens the college's aligned courses and Request Quick Adopt.
-//   - The writes are the CER's own kb_curation rows (_UNCLASSIFIED::<local title>); a conflict's Change
-//     to Proposed Title clears the saved assignment; re-keying a person-reviewed entry never leaves the page.
 //   - Students: a reviewer-only read, sorted most first, a suppressed cell reads "Too few students to
 //     show"; signed out, the page holds no count at all.
 //   - Tokens only in the injected CSS; no glyphs in the rendered text; American spelling.
@@ -15,8 +10,7 @@
 //     joined. The live rows win over the daily file; a later one-trainer edit wins over the list.
 //   - Exhibit Adoption folded into the panel (Sheet 147 step 3, kb/exhibits_adoption.json): a college chip opens
 //     what it articulated (lines, units, its own exhibit) or the course it already teaches; Could adopt is the
-//     M-ID prescriptive layer, never the TOP or C-ID overlap (Sam, 2026-09-24; Rule 7), on the panel and on the
-//     Review card alike; the What credit does it carry? and Who could adopt it? tiles; Request Quick Adopt from
+//     M-ID prescriptive layer, never the TOP or C-ID overlap (Sam, 2026-09-24; Rule 7), on the panel; the What credit does it carry? and Who could adopt it? tiles; Request Quick Adopt from
 //     map_links.js.
 //
 // Run from repo root: `npm test` (or `node tests/exhibits.test.js`).
@@ -71,8 +65,8 @@ check("the governance map names the read and the tab", (function () {
 
 const src = fs.readFileSync("exhibits.js", "utf8");
 check("exhibits.js carries no service key", src.indexOf("service_role") === -1);
-check("exhibits.js writes the CER's own namespace and fields",
-  /"_UNCLASSIFIED::"/.test(src) && /"unified_title_assignment"/.test(src) && /"issuing_agency_assignment"/.test(src));
+check("exhibits.js reads the saved titles under the CER's own namespace and field",
+  /"_UNCLASSIFIED::"/.test(src) && /"unified_title_assignment"/.test(src));
 check("exhibits.js writes the credential panel's fields under the CER's credential namespace",
   /"_CREDENTIAL_REVIEW::"/.test(src) && /"issuing_agency_override"/.test(src) && /"training_sites_override"/.test(src) && /"training_agency_override"/.test(src));
 check("the governance map names the training sites field", (function () {
@@ -88,7 +82,7 @@ check("the injected CSS names no raw hex color", !/#[0-9a-fA-F]{3,8}\b/.test(css
 check("the injected CSS uses First Light tokens", /var\(--cobalt\)/.test(cssBlock) && /var\(--seal-blue-text\)/.test(cssBlock) && /var\(--surface\)/.test(cssBlock));
 check("the word controls are 24px tall, underlined, with no fill", /button\.exh-w \{ all:unset;[^}]*min-height:24px;[^}]*text-decoration:underline/.test(cssBlock));
 check("a focus ring is drawn", /:focus-visible[^{]*\{ outline:2px solid var\(--seal-blue\)/.test(cssBlock));
-check("single column below 560px", /@media \(max-width: 560px\) \{ \.exh-ccrow \{ grid-template-columns:minmax\(0, 1fr\)/.test(cssBlock));
+check("two tiles across below 560px", /@media \(max-width: 560px\) \{ \.exh-dash \{ grid-template-columns:repeat\(2, minmax\(0, 1fr\)\)/.test(cssBlock));
 check("reduced motion is honored", /prefers-reduced-motion: reduce/.test(cssBlock));
 check("American spelling in the source", !/\b(colour|behaviour|organisation|analyse|centre|cancelled|catalogue|whilst|amongst)\b/i.test(src));
 
@@ -186,7 +180,7 @@ function conflictRows(review, url) {
 function load(opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="exhibits-root" style="border:1px dashed;padding:28px;">Loading</div></body></html>',
-    { url: "https://example.org/" + (opts.hash || "#exhibits/held"), runScripts: "dangerously" });
+    { url: "https://example.org/" + (opts.hash || "#exhibits/list"), runScripts: "dangerously" });
   const w = dom.window;
   const calls = [];
   w.fetch = function (url, init) {
@@ -246,294 +240,11 @@ function title(d) { return d.getElementById("exh-title"); }
 function current(d) { const li = d.querySelector(".exh-now"); return li ? txt(li.children[1]) : ""; }
 
 (async function () {
-  // ── signed out ──
-  let t = load();
-  check("exhibits.js evaluates and registers CPL_EXHIBITS", t.M && typeof t.M.boot === "function");
-  await t.M.boot(); await settle();
-  check("the mount's placeholder style is dropped", !t.root.getAttribute("style"));
-  check("the heading is Exhibits", txt(t.d.querySelector(".exh-h")) === "Exhibits");
-  check("the status group asks What is it called?", txt(t.d.querySelector(".exh-q")) === "What is it called?");
-  const tiles = Array.from(t.d.querySelectorAll(".exh-tile")).map(txt);
-  check("the Names tile reads 5,030 of 5,480 with its meter", /Names5,030 of 5,480/.test(tiles[0]) && t.d.querySelector('.exh-bar[aria-label="91.8 percent"]'));
-  check("the Aligned course tile reads 209 of 468", /209 of 468/.test(tiles[1]));
-  {
-    /* S747 (Sam's Commons Clarity list): with no title held, the tile reads in words, never "0 of 0". */
-    const none = JSON.parse(JSON.stringify(REVIEW)); none.tiles.aligned = { n: 0, of: 0 };
-    const z = load({ review: none }); await z.M.boot(); await settle();
-    const al = Array.from(z.d.querySelectorAll(".exh-tile")).map(txt)[1] || "";
-    check("with no title held, Aligned course reads None held, not 0 of 0", /Aligned courseNone held/.test(al) && !/0 of 0/.test(al), al);
-  }
-  check("signed out, the Students tile says reviewers only and asks for a sign-in", /Reviewers only/.test(tiles[2]) && /Sign in as a reviewer to see them/.test(tiles[2]));
-  /* #3566 item 6: the stamps read in Pacific time and words, never a UTC code. */
-  check("the stamps read in Pacific time, in words", /The nightly procedures ran at 12:47 AM PT on October 31, and the queue was built at 1:00 AM PT on October 31\./.test(txt(t.d.querySelector(".exh-titlebar")))
-    && !/\d\d:\d\dZ/.test(txt(t.d.querySelector(".exh-titlebar"))));
-  check("signed out, no students request is sent", !t.calls.some(function (c) { return /exhibit_title_students/.test(c.url); }));
-  check("signed out, no student count is on the page", !/\b(442|398|840)\b/.test(txt(t.root)));
-  check("All held is pressed with the whole queue's count", stepTile(t.d, "All held").getAttribute("aria-pressed") === "true" && txt(stepTile(t.d, "All held").querySelector(".exh-sn")) === "4");
-  check("each step tile carries its plain hover", /keep, change or edit it/.test(stepTile(t.d, "Proposed").getAttribute("data-tip"))
-    && /Proposed, 1\./.test(stepTile(t.d, "Proposed").getAttribute("aria-label")));
-  /* #3566: the step reads in plain words, as saved and waiting for the fold, never as work. */
-  /* #3566 worded the step as saved and waiting for the fold; S747 (Sam's Commons Clarity list) shows it only while a
-     save waits, so this queue, with none saved, has no such tile. exhibits_review_reconcile.test.js covers it at 2. */
-  check("Saved, waiting for the nightly run is absent while nothing waits",
-    !Array.from(t.d.querySelectorAll(".exh-steps button")).some(function (b) { return /Saved, waiting for the nightly run/.test(txt(b)); }));
-  check("without students the builder's order stands", current(t.d) === JUV);
-  check("the footer says most colleges first", /1 of 4 · most colleges first/.test(txt(t.d.querySelector(".exh-foot"))));
-  check("the CER step chip names the step, with its hover", /CER step: Conflict with the reference/.test(txt(t.d.getElementById("exh-chip-step")))
-    && /never overwrites a person's decision/.test(t.d.getElementById("exh-chip-step").getAttribute("data-tip")));
-  check("an older file's broad could-adopt list never shows (Rule 7; Sam, 2026-09-24)", /Could adopt \(0\)/.test(txt(t.d.querySelector(".exh-colleges")))
-    && !Array.from(t.d.querySelectorAll(".exh-colleges .exh-cchip")).some(function (b) { return txt(b) === "Chabot"; }));
-  check("the conflict shows the title saved earlier", /Saved earlier as “Juvenile Justice Procedures”/.test(txt(t.d.querySelector(".exh-card"))));
-  check("the training site reads from the reference and is not an input", /Training site:Regional Academy/.test(txt(t.d.querySelector(".exh-read"))) && !t.d.querySelector(".exh-read input"));
-  check("signed out, the students line asks for a sign-in", /Sign in as a reviewer to see students/.test(txt(t.d.querySelector(".exh-why"))));
-  // Sam, 2026-11-13 (#3223): the Source ids open their summary in the side panel, where Open in MAP leaves the tab.
-  check("the source links each exhibit in MAP through map_links.js, on its Non-Military card, from the side panel",
-    Array.from(t.d.querySelectorAll(".exh-cdsum a")).filter(function (a) { return a.href === "https://map.example/opp?Exhibit=MAPCXS-A2-J-1-001&View=Non-Military"; }).length === 1
-    && !!Array.from(t.d.querySelectorAll(".exh-card button")).find(function (b) { return txt(b) === "MAPCXS-A2-J-1-001"; }));
-
-  // saving signed out
-  byText(t.d, ".exh-acts button", "Next").click(); await settle();
-  check("Skip moves to the next title", current(t.d) === DM);
-  t.d.getElementById("exh-change").click(); await settle();
-  check("signed out, a save asks for a sign-in and writes nothing", /Sign in as a reviewer to save/.test(txt(t.d.querySelector(".exh-status")))
-    && !t.calls.some(function (c) { return /kb_curation/.test(c.url) && c.method !== "GET"; }));
-
-  // the card
-  check("the canonical title is the aligned course's, from its identity", title(t.d).value === "Introduction to Digital Art"
-    && /Canonical title, from C-ID ARTS 250 \(edit it here\)/.test(txt(t.d.querySelector('label[for="exh-title"]'))));
-  check("the issuer box carries the classifier's issuer", t.d.getElementById("exh-issuer").value === "Local High School");
-  check("an existing credential says the title joins it", /Joins the credential already in the reference/.test(txt(t.d.querySelector(".exh-canon"))));
-  check("the classifier's own title sits beside it with Use it", /Also proposed: Digital Media Basics/.test(txt(t.d.querySelector(".exh-canon"))));
-  check("the local title being decided is highlighted, with its course", /Deciding now, Cabrillo: Introduction to Digital Media High School Articulation · articulated to DM 1/.test(txt(t.d.querySelector(".exh-now"))));
-  check("the other local titles fold to and 2 more", byText(t.d, ".exh-under button", "and 2 more"));
-  title(t.d).value = "Introduction to Digital Art and Media";
-  title(t.d).dispatchEvent(new t.w.Event("input"));
-  byText(t.d, ".exh-under button", "and 2 more").click(); await settle();
-  check("the other local titles open", /ART 10 Digital Art/.test(txt(t.d.querySelector(".exh-under"))));
-  check("an edited title survives a re-render", title(t.d).value === "Introduction to Digital Art and Media");
-  check("an edited title drops the joins-the-credential note", t.d.querySelector(".exh-canon p").hidden === true);
-  check("Could adopt names the same course and counts the colleges", /Could adopt \(2\), same course as C-ID ARTS 250/.test(txt(t.d.querySelector(".exh-colleges"))));
-  const cyp = Array.from(t.d.querySelectorAll("button.exh-cchip")).find(function (b) { return txt(b) === "Cypress"; });
-  check("a could-adopt chip is a button tied to the panel", cyp && cyp.getAttribute("aria-controls") === "exh-adopt" && cyp.getAttribute("aria-expanded") === "false");
-  cyp.click(); await settle();
-  const panel = t.d.getElementById("exh-adopt");
-  check("the chip opens the college's aligned courses", !panel.hidden && /Courses aligned to C-ID ARTS 250 at this college/.test(txt(panel))
-    && /ART 20 Digital Art I, 3 units/.test(txt(panel)) && /ART 20N Digital Art I, noncredit/.test(txt(panel)));
-  check("the courses file loads on the first click only", t.calls.filter(function (c) { return c.url === "kb/exhibits_review_courses.json"; }).length === 1);
-  check("the panel links Request Quick Adopt to the held exhibit", /Request Quick Adopt in MAP/.test(txt(panel))
-    && panel.querySelector("a").href === "https://map.example/opp?Exhibit=MAPCXH-ITDM-1-001&View=Non-Military");
-  check("the chip reads expanded", Array.from(t.d.querySelectorAll("button.exh-cchip")).find(function (b) { return txt(b) === "Cypress"; }).getAttribute("aria-expanded") === "true");
-  check("the edit survived opening the chip too", title(t.d).value === "Introduction to Digital Art and Media");
-
-  // filters and the finder
-  stepTile(t.d, "Wording check").click(); await settle();
-  check("a step tile filters the queue and presses", stepTile(t.d, "Wording check").getAttribute("aria-pressed") === "true"
-    && current(t.d) === AP && /1 of 2 in Wording check/.test(txt(t.d.querySelector(".exh-foot"))));
-  check("a filtered AP title offers the colleges that teach a course mapped to it", /Could adopt \(1\), teach a course mapped to it/.test(txt(t.d.querySelector(".exh-colleges"))));
-  Array.from(t.d.querySelectorAll("button.exh-cchip")).find(function (b) { return txt(b) === "Norco"; }).click(); await settle();
-  check("a teaching college's chip opens the course mapped to the proposed credential, with no empty title",
-    /Courses at this college mapped to AP Computer Science A/.test(txt(t.d.getElementById("exh-adopt"))) && /CIS 5, 4 units/.test(txt(t.d.getElementById("exh-adopt")))
-    && !/CIS 5 ,/.test(txt(t.d.getElementById("exh-adopt"))));
-  const find = t.d.getElementById("exh-find");
-  find.value = "weld"; find.dispatchEvent(new t.w.Event("input"));
-  const hit = t.d.querySelector("#exh-results button");
-  check("the finder lists a held exhibit by its title", hit && /Welding 1 for/.test(txt(hit)) && /Wording check/.test(txt(hit)));
-  hit.click(); await settle();
-  check("picking a result opens its card", current(t.d) === WELD);
-  const find2 = t.d.getElementById("exh-find");
-  find2.value = "zzz"; find2.dispatchEvent(new t.w.Event("input"));
-  check("no match says so within the step", /No held exhibit in Wording check matches/.test(txt(t.d.getElementById("exh-results"))));
-  check("an exhibit no college could adopt yet says None yet", /None yet/.test(txt(t.d.querySelector(".exh-colleges"))));
-  byText(t.d, ".exh-acts button", "Teach a rule").click(); await settle();
-  const ta = t.d.getElementById("exh-teach-words");
-  check("Teach a rule opens a box for the rule in plain words", ta && byText(t.d, ".exh-teach button", "Copy for a session"));
-  const msg = t.M._teachText(REVIEW.held[3], "Drop a trailing for.", "Welding 1", "");
-  check("the message for a session names the rule, the example and the paste", /Add a CER procedure/.test(msg) && /Drop a trailing for\./.test(msg)
-    && /“Welding 1 for” should read “Welding 1”/.test(msg) && /no investigation/.test(msg));
-
-  // a new visit forgets the filter
-  t.w.dispatchEvent(new t.w.CustomEvent("cpl-tab-activated", { detail: { tab: "exhibits" } })); await settle();
-  check("a new visit starts on All held at the top", stepTile(t.d, "All held").getAttribute("aria-pressed") === "true" && current(t.d) === JUV);
-  check("the CSS is injected once", t.d.querySelectorAll("#exh-css").length === 1);
-  check("no emoji or pictograph in the rendered page", !/\p{Extended_Pictographic}/u.test(txt(t.root)));
-
-  // ── signed in as a reviewer ──
-  t = load({ signedIn: true });
-  await t.M.boot(); await settle();
-  const rpc = t.calls.find(function (c) { return /exhibit_title_students/.test(c.url); });
-  check("the students function is asked once with each title's exhibits and the whole set",
-    rpc && rpc.method === "POST" && rpc.body.p_keys.length === rpc.body.p_ids.length
-    && rpc.body.p_keys.filter(function (k) { return k === "*"; }).length === 5 && rpc.body.p_ids.indexOf("MAPCxS-JLAP-1-001") !== -1);
-  check("the request carries the reviewer's token", rpc.headers.Authorization === "Bearer " + "aaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.cccccccccc" && rpc.headers.apikey === "anon-key");
-  check("most students first: 442 leads", current(t.d) === DM && /442 students have credit on this exhibit/.test(txt(t.d.querySelector(".exh-why"))));
-  check("the Students waiting tile reads the whole set", /Students waiting840/.test(txt(Array.from(t.d.querySelectorAll(".exh-tile"))[2])));
-  check("the footer says most students first", /most students first/.test(txt(t.d.querySelector(".exh-foot"))));
-  byText(t.d, ".exh-acts button", "Next").click(); await settle();
-  byText(t.d, ".exh-acts button", "Next").click(); await settle();
-  check("a cell under ten reads Too few students to show, ahead of none", current(t.d) === JUV && /Too few students to show/.test(txt(t.d.querySelector(".exh-why"))));
-  byText(t.d, ".exh-acts button", "Next").click(); await settle();
-  check("zero reads No students with credit yet", current(t.d) === WELD && /No students with credit yet/.test(txt(t.d.querySelector(".exh-why"))));
-
-  // the conflict's buttons (Sam, 2026-10-31, at a conflict that would not save): Change and Keep write the
-  // title the reference holds as unified_title_supersedes, as Another look does; the fold re-points it only
-  // while that title stands.
-  stepTile(t.d, "Conflict with the reference").click(); await settle();
-  function curPosts() { return t.calls.filter(function (c) { return /kb_curation/.test(c.url) && c.method === "POST"; }); }
-  byText(t.d, ".exh-acts button", "Keep Current Title").click(); await settle();
-  let revRows = [].concat.apply([], curPosts().map(function (c) { return c.body; }));
-  check("Keep Current Title on a conflict saves the title saved earlier over the reviewed one",
-    revRows.length === 3 && revRows.every(function (r) { return r.course_id === "_UNCLASSIFIED::" + JUV && /^\d{4}-\d\d-\d\dT/.test(r.reviewed_at); })
-    && revRows.some(function (r) { return r.field === "unified_title_assignment" && r.value === "Juvenile Justice Procedures"; })
-    && revRows.some(function (r) { return r.field === "unified_title_supersedes" && r.value === "Juvenile Law and Procedures"; }));
-  check("the note says the run moves it while the reviewed title stands",
-    /over the reviewed title “Juvenile Law and Procedures”/.test(txt(t.d.querySelector(".exh-status"))) && /still stands/.test(txt(t.d.querySelector(".exh-status"))));
-  // The step is empty once its one card is decided; Back sits on any card and returns there.
-  stepTile(t.d, "All held").click(); await settle();
-  byText(t.d, ".exh-acts button", "Previous").click(); await settle();
-  check("Back returns to the conflict card", current(t.d) === JUV);
-  title(t.d).value = "Something Else"; title(t.d).dispatchEvent(new t.w.Event("input"));
-  t.d.getElementById("exh-change").click(); await settle();
-  revRows = [].concat.apply([], curPosts().slice(1).map(function (c) { return c.body; }));
-  check("an edited title on a conflict saves it with the reviewed title it replaces",
-    revRows.some(function (r) { return r.field === "unified_title_assignment" && r.value === "Something Else"; })
-    && revRows.some(function (r) { return r.field === "unified_title_supersedes" && r.value === "Juvenile Law and Procedures"; }));
-  stepTile(t.d, "All held").click(); await settle();
-  byText(t.d, ".exh-acts button", "Previous").click(); await settle();
-  stepTile(t.d, "Conflict with the reference").click(); await settle();
-  title(t.d).value = "Juvenile Law and Procedures"; title(t.d).dispatchEvent(new t.w.Event("input"));
-  t.d.getElementById("exh-change").click(); await settle();
-  const del = t.calls.find(function (c) { return /kb_curation/.test(c.url) && c.method === "DELETE"; });
-  check("the reference's title on a conflict clears the saved assignment", del
-    && del.url.indexOf("course_id=eq." + encodeURIComponent("_UNCLASSIFIED::" + JUV)) !== -1);
-  check("the cleared title leaves the queue and says so", /the reference's title “Juvenile Law and Procedures” stands/.test(txt(t.d.querySelector(".exh-status")))
-    && /Nothing waits in this step tonight/.test(txt(t.root)) && txt(stepTile(t.d, "All held").querySelector(".exh-sn")) === "3");
-  const nPosts = curPosts().length;
-
-  // a save
-  stepTile(t.d, "All held").click(); await settle();
-  title(t.d).value = "Introduction to Digital Art"; title(t.d).dispatchEvent(new t.w.Event("input"));
-  t.d.getElementById("exh-issuer").value = "Cabrillo High School"; t.d.getElementById("exh-issuer").dispatchEvent(new t.w.Event("input"));
-  t.d.getElementById("exh-change").click(); await settle();
-  const posts = t.calls.filter(function (c) { return /kb_curation$/.test(c.url) && c.method === "POST"; }).slice(nPosts);
-  check("Change to Proposed Title writes the CER's two rows", posts.length === 2
-    && posts.every(function (p) { return p.body.course_id === "_UNCLASSIFIED::" + DM && p.body.reviewer_email === "reviewer@example.org"; })
-    && posts.some(function (p) { return p.body.field === "unified_title_assignment" && p.body.value === "Introduction to Digital Art"; })
-    && posts.some(function (p) { return p.body.field === "issuing_agency_assignment" && p.body.value === "Cabrillo High School"; }));
-  check("the write merges on the row's key, as the CER's Save does", posts.every(function (p) { return /resolution=merge-duplicates/.test(p.headers.Prefer); }));
-  check("the saved title leaves the queue and the next one opens", current(t.d) === AP && /Saved “Introduction to Digital Art”. The nightly run adds it/.test(txt(t.d.querySelector(".exh-status"))));
-  byText(t.d, ".exh-acts button", "Keep Current Title").click(); await settle();
-  const keep = t.calls.filter(function (c) { return /kb_curation$/.test(c.url) && c.method === "POST"; }).slice(nPosts + 2);
-  check("Keep Current Title saves the local title as its own title", keep.some(function (p) { return p.body.field === "unified_title_assignment" && p.body.value === AP; }));
-  // Sam, 2026-10-31: Change to Proposed Title first, the local title in bold, and Back to the cards before.
-  const firstAct = t.d.querySelector(".exh-acts button");
-  check("Change to Proposed Title is the first word, Keep Current Title beside it",
-    txt(firstAct) === "Change to Proposed Title" && txt(firstAct.nextElementSibling) === "Keep Current Title");
-  check("the local title being decided is in bold", !!t.d.querySelector(".exh-now strong"));
-  byText(t.d, ".exh-acts button", "Previous").click(); await settle();
-  check("Previous returns the last card decided, its box holding what was saved for it, and saves nothing", current(t.d) === AP
-    && /Saved this visit or earlier as “AP Computer Science A - Score of 3 or higher”; nothing changes unless you save again/.test(txt(t.d.querySelector(".exh-status")))
-    && title(t.d).value === AP);
-  byText(t.d, ".exh-acts button", "Previous").click(); await settle();
-  check("Back again reaches the card before it, its save named on the card", current(t.d) === DM
-    && /Saved earlier as “Introduction to Digital Art”/.test(txt(t.d.querySelector(".exh-card"))));
-  title(t.d).value = "Digital Art"; title(t.d).dispatchEvent(new t.w.Event("input"));
-  t.d.getElementById("exh-change").click(); await settle();
-  const again = t.calls.filter(function (c) { return /kb_curation$/.test(c.url) && c.method === "POST"; }).slice(-2);
-  check("a new choice after Back writes the same keys again, so it replaces the first save",
-    again.some(function (p) { return p.body.course_id === "_UNCLASSIFIED::" + DM && p.body.field === "unified_title_assignment" && p.body.value === "Digital Art"; })
-    && again.every(function (p) { return /resolution=merge-duplicates/.test(p.headers.Prefer); }));
-
-  // Accept all proposed titles (Sam, 2026-10-31): a confirm first, then the list's titles in one write; conflicts stay.
-  t = load({ signedIn: true });
-  await t.M.boot(); await settle();
-  const allWord = Array.from(t.d.querySelectorAll(".exh-bulk button")).find(function (b) { return /^Accept all proposed titles \(\d+\)$/.test(txt(b)); });
-  const n = allWord ? Number(/\((\d+)\)/.exec(txt(allWord))[1]) : 0;
-  check("Accept all proposed titles counts the list's titles, conflicts left out", !!allWord && n === 3);
-  allWord.click(); await settle();
-  check("Accept all asks first, naming the steps and the conflict that stays",
-    /Save the proposed title and issuer for the 3 titles in this list/.test(txt(t.d.querySelector(".exh-bulk")))
-    && /The other 1, in conflict with the reference or saved earlier, stay as they are/.test(txt(t.d.querySelector(".exh-bulk")))
-    && !t.calls.some(function (c) { return /kb_curation$/.test(c.url) && c.method === "POST"; }));
-  byText(t.d, ".exh-bulk button", "Save all 3").click(); await settle();
-  const bulkPosts = t.calls.filter(function (c) { return /kb_curation$/.test(c.url) && c.method === "POST"; });
-  check("Save all writes the two CER rows per title in one merging request",
-    bulkPosts.length === 1 && Array.isArray(bulkPosts[0].body) && bulkPosts[0].body.length === 6
-    && bulkPosts[0].body.every(function (r) { return r.reviewer_email === "reviewer@example.org" && /^_UNCLASSIFIED::/.test(r.course_id); })
-    && /resolution=merge-duplicates/.test(bulkPosts[0].headers.Prefer));
-  check("after Save all only the conflict waits, and the status says so",
-    /Saved the proposed title for 3 titles/.test(txt(t.d.querySelector(".exh-status"))) && current(t.d) === JUV);
-
-  // a save that fails
-  t = load({ signedIn: true, saveFails: true });
-  await t.M.boot(); await settle();
-  t.d.getElementById("exh-change").click(); await settle();
-  check("a failed save says nothing changed and keeps the title", /did not reach the reference \(HTTP 500\/500\)/.test(txt(t.d.querySelector(".exh-status"))) && current(t.d) === DM);
-
-  // a sign-in that is not a reviewer's
-  t = load({ signedIn: true, notReviewer: true });
-  await t.M.boot(); await settle();
-  check("a non-reviewer sign-in gets no counts and is told why", /Students show to a reviewer's sign-in/.test(txt(t.d.querySelector(".exh-why")))
-    && /Your sign-in is not a reviewer's/.test(txt(Array.from(t.d.querySelectorAll(".exh-tile"))[2])));
-
-  // ASE titles and names to pick from (Sam, 2026-10-31): "anything with an ASE cert in the title should
-  // auto-populate the issuer and allow me to accept it. When I enter text in the issuer or trainer box, it
-  // should search for text matches for existing items and present option to click with each text entry".
-  REVIEW.issuers = ["Cabrillo High School", "California Community Colleges", "Carpenters Training Committee for Northern California (CTCNC)"];
-  REVIEW.sites = ["Inland Empire Electrical Training", "Kern County JATC"];
-  t = load({ signedIn: true });
-  await t.M.boot(); await settle();
-  check("the first card is the Proposed one, its issuer the proposal's", current(t.d) === DM && t.d.getElementById("exh-issuer").value === "Local High School");
-  // Sam, later the same day: "Agree on your call on the college as issuer". A course aligned to a test, its own
-  // name leading and the test in parentheses with its words, keeps its own issuer; the certification's title names ASE.
-  title(t.d).value = "Engine Performance 1 (ASE A8 Engine Performance)"; title(t.d).dispatchEvent(new t.w.Event("input"));
-  const aseNote = Array.from(t.d.querySelectorAll(".exh-canon p")).find(function (p) { return /Issuer filled: the title is an ASE certification/.test(txt(p)); });
-  check("a course aligned to an ASE test keeps the proposal's issuer", t.d.getElementById("exh-issuer").value === "Local High School" && aseNote && aseNote.hidden);
-  // Sam, 2026-11-11 (#3110 ruling 1): the canonical title carries the credential's issuer. "Engine Performance (ASE A8)"
-  // is the certification's own name in the 2026-11-11 format, so it names ASE; the college shows on its local exhibit.
-  title(t.d).value = "Engine Performance (ASE A8)"; title(t.d).dispatchEvent(new t.w.Event("input"));
-  check("the certification's name in the new format fills the issuer box with ASE",
-    t.d.getElementById("exh-issuer").value === "National Institute for Automotive Service Excellence (ASE)" && !aseNote.hidden);
-  title(t.d).value = "ASE A8 — Engine Performance"; title(t.d).dispatchEvent(new t.w.Event("input"));
-  check("an ASE certification's title fills the issuer box with ASE and says why",
-    t.d.getElementById("exh-issuer").value === "National Institute for Automotive Service Excellence (ASE)" && !aseNote.hidden);
-  const iss = t.d.getElementById("exh-issuer");
-  iss.value = "cabr"; iss.dispatchEvent(new t.w.Event("input"));
-  const opts = t.d.getElementById("exh-issuer-opts");
-  check("typing in the issuer box lists the names that hold the text, as words to click",
-    opts && !opts.hidden && Array.from(opts.querySelectorAll("button")).map(txt).join("|") === "Cabrillo High School"
-    && iss.getAttribute("aria-controls") === "exh-issuer-opts");
-  opts.querySelector("button").click(); await settle();
-  check("a click fills the box and closes the list", iss.value === "Cabrillo High School" && opts.hidden);
-  title(t.d).value = "ASE A6 — Electrical/Electronic Systems"; title(t.d).dispatchEvent(new t.w.Event("input"));
-  check("a picked issuer stays when the title changes", iss.value === "Cabrillo High School");
-  t.d.getElementById("exh-change").click(); await settle();
-  const picked = t.calls.filter(function (c) { return /kb_curation$/.test(c.url) && c.method === "POST"; });
-  check("Change saves the picked issuer", picked.some(function (p) { return p.body.field === "issuing_agency_assignment" && p.body.value === "Cabrillo High School"; }));
-  t.M._state.drafts[AP] = { title: "ASE A5 — Brakes" };
-  let bi = t.M._bulkItems(t.M._shown()).find(function (it) { return it.raw === AP; });
-  check("Accept all gives an ASE certification's title its ASE issuer", bi && bi.issuer === "National Institute for Automotive Service Excellence (ASE)");
-  t.M._state.drafts[AP] = { title: "Automotive Technology (ASE A5 Brakes)" };
-  bi = t.M._bulkItems(t.M._shown()).find(function (it) { return it.raw === AP; });
-  check("and keeps a course's issuer", bi && bi.issuer === "College Board");
-  check("one letter offers nothing; a word start sorts ahead of a match inside a word",
-    t.M._nameMatches(REVIEW.issuers, "c").length === 0
-    && t.M._nameMatches(["Western Training Co", "Training Center West", "Untrained"], "train").join("|") === "Training Center West|Western Training Co|Untrained");
-  check("training sites to pick from come from the file and the held titles' sites",
-    t.M._nameOptions("sites").indexOf("Kern County JATC") !== -1 && t.M._nameOptions("issuers").indexOf("National Institute for Automotive Service Excellence (ASE)") !== -1);
-  check("ASE reads at the head of a certification's title, or as its code alone in closing parentheses", t.M._aseIssuer("Phase Change") === "" && t.M._aseIssuer("Automotive Service Excellence G1") !== ""
-    && t.M._aseIssuer("Engine Performance 1 (ASE A8 Engine Performance)") === "" && t.M._aseIssuer("Engine Performance (ASE A8)") !== "" && t.M._aseIssuer("ASE G1 — Auto Maintenance and Light Repair") !== "");
-  delete REVIEW.issuers; delete REVIEW.sites;
-
-  // the file could not be read
-  t = load({ noData: true });
-  await t.M.boot(); await settle();
-  check("an unread review file says so", /The review file could not be read \(HTTP 404\)/.test(txt(t.root)));
-
-
+  let t;
   // ───────────── Part C — a credential's issuer, training sites and adoption, in the List and its side panel ─────────────
   // The Credentials view retired into the List on 2026-11-03 (Sam: the original views retire once the List does what they
   // do). Its guards stand here against the List's columns and a row's side panel.
-  t = load({ overlay: OVERLAY });
+  t = load({ overlay: OVERLAY, hash: "#exhibits/rules" });
   await t.M.boot(); await settle();
   check("the views name List and Renamed titles, and no Review or Credentials view", t.d.querySelector('.exh-views a[href="#commons/lists/exhibits/renamed"]')
     && viewBtn(t.d, "List") && !viewBtn(t.d, "Review") && !viewBtn(t.d, "Credentials"));
@@ -621,15 +332,15 @@ function current(d) { const li = d.querySelector(".exh-now"); return li ? txt(li
   check("signed out, Save asks for a sign-in and writes nothing", /Sign in as a reviewer to save/.test(txt(fold(t.d, "edit").querySelector(".exh-status")))
     && !t.calls.some(function (c) { return /kb_curation$/.test(c.url) && c.method === "POST"; }));
 
+  t.w.location.hash = "#exhibits/list";
   t.w.dispatchEvent(new t.w.CustomEvent("cpl-tab-activated", { detail: { tab: "exhibits" } })); await settle();
-  check("a new visit reads its address and starts with no panel open", t.M._state.view === "review" && !pn(t.d)
-    && !t.M._state.ls);
+  check("a new visit reads its address and starts with no panel open", t.M._state.view === "list" && !pn(t.d));
 
   // signed in: the save
   t = load({ signedIn: true, overlay: OVERLAY });
   await t.M.boot(); await settle();
   await t.M.openCredential(IBEW); await settle();
-  check("the Review card's way in opens the List with the credential's panel, its issuer and sites open", t.M._state.view === "list"
+  check("openCredential, the way in from another view, opens the List with the credential's panel, its issuer and sites open", t.M._state.view === "list"
     && pn(t.d) && txt(t.d.getElementById("exh-l-panel-t")) === "Exhibit: " + IBEW && fold(t.d, "edit").open && t.M._state.listFocus === null,
     [t.M._state.view, !!pn(t.d), pn(t.d) && txt(t.d.getElementById("exh-l-panel-t")), fold(t.d, "edit") && fold(t.d, "edit").open, t.d.activeElement && t.d.activeElement.id].join(" / "));
   t.d.getElementById("exh-pn-save").click(); await settle();
@@ -663,27 +374,9 @@ function current(d) { const li = d.querySelector(".exh-now"); return li ? txt(li
     && last.some(function (p) { return p.body.field === "training_sites_override" && p.body.value === "[]"; })
     && last.some(function (p) { return p.body.field === "training_agency_override" && p.body.value === ""; }));
 
-  // the Review card links the List's panel for a credential already in the reference
+  // another view opens the List's panel for a credential already in the reference
   t = load({ overlay: OVERLAY });
   await t.M.boot(); await settle();
-  // Sam, 2026-11-22: "The See them in the List link takes me out of exhibits ... It should instead open another sidebar".
-  const setIt = t.d.getElementById("exh-edit-sites");
-  // S709: closed, it says it opens a dialog and names no panel (axe aria-valid-attr-value: aria-controls must name an
-  // element on the page); open, it names the panel.
-  check("the card's training site opens a side panel, and says so", setIt && txt(setIt) === "Edit training sites"
-    && setIt.getAttribute("aria-haspopup") === "dialog" && !setIt.hasAttribute("aria-controls"));
-  setIt.click(); await settle();
-  const cpan = t.d.getElementById("exh-credpanel");
-  check("open, the button names the panel it controls", t.d.getElementById("exh-edit-sites").getAttribute("aria-controls") === "exh-credpanel");
-  check("⭐ the side panel holds the credential the title joins, its sites and their colleges, over the card it came from",
-    cpan && txt(t.d.getElementById("exh-cp-h")) === JLP && t.d.getElementById("exh-cp-site-0").value === "Regional Academy North"
-    && t.d.getElementById("exh-cp-col-0").value === "Norco College" && !!t.d.getElementById("exh-title") && current(t.d) === JUV);
-  check("⭐ its top row, Close included, is frozen while its body scrolls, and it resizes from its left edge",
-    t.d.querySelector("#exh-credpanel .exh-cp-head").contains(t.d.getElementById("exh-cp-close"))
-    && /\.exh-cp-head \{ position:sticky; top:0;/.test(t.w.document.getElementById("exh-css") ? t.w.document.getElementById("exh-css").textContent : src)
-    && t.d.getElementById("exh-cp-grip").getAttribute("role") === "separator");
-  t.d.getElementById("exh-cp-close").click(); await settle();
-  check("Close returns to the card", !t.d.getElementById("exh-credpanel") && current(t.d) === JUV);
   await t.M.openCredential(JLP); await settle();
   check("the List still opens the credential the title joins", txt(t.d.getElementById("exh-l-panel-t")) === "Exhibit: " + JLP
     && t.d.getElementById("exh-pn-site-0").value === "Regional Academy North" && t.d.getElementById("exh-pn-col-0").value === "Norco College");
@@ -712,7 +405,6 @@ function current(d) { const li = d.querySelector(".exh-now"); return li ? txt(li
   // the adoption file could not be read
   t = load({ noAdoption: true });
   await t.M.boot(); await settle();
-  viewBtn(t.d, "List").click(); await settle();
   check("an unread adoption file leaves the List standing and says so on the tiles", listKeys(t.d).length === 4
     && Array.from(t.d.querySelectorAll(".exh-tile")).some(function (x) { return /^FieldCould not be read/.test(txt(x)); }));
   titleOf(t.d, SECP).click(); await settle();
@@ -722,25 +414,22 @@ function current(d) { const li = d.querySelector(".exh-now"); return li ? txt(li
   // the live rows could not be read
   t = load({ overlayFails: true });
   await t.M.boot(); await settle();
-  viewBtn(t.d, "List").click(); await settle();
   check("unread live rows fall back to the daily file and say so", /Today's saves could not be read/.test(txt(t.root))
     && cell(t.d, JLP, "Training sites") === "Regional Academy", txt(t.root).slice(0, 400));
   t = load({ noCreds: true });
   await t.M.boot(); await settle();
-  viewBtn(t.d, "List").click(); await settle();
   check("an unread credential file says so", /The credentials could not be read \(the credential file did not load\)/.test(txt(t.root)));
 
   // #exhibits/<route>: the Commons row's counts land here, read once per visit (Sheet 148, link-retire)
   t = load({ hash: "#exhibits/conflict" });
   await t.M.boot(); await settle();
-  check("#exhibits/conflict opens Review on Conflict with the reference", t.M._state.view === "review"
-    && stepTile(t.d, "Conflict with the reference").getAttribute("aria-pressed") === "true");
+  check("#exhibits/conflict goes to the Commons Exhibits list, where the waiting titles are", t.w.location.hash === "#commons/lists/exhibits/titles", t.w.location.hash);
   t = load({ hash: "#exhibits/credentials" });
   await t.M.boot(); await settle();
   check("#exhibits/credentials, the retired view's address, opens the List", t.M._state.view === "list" && listKeys(t.d).length === 4);
   t = load({ hash: "#exhibits/nowhere" });
   await t.M.boot(); await settle();
-  check("an unknown route opens the List", t.M._state.view === "list" && t.M._state.filter === "");
+  check("an unknown route opens the List", t.M._state.view === "list");
 
   // the one rule, shared with kb/_apply_credential_review.py
   const M = t.M;
@@ -754,96 +443,10 @@ function current(d) { const li = d.querySelector(".exh-now"); return li ? txt(li
     M._resolveSites({ sites: '[{"site":"A"}]', sitesAt: "1", trainer: "A", trainerAt: "2" }).length === 1
     && M._resolveSites({ sites: '[{"site":"A"}]', sitesAt: "2", trainer: "B", trainerAt: "1" }).length === 1);
 
-  // ── S705: Sam's seven asks of 2026-11-22 on the Review card ──
-  {
-    let r = load({ signedIn: true, overlay: OVERLAY });
-    await r.M.boot(); await settle();
-    const posts = function () { return r.calls.filter(function (c) { return /kb_curation/.test(c.url) && c.method !== "GET"; }); };
-    // (1) the MAP id: the side panel where it is drawn, else MAP in a new tab
-    let opened = null; r.w.open = function (u) { opened = u; return {}; };
-    const srcW = r.d.querySelector("button[data-exh-src]");
-    const mapBox = r.d.getElementById("exh-cdsum-map");
-    if (mapBox) mapBox.parentNode.removeChild(mapBox);
-    srcW.click();
-    check("(S705 1) ⭐ a source id with no side panel drawn opens the exhibit in MAP in a new tab", opened && /Exhibit=/.test(opened) && opened.indexOf(encodeURIComponent(srcW.getAttribute("data-exh-src"))) !== -1 || (opened && opened.indexOf(srcW.getAttribute("data-exh-src")) !== -1), opened);
-    // (3) the line says what each word saves, and the word follows an edit
-    const first = current(r.d), proposal = title(r.d).value;
-    check("(S705 3) ⭐ the line under the words names the title Change saves and the one Keep saves",
-      r.d.getElementById("exh-change").textContent === "Change to Proposed Title" && new RegExp("Change to Proposed Title saves “" + proposal.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "”").test(txt(r.d.getElementById("exh-saves")))
-      && /Keep Current Title saves “/.test(txt(r.d.getElementById("exh-saves"))), txt(r.d.getElementById("exh-saves")));
-    title(r.d).value = "My Edited Title"; title(r.d).dispatchEvent(new r.w.Event("input"));
-    check("(S705 3) ⭐ once the box is edited the word reads Change to Edited Title and the line names the edit",
-      r.d.getElementById("exh-change").textContent === "Change to Edited Title" && /saves your edit, “My Edited Title”/.test(txt(r.d.getElementById("exh-saves")))
-      && new RegExp("The proposal was “").test(txt(r.d.getElementById("exh-saves"))));
-    // (2) Previous and Next write nothing
-    const nBefore = posts().length;
-    r.d.getElementById("exh-next").click(); await settle();
-    const second = current(r.d);
-    r.d.getElementById("exh-prev").click(); await settle();
-    check("(S705 2) ⭐ Next and Previous move between cards and write nothing", second !== first && current(r.d) === first && posts().length === nBefore);
-    r.d.getElementById("exh-next").click(); await settle();
-    check("(S705 2) Next after Previous returns to the card Previous stepped back over", current(r.d) === second && posts().length === nBefore);
-    r.d.getElementById("exh-prev").click(); await settle();
-    // (4) the session list, and (2) Undo clears a fresh save
-    title(r.d).value = "A Consistent Title"; title(r.d).dispatchEvent(new r.w.Event("input"));
-    r.d.getElementById("exh-change").click(); await settle();
-    const log = r.d.getElementById("exh-log");
-    check("(S705 4) ⭐ a save joins Changes this visit with its before and after", log && /Changes this visit \(1\)/.test(txt(log))
-      && /A Consistent Title/.test(txt(log)) && /Changed to edited title/.test(txt(log)) && new RegExp(first.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(txt(log)), txt(log));
-    const undoW = r.d.getElementById("exh-undo");
-    check("(S705 2) Undo names the save it clears and is apart from Previous", undoW && /Undo the last save/.test(txt(undoW)) && /A Consistent Title/.test(undoW.getAttribute("aria-label")));
-    const nSaved = posts().length;
-    undoW.click(); await settle();
-    const del = posts().slice(nSaved)[0];
-    check("(S705 2) ⭐ Undo clears the save's rows and the card returns as it was built", del && del.method === "DELETE" && current(r.d) === first
-      && title(r.d).value === proposal && /Undone/.test(txt(r.d.querySelector(".exh-status"))));
-    check("(S705 4) an undone save stays listed, marked undone", /\(undone\)/.test(txt(r.d.getElementById("exh-log"))));
-    // (5) move the issuer to the training sites
-    r.d.getElementById("exh-issuer").value = "Mission Valley Regional Occupational Program"; r.d.getElementById("exh-issuer").dispatchEvent(new r.w.Event("input"));
-    r.d.getElementById("exh-move-issuer").click(); await settle();
-    check("(S705 5) ⭐ Move the issuer to training sites carries it down and empties the issuer for the one that awards the credit",
-      /Mission Valley Regional Occupational Program \(moved from the issuer, saved with your choice\)/.test(txt(r.d.getElementById("exh-sites-now")))
-      && r.d.getElementById("exh-issuer").value === "" && !!r.d.getElementById("exh-move-back"));
-    r.d.getElementById("exh-move-back").click(); await settle();
-    check("(S705 5) Put it back returns the name to the issuer", r.d.getElementById("exh-issuer").value === "Mission Valley Regional Occupational Program" && !/moved from the issuer/.test(txt(r.d.getElementById("exh-sites-now"))));
-  }
-  {
-    // (5) the moved site saves with the choice, to the credential the saved title names (JUV joins JLP)
-    let r = load({ signedIn: true, overlay: OVERLAY });
-    await r.M.boot(); await settle();
-    stepTile(r.d, "Conflict with the reference").click(); await settle();
-    r.d.getElementById("exh-issuer").value = "Valley High School"; r.d.getElementById("exh-issuer").dispatchEvent(new r.w.Event("input"));
-    r.d.getElementById("exh-move-issuer").click(); await settle();
-    r.d.getElementById("exh-issuer").value = "California Community Colleges"; r.d.getElementById("exh-issuer").dispatchEvent(new r.w.Event("input"));
-    title(r.d).value = JLP; title(r.d).dispatchEvent(new r.w.Event("input"));
-    const n0 = r.calls.length;
-    r.d.getElementById("exh-change").click(); await settle(); await settle();
-    const sitesPost = r.calls.slice(n0).filter(function (c) { return c.method === "POST" && c.body && !Array.isArray(c.body) && c.body.field === "training_sites_override"; })[0];
-    check("(S705 5) ⭐ the moved site saves to the credential beside its sites, with the choice", sitesPost && sitesPost.body.course_id === "_CREDENTIAL_REVIEW::" + JLP
-      && /Valley High School/.test(sitesPost.body.value) && /Regional Academy North/.test(sitesPost.body.value), sitesPost ? JSON.stringify(sitesPost.body) : txt(r.d.querySelector(".exh-status")) + " | " + r.calls.slice(n0).map(function (c) { return c.method + " " + c.url.slice(0, 60); }).join(" ; "));
-  }
-
-  {
-    // Articulated with (Sam, 2026-11-22): the college course and its credit recommendation on the card; none is flagged.
-    const R2 = JSON.parse(JSON.stringify(REVIEW));
-    const dm = R2.held.find(function (x) { return x.raw === DM; }), ap = R2.held.find(function (x) { return x.raw === AP; });
-    dm.local_courses = [[C("Cabrillo College"), "DM 1", "Intro to Digital Media", 3, "CCC1", "3 hours in Digital Media", ""]];
-    dm.credit_recs = [["DM 1", "3 hours in Digital Media"], ["DM 9", "1 hour in Studio Practice"]];
-    ap.credit_recs = [];
-    R2.held.forEach(function (x) { if (x !== dm && x !== ap) delete x.credit_recs; });
-    let r = load({ review: R2 });
-    await r.M.boot(); await settle();
-    stepTile(r.d, "Proposed").click(); await settle();
-    const aw = r.d.getElementById("exh-artwith");
-    check("(S705 8) ⭐ the card names the college course and its credit recommendation", aw && /Articulated with/.test(txt(aw)) && /DM 1 Intro to Digital Media, 3 units\. Credit recommendation: 3 hours in Digital Media\./.test(txt(aw))
-      && /DM 9\. Credit recommendation: 1 hour in Studio Practice\. This course is not in the articulating college's course list on file\./.test(txt(aw)), aw && txt(aw));
-    stepTile(r.d, "Wording check").click(); await settle();
-    const flag = r.d.getElementById("exh-nocr");
-    check("(S705 8) ⭐ an exhibit with no credit recommendation is flagged in words as not valid, for MAP team follow-up", current(r.d) === AP && flag
-      && /No credit recommendation is on this exhibit\./.test(txt(flag)) && /not a valid exhibit/.test(txt(flag)) && /MAP team follow-up/.test(txt(flag)), flag && txt(flag));
-    r.d.getElementById("exh-next").click(); await settle();
-    check("(S705 8) a card built before the file named its credit recommendations is never flagged", current(r.d) === WELD && !r.d.getElementById("exh-nocr"));
-  }
+  // The Review view retired (Commons retirement, item 11): none of its parts is left to reach.
+  check("no Review card, rename batch or side panel is left in exhibits.js", !/function (card|renderSweep|renderRename|relatedPanel|courseSummary|finder|acceptAll)\(/.test(src));
+  check("the CSS is injected once", t.d.querySelectorAll("#exh-css").length === 1);
+  check("Exhibits lifts the page's 1400px cap in its own CSS (Sam, 2026-11-21)", /#tab-exhibits \.main-container \{ max-width:none;/.test(src));
 
   const failed = results.filter(function (r) { return !r[1]; });
   results.forEach(function (r) { console.log((r[1] ? "PASS " : "FAIL ") + r[0] + (r[1] || !r[2] ? "" : "\n     " + r[2])); });

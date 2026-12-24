@@ -197,12 +197,9 @@ function cardFor(d, words) { return Array.from(d.querySelectorAll("article.exh-r
   check("signed out, it asks for a sign-in, writes nothing and keeps the words", writes(t).length === 0 && /Sign in as a reviewer/.test(txt(form()))
     && t.d.getElementById("exh-teach-words").value === "Keep my words");
 
-  // ── reached from Another look ──
-  t = load({});
+  // ── a rule's cards open on the Commons Exhibits list ──
+  t = load({ hash: "#exhibits/rules" });
   await t.M.boot(); await settle();
-  Array.from(t.d.querySelectorAll(".exh-step")).find(function (b) { return /Another look/.test(txt(b)); }).click(); await settle();
-  byText(t.d, ".exh-views button", "Every rule, with its words").click(); await settle();
-  check("Another look's rule filter links to every rule", /^Rules/.test(txt(t.d.querySelector('.exh-views [aria-current="page"]'))) && !!t.d.getElementById("exh-rules-procs"));
   byText(t.d, "#exh-rules-sweep ~ .exh-rq-list button", "Open them").click(); await settle();
   check("Open them opens Another look on the Commons Exhibits list", t.w.location.hash === "#commons/lists/exhibits/look", t.w.location.hash);
 

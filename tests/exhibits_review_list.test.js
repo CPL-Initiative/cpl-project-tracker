@@ -45,34 +45,6 @@ async function settle() { for (let i = 0; i < 12; i++) await tick(); }
 function tileOf(d, label) { return Array.from(d.querySelectorAll(".exh-tile")).find((t) => txt(t.querySelector(".exh-tl")) === label); }
 
 (async function () {
-  const t = load(REVIEW_LIST);
-  await t.M.boot(); await settle();
-  check("the Review view opens", t.M._state.view === "review");
-  const tile = tileOf(t.d, "Renamed titles");
-  check("(1) a Renamed titles tile sits with the What is it called? tiles", !!tile && !!tile.closest(".exh-dash"));
-  check("(1) the tile counts the review list", tile && txt(tile.querySelector(".exh-tn b")) === "4", tile && txt(tile));
-  check("(1) the tile says the kinds in words and the unacknowledged count against its target",
-    tile && /1 brought back, 1 dead end, 1 dead retire; 1 brought back with no record \(target 0\)/.test(txt(tile)), tile && txt(tile));
-  const box = t.d.querySelector(".exh-group details");
-  check("(1) the titles open under the tiles", !!box && txt(box.querySelector("summary")) === "The 4 renamed titles to look at", box && txt(box));
-  const items = box ? Array.from(box.querySelectorAll("li")).map(txt) : [];
-  check("(1) every title is listed with its kind and its words", items.length === 4
-    && items.some((x) => /^Old Carpentry, dead end\. Renamed to .Gone Title., which is no longer in the reference\.$/.test(x)), items.join(" | "));
-  check("(2) a returned title no one acknowledged reads first, in words", /^Put Back, brought back, not acknowledged\. .*no record of who brought it back or why/.test(items[0] || ""), items[0]);
-  check("(5) no glyph in the rendered list", items.every((x) => !/[←-⇿☀-➿\u{1F300}-\u{1FAFF}]/u.test(x)));
-
-  const none = load(null);
-  await none.M.boot(); await settle();
-  const nt = tileOf(none.d, "Renamed titles");
-  check("(1) a review file with no list says so rather than a zero", nt && txt(nt.querySelector(".exh-tn b")) === "Not built yet" && !none.d.querySelector(".exh-group details"), nt && txt(nt));
-
-  // A figure card opens what it counts: #exhibits/renamed opens the Review view with the titles shown, and says so.
-  const at = load(REVIEW_LIST);
-  at.w.history.replaceState(null, "", "#exhibits/renamed");
-  await at.M.boot(); await settle();
-  const ob = at.d.getElementById("exh-renamed");
-  check("(1) #exhibits/renamed opens the Review view with the renamed titles shown", at.M._state.view === "review" && !!ob && ob.open === true);
-
   // ── (3) the builders and the committed files ──
   const moves = JSON.parse(fs.readFileSync("kb/credential_title_moves.json", "utf8")).report;
   const review = JSON.parse(fs.readFileSync("kb/exhibits_review.json", "utf8"));
@@ -109,10 +81,7 @@ function tileOf(d, label) { return Array.from(d.querySelectorAll(".exh-tile")).f
   check("(4) CI's lints job runs the check", /run: python3 kb\/credential_aliases\.py --check/.test(fs.readFileSync(".github/workflows/js-tests.yml", "utf8"))
     && /credential_aliases\.py --check/.test(fs.readFileSync("scripts/check_generated.sh", "utf8")));
 
-  // ── (5) the look ──
-  const fn = src.slice(src.indexOf("function reviewListTile"), src.indexOf("function stepTile"));
-  check("(5) the new code names no raw hex color", fn.length > 100 && !/#[0-9a-fA-F]{3,8}\b/.test(fn));
-  check("(5) the summary is an underlined word (the CSS the List's own details use)", /"\.exh-l-rxmore summary \{[^"]*text-decoration:underline/.test(src));
+
 
   let failed = 0;
   results.forEach(([n, ok, why]) => { if (!ok) failed++; console.log((ok ? "PASS " : "FAIL ") + n + (ok || why == null ? "" : " — " + why)); });

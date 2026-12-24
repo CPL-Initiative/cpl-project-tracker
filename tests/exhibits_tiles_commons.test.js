@@ -246,12 +246,10 @@ function fmt(n) { return Number(n).toLocaleString("en-US"); }
   const stale = tile(t.d, "Last run");
   check("a daily stamp older than 36 hours reads stale, in bold words", /daily · stale/.test(txt(stale)) && txt(stale.querySelector(".exh-cm-warn")) === "stale");
 
-  // ── a new visit reads again; Review and the List never read ──
+  // ── a new visit reads again ──
   t = await boot();
   t.w.dispatchEvent(new t.w.CustomEvent("cpl-tab-activated", { detail: { tab: "exhibits" } })); await settle();
   check("a new visit reads the Commons again", t.calls.filter(function (c) { return c.url === "kb/status/commons.json"; }).length === 2);
-  t = await boot({ hash: "#exhibits/renamed" });
-  check("the Renamed titles view does not read the Commons", !t.calls.some(function (c) { return /kb\/status\//.test(c.url); }));
 
   // ── the List carries the same tiles above its table (norm 1, docs/kb-notes/reference-catalog-commons-list-norms.md) ──
   t = await boot({ hash: "#exhibits/list" });
