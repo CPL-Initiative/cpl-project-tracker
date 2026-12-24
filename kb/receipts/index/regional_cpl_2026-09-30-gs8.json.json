@@ -1,0 +1,17 @@
+{
+ "name": "regional_cpl_2026-09-30-gs8.json",
+ "kind": "regional_cpl",
+ "bucket": "cpl-receipts",
+ "object": "regional_cpl/regional_cpl_2026-09-30-gs8.json.gz",
+ "build": null,
+ "built": "2026-09-30",
+ "bytes": 338729,
+ "sha256": "74a208b45c3a162491abcd9198dceb21025adca7443b230a2c5ee654151a05ee",
+ "rows": 549,
+ "stored_at": "2026-12-24T18:42:37Z",
+ "run": "51645594991",
+ "gzip": true,
+ "repo_sha256": "79935ad460bf6b4b5fddb487d3a43aa732501cba6d5e35a37af296378c70f38e",
+ "repo_bytes": 4987919,
+ "repo_blob": "b51c096d842e001a43352e4c65fa2837003262ca"
+}

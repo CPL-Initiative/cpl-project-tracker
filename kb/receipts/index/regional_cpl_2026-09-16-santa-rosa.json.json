@@ -1,0 +1,17 @@
+{
+ "name": "regional_cpl_2026-09-16-santa-rosa.json",
+ "kind": "regional_cpl",
+ "bucket": "cpl-receipts",
+ "object": "regional_cpl/regional_cpl_2026-09-16-santa-rosa.json.gz",
+ "build": null,
+ "built": "2026-09-16",
+ "bytes": 47521,
+ "sha256": "2859bee61b8d0939bfee7ef5117eabf8948d7f5078185ac652235b7dee3d5664",
+ "rows": 542,
+ "stored_at": "2026-12-24T18:42:30Z",
+ "run": "51645594991",
+ "gzip": true,
+ "repo_sha256": "8697100366130336285f05edfc513a6a8213dc43455ce73af64d9828064a776c",
+ "repo_bytes": 652612,
+ "repo_blob": "2a48f49a8110fd1c92cc3e22ec27735fce8a7b1d"
+}
