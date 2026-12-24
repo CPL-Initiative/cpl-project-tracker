@@ -17374,11 +17374,12 @@
      "status": "internal",
      "tags": [
       "reference",
-      "roadmap-lane"
+      "roadmap-lane",
+      "college-cr-evidence"
      ],
-     "title": "College CR evidence ('we approved it, but we have no CR') \u2014 lane state",
+     "title": "College CR evidence \u2014 lane state",
      "type": null,
-     "updated": "2026-08-28"
+     "updated": "2026-12-24"
     },
     {
      "created": "2026-08-28",

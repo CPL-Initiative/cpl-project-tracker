@@ -14,6 +14,9 @@ related:
 
 # Finding a CR for a course a college already approved
 
+> **Closed 2026-12-24 (Sky 875).** History. What is still true is in the one note for this workstream,
+> [`lanes/college-cr-evidence.md`](reference/lanes/college-cr-evidence.md). Add nothing here.
+
 ## 2026-08-27 — LATTC's 139 military-CPL courses (Jessica)
 
 **The problem, in Jessica's words:** *"They can easily identify that a course can be
