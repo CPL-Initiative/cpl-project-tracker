@@ -236,8 +236,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-24T10:02:01Z",
- "head": "fc350cc7ee500e37904898dee6c71656eae0bfe8",
+ "generated_at": "2026-12-24T10:46:31Z",
+ "head": "a36b2d4b82b30cd94d288575bc7b3bf560d48cbf",
  "items": [
   {
    "id": "confirm",
@@ -390,7 +390,7 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 3 of 13 (skills) on CPL Commons (Collect).\nJob: Industry credentials with no issuer-published skills.\nMetric: 7,270 credentials.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/card/credentials\nHow it was counted: the Credentials card: kb/reference/industry_credential_skills.json via kb/status/commons.json (243 of 7,513 with skills).\nStart with: The whole set.\nI can rule on: Little to rule on; this is collection work for issuer skills.\nHolds: Last in your Nov 20 curation order.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 3 of 13 (skills) on CPL Commons (Collect).\nJob: Industry credentials with no issuer-published skills.\nMetric: 7,270 credentials.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/card/credentials\nHow it was counted: the Credentials card: kb/reference/industry_credential_skills.json via kb/status/commons.json (252 of 7,522 with skills).\nStart with: The whole set.\nI can rule on: Little to rule on; this is collection work for issuer skills.\nHolds: Last in your Nov 20 curation order.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": "COBI Credentials bot, sweep: job 3 of 13 on CPL Commons (Collect), Industry credentials with no issuer-published skills.\nState hash: 8bd16918ee0461f580e9b1448f86c1398658d6d6d0c166cf97cf9d549b38a0ea. If kb/status/priority_items.json carries a different hash for job skills when you start, the job moved; read the new item first.\nMetric: 7,270 credentials.\nNext need: Collect: needs action; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/card/credentials\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"skills\", \"state_hash\": \"8bd16918ee0461f580e9b1448f86c1398658d6d6d0c166cf97cf9d549b38a0ea\", \"written\": <UTC time, Z>, \"bot\": \"Credentials\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
    "owner_bot": {
     "area": "Credentials",
@@ -4063,7 +4063,7 @@
      "label": "The two lists, counted separately until they are merged",
      "metric": "credential_lists",
      "of": null,
-     "value": "3183 titles on the CPL list; 7513 rows in the industry catalog",
+     "value": "3183 titles on the CPL list; 7522 rows in the industry catalog",
      "met": false
     },
     {
@@ -4077,16 +4077,16 @@
     {
      "label": "Issuer-published skills",
      "metric": "industry_skills",
-     "n": 243,
-     "of": 7513,
-     "value": "243 of 7513 industry credentials",
+     "n": 252,
+     "of": 7522,
+     "value": "252 of 7522 industry credentials",
      "met": false
     },
     {
      "label": "Stable id (Credential Engine ID)",
      "metric": "credentials_ctid",
      "of": null,
-     "value": "51 of 7513 industry catalog rows; 0 of 3183 titles on the CPL list",
+     "value": "51 of 7522 industry catalog rows; 0 of 3183 titles on the CPL list",
      "met": false
     },
     {
@@ -4100,21 +4100,21 @@
      "label": "Credit status in the industry catalog",
      "metric": "credit_status_industry",
      "of": null,
-     "value": "171 articulated; 49 with a MAP exhibit no college has articulated; 7293 not in MAP",
+     "value": "171 articulated; 49 with a MAP exhibit no college has articulated; 7302 not in MAP",
      "met": false
     },
     {
      "label": "Issuing agency",
      "metric": "credentials_issuer",
      "of": null,
-     "value": "3062 of 3183 titles on the CPL list; 7513 of 7513 industry catalog rows",
+     "value": "3062 of 3183 titles on the CPL list; 7522 of 7522 industry catalog rows",
      "met": false
     },
     {
      "label": "CIP and SOC codes",
      "metric": "credentials_cip_soc",
      "of": null,
-     "value": "4970 of 7513 industry catalog rows with a CIP code; 20 of 7513 with a SOC occupation code; 0 of 3183 titles on the CPL list with a CIP code; 0 of 3183 with a SOC occupation code",
+     "value": "4979 of 7522 industry catalog rows with a CIP code; 20 of 7522 with a SOC occupation code; 0 of 3183 titles on the CPL list with a CIP code; 0 of 3183 with a SOC occupation code",
      "met": false
     }
    ],
