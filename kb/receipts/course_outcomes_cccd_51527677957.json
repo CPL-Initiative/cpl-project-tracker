@@ -1,0 +1,1131 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "cccd",
+ "load_run": "51527677957",
+ "reads": [
+  "kb/course_outcomes/cccd/read_44251936045_p1of2.json",
+  "kb/course_outcomes/cccd/read_44251936045_p2of2.json",
+  "kb/course_outcomes/cccd/read_51525361657_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "posted": 1176,
+ "inserted": 50,
+ "kept": 1126,
+ "skipped": 115,
+ "skipped_rows": [
+  {
+   "course_code": "ART G106",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARTH C1100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ATHL G236",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "BUS G110",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CJ G152",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "COLL G100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CS G135",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC G136",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ECON C2002",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ENGL C1000",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ENGL C1002",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ENGL G280",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ENGLG 127",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ESLG 087",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETHS G135",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETHS G137",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETHS G255",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "HIST C1002",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "KIN G110",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "MATH G064N",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MATH G115S",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 13 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MGMT G140",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PE G108",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PE G176",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PEAC G110",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PEAC G230",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "POLS C1000",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PSCI G105",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PSCI G120",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PSCI G205",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PSYC G167",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "SOC G101",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "STAT C1000",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ACCT G210",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART G105",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARTH C1200",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ATHL G235",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CJ G146",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CJ G151",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "COMM C1000",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "COUN G103",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC G135",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DART G105",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DART G222",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ECON C2001",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ENGL C1000E",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ENGL C1003",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ENGL G281",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETHS G101",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETHS G111",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETHS G121",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETHS G136",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETHS G150",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "HIST C1001",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "MGMT G152",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PE G101",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PE G114",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PE G127",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PE G158",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PE G195",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PEAC G100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PEAC G150",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PSYC C1000",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "SOC G135",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "STAT C1000E",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ACCT G210",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART G105",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART G106",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ATHL G235",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ATHL G236",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "BUS G110",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CJ G146",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CJ G151",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CJ G152",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "COLL G100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "COUN G103",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CS G135",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC G135",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC G136",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DART G105",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DART G222",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ENGL G280",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ENGL G281",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ENGLG 127",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ESLG 087",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETHS G101",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETHS G111",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETHS G121",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETHS G135",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETHS G136",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETHS G137",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETHS G150",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETHS G255",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "KIN G110",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "MATH G064N",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MATH G115S",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 13 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MGMT G140",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "MGMT G152",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PE G101",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PE G108",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PE G114",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PE G127",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PE G158",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PE G176",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PE G195",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PEAC G100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PEAC G110",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PEAC G150",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PEAC G230",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PSCI G105",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PSCI G120",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PSCI G205",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PSYC G167",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "SOC G101",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "SOC G135",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 170667,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "CHEM G180"
+  },
+  {
+   "id": 170673,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "CJ G054N"
+  },
+  {
+   "id": 170677,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "CJ G089N"
+  },
+  {
+   "id": 170679,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "CJ G090N"
+  },
+  {
+   "id": 170699,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "COSM G023N"
+  },
+  {
+   "id": 170701,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "COSM G071N"
+  },
+  {
+   "id": 170703,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "COUN G100"
+  },
+  {
+   "id": 170791,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "ECON G175"
+  },
+  {
+   "id": 170813,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "ENGL G110"
+  },
+  {
+   "id": 170825,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "ENGL G205"
+  },
+  {
+   "id": 170869,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "HIST G161"
+  },
+  {
+   "id": 170871,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "HIST G170"
+  },
+  {
+   "id": 170910,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "MATH G100"
+  },
+  {
+   "id": 170993,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "PE G130"
+  },
+  {
+   "id": 170997,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "PE G166"
+  },
+  {
+   "id": 171017,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "PHSC G100"
+  },
+  {
+   "id": 171063,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "SPAN G280"
+  },
+  {
+   "id": 171247,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "CHEM G185"
+  },
+  {
+   "id": 171277,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "COSM G024N"
+  },
+  {
+   "id": 171295,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "CS G153"
+  },
+  {
+   "id": 171351,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "DRAF G101"
+  },
+  {
+   "id": 171363,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "ECON G170"
+  },
+  {
+   "id": 171387,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "ENGL G112"
+  },
+  {
+   "id": 171397,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "ENGL G204"
+  },
+  {
+   "id": 171399,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "ENGL G206"
+  },
+  {
+   "id": 171441,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "HIST G155"
+  },
+  {
+   "id": 171445,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "HIST G175"
+  },
+  {
+   "id": 171517,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "MUS G111"
+  },
+  {
+   "id": 171519,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "MUS G115"
+  },
+  {
+   "id": 171539,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "MUS G261"
+  },
+  {
+   "id": 171643,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "SPAN G285"
+  },
+  {
+   "id": 171657,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "THEA G112"
+  },
+  {
+   "id": 171686,
+   "kind": "objective",
+   "college": "Golden West College",
+   "course_code": "COSM G021"
+  },
+  {
+   "id": 171687,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "COSM G021"
+  },
+  {
+   "id": 171688,
+   "kind": "objective",
+   "college": "Golden West College",
+   "course_code": "COSM G022"
+  },
+  {
+   "id": 171689,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "COSM G022"
+  },
+  {
+   "id": 171690,
+   "kind": "objective",
+   "college": "Golden West College",
+   "course_code": "COSM G023"
+  },
+  {
+   "id": 171691,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "COSM G023"
+  },
+  {
+   "id": 171692,
+   "kind": "objective",
+   "college": "Golden West College",
+   "course_code": "COSM G024"
+  },
+  {
+   "id": 171693,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "COSM G024"
+  },
+  {
+   "id": 171694,
+   "kind": "objective",
+   "college": "Golden West College",
+   "course_code": "COSM G071"
+  },
+  {
+   "id": 171695,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "COSM G071"
+  },
+  {
+   "id": 171696,
+   "kind": "objective",
+   "college": "Golden West College",
+   "course_code": "COSM G072"
+  },
+  {
+   "id": 171697,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "COSM G072"
+  },
+  {
+   "id": 171698,
+   "kind": "objective",
+   "college": "Golden West College",
+   "course_code": "ENGL C1000E"
+  },
+  {
+   "id": 171699,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "ENGL C1000E"
+  },
+  {
+   "id": 171700,
+   "kind": "objective",
+   "college": "Golden West College",
+   "course_code": "MATH G064N"
+  },
+  {
+   "id": 171701,
+   "kind": "objective",
+   "college": "Golden West College",
+   "course_code": "MATH G115S"
+  },
+  {
+   "id": 171702,
+   "kind": "objective",
+   "college": "Golden West College",
+   "course_code": "STAT C1000E"
+  },
+  {
+   "id": 171703,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "STAT C1000E"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (170667, 170673, 170677, 170679, 170699, 170701, 170703, 170791, 170813, 170825, 170869, 170871, 170910, 170993, 170997, 171017, 171063, 171247, 171277, 171295, 171351, 171363, 171387, 171397, 171399, 171441, 171445, 171517, 171519, 171539, 171643, 171657, 171686, 171687, 171688, 171689, 171690, 171691, 171692, 171693, 171694, 171695, 171696, 171697, 171698, 171699, 171700, 171701, 171702, 171703);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
