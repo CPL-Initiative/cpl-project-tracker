@@ -1,0 +1,13 @@
+{
+ "cohort": "exhibits-ftech-304-s867@bot",
+ "dry_run": "cer-decision-apply run 51426919446: 2 to write, 0 to replace, 0 held",
+ "commit": "cer-decision-apply run 51428031046",
+ "read_at": "2026-12-23",
+ "rows": 2,
+ "reviewed_at": "2026-12-23 20:16:52.518393+00",
+ "values": {
+  "unified_title_assignment": "Building Construction for Fire Protection",
+  "issuing_agency_assignment": "California Community Colleges"
+ },
+ "rollback": "dispatch cer-decision-apply.yml with plan_dir=kb/cer_decisions_out/2026-12-23-2 and mode=rollback"
+}

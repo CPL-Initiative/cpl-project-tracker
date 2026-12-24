@@ -14696,7 +14696,7 @@
      ],
      "title": "The Commons \u2014 lessons",
      "type": null,
-     "updated": "2026-12-16"
+     "updated": "2026-12-23"
     },
     {
      "created": "2026-11-14",
@@ -18469,7 +18469,7 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 819,
+   "count": 820,
    "docs": [
     {
      "created": "",
@@ -18488,6 +18488,20 @@
     {
      "created": "",
      "governs": [],
+     "n": 871,
+     "path": "docs/session_871_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 871 handoff (written by Sky 870)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "",
+     "governs": [],
      "n": 870,
      "path": "docs/session_870_handoff.md",
      "status": null,
@@ -18496,6 +18510,20 @@
       "session"
      ],
      "title": "Session 870 handoff (written by Sky 869)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "",
+     "governs": [],
+     "n": 869,
+     "path": "docs/session_869_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 869 handoff (written by Sky 868)",
      "type": null,
      "updated": ""
     },
@@ -31619,5 +31647,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1763
+ "total": 1764
 }

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-23T20:21:42Z",
+ "written_at": "2026-12-24T00:00:02Z",
  "rows": [
   {
    "key": "requirements",
@@ -2429,22 +2429,21 @@
     "kind": "not_shrinking",
     "n": 2640,
     "was": 2640,
-    "since": "2026-12-16",
+    "since": "2026-12-17",
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
    },
    {
-    "ref": "exhibit",
-    "title": "Common Exhibit Reference",
+    "ref": "requirements",
+    "title": "Program Requirements",
     "kind": "not_shrinking",
-    "n": 19,
-    "was": 19,
-    "since": "2026-12-16",
-    "words": "credentials with no Common SUBJ (21 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
-    "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
-    "open": "#exhibits/list/nosubj",
-    "recheck_on": "2026-12-09"
+    "n": 1818,
+    "was": 1818,
+    "since": "2026-12-17",
+    "words": "active programs with no record yet",
+    "owner": "the harvest",
+    "open": "#program-requirements/list/unread"
    },
    {
     "ref": "course",
@@ -2452,7 +2451,7 @@
     "kind": "not_shrinking",
     "n": 537,
     "was": 537,
-    "since": "2026-12-16",
+    "since": "2026-12-17",
     "words": "common courses (cards) with a blank catalog description",
     "owner": "the colleges' COCI entries",
     "open": "#coci-lookup/list/nodesc"
