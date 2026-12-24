@@ -22,6 +22,11 @@ college, course, kind, page and read run are live under another text that this l
 2026-12-23). The receipt names each one with the live ids (reparsed_held_rows); replacing the old text is a guarded
 change through a reviewed PR, never this load's. If the table cannot be read, nothing is posted.
 
+It then reads the table by college and looks at each block the table lacks whose course and kind are live from
+another read run (S872n, 2026-12-24). A block posted today ranks as the current one (readers rank a row by its
+loaded_at), so an older read's block is held when a newer read's row is live (older_read_held_rows), and a newer
+read's block is posted and named with the row it now stands beside (beside_other_read_rows).
+
 Usage (runner): python3 kb/_course_outcomes_load.py --host rccd
                 python3 kb/_course_outcomes_load.py --host rccd --dry   (counts, no post)
                 python3 kb/_course_outcomes_load.py --host rccd --kind objective   (the objectives reread)
@@ -40,7 +45,7 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _outcome_read_order import read_ranks  # noqa: E402
+from _outcome_read_order import _when, read_ranks  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(HERE, "course_outcomes")
@@ -905,6 +910,94 @@ def reparsed_split(rows: list[dict], live: dict[tuple, dict[str, int]]) -> tuple
     return post, held
 
 
+OTHER_SELECT = "course_outcomes?select=id,college,course_code,kind,fingerprint,read_run,loaded_at&order=id&college=in.(%s)"
+
+
+def live_courses(rows: list[dict], key: str, get=None) -> dict[tuple, list[dict]]:
+    """Every live row of the colleges these rows name: (college, course, kind) -> [{id, read_run, fingerprint,
+    loaded_at}]. Read by college, every page (Rule 10 b); an answer that is not rows raises, so the load stops."""
+    colleges = sorted({r["college"] for r in rows if r.get("college")})
+    live: dict[tuple, list[dict]] = {}
+    for i in range(0, len(colleges), 10):
+        names = ",".join(urllib.parse.quote('"%s"' % c.replace('"', "")) for c in colleges[i:i + 10])
+        path, start = OTHER_SELECT % names, 0
+        while True:
+            page = (get or _get_page)(path, key, start)
+            if not isinstance(page, list) or any(not isinstance(x, dict) or "fingerprint" not in x for x in page):
+                raise ValueError("the live read of course_outcomes did not answer with rows")
+            for x in page:
+                live.setdefault((x.get("college"), x.get("course_code"), x.get("kind") or "slo"), []).append(
+                    {"id": x.get("id"), "read_run": str(x.get("read_run")), "fingerprint": x["fingerprint"],
+                     "loaded_at": x.get("loaded_at")})
+            if len(page) < LIVE_PAGE:
+                break
+            start += LIVE_PAGE
+    return live
+
+
+def other_read_split(rows: list[dict], live: dict[tuple, list[dict]],
+                     read_dates: dict) -> tuple[list[dict], list[dict], list[dict]]:
+    """(rows to post, blocks held, blocks named). It looks at a block the table lacks whose college, course and kind
+    are already live from another read run.
+
+    The table's rule is that the newest read per college, course and kind is current, and each reader ranks a row
+    by its loaded_at (kb/_outcome_read_order.py: the table keeps no read date). A block posted today is therefore
+    the current one tomorrow, whatever the age of its read. Golden West, load 51527677957: 22 SLO blocks of the Nov
+    18 read went in beside rows of the Nov 2 read and 2 objective blocks of the reread beside the Nov 18 read's,
+    each the newer read, so each is rightly current (live read 2026-12-24, about 08:20Z, 24 of 24). Those are NAMED on the
+    receipt (`beside_other_read_rows`), so a receipt says which courses changed their current block.
+
+    HELD is the other direction: the live row comes from a read newer than this block's read, so posting would put
+    the older read's text on top of it. The live row's date is its read's filed date when this host files that read,
+    else its loaded_at. A date that cannot be read holds nothing: the block posts and is named."""
+    post, held, named = [], [], []
+    for r in rows:
+        there = live.get((r["college"], r["course_code"], r.get("kind") or "slo")) or []
+        run = str(r["read_run"])
+        if not there or any(x["read_run"] == run and x["fingerprint"] == r["fingerprint"] for x in there):
+            post.append(r)  # nothing live for the course, or this block is live already (the function keeps it)
+            continue
+        others = [x for x in there if x["read_run"] != run]
+        if not others:
+            post.append(r)
+            continue
+        mine = (read_dates.get(run) or (None,))[0]
+        newer = []
+        for x in others:
+            when = (read_dates.get(x["read_run"]) or (None,))[0] or _when(x.get("loaded_at"))
+            if mine is not None and when is not None and when > mine:
+                newer.append(x)
+        entry = {"college": r["college"], "course_code": r["course_code"], "kind": r.get("kind") or "slo",
+                 "read_run": run, "fingerprint": r["fingerprint"], "items": len(r["outcomes"]),
+                 "live_ids": sorted(x["id"] for x in (newer or others)),
+                 "live_read_runs": sorted({x["read_run"] for x in (newer or others)})}
+        if newer:
+            held.append(dict(entry, why="a newer read's block is live for the course; an older read's block is not "
+                                        "posted on top of it"))
+        else:
+            named.append(dict(entry, why="posted beside an older read's row; this block is the current one"
+                              if mine is not None else "posted beside another read's row; this read's date is not "
+                                                       "filed, so which is newer was not judged"))
+            post.append(r)
+    return post, held, named
+
+
+def other_read_lines(held: list[dict], named: list[dict]) -> list[str]:
+    out = ["older-read blocks held, not posted: %d" % len(held)]
+    for h in held:
+        out.append("  held: %s %s (%s), read %s: %d item(s) filed; live id(s) %s come from newer read(s) %s"
+                   % (h["college"], h["course_code"], h["kind"], h["read_run"], h["items"],
+                      ", ".join(map(str, h["live_ids"])), ", ".join(h["live_read_runs"])))
+    out.append("blocks posted beside another read's row (named on the receipt): %d" % len(named))
+    for h in named[:40]:
+        out.append("  beside: %s %s (%s), read %s; live id(s) %s of read(s) %s"
+                   % (h["college"], h["course_code"], h["kind"], h["read_run"],
+                      ", ".join(map(str, h["live_ids"])), ", ".join(h["live_read_runs"])))
+    if len(named) > 40:
+        out.append("  ... and %d more, each on the receipt" % (len(named) - 40))
+    return out
+
+
 def reparsed_lines(held: list[dict]) -> list[str]:
     out = ["re-parsed blocks held, not posted: %d" % len(held)]
     for h in held:
@@ -916,7 +1009,8 @@ def reparsed_lines(held: list[dict]) -> list[str]:
 
 def receipt_of(host: str, run: str, paths: list[str], rows: list[dict], skipped: list[dict],
                results: list[dict], error: str | None, kind: str = "all", held_back: int = 0,
-               sent: list[dict] | None = None, reparsed: list[dict] | None = None) -> dict:
+               sent: list[dict] | None = None, reparsed: list[dict] | None = None,
+               older_held: list[dict] | None = None, beside: list[dict] | None = None) -> dict:
     """sent: the rows in batches actually posted (a batch that raised is counted: it may have committed).
     Default every row. reparsed: the blocks reparsed_split held, each named with the live ids it would have stood
     beside."""
@@ -927,6 +1021,10 @@ def receipt_of(host: str, run: str, paths: list[str], rows: list[dict], skipped:
         "host": host, "load_run": run, "reads": [os.path.relpath(p, os.path.dirname(HERE)) for p in paths],
         "kind": kind, "held_back": held_back,
         "reparsed_held": len(reparsed or []), "reparsed_held_rows": reparsed or [],
+        # other_read_split: a block of an older read not posted on top of a newer read's row, and each block posted
+        # beside another read's row (it becomes the course's current block).
+        "older_read_held": len(older_held or []), "older_read_held_rows": older_held or [],
+        "beside_other_read": len(beside or []), "beside_other_read_rows": beside or [],
         "posted": len(sent), "inserted": len(ids), "kept": sum(res.get("kept", 0) for res in results),
         "skipped": len(skipped), "skipped_rows": skipped, "error": error,
         "inserted_keys": [k for res in results for k in res.get("inserted_keys") or []],
@@ -1015,6 +1113,14 @@ def main(argv=None) -> int:
         return 2
     for line in reparsed_lines(reparsed):
         print(line)
+    try:
+        rows, older_held, beside = other_read_split(rows, live_courses(rows, key), read_ranks(_heads(a.host)))
+    except Exception as exc:  # the same stop: a table that cannot be read is never posted to unchecked
+        print("load refused: the table could not be read for other reads' rows (%s); nothing was posted."
+              % (str(exc).splitlines() or [type(exc).__name__])[0][:200])
+        return 2
+    for line in other_read_lines(older_held, beside):
+        print(line)
     if a.dry:
         return 0
     if not a.run.isdigit():
@@ -1033,14 +1139,17 @@ def main(argv=None) -> int:
         except Exception as exc:  # the receipt still files what loaded before it
             error = "batch %d: %s" % (i // BATCH + 1, (str(exc).splitlines() or [type(exc).__name__])[0][:300])
             break
-    receipt = receipt_of(a.host, a.run, paths, rows, skipped, results, error, a.kind, held_back, sent, reparsed)
+    receipt = receipt_of(a.host, a.run, paths, rows, skipped, results, error, a.kind, held_back, sent, reparsed,
+                         older_held, beside)
     os.makedirs(RECEIPTS, exist_ok=True)
     path = os.path.join(RECEIPTS, "course_outcomes_%s_%s.json" % (a.host, a.run))
     with open(path, "w") as f:
         json.dump(receipt, f, ensure_ascii=False, indent=1)
         f.write("\n")
-    print("load: %d posted, %d inserted, %d kept, %d re-parsed held%s; receipt %s"
+    print("load: %d posted, %d inserted, %d kept, %d re-parsed held, %d older-read held, %d beside another read%s; "
+          "receipt %s"
           % (receipt["posted"], receipt["inserted"], receipt["kept"], receipt["reparsed_held"],
+             receipt["older_read_held"], receipt["beside_other_read"],
              "; STOPPED at " + error if error else "",
              os.path.relpath(path, os.path.dirname(HERE))))
     return 1 if error else 0
