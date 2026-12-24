@@ -29,11 +29,11 @@ counts are August's; the student records behind it are the [student detail lane]
 
 | Class | Rows | Colleges | Where it sits |
 |---|---|---|---|
-| 1. Cannot yield credit | 18,724 | about 107 | One rule for each college |
+| 1. Cannot yield credit | 18,724 | 107 | One rule for each college |
 | 2. Transcribed with no units, from a batch upload | 13,071 | 5 | Los Angeles Pierce and Merced hold 99%; the upload is what needs repair |
 | 2. Transcribed with no units, one at a time | 1,071 | 8 | Row by row |
 | 3. Applied with zero units | 730 | 15 | Long Beach and Chaffey hold most |
-| 4. Waiting in the approval steps | 2,374 | 50 or more | The first step, initiator, has 1,158 at 10 colleges |
+| 4. Waiting in the approval steps | 2,374 | 57 | The first step, initiator, has 1,158 at 10 colleges |
 | 5. Credit by Exam, course named | 1,984 | 101 | Can be offered to students now |
 | 5. Credit by Exam, no course named | 6,063 | 106 | Needs the exhibit's title first; the MAP team's |
 
@@ -54,7 +54,7 @@ counts are August's; the student records behind it are the [student detail lane]
 - **Read a class's own text before writing one instruction for it.** 5,311 rows nearly got a refusal's instruction when ACE had only
   deferred ([note](../../kb-notes/methodology-a-one-rule-class-must-be-checked-against-its-own-text.md)).
 - **Colleges agreeing is not proof.** One course can be mapped to 33 exhibits by habit
-  ([note](../../kb-notes/methodology-agreement-is-not-corroboration-when-the-behavior-is-systematic.md)).
+  ([note](../../kb-notes/methodology-agreement-is-not-corroboration-when-the-behaviour-is-systematic.md)).
 
 ## Next
 
