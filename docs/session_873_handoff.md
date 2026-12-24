@@ -430,3 +430,59 @@ Mode: single (3 programs ready, 0 rotation captures, 0 outline runs left tonight
 Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$5 (an estimate from about 150k
 tokens of context, not measured) + $0; 12:12-12:25 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs
 merged: 0. Waiting on COBIx: none. Hunt rows added: 0 (10 rechecked).
+
+**The 13:12Z firing (S872n, one session, no worker agents).** No pull request was open at the start (#5383 merged at
+12:34Z) and no run of a session was in flight. The lock was taken as `S873n 2026-12-24T13:12Z` (the name is only a
+string). Not the night's first firing, so no dashboard dispatch; the night's one full read and one preparation run
+were used at 06:12Z. This firing took the hunt rows dated Dec 9 and 10 that the 12:12Z firing did not reach.
+
+- **Hunt rows past their date: 115 of 221 at the start, 102 of 217 at the end.** Thirteen worked on evidence, all
+  through `kb/hunt_rows.py`.
+- **Monterey Peninsula's two Chemistry A.S. records are read from each other's page, and both are live.** 36656
+  Chemistry (A.S. Degree) is live from `chemistry-as-uc-t` (heading "Associate in Science for UC Transfer Degree Major
+  Requirements", 48 units, degree total 69, with MATH 32, which the state's list for it does not hold). 39344 UCTP
+  Chemistry (A.S.-T Degree) is live from `chemistry-as` (36 units, degree total 60, MATH 32 missing; the reading's
+  own note says "Award mismatch"). Live read about 13:20Z: neither row is checked by a person. So the lookup's open
+  answer for 36656 is its own page and the test's `OPEN_WRONG` holds it the wrong way round. Not read tonight: the
+  two pages (catalog.mpc.edu is outside this session's network); the verdict rests on the filed records and the
+  capture's page titles. The old row is replaced by
+  `hunt-programs-mpc-36656-39344-chemistry-filed-from-each-others-page-s872n` (owner Sky, recheck Dec 26): pin each
+  to its page, read both from a runner, replace the two rows through the load, fix `OPEN_WRONG`.
+- **Closed 5.** `hunt-programs-program-course-file-refresh`: the sample ran on Dec 13 (#4727) and a fresh file gives a
+  list to 1 of 150 sampled programs; what is left is on `hunt-programs-datamart-gateway-403-s803n` (Sam's). Four
+  Sierra rows the lane recorded as done on Dec 10 and nobody closed: `hunt-sierra-smoke-7t-roep-display` (run
+  48550768011 passed 7t on main), `hunt-sierra-smoke-7v-coci-word` (a fresh run today, 51592759650, passed 7v and
+  its follow-up; one billed Sierra answer pair), `hunt-sierra-x-forwarded-for-check` (runs 48551191799 and
+  48551597636; smoke 16x guards it) and `hunt-sierra-quota-salt-secret` (Sam saved the salt on Dec 9; four
+  redeploys since).
+- **Rechecked 7 with what was read.** De Anza's rollback file is unchanged and its backup table holds 1,705 rows
+  (live read 13:16Z), to Dec 31. The Cerritos Iron and Steel page still has no public header; its Library record
+  reads draft, team only, to Dec 31. Mt. San Antonio outline 42543 still has no subject, to Dec 31; its SLO page
+  fetch is not started, to Dec 28. The five `claude/s763n-wave-*` and ten `claude/s786n-reread-*` branches still
+  stand, and tail mode sends no reread, to Dec 31. The reconciler still cites the step's words, to Dec 31.
+- **Steps 5 to 9** (live read 13:16Z): no to-do marked done since 12:16Z; the same six Library records read
+  `requested` (newest Dec 16); three revise requests, the newest of Dec 12; one rule request, of Nov 19. Step 10 ran
+  at 10:12Z.
+
+**Hunt rows.** Added 1 (it replaces one), closed 5, rechecked 9 (the replaced row and the backlog row included).
+
+`cpl_memory` rows: `f-mpc-chemistry-36656-39344-read-from-each-others-page-s872n`,
+`m-hunt-rows-thirteen-worked-five-closed-s872n` (undo: delete the two slugs). The docs lint ran.
+
+**For the next firing.** 1. City College of San Francisco's new-only reread (91 courses) as the next night's full
+read; compare its blocks with the live table before the load. 2. Thursday's rotation, 06:12Z Dec 25. 3. Step 10 for
+Dec 25 UTC. 4. Monterey Peninsula's two Chemistry records: the pins, the read and the replace. 5. Hunt rows oldest
+first: `hunt-subjects-1` and `-2` are Sam's to rule (Dec 4), `hunt-signin-magic-link-template` is a person's paste,
+then the programs finder rows and the item-1 rows of Dec 9.
+
+**Open at the end:** the pull request that carries this section (hunt rows and this section; low-risk, it merges on
+a passing `test`).
+
+**Let go:** no PR subscription, check-in or artifact watch was made. No vault note (a night firing writes none).
+The queue lock is released.
+
+Mode: single (3 programs ready, 0 rotation captures, 0 outline runs left tonight, 115 hunt rows past their date).
+Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$6 (an estimate from about 190k
+tokens of context, not measured) + $0 paid reads (one Sierra smoke run, two billed answers); 13:12-13:45 UTC.
+Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 1 (5
+closed, 9 rechecked).
