@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 326,
+    "rows": 323,
     "frees": 26571,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -10,7 +10,7 @@
       "colleges": 16,
       "courses": 26571,
       "credentials": 846,
-      "other": 6297,
+      "other": 6294,
       "programs": 2501
     },
     "kinds": {
@@ -31,8 +31,8 @@
         "frees": 1290
       },
       "programs_tool_gap": {
-        "rows": 6,
-        "frees": 1291
+        "rows": 5,
+        "frees": 1290
       },
       "outline_source_found": {
         "rows": 5,
@@ -322,10 +322,6 @@
         "rows": 1,
         "frees": 2
       },
-      "sierra_chat_retention": {
-        "rows": 1,
-        "frees": 2
-      },
       "subject_noncredit_decision": {
         "rows": 1,
         "frees": 1
@@ -383,10 +379,6 @@
         "frees": 0
       },
       "registry_row_owed": {
-        "rows": 1,
-        "frees": 0
-      },
-      "sierra_chat_scrub": {
         "rows": 1,
         "frees": 0
       },
@@ -779,7 +771,7 @@
         "Fresno City: SLOs on 889 of 1,122 Active-program courses, 233 left, no reread offered",
         "Butte: the census reads report 213, which prints objectives only; SLOs on 600 of 623 are loaded"
       ],
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2026-12-27",
       "owner": "COBI (Courses)",
       "frees": {
         "n": 779,
@@ -787,7 +779,7 @@
       },
       "from": "S852, the 09:12Z firing of 2026-12-21",
       "leaves_when": "The queue offers a loaded college its fresh index and new-only reread when its own filed read holds SLOs from the host, whatever the census verdict (with a test), or each of the ten colleges' gaps is shown to be courses with no Active outline to read.",
-      "recheck_note": "S854 (2026-12-21): the queue now counts a new-only reread by the reader's own rule and lets a college's filed reads outrank the census on a curriQunet or CurricUNET host (scripts/next_slo_colleges.py, with tests). Of the ten: Berkeley City (2 courses to ask), Chabot (1) and College of Alameda (25) are offered a reread; Victor Valley and Merritt are offered a fresh index, since a reread on the filed one asks for nothing; Butte (0 of 619) and Irvine Valley (18 of 877) are shown not to print SLOs on the indexed report, so their loaded SLOs came from another source and no reread is offered there. Fresno City (233), Chaffey (160) and Evergreen Valley (13) were read by a route with no filed index and are not covered: 406 courses still wait, so the row stays."
+      "recheck_note": "S854 (2026-12-21): the queue now counts a new-only reread by the reader's own rule and lets a college's filed reads outrank the census on a curriQunet or CurricUNET host (scripts/next_slo_colleges.py, with tests). Of the ten: Berkeley City (2 courses to ask), Chabot (1) and College of Alameda (25) are offered a reread; Victor Valley and Merritt are offered a fresh index, since a reread on the filed one asks for nothing; Butte (0 of 619) and Irvine Valley (18 of 877) are shown not to print SLOs on the indexed report, so their loaded SLOs came from another source and no reread is offered there. Fresno City (233), Chaffey (160) and Evergreen Valley (13) were read by a route with no filed index and are not covered: 406 courses still wait, so the row stays. S872n, 2026-12-24 (the 11:12Z firing): unchanged for the three colleges the S854 change does not cover (outline queue of 11:13Z, live count 2026-12-24T09:25Z): Fresno City 889 of 1,122 (233 left), Chaffey 727 of 887 (160 left), Evergreen Valley 390 of 403 (13 left), each with no reread offered on the census verdict. 406 courses still wait."
     },
     {
       "area": "courses",
@@ -1512,7 +1504,7 @@
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-10",
+      "recheck_on": "2026-12-27",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -1533,7 +1525,7 @@
           "source": "COR collection wave 1 (#4223; read 20261205122401); College page read 47799098250 (kb/college_reads/msjc_outline_templates.json); live read 2026-12-07T10:38Z",
           "reason": "Mt. San Jacinto has 292 Active-program courses without SLOs (live, 2026-12-07T10:38Z; 317 before #4290). Against wave 1's read file: 201 have an outline on file that prints no SLOs (168 are the older 'ACTIVE - <year>' files and 29 newer files, objectives only; 4 print neither), and 91 are not in the read. Page read 47799098250 opened two of the objectives-only files (GEOG 101, MUS 103): each prints Learning Objectives and no outcomes heading; a third (ART 100) timed out. The college's index names some of the 91 under a new code: ETHS-104 '(formerly ANTH-105)', ARTH-C1100 and ARTH-C1200 for ART 101 and ART 102, ECON-C2002 and ECON-C2001 for ECON 201 and ECON 202. The 25 cross-listed courses left with #4290. It leaves when the 91 are each matched to an index line or given a recorded reason, and the 201 are counted as outlines that print no SLOs (hunt-courses-gap-counts-outlines-printing-no-slos).",
           "owner": "The CPL queue (nightly)",
-          "recheck_on": "2026-12-10"
+          "recheck_on": "2026-12-28"
         }
       ]
     },
@@ -1768,13 +1760,14 @@
         "College of San Mateo: index 48633002808 holds 481; 68 to ask; it waits on the fresh link list and the 23-row retire",
         "College of the Sequoias: index 48487405316 (a PDF list on www.cos.edu) holds 706; 26 to ask"
       ],
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2026-12-28",
       "frees": {
         "n": 235,
         "what": "courses"
       },
       "leaves_when": "The queue offers each of the five its new-only reread, or its fresh link list where the reread would ask for nothing, with a test; or each college's asked courses are shown to print no SLOs.",
-      "key": "hunt-courses-link-list-indexes-reread-not-offered-s854"
+      "key": "hunt-courses-link-list-indexes-reread-not-offered-s854",
+      "recheck_note": "S872n, 2026-12-24 (the 11:12Z firing): not built (outline queue of 11:13Z, live count 2026-12-24T09:25Z): Sierra (37 left of 597), College of San Mateo (259 of 632), College of the Sequoias (47 of 695), Gavilan (53 of 552) and Napa Valley (19 of 445) are each offered no reread, on the census verdict."
     },
     {
       "area": "programs",
@@ -1978,7 +1971,7 @@
         "Fourteen rows dated 2026-12-20, ten of them owned by Sky (Programs)"
       ],
       "found_on": "2026-12-20",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2026-12-25",
       "owner": "COBI (Programs)",
       "leaves_when": "every row past its date has a recheck note from a firing, or the list is sorted so each firing takes the oldest dates first and the count past date is printed in the night section",
       "frees": {
@@ -1994,7 +1987,7 @@
       "pillar": "Build",
       "from": "S847n (the 06:12Z firing of 2026-12-20)",
       "key": "hunt-hunt-rows-167-past-their-recheck-date-s847n",
-      "recheck_note": "S862n, 2026-12-22 (the 08:12Z firing): 133 of 230 rows carried a date of Dec 22 or earlier at the start. The firing worked six on evidence (three closed: College of San Mateo's two and the Library contents id; three rechecked with a recorded outcome: the rotation, the credential links, American River); 127 of 227 remain past their date, not rechecked: outcome not recorded."
+      "recheck_note": "S862n, 2026-12-22 (the 08:12Z firing): 133 of 230 rows carried a date of Dec 22 or earlier at the start. The firing worked six on evidence (three closed: College of San Mateo's two and the Library contents id; three rechecked with a recorded outcome: the rotation, the credential links, American River); 127 of 227 remain past their date, not rechecked: outcome not recorded. S872n, 2026-12-24 (the 11:12Z firing): 142 of 224 rows carried a date of Dec 24 or earlier at the start. The firing worked sixteen on evidence (three closed: Sierra's retention jobs, Sierra's scrub of existing rows, the lock left held on Dec 8; thirteen rechecked with a recorded outcome, eleven outline rows from the live count, G1346's subject and the capture waves). 125 of 221 remain past their date, not rechecked: outcome not recorded. Oldest first next: hunt-courses-rule-w-wrong-accept (Dec 5), then the programs rows dated Dec 8 and 9."
     },
     {
       "area": "courses",
@@ -2352,7 +2345,7 @@
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-06",
+      "recheck_on": "2026-12-27",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -2373,7 +2366,7 @@
           "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
           "reason": "172 Active-program courses from wave 1 are not in the college's public outline index, so the wave could not read them. It leaves when each course is found in the index under another code, gets an outline by another route, or gets a recorded reason.",
           "owner": "The CPL queue (nightly)",
-          "recheck_on": "2026-12-06"
+          "recheck_on": "2026-12-28"
         }
       ]
     },
@@ -2759,7 +2752,7 @@
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-10",
+      "recheck_on": "2026-12-27",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -2780,7 +2773,7 @@
           "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
           "reason": "Cerro Coso has 89 Active-program courses without SLOs (live, 2026-12-07T10:18Z, counted on the code with spaces and hyphens removed; the queue's own count is 88), and none of them is in wave 1's read of the college's outline viewer (277 courses). 48 sit in five subjects the viewer's list does not carry at all: BSOT 18, FRCC 10, FFT 9, SORL 6, HMSV 5. By title, 4 are in the read under a common course number: ENGL C102 and C102H as ENGL C1003 and C1003H, HIST C132H as HIST C1002H, HIST C131H as HIST C1001. The viewer was not opened this firing (the sandbox cannot reach it; a runner read is the next step). It leaves when each course is found in the viewer under another code, gets an outline by another route, or gets a recorded reason.",
           "owner": "The CPL queue (nightly)",
-          "recheck_on": "2026-12-10"
+          "recheck_on": "2026-12-28"
         }
       ]
     },
@@ -3216,7 +3209,7 @@
         "MKTNC 001: noncredit code with no space"
       ],
       "found_on": "2026-12-10",
-      "recheck_on": "2026-12-13",
+      "recheck_on": "2026-12-28",
       "owner": "COBI",
       "frees": {
         "n": 52,
@@ -3228,7 +3221,8 @@
       ],
       "pillar": "Collect",
       "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
-      "leaves_when": "each of the 52 has an outline row read and loaded, or a verdict that the college lists no Active outline"
+      "leaves_when": "each of the 52 has an outline row read and loaded, or a verdict that the college lists no Active outline",
+      "recheck_note": "S872n, 2026-12-24 (the 11:12Z firing): outline queue of 11:13Z, live count 2026-12-24T09:25Z: Santa Barbara City holds SLOs on 1,269 of 1,397 Active-program courses (128 left); index 48525017120 holds an outline for 1,358 record courses and a new-only reread asks for 2. The 52 codes were not matched against a fresh index at this firing: outcome not recorded for them."
     },
     {
       "kind": "outline_reread",
@@ -3491,7 +3485,7 @@
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-10",
+      "recheck_on": "2026-12-27",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -3512,7 +3506,7 @@
           "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
           "reason": "Lassen has 41 Active-program courses without SLOs (live, 2026-12-07T10:18Z), and none is in wave 1's read of the college's outline page (312 courses). 28 sit in three subjects: HUS 12 (the read holds 3 other HUS courses), DA 11 and CS 5 (the read holds no DA or CS course). By title, 4 are in the read under a common course number: ECON 10 and ECON 11 as ECON C2002 and ECON C2001, HIST 16 and HIST 17 as HIST C1001 and HIST C1002. The outline page was not opened this firing. It leaves when each course is found on the page under another code, gets an outline by another route, or gets a recorded reason.",
           "owner": "The CPL queue (nightly)",
-          "recheck_on": "2026-12-10"
+          "recheck_on": "2026-12-28"
         }
       ]
     },
@@ -3566,7 +3560,7 @@
         "AHOM 020 holds Beginning Clothing Construction (AHOM 20) and Intermediate Clothing Construction (AHOM 20.1)",
         "APE 160A, CT 60A and PHIL 118 each have an Active outline in the index and no program record names them"
       ],
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2026-12-26",
       "owner": "COBI (Courses)",
       "frees": {
         "n": 39,
@@ -3574,7 +3568,7 @@
       },
       "from": "S852, the 09:12Z firing of 2026-12-21",
       "leaves_when": "The index keeps each course's printed number so a decimal number is its own code (with a test and a second reader), a fresh Victor Valley index and a new-only reread load the 25 folded codes and the 14 indexed codes no record names, and the 86 codes the index does not hold are checked against that fresh index.",
-      "recheck_note": "S860, 2026-12-22: index run 50931905814 keeps decimal codes (1,299 Active codes; 845 of 956 record codes hold an outline). AUTO 79.1 and 79.2 are their own codes, AUTO 079.0 is a third course, and the Active list holds no AUTO 79.3. Owed: the new-only reread (41 courses, index_50931905814.json) in the Dec 23 UTC full-read slot, its load, and the check of the codes the index does not hold (111)."
+      "recheck_note": "S860, 2026-12-22: index run 50931905814 keeps decimal codes (1,299 Active codes; 845 of 956 record codes hold an outline). AUTO 79.1 and 79.2 are their own codes, AUTO 079.0 is a third course, and the Active list holds no AUTO 79.3. Owed: the new-only reread (41 courses, index_50931905814.json) in the Dec 23 UTC full-read slot, its load, and the check of the codes the index does not hold (111). S872n, 2026-12-24 (the 11:12Z firing): the new-only reread has not run (outline queue of 11:13Z, live count 2026-12-24T09:25Z): SLOs on 719 of 842 Active-program courses, 123 left, and the queue offers a reread of 41 courses on index 50931905814. The Dec 23 and Dec 24 UTC full-read slots went to other colleges (Dec 24: Golden West). City College of San Francisco's 91 courses hold the Dec 25 slot, so Victor Valley's is the next after it."
     },
     {
       "kind": "outline_reread",
@@ -4928,7 +4922,7 @@
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-06",
+      "recheck_on": "2026-12-28",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -4949,7 +4943,7 @@
           "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
           "reason": "14 Active-program courses from wave 1 are not in the college's public outline index, so the wave could not read them. It leaves when each course is found in the index under another code, gets an outline by another route, or gets a recorded reason.",
           "owner": "The CPL queue (nightly)",
-          "recheck_on": "2026-12-06"
+          "recheck_on": "2026-12-28"
         }
       ]
     },
@@ -5850,7 +5844,7 @@
         "Berkeley City College: all 24 listed hold a filed record and none is in the census gap (s812a)"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-24",
+      "recheck_on": "2026-12-25",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 9,
@@ -5864,7 +5858,7 @@
       ],
       "pillar": "Collect",
       "from": "S821n night run, the 07:12Z firing, 2026-12-16 (docs/session_821_handoff.md, Night run (S821n))",
-      "recheck_note": "S852, 2026-12-21 09:15Z: scripts/programs_ready_to_read.py reads 3 ready (census of 08:09Z; floor 25) and 30 waiting on a reader change, unchanged; no paid read. Thursday's first firing checks again."
+      "recheck_note": "S852, 2026-12-21 09:15Z: scripts/programs_ready_to_read.py reads 3 ready (census of 08:09Z; floor 25) and 30 waiting on a reader change, unchanged; no paid read. Thursday's first firing checks again. S872n, 2026-12-24 (the 11:12Z firing): scripts/programs_ready_to_read.py reads 3 ready (census of 2026-12-24 09:29Z; floor 25) and 30 waiting on a reader change, unchanged since Dec 21; no paid read. Thursday's rotation (06:12Z Dec 25) checks again."
     },
     {
       "kind": "outline_reread",
@@ -5968,7 +5962,7 @@
         "MATH 5B Calculus II: MATH C2220 has no Active outline in the Dec 4 index"
       ],
       "found_on": "2026-12-04",
-      "recheck_on": "2026-12-21",
+      "recheck_on": "2026-12-28",
       "owner": "COBI (Courses)",
       "frees": {
         "n": 8,
@@ -5982,7 +5976,7 @@
       ],
       "pillar": "Collect",
       "from": "S776n night run, the 06:12Z firing, 2026-12-06 (first filed 2026-12-05)",
-      "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing): not worked. The wanted-list change the Dec 16 note names (an Active-program course the index holds and no record names, tested on Reedley's 7 and Riverside City's 43) is not built, and no reread is due before it. Outcome not recorded."
+      "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing): not worked. The wanted-list change the Dec 16 note names (an Active-program course the index holds and no record names, tested on Reedley's 7 and Riverside City's 43) is not built, and no reread is due before it. Outcome not recorded. S872n, 2026-12-24 (the 11:12Z firing): outline queue of 11:13Z, live count 2026-12-24T09:25Z: 663 of 689, 26 left, unchanged since Dec 16. The queue asks for a fresh index first (the filed index of Dec 4 holds no outline for 26 record courses); it has not run, and the wanted-list change the Dec 16 note names is not built."
     },
     {
       "area": "programs",
@@ -8142,34 +8136,6 @@
       "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:28Z: Norco 30056 and College of the Sequoias 20064 hold no record. No capture and no paid read was sent (tail mode; 3 programs ready, floor 25)."
     },
     {
-      "area": "sierra",
-      "id": "hunt-sierra-chat-retention-apply",
-      "key": "hunt-sierra-chat-retention-apply",
-      "kind": "sierra_chat_retention",
-      "college": "Statewide",
-      "source": "kb/migrations/2026-12-09_sierra_chat_retention.sql (not yet named in kb/migrations/.apply)",
-      "reason": "The 90-day retention schedule (ruling, 2026-12-09, 5:31 AM PT) is a committed file that no apply has run: it schedules two pg_cron jobs, the nightly delete of chat_interactions rows older than 90 days and the sweep of chat_quota rows older than 7 days. Its header names the preconditions: a live read confirming pg_cron is enabled and that the migration role may create the runner's backup table in the cron schema. Then a PR names it in .apply.",
-      "examples": [
-        "cron job sierra-chat-retention (17 3 * * *)",
-        "cron job sierra-chat-quota-sweep (27 3 * * *)"
-      ],
-      "found_on": "2026-12-09",
-      "owner": "COBI",
-      "recheck_on": "2026-12-10",
-      "frees": {
-        "n": 2,
-        "what": "cron jobs the file schedules"
-      },
-      "actions": [
-        "Read pg_cron live",
-        "Name the file in .apply",
-        "No source"
-      ],
-      "pillar": "Build",
-      "from": "COBIx on #4451 (comment 7557996066, follow-ups due 2026-12-10); added by Sky (S787)",
-      "leaves_when": "a live read of cron.job shows both jobs, recorded on the receipt"
-    },
-    {
       "area": "programs",
       "id": "hunt-programs-item1-west-valley",
       "key": "programs_item1_page_not_found|west_valley",
@@ -9372,7 +9338,7 @@
       "source": "kb/reference/exhibits_corrections_2026-12-07_emergency_smpl/emergency_prep.csv (G1346); the load's receipt kb/exhibit_subject_out/production/saved_2026-12-07T20-58-55Z.json, skipped",
       "reason": "Sam set G1346, Hazardous Materials First Responder Operational: Decontamination, to FIRE/HLMS (Dec 7, 6:15 AM PT). The emergency_smpl filing expected the title's current subject to be BIOL, but the Catalog derives ENVS from its articulations, so the Dec 7 load (run 47916692926) skipped it and wrote nothing. A live read on 2026-12-08 finds no exhibit subject row for the title, so Sam's FIRE is still unwritten. The fix is a one-title follow-up filing whose current_code is ENVS, run through kb/_exhibit_common_subjects_load.py.",
       "found_on": "2026-12-07",
-      "recheck_on": "2026-12-10",
+      "recheck_on": "2026-12-28",
       "owner": "COBI (Exhibits)",
       "examples": [
         "G1346 Hazardous Materials First Responder Operational: Decontamination: Sam FIRE/HLMS, filing expected BIOL, Catalog reads ENVS"
@@ -9386,33 +9352,8 @@
       ],
       "leaves_when": "a live read shows G1346's title with FIRE as its subject",
       "from": "S781, the S779 NEXT line in lanes/cer-procedures.md",
+      "recheck_note": "S872n, 2026-12-24 (the 11:12Z firing): a live read of kb_curation at 11:16Z finds no subj_override row for the title Hazardous Materials First Responder Operational: Decontamination, so Sam's FIRE is still unwritten. The one-title follow-up filing with current_code ENVS is not built; this firing holds no key for the loader.",
       "examples_note": "one item"
-    },
-    {
-      "area": "programs",
-      "id": "hunt-queue-firing-0912z-lock-left-held",
-      "key": "hunt-queue-firing-0912z-lock-left-held",
-      "kind": "programs_tool_gap",
-      "college": "Statewide",
-      "source": "The 09:12Z firing of 2026-12-08 (S781n); branch claude/queue-lock",
-      "reason": "The firing ended with the queue lock held and no night section. Why is not known: no log of the run is in the repository. The 11:12Z firing took the stale lock over; the 10:12Z firing left no trace.",
-      "examples": [
-        "lock S781n 2026-12-08T09:12Z held 09:13Z to 11:13Z",
-        "its last push 09:40Z"
-      ],
-      "found_on": "2026-12-08",
-      "owner": "COBI",
-      "recheck_on": "2026-12-10",
-      "frees": {
-        "n": 1,
-        "what": "firing that ended without releasing"
-      },
-      "actions": [
-        "No source"
-      ],
-      "pillar": "Build",
-      "from": "Sky, the S782n night run (2026-12-08)",
-      "leaves_when": "the cause is named, or a second night passes with every firing releasing its lock"
     },
     {
       "area": "programs",
@@ -9789,13 +9730,14 @@
         "Bakersfield: 1,365 wanted, 1,365 to ask; live gap 11",
         "Diablo Valley: 1,007 wanted, 39 to ask, where the queue's estimate is its gap of 102"
       ],
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2026-12-28",
       "frees": {
         "n": 0,
         "what": "courses"
       },
       "leaves_when": "A new-only reread of an eLumen guest college counts the SLOs its guest read filed (with a test), and the outline queue counts a catalog-route reread with the reader's own rule in place of the live gap.",
-      "key": "hunt-courses-elumen-guest-colleges-new-only-reread-asks-whole-catalog-s854"
+      "key": "hunt-courses-elumen-guest-colleges-new-only-reread-asks-whole-catalog-s854",
+      "recheck_note": "S872n, 2026-12-24 (the 11:12Z firing): not built. The queue now names the fault and offers no catalog reread (outline queue of 11:13Z, live count 2026-12-24T09:25Z): De Anza would ask for all 1,346 record courses (gap 60), Bakersfield 1,365 (gap 11), Antelope Valley 958 (gap 8). The reader still does not count the SLOs a guest read filed."
     },
     {
       "area": "courses",
@@ -9825,34 +9767,6 @@
       "from": "S788n night run (the 06:12Z and 08:12Z firings of 2026-12-10)",
       "leaves_when": "a job on main runs kb/_collection_paths_from_receipts.py after each census, so no load leaves the registry behind",
       "recheck_note": "2026-12-20 (S847n, the 14:12Z firing): the fix at the source is built, kb/_collection_paths_from_receipts.py. A course SLOs or course objectives record whose path_state says not loaded takes its loaded state from the newest load receipt, only when the receipt inserted 20 or more rows of that kind for the college and kb/status/commons_data.json counts collected courses for it. It rewrote 38 records at 23 colleges (23 course SLOs, 15 course objectives), Butte's and College of the Sequoias's four among them, and kept each before value on the record. Measured by path_state, where the 12:12Z note measured by method: nine of that note's 16 colleges (Antelope Valley, Bakersfield, College of Marin, De Anza, Lemoore, Porterville, Santiago Canyon, Solano, West Valley) read sign_in and loaded_and_repeatable, which is the eLumen guest road written correctly, and were never behind. Left as written and printed by the step: Mt. San Antonio's course SLOs (partial, a judgment) and the single misfiled rows under Diablo Valley and Pasadena City. What remains: the step runs by hand. A job on main that runs it after each census would keep the registry current; that is a workflow change for COBIx's read. Until then each firing that loads outlines runs the step in its load PR."
-    },
-    {
-      "area": "sierra",
-      "id": "hunt-sierra-chat-log-scrub-existing",
-      "key": "hunt-sierra-chat-log-scrub-existing",
-      "kind": "sierra_chat_scrub",
-      "college": "Statewide",
-      "source": "#4451 (Sierra hardening, merged 2026-12-09); Sam's ruling of 2026-12-09, 5:39 AM PT, as relayed on #4451",
-      "reason": "The redaction triggers #4451 added scrub personal details from new chat_interactions and sierra_feedback rows only. The rows written before the triggers still hold unscrubbed text, and per Sam's 5:39 AM ruling the scrub of those rows comes with the delete of the backup copy, so no unscrubbed copy outlives the scrub. The row leaves when a reviewed migration runs both and a live read shows no unscrubbed row and no backup table.",
-      "examples": [
-        "chat_interactions rows written before #4451's trigger",
-        "sierra_feedback rows written before #4451's trigger",
-        "the backup copy the scrub would otherwise leave"
-      ],
-      "found_on": "2026-12-09",
-      "owner": "COBI",
-      "recheck_on": "2026-12-10",
-      "frees": {
-        "n": 0,
-        "what": "chat rows (not counted; a live count goes on the migration's receipt)"
-      },
-      "actions": [
-        "Write the scrub migration",
-        "No source"
-      ],
-      "pillar": "Build",
-      "from": "COBIx on #4451 (comment 7557996066, follow-ups due 2026-12-10); added by Sky (S787)",
-      "leaves_when": "a live read after the scrub's apply shows no unscrubbed row and no backup table"
     },
     {
       "area": "sierra",
