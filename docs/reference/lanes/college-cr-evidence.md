@@ -1,24 +1,52 @@
 ---
-title: "College CR evidence ('we approved it, but we have no CR') — lane state"
+title: "College CR evidence — lane state"
 created: 2026-08-28
-updated: 2026-08-28
-tags: [reference, roadmap-lane]
+updated: 2026-12-24
+tags: [reference, roadmap-lane, college-cr-evidence]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
 related:
   - "[[CLAUDE]]"
 ---
 
-# College CR evidence ("we approved it, but we have no CR")
+# College CR evidence
 
-> **Relocated verbatim from `CLAUDE.md` §11 on 2026-08-28** (Session 206, the
-> consolidation). This is **always-current lane state, not an archive** —
-> update it at every checkpoint that moves this lane, exactly as you used to
-> update the §11 cell. `CLAUDE.md` keeps the one-line pointer; the detail is
-> here.
+**This is the one note for this workstream.** Add to it here: change a line that is no longer true, and do not open a new
+section for a session. **What the lane is:** a college has approved courses for CPL and holds no credit recommendation to attach them
+to, and MAP needs one first. Given the college's course list, the matcher finds the recommendations that fit. Jessica, 2026-08-27:
+*"This is a common problem we have with colleges."*
 
-**What this lane is:** A college names courses it will award for a CPL type but holds no credit recommendation — and MAP needs one before an articulation can exist.
+**Kept elsewhere:** what each ACE exhibit is belongs to the [military reference lane](military-ace-cr-reference.md). **History,
+closed:** [`college_cr_evidence_lessons`](../../college_cr_evidence_lessons.md), and this lane as it stood before the sweep, in
+[`roadmap_archive_11`](../../roadmap_archive_11.md).
 
 ## Status
 
-✅ **BUILT + REUSABLE, FIRST RUN DELIVERED (LATTC, 139 military-CPL courses)** — `kb/_match_courses_to_ace_recs.py`, worklist `kb/college_cr_evidence/`, PR #1365. Jessica: *"This is a common problem we have with colleges."* ⭐ **TWO SIGNALS, NEVER BLENDED**: the recommendation EXISTS (ACE publishes it, CA students hold it — a proposal) vs PEER PRECEDENT (a named college attached it to a named course — a fact). **87 / 46 / 6.** ⚠️ **THE PEER CORPUS IS THIN WHERE TRADE COLLEGES TEACH** — only **2.7%** of ACE rows in `map_college_cr_unit` name a local course (5,442 of 200,364); after dropping `CPL-N Elective` placeholders, **15 colleges** supply trade precedent, and there were **zero** carpentry/plumbing/water/architecture peers. But the ACE vocabulary is rich there (blueprint reading **31 exhibits / 69 colleges**), so the 46 are a **ready-to-adopt shelf**. ✅ **JESSICA'S UNIT RULE (2026-08-27):** hours more than **1 unit** from the course are **NOT LISTED**; exactly one apart stays at a lower score. Measured basis: of **3,419** peer articulations carrying both numbers, **81.1% match hours to units exactly**. ⚠️ **The cut applies ONLY where COCI gave units** — the 8 courses without them are unfiltered, because an absent measurement must not read as a failed one. ⭐ **A CR MAY SERVE SEVERAL COURSES AND A COURSE SEVERAL CRs** (Jessica) — an earlier build inferred a prohibition from the fact that peers *rarely* do it; that is a frequency, not a rule (`cpl_memory` `a-cr-can-serve-several-courses-and-a-course-several-crs`). ⚠️ **RANKING BY BREADTH STARVES SMALL COURSES** — the widely-held recommendations are the 3-hour ones, so a top-N-by-confidence list hid **22 exact-hour matches** on one 2-unit course and the only fitting option on **12 courses, 5 at ≤2 units**. Each card now carries top-5 **plus** up to 5 whose hours EQUAL its units. ⭐ **A UNITS JOIN IS ALSO A COURSE-IDENTITY CHECK** — **5 of LATTC's course numbers name a different course in COCI** (`BLDGCTQ105` = *CPR/AED/First Aid*, not *Basic Blueprints*); flagged, never silently carried. ⭐ **111 of 139 courses have a CR LATTC's own veterans already hold.** ⚠️ **Welding is NOT typically a lecture+lab pair** — of 1,198 welding courses at 79 colleges, 55 (4.6%) are lab-titled at 17 colleges, and of 19 `L`-suffixed numbers exactly ONE has a lecture counterpart. **NEXT:** ① LATTC faculty work the 87 peer-backed rows; ② ask LATTC about the 5 divergent numbers; ③ the 46-row ready-to-adopt shelf; ④ run the matcher for the next college that asks. Story: [`docs/college_cr_evidence_lessons.md`](docs/college_cr_evidence_lessons.md).
+- ✅ **Built, and run once:** Los Angeles Trade-Technical College's 139 military CPL courses, 2026-08-27 (#1365). The matcher is
+  `kb/_match_courses_to_ace_recs.py`; the worklist is in `kb/college_cr_evidence/`. No other college has been run since.
+- **What that run found:** 87 courses have a recommendation another college already attached to such a course, 46 have one ACE
+  publishes and no college has attached, and 6 have neither. For 111 of the 139, the college's own veterans already hold one.
+- **Not recorded:** whether the college has worked the list. Ask Jessica before running anything more for it.
+
+## Decided
+
+- **Two kinds of evidence, never blended.** *ACE publishes it* is a proposal; *a named college attached it to a named course* is a
+  fact. Each card says which it has.
+- **Hours more than one unit from the course are not listed; exactly one apart is listed with a lower score** (Jessica, 2026-08-27).
+  The cut applies only where COCI gives the units; a course without them is left unfiltered.
+- **A recommendation may serve several courses, and a course several recommendations** (Jessica).
+
+## What we learned
+
+- **Peers are few where trade colleges teach.** In August 2.7% of ACE rows named a local course, and 15 colleges supplied every trade
+  example. The recommendations themselves are plentiful, so the 46 are ready to adopt.
+- **Ranking by how widely a recommendation is held starves small courses.** The common ones carry three hours. Each card therefore
+  shows the top five and up to five more whose hours equal the course's units.
+- **Joining on units also checks identity.** Five of the college's course numbers name a different course in COCI; they are flagged.
+- **What peers rarely do is not a rule against doing it.** An early build read it as one, and Jessica corrected it.
+
+## Next
+
+1. **Ask Jessica two things:** has the college's faculty worked the 87, and what are the five course numbers that disagree with COCI?
+2. **Run the matcher for the next college that asks.** Read the peer rows fresh from `map_college_cr_unit`; August's shares are old.
+3. **Offer the 46 as a list to adopt,** once the 87 are worked.
