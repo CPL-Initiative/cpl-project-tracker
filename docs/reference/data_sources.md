@@ -186,8 +186,8 @@ district, LACCD first (#3198). Found by COBIx, 2026-11-13 (#3220), in Figure 4.
 The Centers of Excellence for Labor Market Research's regional occupational demand (coeccc.net, funded by the CCCCO):
 9 regions and 4,869 region-occupation rows for 2024-2029 in `kb/reference/coe_occupation_demand_2024_2029.json`,
 supplied by the team on September 16, 2026, crossed with each college's programs on September 30
-(`kb/_build_regional_cpl_opportunity.py`, `kb/regional_cpl_out/`). Gap: which CPL opportunities serve a college's local
-jobs. The crossing's matches are candidates a person has not reviewed. Plan: refresh to COE's 2025-2030 lookup, add
+(`kb/_build_regional_cpl_opportunity.py`; the dated crosswalks moved to the private bucket `cpl-receipts` on
+December 24, 2026). Gap: which CPL opportunities serve a college's local jobs. The crossing's matches are candidates a person has not reviewed. Plan: refresh to COE's 2025-2030 lookup, add
 COE supply by TOP, and confirm the reuse terms for any Lightcast-licensed field. Recorded here by Sky, 2026-11-13
 (S647), from #3220; the file itself was connected in September.
 
