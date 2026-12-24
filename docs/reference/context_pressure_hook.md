@@ -132,13 +132,12 @@ install for exactly the user who needs it most.
   with no human turn, which a per-prompt hook sleeps straight through.
 - **Announce-once per threshold**, keyed by session id, escalating WARN →
   EMERGENCY. A hook that shouts on every tool call gets tuned out.
-- **The first line opens every reply to Sam (2026-12-23, S868):** *Autocompacts: 1. Room left: 60%. **Still
-  working.*** or *Autocompacts: 1. Room left: 13%. **Ending now.*** His words: *"I'm never sure if you're ending a
-  session after the first (which has happened many times) or truly the 2nd"*. *Ending now* needs one autocompact and
-  the WARN line; before the first autocompact it reads *Still working* even at the emergency line. A `/compact` a
-  person runs does not count. It replaced the `S839 · c1` tag. The meter prints the line, and the hook's message
-  carries it, so no session judges it. Two endings the meter cannot see are said in words: Sam ends the session, or
-  the work runs out.
+- **A compact never ends a session (Sam, 2026-12-24, S873: *"Change the rule"*).** At WARN the hook asks for short notes,
+  at EMERGENCY for a push, on every stretch alike, and the work goes on. It replaced S839's hand-off before the second
+  compact, which ended a second stretch at about 270K of 378K while a new session starts at about 98K.
+- **The first line opens every reply to Sam (2026-12-23, S868; reworded 2026-12-24):** *Not compacted yet*, *Compacted
+  once*, *Compacted twice*, then *Compacted 3 times*, each followed by ***Still working.*** A `/compact` a person runs
+  does not count. The meter never says a session is ending: Sam ends it, or the work is finished, and the session says so.
 - **Fail soft, always** — missing transcript, garbage stdin, meter not found:
   every path exits 0. Exit **2** is what surfaces the message to the session.
 - **Self-calibrating**: the ceiling comes from any `compact_boundary` the
