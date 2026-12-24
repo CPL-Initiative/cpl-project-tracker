@@ -93,7 +93,7 @@
       relies: "Creating and renumbering common courses, the articulations CPL Pathways suggests a college adopt, matching credit recommendations to courses, statewide counts of articulations, and attaching outcome statements to a course."
     },
     crs: {
-      label: "Common CRs",
+      label: "Credit Recs",
       codeLabel: "Group key",
       canonical: "Yes, the rows a reviewer confirmed.",
       source: "kb/cr_reference_worklist.json, with live public.cr_reference_decisions over it",
@@ -211,7 +211,7 @@
     { re: "\\bsplit\\b", def: "Held back from merging into one common course or credit recommendation because colleges teach different content under a similar title." },
     { re: "CPL Pathways Adopt", def: "The COBI view that shows a college which articulated credentials and courses it already offers locally and can adopt for credit for prior learning." },
     { re: "Common SUBJ|Common subject", def: "COBI's 4-letter subject code for a discipline (for example, HIST). An M-ID's prefix matches its primary Common SUBJ." },
-    { re: "Common CRs|Common CR", def: "Common credit recommendation: a canonical statement of college credit for military, industry, or exam learning." },
+    { re: "Credit Recs|Common CRs|Common CR", def: "Common credit recommendation: a canonical statement of college credit for military, industry, or exam learning." },
     { re: "Auditor score", def: "An automated 0.00 to 1.00 score of how cleanly local courses sit inside a common course. This list shows a score only when a source row carries one." },
     { re: "Proposed title", def: "A draft canonical title for an item that is not curated yet. Review, edit, or confirm it in the Curate panel. Nothing is written from this page." },
     { re: "TOP codes|TOP code|TOP category|TOP area", def: "Taxonomy of Programs: the California Community Colleges' classification code for courses and programs. It is informational and never decides a discipline." },
@@ -1889,11 +1889,10 @@
       ".ccl-main{flex:1 1 0%;min-width:0;container-type:inline-size;}",
       ".ccl-lc{min-width:0;margin:0;}",
       ".ccl-lc .ccl-tab{width:100%;}",
-      ".ccl-keys{border-left:2px solid var(--cmn-line);padding:2px 0 2px 8px;margin:2px 0 6px;}",
-      ".ccl-kn{margin:0 0 8px;font-size:12px;line-height:1.35;overflow-wrap:anywhere;}",
-      ".ccl-kn span{display:block;}",
-      ".ccl-kn-n{display:inline-block;min-height:24px;min-width:24px;font-size:18px;line-height:24px;font-weight:700;color:var(--cmn-link);text-decoration:underline;text-underline-offset:3px;}",
-      ".ccl-kn-of{color:var(--cmn-muted);}",
+      ".ccl-lc>.ccl-word{font-size:12px;}",
+      ".ccl-keys{padding:0 2px;margin:0 0 6px;}",
+      ".ccl-kn{margin:0 0 4px;font-size:12px;line-height:1.35;overflow-wrap:anywhere;}",
+      ".ccl-kn-n{display:inline-block;min-height:24px;min-width:24px;font-size:inherit;line-height:24px;font-weight:600;color:var(--cmn-link);text-decoration:underline;text-underline-offset:3px;}",
       ".ccl-desk-top{display:flex;align-items:center;justify-content:space-between;gap:12px;}",
       ".ccl-desk-top h3{margin:0;font-size:16px;}",
       ".ccl-ai-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px;}",
@@ -2271,15 +2270,17 @@
     return b;
   }
 
+  /* One small size for the figure and its words, nothing else on the card (Sam, 2026-12-24: "smaller font on metrics--
+     keeping all the same size. I want as clea a looks as possible"). What is done, and AI Assist for one list, are in
+     AI Assist and beside the open list's name. */
   function keyBody(key) {
     var L = keyNumbers(key), box = el("div", { class: "ccl-keys", id: "ccl-keys-" + key, role: "group", "aria-label": "Key numbers for " + META[key].label });
     if (!L.length) box.appendChild(el("p", { class: "ccl-kn", text: "No key number is set for this list yet." }));
     L.forEach(function (q) {
       box.appendChild(el("p", { class: "ccl-kn" }, [
         el("a", { class: "ccl-kn-n", href: q.href, text: q.n == null ? "TBA" : fmt(q.n), "aria-label": (q.n == null ? "TBA" : fmt(q.n)) + " " + q.words }),
-        el("span", { text: q.words }), q.done ? el("span", { class: "ccl-kn-of", text: q.done }) : null]));
+        " " + q.words]));
     });
-    box.appendChild(wordBtn("AI Assist for this list", function () { openAssist(key); }, { "data-assist": key }));
     return box;
   }
   function listCards(tab) {

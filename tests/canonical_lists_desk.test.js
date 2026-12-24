@@ -66,8 +66,9 @@ async function settle() { for (let i = 0; i < 40; i++) await new Promise((r) => 
   const { $, $$, click, pick, d } = x;
   check("(K) key numbers start closed", !$(".ccl-keys") && $('[data-keys="exhibits"]').getAttribute("aria-expanded") === "false");
   click('[data-keys="exhibits"]');
-  check("(K) an expanded list shows titles to completion, the total less what is done", /^1,775 ?exhibit titles to completion ?4,517 of 6,292 done/.test(txt($("#ccl-keys-exhibits .ccl-kn"))), txt($("#ccl-keys-exhibits")));
+  check("(K) an expanded list shows titles to completion, the total less what is done", /^1,775 exhibit titles to completion$/.test(txt($("#ccl-keys-exhibits .ccl-kn"))), txt($("#ccl-keys-exhibits")));
   check("(K) one is one, and an unread list reads TBA, never a zero", /1 ?credential with no common subject/.test(txt($("#ccl-keys-exhibits"))) && /TBA ?titles waiting for a common title/.test(txt($("#ccl-keys-exhibits"))));
+  check("(K) the figure and its words share one size, with nothing else on the card", /\.ccl-kn-n\{[^}]*font-size:inherit/.test($("#ccl-css").textContent) && $$("#ccl-keys-exhibits > *").every((e) => e.className === "ccl-kn"));
   check("(K) the expander keeps the focus and says it is open", d.activeElement === $('[data-keys="exhibits"]') && d.activeElement.getAttribute("aria-expanded") === "true");
   check("(K) program outcomes are read from the job's own figure", x.L.keyNumbers("plos")[0].n === 4500);
   check("(K) a list with no key number says so", (click('[data-keys="ppm"]'), /No key number is set/.test(txt($("#ccl-keys-ppm")))));

@@ -3936,7 +3936,7 @@ module.exports = {
   /* ── The canonical lists (#commons/lists): the Subjects list with Curate open (P0.3, commons_save.js saves) ── */
   "commons-lists-crs": {
     file: "index.html",
-    title: "CPL Commons: Common CRs, the queue for groups with no rule or decision",
+    title: "CPL Commons: Credit Recs, the queue for groups with no rule or decision",
     routes: [{ hash: "commons/lists/crs/open", name: "lists-crs-open" }],
     widths: [390, 1440],
     seed: (page) => seedCommonsCrs(page, "light"),
