@@ -30,7 +30,7 @@ Short notes, saved while Sky 874 is still working. They follow
    114, with a `cpl_memory` row. Next is 120, INTD M1034 *Introduction to Textiles*.
 3. **Asked of Sam:** whether the student permissions are signed for all 38 public stories; how `#commons/lists` looks to him
    signed in; and whether to swap the staff names in one project update (`item_updates` 53) for roles.
-4. **Memory sweep, sixth workstream:** take the next row of [`roadmap`](reference/roadmap.md) whose lane does not open with
+4. **Memory sweep, seventh workstream** (the sixth, `audit-rules`, is done): take the next row of [`roadmap`](reference/roadmap.md) whose lane does not open with
    *This is the one note for this workstream*. Look first for sheet answers that were read and never written.
 5. The rest of the queue is in [`session_874_handoff`](session_874_handoff.md).
 6. **`program-requirements-harvest`** waits behind the memory sweep: its open work is the lane's own NEXT lines, and the night
