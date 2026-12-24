@@ -2517,7 +2517,7 @@
     var ai = el("button", { type: "button", class: "ccl-assist", id: "ccl-ai-open", "aria-expanded": state.desk === "assist" ? "true" : "false", text: "AI Assist" });
     ai.addEventListener("click", function () { openAssist(""); });
     return el("div", { class: "ccl-head" }, [el("div", {}, [el("h2", { id: "ccl-h", text: "Canonical lists" }),
-      el("p", { class: "ccl-intro", text: "The shared names behind credit for prior learning, one list for each." })]), el("span", { class: "ccl-head-acts" }, [
+      el("p", { class: "ccl-intro", text: "The shared names behind credit for prior learning." })]), el("span", { class: "ccl-head-acts" }, [
       wordBtn(all ? "Hide numbers" : "Show numbers", function () {
         L.open = all ? [] : TABS.slice(); keepLayout(); repaint("#ccl-keys-all");
       }, { id: "ccl-keys-all" }),
