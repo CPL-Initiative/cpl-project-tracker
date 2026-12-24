@@ -1,0 +1,30 @@
+{
+  "_about": "Library listing receipt (scripts/library_check.py --list): each listing's before-values, written before its update. Roll back a listing by writing its before-values with the service key, or with Remove from the Public Library.",
+  "at": "2026-12-24T17:53:43.687780+00:00",
+  "created_by": "library-publish.yml run 51638361024 attempt 1",
+  "listed": [
+    {
+      "record_id": "bc20bfc0-292c-4dec-9187-a2726345fed7",
+      "slug": "adult-ed-cpl-starting-points",
+      "check_id": "afb7f5d4-525c-49e4-ae12-7709eee6e831",
+      "listed": true,
+      "before": {
+        "listed_at": "2026-12-09T17:49:43.129864+00:00",
+        "listed_by": "Sam",
+        "public_listed": false,
+        "public_summary": "Dashboard of credentials California's adult schools, ROPs, and noncredit programs teach toward already carry college credit in MAP: where a completer can get credit now, which colleges could adopt the exhibit with Request Quick Adopt, and which credentials no college credits yet. Filters by Strong Workforce region, occupation group and training site.",
+        "seen_by": "public",
+        "updated_at": "2026-12-21T21:18:25.821005+00:00",
+        "updated_by": "library-check@bot"
+      },
+      "update": {
+        "public_listed": true,
+        "seen_by": "public",
+        "public_summary": "Dashboard of credentials California's adult schools, ROPs, and noncredit programs teach toward already carry college credit in MAP: where a completer can get credit now, which colleges could adopt the exhibit with Request Quick Adopt, and which credentials no college credits yet. Filters by Strong Workforce region, occupation group and training site.",
+        "listed_at": "2026-12-24T17:53:44.718871+00:00",
+        "listed_by": "library-check@bot",
+        "updated_by": "library-check@bot"
+      }
+    }
+  ]
+}
