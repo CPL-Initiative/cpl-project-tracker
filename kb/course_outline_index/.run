@@ -1,8 +1,8 @@
-run=2026-12-23T06:30Z S866n Palomar College, a fresh outline index
+run=2026-12-24T06:40Z S872n City College of San Francisco, a fresh outline index, second run: run 51525356422 named slugs=ccsf (no such harvest folder), so it keyed no two-part subject and matched 0 record courses; its file is removed
 discover=
-index=https://palomar.curriqunet.com/
+index=https://ccsf.curricunet.com/
 pdflist=
-slugs=palomar
+slugs=city_of_san_francisco
 report=outline
 status=
 client=
