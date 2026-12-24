@@ -18,6 +18,8 @@ import glob
 import json
 import os
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from hunt_recheck import recheck_ok  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
@@ -99,7 +101,7 @@ check("a retired code's refusal names its code now", "DIET" in L.pick_refusal("D
 seeds = json.load(open(os.path.join(ROOT, "kb", "reference", "area_hunt_seeds.json"), encoding="utf-8"))
 hr = [r for r in seeds["rows"] if r["id"] == "hunt-subjects-trvl-tour-remint"]
 check("the TRVL hold has one Subjects hunt row with a recheck date, the re-mint as its action, and S749 named",
-      len(hr) == 1 and hr[0]["owner"].startswith("Subjects") and hr[0]["recheck_on"] == "2026-12-13"
+      len(hr) == 1 and hr[0]["owner"].startswith("Subjects") and recheck_ok(hr[0], "2026-12-13")
       and hr[0]["frees"] == {"n": 12, "what": "M-IDs"} and "coursecontrolnumber_remint" in hr[0]["actions"][0]
       and "S749" in hr[0]["reason"] and receipt["held"][0].get("hunt_row", "").startswith("hunt-subjects-trvl-tour-remint"))
 

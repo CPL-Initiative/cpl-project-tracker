@@ -11,6 +11,8 @@ from __future__ import annotations
 import json
 import os
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from hunt_recheck import recheck_ok  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
@@ -79,9 +81,9 @@ if os.path.exists(I.OUT_A):
     check({r["kind"][len("programs_item1_"):]: r["frees"]["n"] for r in mine.values()
            if r["kind"] != "programs_item1_short_listing"} == held,
           "one hunt row a held action, counting its programs: %r" % held)
-    check(all(r["owner"] and r["found_on"] == "2026-12-02" and r["recheck_on"] == "2026-12-09" and r["reason"]
+    check(all(r["owner"] and r["found_on"] == "2026-12-02" and recheck_ok(r, "2026-12-09") and r["reason"]
               and 2 <= len(r["examples"]) <= 3 for r in mine.values()),
-          "each held-action row has a reason, 2-3 examples, found 2026-12-02, an owner and recheck 2026-12-09")
+          "each held-action row has a reason, 2-3 examples, found 2026-12-02, an owner and recheck 2026-12-09 or a later one with its note")
     check("duplicate control number" in mine[I.SEED_PREFIX + "page-held"]["reason"]
           and "24088" in mine[I.SEED_PREFIX + "page-held"]["examples"][0], "the page_held row names Mt. SAC 24088")
     check("only 3 have one" in mine[I.SEED_PREFIX + "pdf-page-candidate"]["reason"]
@@ -145,7 +147,7 @@ if os.path.exists(I.OUT_C):
     check(all(x["owner"] and x["recheck_on"] == "2026-12-09" and x["area"] == "programs" and x["frees"]["n"] > 0
               and len(x["examples"]) >= 1 for x in R), "every hunt row has an owner, the recheck date and examples")
     sl = [r for r in json.load(open(I.SEEDS, encoding="utf-8"))["rows"] if r["id"] == I.SEED_PREFIX + "short-listing"]
-    check(sl and sl[0]["frees"]["n"] == c["totals"]["skipped_short_listing"] and sl[0]["recheck_on"] == "2026-12-09",
+    check(sl and sl[0]["frees"]["n"] == c["totals"]["skipped_short_listing"] and recheck_ok(sl[0], "2026-12-09"),
           "the three short-listing colleges have one hunt row")
     check({"Crafton Hills College", "West Valley College", "Merced College"} <= {x["college"] for x in R},
           "Crafton Hills, West Valley and Merced have rows")
