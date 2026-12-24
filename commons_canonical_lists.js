@@ -1978,6 +1978,7 @@
       ".ccl-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;line-height:1.35;}",
       ".ccl-table th{position:sticky;top:0;z-index:1;background:var(--cmn-head-bg);color:var(--cmn-heading);text-align:center;font-weight:400;padding:6px 8px;border-bottom:1px solid var(--cmn-line);}",
       ".ccl-table th.ccl-item{text-align:left;}",
+      ".ccl-table tbody tr{background:var(--cmn-surface);}",
       ".ccl-table td{padding:3px 8px;border-bottom:1px solid var(--cmn-line-soft);vertical-align:middle;}",
       ".ccl-nowrap td,.ccl-nowrap th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
       ".ccl-wrap td{white-space:normal;overflow-wrap:anywhere;vertical-align:top;}",
