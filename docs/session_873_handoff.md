@@ -250,3 +250,51 @@ Mode: single (3 programs ready, 0 rotation captures, 0 outline runs left tonight
 date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$8 (an estimate from about
 200k tokens of context, not measured) + $0; 08:12-08:38 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs
 merged: 0. Waiting on COBIx: #5377 @ c5d4cb71. Hunt rows added: 1.
+
+**The 09:12Z firing (S872n, one session, no worker agents).** No pull request was open at the start (#5377 merged at
+08:41Z on COBIx's No blockers on `c5d4cb71`; COBIx agreed Golden West's 24 older rows stay) and no run was in flight.
+The lock was taken as `S873n 2026-12-24T09:12Z` (the name is only a string). Not the night's first firing, so no
+dashboard dispatch. The night's one full read and one preparation run were used at 06:12Z, so no outline run was
+started.
+
+- **#5379: Coastline Community College's load, live.** Insert-only load 51554374572 of host `cccd`, slugs
+  `coastline_community`, the first Coast district load after #5377. No new read was sent; the load posted the filed
+  Nov 17 read 43984094171. Before the trigger the standing test passed 30 of 30, and since the workflow has no dry
+  mode, the filed SLO blocks were compared with the live table by one read (about 09:19Z): 506 of 524 live already,
+  2 for a course with no SLO row, 16 that differ from the live row. The load matched: 1,046 posted, 1,028 kept, 18
+  inserted, 0 held. Live SELECT 09:24:53Z: all 18 ids live; CIS C157 and CYBR C291 hold their first SLO row, and 16
+  sit beside the Oct 14 read's row as the current block. Coastline holds SLO rows on 524 courses (522 before). Undo:
+  the `rollback` line of `kb/receipts/course_outcomes_cccd_51554374572.json`, which carries the live SELECT.
+- **The receipt's named count is wrong, and #5380 fixes the loader.** The receipt reads `beside_other_read` 522. The
+  other 506 carry the fingerprint and address of the Oct 14 read's live row, so the load function kept the live row;
+  #5377's split compared the fingerprint within one read run only. #5380 reads the address with the live rows and
+  leaves such a block out of both lists. `tests/course_outcomes_load_test.py` 39 of 39 (one new); a replay of
+  Coastline's 1,046 rows names 16; 18 other test files that load the module pass. Not checked locally: the standing
+  test on that branch and `scripts/check_generated.sh` (stopped after ten minutes); CI runs both. High-risk by path.
+- **Steps 5 to 10** (live read about 09:20Z): no to-do marked done since 08:26Z; the same six Library records read
+  `requested` (newest Dec 16).
+
+**Hunt rows.** Added 0. Closed 1 through `kb/hunt_rows.py`:
+`hunt-courses-golden-west-second-blocks-beside-older-read-s872n` (#5377 merged). Left as they are:
+`hunt-courses-coast-district-outline-404s-s821n` (recheck Dec 25; Coastline's 28 pages were not asked again) and
+`hunt-courses-commons-slo-list-shows-superseded-reads-s872n` (Dec 28; Coastline's 16 pairs join its count). The
+backlog past its date was not rechecked.
+
+`cpl_memory` rows: `m-coastline-nov17-read-slo-blocks-loaded-s872n`,
+`p-outcomes-load-named-count-included-kept-blocks-s872n` (undo: delete the two slugs). The docs lint ran.
+
+**For the next firing.** 1. #5380: merge follows COBIx's No blockers. 2. City College of San Francisco's new-only
+reread (91 courses) as the next night's full read; compare its blocks with the live table before the load.
+3. Thursday's rotation, 06:12Z Dec 25. 4. Coastline's new-only reread (35 courses) is offered; most are the Nov 17
+404s, so it waits on the reader item the 404 hunt row names.
+
+**Open at the end:** #5380 (waiting on COBIx: #5380 @ `e88a25169d0cd7ac121d513dd3af5a02fbfdbcc9`, posted on #3358) and #5379 (the load's
+trigger, receipt and this section; it merges on a passing `test`).
+
+**Let go:** no PR subscription, check-in or artifact watch was made. No vault note (a night firing writes none).
+The queue lock is released.
+
+Mode: single (3 programs ready, 0 rotation captures, 0 outline runs left tonight, over 100 hunt rows past their
+date). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$8 (an estimate from about
+200k tokens of context, not measured) + $0; 09:12-09:37 UTC. Collected: 18/0 rows; outline rows 18.
+Substantive PRs merged: 0. Waiting on COBIx: #5380 @ e88a2516. Hunt rows added: 0.
