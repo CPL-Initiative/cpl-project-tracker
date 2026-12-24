@@ -8181,5 +8181,38 @@
  ],
  "rollback": "delete from public.course_outcomes where id in (171794, 171802, 171820, 171868, 171870, 171896, 172050, 172052, 172112, 172120, 172327, 172341, 172361, 172411, 172419, 172429, 172585, 172654);",
  "rollback_by_key_if_error": null,
- "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_select": {
+  "at": "2026-12-24T09:24:53Z",
+  "by": "S872n (night run, the 09:12Z firing), Supabase read",
+  "query": "course_outcomes rows with id in the rollback line's 18 ids, each joined to any other row of the same college, course and kind",
+  "rows_live": 18,
+  "by_kind": "slo 18",
+  "read_run": "43984094171",
+  "first_slo_row_for_the_course": [
+   "CIS C157",
+   "CYBR C291"
+  ],
+  "beside_an_older_reads_row": [
+   "BIOL C283",
+   "BUS C118",
+   "CHEM C220L",
+   "CYBR C210",
+   "CYBR C227",
+   "ECON C175",
+   "IT C281",
+   "IT C283",
+   "MATH C280",
+   "MGMT C160",
+   "BUS C110",
+   "CHEM C130",
+   "DMD C100",
+   "ECON C170",
+   "IT C282",
+   "MGMT C172"
+  ],
+  "coastline_slo_courses": "524 (522 before)",
+  "coastline_rows": "1,062 (1,044 before)",
+  "note": "beside_other_read reads 522 where 16 blocks were inserted beside the Oct 14 read's row. The other 506 carry the fingerprint and address of the Oct 14 read's live row, so the load function kept the live row and inserted nothing; other_read_split named them because it compared the fingerprint within one read run only. The loader's fix is its own pull request; this receipt's count is left as the load wrote it."
+ }
 }
