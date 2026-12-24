@@ -1,0 +1,16 @@
+{
+ "what": "cpl_memory rows from the $50k tab and course-audit lanes: one fact and one decision, insert-only, each with its create row in cpl_memory_log.",
+ "written_at": "2026-12-24",
+ "actor": "Sky 875",
+ "row_count": 2,
+ "slugs": [
+  "f-share-of-crs-acted-on-2026-12-24-s875",
+  "d-cluster-title-drift-not-built-s875"
+ ],
+ "ids": [
+  "79fe0cf7-e27c-4677-b025-32d549a6ebb4",
+  "2a9219bc-6e5a-4e12-9473-b2db2ab35f45"
+ ],
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('f-share-of-crs-acted-on-2026-12-24-s875','d-cluster-title-drift-not-built-s875')); delete from public.cpl_memory where slug in ('f-share-of-crs-acted-on-2026-12-24-s875','d-cluster-title-drift-not-built-s875');",
+ "live_select": "each insert returned the id and slug above, with one log row"
+}
