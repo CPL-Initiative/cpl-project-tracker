@@ -151,7 +151,7 @@ function views(d) { return Array.from(d.querySelectorAll(".exh-views > *")).map(
   check("host: no line under the bar counts a person's stamps (S758)",
     !d.querySelector(".exh-pg-confirmed") && !/confirmed by a person/.test(txt(d.querySelector(".exh-pg-page") || d.body)));
   // Queue leads since Sam's queue-first ruling (2026-11-08, #2921 item 1); Progress and Review follow it.
-  check("host: Queue, then Progress, then Review", /^Queue/.test(views(d)[0]) && views(d)[1] === "Progress" && /Review/.test(views(d)[2]));
+  check("host: Queue, then Progress, then List", /^Queue/.test(views(d)[0]) && views(d)[1] === "Progress" && /^List/.test(views(d)[2]));
   check("host: the headline is the Commons row's pair, a title with a review stamp",
     /2,402 of 5,492 college-entered titles carry a review stamp/.test(txt(d.querySelector(".exh-pg-page [aria-label=Progress]"))));
   check("host: the line under it reads the run log's latest change, first sentence, and the stamp split",
@@ -183,8 +183,8 @@ function views(d) { return Array.from(d.querySelectorAll(".exh-views > *")).map(
     && d.querySelector(".exh-pg-links a").getAttribute("href") === SHEET);
   Array.from(att.querySelectorAll("button")).find(function (b) { return txt(b) === "Decide them"; }).click();
   await settle();
-  check("host: an action opens its place (Decide them opens Review on Conflict with the reference)",
-    t.M._state.view === "review" && t.M._state.filter === "Conflict with the reference");
+  check("host: an action opens its place (Decide them opens the Commons Exhibits list, Wave 3 item 11)",
+    t.w.location.hash === "#commons/lists/exhibits/titles", t.w.location.hash);
 
   // An open call on Sam.
   t = await boot({ files: { "kb/status/exhibit.json": runlog({ calls: [{ title: "Name the page", link: "https://claude.ai/artifact/OpenSheet" }] }) } });
@@ -198,9 +198,9 @@ function views(d) { return Array.from(d.querySelectorAll(".exh-views > *")).map(
   check("host: a failed Commons read says Could not be read, never a zero",
     /Could not be read/.test(txt(t.d.querySelector(".exh-pg-page [aria-label=Progress]"))) && !/\b0 of\b/.test(txt(t.d.querySelector(".exh-pg-page [aria-label=Progress]"))));
 
-  // The tab with no address still opens on Review.
+  // The tab with no address opens on the List: Review left for the Commons list (Wave 3 item 11).
   t = await boot({ hash: "" });
-  check("host: the tab still opens on Review (Sheet 147)", t.M._state.view === "review");
+  check("host: the tab opens on the List", t.M._state.view === "list");
 
   // The shared renderer did not load.
   t = await boot({ noPage: true });

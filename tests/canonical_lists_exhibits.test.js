@@ -230,6 +230,16 @@ const fresh = function (r) { return r.reviewed_at && Math.abs(Date.now() - Date.
   check("(8) ⭐ Undo over a reviewed title writes the reviewed title back, superseding nothing",
     val(r, RAW_LOOK, "unified_title_assignment") === CUR && val(r, RAW_LOOK, "unified_title_supersedes") === "" && r.every(fresh), JSON.stringify(r));
 
+  /* COBIx on #5359: Undo writes the saved title again, newer than the build, so its time alone must not settle the card. */
+  const undone = [Object.assign({}, PARTS, { reviewed_at: "2026-12-31T00:00:00Z" }),
+    { course_id: PARTS.course_id, field: "unified_title_supersedes", value: "", reviewed_at: "2026-12-31T00:00:00Z" }];
+  m = mount({ live: undone });
+  await curate(m);
+  check("(8) ⭐ a conflict whose decision was undone is still open after a reload", !!card(m, "Auto \"Parts\""));
+  m = mount({ live: [undone[0], Object.assign({}, undone[1], { value: "Parts Specialist" })] });
+  await curate(m);
+  check("(8) a conflict kept since the build is settled", !card(m, "Auto \"Parts\"") && !!card(m, RAW_EMT));
+
   // (9)
   const EXH = fs.readFileSync("exhibits.js", "utf8");
   ["ASE_CERT_TITLE", "ASE_CERT_FORM", "ASE_ISSUER"].forEach(function (n) {

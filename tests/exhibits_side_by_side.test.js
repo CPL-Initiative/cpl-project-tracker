@@ -148,7 +148,7 @@ async function openIt(t, sel) {
   }
   // ── the Review card ──
   {
-    const t = load("#exhibits");
+    const t = load("#exhibits/held");
     await t.M.boot(); await settle();
     let f = t.d.getElementById("exh-sbs");
     // Sam, 2026-11-21: Side by side opens expanded on a Review card, so its file is read once as the card draws.

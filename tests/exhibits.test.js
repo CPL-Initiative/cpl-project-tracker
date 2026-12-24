@@ -186,7 +186,7 @@ function conflictRows(review, url) {
 function load(opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="exhibits-root" style="border:1px dashed;padding:28px;">Loading</div></body></html>',
-    { url: "https://example.org/" + (opts.hash || "#exhibits"), runScripts: "dangerously" });
+    { url: "https://example.org/" + (opts.hash || "#exhibits/held"), runScripts: "dangerously" });
   const w = dom.window;
   const calls = [];
   w.fetch = function (url, init) {
@@ -535,8 +535,8 @@ function current(d) { const li = d.querySelector(".exh-now"); return li ? txt(li
   // do). Its guards stand here against the List's columns and a row's side panel.
   t = load({ overlay: OVERLAY });
   await t.M.boot(); await settle();
-  check("the views name Review and List, Review current, and no Credentials view", txt(t.d.querySelector('.exh-views [aria-current="page"]')).indexOf("Review") === 0
-    && viewBtn(t.d, "List") && !viewBtn(t.d, "Credentials"));
+  check("the views name List and Renamed titles, and no Review or Credentials view", txt(t.d.querySelector('.exh-views [aria-current="page"]')).indexOf("Renamed titles") === 0
+    && viewBtn(t.d, "List") && !viewBtn(t.d, "Review") && !viewBtn(t.d, "Credentials"));
   check("the credential file is not read until the List opens", !t.calls.some(function (c) { return c.url === "loadScript:credential_reference_data.js"; }));
   viewBtn(t.d, "List").click(); await settle();
   check("the List loads the reference's file once and the live rows", t.calls.filter(function (c) { return c.url === "loadScript:credential_reference_data.js"; }).length === 1
@@ -622,7 +622,7 @@ function current(d) { const li = d.querySelector(".exh-now"); return li ? txt(li
     && !t.calls.some(function (c) { return /kb_curation$/.test(c.url) && c.method === "POST"; }));
 
   t.w.dispatchEvent(new t.w.CustomEvent("cpl-tab-activated", { detail: { tab: "exhibits" } })); await settle();
-  check("a new visit starts on Review with no panel open", /Review/.test(txt(t.d.querySelector('.exh-views [aria-current="page"]'))) && !pn(t.d)
+  check("a new visit reads its address and starts with no panel open", /Renamed titles/.test(txt(t.d.querySelector('.exh-views [aria-current="page"]'))) && !pn(t.d)
     && !t.M._state.ls);
 
   // signed in: the save
@@ -688,7 +688,7 @@ function current(d) { const li = d.querySelector(".exh-now"); return li ? txt(li
   check("the List still opens the credential the title joins", txt(t.d.getElementById("exh-l-panel-t")) === "Exhibit: " + JLP
     && t.d.getElementById("exh-pn-site-0").value === "Regional Academy North" && t.d.getElementById("exh-pn-col-0").value === "Norco College");
   t.d.getElementById("exh-pn-issuer").value = "Draft issuer"; t.d.getElementById("exh-pn-issuer").dispatchEvent(new t.w.Event("input"));
-  viewBtn(t.d, "Review").click(); await settle();
+  viewBtn(t.d, "Renamed titles").click(); await settle();
   viewBtn(t.d, "List").click(); await settle();
   check("a panel draft outlives leaving the view", t.d.getElementById("exh-pn-issuer") && t.d.getElementById("exh-pn-issuer").value === "Draft issuer");
   await t.M.openCredential("Not In The Reference"); await settle();
@@ -740,7 +740,7 @@ function current(d) { const li = d.querySelector(".exh-now"); return li ? txt(li
   check("#exhibits/credentials, the retired view's address, opens the List", t.M._state.view === "list" && listKeys(t.d).length === 4);
   t = load({ hash: "#exhibits/nowhere" });
   await t.M.boot(); await settle();
-  check("an unknown route opens Review on all held", t.M._state.view === "review" && t.M._state.filter === "");
+  check("an unknown route opens the List", t.M._state.view === "list" && t.M._state.filter === "");
 
   // the one rule, shared with kb/_apply_credential_review.py
   const M = t.M;

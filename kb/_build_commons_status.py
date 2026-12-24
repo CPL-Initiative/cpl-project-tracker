@@ -301,9 +301,9 @@ def row_exhibit(root):
         # The fold's conflicts read 0 after the CER procedures run of 2026-11-01 14:34Z (dd95a03f).
         "issues": [i for i in [
             {"n": held_n, "words": "titles held for a person", "owner": "a curator" + (" (" + held_why + ")" if held_why else ""),
-             "carry": "unsure", "open": tab + "/held", "error": run["error"]},
+             "carry": "unsure", "open": "#commons/lists/exhibits/titles", "error": run["error"]},
             {"n": conflicts, "words": "saved assignments the fold holds", "owner": "a curator (a human-reviewed classification stands)",
-             "carry": "unsure", "open": tab + "/conflict", "error": run["error"]},
+             "carry": "unsure", "open": "#commons/lists/exhibits/titles", "error": run["error"]},
             # Said so a reader knows the job (Sam, 2026-11-04: "I keep seeing those 622 mentioned but don't know what to do
             # with them, so if you can clarify on the commons card or link, that would help").
             {"n": (nosubj["n"] or {}).get("no_subject") if nosubj["n"] is not None else None,
@@ -1036,6 +1036,9 @@ OPEN_BEFORE = {
     # Common CR Reference addresses so a stall keeps its first day.
     ("cr", "wordings no rule places and no curator has decided"): "#cr-reference/open",
     ("cr", "groups an official number reaches whose title shares no word"): "#cr-reference/names",
+    # Wave 3 item 11: the titles waiting for a name are worked on the Commons Exhibits list.
+    ("exhibit", "titles held for a person"): "#exhibits/held",
+    ("exhibit", "saved assignments the fold holds"): "#exhibits/conflict",
 }
 
 
@@ -1511,7 +1514,7 @@ def next_batch(root):
     if not n:
         return None
     rules = sorted({r for c in cards[:n] for r in (c.get("rules") or [])})
-    return {"kind": "another-look", "n": n, "of": len(cards), "open": "#exhibits/another-look/batch",
+    return {"kind": "another-look", "n": n, "of": len(cards), "open": "#commons/lists/exhibits/look",
             "title": "Another look at %s exhibit title%s" % (fmt(n), "" if n == 1 else "s"),
             "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
             "stop": "The batch ends when its cards are decided.", "rules": rules,

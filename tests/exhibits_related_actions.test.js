@@ -78,7 +78,7 @@ const STATEWIDE = { "Firefighter 1": [{ t: "3 hours in Fire Protection Organizat
 function load(opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="exhibits-root">Loading</div></body></html>',
-    { url: "https://example.org/#exhibits", runScripts: "dangerously" });
+    { url: "https://example.org/#exhibits/held", runScripts: "dangerously" });
   const w = dom.window;
   const calls = [];
   w.fetch = function (url, init) {
@@ -415,7 +415,7 @@ async function tickBox(t, title) { const c = cb(t.d, title); c.checked = true; c
   check("the Edit back clears the rename and the merge confirm beside it, each as \"\"",
     undo.some(function (r) { return r.field === "unified_title_override" && r.value === "" && r.course_id === "_CREDENTIAL_REVIEW::Firefighter I Academy"; })
     && undo.some(function (r) { return r.field === "unified_title_merge_confirm" && r.value === "" && r.course_id === "_CREDENTIAL_REVIEW::Firefighter I Academy"; }), JSON.stringify(undo));
-  t.w.location.hash = "#exhibits";
+  t.w.location.hash = "#exhibits/held";
   t.w.dispatchEvent(new t.w.CustomEvent("cpl-tab-activated", { detail: { tab: "exhibits" } })); await settle(); await settle();
   await showAll(t);
   check("after the undo, the old target and the undone title are checkable again", !!cb(t.d, "Firefighter 1A") && !!cb(t.d, "Firefighter I Academy"),

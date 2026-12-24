@@ -205,6 +205,7 @@
   /* The Same subject list beside a Review card (kb/_build_exhibits_review.py; Sam, 3:16 PM PT 2026-11-18). */
   var SUBJECTS_URL = "kb/exhibits_review_subjects.json";
   var RENAME = "Rename batch";
+  var RENAMED = "Renamed titles";
   /* A rename batch row skipped: the proposal declined, so the batch does not offer it again. */
   var FIELD_RENAME_KEPT = "cert_rename_kept";
   var FIELD_SUPERSEDES = "unified_title_supersedes";
@@ -254,7 +255,7 @@
     // the view"), oldest first: {raw, proposed, saved, issuer, choice, sites, at, undone}. A visit's, never stored.
     log: [], credPanel: null, siteMoves: {},
     teach: false, openCollege: null, showAllArt: false, showAllCould: false, showUnder: false,
-    view: "review",
+    view: "list",
     // Rules sent to the routine: the request rows grouped by request, and the procedures store.
     rq: { rows: null, store: null, report: null, error: null, busy: "", note: "" },
     // Public requests to prioritize a credential (Sam, Sheet 162): the Credential Catalog's statewide route, read here.
@@ -3771,6 +3772,7 @@
     var h = COMMONS_EQUIV[href] || href || "";
     var m = /^#exhibits\/([a-z-]+)(?:\/([a-z-]+))?$/.exec(h);
     if (m && m[1] === "list" && m[2] && listFilterLabel(m[2])) return { route: "list", filter: m[2] };
+    if (m && MOVED[m[1]]) return { href: MOVED[m[1]] };
     if (m && !m[2] && ROUTES[m[1]]) return { route: m[1] };
     return h ? { href: h } : null;
   }
@@ -3784,6 +3786,7 @@
     return ROUTES[t.route][0] === state.view;
   }
   function cmGo(route, filter) {
+    if (goOut(route)) return;
     var r = ROUTES[route];
     state.view = r[0]; state.filter = r[1]; state.cur = 0; state.note = ""; state.openCollege = null; state.teach = false;
     state.sw.cur = 0; state.sw.rule = ""; state.sw.bulkAsk = false;
@@ -5629,6 +5632,15 @@
     listState().cellNote = text;
   }
 
+  /* The renamed titles and the rename batch keep the view that was Review until they move to the Commons list. */
+  function renamedWord() {
+    var n = state.data && state.data.review_list ? state.data.review_list.length : null;
+    var kids = ["Renamed titles ", el("span", { cls: "exh-n", text: n == null ? "" : fmt(n) })];
+    if (state.view === "review") return el("span", { cls: "exh-view-on", "aria-current": "page" }, kids);
+    var b = el("button", { type: "button", cls: "exh-w" }, kids);
+    b.addEventListener("click", function () { state.rlOpen = true; cmGo("renamed"); });
+    return b;
+  }
   function viewsNav() {
     function v(id, label, n) {
       var kids = [label + " ", el("span", { cls: "exh-n", text: n == null ? "" : fmt(n) })];
@@ -5646,8 +5658,8 @@
     return el("nav", { cls: "exh-views", "aria-label": "Views" }, [
       v("queue", "Queue", null),
       v("progress", "Progress", null),
-      v("review", "Review", state.data ? stepCount("") : null),
       v("list", "List", state.cs.rows ? listVisible().length : null),
+      renamedWord(),
       v("rules", "Rules", state.rq.rows ? requestsWaitingOnYou() : null),
       v("requests", "Requests", state.pq.rows ? requestsOpen() + submissionsOpen() : null),
       v("cpl-ai", "CPL-AI recommendations", cplAiCount()),
@@ -5920,7 +5932,7 @@
         if (r.ruling) c.appendChild(el("p", { cls: "exh-small" }, [el("span", { cls: "exh-muted", text: "Ruling" + (r.ruling.date ? ", " + r.ruling.date : "") + ": " }), "“" + r.ruling.words + "”"]));
         if (r.notes && r.notes.length) c.appendChild(ruleNotes(r.notes));
         c.appendChild(el("p", { cls: "exh-small" }, [el("span", { cls: "exh-muted", text: fmt(n) + " card" + (n === 1 ? "" : "s") + " tonight. " }),
-          n ? word("Open them", function () { state.view = "review"; state.filter = SWEEP; state.sw.rule = r.id; state.sw.cur = 0; render(); }, { cls: "exh-w exh-small" }) : null]));
+          n ? word("Open them", function () { goOut("another-look"); }, { cls: "exh-w exh-small", "aria-label": "Open Another look in the Commons Exhibits list" }) : null]));
         sl.appendChild(c);
       });
       g2.appendChild(sl);
@@ -6112,6 +6124,7 @@
     return out;
   }
   function queueGoReview(step) {
+    if (goOut("held")) return;
     state.view = "review"; state.filter = step; state.cur = 0; state.note = ""; state.openCollege = null; state.teach = false;
     state.sw.cur = 0; state.sw.rule = ""; state.sw.bulkAsk = false; state.sw.batchMode = false;
     render();
@@ -6119,6 +6132,7 @@
     if (h) { h.setAttribute("tabindex", "-1"); h.focus(); }
   }
   function queueGoBatch() {
+    if (goOut("another-look")) return;
     state.sw.batchMode = true; state.sw.batch = null; state.sw.cur = 0; state.sw.rule = ""; state.sw.bulkAsk = false;
     state.view = "review"; state.filter = SWEEP; state.note = "";
     render();
@@ -6278,6 +6292,14 @@
     head.appendChild(el("span", { cls: "exh-muted exh-small", text: "The nightly procedures ran at " + (ptStamp(src.procedures_run) || "a time the file does not give")
       + ", and the queue was built at " + (ptStamp(d.written_at) || "a time the file does not give") + "." }));
 
+    if (state.filter === RENAMED || state.filter === RENAME) {
+      wrap.appendChild(el("div", { cls: "exh-group" }, [el("h3", { cls: "exh-q", text: "Renamed titles" }),
+        el("div", { cls: "exh-dash", role: "list", "aria-label": "Renamed titles" }, [reviewListTile(d)]),
+        el("div", { cls: "exh-steps", role: "group", "aria-label": "The rename batch" }, [renameTile()]), reviewListBox(d)]));
+      wrap.appendChild(viewsNav());
+      if (state.filter === RENAME && state.rel.data) renderRename(wrap);
+      return;
+    }
     var group = el("div", { cls: "exh-group" }, [el("h3", { cls: "exh-q", text: "What is it called?" })]);
     var t = d.tiles || {}, al = alignedNow(d), named = namesNow(t);
     group.appendChild(el("div", { cls: "exh-dash", role: "list", "aria-label": "What is it called" }, [
@@ -6718,12 +6740,12 @@
      saved stays saved. */
   function newVisit() {
     state.filter = ""; state.cur = 0; state.openCollege = null; state.teach = false; state.note = "";
-    state.view = "review"; state.rlOpen = false;
+    state.view = "list"; state.rlOpen = false;
     state.sw.rule = ""; state.sw.cur = 0; state.sw.bulkAsk = false; state.sw.batchMode = false; state.sw.batch = null;
     state.ls = null; state.qLens = "";
     state.rb.ask = false; state.rel.all = null; state.rel.act = null; state.rel.folded = {}; state.det = {};
     if (!state.cm || state.cm.done) state.cm = null;   /* the Commons' figures are read again each visit, as the Commons reads them */
-    routeFromHash();
+    if (!routeFromHash()) loadCredentials().then(render);
     rereadReview();
     render();
   }
@@ -6753,8 +6775,16 @@
      they linked into the retired CER tab): held = Review on all held, conflict = Review on Conflict with
      the reference, credentials = the List (the Credentials view retired into it), rules = the rules sent to the routine, list = the List, and
      list/<filter> the List on that filter. The address is not a remembered filter. */
-  var ROUTES = { held: ["review", ""], renamed: ["review", ""], conflict: ["review", CONFLICT], "another-look": ["review", SWEEP], "rename-batch": ["review", RENAME], credentials: ["list", ""],
+  var ROUTES = { held: ["review", ""], renamed: ["review", RENAMED], conflict: ["review", CONFLICT], "another-look": ["review", SWEEP], "rename-batch": ["review", RENAME], credentials: ["list", ""],
     rules: ["rules", ""], list: ["list", ""], progress: ["progress", ""], queue: ["queue", ""], requests: ["requests", ""], "cpl-ai": ["cpl-ai", ""] };
+  /* Titles waiting and Another look left this tab for the Commons Exhibits list (Commons retirement, item 11). tabs.js
+     sends their old addresses there; a word on this tab that opened them goes there too. */
+  var MOVED = { held: "#commons/lists/exhibits/titles", conflict: "#commons/lists/exhibits/titles", "another-look": "#commons/lists/exhibits/look" };
+  function goOut(route) {
+    if (!MOVED[route]) return false;
+    location.hash = MOVED[route];
+    return true;
+  }
   function routeFromHash() {
     var parts = String(location.hash || "").replace(/^#/, "").split("/");
     var r = parts[0] === "exhibits" && ROUTES[parts[1]];
@@ -6781,14 +6811,14 @@
     if (v === "progress" || v === "rules" || v === "requests") return "exhibits/" + v;
     if (v === "queue") return "exhibits/queue/" + queueLens();
     if (v === "cpl-ai") return window.CPL_EXHIBITS_CPLAI ? window.CPL_EXHIBITS_CPLAI.address() : "exhibits/cpl-ai";
-    if (v === "review" && !state.filter && state.rlOpen) return "exhibits/renamed";
+    if (v === "review" && state.filter === RENAMED) return "exhibits/renamed";
     if (v === "review") return "exhibits/" + (state.filter === CONFLICT ? "conflict" : state.filter === SWEEP ? (state.sw.batchMode ? "another-look/batch" : "another-look") : state.filter === RENAME ? "rename-batch" : "held");
     return "exhibits";
   });
   function boot() {
     if (booted) return Promise.resolve();
     booted = true;
-    routeFromHash();
+    if (!routeFromHash()) loadCredentials().then(render);
     render();
     onTab = true;
     window.addEventListener("cpl-tab-activated", function (e) {

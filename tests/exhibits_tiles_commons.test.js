@@ -13,7 +13,7 @@
 //     opening where its tile's count opens (Sam, 2026-11-03, the CSM Workspace's Today line);
 //   - the List draws the same tiles above its table (the Catalog Commons List norms, norm 1); a count opens the List
 //     filtered to it where the List holds that filter (#exhibits/list/<filter>), else the matching Exhibits view (held
-//     titles open Review, the fold's holds open Conflict, the procedures open Rules), else the Commons' own link.
+//     titles and the fold's holds open the Commons Exhibits list, the procedures open Rules), else the Commons' own link.
 //
 // Run from repo root: `node tests/exhibits_tiles_commons.test.js` (or `npm test`).
 const fs = require("fs");
@@ -178,14 +178,11 @@ function fmt(n) { return Number(n).toLocaleString("en-US"); }
   check("no emoji or pictograph on the tiles", !/\p{Extended_Pictographic}/u.test(txt(called) + txt(kept)));
 
   // ── the counts open the matching view ──
-  const held = issues[0].querySelector("button.exh-w.exh-tcount");
-  check("the held count is an underlined word naming where it goes", held && txt(held) === "351" && /Opens Review, every held title/.test(held.getAttribute("aria-label")));
-  held.click(); await settle();
-  check("the held count opens Review on every held title", t.M._state.view === "review" && t.M._state.filter === ""
-    && Array.from(t.d.querySelectorAll(".exh-step")).find(function (b) { return /All held/.test(txt(b)); }).getAttribute("aria-pressed") === "true");
+  const held = issues[0].querySelector("a.exh-tcount");
+  check("the held count is a link naming where it goes", held && txt(held) === "351" && /Opens its list/.test(held.getAttribute("aria-label")));
+  check("the held count opens the titles waiting on the Commons Exhibits list (Wave 3 item 11)", held && held.getAttribute("href") === "#commons/lists/exhibits/titles");
   t = await boot();
-  tiles(t.d, "Known issue")[1].querySelector("button.exh-tcount").click(); await settle();
-  check("the fold's holds open Review on Conflict with the reference", t.M._state.view === "review" && t.M._state.filter === "Conflict with the reference");
+  check("the fold's holds open the same list", tiles(t.d, "Known issue")[1].querySelector("a.exh-tcount").getAttribute("href") === "#commons/lists/exhibits/titles");
   t = await boot();
   const procBtn = tile(t.d, "Settled procedures").querySelector("button.exh-tcount");
   check("the procedures count names the Rules view", procBtn && /Opens the Rules view/.test(procBtn.getAttribute("aria-label")));
@@ -253,8 +250,8 @@ function fmt(n) { return Number(n).toLocaleString("en-US"); }
   t = await boot();
   t.w.dispatchEvent(new t.w.CustomEvent("cpl-tab-activated", { detail: { tab: "exhibits" } })); await settle();
   check("a new visit reads the Commons again", t.calls.filter(function (c) { return c.url === "kb/status/commons.json"; }).length === 2);
-  t = await boot({ hash: "#exhibits" });
-  check("the Review view does not read the Commons", !t.calls.some(function (c) { return /kb\/status\//.test(c.url); }));
+  t = await boot({ hash: "#exhibits/renamed" });
+  check("the Renamed titles view does not read the Commons", !t.calls.some(function (c) { return /kb\/status\//.test(c.url); }));
 
   // ── the List carries the same tiles above its table (norm 1, docs/kb-notes/reference-catalog-commons-list-norms.md) ──
   t = await boot({ hash: "#exhibits/list" });
@@ -271,9 +268,9 @@ function fmt(n) { return Number(n).toLocaleString("en-US"); }
     && (lineBar.compareDocumentPosition(fold) & 4) === 4 && !fold.contains(t.d.querySelector("table")));
   check("the line reads the Commons row: the pair, then each known issue", /^2,402 of 5,492 titles carry a review stamp/.test(txt(lineBar.querySelector(".exh-line")))
     && /351 titles held for a person/.test(txt(lineBar)), txt(lineBar));
-  check("on the List the pair's own list is on screen, so the pair is words; a held count is a control",
+  check("on the List the pair's own list is on screen, so the pair is words; a held count is a link",
     !Array.from(lineBar.querySelectorAll("button")).some((b) => /review stamp/.test(txt(b)))
-    && Array.from(lineBar.querySelectorAll("button")).some((b) => txt(b) === "351 titles held for a person"));
+    && Array.from(lineBar.querySelectorAll("a")).some((b) => txt(b) === "351 titles held for a person"));
   check("the separators are hidden from a screen reader", Array.from(lineBar.querySelectorAll(".exh-sep")).every((x) => x.getAttribute("aria-hidden") === "true"));
   check("the fold word reads Hide the top, expanded, naming the fold", !!tog && txt(tog) === "Hide the top"
     && tog.getAttribute("aria-expanded") === "true" && tog.getAttribute("aria-controls") === "exh-fold" && !fold.hidden);
@@ -284,11 +281,10 @@ function fmt(n) { return Number(n).toLocaleString("en-US"); }
     && !!t.d.querySelector(".exh-linebar .exh-line") && !!t.d.querySelector("table") && t.d.activeElement === tog2);
   tog2.click(); await settle();
   check("Show the top opens it again", !t.d.getElementById("exh-fold").hidden && txt(t.d.getElementById("exh-fold-w")) === "Hide the top");
-  Array.from(t.d.querySelectorAll(".exh-linebar button")).find((b) => txt(b) === "351 titles held for a person").click(); await settle();
-  check("a held count on the line opens Review, as its tile's count does", t.M._state.view === "review");
+  const lineHeld = Array.from(t.d.querySelectorAll(".exh-linebar a")).find((b) => txt(b) === "351 titles held for a person");
+  check("a held count on the line opens the Commons Exhibits list, as its tile's count does", lineHeld && lineHeld.getAttribute("href") === "#commons/lists/exhibits/titles");
   t = await boot({ hash: "#exhibits/list" });
-  tiles(t.d, "Known issue")[0].querySelector("button.exh-tcount").click(); await settle();
-  check("from the List, the held count opens Review", t.M._state.view === "review" && t.M._state.filter === "");
+  check("from the List, the held count opens the same list", tiles(t.d, "Known issue")[0].querySelector("a.exh-tcount").getAttribute("href") === "#commons/lists/exhibits/titles");
   const toList = exhibitRow();
   toList.issues = [{ n: 7, words: "credentials no person has reviewed", owner: "a curator", open: "#exhibits/list/unreviewed", error: null }];
   t = await boot({ files: { "kb/status/commons.json": status(toList) } });

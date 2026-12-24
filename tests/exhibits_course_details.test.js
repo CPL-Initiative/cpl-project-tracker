@@ -50,7 +50,7 @@ const DESC_A = { CCC000519246: "Covers food safety issues and concerns in the ma
 
 function load() {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="exhibits-root">Loading</div></body></html>',
-    { url: "https://example.org/#exhibits", runScripts: "dangerously" });
+    { url: "https://example.org/#exhibits/held", runScripts: "dangerously" });
   const w = dom.window;
   const loaded = [];
   w.fetch = function (url) {

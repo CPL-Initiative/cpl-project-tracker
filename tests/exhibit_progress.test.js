@@ -39,10 +39,14 @@ check("the Commons row carries the auditor's tallies the view reads",
 check("the Commons row's counts open Exhibits' List, no-Common-SUBJ and left-MAP their own List filters (S574, S638), the procedures Exhibits' Rules (Sheet 148, link-retire)",
   // An issue that reads zero is left out (S540), so the row carries some of the four, in the builder's order.
   ex && ex.pair[0].open === "#exhibits/list" && ex.issues.length > 0
-  && (function () { var order = ["#exhibits/held", "#exhibits/conflict", "#exhibits/list/nosubj", "#exhibits/list/left", "#exhibits/renamed", "#exhibits/renamed/unacknowledged"], at = -1;
-      return ex.issues.every(function (i) { var k = order.indexOf(i.open); var ok = k > at; at = k; return ok; }); })()
+  // Titles held and fold conflicts open the Commons Exhibits list (item 11); the old addresses pass until main rebuilds.
+  && (function () { var order = [/^titles held/, /^saved assignments the fold holds/, "#exhibits/list/nosubj", "#exhibits/list/left", "#exhibits/renamed", "#exhibits/renamed/unacknowledged"], at = -1;
+      var waiting = ["#commons/lists/exhibits/titles", "#exhibits/held", "#exhibits/conflict"];
+      return ex.issues.every(function (i) {
+        var k = order.findIndex(function (o) { return typeof o === "string" ? o === i.open : o.test(i.words) && waiting.indexOf(i.open) >= 0; });
+        var ok = k > at; at = k; return ok; }); })()
   && ex.procedures[0].open === "#exhibits/rules");
-check("the builder writes those links", /"open": tab \+ "\/held"/.test(BUILDER) && /"open": tab \+ "\/conflict"/.test(BUILDER)
+check("the builder writes those links", (BUILDER.match(/"open": "#commons\/lists\/exhibits\/titles"/g) || []).length === 2
   && /"open": tab \+ "\/list\/nosubj"/.test(BUILDER) && /"open": tab \+ "\/rules"/.test(BUILDER));
 const css = SRC.slice(SRC.indexOf("function ensureCss()"), SRC.indexOf("function mount("));
 check("the injected CSS names no raw hex color", !/#[0-9a-fA-F]{3,8}\b/.test(css.replace(/#tab-credential-reference/g, "").replace(/#cx-/g, "")));

@@ -627,7 +627,9 @@
         });
       } else {
         var saved = by[EXH_PREFIX + p.raws[0] + "|" + EXH_TITLE], v = saved ? esc(saved.value).trim() : "";
-        done = p.conflict ? (!v || at(saved) > p.built) : !!v;
+        /* Undo writes the saved title again and clears the title it replaced, so its new time decides nothing. */
+        var over = by[EXH_PREFIX + p.raws[0] + "|" + EXH_SUPERSEDES], undone = !!over && !esc(over.value) && v === p.saved.trim();
+        done = p.conflict ? (!v || (at(saved) > p.built && !undone)) : !!v;
         title = v || p.current || "";
       }
       if (!done) return;
@@ -3005,7 +3007,7 @@
       gate.appendChild(el("p", { class: "ccl-cap", text: "These lists are team working material. A reviewer magic link also opens this page." }));
       if (window.CPL_TEAM_PHRASE && typeof CPL_TEAM_PHRASE.lockedBanner === "function") {
         gate.appendChild(CPL_TEAM_PHRASE.lockedBanner({
-          what: "Canonical lists are team working material. A reviewer magic link also opens this page. The lists"
+          what: "Canonical lists are team working material. A reviewer magic link also opens this page. Each list"
         }));
       } else {
         var p = el("p", { "data-tp-locked": "", text: "You are not signed in. Unlock with the team phrase, or open a reviewer magic link. The About menu in the header holds the same box." });

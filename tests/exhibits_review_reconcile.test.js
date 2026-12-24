@@ -43,7 +43,7 @@ function idsOf(url) {
 function load(opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="exhibits-root">Loading</div></body></html>',
-    { url: "https://example.org/" + (opts.hash || "#exhibits"), runScripts: "dangerously" });
+    { url: "https://example.org/" + (opts.hash || "#exhibits/held"), runScripts: "dangerously" });
   const w = dom.window;
   const reads = [], posts = [], studentReads = [];
   w.fetch = function (url, init) {

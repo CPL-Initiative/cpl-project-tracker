@@ -43,7 +43,7 @@ SUBJECTS.subjects["Journalism"] = { disc: "Journalism", total: 1, rows: [["JOUR 
 function load(opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="exhibits-root">Loading</div></body></html>',
-    { url: "https://example.org/#exhibits", runScripts: "dangerously" });
+    { url: "https://example.org/#exhibits/held", runScripts: "dangerously" });
   const w = dom.window;
   const calls = [];
   w.fetch = function (url, init) {

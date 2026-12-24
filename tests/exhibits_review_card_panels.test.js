@@ -60,7 +60,7 @@ const MEMBERS = { colleges: ["City College of San Francisco", "Cabrillo College"
 function load(opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="exhibits-root">Loading</div></body></html>',
-    { url: "https://example.org/#exhibits", runScripts: "dangerously" });
+    { url: "https://example.org/#exhibits/held", runScripts: "dangerously" });
   const w = dom.window, calls = [], loaded = [];
   w.fetch = function (url, init) {
     url = String(url); init = init || {};

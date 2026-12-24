@@ -145,15 +145,20 @@ with tempfile.TemporaryDirectory() as _fx:
     _next_day = _pairs_floor_breaches(_fx)
 check("Exhibits: a universe that shrinks with no retire receipt by that day fails the pairs floor; one a receipt explains passes",
       _no_receipt == ["2026-12-10"] and _same_day == [] and _next_day == ["2026-12-10"], (_no_receipt, _same_day, _next_day))
-check("Exhibits: the card and its counts open the List; held titles and conflicts keep Review; the procedures open Rules, never the retired CER",
+check("Exhibits: the card and its counts open the List; held titles and conflicts open the Commons Exhibits list; the procedures open Rules, never the retired CER",
       _ex["links"][0]["href"] == "#exhibits/list" and all(p_["open"] == "#exhibits/list" for p_ in _ex["pair"])
       # S574: the titles that have left MAP open their own List filter, never the retired CER's whole list.
       # S638: the credentials with no Common SUBJ open the List's No Common SUBJ filter.
       # S643: the renamed titles on the review list and the unacknowledged returned titles open the Review view's list.
-      and all(i["open"] in ("#exhibits/held", "#exhibits/conflict", "#exhibits/list/left", "#exhibits/list/nosubj",
+      # Wave 3 item 11: the held titles and the conflicts are worked on the Commons Exhibits list.
+      and all(i["open"] in ("#commons/lists/exhibits/titles", "#exhibits/list/left", "#exhibits/list/nosubj",
                             "#exhibits/renamed", "#exhibits/renamed/unacknowledged") for i in _ex["issues"])
       and _ex["procedures"][0]["open"] == "#exhibits/rules",
       (_ex["links"], [p_["open"] for p_ in _ex["pair"]], [i["open"] for i in _ex["issues"]], _ex["procedures"][0].get("open")))
+check("Exhibits: the held titles and the conflicts keep their old history keys, so a stall keeps its first day (Wave 3 item 11)",
+      B.issue_key("exhibit", {"open": "#commons/lists/exhibits/titles", "words": "titles held for a person"}) == "exhibit|#exhibits/held|titles held for a person"
+      and B.issue_key("exhibit", {"open": "#commons/lists/exhibits/titles", "words": "saved assignments the fold holds"})
+      == "exhibit|#exhibits/conflict|saved assignments the fold holds")
 building = data.get("building", [])
 check("the three building references follow the rows (S552): credentials, outcomes, skills",
       [b.get("key") for b in building] == ["credentials", "outcomes", "skills"])
@@ -526,7 +531,7 @@ nb = data.get("next_batch")
 # next_batch is the batches list's first (the Docket, step 1): Another look's six when any card is open, else an open
 # case or call, else one of Sam's jobs. With every case done (S621), a job leads, and that is right.
 check("the status file carries next_batch, or none when no card is open",
-      nb is None or (nb == (data.get("batches") or [None])[0] and (nb.get("open") != "#exhibits/another-look/batch" or nb.get("n", 0) <= 6)), nb)
+      nb is None or (nb == (data.get("batches") or [None])[0] and (nb.get("open") != "#commons/lists/exhibits/look" or nb.get("n", 0) <= 6)), nb)
 with _tf.TemporaryDirectory() as td:
     _os.makedirs(_os.path.join(td, "kb"))
     with open(_os.path.join(td, "kb", "exhibits_sweep.json"), "w") as f:

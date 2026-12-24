@@ -71,7 +71,7 @@ function rows() {
 function load(opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="exhibits-root">Loading</div></body></html>',
-    { url: "https://example.org/" + (opts.hash || "#exhibits"), runScripts: "dangerously" });
+    { url: "https://example.org/" + (opts.hash || "#exhibits/held"), runScripts: "dangerously" });
   const w = dom.window;
   const calls = [];
   w.fetch = function (url, init) {
@@ -200,7 +200,7 @@ function cardFor(d, words) { return Array.from(d.querySelectorAll("article.exh-r
   byText(t.d, ".exh-views button", "Every rule, with its words").click(); await settle();
   check("Another look's rule filter links to every rule", /^Rules/.test(txt(t.d.querySelector('.exh-views [aria-current="page"]'))) && !!t.d.getElementById("exh-rules-procs"));
   byText(t.d, "#exh-rules-sweep ~ .exh-rq-list button", "Open them").click(); await settle();
-  check("Open them returns to Another look on that rule", /Current title: Engine Repair/.test(txt(t.d.querySelector("section.exh-card"))));
+  check("Open them opens Another look on the Commons Exhibits list", t.w.location.hash === "#commons/lists/exhibits/look", t.w.location.hash);
 
   // ── rows that cannot be read ──
   t = load({ hash: "#exhibits/rules", rowsFail: true });

@@ -84,9 +84,9 @@ const entry = (t, re) => Array.from(t.d.querySelectorAll(".exh-qs .exh-qe")).fin
   check("six lenses in the ruled order", words.join("|") === "Waiting on a ruling|Ready to check|All|Connections|Later|History");
   check("the open lens is marked and is not a control", lensNav(t).querySelector('[aria-current="true"]') && txt(lensNav(t).querySelector('[aria-current="true"]')) === "Waiting on a ruling");
   check("the view reports its address with its lens", t.w.__addr && t.w.__addr() === "exhibits/queue/needs-sam");
-  check("Queue leads the views and Review is still there", (function () {
+  check("Queue leads the views, and Renamed titles is what is left of Review", (function () {
     const v = Array.from(t.d.querySelectorAll('nav[aria-label="Views"] > *')).map(txt);
-    return /^Queue/.test(v[0]) && v.some((x) => /^Review/.test(x));
+    return /^Queue/.test(v[0]) && v.some((x) => /^Renamed titles/.test(x)) && !v.some((x) => /^Review/.test(x));
   })());
 
   // Needs Sam: the batch is the capped six, the conflicts are the Review step's own count
@@ -96,9 +96,8 @@ const entry = (t, re) => Array.from(t.d.querySelectorAll(".exh-qs .exh-qe")).fin
   check("Two issuers is a judgment for Sam", /^1 titles with two issuers/.test(txt(entry(t, /two issuers/))));
   check("no Blocked on COBI line while every read answered", !t.d.querySelector(".exh-qb"));
   clickWord(t, batch, "Start"); await settle();
-  check("Start opens the capped batch, the Commons' own", t.M._state.view === "review" && t.M._state.sw.batchMode
-    && /Card 1 of 6 in this batch/.test(txt(t.d.querySelector(".exh-batch-pos"))));
-  check("and its address is the Commons' Start address", t.w.__addr() === "exhibits/another-look/batch");
+  check("Start opens Another look on the Commons Exhibits list (Wave 3 item 11)", t.w.location.hash === "#commons/lists/exhibits/look", t.w.location.hash);
+  check("and this tab stays on the Queue, with no card of its own", t.M._state.view === "queue" && !t.d.querySelector(".exh-batch-pos"));
 
   // Ready to check: Review's Proposed and Wording check, and the process waits held apart
   const r = load({ hash: "#exhibits/queue/ready" });
@@ -109,7 +108,7 @@ const entry = (t, re) => Array.from(t.d.querySelectorAll(".exh-qs .exh-qe")).fin
     (function () { const li = entry(r, /saved and not yet in the reference/); return li && /^4 /.test(txt(li)) && !li.querySelector("button"); })());
   const proposed = entry(r, /proposed a name/);
   clickWord(r, proposed, "Check them"); await settle();
-  check("Check them opens Review on Proposed", r.M._state.view === "review" && r.M._state.filter === "Proposed");
+  check("Check them opens the titles waiting on the Commons Exhibits list", r.w.location.hash === "#commons/lists/exhibits/titles", r.w.location.hash);
 
   // Connections: the List's own filter count; an unread filter shows no number
   const c = load({ hash: "#exhibits/queue/connections" });
@@ -141,10 +140,10 @@ const entry = (t, re) => Array.from(t.d.querySelectorAll(".exh-qs .exh-qe")).fin
   await s.M.boot(); await settle();
   check("a review file more than two days old reads stale", /more than two days ago/.test(txt(s.d.querySelector(".exh-qb"))));
 
-  // the tab still opens on Review with no address
+  // the tab opens on the List with no address
   const plain = load({ hash: "#exhibits" });
   await plain.M.boot(); await settle();
-  check("with no address the tab opens on Review", plain.M._state.view === "review");
+  check("with no address the tab opens on the List", plain.M._state.view === "list");
 
   const failed = results.filter((x) => !x[1]);
   results.forEach((x) => console.log((x[1] ? "  ok  " : "  FAIL ") + x[0]));

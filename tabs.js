@@ -87,8 +87,18 @@
     try { history.replaceState(history.state, '', location.pathname + location.search + to); }
     catch (e) { location.replace(to); }
   }
+  /* Wave 3 item 11: the titles waiting for a name, and Another look, are worked on the Commons Exhibits list. The
+     Exhibits tab keeps its other views. */
+  function redirectExhibits() {
+    var m = /^#exhibits\/(held|conflict|another-look)(?:\/|$)/.exec(location.hash || '');
+    if (!m) return;
+    var to = '#commons/lists/exhibits/' + (m[1] === 'another-look' ? 'look' : 'titles');
+    try { history.replaceState(history.state, '', location.pathname + location.search + to); }
+    catch (e) { location.replace(to); }
+  }
   function parseHash() {
     redirectOld();
+    redirectExhibits();
     redirectCsr();
     redirectCcr();
     redirectCcrr();
