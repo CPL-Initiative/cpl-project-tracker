@@ -20,7 +20,12 @@
      that helper has not loaded (a bare test). */
   var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
   var PAGE = 40;
-  var TABS = ["subjects", "courses", "crs", "exhibits", "credentials", "programs", "slos", "course_slos", "plos", "program_plos", "skills", "ppm", "agency_issuers", "training_agencies", "offerings"];
+  /* The cards in their standard order: Programs before Subjects, Exhibits before Credit Recs, Connections last
+     (Sam, 2026-12-24). Learning partner offerings opens inside the Credentials card (Sam, same day), at its own address. */
+  var TABS = ["programs", "subjects", "courses", "exhibits", "crs", "credentials", "slos", "course_slos", "plos", "program_plos", "skills", "ppm", "agency_issuers", "training_agencies", "connections"];
+  var INSIDE = { offerings: "credentials" };
+  var LISTS = TABS.concat(Object.keys(INSIDE));
+  function cardOf(tab) { return INSIDE[tab] || tab; }
   var SERVER = { programs: 1, slos: 1, course_slos: 1, plos: 1, program_plos: 1 };
   /* Wave 2 PR 9: the Common CR Reference's queue, now filters on this list. Ids are the old
      #cr-reference/<id> addresses, so a bookmark lands on the same rows. */
@@ -54,6 +59,7 @@
   var QUEUES = {
     crs: { list: CR_FILTERS, name: "Queue", all: "All queues" },
     offerings: { list: OFFER_FILTERS, name: "Show", all: "All but online catalogs" },
+    connections: { list: [{ id: "live", label: "Live" }, { id: "todo", label: "Not live yet" }], name: "Show", all: "All connections" },
     exhibits: { list: [{ id: "titles", label: "Waiting for a title" }, { id: "look", label: "Another look" },
       { id: "rename", label: "Waiting for a rename" }, { id: "renamed", label: "Renamed titles" }], name: "Queue", all: "All exhibits" }
   };
@@ -193,6 +199,16 @@
       where: "kb/credentials.json, credential_reference_data.js, public.chatbox_credentials",
       caption: "Distinct training agency names recorded on MAP exhibits. COBI has no training-agency table. The names include high schools, districts, ROPs, apprenticeship sponsors, academies, and a few placeholders.",
       relies: "Telling the agency that issues a credential apart from the one that trains for it, articulating apprenticeships and academies, and credit by exam with high schools and ROPs."
+    },
+    connections: {
+      label: "Connections",
+      readOnly: true,
+      find: "Find a connection or its owner",
+      canonical: "Yes. One entry for each connection.",
+      source: "COBI's record of its integrations",
+      where: "kb/cdc_integrations.json",
+      caption: "Outside datasets and platforms that share information with COBI, or could. Each row says where the connection stands, who owns it, and what it replaces or would replace.",
+      relies: "How quickly the Commons can collect, what collecting costs, and how much still has to be gathered by hand."
     },
     offerings: {
       label: "Learning partner offerings (CAEP)",
@@ -1620,6 +1636,28 @@
     return offerText.of[id] == null ? "None on file." : offerText.texts[offerText.of[id]];
   }
 
+  function loadConnections() {
+    function cap(w) { w = String(w || ""); return w.charAt(0).toUpperCase() + w.slice(1); }
+    return getJSON("kb/status/cdc_integrations.json").then(function (j) {
+      var rows = j.integrations.map(function (x) {
+        var live = x.status === "live";
+        return {
+          title: esc(x.name), statusRaw: "", code: x.id, stands: cap(x.status), owner: x.owner_role || "Not named",
+          queues: live ? { live: 1 } : x.status === "not needed" ? {} : { todo: 1 },
+          fields: fieldsOf([
+            ["Where it stands", cap(x.status)],
+            [live ? "What it replaces" : "What it would replace", x.replaces],
+            ["Who owns it", x.owner_role],
+            ["Covers", { statewide: "Statewide", district: "One district", per_college: "Each college on its own" }[x.scope] || ""],
+            ["How often it updates", x.cadence],
+            ["Agreement", x.agreement_name ? x.agreement_name + " (" + x.agreement_status + ")" : ""]
+          ])
+        };
+      });
+      return { rows: rows, total: rows.length };
+    });
+  }
+
   function loadOfferings() {
     return getJSON("kb/caep_offerings.json").then(function (j) {
       var F = j.fields, T = j.tables;
@@ -1691,7 +1729,7 @@
   function prefetchCounts() {
     if (prefetching) return;
     prefetching = true;
-    var keys = TABS.filter(function (k) { return !bagFor(k).ready; });
+    var keys = LISTS.filter(function (k) { return !bagFor(k).ready; });
     (function next() {
       var k = keys.shift();
       if (!k) return;
@@ -1707,7 +1745,9 @@
   function paintTabs() {
     var host = state.host;
     if (!host || !host.querySelectorAll) return;
-    TABS.forEach(function (k) {
+    LISTS.forEach(function (k) {
+      var part = host.querySelector('[data-part="' + k + '"] span');
+      if (part) part.textContent = tabCount(k);
       var pill = host.querySelector("#ccl-tab-" + k + " .ccl-pill");
       if (pill) pill.textContent = tabCount(k);
     });
@@ -1745,6 +1785,7 @@
     else if (tab === "program_plos") job = loadProgramPlos(ctx);
     else if (tab === "skills") job = loadSkills();
     else if (tab === "offerings") job = loadOfferings();
+    else if (tab === "connections") job = loadConnections();
     else job = loadRegistry(tab);
     if (ADAPTERS[tab]) {
       /* The list draws first; the live saves read back after and repaint, so a slow read never holds the list. */
@@ -1810,6 +1851,7 @@
         if (state.sortCol === "proposed") return alphaKey(rowProposed(tab, r) || "\uffff");
         if (state.sortCol === "status") return alphaKey(rowStatus(tab, r));
         if (state.sortCol === "taught") return alphaKey(r.taughtBy || "\uffff");
+        if (state.sortCol === "stands" || state.sortCol === "owner") return alphaKey(r[state.sortCol] || "\uffff");
         if (state.sortCol === "credential") return alphaKey(r.credential || "\uffff");
         if (state.sortCol === "sure") return String(100 - (r.sure == null ? -1 : r.sure)).padStart(3, "0");
         return alphaKey(rowTitle(tab, r));
@@ -1877,7 +1919,7 @@
     var css = [
       ".ccl{font-family:'Source Sans 3',var(--cmn-sans),sans-serif;color:var(--cmn-ink);background:linear-gradient(180deg,var(--cmn-surface) 0%,var(--cmn-page) 35%,var(--cmn-head-bg) 100%);border-radius:12px;padding:16px clamp(10px,2vw,24px) 24px;}",
       ".ccl h2,.ccl h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--seal-blue-text);}",
-      ".ccl-tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;border-bottom:1px solid var(--cmn-line);padding:0 0 10px;margin:0 0 12px;list-style:none;align-items:start;}",
+      ".ccl-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;border-bottom:1px solid var(--cmn-line);padding:0 0 10px;margin:0 0 12px;list-style:none;align-items:start;}",
       ".ccl-tabs.ccl-even{grid-auto-rows:1fr;}",
       ".ccl-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin:0 0 10px;}",
       ".ccl-head h2{margin:0;}",
@@ -1896,7 +1938,7 @@
       ".ccl-kn{margin:0 0 4px;font-size:12px;line-height:16px;}",
       "a.ccl-kn-n+span{padding-top:4px;}",
       ".ccl-kn:has(a){display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 4px;align-items:start;}",
-      ".ccl-kn-n{display:block;justify-self:start;min-height:24px;min-width:24px;font-size:inherit;line-height:24px;font-weight:600;color:var(--cmn-link);text-decoration:underline;text-underline-offset:3px;}",
+      ".ccl-kn-n{display:block;justify-self:start;min-height:24px;min-width:24px;font-size:inherit;line-height:24px;font-weight:400;color:var(--cmn-link);text-decoration:underline;text-underline-offset:3px;}",
       ".ccl-desk-top{display:flex;align-items:center;justify-content:space-between;gap:12px;}",
       ".ccl-desk-top h3{margin:0;font-size:16px;}",
       ".ccl-ai-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px;}",
@@ -1914,15 +1956,20 @@
       ".ccl-arr-b .ccl-word{min-width:28px;}",
       ".ccl-word[disabled]{color:var(--cmn-muted);text-decoration:none;cursor:default;}",
       ".ccl-tab{font:inherit;font-size:13px;font-weight:600;padding:7px 10px;cursor:pointer;border-radius:6px;border:1px solid var(--cmn-line);background:var(--cmn-surface);color:var(--cmn-ink);display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:36px;min-width:0;text-align:left;}",
-      "@container (max-width:1000px){.ccl-tabs{grid-template-columns:repeat(4,minmax(0,1fr));}}",
+      "@container (max-width:1000px){.ccl-tabs{grid-template-columns:repeat(3,minmax(0,1fr));}}",
       "@container (max-width:560px){.ccl-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}}",
       ".ccl-tab[aria-current=true]{font-weight:700;border-color:var(--seal-blue);background:var(--seal-blue);color:var(--on-seal-blue);}",
-      ".ccl-pill{font-size:11px;font-weight:600;padding:1px 6px;border-radius:999px;background:var(--cmn-surface);color:var(--cmn-muted);border:1px solid var(--cmn-line);}",
+      ".ccl-parts{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 6px;}",
+      ".ccl-parts span{font-weight:400;}",
+      ".ccl-pill{font-size:11px;font-weight:400;padding:1px 6px;border-radius:999px;background:var(--cmn-surface);color:var(--cmn-muted);border:1px solid var(--cmn-line);}",
       ".ccl-tab[aria-current=true] .ccl-pill{background:transparent;color:var(--on-seal-blue);border-color:var(--on-seal-blue);}",
       ".ccl-cap{font-size:13px;color:var(--cmn-muted);line-height:1.45;margin:0 0 8px;}",
       ".ccl-tools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:4px 0 8px;}",
       ".ccl-find{flex:1 1 280px;max-width:520px;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--cmn-line);border-radius:6px;background:var(--cmn-surface);color:inherit;}",
       ".ccl-word{font:inherit;font-size:13px;background:none;border:none;padding:0 2px;cursor:pointer;color:var(--cmn-link);text-decoration:underline;text-underline-offset:2px;min-height:24px;}",
+      /* A trial on this page alone (Sam, 2026-12-24): "we could get away with just the blue font and no underline to
+         indicate clickable. let's try". The underline comes back under the pointer and on focus. */
+      ".ccl :is(.ccl-word,.ccl-kn-n,.ccl-ai-go,.ccl-item-btn,.ccl-dd a):not(:hover):not(:focus-visible),#tab-commons:has(.ccl) .cpl-back-needs a:not(:hover):not(:focus-visible){text-decoration:none;}",
       ".ccl-word[aria-pressed=true]{color:inherit;text-decoration:none;font-weight:600;}",
       ".ccl-curate{font:inherit;font-size:13px;font-weight:600;padding:7px 16px;margin-left:6px;border-radius:6px;cursor:pointer;border:1px solid var(--seal-blue);background:var(--seal-blue);color:var(--on-seal-blue);min-height:32px;}",
       ".ccl-note{font-size:12px;color:var(--cmn-muted);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0 0 6px;}",
@@ -2173,7 +2220,8 @@
       { card: "exhibit", metric: "credentials_no_subject", w: "credentials with no common subject", o: "credential with no common subject", p: "Curate", href: "#exhibits/list/nosubj", by: "nosubj" }],
     credentials: [
       { gate: "credentials", left: true, w: "credentials in MAP with no skills from their issuer", o: "credential in MAP with no skills from its issuer", p: "Collect", href: "#commons/lists/skills", by: "skills" },
-      { card: "credentials", metric: "credentials_with_credit", left: true, w: "credentials with no college giving credit yet", o: "credential with no college giving credit yet", p: "Connect", href: "#exhibits/list" }],
+      { card: "credentials", metric: "credentials_with_credit", left: true, w: "credentials with no college giving credit yet", o: "credential with no college giving credit yet", p: "Connect", href: "#exhibits/list" },
+      { live: unmatchedOffers, w: "learning partner programs with no credential matched", o: "learning partner program with no credential matched", p: "Connect", href: "#commons/lists/offerings" }],
     programs: [
       { card: "programs", metric: "programs_neither", w: "programs still to collect", o: "program still to collect", p: "Collect", href: "#program-requirements/list", by: "programs" },
       { card: "colleges", metric: "catalogs_read_in_full", left: true, w: "colleges with programs left to collect", o: "college with programs left to collect", p: "Collect", href: "#collect", by: "topfix" }],
@@ -2189,8 +2237,8 @@
       { job: "catalogdata", re: /Program outcomes ([\d,]+)/, w: "programs with no outcomes yet", o: "program with no outcomes yet", p: "Collect", href: "#commons/bar/catalogs", by: "catalogdata" }],
     skills: [
       { card: "credentials", metric: "industry_skills", left: true, w: "industry credentials with no skills from their issuer", o: "industry credential with no skills from its issuer", p: "Collect", href: "#commons/lists/credentials", by: "skills" }],
-    offerings: [
-      { live: unmatchedOffers, w: "programs with no credential matched", o: "program with no credential matched", p: "Connect", href: "#commons/lists/offerings" }]
+    connections: [
+      { live: function () { return queued("connections", "todo"); }, w: "connections not live yet", o: "connection not live yet", p: "Connect", href: "#commons/lists/connections/todo" }]
   };
   /* The lists a job belongs to: by job where its card is wider or narrower than one list, else by its card. A job with
      no list here (a source behind a sign-in) shows under All lists only. */
@@ -2297,7 +2345,7 @@
     /* Expanded cards share one height (Sam, 2026-12-24): one row's do by stretching, two rows' by equal rows. */
     var ul = el("ul", { class: "ccl-tabs" + (openN > 1 ? " ccl-even" : ""), "aria-label": "Canonical lists" });
     shownLists().forEach(function (key) {
-      var on = key === tab, open = L.open.indexOf(key) >= 0;
+      var on = key === cardOf(tab), open = L.open.indexOf(key) >= 0;
       var b = el("button", { type: "button", class: "ccl-tab", id: "ccl-tab-" + key, "aria-current": on ? "true" : null, "aria-controls": "ccl-panel" });
       b.appendChild(el("span", { text: META[key].label }));
       b.appendChild(el("span", { class: "ccl-pill", text: tabCount(key) }));
@@ -2478,7 +2526,7 @@
     return sideGrip;
   }
   function openList(key) {
-    if (state.desk === "assist" && state.ai.scope) state.ai = { scope: key, pillar: state.ai.pillar, all: false, prompt: false, said: "" };   /* AI Assist follows the list */
+    if (state.desk === "assist" && state.ai.scope) state.ai = { scope: cardOf(key), pillar: state.ai.pillar, all: false, prompt: false, said: "" };   /* AI Assist follows the list */
     state.tab = key;
     state.query = state.words = "";
     state.statusFilter = "all";
@@ -2489,11 +2537,11 @@
     state.curateOpen = false;
     state.editing = null;
     if (state.sortCol === "subject" && !SUBJECT_COL[key]) state.sortCol = null;
-    if (META[key].readOnly ? /^(proposed|status)$/.test(state.sortCol) : /^(taught|credential|sure)$/.test(state.sortCol)) state.sortCol = null;
+    if (META[key].readOnly ? /^(proposed|status)$/.test(state.sortCol) : /^(taught|credential|sure|stands|owner)$/.test(state.sortCol)) state.sortCol = null;
     setHash(key);
     if (!bagFor(key).ready) loadTab(key, false).then(paint);
     else paint();
-    var b = state.host && state.host.querySelector("#ccl-tab-" + key);
+    var b = state.host && state.host.querySelector(INSIDE[key] ? '[data-part="' + key + '"]' : "#ccl-tab-" + key);
     if (b) b.focus();
   }
 
@@ -2515,7 +2563,13 @@
     var panel = el("div", { id: "ccl-panel", role: "region", "aria-labelledby": "ccl-panel-h" });
     main.appendChild(panel);
     panel.appendChild(el("div", { class: "ccl-panel-top" }, [el("h3", { id: "ccl-panel-h", text: meta.label }),
-      wordBtn("AI Assist for this list", function () { openAssist(tab); }, { "data-assist": tab })]));
+      wordBtn("AI Assist for this list", function () { openAssist(cardOf(tab)); }, { "data-assist": cardOf(tab) })]));
+    var parts = [cardOf(tab)].concat(Object.keys(INSIDE).filter(function (k) { return INSIDE[k] === cardOf(tab); }));
+    if (parts.length > 1) panel.appendChild(el("div", { class: "ccl-parts", role: "group", "aria-label": "Lists in " + META[cardOf(tab)].label }, parts.map(function (k) {
+      var b = el("button", { type: "button", class: "ccl-word", "data-part": k, "aria-pressed": k === tab ? "true" : "false" }, [META[k].label + " (", el("span", { text: tabCount(k) }), ")"]);
+      b.addEventListener("click", function () { openList(k); var n = state.host.querySelector('[data-part="' + k + '"]'); if (n) n.focus(); });
+      return b;
+    })));
     var cap = el("p", { class: "ccl-cap" });
     cap.appendChild(glossaryNode(meta.caption));
     panel.appendChild(cap);
@@ -2654,6 +2708,10 @@
     colg.appendChild(el("col", state.widths.item || !(state.widths.status || state.widths.sure) ? { style: "width:" + px(state.widths.item || itemDefault) } : {}));
     if (showSubject) colg.appendChild(el("col", { style: "width:" + px(state.widths.subject || "16%") }));
     if (tab === "ppm") colg.appendChild(el("col", { style: "width:26%" }));
+    if (tab === "connections") {
+      colg.appendChild(el("col", { style: "width:" + px(state.widths.stands || "20%") }));
+      colg.appendChild(el("col", state.widths.owner ? { style: "width:" + px(state.widths.owner) } : {}));
+    }
     if (tab === "offerings") {
       colg.appendChild(el("col", { style: "width:" + px(state.widths.taught || "19%") }));
       colg.appendChild(el("col", { style: "width:" + px(state.widths.credential || "23%") }));
@@ -2668,7 +2726,7 @@
       var cell = el("th", { scope: "col", class: cls || "", "aria-sort": state.sortCol === col ? (state.sortDir === 1 ? "ascending" : "descending") : "none" });
       var wrapH = el("div", { style: "position:relative;padding-right:12px" });
       wrapH.appendChild(headerBtn(col, label));
-      wrapH.appendChild(grip(col, col === "sure" ? "How sure" : ""));
+      wrapH.appendChild(grip(col, { sure: "How sure", stands: "Where it stands", owner: "Who owns it" }[col] || ""));
       cell.appendChild(wrapH);
       return cell;
     }
@@ -2678,6 +2736,10 @@
       var ep = el("th", { scope: "col", text: "" });
       ep.appendChild(glossaryNode("Entry point"));
       hr.appendChild(ep);
+    }
+    if (tab === "connections") {
+      hr.appendChild(th("", "stands", "Where it stands"));
+      hr.appendChild(th("", "owner", "Who owns it"));
     }
     if (tab === "offerings") {
       hr.appendChild(th("", "taught", "Taught by"));
@@ -2703,6 +2765,10 @@
       if (FILTERS[tab] && (r.college || r.code)) td.appendChild(el("span", { class: "ccl-code", text: [r.college, r.code].filter(Boolean).join(" · ") }));
       if (tab === "offerings") td.appendChild(el("span", { class: "ccl-code", text: [r.school, r.county ? r.county + " County" : ""].filter(Boolean).join(" · ") }));
       tr.appendChild(td);
+      if (tab === "connections") {
+        tr.appendChild(el("td", { class: "ccl-left", text: r.stands }));
+        tr.appendChild(el("td", { class: "ccl-left", text: r.owner }));
+      }
       if (tab === "offerings") {
         tr.appendChild(el("td", { class: "ccl-left", text: r.taughtBy }));
         tr.appendChild(el("td", { class: "ccl-left", text: r.credential || "None yet" }));
@@ -2761,7 +2827,7 @@
     sh.appendChild(shr);
     sum.appendChild(sh);
     var sb = el("tbody");
-    TABS.forEach(function (key) {
+    LISTS.forEach(function (key) {
       var b = bagFor(key);
       var m = META[key];
       var count = b.inList != null ? fmt(b.inList) : b.total != null ? fmt(b.total) : (b.ready ? fmt(b.rows.length) : (m.asOf || "Not loaded yet"));
@@ -3517,7 +3583,7 @@
     root.removeAttribute("style");   // the "Loading" placeholder's own look: a dashed frame and centered text
     state.noted = opts && opts.noted;
     var parts = (tab || shownLists()[0]).split("/"), next = parts[0], words = parts.slice(1).join("/");
-    if (TABS.indexOf(next) < 0) { next = "subjects"; words = ""; }
+    if (LISTS.indexOf(next) < 0) { next = "subjects"; words = ""; }
     var queueWord = queueIs(next, words) ? words : "";
     if (queueWord) words = "";
     var changed = state.tab !== next || (!!SERVER[next] && !!words && words !== state.query);
@@ -3575,6 +3641,7 @@
     keyNumbers: keyNumbers,
     assistItems: assistItems,
     LAYOUT_KEY: LAYOUT_KEY,
-    TABS: TABS
+    TABS: TABS,
+    LISTS: LISTS
   };
 })();
