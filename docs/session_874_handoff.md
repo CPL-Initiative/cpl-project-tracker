@@ -45,13 +45,19 @@ Spend: not available.
 ## Where things stand (17:20Z, Dec 24; Sky 873 still working)
 - **Merged:** #5391 (main's repair), #5390 (Rule 9a), #5388, #5387, and **#5392** (the look of `#commons/lists` Sam signed
   off on, and learning partners inside Credentials).
-- **The debut look: Sam said yes; it is #5393** (percents on their own line, a muted arrow for the word Numbers, the line under
-  the title cut to *The shared names behind credit for prior learning.*). It merges when its tests pass. **NEXT:** Sam's look
-  at the live page, signed in; four lists showed "?" for their count in a session, which cannot reach the live data.
+- **The debut look is live** (#5393, merged 17:43Z). **NEXT:** Sam's look at the page, signed in: do Programs, Course SLOs and
+  the two PLO lists show their counts? A session cannot reach the live data.
+- **Adult Ed on the Public Library:** Sam listed it Dec 9; the check took it off Dec 21 and a fault kept it off. #5395 fixes
+  that. **NEXT:** read `public_listed` for `adult-ed-cpl-starting-points` after the first `library-publish.yml` run past its merge.
+- **Asked of Sam, open:** whether the student permissions are signed for all 38 public stories, so they can be marked Agreed.
 - **Memory sweep, one workstream per pull request.** Done: **My CPL Stories** (lane = the one note; the lessons doc closed
   with a banner; the old lane verbatim in `roadmap_archive_11`; answered or replaced `cpl_memory` rows marked superseded).
+<<<<<<< HEAD
   **Noncredit** (the same shape).
   Next: the rest of the table in item 2, smallest first.
+=======
+  Use the same shape for the next: Noncredit, then the rest of the table in item 2.
+>>>>>>> origin/main
 
 ## What shipped
 - **#5387, open, low-risk:** the three tools above on `#commons/lists`. State: [`commons`](reference/lanes/commons.md),

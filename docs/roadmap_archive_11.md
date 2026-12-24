@@ -131,6 +131,7 @@ draws its curve with the shared `curve`, `narrowest` and `shapeFloat` in `librar
 and after match at 1366, 1440, 1600, 2000 and 390px; `tests/funding_hero_shared_curve.test.js` (11 checks) guards it.
 #5190 (the Library hero's units follow Sierra's bar) merged in S850 and keeps the shared hug and no ring.
 **NEXT:** Sam crops a story's six views and the next sync shows them live.
+<<<<<<< HEAD
 
 ## Moved from lanes/nc-learning-partners.md (S873 memory sweep)
 
@@ -220,3 +221,5 @@ Education 0, San Diego College of Continuing Education 0, Calbright College Non-
 with no separate noncredit entity in `map_colleges`. Populating them is data entry in MAP, which no session can write,
 so it waits on a person; the hunt row `hunt-nc-standalone-institutions-map-zero` asks who enters it (owner Sam, recheck
 2026-12-19; `f-standalone-nc-still-zero-2026-12-05-s775`).
+=======
+>>>>>>> origin/main

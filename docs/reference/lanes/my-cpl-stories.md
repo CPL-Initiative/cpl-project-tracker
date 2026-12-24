@@ -23,10 +23,16 @@ it; Kristen uses it most and loads new stories there before anywhere else (Sam, 
 
 ## Status
 
+<<<<<<< HEAD
 🔨 **In progress. Live read, 2026-12-24:** 42 stories, 38 Published and on the public pages, 4 Draft; 2 have their permission
 recorded and 40 read *Not recorded* (the permission field, not publishing). Sam, 2026-12-24: all but a couple should be
 published to every view. John R., David, John S. and Garet had gone back to Draft when they were edited, and were published
 again that day (sync run 51636270237).
+=======
+🔨 **In progress. Live read, 2026-12-24:** 42 stories, 34 Published and 8 Draft, all placed in one order; 2 have crops; 2 have
+their permission recorded and 40 read *Not recorded*. The public pages hold 38 (the last sync that wrote, run 50878031506,
+2026-12-21): a public story whose row went back to Draft stays up.
+>>>>>>> origin/main
 
 ## How it works
 
@@ -57,7 +63,10 @@ again that day (sync run 51636270237).
 - **Photos:** no circle or oval, no faded edge on a person; the college logo sits under the headline.
 - **The preview shows what the public gets**, one type at a time: hero header, slide show, website, fact sheet.
 - **Save and Publish each say when they are done**, beside the button.
+<<<<<<< HEAD
 - **The closing face is Valencia** (Sam, 2026-12-24).
+=======
+>>>>>>> origin/main
 
 ## What we learned
 
@@ -76,9 +85,15 @@ again that day (sync run 51636270237).
 
 ## Next
 
+<<<<<<< HEAD
 - **Sam:** the 50 MB deck into *Add
   photos from the deck*, if better photos are wanted (all 42 have one); a look at Santiago's hero upright.
 - **The team:** the 40 permissions; the 4 Drafts, the MAP website's newer stories (Jeremiah R., Daisy M.,
+=======
+- **Sam:** whether Valencia or Rocio is the closing face (both are marked in the public file); the 50 MB deck into *Add
+  photos from the deck*, if better photos are wanted (all 42 have one); a look at Santiago's hero upright.
+- **The team:** the 40 permissions; the 8 Drafts, four of them the MAP website's newer stories (Jeremiah R., Daisy M.,
+>>>>>>> origin/main
   Celeste L., Markus B.), which need a headline, a short story and a permission; crops for more stories; logos by hand for
   Cerritos and San Bernardino Valley.
 - **A session, small:** remove the HTTP 400 fallback in `scripts/stories_sync.py` (`OPTIONAL_COLS`), whose migrations have
