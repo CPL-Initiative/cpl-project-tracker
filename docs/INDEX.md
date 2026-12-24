@@ -77,12 +77,12 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lane | Docs | Catalog |
 |---|---:|---|
 | Doctrine (behavior-shaping) | 6 | [`catalog/doctrine.md`](catalog/doctrine.md) |
-| KB notes | 632 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
+| KB notes | 633 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
 | Lessons docs | 98 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 125 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 85 | [`catalog/reference.md`](catalog/reference.md) |
 | Session handoffs | 824 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1770** | |
+| **total** | **1771** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -133,6 +133,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-24 (Sky 874, Sam's session, full checkpoint): #5398 and #5406 (168 MB of dated files to private storage, and the data dictionary entry it broke), #5397, #5399, #5400 and #5401 (four lanes as one note each), Sam's September memory-sheet answers carried out, #5407 (a move stops when it would take a named path, open). Handoff `session_875_handoff.md`.
 - 2026-12-24 (Sky 873, Sam's session, full checkpoint near WARN): #5387 (AI Assist, key numbers and Arrange lists on the canonical lists, open). The memory sweep, Phase 2, is first in line after it. Handoff `session_874_handoff.md`.
 - 2026-12-23 (Sky 871, Sam's session, full checkpoint at WARN): #5363 (`fixes-main`: the merge-rule test reads the row it means), #5364 (exhibit titles waiting for a name open on the Commons list, open), and a pushed branch that moves the renames there. Handoff `session_872_handoff.md`.
 - 2026-12-23 (Sky 869, Sam's session, full checkpoint at WARN): #5356 (every reply opens with a plain line, still working or ending now), #5357 (the old Common Course Reference tab deleted), #5358 (the public memory digest, the last rulings without a memory row, the sweep of open rows).
@@ -140,9 +141,3 @@ Authoritative external sources we've cached:
 - 2026-12-23 (Sky 866, Sam's session, PARTIAL checkpoint at WARN; its documents written by Sky 867): #5323 (dashboard cards: average units, JSTs uploaded, the Apprenticeship Sprint card), #5324 (Sam's rulings on misfiled courses 80 to 99), #5327 (star table headings in order, the trends footnote readable in dark); `docs/session_867_handoff.md`.
 - 2026-12-23 (Sky 865, Sam's session, full checkpoint at WARN): #5314 (the adult ed page lists all 68 credentials, Show all clears every filter), #5315 (`fixes-main`: the Courses card check reads its newest act), #5316 (keep-better keeps a tied record with later work and restores a pinned one), #5317 (AI Assist a filled blue button at the top of Details and Curate), #5318 and #5319 (Sam's rulings on misfile splits 60 to 74). Lanes compacted: `commons`, `common-subjects-reference`, `library`, `program-requirements-harvest`; `docs/session_866_handoff.md`.
 - 2026-12-22 (Sky 864, Sam's session, full checkpoint at WARN): #5308 (the 130 held misfiled courses as one Priority List job), #5309 (Sam's 59 rulings), #5311 (no false context emergency after a compaction), #5312 (keep-better refuses a partial live read, open).
-- 2026-12-21 (Sky 856, Sam's ask from spotty wifi, full checkpoint): #5233 and #5237 (`fixes-main`: the reader's tree walks named; three San Jose City renumber pairs retired), #5231 (San Jose City's course codes from the COCI Subject column), #5234 (guest reread rows name the guest read; a San Jose City hunt row), #5235 (the guest road's new-only reread), #5238 (the Adult Ed page: one Quick Adopt row per credential, Could adopt built from the Exhibits data); open: #5239 (the page's Share sidebar link), #5240 (could adopt nightly); `docs/session_857_handoff.md`.
-- 2026-12-21 (Sky 850, Sam's session, full checkpoint): #5204 (re-mint step 5, the misfile split list applied: 46 re-keys, one split, 49 pointer and title rows; live 0 old keys left), #5206 (its live SELECT on the receipt), #5205 (step 6, the pile mint reads `kb/split_codes.py`), #5190 (the Library hero sizes from the page beside Ask Sierra), #5207 (step 7, the weak-flags review list, open); `docs/session_851_handoff.md`.
-- 2026-12-21 (Sky 849, Sam's session, checkpoint in two commits): #5200 (`fixes-main`: the adoption page's accessibility rerun), #5202 (re-mint step 4, the split list), #5201 (step 3, the split-code hold, open), #5198 (the funding hero on the shared curve, open, COBIx), #5190 (Library hero units, `main` merged twice, open); this handoff.
-- 2026-12-21 (Sky 848, Sam's session, full checkpoint at WARN): #5192 (the hero header type takes the funding look, one shared hug), #5193 (story editor: crop and focus under the preview, Save and Publish say when done), #5195 (pile-mint guard, re-mint step 2), #5186 (59 learning-outcome rows, `main` merged in); Sky 847's handoff carried in from #5191.
-- 2026-12-20 (Sky 846, Sam's session, full checkpoint): #5147 (lists saves Subjects and CRs), #5150 (`fixes-main`: publish line and 300 floors), #5151 and #5157 (Commons lane, memory rows), #5152 and #5154 (AI Assist grouping and lightning round), #5153 (S842 and S843 docs salvaged), #5158 (Start here block), #5159 and #5161 (follow-ups), #5156 (this handoff).
-- 2026-12-19 (S839 SkyShearwater, Sam's session, full checkpoint): #5083 (ride through one compact, hand off before the second), #5082 and #5087 (`fixes-main`: the hero test counts stories; a floor), #5085 and #5088 (Stories Organization and Audience, eight audiences seeded), #5092 (a crop per view), #4893, #5091 and #5093 (the Batch-1 content re-mint applied: 23 ids re-keyed, 80 cross-lists, 109 guarded rows), #5095 (`fixes-main`: subject recommendations after the re-mint), #5096 (a 60-minute ceiling on the JS jobs), #5097 (the Common CR Reference reads the decisions live under Sam's final rules).

@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 632,
+   "count": 633,
    "docs": [
     {
      "created": "2026-08-14",
@@ -9761,6 +9761,23 @@
      "updated": "2026-08-14"
     },
     {
+     "created": "2026-12-24",
+     "governs": [
+      "kb/_build_commons_data_status.py",
+      ".github/workflows/receipt-slim.yml"
+     ],
+     "path": "docs/kb-notes/methodology-test-a-guard-in-the-state-its-job-sees.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "ci",
+      "verification"
+     ],
+     "title": "Test a guard in the state its job sees",
+     "type": "methodology",
+     "updated": "2026-12-24"
+    },
+    {
      "created": "2026-10-11",
      "governs": [
       "kb/_program_requirements_pilot.py",
@@ -18507,9 +18524,10 @@
      "path": "docs/session_875_handoff.md",
      "status": null,
      "tags": [
-      "handoff"
+      "handoff",
+      "session"
      ],
-     "title": "short notes from Sky 874",
+     "title": "Session 875 handoff (written by Sky 874)",
      "type": null,
      "updated": "2026-12-24"
     },
@@ -31717,5 +31735,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1770
+ "total": 1771
 }

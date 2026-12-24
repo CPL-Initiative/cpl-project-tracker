@@ -19,7 +19,7 @@ One per session, newest first. **Only the highest-numbered handoff is authoritat
 
 | N | Handoff | Created |
 |---|---|---|
-| 875 | [short notes from Sky 874](../session_875_handoff.md) | 2026-12-24 |
+| 875 | [Session 875 handoff (written by Sky 874)](../session_875_handoff.md) | 2026-12-24 |
 | 874 | [Session 874 handoff (written by Sky 873)](../session_874_handoff.md) |  |
 | 873 | [Session 873 handoff (written by Sky 872)](../session_873_handoff.md) |  |
 | 872 | [Session 872 handoff (written by Sky 871)](../session_872_handoff.md) |  |
