@@ -2023,8 +2023,8 @@
       ".ccl-lc{min-width:0;margin:0;box-sizing:border-box;border:1px solid var(--cmn-line);border-radius:6px;background:var(--cmn-surface);}",
       ".ccl-lc[data-open]{align-self:stretch;}",
       ".ccl-lc:has(>[aria-current=true]){border-color:var(--seal-blue);}",
-      ".ccl-lc .ccl-tab{width:100%;border:0;border-radius:5px 5px 0 0;min-height:30px;padding:4px 10px 3px;}",
-      ".ccl-lc>.ccl-word{font-size:12px;margin:0 7px 2px;}",
+      ".ccl-lc .ccl-tab{width:100%;border:0;border-radius:5px 5px 0 0;min-height:0;padding:4px 10px 0;}",
+      ".ccl-lc>.ccl-word{font-size:12px;margin:-1px 7px 2px;}",
       ".ccl-keys{padding:2px 10px 6px;}",
       ".ccl-kn{margin:0 0 4px;font-size:12px;line-height:16px;}",
       "a.ccl-kn-n+span{padding-top:4px;}",
@@ -2117,7 +2117,7 @@
       ".ccl-sum th,.ccl-sum td{border-bottom:1px solid var(--cmn-line);padding:6px 8px;text-align:left;vertical-align:top;}",
       ".ccl-sum th{font-weight:700;}",
       ".ccl-err{color:var(--cmn-ink);background:var(--cmn-ask-bg);padding:8px 10px;border-radius:6px;}",
-      ".ccl-table tr[aria-current=true]{box-shadow:inset 3px 0 0 var(--seal-blue);background:var(--cmn-head-bg);}",
+      ".ccl-table tr[aria-current=true]{background:var(--cmn-head-bg);}",
       ".ccl :focus-visible{outline:2px solid var(--cmn-accent);outline-offset:2px;}",
       "@media (max-width:900px){.ccl-frame{flex-direction:column-reverse;align-items:stretch;}.ccl-frame>.ccl-sidegrip{display:none;}.ccl-frame>.ccl-side{margin:0 0 12px;}.ccl-main{flex:none;}.ccl-split{flex-wrap:wrap;}.ccl-side{position:static;flex:1 1 100% !important;width:100% !important;max-width:none;}.ccl-scroller{min-width:0;flex:1 1 100%;}}",
       "@media (prefers-reduced-motion:reduce){.ccl-side,.ccl-scroller{scroll-behavior:auto;}}"
@@ -2429,7 +2429,7 @@
      AI Assist and beside the open list's name. */
   function keyBody(key) {
     var L = keyNumbers(key), box = el("div", { class: "ccl-keys", id: "ccl-keys-" + key, role: "group", "aria-label": "Numbers for " + META[key].label });
-    if (!L.length) box.appendChild(el("p", { class: "ccl-kn", text: "No number is set for this list yet." }));
+    if (!L.length) box.appendChild(el("p", { class: "ccl-kn", text: "No numbers set for this list yet." }));
     L.forEach(function (q) {
       box.appendChild(el("p", { class: "ccl-kn" }, [
         el("a", { class: "ccl-kn-n", href: q.href, text: q.n == null ? "TBA" : fmt(q.n), "aria-label": (q.n == null ? "TBA" : fmt(q.n)) + " " + q.words }),
