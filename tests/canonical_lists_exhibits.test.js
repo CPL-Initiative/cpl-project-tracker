@@ -9,7 +9,9 @@
 //   (6) the all-in-one press leaves out a name with no official source and a conflict;
 //   (7) a title already in the reference cannot be saved here, and its AI Assist round stays read-only;
 //   (8) Hold sits under the list's own key; Undo takes a first title back and restores a reviewed one;
-//   (9) the ASE patterns equal exhibits.js's.
+//   (9) the ASE patterns equal exhibits.js's;
+//  (10) a title waiting for a rename saves the credential override the rename dry run reads, never onto a name the
+//       reference holds, and a renamed title is a record that saves nothing.
 // Run from repo root: node tests/canonical_lists_exhibits.test.js
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -63,6 +65,7 @@ function mount(opts) {
     }
     if (/unified_titles\.json/.test(u)) return Promise.resolve(jsonRes(UT));
     if (/exhibits_review\.json/.test(u)) return Promise.resolve(opts.noReview ? jsonRes({}, 404) : jsonRes(REVIEW));
+    if (/exhibits_related\.json/.test(u)) return Promise.resolve(jsonRes(opts.related || {}));
     if (/exhibits_sweep\.json/.test(u)) return Promise.resolve(jsonRes(SWEEP));
     if (/title_abbreviations\.json/.test(u)) return Promise.resolve(jsonRes(JSON.parse(fs.readFileSync("kb/title_abbreviations.json", "utf8"))));
     if (/cer_classified\.json/.test(u)) return Promise.resolve(jsonRes({ records: {} }));
@@ -246,6 +249,40 @@ const fresh = function (r) { return r.reviewed_at && Math.abs(Date.now() - Date.
     const pick = function (src) { return (src.match(new RegExp("var " + n + " = ([^\\n]+);")) || [])[1]; };
     check("(9) " + n + " equals exhibits.js's", pick(LISTS) && pick(LISTS) === pick(EXH), pick(LISTS) + " | " + pick(EXH));
   });
+
+  // (10)
+  const REL = { generated_at: "2026-12-23T18:00:00Z", rule: { words: "The official name first", date: "2026-11-11" }, titles: [["ASE A1: Engine Repair"], ["Chassis: MIL4"], ["Taken (ASE MIL9)"]],
+    batches: [{ id: "ase", format: "<name> (ASE <code>)", rows: [
+      { current: "Chassis: MIL4", proposed: "Chassis (ASE MIL4)", kind_label: "Not the official name", why: "", issuer: "ASE Board", locals: 1, adopted: 1 },
+      { current: "ASE A1: Engine Repair", proposed: "", kind_label: "More than one test", why: "names several", issuer: "ASE Board", locals: 14, adopted: 27 }] }],
+    families: { "ASE Certificate Bundles": { issuer: "ASE Board", exceptions: [{ title: "ASE Bundle: A6 or T6", mix: "A6 or T6", tests: [], "with": [], why: "an or" }] } } };
+  const cred = function (rows, t, f) { const x = rows.filter(function (y) { return y.course_id === "_CREDENTIAL_REVIEW::" + t && y.field === f; })[0]; return x && x.value; };
+  m = mount({ related: REL });
+  await curate(m, "/rename");
+  check("(10) the batch and the mix no parser reads are rows to rename", !!card(m, "rename:Chassis: MIL4") && !!card(m, "rename:ASE A1") && !!card(m, "rename:ASE Bundle: A6 or T6"));
+  check("(10) a row with no proposal cannot be accepted", btn(card(m, "rename:ASE A1"), "Use the proposed title").disabled);
+  await press(card(m, "rename:ASE A1"), "Edit");
+  boxes = card(m, "rename:ASE A1").querySelectorAll("input");
+  check("(10) Edit opens on the current title, with no issuer box", boxes.length === 1 && boxes[0].value === "ASE A1: Engine Repair");
+  boxes[0].value = "Taken (ASE MIL9)"; boxes[0].dispatchEvent(new m.w.Event("input"));
+  await press(card(m, "rename:ASE A1"), "Save");
+  check("(10) ⭐ a rename onto a title the reference holds saves nothing and says why", !rowsOf(m).length && /already in the reference/.test(card(m, "rename:ASE A1").textContent), card(m, "rename:ASE A1").textContent);
+  await press(card(m, "rename:Chassis"), "Use the proposed title");
+  r = rowsOf(m);
+  check("(10) ⭐ a rename saves the credential override alone, stamped", r.length === 1 && cred(r, "Chassis: MIL4", "unified_title_override") === "Chassis (ASE MIL4)" && fresh(r[0]), JSON.stringify(r));
+  m = mount({ related: REL });
+  await curate(m, "/rename");
+  await press(card(m, "rename:ASE A1"), "Keep the current title");
+  r = rowsOf(m);
+  check("(10) ⭐ a kept title saves the keep that takes it out of the next batch", r.length === 1 && cred(r, "ASE A1: Engine Repair", "cert_rename_kept") === "ASE A1: Engine Repair", JSON.stringify(r));
+  m = mount({ related: REL, live: [{ course_id: "_CREDENTIAL_REVIEW::Chassis: MIL4", field: "unified_title_override", value: "Chassis (ASE MIL4)", reviewed_at: "2026-12-31T00:00:00Z" }] });
+  await curate(m, "/rename");
+  check("(10) a rename saved since the build is settled", !card(m, "rename:Chassis") && !!card(m, "rename:ASE A1"));
+  REVIEW.review_list = [{ title: "Water Supply", kind: "dead retire", words: "Retired into a title no longer in the reference." }];
+  m = mount({ related: REL });
+  await open(m, "/renamed");
+  check("(10) a renamed title is a record: one row, not waiting to be curated", m.d.querySelectorAll(".ccl-table tbody tr").length === 1 &&
+    !/Not curated/.test(m.d.querySelector(".ccl-table tbody").textContent) && /no longer in the reference/.test(side(m).textContent));
 
   const bad = results.filter(function (x) { return !x[1]; });
   console.log((results.length - bad.length) + "/" + results.length + " passed");

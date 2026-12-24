@@ -90,9 +90,9 @@
   /* Wave 3 item 11: the titles waiting for a name, and Another look, are worked on the Commons Exhibits list. The
      Exhibits tab keeps its other views. */
   function redirectExhibits() {
-    var m = /^#exhibits\/(held|conflict|another-look)(?:\/|$)/.exec(location.hash || '');
+    var m = /^#exhibits\/(held|conflict|another-look|renamed|rename-batch)(?:\/|$)/.exec(location.hash || '');
     if (!m) return;
-    var to = '#commons/lists/exhibits/' + (m[1] === 'another-look' ? 'look' : 'titles');
+    var to = '#commons/lists/exhibits/' + ({ 'another-look': 'look', renamed: 'renamed', 'rename-batch': 'rename' }[m[1]] || 'titles');
     try { history.replaceState(history.state, '', location.pathname + location.search + to); }
     catch (e) { location.replace(to); }
   }
