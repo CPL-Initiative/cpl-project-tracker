@@ -2514,7 +2514,7 @@
         "Rio Hondo 30039 Heavy Equipment Service Technician on 39467's page"
       ],
       "found_on": "2026-12-02",
-      "recheck_on": "2026-12-09",
+      "recheck_on": "2026-12-31",
       "owner": "Programs",
       "frees": {
         "n": 98,
@@ -2527,7 +2527,8 @@
         "No source"
       ],
       "pillar": "Collect",
-      "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)"
+      "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)",
+      "recheck_note": "Rechecked 2026-12-24 (S872n, the 14:12Z firing), live read of program_requirement_records at 14:15Z: 20 of the 98 hold a live record, 78 hold none, none checked by a person. Live: Allan Hancock 24217; College of Marin 21933, 21961; Foothill 06044, 06046, 06057, 06097, 06099, 06100, 19484; Mt. San Antonio 24223, 24284, 24379, 24380, 24406; Pasadena City 14689, 22595; San Diego City 05238, 05287, 09476. Mt. San Antonio 24088 Landscape Irrigation holds none, and 08049 is live from the Landscape Irrigation certificate page (loaded Dec 1): the duplicate-control-number question is still open."
     },
     {
       "kind": "outline_reread",
@@ -3697,7 +3698,7 @@
       "examples": [],
       "found_on": "2026-12-02",
       "owner": "Programs area bot",
-      "recheck_on": "2026-12-09",
+      "recheck_on": "2026-12-31",
       "frees": {
         "n": 31,
         "what": "programs"
@@ -3710,6 +3711,7 @@
       ],
       "pillar": "Collect",
       "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
+      "recheck_note": "Rechecked 2026-12-24 (S872n, the 14:12Z firing): the row names no program, and its source (f-finder-exhausted-at-clean-cohort-s763n) gives only the count of 31 in the eight-college clean cohort of Dec 2. The census of 2026-12-24 09:29Z counts a gap of 1,124 in a universe of 20,282 and does not carry this cohort. Outcome not recorded for the 31. Next: rebuild the cohort's list from the census's not_in_catalog_round, then fold this row into it.",
       "examples_note": "no examples on file yet"
     },
     {
@@ -3833,7 +3835,7 @@
       "examples": [],
       "found_on": "2026-12-02",
       "owner": "COBI",
-      "recheck_on": "2026-12-09",
+      "recheck_on": "2026-12-31",
       "frees": {
         "n": 29,
         "what": "programs"
@@ -3846,6 +3848,7 @@
       ],
       "pillar": "Build",
       "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
+      "recheck_note": "Rechecked 2026-12-24 (S872n, the 14:12Z firing): the row names no program; its source gives only the count of 29 in the clean cohort of Dec 2. The item-1 round's page-held bucket is the same cause with its programs named: 20 of its 98 hold a live record at 14:15Z. Outcome not recorded for the 29. Next: name them from the census, then fold this row into hunt-programs-item1-page-held.",
       "examples_note": "no examples on file yet"
     },
     {
@@ -3862,7 +3865,7 @@
         "Shasta 06441 Vocational Nursing p.87"
       ],
       "found_on": "2026-12-02",
-      "recheck_on": "2026-12-09",
+      "recheck_on": "2026-12-31",
       "owner": "Programs",
       "frees": {
         "n": 29,
@@ -3875,7 +3878,8 @@
         "No source"
       ],
       "pillar": "Collect",
-      "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)"
+      "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)",
+      "recheck_note": "Rechecked 2026-12-24 (S872n, the 14:12Z firing), live read of program_requirement_records at 14:15Z: 9 of the 29 hold a live record, 20 hold none, none checked by a person. Live: American River 39663, 39666, 39668, 42153, 42154; Barstow 35770, 40024; Santiago Canyon 18790, 18791. City College of San Francisco's four stay on Sam's ruling of Dec 16 (09178 and 17952 do not load)."
     },
     {
       "area": "programs",
@@ -4308,7 +4312,7 @@
         "Moorpark 39413 UCTP Chemistry"
       ],
       "found_on": "2026-12-02",
-      "recheck_on": "2026-12-09",
+      "recheck_on": "2026-12-31",
       "owner": "Programs",
       "frees": {
         "n": 21,
@@ -4321,7 +4325,8 @@
         "No source"
       ],
       "pillar": "Collect",
-      "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)"
+      "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)",
+      "recheck_note": "Rechecked 2026-12-24 (S872n, the 14:12Z firing), live read of program_requirement_records at 14:15Z: 0 of the 21 hold a live record (Golden West 15, Orange Coast 3, Coastline 2, Moorpark 1). No page of the right college was found for any since Dec 2."
     },
     {
       "area": "exhibits",
@@ -4543,7 +4548,7 @@
         "San Bernardino Valley College (1 program)"
       ],
       "found_on": "2026-12-02",
-      "recheck_on": "2026-12-09",
+      "recheck_on": "2026-12-31",
       "owner": "Programs",
       "frees": {
         "n": 18,
@@ -4556,7 +4561,8 @@
         "No source"
       ],
       "pillar": "Collect",
-      "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)"
+      "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)",
+      "recheck_note": "Rechecked 2026-12-24 (S872n, the 14:12Z firing), live read of program_requirement_records at 14:15Z: 0 of the 18 hold a live record (Irvine Valley 11, Feather River 6, San Bernardino Valley 1). The curriQunet index and sitemap reads have placed none since Dec 2."
     },
     {
       "area": "programs",
@@ -4572,7 +4578,7 @@
       ],
       "found_on": "2026-12-02",
       "owner": "COBI",
-      "recheck_on": "2026-12-09",
+      "recheck_on": "2026-12-31",
       "frees": {
         "n": 17,
         "what": "programs"
@@ -4584,7 +4590,8 @@
         "No source"
       ],
       "pillar": "Build",
-      "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+      "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
+      "recheck_note": "Rechecked 2026-12-24 (S872n, the 14:12Z firing), live read of program_requirement_records at 14:15Z: Allan Hancock 05849 and 05863, the two named examples, each hold a live record, none checked by a person. The other 15 of the 17 are not named on the row: outcome not recorded. Not tested tonight: whether rule B still refuses those degree pages."
     },
     {
       "area": "programs",
@@ -4594,7 +4601,7 @@
       "source": "docs/reference/lanes/program-requirements-harvest.md NEXT (10) and NEXT (11) 'For a person'",
       "reason": "Named holds in lane prose with no hunt row, owner or recheck date; not covered by fixes 4a-4h (except San Jose City 22225)",
       "found_on": "2026-12-02",
-      "recheck_on": "2026-12-09",
+      "recheck_on": "2026-12-31",
       "owner": "Programs",
       "examples": [
         "San Jose City 18449",
@@ -4616,7 +4623,8 @@
       "pillar": "Collect",
       "rank": null,
       "what_is_unreachable": null,
-      "note": "no owner suggested in the Programs check"
+      "note": "no owner suggested in the Programs check",
+      "recheck_note": "Rechecked 2026-12-24 (S872n, the 14:12Z firing), live read of program_requirement_records at 14:15Z: the three example programs each hold a live record (San Jose City 18449 loaded Nov 13, San Diego City 22352 loaded Dec 3, Cabrillo 11293 loaded Oct 13; San Jose City 22225 loaded Dec 6), none checked by a person. The list of the 17 keys is in a workspace file this repo does not hold, so the other 14 are outcome not recorded. Next: name the 17 from the lane's archive, read each live, close the row or keep only the ones with no record."
     },
     {
       "area": "courses",
@@ -4686,7 +4694,7 @@
       "examples": [],
       "found_on": "2026-12-02",
       "owner": "COBI",
-      "recheck_on": "2026-12-09",
+      "recheck_on": "2026-12-31",
       "frees": {
         "n": 15,
         "what": "programs"
@@ -4699,6 +4707,7 @@
       ],
       "pillar": "Build",
       "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
+      "recheck_note": "Rechecked 2026-12-24 (S872n, the 14:12Z firing): the row names no program; its source gives only the count of 15 near misses in the clean cohort of Dec 2. Outcome not recorded. Next: name them from the census's page-not-found members for the eight colleges, read each live, and keep only the ones with no record.",
       "examples_note": "no examples on file yet"
     },
     {
@@ -5350,7 +5359,7 @@
         "Santa Ana 04264 Science"
       ],
       "found_on": "2026-12-02",
-      "recheck_on": "2026-12-09",
+      "recheck_on": "2026-12-31",
       "owner": "Programs",
       "frees": {
         "n": 11,
@@ -5363,7 +5372,8 @@
         "No source"
       ],
       "pillar": "Collect",
-      "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)"
+      "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)",
+      "recheck_note": "Rechecked 2026-12-24 (S872n, the 14:12Z firing), live read of program_requirement_records at 14:15Z: 0 of the 11 hold a live record (College of Marin 6, Pasadena City 2, Foothill 1, Santa Ana 1, Victor Valley 1)."
     },
     {
       "id": "hunt-programs-marin-capture-short-s796n",
@@ -7320,7 +7330,7 @@
       ],
       "found_on": "2026-12-02",
       "owner": "COBI",
-      "recheck_on": "2026-12-09",
+      "recheck_on": "2026-12-31",
       "frees": {
         "n": 3,
         "what": "programs"
@@ -7332,7 +7342,8 @@
         "No source"
       ],
       "pillar": "Build",
-      "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+      "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
+      "recheck_note": "Rechecked 2026-12-24 (S872n, the 14:12Z firing), live read of program_requirement_records at 14:15Z: Hartnell 08871, 31592 and 31593 each hold a live record, none checked by a person. Not tested tonight: whether rule A still refuses a heading that prints Info for Information. The row stays until a test pins that heading form."
     },
     {
       "area": "programs",
