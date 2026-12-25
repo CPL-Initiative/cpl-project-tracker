@@ -33,6 +33,13 @@ const OLD = /#(coci-lookup|exhibits\/list|commons\/(subjects|jobs|card|bar)|coll
   }
   check("(4) a bad id makes no link", J.bot({ owner_bot: { area: "Courses", id: "javascript:alert(1)" } }).href === "");
   /* One home for the rulings (step 4): the front page reads commons_jobs.js, and holds no reader of its own to drift. */
+  /* Every job reads its rulings through the one table: unsure is no ruling, so its item stays on the list. */
+  const fold = (n) => ({ college: "College " + n, course: "ART " + n, from_mid: "ARTS M100" + n, target: "ART 110", title: "Art " + n }), X = { flagged_for_review: [fold(1), fold(2)], emptied_mids: [{ mid: "ARTS M1001" }, { mid: "ARTS M1002" }] };
+  const picked = (id, rulings) => J.JOBS[id].pick({ "kb/reference/cid_pattern_folds.json": X, [J.rules.jobs[id].file]: { rulings } }).keys.join();
+  check("(2) \u2b50 a word that is no ruling keeps its item on a fold job's list, and a ruling takes it off",
+    picked("foldlook", [Object.assign({ ruling: "unsure" }, fold(1)), Object.assign({ ruling: "keep" }, fold(2))]) === "ARTS M1001" &&
+    picked("foldretire", [{ mid: "ARTS M1001", ruling: "unsure" }, { mid: "ARTS M1002", ruling: "retire" }]) === "ARTS M1001",
+    picked("foldlook", [Object.assign({ ruling: "unsure" }, fold(1))]) + " | " + picked("foldretire", [{ mid: "ARTS M1001", ruling: "unsure" }]));
   const FRONTSRC = require("fs").readFileSync(require("path").join(__dirname, "..", "commons_front.js"), "utf8"), RL = J.rules;
   check("the front page reads the rulings from the job table and keeps no reader of its own", /CPL_COMMONS_JOBS\.rules/.test(FRONTSRC) && !/function foldRulings|_CID_FOLD_LOOK::"|foldretire_rulings\.json",/.test(FRONTSRC));
   const merged = RL.merge(RL.jobs.misfile, [{ mid: "A", ruling: "move", at: "2026-12-01T00:00:00Z" }, { mid: "A", ruling: "keep", at: "2026-12-02T00:00:00Z", live: true }, { mid: "B", ruling: "unsure", at: "2026-12-02T00:00:00Z" }]);

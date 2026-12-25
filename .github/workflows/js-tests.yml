@@ -657,6 +657,11 @@ jobs:
       - name: Discipline in doubt (kb/_ccr_seed_recheck_dryrun.py --doubt)
         if: matrix.shard == 5
         run: python3 tests/ccr_doubt_test.py
+      # The next re-mint's rulings on misfiled courses, live and filed read as one list (College Collections step 4b,
+      # 2026-12-25): the newest stands, a person outranks a bot, a split keeps its parts, no email is filed. Pure stdlib.
+      - name: Misfiled course rulings (kb/misfile_rulings.py)
+        if: matrix.shard == 5
+        run: python3 tests/misfile_rulings_test.py
       # The last step before a push checks every status file (Sam, 2026-11-24, after S718 lost two CI rounds to two
       # that scripts/check_generated.sh never ran): each kb/status/*.json is named there or listed with its reason in
       # the test's NOT_CHECKED, and a new one fails here until it picks one. Pure stdlib.

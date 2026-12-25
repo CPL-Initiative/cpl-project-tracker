@@ -63,7 +63,7 @@ const BOT = "443424f4-5f22-4634-ab4f-f050d97d910b";
 const PROMPT = "COBI Courses bot, lightning round: job 1 of 3 (misfile) on CPL Commons (Curate).\nJob: Job misfile\nMetric: 5 things\nStart with: BIOL M1001.\nHolds: Nothing moves before the next re-mint.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/seedless\nGo one item at a time.";
 const JOBFIX = Object.assign({}, FIX, { items: [job("misfile", "courses", "Curate", "sam", { prompt: PROMPT, list_n: 1, owner_bot: { area: "Courses", id: BOT } }),
   job("hunts", "colleges", "Collect", "sam", { prompt: PROMPT, list_n: 2, owner_bot: { area: "Courses", id: BOT } }), job("doubt", "courses", "Curate", "sam", { prompt: PROMPT, list_n: 3, owner_bot: { area: "Courses", id: "not-a-bot" } })] });
-const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001" }, { mid: "BIOL M1002" }, { mid: "BIOL M9999" }] }, "kb/reference/misfile_rulings.json": { rulings: [{ mid: "BIOL M1002" }] },
+const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001" }, { mid: "BIOL M1002" }, { mid: "BIOL M9999" }] }, "kb/reference/misfile_rulings.json": { rulings: [{ mid: "BIOL M1002", ruling: "keep" }] },
   "kb/status/collect_hunts.json": { rows: Array.from({ length: 12 }, (_, i) => ({ id: "h" + i, college: "College " + i, source: "Catalog", reason: "refused" })) },
   "unified_courses_index.js": "window.UC=" + JSON.stringify([["BIOL M1001", "Cell Biology", "BIOL", "Course"], ["BIOL M1002", "Genetics", "BIOL", "Course"], ["CHEM M1001", "Chemistry", "CHEM", "Course"]]) + ";" };
 
@@ -87,7 +87,9 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   const codes = () => j.$$(".ccol-table tbody tr").map((r) => (/[A-Z]+ M\d{4}/.exec(txt(r)) || [])[0]).join();
   check("(J) ⭐ the job's address filters the list to what is still open", codes() === "BIOL M1001" && j.L.opened().job === "misfile", codes());
   check("(J) ⭐ the line says the job, the count and what the list does not carry", /^Filtered to job 1, Job misfile: 1 row, the courses with no ruling yet\. 1 more is not on this list now\. Clear the job filter$/.test(txt(j.$("#ccol-job-line"))), txt(j.$("#ccol-job-line")));
-  check("(J) the job is beside its rows, in words from its own prompt", txt(j.$("#ccol-desk-h")) === "Work it here" && /Start with: BIOL M1001\./.test(txt(j.$("#ccol-ai"))) && /What holds: Nothing moves before the next re-mint\./.test(txt(j.$("#ccol-ai"))), txt(j.$("#ccol-ai")));
+  const W = txt(j.$("#ccol-ai"));
+  check("(J) ⭐ the job is beside its rows: its round first, then its own words, and the line that names a first item is left to the round", txt(j.$("#ccol-desk-h")) === "Work it here" && !!j.$("#ccol-round") &&
+    /About this job.*What holds: Nothing moves before the next re-mint\./.test(W) && !/Start with:/.test(W), W);
   check("(J) no way back is offered while the job is in view", !j.$("#ccol-job-show"));
   j.click(".ccol-table tbody .ccol-item-btn");
   check("(J) ⭐ a row's Details take the job's place, the filter stays, and the job is one press away", !j.$("#ccol-desk") && codes() === "BIOL M1001" && !!j.$("#ccol-job-show"));
@@ -97,6 +99,7 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   check("(J) Clear the job filter shows the whole list and drops the job from the address", j.$$(".ccol-table tbody tr").length === 3 && !j.$("#ccol-job-line") && j.L.address() === "commons/lists/courses", at() + " " + j.L.address());
   await j.go("course_slos/job/hunts");
   check("(J) ⭐ a job its list cannot show says so and lists its items in the desk", /This list cannot show its items as rows/.test(txt(j.$("#ccol-job-line"))) && j.$$("#ccol-ai-items li").length === 10 && /Showing 10 of 12\./.test(txt(j.$("#ccol-ai"))), txt(j.$("#ccol-job-line")));
+  check("(J) a job with no round still says where to start", /Start with: /.test(txt(j.$("#ccol-ai"))) && !j.$("#ccol-round"), txt(j.$("#ccol-ai")));
   j.click("#ccol-ai-all"); check("(J) and shows them all", j.$$("#ccol-ai-items li").length === 12);
   await j.go("courses/job/doubt");
   check("(J) ⭐ a file that fails says so and never reads as no items", /could not be read, so the whole list shows/.test(txt(j.$("#ccol-job-line"))) && j.$$(".ccol-table tbody tr").length === 3 && /could not be read\. Reload/.test(txt(j.$("#ccol-ai"))), txt(j.$("#ccol-job-line")));

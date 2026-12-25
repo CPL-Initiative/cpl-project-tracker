@@ -81,7 +81,8 @@
     return jobTable().read(id, getJSON).then(function (r) {
       var by = null;
       if (r.keys) { by = {}; r.keys.forEach(function (k) { by[k] = true; }); }
-      state.jobRead[id] = { by: by, n: r.keys ? r.keys.length : 0, items: r.items, words: r.words, failed: !!r.failed };
+      state.jobRead[id] = { by: by, n: r.keys ? r.keys.length : 0, items: r.items, words: r.words, failed: !!r.failed, round: r.round, D: r.D, offline: r.offline };
+      if (state.round && state.round.job === id) state.round = null;
       if (state.host && state.job === id) paint();
     });
   }
@@ -304,6 +305,7 @@
     queueFilter: "all",
     job: "",       /* the Priority List job this list is filtered to: #commons/lists/<list>/job/<id> */
     jobRead: {},   /* job -> its items, read from the files commons_jobs.js names */
+    round: null,   /* the job round in hand: its items, where it stands, and what this visit saved */
     wrap: false,
     sortCol: null,
     sortDir: 1,
@@ -2159,6 +2161,10 @@
       ".ccol-prompt:empty{display:none;}",
       ".ccol-round{border:1px solid var(--cmn-line);border-radius:8px;padding:8px 10px;margin:0 0 8px;}",
       ".ccol-round:focus-visible{outline:2px solid var(--seal-blue);outline-offset:2px;}",
+      "#ccol-round{margin:8px 0 14px;line-height:1.45;}#ccol-round p{margin:0 0 6px;}.ccol-round-of{margin:0 0 8px;padding-left:18px;}",
+      ".ccol-round-read{display:flex;align-items:center;gap:10px;margin:0 0 6px;}.ccol-round-read>:first-child{flex:0 0 auto;}.ccol-round-read>:last-child{min-width:0;}",
+      ".ccol .ccol-next[disabled]{background:var(--cmn-head-bg);border-color:var(--cmn-line);color:var(--cmn-muted);cursor:default;}",
+      "#ccol-round .ccol-next{height:auto;text-align:left;}.ccol-round-form{margin:8px 0 0;}.ccol-round-form .ccol-ai-pick{display:block;margin:0 0 8px;}.ccol-round-form .ccol-find{box-sizing:border-box;width:100%;max-width:none;}",
       ".ccol-card{border:1px solid var(--cmn-line);border-radius:8px;padding:8px 10px;margin:0 0 8px;}",
       /* AI Assist leads each Curate card as a filled Chancellor's Office blue button (Sam, 2026-12-22: he could not
          find the underlined word at the card's foot). White on --seal-blue is 12.9:1; the border takes
@@ -2198,7 +2204,7 @@
       "@media (max-width:900px){.ccol-phase{padding:10px 12px;}.ccol-phase-part{flex:1 1 100%;}.ccol-phase-table{min-width:760px;}}",
       ".ccol-phase-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px 32px;margin-top:14px;}.ccol-phase-fig{margin:0;min-width:0;}.ccol-phase-fig figcaption{font-weight:700;color:var(--seal-blue-text);}",
       ".ccol-phase-fig p.ccol-phase-scale,.ccol-phase-fig p.ccol-phase-days,.ccol-phase-fig p.ccol-phase-say{margin:2px 0 4px;color:var(--cmn-ink-2);}.ccol-phase-days{display:flex;justify-content:space-between;}",
-      ".ccol-phase-plot{display:block;width:100%;height:96px;overflow:visible;}.ccol-phase-plot *{vector-effect:non-scaling-stroke;fill:none;}.ccol-phase-line{stroke:var(--seal-blue-text);stroke-width:2;stroke-linejoin:round;}",
+      ".ccol-phase-plot{display:block;width:100%;height:96px;overflow:visible;}.ccol-phase-plot *{vector-effect:non-scaling-stroke;fill:none;}.ccol-phase-line{stroke:var(--seal-blue-text);stroke-linecap:round;stroke-width:2;stroke-linejoin:round;}",
       ".ccol-phase-base{stroke:var(--cmn-line);stroke-width:1;}.ccol-phase-need{stroke:var(--cmn-ink-2);stroke-width:1.5;stroke-dasharray:6 4;}.ccol-phase-hair{stroke:var(--cmn-ink-2);stroke-width:1;}",
       ".ccol-phase-fold{margin-top:6px;}.ccol-phase-fold summary{cursor:pointer;color:var(--seal-blue-text);min-height:24px;}.ccol-phase-daily{max-width:560px;min-width:0;}",
       "@media (max-width:560px){.ccol-phase-row{gap:2px 12px;}.ccol-phase-long{display:none;}.ccol-phase-short{display:inline;min-width:16.5em;}}",
@@ -2725,7 +2731,7 @@
     var svg = mark("svg", "ccol-phase-plot", { viewBox: "0 0 " + W + " " + H, preserveAspectRatio: "none", "aria-hidden": "true" }), path = "", pen = false;
     svg.appendChild(mark("line", "ccol-phase-base", { x1: 0, x2: W, y1: H, y2: H }));
     if (typeof need === "number") svg.appendChild(mark("line", "ccol-phase-need", { x1: 0, x2: W, y1: y(need), y2: y(need) }));
-    D.forEach(function (d, i) { if (typeof d.n !== "number" || d.change) { pen = false; return; } path += (pen ? "L" : "M") + x(i).toFixed(1) + " " + y(d.n).toFixed(1); pen = true; });
+    D.forEach(function (d, i) { if (typeof d.n !== "number" || d.change) { pen = false; return; } path += (pen ? "L" : "M") + x(i).toFixed(1) + " " + y(d.n).toFixed(1) + (pen ? "" : "h0"); pen = true; });
     svg.appendChild(mark("path", "ccol-phase-line", { d: path }));
     var hair = mark("line", "ccol-phase-hair", { y1: 0, y2: H });
     svg.appendChild(hair);
@@ -2776,7 +2782,7 @@
         }))])]),
       phaseCharts(P),
       el("p", { text: "Collect. " + ((P.notes || {}).collect || "TBA") }), el("p", { text: "Curate. " + ((P.notes || {}).curate || "TBA") + " The four lists are exhibit titles, common courses, credit recommendations and common subjects." }),
-      el("p", { class: "ccol-phase-asof", text: "Each date is estimated from the last 14 days, and it can move. Collect was counted on " + stamp(P.census_at) + ", Curate on " + phaseDay(P.curate_day) + "." })]);
+      el("p", { class: "ccol-phase-asof", text: "Each date is estimated from the last 14 days, and it can move. Collect was counted on " + (P.census_at ? stamp(P.census_at) : phaseDay(P.collect_day)) + ", Curate on " + phaseDay(P.curate_day) + "." })]);
   }
   function deskHead(tab) {
     var L = layout();
@@ -2872,6 +2878,182 @@
     if (state.desk !== "assist") return "Arrange lists";
     return A.view === "prompt" && it ? "Prompt " + jobTable().bot(it).area + " bot" : A.view ? "Work it here" : "What needs attention next";
   }
+  /* ── The job round (step 4b): one item of the job beside its list, ten to a batch, the most confident first. The answers, their
+     words and the saved row are the job's own (commons_jobs.js rounds); saving, holding and taking back are commons_save.js. Nothing
+     saves without a press, and each press reads the latest rulings first, so a ruling someone saved meanwhile always stands. ── */
+  function roundOf(id) { var J = jobTable(); return J && J.rounds && J.rounds[id] || null; }
+  function startRound(id) {
+    var K = roundOf(id), r = state.jobRead[id], st = state.round = { job: id, K: K, D: r.D, items: r.round.slice(), held: [], skipped: [], names: {}, i: 0, from: 0, end: 0, log: [], msg: "", edit: null, busy: false, loading: true };
+    /* The holds and the common subjects are read beside the items. Without the holds a held course only shows again. */
+    function safe(p, miss) { return p.then(function (v) { return v; }, function () { return miss; }); }
+    Promise.all([safe(loadSaver().then(function () { return readCuration(K.hold, ["list_hold"]); }), []), safe(getJSON("kb/discipline_canonical_subj4.json"), {})]).then(function (got) {
+      var by = {};
+      got[0].forEach(function (x) { if (String(x.value || "") !== "") by[x.course_id] = holdNote(x.value); });
+      Object.keys(got[1].disciplines || {}).sort().forEach(function (n) { var c = got[1].disciplines[n].canonical_subj4; st.names[n] = (c ? c + " " : "") + n; });
+      st.items = st.items.filter(function (x) { x.held = by[K.hold + x.key] || ""; if (x.held) st.held.push(x); return !x.held; });
+      st.end = Math.min(10, st.items.length); st.loading = false;
+      if (state.round === st && state.host) paint();
+    });
+    return st;
+  }
+  function roundSaid(st, x, ans) { return st.K.said(x, ans, function (n) { return st.names[n] || n; }); }
+  /* A ruled item leaves the list beside the round, and Undo brings it back. */
+  function roundRow(st, key, open) {
+    var r = state.jobRead[st.job];
+    if (!r || !r.by || !!r.by[key] === open) return;
+    if (open) r.by[key] = true; else delete r.by[key];
+    r.n += open ? 1 : -1;
+  }
+  function roundOn(st, entry, said) { st.log.push(entry); st.i++; st.edit = null; st.msg = said; }
+  function roundSend(st, go) {
+    st.busy = true; st.msg = "Saving…"; repaint("#ccol-round");
+    return go().then(function () { st.busy = false; repaint("#ccol-round"); }, function () {
+      st.busy = false; st.msg = "Not saved. The page could not reach COBI’s records just now. Try again."; repaint("#ccol-round");
+    });
+  }
+  function roundSave(ans) {
+    var st = state.round, K = st.K, x = st.items[st.i], R = jobTable().rules, lack = K.lacks(x, ans);
+    if (lack) { st.msg = lack; repaint("#ccol-round"); return Promise.resolve(); }
+    return roundSend(st, function () {
+      return R.live(K.rule, st.D).then(function (D) {
+        var was = D.by[x.key];
+        st.D = D;
+        if (R.ruled(K.rule, D, x.key)) { roundRow(st, x.key, false); roundOn(st, { i: st.i, seen: true }, "Not saved: someone ruled on " + x.key + " after this page opened (" + roundSaid(st, x, was) + "). That ruling stands."); return; }
+        var row = K.row(x, ans, was || null, Date.now()), rows = [row];
+        if (x.held) rows.push({ course_id: K.hold + x.key, field: "list_hold", value: "" });
+        return saver().put(rows).then(function (res) {
+          if (!res.ok) { st.msg = refusalText(res); return; }
+          roundRow(st, x.key, false);
+          roundOn(st, { i: st.i, item: x, row: row }, "Saved: " + x.key + ", " + roundSaid(st, x, ans) + ". It waits for the next re-mint.");
+        });
+      });
+    });
+  }
+  function roundHold() {
+    var st = state.round, x = st.items[st.i], note = typeof window.prompt === "function" ? window.prompt("Why hold it? (optional)", "") : "";
+    if (note === null) return Promise.resolve();
+    var row = saver().holdRow(st.K.hold + x.key, note || "held");
+    return roundSend(st, function () {
+      return saver().put([row]).then(function (res) {
+        if (!res.ok) { st.msg = refusalText(res); return; }
+        st.held.push(x); roundOn(st, { i: st.i, item: x, row: row, hold: x.held || "" }, "On hold: " + x.key + "."); x.held = note || "held";
+      });
+    });
+  }
+  function roundSkip() { var st = state.round, x = st.items[st.i]; st.skipped.push(x); roundOn(st, { i: st.i, item: x, skip: true }, ""); repaint("#ccol-round"); }
+  /* Undo takes back this person's own last save, or steps back from a skip. A hold that the save cleared is filed again. */
+  function roundUndo() {
+    var st = state.round, e = st.log[st.log.length - 1], x = e && e.item;
+    if (!e) return Promise.resolve();
+    function back(said) { st.log.pop(); st.i = e.i; st.from = Math.min(st.from, e.i); st.msg = said; }
+    if (e.skip || e.seen) { if (e.skip) st.skipped.pop(); back(""); repaint("#ccol-round"); return Promise.resolve(); }
+    return roundSend(st, function () {
+      return saver().take([{ course_id: e.row.course_id, field: e.row.field }]).then(function (res) {
+        if (!res.ok || !res.taken) { st.msg = res.ok ? refusalText({ reason: "nothing_of_yours" }) : refusalText(res); return; }
+        if (e.hold != null) { st.held.pop(); x.held = e.hold; } else roundRow(st, x.key, true);
+        back("Undone. Your save was taken back.");
+        if (x.held) return saver().put([saver().holdRow(st.K.hold + x.key, x.held)]);
+      });
+    });
+  }
+  function roundAgain(list) { var st = state.round; st.items = list; st.i = st.from = 0; st.end = Math.min(10, list.length); st.log = []; st.msg = ""; repaint("#ccol-round"); }
+  /* The next job that needs a person, in the Priority List's order; after the last one, the first. */
+  function nextJob(it) {
+    var L = ((PRIO.data || {}).items || []).filter(function (x) { return x.list === "sam" && jobTable().address(x.id); }), at = L.map(function (x) { return x.id; }).indexOf(it.id), n = L[at + 1] || L[0];
+    return n && n.id !== it.id ? el("a", { class: "ccol-ai-go ccol-next", id: "ccol-round-job", href: jobTable().address(n.id), text: "Next job", "aria-label": "Next job: " + n.name }) : null;
+  }
+  /* A read as an answer. A split needs a subject for each course, so it opens the form instead of saving. */
+  function roundEdit(st, x, ans) {
+    var to = ans.to || [];
+    st.edit = { ruling: ans.ruling, to: to.slice(0, 1), secondary: [], words: "", of: x.courses.map(function () { return ans.ruling === "split" ? "" : to[0] || x.now; }), keeps: ans.ruling === "split" ? to[0] : "", hint: ans.ruling === "split" ? to : [] };
+    st.msg = ""; repaint("#ccol-round-answer");
+  }
+  /* The form's answer in the shape the job saves; a split's subjects run in the order of its courses, the one that keeps the number first. */
+  function roundAnswer(st, x) {
+    var E = st.edit, ans = { ruling: E.ruling, to: E.to.filter(Boolean), secondary: E.ruling === "move" ? E.secondary.filter(Boolean) : [], words: E.words.trim() };
+    if (E.ruling === "split") {
+      var subs = E.of.filter(function (n, i, all) { return n && all.indexOf(n) === i; }), keeps = subs.indexOf(E.keeps) >= 0 ? E.keeps : subs[0];
+      ans.to = subs.filter(function (n) { return n === keeps; }).concat(subs.filter(function (n) { return n !== keeps; }));
+      ans.parts = ans.to.map(function (n) { return { subject: n, keeps_number: n === keeps, courses: x.courses.filter(function (c, i) { return E.of[i] === n; }).map(function (c) { return c.college + " " + c.code; }) }; });
+    }
+    return ans;
+  }
+  function roundForm(st, x, press) {
+    var E = st.edit, box = el("div", { class: "ccol-round-form", role: "group", "aria-label": "Your answer" }), subjects = [["", "Choose a common subject"]].concat(Object.keys(st.names).map(function (n) { return [n, st.names[n]]; }));
+    function pick(id, label, opts, val, on) {
+      var s = el("select", { id: id, "aria-label": label });
+      opts.forEach(function (o) { s.appendChild(el("option", { value: o[0], text: o[1] })); });
+      s.value = val || "";
+      s.addEventListener("change", function () { on(s.value); st.msg = ""; repaint("#" + id); });
+      box.appendChild(el("label", { class: "ccol-ai-pick" }, [el("span", { text: label }), s]));
+    }
+    pick("ccol-round-answer", "Your answer", [["move", "Move it"], ["crosslist", "Keep it, and also list it under another subject"], ["split", "Split it"], ["keep", "Keep it where it is"]], E.ruling, function (v) { E.ruling = v; });
+    if (E.ruling === "move") {
+      pick("ccol-round-to", "Move it to", subjects, E.to[0], function (v) { E.to = [v]; });
+      pick("ccol-round-also", "Also list it under (optional)", [["", "No second subject"]].concat(subjects.slice(1)), E.secondary[0], function (v) { E.secondary = [v]; });
+    }
+    if (E.ruling === "crosslist") pick("ccol-round-to", "Also list it under", subjects, E.to[0], function (v) { E.to = [v]; });
+    if (E.ruling === "split") {
+      if (E.hint.length) box.appendChild(el("p", { class: "ccol-src", text: "Suggested subjects: " + E.hint.map(function (n) { return st.names[n] || n; }).join(", ") + "." }));
+      x.courses.forEach(function (c, i) { pick("ccol-round-of-" + i, c.college + " " + c.code + ", " + c.title, subjects, E.of[i], function (v) { E.of[i] = v; }); });
+      var ans = roundAnswer(st, x);
+      if (ans.to.length > 1) pick("ccol-round-keeps", "The subject that keeps the number " + x.key, ans.to.map(function (n) { return [n, st.names[n] || n]; }), ans.to[0], function (v) { E.keeps = v; });
+    }
+    var why = el("input", { class: "ccol-find", id: "ccol-round-why", value: E.words });
+    why.addEventListener("input", function () { E.words = why.value; });
+    box.appendChild(el("label", { class: "ccol-ai-pick" }, [el("span", { text: "Why (optional)" }), why]));
+    var now = roundAnswer(st, x), lack = st.K.lacks(x, now) || (E.ruling === "split" && E.of.some(function (n) { return !n; }) ? "Give every course a subject." : "");
+    box.appendChild(el("div", { class: "ccol-ai-acts" }, [press(lack ? "Save" : "Save: " + roundSaid(st, x, now), "a", function () { if (lack) { st.msg = lack; repaint("#ccol-round-answer"); } else roundSave(now); }, true),
+      press("Cancel", "", function () { st.edit = null; st.msg = ""; repaint("#ccol-round"); })]));
+    return box;
+  }
+  function roundView(it) {
+    var st = state.round && state.round.job === it.id ? state.round : startRound(it.id), K = st.K, box = el("section", { class: "ccol-round", id: "ccol-round", tabindex: "0", "aria-label": "Lightning round" });
+    function say(text, cls) { if (text) box.appendChild(el("p", { class: cls || "ccol-src", role: "status", text: text })); }
+    if (st.loading) { say("Reading the items and the latest rulings…"); return box; }
+    var S = saver(), can = !!S && S.standing() === "signed_in", x = st.i < st.end ? st.items[st.i] : null, left = st.items.length - st.i;
+    /* save: true for a press that writes, so it waits for a signed-in reviewer. */
+    function press(text, key, go, save, main) {
+      var b = el("button", { type: "button", class: main ? "ccol-next" : "ccol-word", text: text, "aria-keyshortcuts": key || null, disabled: st.busy || (save && !can) ? "" : null });
+      b.addEventListener("click", go);
+      return b;
+    }
+    var undo = st.log.length ? press("Undo", "u", roundUndo) : null;
+    say(st.msg);
+    if (!x) {
+      var did = st.log.filter(function (e) { return e.i >= st.from; }), n = function (f) { return fmt(did.filter(f).length); };
+      if (did.length) box.appendChild(el("p", { text: "This batch: " + n(function (e) { return e.row && e.hold == null; }) + " saved, " + n(function (e) { return e.hold != null; }) + " on hold, " + n(function (e) { return e.skip; }) + " skipped." }));
+      if (!left) box.appendChild(el("p", { text: st.skipped.length || st.held.length ? "No other " + K.noun + " is waiting." : "Every " + K.noun + " in this job has a ruling." }));
+      box.appendChild(el("div", { class: "ccol-ai-acts" }, [left ? press("Next " + Math.min(10, left), "", function () { st.from = st.i; st.end = Math.min(st.i + 10, st.items.length); st.msg = ""; repaint("#ccol-round"); }, false, true) : nextJob(it),
+        !left && st.skipped.length ? press("Go through the skipped (" + fmt(st.skipped.length) + ")", "", function () { var L = st.skipped; st.skipped = []; roundAgain(L); }) : null,
+        !left && st.held.length ? press("Go through those on hold (" + fmt(st.held.length) + ")", "", function () { var L = st.held; st.held = []; roundAgain(L); }) : null, undo]));
+    } else {
+      box.appendChild(el("p", { class: "ccol-src", text: "Item " + fmt(st.i - st.from + 1) + " of " + fmt(st.end - st.from) + " in this batch. " + fmt(left) + (left === 1 ? " " + K.noun + " waits." : " " + K.noun + "s wait.") + (st.held.length ? " " + fmt(st.held.length) + " on hold." : "") }));
+      box.appendChild(el("div", { class: "ccol-ai-name", text: x.key + " " + x.title }));
+      box.appendChild(el("p", { text: "Common subject now: " + (st.names[x.now] || x.now) + "." + (x.held ? " On hold: " + x.held + "." : "") }));
+      box.appendChild(el("ul", { class: "ccol-round-of", "aria-label": "Its local courses" }, x.courses.map(function (c) { return el("li", { text: c.college + " " + c.code + ", " + c.title + (c.department ? " (local department: " + c.department + ")" : "") }); })));
+      if (x.reads.length > 1) box.appendChild(el("p", { text: "Two reads of it disagree. The more confident is first." }));
+      x.reads.forEach(function (r) { var w = roundSaid(st, x, r); box.appendChild(el("div", { class: "ccol-round-read" }, [bar100(r.conf, w), el("span", { text: w.charAt(0).toUpperCase() + w.slice(1) + "." + (r.why ? " " + r.why + "." : "") })])); });
+      if (st.edit) box.appendChild(roundForm(st, x, function (t, k, go, main) { return press(t, k, go, !!main, !!main); }));
+      else {
+        var acts = x.reads.map(function (r, i) {
+          return r.ruling === "split" ? press("Split it", i ? "" : "a", function () { roundEdit(st, x, r); }, true, !i) : press("Save: " + roundSaid(st, x, r), i ? "" : "a", function () { roundSave(r); }, true, !i);
+        });
+        box.appendChild(el("div", { class: "ccol-ai-acts" }, acts));
+        box.appendChild(el("div", { class: "ccol-ai-acts" }, [press("Change", "c", function () { roundEdit(st, x, x.reads[0]); }, true), press("Skip", "s", roundSkip), press("Hold", "h", roundHold, true), undo]));
+        box.appendChild(el("p", { class: "ccol-src", text: "Keys: a takes the first answer, c Change, s Skip, h Hold, u Undo. A save moves nothing until the next re-mint." }));
+      }
+      if (state.jobRead[it.id].offline) say("The latest rulings could not be read, so a " + K.noun + " someone already ruled on may show here. Each save reads them again first.");
+      if (!S) say("Saving is not available on this page right now. Reload it to try again.", "ccol-err");
+      else if (!can) box.appendChild(signInBlock());
+    }
+    box.addEventListener("keydown", function (ev) {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey || (ev.target && /^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName))) return;
+      var k = String(ev.key || "").toLowerCase(), b = /^[acshu]$/.test(k) && box.querySelector('[aria-keyshortcuts="' + k + '"]:not([disabled])');
+      if (b) { ev.preventDefault(); b.click(); }
+    });
+    return box;
+  }
   /* The desk's other two states: one job, worked here, and the prompt for its bot (the mock Sam approved, 2026-12-25). */
   function jobDesk() {
     var A = state.ai, J = jobTable(), it = jobOf(A.job), box = el("div", { id: "ccol-ai", "data-view": A.view, "data-job": A.job });
@@ -2894,10 +3076,15 @@
       if (A.said) box.appendChild(el("p", { class: "ccol-src", role: "status", text: A.said }));
       return box;
     }
+    if (roundOf(it.id) && !(r && r.failed)) {
+      box.appendChild(r && r.round ? roundView(it) : el("p", { class: "ccol-src", role: "status", text: "Reading the items and the latest rulings…" }));
+      box.appendChild(el("div", { class: "ccol-ai-name", text: "About this job" }));
+    }
     box.appendChild(metricNode({ metric: it.metric, lines: it.metric_lines }) || el("span"));
     if (whyOf(it)) box.appendChild(el("div", { text: whyOf(it) }));
     [["Start with", "Start with"], ["Next need", "Next"], ["I can rule on", "What a person can rule on"], ["Holds", "What holds"]].forEach(function (k) {
-      var w = J.said(it, k[0]); if (w) box.appendChild(el("p", { class: "ccol-ai-said" }, [el("strong", { text: k[1] + ": " }), w]));
+      /* The round itself starts with its first item, so the line that names one is left to the jobs without a round. */
+      var w = k[0] === "Start with" && roundOf(it.id) ? "" : J.said(it, k[0]); if (w) box.appendChild(el("p", { class: "ccol-ai-said" }, [el("strong", { text: k[1] + ": " }), w]));
     });
     if (r && r.failed) box.appendChild(el("p", { class: "ccol-err", role: "status", text: "The items of this job could not be read. Reload the page to try again." }));
     if (r && r.items.length) {
@@ -3769,7 +3956,7 @@
   function bar100(score, about) {
     var C = window.CPL_COMMONS;
     if (C && typeof C.confBar === "function") { try { var n = C.confBar(score / 100, about || "Match with the item you started from"); if (n && n.nodeType) return n; } catch (e) { /* fall back to the number */ } }
-    return el("span", { class: "ccol-cap", text: "Match " + score + " of 100" });
+    return el("span", { class: "ccol-cap", text: (about ? "Confidence " : "Match ") + score + " of 100" });
   }
   /* P0.4c: a tab with no save adapter gets the group and Copy prompt; nothing in it saves from the page. */
   function assistReadOnly(tab, body) {

@@ -54,7 +54,7 @@ items in the desk with the prompt. A job in `priority_items.json` with no descri
 
 | Job | List | Items from | Answers | Saves to |
 |---|---|---|---|---|
-| `confirm` | Courses | the automatic check's tags, grouped by common subject | confirm for its courses, set another | `_SUBJ_DISC::` `subject_discipline_confirm` |
+| `confirm` | Courses | the automatic check's tags, grouped by common subject | confirm for its first-batch courses, or for all of them | one row a course, as the Courses list saves today (below) |
 | `doubt` | Courses | `kb/ccr_doubt.json` | move, also list, keep | the Courses list's own two rows, unchanged |
 | `misfile` | Courses | `kb/reference/misfile_held.json` | move, also list, split, keep | section 3 |
 | `foldlook` | Courses | `kb/reference/cid_pattern_folds.json`, flagged | fold, keep | `_CID_FOLD_LOOK::` `cid_pattern_fold_look` |
@@ -65,6 +65,12 @@ items in the desk with the prompt. A job in `priority_items.json` with no descri
 | `stuck`, `terms`, `hunts`, `cor` | Course SLOs | the Collect model (`commons_data.js`) | none | shown and prompted; the hand-over stays in the Collect bar |
 | `topfix`, `programs`, `catalogdata` | Programs | the Collect model and Program Requirements | none | shown and prompted |
 | `signin` | Connections | `kb/status/cdc_integrations.json` | none | shown and prompted |
+
+**The brief's save place for `confirm` is a different ruling, so step 5 does not use it (found in step 4b).** Item 14 names `_SUBJ_DISC::`
+`subject_discipline_confirm`. That row files a local subject code under a common subject at every college (`commons_subjects.js`,
+`kb/_sync_subject_decisions.py`). The Courses list's own confirm (`confSave` in `coci_lookup.js`; Sam, 2026-12-16) writes one row for each course under
+its M-ID: field `discipline` for the first batch, full credit, or `discipline_bulk_confirm` for all of a subject's courses, 0.75 credit. It inserts only,
+so a course that holds a saved row keeps it, and Undo deletes the rows that press added. The round saves the same rows.
 
 ## 3. Where a misfile ruling saves (the question for COBIx)
 
@@ -79,6 +85,9 @@ items in the desk with the prompt. A job in `priority_items.json` with no descri
 - **One gap to close with it.** I found no re-mint script that reads the rulings: `misfile_rulings.json` is named only by its builder's note, the front
   page, the Priority List build and tests. A small reader, `kb/misfile_rulings.py`, merges the file and the live rows (the newest wins, a person
   outranks a bot) and becomes the one source for the next re-mint's dry run.
+- **Built in step 4b.** A course's two reads both show, each with its confidence, the surer first and filled in as the default. A split asks which
+  course goes where, so its row carries `parts`. A hold is a `list_hold` row under `_CCR_LIST::<M-ID>`: the course leaves the batch, is counted, and
+  comes back at the end. `kb/misfile_rulings.py` lays the live rows over the file.
 
 The other choice is a new field, `misfile_ruling`. It reads more plainly, and it gives one course two places to be ruled on, which is what the
 present design avoids.
