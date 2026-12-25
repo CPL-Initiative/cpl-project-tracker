@@ -2210,6 +2210,7 @@
       ".ccol-phase+.ccol-frame .ccol-tabs{border-top-left-radius:0;border-top-right-radius:0;}",
       ".ccol-phase-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;}.ccol-phase-row strong{color:var(--seal-blue-text);}",
       ".ccol-phase-part{display:flex;flex:1 1 360px;align-items:center;gap:4px 12px;min-width:min-content;}.ccol-phase-w{white-space:nowrap;}.ccol-phase-short{display:none;}",
+      "@media (max-width:480px){.ccol-phase-part{flex-wrap:wrap;min-width:0;}}",
       ".ccol-phase-bar{display:flex;gap:2px;flex:1 1 90px;min-width:60px;height:6px;border-radius:3px;overflow:hidden;background:var(--cmn-line);}",
       ".ccol-phase-bar i{display:block;height:6px;}.ccol-phase-before{background:var(--seal-blue-text);}.ccol-phase-late{background:color-mix(in srgb,var(--seal-blue-text) 55%,var(--cmn-surface));}",
       ".ccol-phase-details{margin-top:10px;padding-top:10px;border-top:1px solid var(--cmn-line);}.ccol-phase-details p{margin:8px 0 0;}.ccol-phase-asof{color:var(--cmn-ink-2);}",
