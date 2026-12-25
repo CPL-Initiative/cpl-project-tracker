@@ -69,7 +69,7 @@
   var D = null, ROWS = [], BYCODE = {}, FAMS = {}, SUB4 = {}, IDF = {}, IDF_N = 1, POSTINGS = {};
   var TOPCIP = {}, BOILER = {}, CIP_TOPS = {}, OLDTOPCIP = {};
   var GOFORWARD = { "CTE": 1, "Both": 1, "Non-CTE": 1, "Noncredit": 1 };
-  var st = { q: "", cat: "all", fam: "", fam4: "", fam6: "", xfer: false, showRetired: false, limit: PAGE, open: {}, college: null, mode: "review", scope: "courses", progCollege: null, progQ: "", progFlagOnly: false, progOpen: {},
+  var st = { q: "", cat: "all", fam: "", fam4: "", fam6: "", xfer: false, showRetired: false, limit: PAGE, open: {}, college: null, mode: "review", scope: "courses", progCollege: null, progQ: "", progFlagOnly: false, progNcOnly: false, progOpen: {},
              progTitles: [], progAwards: [], progSectors: [] };
   var SCOPE_KEY = "cipx_scope";
   var PROGRAMS = null, PROGRAMS_LOADING = false;   // window.CPL_COCI_PROGRAMS (lazy — Programs scope only)
@@ -1510,6 +1510,23 @@
     if (typeof window !== "undefined" && window.CPL_TABS && window.CPL_TABS.loadScript) window.CPL_TABS.loadScript("coci_programs_data.js", "CPL_COCI_PROGRAMS", done);
     else PROGRAMS_LOADING = false;
   }
+  // The noncredit category picker (nc_cip_picker.js). A noncredit program's code follows from its category, which its
+  // TOP cannot decide (docs/noncredit_cip_category_scope.md), so once the picker is loaded it takes the place of the
+  // TOP flag and the TOP option list on those rows. If it does not load, the rows stay as they were.
+  var NC_ASKED = false;
+  function loadNcPicker() {
+    if (NC_ASKED || typeof window === "undefined") return;
+    NC_ASKED = true;
+    var done = function () {
+      if (window.CPL_NC_CIP) window.CPL_NC_CIP.ready(function (ok) { if (ok && st.scope === "programs" && st.mode === "review") rebuildShell(); });
+    };
+    if (window.CPL_NC_CIP) { if (!window.CPL_NC_CIP.isReady()) done(); }
+    else if (window.CPL_TABS && window.CPL_TABS.loadScript) window.CPL_TABS.loadScript("nc_cip_picker.js", "CPL_NC_CIP", done);
+  }
+  function ncPicker(r) {
+    return PROGRAMS.awards[r[5]] === "Noncredit program" && window.CPL_NC_CIP && window.CPL_NC_CIP.isReady() ? window.CPL_NC_CIP : null;
+  }
+  function progRowFlagged(r) { return !ncPicker(r) && progNeedsRevision(r[3], progCip(r[1], r[4])); }
   function prettyCollege(name) { return String(name || "").toLowerCase().replace(/\b([a-z])/g, function (m) { return m.toUpperCase(); }); }
   function progNeedsRevision(top, cip) {
     var tc = TOPCIP[top];
@@ -1709,8 +1726,9 @@
     host.appendChild(el("div", { class: "cipx-prog-intro" }, [
       "Review the CIP code your college assigned each ", el("b", {}, ["program"]), " in COCI. These were coded under the first-generation crosswalk; the current ",
       el("b", {}, ["TOP → CIP"]), " crosswalk is authoritative, so a program whose CIP isn't in it is flagged ",
-      el("span", { class: "cipx-prog-flagword" }, ["needs revision"]), ". Choices stay in your browser — nothing reaches COCI until your college enters it there.",
+      el("span", { class: "cipx-prog-flagword" }, ["needs revision"]), ". CIP choices stay in your browser; a noncredit category you confirm is saved for the team. Nothing reaches COCI until your college enters it there.",
     ]));
+    loadNcPicker();
     if (!PROGRAMS) { loadPrograms(); host.appendChild(el("div", { class: "cipx-fitmsg" }, ["Loading your programs…"])); return host; }
     if (!PROGRAMS._counts) { var cc = {}; PROGRAMS.rows.forEach(function (r) { cc[r[0]] = (cc[r[0]] || 0) + 1; }); PROGRAMS._counts = cc; }
     var bar = el("div", { class: "cipx-collegebar" }, [el("span", { class: "cipx-college-l" }, [el("span", {}, ["Your college"])])]);
@@ -1730,6 +1748,9 @@
     if (st.progCollege == null) { host.appendChild(el("div", { class: "cipx-prog-nudge" }, ["Pick your college to review its programs' CIP codes."])); return host; }
 
     var rows = progCollegeRows();
+    var ncRows = rows.filter(ncPicker), ncCollege = PROGRAMS.colleges[st.progCollege];
+    function ncOpen() { return ncRows.filter(function (r) { return !window.CPL_NC_CIP.isConfirmed(ncCollege, r[1]); }).length; }
+    if (ncRows.length) window.CPL_NC_CIP.load(ncCollege, function () { if (host.isConnected) rebuildShell(); });
     var summary = el("div", { class: "cipx-prog-summary" }, []);
     var tools = el("div", { class: "cipx-prog-tools" }, []);
 
@@ -1770,21 +1791,41 @@
     var flagTogTxt = document.createTextNode(" Needs revision only");
     flagTog.appendChild(fcb); flagTog.appendChild(flagTogTxt);
     tools.appendChild(flagTog);
+    var ncTogTxt = document.createTextNode("");
+    if (ncRows.length) {
+      var ncTog = el("label", { class: "cipx-prog-flagtog", title: "Show only noncredit programs whose category nobody has confirmed" }, []);
+      var ncb = el("input", { type: "checkbox" }); ncb.checked = !!st.progNcOnly;
+      ncb.onchange = function () { st.progNcOnly = ncb.checked; repaintProgList(); };
+      ncTog.appendChild(ncb); ncTog.appendChild(ncTogTxt);
+      tools.appendChild(ncTog);
+    }
     host.appendChild(tools);
+    if (ncRows.length) host.appendChild(window.CPL_NC_CIP.intro(ncCollege));
     host.appendChild(summary);
     var listHostP = el("div", { class: "cipx-prog-list" }, []);
     host.appendChild(listHostP);
-    function repaintProgList() {
-      var flagged = rows.filter(function (r) { return progNeedsRevision(r[3], progCip(r[1], r[4])); });
+    function repaintSummary() {
+      var flagged = rows.filter(progRowFlagged);
       var noCip = rows.filter(function (r) { return !progCip(r[1], r[4]); });
       clear(summary);
       summary.appendChild(document.createTextNode(rows.length.toLocaleString() + " programs · "));
       summary.appendChild(el("b", { class: flagged.length ? "cipx-prog-flagword" : "" }, [flagged.length.toLocaleString() + " need revision"]));
       summary.appendChild(document.createTextNode(" · " + noCip.length.toLocaleString() + " with no CIP yet."));
+      if (ncRows.length) {
+        // A count of confirmed programs is said only when the saved ones were read; otherwise 0 would read as "none".
+        var left = ncOpen();
+        summary.appendChild(document.createTextNode(" " + ncRows.length.toLocaleString() + " are noncredit" +
+          (window.CPL_NC_CIP.knows(ncCollege) ? ", " + (ncRows.length - left).toLocaleString() + " with a confirmed category." : ".")));
+        ncTogTxt.textContent = " Noncredit without a confirmed category (" + left + ")";
+      }
       flagTogTxt.textContent = " Needs revision only (" + flagged.length + ")";
+    }
+    function repaintProgList() {
+      repaintSummary();
       clear(listHostP);
       var shown = rows.filter(function (r) {
-        if (st.progFlagOnly && !progNeedsRevision(r[3], progCip(r[1], r[4]))) return false;
+        if (st.progFlagOnly && !progRowFlagged(r)) return false;
+        if (st.progNcOnly && ncRows.length && !(ncPicker(r) && !window.CPL_NC_CIP.isConfirmed(ncCollege, r[1]))) return false;
         // Each picker is AND-ed with the others and OR-ed within itself — an empty picker is "no
         // opinion", never "match nothing", so opening one and closing it again cannot blank the list.
         if (st.progTitles.length && st.progTitles.indexOf(r[2]) < 0) return false;
@@ -1820,7 +1861,7 @@
           el("span", { class: "cipx-prog-sector-n" }, [g.length.toLocaleString() + (g.length === 1 ? " program" : " programs")]),
         ]));
         for (var i = 0; i < g.length && shownCount < 400; i++) {
-          listHostP.appendChild(programRow(g[i], repaintProgList)); shownCount++;
+          listHostP.appendChild(programRow(g[i], repaintProgList, repaintSummary)); shownCount++;
         }
       });
       if (shownCount < shown.length) listHostP.appendChild(el("div", { class: "cipx-fitmsg" }, ["Showing the first 400 — refine your search to see the rest."]));
@@ -1829,10 +1870,10 @@
     return host;
   }
 
-  function programRow(r, repaint) {
+  function programRow(r, repaint, recount) {
     var ctrl = r[1], title = r[2], top = r[3], assigned = r[4], award = PROGRAMS.awards[r[5]] || "", cte = r[9] === 1;
     var chosen = progCip(ctrl, assigned);
-    var needsRev = progNeedsRevision(top, chosen);
+    var needsRev = progRowFlagged(r), nc = ncPicker(r);
     var cipRow = BYCODE[chosen];
     var row = el("div", { class: "cipx-prog-item" + (needsRev ? " cipx-prog-item-flag" : "") }, []);
     var l1 = el("div", { class: "cipx-prog-l1" }, [el("span", { class: "cipx-prog-title" }, [title])]);
@@ -1860,6 +1901,13 @@
       l2.appendChild(el("span", { class: "cipx-prog-changed", title: "Your choice here. COCI still has " + assigned + " until your college enters the change." }, [
         "changed from ", el("span", { class: "cipx-code" }, [assigned]),
       ]));
+    }
+    if (nc) {
+      row.appendChild(nc.block({
+        college: PROGRAMS.colleges[r[0]], ctrl: ctrl, title: title, top: top, assigned: assigned, chosen: chosen, byCode: BYCODE,
+        topCodes: progOptions(top).map(function (o) { return o[0]; }),
+      }, recount));
+      return row;
     }
     if (needsRev) {
       var tc = TOPCIP[top];
@@ -2828,7 +2876,7 @@
       // "sync your settled codes straight to COCI" read as a feature that exists — it does not. There is no
       // upload from this page today (the Tech Center batch/API push is Phase B, `cip_submission_access_plan.md`
       // §3c). Say what is true now, and mark the future as future.
-      el("p", { class: "cipx-sub" }, ["A simplified process supporting the Fall 2026 ", el("b", {}, ["TOP → CIP"]), " transition. Start from one of your current TOP codes, get a list of approved CIP codes that map to the TOP code, and confirm the fit. Your work stays in this browser — ", el("b", {}, ["your college enters the codes it settles on in COCI"]), "; there is no upload from this page. A direct hand-off to COCI is planned for a later release."]),
+      el("p", { class: "cipx-sub" }, ["A simplified process supporting the Fall 2026 ", el("b", {}, ["TOP → CIP"]), " transition. Start from one of your current TOP codes, get a list of approved CIP codes that map to the TOP code, and confirm the fit. Your CIP choices stay in this browser — ", el("b", {}, ["your college enters the codes it settles on in COCI"]), "; there is no upload from this page. A direct hand-off to COCI is planned for a later release."]),
       el("div", { class: "cipx-hlinks" }, [
         el("a", { href: COE_CROSSWALK, target: "_blank", rel: "noopener" }, ["TOP ↔ CIP crosswalk (COE) ↗"]),
         el("a", { href: NCES, target: "_blank", rel: "noopener" }, ["NCES CIP-2020 taxonomy ↗"]),
