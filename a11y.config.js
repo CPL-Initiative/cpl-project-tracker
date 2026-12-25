@@ -1347,7 +1347,7 @@ async function seedCommonsDataView(page, theme, view) {
   await page.evaluate((v) => { const h = "collect/" + (v === "pathways" ? "college/cerritos-college/pathways" : v); if (location.hash.replace(/^#/, "") !== h) location.hash = h; }, view);
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
   await page.waitForSelector(view === "dictionary" ? "#cmn-over #cdd-dict" : view === "districts" ? "#cmn-over #cdd-districts"
-    : view === "slos" ? "#cmn-over #cdd-slos" : view === "outlines-blocked" ? "#cmn-over #cdd-cor" : view === "sharing" ? "#commons-root #cdc-sw-view" : view === "integrations" ? "#commons-root #cdc-in-view" : view === "eta" ? "#commons-root [data-eta-view]" : view === "clock" ? "#commons-root [data-eta-pane]"
+    : view === "slos" ? "#cmn-over #cdd-slos" : view === "outlines-blocked" ? "#cmn-over #cdd-cor" : view === "sharing" ? "#cmn-over #cdc-sw-view" : view === "integrations" ? "#cmn-over #cdc-in-view" : view === "eta" ? "#cmn-over [data-eta-view]" : view === "clock" ? "#cmn-over [data-eta-pane]"
     : view === "pathways" ? "#cmn-over iframe[data-pathways-frame]" : "#cmn-over #cdd-apis", { state: "attached", timeout: 60000 });
   await page.evaluate(() => {
     try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
