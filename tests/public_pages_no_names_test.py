@@ -9,8 +9,11 @@ neutral and the same for every viewer: "Acted on this <date>", "Owner: CPL curat
 WHAT THIS GUARDS: every string a published page can render, meaning the string literals of the root-level page code
 and data files (*.js, *.html), the Library's public pages, prototype/skyview.html, and the committed status files
 under kb/status/ (every JSON string value). Code comments are not rendered and are not read. A string fails when it
-holds "(Sam," "Sam acted," "Sam ruled," "Owner: Sam," or an @cccco.edu or @rccd.edu email, outside the role-contact
-files named in ROLE_CONTACT_FILES (each with its reason).
+holds "(Sam," "Sam acted," "Sam ruled" or "Owner: Sam".
+
+STAFF EMAILS STAY ON (Sam, 2026-12-25): "Staff emails are to be kept on, not off." "We routinely need to show staff email
+so students have a college contact." Until then an @cccco.edu or @rccd.edu address failed here, and --scrub rewrote it to
+"a reviewer", so a Riverside district contact could lose its address in a rebuild. No rule here reads an email now.
 
 Wired into Refresh everything, never as a stop (Sam, 2026-12-14: one stray note must not freeze every data refresh):
 commons-data-main.yml runs it with --scrub on the rebuilt status files before the commit. --scrub rewrites each hit
@@ -34,16 +37,7 @@ PATTERNS = [
     ("Owner: Sam", re.compile(r"Owner:\s*Sam\b")),
     ("Sam, <date>", re.compile(r"\bSam,\s*\d{4}-\d{2}-\d{2}")),
     ("Sam: <quote>", re.compile(r"\bSam:\s*\\?[\"\u201c]")),
-    ("staff email", re.compile(r"[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9-]+\.)*(?:cccco|rccd)\.edu\b", re.I)),
 ]
-
-# Files whose emails are role contacts a student or college is meant to reach. Names-in-notes still fail there;
-# only the email pattern is let through.
-ROLE_CONTACT_FILES = {
-}
-# Shared role mailboxes, never a person: the MAP team's inbox is how a college or student reaches the team.
-ROLE_ADDRESSES = {"map@rccd.edu", "you@rccd.edu", "you@cccco.edu", "name@rccd.edu", "name@cccco.edu",  # you@, name@: form placeholders
-                  "top2cip@cccco.edu"}  # the Chancellor's Office TOP to CIP mailbox (Sam, 2026-12-25: "Staff email is ok")
 
 
 def published_files(only=None):
@@ -182,11 +176,7 @@ def hits(only=None):
         for s in strings_of(rel):
             s = re.sub(r"/\*.*?\*/", " ", s, flags=re.S)  # a CSS comment inside an injected style string never renders
             for name, rx in PATTERNS:
-                if name == "staff email" and rel in ROLE_CONTACT_FILES:
-                    continue
                 for m in rx.finditer(s):
-                    if name == "staff email" and m.group(0).lower() in ROLE_ADDRESSES:
-                        continue
                     a = max(0, m.start() - 50)
                     found.append((rel, name, s[a:m.end() + 50].replace("\n", " ")))
     return found
@@ -206,11 +196,13 @@ def self_test():
     s = js_strings(js)
     check("the scanner reads string literals and template text", "Acted on this 2026-12-01" in s and any("(Sam, 1)" in x for x in s), s)
     check("the scanner skips comments and regex literals", not any("Owner: Sam" in x or x == "\\(Sam," for x in s), s)
-    check("an @rccd.edu email is caught", PATTERNS[6][1].search("write to someone@rccd.edu today") is not None)
+    check("a staff email is never a hit, and the scrub keeps it (Sam, 2026-12-25)",
+          not any(rx.search("write to someone@rccd.edu or someone@cccco.edu") for _, rx in PATTERNS)
+          and scrub_text("write to someone@rccd.edu or someone@cccco.edu") == "write to someone@rccd.edu or someone@cccco.edu")
     check("a CSS comment never renders; a CSS content string does", html_strings("<style>/* (Sam, 1) */ a::after{content:'(Sam, 2)'}</style>") [:1] == ["'(Sam, 2)'"], html_strings("<style>/* (Sam, 1) */ a::after{content:'(Sam, 2)'}</style>"))
     check("the scrub turns each hit into its neutral form",
           scrub_text("Owner: Sam (curator). Sam acted on this 2026-12-01 (Sam, 2026-12-01) x@rccd.edu map@rccd.edu")
-          == "Owner: CPL curator. Acted on this 2026-12-01 (ruling, 2026-12-01) a reviewer map@rccd.edu")
+          == "Owner: CPL curator. Acted on this 2026-12-01 (ruling, 2026-12-01) x@rccd.edu map@rccd.edu")
     t2 = 'retired; Sam, 2026-11-17: "Why do we need it?" Sam: "When we get an API"'
     check("a dated or quoted attribution is caught and scrubbed (S812: two forms the rebuild missed)",
           all(any(rx.search(x) for _, rx in PATTERNS) for x in t2.split("? "))
@@ -232,7 +224,7 @@ SCRUB = [
 def scrub_text(t):
     for rx, rep in SCRUB:
         t = rx.sub(rep, t)
-    return PATTERNS[6][1].sub(lambda m: m.group(0) if m.group(0).lower() in ROLE_ADDRESSES else "a reviewer", t)
+    return t
 
 
 def scrub(only):
@@ -283,7 +275,7 @@ def main():
     by_file = {}
     for rel, name, _ in found:
         by_file.setdefault(rel, set()).add(name)
-    check("no published string holds a name in a note or attribution, or a staff email outside the role-contact files (%d hits)" % len(found),
+    check("no published string holds a name in a note or attribution (%d hits)" % len(found),
           not found, {k: sorted(v) for k, v in list(by_file.items())[:20]})
     print("all passed" if not FAILS else "%d failed" % len(FAILS))
     sys.exit(1 if FAILS else 0)
