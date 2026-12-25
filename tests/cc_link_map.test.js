@@ -21,14 +21,14 @@ const names = (t) => t.map((x) => x.to + " (" + (x.from || Object.keys(x.files))
   /* One page for the controls; the map builds its own. */
   const P = M.page(process.cwd(), "all"); M.go(P, "#commons/lists"); await M.settle(60);
   const cls = M.classer(process.cwd(), P), is = async (to, want) => { const c = await cls(to); check("(C) " + to + " reads as " + want, c.cls === want, JSON.stringify(c)); return c; };
-  for (const [to, want] of [["#coci-lookup/list/seedless", "redirect"], ["#commons/jobs/misfile", "redirect"], ["#commons/lists/job/misfile", "live_cc"], ["#commons/lists/assist", "live_cc"], ["#unified-courses", "redirect"], ["#coci-lookup/courses/common", "parity_pending"], ["#commons/subjects/held", "parity_pending"], ["#commons/subjects/statewide", "parity_pending"], ["#commons/card/courses", "redirect"], ["#commons/ase", "redirect"], ["#collect/hunts", "redirect"], ["#cr-reference/open", "redirect"],
+  for (const [to, want] of [["#coci-lookup/list/seedless", "redirect"], ["#commons/jobs/misfile", "redirect"], ["#commons/lists/job/misfile", "live_cc"], ["#commons/lists/assist", "live_cc"], ["#unified-courses", "redirect"], ["#coci-lookup/courses/common", "parity_pending"], ["#commons/subjects/held", "redirect"], ["#commons/subjects/statewide", "redirect"], ["#commons/subjects/titles", "parity_pending"], ["#commons/card/courses", "redirect"], ["#commons/ase", "redirect"], ["#collect/hunts", "redirect"], ["#cr-reference/open", "redirect"],
     ["#no-such-tab/view", "dead"], ["#commons/lists/no-such-list", "dead"], ["#commons/lists/crs/no-such-filter", "dead"], ["#commons/lists/courses/job/no-such-job", "dead"], ["#commons/lists/exhibits/job/misfile", "dead"],
     ["grokbot://app/v1/agent?id=00000000-0000-0000-0000-000000000000", "dead"], ["library/no-such-page.html", "dead"], ["#commons/lists/courses", "live_cc"], ["#commons/lists/crs/todo", "live_cc"],
     ["#program-requirements", "live_cobi"], ["#exhibit-adoption", "live_cobi"], ["#commons/bar/outlines", "live_cobi"], ["https://www.example.org/", "outside"]]) await is(to, want);
 
   /* (H) the brief's step 17, each at the home its router will send it to. */
   const homes = { "#commons/jobs": "", "#commons/jobs/confirm": "job/confirm", "#commons/jobs/misfile": "job/misfile", "#coci-lookup/list/seedless": "courses/job/confirm", "#coci-lookup/list/doubt": "courses/job/doubt",
-    "#coci-lookup/courses": "courses", "#exhibits/list/nosubj": "exhibits/job/nosubj", "#commons/subjects/held": "subjects", "#commons/subjects/statewide": "subjects" };
+    "#coci-lookup/courses": "courses", "#exhibits/list/nosubj": "exhibits/job/nosubj", "#commons/subjects/held": "subjects/job/codes", "#commons/subjects/statewide": "subjects/job/codes" };
   const open = json("kb/status/priority_items.json").items.map((i) => i.id);
   for (const from of Object.keys(homes)) {
     const to = A.home(from), job = (/\/job\/([a-z-]+)$/.exec(to) || [])[1];

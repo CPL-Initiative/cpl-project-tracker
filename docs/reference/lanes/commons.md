@@ -85,7 +85,12 @@ in the rest of COBI falls from 123 to 84, none of them in a view CC links to.
 what was last done on it (*Acted on this*, then *Earlier actions*); two folded sections hold *COBI is working on* and *Settled and parked*. So
 `#commons/jobs` and `#commons/needs-you` land on the desk (`#commons/lists/assist`), and `#commons/jobs/<key>` lands on that job's list. A renewed
 sign-in keeps the job in hand, and a hunt reads as *COBI's hunt*, never by its internal name.
-**NEXT:** a round for the held local subject codes on the Subjects list, so both old Subjects addresses can land (COBIx on #3358), then step 8.
+**BUILT (`claude/cc-subject-codes-round`, S879), step 7, third part:** the `codes` round on the Subjects list: one local subject code and the name a catalog
+prints for it, at every college that prints it so (414 items, 5,798 credit courses on Dec 25, 2026). It replaces the round for the 415 held codes, whose held
+courses all wait on a shell title. A save is one `SUBJ:` `subject_decision` row a college, never the statewide `_SUBJ_DISC::` row, because one code can mean two
+things (*GSS*). *Find a local code* opens any code, so a person can correct one. `CPL_COMMONS_SAVE.fill` and `.swap` never write over a row the page did not
+read. `#commons/subjects/held` and `/statewide` land here; 62 mentions of old addresses still wait.
+**NEXT:** step 8.
 
 **BUILT (`claude/lists-debut-look-s873`, S873; Sam, 2026-12-24: *"Mocks look great!"*, then *"Yes!"* to building it): the
 debut look of `#commons/lists`,** for Sam's debut to the Chancellor's Office team. A masthead with one plain line; AI Assist

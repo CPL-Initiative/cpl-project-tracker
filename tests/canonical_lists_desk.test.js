@@ -95,7 +95,7 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   const acts = Array.from({ length: 25 }, (_, i) => ({ id: "BIOL M" + (1100 + i), date: day(25 - i), what: "ruled BIOL M" + (1100 + i) + " to Biology" }));
   const stuck = job("stuck", "colleges", "Collect", "cobi", { prompt: PROMPT, owner_bot: { area: "Courses", id: BOT }, sam_acted: acts.slice(0, 1),
     parked: [{ k: "export", status: "outside", reason: "Your export request went out; waiting on the college", n: 1, names: ["Ohlone College"], to: "#collect/outlines-blocked" },
-      { k: "ruled", status: "ruled", reason: "You ruled this fix", n: 85, to: "#program-requirements/list" }] });
+      { k: "ruled", status: "ruled", reason: "You ruled this fix", n: 85, to: "#program-requirements/list" }, { k: "later", status: "a new word", reason: "Kept for later", n: 2 }], to: "#commons/bar/outlines" });
   const items = [Object.assign({}, JOBFIX.items[0], { sam_acted: acts }), JOBFIX.items[1], stuck];
   const p = mount({}, Object.assign({}, FIX, { items: items }), null, JOBFILES), li = () => p.$('#ccol-ai-list [data-ai="misfile"]'), said = () => txt(p.$("#ccol-ai"));
   p.w.CPL_COMMONS = { collectToBar: (x) => "commons/bar/more/" + x.slice("#collect/".length) };
@@ -108,10 +108,11 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   check("(P) ⭐ COBI's jobs stand apart from what needs a person, closed at first", !p.$('#ccol-ai-list [data-ai="stuck"]') && txt(p.$("#ccol-ai-cobi-h")) === "COBI is working on: 1 job" && !p.$('#ccol-ai-cobi [data-ai="stuck"]'));
   p.click("#ccol-ai-cobi-b");
   check("(P) ⭐ opened, a COBI job carries its act and its two actions", /Acted on this Dec 25, 2026/.test(txt(p.$('#ccol-ai-cobi [data-ai="stuck"]'))) && !!p.$('#ccol-ai-cobi [data-prompt="stuck"]') && p.$("#ccol-ai-cobi a.ccol-ai-go").getAttribute("href") === "#commons/lists/course_slos/job/stuck");
-  check("(P) ⭐ settled and parked is counted before it is opened", txt(p.$("#ccol-ai-park-h")) === "Settled and parked: 2 groups on 1 job" && !p.$("[data-parked]"));
+  check("(P) ⭐ settled and parked is counted before it is opened", txt(p.$("#ccol-ai-park-h")) === "Done and parked: 3 groups on 1 job" && !p.$("[data-parked]"));
   p.click("#ccol-ai-park-b");
   const park = p.$$("#ccol-ai-park [data-park]");
-  check("(P) ⭐ each group says what holds it, how many, why and which", park.length === 2 && /^Waiting outside, 1 college\. Your export request went out; waiting on the college: Ohlone College\. Open the view$/.test(txt(park[0])) && /^Covered by your ruling, 85 colleges\./.test(txt(park[1])), park.map(txt).join(" | "));
+  check("(P) ⭐ each group says what holds it, how many, why and which", park.length === 3 && /^Waiting outside, 1 college\. Your export request went out; waiting on the college: Ohlone College\. Open the view$/.test(txt(park[0])) && /^Covered by your ruling, 85 colleges\./.test(txt(park[1])), park.map(txt).join(" | "));
+  check("(P) a group with a new status reads as parked, and one with no view of its own opens its job's (COBIx on #5493)", /^Parked, 2 colleges\. Kept for later\. Open the view$/.test(txt(park[2])) && park[2].querySelector("a").getAttribute("href") === "#commons/bar/outlines", txt(park[2]));
   check("(P) ⭐ an old Collect address opens its table in the Collect bar, and a live view stays itself", park[0].querySelector("a").getAttribute("href") === "#commons/bar/more/outlines-blocked" && park[1].querySelector("a").getAttribute("href") === "#program-requirements/list");
   p.click("#ccol-ai-copy");
   check("(P) the prompt still carries every open job, COBI's too", /Job misfile/.test(p.$("#ccol-ai-prompt").textContent) && /Job stuck/.test(p.$("#ccol-ai-prompt").textContent));

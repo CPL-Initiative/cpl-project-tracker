@@ -167,13 +167,13 @@
     });
   }
   /* The rows these courses hold in these fields, { id: { field: value } }, 40 courses a request. */
-  function standing(ids, fields) {
+  function standing(ids, fields, whole) {   /* whole: each row itself, with the time it was saved, in place of its value */
     var by = {}, left = ids.slice();
     function next() {
       if (!left.length) return by;
       var some = left.splice(0, 40).map(function (id) { return '"' + id.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"'; }).join(",");
-      return curationRows("select=course_id,field,value&field=in.(" + fields.join(",") + ")&course_id=in.(" + encodeURIComponent(some) + ")&order=course_id.asc,field.asc").then(function (rows) {
-        rows.forEach(function (x) { (by[x.course_id] = by[x.course_id] || {})[x.field] = x.value; });
+      return curationRows("select=course_id,field,value" + (whole ? ",reviewed_at" : "") + "&field=in.(" + fields.join(",") + ")&course_id=in.(" + encodeURIComponent(some) + ")&order=course_id.asc,field.asc").then(function (rows) {
+        rows.forEach(function (x) { (by[x.course_id] = by[x.course_id] || {})[x.field] = whole ? x : x.value; });
         return next();
       });
     }
@@ -467,6 +467,118 @@
     });
   }
 
+  /* codes: one local subject code and the name a catalog prints for it, for every college that prints it that way. The code alone is not
+     enough: GSS is Gunsmithing at Lassen and Gender and Sexuality Studies at Saddleback. An item stays while the college's own list has no
+     common subject for it, or one below 90 that no person gave; a code marked as no subject stays out. The default is COBI's pick, with its
+     confidence and its reason. A save is the row the college's own code panel writes (commons_subjects.js), one a college. */
+  var LOCAL = "kb/status/local_subject_titles.json", PICKS = "kb/status/local_subject_recommendations.json", CALLS = "kb/status/statewide_subject_codes.json";
+  var LOCAL_FIELD = "subject_decision", SURE = 90;
+  var CODE_FROM = { person: "a person’s save", statewide_filing: "the statewide list", cobi: "COBI’s pick", family_rule: "a family rule", subject_map: "the subject map" };
+  function plainKey(s) { return String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+  function called(call) { return (call && call.recommend) || {}; }
+  function codeSettled(d, call) {
+    var s = d.common ? d.common_source : "", r = called(call);
+    return s === "person" || s === "statewide_filing" || (s === "cobi" || s === "family_rule") && (d.common_confidence == null || d.common_confidence >= SURE)
+      || s === "subject_map" && (!!(call && call.filing) || r.common === d.common && r.confidence >= SURE / 100);
+  }
+  function codePick(d, rec, call) {
+    var c = (rec && rec.common) || {}, r = called(call), cobi = d.common_source === "cobi";
+    if (d.common) return { code: d.common, conf: cobi ? d.common_confidence || 0 : r.common === d.common ? Math.round(100 * (r.confidence || 0)) : null,
+      why: cobi ? "COBI picked it for this code at this college" : "The subject map names it for this code at every college" };
+    return c.code ? { code: c.code, conf: c.confidence || 0, why: String(c.why || "").replace(/\.$/, "") } : null;
+  }
+  function codesItems(F, all) {
+    var T = F[LOCAL] || {}, cols = T.columns || [], calls = {}, recs = {}, named = {}, by = {}, D = (F[SUBJECT_NAMES] || {}).disciplines || {};
+    Object.keys(D).forEach(function (n) { named[D[n].canonical_subj4] = n; });
+    ((F[CALLS] || {}).codes || []).forEach(function (c) { calls[plainKey(c.code)] = c; });
+    ((F[PICKS] || {}).colleges || []).forEach(function (x) { (x.rows || []).forEach(function (r) { recs[x.slug + "|" + r.code] = r; }); });
+    (T.colleges || []).forEach(function (x) { (x.rows || []).forEach(function (r) {
+      var d = {}, call, k; cols.forEach(function (c, i) { d[c] = r[i]; });
+      call = calls[plainKey(d.code)];
+      if (!d.credit_courses || !all && (d.title_state === "not_a_subject" || codeSettled(d, call))) return;
+      k = plainKey(d.code) + "|" + plainKey(d.printed_name);
+      (by[k] = by[k] || []).push({ id: "SUBJ:" + x.slug + "|" + d.code + "|credit", college: x.college, code: d.code, name: d.printed_name || "", n: d.credit_courses, now: d.title_state === "not_a_subject" ? "marked as no subject" : d.common ? "under " + d.common + " " + (named[d.common] || "") + ", " + (CODE_FROM[d.common_source] || "from the daily update") : "no common subject yet",
+        pick: codePick(d, recs[x.slug + "|" + d.code], call), call: call });
+    }); });
+    return Object.keys(by).map(function (k) { return codesItem(by[k].sort(function (a, b) { return b.n - a.n || (a.college < b.college ? -1 : 1); }), named); }).sort(codesOrder);
+  }
+  /* The colleges of an item can carry different picks. The one that covers the most courses leads, with its lowest confidence. */
+  function codesItem(open, named) {
+    var one = open[0], picks = {}, call = one.call || {}, reads;
+    open.forEach(function (o) {
+      var p = o.pick, to = p && named[p.code]; if (!to) return;
+      var r = picks[to] = picks[to] || { ruling: "move", to: [to], conf: p.conf, why: p.why, n: 0 };
+      r.n += o.n; r.conf = r.conf == null || p.conf == null ? null : Math.min(r.conf, p.conf);
+    });
+    reads = Object.keys(picks).map(function (t) { return picks[t]; }).sort(function (a, b) { return b.n - a.n || (b.conf || 0) - (a.conf || 0); }).slice(0, 2);
+    return { key: one.code + (one.name ? ", " + one.name : ""), title: "", name: one.name, code: one.code, now: "", open: open, reads: reads, conf: reads[0] ? reads[0].conf || 0 : 0, other: "move",
+      start: reads[0] ? null : { to: [] }, n: open.reduce(function (t, o) { return t + o.n; }, 0),
+      also: (call.local_titles || []).filter(function (t) { return plainKey(t[0]) !== plainKey(one.name); }), titles: call.titles || [] };
+  }
+  /* A code looked up by its letters, settled or not, so a person can correct one. live is each college's saved answer, over the daily file's.
+     found marks a save that may replace the answer the person was shown, and no other. */
+  function codesFound(F, text, live) {
+    var want = plainKey(text), D = (F[SUBJECT_NAMES] || {}).disciplines || {}, named = {}, L = want ? codesItems(F, true) : [], exact;
+    Object.keys(D).forEach(function (n) { named[D[n].canonical_subj4] = n; });
+    exact = L.filter(function (x) { return plainKey(x.code) === want; });
+    return (exact.length ? exact : L.filter(function (x) { return plainKey(x.code).indexOf(want) === 0; })).slice(0, 20).map(function (x) {
+      return Object.assign({}, x, { found: true, open: x.open.map(function (o) {
+        var v = live && live[o.id] != null ? savedCode(live[o.id]) : null;
+        return !v ? o : Object.assign({}, o, { saved: live[o.id], now: v.common_code ? "under " + v.common_code + " " + (named[v.common_code] || "") + ", " + CODE_FROM.person : v.not_a_subject ? "marked as no subject" : o.now });
+      }) });
+    });
+  }
+  /* What the Priority List says of them; scripts/build_priority_items.js asks. */
+  function codesFigures(F) {
+    var L = codesItems(F);
+    return { n: L.length, pairs: L.reduce(function (t, x) { return t + x.open.length; }, 0), courses: L.reduce(function (t, x) { return t + x.n; }, 0),
+      sure: L.filter(function (x) { return x.conf >= SURE; }).length, first: L[0] ? L[0].key + ": " + codesLine(L[0]) : "" };
+  }
+  /* The confident first, in the bands the Subjects page counts in; in a band, the code with the most courses. */
+  function codesBand(c) { return c >= SURE ? 3 : c >= 75 ? 2 : c >= 50 ? 1 : 0; }
+  function codesOrder(a, b) { return codesBand(b.conf) - codesBand(a.conf) || b.n - a.n || (a.key < b.key ? -1 : 1); }
+  function codesLine(item) { return (item.name ? "Printed as " + item.name : "No printed name on file") + " at " + count(item.open.length, "college", "colleges") + ", " + count(item.n, "credit course", "credit courses") + "."; }
+  function codesFacts(item) {
+    var out = [{ label: "Where it is taught", lines: item.open.map(function (o) { return o.college + ", " + o.code + ": " + count(o.n, "credit course", "credit courses") + (item.found ? ", " + o.now : ""); }) }];
+    if (item.also.length) out.push({ label: "Other names for this code at other colleges", lines: item.also.slice(0, 5).map(function (t) { return t[0] + " (" + (t[1].length > 3 ? count(t[1].length, "college", "colleges") : t[1].join(", ")) + ")"; }) });
+    else if (item.titles.length) out.push({ label: "Some courses under this code", lines: item.titles.slice(0, 5) });
+    return out;
+  }
+  function savedCode(text) { var v; try { v = JSON.parse(text); } catch (e) { return { odd: true }; } return v && typeof v === "object" ? v : { odd: true }; }
+  function codeStands(v) { return !!(v.odd || v.common_code || v.not_a_subject); }
+  function codesStart() {
+    return curationRows("select=course_id,field,value&field=eq." + LOCAL_FIELD + "&order=course_id.asc").then(function (rows) {
+      var full = {}, live = {}; rows.forEach(function (r) { live[r.course_id] = r.value; if (codeStands(savedCode(r.value))) full[r.course_id] = true; });
+      return { full: full, part: {}, live: live };
+    });
+  }
+  function codesLess(x, full) {
+    var left = x.open.filter(function (o) { return !full[o.id]; });
+    return !left.length ? null : left.length === x.open.length ? x : Object.assign({}, x, { open: left, n: left.reduce(function (t, o) { return t + o.n; }, 0) });
+  }
+  /* A college that saved a common subject for the code keeps it, unless the person looked the code up and saw that answer. One that saved
+     only a title keeps the title: the subject joins it in the same row. was is the row as it was, which Undo files again; at is when it was
+     saved, so a row someone changes meanwhile stays theirs. */
+  function codesCheck(item, ans, D, names, name) {
+    var code = names.indexOf(ans.to[0]) >= 0 ? name(ans.to[0]).split(" ")[0] : "";
+    if (!/^[A-Z]{4}$/.test(code)) return Promise.resolve({ stop: "Not saved: the common subjects could not be read. Reload the page and try again." });
+    return standing(item.open.map(function (o) { return o.id; }), [LOCAL_FIELD], true).then(function (S) {
+      var kept = 0, same = 0, rows = [];
+      item.open.forEach(function (o) {
+        var was = (S[o.id] || {})[LOCAL_FIELD], v = was ? savedCode(was.value) : {}, base, row;
+        if (codeStands(v) && !(item.found && o.saved === was.value)) { kept++; return; }
+        if (v.common_code === code) { same++; return; }
+        base = Object.assign({}, v); ["odd", "not_a_subject", "before"].forEach(function (k) { delete base[k]; });
+        row = { course_id: o.id, field: LOCAL_FIELD, stamp: true, value: Object.assign({}, base, { common_code: code, via: "cc-round", confidence: ans.conf == null ? null : ans.conf, words: ans.words || "",
+          before: was ? JSON.stringify(Object.assign({}, v, { before: undefined })) : null }) };
+        if (was) { row.at = was.reviewed_at; row.was = was.value; }
+        rows.push(row);
+      });
+      return rows.length ? { rows: rows, how: "fill", kept: kept } : same && !kept ? { stop: "Nothing to save: it is filed there already." }
+        : { stop: "Not saved: " + (item.open.length === 1 ? "that college has" : "those colleges have") + " a saved answer for this code already. It stands." };
+    });
+  }
+
   /* What the page asks of a round: items to work, said (an answer in words), lacks (what an answer still needs), line and facts (what a
      person judges by), check (the fresh read and the rows), after and note (what a save does), answers (the form's choices). One
      press on a confirm covers many courses, so it adds start and less (who is saved already), rest and order (what a save leaves, and
@@ -502,6 +614,11 @@
     note: "A save puts the subject on the credential.", start: nosubjStart, less: function (x, full) { return full[x.key] ? null : x; }, order: nosubjOrder,
     after: function (x, ans, res, name) { return "Saved: " + x.key + " is under " + name(ans.to[0]) + ". The Exhibits page shows it from now on."; } };
 
+  ROUNDS.codes = { items: codesItems, figures: codesFigures, said: nosubjSaid, lacks: ROUNDS.nosubj.lacks, line: codesLine, facts: codesFacts, check: codesCheck, noun: "local code", hold: "_CCR_LIST::codes::",
+    answers: [["move", "Give it a common subject"]], to: "Its common subject", two: "COBI’s picks differ from college to college. The one that covers the most courses is first.",
+    note: "A save files this code at the colleges listed here. It changes no other college.", find: "Find a local code", start: codesStart, less: codesLess, order: codesOrder,
+    after: function (x, ans, res, name) { return !res.saved ? "Not saved: someone saved an answer for " + x.key + " just now. It stands." : "Saved: " + x.key + " is under " + name(ans.to[0]) + " at " + count(res.saved, "college", "colleges") + "." + (res.kept ? " " + count(res.kept, "college keeps", "colleges keep") + " a saved answer." : "") + " The daily update carries it."; } };
+
   var NOSUBJ_LIST = "kb/exhibit_subject_out/worklist.json", SUBJECT_NAMES = "kb/discipline_canonical_subj4.json";
   var JOBS = {
     confirm: { list: "courses", files: [COMMONS], pick: function (F) {
@@ -532,6 +649,11 @@
       return { keys: open.map(function (x) { return x.key; }), words: "the M-IDs with no local course left", round: open };
     } },
     foldstale: { list: "courses" },
+    codes: { list: "subjects", name: "Local subject codes with no curated common subject", files: [LOCAL, PICKS, CALLS, SUBJECT_NAMES], pick: function (F) {
+      var open = codesItems(F);
+      return { words: "the local subject codes with no curated common subject", round: open, find: function (text, live) { return codesFound(F, text, live); },
+        items: open.map(function (x) { return { key: x.key, title: x.key, note: count(x.open.length, "college", "colleges") + ", " + count(x.n, "course", "courses") }; }) };
+    } },
     held: { list: "subjects" }, titles: { list: "subjects" }, subjrule: { list: "subjects" },
     exhibit: { list: "exhibits" },
     nosubj: { list: "exhibits", files: [NOSUBJ_LIST, SUBJECT_NAMES], pick: function (F) {
@@ -560,7 +682,7 @@
       var by = {}; J.files.forEach(function (f, i) { by[f] = got[i] || {}; });
       function done(D, offline) {
         var out = J.pick(by, D) || {};
-        return { keys: out.keys || null, items: out.items || [], words: out.words || "", round: out.round || null, D: D, offline: !!offline };
+        return { keys: out.keys || null, items: out.items || [], words: out.words || "", round: out.round || null, find: out.find || null, D: D, offline: !!offline };
       }
       /* A job with a round reads the live rulings over its file, as the front page does. A failed live read keeps the file. */
       var rule = ROUNDS[id] && ROUNDS[id].rule, D = rule && filedRulings(rule, by);
@@ -570,13 +692,13 @@
   }
 
   /* A settled or parked group in words: what holds it, how many, why, and which ones (kb/status/priority_items.json parked). */
-  var PARK_STATUS = { settled: "Settled", cobi: "Queued on COBI", ruled: "Covered by your ruling", outside: "Waiting outside" };
+  var PARK_STATUS = { settled: "Done", cobi: "Queued on COBI", ruled: "Covered by your ruling", outside: "Waiting outside" };
   var PARK_UNIT = { cor: ["college", "colleges"], stuck: ["college", "colleges"], topfix: ["college", "colleges"], signin: ["college", "colleges"],
     catalogs: ["college", "colleges"], hunts: ["source", "sources"], programs: ["program", "programs"], nosubj: ["credential", "credentials"],
     skills: ["credential", "credentials"], held: ["course", "courses"], hunt: ["course", "courses"], titles: ["title", "titles"], exhibit: ["title", "titles"] };
   function parked(id, g) {
     var u = PARK_UNIT[id] || ["item", "items"];
-    return PARK_STATUS[g.status] + ", " + Number(g.n).toLocaleString("en-US") + " " + u[g.n === 1 ? 0 : 1] + ". " + g.reason + (g.names && g.names.length ? ": " + g.names.join(", ") : "") + ".";
+    return (PARK_STATUS[g.status] || "Parked") + ", " + Number(g.n).toLocaleString("en-US") + " " + u[g.n === 1 ? 0 : 1] + ". " + g.reason + (g.names && g.names.length ? ": " + g.names.join(", ") : "") + ".";
   }
 
   function bot(it) {
