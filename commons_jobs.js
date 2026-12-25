@@ -26,7 +26,6 @@
 
   function count(n, one, many) { return Number(n || 0).toLocaleString("en-US") + " " + (n === 1 ? one : many); }
   function once(list) { return list.filter(function (x, i) { return x && list.indexOf(x) === i; }); }
-  function ruled(file, key) { var by = {}; ((file && file.rulings) || []).forEach(function (r) { if (r && r[key]) by[r[key]] = true; }); return by; }
   function foldKey(r) { return [r.college, r.course, r.from_mid, r.target].join("|"); }
   function coursesFacts(file) {
     var row = ((file && file.rows) || []).filter(function (r) { return r && r.facts && r.facts.to_confirm; })[0];
@@ -64,6 +63,8 @@
     });
     return { rows: rows || [], by: by };
   }
+  /* A job's committed rulings, from the files it read: only rows that carry a ruling. */
+  function filedRulings(J, F) { return mergeRulings(J, ((F[J.file] || {}).rulings || []).filter(function (r) { return r && r.ruling; })); }
   function isRuled(J, D, k) { var r = D && D.by[k]; return !!(r && J.words.indexOf(r.ruling) >= 0); }
   function fileRulings(J) {
     return getFile(J.file).then(function (d) { return mergeRulings(J, ((d && d.rulings) || []).filter(function (r) { return r && r.ruling; })); }, function () { return null; });
@@ -95,6 +96,51 @@
     });
   }
 
+  /* ── A job's round: one item at a time, its default filled in, one row saved for each press (step 4b) ──
+     misfile: the courses with no ruling yet. The file holds two reads of each course, each with its own confidence; both show, the more
+     confident first, and it is the default. The items run in that order too. The evidence is the course titles and the local
+     departments that teach them, never a TOP code. */
+  function misfileItems(held, D) {
+    function read(call, to, conf, why) {
+      var ruling = call === "stay" ? "keep" : call;
+      return { ruling: ruling, to: ruling === "keep" ? [] : to.filter(Boolean), conf: conf || 0, why: why || "" };
+    }
+    return ((held && held.rows) || []).filter(function (x) { return !isRuled(RULINGS.misfile, D, x.mid); }).map(function (x) {
+      var c = x.cobix, reads = [read(x.call, [].concat(x.subject || []), x.confidence, x.reason)];
+      if (c && c.call) reads.push(read(c.call, String(c.subject || "").split(" / "), c.confidence));
+      function key(r) { return r.ruling + "|" + r.to.join("|"); }
+      if (reads[1] && key(reads[0]) === key(reads[1])) reads = [Object.assign(reads[0], { conf: Math.max(reads[0].conf, reads[1].conf) })];
+      reads.sort(function (p, q) { return q.conf - p.conf; });
+      return { key: x.mid, title: x.title || "", now: x.filed_under || "", reads: reads, conf: reads[0].conf, courses: x.courses || [] };
+    }).sort(function (p, q) { return q.conf - p.conf; });
+  }
+  /* What an answer does, in words: "move to ASTR Astronomy, and also list under PHYS Physics". name shows a subject with its code. */
+  function misfileSaid(item, ans, name) {
+    var say = name || String, to = [].concat(ans.to || []).filter(Boolean).map(say), also = (ans.secondary || []).filter(Boolean).map(say);
+    return ans.ruling === "move" ? "move to " + to[0] + (also.length ? ", and also list under " + also.join(" and ") : "")
+      : ans.ruling === "crosslist" ? "keep in " + say(item.now) + ", and also list under " + to.join(" and ")
+      : ans.ruling === "split" ? "split between " + to.slice(0, -1).join(", ") + " and " + to[to.length - 1] : "keep in " + say(item.now);
+  }
+  /* What an answer still needs before it can be saved, or "". */
+  function misfileLacks(item, ans) {
+    var to = (ans.to || []).filter(Boolean);
+    if (ans.ruling === "keep") return "";
+    if (ans.ruling === "split") return to.length > 1 ? "" : "Give the courses at least two different subjects.";
+    return !to.length ? "Choose a subject." : to[0] === item.now ? "It is already under " + item.now + "." : "";
+  }
+  /* The same row the Courses list writes (coci_lookup.js ccRule): a new key for each save, so Undo takes back only this one. It
+     writes no subject on the course, which waits for the next re-mint. before is the ruling it replaces, or null; a split says
+     which course goes where in parts, as kb/reference/misfile_rulings.json does. */
+  function misfileRow(item, ans, before, at) {
+    var when = new Date(at).toISOString().replace(/\.\d+Z$/, "Z"), J = RULINGS.misfile, also = (ans.secondary || []).filter(Boolean);
+    var v = { mid: item.key, title: item.title, discipline_was: item.now, ruling: ans.ruling, to: ans.ruling === "keep" ? null : ans.ruling === "split" ? ans.to : ans.to[0], words: ans.words || "",
+      similar: false, job: "misfile", via: "cc-round", confidence: ans.conf == null ? null : ans.conf, before: before || null };
+    if (ans.ruling === "move" && also.length) v.secondary = also;
+    if (ans.ruling === "split") v.parts = ans.parts || [];
+    return { course_id: J.prefix + when + "-" + item.key.replace(/\s+/g, "_"), field: J.field, value: v };
+  }
+  var ROUNDS = { misfile: { items: misfileItems, said: misfileSaid, lacks: misfileLacks, row: misfileRow, rule: RULINGS.misfile, noun: "course", hold: "_CCR_LIST::" } };
+
   var JOBS = {
     confirm: { list: "courses", files: [COMMONS], pick: function (F) {
       var T = coursesFacts(F[COMMONS]);
@@ -106,22 +152,21 @@
     remint: { list: "courses", files: ["kb/status/mapped_remint_readiness.json"], pick: function (F) {
       return { keys: F["kb/status/mapped_remint_readiness.json"].ready_ids || [], words: "every M-ID ready to re-mint as mapped" };
     } },
-    misfile: { list: "courses", files: [HELD, "kb/reference/misfile_rulings.json"], pick: function (F) {
-      var done = ruled(F["kb/reference/misfile_rulings.json"], "mid");
-      return { keys: (F[HELD].rows || []).map(function (r) { return r.mid; }).filter(function (m) { return !done[m]; }), words: "the courses with no ruling yet" };
+    misfile: { list: "courses", files: [HELD, RULINGS.misfile.file], pick: function (F, D) {
+      var open = misfileItems(F[HELD], D);
+      return { keys: open.map(function (x) { return x.key; }), words: "the courses with no ruling yet", round: open };
     } },
     doubt: { list: "courses", files: ["kb/ccr_doubt.json"], pick: function (F) {
       return { keys: (F["kb/ccr_doubt.json"].cards || []).map(function (c) { return c.id; }), words: "the common courses whose common subject is in doubt" };
     } },
-    foldlook: { list: "courses", files: [FOLDS, "kb/reference/foldlook_rulings.json"], pick: function (F) {
-      var done = {}; ((F["kb/reference/foldlook_rulings.json"] || {}).rulings || []).forEach(function (r) { done[foldKey(r)] = true; });
-      var open = (F[FOLDS].flagged_for_review || []).filter(function (r) { return !done[foldKey(r)]; });
+    foldlook: { list: "courses", files: [FOLDS, RULINGS.foldlook.file], pick: function (F) {
+      var J = RULINGS.foldlook, D = filedRulings(J, F), open = (F[FOLDS].flagged_for_review || []).filter(function (r) { return !isRuled(J, D, foldlookKey(r)); });
       return { keys: once(open.map(function (r) { return r.from_mid; })), words: "the common courses the flagged local courses came from",
         items: open.map(function (r) { return { key: foldKey(r), title: r.college + " " + r.course + ", " + r.title, note: "from " + r.from_mid + " to " + r.target + " " + (r.target_title || "") }; }) };
     } },
-    foldretire: { list: "courses", files: [FOLDS, "kb/reference/foldretire_rulings.json"], pick: function (F) {
-      var done = ruled(F["kb/reference/foldretire_rulings.json"], "mid");
-      return { keys: (F[FOLDS].emptied_mids || []).map(function (r) { return r.mid; }).filter(function (m) { return !done[m]; }), words: "the M-IDs with no local course left" };
+    foldretire: { list: "courses", files: [FOLDS, RULINGS.foldretire.file], pick: function (F) {
+      var J = RULINGS.foldretire, D = filedRulings(J, F);
+      return { keys: (F[FOLDS].emptied_mids || []).map(function (r) { return r.mid; }).filter(function (m) { return !isRuled(J, D, m); }), words: "the M-IDs with no local course left" };
     } },
     foldstale: { list: "courses" },
     held: { list: "subjects" }, titles: { list: "subjects" }, subjrule: { list: "subjects" },
@@ -146,8 +191,13 @@
     if (!J || !J.pick) return Promise.resolve({ keys: null, items: [], words: "" });
     if (!READ[id]) READ[id] = Promise.all(J.files.map(getJSON)).then(function (got) {
       var by = {}; J.files.forEach(function (f, i) { by[f] = got[i] || {}; });
-      var out = J.pick(by) || {};
-      return { keys: out.keys || null, items: out.items || [], words: out.words || "" };
+      function done(D, offline) {
+        var out = J.pick(by, D) || {};
+        return { keys: out.keys || null, items: out.items || [], words: out.words || "", round: out.round || null, D: D, offline: !!offline };
+      }
+      /* A job with a round reads the live rulings over its file, as the front page does. A failed live read keeps the file. */
+      var K = ROUNDS[id], D = K && filedRulings(K.rule, by);
+      return K ? liveRulings(K.rule, D).then(done, function () { return done(D, true); }) : done(null);
     }).catch(function () { delete READ[id]; return { keys: null, items: [], words: "", failed: true }; });
     return READ[id];
   }
@@ -182,7 +232,8 @@
   }
 
   var api = { JOBS: JOBS, entry: entry, address: address, read: read, bot: bot, said: said, stage: stage, prompt: prompt,
-    rules: { jobs: RULINGS, merge: mergeRulings, ruled: isRuled, file: fileRulings, live: liveRulings, foldlookKey: foldlookKey } };
+    rules: { jobs: RULINGS, merge: mergeRulings, ruled: isRuled, file: fileRulings, live: liveRulings, foldlookKey: foldlookKey },
+    rounds: ROUNDS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.CPL_COMMONS_JOBS = api;
 })(typeof window !== "undefined" ? window : null);

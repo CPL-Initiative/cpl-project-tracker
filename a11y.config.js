@@ -1318,6 +1318,21 @@ async function seedCommonsListsPhase(page, theme) {
   await page.waitForTimeout(500);
 }
 
+// The job round with its form open on a split (College Collections, step 4b). A stand-in reviewer session opens the buttons, and
+// nothing is pressed that saves.
+async function seedCommonsListsRound(page, theme) {
+  await seedCommonsListsJob(page, theme, "courses/job/misfile", false);
+  await page.waitForSelector("#commons-root #ccol-round [aria-keyshortcuts=s]", { state: "attached", timeout: 60000 });
+  await page.evaluate(() => {
+    const S = window.CPL_SESSION, s = { email: "reviewer@example.org", access_token: "check" }, q = (x) => document.querySelector("#commons-root #ccol-round " + x);
+    S.get = () => s; S.isFresh = () => true;
+    q("[aria-keyshortcuts=s]").click(); q("[aria-keyshortcuts=u]").click(); q("[aria-keyshortcuts=c]").click();
+    const a = q("#ccol-round-answer"); a.value = "split"; a.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await page.waitForSelector("#commons-root #ccol-round-of-0", { state: "attached", timeout: 20000 });
+  await page.waitForTimeout(400);
+}
+
 // Credentials that learning partners teach: the filter on, one credential open with its programs listed.
 async function seedCommonsListsTaught(page, theme) {
   await seedCommonsLists(page, theme);
@@ -4052,6 +4067,14 @@ module.exports = {
     routes: [{ hash: "commons/lists/courses/job/misfile", name: "lists-job" }],
     widths: [390, 1440],
     seed: (page) => seedCommonsListsJob(page, "light", "courses/job/misfile", false),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-round-dark": {
+    file: "index.html",
+    title: "CPL Commons canonical lists: the job round with its form open on a split, dark",
+    routes: [{ hash: "commons/lists/courses/job/misfile", name: "lists-round-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsRound(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-lists-job-dark": {

@@ -55,9 +55,12 @@ list and items; `commons_addresses.js` holds each old address and its new home. 
 Phase 1 bar under the masthead (Sam, 2026-12-24: *"a magic progress bar at the top that showed where we've been, are going, and eta"*): done before,
 done in the last 14 days, and left, with the date for Collect and for Curate; the table, the notes and two 30-day charts open in place behind
 *Details*. The front page and the bar read one answer, `phaseOne` in `commons_front.js`, which `scripts/build_priority_items.js` writes into
-`kb/status/priority_items.json` as `phase1`. The page is now named *College Collections*, and the Collect view's card *Collection ETA*. **BUILT
-(`claude/cc-step-4a-job-rules`, S879), step 4a:** the misfile and fold rulings are read in `commons_jobs.js`, one home for the front page, the Priority List
-build and CC, with no change on any page. **NEXT:** step 4b, the job round, `misfile` first.
+`kb/status/priority_items.json` as `phase1`. The page is now named *College Collections*, and the Collect view's card *Collection ETA*. Step 4a merged
+(#5480): the misfile and fold rulings are read in `commons_jobs.js`, one home for the front page, the Priority List build and CC. **BUILT
+(`claude/cc-step-4b-job-round`, S879), step 4b:** the first job round. *Work it here* on `misfile` shows one course at a time, ten to a batch, the most
+confident first, with Save, Change, Skip, Hold and Undo. A save is one `ccr_procedure_request` row; it moves no course until the next re-mint, which reads
+the rulings through `kb/misfile_rulings.py`. **NEXT:** step 5, the `confirm` and `doubt` rounds; #5481 (step 5a) gives each common subject its courses and
+adds a save that only adds. A *confirm* saves one row a course, as the Courses list does today, never the statewide `_SUBJ_DISC::` row the brief names.
 
 **BUILT (`claude/lists-debut-look-s873`, S873; Sam, 2026-12-24: *"Mocks look great!"*, then *"Yes!"* to building it): the
 debut look of `#commons/lists`,** for Sam's debut to the Chancellor's Office team. A masthead with one plain line; AI Assist
