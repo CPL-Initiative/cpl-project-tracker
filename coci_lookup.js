@@ -1775,8 +1775,9 @@
     if (row && JOBS.doubt && Array.isArray(row.issues)) row = Object.assign({}, row, { issues: row.issues.map(function (i) {
       if (!i || i.open !== "#coci-lookup/list/doubt") return i;
       // Every waiting card, listed or not, as the note's headline and the Commons count it (COBIx, 2026-12-02).
-      return Object.assign({}, i, { n: (function (P) { return P.listed.length + P.unlisted.length; })(doubtParts()),
-        words: "common courses (cards) in doubt wait for a ruling on their common subject (" + (JOBS.doubt.discipline || "the active discipline") + ")" });
+      var P = doubtParts(), n = P.listed.length + P.unlisted.length;
+      return Object.assign({}, i, { n: n,
+        words: (n === 1 ? "common course (card) in doubt waits" : "common courses (cards) in doubt wait") + " for a ruling on their common subject (" + (JOBS.doubt.discipline || "the active discipline") + ")" });
     }) });
     wrap.appendChild(api.line({ row: row, error: pg.error != null ? pg.error : (pg.done && !pg.row ? "" : null), folded: folded, foldId: "ccl-fold", top: ["#tab-coci-lookup .cplcoci-lede"],
       onToggle: function () { L.dashFolded = !L.dashFolded; mountList(); },

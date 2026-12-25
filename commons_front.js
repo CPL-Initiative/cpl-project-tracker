@@ -1866,6 +1866,12 @@
         metric: (SP ? fmt(SP.active.length) + " await your call; " + fmt(noN - SP.active.length) + " more are loaded, queued on COBI, covered by a ruling or parked (Settled and parked, below). In all, " : "")
           + plural(noN, "college", "colleges") + " with no SLOs and no objectives on any course on a program active in COCI; " + fmt(stuckL.length) + " of them stuck, with no read that can run"
           + (fixes.length ? " (" + fixes.slice(0, 4).map(function (k) { return fmt(byFix[k]) + " " + k; }).join("; ") + (fixes.length > 4 ? "; " + fmt(fixes.length - 4) + " other reasons" : "") + ")" : ""),
+        /* The same words, one to a line, for AI Assist on the lists page (a reason list is an array). */
+        metricLines: (SP ? [fmt(SP.active.length) + (SP.active.length === 1 ? " awaits" : " await") + " your call",
+            fmt(noN - SP.active.length) + (noN - SP.active.length === 1 ? " more is" : " more are") + " loaded, queued on COBI, covered by a ruling or parked"] : [])
+          .concat([plural(noN, "college", "colleges") + " in all with no SLOs and no objectives on any course on a program active in COCI",
+            fmt(stuckL.length) + " stuck, with no read that can run" + (fixes.length ? ":" : "")])
+          .concat(fixes.length ? [fixes.slice(0, 4).map(function (k) { return fmt(byFix[k]) + ": " + k; }).concat(fixes.length > 4 ? [fmt(fixes.length - 4) + " other reasons"] : [])] : []),
         counted: "College Data Collection's nothing-loaded list (kb/status/commons_data.json's live outcomes) and its Course outlines stuck filter (commons_data.js outlineState: nothing loaded, and a kb/course_outcomes/queue.json verdict or no read scripts/next_slo_colleges.py can run)",
         first: (SP ? SP.active : firstL).slice(0, 3).map(function (c) { return c.name + (SP && c.why ? " (" + c.why + ")" : ""); }).join(", ") + ((SP ? SP.active : firstL).length > 3 ? ", and " + fmt((SP ? SP.active : firstL).length - 3) + " more on the view." : "."),
         x: SP ? SP.active.length : undefined, activeList: SP ? SP.active : null, parked: SP ? SP.parked : null,
