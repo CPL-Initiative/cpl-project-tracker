@@ -4093,6 +4093,14 @@ module.exports = {
     seed: (page) => seedCommonsListsRound(page, "light", "foldlook"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
+  "commons-lists-nosubj": {
+    file: "index.html",
+    title: "CPL Commons canonical lists: a credential with no common subject, its form open from a guess",
+    routes: [{ hash: "commons/lists/exhibits/job/nosubj", name: "lists-nosubj" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsRound(page, "light", "nosubj"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
   "commons-lists-job-dark": {
     file: "index.html",
     title: "CPL Commons canonical lists: a job whose items sit beside the list, dark",

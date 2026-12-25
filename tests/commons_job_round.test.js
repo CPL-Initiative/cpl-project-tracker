@@ -320,7 +320,7 @@ function mount(opt) {
   check("(N) ⭐ Undo takes both rows back and the credential returns", !p.live.some((r) => r.course_id === CR + "Lab Safety") && p.item() === "Lab Safety" && p.rows() === 2, JSON.stringify(p.live));
   await p.press(p.key("s"));
   const sentN = p.writes().length; await p.press(p.key("a"));
-  check("(N) ⭐ with no guess the box is empty, and a save asks for a subject", p.item() === QT && p.$("#ccol-round-to").value === "" && p.writes().length === sentN && p.said() === "Choose a common subject." && /Issuer: Local High School\. No course that gives credit/.test(p.all()), p.said());
+  check("(N) ⭐ with no guess the box is empty, and a save asks for a subject", p.item() === QT && p.$("#ccol-round-to").value === "" && p.writes().length === sentN && p.said() === "Choose a common subject." && p.d.activeElement.id === "ccol-round-to" && !p.$("#ccol-round-answer") && /Issuer: Local High School\. No course that gives credit/.test(p.all()), p.said());
   await p.pick("#ccol-round-to", "Physics"); p.$("#ccol-round-why").value = "It is a physics lab card"; p.$("#ccol-round-why").dispatchEvent(new p.w.Event("input", { bubbles: true })); await p.press(p.key("a"));
   two = last(p).body;
   check("(N) ⭐ the reason goes with the source, and a title with quotes saves and comes back", two[0].course_id === CR + QT && two[0].value === "PHYS" && two[1].value === "a reviewer's pick: It is a physics lab card", JSON.stringify(two));

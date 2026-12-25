@@ -430,14 +430,14 @@
      its form shows at once (start), from a guess where the title's words gave one. A save is the two rows the subject fill writes
      (kb/_exhibit_subject_fill.py), the subject's code and where it came from, and it only adds. The Exhibits page reads both live. */
   var CRED = "_CREDENTIAL_REVIEW::", SUBJ = "subj_override", SUBJ_FROM = "subj_source";
-  var NO_SUBJECT = { "no signal": "No course that gives credit for it names a subject, and neither does its issuer.", "courses split": "The courses that give credit for it sit under different subjects." };
+  var NO_SUBJECT = { "no signal": "No course that gives credit for it names a subject", "courses split": "The courses that give credit for it sit under different subjects." };
   function nosubjItems(W, S) {
     var all = (S && S.disciplines) || {}, named = {};
     Object.keys(all).forEach(function (n) { named[all[n].canonical_subj4] = n; });
     return ((W && W.items) || []).filter(function (x) { return x && x.title; }).map(function (x) {
       var guess = named[x.suggested] || "";
       return { key: x.title, title: x.title, now: "", open: [{ id: x.title }], reads: [], other: "move", start: { to: guess ? [guess] : [] }, guess: guess,
-        issuer: x.issuer || "", exhibits: x.exhibits || [], why: NO_SUBJECT[x.why] || x.why || "" };
+        issuer: x.issuer || "", exhibits: x.exhibits || [], why: (NO_SUBJECT[x.why] || x.why || "") + (x.why !== "no signal" ? "" : x.issuer ? ", and neither does its issuer." : ", and no issuer is on file.") };
     }).sort(nosubjOrder);
   }
   function nosubjOrder(a, b) { return (b.guess ? 1 : 0) - (a.guess ? 1 : 0) || (a.key < b.key ? -1 : 1); }
