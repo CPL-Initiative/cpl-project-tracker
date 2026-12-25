@@ -1087,7 +1087,9 @@ async function seedCommonsBar(page, theme) {
 // The CPL Commons folded to one card (S729, S730): reached by its title, since #commons/card/<key> opens the card's list in College
 // Collections now (commons_addresses.js).
 async function seedCommonsFold(page, theme) {
+  await page.evaluate(() => { if (location.hash !== "#commons") location.hash = "commons"; });
   await page.waitForSelector("#commons-root .cmf a[data-fold='courses']", { state: "attached", timeout: 60000 });
+  await page.waitForTimeout(1500);   /* the page's own click handler comes after its first draw */
   await page.evaluate(() => document.querySelector("#commons-root .cmf a[data-fold='courses']").click());
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
   await page.waitForSelector("#cmf-foldview:not([hidden]) .cmf-card[data-key='courses']", { state: "attached", timeout: 60000 });
