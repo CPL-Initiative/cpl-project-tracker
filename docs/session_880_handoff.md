@@ -21,6 +21,8 @@ and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, a
   `M`, so CC needs a way to open the bar alone: draft, `CPL_COMMONS_FRONT` gets an entry that loads `M` and draws only the bar over CC (nothing else of the front page), asked for only when an address or a link names `#commons/bar/...`. `viewAddress` (`commons.js` ~729) must then report the bar's address over CC. The bar opens inside
   `boot(root, C, opts)` (5683; `opts.bar` at 5749) through `openBar(tab, o)` (5399), and `barArrive` (5456) takes a later address. Still to read: the rest of the
   boot, `#commons/course/<id>`, and which other tabs embed the front page.
+  **The sidebar's behaviors, from `tests/commons_priority_list.test.js` (P1) to (P9), against AI Assist:** the job list with the file's own figures, the bot from the config file, *Next job*, Escape to close, 24px targets, and COBI's name are in CC. **Left to check in a browser:** Back closes the desk or the job; a save moves the job's
+  own figure at once ((P5): the metric follows the save); after a job closes, the focus returns to what opened it; a wide and a 1,000px window both keep the list beside the panel ((P3)).
 - Every node test needs `NODE_PATH=/tmp/claude-0/s/846507693353/scratchpad/jsd/node_modules` set in the same command. The seventeenth compact's line is on #3358 (22:13Z); the eighteenth owes one.
 
 ## Sam's words
