@@ -48,6 +48,7 @@ on:
       - "Secret scan"
       - "Source CPL Stories"
       - "Stories sync"
+      - "Test durations refresh"
       - "Weekly reflections summary (public-safe)"
       - "cos-authority-sync"
       - "moc-crosswalk-sync"
