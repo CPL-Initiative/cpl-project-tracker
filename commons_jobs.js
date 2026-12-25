@@ -355,6 +355,8 @@
     var n = idsOf(item, ans).length, what = n === 1 ? item.open[0].r.college + " " + item.open[0].r.course : n === 2 ? "both courses" : "all " + count(n, "course", "courses");
     return ans.ruling === "fold" ? "fold " + what + " into " + item.into.join(" and ") : "keep " + what + " in " + item.now;
   }
+  /* A course held by rule has one answer. */
+  function foldlookLacks(item, ans) { var c = ans.ruling === "fold" && item.open.filter(function (x) { return x.why.rule; })[0]; return c ? c.why.rule + "." : ""; }
   function foldlookLine(item) { return "Held from the fold into " + item.into.join(" and ") + ". A fold is not a C-ID approval."; }
   function foldlookFacts(item) {
     var L = item.open, n = L.length, signs = [], text = L.filter(function (c) { return c.near != null; });
@@ -406,17 +408,17 @@
     return ((file && file.emptied_mids) || []).filter(function (x) { return x && x.mid && !isRuled(RULINGS.foldretire, D, x.mid); }).map(function (x) {
       var L = by[x.mid] || [], conf = Math.round(mean(L.map(function (r) { var e = r.evidence || {}; return mean([share(e.pattern_title_match), share(e.margin_over_second), rank(r)]); })));
       return { key: x.mid, title: x.title || "", now: x.mid, open: [{ id: x.mid }], moved: L, before: x.members_before, other: "keep", conf: conf,
-        reads: [{ ruling: "retire", to: [], conf: conf, why: "How sure the " + (L.length === 1 ? "match is that moved its course" : "matches are that moved its courses") }] };
+        reads: [{ ruling: "retire", to: [], conf: conf, why: "As sure as the " + (L.length === 1 ? "match that moved its course" : "matches that moved its courses") }] };
     }).sort(byConf);
   }
   function foldretireSaid(item, ans) { return ans.ruling + " " + item.key; }
   function foldretireLacks(item, ans) { return ans.ruling === "keep" && !String(ans.words || "").trim() ? "Say why it stays." : ""; }
   function foldretireLine(item, name, titleOf) {
-    return "Every course it held now sits in a C-ID group." + (titleOf.known && titleOf(item.key) ? " The list still shows them here until the number retires." : "");
+    return "Every course it held now sits in a C-ID group." + (titleOf.known && titleOf(item.key) ? " The list still shows them under this M-ID until it retires." : "");
   }
   function foldretireFacts(item) {
     var L = item.moved;
-    return L.length ? [{ label: "Where its courses went", lines: L.slice(0, 8).map(function (r) { return r.college + " " + r.course + ", " + r.title + ", to " + r.target + " " + (r.target_title || ""); }).concat(L.length > 8 ? ["and " + (L.length - 8) + " more"] : []) }] : [];
+    return L.length ? [{ label: "Where its courses went", named: true, lines: L.slice(0, 8).map(function (r) { return r.college + " " + r.course + ", " + r.title + ", to " + r.target + " " + (r.target_title || ""); }).concat(L.length > 8 ? ["and " + (L.length - 8) + " more"] : []) }] : [];
   }
   function foldretireRows(item, ans) {
     var J = RULINGS.foldretire;
@@ -443,12 +445,12 @@
     after: confirmAfter, start: confirmStart, less: confirmLeft, rest: confirmRest, order: confirmOrder,
     shows: function (item) { return { ids: item.open.map(function (c) { return c.id; }), words: "the courses under " + item.now + " that wait for a confirm" }; },
     one: function (item, id, titleOf) { return { key: id, title: titleOf(id), now: item.now, job: "confirm", reads: [], other: "move", round: ROUNDS.doubt }; } };
-  ROUNDS.foldlook = { items: foldlookItems, said: foldlookSaid, lacks: function () { return ""; }, line: foldlookLine, facts: foldlookFacts, check: foldCheck(RULINGS.foldlook, foldlookRows), rule: RULINGS.foldlook, noun: "common course", hold: "_CCR_LIST::foldlook::",
+  ROUNDS.foldlook = { items: foldlookItems, said: foldlookSaid, lacks: foldlookLacks, line: foldlookLine, facts: foldlookFacts, check: foldCheck(RULINGS.foldlook, foldlookRows), rule: RULINGS.foldlook, noun: "common course", hold: "_CCR_LIST::foldlook::",
     rows: foldlookRows, answers: [["fold", "Fold it into the C-ID group"], ["keep", "Keep it in its common course"]], two: "The answer with more behind it is first.", note: "A save moves no course. A fold waits for the next build of the fold file.",
     after: foldlookAfter, rest: foldlookRest, order: byConf,
     one: function (item, id) {
       var c = item.open.filter(function (x) { return x.id === id; })[0] || item.open[0];
-      return { key: c.id, title: c.r.title || "", now: item.key, into: [(c.r.target + " " + (c.r.target_title || "")).trim()], open: [c], reads: [], other: item.reads[0].ruling === "keep" ? "fold" : "keep", round: ROUNDS.foldlook };
+      return { key: c.id, title: c.r.title || "", now: item.key, into: [(c.r.target + " " + (c.r.target_title || "")).trim()], open: [c], reads: [], other: item.reads[0].ruling === "keep" && !c.why.rule ? "fold" : "keep", answers: c.why.rule ? [ROUNDS.foldlook.answers[1]] : null, round: ROUNDS.foldlook };
     } };
   ROUNDS.foldretire = { items: foldretireItems, said: foldretireSaid, lacks: foldretireLacks, line: foldretireLine, facts: foldretireFacts, check: foldCheck(RULINGS.foldretire, foldretireRows), rule: RULINGS.foldretire, noun: "M-ID", hold: "_CCR_LIST::foldretire::",
     rows: foldretireRows, answers: [["retire", "Retire it"], ["keep", "Keep it"]], why: function (ruling) { return ruling === "keep" ? "Why it stays" : ""; }, note: "A save deletes nothing. The number retires at the next re-mint.",

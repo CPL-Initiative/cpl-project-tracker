@@ -3033,7 +3033,7 @@
       box.appendChild(el("p", { text: "Give one course an answer of its own. The others stay in this item." }));
       pick("ccol-round-course", "Which course", x.open.map(function (c) { return [c.id, c.name || c.id + " " + titleOf(c.id)]; }), E.course, function (v) { E.course = v; });
     }
-    pick("ccol-round-answer", "Your answer", K.answers, E.ruling, function (v) { E.ruling = v; });
+    pick("ccol-round-answer", "Your answer", it.answers || K.answers, E.ruling, function (v) { E.ruling = v; });
     if (E.ruling === "move") {
       pick("ccol-round-to", "Move it to", subjects, E.to[0], function (v) { E.to = [v]; if (E.secondary[0] === v) E.secondary = []; });
       if (K.second) pick("ccol-round-also", "Also list it under (optional)", [["", "No second subject"]].concat(subjects.slice(1).filter(function (o) { return o[0] !== E.to[0]; })), E.secondary[0], function (v) { E.secondary = [v]; });
@@ -3084,7 +3084,7 @@
       var facts = K.facts(x, titleOf);
       facts.forEach(function (f) {
         if (!f.label) { f.lines.forEach(function (t) { box.appendChild(el("p", { text: t })); }); return; }
-        if (facts.length > 1 || K.shows) box.appendChild(el("p", { class: "ccol-src", text: f.label + ":" }));
+        if (facts.length > 1 || K.shows || f.named) box.appendChild(el("p", { class: "ccol-src", text: f.label + ":" }));
         box.appendChild(el("ul", { class: "ccol-round-of", "aria-label": f.label }, f.lines.map(function (t) { return el("li", { text: t }); })));
       });
       if (x.reads.length > 1) box.appendChild(el("p", { text: K.two }));
