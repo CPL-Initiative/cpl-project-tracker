@@ -42,7 +42,8 @@ PATTERNS = [
 ROLE_CONTACT_FILES = {
 }
 # Shared role mailboxes, never a person: the MAP team's inbox is how a college or student reaches the team.
-ROLE_ADDRESSES = {"map@rccd.edu", "you@rccd.edu", "you@cccco.edu", "name@rccd.edu", "name@cccco.edu"}  # you@, name@: form placeholders
+ROLE_ADDRESSES = {"map@rccd.edu", "you@rccd.edu", "you@cccco.edu", "name@rccd.edu", "name@cccco.edu",  # you@, name@: form placeholders
+                  "top2cip@cccco.edu"}  # the Chancellor's Office TOP to CIP mailbox (Sam, 2026-12-25: "Staff email is ok")
 
 
 def published_files(only=None):
