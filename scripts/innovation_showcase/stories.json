@@ -638,23 +638,23 @@
   "fullName": "Jason E.",
   "logo": "logos/san-diego-miramar-college.png",
   "frame": {
-   "x": 39,
-   "y": 32,
-   "py": 32,
+   "x": 23,
+   "y": 25,
+   "py": 25,
    "z": 100,
    "fit": false
   },
   "crops": {
    "hero_desktop": {
     "x": 0.0,
-    "y": 0.1056,
+    "y": 0.1242,
     "w": 1.0,
     "h": 0.4839
    }
   },
   "focus": {
-   "x": 0.39,
-   "y": 0.32
+   "x": 0.23,
+   "y": 0.25
   },
   "photoFrom": "stories/jason-1798206938980.jpg"
  },
