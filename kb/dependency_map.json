@@ -4,10 +4,10 @@
   "supabase_tables": 545,
   "rpcs": 74,
   "edge_functions": 16,
-  "file_datasets": 1822,
+  "file_datasets": 1824,
   "external_services": 216,
-  "consumers": 874,
-  "workflows": 85,
+  "consumers": 876,
+  "workflows": 86,
   "data_js_files": 73,
   "tabs": 39
  },
@@ -1414,7 +1414,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2611,
+     "line": 2656,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -6930,6 +6930,13 @@
      "line": 50
     },
     {
+     "id": "script:kb/_audit_group_followers.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 191
+    },
+    {
      "id": "script:kb/_build_cid_pattern_folds.py",
      "kind": "script",
      "direction": "read",
@@ -7103,7 +7110,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 86
+     "line": 89
     },
     {
      "id": "script:kb/_build_oc_medical_assistant_crosswalk.py",
@@ -7786,7 +7793,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3356,
+     "line": 3402,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -11534,6 +11541,13 @@
      "direction": "run",
      "how": "yaml",
      "line": 0
+    },
+    {
+     "id": "workflow:test-durations-refresh.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
     }
    ],
    "served": false,
@@ -12265,6 +12279,13 @@
     },
     {
      "id": "workflow:live-data-checks.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    },
+    {
+     "id": "workflow:test-durations-refresh.yml",
      "kind": "workflow",
      "direction": "run",
      "how": "yaml",
@@ -14171,11 +14192,25 @@
      "line": 90
     },
     {
+     "id": "script:kb/_apply_cid_claim_holds.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 41
+    },
+    {
      "id": "script:kb/_audit_cid_claims.py",
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 136
+     "line": 175
+    },
+    {
+     "id": "script:kb/_audit_group_followers.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 192
     },
     {
      "id": "script:kb/_desc_consolidation_dryrun.py",
@@ -14230,7 +14265,7 @@
      "kind": "script",
      "direction": "write",
      "how": "literal",
-     "line": 159
+     "line": 208
     }
    ],
    "producers": [
@@ -23046,6 +23081,13 @@
      "line": 56
     },
     {
+     "id": "script:kb/_audit_cid_claims.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 187
+    },
+    {
      "id": "script:kb/_build_remint_blast_radius.py",
      "kind": "script",
      "direction": "read",
@@ -24748,7 +24790,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 139
+     "line": 182
     },
     {
      "id": "script:kb/_build_college_courses.py",
@@ -24790,6 +24832,13 @@
      "direction": "read",
      "how": "literal",
      "line": 63
+    },
+    {
+     "id": "script:kb/_audit_group_followers.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 194
     },
     {
      "id": "script:kb/_build_cr_reference.py",
@@ -24905,6 +24954,19 @@
     }
    ],
    "served": true,
+   "main_committers": []
+  },
+  "file:kb/reference/cid_group_followers_read.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_audit_group_followers.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 43
+    }
+   ],
+   "served": false,
    "main_committers": []
   },
   "file:kb/reference/cid_pattern_folds.json": {
@@ -37044,6 +37106,17 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/durations.json": {
+   "consumers": [],
+   "producers": [
+    {
+     "by": "workflow:test-durations-refresh.yml",
+     "how": "commit"
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/eacr_matrix_payload_test.py": {
    "consumers": [
     {
@@ -41929,6 +42002,13 @@
      "direction": "run",
      "how": "yaml",
      "line": 0
+    },
+    {
+     "id": "workflow:test-durations-refresh.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
     }
    ],
    "served": false,
@@ -43279,7 +43359,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 135
+     "line": 174
     },
     {
      "id": "script:kb/_build_aligned_exhibits.py",
@@ -43841,7 +43921,14 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 134
+     "line": 173
+    },
+    {
+     "id": "script:kb/_audit_group_followers.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 190
     },
     {
      "id": "script:kb/_build_ccr_atlas_extract.py",
@@ -102362,6 +102449,24 @@
    "chain": [],
    "urls": []
   },
+  "test-durations-refresh.yml": {
+   "name": "Test durations refresh",
+   "crons": [
+    "0 13 * * 1"
+   ],
+   "scripts": [
+    "kb/_build_commons_data_status.py",
+    "kb/_collect_hunts.py",
+    "tests/run.js"
+   ],
+   "adds": [
+    "tests/durations.json"
+   ],
+   "push": null,
+   "deploys": [],
+   "chain": [],
+   "urls": []
+  },
   "typesafe-smoke.yml": {
    "name": "TypeSafe (Jev) smoke test",
    "crons": [],
@@ -102789,6 +102894,7 @@
   "kb/reference/blocked_catalog_hunt.json",
   "kb/reference/blocked_hosts.json",
   "kb/reference/blocked_program_colleges.json",
+  "kb/reference/cid_group_followers_read.json",
   "kb/reference/cip_taxonomy_2026-09.pdf",
   "kb/reference/cip_taxonomy_202609.json",
   "kb/reference/coci_false_college_rows.json",
