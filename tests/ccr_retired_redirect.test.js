@@ -10,9 +10,11 @@ function land(hash) {
     <nav class="cpl-tabs">
       <button class="cpl-tab" data-tab="dashboard">Dashboard</button>
       <button class="cpl-tab" data-tab="coci-lookup">Courses and Programs</button>
+      <button class="cpl-tab" data-tab="commons">CPL Commons</button>
     </nav>
     <div class="cpl-tab-pane" data-tab="dashboard"></div>
     <div class="cpl-tab-pane" data-tab="coci-lookup"></div>
+    <div class="cpl-tab-pane" data-tab="commons"></div>
   </body></html>`;
   const dom = new JSDOM(html, { url: "https://example.org/index.html" + hash, runScripts: "outside-only" });
   const w = dom.window;
@@ -26,7 +28,7 @@ function land(hash) {
 ["#unified-courses", "#unified-courses/list", "#unified-courses/map", "#unified-courses/list/anything"].forEach(function (h) {
   const w = land(h);
   check(h + " rewrites to #commons/lists/courses and opens it", w.location.hash === "#commons/lists/courses" &&
-    w.document.querySelector('.cpl-tab-pane[data-tab="coci-lookup"]').classList.contains("active"), w.location.hash);
+    w.document.querySelector('.cpl-tab-pane[data-tab="commons"]').classList.contains("active"), w.location.hash);
 });
 check("a longer name sharing the prefix is left alone", land("#unified-courses-old").location.hash !== "#commons/lists/courses");
 
