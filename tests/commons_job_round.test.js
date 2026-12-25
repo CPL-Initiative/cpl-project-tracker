@@ -293,6 +293,11 @@ function mount(opt) {
   check("(L) ⭐ one course takes its own answer, the other one, and the rest stay in hand", last(p).body.length === 1 && /B College\|ART 12/.test(last(p).body[0].course_id) && JSON.parse(last(p).body[0].value).ruling === "fold" && p.item().indexOf("BIOL M1001") === 0 && !!p.btn("Save: keep A College ART 2 in BIOL M1001"), p.all().slice(0, 400));
   p = await FL(); p.live.push({ course_id: "_CID_FOLD_LOOK::A College|ART 2|BIOL M1001|ARTS 210", field: "cid_pattern_fold_look", value: JSON.stringify({ ruling: "fold" }), reviewed_at: "2026-12-25T18:00:00Z" }); await p.press(p.key("a"));
   check("(L) ⭐ a course somebody ruled on meanwhile keeps that answer", last(p).body.length === 1 && /B College/.test(last(p).body[0].course_id) && /1 course already held a saved answer and stayed as saved\./.test(p.said()) && JSON.parse(p.live[0].value).ruling === "fold", p.said());
+  FOLDS.flagged_for_review.push(FO("C College", "ART 2H", "Painting II - Honors", "BIOL M1001", "ARTS 210", "Honors variant", 0.9));
+  p = await FL(); await p.press(p.key("c")); await p.pick("#ccol-round-course", "C College|ART 2H|BIOL M1001|ARTS 210");
+  check("(L) ⭐ beside courses that may fold, an Honors course offers keep alone (COBIx on #5489)", !p.$("#ccol-round-answer"), p.said());
+  await p.press(p.$(".ccol-round-form .ccol-next"));
+  check("(L) ⭐ and saves keep, never the answer left from another course", /C College\|ART 2H/.test(last(p).body[0].course_id) && JSON.parse(last(p).body[0].value).ruling === "keep", JSON.stringify(last(p).body));
 
   /* (T) */
   p = mount(Object.assign({ job: "foldretire" }, FF())); await p.open();
