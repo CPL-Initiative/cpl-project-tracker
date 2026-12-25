@@ -8,10 +8,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 # Session 878 handoff (from Sky 877, 2026-12-25 UTC)
 
-You are Sky 878. Sam asked for this checkpoint (*"Ready for checkpoint?"*). It is the full one. Skipped: the Pipeline tab (no re-mint, no auditor count moved), `README.md`
+You are Sky 878. Sam ran `/checkpoint` again after the first one merged. This is the full one, because a tab left the visitors' menu in between. Skipped: the Pipeline tab (no re-mint, no auditor count moved), `README.md`
 (nothing it describes changed), a new KB note (two notes already hold the lessons) and the whole-harvest measure (the harvest did not move).
 
-Spend: not available; 2026-12-25T01:33Z to 2026-12-25T04:25Z.
+Spend: not available; 2026-12-25T01:33Z to 2026-12-25T04:24Z.
 
 ## Standing block
 1. Start the COBIx watcher in the background: `bash scripts/cobix_watch.sh [state dir]`. Clone with `git clone --filter=blob:none` (or `--depth=1`).
@@ -22,7 +22,7 @@ Spend: not available; 2026-12-25T01:33Z to 2026-12-25T04:25Z.
 5. **Merge order now:** nothing of Sky 877's waits. The test timings job may add one pull request, from `bot/test-durations`.
 
 ## Sam's words this session
-- *"let's keep rolling with our queue"*, with COBIx's friction step, then COBIx's two CI patches (#5439 and #5446), then *"Ready for checkpoint?"* and *"Yes"* to saving it.
+- *"let's keep rolling with our queue"*, with COBIx's friction step, then COBIx's two CI patches (#5439 and #5446), then *"Ready for checkpoint?"* and *"Yes"* to saving it, then *"Handoff?"* and `/checkpoint`.
 - On #5446: the timings, before and after, go in the pull request's text.
 
 ## Next, in order
@@ -71,7 +71,9 @@ C-ID, and twelve come back) · #5432 (two lanes as one note each) · #5433 and #
 together) · #5441 (`main` repaired) · #5444 (77 titles, 474 courses, leave a C-ID they do not match) · #5439 (the weekly timings job) · #5443 (the slowest test in three files) · #5446 (COBIx's
 checks patch: a full run went from 19.1 to 17.1 minutes) · vault note CPLBrain#1105.
 
-**Friction:** #5445. The short set of checks missed the one that then failed on `main`.
+**Friction:** #5445. The short set of checks missed the one that then failed on `main`. Nothing new since.
+
+**Wiki candidates, not written (`/wiki-ingest`):** how one college's C-ID claim spreads to every course with the same title; the weekly friction loop.
 
 ## Then, from the lanes' NEXT lines
 - [`noncredit-cip-categories`](reference/lanes/noncredit-cip-categories.md), [`disposition-grain-student-detail`](reference/lanes/disposition-grain-student-detail.md) (deletion waits on Sam's word),

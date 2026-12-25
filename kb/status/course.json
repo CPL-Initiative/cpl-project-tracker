@@ -103,7 +103,7 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-25T03:55:27Z",
+  "written_at": "2026-12-25T04:24:40Z",
   "project": "course",
   "next_step": {
     "title": "Read the moved courses back",
@@ -112,7 +112,7 @@
   "changes": [
     {
       "at": "2026-12-25T03:39Z",
-      "text": "77 course titles, 474 courses, leave a C-ID they do not match (pull request 5444, open)."
+      "text": "77 course titles, 474 courses, leave a C-ID they do not match (pull request 5444)."
     },
     {
       "at": "2026-12-25T02:47Z",

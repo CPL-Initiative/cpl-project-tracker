@@ -1,0 +1,26 @@
+{
+ "what": "One cpl_memory fact from Sky 877 (tests are timed weekly on a GitHub runner, #5439). It takes the place of a session's row of 2026-10-31 that told a reader to time the tests by hand; that row is marked superseded, not deleted.",
+ "written_at": "2026-12-25",
+ "actor": "Sky 877",
+ "row_count": 1,
+ "slugs": [
+  "f-tests-timed-weekly-s877-2026-12-25"
+ ],
+ "ids": [
+  "5d2f7c1a-8e43-4b96-a1d7-6c0e93b4f528"
+ ],
+ "updated": [
+  {
+   "slug": "test-shards-balanced-by-measured-time-2026-10-31",
+   "id": "6b28ae56-ecc8-4900-af55-4abb57031262",
+   "log_ids": [
+    "b81e04d6-27f9-4c3a-9e52-17a5d8c36f0b"
+   ]
+  }
+ ],
+ "log_ids": [
+  "e3a96b70-5c18-4f2d-8b07-d42f6e1c9a35"
+ ],
+ "rollback": "write back the status and superseded_by held in cpl_memory_log.before of log row b81e04d6-27f9-4c3a-9e52-17a5d8c36f0b; then delete the log row e3a96b70-5c18-4f2d-8b07-d42f6e1c9a35 and the cpl_memory row f-tests-timed-weekly-s877-2026-12-25.",
+ "live_select": "the call returns one new row, status proposed, and the older row with status superseded"
+}
