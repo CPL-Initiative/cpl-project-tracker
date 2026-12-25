@@ -38,6 +38,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ART = os.path.join(ROOT, "kb", "coci_articulations.json")
 HOLDS = os.path.join(ROOT, "kb", "reference", "cid_claim_holds.json")
 LOOKUP = os.path.join(ROOT, "coci_lookup_data.js")
+JOINS = os.path.join(ROOT, "kb", "cid_articulation_joins.json")
 OUT = os.path.join(ROOT, "kb", "cid_claim_holds_out")
 
 
@@ -50,20 +51,40 @@ def load_holds():
         return json.load(f).get("holds", [])
 
 
-def other_claimants(hold):
-    """Other courses at the held college whose COCI row claims the same C-ID."""
+def other_claimants(hold, lookup=LOOKUP, joins=JOINS):
+    """The held college's other courses in the claimed C-ID: by their own COCI claim, or by an ASCCC approval.
+
+    Both count, because the member export seats both. Counting the claims alone took Mt. San Antonio out of AJ 110 when
+    its AD 1 was held, though its ADJU 1 The Administration of Justice System holds the approval and claims nothing in
+    COCI (Sky 877, 2026-12-25)."""
     try:
-        txt = open(LOOKUP, encoding="utf-8").read()
+        with open(lookup, encoding="utf-8") as f:
+            txt = f.read()
         doc = json.loads(txt[txt.index("{"): txt.rindex("}") + 1])
+        with open(joins, encoding="utf-8") as f:
+            approvals = json.load(f)
     except (IOError, ValueError):
         return None  # unknown: keep the college on the offering list
     cols = doc.get("colleges") or []
-    out = 0
-    for r in doc.get("rows") or []:
-        if r[0] < len(cols) and cols[r[0]] == hold["college"] and norm(r[8]) == norm(hold["claimed_cid"]) \
-                and norm(r[1]) != norm(hold["control_number"]):
-            out += 1
-    return out
+    held, claimed = norm(hold["control_number"]), norm(hold["claimed_cid"])
+    others = {norm(r[1]) for r in doc.get("rows") or []
+              if r[0] < len(cols) and cols[r[0]] == hold["college"] and norm(r[8]) == claimed}
+    others |= {norm(a.get("control_number")) for a in approved_rows(approvals)
+               if a.get("college") == hold["college"] and norm(a.get("cid")) == claimed}
+    return len(others - {held})
+
+
+def approved_rows(node):
+    """Every ASCCC approval row in kb/cid_articulation_joins.json, wherever the file keeps it."""
+    if isinstance(node, dict):
+        if "cid" in node and "control_number" in node:
+            yield node
+            return
+        node = node.values()
+    elif not isinstance(node, list):
+        return
+    for child in node:
+        yield from approved_rows(child)
 
 
 def held_course(rec, hold):

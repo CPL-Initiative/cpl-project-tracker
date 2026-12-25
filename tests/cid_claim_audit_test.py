@@ -8,8 +8,11 @@ differs. Run from the repo root: python3 tests/cid_claim_audit_test.py
 """
 import importlib.util
 import inspect
+import json
 import os
+import re
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 spec = importlib.util.spec_from_file_location("audit", os.path.join(ROOT, "kb", "_audit_cid_claims.py"))
@@ -58,6 +61,47 @@ CHECKS = [
      B.cid_of("HIST 150", "CCC000000001", held) == "HIST 150" and B.cid_of("PHS 100", "CCC000520534", held) == "PHS 100"),
     ("the catalog build takes each C-ID through the hold", "cid_of(claimed, control, held)" in BUILD and '"cid": cid,' in BUILD),
     ("an ASCCC approval clears the claim", "HES 1" not in {x["n"] for x, _ in A.group_findings("HIST 150", group, {("C4", "HIST 150")}, desc)}),
+]
+# A held course keeps its place (Sky 877, 2026-12-25). West Los Angeles' ADDICST 1 was homed in COUN M1010; a re-mint renamed
+# that identity ADDS M1010, nothing renamed the home, and the course sat in no common course at all. The same day the apply
+# script would have taken Mt. San Antonio out of AJ 110, because it counted COCI claims and not ASCCC approvals.
+import _apply_cid_claim_holds as H  # noqa: E402
+import alias_chain  # noqa: E402
+
+HOLDS = H.load_holds()
+APPROVED = {}
+with open(H.JOINS, encoding="utf-8") as f:
+    for row in H.approved_rows(json.load(f)):
+        APPROVED.setdefault(row["control_number"], set()).add(row["cid"])
+
+
+def home_today(home, as_of):
+    """The id a home written on as_of carries now: the maps of the re-mints dated after it, in order."""
+    later = [p for p in alias_chain.ALIAS_MAPS if (re.search(r"20\d\d-\d\d-\d\d", p) or [""])[0] > as_of]
+    return alias_chain.resolve_id(home, alias_chain.load_maps(later))
+
+
+def others(approval):
+    """other_claimants for a held course whose college has a second course, approved under `approval`, claiming nothing."""
+    with tempfile.TemporaryDirectory() as d:
+        look, join = os.path.join(d, "lookup.js"), os.path.join(d, "joins.json")
+        rows = [[0, "CCC1", "AD", "1", "Addiction", 3, "C", "", "AJ 110"], [0, "CCC2", "ADJU", "1", "Justice", 3, "C", "", ""]]
+        with open(look, "w", encoding="utf-8") as f:
+            f.write("window.X = " + json.dumps({"colleges": ["A College"], "rows": rows}) + ";")
+        with open(join, "w", encoding="utf-8") as f:
+            json.dump({"joins": [{"control_number": "CCC2", "cid": approval, "college": "A College"}]}, f)
+        return H.other_claimants({"college": "A College", "control_number": "CCC1", "claimed_cid": "AJ 110"}, look, join)
+
+
+STALE = [(h["college"], h["course"], h["home"], home_today(h["home"], h["home_as_of"])) for h in HOLDS
+         if home_today(h["home"], h["home_as_of"]) != h["home"]]
+CHECKS += [
+    ("no later re-mint renamed a hold's home" + (": change it here too " + str(STALE) if STALE else ""), not STALE),
+    ("the check sees the rename that lost West Los Angeles' course", home_today("COUN M1010", "2026-11-06") == "ADDS M1010"),
+    ("a held course the ASCCC approves under another C-ID is homed there",
+     all(h["home"] in APPROVED[h["control_number"]] for h in HOLDS if h["control_number"] in APPROVED)),
+    ("no held claim is one the ASCCC approves", not [h for h in HOLDS if h["claimed_cid"] in APPROVED.get(h["control_number"], ())]),
+    ("a second course the ASCCC approves keeps the college on the claimed C-ID", others("AJ 110") == 1 and others("AJ 120") == 0),
 ]
 for name, ok in CHECKS:
     print(("PASS  " if ok else "FAIL  ") + name)
