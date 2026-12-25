@@ -467,6 +467,93 @@
     });
   }
 
+  /* codes: one local subject code and the name a catalog prints for it, for every college that prints it that way. The code alone is not
+     enough: GSS is Gunsmithing at Lassen and Gender and Sexuality Studies at Saddleback. An item stays while the college's own list has no
+     common subject for it, or one below 90 that no person gave; a code marked as no subject stays out. The default is COBI's pick, with its
+     confidence and its reason. A save is the row the college's own code panel writes (commons_subjects.js), one a college. */
+  var LOCAL = "kb/status/local_subject_titles.json", PICKS = "kb/status/local_subject_recommendations.json", CALLS = "kb/status/statewide_subject_codes.json";
+  var LOCAL_FIELD = "subject_decision", SURE = 90;
+  function plainKey(s) { return String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+  function called(call) { return (call && call.recommend) || {}; }
+  function codeSettled(d, call) {
+    var s = d.common ? d.common_source : "", r = called(call);
+    return s === "person" || s === "statewide_filing" || (s === "cobi" || s === "family_rule") && (d.common_confidence == null || d.common_confidence >= SURE)
+      || s === "subject_map" && (!!(call && call.filing) || r.common === d.common && r.confidence >= SURE / 100);
+  }
+  function codePick(d, rec, call) {
+    var c = (rec && rec.common) || {}, r = called(call), cobi = d.common_source === "cobi";
+    if (d.common) return { code: d.common, conf: cobi ? d.common_confidence || 0 : r.common === d.common ? Math.round(100 * (r.confidence || 0)) : null,
+      why: cobi ? "COBI picked it for this code at this college." : "The subject map names it for this code at every college." };
+    return c.code ? { code: c.code, conf: c.confidence || 0, why: c.why || "" } : null;
+  }
+  function codesItems(F, all) {
+    var T = F[LOCAL] || {}, cols = T.columns || [], calls = {}, recs = {}, named = {}, by = {}, D = (F[SUBJECT_NAMES] || {}).disciplines || {};
+    Object.keys(D).forEach(function (n) { named[D[n].canonical_subj4] = n; });
+    ((F[CALLS] || {}).codes || []).forEach(function (c) { calls[plainKey(c.code)] = c; });
+    ((F[PICKS] || {}).colleges || []).forEach(function (x) { (x.rows || []).forEach(function (r) { recs[x.slug + "|" + r.code] = r; }); });
+    (T.colleges || []).forEach(function (x) { (x.rows || []).forEach(function (r) {
+      var d = {}, call, k; cols.forEach(function (c, i) { d[c] = r[i]; });
+      call = calls[plainKey(d.code)];
+      if (!d.credit_courses || d.title_state === "not_a_subject" || !all && codeSettled(d, call)) return;
+      k = plainKey(d.code) + "|" + plainKey(d.printed_name);
+      (by[k] = by[k] || []).push({ id: "SUBJ:" + x.slug + "|" + d.code + "|credit", college: x.college, code: d.code, name: d.printed_name || "", n: d.credit_courses,
+        pick: codePick(d, recs[x.slug + "|" + d.code], call), call: call });
+    }); });
+    return Object.keys(by).map(function (k) { return codesItem(by[k].sort(function (a, b) { return b.n - a.n || (a.college < b.college ? -1 : 1); }), named); }).sort(codesOrder);
+  }
+  /* The colleges of an item can carry different picks. The one that covers the most courses leads, with its lowest confidence. */
+  function codesItem(open, named) {
+    var one = open[0], picks = {}, call = one.call || {}, reads;
+    open.forEach(function (o) {
+      var p = o.pick, to = p && named[p.code]; if (!to) return;
+      var r = picks[to] = picks[to] || { ruling: "move", to: [to], conf: p.conf, why: p.why, n: 0 };
+      r.n += o.n; r.conf = r.conf == null || p.conf == null ? null : Math.min(r.conf, p.conf);
+    });
+    reads = Object.keys(picks).map(function (t) { return picks[t]; }).sort(function (a, b) { return b.n - a.n || (b.conf || 0) - (a.conf || 0); }).slice(0, 2);
+    return { key: one.code + (one.name ? ", " + one.name : ""), title: one.name, code: one.code, now: "", open: open, reads: reads, conf: reads[0] ? reads[0].conf || 0 : 0, other: "move",
+      start: reads[0] ? null : { to: [] }, n: open.reduce(function (t, o) { return t + o.n; }, 0),
+      also: (call.local_titles || []).filter(function (t) { return plainKey(t[0]) !== plainKey(one.name); }), titles: call.titles || [] };
+  }
+  /* The confident first, in the bands the Subjects page counts in; in a band, the code with the most courses. */
+  function codesBand(c) { return c >= SURE ? 3 : c >= 75 ? 2 : c >= 50 ? 1 : 0; }
+  function codesOrder(a, b) { return codesBand(b.conf) - codesBand(a.conf) || b.n - a.n || (a.key < b.key ? -1 : 1); }
+  function codesLine(item) { return (item.title ? "Printed as " + item.title : "No printed name on file") + " at " + count(item.open.length, "college", "colleges") + ", " + count(item.n, "credit course", "credit courses") + "."; }
+  function codesFacts(item) {
+    var out = [{ label: "Where it is taught", lines: item.open.map(function (o) { return o.college + ", " + o.code + ": " + count(o.n, "credit course", "credit courses"); }) }];
+    if (item.also.length) out.push({ label: "The same code means something else at other colleges", lines: item.also.slice(0, 5).map(function (t) { return t[0] + " (" + (t[1].length > 3 ? count(t[1].length, "college", "colleges") : t[1].join(", ")) + ")"; }) });
+    else if (item.titles.length) out.push({ label: "Some courses under this code", lines: item.titles.slice(0, 5) });
+    return out;
+  }
+  function savedCode(text) { var v; try { v = JSON.parse(text); } catch (e) { return { odd: true }; } return v && typeof v === "object" ? v : { odd: true }; }
+  function codeStands(v) { return !!(v.odd || v.common_code || v.not_a_subject); }
+  function codesStart() {
+    return curationRows("select=course_id,field,value&field=eq." + LOCAL_FIELD + "&order=course_id.asc").then(function (rows) {
+      var full = {}; rows.forEach(function (r) { if (codeStands(savedCode(r.value))) full[r.course_id] = true; });
+      return { full: full, part: {} };
+    });
+  }
+  function codesLess(x, full) {
+    var left = x.open.filter(function (o) { return !full[o.id]; });
+    return !left.length ? null : left.length === x.open.length ? x : Object.assign({}, x, { open: left, n: left.reduce(function (t, o) { return t + o.n; }, 0) });
+  }
+  /* A college that saved a common subject for the code keeps it. One that saved only a title keeps the title: the subject joins it in the
+     same row, before holds the row as it was, and Undo files that again. */
+  function codesCheck(item, ans, D, names, name) {
+    var code = names.indexOf(ans.to[0]) >= 0 ? name(ans.to[0]).split(" ")[0] : "";
+    if (!/^[A-Z]{4}$/.test(code)) return Promise.resolve({ stop: "Not saved: the common subjects could not be read. Reload the page and try again." });
+    return standing(item.open.map(function (o) { return o.id; }), [LOCAL_FIELD]).then(function (S) {
+      var again = [], kept = 0, rows = [];
+      item.open.forEach(function (o) {
+        var was = (S[o.id] || {})[LOCAL_FIELD], v = was == null ? {} : savedCode(was);
+        if (codeStands(v)) { kept++; return; }
+        if (was != null) again.push({ course_id: o.id, field: LOCAL_FIELD, value: was, stamp: true });
+        rows.push({ course_id: o.id, field: LOCAL_FIELD, stamp: true, value: Object.assign({}, v, { common_code: code, via: "cc-round", confidence: ans.conf == null ? null : ans.conf, words: ans.words || "", before: was == null ? null : was }) });
+      });
+      return rows.length ? { rows: rows, how: again.length ? "put" : "add", again: again, kept: kept }
+        : { stop: "Not saved: " + (item.open.length === 1 ? "that college has" : "those colleges have") + " a saved answer for this code already. It stands." };
+    });
+  }
+
   /* What the page asks of a round: items to work, said (an answer in words), lacks (what an answer still needs), line and facts (what a
      person judges by), check (the fresh read and the rows), after and note (what a save does), answers (the form's choices). One
      press on a confirm covers many courses, so it adds start and less (who is saved already), rest and order (what a save leaves, and
@@ -502,6 +589,11 @@
     note: "A save puts the subject on the credential.", start: nosubjStart, less: function (x, full) { return full[x.key] ? null : x; }, order: nosubjOrder,
     after: function (x, ans, res, name) { return "Saved: " + x.key + " is under " + name(ans.to[0]) + ". The Exhibits page shows it from now on."; } };
 
+  ROUNDS.codes = { items: codesItems, said: nosubjSaid, lacks: ROUNDS.nosubj.lacks, line: codesLine, facts: codesFacts, check: codesCheck, noun: "local code", hold: "_CCR_LIST::codes::",
+    answers: [["move", "Give it a common subject"]], to: "Its common subject", two: "COBI’s picks differ from college to college. The one that covers the most courses is first.",
+    note: "A save files this code at the colleges listed here. It changes no other college.", start: codesStart, less: codesLess, order: codesOrder,
+    after: function (x, ans, res, name) { return "Saved: " + x.key + " is under " + name(ans.to[0]) + " at " + count(res.saved || x.open.length, "college", "colleges") + "." + (res.kept ? " " + count(res.kept, "college keeps", "colleges keep") + " a saved answer." : "") + " The daily update carries it."; } };
+
   var NOSUBJ_LIST = "kb/exhibit_subject_out/worklist.json", SUBJECT_NAMES = "kb/discipline_canonical_subj4.json";
   var JOBS = {
     confirm: { list: "courses", files: [COMMONS], pick: function (F) {
@@ -532,6 +624,11 @@
       return { keys: open.map(function (x) { return x.key; }), words: "the M-IDs with no local course left", round: open };
     } },
     foldstale: { list: "courses" },
+    codes: { list: "subjects", files: [LOCAL, PICKS, CALLS, SUBJECT_NAMES], pick: function (F) {
+      var open = codesItems(F);
+      return { words: "the local subject codes with no settled common subject", round: open,
+        items: open.map(function (x) { return { key: x.key, title: x.key, note: count(x.open.length, "college", "colleges") + ", " + count(x.n, "course", "courses") }; }) };
+    } },
     held: { list: "subjects" }, titles: { list: "subjects" }, subjrule: { list: "subjects" },
     exhibit: { list: "exhibits" },
     nosubj: { list: "exhibits", files: [NOSUBJ_LIST, SUBJECT_NAMES], pick: function (F) {
