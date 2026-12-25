@@ -78,7 +78,7 @@ function router(root) {
 const isList = (h) => /^#commons\/lists(\/|$)/.test(h);
 
 function classer(root, listsPage) {
-  const A = require(path.join(HERE, "commons_addresses.js")), route = router(root), kept = {};
+  const A = require(path.join(HERE, "commons_addresses.js")), route = router(root), started = settle(6), kept = {};
   const bots = (JSON.parse(read(root, "kb/reference/cobi_area_bots.json")).bots || []).map((b) => b.id);
   /* What CC makes of one of its own addresses: a list, filter or job that exists, or words that find something. */
   async function list(hash) {
@@ -92,6 +92,7 @@ function classer(root, listsPage) {
     return "live_cc";
   }
   return async function (to) {
+    await started;   /* the router listens only once its page has loaded */
     if (kept[to]) return kept[to];
     let h = to, out;
     if (h.indexOf(SITE) === 0) h = h.slice(SITE.length) || "#dashboard";
