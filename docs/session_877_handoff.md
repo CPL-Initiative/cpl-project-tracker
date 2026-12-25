@@ -33,7 +33,7 @@ Spend: not available; 2026-12-24T23:21Z to 2026-12-25T01:05Z.
 1. **Keep staff emails on.** `tests/public_pages_no_names_test.py` still treats a `cccco.edu` or `rccd.edu` address as a fault, and with
    `--scrub` the rebuild on `main` rewrites one in `kb/status/` to *a reviewer*. A Riverside district contact could lose its address
    that way. Let a contact through; keep the check on names in notes. Look for any contact already rewritten. No removal found so far.
-2. **Four open pull requests.** #5419, Sierra's student counts refresh each night: *Ready* posted. #5422, the noncredit category picker and
+2. **Three open pull requests.** #5422, the noncredit category picker and
    its table: post *Ready for COBIx review on <head SHA>* once `test` is green; merging applies the table. #5423, Sierra's course list
    honors two set-aside C-ID claims: the same Ready line, then read both rows back with no C-ID. #5420, the lists page: merges on green.
 3. **After #5420 merges and `priority_items.json` rebuilds,** check that Unique PLOs and Program PLOs show their share on the live page.
@@ -42,7 +42,9 @@ Spend: not available; 2026-12-24T23:21Z to 2026-12-25T01:05Z.
    [`t5-55050-article-9`](reference/lanes/t5-55050-article-9.md). **Phase 3 stays held until Sam signs off.**
 
 ## Asked of Sam, unanswered
-- May the nightly refresh of Sierra's student counts be turned on once #5419 merges? It is a one-line `.apply` pull request.
+- May the nightly refresh of Sierra's student counts be turned on? #5419 is merged and applies nothing. It is a two-line `.apply` pull request
+  naming `kb/migrations/2026-12-25_s876_credential_volume_nightly_refresh.sql`, opened after #5422's own `.apply` has run; then read AP
+  Psychology back (3,173). COBIx asks that the two held exhibit ids move from the view's SQL to a hold list when Sam rules on them.
 - May two general exhibits become *Generic Credit by Exam: <college>*? San Diego City's is filed under refrigeration, Mesa's under
   keyboarding (his own saves of November 9).
 - May a session edit the dashboard's generator so seven project cards stop showing old notes (#5410)? COBIx cleared #5410 as it
@@ -50,7 +52,7 @@ Spend: not available; 2026-12-24T23:21Z to 2026-12-25T01:05Z.
 - The rest of the list in `docs/session_876_handoff.md`, *Asked of Sam, unanswered*, stands from its second line on.
 
 ## What shipped
-- **#5418:** Sky 875's handoff. **#5421** (this one): two workstreams are one note each, student detail and course alignment.
+- **#5419:** the nightly refresh of Sierra's student counts, built and not turned on. **#5418:** Sky 875's handoff. **#5421** (this one): two workstreams are one note each, student detail and course alignment.
 - **Six `cpl_memory` rows,** receipt `kb/receipts/cpl_memory/2026-12-25_s876_checkpoint.json`.
 
 ## Then, from the lanes' NEXT lines
