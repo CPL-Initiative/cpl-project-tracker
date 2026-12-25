@@ -12,7 +12,7 @@ Sky 879 is still working when this is written (18:51Z). It is a saving checkpoin
 the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, the Pipeline tab, a new KB note
 and the whole-harvest measure (no re-mint, no data load, no tab change).
 
-## The live notes (20:29Z, real clock; earlier stamps here ran up to 40 minutes fast; newer than the checkpoint's copy)
+## The live notes (20:32Z, real clock; earlier stamps here ran up to 40 minutes fast; newer than the checkpoint's copy)
 - **Merged:** #5485 (the checkpoint) and #5483 (step 5b, the *confirm* and *doubt* rounds; COBIx *No blockers*). The eleventh compact's line is on #3358.
 - **#5486 merged (19:32Z; COBIx *No blockers*):** the round's form saves the reason a person typed.
 - **[#5488](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5488) OPEN,** ready and subscribed since 19:39Z, head `5ca26889`, `claude/cid-folds-follow-remints`: `python3 kb/_build_cid_pattern_folds.py --refresh` brings the C-ID fold file up to today (Priority List job `foldstale`, 66 to none: 25 renumbered,
@@ -24,6 +24,10 @@ and the whole-harvest measure (no re-mint, no data load, no tab change).
   `#commons/jobs[/<key>]` and `#commons/needs-you` land on it: acted-on lines (`sam_acted`: *Acted on this Dec 25, 2026: …*, then *Earlier actions*), *Settled and parked* (`parked`: k, status, reason, n, names, to), COBI's jobs as their own section; all in `kb/status/priority_items.json`. A parked line's `to` may be
   `#collect/…`, which CC must show as `#commons/bar/…` (`collectToBar` in `commons.js` moves into the table). `tabs.js` runs before `commons_jobs.js`, so the table holds plain addresses: `#commons/jobs/<key>` lands on `#commons/lists/job/<key>` and the page finds the list. **No trend resets:** the status builder and the
   front page key day-over-day history by the old addresses, so those strings stay as keys and only the landing changes; a test pins them. Branch: `claude/cc-step-7a-…`, off the no-subject round.
+- **#5489 MERGED (20:27Z; COBIx *No blockers*). [#5490](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5490) OPEN,** ready, `cobix-review`, subscribed, head `3e80dc72`: the no-subject round, on `main`. **Left:** its Ready line once `test` passes on that head. Then 7a: `git fetch -q origin main && git rebase --onto origin/main
+  c915fa3f claude/cc-step-7a-old-addresses-land`, tests, push with a lease, open it (`cobix-review`, *CC step 7 of the PR order, first part*). Then 7b the same way, from 7a's old head `983b2293`.
+- **COBIx's options on #5489, both adopted:** (2) the form's guard is in #5490. (1) goes into the workflow follow-up, **before anyone runs `--refresh` on a filed `foldlook` ruling:** check (5) of `tests/cid_pattern_folds_test.py` (lines 185 to 197) must split the counts by `person_flags`, count `from_list` *kept* with *flagged_for_review*,
+  and test only that `folded_on` and `ruled_by` are filled.
 - **#5489: `test` passed, Ready line posted (20:22Z).** Never push to it. The thirteenth compact's line is on #3358, and my question there is corrected (1,320 `subject_discipline_confirm` saves, the last Nov 24; 60 `subject_decision`, the last Nov 27).
 - **7a is finished** at `983b2293` (plan and lane lines in, `check_generated.sh` clean, eight addresses clicked through in a browser). Left: COBIx's answer on #3358, then rebase and open it after the no-subject round merges.
 - **7b is built and pushed** on `claude/cc-step-7b-desk-holds-the-jobs` (`f021a425`, off 7a). Done: the table's two rows, `parked()` in `commons_jobs.js` (the front page reads it too), a hunt's internal name reads as *COBI's hunt* (`plainWork` in `commons_front.js`), the desk's acted-on lines and its
