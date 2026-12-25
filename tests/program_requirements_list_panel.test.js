@@ -122,7 +122,7 @@ function titleBtn(d, title) { const r = rowOf(d, title); return r && r.querySele
   const t = tab({ commons: COMMONS_DOC, records: withFull() });
   await settle();
   const ln = lineOf(t.d);
-  const parts = ln ? Array.from(ln.children).filter((x) => !x.classList.contains("prl-sep")).map(txt) : [];
+  const parts = ln ? Array.from(ln.children).map((x) => { const c = x.cloneNode(true); Array.from(c.querySelectorAll("[aria-hidden=true]")).forEach((e) => e.remove()); return txt(c); }) : [];
   check("(1) ⭐ the line reads the requirements row", parts.join(" | ") === "13,553 of 20,282 complete at 114 colleges | 32 confirmed by a person"
     + " | 3,380 programs active in COCI whose record fails a check | 3,349 programs active in COCI with no record yet", parts.join(" | "));
   check("(1) the Commons file is read once", t.reads.filter((u) => /commons\.json/.test(u)).length === 1);
