@@ -7,7 +7,7 @@
 // committed kb/reference/cid_pattern_folds.json:
 //   (1) ⭐ the committed (empty) file leaves n at the emptied count (85), sam_acted empty, the prompt in the unruled
 //       template, and live_overlay named. Red when an empty file moves the job, or LIVE_OVERLAY loses the entry;
-//   (2) ⭐ one retire on AGAS M1090: n 84, the tail "Acted on 1 more: AGAS M1090 Dec 6, 2026", Start with at AGPS M1029,
+//   (2) ⭐ one retire on AGAS M1090: n 84, the tail "Acted on 1 more: AGAS M1090 Dec 6, 2026", Start with moves past it,
 //       the act "retired AGAS M1090", and the prompt opens with Sam's acts. Red when a ruling does not leave the count;
 //   (3) a keep also drops n and reads "kept <mid> (why it stays)";
 //   (4) a ruling on an M-ID no longer emptied is an act and moves no figure;
@@ -28,6 +28,8 @@ const EMPTIED = FOLDS.emptied_mids;
 const row = (mid, ruling, at, words) => ({ mid: mid, title: (EMPTIED.find((x) => x.mid === mid) || {}).title || "", ruling: ruling,
   date: at.slice(0, 10), at: at, who: "Sam", words: words || "", source: "test fixture" });
 const AT = "2026-12-06T09:00:00-08:00";
+/* The first three open M-IDs, from the file: a refresh renumbers them. */
+const START = (ruled) => "\nStart with: " + EMPTIED.filter((x) => ruled.indexOf(x.mid) < 0).slice(0, 3).map((x) => x.mid + " " + x.title).join("; ") + ".\n";
 
 (async function () {
   check("(0) the committed file has zero rulings", Array.isArray(FILE.rulings) && FILE.rulings.length === 0 && /re-mint playbook/.test(FILE._what) && /not a per-M-ID/.test(FILE._what));
@@ -37,7 +39,7 @@ const AT = "2026-12-06T09:00:00-08:00";
   const it1 = doc.items.find((x) => x.id === "foldretire");
   check("(1) ⭐ an empty rulings file leaves n at 85 and sam_acted empty", it1 && it1.n === EMPTIED.length && EMPTIED.length === 85 && it1.sam_acted.length === 0
     && it1.metric === "85 M-IDs with no member left, to retire", it1 && [it1.n, it1.metric, it1.sam_acted.length]);
-  check("(1) the prompt stays in the unruled template and names the rulings file", it1 && /\nStart with: AGAS M1090 Feeds and Feeding; AGPS M1029 Soil Science; AGPS M1115 Integrated Pest Managment\.\n/.test(it1.prompt)
+  check("(1) the prompt stays in the unruled template and names the rulings file", it1 && it1.prompt.indexOf(START([])) >= 0
     && /kb\/reference\/foldretire_rulings\.json, less each M-ID a person ruled on since \(read live\)\./.test(it1.prompt) && !/Acted on this/.test(it1.prompt), it1 && it1.prompt);
   check("(1) live_overlay names the overlay; needsSam unchanged", it1 && it1.live_overlay === B.LIVE_OVERLAY.foldretire && /cid_pattern_fold_retire/.test(it1.live_overlay) && it1.needs_sam.ruling === true);
 
@@ -47,7 +49,7 @@ const AT = "2026-12-06T09:00:00-08:00";
   const it2 = doc2.items.find((x) => x.id === "foldretire");
   check("(2) ⭐ one retire on AGAS M1090: n 84 and the tail Acted on 1 more", it2 && it2.n === 84
     && it2.metric === "84 M-IDs with no member left, to retire; acted on 1 more: AGAS M1090 Dec 6, 2026", it2 && it2.metric);
-  check("(2) ⭐ Start with begins at AGPS M1029", it2 && /\nStart with: AGPS M1029 Soil Science; /.test(it2.prompt), it2 && it2.prompt);
+  check("(2) ⭐ Start with no longer names AGAS M1090", it2 && START([]).indexOf("AGAS M1090") > 0 && it2.prompt.indexOf(START(["AGAS M1090"])) >= 0, it2 && it2.prompt);
   check("(2) ⭐ the act reads retired AGAS M1090 and the prompt opens with it", it2 && it2.sam_acted.length === 1 && it2.sam_acted[0].what === "retired AGAS M1090"
     && /\nActed on this Dec 6, 2026: retired AGAS M1090\.\n/.test(it2.prompt), it2 && it2.sam_acted);
 
