@@ -29,7 +29,7 @@ function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim
 const fmt = (n) => Number(n).toLocaleString("en-US");
 const dnum = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 86400000;
 const shortDay = (n) => new Date(n * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
-const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_data.js", "commons_front.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
+const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_data.js", "commons_jobs.js", "commons_front.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
 const FRONT = fs.readFileSync("commons_front.js", "utf8");
 
 function load(over) {

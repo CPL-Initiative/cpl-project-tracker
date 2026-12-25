@@ -21,7 +21,7 @@ const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
 function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim(); }
 
-const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_front.js", "commons_subjects.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
+const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_jobs.js", "commons_front.js", "commons_subjects.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
 const LIVE = JSON.parse(fs.readFileSync("kb/status/local_subject_titles.json", "utf8"));
 const FIX = JSON.parse(fs.readFileSync("tests/fixtures/local_subject_titles_fixture.json", "utf8"));
 FIX.common_codes = { BIOL: "Biology", ENGL: "English", KINE: "Kinesiology", MATH: "Mathematics", WELD: "Welding" };

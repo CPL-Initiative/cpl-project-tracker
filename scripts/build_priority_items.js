@@ -28,7 +28,7 @@ const { execFileSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
 const OUT = "kb/status/priority_items.json";
-const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_data.js", "commons_front.js", "commons.js"];
+const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_data.js", "commons_jobs.js", "commons_front.js", "commons.js"];
 
 /* What the page overlays live on each job's figure, in a browser; a job with none reads null. Every item's sam_acted
    is also marked applied or waiting by a live read of kb_curation (the rulings file, RULED in commons_front.js). */

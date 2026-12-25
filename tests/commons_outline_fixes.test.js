@@ -20,7 +20,7 @@ const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
 function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim(); }
 
-const SRC = fs.readFileSync("commons_front.js", "utf8");
+const SRC = fs.readFileSync("commons_jobs.js", "utf8") + "\n" + fs.readFileSync("commons_front.js", "utf8");
 const SCRIPTS = [fs.readFileSync("commons_progress.js", "utf8"), fs.readFileSync("commons_program_records.js", "utf8"), SRC, fs.readFileSync("commons.js", "utf8")];
 const FILES = {
   "kb/status/commons.json": JSON.parse(fs.readFileSync("kb/status/commons.json", "utf8")),

@@ -136,7 +136,7 @@ function loadExhibits(hash) {
 // ── the Commons front page, as tests/commons_way_back.test.js loads it ──
 const PANES = ["commons", "exhibits", "program-requirements", "coci-lookup"];
 const COMMONS_SCRIPTS = ["commons_back.js", "commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_data_sharing.js", "commons_data_integrations.js",
-  "commons_data.js", "commons_front.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
+  "commons_data.js", "commons_jobs.js", "commons_front.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
 function loadCommons(hash) {
   const files = {};
   ["kb/status/commons.json", "kb/status/program-requirements.json", "kb/status/commons_data.json", "kb/reference/industry_credential_skills.json",

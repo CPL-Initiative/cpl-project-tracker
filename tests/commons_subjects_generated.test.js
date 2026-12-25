@@ -43,7 +43,7 @@ const SAVES = [
   { course_id: "SUBJ:alpha|WELD|credit", value: JSON.stringify({ local_title: "Welding Technology", decided_by: "Sam" }), reviewed_at: "2026-12-03T20:41:00Z", reviewer_label: "Sam" }
 ];
 
-const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_front.js", "commons_subjects.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
+const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_jobs.js", "commons_front.js", "commons_subjects.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
 const FILES = {
   "kb/status/commons.json": JSON.parse(fs.readFileSync("kb/status/commons.json", "utf8")),
   "kb/status/program-requirements.json": JSON.parse(fs.readFileSync("kb/status/program-requirements.json", "utf8")),

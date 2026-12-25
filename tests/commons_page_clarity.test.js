@@ -33,7 +33,7 @@ function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim
 const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 
 const SRC = fs.readFileSync("commons_front.js", "utf8");
-const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_data.js", "commons_front.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
+const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_data.js", "commons_jobs.js", "commons_front.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
 const BASE = {};
 ["kb/status/commons.json", "kb/status/program-requirements.json", "kb/status/commons_data.json", "kb/reference/industry_credential_skills.json",
   "kb/status/held_subject_codes.json", "kb/status/local_subject_titles.json", "kb/status/commons_history.json", "kb/reference/model_spend_daily.json", "kb/exhibits_review.json"]

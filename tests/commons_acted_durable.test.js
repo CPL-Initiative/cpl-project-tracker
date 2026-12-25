@@ -29,7 +29,7 @@ const FIX = { "kb/ccr_doubt.json": J(FIXDIR + "ccr_doubt.json"), "kb/status/comm
   // day, the live list emptied, and the two (A4) checks stopped running without a word (#5404).
   "kb/exhibits_review.json": Object.assign({}, J("kb/exhibits_review.json"), { held: J(FIXDIR + "exhibits_review_held.json") }) };
 
-const SRC = { front: fs.readFileSync("commons_front.js", "utf8"), subj: fs.readFileSync("commons_subjects.js", "utf8"), router: fs.readFileSync("commons.js", "utf8") };
+const SRC = { front: fs.readFileSync("commons_jobs.js", "utf8") + "\n" + fs.readFileSync("commons_front.js", "utf8"), subj: fs.readFileSync("commons_subjects.js", "utf8"), router: fs.readFileSync("commons.js", "utf8") };
 const SCRIPTS = [fs.readFileSync("commons_progress.js", "utf8"), fs.readFileSync("commons_program_records.js", "utf8"), SRC.front, SRC.subj, SRC.router];
 const RULINGS = J("kb/reference/rulings_waiting.json");
 const REST = "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/";

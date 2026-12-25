@@ -43,7 +43,7 @@ const clone = (o) => JSON.parse(JSON.stringify(o));
 const fmt = (n) => Number(n).toLocaleString("en-US");
 
 const LABELS = J("kb/reference/count_labels.json");
-const SCRIPT_FILES = ["commons_progress.js", "commons_program_records.js", "commons_data.js", "commons_front.js", "commons_subjects.js", "commons.js"];
+const SCRIPT_FILES = ["commons_progress.js", "commons_program_records.js", "commons_data.js", "commons_jobs.js", "commons_front.js", "commons_subjects.js", "commons.js"];
 const SCRIPTS = SCRIPT_FILES.map((f) => fs.readFileSync(f, "utf8"));
 const DATA_PATH = "kb/status/commons_data.json", PR_PATH = "kb/status/program-requirements.json";
 
@@ -101,7 +101,7 @@ function literals(src) {
   check("(L2) the pattern knows a bare label from a defined one",
     ["18,187 of 20,282 Active programs", "an active program", "any Active-program course", "Active courses with SLOs", "courses in Active programs", "programs that are active"].every((s) => bare(s))
     && ["20,282 programs active in COCI", "courses on programs active in COCI", "19,732 offered programs", "Active in COCI: 20,282", "The captures list Active, Teachout and Approved programs", "Teachout programs (apart from Active)"].every((s) => !bare(s)));
-  const PAGES = ["commons_front.js", "commons_data.js", "commons_data_cards.js", "commons_eta_clock.js", "commons_program_records.js", "program_requirements.js", "cpl_pathways.js", "college_cpl_workbook.js"];
+  const PAGES = ["commons_jobs.js", "commons_front.js", "commons_data.js", "commons_data_cards.js", "commons_eta_clock.js", "commons_program_records.js", "program_requirements.js", "cpl_pathways.js", "college_cpl_workbook.js"];
   PAGES.forEach((f) => {
     const hits = literals(fs.readFileSync(f, "utf8")).map(bare).filter(Boolean);
     check("(L2) ⭐ " + f + " prints no bare Active beside a program or a course", !hits.length, hits.length + ": " + hits.slice(0, 4).join(" / "));

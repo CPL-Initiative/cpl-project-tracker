@@ -24,7 +24,7 @@ function check(name, cond, why) { results.push([name, !!cond, why]); }
 function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim(); }
 const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 
-const SRC = { front: fs.readFileSync("commons_front.js", "utf8"), subj: fs.readFileSync("commons_subjects.js", "utf8"), router: fs.readFileSync("commons.js", "utf8") };
+const SRC = { front: fs.readFileSync("commons_jobs.js", "utf8") + "\n" + fs.readFileSync("commons_front.js", "utf8"), subj: fs.readFileSync("commons_subjects.js", "utf8"), router: fs.readFileSync("commons.js", "utf8") };
 const SCRIPTS = [fs.readFileSync("commons_progress.js", "utf8"), fs.readFileSync("commons_program_records.js", "utf8"), SRC.front, SRC.subj, SRC.router];
 const RULINGS = J("kb/reference/rulings_waiting.json");
 /* S764: since #4082 the pile mint routes a noncredit course by its band's save, so Coastline SPED C022N, the last

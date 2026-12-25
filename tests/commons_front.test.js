@@ -31,7 +31,7 @@ function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim
 
 const PROGRESS = fs.readFileSync("commons_progress.js", "utf8");
 const COMMONS = fs.readFileSync("commons.js", "utf8");
-const SRC = fs.readFileSync("commons_front.js", "utf8");
+const SRC = fs.readFileSync("commons_jobs.js", "utf8") + "\n" + fs.readFileSync("commons_front.js", "utf8");
 const PRG = fs.readFileSync("commons_program_records.js", "utf8");
 const TABS = fs.readFileSync("tabs.js", "utf8");
 const FL = fs.readFileSync("first_light.js", "utf8");

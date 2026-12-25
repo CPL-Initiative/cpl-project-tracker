@@ -63,7 +63,7 @@ check("quickstart.js names no retired Commons hash", !/#commons\/(details|case|n
 
 // ───────────────────────────── Part B — redirects and the kept record ─────────────────────────────
 const COMMONS = fs.readFileSync("commons_progress.js", "utf8");
-const FRONT = fs.readFileSync("commons_front.js", "utf8");
+const FRONT = fs.readFileSync("commons_jobs.js", "utf8") + "\n" + fs.readFileSync("commons_front.js", "utf8");
 const PRG = fs.readFileSync("commons_program_records.js", "utf8");
 const NOW = new Date("2026-10-19T00:00:00Z");
 const STATUS = JSON.parse(fs.readFileSync("kb/status/commons.json", "utf8"));

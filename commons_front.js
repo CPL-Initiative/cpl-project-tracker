@@ -1650,57 +1650,9 @@
     return { emptied: F.emptied_mids || [], flagged: flagged, examples: F.flagged_examples || flagged.slice(0, 3), folded: c.folded || F.folded.length,
       shrunk: c.mids_shrunk || 0, asOf: F._source && F._source.members_generated_at || null };
   }
-  /* ── A fold job's rulings, shared by foldretire and foldlook (the Courses bot's fold-jobs spec, 2026-12-06) ──
-     Each job keeps Sam's rulings in its own committed file, and a kb_curation save under the job's field and item
-     prefix, read live, overlays it: for each item the latest ruling stands (its at, or the live row's reviewed_at), so a
-     later save wins over the file. A word outside the job's rulings (unsure, skip) is not a ruling and drops nothing. A
-     failed live read keeps the file's rows. Read-only, Range-paged (Rule 10 b), through the anon key the page holds. */
-  var FOLD_RULINGS = { url: "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/kb_curation", page: 1000 };
-  /* J: { file, field, prefix, words: [the rulings that count], keyOf: row -> item key }. Returns { rows, by }: every row,
-     and the standing row per item key. */
-  function foldRulingsMerge(J, rows) {
-    var by = {};
-    (rows || []).forEach(function (r) {
-      var k = r && J.keyOf(r);
-      if (!k) return;
-      var o = by[k], t = Date.parse(r.at || r.date || "") || 0, ot = o ? Date.parse(o.at || o.date || "") || 0 : -1;
-      if (!o || t > ot || (t === ot && r.live)) by[k] = r;
-    });
-    return { rows: rows || [], by: by };
-  }
-  function foldRuled(J, D, k) { var r = D && D.by[k]; return !!(r && J.words.indexOf(r.ruling) >= 0); }
-  function foldRulingsFile(J) {
-    return readJson(J.file).then(function (d) {
-      return foldRulingsMerge(J, ((d && d.rulings) || []).filter(function (r) { return r && r.ruling; }));
-    }, function () { return null; });
-  }
-  /* The live rows: value is the ruling word or a JSON object holding it ({ ruling, words, ... } and the item's fields). */
-  function foldRulingsLive(J, D) {
-    if (!D) return Promise.resolve(D);
-    var key = anonKey();
-    if (!key) return Promise.reject(new Error("COBI could not be reached from this page"));
-    var S = window.CPL_SESSION, base = S && typeof S.authHeaders === "function" ? S.authHeaders() : null;
-    var url = FOLD_RULINGS.url + "?select=course_id,field,value,reviewed_at&field=eq." + J.field + "&course_id=like." + encodeURIComponent(J.prefix) + "%25&order=course_id.asc";
-    function page(from, acc) {
-      var h = { "apikey": key, "Authorization": (base && base.Authorization) || "Bearer " + key, "Range-Unit": "items", "Range": from + "-" + (from + FOLD_RULINGS.page - 1) };
-      return fetch(url, { headers: h })
-        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-        .then(function (rows) { rows = rows || []; acc = acc.concat(rows); return rows.length < FOLD_RULINGS.page ? acc : page(from + FOLD_RULINGS.page, acc); });
-    }
-    return page(0, []).then(function (rows) {
-      var live = [];
-      rows.forEach(function (x) {
-        var id = String(x && x.course_id || "");
-        if ((x.field && x.field !== J.field) || id.indexOf(J.prefix) !== 0) return;
-        var v = x.value;
-        if (typeof v === "string") { try { v = JSON.parse(v); } catch (e) { /* a bare word */ } }
-        var r = v && typeof v === "object" ? copyOf(v) : { ruling: String(v == null ? "" : v).trim() };
-        r.item_key = id.slice(J.prefix.length); r.at = x.reviewed_at || r.at || ""; r.date = String(r.at).slice(0, 10); r.live = true;
-        live.push(r);
-      });
-      return foldRulingsMerge(J, D.rows.filter(function (r) { return !r.live; }).concat(live));
-    });
-  }
+  /* A job's rulings, its file with the live saves over it, are read by commons_jobs.js: one home for this page, the Priority
+     List build and College Collections (step 4). */
+  var RULES = window.CPL_COMMONS_JOBS.rules, foldRuled = RULES.ruled, foldRulingsFile = RULES.file, foldRulingsLive = RULES.live;
   /* Every Priority List row names an owner and a recheck date (Sam, 2026-12-02, 3:31 AM PT: nothing waits without a
      visible reason, owner and recheck date; relayed by COBIx to S764). A row whose work is a person's curation is
      Sam's; the rest are COBI's machine side. A row with no computed recheck takes jobRecheck(M): the first Monday after
@@ -3300,11 +3252,7 @@
      (CCC000632414 sits on two colleges' MUS 080C; SOC 141H at San Bernardino Valley has none); a row missing any of
      them names no course. A ruled course leaves the count the way a doubt ruling does; foldsOf's flagged list is never
      edited, so a ruled course waits there until the fold file is rebuilt. */
-  function foldlookKey(r) {
-    return r && r.college && r.course && r.from_mid && r.target ? [r.college, r.course, r.from_mid, r.target].join("|") : null;
-  }
-  var FOLDLOOK = { file: "kb/reference/foldlook_rulings.json", field: "cid_pattern_fold_look", prefix: "_CID_FOLD_LOOK::",
-    words: ["fold", "keep"], keyOf: function (r) { return r.item_key || foldlookKey(r); }, data: null, ready: null };
+  var foldlookKey = RULES.foldlookKey, FOLDLOOK = RULES.jobs.foldlook;
   function foldlookRead() {
     FOLDLOOK.data = null;
     FOLDLOOK.ready = foldRulingsFile(FOLDLOOK).then(function (D) { FOLDLOOK.data = D; return D; });
@@ -3333,8 +3281,7 @@
      kb/reference/misfile_rulings.json, then the Courses List's own rulings read live: the same kb_curation rows the doubt
      job reads (field ccr_procedure_request), whose value names the card (mid), the ruling and the subject. So a person
      who rules on one of these courses in the Courses List settles it here too, and no second place to save exists. */
-  var MISFILE = { file: "kb/reference/misfile_rulings.json", field: "ccr_procedure_request", prefix: "_CCR_PROCEDURE_REQUEST::",
-    words: ["move", "split", "keep", "crosslist"], keyOf: function (r) { return r.mid || null; }, data: null, ready: null };
+  var MISFILE = RULES.jobs.misfile;
   function misfileOf(F) { return F && Array.isArray(F.rows) ? { rows: F.rows } : null; }
   function misfileRead() {
     MISFILE.data = null;
@@ -3419,8 +3366,7 @@
      kb/reference/foldretire_rulings.json, then kb_curation field cid_pattern_fold_retire under _CID_FOLD_RETIRE::<mid>
      read live. A ruled M-ID leaves the count the way a doubt ruling does; the fold file stays the inventory (foldsOf's
      emptied list is never edited), so a ruled M-ID waits there until the fold file is rebuilt. */
-  var FOLDRETIRE = { file: "kb/reference/foldretire_rulings.json", field: "cid_pattern_fold_retire", prefix: "_CID_FOLD_RETIRE::",
-    words: ["retire", "keep"], keyOf: function (r) { return r.item_key || r.mid || null; }, data: null, ready: null };
+  var FOLDRETIRE = RULES.jobs.foldretire;
   function foldretireRead() {
     FOLDRETIRE.data = null;
     FOLDRETIRE.ready = foldRulingsFile(FOLDRETIRE).then(function (D) { FOLDRETIRE.data = D; return D; });
@@ -6460,7 +6406,7 @@
     BAR_TABS: BAR_TABS, BAR_H: BAR_H, CBAR: CBAR, BAR_PROG_COL: BAR_PROG_COL, BAR_NOT_DONE: BAR_NOT_DONE };
   /* scripts/build_priority_items.js writes kb/status/priority_items.json from this same code on main (COBIx, Dec 2). */
   window.CPL_COMMONS_FRONT.foldlook = { FOLDLOOK: FOLDLOOK, key: foldlookKey, split: foldlookSplit, acts: foldlookActs, live: foldlookLive, read: foldlookRead,
-    merge: foldRulingsMerge, fileOf: foldRulingsFile, liveOf: foldRulingsLive };
+    merge: RULES.merge, fileOf: foldRulingsFile, liveOf: foldRulingsLive };
   window.CPL_COMMONS_FRONT.misfile = { MISFILE: MISFILE, of: misfileOf, split: misfileSplit, acts: misfileActs, live: misfileLive, line: misfileLine, ROUND: MISFILE_ROUND };
   window.CPL_COMMONS_FRONT.jobCard = jobCard;
   window.CPL_COMMONS_FRONT.nosubj = { NOSUBJ: NOSUBJ, of: nosubjOf, apply: nosubjApply, figures: nosubjFigures, metric: nosubjMetric, acts: nosubjActs, load: nosubjLoad, live: nosubjLive };
@@ -6472,6 +6418,6 @@
   window.CPL_COMMONS_FRONT.droplist = { awaitingSam: awaitingSam, splitJobs: splitJobs, parkedOf: parkedOf, jobRef: jobRef, longDay: longDay, sweepNote: sweepNote,
     cobiPrompt: cobiPrompt, setCobiOpen: setCobiOpen, COBI_SEC: COBI_SEC, COBI_STATE: COBI_STATE, JOBS: JOBS, drawJobs: drawJobs };
   window.CPL_COMMONS_FRONT.foldretire = { FOLDRETIRE: FOLDRETIRE, split: foldretireSplit, acts: foldretireActs, live: foldretireLive, read: foldretireRead,
-    merge: foldRulingsMerge, fileOf: foldRulingsFile, liveOf: foldRulingsLive };
+    merge: RULES.merge, fileOf: foldRulingsFile, liveOf: foldRulingsLive };
   window.CPL_COMMONS_FRONT.SITE = SITE;
 })();

@@ -196,7 +196,7 @@ const DONE = (created) => ({ active: null, latest: { id: 9, status: "completed",
   // (7) on the front page
   {
     const PROGRESS = fs.readFileSync("commons_progress.js", "utf8"), COMMONS = fs.readFileSync("commons.js", "utf8"),
-      SRC = fs.readFileSync("commons_front.js", "utf8"), PRG = fs.readFileSync("commons_program_records.js", "utf8");
+      SRC = fs.readFileSync("commons_jobs.js", "utf8") + "\n" + fs.readFileSync("commons_front.js", "utf8"), PRG = fs.readFileSync("commons_program_records.js", "utf8");
     const FILES = {
       "kb/status/commons.json": JSON.parse(fs.readFileSync("kb/status/commons.json", "utf8")),
       "kb/status/program-requirements.json": JSON.parse(fs.readFileSync("kb/status/program-requirements.json", "utf8")),

@@ -31,7 +31,7 @@ function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim
 const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
-const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_eta_clock.js", "commons_data.js", "commons_front.js", "commons.js"]
+const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_eta_clock.js", "commons_data.js", "commons_jobs.js", "commons_front.js", "commons.js"]
   .map((f) => fs.readFileSync(f, "utf8"));
 const DATA = J("kb/status/commons_data.json");
 

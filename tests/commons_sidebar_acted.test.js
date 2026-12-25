@@ -31,7 +31,7 @@ const FIXDIR = "tests/fixtures/commons_doubt_2026-12-03/";
 const FIX = { "kb/ccr_doubt.json": J(FIXDIR + "ccr_doubt.json"), "kb/status/commons.json": J(FIXDIR + "commons.json"),
   "kb/status/priority_items.json": J(FIXDIR + "priority_items.json") };
 
-const SRC = { front: fs.readFileSync("commons_front.js", "utf8"), subj: fs.readFileSync("commons_subjects.js", "utf8"), router: fs.readFileSync("commons.js", "utf8") };
+const SRC = { front: fs.readFileSync("commons_jobs.js", "utf8") + "\n" + fs.readFileSync("commons_front.js", "utf8"), subj: fs.readFileSync("commons_subjects.js", "utf8"), router: fs.readFileSync("commons.js", "utf8") };
 const SCRIPTS = [fs.readFileSync("commons_progress.js", "utf8"), fs.readFileSync("commons_program_records.js", "utf8"), SRC.front, SRC.subj, SRC.router];
 const RULINGS = J("kb/reference/rulings_waiting.json");
 const REST = "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/";
