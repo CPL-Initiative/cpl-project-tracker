@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-24T15:12:18Z",
+ "written_at": "2026-12-25T00:00:34Z",
  "rows": [
   {
    "key": "requirements",
@@ -2429,7 +2429,7 @@
     "kind": "not_shrinking",
     "n": 2640,
     "was": 2640,
-    "since": "2026-12-17",
+    "since": "2026-12-18",
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -2440,7 +2440,7 @@
     "kind": "not_shrinking",
     "n": 1818,
     "was": 1818,
-    "since": "2026-12-17",
+    "since": "2026-12-18",
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
@@ -2451,7 +2451,7 @@
     "kind": "not_shrinking",
     "n": 537,
     "was": 537,
-    "since": "2026-12-17",
+    "since": "2026-12-18",
     "words": "common courses (cards) with a blank catalog description",
     "owner": "the colleges' COCI entries",
     "open": "#coci-lookup/list/nodesc"
