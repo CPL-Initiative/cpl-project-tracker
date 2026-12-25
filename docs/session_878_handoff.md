@@ -136,3 +136,35 @@ Mode: one session, tail mode. Counts at the start: 3 programs ready to read (cen
 Mode: single (3 programs ready, 5 rotation captures, 1 full outline read and 1 preparation run, 102 hunt rows past their date).
 Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$5 (an estimate from about 220k tokens of context, not measured) + $1.30 paid reads; 06:12-07:00 UTC. Collected: 13/0 rows; outline rows 90.
 Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 1 (3 closed, 2 rechecked).
+
+**The 07:12Z firing** (S878n, 2026-12-25). The queue lock was free and taken as `S878n 2026-12-25T07:12Z`. The three open pull requests were the 06:12Z firing's own, last updated at 06:54Z by the merge workflow and COBIx; that firing had released the lock, so this one ran. No daily dashboard dispatch (today's ran at 06:32Z).
+
+Mode: one session, tail mode. Counts at the start: 3 programs ready (floor 25), no rotation capture due, no outline run left for Dec 25 UTC, 98 of 215 hunt rows past their date.
+
+**Main was red, and is fixed (#5454, merged 07:37Z).** The merge workflow had left #5450, #5451 and #5452 alone since 07:07Z: main's JS tests failed on the 06:32Z daily run (51740376533, `lints (4)`). `tests/exhibit_common_titles_plan_test.py` failed two live checks after Sam's three Another look saves at 01:08Z on Dec 25 (Exhibits tab). One moved "Credit By Exam San Diego City College" (MAPCBES-CBES-1-001) off "Basic Refrigeration and AC Lab", a final title of the Dec 5 plan; the fold repointed 153 articulation rows. The test now counts each exhibit a person moved back to the title it left (the fold's `_revised_from` stamp) and bounds the moved titles that stay folded (20 of 555 today, 18 yesterday) where it compared the drift rows of three files (103) with a tenth of the raw-title count (95). Nothing is skipped; the test alone changed. Main's JS tests passed at 07:55Z (51748736642), and the workflow merged #5450 and #5451.
+
+**#5452 needed one generated file.** Its `fast` set failed on `kb/status/program_ladders/diablo_valley.json` (STALE after the seven records). The file is rebuilt on the branch (4ad433d2, the builder's output alone). COBIx's No blockers names 87cff191; the later commits rebuild a generated status file and merge main.
+
+**Merritt: one program collected (#5456, merged).** Capture 51738162774 finished at 07:20Z: 178 of 178 pages, 81 kept, one listed, 33054 Psychology A.A.-T, found by the title-and-award lookup. A live read at 07:33Z showed no row for it. Paid read 51748244745, staged from the capture, `only=33054`: $0.08 against a $0.10 estimate. The state lists no course for the program, so coverage has no list and the record loads with the `no_state_course_list` gap; its units agree (19 to 20, degree 72 to 74). Load 51748932535 inserted 1; live at 07:40Z, Merritt holds 82 rows. Undo: the rollback line in `kb/receipts/program_requirement_records_college_merritt_51748932535.json`. Tail mode's floor of 25 was not met: the read went on the rotation row's Next (a paid read of the listed keys), for one program. If the floor should hold for a rotation capture's single new program too, say so and the next firing leaves such a program for the census.
+
+**The credential watch for Dec 25 (#5455).** Seven issuers read: Amazon Web Services, Anthropic, GIAC, IAPP, IBM, Microsoft, Salesforce. One status change: Microsoft's Dynamics 365 Sales AI Consultant Associate (AB-210) left beta; its page, updated Dec 23, no longer prints "beta", and the row reads `new`. One link change: AWS Certified AI Business Strategist now has its own page and stays `beta`. No new and no dropped credential; the catalog holds 7,522. Google and Snowflake came due and did not answer with a list (tried again from Jan 1). Steps 3 and 4 (unverified rows, skills) did not run.
+
+**Not done this firing.** Diablo Valley's other 34 empty outline pages against its filed sources; Monterey Peninsula's two Chemistry records; the hunt rows past their date beyond the rotation row; steps 6 to 9 were not read again (the 06:20Z read stands: no open procedure or re-analysis request, three Library records with a rebuild note, six `requested`).
+
+**The watch PR (#5455) fails one test, and the cause is the status pin.** `tests/exhibits_review_list.test.js` check (3) failed in `suite (5)` twice (run 51751088331, and one rerun of the failed jobs). The test passes on the PR's merge tree with no pin. `scripts/pin_status_data.sh` restores `kb/status/commons.json` and the catalog together or not at all; a watch PR changes the catalog, so it keeps main's current scorecard while the renamed-titles files go back to the pin, and the check compares the two. The pin sat at 1e938f28 (Dec 24 12:34Z, 101 commits behind): Live data checks failed at 19:35Z Dec 24 and 01:28Z Dec 25 on `commons_acted_durable.test.js` (9 checks ran, floor 11). That test runs 11 on main's tree now, so a live check was dispatched at 08:28Z (51755395158); when it passes the pin moves, and #5455's failed jobs run again. The fault has a hunt row, owner Sky, recheck Dec 26.
+
+**Hunt rows.** Added 1 (`hunt-credentials-status-pin-splits-scorecard-from-review-list-s878n`). Rechecked 3 with what was read: the rotation row (Thursday's five captures, Merritt's program), College of Marin's short capture (the five hold their Oct 17 rows; the 17 pages not asked again), Copper Mountain and Evergreen Valley (07516 holds no row). 95 of 216 remain past their date.
+
+`cpl_memory` rows: `m-main-red-common-titles-plan-test-sam-saves-fixed-s878n`, `m-merritt-psychology-aat-read-live-s878n`, `m-microsoft-ab-210-sales-ai-consultant-left-beta-s878n` (undo: delete the slugs).
+
+**Docs lint.** `python3 kb/_docs_audit.py` ran. The harvest lane is 20,801 bytes against its 20,000 budget; the next checkpoint moves a paragraph to the archive.
+
+**For the next firing.** 1. #5455: read Live data checks 51755395158; when the pin has moved, run its failed jobs again and let it merge. 2. Diablo Valley's other 34 empty outline pages against its filed sources. 3. Monterey Peninsula's two Chemistry records. 4. Hunt rows oldest first. 5. The pin's built set (the new hunt row).
+
+**Open at the end:** #5455 (the credential watch) and this section's PR. Branches not to be landed, each holding a capture preview alone: `claude/s878n-capture-american-river`, `-diablo-valley`, `-los-medanos`, `-southwestern`, `-merritt`; `claude/s878n-read-diablo-valley`, whose commits #5452 carried.
+
+**Let go:** no PR subscription, check-in or artifact watch was made. No vault note (a night firing writes none). The queue lock is released.
+
+Mode: single (3 programs ready, 0 rotation captures, 0 outline runs left, 98 hunt rows past their date).
+Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$7 (an estimate from about 300k tokens of context, not measured) + $0.08 paid reads; 07:12-08:45 UTC. Collected: 1/0 rows; outline rows 0.
+Substantive PRs merged: 5 (#5454, #5450, #5451, #5456, #5452). Waiting on COBIx: none. Hunt rows added: 1 (0 closed, 3 rechecked).
