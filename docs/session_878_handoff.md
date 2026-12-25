@@ -78,8 +78,8 @@ Asked of Sam: 115 to 119. The rest wait their turn, five at a time. Answers go i
 1. The two open pull requests above.
    **`main` was red from #5435; #5441 (label `fixes-main`, ready) repairs it:** `ccr_cpl_payload_test` (lints (6)) failed on every pull request, #5439
    and #5440 included, because SkyView's committed counts for ARTS 100 and ARTS 101 were stale. It corrects two counts and rebuilds `ccr_cpl.json`.
-   **Do not run `kb/_build_ccr_universe.py` as a fix:** it lays the whole map out again (158 subject areas to 179; half the courses move far). The 74
-   set-aside groups will need the same care, since they change counts too. After #5441 merges, #5439 and #5440 need `test` to run again on their heads.
+   **Do not run `kb/_build_ccr_universe.py` as a fix:** it lays the whole map out again (158 subject areas to 179; half the courses move far).
+   After #5441 merges, #5439 and #5440 need `test` to run again on their heads.
    A candidate for the friction step: a course move passes its own checks, then turns `main` red through SkyView's committed files.
 2. Sam's answers on 115 to 119, then 120 to 124.
 3. **Memory sweep:** `admin-tab-side-menu` and `ctdl-partner-exchange` are one note each (#5432). Take the next workstreams from
@@ -95,20 +95,13 @@ Asked of Sam: 115 to 119. The rest wait their turn, five at a time. Answers go i
    Writing II* courses back in ENGL M1189.
    **Also found, one course shown as two cards:** AG-PS 128 L (7) is AG-PS 128 128 L (49) and AG-PS 104 (2) is AG-PS 104 104 (17), the state list's
    spelling · nine cards whose key is two C-IDs in one cell (*MATH 210, MATH 900 S*; 30 courses) · PHS 100 to 103 (63 courses) beside PH 100 to 103.
-   **Next, other groups that followed a claim they do not match (branch `claude/groups-that-followed`, in work).** 12,834 courses sit under a published
-   C-ID through their M-ID group; 8,363 hold their own state approval, so **4,471 courses in 1,174 groups truly follow another college's entry**.
-   Test: compare each group's titles and catalog descriptions with the courses the state approved under every C-ID. On approved courses, their own
-   college left out, the right C-ID comes first 84.7% of the time and in the first three 98.0%. **112 groups (424 courses) need reading:** 84 (335)
-   are not in the first three or sit farther out than 98% of approved courses; 28 (89) follow a C-ID with no approved course to compare.
-   A person placed six groups on 2026-06-25 (ENGL M10TX, M1143, M1167, M1169, ESOL M1206 under ENGL 100; SPAN M10AG under SPAN 100): leave them.
-   **All read and decided: 74 groups (464 courses) set aside** in `kb/promotions.json` on `claude/groups-that-followed` (pushed, work in progress, no
-   PR yet), each with its reason; the record of every group read is `kb/cid_follower_out/2026-12-25_groups_read.json`. A second signal found what
-   content missed: most of the follower colleges already hold their own approved course under that C-ID (*Watercolor Painting*, 20 of 25; *African
-   American History to 1877*, 5 of 6). All 409 other thin groups (the title approved at two colleges or fewer) were read by title and left.
-   **Left to do on that branch:** (1) turn the scratch scripts (`scratchpad/keep/`: content_test, content_groups, followers, second) into one
-   committed read-only tool, so a new group of this kind is listed by the audit; (2) a test; (3) `python3 kb/_build_remint_blast_radius.py` and
-   `python3 kb/_audit_cid_claims.py`, then `cid_claim_audit_test`, `remint_blast_radius_test` and the promotions tests; (4) a paragraph in the lane
-   `local-course-cr-alignment.md`; (5) a `cpl_memory` decision row with its receipt; (6) draft PR, then ready (check `high_risk_path`).
+   **The groups that followed another college's entry: written and tested on `claude/groups-that-followed`, no PR yet.** 77 groups (474 courses) are set
+   aside in `kb/promotions.json`; every flagged group (184) has its decision and reason in `kb/reference/cid_group_followers_read.json`; the method is
+   the docstring of `kb/_audit_group_followers.py` (read-only, 9 seconds, lists what nobody has read: none today). `cid_claim_audit_test` 28/28.
+   No credit record sits on these courses. One could-adopt list lost two colleges (receipt in `kb/cid_follower_out/`), and **that makes
+   `prototype/ccr_cpl.json` stale, so: after #5441 merges, merge `main` into the branch, run `python3 kb/_build_ccr_cpl.py`, run the three
+   `ccr_cpl_*` tests, commit, then open the PR** (low risk by `high_risk_path`). Then a `cpl_memory` decision row with its receipt. After the merge and a
+   daily build, read back: MUSI M1344 *Guitar I* holds its 20 colleges, and ARTS M1494, HIST M1041 and ENGL M1039 are common courses of their own.
    **A privacy check refuses any command that names `excel_to_dashboard.py`** (an email address beside a web client name). It is respected. A
    candidate for the friction step.
 5. The rest of `docs/session_877_handoff.md`, from *Then, from the lanes' NEXT lines*.
