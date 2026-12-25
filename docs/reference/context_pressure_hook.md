@@ -132,7 +132,11 @@ install for exactly the user who needs it most.
   with no human turn, which a per-prompt hook sleeps straight through.
 - **Announce-once per threshold**, keyed by session id, escalating WARN →
   EMERGENCY. A hook that shouts on every tool call gets tuned out.
-- **A compact never ends a session (Sam, 2026-12-24, S873: *"Change the rule"*).** At WARN the hook asks for short notes,
+- **After each compact the hook prints the footing list, once (2026-12-25, S878).** What to read, COBIx, one line to Sam, then
+  Rule 9a's grounding test. A session cannot be relied on to remember a rule it has just lost.
+- **Three days of rulings, not seven (S878, with COBIx, #5471).** On 2026-12-25 the last 7 days of `sam_rulings.md` were 72 KB,
+  about a tenth of a stretch's working room at each compact; 3 days were 22 KB, and the search covers older ones.
+- **A compact never ends a session by itself (Sam, 2026-12-24, S873: *"Change the rule"*; 2026-12-25, S878).** At WARN the hook asks for short notes,
   at EMERGENCY for a push, on every stretch alike, and the work goes on. It replaced S839's hand-off before the second
   compact, which ended a second stretch at about 270K of 378K while a new session starts at about 98K.
 - **The first line opens every reply to Sam (2026-12-23, S868; reworded 2026-12-24):** *Not compacted yet*, *Compacted
@@ -142,7 +146,35 @@ install for exactly the user who needs it most.
   every path exits 0. Exit **2** is what surfaces the message to the session.
 - **Self-calibrating**: the ceiling comes from any `compact_boundary` the
   transcript has actually seen (`auto` triggers only — a manual `/compact` is not
-  evidence of the automatic ceiling). `OBSERVED_COMPACT_AT` is only the fallback.
+  evidence of the automatic ceiling). Before the first one, `KNOWN_COMPACT_AT` supplies the smallest size a real session
+  compacted at, then the next once the session is clearly past it.
+
+## What to expect, by effort level
+
+Measured 2026-12-25 from the session records of Sky 867, 873, 876, 877 and 878. **The limit is the same at every effort
+level.** Effort sets how soon a session reaches it, and what an hour costs.
+
+| Session | Effort | Length | Cost | Cost an hour |
+|---|---|---|---|---|
+| Sky 867 | high | 1 h 24 min | $12 | about $9 |
+| Sky 873 | medium | 3 h 31 min | $36 | about $10 |
+| Sky 876 | high | 1 h 9 min | $27 | about $23 |
+| Sky 877 | max | 2 h 53 min | $69 | about $24 |
+
+- **At max effort a compact came every 15 to 36 minutes:** Sky 877's eight fell at 01:52, 02:07, 02:24, 02:39, 02:59, 03:11,
+  03:38 and 04:14Z. Three hours at max is about eight compacts, and that is normal.
+- **Each compact came between 365,834 and 367,920 tokens,** and the next stretch opened near 180,000, because the rules, the
+  notes and the tool lists load again. So a stretch holds about 185,000 tokens of work: keep long output out of it.
+- **The session record's own `autocompact_state` is no guide.** Sky 878's read 901,600 while it compacted at 365,851.
+- **A different model may have a different limit.** The meter learns it at the first compact; add that figure to
+  `KNOWN_COMPACT_AT` with its date.
+
+**What Sky 877 did after its eight compacts** (its transcript, read in full by script): it opened its memory notes every
+time, a lane file four times, its own short notes twice, and nothing else on the list twice. It never opened
+`sam_rulings.md`. `CLAUDE.md` comes back by itself after a compact (seen in Sky 878). Sam asked *"Ready for checkpoint?"* at
+03:35Z and *"Handoff?"* at 04:00Z, typed `/checkpoint` twice, and at 04:23Z asked *"What do I need to do to stop you?"*
+The work held up, with three small faults since fixed (#5441, #5463). The footing list and the closing rule answer those two
+gaps; a cap on compacts would have answered neither.
 
 ## Moved from CLAUDE.md (S778, 2026-12-07)
 

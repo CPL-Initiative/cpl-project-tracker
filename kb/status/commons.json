@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-25T09:22:34Z",
+ "written_at": "2026-12-25T15:16:48Z",
  "rows": [
   {
    "key": "requirements",
@@ -102,16 +102,8 @@
    ],
    "issues": [
     {
-     "n": 11,
-     "words": "titles held for a person",
-     "owner": "a curator (the classifier is unsure 10, the classifier's title has a course code left in 1)",
-     "carry": "unsure",
-     "open": "#commons/lists/exhibits/titles",
-     "error": null
-    },
-    {
-     "n": 19,
-     "words": "credentials with no Common SUBJ (21 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+     "n": 22,
+     "words": "credentials with no Common SUBJ (24 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
      "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
      "recheck_on": "2026-12-09",
      "carry": "routine",
@@ -179,7 +171,7 @@
     "left_map_open_still_used": 0,
     "below_80": 1061,
     "below_60": 215,
-    "no_subject": 19,
+    "no_subject": 22,
     "review_list": 24,
     "returned_unacknowledged": 0
    },
@@ -2325,14 +2317,6 @@
     "key": "unsure",
     "items": [
      {
-      "ref": "exhibit",
-      "title": "Common Exhibit Reference",
-      "n": 11,
-      "words": "titles held for a person",
-      "owner": "a curator (the classifier is unsure 10, the classifier's title has a course code left in 1)",
-      "open": "#commons/lists/exhibits/titles"
-     },
-     {
       "ref": "course",
       "title": "Common Course Reference",
       "n": 1,
@@ -2422,8 +2406,8 @@
    {
     "ref": "exhibit",
     "title": "Common Exhibit Reference",
-    "n": 19,
-    "words": "credentials with no Common SUBJ (21 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+    "n": 22,
+    "words": "credentials with no Common SUBJ (24 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
     "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
     "open": "#exhibits/list/nosubj",
     "recheck_on": "2026-12-09"
@@ -2448,6 +2432,18 @@
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
+   },
+   {
+    "ref": "exhibit",
+    "title": "Common Exhibit Reference",
+    "kind": "not_shrinking",
+    "n": 22,
+    "was": 20,
+    "since": "2026-12-18",
+    "words": "credentials with no Common SUBJ (24 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+    "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
+    "open": "#exhibits/list/nosubj",
+    "recheck_on": "2026-12-09"
    },
    {
     "ref": "course",

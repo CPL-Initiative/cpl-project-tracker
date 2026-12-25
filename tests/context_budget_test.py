@@ -171,11 +171,11 @@ try:
     nulls = os.path.join(tmp, "nulls.jsonl")
     with open(nulls, "w") as fh:
         fh.write(json.dumps({"type": "assistant", "message": {"usage": {
-            "input_tokens": 5, "cache_read_input_tokens": None, "cache_creation_input_tokens": 300_000,
+            "input_tokens": 5, "cache_read_input_tokens": None, "cache_creation_input_tokens": 200_000,
             "output_tokens": 10}}}) + "\n")
     code_nulls, m_nulls = meter(nulls)
     check("(4c) a null usage field counts as zero, not a crash",
-          code_nulls == 0 and m_nulls.get("used") == 300_005, str(m_nulls))
+          code_nulls == 0 and m_nulls.get("used") == 200_005, str(m_nulls))
     code_missing, _ = meter(os.path.join(tmp, "nope.jsonl"))
     check("(4b) a missing transcript is unmeasurable, not a crash",
           code_missing == 1)
@@ -264,6 +264,29 @@ try:
         check(tag, got == want, got)
     got = first_line(gap_t)
     check("(5v) between an autocompact and the next turn the line still reads", got == "Compacted once. **Still working.**", got)
+
+    # ---- (5w) the limit before a session has compacted (Sky 877 and 878, 2026-12-25) -----
+    # Sessions compacted near 367,000 while the fallback said 786,077, so the first warning of a session never fired.
+    _, m_first = meter(transcript(os.path.join(tmp, "f1.jsonl"), 260_000))
+    check("(5w) a session nearing its first compact is warned", m_first.get("status") == "warn", str(m_first))
+    _, m_edge = meter(transcript(os.path.join(tmp, "f2.jsonl"), 367_800))
+    check("(5w2) a few thousand past the figure is still the last line, never below zero",
+          m_edge.get("status") == "emergency" and m_edge.get("remaining") == 0, str(m_edge))
+    _, m_big = meter(transcript(os.path.join(tmp, "f3.jsonl"), 420_000))
+    check("(5w3) a session clearly past the small limit assumes the next one",
+          m_big.get("limit") == 786_077 and m_big.get("status") == "ok", str(m_big))
+
+    # ---- (5x) after each compact, the footing list, once ------------------
+    calm = lambda n: transcript(os.path.join(tmp, "calm.jsonl"), 100_000, SMALL * n)
+    x0, _ = run_hook(home, calm(0), "F")
+    x1, y1 = run_hook(home, calm(1), "F")
+    x2, _ = run_hook(home, calm(1), "F")
+    x3, y3 = run_hook(home, calm(2), "F")
+    check("(5x) no list before a compact", x0 == 0)
+    check("(5x2) one after the first, naming the rules, the notes, COBIx and Sam",
+          x1 == 2 and all(w in y1 for w in ("CLAUDE.md", "shared-memory.md", "handoff.md", "sam_rulings", "COBIx", "Tell Sam")), y1)
+    check("(5x3) said once, then quiet", x2 == 0)
+    check("(5x4) and again after the next compact", x3 == 2 and "just compacted" in y3)
 
     # ---- (6) REGRESSION: the failure we actually had ---------------------
     # Real context values from session 29f0b5fd, 2026-08-29, which auto-
