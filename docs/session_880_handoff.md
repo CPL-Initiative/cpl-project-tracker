@@ -12,7 +12,7 @@ You are Sky 880. Sky 879 is still working when this is written (22:35Z). It is a
 count. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`
 and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (22:38Z, real clock; newer than the checkpoint's copy)
+## The live notes (22:40Z, real clock; newer than the checkpoint's copy)
 - **[#5494](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5494) OPEN, step 7, third part: the round for 414 local subject codes.** Branch `claude/cc-subject-codes-round`, head `32189edbdd24f7dccc9a765d05d210c30d279141`, ready, labeled `cobix-review`, subscribed. **COBIx: No blockers on `32189edb`, 22:32Z,** so it merges by itself once `test` passes; no Ready line is needed (the background task that would post it was stopped), and nothing is pushed to it. **COBIx's one option, for step 8's change:** `st.live` in the codes round
   is read once, so after a Save or an Undo the same code looked up again shows its old answer and refuses a second save until *Back to the list*; refresh `st.live` on both. Its five decisions to check are in its body (`cc1/pr7c.md`).
 - **#5495, the checkpoint, merged 22:33Z.** COBIx's one option (the save tool's names, below) is in this copy. Two memory rows filed: `r-ai-assist-opens-the-owning-bot-sam-2026-12-25`, `d-local-code-round-by-code-and-printed-name-s879`. The vault note is left for the close.
@@ -23,7 +23,10 @@ and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, a
   boot, `#commons/course/<id>`, and which other tabs embed the front page.
   **The sidebar's behaviors, from `tests/commons_priority_list.test.js` (P1) to (P9), against AI Assist:** the job list with the file's own figures, the bot from the config file, *Next job*, Escape to close, 24px targets, and COBI's name are in CC. **Left to check in a browser:** Back closes the desk or the job; a save moves the job's
   own figure at once ((P5): the metric follows the save); after a job closes, the focus returns to what opened it; a wide and a 1,000px window both keep the list beside the panel ((P3)).
-- Every node test needs `NODE_PATH=/tmp/claude-0/s/846507693353/scratchpad/jsd/node_modules` set in the same command. The seventeenth compact's line is on #3358 (22:13Z); the eighteenth owes one.
+  **What the front page shows, part by part (read in a browser, 22:39Z; `cc1/front_dump.js` prints it):** header words *Priority List* (AI Assist has it), *College Collections* (itself), *Refresh* (`commons_refresh.js`), *Collapse all*; Phase 1 Dates (CC's bar has them); ten cards with a goal line (*100% means*) and its measured parts, the
+  Collect, Curate and Connect states, *Acted on this*, and a method line; the plan card (three phases, their dates); *Building* and *More collection detail* lines; the Collect bar; the course panel (`#commons/course/<key>`, `commons_handover.js`); the decision record (`#commons/details/decisions`, its own view, stays).
+  **To settle for each:** does CC hold it, does it move, or does it retire as a duplicate. `commons.js` loads `commons_front.js` on every Commons arrival for `placeBack`, so its code stays loaded; `scripts/build_priority_items.js` runs its model, so the model stays too.
+- Every node test needs `NODE_PATH=/tmp/claude-0/s/846507693353/scratchpad/jsd/node_modules` set in the same command. The eighteenth compact's line is on #3358 (22:38Z); the nineteenth owes one.
 
 ## Sam's words
 - 2026-12-25, opening the session: *"let's keep rolling with our queue. Max effort, College Collections first, plan before building."*
