@@ -12,7 +12,7 @@ Sky 879 is still working when this is written (18:51Z). It is a saving checkpoin
 the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, the Pipeline tab, a new KB note
 and the whole-harvest measure (no re-mint, no data load, no tab change).
 
-## The live notes (21:19Z, real clock; earlier stamps here ran up to 40 minutes fast; newer than the checkpoint's copy)
+## The live notes (21:21Z, real clock; earlier stamps here ran up to 40 minutes fast; newer than the checkpoint's copy)
 - **Merged:** #5485 (the checkpoint) and #5483 (step 5b, the *confirm* and *doubt* rounds; COBIx *No blockers*). The eleventh compact's line is on #3358.
 - **#5486 merged (19:32Z; COBIx *No blockers*):** the round's form saves the reason a person typed.
 - **[#5488](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5488) OPEN,** ready and subscribed since 19:39Z, head `5ca26889`, `claude/cid-folds-follow-remints`: `python3 kb/_build_cid_pattern_folds.py --refresh` brings the C-ID fold file up to today (Priority List job `foldstale`, 66 to none: 25 renumbered,
@@ -24,6 +24,10 @@ and the whole-harvest measure (no re-mint, no data load, no tab change).
   `#commons/jobs[/<key>]` and `#commons/needs-you` land on it: acted-on lines (`sam_acted`: *Acted on this Dec 25, 2026: …*, then *Earlier actions*), *Settled and parked* (`parked`: k, status, reason, n, names, to), COBI's jobs as their own section; all in `kb/status/priority_items.json`. A parked line's `to` may be
   `#collect/…`, which CC must show as `#commons/bar/…` (`collectToBar` in `commons.js` moves into the table). `tabs.js` runs before `commons_jobs.js`, so the table holds plain addresses: `#commons/jobs/<key>` lands on `#commons/lists/job/<key>` and the page finds the list. **No trend resets:** the status builder and the
   front page key day-over-day history by the old addresses, so those strings stay as keys and only the landing changes; a test pins them. Branch: `claude/cc-step-7a-…`, off the no-subject round.
+- **The subject-code round, measured (21:22Z), and it changes the ask.** The 415 held codes are no job for a person: all 1,345 of their held courses are held for a shell title (practicum, special topics), a subject decision frees none, and 303 of the codes already carry a statewide filing. What a person can settle is the statewide list:
+  **1,023 credit local codes with no filing and a call under 90, holding 10,757 courses** (`kb/status/statewide_subject_codes.json`; 118 codes at 75 to 89, 215 at 50 to 74, 690 under 50; the largest: ID 183 courses to Interior Design, TAP 153, DM 145, DMT 130). A filing settles a code at every college, and `kb/_mid_readiness.py` test 1 reads it.
+  **The round:** one local code at a time on the Subjects list; the default is the list's own call with its 0 to 100 confidence and its reason; a save is the row the statewide view writes (`_SUBJ_DISC::<CODE>`, `subject_discipline_confirm`, the MQ discipline's name), added only; a filing on file stands, and *Change* corrects one with its before-value kept.
+  The fifteenth compact's line is on #3358 (21:19Z). Tell COBIx the corrected count there before building.
 - **#5491 MERGED (21:14Z; Sam's bot buttons; COBIx *No blockers*, all five list owners right).** Its option, for the next touch of `kb/reference/cobi_area_bots.json`: `_about` should name `tests/canonical_lists_desk.test.js` as the guard for `lists` (take it in 7b).
 - **[#5492](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5492) OPEN: step 7, first part,** ready, `cobix-review`, head `e2b57fff` (tests and `check_generated.sh` clean). **Left:** its Ready line once `test` passes. After it merges: `git rebase --onto origin/main ba1c80cb claude/cc-step-7b-desk-holds-the-jobs` (keep both sides in
   `scripts/cc_link_map.js`; take either side of `kb/status/cc_link_map.json`, then rerun the map), tests, push with a lease on `f7c581b1`, open it.
