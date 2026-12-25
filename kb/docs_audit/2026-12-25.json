@@ -11,17 +11,17 @@
   },
   "summary": {
     "files": 1795,
-    "bytes": 21789065,
+    "bytes": 21789157,
     "over_budget": 11,
     "handoff_max": 878,
     "always_loaded_files": 1,
-    "always_loaded_bytes": 50927,
+    "always_loaded_bytes": 51019,
     "superseded_files": 0,
     "superseded_bytes": 0,
     "lanes": {
       "always_loaded": {
         "files": 1,
-        "bytes": 50927,
+        "bytes": 51019,
         "over": 0
       },
       "other": {
@@ -62,8 +62,8 @@
       "vault_heavy_path": 120
     },
     "vault": {
-      "files": 35667,
-      "bytes": 1789465401,
+      "files": 35668,
+      "bytes": 1789461681,
       "heavy_bytes": 1196451113,
       "heavy_share": 0.669,
       "ignore_filters": [

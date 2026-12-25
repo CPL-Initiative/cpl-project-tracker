@@ -260,6 +260,7 @@ ending. After the compact, read the notes and carry on."""
 
 GROUND_TEXT = """You just compacted. Re-ground before the next change (Rule 9a):
   1. CLAUDE.md is reloaded for you. If you cannot see its Critical Rules, read them.
+     Then read the shared memory page, CPLBrain/wiki/concepts/shared-memory.md.
   2. Read docs/session_<N+1>_handoff.md (your short notes) and the lane files for
      work in flight.
   3. Read the last 3 days of docs/reference/sam_rulings.md (grep the dates), and

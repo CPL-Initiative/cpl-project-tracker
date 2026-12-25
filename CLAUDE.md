@@ -177,7 +177,8 @@ already decided about files you read), **exhibit-canonicalization**
    COBIx, [#5471](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5471)**).** No cap, and one rule for every model and effort
    level: effort only sets how soon a compact comes ([measured](docs/reference/context_pressure_hook.md#what-to-expect-by-effort-level)).
    `kb/_context_budget.py` reads the live size in ~50 ms and its hook speaks at each line below; run it at session start.
-   - **After each compact, re-ground before the next change.** The hook lists what to read: these rules, your short notes, the
+   - **After each compact, re-ground before the next change.** The hook lists what to read: these rules, the vault's
+     `wiki/concepts/shared-memory.md` (also at session start; Sam, 2026-12-25), your short notes, the
      lanes in hand, the last 3 days of `sam_rulings.md`, and COBIx's comments, blockers first. Then tell Sam, on the line after
      the meter's: *Re-grounded: rules, rulings to Dec 25, handoff, lane commons.*
    - **The grounding test.** A miss is a PR that cannot name the ruling, queue item or Commons goal it serves; a second fix
