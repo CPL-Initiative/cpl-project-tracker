@@ -11,6 +11,9 @@
 //   (B) the batch ends at ten, then the skipped, those on hold and the next job are one press away; a hold survives a reload;
 //   (K) the keys work on the round and never while typing;
 //   (Y) a reason typed in the form is saved with the answer;
+//   (L) foldlook: one common course at a time with the local courses the build held; a later part of a sequence defaults to keep, a
+//       first part to fold, and Honors and With Support have the one answer their rule gives; one row a course, and one course can differ;
+//   (T) foldretire: the surest first; keeping an M-ID needs its reason;
 //   (W) no internal name reaches the page.
 //   Run: node tests/commons_job_round.test.js
 "use strict";
@@ -64,7 +67,7 @@ function mount(opt) {
   w.CPL_SESSION = { get: () => s, isFresh: () => true, ensureFresh: () => Promise.resolve(s), authHeaders: (x) => Object.assign({ apikey: "k", Authorization: "Bearer k" }, x || {}) };
   w.prompt = () => "needs a look";
   const job = (id, n) => ({ id, name: "Job " + id, card: "courses", pillar: "Curate", list: "sam", list_n: n, metric: "12 courses to rule on", order: { stage: 3, stage_name: "Courses" }, rank: {}, prompt: "COBI Courses bot, lightning round\nStart with: BIOL M1001.\nHolds: Nothing moves before the next re-mint." });
-  const files = { "kb/status/priority_items.json": { generated_at: "2026-12-25T00:00:00Z", order_of_operations: { stages: [], gates: {}, cards: [] }, items: [job("misfile", 1), job("confirm", 2), job("doubt", 3)], card_items: [] },
+  const files = { "kb/status/priority_items.json": { generated_at: "2026-12-25T00:00:00Z", order_of_operations: { stages: [], gates: {}, cards: [] }, items: [job("misfile", 1), job("confirm", 2), job("doubt", 3), job("foldlook", 4), job("foldretire", 5)], card_items: [] },
     "kb/reference/misfile_held.json": HELD, "kb/reference/misfile_rulings.json": FILE, "kb/discipline_canonical_subj4.json": { disciplines: { Biology: { canonical_subj4: "BIOL" }, Chemistry: { canonical_subj4: "CHEM" }, Physics: { canonical_subj4: "PHYS" } } },
     "unified_courses_index.js": "window.UC=" + JSON.stringify(HELD.rows.map((r) => [r.mid, r.title, "BIOL", "Course"]).concat(opt.courses || [])) + ";" };
   Object.assign(files, opt.files || {});
@@ -263,6 +266,43 @@ function mount(opt) {
   check("(D) ⭐ a subject someone saved meanwhile stops the press and stands", !p.writes().length && /^Not saved: Physics was saved as the common subject of BIOL M1002 after this page opened\. That save stands\.$/.test(p.said()) && p.item() === "BIOL M1001 Course 1", p.said());
 
   let pass = 0;
+  /* (L) */
+  const FO = (college, code, title, from, target, flags, cos) => ({ college, course: code, title, units: 3, from_mid: from, target, target_title: "Introduction to " + target, control_number: "CCC1", person_flags: flags, with_support: /Support/.test(flags), evidence: { catalog_description_vs_descriptor_cos: cos } });
+  const done = (from, cos, t, m) => ({ college: "D College", course: "Z 1", title: "Old", from_mid: from, target: "ARTS 210", target_title: "Introduction to ARTS 210", evidence: { catalog_description_vs_descriptor_cos: cos, pattern_title_match: t, margin_over_second: m } });
+  const LATER = "sequence part (II) vs single-course descriptor; different level / lab / sequence step";
+  const FOLDS = { flagged_for_review: [FO("A College", "ART 2", "Painting II", "BIOL M1001", "ARTS 210", LATER, 0.9), FO("B College", "ART 12", "Painting II", "BIOL M1001", "ARTS 210", LATER, 0.1), FO("A College", "PHA 1", "Pharmacology I", "BIOL M1002", "HIT 107", "sequence part (I) vs single-course descriptor", 0.8),
+    FO("A College", "SOC 1H", "Social Problems - Honors", "BIOL M1003", "SOCI 115", "Honors variant", 0.8), FO("A College", "MAT 1S", "Algebra with Support", "BIOL M1004", "MATH 150", "with Support / co-requisite variant", 0.95), { college: "A College", course: "", from_mid: "BIOL M1005", target: "ARTS 210" }],
+    folded: [done("BIOL M1010", 0.2, 1, 1), done("BIOL M1010", 0.4, 1, 0.8), done("BIOL M1011", 0.6, 0.75, 0.1), done("BIOL M1012", 0.7, 1, 0.5)],
+    emptied_mids: [{ mid: "BIOL M1011", title: "Doubtful", members_before: 1 }, { mid: "BIOL M1010", title: "Sure", members_before: 2 }] };
+  const none = { rulings: [] }, FF = (o) => Object.assign({ files: { "kb/reference/cid_pattern_folds.json": FOLDS, "kb/reference/foldlook_rulings.json": none, "kb/reference/foldretire_rulings.json": none } }, o || {});
+  const LK = J.rounds.foldlook, li = LK.items(FOLDS, null), at4 = (m) => li.filter((x) => x.key === m)[0];
+  check("(L) ⭐ a later part stays though its description reads close, and a first part folds", at4("BIOL M1001").reads.map((r) => r.ruling + r.conf).join() === "keep83,fold17" && at4("BIOL M1002").reads[0].ruling === "fold", JSON.stringify(li.map((x) => [x.key, x.reads.map((r) => r.ruling + r.conf)])));
+  check("(L) ⭐ Honors and With Support have one answer, by rule, and a row with a name missing is no item", ["BIOL M1003", "BIOL M1004"].every((m) => at4(m).reads.length === 1 && at4(m).reads[0].ruling === "keep" && at4(m).conf === 100 && /by rule/.test(at4(m).reads[0].why)) && li.length === 4);
+  const FL = async (o) => { const m = mount(Object.assign({ job: "foldlook" }, FF(o))); await m.open(); while (m.item().indexOf("BIOL M1001") !== 0) await m.press(m.key("s")); return m; };
+  p = await FL();
+  check("(L) the course shows what it was held from, why, and its local courses", /Held from the fold into ARTS 210 Introduction to ARTS 210\. A fold is not a C-ID approval\./.test(p.all()) && /both are a later part of a sequence; both differ by level, lab or step/.test(p.all()) && /A College ART 2, Painting II \(3 units\)/.test(p.all()), p.all().slice(0, 500));
+  await p.press(p.key("a"));
+  let f1 = last(p).body, fv = JSON.parse(f1[0].value);
+  check("(L) ⭐ one press saves one row a course, under the key the filed rulings use, and only adds", f1.length === 2 && f1[0].course_id === "_CID_FOLD_LOOK::A College|ART 2|BIOL M1001|ARTS 210" && f1[0].field === "cid_pattern_fold_look" && fv.ruling === "keep" && fv.from_mid === "BIOL M1001" && fv.control_number === "CCC1" && p.said() === "Saved: 2 courses stay in BIOL M1001.", p.said() + JSON.stringify(f1[0]));
+  check("(L) the row reads back as a ruling on that course", J.rules.ruled(J.rules.jobs.foldlook, J.rules.merge(J.rules.jobs.foldlook, [Object.assign({ at: "2026-12-25T19:00:00Z" }, fv)]), "A College|ART 2|BIOL M1001|ARTS 210"));
+  await p.press(p.btn("Undo"));
+  check("(L) ⭐ Undo takes both rows back", p.live.length === 0 && p.item().indexOf("BIOL M1001") === 0, p.said());
+  await p.press(p.key("c")); await p.pick("#ccol-round-course", "B College|ART 12|BIOL M1001|ARTS 210"); await p.press(p.$(".ccol-round-form .ccol-next"));
+  check("(L) ⭐ one course takes its own answer, the other one, and the rest stay in hand", last(p).body.length === 1 && /B College\|ART 12/.test(last(p).body[0].course_id) && JSON.parse(last(p).body[0].value).ruling === "fold" && p.item().indexOf("BIOL M1001") === 0 && !!p.btn("Save: keep A College ART 2 in BIOL M1001"), p.all().slice(0, 400));
+  p = await FL(); p.live.push({ course_id: "_CID_FOLD_LOOK::A College|ART 2|BIOL M1001|ARTS 210", field: "cid_pattern_fold_look", value: JSON.stringify({ ruling: "fold" }), reviewed_at: "2026-12-25T18:00:00Z" }); await p.press(p.key("a"));
+  check("(L) ⭐ a course somebody ruled on meanwhile keeps that answer", last(p).body.length === 1 && /B College/.test(last(p).body[0].course_id) && /1 course already held a saved answer and stayed as saved\./.test(p.said()) && JSON.parse(p.live[0].value).ruling === "fold", p.said());
+
+  /* (T) */
+  p = mount(Object.assign({ job: "foldretire" }, FF())); await p.open();
+  check("(T) ⭐ the surest retirement is first, with where its courses went", p.item() === "BIOL M1010 Sure" && !!p.btn("Save: retire BIOL M1010") && /D College Z 1, Old, to ARTS 210/.test(p.all()), p.all().slice(0, 300));
+  await p.press(p.key("c")); await p.press(p.$(".ccol-round-form .ccol-next"));
+  check("(T) ⭐ keeping one needs its reason, and the box says so", p.writes().length === 0 && p.said() === "Say why it stays." && /Why it stays/.test(p.all()), p.said());
+  p.$("#ccol-round-why").value = "A college still offers it"; p.$("#ccol-round-why").dispatchEvent(new p.w.Event("input", { bubbles: true })); await p.press(p.$(".ccol-round-form .ccol-next"));
+  const kv = last(p) && JSON.parse(last(p).body[0].value);
+  check("(T) ⭐ the reason saves with it, and the default retires in one row", kv && kv.ruling === "keep" && kv.words === "A college still offers it" && last(p).body[0].course_id === "_CID_FOLD_RETIRE::BIOL M1010" && last(p).body[0].field === "cid_pattern_fold_retire", JSON.stringify(kv));
+  await p.press(p.key("a"));
+  check("(T) a retirement says nothing is deleted", JSON.parse(last(p).body[0].value).ruling === "retire" && /BIOL M1011 retires at the next re-mint\. Nothing is deleted\./.test(p.said()), p.said());
+
   results.forEach(([n, ok, why]) => { if (!ok) console.log("FAIL " + n + (why == null ? "" : "\n     " + why)); else pass++; });
   console.log(pass + "/" + results.length + " checks passed");
   process.exit(pass === results.length ? 0 : 1);
