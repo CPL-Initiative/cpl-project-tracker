@@ -322,6 +322,9 @@ jobs:
     # No step reads a file another writes (the two rebuild steps restore what they change), so a step runs alone on
     # its shard. A new step names its shard (tests/lints_shards_test.py fails one that does not).
     # S792 (2026-12-10, COBIx's CI audit fix 3): six steps moved from shards 1 and 5 (medians 16.5, 16.1 min) to 2 and 3.
+    # COBIx (2026-12-24, CI speed audit): the Commons status readers on shard 2 run four at a time, and four steps
+    # moved onto the time that freed: the dependency map rebuild, the eLumen sister awards and the named hours gaps
+    # to shard 2, and the statewide subject codes from shard 6 to shard 4.
     # The matrix's result is `success` only when every shard succeeds, so `test` reads needs.lints.result as before.
     strategy:
       fail-fast: false
@@ -840,7 +843,7 @@ jobs:
       # call and a confidence for each, a filing settled at 100%, no vote from a TOP-only discipline or from the M-ID a
       # code named, a noncredit code by its category, the top confidence band right 95% or more on the labelled codes.
       - name: Statewide subject codes (kb/_statewide_subject_codes.py)
-        if: matrix.shard == 6 && (needs.gate.outputs.decision == 'run')
+        if: matrix.shard == 4 && (needs.gate.outputs.decision == 'run')
         run: python3 tests/statewide_subject_codes_test.py
       # A college's subject code history (S715; Sam, 2026-11-23: "it happens all the time"): every file names its source
       # and recorder, a rename resolves through a chain and never cycles, and the statewide list counts a renamed code's
@@ -1122,7 +1125,7 @@ jobs:
       # S727: an eLumen heading's award ("Welding AS", "Welding Cert", "Addiction Studies, CA", a title over
       # "A.S. Degree (") names the program's own page, so a degree and its certificate never take each other's.
       - name: Program requirements eLumen sister awards (S727)
-        if: matrix.shard == 3 && (needs.gate.outputs.decision == 'run')
+        if: matrix.shard == 2 && (needs.gate.outputs.decision == 'run')
         run: python3 tests/program_requirements_elumen_sister_award_s727_test.py
       # S730: the eLumen follow-up's list (kb/_elumen_own_page_s730.py): no kept key and no person-settled row in the
       # forced read's force list, the reread posts decided replaces alone, and Antelope Valley 43150's pin binds.
@@ -1211,7 +1214,7 @@ jobs:
         run: python3 tests/program_requirements_units_rules_test.py
       # S703, census lever 3: the three hours gaps, their self-recall on held answers, and lane 1's colleges untouched.
       - name: Named hours gaps (self-recall, the plan, the held colleges)
-        if: matrix.shard == 5 && (needs.gate.outputs.decision == 'run')
+        if: matrix.shard == 2 && (needs.gate.outputs.decision == 'run')
         run: python3 tests/program_hours_gaps_s703_test.py
       # The S683 cheap-piles lists (#3358 section 2): A5's wrong answers are the self-check's own, key for key, and
       # each of the 33 held-out records names a committed record and a gap from GAPS or none. Pure stdlib.
@@ -2318,15 +2321,31 @@ jobs:
           readers=$(grep -l 'commons\.json' tests/*.test.js tests/*_test.py || true)
           echo "$(echo "$readers" | wc -w) tests read kb/status/commons.json"
           [ -n "$readers" ] || { echo "::error::no test reads kb/status/commons.json; the reader search is wrong"; exit 1; }
+          # Four at a time, as the fast job runs the selected jsdom tests (xargs -P4). Each reader writes its own
+          # log, and a failing one appends its path to readers/failed.txt; the failures are reported afterwards, in
+          # reader order, with the same tail and the same error line as when they ran one at a time.
+          rm -rf "$RUNNER_TEMP/readers" && mkdir -p "$RUNNER_TEMP/readers"
+          printf '%s\n' $readers > "$RUNNER_TEMP/readers/list.txt"
+          : > "$RUNNER_TEMP/readers/failed.txt"
+          export READERS_DIR="$RUNNER_TEMP/readers"
+          xargs_rc=0
+          grep . "$RUNNER_TEMP/readers/list.txt" | xargs -r -P4 -I{} sh -c '
+            f="$1"
+            case "$f" in *.py) cmd=python3 ;; *) cmd="node --max-old-space-size=12288" ;; esac
+            $cmd "$f" > "$READERS_DIR/$(basename "$f").log" 2>&1 || echo "$f" >> "$READERS_DIR/failed.txt"
+          ' _ {} || xargs_rc=$?
           failed=0
-          for f in $readers; do
-            case "$f" in *.py) cmd=python3 ;; *) cmd=node ;; esac
-            if ! "$cmd" "$f" > "$RUNNER_TEMP/reader.log" 2>&1; then
-              tail -40 "$RUNNER_TEMP/reader.log"
-              echo "::error::$f fails on kb/status/commons.json rebuilt from this tree"
-              failed=1
-            fi
-          done
+          # xargs itself failed (a reader killed, or not started) and no reader recorded a failure: fail, never pass.
+          if [ "$xargs_rc" -ne 0 ] && [ ! -s "$RUNNER_TEMP/readers/failed.txt" ]; then
+            echo "::error::the reader tests stopped without recording a result (xargs exit $xargs_rc)"
+            failed=1
+          fi
+          while read -r f; do
+            grep -qxF "$f" "$RUNNER_TEMP/readers/failed.txt" || continue
+            tail -40 "$RUNNER_TEMP/readers/$(basename "$f").log"
+            echo "::error::$f fails on kb/status/commons.json rebuilt from this tree"
+            failed=1
+          done < "$RUNNER_TEMP/readers/list.txt"
           # The steps after this one read the committed file, as before.
           git checkout -- kb/status/commons.json
           exit "$failed"
@@ -3215,7 +3234,7 @@ jobs:
       # (exit 2: a coverage floor or an inventory error) still fails the step. The
       # committed files are restored at the end. Pure-stdlib python.
       - name: Dependency map rebuilt from this tree, then every test that reads it
-        if: matrix.shard == 5
+        if: matrix.shard == 2
         run: |
           source scripts/test_group.sh
           pip install --quiet pyyaml
