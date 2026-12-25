@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1801,
-    "bytes": 21842020,
+    "bytes": 21852439,
     "over_budget": 11,
     "handoff_max": 880,
     "always_loaded_files": 1,
@@ -26,7 +26,7 @@
       },
       "other": {
         "files": 199,
-        "bytes": 8044478,
+        "bytes": 8048544,
         "over": 4
       },
       "index": {
@@ -36,7 +36,7 @@
       },
       "lessons": {
         "files": 91,
-        "bytes": 3010201,
+        "bytes": 3012112,
         "over": 1
       },
       "kb_note": {
@@ -46,12 +46,12 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 542139,
+        "bytes": 545585,
         "over": 5
       },
       "handoff": {
         "files": 829,
-        "bytes": 7113380,
+        "bytes": 7114376,
         "over": 1
       }
     },
@@ -59,14 +59,14 @@
       "oversized_doc": 11,
       "citation_drift": 1,
       "house_voice": 1,
-      "vault_heavy_path": 120,
+      "vault_heavy_path": 121,
       "checkpoint_overdue": 1
     },
     "vault": {
-      "files": 35685,
-      "bytes": 1789746434,
-      "heavy_bytes": 1196452211,
-      "heavy_share": 0.669,
+      "files": 35691,
+      "bytes": 1802364691,
+      "heavy_bytes": 1209071331,
+      "heavy_share": 0.671,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
         "cpl-project-tracker/cip_fitcheck",
@@ -100,6 +100,7 @@
         "cpl-project-tracker/kb/subj4_dryrun/collisions.json",
         "cpl-project-tracker/unified_courses_members.js",
         "cpl-project-tracker/statewide_data.js",
+        "cpl-project-tracker/prototype/ccr_atlas_v1.built.html",
         "cpl-project-tracker/prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v13.mp4",
         "cpl-project-tracker/prototype/funding_video/20260926_CPL_Funding_in_Motion_v4.mp4",
         "cpl-project-tracker/prototype/noncredit_video/20261005_Noncredit_Summit_in_Motion_v1.mp4",
@@ -220,13 +221,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 524469,
+        "bytes": 524947,
         "limit": 150000,
         "lane": "other",
-        "over_by": 374469,
+        "over_by": 374947,
         "ratio": 3.5
       },
-      "message": "524,469 B is 3.5× the other budget (150,000 B) — candidate for compaction",
+      "message": "524,947 B is 3.5× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/dependency_map.md"
     },
     {
@@ -246,13 +247,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 26475,
+        "bytes": 29921,
         "limit": 20000,
         "lane": "roadmap_lane",
-        "over_by": 6475,
-        "ratio": 1.32
+        "over_by": 9921,
+        "ratio": 1.5
       },
-      "message": "26,475 B is 1.3× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "message": "29,921 B is 1.5× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/commons.md"
     },
     {
@@ -298,13 +299,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 254725,
+        "bytes": 255194,
         "limit": 150000,
         "lane": "other",
-        "over_by": 104725,
+        "over_by": 105194,
         "ratio": 1.7
       },
-      "message": "254,725 B is 1.7× the other budget (150,000 B) — candidate for compaction",
+      "message": "255,194 B is 1.7× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/sam_rulings.md"
     },
     {
@@ -463,10 +464,10 @@
       "fixable": false,
       "path": "kb/status/statewide_code_courses",
       "detail": {
-        "bytes": 10510254,
+        "bytes": 10510225,
         "kind": "dir"
       },
-      "message": "directory totals 10,510,254 B inside the vault"
+      "message": "directory totals 10,510,225 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -677,6 +678,16 @@
         "kind": "file"
       },
       "message": "13,969,576 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
+      "path": "prototype/ccr_atlas_v1.built.html",
+      "detail": {
+        "bytes": 12616910,
+        "kind": "file"
+      },
+      "message": "12,616,910 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1203,10 +1214,10 @@
       "fixable": false,
       "path": "kb/status/statewide_subject_codes.json",
       "detail": {
-        "bytes": 2621815,
+        "bytes": 2621337,
         "kind": "file"
       },
-      "message": "2,621,815 B single file inside the vault"
+      "message": "2,621,337 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1423,10 +1434,10 @@
       "fixable": false,
       "path": "kb/dependency_map.json",
       "detail": {
-        "bytes": 2308392,
+        "bytes": 2311109,
         "kind": "file"
       },
-      "message": "2,308,392 B single file inside the vault"
+      "message": "2,311,109 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1563,11 +1574,11 @@
       "fixable": false,
       "path": "docs/session_880_handoff.md",
       "detail": {
-        "commits_since": 15,
+        "commits_since": 19,
         "budget": 6,
         "handoff": "session_880_handoff.md"
       },
-      "message": "15 commit(s) have landed since `docs/session_880_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
+      "message": "19 commit(s) have landed since `docs/session_880_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
     }
   ]
 }
