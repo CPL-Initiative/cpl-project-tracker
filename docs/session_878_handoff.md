@@ -76,18 +76,15 @@ Asked of Sam: 115 to 119. The rest wait their turn, five at a time. Answers go i
      Dec 25, 02:52Z), then change Next 1 of the side menu lane.
    - Before the re-mint of the misfiled courses, `CNMH`, `DSPN` and `UAS Technology` go into `kb/reference/mq_disciplines.json`.
 1. The two open pull requests above.
-   **`main` was red from #5435; #5441 (label `fixes-main`, ready) repairs it:** `ccr_cpl_payload_test` (lints (6)) failed on every pull request, #5439
-   and #5440 included, because SkyView's committed counts for ARTS 100 and ARTS 101 were stale. It corrects two counts and rebuilds `ccr_cpl.json`.
+   **`main` was red from #5435 until #5441 merged (Dec 25, 03:34Z).** #5439 and #5440 are cleared by COBIx and wait on a fresh `test`: the merge
+   workflow refreshes both by itself once `main`'s own test run is green, so push nothing to them. **#5443** (the slow test in three) and **#5444** are ready.
    **Do not run `kb/_build_ccr_universe.py` as a fix:** it lays the whole map out again (158 subject areas to 179; half the courses move far).
    After #5441 merges, #5439 and #5440 need `test` to run again on their heads.
    A candidate for the friction step: a course move passes its own checks, then turns `main` red through SkyView's committed files.
-   **The slow test COBIx named is split in three** (branch `claude/split-slow-workspace-test`, a draft PR; the same 241 checks; 278 s becomes 106 s at the
-   longest here). It needs #5441 merged before its own `test` can pass; then mark it ready (low risk).
+   **The slow test COBIx named is split in three** (#5443, ready, low risk; the same 241 checks; 278 s becomes 106 s at the longest here).
    **Follow-up to #5439 once it merges:** `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'` in its `env` (js-tests.yml has it). A workflow, so COBIx reviews it.
    **Live reads, Dec 25, 03:23Z:** the two courses of #5423 still show their old C-ID in `chatbox_college_courses` (the nightly load has not run); no
    save yet in `nc_cip_category_decisions` (#5422); no `cpl-stories` row in `cobi_nav` (#5440 has not merged).
-   **Memory rows still to write, one call:** a decision row for the 77 groups (source: its PR), and in `f-72-courses-sit-under-claim-not-approval-s877-2026-12-25`
-   the detail's *five groups* reads *six*; its 02:35Z correction (before-values in `cpl_memory_log`) has no receipt file yet.
 2. Sam's answers on 115 to 119, then 120 to 124.
 3. **Memory sweep:** `admin-tab-side-menu` and `ctdl-partner-exchange` are one note each (#5432). Take the next workstreams from
    [`roadmap.md`](reference/roadmap.md): any lane file without the line *This is the one note for this workstream*. **Phase 3 stays held until
@@ -102,13 +99,12 @@ Asked of Sam: 115 to 119. The rest wait their turn, five at a time. Answers go i
    Writing II* courses back in ENGL M1189.
    **Also found, one course shown as two cards:** AG-PS 128 L (7) is AG-PS 128 128 L (49) and AG-PS 104 (2) is AG-PS 104 104 (17), the state list's
    spelling · nine cards whose key is two C-IDs in one cell (*MATH 210, MATH 900 S*; 30 courses) · PHS 100 to 103 (63 courses) beside PH 100 to 103.
-   **The groups that followed another college's entry: written and tested on `claude/groups-that-followed`, no PR yet.** 77 groups (474 courses) are set
-   aside in `kb/promotions.json`; every flagged group (184) has its decision and reason in `kb/reference/cid_group_followers_read.json`; the method is
-   the docstring of `kb/_audit_group_followers.py` (read-only, 9 seconds, lists what nobody has read: none today). `cid_claim_audit_test` 28/28.
-   No credit record sits on these courses. One could-adopt list lost two colleges (receipt in `kb/cid_follower_out/`), and **that makes
-   `prototype/ccr_cpl.json` stale, so: after #5441 merges, merge `main` into the branch, run `python3 kb/_build_ccr_cpl.py`, run the three
-   `ccr_cpl_*` tests, commit, then open the PR** (low risk by `high_risk_path`). Then a `cpl_memory` decision row with its receipt. After the merge and a
-   daily build, read back: MUSI M1344 *Guitar I* holds its 20 colleges, and ARTS M1494, HIST M1041 and ENGL M1039 are common courses of their own.
+   **The groups that followed another college's entry: #5444 (ready, low risk; merges when `test` passes).** 77 titles (474 courses) are set aside in
+   `kb/promotions.json`; every flagged group (184) has its decision and reason in `kb/reference/cid_group_followers_read.json`; the method is the
+   docstring of `kb/_audit_group_followers.py` (read-only, lists what nobody has read: none today). The memory rows are written. **After the merge and a
+   daily build, read back:** MUSI M1344 *Guitar I* holds its 20 colleges, and ARTS M1494, HIST M1041 and ENGL M1039 are common courses of their own.
    **A privacy check refuses any command that names `excel_to_dashboard.py`** (an email address beside a web client name). It is respected. A
    candidate for the friction step.
 5. The rest of `docs/session_877_handoff.md`, from *Then, from the lanes' NEXT lines*.
+
+**Sam, Dec 25, about 03:36Z:** *"Ready for checkpoint?"* The checkpoint is running: finish this file, the friction step, the vault note, then the opening line.

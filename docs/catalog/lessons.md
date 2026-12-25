@@ -72,7 +72,7 @@ Workstream scratchpads. A dated section is appended at every checkpoint.
 | [GR register — scaling the Government Relations tab past CPL](../gr_register_lessons.md) | `gr_register_lessons.md` | 2026-08-18 |  |
 | [KB Portal — transplant, login-gated tab, and the in-portal authoring composer](../kb_portal_lessons.md) | `kb_portal_lessons.md` | 2026-06-19 |  |
 | [Lessons — finding a credit recommendation for a course a college already approved](../college_cr_evidence_lessons.md) | `college_cr_evidence_lessons.md` | 2026-08-27 |  |
-| [Local course ↔ credit-recommendation alignment — workstream lessons](../local_course_alignment_lessons.md) | `local_course_alignment_lessons.md` | 2026-08-13 | 2026-08-13 |
+| [Local course ↔ credit-recommendation alignment — workstream lessons](../local_course_alignment_lessons.md) | `local_course_alignment_lessons.md` | 2026-08-13 | 2026-12-25 |
 | [MAP Custom Reports (3 new) — wiring, reconciliation & lessons](../map_custom_reports_lessons.md) | `map_custom_reports_lessons.md` | 2026-08-19 |  |
 | [MAP Users — lessons](../map_users_lessons.md) | `map_users_lessons.md` | 2026-08-05 |  |
 | [Mission Control + CO-Platform Strategy — lessons](../mission_control_lessons.md) | `mission_control_lessons.md` | 2026-06-29 |  |

@@ -1,0 +1,24 @@
+{
+ "what": "One cpl_memory decision row from Sky 877 (77 course titles leave a C-ID, #5444) and two corrections of its own earlier finding: 02:35Z, 72 counted rows and the courses are 62; 03:36Z, six groups, not five. Each change has its row in cpl_memory_log, and each update holds the row as it was in `before`.",
+ "written_at": "2026-12-25",
+ "actor": "Sky 877",
+ "row_count": 1,
+ "slugs": [
+  "d-77-titles-leave-a-cid-s877-2026-12-25"
+ ],
+ "ids": [
+  "0d83dbf9-7009-49de-89b3-311aaa390803"
+ ],
+ "updated": [
+  {
+   "slug": "f-72-courses-sit-under-claim-not-approval-s877-2026-12-25",
+   "id": "932ba5b0-53db-4d8c-b4ec-9e56210a7916",
+   "log_ids": [
+    "df664c22-8b91-42bf-84b0-2a74047ca6f3",
+    "a68758aa-4911-4250-8af8-8c39a4e0bd75"
+   ]
+  }
+ ],
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug = 'd-77-titles-leave-a-cid-s877-2026-12-25'); delete from public.cpl_memory where slug = 'd-77-titles-leave-a-cid-s877-2026-12-25'; for the finding, write back the title, summary, detail and plain held in cpl_memory_log.before of its two update rows.",
+ "live_select": "the call returned the new id, a summary of 369 characters, status proposed, one create log row and one update log row"
+}
