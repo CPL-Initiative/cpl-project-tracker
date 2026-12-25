@@ -674,6 +674,7 @@ publish mission
 publish mission_control.js
 publish nav_groups.js
 publish nav_overlay.js
+publish nc_cip_picker.js
 publish nc_learning_partners.js
 publish our_process.js
 publish package.json

@@ -1,0 +1,21 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-25_nc_cip_category_decisions.sql",
+ "name": "nc_cip_category_decisions",
+ "version": "20261225012559",
+ "sha256": "0c8245b24871020287d0879528bf1114bc0c87ab8419d9cd02e2ecf2275b0e35",
+ "run": "51701360365",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {},
+  "rewrites": [],
+  "backup_tables": {},
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
