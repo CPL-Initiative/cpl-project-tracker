@@ -21,7 +21,7 @@ const names = (t) => t.map((x) => x.to + " (" + (x.from || Object.keys(x.files))
   /* One page for the controls; the map builds its own. */
   const P = M.page(process.cwd(), "all"); M.go(P, "#commons/lists"); await M.settle(60);
   const cls = M.classer(process.cwd(), P), is = async (to, want) => { const c = await cls(to); check("(C) " + to + " reads as " + want, c.cls === want, JSON.stringify(c)); return c; };
-  for (const [to, want] of [["#coci-lookup/list/seedless", "old"], ["#commons/jobs/misfile", "old"], ["#unified-courses", "old"], ["#commons/ase", "redirect"], ["#collect/hunts", "redirect"], ["#cr-reference/open", "redirect"],
+  for (const [to, want] of [["#coci-lookup/list/seedless", "redirect"], ["#commons/jobs/misfile", "old"], ["#unified-courses", "redirect"], ["#coci-lookup/courses/common", "old"], ["#commons/subjects/held", "old"], ["#commons/card/courses", "redirect"], ["#commons/ase", "redirect"], ["#collect/hunts", "redirect"], ["#cr-reference/open", "redirect"],
     ["#no-such-tab/view", "dead"], ["#commons/lists/no-such-list", "dead"], ["#commons/lists/crs/no-such-filter", "dead"], ["#commons/lists/courses/job/no-such-job", "dead"], ["#commons/lists/exhibits/job/misfile", "dead"],
     ["grokbot://app/v1/agent?id=00000000-0000-0000-0000-000000000000", "dead"], ["library/no-such-page.html", "dead"], ["#commons/lists/courses", "live_cc"], ["#commons/lists/crs/todo", "live_cc"],
     ["#program-requirements", "live_cobi"], ["#exhibit-adoption", "live_cobi"], ["#commons/bar/outlines", "live_cobi"], ["https://www.example.org/", "outside"]]) await is(to, want);

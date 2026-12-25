@@ -1,14 +1,10 @@
 {
  "about": "Where every click in College Collections leads, written by scripts/cc_link_map.js from the code and the committed files. cc: the view itself, by address, with zero old and zero dead (tests/cc_link_map.test.js). cobi: mentions of an in-site address in the other published pages' code, and beside them those in two status files main rebuilds; only the old and dead ones are listed. The code's counts are a ceiling that only falls until step 7 of docs/plans/college_collections_plan.md takes them to zero.",
  "cc": {
-  "states_opened": 105,
-  "rounds_opened": 6,
-  "copy_prompt_without_bot": [
-   "AI Assist, all lists"
-  ],
+  "states_opened": 101,
   "addresses": {
-   "live_cc": 70,
-   "live_cobi": 7,
+   "live_cc": 72,
+   "live_cobi": 5,
    "redirect": 0,
    "old": 0,
    "dead": 0,
@@ -164,6 +160,14 @@
    },
    {
     "to": "#commons/lists/courses/job/foldretire",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/courses/job/foldstale",
     "class": "live_cc",
     "from": [
      "AI Assist",
@@ -356,14 +360,6 @@
     "to": "grokbot://app/v1/agent?id=193e1ce6-e0b6-4a85-9564-0b6970ebd657",
     "class": "live_cobi",
     "from": [
-     "AI Assist",
-     "a row's panel"
-    ]
-   },
-   {
-    "to": "grokbot://app/v1/agent?id=3276c6bc-0311-437a-a375-f34569c3774f",
-    "class": "live_cobi",
-    "from": [
      "AI Assist"
     ]
    },
@@ -371,27 +367,18 @@
     "to": "grokbot://app/v1/agent?id=443424f4-5f22-4634-ab4f-f050d97d910b",
     "class": "live_cobi",
     "from": [
-     "AI Assist",
-     "a row's panel"
+     "AI Assist"
     ]
    },
    {
     "to": "grokbot://app/v1/agent?id=445013ca-40b6-4029-b430-82a2336a24ea",
     "class": "live_cobi",
     "from": [
-     "AI Assist",
-     "a row's panel"
-    ]
-   },
-   {
-    "to": "grokbot://app/v1/agent?id=aa21ed13-4759-4eab-9777-d1294c4e4a9a",
-    "class": "live_cobi",
-    "from": [
      "AI Assist"
     ]
    },
    {
-    "to": "grokbot://app/v1/agent?id=fc69e60c-acc4-43ab-a643-bdcb91bc21f2",
+    "to": "grokbot://app/v1/agent?id=aa21ed13-4759-4eab-9777-d1294c4e4a9a",
     "class": "live_cobi",
     "from": [
      "AI Assist"
@@ -497,6 +484,13 @@
    },
    {
     "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/courses/job/foldretire",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/courses/job/foldstale",
     "class": "live_cc",
     "from": [
      "a prompt"
@@ -647,32 +641,20 @@
  "cobi": {
   "files_read": 175,
   "mentions": {
-   "live_cc": 37,
+   "live_cc": 34,
    "live_cobi": 307,
-   "redirect": 80,
-   "old": 123,
+   "redirect": 117,
+   "old": 84,
    "dead": 0
   },
   "in_status_files": {
    "live_cc": 8,
    "live_cobi": 25,
-   "redirect": 16,
-   "old": 35,
+   "redirect": 42,
+   "old": 12,
    "dead": 0
   },
   "targets": [
-   {
-    "to": "#coci-lookup/courses",
-    "class": "old",
-    "n": 24,
-    "home": "#commons/lists/courses",
-    "files": {
-     "commons_front.js": 14,
-     "commons_handover.js": 1,
-     "tabs.js": 1,
-     "kb/status/priority_items.json": 8
-    }
-   },
    {
     "to": "#coci-lookup/courses/common",
     "class": "old",
@@ -680,18 +662,6 @@
     "home": "#commons/lists/courses",
     "files": {
      "commons_front.js": 3
-    }
-   },
-   {
-    "to": "#coci-lookup/list/doubt",
-    "class": "old",
-    "n": 11,
-    "home": "#commons/lists/courses/job/doubt",
-    "files": {
-     "coci_lookup.js": 1,
-     "commons_front.js": 6,
-     "kb/status/commons.json": 2,
-     "kb/status/priority_items.json": 2
     }
    },
    {
@@ -714,17 +684,6 @@
     }
    },
    {
-    "to": "#coci-lookup/list/seedless",
-    "class": "old",
-    "n": 5,
-    "home": "#commons/lists/courses/job/confirm",
-    "files": {
-     "commons_front.js": 2,
-     "kb/status/commons.json": 1,
-     "kb/status/priority_items.json": 2
-    }
-   },
-   {
     "to": "#coci-lookup/list/stray",
     "class": "old",
     "n": 1,
@@ -740,34 +699,6 @@
     "home": "#commons/lists/courses",
     "files": {
      "kb/status/commons.json": 1
-    }
-   },
-   {
-    "to": "#commons/card/",
-    "class": "old",
-    "n": 5,
-    "home": "#commons/lists",
-    "files": {
-     "commons_front.js": 5
-    }
-   },
-   {
-    "to": "#commons/card/credentials",
-    "class": "old",
-    "n": 4,
-    "home": "#commons/lists/credentials",
-    "files": {
-     "commons_front.js": 1,
-     "kb/status/priority_items.json": 3
-    }
-   },
-   {
-    "to": "#commons/card/plan",
-    "class": "old",
-    "n": 1,
-    "home": "#commons/lists",
-    "files": {
-     "commons_front.js": 1
     }
    },
    {
@@ -890,17 +821,6 @@
     "files": {
      "commons_front.js": 3,
      "kb/status/commons.json": 3
-    }
-   },
-   {
-    "to": "#exhibits/list/nosubj",
-    "class": "old",
-    "n": 12,
-    "home": "#commons/lists/exhibits/job/nosubj",
-    "files": {
-     "commons_front.js": 7,
-     "kb/status/commons.json": 3,
-     "kb/status/priority_items.json": 2
     }
    }
   ]

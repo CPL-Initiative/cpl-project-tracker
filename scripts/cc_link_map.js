@@ -54,7 +54,7 @@ function page(root, files) {
   };
   const run = (f) => { const t = w.document.createElement("script"); t.textContent = read(root, f); w.document.body.appendChild(t); };
   ["pushState", "replaceState"].forEach((k) => { const was = w.history[k]; w.history[k] = function (a, b, u) { if (u && String(u).indexOf("#") >= 0) wrote.push("#" + String(u).split("#")[1]); return was.apply(this, arguments); }; });
-  run("tabs.js");
+  run("commons_addresses.js"); run("tabs.js");
   w.CPL_TABS.loadScript = function (src, name, cb) {
     if (name && w[name]) return cb();
     if (files && fs.existsSync(path.join(root, src))) { run(src); return cb(); }
