@@ -34,7 +34,7 @@
   }
   /* College Collections is the Commons (Sam, 2026-12-25): its lists, and the bar or a course's panel over them, are the page a link
      goes back to, never a view to come back from. */
-  function atFront(h) { return /^#?(commons\/?|commons\/(?:lists|bar|course|jobs|needs-you|card)(\/.*)?)?$/.test(String(h || "")); }
+  function atFront(h) { return /^#?((?:commons\/)?collect(\/.*)?|commons\/?|commons\/(?:lists|bar|course|jobs|needs-you|card)(\/.*)?)?$/.test(String(h || "")); }
   /* Exhibits and the Common subject in doubt list are Priority List jobs as well as card pages, so they carry both ways
      back, the Commons first (the Commons review of 2026-12-02: "Add a link back to the Priority List on both"). */
   var ALSO_JOBS = /^(exhibits(\/|$)|coci-lookup\/list\/doubt$)/;
@@ -42,7 +42,7 @@
      (the Commons Clarity list, S746 to S747: "the Exhibits pages lack back links"). */
   function commonsView(h) {
     var s = String(h || "").replace(/^#/, "");
-    return /^(commons\/)?collect(\/|$)/.test(s) || (/^commons\/./.test(s) && !atFront(s)) || /^exhibits(\/|$)/.test(s) || ALSO_JOBS.test(s);
+    return (/^commons\/./.test(s) && !atFront(s)) || /^exhibits(\/|$)/.test(s) || ALSO_JOBS.test(s);
   }
   function placeBack() {
     var old = document.getElementById(BACK.id), h = location.hash || "", t = tabOf(h);
