@@ -70,7 +70,14 @@ items in the desk with the prompt. A job in `priority_items.json` with no descri
 `subject_discipline_confirm`. That row files a local subject code under a common subject at every college (`commons_subjects.js`,
 `kb/_sync_subject_decisions.py`). The Courses list's own confirm (`confSave` in `coci_lookup.js`; Sam, 2026-12-16) writes one row for each course under
 its M-ID: field `discipline` for the first batch, full credit, or `discipline_bulk_confirm` for all of a subject's courses, 0.75 credit. It inserts only,
-so a course that holds a saved row keeps it, and Undo deletes the rows that press added. The round saves the same rows.
+so a course that holds a saved row keeps it, and Undo deletes the rows that press added. The round saves the same rows (COBIx agreed on #5481).
+
+**Built in step 5b.** A *confirm* item is one common subject. The subjects with a first-batch course lead, since the next re-mint waits on those, and
+their confirm for the first batch comes first; the subject's other courses then come back as one item. Each press reads both confirm fields again and
+leaves out a course that holds a row under either. *Change one course* gives a single course the `doubt` round's answer and stays on the subject. A
+`doubt` answer saves the ruling and the course's `discipline` row in one request, so the daily update can use it; *also list* adds a
+`cross_listed_disciplines` row that keeps the subjects already there. A saved `discipline` row stops a `doubt` press. Undo takes back only the rows
+that still carry the time of that save, and files again an *also list* it replaced.
 
 ## 3. Where a misfile ruling saves (the question for COBIx)
 
@@ -97,8 +104,8 @@ present design avoids.
 1. **One round, not two.** Job rounds run in the lightning round that exists. PR 4 becomes an extension of tested code.
 2. **One home for the job rules.** The misfile, doubt and fold readers move from `commons_front.js` to `commons_jobs.js`, and the front page, the
    Priority List build and CC all read it. The counts cannot differ, and the front page can retire without taking the rules with it. *Step 4a moved the
-   misfile and fold readers (`CPL_COMMONS_JOBS.rules`), and the built Priority List is the same before and after. The doubt reader moves with its round,
-   in step 5.*
+   misfile and fold readers (`CPL_COMMONS_JOBS.rules`), and the built Priority List is the same before and after. Step 5b moved the
+   doubt reader with its round.*
 3. **One table of old addresses.** `tabs.js` has five redirect functions today, and step 17 adds nine addresses. PR 2 puts them in one table, each
    old address with its new home. The router reads it in PR 7. The link map reads it from PR 2 on, so *old view* is defined once.
 4. **The name.** *College Collections* also names the ETA card on the Collect view and a Library page (College Collections Plan). When PR 3 brings the
@@ -135,7 +142,7 @@ Each carries `cobix-review` and *CC step N* in its title, one branch each, never
 | 2 | The link map, the table of old addresses, and *Prompt \<area\> bot* and *Work it here* in place of *Open the job*; key numbers stay in CC | no | the map; no AI Assist link to an old view |
 | 3 | One slim progress bar under the masthead, from the front page's Phase 1 figures, charts behind Details | yes | the same figures on both pages |
 | 4 | `commons_jobs.js` and the job round, starting with `misfile` once section 3 is answered | yes | refused saves, signed out, a person's newer ruling, Undo |
-| 5 | `confirm` and `doubt` rounds, with a Courses adapter | no | the same |
+| 5 | `confirm` and `doubt` rounds: 5a the courses by subject and a save that only adds, 5b the rounds. Each round's own descriptor in `commons_jobs.js` is the Courses adapter | no | the same |
 | 6 | `foldlook`, `foldretire` and `nosubj` rounds | no | the same |
 | 7 | The old addresses land on the one view, with history aliases so no trend resets | no | every address in the brief's step 17 |
 | 8 | `#commons` serves the one view, the Collect bar included; the front page's Priority List sidebar retires | yes | the front page's kept behaviors, one by one |

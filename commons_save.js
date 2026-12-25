@@ -21,7 +21,7 @@
   "use strict";
   var REST = "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1";
   var BATCH = 200;
-  var KB_SELECT = "course_id,field,value";
+  var KB_SELECT = "course_id,field,value,reviewed_at";
   var SIGN_IN_TEXT = "Sign in to save. The team phrase opens the lists; a save needs your magic link.";
   /* Decision tables a tab may write besides kb_curation. Each names its key and the columns that record who saved
      and when, so the stamp is always the signed-in email and never a value a tab supplies. */
@@ -136,18 +136,21 @@
     if (!keys.length) return Promise.resolve(refusal("empty"));
     return reviewer().then(function (s) {
       if (!s) return notSignedIn();
-      var byField = {};
-      keys.forEach(function (k) { (byField[String(k.field)] = byField[String(k.field)] || []).push(String(k.course_id)); });
-      var batches = [];
-      Object.keys(byField).sort().forEach(function (f) {
-        chunks(byField[f]).forEach(function (ids) { batches.push({ field: f, ids: ids }); });
+      /* A key with at (the time the save answered with) goes only while that save still stands: a later one on the same course stays. */
+      var sets = {}, batches = [];
+      keys.forEach(function (k) {
+        var id = String(k.field) + "|" + String(k.at || ""), b = sets[id] = sets[id] || { field: String(k.field), at: String(k.at || ""), ids: [] };
+        b.ids.push(String(k.course_id));
+      });
+      Object.keys(sets).sort().forEach(function (id) {
+        chunks(sets[id].ids).forEach(function (ids) { batches.push({ field: sets[id].field, at: sets[id].at, ids: ids }); });
       });
       var res = { ok: true, taken: 0, status: 0 };
       return batches.reduce(function (p, b) {
         return p.then(function () {
           var inList = b.ids.map(function (id) { return '"' + id.replace(/"/g, "") + '"'; }).join(",");
           return fetch(REST + "/kb_curation?course_id=in.(" + encodeURIComponent(inList) + ")&field=eq." + encodeURIComponent(b.field)
-            + "&reviewer_email=eq." + encodeURIComponent(s.email) + "&select=course_id,field",
+            + "&reviewer_email=eq." + encodeURIComponent(s.email) + (b.at ? "&reviewed_at=eq." + encodeURIComponent(b.at) : "") + "&select=course_id,field",
             { method: "DELETE", headers: headers({ Prefer: "return=representation" }) })
             .then(function (r) {
               res.status = r.status;
