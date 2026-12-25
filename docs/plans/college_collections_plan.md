@@ -87,7 +87,9 @@ present design avoids.
 
 1. **One round, not two.** Job rounds run in the lightning round that exists. PR 4 becomes an extension of tested code.
 2. **One home for the job rules.** The misfile, doubt and fold readers move from `commons_front.js` to `commons_jobs.js`, and the front page, the
-   Priority List build and CC all read it. The counts cannot differ, and the front page can retire without taking the rules with it.
+   Priority List build and CC all read it. The counts cannot differ, and the front page can retire without taking the rules with it. *Step 4a moved the
+   misfile and fold readers (`CPL_COMMONS_JOBS.rules`), and the built Priority List is the same before and after. The doubt reader moves with its round,
+   in step 5.*
 3. **One table of old addresses.** `tabs.js` has five redirect functions today, and step 17 adds nine addresses. PR 2 puts them in one table, each
    old address with its new home. The router reads it in PR 7. The link map reads it from PR 2 on, so *old view* is defined once.
 4. **The name.** *College Collections* also names the ETA card on the Collect view and a Library page (College Collections Plan). When PR 3 brings the

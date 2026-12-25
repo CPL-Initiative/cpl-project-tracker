@@ -46,7 +46,7 @@ function withUntitled(LST) {
   const colleges = LST.colleges.map((x, i) => (i ? x : Object.assign({}, x, { rows: (x.rows || []).concat([row]) })));
   return Object.assign({}, LST, { colleges });
 }
-const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_front.js", "commons_subjects.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
+const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_jobs.js", "commons_front.js", "commons_subjects.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
 const REST = "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/";
 const ME = { email: "a@rccd.edu", access_token: "tok.en.x", refresh_token: "r" };
 const WORDS = "Live read failed; showing the last nightly build.";

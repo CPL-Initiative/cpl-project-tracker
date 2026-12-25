@@ -33,6 +33,68 @@
     return row ? row.facts.to_confirm : {};
   }
 
+  /* ── Rulings: one home for this view, the front page and the Priority List build (College Collections, step 4) ──
+     A job keeps its rulings in its own committed file, and kb_curation rows under the job's field and key prefix, read live,
+     overlay it. For each item the latest stands (its at, or the live row's reviewed_at), so a later save wins over the file.
+     A word outside the job's own (unsure, skip) is no ruling and drops nothing. A failed live read keeps the file's rows.
+     Read-only, Range-paged (Rule 10 b), through the key the page already holds. */
+  var CURATION = "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/kb_curation", ROWS = 1000;
+  /* A flagged fold is one college's course leaving one M-ID for another, never a control number (CCC000632414 sits on two
+     colleges' MUS 080C; SOC 141H at San Bernardino Valley has none); a row missing any of the four names no course. */
+  function foldlookKey(r) { return r && r.college && r.course && r.from_mid && r.target ? foldKey(r) : null; }
+  var RULINGS = {
+    misfile: { file: "kb/reference/misfile_rulings.json", field: "ccr_procedure_request", prefix: "_CCR_PROCEDURE_REQUEST::",
+      words: ["move", "split", "keep", "crosslist"], keyOf: function (r) { return r.mid || null; }, data: null, ready: null },
+    foldlook: { file: "kb/reference/foldlook_rulings.json", field: "cid_pattern_fold_look", prefix: "_CID_FOLD_LOOK::",
+      words: ["fold", "keep"], keyOf: function (r) { return r.item_key || foldlookKey(r); }, data: null, ready: null },
+    foldretire: { file: "kb/reference/foldretire_rulings.json", field: "cid_pattern_fold_retire", prefix: "_CID_FOLD_RETIRE::",
+      words: ["retire", "keep"], keyOf: function (r) { return r.item_key || r.mid || null; }, data: null, ready: null }
+  };
+  function getFile(url) {
+    return fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(url + " answered " + r.status); return r.json(); });
+  }
+  /* { rows, by }: every row, and the standing row for each item. */
+  function mergeRulings(J, rows) {
+    var by = {};
+    (rows || []).forEach(function (r) {
+      var k = r && J.keyOf(r);
+      if (!k) return;
+      var o = by[k], t = Date.parse(r.at || r.date || "") || 0, ot = o ? Date.parse(o.at || o.date || "") || 0 : -1;
+      if (!o || t > ot || (t === ot && r.live)) by[k] = r;
+    });
+    return { rows: rows || [], by: by };
+  }
+  function isRuled(J, D, k) { var r = D && D.by[k]; return !!(r && J.words.indexOf(r.ruling) >= 0); }
+  function fileRulings(J) {
+    return getFile(J.file).then(function (d) { return mergeRulings(J, ((d && d.rulings) || []).filter(function (r) { return r && r.ruling; })); }, function () { return null; });
+  }
+  /* The live rows: value is the ruling word or a JSON object holding it ({ ruling, words, ... } and the item's fields). */
+  function liveRulings(J, D) {
+    if (!D) return Promise.resolve(D);
+    var S = root && root.CPL_SESSION, base = S && typeof S.authHeaders === "function" ? S.authHeaders() : null, key = (base && base.apikey) || "";
+    if (!key) return Promise.reject(new Error("COBI could not be reached from this page"));
+    var url = CURATION + "?select=course_id,field,value,reviewed_at&field=eq." + J.field + "&course_id=like." + encodeURIComponent(J.prefix) + "%25&order=course_id.asc";
+    function page(from, acc) {
+      var h = { "apikey": key, "Authorization": base.Authorization || "Bearer " + key, "Range-Unit": "items", "Range": from + "-" + (from + ROWS - 1) };
+      return fetch(url, { headers: h })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (rows) { rows = rows || []; acc = acc.concat(rows); return rows.length < ROWS ? acc : page(from + ROWS, acc); });
+    }
+    return page(0, []).then(function (rows) {
+      var live = [];
+      rows.forEach(function (x) {
+        var id = String(x && x.course_id || "");
+        if ((x.field && x.field !== J.field) || id.indexOf(J.prefix) !== 0) return;
+        var v = x.value;
+        if (typeof v === "string") { try { v = JSON.parse(v); } catch (e) { /* a bare word */ } }
+        var r = v && typeof v === "object" ? Object.assign({}, v) : { ruling: String(v == null ? "" : v).trim() };
+        r.item_key = id.slice(J.prefix.length); r.at = x.reviewed_at || r.at || ""; r.date = String(r.at).slice(0, 10); r.live = true;
+        live.push(r);
+      });
+      return mergeRulings(J, D.rows.filter(function (r) { return !r.live; }).concat(live));
+    });
+  }
+
   var JOBS = {
     confirm: { list: "courses", files: [COMMONS], pick: function (F) {
       var T = coursesFacts(F[COMMONS]);
@@ -119,7 +181,8 @@
     return out.join("\n");
   }
 
-  var api = { JOBS: JOBS, entry: entry, address: address, read: read, bot: bot, said: said, stage: stage, prompt: prompt };
+  var api = { JOBS: JOBS, entry: entry, address: address, read: read, bot: bot, said: said, stage: stage, prompt: prompt,
+    rules: { jobs: RULINGS, merge: mergeRulings, ruled: isRuled, file: fileRulings, live: liveRulings, foldlookKey: foldlookKey } };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.CPL_COMMONS_JOBS = api;
 })(typeof window !== "undefined" ? window : null);

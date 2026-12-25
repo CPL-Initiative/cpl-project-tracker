@@ -41,7 +41,7 @@ function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim
 /* The words a reader sees: the body without its injected scripts, each text node apart so adjacent cells never run together. */
 function shownTxt(d) { const b = d.body.cloneNode(true); b.querySelectorAll("script, style").forEach((s) => s.remove()); const out = [], tw = d.createTreeWalker(b, 4); while (tw.nextNode()) out.push(tw.currentNode.nodeValue); return out.join(" ").replace(/\s+/g, " ").trim(); }
 
-const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_front.js", "commons_subjects.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
+const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_jobs.js", "commons_front.js", "commons_subjects.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
 
 /* The MQ view's file, in kb/_mq_view.py's shape. */
 function disc(name, code, extra) {

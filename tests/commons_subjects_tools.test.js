@@ -20,7 +20,7 @@ const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
 function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim(); }
 
-const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_front.js", "commons_subjects.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
+const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_jobs.js", "commons_front.js", "commons_subjects.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
 const LIVE = JSON.parse(fs.readFileSync("kb/status/local_subject_titles.json", "utf8"));
 const C = LIVE.columns;
 function row(o) { return C.map((k) => (k in o ? o[k] : null)); }
@@ -218,7 +218,7 @@ const posts = (x) => x.calls.filter((c) => c.method !== "GET");
     && colleges().join("|") !== before.join("|"), colleges().join("|"));
   sorts[0].click();
   check("(2) a fourth press starts over at A to Z", colleges().join("|") === asc.join("|") && sorts[0].closest("th").getAttribute("aria-sort") === "ascending");
-  const CSS = SCRIPTS[3], CM = SCRIPTS[4];
+  const CSS = SCRIPTS[4], CM = SCRIPTS[5];
   check("(2) ⭐ the approved header: centered, the light blue band, dark blue words at normal weight, gray lines",
     /\.csb-table thead th\.csb-th \{ text-align:center; background:var\(--cmn-head-bg\); color:var\(--cmn-heading\); font-weight:400;[^}]*border-left:1px solid var\(--cmn-line\)/.test(CSS)
     && (CM.match(/--cmn-head-bg:/g) || []).length === 3 && !/--cmn-head-bg:#(?!E6EEF7)/.test(CM));

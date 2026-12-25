@@ -51,12 +51,13 @@ Courses bot* and the like replace *Open the job*, and no path leads to an old vi
 [brief](../../plans/college_collections_brief.md)).** Step 1 merged (#5477): the lists page and the Courses list keep their own looks. Step 2 merged
 (#5478): *Work it here* and *Prompt area bot* replace *Open the job*, a job has an address (`#commons/lists/<list>/job/<id>`) that filters its list,
 every card number stays in the view, and `scripts/cc_link_map.js` proves it: 15 old addresses before, none after. `commons_jobs.js` holds each job's
-list and items; `commons_addresses.js` holds each old address and its new home. **BUILT (`claude/cc-step-3-progress-bar`, S879), step 3:** one slim
+list and items; `commons_addresses.js` holds each old address and its new home. Step 3 merged (#5479): one slim
 Phase 1 bar under the masthead (Sam, 2026-12-24: *"a magic progress bar at the top that showed where we've been, are going, and eta"*): done before,
 done in the last 14 days, and left, with the date for Collect and for Curate; the table, the notes and two 30-day charts open in place behind
 *Details*. The front page and the bar read one answer, `phaseOne` in `commons_front.js`, which `scripts/build_priority_items.js` writes into
-`kb/status/priority_items.json` as `phase1`. The page is now named *College Collections*, and the Collect view's card *Collection ETA*. **NEXT:** step
-4, the job round, `misfile` first.
+`kb/status/priority_items.json` as `phase1`. The page is now named *College Collections*, and the Collect view's card *Collection ETA*. **BUILT
+(`claude/cc-step-4a-job-rules`, S879), step 4a:** the misfile and fold rulings are read in `commons_jobs.js`, one home for the front page, the Priority List
+build and CC, with no change on any page. **NEXT:** step 4b, the job round, `misfile` first.
 
 **BUILT (`claude/lists-debut-look-s873`, S873; Sam, 2026-12-24: *"Mocks look great!"*, then *"Yes!"* to building it): the
 debut look of `#commons/lists`,** for Sam's debut to the Chancellor's Office team. A masthead with one plain line; AI Assist

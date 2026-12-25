@@ -22,7 +22,7 @@ function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim
 
 const PROGRESS = fs.readFileSync("commons_progress.js", "utf8");
 const COMMONS = fs.readFileSync("commons.js", "utf8");
-const SRC = fs.readFileSync("commons_front.js", "utf8");
+const SRC = fs.readFileSync("commons_jobs.js", "utf8") + "\n" + fs.readFileSync("commons_front.js", "utf8");
 const PRG = fs.readFileSync("commons_program_records.js", "utf8");
 const J = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 const STATUS = J("kb/status/commons.json"), HIST = J("kb/status/commons_history.json"), INTEG = J("kb/status/cdc_integrations.json");
@@ -115,7 +115,7 @@ const monthDay = (n) => new Date(n * 86400000).toLocaleDateString("en-US", { mon
   check("(5) every PR keeps the CDC integrations file current, and the daily build leaves it alone",
     /_build_cdc_sharing\.py[^\n]*--check/.test(CG) && !/_build_cdc_sharing\.py/.test(BUILD));
   check("(5) no Commons front file reads the checkpoint-only kb/status/subjects.json",
-    ["commons_front.js", "commons_subjects.js", "commons_eta_clock.js"].every((f) => !/status\/subjects\.json/.test(fs.readFileSync(f, "utf8"))));
+    ["commons_jobs.js", "commons_front.js", "commons_subjects.js", "commons_eta_clock.js"].every((f) => !/status\/subjects\.json/.test(fs.readFileSync(f, "utf8"))));
 
   const fails = results.filter((r) => !r[1]);
   results.forEach((r) => console.log((r[1] ? "  ok   " : "  FAIL ") + r[0]));

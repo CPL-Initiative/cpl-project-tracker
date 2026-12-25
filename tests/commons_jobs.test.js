@@ -32,6 +32,11 @@ const OLD = /#(coci-lookup|exhibits\/list|commons\/(subjects|jobs|card|bar)|coll
     check("(4) " + it.id + ": the bot link", /^grokbot:\/\/app\/v1\/agent\?id=[0-9a-f-]{36}$/.test(b.href), b.href);
   }
   check("(4) a bad id makes no link", J.bot({ owner_bot: { area: "Courses", id: "javascript:alert(1)" } }).href === "");
+  /* One home for the rulings (step 4): the front page reads commons_jobs.js, and holds no reader of its own to drift. */
+  const FRONTSRC = require("fs").readFileSync(require("path").join(__dirname, "..", "commons_front.js"), "utf8"), RL = J.rules;
+  check("the front page reads the rulings from the job table and keeps no reader of its own", /CPL_COMMONS_JOBS\.rules/.test(FRONTSRC) && !/function foldRulings|_CID_FOLD_LOOK::"|foldretire_rulings\.json",/.test(FRONTSRC));
+  const merged = RL.merge(RL.jobs.misfile, [{ mid: "A", ruling: "move", at: "2026-12-01T00:00:00Z" }, { mid: "A", ruling: "keep", at: "2026-12-02T00:00:00Z", live: true }, { mid: "B", ruling: "unsure", at: "2026-12-02T00:00:00Z" }]);
+  check("the latest ruling on an item stands, and a word that is no ruling drops nothing", merged.by.A.ruling === "keep" && RL.ruled(RL.jobs.misfile, merged, "A") && !RL.ruled(RL.jobs.misfile, merged, "B"));
   let pass = 0;
   results.forEach(([n, ok, why]) => { if (!ok) console.log("FAIL " + n + (why == null ? "" : "\n     " + why)); else pass++; });
   console.log(pass + "/" + results.length + " checks passed");

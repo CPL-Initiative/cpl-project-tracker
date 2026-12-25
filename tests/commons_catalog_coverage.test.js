@@ -35,7 +35,7 @@ const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const num = (s) => Number(String(s).replace(/,/g, ""));
 
-const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_data.js", "commons_front.js", "commons.js"]
+const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_data.js", "commons_jobs.js", "commons_front.js", "commons.js"]
   .map((f) => fs.readFileSync(f, "utf8"));
 const DATA_PATH = "kb/status/commons_data.json", PR_PATH = "kb/status/program-requirements.json";
 const DATA = J(DATA_PATH), PR = J(PR_PATH);

@@ -29,7 +29,7 @@ const results = [];
 function check(name, cond, detail) { results.push([name, !!cond, detail]); }
 function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim(); }
 
-const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_front.js", "commons_subjects.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
+const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_jobs.js", "commons_front.js", "commons_subjects.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
 function code(k, cls, conf, extra) {
   return Object.assign({ code: k, spellings: [k], colleges: [["Alpha College", 3], ["Beta College", 2]], courses: 5, credit: 5, noncredit: 0,
     titles: ["Intro " + k], local_titles: [], draft: null, filing: null, peers: { votes: 4, lead: "MATH", share: 1, tally: [["MATH", 4]] },

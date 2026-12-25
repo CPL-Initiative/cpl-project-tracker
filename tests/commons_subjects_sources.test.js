@@ -32,7 +32,7 @@ const SRC = {
     { slug: "alpha", college: "Alpha College", platform: "courseleaf", platform_words: "CourseLeaf", codes: 4, titled: 99, catalog_on_file: true,
       ways: { catalog: W("read", "2026-11-20"), system: W("no_system"), schedule: W("not_needed"), department: W("not_needed") }, next: "1 code not in the catalog: a person's title" }]
 };
-const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_front.js", "commons_subjects.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
+const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_jobs.js", "commons_front.js", "commons_subjects.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
 const FILES = {
   "kb/status/commons.json": JSON.parse(fs.readFileSync("kb/status/commons.json", "utf8")),
   "kb/status/program-requirements.json": JSON.parse(fs.readFileSync("kb/status/program-requirements.json", "utf8")),

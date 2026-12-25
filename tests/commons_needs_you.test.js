@@ -31,7 +31,7 @@ const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 
 const PROGRESS = fs.readFileSync("commons_progress.js", "utf8");
 const COMMONS = fs.readFileSync("commons.js", "utf8");
-const FRONT = fs.readFileSync("commons_front.js", "utf8");
+const FRONT = fs.readFileSync("commons_jobs.js", "utf8") + "\n" + fs.readFileSync("commons_front.js", "utf8");
 const BACK = fs.readFileSync("commons_back.js", "utf8");
 const PRG = fs.readFileSync("commons_program_records.js", "utf8");
 const DATA = fs.readFileSync("commons_data.js", "utf8");

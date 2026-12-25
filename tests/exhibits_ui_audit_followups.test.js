@@ -33,7 +33,7 @@ const HUNTS = { _what: "", _rule: "", totals: { frees: 1 }, rows: [
 
 // ── the Commons, as tests/commons_way_back.test.js loads it ──
 const COMMONS_SCRIPTS = ["commons_back.js", "commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_data_sharing.js",
-  "commons_data_integrations.js", "commons_data.js", "commons_front.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
+  "commons_data_integrations.js", "commons_data.js", "commons_jobs.js", "commons_front.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
 const PANES = ["commons", "exhibits", "program-requirements", "coci-lookup"];
 function paneBody() {
   return PANES.map((t) => '<div class="cpl-tab-pane" id="tab-' + t + '" data-tab="' + t + '"><div class="main-container"><div id="' + t + '-root">Loading</div></div></div>').join("");

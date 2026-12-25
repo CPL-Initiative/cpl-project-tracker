@@ -39,7 +39,7 @@ const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
 const FRONT = fs.readFileSync("commons_front.js", "utf8");
-const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_data.js", "commons_front.js", "commons.js"]
+const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_data.js", "commons_jobs.js", "commons_front.js", "commons.js"]
   .map((f) => fs.readFileSync(f, "utf8"));
 const GOALS = J("kb/reference/commons_card_goals.json");
 const INTEG = J("kb/status/cdc_integrations.json");
