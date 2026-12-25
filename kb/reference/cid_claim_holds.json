@@ -1,6 +1,7 @@
 {
- "_about": "COCI C-ID claims set aside. A college enters a course's C-ID in COCI with no gatekeeper, and the identity layer trusts that entry as it trusts the ASCCC approval table. A claim listed here is not trusted: the member export (excel_to_dashboard.py) treats its CIDNumber as blank, and kb/_apply_cid_claim_holds.py moves any articulation record it carried to the course's home. A claim qualifies only when four signals agree: the ASCCC C-ID approval table holds no approval for it (kb/cid_articulation_joins.json), and the course's subject, its TOP family and its title all disagree with every other member of the claimed C-ID (kb/_audit_cid_claims.py finds them). The home is the identity the same course holds at its sister colleges. Reverse a hold by deleting its entry and re-running the apply script with --rollback on its receipt. Ask the college to correct COCI; when it does, the hold has nothing left to hold.",
+ "_about": "COCI C-ID claims set aside. A college enters a course's C-ID in COCI with no gatekeeper, and the identity layer trusts that entry as it trusts the ASCCC approval table. A claim listed here is not trusted: the member export (excel_to_dashboard.py) treats its CIDNumber as blank and seats the course in its home, and kb/_apply_cid_claim_holds.py moves any articulation record it carried there. Content decides, never the subject letters (Sam, 2026-11-07). A claim qualifies when the ASCCC C-ID approval table holds no approval for it (kb/cid_articulation_joins.json), its title and its description match no other member of the claimed C-ID (kb/_audit_cid_claims.py finds them), and a reading of its own description places it in its home. The home is the C-ID the ASCCC approves the course under, when it approves it under another (kb/cid_articulation_joins.json); otherwise the identity the same course holds at its sister colleges, or the college's own twin of it. A home is an id of the day it was written (home_as_of): when a later re-mint renames it, change it here in the same pull request, or the course drops out of the export (tests/cid_claim_audit_test.py checks it). Reverse a hold by deleting its entry and re-running the apply script with --rollback on its receipt. Ask the college to correct COCI; when it does, the hold has nothing left to hold.",
  "_ruled": "Sam, 2026-11-06 (SkyHarbor): on Sierra College's CPL Pathways visual, 'the HIST course should not be recommend for Basic Training... Definitely don't want Sierra recommending this.' Carried out on the recommendation in the same session; reply to reverse.",
+ "_ruled_content": "Sam, 2026-11-07 (Sheet 164): \"The weight of the comparison between 'HIS' and 'HES' has been vastly overweighted.\" Title, description, SLOs, SOC and CIP decide a claim. The ten holds of 2026-12-25 were each read against the course's own description under that rule; reply to reverse any.",
  "holds": [
   {
    "control_number": "CCC000520534",
@@ -20,7 +21,8 @@
    ],
    "held_by": "SkyHarbor",
    "held_on": "2026-11-06",
-   "units": 3.0
+   "units": 3.0,
+   "home_as_of": "2026-11-06"
   },
   {
    "control_number": "CCC000585241",
@@ -30,8 +32,8 @@
    "top": "2104.40",
    "claimed_cid": "PH 103",
    "claimed_title": null,
-   "home": "COUN M1010",
-   "home_evidence": "ADDICST 1 Understanding Addiction and Counseling at East Los Angeles, Los Angeles City, Pierce and Southwest (the same district) sits in COUN M1010.",
+   "home": "ADDS M1010",
+   "home_evidence": "ADDICST 1 Understanding Addiction and Counseling at East Los Angeles, Los Angeles City, Pierce and Southwest (the same district) sits in ADDS M1010, which was COUN M1010 when this was held.",
    "signals": [
     "no ASCCC approval for PH 103",
     "subject ADDICST, no other member shares it",
@@ -40,7 +42,209 @@
    ],
    "held_by": "SkyHarbor",
    "held_on": "2026-11-06",
-   "units": 3.0
+   "units": 3.0,
+   "home_was": "COUN M1010",
+   "home_as_of": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000414243",
+   "college": "Mt. San Antonio College",
+   "course": "AD 1",
+   "title": "Introduction to Addiction Counseling",
+   "top": "2104.40",
+   "claimed_cid": "AJ 110",
+   "claimed_title": "Introduction to Criminal Justice",
+   "home": "ADS 110 X",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as ADS 110 X (Fall 2025). The college's own AD 2 sits in ADS 140 X and AD 3 in ADS 150 X; AD 1 is the 110 of the same set, and its description is closest to ADS 110 X, Introduction to Addiction Studies.",
+   "signals": [
+    "no ASCCC approval for AJ 110",
+    "title shares no word with any other member",
+    "description best overlap 0.062, the group's members 0.760",
+    "its description teaches substance use, addiction and recovery"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000615466",
+   "college": "Madera College",
+   "course": "AGBS 1",
+   "title": "Introduction to Agriculture Business",
+   "top": "0112.00",
+   "claimed_cid": "AG-AS 104",
+   "claimed_title": "Introduction to Animal Science",
+   "home": "AG-AB 104",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as AG-AB 104 (Fall 2020). Reedley College's AGBS 1 (the same district, the same title) sits in AG-AB 104, Introduction to Agriculture Business, and one description there is word for word the same.",
+   "signals": [
+    "no ASCCC approval for AG-AS 104",
+    "title shares no word with any other member",
+    "description best overlap 0.096, the group's members 0.857",
+    "its description teaches the business and economics of agriculture"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000182167",
+   "college": "Palo Verde College",
+   "course": "ANT 102",
+   "title": "Aztecs, Maya, and Their Predecessors",
+   "top": "2202.00",
+   "claimed_cid": "ANTH 150",
+   "claimed_title": "Introduction to Archaeology",
+   "home": "ANTH M1113",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "Ancient Mesoamerica at Butte, Compton, De Anza and El Camino sits in ANTH M1113.",
+   "signals": [
+    "no ASCCC approval for ANTH 150",
+    "title shares no word with any other member",
+    "description best overlap 0.062, the group's members 0.689",
+    "its description teaches the cultures of ancient Mesoamerica"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000071729",
+   "college": "Grossmont College",
+   "course": "MATH 245",
+   "title": "Discrete Mathematics",
+   "top": "1701.00",
+   "claimed_cid": "MATH 240",
+   "claimed_title": "Differential Equations",
+   "home": "MATH 160",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "Cuyamaca College's MATH 245 Discrete Mathematics (the same district, number and title) sits in MATH 160.",
+   "signals": [
+    "no ASCCC approval for MATH 240",
+    "title shares no word with any other member",
+    "description best overlap 0.075, the group's members 0.684",
+    "its description teaches sets, relations, counting, logic and proofs"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000187959",
+   "college": "Coastline Community College",
+   "course": "BIOL C200",
+   "title": "Pharmacology",
+   "top": "0401.00",
+   "claimed_cid": "BIOL 110 B",
+   "claimed_title": "Human Anatomy",
+   "home": "HIT 107 X",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as HIT 107 X (Summer 2017), the pharmacology course of the health information technology set. Golden West College's BIOL G200 Pharmacology, the same district and number, has no approval and sits in BIOL M10VJ.",
+   "signals": [
+    "no ASCCC approval for BIOL 110 B",
+    "title shares no word with any other member",
+    "description best overlap 0.081, the group's members 0.444",
+    "its description teaches the principles of pharmacology"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000569444",
+   "college": "San Joaquin Delta College",
+   "course": "AGBUS 5",
+   "title": "Introduction to Agriculture Business",
+   "top": "0112.00",
+   "claimed_cid": "AG-PS 104 104",
+   "claimed_title": "Introduction to Plant Science",
+   "home": "AG-AB 104",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as AG-AB 104 (Summer 2016). Its own description prints C-ID AG-AB 104, Introduction to Agriculture Business, and matches that group's descriptions word for word.",
+   "signals": [
+    "no ASCCC approval for AG-PS 104 104",
+    "title shares no word with any other member",
+    "description best overlap 0.043, the group's members 0.533",
+    "its description teaches the business and economics of agriculture"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000419633",
+   "college": "Cerritos College",
+   "course": "FILM 241",
+   "title": "Screenwriting",
+   "top": "0612.20",
+   "claimed_cid": "FTVE 110",
+   "claimed_title": "Introduction to Media Writing",
+   "home": "FTVE 115",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The college's own ENGL 241 Screenwriting sits in FTVE 115, Introduction to Screenwriting, and the description is closest to that group.",
+   "signals": [
+    "no ASCCC approval for FTVE 110",
+    "title shares no word with any other member",
+    "description best overlap 0.078, the group's members 0.704",
+    "its description teaches writing a screenplay"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000589315",
+   "college": "College of Marin",
+   "course": "COMM 155",
+   "title": "On-Camera Performance and Reporting for Electronic Media",
+   "top": "0614.00",
+   "claimed_cid": "FTVE 125",
+   "claimed_title": "Beginning Radio Production",
+   "home": "COMM M10AZ",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The college's own SPCH 155 Radio/TV Announcing, the same course number, sits in COMM M10AZ.",
+   "signals": [
+    "no ASCCC approval for FTVE 125",
+    "title shares no word with any other member",
+    "description best overlap 0.034, the group's members 0.371",
+    "its description teaches speaking on camera, with no production work"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000461271",
+   "college": "Reedley College",
+   "course": "JOURN 19V",
+   "title": "Cooperative Work Experience, Journalism",
+   "top": "0602.00",
+   "claimed_cid": "JOUR 100",
+   "claimed_title": "Introduction to Mass Communications",
+   "home": "WEXP M1001",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The same course already sits in WEXP M1001 with the college's JOURN 19 Work Experience Education, Journalism and the district's other 19V courses.",
+   "signals": [
+    "no ASCCC approval for JOUR 100",
+    "title shares no word with any other member",
+    "description best overlap 0.099, the group's members 0.686",
+    "its description is supervised employment or an internship"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000323573",
+   "college": "Fresno City College",
+   "course": "MATH 26",
+   "title": "Elementary Linear Algebra",
+   "top": "1701.00",
+   "claimed_cid": "MATH 160",
+   "claimed_title": "Discrete Mathematics",
+   "home": "MATH 250",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as MATH 250 (Spring 2015). Three other courses titled Elementary Linear Algebra sit in MATH 250, Linear Algebra, and the description is closest to that group.",
+   "signals": [
+    "no ASCCC approval for MATH 160",
+    "title shares no word with any other member",
+    "description best overlap 0.047, the group's members 0.320",
+    "its description teaches matrices, vector spaces and eigenvalues"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
   }
  ]
 }

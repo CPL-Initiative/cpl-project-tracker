@@ -3,10 +3,10 @@
   "_method": "M-ID identities re-keyed via the 1a alias (1:1); colleges_offering recomputed from the new College/CourseControlNumber membership (exact), so over-merged leverage deflates. C-ID/CCN identities + records pass through unchanged.",
   "_generated_by": "kb/_remint_apply_articulations.py",
   "_supersedes": "kb/coci_articulations.json (live, old keys)",
-  "identities_with_articulations": 2319,
+  "identities_with_articulations": 2321,
   "articulation_records": 4591,
   "records_with_nonempty_leverage": 2598,
-  "total_adoption_leverage": 51963,
+  "total_adoption_leverage": 51968,
   "total_adoption_leverage_before_remint": 64732,
   "identities": {
     "ACCT 110": {
@@ -225,10 +225,12 @@
         "Cosumnes River College",
         "Feather River College",
         "Lemoore College",
+        "Madera College",
         "Merced College",
         "Modesto Junior College",
         "Porterville College",
         "Reedley College",
+        "San Joaquin Delta College",
         "Santa Rosa Junior College",
         "Shasta College",
         "Ventura College",
@@ -31037,6 +31039,7 @@
         "De Anza College",
         "Diablo Valley College",
         "Evergreen Valley College",
+        "Fresno City College",
         "Fullerton College",
         "Gavilan College",
         "Glendale Community College",
@@ -58754,15 +58757,17 @@
         "Cosumnes River College",
         "Feather River College",
         "Lemoore College",
+        "Madera College",
         "Merced College",
         "Porterville College",
         "Reedley College",
+        "San Joaquin Delta College",
         "Santa Rosa Junior College",
         "Shasta College",
         "Ventura College",
         "Woodland Community College"
       ],
-      "adoption_leverage_count": 15
+      "adoption_leverage_count": 17
     },
     {
       "course_id": "AG-AB 108 108",
@@ -196676,6 +196681,7 @@
         "De Anza College",
         "Diablo Valley College",
         "Evergreen Valley College",
+        "Fresno City College",
         "Fullerton College",
         "Gavilan College",
         "Glendale Community College",
@@ -196711,7 +196717,7 @@
         "West Valley College",
         "Woodland Community College"
       ],
-      "adoption_leverage_count": 52
+      "adoption_leverage_count": 53
     },
     {
       "course_id": "MATH 250",
@@ -196757,6 +196763,7 @@
         "De Anza College",
         "Diablo Valley College",
         "Evergreen Valley College",
+        "Fresno City College",
         "Fullerton College",
         "Gavilan College",
         "Glendale Community College",
@@ -196792,7 +196799,7 @@
         "West Valley College",
         "Woodland Community College"
       ],
-      "adoption_leverage_count": 52
+      "adoption_leverage_count": 53
     },
     {
       "course_id": "MATH 250",
@@ -196837,6 +196844,7 @@
         "De Anza College",
         "Diablo Valley College",
         "Evergreen Valley College",
+        "Fresno City College",
         "Fullerton College",
         "Gavilan College",
         "Glendale Community College",
@@ -196873,7 +196881,7 @@
         "West Valley College",
         "Woodland Community College"
       ],
-      "adoption_leverage_count": 52
+      "adoption_leverage_count": 53
     },
     {
       "course_id": "MATH 955",
