@@ -18,8 +18,8 @@ and the whole-harvest measure (no re-mint, no data load, no tab change).
   #5483. Labeled `cobix-review`, ready, subscribed. **Post its Ready line once `test` passes.**
 - The checkpoint's other parts are done: the `cpl_memory` row, friction issue #5484, the vault's note (CPLBrain #1109; the closing checkpoint updates that one file). Fetch branches by name only.
 - **Step 6, first part, is built** on `claude/cc-step-6-fold-rounds` (`33734ee5`, pushed, no pull request yet; rebased onto #5486's branch; once #5486 merges, `git rebase --onto origin/main claude/cc-round-reason-saved`). `foldlook` (88 items, 238 courses; 71 default to keep, 17 to fold) and `foldretire` (85) work on the real
-  file; the page's half took seven small edits. **Left:** tests in `tests/commons_job_round.test.js` for both rounds (items, rows and keys, the rule-bound single read, one course's own answer, a saved answer left alone, *keep* needing a reason, Undo),
-  two entries in `kb/governance_surface_map.json` (Rule 10 a3), the lane and plan lines, `a11y.config.js` targets, deliberate breaks, a look at 1440 and 390 with `round.js job=foldlook|foldretire`, then rebase on `main` once 5b and the fix are in, and
+  file; the page's half took seven small edits. **Done since (19:15Z):** 12 tests (76 of 76 pass) and both fields mapped under
+  DR-04, M-ID identity. **Left:** the lane and plan lines, `a11y.config.js` targets, deliberate breaks, a look at 1440 and 390 with `round.js job=foldlook|foldretire`, then rebase on `main` once 5b and the fix are in, and
   open the pull request (`cobix-review`, *CC step 6 of the PR order*). **Then** `nosubj` on its own branch.
 - Nobody had used the live round when the dropped reason was found (0 rows `via cc-round`), so nothing was lost.
 - After both merge, restart this branch on `main`. Fetch branches by name only: a bare `git fetch origin` pulls the whole history.
