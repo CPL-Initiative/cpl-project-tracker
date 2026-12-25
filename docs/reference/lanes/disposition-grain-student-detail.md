@@ -61,8 +61,8 @@ counts is the [Sierra retrieval lane](sierra-retrieval-corpus.md)'s, and the col
 
 ## Next
 
-1. **Apply #5419** on Sam's word, once it merges: one line in `kb/migrations/.apply`. Then read AP Psychology back in Sierra.
-2. **Ask Sam about the two catch-all exhibits,** San Diego City's and Mesa's. Miramar's is named *Generic Credit by Exam: San Diego Miramar
+1. **Apply #5419** (merged; Sam said yes, 2026-12-25), after #5422's own `.apply` has run: one line in `kb/migrations/.apply`. Then read AP Psychology back in Sierra.
+2. **Rename the two catch-all exhibits,** San Diego City's and Mesa's (Sam said yes, 2026-12-25), before-values on a receipt. Miramar's is named *Generic Credit by Exam: San Diego Miramar
    College*; the same name for these two lets their students count again. Then take the two ids out of the view.
 3. **Step 4b: give every other reader a stored count.** What still reads student rows outside the load:
    - `exhibit_title_students()`, for the Exhibits ranking: per-title counts built in the load;

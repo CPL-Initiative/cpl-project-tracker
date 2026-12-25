@@ -11,7 +11,7 @@ obsidian-folder: cpl-project-tracker/handoffs
 You are Sky 877. Sam asked Sky 876 for this checkpoint: *"See waiting notes and checkpoint when ready"*. It is a **light checkpoint**: nothing was
 re-minted or loaded. Skipped: the Pipeline tab, `README.md`, `kb/README.md`, a new KB note, and the live headline pair in the status file.
 
-Spend: not available; 2026-12-24T23:21Z to 2026-12-25T01:05Z.
+Spend: not available; 2026-12-24T23:21Z to 2026-12-25T01:11Z.
 
 ## Standing block
 1. Start the COBIx watcher in the background: `bash scripts/cobix_watch.sh [state dir]`. It stops itself after two hours. Clone with
@@ -30,35 +30,39 @@ Spend: not available; 2026-12-24T23:21Z to 2026-12-25T01:05Z.
 - *"We do periodical refreshes of Coci courses and programs on map. That's probs why stable num."*
 
 ## Next, in order
-1. **Keep staff emails on.** `tests/public_pages_no_names_test.py` still treats a `cccco.edu` or `rccd.edu` address as a fault, and with
-   `--scrub` the rebuild on `main` rewrites one in `kb/status/` to *a reviewer*. A Riverside district contact could lose its address
-   that way. Let a contact through; keep the check on names in notes. Look for any contact already rewritten. No removal found so far.
-2. **Three open pull requests.** #5422, the noncredit category picker and
-   its table: post *Ready for COBIx review on <head SHA>* once `test` is green; merging applies the table. #5423, Sierra's course list
-   honors two set-aside C-ID claims: the same Ready line, then read both rows back with no C-ID. #5420, the lists page: merges on green.
-3. **After #5420 merges and `priority_items.json` rebuilds,** check that Unique PLOs and Program PLOs show their share on the live page.
+1. **Finish what Sam approved** (*"1,2,3 Yes"*, Dec 25; `r-three-yeses-sam-2026-12-25`). None is done yet.
+   - **Turn on the nightly refresh of Sierra's student counts.** Once #5422's own `.apply` has run, a small pull request names
+     `kb/migrations/2026-12-25_s876_credential_volume_nightly_refresh.sql` in `kb/migrations/.apply`; post the Ready line. Then read AP
+     Psychology back: 356 before, about 3,173 after.
+   - **Rename two exhibits** to *Generic Credit by Exam: <college>*, as Miramar's is: `MAPCBES-CBES-1-001` (San Diego City, filed under
+     refrigeration) and `MAPCBES-CBEA-1-001` (San Diego Mesa, filed under keyboarding). These replace Sam's own saves of November 9: read
+     them live, copy the before-values to a receipt, then write. Then let the counts include both; COBIx asks that the held ids
+     move from the view's SQL to a small hold list.
+   - **Edit the dashboard's generator for #5410,** so seven project cards stop showing another project's notes. Two steps, in the pull
+     request. If the privacy check refuses the edit again, stop and tell Sam its words.
+2. **Keep staff emails on.** `tests/public_pages_no_names_test.py` treats a `cccco.edu` or `rccd.edu` address as a fault, and its
+   `--scrub` rewrites one in `kb/status/` to *a reviewer* on `main`. After #5422 merges (same lines), take out the email pattern,
+   `ROLE_CONTACT_FILES`, `ROLE_ADDRESSES` and the last line of `scrub_text`; add a check that both addresses pass through; keep every name
+   rule. Branch `claude/keep-staff-emails`, nothing on it yet. No contact found rewritten so far.
+3. **Three open pull requests.** COBIx found no blockers on #5422 (the noncredit category picker; merging applies its table) and #5423
+   (Sierra's course list keeps two set-aside C-ID claims out). #5420 (the lists page) needs no review. Each merges itself on green. Then:
+   `nc_cip_category_decisions` exists; both courses, CCC000520534 and CCC000585241, read back with no C-ID after the next nightly load;
+   Unique PLOs and Program PLOs show their share once `priority_items.json` rebuilds.
 4. **Course merge, the next answers:** homes for courses 115 to 119, then 120 to 130 (item 2 of `docs/session_876_handoff.md`).
 5. **Memory sweep, seventeenth workstream:** `admin-tab-side-menu`, then `ctdl-partner-exchange`, in the shape of
    [`t5-55050-article-9`](reference/lanes/t5-55050-article-9.md). **Phase 3 stays held until Sam signs off.**
 
 ## Asked of Sam, unanswered
-- May the nightly refresh of Sierra's student counts be turned on? #5419 is merged and applies nothing. It is a two-line `.apply` pull request
-  naming `kb/migrations/2026-12-25_s876_credential_volume_nightly_refresh.sql`, opened after #5422's own `.apply` has run; then read AP
-  Psychology back (3,173). COBIx asks that the two held exhibit ids move from the view's SQL to a hold list when Sam rules on them.
-- May two general exhibits become *Generic Credit by Exam: <college>*? San Diego City's is filed under refrigeration, Mesa's under
-  keyboarding (his own saves of November 9).
-- May a session edit the dashboard's generator so seven project cards stop showing old notes (#5410)? COBIx cleared #5410 as it
-  stands; the privacy check refused the generator edit.
-- The rest of the list in `docs/session_876_handoff.md`, *Asked of Sam, unanswered*, stands from its second line on.
+- The list in `docs/session_876_handoff.md`, *Asked of Sam, unanswered*, stands from its second line on.
 
 ## What shipped
 - **#5419:** the nightly refresh of Sierra's student counts, built and not turned on. **#5418:** Sky 875's handoff. **#5421** (this one): two workstreams are one note each, student detail and course alignment.
-- **Six `cpl_memory` rows,** receipt `kb/receipts/cpl_memory/2026-12-25_s876_checkpoint.json`.
+- **Seven `cpl_memory` rows,** receipt `kb/receipts/cpl_memory/2026-12-25_s876_checkpoint.json`.
 
 ## Then, from the lanes' NEXT lines
 - [`noncredit-cip-categories`](reference/lanes/noncredit-cip-categories.md): after #5422 merges, one real save read back.
 - [`local-course-cr-alignment`](reference/lanes/local-course-cr-alignment.md): the ten C-ID claims that wait for a reading.
-- [`disposition-grain-student-detail`](reference/lanes/disposition-grain-student-detail.md): the nightly refresh, then deletion, each on Sam's word.
+- [`disposition-grain-student-detail`](reference/lanes/disposition-grain-student-detail.md): the nightly refresh is approved; deletion still waits on Sam's word.
 - [`military-ace-cr-reference`](reference/lanes/military-ace-cr-reference.md): the three recommendations that name no subject, ruled twice.
 - [`cpl-cleanup-worklist`](reference/lanes/cpl-cleanup-worklist.md): a repaired upload for Los Angeles Pierce and Merced clears 12,971
   rows; draft the Credit by Exam offer for a person to send.

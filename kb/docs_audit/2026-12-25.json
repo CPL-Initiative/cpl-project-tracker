@@ -11,13 +11,13 @@
   },
   "summary": {
     "files": 1794,
-    "bytes": 21699804,
+    "bytes": 21701414,
     "over_budget": 9,
     "handoff_max": 877,
     "always_loaded_files": 1,
     "always_loaded_bytes": 50070,
-    "superseded_files": 2,
-    "superseded_bytes": 15210,
+    "superseded_files": 0,
+    "superseded_bytes": 0,
     "lanes": {
       "always_loaded": {
         "files": 1,
@@ -26,12 +26,12 @@
       },
       "other": {
         "files": 196,
-        "bytes": 7947045,
+        "bytes": 7947041,
         "over": 3
       },
       "index": {
         "files": 1,
-        "bytes": 11252,
+        "bytes": 11579,
         "over": 0
       },
       "lessons": {
@@ -46,24 +46,23 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 561490,
+        "bytes": 561927,
         "over": 4
       },
       "handoff": {
         "files": 826,
-        "bytes": 7057590,
+        "bytes": 7058440,
         "over": 1
       }
     },
     "by_rule": {
       "oversized_doc": 9,
       "citation_drift": 1,
-      "superseded_handoff": 2,
       "vault_heavy_path": 120
     },
     "vault": {
       "files": 35589,
-      "bytes": 1787315186,
+      "bytes": 1787317180,
       "heavy_bytes": 1195982753,
       "heavy_share": 0.669,
       "ignore_filters": [
@@ -245,13 +244,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 22767,
+        "bytes": 23062,
         "limit": 20000,
         "lane": "roadmap_lane",
-        "over_by": 2767,
-        "ratio": 1.14
+        "over_by": 3062,
+        "ratio": 1.15
       },
-      "message": "22,767 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "message": "23,062 B is 1.2× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/commons.md"
     },
     {
@@ -318,28 +317,6 @@
       },
       "message": "108,778 B is 1.8× the handoff budget (60,000 B) — candidate for compaction",
       "path": "docs/session_777_handoff.md"
-    },
-    {
-      "rule": "superseded_handoff",
-      "fixable": true,
-      "detail": {
-        "session": 875,
-        "authoritative": 877,
-        "has_frontmatter": true
-      },
-      "message": "handoff 875 is below the authoritative 877 but is not stamped `superseded: true`",
-      "path": "docs/session_875_handoff.md"
-    },
-    {
-      "rule": "superseded_handoff",
-      "fixable": true,
-      "detail": {
-        "session": 876,
-        "authoritative": 877,
-        "has_frontmatter": true
-      },
-      "message": "handoff 876 is below the authoritative 877 but is not stamped `superseded: true`",
-      "path": "docs/session_876_handoff.md"
     },
     {
       "rule": "vault_heavy_path",

@@ -62,7 +62,8 @@ ledger is the [funding lane](implementation-funding.md)'s; taking spreadsheets o
 ## Next
 
 1. **Make the generator read `kb/reference/project_note_history.json`** and delete `archive_updates_to_log` (#5410 holds the file
-   and the two steps). A session whose privacy check refuses commands naming the generator cannot make this change.
+   and the two steps). Sam said yes to the generator edit, 2026-12-25. A session whose privacy check refuses commands naming the
+   generator stops there and tells him.
 2. **Move the budget averages** and their year labels into `kb/dashboard_config.json`, dated March 2026. Ask first whether the page
    should still show them.
 3. **Drop the workbook fallback:** if Supabase and the snapshot both fail, stop the run and keep yesterday's page.
