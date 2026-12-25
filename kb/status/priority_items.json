@@ -236,8 +236,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-25T15:26:16Z",
- "head": "b46294e34e9f9ac0f1af944ee0c09ec602602de5",
+ "generated_at": "2026-12-25T15:44:47Z",
+ "head": "9dd2df308041c9f7711aad0be96829fa734efde5",
  "items": [
   {
    "id": "confirm",
@@ -642,22 +642,129 @@
    "live_overlay": "the fold-or-keep rulings in kb/reference/foldlook_rulings.json, and any newer kb_curation field cid_pattern_fold_look rows read live (Range-paged): a ruled course leaves the count"
   },
   {
+   "id": "foldretire",
+   "name": "M-IDs the C-ID pattern folds emptied",
+   "pillar": "Curate",
+   "wave": false,
+   "card": "courses",
+   "metric": "85 M-IDs with no member left, to retire",
+   "n": 85,
+   "list": "sam",
+   "list_n": 7,
+   "rank": {
+    "unit": null,
+    "n": 85,
+    "weight": 1,
+    "courses": 85,
+    "ready": 1,
+    "score": 85,
+    "pin": false
+   },
+   "order": {
+    "card": "courses",
+    "stage": 3,
+    "gate_job": false,
+    "gate_met": false,
+    "hopper": false,
+    "tier": "mission",
+    "stage_name": "Courses, ending in the remint"
+   },
+   "to": "#coci-lookup/courses",
+   "owner": "CPL curator",
+   "recheck": "2026-12-28",
+   "pillars": {
+    "Collect": "done",
+    "Curate": "needs action",
+    "Connect": "waits on Curate"
+   },
+   "next_need": "Curate: needs action; Connect: waits on Curate",
+   "needs_sam": {
+    "ruling": true,
+    "awaiting": true,
+    "why": "A person's curation: Per M-ID: retire it, or say why it stays. Each of its courses now sits in a C-ID group as pattern-folded, not C-ID approved."
+   },
+   "parked": [],
+   "sam_acted": [],
+   "prompt": "COBI, lightning round: job 7 of 12 (foldretire) on CPL Commons (Curate).\nJob: M-IDs the C-ID pattern folds emptied.\nMetric: 85 M-IDs with no member left, to retire.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/reference/cid_pattern_folds.json emptied_mids (kb/_build_cid_pattern_folds.py over unified_courses_members.js as of 2026-12-02 03:30): 808 courses folded from 302 M-IDs; kb/reference/foldretire_rulings.json, less each M-ID a person ruled on since (read live).\nStart with: AGAS M1090 Feeds and Feeding; AGPS M1029 Soil Science; AGPS M1115 Integrated Pest Managment.\nI can rule on: Per M-ID: retire it, or say why it stays. Each of its courses now sits in a C-ID group as pattern-folded, not C-ID approved.\nHolds: Nothing is deleted. A retirement goes through the re-mint playbook.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "sweep_prompt": null,
+   "owner_bot": {
+    "area": "Courses",
+    "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
+   },
+   "assist_bots": [],
+   "state_hash": "9a6c9d229c0b1501a67f8591d015f658c135eae54957df73e84a02e3e68e1dbd",
+   "live_overlay": "the retire-or-keep rulings in kb/reference/foldretire_rulings.json, and any newer kb_curation field cid_pattern_fold_retire rows read live (Range-paged): a ruled M-ID leaves the count"
+  },
+  {
+   "id": "foldstale",
+   "name": "C-ID pattern folds not applied",
+   "pillar": "Curate",
+   "wave": false,
+   "card": "courses",
+   "metric": "66 folds whose course left its M-ID",
+   "n": 66,
+   "list": "sam",
+   "list_n": 8,
+   "rank": {
+    "unit": null,
+    "n": 66,
+    "weight": 1,
+    "courses": 66,
+    "ready": 1,
+    "score": 66,
+    "pin": false
+   },
+   "order": {
+    "card": "courses",
+    "stage": 3,
+    "gate_job": false,
+    "gate_met": false,
+    "hopper": false,
+    "tier": "mission",
+    "stage_name": "Courses, ending in the remint"
+   },
+   "to": "#coci-lookup/courses",
+   "owner": "COBI",
+   "recheck": "2026-12-28",
+   "pillars": {
+    "Collect": "done",
+    "Curate": "needs action",
+    "Connect": "waits on Curate"
+   },
+   "next_need": "Curate: needs action; Connect: waits on Curate",
+   "needs_sam": {
+    "ruling": false,
+    "why": null
+   },
+   "parked": [],
+   "sam_acted": [],
+   "prompt": "COBI, lightning round: job 8 of 12 (foldstale) on CPL Commons (Curate).\nJob: C-ID pattern folds not applied.\nMetric: 66 folds whose course left its M-ID.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/status/mid_readiness.json folds_not_applied (kb/_mid_outcomes_compare.py load_members over kb/reference/cid_pattern_folds.json).\nStart with: Citrus College COMM 5 (COMM M1043 to COMM 115): the course is no longer under COMM M1043; Los Angeles Pierce College ADDICST 10 (COUN M1013 to ADS 180 X): its M-ID COUN M1013 is not in the members file; West Los Angeles College ADDICST 10 (COUN M1013 to ADS 180 X): its M-ID COUN M1013 is not in the members file.\nI can rule on: Per fold: rebuild the fold list against today's members, or drop the fold.\nHolds: The course counts in whatever M-ID holds it now until the fold list is rebuilt.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "sweep_prompt": "COBI Courses bot, sweep: job 8 of 12 on CPL Commons (Curate), C-ID pattern folds not applied.\nState hash: 51c6a9c694eb056ccaaa0b169a29a63abdae8969e51c531a67e9cf3e0ba42bf3. If kb/status/priority_items.json carries a different hash for job foldstale when you start, the job moved; read the new item first.\nMetric: 66 folds whose course left its M-ID.\nNext need: Curate: needs action; Connect: waits on Curate.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"foldstale\", \"state_hash\": \"51c6a9c694eb056ccaaa0b169a29a63abdae8969e51c531a67e9cf3e0ba42bf3\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
+   "owner_bot": {
+    "area": "Courses",
+    "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
+   },
+   "assist_bots": [],
+   "state_hash": "51c6a9c694eb056ccaaa0b169a29a63abdae8969e51c531a67e9cf3e0ba42bf3",
+   "live_overlay": null
+  },
+  {
    "id": "misfile",
    "name": "Common courses that may be under the wrong common subject",
    "pillar": "Curate",
    "wave": false,
    "card": "courses",
-   "metric": "16 courses to rule on: 16 to look at; acted on 114 more: PHSC M1003 Dec 22, 2026, ARCH M1009 Dec 22, 2026, EDUC M1054 Dec 22, 2026 and 111 more",
-   "n": 16,
+   "metric": "11 courses to rule on: 11 to look at; acted on 119 more: PHSC M1003 Dec 22, 2026, ARCH M1009 Dec 22, 2026, EDUC M1054 Dec 22, 2026 and 116 more",
+   "n": 11,
    "list": "sam",
-   "list_n": 7,
+   "list_n": 9,
    "rank": {
     "unit": "M-ID",
-    "n": 16,
+    "n": 11,
     "weight": 5.55,
-    "courses": 89,
+    "courses": 61,
     "ready": 1,
-    "score": 89,
+    "score": 61,
     "pin": false
    },
    "order": {
@@ -685,6 +792,31 @@
    },
    "parked": [],
    "sam_acted": [
+    {
+     "id": "ITIS M1272",
+     "date": "2026-12-25",
+     "what": "ruled ITIS M1272 to Electronics"
+    },
+    {
+     "id": "MUSC M1360",
+     "date": "2026-12-25",
+     "what": "kept MUSC M1360 and also listed it as Music"
+    },
+    {
+     "id": "ANTH M1002",
+     "date": "2026-12-25",
+     "what": "kept ANTH M1002 and also listed it as African American Studies and Ethnic Studies"
+    },
+    {
+     "id": "BIOL M1234",
+     "date": "2026-12-25",
+     "what": "ruled BIOL M1234 to Health Care Ancillaries"
+    },
+    {
+     "id": "CNSM M1027",
+     "date": "2026-12-25",
+     "what": "kept CNSM M1027 and also listed it as Electromechanical Technology"
+    },
     {
      "id": "ELEC M9018",
      "date": "2026-12-24",
@@ -1256,7 +1388,7 @@
      "what": "ruled EDUC M1063 to Kinesiology"
     }
    ],
-   "prompt": "COBI, lightning round: job 7 of 12 (misfile) on CPL Commons (Curate).\nActed on this Dec 24, 2026: ruled ELEC M9018 to Industrial Safety; ruled PUBS M1021 to Court Interpreting; kept AUTB M1068 and also listed it as Insurance; ruled CDEV M1196 to Psychology; ruled EMST M1078 to Fire Technology; Dec 23, 2026: ruled INDT M1137 to Computer Service Technology; ruled FCSH M1016 to Dietetic Technician; ruled COMP M1074 to Media Production; ruled SOCI M9001 to Mathematics-Basic Skills: Noncredit; ruled THES M1009 to Broadcasting Technology; ruled INDT M1091 to Women’s Studies; ruled ITIS M1552 to Uncrewed Aircraft System (UAS) Technology; ruled MGMT M1003 to Nutritional Science/Dietetics; ruled BIOL M9005 to Agricultural Production; ruled COUN M9016 to Sign Language, American; Dec 22, 2026: ruled PHSC M1003 to Astronomy; ruled ARCH M1009 to Drafting/CADD; ruled EDUC M1054 to Recreation Administration; ruled INDT M1056 to Engineering; ruled HVAC M9004 to Construction Technology; ruled AGRI M1095 to Forestry/Natural Resources; ruled ITIS M1605 to Electronics; ruled EDUC M1059 to Recreation Administration; kept READ M1022 in Reading; ruled BUSI M1266 to Learning Disabilities: Disabled Student Programs and Services; ruled PUBS M9007 to Foreign Languages; ruled ARTS M1385 to Film and Media Studies; ruled ARTS M1420 to Cabinet Making; ruled ARTS M1487 to Film and Media Studies; ruled BIOL M1251 to Agriculture; ruled CNST M1106 to Industrial Safety; ruled COMM M9006 to Computer Information Systems; ruled COMM M9007 to Computer Information Systems; ruled COMM M9016 to Computer Information Systems; ruled EDTC M1002 to Graphic Arts; ruled FCSH M9050 to Ornamental Horticulture; ruled HVAC M1121 to Plumbing; ruled ITIS M1608 to Telecommunication Technology; ruled ARTS M1434 to Cabinet Making; ruled ECON M1033 to Mathematics; ruled ELEC M9059 to Construction Technology; ruled BUSI M9139 to Health Care Ancillaries; ruled COMM M9005 to Computer Information Systems; ruled AUTO M9068 to Motorcycle Repair; ruled BUSI M9007 to Health Care Ancillaries; ruled COMM M1105 to Speech Language Pathology: Disabled Student Programs and Services; ruled ENGL M1095 to Drafting/CADD; ruled BUSI M1475 to Office Technologies; ruled COMM M9002 to Computer Information Systems; ruled ELEC M9060 to Construction Technology; ruled FCSH M9022 to Art; ruled MULT M9026 to Computer Information Systems; kept SOCI M1064 in Sociology; kept ANTH M1015 and also listed it as Native American/American Indian Studies and Ethnic Studies; ruled EDUC M9043 to Public Safety; ruled EDUC M9049 to Public Safety; ruled HVAC M1082 to Steamfitting; ruled CNSM M1020 to Industrial Maintenance; ruled COMM M1106 to Speech Language Pathology: Disabled Student Programs and Services; ruled ENGR M1065 to Robotics; ruled CARP M1008 to Health; ruled COUN M9008 to Gerontology; ruled COUN M9017 to Counseling: Mental Health; ruled COUN M9018 to Counseling: Mental Health; ruled BUSI M9137 to Furniture Making; ruled COMM M9022 to Multimedia; ruled ITIS M1136 to Media Production; ruled BIOL M1007 to Agriculture; ruled MUSI M1081 to Drama/Theater Arts; ruled ITIS M1595 to Robotics; ruled PUBS M9001 to Disabled Student Programs and Services: Noncredit; ruled PUBS M9002 to Disabled Student Programs and Services: Noncredit; ruled PUBS M9003 to Disabled Student Programs and Services: Noncredit; ruled PUBS M9005 to Disabled Student Programs and Services: Noncredit; split PSYC M1119 between Psychology and Emergency Medical Technologies and Kinesiology and Dental Technology and Licensed Vocational Nursing and Physical Therapy Assisting; split CDEV M9029 between Child Development/Early Childhood Education and Art and Culinary Arts/Food Technology; split RSPT M1064 between Respiratory Technologies and Occupational Therapy Assisting and Physical Therapy Assisting; split ETHS M1016 between Ethnic Studies and History; split SOCS M1072 between Political Science and Ethnic Studies and Interdisciplinary Studies and Earth Science; split CHEM M1089 between Chemistry and Physics/Astronomy; split ETHS M1012 between Ethnic Studies and History; split HTEC M1015 between Health Care Ancillaries and Nursing; split ASTR M1051 between Astronomy and Earth Science; split DIES M1029 between Diesel Mechanics and Automotive Technology and Electricity; split ENGR M1089 between Engineering and Plumbing; split HTEC M1072 between Health Care Ancillaries and Respiratory Technologies; split HLTH M1219 between Radiological Technology and Diagnostic Medical Technology; split AUTO M1304 between Automotive Technology and Construction Technology; split BIOL M1268 between Dental Technology and Health Care Ancillaries; split HLTH M1113 between Physical Therapy Assisting and Occupational Therapy Assisting; split AVIA M1045 between Aviation; split CHEM M1093 between Chemistry and Culinary Arts/Food Technology; split DANC M1174 between Dance and Stagecraft; split HEIT M1053 between Health Information Technology and Emergency Medical Technologies and Respiratory Technologies; split JOUR M1095 between Journalism and Multimedia; split IDST M9324 between Developmental Disabilities: Disabled Students Programs and Services and Music; split AUTO M1206 between Industrial Safety and Dental Technology; split CNSM M1087 between Air Conditioning, Refrigeration, Heating and Industrial Maintenance; split INDT M1014 between Industrial Technology and Heavy Duty Equipment Mechanics and Aeronautics and Diesel Mechanics and Agricultural Engineering and Automotive Technology; split AUTO M1260 between Auto Body Technology and Welding; split MANU M1048 between Manufacturing Technology and Diesel Mechanics; split STMF M1004 between Steamfitting and Welding and Automotive Technology; split PLMB M1034 between Plumbing and Welding; split WELD M1062 between Electromechanical Technology and Robotics; ruled SLNA M1070 to Media Production; kept COUN M1190 and also listed it as Addiction Paraprofessional Training; ruled ELEC M9031 to Interdisciplinary-Basic Skills: Noncredit; ruled AUTO M1291 to Motorcycle Repair; ruled AGRI M1022 to Recreation Administration; ruled CULN M1050 to Agricultural Production; ruled CULN M1069 to Nutritional Science/Dietetics; ruled BIOL M1221 to Agricultural Production; ruled COMM M9001 to Photography; ruled EDUC M1063 to Kinesiology.\nJob: Common courses that may be under the wrong common subject, what is still open.\nMetric: 16 courses to rule on: 16 to look at; acted on 114 more: PHSC M1003 Dec 22, 2026, ARCH M1009 Dec 22, 2026, EDUC M1054 Dec 22, 2026 and 111 more.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nNext need: Curate: needs action; Connect: waits on Curate.\nStart with: ITIS M1272 Introduction to Programmable Logic Controllers, under Computer Information Systems: move to Electromechanical Technology (62); MUSC M1360 History of Hip Hop, under Commercial Music: keep (62); ANTH M1002 African American Culture and Experience, under Anthropology: keep (58).\nHolds: A ruling is saved for the next re-mint, which runs under the re-mint playbook. Nothing moves before it.\nTen courses per message, in the file's order. Lead each with your recommendation and its confidence, then the course titles and the local departments that teach them, never a TOP code. For a split, show the subjects side by side, so I can choose between one home subject that also lists the course under the other, and a true split. I answer with a subject, also list, split, keep or skip. Record each answer in kb/reference/misfile_rulings.json; it waits for the next re-mint and moves nothing itself.",
+   "prompt": "COBI, lightning round: job 9 of 12 (misfile) on CPL Commons (Curate).\nActed on this Dec 25, 2026: ruled ITIS M1272 to Electronics; kept MUSC M1360 and also listed it as Music; kept ANTH M1002 and also listed it as African American Studies and Ethnic Studies; ruled BIOL M1234 to Health Care Ancillaries; kept CNSM M1027 and also listed it as Electromechanical Technology; Dec 24, 2026: ruled ELEC M9018 to Industrial Safety; ruled PUBS M1021 to Court Interpreting; kept AUTB M1068 and also listed it as Insurance; ruled CDEV M1196 to Psychology; ruled EMST M1078 to Fire Technology; Dec 23, 2026: ruled INDT M1137 to Computer Service Technology; ruled FCSH M1016 to Dietetic Technician; ruled COMP M1074 to Media Production; ruled SOCI M9001 to Mathematics-Basic Skills: Noncredit; ruled THES M1009 to Broadcasting Technology; ruled INDT M1091 to Women’s Studies; ruled ITIS M1552 to Uncrewed Aircraft System (UAS) Technology; ruled MGMT M1003 to Nutritional Science/Dietetics; ruled BIOL M9005 to Agricultural Production; ruled COUN M9016 to Sign Language, American; Dec 22, 2026: ruled PHSC M1003 to Astronomy; ruled ARCH M1009 to Drafting/CADD; ruled EDUC M1054 to Recreation Administration; ruled INDT M1056 to Engineering; ruled HVAC M9004 to Construction Technology; ruled AGRI M1095 to Forestry/Natural Resources; ruled ITIS M1605 to Electronics; ruled EDUC M1059 to Recreation Administration; kept READ M1022 in Reading; ruled BUSI M1266 to Learning Disabilities: Disabled Student Programs and Services; ruled PUBS M9007 to Foreign Languages; ruled ARTS M1385 to Film and Media Studies; ruled ARTS M1420 to Cabinet Making; ruled ARTS M1487 to Film and Media Studies; ruled BIOL M1251 to Agriculture; ruled CNST M1106 to Industrial Safety; ruled COMM M9006 to Computer Information Systems; ruled COMM M9007 to Computer Information Systems; ruled COMM M9016 to Computer Information Systems; ruled EDTC M1002 to Graphic Arts; ruled FCSH M9050 to Ornamental Horticulture; ruled HVAC M1121 to Plumbing; ruled ITIS M1608 to Telecommunication Technology; ruled ARTS M1434 to Cabinet Making; ruled ECON M1033 to Mathematics; ruled ELEC M9059 to Construction Technology; ruled BUSI M9139 to Health Care Ancillaries; ruled COMM M9005 to Computer Information Systems; ruled AUTO M9068 to Motorcycle Repair; ruled BUSI M9007 to Health Care Ancillaries; ruled COMM M1105 to Speech Language Pathology: Disabled Student Programs and Services; ruled ENGL M1095 to Drafting/CADD; ruled BUSI M1475 to Office Technologies; ruled COMM M9002 to Computer Information Systems; ruled ELEC M9060 to Construction Technology; ruled FCSH M9022 to Art; ruled MULT M9026 to Computer Information Systems; kept SOCI M1064 in Sociology; kept ANTH M1015 and also listed it as Native American/American Indian Studies and Ethnic Studies; ruled EDUC M9043 to Public Safety; ruled EDUC M9049 to Public Safety; ruled HVAC M1082 to Steamfitting; ruled CNSM M1020 to Industrial Maintenance; ruled COMM M1106 to Speech Language Pathology: Disabled Student Programs and Services; ruled ENGR M1065 to Robotics; ruled CARP M1008 to Health; ruled COUN M9008 to Gerontology; ruled COUN M9017 to Counseling: Mental Health; ruled COUN M9018 to Counseling: Mental Health; ruled BUSI M9137 to Furniture Making; ruled COMM M9022 to Multimedia; ruled ITIS M1136 to Media Production; ruled BIOL M1007 to Agriculture; ruled MUSI M1081 to Drama/Theater Arts; ruled ITIS M1595 to Robotics; ruled PUBS M9001 to Disabled Student Programs and Services: Noncredit; ruled PUBS M9002 to Disabled Student Programs and Services: Noncredit; ruled PUBS M9003 to Disabled Student Programs and Services: Noncredit; ruled PUBS M9005 to Disabled Student Programs and Services: Noncredit; split PSYC M1119 between Psychology and Emergency Medical Technologies and Kinesiology and Dental Technology and Licensed Vocational Nursing and Physical Therapy Assisting; split CDEV M9029 between Child Development/Early Childhood Education and Art and Culinary Arts/Food Technology; split RSPT M1064 between Respiratory Technologies and Occupational Therapy Assisting and Physical Therapy Assisting; split ETHS M1016 between Ethnic Studies and History; split SOCS M1072 between Political Science and Ethnic Studies and Interdisciplinary Studies and Earth Science; split CHEM M1089 between Chemistry and Physics/Astronomy; split ETHS M1012 between Ethnic Studies and History; split HTEC M1015 between Health Care Ancillaries and Nursing; split ASTR M1051 between Astronomy and Earth Science; split DIES M1029 between Diesel Mechanics and Automotive Technology and Electricity; split ENGR M1089 between Engineering and Plumbing; split HTEC M1072 between Health Care Ancillaries and Respiratory Technologies; split HLTH M1219 between Radiological Technology and Diagnostic Medical Technology; split AUTO M1304 between Automotive Technology and Construction Technology; split BIOL M1268 between Dental Technology and Health Care Ancillaries; split HLTH M1113 between Physical Therapy Assisting and Occupational Therapy Assisting; split AVIA M1045 between Aviation; split CHEM M1093 between Chemistry and Culinary Arts/Food Technology; split DANC M1174 between Dance and Stagecraft; split HEIT M1053 between Health Information Technology and Emergency Medical Technologies and Respiratory Technologies; split JOUR M1095 between Journalism and Multimedia; split IDST M9324 between Developmental Disabilities: Disabled Students Programs and Services and Music; split AUTO M1206 between Industrial Safety and Dental Technology; split CNSM M1087 between Air Conditioning, Refrigeration, Heating and Industrial Maintenance; split INDT M1014 between Industrial Technology and Heavy Duty Equipment Mechanics and Aeronautics and Diesel Mechanics and Agricultural Engineering and Automotive Technology; split AUTO M1260 between Auto Body Technology and Welding; split MANU M1048 between Manufacturing Technology and Diesel Mechanics; split STMF M1004 between Steamfitting and Welding and Automotive Technology; split PLMB M1034 between Plumbing and Welding; split WELD M1062 between Electromechanical Technology and Robotics; ruled SLNA M1070 to Media Production; kept COUN M1190 and also listed it as Addiction Paraprofessional Training; ruled ELEC M9031 to Interdisciplinary-Basic Skills: Noncredit; ruled AUTO M1291 to Motorcycle Repair; ruled AGRI M1022 to Recreation Administration; ruled CULN M1050 to Agricultural Production; ruled CULN M1069 to Nutritional Science/Dietetics; ruled BIOL M1221 to Agricultural Production; ruled COMM M9001 to Photography; ruled EDUC M1063 to Kinesiology.\nJob: Common courses that may be under the wrong common subject, what is still open.\nMetric: 11 courses to rule on: 11 to look at; acted on 119 more: PHSC M1003 Dec 22, 2026, ARCH M1009 Dec 22, 2026, EDUC M1054 Dec 22, 2026 and 116 more.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nNext need: Curate: needs action; Connect: waits on Curate.\nStart with: INTD M1034 Introduction to Textiles, under Interior Design: move to Fashion and Related Technologies (58); PUBS M1027 Spanish Translation of Specialty Areas, under Public Safety: move to Court Interpreting (58); PUBS M1037 Spanish Reading and Writing for Interpreters and Translators, under Public Safety: move to Court Interpreting (58).\nHolds: A ruling is saved for the next re-mint, which runs under the re-mint playbook. Nothing moves before it.\nTen courses per message, in the file's order. Lead each with your recommendation and its confidence, then the course titles and the local departments that teach them, never a TOP code. For a split, show the subjects side by side, so I can choose between one home subject that also lists the course under the other, and a true split. I answer with a subject, also list, split, keep or skip. Record each answer in kb/reference/misfile_rulings.json; it waits for the next re-mint and moves nothing itself.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
@@ -1268,115 +1400,8 @@
      "id": "fc69e60c-acc4-43ab-a643-bdcb91bc21f2"
     }
    ],
-   "state_hash": "3233cf8602d31b89d2361118efe979a801a01b9cede49ad60f175cd72c652881",
+   "state_hash": "c528ba513124b46dadeba2bdafb653633d54fa6d5c7b0b6f0022dfbf5933ce95",
    "live_overlay": "the rulings in kb/reference/misfile_rulings.json, and any newer Courses List ruling read live (kb_curation, field ccr_procedure_request, Range-paged): a ruled course leaves the count, and the job leaves the numbered list once every course is ruled"
-  },
-  {
-   "id": "foldretire",
-   "name": "M-IDs the C-ID pattern folds emptied",
-   "pillar": "Curate",
-   "wave": false,
-   "card": "courses",
-   "metric": "85 M-IDs with no member left, to retire",
-   "n": 85,
-   "list": "sam",
-   "list_n": 8,
-   "rank": {
-    "unit": null,
-    "n": 85,
-    "weight": 1,
-    "courses": 85,
-    "ready": 1,
-    "score": 85,
-    "pin": false
-   },
-   "order": {
-    "card": "courses",
-    "stage": 3,
-    "gate_job": false,
-    "gate_met": false,
-    "hopper": false,
-    "tier": "mission",
-    "stage_name": "Courses, ending in the remint"
-   },
-   "to": "#coci-lookup/courses",
-   "owner": "CPL curator",
-   "recheck": "2026-12-28",
-   "pillars": {
-    "Collect": "done",
-    "Curate": "needs action",
-    "Connect": "waits on Curate"
-   },
-   "next_need": "Curate: needs action; Connect: waits on Curate",
-   "needs_sam": {
-    "ruling": true,
-    "awaiting": true,
-    "why": "A person's curation: Per M-ID: retire it, or say why it stays. Each of its courses now sits in a C-ID group as pattern-folded, not C-ID approved."
-   },
-   "parked": [],
-   "sam_acted": [],
-   "prompt": "COBI, lightning round: job 8 of 12 (foldretire) on CPL Commons (Curate).\nJob: M-IDs the C-ID pattern folds emptied.\nMetric: 85 M-IDs with no member left, to retire.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/reference/cid_pattern_folds.json emptied_mids (kb/_build_cid_pattern_folds.py over unified_courses_members.js as of 2026-12-02 03:30): 808 courses folded from 302 M-IDs; kb/reference/foldretire_rulings.json, less each M-ID a person ruled on since (read live).\nStart with: AGAS M1090 Feeds and Feeding; AGPS M1029 Soil Science; AGPS M1115 Integrated Pest Managment.\nI can rule on: Per M-ID: retire it, or say why it stays. Each of its courses now sits in a C-ID group as pattern-folded, not C-ID approved.\nHolds: Nothing is deleted. A retirement goes through the re-mint playbook.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
-   "sweep_prompt": null,
-   "owner_bot": {
-    "area": "Courses",
-    "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
-   },
-   "assist_bots": [],
-   "state_hash": "9a6c9d229c0b1501a67f8591d015f658c135eae54957df73e84a02e3e68e1dbd",
-   "live_overlay": "the retire-or-keep rulings in kb/reference/foldretire_rulings.json, and any newer kb_curation field cid_pattern_fold_retire rows read live (Range-paged): a ruled M-ID leaves the count"
-  },
-  {
-   "id": "foldstale",
-   "name": "C-ID pattern folds not applied",
-   "pillar": "Curate",
-   "wave": false,
-   "card": "courses",
-   "metric": "66 folds whose course left its M-ID",
-   "n": 66,
-   "list": "sam",
-   "list_n": 9,
-   "rank": {
-    "unit": null,
-    "n": 66,
-    "weight": 1,
-    "courses": 66,
-    "ready": 1,
-    "score": 66,
-    "pin": false
-   },
-   "order": {
-    "card": "courses",
-    "stage": 3,
-    "gate_job": false,
-    "gate_met": false,
-    "hopper": false,
-    "tier": "mission",
-    "stage_name": "Courses, ending in the remint"
-   },
-   "to": "#coci-lookup/courses",
-   "owner": "COBI",
-   "recheck": "2026-12-28",
-   "pillars": {
-    "Collect": "done",
-    "Curate": "needs action",
-    "Connect": "waits on Curate"
-   },
-   "next_need": "Curate: needs action; Connect: waits on Curate",
-   "needs_sam": {
-    "ruling": false,
-    "why": null
-   },
-   "parked": [],
-   "sam_acted": [],
-   "prompt": "COBI, lightning round: job 9 of 12 (foldstale) on CPL Commons (Curate).\nJob: C-ID pattern folds not applied.\nMetric: 66 folds whose course left its M-ID.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/status/mid_readiness.json folds_not_applied (kb/_mid_outcomes_compare.py load_members over kb/reference/cid_pattern_folds.json).\nStart with: Citrus College COMM 5 (COMM M1043 to COMM 115): the course is no longer under COMM M1043; Los Angeles Pierce College ADDICST 10 (COUN M1013 to ADS 180 X): its M-ID COUN M1013 is not in the members file; West Los Angeles College ADDICST 10 (COUN M1013 to ADS 180 X): its M-ID COUN M1013 is not in the members file.\nI can rule on: Per fold: rebuild the fold list against today's members, or drop the fold.\nHolds: The course counts in whatever M-ID holds it now until the fold list is rebuilt.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
-   "sweep_prompt": "COBI Courses bot, sweep: job 9 of 12 on CPL Commons (Curate), C-ID pattern folds not applied.\nState hash: 51c6a9c694eb056ccaaa0b169a29a63abdae8969e51c531a67e9cf3e0ba42bf3. If kb/status/priority_items.json carries a different hash for job foldstale when you start, the job moved; read the new item first.\nMetric: 66 folds whose course left its M-ID.\nNext need: Curate: needs action; Connect: waits on Curate.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"foldstale\", \"state_hash\": \"51c6a9c694eb056ccaaa0b169a29a63abdae8969e51c531a67e9cf3e0ba42bf3\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
-   "owner_bot": {
-    "area": "Courses",
-    "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
-   },
-   "assist_bots": [],
-   "state_hash": "51c6a9c694eb056ccaaa0b169a29a63abdae8969e51c531a67e9cf3e0ba42bf3",
-   "live_overlay": null
   },
   {
    "id": "doubt",
@@ -3955,9 +3980,9 @@
     "confirm",
     "remint",
     "foldlook",
-    "misfile",
     "foldretire",
     "foldstale",
+    "misfile",
     "doubt"
    ],
    "pillars": {
