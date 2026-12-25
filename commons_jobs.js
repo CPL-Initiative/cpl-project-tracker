@@ -514,6 +514,12 @@
       start: reads[0] ? null : { to: [] }, n: open.reduce(function (t, o) { return t + o.n; }, 0),
       also: (call.local_titles || []).filter(function (t) { return plainKey(t[0]) !== plainKey(one.name); }), titles: call.titles || [] };
   }
+  /* What the Priority List says of them; scripts/build_priority_items.js asks. */
+  function codesFigures(F) {
+    var L = codesItems(F);
+    return { n: L.length, pairs: L.reduce(function (t, x) { return t + x.open.length; }, 0), courses: L.reduce(function (t, x) { return t + x.n; }, 0),
+      sure: L.filter(function (x) { return x.conf >= SURE; }).length, first: L[0] ? L[0].key + ": " + codesLine(L[0]) : "" };
+  }
   /* The confident first, in the bands the Subjects page counts in; in a band, the code with the most courses. */
   function codesBand(c) { return c >= SURE ? 3 : c >= 75 ? 2 : c >= 50 ? 1 : 0; }
   function codesOrder(a, b) { return codesBand(b.conf) - codesBand(a.conf) || b.n - a.n || (a.key < b.key ? -1 : 1); }
@@ -589,7 +595,7 @@
     note: "A save puts the subject on the credential.", start: nosubjStart, less: function (x, full) { return full[x.key] ? null : x; }, order: nosubjOrder,
     after: function (x, ans, res, name) { return "Saved: " + x.key + " is under " + name(ans.to[0]) + ". The Exhibits page shows it from now on."; } };
 
-  ROUNDS.codes = { items: codesItems, said: nosubjSaid, lacks: ROUNDS.nosubj.lacks, line: codesLine, facts: codesFacts, check: codesCheck, noun: "local code", hold: "_CCR_LIST::codes::",
+  ROUNDS.codes = { items: codesItems, figures: codesFigures, said: nosubjSaid, lacks: ROUNDS.nosubj.lacks, line: codesLine, facts: codesFacts, check: codesCheck, noun: "local code", hold: "_CCR_LIST::codes::",
     answers: [["move", "Give it a common subject"]], to: "Its common subject", two: "COBI’s picks differ from college to college. The one that covers the most courses is first.",
     note: "A save files this code at the colleges listed here. It changes no other college.", start: codesStart, less: codesLess, order: codesOrder,
     after: function (x, ans, res, name) { return "Saved: " + x.key + " is under " + name(ans.to[0]) + " at " + count(res.saved || x.open.length, "college", "colleges") + "." + (res.kept ? " " + count(res.kept, "college keeps", "colleges keep") + " a saved answer." : "") + " The daily update carries it."; } };

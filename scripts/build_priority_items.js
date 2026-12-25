@@ -172,6 +172,9 @@ async function loadPage(opts) {
 async function build(opts) {
   opts = opts || {};
   const { w, F, M } = await loadPage(opts);
+  const J = w.CPL_COMMONS_JOBS || require("../commons_jobs.js"), codeFiles = {};
+  J.JOBS.codes.files.forEach((f) => { codeFiles[f] = (opts.files && opts.files[f]) || JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8")); });
+  M.codes = J.rounds.codes.figures(codeFiles);
   const N = F.needsModel(M), raw = F.jobItems(M, N, M._opts || {});
   const botsFile = (opts.files && opts.files["kb/reference/cobi_area_bots.json"]) || JSON.parse(fs.readFileSync(path.join(ROOT, "kb/reference/cobi_area_bots.json"), "utf8"));
   const assists = (key) => (botsFile.bots || []).filter((b) => (b.assists || []).indexOf(key) >= 0).map((b) => ({ area: b.area, id: b.id }));
