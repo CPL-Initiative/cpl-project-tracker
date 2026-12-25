@@ -3530,7 +3530,11 @@ def main(argv=None) -> int:
             if course.get("page_code"):
                 # A renamed course's page, still open: its outcomes stay only when it prints the record's code after
                 # "Formerly" (S878n). Here and not in read_one, whose source the parser fingerprint covers.
-                confirm_renamed(row, (reader.page.evaluate(FULL_BODY_JS) or "") + "\n" + (reader.page.content() or ""))
+                try:
+                    seen = (reader.page.evaluate(FULL_BODY_JS) or "") + "\n" + (reader.page.content() or "")
+                except Exception:  # a page that moved on cannot confirm the line: the row files as none
+                    seen = ""
+                confirm_renamed(row, seen)
             if retry_alternates(reader, course, rows):
                 course = {**course, "report": rows[-1]["report"]}
             if needs_page_text(course["report"]) and "_text" not in row:
