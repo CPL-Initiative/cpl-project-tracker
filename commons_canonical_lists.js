@@ -2012,7 +2012,6 @@
       ".ccl{font-family:'Source Sans 3',var(--cmn-sans),sans-serif;color:var(--cmn-ink);background:linear-gradient(180deg,var(--cmn-surface) 0%,var(--cmn-page) 35%,var(--cmn-head-bg) 100%);border-radius:12px;padding:16px clamp(10px,2vw,24px) 24px;}",
       ".ccl h2,.ccl h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--seal-blue-text);}",
       ".ccl-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;border-bottom:1px solid var(--cmn-line);padding:0 0 10px;margin:0 0 12px;list-style:none;align-items:start;}",
-      ".ccl-tabs.ccl-even{grid-auto-rows:1fr;}",
       ".ccl-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin:0 0 10px;}",
       ".ccl-head h2{margin:0;}",
       ".ccl-head-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;}",
@@ -2520,25 +2519,70 @@
       el("span", { text: pc + "% " + p[2] }), el("i", { "aria-hidden": "true" }, [el("b", { style: "width:" + pc + "%" })])]);
   }
   /* A small arrow in place of the word Numbers on every card (Sam, 2026-12-24: "a more elegant way with a muted glyph"). */
-  function openBtn(key, open) {
-    var b = el("button", { type: "button", class: "ccl-open", "data-keys": key, "aria-expanded": open ? "true" : "false",
-      "aria-label": "Numbers for " + META[key].label, title: open ? "Hide numbers" : "Show numbers" });
-    b.addEventListener("click", function () { toggle(layout().open, key); keepLayout(); repaint('[data-keys="' + key + '"]'); });
+  function openBtn(key) {
+    var b = el("button", { type: "button", class: "ccl-open", "data-keys": key, "aria-expanded": "false",
+      "aria-label": "Numbers for " + META[key].label, title: "Show numbers" });
+    b.addEventListener("click", function () {
+      var L = layout(), row = cardRows().filter(function (r) { return r.some(function (li) { return listOf(li) === key; }); })[0] || [], names = row.map(listOf);
+      L.open = b.getAttribute("aria-expanded") === "true" ? L.open.filter(function (k) { return names.indexOf(k) < 0; }) : L.open.concat(key);
+      keepLayout(); settleRows(); b.focus();
+    });
     return b;
   }
+  function listOf(li) { return li.getAttribute("data-list"); }
+  /* The cards as they are drawn, row by row. Nothing measured yet (a hidden tab) makes each card its own row. */
+  function cardRows() {
+    var ul = state.host && state.host.querySelector(".ccl-tabs"), rows = [], at = null;
+    [].forEach.call(ul ? ul.children : [], function (li) {
+      if (!rows.length || !li.offsetWidth || li.offsetTop !== at) rows.push([]);
+      at = li.offsetTop;
+      rows[rows.length - 1].push(li);
+    });
+    return rows;
+  }
+  function showNumbers(li, on) {
+    var b = li.querySelector(".ccl-open"), body = li.querySelector(".ccl-keys");
+    if (on) li.setAttribute("data-open", "true"); else li.removeAttribute("data-open");
+    b.setAttribute("aria-expanded", on ? "true" : "false");
+    b.title = on ? "Hide numbers" : "Show numbers";
+    if (on && !body) li.appendChild(keyBody(listOf(li)));
+    if (!on && body) li.removeChild(body);
+  }
+  /* A card that opens makes its whole row tall, so a row opens and closes together and every card in it shows its numbers. Open rows
+     share one height and a row with nothing open stays short (Sam, 2026-12-24: "if one box is expanded and all others are as a result,
+     their details should be readable"). Only the cards a person opened are saved: which cards sit beside them depends on the width. */
+  function settleRows() {
+    var open = layout().open, rows = cardRows(), ul = rows.length && rows[0][0].parentNode;
+    if (!ul) return;
+    var on = rows.map(function (row) { return row.some(function (li) { return open.indexOf(listOf(li)) >= 0; }); });
+    rows.forEach(function (row, i) { row.forEach(function (li) { showNumbers(li, on[i]); }); });
+    ul.style.gridTemplateRows = rows[0][0].offsetWidth ? on.map(function (x) { return x ? "1fr" : "auto"; }).join(" ") : "";
+    var all = state.host.querySelector("#ccl-keys-all");
+    if (all) all.textContent = on.every(Boolean) ? "Hide numbers" : "Show numbers";
+  }
+  /* The width decides which cards share a row, so a new width settles them again (the window, or a panel beside the page). */
+  var rowWatch = null;
+  function watchRows() {
+    var ul = state.host && state.host.querySelector(".ccl-tabs"), was = ul && ul.offsetWidth;
+    if (rowWatch) rowWatch.disconnect();
+    if (!ul || typeof window.ResizeObserver !== "function") return;
+    rowWatch = new window.ResizeObserver(function () {
+      if (ul.offsetWidth === was) return;
+      was = ul.offsetWidth;
+      window.requestAnimationFrame(settleRows);
+    });
+    rowWatch.observe(ul);
+  }
   function listCards(tab) {
-    var L = layout(), openN = shownLists().filter(function (k) { return L.open.indexOf(k) >= 0; }).length;
-    /* Expanded cards share one height (Sam, 2026-12-24): one row's do by stretching, two rows' by equal rows. */
-    var ul = el("ul", { class: "ccl-tabs" + (openN > 1 ? " ccl-even" : ""), "aria-label": "Canonical lists" });
+    /* Every card is drawn closed; settleRows opens them once the page has a width. */
+    var ul = el("ul", { class: "ccl-tabs", "aria-label": "Canonical lists" });
     shownLists().forEach(function (key) {
-      var on = key === cardOf(tab), open = L.open.indexOf(key) >= 0;
+      var on = key === cardOf(tab);
       var b = el("button", { type: "button", class: "ccl-tab", id: "ccl-tab-" + key, "aria-current": on ? "true" : null, "aria-controls": "ccl-panel" });
       b.appendChild(el("span", { text: META[key].label }));
       b.appendChild(el("span", { class: "ccl-pill", text: tabCount(key) }));
       b.addEventListener("click", function () { openList(key); });
-      var li = el("li", { class: "ccl-lc", "data-list": key, "data-open": open ? "true" : null, tabindex: "-1" }, [b,
-        progressLine(key), openBtn(key, open),
-        open ? keyBody(key) : null]);
+      var li = el("li", { class: "ccl-lc", "data-list": key, tabindex: "-1" }, [b, progressLine(key), openBtn(key)]);
       /* The whole card selects its list; its title, arrow and numbers keep their own press. tabindex -1 lets a mouse press
          land on the card, so the title's keyboard ring stays off after it; the Tab key still goes to the title. */
       li.addEventListener("click", function (e) { if (!e.target.closest("a,button")) openList(key); });
@@ -2552,17 +2596,18 @@
     if (!host || !host.querySelectorAll) return;
     function swap(old, now) { if (old && old.textContent !== now.textContent && !old.contains(document.activeElement)) old.parentNode.replaceChild(now, old); }
     shownLists().forEach(function (k) { swap(host.querySelector('[data-prog="' + k + '"]'), progressLine(k)); });
-    layout().open.forEach(function (k) { swap(host.querySelector("#ccl-keys-" + k), keyBody(k)); });
+    shownLists().forEach(function (k) { var old = host.querySelector("#ccl-keys-" + k); if (old) swap(old, keyBody(k)); });
     if (state.desk === "assist") swap(host.querySelector("#ccl-ai"), assistDesk());
   }
   function deskHead(tab) {
-    var L = layout(), all = shownLists().every(function (k) { return L.open.indexOf(k) >= 0; });
+    var L = layout();
     var ai = el("button", { type: "button", class: "ccl-assist", id: "ccl-ai-open", "aria-expanded": state.desk === "assist" ? "true" : "false", text: "AI Assist" });
     ai.addEventListener("click", function () { openAssist(cardOf(state.tab)); });   /* it starts on the open card; "Look at" widens it */
     return el("div", { class: "ccl-head" }, [el("div", {}, [el("h2", { id: "ccl-h", text: "Canonical lists" }),
       el("p", { class: "ccl-intro", text: "The shared names behind credit for prior learning." })]), el("span", { class: "ccl-head-acts" }, [
-      wordBtn(all ? "Hide numbers" : "Show numbers", function () {
-        L.open = all ? [] : TABS.slice(); keepLayout(); repaint("#ccl-keys-all");
+      wordBtn("Show numbers", function () {
+        L.open = [].every.call(state.host.querySelectorAll(".ccl-lc"), function (li) { return li.hasAttribute("data-open"); }) ? [] : TABS.slice();
+        keepLayout(); settleRows();
       }, { id: "ccl-keys-all" }),
       wordBtn("Arrange lists", function () { state.desk = "arrange"; state.deskSaid = ""; repaint("#ccl-desk-h"); }, { id: "ccl-arrange", "aria-expanded": state.desk === "arrange" ? "true" : "false" }), ai]),
       L.hidden.length ? el("p", { class: "ccl-hid" }, [fmt(L.hidden.length) + (L.hidden.length === 1 ? " list hidden: " : " lists hidden: ") + L.hidden.map(function (k) { return META[k].label; }).join(", ") + ". ",
@@ -2762,7 +2807,8 @@
     if (b) b.focus();
   }
 
-  function paint() {
+  function paint() { draw(); settleRows(); watchRows(); }
+  function draw() {
     var host = state.host;
     if (!host) return;
     ensureCss();

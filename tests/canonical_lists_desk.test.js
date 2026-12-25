@@ -9,7 +9,8 @@
 //       the list and in the prompt; it follows the list opened; a failed read says so;
 //   (R) a move, a hide and the open key numbers last across a visit; an address opens a hidden list; the last list shown
 //       cannot be hidden; a damaged arrangement reads as none;
-//   (S) one sidebar at a time: a row's Details or Curate take the panel's place.
+//   (S) one sidebar at a time: a row's Details or Curate take the panel's place;
+//   (B) a card that opens opens its whole row, so no card stands tall and empty; the rest of the page stays short.
 // Run from repo root: node tests/canonical_lists_desk.test.js
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -134,8 +135,30 @@ async function settle() { for (let i = 0; i < 40; i++) await new Promise((r) => 
   const box = (k) => w.$('.ccl-lc[data-list="' + k + '"]');
   w.click('[data-keys="exhibits"]');
   check("(B) the key numbers sit inside the card's own box, and only an open card stretches", box("exhibits").contains(w.$("#ccl-keys-exhibits")) && box("exhibits").hasAttribute("data-open") && !box("courses").hasAttribute("data-open") && !w.$(".ccl-even"));
-  w.click('[data-keys="ppm"]');
-  check("(B) two open cards share one height", !!w.$(".ccl-tabs.ccl-even"));
+  /* A card that opens makes its row tall, so the row opens with it (Sam, 2026-12-24: "if one box is expanded and all others are as a
+     result, their details should be readable"). jsdom draws nothing, so the widths are stood in: n cards to a row. */
+  let across = 5, watched = null;
+  const rows = mount({}, FIX), P = rows.w.HTMLElement.prototype, isCard = (e) => e.classList.contains("ccl-lc");
+  Object.defineProperty(P, "offsetWidth", { configurable: true, get() { return isCard(this) ? 200 : this.classList.contains("ccl-tabs") ? 200 * across : 0; } });
+  Object.defineProperty(P, "offsetTop", { configurable: true, get() { return isCard(this) ? 100 * Math.floor([].indexOf.call(this.parentNode.children, this) / across) : 0; } });
+  rows.w.requestAnimationFrame = (f) => f();
+  rows.w.ResizeObserver = function (f) { this.observe = () => { watched = f; }; this.disconnect = () => { watched = null; }; };
+  await rows.go("subjects");
+  const opened = () => rows.$$(".ccl-lc").filter((l) => l.hasAttribute("data-open")).map((l) => l.getAttribute("data-list")).join();
+  const savedOpen = () => (JSON.parse(rows.store[KEY] || "{}").open || []).join(), heights = () => rows.$(".ccl-tabs").style.gridTemplateRows;
+  const FIRST = "programs,subjects,courses,exhibits,crs";
+  rows.click('[data-keys="exhibits"]');
+  check("(B) one card opens its whole row, each card with its numbers, and no other row", opened() === FIRST && FIRST.split(",").every((k) => rows.$("#ccl-keys-" + k + " .ccl-kn") && rows.$('[data-keys="' + k + '"]').getAttribute("aria-expanded") === "true") && !rows.$("#ccl-keys-credentials"), opened());
+  check("(B) a row with nothing open stays short, and only the pressed card is saved", heights() === "1fr auto auto" && savedOpen() === "exhibits", [heights(), savedOpen()]);
+  rows.click('[data-keys="ppm"]');
+  check("(B) open rows share one height, and the closed row between them stays short", heights() === "1fr auto 1fr" && savedOpen() === "exhibits,ppm", heights());
+  across = 2; watched();
+  check("(B) at a narrower width the pressed cards open their new rows alone", opened() === "courses,exhibits,skills,ppm", opened());
+  across = 5; watched();
+  rows.click('[data-keys="courses"]');
+  check("(B) any arrow in an open row closes that row and leaves the other", opened() === "skills,ppm,agency_issuers,training_agencies,connections" && savedOpen() === "ppm", [opened(), savedOpen()]);
+  rows.click('[data-keys="programs"]'); rows.click('[data-keys="credentials"]');
+  check("(B) with every row open the page says Hide numbers, and it closes them all", txt(rows.$("#ccl-keys-all")) === "Hide numbers" && (rows.click("#ccl-keys-all"), opened() === "" && savedOpen() === "" && txt(rows.$("#ccl-keys-all")) === "Show numbers"));
   check("(B) every column of the bottom table has a handle", w.$$(".ccl-sum thead th").length === 4 && w.$$(".ccl-sum thead th").every((h) => !!h.querySelector(".ccl-grip")));
   const D = w.$("#ccl-panel").ownerDocument, W = D.defaultView;
   const ev = (t, n, x) => t.dispatchEvent(new W.MouseEvent(n, { bubbles: true, cancelable: true, clientX: x }));
