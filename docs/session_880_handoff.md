@@ -12,11 +12,14 @@ You are Sky 880. Sky 879 is still working when this is written (22:35Z). It is a
 count. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`
 and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (22:27Z, real clock; newer than the checkpoint's copy)
+## The live notes (22:28Z, real clock; newer than the checkpoint's copy)
 - **[#5494](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5494) OPEN, step 7, third part: the round for 414 local subject codes.** Branch `claude/cc-subject-codes-round`, head `32189edbdd24f7dccc9a765d05d210c30d279141`, ready, labeled `cobix-review`, subscribed. **Left:** its Ready line once `test` passes on that head
   (text ready in `cc1/ready5494.md`); act on COBIx's verdict; never push once cleared. Its five decisions to check are in its body (`cc1/pr7c.md`).
 - **[#5495](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5495) OPEN, the checkpoint** (branch `claude/s879-checkpoint-2`), low risk: it merges on `test` green, no Ready line. Two memory rows filed: `r-ai-assist-opens-the-owning-bot-sam-2026-12-25`, `d-local-code-round-by-code-and-printed-name-s879`. Vault note left for the close.
 - **Then step 8,** planned first: read brief items 1, 15, 17, 26, 28, 32 and the plan's step 8 row; list what the front page's Priority List sidebar does and check each against AI Assist; then make `#commons` serve the one view, with `#commons/bar/<tab>` in `commons_addresses.js`. Branch from `main` once #5494 merges (same files).
+  **Found for step 8:** `arrive()` in `commons.js` (~line 895) picks the view: `LISTS.on` for `#commons/lists`, `FRONT.on` for everything left (`#commons`, `/bar/<tab>`, `/course/<id>`, `/card`, `/jobs`). The Collect bar is `commons_front.js` ~4976 to 5300 (`BAR_TABS`, `barParse`, `CBAR`) and reads the front page's own model
+  `M`, so CC needs a way to open the bar alone: draft, `CPL_COMMONS_FRONT` gets an entry that loads `M` and draws only the bar over CC (nothing else of the front page), asked for only when an address or a link names `#commons/bar/...`. `viewAddress` (`commons.js` ~729) must then report the bar's address over CC. Still to read: the front's
+  boot (~5600 to 5800), `#commons/course/<id>`, and which other tabs embed the front page.
 - Every node test needs `NODE_PATH=/tmp/claude-0/s/846507693353/scratchpad/jsd/node_modules` set in the same command. The seventeenth compact's line is on #3358 (22:13Z); the eighteenth owes one.
 
 ## Sam's words
