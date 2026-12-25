@@ -12,14 +12,15 @@ You are Sky 880. Sky 879 is still working when this is written (22:35Z). It is a
 count. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`
 and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (22:28Z, real clock; newer than the checkpoint's copy)
+## The live notes (22:37Z, real clock; newer than the checkpoint's copy)
 - **[#5494](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5494) OPEN, step 7, third part: the round for 414 local subject codes.** Branch `claude/cc-subject-codes-round`, head `32189edbdd24f7dccc9a765d05d210c30d279141`, ready, labeled `cobix-review`, subscribed. **Left:** its Ready line once `test` passes on that head
-  (text ready in `cc1/ready5494.md`); act on COBIx's verdict; never push once cleared. Its five decisions to check are in its body (`cc1/pr7c.md`).
-- **[#5495](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5495) OPEN, the checkpoint** (branch `claude/s879-checkpoint-2`), low risk: it merges on `test` green, no Ready line. Two memory rows filed: `r-ai-assist-opens-the-owning-bot-sam-2026-12-25`, `d-local-code-round-by-code-and-printed-name-s879`. Vault note left for the close.
+  (a background task runs `cc1/post_ready.sh 5494 <head> cc1/ready5494.md` since 22:38Z and posts it; check that it did); act on COBIx's verdict; never push once cleared. Its five decisions to check are in its body (`cc1/pr7c.md`).
+- **#5495, the checkpoint, merged 22:33Z.** COBIx's one option (the save tool's names, below) is in this copy. Two memory rows filed: `r-ai-assist-opens-the-owning-bot-sam-2026-12-25`, `d-local-code-round-by-code-and-printed-name-s879`. The vault note is left for the close.
 - **Then step 8,** planned first: read brief items 1, 15, 17, 26, 28, 32 and the plan's step 8 row; list what the front page's Priority List sidebar does and check each against AI Assist; then make `#commons` serve the one view, with `#commons/bar/<tab>` in `commons_addresses.js`. Branch from `main` once #5494 merges (same files).
   **Found for step 8:** `arrive()` in `commons.js` (~line 895) picks the view: `LISTS.on` for `#commons/lists`, `FRONT.on` for everything left (`#commons`, `/bar/<tab>`, `/course/<id>`, `/card`, `/jobs`). The Collect bar is `commons_front.js` ~4976 to 5300 (`BAR_TABS`, `barParse`, `CBAR`) and reads the front page's own model
-  `M`, so CC needs a way to open the bar alone: draft, `CPL_COMMONS_FRONT` gets an entry that loads `M` and draws only the bar over CC (nothing else of the front page), asked for only when an address or a link names `#commons/bar/...`. `viewAddress` (`commons.js` ~729) must then report the bar's address over CC. Still to read: the front's
-  boot (~5600 to 5800), `#commons/course/<id>`, and which other tabs embed the front page.
+  `M`, so CC needs a way to open the bar alone: draft, `CPL_COMMONS_FRONT` gets an entry that loads `M` and draws only the bar over CC (nothing else of the front page), asked for only when an address or a link names `#commons/bar/...`. `viewAddress` (`commons.js` ~729) must then report the bar's address over CC. The bar opens inside
+  `boot(root, C, opts)` (5683; `opts.bar` at 5749) through `openBar(tab, o)` (5399), and `barArrive` (5456) takes a later address. Still to read: the rest of the
+  boot, `#commons/course/<id>`, and which other tabs embed the front page.
 - Every node test needs `NODE_PATH=/tmp/claude-0/s/846507693353/scratchpad/jsd/node_modules` set in the same command. The seventeenth compact's line is on #3358 (22:13Z); the eighteenth owes one.
 
 ## Sam's words
@@ -65,7 +66,7 @@ and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, a
 
 ## Patterns and safety
 - `cpl_memory_log.action` takes only create, update, verify, stale, supersede or delete. Another word rolls back the memory row with it.
-- **A save on a shared row** goes through `CPL_COMMONS_SAVE`: `add` only adds, `fill` replaces a row only while it is the row the page read, and `take` undoes both.
+- **A save on a shared row** goes through `CPL_COMMONS_SAVE`: `add` only adds, `swap` replaces a row only while it is the row the page read, `fill` does whichever each row needs (both arrive with #5494), and `take` undoes them.
 - For one JS test, install jsdom 29.1.1 in the scratchpad and set `NODE_PATH`; there is no lock file, so `npm ci` fails.
 - A new `tests/*_test.py` needs its own step in `.github/workflows/js-tests.yml`. `python3 tests/every_test_runs_test.py` says so before a push. Editing that file puts the pull request in full mode, about 20 minutes.
 - Sam's rows win. Live writes need a named ruling and Sam's go. The private vault's contents never go in this public repository.
