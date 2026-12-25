@@ -284,7 +284,7 @@ try:
     x3, y3 = run_hook(home, calm(2), "F")
     check("(5x) no list before a compact", x0 == 0)
     check("(5x2) one after the first, naming the rules, the notes, COBIx and Sam",
-          x1 == 2 and all(w in y1 for w in ("CLAUDE.md", "handoff.md", "sam_rulings", "COBIx", "Tell Sam")), y1)
+          x1 == 2 and all(w in y1 for w in ("CLAUDE.md", "shared-memory.md", "handoff.md", "sam_rulings", "COBIx", "Tell Sam")), y1)
     check("(5x3) said once, then quiet", x2 == 0)
     check("(5x4) and again after the next compact", x3 == 2 and "just compacted" in y3)
 
