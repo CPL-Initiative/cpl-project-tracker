@@ -1,0 +1,16 @@
+{
+ "what": "Two cpl_memory rows from Sky 877: the decision to hold ten C-ID claims (#5431) and the finding that 72 courses sit under a COCI claim while the ASCCC approves another C-ID. Insert-only, each with its create row in cpl_memory_log.",
+ "written_at": "2026-12-25",
+ "actor": "Sky 877",
+ "row_count": 2,
+ "slugs": [
+  "d-ten-cid-claims-held-s877-2026-12-25",
+  "f-72-courses-sit-under-claim-not-approval-s877-2026-12-25"
+ ],
+ "ids": [
+  "65d6d81e-239c-4a39-b6de-0f4a9c845c75",
+  "932ba5b0-53db-4d8c-b4ec-9e56210a7916"
+ ],
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('d-ten-cid-claims-held-s877-2026-12-25', 'f-72-courses-sit-under-claim-not-approval-s877-2026-12-25')); delete from public.cpl_memory where slug in ('d-ten-cid-claims-held-s877-2026-12-25', 'f-72-courses-sit-under-claim-not-approval-s877-2026-12-25');",
+ "live_select": "the call returned both ids, summaries of 364 and 342 characters, status proposed, and 2 log rows"
+}

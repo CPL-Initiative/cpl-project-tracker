@@ -1,0 +1,14 @@
+{
+ "what": "One cpl_memory row from Sky 877's short notes: Sam's approval of the weekly friction loop, relayed by COBIx in the request Sam sent. Insert-only, with its create row in cpl_memory_log.",
+ "written_at": "2026-12-25",
+ "actor": "Sky 877",
+ "row_count": 1,
+ "slugs": [
+  "r-weekly-friction-loop-sam-2026-12-24"
+ ],
+ "ids": [
+  "d08b9967-f390-471a-b98f-1e68c87d3b74"
+ ],
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('r-weekly-friction-loop-sam-2026-12-24')); delete from public.cpl_memory where slug in ('r-weekly-friction-loop-sam-2026-12-24');",
+ "live_select": "the call returned the id and slug above, status proposed, with one create row in the log"
+}

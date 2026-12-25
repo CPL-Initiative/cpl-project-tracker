@@ -1,7 +1,7 @@
 ---
 title: Local course ↔ credit-recommendation alignment — workstream lessons
 created: 2026-08-13
-updated: 2026-08-13
+updated: 2026-12-25
 tags: [lessons, sierra, alignment, articulation, coci, adoption, welding, faculty]
 kb-status: internal
 obsidian-folder: cpl-project-tracker
@@ -432,3 +432,40 @@ The 7% is the tell: this is a **curation** problem, not string-cleaning —
 exactly the CER's situation with freehand credential titles. Recorded as
 `cpl_memory` `common-cr-reference-is-multi-factor-not-cid-keyed`, verified,
 attributed to Sam, with his factor list held as *illustrative, not exhaustive*.
+
+## 2026-12-25 — Sky 877: one college's C-ID claim carries every course with the same title
+
+A college can enter any C-ID on its course. `kb/_audit_cid_claims.py` lists the claims that the ASCCC's approved list does not hold and
+the course's own content contradicts. #5431 set ten aside, #5435 moved 34 more, and #5444 read the groups that had followed a claim.
+
+### (a) What we learned
+
+- **A claim is one college's, and its reach is the whole title.** `kb/promotions.json` carries every same-titled course along (Sam's
+  single-college rule, which stands). On this date 4,471 courses in 1,174 groups sat somewhere on that basis alone. Setting one claim
+  aside without reading its group leaves the followers behind: twelve *Creative Writing II* courses stayed under ENGL 100 that way.
+- **Test a signal on the rows you know, then let it choose what to read.** On 20,730 approved courses, their own college left out, the
+  content signal ranks the right C-ID first 85.2% of the time and in the first three 98.3%. That is good enough to pick a reading
+  list and too weak to decide a course.
+- **The content signal alone misses four in ten.** Of 184 groups read, content named 105, the colleges' own approved courses named 58 (22 by
+  both), 28 had no approved course to compare, and 15 were picked by eye.
+- **A credit record on a common course with no courses in it is a sign.** Ventura's credit by exam for *Guitar I* to *IV* pointed at the
+  right common courses all along; the courses had been carried off to private lessons.
+- **A source change ships with its committed build.** #5435 moved one credit record and left `prototype/ccr_cpl.json` as it was. The short
+  set of checks passed, and `main` was red until #5441 (friction issue #5445). `kb/_build_ccr_universe.py` is not the repair: it lays
+  the whole map out again.
+
+### (b) State
+
+77 titles (474 courses) are set aside in `kb/promotions.json`, 105 groups were read and left, and each decision and its reason is in
+`kb/reference/cid_group_followers_read.json`. `kb/_audit_group_followers.py` lists any group that nobody has read. No credit record sat on
+these courses; one could-adopt list lost Fullerton and Grossmont.
+
+### (c) Next, and what waits
+
+Nine common courses are keyed by two C-IDs in one cell (30 courses). PHS 100 to 103 (63 courses) sit beside PH 100 to 103. `F M1002`
+*Pre-Columbian Art* has a one-letter subject code. Courses 115 to 130 of the merge list wait on Sam.
+
+### (d) Next concrete step
+
+After #5444 merges and a daily build runs, read back MUSI M1344 *Guitar I* with its 20 colleges, and ARTS M1494, HIST M1041 and
+ENGL M1039 as common courses of their own.

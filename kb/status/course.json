@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 865,
-  "moniker": "Sky 865",
+  "session": 877,
+  "moniker": "Sky 877",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_866_handoff.md",
+  "handoff": "docs/session_878_handoff.md",
   "calls": [
     {
       "title": "Confirm Kinesiology's 627 where the descriptions and TOP both agree?",
@@ -103,13 +103,25 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-23T00:15:16Z",
+  "written_at": "2026-12-25T03:55:27Z",
   "project": "course",
   "next_step": {
-    "title": "Rule on the rest of the misfiled-course splits",
-    "text": "74 of the 130 held misfiled courses are ruled. Next, offer items 75 to 91, the remaining splits, five at a time, each with every college's course, the subject it belongs in and the part that keeps the number; then the 39 courses to look at, then the re-mint of every ruled course."
+    "title": "Read the moved courses back",
+    "text": "After the next daily build, confirm that the moved courses sit in their new homes and that 77 titles, 474 courses, are common courses of their own again."
   },
   "changes": [
+    {
+      "at": "2026-12-25T03:39Z",
+      "text": "77 course titles, 474 courses, leave a C-ID they do not match (pull request 5444, open)."
+    },
+    {
+      "at": "2026-12-25T02:47Z",
+      "text": "34 more courses moved to the C-ID the state list approves, and twelve Creative Writing II courses came back to their own common course (pull request 5435)."
+    },
+    {
+      "at": "2026-12-25T02:28Z",
+      "text": "Ten courses left a C-ID the state list does not approve for them, and one lost course came back (pull request 5431)."
+    },
     {
       "at": "2026-12-23T00:07:48Z",
       "text": "Session 865 recorded the rulings on misfiled-course splits 70 to 74 (pull request 5319). Item 73, Cuesta ATCH 147 and CTCH 247, is recorded on the proposed default and is open to revision."
