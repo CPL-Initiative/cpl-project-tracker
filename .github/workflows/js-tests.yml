@@ -617,6 +617,11 @@ jobs:
       - name: Commons hand-over note against Postgres (a fifth kind, guarded in the database)
         if: matrix.shard == 1
         run: python3 tests/commons_handover_note_sql_proof.py
+      # The noncredit category table (Sam, Sheet 169, 2026-11-07: "table"): each of the picker's ten categories saves and no
+      # other, only a reviewer's sign-in writes, the sign-in names the row, a change files what it replaced, and nobody deletes.
+      - name: Noncredit category table against Postgres (ten categories, reviewer-only, history kept)
+        if: matrix.shard == 1
+        run: python3 tests/nc_cip_category_sql_proof.py
       # The S693 answer-as-filed write (a guarded UPDATE of 11 rows a person entered): it answers only the rows it
       # names, only while each still stands as it was read, the receipt's result holds what each replaced, and the
       # rollback puts it back.

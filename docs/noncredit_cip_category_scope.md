@@ -204,8 +204,8 @@ Per row:
 
 6. ~~Where does a confirmed category persist?~~ **Answered (Sam, Open Asks Sheet 169 card 2,
    2026-11-07 20:57Z: *"table"*).** A gated Supabase table with who and when; design in §8.
-7. Does this become its own worklist view, or stay inline on the Programs list behind the existing
-   Award-type picker?
+7. ~~Does this become its own worklist view, or stay inline on the Programs list behind the existing
+   Award-type picker?~~ **Inline, with its own filter** (decided 2026-12-25, Sam's to revise).
 
 ---
 
@@ -217,7 +217,7 @@ Per row:
    check that caught the shift; it must run on every rebuild, not once).
 2. **The rung classifier + a receipt**, so the 997 / 76 / 1,796 / 247 / 71 split is reproducible and
    moves visibly as colleges work it.
-3. **The picker**, per §5.
+3. **The picker**, per §5. Built 2026-12-25: `nc_cip_picker.js`, inline on the Programs list (question 7).
 4. **The secondary CIP + the CTE line**, once Q4/Q5 land.
 5. **The 17-program "your TOP offers no noncredit CIP" list** — the one place a TOP conversation is
    warranted, small enough to work by hand.
@@ -228,8 +228,8 @@ Phases 1–3 need nothing further from Jenni beyond Q1. Phases 4–5 wait.
 
 ## 8. Where a confirmed category is saved
 
-Sam chose the table on 2026-11-07 (Open Asks Sheet 169 card 2). The migration is committed and
-**held** until build phase 3, the picker, gives the table its first writer:
+Sam chose the table on 2026-11-07 (Open Asks Sheet 169 card 2). The migration waited
+for build phase 3, the picker, and applies with it (2026-12-25):
 [`kb/migrations/2026-11-07_nc_cip_category_decisions.sql`](../kb/migrations/2026-11-07_nc_cip_category_decisions.sql),
 rollback beside it. Governance row **DR-33** (`kb/governance_register.json`), mapped in
 `kb/governance_surface_map.json`.
