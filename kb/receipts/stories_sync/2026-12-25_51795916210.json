@@ -1,0 +1,71 @@
+{
+ "at": "2026-12-25T13:58:30Z",
+ "run_id": "51795916210",
+ "rows": 42,
+ "by_status": {
+  "Published": 37,
+  "Draft": 5
+ },
+ "before": 38,
+ "after": 38,
+ "changes": [
+  {
+   "k": "valencia",
+   "action": "updated",
+   "fields": [
+    "crops",
+    "focus",
+    "frame"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "corey",
+   "action": "updated",
+   "fields": [
+    "crops",
+    "focus",
+    "frame"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "connor",
+   "action": "updated",
+   "fields": [
+    "crops",
+    "focus",
+    "frame"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "jason",
+   "action": "updated",
+   "fields": [
+    "crops",
+    "focus",
+    "frame"
+   ],
+   "photo": {
+    "from": "photo_path",
+    "path": "stories/jason-1798206938980.jpg",
+    "framing": {},
+    "result": "written"
+   },
+   "logo": null,
+   "not_published": "Draft"
+  }
+ ],
+ "updated_not_published": [
+  {
+   "k": "jason",
+   "status": "Draft"
+  }
+ ],
+ "kept_blank_not_published": [],
+ "undo": "git revert the commit that carries this receipt"
+}

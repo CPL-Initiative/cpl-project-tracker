@@ -13,7 +13,44 @@
   "fullName": "Valencia P.",
   "cta": true,
   "logo": "logos/chaffey-college.png",
-  "photoFrom": "stories/valencia-1797352377092.png"
+  "photoFrom": "stories/valencia-1797352377092.png",
+  "frame": {
+   "x": 54,
+   "y": 17,
+   "py": 17,
+   "z": 120,
+   "fit": true
+  },
+  "crops": {
+   "hero_desktop": {
+    "x": 0.0863,
+    "y": 0.0,
+    "w": 0.8333,
+    "h": 0.4032
+   },
+   "story_desktop": {
+    "x": 0.1681,
+    "y": 0.0,
+    "w": 0.6477,
+    "h": 0.5397
+   },
+   "fact_card": {
+    "x": 0.0833,
+    "y": 0.0,
+    "w": 0.8333,
+    "h": 0.4688
+   },
+   "website_card": {
+    "x": 0.15,
+    "y": 0.0611,
+    "w": 0.8333,
+    "h": 0.2083
+   }
+  },
+  "focus": {
+   "x": 0.54,
+   "y": 0.17
+  }
  },
  {
   "k": "johnn",
@@ -219,7 +256,32 @@
   "quote": "CPL helped me get credit for the things I already learned, so I can focus on the things I need to learn in the classroom.",
   "src": "web + deck s22",
   "fullName": "Corey A.",
-  "logo": "logos/san-diego-miramar-college.png"
+  "logo": "logos/san-diego-miramar-college.png",
+  "frame": {
+   "x": 59,
+   "y": 49,
+   "py": 49,
+   "z": 100,
+   "fit": false
+  },
+  "crops": {
+   "hero_desktop": {
+    "x": 0.0,
+    "y": 0.2871,
+    "w": 1.0,
+    "h": 0.5161
+   },
+   "website_card": {
+    "x": 0.0,
+    "y": 0.3926,
+    "w": 1.0,
+    "h": 0.2667
+   }
+  },
+  "focus": {
+   "x": 0.59,
+   "y": 0.49
+  }
  },
  {
   "k": "april",
@@ -371,7 +433,32 @@
   "quote": "",
   "src": "web + deck s47",
   "fullName": "Connor B.",
-  "logo": "logos/cabrillo-college.png"
+  "logo": "logos/cabrillo-college.png",
+  "frame": {
+   "x": 60,
+   "y": 65,
+   "py": 65,
+   "z": 100,
+   "fit": false
+  },
+  "crops": {
+   "story_desktop": {
+    "x": 0.0,
+    "y": 0.1111,
+    "w": 1.0,
+    "h": 0.8889
+   },
+   "website_card": {
+    "x": 0.0,
+    "y": 0.5128,
+    "w": 1.0,
+    "h": 0.2667
+   }
+  },
+  "focus": {
+   "x": 0.6,
+   "y": 0.65
+  }
  },
  {
   "k": "david",
@@ -549,7 +636,27 @@
   "quote": "",
   "src": "web + deck s21",
   "fullName": "Jason E.",
-  "logo": "logos/san-diego-miramar-college.png"
+  "logo": "logos/san-diego-miramar-college.png",
+  "frame": {
+   "x": 39,
+   "y": 32,
+   "py": 32,
+   "z": 100,
+   "fit": false
+  },
+  "crops": {
+   "hero_desktop": {
+    "x": 0.0,
+    "y": 0.1056,
+    "w": 1.0,
+    "h": 0.4839
+   }
+  },
+  "focus": {
+   "x": 0.39,
+   "y": 0.32
+  },
+  "photoFrom": "stories/jason-1798206938980.jpg"
  },
  {
   "k": "juan",
