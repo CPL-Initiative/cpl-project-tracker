@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 103,
  "with_closed_list": 97,
- "started": "2026-12-09T06:35:54Z",
+ "started": "2026-12-25T06:17:46Z",
  "elumen": {
   "catalog": "26-27",
   "read": "publish/content",
@@ -19,45 +19,43 @@
   "walk_menus": 3,
   "walk_programs": 112,
   "walk_stopped_at_cap": false,
-  "program_pages_listed": 119,
+  "pinned_pages": 6,
+  "program_pages_listed": 125,
   "listing_failed": 0,
-  "program_pages": 119
+  "program_pages": 125
  },
- "pages_read": 119,
- "pages_listed": 119,
- "pages_answered": 119,
+ "pages_read": 125,
+ "pages_listed": 125,
+ "pages_answered": 125,
  "listing_failed": 0,
+ "pages_unanswered": 0,
+ "pages_unanswered_by_status": {},
+ "pages_unanswered_list": [],
  "banner_h1": null,
  "site_pins": {
   "36611": {
    "url": "https://lmc.elumenapp.com/catalog/26-27/program/foundational-grammar-for-general-communication-certificate-of-competency-fall-2022",
-   "bound": false,
-   "why": "the pinned page was not read"
+   "bound": true
   },
   "36616": {
    "url": "https://lmc.elumenapp.com/catalog/26-27/program/essential-pronunciation-conversation-certificate-of-competency-summer-2022",
-   "bound": false,
-   "why": "the pinned page was not read"
+   "bound": true
   },
   "38619": {
    "url": "https://lmc.elumenapp.com/catalog/26-27/program/fundamental-writing-skills-certificate-of-competency-fall-2022",
-   "bound": false,
-   "why": "the pinned page was not read"
+   "bound": true
   },
   "39636": {
    "url": "https://lmc.elumenapp.com/catalog/26-27/program/intermediate-english-for-college-career-success-certificate-of-competency-fall-2022",
-   "bound": false,
-   "why": "the pinned page was not read"
+   "bound": true
   },
   "39637": {
    "url": "https://lmc.elumenapp.com/catalog/26-27/program/advanced-english-for-academic-professional-development-certificate-of-competency-fall-2022",
-   "bound": false,
-   "why": "the pinned page was not read"
+   "bound": true
   },
   "42909": {
    "url": "https://lmc.elumenapp.com/catalog/26-27/program/college-of-esl-success-certificate-of-competency-fall-2023",
-   "bound": false,
-   "why": "the pinned page was not read"
+   "bound": true
   },
   "45774": {
    "url": "https://lmc.elumenapp.com/catalog/26-27/program/business-communications-certificate-of-completion-fall-2026",
@@ -66,9 +64,9 @@
  },
  "catalog_lookup": {
   "self_test": {
-   "tested": 86,
-   "hits": 76,
-   "recall": 0.884,
+   "tested": 92,
+   "hits": 81,
+   "recall": 0.88,
    "false": 0,
    "false_off_own": 0,
    "false_no_claims": 0,
@@ -159,11 +157,11 @@
   "yield_unjudged": 0,
   "yield_refused_passing": 0,
   "found_read": {
-   "tested": 45,
-   "right": 41,
+   "tested": 46,
+   "right": 42,
    "wrong": 0,
    "not_found": 4,
-   "recall": 0.911,
+   "recall": 0.913,
    "wrongs": [],
    "not_read": 1,
    "floor": 0.8,
@@ -178,14 +176,14 @@
    "unfiled": {}
   }
  },
- "loads": 202,
- "seconds": 828.3,
- "found": 90,
+ "loads": 208,
+ "seconds": 865.9,
+ "found": 96,
  "by_method": {
   "catalog_lookup": 3,
   "no_closed_list": 3,
-  "not_found": 10,
-  "sitemap_page": 87
+  "not_found": 4,
+  "sitemap_page": 93
  },
  "shared_pages": {},
  "not_found": [
@@ -204,66 +202,6 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "near_miss": {
     "why": "no page read names the program"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "36611",
-   "title": "Foundational Grammar for General Communication",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/foundational-grammar-for-general-communication-certificate-of-competency-fall-2022",
-    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "36616",
-   "title": "Essential Pronunciation and Conversation",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/essential-pronunciation-conversation-certificate-of-competency-summer-2022",
-    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "38619",
-   "title": "Fundamental Writing Skills",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/fundamental-writing-skills-certificate-of-competency-fall-2022",
-    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "39636",
-   "title": "Intermediate English for College and Career Success",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/intermediate-english-for-college-career-success-certificate-of-competency-fall-2022",
-    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "39637",
-   "title": "Advanced English for Academic and Professional Advancement",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/advanced-english-for-academic-professional-development-certificate-of-competency-fall-2022",
-    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "42909",
-   "title": "College ESL Success",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/college-of-esl-success-certificate-of-competency-fall-2023",
-    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
    },
    "status": "Active"
   },
@@ -289,21 +227,71 @@
  "page_claimed": [],
  "page_challenged": [],
  "coverage_bands": {
-  "0.5-0.8": 3,
+  "0.5-0.8": 5,
   "0.8-1.0": 16,
-  "1.0": 68
+  "1.0": 72
  },
  "would_extract": {
   "against": "kb/program_requirements_college/los_medanos",
-  "kept": 84,
+  "kept": 85,
   "kept_moved": 0,
-  "programs": 1,
+  "programs": 6,
   "list": [
    {
-    "control_number": "45774",
-    "title": "Non-Credit Business Communication",
+    "control_number": "36611",
+    "title": "Foundational Grammar for General Communication",
     "award": "Noncredit program",
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/business-communications-certificate-of-completion-fall-2026",
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/foundational-grammar-for-general-communication-certificate-of-competency-fall-2022",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "36616",
+    "title": "Essential Pronunciation and Conversation",
+    "award": "Noncredit program",
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/essential-pronunciation-conversation-certificate-of-competency-summer-2022",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "38619",
+    "title": "Fundamental Writing Skills",
+    "award": "Noncredit program",
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/fundamental-writing-skills-certificate-of-competency-fall-2022",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "39636",
+    "title": "Intermediate English for College and Career Success",
+    "award": "Noncredit program",
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/intermediate-english-for-college-career-success-certificate-of-competency-fall-2022",
+    "coverage": 0.667,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "39637",
+    "title": "Advanced English for Academic and Professional Advancement",
+    "award": "Noncredit program",
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/advanced-english-for-academic-professional-development-certificate-of-competency-fall-2022",
+    "coverage": 0.667,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "42909",
+    "title": "College ESL Success",
+    "award": "Noncredit program",
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/college-of-esl-success-certificate-of-competency-fall-2023",
     "coverage": 1.0,
     "was_url": null,
     "was_coverage": 0.0,
@@ -323,7 +311,12 @@
   ],
   "held_opens_on_list": [],
   "only": [
-   "45774"
+   "36611",
+   "36616",
+   "38619",
+   "39636",
+   "39637",
+   "42909"
   ],
   "not_named": [
    {
@@ -631,6 +624,14 @@
    "sha256": "6917b3d4e84c06bbdb4d9f8bc6c79ee43257a6543f1ce67a4b6c4c35320edbc8",
    "url": "https://lmc.elumenapp.com/catalog/26-27/program/social-justice-studies-african-american-studies-associate-in-arts-for-transfer-degree-aat-fall-2025"
   },
+  "36611": {
+   "sha256": "01fce315ad19315c4269363af7ee3b488faaec23e0dc2f88ec1e2bf396745827",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/foundational-grammar-for-general-communication-certificate-of-competency-fall-2022"
+  },
+  "36616": {
+   "sha256": "496fb0b90f9f9e5c0f7a9c7cfe17c9c415339dd62dd478b44c173b02dd8c5537",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/essential-pronunciation-conversation-certificate-of-competency-summer-2022"
+  },
   "38236": {
    "sha256": "44ede53c651e98237e1f5ccb0e8a24cc0158d9327715133993217b69313b7a41",
    "url": "https://lmc.elumenapp.com/catalog/26-27/program/humanities-associate-of-arts-degree-aa-fall-2026"
@@ -663,6 +664,18 @@
    "sha256": "e1092b1951ad352653ce2b430e1c76c5952f86c4c892310b227555dd587396ff",
    "url": "https://lmc.elumenapp.com/catalog/26-27/program/political-science-associate-of-arts-degree-for-transfer-aa-t-fall-2026"
   },
+  "38619": {
+   "sha256": "e05d5aa5a3b4d79be541ee3d90e567c14096f19daf8d39e7c61deb1750a28485",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/fundamental-writing-skills-certificate-of-competency-fall-2022"
+  },
+  "39636": {
+   "sha256": "8a4ca83ee5983b916dabfb338963b808a05f064e48b0f58d57056c7d2404fbd2",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/intermediate-english-for-college-career-success-certificate-of-competency-fall-2022"
+  },
+  "39637": {
+   "sha256": "1166700bdf528c9a232450c6d2662fd726228aaddae1e0d4051fdf62fe1998d6",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/advanced-english-for-academic-professional-development-certificate-of-competency-fall-2022"
+  },
   "39829": {
    "sha256": "c79f6522ddcf5fb8f13691d1b6b34d2eb0b0a418b06319757ed9f881a7a8422b",
    "url": "https://lmc.elumenapp.com/catalog/26-27/program/college-career-preparation-certificate-of-completion-noncredit-54-hours-spring-2022"
@@ -694,6 +707,10 @@
   "42681": {
    "sha256": "086bcb2e7da5144c7133d7cab1bcd75e6b2afb4ff190d1bababf4524d758fec6",
    "url": "https://lmc.elumenapp.com/catalog/26-27/program/creative-writing-certificate-of-achievement-fall-2026"
+  },
+  "42909": {
+   "sha256": "3bcf4ad799f646f836e40cbc25b77706b318566f9b9b7ea0fa02604ea0a24f4a",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/college-of-esl-success-certificate-of-competency-fall-2023"
   },
   "43225": {
    "sha256": "4769599ffeec540d01fdd083c103326e0cd05834eb09b301d1a3499140898317",
@@ -733,9 +750,9 @@
   }
  },
  "staged_from": {
-  "run": "48244781719",
-  "proof": "text sha256 of 90 programs",
+  "run": "51738157415",
+  "proof": "text sha256 of 96 programs",
   "pages_loaded": 0
  },
- "run": "48269388257"
+ "run": "51740781380"
 }

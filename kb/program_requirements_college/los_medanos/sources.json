@@ -2720,24 +2720,62 @@
   "title": "Foundational Grammar for General Communication",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "ESLN65G",
+   "ESLN75G"
+  ],
+  "source": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/foundational-grammar-for-general-communication-certificate-of-competency-fall-2022",
+   "title": "Foundational Grammar for General Communication Certificate of Competency",
+   "h1": "Foundational Grammar for General Communication Certificate of Competency",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "foundational grammar for general communication certificate of competency",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 2,
-  "text_chars": 0
+  "text_chars": 2657,
+  "text_truncated": false
  },
  {
   "control_number": "36616",
   "title": "Essential Pronunciation and Conversation",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "ESLN65PC",
+   "ESLN75PC"
+  ],
+  "source": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/essential-pronunciation-conversation-certificate-of-competency-summer-2022",
+   "title": "Essential Pronunciation & Conversation Certificate of Competency",
+   "h1": "Essential Pronunciation & Conversation Certificate of Competency",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "essential pronunciation & conversation certificate of competency",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 2,
-  "text_chars": 0
+  "text_chars": 2661,
+  "text_truncated": false
  },
  {
   "control_number": "36669",
@@ -3085,12 +3123,31 @@
   "title": "Fundamental Writing Skills",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "ESLN65W",
+   "ESLN75W"
+  ],
+  "source": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/fundamental-writing-skills-certificate-of-competency-fall-2022",
+   "title": "Fundamental Writing Skills Certificate of Competency",
+   "h1": "Fundamental Writing Skills Certificate of Competency",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "fundamental writing skills certificate of competency",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 2,
-  "text_chars": 0
+  "text_chars": 2617,
+  "text_truncated": false
  },
  {
   "control_number": "38697",
@@ -3109,24 +3166,62 @@
   "title": "Intermediate English for College and Career Success",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.667,
+  "codes_found": [
+   "ESLN85G",
+   "ESLN85SL"
+  ],
+  "source": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/intermediate-english-for-college-career-success-certificate-of-competency-fall-2022",
+   "title": "Intermediate English for College & Career Success Certificate of Competency",
+   "h1": "Intermediate English for College & Career Success Certificate of Competency",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "intermediate english for college & career success certificate of competency",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 3,
-  "text_chars": 0
+  "text_chars": 2768,
+  "text_truncated": false
  },
  {
   "control_number": "39637",
   "title": "Advanced English for Academic and Professional Advancement",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.667,
+  "codes_found": [
+   "ESLN95G",
+   "ESLN95SL"
+  ],
+  "source": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/advanced-english-for-academic-professional-development-certificate-of-competency-fall-2022",
+   "title": "Advanced English for Academic & Professional Development Certificate of Competency",
+   "h1": "Advanced English for Academic & Professional Development Certificate of Competency",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "advanced english for academic & professional development certificate of competency",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 3,
-  "text_chars": 0
+  "text_chars": 2758,
+  "text_truncated": false
  },
  {
   "control_number": "39829",
@@ -3440,12 +3535,32 @@
   "title": "College ESL Success",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "ESLN1",
+   "ESLN2",
+   "ESLN3"
+  ],
+  "source": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/college-of-esl-success-certificate-of-competency-fall-2023",
+   "title": "College of ESL Success, Certificate of Competency",
+   "h1": "College of ESL Success, Certificate of Competency",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "college of esl success, certificate of competency",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 3,
-  "text_chars": 0
+  "text_chars": 1838,
+  "text_truncated": false
  },
  {
   "control_number": "43225",
