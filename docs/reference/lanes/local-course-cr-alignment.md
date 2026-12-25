@@ -56,7 +56,7 @@ themselves are the [Common CR Reference](common-cr-reference.md)'s. SQL of recor
 - **A correction must reach every copy.** The `HIST 150` hold reached the dashboard in November, then the statewide table, and the course
   list only in December. List the readers of the source before calling a hold done.
 - **One college's C-ID entry carries every course of the same title** (Sam's single-college rule, which stands). It is right for most titles.
-  4,471 courses in 1,174 groups sat somewhere on that basis alone on 2026-12-25; 184 were flagged and read, and 77 (474 courses) did not match:
+  4,471 courses in 1,174 groups sat somewhere on that basis alone on 2026-12-25; 184 were read (the script flags 169), and 77 (474 courses) did not match:
   *Guitar I* under private lessons, chemistry under *Finite Mathematics*. `python3 kb/_audit_group_followers.py` lists any that nobody has read,
   and `kb/reference/cid_group_followers_read.json` holds each decision and its reason. Run it after a re-mint.
 
