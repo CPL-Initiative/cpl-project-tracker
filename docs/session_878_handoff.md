@@ -81,6 +81,13 @@ Asked of Sam: 115 to 119. The rest wait their turn, five at a time. Answers go i
    **Do not run `kb/_build_ccr_universe.py` as a fix:** it lays the whole map out again (158 subject areas to 179; half the courses move far).
    After #5441 merges, #5439 and #5440 need `test` to run again on their heads.
    A candidate for the friction step: a course move passes its own checks, then turns `main` red through SkyView's committed files.
+   **The slow test COBIx named is split in three** (branch `claude/split-slow-workspace-test`, a draft PR; the same 241 checks; 278 s becomes 106 s at the
+   longest here). It needs #5441 merged before its own `test` can pass; then mark it ready (low risk).
+   **Follow-up to #5439 once it merges:** `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'` in its `env` (js-tests.yml has it). A workflow, so COBIx reviews it.
+   **Live reads, Dec 25, 03:23Z:** the two courses of #5423 still show their old C-ID in `chatbox_college_courses` (the nightly load has not run); no
+   save yet in `nc_cip_category_decisions` (#5422); no `cpl-stories` row in `cobi_nav` (#5440 has not merged).
+   **Memory rows still to write, one call:** a decision row for the 77 groups (source: its PR), and in `f-72-courses-sit-under-claim-not-approval-s877-2026-12-25`
+   the detail's *five groups* reads *six*; its 02:35Z correction (before-values in `cpl_memory_log`) has no receipt file yet.
 2. Sam's answers on 115 to 119, then 120 to 124.
 3. **Memory sweep:** `admin-tab-side-menu` and `ctdl-partner-exchange` are one note each (#5432). Take the next workstreams from
    [`roadmap.md`](reference/roadmap.md): any lane file without the line *This is the one note for this workstream*. **Phase 3 stays held until
