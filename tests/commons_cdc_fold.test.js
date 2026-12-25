@@ -35,12 +35,18 @@ const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_h
   .map((f) => fs.readFileSync(f, "utf8"));
 const DATA = J("kb/status/commons_data.json");
 
+const NOW = Date.now();
 function load(hash, o) {
   o = o || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div class="cpl-tab-pane" id="tab-commons"><div class="main-container"><div id="commons-root">Loading</div></div></div></body></html>',
     { url: "https://example.org/index.html" + (hash || "#commons"), runScripts: "dangerously", pretendToBeVisual: true });
   const w = dom.window, store = {};
   w.__store = store;
+  /* One clock for the page and for the test's own tiles() (S878n, 2026-12-25): a capture's age is read to the
+     millisecond, so a college that turned 30 days old between the draw and the compare failed (F1) on main
+     (run 51773566781: 88 recent, 27 stale drawn; 87 and 28 computed a moment later). */
+  const RealDate = w.Date;
+  w.Date = class extends RealDate { constructor(...a) { if (a.length) super(...a); else super(NOW); } static now() { return NOW; } };
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
   Object.defineProperty(w, "innerWidth", { value: o.width || 1400, configurable: true });
   Object.defineProperty(w, "innerHeight", { value: 1000, configurable: true });
@@ -83,6 +89,7 @@ async function open(hash, o) { const x = load(hash, o); if (o && o.breakTiles) x
     });
   });
   check("(F1) ⭐ each folded figure is commons_data.js's own tile value, on its card", !off.length, off.slice(0, 4).join("; "));
+  check("(F1) the page and the test read one clock, so no capture changes age between the draw and the compare", x.w.Date.now() === NOW && new x.w.Date().getTime() === NOW, String(x.w.Date.now()));
   check("(F1) programs active in COCI complete is drawn once, as the Programs card's own headline", !d.querySelector('[data-cdc-tile="Programs active in COCI complete"]'));
   const kept = T.filter((t) => F.cdcBarTile(t)).map((t) => t.l);
   check("(F1) ⭐ the figures no card's mission fits stay in the bar", ["Confidence", "Overall completeness", "Read cost per passing program"].every((l) => kept.indexOf(l) >= 0), kept.join(" | "));
