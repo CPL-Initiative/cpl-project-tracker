@@ -1321,13 +1321,13 @@ async function seedCommonsListsPhase(page, theme) {
 // The job round with its form open on a split (College Collections, step 4b). A stand-in reviewer session opens the buttons, and
 // nothing is pressed that saves.
 async function seedCommonsListsRound(page, theme, job) {
-  await seedCommonsListsJob(page, theme, "courses/job/" + job, false);
+  await seedCommonsListsJob(page, theme, (job === "nosubj" ? "exhibits" : "courses") + "/job/" + job, false);
   await page.waitForSelector("#commons-root #ccol-round [aria-keyshortcuts=s]", { state: "attached", timeout: 60000 });
   await page.evaluate(() => {
     const S = window.CPL_SESSION, s = { email: "reviewer@example.org", access_token: "check" }, q = (x) => document.querySelector("#commons-root #ccol-round " + x);
     S.get = () => s; S.isFresh = () => true;
-    q("[aria-keyshortcuts=s]").click(); q("[aria-keyshortcuts=u]").click(); q("[aria-keyshortcuts=c]").click();
-    const a = q("#ccol-round-answer"); if (a.querySelector("[value=split]")) { a.value = "split"; a.dispatchEvent(new Event("change", { bubbles: true })); }
+    q("[aria-keyshortcuts=s]").click(); q("[aria-keyshortcuts=u]").click(); if (!q(".ccol-round-form")) q("[aria-keyshortcuts=c]").click();
+    const a = q("#ccol-round-answer"); if (a && a.querySelector("[value=split]")) { a.value = "split"; a.dispatchEvent(new Event("change", { bubbles: true })); }
   });
   await page.waitForSelector("#commons-root " + (job === "misfile" ? "#ccol-round-of-0" : "#ccol-round-why"), { state: "attached", timeout: 20000 });
   await page.waitForTimeout(400);
@@ -4091,6 +4091,14 @@ module.exports = {
     routes: [{ hash: "commons/lists/courses/job/foldlook", name: "lists-foldlook" }],
     widths: [390, 1440],
     seed: (page) => seedCommonsListsRound(page, "light", "foldlook"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-nosubj": {
+    file: "index.html",
+    title: "CPL Commons canonical lists: a credential with no common subject, its form open from a guess",
+    routes: [{ hash: "commons/lists/exhibits/job/nosubj", name: "lists-nosubj" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsRound(page, "light", "nosubj"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-lists-job-dark": {

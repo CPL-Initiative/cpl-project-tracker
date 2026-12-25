@@ -71,7 +71,11 @@ first; keeping one needs its reason. The page is the first writer of both fields
 these rulings before. Now `kb/fold_rulings.py` files the live ones, and `python3 kb/_build_cid_pattern_folds.py --refresh` carries them out: a course ruled
 *fold* joins the folds, one ruled *keep* leaves the held list, and an M-ID ruled *retire* waits in `ruled_mids` for the next re-mint. The re-mint playbook
 names both steps. #5488 came first: that same refresh brought the fold file through nine re-mints (66 stale folds to none, the job `foldstale`).
-**NEXT:** the `nosubj` round, then steps 7 and 8.
+**BUILT (`claude/cc-step-6-nosubj-round`, S879), step 6, second part:** the `nosubj` round, one credential with no common subject at a time (22). Nothing
+measured points to a subject, so there is no default and no confidence: the form shows at once, from a guess where the title's words gave one (3), and it says so.
+A save adds the two rows the subject fill writes, `subj_override` and `subj_source` (DR-07); a credential that holds a subject keeps it. The job filters the
+Exhibits list by title.
+**NEXT:** steps 7 and 8.
 
 **BUILT (`claude/lists-debut-look-s873`, S873; Sam, 2026-12-24: *"Mocks look great!"*, then *"Yes!"* to building it): the
 debut look of `#commons/lists`,** for Sam's debut to the Chancellor's Office team. A masthead with one plain line; AI Assist

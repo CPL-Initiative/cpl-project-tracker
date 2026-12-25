@@ -171,7 +171,7 @@
     var by = {}, left = ids.slice();
     function next() {
       if (!left.length) return by;
-      var some = left.splice(0, 40).map(function (id) { return '"' + id.replace(/"/g, "") + '"'; }).join(",");
+      var some = left.splice(0, 40).map(function (id) { return '"' + id.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"'; }).join(",");
       return curationRows("select=course_id,field,value&field=in.(" + fields.join(",") + ")&course_id=in.(" + encodeURIComponent(some) + ")&order=course_id.asc,field.asc").then(function (rows) {
         rows.forEach(function (x) { (by[x.course_id] = by[x.course_id] || {})[x.field] = x.value; });
         return next();
@@ -426,11 +426,53 @@
       job: "foldretire", via: "cc-round", confidence: ans.conf == null ? null : ans.conf } }];
   }
 
+  /* nosubj: one credential with no common subject at a time. Nothing measured points to one, so an item has no default and no confidence, and
+     its form shows at once (start), from a guess where the title's words gave one. A save is the two rows the subject fill writes
+     (kb/_exhibit_subject_fill.py), the subject's code and where it came from, and it only adds. The Exhibits page reads both live. */
+  var CRED = "_CREDENTIAL_REVIEW::", SUBJ = "subj_override", SUBJ_FROM = "subj_source";
+  var NO_SUBJECT = { "no signal": "No course that gives credit for it names a subject", "courses split": "The courses that give credit for it sit under different subjects." };
+  function nosubjItems(W, S) {
+    var all = (S && S.disciplines) || {}, named = {};
+    Object.keys(all).forEach(function (n) { named[all[n].canonical_subj4] = n; });
+    return ((W && W.items) || []).filter(function (x) { return x && x.title; }).map(function (x) {
+      var guess = named[x.suggested] || "";
+      return { key: x.title, title: x.title, now: "", open: [{ id: x.title }], reads: [], other: "move", start: { to: guess ? [guess] : [] }, guess: guess,
+        issuer: x.issuer || "", exhibits: x.exhibits || [], why: (NO_SUBJECT[x.why] || x.why || "") + (x.why !== "no signal" ? "" : x.issuer ? ", and neither does its issuer." : ", and no issuer is on file.") };
+    }).sort(nosubjOrder);
+  }
+  function nosubjOrder(a, b) { return (b.guess ? 1 : 0) - (a.guess ? 1 : 0) || (a.key < b.key ? -1 : 1); }
+  function nosubjSaid(item, ans, name) { return "file it under " + (ans.to[0] ? name(ans.to[0]) : "a common subject"); }
+  function nosubjFacts(item) {
+    return [{ label: item.exhibits.length === 1 ? "Its MAP exhibit" : "Its MAP exhibits", named: true, lines: item.exhibits }]
+      .concat(item.guess ? [{ label: "", lines: ["The answer below starts from a guess, " + item.guess + ", made from the words in its title. Title words have been wrong before."] }] : []);
+  }
+  /* The credentials that took a subject since the list was built. */
+  function nosubjStart(items) {
+    return standing(items.map(function (x) { return CRED + x.key; }), [SUBJ]).then(function (S) {
+      var full = {};
+      Object.keys(S).forEach(function (id) { if (S[id][SUBJ]) full[id.slice(CRED.length)] = true; });
+      return { full: full, part: {} };
+    });
+  }
+  function nosubjRows(item, ans, code) {
+    return [[SUBJ, code], [SUBJ_FROM, "a reviewer's pick" + (ans.words ? ": " + ans.words : "")]].map(function (p) { return { course_id: CRED + item.key, field: p[0], value: p[1], stamp: true }; });
+  }
+  function nosubjCheck(item, ans, D, names, name) {
+    var code = names.indexOf(ans.to[0]) >= 0 ? name(ans.to[0]).split(" ")[0] : "";
+    if (!/^[A-Z]{4}$/.test(code)) return Promise.resolve({ stop: "Not saved: the common subjects could not be read. Reload the page and try again." });
+    return standing([CRED + item.key], [SUBJ, SUBJ_FROM]).then(function (S) {
+      var has = S[CRED + item.key] || {};
+      return has[SUBJ] ? { stop: "Not saved: it already has the subject " + has[SUBJ] + ". That subject stands." }
+        : { rows: nosubjRows(item, ans, code).filter(function (r) { return has[r.field] == null; }), how: "add" };
+    });
+  }
+
   /* What the page asks of a round: items to work, said (an answer in words), lacks (what an answer still needs), line and facts (what a
      person judges by), check (the fresh read and the rows), after and note (what a save does), answers (the form's choices). One
      press on a confirm covers many courses, so it adds start and less (who is saved already), rest and order (what a save leaves, and
      where that goes), shows (the courses for the list beside it) and one (the course its Change works on). other is the answer an
-     item's Change starts from, when it is not the default; why names the reason box, when an answer needs one. */
+     item's Change starts from, when it is not the default; why names the reason box, when an answer needs one. An item with a start has
+     no default: its form shows at once, from that answer. to names the box for the subject. */
   var MOVE = ["move", "Move it"], ALSOIN = ["crosslist", "Keep it, and also list it under another subject"], KEEP = ["keep", "Keep it where it is"];
   var ROUNDS = {
     misfile: { items: misfileItems, said: misfileSaid, lacks: misfileLacks, line: under, facts: misfileFacts, check: misfileCheck, rule: RULINGS.misfile, noun: "course", hold: "_CCR_LIST::",
@@ -455,7 +497,12 @@
   ROUNDS.foldretire = { items: foldretireItems, said: foldretireSaid, lacks: foldretireLacks, line: foldretireLine, facts: foldretireFacts, check: foldCheck(RULINGS.foldretire, foldretireRows), rule: RULINGS.foldretire, noun: "M-ID", hold: "_CCR_LIST::foldretire::",
     rows: foldretireRows, answers: [["retire", "Retire it"], ["keep", "Keep it"]], why: function (ruling) { return ruling === "keep" ? "Why it stays" : ""; }, note: "A save deletes nothing. The number retires at the next re-mint.",
     after: function (x, ans) { return "Saved: " + (ans.ruling === "keep" ? x.key + " stays." : x.key + " retires at the next re-mint. Nothing is deleted."); } };
+  ROUNDS.nosubj = { items: nosubjItems, said: nosubjSaid, lacks: function (item, ans) { return ans.to[0] ? "" : "Choose a common subject."; }, line: function (item) { return (item.issuer ? "Issuer: " + item.issuer + ". " : "") + item.why; },
+    facts: nosubjFacts, check: nosubjCheck, noun: "credential", hold: "_CCR_LIST::nosubj::", rows: nosubjRows, answers: [["move", "Give it a common subject"]], to: "Its common subject",
+    note: "A save puts the subject on the credential.", start: nosubjStart, less: function (x, full) { return full[x.key] ? null : x; }, order: nosubjOrder,
+    after: function (x, ans, res, name) { return "Saved: " + x.key + " is under " + name(ans.to[0]) + ". The Exhibits page shows it from now on."; } };
 
+  var NOSUBJ_LIST = "kb/exhibit_subject_out/worklist.json", SUBJECT_NAMES = "kb/discipline_canonical_subj4.json";
   var JOBS = {
     confirm: { list: "courses", files: [COMMONS], pick: function (F) {
       var T = coursesFacts(F[COMMONS]);
@@ -486,7 +533,11 @@
     } },
     foldstale: { list: "courses" },
     held: { list: "subjects" }, titles: { list: "subjects" }, subjrule: { list: "subjects" },
-    exhibit: { list: "exhibits" }, nosubj: { list: "exhibits" },
+    exhibit: { list: "exhibits" },
+    nosubj: { list: "exhibits", files: [NOSUBJ_LIST, SUBJECT_NAMES], pick: function (F) {
+      var open = nosubjItems(F[NOSUBJ_LIST], F[SUBJECT_NAMES]);
+      return { keys: open.map(function (x) { return x.key; }), words: "the credentials with no common subject", round: open };
+    } },
     skills: { list: "credentials" },
     terms: { list: "courses" }, stuck: { list: "course_slos" }, cor: { list: "course_slos" }, hunt: { list: "course_slos" }, owed: { list: "course_slos" },
     hunts: { list: "course_slos", files: ["kb/status/collect_hunts.json"], pick: function (F) {
