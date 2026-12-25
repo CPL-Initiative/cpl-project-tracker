@@ -230,7 +230,7 @@ Phases 1–3 need nothing further from Jenni beyond Q1. Phases 4–5 wait.
 
 Sam chose the table on 2026-11-07 (Open Asks Sheet 169 card 2). The migration waited
 for build phase 3, the picker, and applies with it (2026-12-25):
-[`kb/migrations/2026-11-07_nc_cip_category_decisions.sql`](../kb/migrations/2026-11-07_nc_cip_category_decisions.sql),
+[`kb/migrations/2026-12-25_nc_cip_category_decisions.sql`](../kb/migrations/2026-12-25_nc_cip_category_decisions.sql),
 rollback beside it. Governance row **DR-33** (`kb/governance_register.json`), mapped in
 `kb/governance_surface_map.json`.
 

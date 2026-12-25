@@ -28,7 +28,7 @@ def read(p):
     return open(os.path.join(ROOT, p), encoding="utf-8").read()
 
 
-MIG = "kb/migrations/2026-11-07_nc_cip_category_decisions"
+MIG = "kb/migrations/2026-12-25_nc_cip_category_decisions"
 IDS = [c["id"] for c in json.loads(read("kb/noncredit_cip_categories.json"))["categories"]]
 _spec = importlib.util.spec_from_file_location("libproof", os.path.join(ROOT, "tests/library_publishing_sql_proof.py"))
 _lib = importlib.util.module_from_spec(_spec)

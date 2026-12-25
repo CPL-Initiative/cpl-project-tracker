@@ -25,7 +25,7 @@ this lane as it stood before the sweep, in [`roadmap_archive_11`](../../roadmap_
   the classifier (`kb/_classify_noncredit_programs.py`). A blanket rule that shipped in August was taken back (#1192, #1194).
 - ✅ **Phase 3, the picker, is built** (`nc_cip_picker.js`, on CIP Codes, *Review my programs*). Each noncredit program shows the category its
   code points to, all ten to choose from, and Confirm for a signed-in reviewer. The team phrase reads. Its pull request also applies the
-  table (`kb/migrations/2026-11-07_nc_cip_category_decisions.sql`; Sam, Sheet 169, 2026-11-07).
+  table (`kb/migrations/2026-12-25_nc_cip_category_decisions.sql`; Sam, Sheet 169, 2026-11-07).
 - **Counts on 2026-12-25, still from the 2026-06-17 COCI export:** 3,187 noncredit programs. 997 hold a code in one category, 1,796 hold a
   credit code, 76 hold a noncredit code off the state list, and 318 hold no usable code. Receipt: `kb/noncredit_cip_out/2026-12-25/`.
 - ✅ **The Basic Skills codes are answered:** the data file records that Jenni confirmed the pairing on 2026-08-14. The old lane and the

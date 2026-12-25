@@ -25,7 +25,7 @@
 --   * Populations (substantial_disabilities, older_adults) are categories here like any other;
 --     the scope's rule that they are never inferred is the picker's, since only a person writes.
 --   * secondary_cip only on Short-Term Vocational, where the category requires one.
--- Rollback: 2026-11-07_nc_cip_category_decisions_rollback.sql.
+-- Rollback: 2026-12-25_nc_cip_category_decisions_rollback.sql.
 
 -- The ten category ids are kb/noncredit_cip_categories.json's; tests/nc_cip_category_sql_proof.py holds the two together.
 

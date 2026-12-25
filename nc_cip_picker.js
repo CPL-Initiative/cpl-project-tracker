@@ -15,7 +15,7 @@
 //   * CTE is stated only once the category is confirmed.
 //   * Nothing reaches COCI, and the block says so.
 //
-// WHERE IT WRITES. public.nc_cip_category_decisions (kb/migrations/2026-11-07_nc_cip_category_decisions.sql; DR-33).
+// WHERE IT WRITES. public.nc_cip_category_decisions (kb/migrations/2026-12-25_nc_cip_category_decisions.sql; DR-33).
 // A reviewer's sign-in writes and the team phrase reads. The name and time come from the sign-in, in the database. A
 // change names the save it read (confirmed_at), so two people on one program cannot overwrite each other unseen.
 (function () {
