@@ -22,9 +22,11 @@ Sky 877 is still working. These are the short notes Rule 9a asks for; the closin
 ## Open
 - **#5424, the three general exhibit names: merged 02:09Z and live.** All six rows read back (San Diego City, San Diego Mesa, Saddleback, each
   *Generic Credit by Exam: <College>*). After the nightly fold: the names in `kb/unified_titles.json`, then the hold list for the student counts.
-- **#5421, Sky 876's handoff.** Its privacy test failed because a rewrite shortened a table's name in `docs/reference/data_dictionary.md`. Sky 877
-  pushed the fix (`ade55819`, both staging tables named in full; the 20 tests that read the file pass). It merges itself on green. Then rebuild the
-  docs index in this file's pull request (#5430, draft): `python3 kb/_build_docs_index.py`.
+- **#5421, Sky 876's handoff: merged 02:15Z.** Its lanes are on `main`, so Rule 9's count restarts from `docs/session_877_handoff.md`.
+- **#5431, the ten course claims (ready, low-risk):** merges itself once `test` is green. All 34 tests that read its files pass. It asks COBIx one
+  question, whether the member export lists a held course twice when it is already in its home.
+- **#5432, one note each for the side menu and the partner exchange (draft):** mark it ready once its tests finish, then it merges itself.
+- **This file is #5430 (draft).** Merge `main` in, then `python3 kb/_build_docs_index.py`, before it is marked ready.
 - **To read back:** #5423 (CCC000520534 and CCC000585241 with no C-ID after the nightly load), #5422 (one real save in
   `nc_cip_category_decisions`), #5410 (cards 4.1 to 4.5 after the daily build), #5420 (the PLO shares once `priority_items.json` rebuilds).
 
@@ -53,12 +55,11 @@ Asked of Sam: 115 to 119. The rest wait their turn, five at a time. Answers go i
 ## Next
 1. The two open pull requests above.
 2. Sam's answers on 115 to 119, then 120 to 124.
-3. Memory sweep: `admin-tab-side-menu`, then `ctdl-partner-exchange`; the old lane moves word for word to `docs/roadmap_archive_11.md` under
-   *Moved from lanes/<name>.md (S877 memory sweep)*. **Phase 3 stays held until Sam signs off.** Both new notes are written and pushed on
-   `claude/sweep-admin-ctdl` (no pull request yet, because #5421 writes the same archive file). After #5421 merges: merge `main` in, move the old
-   text of both from `main` to the archive, close `docs/admin_tab_lessons.md` and `docs/ctdl_partner_exchange_lessons.md` with a *Closed* line,
-   leave out the one outside email address in the old partner lane, change both Roadmap rows, rebuild the docs index, open the pull request.
-4. **The ten C-ID claims are held** on `claude/cid-claims-ten` (pushed; open its draft pull request if none is there). `kb/reference/cid_claim_holds.json` has
+3. **Memory sweep:** `admin-tab-side-menu` and `ctdl-partner-exchange` are one note each (#5432). Take the next workstreams from
+   [`roadmap.md`](reference/roadmap.md): any lane file without the line *This is the one note for this workstream*. **Phase 3 stays held until
+   Sam signs off.** Open from the side menu note: *My CPL Stories* has no row in `cobi_nav`, so its tab shows to every visitor; a row of its own
+   goes through a committed migration.
+4. **The ten C-ID claims are held** in #5431. `kb/reference/cid_claim_holds.json` has
    each home and why; five hold an ASCCC approval under another C-ID, which is the home. It also gives West Los Angeles' ADDICST 1 its renamed home
    (ADDS M1010; it had left the member export), and the apply script now counts approvals, so Mt. San Antonio keeps AJ 110. **After the merge and
    a daily build, read back** all eleven courses in `unified_courses_members.js`. Reedley's JOURN 19V was already in WEXP M1001: look for a double
