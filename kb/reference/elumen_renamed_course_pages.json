@@ -1,0 +1,178 @@
+{
+ "_what": "Course pages an eLumen catalog serves under a new code while the college's loaded program records still name the old one. Built by kb/_elumen_renamed_course_pages.py from the college's own pages: a program page links the course at its new code, and that course page prints the old code after \"Formerly\". kb/_course_outcomes_read.py reads a page here only for the catalog named, and files its outcomes only when the page still prints the line.",
+ "colleges": {
+  "diablo_valley": {
+   "catalog": "DVC2026-2027Catalog",
+   "host": "dvc.elumenapp.com",
+   "read_at": "2026-12-25T09:45Z",
+   "from": "the 39 courses read 49486489981 filed empty, 36 program pages that print one of them, 34 linked course pages whose code no record names",
+   "pages": {
+    "BIOSC 101": {
+     "path": "biolc1001",
+     "page_code": "BIOL C1001",
+     "page_title": "Introduction to Biology",
+     "formerly_line": "Formerly BIOSC-101 (26-27)",
+     "slo_heading": true
+    },
+    "BIOSC 102": {
+     "path": "biolc1000",
+     "page_code": "BIOL C1000",
+     "page_title": "Introduction to Biology with Lab",
+     "formerly_line": "Formerly BIOSC-102 (26-27)",
+     "slo_heading": true
+    },
+    "BIOSC 116": {
+     "path": "biol116",
+     "page_code": "BIOL 116",
+     "page_title": "Human Biology",
+     "formerly_line": "Formerly BIOSC-116 (26-27)",
+     "slo_heading": true
+    },
+    "BIOSC 117": {
+     "path": "biol117",
+     "page_code": "BIOL 117",
+     "page_title": "Human Biology with Laboratory",
+     "formerly_line": "Formerly BIOSC-117 (26-27)",
+     "slo_heading": true
+    },
+    "BIOSC 119": {
+     "path": "biol119",
+     "page_code": "BIOL 119",
+     "page_title": "Fundamentals of Microbiology",
+     "formerly_line": "Formerly BIOSC-119 (26-27)",
+     "slo_heading": true
+    },
+    "BIOSC 120": {
+     "path": "biol120",
+     "page_code": "BIOL 120",
+     "page_title": "Introduction to Human Anatomy and Physiology",
+     "formerly_line": "Formerly BIOSC-120 (26-27)",
+     "slo_heading": true
+    },
+    "BIOSC 126": {
+     "path": "biol126",
+     "page_code": "BIOL 126",
+     "page_title": "Ecology and Field Biology",
+     "formerly_line": "Formerly BIOSC-126 (26-27)",
+     "slo_heading": true
+    },
+    "BIOSC 130": {
+     "path": "biol130",
+     "page_code": "BIOL 130",
+     "page_title": "Principles of Cellular and Molecular Biology",
+     "formerly_line": "Formerly BIOSC-130 (26-27)",
+     "slo_heading": true
+    },
+    "BIOSC 131": {
+     "path": "biol131",
+     "page_code": "BIOL 131",
+     "page_title": "Principles of Organismal Biology, Evolution, and Ecology",
+     "formerly_line": "Formerly BIOSC-131 (26-27)",
+     "slo_heading": true
+    },
+    "BIOSC 139": {
+     "path": "biol139",
+     "page_code": "BIOL 139",
+     "page_title": "Human Anatomy",
+     "formerly_line": "Formerly BIOSC-139 (26-27)",
+     "slo_heading": true
+    },
+    "BIOSC 140": {
+     "path": "biol140",
+     "page_code": "BIOL 140",
+     "page_title": "Human Physiology",
+     "formerly_line": "Formerly BIOSC-140 (26-27)",
+     "slo_heading": true
+    },
+    "BIOSC 146": {
+     "path": "biol146",
+     "page_code": "BIOL 146",
+     "page_title": "Principles of Microbiology",
+     "formerly_line": "Formerly BIOSC-146 (26-27)",
+     "slo_heading": true
+    },
+    "BIOSC 161": {
+     "path": "biol161",
+     "page_code": "BIOL 161",
+     "page_title": "Fundamentals of Marine Biology",
+     "formerly_line": "Formerly BIOSC-161",
+     "slo_heading": true
+    },
+    "BIOSC 162": {
+     "path": "biol162",
+     "page_code": "BIOL 162",
+     "page_title": "Fundamentals of Marine Biology with Laboratory",
+     "formerly_line": "Formerly BIOSC-162",
+     "slo_heading": true
+    },
+    "BIOSC 170": {
+     "path": "biol170",
+     "page_code": "BIOL 170",
+     "page_title": "Environmental Science",
+     "formerly_line": "Formerly BIOSC-170",
+     "slo_heading": true
+    },
+    "BIOSC 171": {
+     "path": "biol171",
+     "page_code": "BIOL 171",
+     "page_title": "Environmental Science with Laboratory",
+     "formerly_line": "Formerly BIOSC-171",
+     "slo_heading": true
+    },
+    "ECON 220": {
+     "path": "econc2002",
+     "page_code": "ECON C2002",
+     "page_title": "Principles of Macroeconomics",
+     "formerly_line": "Formerly ECON-220 (26-27)",
+     "slo_heading": true
+    },
+    "ECON 221": {
+     "path": "econc2001",
+     "page_code": "ECON C2001",
+     "page_title": "Principles of Microeconomics",
+     "formerly_line": "Formerly ECON-221 (26-27)",
+     "slo_heading": true
+    },
+    "HIST 120": {
+     "path": "histc1001",
+     "page_code": "HIST C1001",
+     "page_title": "United States History to 1877",
+     "formerly_line": "Formerly HIST-120 (26-27)",
+     "slo_heading": true
+    },
+    "HIST 121": {
+     "path": "histc1002",
+     "page_code": "HIST C1002",
+     "page_title": "United States History since 1865",
+     "formerly_line": "Formerly HIST-121 (26-27)",
+     "slo_heading": true
+    }
+   },
+   "not_found": {
+    "no_link_on_a_program_page_that_prints_it": [
+     "KINES 239",
+     "MUSIC 114",
+     "SOCIO 120"
+    ],
+    "printed_by_no_program_page": [
+     "ARCHI 296",
+     "BIOSC 157",
+     "BIOSC 159",
+     "BIOSC 182",
+     "ENGL 091NC",
+     "ENGL 123",
+     "FTVE 296",
+     "PH 203",
+     "PH 296",
+     "PHYS 111",
+     "PLUMB 114",
+     "PLUMB 127",
+     "PLUMB 130",
+     "PLUMB 131",
+     "PLUMB 132",
+     "WRKX 180"
+    ]
+   }
+  }
+ }
+}

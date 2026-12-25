@@ -583,12 +583,45 @@ def elumen_index(slug: str) -> dict:
     host = urllib.parse.urlparse(cap.get("catalog_url") or "").netloc
     if not catalog or not host.endswith("elumenapp.com"):
         raise SystemExit("%s: the capture names no eLumen catalog" % slug)
+    renamed = renamed_pages(slug, catalog)
     index = {}
     for code in index_mod.record_codes([slug])[slug]:
         path = re.sub(r"[^a-z0-9]", "", code.lower())
-        index[code] = [{"title": None, "course_id": None,
-                        "reports": [EL_COURSE % (catalog, path, host)]}]
+        entry = {"title": None, "course_id": None, "reports": [EL_COURSE % (catalog, path, host)]}
+        if code in renamed:
+            entry.update(reports=[EL_COURSE % (catalog, renamed[code]["path"], host)],
+                         page_code=renamed[code]["page_code"])
+        index[code] = [entry]
     return {"url": cap["catalog_url"], index_mod.DECIMAL_MARK: True, "index": index}
+
+
+# A catalog year can rename a course while the loaded records still name its old code. Diablo Valley's 2026-2027
+# catalog moved BIOSC to BIOL and its common-numbered courses to C numbers: the page at the old code's address
+# answers 200 with nothing in it (39 of 61 pages of read 49486489981), while the program pages link the course at
+# its new code, and that page prints "Formerly BIOSC-116 (26-27)" above the same SLO block (S878n, 20 of the 39).
+# kb/reference/elumen_renamed_course_pages.json holds each such page, built by kb/_elumen_renamed_course_pages.py
+# from the college's own pages. It is read only for the catalog it was built from, and the read files a renamed
+# page's outcomes only when the page still prints the old code after "Formerly" (formerly_printed).
+RENAMED_PAGES = os.path.join(HERE, "reference", "elumen_renamed_course_pages.json")
+
+
+def renamed_pages(slug: str, catalog: str, path: str = "") -> dict:
+    """{record code: {"path", "page_code", ...}} for a college's renamed course pages in this catalog, else {}."""
+    try:
+        with open(path or RENAMED_PAGES) as f:
+            entry = (json.load(f).get("colleges") or {}).get(slug) or {}
+    except FileNotFoundError:
+        return {}
+    return dict(entry.get("pages") or {}) if entry.get("catalog") == catalog else {}
+
+
+def formerly_printed(text: str, code: str) -> bool:
+    """True when the page prints the record's code after "Formerly" (BIOSC 116 as "Formerly BIOSC-116 (26-27)")."""
+    m = re.match(r"^\s*([A-Za-z]+(?: [A-Za-z]+)*)\s*(\S+)\s*$", code or "")
+    if not m:
+        return False
+    pat = r"\bformerly\b[^.\n]{0,40}?\b%s[\s-]*%s\b" % (re.escape(m.group(1)), re.escape(m.group(2)))
+    return bool(re.search(pat, text or "", re.I))
 
 
 # The Coast district's CourseLeaf catalog serves each course's Course Outline of
@@ -881,6 +914,7 @@ def wanted_courses(index: dict, slugs: list[str]) -> list[dict]:
         if reports:
             out.append({"code": code, "title": entries[0].get("title"), "course_id": entries[0].get("course_id"),
                         "report": reports[0], "named_by": sorted(by_code[code]),
+                        **({"page_code": entries[0]["page_code"]} if entries[0].get("page_code") else {}),
                         **({"alt_reports": entries[0]["alt_reports"]} if entries[0].get("alt_reports") else {})})
     return out
 
@@ -1132,6 +1166,18 @@ def file_row(row: dict) -> dict:
     if not outcomes_only(row.get("report") or ""):
         return row
     return {k: row[k] for k in OUTCOMES_ONLY_KEYS if k in row}
+
+
+def confirm_renamed(row: dict, text: str) -> dict:
+    """A row read from a renamed course's page (page_code) keeps its outcomes only when the page prints the record's
+    code after "Formerly"; otherwise it files as none with the reason, so another course's SLOs never land under
+    this code. Any other row is returned as it is."""
+    if not row.get("page_code") or formerly_printed(text, row.get("code") or ""):
+        return row
+    row.pop("groups", None)
+    row.update(shape="none", outcomes=[], fingerprint=None,
+               why_none="the page for %s does not print \"Formerly %s\"" % (row["page_code"], row.get("code")))
+    return row
 
 
 def read_one(reader, course: dict) -> dict:
@@ -3481,6 +3527,10 @@ def main(argv=None) -> int:
         reader = census.Reader(ctx.new_page(), ctx.request, a.delay)
 
         def after(n, course, row):
+            if course.get("page_code"):
+                # A renamed course's page, still open: its outcomes stay only when it prints the record's code after
+                # "Formerly" (S878n). Here and not in read_one, whose source the parser fingerprint covers.
+                confirm_renamed(row, (reader.page.evaluate(FULL_BODY_JS) or "") + "\n" + (reader.page.content() or ""))
             if retry_alternates(reader, course, rows):
                 course = {**course, "report": rows[-1]["report"]}
             if needs_page_text(course["report"]) and "_text" not in row:
