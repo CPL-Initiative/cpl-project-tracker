@@ -6,7 +6,7 @@
   "identities_with_articulations": 2321,
   "articulation_records": 4591,
   "records_with_nonempty_leverage": 2598,
-  "total_adoption_leverage": 52008,
+  "total_adoption_leverage": 52009,
   "total_adoption_leverage_before_remint": 64732,
   "identities": {
     "ACCT 110": {
@@ -35570,6 +35570,7 @@
         "Evergreen Valley College",
         "Fresno City College",
         "Glendale Community College",
+        "Grossmont College",
         "Laney College",
         "Las Positas College",
         "Lemoore College",
@@ -216682,6 +216683,7 @@
         "Evergreen Valley College",
         "Fresno City College",
         "Glendale Community College",
+        "Grossmont College",
         "Laney College",
         "Las Positas College",
         "Lemoore College",
@@ -216714,7 +216716,7 @@
         "Woodland Community College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 53
+      "adoption_leverage_count": 54
     },
     {
       "course_id": "POLS 130",

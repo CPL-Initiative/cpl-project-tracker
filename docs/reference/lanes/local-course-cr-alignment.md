@@ -55,6 +55,8 @@ themselves are the [Common CR Reference](common-cr-reference.md)'s. SQL of recor
 - **Candidates come from the whole catalog.** Limiting them by TOP code would make TOP a gatekeeper.
 - **A correction must reach every copy.** The `HIST 150` hold reached the dashboard in November, then the statewide table, and the course
   list only in December. List the readers of the source before calling a hold done.
+- **A one-course common course holds one course.** Seating a held course in one pushes its own course off the site: Marin's SPCH 155 was gone for a
+  day (2026-12-25). `tests/cid_claim_audit_test.py` now fails on such a home. After a build, compare the course list with the one before it.
 - **One college's C-ID entry carries every course of the same title** (Sam's single-college rule, which stands). It is right for most titles.
   4,471 courses in 1,174 groups sat somewhere on that basis alone on 2026-12-25; 184 were read (the script flags 169), and 77 (474 courses) did not match:
   *Guitar I* under private lessons, chemistry under *Finite Mathematics*. `python3 kb/_audit_group_followers.py` lists any that nobody has read,
@@ -62,14 +64,14 @@ themselves are the [Common CR Reference](common-cr-reference.md)'s. SQL of recor
 
 ## Next
 
-1. **After #5423 merges, read both held courses back** from `chatbox_college_courses` with no C-ID.
-2. **After the next daily build, read back** the held courses (`kb/reference/cid_claim_holds.json`; none waits unread) and the groups that came
-   back: MUSI M1344 *Guitar I* with its 20 colleges, ENGL M1189 *Creative Writing II*, HIST M1041 *African American History to 1877*.
-   **Five held homes with no ASCCC approval were read again on 2026-12-25 (COBIx asked) and stay:** Palo Verde ANT 102, Grossmont MATH 245, Cerritos
-   FILM 241, Marin COMM 155 and Reedley JOURN 19V. Each hold's `rechecked` line says why. They moved no credit record, so taking one out means
-   deleting its entry; their receipt is `applied_2026-12-25T02-16-47Z.json` (#5431), never the 02-32-20Z one, which undoes #5435.
+1. **After the catalog load of 2026-12-25 (about 19:30Z), read both held courses back** from `chatbox_college_courses` with no C-ID. #5423 merged at
+   01:11Z that day, after the last load, and at 10:40Z both still carried theirs.
+2. **After the 2026-12-26 build, read back three courses** in `unified_courses_members.js`: Marin's SPCH 155 *Radio/TV Announcing* back in COMM M10AZ,
+   Marin's COMM 155 in RTV M1001 *Broadcast Announcing*, and Reedley's AS 4 *Swine Production* in AGAS M1139. No course should be missing that
+   the build before it had. **Read on 2026-12-25:** the other holds and the 77 titles (474 courses) of #5444 sit where they should, and Reedley's
+   JOURN 19V is listed once. Moreno Valley's HES 1 reads PH 100, because its home HLTH M1148 follows that C-ID, with Norco and Riverside City.
 3. **Team testing through Sierra Training;** turn the feedback into instructions.
 4. **Add course SLOs, SOC and CIP to the content check.** Course SLOs are now loaded; the check does not read them yet. Marin's COMM 155 is the
    case for it: its description never says *announcing*, and its outcomes do.
-5. **Marin's two announcing courses** (SPCH 155 and COMM 155, in COMM M10AZ) may belong with RTV M1001 *Broadcast Announcing*, 12 courses. Marin's
-   next version is FILM 155 *On-Camera Performance and Reporting for Digital Media* (Spring 2027). A merge goes through the re-mint playbook.
+5. **Marin's SPCH 155 may belong with RTV M1001 too.** Its title is *Radio/TV Announcing* and the state list holds no description. A merge goes
+   through the re-mint playbook. Marin's next version of COMM 155 is FILM 155 *On-Camera Performance and Reporting for Digital Media* (Spring 2027).
