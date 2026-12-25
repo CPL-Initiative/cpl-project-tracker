@@ -115,6 +115,8 @@ present design avoids.
    *Built in step 7b:* the desk shows each job's last action and its earlier ones, and two folded sections, *COBI is working on* and *Settled and
    parked*. `#commons/jobs`, `#commons/jobs/<key>` and `#commons/needs-you` land on it. Every old address left waits for a retirement item, and the
    link map lists each as `parity_pending` with that item.
+   *Built in step 7c:* the `codes` round on the Subjects list files, looks up and corrects a local subject code, one code and printed name at a time. So
+   `#commons/subjects/held` and `/statewide` land on it. It replaces the round for the 415 held codes, whose courses wait on a shell title, not a person.
 4. **The name.** *College Collections* also names the ETA card on the Collect view and a Library page (College Collections Plan). When PR 3 brings the
    progress bar over, that card's label becomes *Collection ETA*. The Library page keeps its title. *Done in step 3, and the lists page took the name.*
 5. **One answer for the dates (step 3).** The front page's Phase 1 sums are one function, `phaseOne`. The Priority List build writes its answer as
@@ -151,7 +153,7 @@ Each carries `cobix-review` and *CC step N* in its title, one branch each, never
 | 4 | `commons_jobs.js` and the job round, starting with `misfile` once section 3 is answered | yes | refused saves, signed out, a person's newer ruling, Undo |
 | 5 | `confirm` and `doubt` rounds: 5a the courses by subject and a save that only adds, 5b the rounds. Each round's own descriptor in `commons_jobs.js` is the Courses adapter | no | the same |
 | 6 | `foldlook`, `foldretire` and `nosubj` rounds | no | the same |
-| 7 | The old addresses land on the one view, and no trend resets: 7a the router reads the one table, 7b the desk holds what the sidebar holds and `#commons/jobs` lands on it | no | every address in the brief's step 17 |
+| 7 | The old addresses land on the one view, and no trend resets: 7a the router reads the one table, 7b the desk holds what the sidebar holds and `#commons/jobs` lands on it, 7c a round for local subject codes and both Subjects addresses land on it | no | every address in the brief's step 17 |
 | 8 | `#commons` serves the one view, the Collect bar included; the front page's Priority List sidebar retires | yes | the front page's kept behaviors, one by one |
 
 After step 8, items 12 to 15 of the [retirement plan](../reference/commons_views_retirement_plan.md) follow in order, each once its job has parity.
