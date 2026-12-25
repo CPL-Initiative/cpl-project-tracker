@@ -11,13 +11,12 @@ kb-status: internal
 Sky 878 is still working (compacted once). `docs/session_878_handoff.md` still holds the full queue. These notes hold what moved.
 
 ## Open
-- **#5471, Rule 9a and the context meter:** worked out with COBIx, who cleared `2c210b6a` with no blockers at 14:59Z; `test`
-  passed at 15:08Z and the merge workflow lands it. Push nothing to it. Its two rulings and one pitfall are in `cpl_memory`.
-- **Asked of Sam, unanswered: the shared memory file (COBIx's Phase 3).** COBIx proposes `docs/memory/cpl_memory.md` in this
-  repository, from verified rows. This repository is public and all 2,208 verified rows are marked internal (814 KB, more than
-  a stretch holds). Sky 878 recommends a short version, standing rulings and the facts sessions use most, in the private
-  CPLBrain vault. Build nothing until Sam answers.
-- **Sam has not answered courses 115 to 119** (table in the 878 handoff; *courses fine* accepts all five), then 120 to 130.
+- **#5471 merged 15:09Z Dec 25:** Rule 9a (grounded and efficient) and the context meter fix.
+- **Sam answered, 2026-12-25: *"yes build the short version in CPLBrain, and courses fine"*.** Sky 878 is doing both:
+  1. **Courses 115 to 119, all five homes accepted** (table in the 878 handoff): record in `kb/reference/misfile_rulings.json`
+     with a `cpl_memory` row. Then ask 120 to 124.
+  2. **The short memory file,** in the private CPLBrain vault, never in this public repository: standing rulings and the facts
+     sessions use most, from verified `cpl_memory` rows. No personal names beyond Sam's, no emails, no student data.
 - **A check at 20:15Z Dec 25:** Sierra's course list dropped the codes on CCC000520534 and CCC000585241; after a build that
   has #5463, Marin SPCH 155 is in COMM M10AZ, COMM 155 in RTV M1001 and Reedley AS 4 in AGAS M1139, with no course lost.
 - `bot/test-durations` waits for COBIx to open its pull request (asked on #5439).
