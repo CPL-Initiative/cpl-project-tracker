@@ -266,3 +266,7 @@ Mode: one session, tail mode. Counts at the start: 3 programs ready (census of 0
 **Open at the end:** #5469 (the two readers; ready, labeled `cobix-review`) and this PR (the pin, the hunt rows and this section; low-risk). Branches not to be landed stay as the 07:12Z firing listed them.
 
 **Let go:** no PR subscription, check-in or artifact watch was made. No vault note (a night firing writes none). The queue lock is released.
+
+Mode: single (3 programs ready, 0 rotation captures, 0 outline runs left, 90 hunt rows past their date).
+Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$6 (an estimate from about 300k tokens of context, not measured) + $0 paid reads; 13:12-13:55 UTC. Collected: 0/0 rows; outline rows 0.
+Substantive PRs merged: 0. Waiting on COBIx: #5469 @ 9bfcc995. Hunt rows added: 2 (0 closed, 3 rechecked).
