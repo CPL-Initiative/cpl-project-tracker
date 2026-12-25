@@ -10,6 +10,7 @@
 //   (F) a refused save, and a live read that fails, save nothing, say so and stay on the course;
 //   (B) the batch ends at ten, then the skipped, those on hold and the next job are one press away; a hold survives a reload;
 //   (K) the keys work on the round and never while typing;
+//   (Y) a reason typed in the form is saved with the answer;
 //   (W) no internal name reaches the page.
 //   Run: node tests/commons_job_round.test.js
 "use strict";
@@ -174,6 +175,14 @@ function mount(opt) {
   check("(K) s skips from the keyboard", q.item() === "BIOL M1003 Course 3");
   down2(q.$("#ccol-round"), "c"); await settle(); q.$("#ccol-round-why").focus(); down2(q.$("#ccol-round-why"), "a"); await settle();
   check("(K) ⭐ a letter typed in a box never saves", q.writes().length === 0 && !!q.$("#ccol-round-why"));
+
+  /* (Y) The reason a person types repaints nothing, so the press has to read the form again (S879: it saved an empty reason). */
+  const y = mount({}); await y.open();
+  await y.press(y.key("c")); await y.pick("#ccol-round-to", "Chemistry");
+  y.$("#ccol-round-why").value = "Its outline is a lab course"; y.$("#ccol-round-why").dispatchEvent(new y.w.Event("input", { bubbles: true })); await settle();
+  await y.press(y.$(".ccol-round-form .ccol-next"));
+  const typed = y.writes()[0] && JSON.parse(y.writes()[0].body[0].value);
+  check("(Y) ⭐ a typed reason is saved with the answer", !!typed && typed.ruling === "move" && typed.to === "Chemistry" && typed.words === "Its outline is a lab course", JSON.stringify(typed));
 
   /* (C) confirm: one common subject at a time. A trailing w waits on a statewide filing and stays out. */
   const by = (rows) => ({ "kb/status/commons.json": { rows: [{ key: "course", facts: { to_confirm: { batch1_ids: ["BIOL M1001"], by_discipline: rows } } }] } });

@@ -3044,8 +3044,10 @@
     var why = el("input", { class: "ccol-find", id: "ccol-round-why", value: E.words });
     why.addEventListener("input", function () { E.words = why.value; });
     box.appendChild(el("label", { class: "ccol-ai-pick" }, [el("span", { text: "Why (optional)" }), why]));
-    var now = roundAnswer(st, x), lack = K.lacks(it, now) || (E.ruling === "split" && E.of.some(function (n) { return !n; }) ? "Give every course a subject." : "");
-    box.appendChild(el("div", { class: "ccol-ai-acts" }, [press(lack ? "Save" : "Save: " + roundSaid(st, it, now, K), "a", function () { if (lack) { st.msg = lack; repaint("#ccol-round-answer"); } else roundSave(now, sub); }, true),
+    /* The press reads the form again: typing a reason repaints nothing, so the answer drawn on the button is older than the words. */
+    function lacks(ans) { return K.lacks(it, ans) || (E.ruling === "split" && E.of.some(function (n) { return !n; }) ? "Give every course a subject." : ""); }
+    var now = roundAnswer(st, x), lack = lacks(now);
+    box.appendChild(el("div", { class: "ccol-ai-acts" }, [press(lack ? "Save" : "Save: " + roundSaid(st, it, now, K), "a", function () { var ans = roundAnswer(st, x), miss = lacks(ans); if (miss) { st.msg = miss; repaint("#ccol-round-answer"); } else roundSave(ans, sub); }, true),
       press("Cancel", "", function () { st.edit = null; st.msg = ""; repaint("#ccol-round"); })]));
     return box;
   }
