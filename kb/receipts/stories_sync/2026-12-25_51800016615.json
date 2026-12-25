@@ -1,0 +1,251 @@
+{
+ "at": "2026-12-25T14:33:40Z",
+ "run_id": "51800016615",
+ "rows": 42,
+ "by_status": {
+  "Published": 40,
+  "Draft": 2
+ },
+ "before": 38,
+ "after": 40,
+ "changes": [
+  {
+   "k": "matthewm",
+   "action": "updated",
+   "fields": [
+    "crops",
+    "focus",
+    "frame"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "rocio",
+   "action": "updated",
+   "fields": [
+    "crops",
+    "focus",
+    "frame"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "sierra",
+   "action": "updated",
+   "fields": [
+    "crops",
+    "focus",
+    "frame"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "randy",
+   "action": "updated",
+   "fields": [
+    "crops",
+    "focus",
+    "frame"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "nadine",
+   "action": "updated",
+   "fields": [
+    "crops",
+    "focus",
+    "frame"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "santiagojr",
+   "action": "updated",
+   "fields": [
+    "crops",
+    "focus",
+    "frame"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "matthewh",
+   "action": "updated",
+   "fields": [
+    "crops",
+    "focus",
+    "frame"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "marth",
+   "action": "updated",
+   "fields": [
+    "crops",
+    "focus",
+    "frame"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "santiagosr",
+   "action": "updated",
+   "fields": [
+    "crops",
+    "focus",
+    "frame"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "mauricio",
+   "action": "updated",
+   "fields": [
+    "crops",
+    "focus"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "perry",
+   "action": "updated",
+   "fields": [
+    "crops",
+    "focus",
+    "frame"
+   ],
+   "photo": null,
+   "logo": null
+  },
+  {
+   "k": "jason",
+   "action": "updated",
+   "fields": [
+    "crops",
+    "focus",
+    "frame"
+   ],
+   "photo": {
+    "from": "photo_path",
+    "path": "stories/jason-1798207993770.png",
+    "framing": {},
+    "result": "written"
+   },
+   "logo": null
+  },
+  {
+   "k": "celeste",
+   "action": "added",
+   "fields": [
+    "college",
+    "crops",
+    "focus",
+    "frame",
+    "fullName",
+    "head",
+    "k",
+    "logo",
+    "name",
+    "path",
+    "quote",
+    "src",
+    "story",
+    "units"
+   ],
+   "photo": {
+    "from": "photo_url",
+    "url": "https://staging2.map.rccd.edu/wp-content/uploads/2026/12/Celeste-headshot.jpg",
+    "result": "failed: <urlopen error timed out>"
+   },
+   "logo": null
+  },
+  {
+   "k": "jeremiah",
+   "action": "added",
+   "fields": [
+    "college",
+    "crops",
+    "focus",
+    "frame",
+    "fullName",
+    "head",
+    "k",
+    "logo",
+    "name",
+    "path",
+    "quote",
+    "src",
+    "story",
+    "units"
+   ],
+   "photo": {
+    "from": "photo_url",
+    "url": "https://staging2.map.rccd.edu/wp-content/uploads/2026/12/jeremiah.png",
+    "result": "failed: <urlopen error timed out>"
+   },
+   "logo": null
+  },
+  {
+   "k": "(order)",
+   "action": "reordered",
+   "why": "the order set in the manager",
+   "order": [
+    "valencia",
+    "johnn",
+    "brody",
+    "matthewm",
+    "rocio",
+    "christian",
+    "luis",
+    "john-s",
+    "sierra",
+    "koa",
+    "ismael",
+    "randy",
+    "nadine",
+    "santiagojr",
+    "corey",
+    "april",
+    "jorge",
+    "matthewh",
+    "brandon",
+    "marth",
+    "santiagosr",
+    "garet",
+    "haley",
+    "kevin",
+    "eric",
+    "connor",
+    "david",
+    "julio",
+    "joey",
+    "darrell",
+    "josias",
+    "mauricio",
+    "perry",
+    "johnr",
+    "jason",
+    "juan",
+    "harold",
+    "doron",
+    "jeremiah",
+    "celeste"
+   ]
+  }
+ ],
+ "updated_not_published": [],
+ "kept_blank_not_published": [],
+ "undo": "git revert the commit that carries this receipt"
+}

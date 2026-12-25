@@ -90,7 +90,44 @@
   "quote": "",
   "src": "web + deck s6",
   "fullName": "Matthew M.",
-  "logo": "logos/san-bernardino-valley-college.png"
+  "logo": "logos/san-bernardino-valley-college.png",
+  "frame": {
+   "x": 52,
+   "y": 28,
+   "py": 28,
+   "z": 100,
+   "fit": false
+  },
+  "crops": {
+   "hero_desktop": {
+    "x": 0.0,
+    "y": 0.0389,
+    "w": 1.0,
+    "h": 0.5161
+   },
+   "story_desktop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 0.8889
+   },
+   "fact_card": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 0.6
+   },
+   "website_card": {
+    "x": 0.0,
+    "y": 0.1549,
+    "w": 1.0,
+    "h": 0.2667
+   }
+  },
+  "focus": {
+   "x": 0.52,
+   "y": 0.28
+  }
  },
  {
   "k": "rocio",
@@ -103,7 +140,38 @@
   "quote": "",
   "src": "web + deck s39",
   "fullName": "Rocio G.",
-  "logo": "logos/west-los-angeles-college.png"
+  "logo": "logos/west-los-angeles-college.png",
+  "frame": {
+   "x": 45,
+   "y": 36,
+   "py": 36,
+   "z": 100,
+   "fit": false
+  },
+  "crops": {
+   "hero_desktop": {
+    "x": 0.0,
+    "y": 0.1657,
+    "w": 1.0,
+    "h": 0.5161
+   },
+   "fact_card": {
+    "x": 0.0,
+    "y": 0.1072,
+    "w": 1.0,
+    "h": 0.6
+   },
+   "website_card": {
+    "x": 0.0,
+    "y": 0.2322,
+    "w": 1.0,
+    "h": 0.2667
+   }
+  },
+  "focus": {
+   "x": 0.45,
+   "y": 0.36
+  }
  },
  {
   "k": "christian",
@@ -174,7 +242,32 @@
   "quote": "",
   "src": "web + deck s45",
   "fullName": "Sierra",
-  "logo": "logos/cabrillo-college.png"
+  "logo": "logos/cabrillo-college.png",
+  "frame": {
+   "x": 72,
+   "y": 44,
+   "py": 44,
+   "z": 100,
+   "fit": false
+  },
+  "crops": {
+   "hero_desktop": {
+    "x": 0.0,
+    "y": 0.1629,
+    "w": 1.0,
+    "h": 0.5161
+   },
+   "website_card": {
+    "x": 0.0,
+    "y": 0.2866,
+    "w": 1.0,
+    "h": 0.2667
+   }
+  },
+  "focus": {
+   "x": 0.72,
+   "y": 0.44
+  }
  },
  {
   "k": "koa",
@@ -215,7 +308,38 @@
   "quote": "",
   "src": "web + deck s27",
   "fullName": "Randy M.",
-  "logo": "logos/bakersfield-college.png"
+  "logo": "logos/bakersfield-college.png",
+  "frame": {
+   "x": 45,
+   "y": 44,
+   "py": 44,
+   "z": 100,
+   "fit": false
+  },
+  "crops": {
+   "hero_desktop": {
+    "x": 0.0,
+    "y": 0.2073,
+    "w": 1.0,
+    "h": 0.5161
+   },
+   "fact_card": {
+    "x": 0.0,
+    "y": 0.1371,
+    "w": 1.0,
+    "h": 0.6
+   },
+   "website_card": {
+    "x": 0.0,
+    "y": 0.2916,
+    "w": 1.0,
+    "h": 0.2667
+   }
+  },
+  "focus": {
+   "x": 0.45,
+   "y": 0.44
+  }
  },
  {
   "k": "nadine",
@@ -228,7 +352,38 @@
   "quote": "",
   "src": "web + deck s20",
   "fullName": "Nadine M.",
-  "logo": "logos/san-diego-miramar-college.png"
+  "logo": "logos/san-diego-miramar-college.png",
+  "frame": {
+   "x": 48,
+   "y": 27,
+   "py": 27,
+   "z": 100,
+   "fit": false
+  },
+  "crops": {
+   "hero_desktop": {
+    "x": 0.0,
+    "y": 0.0723,
+    "w": 1.0,
+    "h": 0.5161
+   },
+   "fact_card": {
+    "x": 0.0,
+    "y": 0.0219,
+    "w": 1.0,
+    "h": 0.6
+   },
+   "website_card": {
+    "x": 0.0,
+    "y": 0.1408,
+    "w": 1.0,
+    "h": 0.2667
+   }
+  },
+  "focus": {
+   "x": 0.48,
+   "y": 0.27
+  }
  },
  {
   "k": "santiagojr",
@@ -242,7 +397,44 @@
   "src": "web + deck s14",
   "fullName": "Santiago V., Jr.",
   "photoFrom": "stories/santiagojr-1797135521814.jpg",
-  "logo": "logos/norco-college.png"
+  "logo": "logos/norco-college.png",
+  "frame": {
+   "x": 51,
+   "y": 32,
+   "py": 32,
+   "z": 165,
+   "fit": false
+  },
+  "crops": {
+   "hero_desktop": {
+    "x": 0.0963,
+    "y": 0.1918,
+    "w": 0.7366,
+    "h": 0.3564
+   },
+   "story_desktop": {
+    "x": 0.0259,
+    "y": 0.0776,
+    "w": 0.807,
+    "h": 0.6725
+   },
+   "fact_card": {
+    "x": 0.1935,
+    "y": 0.1637,
+    "w": 0.6061,
+    "h": 0.3409
+   },
+   "website_card": {
+    "x": 0.0,
+    "y": 0.2081,
+    "w": 1.0,
+    "h": 0.25
+   }
+  },
+  "focus": {
+   "x": 0.51,
+   "y": 0.32
+  }
  },
  {
   "k": "corey",
@@ -321,7 +513,38 @@
   "src": "web + deck s19",
   "fullName": "Matthew H.",
   "photoFrom": "stories/matthewh-1797135371478-1.jpg",
-  "logo": "logos/norco-college.png"
+  "logo": "logos/norco-college.png",
+  "frame": {
+   "x": 51,
+   "y": 34,
+   "py": 34,
+   "z": 100,
+   "fit": false
+  },
+  "crops": {
+   "story_desktop": {
+    "x": 0.0,
+    "y": 0.0012,
+    "w": 1.0,
+    "h": 0.8376
+   },
+   "fact_card": {
+    "x": 0.0,
+    "y": 0.0799,
+    "w": 1.0,
+    "h": 0.5654
+   },
+   "website_card": {
+    "x": 0.0,
+    "y": 0.237,
+    "w": 1.0,
+    "h": 0.2513
+   }
+  },
+  "focus": {
+   "x": 0.51,
+   "y": 0.34
+  }
  },
  {
   "k": "brandon",
@@ -350,7 +573,38 @@
   "src": "web + deck s46",
   "fullName": "Marth A.",
   "pos": "50% 55%",
-  "logo": "logos/cabrillo-college.png"
+  "logo": "logos/cabrillo-college.png",
+  "frame": {
+   "x": 46,
+   "y": 59,
+   "py": 59,
+   "z": 100,
+   "fit": false
+  },
+  "crops": {
+   "hero_desktop": {
+    "x": 0.0,
+    "y": 0.364,
+    "w": 1.0,
+    "h": 0.5161
+   },
+   "story_desktop": {
+    "x": 0.0,
+    "y": 0.1111,
+    "w": 1.0,
+    "h": 0.8889
+   },
+   "website_card": {
+    "x": 0.0,
+    "y": 0.4017,
+    "w": 1.0,
+    "h": 0.2667
+   }
+  },
+  "focus": {
+   "x": 0.46,
+   "y": 0.59
+  }
  },
  {
   "k": "santiagosr",
@@ -364,7 +618,44 @@
   "src": "web + deck s14",
   "fullName": "Santiago V., Sr.",
   "photoFrom": "stories/santiagosr-1797135574800.jpg",
-  "logo": "logos/norco-college.png"
+  "logo": "logos/norco-college.png",
+  "frame": {
+   "x": 28,
+   "y": 35,
+   "py": 35,
+   "z": 198,
+   "fit": false
+  },
+  "crops": {
+   "hero_desktop": {
+    "x": 0.0,
+    "y": 0.2088,
+    "w": 0.6631,
+    "h": 0.3208
+   },
+   "story_desktop": {
+    "x": 0.0682,
+    "y": 0.1638,
+    "w": 0.5051,
+    "h": 0.4209
+   },
+   "fact_card": {
+    "x": 0.0719,
+    "y": 0.2284,
+    "w": 0.5051,
+    "h": 0.2841
+   },
+   "website_card": {
+    "x": 0.1423,
+    "y": 0.2983,
+    "w": 0.4318,
+    "h": 0.1079
+   }
+  },
+  "focus": {
+   "x": 0.28,
+   "y": 0.35
+  }
  },
  {
   "k": "garet",
@@ -569,7 +860,19 @@
   "quote": "",
   "src": "web + deck s16",
   "fullName": "Mauricio C.",
-  "logo": "logos/norco-college.png"
+  "logo": "logos/norco-college.png",
+  "crops": {
+   "hero_desktop": {
+    "x": 0.0,
+    "y": 0.1657,
+    "w": 1.0,
+    "h": 0.5161
+   }
+  },
+  "focus": {
+   "x": 0.5,
+   "y": 0.4
+  }
  },
  {
   "k": "perry",
@@ -583,7 +886,44 @@
   "quote": "",
   "src": "web + deck s42 (units summed from 4 listed courses at 2.0)",
   "fullName": "Perry",
-  "logo": "logos/cabrillo-college.png"
+  "logo": "logos/cabrillo-college.png",
+  "frame": {
+   "x": 52,
+   "y": 49,
+   "py": 49,
+   "z": 100,
+   "fit": false
+  },
+  "crops": {
+   "hero_desktop": {
+    "x": 0.0,
+    "y": 0.2788,
+    "w": 1.0,
+    "h": 0.5161
+   },
+   "story_desktop": {
+    "x": 0.0,
+    "y": 0.1111,
+    "w": 1.0,
+    "h": 0.8889
+   },
+   "fact_card": {
+    "x": 0.0,
+    "y": 0.2432,
+    "w": 1.0,
+    "h": 0.6
+   },
+   "website_card": {
+    "x": 0.0,
+    "y": 0.3482,
+    "w": 1.0,
+    "h": 0.2667
+   }
+  },
+  "focus": {
+   "x": 0.52,
+   "y": 0.49
+  }
  },
  {
   "k": "johnr",
@@ -638,7 +978,7 @@
   "fullName": "Jason E.",
   "logo": "logos/san-diego-miramar-college.png",
   "frame": {
-   "x": 23,
+   "x": 38,
    "y": 25,
    "py": 25,
    "z": 100,
@@ -647,16 +987,34 @@
   "crops": {
    "hero_desktop": {
     "x": 0.0,
-    "y": 0.1242,
+    "y": 0.1057,
     "w": 1.0,
-    "h": 0.4839
+    "h": 0.4347
+   },
+   "story_desktop": {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 0.7486
+   },
+   "fact_card": {
+    "x": 0.0,
+    "y": 0.0737,
+    "w": 1.0,
+    "h": 0.5053
+   },
+   "website_card": {
+    "x": 0.0,
+    "y": 0.1689,
+    "w": 1.0,
+    "h": 0.2246
    }
   },
   "focus": {
-   "x": 0.23,
+   "x": 0.38,
    "y": 0.25
   },
-  "photoFrom": "stories/jason-1798206938980.jpg"
+  "photoFrom": "stories/jason-1798207993770.png"
  },
  {
   "k": "juan",
@@ -696,6 +1054,94 @@
   "quote": "",
   "src": "web + deck s44",
   "fullName": "Doron",
+  "logo": "logos/cabrillo-college.png"
+ },
+ {
+  "k": "jeremiah",
+  "name": "Jeremiah",
+  "college": "San Bernardino Valley College",
+  "path": "Pilot → College Student",
+  "units": "13",
+  "head": "",
+  "story": "When Jeremiah enrolled at San Bernardino Valley College, he earned 13 credits for his private pilot certifications.",
+  "quote": "CPL allowed me to receive credit for a course I had already gained knowledge and experience in, which meant I didn’t have to spend additional time taking those courses.",
+  "src": "COBI My CPL Stories (cpl_stories), synced 2026-12-25",
+  "fullName": "Jeremiah R.",
+  "frame": {
+   "x": 44,
+   "y": 43,
+   "py": 43,
+   "z": 100,
+   "fit": false
+  },
+  "crops": {
+   "hero_desktop": {
+    "x": 0.3003,
+    "y": 0.254,
+    "w": 0.369,
+    "h": 0.3633
+   },
+   "story_desktop": {
+    "x": 0.2457,
+    "y": 0.1206,
+    "w": 0.4292,
+    "h": 0.7277
+   },
+   "fact_card": {
+    "x": 0.3394,
+    "y": 0.2694,
+    "w": 0.3319,
+    "h": 0.3799
+   },
+   "website_card": {
+    "x": 0.2627,
+    "y": 0.2685,
+    "w": 0.6359,
+    "h": 0.3235
+   }
+  },
+  "focus": {
+   "x": 0.44,
+   "y": 0.43
+  },
+  "logo": "logos/san-bernardino-valley-college.png"
+ },
+ {
+  "k": "celeste",
+  "name": "Celeste",
+  "college": "Cabrillo College",
+  "path": "Wine Steward → College Graduate",
+  "units": "33",
+  "head": "",
+  "story": "When Celeste enrolled at Cabrillo College, she earned 33 credits for her Wine & Spirit Education Trust (WSET) Levels 1–4 certifications, which she applied toward her Wine Studies Certificate of Achievement and A.S. degree.",
+  "quote": "",
+  "src": "COBI My CPL Stories (cpl_stories), synced 2026-12-25",
+  "fullName": "Celeste L.",
+  "frame": {
+   "x": 51,
+   "y": 55,
+   "py": 55,
+   "z": 100,
+   "fit": false
+  },
+  "crops": {
+   "fact_card": {
+    "x": 0.0,
+    "y": 0.1042,
+    "w": 1.0,
+    "h": 0.75
+   },
+   "website_card": {
+    "x": 0.0,
+    "y": 0.4028,
+    "w": 1.0,
+    "h": 0.3333
+   }
+  },
+  "focus": {
+   "x": 0.51,
+   "y": 0.55
+  },
   "logo": "logos/cabrillo-college.png"
  }
 ]
