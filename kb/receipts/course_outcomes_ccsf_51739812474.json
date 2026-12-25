@@ -1,0 +1,586 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "ccsf",
+ "load_run": "51739812474",
+ "reads": [
+  "kb/course_outcomes/ccsf/read_45128775065_p1of4.json",
+  "kb/course_outcomes/ccsf/read_45128775065_p2of4.json",
+  "kb/course_outcomes/ccsf/read_45128775065_p3of4.json",
+  "kb/course_outcomes/ccsf/read_45128775065_p4of4.json",
+  "kb/course_outcomes/ccsf/read_51737937354_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 1509,
+ "inserted": 90,
+ "kept": 1419,
+ "skipped": 2,
+ "skipped_rows": [
+  {
+   "course_code": "ENGL 1B",
+   "status": 200,
+   "shape": "none",
+   "course_id": 9930,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ENGL 1B",
+   "status": 200,
+   "shape": "none",
+   "course_id": 9930,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 174169,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "O H 111D"
+  },
+  {
+   "id": 174170,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "O H 50"
+  },
+  {
+   "id": 174171,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "O H 53A"
+  },
+  {
+   "id": 174172,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "O H 53B"
+  },
+  {
+   "id": 174173,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "O H 56"
+  },
+  {
+   "id": 174174,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "O H 58"
+  },
+  {
+   "id": 174175,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "O H 60"
+  },
+  {
+   "id": 174176,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "O H 63"
+  },
+  {
+   "id": 174177,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "O H 65"
+  },
+  {
+   "id": 174178,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "O H 66"
+  },
+  {
+   "id": 174179,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "O H 70A"
+  },
+  {
+   "id": 174180,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "O H 70B"
+  },
+  {
+   "id": 174181,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "O H 71A"
+  },
+  {
+   "id": 174182,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "O H 71B"
+  },
+  {
+   "id": 174183,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "O H 75"
+  },
+  {
+   "id": 174184,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "O H 76"
+  },
+  {
+   "id": 174185,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "O H 77"
+  },
+  {
+   "id": 174186,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "O H 97"
+  },
+  {
+   "id": 174187,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "PE A 60"
+  },
+  {
+   "id": 174188,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "PE A 61"
+  },
+  {
+   "id": 174189,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "PE A 62"
+  },
+  {
+   "id": 174190,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "PE A 63"
+  },
+  {
+   "id": 174191,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "PE A 65"
+  },
+  {
+   "id": 174192,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "PE A 66"
+  },
+  {
+   "id": 174193,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "PE A 68"
+  },
+  {
+   "id": 174194,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "PE A 69"
+  },
+  {
+   "id": 174195,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "PE A 80"
+  },
+  {
+   "id": 174196,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "PE A 81"
+  },
+  {
+   "id": 174197,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "PE A 82"
+  },
+  {
+   "id": 174198,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "PE A 83"
+  },
+  {
+   "id": 174199,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "PE A 85"
+  },
+  {
+   "id": 174200,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "PE A 88"
+  },
+  {
+   "id": 174201,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "PE A 89"
+  },
+  {
+   "id": 174202,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R E 181"
+  },
+  {
+   "id": 174203,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R E 182"
+  },
+  {
+   "id": 174204,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R E 183"
+  },
+  {
+   "id": 174205,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R E 184"
+  },
+  {
+   "id": 174206,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R E 185"
+  },
+  {
+   "id": 174207,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R E 186"
+  },
+  {
+   "id": 174208,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R E 187"
+  },
+  {
+   "id": 174209,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R E 189"
+  },
+  {
+   "id": 174210,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R E 191"
+  },
+  {
+   "id": 174211,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R E 192"
+  },
+  {
+   "id": 174212,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R F 80A"
+  },
+  {
+   "id": 174213,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R F 80B"
+  },
+  {
+   "id": 174214,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R F 80C"
+  },
+  {
+   "id": 174215,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R F 81A"
+  },
+  {
+   "id": 174216,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R F 81B"
+  },
+  {
+   "id": 174217,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R F 82"
+  },
+  {
+   "id": 174218,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R F 84"
+  },
+  {
+   "id": 174219,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R F 85A"
+  },
+  {
+   "id": 174220,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R F 85B"
+  },
+  {
+   "id": 174221,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R F 85C"
+  },
+  {
+   "id": 174222,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R F 85D"
+  },
+  {
+   "id": 174223,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R F 86A"
+  },
+  {
+   "id": 174224,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R F 86B"
+  },
+  {
+   "id": 174225,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R F 86C"
+  },
+  {
+   "id": 174226,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R F 86D"
+  },
+  {
+   "id": 174227,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R F 86E"
+  },
+  {
+   "id": 174228,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R F 88"
+  },
+  {
+   "id": 174229,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "R F 98"
+  },
+  {
+   "id": 174230,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 107A"
+  },
+  {
+   "id": 174231,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 150A"
+  },
+  {
+   "id": 174232,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 150B"
+  },
+  {
+   "id": 174233,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 152C"
+  },
+  {
+   "id": 174234,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 153A"
+  },
+  {
+   "id": 174235,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 154A"
+  },
+  {
+   "id": 174236,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 160A"
+  },
+  {
+   "id": 174237,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 170A"
+  },
+  {
+   "id": 174238,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 201A"
+  },
+  {
+   "id": 174239,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 201B"
+  },
+  {
+   "id": 174240,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 201C"
+  },
+  {
+   "id": 174241,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 202A"
+  },
+  {
+   "id": 174242,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 202B"
+  },
+  {
+   "id": 174243,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 202C"
+  },
+  {
+   "id": 174244,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 203A"
+  },
+  {
+   "id": 174245,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 203B"
+  },
+  {
+   "id": 174246,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 203C"
+  },
+  {
+   "id": 174247,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 204A"
+  },
+  {
+   "id": 174248,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 204B"
+  },
+  {
+   "id": 174249,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 204C"
+  },
+  {
+   "id": 174250,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 30"
+  },
+  {
+   "id": 174251,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 31"
+  },
+  {
+   "id": 174252,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 32"
+  },
+  {
+   "id": 174253,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 33"
+  },
+  {
+   "id": 174254,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 60"
+  },
+  {
+   "id": 174255,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 61"
+  },
+  {
+   "id": 174256,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 63"
+  },
+  {
+   "id": 174257,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 80"
+  },
+  {
+   "id": 174258,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "TH A 81"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (174169, 174170, 174171, 174172, 174173, 174174, 174175, 174176, 174177, 174178, 174179, 174180, 174181, 174182, 174183, 174184, 174185, 174186, 174187, 174188, 174189, 174190, 174191, 174192, 174193, 174194, 174195, 174196, 174197, 174198, 174199, 174200, 174201, 174202, 174203, 174204, 174205, 174206, 174207, 174208, 174209, 174210, 174211, 174212, 174213, 174214, 174215, 174216, 174217, 174218, 174219, 174220, 174221, 174222, 174223, 174224, 174225, 174226, 174227, 174228, 174229, 174230, 174231, 174232, 174233, 174234, 174235, 174236, 174237, 174238, 174239, 174240, 174241, 174242, 174243, 174244, 174245, 174246, 174247, 174248, 174249, 174250, 174251, 174252, 174253, 174254, 174255, 174256, 174257, 174258);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}

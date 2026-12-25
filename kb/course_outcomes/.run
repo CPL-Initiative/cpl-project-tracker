@@ -1,4 +1,5 @@
-catalog=golden_west
+index=kb/course_outline_index/index_51527791427.json
+slugs=city_of_san_francisco
 parts=1
 new_only=1
-run=2026-12-24T06:40Z S872n Golden West College new-only reread, 58 courses (the reader asks /golden-west/courses/<code>/ first, #5272)
+run=2026-12-25T06:25Z S878n City College of San Francisco new-only reread, 91 courses (index 51527791427)
