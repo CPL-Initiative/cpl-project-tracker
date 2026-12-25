@@ -1,7 +1,7 @@
 ---
 title: Test suite speed — lessons
 created: 2026-08-29
-updated: 2026-10-30
+updated: 2026-12-25
 tags: [lessons, testing, ci, performance, runner]
 artifacts:
   - tests/run.js
@@ -9,6 +9,7 @@ artifacts:
   - tests/limiter.test.js
   - tests/runner_capture.test.js
   - .github/workflows/js-tests.yml
+  - .github/workflows/test-durations-refresh.yml
 related:
   - "[[methodology-measure-the-distribution-before-you-pick-a-parallel-strategy]]"
   - "[[methodology-a-test-file-is-a-memory-budget]]"
@@ -127,4 +128,14 @@ files still print no readable check count and are unprotected by the ledger.
 
 Read the first docs-only PR's lints after #3874 merges: the skipped steps show as skipped and the job runs a few
 minutes shorter. Re-run the lint reassignment (heaviest first, slower of two runs) when one shard drifts past the
-others by a minute; re-measure `tests/durations.json` when a suite shard does.
+others by a minute. The weekly job below re-measures `tests/durations.json`.
+
+## 2026-12-25 — Session 877: the checks four at a time, and a weekly job for the timings
+
+- **The timing table is re-measured on a GitHub runner every Monday, 13:00 UTC** (#5439, COBIx's patch, `test-durations-refresh.yml`). It opens or updates one pull request from
+  `bot/test-durations` and never pushes to `main`. A table measured on another machine misleads: COBIx's box read `csm_workspace.test.js` at 188 s, and CI took 422 s.
+- **Running one lints step four at a time saved about two minutes a run** (#5446, COBIx's patch). Before, the median of 25 full runs; after, one run: the whole run 19.1 to 17.1 min, the
+  longest lints shard 18.1 to 15.9, the longest suite shard 10.3 to 10.1, the Commons status readers 355 s to 226 s.
+- **Splitting the slowest file did not speed up the slowest shard** (#5443). The file went from 332 s to 223 s in its longest part, and the slowest shard's test step went from 414 s to 429 s,
+  all funding tests. The table sets the balance, so correct the table before splitting another file.
+- **`PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD` does nothing at Playwright 1.62.1,** which has no install scripts. A new workflow does not need it.

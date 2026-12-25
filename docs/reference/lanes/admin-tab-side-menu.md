@@ -24,8 +24,10 @@ it stood before the sweep, in [`roadmap_archive_11`](../../roadmap_archive_11.md
 
 ## Status
 
-- ✅ **Live and in use.** The menu is built from code, then `cobi_nav` arranges it. Read live 2026-12-25: 55 rows, 7 of them categories, 9
+- ✅ **Live and in use.** The menu is built from code, then `cobi_nav` arranges it. Read live 2026-12-25: 56 rows, 7 of them categories, 9
   hidden. Sam last saved it on 2026-11-01. Anyone may read the table; only a reviewer may write it.
+- ✅ **My CPL Stories is off the visitors' menu** (2026-12-25, #5440). Anyone with a team phrase or a sign-in link still sees it, checked on the page
+  both ways. The CSM Workspace has no row, on purpose, because a signed-out teammate asks for access there.
 - ✅ **Admin sits in the Settings category,** the first item the old lane was waiting for.
 - **On the tab today:** Arrange the menu, every menu item and what protects it, Blast Radius, the live-session banner, the Public Library list and
   the funding approvers.
@@ -56,12 +58,13 @@ it stood before the sweep, in [`roadmap_archive_11`](../../roadmap_archive_11.md
   ([note](../../kb-notes/methodology-a-manager-must-show-everything-it-manages.md)), and a save must carry back what it did not touch: many rows
   posted together are one insert over all their keys
   ([note](../../kb-notes/methodology-a-bulk-post-is-one-statement-over-the-union-of-its-keys.md)).
+- **A migration that adds a `cobi_nav` row names `cobi_nav_log` too.** A trigger writes the menu's history there, and the safety nets undo a file
+  that does not declare it: #5433 was undone, #5440 ran. `tests/migration_declared_rows_test.py` checks for it.
+- **`plan()` still lists an item the viewer may not see,** under `audienceHidden`; the code that draws the menu hides it. Test the page, not the list.
 - **What a tab reads comes from `kb/dependency_map.json`,** never from a second scan. Name each table in full beside its method, or the map cannot
   see the write.
 
 ## Next
 
-1. **Give My CPL Stories its row,** signed-in only. It is the one team tab that shows to every visitor. Nothing leaks: `cpl_stories` opens only to
-   the team phrase or a reviewer. The CSM Workspace also has no row, on purpose, because a signed-out teammate asks for access there.
-2. **The sites as a table is not built.** `cobi_orgs.js` holds the list, and nothing waits on it. Build it when a site changes often enough to need
+1. **The sites as a table is not built.** `cobi_orgs.js` holds the list, and nothing waits on it. Build it when a site changes often enough to need
    it.

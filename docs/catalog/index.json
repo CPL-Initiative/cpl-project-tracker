@@ -14639,7 +14639,8 @@
       "tests/lib/limiter.js",
       "tests/limiter.test.js",
       "tests/runner_capture.test.js",
-      ".github/workflows/js-tests.yml"
+      ".github/workflows/js-tests.yml",
+      ".github/workflows/test-durations-refresh.yml"
      ],
      "path": "docs/test_suite_speed_lessons.md",
      "status": "internal",
@@ -14652,7 +14653,7 @@
      ],
      "title": "Test suite speed \u2014 lessons",
      "type": null,
-     "updated": "2026-10-30"
+     "updated": "2026-12-25"
     },
     {
      "created": "2026-10-09",

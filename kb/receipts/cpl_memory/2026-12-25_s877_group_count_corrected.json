@@ -1,0 +1,19 @@
+{
+ "what": "One correction of Sky 877's own cpl_memory row, d-77-titles-leave-a-cid-s877-2026-12-25: 184 groups were read, and the script flags 169 of them; the row had said 184 were flagged. The row as it stood is in cpl_memory_log.before.",
+ "written_at": "2026-12-25",
+ "actor": "Sky 877",
+ "row_count": 0,
+ "slugs": [],
+ "ids": [],
+ "updated": [
+  {
+   "slug": "d-77-titles-leave-a-cid-s877-2026-12-25",
+   "id": "0d83dbf9-7009-49de-89b3-311aaa390803",
+   "log_ids": [
+    "9445eeda-a311-4e41-afc2-97cefd9e1fa2"
+   ]
+  }
+ ],
+ "rollback": "write back the summary and detail held in cpl_memory_log.before of log row 9445eeda-a311-4e41-afc2-97cefd9e1fa2.",
+ "live_select": "the call returned one updated row, a summary of 366 characters, status proposed and one log row, at 2026-12-25T04:18:42Z"
+}
