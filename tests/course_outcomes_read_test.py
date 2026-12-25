@@ -784,6 +784,103 @@ def _():
     os.unlink(f.name)
 
 
+@check("a renamed eLumen course is read once, under the code its page prints, and the old code is named in not_read")
+def _():
+    # S878n: Diablo Valley's 2026-2027 catalog serves BIOSC 116 as BIOL 116 and ECON 220 as ECON C2002. The pages at
+    # the old addresses answered 200 with nothing in them (39 of 61 in read 49486489981), and the SLOs were already
+    # live under the new codes, so a read of the new page under the old code would file them twice.
+    import tempfile
+    pages = reader.renamed_pages("diablo_valley", "DVC2026-2027Catalog")
+    assert len(pages) >= 20 and pages["BIOSC 116"]["page_code"] == "BIOL 116", len(pages)
+    assert pages["ECON 220"]["page_code"] == "ECON C2002" and pages["BIOSC 101"]["path"] == "biolc1001"
+    # Another catalog year, another college, or no file: nothing is renamed.
+    assert reader.renamed_pages("diablo_valley", "DVC2027-2028Catalog") == {}
+    assert reader.renamed_pages("cabrillo", "2026-2027") == {}
+    assert reader.renamed_pages("diablo_valley", "DVC2026-2027Catalog", os.path.join(tempfile.gettempdir(), "no_such_file.json")) == {}
+    ix = reader.elumen_index("diablo_valley")
+    want = {c["code"]: c for c in reader.wanted_courses(ix, ["diablo_valley"])}
+    assert "BIOSC 116" not in want and "ECON 220" not in want, "the old code's empty address is not asked for"
+    assert want["BIOL 116"]["report"].endswith("/DVC2026-2027Catalog,course,biol116?tenant=dvc.elumenapp.com"), want["BIOL 116"]
+    assert want["ECON C2002"]["report"].endswith(",course,econc2002?tenant=dvc.elumenapp.com")
+    # A code the pages did not resolve keeps its own address and stays in the read (PLUMB 114: the hunt row holds it).
+    assert want["PLUMB 114"]["report"].endswith(",course,plumb114?tenant=dvc.elumenapp.com"), want["PLUMB 114"]
+    unread = reader.renamed_unread(ix)
+    assert len(unread) == len(ix["renamed"]["diablo_valley"]) >= 20, len(unread)
+    by = {u["code"]: u for u in unread}
+    assert by["BIOSC 116"]["college"] == "diablo_valley" and by["BIOSC 116"]["page_code"] == "BIOL 116"
+    assert "BIOL 116" in by["BIOSC 116"]["why"] and "Formerly BIOSC-116 (26-27)" in by["BIOSC 116"]["why"], by["BIOSC 116"]
+    # Every skipped old code has its new code in the read, so no course leaves it.
+    assert all(u["page_code"] in want for u in unread), [u for u in unread if u["page_code"] not in want]
+    # A college with no list keeps every record code and carries no "renamed" key.
+    cab = reader.elumen_index("cabrillo")
+    assert "renamed" not in cab and reader.renamed_unread(cab) == []
+
+
+@check("an old code stays in the read when the records do not name the new code too")
+def _():
+    # The skip is safe only when the course is still read under its new code. With a list that names a new code no
+    # record holds, the old code keeps its own address.
+    import tempfile
+    real = json.load(open(reader.RENAMED_PAGES))
+    real["colleges"]["diablo_valley"]["pages"] = {"PLUMB 114": {"path": "plmb114", "page_code": "PLMB 114",
+                                                                "formerly_line": "Formerly PLUMB-114 (26-27)"}}
+    keep = reader.RENAMED_PAGES
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        json.dump(real, f)
+    try:
+        reader.RENAMED_PAGES = f.name
+        ix = reader.elumen_index("diablo_valley")
+        assert "renamed" not in ix and "PLUMB 114" in ix["index"] and "BIOSC 116" in ix["index"], sorted(ix)[:5]
+    finally:
+        reader.RENAMED_PAGES = keep
+        os.unlink(f.name)
+
+
+@check("the renamed-page finder reads the old code from the linked page itself and never drops a code it cannot place")
+def _():
+    spec2 = importlib.util.spec_from_file_location("renamed", os.path.join(ROOT, "kb", "_elumen_renamed_course_pages.py"))
+    b = importlib.util.module_from_spec(spec2)
+    spec2.loader.exec_module(b)
+    course = ('<h2 class="order-1">BIOL 116 - Human Biology</h2><p id="description">Explores biology.&lt;br /&gt;\n'
+              'Formerly BIOSC-116 (26-27)</p><h4>Student Learning Outcomes</h4><ol><li>Explain.</li></ol>')
+    facts = b.page_facts(course)
+    assert facts == {"page_code": "BIOL 116", "page_title": "Human Biology", "formerly": "BIOSC 116",
+                     "formerly_line": "Formerly BIOSC-116 (26-27)", "slo_heading": True}, facts
+    assert b.page_facts("")["formerly"] is None
+    sources = [{"control_number": "1", "codes_found": ["BIOSC116", "SOCIO120", "ADJUS280"],
+                "source": {"url": "https://x.elumenapp.com/catalog/C/program/a-s-fall-2026"}},
+               {"control_number": "2", "codes_found": ["HORT110"], "source": {"url": "https://x.elumenapp.com/catalog/C/program,b"}},
+               {"control_number": "3", "codes_found": [], "source": None}]
+    asked = []
+
+    def fetch(kind, slug):
+        asked.append((kind, slug))
+        if kind == "program":
+            return '<a href="C/course/biol116">BIOL116</a><a href="C/course/adjus280">x</a><a href="C/course/geol140">y</a>'
+        return course if slug == "biol116" else "<h2>GEOL 140 - Environmental Geology</h2>Student Learning Outcomes"
+    got = b.resolve(["BIOSC 116", "PLUMB 114", "SOCIO 120"], sources, fetch)
+    assert asked == [("program", "a-s-fall-2026"), ("course", "biol116"), ("course", "geol140")], asked  # adjus280 is a record's own code
+    assert list(got["pages"]) == ["BIOSC 116"] and got["pages"]["BIOSC 116"]["path"] == "biol116", got
+    assert got["not_found"] == {"no_link_on_a_program_page_that_prints_it": ["SOCIO 120"],
+                                "printed_by_no_program_page": ["PLUMB 114"]}, got
+    # The sister course's page never stands in: ECON C2001 prints "Formerly ECON-221", so it cannot place ECON 220.
+    sister = '<h2>ECON C2001 - Principles of Microeconomics</h2>Formerly ECON-221 (26-27) Student Learning Outcomes'
+    got2 = b.resolve(["ECON 220"], [{"codes_found": ["ECON220"], "source": {"url": "https://x/catalog/C/program/e"}}],
+                     lambda kind, slug: '<a href="C/course/econc2001">x</a>' if kind == "program" else sister)
+    assert got2["pages"] == {} and got2["not_found"]["no_link_on_a_program_page_that_prints_it"] == ["ECON 220"], got2
+    filed = json.load(open(os.path.join(ROOT, "kb", "reference", "elumen_renamed_course_pages.json")))["colleges"]
+    for slug, e in filed.items():
+        named = set(e["pages"]) | {c for v in e["not_found"].values() for c in v}
+        assert len(named) == len(e["pages"]) + sum(len(v) for v in e["not_found"].values()), slug
+        assert e["catalog"] and e["host"].endswith("elumenapp.com") and e["read_at"], slug
+        for code, pg in e["pages"].items():
+            m = b.FORMERLY.search(pg["formerly_line"])
+            assert m and "%s %s" % (m.group(1), m.group(2)) == code and pg["slo_heading"] is True, (slug, code, pg)
+            assert pg["path"] == b.path_of(pg["page_code"]) != b.path_of(code), (slug, code, pg)
+    dvc = filed["diablo_valley"]
+    assert len(dvc["pages"]) + sum(len(v) for v in dvc["not_found"].values()) == 39, "every one of the 39 empty codes is placed or listed"
+
+
 def main():
     failed = 0
     for i, (name, fn) in enumerate(checks, 1):

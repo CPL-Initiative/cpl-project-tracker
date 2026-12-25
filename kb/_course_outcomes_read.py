@@ -583,12 +583,54 @@ def elumen_index(slug: str) -> dict:
     host = urllib.parse.urlparse(cap.get("catalog_url") or "").netloc
     if not catalog or not host.endswith("elumenapp.com"):
         raise SystemExit("%s: the capture names no eLumen catalog" % slug)
+    codes = index_mod.record_codes([slug])[slug]
+    # A record's old code whose course the catalog serves under a new code the records also name: not asked for.
+    renamed = {c: pg for c, pg in renamed_pages(slug, catalog).items() if c in codes and pg.get("page_code") in codes}
     index = {}
-    for code in index_mod.record_codes([slug])[slug]:
+    for code in codes:
+        if code in renamed:
+            continue
         path = re.sub(r"[^a-z0-9]", "", code.lower())
         index[code] = [{"title": None, "course_id": None,
                         "reports": [EL_COURSE % (catalog, path, host)]}]
-    return {"url": cap["catalog_url"], index_mod.DECIMAL_MARK: True, "index": index}
+    out = {"url": cap["catalog_url"], index_mod.DECIMAL_MARK: True, "index": index}
+    if renamed:
+        out["renamed"] = {slug: renamed}
+    return out
+
+
+# A catalog year can rename a course while the college's loaded records still name its old code beside the new one.
+# Diablo Valley's 2026-2027 catalog moved BIOSC to BIOL and its common-numbered courses to C numbers. The page at the
+# old code's address answers 200 with nothing in it (39 of 61 pages of read 49486489981, filed as printing no
+# outcomes), while the course's own page prints "Formerly BIOSC-116 (26-27)" and its SLOs, which are read and live
+# under BIOL 116 (S878n: 20 of the 39, each live under its new code on 2026-12-25).
+# kb/reference/elumen_renamed_course_pages.json holds each such page, built by kb/_elumen_renamed_course_pages.py from
+# the college's own pages. The index leaves an old code out only for the catalog the list was built from and only
+# when the records name the new code too, so the course is still read once, under the code its page prints; the
+# read's not_read names each old code with its page (renamed_unread). Nothing is filed twice.
+RENAMED_PAGES = os.path.join(HERE, "reference", "elumen_renamed_course_pages.json")
+
+
+def renamed_pages(slug: str, catalog: str, path: str = "") -> dict:
+    """{record code: {"path", "page_code", "formerly_line", ...}} for a college's renamed course pages in this
+    catalog, else {}."""
+    try:
+        with open(path or RENAMED_PAGES) as f:
+            entry = (json.load(f).get("colleges") or {}).get(slug) or {}
+    except FileNotFoundError:
+        return {}
+    return dict(entry.get("pages") or {}) if entry.get("catalog") == catalog else {}
+
+
+def renamed_unread(index: dict) -> list[dict]:
+    """Each (college, old code) an eLumen index leaves out because the catalog serves the course under a new code the
+    records also name, with that code and the line its page prints: the read's not_read names them, so the skip is
+    counted and printed."""
+    return [{"college": slug, "code": code,
+             "why": "the catalog serves this course as %s (its page prints \"%s\"); its outcomes are read under "
+                    "that code" % (pg["page_code"], pg.get("formerly_line") or "Formerly " + code),
+             "page_code": pg["page_code"]}
+            for slug, pages in sorted((index.get("renamed") or {}).items()) for code, pg in sorted(pages.items())]
 
 
 # The Coast district's CourseLeaf catalog serves each course's Course Outline of
@@ -3449,8 +3491,9 @@ def main(argv=None) -> int:
             # On a shared-code host, the codes a college's records name that the index holds only under another
             # college's rows: named, never read for that college (S703).
             # And the codes left unread because one index code holds two courses (folded_unread, S852).
+            # And the old codes of courses the catalog serves under a new code the records also name (S878n).
             "not_read": (shared_code_unread(index, [s for s in a.slugs.split(",") if s])
-                         + folded_unread(index, [s for s in a.slugs.split(",") if s]))}
+                         + folded_unread(index, [s for s in a.slugs.split(",") if s]) + renamed_unread(index))}
     if skipped:
         # A reread that asked only for the courses no filed read holds SLOs for; "wanted" above counts those asked.
         head["new_only"] = skipped
