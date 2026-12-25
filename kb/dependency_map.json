@@ -4,9 +4,9 @@
   "supabase_tables": 545,
   "rpcs": 74,
   "edge_functions": 16,
-  "file_datasets": 1824,
+  "file_datasets": 1825,
   "external_services": 216,
-  "consumers": 876,
+  "consumers": 878,
   "workflows": 86,
   "data_js_files": 73,
   "tabs": 39
@@ -582,6 +582,13 @@
      "line": 574
     },
     {
+     "id": "script:kb/_elumen_renamed_course_pages.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "url",
+     "line": 37
+    },
+    {
      "id": "script:kb/_program_requirements_college.py",
      "kind": "script",
      "direction": "read",
@@ -967,7 +974,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 602
+     "line": 644
     },
     {
      "id": "script:kb/_program_piles_s741_orangecoast.py",
@@ -1414,7 +1421,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2656,
+     "line": 2659,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -4636,7 +4643,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 627
+     "line": 669
     },
     {
      "id": "script:kb/_mtsac_webcms_convert.py",
@@ -7396,7 +7403,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 820
+     "line": 862
     }
    ],
    "served": false,
@@ -7776,7 +7783,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1465,
+     "line": 1468,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -7793,7 +7800,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3402,
+     "line": 3405,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -8049,7 +8056,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 620,
+     "line": 623,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -9540,7 +9547,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 263
+     "line": 264
     }
    ],
    "served": false,
@@ -9553,7 +9560,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 994
+     "line": 995
     }
    ],
    "served": false,
@@ -17944,7 +17951,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1223
+     "line": 1265
     }
    ],
    "served": false,
@@ -17957,7 +17964,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1236
+     "line": 1278
     }
    ],
    "served": false,
@@ -17983,7 +17990,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1233
+     "line": 1275
     }
    ],
    "served": false,
@@ -18027,7 +18034,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1226
+     "line": 1268
     }
    ],
    "served": false,
@@ -18066,7 +18073,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 629
+     "line": 671
     }
    ],
    "served": false,
@@ -18079,7 +18086,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1231
+     "line": 1273
     }
    ],
    "served": false,
@@ -18092,7 +18099,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 162
+     "line": 163
     },
     {
      "id": "script:kb/_collect_hunts.py",
@@ -18112,7 +18119,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1224
+     "line": 1266
     }
    ],
    "served": false,
@@ -18125,7 +18132,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1225
+     "line": 1267
     }
    ],
    "served": false,
@@ -18162,7 +18169,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 3358
+     "line": 3424
     }
    ],
    "served": false,
@@ -21464,7 +21471,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 163
+     "line": 164
     }
    ],
    "served": false,
@@ -22751,7 +22758,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 642
+     "line": 643
     }
    ],
    "served": false,
@@ -22829,7 +22836,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 529
+     "line": 530
     },
     {
      "id": "script:kb/_course_id_rescore_estimate.py",
@@ -25140,7 +25147,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 643
+     "line": 644
     },
     {
      "id": "script:kb/_build_course_top_consensus.py",
@@ -25733,6 +25740,40 @@
    "served": true,
    "main_committers": []
   },
+  "file:kb/reference/elumen_renamed_course_pages.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_course_outcomes_read.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 611
+    },
+    {
+     "id": "script:kb/_elumen_renamed_course_pages.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 36
+    },
+    {
+     "id": "script:kb/_elumen_renamed_course_pages.py",
+     "kind": "script",
+     "direction": "write",
+     "how": "literal",
+     "line": 36
+    },
+    {
+     "id": "script:kb/course_key.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 158
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/reference/esl_level_sets.json": {
    "consumers": [
     {
@@ -26153,7 +26194,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 332
+     "line": 333
     },
     {
      "id": "script:kb/_build_spend_daily.py",
@@ -27505,7 +27546,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 164
+     "line": 165
     }
    ],
    "served": false,
@@ -27518,7 +27559,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 166
+     "line": 167
     }
    ],
    "served": true,
@@ -27748,7 +27789,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 157
+     "line": 158
     },
     {
      "id": "script:kb/_build_commons_status.py",
@@ -27984,7 +28025,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 158
+     "line": 159
     },
     {
      "id": "script:kb/_collected_first_listed.py",
@@ -28033,7 +28074,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 402
+     "line": 404
     }
    ],
    "producers": [
@@ -32842,7 +32883,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 575
+     "line": 576
     },
     {
      "id": "script:kb/_build_commons_status.py",
@@ -32850,6 +32891,13 @@
      "direction": "read",
      "how": "literal",
      "line": 876
+    },
+    {
+     "id": "script:kb/_elumen_renamed_course_pages.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 91
     },
     {
      "id": "script:kb/_prefix_alias_census.py",
@@ -32883,7 +32931,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 802
+     "line": 844
     },
     {
      "id": "script:kb/_laccd_elumen_read.py",
@@ -33162,7 +33210,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 553
+     "line": 560
     },
     {
      "id": "script:scripts/cobix_merge.py",
@@ -34790,7 +34838,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 553
+     "line": 560
     }
    ],
    "served": true,
@@ -42996,7 +43044,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 643
+     "line": 644
     }
    ],
    "served": false,
@@ -43622,7 +43670,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 950,
+     "line": 953,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -73450,7 +73498,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 653,
+     "line": 656,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -83617,7 +83665,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 1804,
+     "line": 1807,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -102908,6 +102956,7 @@
   "kb/reference/cr_review_accepted_d9.json",
   "kb/reference/credential_link_checks.json",
   "kb/reference/dash_aug8_baseline.json",
+  "kb/reference/elumen_renamed_course_pages.json",
   "kb/reference/exhibits_corrections_2026-12-07_emergency_smpl",
   "kb/reference/exhibits_production_2026-12-04",
   "kb/reference/exhibits_production_2026-12-05",

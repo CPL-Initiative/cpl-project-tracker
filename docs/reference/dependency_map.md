@@ -1572,6 +1572,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/reference/cvc_college_ids.json` | tabs: `cpl-pathways` | — |
 | `kb/reference/dash_aug8_baseline.json` | scripts: `excel_to_dashboard.py` | — |
 | `kb/reference/eacr_cip_title_rules.json` | scripts: `excel_to_dashboard.py` | — |
+| `kb/reference/elumen_renamed_course_pages.json` | scripts: `kb/_course_outcomes_read.py`, `kb/_elumen_renamed_course_pages.py`, `kb/course_key.py` | scripts: `kb/_elumen_renamed_course_pages.py` |
 | `kb/reference/esl_level_sets.json` | scripts: `kb/_esl_ladder_relevel_dryrun.py` | — |
 | `kb/reference/exhibits_corrections_2026-12-07_emergency_smpl/emergency_prep.csv` | scripts: `kb/_exhibit_common_subjects_load.py` | — |
 | `kb/reference/exhibits_corrections_2026-12-07_emergency_smpl/smpl.csv` | scripts: `kb/_exhibit_common_subjects_load.py` | — |
@@ -1869,7 +1870,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `quickstart.js` | pages: `CPL_Dashboard.html` | — |
 | `raci.js` | pages: `CPL_Dashboard.html` | — |
 | `read*.json` | scripts: `scripts/next_slo_colleges.py` | — |
-| `read_*.json` | scripts: `kb/_build_commons_data_status.py`, `kb/_build_commons_status.py`, `kb/_prefix_alias_census.py`, `scripts/next_slo_colleges.py` | — |
+| `read_*.json` | scripts: `kb/_build_commons_data_status.py`, `kb/_build_commons_status.py`, `kb/_elumen_renamed_course_pages.py`, `kb/_prefix_alias_census.py`, `scripts/next_slo_colleges.py` | — |
 | `read_*_p*of*.json` | scripts: `kb/_course_outcomes_load.py`, `kb/_course_outcomes_read.py`, `kb/_laccd_elumen_read.py`, `kb/_mid_outcomes_compare.py`, `scripts/cor_drop_intake.py` | — |
 | `receipt_*.json` | scripts: `kb/retired_titles.py` | — |
 | `reflections/build_reflections_summary.py` | workflows: `weekly-reflections-summary.yml` | — |
@@ -2608,7 +2609,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `[^` | scripts: `scripts/library_check.py` |
 | `[a-z0-9]+` | workflows: `sierra-ask.yml` |
 | `alameda.edu` | tabs: `map-queue`, `map-users` |
-| `api-prod.elumenapp.com` | scripts: `kb/_course_outcomes_read.py`, `kb/_program_requirements_college.py` |
+| `api-prod.elumenapp.com` | scripts: `kb/_course_outcomes_read.py`, `kb/_elumen_renamed_course_pages.py`, `kb/_program_requirements_college.py` |
 | `api.anthropic.com` | `edgefn:alt-text-draft`, `edgefn:cpl-chat`, `edgefn:cpl-news-harvest`, `edgefn:library-revise-draft`, `edgefn:slide-script-draft`, `worker:cloudflare-worker-proxy.js`, `worker:worker-to-paste.js` |
 | `api.careeronestop.org` | scripts: `kb/_sync_cos_certifications.py`, `kb/_sync_moc_crosswalk.py` |
 | `api.elevenlabs.io` | scripts: `prototype/showcase_video/narrate.py` |
@@ -2849,5 +2850,5 @@ check these BY HAND before trusting an absence:
 - `library_export.js`
 - `scripts/supabase_migrate.py`
 
-Coverage: 545 Supabase tables · 74 RPCs · 16 edge functions · 1824 file
-datasets · 216 external services · 876 consumers · 86 workflows · 39 tabs.
+Coverage: 545 Supabase tables · 74 RPCs · 16 edge functions · 1825 file
+datasets · 216 external services · 878 consumers · 86 workflows · 39 tabs.
