@@ -107,7 +107,7 @@ function titleBtn(d, title) { const tr = dataRows(d).find((x) => txt(cell(x, d, 
   const t = tab({ commons: COMMONS_DOC, modules: true });
   await until(() => t.d.querySelector("#" + P + "fold #" + P + "pg-attention"));
   const d = t.d, ln = d.querySelector("." + P + "line");
-  const parts = ln ? Array.from(ln.children).filter((x) => !x.classList.contains(P + "sep")).map(txt) : [];
+  const parts = ln ? Array.from(ln.children).map((x) => { const c = x.cloneNode(true); Array.from(c.querySelectorAll("[aria-hidden=true]")).forEach((e) => e.remove()); return txt(c); }) : [];
   check("(1) ⭐ the line reads the course row", parts.join(" | ") === "3,205 of 27,581 cards the auditor scores 0.85 or better | 957 confirmed by a person | 4,179 unit anomalies", parts.join(" | "));
   check("(1) one reader: the Commons file is read once for the tab", t.fetches.filter((u) => /commons\.json/.test(u)).length === 1, t.fetches.join(" | "));
   const links = ln ? Array.from(ln.querySelectorAll("a")) : [];

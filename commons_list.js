@@ -1713,6 +1713,7 @@
         "." + P + "linebar{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;justify-content:space-between;margin:12px 0 10px}",
         "." + P + "line{margin:0;display:flex;flex-wrap:wrap;gap:4px 0;align-items:baseline;color:var(--text-strong)}",
         "." + P + "sep{color:var(--text-muted);margin:0 .55em}",
+        "." + P + "sepitem{display:flex;align-items:baseline;min-width:0;max-width:100%}",
         "." + P + "fold[hidden]{display:none}",
         // The tab's introduction folds with the summary (line's o.top); one rule for every Commons view.
         "[data-cmn-top-folded]{display:none !important}"
@@ -1732,6 +1733,13 @@
       document.head.appendChild(el("style", { id: P + "css", text: rules.join("\n") }));
     }
 
+    /* The Commons stores a count's words in the plural, and its history keys a stall by them (kb/_build_commons_status.py
+       WORDS_BEFORE), so one card is said here. */
+    function oneCard(w) {
+      return String(w || "").replace(/^common courses \(cards\) carry\b/, "common course (card) carries")
+        .replace(/^common courses \(cards\) whose (.*) they carry\b/, "common course (card) whose $1 it carries")
+        .replace(/^common courses \(cards\)/, "common course (card)");
+    }
     /* The line of the reference's counts and the word that folds its cards (see the header). The tab's own class names
        win, so a tab whose line came first keeps its look. */
     function line(o) {
@@ -1740,7 +1748,7 @@
       if (o.row) {
         lineItems(o.row).forEach(function (it) {
           if (it.n == null) { items.push(el("span", { text: "Could not be read: " + it.words })); return; }
-          var text = fmt(it.n) + " " + it.words;
+          var text = fmt(it.n) + " " + (it.n === 1 ? oneCard(it.words) : it.words);
           items.push((o.control && o.control(it.open, text, C.li, C.w)) || el("span", { text: text }));
         });
       } else {
@@ -1748,9 +1756,10 @@
         items.push(el("span", { text: o.error != null ? "The Commons' figures could not be read" + (o.error ? " (" + o.error + ")" : "") : "Reading the Commons' figures" }));
       }
       var p = el("p", { cls: C.line });
+      // A dot and the item after it are one piece, so a wrapped line never leaves the dot alone (phone, 2026-12-24).
       items.forEach(function (n, k) {
-        if (k) p.appendChild(el("span", { cls: C.sep, "aria-hidden": "true", text: "\u00b7" }));
-        p.appendChild(n);
+        if (!k) { p.appendChild(n); return; }
+        p.appendChild(el("span", { cls: P + "sepitem" }, [el("span", { cls: C.sep, "aria-hidden": "true", text: "\u00b7" }), n]));
       });
       // The top of the page folds as one (Sam, 2026-11-05: "make the top cards section collapsible for all commons views.
       // that maximizes my focus on the list"): the summary's cards and the tab's introduction (o.top, CSS selectors).

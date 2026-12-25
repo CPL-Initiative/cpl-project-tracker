@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-23_s866n_chabot_lettered_number_code_rekey.sql
-name=s866n_chabot_lettered_number_code_rekey
+file=kb/migrations/2026-12-25_s876_credential_volume_nightly_refresh.sql
+name=s876_credential_volume_nightly_refresh

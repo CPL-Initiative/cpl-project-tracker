@@ -33,12 +33,12 @@ const FIX = { generated_at: "2026-12-24T14:39:02Z",
     { card: "credentials", lines: [line("credentials_with_credit", 1627, 3183), line("industry_skills", 252, 7522)] },
     { card: "programs", lines: [line("programs_neither", 1124, 19803)] }, { card: "subjects", lines: [line("courses_held_for_code", 0)] }] };
 
-function mount(store, prio) {
+function mount(store, prio, reg) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="commons-root"></div></body></html>', { url: "https://example.org/index.html#commons/lists", runScripts: "dangerously" });
   const w = dom.window;
   store.cpl_team_pass = "phrase";
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
-  const files = { "kb/status/priority_items.json": prio, "kb/status/cdc_integrations.json": INTEG, "kb/status/canonical_lists_registry.json": {},
+  const files = { "kb/status/priority_items.json": prio, "kb/status/cdc_integrations.json": INTEG, "kb/status/canonical_lists_registry.json": reg || {},
     "kb/discipline_canonical_subj4.json": { disciplines: { Biology: { canonical_subj4: "BIOL" }, Chemistry: { canonical_subj4: "CHEM" } } } };
   w.fetch = (url) => {
     const p = String(url).replace(/^https?:\/\/[^/]+/, "").replace(/^\//, "").split("?")[0], j = files[p];
@@ -72,11 +72,14 @@ async function settle() { for (let i = 0; i < 40; i++) await new Promise((r) => 
   check("(K) the figure and its words share one size, with nothing else on the card", /\.ccl-kn-n\{[^}]*font-size:inherit/.test($("#ccl-css").textContent) && $$("#ccl-keys-exhibits > *").every((e) => e.className === "ccl-kn"));
   check("(K) the expander keeps the focus and says it is open", d.activeElement === $('[data-keys="exhibits"]') && d.activeElement.getAttribute("aria-expanded") === "true");
   check("(K) program outcomes are read from the job's own figure", x.L.keyNumbers("plos")[0].n === 4500);
-  check("(K) a list with no key number says so", (click('[data-keys="ppm"]'), /No numbers set/.test(txt($("#ccl-keys-ppm")))));
+  check("(K) a list whose rows cannot be read says TBA, never a zero", (click('[data-keys="ppm"]'), $$("#ccl-keys-ppm .ccl-kn-n").length === 2 && $$("#ccl-keys-ppm .ccl-kn-n").every((n) => txt(n) === "TBA")));
 
   /* (A) */
   click("#ccl-ai-open");
   const ids = () => $$("#ccl-ai-list > li").map((l) => l.getAttribute("data-ai"));
+  check("(A) the page's own button starts on the open card (COBIx for Sam, 2026-12-24)", $("#ccl-ai-scope").value === d.querySelector(".ccl-tab[aria-current]").id.replace("ccl-tab-", ""));
+  pick("#ccl-ai-scope", "");
+  check("(A) with every list in view no other job is offered", !$(".ccl-ai-first"));
   check("(A) five first, then Show all", ids().length === 5 && !!$("#ccl-ai-all"));
   click("#ccl-ai-all");
   check("(A) the Priority List's order leads", ids().slice(0, 5).join() === "confirm,skills,exhibit,catalogdata,signin");
@@ -166,6 +169,46 @@ async function settle() { for (let i = 0; i < 40; i++) await new Promise((r) => 
   check("(A) a failed read says so, never that nothing waits", /could not be read/.test(txt(z.$("#ccl-ai"))) && !/Nothing is waiting/.test(txt(z.$("#ccl-ai"))));
   z.click('[data-keys="exhibits"]');
   check("(K) and its key numbers read TBA", z.$$("#ccl-keys-exhibits .ccl-kn-n").every((n) => txt(n) === "TBA"));
+
+  /* a higher-priority job, the whole card, and a long measure (COBIx for Sam, 2026-12-24) */
+  const CONFIRM = { id: "confirm", name: "Disciplines to confirm", metric: "7 cards", n: 7, card: "courses", list: "sam", pillar: "Curate",
+    rank: {}, order: { card: "subjects", stage: 2, stage_name: "Subjects", gate_job: true, gate_met: false } };
+  const STUCK = { id: "stuck", name: "Outlines", metric: "one long sentence", metric_lines: ["3 await your call", "21 more are loaded", ["15: no course outline", "4: a login"]], n: 3, card: "colleges", list: "sam", pillar: "Collect",
+    rank: {}, order: { card: "colleges", stage: 1, stage_name: "Sources", gate_job: false, gate_met: true } };
+  const h = mount({}, Object.assign({}, FIX, { order_of_operations: REAL.order_of_operations, items: [CONFIRM, STUCK] })); await h.go("credentials");
+  h.click("#ccl-ai-open");
+  check("(P) Credentials names the earlier job, with its reason and two words", /^Higher-priority job first\? Disciplines to confirm\. It holds up stage 2/.test(txt(h.$(".ccl-ai-first"))) && !!h.$("#ccl-ai-switch") && txt(h.$("#ccl-ai-stay")) === "Stay on this card");
+  h.click("#ccl-ai-stay");
+  const kept = !h.$(".ccl-ai-first") && h.$("#ccl-ai-scope").value === "credentials";
+  h.click("#ccl-ai-open");
+  check("(P) Stay keeps the card and hides the line, for the visit", kept && !h.$(".ccl-ai-first"));
+  h.click("#ccl-tab-exhibits"); await settle();
+  const again = !!h.$(".ccl-ai-first");
+  h.click("#ccl-ai-switch");
+  check("(P) another later card still names it, and Switch sets the scope to that job's list", again && h.$("#ccl-ai-scope").value === "courses" && !!h.$('[data-ai="confirm"]') && !h.$(".ccl-ai-first"));
+  h.pick("#ccl-ai-scope", "subjects");
+  check("(P) a card that holds the first job shows nothing", !h.$(".ccl-ai-first"));
+  h.pick("#ccl-ai-scope", "course_slos");
+  check("(P) a card whose stage comes before that job shows nothing", !h.$(".ccl-ai-first"));
+  const stuckLi = h.$('[data-ai="stuck"]');
+  check("(P) a long measure shows as lines and a list, not one sentence", stuckLi.querySelectorAll(".ccl-ai-lines > div").length === 2 && stuckLi.querySelectorAll(".ccl-ai-lines li").length === 2 && !/one long sentence/.test(txt(stuckLi)));
+  h.click("#ccl-desk-close");
+  /* every card has its numbers (Sam, 2026-12-25: "Make sure subjects and other blank details cards have numbers") */
+  const LISTS_REG = JSON.parse(fs.readFileSync("kb/status/canonical_lists_registry.json", "utf8"));
+  const k = mount({}, Object.assign({}, REAL, { coverage: { plos: { needed: 200, collected: 150 } } }), LISTS_REG); await k.go("subjects");
+  for (let i = 0; i < 40 && k.$$(".ccl-prog").some((p) => !txt(p)); i++) await settle();
+  const progOf = (key) => txt(k.$('[data-prog="' + key + '"]')), CARDS = k.$$(".ccl-lc").map((n) => n.getAttribute("data-list"));
+  const blank = CARDS.filter((key) => !/^\d+% \S/.test(progOf(key)));
+  check("(N) every card shows a share and its words", CARDS.length === 15 && !blank.length, blank);
+  k.click("#ccl-keys-all"); await settle();
+  check("(N) every card opens key numbers, none empty", CARDS.every((key) => k.$$("#ccl-keys-" + key + " .ccl-kn-n").length > 0));
+  const inMap = LISTS_REG.agency_issuers.R.filter((x) => /^In MAP/.test(x[1])).length;
+  check("(N) the issuer share is the list's own rows, and program outcomes read both figures",
+    progOf("agency_issuers") === Math.floor(100 * inMap / LISTS_REG.agency_issuers.R.length) + "% are in MAP" && progOf("plos") === "75% of programs collected", [progOf("agency_issuers"), progOf("plos")]);
+  h.$('.ccl-lc[data-list="crs"] .ccl-prog').click(); await settle();
+  check("(P) a press on a card's empty part selects it, said by its title too", h.$("#ccl-tab-crs").getAttribute("aria-current") === "true" && h.$$(".ccl-tab[aria-current]").length === 1);
+  h.click('[data-keys="ppm"]'); await settle();
+  check("(P) the arrow opens numbers and does not select", !!h.$("#ccl-keys-ppm") && h.$("#ccl-tab-crs").getAttribute("aria-current") === "true");
 
   let bad = 0;
   results.forEach((q) => { console.log((q[1] ? "PASS " : "FAIL ") + q[0] + (q[1] || q[2] == null ? "" : "  [" + q[2] + "]")); if (!q[1]) bad++; });
