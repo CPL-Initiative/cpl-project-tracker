@@ -25,7 +25,10 @@ const OLD = /#(coci-lookup|exhibits\/list|commons\/(subjects|jobs|card|bar)|coll
     const r = await J.read(it.id, (f) => Promise.resolve(json(f)));
     check("(2) " + it.id + ": its files read", !r.failed);
     /* Shape only: a re-mint on main may move an id before the job's file is rebuilt, and the page says how many are not on the list. */
-    if (r.keys) check("(2) " + it.id + ": its rows are M-IDs, each once", J.entry(it.id).list === "courses" && r.keys.every((k, i) => /^[A-Z&]+ M\d{4}[A-Z]*$/.test(k) && r.keys.indexOf(k) === i), r.keys.filter((k) => !/^[A-Z&]+ M\d{4}[A-Z]*$/.test(k)).slice(0, 3).join(", "));
+    if (it.id === "nosubj") {
+      const rows = {}; Object.values(json("kb/unified_titles.json")).forEach((v) => { rows[v.unified_title] = 1; });
+      check("(2) nosubj: its rows are credential titles on the Exhibits list, each once", J.entry(it.id).list === "exhibits" && r.keys.length > 0 && r.keys.every((k, i) => rows[k] && r.keys.indexOf(k) === i), r.keys.filter((k) => !rows[k]).slice(0, 3).join(", "));
+    } else if (r.keys) check("(2) " + it.id + ": its rows are M-IDs, each once", J.entry(it.id).list === "courses" && r.keys.every((k, i) => /^[A-Z&]+ M\d{4}[A-Z]*$/.test(k) && r.keys.indexOf(k) === i), r.keys.filter((k) => !/^[A-Z&]+ M\d{4}[A-Z]*$/.test(k)).slice(0, 3).join(", "));
     const t = J.prompt(it), b = J.bot(it);
     check("(3) " + it.id + ": the prompt opens with its bot", t.indexOf(it.owner_bot.area) >= 0 && t.split("\n")[0].indexOf(it.owner_bot.area + " bot") >= 0, t.split("\n")[0]);
     check("(3) " + it.id + ": the prompt names the filtered list and no old address", t.indexOf(J.address(it.id) + " ") > 0 && !OLD.test(t), (t.match(OLD) || [])[0]);

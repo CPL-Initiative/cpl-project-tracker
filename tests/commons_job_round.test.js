@@ -59,15 +59,15 @@ check("(R) ⭐ a move cannot also list the course under the subject it moves to"
 
 /* The page. live: the kb_curation rows; refuse: the save is turned down; dead: the live read fails. */
 function mount(opt) {
-  const jobId = opt.job || "misfile";
-  const dom = new JSDOM('<!doctype html><html><head></head><body><div id="commons-root"></div></body></html>', { url: "https://example.org/index.html#commons/lists/courses/job/" + jobId, runScripts: "dangerously" }), w = dom.window;
+  const jobId = opt.job || "misfile", at = (opt.list || "courses") + "/job/" + jobId;
+  const dom = new JSDOM('<!doctype html><html><head></head><body><div id="commons-root"></div></body></html>', { url: "https://example.org/index.html#commons/lists/" + at, runScripts: "dangerously" }), w = dom.window;
   const store = { cpl_team_pass: "phrase" }, sent = [], live = opt.live || [];
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
   const s = opt.signedOut ? null : { email: "reviewer@example.org", access_token: "t" };
   w.CPL_SESSION = { get: () => s, isFresh: () => true, ensureFresh: () => Promise.resolve(s), authHeaders: (x) => Object.assign({ apikey: "k", Authorization: "Bearer k" }, x || {}) };
   w.prompt = () => "needs a look";
   const job = (id, n) => ({ id, name: "Job " + id, card: "courses", pillar: "Curate", list: "sam", list_n: n, metric: "12 courses to rule on", order: { stage: 3, stage_name: "Courses" }, rank: {}, prompt: "COBI Courses bot, lightning round\nStart with: BIOL M1001.\nHolds: Nothing moves before the next re-mint." });
-  const files = { "kb/status/priority_items.json": { generated_at: "2026-12-25T00:00:00Z", order_of_operations: { stages: [], gates: {}, cards: [] }, items: [job("misfile", 1), job("confirm", 2), job("doubt", 3), job("foldlook", 4), job("foldretire", 5)], card_items: [] },
+  const files = { "kb/status/priority_items.json": { generated_at: "2026-12-25T00:00:00Z", order_of_operations: { stages: [], gates: {}, cards: [] }, items: [job("misfile", 1), job("confirm", 2), job("doubt", 3), job("foldlook", 4), job("foldretire", 5), job("nosubj", 6)], card_items: [] },
     "kb/reference/misfile_held.json": HELD, "kb/reference/misfile_rulings.json": FILE, "kb/discipline_canonical_subj4.json": { disciplines: { Biology: { canonical_subj4: "BIOL" }, Chemistry: { canonical_subj4: "CHEM" }, Physics: { canonical_subj4: "PHYS" } } },
     "unified_courses_index.js": "window.UC=" + JSON.stringify(HELD.rows.map((r) => [r.mid, r.title, "BIOL", "Course"]).concat(opt.courses || [])) + ";" };
   Object.assign(files, opt.files || {});
@@ -77,7 +77,7 @@ function mount(opt) {
     if (/kb_curation/.test(u)) {
       sent.push({ m, u, body: o && o.body ? JSON.parse(o.body) : null });
       /* The table's own rules: an insert that keeps what stands, or one that merges; a delete by field, course, time and owner. */
-      const Q = new URL(String(url)).searchParams, set = (v) => (/^in\.\(/.test(v || "") ? v.slice(4, -1).split(/,(?=")|,(?=[a-z_0-9]+(?:,|$))/).map((x) => x.replace(/^"|"$/g, "")) : /^eq\./.test(v || "") ? [v.slice(3)] : null);
+      const Q = new URL(String(url)).searchParams, set = (v) => (/^in\.\(/.test(v || "") ? v.slice(4, -1).split(/,(?=")|,(?=[a-z_0-9]+(?:,|$))/).map((x) => x.replace(/^"|"$/g, "").replace(/\\(.)/g, "$1")) : /^eq\./.test(v || "") ? [v.slice(3)] : null);
       if (m === "POST") {
         if (typeof opt.refuse === "function" ? opt.refuse(JSON.parse(o.body)) : opt.refuse) return answer(false, 403, { message: "no" });
         const keep = /ignore-duplicates/.test(o.headers.Prefer), out = [];
@@ -103,7 +103,7 @@ function mount(opt) {
   const btn = (t) => Array.from(d.querySelectorAll("#ccol-round button, #ccol-round a")).filter((b) => txt(b).indexOf(t) === 0)[0];
   return { w, d, $, sent, live, key, btn, writes: () => sent.filter((x) => x.m !== "GET"), rows: () => d.querySelectorAll(".ccol-table tbody tr").length, said: () => txt($("#ccol-round [role=status]")), item: () => txt($("#ccol-round .ccol-ai-name")),
     press: async (b) => { if (!b) throw new Error("no such button: " + txt($("#ccol-round"))); b.click(); await settle(); }, pick: async (q, v) => { const e = $(q); e.value = v; e.dispatchEvent(new w.Event("change", { bubbles: true })); await settle(); },
-    open: async () => { await w.CPL_CANONICAL_LISTS.boot($("#commons-root"), "courses/job/" + jobId); await settle(); return true; }, all: () => txt($("#ccol-round")), line: () => txt($("#ccol-job-line")) };
+    open: async () => { await w.CPL_CANONICAL_LISTS.boot($("#commons-root"), at); await settle(); return true; }, all: () => txt($("#ccol-round")), line: () => txt($("#ccol-job-line")) };
 }
 
 (async function () {
@@ -304,6 +304,32 @@ function mount(opt) {
   check("(T) ⭐ the reason saves with it, and the default retires in one row", kv && kv.ruling === "keep" && kv.words === "A college still offers it" && last(p).body[0].course_id === "_CID_FOLD_RETIRE::BIOL M1010" && last(p).body[0].field === "cid_pattern_fold_retire", JSON.stringify(kv));
   await p.press(p.key("a"));
   check("(T) a retirement says nothing is deleted", JSON.parse(last(p).body[0].value).ruling === "retire" && /BIOL M1011 retires at the next re-mint\. Nothing is deleted\./.test(p.said()), p.said());
+
+  /* (N) nosubj: the credentials with no common subject. */
+  const QT = 'The "Gold" Card', CR = "_CREDENTIAL_REVIEW::", NW = { items: [{ title: QT, why: "no signal", issuer: "Local High School", exhibits: ["MAPX-1"] }, { title: "Welding 9", why: "no signal", issuer: "", exhibits: [] },
+    { title: "Lab Safety", why: "courses split", issuer: "", exhibits: ["MAPX-2", "MAPX-3"], suggested: "CHEM" }] };
+  const NF = (o) => Object.assign({ job: "nosubj", list: "exhibits", files: { "kb/exhibit_subject_out/worklist.json": NW, "kb/unified_titles.json": { a: { unified_title: QT }, b: { unified_title: "Lab Safety" }, c: { unified_title: "Welding 9" }, d: { unified_title: "Not Waiting" } } } }, o || {});
+  p = mount(NF({ live: [{ course_id: CR + "Welding 9", field: "subj_override", value: "PHYS", reviewed_at: "2026-12-25T01:00:00Z", reviewer_email: "x@example.org" }] })); await p.open();
+  check("(N) ⭐ the form shows at once, from the guess, which says where it came from and carries no confidence", p.item() === "Lab Safety" && p.$("#ccol-round-to").value === "Chemistry" && /starts from a guess, Chemistry, made from the words in its title/.test(p.all()) && !/of 100|Confidence/.test(p.all()) && !p.btn("Cancel") && !!p.key("s") && !!p.key("h"), p.all().slice(0, 400));
+  check("(N) ⭐ a credential that took a subject since the list was built is not shown, here or in the list beside it", /2 credentials wait/.test(p.all()) && p.rows() === 2, p.rows() + " " + p.all().slice(0, 90));
+  await p.press(p.key("a"));
+  let two = last(p) && last(p).body;
+  check("(N) ⭐ a save is the subject's code and its source, on the credential, and only adds", two && two.length === 2 && two.every((r) => r.course_id === CR + "Lab Safety") && two[0].field === "subj_override" && two[0].value === "CHEM" && two[1].field === "subj_source" && two[1].value === "a reviewer's pick"
+    && /Saved: Lab Safety is under CHEM Chemistry\./.test(p.said()) && p.rows() === 1, JSON.stringify(two) + p.said());
+  await p.press(p.key("u"));
+  check("(N) ⭐ Undo takes both rows back and the credential returns", !p.live.some((r) => r.course_id === CR + "Lab Safety") && p.item() === "Lab Safety" && p.rows() === 2, JSON.stringify(p.live));
+  await p.press(p.key("s"));
+  const sentN = p.writes().length; await p.press(p.key("a"));
+  check("(N) ⭐ with no guess the box is empty, and a save asks for a subject", p.item() === QT && p.$("#ccol-round-to").value === "" && p.writes().length === sentN && p.said() === "Choose a common subject." && /Issuer: Local High School\. No course that gives credit/.test(p.all()), p.said());
+  await p.pick("#ccol-round-to", "Physics"); p.$("#ccol-round-why").value = "It is a physics lab card"; p.$("#ccol-round-why").dispatchEvent(new p.w.Event("input", { bubbles: true })); await p.press(p.key("a"));
+  two = last(p).body;
+  check("(N) ⭐ the reason goes with the source, and a title with quotes saves and comes back", two[0].course_id === CR + QT && two[0].value === "PHYS" && two[1].value === "a reviewer's pick: It is a physics lab card", JSON.stringify(two));
+  await p.press(p.key("u"));
+  check("(N) and Undo reaches it too", !p.live.some((r) => r.course_id === CR + QT), JSON.stringify(p.live.map((r) => r.course_id)));
+  p = mount(NF()); await p.open(); p.live.push({ course_id: CR + "Lab Safety", field: "subj_override", value: "PHYS", reviewed_at: "2026-12-25T18:00:00Z", reviewer_email: "x@example.org" }); await p.press(p.key("a"));
+  check("(N) ⭐ a subject someone saved meanwhile stands", p.writes().length === 0 && p.said() === "Not saved: it already has the subject PHYS. That subject stands." && p.live[0].value === "PHYS", p.said());
+  p = mount(NF({ signedOut: true })); await p.open(); p.key("a").click(); await settle();
+  check("(N) signed out, Save and Hold wait for a sign-in and nothing is sent", p.key("a").disabled && p.key("h").disabled && !p.key("s").disabled && p.writes().length === 0);
 
   results.forEach(([n, ok, why]) => { if (!ok) console.log("FAIL " + n + (why == null ? "" : "\n     " + why)); else pass++; });
   console.log(pass + "/" + results.length + " checks passed");
