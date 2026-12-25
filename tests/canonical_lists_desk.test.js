@@ -104,6 +104,12 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   check("(J) a bot id that is not one makes no link", !j.$("#ccol-ai-bot") && !!j.$("#ccol-ai-copy"));
   await j.go("exhibits/job/misfile");
   check("(J) a job asked for on another list opens that list with no job", !j.L.opened().job && !j.$("#ccol-job-line"));
+  /* A cold deep link: the job's items land before the Priority List file does. */
+  const c = mount({}, JOBFIX, null, JOBFILES), real = c.w.fetch; let land = null;
+  c.w.fetch = (u) => (/priority_items\.json/.test(String(u)) ? new Promise((r) => { land = () => r(real(u)); }) : real(u));
+  await c.go("courses/job/misfile");
+  const cold = txt(c.$("#ccol-job-line")); land(); await settle();
+  check("(J) ⭐ a cold link never says the job has left the Priority List, and takes its name when the list lands", /^Filtered to this job: 1 row/.test(cold) && /^Filtered to job 1, Job misfile: 1 row/.test(txt(c.$("#ccol-job-line"))), cold + " | " + txt(c.$("#ccol-job-line")));
   }
 
   /* (K) the committed file */

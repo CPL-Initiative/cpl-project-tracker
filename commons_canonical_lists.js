@@ -103,7 +103,8 @@
   function jobLine(rows) {
     var it = state.job && jobOf(state.job), r = state.jobRead[state.job];
     if (!state.job) return null;
-    var name = it ? (it.list === "sam" ? "job " + it.list_n + ", " : "") + it.name : "a job that is no longer on the Priority List";
+    /* Until the Priority List file is in, the job has no name here and nothing is said about it. */
+    var name = it ? (it.list === "sam" ? "job " + it.list_n + ", " : "") + it.name : PRIO.data ? "a job that is no longer on the Priority List" : "this job";
     /* An item the list does not carry is counted here, never dropped in silence. */
     var here = r && r.by ? bagFor(state.tab).rows.filter(function (x) { return r.by[x.code]; }).length : 0, off = r && r.by && bagFor(state.tab).rows.length ? r.n - here : 0;
     var said = !r ? "Reading " + name + "…" : r.failed ? "The items of " + name + " could not be read, so the whole list shows." : r.by
@@ -2184,6 +2185,23 @@
       ".ccol .ccol-head :focus-visible{outline-color:var(--on-seal-blue);}",
       "#ccol-ai-open{font-size:14px;padding:8px 18px;background:var(--cmn-gold);border-color:var(--cmn-gold);color:var(--cmn-ask-fg);}",
       ".ccol-frame{margin-top:-64px;position:relative;}",
+      /* The bar is the sheet's first row, so it rises out of the masthead with the cards. */
+      ".ccol-phase{position:relative;margin:-64px 0 0;padding:10px 16px;background:var(--cmn-surface);border-radius:8px 8px 0 0;border-bottom:1px solid var(--cmn-line);font-size:14px;color:var(--cmn-ink);}.ccol-phase+.ccol-frame{margin-top:0;}",
+      ".ccol-phase+.ccol-frame .ccol-tabs{border-top-left-radius:0;border-top-right-radius:0;}",
+      ".ccol-phase-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;}.ccol-phase-row strong{color:var(--seal-blue-text);}",
+      ".ccol-phase-part{display:flex;flex:1 1 360px;align-items:center;gap:4px 12px;min-width:0;}.ccol-phase-w{white-space:nowrap;}.ccol-phase-short{display:none;}",
+      ".ccol-phase-bar{display:flex;gap:2px;flex:1 1 90px;min-width:60px;height:6px;border-radius:3px;overflow:hidden;background:var(--cmn-line);}",
+      ".ccol-phase-bar i{display:block;height:6px;}.ccol-phase-before{background:var(--seal-blue-text);}.ccol-phase-late{background:color-mix(in srgb,var(--seal-blue-text) 55%,var(--cmn-surface));}",
+      ".ccol-phase-details{margin-top:10px;padding-top:10px;border-top:1px solid var(--cmn-line);}.ccol-phase-details p{margin:8px 0 0;}.ccol-phase-asof{color:var(--cmn-ink-2);}",
+      ".ccol-phase-scroll{overflow-x:auto;}.ccol-phase-table{width:100%;border-collapse:collapse;font-size:14px;}.ccol-phase-table th,.ccol-phase-table td{padding:6px 8px;text-align:left;vertical-align:top;border-bottom:1px solid var(--cmn-line);}",
+      ".ccol-phase-table thead th{font-weight:700;border-bottom:2px solid var(--seal-blue-text);}.ccol-phase-table tbody th{font-weight:400;}.ccol-phase-table td{white-space:nowrap;}",
+      "@media (max-width:900px){.ccol-phase{padding:10px 12px;}.ccol-phase-part{flex:1 1 100%;}.ccol-phase-table{min-width:760px;}}",
+      ".ccol-phase-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px 32px;margin-top:14px;}.ccol-phase-fig{margin:0;min-width:0;}.ccol-phase-fig figcaption{font-weight:700;color:var(--seal-blue-text);}",
+      ".ccol-phase-fig p.ccol-phase-scale,.ccol-phase-fig p.ccol-phase-days,.ccol-phase-fig p.ccol-phase-say{margin:2px 0 4px;color:var(--cmn-ink-2);}.ccol-phase-days{display:flex;justify-content:space-between;}",
+      ".ccol-phase-plot{display:block;width:100%;height:96px;overflow:visible;}.ccol-phase-plot *{vector-effect:non-scaling-stroke;fill:none;}.ccol-phase-line{stroke:var(--seal-blue-text);stroke-width:2;stroke-linejoin:round;}",
+      ".ccol-phase-base{stroke:var(--cmn-line);stroke-width:1;}.ccol-phase-need{stroke:var(--cmn-ink-2);stroke-width:1.5;stroke-dasharray:6 4;}.ccol-phase-hair{stroke:var(--cmn-ink-2);stroke-width:1;}",
+      ".ccol-phase-fold{margin-top:6px;}.ccol-phase-fold summary{cursor:pointer;color:var(--seal-blue-text);min-height:24px;}.ccol-phase-daily{max-width:560px;min-width:0;}",
+      "@media (max-width:560px){.ccol-phase-row{gap:2px 12px;}.ccol-phase-long{display:none;}.ccol-phase-short{display:inline;min-width:16.5em;}}",
       ".ccol-tabs{gap:1px;padding:0;border:0;background:var(--cmn-line);border-radius:8px;overflow:hidden;align-items:stretch;margin-bottom:32px;box-shadow:0 12px 32px color-mix(in srgb,var(--seal-blue) 14%,transparent);}",
       ".ccol-lc{position:relative;border:0;border-radius:0;padding:12px 6px;min-height:92px;cursor:pointer;}.ccol-lc:hover{background:var(--cmn-head-bg);}.ccol-lc:focus{outline:none;}",
       ".ccol-lc:has(>[aria-current=true]){background:var(--cmn-head-bg);box-shadow:inset 0 0 0 1px var(--cmn-line);}",
@@ -2631,7 +2649,7 @@
   }
   function listCards(tab) {
     /* Every card is drawn closed; settleRows opens them once the page has a width. */
-    var ul = el("ul", { class: "ccol-tabs", "aria-label": "Canonical lists" });
+    var ul = el("ul", { class: "ccol-tabs", "aria-label": "Lists" });
     shownLists().forEach(function (key) {
       var on = key === cardOf(tab);
       var b = el("button", { type: "button", class: "ccol-tab", id: "ccol-tab-" + key, "aria-current": on ? "true" : null, "aria-controls": "ccol-panel" });
@@ -2654,12 +2672,117 @@
     shownLists().forEach(function (k) { swap(host.querySelector('[data-prog="' + k + '"]'), progressLine(k)); });
     shownLists().forEach(function (k) { var old = host.querySelector("#ccol-keys-" + k); if (old) swap(old, keyBody(k)); });
     if (state.desk === "assist") swap(host.querySelector("#ccol-ai"), assistDesk());
+    swap(host.querySelector("#ccol-phase"), phaseBar());
+    if (state.job) swap(host.querySelector("#ccol-job-line"), jobLine(shownRows()));
+  }
+  /* ── Phase 1, one slim bar under the masthead (Sam, 2026-12-24: "a magic progress bar at the top that showed where we've
+     been, are going, and eta") ──
+     Every figure is the front page's own: scripts/build_priority_items.js writes commons_front.js phaseOne into
+     kb/status/priority_items.json as `phase1`, so the two pages cannot disagree. A bar has three parts: done before, done in
+     the last 14 days (the days its date is worked out from) and left. A figure the file does not hold reads TBA. */
+  function phaseDay(iso, short) {
+    var t = new Date(String(iso || "").slice(0, 10) + "T12:00:00Z");
+    return !iso || isNaN(t) ? "TBA" : t.toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: short ? "short" : "long", day: "numeric" });
+  }
+  function phaseOf(l) {
+    var known = !!l && typeof l.n === "number" && l.of > 0, late = known && l.done14 > 0 ? Math.min(l.n, l.done14) : 0;
+    var share = known ? (Math.round(l.n / l.of * 1000) / 10).toFixed(1) + "%" : "TBA";
+    return { known: known, share: share, before: known ? (l.n - late) / l.of * 100 : 0, late: known ? late / l.of * 100 : 0,
+      words: known ? fmt(l.n) + " of " + fmt(l.of) + " " + l.unit + " (" + share + ")" : "TBA" };
+  }
+  function phasePart(name, l) {
+    var f = phaseOf(l), eta = l && l.eta ? phaseDay(l.eta) : "TBA";
+    return el("div", { class: "ccol-phase-part" }, [
+      el("span", { class: "ccol-phase-w ccol-phase-long", text: name + ": " + (f.known ? f.words + ", " : "") + "ETA " + eta }),
+      /* A phone shows the share and the date; the count is in the bar's own name and in Details. */
+      el("span", { class: "ccol-phase-w ccol-phase-short", text: name + ": " + (f.known ? f.share + ", " : "") + "ETA " + eta }),
+      el("span", { class: "ccol-phase-bar", role: "img", "aria-label": name + " progress: " + f.words + (f.known ? ", " + (l.done14 == null ? "" : fmt(l.done14) + " done in the last 14 days, ") + fmt(l.left) + " left" : "") + "." }, [
+        el("i", { class: "ccol-phase-before", style: "width:" + f.before.toFixed(2) + "%" }), el("i", { class: "ccol-phase-late", style: "width:" + f.late.toFixed(2) + "%" })])]);
+  }
+  function phaseBar() {
+    var P = (PRIO.data || {}).phase1 || null, open = !!P && !!state.phaseOpen;
+    function line(k) { return ((P && P.lines) || []).filter(function (l) { return l.key === k; })[0]; }
+    return el("section", { class: "ccol-phase", id: "ccol-phase", "aria-label": "Phase 1 progress" }, [
+      el("div", { class: "ccol-phase-row" }, [el("strong", { text: "Phase 1" }), phasePart("Collect", line("programs")), phasePart("Curate", line("curate")),
+        P ? wordBtn(open ? "Close details" : "Details", function () {
+          state.phaseOpen = !open;
+          var old = state.host.querySelector("#ccol-phase"), now = phaseBar();
+          old.parentNode.replaceChild(now, old);
+          now.querySelector("#ccol-phase-more").focus();
+        }, { id: "ccol-phase-more", "aria-expanded": open ? "true" : "false", "aria-controls": "ccol-phase-details" }) : null]),
+      open ? phaseDetails(P) : null]);
+  }
+  /* One line's last 30 days: a solid line, the pace its date needs dashed, one axis. A day whose count changed because the
+     counting rule changed is no day's work, so the line leaves it out and the words over the chart name it. The pointer or the
+     arrow keys read one day; the table holds them all. */
+  function phaseChart(title, noun, D, need) {
+    var NS = "http://www.w3.org/2000/svg", W = 600, H = 96, n = D.length, at = n - 1;
+    var plain = D.filter(function (d) { return typeof d.n === "number" && !d.change; }).map(function (d) { return d.n; });
+    var top = Math.max.apply(null, plain.concat([typeof need === "number" ? need : 0, 1]));
+    function x(i) { return (i + 0.5) * W / n; }
+    function y(v) { return H - Math.min(v, top) / top * (H - 6); }
+    function mark(tag, cls, a) { var m = document.createElementNS(NS, tag); m.setAttribute("class", cls); Object.keys(a).forEach(function (k) { m.setAttribute(k, a[k]); }); return m; }
+    var svg = mark("svg", "ccol-phase-plot", { viewBox: "0 0 " + W + " " + H, preserveAspectRatio: "none", "aria-hidden": "true" }), path = "", pen = false;
+    svg.appendChild(mark("line", "ccol-phase-base", { x1: 0, x2: W, y1: H, y2: H }));
+    if (typeof need === "number") svg.appendChild(mark("line", "ccol-phase-need", { x1: 0, x2: W, y1: y(need), y2: y(need) }));
+    D.forEach(function (d, i) { if (typeof d.n !== "number" || d.change) { pen = false; return; } path += (pen ? "L" : "M") + x(i).toFixed(1) + " " + y(d.n).toFixed(1); pen = true; });
+    svg.appendChild(mark("path", "ccol-phase-line", { d: path }));
+    var hair = mark("line", "ccol-phase-hair", { y1: 0, y2: H });
+    svg.appendChild(hair);
+    var say = el("p", { class: "ccol-phase-say", "aria-live": "polite" });
+    function read(i) {
+      at = Math.max(0, Math.min(n - 1, i));
+      hair.setAttribute("x1", x(at)); hair.setAttribute("x2", x(at));
+      var d = D[at];
+      say.textContent = phaseDay(d.day) + ": " + (typeof d.n === "number" ? fmt(d.n) + " " + noun : "no count") + (d.change ? ", with a change that day in what is counted" : "") + ".";
+    }
+    var plot = el("div", { class: "ccol-phase-chart", tabindex: "0", role: "group", "aria-label": title + ", " + phaseDay(D[0].day) + " to " + phaseDay(D[n - 1].day) + ". The left and right arrow keys read one day at a time." }, [svg]);
+    plot.addEventListener("pointermove", function (e) { var r = plot.getBoundingClientRect(); if (r.width) read(Math.floor((e.clientX - r.left) / r.width * n)); });
+    plot.addEventListener("keydown", function (e) {
+      var to = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: n - 1 }[e.key];
+      if (to != null) { e.preventDefault(); read(to); }
+    });
+    read(at);
+    var off = D.filter(function (d) { return d.change; }).map(function (d) { return phaseDay(d.day, true); });
+    return el("figure", { class: "ccol-phase-fig" }, [el("figcaption", { text: title }),
+      el("p", { class: "ccol-phase-scale", text: "Up to " + fmt(top) + " a day." + (typeof need === "number" ? " Dashed: the " + fmt(need) + " a day the date needs." : "") + (off.length ? " Left off the line: " + off.join(" and ") + ", when what is counted changed." : "") }), plot,
+      el("p", { class: "ccol-phase-days" }, [el("span", { text: phaseDay(D[0].day, true) }), el("span", { text: phaseDay(D[n - 1].day, true) })]), say]);
+  }
+  function phaseCharts(P) {
+    var C = (P.daily || {}).collect || [], U = (P.daily || {}).curate || [], by = {}, days = [];
+    function need(k) { return ((P.lines || []).filter(function (l) { return l.key === k; })[0] || {}).need; }
+    [["c", C], ["u", U]].forEach(function (g) { g[1].forEach(function (d) { if (!by[d.day]) { by[d.day] = {}; days.push(d.day); } by[d.day][g[0]] = d; }); });
+    function cell(d) { return el("td", { text: !d || typeof d.n !== "number" ? "No count" : fmt(d.n) + (d.change ? ", with a counting change" : "") }); }
+    if (!days.length) return null;
+    return el("div", {}, [el("div", { class: "ccol-phase-figs" }, [C.length ? phaseChart("Programs collected each day", "programs collected", C, need("programs")) : null,
+      U.length ? phaseChart("Items curated each day", "items curated", U, need("curate")) : null]),
+      el("details", { class: "ccol-phase-fold" }, [el("summary", { text: "Daily figures" }), el("div", { class: "ccol-phase-scroll", role: "region", "aria-label": "Daily figures", tabindex: "0" }, [el("table", { class: "ccol-phase-table ccol-phase-daily" }, [
+        el("thead", {}, [el("tr", {}, ["Day", "Programs collected", "Items curated"].map(function (h) { return el("th", { scope: "col", text: h }); }))]),
+        el("tbody", {}, days.sort().reverse().map(function (k) { return el("tr", {}, [el("th", { scope: "row", text: phaseDay(k, true) }), cell(by[k].c), cell(by[k].u)]); }))])])])]);
+  }
+  function phaseDetails(P) {
+    function num(v, after) { return typeof v === "number" ? fmt(v) + (after || "") : "TBA"; }
+    function stamp(iso) {
+      var t = new Date(iso);
+      return !iso || isNaN(t) ? "TBA" : t.toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) + " PT";
+    }
+    var heads = ["Line", "Done", "Left", "Last 14 days", "Last 7 days", "The date needs", "ETA"];
+    return el("div", { class: "ccol-phase-details", id: "ccol-phase-details" }, [
+      el("div", { class: "ccol-phase-scroll", role: "region", "aria-label": "Phase 1, line by line", tabindex: "0" }, [el("table", { class: "ccol-phase-table" }, [
+        el("thead", {}, [el("tr", {}, heads.map(function (h) { return el("th", { scope: "col", text: h }); }))]),
+        el("tbody", {}, (P.lines || []).map(function (l) {
+          return el("tr", { "data-line": l.key }, [el("th", { scope: "row", text: l.words })].concat([phaseOf(l).words, num(l.left), num(l.done14, " done"), num(l.p7, " a day"), num(l.need, " a day"), phaseDay(l.eta, true)]
+            .map(function (t) { return el("td", { text: t }); })));
+        }))])]),
+      phaseCharts(P),
+      el("p", { text: "Collect. " + ((P.notes || {}).collect || "TBA") }), el("p", { text: "Curate. " + ((P.notes || {}).curate || "TBA") + " The four lists are exhibit titles, common courses, credit recommendations and common subjects." }),
+      el("p", { class: "ccol-phase-asof", text: "Each date is estimated from the last 14 days, and it can move. Collect was counted on " + stamp(P.census_at) + ", Curate on " + phaseDay(P.curate_day) + "." })]);
   }
   function deskHead(tab) {
     var L = layout();
     var ai = el("button", { type: "button", class: "ccol-assist", id: "ccol-ai-open", "aria-expanded": state.desk === "assist" ? "true" : "false", text: "AI Assist" });
     ai.addEventListener("click", function () { openAssist(cardOf(state.tab)); });   /* it starts on the open card; "Look at" widens it */
-    return el("div", { class: "ccol-head" }, [el("div", {}, [el("h2", { id: "ccol-h", text: "Canonical lists" }),
+    return el("div", { class: "ccol-head" }, [el("div", {}, [el("h2", { id: "ccol-h", text: "College Collections" }),
       el("p", { class: "ccol-intro", text: "The shared names behind credit for prior learning." })]), el("span", { class: "ccol-head-acts" }, [
       wordBtn("Show numbers", function () {
         L.open = [].every.call(state.host.querySelectorAll(".ccol-lc"), function (li) { return li.hasAttribute("data-open"); }) ? [] : TABS.slice();
@@ -2927,6 +3050,7 @@
     var meta = META[tab];
     var bag = bagFor(tab);
     root.appendChild(deskHead(tab));
+    root.appendChild(phaseBar());
     var frame = el("div", { class: "ccol-frame" }), main = el("div", { class: "ccol-main" });
     root.appendChild(frame);
     frame.appendChild(main);
@@ -3980,11 +4104,11 @@
     if (!session()) {
       root.textContent = "";
       var gate = el("div", { class: "ccol", "data-ccol-root": "1" });
-      gate.appendChild(el("h2", { text: "Canonical lists" }));
+      gate.appendChild(el("h2", { text: "College Collections" }));
       gate.appendChild(el("p", { class: "ccol-cap", text: "These lists are team working material. A reviewer magic link also opens this page." }));
       if (window.CPL_TEAM_PHRASE && typeof CPL_TEAM_PHRASE.lockedBanner === "function") {
         gate.appendChild(CPL_TEAM_PHRASE.lockedBanner({
-          what: "Canonical lists are team working material. A reviewer magic link also opens this page. Each list"
+          what: "College Collections is team working material. A reviewer magic link also opens this page. Each list"
         }));
       } else {
         var p = el("p", { "data-tp-locked": "", text: "You are not signed in. Unlock with the team phrase, or open a reviewer magic link. The About menu in the header holds the same box." });

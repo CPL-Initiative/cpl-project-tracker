@@ -91,7 +91,10 @@ present design avoids.
 3. **One table of old addresses.** `tabs.js` has five redirect functions today, and step 17 adds nine addresses. PR 2 puts them in one table, each
    old address with its new home. The router reads it in PR 7. The link map reads it from PR 2 on, so *old view* is defined once.
 4. **The name.** *College Collections* also names the ETA card on the Collect view and a Library page (College Collections Plan). When PR 3 brings the
-   progress bar over, that card's label becomes *Collection ETA*. The Library page keeps its title.
+   progress bar over, that card's label becomes *Collection ETA*. The Library page keeps its title. *Done in step 3, and the lists page took the name.*
+5. **One answer for the dates (step 3).** The front page's Phase 1 sums are one function, `phaseOne`. The Priority List build writes its answer as
+   `phase1`, and CC draws that, so the two pages cannot disagree and CC loads no 800 KB history file. Moving the sums showed that the front page's
+   Curate share also counted 666 subject-work items, which Sam ruled are credit only (2026-11-30). It read 68%; both pages now read 67%.
 
 ## 5. The link map (PR 2)
 

@@ -747,11 +747,11 @@
      and local subject titles we'll be establishing from catalog data?"): #commons/subjects, #commons/subjects/<college
      slug> and #commons/subjects/disagree open it; commons_subjects.js draws it from kb/status/local_subject_titles.json. */
   var SUBJ = { on: false, view: "" };
-  /* Canonical lists (#commons/lists and #commons/lists/<tab>). Team phrase or magic link, in the list module. */
+  /* College Collections, the canonical lists (#commons/lists and #commons/lists/<tab>). Team phrase or magic link, in the list module. */
   var LISTS = { on: false, tab: "" };
   function showLists(root) {
     function go() {
-      if (!window.CPL_CANONICAL_LISTS) { notice(root, "Canonical lists (commons_canonical_lists.js) could not be loaded. Reload the tab to try again."); return null; }
+      if (!window.CPL_CANONICAL_LISTS) { notice(root, "College Collections (commons_canonical_lists.js) could not be loaded. Reload the tab to try again."); return null; }
       return CPL_CANONICAL_LISTS.boot(root, LISTS.tab, { noted: function (h) {
         seenHash = h;
         var rest = String(h || "").replace(/^#/, "");

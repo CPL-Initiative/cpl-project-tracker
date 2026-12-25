@@ -745,7 +745,7 @@
       R.mount(refresh, line, { overlays: function () { return refreshLive(NOW.M); }, onRebuilt: rebuilt }).then(null, function () { return null; });
     }
     return el("header", { cls: "cmn-top cmf-top" }, [
-      el("div", { cls: "cmf-top-row" }, [el("h2", { cls: "cmn-title", id: "cmf-h", text: "CPL Commons" }), el("span", { cls: "cmf-top-acts" }, [jobs, " ", el("a", { href: "#commons/lists", cls: "cmn-word", text: "Canonical lists" }), " ", refresh, refresh ? " " : null, all])]),
+      el("div", { cls: "cmf-top-row" }, [el("h2", { cls: "cmn-title", id: "cmf-h", text: "CPL Commons" }), el("span", { cls: "cmf-top-acts" }, [jobs, " ", el("a", { href: "#commons/lists", cls: "cmn-word", text: "College Collections" }), " ", refresh, refresh ? " " : null, all])]),
       line,
       el("div", { cls: "cmn-rule", "aria-hidden": "true" }),
       p(["Workspace to collect, curate, and connect common datasets: catalogs with program and course requirements, PLOs, SLOs, objectives, and attributes; CPL credentials and exhibits with credit recommendations and skills; and connections to the related datasets and platforms needed to clarify paths, in one integrated statewide view."], "cmn-lede"),
@@ -790,6 +790,61 @@
     return out;
   }
 
+  /* ── Phase 1 in figures (College Collections, step 3) ──
+     One answer for the two dates, the four lines and the words under them. The box below draws from it, and
+     scripts/build_priority_items.js writes phaseOne(M) into kb/status/priority_items.json as `phase1`, which the lists
+     page's progress bar reads, so the two pages cannot disagree. Each line: n of of done, left, done14 (the last 14
+     days, which the dates are worked out from), p7 (a day, over the last 7), need (a day, to make the date) and dateN. */
+  function phaseLines(M) {
+    var P = M.programs, E = M.collectEta, Q = M.curation, QC = curateFigures(M) || {}, Co = M.courses || {}, OB = M.outcomeBurns || {}, TW = M.two;
+    var lastN = TW.length ? TW[TW.length - 1].n : null, dates = E.doneN != null && lastN != null && E.doneN > lastN;
+    function per(left) { return left != null && dates ? left / (E.doneN - lastN) : null; }   /* courses are paced to the Collect date */
+    var sloV = TW.filter(function (q) { return q.slo != null; }), slo30 = sloV.length ? sloV.reduce(function (s, q) { return s + q.slo; }, 0) / sloV.length : null;
+    /* The SLO and objective lane (S812, COBIx's audit of Dec 15): each its own burndown against the Active-program courses,
+       the 14-day done rate with the ratchet, so the fast lane shows its own date beside program records. */
+    var sloB = OB.slo, objB = OB.obj, col = P.complete + (P.gapsNoted || 0), courses = Co.active > 0;
+    var undated = (Q.undated || []).map(function (r) { return r.name; }).join(", ");
+    return {
+      programs: { n: col, of: P.target, share: P.target > 0 ? col / P.target : null, left: P.left, done14: P.done14, p7: M.pace7, need: M.needPace, dateN: E.doneN },
+      slos: { n: courses ? Co.slo : null, of: courses ? Co.active : null, share: courses && Co.slo != null ? Co.slo / Co.active : null, left: Co.sloLeft, done14: sloB ? sloB.done14 : null,
+        p7: M.slo7 ? M.slo7.pace : null, need: per(Co.sloLeft),
+        dateN: sloB && sloB.dateN != null ? sloB.dateN : Co.sloLeft != null && lastN != null && slo30 > 0 ? lastN + Math.ceil(Co.sloLeft / slo30) : null },
+      objectives: { n: courses ? Co.obj : null, of: courses ? Co.active : null, share: courses && Co.obj != null ? Co.obj / Co.active : null, left: Co.objLeft, done14: objB ? objB.done14 : null,
+        p7: objB && objB.done7 != null ? objB.done7 / 7 : null, need: per(Co.objLeft), dateN: objB && objB.dateN != null ? objB.dateN : null, burn: objB },
+      curate: { n: QC.of > 0 ? QC.settled : null, of: QC.of > 0 ? QC.of : null, share: QC.of > 0 ? QC.settled / QC.of : null, left: QC.left == null ? null : QC.left, done14: QC.done14 == null ? null : QC.done14,
+        p7: QC.p7 == null ? null : QC.p7, need: QC.need == null ? null : QC.need, dateN: QC.dateN == null ? null : QC.dateN },
+      notes: {
+        /* What the Curate date rests on; "" while it has no date, when curate says why. */
+        curate_date: QC.dateN == null ? "" : "Date from the last 14 days: " + fmt(QC.done14) + " curated, " + fmt(QC.added14) + " added, " + fmt(QC.left) + " left at " + (QC.p14 == null ? "TBA" : fmt(Math.round(QC.p14))) + " items a day.",
+        collect: P.left <= 0 ? "Every offered program is collected, complete or with a gap noted."
+      : E.doneN != null ? "Set by program records: about " + fmt(P.left) + " " + CL().of("offered", "programs") + " left at about " + fmt(Math.round(P.rate)) + " a day, the last 14 days' rate (" + fmt(P.done14) + " collected, " + fmt(P.added14 || 0) + " added)."
+      : E.why === "pace" ? "TBA: no offered program was collected in the last 14 days." : "TBA: the last 7 days hold a count on fewer than " + MIN_DAYS + " days.",
+        curate: Q.day != null ? (Q.last ? "Set by " + Q.last.name + ": " + fmt(Q.last.remaining) + " left at about " + fmt(Math.round(Q.last.pace)) + " a day." : "Every reference is complete.")
+          : Q.why === "file" ? "TBA: the daily series of the Commons references could not be read." : Q.why === "days" ? "TBA: the last 7 days hold a count on fewer than " + MIN_DAYS + " days."
+          : "TBA: " + undated + " curated nothing in the last 7 days."
+      }
+    };
+  }
+  /* The same figures as plain data: whole numbers, ISO days, and the 30 daily counts behind the two charts. */
+  function phaseOne(M) {
+    var F1 = phaseLines(M), Q = M.curation, TW = M.two, QD = Q.days || [];
+    function whole(v) { return typeof v === "number" && isFinite(v) ? Math.round(v) : null; }
+    function line(key, words, unit) {
+      var L = F1[key];
+      return { key: key, words: words, unit: unit, n: whole(L.n), of: whole(L.of), left: whole(L.left), done14: whole(L.done14), p7: whole(L.p7), need: whole(L.need), eta: L.dateN == null ? null : dstr(L.dateN) };
+    }
+    function days(D, words) {
+      return D.map(function (d) { return { day: dstr(d.n), n: whole(d.v), change: d.bar > 0 ? words(d) : undefined }; });
+    }
+    return {
+      census_at: M.censusAt == null ? null : new Date(M.censusAt).toISOString(), collect_day: dstr(M.lastN), curate_day: Q.lastN == null ? null : dstr(Q.lastN),
+      lines: [line("programs", "Programs", "programs"), line("slos", "Courses with SLOs", "courses"), line("objectives", "Courses with objectives", "courses"),
+        line("curate", "Items to curate, four lists", "items")],
+      notes: { collect: F1.notes.collect, curate: F1.notes.curate_date || F1.notes.curate },
+      daily: { collect: days(TW, function (d) { return d.ruleWords; }), curate: days(QD, function (d) { return d.rule; }) }
+    };
+  }
+
   /* ── the ETA widget (item 3): two estimated dates, each "Phase 1" a link to the Plan card ── */
   function etaLine(label, dayN, note, methodKids) {
     var m = methodKids ? more(methodKids) : {};
@@ -804,16 +859,12 @@
     /* (Sam, 8:38 to 8:41 PM PT): side by side, one title line and one dense stat strip per chart, small type,
        direct labels on the lines instead of legends. The title shrinks 12.5px to 12px, then shorter wording; the strip
        is 11px with shorter wording before an ellipsis. Full words stay as screen-reader text and in the sidebars. */
-    var P = M.programs, E = M.collectEta, Q = M.curation;
+    var P = M.programs, E = M.collectEta, Q = M.curation, F1 = phaseLines(M);
     function sd(n) { return new Date(n * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }); }
     var colCount = "Programs: " + fmt(P.complete + (P.gapsNoted || 0)) + " of " + fmt(P.target) + " " + CL().of("offered", "programs") + " collected (" + pct1(P.share) + "). " + notInCatalogWords(P) + ". " + CL().label("coci_active") + ": " + fmt(P.active) + ". ";
-    var colFull = colCount + (P.left <= 0 ? "Every offered program is collected, complete or with a gap noted."
-      : E.doneN != null ? "Set by program records: about " + fmt(P.left) + " " + CL().of("offered", "programs") + " left at about " + fmt(Math.round(P.rate)) + " a day, the last 14 days' rate (" + fmt(P.done14) + " collected, " + fmt(P.added14 || 0) + " added)."
-      : E.why === "pace" ? "TBA: no offered program was collected in the last 14 days." : "TBA: the last 7 days hold a count on fewer than " + MIN_DAYS + " days.");
+    var colFull = colCount + F1.notes.collect;
     var undated = (Q.undated || []).map(function (r) { return r.name; }).join(", ");
-    var curFull = Q.day != null ? (Q.last ? "Set by " + Q.last.name + ": " + fmt(Q.last.remaining) + " left at about " + fmt(Math.round(Q.last.pace)) + " a day." : "Every reference is complete.")
-      : Q.why === "file" ? "TBA: the daily series of the Commons references could not be read." : Q.why === "days" ? "TBA: the last 7 days hold a count on fewer than " + MIN_DAYS + " days."
-      : "TBA: " + undated + " curated nothing in the last 7 days.";
+    var curFull = F1.notes.curate;
     var cc = chart(M), qc = curationChart(M), cs = cc._stats || {}, qs = qc._stats || {}, QC = qc._cur || {};
     function r(n) { return n == null ? "TBA" : fmt(Math.round(n)); }
     var slope = cs.slope == null ? "TBA" : (cs.slope >= 0 ? "+" : "") + (Math.round(cs.slope * 10) / 10).toFixed(1) + "/d";
@@ -853,7 +904,7 @@
       if (btn) { line.appendChild(document.createTextNode(" ")); line.appendChild(btn); }
       return line;
     }
-    var t1 = titleLine(cc, "Collect Progress", E.doneN, colFull, colStrip[0]), t2 = titleLine(qc, "Curate Progress", QC.dateN != null ? QC.dateN : Q.day, QC.dateN != null ? "Date from the last 14 days: " + fmt(QC.done14) + " curated, " + fmt(QC.added14) + " added, " + fmt(QC.left) + " left at " + r(QC.p14) + " items a day. " + curFull : curFull, curStrip[0]);
+    var t1 = titleLine(cc, "Collect Progress", E.doneN, colFull, colStrip[0]), t2 = titleLine(qc, "Curate Progress", QC.dateN != null ? QC.dateN : Q.day, QC.dateN != null ? F1.notes.curate_date + " " + curFull : curFull, curStrip[0]);
     /* A dense stat row per line (Sam, 8:46 PM PT): real figures only, blank where none exists. */
     function spark(vals, cap) {
       var n = vals.length, mx = 1; vals.forEach(function (v) { if (v != null) mx = Math.max(mx, cap != null ? Math.min(v, cap) : v); });
@@ -870,16 +921,8 @@
     var sloD = TW.map(function (q) { return { n: q.n, v: q.slo }; }), sloT = trendOf(sloD), sloV = sloD.filter(function (d) { return d.v != null; });
     var sloLastN = TW.length ? TW[TW.length - 1].n : null, slo30 = sloV.length ? sloV.reduce(function (s, d) { return s + d.v; }, 0) / sloV.length : null;
     var sloTrend = sloT ? Math.max(0, sloT.at(sloD.length - 1)) : null;
-    var sloNeed = Co.sloLeft != null && sloLastN != null && E.doneN != null && E.doneN > sloLastN ? Co.sloLeft / (E.doneN - sloLastN) : null;
-    /* The SLO and objective lane (S812, COBIx's audit of Dec 15): each its own burndown against the Active-program courses,
-       the 14-day done rate with the ratchet, so the fast lane shows its own date beside program records. */
-    var OB = M.outcomeBurns || {}, sloB = OB.slo, objB = OB.obj;
-    var sloEta = sloB && sloB.dateN != null ? sloB.dateN : Co.sloLeft != null && sloLastN != null && slo30 > 0 ? sloLastN + Math.ceil(Co.sloLeft / slo30) : null;
-    var objEta = objB && objB.dateN != null ? objB.dateN : null;
-    var objNeed = Co.objLeft != null && sloLastN != null && E.doneN != null && E.doneN > sloLastN ? Co.objLeft / (E.doneN - sloLastN) : null;
-    /* Curate ETA's collected share: settled of total over the four references' pairs (the same pairs behind Left). */
-    var curSet = 0, curOf = 0; (QC.refs || []).forEach(function (q) { curSet += q.settled; curOf += q.of; });
-    var curShare = curOf > 0 ? curSet / curOf : null;
+    var sloNeed = F1.slos.need, sloEta = F1.slos.dateN, objNeed = F1.objectives.need, objEta = F1.objectives.dateN, objB = F1.objectives.burn;
+    var curSet = F1.curate.n, curOf = F1.curate.of, curShare = F1.curate.share;
     function bar(sh, tip) { return sh == null ? [] : [el("span", { cls: "cmf-breadth", title: tip }, [el("span", { cls: "cmf-breadth-track", "aria-hidden": "true" }, [el("span", { cls: "cmf-breadth-fill", style: "width:" + (sh * 100).toFixed(1) + "%" })]), Math.round(sh * 100) + "%"])]; }
     var share = P.target > 0 ? (P.complete + (P.gapsNoted || 0)) / P.target : null;
     function td(t, cls) { return el("td", { cls: t === "" || t == null ? "cmf-na" : cls || null, text: t == null ? "" : t }); }
@@ -1242,16 +1285,15 @@
     FIG._open = function (key) { openLinePanel(spec(key, h - 1)); };
     return FIG;
   }
-  function curationChart(M) {
+  /* Curate in figures: the chart, the at-a-glance row and phaseOne all read this one answer. null with no daily series. */
+  function curateFigures(M) {
     var Q = M.curation;
-    if (!Q.days || !Q.days.length) return p(["The daily curation chart is TBA: the daily series of the Commons references could not be read."], "cmf-muted");
+    if (!Q.days || !Q.days.length) return null;
     /* The pace, the trend and the date leave a counting-change day's amount out. The 30-day pace behind the date reads
        vd, the four dated references alone, so subject work (credit only) adds to the chart and the 7-day figure and
        never moves the date. */
     var cvals = Q.days.filter(function (d) { return d.vd != null; }), c30 = cvals.length ? cvals.reduce(function (s, d) { return s + d.vd; }, 0) / cvals.length : null;
     var last7 = Q.days.slice(-7), c7ok = last7.every(function (d) { return d.vp != null; }), c7 = c7ok ? last7.reduce(function (s, d) { return s + d.vp; }, 0) / 7 : null;
-    var ruleDays = Q.days.filter(function (d) { return d.bar > 0; });
-    var ruleWords = ruleDays.length ? " Counting-change days are drawn with an asterisk and stay out of the pace, the trend and the date: " + ruleDays.map(function (d) { return shortDay(d.n) + ", " + d.rule; }).join("; ") + "." : "";
     /* The date is the burndown's (S812): the last 14 days' done rate, with the ratchet; the 30-day mean stays a figure. */
     var QB = Q.burn, c14 = QB && QB.rate > 0 ? QB.rate : null;
     /* The thin-window guard is the program date's (S813, #4834's follow-up): a 7-day window with a count on fewer than
@@ -1259,6 +1301,18 @@
     var cLeft = typeof Q.left === "number" ? Q.left : null, cThin = Q.why === "days" && !(cLeft != null && cLeft <= 0);
     var cDate = !cThin && QB && QB.lastN === Q.lastN && QB.dateN != null ? QB.dateN : null;
     var cNeed = cDate != null && cDate > Q.lastN ? cLeft / (cDate - Q.lastN) : null;
+    /* The share is the four dated references', as what is left is: subject work is credit only (Sam, 2026-11-30). */
+    var dated = Q.refs.filter(function (r) { return !r.credit; });
+    return { left: cLeft, p30: c30, p14: c14, p7: c7, dateN: cDate, need: cNeed, refs: Q.refs, lastN: Q.lastN,
+      settled: dated.reduce(function (a, r) { return a + r.settled; }, 0), of: dated.reduce(function (a, r) { return a + r.of; }, 0),
+      done14: QB ? QB.done14 : null, added14: QB ? QB.added14 : null, retired14: QB ? QB.retired14 : null };
+  }
+  function curationChart(M) {
+    var Q = M.curation, QC = curateFigures(M);
+    if (!QC) return p(["The daily curation chart is TBA: the daily series of the Commons references could not be read."], "cmf-muted");
+    var QB = Q.burn, cLeft = QC.left, cDate = QC.dateN, cNeed = QC.need, c14 = QC.p14, c30 = QC.p30, c7 = QC.p7;
+    var ruleDays = Q.days.filter(function (d) { return d.bar > 0; });
+    var ruleWords = ruleDays.length ? " Counting-change days are drawn with an asterisk and stay out of the pace, the trend and the date: " + ruleDays.map(function (d) { return shortDay(d.n) + ", " + d.rule; }).join("; ") + "." : "";
     var FIGC = dailyChart({ sfx: "-cur", days: Q.days, need: cNeed, future: cDate != null ? cDate - Q.lastN : 0, cost: false,
       panel: { path: "Phase 1 Dates / Curate", itemsTitle: "Curate ETA", words: {
         items: "Solid line. Exhibit titles, course cards, credit-recommendation wordings and common subjects settled or set aside that day, summed.",
@@ -1268,8 +1322,7 @@
       solid: "Solid line: items curated that day", col: "Items curated",
       caption: function (a, b) { return "Items curated each day, " + a + " to " + b + ": exhibit titles, course cards, credit-recommendation wordings and common subjects settled or set aside, summed."; } });
     FIGC._stats = (FIGC.querySelector(".cmf-plots") || {})._stats || {}; FIGC._open = (FIGC.querySelector(".cmf-plots") || {})._open;
-    FIGC._cur = { left: cLeft, p30: c30, p14: c14, p7: c7, dateN: cDate, need: cNeed, refs: Q.refs, lastN: Q.lastN,
-      done14: QB ? QB.done14 : null, added14: QB ? QB.added14 : null, retired14: QB ? QB.retired14 : null };
+    FIGC._cur = QC;
     return FIGC;
   }
   function dailyChart(o) {
@@ -6396,7 +6449,7 @@
     document.head.appendChild(el("style", { id: "cmf-css", text: CSS }));
   }
 
-  window.CPL_COMMONS_FRONT = { boot: boot, model: model, render: render, migrate: migrate, readFold: readFold, KEYS: KEYS,
+  window.CPL_COMMONS_FRONT = { boot: boot, model: model, phaseOne: phaseOne, render: render, migrate: migrate, readFold: readFold, KEYS: KEYS,
     CARD_FOLD: CARD_FOLD, cardFoldKey: cardFoldKey, cardCollapsed: cardCollapsed, keepCardFold: keepCardFold,
     focusJobs: focusJobs, focusNeeds: focusJobs, jobsAddress: jobsAddress, pickJob: function (n) { if (typeof n === "number" || /^\d+$/.test(String(n))) JOBS_PICK.n = JOBS_OPEN.pick = Math.max(1, n | 0); else JOBS_OPEN.pick = String(n || ""); if (NOW.M) redrawJobs(NOW.M); },
     jobsArrive: jobsArrive, JOBS_OPEN: JOBS_OPEN, toggleAll: toggleAll, jobsLeave: jobsLeave, writePrompt: writePrompt, openView: openView, closeBar: closeBar, closePanel: closePanel, closePrompt: closePrompt, nextJob: nextJob,
