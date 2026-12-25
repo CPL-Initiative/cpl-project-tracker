@@ -153,11 +153,12 @@ already decided about files you read), **exhibit-canonicalization**
 
    **Run `/checkpoint`; do not improvise one from memory** — an improvised
    checkpoint names a few of its artifacts and still reads as complete. **The
-   artifact list is the checkpoint command, not this file** — all 12:
+   artifact list is the checkpoint command, not this file** — all 13:
    [`.claude/commands/checkpoint.md`](.claude/commands/checkpoint.md) is the
    authority. **A light checkpoint is enough** when no lane's state changed and
    the run wrote no re-mint or data receipt; the command names its set, and the
    handoff says it was light and names what it skipped (Sam, Sheet 109, 2026-10-21).
+   **Its last step files up to 2 friction issues, or none** (Sam, 2026-12-24): [`friction_loop`](docs/reference/friction_loop.md).
 
    **The usual checkpoint edit is the lane file, not the Roadmap row** (a row-only
    checkpoint leaves the lanes stale); deep memory lives in `docs/reference/`,
