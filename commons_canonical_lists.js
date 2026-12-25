@@ -4550,7 +4550,8 @@
 
   /* Signing in on a filtered address, or on one that names a row, opens what it asked for. */
   function bootAgain() {
-    var at = bagFor(state.tab).ready ? state.tab + (state.job ? "/job/" + state.job : "") : address().replace("commons/lists/", "");   /* the job in hand stays */
+    /* The job in hand stays, and the words an address named go as words, never encoded twice. */
+    var at = bagFor(state.tab).ready ? state.tab + (state.job ? "/job/" + state.job : "") : state.words ? state.tab + "/" + state.words : address().replace("commons/lists/", "");
     boot(state.host, at, { noted: state.noted, again: true });
   }
   window.addEventListener("cpl-team-pass-unlocked", function () {

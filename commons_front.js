@@ -5790,8 +5790,15 @@
      view opens it in a side or bottom bar on the page). The bar and the panel are the page's own, over its lean model, and nothing else
      is drawn. o: host (the bar's place), address (what is under it, where Close goes back to), bar, course, onBar, onCourse. One read a
      visit; o.fresh reads again. */
-  var LEAN = { reading: null };
+  var LEAN = { reading: null, who: null };
+  /* Who is signed in, as the hand-over asks it (commons_handover.js reviewer): "" when nobody is. */
+  function signedAs() {
+    var S = window.CPL_SESSION, s = S && typeof S.get === "function" ? S.get() : null;
+    return s && s.email && (typeof S.isFresh !== "function" || S.isFresh(s) || s.refresh_token) ? String(s.email) : "";
+  }
   function over(C, o) {
+    var who = signedAs(), other = LEAN.who != null && LEAN.who !== who;
+    LEAN.who = who;
     ensureCss();
     if (o.fresh || !LEAN.reading) { LEAN.reading = load(C, { lean: true }); LEAN.reading.then(null, function () { LEAN.reading = null; }); }
     return LEAN.reading.then(function (M) {
@@ -5800,6 +5807,7 @@
       CBAR.noted = o.onBar || null;
       if (COURSE.M !== M) wireHandover(M, o); else COURSE.noted = o.onCourse || null;
       barArrive(o.bar || null);
+      if (other && o.bar) redrawBar(M);   /* signing in or out brings or takes a hand-over's form; a renewed sign-in redraws nothing, so nothing typed is lost */
       if (o.course) openCourse(o.course); else closeCourse();
       return M;
     });

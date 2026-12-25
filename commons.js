@@ -750,6 +750,8 @@
   /* College Collections, the one Commons view (Sam, 2026-12-25): #commons, and #commons/lists[/<list>[/...]] for a list, a job or a
      filter. Its lists open with the team phrase or a magic link (commons_canonical_lists.js). */
   var LISTS = { on: true, tab: "subjects" };
+  /* A part of an address as the words it names ("ASE%20A5" is ASE A5). */
+  function plain(x) { try { return decodeURIComponent(x); } catch (e) { return x; } }
   function listsAddress() { return window.CPL_CANONICAL_LISTS ? CPL_CANONICAL_LISTS.address() : "commons/lists"; }
   /* What an address opens over it, the lists left as they are: the Collect bar at the foot of the page
      (#commons/bar/<tab>[/<sub>][/college/<slug>]) or a course's hand-over panel beside it (#commons/course/<control number>). Both are
@@ -783,7 +785,7 @@
       return CPL_CANONICAL_LISTS.boot(root, LISTS.tab, { noted: function (h) {
         seenHash = h;
         var rest = String(h || "").replace(/^#/, "");
-        if (rest.indexOf("commons/lists/") === 0) LISTS.tab = rest.slice("commons/lists/".length);
+        if (rest.indexOf("commons/lists/") === 0) LISTS.tab = rest.slice("commons/lists/".length).split("/").map(plain).join("/");   /* read as arrive() reads it, so a sign-in opens the same words */
       } });
     }
     if (window.CPL_CANONICAL_LISTS || !(window.CPL_TABS && CPL_TABS.loadScript)) return Promise.resolve(go());
@@ -885,7 +887,7 @@
   function barOf(h) {
     var m = /^#?commons\/bar\/([a-z]+)((?:\/[^/]+)*)\/?$/.exec(String(h || ""));
     if (!m) return null;
-    var p = m[2].split("/").filter(Boolean).map(function (x) { try { return decodeURIComponent(x); } catch (e) { return x; } }), i = p.indexOf("college");
+    var p = m[2].split("/").filter(Boolean).map(plain), i = p.indexOf("college");
     return { tab: m[1], sub: (i < 0 ? p : p.slice(0, i)).join("/"), college: i < 0 ? "" : p[i + 1] || "", tail: i < 0 ? "" : p.slice(i + 2).join("/") };
   }
   /* An old College Data Collection address (#collect[/...]) as the same view in the Commons bottom bar (Sam, 2026-12-04,
@@ -916,7 +918,7 @@
     if (!visit) return false;
     /* Without the keeper (a bare load), the address is read here the way cpl_session.js arrival() reads it. */
     var a = window.CPL_SESSION && CPL_SESSION.arrival ? CPL_SESSION.arrival("commons")
-      : /^#commons\//.test(h) ? h.slice(9).split("/").map(function (x) { try { return decodeURIComponent(x); } catch (e) { return x; } }) : null;
+      : /^#commons\//.test(h) ? h.slice(9).split("/").map(plain) : null;
     /* The collection view (#3533): #collect[/...] (the tab router folds it into this tab), and commons/collect[/...],
        the form a sign-in link returns to. An old #commons/data[/...] link was already rewritten to #collect by tabs.js. */
     var cm = h.replace(/^#/, "").match(/^(?:commons\/)?collect(?:\/(.*))?$/);

@@ -1346,8 +1346,8 @@ async function seedCommonsData(page, theme) {
 async function seedCommonsDataView(page, theme, view) {
   await page.evaluate((v) => { const h = "collect/" + (v === "pathways" ? "college/cerritos-college/pathways" : v); if (location.hash.replace(/^#/, "") !== h) location.hash = h; }, view);
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForSelector(view === "dictionary" ? "#cmn-over #cdd-dict" : view === "districts" ? "#cmn-over #cdd-districts"
-    : view === "slos" ? "#cmn-over #cdd-slos" : view === "outlines-blocked" ? "#cmn-over #cdd-cor" : view === "sharing" ? "#cmn-over #cdc-sw-view" : view === "integrations" ? "#cmn-over #cdc-in-view" : view === "eta" ? "#cmn-over [data-eta-view]" : view === "clock" ? "#cmn-over [data-eta-pane]"
+  await page.waitForSelector(view === "hunts" ? "#cmn-over #cmf-cview-sources:not([hidden])" : view === "dictionary" ? "#cmn-over #cdd-dict" : view === "districts" ? "#cmn-over #cdd-districts"
+    : view === "slos" ? "#cmn-over #cdd-slos" : view === "outlines-blocked" ? "#cmn-over #cdd-cor" : view === "sharing" ? "#cmn-over #cdc-sw-view" : view === "integrations" ? "#cmn-over #cdc-in-view" : view === "eta" || view === "clock" ? "#cmn-over [data-eta-view]"
     : view === "pathways" ? "#cmn-over iframe[data-pathways-frame]" : "#cmn-over #cdd-apis", { state: "attached", timeout: 60000 });
   await page.evaluate(() => {
     try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
@@ -4576,7 +4576,7 @@ module.exports = {
   /* S661: the full College Collections ETA in the side panel, and a college's CPL Pathways framed there. */
   "commons-data-clock": {
     file: "index.html",
-    title: "CPL Commons: the data dashboard, the full ETA in the side panel",
+    title: "College Collections: the Collection ETA, reached by its old address",
     routes: [{ hash: "collect/clock", name: "data-clock" }],
     widths: [390, 1440],
     seed: (page) => seedCommonsDataView(page, "light", "clock"),
