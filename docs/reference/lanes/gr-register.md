@@ -1,7 +1,7 @@
 ---
 title: "GR register / CO policy & regulation review — lane state"
 created: 2026-08-28
-updated: 2026-08-30
+updated: 2026-12-25
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -11,14 +11,61 @@ related:
 
 # GR register / CO policy & regulation review
 
-> **Relocated verbatim from `CLAUDE.md` §11 on 2026-08-28** (Session 206, the
-> consolidation). This is **always-current lane state, not an archive** —
-> update it at every checkpoint that moves this lane, exactly as you used to
-> update the §11 cell. `CLAUDE.md` keeps the one-line pointer; the detail is
-> here.
+**This is the one note for this workstream.** Add to it here: change a line that is no longer true, and do not open a new
+section for a session. **What the lane is:** the Government Relations tab, a register of the changes to regulation and Education Code that
+the Chancellor's Office is considering, by priority area, with the law behind each. The guidance memos are drafted from it.
 
-**What this lane is:** Every CO priority area's regulatory / Ed. Code revisions under consideration, with the artifacts informing them — pointed at the whole CO, not just CPL.
+**Kept elsewhere:** the §55050 filing and whether the Board of Governors has acted are
+[`t5-55050-article-9`](t5-55050-article-9.md)'s. Each row against SB 135 is in [`gr_sb135_row_sweep`](../../gr_sb135_row_sweep.md), and the
+analysis design is in [`gr_reanalysis_scope`](../../gr_reanalysis_scope.md). **History, closed:**
+[`gr_register_lessons`](../../gr_register_lessons.md), and this lane as it stood before the sweep, in
+[`roadmap_archive_11`](../../roadmap_archive_11.md).
 
 ## Status
 
-✅ **BUILT, AUDITED, PHRASE-SCOPED; EDIT + BOTH ANALYSIS LANES LIVE** (Sky168 #1237/#1240; SkyFixer #1331; Sky195 #1333/#1334). `gr_areas → gr_revisions → gr_artifacts`; 2 areas · 20 revisions · `dual-enrollment` is a marked **SAMPLE**. ⭐ **CITATIONS ARE DATA** — a section dropdown cannot exist while §55050 lives in a sentence. ⚠️ **The JS bands MUST mirror `gr_citation_code()` character-for-character**; assign by explicit range and REFUSE the rest. ⭐ **Lane A is DETERMINISTIC and that is the design** — `blast_rank` is computed by nothing, so "reanalysis" had no referent; what a register needs before the CO is the checks a lawyer makes first. ⭐ **LANE B + THE AREA SWEEP SHIPPED (Sky195).** Sam: *"Your sweep is the routine I want to be able to run on demand after edits"* + *"add the ability to add new priorities as proposed"*. **The sweep is NOT the per-row call widened** — three findings are structurally invisible per-row: the headline needs an AREA-level document, *weakened* is comparative, and a duty no row covers is not a finding about any row. ⭐ **THE DOCTRINE IS MEASURED AND AREA-SCOPED** — regulation-must-change → T5 only **3 of 3**, statute-blocks → EC + `ed_first=Yes` **2 of 2**; keyed to `cpl` in `DOCTRINE_AREAS`, never a string sniff, because the sample area's rows exist to demonstrate the absence of positions. ⚠️ **THE SURFACE VOCABULARY IS FIVE PLACES** (`KNOWN_SURFACES`, `DRAFTING_SURFACES`, `SURFACE_QUERY_CAPS`, the SQL CHECK **and the live DB**, the `sierra_training.js` picker) — the scope doc named three and a memory row named a different three. ⚠️ **TWO BUDGETS AND THE RAISED ONE IS NOT BINDING**: input 40,000, but `MAX_TOKENS=2048` caps the REPLY, which must carry a verdict for every row — a truncated reply is diagnosed as a reply-budget problem, never as an undeployed surface. ⚠️ **A CLIENT CANNOT SEE THE CAP THE SERVER ENFORCES** — Pages ships the client, a dispatch ships the function, and in between an unknown surface takes the 1,000-char chat cap and eats the contract at the END; CI cannot see it either. ⭐ **ARTIFACTS ARE EVIDENCE** and the model is told it holds the RECORD, not the document. ⚠️ **A proposed priority is a DRAFT ROW** — same insert path, stamped `proposed` + `citations_derived`, citations through `parseCites` with rejects SHOWN, capped at 3, and numbering REFUSES on a failed read. ⭐ **SB 135 CHANGED THE GROUND** — Ed. Code Article 9 (§78093–78093.2, eff. 2026-07-13): **row #2 asks for enacted law**; #1/#11/#14/#16 gain statutory hooks; **one finding cuts AGAINST #12**; four duties no row covers. The bands were widened to Part 48 (78/79) because the register could not cite its own governing statute. ⚠️ **0 of 20 verified** — Sam's authenticated PDFs are the first material that can move it. ⚠️ **THE TAB'S VALUE IS NOT YET PROVEN — SAM'S OWN FINDING (2026-08-30, ruling Open Verdicts item 6):** the first real §55050 filing was drafted by going AROUND the tab, straight to a session (*"I actually went around it and straight to you to draft the 55050 revisions"*), and the v5 package went out 2026-08-28. He intends to RETURN to the tab to continue the procedure (the 2026-27 calendar's five dates, Consultation Council, Board readings). Standing recommendation given him: stop measuring the tab on DRAFTING — drafting is conversational and will keep happening in sessions — and prove it as the register a session cannot be: package-level status (sent 2026-08-28, to whom, which version), the procedure's five dates as fields that show what is booked vs blank, and the sent docx recorded in `gr_artifacts` as evidence. If it still feels like overhead after carrying the procedure once end-to-end, that is the honest signal to fold it. **SAM ANSWERED THE VALUE QUESTION HIMSELF minutes later (item 7): the rows prove their value feeding the GUIDANCE MEMOS he needs to prep** — *"I need to prep guidance memos for a few things based on these proposed (and draft) changes as well as the funding. So, the GR tab priorities rows will prove their value there."* The register's purpose sharpens: not a drafting surface, the SOURCE OF RECORD guidance memos draw from (each row's approach, citations, and status become memo raw material; the funding model feeds the funding memos). ⭐ **THE RE-ANALYSIS MANDATE (Sam, 2026-08-30, ruling item 8 — approving all three fixes and widening them):** he wrote the register items **before realizing SB 135's trailer bill language becomes verbatim Ed Code** (*"I wasn't aware that TBL for funding actually results in law"*), so §55050 revisions now stand on much stronger ground and **every one of the ~16 reforms needs re-analysis: still needed at all, and if so, which INSTRUMENT — memo, Title 5, legislative change, or procedure.** The instrument dimension converges with his guidance-memos intent: rows landing on "memo" become the memo queue. ⭐ **THE SHEET IS RULED 22/22 AND EXECUTED** (#1413 built it 2026-08-30; Sam ruled every item reply-by-number the same night; verdicts executed as receipted `gr_revisions` edits — before-values in `docs/receipts/2026-08-30-register-reanalysis-receipts.md`, ruled sheet republished as the scoreboard). Outcome: 7 rows ride the sent §55050 v5 package (row **#6 the first re-verified** against authenticated EC §75013(b)); **#5 RETIRED** (reason on the row; residual folds to #2/#6/#16); **rows 17–19 + 21 ADDED** (n=20 deliberately absent — the demonstrate-before-allocation gate folded to the implementation-funding lane as a documentation task); **#4 softened and retitled** (clarify: no caps required — by regulation OR accreditation standard); **#7 carries Sam's verbatim note** (a regulation change may enable FTES apportionment — still exploring with the CO; if it firms up the rank-1 instrument stack reorders); **#10 rides the November filing as its fifth item**; **#12 carries Sam's full (f)(2)/COR doctrine** as the memo pre-emption (approval THROUGH the curriculum process is not listing ON the COR; ~a million known credentials make COR enumeration infeasible and unrequired). ⭐ **GUIDANCE SEQUENCING IS DOCTRINE (Sam, 2026-08-30):** *"Ed Code is the basis for regulation and the CO issues memos based on regulation supported by ed code, not solely on ed code"* — Title 5 revised and BOG-adopted FIRST, guidance after; drafting may precede (a draft that cannot cite its regulation is a November amendment found in time). **Three-memo plan adopted: Memo A** "what is already law" (#12 leads, #4 promoted in, plus #1, #2, #8-award, #14, #6) · **Memo B** (#15) · **Memo C** (#11, the #16 condition, the (d)(2) gate, #21 privacy) — draft A first, issue after adoption. ⚠️ The Sierra small-model sweep (todo `s210-fable-sierra-sweep-test`) did NOT run before verdict execution — the rows have moved, so when it runs, compare against the post-execution rows and say so; the same-ground comparison window closed with the sitting. ⭐ **THE GUIDANCE MEMOS LIVE ON THE TAB (2026-08-31 — Sam: *"wire it into the current memo generator there? So I can iterate?"*).** `gr_memos` + `gr_memo_sections` (migration `gr_memos_guidance_surface`; same gate posture — phrase/reviewer read, reviewer-only write — `gr_history`-audited, mapped to DR-22 beside the register's other three tables). **Memo A draft 1 is SEEDED from the ruled register** (7 sections: #12 leads, then #4, #1, #2, #8, #14, #6), B/C stubs beside it per the three-memo plan; sections edit per-row (citations through `parseCites`, `revision_ns` holds the register row NUMBERS a section draws from); the Word export is the register generator pointed at a document — TO/FROM/DATE/SUBJECT, and the sequencing hold banner + internal drafting annex (authority classes, the §2 ACCJC confirm) render ONLY while status ≠ issued, so flipping status is what strips the draft apparatus, not someone remembering to. The vault docx (`20260830_..._Draft_1.docx`) stays the delivered snapshot; **the tab rows are the working copy Sam iterates.** Seed receipt (INSERT-only, rollback bounded): `docs/receipts/2026-08-31-gr-memos-seed-receipt.md`. Tests: `tests/gr_memos.test.js`. **NEXT: ① Sam iterates Memo A in the tab (issuance still HOLDS for BOG adoption; the §2 accreditation claim needs its ACCJC touchpoint before issuance); ② the verification pass (row #6 done; the rest need Sam's authenticated PDFs); ③ package-level status + the five procedure dates on the §55050 area, so Sam's return to the tab meets the procedure laid out; ④ the CO priority-area list; ⑤ the §75013(a) seat outreach note (row #18) whenever Sam wants it.** Story: [`docs/gr_register_lessons.md`](docs/gr_register_lessons.md) · [`docs/gr_sb135_row_sweep.md`](docs/gr_sb135_row_sweep.md); durable [`a-client-cannot-see-the-cap-the-server-enforces`](docs/kb-notes/methodology-a-client-cannot-see-the-cap-the-server-enforces.md).
+- ✅ **Live** behind the GR phrase. A reader needs the phrase or a reviewer's sign-in, and only a reviewer saves. Every save is kept in `gr_history`.
+- **Three areas** (read live 2026-12-25): Credit for Prior Learning, 20 rows · Dual Enrollment, 4 rows, a marked sample · a third,
+  added 2026-08-20, with no rows yet. Five sources are on file.
+- **The CPL rows:** 16 proposed, 3 in procedure and 1 retired (#5). There is no #20: it moved to the
+  [funding lane](implementation-funding.md).
+- **Nine of the 20 are marked verified against the law,** and eleven are not. The tab shows which. It is behind the phrase and this file is
+  public, so keep a row's details there.
+- **Memo A is a first draft of seven sections;** B and C are outlines. All three hold for the Board of Governors.
+- ⏳ **Nothing on the tab has changed since 2026-08-31.**
+
+## Decided (Sam)
+
+- **The register feeds the guidance memos** (2026-08-30). Drafting happens in sessions: *"I actually went around it and straight to you to draft the
+  55050 revisions."* The tab is the record the memos draw from: *"the GR tab priorities rows will prove their value there."*
+- **Regulation first, guidance after** (2026-08-30): *"Ed Code is the basis for regulation and the CO issues memos based on regulation supported by
+  ed code, not solely on ed code."*
+- **Every row was read again after SB 135, and all 22 calls are carried out** (2026-08-30). Each row names its instrument: memo, Title 5, statute or
+  procedure. Values from before: [receipt](../../receipts/2026-08-30-register-reanalysis-receipts.md).
+- **Three memos:** A, what is already law (#12, #4, #1, #2, #8, #14, #6) · B, written reasons for a denial (#15) · C, MAP data, the honor clause and
+  privacy (#11, #16, #21).
+- **Approval through the curriculum process is not a listing on the course outline** (#12). Listing about a million credentials is neither
+  possible nor required.
+- **Pursue a seat on the §75013(a) workgroup** (#18), with the office's Governmental Relations and Finance and the Department of Finance.
+- **The analysis sweep runs on demand after edits,** and a person can add a proposed priority.
+- **Sam rules #2, #10 and #16 on the tab himself** (2026-09-27). No edit has landed there since.
+
+## What we learned
+
+- **A citation is data.** A row holds its sections as a list, or no one can filter by section. The page's reader and the database's
+  `gr_citation_code()` must match exactly, and refuse what they cannot place.
+- **The area sweep finds what a row alone cannot:** a duty no row covers, and a row weaker than its neighbor. SB 135 made four duties no row covered.
+- **The first analysis is fixed rules, no model.** It makes the checks a lawyer makes first.
+- **A new kind of Sierra call is listed in five places,** one of them the live database. A page can go live before the function behind it, and
+  then the function cuts the question short without saying so
+  ([note](../../kb-notes/methodology-a-client-cannot-see-the-cap-the-server-enforces.md)).
+- **The model holds the record of a source, not the document,** and is told so.
+- **A trailer bill's words become law as written.** Sam: *"I wasn't aware that TBL for funding actually results in law."*
+
+## Next
+
+1. **When Sam says whether the Board has acted,** finish Memo A against the adopted text. Section 2, no caps on units, needs a check with the
+   ACCJC before anyone issues it.
+2. **Verify the other eleven rows** against the law's own text. The statutes in [`statute/`](../statute/) cover some; Sam's own copies cover the rest.
+3. **Show the filing on the §55050 area:** sent 2026-08-28, which version, and the five dates of the Board's calendar, booked or blank.
+4. **Row #17 has a date:** the §75013(b) recommendations are due 2027-07-01.
+5. **For Sam, when he wants them:** the office's list of priority areas, and the note asking for the workgroup seat.
