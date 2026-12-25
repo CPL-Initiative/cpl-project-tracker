@@ -12617,7 +12617,7 @@
   },
   {
    "blurb": "Workstream scratchpads. A dated section is appended at every checkpoint.",
-   "count": 98,
+   "count": 99,
    "docs": [
     {
      "created": "2026-08-14",
@@ -13106,6 +13106,27 @@
      "title": "College action page & MAP-team queue \u2014 lessons",
      "type": null,
      "updated": "2026-10-14"
+    },
+    {
+     "created": "2026-12-25",
+     "governs": [
+      "commons_canonical_lists.js",
+      "commons_jobs.js",
+      "commons_save.js",
+      "commons_addresses.js",
+      "scripts/cc_link_map.js",
+      "tests/commons_job_round.test.js"
+     ],
+     "path": "docs/college_collections_lessons.md",
+     "status": null,
+     "tags": [
+      "lessons",
+      "commons",
+      "college-collections"
+     ],
+     "title": "College Collections (CC): lessons",
+     "type": null,
+     "updated": "2026-12-25"
     },
     {
      "created": "2026-06-25",
@@ -31833,5 +31854,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1778
+ "total": 1779
 }

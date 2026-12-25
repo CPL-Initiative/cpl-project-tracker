@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-25T15:45:05Z",
-  "session": 878,
-  "moniker": "Sky 878",
+  "written_at": "2026-12-25T18:51:04Z",
+  "session": 879,
+  "moniker": "Sky 879",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_879_handoff.md",
+  "handoff": "docs/session_880_handoff.md",
   "next_step": {
     "title": "The next outline runs",
     "text": "The next night run starts at 10:12 PM Pacific on Dec 25 and takes the course outline queue in order."
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-25T18:51Z",
+      "text": "No program record moved in the day session 879. It built the first rounds for ruling on courses, on the Commons lists page."
+    },
     {
       "at": "2026-12-25T15:45Z",
       "text": "No program record moved in the day session 878. It recorded five more common subject answers and set the rule for long sessions."
