@@ -2937,10 +2937,12 @@
     var st = state.round, x = st.items[st.i], it = sub || x, K = sub ? sub.round : st.K, lack = K.lacks ? K.lacks(it, ans) : "";
     if (lack) { st.msg = lack; repaint("#ccol-round"); return Promise.resolve(); }
     return roundSend(st, function () {
-      return K.check(it, ans, sub ? null : st.D, Object.keys(st.names)).then(function (got) {
+      /* The one course's own rulings are the round's, unless its answers belong to another round (a confirm's do). */
+      var own = !sub || K.rule === st.K.rule;
+      return K.check(it, ans, own ? st.D : null, Object.keys(st.names)).then(function (got) {
         var one = {}; one[it.key] = true;
         function rest(rows) { return st.K.rest ? st.K.rest(x, sub ? { full: one } : got, rows) : { item: null, gone: [it.key] }; }
-        if (got.D && !sub) st.D = got.D;
+        if (got.D && own) st.D = got.D;
         if (got.ruled || got.stop) {
           var L = rest([]);
           roundRows(st, L.gone, false);
@@ -3003,10 +3005,10 @@
   /* A read as an answer. A split needs a subject for each course, so it opens the form instead of saving. A confirm's Change starts
      from one course of the subject, with no answer filled in. */
   function roundEdit(st, x, ans) {
-    var to = ans.to || [], one = !!st.K.one;
-    st.edit = { ruling: one ? "move" : ans.ruling, to: to.slice(0, 1), secondary: [], words: "", of: (x.courses || []).map(function () { return ans.ruling === "split" ? "" : to[0] || x.now; }), keeps: ans.ruling === "split" ? to[0] : "", hint: ans.ruling === "split" ? to : [],
+    var to = ans.to || [], one = !!st.K.one, first = one ? st.K.one(x, x.open[0].id, function () { return ""; }).other : x.other;
+    st.edit = { ruling: first || ans.ruling, to: to.slice(0, 1), secondary: [], words: "", of: (x.courses || []).map(function () { return ans.ruling === "split" ? "" : to[0] || x.now; }), keeps: ans.ruling === "split" ? to[0] : "", hint: ans.ruling === "split" ? to : [],
       course: one ? x.open[0].id : "" };
-    st.msg = ""; repaint(one ? "#ccol-round-course" : "#ccol-round-answer");
+    st.msg = ""; repaint(one && x.open.length > 1 ? "#ccol-round-course" : "#ccol-round-answer");
   }
   /* The form's answer in the shape the job saves; a split's subjects run in the order of its courses, the one that keeps the number first. */
   function roundAnswer(st, x) {
@@ -3027,11 +3029,11 @@
       s.addEventListener("change", function () { on(s.value); st.msg = ""; repaint("#" + id); });
       box.appendChild(el("label", { class: "ccol-ai-pick" }, [el("span", { text: label }), s]));
     }
-    if (sub) {
+    if (sub && x.open.length > 1) {
       box.appendChild(el("p", { text: "Give one course an answer of its own. The others stay in this item." }));
-      pick("ccol-round-course", "Which course", x.open.map(function (c) { return [c.id, c.id + " " + titleOf(c.id)]; }), E.course, function (v) { E.course = v; });
+      pick("ccol-round-course", "Which course", x.open.map(function (c) { return [c.id, c.name || c.id + " " + titleOf(c.id)]; }), E.course, function (v) { E.course = v; });
     }
-    pick("ccol-round-answer", "Your answer", K.answers, E.ruling, function (v) { E.ruling = v; });
+    pick("ccol-round-answer", "Your answer", it.answers || K.answers, E.ruling, function (v) { E.ruling = v; });
     if (E.ruling === "move") {
       pick("ccol-round-to", "Move it to", subjects, E.to[0], function (v) { E.to = [v]; if (E.secondary[0] === v) E.secondary = []; });
       if (K.second) pick("ccol-round-also", "Also list it under (optional)", [["", "No second subject"]].concat(subjects.slice(1).filter(function (o) { return o[0] !== E.to[0]; })), E.secondary[0], function (v) { E.secondary = [v]; });
@@ -3045,7 +3047,7 @@
     }
     var why = el("input", { class: "ccol-find", id: "ccol-round-why", value: E.words });
     why.addEventListener("input", function () { E.words = why.value; });
-    box.appendChild(el("label", { class: "ccol-ai-pick" }, [el("span", { text: "Why (optional)" }), why]));
+    box.appendChild(el("label", { class: "ccol-ai-pick" }, [el("span", { text: K.why && K.why(E.ruling) || "Why (optional)" }), why]));
     /* The press reads the form again: typing a reason repaints nothing, so the answer drawn on the button is older than the words. */
     function lacks(ans) { return K.lacks(it, ans) || (E.ruling === "split" && E.of.some(function (n) { return !n; }) ? "Give every course a subject." : ""); }
     var now = roundAnswer(st, x), lack = lacks(now);
@@ -3077,12 +3079,12 @@
       box.appendChild(el("p", { class: "ccol-src", text: "Item " + fmt(st.i - st.from + 1) + " of " + fmt(st.end - st.from) + " in this batch. " + fmt(left) + (left === 1 ? " " + K.noun + " waits." : " " + K.noun + "s wait.") + (st.held.length ? " " + fmt(st.held.length) + " on hold." : "") }));
       var titles = {}, titleOf = function (id) { return titles[id] || ""; };
       bagFor(state.tab).rows.forEach(function (r) { titles[r.code] = r.title; titleOf.known = true; });
-      box.appendChild(el("div", { class: "ccol-ai-name", text: x.key === x.title ? x.title : x.key + " " + x.title }));
+      box.appendChild(el("div", { class: "ccol-ai-name", text: x.key === x.title ? x.title : x.key + " " + (x.title || titleOf(x.key)) }));
       box.appendChild(el("p", { text: K.line(x, roundName(st), titleOf) + (x.held ? " On hold: " + x.held + "." : "") }));
       var facts = K.facts(x, titleOf);
       facts.forEach(function (f) {
         if (!f.label) { f.lines.forEach(function (t) { box.appendChild(el("p", { text: t })); }); return; }
-        if (facts.length > 1 || K.shows) box.appendChild(el("p", { class: "ccol-src", text: f.label + ":" }));
+        if (facts.length > 1 || K.shows || f.named) box.appendChild(el("p", { class: "ccol-src", text: f.label + ":" }));
         box.appendChild(el("ul", { class: "ccol-round-of", "aria-label": f.label }, f.lines.map(function (t) { return el("li", { text: t }); })));
       });
       if (x.reads.length > 1) box.appendChild(el("p", { text: K.two }));
@@ -3093,7 +3095,7 @@
           return r.ruling === "split" ? press("Split it", i ? "" : "a", function () { roundEdit(st, x, r); }, true, !i) : press("Save: " + roundSaid(st, x, r), i ? "" : "a", function () { roundSave(r); }, true, !i);
         });
         box.appendChild(el("div", { class: "ccol-ai-acts" }, acts));
-        box.appendChild(el("div", { class: "ccol-ai-acts" }, [press(K.one ? "Change one course" : "Change", "c", function () { roundEdit(st, x, x.reads[0]); }, true), press("Skip", "s", roundSkip), press("Hold", "h", roundHold, true), undo]));
+        box.appendChild(el("div", { class: "ccol-ai-acts" }, [press(K.one && x.open.length > 1 ? "Change one course" : "Change", "c", function () { roundEdit(st, x, x.reads[0]); }, true), press("Skip", "s", roundSkip), press("Hold", "h", roundHold, true), undo]));
         box.appendChild(el("p", { class: "ccol-src", text: "Keys: a takes the first answer, c Change, s Skip, h Hold, u Undo. " + K.note }));
       }
       if (state.jobRead[it.id].offline) say("The latest rulings could not be read, so a " + K.noun + " someone already ruled on may show here. Each save reads them again first.");

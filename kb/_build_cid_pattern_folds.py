@@ -35,6 +35,11 @@ from_mid through the re-mints since, then asks the members file where each cours
 stays. One the re-mints put in its C-ID group is done and moves to `landed`. One the members file does not list at that
 college moves to `left_out`, with what its control number shows. Then the counts and the emptied M-IDs are counted again.
 
+THE RULINGS (S879). A refresh carries out the rulings on file (kb/fold_rulings.py) before it follows any number, since a
+ruling names the ids the list held when it was made. A held course ruled fold joins `folded` with its date; one ruled keep
+moves to `kept`. An emptied M-ID ruled retire or keep moves to `ruled_mids`, where the next re-mint finds it. With Support
+never folds. So the lists a person works through, `flagged_for_review` and `emptied_mids`, hold only what is still open.
+
     python3 kb/_build_cid_pattern_folds.py --refresh               # after a re-mint
     python3 kb/_build_cid_pattern_folds.py --csv PATH/mapped_remint_rank_20261202_cid_pattern_folds.csv
     python3 kb/_build_cid_pattern_folds.py --refresh --stdout      # print the counts, write nothing
@@ -58,6 +63,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import cid_pattern_folds as cpf  # noqa: E402
+import fold_rulings  # noqa: E402
 from alias_chain import ALIAS_MAPS, load_maps, pending_maps, resolve_id  # noqa: E402
 from _suggest_unclassified import load_js  # noqa: E402
 from _text_repair import fix_moji  # noqa: E402
@@ -169,7 +175,6 @@ def build(csv_path, root=ROOT):
         rows = list(csv.DictReader(f))
     coci = Coci(root)
     mem = load_js(os.path.join(root, "unified_courses_members.js"))
-    members = mem.get("members") or {}
     folded, flagged, support, unplaced, skipped = [], [], [], [], []
     for x in rows:
         if x["tier"] not in ("strong", "likely"):
@@ -179,9 +184,6 @@ def build(csv_path, root=ROOT):
         if r["control_number"] is None:
             unplaced.append({"college": r["college"], "course": r["course"], "from_mid": r["from_mid"],
                              "reason": how, "candidates": cands})
-        if r["from_mid"] not in members:
-            skipped.append({"college": r["college"], "course": r["course"], "from_mid": r["from_mid"],
-                            "reason": "from_mid is not in unified_courses_members.js"})
         if cpf.is_support(r["title"], r["target_title"]):
             support.append(dict(r, reason="a With Support title stays separate from the base C-ID group"))
             if x["person_decision"] != "yes":
@@ -248,8 +250,39 @@ def counts(folded, flagged, shrunk, emptied, **more):
                  "flagged_for_review": len(flagged), "mids_shrunk": len(shrunk), "mids_emptied": len(emptied)}, **more)
 
 
-def refresh(doc, root=ROOT, chain=None):
-    """The committed list brought up to the members file of today, with no CSV (see THE REFRESH above). `doc` is not changed."""
+def filed(job, root):
+    """The standing ruling on each item, from the job's committed file."""
+    path = os.path.join(root, "kb", "reference", job + "_rulings.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return fold_rulings.standing(job, json.load(f)["rulings"], [])[0]
+
+
+def carry(doc, look):
+    """(folded, held, kept, how many moved): each course a person looked at, in the list its standing ruling names (THE RULINGS)."""
+    to, moved = {"fold": [r for r in doc["folded"] if "person_flags" not in r], None: [], "keep": []}, 0
+    for now, rows in (("fold", [r for r in doc["folded"] if "person_flags" in r]), ("keep", doc.get("kept") or []),
+                      (None, doc["flagged_for_review"])):
+        for r in rows:
+            said = look.get(fold_rulings.key("foldlook", r)) or {}
+            word = said.get("ruling", now)
+            if word == "fold" and cpf.is_support(r["title"], r["target_title"]):
+                word = None
+            if word != now:
+                moved += 1
+                r = {k: v for k, v in r.items() if k not in ("folded_on", "label", "kept_on", "ruled_by", "words")}
+                if word:
+                    r.update({"folded_on" if word == "fold" else "kept_on": said["date"], "ruled_by": said["who"],
+                              "words": said.get("words") or ""}, **({"label": cpf.label(r["target"])} if word == "fold" else {}))
+            to[word].append(r)
+    return to["fold"], to[None], to["keep"], moved
+
+
+def refresh(doc, root=ROOT, chain=None, rulings=None):
+    """The committed list brought up to the members file of today, with no CSV (THE REFRESH, THE RULINGS). `doc` is not changed."""
+    look, retire = rulings or (filed("foldlook", root), filed("foldretire", root))
+    folded, flagged, kept, _ = carry(doc, look)
     mem = load_js(os.path.join(root, "unified_courses_members.js"))
     pending, era = pending_maps(doc["_rekeyed_through"], chain=chain)
     maps, where, listed = load_maps(pending), defaultdict(set), {}
@@ -261,12 +294,12 @@ def refresh(doc, root=ROOT, chain=None):
                 listed[m["cn"]] = "%s %s, in %s" % (fix_moji(college), re.sub(r"\s+", " ", m.get("n") or ""), mid)
     landed, left_out = list(doc.get("landed") or []), list(doc.get("left_out") or [])
 
-    def follow(rows):
+    def follow(rows, name):
         stay = []
         for r in rows:
             mid, held = resolve_id(r["from_mid"], maps), where.get(cpf.course_key(r["college"], r["course"]), set())
             row = {k: r[k] for k in ("college", "course", "title", "control_number", "target")}
-            row["from_mid"] = mid
+            row.update(from_mid=mid, from_list=name)
             if mid in held:
                 stay.append(dict(r, from_mid=mid))
             elif r["target"] in held:
@@ -276,16 +309,25 @@ def refresh(doc, root=ROOT, chain=None):
                 left_out.append(dict(row, why=("the members file has it at " + at) if at else "not in the members file"))
         return stay
 
-    folded, flagged = follow(doc["folded"]), follow(doc["flagged_for_review"])
+    folded, flagged, kept = follow(folded, "folded"), follow(flagged, "flagged_for_review"), follow(kept, "kept")
     shrunk, emptied, not_moved = effect(folded, mem, root)
+    said = {}
+    for x in doc["emptied_mids"] + (doc.get("ruled_mids") or []):
+        r = retire.get(x["mid"])
+        now = {"ruling": r["ruling"], "ruled_on": r["date"], "ruled_by": r["who"], "words": r.get("words") or ""} if r else x
+        if "ruling" in now:
+            said[resolve_id(x["mid"], maps)] = {k: now[k] for k in ("ruling", "ruled_on", "ruled_by", "words")}
+    ruled = [dict(x, **said[x["mid"]]) for x in emptied if x["mid"] in said]
+    emptied = [x for x in emptied if x["mid"] not in said]
     old = doc["counts"]
     new = dict(doc, _source=dict(doc["_source"], members_generated_at=mem.get("generated_at")), _rekeyed_through=era,
                counts=counts(folded, flagged, shrunk, emptied, with_support_never_folded=old["with_support_never_folded"],
                              unplaced=old["unplaced"], not_moved=len(not_moved), skipped=old["skipped"],
-                             landed=len(landed), left_out=len(left_out)),
+                             landed=len(landed), left_out=len(left_out), kept=len(kept), mids_ruled=len(ruled)),
                flagged_examples=examples(flagged), emptied_mids=emptied, not_moved=not_moved,
                unplaced=[dict(u, from_mid=resolve_id(u["from_mid"], maps)) for u in doc["unplaced"]])
-    for k, v in (("landed", landed), ("left_out", left_out), ("folded", folded), ("flagged_for_review", flagged)):
+    for k, v in (("ruled_mids", ruled), ("landed", landed), ("left_out", left_out), ("kept", kept), ("folded", folded),
+                 ("flagged_for_review", flagged)):
         new.pop(k, None)
         new[k] = v
     return new

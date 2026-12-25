@@ -84,6 +84,8 @@
     "field:kb_curation.discipline_bulk_confirm": "DR-25",
     "field:kb_curation.cross_listed_disciplines": "DR-25",
     "field:kb_curation.ccr_procedure_request": "DR-25",
+    "field:kb_curation.cid_pattern_fold_look": "DR-04",
+    "field:kb_curation.cid_pattern_fold_retire": "DR-04",
     "field:kb_curation.mid_member_confirm": "DR-25",
     "field:kb_curation.training_sites_override": "DR-07",
     "field:kb_curation.unified_title_supersedes": "DR-07",
