@@ -113,6 +113,29 @@ for f in sorted(glob.glob(os.path.join(ROOT, "kb", "migrations", "*.sql"))):
 check(not missing, "every migration that writes rows declares them in a `-- declared-rows:` header"
       + ("" if not missing else ": " + ", ".join(missing)))
 
+# A table that keeps its own history: a trigger writes a line there for each row a file touches, and the safety nets count that line too. A file
+# that declares the table and not its history is undone whole (#5433, run 51712243339). Read from the live database's triggers, 2026-12-25.
+HISTORY = {"cobi_nav": "cobi_nav_log", "college_short_names": "college_short_names_log", "cpl_comms": "cpl_comms_history",
+           "cpl_library": "cpl_library_history", "cpl_stories": "cpl_stories_history", "gr_areas": "gr_history", "gr_artifacts": "gr_history",
+           "gr_memo_sections": "gr_history", "gr_memos": "gr_history", "gr_revisions": "gr_history",
+           "nc_cip_category_decisions": "nc_cip_category_decisions_history", "program_source_addenda": "program_source_addenda_history",
+           "program_source_registry": "program_source_registry_history", "sierra_rules": "sierra_rules_log"}
+
+
+def undeclared_history(sql):
+    names = {t for schema, t in M.declarations(sql)[0] if schema == "public"}
+    return sorted({h for t, h in HISTORY.items() if t in names and h not in names})
+
+
+check(undeclared_history("-- declared-rows: public.cobi_nav 1\n") == ["cobi_nav_log"], "a file that writes the menu and forgets its history is named")
+check(undeclared_history("-- declared-rows: public.cobi_nav 1\n-- declared-rows: public.cobi_nav_log 1\n") == [], "with both declared it passes")
+NEXT = re.search(r"^file=(\S+)$", open(os.path.join(ROOT, "kb", "migrations", ".apply")).read(), re.M).group(1)
+for f in (NEXT, NEXT[:-4] + "_rollback.sql"):
+    if os.path.exists(os.path.join(ROOT, f)):
+        gone = undeclared_history(open(os.path.join(ROOT, f), encoding="utf-8").read())
+        check(not gone, "%s declares the history of each table it writes%s" % (os.path.basename(f), "" if not gone else ": add " + ", ".join(gone)))
+
+
 if failures:
     print("FAIL: %d" % len(failures))
     sys.exit(1)
