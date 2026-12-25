@@ -3362,7 +3362,7 @@
     if (state.view === "courses" && f === "seedless" && CONF.open) return TAB + "/list/seedless/confirm" + (CONF.pick ? "/" + encodeURIComponent(CONF.pick) : "");
     if (state.view === "courses" && f && LIST_FILTERS.some(function (x) { return x[0] === f; })) return TAB + "/list/" + f;
     if (state.view === "gather" && GATHER.api) return GATHER.api.address();
-    return TAB + "/" + state.view;
+    return state.view === "courses" ? TAB : TAB + "/" + state.view;   /* the tab opens on its Courses List; /courses is the Commons' list now */
   });
   // A new visit drops the List's filters, sort, selection and open drawer (tabs never remember a
   // filter, Sam, 2026-10-21); the engine keeps its sorted order, so the repaint is a filter pass.

@@ -45,63 +45,18 @@
   }
   // A tab folded into another keeps its old links: #knowledge-base opens the
   // Library's Knowledge Base view (Sam, Open Asks Sheet 121 card 1, 2026-10-23).
-  // The Commons' collection view lives at #collect inside the CPL Commons tab (#3533), and the old College Data
-  // Collection addresses, #commons/data[/...], are rewritten to it in place, so the ~34 files that link there keep
-  // working and the address bar shows the new one.
+  // The Commons' collection view lives at #collect inside the CPL Commons tab (#3533).
   var FOLDED = { 'knowledge-base': ['library', 'knowledge-base'], 'collect': ['commons', 'collect'] };
+  /* An old address lands on its new home. commons_addresses.js holds them all, with what each still waits for; a page
+     without that table opens the address as it always did. */
   function redirectOld() {
-    var h = (location.hash || '').replace(/^#/, '');
-    var m = /^commons\/data(\/.*)?$/.exec(h);
-    if (!m) return;
-    var to = '#collect' + (m[1] && m[1] !== '/' ? m[1] : '');
-    try { history.replaceState(history.state, '', location.pathname + location.search + to); }
-    catch (e) { location.replace(to); }
-  }
-  /* Wave 2 PR 7: Common Subjects Reference retired into #commons/lists/subjects. Old hashes
-     (#canonical-subj4, /list, /progress, /local, /open, …) rewrite in place so a bookmark lands. */
-  function redirectCsr() {
-    var h = (location.hash || '').replace(/^#/, '');
-    if (h !== 'canonical-subj4' && h.indexOf('canonical-subj4/') !== 0) return;
-    var to = '#commons/lists/subjects';
-    try { history.replaceState(history.state, '', location.pathname + location.search + to); }
-    catch (e) { location.replace(to); }
-  }
-  /* Wave 2 PR 9: Common CR Reference retired into #commons/lists/crs. A queue address
-     (#cr-reference/open, /names, /auto, …) keeps that filter. Progress, the list, and the
-     old worklist open the list. */
-  function redirectCcrr() {
-    var h = (location.hash || '').replace(/^#/, '');
-    if (h !== 'cr-reference' && h.indexOf('cr-reference/') !== 0) return;
-    var part = h.slice('cr-reference'.length).replace(/^\//, '').split('/')[0];
-    var filters = { todo: 1, suggested: 1, auto: 1, held: 1, done: 1, open: 1, names: 1, solo: 1, flagged: 1 };
-    var to = '#commons/lists/crs' + (filters[part] ? '/' + part : '');
-    try { history.replaceState(history.state, '', location.pathname + location.search + to); }
-    catch (e) { location.replace(to); }
-  }
-  /* Wave 3 item 10: the Common Course Reference tab retired into the Courses List (Sam, 2026-12-23). Every old address
-     (#unified-courses, /list, /map) opens it, so a bookmark or a link in an old message still lands. */
-  function redirectCcr() {
-    var h = (location.hash || '').replace(/^#/, '');
-    if (h !== 'unified-courses' && h.indexOf('unified-courses/') !== 0) return;
-    var to = '#coci-lookup/courses';
-    try { history.replaceState(history.state, '', location.pathname + location.search + to); }
-    catch (e) { location.replace(to); }
-  }
-  /* Wave 3 item 11: the titles waiting for a name, and Another look, are worked on the Commons Exhibits list. The
-     Exhibits tab keeps its other views. */
-  function redirectExhibits() {
-    var m = /^#exhibits\/(held|conflict|another-look|renamed|rename-batch)(?:\/|$)/.exec(location.hash || '');
-    if (!m) return;
-    var to = '#commons/lists/exhibits/' + ({ 'another-look': 'look', renamed: 'renamed', 'rename-batch': 'rename' }[m[1]] || 'titles');
+    var A = window.CPL_COMMONS_ADDRESSES, to = A && A.lands ? A.lands(location.hash) : '';
+    if (!to) return;
     try { history.replaceState(history.state, '', location.pathname + location.search + to); }
     catch (e) { location.replace(to); }
   }
   function parseHash() {
     redirectOld();
-    redirectExhibits();
-    redirectCsr();
-    redirectCcr();
-    redirectCcrr();
     var h = (location.hash || '').replace(/^#/, '');
     var parts = h.split('/');
     if (FOLDED[parts[0]]) parts = FOLDED[parts[0]].concat(parts.slice(1));
