@@ -4434,7 +4434,7 @@ module.exports = {
         out.push({ name: "with no other course on the to-do, Next opens the next course in the panel", ok: stepped.hash !== "#commons/course/CCC000400628" && /^#commons\/course\/CCC\d+$/.test(stepped.hash), detail: JSON.stringify(stepped) });
         await page.keyboard.press("Escape");
         const shut = await page.evaluate(() => ({ hidden: document.getElementById("cho-panel").hasAttribute("hidden"), hash: location.hash }));
-        out.push({ name: "Escape closes the course's panel and puts the address back", ok: shut.hidden && shut.hash === "#commons", detail: JSON.stringify(shut) });
+        out.push({ name: "Escape closes the course's panel and puts the address back", ok: shut.hidden && shut.hash === "#commons/lists/subjects", detail: JSON.stringify(shut) });
         return out;
       }
       const other = await page.evaluate(() => {
@@ -4451,7 +4451,7 @@ module.exports = {
       await page.keyboard.press("Escape");
       const closed = await page.evaluate(() => ({ hidden: document.getElementById("cho-panel").hasAttribute("hidden"), hash: location.hash,
         back: !!(document.activeElement && document.activeElement.matches && document.activeElement.matches(".cmf-hunt a[data-course]")) }));
-      out.push({ name: "Escape closes the course's panel, puts the address back and returns the focus to the course's name", ok: closed.hidden && closed.back && closed.hash === "#commons", detail: JSON.stringify(closed) });
+      out.push({ name: "Escape closes the course's panel, puts the address back and returns the focus to the course's name", ok: closed.hidden && closed.back && closed.hash === "#commons/lists/subjects", detail: JSON.stringify(closed) });
       return out;
     },
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
