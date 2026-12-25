@@ -15,6 +15,9 @@ related:
 
 # GR register — scaling the Government Relations tab past CPL
 
+> **Closed 2026-12-25 (Sky 878).** History. The workstream's one note is
+> [`gr-register`](reference/lanes/gr-register.md); add to it there.
+
 ## 2026-08-18 — Sky168, the demo-driven rebuild
 
 Sam is demoing the GR tab to the **CO General Counsel team** to see whether they
