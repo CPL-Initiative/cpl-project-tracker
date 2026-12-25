@@ -11,22 +11,22 @@
   },
   "summary": {
     "files": 1795,
-    "bytes": 21783102,
+    "bytes": 21789065,
     "over_budget": 11,
     "handoff_max": 878,
     "always_loaded_files": 1,
-    "always_loaded_bytes": 50201,
+    "always_loaded_bytes": 50927,
     "superseded_files": 0,
     "superseded_bytes": 0,
     "lanes": {
       "always_loaded": {
         "files": 1,
-        "bytes": 50201,
+        "bytes": 50927,
         "over": 0
       },
       "other": {
         "files": 196,
-        "bytes": 7991839,
+        "bytes": 7995649,
         "over": 4
       },
       "index": {
@@ -41,17 +41,17 @@
       },
       "kb_note": {
         "files": 635,
-        "bytes": 3069004,
+        "bytes": 3069686,
         "over": 0
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 552359,
+        "bytes": 552686,
         "over": 5
       },
       "handoff": {
         "files": 827,
-        "bytes": 7100896,
+        "bytes": 7101314,
         "over": 1
       }
     },
@@ -62,8 +62,8 @@
       "vault_heavy_path": 120
     },
     "vault": {
-      "files": 35656,
-      "bytes": 1789453435,
+      "files": 35667,
+      "bytes": 1789465401,
       "heavy_bytes": 1196451113,
       "heavy_share": 0.669,
       "ignore_filters": [
@@ -297,13 +297,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 251812,
+        "bytes": 253135,
         "limit": 150000,
         "lane": "other",
-        "over_by": 101812,
-        "ratio": 1.68
+        "over_by": 103135,
+        "ratio": 1.69
       },
-      "message": "251,812 B is 1.7× the other budget (150,000 B) — candidate for compaction",
+      "message": "253,135 B is 1.7× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/sam_rulings.md"
     },
     {

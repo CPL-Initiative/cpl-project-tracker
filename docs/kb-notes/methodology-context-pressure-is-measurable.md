@@ -1,7 +1,7 @@
 ---
 title: Context pressure is measurable — the counter was on disk the whole time
 created: 2026-08-29
-updated: 2026-12-22
+updated: 2026-12-25
 tags: [methodology, session-memory, checkpoint, tooling, observability]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -83,7 +83,7 @@ So the thresholds are a **sum**:
 
 - **WARN ≤ 110,000** — worst measured turn + full checkpoint + slack.
 - **EMERGENCY ≤ 50,000** — one checkpoint and nothing else.
-- **Both apply from the second pass (c1) on (Sam, 2026-12-18, S839).** A session rides through
+- **Until 2026-12-24 both applied from the second pass (c1) on (Sam, 2026-12-18, S839; now they apply to every pass, Rule 9a).** A session rode through
   its first compact (c0) and hands off before the second, which halves checkpoint PRs and still
   avoids second-compact drift. At c0 the hook stays quiet at WARN and at EMERGENCY only says to
   push what is in flight.
@@ -179,3 +179,11 @@ were left, and called an emergency. It then recorded the emergency as announced,
 silent. A boundary now clears the reading, so the size is unknown until the next turn is written, and the announce-once
 state is keyed by pass (#5311). The general lesson: **a last-known value needs to know what ended its validity**, and a
 false alarm that silences the true one costs more than the alarm.
+
+## Correction (2026-12-25): a fallback goes stale without a sound
+
+The fallback ceiling was right in August (786,077) and wrong by December: sessions had been compacting near 367,000 for days.
+A session that had compacted once corrected itself, so every later warning worked and nobody saw that the first never
+could. Sky 877 read *126,669 of 786,077, 16%* at its start and compacted nineteen minutes later unwarned. **When a tool
+corrects itself from evidence, check the value it uses before it has any.** The fallback is now a dated list, smallest first:
+a low guess costs one early warning, a high one costs the warning.

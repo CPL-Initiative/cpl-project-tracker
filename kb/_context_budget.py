@@ -42,8 +42,11 @@ SELF-CALIBRATING
 The compaction point is model- and configuration-dependent, so this does not
 hard-code it as truth. It reads every `compact_boundary` in the transcript and
 uses the SMALLEST observed auto-compaction (the most conservative real
-evidence). `OBSERVED_COMPACT_AT` below is only the fallback for a session that
-has not compacted yet, and it is an observation with a date, not a constant.
+evidence). `KNOWN_COMPACT_AT` below is only the fallback for a session that has
+not compacted yet: the sizes real sessions compacted at, smallest first. A
+session assumes the smallest until it passes it, then the next. The fallback was
+786,077 alone until 2026-12-25, when sessions had been compacting near 367,000
+for days: the first warning of every session never fired (Sky 877, 878).
 
 USAGE
     python3 kb/_context_budget.py                  # line 1 opens every reply to Sam; line 2 is the detail
@@ -72,11 +75,24 @@ import json
 import os
 import sys
 
-# Observed on 2026-08-29, session 29f0b5fd, claude-opus-5 via the remote
-# entrypoint: compactMetadata {trigger: "auto", preTokens: 786077,
-# postTokens: 7678, cumulativeDroppedTokens: 778399}. Fallback ONLY -- a
-# transcript that has actually compacted overrides this with its own evidence.
-OBSERVED_COMPACT_AT = 786_077
+# Fallback ONLY -- a transcript that has actually compacted overrides this with
+# its own evidence. Each figure is a `compactMetadata.preTokens` with its date:
+#   365,851  2026-12-25, Sky 878 (366,840 on 2026-12-22, S864, is the same limit)
+#   786,077  2026-08-29, session 29f0b5fd (785,955 on 2026-09-11)
+# Guessing low costs one early warning; guessing high costs the warning itself.
+KNOWN_COMPACT_AT = (365_851, 786_077)
+# The same limit fires a few thousand tokens apart (365,851 to 367,874 seen), so
+# a session is past a figure only once it is clearly past it.
+PAST_IT = 1.02
+
+
+def assumed_limit(used):
+    """The limit to assume before this session has compacted: the smallest known
+    figure the session has not clearly passed."""
+    for known in KNOWN_COMPACT_AT:
+        if used <= known * PAST_IT:
+            return known
+    return max(used, KNOWN_COMPACT_AT[-1])
 
 # Measured cost of one full Rule 9 checkpoint (13 artifacts), same session:
 # context went 634,111 -> 683,834 across the /checkpoint run.
@@ -166,9 +182,9 @@ def measure(path=None):
     if auto:
         limit, source = min(auto), "observed in this transcript"
     else:
-        limit, source = OBSERVED_COMPACT_AT, "fallback (2026-08-29 observation)"
+        limit, source = assumed_limit(used), "assumed until this session compacts"
 
-    remaining = limit - used
+    remaining = max(0, limit - used)
     warn_at, emerg_at = WARN_BELOW, EMERGENCY_BELOW
 
     if remaining <= emerg_at:
@@ -242,6 +258,21 @@ if they are not saved yet, then keep working through it. The session is not
 ending. After the compact, read the notes and carry on."""
 
 
+GROUND_TEXT = """You just compacted. Re-ground before the next change (Rule 9a):
+  1. CLAUDE.md is reloaded for you. If you cannot see its Critical Rules, read them.
+  2. Read docs/session_<N+1>_handoff.md (your short notes) and the lane files for
+     work in flight.
+  3. Read the last 3 days of docs/reference/sam_rulings.md (grep the dates), and
+     search it for the work in hand.
+  4. Read COBIx's comments on your open PRs and the newest repo-wide. Blockers
+     come first. On a long day run, post your one line on #3358.
+  5. Tell Sam what you re-read and what you are on, after the meter's line.
+The grounding test, on every stretch. A miss is: a PR that cannot name the ruling,
+queue item or Commons goal it serves; a second fix to your own fix; reopening what
+Sam settled; a stretch that landed nothing. Two misses in one stretch: run the
+closing /checkpoint and end. Otherwise keep going; there is no cap on compacts."""
+
+
 def state_path(session):
     """Announce-once state, keyed by session so a later session is not muted by
     an earlier one's warning."""
@@ -257,34 +288,49 @@ def run_hook(payload):
     block a session."""
     try:
         m = measure(payload.get("transcript_path") or None)
-        if m["status"] not in (WARN, EMERGENCY):
+        if m["status"] == UNKNOWN:
             return 0
+        sp = state_path(payload.get("session_id"))
+        said = []
+
+        # Once after each compact: the footing list, before the next change.
+        n = m.get("compactions_seen", 0)
+        if n and announce(sp + ".ground", lambda prev: prev != str(n), str(n)):
+            said.append(GROUND_TEXT)
 
         # Every pass is the same: notes at the warning line, a push at the last
         # line. Keyed by pass, so a warning in one never mutes the next.
-        stretch = "c%d" % m.get("compactions_seen", 0)
-        key = "%s-%s" % (stretch, m["status"])
+        if m["status"] in (WARN, EMERGENCY):
+            key, top = "c%d-%s" % (n, m["status"]), "c%d-%s" % (n, EMERGENCY)
+            # Escalation speaks; a repeat, or a fall back to warn, stays quiet.
+            if announce(sp, lambda prev: prev not in (key, top), key):
+                said.append(EMERGENCY_TEXT if m["status"] == EMERGENCY else WARN_TEXT)
 
-        sp = state_path(payload.get("session_id"))
-        try:
-            prev = open(sp).read().strip()
-        except OSError:
-            prev = ""
-        # Escalation speaks; a repeat, or a fall back to warn, stays quiet.
-        if prev in (key, "%s-%s" % (stretch, EMERGENCY)):
+        if not said:
             return 0
-        try:
-            os.makedirs(os.path.dirname(sp), exist_ok=True)
-            with open(sp, "w") as fh:
-                fh.write(key)
-        except OSError:
-            pass  # unwritable state only costs us a repeat, never silence
-
-        body = EMERGENCY_TEXT if m["status"] == EMERGENCY else WARN_TEXT
-        sys.stderr.write("%s\n\n%s\n" % (human(m), body))
+        sys.stderr.write("%s\n\n%s\n" % (human(m), "\n\n".join(said)))
         return 2
     except Exception:
         return 0
+
+
+def announce(path, is_news, key):
+    """True when `key` is news against what `path` last recorded, and records it.
+    Unwritable state only costs a repeat, never silence."""
+    try:
+        with open(path) as fh:
+            prev = fh.read().strip()
+    except OSError:
+        prev = ""
+    if not is_news(prev):
+        return False
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as fh:
+            fh.write(key)
+    except OSError:
+        pass
+    return True
 
 
 def main():
