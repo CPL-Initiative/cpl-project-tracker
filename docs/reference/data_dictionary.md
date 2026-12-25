@@ -27,8 +27,9 @@ and never acts on an individual record (Sam, 2026-11-08). Two paths carry pseudo
 today, each keyed by MAP's internal student ID or a surrogate number derived from MAP's salt-hashed ID. The daily MAP
 CustomReport pull holds them on the GitHub Actions runner for that run alone and never commits them
 (`funding/_build_funding_performance.py`; `scripts/daily_build.sh` step 4a2). `kb/_sync_map_custom_reports.py` loads
-them into `stg_map_student_credit` (service role only) and `map_student_credit` (reviewers only), which stay until
-the last step of the summarize-then-delete plan Sam ruled on 2026-11-08
+them into `map_student_credit` and, since 2026-12-06, `map_student_aggregated_values` (reviewers only), each with a
+copy, `stg_map_student_credit` and `stg_map_student_aggregated_values` (service role only). They stay until the last
+step of the summarize-then-delete plan Sam ruled on 2026-11-08
 (`kb/migrations/2026-11-08_student_grain_drop_orphans.sql`). Both paths reduce the rows to counts per college or per
 exhibit before anything is committed or shown, under
 [`adr-funding-priority-metrics-privacy`](../kb-notes/adr-funding-priority-metrics-privacy.md) and

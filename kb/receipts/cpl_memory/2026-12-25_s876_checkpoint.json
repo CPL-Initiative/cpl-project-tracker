@@ -1,0 +1,28 @@
+{
+ "what": "cpl_memory rows from Sky 876's checkpoint: four decisions, three facts and one pitfall, insert-only, each with its create row in cpl_memory_log.",
+ "written_at": "2026-12-25",
+ "actor": "Sky 876",
+ "row_count": 8,
+ "slugs": [
+  "r-staff-email-as-college-contact-sam-2026-12-25",
+  "r-every-list-card-has-a-number-sam-2026-12-25",
+  "f-coci-course-count-steady-between-refreshes-sam-2026-12-25",
+  "f-credential-volume-views-stale-since-august-s876",
+  "f-student-rows-deletion-at-step-3-s876",
+  "p-a-hold-must-reach-every-reader-s876",
+  "r-three-yeses-sam-2026-12-25",
+  "r-generic-cbe-common-title-only-sam-2026-12-25"
+ ],
+ "ids": [
+  "907e63e7-0694-44a0-9e33-5d50ce11ef98",
+  "dc331a03-67d5-4359-984e-61990e031b47",
+  "bf13463d-907e-4722-9949-d73203bd0821",
+  "e6b27a07-6e83-4477-95a6-a2505de4d07d",
+  "92583247-4712-43ab-be4f-af3c7a256b99",
+  "42a0e5e2-94a3-4101-8e90-d58e96e63c40",
+  "03cc0000-a9a3-46fa-b32b-210daacc9ed5",
+  "24aadc3f-9719-4d2a-b03e-a132b5e3547e"
+ ],
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('r-staff-email-as-college-contact-sam-2026-12-25','r-every-list-card-has-a-number-sam-2026-12-25','f-coci-course-count-steady-between-refreshes-sam-2026-12-25','f-credential-volume-views-stale-since-august-s876','f-student-rows-deletion-at-step-3-s876','p-a-hold-must-reach-every-reader-s876','r-three-yeses-sam-2026-12-25','r-generic-cbe-common-title-only-sam-2026-12-25')); delete from public.cpl_memory where slug in ('r-staff-email-as-college-contact-sam-2026-12-25','r-every-list-card-has-a-number-sam-2026-12-25','f-coci-course-count-steady-between-refreshes-sam-2026-12-25','f-credential-volume-views-stale-since-august-s876','f-student-rows-deletion-at-step-3-s876','p-a-hold-must-reach-every-reader-s876','r-three-yeses-sam-2026-12-25','r-generic-cbe-common-title-only-sam-2026-12-25');",
+ "live_select": "seven rows read back at 2026-12-25T01:11Z; the eighth insert returned its id with one log row"
+}

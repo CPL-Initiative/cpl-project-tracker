@@ -19,6 +19,9 @@ artifacts:
 
 # Local course ↔ credit-recommendation alignment
 
+> **Closed 2026-12-25 (Sky 876).** History. The workstream's one note is
+> [`local-course-cr-alignment`](reference/lanes/local-course-cr-alignment.md); add to it there.
+
 ## The ask (Sam, 2026-08-13)
 
 > "I want to make sure you are able to align local courses to CRs from other
