@@ -2950,14 +2950,15 @@
         var clear = x.held && !sub ? [{ course_id: st.K.hold + x.key, field: "list_hold", value: "", stamp: got.rows[0].stamp }] : [];
         return saver()[got.how](got.how === "put" ? got.rows.concat(clear) : got.rows).then(function (res) {
           if (!res.ok && !(got.how === "add" && res.saved)) { st.msg = refusalText(res); return; }
-          var again = got.again || [], landed = (got.how === "add" ? res.rows : got.rows).map(function (w) {
+          /* A save that stopped part way leaves the item in hand, so its hold stays too (COBIx on #5483). */
+          var freed = clear.length > 0 && !(got.how === "add" && res.refused), again = got.again || [], landed = (got.how === "add" ? res.rows : got.rows).map(function (w) {
             var r = (res.rows || []).filter(function (y) { return y.course_id === w.course_id && y.field === w.field; })[0];
             return { course_id: w.course_id, field: w.field, at: r && r.reviewed_at };
           }), L = rest(sub ? [] : landed);
           res.kept = (res.kept || 0) + (got.kept || 0);
-          roundOn(st, "save", K.after(it, ans, res, roundName(st)), { x: x, note: clear.length ? x.held : "", off: roundRows(st, L.gone, false), again: again,
+          roundOn(st, "save", K.after(it, ans, res, roundName(st)), { x: x, note: freed ? x.held : "", off: roundRows(st, L.gone, false), again: again,
             take: landed.filter(function (w) { return !again.some(function (g) { return g.course_id === w.course_id && g.field === w.field; }); }) }, L.item, !!sub || res.refused > 0);
-          if (got.how === "add" && clear.length) return saver().put(clear);
+          if (got.how === "add" && freed) return saver().put(clear);
         });
       });
     });
@@ -2987,7 +2988,8 @@
         back(res.taken < e.take.length ? "Undone for " + fmt(res.taken) + " of " + fmt(e.take.length) + ". The others changed since, so they stay." : "Undone. Your save was taken back.");
         roundRows(st, e.off || [], true);
         if (e.kind === "hold") e.x.held = e.note;
-        var again = (e.again || []).concat(e.note ? [saver().holdRow(st.K.hold + e.x.key, e.note)] : []);
+        /* What the save replaced goes back only when the whole save came back: a part someone changed since is theirs (COBIx on #5483). */
+        var again = (res.taken === e.take.length && e.again || []).concat(e.note ? [saver().holdRow(st.K.hold + e.x.key, e.note)] : []);
         if (again.length) return saver().put(again);
       });
     });
@@ -3077,9 +3079,10 @@
       bagFor(state.tab).rows.forEach(function (r) { titles[r.code] = r.title; titleOf.known = true; });
       box.appendChild(el("div", { class: "ccol-ai-name", text: x.key === x.title ? x.title : x.key + " " + x.title }));
       box.appendChild(el("p", { text: K.line(x, roundName(st), titleOf) + (x.held ? " On hold: " + x.held + "." : "") }));
-      K.facts(x, titleOf).forEach(function (f) {
+      var facts = K.facts(x, titleOf);
+      facts.forEach(function (f) {
         if (!f.label) { f.lines.forEach(function (t) { box.appendChild(el("p", { text: t })); }); return; }
-        if (K.facts(x, titleOf).length > 1 || K.shows) box.appendChild(el("p", { class: "ccol-src", text: f.label + ":" }));
+        if (facts.length > 1 || K.shows) box.appendChild(el("p", { class: "ccol-src", text: f.label + ":" }));
         box.appendChild(el("ul", { class: "ccol-round-of", "aria-label": f.label }, f.lines.map(function (t) { return el("li", { text: t }); })));
       });
       if (x.reads.length > 1) box.appendChild(el("p", { text: K.two }));
