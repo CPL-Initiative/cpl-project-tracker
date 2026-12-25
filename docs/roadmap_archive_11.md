@@ -709,3 +709,187 @@ The authoritative statute and regulation texts this lane drafts against live in
 the generated clean copy the doctrine above says to draft against (the adopted PDF is a
 redline and `pdftotext` drops the formatting). Added 2026-08-28: the directory was
 reachable from scripts and lessons docs but from nothing `CLAUDE.md` points at.
+
+## Moved from lanes/disposition-grain-student-detail.md (S876 memory sweep)
+
+> The lane as it stood before Sky 876 made it the one note for its workstream. Kept word for word.
+
+# Disposition grain / student detail
+
+> **Relocated verbatim from `CLAUDE.md` §11 on 2026-08-28** (Session 206, the
+> consolidation). This is **always-current lane state, not an archive** —
+> update it at every checkpoint that moves this lane, exactly as you used to
+> update the §11 cell. `CLAUDE.md` keeps the one-line pointer; the detail is
+> here.
+
+**What this lane is:** What a college has ACTED on, not just what credit exists.
+
+## Status
+
+**RULED (Sam, 2026-11-08, in session S604, confirming COBIx's relay on #2919): *"yes the ruling is mine."*** COBI pulls
+student-level MAP data only to analyze and summarize it and never acts on an individual record, so it keeps none:
+summarize, then delete. The plan (#2919, comment 6723544749), smallest first, each applied only on Sam's word:
+(1) **done** #2920: anon and authenticated lost TRUNCATE and every write on the three base tables (run 42497305017);
+(2) **done** #2922: `map_student_credit_prev` (220,588) and `stg_student_credit` (543,579) dropped, no reader, backup
+2026-11-08 09:29Z confirmed by Sam (run 42498803570); (3) **done** #2932 (Sam's *merge*, Open Asks Sheet 171 card 3, 20:14Z
+2026-11-08): `map_student_key_sketch` down to one pull; it held 148,000 hashes over 74 pulls because the loader's one read hit
+PostgREST's 1,000-row cap, and the next load deletes the 73 older pulls; (4) summarize-then-delete inside the load, two PRs (summaries and a backfill first, then the delete),
+reproducing today's dashboard, Course Credit tab and Sierra numbers before anything retires; (5) guards (no browser or
+`index.ts` names a student table; a workflow read fails if one holds rows outside the load). **What breaks without a
+replacement:** `exhibit_title_students` (the Exhibits Review ranking, distinct students across a title's exhibits at
+query time; replace with per-title counts built in the load from that day's title map) and the salt check. **Found:**
+the three credential-volume materialized views (`map_exhibit_credential`, `map_credential_student_rollup`,
+`map_credential_volume`) are refreshed by hand only; they held 18,682 rows of the 32,661 that map today, so PR 4 must
+refresh them before it deletes. Backups (Pro, daily physical) also hold the grain; their retention is part of the ruling.
+**ANSWERED (Sam, Open Asks Sheet 172 card 1, 20:24Z 2026-11-08):** no legal and datashare review involves COBI; the plan
+rests on his summarize-then-delete ruling. The CO General Counsel is working two other datashare matters: the DAS agreement's
+update so the CO may redisclose apprenticeship data to colleges, and a procedural OK for the CCCCO to bring CCCApply-authorized
+JSTs into MAP through jst.mil (cpl_memory `sam-no-cobi-datashare-review-2026-11-08`). His earlier follow-up was answered from
+the schema: no names, emails or MAP ids reach COBI; a per-pull number; pseudonymous rows. **RULED (Sam, Sheet 171 card 2, *accept*, 20:13Z 2026-11-08):** the Exhibits ranking may lag a curator's
+regrouping by one day once per-title counts are built in the load.
+
+✅ **TABLES LIVE + SIERRA WIRED.** `map_student_credit` **537,908 rows** (student grain, reviewer-only RLS, **no write policies**) · `map_college_cr_unit` 204,714 · published aggregates `map_college_goal2` + `map_college_credit_summary` (suppression at write time) · lookup `map_colleges` (128). 🎓 **Course Credit tab LIVE.** ⭐ **THE HEADLINE: 1,051,870 units at Needs Action across 106 colleges, 63,991 ALREADY ARTICULATED** — everything built, nobody acted. Lead with the second figure; the million is a ceiling (~30% of reviewed credit is correctly Not Applicable). ⭐ **BUCKET MILITARY vs NON-MILITARY BEFORE TOTALLING (Sam, 2026-08-13).** A JST lands a few to **scores** of ACE-reviewed CRs per service member; a non-military exhibit lands **1–2**. Same lifecycle, so an undifferentiated total is **98.8% military** — military **432,693 CRs / 1,040,447 units** (17.4/student) vs non-military **3,305 / 10,698** (3.8/student, 868 students, 28 colleges). "A million units awaiting action" describes a college's veteran population, not its workload, and **hides the tractable non-military backlog**. ⚠️ **Bucketing is NOT discounting** and **raw inert volume never means "behind"**. ⚠️ **No military flag exists** — `military_credits` is an applied AMOUNT, zero on 84% of rows. [`methodology-bucket-military-and-non-military-credit-recommendations`](docs/kb-notes/methodology-bucket-military-and-non-military-credit-recommendations.md). **Number policy (Sam):** show published AND unsuppressed with a chip — published 1,051,870/63,991, unsuppressed 1,052,531/64,074, **both scoped `entity_kind='college'` (106 entities)**; **never change one half alone**. ⚠️ **Show both ONLY while ≥3 cells are suppressed** — at one, the difference IS that college's figure (`adr-student-detail-aggregate-disclosure-control`). ⚠️ **The person key is `tblStudentKey`, NOT `TblSOURCE.Student`** (a grouping counter; Sam, twice); the MAP id must never reach Supabase. ⚠️ **`applied_credits > 0` IS NOT "credit was awarded"** — it is **identical to `articulated_credits` on ALL 462,355 Needs Action rows**, so it measures whether credit EXISTS. Scoped to rows actually marked Applied the two measures agree to **0.1%** (30,055 students by units vs 30,091 by status). **Sam's ruling stands — publish BOTH and name the gap** — but the old **55%** figure is RETIRED (Sam, 2026-08-19): it came from an UNSCOPED comparison. Worklist view `map_applied_zero_units`. Students served **42,346** · transcribed **13,412**. ⚠️ **Never rank on TRANSCRIBED** — colleges batch-upload already-transcribed credit, so it exists at only 24 of 111 colleges (`reference-batch-uploaded-transcribed-credit`). ⭐ **Apprenticeship CPL IS measurable** — `apprenticeship_credits`, 309 students / 12 colleges / 6,617.80 units. ⚠️ **Only 4.2% of student rows are nameable** (22,606 of 537,908) — per-credential counts are a FLOOR and the denominator ships as a COLUMN. ⚠️ **537k is fine to STORE, too slow to aggregate LIVE** (~6s vs Sierra's 1.7–5.0s budget) — read pre-computed rollups, never the grain. Runbook [`docs/map_student_credit_reload.md`](docs/map_student_credit_reload.md); story `docs/student_detail_load_lessons.md`.
+
+**2026-09-30 (Sierra credit-source sheet):** the credit summary now suppresses **each figure on its own students** (it had tested only the college's headcount) and carries `applied_in_plan` (student view, *Applied to CPL Plan* only; lead with it) beside MAP's `applied_credits`, which contains the Needs Action articulated credit. Real statewide totals: `map_college_credit_statewide`. Military / non-military: `map_college_credit_bucket` (MAP's `military_credits` + `non_military_credits` partition applied credit on 73,933 of 73,939 in-plan rows, so the bucketing note's warning is about classifying ROWS, not splitting applied credit). Exhibit and recommendation source: `map_college_exhibit_credit`. All three rebuild inside the promotion and raise on their own suppression property. Detail: [sierra lane](sierra-retrieval-corpus.md).
+
+**Parked:** the tables, the Course Credit tab and Sierra's wiring are live and no session work is queued. The lane reopens when a Sierra or funding ask needs an aggregate these tables do not publish. (S602, 2026-11-07, COBIx #2891.)
+
+## Moved from lanes/local-course-cr-alignment.md (S876 memory sweep)
+
+> The lane as it stood before Sky 876 made it the one note for its workstream. Kept word for word.
+
+# Local course ↔ CR alignment
+
+> **Relocated verbatim from `CLAUDE.md` §11 on 2026-08-28** (Session 206, the
+> consolidation). This is **always-current lane state, not an archive** —
+> update it at every checkpoint that moves this lane, exactly as you used to
+> update the §11 cell. `CLAUDE.md` keeps the one-line pointer; the detail is
+> here.
+
+**What this lane is:** "Which of MY courses should I articulate against this credit recommendation, and how did other colleges do it?" — so faculty don't guess.
+
+## Status
+
+✅ **LIVE — cpl-chat v43** (#1153/#1154/#1155/#1158/#1161). **Three surfaces:** `chatbox_peer_articulations` (9,413 rows · 1,516 credentials · 82 colleges — the FACT), `chatbox_college_courses` (141,696 · 120 colleges), and `credential_alignment_for_college()` returning both in one round trip, discriminated by `row_kind`. ⭐ **THE LADDER — C-ID, then title, then best-aligned (Sam's ruling).** Only the **best available rung renders** — a fallback, never a blend, because rung 1 says the equivalence is ESTABLISHED by a statewide standard and rung 3 says "closest thing you have"; blending lets a guess outrank a fact. 16,067 of 141,696 courses carry a C-ID across 112 colleges. ⭐ **TWO SIGNALS, NEITHER SUFFICIENT, NEVER MERGED** — Santa Ana mapped `WELD 240 Structural Welding SMAW` / `WELD 244 D1.1 Code Clinic` to **FCAW** recs and **neither title contains "FCAW"**, so title similarity can never propose them; peer precedent is the only signal that finds the broader-course pattern. Candidates print above the peer heading, labeled; **no score reaches the model**. ⚠️ **A C-ID match whose NAMES diverge is FLAGGED, never suppressed** (`cid_title_divergent`) — POST carries `AJ 110` on two lines, and suppressing it would auto-resolve the repeat Sam ruled must never be auto-resolved. ⚠️ **A plausible false positive costs more than a miss here** — the first cut ranked `ART 100 Introduction To World Art` third for an FCAW rec, so `cx_align_tokens()` drops structural words and the scorer requires **≥1 CONTENT token** (`advanced`/`beginning`/`basic` deliberately NOT stopped). ⚠️ **Bound BOTH sides of the union and resolve the grouping key** — `per_rec` once capped candidates only (3,807 peers vs 9 candidates) and peers were keyed on their own wording (43 groups where POST's set is TEN, ~34 of them phantom), which together buried five C-ID matches and rendered them as *"check catalog"*. **A phantom empty group is indistinguishable from a real one.** Now 10 groups / 94 rows / 6 of 6. **`peer_total` ships as a COLUMN** ("showing 9 of 261") — a capped list must never read as a census. ⚠️ **Do NOT re-add a "closest match anyway" fallback** — built and withdrawn; it proposed `AUTO 160 Introduction to Automotive Electrical` for a *policing* rec, and it is structural, not tunable: a rec with no candidate is one where nothing shares a subject word. Real empties point at the **peer courses**. ⚠️ Candidates come from the **whole catalog** — scoping by TOP would gate on TOP (Rule 7). ⚠️ **`attribution`**: 8,809 `per_course`, 604 `group_wide` — name group-wide peers as a GROUP, never pair a college to a course. Recs come from the peer table UNION the published sets, so the **ready-to-adopt shelf aligns too**. ⚠️ **A C-ID rung is only as good as the college's COCI claim (SkyHarbor, 2026-11-06).** Sam saw Basic Military Training recommended on Sierra College's `HIST 50`: Moreno Valley's COCI row puts `HES 1 Health Science` under C-ID `HIST 150`, no ASCCC approval behind it, and the rec took the first peer C-ID it met (*"Definitely don't want Sierra recommending this"*). Fixed at the source, the flag rule unchanged: `kb/reference/cid_claim_holds.json` sets aside a claim that four signals call a mis-entry (no ASCCC approval; subject, TOP family and title all disagree with the group); the export blanks it, `kb/_apply_cid_claim_holds.py` moved the record to `HLTH M1148`, and `kb/_audit_cid_claims.py` lists new ones daily (2 statewide). **Sam's rulings (Open Asks Sheet 164, 2026-11-07, carried out by SkyBramble):** (1) *Keep one peer*: a recommendation's C-ID may rest on one college's peer row, guarded by the daily claim audit. (2) *Do not send* the note to Moreno Valley: "I don't think MVC has it articulated with History — I think it's some mistake we should track down on our end." Tracked down: MAP's own exhibit rows carry the articulating course's COCI C-ID, so Basic Military Training's statewide *Principles of Health Education* still read `HIST 150` after the hold, and Sierra College's `HIST 50` matched it at the C-ID rung. `_build_statewide_adoption` now reads the same holds (`tests/statewide_cid_hold_test.py`); the peer table took the hold on the 04:07Z catalog sync. **The claim audit decides on content (Sam, 2026-11-07, on the HIST 150 mock-up):** *"the control number characters carry no meaning that should be use to align course numbers are [and] titles. The weight of the comparison between 'HIS' and 'HES' has been vastly overweighted. More important factors are the indicator in the course title, description, slos, soc, CIP."* `kb/_audit_cid_claims.py` now needs no ASCCC approval, no shared title word, and a catalog description under 0.3 of the group's own closeness; subject letters and TOP stand in only when a course has no description, and both must disagree (`tests/cid_claim_audit_test.py`). HES 1's description: best 0.056 against the HIST 150 group, 1.000 against Norco's HES 1. First run: 10 findings, none held (*Introduction to Addiction Counseling* under AJ 110, *Pharmacology* under BIOL 110 B). Course SLOs, SOC and course CIP join the content test when the repo carries them. (3) *Tighten the floor*: a level word (`advanced`, `beginning`, `basic`, `intermediate`) scores but never meets the one-content-word floor alone, and `training` is dropped (`kb/migrations/2026-11-07_alignment_level_words.sql`, rollback beside it; applied 2026-11-07 04:24Z, receipt `kb/receipts/migration_alignment_level_words_42338146882.json`). Measured before it: six credentials at Sierra College, 10 of 18 candidates on a level word alone. Read back after: *Advanced Strength Training* at Sierra College offers only `KIN 5B` *Strength Training - Circuit and Power Lifting*. **Route ALIGN picks the credential the question names** (`askedTitlePick`, shared with the CPL-AI section; `tests/sierra_cpl_ai.test.js` (9)); built, not deployed: **Deploy ruled (Sam, Open Asks Sheet 167 card 2, 15:03Z 2026-11-07)**; dispatched through `cpl-chat-deploy.yml` by S601, which runs its own smoke test. **NEXT: Sam + team testing via Sierra Training; triage the feedback into instructions.** Story: `docs/local_course_alignment_lessons.md`; SQL of record: `kb/supabase_alignment_routes.sql`.
+
+## Moved from INDEX.md, Update history (S876)
+
+- 2026-12-23 (Sky 865, Sam's session, full checkpoint at WARN): #5314 (the adult ed page lists all 68 credentials, Show all clears every filter), #5315 (`fixes-main`: the Courses card check reads its newest act), #5316 (keep-better keeps a tied record with later work and restores a pinned one), #5317 (AI Assist a filled blue button at the top of Details and Curate), #5318 and #5319 (Sam's rulings on misfile splits 60 to 74). Lanes compacted: `commons`, `common-subjects-reference`, `library`, `program-requirements-harvest`; `docs/session_866_handoff.md`.
+- 2026-12-22 (Sky 864, Sam's session, full checkpoint at WARN): #5308 (the 130 held misfiled courses as one Priority List job), #5309 (Sam's 59 rulings), #5311 (no false context emergency after a compaction), #5312 (keep-better refuses a partial live read, open).
+
+## Moved from lanes/admin-tab-side-menu.md (S877 memory sweep)
+
+> The lane as it stood before Sky 877 made it the one note for its workstream. Kept word for word.
+
+> **Relocated verbatim from `CLAUDE.md` §11 on 2026-08-28** (Session 206, the
+> consolidation). This is **always-current lane state, not an archive** —
+> update it at every checkpoint that moves this lane, exactly as you used to
+> update the §11 cell. `CLAUDE.md` keeps the one-line pointer; the detail is
+> here.
+
+**What this lane is:** One place to manage the COBI side menu — order, grouping, naming, which sites show what, who sees it — beside what actually protects each tab.
+
+### Status
+
+✅ **LIVE AND IN USE** (SkyGate #1193/#1195/#1196; SkyKey #1203; Sky159 #1209/#1210; Sky160 #1212/#1213/#1214). ⭐ **SAM HAS DRAGGED AND SAVED — `cobi_nav` holds 43 rows** stamped `slee@cccco.edu`, 2026-08-15 13:59 UTC (his renames *Metrics and Plans* / *MAP Team Tools*, a `settings` category, CPL Assistant hidden, audience rungs set). The three-handoff "unproven in a real browser" item was **closed by reading the table**, not by asking — the answer had been sitting there for hours. ⭐ **THE OVERLAY NEVER GATES THE MENU**: the page builds from code and paints, then applies the overlay if it arrives. Offline · HTTP error · malformed rows · a throwing `plan()` · a corrupt cache each land on the shipped menu, each tested. ⚠️ **LOCKOUT IS PREVENTED IN CODE, NOT THE TABLE.** **THREE lists, each on its own axis** — `PROTECTED` (never hidden) = admin+dashboard · `AUDIENCE_LOCKED` (never narrowed) = dashboard · `GROUP_LOCKED` (never grouped) = **dashboard alone**. Admin MAY now live in a category (Sam's Settings): `plan()` already LIFTS a protected tab out of a hidden group, so the drag ban was a second belt over a sealed door. The axis is always *what could the viewer not undo*. ⚠️ **DISPLAY IS NOT SECURITY** — menu columns and the live RLS gate (`cobi_rls_gates()`) share ONE table. **73 tables + 6 views: 29 public-read · 24 team-phrase · 10 server-only · 5 reviewer-only · 4 Finance · 1 GR · 0 with RLS off**; five tabs render **unknown with the reason**, never a clean bill. ⭐ **SHARE IS A REAL GROUP (#1213)** — it was synthesised from anchors with no `data-tab`, so **two menu items were invisible to the manager while the page looked complete**. Launchers carry `data-nav-link`, stored `kind='tab'` (no migration). ⚠️ Widening the set made three rules lie: the site filter (a link key isn't in any site's TAB list → would hide both), `sitesFor()` (would describe the menu differently from how it behaves), and `rowGate()` (**"Not checked" would have RISEN by two the day Share became visible** — a count going up because you started SHOWING something is a false finding). New `link` gate. [`methodology-a-manager-must-show-everything-it-manages`](kb-notes/methodology-a-manager-must-show-everything-it-manages.md). ⭐ **PLAIN WORDS, NO GLYPHS (#1212)** — every control is a word (Rename · Hide · Remove · Seen by: … · All sites). ⚠️ **The no-cheesy-glyphs rule was recorded in `cpl_memory` 2026-08-14 and the tab shipped covered in emoji that same week** — recording a rule and applying it are two events. ⚠️ **A FULL-REWRITE SAVE MUST ROUND-TRIP WHAT IT DID NOT TOUCH**, and **a bulk POST is ONE INSERT over the UNION of the array's keys** (why `cobi_nav` held zero rows for two days). ⭐ **THE SURFACE MAP NOW TELLS THE TRUTH (#1398, 2026-08-30, Sam's go)** — `kb/_build_cobi_admin_surface.py` projects tab→tables/RPCs from `kb/dependency_map.json` instead of its own per-module regex, which could not see helper wrappers, chained modules, or far-fetched URL consts: **raci reported "reads: [], writes: []" while touching four tables**; college-briefing, contracts and map-queue under-reported 8 more tables + 3 RPCs; the memory tab's `cpl_memory` flipped read→**write** (what `writeReq("PATCH", …)` does). Boot-dispatch parsing stays in the admin builder (the map imports it), so the two scanners cannot drift; an absent map fails LOUD. Display semantics unchanged; the five NOT MEASURED tabs byte-identical; `admin_tab.test.js` 177/177. **A "Blast Radius" pane mock is published and awaiting Sam's reaction** (dataset → consuming tabs/pages/scripts/workflows, writers, direct-to-main and stale-copy strips; First Light, AA-computed, words not glyphs; 28-dataset real subset) — **prototype-first: NOT ported into `admin.js` until Sam reacts**. ✅ **BLAST RADIUS IS BUILT (Sam's "yes, blast away", 2026-08-30, Open Verdicts item 19):** the Admin tab now carries the impact-map pane ported from the approved S209 mock — search + kind filters over all ~643 datasets, a detail card with the **Bypasses-pull-requests strip** (from `main_committers`; Pages serves from main, so a bad value ships without review), stale-copy cautions, the tabs-touched roll-up, per-consumer **writes** marks, and producers. Reads `kb/dependency_map.json` LIVE (never a carried copy — the derivation even mapped its own viewer: `module:admin.js` reads it now), honest states when unloaded, `Public on GitHub Pages` chip derived from `not_served` (claim nothing when a pattern cannot be read). `tests/admin_blast_radius.test.js` 17/17; `admin_tab` 177/177 unchanged. **NEXT:** ① Sam drags Admin into Settings and saves — enabled, his call; ② **the Finance phrase scope** (below); ③ **org roster as data** — `cobi_orgs.js` ORGS becomes a table, which is what makes "what is in Finance" ONE list and what a per-site Admin filter would read. Story: `docs/admin_tab_lessons.md`; ADR [`adr-the-side-menu-as-an-overlay-over-code-defaults`](kb-notes/adr-the-side-menu-as-an-overlay-over-code-defaults.md).
+
+**A reviewer-only tab needs its menu row (S642, 2026-11-12).** The menu shows an item to everyone until a `cobi_nav` row narrows it. The First Light tab's row (`tab`, `first-light`, audience `magic_link`, label, parent and order NULL so the code places it in Sierra & Team Tools after Letters; `updated_by` `menu-s642@bot`) went live 14:29Z 2026-11-12, insert only. Receipt and rollback: `kb/receipts/cobi_nav_first_light_magic_link_2026-11-12_s642.sql`. Display only: the tab's pane still checks the sign-in.
+
+**Side menu, one line per item (S304, 2026-09-30, #1767).** Sam: *"clean up the Cobi side menu so it doesn't wrap and isn't bold font."* A `<button>` is inline-level, so inside a group body short items shared a line, and the launcher anchors lost their inline `display:block` to the site filter's `el.style.display = ''`. `.cpl-sidebar .cpl-tab` is now a full-width block, nowrap with an ellipsis fallback, weight 400; the rail width is one token, `--rail-w` (280px), read by the grid and the mobile slide-over. `tests/cobi_side_menu_one_line.test.js` pins it. ⚠️ A curator label longer than "Common Credit Rec Reference (CCRR)" reaches the ellipsis: widen `--rail-w` rather than let it wrap.
+
+## Moved from lanes/ctdl-partner-exchange.md (S877 memory sweep)
+
+> The lane as it stood before Sky 877 made it the one note for its workstream. Kept word for word, less one outside email address.
+
+**What this lane is:** how COBI's records carry their CTDL identity, and how Credential Engine (catalog extraction,
+the Credential Registry) and WestEd (the full COCI, the CCR) plug in, with COBI kept as the record for what it decides.
+Sam, 2026-10-19 ~23:37Z, opening S428 (verbatim in the vault braindump
+`braindump-2026-10-19-2337-ctdl-partners-and-cobi-authoritative`; `cpl_memory`
+`sam-ctdl-partners-cobi-authoritative-2026-10-19`): *"A key in all this is to code instructional data with CTDL so it
+is portable and interchangeable with other systems--increasing visibility and portability and interconnectivity,
+setting us up for national scaling."* And: *"Let's keep COBI authoritative in all this and plug in where it makes
+sense."* He named Malone integral: *"he's our tech lead and is involved on all fronts."*
+
+**The strategy** is a Claude Doc Sam edits and comments on:
+[CTDL Partner Strategy](https://claude.ai/artifact/MYxdr83s2HjDQbKTXaGr6C) (S428). The verified CTDL vocabulary, the
+block-by-block mapping of a harvest record to a Pathway, and what xTRA's keys are:
+[`reference-ctdl-classes-for-cobi-records`](kb-notes/reference-ctdl-classes-for-cobi-records.md).
+
+### Status
+
+🔨 **Ruled (Sheet 102, 2026-10-20); the exchange's seed is drafted and waits on Malone.** The plan in one line: one
+owner per fact, one writer per store, partners file into a private exchange repository Malone administers, and
+COBI's contribution is the crosswalk from every COBI record to the state's numbers and, once published, its CTID.
+
+**The exchange's seed** (S430, card 1): [`partners/ctdl-exchange/`](../partners/ctdl-exchange/README.md) holds
+the repository Malone copies (the README, the exchange's `CLAUDE.md` kept as `CLAUDE.exchange.md` so it never loads
+into a tracker session, contract v0 with its identifier rules, CTDL mapping, file kinds and four JSON Schemas,
+`tools/check_drop.py`, the CI workflow, CODEOWNERS and decisions 0001 and 0002) and the paste that creates it.
+The check refuses a drop whose folder, manifest, checksums, row counts, required columns or CTIDs disagree with the
+contract, a CTID that names two resources (Taft's case), a column named for student data, an edit to a merged drop,
+and a party branch writing another party's folder; `tests/ctdl_exchange_seed_test.py` (24 cases) runs it in the lints
+job. Version 0 holds M-IDs, CR groups and exhibit keys out of the exchange, by card 4's reasoning.
+
+**The three decision rights** (card 6) are on the register: DR-27 partner intake (Malone), DR-28 match confirmation
+(Sam, until he delegates it), DR-29 Registry publishing (Sam); the crosswalk table is mapped to DR-28 on
+`kb/governance_surface_map.json` as `table:identifier_crosswalk` before its migration. The table is named
+`identifier_crosswalk` because the partner-crosswalks lane already uses "crosswalk" for occupations.
+
+**What Credential Engine runs** (read 2026-10-20, `CredentialEngine/ctdl-xtra@03a9a1b`, branch `xtra-backup`): xTRA
+crawls a catalog and a model extracts four separate lists (courses, learning programs, credentials, competencies)
+into Credential Registry bulk-upload CSVs; a person reviews and uploads them. A course is keyed on its printed code
+(a repeat becomes `-2`), a credential on a fresh random UUID per export, a program on its name; no list links to
+another, and the program prompt drops the requirements section. The harvest holds exactly what xTRA leaves out.
+
+**CE's tracker sheet** (["California Community Colleges - xTRA Extracts"](https://docs.google.com/spreadsheets/d/1r--t46ng0LlcqePe993pjcuEHAv3Guk8N2iq-Z8uJEs),
+modified 2026-10-19): 114 colleges, catalog vendor and URLs per college, four
+dataset columns (courses, credentials, credential competencies, course competencies) and a Finder URL. Twelve are
+High Priority; ten read *Ready to Publish*, the subset of ten Sam named: Antelope Valley, Berkeley City, City College
+of San Francisco, Coastline, El Camino, Fullerton, Moreno Valley, Mt. San Antonio, Norco and Taft. San Bernardino
+Valley and West Los Angeles are High Priority and not started. The harvest holds 1,822 records at the ten. Its 33 linked
+datasets (read through the Google Drive connector, 2026-10-20; copies in the session scratchpad only) show CE's review
+step adding CTIDs (course CTIDs at four colleges, credential CTIDs at four), program-to-course links only at Berkeley
+City (9 credentials, 17 course CTIDs), and no COCI number or CIP anywhere. A second reading caught, before publishing:
+Antelope Valley's credential web addresses one row off (184 of 185), Taft's 237 credential CTIDs equal to its own
+competency `@id`s, masked course codes at Norco (112) and Moreno Valley (75), degrees filed as courses at Mt. San Antonio
+(96 of 140 rows without a course code), one Coastline framework holding 4,604 competencies, and two tracker links
+opening another college's file (City College of San Francisco's courses, Taft's course competencies).
+
+**Measured on our side (2026-10-20, live):** 15,964 harvest records at 114 colleges, 36,090 requirement blocks: `all`
+19,374, `choose_courses` 8,482, `choose_units` 7,603, `recommended` 631. The first three map to stable CTDL terms except
+the unit minimum, which needs `Constraint`/`hasConstraint` (unstable, CE's conditions-and-constraints proposal).
+`course_outcomes` holds 7,450 courses at nine colleges, three of them among CE's ten (Coastline 522, Moreno
+Valley 674, Norco 817), so CE's course competencies there have a second reading on our side.
+
+### RULED (Sam, [Open Asks Sheet 102](https://claude.ai/artifact/4VKzfjdbAUTmUqPfNaNoD4), 00:29-00:31Z 2026-10-20, all six his own call; `cpl_memory` `sam-sheet-102-rulings-2026-10-20`)
+
+1. *exchange*: a private exchange repository under CPL-Initiative that Malone administers.
+2. *all-ten*: CE's ten Ready to Publish colleges at once, keyed on COCI control numbers, with his condition
+   *"Provided you think it's as good as our pull."* S428's answer: for program requirements it is not, since xTRA reads
+   none; for courses, credentials and outcomes the pilot measures it, college by college, against COCI and our records.
+   CE's rows enter as a second reading and a source of CTIDs and outcomes, and replace nothing of ours.
+   Sam, ~00:50Z, on that answer: *"Good call! I suspected our pulls would be better than theirs, so the real benefit will be dragging in their CtdL and any missing data they have compared to ours."* The pilot's deliverable is CE's CTIDs and the fields CE holds that we lack.
+3. *linked-step*: a Linked step at the end of each Commons reference, after Complete.
+4. *hold*: the CCR stays out of the Registry until the M-ID layer is declared faculty-published.
+5. *reviewers*: WestEd's reviewers propose on COBI's surfaces; a COBI curator confirms; M-ID minting stays with the CPL
+   Initiative.
+6. *as-proposed*: three new decision rights, partner intake (Malone), match confirmation (Sam, until he delegates it to
+   a curator) and Registry publishing (Sam).
+
+**Credential CTIDs in the CER (#2528, S505; from #2469, 2026-10-26).** Credential Engine sent Sam its 50 most-referenced
+credentials; `kb/_fetch_ce_top50.py` reads each CTID's CTDL from the Registry into
+`kb/reference/credential_engine_top50.json`, and the catalog joins all 50 (`ctid` plus a `ctdl` block, shown as a
+Registry link on the CER industry record). Sam widened the catalog to any field on 2026-10-30: the licenses, the national
+sample and CareerOneStop's list come in whole, with a CIP sector from the Registry, the name or the issuer, or *Not yet
+assigned* ([`credential_watch_agent`](reference/credential_watch_agent.md)).
+
+### NEXT
+
+- Malone runs the paste in `partners/ctdl-exchange/README.md` (Sam hands it to him; a session cannot create a
+  repository in the CPL-Initiative organization). When the repository exists, the PR that records its address here
+  also deletes `partners/ctdl-exchange/`, so the contract has one home.
+- Card 2: once the exchange holds CE's ten extracts, the crosswalk to COCI and our records, the agreement rate per
+  college (the answer to Sam's condition), three sample Pathways in CTDL JSON-LD, and the findings back to CE.
+- Card 3: the Linked step in `commons_progress.js`, Program Requirements first, with its procedure card and check.
+- Ask CE (Sam or Malone, not a session): whether a re-upload matches on External Identifier, and how CE plans to link
+  programs to courses.

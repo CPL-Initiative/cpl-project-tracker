@@ -1,0 +1,108 @@
+{
+ "_what": "Receipt for kb/migrations/2026-12-25_s876_three_general_exhibits.sql (S876, S877): three general credit-by-exam exhibits take a general common title.",
+ "migration": "kb/migrations/2026-12-25_s876_three_general_exhibits.sql",
+ "rollback": "kb/migrations/2026-12-25_s876_three_general_exhibits_rollback.sql",
+ "table": "public.kb_curation",
+ "declared_rows": "-- declared-rows: public.kb_curation 6",
+ "split": {
+  "insert": 0,
+  "update": 6
+ },
+ "reviewer_email": "slee@cccco.edu",
+ "approval": "Sam, 2026-12-25, in session with Sky 876: \"1,2,3 Yes\"; the second question was the San Diego City and Mesa names (cpl_memory r-three-yeses-sam-2026-12-25). Then, of Saddleback's: \"Yes to all generics as long as your are renaming the commune exhibit title and always leaving the local title as is\" (r-generic-cbe-common-title-only-sam-2026-12-25).",
+ "pre_read": "live read, 2026-12-25 01:55Z: the six rows below; no pending unified_title_merge_confirm names a title here",
+ "before": [
+  {
+   "course_id": "_UNCLASSIFIED::Credit By Exam San Diego City College",
+   "field": "unified_title_assignment",
+   "value": "Basic Refrigeration & AC Lab",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-11-09T12:01:59.127+00:00"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit By Exam San Diego City College",
+   "field": "unified_title_supersedes",
+   "value": "Credit by Exam",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-11-09T12:01:59.127+00:00"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit By Exam at Mesa",
+   "field": "unified_title_assignment",
+   "value": "Basic Computer Keyboarding",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-11-09T12:01:48.824+00:00"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit By Exam at Mesa",
+   "field": "unified_title_supersedes",
+   "value": "Credit by Exam",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-11-09T12:01:48.824+00:00"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit By Exam at Saddleback College",
+   "field": "unified_title_assignment",
+   "value": "Plant Propagation",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-11-09T12:01:55.704+00:00"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit By Exam at Saddleback College",
+   "field": "unified_title_supersedes",
+   "value": "Credit by Exam",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-11-09T12:01:55.704+00:00"
+  }
+ ],
+ "after": [
+  {
+   "course_id": "_UNCLASSIFIED::Credit By Exam San Diego City College",
+   "field": "unified_title_assignment",
+   "value": "Generic Credit by Exam: San Diego City College",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-25T01:08:00Z"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit By Exam San Diego City College",
+   "field": "unified_title_supersedes",
+   "value": "Basic Refrigeration and AC Lab",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-25T01:08:00Z"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit By Exam at Mesa",
+   "field": "unified_title_assignment",
+   "value": "Generic Credit by Exam: San Diego Mesa College",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-25T01:08:00Z"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit By Exam at Mesa",
+   "field": "unified_title_supersedes",
+   "value": "Basic Computer Keyboarding",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-25T01:08:00Z"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit By Exam at Saddleback College",
+   "field": "unified_title_assignment",
+   "value": "Generic Credit by Exam: Saddleback College",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-25T01:27:00Z"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Credit By Exam at Saddleback College",
+   "field": "unified_title_supersedes",
+   "value": "Plant Propagation",
+   "reviewer_email": "slee@cccco.edu",
+   "reviewed_at": "2026-12-25T01:27:00Z"
+  }
+ ],
+ "undo": "apply the rollback file through kb/migrations/.apply",
+ "order": "(1) supabase-migrate.yml applies this file from main; (2) the nightly fold carries the three names into kb/unified_titles.json",
+ "status": "not applied",
+ "verify": "select course_id, field, value, reviewed_at from public.kb_curation where course_id in ('_UNCLASSIFIED::Credit By Exam San Diego City College', '_UNCLASSIFIED::Credit By Exam at Mesa', '_UNCLASSIFIED::Credit By Exam at Saddleback College') order by 1, 2;",
+ "tested": "against a local Postgres 16 through scripts/supabase_migrate.py wrap(), 14 of 14: 6 rows touched and backed up, no local title or issuer row moved, a second apply refused by the guard, a changed value, reviewer or time or a missing row refuses the file with nothing written, the rollback restores every row whole and is refused when a row changed since; and a dry run of kb/_fold_unclassified.py moves the three titles and 147 articulation rows with none held or in conflict (Basic Computer Keyboarding keeps its own local title; the other two old common titles have none left and retire)",
+ "scope": "live read, 2026-12-25 01:50Z: of 2,329 credit-by-exam exhibits, four local titles cover courses in three or more subjects: Saddleback (100 courses, 28 subjects), San Diego Mesa (38, 14), San Diego Miramar (32, 11; general since 2026-07-07) and San Diego City (26, 14). No other is general."
+}

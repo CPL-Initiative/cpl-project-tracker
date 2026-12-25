@@ -135,6 +135,10 @@ def main():
     aligned = load_js("unified_courses_aligned.js").get("aligned", {})
     joins = json.load(open(os.path.join(ROOT, "kb", "cid_articulation_joins.json"), encoding="utf-8"))
     approved = {(j["control_number"], j["cid"]) for j in joins.get("joins", []) if j.get("disposition") != "coci_conflict"}
+    # The C-ID the ASCCC approves the same course under: when it is another one, that is the claim's home (Sky 877).
+    approved_as = {}
+    for j in joins.get("joins", []):
+        approved_as.setdefault(j["control_number"], set()).add(j["cid"])
     try:
         holds = json.load(open(os.path.join(ROOT, "kb", "reference", "cid_claim_holds.json"), encoding="utf-8")).get("holds", [])
     except (IOError, ValueError):
@@ -149,7 +153,8 @@ def main():
         for x, signals in group_findings(k, v, approved, desc):
             found.append({"claimed_cid": k, "college": cols[x["c"]] if x["c"] < len(cols) else x["c"],
                           "course": x.get("n"), "title": x.get("t"), "top": x.get("p"), "control_number": x.get("cn"),
-                          "signals": signals, "held": (x.get("cn"), k) in held,
+                          "signals": signals, "approved_as": sorted(approved_as.get(x.get("cn"), set()) - {k}),
+                          "held": (x.get("cn"), k) in held,
                           "cpl_articulations_in_group": len(aligned.get(k) or [])})
     found.sort(key=lambda f: (f["held"], -f["cpl_articulations_in_group"], f["claimed_cid"]))
     out = {"_about": __doc__.split("\n\n")[0], "_generated_by": "kb/_audit_cid_claims.py",

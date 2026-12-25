@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-25_s876_credential_volume_nightly_refresh.sql
-name=s876_credential_volume_nightly_refresh
+file=kb/migrations/2026-12-25_s876_three_general_exhibits.sql
+name=s876_three_general_exhibits

@@ -15,6 +15,9 @@ related:
 
 # Student-detail load — lessons
 
+> **Closed 2026-12-25 (Sky 876).** History. The workstream's one note is
+> [`disposition-grain-student-detail`](reference/lanes/disposition-grain-student-detail.md); add to it there.
+
 The lane that takes MAP's per-student CPL export from Sam's Microsoft Access
 aggregates into Supabase, so the project can answer what colleges have **acted
 on**, not merely what credit exists.
