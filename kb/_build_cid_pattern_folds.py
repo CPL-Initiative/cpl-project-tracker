@@ -294,12 +294,12 @@ def refresh(doc, root=ROOT, chain=None, rulings=None):
                 listed[m["cn"]] = "%s %s, in %s" % (fix_moji(college), re.sub(r"\s+", " ", m.get("n") or ""), mid)
     landed, left_out = list(doc.get("landed") or []), list(doc.get("left_out") or [])
 
-    def follow(rows):
+    def follow(rows, name):
         stay = []
         for r in rows:
             mid, held = resolve_id(r["from_mid"], maps), where.get(cpf.course_key(r["college"], r["course"]), set())
             row = {k: r[k] for k in ("college", "course", "title", "control_number", "target")}
-            row["from_mid"] = mid
+            row.update(from_mid=mid, from_list=name)
             if mid in held:
                 stay.append(dict(r, from_mid=mid))
             elif r["target"] in held:
@@ -309,7 +309,7 @@ def refresh(doc, root=ROOT, chain=None, rulings=None):
                 left_out.append(dict(row, why=("the members file has it at " + at) if at else "not in the members file"))
         return stay
 
-    folded, flagged, kept = follow(folded), follow(flagged), follow(kept)
+    folded, flagged, kept = follow(folded, "folded"), follow(flagged, "flagged_for_review"), follow(kept, "kept")
     shrunk, emptied, not_moved = effect(folded, mem, root)
     said = {}
     for x in doc["emptied_mids"] + (doc.get("ruled_mids") or []):

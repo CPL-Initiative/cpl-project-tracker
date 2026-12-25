@@ -183,7 +183,8 @@ check("(2) an emptied M-ID has no member entry left", not [k for k in emptied if
 c = doc.get("counts") or {}
 landed, left_out = doc.get("landed") or [], doc.get("left_out") or []
 check("(5) every one of the CSV's 808 folds and 238 flagged rows is still in one list",
-      len(folded) + len(flagged) + len(landed) + len(left_out) == 808 + 238
+      [len(rows) + sum(r["from_list"] == name for r in landed + left_out) for rows, name in
+       ((folded, "folded"), (flagged + (doc.get("kept") or []), "flagged_for_review"))] == [808, 238]
       and (c.get("folded"), c.get("flagged_for_review"), c.get("landed"), c.get("left_out"))
       == (len(folded), len(flagged), len(landed), len(left_out)), c)
 check("(5) the person-flagged rows sit under their own key, none folded",
