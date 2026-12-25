@@ -462,7 +462,7 @@
     if (!/^[A-Z]{4}$/.test(code)) return Promise.resolve({ stop: "Not saved: the common subjects could not be read. Reload the page and try again." });
     return standing([CRED + item.key], [SUBJ, SUBJ_FROM]).then(function (S) {
       var has = S[CRED + item.key] || {};
-      return has[SUBJ] ? { stop: "Not saved: it already has the subject " + has[SUBJ] + ". That subject stands." }
+      return has[SUBJ] != null ? { stop: has[SUBJ] ? "Not saved: it already has the subject " + has[SUBJ] + ". That subject stands." : "Not saved: a blank subject is on file for it, and this round only adds." }
         : { rows: nosubjRows(item, ans, code).filter(function (r) { return has[r.field] == null; }), how: "add" };
     });
   }
@@ -569,6 +569,16 @@
     return READ[id];
   }
 
+  /* A settled or parked group in words: what holds it, how many, why, and which ones (kb/status/priority_items.json parked). */
+  var PARK_STATUS = { settled: "Settled", cobi: "Queued on COBI", ruled: "Covered by your ruling", outside: "Waiting outside" };
+  var PARK_UNIT = { cor: ["college", "colleges"], stuck: ["college", "colleges"], topfix: ["college", "colleges"], signin: ["college", "colleges"],
+    catalogs: ["college", "colleges"], hunts: ["source", "sources"], programs: ["program", "programs"], nosubj: ["credential", "credentials"],
+    skills: ["credential", "credentials"], held: ["course", "courses"], hunt: ["course", "courses"], titles: ["title", "titles"], exhibit: ["title", "titles"] };
+  function parked(id, g) {
+    var u = PARK_UNIT[id] || ["item", "items"];
+    return PARK_STATUS[g.status] + ", " + Number(g.n).toLocaleString("en-US") + " " + u[g.n === 1 ? 0 : 1] + ". " + g.reason + (g.names && g.names.length ? ": " + g.names.join(", ") : "") + ".";
+  }
+
   function bot(it) {
     var b = it && it.owner_bot;
     if (!b || !b.area) return { area: "COBI", href: "" };
@@ -606,7 +616,7 @@
     return out.join("\n");
   }
 
-  var api = { JOBS: JOBS, entry: entry, address: address, read: read, bot: bot, listBot: listBot, BOTS: BOTS, said: said, stage: stage, prompt: prompt,
+  var api = { JOBS: JOBS, entry: entry, address: address, read: read, parked: parked, bot: bot, listBot: listBot, BOTS: BOTS, said: said, stage: stage, prompt: prompt,
     rules: { jobs: RULINGS, merge: mergeRulings, ruled: isRuled, file: fileRulings, live: liveRulings, foldlookKey: foldlookKey },
     rounds: ROUNDS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

@@ -8,7 +8,7 @@
   ],
   "addresses": {
    "live_cc": 70,
-   "live_cobi": 7,
+   "live_cobi": 12,
    "redirect": 0,
    "parity_pending": 0,
    "old": 0,
@@ -58,6 +58,34 @@
    "www.mccd.edu": 1
   },
   "targets": [
+   {
+    "to": "#commons/bar/colleges/fix_reader_page_search",
+    "class": "live_cobi",
+    "from": [
+     "AI Assist"
+    ]
+   },
+   {
+    "to": "#commons/bar/more/integrations",
+    "class": "live_cobi",
+    "from": [
+     "AI Assist"
+    ]
+   },
+   {
+    "to": "#commons/bar/more/outlines-blocked",
+    "class": "live_cobi",
+    "from": [
+     "AI Assist"
+    ]
+   },
+   {
+    "to": "#commons/bar/outlines",
+    "class": "live_cobi",
+    "from": [
+     "AI Assist"
+    ]
+   },
    {
     "to": "#commons/lists",
     "class": "live_cc",
@@ -351,6 +379,13 @@
      "AI Assist",
      "a card's numbers",
      "an address the page writes"
+    ]
+   },
+   {
+    "to": "#program-requirements/list",
+    "class": "live_cobi",
+    "from": [
+     "AI Assist"
     ]
    },
    {
@@ -650,16 +685,16 @@
   "mentions": {
    "live_cc": 34,
    "live_cobi": 308,
-   "redirect": 117,
-   "parity_pending": 84,
+   "redirect": 120,
+   "parity_pending": 81,
    "old": 0,
    "dead": 0
   },
   "in_status_files": {
    "live_cc": 8,
    "live_cobi": 25,
-   "redirect": 39,
-   "parity_pending": 12,
+   "redirect": 42,
+   "parity_pending": 9,
    "old": 0,
    "dead": 0
   },
@@ -713,36 +748,6 @@
     "waits": "retirement item 15: the Courses list carries the local courses' own filters",
     "files": {
      "kb/status/commons.json": 1
-    }
-   },
-   {
-    "to": "#commons/jobs",
-    "class": "parity_pending",
-    "n": 2,
-    "home": "#commons/lists",
-    "waits": "step 7, second part: the desk holds what the Priority List sidebar holds",
-    "files": {
-     "commons_back.js": 2
-    }
-   },
-   {
-    "to": "#commons/jobs/",
-    "class": "parity_pending",
-    "n": 1,
-    "home": "#commons/lists",
-    "waits": "step 7, second part: the desk holds what the Priority List sidebar holds",
-    "files": {
-     "commons_front.js": 1
-    }
-   },
-   {
-    "to": "#commons/jobs/terms",
-    "class": "parity_pending",
-    "n": 3,
-    "home": "#commons/lists/courses/job/terms",
-    "waits": "step 7, second part: the desk holds what the Priority List sidebar holds",
-    "files": {
-     "kb/status/priority_items.json": 3
     }
    },
    {

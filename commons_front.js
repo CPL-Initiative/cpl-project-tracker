@@ -1697,8 +1697,10 @@
      on main once every reference in applies_in is done (a merged pull request, a gone branch, a closed hunt row). */
   function doneIn(e) {
     var d = e && e.done_in;
-    return Array.isArray(d) ? d.join(", ") : String(d || "its pull request");
+    return [].concat(d || "its pull request").map(plainWork).join(", ");
   }
+  /* A hunt goes by an internal name (hunt-programs-a2) and key. On a page it reads as COBI's hunt; its recheck date shows with the job. */
+  function plainWork(w) { w = String(w).replace(/\s*\(hunt key [^)]*\)/g, ""); return /^hunt[- ]/.test(w) ? "COBI's hunt" : w; }
   /* "waiting on #4115, #4120": what the ruled entries wait on, in the order first named; an ended entry reads
      "done in #4307" instead, and still counts as ruled. */
   function waitsOnOf(entries) {
@@ -1706,7 +1708,7 @@
     (entries || []).forEach(function (e) {
       if (!e) return;
       if (e.done_at) { var d = doneIn(e); if (done.indexOf(d) < 0) done.push(d); }
-      else if (e.applies_in && wait.indexOf(e.applies_in) < 0) wait.push(e.applies_in);
+      else if (e.applies_in && wait.indexOf(plainWork(e.applies_in)) < 0) wait.push(plainWork(e.applies_in));
     });
     var out = [];
     if (wait.length) out.push("waiting on " + wait.join(", "));
@@ -1773,12 +1775,6 @@
     why = semi > 0 && /^[\d,]/.test(why) ? why.slice(semi + 2) : why;
     return left > 0 ? [{ k: "ruled", status: "ruled", reason: cap(why || "ruled; the work left is COBI's"), n: left, to: it.to }] : [];
   }
-  /* The unit a parked line counts in, per job: a line never sums colleges with programs. */
-  var PARK_UNIT = { cor: ["college", "colleges"], stuck: ["college", "colleges"], topfix: ["college", "colleges"], signin: ["college", "colleges"],
-    catalogs: ["college", "colleges"], hunts: ["source", "sources"], programs: ["program", "programs"], nosubj: ["credential", "credentials"],
-    skills: ["credential", "credentials"], held: ["course", "courses"], hunt: ["course", "courses"], titles: ["title", "titles"], exhibit: ["title", "titles"] };
-  function parkCount(key, n) { var u = PARK_UNIT[key] || ["item", "items"]; return plural(n, u[0], u[1]); }
-  var STATUS_WORDS = { settled: "Settled", cobi: "Queued on COBI", ruled: "Covered by your ruling", outside: "Waiting outside" };
   /* Sam's list (numbered) and COBI's section, each in the list's order; the full open-job list stays for the card marks. */
   function splitJobs(items) {
     var out = { sam: [], cobi: [] };
@@ -2503,8 +2499,7 @@
             var to = g.to || j.it.to;
             var link = to && to.charAt(0) === "#" ? el("a", { href: to, text: "Open the view" }) : null;
             return el("li", { "data-park": g.k, "data-status": g.status, "data-n": String(g.n) }, [p([
-              el("span", { cls: "cmf-cobi-name", text: j.it.name }), ": " + STATUS_WORDS[g.status] + ", " + parkCount(j.it.key, g.n) + ". " + g.reason
-                + (g.names && g.names.length ? ": " + g.names.join(", ") : "") + ". ", link].filter(Boolean), "cmf-cobi-row")]);
+              el("span", { cls: "cmf-cobi-name", text: j.it.name }), ": " + window.CPL_COMMONS_JOBS.parked(j.it.key, g) + " ", link].filter(Boolean), "cmf-cobi-row")]);
           }));
         })));
       })));
@@ -3723,7 +3718,7 @@
   function actWhat(e) {
     var w = String(e.words || "").replace(/\.$/, "");
     /* A waiting entry says what it waits on (S777): "waiting on #4115"; an ended job ruling says where it was done (S778). */
-    var on = e.done_at ? ", done in " + doneIn(e) : e.state === "waiting" && e.applies_in ? ", waiting on " + e.applies_in : "";
+    var on = e.done_at ? ", done in " + doneIn(e) : e.state === "waiting" && e.applies_in ? ", waiting on " + plainWork(e.applies_in) : "";
     /* A job ruling may say what Sam did in words of its own (S778): "kept item 3 ...: “keep. go”". */
     if (e.what) return e.what + (w ? ": “" + w + "”" : "") + on;
     if (w) return w.charAt(0).toLowerCase() + w.slice(1) + on;

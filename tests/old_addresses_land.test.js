@@ -2,6 +2,7 @@
 //
 //   (T) both pages load the table before the router, or no old address would land at all
 //   (L) each row that lands, and an address below it, goes through the real router to its home; no home is itself an old address
+//   (C) a cold visit, with only the table and the router loaded, lands a job's address the same way (COBIx on #5492)
 //   (W) each row that waits still opens its own view, and says what it waits for
 //   (H) no trend starts over: the status builder still names each queue by the address its history is kept under
 //   (S) the Courses and Programs tab gives a sign-in link its own address, not one that lands somewhere else
@@ -38,9 +39,16 @@ A.OLD.forEach(([start, , waits]) => {
 });
 /* The brief's step 17, each by the address people hold. */
 const STEP17 = { "#coci-lookup/list/seedless": "#commons/lists/courses/job/confirm", "#coci-lookup/list/seedless/confirm/Biology": "#commons/lists/courses/job/confirm", "#coci-lookup/list/doubt": "#commons/lists/courses/job/doubt",
-  "#coci-lookup/courses": "#commons/lists/courses", "#unified-courses": "#commons/lists/courses", "#exhibits/list/nosubj": "#commons/lists/exhibits/job/nosubj", "#commons/card/courses": "#commons/lists/courses", "#commons/card/exhibit": "#commons/lists/exhibits", "#commons/card/no-such-card": "#commons/lists" };
+  "#coci-lookup/courses": "#commons/lists/courses", "#unified-courses": "#commons/lists/courses", "#exhibits/list/nosubj": "#commons/lists/exhibits/job/nosubj", "#commons/card/courses": "#commons/lists/courses", "#commons/card/exhibit": "#commons/lists/exhibits", "#commons/card/no-such-card": "#commons/lists",
+  "#commons/jobs": "#commons/lists/assist", "#commons/jobs/misfile": "#commons/lists/job/misfile", "#commons/jobs/3": "#commons/lists/job/3", "#commons/jobs/confirm/view//panel": "#commons/lists/job/confirm", "#commons/needs-you": "#commons/lists/assist" };
 Object.keys(STEP17).forEach((h) => check("(L) ⭐ " + h + " lands on " + STEP17[h], land(h).hash === STEP17[h], land(h).hash));
 ["#commons", "#commons/lists/courses", "#coci-lookup", "#coci-lookup/programs", "#exhibits", "#exhibits/requests"].forEach((h) => check("(L) " + h + " is left alone", land(h).hash === h, land(h).hash));
+
+/* land() loads the two files and nothing else, so every check above is a cold visit already. These two keep it so. */
+const table = read("commons_addresses.js").split("\n"), asks = table.filter((l) => /CPL_[A-Z_]+/.test(l) && !/root\.CPL_COMMONS_ADDRESSES = api/.test(l));
+check("(C) ⭐ the table asks nothing of a file that loads after the router", !asks.length, asks.join(" | "));
+const C = read("commons.js"), jobs = C.indexOf('loadScript("commons_jobs.js", "CPL_COMMONS_JOBS"'), page = C.indexOf('loadScript("commons_canonical_lists.js", "CPL_CANONICAL_LISTS"');
+check("(C) ⭐ the job table is in before the lists page looks for a job's list", jobs > 0 && page > jobs, jobs + " " + page);
 
 const BUILD = read("kb/_build_commons_status.py");
 [["#coci-lookup/list/seedless", '"#coci-lookup/list/seedless"'], ["#exhibits/list/nosubj", '"open": tab + "/list/nosubj"']].forEach(([a, code]) =>

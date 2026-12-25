@@ -15,10 +15,6 @@
  */
 (function (root) {
   "use strict";
-  function jobAt(id) {
-    var J = root && root.CPL_COMMONS_JOBS || (typeof require === "function" ? require("./commons_jobs.js") : null);
-    return id && J && J.entry(id) ? J.address(id) : "#commons/lists";
-  }
   /* The front page's cards, each with the list that carries it. */
   var CARDS = { colleges: "programs", programs: "programs", "courses-data": "course_slos", subjects: "subjects", courses: "courses", cr: "crs", exhibit: "exhibits", credentials: "credentials", interconnect: "connections" };
   /* The credit recommendation queues that are a filter of their list. */
@@ -26,8 +22,9 @@
   var OLD = [
     ["commons/data", function (p) { return "#collect" + (p.length ? "/" + p.join("/") : ""); }],
     ["commons/card", function (p) { return "#commons/lists" + (CARDS[p[0]] ? "/" + CARDS[p[0]] : ""); }],
-    ["commons/jobs", function (p) { return jobAt(p[0]); }, "step 7, second part: the desk holds what the Priority List sidebar holds"],
-    ["commons/needs-you", "#commons/lists", "step 7, second part: the desk holds what the Priority List sidebar holds"],
+    /* A job opens on the list that carries it, which the page finds (boot in commons_canonical_lists.js). */
+    ["commons/jobs", function (p) { return "#commons/lists/" + (p[0] ? "job/" + p[0] : "assist"); }],
+    ["commons/needs-you", "#commons/lists/assist"],
     ["commons/subjects", "#commons/lists/subjects", "retirement item 14: a round on the Subjects list files a college's held subject code under a common subject"],
     ["canonical-subj4", "#commons/lists/subjects"],
     ["cr-reference", function (p) { return "#commons/lists/crs" + (QUEUES.indexOf(p[0]) >= 0 ? "/" + p[0] : ""); }],

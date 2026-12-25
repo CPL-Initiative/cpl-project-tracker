@@ -90,6 +90,46 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   check("(O) ⭐ a job's bot button copies the job's own prompt too", copied.length === 2 && /^Courses bot/.test(copied[1]) && /Copied\. Paste it in the Courses bot\./.test(txt(o.$("#ccol-ai"))), txt(o.$("#ccol-ai")).slice(-120));
   }
   {
+  /* (P) What the Priority List sidebar held (step 7): acted-on lines, COBI's own jobs, what is settled or parked, and its addresses. */
+  const day = (n) => "2026-12-" + (n < 10 ? "0" : "") + n;
+  const acts = Array.from({ length: 25 }, (_, i) => ({ id: "BIOL M" + (1100 + i), date: day(25 - i), what: "ruled BIOL M" + (1100 + i) + " to Biology" }));
+  const stuck = job("stuck", "colleges", "Collect", "cobi", { prompt: PROMPT, owner_bot: { area: "Courses", id: BOT }, sam_acted: acts.slice(0, 1),
+    parked: [{ k: "export", status: "outside", reason: "Your export request went out; waiting on the college", n: 1, names: ["Ohlone College"], to: "#collect/outlines-blocked" },
+      { k: "ruled", status: "ruled", reason: "You ruled this fix", n: 85, to: "#program-requirements/list" }] });
+  const items = [Object.assign({}, JOBFIX.items[0], { sam_acted: acts }), JOBFIX.items[1], stuck];
+  const p = mount({}, Object.assign({}, FIX, { items: items }), null, JOBFILES), li = () => p.$('#ccol-ai-list [data-ai="misfile"]'), said = () => txt(p.$("#ccol-ai"));
+  p.w.CPL_COMMONS = { collectToBar: (x) => "commons/bar/more/" + x.slice("#collect/".length) };
+  await p.go("assist");
+  check("(P) ⭐ #commons/lists/assist opens AI Assist on every list, and is its address", !!p.$("#ccol-desk") && p.$("#ccol-ai-scope").value === "" && p.L.address() === "commons/lists/assist" && p.L.opened().desk === "assist", p.L.address());
+  check("(P) ⭐ a job says what was acted on last, by date and with no name", /Acted on this Dec 25, 2026: ruled BIOL M1100 to Biology\./.test(txt(li())) && !/Sam/.test(txt(li())), txt(li()));
+  check("(P) the acts before it wait behind a word", li().querySelectorAll(".ccol-ai-acted li").length === 0 && txt(p.$("#ccol-acts-misfile")) === "Earlier actions");
+  p.click("#ccol-acts-misfile");
+  check("(P) ⭐ and open to the newest twenty, with a count of the rest", li().querySelectorAll(".ccol-ai-acted li").length === 20 && /And 4 before these\./.test(txt(li())) && p.d.activeElement.id === "ccol-acts-misfile", li().querySelectorAll(".ccol-ai-acted li").length);
+  check("(P) ⭐ COBI's jobs stand apart from what needs a person, closed at first", !p.$('#ccol-ai-list [data-ai="stuck"]') && txt(p.$("#ccol-ai-cobi-h")) === "COBI is working on: 1 job" && !p.$('#ccol-ai-cobi [data-ai="stuck"]'));
+  p.click("#ccol-ai-cobi-b");
+  check("(P) ⭐ opened, a COBI job carries its act and its two actions", /Acted on this Dec 25, 2026/.test(txt(p.$('#ccol-ai-cobi [data-ai="stuck"]'))) && !!p.$('#ccol-ai-cobi [data-prompt="stuck"]') && p.$("#ccol-ai-cobi a.ccol-ai-go").getAttribute("href") === "#commons/lists/course_slos/job/stuck");
+  check("(P) ⭐ settled and parked is counted before it is opened", txt(p.$("#ccol-ai-park-h")) === "Settled and parked: 2 groups on 1 job" && !p.$("[data-parked]"));
+  p.click("#ccol-ai-park-b");
+  const park = p.$$("#ccol-ai-park [data-park]");
+  check("(P) ⭐ each group says what holds it, how many, why and which", park.length === 2 && /^Waiting outside, 1 college\. Your export request went out; waiting on the college: Ohlone College\. Open the view$/.test(txt(park[0])) && /^Covered by your ruling, 85 colleges\./.test(txt(park[1])), park.map(txt).join(" | "));
+  check("(P) ⭐ an old Collect address opens its table in the Collect bar, and a live view stays itself", park[0].querySelector("a").getAttribute("href") === "#commons/bar/more/outlines-blocked" && park[1].querySelector("a").getAttribute("href") === "#program-requirements/list");
+  p.click("#ccol-ai-copy");
+  check("(P) the prompt still carries every open job, COBI's too", /Job misfile/.test(p.$("#ccol-ai-prompt").textContent) && /Job stuck/.test(p.$("#ccol-ai-prompt").textContent));
+  p.pick("#ccol-ai-pillar", "Connect");
+  check("(P) a need with no job says so", !p.$("#ccol-ai-cobi") && !p.$("#ccol-ai-park"), said().slice(0, 200));
+  p.pick("#ccol-ai-pillar", ""); p.w.history.replaceState(null, "", "#commons/lists/assist"); p.click("#ccol-desk-close");
+  check("(P) closing AI Assist leaves the list's own address", p.w.location.hash === "#commons/lists/" + p.L.opened().list && !p.$("#ccol-desk"), p.w.location.hash);
+  await p.go("job/misfile");
+  check("(P) ⭐ a job's old address finds the list that carries it, and the address says so", p.L.opened().job === "misfile" && p.L.opened().list === "courses" && p.w.location.hash === "#commons/lists/courses/job/misfile", p.w.location.hash);
+  check("(P) the job beside its rows says what was acted on", /Acted on this Dec 25, 2026/.test(said()), said());
+  p.w.dispatchEvent(new p.w.Event("cpl-session-changed")); await settle();
+  check("(P) ⭐ a renewed session keeps the job in view", p.L.opened().job === "misfile" && !!p.$("#ccol-job-line"), JSON.stringify(p.L.opened()));
+  await p.go("job/2");
+  check("(P) an older numbered address is the nth job that needs a person", p.L.opened().job === "hunts" && p.L.opened().list === "course_slos", JSON.stringify(p.L.opened()));
+  await p.go("job/no-such-job");
+  check("(P) ⭐ a job nobody knows opens AI Assist, never a dead end", p.L.opened().desk === "assist" && !p.L.opened().job && p.L.address() === "commons/lists/assist", p.L.address());
+  }
+  {
   const j = mount({}, JOBFIX, null, JOBFILES), at = () => j.w.location.hash; await j.go("courses");
   j.click("#ccol-ai-open");
   const li = () => j.$('[data-ai="misfile"]'), links = Array.from(li().querySelectorAll("a"));
@@ -164,11 +204,11 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   check("(A) with every list in view no other job is offered", !$(".ccol-ai-first"));
   check("(A) five first, then Show all", ids().length === 5 && !!$("#ccol-ai-all"));
   click("#ccol-ai-all");
-  check("(A) the Priority List's order leads", ids().slice(0, 5).join() === "confirm,skills,exhibit,catalogdata,signin");
-  check("(A) then only numbers no open job covers, and none at zero", ids().slice(5).join("|") === "programs:programs still to collect|exhibits:exhibit titles to completion|exhibits:credential with no common subject|credentials:credentials with no college giving credit yet|connections:connections not live yet", ids().slice(5).join("|"));
+  check("(A) the Priority List's order leads, with what needs a person", ids().slice(0, 3).join() === "confirm,skills,exhibit");
+  check("(A) then only numbers no open job covers, and none at zero", ids().slice(3).join("|") === "programs:programs still to collect|exhibits:exhibit titles to completion|exhibits:credential with no common subject|credentials:credentials with no college giving credit yet|connections:connections not live yet", ids().slice(3).join("|"));
   check("(A) a job says what it holds up and what it affects", /It holds up stage 2 \(Subjects\) and the stages after it\. It affects about 1,200 courses\./.test(txt($('[data-ai="confirm"]'))));
   pick("#ccol-ai-pillar", "Connect");
-  check("(A) Connect alone", ids().length === 3 && $$("#ccol-ai-list .ccol-src").every((e) => /^Connect/.test(txt(e))));
+  check("(A) Connect alone, with COBI's job counted apart", ids().length === 2 && txt($("#ccol-ai-cobi-h")) === "COBI is working on: 1 job" && $$("#ccol-ai-list .ccol-src").every((e) => /^Connect/.test(txt(e))));
   pick("#ccol-ai-pillar", ""); pick("#ccol-ai-scope", "subjects");
   check("(A) one list alone", ids().join() === "confirm");
   click("#ccol-ai-copy");

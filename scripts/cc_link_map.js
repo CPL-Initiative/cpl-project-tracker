@@ -86,6 +86,8 @@ function classer(root, listsPage) {
     if (!L || !L.opened) return !parts.length || (L ? L.LISTS : []).indexOf(parts[0]) >= 0 ? "live_cc" : "dead";
     go(listsPage, "#dashboard"); go(listsPage, hash); await settle(6);
     const o = L.opened();
+    if (parts[0] === "assist") return o.desk === "assist" ? "live_cc" : "dead";
+    if (parts[0] === "job") return o.onList && (o.job === parts[1] || /^\d+$/.test(parts[1])) ? "live_cc" : "dead";   /* the page finds the job's list */
     if (parts[0] && o.list !== parts[0]) return "dead";
     if (parts[1] === "job") return o.job === parts[2] && o.onList ? "live_cc" : "dead";
     if (parts[1] && o.filter !== parts[1] && !(o.words && listsPage.d.querySelector(".ccol-table tbody tr"))) return "dead";
@@ -144,6 +146,8 @@ async function walkCC(P) {
     await press(d.querySelector("#ccol-ai-open"));
     const all = d.querySelector("#ccol-ai-scope"); if (all) { all.value = ""; all.dispatchEvent(new w.Event("change", { bubbles: true })); await settle(4); }
     if (d.querySelector("#ccol-ai-all")) await press(d.querySelector("#ccol-ai-all"));
+    /* COBI's own jobs and the settled and parked groups are closed until a person opens them. */
+    for (const id of ["#ccol-ai-cobi-b", "#ccol-ai-park-b"]) if (d.querySelector(id)) await press(d.querySelector(id));
     collect("AI Assist, all lists");
     if (d.querySelector("#ccol-ai-copy")) await press(d.querySelector("#ccol-ai-copy"));
   }

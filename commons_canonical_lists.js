@@ -2098,6 +2098,9 @@
       "#ccol-ai-list{margin:0 0 8px;padding-left:22px;line-height:1.45;}",
       "#ccol-ai-list li{margin:0 0 12px;}",
       ".ccol-ai-name{font-weight:700;}",
+      ".ccol-ai-acted{margin:4px 0 0;}.ccol-ai-acted ul,.ccol-ai-jobs [data-parked],#ccol-ai [data-parked]{margin:4px 0 0;padding-left:18px;}.ccol-ai-acted li,#ccol-ai [data-parked] li{margin:0 0 4px;}",
+      ".ccol-ai-sec{border-top:1px solid var(--cmn-line);margin:12px 0 0;padding:8px 0 0;}.ccol-ai-sech{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;}.ccol-ai-sech h4{margin:0;font:inherit;font-weight:700;}",
+      ".ccol-ai-jobs{list-style:none;margin:0;padding:0;}.ccol-ai-jobs>li{margin:0 0 12px;}",
       "#ccol-ai-list .ccol-src{margin:0;}",
       ".ccol-ai-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:6px 0 0;}",
       ".ccol .ccol-next{display:inline-flex;align-items:center;min-height:28px;box-sizing:border-box;padding:4px 12px;border:1px solid var(--seal-blue);border-radius:6px;background:var(--seal-blue);color:var(--white,#fff);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;}",
@@ -2254,10 +2257,11 @@
   }
   function address() {
     var tab = state.tab || "subjects";
-    var tail = "";
+    var tail = "", A = state.desk === "assist" && state.ai;
     if (state.job) tail = "/job/" + state.job;
     else if (QUEUES[tab] && state.queueFilter && state.queueFilter !== "all") tail = "/" + state.queueFilter;
     else if (state.words) tail = "/" + encodeURIComponent(state.words);
+    if (!tail && A && !A.scope && !A.view && tab === shownLists()[0]) return "commons/lists/assist";
     return "commons/lists/" + tab + tail;
   }
   function noteAddress() {
@@ -2855,7 +2859,7 @@
     jobs.forEach(function (it) {
       var on = jobLists(it);
       if ((scope && on.indexOf(scope) < 0) || (pillar && it.pillar !== pillar)) return;
-      out.push({ kind: "job", id: it.id, name: it.name, metric: it.metric, lines: it.metric_lines, pillar: it.pillar, lists: on, who: it.list === "sam" ? "needs a person" : "COBI is working on it", why: whyOf(it), href: jobTable() ? jobTable().address(it.id) : "", bot: jobTable() ? jobTable().bot(it).area : "" });
+      out.push({ kind: "job", id: it.id, name: it.name, metric: it.metric, lines: it.metric_lines, pillar: it.pillar, lists: on, cobi: it.list !== "sam", acts: it.sam_acted || [], parked: it.parked || [], who: it.list === "sam" ? "needs a person" : "COBI is working on it", why: whyOf(it), href: jobTable() ? jobTable().address(it.id) : "", bot: jobTable() ? jobTable().bot(it).area : "" });
     });
     layout().order.forEach(function (k) {
       if (scope && k !== scope) return;
@@ -2897,6 +2901,37 @@
       return Array.isArray(l) ? el("ul", {}, l.map(function (t) { return el("li", { text: t }); })) : el("div", { text: l });
     }));
   }
+  /* What the Priority List sidebar held for each job (Sam, 2026-12-25, brief item 15): the latest act and the ones before it, and what
+     is settled or parked, with where it lies. An old Collect address opens its table in the Collect bar. */
+  var EARLIER = 20;
+  function foldBtn(id, what, words, extra) {
+    var A = state.ai, F = A.folds = A.folds || {};
+    return wordBtn(words[F[id] ? 1 : 0], function () { F[id] = !F[id]; repaint("#" + id); }, Object.assign({ id: id, "aria-expanded": F[id] ? "true" : "false", "aria-label": words[F[id] ? 1 : 0] + ": " + what }, extra));
+  }
+  function actedNode(x) {
+    var acts = x.sam_acted || x.acts || [], id = "ccol-acts-" + x.id, open = ((state.ai || {}).folds || {})[id], rest = acts.slice(1, 1 + EARLIER), more = acts.length - 1 - rest.length;
+    if (!acts.length) return null;
+    return el("div", { class: "ccol-ai-acted", "data-acted": acts[0].date }, [el("div", { text: "Acted on this " + phaseDay(acts[0].date, true) + ": " + acts[0].what + "." }),
+      rest.length ? foldBtn(id, x.name, ["Earlier actions", "Hide earlier actions"]) : null,
+      open ? el("ul", {}, rest.map(function (a) { return el("li", { text: phaseDay(a.date, true) + ": " + a.what }); })) : null,
+      open && more > 0 ? el("p", { class: "ccol-src", text: "And " + fmt(more) + " before these." }) : null]);
+  }
+  function parkedNode(x) {
+    var C = window.CPL_COMMONS, O = window.CPL_COMMONS_ADDRESSES;
+    if (!jobTable()) return null;
+    return el("ul", { "data-parked": x.id }, x.parked.map(function (g) {
+      var to = String(g.to || "");
+      if (/^#collect(\/|$)/.test(to)) to = C && C.collectToBar ? "#" + C.collectToBar(to) : "";
+      else to = O && O.home(to) || to;
+      return el("li", { "data-park": g.k, "data-status": g.status }, [jobTable().parked(x.id, g) + " ", to.charAt(0) === "#" ? el("a", { class: "ccol-ai-go", href: to, text: "Open the view", "aria-label": "Open the view: " + x.name }) : null]);
+    }));
+  }
+  /* A section under the numbered jobs, closed until a person opens it. */
+  function deskSection(id, title, lead, body) {
+    return el("section", { class: "ccol-ai-sec", id: id, "aria-labelledby": id + "-h" }, [el("div", { class: "ccol-ai-sech" }, [el("h4", { id: id + "-h", text: title }), foldBtn(id + "-b", title, ["Show", "Hide"])]),
+      state.ai.folds[id + "-b"] ? el("div", {}, [el("p", { class: "ccol-src", text: lead }), body()]) : null]);
+  }
+  function countOf(n, one, many) { return fmt(n) + " " + (n === 1 ? one : many); }
   /* A job's two actions, and no link to an old view (Sam, 2026-12-25): its list, filtered to it, with the job beside it;
      or the prompt for the bot that owns it. */
   function jobActs(x) {
@@ -3175,6 +3210,8 @@
       /* The round itself starts with its first item, so the line that names one is left to the jobs without a round. */
       var w = k[0] === "Start with" && r && r.round ? "" : J.said(it, k[0]); if (w) box.appendChild(el("p", { class: "ccol-ai-said" }, [el("strong", { text: k[1] + ": " }), w]));
     });
+    if (actedNode(it)) box.appendChild(actedNode(it));
+    if ((it.parked || []).length) { box.appendChild(el("div", { class: "ccol-ai-name", text: "Settled and parked" })); box.appendChild(parkedNode(it)); }
     if (r && r.failed) box.appendChild(el("p", { class: "ccol-err", role: "status", text: "The items of this job could not be read. Reload the page to try again." }));
     if (r && r.items.length && !r.round) {   /* a round walks its items itself, in its own order */
       var shown = A.all ? r.items : r.items.slice(0, 10);
@@ -3204,17 +3241,23 @@
     if (before) box.appendChild(el("p", { class: "ccol-ai-first", "data-first": before.id }, ["Higher-priority job first? " + before.name + ". " + before.why, el("span", {}, [
       wordBtn("Switch", function () { A.scope = before.to; A.pillar = ""; A.all = A.prompt = false; A.said = ""; repaint("#ccol-desk-h"); }, { id: "ccol-ai-switch", "aria-label": "Switch to " + before.name }),
       wordBtn("Stay on this card", function () { state.stay[A.scope] = before.id; repaint("#ccol-desk-h"); }, { id: "ccol-ai-stay" })])]));
-    var shown = A.all ? L.items : L.items.slice(0, 5);
-    box.appendChild(el("p", { class: "ccol-src", role: "status", text: L.items.length ? "Showing " + fmt(shown.length) + " of " + fmt(L.items.length) + ", the most pressing first." : L.unread || PRIO.error ? "Nothing to show from the figures this page could read." : "Nothing is waiting here." }));
-    var ol = el("ol", { id: "ccol-ai-list" });
-    shown.forEach(function (x) {
-      ol.appendChild(el("li", { "data-ai": x.id, "data-kind": x.kind }, [el("div", { class: "ccol-ai-name", text: x.name }),
+    var mine = L.items.filter(function (x) { return !x.cobi; }), cobi = L.items.filter(function (x) { return x.cobi; }), parked = L.items.filter(function (x) { return (x.parked || []).length; });
+    var shown = A.all ? mine : mine.slice(0, 5), groups = parked.reduce(function (n, x) { return n + x.parked.length; }, 0);
+    box.appendChild(el("p", { class: "ccol-src", role: "status", text: mine.length ? "Showing " + fmt(shown.length) + " of " + fmt(mine.length) + ", the most pressing first." : L.unread || PRIO.error ? "Nothing to show from the figures this page could read."
+      : cobi.length ? "Nothing here waits on a person." : "Nothing is waiting here." }));
+    function itemLi(x) {
+      return el("li", { "data-ai": x.id, "data-kind": x.kind }, [el("div", { class: "ccol-ai-name", text: x.name }),
         el("div", { class: "ccol-src", text: [x.pillar, A.scope ? "" : listWords(x.lists), x.who].filter(Boolean).join(" · ") }),
-        metricNode(x), x.why ? el("div", { text: x.why }) : null,
-        x.kind === "job" ? jobActs(x) : x.href ? el("a", { class: "ccol-ai-go", href: x.href, text: "Open the list", "aria-label": "Open: " + x.name }) : null]));
-    });
-    box.appendChild(ol);
-    if (L.items.length > shown.length) box.appendChild(wordBtn("Show all " + fmt(L.items.length), function () { A.all = true; repaint("#ccol-desk-h"); }, { id: "ccol-ai-all" }));
+        metricNode(x), x.why ? el("div", { text: x.why }) : null, x.kind === "job" ? actedNode(x) : null,
+        x.kind === "job" ? jobActs(x) : x.href ? el("a", { class: "ccol-ai-go", href: x.href, text: "Open the list", "aria-label": "Open: " + x.name }) : null]);
+    }
+    box.appendChild(el("ol", { id: "ccol-ai-list" }, shown.map(itemLi)));
+    if (mine.length > shown.length) box.appendChild(wordBtn("Show all " + fmt(mine.length), function () { A.all = true; repaint("#ccol-desk-h"); }, { id: "ccol-ai-all" }));
+    if (cobi.length) box.appendChild(deskSection("ccol-ai-cobi", "COBI is working on: " + countOf(cobi.length, "job", "jobs"), "Nothing here waits on a person. A job comes back to the list above as soon as something new needs a ruling.",
+      function () { return el("ul", { class: "ccol-ai-jobs" }, cobi.map(itemLi)); }));
+    if (parked.length) box.appendChild(deskSection("ccol-ai-park", "Settled and parked: " + countOf(groups, "group", "groups") + " on " + countOf(parked.length, "job", "jobs"),
+      "Nothing here waits on a person. Each group is loaded, queued on COBI, covered by a ruling, or waiting on a college. It returns to its job when it needs a ruling.",
+      function () { return el("ul", { class: "ccol-ai-jobs" }, parked.map(function (x) { return el("li", { "data-ai": x.id }, [el("div", { class: "ccol-ai-name", text: x.name }), parkedNode(x)]); })); }));
     if (L.unread) box.appendChild(el("p", { class: "ccol-src", text: fmt(L.unread) + (L.unread === 1 ? " number reads TBA: its source is not read yet." : " numbers read TBA: their source is not read yet.") }));
     var owner = A.scope ? listBot(A.scope) : null, chat = owner ? "in the " + owner.area + " bot" : "into a Claude chat", ask = owner ? "For a second opinion" : "For Claude’s own judgment";
     box.appendChild(el("p", { class: "ccol-src", text: "This order comes from set rules and the figures above. " + ask + ", copy the prompt and paste it " + chat + ". " + asOfWords() }));
@@ -3258,7 +3301,7 @@
     box.appendChild(el("p", { class: "ccol-src", role: "status", id: "ccol-arr-said", text: state.deskSaid || "" }));
     return box;
   }
-  function closeDesk() { var from = state.desk; state.desk = ""; repaint(from === "arrange" ? "#ccol-arrange" : "#ccol-ai-open"); }
+  function closeDesk() { var from = state.desk; state.desk = ""; if (location.hash === "#commons/lists/assist") noteAddress(); repaint(from === "arrange" ? "#ccol-arrange" : "#ccol-ai-open"); }
   function deskPanel() {
     var ai = state.desk === "assist", aside = el("aside", { class: "ccol-side", id: "ccol-desk", "aria-labelledby": "ccol-desk-h" });
     aside.style.width = state.widths.side + "px";
@@ -4360,7 +4403,23 @@
     return aside;
   }
 
+  /* Two addresses name no list. #commons/lists/job/<id> opens a job on the list that carries it; an older #commons/jobs/<n> is the nth
+     job that needs a person, read once the Priority List is in. #commons/lists/assist opens AI Assist on every list, and so does a job
+     nobody knows. */
   function boot(root, tab, opts) {
+    var p = String(tab || "").split("/"), at = location.hash;
+    function jobAt(id) { var to = jobTable() ? jobTable().address(id) : ""; return to ? to.slice("#commons/lists/".length) : "assist"; }
+    function open(to) { return Promise.resolve(to === "assist" ? boot(root, to, opts) : bootList(root, to, opts)).then(function (v) { if (location.hash === at) noteAddress(); return v; }); }
+    if (p[0] === "job" && /^\d+$/.test(p[1] || "")) return loadPriority().then(function () {
+      var it = ((PRIO.data || {}).items || []).filter(function (x) { return x.list === "sam" && x.list_n === Number(p[1]); })[0];
+      return location.hash === at ? open(it ? jobAt(it.id) : "assist") : null;
+    });
+    if (p[0] === "job") return open(jobAt(p[1]));
+    if (p[0] !== "assist") return bootList(root, tab, opts);
+    if (state.desk !== "assist" || !state.ai || state.ai.scope || state.ai.view) { state.desk = "assist"; state.ai = { scope: "", pillar: "", all: false, prompt: false, said: "" }; }
+    return bootList(root, shownLists()[0], opts);
+  }
+  function bootList(root, tab, opts) {
     state.host = root;
     root.removeAttribute("style");   // the "Loading" placeholder's own look: a dashed frame and centered text
     state.noted = opts && opts.noted;
@@ -4411,7 +4470,7 @@
 
   /* Signing in on a filtered address, or on one that names a row, opens what it asked for. */
   function bootAgain() {
-    var at = bagFor(state.tab).ready ? state.tab : address().replace("commons/lists/", "");
+    var at = bagFor(state.tab).ready ? state.tab + (state.job ? "/job/" + state.job : "") : address().replace("commons/lists/", "");   /* the job in hand stays */
     boot(state.host, at, { noted: state.noted, again: true });
   }
   window.addEventListener("cpl-team-pass-unlocked", function () {
@@ -4425,7 +4484,7 @@
     boot: boot,
     address: address,
     /* What the page made of its address: the list, its filter, its job, or words it only searches for (the link map). */
-    opened: function () { return { list: state.tab, filter: state.queueFilter === "all" ? "" : state.queueFilter, job: state.job, onList: !!(state.job && jobOf(state.job)), words: state.words }; },
+    opened: function () { return { list: state.tab, filter: state.queueFilter === "all" ? "" : state.queueFilter, job: state.job, onList: !!(state.job && jobOf(state.job)), words: state.words, desk: state.desk }; },
     baseStatus: baseStatus,
     cleanDetail: cleanDetail,
     parseCourseIndex: parseCourseIndex,
