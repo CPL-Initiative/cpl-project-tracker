@@ -1,7 +1,7 @@
 {
- "_about": "COCI C-ID claims set aside. A college enters a course's C-ID in COCI with no gatekeeper, and the identity layer trusts that entry as it trusts the ASCCC approval table. A claim listed here is not trusted: the member export (excel_to_dashboard.py) treats its CIDNumber as blank and seats the course in its home, and kb/_apply_cid_claim_holds.py moves any articulation record it carried there. Content decides, never the subject letters (Sam, 2026-11-07). A claim qualifies when the ASCCC C-ID approval table holds no approval for it (kb/cid_articulation_joins.json), its title and its description match no other member of the claimed C-ID (kb/_audit_cid_claims.py finds them), and a reading of its own description places it in its home. The home is the C-ID the ASCCC approves the course under, when it approves it under another (kb/cid_articulation_joins.json); otherwise the identity the same course holds at its sister colleges, or the college's own twin of it. A home is an id of the day it was written (home_as_of): when a later re-mint renames it, change it here in the same pull request, or the course drops out of the export (tests/cid_claim_audit_test.py checks it). Reverse a hold by deleting its entry and re-running the apply script with --rollback on its receipt. Ask the college to correct COCI; when it does, the hold has nothing left to hold.",
+ "_about": "COCI C-ID claims set aside. A college enters a course's C-ID in COCI with no gatekeeper, and the identity layer trusts that entry as it trusts the ASCCC approval table. A claim listed here is not trusted: the member export (excel_to_dashboard.py) treats its CIDNumber as blank and seats the course in its home, and kb/_apply_cid_claim_holds.py moves any articulation record it carried there. Content decides, never the subject letters (Sam, 2026-11-07). A claim qualifies when the ASCCC C-ID approval table holds no approval for it (kb/cid_articulation_joins.json), a reading of its own title and description places it in its home, and one of two things found it: its title and its description match no other member of the claimed C-ID, or the ASCCC approves the course under another C-ID (kb/_audit_cid_claims.py finds both). Such a disagreement that was read and needs no hold is in read_and_left, with the reason: near twins, both C-IDs approved, an archived number beside the current one, or a two-course sequence that holds the approved course. The home is the C-ID the ASCCC approves the course under, when it approves it under another (kb/cid_articulation_joins.json); otherwise the identity the same course holds at its sister colleges, or the college's own twin of it. A claim that is the same C-ID in another spelling (AG-PS 128 L for the ASCCC's AG-PS 128 128 L) is held too, so the course sits with the others; the college has nothing to correct. A home is an id of the day it was written (home_as_of): when a later re-mint renames it, change it here in the same pull request, or the course drops out of the export (tests/cid_claim_audit_test.py checks it). Reverse a hold by deleting its entry and re-running the apply script with --rollback on its receipt. Ask the college to correct COCI; when it does, the hold has nothing left to hold.",
  "_ruled": "Sam, 2026-11-06 (SkyHarbor): on Sierra College's CPL Pathways visual, 'the HIST course should not be recommend for Basic Training... Definitely don't want Sierra recommending this.' Carried out on the recommendation in the same session; reply to reverse.",
- "_ruled_content": "Sam, 2026-11-07 (Sheet 164): \"The weight of the comparison between 'HIS' and 'HES' has been vastly overweighted.\" Title, description, SLOs, SOC and CIP decide a claim. The ten holds of 2026-12-25 were each read against the course's own description under that rule; reply to reverse any.",
+ "_ruled_content": "Sam, 2026-11-07 (Sheet 164): \"The weight of the comparison between 'HIS' and 'HES' has been vastly overweighted.\" Title, description, SLOs, SOC and CIP decide a claim. The holds of 2026-12-25 (Sky 877) were each read against the course's own description under that rule; reply to reverse any.",
  "holds": [
   {
    "control_number": "CCC000520534",
@@ -245,6 +245,987 @@
    ],
    "held_by": "Sky 877",
    "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000219556",
+   "college": "MiraCosta College",
+   "course": "HORT 116",
+   "title": "Plant Science",
+   "top": "0103.00",
+   "claimed_cid": "AG-EH 108 108 L",
+   "claimed_title": "Plant Materials and Usage I",
+   "home": "AG-PS 106 106 L",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as AG-PS 106 106 L (Fall 2016). Titled Plant Science; it teaches plant morphology, anatomy and physiology, not the identification of landscape plants.",
+   "signals": [
+    "no ASCCC approval for AG-EH 108 108 L",
+    "the ASCCC approves it as AG-PS 106 106 L (Fall 2016); AG-PS 104 104 (Fall 2016)",
+    "its title and description read as AG-PS 106 106 L, Introduction to Plant Science (with Laboratory)",
+    "description best overlap 0.188 with AG-PS 106 106 L, 0.175 with AG-EH 108 108 L"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000638504",
+   "college": "Los Angeles Pierce College",
+   "course": "PLNT SC 711",
+   "title": "Introduction to Plant Science",
+   "top": "0103.00",
+   "claimed_cid": "AG-PS 104",
+   "claimed_title": "Introduction to Plant Science (with Laboratory)",
+   "home": "AG-PS 106 106 L",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as AG-PS 106 106 L (Fall 2016). Titled Introduction to Plant Science, \"in the required laboratory\", which is the C-ID with a laboratory.",
+   "signals": [
+    "no ASCCC approval for AG-PS 104",
+    "the ASCCC approves it as AG-PS 104 104 (Summer 2014); AG-PS 106 106 L (Fall 2016)",
+    "its title and description read as AG-PS 106 106 L, Introduction to Plant Science (with Laboratory)",
+    "description best overlap 0.750 with AG-PS 106 106 L, 0.708 with AG-PS 104"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000607600",
+   "college": "Allan Hancock College",
+   "course": "AG 161",
+   "title": "Introduction to Plant Science",
+   "top": "0103.00",
+   "claimed_cid": "AG-PS 104",
+   "claimed_title": "Introduction to Plant Science",
+   "home": "AG-PS 104 104",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as AG-PS 104 104 (Fall 2020). Titled Introduction to Plant Science; the claim is the same C-ID in another spelling.",
+   "signals": [
+    "no ASCCC approval for AG-PS 104",
+    "the ASCCC approves it as AG-PS 104 104 (Fall 2016); AG-PS 106 106 L (Fall 2019); AG-PS 104 104 (Fall 2020)",
+    "its title and description read as AG-PS 104 104, Introduction to Plant Science",
+    "description best overlap 1.000 with AG-PS 104 104, 0.708 with AG-PS 104"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000057376",
+   "college": "Los Angeles Pierce College",
+   "course": "PLNT SC 800",
+   "title": "Plant Identification and Use I",
+   "top": "0103.00",
+   "claimed_cid": "AG-EH 108 L",
+   "claimed_title": "Plant Materials and Usage I",
+   "home": "AG-EH 108 108 L",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as AG-EH 108 108 L (Fall 2016). Plant identification and use for landscape and indoor plants; the claim is the same C-ID in another spelling, and the course sat in no common course.",
+   "signals": [
+    "no ASCCC approval for AG-EH 108 L",
+    "the ASCCC approves it as AG-EH 108 108 L (Fall 2016)",
+    "its title and description read as AG-EH 108 108 L, Plant Materials and Usage I",
+    "no catalog description to compare with AG-EH 108 L"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000608915",
+   "college": "Allan Hancock College",
+   "course": "AG 125",
+   "title": "Introduction to Soil Science",
+   "top": "0101.00",
+   "claimed_cid": "AG-PS 128 L",
+   "claimed_title": "Introduction to Soil Science",
+   "home": "AG-PS 128 128 L",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as AG-PS 128 128 L (Fall 2015). Titled Introduction to Soil Science; the claim is the same C-ID in another spelling.",
+   "signals": [
+    "no ASCCC approval for AG-PS 128 L",
+    "the ASCCC approves it as AG-PS 128 128 L (Fall 2015)",
+    "its title and description read as AG-PS 128 128 L, Introduction to Soil Science",
+    "description best overlap 0.235 with AG-PS 128 128 L, 0.149 with AG-PS 128 L"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000381401",
+   "college": "City College of San Francisco",
+   "course": "O H 63",
+   "title": "Soils",
+   "top": "0109.00",
+   "claimed_cid": "AG-PS 128 L",
+   "claimed_title": "Introduction to Soil Science",
+   "home": "AG-PS 128 128 L",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as AG-PS 128 128 L (Spring 2014). Soil composition, chemistry and structure; the claim is the same C-ID in another spelling.",
+   "signals": [
+    "no ASCCC approval for AG-PS 128 L",
+    "the ASCCC approves it as AG-PS 128 128 L (Spring 2014)",
+    "its title and description read as AG-PS 128 128 L, Introduction to Soil Science",
+    "description best overlap 0.222 with AG-PS 128 128 L, 0.137 with AG-PS 128 L"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000592654",
+   "college": "Los Angeles Southwest College",
+   "course": "PLNT SC 103",
+   "title": "INTRODUCTION TO SOIL SCIENCE",
+   "top": "0103.00",
+   "claimed_cid": "AG-PS 128 L",
+   "claimed_title": "Introduction to Soil Science",
+   "home": "AG-PS 128 128 L",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as AG-PS 128 128 L (Summer 2017). Titled Introduction to Soil Science; the claim is the same C-ID in another spelling.",
+   "signals": [
+    "no ASCCC approval for AG-PS 128 L",
+    "the ASCCC approves it as AG-PS 128 128 L (Summer 2017)",
+    "its title and description read as AG-PS 128 128 L, Introduction to Soil Science",
+    "description best overlap 0.030 with AG-PS 128 128 L, 0.031 with AG-PS 128 L"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000604711",
+   "college": "Napa Valley College",
+   "course": "ANTH 120",
+   "title": "Biological Anthropology",
+   "top": "2202.00",
+   "claimed_cid": "ANTH 120",
+   "claimed_title": "Introduction to Cultural Anthropology",
+   "home": "ANTH 110",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as ANTH 110 (Fall 2020). Titled Biological Anthropology: evolution, genetics, osteology and primates, with a laboratory. Its own number, 120, was entered as the C-ID.",
+   "signals": [
+    "no ASCCC approval for ANTH 120",
+    "the ASCCC approves it as ANTH 115 L (Fall 2020); ANTH 110 (Fall 2020)",
+    "its title and description read as ANTH 110, Introduction to Biological Anthropology",
+    "description best overlap 0.355 with ANTH 110, 0.200 with ANTH 120"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000107894",
+   "college": "Santa Rosa Junior College",
+   "course": "ART 2.3",
+   "title": "History of Modern Art in Europe and North America",
+   "top": "1002.00",
+   "claimed_cid": "ARTH 120",
+   "claimed_title": "Survey of Western Art from Renaissance to Contemporary",
+   "home": "ARTH 150",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as ARTH 150 (Fall 2013). Modern art in Europe and North America from the 1860s to the 1960s.",
+   "signals": [
+    "no ASCCC approval for ARTH 120",
+    "the ASCCC approves it as ARTH 150 (Fall 2013)",
+    "its title and description read as ARTH 150, Survey of Modern Art",
+    "description best overlap 0.160 with ARTH 150, 0.115 with ARTH 120"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000545757",
+   "college": "Moreno Valley College",
+   "course": "ART 24",
+   "title": "Three Dimensional Design",
+   "top": "1002.00",
+   "claimed_cid": "ARTS 100",
+   "claimed_title": "2-D Foundations",
+   "home": "ARTS 101",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as ARTS 101 (Summer 2011). Titled Three Dimensional Design.",
+   "signals": [
+    "no ASCCC approval for ARTS 100",
+    "the ASCCC approves it as ARTS 101 (Summer 2011)",
+    "its title and description read as ARTS 101, 3-D Foundations",
+    "description best overlap 1.000 with ARTS 101, 0.229 with ARTS 100"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000307510",
+   "college": "Fresno City College",
+   "course": "CHEM 1A",
+   "title": "General Chemistry I",
+   "top": "1905.00",
+   "claimed_cid": "CHEM 101",
+   "claimed_title": "Introduction to Chemistry",
+   "home": "CHEM 110",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as CHEM 110 (Fall 2014). Titled General Chemistry I: stoichiometry, gas laws, thermochemistry and modern atomic theory.",
+   "signals": [
+    "no ASCCC approval for CHEM 101",
+    "the ASCCC approves it as CHEM 110 (Spring 2020); CHEM 110 (Fall 2014)",
+    "its title and description read as CHEM 110, General Chemistry for Science Majors I, with Lab",
+    "description best overlap 0.411 with CHEM 110, 0.177 with CHEM 101"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000359394",
+   "college": "Merritt College",
+   "course": "CHEM 030A",
+   "title": "Introductory General Chemistry",
+   "top": "1905.00",
+   "claimed_cid": "CHEM 110",
+   "claimed_title": "General Chemistry for Science Majors I, with Lab",
+   "home": "CHEM 101",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as CHEM 101 (Fall 2016). Titled Introductory General Chemistry: metric measurement, nomenclature and fundamental principles.",
+   "signals": [
+    "no ASCCC approval for CHEM 110",
+    "the ASCCC approves it as CHEM 101 (Fall 2016)",
+    "its title and description read as CHEM 101, Introduction to Chemistry",
+    "description best overlap 0.955 with CHEM 101, 0.387 with CHEM 110"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000371460",
+   "college": "San Joaquin Delta College",
+   "course": "CHEM 3A",
+   "title": "Introduction to Chemistry",
+   "top": "1905.00",
+   "claimed_cid": "CHEM 120 S",
+   "claimed_title": "General Chemistry for Science Majors Sequence A",
+   "home": "CHEM 101",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as CHEM 101 (Summer 2016). Its description names the C-ID itself: \"C-ID CHEM 101\".",
+   "signals": [
+    "no ASCCC approval for CHEM 120 S",
+    "the ASCCC approves it as CHEM 101 (Summer 2016)",
+    "its title and description read as CHEM 101, Introduction to Chemistry",
+    "description best overlap 0.292 with CHEM 101, 0.160 with CHEM 120 S"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000127460",
+   "college": "Orange Coast College",
+   "course": "CMST A120",
+   "title": "Reader's Theater and Oral Interpretation",
+   "top": "1506.00",
+   "claimed_cid": "COMM 120",
+   "claimed_title": "Argumentation or Argumentation and Debate",
+   "home": "COMM 170",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as COMM 170 (Fall 2016). Oral interpretation of poetry, plays and stories, not argumentation.",
+   "signals": [
+    "no ASCCC approval for COMM 120",
+    "the ASCCC approves it as COMM 170 (Fall 2016)",
+    "its title and description read as COMM 170, Oral Interpretation of Literature",
+    "description best overlap 0.235 with COMM 170, 0.095 with COMM 120"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000610028",
+   "college": "College of the Canyons",
+   "course": "CMPSCI 122",
+   "title": "Computer Architecture and Assembly Language",
+   "top": "0706.00",
+   "claimed_cid": "COMP 122",
+   "claimed_title": "Programming Concepts and Methodology I",
+   "home": "COMP 142",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as COMP 142 (Fall 2009). Computer architecture and assembly language, not Java.",
+   "signals": [
+    "no ASCCC approval for COMP 122",
+    "the ASCCC approves it as COMP 142 (Fall 2009)",
+    "its title and description read as COMP 142, Computer Architecture and Organization",
+    "description best overlap 0.391 with COMP 142, 0.263 with COMP 122"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000594319",
+   "college": "City College of San Francisco",
+   "course": "ENGL C1001",
+   "title": "Critical Thinking and Writing",
+   "top": "1501.00",
+   "claimed_cid": "ENGL 100",
+   "claimed_title": "College Composition",
+   "home": "ENGL 105",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as ENGL 105 (Fall 2025). Titled Critical Thinking and Writing and numbered ENGL C1001; it builds on ENGL C1000, which is ENGL 100.",
+   "signals": [
+    "no ASCCC approval for ENGL 100",
+    "the ASCCC approves it as ENGL 105 (Fall 2025)",
+    "its title and description read as ENGL 105, Argumentative Writing and Critical Thinking",
+    "description best overlap 1.000 with ENGL 105, 0.222 with ENGL 100"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000377883",
+   "college": "Merritt College",
+   "course": "ENGL 010B",
+   "title": "Creative Writing II",
+   "top": "1507.00",
+   "claimed_cid": "ENGL 100",
+   "claimed_title": "College Composition",
+   "home": "ENGL 200",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as ENGL 200 (Fall 2025). Titled Creative Writing II: \"writing fiction, poetry, and drama\".",
+   "signals": [
+    "no ASCCC approval for ENGL 100",
+    "the ASCCC approves it as ENGL 200 (Fall 2025)",
+    "its title and description read as ENGL 200, Introduction to Creative Writing",
+    "description best overlap 1.000 with ENGL 200, 1.000 with ENGL 100"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000329712",
+   "college": "Bakersfield College",
+   "course": "ENGL B5B",
+   "title": "Survey of English Literature",
+   "top": "1501.00",
+   "claimed_cid": "ENGL 160",
+   "claimed_title": "Survey of British Literature 1",
+   "home": "ENGL 165",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as ENGL 165 (Summer 2021). From the eighteenth century on, and its description names the C-ID itself: \"C-ID: ENGL 165\".",
+   "signals": [
+    "no ASCCC approval for ENGL 160",
+    "the ASCCC approves it as ENGL 165 (Fall 2014); ENGL 165 (Summer 2021)",
+    "its title and description read as ENGL 165, Survey of British Literature 2",
+    "description best overlap 0.333 with ENGL 165, 0.870 with ENGL 160"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000225960",
+   "college": "Glendale Community College",
+   "course": "GEOG 101",
+   "title": "Physical Geography",
+   "top": "2206.00",
+   "claimed_cid": "GEOG 111",
+   "claimed_title": "Physical Geography, Laboratory",
+   "home": "GEOG 110",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as GEOG 110 (Fall 2013). The lecture course in physical geography; the claim is the laboratory.",
+   "signals": [
+    "no ASCCC approval for GEOG 111",
+    "the ASCCC approves it as GEOG 110 (Fall 2013)",
+    "its title and description read as GEOG 110, Introduction to Physical Geography",
+    "description best overlap 0.889 with GEOG 110, 0.256 with GEOG 111"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000618195",
+   "college": "West Los Angeles College",
+   "course": "GEOLOGY 6",
+   "title": "PHYSICAL GEOLOGY LABORATORY",
+   "top": "1914.00",
+   "claimed_cid": "GEOL 100",
+   "claimed_title": "Physical Geology",
+   "home": "GEOL 100 L",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as GEOL 100 L (Fall 2020). Titled Physical Geology Laboratory; the claim is the lecture.",
+   "signals": [
+    "no ASCCC approval for GEOL 100",
+    "the ASCCC approves it as GEOL 100 L (Fall 2010); GEOL 100 L (Fall 2020)",
+    "its title and description read as GEOL 100 L, Physical Geology Laboratory",
+    "description best overlap 0.275 with GEOL 100 L, 0.133 with GEOL 100"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000245757",
+   "college": "Bakersfield College",
+   "course": "ERSC B10L",
+   "title": "Earth Science Laboratory",
+   "top": "1930.00",
+   "claimed_cid": "GEOL 100 L",
+   "claimed_title": "Physical Geology Laboratory",
+   "home": "GEOL 120 L",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as GEOL 120 L (Summer 2019). Titled Earth Science Laboratory: weather, oceans and the solar system beside rocks and minerals.",
+   "signals": [
+    "no ASCCC approval for GEOL 100 L",
+    "the ASCCC approves it as GEOL 120 L (Fall 2011); GEOL 120 L (Summer 2019)",
+    "its title and description read as GEOL 120 L, Earth Science Laboratory",
+    "description best overlap 0.286 with GEOL 120 L, 0.200 with GEOL 100 L"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000395152",
+   "college": "Santa Barbara City College",
+   "course": "ERTH 112L",
+   "title": "Historical Geology Laboratory",
+   "top": "1914.00",
+   "claimed_cid": "GEOL 110",
+   "claimed_title": "Historical Geology",
+   "home": "GEOL 110 L",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as GEOL 110 L (Fall 2014). Titled Historical Geology Laboratory; the claim is the lecture.",
+   "signals": [
+    "no ASCCC approval for GEOL 110",
+    "the ASCCC approves it as GEOL 110 L (Fall 2014)",
+    "its title and description read as GEOL 110 L, Historical Geology Laboratory",
+    "description best overlap 0.303 with GEOL 110 L, 0.180 with GEOL 110"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000615875",
+   "college": "Porterville College",
+   "course": "MATH P208",
+   "title": "Introduction to Linear Algebra",
+   "top": "1701.00",
+   "claimed_cid": "MATH 240",
+   "claimed_title": "Ordinary Differential Equations",
+   "home": "MATH 250",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as MATH 250 (Summer 2020). Titled Introduction to Linear Algebra: Gaussian elimination, matrices and vectors.",
+   "signals": [
+    "no ASCCC approval for MATH 240",
+    "the ASCCC approves it as MATH 250 (Summer 2020)",
+    "its title and description read as MATH 250, Introduction to Linear Algebra",
+    "description best overlap 0.860 with MATH 250, 0.203 with MATH 240"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000552447",
+   "college": "Cerritos College",
+   "course": "MATH 250",
+   "title": "Linear Algebra and Differential Equations",
+   "top": "1701.00",
+   "claimed_cid": "MATH 250",
+   "claimed_title": "Introduction to Linear Algebra",
+   "home": "MATH 910 S",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as MATH 910 S (Fall 2014). Titled Linear Algebra and Differential Equations, which is the one C-ID that covers both. Its own number, 250, was entered as the C-ID.",
+   "signals": [
+    "no ASCCC approval for MATH 250",
+    "the ASCCC approves it as MATH 910 S (Fall 2014); MATH 240 (Spring 2016)",
+    "its title and description read as MATH 910 S, Differential Equations and Linear Algebra",
+    "description best overlap 0.854 with MATH 910 S, 0.295 with MATH 250"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000080134",
+   "college": "Taft College",
+   "course": "MATH 2130",
+   "title": "Analytic Geometry & Calculus III",
+   "top": "1701.00",
+   "claimed_cid": "MATH 900 S",
+   "claimed_title": "Single Variable Calculus Sequence",
+   "home": "MATH 230",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as MATH 230 (Fall 2016). The third calculus course: partial derivatives, multiple integration, Green's and Stokes' theorems.",
+   "signals": [
+    "no ASCCC approval for MATH 900 S",
+    "the ASCCC approves it as MATH 230 (Fall 2016)",
+    "its title and description read as MATH 230, Multivariable Calculus",
+    "description best overlap 0.684 with MATH 230, 0.200 with MATH 900 S"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000547223",
+   "college": "Napa Valley College",
+   "course": "MUSI 221",
+   "title": "Music Theory III",
+   "top": "1004.00",
+   "claimed_cid": "MUS 120",
+   "claimed_title": "Music Theory I",
+   "home": "MUS 140",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as MUS 140 (Fall 2013). Titled Music Theory III: chromatic harmony, modulation, borrowed chords.",
+   "signals": [
+    "no ASCCC approval for MUS 120",
+    "the ASCCC approves it as MUS 140 (Fall 2013)",
+    "its title and description read as MUS 140, Music Theory III",
+    "description best overlap 1.000 with MUS 140, 0.167 with MUS 120"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000429269",
+   "college": "Moorpark College",
+   "course": "MUS M02D",
+   "title": "Music Theory IV",
+   "top": "1004.00",
+   "claimed_cid": "MUS 160",
+   "claimed_title": "Applied Music",
+   "home": "MUS 150",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as MUS 150 (Fall 2013). Titled Music Theory IV: extended harmonies, tone rows and twentieth century techniques.",
+   "signals": [
+    "no ASCCC approval for MUS 160",
+    "the ASCCC approves it as MUS 150 (Fall 2013)",
+    "its title and description read as MUS 150, Music Theory IV",
+    "description best overlap 0.213 with MUS 150, 0.102 with MUS 160"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000415581",
+   "college": "Rio Hondo College",
+   "course": "MUS 103",
+   "title": "Music Theory I",
+   "top": "1004.00",
+   "claimed_cid": "MUS 180",
+   "claimed_title": "Major Ensemble",
+   "home": "MUS 120",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as MUS 120 (Fall 2018). Titled Music Theory I: scales, triads and cadences, not a concert band.",
+   "signals": [
+    "no ASCCC approval for MUS 180",
+    "the ASCCC approves it as MUS 120 (Fall 2018)",
+    "its title and description read as MUS 120, Music Theory I",
+    "description best overlap 1.000 with MUS 120, 0.083 with MUS 180"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000643060",
+   "college": "Bakersfield College",
+   "course": "PBHS B20",
+   "title": "Introduction to Public Health",
+   "top": "1201.00",
+   "claimed_cid": "PH 100",
+   "claimed_title": "Personal Health and Wellness",
+   "home": "PH 101",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as PH 101 (Summer 2024). Titled Introduction to Public Health. The older approval, PHS 101, is the same course under its archived number.",
+   "signals": [
+    "no ASCCC approval for PH 100",
+    "the ASCCC approves it as PHS 101 (Summer 2016); PH 101 (Summer 2024)",
+    "its title and description read as PH 101, Introduction to Public Health",
+    "description best overlap 1.000 with PH 101, 0.164 with PH 100"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000569602",
+   "college": "Long Beach City College",
+   "course": "PH 24",
+   "title": "Drugs, Health and Society",
+   "top": "0837.00",
+   "claimed_cid": "PHS 103",
+   "claimed_title": "Drugs, Health, and Society",
+   "home": "PH 103",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as PH 103 (Fall 2024). The claim is the archived number of the same course.",
+   "signals": [
+    "no ASCCC approval for PHS 103",
+    "the ASCCC approves it as PH 103 (Fall 2024)",
+    "its title and description read as PH 103, Drugs, Health, and Society",
+    "description best overlap 0.390 with PH 103, 0.341 with PHS 103"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000271958",
+   "college": "Grossmont College",
+   "course": "PHYC 131",
+   "title": "Fundamentals of Physics",
+   "top": "1902.00",
+   "claimed_cid": "PHYS 105",
+   "claimed_title": "Algebra/Trigonometry-Based Physics A",
+   "home": "PHYS 110",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as PHYS 110 (Fall 2016). \"A continuation of Physics 130\": electricity, magnetism, light and modern physics.",
+   "signals": [
+    "no ASCCC approval for PHYS 105",
+    "the ASCCC approves it as PHYS 110 (Fall 2016)",
+    "its title and description read as PHYS 110, Algebra/Trigonometry-Based Physics B",
+    "description best overlap 0.268 with PHYS 110, 0.163 with PHYS 105"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000552395",
+   "college": "Feather River College",
+   "course": "POLS 150",
+   "title": "Introduction to Political Science",
+   "top": "2207.00",
+   "claimed_cid": "POLS 130",
+   "claimed_title": "Introduction to Comparative Government and Politics",
+   "home": "POLS 150",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as POLS 150 (Spring 2008). Titled Introduction to Political Science.",
+   "signals": [
+    "no ASCCC approval for POLS 130",
+    "the ASCCC approves it as POLS 150 (Spring 2008)",
+    "its title and description read as POLS 150, Introduction to Political Science",
+    "description best overlap 0.286 with POLS 150, 0.158 with POLS 130"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000204594",
+   "college": "Grossmont College",
+   "course": "POSC 150",
+   "title": "Introduction to Political Theory",
+   "top": "2207.00",
+   "claimed_cid": "POLS 150",
+   "claimed_title": "Introduction to Political Science",
+   "home": "POLS 120",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as POLS 120 (Summer 2013). Titled Introduction to Political Theory: political ideas from ancient to modern times. Its own number, 150, was entered as the C-ID.",
+   "signals": [
+    "no ASCCC approval for POLS 150",
+    "the ASCCC approves it as POLS 120 (Summer 2013)",
+    "its title and description read as POLS 120, Introduction to Political Theory and Thought",
+    "description best overlap 0.892 with POLS 120, 0.127 with POLS 150"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000648243",
+   "college": "San Joaquin Delta College",
+   "course": "SPAN 4",
+   "title": "Intermediate Spanish II",
+   "top": "1105.00",
+   "claimed_cid": "SPAN 200",
+   "claimed_title": "Intermediate Spanish I",
+   "home": "SPAN 210",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "The ASCCC approves it as SPAN 210 (Summer 2025). Titled Intermediate Spanish II.",
+   "signals": [
+    "no ASCCC approval for SPAN 200",
+    "the ASCCC approves it as SPAN 210 (Summer 2025)",
+    "its title and description read as SPAN 210, Intermediate Spanish II",
+    "description best overlap 0.617 with SPAN 210, 0.370 with SPAN 200"
+   ],
+   "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  }
+ ],
+ "read_and_left": [
+  {
+   "control_number": "CCC000419433",
+   "college": "Pasadena City College",
+   "course": "STAT 18",
+   "title": "Statistics for Behavioral and Social Sciences",
+   "claimed_cid": "MATH 110",
+   "approved_as": [
+    "SOCI 125"
+   ],
+   "why": "near twins: both C-IDs teach introductory statistics",
+   "read_by": "Sky 877",
+   "read_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000545118",
+   "college": "Cypress College",
+   "course": "SOC 161HC",
+   "title": "Honors Probability and Statistics-Social Sciences",
+   "claimed_cid": "MATH 110",
+   "approved_as": [
+    "SOCI 125"
+   ],
+   "why": "near twins: both C-IDs teach introductory statistics",
+   "read_by": "Sky 877",
+   "read_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000545117",
+   "college": "Cypress College",
+   "course": "PSY 161HC",
+   "title": "Honors Probability and Statistics-Social Sciences",
+   "claimed_cid": "MATH 110",
+   "approved_as": [
+    "SOCI 125"
+   ],
+   "why": "near twins: both C-IDs teach introductory statistics",
+   "read_by": "Sky 877",
+   "read_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000541668",
+   "college": "MiraCosta College",
+   "course": "PSYC 104H",
+   "title": "Statistics for Behavioral Science (Honors)",
+   "claimed_cid": "MATH 110",
+   "approved_as": [
+    "SOCI 125"
+   ],
+   "why": "near twins: both C-IDs teach introductory statistics",
+   "read_by": "Sky 877",
+   "read_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000130701",
+   "college": "De Anza College",
+   "course": "PSYC 15",
+   "title": "Statistics and Research Methods in Social Science",
+   "claimed_cid": "MATH 110",
+   "approved_as": [
+    "SOCI 125"
+   ],
+   "why": "near twins: both C-IDs teach introductory statistics",
+   "read_by": "Sky 877",
+   "read_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000293061",
+   "college": "De Anza College",
+   "course": "SOC 15",
+   "title": "Statistics and Research Methods in Social Science",
+   "claimed_cid": "MATH 110",
+   "approved_as": [
+    "SOCI 125"
+   ],
+   "why": "near twins: both C-IDs teach introductory statistics",
+   "read_by": "Sky 877",
+   "read_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000630147",
+   "college": "Shasta College",
+   "course": "SOC 3",
+   "title": "Statistics for the Behavioral Sciences",
+   "claimed_cid": "SOCI 125",
+   "approved_as": [
+    "MATH 110"
+   ],
+   "why": "near twins: both C-IDs teach introductory statistics",
+   "read_by": "Sky 877",
+   "read_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000407446",
+   "college": "Pasadena City College",
+   "course": "ENGL 001B",
+   "title": "Reading and Composition",
+   "claimed_cid": "ENGL 110",
+   "approved_as": [
+    "ENGL 120"
+   ],
+   "why": "near twins: both C-IDs teach writing and critical thinking through literature",
+   "read_by": "Sky 877",
+   "read_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000560115",
+   "college": "Pasadena City College",
+   "course": "ENGL 001BH",
+   "title": "Honors Reading and Composition",
+   "claimed_cid": "ENGL 110",
+   "approved_as": [
+    "ENGL 120"
+   ],
+   "why": "near twins: both C-IDs teach writing and critical thinking through literature",
+   "read_by": "Sky 877",
+   "read_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000594182",
+   "college": "City College of San Francisco",
+   "course": "ENGL 1B",
+   "title": "Writing about Literature",
+   "claimed_cid": "ENGL 110",
+   "approved_as": [
+    "ENGL 120"
+   ],
+   "why": "the ASCCC approves it under both C-IDs",
+   "read_by": "Sky 877",
+   "read_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000543311",
+   "college": "Sierra College",
+   "course": "IT 15",
+   "title": "Business Information Systems",
+   "claimed_cid": "ITIS 120",
+   "approved_as": [
+    "BUS 140"
+   ],
+   "why": "the ASCCC approves it under both C-IDs",
+   "read_by": "Sky 877",
+   "read_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000561056",
+   "college": "Palo Verde College",
+   "course": "HEA 140",
+   "title": "Health Education",
+   "claimed_cid": "PH 100",
+   "approved_as": [
+    "PHS 100"
+   ],
+   "why": "the claim is the current number of the approved course; the approval names the archived one",
+   "read_by": "Sky 877",
+   "read_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000606256",
+   "college": "Cerritos College",
+   "course": "HO 102",
+   "title": "Introduction to Public Health",
+   "claimed_cid": "PH 101",
+   "approved_as": [
+    "PHS 101"
+   ],
+   "why": "the claim is the current number of the approved course; the approval names the archived one",
+   "read_by": "Sky 877",
+   "read_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000650098",
+   "college": "Coastline Community College",
+   "course": "HLTH C220",
+   "title": "Introduction to Public Health",
+   "claimed_cid": "PH 101",
+   "approved_as": [
+    "PHS 101"
+   ],
+   "why": "the claim is the current number of the approved course; the approval names the archived one",
+   "read_by": "Sky 877",
+   "read_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000522896",
+   "college": "Cuesta College",
+   "course": "PHS 210",
+   "title": "INTRODUCTION TO PUBLIC HEALTH SCIENCE",
+   "claimed_cid": "PH 101",
+   "approved_as": [
+    "PHS 101"
+   ],
+   "why": "the claim is the current number of the approved course; the approval names the archived one",
+   "read_by": "Sky 877",
+   "read_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000605008",
+   "college": "Modesto Junior College",
+   "course": "GEOG 106",
+   "title": "Geography of Health",
+   "claimed_cid": "PH 101",
+   "approved_as": [
+    "PHS 101"
+   ],
+   "why": "the claim is the current number of the approved course; the approval names the archived one",
+   "read_by": "Sky 877",
+   "read_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000646022",
+   "college": "Modesto Junior College",
+   "course": "HE 112",
+   "title": "Introduction to Public Health",
+   "claimed_cid": "PH 101",
+   "approved_as": [
+    "PHS 101"
+   ],
+   "why": "the claim is the current number of the approved course; the approval names the archived one",
+   "read_by": "Sky 877",
+   "read_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000578422",
+   "college": "Modesto Junior College",
+   "course": "HE 115",
+   "title": "Drugs, Health, and Society",
+   "claimed_cid": "PH 103",
+   "approved_as": [
+    "PHS 103"
+   ],
+   "why": "the claim is the current number of the approved course; the approval names the archived one",
+   "read_by": "Sky 877",
+   "read_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000598332",
+   "college": "College of the Redwoods",
+   "course": "BIOL 3",
+   "title": "Fundamental Cell Biology",
+   "claimed_cid": "BIOL 135 S",
+   "approved_as": [
+    "BIOL 190"
+   ],
+   "why": "the claim is the two-course sequence that holds the approved course",
+   "read_by": "Sky 877",
+   "read_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000507287",
+   "college": "Fresno City College",
+   "course": "BIOL 11A",
+   "title": "Biology for Science Majors I",
+   "claimed_cid": "BIOL 135 S",
+   "approved_as": [
+    "BIOL 190"
+   ],
+   "why": "the claim is the two-course sequence that holds the approved course",
+   "read_by": "Sky 877",
+   "read_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000507289",
+   "college": "Fresno City College",
+   "course": "BIOL 11B",
+   "title": "Biology for Science Majors II",
+   "claimed_cid": "BIOL 135 S",
+   "approved_as": [
+    "BIOL 140"
+   ],
+   "why": "the claim is the two-course sequence that holds the approved course",
+   "read_by": "Sky 877",
+   "read_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000630033",
+   "college": "Cerro Coso Community College",
+   "course": "CHEM C221",
+   "title": "Organic Chemistry I",
+   "claimed_cid": "CHEM 160 S",
+   "approved_as": [
+    "CHEM 150"
+   ],
+   "why": "the claim is the two-course sequence that holds the approved course",
+   "read_by": "Sky 877",
+   "read_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000629001",
+   "college": "College of the Siskiyous",
+   "course": "PHYS 1105",
+   "title": "General Physics I",
+   "claimed_cid": "PHYS 100 S",
+   "approved_as": [
+    "PHYS 105"
+   ],
+   "why": "the claim is the two-course sequence that holds the approved course",
+   "read_by": "Sky 877",
+   "read_on": "2026-12-25"
   }
  ]
 }
