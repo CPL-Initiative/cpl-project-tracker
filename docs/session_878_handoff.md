@@ -58,20 +58,14 @@ Asked of Sam: 115 to 119. The rest wait their turn, five at a time. Answers go i
    `claude/sweep-admin-ctdl` (no pull request yet, because #5421 writes the same archive file). After #5421 merges: merge `main` in, move the old
    text of both from `main` to the archive, close `docs/admin_tab_lessons.md` and `docs/ctdl_partner_exchange_lessons.md` with a *Closed* line,
    leave out the one outside email address in the old partner lane, change both Roadmap rows, rebuild the docs index, open the pull request.
-4. The ten C-ID claims in `kb/cid_claim_audit.json`, all read 2026-12-25 against their own descriptions. All ten belong elsewhere, by Sam's rule
-   (*content decides*). The branch is `claude/cid-claims-ten`; the homes:
-
-   | Course | Claims | Home | Why |
-   |---|---|---|---|
-   | Mt. San Antonio AD 1 | AJ 110 | ADS 110 X | its AD 2 and AD 3 sit in ADS 140 X and 150 X; closest description |
-   | Madera AGBS 1 | AG-AS 104 | AG-AB 104 | Reedley's AGBS 1, same district, same words |
-   | Palo Verde ANT 102 | ANTH 150 | ANTH M1113 | Ancient Mesoamerica |
-   | Grossmont MATH 245 | MATH 240 | MATH 160 | Cuyamaca's MATH 245, same district |
-   | Coastline BIOL C200 | BIOL 110 B | BIOL M10VJ | Golden West's BIOL G200, same district |
-   | San Joaquin Delta AGBUS 5 | AG-PS 104 104 | AG-AB 104 | its own description prints AG-AB 104 |
-   | Cerritos FILM 241 | FTVE 110 | FTVE 115 | its own ENGL 241 Screenwriting sits there |
-   | Marin COMM 155 | FTVE 125 | COMM M10AZ | its own SPCH 155 Radio/TV Announcing |
-   | Reedley JOURN 19V | JOUR 100 | WEXP M1001 | the same course is already there too |
-   | Fresno City MATH 26 | MATH 160 | MATH 250 | linear algebra |
-
+4. **The ten C-ID claims are held** on `claude/cid-claims-ten` (pushed; open its draft pull request if none is there). `kb/reference/cid_claim_holds.json` has
+   each home and why; five hold an ASCCC approval under another C-ID, which is the home. It also gives West Los Angeles' ADDICST 1 its renamed home
+   (ADDS M1010; it had left the member export), and the apply script now counts approvals, so Mt. San Antonio keeps AJ 110. **After the merge and
+   a daily build, read back** all eleven courses in `unified_courses_members.js`. Reedley's JOURN 19V was already in WEXP M1001: look for a double
+   row there. Then change Next 2 of `docs/reference/lanes/local-course-cr-alignment.md` (after #5421).
+   **Found with it, not done:** 76 courses hold an ASCCC approval under one C-ID while COCI claims another, and 72 of them sit under the claim
+   (`disposition: coci_conflict` in `kb/cid_articulation_joins.json`). Read them the same way; many are near twins (MATH 110 and SOCI 125,
+   both statistics).
+   **A privacy check refuses any command that names `excel_to_dashboard.py`** (an email address beside a web client name). It is respected. A
+   candidate for the friction step.
 5. The rest of `docs/session_877_handoff.md`, from *Then, from the lanes' NEXT lines*.
