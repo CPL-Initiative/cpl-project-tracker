@@ -95,7 +95,22 @@ def others(approval):
 
 STALE = [(h["college"], h["course"], h["home"], home_today(h["home"], h["home_as_of"])) for h in HOLDS
          if home_today(h["home"], h["home_as_of"]) != h["home"]]
+# A one-course identity holds the one course it was minted for, and a held course seated there takes its place in the export.
+# Marin's COMM 155 did that to SPCH 155 Radio/TV Announcing, which left the site for a day (Sky 878, 2026-12-25).
+with open(os.path.join(ROOT, "kb", "coci_minted_singletons.json"), encoding="utf-8") as f:
+    ONE_COURSE = {k: v.get("control_number") for k, v in json.load(f)["courses"].items()}
+
+
+def displaced(holds, one_course):
+    return [(h["college"], h["course"], h["home"]) for h in holds
+            if one_course.get(h["home"], h["control_number"]) != h["control_number"]]
+
+
+TAKEN = displaced(HOLDS, ONE_COURSE)
 CHECKS += [
+    ("no hold's home is another course's one-course identity" + (": " + str(TAKEN) if TAKEN else ""), bool(ONE_COURSE) and not TAKEN),
+    ("the check sees the hold that took Marin's SPCH 155 off the site",
+     len(displaced([{"college": "M", "course": "COMM 155", "home": "COMM M10AZ", "control_number": "CCC000589315"}], ONE_COURSE)) == 1),
     ("no later re-mint renamed a hold's home" + (": change it here too " + str(STALE) if STALE else ""), not STALE),
     ("the check sees the rename that lost West Los Angeles' course", home_today("COUN M1010", "2026-11-06") == "ADDS M1010"),
     ("a held course the ASCCC approves under another C-ID is homed there",

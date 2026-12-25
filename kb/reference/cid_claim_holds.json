@@ -1,5 +1,5 @@
 {
- "_about": "COCI C-ID claims set aside. A college enters a course's C-ID in COCI with no gatekeeper, and the identity layer trusts that entry as it trusts the ASCCC approval table. A claim listed here is not trusted: the member export (excel_to_dashboard.py) treats its CIDNumber as blank and seats the course in its home, and kb/_apply_cid_claim_holds.py moves any articulation record it carried there. Content decides, never the subject letters (Sam, 2026-11-07). A claim qualifies when the ASCCC C-ID approval table holds no approval for it (kb/cid_articulation_joins.json), a reading of its own title and description places it in its home, and one of two things found it: its title and its description match no other member of the claimed C-ID, or the ASCCC approves the course under another C-ID (kb/_audit_cid_claims.py finds both). Such a disagreement that was read and needs no hold is in read_and_left, with the reason: near twins, both C-IDs approved, an archived number beside the current one, or a two-course sequence that holds the approved course. The home is the C-ID the ASCCC approves the course under, when it approves it under another (kb/cid_articulation_joins.json); otherwise the identity the same course holds at its sister colleges, or the college's own twin of it. A claim that is the same C-ID in another spelling (AG-PS 128 L for the ASCCC's AG-PS 128 128 L) is held too, so the course sits with the others; the college has nothing to correct. A home is an id of the day it was written (home_as_of): when a later re-mint renames it, change it here in the same pull request, or the course drops out of the export (tests/cid_claim_audit_test.py checks it). Reverse a hold by deleting its entry and re-running the apply script with --rollback on its receipt. Ask the college to correct COCI; when it does, the hold has nothing left to hold.",
+ "_about": "COCI C-ID claims set aside. A college enters a course's C-ID in COCI with no gatekeeper, and the identity layer trusts that entry as it trusts the ASCCC approval table. A claim listed here is not trusted: the member export (excel_to_dashboard.py) treats its CIDNumber as blank and seats the course in its home, and kb/_apply_cid_claim_holds.py moves any articulation record it carried there. Content decides, never the subject letters (Sam, 2026-11-07). A claim qualifies when the ASCCC C-ID approval table holds no approval for it (kb/cid_articulation_joins.json), a reading of its own title and description places it in its home, and one of two things found it: its title and its description match no other member of the claimed C-ID, or the ASCCC approves the course under another C-ID (kb/_audit_cid_claims.py finds both). Such a disagreement that was read and needs no hold is in read_and_left, with the reason: near twins, both C-IDs approved, an archived number beside the current one, or a two-course sequence that holds the approved course. The home is the C-ID the ASCCC approves the course under, when it approves it under another (kb/cid_articulation_joins.json); otherwise the identity the same course holds at its sister colleges, or the college's own twin of it. A claim that is the same C-ID in another spelling (AG-PS 128 L for the ASCCC's AG-PS 128 128 L) is held too, so the course sits with the others; the college has nothing to correct. A home is an id of the day it was written (home_as_of): when a later re-mint renames it, change it here in the same pull request, or the course drops out of the export (tests/cid_claim_audit_test.py checks it). A home is never a one-course identity that belongs to another course (kb/coci_minted_singletons.json): the export seats one course there, and the other leaves the site. Reverse a hold by deleting its entry and re-running the apply script with --rollback on its receipt. Ask the college to correct COCI; when it does, the hold has nothing left to hold.",
  "_ruled": "Sam, 2026-11-06 (SkyHarbor): on Sierra College's CPL Pathways visual, 'the HIST course should not be recommend for Basic Training... Definitely don't want Sierra recommending this.' Carried out on the recommendation in the same session; reply to reverse.",
  "_ruled_content": "Sam, 2026-11-07 (Sheet 164): \"The weight of the comparison between 'HIS' and 'HES' has been vastly overweighted.\" Title, description, SLOs, SOC and CIP decide a claim. The holds of 2026-12-25 (Sky 877) were each read against the course's own description under that rule; reply to reverse any.",
  "holds": [
@@ -215,9 +215,9 @@
    "top": "0614.00",
    "claimed_cid": "FTVE 125",
    "claimed_title": "Beginning Radio Production",
-   "home": "COMM M10AZ",
+   "home": "RTV M1001",
    "home_as_of": "2026-12-25",
-   "home_evidence": "The college's own Radio/TV Announcing (SPCH 155) sits in COMM M10AZ. This course's outline (eLumen, Fall 2023) has students use announcing skills for commercials, interviews, radio news, television news, music and sports. The shared course number is not evidence.",
+   "home_evidence": "RTV M1001 Broadcast Announcing holds twelve announcing courses at ten colleges. This course's outline (eLumen, Fall 2023) has students use announcing skills for commercials, interviews, radio news, television news, music and sports, which is what the group's own description lists.",
    "signals": [
     "no ASCCC approval for FTVE 125",
     "title shares no word with any other member",
@@ -230,8 +230,8 @@
     "by": "Sky 878",
     "on": "2026-12-25",
     "asked_by": "COBIx",
-    "result": "kept",
-    "why": "The ASCCC approves no C-ID for this course. Its outline holds no radio production work, so FTVE 125 is wrong. The home is right on content but holds only this college's courses: RTV M1001 Broadcast Announcing (12 courses) may be the better home for both."
+    "result": "kept, with a new home",
+    "why": "The ASCCC approves no C-ID for this course, and its outline holds no radio production work, so FTVE 125 is wrong. The first home, COMM M10AZ, is a one-course identity: seating this course there took the college's SPCH 155 Radio/TV Announcing out of the 2026-12-25 export."
    }
   },
   {
@@ -959,6 +959,26 @@
     "description best overlap 0.617 with SPAN 210, 0.370 with SPAN 200"
    ],
    "held_by": "Sky 877",
+   "held_on": "2026-12-25"
+  },
+  {
+   "control_number": "CCC000322599",
+   "college": "Reedley College",
+   "course": "AS 4",
+   "title": "Swine Production",
+   "top": "0102.00",
+   "claimed_cid": "AG-AB 128",
+   "claimed_title": "Agricultural Accounting",
+   "home": "AGAS M1139",
+   "home_as_of": "2026-12-25",
+   "home_evidence": "Madera College's AS 4 Swine Production (the same district and title) sits in AGAS M1139 with the same course at Bakersfield, Merced and Mt. San Antonio, and its description is nearly word for word this one's (0.935).",
+   "signals": [
+    "no ASCCC approval for AG-AB 128",
+    "title shares no word with any other member",
+    "description best overlap 0.048, the group's members 0.800",
+    "its description teaches pork production, and the college's AGBS 3A Financial Accounting in Agriculture claims AG-AB 128 too"
+   ],
+   "held_by": "Sky 878",
    "held_on": "2026-12-25"
   }
  ],
