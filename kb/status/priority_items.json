@@ -236,8 +236,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-25T15:44:47Z",
- "head": "9dd2df308041c9f7711aad0be96829fa734efde5",
+ "generated_at": "2026-12-25T17:43:57Z",
+ "head": "cd98d8887dbce14a721a15a0fa1246e75ae7dd73",
  "items": [
   {
    "id": "confirm",
@@ -4287,6 +4287,312 @@
    }
   }
  ],
+ "phase1": {
+  "census_at": "2026-12-25T08:20:00.000Z",
+  "collect_day": "2026-12-25",
+  "curate_day": "2026-12-25",
+  "lines": [
+   {
+    "key": "programs",
+    "words": "Programs",
+    "unit": "programs",
+    "n": 18693,
+    "of": 19803,
+    "left": 1110,
+    "done14": 696,
+    "p7": 2,
+    "need": 48,
+    "eta": "2027-01-17"
+   },
+   {
+    "key": "slos",
+    "words": "Courses with SLOs",
+    "unit": "courses",
+    "n": 63987,
+    "of": 88735,
+    "left": 24748,
+    "done14": 6211,
+    "p7": 474,
+    "need": 1076,
+    "eta": "2027-01-08"
+   },
+   {
+    "key": "objectives",
+    "words": "Courses with objectives",
+    "unit": "courses",
+    "n": 50617,
+    "of": 88735,
+    "left": 38118,
+    "done14": 5255,
+    "p7": 346,
+    "need": 1657,
+    "eta": "2027-04-06"
+   },
+   {
+    "key": "curate",
+    "words": "Items to curate, four lists",
+    "unit": "items",
+    "n": 16797,
+    "of": 24992,
+    "left": 8195,
+    "done14": 8913,
+    "p7": 15,
+    "need": 630,
+    "eta": "2027-01-07"
+   }
+  ],
+  "notes": {
+   "collect": "Set by program records: about 1,110 offered programs left at about 50 a day, the last 14 days' rate (696 collected, 5 added).",
+   "curate": "Date from the last 14 days: 8,913 curated, 265 added, 8,195 left at 637 items a day."
+  },
+  "daily": {
+   "collect": [
+    {
+     "day": "2026-11-26",
+     "n": 173
+    },
+    {
+     "day": "2026-11-27",
+     "n": 68
+    },
+    {
+     "day": "2026-11-28",
+     "n": 56
+    },
+    {
+     "day": "2026-11-29",
+     "n": 1182,
+     "change": "The census's rules for a gap noted or a confidence bar widened (ruling, November 28): programs collected with a gap noted went from 696 to 1,881 while complete rose 17."
+    },
+    {
+     "day": "2026-11-30",
+     "n": null
+    },
+    {
+     "day": "2026-12-01",
+     "n": 241
+    },
+    {
+     "day": "2026-12-02",
+     "n": 30
+    },
+    {
+     "day": "2026-12-03",
+     "n": 44
+    },
+    {
+     "day": "2026-12-04",
+     "n": 41
+    },
+    {
+     "day": "2026-12-05",
+     "n": 0
+    },
+    {
+     "day": "2026-12-06",
+     "n": 41
+    },
+    {
+     "day": "2026-12-07",
+     "n": 3
+    },
+    {
+     "day": "2026-12-08",
+     "n": 0
+    },
+    {
+     "day": "2026-12-09",
+     "n": 13
+    },
+    {
+     "day": "2026-12-10",
+     "n": 0
+    },
+    {
+     "day": "2026-12-11",
+     "n": 0
+    },
+    {
+     "day": "2026-12-12",
+     "n": 27
+    },
+    {
+     "day": "2026-12-13",
+     "n": 7
+    },
+    {
+     "day": "2026-12-14",
+     "n": 0
+    },
+    {
+     "day": "2026-12-15",
+     "n": 158
+    },
+    {
+     "day": "2026-12-16",
+     "n": 487
+    },
+    {
+     "day": "2026-12-17",
+     "n": 5
+    },
+    {
+     "day": "2026-12-18",
+     "n": 0
+    },
+    {
+     "day": "2026-12-19",
+     "n": 0
+    },
+    {
+     "day": "2026-12-20",
+     "n": 0
+    },
+    {
+     "day": "2026-12-21",
+     "n": 0
+    },
+    {
+     "day": "2026-12-22",
+     "n": 0
+    },
+    {
+     "day": "2026-12-23",
+     "n": 0
+    },
+    {
+     "day": "2026-12-24",
+     "n": 0
+    },
+    {
+     "day": "2026-12-25",
+     "n": 14
+    }
+   ],
+   "curate": [
+    {
+     "day": "2026-11-26",
+     "n": 0
+    },
+    {
+     "day": "2026-11-27",
+     "n": 0
+    },
+    {
+     "day": "2026-11-28",
+     "n": 103
+    },
+    {
+     "day": "2026-11-29",
+     "n": 373
+    },
+    {
+     "day": "2026-11-30",
+     "n": 148
+    },
+    {
+     "day": "2026-12-01",
+     "n": 51
+    },
+    {
+     "day": "2026-12-02",
+     "n": 63
+    },
+    {
+     "day": "2026-12-03",
+     "n": 7
+    },
+    {
+     "day": "2026-12-04",
+     "n": 10
+    },
+    {
+     "day": "2026-12-05",
+     "n": 65
+    },
+    {
+     "day": "2026-12-06",
+     "n": 0
+    },
+    {
+     "day": "2026-12-07",
+     "n": 1
+    },
+    {
+     "day": "2026-12-08",
+     "n": 11
+    },
+    {
+     "day": "2026-12-09",
+     "n": 0
+    },
+    {
+     "day": "2026-12-10",
+     "n": 16
+    },
+    {
+     "day": "2026-12-11",
+     "n": 68
+    },
+    {
+     "day": "2026-12-12",
+     "n": 69
+    },
+    {
+     "day": "2026-12-13",
+     "n": 54
+    },
+    {
+     "day": "2026-12-14",
+     "n": 465
+    },
+    {
+     "day": "2026-12-15",
+     "n": 10
+    },
+    {
+     "day": "2026-12-16",
+     "n": 5807
+    },
+    {
+     "day": "2026-12-17",
+     "n": 5
+    },
+    {
+     "day": "2026-12-18",
+     "n": 2468
+    },
+    {
+     "day": "2026-12-19",
+     "n": 18
+    },
+    {
+     "day": "2026-12-20",
+     "n": 5
+    },
+    {
+     "day": "2026-12-21",
+     "n": 0
+    },
+    {
+     "day": "2026-12-22",
+     "n": 9
+    },
+    {
+     "day": "2026-12-23",
+     "n": 5
+    },
+    {
+     "day": "2026-12-24",
+     "n": 68
+    },
+    {
+     "day": "2026-12-25",
+     "n": 0
+    }
+   ]
+  }
+ },
  "coverage": {
   "plos": {
    "needed": 19803,
