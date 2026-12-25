@@ -62,11 +62,14 @@ Asked of Sam: 115 to 119. The rest wait their turn, five at a time. Answers go i
 0. **From COBIx's queue brief of Dec 24, 6:35 PM PT** (issue #3358; facts and recommendations, never approvals):
    - **#5404, Live data checks: fixed in #5437** (ready, tests only). `commons_acted_durable.test.js` took its held title from the live list, which
      Sam emptied on Dec 24; the test now brings its own. #5403 (My College, an HTTP 500): look at its next run.
-   - **The lists page, Sam's words to COBIx, Dec 24, 4:17 to 4:25 PM PT.** #5420 already built the press anywhere on a card, the light selected box
-     (no dark ring after a mouse press, measured) and the *Higher-priority job first?* line. **Left:** *"if one box is expanded and all others are as a
-     result, their details should be readable."* Measured at 1440: one card open stretches its row to 212px with four empty cards; two open in
-     different rows stretch all three rows (`.ccl-even`, `grid-auto-rows:1fr`). **Being built on `claude/lists-row-opens-together`:** a row opens and
-     closes together, a row with nothing open stays short, and the saved arrangement keeps only the cards a person pressed.
+   - **The lists page, Sam's words to COBIx, Dec 24, 4:17 to 4:25 PM PT: all built.** #5420 did the press anywhere on a card, the light selected box
+     and the *Higher-priority job first?* line. **#5438 (ready) does the last:** *"if one box is expanded and all others are as a result, their
+     details should be readable."* A row of cards opens and closes together, and a row with nothing open stays short. Next: his look at the live page.
+   - **#5439, COBIx's weekly test timings workflow (Sam pasted it, Dec 24, 6:50 PM PT):** branch `ci/test-durations-weekly`, COBIx's patch unchanged.
+     High-risk: once `test` passes, mark ready and post the Ready line on its head. After the merge, check that it is an active workflow. COBIx's
+     next suggestion, not asked for yet: split `csm_workspace.test.js`, which alone sets the slowest runner's time (422 s).
+   - **Merged Dec 25: #5435 (02:47Z), #5437 (02:49Z), #5433 (02:49Z).** Left: read the `cobi_nav` row back and change Next 1 of the side menu lane;
+     after a daily build, read back the courses of #5431 and #5435 (below).
    - Before the re-mint of the misfiled courses, `CNMH`, `DSPN` and `UAS Technology` go into `kb/reference/mq_disciplines.json`.
 1. The two open pull requests above.
 2. Sam's answers on 115 to 119, then 120 to 124.
