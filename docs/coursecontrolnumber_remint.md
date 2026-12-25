@@ -130,6 +130,17 @@ sitting further down the same list.
   over-merge — already flagged via `subject_spread` / `over_merged` on the
   identity. The re-mint neither introduces nor worsens it.
 
+### File the live rulings first (S879)
+
+A press on a job round (College Collections) is a live `kb_curation` row that names today's M-IDs, so a re-mint strands
+it unless it is filed first. Each reader below names the rows to read; run it with `--live rows.json --write`:
+
+- `kb/misfile_rulings.py`: the common courses to move, split, keep, or list under another subject too.
+- `kb/fold_rulings.py`: the held C-ID pattern folds to fold or keep, and the emptied M-IDs to retire or keep.
+
+Then run `python3 kb/_build_cid_pattern_folds.py --refresh`. It carries the fold rulings out, and the M-IDs ruled *retire*
+stand in the fold file's `ruled_mids`, for this re-mint to retire.
+
 ### Atomic land (producer + consumer in ONE commit)
 
 - The kb re-key (producer) and the `export_unified_courses()` rewrite

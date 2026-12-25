@@ -65,9 +65,12 @@ subjects first, and the list beside it shows that subject's courses. It saves on
 statewide `_SUBJ_DISC::` row the brief names. A course that holds a saved common subject keeps it. *Change one course* moves a single course or lists it
 elsewhere too. The front page's doubt count reads through the same reader. #5486 follows it: a reason typed in the form
 is saved, and a part-landed save keeps its hold. **BUILT (`claude/cc-step-6-fold-rounds`, S879), step 6, first part:** the `foldlook` and `foldretire`
-rounds. A `foldlook` item is one common course with the local courses the fold build held (88 for 238 courses): a later part of a sequence defaults to
-*keep*, a first part to *fold*, Honors and *With Support* have the one answer their rule gives. A `foldretire` item is one emptied M-ID (85), the surest
-first; keeping one needs its reason. The page is the first writer of both fields (DR-04), and it only adds, so a saved answer always stands.
+rounds. A `foldlook` item is one common course with the local courses the fold build held (88 for 237 courses): a later part of a sequence defaults to
+*keep*, a first part to *fold*, and Honors and *With Support* have the one answer their rule gives. A `foldretire` item is one emptied M-ID (85), the surest
+first; keeping one needs its reason. The page is the first writer of both fields (DR-04), and it only adds, so a saved answer always stands. Nothing read
+these rulings before. Now `kb/fold_rulings.py` files the live ones, and `python3 kb/_build_cid_pattern_folds.py --refresh` carries them out: a course ruled
+*fold* joins the folds, one ruled *keep* leaves the held list, and an M-ID ruled *retire* waits in `ruled_mids` for the next re-mint. The re-mint playbook
+names both steps. #5488 came first: that same refresh brought the fold file through nine re-mints (66 stale folds to none, the job `foldstale`).
 **NEXT:** the `nosubj` round, then steps 7 and 8.
 
 **BUILT (`claude/lists-debut-look-s873`, S873; Sam, 2026-12-24: *"Mocks look great!"*, then *"Yes!"* to building it): the
