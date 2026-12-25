@@ -31,3 +31,16 @@ One view for the Commons, built in small steps from Sam's approved mock (2026-12
 - **Two readers of one ruling must agree on the empty case.** An *also list* with no subject left rules nothing. The Python reader knew; the page's did not (COBIx, #5482).
 - **Say what the list beside a round can show.** A subject counted 42 courses while the list held 37, because five had no local course left. The line now counts both.
 - **Break each guard once.** Removing a guard on purpose showed which tests watch it. Every guard in step 5b fails at least one check when it is gone.
+
+## Steps 5b to 7 (S879, 2026-12-25)
+- **Open the items before building the round for them.** The plan asked for a round on 415 held subject codes. Every one waited on a shell title, so it would have asked a person nothing. The codes that did need an answer were elsewhere: 414 with no
+  curated common subject. Two or three real records, opened first, would have shown it on day one.
+- **Pick the grain that has one answer.** A local code alone can mean two things: GSS is Gunsmithing at Lassen and Gender and Sexuality Studies at Saddleback. A code with the name a catalog prints for it has one.
+- **A save that replaces a row carries the time of the row it read.** `swap` changes a row only while that time still matches, so an answer someone gave meanwhile stands. Undo puts the earlier answer back the same way, and only once every added row
+  came back.
+- **Test what a save holds, not only that it saved.** A reason typed in the form was dropped until #5486. Nobody had typed one by then.
+- **A file that people rule on can fall behind the ids.** The fold list still named courses that nine re-mints had moved (#5488). The builder now refreshes it, and a Priority List job shows when it is behind.
+- **An old address must need nothing that loads later.** `#commons/jobs/<id>` first asked the jobs table which list held the job, and a cold visit had no table yet. The address now names the job alone, and the page finds the list.
+- **Two pages that number the same jobs need one counter.** The front page and the built list counted different jobs until both asked the round's own reader.
+- **A finished job still needs a door.** A round opened only while its job was on the Priority List, so a wrong answer could not be corrected once the list was empty.
+- **Reread each page's words against Sam's rulings before it opens.** The new job's name said *settled*, a word he replaced with *curated* on Dec 18.
