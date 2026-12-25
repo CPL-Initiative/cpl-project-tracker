@@ -232,6 +232,11 @@ withhold kb/status/mid_outcomes_compare_*
 # limit, and every deploy failed from 13:21Z (runs 45183062258 to 45209456728).
 withhold kb/program_requirements_college
 
+# College Collections (CC): the table of old addresses, read by the link map and its test, and the map's own
+# report. No page reads either. CC step 7 gives the router the table; its line moves to publish then.
+withhold commons_addresses.js
+withhold kb/status/cc_link_map.json
+
 # Internal paths no page reads (#3104 follow-up; COBIx on #3278; review findings 8 and 10). Each was searched
 # for in every published .html/.js/.css (fetches, hrefs, script src, built-up paths): no reader found.
 # Edge Functions that read files from raw GitHub are unaffected by Pages.
@@ -360,6 +365,7 @@ publish commons_front.js
 publish commons_gather.js
 publish commons_handover.js
 publish commons_hunts.js
+publish commons_jobs.js
 publish commons_list.js
 publish commons_look.js
 publish commons_page.js

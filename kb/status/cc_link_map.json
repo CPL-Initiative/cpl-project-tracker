@@ -1,0 +1,902 @@
+{
+ "about": "Where every click in College Collections leads, written by scripts/cc_link_map.js from the code and the committed files. cc: the view itself, by address, with zero old and zero dead (tests/cc_link_map.test.js). cobi: mentions of an in-site address in the other published pages' code, and beside them those in two status files main rebuilds; only the old and dead ones are listed. The code's counts are a ceiling that only falls until step 7 of docs/plans/college_collections_plan.md takes them to zero.",
+ "cc": {
+  "states_opened": 101,
+  "addresses": {
+   "live_cc": 72,
+   "live_cobi": 5,
+   "redirect": 0,
+   "old": 0,
+   "dead": 0,
+   "outside": 40
+  },
+  "outside_hosts": {
+   "berkeley-city.programmapper.com": 1,
+   "canada.programmapper.ws": 1,
+   "canyons.programmapper.ws": 1,
+   "chabot.programmapper.com": 1,
+   "foothill.programmapper.com": 1,
+   "gavilan.programmapper.com": 1,
+   "las-positas.programmapper.ws": 1,
+   "mapsforsuccess.laney.edu": 1,
+   "mypath.contracosta.edu": 1,
+   "pathways.fullcoll.edu": 1,
+   "pm.hartnell.edu": 1,
+   "program-maps.deanza.edu": 1,
+   "programmap.cerritos.edu": 1,
+   "programmap.chaffey.edu": 1,
+   "programmap.cloviscollege.edu": 1,
+   "programmap.coastline.edu": 1,
+   "programmap.collegeofsanmateo.edu": 1,
+   "programmap.compton.edu": 1,
+   "programmap.cuesta.edu": 1,
+   "programmap.cypresscollege.edu": 1,
+   "programmap.elac.edu": 1,
+   "programmap.elcamino.edu": 1,
+   "programmap.evc.edu": 1,
+   "programmap.glendale.edu": 1,
+   "programmap.goldenwestcollege.edu": 1,
+   "programmap.imperial.edu": 1,
+   "programmap.lacitycollege.edu": 1,
+   "programmap.lasc.edu": 1,
+   "programmap.lattc.edu": 1,
+   "programmap.lbcc.edu": 1,
+   "programmap.lemoorecollege.edu": 1,
+   "programmap.ltcc.edu": 1,
+   "programmap.maderacollege.edu": 1,
+   "programmapper.coalingacollege.edu": 1,
+   "programmapper.piercecollege.edu": 1,
+   "www.bakersfieldcollege.edu": 1,
+   "www.lahc.edu": 1,
+   "www.lamc.edu": 1,
+   "www.lavc.edu": 1,
+   "www.mccd.edu": 1
+  },
+  "targets": [
+   {
+    "to": "#commons/lists",
+    "class": "live_cc",
+    "from": [
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/agency_issuers",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/connections",
+    "class": "live_cc",
+    "from": [
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/connections/job/signin",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/connections/todo",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers"
+    ]
+   },
+   {
+    "to": "#commons/lists/course_slos",
+    "class": "live_cc",
+    "from": [
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/course_slos/job/cor",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/course_slos/job/hunts",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/course_slos/job/stuck",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/courses",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/courses/job/confirm",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/courses/job/doubt",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/courses/job/foldlook",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/courses/job/foldretire",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/courses/job/foldstale",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/courses/job/misfile",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/courses/job/remint",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/courses/job/terms",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/credentials",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/credentials/job/skills",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/crs",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/crs/todo",
+    "class": "live_cc",
+    "from": [
+     "a card's numbers"
+    ]
+   },
+   {
+    "to": "#commons/lists/exhibits",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/exhibits/job/nosubj",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/exhibits/titles",
+    "class": "live_cc",
+    "from": [
+     "a card's numbers"
+    ]
+   },
+   {
+    "to": "#commons/lists/offerings",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/plos",
+    "class": "live_cc",
+    "from": [
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/ppm",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/program_plos",
+    "class": "live_cc",
+    "from": [
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/programs",
+    "class": "live_cc",
+    "from": [
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/programs/job/catalogdata",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/programs/job/programs",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/programs/job/topfix",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/skills",
+    "class": "live_cc",
+    "from": [
+     "a card's numbers",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/slos",
+    "class": "live_cc",
+    "from": [
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/subjects",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/training_agencies",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "grokbot://app/v1/agent?id=193e1ce6-e0b6-4a85-9564-0b6970ebd657",
+    "class": "live_cobi",
+    "from": [
+     "AI Assist"
+    ]
+   },
+   {
+    "to": "grokbot://app/v1/agent?id=443424f4-5f22-4634-ab4f-f050d97d910b",
+    "class": "live_cobi",
+    "from": [
+     "AI Assist"
+    ]
+   },
+   {
+    "to": "grokbot://app/v1/agent?id=445013ca-40b6-4029-b430-82a2336a24ea",
+    "class": "live_cobi",
+    "from": [
+     "AI Assist"
+    ]
+   },
+   {
+    "to": "grokbot://app/v1/agent?id=aa21ed13-4759-4eab-9777-d1294c4e4a9a",
+    "class": "live_cobi",
+    "from": [
+     "AI Assist"
+    ]
+   },
+   {
+    "to": "grokbot://app/v1/agent?id=ff833fba-edf3-407b-a962-23c584262d2a",
+    "class": "live_cobi",
+    "from": [
+     "AI Assist"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/agency_issuers",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/connections",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/connections/job/signin",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/connections/todo",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/course_slos",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/course_slos/job/cor",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/course_slos/job/hunts",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/course_slos/job/stuck",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/courses",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/courses/job/confirm",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/courses/job/doubt",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/courses/job/foldlook",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/courses/job/foldretire",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/courses/job/foldstale",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/courses/job/misfile",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/courses/job/remint",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/courses/job/terms",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/credentials",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/credentials/job/skills",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/crs",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/exhibits",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/exhibits/job/nosubj",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/offerings",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/plos",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/ppm",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/program_plos",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/programs",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/programs/job/catalogdata",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/programs/job/programs",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/programs/job/topfix",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/skills",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/slos",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/subjects",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/training_agencies",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   }
+  ]
+ },
+ "cobi": {
+  "files_read": 175,
+  "mentions": {
+   "live_cc": 37,
+   "live_cobi": 307,
+   "redirect": 80,
+   "old": 123,
+   "dead": 0
+  },
+  "in_status_files": {
+   "live_cc": 8,
+   "live_cobi": 25,
+   "redirect": 16,
+   "old": 38,
+   "dead": 0
+  },
+  "targets": [
+   {
+    "to": "#coci-lookup/courses",
+    "class": "old",
+    "n": 27,
+    "home": "#commons/lists/courses",
+    "files": {
+     "commons_front.js": 14,
+     "commons_handover.js": 1,
+     "tabs.js": 1,
+     "kb/status/priority_items.json": 11
+    }
+   },
+   {
+    "to": "#coci-lookup/courses/common",
+    "class": "old",
+    "n": 3,
+    "home": "#commons/lists/courses",
+    "files": {
+     "commons_front.js": 3
+    }
+   },
+   {
+    "to": "#coci-lookup/list/doubt",
+    "class": "old",
+    "n": 11,
+    "home": "#commons/lists/courses/job/doubt",
+    "files": {
+     "coci_lookup.js": 1,
+     "commons_front.js": 6,
+     "kb/status/commons.json": 2,
+     "kb/status/priority_items.json": 2
+    }
+   },
+   {
+    "to": "#coci-lookup/list/nodesc",
+    "class": "old",
+    "n": 3,
+    "home": "#commons/lists/courses",
+    "files": {
+     "commons_front.js": 1,
+     "kb/status/commons.json": 2
+    }
+   },
+   {
+    "to": "#coci-lookup/list/nomid",
+    "class": "old",
+    "n": 4,
+    "home": "#commons/lists/courses",
+    "files": {
+     "commons_front.js": 4
+    }
+   },
+   {
+    "to": "#coci-lookup/list/seedless",
+    "class": "old",
+    "n": 5,
+    "home": "#commons/lists/courses/job/confirm",
+    "files": {
+     "commons_front.js": 2,
+     "kb/status/commons.json": 1,
+     "kb/status/priority_items.json": 2
+    }
+   },
+   {
+    "to": "#coci-lookup/list/stray",
+    "class": "old",
+    "n": 1,
+    "home": "#commons/lists/courses",
+    "files": {
+     "kb/status/commons.json": 1
+    }
+   },
+   {
+    "to": "#coci-lookup/list/units",
+    "class": "old",
+    "n": 1,
+    "home": "#commons/lists/courses",
+    "files": {
+     "kb/status/commons.json": 1
+    }
+   },
+   {
+    "to": "#commons/card/",
+    "class": "old",
+    "n": 5,
+    "home": "#commons/lists",
+    "files": {
+     "commons_front.js": 5
+    }
+   },
+   {
+    "to": "#commons/card/credentials",
+    "class": "old",
+    "n": 4,
+    "home": "#commons/lists/credentials",
+    "files": {
+     "commons_front.js": 1,
+     "kb/status/priority_items.json": 3
+    }
+   },
+   {
+    "to": "#commons/card/plan",
+    "class": "old",
+    "n": 1,
+    "home": "#commons/lists",
+    "files": {
+     "commons_front.js": 1
+    }
+   },
+   {
+    "to": "#commons/jobs",
+    "class": "old",
+    "n": 2,
+    "home": "#commons/lists",
+    "files": {
+     "commons_back.js": 2
+    }
+   },
+   {
+    "to": "#commons/jobs/",
+    "class": "old",
+    "n": 1,
+    "home": "#commons/lists",
+    "files": {
+     "commons_front.js": 1
+    }
+   },
+   {
+    "to": "#commons/jobs/terms",
+    "class": "old",
+    "n": 3,
+    "home": "#commons/lists/courses/job/terms",
+    "files": {
+     "kb/status/priority_items.json": 3
+    }
+   },
+   {
+    "to": "#commons/subjects",
+    "class": "old",
+    "n": 13,
+    "home": "#commons/lists/subjects",
+    "files": {
+     "commons_front.js": 9,
+     "commons_subjects.js": 4
+    }
+   },
+   {
+    "to": "#commons/subjects/",
+    "class": "old",
+    "n": 16,
+    "home": "#commons/lists/subjects",
+    "files": {
+     "commons_front.js": 1,
+     "commons_subjects.js": 15
+    }
+   },
+   {
+    "to": "#commons/subjects/disagree",
+    "class": "old",
+    "n": 4,
+    "home": "#commons/lists/subjects",
+    "files": {
+     "commons_front.js": 4
+    }
+   },
+   {
+    "to": "#commons/subjects/held",
+    "class": "old",
+    "n": 13,
+    "home": "#commons/lists/subjects",
+    "files": {
+     "commons_front.js": 13
+    }
+   },
+   {
+    "to": "#commons/subjects/mq",
+    "class": "old",
+    "n": 1,
+    "home": "#commons/lists/subjects",
+    "files": {
+     "commons_front.js": 1
+    }
+   },
+   {
+    "to": "#commons/subjects/noncredit",
+    "class": "old",
+    "n": 1,
+    "home": "#commons/lists/subjects",
+    "files": {
+     "commons_front.js": 1
+    }
+   },
+   {
+    "to": "#commons/subjects/statewide",
+    "class": "old",
+    "n": 4,
+    "home": "#commons/lists/subjects",
+    "files": {
+     "commons_front.js": 4
+    }
+   },
+   {
+    "to": "#commons/subjects/statewide/code/",
+    "class": "old",
+    "n": 2,
+    "home": "#commons/lists/subjects",
+    "files": {
+     "coci_lookup.js": 1,
+     "commons_front.js": 1
+    }
+   },
+   {
+    "to": "#exhibits/list",
+    "class": "old",
+    "n": 18,
+    "home": "#commons/lists/exhibits",
+    "files": {
+     "commons_front.js": 16,
+     "kb/status/commons.json": 2
+    }
+   },
+   {
+    "to": "#exhibits/list/left",
+    "class": "old",
+    "n": 6,
+    "home": "#commons/lists/exhibits",
+    "files": {
+     "commons_front.js": 3,
+     "kb/status/commons.json": 3
+    }
+   },
+   {
+    "to": "#exhibits/list/nosubj",
+    "class": "old",
+    "n": 12,
+    "home": "#commons/lists/exhibits/job/nosubj",
+    "files": {
+     "commons_front.js": 7,
+     "kb/status/commons.json": 3,
+     "kb/status/priority_items.json": 2
+    }
+   }
+  ]
+ }
+}

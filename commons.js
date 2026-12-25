@@ -759,7 +759,9 @@
       } });
     }
     if (window.CPL_CANONICAL_LISTS || !(window.CPL_TABS && CPL_TABS.loadScript)) return Promise.resolve(go());
-    return new Promise(function (res) { CPL_TABS.loadScript("commons_canonical_lists.js", "CPL_CANONICAL_LISTS", function () { res(go()); }); });
+    /* The job table first: the lists page reads an address's job from it (commons_jobs.js). */
+    return new Promise(function (res) { CPL_TABS.loadScript("commons_jobs.js", "CPL_COMMONS_JOBS", function () {
+      CPL_TABS.loadScript("commons_canonical_lists.js", "CPL_CANONICAL_LISTS", function () { res(go()); }); }); });
   }
   function showSubjects(root) {
     function go() {
