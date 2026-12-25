@@ -12,7 +12,7 @@ Sky 879 is still working when this is written (18:51Z). It is a saving checkpoin
 the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, the Pipeline tab, a new KB note
 and the whole-harvest measure (no re-mint, no data load, no tab change).
 
-## The live notes (20:18Z; newer than the checkpoint's copy)
+## The live notes (20:25Z; newer than the checkpoint's copy)
 - **Merged:** #5485 (the checkpoint) and #5483 (step 5b, the *confirm* and *doubt* rounds; COBIx *No blockers*). The eleventh compact's line is on #3358.
 - **#5486 merged (19:32Z; COBIx *No blockers*):** the round's form saves the reason a person typed.
 - **[#5488](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5488) OPEN,** ready and subscribed since 19:39Z, head `5ca26889`, `claude/cid-folds-follow-remints`: `python3 kb/_build_cid_pattern_folds.py --refresh` brings the C-ID fold file up to today (Priority List job `foldstale`, 66 to none: 25 renumbered,
@@ -24,6 +24,10 @@ and the whole-harvest measure (no re-mint, no data load, no tab change).
   `#commons/jobs[/<key>]` and `#commons/needs-you` land on it: acted-on lines (`sam_acted`: *Acted on this Dec 25, 2026: …*, then *Earlier actions*), *Settled and parked* (`parked`: k, status, reason, n, names, to), COBI's jobs as their own section; all in `kb/status/priority_items.json`. A parked line's `to` may be
   `#collect/…`, which CC must show as `#commons/bar/…` (`collectToBar` in `commons.js` moves into the table). `tabs.js` runs before `commons_jobs.js`, so the table holds plain addresses: `#commons/jobs/<key>` lands on `#commons/lists/job/<key>` and the page finds the list. **No trend resets:** the status builder and the
   front page key day-over-day history by the old addresses, so those strings stay as keys and only the landing changes; a test pins them. Branch: `claude/cc-step-7a-…`, off the no-subject round.
+- **Found while planning 7a (20:25Z), asked of COBIx on #3358:** `#commons/subjects/held` and `/statewide` open the only page where a person files a college's subject code under a common subject (`_SUBJ_DISC::` `subject_discipline_confirm`, 1,320 saves by people, none since Nov 24; `SUBJ:` `subject_decision`, 60). The
+  Subjects list in CC saves only `_CANON_SUBJ4::`. My pick: both addresses wait until the list can file a code (retirement item 14 or 15), and 7a leaves all of `#commons/subjects` alone. Also: `#coci-lookup/courses/common` waits (Rename, Set the discipline and Confirm live there until item 15), while the
+  bare `#coci-lookup/courses` lands on CC and the local-course lookup stays at `#coci-lookup`. **For 7a:** `coci_lookup.js` `viewAddress` must return the bare `coci-lookup` for its Courses view, or a sign-in link lands elsewhere; `a11y.config.js` fold entries (`commons/card/courses`, lines 4322 and 4346) open
+  `#commons` and press the card's `a[data-fold]` instead; the four `*_retired_redirect` tests, `exhibits_review_moved_redirect`, `every_view_has_an_address`, `commons_front` and `commons_jobs_filtered` load the table before `tabs.js`; `cc_link_map.test.js` (C) then reads the landed ones as *redirect*.
 - **COBIx on #5488: No blockers.** Two options, both adopted: (1) the follow-up workflow PR runs `--refresh` in `commons-data-main.yml` ahead of `kb/_mid_readiness.py`, and SkyView stops carrying the fold count in its page (`CPL_CID_FOLD_COUNT`) or is rebuilt
   with it; (2) done on the fold rounds branch (`e391adf0`): each `landed` and `left_out` row gets `from_list` (*folded* or *flagged_for_review*), so test (5) keeps 808 and 238 apart. Say so in one line on that pull request.
 - **Step 6, first part, is finished** on `claude/cc-step-6-fold-rounds` (pushed, no pull request yet): the `foldlook` (88 common courses for 237 local ones) and `foldretire` (85) rounds, the reader `kb/fold_rulings.py`, and a refresh that carries the rulings out (a course ruled *fold*
