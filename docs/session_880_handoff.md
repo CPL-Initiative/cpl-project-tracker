@@ -12,7 +12,7 @@ Sky 879 is still working when this is written (18:51Z). It is a saving checkpoin
 the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, the Pipeline tab, a new KB note
 and the whole-harvest measure (no re-mint, no data load, no tab change).
 
-## The live notes (19:58Z; newer than the checkpoint's copy)
+## The live notes (20:02Z; newer than the checkpoint's copy)
 - **Merged:** #5485 (the checkpoint) and #5483 (step 5b, the *confirm* and *doubt* rounds; COBIx *No blockers*). The eleventh compact's line is on #3358.
 - **#5486 merged (19:32Z; COBIx *No blockers*):** the round's form saves the reason a person typed.
 - **[#5488](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5488) OPEN,** ready and subscribed since 19:39Z, head `5ca26889`, `claude/cid-folds-follow-remints`: `python3 kb/_build_cid_pattern_folds.py --refresh` brings the C-ID fold file up to today (Priority List job `foldstale`, 66 to none: 25 renumbered,
@@ -24,8 +24,7 @@ and the whole-harvest measure (no re-mint, no data load, no tab change).
 - 82 of the 85 M-IDs still show their courses on the page: the fold is a label in its own file, which the members file does not read. None of the 82 holds a course that did not fold.
 - **`nosubj`, the second part of step 6, is built** on `claude/cc-step-6-nosubj-round` (pushed 19:52Z, `b57fb5f6`; it sits on the fold rounds' branch, so it opens after that one merges: rebase it onto `main` from `46dd1bf2`). 22 credentials, one at a time. An item has no default and no
   confidence, so its form shows at once (`start` on the item); 3 start from a guess out of the title's words, which says so (*NAUI Scuba Diver* guesses *Work Experience Instructors*, so a guess is never a decision). A save adds two `kb_curation` rows on `_CREDENTIAL_REVIEW::<title>`:
-  `subj_override` (the code) and `subj_source` (*a reviewer's pick*, with the reason). A credential that holds a subject keeps it. The job now filters the Exhibits list by title. Quotes in a title are escaped in `standing()` and in `take()`. Done by 19:57Z (`d10c08db`): 86 of 86 round tests, `commons_jobs` 81 of 81, no accessibility findings on `commons-lists-nosubj` at 390 and 1440, a look at 1440. **Left:** `subj_source` in
-  `kb/governance_surface_map.json` if the candidates check asks (`subj_override` is DR-07); a look at 390; a few deliberate breaks; the lane line; then open it after the fold rounds merge.
+  `subj_override` (the code) and `subj_source` (*a reviewer's pick*, with the reason). A credential that holds a subject keeps it. The job now filters the Exhibits list by title. Quotes in a title are escaped in `standing()` and in `take()`. Done by 19:57Z (`d10c08db`): 86 of 86 round tests, `commons_jobs` 81 of 81, no accessibility findings on `commons-lists-nosubj` at 390 and 1440, a look at 1440. Both fields are under DR-07, eight deliberate breaks are caught, and the lane line is in (`c915fa3f`). **Left:** a look at 390, then rebase and open it after the fold rounds merge.
 - Fetch branches by name only: a bare `git fetch origin` pulls the whole history. The vault's note (CPLBrain #1109) is updated once, at the closing checkpoint.
 
 ## Sam's words
