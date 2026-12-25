@@ -14,12 +14,17 @@ WHAT THIS GUARDS (each line names the mutation that turns it red):
       M-ID and sits in its C-ID group with the fold label. Red when load_members stops calling apply_to_members;
   (3) a "with Support" row is never folded, on build and on read (fixture rows). Red when either guard is removed;
   (4) the label's words are exact in the reader, the committed rows and SkyView. Red on any rewording;
-  (5) the committed file: 808 folded, the 238 person-flagged rows under their own key and none of them folded, every
-      flagged row and every emptied M-ID with a recheck date, and nothing unplaced dropped (an unplaced row keeps its
-      place in its list with a null control number). Red when a rebuild drops or merges a list;
+  (5) the committed file: the CSV's 808 folds and 238 person-flagged rows, each still in one list (folded or held, or
+      since a refresh landed or left_out), no flagged row folded, every flagged row and every emptied M-ID with a recheck
+      date, and nothing unplaced dropped (an unplaced row keeps its place in its list with a null control number). Red
+      when a rebuild drops or merges a list;
   (6) a fold that does not apply is listed, never skipped in silence (COBIx's review of #4101): a fixture whose course
       moved yields one row with its reason, and mid_readiness, outline_hunt and statewide_subject_codes each carry
-      folds_not_applied. Red when apply_to_members drops a fold unlisted or a status output stops saying the count.
+      folds_not_applied. Red when apply_to_members drops a fold unlisted or a status output stops saying the count;
+  (7) a refresh follows the re-mints (S879): a course keeps its row under the new number, one already in its C-ID group
+      moves to landed, one the members file does not list there moves to left_out with where it is, a second refresh
+      changes nothing, and the committed file is refreshed (every M-ID it names is in the members file). Red when a
+      re-mint lands and nobody runs --refresh.
 Run from repo root: python3 tests/cid_pattern_folds_test.py
 """
 import csv
@@ -172,12 +177,16 @@ check("(2) an emptied M-ID has no member entry left", not [k for k in emptied if
 
 # (5) the committed file
 c = doc.get("counts") or {}
-check("(5) 808 folded over 302 M-IDs, 807 C-ID and 1 CCN-ID",
-      len(folded) == c.get("folded") == 808 and c.get("folded_mids") == 302
-      and c.get("folded_by_system") == {"C-ID": 807, "CCN-ID": 1}, c)
-check("(5) the 238 person-flagged rows sit under their own key, none folded",
-      len(flagged) == 238 and not ({(r["college"], r["course"]) for r in flagged}
-                                   & {(r["college"], r["course"]) for r in folded}), len(flagged))
+landed, left_out = doc.get("landed") or [], doc.get("left_out") or []
+check("(5) every one of the CSV's 808 folds and 238 flagged rows is still in one list",
+      len(folded) + len(flagged) + len(landed) + len(left_out) == 808 + 238
+      and (c.get("folded"), c.get("flagged_for_review"), c.get("landed"), c.get("left_out"))
+      == (len(folded), len(flagged), len(landed), len(left_out)), c)
+check("(5) the person-flagged rows sit under their own key, none folded",
+      flagged and not ({(r["college"], r["course"]) for r in flagged} & {(r["college"], r["course"]) for r in folded}),
+      len(flagged))
+check("(5) a row that left a list says why, and a landed one names its C-ID group",
+      all(r.get("why") for r in left_out) and all(r.get("target") for r in landed))
 check("(5) no folded row is a With Support title", not [r for r in folded if cpf.is_support(r["title"], r["target_title"])])
 check("(5) every flagged row and every emptied M-ID has its recheck date",
       all(r.get("recheck_on") == "2026-12-09" for r in flagged + (doc.get("emptied_mids") or [])))
@@ -188,6 +197,41 @@ nulls = {(r["college"], r["course"]) for r in folded + flagged if not r.get("con
 check("(5) an unplaced row keeps its place with a null control number, and is listed with its reason",
       unplaced == nulls and all(u.get("reason") for u in doc.get("unplaced") or []), (sorted(unplaced), sorted(nulls)))
 check("(5) the source CSV is named with its sha256", len((doc.get("_source") or {}).get("sha256") or "") == 64)
+
+# (7) a refresh follows the re-mints
+era = [{"OLD M1": "NEW M1"}, {"NEW M1": "NEW M2"}]
+fx = {"colleges": ["A College", "B College"], "generated_at": "today", "members": {
+    "NEW M2": [{"c": 0, "n": "MATH  10", "t": "Follows", "cn": "CCC1"}], "MATH 150": [{"c": 0, "n": "MATH 20", "t": "Landed", "cn": "CCC2"}],
+    "KEEP M1": [{"c": 1, "n": "ART 1", "t": "Moved", "cn": "CCC3"}, {"c": 0, "n": "ART 2", "t": "Held", "cn": "CCC4"}]}}
+
+
+def fold_row(course, mid, cn, **more):
+    return dict({"control_number": cn, "college": "A College", "course": course, "title": course, "from_mid": mid,
+                 "target": "MATH 150", "target_system": "C-ID", "target_title": "T"}, **more)
+
+
+mini = {"_source": {}, "_rekeyed_through": ["m0"], "counts": {"with_support_never_folded": 0, "unplaced": 0, "skipped": 0},
+        "unplaced": [], "folded": [fold_row("MATH 010", "OLD M1", "CCC1"), fold_row("MATH 20", "GONE M1", "CCC2"),
+                                   fold_row("ART 1", "KEEP M1", "CCC3"), fold_row("ART 9", "KEEP M1", None)],
+        "flagged_for_review": [fold_row("ART 2", "KEEP M1", "CCC4", person_flags="Honors variant")]}
+real = B.load_js, B.load_maps, B.load_index
+B.load_js, B.load_maps, B.load_index = lambda path: fx, lambda paths: era[:len(paths)], lambda root: {"NEW M2": "Follows"}
+once = B.refresh(mini, chain=["m0", "m1", "m2"])
+twice = B.refresh(once, chain=["m0", "m1", "m2"])
+B.load_js, B.load_maps, B.load_index = real
+check("(7) ⭐ a course follows its M-ID through each re-mint in turn, and its emptied M-ID carries the new number",
+      [(r["course"], r["from_mid"]) for r in once["folded"]] == [("MATH 010", "NEW M2")]
+      and [x["mid"] for x in once["emptied_mids"]] == ["NEW M2"] and once["_rekeyed_through"] == ["m0", "m1", "m2"], once)
+check("(7) ⭐ a course the re-mints put in its C-ID group has landed", [r["course"] for r in once["landed"]] == ["MATH 20"])
+check("(7) ⭐ a course the members file does not list there is left out, with where its control number is",
+      [r["why"] for r in once["left_out"]] == ["the members file has it at B College ART 1, in KEEP M1",
+                                               "not in the members file"], once["left_out"])
+check("(7) a held course stays held with its flag", [r["person_flags"] for r in once["flagged_for_review"]] == ["Honors variant"])
+check("(7) a second refresh changes nothing, and the first left its input alone", twice == once and len(mini["folded"]) == 4)
+now = load_js(os.path.join(ROOT, "unified_courses_members.js"))["members"]
+lost = sorted({r["from_mid"] for r in folded + flagged} - set(now))
+check("(7) ⭐ the committed file is refreshed: every M-ID it names is in the members file (after a re-mint, run "
+      "python3 kb/_build_cid_pattern_folds.py --refresh)", not lost, lost[:5])
 
 print("%d failed" % len(FAILS) if FAILS else "all passed")
 sys.exit(1 if FAILS else 0)
