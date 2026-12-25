@@ -633,7 +633,10 @@ def _():
     full = json.load(open(PERALTA_INDEX))
     unread = reader.shared_code_unread(full, PERALTA_SLUGS)
     read_pairs = {(c["row_college"], c["code"]) for c in reader.wanted_courses(full, PERALTA_SLUGS)}
-    assert len(unread) == 21 and not {(u["college"], u["code"]) for u in unread} & read_pairs, len(unread)
+    # The list follows the colleges' filed records: 21 at S703, and it grows when a new record names a code the index
+    # holds only under another college (22 since Merritt's 33054 Psychology A.A.-T, #5456, 2026-12-25, which turned
+    # main red on the fixed count). The floor is S703's count; the rule is that none of them is read.
+    assert len(unread) >= 21 and not {(u["college"], u["code"]) for u in unread} & read_pairs, len(unread)
     assert {u["college"] for u in unread} == set(PERALTA_SLUGS)
 
 
