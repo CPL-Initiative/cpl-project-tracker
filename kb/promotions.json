@@ -1,5 +1,5 @@
 {
- "_about": "Split manifest: minted titles whose other members carry an official C-ID/CCN. Remnant stays minted (above); these promote in step 1b. A target that rested on a claim since held (kb/reference/cid_claim_holds.json) moves to the record's set_aside, with the reason.",
+ "_about": "Split manifest: minted titles whose other members carry an official C-ID/CCN. Remnant stays minted (above); these promote in step 1b. A target that rested on a claim since held (kb/reference/cid_claim_holds.json) moves to the record's set_aside, with the reason. So does a target that carried a group of same-titled courses its C-ID does not describe (kb/reference/cid_group_followers_read.json).",
  "count": 1986,
  "promotions": {
   "ADDS M1010": {
@@ -3226,15 +3226,21 @@
   },
   "AVIA M1049": {
    "minted_remnant_members": 3,
-   "official_targets": {
-    "C-ID:GEOG 130": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:GEOG 130",
+     "now": null,
      "members": 2,
      "colleges": [
       "Columbia College",
       "Shasta College"
-     ]
+     ],
+     "why": "Introduction to Weather and Climate is an earth science course; these two are weather courses for pilots in aviation programs.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "BIOL M1021": {
    "minted_remnant_members": 5,
@@ -10487,14 +10493,20 @@
   },
   "ENGL M1039": {
    "minted_remnant_members": 7,
-   "official_targets": {
-    "C-ID:ENGL 100": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:ENGL 100",
+     "now": null,
      "members": 1,
      "colleges": [
       "American River College"
-     ]
+     ],
+     "why": "College Composition is the first composition course; two of these are advanced writing courses for English learners and one is for English majors, and four of five colleges hold both.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "ENGL M1062": {
    "minted_remnant_members": 3,
@@ -23665,8 +23677,11 @@
   },
   "MUSI M1482": {
    "minted_remnant_members": 11,
-   "official_targets": {
-    "C-ID:MUS 100": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:MUS 100",
+     "now": null,
      "members": 7,
      "colleges": [
       "American River College",
@@ -23676,9 +23691,12 @@
       "Cosumnes River College",
       "Solano Community College",
       "Southwestern College"
-     ]
+     ],
+     "why": "Music Appreciation is a listening survey; these three teach the fundamentals of music theory, notation and performance.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "MUSI M1485": {
    "minted_remnant_members": 29,
