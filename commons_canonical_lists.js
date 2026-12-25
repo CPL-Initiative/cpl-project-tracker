@@ -2958,7 +2958,7 @@
       var by = {}, saved = got[2];
       got[0].forEach(function (x) { if (String(x.value || "") !== "") by[x.course_id] = holdNote(x.value); });
       Object.keys(got[1].disciplines || {}).sort().forEach(function (n) { var c = got[1].disciplines[n].canonical_subj4; st.names[n] = (c ? c + " " : "") + n; });
-      if (saved) { st.items = st.items.map(function (x) { return K.less(x, saved.full, saved.part); }).filter(Boolean).sort(K.order); roundRows(st, Object.keys(saved.full), false); }
+      if (saved) { st.live = saved.live; st.items = st.items.map(function (x) { return K.less(x, saved.full, saved.part); }).filter(Boolean).sort(K.order); roundRows(st, Object.keys(saved.full), false); }
       else if (K.start) r.offline = true;
       st.items = st.items.filter(function (x) { x.held = by[K.hold + x.key] || ""; if (x.held) st.held.push(x); return !x.held; });
       st.end = Math.min(10, st.items.length); st.loading = false;
@@ -3011,16 +3011,18 @@
         }
         var clear = x.held && !sub ? [{ course_id: st.K.hold + x.key, field: "list_hold", value: "", stamp: got.rows[0].stamp }] : [];
         return saver()[got.how](got.how === "put" ? got.rows.concat(clear) : got.rows).then(function (res) {
-          if (!res.ok && !(got.how === "add" && res.saved)) { st.msg = refusalText(res); return; }
+          var adds = got.how !== "put";
+          if (!res.ok && !(adds && res.saved)) { st.msg = refusalText(res); return; }
           /* A save that stopped part way leaves the item in hand, so its hold stays too (COBIx on #5483). */
-          var freed = clear.length > 0 && !(got.how === "add" && res.refused), again = got.again || [], landed = (got.how === "add" ? res.rows : got.rows).map(function (w) {
-            var r = (res.rows || []).filter(function (y) { return y.course_id === w.course_id && y.field === w.field; })[0];
-            return { course_id: w.course_id, field: w.field, at: r && r.reviewed_at };
+          var freed = clear.length > 0 && !(adds && res.refused), again = got.again || [], landed = (adds ? res.rows : got.rows).map(function (w) {
+            function same(y) { return y.course_id === w.course_id && y.field === w.field; }
+            var r = (res.rows || []).filter(same)[0], sent = got.rows.filter(same)[0];
+            return Object.assign({ course_id: w.course_id, field: w.field, at: r && r.reviewed_at }, sent && sent.was != null ? { value: sent.was } : {});   /* a replaced row gets its earlier value back on Undo */
           }), L = rest(sub ? [] : landed);
           res.kept = (res.kept || 0) + (got.kept || 0);
           roundOn(st, "save", K.after(it, ans, res, roundName(st)), { x: x, note: freed ? x.held : "", off: roundRows(st, L.gone, false), again: again,
             take: landed.filter(function (w) { return !again.some(function (g) { return g.course_id === w.course_id && g.field === w.field; }); }) }, L.item, !!sub || res.refused > 0);
-          if (got.how === "add" && freed) return saver().put(clear);
+          if (adds && freed) return saver().put(clear);
         });
       });
     });
@@ -3047,7 +3049,7 @@
     return roundSend(st, function () {
       return saver().take(e.take).then(function (res) {
         if (!res.ok || !res.taken) { st.msg = res.ok ? refusalText({ reason: "nothing_of_yours" }) : refusalText(res); return; }
-        back(res.taken < e.take.length ? "Undone for " + fmt(res.taken) + " of " + fmt(e.take.length) + ". The others changed since, so they stay." : "Undone. Your save was taken back.");
+        back(res.taken < e.take.length ? "Undone for " + fmt(res.taken) + " of " + fmt(e.take.length) + ". Someone changed the save since, so the others stay." : "Undone. Your save was taken back.");
         roundRows(st, e.off || [], true);
         if (e.kind === "hold") e.x.held = e.note;
         /* What the save replaced goes back only when the whole save came back: a part someone changed since is theirs (COBIx on #5483). */
@@ -3057,6 +3059,20 @@
     });
   }
   function roundAgain(list) { var st = state.round; st.items = list; st.i = st.from = 0; st.end = Math.min(10, list.length); st.log = []; st.msg = ""; repaint("#ccol-round"); }
+  /* A round that can look an item up shows the ones that fit in place of its list. Going back reads the list and its saves afresh. */
+  function roundFind(st, text) {
+    var got = String(text || "").trim() ? state.jobRead[st.job].find(text, st.live) : [];
+    st.sought = String(text || "").trim();
+    if (!got.length) { st.msg = st.sought ? "No local code on file starts with " + st.sought + "." : ""; repaint("#ccol-find"); return; }
+    st.found = st.sought; roundAgain(got);
+  }
+  function findForm(st) {
+    var box = el("input", { type: "text", id: "ccol-find", value: st.sought || "", autocomplete: "off" }), go = el("button", { type: "submit", class: "ccol-word", text: "Find" });
+    var f = el("form", { class: "ccol-ai-acts ccol-find" }, [el("label", { for: "ccol-find", text: st.K.find }), box, go,
+      st.found ? wordBtn("Back to the list", function () { state.round = null; repaint("#ccol-round"); }, { id: "ccol-find-back" }) : null]);
+    f.addEventListener("submit", function (ev) { ev.preventDefault(); if (!st.busy) roundFind(st, box.value); });
+    return f;
+  }
   /* The next job that needs a person, in the Priority List's order; after the last one, the first. */
   function nextJob(it) {
     var L = ((PRIO.data || {}).items || []).filter(function (x) { return x.list === "sam" && jobTable().address(x.id); }), at = L.map(function (x) { return x.id; }).indexOf(it.id), n = L[at + 1] || L[0];
@@ -3132,6 +3148,7 @@
       return b;
     }
     var undo = st.log.length ? press("Undo", "u", roundUndo) : null;
+    if (K.find && state.jobRead[it.id].find) box.appendChild(findForm(st));
     say(st.msg);
     if (!x) {
       var did = st.log.filter(function (e) { return e.was.i >= st.from; }), n = function (kind) { return fmt(did.filter(function (e) { return e.kind === kind; }).length); };
@@ -3141,7 +3158,7 @@
         !left && st.skipped.length ? press("Go through the skipped (" + fmt(st.skipped.length) + ")", "", function () { var L = st.skipped; st.skipped = []; roundAgain(L); }) : null,
         !left && st.held.length ? press("Go through those on hold (" + fmt(st.held.length) + ")", "", function () { var L = st.held; st.held = []; roundAgain(L); }) : null, undo]));
     } else {
-      box.appendChild(el("p", { class: "ccol-src", text: "Item " + fmt(st.i - st.from + 1) + " of " + fmt(st.end - st.from) + " in this batch. " + fmt(left) + (left === 1 ? " " + K.noun + " waits." : " " + K.noun + "s wait.") + (st.held.length ? " " + fmt(st.held.length) + " on hold." : "") }));
+      box.appendChild(el("p", { class: "ccol-src", text: "Item " + fmt(st.i - st.from + 1) + " of " + fmt(st.end - st.from) + (st.found ? " for " + st.found + "." : " in this batch. " + fmt(left) + (left === 1 ? " " + K.noun + " waits." : " " + K.noun + "s wait.")) + (st.held.length ? " " + fmt(st.held.length) + " on hold." : "") }));
       var titles = {}, titleOf = function (id) { return titles[id] || ""; };
       bagFor(state.tab).rows.forEach(function (r) { titles[r.code] = r.title; titleOf.known = true; });
       box.appendChild(el("div", { class: "ccol-ai-name", text: x.key === x.title ? x.title : x.key + " " + (x.title || titleOf(x.key)) }));

@@ -129,10 +129,57 @@
     });
   }
 
+  /* swap(rows): each { course_id, field, value, at } has its value replaced only while it is still the row the page read: at is that
+     row's reviewed_at. A row someone changed since stays theirs, and is counted as kept. */
+  function swap(rows) {
+    rows = keyed(rows).filter(function (r) { return r.at; });
+    if (!rows.length) return Promise.resolve(refusal("empty"));
+    return reviewer().then(function (s) {
+      if (!s) return notSignedIn();
+      var now = new Date().toISOString(), sets = {}, batches = [];
+      rows.forEach(function (r) {
+        var v = r.value != null && typeof r.value === "object" ? JSON.stringify(r.value) : r.value, id = JSON.stringify([String(r.field), String(r.at), v]);
+        (sets[id] = sets[id] || { field: String(r.field), at: String(r.at), value: v, ids: [] }).ids.push(String(r.course_id));
+      });
+      Object.keys(sets).forEach(function (id) { chunks(sets[id].ids).forEach(function (ids) { ids.of = sets[id]; batches.push(ids); }); });
+      return sendBatches(batches, function (ids) {
+        return fetch(REST + "/kb_curation?course_id=in.(" + idList(ids) + ")&field=eq." + encodeURIComponent(ids.of.field) + "&reviewed_at=eq." + encodeURIComponent(ids.of.at) + "&select=" + KB_SELECT,
+          { method: "PATCH", headers: headers({ "Content-Type": "application/json", Prefer: "return=representation" }), body: JSON.stringify({ value: ids.of.value, reviewer_email: s.email, reviewed_at: now }) });
+      }, true);
+    });
+  }
+  /* fill(rows): a row with at is swapped, any other is added. Neither writes over a row the page did not read. */
+  function fill(rows) {
+    rows = keyed(rows);
+    var old = rows.filter(function (r) { return r.at; }), fresh = rows.filter(function (r) { return !r.at; });
+    if (!old.length) return add(fresh);
+    return (fresh.length ? add(fresh) : Promise.resolve({ ok: true, rows: [] })).then(function (a) {
+      if (!a.ok && !a.saved) return a;
+      return swap(old).then(function (b) {
+        function sum(k) { return (a[k] || 0) + (b[k] || 0); }
+        return { ok: a.ok && b.ok, reason: a.reason || b.reason, saved: sum("saved"), kept: sum("kept"), refused: sum("refused"), rows: (a.rows || []).concat(b.rows || []), status: b.status };
+      });
+    });
+  }
+
   /* take(keys): take back the signed-in reviewer's own saves, each { course_id, field }. Grouped by field so one
      DELETE carries up to 200 keys. A key with no row of the reviewer's comes back uncounted, never as an error. */
   function take(keys) {
     keys = keyed(keys);
+    /* A key with a value is a row the save replaced: it gets that value again. Its rows go back only when every row the save added came back. */
+    var back = keys.filter(function (k) { return k.value !== undefined; }), gone = keys.filter(function (k) { return k.value === undefined; });
+    if (!back.length) return drop(gone);
+    return (gone.length ? drop(gone) : Promise.resolve({ ok: true, taken: 0, status: 0 })).then(function (res) {
+      if (!res.ok || res.taken < gone.length) return res;
+      return swap(back).then(function (b) {
+        res.taken += b.saved || 0; res.ok = b.ok && res.taken > 0;
+        if (!res.ok) res.reason = b.reason || "nothing_of_yours";
+        return res;
+      });
+    });
+  }
+  function idList(ids) { return encodeURIComponent(ids.map(function (id) { return '"' + id.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"'; }).join(",")); }
+  function drop(keys) {
     if (!keys.length) return Promise.resolve(refusal("empty"));
     return reviewer().then(function (s) {
       if (!s) return notSignedIn();
@@ -148,8 +195,7 @@
       var res = { ok: true, taken: 0, status: 0 };
       return batches.reduce(function (p, b) {
         return p.then(function () {
-          var inList = b.ids.map(function (id) { return '"' + id.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"'; }).join(",");
-          return fetch(REST + "/kb_curation?course_id=in.(" + encodeURIComponent(inList) + ")&field=eq." + encodeURIComponent(b.field)
+          return fetch(REST + "/kb_curation?course_id=in.(" + idList(b.ids) + ")&field=eq." + encodeURIComponent(b.field)
             + "&reviewer_email=eq." + encodeURIComponent(s.email) + (b.at ? "&reviewed_at=eq." + encodeURIComponent(b.at) : "") + "&select=course_id,field",
             { method: "DELETE", headers: headers({ Prefer: "return=representation" }) })
             .then(function (r) {
@@ -256,7 +302,7 @@
   }
 
   window.CPL_COMMONS_SAVE = {
-    put: put, add: add, take: take, decide: decide, rpc: rpc,
+    put: put, add: add, swap: swap, fill: fill, take: take, decide: decide, rpc: rpc,
     settled: settled, rank: rank, standing: standing,
     adapter: adapter, holdRow: holdRow,
     BATCH: BATCH, SIGN_IN_TEXT: SIGN_IN_TEXT, HOLD_FIELD: "list_hold", DECISION_TABLES: DECISION_TABLES
