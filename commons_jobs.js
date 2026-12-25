@@ -475,11 +475,11 @@
       return { keys: open.map(function (x) { return x.key; }), words: "the common courses whose common subject is in doubt", round: open };
     } },
     foldlook: { list: "courses", files: [FOLDS, RULINGS.foldlook.file], pick: function (F, D) {
-      var open = foldlookItems(F[FOLDS], D);
+      var open = foldlookItems(F[FOLDS], D || filedRulings(RULINGS.foldlook, F));
       return { keys: open.map(function (x) { return x.key; }), words: "the common courses the flagged local courses came from", round: open };
     } },
     foldretire: { list: "courses", files: [FOLDS, RULINGS.foldretire.file], pick: function (F, D) {
-      var open = foldretireItems(F[FOLDS], D);
+      var open = foldretireItems(F[FOLDS], D || filedRulings(RULINGS.foldretire, F));
       return { keys: open.map(function (x) { return x.key; }), words: "the M-IDs with no local course left", round: open };
     } },
     foldstale: { list: "courses" },
