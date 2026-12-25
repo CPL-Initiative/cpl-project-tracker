@@ -1,6 +1,6 @@
--- PROJECT: Work Plan (hvuwhnbuahrtptokpqfh). HELD: not named in .apply. It applies with build
--- phase 3 of docs/noncredit_cip_category_scope.md (the picker), the table's first writer, so
--- the table never sits live with no surface. S603 SkyMaffei, 2026-11-07.
+-- PROJECT: Work Plan (hvuwhnbuahrtptokpqfh). It applies with build phase 3 of
+-- docs/noncredit_cip_category_scope.md (the picker, nc_cip_picker.js), the table's first writer, so
+-- the table never sits live with no surface. S603 SkyMaffei, 2026-11-07; applied by Sky 876's PR.
 --
 -- Where a confirmed noncredit CIP category is saved (Sam, Open Asks Sheet 169 card 2, 20:57Z:
 -- "table"). A browser's localStorage cannot hold a funding-relevant determination: it names
@@ -25,7 +25,9 @@
 --   * Populations (substantial_disabilities, older_adults) are categories here like any other;
 --     the scope's rule that they are never inferred is the picker's, since only a person writes.
 --   * secondary_cip only on Short-Term Vocational, where the category requires one.
--- Rollback: 2026-11-07_nc_cip_category_decisions_rollback.sql.
+-- Rollback: 2026-12-25_nc_cip_category_decisions_rollback.sql.
+
+-- The ten category ids are kb/noncredit_cip_categories.json's; tests/nc_cip_category_sql_proof.py holds the two together.
 
 create table if not exists public.nc_cip_category_decisions (
   program_key    text primary key,
@@ -33,7 +35,7 @@ create table if not exists public.nc_cip_category_decisions (
   program_title  text,
   category       text not null check (category in (
                    'short_term_vocational', 'workforce_preparation', 'esl',
-                   'elementary_secondary_basic_skills', 'immigrant_education',
+                   'basic_skills', 'immigrant_education',
                    'health_and_safety', 'parenting', 'home_economics',
                    'substantial_disabilities', 'older_adults')),
   primary_cip    text not null check (primary_cip ~ '^[0-9]{2}\.[0-9]{4}$'),

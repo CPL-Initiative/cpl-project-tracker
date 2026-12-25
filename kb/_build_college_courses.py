@@ -47,6 +47,7 @@ from _text_repair import fix_moji  # one repair for both COCI loaders; see kb/_t
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 XLSX = os.path.join(ROOT, "kb", "reference", "coci_course_list.xlsx")
+HOLDS = os.path.join(ROOT, "kb", "reference", "cid_claim_holds.json")
 OUT = os.path.join(ROOT, "kb", "college_courses_payload.json")
 
 _WS = re.compile(r"\s+")
@@ -61,7 +62,20 @@ def clean(v) -> str:
     return "" if s.lower() in ("none", "nan", "n/a", "na") else _WS.sub(" ", s)
 
 
+def held_claims(path: str = HOLDS) -> dict:
+    """The COCI C-ID claims set aside (Sam, 2026-11-06), by control number. The dashboard export and the statewide
+    adoption table already read this file; without it here, each nightly load put a held claim back in front of Sierra."""
+    with open(path, encoding="utf-8") as fh:
+        return {h["control_number"]: h["claimed_cid"] for h in json.load(fh)["holds"]}
+
+
+def cid_of(cid: str, control: str, held: dict) -> str:
+    """A course's C-ID, blank when that very claim is held. A college that corrects COCI to another C-ID is read again."""
+    return "" if cid and held.get(control) == cid else cid
+
+
 def build() -> tuple[list, dict]:
+    held = held_claims()
     wb = openpyxl.load_workbook(XLSX, read_only=True)
     ws = wb.active
     hdr = [c.value for c in next(ws.iter_rows(min_row=1, max_row=1))]
@@ -101,6 +115,10 @@ def build() -> tuple[list, dict]:
         except ValueError:
             units_f = None
         top_raw = clean(r[ix["TopCode"]])
+        control = clean(r[ix["CourseControlNumber"]])
+        claimed = clean(r[ix["CIDNumber"]])
+        cid = cid_of(claimed, control, held)
+        stats["held_cid_claims_blanked"] += int(cid != claimed)
         rows.append({
             "college": college,
             "subject": subject,
@@ -112,8 +130,8 @@ def build() -> tuple[list, dict]:
             # corroborating check can compare codes without string surgery.
             "top_code": top_raw.split(":", 1)[0].strip() if top_raw else "",
             "top_title": top_raw.split(":", 1)[1].strip() if ":" in top_raw else "",
-            "cid": clean(r[ix["CIDNumber"]]),
-            "control_number": clean(r[ix["CourseControlNumber"]]),
+            "cid": cid,
+            "control_number": control,
         })
     stats["rows"] = len(rows)
     stats["colleges"] = len({r["college"] for r in rows})

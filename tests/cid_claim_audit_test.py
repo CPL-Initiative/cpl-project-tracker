@@ -7,6 +7,7 @@ makes a finding, and a description that matches the group clears a member whose 
 differs. Run from the repo root: python3 tests/cid_claim_audit_test.py
 """
 import importlib.util
+import inspect
 import os
 import sys
 
@@ -38,6 +39,12 @@ group = [
 desc = {"C1": HIST, "C2": HIST + " and Africa", "C3": HIST + " and the Americas", "C4": HEALTH, "C5": HIST + " in art"}
 out = {x["n"]: sig for x, sig in A.group_findings("HIST 150", group, set(), desc)}
 
+# Sierra's per-college course catalog honors the claims set aside. The hold reached the dashboard and the peer table, while
+# the nightly catalog load read COCI's raw C-ID and put HES 1 Health Science back under HIST 150 (found 2026-12-25).
+sys.path.insert(0, os.path.join(ROOT, "kb"))
+import _build_college_courses as B  # noqa: E402
+held, BUILD = B.held_claims(), inspect.getsource(B.build)
+
 CHECKS = [
     ("a course whose description shares nothing with the group is found", "HES 1" in out),
     ("its signals name the description, not the subject letters", "HES 1" in out and any("description" in s for s in out["HES 1"])
@@ -45,6 +52,11 @@ CHECKS = [
     ("a different subject and TOP never outweigh a matching description", "HUM 7" not in out),
     ("with no description, subject and TOP together stand in", "XYZ 2" in out),
     ("with no description, one corroborator alone finds nothing", "HIST 8" not in out),
+    ("the catalog build blanks every held claim, HES 1 on HIST 150 among them",
+     held.get("CCC000520534") == "HIST 150" and all(B.cid_of(c, k, held) == "" for k, c in held.items())),
+    ("another course keeps that C-ID, and a corrected C-ID is read again",
+     B.cid_of("HIST 150", "CCC000000001", held) == "HIST 150" and B.cid_of("PHS 100", "CCC000520534", held) == "PHS 100"),
+    ("the catalog build takes each C-ID through the hold", "cid_of(claimed, control, held)" in BUILD and '"cid": cid,' in BUILD),
     ("an ASCCC approval clears the claim", "HES 1" not in {x["n"] for x, _ in A.group_findings("HIST 150", group, {("C4", "HIST 150")}, desc)}),
 ]
 for name, ok in CHECKS:
