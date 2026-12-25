@@ -25,11 +25,11 @@ Sky 877 is still working. These are the short notes Rule 9a asks for; the closin
 - **#5421, Sky 876's handoff: merged 02:15Z.** Its lanes are on `main`, so Rule 9's count restarts from `docs/session_877_handoff.md`.
 - **#5431, the ten course claims: merged 02:28Z Dec 25.** Read the eleven courses back after the daily build (item 4 below).
 - **#5432, one note each for the side menu and the partner exchange: merged 02:33Z.**
-- **The second batch of course claims** is on `claude/cid-claims-second`, commit `2f9d79f4` (open its draft pull request if none is there): 34 courses
-  to the C-ID the ASCCC approves, 23 read and left with the reason, and five groups in `kb/promotions.json` whose evidence rested on a wrong claim.
-  Low-risk. Before it is marked ready: `bash scripts/check_generated.sh` and every test that names `promotions.json`, `cid_claim_holds`,
-  `coci_articulations` or `cid_articulation_joins`. Undo: revert, or the rollback on `kb/cid_claim_holds_out/applied_2026-12-25T02-32-20Z.json`.
-- **#5433, the My CPL Stories tab shows only to the MAP team (draft, a migration, so COBIx reviews it):** once `test` is green on `3cdd547b`, mark
+- **#5435, the second batch of course claims (draft):** 34 courses to the C-ID the ASCCC approves, 23 read and left with the reason, and six groups in
+  `kb/promotions.json` whose evidence rested on a wrong claim or a misspelled C-ID. Low-risk. Before it is marked ready: `bash
+  scripts/check_generated.sh` and every test that names `promotions.json`, `cid_claim_holds`, `coci_articulations` or `cid_articulation_joins`.
+  Undo: revert, or the rollback on `kb/cid_claim_holds_out/applied_2026-12-25T02-32-20Z.json`.
+- **#5433, the My CPL Stories tab shows only to the MAP team (draft; COBIx: No blockers on `3cdd547b`):** once `test` is green, mark
   it ready and post *Ready for COBIx review on <head SHA>*. Its merge applies one new `cobi_nav` row. Read the row back
   (`kind='tab' and key='cpl-stories'`, audience `signed_in`), then change Next 1 of `docs/reference/lanes/admin-tab-side-menu.md`.
 - **This file is #5430 (draft).** Merge `main` in, then `python3 kb/_build_docs_index.py`, before it is marked ready.
@@ -69,9 +69,8 @@ Asked of Sam: 115 to 119. The rest wait their turn, five at a time. Answers go i
    (ADDS M1010; it had left the member export), and the apply script now counts approvals, so Mt. San Antonio keeps AJ 110. **After the merge and
    a daily build, read back** all eleven courses in `unified_courses_members.js`. Reedley's JOURN 19V was already in WEXP M1001: look for a double
    row there. Then change Next 2 of `docs/reference/lanes/local-course-cr-alignment.md` (after #5421).
-   **The second batch** (above) is written: the homes and reasons are in `cid_claim_holds.json` itself. The memory row
-   `f-72-courses-sit-under-claim-not-approval-s877-2026-12-25` says 72 courses; it is 62 (76 rows), 5 held in #5431, 34 now, 23 left. **Correct the
-   row, and tell Sam.** After its merge and a daily build, read back: the 34 in their homes, AG-PS 128 L and AG-PS 104 gone, and twelve *Creative
+   **The second batch** (above) is written: the homes and reasons are in `cid_claim_holds.json` itself. The count is 62
+   courses in 76 rows: 5 held in #5431, 34 now, 23 left (the memory row is corrected, and Sam told). After its merge and a daily build, read back: the 34 in their homes, AG-PS 128 L and AG-PS 104 gone, and twelve *Creative
    Writing II* courses back in ENGL M1189.
    **Also found, one course shown as two cards:** AG-PS 128 L (7) is AG-PS 128 128 L (49) and AG-PS 104 (2) is AG-PS 104 104 (17), the state list's
    spelling · nine cards whose key is two C-IDs in one cell (*MATH 210, MATH 900 S*; 30 courses) · PHS 100 to 103 (63 courses) beside PH 100 to 103.
