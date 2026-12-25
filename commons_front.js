@@ -1988,7 +1988,6 @@
       counted: "kb/exhibits_review.json's held titles, less each one saved since (read live, Range-paged)",
       first: L && L.first ? "“" + L.first + "”." : "The first title on the view.", rule: "The unified title for each held exhibit title.",
       holds: "A title in conflict with the reference waits in its own list." });
-    /* Counted by the Priority List build alone: the page would load four files for one number. */
     var LC = M.codes;
     if (LC && LC.n > 0) add({ key: "codes", pillar: "Curate", n: LC.n, to: "#commons/lists/subjects/job/codes", frees: LC.courses,
       metric: plural(LC.n, "local code", "local codes") + " at " + plural(LC.pairs, "college listing", "college listings") + "; an answer gives " + plural(LC.courses, "credit course", "credit courses") + " a common subject"
@@ -3809,6 +3808,15 @@
     var r = readJson(NOSUBJ.rulings).then(null, function () { return null; });
     var w = readJson(NOSUBJ.worklist).then(null, function () { return null; });
     return Promise.all([r, w]).then(function (x) { NOSUBJ.data = x[0] ? nosubjOf(x[0], x[1]) : null; return NOSUBJ.data; });
+  }
+  /* The subject-code job is counted by its round's own reader (commons_jobs.js), so this list and College Collections number the jobs alike. */
+  function codesLoad() {
+    var J = window.CPL_COMMONS_JOBS, files = J && J.rounds.codes ? J.JOBS.codes.files : [];
+    if (!files.length) return Promise.resolve(null);
+    return Promise.all(files.map(function (f) { return readJson(f); })).then(function (x) {
+      var F = {}; files.forEach(function (f, i) { F[f] = x[i]; });
+      return J.rounds.codes.figures(F);
+    }, function () { return null; });
   }
   /* The worklist titles whose subject is now on file: a non-empty subj_override saved after the worklist was built. */
   function nosubjLive(D) {
@@ -5681,7 +5689,7 @@
     /* The curation series and the spend are their own reads too: either missing reads TBA where it is used. */
     var history = readJson(FILES.history).then(null, function () { return null; });
     var spend = readJson(FILES.spend).then(null, function () { return null; });
-    var nosubjRead = nosubjLoad();   /* Sam's subject rulings on no-subject credentials and the worklist they rule on */
+    var codesRead = codesLoad(), nosubjRead = nosubjLoad();   /* Sam's subject rulings on no-subject credentials and the worklist they rule on */
     var doubt = readJson(FILES.doubt).then(null, function () { return null; });
     var integ = readJson(FILES.integ).then(null, function () { return null; });
     var bots = readJson(FILES.bots).then(null, function () { return null; });   /* the Priority List's area bots; none read, the COBI chat line */
@@ -5719,6 +5727,7 @@
       M.goals = r[13] && r[13].cards ? r[13] : null;
       M.cdcWritten = r[1] && r[1].written_at || null;   /* the Collect bar's "as of" */
       /* The nosubj job reads Sam's rulings from the first draw the build makes, then the live loads on top. */
+      codesRead.then(function (n) { if (n) { M.codes = n; redrawJobs(M); } });
       nosubjRead.then(function (D) {
         if (!D) return null;
         M.nosubj = D; redrawJobs(M);
