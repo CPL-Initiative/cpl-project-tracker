@@ -412,7 +412,7 @@
   function foldretireSaid(item, ans) { return ans.ruling + " " + item.key; }
   function foldretireLacks(item, ans) { return ans.ruling === "keep" && !String(ans.words || "").trim() ? "Say why it stays." : ""; }
   function foldretireLine(item, name, titleOf) {
-    return "Every course it held now sits in a C-ID group." + (titleOf.known && titleOf(item.key) ? " The list shows a local course under it again, so look before you retire it." : "");
+    return "Every course it held now sits in a C-ID group." + (titleOf.known && titleOf(item.key) ? " The list still shows them here until the number retires." : "");
   }
   function foldretireFacts(item) {
     var L = item.moved;
