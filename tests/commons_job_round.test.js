@@ -10,6 +10,7 @@
 //   (F) a refused save, and a live read that fails, save nothing, say so and stay on the course;
 //   (B) the batch ends at ten, then the skipped, those on hold and the next job are one press away; a hold survives a reload;
 //   (K) the keys work on the round and never while typing;
+//   (Y) a reason typed in the form is saved with the answer;
 //   (W) no internal name reaches the page.
 //   Run: node tests/commons_job_round.test.js
 "use strict";
@@ -175,6 +176,14 @@ function mount(opt) {
   down2(q.$("#ccol-round"), "c"); await settle(); q.$("#ccol-round-why").focus(); down2(q.$("#ccol-round-why"), "a"); await settle();
   check("(K) ⭐ a letter typed in a box never saves", q.writes().length === 0 && !!q.$("#ccol-round-why"));
 
+  /* (Y) The reason a person types repaints nothing, so the press has to read the form again (S879: it saved an empty reason). */
+  const y = mount({}); await y.open();
+  await y.press(y.key("c")); await y.pick("#ccol-round-to", "Chemistry");
+  y.$("#ccol-round-why").value = "Its outline is a lab course"; y.$("#ccol-round-why").dispatchEvent(new y.w.Event("input", { bubbles: true })); await settle();
+  await y.press(y.$(".ccol-round-form .ccol-next"));
+  const typed = y.writes()[0] && JSON.parse(y.writes()[0].body[0].value);
+  check("(Y) ⭐ a typed reason is saved with the answer", !!typed && typed.ruling === "move" && typed.to === "Chemistry" && typed.words === "Its outline is a lab course", JSON.stringify(typed));
+
   /* (C) confirm: one common subject at a time. A trailing w waits on a statewide filing and stays out. */
   const by = (rows) => ({ "kb/status/commons.json": { rows: [{ key: "course", facts: { to_confirm: { batch1_ids: ["BIOL M1001"], by_discipline: rows } } }] } });
   const SUBJ = [{ code: "CHEM", discipline: "Chemistry", cards: 2, courses: "CHEM M1001:55;CHEM M1002:65" }, { code: "PHYS", discipline: "Physics", cards: 1, courses: "PHYS M1001:90" }, { code: "BIOL", discipline: "Biology", cards: 4, batch1: 1, courses: "BIOL M1001:70;BIOL M1003:20w;BIOL M1002:40;BIOL M1004:72" }];
@@ -212,6 +221,10 @@ function mount(opt) {
   const big = Array.from({ length: 201 }, (_, n) => "PHYS M" + (2000 + n) + ":60").join(";");
   p = CF({ files: by([{ code: "PHYS", discipline: "Physics", courses: big }]), refuse: (b) => b.length === 1 }); await p.open(); await p.press(p.key("a"));
   check("(C) ⭐ a save that stops part way says how many are left and stays on the subject", /^Confirmed PHYS Physics for 200 courses\..*The save stopped part way, so 1 course was not saved\./.test(p.said()) && p.item() === "PHYS Physics" && /1 course waits for a confirm\./.test(p.all()), p.said());
+  const heldPhys = { course_id: "_CCR_LIST::confirm::PHYS", field: "list_hold", value: JSON.stringify({ note: "ask first" }), reviewed_at: "2026-12-24T00:00:00Z" };
+  p = CF({ live: [heldPhys], files: by([{ code: "PHYS", discipline: "Physics", courses: big }]), refuse: (b) => b.length === 1 && b[0].field !== "list_hold" }); await p.open();
+  await p.press(p.btn("Go through those on hold")); await p.press(p.key("a"));
+  check("(C) ⭐ a save that stops part way leaves the subject's hold in place, on the page and in the table", /On hold: ask first\./.test(p.all()) && p.live.some((r) => r.field === "list_hold" && /ask first/.test(r.value)), p.all().slice(0, 260));
 
   p = CF({ files: by([{ code: "PHYS", discipline: "Physics", courses: "PHYS M1001:90;PHYS M1999:50" }]) }); await p.open();
   const line = (n, known) => p.w.CPL_COMMONS_JOBS.rounds.confirm.line({ open: Array.from({ length: n }, (_, i) => ({ id: "C" + i, conf: 50 })) }, null, Object.assign((id) => (id === "C0" && known ? "" : known ? "T" : ""), { known }));
@@ -241,6 +254,11 @@ function mount(opt) {
   check("(D) ⭐ an also list keeps the second subject already there, comma and all, and confirms the home", d2.length === 3 && av.also.join("|") === "Sign Language, American|Chemistry" && av.also_was.join("|") === "Sign Language, American" && d2[1].value === "Sign Language, American, Chemistry" && d2[2].field === "discipline" && d2[2].value === "Biology", JSON.stringify(d2));
   await p.press(p.key("u") || p.btn("Undo"));
   check("(D) ⭐ Undo files the earlier also list again and takes the rest back", p.live.length === 1 && p.live[0].value === "Sign Language, American", JSON.stringify(p.live));
+  p = DT({ live: [{ course_id: "BIOL M1002", field: "cross_listed_disciplines", value: "Physics", reviewed_at: "2026-12-01T00:00:00Z" }] }); await p.open();
+  await p.press(p.key("c")); await p.pick("#ccol-round-answer", "crosslist"); await p.pick("#ccol-round-to", "Chemistry"); await p.press(p.key("a"));
+  p.live.forEach((r) => { if (r.field === "discipline") { r.value = "Chemistry"; r.reviewed_at = "2026-12-25T19:00:00Z"; } });
+  await p.press(p.key("u") || p.btn("Undo"));
+  check("(D) ⭐ when part of a save changed since, Undo leaves the also list as it is now", /^Undone for 1 of 2\./.test(p.said()) && p.live.some((r) => r.field === "cross_listed_disciplines" && r.value === "Physics, Chemistry"), p.said() + JSON.stringify(p.live));
   p = DT({}); await p.open(); p.live.push({ course_id: "BIOL M1002", field: "discipline", value: "Physics", reviewed_at: "2026-12-25T18:00:00Z" }); await p.press(p.key("a"));
   check("(D) ⭐ a subject someone saved meanwhile stops the press and stands", !p.writes().length && /^Not saved: Physics was saved as the common subject of BIOL M1002 after this page opened\. That save stands\.$/.test(p.said()) && p.item() === "BIOL M1001 Course 1", p.said());
 
