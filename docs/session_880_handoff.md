@@ -12,7 +12,7 @@ You are Sky 880. Sky 879 is still working when this is written (22:35Z). It is a
 count. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`
 and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (22:40Z, real clock; newer than the checkpoint's copy)
+## The live notes (22:41Z, real clock; newer than the checkpoint's copy)
 - **[#5494](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5494) OPEN, step 7, third part: the round for 414 local subject codes.** Branch `claude/cc-subject-codes-round`, head `32189edbdd24f7dccc9a765d05d210c30d279141`, ready, labeled `cobix-review`, subscribed. **COBIx: No blockers on `32189edb`, 22:32Z,** so it merges by itself once `test` passes; no Ready line is needed (the background task that would post it was stopped), and nothing is pushed to it. **COBIx's one option, for step 8's change:** `st.live` in the codes round
   is read once, so after a Save or an Undo the same code looked up again shows its old answer and refuses a second save until *Back to the list*; refresh `st.live` on both. Its five decisions to check are in its body (`cc1/pr7c.md`).
 - **#5495, the checkpoint, merged 22:33Z.** COBIx's one option (the save tool's names, below) is in this copy. Two memory rows filed: `r-ai-assist-opens-the-owning-bot-sam-2026-12-25`, `d-local-code-round-by-code-and-printed-name-s879`. The vault note is left for the close.
@@ -26,6 +26,14 @@ and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, a
   **What the front page shows, part by part (read in a browser, 22:39Z; `cc1/front_dump.js` prints it):** header words *Priority List* (AI Assist has it), *College Collections* (itself), *Refresh* (`commons_refresh.js`), *Collapse all*; Phase 1 Dates (CC's bar has them); ten cards with a goal line (*100% means*) and its measured parts, the
   Collect, Curate and Connect states, *Acted on this*, and a method line; the plan card (three phases, their dates); *Building* and *More collection detail* lines; the Collect bar; the course panel (`#commons/course/<key>`, `commons_handover.js`); the decision record (`#commons/details/decisions`, its own view, stays).
   **To settle for each:** does CC hold it, does it move, or does it retire as a duplicate. `commons.js` loads `commons_front.js` on every Commons arrival for `placeBack`, so its code stays loaded; `scripts/build_priority_items.js` runs its model, so the model stays too.
+  **The plan for step 8 (22:43Z), three PRs, none stacked:**
+  **8a, over College Collections:** `#commons/bar/<tab>` and `#commons/course/<key>` draw CC, with the Collect bar at the foot or the course's hand-over panel at the side. `boot` in `commons_front.js` (5683) splits into `load` (the reads and the model) and the drawing; a new `over(host, C, opts)` loads the model without the job reads
+  (`codesLoad` is 3.5 MB) and draws only the bar or the panel. `openBar` takes its host from the caller (today it asks for `.cmf-main`), and Close returns to the address underneath (`setBarAddress` writes `#commons` today). CC's `draw()` empties its host on every repaint, so the bar sits beside `#commons-root`, never inside it. The hand-over panel
+  already hosts on `#tab-commons`.
+  **8b, the switch:** `#commons` serves CC (`arrive()` in `commons.js`; `#commons/lists` stays an alias). It gains what only the front page had: *Refresh* in the masthead (`commons_refresh.js`), each card's *100% means* line (written into `priority_items.json` by the build, as `phase1` is, never loaded from the front page), and a way to the plan's
+  three phases. The front page keeps an unlinked address for its tests until 8c.
+  **8c, the removal:** the front page's drawing, the Priority List sidebar, its charts and its fold go with the tests that cover only them. The model stays: the Priority List build and the bar run it.
+  **Retired as duplicates, to name in the PR:** the cards' long check lists, their Collect, Curate and Connect states and *Acted on this* (AI Assist shows both for each job), *Collapse all*, *Building*, *Scorecard*.
 - Every node test needs `NODE_PATH=/tmp/claude-0/s/846507693353/scratchpad/jsd/node_modules` set in the same command. The eighteenth compact's line is on #3358 (22:38Z); the nineteenth owes one.
 
 ## Sam's words
