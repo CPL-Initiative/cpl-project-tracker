@@ -12,52 +12,20 @@ Sky 879 is still working when this is written (18:51Z). It is a saving checkpoin
 the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, the Pipeline tab, a new KB note
 and the whole-harvest measure (no re-mint, no data load, no tab change).
 
-## The live notes (19:20Z; newer than the checkpoint's copy)
-- **Merged:** #5485 (the checkpoint) and #5483 (step 5b, the *confirm* and *doubt* rounds; COBIx *No blockers*). This branch was restarted on `main` after them.
-- **[#5486](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5486) OPEN,** head `d9ec57e3`: the round's form saves the reason a person typed (a live bug since #5482; nothing was lost, nobody had used a round), with COBIx's three options from
-  #5483. Labeled `cobix-review`, ready, subscribed. **Post its Ready line once `test` passes.**
-- The checkpoint's other parts are done: the `cpl_memory` row, friction issue #5484, the vault's note (CPLBrain #1109; the closing checkpoint updates that one file). Fetch branches by name only.
-- **Step 6, first part, is built** on `claude/cc-step-6-fold-rounds` (`33734ee5`, pushed, no pull request yet; rebased onto #5486's branch; once #5486 merges, `git rebase --onto origin/main claude/cc-round-reason-saved`). `foldlook` (88 items, 238 courses; 71 default to keep, 17 to fold) and `foldretire` (85) work on the real
-  file; the page's half took seven small edits. **Done since (19:15Z):** 12 tests (76 of 76 pass) and both fields mapped under
-  DR-04, M-ID identity. The lane line is in, and the accessibility check on
-  `commons-lists-foldlook` and `commons-lists-confirm` found nothing at 390 and 1440. **CHECK FIRST:** in a browser the
-  first `foldretire` item, BIOL M1150, reads *The list shows a local course under it again*, because `titleOf` has a title for it. Find out whether the list holds rows for M-IDs with no local course (then the line in `foldretireLine` is false and must
-  read the row's own local-course count) or the courses really came back (then the default must be *keep*). Looks saved: `scratchpad/cc1/foldlook1440.png`, `foldretire390.png`. **Left (19:16Z; skip what this line says is done):** `a11y.config.js` targets, deliberate breaks, a look at 1440 and 390 with `round.js job=foldlook|foldretire`, then rebase on `main` once 5b and the fix are in, and
-  open the pull request (`cobix-review`, *CC step 6 of the PR order*). **Then** `nosubj` on its own branch.
-- Nobody had used the live round when the dropped reason was found (0 rows `via cc-round`), so nothing was lost.
-- After both merge, restart this branch on `main`. Fetch branches by name only: a bare `git fetch origin` pulls the whole history.
-
-## Step 6, the design so far (19:05Z, read from the files; nothing built)
-- **No page writes a fold ruling today,** and both files hold zero rulings, so the round is the first writer of two fields. Map `field:kb_curation.cid_pattern_fold_look` and `field:kb_curation.cid_pattern_fold_retire` in
-  `kb/governance_surface_map.json` beside `ccr_procedure_request` (Rule 10 a3), with the reason. `subj_override` is mapped already.
-- **`foldlook`:** items are the open rows of `flagged_for_review` in `kb/reference/cid_pattern_folds.json` (88 of 238; `pick` in `commons_jobs.js` filters them): `college`, `course`, `title`, `units`, `from_mid`, `target`, `target_title`, `tier`, `evidence`.
-  Key `_CID_FOLD_LOOK::<college>|<course>|<from_mid>|<target>` (`foldlookKey`). Answers *fold* or *keep*; *With Support* stays separate (Sam, 2026-12-02). A row missing any of the four names cannot be ruled on. The default's confidence must come
-  from `evidence`, never typed in: read what the numbers are before choosing.
-- **`foldretire`:** items are `emptied_mids` (85: `mid`, `title`, `members_before`). Key `_CID_FOLD_RETIRE::<mid>`. Answers *retire*, or *keep* with a reason, which the file requires.
-- **What a save does:** nothing moves. A fold waits for the next build of the fold file; a retirement goes through the re-mint playbook. The course leaves the job's count at once (the counts read both live). A later live row wins over the file.
-- **The row's shape** is in each file's `_what`; write the same fields. One row a press, a fresh read first, Undo by save time, as the other rounds do. The key is the item's own, so a second ruling on it merges: keep the earlier value in `before`,
-  and file it again on Undo (as the *also list* does).
-- **`nosubj`:** 22 credentials with no common subject. The Exhibits page's editor saves it today (`exhibits.js` `FIELD_CRED_SUBJ`): `kb_curation` key `_CREDENTIAL_REVIEW::<title>`, field `subj_override`, value the common subject's code. The front page
-  reads which are filled at `commons_front.js` 3790 to 3830 (`nosubjLive`: a non-empty row newer than the worklist's build); that reader moves to `commons_jobs.js` with the round, as the doubt reader did, and its list is `exhibits`. Next to read: the
-  worklist file's rows (is there a suggested subject and a confidence?) and what else the editor writes beside it (`subj_source`, the second-subjects field at `exhibits.js` 79).
-  Its filed rulings are `kb/reference/nosubj_subject_rulings.json` (391 rows: `title`, `code`, `ruling: "assign_subject"`, `at`, `who`, `words`, `source_kind`); the open 22 come from the worklist the front page reads beside it (find it near line 3786).
-- **`foldlook`'s facts:** each row's `person_flags` says why a person must look (for example *level word differs (advanced vs intermediate)*), so show it first; count its kinds and decide the default for each kind (a level word that differs points to
-  *keep*). `tier` is likely 128, strong 110. `evidence` holds `margin_over_second` (all 238), `catalog_description_vs_descriptor_cos` (225), `outline_vs_descriptor_cos` (106), `pattern_title_match`, `group_units_share`.
-- **`foldlook`'s kinds (19:05Z):** 216 are one part of a sequence against a single-course descriptor (178 of them also differ by level, lab or step), 9 Honors, 6 level, lab or step, 4 a level word, 3 *With Support*. Honors and *With Support* default to *keep*
-  by Sam's own rules (`sam-honors-own-mid-2026-11-13`; R1 of 2026-12-02). For the sequence parts, group by `from_mid` and `target` so one answer can cover a group (238 courses, 88 M-IDs), and read 2 or 3 real ones before choosing the default.
-- **`foldlook`'s default, from real rows (19:08Z):** 25 *Painting II* courses under ARTS M1024 are held against ARTS 210 *Introduction to Painting*; 22 *Ceramics II* and 17 *Life Drawing II* the same way. Part II or later defaults to *keep*; a Part I may fold. The
-  numeral is in the flag, *sequence part (II)*. One item is a group (`from_mid`, `target`), 72 for the sequence parts, with its courses listed and one course changeable, as in the `confirm` round. **Branch started:** `claude/cc-step-6-fold-rounds`,
-  local only, on 5b's head; nothing built.
-- **Decided for step 6 (19:10Z, after the ninth compact; the code is read):** *(1)* A `foldlook` item is one common course (`from_mid`): 88 items, one target each, 238 local courses. One press saves one row a course; *Change one course* gives one its own answer
-  (`one`, as `confirm` does). *(2)* Both fold rounds save with `CPL_COMMONS_SAVE.add`, so a row somebody saved is never replaced and no `before` is needed; `check` re-reads with `liveRulings`, leaves out every item that holds a live row, and
-  `rest` says what a save leaves. *(3)* Two reads, *keep* and *fold*, as `doubt` has. The description's match alone cannot choose the default by kind (median 0.34 for Part II and later, 0.40 for Part I, 0.36 Honors, 0.78 *With Support*), so rank it against
-  the 808 courses already folded in the same file (`folded`): but never alone: it would fold *Theatre History 2* into *Theatre History 1* (73) and
-  *Paramedic Theory II* into *Paramedic Theory I* (75). So *keep* is the average of the signs a course has: its title is a later part (100) or the first (0), its level, lab or step differs (100 or 0), and how few of the folded courses it reads closer
-  than; *fold* is the rest of 100. A `foldretire` item's *retire* is the average of its folds' signs (title match, margin over the next group, that same rank): 99 for *Botany, Plant Diversity, and Ecology*, 35 for *Introduction to the Visual Arts*. Honors and *With Support* have one read, *keep*, by rule. *(4)* The page needs two small changes: `roundEdit` names *move*
-  as a confirm's first answer (take the round's first answer instead), and the *Which course* picker's label comes from `titleOf` (let the item name it).
-- **`nosubj` is `kb/exhibit_subject_out/worklist.json`:** 22 items (`title`, `why`, `issuer`, `exhibits`, and for 3 of them `suggested`, a code from the title's words, *never a decision*). No page writes `subj_override` today; the loaders write it with
-  `subj_source`. An item with no suggestion has no default, so its round opens on the picker. A save is stamped, so the front page's count drops at once.
-- *Correction:* `foldlook` has 238 items (college courses) under 88 M-IDs; the list beside filters to the 88.
+## The live notes (19:35Z; newer than the checkpoint's copy)
+- **Merged:** #5485 (the checkpoint) and #5483 (step 5b, the *confirm* and *doubt* rounds; COBIx *No blockers*). The tenth compact's line is on #3358.
+- **[#5486](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5486) OPEN,** head `d9ec57e3`: the round's form saves the reason a person typed (live since #5482; nobody had used a round, so nothing was lost), with COBIx's three options from
+  #5483. Labeled `cobix-review`, ready, subscribed. **Post its Ready line once `test` passes** (its `fast` check started 19:11Z).
+- **Step 6, first part, is built** on `claude/cc-step-6-fold-rounds` (pushed, no pull request yet; it sits on #5486's branch, so once #5486 merges run `git rebase --onto origin/main claude/cc-round-reason-saved`). `foldlook` (88 common courses, 238 local
+  courses; 71 default to *keep*, 17 to *fold*) and `foldretire` (85 M-IDs). Done: 76 of 76 tests, both fields mapped under DR-04 (M-ID identity), the lane line, no accessibility findings at 390 and 1440, seven deliberate breaks all caught.
+  82 of the 85 M-IDs still show their courses on the page, because the fold is a label in its own file and the members file does not read it; none of the 82 holds a course that did not fold.
+- **THE GAP (found 19:30Z): nothing reads a fold or a retire ruling.** `kb/_build_cid_pattern_folds.py` builds from Sam's CSV (not committed) and reads no ruling; no re-mint script reads `foldretire_rulings.json` or the live rows. The page says *A fold waits for
+  the next build of the fold file* and *The number retires at the next re-mint*, so a reader has to exist: model it on `kb/misfile_rulings.py`. Decide whether it goes in this pull request or one right after it, and until it exists the page may not promise it.
+- **Small wording left on that branch:** *Where its courses went* needs its label on the page; *As sure as the match that moved its course*; *The list still shows them under this M-ID until it retires.*
+- **Then `nosubj`, its own branch.** `kb/exhibit_subject_out/worklist.json`: 22 items (`title`, `why`, `issuer`, `exhibits`; 3 have `suggested`, a code from the title's words, *never a decision*). Save `kb_curation` `_CREDENTIAL_REVIEW::<title>` field `subj_override` (the
+  subject's code) with `subj_source` (words, no name), both stamped; no page writes it today, the loaders do. No suggestion means no default: the form opens with Skip, Hold and Undo, and no bar where no confidence was measured. Titles with double quotes need
+  escaping in `standing()` and `commons_save.js` `take()`. Check how the Exhibits list keys its rows (`loadExhibits`) and that a code names one subject in `kb/discipline_canonical_subj4.json`. The front page's `nosubjLive` (`commons_front.js` ~3790) may stay.
+- Fetch branches by name only: a bare `git fetch origin` pulls the whole history. The vault's note (CPLBrain #1109) is updated once, at the closing checkpoint.
 
 ## Sam's words
 - 2026-12-25, opening the session: *"let's keep rolling with our queue. Max effort, College Collections first, plan before building."*
