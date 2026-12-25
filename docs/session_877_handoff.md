@@ -11,7 +11,7 @@ obsidian-folder: cpl-project-tracker/handoffs
 You are Sky 877. Sam asked Sky 876 for this checkpoint: *"See waiting notes and checkpoint when ready"*. It is a **light checkpoint**: nothing was
 re-minted or loaded. Skipped: the Pipeline tab, `README.md`, `kb/README.md`, a new KB note, and the live headline pair in the status file.
 
-Spend: not available; 2026-12-24T23:21Z to 2026-12-25T01:11Z.
+Spend: not available; 2026-12-24T23:21Z to 2026-12-25T01:28Z.
 
 ## Standing block
 1. Start the COBIx watcher in the background: `bash scripts/cobix_watch.sh [state dir]`. It stops itself after two hours. Clone with
@@ -25,32 +25,30 @@ Spend: not available; 2026-12-24T23:21Z to 2026-12-25T01:11Z.
 5. **Merge order now:** only this checkpoint's pull request. #5410 is a draft and waits (below).
 
 ## Sam's words this session
+- *"1,2,3 Yes"*: the nightly student counts, the two exhibit names, the generator edit.
+- *"Yes to all generics as long as your are renaming the commune exhibit title and always leaving the local title as is."*
 - *"Staff emails are to be kept on, not off."* *"We routinely need to show staff email so students have a college contact."*
 - *"Make sure subjects and other blank details cards have numbers"*, then *"Mock looks great"* on the picture.
 - *"We do periodical refreshes of Coci courses and programs on map. That's probs why stable num."*
 
 ## Next, in order
-1. **Finish what Sam approved** (*"1,2,3 Yes"*, Dec 25; `r-three-yeses-sam-2026-12-25`). None is done yet.
-   - **Turn on the nightly refresh of Sierra's student counts.** Once #5422's own `.apply` has run, a small pull request names
-     `kb/migrations/2026-12-25_s876_credential_volume_nightly_refresh.sql` in `kb/migrations/.apply`; post the Ready line. Then read AP
-     Psychology back: 356 before, about 3,173 after.
-   - **Rename two exhibits** to *Generic Credit by Exam: <college>*, as Miramar's is (San Diego City, San Diego Mesa). Written on branch
-     `claude/rename-two-general-exhibits`: `kb/migrations/2026-12-25_s876_two_general_exhibits.sql`, its rollback and receipt, four guarded
-     updates under Sam's name, because the fold holds a cohort's row over a person's title. The fold's dry run moves both titles and 58
-     linked rows. Name it in `.apply` after the nightly refresh has applied, one file at a time. Once the fold has run, let the
-     student counts include both; COBIx asks that the held ids move from the view's SQL to a small hold list.
-   - **A third exhibit like them,** *Credit By Exam at Saddleback College*, is filed under Plant Propagation (Sam's save, November 9).
-     Count its courses, then ask him. Not changed.
-   - **Edit the dashboard's generator for #5410,** so seven project cards stop showing another project's notes. Two steps, in the pull
-     request. If the privacy check refuses the edit again, stop and tell Sam its words.
-2. **Keep staff emails on (Sam, Dec 25).** `tests/public_pages_no_names_test.py` treats a `cccco.edu` or `rccd.edu` address as a fault, and its
-   `--scrub` rewrites one in `kb/status/` to *a reviewer* on `main`. After #5422 merges (same lines), take out the email pattern,
-   `ROLE_CONTACT_FILES`, `ROLE_ADDRESSES` and the last line of `scrub_text`; add a check that both addresses pass through; keep every name
-   rule. Branch `claude/keep-staff-emails`, nothing on it yet. No contact found rewritten so far.
-3. **Open pull requests.** COBIx found no blockers on #5422 (the noncredit category picker; merging applies its table). #5423
-   (Sierra's course list keeps two set-aside C-ID claims out) is merged. #5420 (the lists page) needs no review. Each merges itself on green. Then:
-   `nc_cip_category_decisions` exists; both courses, CCC000520534 and CCC000585241, read back with no C-ID after the next nightly load;
-   Unique PLOs and Program PLOs show their share once `priority_items.json` rebuilds.
+1. **Finish what Sam approved** (*"1,2,3 Yes"*, Dec 25), one database change at a time. #5422's table applied 01:25Z, so the file is free.
+   - **#5426 turns on the nightly student counts.** Post *Ready for COBIx review on <head SHA>* once `test` is green; merging applies it.
+     Then read AP Psychology back in `map_credential_volume`: 356 before, about 3,173 after.
+   - **#5424 (draft) renames two general exhibits,** San Diego City's and Mesa's. Add Saddleback's before it is marked ready (Sam: *"Yes to
+     all generics as long as your are renaming the commune exhibit title and always leaving the local title as is"*): *Credit By Exam at
+     Saddleback College*, filed under Plant Propagation, 99 courses, becomes *Generic Credit by Exam: Saddleback College*. Look for any
+     other general one. Only the common title changes, never the local title. After #5426 has applied, name the file in `.apply`, mark it
+     ready and post the Ready line. Once the nightly fold has run, let the student counts include them: COBIx asks for a small hold list
+     in place of the two ids in the view's SQL.
+   - **#5410 gives seven project cards their own old notes back.** The generator edit is in it, 68 related tests pass. Post the Ready line on
+     green if the merge workflow asks for one; look at cards 4.1 to 4.5 after the next daily build.
+2. **#5425 keeps staff emails on** published pages and out of the nightly cleanup. It merges itself on green.
+3. **#5420, the lists page:** its fast tests failed on three checks. The fix is pushed (a count label, and two tests that read the dots).
+   Confirm `test` is green on the new head; then it merges itself. Once `priority_items.json` rebuilds, Unique PLOs and Program PLOs show
+   their share.
+   **Merged and still to read back:** #5423, both courses (CCC000520534, CCC000585241) with no C-ID after the next nightly load; #5422, one
+   real save in `nc_cip_category_decisions`.
 4. **Course merge, the next answers:** homes for courses 115 to 119, then 120 to 130 (item 2 of `docs/session_876_handoff.md`).
 5. **Memory sweep, seventeenth workstream:** `admin-tab-side-menu`, then `ctdl-partner-exchange`, in the shape of
    [`t5-55050-article-9`](reference/lanes/t5-55050-article-9.md). **Phase 3 stays held until Sam signs off.**
@@ -60,10 +58,11 @@ Spend: not available; 2026-12-24T23:21Z to 2026-12-25T01:11Z.
 
 ## What shipped
 - **#5419:** the nightly refresh of Sierra's student counts, built and not turned on. **#5418:** Sky 875's handoff. **#5421** (this one): two workstreams are one note each, student detail and course alignment.
-- **Seven `cpl_memory` rows,** receipt `kb/receipts/cpl_memory/2026-12-25_s876_checkpoint.json`.
+- **#5422** and **#5423** merged; #5422's table is live.
+- **Eight `cpl_memory` rows,** receipt `kb/receipts/cpl_memory/2026-12-25_s876_checkpoint.json`.
 
 ## Then, from the lanes' NEXT lines
-- [`noncredit-cip-categories`](reference/lanes/noncredit-cip-categories.md): after #5422 merges, one real save read back.
+- [`noncredit-cip-categories`](reference/lanes/noncredit-cip-categories.md): one real save read back.
 - [`local-course-cr-alignment`](reference/lanes/local-course-cr-alignment.md): the ten C-ID claims that wait for a reading.
 - [`disposition-grain-student-detail`](reference/lanes/disposition-grain-student-detail.md): the nightly refresh is approved; deletion still waits on Sam's word.
 - [`military-ace-cr-reference`](reference/lanes/military-ace-cr-reference.md): the three recommendations that name no subject, ruled twice.
@@ -86,7 +85,11 @@ Spend: not available; 2026-12-24T23:21Z to 2026-12-25T01:11Z.
 - **Carried, not looked at:** thirteen old vault pull requests (recheck Dec 30) · the five exhibit titles after the nightly fold, and
   FTECH 304 · confirm `kb/exhibits_review_courses.json` has no reader, then stop building it.
 
+## Let go at the close
+Pull request watches on #5410, #5420, #5421, #5424, #5425 and #5426, one scheduled check-in, and the COBIx comment watcher. Restart the watcher.
+
 ## What worked
+- Run every test that names a changed file, not a chosen few. Three on the lists page were missed that way.
 - Look at a picture of the page before calling it done. It showed the seven blank cards.
 - Read what a date column means before calling data old. `synced_at` was the day a row was added.
 - Run the whole of a test that reads `.apply` before opening a migration pull request.
