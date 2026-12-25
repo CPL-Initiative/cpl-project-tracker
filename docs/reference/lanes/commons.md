@@ -76,7 +76,12 @@ names both steps. #5488 came first: that same refresh brought the fold file thro
 measured points to a subject, so there is no default and no confidence: the form shows at once, from a guess where the title's words gave one (3), and it says so.
 A save adds the two rows the subject fill writes, `subj_override` and `subj_source` (DR-07); a credential that holds a subject keeps it. The job filters the
 Exhibits list by title.
-**NEXT:** steps 7 and 8.
+**BUILT (`claude/cc-step-7a-old-addresses-land`, S879), step 7, first part:** `commons_addresses.js` is the one table of old addresses, and the router
+(`tabs.js`) reads it, so its five redirect functions are gone. `#coci-lookup/list/seedless` and `/doubt`, `#coci-lookup/courses`, `#unified-courses`,
+`#exhibits/list/nosubj` and `#commons/card/<key>` land in CC; the local-course lookup stays at `#coci-lookup`. A row that waits says why: all of
+`#commons/subjects` waits, because it is the only place to file a college's subject code under a common subject. The link map's count of old addresses
+in the rest of COBI falls from 123 to 84, none of them in a view CC links to.
+**NEXT:** step 7, second part (the desk takes the sidebar's acted-on lines and *Settled and parked*, then `#commons/jobs` lands on it), then step 8.
 
 **BUILT (`claude/lists-debut-look-s873`, S873; Sam, 2026-12-24: *"Mocks look great!"*, then *"Yes!"* to building it): the
 debut look of `#commons/lists`,** for Sam's debut to the Chancellor's Office team. A masthead with one plain line; AI Assist
