@@ -261,12 +261,12 @@ Mode: one session, tail mode. Counts at the start: 3 programs ready (census of 0
 
 `cpl_memory` rows: `m-gavilan-sequoias-common-course-outline-layouts-read-s878n`, `f-mpc-catalog-robots-challenge-36656-pinned-not-read-s878n`, `f-uctp-title-word-not-printed-in-catalog-headings-s878n`, `d-wrong-live-row-is-replaced-by-reread-of-named-keys-s878n` (undo: delete the slugs).
 
-**For the next firing.** 1. Merge sweep: #5469 on COBIx's No blockers; this PR is low-risk. 2. After #5469 merges, Gavilan's eleven as the night's full outline read, and the Sequoias's five. 3. Monterey Peninsula: one read with `only=36656` on a branch that holds the pin; if the catalog answers, the reread of that record. 4. Issue #5465, after a CER procedures run. 5. The UCTP heading words, tested with the found-pages recall test. 6. The pin's built set (Dec 26).
+**For the next firing.** 1. Merge sweep: this PR is low-risk. 2. #5469 is merged: Gavilan's eleven as the night's full outline read, and the Sequoias's five. 3. Monterey Peninsula: one read with `only=36656` on a branch that holds the pin; if the catalog answers, the reread of that record. 4. Issue #5465, after a CER procedures run. 5. The UCTP heading words, tested with the found-pages recall test. 6. The pin's built set (Dec 26).
 
-**Open at the end:** #5469 (the two readers; ready, labeled `cobix-review`) and this PR (the pin, the hunt rows and this section; low-risk). Branches not to be landed stay as the 07:12Z firing listed them.
+**Open at the end:** this PR (#5470: the pin, the hunt rows and this section; low-risk). #5469 (the two readers) merged at 13:53Z. Branches not to be landed stay as the 07:12Z firing listed them.
 
 **Let go:** no PR subscription, check-in or artifact watch was made. No vault note (a night firing writes none). The queue lock is released.
 
 Mode: single (3 programs ready, 0 rotation captures, 0 outline runs left, 90 hunt rows past their date).
-Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$6 (an estimate from about 300k tokens of context, not measured) + $0 paid reads; 13:12-13:55 UTC. Collected: 0/0 rows; outline rows 0.
-Substantive PRs merged: 0. Waiting on COBIx: #5469 @ 9bfcc995. Hunt rows added: 2 (0 closed, 3 rechecked).
+Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$6 (an estimate from about 300k tokens of context, not measured) + $0 paid reads; 13:12-14:05 UTC. Collected: 0/0 rows; outline rows 0.
+Substantive PRs merged: 1 (#5469, at 13:53Z on COBIx's No blockers). Waiting on COBIx: none. Hunt rows added: 2 (0 closed, 3 rechecked).
