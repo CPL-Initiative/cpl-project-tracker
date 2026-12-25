@@ -649,9 +649,9 @@
       return { keys: open.map(function (x) { return x.key; }), words: "the M-IDs with no local course left", round: open };
     } },
     foldstale: { list: "courses" },
-    codes: { list: "subjects", name: "Local subject codes with no settled common subject", files: [LOCAL, PICKS, CALLS, SUBJECT_NAMES], pick: function (F) {
+    codes: { list: "subjects", name: "Local subject codes with no curated common subject", files: [LOCAL, PICKS, CALLS, SUBJECT_NAMES], pick: function (F) {
       var open = codesItems(F);
-      return { words: "the local subject codes with no settled common subject", round: open, find: function (text, live) { return codesFound(F, text, live); },
+      return { words: "the local subject codes with no curated common subject", round: open, find: function (text, live) { return codesFound(F, text, live); },
         items: open.map(function (x) { return { key: x.key, title: x.key, note: count(x.open.length, "college", "colleges") + ", " + count(x.n, "course", "courses") }; }) };
     } },
     held: { list: "subjects" }, titles: { list: "subjects" }, subjrule: { list: "subjects" },
@@ -692,7 +692,7 @@
   }
 
   /* A settled or parked group in words: what holds it, how many, why, and which ones (kb/status/priority_items.json parked). */
-  var PARK_STATUS = { settled: "Settled", cobi: "Queued on COBI", ruled: "Covered by your ruling", outside: "Waiting outside" };
+  var PARK_STATUS = { settled: "Done", cobi: "Queued on COBI", ruled: "Covered by your ruling", outside: "Waiting outside" };
   var PARK_UNIT = { cor: ["college", "colleges"], stuck: ["college", "colleges"], topfix: ["college", "colleges"], signin: ["college", "colleges"],
     catalogs: ["college", "colleges"], hunts: ["source", "sources"], programs: ["program", "programs"], nosubj: ["credential", "credentials"],
     skills: ["credential", "credentials"], held: ["course", "courses"], hunt: ["course", "courses"], titles: ["title", "titles"], exhibit: ["title", "titles"] };

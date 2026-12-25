@@ -1558,7 +1558,7 @@
     "#coci-lookup/list/seedless": "Disciplines to confirm",
     "#commons/lists/exhibits/titles": "Held exhibit titles",
     "#exhibits/list/nosubj": "Credentials with no common subject code",
-    "#commons/lists/subjects/job/codes": "Local subject codes with no settled common subject",
+    "#commons/lists/subjects/job/codes": "Local subject codes with no curated common subject",
     "#collect/hunts": "Sources COBI cannot read"
   };
   function jobName(to, fallback) { return JOB_NAMES[to] || fallback; }
@@ -1865,7 +1865,7 @@
       var fixes = Object.keys(byFix).sort(function (a, b) { return byFix[b] - byFix[a] || a.localeCompare(b); });
       var firstL = noL || stuckL;
       add({ key: "stuck", pillar: "Collect", n: SP ? SP.active.length : noN, to: noL ? "#commons/bar/outlines" : "#collect/outlines_stuck", name: "Colleges with no course outlines loaded",
-        metric: (SP ? fmt(SP.active.length) + " await your call; " + fmt(noN - SP.active.length) + " more are loaded, queued on COBI, covered by a ruling or parked (Settled and parked, below). In all, " : "")
+        metric: (SP ? fmt(SP.active.length) + " await your call; " + fmt(noN - SP.active.length) + " more are loaded, queued on COBI, covered by a ruling or parked (Done and parked, below). In all, " : "")
           + plural(noN, "college", "colleges") + " with no SLOs and no objectives on any course on a program active in COCI; " + fmt(stuckL.length) + " of them stuck, with no read that can run"
           + (fixes.length ? " (" + fixes.slice(0, 4).map(function (k) { return fmt(byFix[k]) + " " + k; }).join("; ") + (fixes.length > 4 ? "; " + fmt(fixes.length - 4) + " other reasons" : "") + ")" : ""),
         /* The same words, one to a line, for AI Assist on the lists page (a reason list is an array). */
@@ -2520,7 +2520,7 @@
       if (on) body.removeAttribute("hidden"); else body.setAttribute("hidden", "");
     });
     box.appendChild(el("section", { cls: "cmf-cobi cmf-park", id: "cmf-park", "aria-labelledby": "cmf-park-h" }, [
-      el("div", { cls: "cmf-cobi-head" }, [el("h3", { cls: "cmf-cobi-h", id: "cmf-park-h", text: "Settled and parked: " + plural(lines, "group", "groups") + " on " + plural(cards.length, "card", "cards") }), b]), body]));
+      el("div", { cls: "cmf-cobi-head" }, [el("h3", { cls: "cmf-cobi-h", id: "cmf-park-h", text: "Done and parked: " + plural(lines, "group", "groups") + " on " + plural(cards.length, "card", "cards") }), b]), body]));
   }
   /* A person's Expand or Collapse is kept; an address's opening is not. */
   function setCobiOpen(open) {

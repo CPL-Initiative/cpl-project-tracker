@@ -284,6 +284,7 @@ function mount(opt) {
   p = mount(SF()); await p.open();
   check("(S) ⭐ one code and printed name at a time, at every college that prints it so, with the lowest confidence of its pick", p.item() === "BI, Biology Studies" && /Printed as Biology Studies at 3 colleges, 21 credit courses\./.test(p.all()) && /A College, BI: 12 credit courses/.test(p.all()) && /91/.test(p.all()) && /File it under BIOL Biology\. The title names it\./.test(p.all()), p.all().slice(0, 400));
   check("(S) ⭐ what is settled stays out: a statewide filing, and a code marked as no subject", /3 local codes wait/.test(p.all()), p.all().slice(0, 90));
+  check("(S) ⭐ the page says curated, never settled (Sam, 2026-12-18)", !/settled/i.test(p.d.getElementById("commons-root").textContent) && /no curated common subject$/.test(require("../commons_jobs.js").JOBS.codes.name));
   await p.press(p.key("s"));
   check("(S) ⭐ one code with two printed names is two items, the surer first", p.item() === "GS, Gender Studies" && /The same code means something else at other colleges:.*Gunsmithing \(A College\)/.test(p.all()), p.item() + p.all().slice(0, 300));
 
@@ -307,7 +308,7 @@ function mount(opt) {
   await find(p, "gs");
   check("(S) ⭐ Find a local code brings up every printed name of a code, with where each college stands", /Item 1 of 2 for gs\./.test(p.all()) && /A College, GS: 5 credit courses, under CHEM Chemistry, the subject map/.test(p.all() + (await p.press(p.key("s")), p.all())), p.all().slice(0, 400));
   await find(p, "zz");
-  check("(S) a code nobody uses says so, and the box keeps the cursor", p.said() === "No local code on file starts with zz." && p.d.activeElement.id === "ccol-find", p.said());
+  check("(S) a code nobody uses says so, and the box keeps the cursor", p.said() === "No local code with credit courses starts with zz." && p.d.activeElement.id === "ccol-find", p.said());
   await find(p, "OK");
   check("(S) ⭐ a settled code opens too, with what settled it", p.item() === "OK, Okay" && /under BIOL Biology, the statewide list/.test(p.all()), p.all().slice(0, 300));
   await p.press(p.key("c")); await p.pick("#ccol-round-to", "Physics"); await p.press(p.key("a"));

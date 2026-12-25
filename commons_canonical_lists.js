@@ -3068,7 +3068,7 @@
   function roundFind(st, text) {
     var got = String(text || "").trim() ? state.jobRead[st.job].find(text, st.live) : [];
     st.sought = String(text || "").trim();
-    if (!got.length) { st.msg = st.sought ? "No local code on file starts with " + st.sought + "." : ""; repaint("#ccol-find"); return; }
+    if (!got.length) { st.msg = st.sought ? "No local code with credit courses starts with " + st.sought + "." : ""; repaint("#ccol-find"); return; }
     st.found = st.sought; roundAgain(got);
   }
   function findForm(st) {
@@ -3233,7 +3233,7 @@
       var w = k[0] === "Start with" && r && r.round ? "" : J.said(it, k[0]); if (w) box.appendChild(el("p", { class: "ccol-ai-said" }, [el("strong", { text: k[1] + ": " }), w]));
     });
     if (actedNode(it)) box.appendChild(actedNode(it));
-    if ((it.parked || []).length) { box.appendChild(el("div", { class: "ccol-ai-name", text: "Settled and parked" })); box.appendChild(parkedNode(it)); }
+    if ((it.parked || []).length) { box.appendChild(el("div", { class: "ccol-ai-name", text: "Done and parked" })); box.appendChild(parkedNode(it)); }
     if (r && r.failed) box.appendChild(el("p", { class: "ccol-err", role: "status", text: "The items of this job could not be read. Reload the page to try again." }));
     if (r && r.items.length && !r.round) {   /* a round walks its items itself, in its own order */
       var shown = A.all ? r.items : r.items.slice(0, 10);
@@ -3277,7 +3277,7 @@
     if (mine.length > shown.length) box.appendChild(wordBtn("Show all " + fmt(mine.length), function () { A.all = true; repaint("#ccol-desk-h"); }, { id: "ccol-ai-all" }));
     if (cobi.length) box.appendChild(deskSection("ccol-ai-cobi", "COBI is working on: " + countOf(cobi.length, "job", "jobs"), "Nothing here waits on a person. A job comes back to the list above as soon as something new needs a ruling.",
       function () { return el("ul", { class: "ccol-ai-jobs" }, cobi.map(itemLi)); }));
-    if (parked.length) box.appendChild(deskSection("ccol-ai-park", "Settled and parked: " + countOf(groups, "group", "groups") + " on " + countOf(parked.length, "job", "jobs"),
+    if (parked.length) box.appendChild(deskSection("ccol-ai-park", "Done and parked: " + countOf(groups, "group", "groups") + " on " + countOf(parked.length, "job", "jobs"),
       "Nothing here waits on a person. Each group is loaded, queued on COBI, covered by a ruling, or waiting on a college. It returns to its job when it needs a ruling.",
       function () { return el("ul", { class: "ccol-ai-jobs" }, parked.map(function (x) { return el("li", { "data-ai": x.id }, [el("div", { class: "ccol-ai-name", text: x.name }), parkedNode(x)]); })); }));
     if (L.unread) box.appendChild(el("p", { class: "ccol-src", text: fmt(L.unread) + (L.unread === 1 ? " number reads TBA: its source is not read yet." : " numbers read TBA: their source is not read yet.") }));

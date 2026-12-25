@@ -108,7 +108,7 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   check("(P) ⭐ COBI's jobs stand apart from what needs a person, closed at first", !p.$('#ccol-ai-list [data-ai="stuck"]') && txt(p.$("#ccol-ai-cobi-h")) === "COBI is working on: 1 job" && !p.$('#ccol-ai-cobi [data-ai="stuck"]'));
   p.click("#ccol-ai-cobi-b");
   check("(P) ⭐ opened, a COBI job carries its act and its two actions", /Acted on this Dec 25, 2026/.test(txt(p.$('#ccol-ai-cobi [data-ai="stuck"]'))) && !!p.$('#ccol-ai-cobi [data-prompt="stuck"]') && p.$("#ccol-ai-cobi a.ccol-ai-go").getAttribute("href") === "#commons/lists/course_slos/job/stuck");
-  check("(P) ⭐ settled and parked is counted before it is opened", txt(p.$("#ccol-ai-park-h")) === "Settled and parked: 2 groups on 1 job" && !p.$("[data-parked]"));
+  check("(P) ⭐ settled and parked is counted before it is opened", txt(p.$("#ccol-ai-park-h")) === "Done and parked: 2 groups on 1 job" && !p.$("[data-parked]"));
   p.click("#ccol-ai-park-b");
   const park = p.$$("#ccol-ai-park [data-park]");
   check("(P) ⭐ each group says what holds it, how many, why and which", park.length === 2 && /^Waiting outside, 1 college\. Your export request went out; waiting on the college: Ohlone College\. Open the view$/.test(txt(park[0])) && /^Covered by your ruling, 85 colleges\./.test(txt(park[1])), park.map(txt).join(" | "));

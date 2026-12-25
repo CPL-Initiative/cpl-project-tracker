@@ -75,7 +75,7 @@ function nothingNames(M) { return (M.cdc && M.cdc.nothing || []).map((c) => c.na
   /* The drawn page. */
   const doc = pg.w.document;
   const sec = doc.getElementById("cmf-park");
-  check("P5 the Settled and parked section is drawn", !!sec && /^Settled and parked: /.test(doc.getElementById("cmf-park-h").textContent), sec && sec.textContent.slice(0, 80));
+  check("P5 the Settled and parked section is drawn", !!sec && /^Done and parked: /.test(doc.getElementById("cmf-park-h").textContent), sec && sec.textContent.slice(0, 80));
   check("P5 it is collapsed by default", sec && doc.getElementById("cmf-park-body").hasAttribute("hidden"));
   check("P5 it carries no Prompt Bot and no prompt box", sec && !sec.querySelector(".cmf-cobi-pick, .cmf-job-pick, textarea, pre"));
   const lines = sec ? Array.prototype.slice.call(sec.querySelectorAll('ul[data-job="stuck"] > li')) : [];
