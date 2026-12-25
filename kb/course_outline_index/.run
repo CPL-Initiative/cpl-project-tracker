@@ -1,8 +1,8 @@
-run=2026-12-24T06:40Z S872n City College of San Francisco, a fresh outline index, second run: run 51525356422 named slugs=ccsf (no such harvest folder), so it keyed no two-part subject and matched 0 record courses; its file is removed
+run=2026-12-25T06:25Z S878n San Jose City College, a fresh outline index (the filed index 48523095129 holds no outline for 45 of its record courses)
 discover=
-index=https://ccsf.curricunet.com/
+index=https://sjcc.curriqunet.com/
 pdflist=
-slugs=city_of_san_francisco
+slugs=san_jose_city
 report=outline
 status=
 client=
