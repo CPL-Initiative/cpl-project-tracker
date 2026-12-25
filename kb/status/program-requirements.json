@@ -1807,12 +1807,12 @@
     {
       "day": "2026-12-25",
       "active": 20282,
-      "complete": 15829,
+      "complete": 15841,
       "colleges": 118,
-      "gaps_noted": 2850,
+      "gaps_noted": 2852,
       "set_aside": 479,
       "duplicate_in_coci": 18,
-      "tail": 1124
+      "tail": 1110
     }
   ],
   "next_run": {
