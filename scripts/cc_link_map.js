@@ -54,7 +54,7 @@ function page(root, files) {
   };
   const run = (f) => { const t = w.document.createElement("script"); t.textContent = read(root, f); w.document.body.appendChild(t); };
   ["pushState", "replaceState"].forEach((k) => { const was = w.history[k]; w.history[k] = function (a, b, u) { if (u && String(u).indexOf("#") >= 0) wrote.push("#" + String(u).split("#")[1]); return was.apply(this, arguments); }; });
-  run("tabs.js");
+  run("commons_addresses.js"); run("tabs.js");
   w.CPL_TABS.loadScript = function (src, name, cb) {
     if (name && w[name]) return cb();
     if (files && fs.existsSync(path.join(root, src))) { run(src); return cb(); }
@@ -78,7 +78,7 @@ function router(root) {
 const isList = (h) => /^#commons\/lists(\/|$)/.test(h);
 
 function classer(root, listsPage) {
-  const A = require(path.join(HERE, "commons_addresses.js")), route = router(root), kept = {};
+  const A = require(path.join(HERE, "commons_addresses.js")), route = router(root), started = settle(6), kept = {};
   const bots = (JSON.parse(read(root, "kb/reference/cobi_area_bots.json")).bots || []).map((b) => b.id);
   /* What CC makes of one of its own addresses: a list, filter or job that exists, or words that find something. */
   async function list(hash) {
@@ -92,6 +92,7 @@ function classer(root, listsPage) {
     return "live_cc";
   }
   return async function (to) {
+    await started;   /* the router listens only once its page has loaded */
     if (kept[to]) return kept[to];
     let h = to, out;
     if (h.indexOf(SITE) === 0) h = h.slice(SITE.length) || "#dashboard";
@@ -101,6 +102,7 @@ function classer(root, listsPage) {
     else {
       const r = route(h);
       if (r.dead) out = { cls: "dead" };
+      else if (A.waits(r.lands)) out = { cls: "parity_pending", home: A.home(r.lands), waits: A.waits(r.lands) };
       else if (A.home(r.lands)) out = { cls: "old", home: A.home(r.lands) };
       else if (isList(r.lands)) out = { cls: await list(r.lands) };
       else out = { cls: "live_cobi" };
@@ -179,7 +181,7 @@ function scanCobi(root, tabs) {
 
 async function build(opts) {
   const root = path.resolve((opts && opts.root) || HERE), P = page(root, "all");
-  const walk = await walkCC(P), cls = classer(root, P), cc = [], hosts = {}, count = () => ({ live_cc: 0, live_cobi: 0, redirect: 0, old: 0, dead: 0 });
+  const walk = await walkCC(P), cls = classer(root, P), cc = [], hosts = {}, count = () => ({ live_cc: 0, live_cobi: 0, redirect: 0, parity_pending: 0, old: 0, dead: 0 });
   const nCC = Object.assign(count(), { outside: 0 }), nCobi = count(), nData = count(), cobi = [];
   for (const to of Object.keys(walk.seen).sort()) {
     const c = await cls(to), x = walk.seen[to];
@@ -191,10 +193,10 @@ async function build(opts) {
   for (const to of Object.keys(S.out).sort()) {
     const c = await cls(to), files = S.out[to], n = Object.keys(files).reduce((t, f) => t + files[f], 0);
     Object.keys(files).forEach((f) => { (/\.json$/.test(f) ? nData : nCobi)[c.cls] += files[f]; });
-    if (/^(old|dead)$/.test(c.cls)) cobi.push(Object.assign({ to: to, class: c.cls, n: n }, c.home ? { home: c.home } : {}, { files: files }));
+    if (/^(parity_pending|old|dead)$/.test(c.cls)) cobi.push(Object.assign({ to: to, class: c.cls, n: n }, c.home ? { home: c.home } : {}, c.waits ? { waits: c.waits } : {}, { files: files }));
   }
   P.w.close();
-  return { about: "Where every click in College Collections leads, written by scripts/cc_link_map.js from the code and the committed files. cc: the view itself, by address, with zero old and zero dead (tests/cc_link_map.test.js). cobi: mentions of an in-site address in the other published pages' code, and beside them those in two status files main rebuilds; only the old and dead ones are listed. The code's counts are a ceiling that only falls until step 7 of docs/plans/college_collections_plan.md takes them to zero.",
+  return { about: "Where every click in College Collections leads, written by scripts/cc_link_map.js from the code and the committed files. cc: the view itself, by address, with zero old and zero dead (tests/cc_link_map.test.js). cobi: mentions of an in-site address in the other published pages' code, and beside them those in two status files main rebuilds; only the parity_pending, old and dead ones are listed. parity_pending: an old address that still opens its old view, because the work done there has no place in College Collections yet; waits names what replaces it. The code's counts are a ceiling that only falls until step 7 of docs/plans/college_collections_plan.md takes them to zero.",
     cc: { states_opened: walk.states.length, rounds_opened: walk.states.filter((n) => /, a round$/.test(n)).length, copy_prompt_without_bot: walk.bare, addresses: nCC, outside_hosts: hosts, targets: cc }, cobi: { files_read: S.files, mentions: nCobi, in_status_files: nData, targets: cobi } };
 }
 module.exports = { build, page, router, classer, scanCobi, walkCC, go, settle, OUT };
@@ -205,7 +207,7 @@ if (require.main === module) {
     const s = JSON.stringify(m, null, 1) + "\n";
     if (process.argv.indexOf("--check") < 0) fs.writeFileSync(path.join(path.resolve(root), OUT), s);
     console.log("CC: " + JSON.stringify(m.cc.addresses) + " in " + m.cc.states_opened + " states; the rest of COBI: " + JSON.stringify(m.cobi.mentions) + " in " + m.cobi.files_read + " files; " + Math.round((Date.now() - t0) / 1000) + " s");
-    m.cc.targets.filter((x) => /^(old|dead)$/.test(x.class)).forEach((x) => console.log("  " + x.class + " " + x.to + " (" + x.from.join(", ") + ")"));
-    process.exit(m.cc.addresses.old || m.cc.addresses.dead ? 1 : 0);
+    m.cc.targets.filter((x) => /^(parity_pending|old|dead)$/.test(x.class)).forEach((x) => console.log("  " + x.class + " " + x.to + " (" + x.from.join(", ") + ")"));
+    process.exit(m.cc.addresses.parity_pending || m.cc.addresses.old || m.cc.addresses.dead ? 1 : 0);
   }).catch((e) => { console.error(e); process.exit(2); });
 }

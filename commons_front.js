@@ -6005,7 +6005,7 @@
     ".cmf-stat th, .cmf-stat td { padding:1px 6px; height:18px; text-align:right; white-space:nowrap; border-bottom:1px solid var(--cmn-line-soft); color:var(--cmn-ink); font-weight:400; }",
     ".cmf-stat thead th { color:var(--cmn-muted); font-weight:400; border-bottom:1px solid var(--cmn-line); }",
     ".cmf-stat th[scope=row], .cmf-stat thead th:first-child { text-align:left; }",
-    ".cmf-stat th[scope=row] button.cmn-word { font-size:11px; font-weight:400; min-height:0; font-family:inherit; }",
+    ".cmf-stat th[scope=row] button.cmn-word { font-size:11px; font-weight:400; min-height:24px; font-family:inherit; }",
     ".cmf-stat td.cmf-na { color:var(--cmn-muted); }",
     /* v6 (Sam, 8:55 PM PT): the same content, less vertical padding everywhere. */
     ".cmf-eta.cmf-eta-two { padding:3px 4px 4px; gap:3px; }",

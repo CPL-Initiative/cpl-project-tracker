@@ -35,7 +35,7 @@ check("(4) ⭐ the Pages allowlist publishes the daily scan, and the rest of kb/
 check("(4) the deploy fails if it goes missing", /"_site\/kb\/csr_out\/latest\.json"/.test(PG));
 check("(4) the retired CSR scripts are not published", !/^publish canonical_subj4\.js$/m.test(AL) && !/^publish csr_local_subjects\.js$/m.test(AL));
 check("(2) the builder aliases the old scan open for history", /#canonical-subj4\/list\/scan/.test(BUILD) && /OPEN_BEFORE/.test(BUILD));
-check("(2) tabs.js rewrites a CSR bookmark", /redirectCsr/.test(fs.readFileSync("tabs.js", "utf8")) && /commons\/lists\/subjects/.test(fs.readFileSync("tabs.js", "utf8")));
+check("(2) tabs.js rewrites a CSR bookmark", require("../commons_addresses.js").lands("#canonical-subj4") === "#commons/lists/subjects");
 check("(2) neither HTML still carries the CSR tab", ["index.html", "CPL_Dashboard.html"].every(function (f) { return fs.readFileSync(f, "utf8").indexOf('data-tab="canonical-subj4"') < 0; }));
 check("(2) nav_groups.js no longer lists the CSR tab", fs.readFileSync("nav_groups.js", "utf8").indexOf("canonical-subj4") < 0);
 check("(2) quickstart.js no longer routes to canonical-subj4", fs.readFileSync("quickstart.js", "utf8").indexOf("canonical-subj4") < 0);

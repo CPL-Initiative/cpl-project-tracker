@@ -1084,9 +1084,13 @@ async function seedCommonsBar(page, theme) {
   await page.waitForTimeout(300);
 }
 
-// The CPL Commons folded to one card (S729, S730): reached by its address, as a reload or a Needs you link lands.
+// The CPL Commons folded to one card (S729, S730): reached by its title, since #commons/card/<key> opens the card's list in College
+// Collections now (commons_addresses.js).
 async function seedCommonsFold(page, theme) {
-  await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "commons/card/courses") location.hash = "commons/card/courses"; });
+  await page.evaluate(() => { if (location.hash !== "#commons") location.hash = "commons"; });
+  await page.waitForSelector("#commons-root .cmf a[data-fold='courses']", { state: "attached", timeout: 60000 });
+  await page.waitForTimeout(1500);   /* the page's own click handler comes after its first draw */
+  await page.evaluate(() => document.querySelector("#commons-root .cmf a[data-fold='courses']").click());
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
   await page.waitForSelector("#cmf-foldview:not([hidden]) .cmf-card[data-key='courses']", { state: "attached", timeout: 60000 });
   await page.waitForTimeout(300);
@@ -4314,12 +4318,12 @@ module.exports = {
     seed: (page) => seedCommonsFrontOpen(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
-  /* The fold in place (S729) and Needs you's landing on it (S730): the page folded to one card at #commons/card/<key>,
+  /* The fold in place (S729) and Needs you's landing on it (S730): the page folded to one card,
      its trail and Open the full list, measured on the card Needs you's doubt link folds to. */
   "commons-fold": {
     file: "index.html",
     title: "CPL Commons: the page folded to one card",
-    routes: [{ hash: "commons/card/courses", name: "fold-courses" }],
+    routes: [{ hash: "commons", name: "fold-courses" }],
     widths: [390, 1280],
     seed: (page) => seedCommonsFold(page, "light"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
@@ -4343,7 +4347,7 @@ module.exports = {
   "commons-fold-dark": {
     file: "index.html",
     title: "CPL Commons: the page folded to one card, dark",
-    routes: [{ hash: "commons/card/courses", name: "fold-courses-dark" }],
+    routes: [{ hash: "commons", name: "fold-courses-dark" }],
     widths: [390, 1280],
     seed: (page) => seedCommonsFold(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],

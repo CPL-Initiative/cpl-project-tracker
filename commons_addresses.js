@@ -1,43 +1,63 @@
 /* commons_addresses.js — every old Commons address with its new home in College Collections (CC).
  *
- * One table, so "old view" is defined once. scripts/cc_link_map.js and its test read it now; the router reads it in step 7
- * of docs/plans/college_collections_plan.md, when each old address starts to land on its new home. An address that the
- * router already rewrites today (#canonical-subj4, #cr-reference, #commons/ase and the rest) is not listed: it lands on a
- * live view and nothing old draws.
+ * One table, so "old view" is defined once. The router (tabs.js) sends a visitor on from every row that lands today, and the link map
+ * (scripts/cc_link_map.js) reads every row. A row that names what it waits for still opens its old view: the work done there has no
+ * place in CC yet (docs/reference/commons_views_retirement_plan.md).
  *
- *   OLD    [the start of the old address, its home]. A home is an address, or a function of the parts that follow.
+ *   OLD    [the start of the old address, its home, what it waits for]. A home is an address, or a function of the parts that follow.
+ *          The first row that fits decides, so a longer address comes before the one it starts with.
  *   home   (an address) -> its new home, or "" when the address is not old.
+ *   lands  (an address) -> where the router sends it today, or "".
+ *   waits  (an address) -> what it waits for, or "". The link map calls such an address parity_pending, and nothing in CC may name one.
+ *
+ * An old address stays the key of its day-over-day history (commons_front.js, commons_curation_eta.js, kb/_build_commons_status.py).
+ * Only where it lands changes, so no trend starts over.
  */
 (function (root) {
   "use strict";
-  function jobAt(id, list) {
+  function jobAt(id) {
     var J = root && root.CPL_COMMONS_JOBS || (typeof require === "function" ? require("./commons_jobs.js") : null);
-    return id && J && J.entry(id) ? J.address(id) : "#commons/lists" + (list ? "/" + list : "");
+    return id && J && J.entry(id) ? J.address(id) : "#commons/lists";
   }
   /* The front page's cards, each with the list that carries it. */
   var CARDS = { colleges: "programs", programs: "programs", "courses-data": "course_slos", subjects: "subjects", courses: "courses", cr: "crs", exhibit: "exhibits", credentials: "credentials", interconnect: "connections" };
-  /* The Courses list's own filters that are a job on the Priority List. */
-  var FILTERS = { seedless: "confirm", doubt: "doubt" };
+  /* The credit recommendation queues that are a filter of their list. */
+  var QUEUES = ["todo", "suggested", "auto", "held", "done", "open", "names", "solo", "flagged"];
   var OLD = [
-    ["coci-lookup/list", function (p) { return jobAt(FILTERS[p[0]], "courses"); }],
+    ["commons/data", function (p) { return "#collect" + (p.length ? "/" + p.join("/") : ""); }],
+    ["commons/card", function (p) { return "#commons/lists" + (CARDS[p[0]] ? "/" + CARDS[p[0]] : ""); }],
+    ["commons/jobs", function (p) { return jobAt(p[0]); }, "step 7, second part: the desk holds what the Priority List sidebar holds"],
+    ["commons/needs-you", "#commons/lists", "step 7, second part: the desk holds what the Priority List sidebar holds"],
+    ["commons/subjects", "#commons/lists/subjects", "retirement item 14: a round on the Subjects list files a college's held subject code under a common subject"],
+    ["canonical-subj4", "#commons/lists/subjects"],
+    ["cr-reference", function (p) { return "#commons/lists/crs" + (QUEUES.indexOf(p[0]) >= 0 ? "/" + p[0] : ""); }],
+    ["unified-courses", "#commons/lists/courses"],
+    ["coci-lookup/courses/common", "#commons/lists/courses", "retirement item 15: Rename, Set the discipline and Confirm work from the Courses list"],
     ["coci-lookup/courses", "#commons/lists/courses"],
-    ["exhibits/list", function (p) { return jobAt(p[0] === "nosubj" ? "nosubj" : "", "exhibits"); }],
-    ["commons/subjects", "#commons/lists/subjects"],
-    ["commons/jobs", function (p) { return jobAt(p[0], ""); }],
-    ["commons/needs-you", "#commons/lists"],
-    ["commons/card", function (p) { return "#commons/lists" + (CARDS[p[0]] ? "/" + CARDS[p[0]] : ""); }]
+    ["coci-lookup/list/seedless", "#commons/lists/courses/job/confirm"],
+    ["coci-lookup/list/doubt", "#commons/lists/courses/job/doubt"],
+    ["coci-lookup/list", "#commons/lists/courses", "retirement item 15: the Courses list carries the local courses' own filters"],
+    ["exhibits/held", "#commons/lists/exhibits/titles"],
+    ["exhibits/conflict", "#commons/lists/exhibits/titles"],
+    ["exhibits/another-look", "#commons/lists/exhibits/look"],
+    ["exhibits/renamed", "#commons/lists/exhibits/renamed"],
+    ["exhibits/rename-batch", "#commons/lists/exhibits/rename"],
+    ["exhibits/list/nosubj", "#commons/lists/exhibits/job/nosubj"],
+    ["exhibits/list", "#commons/lists/exhibits", "retirement item 12: the Exhibits list carries the exhibit filters"]
   ];
-  function home(address) {
+  function find(address) {
     var a = String(address || "").replace(/^#/, "").replace(/\/+$/, "");
     for (var i = 0; i < OLD.length; i++) {
-      if (a === OLD[i][0] || a.indexOf(OLD[i][0] + "/") === 0) {
-        var rest = a.slice(OLD[i][0].length + 1).split("/").filter(Boolean);
-        return typeof OLD[i][1] === "function" ? OLD[i][1](rest) : OLD[i][1];
-      }
+      if (a !== OLD[i][0] && a.indexOf(OLD[i][0] + "/") !== 0) continue;
+      var rest = a.slice(OLD[i][0].length + 1).split("/").filter(Boolean), h = OLD[i][1];
+      return { home: typeof h === "function" ? h(rest) : h, waits: OLD[i][2] || "" };
     }
-    return "";
+    return { home: "", waits: "" };
   }
-  var api = { OLD: OLD, CARDS: CARDS, home: home };
+  function home(address) { return find(address).home; }
+  function lands(address) { var f = find(address); return f.waits ? "" : f.home; }
+  function waits(address) { return find(address).waits; }
+  var api = { OLD: OLD, CARDS: CARDS, home: home, lands: lands, waits: waits };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.CPL_COMMONS_ADDRESSES = api;
 })(typeof window !== "undefined" ? window : null);

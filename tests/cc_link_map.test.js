@@ -21,7 +21,7 @@ const names = (t) => t.map((x) => x.to + " (" + (x.from || Object.keys(x.files))
   /* One page for the controls; the map builds its own. */
   const P = M.page(process.cwd(), "all"); M.go(P, "#commons/lists"); await M.settle(60);
   const cls = M.classer(process.cwd(), P), is = async (to, want) => { const c = await cls(to); check("(C) " + to + " reads as " + want, c.cls === want, JSON.stringify(c)); return c; };
-  for (const [to, want] of [["#coci-lookup/list/seedless", "old"], ["#commons/jobs/misfile", "old"], ["#unified-courses", "old"], ["#commons/ase", "redirect"], ["#collect/hunts", "redirect"], ["#cr-reference/open", "redirect"],
+  for (const [to, want] of [["#coci-lookup/list/seedless", "redirect"], ["#commons/jobs/misfile", "parity_pending"], ["#unified-courses", "redirect"], ["#coci-lookup/courses/common", "parity_pending"], ["#commons/subjects/held", "parity_pending"], ["#commons/subjects/statewide", "parity_pending"], ["#commons/card/courses", "redirect"], ["#commons/ase", "redirect"], ["#collect/hunts", "redirect"], ["#cr-reference/open", "redirect"],
     ["#no-such-tab/view", "dead"], ["#commons/lists/no-such-list", "dead"], ["#commons/lists/crs/no-such-filter", "dead"], ["#commons/lists/courses/job/no-such-job", "dead"], ["#commons/lists/exhibits/job/misfile", "dead"],
     ["grokbot://app/v1/agent?id=00000000-0000-0000-0000-000000000000", "dead"], ["library/no-such-page.html", "dead"], ["#commons/lists/courses", "live_cc"], ["#commons/lists/crs/todo", "live_cc"],
     ["#program-requirements", "live_cobi"], ["#exhibit-adoption", "live_cobi"], ["#commons/bar/outlines", "live_cobi"], ["https://www.example.org/", "outside"]]) await is(to, want);
@@ -40,9 +40,9 @@ const names = (t) => t.map((x) => x.to + " (" + (x.from || Object.keys(x.files))
   P.w.close();
 
   const map = await M.build({ root: process.cwd() }), t = map.cc.targets, kept = json(M.OUT);
-  const bad = t.filter((x) => /^(old|dead)$/.test(x.class));
-  check("(L) CC holds no old and no dead address", !bad.length && !map.cc.addresses.old && !map.cc.addresses.dead, names(bad));
-  check("(L) the committed map says the same", !kept.cc.addresses.old && !kept.cc.addresses.dead && !kept.cc.targets.some((x) => /^(old|dead)$/.test(x.class)));
+  const bad = t.filter((x) => /^(parity_pending|old|dead)$/.test(x.class));
+  check("(L) CC holds no old, no waiting and no dead address", !bad.length && !map.cc.addresses.old && !map.cc.addresses.dead, names(bad));
+  check("(L) the committed map says the same", !kept.cc.addresses.old && !kept.cc.addresses.dead && !kept.cc.targets.some((x) => /^(parity_pending|old|dead)$/.test(x.class)));
   check("(L) the walk opened every list, by its own address", lists.every((l) => t.some((x) => x.to === "#commons/lists/" + l)), lists.filter((l) => !t.some((x) => x.to === "#commons/lists/" + l)).join(" "));
   const jobless = open.filter((id) => !t.some((x) => new RegExp("^#commons/lists/[a-z_]+/job/" + id + "$").test(x.to) && x.from.indexOf("AI Assist") >= 0) || !t.some((x) => new RegExp("^https://cpl-initiative\\.github\\.io/cpl-project-tracker/#commons/lists/[a-z_]+/job/" + id + "$").test(x.to)));
   check("(L) every open job is linked from AI Assist, and its prompt names its filtered list", !jobless.length, jobless.join(" "));
@@ -56,7 +56,9 @@ const names = (t) => t.map((x) => x.to + " (" + (x.from || Object.keys(x.files))
   check("(A) nothing in AI Assist, a prompt or a card's numbers names an old place", !six.length, names(six));
 
   const was = kept.cobi.mentions, now = map.cobi.mentions;
-  check("(R) the rest of COBI names no more old addresses than before", now.old <= was.old, now.old + " now, " + was.old + " in " + M.OUT + ". A new link goes to the address commons_addresses.js gives; after a fall, run node scripts/cc_link_map.js.");
+  const left = (m) => m.old + m.parity_pending;
+  check("(R) the rest of COBI names no more old addresses than before", left(now) <= left(was), left(now) + " now, " + left(was) + " in " + M.OUT + ". A new link goes to the address commons_addresses.js gives; after a fall, run node scripts/cc_link_map.js.");
+  check("(R) each old address left waits for a step or a retirement item, and the map says which", !now.old && kept.cobi.targets.every((x) => x.class !== "parity_pending" || /^(retirement item|step) \d+/.test(x.waits)), now.old + " old");
   check("(R) the rest of COBI names no dead address", !now.dead, names(map.cobi.targets.filter((x) => x.class === "dead")));
   check("(R) the scan read the published code", map.cobi.files_read > 100 && now.live_cobi > 100, map.cobi.files_read + " files");
 

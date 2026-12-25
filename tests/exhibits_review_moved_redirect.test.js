@@ -19,6 +19,7 @@ function land(hash) {
   </body></html>`;
   const w = new JSDOM(html, { url: "https://example.org/index.html" + hash, runScripts: "outside-only" }).window;
   w.scrollTo = function () {};
+  w.eval(fs.readFileSync("commons_addresses.js", "utf8"));   /* the table the router reads, loaded before it as in the HTML */
   w.eval(fs.readFileSync("tabs.js", "utf8"));
   w.document.dispatchEvent(new w.Event("DOMContentLoaded"));
   return w;
@@ -30,7 +31,7 @@ function open(w, tab) { return w.document.querySelector('.cpl-tab-pane[data-tab=
   const w = land(p[0]);
   check(p[0] + " opens the Commons Exhibits list on " + p[1], w.location.hash === "#commons/lists/exhibits/" + p[1] && open(w, "commons"), w.location.hash);
 });
-["#exhibits", "#exhibits/list", "#exhibits/list/nosubj", "#exhibits/requests", "#exhibits/rules", "#exhibits/cpl-ai", "#exhibits/helder"].forEach(function (h) {
+["#exhibits", "#exhibits/list", "#exhibits/list/noissuer", "#exhibits/requests", "#exhibits/rules", "#exhibits/cpl-ai", "#exhibits/helder"].forEach(function (h) {
   const w = land(h);
   check(h + " stays on the Exhibits tab", w.location.hash === h && open(w, "exhibits"), w.location.hash);
 });

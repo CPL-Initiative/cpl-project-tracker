@@ -308,7 +308,7 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
   check("⭐ the load-error notice fires when the status file cannot be read", /The Commons’ figures could not be read|The Commons' figures could not be read/.test(txt(e.d.getElementById("commons-root"))));
 
   // (6) addresses, the greeting, tokens
-  check("tabs.js folds #collect into the Commons tab and rewrites #commons/data to #collect", /'collect': \['commons', 'collect'\]/.test(TABS) && /\^commons\\\/data\(\\\/\.\*\)\?\$/.test(TABS) && /'#collect' \+/.test(TABS));
+  check("tabs.js folds #collect into the Commons tab and rewrites #commons/data to #collect", /'collect': \['commons', 'collect'\]/.test(TABS) && require("../commons_addresses.js").lands("#commons/data/hunts") === "#collect/hunts");
   check("a bookmarked #commons/details redirects to the front page; the decision record stays",
     /function retiredCommonsTo/.test(COMMONS) && /a\[0\] === "details" && a\[1\] === "decisions"/.test(COMMONS)
     && /return "commons"/.test(COMMONS));

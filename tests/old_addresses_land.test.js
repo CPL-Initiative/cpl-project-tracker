@@ -1,0 +1,54 @@
+// Every old Commons address lands on its new home (College Collections, step 7 of docs/plans/college_collections_plan.md).
+//
+//   (T) both pages load the table before the router, or no old address would land at all
+//   (L) each row that lands, and an address below it, goes through the real router to its home; no home is itself an old address
+//   (W) each row that waits still opens its own view, and says what it waits for
+//   (H) no trend starts over: the status builder still names each queue by the address its history is kept under
+//   (S) the Courses and Programs tab gives a sign-in link its own address, not one that lands somewhere else
+"use strict";
+const fs = require("fs"), { JSDOM } = require("jsdom"), A = require("../commons_addresses.js");
+const results = [], check = (n, ok, why) => results.push([n, !!ok, why]);
+const read = (f) => fs.readFileSync(f, "utf8");
+
+["index.html", "CPL_Dashboard.html"].forEach((f) => {
+  const H = read(f), a = H.indexOf('<script src="commons_addresses.js"></script>'), t = H.indexOf('<script src="tabs.js"></script>');
+  check("(T) " + f + " loads the table before the router", a > 0 && t > a, a + " " + t);
+});
+
+const TABS = ["dashboard", "commons", "coci-lookup", "exhibits"];
+function land(hash) {
+  const dom = new JSDOM("<!doctype html><html><body><nav class=\"cpl-tabs\">" + TABS.map((t) => '<button class="cpl-tab" data-tab="' + t + '">' + t + "</button>").join("") + "</nav>"
+    + TABS.map((t) => '<div class="cpl-tab-pane" data-tab="' + t + '"></div>').join("") + "</body></html>", { url: "https://example.org/index.html" + hash, runScripts: "outside-only" }), w = dom.window;
+  w.scrollTo = () => {}; w.requestAnimationFrame = (f) => f();
+  w.eval(read("commons_addresses.js")); w.eval(read("tabs.js"));
+  w.document.dispatchEvent(new w.Event("DOMContentLoaded"));
+  const out = { hash: String(w.location.hash), tab: w.CPL_TABS.current() };
+  w.close();
+  return out;
+}
+A.OLD.forEach(([start, , waits]) => {
+  /* A longer row may own the address below this one, so ask the table which row answers. */
+  [start, start + "/anything"].forEach((x) => {
+    const h = "#" + x, got = land(h), want = A.lands(h);
+    if (waits) { check("(W) " + h + " still opens its own view", got.hash === h && got.tab === start.split("/")[0], got.hash); return; }
+    check("(L) " + h + " lands on " + want, want && got.hash === want && got.tab === "commons", got.hash + " on " + got.tab);
+    check("(L) " + want + " is no old address", !A.home(want), A.home(want));
+  });
+  if (waits) check("(W) " + start + " names the step or retirement item it waits for", /^(retirement item|step) \d+.*: \S/.test(waits), waits);
+});
+/* The brief's step 17, each by the address people hold. */
+const STEP17 = { "#coci-lookup/list/seedless": "#commons/lists/courses/job/confirm", "#coci-lookup/list/seedless/confirm/Biology": "#commons/lists/courses/job/confirm", "#coci-lookup/list/doubt": "#commons/lists/courses/job/doubt",
+  "#coci-lookup/courses": "#commons/lists/courses", "#unified-courses": "#commons/lists/courses", "#exhibits/list/nosubj": "#commons/lists/exhibits/job/nosubj", "#commons/card/courses": "#commons/lists/courses", "#commons/card/exhibit": "#commons/lists/exhibits", "#commons/card/no-such-card": "#commons/lists" };
+Object.keys(STEP17).forEach((h) => check("(L) ⭐ " + h + " lands on " + STEP17[h], land(h).hash === STEP17[h], land(h).hash));
+["#commons", "#commons/lists/courses", "#coci-lookup", "#coci-lookup/programs", "#exhibits", "#exhibits/requests"].forEach((h) => check("(L) " + h + " is left alone", land(h).hash === h, land(h).hash));
+
+const BUILD = read("kb/_build_commons_status.py");
+[["#coci-lookup/list/seedless", '"#coci-lookup/list/seedless"'], ["#exhibits/list/nosubj", '"open": tab + "/list/nosubj"']].forEach(([a, code]) =>
+  check("(H) ⭐ the status builder still keeps " + a + "'s history under that address (to change it, alias it in OPEN_BEFORE)", BUILD.indexOf(code) > 0));
+
+check("(S) the Courses view's own address is the tab's, since /courses is the Commons' list now", /return state\.view === "courses" \? TAB : TAB \+ "\/" \+ state\.view;/.test(read("coci_lookup.js")) && land("#coci-lookup").tab === "coci-lookup");
+
+let pass = 0;
+results.forEach(([n, ok, why]) => { if (!ok) console.log("FAIL " + n + (why == null || why === "" ? "" : "\n     " + why)); else pass++; });
+console.log(pass + "/" + results.length + " checks passed");
+process.exit(pass === results.length ? 0 : 1);

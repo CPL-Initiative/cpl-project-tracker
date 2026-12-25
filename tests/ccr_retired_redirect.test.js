@@ -10,13 +10,16 @@ function land(hash) {
     <nav class="cpl-tabs">
       <button class="cpl-tab" data-tab="dashboard">Dashboard</button>
       <button class="cpl-tab" data-tab="coci-lookup">Courses and Programs</button>
+      <button class="cpl-tab" data-tab="commons">CPL Commons</button>
     </nav>
     <div class="cpl-tab-pane" data-tab="dashboard"></div>
     <div class="cpl-tab-pane" data-tab="coci-lookup"></div>
+    <div class="cpl-tab-pane" data-tab="commons"></div>
   </body></html>`;
   const dom = new JSDOM(html, { url: "https://example.org/index.html" + hash, runScripts: "outside-only" });
   const w = dom.window;
   w.scrollTo = function () {};
+  w.eval(fs.readFileSync("commons_addresses.js", "utf8"));   /* the table the router reads, loaded before it as in the HTML */
   w.eval(fs.readFileSync("tabs.js", "utf8"));
   w.document.dispatchEvent(new w.Event("DOMContentLoaded"));
   return w;
@@ -24,10 +27,10 @@ function land(hash) {
 
 ["#unified-courses", "#unified-courses/list", "#unified-courses/map", "#unified-courses/list/anything"].forEach(function (h) {
   const w = land(h);
-  check(h + " rewrites to #coci-lookup/courses and opens it", w.location.hash === "#coci-lookup/courses" &&
-    w.document.querySelector('.cpl-tab-pane[data-tab="coci-lookup"]').classList.contains("active"), w.location.hash);
+  check(h + " rewrites to #commons/lists/courses and opens it", w.location.hash === "#commons/lists/courses" &&
+    w.document.querySelector('.cpl-tab-pane[data-tab="commons"]').classList.contains("active"), w.location.hash);
 });
-check("a longer name sharing the prefix is left alone", land("#unified-courses-old").location.hash !== "#coci-lookup/courses");
+check("a longer name sharing the prefix is left alone", land("#unified-courses-old").location.hash !== "#commons/lists/courses");
 
 check("neither HTML still carries the tab, its pane or its script", ["index.html", "CPL_Dashboard.html"].every(function (f) {
   const t = fs.readFileSync(f, "utf8");
