@@ -67,7 +67,7 @@ function mount(opt) {
   w.CPL_SESSION = { get: () => s, isFresh: () => true, ensureFresh: () => Promise.resolve(s), authHeaders: (x) => Object.assign({ apikey: "k", Authorization: "Bearer k" }, x || {}) };
   w.prompt = () => "needs a look";
   const job = (id, n) => ({ id, name: "Job " + id, card: "courses", pillar: "Curate", list: "sam", list_n: n, metric: "12 courses to rule on", order: { stage: 3, stage_name: "Courses" }, rank: {}, prompt: "COBI Courses bot, lightning round\nStart with: BIOL M1001.\nHolds: Nothing moves before the next re-mint." });
-  const files = { "kb/status/priority_items.json": { generated_at: "2026-12-25T00:00:00Z", order_of_operations: { stages: [], gates: {}, cards: [] }, items: [job("misfile", 1), job("confirm", 2), job("doubt", 3), job("foldlook", 4), job("foldretire", 5), job("nosubj", 6)], card_items: [] },
+  const files = { "kb/status/priority_items.json": { generated_at: "2026-12-25T00:00:00Z", order_of_operations: { stages: [], gates: {}, cards: [] }, items: [job("misfile", 1), job("confirm", 2), job("doubt", 3), job("foldlook", 4), job("foldretire", 5), job("nosubj", 6), job("codes", 7)], card_items: [] },
     "kb/reference/misfile_held.json": HELD, "kb/reference/misfile_rulings.json": FILE, "kb/discipline_canonical_subj4.json": { disciplines: { Biology: { canonical_subj4: "BIOL" }, Chemistry: { canonical_subj4: "CHEM" }, Physics: { canonical_subj4: "PHYS" } } },
     "unified_courses_index.js": "window.UC=" + JSON.stringify(HELD.rows.map((r) => [r.mid, r.title, "BIOL", "Course"]).concat(opt.courses || [])) + ";" };
   Object.assign(files, opt.files || {});
@@ -76,6 +76,7 @@ function mount(opt) {
     const m = (o && o.method) || "GET", u = decodeURIComponent(String(url));
     if (/kb_curation/.test(u)) {
       sent.push({ m, u, body: o && o.body ? JSON.parse(o.body) : null });
+      if (opt.meanwhile) opt.meanwhile(m, live);   /* someone else saves between this page's read and its write */
       /* The table's own rules: an insert that keeps what stands, or one that merges; a delete by field, course, time and owner. */
       const Q = new URL(String(url)).searchParams, set = (v) => (/^in\.\(/.test(v || "") ? v.slice(4, -1).split(/,(?=")|,(?=[a-z_0-9]+(?:,|$))/).map((x) => x.replace(/^"|"$/g, "").replace(/\\(.)/g, "$1")) : /^eq\./.test(v || "") ? [v.slice(3)] : null);
       if (m === "POST") {
@@ -91,6 +92,7 @@ function mount(opt) {
       }
       const F = set(Q.get("field")), C = Q.get("course_id") || "", ids = set(C), T = set(Q.get("reviewed_at")), E = set(Q.get("reviewer_email"));
       const hit = live.filter((r) => (!F || F.indexOf(r.field) >= 0) && (!ids || ids.indexOf(r.course_id) >= 0) && (!/^like\./.test(C) || r.course_id.indexOf(C.slice(5).replace(/[*%]$/, "")) === 0) && (!T || T.indexOf(r.reviewed_at) >= 0) && (!E || !r.reviewer_email || E.indexOf(r.reviewer_email) >= 0));
+      if (m === "PATCH") { hit.forEach((r) => Object.assign(r, JSON.parse(o.body))); return answer(true, 200, hit); }
       if (m === "DELETE") { hit.forEach((r) => live.splice(live.indexOf(r), 1)); return answer(true, 200, hit); }
       if (opt.dead && (/field=eq\.ccr_procedure_request/.test(u) || opt.job) && opt.dead(u)) return answer(false, 500, { message: "down" });
       return answer(true, 200, hit);
@@ -264,6 +266,63 @@ function mount(opt) {
   check("(D) ⭐ when part of a save changed since, Undo leaves the also list as it is now", /^Undone for 1 of 2\./.test(p.said()) && p.live.some((r) => r.field === "cross_listed_disciplines" && r.value === "Physics, Chemistry"), p.said() + JSON.stringify(p.live));
   p = DT({}); await p.open(); p.live.push({ course_id: "BIOL M1002", field: "discipline", value: "Physics", reviewed_at: "2026-12-25T18:00:00Z" }); await p.press(p.key("a"));
   check("(D) ⭐ a subject someone saved meanwhile stops the press and stands", !p.writes().length && /^Not saved: Physics was saved as the common subject of BIOL M1002 after this page opened\. That save stands\.$/.test(p.said()) && p.item() === "BIOL M1001 Course 1", p.said());
+
+  {
+  /* (S) codes: one local subject code and the name a catalog prints for it, at every college that prints it so. */
+  const COLS = ["code", "printed_name", "common", "common_source", "common_confidence", "title_state", "credit_courses"], blank = [null, null, null, "printed"];
+  const LT = { columns: COLS, colleges: [
+    { college: "A College", slug: "a", rows: [["BI", "Biology Studies"].concat(blank, 12), ["GS", "Gunsmithing", "CHEM", "subject_map", null, "printed", 5], ["OK", "Okay", "BIOL", "statewide_filing", null, "printed", 9], ["NO", "Not One", null, null, null, "not_a_subject", 4]] },
+    { college: "B College", slug: "b", rows: [["BI", "Biology Studies"].concat(blank, 7), ["GS", "Gender Studies"].concat(blank, 3)] },
+    { college: "C College", slug: "c", rows: [["BI", "Biology Studies"].concat(blank, 2)] }] };
+  const rec = (code, to, n) => ({ code, common: { code: to, confidence: n, why: "The title names it." } });
+  const RECS = { colleges: [{ slug: "a", rows: [rec("BI", "BIOL", 95)] }, { slug: "b", rows: [rec("BI", "BIOL", 91), rec("GS", "PHYS", 60)] }, { slug: "c", rows: [rec("BI", "BIOL", 93)] }] };
+  const CALLS = { codes: [{ code: "GS", recommend: { common: "CHEM", confidence: 0.4 }, titles: ["Rifle Repair"], local_titles: [["Gunsmithing", ["A College"]], ["Gender Studies", ["B College"]]] }, { code: "OK", filing: { common: "BIOL" } }] };
+  const id = (slug, code) => "SUBJ:" + slug + "|" + code + "|credit", F2 = "subject_decision", T0 = "2026-12-24T01:00:00Z";
+  const saved = (slug, code, v) => ({ course_id: id(slug, code), field: F2, value: JSON.stringify(v), reviewed_at: T0, reviewer_email: "x@example.org" });
+  const SF = (o) => Object.assign({ job: "codes", list: "subjects", files: { "kb/status/local_subject_titles.json": LT, "kb/status/local_subject_recommendations.json": RECS, "kb/status/statewide_subject_codes.json": CALLS } }, o || {});
+  const at2 = (q, slug, code) => { const r = q.live.filter((x) => x.course_id === id(slug, code) && x.field === F2)[0]; return r ? r.value : null; }, val = (q, slug, code) => JSON.parse(at2(q, slug, code) || "{}");
+  p = mount(SF()); await p.open();
+  check("(S) ⭐ one code and printed name at a time, at every college that prints it so, with the lowest confidence of its pick", p.item() === "BI, Biology Studies" && /Printed as Biology Studies at 3 colleges, 21 credit courses\./.test(p.all()) && /A College, BI: 12 credit courses/.test(p.all()) && /91/.test(p.all()) && /File it under BIOL Biology\. The title names it\./.test(p.all()), p.all().slice(0, 400));
+  check("(S) ⭐ what is settled stays out: a statewide filing, and a code marked as no subject", /3 local codes wait/.test(p.all()), p.all().slice(0, 90));
+  await p.press(p.key("s"));
+  check("(S) ⭐ one code with two printed names is two items, the surer first", p.item() === "GS, Gender Studies" && /The same code means something else at other colleges:.*Gunsmithing \(A College\)/.test(p.all()), p.item() + p.all().slice(0, 300));
+
+  const title = saved("a", "BI", { local_title: "Bio", source_url: "https://a.example/bio" }), other = saved("c", "BI", { common_code: "PHYS" });
+  p = mount(SF({ live: [Object.assign({}, title), Object.assign({}, other)] })); await p.open();
+  check("(S) ⭐ a college with a saved common subject has left the item; one with only a title has not", /at 2 colleges, 19 credit courses/.test(p.all()), p.all().slice(0, 200));
+  await p.press(p.key("a"));
+  let W = p.writes(), a2 = val(p, "a", "BI"), b2 = val(p, "b", "BI");
+  check("(S) ⭐ a save adds the new row, and changes the title's row only while it is still the row the page read", W.length === 2 && W[0].m === "POST" && W[0].body.length === 1 && W[1].m === "PATCH" && W[1].u.indexOf("reviewed_at=eq." + T0) > 0, JSON.stringify(W.map((x) => x.m + " " + x.u)));
+  check("(S) ⭐ each row says what it filed, why it was sure and what stood before; the saved title stays", b2.common_code === "BIOL" && b2.via === "cc-round" && b2.confidence === 91 && b2.before === null && a2.common_code === "BIOL" && a2.local_title === "Bio" && a2.source_url === "https://a.example/bio" && a2.before === title.value, JSON.stringify([a2, b2]));
+  check("(S) the page says where it landed, and the other college's answer stands", /Saved: BI, Biology Studies is under BIOL Biology at 2 colleges\./.test(p.said()) && at2(p, "c", "BI") === other.value, p.said());
+  await p.press(p.key("u"));
+  check("(S) ⭐ Undo takes the added row back and gives the title's row its earlier value", at2(p, "b", "BI") === null && at2(p, "a", "BI") === title.value && at2(p, "c", "BI") === other.value && p.item() === "BI, Biology Studies" && /Undone/.test(p.said()), JSON.stringify(p.live) + p.said());
+
+  p = mount(SF({ live: [Object.assign({}, title)], meanwhile: (m, live) => { if (m === "PATCH") Object.assign(live.filter((x) => x.course_id === id("a", "BI"))[0], { value: '{"common_code":"CHEM"}', reviewed_at: "2026-12-25T17:59:00Z" }); } })); await p.open();
+  await p.press(p.key("a"));
+  check("(S) ⭐ an answer someone saves at that moment stands, and the page says so", val(p, "a", "BI").common_code === "CHEM" && val(p, "b", "BI").common_code === "BIOL" && /at 2 colleges\. 1 college keeps a saved answer\./.test(p.said()), JSON.stringify(p.live) + p.said());
+
+  const find = async (q, w) => { const e = q.$("#ccol-find"); e.value = w; e.form.dispatchEvent(new q.w.Event("submit", { bubbles: true, cancelable: true })); await settle(); };
+  p = mount(SF({ live: [Object.assign({}, other)] })); await p.open();
+  await find(p, "gs");
+  check("(S) ⭐ Find a local code brings up every printed name of a code, with where each college stands", /Item 1 of 2 for gs\./.test(p.all()) && /A College, GS: 5 credit courses, under CHEM Chemistry, the subject map/.test(p.all() + (await p.press(p.key("s")), p.all())), p.all().slice(0, 400));
+  await find(p, "zz");
+  check("(S) a code nobody uses says so, and the box keeps the cursor", p.said() === "No local code on file starts with zz." && p.d.activeElement.id === "ccol-find", p.said());
+  await find(p, "OK");
+  check("(S) ⭐ a settled code opens too, with what settled it", p.item() === "OK, Okay" && /under BIOL Biology, the statewide list/.test(p.all()), p.all().slice(0, 300));
+  await p.press(p.key("c")); await p.pick("#ccol-round-to", "Physics"); await p.press(p.key("a"));
+  check("(S) ⭐ and can be corrected for the colleges that print it so", val(p, "a", "OK").common_code === "PHYS" && /Saved: OK, Okay is under PHYS Physics at 1 college\./.test(p.said()), p.said());
+  await find(p, "BI");
+  check("(S) a person's saved answer shows as one", /C College, BI: 2 credit courses, under PHYS Physics, a person’s save/.test(p.all()), p.all().slice(0, 400));
+  await p.press(p.key("a"));
+  check("(S) ⭐ looked up on purpose, a saved answer can be changed, and its row holds what it was", val(p, "c", "BI").common_code === "BIOL" && val(p, "c", "BI").before === other.value && /at 3 colleges/.test(p.said()), JSON.stringify(val(p, "c", "BI")) + p.said());
+  await p.press(p.key("u"));
+  check("(S) ⭐ Undo gives it back", at2(p, "c", "BI") === other.value && at2(p, "a", "BI") === null, JSON.stringify(p.live));
+  p.live.filter((x) => x.course_id === id("c", "BI"))[0].value = '{"common_code":"CHEM"}'; await p.press(p.key("a"));
+  check("(S) ⭐ but not when it changed after the page showed it", val(p, "c", "BI").common_code === "CHEM" && /at 2 colleges\. 1 college keeps a saved answer\./.test(p.said()), p.said());
+  await p.press(p.$("#ccol-find-back"));
+  check("(S) ⭐ going back reads the list and its saves afresh", !p.$("#ccol-find-back") && /2 local codes wait/.test(p.all()) && p.item() === "GS, Gender Studies", p.all().slice(0, 120));
+  }
 
   let pass = 0;
   /* (L) */
