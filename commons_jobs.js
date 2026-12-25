@@ -523,6 +523,12 @@
     if (!b || !b.area) return { area: "COBI", href: "" };
     return { area: b.area, href: BOT_ID.test(String(b.id || "")) ? BOT_SCHEME + "?id=" + encodeURIComponent(b.id) : "" };
   }
+  /* The bot that owns a card (kb/reference/cobi_area_bots.json), through the same link builder a job's bot has; null when nobody owns it. */
+  var BOTS = "kb/reference/cobi_area_bots.json";
+  function cardBot(reg, card) {
+    var b = ((reg && reg.bots) || []).filter(function (x) { return (x.cards || []).indexOf(card) >= 0; })[0], out = b && bot({ owner_bot: b });
+    return out && out.href ? out : null;
+  }
   /* The lines of the job's prompt a person reads on the page: where to start, what they can rule on, what holds. */
   function said(it, label) {
     var hit = String((it && it.prompt) || "").split("\n").filter(function (l) { return l.indexOf(label + ": ") === 0; })[0];
@@ -547,7 +553,7 @@
     return out.join("\n");
   }
 
-  var api = { JOBS: JOBS, entry: entry, address: address, read: read, bot: bot, said: said, stage: stage, prompt: prompt,
+  var api = { JOBS: JOBS, entry: entry, address: address, read: read, bot: bot, cardBot: cardBot, BOTS: BOTS, said: said, stage: stage, prompt: prompt,
     rules: { jobs: RULINGS, merge: mergeRulings, ruled: isRuled, file: fileRulings, live: liveRulings, foldlookKey: foldlookKey },
     rounds: ROUNDS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

@@ -2520,7 +2520,30 @@
     if (!t || isNaN(t)) return "";
     return "Priority List figures as of " + t.toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) + " PT.";
   }
+  /* Open <area> bot, beside every Copy prompt (Sam, 2026-12-25: "include a buttons to open the correct bot so I can paste prompt and
+     work"). One press copies the prompt, then opens the bot it is pasted into. A list or job nobody owns shows no button. */
+  var AREA = { reg: null, asked: null };
+  function loadBots() {
+    if (!AREA.asked && jobTable()) AREA.asked = getJSON(jobTable().BOTS).then(function (j) { AREA.reg = j; }).catch(function () { AREA.asked = null; });
+    return AREA.asked || Promise.resolve();
+  }
+  function listBot(list) { return jobTable() && jobTable().cardBot(AREA.reg, LIST_CARD[cardOf(list)]); }
+  function botLink(b, text, say, id) {
+    if (!b || !b.href) return null;
+    var a = el("a", { class: "ccol-ai-go", "data-bot": b.area, href: b.href, text: "Open " + b.area + " bot" });
+    if (id) a.id = id;
+    a.addEventListener("click", function (e) {
+      var clip = typeof navigator !== "undefined" && navigator.clipboard;
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (!clip || !clip.writeText) { say("Select the prompt and copy it. Then paste it in the " + b.area + " bot."); return; }
+      e.preventDefault();
+      function open() { window.location.href = b.href; }
+      clip.writeText(text()).then(function () { say("Copied. Paste it in the " + b.area + " bot."); open(); }, function () { say("Copy was blocked. Select the prompt and copy it. Then paste it in the " + b.area + " bot."); open(); });
+    });
+    return a;
+  }
   function loadPriority() {
+    loadBots();
     if (!PRIO.asked) PRIO.asked = getJSON(PRIORITY).then(function (j) {
       if (!j || !Array.isArray(j.items) || !Array.isArray(j.card_items)) throw new Error("shape");
       PRIO.data = j; PRIO.error = "";
