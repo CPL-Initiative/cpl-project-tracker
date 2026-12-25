@@ -228,7 +228,7 @@ function loadCommons(hash) {
   const cd = loadCommons("#collect");
   await cd.M.boot(); await settle();
   const cdl = Array.from(cd.d.querySelectorAll("#tab-commons > #cpl-back-needs a")).map(txt);
-  check("(3) College Data Collection still carries only Back to CPL Commons", cdl.join("|") === "Back to CPL Commons", cdl.join("|"));
+  check("(3) College Data Collection opens over College Collections, so it carries no way back", cdl.length === 0, cdl.join("|"));
 
   let pass = 0;
   for (const [name, ok, why] of results) { console.log((ok ? "  ok  " : "  FAIL ") + name + (ok || why === undefined ? "" : "  — " + why)); if (ok) pass++; }
