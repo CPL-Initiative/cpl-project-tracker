@@ -12,11 +12,11 @@ Sky 879 is still working when this is written (18:51Z). It is a saving checkpoin
 the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, the Pipeline tab, a new KB note
 and the whole-harvest measure (no re-mint, no data load, no tab change).
 
-## The live notes (19:57Z; newer than the checkpoint's copy)
+## The live notes (19:58Z; newer than the checkpoint's copy)
 - **Merged:** #5485 (the checkpoint) and #5483 (step 5b, the *confirm* and *doubt* rounds; COBIx *No blockers*). The eleventh compact's line is on #3358.
 - **#5486 merged (19:32Z; COBIx *No blockers*):** the round's form saves the reason a person typed.
 - **[#5488](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5488) OPEN,** ready and subscribed since 19:39Z, head `5ca26889`, `claude/cid-folds-follow-remints`: `python3 kb/_build_cid_pattern_folds.py --refresh` brings the C-ID fold file up to today (Priority List job `foldstale`, 66 to none: 25 renumbered,
-  38 landed, 3 left out). Every test that reads the file passes. `check_generated.sh` is clean. At 19:52Z all six suites and four of six lints had passed. **Left:** post its Ready line once `test` passes on that head. **Then an option for COBIx:** let main's job run `--refresh` after the members file changes, so nobody has to remember it.
+  38 landed, 3 left out). Every test that reads the file passes. `check_generated.sh` is clean. `test` passed; **Ready line posted 19:57Z.** Do not push to it. **Then an option for COBIx:** let main's job run `--refresh` after the members file changes, so nobody has to remember it.
 - **Step 6, first part, is finished** on `claude/cc-step-6-fold-rounds` (pushed, no pull request yet): the `foldlook` (88 common courses for 237 local ones) and `foldretire` (85) rounds, the reader `kb/fold_rulings.py`, and a refresh that carries the rulings out (a course ruled *fold*
   joins the folds, one ruled *keep* moves to `kept`, an M-ID ruled *retire* or *keep* moves to `ruled_mids`; *With Support* never folds). The page needed no change for it. The re-mint playbook now files the live rulings first. Eight deliberate breaks of the carry, all caught. **The branch
   sits on a local stand-in for #5488 (`7f43b753`), so it opens only after #5488 merges:** `git rebase --onto origin/main 7f43b753 claude/cc-step-6-fold-rounds`, then `--refresh` once more, `check_generated.sh`, a look at 1440 and 390, and the pull request (`cobix-review`, *CC step 6 of the PR order*).
