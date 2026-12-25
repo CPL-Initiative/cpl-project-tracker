@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 319,
+    "rows": 317,
     "frees": 26571,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -10,8 +10,8 @@
       "colleges": 16,
       "courses": 26571,
       "credentials": 846,
-      "other": 5004,
-      "programs": 2501
+      "other": 4646,
+      "programs": 2488
     },
     "kinds": {
       "cr_map_cr_id": {
@@ -19,8 +19,8 @@
         "frees": 31055
       },
       "reader_fix": {
-        "rows": 9,
-        "frees": 1820
+        "rows": 10,
+        "frees": 1821
       },
       "outline_source": {
         "rows": 18,
@@ -49,10 +49,6 @@
       "credentials_review": {
         "rows": 9,
         "frees": 1347
-      },
-      "failed_read": {
-        "rows": 2,
-        "frees": 400
       },
       "outline_verdict": {
         "rows": 1,
@@ -107,8 +103,8 @@
         "frees": 148
       },
       "programs_item1_pin_untried": {
-        "rows": 4,
-        "frees": 189
+        "rows": 2,
+        "frees": 175
       },
       "outline_code_not_matched": {
         "rows": 1,
@@ -153,6 +149,10 @@
       "programs_filed_not_live": {
         "rows": 3,
         "frees": 77
+      },
+      "failed_read": {
+        "rows": 1,
+        "frees": 42
       },
       "programs_item1_page_not_found": {
         "rows": 18,
@@ -1294,37 +1294,6 @@
         "No source"
       ],
       "key": "outline_source|Barstow Community College"
-    },
-    {
-      "area": "programs",
-      "id": "hunt-programs-american-river-hand-filed-hash-differs-s803n",
-      "key": "hunt-programs-american-river-hand-filed-hash-differs-s803n",
-      "kind": "failed_read",
-      "college": "American River College",
-      "pillar": "Collect",
-      "source": "Free capture 49109743015 (extract=0) on claude/s803n-capture-american-river, 2026-12-13T12:31Z",
-      "reason": "The rotation capture ended red at File the run: \"the catalog PDF https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf gave no page (hand_filed_refused: the file's sha256 differs from its provenance record)\". Nothing was filed and no record moved; 358 rows stay live, newest load Nov 24. The run was not sent again. Whether the college replaced the PDF or the hand-filed copy changed was not determined: outcome not recorded. S808n, 2026-12-14 (the 13:12Z firing): read the provenance record (kb/hand_filed_catalogs/american_river.json). Its copy_url is the college's own address, so no copy sits in the repo to change: the file the address serves now differs from the one pinned on 2026-11-24 (sha256 5a86716d..., 8,050,566 bytes, run 45341899083). The college replaced the PDF again, as it did on 2026-11-06 and before S714. Next: retire the record to retired/ and file a new one with an empty sha256 for the pin step, as S720 did, then a free capture checks the year and page count. Not done at this firing: tail mode sends no capture today. The address was not fetched from the session.",
-      "examples": [
-        "run 49109743015: hand_filed_refused, the file's sha256 differs from its provenance record",
-        "kb/hand_filed_catalogs holds the provenance record the pin step reads",
-        "Folsom Lake, the same district's compiled catalog, read whole the same hour (run 49108165978)"
-      ],
-      "owner": "COBI (Programs)",
-      "frees": {
-        "n": 358,
-        "what": "live rows at American River the rotation could not recheck"
-      },
-      "leaves_when": "a capture of American River files a whole read, or the provenance record is refiled with the file it names",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "from": "S803n night run, the 12:12Z firing of 2026-12-13",
-      "found_on": "2026-12-13",
-      "recheck_on": "2026-12-25",
-      "recheck_note": "S862n, 2026-12-22 (the 08:12Z firing): Monday's rotation (06:12Z) sent seven captures and American River was not among them, so the provenance record was not refiled and no capture ran: outcome not recorded. The lane names it for Thursday's rotation (06:12Z Dec 25): retire kb/hand_filed_catalogs/american_river.json to retired/, file a new record with an empty sha256 for the pin step, then one free capture."
     },
     {
       "kind": "outline_verdict",
@@ -3270,8 +3239,8 @@
       "pillar": "Collect",
       "from": "S796n night run, the 08:13Z firing of 2026-12-12",
       "found_on": "2026-12-12",
-      "recheck_on": "2026-12-25",
-      "recheck_note": "S862n, 2026-12-22 (the 06:12Z firing, Monday's rotation): free capture 50989291621 (claude/s862n-capture-southwestern) met the same answer, the fourth since Dec 12: https://catalog.swccd.edu/sitemap.xml, robots.txt answered a challenge, 0 pages read. Nothing was tried around it; the preview is not a capture. Thursday's rotation tries once more."
+      "recheck_on": "2026-12-29",
+      "recheck_note": "S878n, 2026-12-25 (the 06:12Z firing, Thursday's rotation): free capture 51738160116 (claude/s878n-capture-southwestern) met the same answer, the fifth since Dec 12: https://catalog.swccd.edu/sitemap.xml, robots.txt answered a challenge, 0 pages read. Nothing was tried around it; the preview is not a capture. docs/reference/blocked_sources.md names no other route for this host. Monday's rotation (06:12Z Dec 29) tries once more; five refusals in two weeks reads as a standing block, so the row needs a person's route (a catalog PDF or a contact) more than a sixth capture."
     },
     {
       "kind": "outline_reread",
@@ -6069,36 +6038,6 @@
       "key": "outline_by_hand|American River College"
     },
     {
-      "area": "programs",
-      "id": "hunt-programs-diablo-valley-pinned-pages-not-listed",
-      "key": "hunt-programs-diablo-valley-pinned-pages-not-listed",
-      "kind": "programs_item1_pin_untried",
-      "college": "Diablo Valley College",
-      "source": "The S785n page-finder worker's report on issue #3358 (2026-12-09T08:08Z); not read again by the 09:12Z firing of S786n",
-      "reason": "As the S785n finder worker reported: 13 pinned eLumen catalog pages at Los Medanos and Diablo Valley were never read because the catalog's publish calls do not list them. Los Medanos's six are hunt-programs-los-medanos-six-pins-not-read; the rest are Diablo Valley's. The count and the control numbers beyond 31151 are the worker's and have no committed capture account in this row: the recheck reads Diablo Valley's capture and names each pin. It leaves when a capture reads a pinned page the publish calls do not list, or each pin is named as not printed in the current catalog.",
-      "examples": [
-        "Diablo Valley 31151 (pinned page never read)",
-        "Los Medanos 36611 (same fault, its own row)",
-        "Los Medanos 42909 (same fault, its own row)"
-      ],
-      "found_on": "2026-12-09",
-      "recheck_on": "2026-12-25",
-      "owner": "COBI (Programs)",
-      "frees": {
-        "n": 7,
-        "what": "programs"
-      },
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "pillar": "Collect",
-      "from": "S786n night run, the 09:12Z firing of 2026-12-09",
-      "recheck_note": "The seven are 12144, 18918, 31151, 39371, 39430, 43757 and 46431; each page answered the content call on 2026-12-22. #5291 reads a pinned page no list names. It leaves when a capture after #5291 names each pin bound or refused on its heading."
-    },
-    {
       "kind": "outline_by_hand",
       "college": "Gavilan College",
       "source": "The course outline of record for COS 205, JLE 140, JLE 159, JLE 155S, JLE 208 and 2 more",
@@ -6157,36 +6096,6 @@
       "rank": 17,
       "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
       "note": "credentials: Applications in Crime Analysis; Career Exploration in Criminal Justice; Criminal Intelligence and Data Analysis; Foundations of Design 1; Foundations of Design 2; Offender Profiling in Criminal Investigations; Research Methods & Statistics in Criminal Justice"
-    },
-    {
-      "area": "programs",
-      "id": "hunt-programs-los-medanos-six-pins-not-read",
-      "key": "hunt-programs-los-medanos-six-pins-not-read",
-      "kind": "programs_item1_pin_untried",
-      "college": "Los Medanos College",
-      "source": "#4424 (head 124df453), free capture 48244781719: kb/program_requirements_college/los_medanos/capture_preview.json, site_pins",
-      "reason": "The free capture was handed seven page pins on lmc.elumenapp.com/catalog/26-27 and read one. Six pinned pages were not read (36611, 36616, 38619, 39636, 39637, 42909: each site_pins entry says 'the pinned page was not read'; the S785n worker reports the catalog's publish calls do not list them), so six noncredit English certificates of competency have a pinned page and no record. The seventh, 45774 Business Communications, bound; its paid read is step=read extract=1, college=Los Medanos College, sources_from=48244781719, only=45774 (about $0.10), dispatched by the 09:12Z firing of S786n on a sibling branch. It leaves when 45774's record is filed and loaded with its receipt, and the six pins are either read by a capture that fetches a pinned page the publish calls do not list or each named as not printed in the 2026-27 catalog.",
-      "examples": [
-        "36611 Foundational Grammar for General Communication (pinned page not read)",
-        "42909 College of ESL Success (pinned page not read)",
-        "45774 Business Communications (bound; paid read owed)"
-      ],
-      "found_on": "2026-12-09",
-      "recheck_on": "2026-12-25",
-      "recheck_note": "The same fault as Diablo Valley's seven; 36611 and 42909 answered the content call on 2026-12-22. #5291 reads them. A capture after it merges writes the account.",
-      "owner": "The CPL queue (nightly)",
-      "frees": {
-        "n": 7,
-        "what": "programs"
-      },
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "pillar": "Collect",
-      "from": "S786n night run, the 09:12Z firing of 2026-12-09"
     },
     {
       "area": "programs",
@@ -8489,7 +8398,7 @@
         "DRAMA 129 (THTR M1176)"
       ],
       "from": "kb/status/outline_hunt.json",
-      "recheck_on": "2026-12-26",
+      "recheck_on": "2026-12-29",
       "owner": "The CPL curator's lightning round",
       "pillar": "Collect",
       "actions": [
@@ -8505,10 +8414,40 @@
           "source": "Course outcomes read 49486489981 (2026-12-15, new-only, catalog DVC2026-2027Catalog on dvc.elumenapp.com; kb/course_outcomes/dvc/read_49486489981_p1of1.json) beside the November read 44252382792",
           "reason": "39 of the 61 courses Diablo Valley's new-only reread asked for answered HTTP 200 with an empty page (0 characters), so the reader had nothing to parse and the load skipped each with its reason. The ones the November read also asked for (BIOSC 101, ECON 220 and PLUMB 114 among them) were empty then too. 20 are BIOSC courses and 5 are PLUMB. Whether the 2026-27 catalog lists these courses under another code, or no longer lists them, is not recorded: the college's loaded program records still name them. It leaves when each course's page is found at another address and read, or the catalog's course list shows the course is gone.",
           "owner": "COBI (Courses)",
-          "recheck_on": "2026-12-26"
+          "recheck_on": "2026-12-29"
         }
       ],
       "examples_note": "one item"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-diablo-valley-46431-uc-pattern-units-unequal-s878n",
+      "key": "hunt-programs-diablo-valley-46431-uc-pattern-units-unequal-s878n",
+      "kind": "reader_fix",
+      "college": "Diablo Valley College",
+      "source": "Paid read 51741922844 of capture 51738155020; kb/program_requirements_college/diablo_valley/records/46431.json; https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/uc-7-course-pattern-fall-2026",
+      "reason": "46431 UC 7 Course Pattern (Certificate of Achievement) is loaded and live with gaps, and its record does not pass: the blocks sum to 33 to 42 units where the catalog states 21 to 22. Why the sum runs high was not determined at this firing; the page was not opened. 270 of 277 state-listed courses are placed (GEOL 124, JAPAN 220, MATH 124, PHYS 231, PHYSC 112, PSYC 130 and SPAN 150 are not printed), and eight printed courses are not on the state list (DRAMA 125, ECON C2001, ECON C2002, ENGL 122AL, FTVE 260, GEOL 140, PH 145, POLS 260). It leaves when the record's units agree with the catalog's, or a person confirms the record against the page.",
+      "examples": [
+        "46431: blocks sum to 33.0-42.0, the catalog states 21.0-22.0",
+        "46431: ECON C2001 and C2002 printed, not on the state list",
+        "46431: GEOL 124 on the state list, not printed"
+      ],
+      "found_on": "2026-12-25",
+      "recheck_on": "2026-12-29",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 1,
+        "what": "programs"
+      },
+      "leaves_when": "the record's units agree with the catalog's, or a person confirms the record against the page",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "pillar": "Collect",
+      "from": "S878n night run, the 06:12Z firing of 2026-12-25"
     },
     {
       "area": "programs",

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-25T08:12:37Z",
+ "written_at": "2026-12-25T09:22:34Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 15824,
+     "n": 15836,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -26,14 +26,14 @@
    ],
    "issues": [
     {
-     "n": 2641,
+     "n": 2642,
      "words": "active programs whose record fails a check",
      "owner": "the college's reading procedure",
      "carry": "routine",
      "open": "#program-requirements/list/fail"
     },
     {
-     "n": 1817,
+     "n": 1804,
      "words": "active programs with no record yet",
      "owner": "the harvest",
      "carry": "routine",
@@ -55,15 +55,15 @@
    ],
    "machine": {
     "what": "the last college read",
-    "at": "2026-12-25T06:18:02Z",
+    "at": "2026-12-25T06:18:13Z",
     "every_hours": null
    },
    "facts": {
     "active": 20282,
-    "complete": 15824,
-    "failing": 2641,
-    "unread": 1817,
-    "records": 20080,
+    "complete": 15836,
+    "failing": 2642,
+    "unread": 1804,
+    "records": 20093,
     "colleges": 118,
     "outside_active": 1615,
     "confirmed": 33,
@@ -2406,7 +2406,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2641,
+    "n": 2642,
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -2414,7 +2414,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 1817,
+    "n": 1804,
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
@@ -2442,7 +2442,7 @@
     "ref": "requirements",
     "title": "Program Requirements",
     "kind": "not_shrinking",
-    "n": 2641,
+    "n": 2642,
     "was": 2640,
     "since": "2026-12-18",
     "words": "active programs whose record fails a check",
