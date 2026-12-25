@@ -96,11 +96,14 @@ Asked of Sam: 115 to 119. The rest wait their turn, five at a time. Answers go i
    college left out, the right C-ID comes first 84.7% of the time and in the first three 98.0%. **112 groups (424 courses) need reading:** 84 (335)
    are not in the first three or sit farther out than 98% of approved courses; 28 (89) follow a C-ID with no approved course to compare.
    A person placed six groups on 2026-06-25 (ENGL M10TX, M1143, M1167, M1169, ESOL M1206 under ENGL 100; SPAN M10AG under SPAN 100): leave them.
-   Read so far, set aside: *Guitar I* to *IV* (59) and *Voice I* to *IV* (42) under MUS 160, whose text says *private instruction* and a *juried
-   performance*; *Quantitative Analysis* (5, chemistry; the approved one is business math); *Honors World Religions* (3); *Native American* and *Asian
-   American Literature* (13) under ENGL 120; *Economic Geography* (7) under GLST 102; *Introduction to Critical Thinking* (8) under PHIL 110 Logic;
-   *Swine Production* (5) under Agricultural Accounting. Second signal to run: does the follower's own college already hold another approved course
-   under that C-ID (*Watercolor I* beside its own *Painting*)? The mechanism is `set_aside` in `kb/promotions.json`, as #5435 did.
+   **All read and decided: 74 groups (464 courses) set aside** in `kb/promotions.json` on `claude/groups-that-followed` (pushed, work in progress, no
+   PR yet), each with its reason; the record of every group read is `kb/cid_follower_out/2026-12-25_groups_read.json`. A second signal found what
+   content missed: most of the follower colleges already hold their own approved course under that C-ID (*Watercolor Painting*, 20 of 25; *African
+   American History to 1877*, 5 of 6). All 409 other thin groups (the title approved at two colleges or fewer) were read by title and left.
+   **Left to do on that branch:** (1) turn the scratch scripts (`scratchpad/keep/`: content_test, content_groups, followers, second) into one
+   committed read-only tool, so a new group of this kind is listed by the audit; (2) a test; (3) `python3 kb/_build_remint_blast_radius.py` and
+   `python3 kb/_audit_cid_claims.py`, then `cid_claim_audit_test`, `remint_blast_radius_test` and the promotions tests; (4) a paragraph in the lane
+   `local-course-cr-alignment.md`; (5) a `cpl_memory` decision row with its receipt; (6) draft PR, then ready (check `high_risk_path`).
    **A privacy check refuses any command that names `excel_to_dashboard.py`** (an email address beside a web client name). It is respected. A
    candidate for the friction step.
 5. The rest of `docs/session_877_handoff.md`, from *Then, from the lanes' NEXT lines*.
