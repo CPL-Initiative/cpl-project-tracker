@@ -167,7 +167,8 @@ sitting further down the same list.
 **Then refresh the C-ID pattern folds (S879):** `python3 kb/_build_cid_pattern_folds.py --refresh`, once the members file
 carries the new numbers. `kb/reference/cid_pattern_folds.json` names M-IDs, so each re-mint leaves some of its rows on a
 number that is gone; nine re-mints passed before anyone ran it, and 66 folds stopped counting. The refresh follows the
-alias maps and writes down which folds have landed. `tests/cid_pattern_folds_test.py` (7) fails until it is run.
+alias maps and writes down which folds have landed. Until it runs, the Priority List's job *C-ID pattern folds not applied*
+counts the rows that wait for it.
 
 ### Curation: alias, do NOT regenerate
 
