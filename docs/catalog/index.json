@@ -14962,7 +14962,7 @@
   },
   {
    "blurb": "Scopes, plans, specs, briefs and workstream handoffs \u2014 everything in `docs/` that is not a lessons doc or a session handoff.",
-   "count": 125,
+   "count": 126,
    "docs": [
     {
      "created": "2026-05-30",
@@ -16523,6 +16523,19 @@
      "updated": "2026-08-26"
     },
     {
+     "created": "2026-12-25",
+     "governs": [],
+     "path": "docs/roadmap_archive_12.md",
+     "status": "internal",
+     "tags": [
+      "roadmap",
+      "archive"
+     ],
+     "title": "Roadmap Archive, part 12",
+     "type": null,
+     "updated": "2026-12-25"
+    },
+    {
      "created": "2026-06-10",
      "governs": [
       "kb/_analyze_official_fold_evidence.py"
@@ -17576,7 +17589,7 @@
      ],
      "title": "Letters, Memos & Reports / the communications register \u2014 lane state",
      "type": null,
-     "updated": "2026-10-24"
+     "updated": "2026-12-25"
     },
     {
      "created": "2026-10-05",
@@ -17795,7 +17808,7 @@
      ],
      "title": "Reviewer session lifetime & scope \u2014 lane state",
      "type": null,
-     "updated": "2026-12-11"
+     "updated": "2026-12-25"
     },
     {
      "created": "2026-09-09",
@@ -18530,7 +18543,7 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 828,
+   "count": 829,
    "docs": [
     {
      "created": "2026-12-25",
@@ -18543,6 +18556,20 @@
       "session"
      ],
      "title": "Session 880 handoff (from Sky 879)",
+     "type": null,
+     "updated": "2026-12-25"
+    },
+    {
+     "created": "2026-12-25",
+     "governs": [],
+     "n": 879,
+     "path": "docs/session_879_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 879 handoff (from Sky 878)",
      "type": null,
      "updated": "2026-12-25"
     },
@@ -31806,5 +31833,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1776
+ "total": 1778
 }
