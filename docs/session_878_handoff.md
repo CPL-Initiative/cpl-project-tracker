@@ -103,3 +103,35 @@ Sky 877 has ended and holds nothing: the watches on #5430, #5439, #5440, #5443, 
 Open with: *Greetings, you are Sky 878, see Sky 877's handoff —
 [`docs/session_878_handoff.md`](https://github.com/CPL-Initiative/cpl-project-tracker/blob/main/docs/session_878_handoff.md) — let's keep rolling with
 our queue.*
+
+## Night run (S878n), 2026-12-25
+
+**The 06:12Z firing** (Thursday's first in Pacific time). The queue lock was free and taken as `S878n 2026-12-25T06:12Z`. No pull request was open and no run was in flight; Sky 878's last merges were #5448 and #5449 at 05:05Z, so the firing ran as S878n. The daily dashboard run was dispatched (51737739986, success). COBIx's newest note on #3358 is of Dec 20; nothing there waits on the queue.
+
+Mode: one session, tail mode. Counts at the start: 3 programs ready to read (census of Dec 24 22:16Z, floor 25), five rotation captures due, one full outline read and one preparation run due, 102 of 217 hunt rows past their date.
+
+**Course outlines (step 11).**
+- **City College of San Francisco's new-only reread is live (#5450).** Read 51737937354 asked 91 courses under the fresh index 51527791427; 90 print SLOs (381 outcomes) and ENGL 1B prints none. Before the load, a live read at about 06:35Z showed 1,428 SLO rows, one a course, and none under O H, PE A, R E, R F or TH A in any spelling, so no block could land beside an older read's row. Load 51739812474 inserted 90 and kept 1,419; live after it, 1,518 SLO rows. Undo: the rollback line in `kb/receipts/course_outcomes_ccsf_51739812474.json`. The branch is `claude/slo-city_of_san_francisco-s878n`, because `claude/slo-city_of_san_francisco` still holds the Dec 8 read of the closed #4365.
+- **San Jose City's fresh index adds none (this PR, #5451).** Index 51737901036 holds an outline for 603 of the college's 648 record courses, as the Dec 10 index did. The queue now offers a reread of 1 course.
+
+**Thursday's rotation: five free captures, then one paid read.**
+- **American River.** The first capture (51738152459) ended red: the catalog file's hash differs from its provenance record. This PR retires the Nov 24 record to `retired/` and files a new one. Capture 51738937243 then pinned the file the address serves now (8,045,676 bytes, 999 pages) and read it whole: 362 of 371 programs found, 42 listed. The six whose page was not found before (39663, 39666, 39668, 40545, 42153, 42154) hold live rows loaded Dec 15; the other 36 are rereads of live rows, which tail mode does not send. No paid read. The hunt row is closed.
+- **Los Medanos: six programs collected (#5452).** Capture 51738157415 read 125 of 125 pages and found the six pinned pages earlier captures never read (36611, 36616, 38619, 39636, 39637, 42909), after #5291. The pins row frees that batch, so a paid read went: run 51740781380, staged from the capture, `only=` the six, $0.33 against a $0.60 estimate, six passing records. Load 51741267597 inserted 6; live, Los Medanos holds 96 rows. 39636 and 39637 each place 2 of 3 listed courses and load with that gap flagged. The first try (51740470329) was refused at the stage step and spent nothing: a read staged with `sources_from` runs on a branch that holds the capture's commit, and that branch was cut from `main`.
+- **Southwestern** met the robots.txt challenge a fifth time (51738160116, 0 pages). Nothing was tried around it. Its row moves to Monday's rotation and says a person's route would help more than a sixth capture.
+- **Diablo Valley (51738155020) and Merritt (51738162774)** were still on their Capture step at the end of this firing, about 30 minutes in. Outcome not recorded.
+
+**Steps 6 to 10** (live read at about 06:20Z): no open procedure request and no open re-analysis request; three Library records carry a rebuild or refresh note (newest change Dec 12) and six read `requested` (newest change Dec 22). None was worked this firing. The credential watch for Dec 25 UTC has not run.
+
+**Hunt rows.** Added 0, closed 2 (the Los Medanos pins, American River's hash), rechecked 1 (Southwestern). The edits ride in #5452.
+
+`cpl_memory` rows: `m-ccsf-new-only-reread-loaded-s878n`, `m-los-medanos-six-pinned-programs-read-live-s878n`, `m-american-river-catalog-pdf-replaced-again-refiled-s878n` (undo: delete the slugs).
+
+**For the next firing.** 1. Read Diablo Valley's capture: name each of its seven pins bound or refused (`hunt-programs-diablo-valley-pinned-pages-not-listed`; a bound batch is a paid read on a branch cut from the capture branch), and compare the 39 empty outline pages with its course list. 2. Read Merritt's capture. 3. Merge sweep: #5450, #5451 and #5452 are low-risk and merge on a passing `test`. 4. The credential watch for Dec 25 UTC. 5. Hunt rows oldest first; the rotation row and the two Diablo Valley rows are due. 6. Monterey Peninsula's two Chemistry records. No outline run is left for Dec 25 UTC.
+
+**Open at the end:** #5450 (San Francisco's reread, its receipt and the harvest lane), #5451 (San Jose City's index, American River's provenance record and this section), #5452 (Los Medanos's six records, the receipt and the hunt rows). Branches not to be landed, each holding a capture preview alone: `claude/s878n-capture-american-river`, `-diablo-valley`, `-los-medanos`, `-southwestern`, `-merritt`.
+
+**Let go:** no PR subscription, check-in or artifact watch was made. No vault note (a night firing writes none). The queue lock is released.
+
+Mode: single (3 programs ready, 5 rotation captures, 1 full outline read and 1 preparation run, 102 hunt rows past their date).
+Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$5 (an estimate from about 220k tokens of context, not measured) + $0.33 paid reads; 06:12-06:50 UTC. Collected: 6/0 rows; outline rows 90.
+Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0 (2 closed, 1 rechecked).
