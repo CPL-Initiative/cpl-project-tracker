@@ -112,11 +112,13 @@ function classer(root, listsPage) {
 
 /* Every address CC shows or writes, with where it was seen. */
 async function walkCC(P) {
-  const seen = {}, states = [], w = P.w, d = P.d, $$ = (s) => Array.from(d.querySelectorAll(s));
+  const seen = {}, states = [], bare = [], w = P.w, d = P.d, $$ = (s) => Array.from(d.querySelectorAll(s));
   const add = (to, where) => { if (!to || to === "#") return; const x = seen[to] || (seen[to] = { n: 0, from: {} }); x.n += 1; x.from[where] = true; };
   const place = (a) => a.closest(".ccol-keys") ? "a card's numbers" : a.closest("#ccol-ai") ? "AI Assist" : a.closest(".ccol-table") ? "a list's rows" : a.closest(".ccol-side") ? "a row's panel" : "the page";
   const prompts = (t) => (String(t).match(/https:\/\/cpl-initiative\.github\.io\/cpl-project-tracker\/[^\s),;]*/g) || []).forEach((u) => add(u.replace(/\.$/, ""), "a prompt"));
-  const collect = (name) => { states.push(name); $$("#commons-root a[href]").forEach((a) => add(a.getAttribute("href"), place(a))); $$("#ccol-ai-prompt, #ccol-ai textarea").forEach((e) => prompts(e.value || e.textContent)); };
+  const collect = (name) => { states.push(name); $$("#commons-root a[href]").forEach((a) => add(a.getAttribute("href"), place(a))); $$("#ccol-ai-prompt, #ccol-ai textarea").forEach((e) => prompts(e.value || e.textContent));
+    /* A prompt goes to a bot: where Copy prompt shows, the bot that takes it is beside it (Sam, 2026-12-25). */
+    if ($$("#commons-root button").some((b) => b.textContent.trim() === "Copy prompt" && !b.parentNode.querySelector("a[data-bot]"))) bare.push(name); };
   const press = async (b) => { b.click(); await settle(4); };
   go(P, "#commons/lists"); await settle(60);
   const L = w.CPL_CANONICAL_LISTS;
@@ -126,6 +128,8 @@ async function walkCC(P) {
   for (const tab of L.LISTS) {
     go(P, "#commons/lists/" + tab); await settle(40); collect(tab);
     for (let i = 0; i < ROWS; i++) { const b = $$(".ccol-table tbody tr").map((r) => r.querySelector("td button")).filter(Boolean)[i]; if (!b) break; await press(b); collect(tab + ", row " + (i + 1)); }
+    const word = (t) => $$(".ccol-side button").find((b) => b.textContent.trim() === t), round = word("AI Assist");
+    if (round) { await press(round); await settle(60); collect(tab + ", a round"); if (word("Back to Curate")) await press(word("Back to Curate")); }
     const open = d.querySelector("#ccol-ai-open");
     if (open) {
       await press(open); collect(tab + ", AI Assist");
@@ -149,7 +153,7 @@ async function walkCC(P) {
   }
   P.copied.forEach(prompts);
   P.wrote.filter(isList).forEach((h) => add(h, "an address the page writes"));
-  return { seen, states };
+  return { seen, states, bare };
 }
 
 /* The in-site addresses the published code names, by file. CC's own files are walked above, so they are left out here. */
@@ -191,7 +195,7 @@ async function build(opts) {
   }
   P.w.close();
   return { about: "Where every click in College Collections leads, written by scripts/cc_link_map.js from the code and the committed files. cc: the view itself, by address, with zero old and zero dead (tests/cc_link_map.test.js). cobi: mentions of an in-site address in the other published pages' code, and beside them those in two status files main rebuilds; only the old and dead ones are listed. The code's counts are a ceiling that only falls until step 7 of docs/plans/college_collections_plan.md takes them to zero.",
-    cc: { states_opened: walk.states.length, addresses: nCC, outside_hosts: hosts, targets: cc }, cobi: { files_read: S.files, mentions: nCobi, in_status_files: nData, targets: cobi } };
+    cc: { states_opened: walk.states.length, rounds_opened: walk.states.filter((n) => /, a round$/.test(n)).length, copy_prompt_without_bot: walk.bare, addresses: nCC, outside_hosts: hosts, targets: cc }, cobi: { files_read: S.files, mentions: nCobi, in_status_files: nData, targets: cobi } };
 }
 module.exports = { build, page, router, classer, scanCobi, walkCC, go, settle, OUT };
 
