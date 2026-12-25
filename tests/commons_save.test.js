@@ -140,6 +140,20 @@ function rows(n) { const out = []; for (let i = 0; i < n; i++) out.push({ course
   check("(4) ⭐ a key with the save's own time is taken back only while that save stands, and one without is asked for as before",
     m.calls.length === 2 && m.calls.filter((c) => c.url.indexOf("&reviewed_at=eq.2026-12-25T18%3A00%3A00.123456%2B00%3A00&") > 0 && /M1001/.test(c.url)).length === 1 && m.calls.filter((c) => /reviewed_at=eq/.test(c.url)).length === 1, m.calls.map((c) => c.url).join(" "));
 
+  /* fill and swap: a row the page read is replaced only while it is still that row; a row with none is only added; Undo gives back what stood. */
+  const SD = "subject_decision", T1 = "2026-12-24T01:00:00+00:00", key = (id, more) => Object.assign({ course_id: id, field: SD }, more), answer = (c) => ({ status: 200, rows: c.method === "PATCH" ? [{ course_id: "SUBJ:a", field: SD, reviewed_at: "T2" }] : c.method === "DELETE" ? [{ course_id: "SUBJ:b", field: SD }] : c.body });
+  m = mount({ signedIn: true, answer: answer });
+  r = await m.S.fill([key("SUBJ:b", { value: { common_code: "BIOL" }, stamp: true }), key("SUBJ:a", { value: { common_code: "BIOL" }, at: T1, stamp: true }), key("SUBJ:c", { value: { common_code: "BIOL" }, at: T1, stamp: true })]);
+  check("(4b) ⭐ fill adds the row that had none, and replaces the others only while they are the rows the page read", m.calls.length === 2 && m.calls[0].method === "POST" && /ignore-duplicates/.test(m.calls[0].headers.Prefer) && m.calls[0].body.length === 1
+    && m.calls[1].method === "PATCH" && m.calls[1].url.indexOf("&reviewed_at=eq." + encodeURIComponent(T1)) > 0 && m.calls[1].body.value === '{"common_code":"BIOL"}' && m.calls[1].body.reviewer_email === m.calls[0].body[0].reviewer_email, JSON.stringify(m.calls.map((c) => [c.method, c.url, c.body])));
+  check("(4b) ⭐ a row someone changed meanwhile is kept, not refused", r.ok && r.saved === 2 && r.kept === 1 && !r.refused && r.rows.length === 2, JSON.stringify(r));
+  m = mount({ signedIn: true, answer: answer });
+  r = await m.S.take([key("SUBJ:b", { at: "T2" }), key("SUBJ:a", { at: "T2", value: "earlier" })]);
+  check("(4b) ⭐ take gives a replaced row its earlier value, after the added rows went", r.ok && r.taken === 2 && m.calls.map((c) => c.method).join() === "DELETE,PATCH" && m.calls[1].body.value === "earlier" && /reviewed_at=eq\.T2/.test(m.calls[1].url), JSON.stringify(r));
+  m = mount({ signedIn: true, answer: () => ({ status: 200, rows: [] }) });
+  r = await m.S.take([key("SUBJ:b", { at: "T2" }), key("SUBJ:a", { at: "T2", value: "earlier" })]);
+  check("(4b) ⭐ and leaves it when an added row was changed since", m.calls.length === 1 && m.calls[0].method === "DELETE" && !r.ok && r.reason === "nothing_of_yours", JSON.stringify(r));
+
   // (5) decision tables
   m = mount({ signedIn: true });
   r = await m.S.decide("cr_reference_decisions", [{ group_key: "g1", decision: "confirm", updated_by: "someone@else.edu" }]);
