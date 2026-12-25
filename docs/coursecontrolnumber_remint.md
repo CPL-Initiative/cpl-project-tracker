@@ -164,6 +164,11 @@ sitting further down the same list.
   `credential_reference_data.js` carry no era key, and a freed id may already be another card's (22 of 235). Read them
   through `alias_chain.catch_up` (or `lagging`), as the flag builders, the side by side and the confidence scorer do.
 
+**Then refresh the C-ID pattern folds (S879):** `python3 kb/_build_cid_pattern_folds.py --refresh`, once the members file
+carries the new numbers. `kb/reference/cid_pattern_folds.json` names M-IDs, so each re-mint leaves some of its rows on a
+number that is gone; nine re-mints passed before anyone ran it, and 66 folds stopped counting. The refresh follows the
+alias maps and writes down which folds have landed. `tests/cid_pattern_folds_test.py` (7) fails until it is run.
+
 ### Curation: alias, do NOT regenerate
 
 - The 6 curated `M-ID` keys (plus the curated `UC-CUR-…` cluster) are the
