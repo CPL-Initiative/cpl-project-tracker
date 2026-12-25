@@ -59,7 +59,7 @@ function page(root, files) {
     if (name && w[name]) return cb();
     if (files && fs.existsSync(path.join(root, src))) { run(src); return cb(); }
   };
-  if (files) run("team_phrase.js");
+  if (files) { run("team_phrase.js"); run("commons_progress.js"); }   /* both are on the page before commons.js draws */
   run("commons.js");
   return { w, d: w.document, tabs, wrote, copied };
 }
