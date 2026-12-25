@@ -2701,7 +2701,7 @@
       var on = key === cardOf(tab);
       var b = el("button", { type: "button", class: "ccol-tab", id: "ccol-tab-" + key, "aria-current": on ? "true" : null, "aria-controls": "ccol-panel" });
       b.appendChild(el("span", { text: META[key].label }));
-      b.appendChild(el("span", { class: "ccol-pill", text: tabCount(key) }));
+      if (session()) b.appendChild(el("span", { class: "ccol-pill", text: tabCount(key) }));   /* the count is of the list a sign-in opens */
       b.addEventListener("click", function () { openList(key); });
       var li = el("li", { class: "ccol-lc", "data-list": key, tabindex: "-1" }, [b, progressLine(key), openBtn(key)]);
       /* The whole card selects its list; its title, arrow and numbers keep their own press. tabindex -1 lets a mouse press
@@ -3384,6 +3384,12 @@
   }
 
   function paint() { draw(); settleRows(); watchRows(); }
+  /* What stands where the list would, for a visitor with no team phrase and no sign-in. */
+  function lockNode() {
+    if (window.CPL_TEAM_PHRASE && typeof CPL_TEAM_PHRASE.lockedBanner === "function") return CPL_TEAM_PHRASE.lockedBanner({
+      what: "This list is team working material. A reviewer magic link also opens it. Each list" });
+    return el("p", { "data-tp-locked": "", text: "This list is team working material. Unlock it with the team phrase, or open a reviewer magic link. The About menu in the header holds the same box." });
+  }
   function draw() {
     var host = state.host;
     if (!host) return;
@@ -3402,6 +3408,12 @@
     main.appendChild(listCards(tab));
     var panel = el("div", { id: "ccol-panel", role: "region", "aria-labelledby": "ccol-panel-h" });
     main.appendChild(panel);
+    if (!session()) {
+      panel.appendChild(el("div", { class: "ccol-panel-top" }, [el("h3", { id: "ccol-panel-h", text: meta.label })]));
+      panel.appendChild(lockNode());
+      if (state.desk) { frame.appendChild(sideGripEl()); frame.appendChild(deskPanel()); }
+      return;
+    }
     panel.appendChild(el("div", { class: "ccol-panel-top" }, [el("h3", { id: "ccol-panel-h", text: meta.label }),
       wordBtn("AI Assist for this list", function () { openAssist(cardOf(tab)); }, { "data-assist": cardOf(tab) })]));
     var parts = [cardOf(tab)].concat(Object.keys(INSIDE).filter(function (k) { return INSIDE[k] === cardOf(tab); }));
@@ -4462,22 +4474,8 @@
       if (queueWord) { state.statusFilter = "all"; state.curateOpen = false; state.visible = PAGE; }
     } else state.queueFilter = "all";
     if (words) { state.query = words; state.statusFilter = "all"; state.curateOpen = false; state.visible = PAGE; delete state.picked[next]; }
-    if (!session()) {
-      root.textContent = "";
-      var gate = el("div", { class: "ccol", "data-ccol-root": "1" });
-      gate.appendChild(el("h2", { text: "College Collections" }));
-      gate.appendChild(el("p", { class: "ccol-cap", text: "These lists are team working material. A reviewer magic link also opens this page." }));
-      if (window.CPL_TEAM_PHRASE && typeof CPL_TEAM_PHRASE.lockedBanner === "function") {
-        gate.appendChild(CPL_TEAM_PHRASE.lockedBanner({
-          what: "College Collections is team working material. A reviewer magic link also opens this page. Each list"
-        }));
-      } else {
-        var p = el("p", { "data-tp-locked": "", text: "You are not signed in. Unlock with the team phrase, or open a reviewer magic link. The About menu in the header holds the same box." });
-        gate.appendChild(p);
-      }
-      root.appendChild(gate);
-      return Promise.resolve(null);
-    }
+    /* Signed out, the page still says how the work stands (draw()): only the lists wait for the team phrase or a magic link. */
+    if (!session()) { loadPriority(); paint(); return Promise.resolve(null); }
     loadPriority();
     if (FILTERS[state.tab] && !state.colleges) loadColleges().then(function () { if (state.host) paint(); });
     if (!state.subjCodes && FILTERS[state.tab]) loadSubjects().catch(function () { return null; });
