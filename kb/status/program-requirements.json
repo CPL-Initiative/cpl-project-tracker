@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-25T04:24:40Z",
-  "session": 877,
-  "moniker": "Sky 877",
+  "written_at": "2026-12-25T15:45:05Z",
+  "session": 878,
+  "moniker": "Sky 878",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_878_handoff.md",
+  "handoff": "docs/session_879_handoff.md",
   "next_step": {
     "title": "The next outline runs",
-    "text": "The next night run starts at 10:12 PM Pacific on Dec 24 and takes the course outline queue in order."
+    "text": "The next night run starts at 10:12 PM Pacific on Dec 25 and takes the course outline queue in order."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-25T15:45Z",
+      "text": "No program record moved in the day session 878. It recorded five more common subject answers and set the rule for long sessions."
+    },
     {
       "at": "2026-12-25T03:55Z",
       "text": "No program record moved in session 877. It moved courses that sat under the wrong C-ID and sped up the checks."
@@ -1818,7 +1822,7 @@
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-25T06:12:00Z"
+    "at": "2026-12-26T06:12:00Z"
   },
   "harvest": {
     "day": "2026-12-23",
