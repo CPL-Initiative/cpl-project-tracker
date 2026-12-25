@@ -3209,14 +3209,15 @@
     if (L.unread) box.appendChild(el("p", { class: "ccol-src", text: fmt(L.unread) + (L.unread === 1 ? " number reads TBA: its source is not read yet." : " numbers read TBA: their source is not read yet.") }));
     var owner = A.scope ? listBot(A.scope) : null, chat = owner ? "in the " + owner.area + " bot" : "into a Claude chat", ask = owner ? "For a second opinion" : "For Claude’s own judgment";
     box.appendChild(el("p", { class: "ccol-src", text: "This order comes from set rules and the figures above. " + ask + ", copy the prompt and paste it " + chat + ". " + asOfWords() }));
-    box.appendChild(wordBtn("Copy prompt", function () {
+    var acts = box.appendChild(el("div", { class: "ccol-ai-acts" }));
+    acts.appendChild(wordBtn("Copy prompt", function () {
       A.prompt = true; A.said = "Select the prompt below and copy it.";
       var t = deskPrompt(L), clip = typeof navigator !== "undefined" && navigator.clipboard;
       repaint("#ccol-ai-copy");
       if (clip && clip.writeText) clip.writeText(t).then(function () { A.said = "Copied. Paste it " + chat + "."; if (state.desk === "assist" && state.ai === A) repaint("#ccol-ai-copy"); }, function () { /* the prompt shows below */ });
     }, { id: "ccol-ai-copy" }));
     var own = botLink(owner, function () { return deskPrompt(L); }, function (w) { A.prompt = true; A.said = w; if (state.desk === "assist" && state.ai === A) repaint("#ccol-ai-listbot"); }, "ccol-ai-listbot");
-    if (own) { box.appendChild(document.createTextNode(" ")); box.appendChild(own); }
+    if (own) acts.appendChild(own);
     if (A.prompt) {
       box.appendChild(el("p", { class: "ccol-src", role: "status", text: A.said }));
       box.appendChild(el("pre", { class: "ccol-prompt", id: "ccol-ai-prompt", tabindex: "0", role: "region", "aria-label": "The prompt", text: deskPrompt(L) }));

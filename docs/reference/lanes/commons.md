@@ -51,7 +51,8 @@ Courses bot* and the like replace *Open the job*, and no path leads to an old vi
 [brief](../../plans/college_collections_brief.md)).** Step 1 merged (#5477): the lists page and the Courses list keep their own looks. Step 2 merged
 (#5478): *Work it here* and *Prompt area bot* replace *Open the job*, a job has an address (`#commons/lists/<list>/job/<id>`) that filters its list,
 every card number stays in the view, and `scripts/cc_link_map.js` proves it: 15 old addresses before, none after. `commons_jobs.js` holds each job's
-list and items; `commons_addresses.js` holds each old address and its new home. Step 3 merged (#5479): one slim
+list and items; `commons_addresses.js` holds each old address and its new home. *Open <area> bot* stands beside every *Copy prompt* (Sam,
+2026-12-25): one press copies the prompt and opens the bot that owns the list or job, from `kb/reference/cobi_area_bots.json`. Step 3 merged (#5479): one slim
 Phase 1 bar under the masthead (Sam, 2026-12-24: *"a magic progress bar at the top that showed where we've been, are going, and eta"*): done before,
 done in the last 14 days, and left, with the date for Collect and for Curate; the table, the notes and two 30-day charts open in place behind
 *Details*. The front page and the bar read one answer, `phaseOne` in `commons_front.js`, which `scripts/build_priority_items.js` writes into
