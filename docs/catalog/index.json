@@ -17907,11 +17907,12 @@
      "status": "internal",
      "tags": [
       "reference",
-      "roadmap-lane"
+      "roadmap-lane",
+      "title-5"
      ],
      "title": "Title 5 \u00a755050 \u2192 Ed. Code Article 9 \u2014 lane state",
      "type": null,
-     "updated": "2026-08-30"
+     "updated": "2026-12-24"
     },
     {
      "created": "",
@@ -18539,13 +18540,14 @@
      "governs": [],
      "n": 876,
      "path": "docs/session_876_handoff.md",
-     "status": "internal",
+     "status": null,
      "tags": [
-      "session-handoff"
+      "handoff",
+      "session"
      ],
-     "title": "Session 876 handoff",
+     "title": "Session 876 handoff (written by Sky 875)",
      "type": null,
-     "updated": ""
+     "updated": "2026-12-25"
     },
     {
      "created": "2026-12-24",
