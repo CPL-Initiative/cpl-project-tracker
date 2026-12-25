@@ -250,6 +250,7 @@
 
   var state = {
     tab: "subjects",
+    stay: {},   /* card -> the higher-priority job the person chose to leave for this visit */
     query: "",
     statusFilter: "all",
     queueFilter: "all",
@@ -2022,7 +2023,6 @@
       ".ccl-main{flex:1 1 0%;min-width:0;container-type:inline-size;}",
       ".ccl-lc{min-width:0;margin:0;box-sizing:border-box;border:1px solid var(--cmn-line);border-radius:6px;background:var(--cmn-surface);}",
       ".ccl-lc[data-open]{align-self:stretch;}",
-      ".ccl-lc:has(>[aria-current=true]){border-color:var(--seal-blue);}",
       ".ccl-lc .ccl-tab{width:100%;border:0;border-radius:5px 5px 0 0;min-height:0;padding:4px 10px 0;}",
       ".ccl-lc>.ccl-word{font-size:12px;margin:-1px 7px 2px;}",
       ".ccl-keys{padding:2px 10px 6px;}",
@@ -2039,6 +2039,9 @@
       "#ccl-ai-list li{margin:0 0 12px;}",
       ".ccl-ai-name{font-weight:700;}",
       "#ccl-ai-list .ccl-src{margin:0;}",
+      "#ccl-ai-list ul{margin:0;padding-left:18px;}#ccl-ai-list ul li{margin:0;}",
+      ".ccl-ai-first{margin:0 0 12px;padding:0 0 8px;border-bottom:1px solid var(--cmn-line);line-height:1.45;}",
+      ".ccl-ai-first span{display:flex;gap:16px;}",
       ".ccl-ai-go{display:inline-block;min-height:24px;line-height:24px;color:var(--cmn-link);text-decoration:underline;text-underline-offset:2px;}",
       ".ccl-arr{list-style:none;margin:0 0 8px;padding:0;}",
       ".ccl-arr li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px;padding:4px 0;border-bottom:1px solid var(--cmn-line-soft);}",
@@ -2130,8 +2133,8 @@
       "#ccl-ai-open{font-size:14px;padding:8px 18px;background:var(--cmn-gold);border-color:var(--cmn-gold);color:var(--cmn-ask-fg);}",
       ".ccl-frame{margin-top:-64px;position:relative;}",
       ".ccl-tabs{gap:1px;padding:0;border:0;background:var(--cmn-line);border-radius:8px;overflow:hidden;align-items:stretch;margin-bottom:32px;box-shadow:0 12px 32px color-mix(in srgb,var(--seal-blue) 14%,transparent);}",
-      ".ccl-lc{position:relative;border:0;border-radius:0;padding:12px 6px;min-height:92px;}",
-      ".ccl-lc:has(>[aria-current=true]){background:var(--cmn-head-bg);box-shadow:inset 0 0 0 1.5px var(--seal-blue-text);}",
+      ".ccl-lc{position:relative;border:0;border-radius:0;padding:12px 6px;min-height:92px;cursor:pointer;}.ccl-lc:hover{background:var(--cmn-head-bg);}.ccl-lc:focus{outline:none;}",
+      ".ccl-lc:has(>[aria-current=true]){background:var(--cmn-head-bg);box-shadow:inset 0 0 0 1px var(--cmn-line);}",
       ".ccl-lc .ccl-tab,.ccl-lc .ccl-tab[aria-current=true]{background:none;font-size:16px;font-weight:600;color:var(--seal-blue-text);}",
       ".ccl-lc .ccl-tab .ccl-pill,.ccl-lc .ccl-tab[aria-current=true] .ccl-pill{border:0;background:none;padding:0;font-size:13px;color:var(--cmn-ink-2);}",
       ".ccl-prog{height:38px;margin:2px 10px 0;font-size:13px;line-height:24px;color:var(--cmn-ink-2);white-space:nowrap;}",
@@ -2148,6 +2151,8 @@
       "@media (max-width:900px){.ccl{padding:0 14px 24px;}.ccl-head{margin:0 -14px;padding:22px 16px 86px;}.ccl .ccl-head h2{font-size:32px;}.ccl-lc{padding:10px 2px;}.ccl-prog{font-size:12px;white-space:normal;height:auto;min-height:38px;padding-right:22px;line-height:16px;}.ccl-prog i{margin-right:-22px;}.ccl-open{top:37px;}}",
       "@media (prefers-reduced-motion:reduce){.ccl-open::before{transition:none;}}",
       "@media (max-width:900px){.ccl-frame{flex-direction:column-reverse;align-items:stretch;}.ccl-frame>.ccl-sidegrip{display:none;}.ccl-frame>.ccl-side{margin:0 0 12px;}.ccl-main{flex:none;}.ccl-split{flex-wrap:wrap;}.ccl-side{position:static;flex:1 1 100% !important;width:100% !important;max-width:none;}.ccl-scroller{min-width:0;flex:1 1 100%;}}",
+      /* The menu button is fixed over the top left at this width (index.html .cpl-hamburger), so the title starts beside it. */
+      "@media (max-width:900px){.ccl-side-h.ccl-desk-top{padding-left:48px;}}",
       "@media (prefers-reduced-motion:reduce){.ccl-side,.ccl-scroller{scroll-behavior:auto;}}"
     ].join("\n");
     var s = el("style", { id: "ccl-css", text: css });
@@ -2362,6 +2367,15 @@
       { job: "catalogdata", re: /Program outcomes ([\d,]+)/, w: "programs with no outcomes yet", o: "program with no outcomes yet", p: "Collect", href: "#commons/bar/catalogs", by: "catalogdata" }],
     skills: [
       { card: "credentials", metric: "industry_skills", left: true, w: "industry credentials with no skills from their issuer", o: "industry credential with no skills from its issuer", p: "Collect", href: "#commons/lists/credentials", by: "skills" }],
+    ppm: [
+      { live: function () { return withStatus("ppm", /not yet asked/); }, w: "mappers COBI has not asked yet", o: "mapper COBI has not asked yet", p: "Collect", href: "#commons/lists/ppm" },
+      { live: function () { return withStatus("ppm", /refuses/); }, w: "mappers that refuse COBI’s reader", o: "mapper that refuses COBI’s reader", p: "Collect", href: "#commons/lists/ppm" }],
+    agency_issuers: [
+      { live: function () { return withStatus("agency_issuers", /^Not in MAP/); }, w: "issuers with no exhibit in MAP", o: "issuer with no exhibit in MAP", p: "Connect", href: "#commons/lists/agency_issuers" },
+      { live: function () { return withStatus("agency_issuers", /not yet articulated/); }, w: "issuers in MAP with no credit yet", o: "issuer in MAP with no credit yet", p: "Connect", href: "#commons/lists/agency_issuers" }],
+    training_agencies: [
+      { live: function () { return withStatus("training_agencies", /no articulation/); }, w: "training agencies with no credit yet", o: "training agency with no credit yet", p: "Connect", href: "#commons/lists/training_agencies" },
+      { live: function () { return withStatus("training_agencies", /^Placeholder/); }, w: "entries that name no agency", o: "entry that names no agency", p: "Curate", href: "#commons/lists/training_agencies" }],
     connections: [
       { live: function () { return queued("connections", "todo"); }, w: "connections not live yet", o: "connection not live yet", p: "Connect", href: "#commons/lists/connections/todo" }]
   };
@@ -2370,11 +2384,18 @@
   var JOB_LISTS = { confirm: ["courses", "subjects"], nosubj: ["exhibits", "subjects"], skills: ["credentials", "skills"], stuck: ["course_slos", "slos"],
     hunts: ["course_slos", "slos", "programs"], cor: ["course_slos", "slos"], topfix: ["programs"], catalogdata: ["programs", "program_plos", "plos", "course_slos", "slos"], terms: ["courses"] };
   var CARD_LISTS = { colleges: ["programs"], programs: ["programs"], "courses-data": ["course_slos", "slos"], subjects: ["subjects"], courses: ["courses"], exhibit: ["exhibits"], credentials: ["credentials"], cr: ["crs"] };
+  /* The work card each list belongs to, for its stage in the order of operations. */
+  var LIST_CARD = { programs: "programs", subjects: "subjects", courses: "courses", exhibits: "exhibit", crs: "cr", credentials: "credentials", skills: "credentials", course_slos: "courses-data", slos: "courses-data", connections: "interconnect" };
   function jobLists(it) { return JOB_LISTS[it.id] || CARD_LISTS[it.card] || []; }
 
   function queued(tab, q) {
     var b = bagFor(tab);
     return b.ready && !b.error ? { n: b.rows.filter(function (r) { return r.queues && r.queues[q]; }).length } : null;
+  }
+  /* Rows by the status the list was built with; null until the list is read, and when the read held no row. */
+  function withStatus(tab, re) {
+    var b = bagFor(tab);
+    return b.ready && !b.error && b.rows.length ? { n: b.rows.filter(function (r) { return re.test(r.statusRaw || ""); }).length, of: b.rows.length } : null;
   }
   function unmatchedOffers() {
     var b = bagFor("offerings");
@@ -2465,16 +2486,34 @@
     });
     return box;
   }
-  /* How far along a list is, from the Priority List's own measures; a list with no measure shows nothing. The words say what
+  /* How far along a list is, from the Priority List's own measures or the list's own rows; an unread measure shows nothing. The words say what
      was counted, since that is not always the count beside the name (Sam, 2026-12-24: the debut look). */
   var PROGRESS = {
     programs: ["programs", "programs_collected", "collected"], courses: ["courses", "cards_ready", "ready"],
     exhibits: ["exhibit", "titles_filed", "of titles filed"], crs: ["cr", "cr_pairs_matched", "match ACE"],
     credentials: ["credentials", "credentials_with_credit", "of CPL list earns credit"], course_slos: ["courses-data", "slo_courses", "of courses collected"],
-    skills: ["credentials", "industry_skills", "have issuer skills"], connections: ["interconnect", "integrations_live", "live"]
+    skills: ["credentials", "industry_skills", "have issuer skills"], connections: ["interconnect", "integrations_live", "live"],
+    /* Every card has its number (Sam, 2026-12-25: "Make sure subjects and other blank details cards have numbers"). */
+    slos: ["courses-data", "slo_courses", "of courses collected"],
+    subjects: [function () {
+      var all = goalLine("courses", "cards_ready"), doubt = goalLine("courses", "cards_in_doubt");
+      return all && doubt && typeof doubt.n === "number" ? { n: all.of - doubt.n, of: all.of } : null;
+    }, null, "of courses confirmed"],
+    plos: [ploCoverage, null, "of programs collected"], program_plos: [ploCoverage, null, "of programs collected"],
+    ppm: [function () {
+      var b = bagFor("ppm"), all = goalLine("colleges", "catalogs_collected");
+      return b.ready && !b.error && b.rows.length && all ? { n: b.rows.length, of: all.of } : null;
+    }, null, "of colleges have one"],
+    agency_issuers: [function () { return withStatus("agency_issuers", /^In MAP/); }, null, "are in MAP"],
+    training_agencies: [function () { return withStatus("training_agencies", /exhibits articulated/); }, null, "have credit"]
   };
+  /* Programs with their outcomes on file. Both figures come with the Priority List (scripts/build_priority_items.js, coverage). */
+  function ploCoverage() {
+    var c = ((PRIO.data || {}).coverage || {}).plos;
+    return c && c.needed ? { n: c.collected, of: c.needed } : null;
+  }
   function progressLine(key) {
-    var p = PROGRESS[key], l = p && goalLine(p[0], p[1]);
+    var p = PROGRESS[key], l = p && (typeof p[0] === "function" ? p[0]() : goalLine(p[0], p[1]));
     if (!l || l.n == null || !l.of) return el("div", { class: "ccl-prog", "data-prog": key });
     var pc = Math.floor(100 * l.n / l.of);
     return el("div", { class: "ccl-prog", "data-prog": key, title: fmt(l.n) + " of " + fmt(l.of) }, [
@@ -2497,9 +2536,13 @@
       b.appendChild(el("span", { text: META[key].label }));
       b.appendChild(el("span", { class: "ccl-pill", text: tabCount(key) }));
       b.addEventListener("click", function () { openList(key); });
-      ul.appendChild(el("li", { class: "ccl-lc", "data-list": key, "data-open": open ? "true" : null }, [b,
+      var li = el("li", { class: "ccl-lc", "data-list": key, "data-open": open ? "true" : null, tabindex: "-1" }, [b,
         progressLine(key), openBtn(key, open),
-        open ? keyBody(key) : null]));
+        open ? keyBody(key) : null]);
+      /* The whole card selects its list; its title, arrow and numbers keep their own press. tabindex -1 lets a mouse press
+         land on the card, so the title's keyboard ring stays off after it; the Tab key still goes to the title. */
+      li.addEventListener("click", function (e) { if (!e.target.closest("a,button")) openList(key); });
+      ul.appendChild(li);
     });
     return ul;
   }
@@ -2515,7 +2558,7 @@
   function deskHead(tab) {
     var L = layout(), all = shownLists().every(function (k) { return L.open.indexOf(k) >= 0; });
     var ai = el("button", { type: "button", class: "ccl-assist", id: "ccl-ai-open", "aria-expanded": state.desk === "assist" ? "true" : "false", text: "AI Assist" });
-    ai.addEventListener("click", function () { openAssist(""); });
+    ai.addEventListener("click", function () { openAssist(cardOf(state.tab)); });   /* it starts on the open card; "Look at" widens it */
     return el("div", { class: "ccl-head" }, [el("div", {}, [el("h2", { id: "ccl-h", text: "Canonical lists" }),
       el("p", { class: "ccl-intro", text: "The shared names behind credit for prior learning." })]), el("span", { class: "ccl-head-acts" }, [
       wordBtn(all ? "Hide numbers" : "Show numbers", function () {
@@ -2527,15 +2570,30 @@
   }
 
   /* AI Assist: the Priority List's open jobs in its order, then each key number above zero that no open job covers. */
+  function whyOf(it) {
+    var o = it.order || {}, r = it.rank || {}, why = [], stages = (((PRIO.data || {}).order_of_operations || {}).stages || []).length;
+    if (o.gate_job && !o.gate_met) why.push("It holds up stage " + o.stage + " (" + o.stage_name + ")" + (o.stage < stages ? " and the stages after it." : "."));
+    if (r.unit && r.courses > 0) why.push("It affects about " + fmt(r.courses) + " courses.");
+    return why.join(" ");
+  }
+  /* The Priority List's first open job, when it is off this card and comes before it: an earlier stage, or a gate this
+     card waits on. The order is the list's own (Sam, 2026-12-24, by COBIx: a small optional line, never a picker). */
+  function jobBefore(scope) {
+    var P = PRIO.data || {}, first = (P.items || [])[0], cards = (P.order_of_operations || {}).cards || [];
+    function card(k) { return cards.filter(function (c) { return c.card === k; })[0]; }
+    var mine = card(LIST_CARD[scope]), o = first && first.order, to = first && jobLists(first)[0];
+    if (!scope || !mine || !o || !to || jobLists(first).indexOf(scope) >= 0 || state.stay[scope] === first.id) return null;
+    var waits = [], next = mine.depends_on.slice(), k;
+    while ((k = next.pop())) if (waits.indexOf(k) < 0) { waits.push(k); next = next.concat((card(k) || { depends_on: [] }).depends_on); }
+    var earlier = mine.stage != null && o.stage != null && o.stage < mine.stage, gate = o.gate_job && !o.gate_met && waits.indexOf(o.card) >= 0;
+    return earlier || gate ? { id: first.id, name: first.name, to: to, why: whyOf(first) || "It is stage " + o.stage + " (" + o.stage_name + "), before this list." } : null;
+  }
   function assistItems(scope, pillar) {
     var out = [], unread = 0, seen = {}, jobs = (PRIO.data || {}).items || [];
-    var stages = (((PRIO.data || {}).order_of_operations || {}).stages || []).length;
     jobs.forEach(function (it) {
-      var on = jobLists(it), o = it.order || {}, r = it.rank || {}, why = [];
+      var on = jobLists(it);
       if ((scope && on.indexOf(scope) < 0) || (pillar && it.pillar !== pillar)) return;
-      if (o.gate_job && !o.gate_met) why.push("It holds up stage " + o.stage + " (" + o.stage_name + ")" + (o.stage < stages ? " and the stages after it." : "."));
-      if (r.unit && r.courses > 0) why.push("It affects about " + fmt(r.courses) + " courses.");
-      out.push({ kind: "job", id: it.id, name: it.name, metric: it.metric, pillar: it.pillar, lists: on, who: it.list === "sam" ? "needs a person" : "COBI is working on it", why: why.join(" "), href: it.to });
+      out.push({ kind: "job", id: it.id, name: it.name, metric: it.metric, lines: it.metric_lines, pillar: it.pillar, lists: on, who: it.list === "sam" ? "needs a person" : "COBI is working on it", why: whyOf(it), href: it.to });
     });
     layout().order.forEach(function (k) {
       if (scope && k !== scope) return;
@@ -2569,6 +2627,13 @@
     state.desk = "assist"; state.ai = { scope: scope, pillar: "", all: false, prompt: false, said: "" };
     repaint("#ccl-desk-h");
   }
+  /* A long measure comes as lines (commons_front.js metricLines): each stands on its own, and a list of reasons is a list. */
+  function metricNode(x) {
+    if (!x.lines || !x.lines.length) return x.metric ? el("div", { text: x.metric + (/[.)]$/.test(x.metric) ? "" : ".") }) : null;
+    return el("div", { class: "ccl-ai-lines" }, x.lines.map(function (l) {
+      return Array.isArray(l) ? el("ul", {}, l.map(function (t) { return el("li", { text: t }); })) : el("div", { text: l });
+    }));
+  }
   function assistDesk() {
     var A = state.ai, L = assistItems(A.scope, A.pillar), box = el("div", { id: "ccl-ai" });
     function choose(id, label, opts, val, on) {
@@ -2583,13 +2648,17 @@
       choose("ccl-ai-pillar", "Needs", [["", "Any attention"]].concat(PILLARS.map(function (p) { return [p, p]; })), A.pillar, function (v) { A.pillar = v; })]));
     if (PRIO.error) box.appendChild(el("p", { class: "ccl-err", role: "status", text: PRIO.error }));
     else if (!PRIO.data) { box.appendChild(el("p", { class: "ccl-src", role: "status", text: "Reading the Priority List…" })); return box; }
+    var before = jobBefore(A.scope);
+    if (before) box.appendChild(el("p", { class: "ccl-ai-first", "data-first": before.id }, ["Higher-priority job first? " + before.name + ". " + before.why, el("span", {}, [
+      wordBtn("Switch", function () { A.scope = before.to; A.pillar = ""; A.all = A.prompt = false; A.said = ""; repaint("#ccl-desk-h"); }, { id: "ccl-ai-switch", "aria-label": "Switch to " + before.name }),
+      wordBtn("Stay on this card", function () { state.stay[A.scope] = before.id; repaint("#ccl-desk-h"); }, { id: "ccl-ai-stay" })])]));
     var shown = A.all ? L.items : L.items.slice(0, 5);
     box.appendChild(el("p", { class: "ccl-src", role: "status", text: L.items.length ? "Showing " + fmt(shown.length) + " of " + fmt(L.items.length) + ", the most pressing first." : L.unread || PRIO.error ? "Nothing to show from the figures this page could read." : "Nothing is waiting here." }));
     var ol = el("ol", { id: "ccl-ai-list" });
     shown.forEach(function (x) {
       ol.appendChild(el("li", { "data-ai": x.id, "data-kind": x.kind }, [el("div", { class: "ccl-ai-name", text: x.name }),
         el("div", { class: "ccl-src", text: [x.pillar, A.scope ? "" : listWords(x.lists), x.who].filter(Boolean).join(" · ") }),
-        x.metric ? el("div", { text: x.metric + (/[.)]$/.test(x.metric) ? "" : ".") }) : null, x.why ? el("div", { text: x.why }) : null,
+        metricNode(x), x.why ? el("div", { text: x.why }) : null,
         x.href ? el("a", { class: "ccl-ai-go", href: x.href, text: x.kind === "job" ? "Open the job" : "Open the list", "aria-label": "Open: " + x.name }) : null]));
     });
     box.appendChild(ol);
