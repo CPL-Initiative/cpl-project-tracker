@@ -10,8 +10,10 @@ For one college this reads, with plain GETs a second apart:
   1. each program page in the college's sources.json that prints a code the newest filed outline read found empty;
   2. each course page those program pages link whose code no page's found codes name;
 and writes, under the college's slug in kb/reference/elumen_renamed_course_pages.json, every empty code a linked
-page names after "Formerly". kb/_course_outcomes_read.py's eLumen index then reads that page for the old code.
-A code with no such page is listed under not_found with what was seen, never dropped.
+page names after "Formerly". kb/_course_outcomes_read.py's eLumen index then stops asking for the old code's empty
+address when the records name the new code too (the course is read once, under the code its page prints), and the
+read's not_read names it. A code with no such page is listed under not_found with what was seen, never dropped.
+The file is also the college's own word that two codes are one course, for a count that credits the old code.
 
   python3 kb/_elumen_renamed_course_pages.py diablo_valley            # read the pages and write the file
   python3 kb/_elumen_renamed_course_pages.py diablo_valley --dry-run  # print, write nothing
