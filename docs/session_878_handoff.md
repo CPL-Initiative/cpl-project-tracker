@@ -76,6 +76,11 @@ Asked of Sam: 115 to 119. The rest wait their turn, five at a time. Answers go i
      Dec 25, 02:52Z), then change Next 1 of the side menu lane.
    - Before the re-mint of the misfiled courses, `CNMH`, `DSPN` and `UAS Technology` go into `kb/reference/mq_disciplines.json`.
 1. The two open pull requests above.
+   **`main` was red from #5435; #5441 (label `fixes-main`, ready) repairs it:** `ccr_cpl_payload_test` (lints (6)) failed on every pull request, #5439
+   and #5440 included, because SkyView's committed counts for ARTS 100 and ARTS 101 were stale. It corrects two counts and rebuilds `ccr_cpl.json`.
+   **Do not run `kb/_build_ccr_universe.py` as a fix:** it lays the whole map out again (158 subject areas to 179; half the courses move far). The 74
+   set-aside groups will need the same care, since they change counts too. After #5441 merges, #5439 and #5440 need `test` to run again on their heads.
+   A candidate for the friction step: a course move passes its own checks, then turns `main` red through SkyView's committed files.
 2. Sam's answers on 115 to 119, then 120 to 124.
 3. **Memory sweep:** `admin-tab-side-menu` and `ctdl-partner-exchange` are one note each (#5432). Take the next workstreams from
    [`roadmap.md`](reference/roadmap.md): any lane file without the line *This is the one note for this workstream*. **Phase 3 stays held until
