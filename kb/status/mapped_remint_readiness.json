@@ -11,12 +11,12 @@
  "trigger": 300,
  "trigger_met": true,
  "target_high": 500,
- "pool": 2652,
- "ready": 809,
+ "pool": 2650,
+ "ready": 808,
  "needs_text": 619,
- "held": 1224,
+ "held": 1223,
  "held_by": {
-  "weak_agreement": 1076,
+  "weak_agreement": 1075,
   "over_merge": 53,
   "split": 95
  },
@@ -43,7 +43,6 @@
   "ACCT M1128",
   "ACCT M1143",
   "ADDS M1063",
-  "ADDS M1066",
   "AGAB M1086",
   "AGAS M1012",
   "AGEH M1004",
@@ -1019,7 +1018,6 @@
   "weak_agreement": [
    "ADDS M1015",
    "ADDS M1025",
-   "ADDS M1059",
    "ADDS M1166",
    "AGAS M1007",
    "AGAS M1009",
@@ -2250,7 +2248,7 @@
  "pinned": {
   "on": "2026-12-09",
   "count": 564,
-  "ready_not_pinned": 348,
+  "ready_not_pinned": 347,
   "pinned_not_ready": 103,
   "ready_not_pinned_ids": [
    "ACCT M1110",
@@ -2263,7 +2261,6 @@
    "ACCT M1128",
    "ACCT M1143",
    "ADDS M1063",
-   "ADDS M1066",
    "AGAS M1012",
    "AGEH M1004",
    "AGPR M1008",
