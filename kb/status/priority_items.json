@@ -236,8 +236,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-25T00:00:37Z",
- "head": "ff8e5d91b9952fcb7c4ec8e533784f625b836230",
+ "generated_at": "2026-12-25T01:56:52Z",
+ "head": "14617fe6be524c3207568af010e0a573dda10fb6",
  "items": [
   {
    "id": "confirm",
@@ -413,6 +413,19 @@
    "card": "colleges",
    "metric": "3 await your call; 21 more are loaded, queued on COBI, covered by a ruling or parked (Settled and parked, below). In all, 24 colleges with no SLOs and no objectives on any course on a program active in COCI; 24 of them stuck, with no read that can run (15 the census found no course outline system; 2 its eLumen catalog is not the catalog its harvest capture names; 2 the census recorded unreached at www.curricunet.com; 1 its 2026-27 catalog moved to Acalog, where the read has no course page parser; 4 other reasons)",
    "n": 3,
+   "metric_lines": [
+    "3 await your call",
+    "21 more are loaded, queued on COBI, covered by a ruling or parked",
+    "24 colleges in all with no SLOs and no objectives on any course on a program active in COCI",
+    "24 stuck, with no read that can run:",
+    [
+     "15: the census found no course outline system",
+     "2: its eLumen catalog is not the catalog its harvest capture names",
+     "2: the census recorded unreached at www.curricunet.com",
+     "1: its 2026-27 catalog moved to Acalog, where the read has no course page parser",
+     "4 other reasons"
+    ]
+   ],
    "list": "sam",
    "list_n": 4,
    "rank": {
@@ -4248,5 +4261,11 @@
     "sweep": false
    }
   }
- ]
+ ],
+ "coverage": {
+  "plos": {
+   "needed": 19803,
+   "collected": 15303
+  }
+ }
 }
