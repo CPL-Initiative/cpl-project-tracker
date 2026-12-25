@@ -462,10 +462,13 @@ window.COBI_ADMIN_SURFACE = {
     "cip-crosswalk": {
       "modules": [
         "cip_crosswalk.js",
-        "cip_crosswalk_data.js"
+        "cip_crosswalk_data.js",
+        "nc_cip_picker.js"
       ],
       "reads": [],
-      "writes": [],
+      "writes": [
+        "nc_cip_category_decisions"
+      ],
       "rpcs": [],
       "measured": true
     },
