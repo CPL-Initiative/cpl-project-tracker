@@ -23,8 +23,7 @@ Sky 877 is still working. These are the short notes Rule 9a asks for; the closin
 - **#5424, the three general exhibit names: merged 02:09Z and live.** All six rows read back (San Diego City, San Diego Mesa, Saddleback, each
   *Generic Credit by Exam: <College>*). After the nightly fold: the names in `kb/unified_titles.json`, then the hold list for the student counts.
 - **#5421, Sky 876's handoff: merged 02:15Z.** Its lanes are on `main`, so Rule 9's count restarts from `docs/session_877_handoff.md`.
-- **#5431, the ten course claims (ready, low-risk):** merges itself once `test` is green. All 34 tests that read its files pass. It asks COBIx one
-  question, whether the member export lists a held course twice when it is already in its home.
+- **#5431, the ten course claims: merged 02:28Z Dec 25.** Read the eleven courses back after the daily build (item 4 below).
 - **#5432, one note each for the side menu and the partner exchange (draft):** mark it ready once its tests finish, then it merges itself.
 - **#5433, the My CPL Stories tab shows only to the MAP team (draft, a migration, so COBIx reviews it):** once `test` is green on `3cdd547b`, mark
   it ready and post *Ready for COBIx review on <head SHA>*. Its merge applies one new `cobi_nav` row. Read the row back
@@ -66,9 +65,24 @@ Asked of Sam: 115 to 119. The rest wait their turn, five at a time. Answers go i
    (ADDS M1010; it had left the member export), and the apply script now counts approvals, so Mt. San Antonio keeps AJ 110. **After the merge and
    a daily build, read back** all eleven courses in `unified_courses_members.js`. Reedley's JOURN 19V was already in WEXP M1001: look for a double
    row there. Then change Next 2 of `docs/reference/lanes/local-course-cr-alignment.md` (after #5421).
-   **Found with it, not done:** 76 courses hold an ASCCC approval under one C-ID while COCI claims another, and 72 of them sit under the claim
-   (`disposition: coci_conflict` in `kb/cid_articulation_joins.json`). Read them the same way; many are near twins (MATH 110 and SOCI 125,
-   both statistics).
+   **The second batch, read and ready to write** (branch from `main`; same file, same apply script). `kb/cid_articulation_joins.json` marks 76 rows
+   `coci_conflict`: 62 courses, 5 of them held in #5431. The memory row `f-72-courses-sit-under-claim-not-approval-s877-2026-12-25` says 72 courses;
+   correct it. Of the other 57, **34 are in the wrong place** by title and description, and the ASCCC approval is the home:
+   MiraCosta HORT 116 (AG-PS 106 106 L) · LA Pierce PLNT SC 800 (AG-EH 108 108 L; it sits in no common course today) and PLNT SC 711 (AG-PS 106 106 L) ·
+   Allan Hancock AG 161 (AG-PS 104 104) and AG 125, San Francisco O H 63, LA Southwest PLNT SC 103 (AG-PS 128 128 L) · Napa Valley ANTH 120 (ANTH 110),
+   MUSI 221 (MUS 140) · Santa Rosa ART 2.3 (ARTH 150) · Moreno Valley ART 24 (ARTS 101) · Fresno City CHEM 1A (CHEM 110) · Merritt CHEM 030A
+   (CHEM 101), ENGL 010B (ENGL 200) · San Joaquin Delta CHEM 3A (CHEM 101), SPAN 4 (SPAN 210) · Orange Coast CMST A120 (COMM 170) · Canyons CMPSCI
+   122 (COMP 142) · San Francisco ENGL C1001 (ENGL 105) · Bakersfield ENGL B5B (ENGL 165), ERSC B10L (GEOL 120 L), PBHS B20 (PH 101) · Glendale GEOG
+   101 (GEOG 110) · West LA GEOLOGY 6 (GEOL 100 L) · Santa Barbara ERTH 112L (GEOL 110 L) · Porterville MATH P208 (MATH 250) · Cerritos MATH 250
+   (MATH 910 S) · Taft MATH 2130 (MATH 230) · Moorpark MUS M02D (MUS 150) · Rio Hondo MUS 103 (MUS 120) · Long Beach PH 24 (PH 103) · Grossmont
+   PHYC 131 (PHYS 110), POSC 150 (POLS 120) · Feather River POL 150 (POLS 150).
+   **Leave 23:** 7 statistics courses (SOCI 125 and MATH 110 are near twins), Pasadena ENGL 001B and 001BH, San Francisco ENGL 1B and Sierra IT 15 (both
+   C-IDs approved), 7 under PH 100 to 103 (PHS 100 to 103 are the archived numbers of the same courses), and 5 whose claim is the two-course
+   sequence (Fresno BIOL 11A and 11B, Redwoods BIOL 3, Cerro Coso CHEM C221, Siskiyous PHYS 1105).
+   **Also found, one course shown as two cards:** AG-PS 128 L (7) is AG-PS 128 128 L (49) and AG-PS 104 (2) is AG-PS 104 104 (17), the state list's
+   spelling · nine cards whose key is two C-IDs in one cell (*MATH 210, MATH 900 S*; 30 courses) · PHS 100 to 103 (63 courses) beside PH 100 to 103.
+   **And ten *Creative Writing II* courses sit under ENGL 100:** Merritt's claim is wrong, and the nine others (ENGL M1189) followed it. Find how one
+   claim carries a whole M-ID group, and check for others like it.
    **A privacy check refuses any command that names `excel_to_dashboard.py`** (an email address beside a web client name). It is respected. A
    candidate for the friction step.
 5. The rest of `docs/session_877_handoff.md`, from *Then, from the lanes' NEXT lines*.
