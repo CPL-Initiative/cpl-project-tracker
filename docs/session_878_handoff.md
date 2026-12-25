@@ -198,3 +198,31 @@ Mode: one session, tail mode. Counts at the start: 3 programs ready (census of 0
 Mode: single (3 programs ready, 0 rotation captures, 0 outline runs left, 95 hunt rows past their date).
 Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$6 (an estimate from about 290k tokens of context, not measured) + $0 paid reads; 09:12-10:05 UTC. Collected: 0/0 rows; outline rows 0.
 Substantive PRs merged: 0 (#5455 and #5457, the 07:12Z firing's, merged on main's fix). Waiting on COBIx: none. Hunt rows added: 0 (0 closed, 6 rechecked).
+
+**The 12:12Z firing** (S878n, 2026-12-25). The queue lock was free and taken as `S878n 2026-12-25T12:12Z`. No pull request was open. Sky 878's last merge was #5463 at 10:53Z and no session run was in flight, so the firing ran. No daily dashboard dispatch (today's ran at 06:13Z, success). No section records a 10:12Z or an 11:12Z firing: outcome not recorded.
+
+Mode: one session, tail mode. Counts at the start: 3 programs ready (census of 08:20Z, floor 25; 30 more wait on a reader change), no rotation capture due, no outline run left for Dec 25 UTC, 90 of 216 hunt rows past their date. No paid read and no capture was sent.
+
+**Main was red a third time tonight, and is green (#5466).** Main's JS tests failed on fddf8d46, the merge of #5463 (run 51773566781, `suite (5)`). `tests/commons_cdc_fold.test.js` check F1 drew *3 fresh, 88 recent, 27 stale* and computed *87 recent, 28 stale* a moment later: `commons_data.js` reads a capture's age to the millisecond, and one college's capture turned 30 days old between the draw and the compare. #5463 did not cause it. The failed shard passed on one rerun of the failed jobs (12:21Z). #5466 gives the page and the test one instant, with one new check; the test file alone changed.
+
+**A renamed course counts as having its SLOs (#5467, waiting on COBIx).** This is item 3 of the 09:12Z firing's list. `kb/course_key.py` reads the pairs of `kb/reference/elumen_renamed_course_pages.json` and credits an Active-program course listed under an old code when the new code holds a row of that kind. The live counts (`kb/_commons_data_live.py`) and the harvest row's SQL (`scripts/queue_status.py`) both read it. No key moves, the Active course count is unchanged, and each college reports how many were credited (`slo_renamed_credited`, `objective_renamed_credited`).
+- A read-only live read at 12:18Z with the new SQL: 20 credited, all at Diablo Valley, each one of the file's 20 old codes. Diablo Valley reads 885 of 987 Active-program courses with SLOs, 905 with the credit; statewide 63,987, and 64,007 with it, of 88,735.
+- It is high-risk by the derived rule: the harvest gap census runs `kb/_commons_data_live.py` in the job that holds the service key. It reads only. It merges on COBIx's No blockers.
+- Not built: the title rule for colleges whose pages print no "Formerly" line (the Dec 7 read's 40 courses at 15 colleges).
+
+**The Commons click-through failed on one link of six (issue #5465).** Run 51780027555 (11:46Z): the Commons says 19 credentials have no Common SUBJ and the Exhibits List says 32. The two figures were read a day apart. The Commons figure is `kb/exhibit_subject_out/worklist.json`, last written at 15:11Z on Dec 24 by the CER procedures run, whose 07:47Z cron has started at about 15:10Z each day this week; the List reads live after the nightly fold. Whether the 13 are new since that fold was not read: outcome not recorded. The issue holds a comment with this, and the row below holds the recheck.
+
+**Steps 5 to 9** (one live read at about 12:16Z): no to-do marked done since Dec 24; one procedure request, built; three Library records carry a rebuild note (IACA of Oct 26, the MAP coordinator guide of Nov 12, ELL Healthcare Pathways of Dec 12) and six read `requested`. None was worked this firing. The credential watch for Dec 25 ran at 07:12Z (#5455).
+
+**Not done this firing.** Monterey Peninsula's two Chemistry records (the row's date is Dec 26). `hunt-courses-acalog-parser` (Dec 9: Palo Verde's Acalog course pages have no parser) and the courses rows dated Dec 12 were read and not worked. The three Library rebuild notes. The harvest lane file is unchanged.
+
+**Hunt rows.** Added 1 (`hunt-commons-clickthrough-nosubj-19-vs-32-s878n`, owner Sky, recheck Dec 26). Rechecked 1 with what was built and read (`hunt-courses-active-programs-name-renumbered-codes`, recheck Dec 26). 90 of 217 remain past their date, not rechecked: outcome not recorded.
+
+| Hunt row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-commons-clickthrough-nosubj-19-vs-32-s878n` | Commons 19 against the List's 32; read a day apart | Sky | Dec 26 |
+| `hunt-courses-active-programs-name-renumbered-codes` | #5467's merge, then Diablo Valley's live count (905 of 987 expected) | Sky (Courses) | Dec 26 |
+
+`cpl_memory` rows: `m-main-red-commons-fold-test-two-clocks-s878n`, `m-renamed-course-credited-in-slo-counts-diablo-valley-20-s878n`, `m-commons-clickthrough-nosubj-19-vs-32-read-a-day-apart-s878n` (undo: delete the slugs).
+
+**For the next firing.** 1. Merge sweep: #5467 on COBIx's No blockers. 2. After the CER procedures run of about 15:10Z, read the next click-through and close or keep issue #5465. 3. Monterey Peninsula's two Chemistry records. 4. `hunt-courses-acalog-parser`, then the courses rows dated Dec 12 (Gavilan's common-course PDF layout is the one a reader change closes). 5. The pin's built set (recheck Dec 26).
