@@ -25,12 +25,19 @@ lose a member, and which are left with none. An emptied M-ID is a Curate item fo
 A fold is not a C-ID approval. The COCI/c-id.net carriage flag is a separate field; this file carries no carrier field
 and the display line says so: "Pattern-folded into <C-ID>, not C-ID approved."
 
-M-ID keys: the CSV was cut on 2026-12-02 against the members file of that day, after the newest alias map in
-kb/alias_chain.py, so its ids are current and `_rekeyed_through` names the whole chain. Every from_mid is checked
-against the live members file; one that is missing is reported, never resolved by guess.
+M-ID keys: the CSV was cut on 2026-12-02 against the members file of that day, after the alias map CSV_THROUGH in
+kb/alias_chain.py. `_rekeyed_through` names the maps the ids have followed. Every from_mid is checked against the live
+members file; one that is missing is reported, never resolved by guess.
 
+THE REFRESH (S879; the Priority List job foldstale). Each re-mint renumbers M-IDs and moves courses, so the list goes
+stale: on 2026-12-25 it named 66 courses that were no longer under their M-ID. A refresh needs no CSV. It resolves every
+from_mid through the re-mints since, then asks the members file where each course is. A course still under its M-ID
+stays. One the re-mints put in its C-ID group is done and moves to `landed`. One the members file does not list at that
+college moves to `left_out`, with what its control number shows. Then the counts and the emptied M-IDs are counted again.
+
+    python3 kb/_build_cid_pattern_folds.py --refresh               # after a re-mint
     python3 kb/_build_cid_pattern_folds.py --csv PATH/mapped_remint_rank_20261202_cid_pattern_folds.csv
-    python3 kb/_build_cid_pattern_folds.py --csv PATH --stdout     # print the counts, write nothing
+    python3 kb/_build_cid_pattern_folds.py --refresh --stdout      # print the counts, write nothing
 
 Standard library only.
 """
@@ -51,7 +58,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import cid_pattern_folds as cpf  # noqa: E402
-from alias_chain import ALIAS_MAPS  # noqa: E402
+from alias_chain import ALIAS_MAPS, load_maps, pending_maps, resolve_id  # noqa: E402
 from _suggest_unclassified import load_js  # noqa: E402
 from _text_repair import fix_moji  # noqa: E402
 
@@ -62,6 +69,7 @@ RULING = ("Sam, 2026-12-02 3:35 PM PT (rule) and 4:18 PM PT (approved COBIx's re
           "C-ID/CCN descriptor whose colleges never submitted them for C-ID approval fold into that C-ID/CCN group, "
           "not an M-ID. With Support variants stay separate from the base C-ID group.")
 RECHECK = "2026-12-09"
+CSV_THROUGH = "kb/alignment_remint_out/2026-11-28/alias_map.json"
 EVIDENCE = ("pattern_title_match", "course_units", "group_modal_units", "group_units_share",
             "catalog_description_vs_descriptor_cos", "outline_vs_descriptor_cos", "outline_vs_carriers_mean_cos",
             "carriers_linked_pct", "margin_over_second", "carrier_outlines_independent_districts")
@@ -189,18 +197,7 @@ def build(csv_path, root=ROOT):
         else:
             skipped.append({"college": r["college"], "course": r["course"], "from_mid": r["from_mid"],
                             "reason": "strong or likely, but neither a recommended fold nor a person decision"})
-    doc = {"folded": folded}
-    after, _ = cpf.apply_to_members({k: [{"college": mem["colleges"][m["c"]] if isinstance(m.get("c"), int) else "",
-                                       "code": m.get("n") or ""} for m in v] for k, v in members.items()}, doc)
-    shrunk = sorted({r["from_mid"] for r in folded if r["from_mid"] in members
-                     and len(after.get(r["from_mid"], [])) < len(members[r["from_mid"]])})
-    index = load_index(root)
-    emptied = [{"mid": k, "title": index.get(k, ""), "members_before": len(members[k]), "recheck_on": RECHECK}
-               for k in shrunk if k not in after]
-    not_moved = [{"college": r["college"], "course": r["course"], "from_mid": r["from_mid"]} for r in folded
-                 if r["from_mid"] in members
-                 and not any(m.get("fold") == r["target"] and cpf.course_key(m["college"], m["code"])
-                             == cpf.course_key(r["college"], r["course"]) for m in after.get(r["target"], []))]
+    shrunk, emptied, not_moved = effect(folded, mem, root)
     return {
         "_about": "C-ID/CCN pattern folds: courses built on a C-ID or CCN descriptor that their college never "
                   "submitted for C-ID approval, folded into that C-ID/CCN group instead of an M-ID. READ-ONLY "
@@ -211,15 +208,12 @@ def build(csv_path, root=ROOT):
                     "commons_front.js (the Priority List)",
         "_source": {"csv": os.path.basename(csv_path), "rows": len(rows), "sha256": sha256(csv_path),
                     "coci_lookup_built": coci.built, "members_generated_at": mem.get("generated_at")},
-        "_rekeyed_through": list(ALIAS_MAPS),
+        "_rekeyed_through": list(ALIAS_MAPS[:ALIAS_MAPS.index(CSV_THROUGH) + 1]),
         "ruling": RULING,
         "decided": "The fold label is this committed read-only file (the S766 conductor's design decision).",
         "label_template": cpf.LABEL.replace("{target}", "<C-ID>"),
-        "counts": {"folded": len(folded), "folded_mids": len({r["from_mid"] for r in folded}),
-                   "folded_by_system": dict(sorted(_count(folded, "target_system").items())),
-                   "flagged_for_review": len(flagged), "with_support_never_folded": len(support),
-                   "mids_shrunk": len(shrunk), "mids_emptied": len(emptied), "unplaced": len(unplaced),
-                   "not_moved": len(not_moved), "skipped": len(skipped)},
+        "counts": counts(folded, flagged, shrunk, emptied, with_support_never_folded=len(support),
+                         unplaced=len(unplaced), not_moved=len(not_moved), skipped=len(skipped)),
         "flagged_examples": examples(flagged),
         "emptied_mids": emptied,
         "unplaced": unplaced,
@@ -229,6 +223,72 @@ def build(csv_path, root=ROOT):
         "folded": folded,
         "flagged_for_review": flagged,
     }
+
+
+def effect(folded, mem, root):
+    """What the folds do to the members file: (the M-IDs that lose a course, those left with none, the folds that moved nothing)."""
+    members, cols = mem.get("members") or {}, mem["colleges"]
+    after, _ = cpf.apply_to_members({k: [{"college": cols[m["c"]] if isinstance(m.get("c"), int) else "",
+                                          "code": m.get("n") or ""} for m in v] for k, v in members.items()}, {"folded": folded})
+    shrunk = sorted({r["from_mid"] for r in folded if r["from_mid"] in members
+                     and len(after.get(r["from_mid"], [])) < len(members[r["from_mid"]])})
+    index = load_index(root)
+    emptied = [{"mid": k, "title": index.get(k, ""), "members_before": len(members[k]), "recheck_on": RECHECK}
+               for k in shrunk if k not in after]
+    not_moved = [{"college": r["college"], "course": r["course"], "from_mid": r["from_mid"]} for r in folded
+                 if r["from_mid"] in members
+                 and not any(m.get("fold") == r["target"] and cpf.course_key(m["college"], m["code"])
+                             == cpf.course_key(r["college"], r["course"]) for m in after.get(r["target"], []))]
+    return shrunk, emptied, not_moved
+
+
+def counts(folded, flagged, shrunk, emptied, **more):
+    return dict({"folded": len(folded), "folded_mids": len({r["from_mid"] for r in folded}),
+                 "folded_by_system": dict(sorted(_count(folded, "target_system").items())),
+                 "flagged_for_review": len(flagged), "mids_shrunk": len(shrunk), "mids_emptied": len(emptied)}, **more)
+
+
+def refresh(doc, root=ROOT, chain=None):
+    """The committed list brought up to the members file of today, with no CSV (see THE REFRESH above). `doc` is not changed."""
+    mem = load_js(os.path.join(root, "unified_courses_members.js"))
+    pending, era = pending_maps(doc["_rekeyed_through"], chain=chain)
+    maps, where, listed = load_maps(pending), defaultdict(set), {}
+    for mid, rows in (mem.get("members") or {}).items():
+        for m in rows:
+            college = mem["colleges"][m["c"]] if isinstance(m.get("c"), int) else ""
+            where[cpf.course_key(college, m.get("n"))].add(mid)
+            if m.get("cn"):
+                listed[m["cn"]] = "%s %s, in %s" % (fix_moji(college), re.sub(r"\s+", " ", m.get("n") or ""), mid)
+    landed, left_out = list(doc.get("landed") or []), list(doc.get("left_out") or [])
+
+    def follow(rows):
+        stay = []
+        for r in rows:
+            mid, held = resolve_id(r["from_mid"], maps), where.get(cpf.course_key(r["college"], r["course"]), set())
+            row = {k: r[k] for k in ("college", "course", "title", "control_number", "target")}
+            row["from_mid"] = mid
+            if mid in held:
+                stay.append(dict(r, from_mid=mid))
+            elif r["target"] in held:
+                landed.append(row)
+            else:
+                at = ", ".join(sorted(held)) or listed.get(r["control_number"])
+                left_out.append(dict(row, why=("the members file has it at " + at) if at else "not in the members file"))
+        return stay
+
+    folded, flagged = follow(doc["folded"]), follow(doc["flagged_for_review"])
+    shrunk, emptied, not_moved = effect(folded, mem, root)
+    old = doc["counts"]
+    new = dict(doc, _source=dict(doc["_source"], members_generated_at=mem.get("generated_at")), _rekeyed_through=era,
+               counts=counts(folded, flagged, shrunk, emptied, with_support_never_folded=old["with_support_never_folded"],
+                             unplaced=old["unplaced"], not_moved=len(not_moved), skipped=old["skipped"],
+                             landed=len(landed), left_out=len(left_out)),
+               flagged_examples=examples(flagged), emptied_mids=emptied, not_moved=not_moved,
+               unplaced=[dict(u, from_mid=resolve_id(u["from_mid"], maps)) for u in doc["unplaced"]])
+    for k, v in (("landed", landed), ("left_out", left_out), ("folded", folded), ("flagged_for_review", flagged)):
+        new.pop(k, None)
+        new[k] = v
+    return new
 
 
 def examples(flagged, n=3):
@@ -276,11 +336,20 @@ def dumps(doc):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--csv", required=True)
+    ap.add_argument("--csv", help="Sam's ranked CSV of 2026-12-02; without it, the committed list is refreshed")
+    ap.add_argument("--refresh", action="store_true", help="bring the committed list up to today's members file")
     ap.add_argument("--stdout", action="store_true")
     a = ap.parse_args(argv)
-    doc = build(a.csv)
+    if not a.csv and not a.refresh:
+        ap.error("name --csv or --refresh")
+    before = build(a.csv) if a.csv else cpf.load()
+    doc = refresh(before)
     print(json.dumps(doc["counts"]))
+    renumbered = {(r["college"], r["course"], r["target"]): r["from_mid"] for r in before["folded"] + before["flagged_for_review"]}
+    n = sum(renumbered[(r["college"], r["course"], r["target"])] != r["from_mid"] for r in doc["folded"] + doc["flagged_for_review"])
+    print("%d courses follow a new number; %d folds have landed" % (n, len(doc["landed"])))
+    for u in doc["left_out"]:
+        print("left out: %s %s (%s): %s" % (u["college"], u["course"], u["from_mid"], u["why"]))
     for u in doc["unplaced"]:
         print("unplaced: %s %s (%s): %s" % (u["college"], u["course"], u["from_mid"], u["reason"]))
     for s in doc["skipped"]:

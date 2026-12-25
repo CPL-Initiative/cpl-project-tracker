@@ -58,7 +58,7 @@ const DAY = dnum("2026-12-15"), RECHECK = mondayAfter(DAY);
   // (1)
   const FO = F.foldsOf(FOLDS);
   check("(1) foldsOf reads the emptied M-IDs and the flagged rows", FO && FO.emptied.length === FOLDS.emptied_mids.length && FO.emptied.length > 0
-    && FO.flagged.length === 238 && FO.folded === 808, FO && [FO.emptied.length, FO.flagged.length, FO.folded]);
+    && FO.flagged.length === FOLDS.flagged_for_review.length && FO.folded === FOLDS.folded.length, FO && [FO.emptied.length, FO.flagged.length, FO.folded]);
   check("(1) three real examples for a person's first look", FO && FO.examples.length === 3
     && FO.examples[0].college === "Santa Ana College" && FO.examples[0].course === "ART 233" && FO.examples[0].target === "ARTS 205", FO && FO.examples[0]);
   check("(1) no file, no jobs", F.foldsOf(null) === null);
@@ -70,8 +70,8 @@ const DAY = dnum("2026-12-15"), RECHECK = mondayAfter(DAY);
   check("(2) ⭐ the emptied M-IDs are one Curate job to retire, Sam's, rechecked on the first Monday after the data day (" + RECHECK + "), on the Courses card",
     RECHECK === "2026-12-21" && R && R.pillar === "Curate" && R.n === FO.emptied.length && R.owner === "CPL curator" && R.recheck === RECHECK
       && F.JOB_CARD.foldretire === "courses" && /to retire/.test(R.metric) && /Nothing is deleted/.test(R.holds), R);
-  check("(2) ⭐ the 238 flagged rows are one Curate job for a person's look, Sam's, rechecked on the first Monday after the data day, on the Courses card",
-    L && L.pillar === "Curate" && L.n === 238 && L.owner === "CPL curator" && L.recheck === RECHECK && F.JOB_CARD.foldlook === "courses", L);
+  check("(2) ⭐ the flagged rows are one Curate job for a person's look, Sam's, rechecked on the first Monday after the data day, on the Courses card",
+    L && L.pillar === "Curate" && L.n === FOLDS.flagged_for_review.length && L.owner === "CPL curator" && L.recheck === RECHECK && F.JOB_CARD.foldlook === "courses", L);
   check("(2) the flagged job's first line names Santa Ana College ART 233 Advanced Drawing to ARTS 205 and its flag",
     L && /^Santa Ana College ART 233 Advanced Drawing to ARTS 205 \(level word differs/.test(L.first), L && L.first);
   check("(2) the emptied job's first line names a real M-ID", R && R.first.indexOf(FOLDS.emptied_mids[0].mid) === 0, R && R.first);

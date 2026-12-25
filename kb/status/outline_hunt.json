@@ -13,11 +13,11 @@
   "candidate_mids": 58,
   "skipped": {
    "not an M-ID": 562,
-   "not CTE": 40420,
+   "not CTE": 40419,
    "not credit": 1325,
    "shell title": 16,
-   "few districts": 5973,
-   "already comparable": 1098
+   "few districts": 5972,
+   "already comparable": 1097
   }
  },
  "courses": [
@@ -823,29 +823,7 @@
   }
  ],
  "folds_not_applied": {
-  "n": 66,
-  "examples": [
-   {
-    "college": "Citrus College",
-    "course": "COMM 5",
-    "from_mid": "COMM M1043",
-    "target": "COMM 115",
-    "why": "the course is no longer under COMM M1043"
-   },
-   {
-    "college": "Los Angeles Pierce College",
-    "course": "ADDICST 10",
-    "from_mid": "COUN M1013",
-    "target": "ADS 180 X",
-    "why": "its M-ID COUN M1013 is not in the members file"
-   },
-   {
-    "college": "West Los Angeles College",
-    "course": "ADDICST 10",
-    "from_mid": "COUN M1013",
-    "target": "ADS 180 X",
-    "why": "its M-ID COUN M1013 is not in the members file"
-   }
-  ]
+  "n": 0,
+  "examples": []
  }
 }

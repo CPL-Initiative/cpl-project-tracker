@@ -187,9 +187,10 @@ const OVERLAYS = [
   look(2);
   const l2 = job("foldlook").metric;
   check("(L6) foldlook with 2 ruled names both, no tail", /; acted on 2 more: [^,]+ [A-Z][a-z]{2} \d{1,2}, \d{4}, [^,]+ [A-Z][a-z]{2} \d{1,2}, \d{4}$/.test(l2), l2);
-  look(238);
+  const N6 = JSON.parse(require("fs").readFileSync("kb/reference/cid_pattern_folds.json", "utf8")).flagged_for_review.length;   /* from the file: a refresh moves it */
+  look(N6);
   const l238 = job("foldlook").metric;
-  check("(L6) ⭐ foldlook with every flagged course ruled names 3 and 235 more", /^0 courses to fold or keep; acted on 238 more: [^,]+ [A-Z][a-z]{2} \d{1,2}, \d{4}, [^,]+ [A-Z][a-z]{2} \d{1,2}, \d{4}, [^,]+ [A-Z][a-z]{2} \d{1,2}, \d{4} and 235 more$/.test(l238), l238);
+  check("(L6) ⭐ foldlook with every flagged course ruled names 3 and counts the rest", l238.indexOf(" acted on " + N6 + " more: ") > 0 && l238.endsWith(" and " + (N6 - 3) + " more") && /^0 courses to fold or keep; acted on \d+ more: [^,]+ [A-Z][a-z]{2} \d{1,2}, \d{4}, [^,]+ [A-Z][a-z]{2} \d{1,2}, \d{4}, [^,]+ [A-Z][a-z]{2} \d{1,2}, \d{4} and \d+ more$/.test(l238), l238);
   page.w.close();
 
   let fail = 0;
