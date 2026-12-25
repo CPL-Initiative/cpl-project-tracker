@@ -12,21 +12,21 @@ Sky 879 is still working when this is written (18:51Z). It is a saving checkpoin
 the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, the Pipeline tab, a new KB note
 and the whole-harvest measure (no re-mint, no data load, no tab change).
 
-## The live notes (19:50Z; newer than the checkpoint's copy)
+## The live notes (19:54Z; newer than the checkpoint's copy)
 - **Merged:** #5485 (the checkpoint) and #5483 (step 5b, the *confirm* and *doubt* rounds; COBIx *No blockers*). The eleventh compact's line is on #3358.
 - **#5486 merged (19:32Z; COBIx *No blockers*):** the round's form saves the reason a person typed.
 - **[#5488](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5488) OPEN,** ready and subscribed since 19:39Z, head `5ca26889`, `claude/cid-folds-follow-remints`: `python3 kb/_build_cid_pattern_folds.py --refresh` brings the C-ID fold file up to today (Priority List job `foldstale`, 66 to none: 25 renumbered,
-  38 landed, 3 left out). Every test that reads the file passes. `check_generated.sh` is clean. **Left:** post its Ready line once `test` passes on that head. **Then an option for COBIx:** let main's job run `--refresh` after the members file changes, so nobody has to remember it.
+  38 landed, 3 left out). Every test that reads the file passes. `check_generated.sh` is clean. At 19:52Z all six suites and four of six lints had passed. **Left:** post its Ready line once `test` passes on that head. **Then an option for COBIx:** let main's job run `--refresh` after the members file changes, so nobody has to remember it.
 - **Step 6, first part, is finished** on `claude/cc-step-6-fold-rounds` (pushed, no pull request yet): the `foldlook` (88 common courses for 237 local ones) and `foldretire` (85) rounds, the reader `kb/fold_rulings.py`, and a refresh that carries the rulings out (a course ruled *fold*
   joins the folds, one ruled *keep* moves to `kept`, an M-ID ruled *retire* or *keep* moves to `ruled_mids`; *With Support* never folds). The page needed no change for it. The re-mint playbook now files the live rulings first. Eight deliberate breaks of the carry, all caught. **The branch
   sits on a local stand-in for #5488 (`7f43b753`), so it opens only after #5488 merges:** `git rebase --onto origin/main 7f43b753 claude/cc-step-6-fold-rounds`, then `--refresh` once more, `check_generated.sh`, a look at 1440 and 390, and the pull request (`cobix-review`, *CC step 6 of the PR order*).
 - **#5403 is closed:** the My College public layer passed again at 19:28Z. Still to read back: Sierra's two codes and the #5463 landings.
 - 82 of the 85 M-IDs still show their courses on the page: the fold is a label in its own file, which the members file does not read. None of the 82 holds a course that did not fold.
-- **Then `nosubj`, its own branch.** `kb/exhibit_subject_out/worklist.json`: 22 items (`title`, `why`, `issuer`, `exhibits`; 3 have `suggested`, a code from the title's words, *never a decision*). Save `kb_curation` `_CREDENTIAL_REVIEW::<title>` field `subj_override` (the
-  subject's code) with `subj_source` (words, no name), both stamped; no page writes it today, the loaders do. No suggestion means no default: the form opens with Skip, Hold and Undo, and no bar where no confidence was measured. Titles with double quotes need
-  escaping in `standing()` and `commons_save.js` `take()`. Check how the Exhibits list keys its rows (`loadExhibits`) and that a code names one subject in `kb/discipline_canonical_subj4.json`. The front page's `nosubjLive` (`commons_front.js` ~3790) may stay.
-  *Read 19:45Z:* each of the 247 subject codes names one subject; none of the 22 titles has a quote mark; an Exhibits row has `code: ""` and its `title` is the unified title, so the job's filter has to match on the title. Sierra's two codes are clear; the #5463 landings wait for the
-  next daily build (the members file is from 06:22Z).
+- **`nosubj`, the second part of step 6, is built** on `claude/cc-step-6-nosubj-round` (pushed 19:52Z, `b57fb5f6`; it sits on the fold rounds' branch, so it opens after that one merges: rebase it onto `main` from `46dd1bf2`). 22 credentials, one at a time. An item has no default and no
+  confidence, so its form shows at once (`start` on the item); 3 start from a guess out of the title's words, which says so (*NAUI Scuba Diver* guesses *Work Experience Instructors*, so a guess is never a decision). A save adds two `kb_curation` rows on `_CREDENTIAL_REVIEW::<title>`:
+  `subj_override` (the code) and `subj_source` (*a reviewer's pick*, with the reason). A credential that holds a subject keeps it. The job now filters the Exhibits list by title. Quotes in a title are escaped in `standing()` and in `take()`. **Left:** `commons_jobs.test.js` (2) expects M-IDs
+  as rows, so let titles pass for this job; checks (N) in `commons_job_round.test.js` (items, guess, no bar, refusals, the two rows, Undo, signed out, an existing subject stands); `subj_source` in `kb/governance_surface_map.json` if the candidates check asks (`subj_override` is DR-07); an
+  accessibility target; a look at 1440 and 390; the lane line.
 - Fetch branches by name only: a bare `git fetch origin` pulls the whole history. The vault's note (CPLBrain #1109) is updated once, at the closing checkpoint.
 
 ## Sam's words
