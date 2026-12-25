@@ -1,0 +1,117 @@
+ASTR C1001: Introduction to Astronomy            2
+Total Student Learning Minimum Hours (semester)
+157.5
+Repeatability:
+No
+Open Entry/Exit:
+No
+Field Trips:
+Not Required
+Grade Mode:
+Standard Letter
+TOP Code:
+191100 - Astronomy
+SAM Code:
+E - Non-Occupational
+Course Content
+Common Method of Evaluation:
+Examples of potential methods of evaluation used to observe or measure students’ achievement of course outcomes and objectives
+could include but are not limited to quizzes, exams, activities, projects, research demonstrations, etc.
+Methods of evaluation are at the discretion of local faculty
+COS Methods of Evaluation:
+Mulitple choice tests
+Problem solving assignments or activities
+Problem solving quizzes or exams
+Project
+Short answer quizzes or exams
+Written essays or extended papers
+Common Course Topics:
+Course Topics
+1 Scientiﬁc method
+2 Observing the sky
+3 History of astronomy across cultures
+4 Gravity, motion, and physical laws
+5 Light, matter, and spectra
+6 Telescopes
+7 Analysis of light
+8 Earth, Moon, Sun system
+9 The Solar System and exoplanets
+10 The Sun
+11 Stars and stellar evolution
+12 The Milky Way
+13 Galaxies
+14 Cosmology
+15 Life in the universe
+ASTR C1001: Introduction to Astronomy            3
+Common Course Objectives:
+Course Objectives
+1 Apply fundamental theoretical principles and evidence-based reasoning to explain how observations and data inform
+our current understanding of the universe and everyday phenomena.
+2 Distinguish and compare the size, scale, and structure of astronomical objects.
+3 Describe the diverse perspectives and contributions that have shaped humanity's understanding of the universe
+through the ﬁeld of astronomy.
+Course Outcomes:
+Course Outcomes
+1 Solar and Lunar Eclipses: Students will be able to sketch the relative locations of the Sun, Moon, and Earth during
+both solar and lunar eclipses.
+2 Reflecting and refracting telescopes: Students will be able explain why modern astronomy utilize mirrors instead of
+lenses.
+3 Wien's Law: Given the peak wavelength (or color) of two stars, students will be able to determine which is hotter.
+Assignments:
+Assignment Type: Details
+Homework Homework: Solve the following problems in chapter 1 of the text (26, 27, and 32-37)
+Reading Read chapter 6 on "Optics and Telescopes" and complete the prelecture assignment.
+Writing Report on a recent discovery or upcoming mission concerning Saturn. Include at least two
+references.
+Representative Texts, Manuals, and/or OER that is equivalent, Other Support Materials:
+Common Textbooks or other support materials
+Resource Type Details
+Zero Textbook Cost Fraknoi, A., Morrison, D., Wolf, S., et al. (2022). Astronomy 2e. OER: OpenStax.
+Books Frank, A. (2020). Astronomy: At Play in the Cosmos. 2nd ed.: W. W. Norton and Company.
+Books Bennett, J., Donahue, M., Schneider, N., & Voit, M. (2022). The Essential Cosmic Perspective.
+9th ed.: Pearson.
+Books Seeds, M., & Backman, D. (2025). Foundations of Astronomy. 15th ed.: Cengage.
+Books Palin, S., & Blumenthal, G. (2022). 21st Century Astronomy. 7th ed.: W. W. Norton.
+Texts used by individual institutions and even individual sections will vary. The list of representative texts must include at least one
+text with a publication date within ﬁve (5) years of the course outline approval date.
+COS Textbooks or other support materials
+Resource Type: Details
+Books Schneider, Stephen E., & Arny, T. (2021). Pathways to Astronomy. 6th ed.: McGraw Hill
+Transferable to CSU
+Yes - Approved
+This course will also be proposed for UC transfer.
+No
+Transferable to UC
+Yes - Approved
+Cal-GETC General Education
+Cal-GETC GE Area 5A: Physical Science
+Transferable to UC
+IGETC 5A: Physical Sciences
+ASTR C1001: Introduction to Astronomy            4
+COS General Education
+COS GE Area 5: Natural Sciences
+COS GE B: Natural Sciences
+Other Degree Attributes
+Degree Applicable
+Not a Basic Skills Course
+Distance Learning Addendum
+ASTRc1001_DLA.pdf
+Additional Attachment
+DLA Update Astronomy 10.pdf
+ASTRO_DLA.pdf
+ccn-course-template-astr-c1001-introduction-to-astronomy-a11y.pdf
+Banner Title:
+Introduction to Astronomy
+Curriculum Committee Approval Date:
+12/03/2025
+Academic Senate Approval Date:
+01/28/2026
+District Governing Board Approval Date:
+02/09/2026
+Course Control Number:
+CCC000219604
+Equity Review
+Select elements of the COR that were reviewed for equity. Must select at least one:
+Other
+Textbooks / Other Support Materials
+

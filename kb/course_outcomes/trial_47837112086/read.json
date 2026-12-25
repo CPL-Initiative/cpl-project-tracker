@@ -14,7 +14,7 @@
   "objective"
  ],
  "objectives_printed": null,
- "parser_fingerprint": "4caf8291002d77075cdd61b8cdf4e904",
+ "parser_fingerprint": "724f0e399a064999dc13bd6377a88a94",
  "not_read": [],
  "at": "2026-12-07T14:08:44Z",
  "complete": true,
@@ -637,6 +637,6 @@
    "objectives_fingerprint": "303f63f30fdd3b9ad623d62ea8ae7c8c"
   }
  ],
- "reparsed_at": "2026-12-07T16:34:54Z",
+ "reparsed_at": "2026-12-25T13:23:44Z",
  "reparsed_note": "The filed PDF text parsed again by pdf_parse, the read's own parser at the time of the reparse, and stamped with its fingerprint (S778: the content table's heading ends a list)."
 }
