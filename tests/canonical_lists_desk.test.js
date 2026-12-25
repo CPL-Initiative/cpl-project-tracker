@@ -81,6 +81,9 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   check("(O) ⭐ one press copies the prompt and says where to paste it", copied.length === 1 && /canonical lists, Subjects:/.test(copied[0]) && /Copied\. Paste it in the Subjects bot\./.test(txt(o.$("#ccol-ai"))) && o.d.activeElement.id === "ccol-ai-listbot", copied.length + " " + txt(o.$("#ccol-ai")).slice(-160));
   const areas = { courses: "Courses", programs: "Programs", exhibits: "Exhibits", crs: "Common CRs", credentials: "Credentials", connections: "Connect" };
   check("(O) ⭐ every list opens the bot that owns it", Object.keys(areas).every((k) => { o.pick("#ccol-ai-scope", k); return b() && b().getAttribute("data-bot") === areas[k] && b().getAttribute("href").indexOf(botOf(areas[k])) > 0; }), Object.keys(areas).map((k) => { o.pick("#ccol-ai-scope", k); return k + ":" + (b() ? b().getAttribute("data-bot") : "none"); }).join());
+  const every = Array.from(o.w.CPL_CANONICAL_LISTS.LISTS).map((k) => [k, (o.w.CPL_COMMONS_JOBS.listBot(BOTS, k, null) || {}).area]), named = every.filter((x) => x[1]).map((x) => x[0]).sort().join();
+  check("(O) ⭐ a list with no card of its own has its owner in the registry", named === "agency_issuers,plos,ppm,program_plos,training_agencies" && !o.w.CPL_COMMONS_JOBS.listBot(BOTS, "nobody", "nothing"), named);
+  check("(O) ⭐ no list is left without a bot", Array.from(o.$("#ccol-ai-scope").options).filter((x) => x.value).every((x) => { o.pick("#ccol-ai-scope", x.value); return !!b(); }), Array.from(o.$("#ccol-ai-scope").options).filter((x) => x.value).filter((x) => { o.pick("#ccol-ai-scope", x.value); return !b(); }).map((x) => x.value).join());
   o.pick("#ccol-ai-scope", "");
   check("(O) every list at once has no one owner, so no bot button", !b());
   await o.go("courses/job/hunts"); await o.go("course_slos/job/hunts"); o.click('[data-prompt="hunts"]'); o.click("#ccol-ai-bot"); await settle();

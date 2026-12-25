@@ -18,6 +18,7 @@
 //       the underlined word at the card's foot), and still shows only where it did (signed in on a saving tab, never mid-edit);
 //  (15) it also leads the Details card of a row still to curate, and one press opens the round with no Curate press
 //       first; on a tab that saves, a phrase-only reader (no magic link) sees none.
+//  (16) both kinds of round open the bot that owns the list, beside Copy prompt, and one press copies the prompt first.
 // Run from repo root: node tests/canonical_lists_assist.test.js
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -88,6 +89,7 @@ function mount(hash, opts) {
     if (/cr_reference_decisions/.test(u)) return Promise.resolve(jsonRes(opts.crs || []));
     return Promise.resolve(jsonRes([], 404));
   };
+  if (opts.jobs) w.eval(opts.jobs);
   if (opts.loadScript) w.CPL_TABS = { loadScript: opts.loadScript };
   if (opts.clip) w.navigator.clipboard = { writeText: function (t) { opts.clip.text = t; return Promise.resolve(); } };
   (opts.noSave ? [LISTS] : (opts.commons ? [COMMONS, SAVE, ASSIST, LISTS] : [SAVE, ASSIST, LISTS])).forEach(function (src) {
@@ -220,6 +222,19 @@ async function openAssist(m, tab, text) {
   check("(9) Copy prompt copies the whole group and ends with the LIGHTNING line",
     clip.text && /Intro to Admin of Justice/.test(clip.text) && /Nothing goes live without me\.$/.test(clip.text.trim()) && /Copied/.test(side(m.d)));
 
+  // (16) Open <area> bot, beside Copy prompt in both kinds of round (Sam, 2026-12-25)
+  const BOTS = JSON.parse(fs.readFileSync("kb/reference/cobi_area_bots.json", "utf8")), JOBS = fs.readFileSync("commons_jobs.js", "utf8");
+  const bot = (d) => d.querySelector(".ccol-side [data-bot]"), idOf = (a) => BOTS.bots.filter((x) => x.area === a)[0].id;
+  const bclip = {};
+  m = mount("#commons/lists/crs", { signedIn: true, crs: CRS, clip: bclip, jobs: JOBS, files: { "cobi_area_bots\\.json": BOTS } });
+  await openAssist(m, "crs", "Introduction to Administration of Justice");
+  check("(16) ⭐ a round that saves has its bot beside Copy prompt", bot(m.d) && bot(m.d).textContent === "Open Common CRs bot" && bot(m.d).getAttribute("href") === "grokbot://app/v1/agent?id=" + idOf("Common CRs") && bot(m.d).parentNode === button(m.d, "Copy prompt").parentNode);
+  bot(m.d).click(); await settle();
+  check("(16) ⭐ one press copies the round's prompt and says where to paste it", /Intro to Admin of Justice/.test(bclip.text || "") && /Copied\. Paste it in the Common CRs bot\./.test(side(m.d)) && /Intro to Admin of Justice/.test(m.d.querySelector(".ccol-side .ccol-prompt").textContent));
+  m = mount("#commons/lists/crs", { signedIn: true, crs: CRS, clip: {}, jobs: JOBS });
+  await openAssist(m, "crs", "Introduction to Administration of Justice");
+  check("(16) with the registry unread, Copy prompt stands alone and no bot is guessed", !bot(m.d) && button(m.d, "Copy prompt"));
+
   // (11) Courses, read-only: the code family is the signal
   const INDEX = 'window.CPL_UC_INDEX = ' + JSON.stringify([
     ["MATH M1001", "College Algebra", "MATH", "Course", 3],
@@ -227,11 +242,12 @@ async function openAssist(m, tab, text) {
     ["STAT M1003", "College Algebra", "STAT", "Course", 3],
     ["MATH M1004", "Calculus I", "MATH", "Course", 4]]) + ";";
   const cclip = {};
-  m = mount("#commons/lists/courses", { signedIn: true, clip: cclip, files: { "unified_courses_index\\.js": INDEX } });
+  m = mount("#commons/lists/courses", { signedIn: true, clip: cclip, jobs: JOBS, files: { "unified_courses_index\\.js": INDEX, "cobi_area_bots\\.json": BOTS } });
   await openCurate(m, "courses");
   inCard(card(m.d, "College Algebra Honors"), "AI Assist").click();
   await settle();
   let sd = side(m.d);
+  check("(16) ⭐ a round that saves nothing names its bot and opens it", bot(m.d) && bot(m.d).textContent === "Open Courses bot" && /work the group with the Courses bot\./.test(sd), sd.slice(0, 300));
   check("(11) ⭐ Courses: AI Assist groups by the code family and says the list does not save from the page",
     /2 like items, grouped by shared words and the same code family/.test(sd) && /does not save from the page yet/.test(sd) &&
     !button(m.d, "Accept") && !button(m.d, "Accept the rest"));

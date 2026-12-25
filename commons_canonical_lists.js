@@ -2523,11 +2523,12 @@
   /* Open <area> bot, beside every Copy prompt (Sam, 2026-12-25: "include a buttons to open the correct bot so I can paste prompt and
      work"). One press copies the prompt, then opens the bot it is pasted into. A list or job nobody owns shows no button. */
   var AREA = { reg: null, asked: null };
-  function loadBots() {
-    if (!AREA.asked && jobTable()) AREA.asked = getJSON(jobTable().BOTS).then(function (j) { AREA.reg = j; }).catch(function () { AREA.asked = null; });
-    return AREA.asked || Promise.resolve();
+  function loadBots() {   /* one read a visit; a read that fails is asked for again the next time AI Assist opens */
+    if (AREA.reg || !jobTable()) return Promise.resolve();
+    return AREA.asked || (AREA.asked = getJSON(jobTable().BOTS).then(function (j) { AREA.reg = j; }).catch(function () { AREA.asked = null; }));
   }
-  function listBot(list) { return jobTable() && jobTable().cardBot(AREA.reg, LIST_CARD[cardOf(list)]); }
+  function listBot(list) { return jobTable() && jobTable().listBot(AREA.reg, cardOf(list), LIST_CARD[cardOf(list)]); }
+  function botName(list) { var b = listBot(list); return b ? "the " + b.area + " bot" : "the area bot"; }
   function botLink(b, text, say, id) {
     if (!b || !b.href) return null;
     var a = el("a", { class: "ccol-ai-go", "data-bot": b.area, href: b.href, text: "Open " + b.area + " bot" });
@@ -2543,10 +2544,10 @@
     return a;
   }
   function loadPriority() {
-    loadBots();
+    var bots = loadBots();
     if (!PRIO.asked) PRIO.asked = getJSON(PRIORITY).then(function (j) {
       if (!j || !Array.isArray(j.items) || !Array.isArray(j.card_items)) throw new Error("shape");
-      PRIO.data = j; PRIO.error = "";
+      return bots.then(function () { PRIO.data = j; PRIO.error = ""; });
     }).catch(function () { PRIO.asked = null; PRIO.error = "The Priority List could not be read. Reload the page to try again."; })
       .then(function () { paintKeys(); });
     return PRIO.asked;
@@ -2887,6 +2888,7 @@
   function openAssist(scope) {
     state.desk = "assist"; state.ai = { scope: scope, pillar: "", all: false, prompt: false, said: "" };
     repaint("#ccol-desk-h");
+    if (!AREA.reg) loadBots().then(function () { if (AREA.reg) paintKeys(); });
   }
   /* A long measure comes as lines (commons_front.js metricLines): each stands on its own, and a list of reasons is a list. */
   function metricNode(x) {
@@ -3205,14 +3207,15 @@
     box.appendChild(ol);
     if (L.items.length > shown.length) box.appendChild(wordBtn("Show all " + fmt(L.items.length), function () { A.all = true; repaint("#ccol-desk-h"); }, { id: "ccol-ai-all" }));
     if (L.unread) box.appendChild(el("p", { class: "ccol-src", text: fmt(L.unread) + (L.unread === 1 ? " number reads TBA: its source is not read yet." : " numbers read TBA: their source is not read yet.") }));
-    box.appendChild(el("p", { class: "ccol-src", text: "This order comes from set rules and the figures above. For Claude’s own judgment, copy the prompt and paste it into a Claude chat. " + asOfWords() }));
+    var owner = A.scope ? listBot(A.scope) : null, chat = owner ? "in the " + owner.area + " bot" : "into a Claude chat", ask = owner ? "For a second opinion" : "For Claude’s own judgment";
+    box.appendChild(el("p", { class: "ccol-src", text: "This order comes from set rules and the figures above. " + ask + ", copy the prompt and paste it " + chat + ". " + asOfWords() }));
     box.appendChild(wordBtn("Copy prompt", function () {
       A.prompt = true; A.said = "Select the prompt below and copy it.";
       var t = deskPrompt(L), clip = typeof navigator !== "undefined" && navigator.clipboard;
       repaint("#ccol-ai-copy");
-      if (clip && clip.writeText) clip.writeText(t).then(function () { A.said = "Copied. Paste it into a Claude chat."; if (state.desk === "assist" && state.ai === A) repaint("#ccol-ai-copy"); }, function () { /* the prompt shows below */ });
+      if (clip && clip.writeText) clip.writeText(t).then(function () { A.said = "Copied. Paste it " + chat + "."; if (state.desk === "assist" && state.ai === A) repaint("#ccol-ai-copy"); }, function () { /* the prompt shows below */ });
     }, { id: "ccol-ai-copy" }));
-    var own = A.scope && botLink(listBot(A.scope), function () { return deskPrompt(L); }, function (w) { A.prompt = true; A.said = w; if (state.desk === "assist" && state.ai === A) repaint("#ccol-ai-listbot"); }, "ccol-ai-listbot");
+    var own = botLink(owner, function () { return deskPrompt(L); }, function (w) { A.prompt = true; A.said = w; if (state.desk === "assist" && state.ai === A) repaint("#ccol-ai-listbot"); }, "ccol-ai-listbot");
     if (own) { box.appendChild(document.createTextNode(" ")); box.appendChild(own); }
     if (A.prompt) {
       box.appendChild(el("p", { class: "ccol-src", role: "status", text: A.said }));
@@ -3913,8 +3916,8 @@
     var saves = savesRow(tab, seed);
     state.assist = { tab: tab, readOnly: !saves, loading: true, members: [], i: 0, log: [], msg: "", rest: false, error: "" };
     paint();
-    return loadAssist().then(function (X) {
-      var st = state.assist;
+    return Promise.all([loadAssist(), loadBots()]).then(function (got) {
+      var X = got[0], st = state.assist;
       if (!st || st.tab !== tab) return;
       st.loading = false;
       if (!X) { st.error = "The grouping rules did not load, so AI Assist cannot group items. Reload the page to try again."; paint(); return; }
@@ -3941,7 +3944,7 @@
     var text = assistPrompt(tab), Cb = navigator.clipboard;
     pre.textContent = text;
     if (Cb && Cb.writeText) {
-      Cb.writeText(text).then(function () { said.textContent = "Copied. Paste it in the " + (listBot(tab) ? listBot(tab).area + " bot" : "area bot") + " and take the lightning round from there."; },
+      Cb.writeText(text).then(function () { said.textContent = "Copied. Paste it in " + botName(tab) + " and take the lightning round from there."; },
         function () { said.textContent = "Copy was blocked. Select the prompt below and copy it."; });
     } else said.textContent = "Select the prompt below and copy it.";
   }
@@ -4052,7 +4055,7 @@
     var n = st.members.length, sig = assistSignal(tab);
     body.appendChild(el("p", { class: "ccol-cap", text: n + " like item" + (n === 1 ? "" : "s") + ", grouped by shared words and " + sig.label + "." }));
     if (st.msg) body.appendChild(el("p", { class: "ccol-cap", role: "status", text: st.msg }));
-    body.appendChild(el("p", { class: "ccol-cap", text: ADAPTERS[tab] ? "These titles are already in the reference, so this round saves nothing. Copy the prompt and work the group with " + (listBot(tab) ? "the " + listBot(tab).area + " bot." : "the area bot.") : "This list does not save from the page yet. Copy the prompt and work the group with " + (listBot(tab) ? "the " + listBot(tab).area + " bot." : "the area bot.") }));
+    body.appendChild(el("p", { class: "ccol-cap", text: ADAPTERS[tab] ? "These titles are already in the reference, so this round saves nothing. Copy the prompt and work the group with " + botName(tab) + "." : "This list does not save from the page yet. Copy the prompt and work the group with " + botName(tab) + "." }));
     var said = el("p", { class: "ccol-cap", role: "status" }), pre = el("pre", { class: "ccol-cap ccol-prompt" });
     var cp = el("button", { type: "button", class: "ccol-act", text: "Copy prompt" });
     cp.addEventListener("click", function () { copyAssist(tab, pre, said); });
