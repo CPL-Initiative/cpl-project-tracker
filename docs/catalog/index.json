@@ -14962,7 +14962,7 @@
   },
   {
    "blurb": "Scopes, plans, specs, briefs and workstream handoffs \u2014 everything in `docs/` that is not a lessons doc or a session handoff.",
-   "count": 125,
+   "count": 126,
    "docs": [
     {
      "created": "2026-05-30",
@@ -16523,6 +16523,19 @@
      "updated": "2026-08-26"
     },
     {
+     "created": "2026-12-25",
+     "governs": [],
+     "path": "docs/roadmap_archive_12.md",
+     "status": "internal",
+     "tags": [
+      "roadmap",
+      "archive"
+     ],
+     "title": "Roadmap Archive, part 12",
+     "type": null,
+     "updated": "2026-12-25"
+    },
+    {
      "created": "2026-06-10",
      "governs": [
       "kb/_analyze_official_fold_evidence.py"
@@ -17576,7 +17589,7 @@
      ],
      "title": "Letters, Memos & Reports / the communications register \u2014 lane state",
      "type": null,
-     "updated": "2026-10-24"
+     "updated": "2026-12-25"
     },
     {
      "created": "2026-10-05",
@@ -17795,7 +17808,7 @@
      ],
      "title": "Reviewer session lifetime & scope \u2014 lane state",
      "type": null,
-     "updated": "2026-12-11"
+     "updated": "2026-12-25"
     },
     {
      "created": "2026-09-09",
@@ -31792,5 +31805,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1775
+ "total": 1776
 }
