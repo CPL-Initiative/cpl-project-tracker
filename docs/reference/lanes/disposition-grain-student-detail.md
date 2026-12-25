@@ -1,8 +1,8 @@
 ---
 title: "Disposition grain / student detail — lane state"
 created: 2026-08-28
-updated: 2026-09-30
-tags: [reference, roadmap-lane]
+updated: 2026-12-25
+tags: [reference, roadmap-lane, student-detail, privacy]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
 related:
@@ -11,40 +11,64 @@ related:
 
 # Disposition grain / student detail
 
-> **Relocated verbatim from `CLAUDE.md` §11 on 2026-08-28** (Session 206, the
-> consolidation). This is **always-current lane state, not an archive** —
-> update it at every checkpoint that moves this lane, exactly as you used to
-> update the §11 cell. `CLAUDE.md` keeps the one-line pointer; the detail is
-> here.
+**This is the one note for this workstream.** Add to it here: change a line that is no longer true, and do not open a new
+section for a session. **What the lane is:** what colleges have acted on, and not only what credit exists. MAP's student-level rows come in
+each night, become counts, and should then be deleted.
 
-**What this lane is:** What a college has ACTED on, not just what credit exists.
+**Kept elsewhere:** the load, its gates and its schedule are the [MAP custom reports lane](map-custom-reports.md)'s. How Sierra reads the
+counts is the [Sierra retrieval lane](sierra-retrieval-corpus.md)'s, and the colleges' clean-up list is
+[`cpl-cleanup-worklist`](cpl-cleanup-worklist.md)'s. The privacy rules are
+[`adr-student-detail-aggregate-disclosure-control`](../../kb-notes/adr-student-detail-aggregate-disclosure-control.md). Reloading by hand:
+[`map_student_credit_reload`](../../map_student_credit_reload.md). The deletion plan is
+[#2919](https://github.com/CPL-Initiative/cpl-project-tracker/issues/2919), comment 6723544749. **History, closed:**
+[`student_detail_load_lessons`](../../student_detail_load_lessons.md), and this lane as it stood before the sweep, in
+[`roadmap_archive_11`](../../roadmap_archive_11.md).
 
 ## Status
 
-**RULED (Sam, 2026-11-08, in session S604, confirming COBIx's relay on #2919): *"yes the ruling is mine."*** COBI pulls
-student-level MAP data only to analyze and summarize it and never acts on an individual record, so it keeps none:
-summarize, then delete. The plan (#2919, comment 6723544749), smallest first, each applied only on Sam's word:
-(1) **done** #2920: anon and authenticated lost TRUNCATE and every write on the three base tables (run 42497305017);
-(2) **done** #2922: `map_student_credit_prev` (220,588) and `stg_student_credit` (543,579) dropped, no reader, backup
-2026-11-08 09:29Z confirmed by Sam (run 42498803570); (3) **done** #2932 (Sam's *merge*, Open Asks Sheet 171 card 3, 20:14Z
-2026-11-08): `map_student_key_sketch` down to one pull; it held 148,000 hashes over 74 pulls because the loader's one read hit
-PostgREST's 1,000-row cap, and the next load deletes the 73 older pulls; (4) summarize-then-delete inside the load, two PRs (summaries and a backfill first, then the delete),
-reproducing today's dashboard, Course Credit tab and Sierra numbers before anything retires; (5) guards (no browser or
-`index.ts` names a student table; a workflow read fails if one holds rows outside the load). **What breaks without a
-replacement:** `exhibit_title_students` (the Exhibits Review ranking, distinct students across a title's exhibits at
-query time; replace with per-title counts built in the load from that day's title map) and the salt check. **Found:**
-the three credential-volume materialized views (`map_exhibit_credential`, `map_credential_student_rollup`,
-`map_credential_volume`) are refreshed by hand only; they held 18,682 rows of the 32,661 that map today, so PR 4 must
-refresh them before it deletes. Backups (Pro, daily physical) also hold the grain; their retention is part of the ruling.
-**ANSWERED (Sam, Open Asks Sheet 172 card 1, 20:24Z 2026-11-08):** no legal and datashare review involves COBI; the plan
-rests on his summarize-then-delete ruling. The CO General Counsel is working two other datashare matters: the DAS agreement's
-update so the CO may redisclose apprenticeship data to colleges, and a procedural OK for the CCCCO to bring CCCApply-authorized
-JSTs into MAP through jst.mil (cpl_memory `sam-no-cobi-datashare-review-2026-11-08`). His earlier follow-up was answered from
-the schema: no names, emails or MAP ids reach COBI; a per-pull number; pseudonymous rows. **RULED (Sam, Sheet 171 card 2, *accept*, 20:13Z 2026-11-08):** the Exhibits ranking may lag a curator's
-regrouping by one day once per-title counts are built in the load.
+- ✅ **The counts are live** on the Course Credit tab, in My College, on CPL Analytics and in Sierra, rebuilt inside the nightly load.
+- 🔨 **Summarize, then delete: three of five steps done.** Done in November: outside writes closed (#2920), two unused copies dropped
+  (#2922), the sample of hashed student keys cut to one pull (#2932). Not done: step 4, delete the rows once the counts are built, and
+  step 5, the guards that keep it so.
+- ⚠️ **What is held has grown since the ruling.** Read live 2026-12-25: `map_student_credit` holds 918,934 rows (745,606 on November 8).
+  `map_student_aggregated_values`, 67,095 rows with one per student, was added December 6 (#4271). Each has a full copy in its `stg_` table until
+  the next load. No name, birth date or MAP student ID is in any of them. Reviewers alone read the two live tables; no one signed in reads staging.
+- 🔨 **Step 4a is built and waits:** #5419 refreshes the three students-per-credential views inside the load. They were refreshed by hand
+  and stood still from August, so Sierra answered 356 students for AP Psychology.
 
-✅ **TABLES LIVE + SIERRA WIRED.** `map_student_credit` **537,908 rows** (student grain, reviewer-only RLS, **no write policies**) · `map_college_cr_unit` 204,714 · published aggregates `map_college_goal2` + `map_college_credit_summary` (suppression at write time) · lookup `map_colleges` (128). 🎓 **Course Credit tab LIVE.** ⭐ **THE HEADLINE: 1,051,870 units at Needs Action across 106 colleges, 63,991 ALREADY ARTICULATED** — everything built, nobody acted. Lead with the second figure; the million is a ceiling (~30% of reviewed credit is correctly Not Applicable). ⭐ **BUCKET MILITARY vs NON-MILITARY BEFORE TOTALLING (Sam, 2026-08-13).** A JST lands a few to **scores** of ACE-reviewed CRs per service member; a non-military exhibit lands **1–2**. Same lifecycle, so an undifferentiated total is **98.8% military** — military **432,693 CRs / 1,040,447 units** (17.4/student) vs non-military **3,305 / 10,698** (3.8/student, 868 students, 28 colleges). "A million units awaiting action" describes a college's veteran population, not its workload, and **hides the tractable non-military backlog**. ⚠️ **Bucketing is NOT discounting** and **raw inert volume never means "behind"**. ⚠️ **No military flag exists** — `military_credits` is an applied AMOUNT, zero on 84% of rows. [`methodology-bucket-military-and-non-military-credit-recommendations`](docs/kb-notes/methodology-bucket-military-and-non-military-credit-recommendations.md). **Number policy (Sam):** show published AND unsuppressed with a chip — published 1,051,870/63,991, unsuppressed 1,052,531/64,074, **both scoped `entity_kind='college'` (106 entities)**; **never change one half alone**. ⚠️ **Show both ONLY while ≥3 cells are suppressed** — at one, the difference IS that college's figure (`adr-student-detail-aggregate-disclosure-control`). ⚠️ **The person key is `tblStudentKey`, NOT `TblSOURCE.Student`** (a grouping counter; Sam, twice); the MAP id must never reach Supabase. ⚠️ **`applied_credits > 0` IS NOT "credit was awarded"** — it is **identical to `articulated_credits` on ALL 462,355 Needs Action rows**, so it measures whether credit EXISTS. Scoped to rows actually marked Applied the two measures agree to **0.1%** (30,055 students by units vs 30,091 by status). **Sam's ruling stands — publish BOTH and name the gap** — but the old **55%** figure is RETIRED (Sam, 2026-08-19): it came from an UNSCOPED comparison. Worklist view `map_applied_zero_units`. Students served **42,346** · transcribed **13,412**. ⚠️ **Never rank on TRANSCRIBED** — colleges batch-upload already-transcribed credit, so it exists at only 24 of 111 colleges (`reference-batch-uploaded-transcribed-credit`). ⭐ **Apprenticeship CPL IS measurable** — `apprenticeship_credits`, 309 students / 12 colleges / 6,617.80 units. ⚠️ **Only 4.2% of student rows are nameable** (22,606 of 537,908) — per-credential counts are a FLOOR and the denominator ships as a COLUMN. ⚠️ **537k is fine to STORE, too slow to aggregate LIVE** (~6s vs Sierra's 1.7–5.0s budget) — read pre-computed rollups, never the grain. Runbook [`docs/map_student_credit_reload.md`](docs/map_student_credit_reload.md); story `docs/student_detail_load_lessons.md`.
+## Decided (Sam)
 
-**2026-09-30 (Sierra credit-source sheet):** the credit summary now suppresses **each figure on its own students** (it had tested only the college's headcount) and carries `applied_in_plan` (student view, *Applied to CPL Plan* only; lead with it) beside MAP's `applied_credits`, which contains the Needs Action articulated credit. Real statewide totals: `map_college_credit_statewide`. Military / non-military: `map_college_credit_bucket` (MAP's `military_credits` + `non_military_credits` partition applied credit on 73,933 of 73,939 in-plan rows, so the bucketing note's warning is about classifying ROWS, not splitting applied credit). Exhibit and recommendation source: `map_college_exhibit_credit`. All three rebuild inside the promotion and raise on their own suppression property. Detail: [sierra lane](sierra-retrieval-corpus.md).
+- **COBI keeps no student-level rows** (2026-11-08): *"yes the ruling is mine."* Summarize, then delete. Each step is applied on his word.
+- **No legal or datashare review involves COBI** (2026-11-08). The General Counsel's two datashare matters are separate.
+- **The Exhibits ranking may lag a regrouping by one day** (2026-11-08), once its counts are built in the load.
+- **Real totals for everyone, and *<10* wherever a total at any level is below 10** (2026-09-30), with no Governance gate.
+- **Publish both applied measures and name the gap; transcribed means units, never the tick** (2026-08-19).
+- **Split military from non-military before totaling** (2026-08-13)
+  ([note](../../kb-notes/methodology-bucket-military-and-non-military-credit-recommendations.md)).
 
-**Parked:** the tables, the Course Credit tab and Sierra's wiring are live and no session work is queued. The lane reopens when a Sierra or funding ask needs an aggregate these tables do not publish. (S602, 2026-11-07, COBIx #2891.)
+## What we learned
+
+- **Lead with credit that is already articulated and waiting.** The larger Needs Action total is a ceiling, since some of it is
+  correctly Not Applicable.
+- **Never rank colleges on transcribed credit.** It measures who uploads in batches
+  ([note](../../kb-notes/reference-batch-uploaded-transcribed-credit.md)).
+- **`applied_credits` above zero does not mean credit was awarded.** On Needs Action rows it repeats the articulated amount. Scope it to
+  *Applied to CPL Plan*.
+- **`student_key` is a number for counting within one pull.** It is not stable across pulls and joins to nothing.
+- **A view refreshed by hand is a snapshot nobody dated.** It read as live for four months. Refresh inside the load, or show the date.
+- **A catch-all exhibit is not a credential.** *Credit By Exam San Diego City College* holds 18 different courses. Filed under one of them, it
+  would have shown 1,484 students for a refrigeration lab. Read the largest matches before publishing a count.
+
+## Next
+
+1. **Apply #5419** (merged; Sam said yes, 2026-12-25), after #5422's own `.apply` has run: one line in `kb/migrations/.apply`. Then read AP Psychology back in Sierra.
+2. **Rename the two catch-all exhibits,** San Diego City's and Mesa's (Sam said yes, 2026-12-25), before-values on a receipt. Miramar's is named *Generic Credit by Exam: San Diego Miramar
+   College*; the same name for these two lets their students count again. Then take the two ids out of the view.
+3. **Step 4b: give every other reader a stored count.** What still reads student rows outside the load:
+   - `exhibit_title_students()`, for the Exhibits ranking: per-title counts built in the load;
+   - the daily dashboard build, for the discipline, collaborative and Top 50 cards on CPL Analytics;
+   - `cpl_funding_nc_counts()`, for exhibit IDs at three noncredit institutions, and `map_college_star_doors()`, for college IDs alone;
+   - the load's own gates G3, G4 and G6, which compare a new pull with the live student rows: compare with the counts in `map_data_loads`;
+   - `map_applied_zero_units`, a view no code reads: drop it.
+4. **Step 4c: delete the rows,** all four tables, at the end of the load, after one cycle in which the stored counts match the live ones.
+5. **Step 5: guards.** A check fails if any of the four tables holds a row outside the load.

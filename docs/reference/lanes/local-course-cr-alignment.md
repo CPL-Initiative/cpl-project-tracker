@@ -1,7 +1,7 @@
 ---
 title: "Local course ↔ CR alignment — lane state"
 created: 2026-08-28
-updated: 2026-11-07
+updated: 2026-12-25
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -11,14 +11,55 @@ related:
 
 # Local course ↔ CR alignment
 
-> **Relocated verbatim from `CLAUDE.md` §11 on 2026-08-28** (Session 206, the
-> consolidation). This is **always-current lane state, not an archive** —
-> update it at every checkpoint that moves this lane, exactly as you used to
-> update the §11 cell. `CLAUDE.md` keeps the one-line pointer; the detail is
-> here.
+**This is the one note for this workstream.** Add to it here: change a line that is no longer true, and do not open a new
+section for a session. **What the lane is:** a faculty member asks Sierra which of their own courses to articulate against a credit
+recommendation, and how other colleges did it, so nobody has to guess.
 
-**What this lane is:** "Which of MY courses should I articulate against this credit recommendation, and how did other colleges do it?" — so faculty don't guess.
+**Kept elsewhere:** how Sierra routes and answers is the [Sierra retrieval lane](sierra-retrieval-corpus.md)'s. The recommendations
+themselves are the [Common CR Reference](common-cr-reference.md)'s. SQL of record: `kb/supabase_alignment_routes.sql`. **History, closed:**
+[`local_course_alignment_lessons`](../../local_course_alignment_lessons.md), and this lane as it stood before the sweep, in
+[`roadmap_archive_11`](../../roadmap_archive_11.md).
 
 ## Status
 
-✅ **LIVE — cpl-chat v43** (#1153/#1154/#1155/#1158/#1161). **Three surfaces:** `chatbox_peer_articulations` (9,413 rows · 1,516 credentials · 82 colleges — the FACT), `chatbox_college_courses` (141,696 · 120 colleges), and `credential_alignment_for_college()` returning both in one round trip, discriminated by `row_kind`. ⭐ **THE LADDER — C-ID, then title, then best-aligned (Sam's ruling).** Only the **best available rung renders** — a fallback, never a blend, because rung 1 says the equivalence is ESTABLISHED by a statewide standard and rung 3 says "closest thing you have"; blending lets a guess outrank a fact. 16,067 of 141,696 courses carry a C-ID across 112 colleges. ⭐ **TWO SIGNALS, NEITHER SUFFICIENT, NEVER MERGED** — Santa Ana mapped `WELD 240 Structural Welding SMAW` / `WELD 244 D1.1 Code Clinic` to **FCAW** recs and **neither title contains "FCAW"**, so title similarity can never propose them; peer precedent is the only signal that finds the broader-course pattern. Candidates print above the peer heading, labeled; **no score reaches the model**. ⚠️ **A C-ID match whose NAMES diverge is FLAGGED, never suppressed** (`cid_title_divergent`) — POST carries `AJ 110` on two lines, and suppressing it would auto-resolve the repeat Sam ruled must never be auto-resolved. ⚠️ **A plausible false positive costs more than a miss here** — the first cut ranked `ART 100 Introduction To World Art` third for an FCAW rec, so `cx_align_tokens()` drops structural words and the scorer requires **≥1 CONTENT token** (`advanced`/`beginning`/`basic` deliberately NOT stopped). ⚠️ **Bound BOTH sides of the union and resolve the grouping key** — `per_rec` once capped candidates only (3,807 peers vs 9 candidates) and peers were keyed on their own wording (43 groups where POST's set is TEN, ~34 of them phantom), which together buried five C-ID matches and rendered them as *"check catalog"*. **A phantom empty group is indistinguishable from a real one.** Now 10 groups / 94 rows / 6 of 6. **`peer_total` ships as a COLUMN** ("showing 9 of 261") — a capped list must never read as a census. ⚠️ **Do NOT re-add a "closest match anyway" fallback** — built and withdrawn; it proposed `AUTO 160 Introduction to Automotive Electrical` for a *policing* rec, and it is structural, not tunable: a rec with no candidate is one where nothing shares a subject word. Real empties point at the **peer courses**. ⚠️ Candidates come from the **whole catalog** — scoping by TOP would gate on TOP (Rule 7). ⚠️ **`attribution`**: 8,809 `per_course`, 604 `group_wide` — name group-wide peers as a GROUP, never pair a college to a course. Recs come from the peer table UNION the published sets, so the **ready-to-adopt shelf aligns too**. ⚠️ **A C-ID rung is only as good as the college's COCI claim (SkyHarbor, 2026-11-06).** Sam saw Basic Military Training recommended on Sierra College's `HIST 50`: Moreno Valley's COCI row puts `HES 1 Health Science` under C-ID `HIST 150`, no ASCCC approval behind it, and the rec took the first peer C-ID it met (*"Definitely don't want Sierra recommending this"*). Fixed at the source, the flag rule unchanged: `kb/reference/cid_claim_holds.json` sets aside a claim that four signals call a mis-entry (no ASCCC approval; subject, TOP family and title all disagree with the group); the export blanks it, `kb/_apply_cid_claim_holds.py` moved the record to `HLTH M1148`, and `kb/_audit_cid_claims.py` lists new ones daily (2 statewide). **Sam's rulings (Open Asks Sheet 164, 2026-11-07, carried out by SkyBramble):** (1) *Keep one peer*: a recommendation's C-ID may rest on one college's peer row, guarded by the daily claim audit. (2) *Do not send* the note to Moreno Valley: "I don't think MVC has it articulated with History — I think it's some mistake we should track down on our end." Tracked down: MAP's own exhibit rows carry the articulating course's COCI C-ID, so Basic Military Training's statewide *Principles of Health Education* still read `HIST 150` after the hold, and Sierra College's `HIST 50` matched it at the C-ID rung. `_build_statewide_adoption` now reads the same holds (`tests/statewide_cid_hold_test.py`); the peer table took the hold on the 04:07Z catalog sync. **The claim audit decides on content (Sam, 2026-11-07, on the HIST 150 mock-up):** *"the control number characters carry no meaning that should be use to align course numbers are [and] titles. The weight of the comparison between 'HIS' and 'HES' has been vastly overweighted. More important factors are the indicator in the course title, description, slos, soc, CIP."* `kb/_audit_cid_claims.py` now needs no ASCCC approval, no shared title word, and a catalog description under 0.3 of the group's own closeness; subject letters and TOP stand in only when a course has no description, and both must disagree (`tests/cid_claim_audit_test.py`). HES 1's description: best 0.056 against the HIST 150 group, 1.000 against Norco's HES 1. First run: 10 findings, none held (*Introduction to Addiction Counseling* under AJ 110, *Pharmacology* under BIOL 110 B). Course SLOs, SOC and course CIP join the content test when the repo carries them. (3) *Tighten the floor*: a level word (`advanced`, `beginning`, `basic`, `intermediate`) scores but never meets the one-content-word floor alone, and `training` is dropped (`kb/migrations/2026-11-07_alignment_level_words.sql`, rollback beside it; applied 2026-11-07 04:24Z, receipt `kb/receipts/migration_alignment_level_words_42338146882.json`). Measured before it: six credentials at Sierra College, 10 of 18 candidates on a level word alone. Read back after: *Advanced Strength Training* at Sierra College offers only `KIN 5B` *Strength Training - Circuit and Power Lifting*. **Route ALIGN picks the credential the question names** (`askedTitlePick`, shared with the CPL-AI section; `tests/sierra_cpl_ai.test.js` (9)); built, not deployed: **Deploy ruled (Sam, Open Asks Sheet 167 card 2, 15:03Z 2026-11-07)**; dispatched through `cpl-chat-deploy.yml` by S601, which runs its own smoke test. **NEXT: Sam + team testing via Sierra Training; triage the feedback into instructions.** Story: `docs/local_course_alignment_lessons.md`; SQL of record: `kb/supabase_alignment_routes.sql`.
+- ✅ **Live in Sierra** (route ALIGN). `credential_alignment_for_college()` returns two kinds of row in one call: what peer colleges did, and
+  the college's own candidates.
+- **Peers, the fact:** `chatbox_peer_articulations`, 13,292 rows, 1,988 credentials, 86 colleges (read live 2026-12-25).
+- **Candidates:** `chatbox_college_courses`, 141,696 courses at 120 colleges; 16,067 carry a C-ID, at 112 colleges (same read).
+- **Both load each night** (`credential-catalog-sync.yml`). `synced_at` is the day a row was first added, never the last load: read
+  the workflow's runs for that. **The 141,696 is steady by design** (Sam, 2026-12-25): *"We do periodical refreshes of Coci courses and
+  programs on map. That's probs why stable num."* It moves when the COCI extract is refreshed, so an unchanged count is not a fault.
+- 🔨 **The set-aside C-ID claims in the course list:** #5423. The nightly load wrote both held claims back; no wrong answer was found.
+
+## Decided (Sam)
+
+- **C-ID first, then title, then the best aligned.** Only the best rung a college has is shown. It is a fallback, never a blend.
+- **One peer college is enough** to rest a recommendation's C-ID on, guarded by the nightly claim check (2026-11-07, Sheet 164).
+- **Content decides a C-ID claim, never the subject letters** (2026-11-07): title, description, SLOs, SOC and CIP. *"The weight of the
+  comparison between 'HIS' and 'HES' has been vastly overweighted."*
+- **A level word never makes a match alone** (2026-11-07): *advanced*, *beginning*, *basic*, *intermediate*. *Training* is dropped.
+- **No note goes to Moreno Valley** about `HIST 150` (2026-11-07). The mistake was ours to find: *"it's some mistake we should track down on
+  our end."*
+- **A repeat is never resolved for the reader.** POST lists `AJ 110` on two lines, and both show.
+
+## What we learned
+
+- **Peers and titles are two signals, and neither is enough.** Santa Ana articulated two welding courses to FCAW recommendations and neither
+  title says FCAW ([note](../../kb-notes/methodology-two-signals-for-a-judgment-proposal.md)).
+- **A plausible wrong course costs more than a miss** ([note](../../kb-notes/methodology-a-false-positive-costs-more-than-a-miss.md)). Do not
+  bring back a *closest match anyway*: it offered an automotive course for a policing recommendation.
+- **Cap both kinds of row, and group on the published recommendation** ([cap](../../kb-notes/methodology-bound-both-sides-of-a-union.md),
+  [key](../../kb-notes/methodology-a-grouping-key-must-come-from-the-authoritative-set.md)). An invented empty group looks like a real one.
+- **Say how many there are.** `peer_total` ships with each row, so *9 of 261* never reads as all of them.
+- **A C-ID match whose names differ is flagged, never hidden.** Peers MAP records for a group are named as a group, never paired to a course.
+- **Candidates come from the whole catalog.** Limiting them by TOP code would make TOP a gatekeeper.
+- **A correction must reach every copy.** The `HIST 150` hold reached the dashboard in November, then the statewide table, and the course
+  list only in December. List the readers of the source before calling a hold done.
+
+## Next
+
+1. **After #5423 merges, read both held courses back** from `chatbox_college_courses` with no C-ID.
+2. **Ten claims wait in `kb/cid_claim_audit.json`,** none held (*Introduction to Addiction Counseling* under `AJ 110`). Hold the ones whose
+   content plainly belongs elsewhere, by the rule above.
+3. **Team testing through Sierra Training;** turn the feedback into instructions.
+4. **Add course SLOs, SOC and CIP to the content check.** Course SLOs are now loaded; the check does not read them yet.

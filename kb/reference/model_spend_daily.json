@@ -2240,7 +2240,7 @@
   "2026-12-25": {
    "usd": 18.48,
    "sessions": 1,
-   "not_available": 0,
+   "not_available": 1,
    "tags": {
     "infrastructure": 18.48
    },
