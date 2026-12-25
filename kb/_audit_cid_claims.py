@@ -22,6 +22,9 @@ Subject letters and TOP family never qualify a finding by themselves. They stand
 for (3) only when the course has no description, and then both must disagree with the
 group. Course SLOs, SOC and course CIP join (3) when the repo carries them; it does not yet.
 
+It also lists each course the ASCCC approves under another C-ID that nobody has read yet
+(unread_disagreements), and each M-ID group that followed a held claim (followers).
+
 Writes kb/cid_claim_audit.json: each finding, the signals that carried it, whether
 kb/reference/cid_claim_holds.json already holds it, and the CPL articulations its group
 carries. A finding not yet held is an item for the team: hold it (with the home its
@@ -130,6 +133,42 @@ def group_findings(key, members, approved, desc):
     return out
 
 
+def unread_disagreements(joins, holds, left):
+    """Courses the ASCCC approves under one C-ID while COCI claims another, that nobody has read yet (Sky 877).
+
+    Each is one entry per course. A course is read once it is held, or listed in read_and_left with the reason."""
+    read = {h["control_number"] for h in holds} | {x["control_number"] for x in left}
+    out = {}
+    for j in joins:
+        if j.get("disposition") == "coci_conflict" and j["control_number"] not in read:
+            row = out.setdefault(j["control_number"], {
+                "control_number": j["control_number"], "college": str(j.get("college") or "").strip(),
+                "course": " ".join(("%s %s" % (j.get("subject"), j.get("number"))).split()),
+                "title": str(j.get("local_title") or "").strip(), "claimed_cid": j.get("coci_cid"), "approved_as": []})
+            if j["cid"] not in row["approved_as"]:
+                row["approved_as"].append(j["cid"])
+    return sorted(out.values(), key=lambda r: (r["claimed_cid"] or "", r["college"]))
+
+
+def followers(promotions, holds):
+    """M-ID groups folded into a C-ID on the word of one course whose claim is held (Sky 877, 2026-12-25).
+
+    Merritt's ENGL 010B Creative Writing II claimed ENGL 100, and twelve Creative Writing II courses at other colleges
+    followed it into Academic Reading and Writing. Holding the claim moves one course; the group stays until its
+    evidence in kb/promotions.json is set aside too. Listed only where the held claim is all the evidence there is."""
+    held = {(h["claimed_cid"], h["college"].strip()) for h in holds}
+    out = []
+    for mid, rec in promotions.items():
+        targets = rec.get("official_targets") or {}
+        if len(targets) != 1:
+            continue
+        target, w = next(iter(targets.items()))
+        cid = target.split(":", 1)[-1]
+        if w.get("members") == 1 and any((cid, c.strip()) in held for c in w.get("colleges") or []):
+            out.append({"mid": mid, "claimed_cid": cid, "college": w["colleges"][0]})
+    return sorted(out, key=lambda r: r["mid"])
+
+
 def main():
     mem = load_js("unified_courses_members.js")
     aligned = load_js("unified_courses_aligned.js").get("aligned", {})
@@ -140,9 +179,13 @@ def main():
     for j in joins.get("joins", []):
         approved_as.setdefault(j["control_number"], set()).add(j["cid"])
     try:
-        holds = json.load(open(os.path.join(ROOT, "kb", "reference", "cid_claim_holds.json"), encoding="utf-8")).get("holds", [])
+        doc = json.load(open(os.path.join(ROOT, "kb", "reference", "cid_claim_holds.json"), encoding="utf-8"))
     except (IOError, ValueError):
-        holds = []
+        doc = {}
+    holds, left = doc.get("holds", []), doc.get("read_and_left", [])
+    unread = unread_disagreements(joins.get("joins", []), holds, left)
+    with open(os.path.join(ROOT, "kb", "promotions.json"), encoding="utf-8") as f:
+        follow = followers(json.load(f).get("promotions", {}), holds)
     held = {(h["control_number"], h["claimed_cid"]) for h in holds}
     desc = load_descriptions()
     cols = mem.get("colleges", [])
@@ -160,11 +203,13 @@ def main():
     out = {"_about": __doc__.split("\n\n")[0], "_generated_by": "kb/_audit_cid_claims.py",
            "found": len(found), "not_held": sum(1 for f in found if not f["held"]),
            "holds_in_force": len(holds),
+           "approved_elsewhere_unread": unread, "groups_following_a_held_claim": follow,
            "findings": found}
     with open(os.path.join(ROOT, "kb", "cid_claim_audit.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
         f.write("\n")
-    print(f"cid claim audit: {len(found)} found, {out['not_held']} not held")
+    print(f"cid claim audit: {len(found)} found, {out['not_held']} not held; {len(unread)} approved under another C-ID "
+          f"and not read; {len(follow)} group(s) following a held claim")
 
 
 if __name__ == "__main__":

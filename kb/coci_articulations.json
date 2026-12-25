@@ -6,7 +6,7 @@
   "identities_with_articulations": 2321,
   "articulation_records": 4591,
   "records_with_nonempty_leverage": 2598,
-  "total_adoption_leverage": 51968,
+  "total_adoption_leverage": 52010,
   "total_adoption_leverage_before_remint": 64732,
   "identities": {
     "ACCT 110": {
@@ -1611,6 +1611,7 @@
         "Moreno Valley College",
         "Mt. San Antonio College",
         "Mt. San Jacinto College",
+        "Napa Valley College",
         "Orange Coast College",
         "Oxnard College",
         "Pasadena City College",
@@ -2273,6 +2274,7 @@
         "MiraCosta College",
         "Monterey Peninsula College",
         "Moorpark College",
+        "Moreno Valley College",
         "Mt. San Jacinto College",
         "Napa Valley College",
         "Ohlone College",
@@ -10310,6 +10312,7 @@
         "Los Medanos College",
         "Madera College",
         "Merced College",
+        "Merritt College",
         "Modesto Junior College",
         "Moorpark College",
         "Moreno Valley College",
@@ -10323,6 +10326,7 @@
         "Reedley College",
         "Rio Hondo College",
         "Saddleback College",
+        "San Joaquin Delta College",
         "Santa Rosa Junior College",
         "Shasta College",
         "Sierra College",
@@ -10374,6 +10378,7 @@
         "Diablo Valley College",
         "Evergreen Valley College",
         "Feather River College",
+        "Fresno City College",
         "Fullerton College",
         "Gavilan College",
         "Imperial Valley College",
@@ -12067,6 +12072,7 @@
         "Mt. San Antonio College",
         "Mt. San Jacinto College",
         "Napa Valley College",
+        "Orange Coast College",
         "Pasadena City College",
         "Porterville College",
         "Reedley College",
@@ -12286,6 +12292,7 @@
         "Cabrillo College",
         "Cerritos College",
         "Chaffey College",
+        "College of the Canyons",
         "College of the Siskiyous",
         "Copper Mountain College",
         "Cuesta College",
@@ -21377,6 +21384,7 @@
         "Evergreen Valley College",
         "Fresno City College",
         "Fullerton College",
+        "Glendale Community College",
         "Imperial Valley College",
         "Laney College",
         "Las Positas College",
@@ -30928,6 +30936,7 @@
         "Skyline College",
         "Solano Community College",
         "Southwestern College",
+        "Taft College",
         "Ventura College",
         "West Valley College",
         "Woodland Community College",
@@ -31026,7 +31035,6 @@
         "Bakersfield College",
         "Butte College",
         "Cabrillo College",
-        "Cerritos College",
         "Chaffey College",
         "College of Marin",
         "College of the Canyons",
@@ -31062,6 +31070,7 @@
         "Ohlone College",
         "Orange Coast College",
         "Pasadena City College",
+        "Porterville College",
         "Rio Hondo College",
         "Saddleback College",
         "San Joaquin Delta College",
@@ -31788,6 +31797,7 @@
         "Pasadena City College",
         "Porterville College",
         "Reedley College",
+        "Rio Hondo College",
         "Saddleback College",
         "San Joaquin Delta College",
         "Santa Barbara City College",
@@ -35108,6 +35118,7 @@
         "Fullerton College",
         "Gavilan College",
         "Glendale Community College",
+        "Grossmont College",
         "Irvine Valley College",
         "Lassen College",
         "Lemoore College",
@@ -35560,6 +35571,7 @@
         "Fresno City College",
         "Fullerton College",
         "Glendale Community College",
+        "Grossmont College",
         "Laney College",
         "Las Positas College",
         "Lemoore College",
@@ -37340,6 +37352,7 @@
         "Reedley College",
         "Rio Hondo College",
         "Saddleback College",
+        "San Joaquin Delta College",
         "Santa Ana College",
         "Santa Barbara City College",
         "Santa Rosa Junior College",
@@ -75374,6 +75387,7 @@
         "Moreno Valley College",
         "Mt. San Antonio College",
         "Mt. San Jacinto College",
+        "Napa Valley College",
         "Orange Coast College",
         "Oxnard College",
         "Pasadena City College",
@@ -75390,7 +75404,7 @@
         "Ventura College",
         "West Valley College"
       ],
-      "adoption_leverage_count": 52
+      "adoption_leverage_count": 53
     },
     {
       "course_id": "ANTH 110",
@@ -75455,6 +75469,7 @@
         "Moreno Valley College",
         "Mt. San Antonio College",
         "Mt. San Jacinto College",
+        "Napa Valley College",
         "Orange Coast College",
         "Oxnard College",
         "Pasadena City College",
@@ -75471,7 +75486,7 @@
         "Ventura College",
         "West Valley College"
       ],
-      "adoption_leverage_count": 52
+      "adoption_leverage_count": 53
     },
     {
       "course_id": "ANTH 120",
@@ -80537,7 +80552,7 @@
       "adoption_leverage_count": 58
     },
     {
-      "course_id": "ARTS 100",
+      "course_id": "ARTS 101",
       "identity_system": "C-ID",
       "identity_confidence": null,
       "exhibit_id": "MAPSAS-AESA2-1-001",
@@ -80621,7 +80636,8 @@
         "West Valley College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 58
+      "adoption_leverage_count": 58,
+      "_held_from": "ARTS 100"
     },
     {
       "course_id": "ARTS 100",
@@ -80773,6 +80789,7 @@
         "MiraCosta College",
         "Monterey Peninsula College",
         "Moorpark College",
+        "Moreno Valley College",
         "Napa Valley College",
         "Ohlone College",
         "Orange Coast College",
@@ -80795,7 +80812,7 @@
         "West Valley College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 58
+      "adoption_leverage_count": 59
     },
     {
       "course_id": "ARTS 101",
@@ -80860,6 +80877,7 @@
         "MiraCosta College",
         "Monterey Peninsula College",
         "Moorpark College",
+        "Moreno Valley College",
         "Mt. San Jacinto College",
         "Napa Valley College",
         "Ohlone College",
@@ -80882,7 +80900,7 @@
         "West Valley College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 58
+      "adoption_leverage_count": 59
     },
     {
       "course_id": "ARTS 101",
@@ -80946,6 +80964,7 @@
         "MiraCosta College",
         "Monterey Peninsula College",
         "Moorpark College",
+        "Moreno Valley College",
         "Mt. San Jacinto College",
         "Napa Valley College",
         "Ohlone College",
@@ -80969,7 +80988,7 @@
         "West Valley College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 58
+      "adoption_leverage_count": 59
     },
     {
       "course_id": "ARTS 110",
@@ -109523,6 +109542,7 @@
         "Los Medanos College",
         "Madera College",
         "Merced College",
+        "Merritt College",
         "Modesto Junior College",
         "Moorpark College",
         "Moreno Valley College",
@@ -109535,6 +109555,7 @@
         "Reedley College",
         "Rio Hondo College",
         "Saddleback College",
+        "San Joaquin Delta College",
         "Santa Rosa Junior College",
         "Shasta College",
         "Sierra College",
@@ -109544,7 +109565,7 @@
         "West Valley College",
         "Woodland Community College"
       ],
-      "adoption_leverage_count": 55
+      "adoption_leverage_count": 57
     },
     {
       "course_id": "CHEM 101",
@@ -109607,6 +109628,7 @@
         "Los Medanos College",
         "Madera College",
         "Merced College",
+        "Merritt College",
         "Moorpark College",
         "Moreno Valley College",
         "Mt. San Antonio College",
@@ -109619,6 +109641,7 @@
         "Reedley College",
         "Rio Hondo College",
         "Saddleback College",
+        "San Joaquin Delta College",
         "Santa Rosa Junior College",
         "Shasta College",
         "Sierra College",
@@ -109628,7 +109651,7 @@
         "West Valley College",
         "Woodland Community College"
       ],
-      "adoption_leverage_count": 55
+      "adoption_leverage_count": 57
     },
     {
       "course_id": "CHEM 101",
@@ -109691,6 +109714,7 @@
         "Los Medanos College",
         "Madera College",
         "Merced College",
+        "Merritt College",
         "Moorpark College",
         "Moreno Valley College",
         "Mt. San Antonio College",
@@ -109703,6 +109727,7 @@
         "Reedley College",
         "Rio Hondo College",
         "Saddleback College",
+        "San Joaquin Delta College",
         "Santa Rosa Junior College",
         "Shasta College",
         "Sierra College",
@@ -109712,7 +109737,7 @@
         "West Valley College",
         "Woodland Community College"
       ],
-      "adoption_leverage_count": 55
+      "adoption_leverage_count": 57
     },
     {
       "course_id": "CHEM 101",
@@ -109775,6 +109800,7 @@
         "Los Medanos College",
         "Madera College",
         "Merced College",
+        "Merritt College",
         "Modesto Junior College",
         "Moorpark College",
         "Moreno Valley College",
@@ -109787,6 +109813,7 @@
         "Reedley College",
         "Rio Hondo College",
         "Saddleback College",
+        "San Joaquin Delta College",
         "Santa Rosa Junior College",
         "Shasta College",
         "Sierra College",
@@ -109796,7 +109823,7 @@
         "West Valley College",
         "Woodland Community College"
       ],
-      "adoption_leverage_count": 55
+      "adoption_leverage_count": 57
     },
     {
       "course_id": "CHEM 101",
@@ -109859,6 +109886,7 @@
         "Los Medanos College",
         "Madera College",
         "Merced College",
+        "Merritt College",
         "Moorpark College",
         "Moreno Valley College",
         "Mt. San Antonio College",
@@ -109871,6 +109899,7 @@
         "Reedley College",
         "Rio Hondo College",
         "Saddleback College",
+        "San Joaquin Delta College",
         "Santa Rosa Junior College",
         "Shasta College",
         "Sierra College",
@@ -109880,7 +109909,7 @@
         "West Valley College",
         "Woodland Community College"
       ],
-      "adoption_leverage_count": 55
+      "adoption_leverage_count": 57
     },
     {
       "course_id": "CHEM 101",
@@ -109943,6 +109972,7 @@
         "Los Medanos College",
         "Madera College",
         "Merced College",
+        "Merritt College",
         "Modesto Junior College",
         "Moorpark College",
         "Moreno Valley College",
@@ -109955,6 +109985,7 @@
         "Porterville College",
         "Reedley College",
         "Rio Hondo College",
+        "San Joaquin Delta College",
         "Santa Rosa Junior College",
         "Shasta College",
         "Sierra College",
@@ -109964,7 +109995,7 @@
         "West Valley College",
         "Woodland Community College"
       ],
-      "adoption_leverage_count": 55
+      "adoption_leverage_count": 57
     },
     {
       "course_id": "CHEM 101",
@@ -110027,6 +110058,7 @@
         "Los Medanos College",
         "Madera College",
         "Merced College",
+        "Merritt College",
         "Modesto Junior College",
         "Moorpark College",
         "Moreno Valley College",
@@ -110040,6 +110072,7 @@
         "Reedley College",
         "Rio Hondo College",
         "Saddleback College",
+        "San Joaquin Delta College",
         "Santa Rosa Junior College",
         "Shasta College",
         "Sierra College",
@@ -110048,7 +110081,7 @@
         "Ventura College",
         "West Valley College"
       ],
-      "adoption_leverage_count": 55
+      "adoption_leverage_count": 57
     },
     {
       "course_id": "CHEM 101",
@@ -110110,6 +110143,7 @@
         "Los Medanos College",
         "Madera College",
         "Merced College",
+        "Merritt College",
         "Modesto Junior College",
         "Moorpark College",
         "Moreno Valley College",
@@ -110123,6 +110157,7 @@
         "Reedley College",
         "Rio Hondo College",
         "Saddleback College",
+        "San Joaquin Delta College",
         "Santa Rosa Junior College",
         "Shasta College",
         "Sierra College",
@@ -110132,7 +110167,7 @@
         "West Valley College",
         "Woodland Community College"
       ],
-      "adoption_leverage_count": 55
+      "adoption_leverage_count": 57
     },
     {
       "course_id": "CHEM 110",
@@ -110187,6 +110222,7 @@
         "Diablo Valley College",
         "Evergreen Valley College",
         "Feather River College",
+        "Fresno City College",
         "Fullerton College",
         "Gavilan College",
         "Imperial Valley College",
@@ -110229,7 +110265,7 @@
         "Woodland Community College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 68
+      "adoption_leverage_count": 69
     },
     {
       "course_id": "CHEM 120 S",
@@ -119488,6 +119524,7 @@
         "Mt. San Antonio College",
         "Mt. San Jacinto College",
         "Napa Valley College",
+        "Orange Coast College",
         "Pasadena City College",
         "Porterville College",
         "Reedley College",
@@ -119504,7 +119541,7 @@
         "Ventura College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 48
+      "adoption_leverage_count": 49
     },
     {
       "course_id": "COMM 170",
@@ -119565,6 +119602,7 @@
         "Mt. San Antonio College",
         "Mt. San Jacinto College",
         "Napa Valley College",
+        "Orange Coast College",
         "Pasadena City College",
         "Porterville College",
         "Reedley College",
@@ -119581,7 +119619,7 @@
         "Ventura College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 48
+      "adoption_leverage_count": 49
     },
     {
       "course_id": "COMM M1037",
@@ -122836,6 +122874,7 @@
         "Cabrillo College",
         "Cerritos College",
         "Chaffey College",
+        "College of the Canyons",
         "College of the Siskiyous",
         "Copper Mountain College",
         "Cuesta College",
@@ -122876,7 +122915,7 @@
         "Ventura College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 46
+      "adoption_leverage_count": 47
     },
     {
       "course_id": "COMP 142",
@@ -122911,6 +122950,7 @@
         "Cabrillo College",
         "Cerritos College",
         "Chaffey College",
+        "College of the Canyons",
         "College of the Siskiyous",
         "Cuesta College",
         "Cuyamaca College",
@@ -122951,7 +122991,7 @@
         "Ventura College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 46
+      "adoption_leverage_count": 47
     },
     {
       "course_id": "COMP 152",
@@ -174246,6 +174286,7 @@
         "Evergreen Valley College",
         "Fresno City College",
         "Fullerton College",
+        "Glendale Community College",
         "Imperial Valley College",
         "Laney College",
         "Las Positas College",
@@ -174274,7 +174315,7 @@
         "Ventura College",
         "West Valley College"
       ],
-      "adoption_leverage_count": 48
+      "adoption_leverage_count": 49
     },
     {
       "course_id": "GEOG 111",
@@ -196266,12 +196307,13 @@
         "Skyline College",
         "Solano Community College",
         "Southwestern College",
+        "Taft College",
         "Ventura College",
         "West Valley College",
         "Woodland Community College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 66
+      "adoption_leverage_count": 67
     },
     {
       "course_id": "MATH 230",
@@ -196362,11 +196404,12 @@
         "Skyline College",
         "Solano Community College",
         "Southwestern College",
+        "Taft College",
         "West Valley College",
         "Woodland Community College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 66
+      "adoption_leverage_count": 67
     },
     {
       "course_id": "MATH 230",
@@ -196456,12 +196499,13 @@
         "Skyline College",
         "Solano Community College",
         "Southwestern College",
+        "Taft College",
         "Ventura College",
         "West Valley College",
         "Woodland Community College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 66
+      "adoption_leverage_count": 67
     },
     {
       "course_id": "MATH 240",
@@ -196668,7 +196712,6 @@
         "Bakersfield College",
         "Butte College",
         "Cabrillo College",
-        "Cerritos College",
         "Chaffey College",
         "College of Marin",
         "College of the Canyons",
@@ -196703,6 +196746,7 @@
         "Ohlone College",
         "Orange Coast College",
         "Pasadena City College",
+        "Porterville College",
         "Rio Hondo College",
         "Saddleback College",
         "San Joaquin Delta College",
@@ -196750,7 +196794,6 @@
         "Bakersfield College",
         "Butte College",
         "Cabrillo College",
-        "Cerritos College",
         "Chaffey College",
         "College of Marin",
         "College of the Canyons",
@@ -196785,6 +196828,7 @@
         "Ohlone College",
         "Orange Coast College",
         "Pasadena City College",
+        "Porterville College",
         "Rio Hondo College",
         "Saddleback College",
         "San Joaquin Delta College",
@@ -196832,7 +196876,6 @@
         "Bakersfield College",
         "Butte College",
         "Cabrillo College",
-        "Cerritos College",
         "Chaffey College",
         "College of Marin",
         "College of the Canyons",
@@ -196867,6 +196910,7 @@
         "Ohlone College",
         "Orange Coast College",
         "Pasadena City College",
+        "Porterville College",
         "Rio Hondo College",
         "Saddleback College",
         "San Joaquin Delta College",
@@ -203024,6 +203068,7 @@
         "Pasadena City College",
         "Porterville College",
         "Reedley College",
+        "Rio Hondo College",
         "Saddleback College",
         "San Joaquin Delta College",
         "Santa Barbara City College",
@@ -203035,7 +203080,7 @@
         "West Valley College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 45
+      "adoption_leverage_count": 46
     },
     {
       "course_id": "MUS 120",
@@ -203098,6 +203143,7 @@
         "Pasadena City College",
         "Porterville College",
         "Reedley College",
+        "Rio Hondo College",
         "Saddleback College",
         "San Joaquin Delta College",
         "Santa Barbara City College",
@@ -203109,7 +203155,7 @@
         "West Valley College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 45
+      "adoption_leverage_count": 46
     },
     {
       "course_id": "MUS 120",
@@ -203172,6 +203218,7 @@
         "Pasadena City College",
         "Porterville College",
         "Reedley College",
+        "Rio Hondo College",
         "Saddleback College",
         "San Joaquin Delta College",
         "Santa Barbara City College",
@@ -203183,7 +203230,7 @@
         "West Valley College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 45
+      "adoption_leverage_count": 46
     },
     {
       "course_id": "MUS 120",
@@ -203246,6 +203293,7 @@
         "Pasadena City College",
         "Porterville College",
         "Reedley College",
+        "Rio Hondo College",
         "Saddleback College",
         "San Joaquin Delta College",
         "Santa Barbara City College",
@@ -203257,7 +203305,7 @@
         "West Valley College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 45
+      "adoption_leverage_count": 46
     },
     {
       "course_id": "MUS 120",
@@ -203320,6 +203368,7 @@
         "Pasadena City College",
         "Porterville College",
         "Reedley College",
+        "Rio Hondo College",
         "Saddleback College",
         "San Joaquin Delta College",
         "Santa Barbara City College",
@@ -203331,7 +203380,7 @@
         "West Valley College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 45
+      "adoption_leverage_count": 46
     },
     {
       "course_id": "MUS 120",
@@ -203394,6 +203443,7 @@
         "Pasadena City College",
         "Porterville College",
         "Reedley College",
+        "Rio Hondo College",
         "Saddleback College",
         "San Joaquin Delta College",
         "Santa Barbara City College",
@@ -203405,7 +203455,7 @@
         "West Valley College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 45
+      "adoption_leverage_count": 46
     },
     {
       "course_id": "MUS 125",
@@ -214019,6 +214069,7 @@
         "Fullerton College",
         "Gavilan College",
         "Glendale Community College",
+        "Grossmont College",
         "Irvine Valley College",
         "Lassen College",
         "Lemoore College",
@@ -214035,7 +214086,7 @@
         "Woodland Community College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 28
+      "adoption_leverage_count": 29
     },
     {
       "course_id": "PHYS 110",
@@ -214076,6 +214127,7 @@
         "Fullerton College",
         "Gavilan College",
         "Glendale Community College",
+        "Grossmont College",
         "Irvine Valley College",
         "Lassen College",
         "Lemoore College",
@@ -214092,7 +214144,7 @@
         "Woodland Community College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 28
+      "adoption_leverage_count": 29
     },
     {
       "course_id": "PHYS 110",
@@ -214133,6 +214185,7 @@
         "Fullerton College",
         "Gavilan College",
         "Glendale Community College",
+        "Grossmont College",
         "Irvine Valley College",
         "Lassen College",
         "Lemoore College",
@@ -214149,7 +214202,7 @@
         "West Valley College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 28
+      "adoption_leverage_count": 29
     },
     {
       "course_id": "PHYS 110",
@@ -214190,6 +214243,7 @@
         "Fullerton College",
         "Gavilan College",
         "Glendale Community College",
+        "Grossmont College",
         "Irvine Valley College",
         "Lassen College",
         "Lemoore College",
@@ -214207,7 +214261,7 @@
         "Woodland Community College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 29
+      "adoption_leverage_count": 30
     },
     {
       "course_id": "PHYS 200 S",
@@ -216631,6 +216685,7 @@
         "Fresno City College",
         "Fullerton College",
         "Glendale Community College",
+        "Grossmont College",
         "Laney College",
         "Las Positas College",
         "Lemoore College",
@@ -216663,7 +216718,7 @@
         "Woodland Community College",
         "Yuba College"
       ],
-      "adoption_leverage_count": 54
+      "adoption_leverage_count": 55
     },
     {
       "course_id": "POLS 130",
@@ -230430,6 +230485,7 @@
         "Porterville College",
         "Reedley College",
         "Rio Hondo College",
+        "San Joaquin Delta College",
         "Santa Ana College",
         "Santa Barbara City College",
         "Santa Rosa Junior College",
@@ -230440,7 +230496,7 @@
         "Ventura College",
         "West Valley College"
       ],
-      "adoption_leverage_count": 53
+      "adoption_leverage_count": 54
     },
     {
       "course_id": "SPAN 220",

@@ -103,6 +103,33 @@ CHECKS += [
     ("no held claim is one the ASCCC approves", not [h for h in HOLDS if h["claimed_cid"] in APPROVED.get(h["control_number"], ())]),
     ("a second course the ASCCC approves keeps the college on the claimed C-ID", others("AJ 110") == 1 and others("AJ 120") == 0),
 ]
+# A claim the ASCCC contradicts, and a group that followed one (Sky 877, 2026-12-25). Merritt's Creative Writing II claimed
+# ENGL 100, and twelve other colleges' Creative Writing II followed it into Academic Reading and Writing.
+import _audit_cid_claims as A  # noqa: E402
+
+CONFLICT = [{"control_number": "CCC1", "cid": c, "coci_cid": "ENGL 100", "disposition": "coci_conflict", "college": "A ",
+             "subject": "ENGL", "number": "2"} for c in ("ENGL 200", "ENGL 205")]
+WRONG = {"control_number": "CCC1", "college": "A College", "claimed_cid": "ENGL 100"}
+
+
+def follow(targets):
+    return [r["mid"] for r in A.followers({"ENGL M1": {"official_targets": targets}}, [WRONG])]
+
+
+ONE, TWO = {"members": 1, "colleges": ["A College"]}, {"members": 2, "colleges": ["A College", "B College"]}
+with open(os.path.join(A.ROOT, "kb", "promotions.json"), encoding="utf-8") as f:
+    FOLLOWING = A.followers(json.load(f)["promotions"], HOLDS)
+CHECKS += [
+    ("a course the ASCCC approves elsewhere is listed once, with every approval",
+     [r["approved_as"] for r in A.unread_disagreements(CONFLICT, [], [])] == [["ENGL 200", "ENGL 205"]]),
+    ("it leaves the list once it is held, or read and left",
+     not A.unread_disagreements(CONFLICT, [WRONG], []) and not A.unread_disagreements(CONFLICT, [], [WRONG])),
+    ("a group resting on one held claim is found", follow({"C-ID:ENGL 100": ONE}) == ["ENGL M1"]),
+    ("a group with a second course or a second C-ID behind it is not",
+     not follow({"C-ID:ENGL 100": TWO}) and not follow({"C-ID:ENGL 100": ONE, "C-ID:ENGL 200": TWO})),
+    ("no group follows a held claim" + (": set its evidence aside in kb/promotions.json " + str(FOLLOWING) if FOLLOWING else ""),
+     not FOLLOWING),
+]
 for name, ok in CHECKS:
     print(("PASS  " if ok else "FAIL  ") + name)
 failed = [n for n, ok in CHECKS if not ok]
