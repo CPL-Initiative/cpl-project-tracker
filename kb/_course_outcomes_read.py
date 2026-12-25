@@ -593,8 +593,10 @@ def elumen_index(slug: str) -> dict:
         path = re.sub(r"[^a-z0-9]", "", code.lower())
         index[code] = [{"title": None, "course_id": None,
                         "reports": [EL_COURSE % (catalog, path, host)]}]
-    return {"url": cap["catalog_url"], index_mod.DECIMAL_MARK: True, "index": index,
-            **({"renamed": {slug: renamed}} if renamed else {})}
+    out = {"url": cap["catalog_url"], index_mod.DECIMAL_MARK: True, "index": index}
+    if renamed:
+        out["renamed"] = {slug: renamed}
+    return out
 
 
 # A catalog year can rename a course while the college's loaded records still name its old code beside the new one.
