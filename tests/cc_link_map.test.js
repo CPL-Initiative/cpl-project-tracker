@@ -47,6 +47,11 @@ const names = (t) => t.map((x) => x.to + " (" + (x.from || Object.keys(x.files))
   const jobless = open.filter((id) => !t.some((x) => new RegExp("^#commons/lists/[a-z_]+/job/" + id + "$").test(x.to) && x.from.indexOf("AI Assist") >= 0) || !t.some((x) => new RegExp("^https://cpl-initiative\\.github\\.io/cpl-project-tracker/#commons/lists/[a-z_]+/job/" + id + "$").test(x.to)));
   check("(L) every open job is linked from AI Assist, and its prompt names its filtered list", !jobless.length, jobless.join(" "));
   check("(L) the walk opened the desk, its prompts, the cards' numbers and rows", map.cc.states_opened > 80 && ["AI Assist", "a prompt", "a card's numbers"].every((w) => t.some((x) => x.from.indexOf(w) >= 0)), map.cc.states_opened);
+  /* (B) Sam, 2026-12-25: "include a buttons to open the correct bot so I can paste prompt and work". */
+  const bots = t.filter((x) => /^grokbot:/.test(x.to)), rounds = map.cc.rounds_opened;
+  check("(B) ⭐ every Copy prompt has its bot beside it; only the desk on every list at once has no one owner", map.cc.copy_prompt_without_bot.join() === "AI Assist, all lists", map.cc.copy_prompt_without_bot.join(" | "));
+  check("(B) ⭐ every bot CC opens is in the registry, each area that owns a list among them", bots.length >= 7 && bots.every((x) => x.class === "live_cobi"), bots.length + " " + names(bots.filter((x) => x.class !== "live_cobi")));
+  check("(B) the walk opened a list's round, where Sam met it", rounds > 0, rounds);
   const SIX = /#(coci-lookup|exhibits\/list|commons\/(subjects|jobs|card)|collect)(\/|$)/, six = t.filter((x) => SIX.test(x.to));
   check("(A) nothing in AI Assist, a prompt or a card's numbers names an old place", !six.length, names(six));
 

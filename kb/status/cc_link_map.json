@@ -1,10 +1,14 @@
 {
  "about": "Where every click in College Collections leads, written by scripts/cc_link_map.js from the code and the committed files. cc: the view itself, by address, with zero old and zero dead (tests/cc_link_map.test.js). cobi: mentions of an in-site address in the other published pages' code, and beside them those in two status files main rebuilds; only the old and dead ones are listed. The code's counts are a ceiling that only falls until step 7 of docs/plans/college_collections_plan.md takes them to zero.",
  "cc": {
-  "states_opened": 101,
+  "states_opened": 105,
+  "rounds_opened": 6,
+  "copy_prompt_without_bot": [
+   "AI Assist, all lists"
+  ],
   "addresses": {
-   "live_cc": 72,
-   "live_cobi": 5,
+   "live_cc": 70,
+   "live_cobi": 7,
    "redirect": 0,
    "old": 0,
    "dead": 0,
@@ -160,14 +164,6 @@
    },
    {
     "to": "#commons/lists/courses/job/foldretire",
-    "class": "live_cc",
-    "from": [
-     "AI Assist",
-     "an address the page writes"
-    ]
-   },
-   {
-    "to": "#commons/lists/courses/job/foldstale",
     "class": "live_cc",
     "from": [
      "AI Assist",
@@ -360,6 +356,14 @@
     "to": "grokbot://app/v1/agent?id=193e1ce6-e0b6-4a85-9564-0b6970ebd657",
     "class": "live_cobi",
     "from": [
+     "AI Assist",
+     "a row's panel"
+    ]
+   },
+   {
+    "to": "grokbot://app/v1/agent?id=3276c6bc-0311-437a-a375-f34569c3774f",
+    "class": "live_cobi",
+    "from": [
      "AI Assist"
     ]
    },
@@ -367,18 +371,27 @@
     "to": "grokbot://app/v1/agent?id=443424f4-5f22-4634-ab4f-f050d97d910b",
     "class": "live_cobi",
     "from": [
-     "AI Assist"
+     "AI Assist",
+     "a row's panel"
     ]
    },
    {
     "to": "grokbot://app/v1/agent?id=445013ca-40b6-4029-b430-82a2336a24ea",
     "class": "live_cobi",
     "from": [
-     "AI Assist"
+     "AI Assist",
+     "a row's panel"
     ]
    },
    {
     "to": "grokbot://app/v1/agent?id=aa21ed13-4759-4eab-9777-d1294c4e4a9a",
+    "class": "live_cobi",
+    "from": [
+     "AI Assist"
+    ]
+   },
+   {
+    "to": "grokbot://app/v1/agent?id=fc69e60c-acc4-43ab-a643-bdcb91bc21f2",
     "class": "live_cobi",
     "from": [
      "AI Assist"
@@ -484,13 +497,6 @@
    },
    {
     "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/courses/job/foldretire",
-    "class": "live_cc",
-    "from": [
-     "a prompt"
-    ]
-   },
-   {
-    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/courses/job/foldstale",
     "class": "live_cc",
     "from": [
      "a prompt"
@@ -651,20 +657,20 @@
    "live_cc": 8,
    "live_cobi": 25,
    "redirect": 16,
-   "old": 38,
+   "old": 35,
    "dead": 0
   },
   "targets": [
    {
     "to": "#coci-lookup/courses",
     "class": "old",
-    "n": 27,
+    "n": 24,
     "home": "#commons/lists/courses",
     "files": {
      "commons_front.js": 14,
      "commons_handover.js": 1,
      "tabs.js": 1,
-     "kb/status/priority_items.json": 11
+     "kb/status/priority_items.json": 8
     }
    },
    {
