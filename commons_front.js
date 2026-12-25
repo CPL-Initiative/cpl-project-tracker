@@ -5092,7 +5092,9 @@
     kids.push(a("#commons/bar/colleges/college/" + encodeURIComponent(c.slug), "Open " + c.name + "'s College Data Collection row"));
     return p(kids, "cmf-cview-college-line");
   }
-  function barMarks(k) { return CBAR.M && CBAR.M.lean ? null : el("p", { cls: "cmf-cardmarks", "data-card-marks": BAR_SPEC[k] || "colleges" }); }
+  /* Over College Collections no job is read, so in place of what waits on whom the tab says what 100% means for its card. */
+  function barGoal(card) { var G = ((((CBAR.M || {}).goals || {}).cards || {})[card] || {}).goal; return G ? p([el("strong", { text: "100% means:" }), " " + G], "cmn-sub cmf-bargoal") : null; }
+  function barMarks(k) { return CBAR.M && CBAR.M.lean ? barGoal(BAR_SPEC[k] || "colleges") : el("p", { cls: "cmf-cardmarks", "data-card-marks": BAR_SPEC[k] || "colleges" }); }
   /* The Colleges and catalogs headline college by college, weakest first (Sam, 2026-12-06: "pool every item
      statewide"): each college's four fields, its programs set aside for the college to confirm already out of its
      own needed (Sam, 2026-12-09), then the statewide total, so the rows sum back to the headline. A college picked in the bar

@@ -399,14 +399,16 @@
     var m = /\/(\d+)\s*$/.exec(cr);
     return m ? +m[1] : null;
   }
+  /* A rebuild published newer files (rebuilt(), below): the reads after it go past every cache. */
+  var READ = { tag: "" };
   function getJSON(url) {
-    return fetch(url).then(function (r) {
+    return fetch(url + READ.tag).then(function (r) {
       if (!r.ok) throw new Error(url + " (" + r.status + ")");
       return readBody(r);
     });
   }
   function fetchText(url) {
-    return fetch(url).then(function (r) {
+    return fetch(url + READ.tag).then(function (r) {
       if (!r.ok) throw new Error(url + " (" + r.status + ")");
       if (r.text) return r.text().then(function (t) {
         if (t) return t;
@@ -1915,7 +1917,7 @@
   }
   function loadTab(tab, append) {
     var bag = bagFor(tab);
-    if (bag.loading) return Promise.resolve(bag);
+    if (bag.loading || !session()) return Promise.resolve(bag);   /* signed out, no list is read: the lock stands in its place */
     if (!append) {
       bag.rows = []; bag.offset = 0; bag.done = false; bag.error = ""; bag.total = bag.inList = null; bag.ready = false;
     }
@@ -2197,6 +2199,7 @@
       ".ccol:not(:has(.ccol-head)){padding-top:16px;}",
       ".ccol-head{margin:0 -32px;padding:28px 32px 92px;background:var(--seal-blue);color:var(--on-seal-blue);border-radius:12px 12px 0 0;}",
       ".ccol .ccol-head h2{font-size:38px;line-height:1.1;color:var(--on-seal-blue);}",
+      ".ccol-stamp{margin:4px 0 0;font-size:13px;color:color-mix(in srgb,var(--on-seal-blue) 82%,var(--seal-blue));outline:none;}",
       ".ccol-intro{margin:6px 0 0;font-size:15px;color:color-mix(in srgb,var(--on-seal-blue) 82%,var(--seal-blue));}",
       ".ccol-head .ccol-word,.ccol-head .ccol-hid{color:var(--on-seal-blue);font-size:14px;}",
       ".ccol .ccol-head :focus-visible{outline-color:var(--on-seal-blue);}",
@@ -2720,6 +2723,7 @@
     shownLists().forEach(function (k) { var old = host.querySelector("#ccol-keys-" + k); if (old) swap(old, keyBody(k)); });
     if (state.desk === "assist") swap(host.querySelector("#ccol-ai"), assistDesk());
     swap(host.querySelector("#ccol-phase"), phaseBar());
+    swap(host.querySelector("#ccol-goal"), goalNode(state.tab));
     if (state.job) swap(host.querySelector("#ccol-job-line"), jobLine(shownRows()));
   }
   /* ── Phase 1, one slim bar under the masthead (Sam, 2026-12-24: "a magic progress bar at the top that showed where we've
@@ -2823,19 +2827,55 @@
         }))])]),
       phaseCharts(P),
       el("p", { text: "Collect. " + ((P.notes || {}).collect || "TBA") }), el("p", { text: "Curate. " + ((P.notes || {}).curate || "TBA") + " The four lists are exhibit titles, common courses, credit recommendations and common subjects." }),
-      el("p", { class: "ccol-phase-asof", text: "Each date is estimated from the last 14 days, and it can move. Collect was counted on " + (P.census_at ? stamp(P.census_at) : phaseDay(P.collect_day)) + ", Curate on " + phaseDay(P.curate_day) + "." })]);
+      el("p", { class: "ccol-phase-asof", text: "Each date is estimated from the last 14 days, and it can move. Collect was counted on " + (P.census_at ? stamp(P.census_at) : phaseDay(P.collect_day)) + ", Curate on " + phaseDay(P.curate_day) + "." }),
+      /* Phase 1 is the first of three; the plan and the bar's own card hold the other two. */
+      el("p", {}, ["All three phases: ", el("a", { class: "ccol-word", href: "library/college-collections-plan/", text: "College Collections Plan" }), " · ",
+        el("a", { class: "ccol-word", href: "#commons/bar/more/eta", text: "Collection ETA" })])]);
+  }
+  /* ── Refresh (commons_refresh.js; COBIx's seven-PR note, item 2, moved here from the front page this view replaced) ──
+     A press reads the Priority List and the open list again, then, for a signed-in reviewer, asks for a rebuild of the committed files and
+     says how it goes. One button and one line for the visit, set back in place at each drawing, so what the line says stays. */
+  var REFRESH = { btn: null, line: null };
+  function refreshParts() {
+    var R = window.CPL_COMMONS_REFRESH;
+    if (REFRESH.btn || !R || typeof R.mount !== "function") return REFRESH;
+    REFRESH.btn = el("button", { type: "button", class: "ccol-word", id: "ccol-refresh", "aria-describedby": "ccol-stamp", text: "Refresh" });
+    REFRESH.line = el("p", { class: "ccol-stamp", id: "ccol-stamp", role: "status", "aria-live": "polite", tabindex: "-1" }, [el("span", { "data-refresh-stamp": "" }), " ", el("span", { "data-refresh-msg": "" })]);
+    R.mount(REFRESH.btn, REFRESH.line, { overlays: readAgain, onRebuilt: rebuilt }).then(null, function () { return null; });
+    return REFRESH;
+  }
+  /* Every other list reads again at its next opening. */
+  function forget(all) { Object.keys(state.bags).forEach(function (k) { var b = state.bags[k]; if (k !== state.tab) b.ready = false; else if (all) b.old = true; }); PRIO.asked = null; }
+  /* The open list reads again where it stands: its filter, its words, the job in hand and an open AI Assist stay. */
+  function readAgain() {
+    var had = document.activeElement === REFRESH.btn, words = state.words;
+    forget(false);
+    if (session() && !state.job) bagFor(state.tab).ready = false;
+    var list = bootList(state.host, state.tab + (state.job ? "/job/" + state.job : ""), { noted: state.noted, again: true });
+    return Promise.all([PRIO.asked, list]).then(function () {
+      state.words = words;
+      if (had && !document.activeElement.closest(".ccol")) REFRESH.line.focus();   /* the button waits, disabled, while a rebuild runs */
+    });
+  }
+  /* The rebuild is published, about 20 minutes after the press, so someone may be typing: the figures move and nothing else is redrawn. The open
+     list reads its files again when it is next opened, and so do the Collect bar's. */
+  function rebuilt() {
+    READ.tag = "?r=" + Date.now();
+    forget(true);
+    if (window.CPL_COMMONS && CPL_COMMONS.again) CPL_COMMONS.again();
+    return loadPriority();
   }
   function deskHead(tab) {
-    var L = layout();
+    var L = layout(), R = refreshParts();
     var ai = el("button", { type: "button", class: "ccol-assist", id: "ccol-ai-open", "aria-expanded": state.desk === "assist" ? "true" : "false", text: "AI Assist" });
     ai.addEventListener("click", function () { openAssist(cardOf(state.tab)); });   /* it starts on the open card; "Look at" widens it */
     return el("div", { class: "ccol-head" }, [el("div", {}, [el("h2", { id: "ccol-h", text: "College Collections" }),
-      el("p", { class: "ccol-intro", text: "The shared names behind credit for prior learning." })]), el("span", { class: "ccol-head-acts" }, [
+      el("p", { class: "ccol-intro", text: "The shared names behind credit for prior learning." }), R.line]), el("span", { class: "ccol-head-acts" }, [
       wordBtn("Show numbers", function () {
         L.open = [].every.call(state.host.querySelectorAll(".ccol-lc"), function (li) { return li.hasAttribute("data-open"); }) ? [] : TABS.slice();
         keepLayout(); settleRows();
       }, { id: "ccol-keys-all" }),
-      wordBtn("Arrange lists", function () { state.desk = "arrange"; state.deskSaid = ""; repaint("#ccol-desk-h"); }, { id: "ccol-arrange", "aria-expanded": state.desk === "arrange" ? "true" : "false" }), ai]),
+      wordBtn("Arrange lists", function () { state.desk = "arrange"; state.deskSaid = ""; repaint("#ccol-desk-h"); }, { id: "ccol-arrange", "aria-expanded": state.desk === "arrange" ? "true" : "false" }), R.btn, ai]),
       L.hidden.length ? el("p", { class: "ccol-hid" }, [fmt(L.hidden.length) + (L.hidden.length === 1 ? " list hidden: " : " lists hidden: ") + L.hidden.map(function (k) { return META[k].label; }).join(", ") + ". ",
         wordBtn("Show all lists", function () { L.hidden = []; keepLayout(); repaint("#ccol-arrange"); })]) : null]);
   }
@@ -3377,13 +3417,21 @@
     if (state.sortCol === "subject" && !SUBJECT_COL[key]) state.sortCol = null;
     if (META[key].readOnly ? /^(proposed|status)$/.test(state.sortCol) : /^(taught|credential|sure|stands|owner)$/.test(state.sortCol)) state.sortCol = null;
     setHash(key);
-    if (!bagFor(key).ready) loadTab(key, false).then(paint);
+    if (bagFor(key).old) { bagFor(key).old = bagFor(key).ready = false; }
+    if (session() && !bagFor(key).ready) loadTab(key, false).then(paint);
     else paint();
     var b = state.host && state.host.querySelector(INSIDE[key] ? '[data-part="' + key + '"]' : "#ccol-tab-" + key);
     if (b) b.focus();
   }
 
   function paint() { draw(); settleRows(); watchRows(); }
+  /* What 100% means for the card this list stands for (Sam, 2026-12-02: on every card), in the words of
+     kb/reference/commons_card_goals.json, which come with the Priority List. A list with no card of its own says nothing. */
+  function goalNode(tab) {
+    var card = LIST_CARD[cardOf(tab)], P = PRIO.data || {};
+    var has = card && ((P.order_of_operations || {}).cards || []).concat(P.card_items || []).filter(function (c) { return c.card === card && c.goal; })[0];
+    return el("p", { class: "ccol-cap ccol-goal", id: "ccol-goal", hidden: has ? null : "" }, has ? [el("strong", { text: "100% means:" }), " " + has.goal] : []);
+  }
   /* What stands where the list would, for a visitor with no team phrase and no sign-in. */
   function lockNode() {
     if (window.CPL_TEAM_PHRASE && typeof CPL_TEAM_PHRASE.lockedBanner === "function") return CPL_TEAM_PHRASE.lockedBanner({
@@ -3410,6 +3458,7 @@
     main.appendChild(panel);
     if (!session()) {
       panel.appendChild(el("div", { class: "ccol-panel-top" }, [el("h3", { id: "ccol-panel-h", text: meta.label })]));
+      panel.appendChild(goalNode(tab));
       panel.appendChild(lockNode());
       if (state.desk) { frame.appendChild(sideGripEl()); frame.appendChild(deskPanel()); }
       return;
@@ -3425,6 +3474,7 @@
     var cap = el("p", { class: "ccol-cap" });
     cap.appendChild(glossaryNode(meta.caption));
     panel.appendChild(cap);
+    panel.appendChild(goalNode(tab));
     if (bag.error) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: bag.error }));
     if (tab === "credentials" && state.aseError) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: state.aseError }));
     if (tab === "credentials" && state.partnerError) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: state.partnerError }));

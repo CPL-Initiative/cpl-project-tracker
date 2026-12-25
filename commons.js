@@ -754,7 +754,7 @@
   /* What an address opens over it, the lists left as they are: the Collect bar at the foot of the page
      (#commons/bar/<tab>[/<sub>][/college/<slug>]) or a course's hand-over panel beside it (#commons/course/<control number>). Both are
      commons_front.js's own (over()); each reports where it goes, and Close goes back to the list's address. */
-  var OVER = { bar: "", course: "", host: null };
+  var OVER = { bar: "", course: "", host: null, fresh: false };
   function overAddress() { return OVER.course ? "commons/course/" + OVER.course : OVER.bar; }
   function showOver(root) {
     var F = window.CPL_COMMONS_FRONT;
@@ -769,7 +769,8 @@
     return frontFiles().then(load).then(function (r) {
       F = window.CPL_COMMONS_FRONT;
       if (!F || !LISTS.on) return null;
-      return F.over(r.data, { host: OVER.host, address: listsAddress, bar: barOf(OVER.bar), onBar: function (h) { OVER.bar = h || ""; seen(); },
+      var fresh = OVER.fresh; OVER.fresh = false;
+      return F.over(r.data, { host: OVER.host, fresh: fresh, address: listsAddress, bar: barOf(OVER.bar), onBar: function (h) { OVER.bar = h || ""; seen(); },
         course: OVER.course, onCourse: function (k) { OVER.course = k || ""; seen(); } });
     }).then(null, function (e) {
       notice(OVER.host, "The Collect figures could not be read (" + (e && e.message ? e.message : e) + "). Reload the tab to try again.");
@@ -786,9 +787,16 @@
       } });
     }
     if (window.CPL_CANONICAL_LISTS || !(window.CPL_TABS && CPL_TABS.loadScript)) return Promise.resolve(go());
-    /* The job table first: the lists page reads an address's job from it (commons_jobs.js). */
-    return new Promise(function (res) { CPL_TABS.loadScript("commons_jobs.js", "CPL_COMMONS_JOBS", function () {
-      CPL_TABS.loadScript("commons_canonical_lists.js", "CPL_CANONICAL_LISTS", function () { res(go()); }); }); });
+    /* The job table first: the lists page reads an address's job from it (commons_jobs.js). Then Refresh, whose button is left out when
+       its file does not load. */
+    return need("commons_jobs.js", "CPL_COMMONS_JOBS").then(function () { return need("commons_refresh.js", "CPL_COMMONS_REFRESH"); })
+      .then(function () { return need("commons_canonical_lists.js", "CPL_CANONICAL_LISTS"); }).then(go);
+  }
+  /* A rebuild published newer files: the open bar draws from them now, a closed one at its next opening. A course's panel may hold a note
+     someone is typing, so it stays as it is. */
+  function againOver() {
+    OVER.fresh = true;
+    if (OVER.bar && !OVER.course) showOver(document.getElementById(ROOT_ID));
   }
   function showSubjects(root) {
     function go() {
@@ -1500,7 +1508,7 @@
     return bar;
   }
   window.CPL_COMMONS = {
-    boot: boot, render: render, load: load, ensureCss: ensureCss, cardModel: cardModel, sortCards: sortCards,
+    boot: boot, again: againOver, render: render, load: load, ensureCss: ensureCss, cardModel: cardModel, sortCards: sortCards,
     machineState: machineState, sessionState: sessionState, cadenceWords: cadenceWords, fmt: fmt,
     queueSection: queueSection, REASONS: REASONS, confidenceSection: confidenceSection, retiredCommonsTo: retiredCommonsTo,
     ROOT_ID: ROOT_ID, STATUS_URL: STATUS_URL, ORDER_KEY: ORDER_KEY, FOLD_KEY: FOLD_KEY, FRONT_FOLD_KEY: FRONT_FOLD_KEY, showFront: showFront, CSS: CSS, TOKENS: TOKENS, CARDS: CARDS, TITLE: TITLE,
