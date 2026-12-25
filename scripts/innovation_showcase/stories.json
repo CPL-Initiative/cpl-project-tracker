@@ -201,37 +201,6 @@
   "logo": "logos/san-bernardino-valley-college.png"
  },
  {
-  "k": "john-s",
-  "name": "John",
-  "college": "San Bernardino Valley College",
-  "path": "Wastewater Professional -> College Graduate",
-  "units": "15",
-  "head": "CPL helped him get a promotion",
-  "story": "",
-  "quote": "Receiving CPL helped me achieve my degree faster. This will help me make more money over my career and attain the ability to be promoted sooner.",
-  "src": "COBI My CPL Stories (cpl_stories), synced 2026-12-16",
-  "fullName": "John S.",
-  "logo": "logos/san-bernardino-valley-college.png",
-  "photoFrom": "stories/john-s-1797442156805.jpg",
-  "frame": {
-   "x": 30,
-   "y": 69,
-   "py": 69,
-   "z": 225,
-   "fit": true,
-   "s": {
-    "story": {
-     "x": 30,
-     "y": 69,
-     "z": 233,
-     "fit": true,
-     "sx": 5,
-     "sy": -18
-    }
-   }
-  }
- },
- {
   "k": "sierra",
   "name": "Sierra",
   "college": "Cabrillo College",
@@ -267,6 +236,37 @@
   "focus": {
    "x": 0.72,
    "y": 0.44
+  }
+ },
+ {
+  "k": "john-s",
+  "name": "John",
+  "college": "San Bernardino Valley College",
+  "path": "Wastewater Professional -> College Graduate",
+  "units": "15",
+  "head": "CPL helped him get a promotion",
+  "story": "",
+  "quote": "Receiving CPL helped me achieve my degree faster. This will help me make more money over my career and attain the ability to be promoted sooner.",
+  "src": "COBI My CPL Stories (cpl_stories), synced 2026-12-16",
+  "fullName": "John S.",
+  "logo": "logos/san-bernardino-valley-college.png",
+  "photoFrom": "stories/john-s-1797442156805.jpg",
+  "frame": {
+   "x": 30,
+   "y": 69,
+   "py": 69,
+   "z": 225,
+   "fit": true,
+   "s": {
+    "story": {
+     "x": 30,
+     "y": 69,
+     "z": 233,
+     "fit": true,
+     "sx": 5,
+     "sy": -18
+    }
+   }
   }
  },
  {
@@ -434,6 +434,57 @@
   "focus": {
    "x": 0.51,
    "y": 0.32
+  }
+ },
+ {
+  "k": "santiagosr",
+  "name": "Santiago Sr.",
+  "college": "Norco College",
+  "path": "Marine Corps veteran and business owner → college student",
+  "units": "17",
+  "head": "Father followed son.",
+  "story": "Santiago Sr. owns a successful lighting business and served in the same Marine Corps job as his son. When he learned that he also qualified for 17 units, he enrolled at Norco College. Now the family studies together in the evenings at the dinner table.",
+  "quote": "",
+  "src": "web + deck s14",
+  "fullName": "Santiago V., Sr.",
+  "photoFrom": "stories/santiagosr-1797135574800.jpg",
+  "logo": "logos/norco-college.png",
+  "frame": {
+   "x": 28,
+   "y": 35,
+   "py": 35,
+   "z": 198,
+   "fit": false
+  },
+  "crops": {
+   "hero_desktop": {
+    "x": 0.0,
+    "y": 0.2088,
+    "w": 0.6631,
+    "h": 0.3208
+   },
+   "story_desktop": {
+    "x": 0.0682,
+    "y": 0.1638,
+    "w": 0.5051,
+    "h": 0.4209
+   },
+   "fact_card": {
+    "x": 0.0719,
+    "y": 0.2284,
+    "w": 0.5051,
+    "h": 0.2841
+   },
+   "website_card": {
+    "x": 0.1423,
+    "y": 0.2983,
+    "w": 0.4318,
+    "h": 0.1079
+   }
+  },
+  "focus": {
+   "x": 0.28,
+   "y": 0.35
   }
  },
  {
@@ -607,57 +658,6 @@
   }
  },
  {
-  "k": "santiagosr",
-  "name": "Santiago Sr.",
-  "college": "Norco College",
-  "path": "Marine Corps veteran and business owner → college student",
-  "units": "17",
-  "head": "Father followed son.",
-  "story": "Santiago Sr. owns a successful lighting business and served in the same Marine Corps job as his son. When he learned that he also qualified for 17 units, he enrolled at Norco College. Now the family studies together in the evenings at the dinner table.",
-  "quote": "",
-  "src": "web + deck s14",
-  "fullName": "Santiago V., Sr.",
-  "photoFrom": "stories/santiagosr-1797135574800.jpg",
-  "logo": "logos/norco-college.png",
-  "frame": {
-   "x": 28,
-   "y": 35,
-   "py": 35,
-   "z": 198,
-   "fit": false
-  },
-  "crops": {
-   "hero_desktop": {
-    "x": 0.0,
-    "y": 0.2088,
-    "w": 0.6631,
-    "h": 0.3208
-   },
-   "story_desktop": {
-    "x": 0.0682,
-    "y": 0.1638,
-    "w": 0.5051,
-    "h": 0.4209
-   },
-   "fact_card": {
-    "x": 0.0719,
-    "y": 0.2284,
-    "w": 0.5051,
-    "h": 0.2841
-   },
-   "website_card": {
-    "x": 0.1423,
-    "y": 0.2983,
-    "w": 0.4318,
-    "h": 0.1079
-   }
-  },
-  "focus": {
-   "x": 0.28,
-   "y": 0.35
-  }
- },
- {
   "k": "garet",
   "name": "Garet",
   "college": "Santa Rosa Junior College",
@@ -713,43 +713,42 @@
   "logo": "logos/rio-hondo-college.png"
  },
  {
-  "k": "connor",
-  "name": "Connor",
+  "k": "celeste",
+  "name": "Celeste",
   "college": "Cabrillo College",
-  "path": "Navy Builder → college student",
-  "units": "22",
-  "unitsNote": "offered",
-  "head": "Six years, two deployments, 22 units offered.",
-  "story": "Connor served six years as a Navy Builder, with two deployments. Cabrillo offered him 22 units for his basic and construction training, enough to open a path to an A.S. in Construction Management, and that credit is now open to every student who qualifies. He plans to transfer to UC Santa Cruz for engineering.",
+  "path": "Wine Steward → College Graduate",
+  "units": "33",
+  "head": "",
+  "story": "When Celeste enrolled at Cabrillo College, she earned 33 credits for her Wine & Spirit Education Trust (WSET) Levels 1–4 certifications, which she applied toward her Wine Studies Certificate of Achievement and A.S. degree.",
   "quote": "",
-  "src": "web + deck s47",
-  "fullName": "Connor B.",
-  "logo": "logos/cabrillo-college.png",
+  "src": "COBI My CPL Stories (cpl_stories), synced 2026-12-25",
+  "fullName": "Celeste L.",
   "frame": {
-   "x": 60,
-   "y": 65,
-   "py": 65,
+   "x": 51,
+   "y": 55,
+   "py": 55,
    "z": 100,
    "fit": false
   },
   "crops": {
-   "story_desktop": {
+   "fact_card": {
     "x": 0.0,
-    "y": 0.1111,
+    "y": 0.1042,
     "w": 1.0,
-    "h": 0.8889
+    "h": 0.75
    },
    "website_card": {
     "x": 0.0,
-    "y": 0.5128,
+    "y": 0.4028,
     "w": 1.0,
-    "h": 0.2667
+    "h": 0.3333
    }
   },
   "focus": {
-   "x": 0.6,
-   "y": 0.65
-  }
+   "x": 0.51,
+   "y": 0.55
+  },
+  "logo": "logos/cabrillo-college.png"
  },
  {
   "k": "david",
@@ -797,17 +796,43 @@
   }
  },
  {
-  "k": "julio",
-  "name": "Julio",
+  "k": "connor",
+  "name": "Connor",
   "college": "Cabrillo College",
-  "path": "Construction worker → Construction degree",
-  "units": "6",
-  "head": "The last six units came from the job site.",
-  "story": "Julio worked construction full-time and went to school part-time, and he was 6 elective units short. Faculty suggested a portfolio of his certificates and the skills his employer verified. It earned the 6 units, and he graduated as soon as he finished his last general education class in summer 2025.",
+  "path": "Navy Builder → college student",
+  "units": "22",
+  "unitsNote": "offered",
+  "head": "Six years, two deployments, 22 units offered.",
+  "story": "Connor served six years as a Navy Builder, with two deployments. Cabrillo offered him 22 units for his basic and construction training, enough to open a path to an A.S. in Construction Management, and that credit is now open to every student who qualifies. He plans to transfer to UC Santa Cruz for engineering.",
   "quote": "",
-  "src": "web + deck s50",
-  "fullName": "Julio A.",
-  "logo": "logos/cabrillo-college.png"
+  "src": "web + deck s47",
+  "fullName": "Connor B.",
+  "logo": "logos/cabrillo-college.png",
+  "frame": {
+   "x": 60,
+   "y": 65,
+   "py": 65,
+   "z": 100,
+   "fit": false
+  },
+  "crops": {
+   "story_desktop": {
+    "x": 0.0,
+    "y": 0.1111,
+    "w": 1.0,
+    "h": 0.8889
+   },
+   "website_card": {
+    "x": 0.0,
+    "y": 0.5128,
+    "w": 1.0,
+    "h": 0.2667
+   }
+  },
+  "focus": {
+   "x": 0.6,
+   "y": 0.65
+  }
  },
  {
   "k": "joey",
@@ -821,6 +846,19 @@
   "src": "web + deck s13 (deck says Norco)",
   "fullName": "Joey M.",
   "logo": "logos/norco-college.png"
+ },
+ {
+  "k": "julio",
+  "name": "Julio",
+  "college": "Cabrillo College",
+  "path": "Construction worker → Construction degree",
+  "units": "6",
+  "head": "The last six units came from the job site.",
+  "story": "Julio worked construction full-time and went to school part-time, and he was 6 elective units short. Faculty suggested a portfolio of his certificates and the skills his employer verified. It earned the 6 units, and he graduated as soon as he finished his last general education class in summer 2025.",
+  "quote": "",
+  "src": "web + deck s50",
+  "fullName": "Julio A.",
+  "logo": "logos/cabrillo-college.png"
  },
  {
   "k": "darrell",
@@ -1105,43 +1143,5 @@
    "y": 0.43
   },
   "logo": "logos/san-bernardino-valley-college.png"
- },
- {
-  "k": "celeste",
-  "name": "Celeste",
-  "college": "Cabrillo College",
-  "path": "Wine Steward → College Graduate",
-  "units": "33",
-  "head": "",
-  "story": "When Celeste enrolled at Cabrillo College, she earned 33 credits for her Wine & Spirit Education Trust (WSET) Levels 1–4 certifications, which she applied toward her Wine Studies Certificate of Achievement and A.S. degree.",
-  "quote": "",
-  "src": "COBI My CPL Stories (cpl_stories), synced 2026-12-25",
-  "fullName": "Celeste L.",
-  "frame": {
-   "x": 51,
-   "y": 55,
-   "py": 55,
-   "z": 100,
-   "fit": false
-  },
-  "crops": {
-   "fact_card": {
-    "x": 0.0,
-    "y": 0.1042,
-    "w": 1.0,
-    "h": 0.75
-   },
-   "website_card": {
-    "x": 0.0,
-    "y": 0.4028,
-    "w": 1.0,
-    "h": 0.3333
-   }
-  },
-  "focus": {
-   "x": 0.51,
-   "y": 0.55
-  },
-  "logo": "logos/cabrillo-college.png"
  }
 ]
