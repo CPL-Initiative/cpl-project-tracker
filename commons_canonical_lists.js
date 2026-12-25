@@ -2175,7 +2175,7 @@
       "#ccol-round{margin:8px 0 14px;line-height:1.45;}#ccol-round p{margin:0 0 6px;}.ccol-round-of{margin:0 0 8px;padding-left:18px;}",
       ".ccol-round-read{display:flex;align-items:center;gap:10px;margin:0 0 6px;}.ccol-round-read>:first-child{flex:0 0 auto;}.ccol-round-read>:last-child{min-width:0;}",
       ".ccol .ccol-next[disabled]{background:var(--cmn-head-bg);border-color:var(--cmn-line);color:var(--cmn-muted);cursor:default;}",
-      "#ccol-round .ccol-next{height:auto;text-align:left;}.ccol-round-form{margin:8px 0 0;}.ccol-round-form .ccol-ai-pick{display:block;margin:0 0 8px;}.ccol-round-form .ccol-find{box-sizing:border-box;width:100%;max-width:none;}",
+      "#ccol-round .ccol-next{height:auto;text-align:left;}.ccol-lookup{align-items:center;margin:0 0 8px;}.ccol-lookup .ccol-find{flex:1 1 9ch;min-width:9ch;max-width:16ch;}.ccol-round-form{margin:8px 0 0;}.ccol-round-form .ccol-ai-pick{display:block;margin:0 0 8px;}.ccol-round-form .ccol-find{box-sizing:border-box;width:100%;max-width:none;}",
       ".ccol-card{border:1px solid var(--cmn-line);border-radius:8px;padding:8px 10px;margin:0 0 8px;}",
       /* AI Assist leads each Curate card as a filled Chancellor's Office blue button (Sam, 2026-12-22: he could not
          find the underlined word at the card's foot). White on --seal-blue is 12.9:1; the border takes
@@ -3072,8 +3072,8 @@
     st.found = st.sought; roundAgain(got);
   }
   function findForm(st) {
-    var box = el("input", { type: "text", id: "ccol-find", value: st.sought || "", autocomplete: "off" }), go = el("button", { type: "submit", class: "ccol-word", text: "Find" });
-    var f = el("form", { class: "ccol-ai-acts ccol-find" }, [el("label", { for: "ccol-find", text: st.K.find }), box, go,
+    var box = el("input", { type: "text", class: "ccol-find", id: "ccol-find", value: st.sought || "", autocomplete: "off" }), go = el("button", { type: "submit", class: "ccol-word", text: "Find" });
+    var f = el("form", { class: "ccol-ai-acts ccol-lookup" }, [el("label", { for: "ccol-find", text: st.K.find }), box, go,
       st.found ? wordBtn("Back to the list", function () { state.round = null; repaint("#ccol-round"); }, { id: "ccol-find-back" }) : null]);
     f.addEventListener("submit", function (ev) { ev.preventDefault(); if (!st.busy) roundFind(st, box.value); });
     return f;
