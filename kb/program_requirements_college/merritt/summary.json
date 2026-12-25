@@ -2,22 +2,22 @@
  "college": "Merritt College",
  "programs": 83,
  "with_closed_list": 81,
- "found": 81,
- "extracted": 81,
+ "found": 82,
+ "extracted": 82,
  "errors": 0,
  "passed_machine_checks": 72,
  "failed": {
-  "coverage": 0,
+  "coverage": 1,
   "invented": 0,
   "arithmetic": 9,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.47,
- "cost_usd_filed": 6.12,
- "cost_per_program": 0.0756,
- "extract_calls": 3,
+ "cost_usd_run": 0.08,
+ "cost_usd_filed": 6.2,
+ "cost_per_program": 0.0757,
+ "extract_calls": 1,
  "extract_failed": [],
  "not_found": [],
- "run": "46373479335"
+ "run": "51748244745"
 }

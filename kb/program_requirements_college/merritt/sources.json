@@ -1472,12 +1472,50 @@
   "title": "Psychology",
   "award": "A.A- T Degree",
   "shape": "adt",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/49120/49147/49614",
+   "title": "Psychology - AA-T Degree",
+   "h1": "Psychology - AA-T Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 8812,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "basis": "pin",
+   "page": {
+    "url": "https://mc.curriqunet.com/catalog/iq/48441/49120/49147/49614",
+    "title": "Psychology - AA-T Degree",
+    "h1": "Psychology - AA-T Degree",
+    "awards": [
+     "adt"
+    ],
+    "award": "pinned",
+    "title_share": null,
+    "heading_share": null
+   },
+   "pin": {
+    "url": "https://mc.curriqunet.com/catalog/iq/48441/49120/49147/49614",
+    "taken": true,
+    "evidence": "Psychology A.A- T Degree 33054: a candidate page from Sam's item 1 sort (item1-2026-12-02, confidence 90; curriqunet index entry \"Psychology - AA-T Degree\" (award kinds AA,ADT), title similarity 1.0).",
+    "round": "item1-2026-12-02"
+   },
+   "lookup_said": {
+    "result": "not_matched",
+    "why": "two pages name it: https://mc.curriqunet.com/catalog/iq/48441/48770/psychologyaat, https://mc.curriqunet.com/catalog/iq/48441/49120/49147/49614",
+    "self_test_score": 0,
+    "below_floor": "the matcher found 2 of 78 closed-list programs on their own page, 0 on another program's and 74 off their own page (the old floor: 80% of at least 10, none false)"
+   }
+  }
  },
  {
   "control_number": "33081",
