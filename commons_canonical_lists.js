@@ -2140,7 +2140,7 @@
       ".ccol-curate{font:inherit;font-size:13px;font-weight:600;padding:7px 16px;margin-left:6px;border-radius:6px;cursor:pointer;border:1px solid var(--seal-blue);background:var(--seal-blue);color:var(--on-seal-blue);min-height:32px;}",
       ".ccol-note{font-size:12px;color:var(--cmn-muted);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0 0 6px;}",
       ".ccol-split{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:0;}",
-      ".ccol-scroller{flex:1 1 0%;min-width:320px;border:1px solid var(--cmn-line);border-radius:6px;overflow:auto;max-height:75vh;}",
+      ".ccol-scroller{flex:1 1 0%;min-width:min(320px,calc(100% - 254px));border:1px solid var(--cmn-line);border-radius:6px;overflow:auto;max-height:75vh;}",
       ".ccol-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;line-height:1.35;}",
       ".ccol-table th{position:sticky;top:0;z-index:1;background:var(--cmn-head-bg);color:var(--cmn-heading);text-align:center;font-weight:700;padding:6px 8px;border-bottom:1px solid var(--cmn-line);}",
       ".ccol-table th button{font-weight:700;}",
@@ -2156,7 +2156,9 @@
       ".ccol-grip{position:absolute;top:-4px;right:-8px;width:16px;height:calc(100% + 8px);cursor:col-resize;touch-action:none;border-right:1px solid var(--cmn-line);}",
       ".ccol-sidegrip{flex:0 0 14px;align-self:stretch;cursor:col-resize;touch-action:none;display:flex;align-items:center;justify-content:center;}",
       ".ccol-sidegrip i{width:2px;height:48px;border-radius:2px;background:var(--cmn-line);display:block;}",
-      ".ccol-side{position:sticky;top:8px;border:1px solid var(--cmn-line);border-radius:10px;overflow:hidden;max-height:calc(100vh - 16px);display:flex;flex-direction:column;background:var(--cmn-surface);}",
+      /* In a small window the panel gives way first, down to 240px, so the list and the panel always fit side by side (grip 14px). */
+      ".ccol-frame>.ccol-main{min-width:min(360px,calc(100% - 254px));}",
+      ".ccol-side{min-width:240px;position:sticky;top:8px;border:1px solid var(--cmn-line);border-radius:10px;overflow:hidden;max-height:calc(100vh - 16px);display:flex;flex-direction:column;background:var(--cmn-surface);}",
       ".ccol-side-h{padding:8px 12px;border-bottom:1px solid var(--cmn-line);background:var(--cmn-head-bg);font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:15px;color:var(--seal-blue-text);}",
       ".ccol-side-b{padding:12px 16px 16px;overflow:auto;font-size:13px;}",
       ".ccol-dt{font-size:11px;font-weight:600;color:var(--cmn-muted);margin:0 0 2px;}",
@@ -2241,7 +2243,7 @@
       ".ccol-side-h{background:none;font-size:18px;padding:12px 16px 8px;border:0;}",
       "@media (max-width:900px){.ccol{padding:0 14px 24px;}.ccol-head{margin:0 -14px;padding:22px 16px 86px;}.ccol .ccol-head h2{font-size:32px;}.ccol-lc{padding:10px 2px;}.ccol-prog{font-size:12px;white-space:normal;height:auto;min-height:38px;padding-right:22px;line-height:16px;}.ccol-prog i{margin-right:-22px;}.ccol-open{top:37px;}}",
       "@media (prefers-reduced-motion:reduce){.ccol-open::before{transition:none;}}",
-      "@media (max-width:900px){.ccol-frame{flex-direction:column-reverse;align-items:stretch;}.ccol-frame>.ccol-sidegrip{display:none;}.ccol-frame>.ccol-side{margin:0 0 12px;}.ccol-main{flex:none;}.ccol-split{flex-wrap:wrap;}.ccol-side{position:static;flex:1 1 100% !important;width:100% !important;max-width:none;}.ccol-scroller{min-width:0;flex:1 1 100%;}}",
+      "@media (max-width:900px){.ccol-frame{flex-direction:column-reverse;align-items:stretch;}.ccol-frame>.ccol-sidegrip{display:none;}.ccol-frame>.ccol-side{margin:0 0 12px;}.ccol-frame>.ccol-main{flex:none;min-width:0;}.ccol-split{flex-wrap:wrap;}.ccol-side{min-width:0;position:static;flex:1 1 100% !important;width:100% !important;max-width:none;}.ccol-scroller{min-width:0;flex:1 1 100%;}}",
       /* The menu button is fixed over the top left at this width (index.html .cpl-hamburger), so the title starts beside it. */
       "@media (max-width:900px){.ccol-side-h.ccol-desk-top{padding-left:48px;}}",
       "@media (prefers-reduced-motion:reduce){.ccol-side,.ccol-scroller{scroll-behavior:auto;}}"
@@ -3377,7 +3379,7 @@
   function deskPanel() {
     var ai = state.desk === "assist", aside = el("aside", { class: "ccol-side", id: "ccol-desk", "aria-labelledby": "ccol-desk-h" });
     aside.style.width = state.widths.side + "px";
-    aside.style.flex = "0 0 " + state.widths.side + "px";
+    aside.style.flex = "0 1 " + state.widths.side + "px";
     aside.appendChild(el("div", { class: "ccol-side-h ccol-desk-top" }, [el("h3", { id: "ccol-desk-h", tabindex: "-1", text: deskTitle() }), wordBtn("Close", closeDesk, { id: "ccol-desk-close" })]));
     aside.appendChild(el("div", { class: "ccol-side-b" }, [ai ? assistDesk() : arrangeDesk()]));
     aside.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); closeDesk(); } });
@@ -3403,7 +3405,7 @@
       if (!sideDrag) return;
       state.widths.side = clampSide(sideDrag.w - (e.clientX - sideDrag.x));
       var aside = state.host.querySelector(".ccol-side");
-      if (aside) { aside.style.width = state.widths.side + "px"; aside.style.flex = "0 0 " + state.widths.side + "px"; }
+      if (aside) { aside.style.width = state.widths.side + "px"; aside.style.flex = "0 1 " + state.widths.side + "px"; }
     });
     sideGrip.addEventListener("pointerup", function () { sideDrag = null; });
     sideGrip.addEventListener("keydown", function (e) {
@@ -4337,7 +4339,7 @@
   function sidebar(tab, meta, shown, queue) {
     var aside = el("aside", { class: "ccol-side", "aria-label": state.curateOpen ? "Curate" : "Details" });
     aside.style.width = state.widths.side + "px";
-    aside.style.flex = "0 0 " + state.widths.side + "px";
+    aside.style.flex = "0 1 " + state.widths.side + "px";
     if (state.curateOpen && !meta.readOnly) {
       var head = el("div", { class: "ccol-side-h" });
       head.appendChild(document.createTextNode("Curate · " + meta.label + " (" + queue.length + " left)"));
