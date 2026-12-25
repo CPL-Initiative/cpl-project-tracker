@@ -24,6 +24,7 @@ const SRC = ["team_phrase.js", "commons_jobs.js", "commons_canonical_lists.js"].
 const INTEG = JSON.parse(fs.readFileSync("kb/status/cdc_integrations.json", "utf8"));
 const REAL = JSON.parse(fs.readFileSync("kb/status/priority_items.json", "utf8"));
 const KEY = "cplCommons.listsLayout.v1";
+const BOTS = JSON.parse(fs.readFileSync("kb/reference/cobi_area_bots.json", "utf8")), botOf = (area) => BOTS.bots.find((b) => b.area === area).id;
 
 const line = (metric, n, of) => ({ label: metric, metric: metric, n: n, of: of == null ? null : of });
 const job = (id, card, pillar, list, extra) => Object.assign({ id: id, name: "Job " + id, card: card, pillar: pillar, list: list, metric: "5 things", n: 5, to: "#there/" + id,
@@ -44,6 +45,7 @@ function mount(store, prio, reg, more) {
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
   const files = { "kb/status/priority_items.json": prio, "kb/status/cdc_integrations.json": INTEG, "kb/status/canonical_lists_registry.json": reg || {},
     "kb/discipline_canonical_subj4.json": { disciplines: { Biology: { canonical_subj4: "BIOL" }, Chemistry: { canonical_subj4: "CHEM" } } } };
+  files["kb/reference/cobi_area_bots.json"] = BOTS;
   Object.assign(files, more || {});
   w.fetch = (url) => {
     const p = String(url).replace(/^https?:\/\/[^/]+/, "").replace(/^\//, "").split("?")[0], j = files[p];
@@ -68,6 +70,22 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   "unified_courses_index.js": "window.UC=" + JSON.stringify([["BIOL M1001", "Cell Biology", "BIOL", "Course"], ["BIOL M1002", "Genetics", "BIOL", "Course"], ["CHEM M1001", "Chemistry", "CHEM", "Course"]]) + ";" };
 
 (async function () {
+  {
+  /* (O) Sam, 2026-12-25: "include a buttons to open the correct bot so I can paste prompt and work". */
+  const o = mount({}, JOBFIX, null, JOBFILES), copied = [];
+  Object.defineProperty(o.w.navigator, "clipboard", { value: { writeText: (t) => { copied.push(t); return Promise.resolve(); } }, configurable: true });
+  await o.go("subjects"); o.click("#ccol-ai-open");
+  const b = () => o.$("#ccol-ai-listbot");
+  check("(O) ⭐ a list's prompt has its owner's bot beside it, from the registry", txt(b()) === "Open Subjects bot" && b().getAttribute("href") === "grokbot://app/v1/agent?id=" + botOf("Subjects") && !!o.$("#ccol-ai-copy"), b() && b().outerHTML);
+  b().click(); await settle();
+  check("(O) ⭐ one press copies the prompt and says where to paste it", copied.length === 1 && /canonical lists, Subjects:/.test(copied[0]) && /Copied\. Paste it in the Subjects bot\./.test(txt(o.$("#ccol-ai"))) && o.d.activeElement.id === "ccol-ai-listbot", copied.length + " " + txt(o.$("#ccol-ai")).slice(-160));
+  const areas = { courses: "Courses", programs: "Programs", exhibits: "Exhibits", crs: "Common CRs", credentials: "Credentials", connections: "Connect" };
+  check("(O) ⭐ every list opens the bot that owns it", Object.keys(areas).every((k) => { o.pick("#ccol-ai-scope", k); return b() && b().getAttribute("data-bot") === areas[k] && b().getAttribute("href").indexOf(botOf(areas[k])) > 0; }), Object.keys(areas).map((k) => { o.pick("#ccol-ai-scope", k); return k + ":" + (b() ? b().getAttribute("data-bot") : "none"); }).join());
+  o.pick("#ccol-ai-scope", "");
+  check("(O) every list at once has no one owner, so no bot button", !b());
+  await o.go("courses/job/hunts"); await o.go("course_slos/job/hunts"); o.click('[data-prompt="hunts"]'); o.click("#ccol-ai-bot"); await settle();
+  check("(O) ⭐ a job's bot button copies the job's own prompt too", copied.length === 2 && /^Courses bot/.test(copied[1]) && /Copied\. Paste it in the Courses bot\./.test(txt(o.$("#ccol-ai"))), txt(o.$("#ccol-ai")).slice(-120));
+  }
   {
   const j = mount({}, JOBFIX, null, JOBFILES), at = () => j.w.location.hash; await j.go("courses");
   j.click("#ccol-ai-open");
