@@ -50,8 +50,14 @@ run "Commons data left to main" "commons_data_left_to_main"
 # here in the background and their lines print last, in this order. Every one is a --check: it writes nothing.
 st=$(mktemp -d); trap 'rm -rf "$st"' EXIT
 slabels=()
+skinds=(); snotes=()
 srun() {
-  local i=${#slabels[@]}; slabels+=("$1")
+  local i=${#slabels[@]}; slabels+=("$1"); skinds+=(check); snotes+=("")
+  ( eval "$2" >"$st/$i.out" 2>&1; echo $? >"$st/$i.rc" ) &
+}
+# A report line (never a failure, see report() above) run in the background the same way; its notice prints last.
+sreport() {
+  local i=${#slabels[@]}; slabels+=("$1"); skinds+=(report); snotes+=("$3")
   ( eval "$2" >"$st/$i.out" 2>&1; echo $? >"$st/$i.rc" ) &
 }
 # The subject family, in the daily run's order (scripts/daily_build.sh): each reads the one before it.
@@ -76,6 +82,13 @@ srun "status: program_certs/"                     "python3 kb/_build_program_cer
 # The session side of each Progress view, written at checkpoints: course.json, cr.json, exhibit.json,
 # subjects.json and program-requirements.json. Hand-kept, so the check is their shape, never their bytes.
 srun "status: five checkpoint-written files"      "q() { python3 scripts/queue_status.py --check --project \$1; }; q course && q cr && q exhibit && q subjects && q program-requirements"
+# The two readiness counts are report lines (main rebuilds them after each merge), and each takes about 2 minutes,
+# so they run here in the background too instead of one after the other in the foreground. Both are --check and
+# write nothing; they read committed inputs only, and no step between here and their old place writes one.
+sreport "status: mid_readiness.json"  "python3 kb/_mid_readiness.py --check" \
+  "behind this tree (notice only: the main job rebuilds it after each merge; a wave PR need not commit it)"
+sreport "status: mapped_remint_readiness.json"  "python3 kb/_mid_mapped_readiness.py --check" \
+  "behind this tree (notice only: the compare job and the main job build it; a PR need not commit it)"
 run "docs index + catalogs"   "python3 kb/_build_docs_index.py --check"
 # The dependency map is a report line, never a failure (Sam, 2026-11-18: "No dependency-map rebuild inside PRs.
 # kb/dependency_map.json and docs/reference/dependency_map.md are rebuilt by one job on main after each merge.").
@@ -92,14 +105,8 @@ report "status: commons_data.json"   "python3 kb/_build_commons_data_status.py -
 # after each merge. A PR leaves the file as main has it; the guard at the top fails one that does not.
 report "status: collect_hunts.json"   "python3 kb/_collect_hunts.py --check" \
   "behind this tree (notice only: the main job rebuilds it after each merge; do not commit it)"
-# The M-ID readiness count is main's to build too (COBIx relay, 2026-12-05): it counts the course outcome reads, so every
-# COR wave PR that adds reads would otherwise have to commit it. commons-data-main.yml rebuilds it after each merge.
-report "status: mid_readiness.json"  "python3 kb/_mid_readiness.py --check" \
-  "behind this tree (notice only: the main job rebuilds it after each merge; a wave PR need not commit it)"
-# Ready to remint as mapped (#4414) is main's to build the same way: the compare job writes it with the report, and
-# commons-data-main.yml rebuilds it after each merge. It reads every committed outline read, so it takes about 2 minutes.
-report "status: mapped_remint_readiness.json"  "python3 kb/_mid_mapped_readiness.py --check" \
-  "behind this tree (notice only: the compare job and the main job build it; a PR need not commit it)"
+# The M-ID readiness count (COBIx relay, 2026-12-05) and Ready to remint as mapped (#4414) are main's to build too;
+# their report lines start in the background group above.
 run "exhibit title spacing"     "python3 kb/_exhibit_title_spacing.py --check"
 run "re-mint blast radius"    "python3 kb/_build_remint_blast_radius.py --check"
 # A new map in kb/alias_chain.py ALIAS_MAPS moves the alias era, and kb/_flags.py then sets aside these four as stamped
@@ -184,7 +191,9 @@ fi
 wait
 for i in "${!slabels[@]}"; do
   printf '%-46s ' "${slabels[$i]}"
-  if [ "$(cat "$st/$i.rc" 2>/dev/null)" = 0 ]; then echo "ok"; else echo "STALE"; tail -4 "$st/$i.out" | sed 's/^/    /'; fail=1; fi
+  if [ "$(cat "$st/$i.rc" 2>/dev/null)" = 0 ]; then echo "ok"
+  elif [ "${skinds[$i]}" = report ]; then echo "${snotes[$i]}"
+  else echo "STALE"; tail -4 "$st/$i.out" | sed 's/^/    /'; fail=1; fi
 done
 echo
 if [ "$fail" -ne 0 ]; then
