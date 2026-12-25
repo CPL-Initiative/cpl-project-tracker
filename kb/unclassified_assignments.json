@@ -1,8 +1,8 @@
 {
   "_about": "CER unclassified-triage assignments synced from Supabase kb_curation (_UNCLASSIFIED::<raw_title> namespace). Each entry assigns a raw MAP exhibit title a unified credential title (+ optional issuer). RECORDED here for durability/review; the fold into kb/unified_titles.json + kb/credentials.json is PR-3 (dry-run-first, since it mutates the curated credential KB).",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-24T06:22:15Z",
-  "count": 3551,
+  "_synced_at": "2026-12-25T06:20:47Z",
+  "count": 3572,
   "assignments": {
     "1st Receiver Ops & Decon": {
       "issuing_agency": "",
@@ -251,6 +251,12 @@
       "reviewed_by": "exhibits-another-look-s862@bot",
       "reviewed_at": "2026-12-22T17:06:23.167029+00:00",
       "unified_title": "Advanced Agricultural Welding"
+    },
+    "AGM 214\tEquipment Service and Safety - Industry Certification": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "unified_title": "Equipment Service and Safety"
     },
     "AGM 241\tDiesel Engine Principles - Industry Certification": {
       "issuing_agency": "California Community Colleges",
@@ -5648,6 +5654,11 @@
       "reviewed_at": "2026-07-07T20:44:35.233348+00:00",
       "unified_title": "Small Business Ownership and Management"
     },
+    "Baldy View ROP Emergency Medical Technician Certification": {
+      "unified_title": "Emergency Medical Technician",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
     "Basic Automotive Air Conditioning Systems": {
       "unified_title": "Heating and Air Conditioning (ASE A7 standards)",
       "reviewed_by": "cer-s638@bot",
@@ -8851,23 +8862,23 @@
     "Credit By Exam San Diego City College": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "slee@cccco.edu",
-      "reviewed_at": "2026-11-09T12:01:59.127+00:00",
-      "unified_title": "Basic Refrigeration & AC Lab",
-      "supersedes": "Credit by Exam"
+      "reviewed_at": "2026-12-25T01:08:00+00:00",
+      "unified_title": "Generic Credit by Exam: San Diego City College",
+      "supersedes": "Basic Refrigeration and AC Lab"
     },
     "Credit By Exam at Mesa": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "slee@cccco.edu",
-      "reviewed_at": "2026-11-09T12:01:48.824+00:00",
-      "unified_title": "Basic Computer Keyboarding",
-      "supersedes": "Credit by Exam"
+      "reviewed_at": "2026-12-25T01:08:00+00:00",
+      "unified_title": "Generic Credit by Exam: San Diego Mesa College",
+      "supersedes": "Basic Computer Keyboarding"
     },
     "Credit By Exam at Saddleback College": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "slee@cccco.edu",
-      "reviewed_at": "2026-11-09T12:01:55.704+00:00",
-      "unified_title": "Plant Propagation",
-      "supersedes": "Credit by Exam"
+      "reviewed_at": "2026-12-25T01:27:00+00:00",
+      "unified_title": "Generic Credit by Exam: Saddleback College",
+      "supersedes": "Plant Propagation"
     },
     "Credit By Exam- CFPL ABT 130 Intro to Food Safety": {
       "issuing_agency": "California Community Colleges",
@@ -11482,6 +11493,18 @@
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "Programmable Logic Controllers Advanced"
     },
+    "ELTEC 212\tDigital Principles and Circuits - Industry Certification": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "unified_title": "Digital Principles and Circuits"
+    },
+    "ELTEC 320\tElectrical Safety - Industry Certification": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "unified_title": "Electrical Safety"
+    },
     "EMT Card/Certification - EMT 405 EMT Preparation and EMT 11 Emergency Medical Technician": {
       "issuing_agency": "California Emergency Medical Services Authority (EMSA)",
       "reviewed_by": "slee@cccco.edu",
@@ -12433,11 +12456,23 @@
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-06-02T18:32:36.011415+00:00"
     },
+    "FTECH 303\tFire Protection Systems - Industry Certification": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "unified_title": "Fire Protection Systems"
+    },
     "FTECH 304\tBuilding Construction for Fire Protection - Industry Certification": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "exhibits-ftech-304-s867@bot",
       "reviewed_at": "2026-12-23T20:16:52.518393+00:00",
       "unified_title": "Building Construction for Fire Protection"
+    },
+    "FTECH 305\tFire Behavior and Combustion - Industry Certification": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "unified_title": "Fire Behavior and Combustion"
     },
     "FTECH 323X Fire Service In-Service Training/Command & Control - Internship/Apprenticeship": {
       "unified_title": "Fire Service In-Service Training: Command and Control",
@@ -12595,6 +12630,16 @@
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-07-09T23:38:18.024602+00:00",
       "unified_title": "Fire Officer 2C: Initial Incident Command"
+    },
+    "Fire Officer 3": {
+      "unified_title": "Fire Officer 3",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    "Fire Officer 4 - Formerly Executive Chief Officer": {
+      "unified_title": "Fire Officer 4",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
     },
     "Fire Officer II Certification (ProBoard)": {
       "issuing_agency": "Pro Board (National Board on Fire Service Professional Qualifications)",
@@ -13216,6 +13261,12 @@
       "reviewed_by": "cer-procedure-high-school-rop@bot",
       "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
       "unified_title": "GDS045 : Web Design and Development 1"
+    },
+    "HUMSR-147\tField Studies & Seminar I - Industry Certificate": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "unified_title": "Field Studies and Seminar 1"
     },
     "HVAC 50: Principles of HVAC": {
       "issuing_agency": "California Community Colleges",
@@ -15067,6 +15118,11 @@
       "reviewed_at": "2026-07-08T00:08:51.124454+00:00",
       "unified_title": "Incident Commander HAZMAT"
     },
+    "Incident Commander- Cal OES": {
+      "unified_title": "Incident Commander- Cal OES",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
     "Industry Credentials for Introduction to Computers": {
       "issuing_agency": "CompTIA",
       "reviewed_by": "map@rccd.edu",
@@ -15302,6 +15358,11 @@
       "reviewed_by": "slee@cccco.edu",
       "reviewed_at": "2026-11-19T17:52:59.399092+00:00",
       "unified_title": "Cybersecurity: Ethical Hacking"
+    },
+    "Industry Training Evidence for CNT 8001": {
+      "unified_title": "Computer Networking Training Portfolio",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
     },
     "Industry Training Evidence for CNT 8002": {
       "issuing_agency": "",
@@ -18866,6 +18927,11 @@
       "reviewed_at": "2026-07-08T00:04:30.353939+00:00",
       "unified_title": "Pipe and Tube Welding"
     },
+    "Plan Examiner": {
+      "unified_title": "Plans Examiner",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
     "Plumbers Pipefitters Apprenticeship Level 1": {
       "issuing_agency": "United Association (UA)",
       "reviewed_by": "slee@cccco.edu",
@@ -19300,6 +19366,11 @@
       "unified_title": "Life Drawing 2",
       "supersedes": "Life Drawing II"
     },
+    "Portfolio - Materials Of Construction": {
+      "unified_title": "Materials of Construction Portfolio",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
     "Portfolio - Metal Sculpture I": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -19311,6 +19382,11 @@
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
       "unified_title": "Metal Sculpture 2"
+    },
+    "Portfolio - O.S.H.A. Based Safety Standards: Construction & Industry": {
+      "unified_title": "OSHA-Based Safety Standards: Construction and Industry Portfolio",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
     },
     "Portfolio - Painting I (ART 227)": {
       "issuing_agency": "California Community Colleges",
@@ -19878,6 +19954,11 @@
       "reviewed_at": "2026-10-31T17:04:08.330704+00:00",
       "unified_title": "Introduction to Geographic Information Systems and Laboratory"
     },
+    "Portfolio: Fire Fighter": {
+      "unified_title": "Wildland Fire Control",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
     "Portfolio: History Of Architecture I": {
       "unified_title": "History of Architecture 1",
       "reviewed_by": "map@rccd.edu",
@@ -20095,6 +20176,30 @@
       "reviewed_by": "slee@cccco.edu",
       "reviewed_at": "2026-10-31T15:28:17.045393+00:00",
       "unified_title": "Public Safety Personnel First Aid"
+    },
+    "REAL ES004-Real Estate Office Administration- Credit by Exam": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00",
+      "unified_title": "Real Estate Office Administration"
+    },
+    "REAL ES012-Escrow Practices - Credit by Exam": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00",
+      "unified_title": "Escrow Practices"
+    },
+    "REAL ES013-Escrow Case Problems- Credit By Exam": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00",
+      "unified_title": "Escrow Case Problems"
+    },
+    "REAL ES018-Real Estate Investments I - Credit By Exam": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00",
+      "unified_title": "Real Estate Investments 1"
     },
     "REALES 1, Real Estate Principles": {
       "unified_title": "Real Estate Principles",
@@ -21128,6 +21233,11 @@
       "reviewed_at": "2026-10-31T17:05:52.638641+00:00",
       "unified_title": "Virtual Lab School — Child Development"
     },
+    "Visual Media Design Skills": {
+      "unified_title": "Visual Media Design Skills Portfolio",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
     "Visual Merchandising - Credit by Exam (FASH 28 )": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -21202,6 +21312,11 @@
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "Welding Design and Fabrication"
+    },
+    "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700": {
+      "unified_title": "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
     },
     "Wildland Fire Chainsaw Operations - Certification NWCG S-212": {
       "issuing_agency": "National Wildfire Coordinating Group (NWCG)",

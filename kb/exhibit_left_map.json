@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "built_from": {
-  "audit": "2026-12-24T06:31:12+00:00",
-  "unified_titles": 6277
+  "audit": "2026-12-25T06:29:26+00:00",
+  "unified_titles": 6292
  },
  "rule": {
   "graded": [
@@ -3479,7 +3479,7 @@
     "course-credit listing"
    ],
    "twin": {
-    "title": "CA EMT Credit by Exam 2",
+    "title": "Baldy View ROP Emergency Medical Technician Certification",
     "how": "already under the same title"
    },
    "reviewed": false,
@@ -3550,7 +3550,7 @@
     "course-credit listing"
    ],
    "twin": {
-    "title": "CA EMT Credit by Exam 2",
+    "title": "Baldy View ROP Emergency Medical Technician Certification",
     "how": "already under the same title"
    },
    "reviewed": false,
@@ -3595,7 +3595,7 @@
     "course-credit listing"
    ],
    "twin": {
-    "title": "CA EMT Credit by Exam 2",
+    "title": "Baldy View ROP Emergency Medical Technician Certification",
     "how": "already under the same title"
    },
    "reviewed": false,
@@ -6417,10 +6417,6 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Basic Refrigeration and AC Lab": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
   "Basic Refrigeration and Air Conditioning Laboratory": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -7977,6 +7973,10 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Computer Networking Training Portfolio": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Computer Simulation and Troubleshooting": {
    "type": "CPL type not recorded",
    "group": ""
@@ -8786,12 +8786,8 @@
    "group": "graded"
   },
   "Digital Principles and Circuits": {
-   "type": "Credit By Exam and Portfolio Review (mixed)",
-   "group": "graded"
-  },
-  "Digital Principles and Circuits (Industry Certification)": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "Digital Storytelling": {
    "type": "Portfolio Review",
@@ -9102,12 +9098,8 @@
    "group": "graded"
   },
   "Electrical Safety": {
-   "type": "Credit By Exam and Portfolio Review (mixed)",
-   "group": "graded"
-  },
-  "Electrical Safety (Industry Certification)": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "Electrical Training Program: COMET": {
    "type": "CPL type not recorded",
@@ -9502,14 +9494,18 @@
    "group": ""
   },
   "Equipment Service and Safety": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "Equipment Service and Safety (Industry Certification)": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "Credit By Exam and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "Equipment of Buildings": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Escrow Case Problems": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Escrow Practices": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -9713,7 +9709,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Field Studies and Seminar 1 (Industry Certification)": {
+  "Field Studies and Seminar 1": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -9788,10 +9784,6 @@
   "Fire Behavior and Combustion": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
-  },
-  "Fire Behavior and Combustion (Industry Certification)": {
-   "type": "Industry Certification",
-   "group": "cert"
   },
   "Fire CDF Academy": {
    "type": "CPL type not recorded",
@@ -9929,6 +9921,14 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Fire Officer 3": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Fire Officer 4": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Fire Officer Journeyperson Certificate": {
    "type": "Industry Certification",
    "group": "cert"
@@ -9986,12 +9986,8 @@
    "group": "mixed"
   },
   "Fire Protection Systems": {
-   "type": "Credit By Exam and Portfolio Review (mixed)",
-   "group": "graded"
-  },
-  "Fire Protection Systems (Industry Certification)": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "Fire Science": {
    "type": "Credit By Exam and Industry Certification (mixed)",
@@ -10579,6 +10575,18 @@
   },
   "General Psychology": {
    "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "Generic Credit by Exam: Saddleback College": {
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Generic Credit by Exam: San Diego City College": {
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Generic Credit by Exam: San Diego Mesa College": {
+   "type": "Credit By Exam",
    "group": "graded"
   },
   "Generic Credit by Exam: San Diego Miramar College": {
@@ -11298,6 +11306,10 @@
    "group": ""
   },
   "Incident Commander HAZMAT": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Incident Commander- Cal OES": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -13229,6 +13241,10 @@
    "type": "Industry Certification",
    "group": "cert"
   },
+  "Materials of Construction Portfolio": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Maternal and Child Health Nursing": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -14201,6 +14217,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "OSHA-Based Safety Standards: Construction and Industry Portfolio": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Observation and Assessment in Early Childhood": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -14697,9 +14717,9 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Plant Propagation": {
-   "type": "Credit By Exam",
-   "group": "graded"
+  "Plans Examiner": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Plastic Laminates": {
    "type": "Portfolio Review",
@@ -15264,6 +15284,14 @@
   "Real Estate Finance": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
+  },
+  "Real Estate Investments 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Real Estate Office Administration": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Real Estate Practice": {
    "type": "Credit By Exam and Industry Certification (mixed)",
@@ -16969,6 +16997,10 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Visual Media Design Skills Portfolio": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Visual Merchandising": {
    "type": "CPL type not recorded",
    "group": ""
@@ -17356,6 +17388,10 @@
   "Wheel Alignment, Chassis Dynamics, ADAS": {
    "type": "Credit By Exam",
    "group": "graded"
+  },
+  "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Wildland Fire Chainsaws (S-212)": {
    "type": "Industry Certification",

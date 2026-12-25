@@ -5,13 +5,13 @@ The 46 local subjects behind the stray M-ID codes whose common subject scores un
 | Confidence | College | Local subject | Title | Courses | Sample course titles | Suggested |
 |---|---|---|---|---|---|---|
 | 76 | Mt. San Antonio College | AIRT | Air Traffic Control | 1 | Enroute Radar Laboratory | AVIA Aviation |
-| 74 | Santa Monica College | IXD | Interaction Design | 1 | Product Design | ARTS Art |
-| 66 | San Joaquin Delta College | DMEDIA | Digital Media | 1 | Fundamentals of Audio Production | FTVE Film and Media Studies |
-| 65 | Cosumnes River College | ENGWR | English - Writing | 1 | Introduction to Technical and Professional Writing | ENGL English |
+| 72 | Santa Monica College | IXD | Interaction Design | 1 | Product Design | ARTS Art |
+| 70 | Cosumnes River College | ENGWR | English - Writing | 1 | Introduction to Technical and Professional Writing | ENGL English |
+| 65 | San Joaquin Delta College | DMEDIA | Digital Media | 1 | Fundamentals of Audio Production | FTVE Film and Media Studies |
 | 64 | Palomar College | GCIP | Graphic Communications - Imaging and Publishing | 1 | PAGE LAYOUT AND DESIGN I | ARTS Art |
 | 62 | Santa Ana College | INFO | Information Studies | 4 | AI Literacy; Library Research Fundamentals; Researching in the Digital Age | LIBR Library Science |
 | 62 | Santiago Canyon College | INFO | Information Studies | 5 | AI Literacy; Library Research Fundamentals; Researching in the Digital Age | LIBR Library Science |
-| 61 | Palomar College | GCMW | Graphic Communications - Multimedia and Web | 3 | MULTIMEDIA FOR SOCIAL NETWORKING; SEARCH ENGINE OPTIMIZATION (SEO) FOR WEB DESIGN; WEB PAG | ARTS Art |
+| 60 | Palomar College | GCMW | Graphic Communications - Multimedia and Web | 3 | MULTIMEDIA FOR SOCIAL NETWORKING; SEARCH ENGINE OPTIMIZATION (SEO) FOR WEB DESIGN; WEB PAG | ARTS Art |
 | 57 | Sierra College | SKDV | Skill Development | 1 | Information Literacy and Research Skills | LSKL Learning Assistance or Learning Skills |
 | 54 | Contra Costa College | LIBST | Library Studies | 1 | Finding Information on Line and in Print | LIBR Library Science |
 | 50 | Cerro Coso Community College | ARTC | (none) | 1 | Survey of Western Art from Renaissance to Contemporary Honors | ARTS Art |
@@ -31,7 +31,7 @@ The 46 local subjects behind the stray M-ID codes whose common subject scores un
 | 29 | Orange Coast College | ARLN | Airline and Travel Careers | 2 | Airline Service Excellence; Operations, Terminology & Safety | CULN Culinary Arts/Food Technology |
 | 20 | Grossmont College | TELE | (none) | 1 | FILM ADAPTATIONS OF LITERATURE | ENGL English |
 | 18 | Bakersfield College | OFFT | Office Technology | 1 | Product Design | VOCE Vocational |
-| 16 | College of the Sequoias | CINA | Cinema Arts | 2 | Film Appreciation-American; Film Appreciation-International | FTVE Film and Media Studies |
+| 17 | College of the Sequoias | CINA | Cinema Arts | 2 | Film Appreciation-American; Film Appreciation-International | FTVE Film and Media Studies |
 | 15 | American River College | TECCOM | (none) | 2 | Introduction to Technical/Professional Communication; Writing Technical Manuals | BUSI Business |
 | 12 | Saddleback College | TOUR | Travel and Tourism | 8 | ADVANCED AIRLINE COMPUTER TRAINING; AIRLINE COMPUTER TRAINING; WORLD DESTINATIONS-PACIFIC, | TRVL Travel Services |
 | 9 | Sacramento City College | SURVY | Surveying | 1 | Photogrammetry | BSOT Office Technologies |

@@ -4,7 +4,7 @@
 "_inputs":{
 "articulations":{
 "path":"kb/coci_articulations.json",
-"sha256":"5746e231fe57a3c31abb8e328e684d3f4c592aa688f483c3b3186021151c9cd9"
+"sha256":"40fab17364853cdd0e9802d9969211184afb82c40397312996ee2bedfecf39d3"
 },
 "cards":{
 "path":"kb/coci_minted_courses.json",
@@ -12,15 +12,15 @@
 },
 "credential_reference":{
 "path":"credential_reference_data.js",
-"sha256":"a7b599b25fef16d065c8cd3d729ec30a48a23d566b5af0b71dd4be05dd659ab3"
+"sha256":"38e6aa50b11511ed3bb3c37735783fbf776a0b75169ed7ddece0ea3a9610c13b"
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"c749272f2fcc4c23c71e551075495d7e81b7205715412270232d12c922a43383"
+"sha256":"2dfa1cec87687777faa97f2c527ca5741e584e498ce75a0e3176777b61df69f4"
 },
 "list_members":{
 "path":"unified_courses_members.js",
-"sha256":"395d2738ddbf1af2330f0e40d81f79b93cff4d3480524fc848cd0eaa754bf3d9"
+"sha256":"4376b54226406cf6deef56285678ccd831b7408009d433bd664b15c6e3055901"
 },
 "memberships":{
 "path":"kb/coci_minted_memberships.json",
@@ -34,39 +34,6 @@
 "_note":"Inactive: no college's course sits on this shared course any more, and no exhibit points to it. Kept for the record; nothing to do.",
 "_rule":"A card that is not merged is inactive when no college's course sits on it in the Courses List's file (merged cards' courses folded into their target) and no exhibit link in either store points to it.",
 "cards":{
-"AGAB M1001":{
-"former_courses":[
-[
-"College of the Siskiyous",
-"CCC000582627",
-[
-"AG-AB 128"
-]
-],
-[
-"Feather River College",
-"CCC000643195",
-[
-"AG-AB 128"
-]
-],
-[
-"Lassen College",
-"CCC000021216",
-[
-"AG-AB 128"
-]
-],
-[
-"Ventura College",
-"CCC000579296",
-[
-"AG-AB 128"
-]
-]
-],
-"never_had_a_course":false
-},
 "AGAB M1005":{
 "former_courses":[
 [
@@ -549,46 +516,6 @@
 ],
 "never_had_a_course":false
 },
-"AGAS M1139":{
-"former_courses":[
-[
-"Bakersfield College",
-"CCC000516643",
-[
-"AG-AB 128"
-]
-],
-[
-"Madera College",
-"CCC000615633",
-[
-"AG-AB 128"
-]
-],
-[
-"Merced College",
-"CCC000346826",
-[
-"AG-AB 128"
-]
-],
-[
-"Mt. San Antonio College",
-"CCC000417380",
-[
-"AG-AB 128"
-]
-],
-[
-"Mt. San Antonio College",
-"CCC000602091",
-[
-"AG-AB 128"
-]
-]
-],
-"never_had_a_course":false
-},
 "AGEH M10LM":{
 "former_courses":[
 [
@@ -731,21 +658,21 @@
 "Clovis Community College",
 "CCC000637815",
 [
-"AG-PS 128 L"
+"AG-PS 128 128 L"
 ]
 ],
 [
 "Cuyamaca College",
 "CCC000613269",
 [
-"AG-PS 128 L"
+"AG-PS 128 128 L"
 ]
 ],
 [
 "Fullerton College",
 "CCC000650923",
 [
-"AG-PS 128 L"
+"AG-PS 128 128 L"
 ]
 ],
 [
@@ -855,7 +782,7 @@
 "College of the Siskiyous",
 "CCC000358024",
 [
-"AG-PS 128 L"
+"AG-PS 128 128 L"
 ]
 ],
 [
@@ -2922,60 +2849,6 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
-"ARCH M1124":{
-"former_courses":[
-[
-"City College of San Francisco",
-"CCC000373987",
-[
-"ARTS 110"
-]
-],
-[
-"East Los Angeles College",
-"CCC000397160",
-[
-"ARTS 110"
-]
-],
-[
-"Los Angeles Harbor College",
-"CCC000209882",
-[
-"ARTS 110"
-]
-],
-[
-"Los Angeles Pierce College",
-"CCC000190415",
-[
-"ARTS 110"
-]
-],
-[
-"San Diego City College",
-"CCC000120572",
-[
-"ARTS 110"
-]
-],
-[
-"San Diego Mesa College",
-"CCC000261922",
-[
-"ARTS 110"
-]
-],
-[
-"San Diego Miramar College",
-"CCC000378654",
-[
-"ARTS 110"
-]
-]
-],
-"never_had_a_course":false
-},
 "ARCH M1125":{
 "former_courses":[
 [
@@ -4886,19 +4759,6 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
-"ARTS M10XK":{
-"former_courses":[
-[
-"College of Alameda",
-"CCC000530167",
-[
-"ARTH 140"
-]
-]
-],
-"never_had_a_course":false,
-"one_course_card":true
-},
 "ARTS M10YA":{
 "former_courses":[
 [
@@ -5760,67 +5620,6 @@
 [
 "San Jose City College",
 "CCC000445159",
-[
-"ARTS 210"
-]
-]
-],
-"never_had_a_course":false
-},
-"ARTS M1198":{
-"former_courses":[
-[
-"Citrus College",
-"CCC000617603",
-[
-"ARTS 210"
-]
-],
-[
-"City College of San Francisco",
-"CCC000345837",
-[
-"ARTS 210"
-]
-],
-[
-"Clovis Community College",
-"CCC000563410",
-[
-"ARTS 210"
-]
-],
-[
-"College of the Desert",
-"CCC000209754",
-[
-"ARTS 210"
-]
-],
-[
-"Cypress College",
-"CCC000608790",
-[
-"ARTS 210"
-]
-],
-[
-"Fresno City College",
-"CCC000029530",
-[
-"ARTS 210"
-]
-],
-[
-"Lake Tahoe Community College",
-"CCC000561151",
-[
-"ARTS 210"
-]
-],
-[
-"Pasadena City College",
-"CCC000384931",
 [
 "ARTS 210"
 ]
@@ -7171,25 +6970,6 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
-"ARTS M1308":{
-"former_courses":[
-[
-"Golden West College",
-"CCC000181555",
-[
-"ARTS 250"
-]
-],
-[
-"Mt. San Jacinto College",
-"CCC000649841",
-[
-"ARTS 250"
-]
-]
-],
-"never_had_a_course":false
-},
 "ARTS M1349":{
 "former_courses":[
 [
@@ -7359,144 +7139,6 @@
 "CCC000561657",
 [
 "ARTS 200"
-]
-]
-],
-"never_had_a_course":false
-},
-"ARTS M1357":{
-"former_courses":[
-[
-"American River College",
-"CCC000275689",
-[
-"ARTS 205"
-]
-],
-[
-"Bakersfield College",
-"CCC000277114",
-[
-"ARTS 205"
-]
-],
-[
-"Butte College",
-"CCC000044101",
-[
-"ARTS 205"
-]
-],
-[
-"Citrus College",
-"CCC000506968",
-[
-"ARTS 205"
-]
-],
-[
-"College of Marin",
-"CCC000369758",
-[
-"ARTS 205"
-]
-],
-[
-"Cosumnes River College",
-"CCC000245248",
-[
-"ARTS 200"
-]
-],
-[
-"Cuesta College",
-"CCC000543259",
-[
-"ARTS 205"
-]
-],
-[
-"Cuyamaca College",
-"CCC000282636",
-[
-"ARTS 205"
-]
-],
-[
-"Diablo Valley College",
-"CCC000269670",
-[
-"ARTS 205"
-]
-],
-[
-"Folsom Lake College",
-"CCC000073885",
-[
-"ARTS 205"
-]
-],
-[
-"Foothill College",
-"CCC000553492",
-[
-"ARTS 205"
-]
-],
-[
-"Grossmont College",
-"CCC000460455",
-[
-"ARTS 205"
-]
-],
-[
-"MiraCosta College",
-"CCC000550307",
-[
-"ARTS 205"
-]
-],
-[
-"Monterey Peninsula College",
-"CCC000293328",
-[
-"ARTS 205"
-]
-],
-[
-"Sacramento City College",
-"CCC000561290",
-[
-"ARTS 205"
-]
-],
-[
-"Santa Monica College",
-"CCC000410034",
-[
-"ARTS 205"
-]
-],
-[
-"Sierra College",
-"CCC000230387",
-[
-"ARTS 205"
-]
-],
-[
-"Contra Costa College",
-"CCC000593330",
-[
-"ARTS 205"
-]
-],
-[
-"Modesto Junior College",
-"CCC000535995",
-[
-"ARTS 205"
 ]
 ]
 ],
@@ -8775,273 +8417,6 @@
 ],
 "never_had_a_course":false
 },
-"ARTS M1421":{
-"former_courses":[
-[
-"Cabrillo College",
-"CCC000619916",
-[
-"ARTS 210"
-]
-],
-[
-"CaÃ±ada College",
-"CCC000090598",
-[
-"ARTS 210"
-]
-],
-[
-"College of Marin",
-"CCC000372642",
-[
-"ARTS 210"
-]
-],
-[
-"College of San Mateo",
-"CCC000639450",
-[
-"ARTS 210"
-]
-],
-[
-"Cuesta College",
-"CCC000566489",
-[
-"ARTS 210"
-]
-],
-[
-"Cuyamaca College",
-"CCC000334629",
-[
-"ARTS 210"
-]
-],
-[
-"Diablo Valley College",
-"CCC000574197",
-[
-"ARTS 210"
-]
-],
-[
-"Foothill College",
-"CCC000339068",
-[
-"ARTS 210"
-]
-],
-[
-"Monterey Peninsula College",
-"CCC000248363",
-[
-"ARTS 210"
-]
-],
-[
-"Saddleback College",
-"CCC000546293",
-[
-"ARTS 210"
-]
-],
-[
-"Skyline College",
-"CCC000562512",
-[
-"ARTS 210"
-]
-],
-[
-"Antelope Valley College",
-"CCC000654735",
-[
-"ARTS 210"
-]
-],
-[
-"Mission College",
-"CCC000180562",
-[
-"ARTS 210"
-]
-],
-[
-"Mission College",
-"CCC000305143",
-[
-"ARTS 210"
-]
-],
-[
-"Mission College",
-"CCC000658492",
-[
-"ARTS 210"
-]
-],
-[
-"Mission College",
-"CCC000658494",
-[
-"ARTS 210"
-]
-],
-[
-"North Orange Continuing Education",
-"CCC000399562",
-[
-"ARTS 210"
-]
-],
-[
-"North Orange Continuing Education Credit",
-"CCC000399562",
-[
-"ARTS 210"
-]
-],
-[
-"Santa Monica College",
-"CCC000401118",
-[
-"ARTS 210"
-]
-],
-[
-"Santa Rosa Junior College",
-"CCC000557122",
-[
-"ARTS 210"
-]
-],
-[
-"Orange Coast College",
-"CCC000091764",
-[
-"ARTS 210"
-]
-],
-[
-"San Jose City College",
-"CCC000438367",
-[
-"ARTS 210"
-]
-]
-],
-"never_had_a_course":false
-},
-"ARTS M1427":{
-"former_courses":[
-[
-"College of San Mateo",
-"CCC000639447",
-[
-"ARTS 210"
-]
-],
-[
-"East Los Angeles College",
-"CCC000394532",
-[
-"ARTS 210"
-]
-],
-[
-"Foothill College",
-"CCC000532465",
-[
-"ARTS 210"
-]
-],
-[
-"Los Angeles City College",
-"CCC000407102",
-[
-"ARTS 210"
-]
-],
-[
-"Los Angeles Mission College",
-"CCC000592907",
-[
-"ARTS 210"
-]
-],
-[
-"Los Angeles Pierce College",
-"CCC000343533",
-[
-"ARTS 210"
-]
-],
-[
-"Los Angeles Valley College",
-"CCC000522080",
-[
-"ARTS 210"
-]
-],
-[
-"Sierra College",
-"CCC000294696",
-[
-"ARTS 210"
-]
-]
-],
-"never_had_a_course":false
-},
-"ARTS M1440":{
-"former_courses":[
-[
-"College of San Mateo",
-"CCC000572118",
-[
-"ARTS 210"
-]
-],
-[
-"East Los Angeles College",
-"CCC000412418",
-[
-"ARTS 210"
-]
-],
-[
-"Los Angeles City College",
-"CCC000415331",
-[
-"ARTS 210"
-]
-],
-[
-"Los Angeles Mission College",
-"CCC000608839",
-[
-"ARTS 210"
-]
-],
-[
-"Los Angeles Pierce College",
-"CCC000455494",
-[
-"ARTS 210"
-]
-],
-[
-"Los Angeles Valley College",
-"CCC000522081",
-[
-"ARTS 210"
-]
-]
-],
-"never_had_a_course":false
-},
 "ARTS M1465":{
 "former_courses":[
 [
@@ -9337,268 +8712,6 @@
 ],
 "never_had_a_course":false
 },
-"ARTS M1481":{
-"former_courses":[
-[
-"Cypress College",
-"CCC000453487",
-[
-"ARTS 210"
-]
-],
-[
-"Fullerton College",
-"CCC000555984",
-[
-"ARTS 210"
-]
-],
-[
-"Palomar College",
-"CCC000508018",
-[
-"ARTS 210"
-]
-],
-[
-"Golden West College",
-"CCC000010846",
-[
-"ARTS 210"
-]
-],
-[
-"Orange Coast College",
-"CCC000110011",
-[
-"ARTS 210"
-]
-],
-[
-"El Camino College",
-"CCC000401977",
-[
-"ARTS 210"
-]
-],
-[
-"Feather River College",
-"CCC000343672",
-[
-"ARTS 210"
-]
-]
-],
-"never_had_a_course":false
-},
-"ARTS M1494":{
-"former_courses":[
-[
-"Allan Hancock College",
-"CCC000594335",
-[
-"ARTS 210"
-]
-],
-[
-"American River College",
-"CCC000179176",
-[
-"ARTS 210"
-]
-],
-[
-"Barstow Community College",
-"CCC000418984",
-[
-"ARTS 210"
-]
-],
-[
-"College of the Canyons",
-"CCC000507441",
-[
-"ARTS 210"
-]
-],
-[
-"Cosumnes River College",
-"CCC000183946",
-[
-"ARTS 210"
-]
-],
-[
-"Folsom Lake College",
-"CCC000005216",
-[
-"ARTS 210"
-]
-],
-[
-"Fullerton College",
-"CCC000593572",
-[
-"ARTS 210"
-]
-],
-[
-"Imperial Valley College",
-"CCC000223124",
-[
-"ARTS 210"
-]
-],
-[
-"Las Positas College",
-"CCC000521404",
-[
-"ARTS 210"
-]
-],
-[
-"Mt. San Antonio College",
-"CCC000659612",
-[
-"ARTS 210"
-]
-],
-[
-"Pasadena City College",
-"CCC000400434",
-[
-"ARTS 210"
-]
-],
-[
-"Pasadena City College",
-"CCC000415259",
-[
-"ARTS 210"
-]
-],
-[
-"Rio Hondo College",
-"CCC000530810",
-[
-"ARTS 210"
-]
-],
-[
-"Sacramento City College",
-"CCC000320535",
-[
-"ARTS 210"
-]
-],
-[
-"Santa Ana College",
-"CCC000411142",
-[
-"ARTS 210"
-]
-],
-[
-"Santa Ana College",
-"CCC000419111",
-[
-"ARTS 210"
-]
-],
-[
-"Taft College",
-"CCC000647215",
-[
-"ARTS 210"
-]
-],
-[
-"Yuba College",
-"CCC000547136",
-[
-"ARTS 210"
-]
-],
-[
-"Yuba College",
-"CCC000548389",
-[
-"ARTS 210"
-]
-],
-[
-"Compton College",
-"CCC000597767",
-[
-"ARTS 210"
-]
-],
-[
-"East Los Angeles College",
-"CCC000399019",
-[
-"ARTS 210"
-]
-],
-[
-"El Camino College",
-"CCC000214221",
-[
-"ARTS 210"
-]
-],
-[
-"Evergreen Valley College",
-"CCC000593238",
-[
-"ARTS 210"
-]
-],
-[
-"Los Angeles City College",
-"CCC000392339",
-[
-"ARTS 210"
-]
-],
-[
-"Los Angeles Harbor College",
-"CCC000095893",
-[
-"ARTS 210"
-]
-],
-[
-"Los Angeles Pierce College",
-"CCC000106898",
-[
-"ARTS 210"
-]
-],
-[
-"Los Angeles Valley College",
-"CCC000410413",
-[
-"ARTS 210"
-]
-],
-[
-"Palomar College",
-"CCC000007638",
-[
-"ARTS 210"
-]
-],
-[
-"Sierra College",
-"CCC000328899",
-[
-"ARTS 210"
-]
-]
-],
-"never_had_a_course":false
-},
 "ARTS M1502":{
 "former_courses":[
 [
@@ -9646,46 +8759,6 @@
 "CCC000416947",
 [
 "ARTS 210"
-]
-]
-],
-"never_had_a_course":false
-},
-"ARTS M9011":{
-"former_courses":[
-[
-"Gavilan College",
-"CCC000314827",
-[
-"ARTH 120"
-]
-],
-[
-"Glendale Community College",
-"CCC000280708",
-[
-"ARTH 120"
-]
-],
-[
-"Irvine Valley College",
-"CCC000407913",
-[
-"ARTH 120"
-]
-],
-[
-"Irvine Valley College",
-"CCC000590812",
-[
-"ARTH 120"
-]
-],
-[
-"Pasadena City College",
-"CCC000629086",
-[
-"ARTH 120"
 ]
 ]
 ],
@@ -9957,32 +9030,6 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
-},
-"AVIA M1049":{
-"former_courses":[
-[
-"Cypress College",
-"CCC000294229",
-[
-"GEOG 130"
-]
-],
-[
-"Glendale Community College",
-"CCC000224198",
-[
-"GEOG 130"
-]
-],
-[
-"Lake Tahoe Community College",
-"CCC000376362",
-[
-"GEOG 130"
-]
-]
-],
-"never_had_a_course":false
 },
 "BIOL M1021":{
 "former_courses":[
@@ -10514,60 +9561,6 @@
 ],
 "never_had_a_course":false
 },
-"BIOL M1037":{
-"former_courses":[
-[
-"City College of San Francisco",
-"CCC000374920",
-[
-"BIOL 135 S"
-]
-],
-[
-"College of the Sequoias",
-"CCC000329369",
-[
-"BIOL 135 S"
-]
-],
-[
-"Fresno City College",
-"CCC000634070",
-[
-"BIOL 135 S"
-]
-],
-[
-"Irvine Valley College",
-"CCC000402635",
-[
-"BIOL 150"
-]
-],
-[
-"Modesto Junior College",
-"CCC000286442",
-[
-"BIOL 135 S"
-]
-],
-[
-"Pasadena City College",
-"CCC000387844",
-[
-"BIOL 135 S"
-]
-],
-[
-"Sacramento City College",
-"CCC000259767",
-[
-"BIOL 150"
-]
-]
-],
-"never_had_a_course":false
-},
 "BIOL M1045":{
 "former_courses":[
 [
@@ -10615,32 +9608,6 @@
 "CCC000352317",
 [
 "BIOL 140"
-]
-]
-],
-"never_had_a_course":false
-},
-"BIOL M1064":{
-"former_courses":[
-[
-"Lake Tahoe Community College",
-"CCC000373503",
-[
-"BIOL 135 S"
-]
-],
-[
-"Ohlone College",
-"CCC000581201",
-[
-"BIOL 135 S"
-]
-],
-[
-"Southwestern College",
-"CCC000383120",
-[
-"BIOL 190"
 ]
 ]
 ],
@@ -11433,81 +10400,6 @@
 ],
 "never_had_a_course":false
 },
-"BIOL M1130":{
-"former_courses":[
-[
-"City College of San Francisco",
-"CCC000381622",
-[
-"BIOL 135 S"
-]
-],
-[
-"College of the Sequoias",
-"CCC000556570",
-[
-"BIOL 135 S"
-]
-],
-[
-"Fresno City College",
-"CCC000634997",
-[
-"BIOL 135 S"
-]
-],
-[
-"Irvine Valley College",
-"CCC000406576",
-[
-"BIOL 155"
-]
-],
-[
-"Long Beach City College",
-"CCC000598292",
-[
-"BIOL 135 S"
-]
-],
-[
-"Madera College",
-"CCC000638823",
-[
-"BIOL 135 S"
-]
-],
-[
-"Modesto Junior College",
-"CCC000312026",
-[
-"BIOL 135 S"
-]
-],
-[
-"Mt. San Jacinto College",
-"CCC000283847",
-[
-"BIOL 135 S"
-]
-],
-[
-"Sacramento City College",
-"CCC000249667",
-[
-"BIOL 155"
-]
-],
-[
-"Santa Rosa Junior College",
-"CCC000335593",
-[
-"BIOL 135 S"
-]
-]
-],
-"never_had_a_course":false
-},
 "BIOL M1133":{
 "former_courses":[
 [
@@ -11579,32 +10471,6 @@
 "CCC000366499",
 [
 "BIOL 190"
-]
-]
-],
-"never_had_a_course":false
-},
-"BIOL M1173":{
-"former_courses":[
-[
-"Chaffey College",
-"CCC000649119",
-[
-"BIOL 130 S"
-]
-],
-[
-"Orange Coast College",
-"CCC000129819",
-[
-"BIOL 130 S"
-]
-],
-[
-"San Bernardino Valley College",
-"CCC000561075",
-[
-"BIOL 130 S"
 ]
 ]
 ],
@@ -17966,46 +16832,6 @@
 ],
 "never_had_a_course":false
 },
-"CHEM M1007":{
-"former_courses":[
-[
-"Cabrillo College",
-"CCC000361488",
-[
-"MATH 130"
-]
-],
-[
-"Chaffey College",
-"CCC000405307",
-[
-"MATH 130"
-]
-],
-[
-"Folsom Lake College",
-"CCC000468914",
-[
-"MATH 130"
-]
-],
-[
-"Sacramento City College",
-"CCC000318358",
-[
-"MATH 130"
-]
-],
-[
-"San Jose City College",
-"CCC000171407",
-[
-"MATH 130"
-]
-]
-],
-"never_had_a_course":false
-},
 "CHEM M1013":{
 "former_courses":[
 [
@@ -18291,39 +17117,6 @@
 "CCC000514111",
 [
 "CHEM 101"
-]
-]
-],
-"never_had_a_course":false
-},
-"CHEM M1043":{
-"former_courses":[
-[
-"College of the Desert",
-"CCC000641909",
-[
-"CHEM 105"
-]
-],
-[
-"Grossmont College",
-"CCC000182935",
-[
-"CHEM 106 B"
-]
-],
-[
-"Sacramento City College",
-"CCC000008868",
-[
-"CHEM 106 B"
-]
-],
-[
-"Victor Valley College",
-"CCC000214477",
-[
-"CHEM 106 B"
 ]
 ]
 ],
@@ -19112,25 +17905,6 @@
 ],
 "never_had_a_course":false
 },
-"CHEM M1077":{
-"former_courses":[
-[
-"Mission College",
-"CCC000529784",
-[
-"CHEM 106 B"
-]
-],
-[
-"Modesto Junior College",
-"CCC000511389",
-[
-"CHEM 106 B"
-]
-]
-],
-"never_had_a_course":false
-},
 "CHEM M10AA":{
 "former_courses":[
 [
@@ -19764,32 +18538,6 @@
 "CCC000228183",
 [
 "COMM 170"
-]
-]
-],
-"never_had_a_course":false
-},
-"COMM M1029":{
-"former_courses":[
-[
-"Cosumnes River College",
-"CCC000309532",
-[
-"COMM 180"
-]
-],
-[
-"Folsom Lake College",
-"CCC000259729",
-[
-"COMM 115"
-]
-],
-[
-"Sacramento City College",
-"CCC000128800",
-[
-"COMM 180"
 ]
 ]
 ],
@@ -20632,74 +19380,6 @@
 [
 "Merced College",
 "CCC000654601",
-[
-"JOUR 100"
-]
-]
-],
-"never_had_a_course":false
-},
-"COMM M1059":{
-"former_courses":[
-[
-"College of the Canyons",
-"CCC000653609",
-[
-"JOUR 100"
-]
-],
-[
-"East Los Angeles College",
-"CCC000548270",
-[
-"JOUR 100"
-]
-],
-[
-"Los Angeles Harbor College",
-"CCC000554937",
-[
-"JOUR 100"
-]
-],
-[
-"Los Angeles Mission College",
-"CCC000652522",
-[
-"JOUR 100"
-]
-],
-[
-"Los Angeles Pierce College",
-"CCC000582760",
-[
-"JOUR 100"
-]
-],
-[
-"Los Angeles Southwest College",
-"CCC000567098",
-[
-"JOUR 100"
-]
-],
-[
-"Los Angeles Valley College",
-"CCC000644082",
-[
-"JOUR 100"
-]
-],
-[
-"Santiago Canyon College",
-"CCC000638644",
-[
-"JOUR 100"
-]
-],
-[
-"West Los Angeles College",
-"CCC000612809",
 [
 "JOUR 100"
 ]
@@ -21628,19 +20308,6 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
-"COMM M10ES":{
-"former_courses":[
-[
-"Contra Costa College",
-"CCC000619479",
-[
-"COMM 160 B"
-]
-]
-],
-"never_had_a_course":false,
-"one_course_card":true
-},
 "COMM M10EU":{
 "former_courses":[
 [
@@ -22057,53 +20724,6 @@
 ],
 "never_had_a_course":false
 },
-"COMP M1017":{
-"former_courses":[
-[
-"College of Marin",
-"CCC000638313",
-[
-"COMP 122"
-]
-],
-[
-"East Los Angeles College",
-"CCC000648303",
-[
-"COMP 122"
-]
-],
-[
-"Los Angeles City College",
-"CCC000616579",
-[
-"COMP 122"
-]
-],
-[
-"Los Angeles Pierce College",
-"CCC000608084",
-[
-"COMP 122"
-]
-],
-[
-"Los Angeles Valley College",
-"CCC000608138",
-[
-"COMP 122"
-]
-],
-[
-"West Los Angeles College",
-"CCC000608394",
-[
-"COMP 122"
-]
-]
-],
-"never_had_a_course":false
-},
 "COMP M1019":{
 "former_courses":[
 [
@@ -22457,25 +21077,6 @@
 "CCC000587414",
 [
 "COMP 132"
-]
-]
-],
-"never_had_a_course":false
-},
-"COMP M1055":{
-"former_courses":[
-[
-"Irvine Valley College",
-"CCC000555744",
-[
-"COMP 142"
-]
-],
-[
-"Santa Monica College",
-"CCC000601171",
-[
-"COMP 142"
 ]
 ]
 ],
@@ -26601,25 +25202,6 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
-"DANC M1340":{
-"former_courses":[
-[
-"Golden West College",
-"CCC000644383",
-[
-"THTR 191"
-]
-],
-[
-"Santiago Canyon College",
-"CCC000595305",
-[
-"THTR 191"
-]
-]
-],
-"never_had_a_course":false
-},
 "DENT M1031":{
 "former_courses":[
 [
@@ -26923,39 +25505,6 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
-},
-"EDUC M1004":{
-"former_courses":[
-[
-"East Los Angeles College",
-"CCC000558344",
-[
-"EDUC 200"
-]
-],
-[
-"Los Angeles Mission College",
-"CCC000383563",
-[
-"EDUC 200"
-]
-],
-[
-"Los Angeles Pierce College",
-"CCC000215988",
-[
-"EDUC 200"
-]
-],
-[
-"Los Angeles Southwest College",
-"CCC000569558",
-[
-"EDUC 200"
-]
-]
-],
-"never_had_a_course":false
 },
 "EDUC M1012":{
 "former_courses":[
@@ -27733,86 +26282,6 @@
 ],
 "never_had_a_course":false
 },
-"ENGL M1039":{
-"former_courses":[
-[
-"Cabrillo College",
-"CCC000363505",
-[
-"ENGL 100"
-]
-],
-[
-"Coastline Community College",
-"CCC000605646",
-[
-"ENGL 100"
-]
-],
-[
-"Folsom Lake College",
-"CCC000631593",
-[
-"ENGL 100"
-]
-],
-[
-"Sacramento City College",
-"CCC000504134",
-[
-"ENGL 100"
-]
-],
-[
-"Santa Ana College",
-"CCC000580926",
-[
-"ENGL 100"
-]
-],
-[
-"Santa Monica College",
-"CCC000383145",
-[
-"ENGL 100"
-]
-],
-[
-"Shasta College",
-"CCC000350131",
-[
-"ENGL 100"
-]
-]
-],
-"never_had_a_course":false
-},
-"ENGL M1062":{
-"former_courses":[
-[
-"Fullerton College",
-"CCC000634453",
-[
-"ENGL 120"
-]
-],
-[
-"Los Medanos College",
-"CCC000309144",
-[
-"ENGL 120"
-]
-],
-[
-"MiraCosta College",
-"CCC000587974",
-[
-"ENGL 120"
-]
-]
-],
-"never_had_a_course":false
-},
 "ENGL M1068":{
 "former_courses":[
 [
@@ -28141,81 +26610,6 @@
 "CCC000303434",
 [
 "ENGL 135"
-]
-]
-],
-"never_had_a_course":false
-},
-"ENGL M1081":{
-"former_courses":[
-[
-"American River College",
-"CCC000458188",
-[
-"ENGL 120"
-]
-],
-[
-"Butte College",
-"CCC000037034",
-[
-"ENGL 120"
-]
-],
-[
-"Cerritos College",
-"CCC000386373",
-[
-"ENGL 120"
-]
-],
-[
-"College of the Desert",
-"CCC000657329",
-[
-"ENGL 120"
-]
-],
-[
-"Crafton Hills College",
-"CCC000626779",
-[
-"ENGL 120"
-]
-],
-[
-"Crafton Hills College",
-"CCC000626781",
-[
-"ENGL 120"
-]
-],
-[
-"Foothill College",
-"CCC000513795",
-[
-"ENGL 120"
-]
-],
-[
-"Victor Valley College",
-"CCC000546723",
-[
-"ENGL 120"
-]
-],
-[
-"West Valley College",
-"CCC000639762",
-[
-"ENGL 120"
-]
-],
-[
-"West Valley College",
-"CCC000639765",
-[
-"ENGL 120"
 ]
 ]
 ],
@@ -30313,95 +28707,6 @@
 ],
 "never_had_a_course":false
 },
-"ENGL M1189":{
-"former_courses":[
-[
-"Berkeley City College",
-"CCC000351944",
-[
-"ENGL 100"
-]
-],
-[
-"CaÃ±ada College",
-"CCC000054526",
-[
-"ENGL 100"
-]
-],
-[
-"College of Marin",
-"CCC000379218",
-[
-"ENGL 100"
-]
-],
-[
-"College of San Mateo",
-"CCC000004235",
-[
-"ENGL 100"
-]
-],
-[
-"Copper Mountain College",
-"CCC000645800",
-[
-"ENGL 100"
-]
-],
-[
-"Feather River College",
-"CCC000366296",
-[
-"ENGL 100"
-]
-],
-[
-"Laney College",
-"CCC000366023",
-[
-"ENGL 100"
-]
-],
-[
-"Los Angeles City College",
-"CCC000636957",
-[
-"ENGL 100"
-]
-],
-[
-"Monterey Peninsula College",
-"CCC000227000",
-[
-"ENGL 100"
-]
-],
-[
-"Skyline College",
-"CCC000371684",
-[
-"ENGL 100"
-]
-],
-[
-"Solano Community College",
-"CCC000434826",
-[
-"ENGL 100"
-]
-],
-[
-"Southwestern College",
-"CCC000086739",
-[
-"ENGL 100"
-]
-]
-],
-"never_had_a_course":false
-},
 "ENGL M1195":{
 "former_courses":[
 [
@@ -31224,67 +29529,6 @@
 "CCC000504736",
 [
 "THTR 113"
-]
-]
-],
-"never_had_a_course":false
-},
-"ENGL M1217":{
-"former_courses":[
-[
-"American River College",
-"CCC000497981",
-[
-"THTR 114"
-]
-],
-[
-"Berkeley City College",
-"CCC000363938",
-[
-"THTR 114"
-]
-],
-[
-"De Anza College",
-"CCC000141462",
-[
-"THTR 114"
-]
-],
-[
-"Fullerton College",
-"CCC000597229",
-[
-"THTR 114"
-]
-],
-[
-"Long Beach City College",
-"CCC000391830",
-[
-"THTR 114"
-]
-],
-[
-"Pasadena City College",
-"CCC000393336",
-[
-"THTR 114"
-]
-],
-[
-"Rio Hondo College",
-"CCC000408000",
-[
-"THTR 114"
-]
-],
-[
-"Ventura College",
-"CCC000282703",
-[
-"THTR 114"
 ]
 ]
 ],
@@ -32935,39 +31179,6 @@
 "CCC000583600",
 [
 "ENGR 140 B"
-]
-]
-],
-"never_had_a_course":false
-},
-"ENGR M1053":{
-"former_courses":[
-[
-"Clovis Community College",
-"CCC000653093",
-[
-"ENGR 140 B"
-]
-],
-[
-"Fresno City College",
-"CCC000625267",
-[
-"ENGR 140 L"
-]
-],
-[
-"Madera College",
-"CCC000615839",
-[
-"ENGR 140 L"
-]
-],
-[
-"Moorpark College",
-"CCC000648479",
-[
-"ENGR 140 L"
 ]
 ]
 ],
@@ -34775,25 +32986,6 @@
 ],
 "never_had_a_course":false
 },
-"ESOL M1236":{
-"former_courses":[
-[
-"Shasta College",
-"CCC000522968",
-[
-"COMM 180"
-]
-],
-[
-"Shasta College",
-"CCC000524517",
-[
-"COMM 180"
-]
-]
-],
-"never_had_a_course":false
-},
 "ETHA M10BM":{
 "former_courses":[
 [
@@ -34819,67 +33011,6 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
-},
-"ETHN M1020":{
-"former_courses":[
-[
-"Cerritos College",
-"CCC000646404",
-[
-"SJS 120"
-]
-],
-[
-"Grossmont College",
-"CCC000625394",
-[
-"SJS 120"
-]
-],
-[
-"Hartnell College",
-"CCC000513156",
-[
-"SJS 120"
-]
-],
-[
-"Imperial Valley College",
-"CCC000615865",
-[
-"SJS 120"
-]
-],
-[
-"Imperial Valley College",
-"CCC000615868",
-[
-"SJS 120"
-]
-],
-[
-"San Diego City College",
-"CCC000270182",
-[
-"SJS 120"
-]
-],
-[
-"San Diego Mesa College",
-"CCC000197786",
-[
-"SJS 120"
-]
-],
-[
-"San Diego Miramar College",
-"CCC000626777",
-[
-"SJS 120"
-]
-]
-],
-"never_had_a_course":false
 },
 "ETHN M10AF":{
 "former_courses":[
@@ -36903,72 +35034,6 @@
 ],
 "never_had_a_course":false
 },
-"FTVE M1066":{
-"former_courses":[
-[
-"City College of San Francisco",
-"CCC000593119",
-[
-"FTVE 105"
-]
-],
-[
-"Los Angeles Pierce College",
-"CCC000169871",
-[
-"FTVE 105"
-]
-],
-[
-"Los Angeles Valley College",
-"CCC000393891",
-[
-"FTVE 105"
-]
-],
-[
-"Los Angeles Mission College",
-"CCC000527015",
-[
-"FTVE 105"
-]
-],
-[
-"West Los Angeles College",
-"CCC000626834",
-[
-"FTVE 105"
-]
-]
-],
-"never_had_a_course":false
-},
-"FTVE M1075":{
-"former_courses":[
-[
-"College of the Canyons",
-"CCC000631614",
-[
-"FTVE 105"
-]
-],
-[
-"Riverside City College",
-"CCC000517347",
-[
-"FTVE 105"
-]
-],
-[
-"West Los Angeles College",
-"CCC000163984",
-[
-"FTVE 105"
-]
-]
-],
-"never_had_a_course":false
-},
 "FTVE M1083":{
 "former_courses":[
 [
@@ -37079,67 +35144,6 @@
 ],
 "never_had_a_course":false
 },
-"FTVE M1092":{
-"former_courses":[
-[
-"East Los Angeles College",
-"CCC000421098",
-[
-"FTVE 105"
-]
-],
-[
-"Glendale Community College",
-"CCC000087855",
-[
-"FTVE 105"
-]
-],
-[
-"Los Angeles Mission College",
-"CCC000649586",
-[
-"FTVE 105"
-]
-],
-[
-"Los Angeles Pierce College",
-"CCC000334062",
-[
-"FTVE 105"
-]
-],
-[
-"Los Angeles Valley College",
-"CCC000404326",
-[
-"FTVE 105"
-]
-],
-[
-"West Los Angeles College",
-"CCC000639904",
-[
-"FTVE 105"
-]
-],
-[
-"Ventura College",
-"CCC000275037",
-[
-"FTVE 105"
-]
-],
-[
-"Ventura College",
-"CCC000636687",
-[
-"FTVE 105"
-]
-]
-],
-"never_had_a_course":false
-},
 "FTVE M10DC":{
 "former_courses":[
 [
@@ -37213,6 +35217,60 @@
 "CCC000532983",
 [
 "FTVE 130"
+]
+]
+],
+"never_had_a_course":false
+},
+"FTVE M1105":{
+"former_courses":[
+[
+"City College of San Francisco",
+"CCC000593121",
+[
+"FTVE 115"
+]
+],
+[
+"College of San Mateo",
+"CCC000620879",
+[
+"FTVE 115"
+]
+],
+[
+"College of the Desert",
+"CCC000598725",
+[
+"FTVE 115"
+]
+],
+[
+"Folsom Lake College",
+"CCC000602584",
+[
+"FTVE 115"
+]
+],
+[
+"Fullerton College",
+"CCC000102248",
+[
+"FTVE 115"
+]
+],
+[
+"Sacramento City College",
+"CCC000558987",
+[
+"FTVE 115"
+]
+],
+[
+"Santa Rosa Junior College",
+"CCC000529131",
+[
+"FTVE 115"
 ]
 ]
 ],
@@ -37307,6 +35365,144 @@
 ],
 "never_had_a_course":false
 },
+"FTVE M1329":{
+"former_courses":[
+[
+"Antelope Valley College",
+"CCC000208951",
+[
+"FTVE 115"
+]
+],
+[
+"City College of San Francisco",
+"CCC000633754",
+[
+"FTVE 115"
+]
+],
+[
+"Cosumnes River College",
+"CCC000294955",
+[
+"FTVE 115"
+]
+],
+[
+"Cypress College",
+"CCC000084518",
+[
+"FTVE 115"
+]
+],
+[
+"Fresno City College",
+"CCC000587819",
+[
+"FTVE 115"
+]
+],
+[
+"Glendale Community College",
+"CCC000587113",
+[
+"FTVE 115"
+]
+],
+[
+"Glendale Community College",
+"CCC000642169",
+[
+"FTVE 115"
+]
+],
+[
+"Golden West College",
+"CCC000632097",
+[
+"FTVE 115"
+]
+],
+[
+"Lake Tahoe Community College",
+"CCC000363539",
+[
+"FTVE 115"
+]
+],
+[
+"Las Positas College",
+"CCC000646240",
+[
+"FTVE 115"
+]
+],
+[
+"Long Beach City College",
+"CCC000549003",
+[
+"FTVE 115"
+]
+],
+[
+"Los Angeles Pierce College",
+"CCC000464213",
+[
+"FTVE 115"
+]
+],
+[
+"Los Angeles Valley College",
+"CCC000647050",
+[
+"FTVE 115"
+]
+],
+[
+"MiraCosta College",
+"CCC000588067",
+[
+"FTVE 115"
+]
+],
+[
+"Moorpark College",
+"CCC000609369",
+[
+"FTVE 115"
+]
+],
+[
+"Mt. San Antonio College",
+"CCC000405419",
+[
+"FTVE 115"
+]
+],
+[
+"Rio Hondo College",
+"CCC000638764",
+[
+"FTVE 115"
+]
+],
+[
+"San Diego City College",
+"CCC000640113",
+[
+"FTVE 115"
+]
+],
+[
+"West Los Angeles College",
+"CCC000148781",
+[
+"FTVE 115"
+]
+]
+],
+"never_had_a_course":false
+},
 "GEOG M1007":{
 "former_courses":[
 [
@@ -37378,88 +35574,6 @@
 "CCC000645695",
 [
 "GEOG 150"
-]
-]
-],
-"never_had_a_course":false
-},
-"GEOG M1028":{
-"former_courses":[
-[
-"American River College",
-"CCC000518789",
-[
-"GEOG 130"
-]
-],
-[
-"American River College",
-"CCC000518790",
-[
-"GEOG 130"
-]
-],
-[
-"Berkeley City College",
-"CCC000553347",
-[
-"GEOG 130"
-]
-],
-[
-"CaÃ±ada College",
-"CCC000641265",
-[
-"GEOG 130"
-]
-],
-[
-"Cosumnes River College",
-"CCC000468873",
-[
-"GEOG 130"
-]
-],
-[
-"East Los Angeles College",
-"CCC000653805",
-[
-"GEOG 130"
-]
-],
-[
-"Mt. San Antonio College",
-"CCC000595177",
-[
-"GEOG 130"
-]
-],
-[
-"Sacramento City College",
-"CCC000518093",
-[
-"GEOG 130"
-]
-],
-[
-"Sacramento City College",
-"CCC000559493",
-[
-"GEOG 130"
-]
-],
-[
-"Solano Community College",
-"CCC000600639",
-[
-"GEOG 130"
-]
-],
-[
-"West Los Angeles College",
-"CCC000595302",
-[
-"GEOG 130"
 ]
 ]
 ],
@@ -38109,60 +36223,6 @@
 "CCC000152750",
 [
 "GEOG 110"
-]
-]
-],
-"never_had_a_course":false
-},
-"GEOG M1047":{
-"former_courses":[
-[
-"Chabot College",
-"CCC000596452",
-[
-"GLST 102"
-]
-],
-[
-"City College of San Francisco",
-"CCC000359987",
-[
-"GLST 102"
-]
-],
-[
-"Cypress College",
-"CCC000610244",
-[
-"GLST 102"
-]
-],
-[
-"Fullerton College",
-"CCC000550953",
-[
-"GLST 102"
-]
-],
-[
-"Glendale Community College",
-"CCC000170926",
-[
-"GLST 102"
-]
-],
-[
-"Santa Barbara City College",
-"CCC000415262",
-[
-"GLST 102"
-]
-],
-[
-"Santa Barbara City College",
-"CCC000452237",
-[
-"GLST 102"
 ]
 ]
 ],
@@ -39951,19 +38011,6 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
-"GEOG M10FX":{
-"former_courses":[
-[
-"Merritt College",
-"CCC000378919",
-[
-"GEOG 115"
-]
-]
-],
-"never_had_a_course":false,
-"one_course_card":true
-},
 "GEOG M10FZ":{
 "former_courses":[
 [
@@ -41215,149 +39262,6 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
-"GFCD M1306":{
-"former_courses":[
-[
-"Allan Hancock College",
-"CCC000239734",
-[
-"ARTS 250"
-]
-],
-[
-"Chabot College",
-"CCC000590729",
-[
-"ARTS 250"
-]
-],
-[
-"Clovis Community College",
-"CCC000604653",
-[
-"ARTS 250"
-]
-],
-[
-"College of San Mateo",
-"CCC000518905",
-[
-"ARTS 250"
-]
-],
-[
-"College of the Sequoias",
-"CCC000605523",
-[
-"ARTS 250"
-]
-],
-[
-"Columbia College",
-"CCC000622155",
-[
-"ARTS 250"
-]
-],
-[
-"Cosumnes River College",
-"CCC000272252",
-[
-"ARTS 250"
-]
-],
-[
-"Diablo Valley College",
-"CCC000262396",
-[
-"ARTS 250"
-]
-],
-[
-"Fresno City College",
-"CCC000043589",
-[
-"ARTS 250"
-]
-],
-[
-"Fresno City College",
-"CCC000618142",
-[
-"ARTS 250"
-]
-],
-[
-"Laney College",
-"CCC000449393",
-[
-"ARTS 250"
-]
-],
-[
-"Las Positas College",
-"CCC000588432",
-[
-"ARTS 250"
-]
-],
-[
-"Mt. San Antonio College",
-"CCC000650885",
-[
-"ARTS 250"
-]
-],
-[
-"San Diego City College",
-"CCC000640092",
-[
-"ARTS 250"
-]
-],
-[
-"Santa Rosa Junior College",
-"CCC000517830",
-[
-"ARTS 250"
-]
-],
-[
-"Ventura College",
-"CCC000408520",
-[
-"ARTS 250"
-]
-],
-[
-"West Valley College",
-"CCC000634369",
-[
-"ARTS 250"
-]
-]
-],
-"never_had_a_course":false
-},
-"GLOB M1001":{
-"former_courses":[
-[
-"Santa Monica College",
-"CCC000560321",
-[
-"JOUR 100"
-]
-],
-[
-"Santa Monica College",
-"CCC000615040",
-[
-"JOUR 100"
-]
-]
-],
-"never_had_a_course":false
-},
 "HEIT M1013":{
 "former_courses":[
 [
@@ -41770,105 +39674,6 @@
 ],
 "never_had_a_course":false
 },
-"HIST M1041":{
-"former_courses":[
-[
-"College of the Canyons",
-"CCC000621595",
-[
-"HIST 130"
-]
-],
-[
-"Long Beach City College",
-"CCC000386294",
-[
-"HIST 130"
-]
-],
-[
-"MiraCosta College",
-"CCC000144156",
-[
-"HIST 130"
-]
-],
-[
-"Moorpark College",
-"CCC000433215",
-[
-"HIST 130"
-]
-],
-[
-"Solano Community College",
-"CCC000434943",
-[
-"HIST 130"
-]
-],
-[
-"Solano Community College",
-"CCC000632910",
-[
-"HIST 130"
-]
-],
-[
-"Yuba College",
-"CCC000155466",
-[
-"HIST 130"
-]
-]
-],
-"never_had_a_course":false
-},
-"HIST M1043":{
-"former_courses":[
-[
-"College of the Canyons",
-"CCC000621596",
-[
-"HIST 140"
-]
-],
-[
-"MiraCosta College",
-"CCC000308787",
-[
-"HIST 140"
-]
-],
-[
-"Moorpark College",
-"CCC000429804",
-[
-"HIST 140"
-]
-]
-],
-"never_had_a_course":false
-},
-"HIST M1045":{
-"former_courses":[
-[
-"Mendocino College",
-"CCC000507212",
-[
-"HIST 130"
-]
-],
-[
-"Santiago Canyon College",
-"CCC000287505",
-[
-"HIST 130"
-]
-]
-],
-"never_had_a_course":false
-},
 "HIST M1063":{
 "former_courses":[
 [
@@ -41881,74 +39686,6 @@
 [
 "Sacramento City College",
 "CCC000587137",
-[
-"HIST 140"
-]
-]
-],
-"never_had_a_course":false
-},
-"HIST M1066":{
-"former_courses":[
-[
-"Chaffey College",
-"CCC000656447",
-[
-"HIST 140"
-]
-],
-[
-"Fullerton College",
-"CCC000343803",
-[
-"HIST 140"
-]
-],
-[
-"Moreno Valley College",
-"CCC000620653",
-[
-"HIST 140"
-]
-],
-[
-"Palomar College",
-"CCC000110132",
-[
-"HIST 140"
-]
-],
-[
-"Riverside City College",
-"CCC000214622",
-[
-"HIST 140"
-]
-],
-[
-"Riverside City College",
-"CCC000214622",
-[
-"HIST 140"
-]
-],
-[
-"Riverside City College",
-"CCC000622291",
-[
-"HIST 140"
-]
-],
-[
-"Southwestern College",
-"CCC000133348",
-[
-"HIST 140"
-]
-],
-[
-"Southwestern College",
-"CCC000201292",
 [
 "HIST 140"
 ]
@@ -44606,32 +42343,6 @@
 ],
 "never_had_a_course":false
 },
-"HUMA M1085":{
-"former_courses":[
-[
-"Fullerton College",
-"CCC000180504",
-[
-"PHIL 100"
-]
-],
-[
-"Norco College",
-"CCC000521157",
-[
-"PHIL 100"
-]
-],
-[
-"Riverside City College",
-"CCC000441314",
-[
-"PHIL 100"
-]
-]
-],
-"never_had_a_course":false
-},
 "HUMA M10AP":{
 "former_courses":[
 [
@@ -44886,52 +42597,6 @@
 ],
 "never_had_a_course":false
 },
-"HUSV M1006":{
-"former_courses":[
-[
-"Allan Hancock College",
-"CCC000034084",
-[
-"COMM 140"
-]
-],
-[
-"San Jose City College",
-"CCC000586739",
-[
-"COMM 140",
-"COUN M1174"
-]
-],
-[
-"Santiago Canyon College",
-"CCC000269471",
-[
-"COMM 140"
-]
-]
-],
-"never_had_a_course":false
-},
-"IDST M1028":{
-"former_courses":[
-[
-"MiraCosta College",
-"CCC000597062",
-[
-"BUS 140"
-]
-],
-[
-"Pasadena City College",
-"CCC000553990",
-[
-"BUS 140"
-]
-]
-],
-"never_had_a_course":false
-},
 "IDST M10DY":{
 "former_courses":[
 [
@@ -44981,25 +42646,6 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
-},
-"IDST M9131":{
-"former_courses":[
-[
-"City College of San Francisco",
-"CCC000653558",
-[
-"BIOL 130 S"
-]
-],
-[
-"Santa Barbara City College",
-"CCC000592213",
-[
-"BIOL 130 S"
-]
-]
-],
-"never_had_a_course":false
 },
 "IDST M91BM":{
 "former_courses":[
@@ -47220,39 +44866,6 @@
 ],
 "never_had_a_course":false
 },
-"ITIS M1264":{
-"former_courses":[
-[
-"Evergreen Valley College",
-"CCC000368520",
-[
-"BUS 140"
-]
-],
-[
-"Grossmont College",
-"CCC000327752",
-[
-"BUS 140"
-]
-],
-[
-"Sierra College",
-"CCC000005314",
-[
-"BUS 140"
-]
-],
-[
-"Woodland Community College",
-"CCC000602203",
-[
-"BUS 140"
-]
-]
-],
-"never_had_a_course":false
-},
 "ITIS M1280":{
 "former_courses":[
 [
@@ -48021,39 +45634,6 @@
 "CCC000589159",
 [
 "BSOT 112 X"
-]
-]
-],
-"never_had_a_course":false
-},
-"ITIS M1365":{
-"former_courses":[
-[
-"Butte College",
-"CCC000629434",
-[
-"ITIS 110"
-]
-],
-[
-"Coastline Community College",
-"CCC000593802",
-[
-"ITIS 110"
-]
-],
-[
-"Fresno City College",
-"CCC000600802",
-[
-"ITIS 110"
-]
-],
-[
-"Sierra College",
-"CCC000599113",
-[
-"ITIS 110"
 ]
 ]
 ],
@@ -48832,32 +46412,6 @@
 "CCC000611438",
 [
 "JOUR 131"
-]
-]
-],
-"never_had_a_course":false
-},
-"JOUR M1053":{
-"former_courses":[
-[
-"City College of San Francisco",
-"CCC000347089",
-[
-"JOUR 210"
-]
-],
-[
-"El Camino College",
-"CCC000272503",
-[
-"JOUR 210"
-]
-],
-[
-"Fullerton College",
-"CCC000589033",
-[
-"JOUR 210"
 ]
 ]
 ],
@@ -51743,19 +49297,6 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
-"MATH M10NS":{
-"former_courses":[
-[
-"Victor Valley College",
-"CCC000529311",
-[
-"MATH 900 S"
-]
-]
-],
-"never_had_a_course":false,
-"one_course_card":true
-},
 "MATH M10NT":{
 "former_courses":[
 [
@@ -52830,19 +50371,6 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
-"MATH M11EG":{
-"former_courses":[
-[
-"Saddleback College",
-"CCC000589147",
-[
-"MATH 160"
-]
-]
-],
-"never_had_a_course":false,
-"one_course_card":true
-},
 "MATH M11EM":{
 "former_courses":[
 [
@@ -53751,25 +51279,6 @@
 "CCC000632866",
 [
 "MATH 120"
-]
-]
-],
-"never_had_a_course":false
-},
-"MCOM M1001":{
-"former_courses":[
-[
-"Chabot College",
-"CCC000602069",
-[
-"FTVE 125"
-]
-],
-[
-"Santa Monica College",
-"CCC000532972",
-[
-"FTVE 125"
 ]
 ]
 ],
@@ -55167,44 +52676,6 @@
 ],
 "never_had_a_course":false
 },
-"MUSI M1082":{
-"former_courses":[
-[
-"Los Angeles Pierce College",
-"CCC000549890",
-[
-"CMUS 100 X"
-]
-],
-[
-"Los Angeles Valley College",
-"CCC000573712",
-[
-"CMUS 100 X"
-]
-]
-],
-"never_had_a_course":false
-},
-"MUSI M1083":{
-"former_courses":[
-[
-"Los Angeles Pierce College",
-"CCC000608546",
-[
-"CMUS 100 X"
-]
-],
-[
-"Los Angeles Valley College",
-"CCC000573711",
-[
-"CMUS 100 X"
-]
-]
-],
-"never_had_a_course":false
-},
 "MUSI M1087":{
 "former_courses":[
 [
@@ -55956,19 +53427,6 @@
 "CCC000008647",
 [
 "MUS 140"
-]
-]
-],
-"never_had_a_course":false,
-"one_course_card":true
-},
-"MUSI M10JZ":{
-"former_courses":[
-[
-"Fresno City College",
-"CCC000062232",
-[
-"MUS 180"
 ]
 ]
 ],
@@ -57593,46 +55051,6 @@
 "CCC000181195",
 [
 "MUS 170"
-]
-]
-],
-"never_had_a_course":false
-},
-"MUSI M1138":{
-"former_courses":[
-[
-"Cabrillo College",
-"CCC000361341",
-[
-"MUS 180"
-]
-],
-[
-"Compton College",
-"CCC000597796",
-[
-"MUS 180"
-]
-],
-[
-"Cuesta College",
-"CCC000558902",
-[
-"MUS 180"
-]
-],
-[
-"El Camino College",
-"CCC000298702",
-[
-"MUS 180"
-]
-],
-[
-"Fresno City College",
-"CCC000252815",
-[
-"MUS 180"
 ]
 ]
 ],
@@ -62571,95 +59989,6 @@
 ],
 "never_had_a_course":false
 },
-"MUSI M1406":{
-"former_courses":[
-[
-"Butte College",
-"CCC000550661",
-[
-"MUS 160"
-]
-],
-[
-"Butte College",
-"CCC000656031",
-[
-"MUS 160"
-]
-],
-[
-"Cerritos College",
-"CCC000416476",
-[
-"MUS 160"
-]
-],
-[
-"Chabot College",
-"CCC000373184",
-[
-"MUS 160"
-]
-],
-[
-"College of Alameda",
-"CCC000547645",
-[
-"MUS 160"
-]
-],
-[
-"College of Marin",
-"CCC000635251",
-[
-"MUS 160"
-]
-],
-[
-"College of San Mateo",
-"CCC000558221",
-[
-"MUS 160"
-]
-],
-[
-"College of the Desert",
-"CCC000217575",
-[
-"MUS 160"
-]
-],
-[
-"Irvine Valley College",
-"CCC000387487",
-[
-"MUS 160"
-]
-],
-[
-"Merced College",
-"CCC000368618",
-[
-"MUS 160"
-]
-],
-[
-"Napa Valley College",
-"CCC000287606",
-[
-"MUS 160"
-]
-],
-[
-"Oxnard College",
-"CCC000659431",
-[
-"MUS 160"
-]
-]
-],
-"never_had_a_course":false
-},
 "MUSI M1423":{
 "former_courses":[
 [
@@ -62702,25 +60031,6 @@
 "CCC000647781",
 [
 "MUS 130"
-]
-]
-],
-"never_had_a_course":false
-},
-"MUSI M1428":{
-"former_courses":[
-[
-"East Los Angeles College",
-"CCC000637211",
-[
-"CMUS 100 X"
-]
-],
-[
-"Los Angeles City College",
-"CCC000652667",
-[
-"CMUS 100 X"
 ]
 ]
 ],
@@ -62902,95 +60212,6 @@
 ],
 "never_had_a_course":false
 },
-"MUSI M1438":{
-"former_courses":[
-[
-"Butte College",
-"CCC000550673",
-[
-"MUS 160"
-]
-],
-[
-"Cerritos College",
-"CCC000394095",
-[
-"MUS 160"
-]
-],
-[
-"Chabot College",
-"CCC000369590",
-[
-"MUS 160"
-]
-],
-[
-"College of Alameda",
-"CCC000547644",
-[
-"MUS 160"
-]
-],
-[
-"College of Marin",
-"CCC000635252",
-[
-"MUS 160"
-]
-],
-[
-"College of San Mateo",
-"CCC000558220",
-[
-"MUS 160"
-]
-],
-[
-"College of the Desert",
-"CCC000017764",
-[
-"MUS 160"
-]
-],
-[
-"Irvine Valley College",
-"CCC000393461",
-[
-"MUS 160"
-]
-],
-[
-"Merced College",
-"CCC000352607",
-[
-"MUS 160"
-]
-],
-[
-"Napa Valley College",
-"CCC000267224",
-[
-"MUS 160"
-]
-],
-[
-"Oxnard College",
-"CCC000659432",
-[
-"MUS 160"
-]
-],
-[
-"Skyline College",
-"CCC000352994",
-[
-"MUS 160"
-]
-]
-],
-"never_had_a_course":false
-},
 "MUSI M1448":{
 "former_courses":[
 [
@@ -63026,25 +60247,6 @@
 "CCC000535310",
 [
 "MUS 140"
-]
-]
-],
-"never_had_a_course":false
-},
-"MUSI M1452":{
-"former_courses":[
-[
-"East Los Angeles College",
-"CCC000637212",
-[
-"CMUS 100 X"
-]
-],
-[
-"Los Angeles City College",
-"CCC000604540",
-[
-"CMUS 100 X"
 ]
 ]
 ],
@@ -63198,163 +60400,6 @@
 ],
 "never_had_a_course":false
 },
-"MUSI M1458":{
-"former_courses":[
-[
-"Butte College",
-"CCC000550818",
-[
-"MUS 160"
-]
-],
-[
-"Cerritos College",
-"CCC000414630",
-[
-"MUS 160"
-]
-],
-[
-"College of Alameda",
-"CCC000547643",
-[
-"MUS 160"
-]
-],
-[
-"College of Marin",
-"CCC000635260",
-[
-"MUS 160"
-]
-],
-[
-"College of San Mateo",
-"CCC000558092",
-[
-"MUS 160"
-]
-],
-[
-"College of the Desert",
-"CCC000196952",
-[
-"MUS 160"
-]
-],
-[
-"Irvine Valley College",
-"CCC000400166",
-[
-"MUS 160"
-]
-],
-[
-"Napa Valley College",
-"CCC000257147",
-[
-"MUS 160"
-]
-],
-[
-"Oxnard College",
-"CCC000659433",
-[
-"MUS 160"
-]
-],
-[
-"Skyline College",
-"CCC000349543",
-[
-"MUS 160"
-]
-]
-],
-"never_had_a_course":false
-},
-"MUSI M1482":{
-"former_courses":[
-[
-"Chabot College",
-"CCC000351864",
-[
-"MUS 100"
-]
-],
-[
-"College of the Redwoods",
-"CCC000356949",
-[
-"MUS 100"
-]
-],
-[
-"Cuyamaca College",
-"CCC000166067",
-[
-"MUS 100"
-]
-],
-[
-"Folsom Lake College",
-"CCC000052828",
-[
-"MUS 100"
-]
-],
-[
-"Foothill College",
-"CCC000045524",
-[
-"MUS 100"
-]
-],
-[
-"Grossmont College",
-"CCC000183205",
-[
-"MUS 100"
-]
-],
-[
-"Las Positas College",
-"CCC000374779",
-[
-"MUS 100"
-]
-],
-[
-"San Diego City College",
-"CCC000128712",
-[
-"MUS 100"
-]
-],
-[
-"San Diego Mesa College",
-"CCC000215915",
-[
-"MUS 100"
-]
-],
-[
-"San Diego Miramar College",
-"CCC000354396",
-[
-"MUS 100"
-]
-],
-[
-"Victor Valley College",
-"CCC000237566",
-[
-"MUS 100"
-]
-]
-],
-"never_had_a_course":false
-},
 "MUSI M1483":{
 "former_courses":[
 [
@@ -63419,67 +60464,6 @@
 "CCC000517429",
 [
 "MUS 180"
-]
-]
-],
-"never_had_a_course":false
-},
-"MUSI M1502":{
-"former_courses":[
-[
-"Butte College",
-"CCC000550668",
-[
-"MUS 160"
-]
-],
-[
-"Cerritos College",
-"CCC000392081",
-[
-"MUS 160"
-]
-],
-[
-"College of Alameda",
-"CCC000552841",
-[
-"MUS 160"
-]
-],
-[
-"College of Marin",
-"CCC000635262",
-[
-"MUS 160"
-]
-],
-[
-"College of San Mateo",
-"CCC000558219",
-[
-"MUS 160"
-]
-],
-[
-"Napa Valley College",
-"CCC000294897",
-[
-"MUS 160"
-]
-],
-[
-"Oxnard College",
-"CCC000659434",
-[
-"MUS 160"
-]
-],
-[
-"Skyline College",
-"CCC000345919",
-[
-"MUS 160"
 ]
 ]
 ],
@@ -63558,25 +60542,6 @@
 "CCC000651013",
 [
 "CMUS 100 X"
-]
-]
-],
-"never_had_a_course":false
-},
-"MUSI M1530":{
-"former_courses":[
-[
-"Los Angeles Pierce College",
-"CCC000148466",
-[
-"MUS 180"
-]
-],
-[
-"Yuba College",
-"CCC000217305",
-[
-"MUS 180"
 ]
 ]
 ],
@@ -64259,6 +61224,67 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"NRSR M1152":{
+"former_courses":[
+[
+"CaÃ±ada College",
+"CCC000136865",
+[
+"HIT 107 X"
+]
+],
+[
+"East Los Angeles College",
+"CCC000527875",
+[
+"HIT 107 X"
+]
+],
+[
+"East Los Angeles College",
+"CCC000638280",
+[
+"HIT 107 X"
+]
+],
+[
+"Feather River College",
+"CCC000035702",
+[
+"HIT 107 X"
+]
+],
+[
+"Merritt College",
+"CCC000629580",
+[
+"HIT 107 X"
+]
+],
+[
+"Pasadena City College",
+"CCC000503961",
+[
+"HIT 107 X"
+]
+],
+[
+"Santa Ana College",
+"CCC000570837",
+[
+"HIT 107 X"
+]
+],
+[
+"Southwestern College",
+"CCC000535926",
+[
+"HIT 107 X"
+]
+]
+],
+"never_had_a_course":false
+},
 "NRSR M11GZ":{
 "former_courses":[
 [
@@ -64271,109 +61297,6 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
-},
-"PARA M1045":{
-"former_courses":[
-[
-"Allan Hancock College",
-"CCC000517898",
-[
-"LPPS 110"
-]
-],
-[
-"Chabot College",
-"CCC000601700",
-[
-"LPPS 110"
-]
-],
-[
-"Chaffey College",
-"CCC000446304",
-[
-"LPPS 110"
-]
-],
-[
-"City College of San Francisco",
-"CCC000372408",
-[
-"LPPS 110"
-]
-],
-[
-"Coastline Community College",
-"CCC000175249",
-[
-"LPPS 110"
-]
-],
-[
-"Cuesta College",
-"CCC000567346",
-[
-"LPPS 110"
-]
-],
-[
-"Cuyamaca College",
-"CCC000307164",
-[
-"LPPS 110"
-]
-],
-[
-"El Camino College",
-"CCC000569534",
-[
-"LPPS 110"
-]
-],
-[
-"Fresno City College",
-"CCC000319193",
-[
-"LPPS 110"
-]
-],
-[
-"Fullerton College",
-"CCC000580725",
-[
-"LPPS 110"
-]
-],
-[
-"Pasadena City College",
-"CCC000420794",
-[
-"LPPS 110"
-]
-],
-[
-"Riverside City College",
-"CCC000136547",
-[
-"LPPS 110"
-]
-],
-[
-"Santa Rosa Junior College",
-"CCC000517838",
-[
-"LPPS 110"
-]
-],
-[
-"West Valley College",
-"CCC000627206",
-[
-"LPPS 110"
-]
-]
-],
-"never_had_a_course":false
 },
 "PEDS M10AA":{
 "former_courses":[
@@ -65519,39 +62442,6 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
-"PHIL M1005":{
-"former_courses":[
-[
-"Clovis Community College",
-"CCC000563078",
-[
-"PHIL 110"
-]
-],
-[
-"Fresno City College",
-"CCC000290242",
-[
-"ENGL 105"
-]
-],
-[
-"Madera College",
-"CCC000615297",
-[
-"PHIL 110"
-]
-],
-[
-"Reedley College",
-"CCC000323796",
-[
-"PHIL 110"
-]
-]
-],
-"never_had_a_course":false
-},
 "PHIL M1006":{
 "former_courses":[
 [
@@ -65700,121 +62590,6 @@
 "CCC000499161",
 [
 "PHIL 130"
-]
-]
-],
-"never_had_a_course":false
-},
-"PHIL M1038":{
-"former_courses":[
-[
-"American River College",
-"CCC000498188",
-[
-"PHIL 120"
-]
-],
-[
-"Cosumnes River College",
-"CCC000616207",
-[
-"PHIL 120"
-]
-],
-[
-"Cypress College",
-"CCC000619164",
-[
-"PHIL 120"
-]
-],
-[
-"Gavilan College",
-"CCC000125874",
-[
-"PHIL 120"
-]
-],
-[
-"Lake Tahoe Community College",
-"CCC000360147",
-[
-"PHIL 120"
-]
-],
-[
-"Los Medanos College",
-"CCC000313603",
-[
-"PHIL 120"
-]
-],
-[
-"Oxnard College",
-"CCC000570377",
-[
-"PHIL 120"
-]
-]
-],
-"never_had_a_course":false
-},
-"PHIL M1044":{
-"former_courses":[
-[
-"Cabrillo College",
-"CCC000382180",
-[
-"PHIL 110"
-]
-],
-[
-"Los Angeles City College",
-"CCC000415510",
-[
-"PHIL 110"
-]
-],
-[
-"Los Angeles Harbor College",
-"CCC000616458",
-[
-"PHIL 110"
-]
-],
-[
-"Los Angeles Pierce College",
-"CCC000189901",
-[
-"PHIL 110"
-]
-],
-[
-"Monterey Peninsula College",
-"CCC000287983",
-[
-"PHIL 110"
-]
-],
-[
-"Pasadena City College",
-"CCC000387593",
-[
-"PHIL 110"
-]
-],
-[
-"Victor Valley College",
-"CCC000206689",
-[
-"PHIL 110"
-]
-],
-[
-"Victor Valley College",
-"CCC000286173",
-[
-"PHIL 110"
 ]
 ]
 ],
@@ -67596,116 +64371,6 @@
 ],
 "never_had_a_course":false
 },
-"PHIL M1108":{
-"former_courses":[
-[
-"Bakersfield College",
-"CCC000603547",
-[
-"POLS 120"
-]
-],
-[
-"Berkeley City College",
-"CCC000519243",
-[
-"POLS 120"
-]
-],
-[
-"Chabot College",
-"CCC000547547",
-[
-"POLS 120"
-]
-],
-[
-"Crafton Hills College",
-"CCC000580598",
-[
-"POLS 120"
-]
-],
-[
-"Cypress College",
-"CCC000512623",
-[
-"POLS 120"
-]
-],
-[
-"De Anza College",
-"CCC000084491",
-[
-"POLS 120"
-]
-],
-[
-"Fullerton College",
-"CCC000340965",
-[
-"POLS 120"
-]
-],
-[
-"Grossmont College",
-"CCC000501221",
-[
-"POLS 120"
-]
-],
-[
-"Laney College",
-"CCC000373519",
-[
-"POLS 120"
-]
-],
-[
-"Merced College",
-"CCC000562447",
-[
-"POLS 120"
-]
-],
-[
-"Merritt College",
-"CCC000375363",
-[
-"POLS 120"
-]
-],
-[
-"Napa Valley College",
-"CCC000534830",
-[
-"POLS 120"
-]
-],
-[
-"Palomar College",
-"CCC000553421",
-[
-"POLS 120"
-]
-],
-[
-"American River College",
-"CCC000263833",
-[
-"POLS 120"
-]
-],
-[
-"Cosumnes River College",
-"CCC000498893",
-[
-"POLS 120"
-]
-]
-],
-"never_had_a_course":false
-},
 "PHOT M1031":{
 "former_courses":[
 [
@@ -68769,39 +65434,6 @@
 "CCC000313874",
 [
 "PHYS 210"
-]
-]
-],
-"never_had_a_course":false
-},
-"PHYS M1029":{
-"former_courses":[
-[
-"Cerritos College",
-"CCC000399657",
-[
-"PHYS 140"
-]
-],
-[
-"Cypress College",
-"CCC000336548",
-[
-"PHYS 140"
-]
-],
-[
-"Diablo Valley College",
-"CCC000297730",
-[
-"PHYS 140"
-]
-],
-[
-"Ventura College",
-"CCC000406644",
-[
-"PHYS 140"
 ]
 ]
 ],
@@ -74380,25 +71012,6 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
-"RTVF M1001":{
-"former_courses":[
-[
-"Cosumnes River College",
-"CCC000247551",
-[
-"FTVE 125"
-]
-],
-[
-"San Jose City College",
-"CCC000525611",
-[
-"FTVE 125"
-]
-]
-],
-"never_had_a_course":false
-},
 "SOCI M1007":{
 "former_courses":[
 [
@@ -75261,25 +71874,6 @@
 "CCC000557452",
 [
 "SOCI 110"
-]
-]
-],
-"never_had_a_course":false
-},
-"SOCI M1061":{
-"former_courses":[
-[
-"Norco College",
-"CCC000519989",
-[
-"SOCI 150"
-]
-],
-[
-"Riverside City College",
-"CCC000234090",
-[
-"SOCI 150"
 ]
 ]
 ],
@@ -76501,32 +73095,6 @@
 ],
 "never_had_a_course":false
 },
-"SOCS M1033":{
-"former_courses":[
-[
-"Cerritos College",
-"CCC000623767",
-[
-"GEOG 130"
-]
-],
-[
-"Santa Barbara City College",
-"CCC000554266",
-[
-"GEOG 130"
-]
-],
-[
-"Santa Barbara City College",
-"CCC000554269",
-[
-"GEOG 130"
-]
-]
-],
-"never_had_a_course":false
-},
 "SOCS M1044":{
 "former_courses":[
 [
@@ -77331,25 +73899,6 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
-},
-"SOCS M9003":{
-"former_courses":[
-[
-"Cabrillo College",
-"CCC000620714",
-[
-"GLST 102"
-]
-],
-[
-"Golden West College",
-"CCC000634542",
-[
-"GLST 102"
-]
-]
-],
-"never_had_a_course":false
 },
 "SPAN M1005":{
 "former_courses":[
@@ -79267,193 +75816,6 @@
 [
 "Riverside City College",
 "CCC000557271",
-[
-"THTR 114"
-]
-]
-],
-"never_had_a_course":false
-},
-"THTR M1061":{
-"former_courses":[
-[
-"Barstow Community College",
-"CCC000625256",
-[
-"THTR 114"
-]
-],
-[
-"CaÃ±ada College",
-"CCC000511997",
-[
-"THTR 114"
-]
-],
-[
-"Cerritos College",
-"CCC000567177",
-[
-"THTR 114"
-]
-],
-[
-"Chabot College",
-"CCC000618514",
-[
-"THTR 114"
-]
-],
-[
-"College of the Desert",
-"CCC000529298",
-[
-"THTR 114"
-]
-],
-[
-"Contra Costa College",
-"CCC000583483",
-[
-"THTR 114"
-]
-],
-[
-"Cosumnes River College",
-"CCC000551956",
-[
-"THTR 114"
-]
-],
-[
-"Cuesta College",
-"CCC000569494",
-[
-"THTR 114"
-]
-],
-[
-"De Anza College",
-"CCC000638006",
-[
-"THTR 114"
-]
-],
-[
-"Diablo Valley College",
-"CCC000575460",
-[
-"THTR 114"
-]
-],
-[
-"East Los Angeles College",
-"CCC000548269",
-[
-"THTR 114"
-]
-],
-[
-"Foothill College",
-"CCC000599600",
-[
-"THTR 114"
-]
-],
-[
-"Hartnell College",
-"CCC000561650",
-[
-"THTR 114"
-]
-],
-[
-"Irvine Valley College",
-"CCC000606004",
-[
-"THTR 114"
-]
-],
-[
-"Los Angeles Mission College",
-"CCC000566508",
-[
-"THTR 114"
-]
-],
-[
-"Los Angeles Pierce College",
-"CCC000556231",
-[
-"THTR 114"
-]
-],
-[
-"Los Angeles Valley College",
-"CCC000580904",
-[
-"THTR 114"
-]
-],
-[
-"Modesto Junior College",
-"CCC000560552",
-[
-"THTR 114"
-]
-],
-[
-"Monterey Peninsula College",
-"CCC000610375",
-[
-"THTR 114"
-]
-],
-[
-"Orange Coast College",
-"CCC000657547",
-[
-"THTR 114"
-]
-],
-[
-"Palo Verde College",
-"CCC000605464",
-[
-"THTR 114"
-]
-],
-[
-"Pasadena City College",
-"CCC000529257",
-[
-"THTR 114"
-]
-],
-[
-"San Bernardino Valley College",
-"CCC000552258",
-[
-"THTR 114"
-]
-],
-[
-"Sierra College",
-"CCC000503323",
-[
-"THTR 114"
-]
-],
-[
-"Victor Valley College",
-"CCC000564975",
-[
-"THTR 114"
-]
-],
-[
-"West Los Angeles College",
-"CCC000639905",
 [
 "THTR 114"
 ]
@@ -81466,46 +77828,6 @@
 [
 "Sacramento City College",
 "CCC000340133",
-[
-"THTR 113"
-]
-]
-],
-"never_had_a_course":false
-},
-"THTR M1185":{
-"former_courses":[
-[
-"Cypress College",
-"CCC000642420",
-[
-"THTR 113"
-]
-],
-[
-"Fullerton College",
-"CCC000603561",
-[
-"THTR 113"
-]
-],
-[
-"Glendale Community College",
-"CCC000650536",
-[
-"THTR 113"
-]
-],
-[
-"Glendale Community College",
-"CCC000651648",
-[
-"THTR 113"
-]
-],
-[
-"Santa Ana College",
-"CCC000600547",
 [
 "THTR 113"
 ]
@@ -84551,7 +80873,7 @@
 "never_had_a_course":false
 }
 },
-"count":3455,
+"count":3376,
 "never_had_a_course":4,
-"one_course_cards":2335
+"one_course_cards":2329
 }
