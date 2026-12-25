@@ -24,8 +24,9 @@ Sky 877 is still working. These are the short notes Rule 9a asks for; the closin
   it ready when `test` is green; the merge applies it. Read the six `kb_curation` rows back, then the three names in `kb/unified_titles.json` after
   the nightly fold. Then: the student counts include MAPCBES-CBES-1-001 and MAPCBES-CBEA-1-001 through a small hold list in place of the two ids in
   `kb/supabase_credential_volume.sql`, and the three names take the common subject Miramar's has (IDST).
-- **#5421, Sky 876's handoff.** Its privacy test failed because a rewrite shortened a table's name in `docs/reference/data_dictionary.md`. The fix
-  names both staging tables in full.
+- **#5421, Sky 876's handoff.** Its privacy test failed because a rewrite shortened a table's name in `docs/reference/data_dictionary.md`. Sky 877
+  pushed the fix (`ade55819`, both staging tables named in full; the 20 tests that read the file pass). It merges itself on green. Then rebuild the
+  docs index in this file's pull request (#5430, draft): `python3 kb/_build_docs_index.py`.
 - **To read back:** #5423 (CCC000520534 and CCC000585241 with no C-ID after the nightly load), #5422 (one real save in
   `nc_cip_category_decisions`), #5410 (cards 4.1 to 4.5 after the daily build), #5420 (the PLO shares once `priority_items.json` rebuilds).
 
@@ -54,7 +55,17 @@ Asked of Sam: 115 to 119. The rest wait their turn, five at a time. Answers go i
 ## Next
 1. The two open pull requests above.
 2. Sam's answers on 115 to 119, then 120 to 124.
-3. Memory sweep: `admin-tab-side-menu`, then `ctdl-partner-exchange`. Checked so far for the first: Sam has moved Admin into Settings
-   (`cobi_nav`, saved 2026-11-01), the sites are still a list in `cobi_orgs.js`, and the Finance phrase scope belongs to
-   [`org-phrase-scope-auth`](reference/lanes/org-phrase-scope-auth.md). **Phase 3 stays held until Sam signs off.**
+3. Memory sweep: `admin-tab-side-menu`, then `ctdl-partner-exchange`; the old lane moves word for word to `docs/roadmap_archive_11.md` under
+   *Moved from lanes/admin-tab-side-menu.md (S877 memory sweep)*. **Phase 3 stays held until Sam signs off.** Read live for the first,
+   2026-12-25, and not yet written:
+   - `cobi_nav` holds 55 rows, 7 of them categories, 9 hidden. Sam last saved it on 2026-11-01, and Admin sits in Settings, so NEXT ① is done.
+   - NEXT ② (the Finance phrase scope) belongs to [`org-phrase-scope-auth`](reference/lanes/org-phrase-scope-auth.md). NEXT ③ (the sites as a table)
+     is not built: `cobi_orgs.js` still holds the list, and no such table exists.
+   - Five rows name tabs that are gone: `canonical-subj4`, `chatbot`, `cr-reference`, `knowledge-base`, `unified-courses`. They change nothing.
+   - Four items have no row, so everyone sees them: two public links, `csm-workspace` (its door for a signed-out teammate is on purpose) and
+     `cpl-stories`, the My CPL Stories manager. Whether that last one should show to the public is open; its pane checks the sign-in either way.
+   - Three tabs read *Not checked* in the surface map, down from five: `activities-projects`, `military-partnerships`, `exhibit-adoption`. No
+     public table has row security off (179 tables).
+   - Added since the lane was written: the live-session banner, the Public Library list (#2300), Funding approvers (#2984), the Save button
+     (#2593) and the UI pass (#2019).
 4. The rest of `docs/session_877_handoff.md`, from *Then, from the lanes' NEXT lines*.
