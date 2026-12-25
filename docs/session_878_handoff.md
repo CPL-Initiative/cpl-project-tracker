@@ -234,3 +234,35 @@ Mode: one session, tail mode. Counts at the start: 3 programs ready (census of 0
 Mode: single (3 programs ready, 0 rotation captures, 0 outline runs left, 90 hunt rows past their date).
 Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$5 (an estimate from about 235k tokens of context, not measured) + $0 paid reads; 12:12-12:52 UTC. Collected: 0/0 rows; outline rows 0.
 Substantive PRs merged: 1 (#5466). Waiting on COBIx: #5467 @ a49760f7. Hunt rows added: 1 (0 closed, 1 rechecked).
+
+**The 13:12Z firing** (S878n, 2026-12-25). The queue lock was free and taken as `S878n 2026-12-25T13:12Z`. No pull request was open: #5467 (the renamed-course credit) merged at 12:54Z on COBIx's No blockers, and #5468 at 13:09Z. No daily dashboard dispatch (today's ran at 06:13Z, success). COBIx's newest note on #3358 is of Dec 22; nothing there waits on the queue.
+
+Mode: one session, tail mode. Counts at the start: 3 programs ready (census of 08:20Z, floor 25; 30 more wait on a reader change), no rotation capture due, no outline run left for Dec 25 UTC, 90 of 217 hunt rows past their date.
+
+**Two outline readers learn the common-course layout (#5469, labeled for COBIx's review).** The two rows were `hunt-courses-gavilan-pdf-outlines-skipped` and `hunt-courses-sequoias-common-number-no-objectives`, both dated Dec 12. A full read files no page text and the session cannot reach either host, so college page read 51791261072 printed six of the PDFs from a runner (two plans under `kb/college_reads/`, each page 200).
+- **Gavilan.** The eleven common-course outlines print one numbered list under `STUDENT LEARNING OUTCOMES/OBJECTIVES:` or `STUDENT LEARNING OUTCOMES/COURSE OBJECTIVES:`. `pdf_parse` reads it as the SLOs and, marked `objectives_same_as_slos`, as the objectives (San Mateo's mark). ECON C2002 prints the common three, a line "Part 2", then the college's four. SPAN 23 and PHIL 23 print the SLO heading with nothing under it; that is their recorded reason.
+- **College of the Sequoias.** The five outlines print `Common Course Objectives:` over the objectives table (ASTR C1001 prints 3, MATH C2210 prints 11). `COS_OBJ_HEAD` takes that form.
+- Gavilan's parser fingerprint moved. Trial 47837112086 parsed again as filed (12 of 12 rows) and carries the new fingerprint with `gavilan_recall.json`. Thirty of the 31 test files that read the reader pass; `commons_data_status_build_test.py` fails the same check without the change.
+- No read and no load ran. The outline queue offers neither college a reread (it reads the census verdict, never the filed PDF reads), so each reread is a hand-written `.run`.
+
+**Monterey Peninsula's Chemistry A.S.: pinned, and the catalog answered a challenge (this PR).** 36656 is pinned to `chemistry-as` in `kb/program_requirements_reconcile.json`. Read 51791132899 (`only=36656`) read no page: `robots.txt` at catalog.mpc.edu answered a challenge, 0 pages in 7 seconds. The price step refused the run; nothing was filed and nothing spent. Nothing was tried around it. A live read at about 13:15Z shows both Chemistry rows as they were, unchecked.
+- 39344 has no pin. A hand pin binds only where the heading prints the program's title, and "Chemistry, Associate in Science for UC Transfer" prints no "UCTP". The filed captures hold 42 programs titled UCTP at 25 colleges (10 not found, 2 on a claimed page). That is a new reader row.
+- **Decided, Sam's to revise** (`d-wrong-live-row-is-replaced-by-reread-of-named-keys-s878n`): Sam's Dec 13 message stops keep-better rereads. A live, unchecked row that a hunt row shows was read from another program's page is replaced by a read of that key and `step=reread` for that one record, its receipt holding the before-values. Not carried out: the catalog did not answer.
+
+**Not done this firing.** The click-through recheck on issue #5465 (the CER procedures run starts at about 15:10Z). The pin's built set (Dec 26). The three Library rebuild notes. Steps 5 to 9 were not read again (the 12:16Z read stands). The harvest lane file is unchanged; the hunt rows and this section hold what moved.
+
+| Hunt row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-mpc-catalog-challenge-s878n` (new) | catalog.mpc.edu's `robots.txt` answered a challenge; read 51791132899 read no page | The CPL queue | Dec 26 |
+| `hunt-programs-uctp-title-heading-not-matched-s878n` (new) | the heading test finds no "UCTP" in "for UC Transfer"; 42 programs carry the word | Sky (Programs) | Dec 29 |
+| `hunt-programs-mpc-36656-39344-chemistry-filed-from-each-others-page-s872n` | the read with `only=36656`, then the reread of that one record | Sky (Programs) | Dec 26 |
+| `hunt-courses-gavilan-pdf-outlines-skipped` | after #5469: read the eleven outlines (index 47832682455, new-only), then load | Sky (Courses) | Dec 26 |
+| `hunt-courses-sequoias-common-number-no-objectives` | after #5469: read the five outlines by name, then load | Sky | Dec 26 |
+
+`cpl_memory` rows: `m-gavilan-sequoias-common-course-outline-layouts-read-s878n`, `f-mpc-catalog-robots-challenge-36656-pinned-not-read-s878n`, `f-uctp-title-word-not-printed-in-catalog-headings-s878n`, `d-wrong-live-row-is-replaced-by-reread-of-named-keys-s878n` (undo: delete the slugs).
+
+**For the next firing.** 1. Merge sweep: #5469 on COBIx's No blockers; this PR is low-risk. 2. After #5469 merges, Gavilan's eleven as the night's full outline read, and the Sequoias's five. 3. Monterey Peninsula: one read with `only=36656` on a branch that holds the pin; if the catalog answers, the reread of that record. 4. Issue #5465, after a CER procedures run. 5. The UCTP heading words, tested with the found-pages recall test. 6. The pin's built set (Dec 26).
+
+**Open at the end:** #5469 (the two readers; ready, labeled `cobix-review`) and this PR (the pin, the hunt rows and this section; low-risk). Branches not to be landed stay as the 07:12Z firing listed them.
+
+**Let go:** no PR subscription, check-in or artifact watch was made. No vault note (a night firing writes none). The queue lock is released.
