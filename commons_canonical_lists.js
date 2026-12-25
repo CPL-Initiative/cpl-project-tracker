@@ -115,7 +115,7 @@
     /* Until the Priority List file is in, the job has no name here and nothing is said about it. */
     var name = it ? (it.list === "sam" ? "job " + it.list_n + ", " : "") + it.name : PRIO.data ? "a job that is no longer on the Priority List" : "this job";
     /* An item the list does not carry is counted here, never dropped in silence. */
-    var here = r && r.by ? bagFor(state.tab).rows.filter(function (x) { return r.by[x.code]; }).length : 0, off = r && r.by && bagFor(state.tab).rows.length ? r.n - here : 0;
+    var here = r && r.by ? bagFor(state.tab).rows.filter(function (x) { return r.by[x.code || x.title]; }).length : 0, off = r && r.by && bagFor(state.tab).rows.length ? r.n - here : 0;
     var said = !r ? "Reading " + name + "…" : r.failed ? "The items of " + name + " could not be read, so the whole list shows." : r.by
       ? "Filtered to " + name + ": " + fmt(rows.length) + (rows.length === 1 ? " row" : " rows") + (r.words ? ", " + r.words : "") + "." + (off > 0 ? " " + fmt(off) + (off === 1 ? " more is" : " more are") + " not on this list now." : "")
       : "Working on " + name + ". This list cannot show its items as rows, so the whole list shows and the job is beside it.";
@@ -1976,7 +1976,7 @@
     var bag = bagFor(tab);
     var q = state.query.trim().toLowerCase(), only = jobRows();
     var rows = bag.rows.filter(function (r) {
-      if (only && !only[r.code]) return false;
+      if (only && !only[r.code || r.title]) return false;
       var st = rowStatus(tab, r);
       if (state.statusFilter !== "all" && st !== state.statusFilter) return false;
       if (QUEUES[tab] && !inQueue(tab, r, state.queueFilter)) return false;
@@ -2894,7 +2894,7 @@
     var K = roundOf(id), r = state.jobRead[id], st = state.round = { job: id, K: K, D: r.D, items: r.round, held: [], skipped: [], names: {}, i: 0, from: 0, end: 0, log: [], msg: "", edit: null, busy: false, loading: true };
     /* The holds, the common subjects and the courses saved already are read beside the items. Without the holds a held course only shows again. */
     function safe(p, miss) { return p.then(function (v) { return v; }, function () { return miss; }); }
-    Promise.all([safe(loadSaver().then(function () { return readCuration(K.hold, ["list_hold"]); }), []), safe(getJSON("kb/discipline_canonical_subj4.json"), {}), K.start ? safe(K.start(), null) : null]).then(function (got) {
+    Promise.all([safe(loadSaver().then(function () { return readCuration(K.hold, ["list_hold"]); }), []), safe(getJSON("kb/discipline_canonical_subj4.json"), {}), K.start ? safe(K.start(st.items), null) : null]).then(function (got) {
       var by = {}, saved = got[2];
       got[0].forEach(function (x) { if (String(x.value || "") !== "") by[x.course_id] = holdNote(x.value); });
       Object.keys(got[1].disciplines || {}).sort().forEach(function (n) { var c = got[1].disciplines[n].canonical_subj4; st.names[n] = (c ? c + " " : "") + n; });
@@ -2939,7 +2939,7 @@
     return roundSend(st, function () {
       /* The one course's own rulings are the round's, unless its answers belong to another round (a confirm's do). */
       var own = !sub || K.rule === st.K.rule;
-      return K.check(it, ans, own ? st.D : null, Object.keys(st.names)).then(function (got) {
+      return K.check(it, ans, own ? st.D : null, Object.keys(st.names), roundName(st)).then(function (got) {
         var one = {}; one[it.key] = true;
         function rest(rows) { return st.K.rest ? st.K.rest(x, sub ? { full: one } : got, rows) : { item: null, gone: [it.key] }; }
         if (got.D && own) st.D = got.D;
@@ -3005,10 +3005,13 @@
   /* A read as an answer. A split needs a subject for each course, so it opens the form instead of saving. A confirm's Change starts
      from one course of the subject, with no answer filled in. */
   function roundEdit(st, x, ans) {
+    editFrom(st, x, ans);
+    st.msg = ""; repaint(st.K.one && x.open.length > 1 ? "#ccol-round-course" : "#ccol-round-answer");
+  }
+  function editFrom(st, x, ans) {
     var to = ans.to || [], one = !!st.K.one, first = one ? st.K.one(x, x.open[0].id, function () { return ""; }).other : x.other;
     st.edit = { ruling: first || ans.ruling, to: to.slice(0, 1), secondary: [], words: "", of: (x.courses || []).map(function () { return ans.ruling === "split" ? "" : to[0] || x.now; }), keeps: ans.ruling === "split" ? to[0] : "", hint: ans.ruling === "split" ? to : [],
       course: one ? x.open[0].id : "" };
-    st.msg = ""; repaint(one && x.open.length > 1 ? "#ccol-round-course" : "#ccol-round-answer");
   }
   /* The form's answer in the shape the job saves; a split's subjects run in the order of its courses, the one that keeps the number first. */
   function roundAnswer(st, x) {
@@ -3035,7 +3038,7 @@
     }
     pick("ccol-round-answer", "Your answer", it.answers || K.answers, E.ruling, function (v) { E.ruling = v; });
     if (E.ruling === "move") {
-      pick("ccol-round-to", "Move it to", subjects, E.to[0], function (v) { E.to = [v]; if (E.secondary[0] === v) E.secondary = []; });
+      pick("ccol-round-to", K.to || "Move it to", subjects, E.to[0], function (v) { E.to = [v]; if (E.secondary[0] === v) E.secondary = []; });
       if (K.second) pick("ccol-round-also", "Also list it under (optional)", [["", "No second subject"]].concat(subjects.slice(1).filter(function (o) { return o[0] !== E.to[0]; })), E.secondary[0], function (v) { E.secondary = [v]; });
     }
     if (E.ruling === "crosslist") pick("ccol-round-to", "Also list it under", subjects, E.to[0], function (v) { E.to = [v]; });
@@ -3052,7 +3055,7 @@
     function lacks(ans) { return K.lacks(it, ans) || (E.ruling === "split" && E.of.some(function (n) { return !n; }) ? "Give every course a subject." : ""); }
     var now = roundAnswer(st, x), lack = lacks(now);
     box.appendChild(el("div", { class: "ccol-ai-acts" }, [press(lack ? "Save" : "Save: " + roundSaid(st, it, now, K), "a", function () { var ans = roundAnswer(st, x), miss = lacks(ans); if (miss) { st.msg = miss; repaint("#ccol-round-answer"); } else roundSave(ans, sub); }, true),
-      press("Cancel", "", function () { st.edit = null; st.msg = ""; repaint("#ccol-round"); })]));
+      x.start ? null : press("Cancel", "", function () { st.edit = null; st.msg = ""; repaint("#ccol-round"); })]));
     return box;
   }
   function roundView(it) {
@@ -3089,8 +3092,12 @@
       });
       if (x.reads.length > 1) box.appendChild(el("p", { text: K.two }));
       x.reads.forEach(function (r) { var w = roundSaid(st, x, r); box.appendChild(el("div", { class: "ccol-round-read" }, [bar100(r.conf, w), el("span", { text: w.charAt(0).toUpperCase() + w.slice(1) + "." + (r.why ? " " + r.why + "." : "") })])); });
+      if (x.start && !st.edit) editFrom(st, x, x.start);
       if (st.edit) box.appendChild(roundForm(st, x, function (t, k, go, main) { return press(t, k, go, !!main, !!main); }, titleOf));
-      else {
+      if (x.start) {
+        box.appendChild(el("div", { class: "ccol-ai-acts" }, [press("Skip", "s", roundSkip), press("Hold", "h", roundHold, true), undo]));
+        box.appendChild(el("p", { class: "ccol-src", text: "Keys: a saves, s Skip, h Hold, u Undo. " + K.note }));
+      } else if (!st.edit) {
         var acts = x.reads.map(function (r, i) {
           return r.ruling === "split" ? press("Split it", i ? "" : "a", function () { roundEdit(st, x, r); }, true, !i) : press("Save: " + roundSaid(st, x, r), i ? "" : "a", function () { roundSave(r); }, true, !i);
         });

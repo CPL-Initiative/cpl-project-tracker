@@ -148,7 +148,7 @@
       var res = { ok: true, taken: 0, status: 0 };
       return batches.reduce(function (p, b) {
         return p.then(function () {
-          var inList = b.ids.map(function (id) { return '"' + id.replace(/"/g, "") + '"'; }).join(",");
+          var inList = b.ids.map(function (id) { return '"' + id.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"'; }).join(",");
           return fetch(REST + "/kb_curation?course_id=in.(" + encodeURIComponent(inList) + ")&field=eq." + encodeURIComponent(b.field)
             + "&reviewer_email=eq." + encodeURIComponent(s.email) + (b.at ? "&reviewed_at=eq." + encodeURIComponent(b.at) : "") + "&select=course_id,field",
             { method: "DELETE", headers: headers({ Prefer: "return=representation" }) })
