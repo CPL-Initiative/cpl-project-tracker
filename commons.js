@@ -930,9 +930,9 @@
     SUBJ.on = !cm && !!(a && a[0] === "subjects");
     RECORD.on = !!(a && a[0] === "details" && a[1] === "decisions");
     RECORD.id = RECORD.on && a[2] ? a.slice(2).join("/") : "";
-    /* The front page College Collections replaced keeps no address a person can reach: the router (commons_addresses.js) sends
-       #commons/jobs, /needs-you and /card on before they arrive here. Its drawing goes in step 8's second part. */
-    FRONT.on = !cm && !!(a && /^(front|jobs|needs-you|card)$/.test(a[0]));
+    /* No address opens the front page College Collections replaced. Only its own tests still draw it, by the switch they set, until step
+       8's second part takes its drawing and those tests away. */
+    FRONT.on = !!window.CPL_COMMONS_FRONT_PAGE && !DATA.on && !SUBJ.on && !RECORD.on && !(a && a[0] === "lists");
     LISTS.on = !DATA.on && !SUBJ.on && !RECORD.on && !FRONT.on;
     OVER.bar = LISTS.on && a && a[0] === "bar" ? "commons/bar/" + a.slice(1).map(encodeURIComponent).join("/") : "";
     OVER.course = LISTS.on && a && a[0] === "course" ? String(a[1] || "") : "";
@@ -942,7 +942,9 @@
        address stops opening it. */
     FRONT.job = FRONT.focus && a[0] === "jobs" ? (/^\d+$/.test(a[1] || "") ? +a[1] : /^[a-z][a-z0-9-]*$/.test(a[1] || "") ? a[1] : 0) : 0;
     FRONT.view = FRONT.job && a[2] === "view" ? { view: true, item: a[3] || "", panel: a[4] === "panel", at: a[4] === "panel" ? a[5] || "" : "", code: a[4] === "panel" ? a.slice(6).join("/") : "" } : null;
+    FRONT.course = FRONT.on && a && a[0] === "course" ? String(a[1] || "") : "";
     FRONT.card = FRONT.on && a && a[0] === "card" ? String(a[1] || "") : "";
+    FRONT.bar = FRONT.on && a && a[0] === "bar" ? "commons/bar/" + a.slice(1).map(encodeURIComponent).join("/") : "";
     if (SUBJ.on) { SUBJ.view = a.slice(1).join("/"); return true; }
     /* The bar and the panel leave the list as it was; every other address names one, or opens the first. */
     if (LISTS.on) { if (!overAddress()) LISTS.tab = (a && a[0] === "lists" ? a.slice(1).join("/") : "") || "subjects"; return true; }

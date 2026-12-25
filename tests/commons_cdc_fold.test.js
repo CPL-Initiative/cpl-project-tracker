@@ -40,7 +40,7 @@ function load(hash, o) {
   o = o || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div class="cpl-tab-pane" id="tab-commons"><div class="main-container"><div id="commons-root">Loading</div></div></div></body></html>',
     { url: "https://example.org/index.html" + (hash || "#commons"), runScripts: "dangerously", pretendToBeVisual: true });
-  const w = dom.window, store = {};
+  const w = dom.window, store = {}; w.CPL_COMMONS_FRONT_PAGE = true;
   w.__store = store;
   /* One clock for the page and for the test's own tiles() (S878n, 2026-12-25): a capture's age is read to the
      millisecond, so a college that turned 30 days old between the draw and the compare failed (F1) on main

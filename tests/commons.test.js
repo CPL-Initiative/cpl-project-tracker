@@ -91,7 +91,7 @@ function load(opts) {
   const hash = opts.hash == null ? "#commons" : opts.hash;
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="tab-commons"><div id="commons-root" style="padding:28px;">Loading</div></div></body></html>',
     { url: "https://example.org/" + hash, runScripts: "dangerously" });
-  const w = dom.window;
+  const w = dom.window; w.CPL_COMMONS_FRONT_PAGE = true;
   w.fetch = opts.fetch || responder(files());
   if (opts.session) {
     const bag = () => { const o = {}; return { getItem: (k) => (k in o ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: (k) => { delete o[k]; } }; };

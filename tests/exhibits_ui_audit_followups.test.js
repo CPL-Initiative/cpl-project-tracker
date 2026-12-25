@@ -41,7 +41,7 @@ function paneBody() {
 function loadCommons(hash, opts) {
   opts = opts || {};
   const dom = new JSDOM("<!doctype html><html><head></head><body>" + paneBody() + "</body></html>", { url: "https://example.org/index.html" + hash, runScripts: "dangerously", pretendToBeVisual: true });
-  const w = dom.window, store = {};
+  const w = dom.window, store = {}; w.CPL_COMMONS_FRONT_PAGE = true;
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
   w.Element.prototype.scrollIntoView = function () {};
   w.scrollTo = () => {};
@@ -77,7 +77,7 @@ const KEEPS = [{ field: "title_sweep_kept", reviewed_at: "2026-12-15T15:15:34.22
 function loadExhibits(hash, opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="exhibits-root">Loading</div></body></html>', { url: "https://example.org/" + hash, runScripts: "dangerously" });
-  const w = dom.window, asked = [];
+  const w = dom.window, asked = []; w.CPL_COMMONS_FRONT_PAGE = true;
   w.fetch = function (url) {
     url = String(url); asked.push(decodeURIComponent(url));
     const ok = (b) => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(b))) });
@@ -163,7 +163,7 @@ function loadExhibits(hash, opts) {
   // ── (5) the way back on a cold Exhibits address, with no Commons script but commons_back.js ──
   for (const hash of ["#exhibits/held", "#exhibits/list", "#coci-lookup/list/doubt"]) {
     const dom = new JSDOM("<!doctype html><html><head></head><body>" + paneBody() + "</body></html>", { url: "https://example.org/index.html" + hash, runScripts: "dangerously" });
-    const w = dom.window, t = w.document.createElement("script");
+    const w = dom.window, t = w.document.createElement("script"); w.CPL_COMMONS_FRONT_PAGE = true;
     t.textContent = BACK_SRC; w.document.body.appendChild(t);
     w.dispatchEvent(new w.CustomEvent("cpl-tab-activated", { detail: { tab: hash.slice(1).split("/")[0] } }));
     await settle(5);

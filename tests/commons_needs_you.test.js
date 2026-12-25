@@ -91,7 +91,7 @@ function load(hash, opts) {
   opts = opts || {};
   const body = PANES.map((t) => '<div class="cpl-tab-pane" id="tab-' + t + '" data-tab="' + t + '"><div class="main-container"><div id="' + t + '-root">Loading</div></div></div>').join("");
   const dom = new JSDOM("<!doctype html><html><head></head><body>" + body + "</body></html>", { url: "https://example.org/index.html" + (hash || ""), runScripts: "dangerously" });
-  const w = dom.window, store = {}, calls = [];
+  const w = dom.window, store = {}, calls = []; w.CPL_COMMONS_FRONT_PAGE = true;
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
   w.scrolled = [];
   w.Element.prototype.scrollIntoView = function () { w.scrolled.push(this.id || this.tagName); };

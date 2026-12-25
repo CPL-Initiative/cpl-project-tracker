@@ -32,7 +32,7 @@ function load(hash, o) {
   o = o || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div class="cpl-tab-pane" id="tab-commons"><div class="main-container"><div id="commons-root">Loading</div></div></div></body></html>',
     { url: "https://example.org/index.html" + (hash || "#commons"), runScripts: "dangerously", pretendToBeVisual: true });
-  const w = dom.window, store = {};
+  const w = dom.window, store = {}; w.CPL_COMMONS_FRONT_PAGE = true;
   w.__store = store;
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
   if (o.width) Object.defineProperty(w, "innerWidth", { value: o.width, configurable: true });

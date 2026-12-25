@@ -63,7 +63,7 @@ function load(hash, opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="tab-commons"><div class="main-container"><div id="commons-root">Loading</div></div></div></body></html>',
     { url: "https://example.org/index.html" + (hash || "#commons"), runScripts: "dangerously", pretendToBeVisual: true });
-  const w = dom.window, o = {}, calls = [];
+  const w = dom.window, o = {}, calls = []; w.CPL_COMMONS_FRONT_PAGE = true;
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in o ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: (k) => { delete o[k]; } }, configurable: true });
   const answers = Object.assign({}, opts.answers || {});
   const summary = opts.summary || [];

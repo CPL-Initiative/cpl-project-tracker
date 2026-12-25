@@ -54,7 +54,7 @@ function load(hash, opt) {
   opt = opt || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="tab-commons"><div id="commons-root">Loading</div></div></body></html>',
     { url: "https://example.org/index.html" + (hash || ""), runScripts: "dangerously" });
-  const w = dom.window, o = {}, calls = [];
+  const w = dom.window, o = {}, calls = []; w.CPL_COMMONS_FRONT_PAGE = true;
   let sess = opt.sess || null;
   if (opt.coarse) w.matchMedia = (q) => ({ matches: /pointer:\s*coarse/.test(q), addListener() {}, removeListener() {} });
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in o ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: (k) => { delete o[k]; } }, configurable: true });

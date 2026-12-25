@@ -114,7 +114,7 @@ function rest(url) {
 function loadExhibits(hash) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="exhibits-root">Loading</div></body></html>',
     { url: "https://example.org/" + hash, runScripts: "dangerously" });
-  const w = dom.window;
+  const w = dom.window; w.CPL_COMMONS_FRONT_PAGE = true;
   const files = { "kb/exhibits_review.json": REVIEW, "kb/status/commons.json": J("kb/status/commons.json"), "kb/status/exhibit.json": J("kb/status/exhibit.json") };
   w.fetch = function (url) {
     url = String(url);
@@ -146,7 +146,7 @@ function loadCommons(hash) {
   files["kb/exhibits_review.json"] = REVIEW;
   const body = '<a class="skip-link" href="#main">Skip to the content</a>' + PANES.map((t) => '<div class="cpl-tab-pane" id="tab-' + t + '" data-tab="' + t + '"><div class="main-container"><div id="' + t + '-root">Loading</div></div></div>').join("");
   const dom = new JSDOM("<!doctype html><html><head></head><body>" + body + "</body></html>", { url: "https://example.org/index.html" + hash, runScripts: "dangerously", pretendToBeVisual: true });
-  const w = dom.window, store = {};
+  const w = dom.window, store = {}; w.CPL_COMMONS_FRONT_PAGE = true;
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
   w.Element.prototype.scrollIntoView = function () {};
   w.scrollTo = () => {};

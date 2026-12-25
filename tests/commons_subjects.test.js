@@ -53,7 +53,7 @@ const FILES = {
 function load(hash, files) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="tab-commons"><div id="commons-root">Loading</div></div></body></html>',
     { url: "https://example.org/index.html" + (hash || ""), runScripts: "dangerously" });
-  const w = dom.window, o = {};
+  const w = dom.window, o = {}; w.CPL_COMMONS_FRONT_PAGE = true;
   let writes = 0;
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in o ? o[k] : null), setItem: (k, v) => { writes++; o[k] = String(v); }, removeItem: (k) => { delete o[k]; } }, configurable: true });
   const all = Object.assign({}, FILES, files || {});

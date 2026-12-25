@@ -74,7 +74,7 @@ const saveOf = (raw, at) => ({ course_id: "_UNCLASSIFIED::" + raw, field: "unifi
 function load(hash, live) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div class="cpl-tab-pane" id="tab-commons"><div class="main-container"><div id="commons-root">Loading</div></div></div></body></html>',
     { url: "https://example.org/index.html" + (hash || "#commons"), runScripts: "dangerously", pretendToBeVisual: true });
-  const w = dom.window, store = {}, calls = [];
+  const w = dom.window, store = {}, calls = []; w.CPL_COMMONS_FRONT_PAGE = true;
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
   w.Element.prototype.scrollIntoView = function () {};
   w.CPL_SESSION = { get: () => (live.signedIn ? REVIEWER : null), isFresh: () => true, ensureFresh: () => Promise.resolve(live.signedIn ? REVIEWER : null),
