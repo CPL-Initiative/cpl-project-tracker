@@ -26,6 +26,9 @@ Sky 877 is still working. These are the short notes Rule 9a asks for; the closin
 - **#5431, the ten course claims (ready, low-risk):** merges itself once `test` is green. All 34 tests that read its files pass. It asks COBIx one
   question, whether the member export lists a held course twice when it is already in its home.
 - **#5432, one note each for the side menu and the partner exchange (draft):** mark it ready once its tests finish, then it merges itself.
+- **#5433, the My CPL Stories tab shows only to the MAP team (draft, a migration, so COBIx reviews it):** once `test` is green on `3cdd547b`, mark
+  it ready and post *Ready for COBIx review on <head SHA>*. Its merge applies one new `cobi_nav` row. Read the row back
+  (`kind='tab' and key='cpl-stories'`, audience `signed_in`), then change Next 1 of `docs/reference/lanes/admin-tab-side-menu.md`.
 - **This file is #5430 (draft).** Merge `main` in, then `python3 kb/_build_docs_index.py`, before it is marked ready.
 - **To read back:** #5423 (CCC000520534 and CCC000585241 with no C-ID after the nightly load), #5422 (one real save in
   `nc_cip_category_decisions`), #5410 (cards 4.1 to 4.5 after the daily build), #5420 (the PLO shares once `priority_items.json` rebuilds).
@@ -57,8 +60,7 @@ Asked of Sam: 115 to 119. The rest wait their turn, five at a time. Answers go i
 2. Sam's answers on 115 to 119, then 120 to 124.
 3. **Memory sweep:** `admin-tab-side-menu` and `ctdl-partner-exchange` are one note each (#5432). Take the next workstreams from
    [`roadmap.md`](reference/roadmap.md): any lane file without the line *This is the one note for this workstream*. **Phase 3 stays held until
-   Sam signs off.** Open from the side menu note: *My CPL Stories* has no row in `cobi_nav`, so its tab shows to every visitor; a row of its own
-   goes through a committed migration.
+   Sam signs off.**
 4. **The ten C-ID claims are held** in #5431. `kb/reference/cid_claim_holds.json` has
    each home and why; five hold an ASCCC approval under another C-ID, which is the home. It also gives West Los Angeles' ADDICST 1 its renamed home
    (ADDS M1010; it had left the member export), and the apply script now counts approvals, so Mt. San Antonio keeps AJ 110. **After the merge and
