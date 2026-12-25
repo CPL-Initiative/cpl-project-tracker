@@ -12,16 +12,14 @@ Sky 879 is still working when this is written (18:51Z). It is a saving checkpoin
 the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, the Pipeline tab, a new KB note
 and the whole-harvest measure (no re-mint, no data load, no tab change).
 
-## The live notes (19:45Z; newer than the checkpoint's copy)
-- **Merged:** #5485 (the checkpoint) and #5483 (step 5b, the *confirm* and *doubt* rounds; COBIx *No blockers*). The tenth compact's line is on #3358.
+## The live notes (19:50Z; newer than the checkpoint's copy)
+- **Merged:** #5485 (the checkpoint) and #5483 (step 5b, the *confirm* and *doubt* rounds; COBIx *No blockers*). The eleventh compact's line is on #3358.
 - **#5486 merged (19:32Z; COBIx *No blockers*):** the round's form saves the reason a person typed.
 - **[#5488](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5488) OPEN,** ready and subscribed since 19:39Z, head `5ca26889`, `claude/cid-folds-follow-remints`: `python3 kb/_build_cid_pattern_folds.py --refresh` brings the C-ID fold file up to today (Priority List job `foldstale`, 66 to none: 25 renumbered,
   38 landed, 3 left out). Every test that reads the file passes. `check_generated.sh` is clean. **Left:** post its Ready line once `test` passes on that head. **Then an option for COBIx:** let main's job run `--refresh` after the members file changes, so nobody has to remember it.
-- **Step 6, first part, is built** on `claude/cc-step-6-fold-rounds` (pushed, no pull request yet; on #5486's branch, so once #5486 merges run `git rebase --onto origin/main claude/cc-round-reason-saved`). `foldlook` and `foldretire` rounds, 76 of 76 tests, both fields under DR-04, the lane
-  line, no accessibility findings, seven deliberate breaks all caught. **It opens after #5488 merges** (then `git rebase --onto origin/main d9ec57e3`, since #5486 is on `main` now). Left on it:
-  1. **Done (19:41Z, `62f7a621`):** the reader `kb/fold_rulings.py`; the rule that Honors and *With Support* courses only stay; the wording and the label; 77 of 77 tests.
-  2. **After #5488 merges:** `refresh()` carries the rulings out before it renumbers (*fold* moves a held row to `folded`, dated, `ruled_by` *A reviewer*; *keep* puts `ruling` on the held or emptied row, and the page and the front page skip such a row; *With Support* never folds), with the
-     reader's tests in `tests/cid_pattern_folds_test.py`. Then the generated-file check, one more look at 1440 and 390, and the pull request (`cobix-review`, *CC step 6 of the PR order*).
+- **Step 6, first part, is finished** on `claude/cc-step-6-fold-rounds` (pushed, no pull request yet): the `foldlook` (88 common courses for 237 local ones) and `foldretire` (85) rounds, the reader `kb/fold_rulings.py`, and a refresh that carries the rulings out (a course ruled *fold*
+  joins the folds, one ruled *keep* moves to `kept`, an M-ID ruled *retire* or *keep* moves to `ruled_mids`; *With Support* never folds). The page needed no change for it. The re-mint playbook now files the live rulings first. Eight deliberate breaks of the carry, all caught. **The branch
+  sits on a local stand-in for #5488 (`7f43b753`), so it opens only after #5488 merges:** `git rebase --onto origin/main 7f43b753 claude/cc-step-6-fold-rounds`, then `--refresh` once more, `check_generated.sh`, a look at 1440 and 390, and the pull request (`cobix-review`, *CC step 6 of the PR order*).
 - **#5403 is closed:** the My College public layer passed again at 19:28Z. Still to read back: Sierra's two codes and the #5463 landings.
 - 82 of the 85 M-IDs still show their courses on the page: the fold is a label in its own file, which the members file does not read. None of the 82 holds a course that did not fold.
 - **Then `nosubj`, its own branch.** `kb/exhibit_subject_out/worklist.json`: 22 items (`title`, `why`, `issuer`, `exhibits`; 3 have `suggested`, a code from the title's words, *never a decision*). Save `kb_curation` `_CREDENTIAL_REVIEW::<title>` field `subj_override` (the
