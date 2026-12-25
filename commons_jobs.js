@@ -698,7 +698,7 @@
     skills: ["credential", "credentials"], held: ["course", "courses"], hunt: ["course", "courses"], titles: ["title", "titles"], exhibit: ["title", "titles"] };
   function parked(id, g) {
     var u = PARK_UNIT[id] || ["item", "items"];
-    return PARK_STATUS[g.status] + ", " + Number(g.n).toLocaleString("en-US") + " " + u[g.n === 1 ? 0 : 1] + ". " + g.reason + (g.names && g.names.length ? ": " + g.names.join(", ") : "") + ".";
+    return (PARK_STATUS[g.status] || "Parked") + ", " + Number(g.n).toLocaleString("en-US") + " " + u[g.n === 1 ? 0 : 1] + ". " + g.reason + (g.names && g.names.length ? ": " + g.names.join(", ") : "") + ".";
   }
 
   function bot(it) {

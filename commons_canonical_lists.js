@@ -2925,7 +2925,7 @@
     var C = window.CPL_COMMONS, O = window.CPL_COMMONS_ADDRESSES;
     if (!jobTable()) return null;
     return el("ul", { "data-parked": x.id }, x.parked.map(function (g) {
-      var to = String(g.to || "");
+      var to = String(g.to || (jobOf(x.id) || {}).to || "");   /* a group with no view of its own opens its job's */
       if (/^#collect(\/|$)/.test(to)) to = C && C.collectToBar ? "#" + C.collectToBar(to) : "";
       else to = O && O.home(to) || to;
       return el("li", { "data-park": g.k, "data-status": g.status }, [jobTable().parked(x.id, g) + " ", to.charAt(0) === "#" ? el("a", { class: "ccol-ai-go", href: to, text: "Open the view", "aria-label": "Open the view: " + x.name }) : null]);
@@ -3232,7 +3232,7 @@
       /* The round itself starts with its first item, so the line that names one is left to the jobs without a round. */
       var w = k[0] === "Start with" && r && r.round ? "" : J.said(it, k[0]); if (w) box.appendChild(el("p", { class: "ccol-ai-said" }, [el("strong", { text: k[1] + ": " }), w]));
     });
-    if (actedNode(it)) box.appendChild(actedNode(it));
+    var acted = actedNode(it); if (acted) box.appendChild(acted);
     if ((it.parked || []).length) { box.appendChild(el("div", { class: "ccol-ai-name", text: "Done and parked" })); box.appendChild(parkedNode(it)); }
     if (r && r.failed) box.appendChild(el("p", { class: "ccol-err", role: "status", text: "The items of this job could not be read. Reload the page to try again." }));
     if (r && r.items.length && !r.round) {   /* a round walks its items itself, in its own order */
