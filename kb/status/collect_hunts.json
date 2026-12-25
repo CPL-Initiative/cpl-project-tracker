@@ -2,14 +2,14 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 317,
+    "rows": 318,
     "frees": 26571,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 16,
       "courses": 26571,
-      "credentials": 846,
+      "credentials": 847,
       "other": 4646,
       "programs": 2488
     },
@@ -19,8 +19,8 @@
         "frees": 31055
       },
       "reader_fix": {
-        "rows": 10,
-        "frees": 1821
+        "rows": 11,
+        "frees": 1822
       },
       "outline_source": {
         "rows": 18,
@@ -5372,8 +5372,8 @@
       ],
       "from": "S796n night run, the 10:12Z firing of 2026-12-12",
       "found_on": "2026-12-12",
-      "recheck_on": "2026-12-25",
-      "recheck_note": "S862n, 2026-12-22 (the 06:12Z firing, Monday's rotation): not rechecked. Monday's five went to the colleges with the oldest loads (Palo Verde, Reedley, Santa Barbara City, Cypress, Chabot), with Southwestern and College of San Mateo on their own rows. Outcome not recorded."
+      "recheck_on": "2026-12-29",
+      "recheck_note": "S878n, 2026-12-25 (the 07:12Z firing): a live read at 08:00Z shows the five (19789, 19790, 19791, 33075, 33824) hold their rows of the 2026-10-17 load (run 38984695817), catalog year 2026-2027. Tail mode sends no keep-better reread, and each of the five listed at the coverage it already holds, so no paid read is owed for them. The 17 pages that answered HTTP 500 were not asked again this firing: outcome not recorded. A capture at Marin's turn in the rotation asks them."
     },
     {
       "area": "programs",
@@ -6684,8 +6684,8 @@
       "pillar": "Collect",
       "from": "S803n night run, the 08:12Z firing of 2026-12-13",
       "found_on": "2026-12-13",
-      "recheck_on": "2026-12-25",
-      "recheck_note": "S862n, the 08:12Z firing of 2026-12-22: Chabot's capture 50989280709 finished at 07:51Z: 288 of 288 pages answered, 234 kept, lists none, so Chabot needs no further step. College of San Mateo's three listed programs (41970, 42023, 42137) already hold live rows from the staged batch of 2026-12-16: a capture preview compares with the page reads filed in the college's sources.json, so it lists a program whose record was filed by hand. Read the live row of every program a preview lists before a paid read; the gap census (scripts/programs_ready_to_read.py) is the count that decides one. Monday's seven captures (Dec 22): Palo Verde, Reedley, Santa Barbara City, Cypress and Chabot list nothing to read; Southwestern met its robots.txt challenge; San Mateo is done. Thursday's rotation is the first firing of Dec 24 Pacific (06:12Z Dec 25)."
+      "recheck_on": "2026-12-29",
+      "recheck_note": "S878n, 2026-12-25 (the 06:12Z and 07:12Z firings, Thursday's rotation): five free captures. American River's first capture was refused on the old catalog hash; with the provenance record refiled, capture 51738937243 read the catalog whole and listed nothing new to read. Los Medanos's capture found its six pinned pages (read and live, load 51741267597). Diablo Valley's capture bound its seven pins (read and live, load 51742349026). Southwestern met its robots.txt challenge a fifth time. Merritt's capture 51738162774 answered 178 of 178 pages, kept 81 and listed one program, 33054 Psychology A.A.-T, with no live row; paid read 51748244745 ($0.08) and load 51748932535 put it in, 82 rows live at 07:40Z (#5456). Monday's rotation is the first firing of Dec 28 Pacific (06:12Z Dec 29)."
     },
     {
       "area": "exhibits",
@@ -9304,8 +9304,38 @@
       ],
       "from": "S803n night run, the 12:12Z firing of 2026-12-13",
       "found_on": "2026-12-13",
-      "recheck_on": "2026-12-25",
-      "recheck_note": "S862n, 2026-12-22 (the 06:12Z firing, Monday's rotation): not rechecked. Monday's five went to the colleges with the oldest loads (Palo Verde, Reedley, Santa Barbara City, Cypress, Chabot), with Southwestern and College of San Mateo on their own rows. Outcome not recorded."
+      "recheck_on": "2026-12-29",
+      "recheck_note": "S878n, 2026-12-25 (the 07:12Z firing): Copper Mountain's five are done (Dec 13). A live read at 08:00Z shows Evergreen Valley 07516 Engineering A.S. holds no row. No page that names Engineering was searched for this firing: outcome not recorded."
+    },
+    {
+      "area": "credentials",
+      "id": "hunt-credentials-status-pin-splits-scorecard-from-review-list-s878n",
+      "key": "hunt-credentials-status-pin-splits-scorecard-from-review-list-s878n",
+      "kind": "reader_fix",
+      "source": "#5455 (the credential watch of 2026-12-25), JS tests run 51751088331, suite (5), twice; scripts/pin_status_data.sh BUILT_SETS; tests/exhibits_review_list.test.js check (3)",
+      "reason": "A pull request that changes kb/it_ai_credential_catalog.json fails tests/exhibits_review_list.test.js whenever the status pin sits behind a change to the renamed-titles review list. scripts/pin_status_data.sh restores kb/status/commons.json and the catalog together or not at all, so a watch PR keeps main's current scorecard (review_list 24) while kb/credential_title_moves.json and kb/exhibits_review.json go back to the pin, and check (3), the scorecard holds both numbers, compares the two. The pin sat at 1e938f28 (2026-12-24T12:34Z, 101 commits behind) because Live data checks failed at 19:35Z Dec 24 and 01:28Z Dec 25 on commons_acted_durable.test.js (9 checks ran, floor 11); that test runs 11 checks on main's tree of 08:25Z Dec 25. The test passes on the PR's merge tree with no pin. Why commons_acted_durable ran 9 checks on those two runs was not determined.",
+      "examples": [
+        "#5455 suite (5): FAIL (3) the scorecard holds both numbers [24,0], on the first run and on one rerun",
+        "pin_status_data: held the data at pin 1e938f28 (101 commits behind this tree's main): 469 file(s) restored",
+        "Live data checks 51701913653 and 51654062009: commons_acted_durable.test.js ran 9 checks, floor is 11"
+      ],
+      "found_on": "2026-12-25",
+      "recheck_on": "2026-12-26",
+      "owner": "COBI",
+      "frees": {
+        "n": 1,
+        "what": "credentials"
+      },
+      "leaves_when": "the pin restores the scorecard's inputs with it (kb/credential_title_moves.json and kb/exhibits_review.json join the built set, or the check reads one tree), with a guard test, and the two Live data checks failures carry a recorded cause",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "pillar": "Collect",
+      "from": "S878n night run, the 07:12Z firing of 2026-12-25",
+      "college": "Statewide"
     },
     {
       "area": "programs",
