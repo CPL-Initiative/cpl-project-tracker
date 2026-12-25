@@ -63,16 +63,16 @@ Asked of Sam: 115 to 119. The rest wait their turn, five at a time. Answers go i
    - **#5404, Live data checks: fixed in #5437** (ready, tests only). `commons_acted_durable.test.js` took its held title from the live list, which
      Sam emptied on Dec 24; the test now brings its own. #5403 (My College, an HTTP 500): look at its next run.
    - **The lists page, Sam's words to COBIx, Dec 24, 4:17 to 4:25 PM PT: all built.** #5420 did the press anywhere on a card, the light selected box
-     and the *Higher-priority job first?* line. **#5438 (ready) does the last:** *"if one box is expanded and all others are as a result, their
+     and the *Higher-priority job first?* line. **#5438 (merged 03:00Z, Dec 25) does the last:** *"if one box is expanded and all others are as a result, their
      details should be readable."* A row of cards opens and closes together, and a row with nothing open stays short. Next: his look at the live page.
    - **#5439, COBIx's weekly test timings workflow (Sam pasted it, Dec 24, 6:50 PM PT):** branch `ci/test-durations-weekly`, COBIx's patch unchanged.
-     COBIx: No blockers on `02bebea0` (02:54Z). Once `test` passes, mark ready. Optional
+     COBIx: No blockers on `02bebea0` (02:54Z); marked ready, merges when `test` passes. Optional
      follow-up from COBIx: `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'` in its `env`, as `js-tests.yml` has. After the merge, check that it is an active workflow. COBIx's
      next suggestion, not asked for yet: split `csm_workspace.test.js`, which alone sets the slowest runner's time (422 s).
    - **Merged Dec 25: #5435 (02:47Z), #5437 (02:49Z), #5433 (02:49Z).** After a daily build, read back the courses of #5431 and #5435 (below).
    - **#5433 merged but its database step was undone** (run 51712243339: a trigger also writes `cobi_nav_log`, which the file did not declare), so the
-     My CPL Stories tab still shows to every visitor. **#5440 (draft, a migration) declares it** and adds a check for the 14 tables that keep a
-     history this way. Once `test` passes on `4b46e455`: mark ready and post the Ready line. After the merge, read the `cobi_nav` row back (none on
+     My CPL Stories tab still shows to every visitor. **#5440 (ready, COBIx: No blockers on `4b46e455`) declares it** and adds a check for the 14 tables that keep a
+     history this way. It merges when `test` passes. After the merge, read the `cobi_nav` row back (none on
      Dec 25, 02:52Z), then change Next 1 of the side menu lane.
    - Before the re-mint of the misfiled courses, `CNMH`, `DSPN` and `UAS Technology` go into `kb/reference/mq_disciplines.json`.
 1. The two open pull requests above.
@@ -90,10 +90,17 @@ Asked of Sam: 115 to 119. The rest wait their turn, five at a time. Answers go i
    Writing II* courses back in ENGL M1189.
    **Also found, one course shown as two cards:** AG-PS 128 L (7) is AG-PS 128 128 L (49) and AG-PS 104 (2) is AG-PS 104 104 (17), the state list's
    spelling · nine cards whose key is two C-IDs in one cell (*MATH 210, MATH 900 S*; 30 courses) · PHS 100 to 103 (63 courses) beside PH 100 to 103.
-   **Next, other groups that followed a claim they do not match.** 12,965 courses sit under a C-ID through their M-ID group; 754 groups (1,686
-   courses) share no title word with it. Many are right (bands under Major Ensemble). Plainly wrong: CHEM M1007 *Quantitative Analysis* (5) under
-   MATH 130 Finite Mathematics, on Coalinga's word; HUMA M1085 *Honors World Religions* (3) under PHIL 100 Introduction to Philosophy, on Moreno
-   Valley's. Rank them by how far the description is from the C-ID's, read each, and set the evidence aside as these five were.
+   **Next, other groups that followed a claim they do not match (branch `claude/groups-that-followed`, in work).** 12,834 courses sit under a published
+   C-ID through their M-ID group; 8,363 hold their own state approval, so **4,471 courses in 1,174 groups truly follow another college's entry**.
+   Test: compare each group's titles and catalog descriptions with the courses the state approved under every C-ID. On approved courses, their own
+   college left out, the right C-ID comes first 84.7% of the time and in the first three 98.0%. **112 groups (424 courses) need reading:** 84 (335)
+   are not in the first three or sit farther out than 98% of approved courses; 28 (89) follow a C-ID with no approved course to compare.
+   A person placed six groups on 2026-06-25 (ENGL M10TX, M1143, M1167, M1169, ESOL M1206 under ENGL 100; SPAN M10AG under SPAN 100): leave them.
+   Read so far, set aside: *Guitar I* to *IV* (59) and *Voice I* to *IV* (42) under MUS 160, whose text says *private instruction* and a *juried
+   performance*; *Quantitative Analysis* (5, chemistry; the approved one is business math); *Honors World Religions* (3); *Native American* and *Asian
+   American Literature* (13) under ENGL 120; *Economic Geography* (7) under GLST 102; *Introduction to Critical Thinking* (8) under PHIL 110 Logic;
+   *Swine Production* (5) under Agricultural Accounting. Second signal to run: does the follower's own college already hold another approved course
+   under that C-ID (*Watercolor I* beside its own *Painting*)? The mechanism is `set_aside` in `kb/promotions.json`, as #5435 did.
    **A privacy check refuses any command that names `excel_to_dashboard.py`** (an email address beside a web client name). It is respected. A
    candidate for the friction step.
 5. The rest of `docs/session_877_handoff.md`, from *Then, from the lanes' NEXT lines*.
