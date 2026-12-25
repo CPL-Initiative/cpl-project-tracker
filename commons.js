@@ -764,7 +764,7 @@
     }
     /* Beside the lists, never inside them: the lists draw their whole box again on every press. The box takes no room of its own, so the bar
        stands at the foot of the window over the whole page, as it did on the front page. */
-    if (!OVER.host || !document.documentElement.contains(OVER.host)) { OVER.host = el("div", { id: "cmn-over" }); OVER.host.style.display = "contents"; root.parentNode.insertBefore(OVER.host, root.nextSibling); }
+    if (!OVER.host || !document.documentElement.contains(OVER.host)) { OVER.host = el("div", { id: "cmn-over", cls: "cmf" }); OVER.host.style.display = "contents"; root.parentNode.insertBefore(OVER.host, root.nextSibling); }
     function seen() { seenHash = String(location.hash || ""); }
     return frontFiles().then(load).then(function (r) {
       F = window.CPL_COMMONS_FRONT;
