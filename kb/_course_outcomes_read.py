@@ -1498,6 +1498,15 @@ PDF_ITEM = re.compile(r"^\s*(\d{1,2})[.)]\s+(?=\S)")
 PDF_SLO = "STUDENT LEARNING OUTCOMES"
 PDF_OBJ = "COURSE OBJECTIVES"
 PDF_SPO = "STUDENT PERFORMANCE OBJECTIVES"
+# Gavilan's common-course-numbered outlines print one numbered list under one heading that names both kinds: "STUDENT
+# LEARNING OUTCOMES/OBJECTIVES:" (ENGL C1000) or "STUDENT LEARNING OUTCOMES/COURSE OBJECTIVES:" (ECON C2002), as
+# college page read 51791261072 printed them (2026-12-25, S878n). Full read 47839879771 parsed nothing from the eleven
+# such outlines, since the heading is neither PDF_SLO nor PDF_OBJ. The list files as the SLOs and again as the
+# objectives, the objectives marked objectives_same_as_slos, as a San Mateo outline whose objectives repeat its SLOs
+# is. ECON C2002 prints the common list, a line "Part 2", then the college's own list numbered from 1 again: the
+# divider line is dropped and the items keep their order. Read only where no plain SLO heading printed.
+PDF_SLO_OBJ = re.compile(r"^STUDENT LEARNING OUTCOMES\s*/\s*(COURSE )?OBJECTIVES$")
+PDF_PART_LINE = re.compile(r"^\s*Part\s+\d{1,2}\s*$")
 # A unit's objectives printed inline in the content table, in mixed case: "Student Performance Objectives:",
 # "Performance Objectives:", "Student Performance Objectives (SPO):" or a bare "Objectives:" mid-line (ART 10A, BOT 100,
 # POLS 1, ENVS 1). One item per unit, as the caps SPO heading gives; read only when neither caps heading printed any.
@@ -1603,13 +1612,25 @@ def pdf_parse(pages: list[str]) -> dict:
             obj_heading = "Student Performance Objectives" if objectives else None
     outcomes = pdf_items_cut(outcomes)
     objectives = pdf_items_cut(objectives)
+    slo_heading, same = ("Student Learning Outcomes" if slo else None), None
+    both = [(head, lines) for head, lines in secs if PDF_SLO_OBJ.match(head)]
+    if both and not slo:
+        head, lines = both[0]
+        slo_heading = "Student Learning Outcomes/%sObjectives" % ("Course " if PDF_SLO_OBJ.match(head).group(1) else "")
+        lead, outcomes = pdf_items([x for x in lines if not PDF_PART_LINE.match(x)])
+        outcomes = pdf_items_cut(outcomes)
+        if outcomes and not objectives:
+            objectives, obj_heading, obj_lead, same = list(outcomes), slo_heading, lead, True
     shape = "list" if len(outcomes) > 1 else ("paragraph" if outcomes else "none")
-    return {"shape": shape, "heading": "Student Learning Outcomes" if slo else None, "lead": lead,
-            "outcomes": outcomes, "maps_to": None, "parsed_from": "pdf",
-            "fingerprint": fingerprint(outcomes) if outcomes else None,
-            "objectives": objectives, "objectives_heading": obj_heading if objectives else None,
-            "objectives_lead": obj_lead if objectives else None,
-            "objectives_fingerprint": fingerprint(objectives) if objectives else None}
+    out = {"shape": shape, "heading": slo_heading, "lead": lead,
+           "outcomes": outcomes, "maps_to": None, "parsed_from": "pdf",
+           "fingerprint": fingerprint(outcomes) if outcomes else None,
+           "objectives": objectives, "objectives_heading": obj_heading if objectives else None,
+           "objectives_lead": obj_lead if objectives else None,
+           "objectives_fingerprint": fingerprint(objectives) if objectives else None}
+    if same:
+        out["objectives_same_as_slos"] = True
+    return out
 
 
 def pdf_read_one(reader, course: dict) -> dict:
@@ -1646,6 +1667,7 @@ def pdf_read_courses(reader, todo: list[dict], rows: list[dict], after=None) -> 
 
 PDF_PARTS = ("pdf_host", "pdf_sections", "_pdf_join", "pdf_items_cut", "pdf_items", "pdf_inline_spo", "pdf_parse", "pdf_read_one", "pdf_read_courses")
 PDF_PATTERNS = ("PDF_PAGE_HEAD", "PDF_CONTINUED", "PDF_HEAD", "PDF_CONTENT_HEAD", "PDF_TABLE_CUT", "PDF_TRAILER_CUT", "PDF_HOURS", "PDF_ITEM", "PDF_SPO_INLINE",
+                "PDF_SLO_OBJ", "PDF_PART_LINE",
                 "PDF_SPO_STOP", "LEAD", "LEAD_ENDS")
 
 
@@ -1888,7 +1910,9 @@ def needs_page_text(report: str | None) -> bool:
 # each item as its number, a space and the text, wrapped lines following; "Assignments:" follows the outcomes. Each
 # page opens with the course's title and the page number after a run of no-break spaces, and that line can fall
 # inside a list (ACCT 001's third outcome).
-COS_OBJ_HEAD = re.compile(r"^\s*(?:COS\s+)?Course\s+Objectives\s*:\s*$", re.I)
+# The common-course-numbered outline prints "Common Course Objectives:" over the same table (ASTR C1001, MATH C2210;
+# college page read 51791261072, 2026-12-25, S878n): full read 48490909051 filed SLOs and no objectives for five.
+COS_OBJ_HEAD = re.compile(r"^\s*(?:(?:COS|Common)\s+)?Course\s+Objectives\s*:\s*$", re.I)
 COS_SLO_HEAD = re.compile(r"^\s*Course\s+Outcomes\s*:\s*$", re.I)
 COS_TABLE_HEAD = re.compile(r"^[\s ]*(?:COS\s+)?Course\s+(?:Objectives|Outcomes)\s*$", re.I)
 COS_PAGE_HEAD = re.compile(r"^\s*[A-Z][A-Z&/]{1,6} [A-Z0-9]+: .*?[\s ]{3,}\d{1,3}\s*$")

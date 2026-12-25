@@ -51,5 +51,19 @@
   "objectives": 3,
   "first_objective": "Identify the premises of an argument.",
   "load_flag": "objectives_only_slo_link"
+ },
+ "ASTR_C1001": {
+  "outcomes": 3,
+  "objectives": 3,
+  "first_outcome": "Solar and Lunar Eclipses: Students will be able to sketch the relative locations of the Sun, Moon, and Earth during both solar and lunar eclipses.",
+  "first_objective": "Apply fundamental theoretical principles and evidence-based reasoning to explain how observations and data inform our current understanding of the universe and everyday phenomena.",
+  "load_flag": null
+ },
+ "MATH_C2210": {
+  "outcomes": 4,
+  "objectives": 11,
+  "first_outcome": "Students will be able to evaluate limits of single-variable functions graphically and computationally.",
+  "first_objective": "Compute the limit of a function and evaluate indeterminate forms using L'Hôpital's Rule.",
+  "load_flag": null
  }
 }

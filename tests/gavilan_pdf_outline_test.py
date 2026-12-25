@@ -90,6 +90,34 @@ check("ART 10A: a bare mid-line 'Objectives:' runs on until the next unit's hour
 check("no inline item swallows the next unit's hours line or the caps table header",
       not any(re.search(r"\b\d+ Hours\b", x) or "STUDENT PERFORMANCE" in x for x in bot["objectives"] + pols["objectives"] + art["objectives"]))
 check("a PDF with no SLO or objectives heading files none", none["shape"] == "none" and not none["objectives"], none)
+# The common-course-numbered layout (S878n; college page read 51791261072 of 2026-12-25): one list under a heading that
+# names both kinds. Full read 47839879771 parsed nothing from the eleven such outlines.
+c1000 = R.pdf_parse(pages("ENGL_C1000"))
+check("ENGL C1000: the three items under STUDENT LEARNING OUTCOMES/OBJECTIVES file as its SLOs, ending at COURSE CONTENT",
+      len(c1000["outcomes"]) == 3 and c1000["heading"] == "Student Learning Outcomes/Objectives"
+      and c1000["outcomes"][0] == "Read analytically to understand and respond to diverse academic texts."
+      and c1000["outcomes"][-1].endswith("proofreading written work."), c1000["outcomes"])
+check("ENGL C1000: the same list files as its objectives, marked as the SLO list again",
+      c1000["objectives"] == c1000["outcomes"] and c1000["objectives_same_as_slos"] is True
+      and c1000["objectives_heading"] == "Student Learning Outcomes/Objectives", c1000["objectives"])
+c2002 = R.pdf_parse(pages("ECON_C2002"))
+check("ECON C2002: STUDENT LEARNING OUTCOMES/COURSE OBJECTIVES, the lead apart, the common three then the college's four",
+      len(c2002["outcomes"]) == 7 and c2002["lead"] == "By the end of this course, a student should:"
+      and c2002["heading"] == "Student Learning Outcomes/Course Objectives"
+      and c2002["outcomes"][2] == "Analyze the effects of macroeconomic policies."
+      and c2002["outcomes"][3].startswith("Gather real-world data"), c2002["outcomes"])
+check("ECON C2002: the 'Part 2' divider, the page header and the content outline are in no item",
+      not any("Part 2" in x or "11/21/2025" in x or "Scarcity" in x for x in c2002["outcomes"]), c2002["outcomes"])
+check("an outline with the plain headings is read as before, with no same-as-SLOs mark",
+      "objectives_same_as_slos" not in acct and "objectives_same_as_slos" not in engl
+      and acct["heading"] == "Student Learning Outcomes")
+both = R.pdf_parse(["1/1/2026 1\nSTUDENT LEARNING OUTCOMES:\n1. Plain one.\n2. Plain two.\n"
+                    "STUDENT LEARNING OUTCOMES/OBJECTIVES:\n1. Other one.\nCOURSE CONTENT:\nTopics."])
+check("where a plain SLO heading printed, the combined heading is not read",
+      both["outcomes"] == ["Plain one.", "Plain two."] and not both["objectives"], both)
+phil = R.pdf_parse(pages("PHIL_23"))
+check("PHIL 23: an SLO heading with nothing under it files none (the content-table heading is no outcome)",
+      phil["shape"] == "none" and not phil["outcomes"] and not phil["objectives"], phil)
 
 # 3. the fingerprint
 base = R.parser_fingerprint("https://rccd.curriqunet.com/")
