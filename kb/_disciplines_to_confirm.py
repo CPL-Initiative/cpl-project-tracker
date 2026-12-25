@@ -23,6 +23,12 @@ code. Until then each card holding a local course under that code is counted as 
 the confirm action on the Courses List leaves it out, naming the owner and the recheck date. The remint groups a
 filing holds are counted from the newest kb/content_remint_out/<date>/plan.json when one is in the tree.
 
+EACH SUBJECT'S COURSES. `courses` on a by_discipline row names every tagged card under that common subject, for the
+confirm round in College Collections: "BUSI M1283:46;BUSI M1301:52w". The number is the card's score in the automatic
+check, 0 to 100 (the audit file itself is 10 MB, too big for the page), and a trailing w means the card waits on a
+statewide filing. Batch 1 leads, then the lowest score. It is one string because the file is written indented, and a
+list would put each course on a line of its own.
+
 Read by kb/_build_commons_status.py (the Courses row's facts.to_confirm), which main builds; this module writes no file.
 
   python3 kb/_disciplines_to_confirm.py            prints the counts
@@ -180,7 +186,7 @@ def build(root=ROOT):
         e = by.setdefault(d, {"cards": [], "batch1": 0, "pending": 0, "lifts": 0})
         b = bool(batch and i in batch)
         held = bool(open_codes & codes_of(i))
-        e["cards"].append((0 if b else 1, best[i], i))
+        e["cards"].append((0 if b else 1, best[i], i, held))
         e["batch1"] += b
         e["pending"] += held
         e["lifts"] += best[i] < READY - 1e-9 and best[i] + lift >= READY - 1e-9
@@ -189,7 +195,8 @@ def build(root=ROOT):
         e["cards"].sort()
         rows.append({"discipline": d or None, "code": (seed.get(d) or {}).get("canonical_subj4"),
                      "cards": len(e["cards"]), "batch1": e["batch1"], "pending": e["pending"],
-                     "lifts_to_ready": e["lifts"], "first": e["cards"][0][2]})
+                     "lifts_to_ready": e["lifts"], "first": e["cards"][0][2],
+                     "courses": ";".join("%s:%d%s" % (i, round(100 * v), "w" if w else "") for _, v, i, w in e["cards"])})
     rows.sort(key=lambda r: (-r["batch1"], -r["cards"], r["discipline"] or "~"))
     held_ids, held_source = _remint_held(root)
     pend = []

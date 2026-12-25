@@ -738,6 +738,13 @@ check("to confirm: every card sits under one common subject, and the list opens 
       and _tc.get("open") == "#coci-lookup/list/seedless" and all(0 <= r["pending"] <= r["cards"] and 0 <= r["batch1"] <= r["cards"] for r in _tc["by_discipline"]))
 check("to confirm: common subjects rank by their batch-1 cards, then by their cards",
       [(-r["batch1"], -r["cards"]) for r in _tc["by_discipline"]] == sorted((-r["batch1"], -r["cards"]) for r in _tc["by_discipline"]))
+_cs = {r["discipline"]: [re.fullmatch(r"(.+):(\d{1,3})(w?)", x) for x in r["courses"].split(";")] for r in _tc["by_discipline"]}
+check("to confirm: each common subject names its courses with a 0 to 100 score, one entry a card, and as many waiting as it counts",
+      all(len(_cs[r["discipline"]]) == r["cards"] and all(m and int(m[2]) <= 100 for m in _cs[r["discipline"]])
+          and sum(1 for m in _cs[r["discipline"]] if m[3]) == r["pending"] for r in _tc["by_discipline"]))
+check("to confirm: every tagged card is named once, and batch 1 leads its common subject",
+      len({m[1] for ms in _cs.values() for m in ms}) == _tc["cards"]
+      and all({m[1] for m in _cs[r["discipline"]][:r["batch1"]]} <= set(_tc["batch1_ids"] or []) for r in _tc["by_discipline"]))
 _bl = json.load(open(os.path.join(ROOT, DC.BATCH_LIST), encoding="utf-8"))
 check("to confirm: the batch 1 list names the commit and file it was copied from, and its count is its own",
       _bl["count"] == len(_bl["mids"]) == len(set(_bl["mids"])) and re.match(r"[0-9a-f]{40}$", _bl["source"]["commit"]) and _bl["source"]["file"] == DC.BATCH
