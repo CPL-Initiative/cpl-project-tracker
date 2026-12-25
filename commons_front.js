@@ -3200,32 +3200,14 @@
      The same test here: a card the file lists and a ruling names leaves the count, Jobs and Rulings to find. A
      card the build already took off the file is never subtracted twice, since only the file's cards count. Read-only,
      Range-paged (Rule 10 b), through the anon key the page already holds; a failed read keeps the file's count. */
-  var DOUBT = { url: "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/kb_curation", field: "ccr_procedure_request",
-    prefix: "_CCR_PROCEDURE_REQUEST::", page: 1000 };
+  /* The doubt rulings are live rows, the ones a misfile ruling is (commons_jobs.js rules.jobs.doubt), laid over the file's cards. */
   function doubtLive(M) {
     if (!M.doubtFile) return Promise.resolve(null);
-    var key = anonKey();
-    if (!key) return Promise.reject(new Error("COBI could not be reached from this page"));
-    /* The same headers the doubt page sends (coci_lookup.js loadRulings): apikey and Authorization, so both pages read
-       the rulings the same way (S770). */
-    var S = window.CPL_SESSION, base = S && typeof S.authHeaders === "function" ? S.authHeaders() : null;
-    var url = DOUBT.url + "?select=course_id,value,reviewed_at&field=eq." + DOUBT.field + "&course_id=like." + encodeURIComponent(DOUBT.prefix) + "%25&order=course_id.asc";
-    function page(from, acc) {
-      var h = { "apikey": key, "Authorization": (base && base.Authorization) || "Bearer " + key, "Range-Unit": "items", "Range": from + "-" + (from + DOUBT.page - 1) };
-      return fetch(url, { headers: h })
-        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-        .then(function (rows) { rows = rows || []; acc = acc.concat(rows); return rows.length < DOUBT.page ? acc : page(from + DOUBT.page, acc); });
-    }
-    return page(0, []).then(function (rows) {
-      var by = {};
-      rows.forEach(function (x) {
-        if (x.field && x.field !== DOUBT.field) return;
-        var v; try { v = JSON.parse(x.value); } catch (e) { return; }
-        if (v && v.mid) by[v.mid] = v;   /* ordered by key, whose time stamp sorts: the newest ruling on a card stands */
-      });
-      var at = {};
-      rows.forEach(function (x) { var v; try { v = JSON.parse(x.value); } catch (e) { return; } if (v && v.mid) at[v.mid] = x.reviewed_at || at[v.mid]; });
-      var left = M.doubtFile.filter(function (id) { var v = by[id]; return !(v && v.ruling && v.ruling !== "unsure"); });
+    var J = RULES.jobs.doubt;
+    return foldRulingsLive(J, RULES.merge(J, [])).then(function (D) {
+      var by = D.by, at = {};
+      Object.keys(by).forEach(function (id) { at[id] = by[id].at; });
+      var left = M.doubtFile.filter(function (id) { return !foldRuled(J, D, id); });
       var gone = M.doubtFile.filter(function (id) { return left.indexOf(id) < 0; });
       var last = gone.map(function (id) { return String(at[id] || "").slice(0, 10); }).sort().pop() || null;
       /* Each ruled card with its own date (COBIx, 2026-12-02: "2 more ruled Nov 10" was wrong for M1524, ruled Nov 9). */

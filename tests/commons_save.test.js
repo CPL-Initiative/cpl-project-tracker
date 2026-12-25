@@ -135,6 +135,10 @@ function rows(n) { const out = []; for (let i = 0; i < n; i++) out.push({ course
   m = mount({ signedIn: true, answer: function () { return { status: 200, rows: [] }; } });
   r = await m.S.take([{ course_id: "SUBJ:9", field: "subject_decision" }]);
   check("(4) a key with no row of the reviewer's reads nothing_of_yours", !r.ok && r.reason === "nothing_of_yours");
+  m = mount({ signedIn: true, answer: function () { return { status: 200, rows: [{ course_id: "ENGL M1001", field: "discipline" }] }; } });
+  r = await m.S.take([{ course_id: "ENGL M1001", field: "discipline", at: "2026-12-25T18:00:00.123456+00:00" }, { course_id: "ENGL M1002", field: "discipline" }]);
+  check("(4) ⭐ a key with the save's own time is taken back only while that save stands, and one without is asked for as before",
+    m.calls.length === 2 && m.calls.filter((c) => c.url.indexOf("&reviewed_at=eq.2026-12-25T18%3A00%3A00.123456%2B00%3A00&") > 0 && /M1001/.test(c.url)).length === 1 && m.calls.filter((c) => /reviewed_at=eq/.test(c.url)).length === 1, m.calls.map((c) => c.url).join(" "));
 
   // (5) decision tables
   m = mount({ signedIn: true });
@@ -176,7 +180,7 @@ function rows(n) { const out = []; for (let i = 0; i < n; i++) out.push({ course
 
   // (7) no write reads reviewer_email back
   check("(7) ⭐ no URL in commons_save.js selects reviewer_email or validated_by",
-    !/select=[^"'\s]*(reviewer_email|validated_by)/.test(SRC) && /var KB_SELECT = "course_id,field,value"/.test(SRC));
+    !/select=[^"'\s]*(reviewer_email|validated_by)/.test(SRC) && /var KB_SELECT = "course_id,field,value,reviewed_at"/.test(SRC));
 
   // governance (Rule 10 a3): the new field is mapped beside its precedent
   const gov = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "kb", "governance_surface_map.json"), "utf8"));

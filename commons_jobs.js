@@ -47,17 +47,26 @@
     foldlook: { file: "kb/reference/foldlook_rulings.json", field: "cid_pattern_fold_look", prefix: "_CID_FOLD_LOOK::",
       words: ["fold", "keep"], keyOf: function (r) { return r.item_key || foldlookKey(r); }, data: null, ready: null },
     foldretire: { file: "kb/reference/foldretire_rulings.json", field: "cid_pattern_fold_retire", prefix: "_CID_FOLD_RETIRE::",
-      words: ["retire", "keep"], keyOf: function (r) { return r.item_key || r.mid || null; }, data: null, ready: null }
+      words: ["retire", "keep"], keyOf: function (r) { return r.item_key || r.mid || null; }, data: null, ready: null },
+    /* The doubt rulings have no file: every one is a live row, the same row a misfile ruling is. */
+    doubt: { file: null, field: "ccr_procedure_request", prefix: "_CCR_PROCEDURE_REQUEST::",
+      words: ["move", "split", "keep", "crosslist"], keyOf: function (r) { return r.mid || null; }, data: null, ready: null }
   };
   function getFile(url) {
     return fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(url + " answered " + r.status); return r.json(); });
   }
-  /* { rows, by }: every row, and the standing row for each item. */
+  /* The second subjects of an also list: the Courses list files them under also, an older row and the file under to
+     (kb/misfile_rulings.py reads them the same way). */
+  function alsoOf(r) {
+    var a = [].concat(r.also || []).filter(Boolean);
+    return a.length ? a : [].concat(r.to || []).filter(Boolean);
+  }
+  /* { rows, by }: every row, and the standing row for each item. An also list with no subject cleared one, so it rules nothing. */
   function mergeRulings(J, rows) {
     var by = {};
     (rows || []).forEach(function (r) {
       var k = r && J.keyOf(r);
-      if (!k) return;
+      if (!k || (r.ruling === "crosslist" && !alsoOf(r).length)) return;
       var o = by[k], t = Date.parse(r.at || r.date || "") || 0, ot = o ? Date.parse(o.at || o.date || "") || 0 : -1;
       if (!o || t > ot || (t === ot && r.live)) by[k] = r;
     });
@@ -69,19 +78,22 @@
   function fileRulings(J) {
     return getFile(J.file).then(function (d) { return mergeRulings(J, ((d && d.rulings) || []).filter(function (r) { return r && r.ruling; })); }, function () { return null; });
   }
-  /* The live rows: value is the ruling word or a JSON object holding it ({ ruling, words, ... } and the item's fields). */
-  function liveRulings(J, D) {
-    if (!D) return Promise.resolve(D);
+  /* Every kb_curation row one query answers, 1,000 a page, through the key the page already holds. */
+  function curationRows(query) {
     var S = root && root.CPL_SESSION, base = S && typeof S.authHeaders === "function" ? S.authHeaders() : null, key = (base && base.apikey) || "";
     if (!key) return Promise.reject(new Error("COBI could not be reached from this page"));
-    var url = CURATION + "?select=course_id,field,value,reviewed_at&field=eq." + J.field + "&course_id=like." + encodeURIComponent(J.prefix) + "%25&order=course_id.asc";
     function page(from, acc) {
       var h = { "apikey": key, "Authorization": base.Authorization || "Bearer " + key, "Range-Unit": "items", "Range": from + "-" + (from + ROWS - 1) };
-      return fetch(url, { headers: h })
+      return fetch(CURATION + "?" + query, { headers: h })
         .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
         .then(function (rows) { rows = rows || []; acc = acc.concat(rows); return rows.length < ROWS ? acc : page(from + ROWS, acc); });
     }
-    return page(0, []).then(function (rows) {
+    return page(0, []);
+  }
+  /* The live rows: value is the ruling word or a JSON object holding it ({ ruling, words, ... } and the item's fields). */
+  function liveRulings(J, D) {
+    if (!D) return Promise.resolve(D);
+    return curationRows("select=course_id,field,value,reviewed_at&field=eq." + J.field + "&course_id=like." + encodeURIComponent(J.prefix) + "%25&order=course_id.asc").then(function (rows) {
       var live = [];
       rows.forEach(function (x) {
         var id = String(x && x.course_id || "");
@@ -116,7 +128,7 @@
   }
   /* What an answer does, in words: "move to ASTR Astronomy, and also list under PHYS Physics". name shows a subject with its code. */
   function misfileSaid(item, ans, name) {
-    var say = name || String, to = [].concat(ans.to || []).filter(Boolean).map(say), also = (ans.secondary || []).filter(Boolean).map(say);
+    var say = name || String, to = (ans.ruling === "crosslist" ? alsoOf(ans) : [].concat(ans.to || []).filter(Boolean)).map(say), also = (ans.secondary || []).filter(Boolean).map(say);
     return ans.ruling === "move" ? "move to " + to[0] + (also.length ? ", and also list under " + also.join(" and ") : "")
       : ans.ruling === "crosslist" ? "keep in " + say(item.now) + ", and also list under " + to.join(" and ")
       : ans.ruling === "split" ? "split between " + to.slice(0, -1).join(", ") + " and " + to[to.length - 1] : "keep in " + say(item.now);
@@ -126,25 +138,202 @@
     var to = (ans.to || []).filter(Boolean);
     if (ans.ruling === "keep") return "";
     if (ans.ruling === "split") return to.length > 1 ? "" : "Give the courses at least two different subjects.";
-    return !to.length ? "Choose a subject." : to[0] === item.now ? "It is already under " + item.now + "." : "";
+    return !to.length ? "Choose a subject." : to[0] === item.now ? "It is already under " + item.now + "."
+      : (ans.secondary || [])[0] === to[0] ? "Choose a second subject other than " + to[0] + ", or none." : "";
   }
   /* The same row the Courses list writes (coci_lookup.js ccRule): a new key for each save, so Undo takes back only this one. It
      writes no subject on the course, which waits for the next re-mint. before is the ruling it replaces, or null; a split says
      which course goes where in parts, as kb/reference/misfile_rulings.json does. */
-  function misfileRow(item, ans, before, at) {
+  function misfileRows(item, ans, before, at) {
     var when = new Date(at).toISOString().replace(/\.\d+Z$/, "Z"), J = RULINGS.misfile, also = (ans.secondary || []).filter(Boolean);
     var v = { mid: item.key, title: item.title, discipline_was: item.now, ruling: ans.ruling, to: ans.ruling === "keep" ? null : ans.ruling === "split" ? ans.to : ans.to[0], words: ans.words || "",
       similar: false, job: "misfile", via: "cc-round", confidence: ans.conf == null ? null : ans.conf, before: before || null };
     if (ans.ruling === "move" && also.length) v.secondary = also;
     if (ans.ruling === "split") v.parts = ans.parts || [];
-    return { course_id: J.prefix + when + "-" + item.key.replace(/\s+/g, "_"), field: J.field, value: v };
+    return [{ course_id: J.prefix + when + "-" + item.key.replace(/\s+/g, "_"), field: J.field, value: v }];
   }
-  var ROUNDS = { misfile: { items: misfileItems, said: misfileSaid, lacks: misfileLacks, row: misfileRow, rule: RULINGS.misfile, noun: "course", hold: "_CCR_LIST::" } };
+  function misfileFacts(item) {
+    return [{ label: "Its local courses", lines: item.courses.map(function (c) { return c.college + " " + c.code + ", " + c.title + (c.department ? " (local department: " + c.department + ")" : ""); }) }];
+  }
+  function under(item, name) { return "Common subject now: " + name(item.now) + "."; }
+
+  /* What a press may save, after its own fresh read: { rows, how } to send; or ruled, the ruling someone saved meanwhile; or stop, why
+     nothing is saved. D is the rulings as they stand now. */
+  function misfileCheck(item, ans, D) {
+    var J = RULINGS.misfile;
+    return liveRulings(J, D).then(function (N) {
+      var was = N.by[item.key] || null;
+      return isRuled(J, N, item.key) ? { D: N, ruled: was } : { D: N, rows: misfileRows(item, ans, was, Date.now()), how: "put" };
+    });
+  }
+  /* The rows these courses hold in these fields, { id: { field: value } }, 40 courses a request. */
+  function standing(ids, fields) {
+    var by = {}, left = ids.slice();
+    function next() {
+      if (!left.length) return by;
+      var some = left.splice(0, 40).map(function (id) { return '"' + id.replace(/"/g, "") + '"'; }).join(",");
+      return curationRows("select=course_id,field,value&field=in.(" + fields.join(",") + ")&course_id=in.(" + encodeURIComponent(some) + ")&order=course_id.asc,field.asc").then(function (rows) {
+        rows.forEach(function (x) { (by[x.course_id] = by[x.course_id] || {})[x.field] = x.value; });
+        return next();
+      });
+    }
+    return Promise.resolve().then(next);
+  }
+
+  /* confirm: one common subject at a time, for the courses whose common subject no seed, check or person has confirmed. A confirm
+     changes no subject; it says the one each course carries is right. The first answer covers the first-batch courses, the ones the
+     next re-mint waits on, with full credit; the other covers every course under the subject, with part credit (Sam, 2026-12-16).
+     Subjects with first-batch courses lead, then the more confident; the confidence is its courses' average score in the automatic
+     check. A course that waits on a statewide filing stays out. Change gives one course an answer of its own, as doubt does. */
+  var FULL = "discipline", PART = "discipline_bulk_confirm", ALSO = "cross_listed_disciplines";
+  function confirmItems(T) {
+    var first = {}; ((T && T.batch1_ids) || []).forEach(function (m) { first[m] = true; });
+    return ((T && T.by_discipline) || []).filter(function (r) { return r.discipline && r.courses; }).map(function (r) {
+      var all = r.courses.split(";").map(function (t) { var m = /^(.+):(\d+)(w?)$/.exec(t); return m && !m[3] ? { id: m[1], conf: Number(m[2]), first: !!first[m[1]] } : null; }).filter(Boolean);
+      return confirmLeft({ key: r.code || r.discipline, title: r.discipline, now: r.discipline, all: all }, {}, {});
+    }).filter(Boolean).sort(confirmOrder);
+  }
+  function confirmOrder(p, q) { return (q.reads[0].ruling === "first") - (p.reads[0].ruling === "first") || q.conf - p.conf; }
+  /* An item less the courses already saved: full and part name the courses that hold each kind of row. null when none is left. A
+     course confirmed with all of its subject's can still take a first-batch confirm, which outranks it. */
+  function confirmLeft(item, full, part) {
+    var some = Object.assign({}, item.part, part), open = item.all.filter(function (c) { return !full[c.id]; }), first = open.filter(function (c) { return c.first; }), rest = open.filter(function (c) { return !some[c.id]; }), reads = [];
+    function read(ruling, list, why) {
+      return { ruling: ruling, to: [], ids: list.map(function (c) { return c.id; }), conf: Math.round(list.reduce(function (n, c) { return n + c.conf; }, 0) / list.length), why: why };
+    }
+    if (first.length) reads.push(read("first", first, "The next re-mint waits on " + (first.length === 1 ? "it" : "them") + ". Full credit"));
+    if (rest.some(function (c) { return !c.first; })) reads.push(read("all", rest, "Part credit, as a confirm of many courses at once"));
+    return reads.length ? Object.assign({}, item, { all: open, part: some, reads: reads, conf: reads[0].conf, open: open.filter(function (c) { return c.first || !some[c.id]; }) }) : null;
+  }
+  function confirmSaid(item, ans, name) {
+    var n = ans.ids.length;
+    return "confirm " + (name || String)(item.now) + " for " + (ans.ruling === "first" ? "its " + count(n, "first-batch course", "first-batch courses") : n === 1 ? "its 1 course" : "all " + count(n, "course", "courses"));
+  }
+  /* A course the list has no title for has no local course under it now. titleOf.known is false until the list is in, and then
+     no course is called empty. */
+  function confirmLine(item, name, titleOf) {
+    var n = item.open.length, first = item.open.filter(function (c) { return c.first; }).length, gone = item.open.filter(function (c) { return !titleOf(c.id); }).length;
+    return count(n, "course waits", "courses wait") + " for a confirm" + (first ? ", " + first.toLocaleString("en-US") + " in the first batch" : "") + "." + (!titleOf.known ? "" : !gone ? " The list shows " + (n === 1 ? "it." : "them.")
+      : (n > gone ? " The list shows " + (n - gone).toLocaleString("en-US") + "." : "") + " No local course is under " + (n > gone ? "the other " + (gone === 1 ? "one" : gone.toLocaleString("en-US")) : n === 1 ? "it" : "them") + " now.");
+  }
+  /* The first batch by name, then the five the check is least sure of, which a confirm of all of them would take in too. */
+  function confirmFacts(item, titleOf) {
+    var first = item.open.filter(function (c) { return c.first; }), rest = item.open.filter(function (c) { return !c.first; }).sort(function (p, q) { return p.conf - q.conf; });
+    function lines(list, most) {
+      var out = list.slice(0, most).map(function (c) { var t = titleOf(c.id); return c.id + (t ? " " + t : titleOf.known ? " (no local course is under it now)" : "") + ", " + c.conf + " of 100"; });
+      return list.length > most ? out.concat("and " + (list.length - most).toLocaleString("en-US") + " more in the list") : out;
+    }
+    return [first.length ? { label: "The first batch, with the automatic check\u2019s score", lines: lines(first, 10) } : null,
+      rest.length ? { label: rest.length > 5 ? "The five the check is least sure of" + (first.length ? ", outside the first batch" : "") : first.length ? "The rest" : "The courses, with the automatic check\u2019s score", lines: rest.length > 5 ? lines(rest.slice(0, 5), 5) : lines(rest, 5) } : null].filter(Boolean);
+  }
+  /* The courses that hold a confirm already, read as the round opens: the file is as old as its last build. */
+  function confirmStart() {
+    return curationRows("select=course_id,field&field=in.(" + FULL + "," + PART + ")&order=course_id.asc,field.asc").then(function (rows) {
+      var got = { full: {}, part: {} };
+      rows.forEach(function (x) { got[x.field === PART ? "part" : "full"][x.course_id] = true; });
+      return got;
+    });
+  }
+  /* One row a course, as the Courses list saves a confirm (coci_lookup.js confSave). They go through CPL_COMMONS_SAVE.add, so a
+     course that holds a row keeps it, whoever saved it and whenever. */
+  function confirmRows(item, ans) {
+    return ans.ids.map(function (id) { return { course_id: id, field: ans.ruling === "first" ? FULL : PART, value: item.now, stamp: true }; });
+  }
+  function confirmCheck(item, ans) {
+    return standing(ans.ids, [FULL, PART]).then(function (S) {
+      var full = {}, part = {};
+      Object.keys(S).forEach(function (id) { if (S[id][FULL] != null) full[id] = true; if (S[id][PART] != null) part[id] = true; });
+      var ids = ans.ids.filter(function (id) { return !(full[id] || (ans.ruling === "all" && part[id])); }), kept = ans.ids.length - ids.length;
+      return ids.length ? { rows: confirmRows(item, Object.assign({}, ans, { ids: ids })), how: "add", kept: kept, full: full, part: part }
+        : { stop: "Not saved: " + (kept === 1 ? "that course already holds" : "all " + count(kept, "course", "courses") + " already hold") + " a saved common subject. That save stands.", full: full, part: part };
+    });
+  }
+  function confirmAfter(item, ans, res, name) {
+    var n = res.saved, kept = res.kept || 0, lost = res.refused || 0;
+    return "Confirmed " + name(item.now) + " for " + count(n, "course", "courses") + ". The daily update puts " + (n === 1 ? "it" : "them") + " in the reference."
+      + (kept ? " " + count(kept, "course", "courses") + " already held a saved common subject and stayed as saved." : "")
+      + (lost ? " The save stopped part way, so " + count(lost, "course was", "courses were") + " not saved. Press again to save the rest." : "");
+  }
+  /* What a save leaves of the subject, and the courses that no longer wait for full credit. */
+  function confirmRest(item, got, rows) {
+    var full = Object.assign({}, got.full), part = Object.assign({}, got.part);
+    (rows || []).forEach(function (r) { (r.field === PART ? part : full)[r.course_id] = true; });
+    return { item: confirmLeft(item, full, part), gone: Object.keys(full) };
+  }
+
+  /* doubt: the common courses whose description reads closer to another common subject. Both show, the closest other subject and the one
+     the course carries, each with its share of the match between the two. Votes by TOP code are in the file and are never shown. */
+  function doubtItems(file, D) {
+    return ((file && file.cards) || []).filter(function (x) { return !isRuled(RULINGS.doubt, D, x.id); }).map(function (x) {
+      var desc = x.desc || [], here = desc.filter(function (d) { return d[0] === x.discipline; })[0], other = desc.filter(function (d) { return d[0] !== x.discipline; })[0];
+      var a = other ? other[1] : 0, b = here ? here[1] : 0, share = a + b ? Math.round(100 * a / (a + b)) : 0;
+      var reads = other ? [{ ruling: "move", to: [other[0]], conf: share, why: "The share of its description that reads as this subject, of the two" }] : [];
+      reads.push({ ruling: "keep", to: [], conf: other ? 100 - share : 0, why: other ? "The share that reads as the subject it is under" : "" });
+      reads.sort(function (p, q) { return q.conf - p.conf; });
+      return { key: x.id, title: x.title || "", now: x.discipline || "", reads: reads, conf: reads[0].conf, colleges: x.colleges || 0, members: x.members || 0 };
+    }).sort(function (p, q) { return q.conf - p.conf; });
+  }
+  function doubtFacts(item) {
+    return item.members ? [{ label: "", lines: ["Taught as " + count(item.members, "local course", "local courses") + " at " + count(item.colleges, "college", "colleges") + ". Its row in the list has them under Details."] }] : [];
+  }
+  /* Subject names in a comma-separated value. Some hold a comma of their own ("Sign Language, American"), so the longest known name goes first. */
+  function namesIn(text, known) {
+    var out = [], left = String(text || "").trim(), all = known.slice().sort(function (p, q) { return q.length - p.length; });
+    while (left) {
+      var hit = all.filter(function (n) { return left === n || left.indexOf(n + ",") === 0; })[0] || left.split(",")[0];
+      out.push(hit.trim()); left = left.slice(hit.length).replace(/^[\s,]+/, "");
+    }
+    return out.filter(Boolean);
+  }
+  /* The Courses list's own rows (coci_lookup.js ccRule and ccSave): the ruling, and the subject that makes it land. A course in either
+     job has no confirmed home, so keeping it, alone or with a second subject, confirms the home in the same request. */
+  function doubtRows(item, ans, before, at, also) {
+    var when = new Date(at).toISOString().replace(/\.\d+Z$/, "Z"), J = RULINGS.doubt, to = (ans.to || [])[0] || null;
+    var v = { mid: item.key, title: item.title, discipline_was: item.now, ruling: ans.ruling, to: ans.ruling === "keep" ? null : to, words: ans.words || "",
+      similar: false, job: item.job || "doubt", via: "cc-round", confidence: ans.conf == null ? null : ans.conf, before: before || null };
+    if (ans.ruling === "crosslist") { v.also = also.filter(function (n) { return n !== to; }).concat(to); v.also_was = also; }
+    /* Every row takes the same save time: the save module sends rows with one and rows without in two requests. */
+    return [{ course_id: J.prefix + when + "-" + item.key.replace(/\s+/g, "_"), field: J.field, value: v, stamp: true },
+      ans.ruling === "crosslist" ? { course_id: item.key, field: ALSO, value: v.also.join(", "), stamp: true } : null,
+      { course_id: item.key, field: FULL, value: ans.ruling === "move" ? to : item.now, stamp: true }].filter(Boolean);
+  }
+  /* A saved common subject on the course stops the press: neither job lists a course that has one, so somebody saved it meanwhile. A
+     standing also list keeps its names; again is that row, which Undo files back. */
+  function doubtCheck(item, ans, D, known) {
+    var J = RULINGS.doubt;
+    return Promise.all([liveRulings(J, D || mergeRulings(J, [])), standing([item.key], [FULL, ALSO])]).then(function (got) {
+      var N = got[0], now = got[1][item.key] || {}, was = N.by[item.key] || null;
+      if (isRuled(J, N, item.key)) return { D: N, ruled: was };
+      if (now[FULL] != null) return { D: N, stop: "Not saved: " + now[FULL] + " was saved as the common subject of " + item.key + " after this page opened. That save stands." };
+      return { D: N, rows: doubtRows(item, ans, was, Date.now(), namesIn(now[ALSO], known || [])), how: "put",
+        again: now[ALSO] && ans.ruling === "crosslist" ? [{ course_id: item.key, field: ALSO, value: now[ALSO], stamp: true }] : [] };
+    });
+  }
+
+  /* What the page asks of a round: items to work, said (an answer in words), lacks (what an answer still needs), line and facts (what a
+     person judges by), check (the fresh read and the rows), after and note (what a save does), answers (the form's choices). One
+     press on a confirm covers many courses, so it adds start and less (who is saved already), rest and order (what a save leaves, and
+     where that goes), shows (the courses for the list beside it) and one (the course its Change works on). */
+  var MOVE = ["move", "Move it"], ALSOIN = ["crosslist", "Keep it, and also list it under another subject"], KEEP = ["keep", "Keep it where it is"];
+  var ROUNDS = {
+    misfile: { items: misfileItems, said: misfileSaid, lacks: misfileLacks, line: under, facts: misfileFacts, check: misfileCheck, rule: RULINGS.misfile, noun: "course", hold: "_CCR_LIST::",
+      rows: misfileRows, answers: [MOVE, ALSOIN, ["split", "Split it"], KEEP], second: true, two: "Two reads of it disagree. The more confident is first.", note: "A save moves nothing until the next re-mint.",
+      after: function (x, ans, res, name) { return "Saved: " + x.key + ", " + misfileSaid(x, ans, name) + ". It waits for the next re-mint."; } },
+    doubt: { items: doubtItems, said: misfileSaid, lacks: misfileLacks, line: under, facts: doubtFacts, check: doubtCheck, rule: RULINGS.doubt, noun: "course", hold: "_CCR_LIST::",
+      rows: doubtRows, answers: [MOVE, ALSOIN, KEEP], two: "Its description reads close to two subjects. The closer one is first.", note: "A save files the common subject. A moved course takes its new number at the next re-mint.",
+      after: function (x, ans, res, name) { return "Saved: " + x.key + ", " + misfileSaid(x, ans, name) + ". The daily update puts it in the reference." + (ans.ruling === "move" ? " It takes its new number at the next re-mint." : ""); } }
+  };
+  ROUNDS.confirm = { items: confirmItems, said: confirmSaid, line: confirmLine, facts: confirmFacts, check: confirmCheck, noun: "common subject", hold: "_CCR_LIST::confirm::",
+    rows: confirmRows, two: "There are two ways to confirm. The first covers the courses the next re-mint waits on.", note: "A confirm changes no course. It says the common subject is right.",
+    after: confirmAfter, start: confirmStart, less: confirmLeft, rest: confirmRest, order: confirmOrder,
+    shows: function (item) { return { ids: item.open.map(function (c) { return c.id; }), words: "the courses under " + item.now + " that wait for a confirm" }; },
+    one: function (item, id, titleOf) { return { key: id, title: titleOf(id), now: item.now, job: "confirm", reads: [], round: ROUNDS.doubt }; } };
 
   var JOBS = {
     confirm: { list: "courses", files: [COMMONS], pick: function (F) {
       var T = coursesFacts(F[COMMONS]);
-      return { keys: T.batch1_ids || [], words: "the first batch, the courses the next content re-mint waits on",
+      var named = (T.by_discipline || []).some(function (r) { return r.courses; });   /* no round until the counts name each subject's courses */
+      return { keys: T.batch1_ids || [], words: "the first batch, the courses the next content re-mint waits on", round: named ? confirmItems(T) : null,
         items: (T.by_discipline || []).map(function (r) {
           return { key: r.code || r.discipline, title: [r.code, r.discipline].filter(Boolean).join(" "), note: count(r.cards, "course", "courses") + (r.batch1 ? ", " + r.batch1 + " in the first batch" : "") };
         }) };
@@ -156,8 +345,9 @@
       var open = misfileItems(F[HELD], D);
       return { keys: open.map(function (x) { return x.key; }), words: "the courses with no ruling yet", round: open };
     } },
-    doubt: { list: "courses", files: ["kb/ccr_doubt.json"], pick: function (F) {
-      return { keys: (F["kb/ccr_doubt.json"].cards || []).map(function (c) { return c.id; }), words: "the common courses whose common subject is in doubt" };
+    doubt: { list: "courses", files: ["kb/ccr_doubt.json"], pick: function (F, D) {
+      var open = doubtItems(F["kb/ccr_doubt.json"], D);
+      return { keys: open.map(function (x) { return x.key; }), words: "the common courses whose common subject is in doubt", round: open };
     } },
     foldlook: { list: "courses", files: [FOLDS, RULINGS.foldlook.file], pick: function (F) {
       var J = RULINGS.foldlook, D = filedRulings(J, F), open = (F[FOLDS].flagged_for_review || []).filter(function (r) { return !isRuled(J, D, foldlookKey(r)); });
@@ -196,8 +386,8 @@
         return { keys: out.keys || null, items: out.items || [], words: out.words || "", round: out.round || null, D: D, offline: !!offline };
       }
       /* A job with a round reads the live rulings over its file, as the front page does. A failed live read keeps the file. */
-      var K = ROUNDS[id], D = K && filedRulings(K.rule, by);
-      return K ? liveRulings(K.rule, D).then(done, function () { return done(D, true); }) : done(null);
+      var rule = ROUNDS[id] && ROUNDS[id].rule, D = rule && filedRulings(rule, by);
+      return rule ? liveRulings(rule, D).then(done, function () { return done(D, true); }) : done(null);
     }).catch(function () { delete READ[id]; return { keys: null, items: [], words: "", failed: true }; });
     return READ[id];
   }

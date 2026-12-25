@@ -1320,16 +1320,16 @@ async function seedCommonsListsPhase(page, theme) {
 
 // The job round with its form open on a split (College Collections, step 4b). A stand-in reviewer session opens the buttons, and
 // nothing is pressed that saves.
-async function seedCommonsListsRound(page, theme) {
-  await seedCommonsListsJob(page, theme, "courses/job/misfile", false);
+async function seedCommonsListsRound(page, theme, job) {
+  await seedCommonsListsJob(page, theme, "courses/job/" + job, false);
   await page.waitForSelector("#commons-root #ccol-round [aria-keyshortcuts=s]", { state: "attached", timeout: 60000 });
   await page.evaluate(() => {
     const S = window.CPL_SESSION, s = { email: "reviewer@example.org", access_token: "check" }, q = (x) => document.querySelector("#commons-root #ccol-round " + x);
     S.get = () => s; S.isFresh = () => true;
     q("[aria-keyshortcuts=s]").click(); q("[aria-keyshortcuts=u]").click(); q("[aria-keyshortcuts=c]").click();
-    const a = q("#ccol-round-answer"); a.value = "split"; a.dispatchEvent(new Event("change", { bubbles: true }));
+    const a = q("#ccol-round-answer"); if (a.querySelector("[value=split]")) { a.value = "split"; a.dispatchEvent(new Event("change", { bubbles: true })); }
   });
-  await page.waitForSelector("#commons-root #ccol-round-of-0", { state: "attached", timeout: 20000 });
+  await page.waitForSelector("#commons-root " + (job === "confirm" ? "#ccol-round-course" : "#ccol-round-of-0"), { state: "attached", timeout: 20000 });
   await page.waitForTimeout(400);
 }
 
@@ -4074,7 +4074,15 @@ module.exports = {
     title: "CPL Commons canonical lists: the job round with its form open on a split, dark",
     routes: [{ hash: "commons/lists/courses/job/misfile", name: "lists-round-dark" }],
     widths: [390, 1440],
-    seed: (page) => seedCommonsListsRound(page, "dark"),
+    seed: (page) => seedCommonsListsRound(page, "dark", "misfile"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-confirm": {
+    file: "index.html",
+    title: "CPL Commons canonical lists: a common subject to confirm, with one of its courses given its own answer",
+    routes: [{ hash: "commons/lists/courses/job/confirm", name: "lists-confirm" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsRound(page, "light", "confirm"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-lists-job-dark": {

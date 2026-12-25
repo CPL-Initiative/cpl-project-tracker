@@ -41,36 +41,55 @@ check("(I) ⭐ a course with a ruling is not asked again, in the file or live", 
 check("(I) the rows it reads carry no TOP code", !/\btop\b/i.test(JSON.stringify(items)));
 
 /* (R) */
-const at = Date.UTC(2026, 11, 25, 17, 30, 0, 250), row = (ans, before) => K.row(items[0], ans, before || null, at);
+const at = Date.UTC(2026, 11, 25, 17, 30, 0, 250), row = (ans, before) => K.rows(items[0], ans, before || null, at)[0];
 const mv = row({ ruling: "move", to: ["Physics"], secondary: ["Chemistry"], conf: 95 }, { mid: "BIOL M1001", ruling: "unsure" });
 check("(R) ⭐ the row is the Courses list's own: its key, its field, and what it replaces", mv.course_id === "_CCR_PROCEDURE_REQUEST::2026-12-25T17:30:00Z-BIOL_M1001" && mv.field === "ccr_procedure_request" && mv.value.mid === "BIOL M1001"
   && mv.value.discipline_was === "Biology" && mv.value.ruling === "move" && mv.value.to === "Physics" && mv.value.secondary.join() === "Chemistry" && mv.value.confidence === 95 && mv.value.before.ruling === "unsure" && mv.value.similar === false, JSON.stringify(mv));
 check("(R) a keep names no subject, and an also list is saved as crosslist with one", row({ ruling: "keep" }).value.to === null && row({ ruling: "crosslist", to: ["Physics"] }).value.ruling === "crosslist" && row({ ruling: "crosslist", to: ["Physics"] }).value.to === "Physics");
 check("(R) the row reads back as a ruling on that course", J.rules.ruled(RULE, J.rules.merge(RULE, [Object.assign({ at: "2026-12-25T17:30:00Z" }, mv.value)]), "BIOL M1001"));
 check("(R) an answer that is no change, or names no subject, does not save", !!K.lacks(items[0], { ruling: "move", to: ["Biology"] }) && !!K.lacks(items[0], { ruling: "move", to: [] }) && !!K.lacks(items[0], { ruling: "split", to: ["Physics"] }) && !K.lacks(items[0], { ruling: "keep" }));
+/* COBIx on #5482: the Courses list files an also list's subjects under also, with to empty, and an also list it cleared as an empty one. */
+const mer = (r) => J.rules.merge(RULE, r), at1 = "2026-12-20T00:00:00Z", at2 = "2026-12-21T00:00:00Z";
+check("(R) ⭐ an also list saved from the Courses list is said with its subjects, and one that was cleared rules nothing", K.said(items[0], { ruling: "crosslist", to: null, also: ["Physics", "Chemistry"] }).endsWith("and also list under Physics and Chemistry") && J.rules.ruled(RULE, mer([{ mid: "X", ruling: "crosslist", also: ["Physics"], to: null, at: at1 }]), "X") && !J.rules.ruled(RULE, mer([{ mid: "X", ruling: "crosslist", also: [], to: null, at: at1 }]), "X") && mer([{ mid: "X", ruling: "move", to: "Physics", at: at1 }, { mid: "X", ruling: "crosslist", also: [], to: null, at: at2 }]).by.X.ruling === "move");
+check("(R) ⭐ a move cannot also list the course under the subject it moves to", !!K.lacks(items[0], { ruling: "move", to: ["Physics"], secondary: ["Physics"] }) && !K.lacks(items[0], { ruling: "move", to: ["Physics"], secondary: ["Chemistry"] }));
 
 /* The page. live: the kb_curation rows; refuse: the save is turned down; dead: the live read fails. */
 function mount(opt) {
-  const dom = new JSDOM('<!doctype html><html><head></head><body><div id="commons-root"></div></body></html>', { url: "https://example.org/index.html#commons/lists/courses/job/misfile", runScripts: "dangerously" }), w = dom.window;
+  const jobId = opt.job || "misfile";
+  const dom = new JSDOM('<!doctype html><html><head></head><body><div id="commons-root"></div></body></html>', { url: "https://example.org/index.html#commons/lists/courses/job/" + jobId, runScripts: "dangerously" }), w = dom.window;
   const store = { cpl_team_pass: "phrase" }, sent = [], live = opt.live || [];
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
   const s = opt.signedOut ? null : { email: "reviewer@example.org", access_token: "t" };
   w.CPL_SESSION = { get: () => s, isFresh: () => true, ensureFresh: () => Promise.resolve(s), authHeaders: (x) => Object.assign({ apikey: "k", Authorization: "Bearer k" }, x || {}) };
   w.prompt = () => "needs a look";
   const job = (id, n) => ({ id, name: "Job " + id, card: "courses", pillar: "Curate", list: "sam", list_n: n, metric: "12 courses to rule on", order: { stage: 3, stage_name: "Courses" }, rank: {}, prompt: "COBI Courses bot, lightning round\nStart with: BIOL M1001.\nHolds: Nothing moves before the next re-mint." });
-  const files = { "kb/status/priority_items.json": { generated_at: "2026-12-25T00:00:00Z", order_of_operations: { stages: [], gates: {}, cards: [] }, items: [job("misfile", 1), job("confirm", 2)], card_items: [] },
+  const files = { "kb/status/priority_items.json": { generated_at: "2026-12-25T00:00:00Z", order_of_operations: { stages: [], gates: {}, cards: [] }, items: [job("misfile", 1), job("confirm", 2), job("doubt", 3)], card_items: [] },
     "kb/reference/misfile_held.json": HELD, "kb/reference/misfile_rulings.json": FILE, "kb/discipline_canonical_subj4.json": { disciplines: { Biology: { canonical_subj4: "BIOL" }, Chemistry: { canonical_subj4: "CHEM" }, Physics: { canonical_subj4: "PHYS" } } },
-    "unified_courses_index.js": "window.UC=" + JSON.stringify(HELD.rows.map((r) => [r.mid, r.title, "BIOL", "Course"])) + ";" };
+    "unified_courses_index.js": "window.UC=" + JSON.stringify(HELD.rows.map((r) => [r.mid, r.title, "BIOL", "Course"]).concat(opt.courses || [])) + ";" };
+  Object.assign(files, opt.files || {});
   const answer = (ok, status, body) => Promise.resolve({ ok, status, headers: { get: () => null }, text: () => Promise.resolve(typeof body === "string" ? body : JSON.stringify(body)), json: () => Promise.resolve(typeof body === "string" ? JSON.parse(body) : body) });
   w.fetch = (url, o) => {
     const m = (o && o.method) || "GET", u = decodeURIComponent(String(url));
     if (/kb_curation/.test(u)) {
       sent.push({ m, u, body: o && o.body ? JSON.parse(o.body) : null });
-      if (m === "POST") { if (opt.refuse) return answer(false, 403, { message: "no" }); JSON.parse(o.body).forEach((r) => live.push(Object.assign({ reviewed_at: "2026-12-25T17:30:00Z" }, r))); return answer(true, 201, JSON.parse(o.body)); }
-      if (m === "DELETE") { const id = (/course_id=in\.\("([^"]+)"\)/.exec(u) || [])[1], hit = live.filter((r) => r.course_id === id); hit.forEach((r) => live.splice(live.indexOf(r), 1)); return answer(true, 200, hit); }
-      if (opt.dead && /field=eq\.ccr_procedure_request/.test(u) && opt.dead()) return answer(false, 500, { message: "down" });
-      const f = (/field=(?:eq\.|in\.\()([a-z_0-9]+)/.exec(u) || [])[1];
-      return answer(true, 200, live.filter((r) => r.field === f));
+      /* The table's own rules: an insert that keeps what stands, or one that merges; a delete by field, course, time and owner. */
+      const Q = new URL(String(url)).searchParams, set = (v) => (/^in\.\(/.test(v || "") ? v.slice(4, -1).split(/,(?=")|,(?=[a-z_0-9]+(?:,|$))/).map((x) => x.replace(/^"|"$/g, "")) : /^eq\./.test(v || "") ? [v.slice(3)] : null);
+      if (m === "POST") {
+        if (typeof opt.refuse === "function" ? opt.refuse(JSON.parse(o.body)) : opt.refuse) return answer(false, 403, { message: "no" });
+        const keep = /ignore-duplicates/.test(o.headers.Prefer), out = [];
+        JSON.parse(o.body).forEach((r) => {
+          const old = live.filter((x) => x.course_id === r.course_id && x.field === r.field)[0];
+          if (old && keep) return;
+          if (old) Object.assign(old, r); else live.push(Object.assign({ reviewed_at: "2026-12-25T17:30:00Z" }, r));
+          out.push(Object.assign({}, old || live[live.length - 1]));
+        });
+        return answer(true, 201, out);
+      }
+      const F = set(Q.get("field")), C = Q.get("course_id") || "", ids = set(C), T = set(Q.get("reviewed_at")), E = set(Q.get("reviewer_email"));
+      const hit = live.filter((r) => (!F || F.indexOf(r.field) >= 0) && (!ids || ids.indexOf(r.course_id) >= 0) && (!/^like\./.test(C) || r.course_id.indexOf(C.slice(5).replace(/[*%]$/, "")) === 0) && (!T || T.indexOf(r.reviewed_at) >= 0) && (!E || !r.reviewer_email || E.indexOf(r.reviewer_email) >= 0));
+      if (m === "DELETE") { hit.forEach((r) => live.splice(live.indexOf(r), 1)); return answer(true, 200, hit); }
+      if (opt.dead && (/field=eq\.ccr_procedure_request/.test(u) || opt.job) && opt.dead(u)) return answer(false, 500, { message: "down" });
+      return answer(true, 200, hit);
     }
     const j = files[u.replace(/^https?:\/\/[^/]+/, "").replace(/^\//, "").split("?")[0]];
     return j ? answer(true, 200, j) : answer(false, 404, "");
@@ -80,7 +99,7 @@ function mount(opt) {
   const btn = (t) => Array.from(d.querySelectorAll("#ccol-round button, #ccol-round a")).filter((b) => txt(b).indexOf(t) === 0)[0];
   return { w, d, $, sent, live, key, btn, writes: () => sent.filter((x) => x.m !== "GET"), rows: () => d.querySelectorAll(".ccol-table tbody tr").length, said: () => txt($("#ccol-round [role=status]")), item: () => txt($("#ccol-round .ccol-ai-name")),
     press: async (b) => { if (!b) throw new Error("no such button: " + txt($("#ccol-round"))); b.click(); await settle(); }, pick: async (q, v) => { const e = $(q); e.value = v; e.dispatchEvent(new w.Event("change", { bubbles: true })); await settle(); },
-    open: async () => { await w.CPL_CANONICAL_LISTS.boot($("#commons-root"), "courses/job/misfile"); await settle(); return true; } };
+    open: async () => { await w.CPL_CANONICAL_LISTS.boot($("#commons-root"), "courses/job/" + jobId); await settle(); return true; }, all: () => txt($("#ccol-round")), line: () => txt($("#ccol-job-line")) };
 }
 
 (async function () {
@@ -108,6 +127,7 @@ function mount(opt) {
   /* the Change form, and a split */
   await p.press(p.key("c"));
   await p.pick("#ccol-round-also", "Chemistry");
+  { const to = p.$("#ccol-round-to").value; check("(R) ⭐ the second-subject list leaves out the subject the course moves to", !!to && !Array.from(p.$("#ccol-round-also").options).some((o) => o.value === to) && p.$("#ccol-round-also").value === "Chemistry"); }
   check("(S) Change can move a course and also list it under a second subject", txt(p.key("a")) === "Save: move to PHYS Physics, and also list under CHEM Chemistry", txt(p.key("a")));
   await p.pick("#ccol-round-answer", "split");
   await p.press(p.key("a"));
@@ -154,6 +174,75 @@ function mount(opt) {
   check("(K) s skips from the keyboard", q.item() === "BIOL M1003 Course 3");
   down2(q.$("#ccol-round"), "c"); await settle(); q.$("#ccol-round-why").focus(); down2(q.$("#ccol-round-why"), "a"); await settle();
   check("(K) ⭐ a letter typed in a box never saves", q.writes().length === 0 && !!q.$("#ccol-round-why"));
+
+  /* (C) confirm: one common subject at a time. A trailing w waits on a statewide filing and stays out. */
+  const by = (rows) => ({ "kb/status/commons.json": { rows: [{ key: "course", facts: { to_confirm: { batch1_ids: ["BIOL M1001"], by_discipline: rows } } }] } });
+  const SUBJ = [{ code: "CHEM", discipline: "Chemistry", cards: 2, courses: "CHEM M1001:55;CHEM M1002:65" }, { code: "PHYS", discipline: "Physics", cards: 1, courses: "PHYS M1001:90" }, { code: "BIOL", discipline: "Biology", cards: 4, batch1: 1, courses: "BIOL M1001:70;BIOL M1003:20w;BIOL M1002:40;BIOL M1004:72" }];
+  const MORE = [["CHEM M1001", "General Chemistry", "CHEM", "Course"], ["CHEM M1002", "Organic Chemistry", "CHEM", "Course"], ["PHYS M1001", "Mechanics", "PHYS", "Course"]], CF = (o) => mount(Object.assign({ job: "confirm", files: by(SUBJ), courses: MORE }, o)), last = (q) => q.writes()[q.writes().length - 1];
+  p = CF({ signedOut: true }); await p.open();
+  check("(C) ⭐ the subject the next re-mint waits on leads, with what to judge it by, and a course waiting on a statewide filing stays out",
+    p.item() === "BIOL Biology" && /3 courses wait for a confirm, 1 in the first batch\./.test(p.all()) && /BIOL M1001 Course 1, 70 of 100/.test(p.all()) && /BIOL M1002 Course 2, 40 of 100/.test(p.all()) && !/M1003/.test(p.all()), p.all());
+  check("(C) ⭐ the list beside it shows that subject's courses", p.rows() === 3 && /3 rows, the courses under Biology that wait for a confirm\./.test(p.line()), p.rows() + " " + p.line());
+  check("(C) the job's own list of subjects is left to the round", !p.$("#ccol-ai-items"));
+  check("(C) signed out, a confirm waits for a sign-in", p.key("a").disabled && p.key("c").disabled && !p.writes().length);
+  p = CF({}); await p.open(); await p.press(p.key("a"));
+  let c1 = p.writes()[0];
+  check("(C) ⭐ the first answer saves one row a course, full credit, for the first batch alone", p.writes().length === 1 && c1.body.length === 1 && c1.body[0].course_id === "BIOL M1001" && c1.body[0].field === "discipline" && c1.body[0].value === "Biology" && !!c1.body[0].reviewed_at, JSON.stringify(c1 && c1.body));
+  check("(C) ⭐ it says so and goes on to the next subject, the more confident first", /^Confirmed BIOL Biology for 1 course\. The daily update puts it in the reference\.$/.test(p.said()) && p.item() === "PHYS Physics" && p.rows() === 1, p.said() + " | " + p.item());
+  await p.press(p.key("s")); await p.press(p.key("s"));
+  await p.press(p.btn("Next 1"));
+  check("(C) ⭐ the subject's other courses come back as one item with part credit", p.item() === "BIOL Biology" && /2 courses wait for a confirm\./.test(p.all()) && !!p.btn("Save: confirm BIOL Biology for all 2 courses"), p.all().slice(0, 300));
+  await p.press(p.key("a"));
+  check("(C) and saves them as a confirm of many", last(p).body.map((r) => r.course_id + "=" + r.field).join() === "BIOL M1002=discipline_bulk_confirm,BIOL M1004=discipline_bulk_confirm", JSON.stringify(last(p).body));
+  await p.press(p.key("u") || p.btn("Undo"));
+  let u1 = last(p);
+  check("(C) ⭐ Undo takes those rows back by the time they were saved, and the subject waits again", u1.m === "DELETE" && /field=eq\.discipline_bulk_confirm/.test(u1.u) && /reviewed_at=eq\.2026/.test(u1.u) && /reviewer_email=eq\.reviewer@example\.org/.test(u1.u) && p.live.length === 1 && p.item() === "BIOL Biology", u1.u + " " + p.live.length);
+  await p.press(p.key("a")); p.live.filter((r) => r.course_id === "BIOL M1002")[0].reviewed_at = "2026-12-25T19:00:00Z"; await p.press(p.key("u") || p.btn("Undo"));
+  check("(C) ⭐ a course saved again since then keeps its newer save", /^Undone for 1 of 2\. The others changed since, so they stay\.$/.test(p.said()) && p.live.some((r) => r.course_id === "BIOL M1002"), p.said());
+
+  p = CF({}); await p.open(); await p.press(p.key("s")); await p.press(p.key("s"));
+  p.live.push({ course_id: "CHEM M1001", field: "discipline", value: "Physics", reviewed_at: "2026-12-25T18:00:00Z", reviewer_email: "someone@example.org" });
+  await p.press(p.key("a"));
+  check("(C) ⭐ a course someone saved after the page opened keeps that save, and the page says so", last(p).body.map((r) => r.course_id).join() === "CHEM M1002" && /1 course already held a saved common subject and stayed as saved\./.test(p.said()) && p.live.filter((r) => r.course_id === "CHEM M1001").length === 1 && p.live.filter((r) => r.course_id === "CHEM M1001")[0].value === "Physics", p.said());
+  p = CF({ live: [{ course_id: "BIOL M1001", field: "discipline", value: "Biology", reviewed_at: "2026-12-24T00:00:00Z" }] }); await p.open();
+  check("(C) ⭐ a course confirmed since the file was built is left out as the round opens", p.item() === "PHYS Physics", p.item());
+  p.live.push({ course_id: "PHYS M1001", field: "discipline_bulk_confirm", value: "Physics", reviewed_at: "2026-12-25T18:00:00Z" }); await p.press(p.key("a"));
+  check("(C) ⭐ with every course saved meanwhile nothing is sent", !p.writes().length && /^Not saved: that course already holds a saved common subject\. That save stands\.$/.test(p.said()) && p.item() === "BIOL Biology" || p.item() === "CHEM Chemistry", p.said() + " | " + p.item());
+
+  const big = Array.from({ length: 201 }, (_, n) => "PHYS M" + (2000 + n) + ":60").join(";");
+  p = CF({ files: by([{ code: "PHYS", discipline: "Physics", courses: big }]), refuse: (b) => b.length === 1 }); await p.open(); await p.press(p.key("a"));
+  check("(C) ⭐ a save that stops part way says how many are left and stays on the subject", /^Confirmed PHYS Physics for 200 courses\..*The save stopped part way, so 1 course was not saved\./.test(p.said()) && p.item() === "PHYS Physics" && /1 course waits for a confirm\./.test(p.all()), p.said());
+
+  p = CF({ files: by([{ code: "PHYS", discipline: "Physics", courses: "PHYS M1001:90;PHYS M1999:50" }]) }); await p.open();
+  const line = (n, known) => p.w.CPL_COMMONS_JOBS.rounds.confirm.line({ open: Array.from({ length: n }, (_, i) => ({ id: "C" + i, conf: 50 })) }, null, Object.assign((id) => (id === "C0" && known ? "" : known ? "T" : ""), { known }));
+  check("(C) ⭐ a course with no local course left is said, on its line and in the count, and none is called that before the list is in",
+    /2 courses wait for a confirm\. The list shows 1\. No local course is under the other one now\./.test(p.all()) && /PHYS M1999 \(no local course is under it now\), 50 of 100/.test(p.all()) && line(3, true) === "3 courses wait for a confirm. The list shows 2. No local course is under the other one now." && line(3, false) === "3 courses wait for a confirm." && line(1, true) === "1 course waits for a confirm. No local course is under it now.", p.all().slice(0, 400) + " | " + line(1, true));
+
+  p = CF({}); await p.open(); await p.press(p.key("c"));
+  check("(C) Change asks which course, and offers no split", p.$("#ccol-round-course").options.length === 3 && !Array.from(p.$("#ccol-round-answer").options).some((o) => o.value === "split"));
+  await p.pick("#ccol-round-course", "BIOL M1002"); await p.pick("#ccol-round-to", "Chemistry"); await p.press(p.key("a"));
+  let w3 = last(p).body, v3 = JSON.parse(w3[0].value);
+  check("(C) ⭐ Change moves one course as a ruling and its subject in one request, and the round stays on the subject", w3.length === 2 && v3.mid === "BIOL M1002" && v3.ruling === "move" && v3.to === "Chemistry" && v3.job === "confirm" && w3[1].course_id === "BIOL M1002" && w3[1].field === "discipline" && w3[1].value === "Chemistry" && p.item() === "BIOL Biology" && /2 courses wait/.test(p.all()), JSON.stringify(w3));
+  await p.press(p.key("u") || p.btn("Undo"));
+  check("(C) and Undo takes both back", !p.live.length && /3 courses wait/.test(p.all()), p.live.length + " " + p.all().slice(0, 160));
+  p = CF({ dead: (u) => /discipline_bulk_confirm/.test(u) && !/course_id=in/.test(u) }); await p.open();
+  check("(C) when the saved courses cannot be read as the round opens, it says so and each save still reads them", /could not be read/.test(p.all()), p.all().slice(-400));
+
+  /* (D) doubt: the ruling and the subject that makes it land, in one request. */
+  const DB = { "kb/ccr_doubt.json": { cards: [{ id: "BIOL M1001", title: "Course 1", discipline: "Biology", colleges: 3, members: 4, desc: [["Chemistry", 0.26], ["Biology", 0.24], ["Physics", 0.1]], votes: { Physics: 9 } }, { id: "BIOL M1002", title: "Course 2", discipline: "Biology", colleges: 1, members: 1, desc: [["Physics", 0.2], ["Biology", 0.6]] }] } }, DT = (o) => mount(Object.assign({ job: "doubt", files: DB }, o));
+  p = DT({}); await p.open();
+  check("(D) ⭐ the surer course first, with both subjects and each one's share, and no TOP vote", p.item() === "BIOL M1002 Course 2" && /Its description reads close to two subjects\./.test(p.all()) && !!p.btn("Save: keep in BIOL Biology") && !/vote|TOP/.test(p.all()), p.all().slice(0, 400));
+  await p.press(p.key("s")); await p.press(p.key("a"));
+  let d1 = last(p).body, dv = JSON.parse(d1[0].value);
+  check("(D) ⭐ a move saves the ruling and the course's subject together", d1.length === 2 && dv.ruling === "move" && dv.to === "Chemistry" && dv.job === "doubt" && d1[1].field === "discipline" && d1[1].value === "Chemistry" && /takes its new number at the next re-mint/.test(p.said()), JSON.stringify(d1));
+  p = DT({ live: [{ course_id: "BIOL M1002", field: "cross_listed_disciplines", value: "Sign Language, American", reviewed_at: "2026-12-01T00:00:00Z" }], files: Object.assign({}, DB, { "kb/discipline_canonical_subj4.json": { disciplines: { Biology: {}, Chemistry: {}, "Sign Language, American": {} } } }) }); await p.open();
+  await p.press(p.key("c")); await p.pick("#ccol-round-answer", "crosslist"); await p.pick("#ccol-round-to", "Chemistry"); await p.press(p.key("a"));
+  let d2 = last(p).body, av = JSON.parse(d2[0].value);
+  check("(D) ⭐ an also list keeps the second subject already there, comma and all, and confirms the home", d2.length === 3 && av.also.join("|") === "Sign Language, American|Chemistry" && av.also_was.join("|") === "Sign Language, American" && d2[1].value === "Sign Language, American, Chemistry" && d2[2].field === "discipline" && d2[2].value === "Biology", JSON.stringify(d2));
+  await p.press(p.key("u") || p.btn("Undo"));
+  check("(D) ⭐ Undo files the earlier also list again and takes the rest back", p.live.length === 1 && p.live[0].value === "Sign Language, American", JSON.stringify(p.live));
+  p = DT({}); await p.open(); p.live.push({ course_id: "BIOL M1002", field: "discipline", value: "Physics", reviewed_at: "2026-12-25T18:00:00Z" }); await p.press(p.key("a"));
+  check("(D) ⭐ a subject someone saved meanwhile stops the press and stands", !p.writes().length && /^Not saved: Physics was saved as the common subject of BIOL M1002 after this page opened\. That save stands\.$/.test(p.said()) && p.item() === "BIOL M1001 Course 1", p.said());
 
   let pass = 0;
   results.forEach(([n, ok, why]) => { if (!ok) console.log("FAIL " + n + (why == null ? "" : "\n     " + why)); else pass++; });
