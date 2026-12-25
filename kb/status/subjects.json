@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 867,
-  "moniker": "Sky 867",
+  "session": 877,
+  "moniker": "Sky 877",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_868_handoff.md",
+  "handoff": "docs/session_878_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,13 +62,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-23T16:47:57Z",
+  "written_at": "2026-12-25T03:55:38Z",
   "project": "subjects",
   "next_step": {
     "title": "The last misfiled courses",
-    "text": "One hundred and nine of the 130 are ruled. The other 21 come up five at a time, with every college's course and the subject each belongs in; all of them wait for the next renumbering (as of 2026-12-23)."
+    "text": "Five wait for a ruling, each with a proposed subject, and eleven more follow (as of 2026-12-25). All of them wait for the next renumbering."
   },
   "changes": [
+    {
+      "at": "2026-12-25T02:20Z",
+      "text": "Proposed subjects are written for misfiled courses 115 to 130."
+    },
     {
       "at": "2026-12-23T16:40Z",
       "text": "Rulings on misfiled common courses 105 to 109: all five move. Nothing moves until the next renumbering."

@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1795,
-    "bytes": 21725636,
+    "bytes": 21726929,
     "over_budget": 9,
     "handoff_max": 878,
     "always_loaded_files": 1,
@@ -31,12 +31,12 @@
       },
       "index": {
         "files": 1,
-        "bytes": 10755,
+        "bytes": 11070,
         "over": 0
       },
       "lessons": {
         "files": 90,
-        "bytes": 3003673,
+        "bytes": 3006325,
         "over": 1
       },
       "kb_note": {
@@ -51,19 +51,18 @@
       },
       "handoff": {
         "files": 827,
-        "bytes": 7072024,
+        "bytes": 7070350,
         "over": 1
       }
     },
     "by_rule": {
       "oversized_doc": 9,
       "citation_drift": 1,
-      "vault_heavy_path": 120,
-      "handoff_drops_active_lane": 1
+      "vault_heavy_path": 120
     },
     "vault": {
-      "files": 35609,
-      "bytes": 1787634982,
+      "files": 35610,
+      "bytes": 1787639097,
       "heavy_bytes": 1196037655,
       "heavy_share": 0.669,
       "ignore_filters": [
@@ -1518,18 +1517,6 @@
         "kind": "file"
       },
       "message": "2,010,481 B single file inside the vault"
-    },
-    {
-      "rule": "handoff_drops_active_lane",
-      "fixable": false,
-      "path": "docs/session_878_handoff.md",
-      "detail": {
-        "lanes": [
-          "common-subjects-reference"
-        ],
-        "days": 7
-      },
-      "message": "`docs/session_878_handoff.md` never names 1 lane(s) worked in the last 7 days that still carry a NEXT: common-subjects-reference. Build the open work from each lane's NEXT line, or say in the handoff why the lane waits (name it by slug). Copying the last handoff's list is how five firings found an empty queue (S583)."
     }
   ]
 }
