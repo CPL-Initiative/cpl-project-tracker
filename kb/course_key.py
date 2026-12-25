@@ -32,10 +32,24 @@ Active program; no such pair is live at Palomar, where every N target is a noncr
   - no second program code lands on the same outline (then neither moves).
 It runs on the finished keys, after the fold, and PREFIX_SQL below mirrors it for the harvest row.
 
+A RENAMED COURSE (S878n, 2026-12-25; hunt-courses-active-programs-name-renumbered-codes). A catalog year can rename
+a course (Diablo Valley's 2026-2027 catalog moved BIOSC 116 to BIOL 116 and ECON 220 to ECON C2002) while the state's
+course list for an Active program still names the old code. The outline, and its SLOs, are on file under the new
+code, so the old code counted as lacking them (live read 2026-12-25T09:42Z: 20 at Diablo Valley). The pairs come from
+kb/reference/elumen_renamed_course_pages.json, each read from the college's own course page ("Formerly BIOSC-116");
+none is typed here and none comes from a title match. renamed_credits() credits an Active-program course when:
+  - the file lists it as an old code at that college (the rule is the college's, never statewide);
+  - it holds no row of that kind under its own code;
+  - a row of that kind is on file under the new code the file pairs it with.
+It credits; it moves nothing: the Active course list keeps both codes, so the count of Active courses is unchanged,
+and a college's count of courses with SLOs on file (off the Active list) is unchanged too. RENAMED_SQL mirrors it.
+
 Guard: tests/loaded_outranks_notes_test.py, and tests/queue_status_test.py for the SQL.
 """
 from __future__ import annotations
 
+import json
+import os
 import re
 
 RAW_RE = re.compile(r"[\s\-]+")
@@ -138,3 +152,62 @@ crk as materialized (select c.college, coalesce(a.rest, c.code_key) code_key fro
         left join (select * from ali a1 where (select count(*) from ali a2
                                                where a2.college = a1.college and a2.rest = a1.rest) = 1) a
           on a.college = c.college and a.code_key = c.code_key)"""
+
+
+# The renamed course pages (see the docstring). One file, read here for the Python count and the SQL alike.
+RENAMED_PAGES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reference", "elumen_renamed_course_pages.json")
+
+
+def _variants(code) -> tuple:
+    """A code's raw key and its folded key (one entry when they are equal): a college's finished key is one of them."""
+    r = raw_key(code)
+    return tuple(dict.fromkeys(k for k in (r, fold(r)) if k))
+
+
+def renamed_pairs(path: str = "") -> dict:
+    """{college name: {old key: {new keys}}} from the renamed-pages file, each code under its raw and folded key.
+    An entry with no "college" name, or a page with no page_code, gives no pair. The file must parse: a broken file
+    fails here, it never reads as no pairs."""
+    with open(path or RENAMED_PAGES, encoding="utf-8") as f:
+        doc = json.load(f)
+    out: dict[str, dict[str, set]] = {}
+    for entry in (doc.get("colleges") or {}).values():
+        name = (entry.get("college") or "").strip()
+        if not name:
+            continue
+        for old, page in (entry.get("pages") or {}).items():
+            news = _variants((page or {}).get("page_code"))
+            for o in _variants(old):
+                if news and o not in news:
+                    out.setdefault(name, {}).setdefault(o, set()).update(news)
+    return out
+
+
+def renamed_credits(names, courses: set, have: set, pairs: dict | None = None) -> set:
+    """The Active-program course keys to credit for one college and one kind of outcome.
+
+    courses: the Active-program course keys (finished keys); have: the keys that hold a row of that kind. A course
+    is credited when the file lists it as an old code at one of the college's names, it is not in `have`, and a new
+    code the file pairs it with is."""
+    pairs = renamed_pairs() if pairs is None else pairs
+    out = set()
+    for n in names or ():
+        for old, news in (pairs.get(n) or {}).items():
+            if old in courses and old not in have and news & have:
+                out.add(old)
+    return out
+
+
+def _renamed_values() -> str:
+    rows = sorted({(c, o, n) for c, by in renamed_pairs().items() for o, news in by.items() for n in news})
+    if not rows:
+        return "(select null::text college, null::text old, null::text new where false)"
+    return "(values " + ", ".join("('%s', '%s', '%s')" % tuple(x.replace("'", "''") for x in r) for r in rows) + ")"
+
+
+# renamed_credits() in Postgres, for SLOs, as two CTEs after PREFIX_SQL: `rnc` holds each Active-program key (`crk`)
+# the file lists as an old code, with no SLO under its own key and one under a new key. Add its count to the match.
+RENAMED_SQL = """ren(college, old, new) as """ + _renamed_values() + """,
+rnc as (select distinct c.college, c.code_key from crk c join ren r on r.college = c.college and r.old = c.code_key
+        where not exists (select 1 from slo s where s.college = c.college and s.code_key = c.code_key)
+          and exists (select 1 from slo s where s.college = r.college and s.code_key = r.new))"""
