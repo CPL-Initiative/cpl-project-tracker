@@ -1325,11 +1325,12 @@ async function seedCommonsListsPhase(page, theme) {
 // The job round with its form open on a split (College Collections, step 4b). A stand-in reviewer session opens the buttons, and
 // nothing is pressed that saves.
 async function seedCommonsListsRound(page, theme, job) {
-  await seedCommonsListsJob(page, theme, (job === "nosubj" ? "exhibits" : "courses") + "/job/" + job, false);
+  await seedCommonsListsJob(page, theme, ({ nosubj: "exhibits", codes: "subjects" }[job] || "courses") + "/job/" + job, false);
   await page.waitForSelector("#commons-root #ccol-round [aria-keyshortcuts=s]", { state: "attached", timeout: 60000 });
   await page.evaluate(() => {
     const S = window.CPL_SESSION, s = { email: "reviewer@example.org", access_token: "check" }, q = (x) => document.querySelector("#commons-root #ccol-round " + x);
     S.get = () => s; S.isFresh = () => true;
+    const find = q("#ccol-find"); if (find) { find.value = "GSS"; find.form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })); }   /* a code looked up, with its way back */
     q("[aria-keyshortcuts=s]").click(); q("[aria-keyshortcuts=u]").click(); if (!q(".ccol-round-form")) q("[aria-keyshortcuts=c]").click();
     const a = q("#ccol-round-answer"); if (a && a.querySelector("[value=split]")) { a.value = "split"; a.dispatchEvent(new Event("change", { bubbles: true })); }
   });
@@ -4103,6 +4104,22 @@ module.exports = {
     routes: [{ hash: "commons/lists/exhibits/job/nosubj", name: "lists-nosubj" }],
     widths: [390, 1440],
     seed: (page) => seedCommonsListsRound(page, "light", "nosubj"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-codes": {
+    file: "index.html",
+    title: "CPL Commons canonical lists: a local subject code looked up, its form open",
+    routes: [{ hash: "commons/lists/subjects/job/codes", name: "lists-codes" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsRound(page, "light", "codes"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-codes-dark": {
+    file: "index.html",
+    title: "CPL Commons canonical lists: a local subject code looked up, dark",
+    routes: [{ hash: "commons/lists/subjects/job/codes", name: "lists-codes-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsRound(page, "dark", "codes"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-lists-job-dark": {
