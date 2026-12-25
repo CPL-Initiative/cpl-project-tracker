@@ -686,9 +686,9 @@
    "live_cc": 34,
    "live_cobi": 308,
    "redirect": 120,
-   "parity_pending": 81,
+   "parity_pending": 62,
    "old": 0,
-   "dead": 0
+   "dead": 21
   },
   "in_status_files": {
    "live_cc": 8,
@@ -751,11 +751,19 @@
     }
    },
    {
+    "to": "#commons/lists/subjects/job/codes",
+    "class": "dead",
+    "n": 2,
+    "files": {
+     "commons_front.js": 2
+    }
+   },
+   {
     "to": "#commons/subjects",
     "class": "parity_pending",
     "n": 13,
     "home": "#commons/lists/subjects",
-    "waits": "retirement item 14: a round on the Subjects list files a college's held subject code under a common subject",
+    "waits": "retirement item 14: the Subjects list carries a college's own subject titles, their sources and the family rules",
     "files": {
      "commons_front.js": 9,
      "commons_subjects.js": 4
@@ -766,7 +774,7 @@
     "class": "parity_pending",
     "n": 16,
     "home": "#commons/lists/subjects",
-    "waits": "retirement item 14: a round on the Subjects list files a college's held subject code under a common subject",
+    "waits": "retirement item 14: the Subjects list carries a college's own subject titles, their sources and the family rules",
     "files": {
      "commons_front.js": 1,
      "commons_subjects.js": 15
@@ -777,17 +785,15 @@
     "class": "parity_pending",
     "n": 4,
     "home": "#commons/lists/subjects",
-    "waits": "retirement item 14: a round on the Subjects list files a college's held subject code under a common subject",
+    "waits": "retirement item 14: the Subjects list carries a college's own subject titles, their sources and the family rules",
     "files": {
      "commons_front.js": 4
     }
    },
    {
     "to": "#commons/subjects/held",
-    "class": "parity_pending",
+    "class": "dead",
     "n": 13,
-    "home": "#commons/lists/subjects",
-    "waits": "retirement item 14: a round on the Subjects list files a college's held subject code under a common subject",
     "files": {
      "commons_front.js": 13
     }
@@ -797,7 +803,7 @@
     "class": "parity_pending",
     "n": 1,
     "home": "#commons/lists/subjects",
-    "waits": "retirement item 14: a round on the Subjects list files a college's held subject code under a common subject",
+    "waits": "retirement item 14: the Subjects list carries a college's own subject titles, their sources and the family rules",
     "files": {
      "commons_front.js": 1
     }
@@ -807,27 +813,23 @@
     "class": "parity_pending",
     "n": 1,
     "home": "#commons/lists/subjects",
-    "waits": "retirement item 14: a round on the Subjects list files a college's held subject code under a common subject",
+    "waits": "retirement item 14: the Subjects list carries a college's own subject titles, their sources and the family rules",
     "files": {
      "commons_front.js": 1
     }
    },
    {
     "to": "#commons/subjects/statewide",
-    "class": "parity_pending",
+    "class": "dead",
     "n": 4,
-    "home": "#commons/lists/subjects",
-    "waits": "retirement item 14: a round on the Subjects list files a college's held subject code under a common subject",
     "files": {
      "commons_front.js": 4
     }
    },
    {
     "to": "#commons/subjects/statewide/code/",
-    "class": "parity_pending",
+    "class": "dead",
     "n": 2,
-    "home": "#commons/lists/subjects",
-    "waits": "retirement item 14: a round on the Subjects list files a college's held subject code under a common subject",
     "files": {
      "coci_lookup.js": 1,
      "commons_front.js": 1

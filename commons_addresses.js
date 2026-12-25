@@ -25,7 +25,10 @@
     /* A job opens on the list that carries it, which the page finds (boot in commons_canonical_lists.js). */
     ["commons/jobs", function (p) { return "#commons/lists/" + (p[0] ? "job/" + p[0] : "assist"); }],
     ["commons/needs-you", "#commons/lists/assist"],
-    ["commons/subjects", "#commons/lists/subjects", "retirement item 14: a round on the Subjects list files a college's held subject code under a common subject"],
+    /* A local code is filed, looked up and corrected in the round for subject codes. */
+    ["commons/subjects/held", "#commons/lists/subjects/job/codes"],
+    ["commons/subjects/statewide", "#commons/lists/subjects/job/codes"],
+    ["commons/subjects", "#commons/lists/subjects", "retirement item 14: the Subjects list carries a college's own subject titles, their sources and the family rules"],
     ["canonical-subj4", "#commons/lists/subjects"],
     ["cr-reference", function (p) { return "#commons/lists/crs" + (QUEUES.indexOf(p[0]) >= 0 ? "/" + p[0] : ""); }],
     ["unified-courses", "#commons/lists/courses"],

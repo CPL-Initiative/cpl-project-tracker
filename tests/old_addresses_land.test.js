@@ -40,6 +40,7 @@ A.OLD.forEach(([start, , waits]) => {
 /* The brief's step 17, each by the address people hold. */
 const STEP17 = { "#coci-lookup/list/seedless": "#commons/lists/courses/job/confirm", "#coci-lookup/list/seedless/confirm/Biology": "#commons/lists/courses/job/confirm", "#coci-lookup/list/doubt": "#commons/lists/courses/job/doubt",
   "#coci-lookup/courses": "#commons/lists/courses", "#unified-courses": "#commons/lists/courses", "#exhibits/list/nosubj": "#commons/lists/exhibits/job/nosubj", "#commons/card/courses": "#commons/lists/courses", "#commons/card/exhibit": "#commons/lists/exhibits", "#commons/card/no-such-card": "#commons/lists",
+  "#commons/subjects/held": "#commons/lists/subjects/job/codes", "#commons/subjects/statewide": "#commons/lists/subjects/job/codes", "#commons/subjects/statewide/code/GSS": "#commons/lists/subjects/job/codes",
   "#commons/jobs": "#commons/lists/assist", "#commons/jobs/misfile": "#commons/lists/job/misfile", "#commons/jobs/3": "#commons/lists/job/3", "#commons/jobs/confirm/view//panel": "#commons/lists/job/confirm", "#commons/needs-you": "#commons/lists/assist" };
 Object.keys(STEP17).forEach((h) => check("(L) ⭐ " + h + " lands on " + STEP17[h], land(h).hash === STEP17[h], land(h).hash));
 ["#commons", "#commons/lists/courses", "#coci-lookup", "#coci-lookup/programs", "#exhibits", "#exhibits/requests"].forEach((h) => check("(L) " + h + " is left alone", land(h).hash === h, land(h).hash));
