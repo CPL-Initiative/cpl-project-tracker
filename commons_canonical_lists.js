@@ -3144,12 +3144,12 @@
       var text = J.prompt(it);
       box.appendChild(el("pre", { class: "ccol-prompt", id: "ccol-ai-prompt", tabindex: "0", role: "region", "aria-label": "The prompt for the " + b.area + " bot", text: text }));
       box.appendChild(el("div", { class: "ccol-ai-acts" }, [el("button", { type: "button", class: "ccol-next", id: "ccol-ai-copy", text: "Copy prompt" }),
-        b.href ? el("a", { class: "ccol-ai-go", id: "ccol-ai-bot", href: b.href, text: "Open " + b.area + " bot" }) : null]));
+        botLink(b, function () { return text; }, function (w) { A.said = w; if (state.desk === "assist" && state.ai === A) repaint("#ccol-ai-bot"); }, "ccol-ai-bot")]));
       box.querySelector("#ccol-ai-copy").addEventListener("click", function () {
         var clip = typeof navigator !== "undefined" && navigator.clipboard;
         function said(w) { A.said = w; if (state.desk === "assist" && state.ai === A) repaint("#ccol-ai-copy"); }
         said("Select the prompt above and copy it.");
-        if (clip && clip.writeText) clip.writeText(text).then(function () { said("Copied. Paste it into the " + b.area + " bot."); }, function () { /* the prompt stays on the page to select */ });
+        if (clip && clip.writeText) clip.writeText(text).then(function () { said("Copied. Paste it in the " + b.area + " bot."); }, function () { /* the prompt stays on the page to select */ });
       });
       if (A.said) box.appendChild(el("p", { class: "ccol-src", role: "status", text: A.said }));
       return box;
@@ -3212,6 +3212,8 @@
       repaint("#ccol-ai-copy");
       if (clip && clip.writeText) clip.writeText(t).then(function () { A.said = "Copied. Paste it into a Claude chat."; if (state.desk === "assist" && state.ai === A) repaint("#ccol-ai-copy"); }, function () { /* the prompt shows below */ });
     }, { id: "ccol-ai-copy" }));
+    var own = A.scope && botLink(listBot(A.scope), function () { return deskPrompt(L); }, function (w) { A.prompt = true; A.said = w; if (state.desk === "assist" && state.ai === A) repaint("#ccol-ai-listbot"); }, "ccol-ai-listbot");
+    if (own) { box.appendChild(document.createTextNode(" ")); box.appendChild(own); }
     if (A.prompt) {
       box.appendChild(el("p", { class: "ccol-src", role: "status", text: A.said }));
       box.appendChild(el("pre", { class: "ccol-prompt", id: "ccol-ai-prompt", tabindex: "0", role: "region", "aria-label": "The prompt", text: deskPrompt(L) }));
@@ -3939,7 +3941,7 @@
     var text = assistPrompt(tab), Cb = navigator.clipboard;
     pre.textContent = text;
     if (Cb && Cb.writeText) {
-      Cb.writeText(text).then(function () { said.textContent = "Copied. Paste it in the area bot and take the lightning round from there."; },
+      Cb.writeText(text).then(function () { said.textContent = "Copied. Paste it in the " + (listBot(tab) ? listBot(tab).area + " bot" : "area bot") + " and take the lightning round from there."; },
         function () { said.textContent = "Copy was blocked. Select the prompt below and copy it."; });
     } else said.textContent = "Select the prompt below and copy it.";
   }
@@ -4050,11 +4052,11 @@
     var n = st.members.length, sig = assistSignal(tab);
     body.appendChild(el("p", { class: "ccol-cap", text: n + " like item" + (n === 1 ? "" : "s") + ", grouped by shared words and " + sig.label + "." }));
     if (st.msg) body.appendChild(el("p", { class: "ccol-cap", role: "status", text: st.msg }));
-    body.appendChild(el("p", { class: "ccol-cap", text: ADAPTERS[tab] ? "These titles are already in the reference, so this round saves nothing. Copy the prompt and work the group with the area bot." : "This list does not save from the page yet. Copy the prompt and work the group with the area bot." }));
+    body.appendChild(el("p", { class: "ccol-cap", text: ADAPTERS[tab] ? "These titles are already in the reference, so this round saves nothing. Copy the prompt and work the group with " + (listBot(tab) ? "the " + listBot(tab).area + " bot." : "the area bot.") : "This list does not save from the page yet. Copy the prompt and work the group with " + (listBot(tab) ? "the " + listBot(tab).area + " bot." : "the area bot.") }));
     var said = el("p", { class: "ccol-cap", role: "status" }), pre = el("pre", { class: "ccol-cap ccol-prompt" });
     var cp = el("button", { type: "button", class: "ccol-act", text: "Copy prompt" });
     cp.addEventListener("click", function () { copyAssist(tab, pre, said); });
-    body.appendChild(el("p", {}, [cp]));
+    body.appendChild(el("p", { class: "ccol-ai-acts" }, [cp, botLink(listBot(tab), function () { return assistPrompt(tab); }, function (w) { pre.textContent = assistPrompt(tab); said.textContent = w; })]));
     body.appendChild(said);
     body.appendChild(pre);
     var list = el("ol", { class: "ccol-round", "aria-label": "The group" });
@@ -4082,7 +4084,7 @@
     var said = el("p", { class: "ccol-cap", role: "status" }), pre = el("pre", { class: "ccol-cap ccol-prompt" });
     var cp = el("button", { type: "button", class: "ccol-word", text: "Copy prompt" });
     cp.addEventListener("click", function () { copyAssist(tab, pre, said); });
-    body.appendChild(el("p", {}, [cp]));
+    body.appendChild(el("p", { class: "ccol-ai-acts" }, [cp, botLink(listBot(tab), function () { return assistPrompt(tab); }, function (w) { pre.textContent = assistPrompt(tab); said.textContent = w; })]));
     body.appendChild(said);
     body.appendChild(pre);
     if (!signed) body.appendChild(signInBlock());
