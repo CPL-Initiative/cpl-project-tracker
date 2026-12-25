@@ -100,6 +100,10 @@ const BOTS = J("kb/reference/cobi_area_bots.json");
     && B.stateHash(Object.assign({}, it0, { pillars: Object.assign({}, it0.pillars, { Connect: "done" }) })) !== h0);
   check("(I4) ⭐ the hash holds when only the name, prompt, owner or bot changes",
     B.stateHash(Object.assign({}, it0, { name: "Another name", prompt: "Another prompt", owner: "COBI", owner_bot: null, sweep_prompt: "x" })) === h0);
+  /* What a person reads names a hunt in words, never by its internal name or key (College Collections shows these lines too). */
+  const lines = [].concat(...doc.items.map((i) => (i.sam_acted || []).map((a) => a.what).concat((i.parked || []).map((g) => g.reason)))).map(String), inside = lines.filter((l) => /hunt-[a-z]+-|hunt key|outline_source/.test(l));
+  check("(W) an acted-on line and a parked group never show a hunt's internal name", lines.length > 10 && !inside.length, inside.slice(0, 3));
+
   const again = await B.build({ now: "2026-12-04T00:00:00Z", head: "f".repeat(40) });
   check("(I4) a second build over the same files gives the same hashes, and reads as unchanged", again.items.map((x) => x.state_hash).join() === items.map((x) => x.state_hash).join() && B.same(doc, again));
 

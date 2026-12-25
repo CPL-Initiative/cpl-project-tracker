@@ -1065,14 +1065,14 @@ async function seedCommonsFrontOpen(page, theme) {
   await page.waitForTimeout(200);
 }
 
-// The Priority List (Sam, 2026-11-30): job 1's Detailed View bar, and with the panel the bar's first row's course panel
-// beside the list, each reached by its address as a reload lands.
-async function seedPriorityList(page, theme, panel) {
-  const want = "commons/jobs/1/view" + (panel ? "//panel" : "");
-  await page.evaluate((h) => { if (location.hash.replace(/^#/, "") !== h) location.hash = h; }, want);
+// The Priority List (Sam, 2026-11-30): job 1's Detailed View bar. Its address opens College Collections now, so the front page's own
+// control opens it, until that page retires (CC step 8). Job 1 lists its subjects there, and each Open leads to College Collections.
+async function seedPriorityList(page, theme) {
+  await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "commons") location.hash = "commons"; });
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForSelector("#cmf-bar tbody tr.csb-embed-on", { state: "attached", timeout: 90000 });
-  if (panel) await page.waitForSelector("#cmf-rowhost #csb-panel", { state: "attached", timeout: 60000 });
+  await page.waitForSelector("#cmf-jobs-list .cmf-job-dv", { state: "attached", timeout: 60000 });
+  await page.evaluate(() => document.querySelector("#cmf-jobs-list .cmf-job-dv").click());
+  await page.waitForSelector("#cmf-bar .cmf-bar-pick, #cmf-bar tbody tr", { state: "attached", timeout: 60000 });
   await page.waitForTimeout(600);
 }
 
@@ -1275,7 +1275,7 @@ async function seedCommonsLists(page, theme) {
 }
 
 // The canonical lists' own tools (Sam, 2026-12-24): every list's key numbers open and one list hidden, then the AI Assist
-// panel with every item and its prompt, or Arrange lists.
+// panel with every item, its prompt and its two folded sections (COBI is working on, Settled and parked), or Arrange lists.
 async function seedCommonsListsDesk(page, theme, which) {
   await seedCommonsLists(page, theme);
   await page.evaluate((w) => {
@@ -1284,7 +1284,7 @@ async function seedCommonsListsDesk(page, theme, which) {
     if (w === "ai") { one("#ccol-ai-open"); }
   }, which);
   await page.waitForTimeout(1500);
-  if (which === "ai") await page.evaluate(() => ["#ccol-ai-all", "#ccol-ai-copy"].forEach((s) => { const b = document.querySelector("#commons-root " + s); if (b) b.click(); }));
+  if (which === "ai") await page.evaluate(() => ["#ccol-ai-all", "#ccol-ai-copy", "#ccol-ai-cobi-b", "#ccol-ai-park-b"].forEach((s) => { const b = document.querySelector("#commons-root " + s); if (b) b.click(); }));
   await page.waitForTimeout(400);
 }
 
@@ -4297,7 +4297,7 @@ module.exports = {
   "commons-priority-list": {
     file: "index.html",
     title: "CPL Commons: the Priority List's Detailed View bar and a row panel beside it",
-    routes: [{ hash: "commons/jobs/1/view//panel", name: "bar-panel" }],
+    routes: [{ hash: "commons", name: "bar-panel" }],
     widths: [390, 1280],
     seed: (page) => seedPriorityList(page, "light", true),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
@@ -4305,7 +4305,7 @@ module.exports = {
   "commons-priority-list-dark": {
     file: "index.html",
     title: "CPL Commons: the Priority List's Detailed View bar and a row panel beside it, dark",
-    routes: [{ hash: "commons/jobs/1/view//panel", name: "bar-panel-dark" }],
+    routes: [{ hash: "commons", name: "bar-panel-dark" }],
     widths: [390, 1280],
     seed: (page) => seedPriorityList(page, "dark", true),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],

@@ -331,6 +331,9 @@ function mount(opt) {
   check("(N) ⭐ the reason goes with the source, and a title with quotes saves and comes back", two[0].course_id === CR + QT && two[0].value === "PHYS" && two[1].value === "a reviewer's pick: It is a physics lab card", JSON.stringify(two));
   await p.press(p.key("u"));
   check("(N) and Undo reaches it too", !p.live.some((r) => r.course_id === CR + QT), JSON.stringify(p.live.map((r) => r.course_id)));
+  p = mount(NF()); await p.open(); p.live.push({ course_id: CR + "Lab Safety", field: "subj_override", value: "", reviewed_at: "2026-12-25T18:00:00Z", reviewer_email: "x@example.org" });
+  const blankAt = p.writes().length; await p.press(p.key("a"));
+  check("(N) a blank subject on file is a saved row: nothing is sent, never half an answer beside it (COBIx on #5490)", p.writes().length === blankAt && /^Not saved: a blank subject is on file for it/.test(p.said()), p.writes().length - blankAt + " " + p.said());
   p = mount(NF()); await p.open(); p.live.push({ course_id: CR + "Lab Safety", field: "subj_override", value: "PHYS", reviewed_at: "2026-12-25T18:00:00Z", reviewer_email: "x@example.org" }); await p.press(p.key("a"));
   check("(N) ⭐ a subject someone saved meanwhile stands", p.writes().length === 0 && p.said() === "Not saved: it already has the subject PHYS. That subject stands." && p.live[0].value === "PHYS", p.said());
   p = mount(NF({ signedOut: true })); await p.open(); p.key("a").click(); await settle();

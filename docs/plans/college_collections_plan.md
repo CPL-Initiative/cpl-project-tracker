@@ -112,6 +112,9 @@ present design avoids.
    old view and says why. Two of the brief's addresses wait: `#commons/subjects/held` and `/statewide` are the only place to file a college's subject
    code under a common subject (1,320 saves by people), and the Subjects list saves only a common subject's own code. An old address stays the key of
    its day-over-day history, so no trend starts over and no alias is needed.
+   *Built in step 7b:* the desk shows each job's last action and its earlier ones, and two folded sections, *COBI is working on* and *Settled and
+   parked*. `#commons/jobs`, `#commons/jobs/<key>` and `#commons/needs-you` land on it. Every old address left waits for a retirement item, and the
+   link map lists each as `parity_pending` with that item.
 4. **The name.** *College Collections* also names the ETA card on the Collect view and a Library page (College Collections Plan). When PR 3 brings the
    progress bar over, that card's label becomes *Collection ETA*. The Library page keeps its title. *Done in step 3, and the lists page took the name.*
 5. **One answer for the dates (step 3).** The front page's Phase 1 sums are one function, `phaseOne`. The Priority List build writes its answer as

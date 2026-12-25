@@ -81,7 +81,11 @@ Exhibits list by title.
 `#exhibits/list/nosubj` and `#commons/card/<key>` land in CC; the local-course lookup stays at `#coci-lookup`. A row that waits says why: all of
 `#commons/subjects` waits, because it is the only place to file a college's subject code under a common subject. The link map's count of old addresses
 in the rest of COBI falls from 123 to 84, none of them in a view CC links to.
-**NEXT:** step 7, second part (the desk takes the sidebar's acted-on lines and *Settled and parked*, then `#commons/jobs` lands on it), then step 8.
+**BUILT (`claude/cc-step-7b-desk-holds-the-jobs`, S879), step 7, second part:** AI Assist holds what the Priority List sidebar held. A job shows
+what was last done on it (*Acted on this*, then *Earlier actions*); two folded sections hold *COBI is working on* and *Settled and parked*. So
+`#commons/jobs` and `#commons/needs-you` land on the desk (`#commons/lists/assist`), and `#commons/jobs/<key>` lands on that job's list. A renewed
+sign-in keeps the job in hand, and a hunt reads as *COBI's hunt*, never by its internal name.
+**NEXT:** a round for the held local subject codes on the Subjects list, so both old Subjects addresses can land (COBIx on #3358), then step 8.
 
 **BUILT (`claude/lists-debut-look-s873`, S873; Sam, 2026-12-24: *"Mocks look great!"*, then *"Yes!"* to building it): the
 debut look of `#commons/lists`,** for Sam's debut to the Chancellor's Office team. A masthead with one plain line; AI Assist
