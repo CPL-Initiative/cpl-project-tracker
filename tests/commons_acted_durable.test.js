@@ -24,7 +24,10 @@ const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 // file main rebuilds takes its own fixture (p-test-reads-nightly-rebuilt-status-s772).
 const FIXDIR = "tests/fixtures/commons_doubt_2026-12-03/";
 const FIX = { "kb/ccr_doubt.json": J(FIXDIR + "ccr_doubt.json"), "kb/status/commons.json": J(FIXDIR + "commons.json"),
-  "kb/status/priority_items.json": J(FIXDIR + "priority_items.json") };
+  "kb/status/priority_items.json": J(FIXDIR + "priority_items.json"),
+  // One exhibit title still held, from the list as it stood on 2026-12-24 (main 731b6bd8). Sam ruled the last eleven that
+  // day, the live list emptied, and the two (A4) checks stopped running without a word (#5404).
+  "kb/exhibits_review.json": Object.assign({}, J("kb/exhibits_review.json"), { held: J(FIXDIR + "exhibits_review_held.json") }) };
 
 const SRC = { front: fs.readFileSync("commons_front.js", "utf8"), subj: fs.readFileSync("commons_subjects.js", "utf8"), router: fs.readFileSync("commons.js", "utf8") };
 const SCRIPTS = [fs.readFileSync("commons_progress.js", "utf8"), fs.readFileSync("commons_program_records.js", "utf8"), SRC.front, SRC.subj, SRC.router];
@@ -158,9 +161,8 @@ const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(
   guard(x, "the committed files");
 
   // (A4) a held exhibit title saved: the item and the Exhibit titles card carry the save's date
-  const review = J("kb/exhibits_review.json");
-  const raw = (review.held || []).filter((h) => h && h.raw && h.step !== "Conflict with the reference")[0];
-  if (raw) {
+  const raw = FIX["kb/exhibits_review.json"].held[0];
+  {
     const rows = [{ course_id: "_UNCLASSIFIED::" + raw.raw, field: "unified_title_assignment", value: "A Saved Title", reviewed_at: "2026-12-03T13:00:00Z" }];
     x = load("#commons", { rows });
     await x.M.boot(); await settle();

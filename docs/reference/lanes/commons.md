@@ -59,7 +59,14 @@ joins a catalog row only when exactly one has the same name, and the partner vie
 **NEXT:** Sam's word on the underline trial after a look at the live page; the broad partner names that may repeat a catalog
 entry under another name need a person's match.
 
-**IN REVIEW (#5420, S876; Sam's ask, 2026-12-25): every card on `#commons/lists` shows a number**
+**BUILT (`claude/lists-row-opens-together`, S877; Sam to COBIx, 2026-12-24, 4:24 PM PT: *"if one box is expanded and all others are as a
+result, their details should be readable"*): a row of cards opens and closes together.** One open card stretched its row and left four empty
+boxes; two in different rows stretched all fifteen. Now every card in an open row shows its numbers, open rows share one height, and a row with
+nothing open stays short. The saved arrangement keeps only the cards a person pressed, because which cards sit beside them depends on the
+width (`settleRows` in `commons_canonical_lists.js`; guard `tests/canonical_lists_desk.test.js` (B)). His other two asks of that hour, a press
+anywhere on a card and a light selected box, and the *Higher-priority job first?* line, came with #5420. **NEXT:** his look at the live page.
+
+**LIVE (#5420, S876; Sam's ask, 2026-12-25): every card on `#commons/lists` shows a number**
 (`r-every-list-card-has-a-number-sam-2026-12-25`), an unread list says TBA and never zero, AI Assist starts on the open card, a click
 anywhere on a card selects it, and the phone layout is fixed.
 

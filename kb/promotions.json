@@ -1,17 +1,23 @@
 {
- "_about": "Split manifest: minted titles whose other members carry an official C-ID/CCN. Remnant stays minted (above); these promote in step 1b.",
+ "_about": "Split manifest: minted titles whose other members carry an official C-ID/CCN. Remnant stays minted (above); these promote in step 1b. A target that rested on a claim since held (kb/reference/cid_claim_holds.json) moves to the record's set_aside, with the reason.",
  "count": 1986,
  "promotions": {
   "ADDS M1010": {
    "minted_remnant_members": 4,
-   "official_targets": {
-    "C-ID:PH 103": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:PH 103",
+     "now": null,
      "members": 1,
      "colleges": [
       "West Los Angeles College"
-     ]
+     ],
+     "why": "West Los Angeles' ADDICST 1 is held, and this group is its home.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "ADDS M1012": {
    "minted_remnant_members": 3,
@@ -388,7 +394,7 @@
   "AGPS M1030": {
    "minted_remnant_members": 4,
    "official_targets": {
-    "C-ID:AG-PS 128 L": {
+    "C-ID:AG-PS 128 128 L": {
      "members": 4,
      "colleges": [
       "City College of San Francisco",
@@ -397,18 +403,47 @@
       "Reedley College"
      ]
     }
-   }
+   },
+   "set_aside": [
+    {
+     "target": "C-ID:AG-PS 128 L",
+     "now": "C-ID:AG-PS 128 128 L",
+     "members": 4,
+     "colleges": [
+      "City College of San Francisco",
+      "Madera College",
+      "Modesto Junior College",
+      "Reedley College"
+     ],
+     "why": "The same C-ID, as the ASCCC list writes it.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
+    }
+   ]
   },
   "AGPS M10FF": {
    "minted_remnant_members": 1,
    "official_targets": {
-    "C-ID:AG-EH 108 L": {
+    "C-ID:AG-EH 108 108 L": {
      "members": 1,
      "colleges": [
       "Los Angeles Pierce College"
      ]
     }
-   }
+   },
+   "set_aside": [
+    {
+     "target": "C-ID:AG-EH 108 L",
+     "now": "C-ID:AG-EH 108 108 L",
+     "members": 1,
+     "colleges": [
+      "Los Angeles Pierce College"
+     ],
+     "why": "The same C-ID, as the ASCCC list writes it.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
+    }
+   ]
   },
   "AGPS M10FN": {
    "minted_remnant_members": 1,
@@ -468,7 +503,7 @@
   "AGPS M1117": {
    "minted_remnant_members": 6,
    "official_targets": {
-    "C-ID:AG-PS 128 L": {
+    "C-ID:AG-PS 128 128 L": {
      "members": 12,
      "colleges": [
       "Allan Hancock College",
@@ -484,7 +519,30 @@
       "Ventura College"
      ]
     }
-   }
+   },
+   "set_aside": [
+    {
+     "target": "C-ID:AG-PS 128 L",
+     "now": "C-ID:AG-PS 128 128 L",
+     "members": 12,
+     "colleges": [
+      "Allan Hancock College",
+      "Bakersfield College",
+      "Coalinga College",
+      "Cuesta College",
+      "Feather River College",
+      "Lemoore College",
+      "Los Angeles Pierce College",
+      "Los Angeles Southwest College",
+      "Porterville College",
+      "Santa Rosa Junior College",
+      "Ventura College"
+     ],
+     "why": "The same C-ID, as the ASCCC list writes it.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
+    }
+   ]
   },
   "AGRI M10DX": {
    "minted_remnant_members": 1,
@@ -10969,14 +11027,20 @@
   },
   "ENGL M1189": {
    "minted_remnant_members": 12,
-   "official_targets": {
-    "C-ID:ENGL 100": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:ENGL 100",
+     "now": null,
      "members": 1,
      "colleges": [
       "Merritt College"
-     ]
+     ],
+     "why": "Merritt's ENGL 010B is held in kb/reference/cid_claim_holds.json: its ENGL 100 claim is a mis-entry, and it was the only course behind this fold. Twelve Creative Writing II courses with no claim of their own sat under Academic Reading and Writing.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "ENGL M1195": {
    "minted_remnant_members": 18,
@@ -18686,13 +18750,26 @@
   "MATH M10NS": {
    "minted_remnant_members": 1,
    "official_targets": {
-    "C-ID:MATH 900 S": {
+    "C-ID:MATH 230": {
      "members": 1,
      "colleges": [
       "Taft College"
      ]
     }
-   }
+   },
+   "set_aside": [
+    {
+     "target": "C-ID:MATH 900 S",
+     "now": "C-ID:MATH 230",
+     "members": 1,
+     "colleges": [
+      "Taft College"
+     ],
+     "why": "Taft's MATH 2130 is held: the ASCCC approves it as MATH 230, and this group is the same third calculus course.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
+    }
+   ]
   },
   "MATH M10NT": {
    "minted_remnant_members": 1,
