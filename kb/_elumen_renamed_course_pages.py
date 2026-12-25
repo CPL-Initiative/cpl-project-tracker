@@ -116,7 +116,7 @@ def main() -> int:
             return r.read().decode("utf-8", "replace")
 
     got = resolve(empty, json.load(open(os.path.join(base, "sources.json"))), fetch)
-    entry = {"catalog": catalog, "host": host, "read_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+    entry = {"college": cap.get("college"), "catalog": catalog, "host": host, "read_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
              "from": "the %d courses read %s filed empty, %d program pages that print one of them, %d linked course "
                      "pages whose code no record names" % (got["counts"]["empty"], run, got["counts"]["program_pages"],
                                                            got["counts"]["course_pages"]),

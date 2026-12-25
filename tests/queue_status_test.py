@@ -184,12 +184,22 @@ check("⭐ the harvest row joins a listed college's prefixed program codes to th
       "from the course key's own SQL, and counts SLO courses on the joined keys",
       re.sub(r"\s+", " ", M.CK.PREFIX_SQL) in _hs
       and "pfx(college, pre) as (values ('Palomar College', 'NAP'), ('Palomar College', 'AP'), ('Palomar College', 'N'))" in _hs
-      and "from crk c join slo s on s.college = c.college and s.code_key = c.code_key) slo_courses" in _hs
+      and "from crk c join slo s on s.college = c.college and s.code_key = c.code_key) + (select count(*) from rnc) slo_courses" in _hs
       and "(select count(*) from crs) program_courses" in _hs and "crk as materialized" in _hs
       and "not exists (select 1 from outl o where o.college = c.college and o.code_key = c.code_key)" in _hs
       and "not exists (select 1 from crs c2 where c2.college = c.college" in _hs
       and "order by c.college, c.code_key, length(x.pre) desc" in _hs and "where a2.college = a1.college and a2.rest = a1.rest) = 1" in _hs
       and all("('%s', '%s')" % (c, p) in _hs for c, ps in M.CK.PROGRAM_CODE_PREFIXES.items() for p in ps), _hs[1500:2600])
+check("⭐ the harvest row credits a renamed course from the course key's own SQL (Diablo Valley's BIOSC 116, on file as "
+      "BIOL 116): the pairs are the file's, an old code with its own SLO row is never credited, and nothing else moves",
+      re.sub(r"\s+", " ", M.CK.RENAMED_SQL) in _hs
+      and "('Diablo Valley College', 'BIOSC116', 'BIOL116')" in _hs and "('Diablo Valley College', 'ECON220', 'ECONC2002')" in _hs
+      and "from crk c join ren r on r.college = c.college and r.old = c.code_key" in _hs
+      and "where not exists (select 1 from slo s where s.college = c.college and s.code_key = c.code_key)" in _hs
+      and "and exists (select 1 from slo s where s.college = r.college and s.code_key = r.new))" in _hs
+      and _hs.index("crk as materialized") < _hs.index("ren(college, old, new)")
+      and all("('%s', '%s', '%s')" % (c, o, n) in _hs for c, by in M.CK.renamed_pairs().items() for o, ns in by.items() for n in ns),
+      _hs[2600:3400])
 check("the harvest row leaves misfiled outline rows out of the SLO match",
       "not (coalesce(o.flags, '{}'::text[]) && array['tenant_college_differs', 'control_number_conflict']::text[])" in _hs, _hs[:200])
 sys.path.insert(0, os.path.join(ROOT, "kb"))

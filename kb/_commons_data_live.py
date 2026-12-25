@@ -378,7 +378,8 @@ def read(src, resolve) -> dict:
             "programs": {}, "records": {"total": 0, "checked": 0},
             "program_courses": {"rows": 0, "active_courses": 0, "key_collisions": 0},
             "outcomes": {"slo_courses": 0, "slo_courses_on_active": 0, "slo_loaded_at": None,
-                         "objective_courses": 0, "objective_courses_on_active": 0, "objective_loaded_at": None},
+                         "objective_courses": 0, "objective_courses_on_active": 0, "objective_loaded_at": None,
+                         "slo_renamed_credited": 0, "objective_renamed_credited": 0},
             "registry": {k: False for k in REGISTRY_QS}})
 
     for n, cid in ids.items():
@@ -452,6 +453,7 @@ def read(src, resolve) -> dict:
         if at and (o[kind + "_loaded_at"] or "") < at:
             o[kind + "_loaded_at"] = at
 
+    renamed = CK.renamed_pairs()
     for cid, e in colleges.items():
         cns = e.pop("_cns")
         e["programs"] = {st: len({c for c in cns[st] if c}) for st in STATUSES.values()}
@@ -466,8 +468,13 @@ def read(src, resolve) -> dict:
         courses = {alias.get(k, k) for k in courses}
         e["program_courses"]["key_collisions"] = len(keyer.ambiguous)   # folded keys left unfolded (a count only)
         e["program_courses"]["active_courses"] = len(courses)
-        e["outcomes"].update({"slo_courses": len(slo), "slo_courses_on_active": len(slo & courses),
-                              "objective_courses": len(obj), "objective_courses_on_active": len(obj & courses)})
+        # A course the catalog renamed (the college's own page says "Formerly ..."): the old code on an Active
+        # program is credited with the rows on file under the new code. It moves no key and changes no other figure.
+        slo_credit, obj_credit = (CK.renamed_credits(e["names"], courses, x, renamed) for x in (slo, obj))
+        e["outcomes"].update({"slo_courses": len(slo), "slo_courses_on_active": len(slo & courses) + len(slo_credit),
+                              "objective_courses": len(obj),
+                              "objective_courses_on_active": len(obj & courses) + len(obj_credit),
+                              "slo_renamed_credited": len(slo_credit), "objective_renamed_credited": len(obj_credit)})
         e["names"].sort()
     return {"colleges": {str(k): colleges[k] for k in sorted(colleges, key=lambda x: (str(type(x)), x))},
             "unmatched": unmatched + sorted(n for n in out_unmatched if n and n not in unmatched),

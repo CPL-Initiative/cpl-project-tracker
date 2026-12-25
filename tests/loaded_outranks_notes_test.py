@@ -124,6 +124,54 @@ check("⭐ the live read: Palomar's five Active courses stay five, three hold SL
       and pal["outcomes"]["objective_courses_on_active"] == 1 and sol2["program_courses"]["active_courses"] == 2
       and sol2["outcomes"]["slo_courses_on_active"] == 0, (pal, sol2))
 
+# (2c) a course the catalog renamed (Diablo Valley's BIOSC 116 is BIOL 116; S878n)
+DVC = "Diablo Valley College"
+RP = CK.renamed_pairs()
+RC = lambda c, h, names=(DVC,), pairs=None: CK.renamed_credits(names, set(c), set(h), RP if pairs is None else pairs)
+check("⭐ the pairs come from the renamed-pages file, each from a page that prints the old code after Formerly",
+      RP.get(DVC, {}).get("BIOSC116") == {"BIOL116"} and RP[DVC].get("ECON220") == {"ECONC2002"}
+      and all(pg.get("formerly_line", "").startswith("Formerly ")
+              for e in json.load(open(CK.RENAMED_PAGES))["colleges"].values() for pg in e["pages"].values())
+      and all(e.get("college") for e in json.load(open(CK.RENAMED_PAGES))["colleges"].values()), sorted(RP))
+check("⭐ Diablo Valley: BIOSC 116 and ECON 220 on an Active program are credited with the SLOs under BIOL 116 and ECON C2002",
+      RC({"BIOSC116", "ECON220", "ART105"}, {"BIOL116", "ECONC2002", "ART105"}) == {"BIOSC116", "ECON220"})
+check("⭐ GUARD: no credit when the new code holds no row, when the old code holds its own, or for a code the file does not list",
+      RC({"BIOSC116"}, {"BIOL117"}) == set() and RC({"BIOSC116"}, {"BIOSC116", "BIOL116"}) == set()
+      and RC({"BIOSC157", "PLUMB114"}, {"BIOL157", "PLUMB114X"}) == set())
+check("⭐ GUARD: the rule is the listed college's alone, and an old code off the Active list is never credited",
+      RC({"BIOSC116"}, {"BIOL116"}, names=(SOL,)) == set() and RC({"ART105"}, {"BIOL116"}) == set()
+      and RC({"BIOSC116"}, {"BIOL116"}, pairs={}) == set())
+check("⭐ GUARD: a padded code is paired under its raw and its folded key, and a page with no new code pairs nothing",
+      CK._variants("ACCT 001") == ("ACCT001", "ACCT1") and CK._variants("BIOL 116") == ("BIOL116",) and CK._variants("") == ())
+try:
+    CK.renamed_pairs(os.path.join(ROOT, "tests", "loaded_outranks_notes_test.py"))
+    _broken = False
+except ValueError:
+    _broken = True
+check("⭐ GUARD: a renamed-pages file that does not parse fails the read; it never reads as no pairs", _broken)
+dprogs = [{"college": n, "control_number": "D" + str(i), "status": "Active"} for i, n in enumerate((DVC, SOL))]
+dcourses = [{"college": n, "program_control_number": q, "course_code": c, "course_control_number": c}
+            for n, q, cs in ((DVC, "D0", ("BIOSC 116", "ECON 220", "HIST 120", "BIOSC 157", "ART 105")),
+                             (SOL, "D1", ("BIOSC 116",))) for c in cs]
+douts = [{"id": j, "college": n, "course_code": c, "kind": kd, "loaded_at": "2026-12-25T00:00:00Z", "flags": None}
+         for j, (n, c, kd) in enumerate(((DVC, "BIOL 116", "slo"), (DVC, "BIOL 116", "objective"), (DVC, "ECON C2002", "slo"),
+                                         (DVC, "ART 105", "slo"), (DVC, "HIST C1001", "slo"),
+                                         (SOL, "BIOL 116", "slo")), 1)]
+for r in douts:
+    if r["course_code"] == "HIST C1001":
+        r["flags"] = ["tenant_college_differs"]
+dblock = L.read(L.Fixture({"coci_college_programs": dprogs, "coci_program_courses": dcourses, "course_outcomes": douts,
+                           "program_requirement_records": [], "program_source_registry": []}), resolve)
+dvc, sol3 = (dblock["colleges"].get(str(resolve(n))) for n in (DVC, SOL))
+check("⭐ the live read: Diablo Valley's five Active courses stay five; SLOs on three (ART 105 and two credited), "
+      "objectives on one credited; a misfiled row under the new code credits nothing; Solano's BIOSC 116 is not credited",
+      dvc["program_courses"]["active_courses"] == 5 and dvc["outcomes"]["slo_courses_on_active"] == 3
+      and dvc["outcomes"]["slo_renamed_credited"] == 2 and dvc["outcomes"]["objective_courses_on_active"] == 1
+      and dvc["outcomes"]["objective_renamed_credited"] == 1 and dvc["outcomes"]["slo_courses"] == 3
+      and sol3["outcomes"]["slo_courses_on_active"] == 0 and sol3["outcomes"]["slo_renamed_credited"] == 0, (dvc, sol3))
+check("the statewide sum carries the credited counts, so the figure can be taken out again",
+      L.statewide(dblock["colleges"])["outcomes"]["slo_renamed_credited"] == 2, L.statewide(dblock["colleges"]).get("outcomes"))
+
 # (3) precedence and dated notes
 check("⭐ state: a held note with loaded courses is progress; held with 0 loaded is stuck; all loaded is done",
       LO.state([612, 613], 620, "held") == "progress" and LO.state([0, 0], 620, "held") == "stuck"

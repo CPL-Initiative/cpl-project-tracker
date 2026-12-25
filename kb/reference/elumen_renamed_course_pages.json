@@ -1,7 +1,8 @@
 {
- "_what": "Course pages an eLumen catalog serves under a new code while the college's loaded program records still name the old code beside it. Built by kb/_elumen_renamed_course_pages.py from the college's own pages: a program page links the course at its new code, and that course page prints the old code after \"Formerly\". kb/_course_outcomes_read.py leaves a listed old code out of the eLumen index, only for the catalog named and only when the records name the new code too, and names it in the read's not_read: the course is read once, under the code its page prints. The list is also the college's own word that the two codes are one course (hunt-courses-active-programs-name-renumbered-codes).",
+ "_what": "Course pages an eLumen catalog serves under a new code while the college's loaded program records still name the old code beside it. Built by kb/_elumen_renamed_course_pages.py from the college's own pages: a program page links the course at its new code, and that course page prints the old code after \"Formerly\". kb/_course_outcomes_read.py leaves a listed old code out of the eLumen index, only for the catalog named and only when the records name the new code too, and names it in the read's not_read: the course is read once, under the code its page prints. The list is also the college's own word that the two codes are one course (hunt-courses-active-programs-name-renumbered-codes). kb/course_key.py reads each entry's \"college\" (the name the live tables use) and its pairs for that count: an Active-program course listed under the old code is credited with the SLOs or objectives on file under the new one (renamed_credits, RENAMED_SQL).",
  "colleges": {
   "diablo_valley": {
+   "college": "Diablo Valley College",
    "catalog": "DVC2026-2027Catalog",
    "host": "dvc.elumenapp.com",
    "read_at": "2026-12-25T09:45Z",
