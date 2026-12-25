@@ -34,7 +34,7 @@ A.OLD.forEach(([start, , waits]) => {
     check("(L) " + h + " lands on " + want, want && got.hash === want && got.tab === "commons", got.hash + " on " + got.tab);
     check("(L) " + want + " is no old address", !A.home(want), A.home(want));
   });
-  if (waits) check("(W) " + start + " says what it waits for", waits.length > 7, waits);
+  if (waits) check("(W) " + start + " names the step or retirement item it waits for", /^(retirement item|step) \d+.*: \S/.test(waits), waits);
 });
 /* The brief's step 17, each by the address people hold. */
 const STEP17 = { "#coci-lookup/list/seedless": "#commons/lists/courses/job/confirm", "#coci-lookup/list/seedless/confirm/Biology": "#commons/lists/courses/job/confirm", "#coci-lookup/list/doubt": "#commons/lists/courses/job/doubt",

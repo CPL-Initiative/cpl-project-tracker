@@ -1,11 +1,12 @@
 {
- "about": "Where every click in College Collections leads, written by scripts/cc_link_map.js from the code and the committed files. cc: the view itself, by address, with zero old and zero dead (tests/cc_link_map.test.js). cobi: mentions of an in-site address in the other published pages' code, and beside them those in two status files main rebuilds; only the old and dead ones are listed. The code's counts are a ceiling that only falls until step 7 of docs/plans/college_collections_plan.md takes them to zero.",
+ "about": "Where every click in College Collections leads, written by scripts/cc_link_map.js from the code and the committed files. cc: the view itself, by address, with zero old and zero dead (tests/cc_link_map.test.js). cobi: mentions of an in-site address in the other published pages' code, and beside them those in two status files main rebuilds; only the parity_pending, old and dead ones are listed. parity_pending: an old address that still opens its old view, because the work done there has no place in College Collections yet; waits names what replaces it. The code's counts are a ceiling that only falls until step 7 of docs/plans/college_collections_plan.md takes them to zero.",
  "cc": {
   "states_opened": 101,
   "addresses": {
    "live_cc": 72,
    "live_cobi": 5,
    "redirect": 0,
+   "parity_pending": 0,
    "old": 0,
    "dead": 0,
    "outside": 40
@@ -642,33 +643,37 @@
   "files_read": 175,
   "mentions": {
    "live_cc": 34,
-   "live_cobi": 307,
+   "live_cobi": 308,
    "redirect": 117,
-   "old": 84,
+   "parity_pending": 84,
+   "old": 0,
    "dead": 0
   },
   "in_status_files": {
    "live_cc": 8,
    "live_cobi": 25,
    "redirect": 42,
-   "old": 12,
+   "parity_pending": 12,
+   "old": 0,
    "dead": 0
   },
   "targets": [
    {
     "to": "#coci-lookup/courses/common",
-    "class": "old",
+    "class": "parity_pending",
     "n": 3,
     "home": "#commons/lists/courses",
+    "waits": "retirement item 15: Rename, Set the discipline and Confirm work from the Courses list",
     "files": {
      "commons_front.js": 3
     }
    },
    {
     "to": "#coci-lookup/list/nodesc",
-    "class": "old",
+    "class": "parity_pending",
     "n": 3,
     "home": "#commons/lists/courses",
+    "waits": "retirement item 15: the Courses list carries the local courses' own filters",
     "files": {
      "commons_front.js": 1,
      "kb/status/commons.json": 2
@@ -676,63 +681,70 @@
    },
    {
     "to": "#coci-lookup/list/nomid",
-    "class": "old",
+    "class": "parity_pending",
     "n": 4,
     "home": "#commons/lists/courses",
+    "waits": "retirement item 15: the Courses list carries the local courses' own filters",
     "files": {
      "commons_front.js": 4
     }
    },
    {
     "to": "#coci-lookup/list/stray",
-    "class": "old",
+    "class": "parity_pending",
     "n": 1,
     "home": "#commons/lists/courses",
+    "waits": "retirement item 15: the Courses list carries the local courses' own filters",
     "files": {
      "kb/status/commons.json": 1
     }
    },
    {
     "to": "#coci-lookup/list/units",
-    "class": "old",
+    "class": "parity_pending",
     "n": 1,
     "home": "#commons/lists/courses",
+    "waits": "retirement item 15: the Courses list carries the local courses' own filters",
     "files": {
      "kb/status/commons.json": 1
     }
    },
    {
     "to": "#commons/jobs",
-    "class": "old",
+    "class": "parity_pending",
     "n": 2,
     "home": "#commons/lists",
+    "waits": "step 7, second part: the desk holds what the Priority List sidebar holds",
     "files": {
      "commons_back.js": 2
     }
    },
    {
     "to": "#commons/jobs/",
-    "class": "old",
+    "class": "parity_pending",
     "n": 1,
     "home": "#commons/lists",
+    "waits": "step 7, second part: the desk holds what the Priority List sidebar holds",
     "files": {
      "commons_front.js": 1
     }
    },
    {
     "to": "#commons/jobs/terms",
-    "class": "old",
+    "class": "parity_pending",
     "n": 3,
     "home": "#commons/lists/courses/job/terms",
+    "waits": "step 7, second part: the desk holds what the Priority List sidebar holds",
     "files": {
      "kb/status/priority_items.json": 3
     }
    },
    {
     "to": "#commons/subjects",
-    "class": "old",
+    "class": "parity_pending",
     "n": 13,
     "home": "#commons/lists/subjects",
+    "waits": "retirement item 14: a round on the Subjects list files a college's held subject code under a common subject",
     "files": {
      "commons_front.js": 9,
      "commons_subjects.js": 4
@@ -740,9 +752,10 @@
    },
    {
     "to": "#commons/subjects/",
-    "class": "old",
+    "class": "parity_pending",
     "n": 16,
     "home": "#commons/lists/subjects",
+    "waits": "retirement item 14: a round on the Subjects list files a college's held subject code under a common subject",
     "files": {
      "commons_front.js": 1,
      "commons_subjects.js": 15
@@ -750,54 +763,60 @@
    },
    {
     "to": "#commons/subjects/disagree",
-    "class": "old",
+    "class": "parity_pending",
     "n": 4,
     "home": "#commons/lists/subjects",
+    "waits": "retirement item 14: a round on the Subjects list files a college's held subject code under a common subject",
     "files": {
      "commons_front.js": 4
     }
    },
    {
     "to": "#commons/subjects/held",
-    "class": "old",
+    "class": "parity_pending",
     "n": 13,
     "home": "#commons/lists/subjects",
+    "waits": "retirement item 14: a round on the Subjects list files a college's held subject code under a common subject",
     "files": {
      "commons_front.js": 13
     }
    },
    {
     "to": "#commons/subjects/mq",
-    "class": "old",
+    "class": "parity_pending",
     "n": 1,
     "home": "#commons/lists/subjects",
+    "waits": "retirement item 14: a round on the Subjects list files a college's held subject code under a common subject",
     "files": {
      "commons_front.js": 1
     }
    },
    {
     "to": "#commons/subjects/noncredit",
-    "class": "old",
+    "class": "parity_pending",
     "n": 1,
     "home": "#commons/lists/subjects",
+    "waits": "retirement item 14: a round on the Subjects list files a college's held subject code under a common subject",
     "files": {
      "commons_front.js": 1
     }
    },
    {
     "to": "#commons/subjects/statewide",
-    "class": "old",
+    "class": "parity_pending",
     "n": 4,
     "home": "#commons/lists/subjects",
+    "waits": "retirement item 14: a round on the Subjects list files a college's held subject code under a common subject",
     "files": {
      "commons_front.js": 4
     }
    },
    {
     "to": "#commons/subjects/statewide/code/",
-    "class": "old",
+    "class": "parity_pending",
     "n": 2,
     "home": "#commons/lists/subjects",
+    "waits": "retirement item 14: a round on the Subjects list files a college's held subject code under a common subject",
     "files": {
      "coci_lookup.js": 1,
      "commons_front.js": 1
@@ -805,9 +824,10 @@
    },
    {
     "to": "#exhibits/list",
-    "class": "old",
+    "class": "parity_pending",
     "n": 18,
     "home": "#commons/lists/exhibits",
+    "waits": "retirement item 12: the Exhibits list carries the exhibit filters",
     "files": {
      "commons_front.js": 16,
      "kb/status/commons.json": 2
@@ -815,9 +835,10 @@
    },
    {
     "to": "#exhibits/list/left",
-    "class": "old",
+    "class": "parity_pending",
     "n": 6,
     "home": "#commons/lists/exhibits",
+    "waits": "retirement item 12: the Exhibits list carries the exhibit filters",
     "files": {
      "commons_front.js": 3,
      "kb/status/commons.json": 3

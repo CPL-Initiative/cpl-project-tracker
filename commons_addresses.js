@@ -8,6 +8,7 @@
  *          The first row that fits decides, so a longer address comes before the one it starts with.
  *   home   (an address) -> its new home, or "" when the address is not old.
  *   lands  (an address) -> where the router sends it today, or "".
+ *   waits  (an address) -> what it waits for, or "". The link map calls such an address parity_pending, and nothing in CC may name one.
  *
  * An old address stays the key of its day-over-day history (commons_front.js, commons_curation_eta.js, kb/_build_commons_status.py).
  * Only where it lands changes, so no trend starts over.
@@ -25,24 +26,24 @@
   var OLD = [
     ["commons/data", function (p) { return "#collect" + (p.length ? "/" + p.join("/") : ""); }],
     ["commons/card", function (p) { return "#commons/lists" + (CARDS[p[0]] ? "/" + CARDS[p[0]] : ""); }],
-    ["commons/jobs", function (p) { return jobAt(p[0]); }, "the desk to hold what the Priority List sidebar holds (step 7, second part)"],
-    ["commons/needs-you", "#commons/lists", "the same"],
-    ["commons/subjects", "#commons/lists/subjects", "a place in CC to file a college's subject code under a common subject"],
+    ["commons/jobs", function (p) { return jobAt(p[0]); }, "step 7, second part: the desk holds what the Priority List sidebar holds"],
+    ["commons/needs-you", "#commons/lists", "step 7, second part: the desk holds what the Priority List sidebar holds"],
+    ["commons/subjects", "#commons/lists/subjects", "retirement item 14: a round on the Subjects list files a college's held subject code under a common subject"],
     ["canonical-subj4", "#commons/lists/subjects"],
     ["cr-reference", function (p) { return "#commons/lists/crs" + (QUEUES.indexOf(p[0]) >= 0 ? "/" + p[0] : ""); }],
     ["unified-courses", "#commons/lists/courses"],
-    ["coci-lookup/courses/common", "#commons/lists/courses", "Rename and Set the discipline in the Courses list (item 15)"],
+    ["coci-lookup/courses/common", "#commons/lists/courses", "retirement item 15: Rename, Set the discipline and Confirm work from the Courses list"],
     ["coci-lookup/courses", "#commons/lists/courses"],
     ["coci-lookup/list/seedless", "#commons/lists/courses/job/confirm"],
     ["coci-lookup/list/doubt", "#commons/lists/courses/job/doubt"],
-    ["coci-lookup/list", "#commons/lists/courses", "the local courses' own filters (item 15)"],
+    ["coci-lookup/list", "#commons/lists/courses", "retirement item 15: the Courses list carries the local courses' own filters"],
     ["exhibits/held", "#commons/lists/exhibits/titles"],
     ["exhibits/conflict", "#commons/lists/exhibits/titles"],
     ["exhibits/another-look", "#commons/lists/exhibits/look"],
     ["exhibits/renamed", "#commons/lists/exhibits/renamed"],
     ["exhibits/rename-batch", "#commons/lists/exhibits/rename"],
     ["exhibits/list/nosubj", "#commons/lists/exhibits/job/nosubj"],
-    ["exhibits/list", "#commons/lists/exhibits", "the exhibit filters (item 12)"]
+    ["exhibits/list", "#commons/lists/exhibits", "retirement item 12: the Exhibits list carries the exhibit filters"]
   ];
   function find(address) {
     var a = String(address || "").replace(/^#/, "").replace(/\/+$/, "");
@@ -55,7 +56,8 @@
   }
   function home(address) { return find(address).home; }
   function lands(address) { var f = find(address); return f.waits ? "" : f.home; }
-  var api = { OLD: OLD, CARDS: CARDS, home: home, lands: lands };
+  function waits(address) { return find(address).waits; }
+  var api = { OLD: OLD, CARDS: CARDS, home: home, lands: lands, waits: waits };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.CPL_COMMONS_ADDRESSES = api;
 })(typeof window !== "undefined" ? window : null);
