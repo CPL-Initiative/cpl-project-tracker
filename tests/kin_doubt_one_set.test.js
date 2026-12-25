@@ -77,7 +77,9 @@ const PROCS = { requests: [
   { mid: "KINE M1999", state: "written", owner: "COBI", recheck_on: "2026-11-01" }] };
 const COMMONS = { written_at: "2026-12-02T10:00:00Z", rows: [{ key: "course", title: "Common Course Reference",
   pair: [{ n: 10, of: 20, words: "cards ready", open: "#coci-lookup/courses" }],
-  issues: [{ n: 99, words: "common courses (cards) whose catalog description reads as another discipline", open: "#coci-lookup/list/doubt" }] }] };
+  issues: [{ n: 99, words: "common courses (cards) whose catalog description reads as another discipline", open: "#coci-lookup/list/doubt" },
+    { n: 1, words: "common courses (cards) carry a discipline no seed has touched, capped at 0.79", open: "#coci-lookup/list/seedless" },
+    { n: 2, words: "common courses (cards) with a unit anomaly", open: "#coci-lookup/list/units" }] }] };
 const RULED = [{ course_id: "_CCR_PROCEDURE_REQUEST::2026-11-09T03:00:00Z-KINE_M1003", reviewed_at: "2026-11-09T03:00:00Z",
   value: JSON.stringify({ mid: "KINE M1003", discipline_was: "Kinesiology", ruling: "keep", words: "Taught as sport.", similar: false }) }];
 
@@ -137,6 +139,13 @@ const offline = () => Promise.reject(new TypeError("Failed to fetch"));
 (async () => {
   {
     const t = tab();
+    // The stat line on a phone (COBIx for Sam, 2026-12-24): a dot travels with the item after it, and one is one.
+    const pieces = () => Array.from(t.d.querySelectorAll('[class$="sepitem"]'));
+    await until(() => pieces().length >= 3);
+    const said = pieces().map((n) => txt(n.children[1]));
+    check("(line) each dot sits in one piece with the item after it, never alone on the line",
+      pieces().length >= 3 && pieces().every((n) => n.children.length === 2 && txt(n.children[0]) === "\u00b7") && !Array.from(pieces()[0].parentNode.children).some((n) => txt(n) === "\u00b7"), said);
+    check("(line) one card is said as one, and two as two", said.some((x) => /^1 common course \(card\) carries a discipline/.test(x)) && said.some((x) => /^2 common courses \(cards\) with a unit anomaly/.test(x)), said);
     await until(() => t.d.querySelector("[data-doubt-listed]") && /Healthful Living: its local courses now sit under/.test(txt(t.d.body)));
     const note = t.d.querySelector("[data-doubt-listed]");
     const listed = Number(note.getAttribute("data-doubt-listed"));

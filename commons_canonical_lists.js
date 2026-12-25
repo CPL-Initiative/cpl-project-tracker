@@ -2039,7 +2039,7 @@
       "#ccl-ai-list li{margin:0 0 12px;}",
       ".ccl-ai-name{font-weight:700;}",
       "#ccl-ai-list .ccl-src{margin:0;}",
-      "#ccl-ai-list ul{margin:0;padding-left:18px;}",
+      "#ccl-ai-list ul{margin:0;padding-left:18px;}#ccl-ai-list ul li{margin:0;}",
       ".ccl-ai-first{margin:0 0 12px;padding:0 0 8px;border-bottom:1px solid var(--cmn-line);line-height:1.45;}",
       ".ccl-ai-first span{display:flex;gap:16px;}",
       ".ccl-ai-go{display:inline-block;min-height:24px;line-height:24px;color:var(--cmn-link);text-decoration:underline;text-underline-offset:2px;}",
@@ -2133,7 +2133,7 @@
       "#ccl-ai-open{font-size:14px;padding:8px 18px;background:var(--cmn-gold);border-color:var(--cmn-gold);color:var(--cmn-ask-fg);}",
       ".ccl-frame{margin-top:-64px;position:relative;}",
       ".ccl-tabs{gap:1px;padding:0;border:0;background:var(--cmn-line);border-radius:8px;overflow:hidden;align-items:stretch;margin-bottom:32px;box-shadow:0 12px 32px color-mix(in srgb,var(--seal-blue) 14%,transparent);}",
-      ".ccl-lc{position:relative;border:0;border-radius:0;padding:12px 6px;min-height:92px;cursor:pointer;}.ccl-lc:hover{background:var(--cmn-head-bg);}",
+      ".ccl-lc{position:relative;border:0;border-radius:0;padding:12px 6px;min-height:92px;cursor:pointer;}.ccl-lc:hover{background:var(--cmn-head-bg);}.ccl-lc:focus{outline:none;}",
       ".ccl-lc:has(>[aria-current=true]){background:var(--cmn-head-bg);box-shadow:inset 0 0 0 1px var(--cmn-line);}",
       ".ccl-lc .ccl-tab,.ccl-lc .ccl-tab[aria-current=true]{background:none;font-size:16px;font-weight:600;color:var(--seal-blue-text);}",
       ".ccl-lc .ccl-tab .ccl-pill,.ccl-lc .ccl-tab[aria-current=true] .ccl-pill{border:0;background:none;padding:0;font-size:13px;color:var(--cmn-ink-2);}",
@@ -2504,10 +2504,11 @@
       b.appendChild(el("span", { text: META[key].label }));
       b.appendChild(el("span", { class: "ccl-pill", text: tabCount(key) }));
       b.addEventListener("click", function () { openList(key); });
-      var li = el("li", { class: "ccl-lc", "data-list": key, "data-open": open ? "true" : null }, [b,
+      var li = el("li", { class: "ccl-lc", "data-list": key, "data-open": open ? "true" : null, tabindex: "-1" }, [b,
         progressLine(key), openBtn(key, open),
         open ? keyBody(key) : null]);
-      /* The whole card selects its list; its title, arrow and numbers keep their own press. */
+      /* The whole card selects its list; its title, arrow and numbers keep their own press. tabindex -1 lets a mouse press
+         land on the card, so the title's keyboard ring stays off after it; the Tab key still goes to the title. */
       li.addEventListener("click", function (e) { if (!e.target.closest("a,button")) openList(key); });
       ul.appendChild(li);
     });

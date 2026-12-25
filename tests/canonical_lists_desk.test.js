@@ -77,6 +77,9 @@ async function settle() { for (let i = 0; i < 40; i++) await new Promise((r) => 
   /* (A) */
   click("#ccl-ai-open");
   const ids = () => $$("#ccl-ai-list > li").map((l) => l.getAttribute("data-ai"));
+  check("(A) the page's own button starts on the open card (COBIx for Sam, 2026-12-24)", $("#ccl-ai-scope").value === d.querySelector(".ccl-tab[aria-current]").id.replace("ccl-tab-", ""));
+  pick("#ccl-ai-scope", "");
+  check("(A) with every list in view no other job is offered", !$(".ccl-ai-first"));
   check("(A) five first, then Show all", ids().length === 5 && !!$("#ccl-ai-all"));
   click("#ccl-ai-all");
   check("(A) the Priority List's order leads", ids().slice(0, 5).join() === "confirm,skills,exhibit,catalogdata,signin");
@@ -166,6 +169,34 @@ async function settle() { for (let i = 0; i < 40; i++) await new Promise((r) => 
   check("(A) a failed read says so, never that nothing waits", /could not be read/.test(txt(z.$("#ccl-ai"))) && !/Nothing is waiting/.test(txt(z.$("#ccl-ai"))));
   z.click('[data-keys="exhibits"]');
   check("(K) and its key numbers read TBA", z.$$("#ccl-keys-exhibits .ccl-kn-n").every((n) => txt(n) === "TBA"));
+
+  /* a higher-priority job, the whole card, and a long measure (COBIx for Sam, 2026-12-24) */
+  const CONFIRM = { id: "confirm", name: "Disciplines to confirm", metric: "7 cards", n: 7, card: "courses", list: "sam", pillar: "Curate",
+    rank: {}, order: { card: "subjects", stage: 2, stage_name: "Subjects", gate_job: true, gate_met: false } };
+  const STUCK = { id: "stuck", name: "Outlines", metric: "one long sentence", metric_lines: ["3 await your call", "21 more are loaded", ["15: no course outline", "4: a login"]], n: 3, card: "colleges", list: "sam", pillar: "Collect",
+    rank: {}, order: { card: "colleges", stage: 1, stage_name: "Sources", gate_job: false, gate_met: true } };
+  const h = mount({}, Object.assign({}, FIX, { order_of_operations: REAL.order_of_operations, items: [CONFIRM, STUCK] })); await h.go("credentials");
+  h.click("#ccl-ai-open");
+  check("(P) Credentials names the earlier job, with its reason and two words", /^Higher-priority job first\? Disciplines to confirm\. It holds up stage 2/.test(txt(h.$(".ccl-ai-first"))) && !!h.$("#ccl-ai-switch") && txt(h.$("#ccl-ai-stay")) === "Stay on this card");
+  h.click("#ccl-ai-stay");
+  const kept = !h.$(".ccl-ai-first") && h.$("#ccl-ai-scope").value === "credentials";
+  h.click("#ccl-ai-open");
+  check("(P) Stay keeps the card and hides the line, for the visit", kept && !h.$(".ccl-ai-first"));
+  h.click("#ccl-tab-exhibits"); await settle();
+  const again = !!h.$(".ccl-ai-first");
+  h.click("#ccl-ai-switch");
+  check("(P) another later card still names it, and Switch sets the scope to that job's list", again && h.$("#ccl-ai-scope").value === "courses" && !!h.$('[data-ai="confirm"]') && !h.$(".ccl-ai-first"));
+  h.pick("#ccl-ai-scope", "subjects");
+  check("(P) a card that holds the first job shows nothing", !h.$(".ccl-ai-first"));
+  h.pick("#ccl-ai-scope", "course_slos");
+  check("(P) a card whose stage comes before that job shows nothing", !h.$(".ccl-ai-first"));
+  const stuckLi = h.$('[data-ai="stuck"]');
+  check("(P) a long measure shows as lines and a list, not one sentence", stuckLi.querySelectorAll(".ccl-ai-lines > div").length === 2 && stuckLi.querySelectorAll(".ccl-ai-lines li").length === 2 && !/one long sentence/.test(txt(stuckLi)));
+  h.click("#ccl-desk-close");
+  h.$('.ccl-lc[data-list="crs"] .ccl-prog').click(); await settle();
+  check("(P) a press on a card's empty part selects it, said by its title too", h.$("#ccl-tab-crs").getAttribute("aria-current") === "true" && h.$$(".ccl-tab[aria-current]").length === 1);
+  h.click('[data-keys="ppm"]'); await settle();
+  check("(P) the arrow opens numbers and does not select", !!h.$("#ccl-keys-ppm") && h.$("#ccl-tab-crs").getAttribute("aria-current") === "true");
 
   let bad = 0;
   results.forEach((q) => { console.log((q[1] ? "PASS " : "FAIL ") + q[0] + (q[1] || q[2] == null ? "" : "  [" + q[2] + "]")); if (!q[1]) bad++; });

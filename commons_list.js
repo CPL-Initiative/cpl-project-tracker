@@ -1713,7 +1713,7 @@
         "." + P + "linebar{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;justify-content:space-between;margin:12px 0 10px}",
         "." + P + "line{margin:0;display:flex;flex-wrap:wrap;gap:4px 0;align-items:baseline;color:var(--text-strong)}",
         "." + P + "sep{color:var(--text-muted);margin:0 .55em}",
-        "." + P + "sepitem{min-width:0}",
+        "." + P + "sepitem{display:flex;align-items:baseline;min-width:0;max-width:100%}",
         "." + P + "fold[hidden]{display:none}",
         // The tab's introduction folds with the summary (line's o.top); one rule for every Commons view.
         "[data-cmn-top-folded]{display:none !important}"
@@ -1733,6 +1733,13 @@
       document.head.appendChild(el("style", { id: P + "css", text: rules.join("\n") }));
     }
 
+    /* The Commons stores a count's words in the plural, and its history keys a stall by them (kb/_build_commons_status.py
+       WORDS_BEFORE), so one card is said here. */
+    function oneCard(w) {
+      return String(w || "").replace(/^common courses \(cards\) carry\b/, "common course (card) carries")
+        .replace(/^common courses \(cards\) whose (.*) they carry\b/, "common course (card) whose $1 it carries")
+        .replace(/^common courses \(cards\)/, "common course (card)");
+    }
     /* The line of the reference's counts and the word that folds its cards (see the header). The tab's own class names
        win, so a tab whose line came first keeps its look. */
     function line(o) {
@@ -1741,7 +1748,7 @@
       if (o.row) {
         lineItems(o.row).forEach(function (it) {
           if (it.n == null) { items.push(el("span", { text: "Could not be read: " + it.words })); return; }
-          var text = fmt(it.n) + " " + it.words;
+          var text = fmt(it.n) + " " + (it.n === 1 ? oneCard(it.words) : it.words);
           items.push((o.control && o.control(it.open, text, C.li, C.w)) || el("span", { text: text }));
         });
       } else {

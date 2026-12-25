@@ -183,6 +183,8 @@ async function build(opts) {
     const view = it.on ? F.SITE + "#commons/jobs/" + it.key : it.to && it.to.charAt(0) === "#" ? F.SITE + it.to : it.to || "";
     const x = {
       id: it.key, name: it.name, pillar: it.pillar, wave: !!it.wave, card: F.jobCard(it), metric: it.metric, n: it.n,
+      /* A long measure, one thought to a line (an array inside is a list), for AI Assist on the lists page. */
+      metric_lines: it.metricLines || undefined,
       list: it.cobi ? "cobi" : "sam", list_n: n,
       /* The rank the page sorts by, recomputed on every build (COBIx's audit, Dec 15; S812): what the job frees, in course
          equivalents, times its readiness; pin marks the Next big move. */
