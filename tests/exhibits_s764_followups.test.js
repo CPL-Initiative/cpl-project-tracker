@@ -223,7 +223,7 @@ function loadCommons(hash) {
     const nav = z.d.querySelector("#tab-" + tab + " > #cpl-back-needs");
     const links = nav ? Array.from(nav.querySelectorAll("a")).map((l) => txt(l) + "=" + l.getAttribute("href")) : [];
     check("(3) ⭐ " + hash + " carries Back to CPL Commons, then Back to Priority List",
-      links.join(" ") === "Back to CPL Commons=#commons Back to Priority List=#commons/jobs" && z.d.querySelectorAll("#cpl-back-needs").length === 1, links.join(" "));
+      links.join(" ") === "Back to CPL Commons=#commons Back to Priority List=#commons/lists/assist" && z.d.querySelectorAll("#cpl-back-needs").length === 1, links.join(" "));
   }
   const cd = loadCommons("#collect");
   await cd.M.boot(); await settle();

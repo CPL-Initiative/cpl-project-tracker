@@ -169,7 +169,7 @@ function loadExhibits(hash, opts) {
     await settle(5);
     const tab = hash.slice(1).split("/")[0], links = Array.from(w.document.querySelectorAll("#tab-" + tab + " > #cpl-back-needs a")).map((a) => txt(a) + "=" + a.getAttribute("href"));
     check("(5) ⭐ " + hash + " opened cold carries Back to CPL Commons and Back to Priority List, with no Commons tab booted",
-      links.join(" ") === "Back to CPL Commons=#commons Back to Priority List=#commons/jobs" && !w.CPL_COMMONS_FRONT, links.join(" "));
+      links.join(" ") === "Back to CPL Commons=#commons Back to Priority List=#commons/lists/assist" && !w.CPL_COMMONS_FRONT, links.join(" "));
   }
   const html = fs.readFileSync("CPL_Dashboard.html", "utf8"), idx = fs.readFileSync("index.html", "utf8");
   const eager = (h) => { const i = h.indexOf('<script src="commons_back.js"></script>'); return i > 0 && i < h.indexOf('<script src="first_light_tab.js"></script>') + 400 && !/loadScript\('commons_back\.js'/.test(h); };
