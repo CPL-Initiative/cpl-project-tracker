@@ -59,14 +59,14 @@ Asked of Sam: 115 to 119. The rest wait their turn, five at a time. Answers go i
 | 130 | BUSI M9036 Antique Furniture 1 | Furniture Making | Business | Title only; no description on file or on the web. Sam put item 50, a furniture course, there. |
 
 ## Next
-0. **From COBIx's queue brief of Dec 24, 6:35 PM PT** (issue #3358, newest comment; facts and recommendations, never approvals):
-   - **#5404, Live data checks, failed on schedule twice** (19:35Z and 01:28Z): `tests/commons_acted_durable.test.js` ran 9 checks against a floor of
-     11. Find which 2 stopped, and bring them back, or lower the floor only if they left with the Exhibits Review view. #5403 (My College, an HTTP
-     500) may be passing trouble; look at its next run.
-   - **The lists page, Sam's words to COBIx, Dec 24, 4:18 to 4:25 PM PT, not built yet:** *"If I click the card and then ai assist, it means I want to
-     work on that card. That's the time to pop in the option for a higher priority"*; *"the cards should select when clicking anywhere in them not
-     just the deader section. Selected box should be light colored not black outline. And if one box is expanded and all others are as a result,
-     their details should be readable."* Lane: `docs/reference/lanes/commons.md`.
+0. **From COBIx's queue brief of Dec 24, 6:35 PM PT** (issue #3358; facts and recommendations, never approvals):
+   - **#5404, Live data checks: fixed in #5437** (ready, tests only). `commons_acted_durable.test.js` took its held title from the live list, which
+     Sam emptied on Dec 24; the test now brings its own. #5403 (My College, an HTTP 500): look at its next run.
+   - **The lists page, Sam's words to COBIx, Dec 24, 4:17 to 4:25 PM PT.** #5420 already built the press anywhere on a card, the light selected box
+     (no dark ring after a mouse press, measured) and the *Higher-priority job first?* line. **Left:** *"if one box is expanded and all others are as a
+     result, their details should be readable."* Measured at 1440: one card open stretches its row to 212px with four empty cards; two open in
+     different rows stretch all three rows (`.ccl-even`, `grid-auto-rows:1fr`). **Being built on `claude/lists-row-opens-together`:** a row opens and
+     closes together, a row with nothing open stays short, and the saved arrangement keeps only the cards a person pressed.
    - Before the re-mint of the misfiled courses, `CNMH`, `DSPN` and `UAS Technology` go into `kb/reference/mq_disciplines.json`.
 1. The two open pull requests above.
 2. Sam's answers on 115 to 119, then 120 to 124.
