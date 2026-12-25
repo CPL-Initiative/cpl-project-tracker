@@ -1,0 +1,23 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-25_s877_cpl_stories_menu_row.sql",
+ "name": "s877_cpl_stories_menu_row",
+ "version": "20261225025115",
+ "sha256": "4d4234bdb4122fc9a8b15f9fb6101c7cdcbd5325aeddacf7909f036e34b601fa",
+ "run": "51712243339",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.cobi_nav": 1
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.cobi_nav": "public.cobi_nav_backup_m20261225025115"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 400,
+ "response": "{\"message\":\"Failed to run sql query: ERROR:  P0001: supabase-migrate safety nets, rolled back: public.cobi_nav_log touched 1 rows, declared none; \\nCONTEXT:  PL/pgSQL function inline_code_block line 60 at RAISE\\n\"}"
+}
