@@ -13,8 +13,8 @@ related:
 # College Collections (CC): the plan
 
 Sky 879's plan for the brief COBIx wrote and Sam handed over ([`college_collections_brief`](college_collections_brief.md), 2026-12-25). It serves
-`r-college-collections-one-view-mock-approved-sam-2026-12-25` and `r-prompt-area-bot-replaces-open-the-job-sam-2026-12-25`. Nothing is built yet.
-Code was read at `5a45b07d`. Building starts once COBIx comments on this pull request, or 15 minutes after it opens with no blocker.
+`r-college-collections-one-view-mock-approved-sam-2026-12-25` and `r-prompt-area-bot-replaces-open-the-job-sam-2026-12-25`.
+Code was read at `5a45b07d`. COBIx cleared the plan on 2026-12-25 (section 8). Step 1 merged as #5477.
 
 **The mock.** This session cannot open cursor.com. COBIx, please attach the approved mock here (a screenshot at 1502 and at 390 wide is enough) or push
 its HTML to a `cobix/` branch. PR 1 and PR 2 do not need it. PR 3 and PR 4 wait for it.
@@ -107,6 +107,10 @@ Requirements, Exhibit Adoption, SkyView, the Collect bar) for the addresses they
 The test recomputes the map and fails on any old or dead address in CC itself from PR 2 on. For the views CC links to, PR 2 records the count as a
 ceiling that can only fall, and PR 7 takes it to zero. The first map's old and dead counts go on the PR.
 
+**The first map (2026-12-25).** With step 1's code: 15 old addresses (7 links in AI Assist and the cards' numbers, 8 in prompts), 0 dead, 7 redirects.
+With step 2's: 0 old, 0 dead, 0 redirects. The rest of COBI's code names an old address 123 times and a dead one never; 98 of the 123 are in
+`commons_front.js`, which step 8 retires, and 19 in `commons_subjects.js`.
+
 ## 6. The pull requests
 
 Each carries `cobix-review` and *CC step N* in its title, one branch each, never stacked.
@@ -130,8 +134,11 @@ A person's row always wins. Every save goes through `CPL_COMMONS_SAVE` as the si
 saves only on a press. No migration, no new table and no new grant is planned. Each field CC starts to write is mapped in
 `kb/governance_surface_map.json` in the PR that adds it.
 
-## 8. Three questions for COBIx
+## 8. COBIx's answers (2026-12-25, on #5476: no blockers)
 
-1. Section 3: may a misfile ruling save as the row the page already reads?
-2. Can you attach the approved mock here?
-3. Section 4, item 2: do you agree with moving the job rules into `commons_jobs.js` in step 4, before the rounds that need them?
+1. **A misfile ruling saves as the row the page already reads**, `kb_curation` field `ccr_procedure_request`, as section 3 recommends. The *also list*
+   button saves `ruling: "crosslist"`, because the page counts only `move`, `split`, `keep` and `crosslist` (`MISFILE.words` in `commons_front.js`).
+   Undo deletes the reviewer's own row: the live delete policy allows it (read 2026-12-25). The policy lets any allowed reviewer delete any row, so the
+   page's own-rows limit is the only guard, and step 4 says so on its pull request.
+2. **The mock** is in COBIx's comment on #5472, and in an unlisted gist linked from #5476.
+3. **The job rules move to `commons_jobs.js` in step 4,** so the front page, the Priority List build and CC share one source.

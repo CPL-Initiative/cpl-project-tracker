@@ -1284,6 +1284,19 @@ async function seedCommonsListsDesk(page, theme, which) {
   await page.waitForTimeout(400);
 }
 
+// A Priority List job worked on its own list (College Collections, step 2): the list filtered to it, or its items beside the
+// list, and with prompt the hand-off to the bot that owns it.
+async function seedCommonsListsJob(page, theme, job, prompt) {
+  await seedCommonsLists(page, theme);
+  await page.evaluate((h) => { if (location.hash !== "#" + h) location.hash = h; }, "commons/lists/" + job);
+  /* Opened at the job's address, the shared step's Curate takes the job's place and Show the job brings it back. */
+  await page.waitForSelector("#commons-root #ccol-job-line", { state: "attached", timeout: 60000 });
+  await page.evaluate(() => { const x = document.querySelector("#commons-root #ccol-job-show"); if (x) x.click(); });
+  await page.waitForSelector("#commons-root #ccol-ai[data-job] [data-prompt]", { state: "attached", timeout: 60000 });
+  if (prompt) await page.evaluate(() => document.querySelector("#commons-root #ccol-ai [data-prompt]").click());
+  await page.waitForTimeout(800);
+}
+
 // Credentials that learning partners teach: the filter on, one credential open with its programs listed.
 async function seedCommonsListsTaught(page, theme) {
   await seedCommonsLists(page, theme);
@@ -4010,6 +4023,38 @@ module.exports = {
     routes: [{ hash: "commons/lists/subjects", name: "lists-ai-dark" }],
     widths: [390, 1440],
     seed: (page) => seedCommonsListsDesk(page, "dark", "ai"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-job": {
+    file: "index.html",
+    title: "CPL Commons canonical lists: a job worked on its own list, the list filtered to it",
+    routes: [{ hash: "commons/lists/courses/job/misfile", name: "lists-job" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsJob(page, "light", "courses/job/misfile", false),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-job-dark": {
+    file: "index.html",
+    title: "CPL Commons canonical lists: a job whose items sit beside the list, dark",
+    routes: [{ hash: "commons/lists/course_slos/job/hunts", name: "lists-job-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsJob(page, "dark", "course_slos/job/hunts", false),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-prompt": {
+    file: "index.html",
+    title: "CPL Commons canonical lists: a job's prompt for the bot that owns it",
+    routes: [{ hash: "commons/lists/courses/job/confirm", name: "lists-prompt" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsJob(page, "light", "courses/job/confirm", true),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-prompt-dark": {
+    file: "index.html",
+    title: "CPL Commons canonical lists: a job's prompt for the bot that owns it, dark",
+    routes: [{ hash: "commons/lists/courses/job/confirm", name: "lists-prompt-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsJob(page, "dark", "courses/job/confirm", true),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-lists-arrange": {

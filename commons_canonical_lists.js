@@ -72,6 +72,50 @@
     if (id === "all") return !(tab === "offerings" && r.queues && r.queues.national_online_catalog);
     return !!(r.queues && r.queues[id]);
   }
+  /* The jobs' own table (commons_jobs.js): each job's home list, its items and its prompt. */
+  function jobTable() { return window.CPL_COMMONS_JOBS || null; }
+  function jobIs(tab, id) { var e = jobTable() && jobTable().entry(id); return !!e && e.list === tab; }
+  /* The job's row codes, or null when this list cannot show its items as rows. */
+  function jobRows() { var r = state.job && state.jobRead[state.job]; return r && r.by || null; }
+  function readJob(id) {
+    return jobTable().read(id, getJSON).then(function (r) {
+      var by = null;
+      if (r.keys) { by = {}; r.keys.forEach(function (k) { by[k] = true; }); }
+      state.jobRead[id] = { by: by, n: r.keys ? r.keys.length : 0, items: r.items, words: r.words, failed: !!r.failed };
+      if (state.host && state.job === id) paint();
+    });
+  }
+  /* back: the job is on already and only its panel returns, so the list keeps what the person searched for. */
+  function startJob(id, back) {
+    if (!back) { state.job = id; state.query = state.words = ""; state.statusFilter = state.queueFilter = "all"; state.visible = PAGE; }
+    state.curateOpen = false;
+    delete state.picked[state.tab];
+    state.desk = "assist"; state.ai = { scope: cardOf(state.tab), pillar: "", all: false, prompt: false, said: "", view: "job", job: id };
+    if (!state.jobRead[id] || state.jobRead[id].failed) readJob(id);
+  }
+  /* Clear the job filter: the whole list again, and the desk back on its jobs. */
+  function clearJob() {
+    state.job = ""; state.visible = PAGE;
+    if (state.ai && state.ai.view) { state.ai.view = ""; state.ai.job = ""; }
+    noteAddress();
+  }
+  /* Over a list a job filters: which job, how many rows, and the way back to the whole list. */
+  function jobLine(rows) {
+    var it = state.job && jobOf(state.job), r = state.jobRead[state.job];
+    if (!state.job) return null;
+    var name = it ? (it.list === "sam" ? "job " + it.list_n + ", " : "") + it.name : "a job that is no longer on the Priority List";
+    /* An item the list does not carry is counted here, never dropped in silence. */
+    var here = r && r.by ? bagFor(state.tab).rows.filter(function (x) { return r.by[x.code]; }).length : 0, off = r && r.by && bagFor(state.tab).rows.length ? r.n - here : 0;
+    var said = !r ? "Reading " + name + "…" : r.failed ? "The items of " + name + " could not be read, so the whole list shows." : r.by
+      ? "Filtered to " + name + ": " + fmt(rows.length) + (rows.length === 1 ? " row" : " rows") + (r.words ? ", " + r.words : "") + "." + (off > 0 ? " " + fmt(off) + (off === 1 ? " more is" : " more are") + " not on this list now." : "")
+      : "Working on " + name + ". This list cannot show its items as rows, so the whole list shows and the job is beside it.";
+    return el("p", { class: "ccol-src", id: "ccol-job-line", role: "status" }, [said + " ", wordBtn(r && r.by ? "Clear the job filter" : "Close the job", function () { clearJob(); repaint("#ccol-ai-open"); }, { id: "ccol-job-clear" }),
+      /* A row's Details or Curate takes the panel's place, so the way back to the job stays on the page. */
+      state.desk === "assist" && state.ai.view && state.ai.job === state.job ? null : wordBtn("Show the job", function () {
+        startJob(state.job, true);
+        repaint("#ccol-desk-h");
+      }, { id: "ccol-job-show" })]);
+  }
   var FILTERS = { course_slos: 1, program_plos: 1 };
   var SUBJECT_COL = { courses: 1, crs: 1, exhibits: 1, programs: 1, course_slos: 1, program_plos: 1 };
   /* TOP area to a Common SUBJ, display only. TOP never decides a discipline;
@@ -257,6 +301,8 @@
     query: "",
     statusFilter: "all",
     queueFilter: "all",
+    job: "",       /* the Priority List job this list is filtered to: #commons/lists/<list>/job/<id> */
+    jobRead: {},   /* job -> its items, read from the files commons_jobs.js names */
     wrap: false,
     sortCol: null,
     sortDir: 1,
@@ -1917,8 +1963,9 @@
   function shownRows() {
     var tab = state.tab;
     var bag = bagFor(tab);
-    var q = state.query.trim().toLowerCase();
+    var q = state.query.trim().toLowerCase(), only = jobRows();
     var rows = bag.rows.filter(function (r) {
+      if (only && !only[r.code]) return false;
       var st = rowStatus(tab, r);
       if (state.statusFilter !== "all" && st !== state.statusFilter) return false;
       if (QUEUES[tab] && !inQueue(tab, r, state.queueFilter)) return false;
@@ -2041,6 +2088,9 @@
       "#ccol-ai-list li{margin:0 0 12px;}",
       ".ccol-ai-name{font-weight:700;}",
       "#ccol-ai-list .ccol-src{margin:0;}",
+      ".ccol-ai-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:6px 0 0;}",
+      ".ccol .ccol-next{display:inline-flex;align-items:center;min-height:28px;box-sizing:border-box;padding:4px 12px;border:1px solid var(--seal-blue);border-radius:6px;background:var(--seal-blue);color:var(--white,#fff);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;}",
+      ".ccol-ai-said{margin:8px 0 0;}#ccol-ai-items{margin:0 0 8px;padding-left:22px;}#ccol-ai-items li{margin:0 0 6px;}#ccol-ai-items .ccol-src{margin:0;}",
       "#ccol-ai-list ul{margin:0;padding-left:18px;}#ccol-ai-list ul li{margin:0;}",
       ".ccol-ai-first{margin:0 0 12px;padding:0 0 8px;border-bottom:1px solid var(--cmn-line);line-height:1.45;}",
       ".ccol-ai-first span{display:flex;gap:16px;}",
@@ -2121,7 +2171,7 @@
       ".ccol-sum{width:100%;min-width:480px;table-layout:fixed;overflow-wrap:anywhere;border-collapse:collapse;font-size:13px;margin-top:8px;}",
       ".ccol-sum th,.ccol-sum td{border-bottom:1px solid var(--cmn-line);padding:6px 8px;text-align:left;vertical-align:top;}",
       ".ccol-sum th{font-weight:700;}",
-      ".ccol-err{color:var(--cmn-ink);background:var(--cmn-ask-bg);padding:8px 10px;border-radius:6px;}",
+      ".ccol-err{color:var(--cmn-ask-fg);background:var(--cmn-ask-bg);padding:8px 10px;border-radius:6px;}",
       ".ccol-table tr[aria-current=true]{background:var(--cmn-head-bg);}",
       ".ccol :focus-visible{outline:2px solid var(--cmn-accent);outline-offset:2px;}",
       /* The debut look (Sam, 2026-12-24): a masthead, the cards as one sheet rising out of it, AI Assist the only gold. */
@@ -2173,7 +2223,8 @@
   function address() {
     var tab = state.tab || "subjects";
     var tail = "";
-    if (QUEUES[tab] && state.queueFilter && state.queueFilter !== "all") tail = "/" + state.queueFilter;
+    if (state.job) tail = "/job/" + state.job;
+    else if (QUEUES[tab] && state.queueFilter && state.queueFilter !== "all") tail = "/" + state.queueFilter;
     else if (state.words) tail = "/" + encodeURIComponent(state.words);
     return "commons/lists/" + tab + tail;
   }
@@ -2337,36 +2388,36 @@
      (gate), a job's own count (job, or the figure re finds in its metric), or this page's rows (live). */
   var KEYS = {
     subjects: [
-      { job: "confirm", w: "common courses with a discipline to confirm", o: "common course with a discipline to confirm", p: "Curate", href: "#coci-lookup/list/seedless", by: "confirm" },
-      { card: "subjects", metric: "courses_held_for_code", w: "courses held until a code is picked", o: "course held until a code is picked", p: "Curate", href: "#commons/subjects/held" }],
+      { job: "confirm", w: "common courses with a discipline to confirm", o: "common course with a discipline to confirm", p: "Curate", href: "#commons/lists/courses/job/confirm", by: "confirm" },
+      { card: "subjects", metric: "courses_held_for_code", w: "courses held until a code is picked", o: "course held until a code is picked", p: "Curate", href: "#commons/lists/subjects" }],
     courses: [
-      { card: "courses", metric: "cards_ready", left: true, w: "common courses to ready", o: "common course to ready", p: "Curate", href: "#coci-lookup/courses", by: "remint" },
-      { card: "courses", metric: "cards_in_doubt", w: "common courses waiting on a person", o: "common course waiting on a person", p: "Curate", href: "#coci-lookup/list/seedless", by: "confirm" },
-      { card: "courses", metric: "cards_blank_description", w: "common courses with no description", o: "common course with no description", p: "Collect", href: "#coci-lookup/courses" }],
+      { card: "courses", metric: "cards_ready", left: true, w: "common courses to ready", o: "common course to ready", p: "Curate", href: "#commons/lists/courses/job/remint", by: "remint" },
+      { card: "courses", metric: "cards_in_doubt", w: "common courses waiting on a person", o: "common course waiting on a person", p: "Curate", href: "#commons/lists/courses/job/confirm", by: "confirm" },
+      { card: "courses", metric: "cards_blank_description", w: "common courses with no description", o: "common course with no description", p: "Collect", href: "#commons/lists/courses" }],
     crs: [
       { live: function () { return queued("crs", "todo"); }, w: "groups that need a decision", o: "group that needs a decision", p: "Curate", href: "#commons/lists/crs/todo" },
       { card: "cr", metric: "cr_pairs_open", w: "MAP wordings that differ from ACE’s text or have none", o: "MAP wording that differs from ACE’s text or has none", p: "Curate", href: "#commons/lists/crs" }],
     exhibits: [
-      { card: "exhibit", metric: "titles_filed", left: true, w: "exhibit titles to completion", o: "exhibit title to completion", p: "Curate", href: "#exhibits/list" },
+      { card: "exhibit", metric: "titles_filed", left: true, w: "exhibit titles to completion", o: "exhibit title to completion", p: "Curate", href: "#commons/lists/exhibits" },
       { live: function () { return queued("exhibits", "titles"); }, w: "titles waiting for a common title", o: "title waiting for a common title", p: "Curate", href: "#commons/lists/exhibits/titles", by: "exhibit" },
-      { card: "exhibit", metric: "credentials_no_subject", w: "credentials with no common subject", o: "credential with no common subject", p: "Curate", href: "#exhibits/list/nosubj", by: "nosubj" }],
+      { card: "exhibit", metric: "credentials_no_subject", w: "credentials with no common subject", o: "credential with no common subject", p: "Curate", href: "#commons/lists/exhibits/job/nosubj", by: "nosubj" }],
     credentials: [
       { gate: "credentials", left: true, w: "credentials in MAP with no skills from their issuer", o: "credential in MAP with no skills from its issuer", p: "Collect", href: "#commons/lists/skills", by: "skills" },
-      { card: "credentials", metric: "credentials_with_credit", left: true, w: "credentials with no college giving credit yet", o: "credential with no college giving credit yet", p: "Connect", href: "#exhibits/list" },
+      { card: "credentials", metric: "credentials_with_credit", left: true, w: "credentials with no college giving credit yet", o: "credential with no college giving credit yet", p: "Connect", href: "#commons/lists/credentials" },
       { live: unmatchedOffers, w: "learning partner programs with no credential matched", o: "learning partner program with no credential matched", p: "Connect", href: "#commons/lists/offerings" }],
     programs: [
-      { card: "programs", metric: "programs_neither", w: "programs still to collect", o: "program still to collect", p: "Collect", href: "#program-requirements/list", by: "programs" },
-      { card: "colleges", metric: "catalogs_read_in_full", left: true, w: "colleges with programs left to collect", o: "college with programs left to collect", p: "Collect", href: "#collect", by: "topfix" }],
+      { card: "programs", metric: "programs_neither", w: "programs still to collect", o: "program still to collect", p: "Collect", href: "#commons/lists/programs/job/programs", by: "programs" },
+      { card: "colleges", metric: "catalogs_read_in_full", left: true, w: "colleges with programs left to collect", o: "college with programs left to collect", p: "Collect", href: "#commons/lists/programs/job/topfix", by: "topfix" }],
     slos: [
-      { card: "courses-data", metric: "slo_courses", left: true, w: "courses with no SLOs yet", o: "course with no SLOs yet", p: "Collect", href: "#commons/bar/outlines", by: "catalogdata" }],
+      { card: "courses-data", metric: "slo_courses", left: true, w: "courses with no SLOs yet", o: "course with no SLOs yet", p: "Collect", href: "#commons/lists/programs/job/catalogdata", by: "catalogdata" }],
     course_slos: [
-      { card: "courses-data", metric: "slo_courses", left: true, w: "courses with no SLOs yet", o: "course with no SLOs yet", p: "Collect", href: "#commons/bar/outlines", by: "catalogdata" },
-      { card: "courses-data", metric: "objective_courses", left: true, w: "courses with no objectives yet", o: "course with no objectives yet", p: "Collect", href: "#commons/bar/outlines", by: "catalogdata" },
-      { card: "colleges", metric: "outline_sources", left: true, w: "colleges with no course outline source", o: "college with no course outline source", p: "Collect", href: "#collect/outlines-blocked", by: "cor" }],
+      { card: "courses-data", metric: "slo_courses", left: true, w: "courses with no SLOs yet", o: "course with no SLOs yet", p: "Collect", href: "#commons/lists/programs/job/catalogdata", by: "catalogdata" },
+      { card: "courses-data", metric: "objective_courses", left: true, w: "courses with no objectives yet", o: "course with no objectives yet", p: "Collect", href: "#commons/lists/programs/job/catalogdata", by: "catalogdata" },
+      { card: "colleges", metric: "outline_sources", left: true, w: "colleges with no course outline source", o: "college with no course outline source", p: "Collect", href: "#commons/lists/course_slos/job/cor", by: "cor" }],
     plos: [
-      { job: "catalogdata", re: /Program outcomes ([\d,]+)/, w: "programs with no outcomes yet", o: "program with no outcomes yet", p: "Collect", href: "#commons/bar/catalogs", by: "catalogdata" }],
+      { job: "catalogdata", re: /Program outcomes ([\d,]+)/, w: "programs with no outcomes yet", o: "program with no outcomes yet", p: "Collect", href: "#commons/lists/programs/job/catalogdata", by: "catalogdata" }],
     program_plos: [
-      { job: "catalogdata", re: /Program outcomes ([\d,]+)/, w: "programs with no outcomes yet", o: "program with no outcomes yet", p: "Collect", href: "#commons/bar/catalogs", by: "catalogdata" }],
+      { job: "catalogdata", re: /Program outcomes ([\d,]+)/, w: "programs with no outcomes yet", o: "program with no outcomes yet", p: "Collect", href: "#commons/lists/programs/job/catalogdata", by: "catalogdata" }],
     skills: [
       { card: "credentials", metric: "industry_skills", left: true, w: "industry credentials with no skills from their issuer", o: "industry credential with no skills from its issuer", p: "Collect", href: "#commons/lists/credentials", by: "skills" }],
     ppm: [
@@ -2427,7 +2478,9 @@
   function keyNumbers(tab) {
     return (KEYS[tab] || []).map(function (q) {
       var f = figureOf(q);
-      return { n: f.n, done: f.done, words: f.n === 1 ? q.o : q.w, pillar: q.p, href: q.href, by: q.by || "" };
+      /* A job off the Priority List has no items to show, so its number opens the whole list. */
+      var href = q.by && PRIO.data && !jobOf(q.by) && /\/job\//.test(q.href) ? "#commons/lists/" + tab : q.href;
+      return { n: f.n, done: f.done, words: f.n === 1 ? q.o : q.w, pillar: q.p, href: href, by: q.by || "" };
     });
   }
   function asOfWords() {
@@ -2641,7 +2694,7 @@
     jobs.forEach(function (it) {
       var on = jobLists(it);
       if ((scope && on.indexOf(scope) < 0) || (pillar && it.pillar !== pillar)) return;
-      out.push({ kind: "job", id: it.id, name: it.name, metric: it.metric, lines: it.metric_lines, pillar: it.pillar, lists: on, who: it.list === "sam" ? "needs a person" : "COBI is working on it", why: whyOf(it), href: it.to });
+      out.push({ kind: "job", id: it.id, name: it.name, metric: it.metric, lines: it.metric_lines, pillar: it.pillar, lists: on, who: it.list === "sam" ? "needs a person" : "COBI is working on it", why: whyOf(it), href: jobTable() ? jobTable().address(it.id) : "", bot: jobTable() ? jobTable().bot(it).area : "" });
     });
     layout().order.forEach(function (k) {
       if (scope && k !== scope) return;
@@ -2682,7 +2735,59 @@
       return Array.isArray(l) ? el("ul", {}, l.map(function (t) { return el("li", { text: t }); })) : el("div", { text: l });
     }));
   }
+  /* A job's two actions, and no link to an old view (Sam, 2026-12-25): its list, filtered to it, with the job beside it;
+     or the prompt for the bot that owns it. */
+  function jobActs(x) {
+    if (!x.href) return null;
+    return el("div", { class: "ccol-ai-acts" }, [el("a", { class: "ccol-ai-go ccol-next", href: x.href, text: "Work it here", "aria-label": "Work it here: " + x.name }), promptBtn(x.id, x.bot, x.name)]);
+  }
+  function promptBtn(id, area, name) {
+    return wordBtn("Prompt " + area + " bot", function () { var A = state.ai; A.view = "prompt"; A.job = id; A.said = ""; repaint("#ccol-desk-h"); }, { "data-prompt": id, "aria-label": "Prompt " + area + " bot: " + name });
+  }
+  function deskTitle() {
+    var A = state.ai || {}, it = A.job && jobOf(A.job);
+    if (state.desk !== "assist") return "Arrange lists";
+    return A.view === "prompt" && it ? "Prompt " + jobTable().bot(it).area + " bot" : A.view ? "Work it here" : "What needs attention next";
+  }
+  /* The desk's other two states: one job, worked here, and the prompt for its bot (the mock Sam approved, 2026-12-25). */
+  function jobDesk() {
+    var A = state.ai, J = jobTable(), it = jobOf(A.job), box = el("div", { id: "ccol-ai", "data-view": A.view, "data-job": A.job });
+    box.appendChild(wordBtn("Back to the jobs", function () { A.view = A.job = A.said = ""; repaint("#ccol-desk-h"); }, { id: "ccol-ai-back" }));
+    if (!it) { box.appendChild(el("p", { class: PRIO.error ? "ccol-err" : "ccol-src", role: "status", text: PRIO.error || (PRIO.data ? "This job is not on the Priority List now." : "Reading the Priority List…") })); return box; }
+    var b = J.bot(it), r = state.jobRead[it.id];
+    box.appendChild(el("div", { class: "ccol-ai-name", text: (it.list === "sam" ? "Job " + it.list_n + ": " : "") + it.name }));
+    box.appendChild(el("div", { class: "ccol-src", text: [it.pillar, it.list === "sam" ? "needs a person" : "COBI is working on it", b.area + " bot"].join(" · ") }));
+    if (A.view === "prompt") {
+      var text = J.prompt(it);
+      box.appendChild(el("pre", { class: "ccol-prompt", id: "ccol-ai-prompt", tabindex: "0", role: "region", "aria-label": "The prompt for the " + b.area + " bot", text: text }));
+      box.appendChild(el("div", { class: "ccol-ai-acts" }, [el("button", { type: "button", class: "ccol-next", id: "ccol-ai-copy", text: "Copy prompt" }),
+        b.href ? el("a", { class: "ccol-ai-go", id: "ccol-ai-bot", href: b.href, text: "Open " + b.area + " bot" }) : null]));
+      box.querySelector("#ccol-ai-copy").addEventListener("click", function () {
+        var clip = typeof navigator !== "undefined" && navigator.clipboard;
+        function said(w) { A.said = w; if (state.desk === "assist" && state.ai === A) repaint("#ccol-ai-copy"); }
+        said("Select the prompt above and copy it.");
+        if (clip && clip.writeText) clip.writeText(text).then(function () { said("Copied. Paste it into the " + b.area + " bot."); }, function () { /* the prompt stays on the page to select */ });
+      });
+      if (A.said) box.appendChild(el("p", { class: "ccol-src", role: "status", text: A.said }));
+      return box;
+    }
+    box.appendChild(metricNode({ metric: it.metric, lines: it.metric_lines }) || el("span"));
+    if (whyOf(it)) box.appendChild(el("div", { text: whyOf(it) }));
+    [["Start with", "Start with"], ["Next need", "Next"], ["I can rule on", "What a person can rule on"], ["Holds", "What holds"]].forEach(function (k) {
+      var w = J.said(it, k[0]); if (w) box.appendChild(el("p", { class: "ccol-ai-said" }, [el("strong", { text: k[1] + ": " }), w]));
+    });
+    if (r && r.failed) box.appendChild(el("p", { class: "ccol-err", role: "status", text: "The items of this job could not be read. Reload the page to try again." }));
+    if (r && r.items.length) {
+      var shown = A.all ? r.items : r.items.slice(0, 10);
+      box.appendChild(el("p", { class: "ccol-src", text: "Showing " + fmt(shown.length) + " of " + fmt(r.items.length) + "." }));
+      box.appendChild(el("ol", { id: "ccol-ai-items" }, shown.map(function (x) { return el("li", { "data-item": x.key }, [el("div", { text: x.title }), x.note ? el("div", { class: "ccol-src", text: x.note }) : null]); })));
+      if (r.items.length > shown.length) box.appendChild(wordBtn("Show all " + fmt(r.items.length), function () { A.all = true; repaint("#ccol-ai-back"); }, { id: "ccol-ai-all" }));
+    }
+    box.appendChild(el("div", { class: "ccol-ai-acts" }, [promptBtn(it.id, b.area, it.name)]));
+    return box;
+  }
   function assistDesk() {
+    if (state.ai.view && jobTable()) return jobDesk();
     var A = state.ai, L = assistItems(A.scope, A.pillar), box = el("div", { id: "ccol-ai" });
     function choose(id, label, opts, val, on) {
       var s = el("select", { id: id, "aria-label": label });
@@ -2707,7 +2812,7 @@
       ol.appendChild(el("li", { "data-ai": x.id, "data-kind": x.kind }, [el("div", { class: "ccol-ai-name", text: x.name }),
         el("div", { class: "ccol-src", text: [x.pillar, A.scope ? "" : listWords(x.lists), x.who].filter(Boolean).join(" · ") }),
         metricNode(x), x.why ? el("div", { text: x.why }) : null,
-        x.href ? el("a", { class: "ccol-ai-go", href: x.href, text: x.kind === "job" ? "Open the job" : "Open the list", "aria-label": "Open: " + x.name }) : null]));
+        x.kind === "job" ? jobActs(x) : x.href ? el("a", { class: "ccol-ai-go", href: x.href, text: "Open the list", "aria-label": "Open: " + x.name }) : null]));
     });
     box.appendChild(ol);
     if (L.items.length > shown.length) box.appendChild(wordBtn("Show all " + fmt(L.items.length), function () { A.all = true; repaint("#ccol-desk-h"); }, { id: "ccol-ai-all" }));
@@ -2755,7 +2860,7 @@
     var ai = state.desk === "assist", aside = el("aside", { class: "ccol-side", id: "ccol-desk", "aria-labelledby": "ccol-desk-h" });
     aside.style.width = state.widths.side + "px";
     aside.style.flex = "0 0 " + state.widths.side + "px";
-    aside.appendChild(el("div", { class: "ccol-side-h ccol-desk-top" }, [el("h3", { id: "ccol-desk-h", tabindex: "-1", text: ai ? "What needs attention next" : "Arrange lists" }), wordBtn("Close", closeDesk, { id: "ccol-desk-close" })]));
+    aside.appendChild(el("div", { class: "ccol-side-h ccol-desk-top" }, [el("h3", { id: "ccol-desk-h", tabindex: "-1", text: deskTitle() }), wordBtn("Close", closeDesk, { id: "ccol-desk-close" })]));
     aside.appendChild(el("div", { class: "ccol-side-b" }, [ai ? assistDesk() : arrangeDesk()]));
     aside.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); closeDesk(); } });
     return aside;
@@ -2793,7 +2898,7 @@
   function openList(key) {
     if (state.desk === "assist" && state.ai.scope) state.ai = { scope: cardOf(key), pillar: state.ai.pillar, all: false, prompt: false, said: "" };   /* AI Assist follows the list */
     state.tab = key;
-    state.query = state.words = "";
+    state.query = state.words = state.job = "";
     state.statusFilter = "all";
     state.queueFilter = "all";
     state.college = "all";
@@ -2906,6 +3011,7 @@
     var cur = el("button", { type: "button", class: "ccol-curate", text: state.curateOpen && !state.desk ? "Close Curate" : ("Curate (" + queue.length + ")") });
     cur.addEventListener("click", function () { state.curateOpen = !(state.curateOpen && !state.desk); state.desk = ""; paint(); });
     if (!meta.readOnly) tools.appendChild(cur);
+    if (state.job) panel.appendChild(jobLine(rowsAll));
     panel.appendChild(tools);
     if (qrow && qrow !== tools) panel.appendChild(qrow);
 
@@ -3856,12 +3962,16 @@
     state.noted = opts && opts.noted;
     var parts = (tab || shownLists()[0]).split("/"), next = parts[0], words = parts.slice(1).join("/");
     if (LISTS.indexOf(next) < 0) { next = "subjects"; words = ""; }
+    var job = parts[1] === "job" && jobIs(next, parts[2]) ? parts[2] : "";
+    if (parts[1] === "job") words = "";
     var queueWord = queueIs(next, words) ? words : "";
     if (queueWord) words = "";
     var changed = state.tab !== next || (!!SERVER[next] && !!words && words !== state.query);
     if (state.tab !== next && !words) state.query = "";
     state.tab = next;
     state.words = words;
+    if (job && state.job !== job) startJob(job);
+    else if (!job) state.job = "";
     if (QUEUES[next]) {
       state.queueFilter = queueWord || (opts && opts.again && state.queueFilter) || "all";
       if (queueWord) { state.statusFilter = "all"; state.curateOpen = false; state.visible = PAGE; }
@@ -3910,6 +4020,8 @@
   window.CPL_CANONICAL_LISTS = {
     boot: boot,
     address: address,
+    /* What the page made of its address: the list, its filter, its job, or words it only searches for (the link map). */
+    opened: function () { return { list: state.tab, filter: state.queueFilter === "all" ? "" : state.queueFilter, job: state.job, onList: !!(state.job && jobOf(state.job)), words: state.words }; },
     baseStatus: baseStatus,
     cleanDetail: cleanDetail,
     parseCourseIndex: parseCourseIndex,

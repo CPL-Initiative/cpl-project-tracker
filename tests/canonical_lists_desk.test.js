@@ -10,6 +10,9 @@
 //   (R) a move, a hide and the open key numbers last across a visit; an address opens a hidden list; the last list shown
 //       cannot be hidden; a damaged arrangement reads as none;
 //   (S) one sidebar at a time: a row's Details or Curate take the panel's place;
+//   (J) a job has two ways on and no way to an old view (Sam, 2026-12-25): Work it here filters its list and holds the job
+//       beside it; Prompt <area> bot shows the prompt for the bot that owns it. A job whose list cannot show its items says
+//       so, and its items are in the desk; a failed read says so and never reads as no items;
 //   (B) a card that opens opens its whole row, so no card stands tall and empty; the rest of the page stays short.
 // Run from repo root: node tests/canonical_lists_desk.test.js
 const fs = require("fs");
@@ -17,7 +20,7 @@ const { JSDOM } = require("jsdom");
 const results = [];
 function check(n, c, why) { results.push([n, !!c, why]); }
 const txt = (e) => ((e && e.textContent) || "").replace(/\s+/g, " ").trim();
-const SRC = ["team_phrase.js", "commons_canonical_lists.js"].map((f) => fs.readFileSync(f, "utf8"));
+const SRC = ["team_phrase.js", "commons_jobs.js", "commons_canonical_lists.js"].map((f) => fs.readFileSync(f, "utf8"));
 const INTEG = JSON.parse(fs.readFileSync("kb/status/cdc_integrations.json", "utf8"));
 const REAL = JSON.parse(fs.readFileSync("kb/status/priority_items.json", "utf8"));
 const KEY = "cplCommons.listsLayout.v1";
@@ -34,17 +37,18 @@ const FIX = { generated_at: "2026-12-24T14:39:02Z",
     { card: "credentials", lines: [line("credentials_with_credit", 1627, 3183), line("industry_skills", 252, 7522)] },
     { card: "programs", lines: [line("programs_neither", 1124, 19803)] }, { card: "subjects", lines: [line("courses_held_for_code", 0)] }] };
 
-function mount(store, prio, reg) {
+function mount(store, prio, reg, more) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="commons-root"></div></body></html>', { url: "https://example.org/index.html#commons/lists", runScripts: "dangerously" });
   const w = dom.window;
   store.cpl_team_pass = "phrase";
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
   const files = { "kb/status/priority_items.json": prio, "kb/status/cdc_integrations.json": INTEG, "kb/status/canonical_lists_registry.json": reg || {},
     "kb/discipline_canonical_subj4.json": { disciplines: { Biology: { canonical_subj4: "BIOL" }, Chemistry: { canonical_subj4: "CHEM" } } } };
+  Object.assign(files, more || {});
   w.fetch = (url) => {
     const p = String(url).replace(/^https?:\/\/[^/]+/, "").replace(/^\//, "").split("?")[0], j = files[p];
     if (!j) return Promise.resolve({ ok: false, status: 404, headers: { get: () => null }, text: () => Promise.resolve(""), json: () => Promise.reject(new Error("404")) });
-    return Promise.resolve({ ok: true, status: 200, headers: { get: () => null }, text: () => Promise.resolve(JSON.stringify(j)), json: () => Promise.resolve(JSON.parse(JSON.stringify(j))) });
+    return Promise.resolve({ ok: true, status: 200, headers: { get: () => null }, text: () => Promise.resolve(typeof j === "string" ? j : JSON.stringify(j)), json: () => Promise.resolve(JSON.parse(JSON.stringify(j))) });
   };
   SRC.forEach((s) => { const t = w.document.createElement("script"); t.textContent = s; w.document.body.appendChild(t); });
   const d = w.document, L = w.CPL_CANONICAL_LISTS, $ = (s) => d.querySelector(s), $$ = (s) => Array.from(d.querySelectorAll(s));
@@ -54,7 +58,54 @@ function mount(store, prio, reg) {
 }
 async function settle() { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 0)); }
 
+/* (J) one open job of each kind, over small files: rows on the Courses list, items in the desk, and a file that fails. */
+const BOT = "443424f4-5f22-4634-ab4f-f050d97d910b";
+const PROMPT = "COBI Courses bot, lightning round: job 1 of 3 (misfile) on CPL Commons (Curate).\nJob: Job misfile\nMetric: 5 things\nStart with: BIOL M1001.\nHolds: Nothing moves before the next re-mint.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/seedless\nGo one item at a time.";
+const JOBFIX = Object.assign({}, FIX, { items: [job("misfile", "courses", "Curate", "sam", { prompt: PROMPT, list_n: 1, owner_bot: { area: "Courses", id: BOT } }),
+  job("hunts", "colleges", "Collect", "sam", { prompt: PROMPT, list_n: 2, owner_bot: { area: "Courses", id: BOT } }), job("doubt", "courses", "Curate", "sam", { prompt: PROMPT, list_n: 3, owner_bot: { area: "Courses", id: "not-a-bot" } })] });
+const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001" }, { mid: "BIOL M1002" }, { mid: "BIOL M9999" }] }, "kb/reference/misfile_rulings.json": { rulings: [{ mid: "BIOL M1002" }] },
+  "kb/status/collect_hunts.json": { rows: Array.from({ length: 12 }, (_, i) => ({ id: "h" + i, college: "College " + i, source: "Catalog", reason: "refused" })) },
+  "unified_courses_index.js": "window.UC=" + JSON.stringify([["BIOL M1001", "Cell Biology", "BIOL", "Course"], ["BIOL M1002", "Genetics", "BIOL", "Course"], ["CHEM M1001", "Chemistry", "CHEM", "Course"]]) + ";" };
+
 (async function () {
+  {
+  const j = mount({}, JOBFIX, null, JOBFILES), at = () => j.w.location.hash; await j.go("courses");
+  j.click("#ccol-ai-open");
+  const li = () => j.$('[data-ai="misfile"]'), links = Array.from(li().querySelectorAll("a"));
+  check("(J) ⭐ Work it here opens the job's own list, and nothing says Open the job", links.length === 1 && links[0].getAttribute("href") === "#commons/lists/courses/job/misfile" && txt(links[0]) === "Work it here" && !/Open the job/.test(txt(j.$("#commons-root"))));
+  check("(J) ⭐ the other way on is the bot that owns it", txt(li().querySelector("[data-prompt]")) === "Prompt Courses bot");
+  j.click('[data-prompt="misfile"]');
+  const text = j.$("#ccol-ai-prompt").textContent;
+  check("(J) ⭐ the prompt names the bot, the filtered list and how to work it, and no old address", txt(j.$("#ccol-desk-h")) === "Prompt Courses bot" && /^Courses bot, lightning round/.test(text) && text.indexOf("#commons/lists/courses/job/misfile ") > 0
+    && /10 per batch, confidence first, defaults pre-filled/.test(text) && /Nothing goes live without me\./.test(text) && !/coci-lookup|View:/.test(text), text);
+  check("(J) the bot opens through its registered link", j.$("#ccol-ai-bot").getAttribute("href") === "grokbot://app/v1/agent?id=" + BOT && txt(j.$("#ccol-ai-bot")) === "Open Courses bot");
+  j.click("#ccol-ai-copy"); await settle();
+  check("(J) with no clipboard the page says how to copy", /Select the prompt above and copy it\./.test(txt(j.$("#ccol-ai"))));
+  j.click("#ccol-ai-back");
+  check("(J) Back to the jobs", !!li() && txt(j.$("#ccol-desk-h")) === "What needs attention next");
+  await j.go("courses/job/misfile");
+  const codes = () => j.$$(".ccol-table tbody tr").map((r) => (/[A-Z]+ M\d{4}/.exec(txt(r)) || [])[0]).join();
+  check("(J) ⭐ the job's address filters the list to what is still open", codes() === "BIOL M1001" && j.L.opened().job === "misfile", codes());
+  check("(J) ⭐ the line says the job, the count and what the list does not carry", /^Filtered to job 1, Job misfile: 1 row, the courses with no ruling yet\. 1 more is not on this list now\. Clear the job filter$/.test(txt(j.$("#ccol-job-line"))), txt(j.$("#ccol-job-line")));
+  check("(J) the job is beside its rows, in words from its own prompt", txt(j.$("#ccol-desk-h")) === "Work it here" && /Start with: BIOL M1001\./.test(txt(j.$("#ccol-ai"))) && /What holds: Nothing moves before the next re-mint\./.test(txt(j.$("#ccol-ai"))), txt(j.$("#ccol-ai")));
+  check("(J) no way back is offered while the job is in view", !j.$("#ccol-job-show"));
+  j.click(".ccol-table tbody .ccol-item-btn");
+  check("(J) ⭐ a row's Details take the job's place, the filter stays, and the job is one press away", !j.$("#ccol-desk") && codes() === "BIOL M1001" && !!j.$("#ccol-job-show"));
+  j.click("#ccol-job-show");
+  check("(J) Show the job brings it back", j.$("#ccol-ai").getAttribute("data-job") === "misfile" && j.$$(".ccol-side").length === 1 && !j.$("#ccol-job-show"));
+  j.click("#ccol-job-clear"); await settle();
+  check("(J) Clear the job filter shows the whole list and drops the job from the address", j.$$(".ccol-table tbody tr").length === 3 && !j.$("#ccol-job-line") && j.L.address() === "commons/lists/courses", at() + " " + j.L.address());
+  await j.go("course_slos/job/hunts");
+  check("(J) ⭐ a job its list cannot show says so and lists its items in the desk", /This list cannot show its items as rows/.test(txt(j.$("#ccol-job-line"))) && j.$$("#ccol-ai-items li").length === 10 && /Showing 10 of 12\./.test(txt(j.$("#ccol-ai"))), txt(j.$("#ccol-job-line")));
+  j.click("#ccol-ai-all"); check("(J) and shows them all", j.$$("#ccol-ai-items li").length === 12);
+  await j.go("courses/job/doubt");
+  check("(J) ⭐ a file that fails says so and never reads as no items", /could not be read, so the whole list shows/.test(txt(j.$("#ccol-job-line"))) && j.$$(".ccol-table tbody tr").length === 3 && /could not be read\. Reload/.test(txt(j.$("#ccol-ai"))), txt(j.$("#ccol-job-line")));
+  j.click('[data-prompt="doubt"]');
+  check("(J) a bot id that is not one makes no link", !j.$("#ccol-ai-bot") && !!j.$("#ccol-ai-copy"));
+  await j.go("exhibits/job/misfile");
+  check("(J) a job asked for on another list opens that list with no job", !j.L.opened().job && !j.$("#ccol-job-line"));
+  }
+
   /* (K) the committed file */
   const r = mount({}, REAL); await r.go();
   /* By name, not by figure: a nightly build that could not read one measure shows TBA and must not turn main red. */
