@@ -610,6 +610,11 @@ jobs:
       - name: Dash reports SQL against Postgres (reviewer-only, gated promotion, upsert, feed join)
         if: matrix.shard == 4
         run: python3 tests/map_dash_reports_sql_proof.py
+      # Students per credential refresh inside the nightly MAP load (S876): the promotion moves Sierra's counts the same
+      # day, a count under 10 or a lone hidden college refuses the whole load, and no student row is deleted.
+      - name: Credential volume refresh against Postgres (in the load, k=10 enforced, rollback)
+        if: matrix.shard == 4
+        run: python3 tests/credential_volume_refresh_sql_proof.py
       # The hand-over's note (Sam, 2026-11-20: "there is no place for me to note that"): a fifth kind added over a
       # table that holds rows. The note reaches the table only through commons_handover_add() under the reviewer's
       # name, the four kinds are untouched, the public summary still has no column for its words, and the rollback
