@@ -728,7 +728,7 @@
   /* The view a sign-in link returns to (cpl_session.js viewAddress); the address arrival() below opens. */
   if (window.CPL_SESSION && CPL_SESSION.viewAddress) CPL_SESSION.viewAddress("commons", function () {
     if (SUBJ.on) return window.CPL_COMMONS_SUBJECTS ? CPL_COMMONS_SUBJECTS.address() : "commons/subjects";
-    if (LISTS.on) return window.CPL_CANONICAL_LISTS ? CPL_CANONICAL_LISTS.address() : "commons/lists";
+    if (LISTS.on) return overAddress() || listsAddress();
     /* The collection view's address is #collect/...; inside the tab it reads commons/collect/..., which arrive() opens. */
     if (DATA.on) return "commons/" + (window.CPL_COMMONS_DATA ? CPL_COMMONS_DATA.address() : "collect");
     /* A card the page is folded to (#commons/card/<key>), unless a course's panel is open over it. */
@@ -747,8 +747,34 @@
      and local subject titles we'll be establishing from catalog data?"): #commons/subjects, #commons/subjects/<college
      slug> and #commons/subjects/disagree open it; commons_subjects.js draws it from kb/status/local_subject_titles.json. */
   var SUBJ = { on: false, view: "" };
-  /* College Collections, the canonical lists (#commons/lists and #commons/lists/<tab>). Team phrase or magic link, in the list module. */
-  var LISTS = { on: false, tab: "" };
+  /* College Collections, the one Commons view (Sam, 2026-12-25): #commons, and #commons/lists[/<list>[/...]] for a list, a job or a
+     filter. Its lists open with the team phrase or a magic link (commons_canonical_lists.js). */
+  var LISTS = { on: true, tab: "subjects" };
+  function listsAddress() { return window.CPL_CANONICAL_LISTS ? CPL_CANONICAL_LISTS.address() : "commons/lists"; }
+  /* What an address opens over it, the lists left as they are: the Collect bar at the foot of the page
+     (#commons/bar/<tab>[/<sub>][/college/<slug>]) or a course's hand-over panel beside it (#commons/course/<control number>). Both are
+     commons_front.js's own (over()); each reports where it goes, and Close goes back to the list's address. */
+  var OVER = { bar: "", course: "", host: null };
+  function overAddress() { return OVER.course ? "commons/course/" + OVER.course : OVER.bar; }
+  function showOver(root) {
+    var F = window.CPL_COMMONS_FRONT;
+    if (!OVER.bar && !OVER.course) {   /* the address left them: browser Back, or a list opened by its own link */
+      if (F && OVER.host) { F.barArrive(null); F.closeCourse(); }
+      return Promise.resolve(null);
+    }
+    /* Beside the lists, never inside them: the lists draw their whole box again on every press. */
+    if (!OVER.host || !document.documentElement.contains(OVER.host)) { OVER.host = el("div", { id: "cmn-over" }); root.parentNode.insertBefore(OVER.host, root.nextSibling); }
+    function seen() { seenHash = String(location.hash || ""); }
+    return frontFiles().then(load).then(function (r) {
+      F = window.CPL_COMMONS_FRONT;
+      if (!F || !LISTS.on) return null;
+      return F.over(r.data, { host: OVER.host, address: listsAddress, bar: barOf(OVER.bar), onBar: function (h) { OVER.bar = h || ""; seen(); },
+        course: OVER.course, onCourse: function (k) { OVER.course = k || ""; seen(); } });
+    }).then(null, function (e) {
+      notice(OVER.host, "The Collect figures could not be read (" + (e && e.message ? e.message : e) + "). Reload the tab to try again.");
+      return null;
+    });
+  }
   function showLists(root) {
     function go() {
       if (!window.CPL_CANONICAL_LISTS) { notice(root, "College Collections (commons_canonical_lists.js) could not be loaded. Reload the tab to try again."); return null; }
@@ -803,7 +829,7 @@
   /* #commons/bar/<tab>[/college/<slug>] opens the front page with the Collect detail view open at that tab in a bottom
      bar (Sam, 2026-12-03, 6:58 AM PT: a click that opens a new view opens it in a side or bottom bar on the page);
      FRONT.bar holds the address the view last reported. */
-  var FRONT = { on: true, focus: "", job: 0, course: "", card: "", view: null, bar: "" };
+  var FRONT = { on: false, focus: "", job: 0, course: "", card: "", view: null, bar: "" };
   /* The decision record (#3566, design decision 2): #commons/details/decisions, and
      #commons/details/decisions/<id> for one case (Wave 1 item 5). */
   var RECORD = { on: false, id: "" };
@@ -828,6 +854,10 @@
         return null;
       });
     }
+    return frontFiles().then(go);
+  }
+  /* The front page's files, in order: the bar and a course's panel over College Collections need the same ones. */
+  function frontFiles() {
     /* The program-records figure first: the front page and #collect compute it in one place (#3566). */
     /* The hand-over module before the page draws, so each course and college in Needs you is a link; if it fails to
        load, the page draws without it. */
@@ -837,7 +867,7 @@
          lists its links open (Sam, 2026-11-21, item 8); without it the card reads TBA. */
       .then(function () { return need("commons_data.js", "CPL_COMMONS_DATA"); })
       /* The Refresh button (commons_refresh.js; COBIx's seven-PR note, item 2); without it the page draws with no button. */
-      .then(function () { return need("commons_refresh.js", "CPL_COMMONS_REFRESH"); }).then(go);
+      .then(function () { return need("commons_refresh.js", "CPL_COMMONS_REFRESH"); });
   }
   window.addEventListener("cpl-tab-activated", function (e) { if (e && e.detail && e.detail.tab !== "commons") away = true; });
   /* "commons/bar/<tab>[/<sub>][/college/<slug>[/<tail>]]" as { tab, sub, college, tail }; null for any other address.
@@ -897,21 +927,24 @@
     }
     DATA.on = !!cm || !!(a && a[0] === "data");
     SUBJ.on = !cm && !!(a && a[0] === "subjects");
-    LISTS.on = !cm && !!(a && a[0] === "lists");
     RECORD.on = !!(a && a[0] === "details" && a[1] === "decisions");
     RECORD.id = RECORD.on && a[2] ? a.slice(2).join("/") : "";
-    FRONT.on = !DATA.on && !SUBJ.on && !LISTS.on && !RECORD.on;
+    /* The front page College Collections replaced keeps no address a person can reach: the router (commons_addresses.js) sends
+       #commons/jobs, /needs-you and /card on before they arrive here. Its drawing goes in step 8's second part. */
+    FRONT.on = !cm && !!(a && /^(front|jobs|needs-you|card)$/.test(a[0]));
+    LISTS.on = !DATA.on && !SUBJ.on && !RECORD.on && !FRONT.on;
+    OVER.bar = LISTS.on && a && a[0] === "bar" ? "commons/bar/" + a.slice(1).map(encodeURIComponent).join("/") : "";
+    OVER.course = LISTS.on && a && a[0] === "course" ? String(a[1] || "") : "";
     FRONT.focus = FRONT.on && a && (a[0] === "jobs" || a[0] === "needs-you") ? "jobs" : "";
     /* #commons/jobs/<key> (Clarity, 2026-12-07), or an older #commons/jobs/<n> read against Sam's list as it stands.
        A job key must keep the shape this test reads (lowercase letter, then lowercase letters, digits or hyphens), or its
        address stops opening it. */
     FRONT.job = FRONT.focus && a[0] === "jobs" ? (/^\d+$/.test(a[1] || "") ? +a[1] : /^[a-z][a-z0-9-]*$/.test(a[1] || "") ? a[1] : 0) : 0;
     FRONT.view = FRONT.job && a[2] === "view" ? { view: true, item: a[3] || "", panel: a[4] === "panel", at: a[4] === "panel" ? a[5] || "" : "", code: a[4] === "panel" ? a.slice(6).join("/") : "" } : null;
-    FRONT.course = FRONT.on && a && a[0] === "course" ? String(a[1] || "") : "";
     FRONT.card = FRONT.on && a && a[0] === "card" ? String(a[1] || "") : "";
-    FRONT.bar = FRONT.on && a && a[0] === "bar" ? "commons/bar/" + a.slice(1).map(encodeURIComponent).join("/") : "";
     if (SUBJ.on) { SUBJ.view = a.slice(1).join("/"); return true; }
-    if (LISTS.on) { LISTS.tab = a.slice(1).join("/") || "subjects"; return true; }
+    /* The bar and the panel leave the list as it was; every other address names one, or opens the first. */
+    if (LISTS.on) { if (!overAddress()) LISTS.tab = (a && a[0] === "lists" ? a.slice(1).join("/") : "") || "subjects"; return true; }
     if (DATA.on) { DATA.filter = cm ? cm[1] || "" : a.slice(1).join("/"); return true; }   // a filter, a college (college/<slug>) or both
     if (FRONT.on) return !!a || !!retired;
     if (RECORD.on) return true;
@@ -929,11 +962,17 @@
   /* boot() runs once; a later visit on an address that names a filter word redraws the cards on it. */
   window.addEventListener("cpl-tab-activated", function (e) {
     if (!(e && e.detail && e.detail.tab === "commons")) return;
-    var wasView = DATA.on || SUBJ.on || LISTS.on, wasFront = FRONT.on, wasRecord = RECORD.on, hadCourse = FRONT.course, hadCard = FRONT.card, hadBar = FRONT.bar, root = document.getElementById(ROOT_ID);
+    var wasView = DATA.on || SUBJ.on || LISTS.on, wasLists = LISTS.on, wasFront = FRONT.on, wasRecord = RECORD.on, hadCourse = FRONT.course, hadCard = FRONT.card, hadBar = FRONT.bar, root = document.getElementById(ROOT_ID);
     var named = arrive();
     if (DATA.on) { if (named) showData(root); return; }
     if (SUBJ.on) { if (named) showSubjects(root); return; }
-    if (LISTS.on) { if (named) showLists(root); return; }
+    if (LISTS.on) {
+      if (!named) return;
+      if (!wasLists || !overAddress()) showLists(root);
+      showOver(root);
+      return;
+    }
+    if (wasLists) showOver(root);   /* another Commons view: nothing stays open over it */
     if (wasView || FRONT.on !== wasFront || RECORD.on !== wasRecord) { boot(); return; }
     /* #commons/jobs on the front page already drawn: open and focus the Jobs sidebar, no redraw. */
     /* A course's address on the front page already drawn opens its panel, and leaving that address (browser Back)
@@ -1227,7 +1266,7 @@
     need("commons_jobs.js", "CPL_COMMONS_JOBS").then(function () { return need("commons_front.js", "CPL_COMMONS_FRONT"); }).then(function () { if (window.CPL_COMMONS_FRONT && CPL_COMMONS_FRONT.placeBack) CPL_COMMONS_FRONT.placeBack(); });
     if (DATA.on) return showData(root);
     if (SUBJ.on) return showSubjects(root);
-    if (LISTS.on) return showLists(root);
+    if (LISTS.on) { var drawn = showLists(root); showOver(root); return drawn; }
     if (FRONT.on) return showFront(root);
     if (RECORD.on) return load().then(function (r) {
       renderDecisions(root, r.data, r.S);
