@@ -3038,6 +3038,13 @@
     });
   }
   /* sub is the one course a confirm's Change works on: it takes the doubt round's answers, and the round stays on its subject. */
+  /* An item looked up again after a save or an Undo shows where it stands now, not what the round read when it opened (COBIx on #5494). A row
+     with no value is gone. When only part of a save came back, the page cannot tell which, so it reads the answers again. */
+  function roundLive(st, rows) {
+    if (!st.live) return;
+    if (!rows) { st.K.start(st.items).then(function (s) { if (s && s.live) st.live = s.live; }, function () { return null; }); return; }
+    rows.forEach(function (w) { if (w.value == null) delete st.live[w.course_id]; else st.live[w.course_id] = typeof w.value === "string" ? w.value : JSON.stringify(w.value); });   /* as commons_save.js files it */
+  }
   function roundSave(ans, sub) {
     var st = state.round, x = st.items[st.i], it = sub || x, K = sub ? sub.round : st.K, lack = K.lacks ? K.lacks(it, ans) : "";
     if (lack) { st.msg = lack; repaint("#ccol-round"); return Promise.resolve(); }
@@ -3064,6 +3071,7 @@
             var r = (res.rows || []).filter(same)[0], sent = got.rows.filter(same)[0];
             return Object.assign({ course_id: w.course_id, field: w.field, at: r && r.reviewed_at }, sent && sent.was != null ? { value: sent.was } : {});   /* a replaced row gets its earlier value back on Undo */
           }), L = rest(sub ? [] : landed);
+          roundLive(st, landed.map(function (w) { return { course_id: w.course_id, value: (got.rows.filter(function (y) { return y.course_id === w.course_id && y.field === w.field; })[0] || {}).value }; }));
           res.kept = (res.kept || 0) + (got.kept || 0);
           roundOn(st, "save", K.after(it, ans, res, roundName(st)), { x: x, note: freed ? x.held : "", off: roundRows(st, L.gone, false), again: again,
             take: landed.filter(function (w) { return !again.some(function (g) { return g.course_id === w.course_id && g.field === w.field; }); }) }, L.item, !!sub || res.refused > 0);
@@ -3096,6 +3104,7 @@
         if (!res.ok || !res.taken) { st.msg = res.ok ? refusalText({ reason: "nothing_of_yours" }) : refusalText(res); return; }
         back(res.taken < e.take.length ? "Undone for " + fmt(res.taken) + " of " + fmt(e.take.length) + (e.take.some(function (k) { return k.value !== undefined; }) ? ". Someone changed the save since, so the others stay." : ". The others changed since, so they stay.") : "Undone. Your save was taken back.");
         roundRows(st, e.off || [], true);
+        roundLive(st, res.taken === e.take.length ? e.take : null);
         if (e.kind === "hold") e.x.held = e.note;
         /* What the save replaced goes back only when the whole save came back: a part someone changed since is theirs (COBIx on #5483). */
         var again = (res.taken === e.take.length && e.again || []).concat(e.note ? [saver().holdRow(st.K.hold + e.x.key, e.note)] : []);

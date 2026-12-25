@@ -48,7 +48,7 @@ Object.keys(STEP17).forEach((h) => check("(L) ⭐ " + h + " lands on " + STEP17[
 /* land() loads the two files and nothing else, so every check above is a cold visit already. These two keep it so. */
 const table = read("commons_addresses.js").split("\n"), asks = table.filter((l) => /CPL_[A-Z_]+/.test(l) && !/root\.CPL_COMMONS_ADDRESSES = api/.test(l));
 check("(C) ⭐ the table asks nothing of a file that loads after the router", !asks.length, asks.join(" | "));
-const C = read("commons.js"), jobs = C.indexOf('loadScript("commons_jobs.js", "CPL_COMMONS_JOBS"'), page = C.indexOf('loadScript("commons_canonical_lists.js", "CPL_CANONICAL_LISTS"');
+const C = read("commons.js"), chain = C.slice(C.indexOf("function showLists")), jobs = chain.indexOf('need("commons_jobs.js", "CPL_COMMONS_JOBS")'), page = chain.indexOf('need("commons_canonical_lists.js", "CPL_CANONICAL_LISTS")');
 check("(C) ⭐ the job table is in before the lists page looks for a job's list", jobs > 0 && page > jobs, jobs + " " + page);
 
 const BUILD = read("kb/_build_commons_status.py");
