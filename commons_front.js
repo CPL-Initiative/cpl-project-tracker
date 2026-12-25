@@ -6262,6 +6262,7 @@
     ".cmf-need-list { list-style:none; margin:0; padding:0; display:grid; gap:6px; }",
     ".cmf-need-list li { display:grid; gap:2px; min-width:0; overflow-wrap:anywhere; }",
     ".cmf-need-t { font-weight:600; }",
+    "#cmf-cview th a, #cmf-cview td a { display:inline-block; min-height:24px; line-height:24px; }",
     ".cmf-held { display:grid; gap:4px; }",
     ".cmf-need p.cmf-standing { color:var(--cmn-muted); font-size:.86rem; } .cmf-need p.cmf-standing:empty { display:none; }",
     ".cmf-term-box { margin-top:4px; }",
