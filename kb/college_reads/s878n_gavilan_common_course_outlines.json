@@ -1,0 +1,40 @@
+{
+ "_readme": "S878n, 2026-12-25 (hunt-courses-gavilan-pdf-outlines-skipped). Full read 47839879771 parsed no SLO and no objective from Gavilan's eleven common-course-numbered outline PDFs (6,000 to 14,000 characters each) or from SPAN 23, and PHIL 23's one SLO is cut at load. A full read files no page text, so this plan prints four of those PDFs as the extractor splits them, for the reader's fix and its recall test. Four loads, no model call.",
+ "college": "Gavilan College",
+ "questions": {
+  "common_layout": "Which headings the common-course-numbered outline prints over its SLOs and its objectives, and how each item is marked.",
+  "span_23": "What SPAN 23 prints under Student Learning Outcomes.",
+  "phil_23": "What PHIL 23 prints under Student Learning Outcomes, and where the list ends."
+ },
+ "keywords": [
+  "\\S"
+ ],
+ "pages": [
+  {
+   "answers": [
+    "common_layout"
+   ],
+   "url": "https://www.gavilan.edu/committee/curriculum/docs/cor/ENGL/ENGL_C1000.pdf"
+  },
+  {
+   "answers": [
+    "common_layout"
+   ],
+   "url": "https://www.gavilan.edu/committee/curriculum/docs/cor/ECON/ECON_C2002.pdf"
+  },
+  {
+   "answers": [
+    "span_23"
+   ],
+   "url": "https://www.gavilan.edu/committee/curriculum/docs/cor/SPAN/SPAN_23.pdf"
+  },
+  {
+   "answers": [
+    "phil_23"
+   ],
+   "url": "https://www.gavilan.edu/committee/curriculum/docs/cor/PHIL/PHIL_23.pdf"
+  }
+ ],
+ "pdf_page_cap": 14,
+ "pdf_unfolded": true
+}

@@ -1,0 +1,26 @@
+{
+ "_readme": "S878n, 2026-12-25 (hunt-courses-sequoias-common-number-no-objectives). Full read 48490909051 filed SLOs and no objectives for five common-numbered College of the Sequoias outlines; each filed row's lines_naming_a_list prints 'Common Course Objectives:' above 'Course Objectives'. This plan prints two of the PDFs as the extractor splits them, to see what the template prints under each heading. Two loads, no model call.",
+ "college": "College of the Sequoias",
+ "questions": {
+  "common_objectives": "What the common-course outline prints under 'Common Course Objectives:' and under 'Course Objectives', and how each item is marked."
+ },
+ "keywords": [
+  "\\S"
+ ],
+ "pages": [
+  {
+   "answers": [
+    "common_objectives"
+   ],
+   "url": "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/ASTR%20C1001_%20Introduction%20to%20Astronomy%20-%202026.pdf"
+  },
+  {
+   "answers": [
+    "common_objectives"
+   ],
+   "url": "https://www.cos.edu/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/MATH%20C2210_%20Calc%20I_%20Early%20Transcendentals%20-%202026.pdf"
+  }
+ ],
+ "pdf_page_cap": 14,
+ "pdf_unfolded": true
+}
