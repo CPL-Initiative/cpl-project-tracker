@@ -27,6 +27,8 @@ and the whole-harvest measure (no re-mint, no data load, no tab change).
 - **Then `nosubj`, its own branch.** `kb/exhibit_subject_out/worklist.json`: 22 items (`title`, `why`, `issuer`, `exhibits`; 3 have `suggested`, a code from the title's words, *never a decision*). Save `kb_curation` `_CREDENTIAL_REVIEW::<title>` field `subj_override` (the
   subject's code) with `subj_source` (words, no name), both stamped; no page writes it today, the loaders do. No suggestion means no default: the form opens with Skip, Hold and Undo, and no bar where no confidence was measured. Titles with double quotes need
   escaping in `standing()` and `commons_save.js` `take()`. Check how the Exhibits list keys its rows (`loadExhibits`) and that a code names one subject in `kb/discipline_canonical_subj4.json`. The front page's `nosubjLive` (`commons_front.js` ~3790) may stay.
+  *Read 19:45Z:* each of the 247 subject codes names one subject; none of the 22 titles has a quote mark; an Exhibits row has `code: ""` and its `title` is the unified title, so the job's filter has to match on the title. Sierra's two codes are clear; the #5463 landings wait for the
+  next daily build (the members file is from 06:22Z).
 - Fetch branches by name only: a bare `git fetch origin` pulls the whole history. The vault's note (CPLBrain #1109) is updated once, at the closing checkpoint.
 
 ## Sam's words
