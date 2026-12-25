@@ -81,8 +81,8 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lessons docs | 98 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 126 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 86 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 828 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1777** | |
+| Session handoffs | 829 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1778** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -133,7 +133,6 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
-- **2026-12-25 (S878):** Rule 9a (grounded and efficient, no cap on compacts), the shared memory page, courses 115 to 119, four lanes down to one note each, and the College Collections brief for Sky 879.
 - 2026-12-25 (Sky 877, Sam's session, full checkpoint): #5427 (the friction step), #5426 (student counts nightly), #5431, #5435 and #5444 (courses under a C-ID they do not match), #5438 (list cards open by the row), #5441 (`main` repaired), #5440 (My CPL Stories off the visitors' menu), #5439, #5443 and #5446 (faster checks). Handoff `session_878_handoff.md`.
 - 2026-12-25 (Sky 876, Sam's session, light checkpoint): #5419 (nightly refresh of Sierra's student counts, not turned on yet), #5420 (the lists page, a number on every card), #5422 (noncredit category picker), #5423 (two course claims kept out of Sierra), #5421 (two lanes as one note each). Handoff `session_877_handoff.md`.
 - 2026-12-25 (Sky 875, Sam's session, light checkpoint): #5409 (two one-time Excel jobs retired), #5411 to #5417 and the checkpoint's own pull request (eight lanes as one note each), #5410 (old project notes under today's numbers, draft). Handoff `session_876_handoff.md`.
