@@ -540,7 +540,7 @@
   function codesLine(item) { return (item.name ? "Printed as " + item.name : "No printed name on file") + " at " + count(item.open.length, "college", "colleges") + ", " + count(item.n, "credit course", "credit courses") + "."; }
   function codesFacts(item) {
     var out = [{ label: "Where it is taught", lines: item.open.map(function (o) { return o.college + ", " + o.code + ": " + count(o.n, "credit course", "credit courses") + (item.found ? ", " + o.now : ""); }) }];
-    if (item.also.length) out.push({ label: "The same code means something else at other colleges", lines: item.also.slice(0, 5).map(function (t) { return t[0] + " (" + (t[1].length > 3 ? count(t[1].length, "college", "colleges") : t[1].join(", ")) + ")"; }) });
+    if (item.also.length) out.push({ label: "Other names for this code at other colleges", lines: item.also.slice(0, 5).map(function (t) { return t[0] + " (" + (t[1].length > 3 ? count(t[1].length, "college", "colleges") : t[1].join(", ")) + ")"; }) });
     else if (item.titles.length) out.push({ label: "Some courses under this code", lines: item.titles.slice(0, 5) });
     return out;
   }

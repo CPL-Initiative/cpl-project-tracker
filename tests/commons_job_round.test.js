@@ -286,7 +286,7 @@ function mount(opt) {
   check("(S) ⭐ what is settled stays out: a statewide filing, and a code marked as no subject", /3 local codes wait/.test(p.all()), p.all().slice(0, 90));
   check("(S) ⭐ the page says curated, never settled (Sam, 2026-12-18)", !/settled/i.test(p.d.getElementById("commons-root").textContent) && /no curated common subject$/.test(require("../commons_jobs.js").JOBS.codes.name));
   await p.press(p.key("s"));
-  check("(S) ⭐ one code with two printed names is two items, the surer first", p.item() === "GS, Gender Studies" && /The same code means something else at other colleges:.*Gunsmithing \(A College\)/.test(p.all()), p.item() + p.all().slice(0, 300));
+  check("(S) ⭐ one code with two printed names is two items, the surer first", p.item() === "GS, Gender Studies" && /Other names for this code at other colleges:.*Gunsmithing \(A College\)/.test(p.all()), p.item() + p.all().slice(0, 300));
 
   const title = saved("a", "BI", { local_title: "Bio", source_url: "https://a.example/bio" }), other = saved("c", "BI", { common_code: "PHYS" });
   p = mount(SF({ live: [Object.assign({}, title), Object.assign({}, other)] })); await p.open();
