@@ -843,173 +843,21 @@ def cell_val(ws, row, col, default=""):
     return v if v is not None else default
 
 
-def archive_updates_to_log(excel_path):
-    """Auto-archive: copy current Project List notes (col P/Q) into the Update Log tab.
-    Only adds a row if the project ID + date + note combo doesn't already exist.
-    This runs before the read-only passes so the log is always up to date.
-    """
-    from openpyxl import load_workbook as _lwb
+PROJECT_NOTE_HISTORY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kb", "reference",
+                                    "project_note_history.json")
+
+
+def read_update_log(path=PROJECT_NOTE_HISTORY):
+    """The frozen project notes, project_id -> [{date, note, type, was?}], newest first, under today's project numbers.
+
+    They came from the workbook's Update Log tab, which kept the numbers the July 21 2026 reorg retired, so seven cards
+    listed another project's notes. New updates live in Supabase item_updates; nothing writes this file."""
     try:
-        wb = _lwb(excel_path)
-    except Exception as e:
-        print(f"  (Skipping update archive — cannot open Excel for writing: {e})")
-        return
-
-    # Ensure Update Log tab exists with headers
-    if "Update Log" not in wb.sheetnames:
-        ws_log = wb.create_sheet("Update Log")
-    else:
-        ws_log = wb["Update Log"]
-
-    # Set up headers if missing or wrong
-    # Col 4 = Type: "update" or "workplan" to distinguish note sources
-    if ws_log.cell(1, 1).value != "Project ID" or ws_log.cell(1, 4).value != "Type":
-        ws_log.cell(1, 1, "Project ID")
-        ws_log.cell(1, 2, "Date")
-        ws_log.cell(1, 3, "Note")
-        ws_log.cell(1, 4, "Type")
-        # Bold headers
-        from openpyxl.styles import Font
-        bold = Font(bold=True)
-        for c in range(1, 5):
-            ws_log.cell(1, c).font = bold
-
-    # Read existing log entries to avoid duplicates
-    # Also track the most recent note text per project per type for auto-stamp detection
-    existing = set()
-    latest_by_pid = {}  # pid -> {"update": (date, note), "workplan": (date, note)}
-    for r in range(2, ws_log.max_row + 1):
-        eid = str(ws_log.cell(r, 1).value or "").strip()
-        edate = ws_log.cell(r, 2).value
-        enote = str(ws_log.cell(r, 3).value or "").strip()
-        etype = str(ws_log.cell(r, 4).value or "update").strip()
-        if isinstance(edate, datetime):
-            edate = edate.strftime("%Y-%m-%d")
-        else:
-            edate = str(edate or "").strip()
-        existing.add((eid, edate, enote, etype))
-        # Track latest note per project per type
-        if eid not in latest_by_pid:
-            latest_by_pid[eid] = {}
-        prev = latest_by_pid[eid].get(etype)
-        if prev is None or edate >= prev[0]:
-            latest_by_pid[eid][etype] = (edate, enote)
-
-    # Read Project List and archive notes from both col P (update) and col V (workplan)
-    # Auto-stamp col Q if either P or V changed since last log entry
-    ws_pl = wb["Project List"]
-    today_str = _now_pt().strftime("%Y-%m-%d")
-    archived = 0
-    auto_stamped = 0
-    for r in range(4, ws_pl.max_row + 1):
-        pid = cell_val(ws_pl, r, COL_ID, "")
-        if not pid:
-            continue
-        pid = str(pid).strip()
-        update_note = str(cell_val(ws_pl, r, COL_UPDATE, "")).strip()
-        wp_note = str(cell_val(ws_pl, r, COL_WP_NOTES, "")).strip()
-
-        if not update_note and not wp_note:
-            continue
-
-        # Check if either note changed → auto-stamp column Q
-        pid_latest = latest_by_pid.get(pid, {})
-        prev_update = pid_latest.get("update")
-        prev_wp = pid_latest.get("workplan")
-        changed = False
-        if update_note and (prev_update is None or update_note != prev_update[1]):
-            changed = True
-        if wp_note and (prev_wp is None or wp_note != prev_wp[1]):
-            changed = True
-
-        if changed:
-            ws_pl.cell(row=r, column=COL_UPDATE_DATE, value=today_str)
-            auto_stamped += 1
-            date_str = today_str
-        else:
-            date_val = cell_val(ws_pl, r, COL_UPDATE_DATE, "")
-            if isinstance(date_val, datetime):
-                date_str = date_val.strftime("%Y-%m-%d")
-            else:
-                date_str = str(date_val or "").strip()
-            if not date_str:
-                ws_pl.cell(row=r, column=COL_UPDATE_DATE, value=today_str)
-                auto_stamped += 1
-                date_str = today_str
-
-        # Archive update note (col P)
-        if update_note:
-            key = (pid, date_str, update_note, "update")
-            if key not in existing:
-                next_row = ws_log.max_row + 1
-                ws_log.cell(next_row, 1, pid)
-                ws_log.cell(next_row, 2, date_str)
-                ws_log.cell(next_row, 3, update_note)
-                ws_log.cell(next_row, 4, "update")
-                existing.add(key)
-                archived += 1
-
-        # Archive workplan note (col V)
-        if wp_note:
-            key = (pid, date_str, wp_note, "workplan")
-            if key not in existing:
-                next_row = ws_log.max_row + 1
-                ws_log.cell(next_row, 1, pid)
-                ws_log.cell(next_row, 2, date_str)
-                ws_log.cell(next_row, 3, wp_note)
-                ws_log.cell(next_row, 4, "workplan")
-                existing.add(key)
-                archived += 1
-
-    needs_save = archived > 0 or auto_stamped > 0
-    if needs_save:
-        try:
-            wb.save(excel_path)
-            if archived > 0:
-                print(f"  Archived {archived} new note(s) to Update Log")
-            if auto_stamped > 0:
-                print(f"  Auto-stamped {auto_stamped} date(s) in column Q")
-        except PermissionError:
-            print(f"  (Skipping update archive — Excel file is locked)")
-    else:
-        print(f"  Update Log up to date (no new notes)")
-    wb.close()
-
-
-def read_update_log(wb):
-    """Read the Update Log tab and return a dict of project_id -> list of
-    {date, note, type}, sorted from newest to oldest.
-    Type is 'update' (col P) or 'workplan' (col V)."""
-    log = {}
-    if "Update Log" not in wb.sheetnames:
-        return log
-
-    ws = wb["Update Log"]
-    for r in range(2, ws.max_row + 1):
-        pid = str(ws.cell(r, 1).value or "").strip()
-        if not pid:
-            continue
-        # D.* sub-population helper rows were retired (vestigial — nothing
-        # consumed their values); skip their orphaned update-log entries so
-        # they don't linger in CPL_Data.js without a matching project card.
-        if pid.startswith("D."):
-            continue
-        date_val = ws.cell(r, 2).value
-        note = str(ws.cell(r, 3).value or "").strip()
-        ntype = str(ws.cell(r, 4).value or "update").strip()
-        if not note:
-            continue
-        if isinstance(date_val, datetime):
-            date_str = date_val.strftime("%Y-%m-%d")
-        else:
-            date_str = str(date_val or "").strip()
-        log.setdefault(pid, []).append({"date": date_str, "note": note, "type": ntype})
-
-    # Sort each project's notes newest-first
-    for pid in log:
-        log[pid].sort(key=lambda x: x["date"], reverse=True)
-
-    return log
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)["notes"]
+    except (OSError, ValueError, KeyError) as e:
+        print(f"  WARN: project note history not read ({e}); cards show no old notes")
+        return {}
 
 
 def read_projects(wb):
@@ -14835,9 +14683,6 @@ def main():
 
     print(f"Reading: {EXCEL_FILE}")
 
-    # Archive current Project List notes to Update Log tab
-    archive_updates_to_log(EXCEL_FILE)
-
     # Read all data from the Project List (single source of truth)
     wb = load_workbook(EXCEL_FILE, data_only=True)
     project_config  = read_project_config()
@@ -14935,7 +14780,7 @@ def main():
     if _folded:
         print(f"  Folded {_folded} live project update(s) into card/report data.")
     config_overrides = read_config_overrides()
-    update_log      = read_update_log(wb)
+    update_log      = read_update_log()
     budget, budget_fetched_at, budget_source = load_budget(wb)
     # Load live CCCCO scrape early so it can seed star_college_count (single
     # source of truth for the Veteran Sprint headline + sprint composite).

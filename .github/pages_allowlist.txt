@@ -73,6 +73,7 @@ withhold kb/reference/cor_source_found.json
 withhold kb/reference/mapped_mids.json
 withhold kb/reference/subject_filings_owed.json
 withhold kb/reference/remint_batch1_mids.json
+withhold kb/reference/project_note_history.json
 withhold kb/cdc_data_dictionary.json
 withhold kb/cdc_integrations.json
 withhold kb/cid_articulation_joins.json
