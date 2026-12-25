@@ -173,28 +173,27 @@ already decided about files you read), **exhibit-canonicalization**
    *"name the sessions Sky 844 (session number) instead of the monikers ... it will
    help me stay on track"*).** Older handoffs keep their monikers.
 
-9a. **Any number of compacts is fine while the session stays grounded and efficient (Sam, 2026-12-25):** *"I'm ok with 8
-   compactions as long as you can stay grounded and efficient enough to keep going."* `kb/_context_budget.py` reads the
-   live size in ~50 ms; its hook speaks at each line below. Run it at session start and after every 10 PR wake-ups. One
-   rule for every model and effort level: effort sets only how soon a compact comes ([measured](docs/reference/context_pressure_hook.md#what-to-expect-by-effort-level)).
-   - **After each compact, before the next change:** read your short notes and the lane files in hand, search
-     `sam_rulings.md` for the work, look for COBIx's comments, and tell Sam in one line what you are on.
-   - **Then two tests.** *Grounded:* you can name the ask, ruling or Commons goal the next change serves (a self-started PR
-     says it in its body). *Efficient:* the stretch that ended landed something and redid nothing. A no to either ends it.
-   - **A session ends when Sam says so, its work is finished, or a test fails.** Never for room, and never on a count. His
-     *stop*, *Handoff?* or typed `/checkpoint` says so, unless he adds to keep going: close in that same turn. An unrelated
-     project still belongs in a new session; say so.
-   - **A checkpoint saves; only the closing one ends.** Once the closing handoff is in an open, ready PR, start nothing, edit
-     it for no later merge, drop every watch, and give its path and PR number in your last line. The next session reads `main`.
-   - **COBIx rides along, and nothing waits on it.** On a run at max effort, or past its second compact, post one line on
-     [#3055](https://github.com/CPL-Initiative/cpl-project-tracker/issues/3055) at the start, at each compact and at the end:
-     what you are on, what landed, what is next. A self-started change that moves, merges or removes more than 25 records
-     takes the `cobix-review` label; work on something else while it is read.
+9a. **Any number of compacts is fine while the session stays grounded and efficient (Sam, 2026-12-25;** worked out with
+   COBIx, [#5471](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5471)**).** No cap, and one rule for every model and effort
+   level: effort only sets how soon a compact comes ([measured](docs/reference/context_pressure_hook.md#what-to-expect-by-effort-level)).
+   `kb/_context_budget.py` reads the live size in ~50 ms and its hook speaks at each line below; run it at session start.
+   - **After each compact, re-ground before the next change.** The hook lists what to read: these rules, your short notes, the
+     lanes in hand, the last 3 days of `sam_rulings.md`, and COBIx's comments, blockers first. Then tell Sam, on the line after
+     the meter's: *Re-grounded: rules, rulings to Dec 25, handoff, lane commons.*
+   - **The grounding test.** A miss is a PR that cannot name the ruling, queue item or Commons goal it serves; a second fix
+     to your own fix; reopening what Sam settled; or a stretch that landed nothing. **Two misses in one stretch: close.**
+   - **A session ends when Sam says so, its work is finished, or the test fails;** never for room or on a count. **A stop signal
+     is immediate:** *checkpoint*, *handoff*, *wrap up*, *stop*, *good night*, *heading out*. The next reply runs `/checkpoint`,
+     drops every subscription and writes *Ending now*, unless he adds to keep going.
+   - **Once the closing checkpoint PR is open,** the one push allowed fixes a `main` you turned red. Edit the handoff for no later
+     merge; the next session reads `main`. A checkpoint you ran on Rule 9's count only saves: keep working.
+   - **COBIx rides along, and nothing waits on it.** A long day run posts one line on
+     [#3358](https://github.com/CPL-Initiative/cpl-project-tracker/issues/3358) at the start, at each compact and at the end. A
+     self-started PR names the ruling or goal it serves; one that reaches past the batch the queue named takes the
+     `cobix-review` label, and you work on something else meanwhile. Live writes still need a named ruling and Sam's go.
    - **Open every reply with the meter's first line, word for word (Sam, 2026-12-23):** *Compacted once. **Still working.***
-     At the end write *Ending now* in its place and say which reason.
    - **≤110,000 tokens left: save short notes,** commit, push, keep working: **`docs/session_<N+1>_handoff.md`** in a few
-     lines (open, next, Sam's words) · the **lane files this stretch moved** · the **`cpl_memory` rows**. The full
-     `/checkpoint` runs on Rule 9's commit count and at the end. **≤50,000: push what is in flight** and ride through.
+     lines · the **lane files this stretch moved** · the **`cpl_memory` rows**. **≤50,000: push what is in flight.**
    - **Night runs and reading the handoff at start:** [`doctrine_provenance`](docs/reference/doctrine_provenance.md#moved-from-claudemd-s840-2026-12-19).
 
 10. **Supabase live-curation safety.** Sam curates live beside sessions — his

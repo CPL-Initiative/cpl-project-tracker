@@ -258,16 +258,19 @@ if they are not saved yet, then keep working through it. The session is not
 ending. After the compact, read the notes and carry on."""
 
 
-GROUND_TEXT = """You just compacted. Get your footing before the next change (Rule 9a):
-  1. CLAUDE.md is reloaded for you. If you cannot see its rules, read it.
-  2. Read docs/session_<N+1>_handoff.md (your short notes) and each lane file you
-     are working in. Search docs/reference/sam_rulings.md for the work in hand.
-  3. Look for new COBIx comments on your open PRs, and post your one line on the
-     run's COBIx thread if this is a long run.
-  4. Tell Sam in one line what you are on and which of his asks it serves.
-Then the two tests. Grounded: you can name the ask or ruling your next change
-serves. Efficient: the stretch that just ended landed something. If either
-answer is no, run the closing checkpoint and end. If both are yes, keep going."""
+GROUND_TEXT = """You just compacted. Re-ground before the next change (Rule 9a):
+  1. CLAUDE.md is reloaded for you. If you cannot see its Critical Rules, read them.
+  2. Read docs/session_<N+1>_handoff.md (your short notes) and the lane files for
+     work in flight.
+  3. Read the last 3 days of docs/reference/sam_rulings.md (grep the dates), and
+     search it for the work in hand.
+  4. Read COBIx's comments on your open PRs and the newest repo-wide. Blockers
+     come first. On a long day run, post your one line on #3358.
+  5. Tell Sam what you re-read and what you are on, after the meter's line.
+The grounding test, on every stretch. A miss is: a PR that cannot name the ruling,
+queue item or Commons goal it serves; a second fix to your own fix; reopening what
+Sam settled; a stretch that landed nothing. Two misses in one stretch: run the
+closing /checkpoint and end. Otherwise keep going; there is no cap on compacts."""
 
 
 def state_path(session):

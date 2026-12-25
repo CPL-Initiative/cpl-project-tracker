@@ -11,22 +11,22 @@
   },
   "summary": {
     "files": 1795,
-    "bytes": 21788874,
+    "bytes": 21789065,
     "over_budget": 11,
     "handoff_max": 878,
     "always_loaded_files": 1,
-    "always_loaded_bytes": 50977,
+    "always_loaded_bytes": 50927,
     "superseded_files": 0,
     "superseded_bytes": 0,
     "lanes": {
       "always_loaded": {
         "files": 1,
-        "bytes": 50977,
+        "bytes": 50927,
         "over": 0
       },
       "other": {
         "files": 196,
-        "bytes": 7995431,
+        "bytes": 7995649,
         "over": 4
       },
       "index": {
@@ -46,7 +46,7 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 552663,
+        "bytes": 552686,
         "over": 5
       },
       "handoff": {
@@ -63,7 +63,7 @@
     },
     "vault": {
       "files": 35667,
-      "bytes": 1789464254,
+      "bytes": 1789465401,
       "heavy_bytes": 1196451113,
       "heavy_share": 0.669,
       "ignore_filters": [

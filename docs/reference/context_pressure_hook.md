@@ -133,7 +133,9 @@ install for exactly the user who needs it most.
 - **Announce-once per threshold**, keyed by session id, escalating WARN →
   EMERGENCY. A hook that shouts on every tool call gets tuned out.
 - **After each compact the hook prints the footing list, once (2026-12-25, S878).** What to read, COBIx, one line to Sam, then
-  the two tests of Rule 9a: grounded and efficient. A session cannot be relied on to remember a rule it has just lost.
+  Rule 9a's grounding test. A session cannot be relied on to remember a rule it has just lost.
+- **Three days of rulings, not seven (S878, with COBIx, #5471).** On 2026-12-25 the last 7 days of `sam_rulings.md` were 72 KB,
+  about a tenth of a stretch's working room at each compact; 3 days were 22 KB, and the search covers older ones.
 - **A compact never ends a session by itself (Sam, 2026-12-24, S873: *"Change the rule"*; 2026-12-25, S878).** At WARN the hook asks for short notes,
   at EMERGENCY for a push, on every stretch alike, and the work goes on. It replaced S839's hand-off before the second
   compact, which ended a second stretch at about 270K of 378K while a new session starts at about 98K.

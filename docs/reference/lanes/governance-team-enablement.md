@@ -46,7 +46,7 @@ runs are [`scheduled_sessions`](../scheduled_sessions.md); model spend is [`mode
 ## Rulings in force
 
 - **Any number of compacts is fine while a session stays grounded and efficient (Sam, 2026-12-25).** `CLAUDE.md` Rule 9a holds
-  the two tests, what ends a session and how COBIx rides along; the measurements are in
+  the grounding test, the stop signals, what ends a session and how COBIx rides along; the measurements are in
   [`context_pressure_hook`](../context_pressure_hook.md#what-to-expect-by-effort-level).
 - **COBI sends no email on its own (Sam, 2026-12-19).** It drafts; a person presses send. No automatic sender may be built.
 - **No person's name in an internal note or attribution on a public page (Sam, 2026-12-14).** Role contacts and My CPL Story
