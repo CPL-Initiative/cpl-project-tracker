@@ -2,10 +2,10 @@
  "college": "Los Medanos College",
  "programs": 103,
  "with_closed_list": 97,
- "found": 90,
- "extracted": 90,
+ "found": 96,
+ "extracted": 96,
  "errors": 0,
- "passed_machine_checks": 47,
+ "passed_machine_checks": 53,
  "failed": {
   "coverage": 11,
   "invented": 8,
@@ -13,10 +13,10 @@
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.05,
- "cost_usd_filed": 6.37,
- "cost_per_program": 0.0708,
- "extract_calls": 1,
+ "cost_usd_run": 0.33,
+ "cost_usd_filed": 6.7,
+ "cost_per_program": 0.0698,
+ "extract_calls": 6,
  "extract_failed": [],
  "not_found": [
   {
@@ -34,66 +34,6 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "near_miss": {
     "why": "no page read names the program"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "36611",
-   "title": "Foundational Grammar for General Communication",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/foundational-grammar-for-general-communication-certificate-of-competency-fall-2022",
-    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "36616",
-   "title": "Essential Pronunciation and Conversation",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/essential-pronunciation-conversation-certificate-of-competency-summer-2022",
-    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "38619",
-   "title": "Fundamental Writing Skills",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/fundamental-writing-skills-certificate-of-competency-fall-2022",
-    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "39636",
-   "title": "Intermediate English for College and Career Success",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/intermediate-english-for-college-career-success-certificate-of-competency-fall-2022",
-    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "39637",
-   "title": "Advanced English for Academic and Professional Advancement",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/advanced-english-for-academic-professional-development-certificate-of-competency-fall-2022",
-    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "42909",
-   "title": "College ESL Success",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/college-of-esl-success-certificate-of-competency-fall-2023",
-    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
    },
    "status": "Active"
   },
@@ -116,5 +56,5 @@
    "status": "Active"
   }
  ],
- "run": "48269388257"
+ "run": "51740781380"
 }
