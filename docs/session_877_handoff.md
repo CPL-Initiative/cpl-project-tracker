@@ -34,18 +34,21 @@ Spend: not available; 2026-12-24T23:21Z to 2026-12-25T01:11Z.
    - **Turn on the nightly refresh of Sierra's student counts.** Once #5422's own `.apply` has run, a small pull request names
      `kb/migrations/2026-12-25_s876_credential_volume_nightly_refresh.sql` in `kb/migrations/.apply`; post the Ready line. Then read AP
      Psychology back: 356 before, about 3,173 after.
-   - **Rename two exhibits** to *Generic Credit by Exam: <college>*, as Miramar's is: `MAPCBES-CBES-1-001` (San Diego City, filed under
-     refrigeration) and `MAPCBES-CBEA-1-001` (San Diego Mesa, filed under keyboarding). These replace Sam's own saves of November 9: read
-     them live, copy the before-values to a receipt, then write. Then let the counts include both; COBIx asks that the held ids
-     move from the view's SQL to a small hold list.
+   - **Rename two exhibits** to *Generic Credit by Exam: <college>*, as Miramar's is (San Diego City, San Diego Mesa). Written on branch
+     `claude/rename-two-general-exhibits`: `kb/migrations/2026-12-25_s876_two_general_exhibits.sql`, its rollback and receipt, four guarded
+     updates under Sam's name, because the fold holds a cohort's row over a person's title. The fold's dry run moves both titles and 58
+     linked rows. Name it in `.apply` after the nightly refresh has applied, one file at a time. Once the fold has run, let the
+     student counts include both; COBIx asks that the held ids move from the view's SQL to a small hold list.
+   - **A third exhibit like them,** *Credit By Exam at Saddleback College*, is filed under Plant Propagation (Sam's save, November 9).
+     Count its courses, then ask him. Not changed.
    - **Edit the dashboard's generator for #5410,** so seven project cards stop showing another project's notes. Two steps, in the pull
      request. If the privacy check refuses the edit again, stop and tell Sam its words.
-2. **Keep staff emails on.** `tests/public_pages_no_names_test.py` treats a `cccco.edu` or `rccd.edu` address as a fault, and its
+2. **Keep staff emails on (Sam, Dec 25).** `tests/public_pages_no_names_test.py` treats a `cccco.edu` or `rccd.edu` address as a fault, and its
    `--scrub` rewrites one in `kb/status/` to *a reviewer* on `main`. After #5422 merges (same lines), take out the email pattern,
    `ROLE_CONTACT_FILES`, `ROLE_ADDRESSES` and the last line of `scrub_text`; add a check that both addresses pass through; keep every name
    rule. Branch `claude/keep-staff-emails`, nothing on it yet. No contact found rewritten so far.
-3. **Three open pull requests.** COBIx found no blockers on #5422 (the noncredit category picker; merging applies its table) and #5423
-   (Sierra's course list keeps two set-aside C-ID claims out). #5420 (the lists page) needs no review. Each merges itself on green. Then:
+3. **Open pull requests.** COBIx found no blockers on #5422 (the noncredit category picker; merging applies its table). #5423
+   (Sierra's course list keeps two set-aside C-ID claims out) is merged. #5420 (the lists page) needs no review. Each merges itself on green. Then:
    `nc_cip_category_decisions` exists; both courses, CCC000520534 and CCC000585241, read back with no C-ID after the next nightly load;
    Unique PLOs and Program PLOs show their share once `priority_items.json` rebuilds.
 4. **Course merge, the next answers:** homes for courses 115 to 119, then 120 to 130 (item 2 of `docs/session_876_handoff.md`).
