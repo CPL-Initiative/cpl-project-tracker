@@ -3347,7 +3347,7 @@
     "Allan Hancock College: SOC 101, on file as SOCI C1000"
    ],
    "found_on": "2026-12-07",
-   "recheck_on": "2026-12-12",
+   "recheck_on": "2026-12-29",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 40,
@@ -3360,7 +3360,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S776n night run, the 10:12Z firing of 2026-12-07 (docs/session_777_handoff.md)"
+   "from": "S776n night run, the 10:12Z firing of 2026-12-07 (docs/session_777_handoff.md)",
+   "recheck_note": "S878n, 2026-12-25 (the 09:12Z firing): the count fix is not built. New evidence, stronger than a title match: Diablo Valley's 2026-2027 course pages print the old code themselves (\"Formerly BIOSC-116 (26-27)\" on BIOL 116). kb/reference/elumen_renamed_course_pages.json (#5460) holds 20 such pairs. A live read at 09:42Z: the state's program course lists for Diablo Valley name all 20 old codes, none holds an SLO row under the old code, and each holds one under the new code. Sixteen are a subject change (BIOSC to BIOL), which the letter-for-letter title match of Dec 7 may or may not have caught: not compared with the 40. Next: the count credits an old code whose pair in that file holds SLOs, tested on these 20, then the title rule for colleges with no such line."
   },
   {
    "area": "subjects",
@@ -4319,7 +4320,7 @@
     "PSY 10: named by a program record, no Active outline row in report 213"
    ],
    "found_on": "2026-12-10",
-   "recheck_on": "2026-12-12",
+   "recheck_on": "2026-12-29",
    "owner": "Sky",
    "frees": {
     "n": 8,
@@ -4333,7 +4334,8 @@
    ],
    "pillar": "Collect",
    "from": "S788n night run (the 06:12Z and 08:12Z firings of 2026-12-10), #4484; COBIx's blocker on #4484 at d524bd1f",
-   "leaves_when": "each of the 8 courses has an outline loaded, or is shown to be no longer offered"
+   "leaves_when": "each of the 8 courses has an outline loaded, or is shown to be no longer offered",
+   "recheck_note": "S878n, 2026-12-25 (the 09:12Z firing): a live read at 09:44Z finds no course_outcomes row for any of the eight (CSCI 40, DFT 24, ENGR 1, GEOG 20, KIN 11, MATH 17, MUS 9, PSY 10), matched with spaces and leading zeros folded. Whether each is renumbered or inactive was not read: outcome not recorded."
   },
   {
    "area": "courses",
@@ -4380,7 +4382,7 @@
     "WELD 107: named by a program record, no PDF on the list under that code"
    ],
    "found_on": "2026-12-10",
-   "recheck_on": "2026-12-12",
+   "recheck_on": "2026-12-29",
    "owner": "Sky",
    "frees": {
     "n": 19,
@@ -4394,7 +4396,8 @@
    ],
    "pillar": "Collect",
    "from": "S788n night run (the 06:12Z and 08:12Z firings of 2026-12-10), #4485",
-   "leaves_when": "each of the 19 courses has an outline loaded, or is shown to be no longer offered"
+   "leaves_when": "each of the 19 courses has an outline loaded, or is shown to be no longer offered",
+   "recheck_note": "S878n, 2026-12-25 (the 09:12Z firing): a live read at 09:44Z, matched with spaces and leading zeros folded, finds a course_outcomes row for 3 of the 19 (COMM 5, HW 1, SSCI 25) and none for the other 16. The index key's fold for CDEVC 1000 and SOCIC 1000 is not built."
   },
   {
    "area": "courses",
@@ -4582,7 +4585,7 @@
     "DMA 001 and DMA 1"
    ],
    "found_on": "2026-12-10",
-   "recheck_on": "2026-12-13",
+   "recheck_on": "2026-12-29",
    "owner": "Sky",
    "frees": {
     "n": 45,
@@ -4594,7 +4597,8 @@
    ],
    "pillar": "Collect",
    "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
-   "leaves_when": "each of the 45 has an outline row read and loaded, or a verdict that the college lists no Active outline"
+   "leaves_when": "each of the 45 has an outline row read and loaded, or a verdict that the college lists no Active outline",
+   "recheck_note": "S878n, 2026-12-25 (the 09:12Z firing): still 45. The fresh index of the 06:12Z firing (51737901036) holds an outline for 603 of the college's 648 record courses, as the Dec 10 index did. The spelling fold (ART 091 and ART 91) is not built."
   },
   {
    "area": "programs",
@@ -5250,7 +5254,7 @@
    "recheck_on": "2026-12-29",
    "owner": "Sky (Courses)",
    "frees": {
-    "n": 39,
+    "n": 19,
     "what": "courses"
    },
    "actions": [
@@ -5261,7 +5265,7 @@
    ],
    "pillar": "Collect",
    "from": "S812n night run, the 07:12Z firing, 2026-12-15 (docs/session_812_handoff.md, Night run (S812n))",
-   "recheck_note": "S878n, 2026-12-25 (the 06:12Z firing): one piece of evidence from Thursday's capture of the 2026-27 catalog. The Plumbing certificate's page (31151, read 51741922844) prints none of PLUMB 114, 127, 130, 131 and 132, the five PLUMB courses with empty outline pages, while the state course list still names them for the program: the catalog has dropped those five from the program. The other 34 codes (20 BIOSC among them) were not compared: the capture preview on the branch holds fingerprints and no page text. Next: search the filed sources of kb/program_requirements_college/diablo_valley for each code after #5452 merges."
+   "recheck_note": "S878n, 2026-12-25 (the 06:12Z firing): one piece of evidence from Thursday's capture of the 2026-27 catalog. The Plumbing certificate's page (31151, read 51741922844) prints none of PLUMB 114, 127, 130, 131 and 132, the five PLUMB courses with empty outline pages, while the state course list still names them for the program: the catalog has dropped those five from the program. The other 34 codes (20 BIOSC among them) were not compared: the capture preview on the branch holds fingerprints and no page text. Next: search the filed sources of kb/program_requirements_college/diablo_valley for each code after #5452 merges. S878n, 2026-12-25 (the 09:12Z firing): the 39 codes were compared with the college's own pages (36 program pages and 34 course pages of the 2026-2027 catalog, plain GETs). 20 are renamed, not gone: the catalog moved BIOSC to BIOL and the common-numbered courses to C numbers, the course's page prints the old code (BIOL 116: \"Formerly BIOSC-116 (26-27)\"), and a live read at 09:40Z shows an SLO row under each of the 20 new codes and none under an old code. They are the 16 BIOSC codes 101, 102, 116, 117, 119, 120, 126, 130, 131, 139, 140, 146, 161, 162, 170 and 171, ECON 220 and 221, and HIST 120 and 121; kb/reference/elumen_renamed_course_pages.json holds each with its page (#5460), and the reread stops asking for them (50 courses, not 70). 19 remain. Three are printed on a program page with no link and their own address is empty: KINES 239, MUSIC 114, SOCIO 120. Sixteen are printed by no program page read: ARCHI 296, BIOSC 157, 159 and 182, ENGL 091NC, ENGL 123, FTVE 296, PH 203 and 296, PHYS 111, PLUMB 114, 127, 130, 131 and 132, WRKX 180. Eighteen likely addresses tried by hand for those (biol157, socic1000, physc2001 among them) answered empty; ENGL C1001 prints \"Formerly ENGL-126\", so it is not ENGL 123. Next: the catalog's own course list by subject, to say for each of the 19 whether the 2026-2027 catalog still lists it."
   },
   {
    "area": "programs",
@@ -6257,7 +6261,7 @@
     "Fourteen rows dated 2026-12-20, ten of them owned by Sky (Programs)"
    ],
    "found_on": "2026-12-20",
-   "recheck_on": "2026-12-25",
+   "recheck_on": "2026-12-26",
    "owner": "Sky (Programs)",
    "leaves_when": "every row past its date has a recheck note from a firing, or the list is sorted so each firing takes the oldest dates first and the count past date is printed in the night section",
    "frees": {
@@ -6273,7 +6277,7 @@
    "pillar": "Build",
    "from": "S847n (the 06:12Z firing of 2026-12-20)",
    "key": "hunt-hunt-rows-167-past-their-recheck-date-s847n",
-   "recheck_note": "S862n, 2026-12-22 (the 08:12Z firing): 133 of 230 rows carried a date of Dec 22 or earlier at the start. The firing worked six on evidence (three closed: College of San Mateo's two and the Library contents id; three rechecked with a recorded outcome: the rotation, the credential links, American River); 127 of 227 remain past their date, not rechecked: outcome not recorded. S872n, 2026-12-24 (the 11:12Z firing): 142 of 224 rows carried a date of Dec 24 or earlier at the start. The firing worked sixteen on evidence (three closed: Sierra's retention jobs, Sierra's scrub of existing rows, the lock left held on Dec 8; thirteen rechecked with a recorded outcome, eleven outline rows from the live count, G1346's subject and the capture waves). 125 of 221 remain past their date, not rechecked: outcome not recorded. Oldest first next: hunt-courses-rule-w-wrong-accept (Dec 5), then the programs rows dated Dec 8 and 9. S872n, 2026-12-24 (the 13:12Z firing): 115 of 221 at the start. Thirteen worked on evidence: five closed (the Program Course File sample and four Sierra hardening rows the lane recorded as done on Dec 10), one replaced by a new row with its verdict (Monterey Peninsula's two Chemistry records are read from each other's page), seven rechecked with a recorded outcome. 102 of 217 remain past their date, not rechecked: outcome not recorded."
+   "recheck_note": "S862n, 2026-12-22 (the 08:12Z firing): 133 of 230 rows carried a date of Dec 22 or earlier at the start. The firing worked six on evidence (three closed: College of San Mateo's two and the Library contents id; three rechecked with a recorded outcome: the rotation, the credential links, American River); 127 of 227 remain past their date, not rechecked: outcome not recorded. S872n, 2026-12-24 (the 11:12Z firing): 142 of 224 rows carried a date of Dec 24 or earlier at the start. The firing worked sixteen on evidence (three closed: Sierra's retention jobs, Sierra's scrub of existing rows, the lock left held on Dec 8; thirteen rechecked with a recorded outcome, eleven outline rows from the live count, G1346's subject and the capture waves). 125 of 221 remain past their date, not rechecked: outcome not recorded. Oldest first next: hunt-courses-rule-w-wrong-accept (Dec 5), then the programs rows dated Dec 8 and 9. S872n, 2026-12-24 (the 13:12Z firing): 115 of 221 at the start. Thirteen worked on evidence: five closed (the Program Course File sample and four Sierra hardening rows the lane recorded as done on Dec 10), one replaced by a new row with its verdict (Monterey Peninsula's two Chemistry records are read from each other's page), seven rechecked with a recorded outcome. 102 of 217 remain past their date, not rechecked: outcome not recorded. S878n, 2026-12-25 (the 09:12Z firing): 95 of 216 rows carried a date of Dec 25 or earlier at the start. Five worked on evidence, each with a recorded outcome (the renumbered-codes count, San Jose City's 45, Butte's eight, the Sequoias's 19, and Diablo Valley's 39, which was not yet due); none closed. 90 of 216 remain past their date, not rechecked: outcome not recorded. Oldest first next: hunt-courses-acalog-parser (Dec 9), then the courses rows dated Dec 12."
   },
   {
    "area": "courses",

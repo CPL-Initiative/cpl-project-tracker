@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1795,
-    "bytes": 21765776,
+    "bytes": 21771220,
     "over_budget": 11,
     "handoff_max": 878,
     "always_loaded_files": 1,
@@ -26,7 +26,7 @@
       },
       "other": {
         "files": 196,
-        "bytes": 7991380,
+        "bytes": 7991839,
         "over": 4
       },
       "index": {
@@ -51,7 +51,7 @@
       },
       "handoff": {
         "files": 827,
-        "bytes": 7084336,
+        "bytes": 7089321,
         "over": 1
       }
     },
@@ -62,9 +62,9 @@
       "vault_heavy_path": 120
     },
     "vault": {
-      "files": 35649,
-      "bytes": 1788837107,
-      "heavy_bytes": 1196434142,
+      "files": 35650,
+      "bytes": 1788862437,
+      "heavy_bytes": 1196451128,
       "heavy_share": 0.669,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -219,13 +219,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 523735,
+        "bytes": 524194,
         "limit": 150000,
         "lane": "other",
-        "over_by": 373735,
+        "over_by": 374194,
         "ratio": 3.49
       },
-      "message": "523,735 B is 3.5× the other budget (150,000 B) — candidate for compaction",
+      "message": "524,194 B is 3.5× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/dependency_map.md"
     },
     {
@@ -482,10 +482,10 @@
       "fixable": false,
       "path": "kb/status/commons_data_programs",
       "detail": {
-        "bytes": 10284203,
+        "bytes": 10298734,
         "kind": "dir"
       },
-      "message": "directory totals 10,284,203 B inside the vault"
+      "message": "directory totals 10,298,734 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -852,10 +852,10 @@
       "fixable": false,
       "path": "kb/it_ai_credential_catalog.json",
       "detail": {
-        "bytes": 5425386,
+        "bytes": 5425621,
         "kind": "file"
       },
-      "message": "5,425,386 B single file inside the vault"
+      "message": "5,425,621 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1422,10 +1422,10 @@
       "fixable": false,
       "path": "kb/dependency_map.json",
       "detail": {
-        "bytes": 2305074,
+        "bytes": 2307294,
         "kind": "file"
       },
-      "message": "2,305,074 B single file inside the vault"
+      "message": "2,307,294 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
