@@ -4393,7 +4393,7 @@
         { ref: "cdc-credentials", name: "Credentials at every college (College Data Collection)", fig: ["TBA"],
           extra: [el("ul", { cls: "cmf-cdc-lines" }, [el("li", { "data-dataset": "credentials" }, [el("strong", { text: "Credentials (issuer, skills): " }), "TBA, since the College Data Collection file holds no credential count by college. ETA: TBA."])])],
           next: "a count of credentials by college for this line.",
-          act: [["The credential list", "#exhibits/list"]] }],
+          act: [["The credential list", "#commons/lists/credentials"]] }],
       method: [p(["Each College Data Collection count is that tab’s own list, so a count and the list it opens agree. Catalogs are done when every offered program at the college is collected (the gap census lists none left), and stuck when no catalog is collected or the scout found the catalog blocked. Course outlines are done when SLOs and objectives sit on every course in the college’s programs active in COCI, and stuck when nothing is loaded and no read can run: the SLO read has nothing to read or is paused, or the nightly scheduler has no read to run there; the reason beside each college is the file’s own. "
         + "The top fix is the one, of the fixes the file names for programs still to pass, that reaches the most colleges. A college moved this week when its catalog was collected within the last 7 days. "
         + "A stuck college waits on a person or on a fix to our reader; the line under the counts names which, college by college. "
