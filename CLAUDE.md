@@ -173,25 +173,29 @@ already decided about files you read), **exhibit-canonicalization**
    *"name the sessions Sky 844 (session number) instead of the monikers ... it will
    help me stay on track"*).** Older handoffs keep their monikers.
 
-9a. **A compact never ends a session (Sam, 2026-12-24, S873, replacing the hand-off before the second compact).**
-   `kb/_context_budget.py` reads the live context size in ~50 ms. Run it at session start, after
-   every 10 PR wake-ups or merge sweeps. The hook that fires it:
-   [`context_pressure_hook`](docs/reference/context_pressure_hook.md#moved-from-claudemd-s778-2026-12-07).
-   - **A session ends only when Sam says so or its work is finished.** Never tell Sam to open a new session because of room.
-     For an unrelated project, a new session is still the better choice; say so.
-   - **Open every reply with the meter's first line, word for word (Sam, 2026-12-23, reworded 2026-12-24):** *Compacted
-     once. **Still working.*** When Sam ends it or the work is done, write *Ending now* in its place and say which.
-   - **≤110,000 tokens left, on every stretch: save short notes,** commit, push, and keep working:
-     **`docs/session_<N+1>_handoff.md`** in a few lines (open, next, Sam's words; the same file each time) · the **lane
-     files this stretch moved** · the **`cpl_memory` rows**. It is not a `/checkpoint`; that runs on Rule 9's commit count
-     and at the end.
-   - **≤50,000 left: push what is in flight** and ride through. After the compact, read the notes and carry on.
-   - **Never write "session done"** until `docs/session_<N+1>_handoff.md` is in an open,
-     ready PR. Say its path and PR number in your last line. An unmerged handoff is fine.
+9a. **Any number of compacts is fine while the session stays grounded and efficient (Sam, 2026-12-25):** *"I'm ok with 8
+   compactions as long as you can stay grounded and efficient enough to keep going."* `kb/_context_budget.py` reads the
+   live size in ~50 ms; its hook speaks at each line below. Run it at session start and after every 10 PR wake-ups. One
+   rule for every model and effort level: effort sets only how soon a compact comes ([measured](docs/reference/context_pressure_hook.md#what-to-expect-by-effort-level)).
+   - **After each compact, before the next change:** read your short notes and the lane files in hand, search
+     `sam_rulings.md` for the work, look for COBIx's comments, and tell Sam in one line what you are on.
+   - **Then two tests.** *Grounded:* you can name the ask, ruling or Commons goal the next change serves (a self-started PR
+     says it in its body). *Efficient:* the stretch that ended landed something and redid nothing. A no to either ends it.
+   - **A session ends when Sam says so, its work is finished, or a test fails.** Never for room, and never on a count. His
+     *stop*, *Handoff?* or typed `/checkpoint` says so, unless he adds to keep going: close in that same turn. An unrelated
+     project still belongs in a new session; say so.
+   - **A checkpoint saves; only the closing one ends.** Once the closing handoff is in an open, ready PR, start nothing, edit
+     it for no later merge, drop every watch, and give its path and PR number in your last line. The next session reads `main`.
+   - **COBIx rides along, and nothing waits on it.** On a run at max effort, or past its second compact, post one line on
+     [#3055](https://github.com/CPL-Initiative/cpl-project-tracker/issues/3055) at the start, at each compact and at the end:
+     what you are on, what landed, what is next. A self-started change that moves, merges or removes more than 25 records
+     takes the `cobix-review` label; work on something else while it is read.
+   - **Open every reply with the meter's first line, word for word (Sam, 2026-12-23):** *Compacted once. **Still working.***
+     At the end write *Ending now* in its place and say which reason.
+   - **≤110,000 tokens left: save short notes,** commit, push, keep working: **`docs/session_<N+1>_handoff.md`** in a few
+     lines (open, next, Sam's words) · the **lane files this stretch moved** · the **`cpl_memory` rows**. The full
+     `/checkpoint` runs on Rule 9's commit count and at the end. **≤50,000: push what is in flight** and ride through.
    - **Night runs and reading the handoff at start:** [`doctrine_provenance`](docs/reference/doctrine_provenance.md#moved-from-claudemd-s840-2026-12-19).
-
-   **Both thresholds are measured** (derivation, the 2026-09-11 post-mortem):
-   [`methodology-context-pressure-is-measurable`](docs/kb-notes/methodology-context-pressure-is-measurable.md).
 
 10. **Supabase live-curation safety.** Sam curates live beside sessions — his
    rows always win. (a) The unit of caution is any bulk write to a shared
@@ -400,9 +404,7 @@ first day.** Do the remembering for them.
   scripts, workflows and public surfaces — derived from the code. One job on
   `main` rebuilds it once an hour; PRs no longer commit it (Sam, 2026-11-18).
 - **RUN the checkpoint; do not ask for it (Sam, 2026-09-09).** Fire on Rule 9's commit count, never
-  on a feeling that the session is ending. ⚠️ **Asking first is the failure:** an
-  early one costs a re-run, a deferred one the session's reasoning. If work
-  continues, checkpoint again.
+  on a feeling. ⚠️ **Asking first is the failure.** If work continues, checkpoint again.
 - **Don't lock in (Sam, 2026-09-11).**
   When the next step waits on anything external, end the turn — a scheduled
   wake brings the session back. One batch of calls per turn during a wait.

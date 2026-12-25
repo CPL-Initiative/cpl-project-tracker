@@ -220,7 +220,7 @@ at the top of each piece of work so Sam can change the dial before it runs.
 
 ## Checkpoint and sign-off
 
-- At the warning line (110,000 tokens left) save short notes, push, and keep working; a compact never ends a session (Rule 9a). Run `/checkpoint` by Rule 9's commit count. A
+- At the warning line (110,000 tokens left) save short notes, push, and keep working; a compact never ends a session by itself (Rule 9a). Run `/checkpoint` by Rule 9's commit count. A
   worker may write the documents; the conductor keeps the steps that need Supabase or the remote tools (step 10's
   `cpl_memory` rows, step 12's headline and harvest SQL and the routine's `get_trigger`).
 - Run a checkpoint near four hours into the session, whatever the commit count says.
