@@ -32,7 +32,9 @@
     var t = String(h || "").replace(/^#/, "").split("/")[0];
     return t === "collect" ? "commons" : t;
   }
-  function atFront(h) { return /^#?(commons\/?|commons\/(?:jobs|needs-you)(\/.*)?|commons\/course\/.*|commons\/card\/.*)?$/.test(String(h || "")); }
+  /* College Collections is the Commons (Sam, 2026-12-25): its lists, and the bar or a course's panel over them, are the page a link
+     goes back to, never a view to come back from. */
+  function atFront(h) { return /^#?(commons\/?|commons\/(?:lists|bar|course|front|jobs|needs-you|card)(\/.*)?)?$/.test(String(h || "")); }
   /* Exhibits and the Common subject in doubt list are Priority List jobs as well as card pages, so they carry both ways
      back, the Commons first (the Commons review of 2026-12-02: "Add a link back to the Priority List on both"). */
   var ALSO_JOBS = /^(exhibits(\/|$)|coci-lookup\/list\/doubt$)/;
@@ -55,8 +57,8 @@
     if (old && old.parentNode && pane.contains(old) && old.getAttribute("data-back") === from) return old;
     if (old && old.parentNode) old.parentNode.removeChild(old);
     ensureBackCss();
-    var links = from === "jobs" ? [a("#commons/jobs", "Back to Priority List")] : [a("#commons", "Back to CPL Commons")];
-    if (from === "commons-jobs") links.push(document.createTextNode(" · "), a("#commons/jobs", "Back to Priority List"));
+    var links = from === "jobs" ? [a("#commons/lists/assist", "Back to Priority List")] : [a("#commons", "Back to CPL Commons")];
+    if (from === "commons-jobs") links.push(document.createTextNode(" · "), a("#commons/lists/assist", "Back to Priority List"));
     var nav = el("nav", { id: BACK.id, cls: "cpl-back-needs", "data-back": from, "aria-label": from === "jobs" ? "Back to the Commons Priority List"
       : from === "commons-jobs" ? "Back to the CPL Commons or its Priority List" : "Back to the CPL Commons" }, links);
     var main = pane.querySelector(":scope > .main-container");

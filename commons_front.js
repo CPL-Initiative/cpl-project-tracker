@@ -5410,6 +5410,7 @@
     /* The view is built when a click opens it, below the page's cards, and leaves the page on Close: nothing sticks to
        the page while it is shut (Sam, 2026-12-03, 6:58 AM PT). */
     if (fresh) {
+      CBAR.from = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;   /* Close puts the focus back on it */
       var main = CBAR.host && document.documentElement.contains(CBAR.host) ? CBAR.host : document.querySelector(".cmf-main");
       if (!main) return false;
       var keep = { tab: CBAR.tab, sub: CBAR.sub, college: CBAR.college, tail: CBAR.tail, h: CBAR.h };
@@ -5456,7 +5457,10 @@
     if (X && X.unembed) X.unembed();
     bar.parentNode.removeChild(bar);
     if (!o.quiet) setBarAddress(!!o.push);
-    if (o.focus && o.from && o.from.focus) o.from.focus();
+    /* What opened the bar has the focus again; over College Collections a press redraws the lists, so there it may be the open list's title. */
+    var from = o.from || CBAR.from;
+    if (!from || !document.documentElement.contains(from)) from = CBAR.host ? document.querySelector("#commons-root .ccol-tab[aria-current]") : null;
+    if (o.focus && from && from.focus) from.focus();
     return true;
   }
   /* An address on the page already drawn: open the bar at its tab (and college), or, leaving it, collapse it. */
