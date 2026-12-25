@@ -226,3 +226,11 @@ Mode: one session, tail mode. Counts at the start: 3 programs ready (census of 0
 `cpl_memory` rows: `m-main-red-commons-fold-test-two-clocks-s878n`, `m-renamed-course-credited-in-slo-counts-diablo-valley-20-s878n`, `m-commons-clickthrough-nosubj-19-vs-32-read-a-day-apart-s878n` (undo: delete the slugs).
 
 **For the next firing.** 1. Merge sweep: #5467 on COBIx's No blockers. 2. After the CER procedures run of about 15:10Z, read the next click-through and close or keep issue #5465. 3. Monterey Peninsula's two Chemistry records. 4. `hunt-courses-acalog-parser`, then the courses rows dated Dec 12 (Gavilan's common-course PDF layout is the one a reader change closes). 5. The pin's built set (recheck Dec 26).
+
+**Open at the end:** #5467 (the renamed-course credit; ready, `test` green on a49760f7, "Ready for COBIx review" posted at 12:52Z) and this section's PR (#5468; low-risk, it merges on a passing `test`). #5466 merged at 12:35Z. Branches not to be landed stay as the 07:12Z firing listed them.
+
+**Let go:** no PR subscription, check-in or artifact watch was made. No vault note (a night firing writes none). The queue lock is released.
+
+Mode: single (3 programs ready, 0 rotation captures, 0 outline runs left, 90 hunt rows past their date).
+Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$5 (an estimate from about 235k tokens of context, not measured) + $0 paid reads; 12:12-12:58 UTC. Collected: 0/0 rows; outline rows 0.
+Substantive PRs merged: 1 (#5466). Waiting on COBIx: #5467 @ a49760f7. Hunt rows added: 1 (0 closed, 1 rechecked).
