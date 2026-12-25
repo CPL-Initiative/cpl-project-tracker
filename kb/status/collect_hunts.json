@@ -2,14 +2,14 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 318,
+    "rows": 319,
     "frees": 26571,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 16,
       "courses": 26571,
-      "credentials": 847,
+      "credentials": 860,
       "other": 4646,
       "programs": 2488
     },
@@ -71,8 +71,8 @@
         "frees": 235
       },
       "count_fix": {
-        "rows": 6,
-        "frees": 397
+        "rows": 7,
+        "frees": 410
       },
       "programs_no_current_catalog": {
         "rows": 1,
@@ -3458,7 +3458,7 @@
         "Allan Hancock College: SOC 101, on file as SOCI C1000"
       ],
       "found_on": "2026-12-07",
-      "recheck_on": "2026-12-29",
+      "recheck_on": "2026-12-26",
       "owner": "COBI (Courses)",
       "frees": {
         "n": 40,
@@ -3472,7 +3472,7 @@
       ],
       "pillar": "Collect",
       "from": "S776n night run, the 10:12Z firing of 2026-12-07 (docs/session_777_handoff.md)",
-      "recheck_note": "S878n, 2026-12-25 (the 09:12Z firing): the count fix is not built. New evidence, stronger than a title match: Diablo Valley's 2026-2027 course pages print the old code themselves (\"Formerly BIOSC-116 (26-27)\" on BIOL 116). kb/reference/elumen_renamed_course_pages.json (#5460) holds 20 such pairs. A live read at 09:42Z: the state's program course lists for Diablo Valley name all 20 old codes, none holds an SLO row under the old code, and each holds one under the new code. Sixteen are a subject change (BIOSC to BIOL), which the letter-for-letter title match of Dec 7 may or may not have caught: not compared with the 40. Next: the count credits an old code whose pair in that file holds SLOs, tested on these 20, then the title rule for colleges with no such line."
+      "recheck_note": "S878n, 2026-12-25 (the 09:12Z firing): the count fix is not built. New evidence, stronger than a title match: Diablo Valley's 2026-2027 course pages print the old code themselves (\"Formerly BIOSC-116 (26-27)\" on BIOL 116). kb/reference/elumen_renamed_course_pages.json (#5460) holds 20 such pairs. A live read at 09:42Z: the state's program course lists for Diablo Valley name all 20 old codes, none holds an SLO row under the old code, and each holds one under the new code. Sixteen are a subject change (BIOSC to BIOL), which the letter-for-letter title match of Dec 7 may or may not have caught: not compared with the 40. Next: the count credits an old code whose pair in that file holds SLOs, tested on these 20, then the title rule for colleges with no such line. S878n, 2026-12-25 (the 12:12Z firing): the count fix for a pair the college's own page prints is built and waits on COBIx (#5467). kb/course_key.py credits an Active-program course listed under an old code when kb/reference/elumen_renamed_course_pages.json pairs it with a new code that holds a row of that kind; the live counts and the harvest row's SQL both read it, and no key moves. A read-only live read at 12:18Z with the new SQL: 20 credited, all at Diablo Valley (885 of 987 Active-program courses with SLOs, 905 with the credit; statewide 63,987, 64,007 with it, of 88,735); none of the 20 new codes is on an Active program's list. Still open: the title rule for colleges whose pages print no Formerly line (the Dec 7 read's 40 courses at 15 colleges), not compared with these 20."
     },
     {
       "area": "courses",
@@ -5010,6 +5010,36 @@
       "pillar": "Collect",
       "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
       "recheck_note": "S847n, 2026-12-20 (the 08:12Z firing), live read of program_requirement_records at 08:15Z against the pins kb/_item1_round.py a_pins lists on main: 0 of San Jose City's 13 pinned programs hold a live record (06200, 08863, 10595, 10837, 10838, 11849, 14894, 15113, 18738, 18920, 22235, 22236, 22238). Unchanged since Dec 3. 18738 waits on the matcher change for a title that opens with its department (hunt-programs-sjcc-18738-only-refused-s796n); the other 12 pins were not read again tonight."
+    },
+    {
+      "area": "exhibits",
+      "id": "hunt-commons-clickthrough-nosubj-19-vs-32-s878n",
+      "key": "hunt-commons-clickthrough-nosubj-19-vs-32-s878n",
+      "kind": "count_fix",
+      "source": "Commons click-through run 51780027555 (11:46Z Dec 25), issue #5465; kb/exhibit_subject_out/worklist.json (written_at 2026-12-24T15:11:49Z); CER procedures runs 51611314955, 51365874462, 51093788856",
+      "reason": "The nightly Commons click-through failed on one link of six: the Commons card says 19 credentials have no Common SUBJ and the Exhibits List's No Common SUBJ filter says 32. The two sides were read a day apart. The Commons figure comes from kb/exhibit_subject_out/worklist.json, which the CER procedures run last wrote at 15:11Z on Dec 24; the List reads the live titles after the nightly fold of about 06:30Z Dec 25. The CER procedures workflow's 07:47Z cron started at 15:07Z, 15:13Z and 15:18Z on Dec 24, 23 and 22, so each night the click-through (11:46Z) compares a live figure with a worklist about 20 hours old. Whether the 13 are credentials the nightly fold of Dec 25 newly left without a subject was not read: outcome not recorded.",
+      "examples": [
+        "FAIL #commons > #exhibits/list/nosubj: the Commons says 19 and the List says 32",
+        "worklist.json: no_subject 19, written_at 2026-12-24T15:11:49Z",
+        "CER procedures 51611314955: schedule, created 2026-12-24T15:07:29Z for a 07:47Z cron"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "found_on": "2026-12-25",
+      "recheck_on": "2026-12-26",
+      "owner": "COBI",
+      "frees": {
+        "n": 13,
+        "what": "credentials (the difference between the two figures)"
+      },
+      "leaves_when": "the click-through after the next CER procedures run reads the same figure on both sides (close issue #5465), or the difference is explained and the workflow's order is changed so the worklist is written before the click-through reads it",
+      "college": "Statewide",
+      "from": "S878n night run, the 12:12Z firing of 2026-12-25 (docs/session_878_handoff.md)",
+      "pillar": "Collect"
     },
     {
       "area": "programs",
