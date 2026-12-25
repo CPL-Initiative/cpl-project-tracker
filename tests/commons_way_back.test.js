@@ -65,13 +65,19 @@ function withHunt() { const d = JSON.parse(JSON.stringify(FILES["kb/status/commo
 
 (async function () {
   // ── (9) the way back ──
-  for (const hash of ["#collect", "#collect/outlines-blocked", "#collect/catalogs_stuck", "#commons/details/decisions", "#commons/subjects", "#commons/subjects/held", "#commons/lists/subjects"]) {
+  /* College Collections is the Commons: its lists, and the Collect bar over them, are what a link goes back to. */
+  for (const hash of ["#collect", "#collect/outlines-blocked", "#collect/catalogs_stuck", "#commons/lists/subjects"]) {
+    const x = load(hash);
+    await x.M.boot(); await settle();
+    check("(9) ⭐ " + hash + " is College Collections itself, so it carries no way back", !x.d.getElementById("cpl-back-needs"));
+  }
+  for (const hash of ["#commons/details/decisions", "#commons/subjects", "#commons/subjects/held"]) {
     const x = load(hash);
     await x.M.boot(); await settle();
     const l = back(x, "commons");
     check("(9) ⭐ " + hash + " opened cold carries Back to CPL Commons", l && txt(l) === "Back to CPL Commons" && l.getAttribute("href") === "#commons" && x.d.querySelectorAll("#cpl-back-needs").length === 1,
       l ? txt(l) : "none");
-    if (hash === "#collect") {
+    if (hash === "#commons/details/decisions") {
       const pane = x.d.getElementById("tab-commons"), focusable = Array.from(pane.querySelectorAll("a[href], button, input, [tabindex='0']"));
       check("(9) it comes first in the pane's tab order, a word link 24px tall", focusable[0] === l && /\.cpl-back-needs a \{[^}]*min-height:24px[^}]*text-decoration:underline/.test(fs.readFileSync("commons_back.js", "utf8")));
     }
