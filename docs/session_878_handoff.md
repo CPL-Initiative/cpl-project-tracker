@@ -66,7 +66,8 @@ Asked of Sam: 115 to 119. The rest wait their turn, five at a time. Answers go i
      and the *Higher-priority job first?* line. **#5438 (ready) does the last:** *"if one box is expanded and all others are as a result, their
      details should be readable."* A row of cards opens and closes together, and a row with nothing open stays short. Next: his look at the live page.
    - **#5439, COBIx's weekly test timings workflow (Sam pasted it, Dec 24, 6:50 PM PT):** branch `ci/test-durations-weekly`, COBIx's patch unchanged.
-     High-risk: once `test` passes, mark ready and post the Ready line on its head. After the merge, check that it is an active workflow. COBIx's
+     COBIx: No blockers on `02bebea0` (02:54Z). Once `test` passes, mark ready. Optional
+     follow-up from COBIx: `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'` in its `env`, as `js-tests.yml` has. After the merge, check that it is an active workflow. COBIx's
      next suggestion, not asked for yet: split `csm_workspace.test.js`, which alone sets the slowest runner's time (422 s).
    - **Merged Dec 25: #5435 (02:47Z), #5437 (02:49Z), #5433 (02:49Z).** After a daily build, read back the courses of #5431 and #5435 (below).
    - **#5433 merged but its database step was undone** (run 51712243339: a trigger also writes `cobi_nav_log`, which the file did not declare), so the
