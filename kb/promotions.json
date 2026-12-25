@@ -1,5 +1,5 @@
 {
- "_about": "Split manifest: minted titles whose other members carry an official C-ID/CCN. Remnant stays minted (above); these promote in step 1b. A target that rested on a claim since held (kb/reference/cid_claim_holds.json) moves to the record's set_aside, with the reason.",
+ "_about": "Split manifest: minted titles whose other members carry an official C-ID/CCN. Remnant stays minted (above); these promote in step 1b. A target that rested on a claim since held (kb/reference/cid_claim_holds.json) moves to the record's set_aside, with the reason. So does a target that carried a group of same-titled courses its C-ID does not describe (kb/reference/cid_group_followers_read.json).",
  "count": 1986,
  "promotions": {
   "ADDS M1010": {
@@ -285,14 +285,20 @@
   },
   "AGAS M1139": {
    "minted_remnant_members": 5,
-   "official_targets": {
-    "C-ID:AG-AB 128": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:AG-AB 128",
+     "now": null,
      "members": 1,
      "colleges": [
       "Reedley College"
-     ]
+     ],
+     "why": "Reedley's entry names Agricultural Accounting; these are courses in raising swine.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "AGAS M1140": {
    "minted_remnant_members": 3,
@@ -1269,14 +1275,20 @@
   },
   "ARCH M1124": {
    "minted_remnant_members": 7,
-   "official_targets": {
-    "C-ID:ARTS 110": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:ARTS 110",
+     "now": null,
      "members": 1,
      "colleges": [
       "Rio Hondo College"
-     ]
+     ],
+     "why": "Fundamentals of Drawing is an art course; this is drawing for architecture and interior design, and all four colleges hold both.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "ARCH M1125": {
    "minted_remnant_members": 4,
@@ -1824,14 +1836,20 @@
   },
   "ARTS M10XK": {
    "minted_remnant_members": 1,
-   "official_targets": {
-    "C-ID:ARTH 140": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:ARTH 140",
+     "now": null,
      "members": 1,
      "colleges": [
       "Mt. San Jacinto College"
-     ]
+     ],
+     "why": "The approved course covers Africa, Oceania and Indigenous North America; this is a survey of the whole world.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "ARTS M10YA": {
    "minted_remnant_members": 1,
@@ -2157,15 +2175,21 @@
   },
   "ARTS M1198": {
    "minted_remnant_members": 8,
-   "official_targets": {
-    "C-ID:ARTS 210": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:ARTS 210",
+     "now": null,
      "members": 2,
      "colleges": [
       "Madera College",
       "Reedley College"
-     ]
+     ],
+     "why": "Introduction to Painting is the first painting course; this is another medium or a later level, and most of these colleges hold their own approved painting course.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "ARTS M11AU": {
    "minted_remnant_members": 1,
@@ -2473,14 +2497,20 @@
   },
   "ARTS M1308": {
    "minted_remnant_members": 2,
-   "official_targets": {
-    "C-ID:ARTS 250": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:ARTS 250",
+     "now": null,
      "members": 1,
      "colleges": [
       "Cuyamaca College"
-     ]
+     ],
+     "why": "Introduction to Digital Art teaches digital art tools; this is graphic design, and 10 of 16 colleges hold their own approved digital art course.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "ARTS M1349": {
    "minted_remnant_members": 6,
@@ -2545,14 +2575,20 @@
   },
   "ARTS M1357": {
    "minted_remnant_members": 19,
-   "official_targets": {
-    "C-ID:ARTS 205": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:ARTS 205",
+     "now": null,
      "members": 1,
      "colleges": [
       "Ohlone College"
-     ]
+     ],
+     "why": "Intermediate Drawing follows the first drawing course; this is a second course in drawing the figure, and 13 of 18 colleges hold their own approved Intermediate Drawing.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "ARTS M1360": {
    "minted_remnant_members": 2,
@@ -2785,36 +2821,54 @@
   },
   "ARTS M1421": {
    "minted_remnant_members": 22,
-   "official_targets": {
-    "C-ID:ARTS 210": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:ARTS 210",
+     "now": null,
      "members": 1,
      "colleges": [
       "Moorpark College"
-     ]
+     ],
+     "why": "Introduction to Painting is the first painting course; this is another medium or a later level, and most of these colleges hold their own approved painting course.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "ARTS M1427": {
    "minted_remnant_members": 8,
-   "official_targets": {
-    "C-ID:ARTS 210": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:ARTS 210",
+     "now": null,
      "members": 1,
      "colleges": [
       "De Anza College"
-     ]
+     ],
+     "why": "Introduction to Painting is the first painting course; this is another medium or a later level, and most of these colleges hold their own approved painting course.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "ARTS M1440": {
    "minted_remnant_members": 6,
-   "official_targets": {
-    "C-ID:ARTS 210": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:ARTS 210",
+     "now": null,
      "members": 1,
      "colleges": [
       "De Anza College"
-     ]
+     ],
+     "why": "Introduction to Painting is the first painting course; this is another medium or a later level, and most of these colleges hold their own approved painting course.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "ARTS M1463": {
    "minted_remnant_members": 7,
@@ -2871,14 +2925,20 @@
   },
   "ARTS M1481": {
    "minted_remnant_members": 7,
-   "official_targets": {
-    "C-ID:ARTS 210": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:ARTS 210",
+     "now": null,
      "members": 1,
      "colleges": [
       "Ventura College"
-     ]
+     ],
+     "why": "Introduction to Painting is the first painting course; this is another medium or a later level, and most of these colleges hold their own approved painting course.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "ARTS M1487": {
    "minted_remnant_members": 4,
@@ -2899,14 +2959,20 @@
   },
   "ARTS M1494": {
    "minted_remnant_members": 29,
-   "official_targets": {
-    "C-ID:ARTS 210": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:ARTS 210",
+     "now": null,
      "members": 1,
      "colleges": [
       "De Anza College"
-     ]
+     ],
+     "why": "Introduction to Painting is the first painting course; this is another medium or a later level, and most of these colleges hold their own approved painting course.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "ARTS M1502": {
    "minted_remnant_members": 3,
@@ -2932,14 +2998,20 @@
   },
   "ARTS M9011": {
    "minted_remnant_members": 5,
-   "official_targets": {
-    "C-ID:ARTH 120": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:ARTH 120",
+     "now": null,
      "members": 1,
      "colleges": [
       "Gavilan College"
-     ]
+     ],
+     "why": "Western Art from the Renaissance is a credit survey; these are noncredit art appreciation sessions.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "ARTS M9016": {
    "minted_remnant_members": 3,
@@ -3154,15 +3226,21 @@
   },
   "AVIA M1049": {
    "minted_remnant_members": 3,
-   "official_targets": {
-    "C-ID:GEOG 130": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:GEOG 130",
+     "now": null,
      "members": 2,
      "colleges": [
       "Columbia College",
       "Shasta College"
-     ]
+     ],
+     "why": "Introduction to Weather and Climate is an earth science course; these two are weather courses for pilots in aviation programs.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "BIOL M1021": {
    "minted_remnant_members": 5,
@@ -3337,14 +3415,20 @@
   },
   "BIOL M1037": {
    "minted_remnant_members": 7,
-   "official_targets": {
-    "C-ID:BIOL 135 S": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:BIOL 135 S",
+     "now": null,
      "members": 1,
      "colleges": [
       "Santa Barbara City College"
-     ]
+     ],
+     "why": "Santa Barbara's entry names its whole majors' sequence; the state approves this title as a single course at three colleges.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "BIOL M1045": {
    "minted_remnant_members": 3,
@@ -3845,14 +3929,20 @@
   },
   "BIOL M1130": {
    "minted_remnant_members": 10,
-   "official_targets": {
-    "C-ID:BIOL 135 S": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:BIOL 135 S",
+     "now": null,
      "members": 1,
      "colleges": [
       "Santa Barbara City College"
-     ]
+     ],
+     "why": "Santa Barbara's entry names its whole majors' sequence; the state approves this title as a single course at three colleges.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "BIOL M1133": {
    "minted_remnant_members": 10,
@@ -5962,15 +6052,21 @@
   },
   "CHEM M1007": {
    "minted_remnant_members": 5,
-   "official_targets": {
-    "C-ID:MATH 130": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:MATH 130",
+     "now": null,
      "members": 2,
      "colleges": [
       "Coalinga College",
       "Lemoore College"
-     ]
+     ],
+     "why": "The approved Quantitative Analysis is a business mathematics course at Coalinga and Lemoore; these five are chemistry.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "CHEM M1014": {
    "minted_remnant_members": 4,
@@ -6534,14 +6630,20 @@
   },
   "CHEM M1077": {
    "minted_remnant_members": 2,
-   "official_targets": {
-    "C-ID:CHEM 106 B": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:CHEM 106 B",
+     "now": null,
      "members": 1,
      "colleges": [
       "Columbia College"
-     ]
+     ],
+     "why": "Columbia's entry names Environmental Chemistry; this is the laboratory of a first chemistry course.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "CHEM M1079": {
    "minted_remnant_members": 55,
@@ -6909,14 +7011,20 @@
   },
   "COMM M1029": {
    "minted_remnant_members": 3,
-   "official_targets": {
-    "C-ID:COMM 180": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:COMM 180",
+     "now": null,
      "members": 1,
      "colleges": [
       "American River College"
-     ]
+     ],
+     "why": "Communication Studies is a survey of theory; this is practice in speaking, or English as a second language.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "COMM M1033": {
    "minted_remnant_members": 3,
@@ -7265,14 +7373,20 @@
   },
   "COMM M1059": {
    "minted_remnant_members": 9,
-   "official_targets": {
-    "C-ID:JOUR 100": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:JOUR 100",
+     "now": null,
      "members": 1,
      "colleges": [
       "Los Angeles City College"
-     ]
+     ],
+     "why": "Mass Communications surveys the media industries; this is a course on new media, or on media around the world.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "COMM M1061": {
    "minted_remnant_members": 2,
@@ -7573,14 +7687,20 @@
   },
   "COMM M10ES": {
    "minted_remnant_members": 1,
-   "official_targets": {
-    "C-ID:COMM 160 B": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:COMM 160 B",
+     "now": null,
      "members": 1,
      "colleges": [
       "Los Medanos College"
-     ]
+     ],
+     "why": "Forensics is competitive speech and debate; this is speaking in the community.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "COMM M10FD": {
    "minted_remnant_members": 1,
@@ -7651,14 +7771,20 @@
   },
   "COMP M1017": {
    "minted_remnant_members": 6,
-   "official_targets": {
-    "C-ID:COMP 122": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:COMP 122",
+     "now": null,
      "members": 1,
      "colleges": [
       "Los Angeles Mission College"
-     ]
+     ],
+     "why": "The approved course is the first programming course; this is advanced programming, and four of five colleges hold both.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "COMP M1019": {
    "minted_remnant_members": 2,
@@ -7823,14 +7949,20 @@
   },
   "COMP M1055": {
    "minted_remnant_members": 2,
-   "official_targets": {
-    "C-ID:COMP 142": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:COMP 142",
+     "now": null,
      "members": 1,
      "colleges": [
       "Evergreen Valley College"
-     ]
+     ],
+     "why": "Computer Architecture works at the assembly language level; this is an overview of computers and office software.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "COMP M1059": {
    "minted_remnant_members": 4,
@@ -9516,14 +9648,20 @@
   },
   "DANC M1340": {
    "minted_remnant_members": 2,
-   "official_targets": {
-    "C-ID:THTR 191": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:THTR 191",
+     "now": null,
      "members": 1,
      "colleges": [
       "Santa Ana College"
-     ]
+     ],
+     "why": "Rehearsal and Performance is theater production; this is a dance ensemble.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "DENT M1031": {
    "minted_remnant_members": 2,
@@ -9895,14 +10033,20 @@
   },
   "EDUC M1004": {
    "minted_remnant_members": 4,
-   "official_targets": {
-    "C-ID:EDUC 200": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:EDUC 200",
+     "now": null,
      "members": 1,
      "colleges": [
       "Los Angeles Valley College"
-     ]
+     ],
+     "why": "The approved course is an introduction to classroom teaching with fieldwork; this is a course on education in society.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "EDUC M1012": {
    "minted_remnant_members": 4,
@@ -10349,25 +10493,37 @@
   },
   "ENGL M1039": {
    "minted_remnant_members": 7,
-   "official_targets": {
-    "C-ID:ENGL 100": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:ENGL 100",
+     "now": null,
      "members": 1,
      "colleges": [
       "American River College"
-     ]
+     ],
+     "why": "College Composition is the first composition course; two of these are advanced writing courses for English learners and one is for English majors, and four of five colleges hold both.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "ENGL M1062": {
    "minted_remnant_members": 3,
-   "official_targets": {
-    "C-ID:ENGL 120": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:ENGL 120",
+     "now": null,
      "members": 1,
      "colleges": [
       "Santa Monica College"
-     ]
+     ],
+     "why": "Introduction to Literature surveys the major genres; this is the literature of one people.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "ENGL M1068": {
    "minted_remnant_members": 2,
@@ -10476,14 +10632,20 @@
   },
   "ENGL M1081": {
    "minted_remnant_members": 10,
-   "official_targets": {
-    "C-ID:ENGL 120": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:ENGL 120",
+     "now": null,
      "members": 1,
      "colleges": [
       "Santa Monica College"
-     ]
+     ],
+     "why": "Introduction to Literature surveys the major genres; this is the literature of one people.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "ENGL M1090": {
    "minted_remnant_members": 2,
@@ -11346,14 +11508,20 @@
   },
   "ENGL M1217": {
    "minted_remnant_members": 8,
-   "official_targets": {
-    "C-ID:THTR 114": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:THTR 114",
+     "now": null,
      "members": 1,
      "colleges": [
       "Santa Rosa Junior College"
-     ]
+     ],
+     "why": "Script Analysis reads plays for production; this is a literature course.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "ENGL M1229": {
    "minted_remnant_members": 10,
@@ -11821,15 +11989,21 @@
   },
   "ENGR M1053": {
    "minted_remnant_members": 4,
-   "official_targets": {
-    "C-ID:ENGR 140 B": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:ENGR 140 B",
+     "now": null,
      "members": 2,
      "colleges": [
       "Reedley College",
       "Ventura College"
-     ]
+     ],
+     "why": "The approved course is the lecture; this is the separate laboratory, which the state approves as ENGR 140 L at five colleges.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "ENGR M1054": {
    "minted_remnant_members": 9,
@@ -12265,14 +12439,20 @@
   },
   "ESOL M1236": {
    "minted_remnant_members": 2,
-   "official_targets": {
-    "C-ID:COMM 180": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:COMM 180",
+     "now": null,
      "members": 1,
      "colleges": [
       "Southwestern College"
-     ]
+     ],
+     "why": "Communication Studies is a survey of theory; this is practice in speaking, or English as a second language.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "ETHN M1012": {
    "minted_remnant_members": 10,
@@ -12309,14 +12489,20 @@
   },
   "ETHN M1020": {
    "minted_remnant_members": 8,
-   "official_targets": {
-    "C-ID:SJS 120": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:SJS 120",
+     "now": null,
      "members": 1,
      "colleges": [
       "Ventura College"
-     ]
+     ],
+     "why": "Women's Studies is a general introduction; this is the history and sociology of Chicanas.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "ETHS M1070": {
    "minted_remnant_members": 7,
@@ -13027,25 +13213,37 @@
   },
   "FTVE M1066": {
    "minted_remnant_members": 5,
-   "official_targets": {
-    "C-ID:FTVE 105": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:FTVE 105",
+     "now": null,
      "members": 1,
      "colleges": [
       "Los Angeles City College"
-     ]
+     ],
+     "why": "Media Aesthetics is the first course in reading film and television; this is a course in film history or in genres.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "FTVE M1075": {
    "minted_remnant_members": 3,
-   "official_targets": {
-    "C-ID:FTVE 105": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:FTVE 105",
+     "now": null,
      "members": 1,
      "colleges": [
       "Los Angeles City College"
-     ]
+     ],
+     "why": "Media Aesthetics is the first course in reading film and television; this is a course in film history or in genres.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "FTVE M1082": {
    "minted_remnant_members": 2,
@@ -13072,14 +13270,20 @@
   },
   "FTVE M1092": {
    "minted_remnant_members": 8,
-   "official_targets": {
-    "C-ID:FTVE 105": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:FTVE 105",
+     "now": null,
      "members": 1,
      "colleges": [
       "Los Angeles City College"
-     ]
+     ],
+     "why": "Media Aesthetics is the first course in reading film and television; this is a course in film history or in genres.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "FTVE M10DC": {
    "minted_remnant_members": 1,
@@ -13245,14 +13449,20 @@
   },
   "GEOG M1028": {
    "minted_remnant_members": 11,
-   "official_targets": {
-    "C-ID:GEOG 130": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:GEOG 130",
+     "now": null,
      "members": 1,
      "colleges": [
       "Laney College"
-     ]
+     ],
+     "why": "Weather and Climate is a lecture on the atmosphere; this is a course on the science of climate change, or the separate laboratory.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "GEOG M1029": {
    "minted_remnant_members": 21,
@@ -13382,14 +13592,20 @@
   },
   "GEOG M1047": {
    "minted_remnant_members": 7,
-   "official_targets": {
-    "C-ID:GLST 102": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:GLST 102",
+     "now": null,
      "members": 1,
      "colleges": [
       "Modesto Junior College"
-     ]
+     ],
+     "why": "Global Issues covers transnational issues and governance; this is a different course.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "GEOG M1054": {
    "minted_remnant_members": 4,
@@ -13881,14 +14097,20 @@
   },
   "GEOG M10FX": {
    "minted_remnant_members": 1,
-   "official_targets": {
-    "C-ID:GEOG 115": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:GEOG 115",
+     "now": null,
      "members": 1,
      "colleges": [
       "College of Alameda"
-     ]
+     ],
+     "why": "The approved course joins the lecture and the laboratory; this is the laboratory alone.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "GEOG M10GB": {
    "minted_remnant_members": 1,
@@ -14517,25 +14739,37 @@
   },
   "GFCD M1306": {
    "minted_remnant_members": 17,
-   "official_targets": {
-    "C-ID:ARTS 250": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:ARTS 250",
+     "now": null,
      "members": 1,
      "colleges": [
       "Chaffey College"
-     ]
+     ],
+     "why": "Introduction to Digital Art teaches digital art tools; this is graphic design, and 10 of 16 colleges hold their own approved digital art course.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "GLOB M1001": {
    "minted_remnant_members": 2,
-   "official_targets": {
-    "C-ID:JOUR 100": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:JOUR 100",
+     "now": null,
      "members": 1,
      "colleges": [
       "Cypress College"
-     ]
+     ],
+     "why": "Mass Communications surveys the media industries; this is a course on new media, or on media around the world.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "HEIT M1013": {
    "minted_remnant_members": 11,
@@ -14830,25 +15064,37 @@
   },
   "HIST M1041": {
    "minted_remnant_members": 7,
-   "official_targets": {
-    "C-ID:HIST 130": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:HIST 130",
+     "now": null,
      "members": 1,
      "colleges": [
       "San Joaquin Delta College"
-     ]
+     ],
+     "why": "The approved course is the general history of the United States; this is African American history, and five of six colleges hold both.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "HIST M1043": {
    "minted_remnant_members": 3,
-   "official_targets": {
-    "C-ID:HIST 140": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:HIST 140",
+     "now": null,
      "members": 1,
      "colleges": [
       "San Joaquin Delta College"
-     ]
+     ],
+     "why": "The approved course is the general history of the United States; this is African American history.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "HIST M1044": {
    "minted_remnant_members": 15,
@@ -14966,14 +15212,20 @@
   },
   "HIST M1066": {
    "minted_remnant_members": 9,
-   "official_targets": {
-    "C-ID:HIST 140": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:HIST 140",
+     "now": null,
      "members": 1,
      "colleges": [
       "Cypress College"
-     ]
+     ],
+     "why": "The approved course is the general history of the United States; this is African American history.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "HIST M10AB": {
    "minted_remnant_members": 1,
@@ -16225,14 +16477,20 @@
   },
   "HUMA M1085": {
    "minted_remnant_members": 3,
-   "official_targets": {
-    "C-ID:PHIL 100": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:PHIL 100",
+     "now": null,
      "members": 1,
      "colleges": [
       "Moreno Valley College"
-     ]
+     ],
+     "why": "Moreno Valley's entry names Introduction to Philosophy; these are courses in world religions.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "HUMA M10CX": {
    "minted_remnant_members": 1,
@@ -16295,25 +16553,37 @@
   },
   "HUSV M1006": {
    "minted_remnant_members": 3,
-   "official_targets": {
-    "C-ID:COMM 140": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:COMM 140",
+     "now": null,
      "members": 1,
      "colleges": [
       "Santa Ana College"
-     ]
+     ],
+     "why": "Small Group Communication is a communication course; this is a counseling course on leading groups.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "IDST M1028": {
    "minted_remnant_members": 2,
-   "official_targets": {
-    "C-ID:BUS 140": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:BUS 140",
+     "now": null,
      "members": 1,
      "colleges": [
       "Ventura College"
-     ]
+     ],
+     "why": "Business Information Systems covers information systems in business; this is problem solving for engineers, or office software.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "IDST M90LB": {
    "minted_remnant_members": 1,
@@ -16328,14 +16598,20 @@
   },
   "IDST M9131": {
    "minted_remnant_members": 2,
-   "official_targets": {
-    "C-ID:BIOL 130 S": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:BIOL 130 S",
+     "now": null,
      "members": 2,
      "colleges": [
       "Cuesta College"
-     ]
+     ],
+     "why": "Cuesta's entry names the majors' sequence; these are adult high school biology courses.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "INDT M1020": {
    "minted_remnant_members": 5,
@@ -17104,14 +17380,20 @@
   },
   "ITIS M1264": {
    "minted_remnant_members": 4,
-   "official_targets": {
-    "C-ID:BUS 140": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:BUS 140",
+     "now": null,
      "members": 1,
      "colleges": [
       "West Valley College"
-     ]
+     ],
+     "why": "Business Information Systems covers information systems in business; this is problem solving for engineers, or office software.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "ITIS M1280": {
    "minted_remnant_members": 4,
@@ -17379,14 +17661,20 @@
   },
   "ITIS M1365": {
    "minted_remnant_members": 4,
-   "official_targets": {
-    "C-ID:ITIS 110": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:ITIS 110",
+     "now": null,
      "members": 1,
      "colleges": [
       "Ventura College"
-     ]
+     ],
+     "why": "The approved course prepares for entry-level technician work; this is the shorter IT Fundamentals certificate, and three of four colleges hold both.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "ITIS M1366": {
    "minted_remnant_members": 2,
@@ -17794,14 +18082,20 @@
   },
   "JOUR M1053": {
    "minted_remnant_members": 3,
-   "official_targets": {
-    "C-ID:JOUR 210": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:JOUR 210",
+     "now": null,
      "members": 1,
      "colleges": [
       "Orange Coast College"
-     ]
+     ],
+     "why": "Intermediate Reporting covers public affairs beats; this is feature writing for magazines.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "JOUR M1067": {
    "minted_remnant_members": 2,
@@ -19515,14 +19809,20 @@
   },
   "MATH M11EG": {
    "minted_remnant_members": 1,
-   "official_targets": {
-    "C-ID:MATH 160": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:MATH 160",
+     "now": null,
      "members": 1,
      "colleges": [
       "Solano Community College"
-     ]
+     ],
+     "why": "Discrete Math is a course for computer science; this is mathematics for liberal arts students.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "MATH M11GK": {
    "minted_remnant_members": 1,
@@ -20092,14 +20392,20 @@
   },
   "MCOM M1001": {
    "minted_remnant_members": 2,
-   "official_targets": {
-    "C-ID:FTVE 125": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:FTVE 125",
+     "now": null,
      "members": 1,
      "colleges": [
       "Cerritos College"
-     ]
+     ],
+     "why": "Radio and Podcasting Production is a studio course; this is a survey of broadcasting.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "MCOM M10AT": {
    "minted_remnant_members": 1,
@@ -20540,25 +20846,37 @@
   },
   "MUSI M1082": {
    "minted_remnant_members": 2,
-   "official_targets": {
-    "C-ID:CMUS 100 X": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:CMUS 100 X",
+     "now": null,
      "members": 1,
      "colleges": [
       "Los Angeles Harbor College"
-     ]
+     ],
+     "why": "Introduction to Music Technology is the first course; this is the second or third level of a workshop.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "MUSI M1083": {
    "minted_remnant_members": 2,
-   "official_targets": {
-    "C-ID:CMUS 100 X": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:CMUS 100 X",
+     "now": null,
      "members": 1,
      "colleges": [
       "Los Angeles Harbor College"
-     ]
+     ],
+     "why": "Introduction to Music Technology is the first course; this is the second or third level of a workshop.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "MUSI M1084": {
    "minted_remnant_members": 4,
@@ -20772,14 +21090,20 @@
   },
   "MUSI M10JZ": {
    "minted_remnant_members": 1,
-   "official_targets": {
-    "C-ID:MUS 180": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:MUS 180",
+     "now": null,
      "members": 1,
      "colleges": [
       "Santa Barbara City College"
-     ]
+     ],
+     "why": "Major Ensemble is rehearsal and performance in a large ensemble; this is a class in improvisation, or a workshop for older adults.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "MUSI M10KV": {
    "minted_remnant_members": 1,
@@ -21261,14 +21585,20 @@
   },
   "MUSI M1138": {
    "minted_remnant_members": 5,
-   "official_targets": {
-    "C-ID:MUS 180": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:MUS 180",
+     "now": null,
      "members": 1,
      "colleges": [
       "Santa Barbara City College"
-     ]
+     ],
+     "why": "Major Ensemble is rehearsal and performance in a large ensemble; this is a class in improvisation, or a workshop for older adults.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "MUSI M1143": {
    "minted_remnant_members": 7,
@@ -22593,47 +22923,71 @@
   },
   "MUSI M1344": {
    "minted_remnant_members": 22,
-   "official_targets": {
-    "C-ID:MUS 160": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:MUS 160",
+     "now": null,
      "members": 1,
      "colleges": [
       "Imperial Valley College"
-     ]
+     ],
+     "why": "Applied Music is private instruction toward a juried performance; these are group classes.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "MUSI M1347": {
    "minted_remnant_members": 15,
-   "official_targets": {
-    "C-ID:MUS 160": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:MUS 160",
+     "now": null,
      "members": 1,
      "colleges": [
       "Imperial Valley College"
-     ]
+     ],
+     "why": "Applied Music is private instruction toward a juried performance; these are group classes.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "MUSI M1350": {
    "minted_remnant_members": 11,
-   "official_targets": {
-    "C-ID:MUS 160": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:MUS 160",
+     "now": null,
      "members": 1,
      "colleges": [
       "Imperial Valley College"
-     ]
+     ],
+     "why": "Applied Music is private instruction toward a juried performance; these are group classes.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "MUSI M1353": {
    "minted_remnant_members": 11,
-   "official_targets": {
-    "C-ID:MUS 160": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:MUS 160",
+     "now": null,
      "members": 1,
      "colleges": [
       "Imperial Valley College"
-     ]
+     ],
+     "why": "Applied Music is private instruction toward a juried performance; these are group classes.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "MUSI M1355": {
    "minted_remnant_members": 4,
@@ -22903,15 +23257,21 @@
   },
   "MUSI M1406": {
    "minted_remnant_members": 12,
-   "official_targets": {
-    "C-ID:MUS 160": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:MUS 160",
+     "now": null,
      "members": 2,
      "colleges": [
       "Imperial Valley College",
       "Laney College"
-     ]
+     ],
+     "why": "Applied Music is private instruction toward a juried performance; these are group classes.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "MUSI M1423": {
    "minted_remnant_members": 6,
@@ -22936,14 +23296,20 @@
   },
   "MUSI M1428": {
    "minted_remnant_members": 2,
-   "official_targets": {
-    "C-ID:CMUS 100 X": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:CMUS 100 X",
+     "now": null,
      "members": 1,
      "colleges": [
       "Los Angeles Harbor College"
-     ]
+     ],
+     "why": "Introduction to Music Technology is the first course; this is the second or third level of a workshop.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "MUSI M1429": {
    "minted_remnant_members": 18,
@@ -23067,15 +23433,21 @@
   },
   "MUSI M1438": {
    "minted_remnant_members": 12,
-   "official_targets": {
-    "C-ID:MUS 160": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:MUS 160",
+     "now": null,
      "members": 2,
      "colleges": [
       "Imperial Valley College",
       "Laney College"
-     ]
+     ],
+     "why": "Applied Music is private instruction toward a juried performance; these are group classes.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "MUSI M1448": {
    "minted_remnant_members": 5,
@@ -23094,14 +23466,20 @@
   },
   "MUSI M1452": {
    "minted_remnant_members": 2,
-   "official_targets": {
-    "C-ID:CMUS 100 X": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:CMUS 100 X",
+     "now": null,
      "members": 1,
      "colleges": [
       "Los Angeles Harbor College"
-     ]
+     ],
+     "why": "Introduction to Music Technology is the first course; this is the second or third level of a workshop.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "MUSI M1453": {
    "minted_remnant_members": 14,
@@ -23226,15 +23604,21 @@
   },
   "MUSI M1458": {
    "minted_remnant_members": 10,
-   "official_targets": {
-    "C-ID:MUS 160": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:MUS 160",
+     "now": null,
      "members": 2,
      "colleges": [
       "Imperial Valley College",
       "Laney College"
-     ]
+     ],
+     "why": "Applied Music is private instruction toward a juried performance; these are group classes.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "MUSI M1465": {
    "minted_remnant_members": 11,
@@ -23293,8 +23677,11 @@
   },
   "MUSI M1482": {
    "minted_remnant_members": 11,
-   "official_targets": {
-    "C-ID:MUS 100": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:MUS 100",
+     "now": null,
      "members": 7,
      "colleges": [
       "American River College",
@@ -23304,9 +23691,12 @@
       "Cosumnes River College",
       "Solano Community College",
       "Southwestern College"
-     ]
+     ],
+     "why": "Music Appreciation is a listening survey; these three teach the fundamentals of music theory, notation and performance.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "MUSI M1485": {
    "minted_remnant_members": 29,
@@ -23467,15 +23857,21 @@
   },
   "MUSI M1502": {
    "minted_remnant_members": 8,
-   "official_targets": {
-    "C-ID:MUS 160": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:MUS 160",
+     "now": null,
      "members": 2,
      "colleges": [
       "Imperial Valley College",
       "Laney College"
-     ]
+     ],
+     "why": "Applied Music is private instruction toward a juried performance; these are group classes.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "MUSI M1503": {
    "minted_remnant_members": 4,
@@ -23501,14 +23897,20 @@
   },
   "MUSI M1530": {
    "minted_remnant_members": 2,
-   "official_targets": {
-    "C-ID:MUS 180": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:MUS 180",
+     "now": null,
      "members": 2,
      "colleges": [
       "Pasadena City College"
-     ]
+     ],
+     "why": "Major Ensemble is rehearsal and performance in a large ensemble; this is a class in improvisation, or a workshop for older adults.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "MUSI M1531": {
    "minted_remnant_members": 10,
@@ -23763,25 +24165,37 @@
   },
   "PARA M1045": {
    "minted_remnant_members": 14,
-   "official_targets": {
-    "C-ID:LPPS 110": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:LPPS 110",
+     "now": null,
      "members": 1,
      "colleges": [
       "Cerro Coso Community College"
-     ]
+     ],
+     "why": "Law and Society covers the legal system; this course is about the work of a paralegal.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "PHIL M1005": {
    "minted_remnant_members": 4,
-   "official_targets": {
-    "C-ID:PHIL 110": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:PHIL 110",
+     "now": null,
      "members": 1,
      "colleges": [
       "Modesto Junior College"
-     ]
+     ],
+     "why": "Introduction to Logic requires formal, symbolic logic; this is critical thinking and argument in prose.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "PHIL M1006": {
    "minted_remnant_members": 3,
@@ -23841,25 +24255,37 @@
   },
   "PHIL M1038": {
    "minted_remnant_members": 7,
-   "official_targets": {
-    "C-ID:PHIL 120": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:PHIL 120",
+     "now": null,
      "members": 1,
      "colleges": [
       "Santa Rosa Junior College"
-     ]
+     ],
+     "why": "Introduction to Ethics teaches ethical theories; this course argues current moral issues, and five of seven colleges hold both.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "PHIL M1044": {
    "minted_remnant_members": 8,
-   "official_targets": {
-    "C-ID:PHIL 110": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:PHIL 110",
+     "now": null,
      "members": 1,
      "colleges": [
       "Sierra College"
-     ]
+     ],
+     "why": "Introduction to Logic requires formal, symbolic logic; this is critical thinking and argument in prose.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "PHIL M1045": {
    "minted_remnant_members": 3,
@@ -24595,14 +25021,20 @@
   },
   "PHIL M1108": {
    "minted_remnant_members": 15,
-   "official_targets": {
-    "C-ID:POLS 120": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:POLS 120",
+     "now": null,
      "members": 1,
      "colleges": [
       "Fresno City College"
-     ]
+     ],
+     "why": "Political Theory is a political science course; this is a philosophy course, and 10 of 15 colleges hold their own approved Political Theory.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "PHOT M1031": {
    "minted_remnant_members": 2,
@@ -25118,14 +25550,20 @@
   },
   "PHYS M1029": {
    "minted_remnant_members": 4,
-   "official_targets": {
-    "C-ID:PHYS 140": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:PHYS 140",
+     "now": null,
      "members": 1,
      "colleges": [
       "Fullerton College"
-     ]
+     ],
+     "why": "The Survey of Chemistry and Physics joins both sciences; this is a first physics course for science majors.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "PHYS M1030": {
    "minted_remnant_members": 5,
@@ -27950,14 +28388,20 @@
   },
   "SOCI M1061": {
    "minted_remnant_members": 2,
-   "official_targets": {
-    "C-ID:SOCI 150": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:SOCI 150",
+     "now": null,
      "members": 1,
      "colleges": [
       "Fullerton College"
-     ]
+     ],
+     "why": "Race and Ethnicity is one part of social inequality; these courses are about inequality as a whole.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "SOCI M1062": {
    "minted_remnant_members": 5,
@@ -28476,14 +28920,20 @@
   },
   "SOCS M1033": {
    "minted_remnant_members": 3,
-   "official_targets": {
-    "C-ID:GEOG 130": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:GEOG 130",
+     "now": null,
      "members": 1,
      "colleges": [
       "Cabrillo College"
-     ]
+     ],
+     "why": "Weather and Climate is a lecture on the atmosphere; this is a course on the science of climate change, or the separate laboratory.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "SOCS M1044": {
    "minted_remnant_members": 8,
@@ -28667,14 +29117,20 @@
   },
   "SOCS M9003": {
    "minted_remnant_members": 2,
-   "official_targets": {
-    "C-ID:GLST 102": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:GLST 102",
+     "now": null,
      "members": 1,
      "colleges": [
       "Cerritos College"
-     ]
+     ],
+     "why": "Global Issues covers transnational issues and governance; this is a different course.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "SPAN M1001": {
    "minted_remnant_members": 6,
@@ -30177,14 +30633,20 @@
   },
   "THTR M1185": {
    "minted_remnant_members": 5,
-   "official_targets": {
-    "C-ID:THTR 113": {
+   "official_targets": {},
+   "set_aside": [
+    {
+     "target": "C-ID:THTR 113",
+     "now": null,
      "members": 1,
      "colleges": [
       "Grossmont College"
-     ]
+     ],
+     "why": "Theatre History 1 runs from the origins of theater to the 17th century; this is the history of the American musical.",
+     "by": "Sky 877",
+     "on": "2026-12-25"
     }
-   }
+   ]
   },
   "THTR M1186": {
    "minted_remnant_members": 6,

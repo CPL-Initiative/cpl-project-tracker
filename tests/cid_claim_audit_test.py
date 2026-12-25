@@ -130,6 +130,65 @@ CHECKS += [
     ("no group follows a held claim" + (": set its evidence aside in kb/promotions.json " + str(FOLLOWING) if FOLLOWING else ""),
      not FOLLOWING),
 ]
+# A group whose own content, or whose colleges' other courses, say it does not belong (Sky 877, 2026-12-25). Ventura's entry
+# carried 20 colleges' Guitar I under MUS 160 Applied Music, which is private instruction.
+import _audit_group_followers as G  # noqa: E402
+
+LESSONS = "Private weekly instruction with an artist teacher leading to a juried performance before the faculty"
+TOPICS = {"MUS 160": ("Applied Music", LESSONS), "MUS 101": ("Guitar", "Group class in chords, strumming, tablature and frets"),
+          "MUS 102": ("Voice", "Group class in breathing, vowels, diction and singing"), "MUS 103": ("Piano", "Group class in keyboard, scales and pedals"),
+          "MUS 104": ("Drums", "Group class in sticks, rudiments and grooves")}
+APPROVED_ROWS = [(c, "College %d" % i, G.tokens(t, d + " section %s" % w)) for c, (t, d) in TOPICS.items()
+                 for i, w in enumerate(("red", "blue", "green", "gold", "white", "black"))]
+MODEL, NAMES = G.Content(APPROVED_ROWS), ["College %d" % i for i in range(9)]
+
+
+def scored(title, text, cid="MUS 160"):
+    """The one row of a group of `title` courses at three colleges under `cid`."""
+    xs = [{"cn": "F%d" % c, "c": c, "t": title} for c in (6, 7, 8)]
+    return G.score({("MUSI M1", cid): xs}, MODEL, {x["cn"]: text for x in xs}, {}, NAMES, {cid: "Applied Music"})[0]
+
+
+GUITAR = scored("Guitar", TOPICS["MUS 101"][1])
+GROUPED = G.follower_groups({"MUS 160": [{"cn": c, "c": 0, "t": "Guitar"} for c in ("OWN", "CCN", "APP", "RIDES")], "MUSI M2": [{"cn": "HOME"}]},
+                            {"OWN": ("MUS 160", "", "MUSI M1"), "CCN": ("", "MUS C1", "MUSI M1"), "APP": ("", "", "MUSI M1"),
+                             "RIDES": ("", "", "MUSI M1"), "HOME": ("", "", "MUSI M2")}, {("APP", "MUS 160")})
+with open(G.READ, encoding="utf-8") as f:
+    READ = json.load(f)["rows"]
+with open(os.path.join(A.ROOT, "kb", "promotions.json"), encoding="utf-8") as f:
+    PROMOTED = json.load(f)["promotions"]
+
+
+def own_flag(have, usual=0.1):
+    return G.signals({"rank_by_content": 1, "closer_than_pct_of_approved": 40.0, "colleges": 3,
+                      "colleges_with_their_own_approved_course": have, "usual_share_with_their_own": usual})
+
+
+def holds_target(r):
+    return "C-ID:" + r["cid"] in (PROMOTED.get(r["mid"], {}).get("official_targets") or {})
+
+
+ASIDE = [r for r in READ if r["decision"] == "set aside"]
+BACK = [r["mid"] for r in ASIDE if holds_target(r)]
+CHECKS += [
+    ("a group class is far from private lessons, and is flagged on its content",
+     GUITAR["signals"] == ["content"] and GUITAR["nearest"][0] == "MUS 101"),
+    ("a group that reads like the C-ID is not", scored("Applied Music", LESSONS)["signals"] == []),
+    ("most of its colleges holding their own approved course there flags a group; one college does not",
+     own_flag(2) == ["own course"] and own_flag(1) == [] and own_flag(2, usual=0.4) == []
+     and G.own_courses({"A", "B", "C"}, "Watercolor I", {"A": {"painting"}, "B": {"painting", "watercolor"}, "C": {"watercolor"}})[0] == 2),
+    ("a C-ID with no approved course is listed as nothing to compare", scored("Guitar", LESSONS, cid="MUS 900")["signals"] == ["no course"]),
+    ("a course with its own claim, C-ID or CCN, or its own approval follows nobody",
+     {k: [x["cn"] for x in v] for k, v in GROUPED.items()} == {("MUSI M1", "MUS 160"): ["RIDES"]}),
+    ("a level is not a different course", G.bare("Oil Painting II") == G.bare("Oil Painting I") != G.bare("Watercolor I")),
+    ("every group read has a decision and a reason",
+     bool(READ) and all(r["decision"] in ("set aside", "left") and r["why"] and r["by"] and r["on"] for r in READ)),
+    ("a group set aside does not go back under its C-ID" + (": " + str(BACK) if BACK else ""),
+     not BACK and all(any(x["target"] == "C-ID:" + r["cid"] and x["why"] == r["why"] for x in PROMOTED[r["mid"]]["set_aside"])
+                      for r in ASIDE if r["mid"] in PROMOTED)),
+    ("the four guitar courses Ventura's credit by exam names are common courses of their own",
+     {"MUSI M1344", "MUSI M1347", "MUSI M1350", "MUSI M1353"} <= {r["mid"] for r in ASIDE if r["cid"] == "MUS 160"}),
+]
 for name, ok in CHECKS:
     print(("PASS  " if ok else "FAIL  ") + name)
 failed = [n for n, ok in CHECKS if not ok]

@@ -55,11 +55,15 @@ themselves are the [Common CR Reference](common-cr-reference.md)'s. SQL of recor
 - **Candidates come from the whole catalog.** Limiting them by TOP code would make TOP a gatekeeper.
 - **A correction must reach every copy.** The `HIST 150` hold reached the dashboard in November, then the statewide table, and the course
   list only in December. List the readers of the source before calling a hold done.
+- **One college's C-ID entry carries every course of the same title** (Sam's single-college rule, which stands). It is right for most titles.
+  4,471 courses in 1,174 groups sat somewhere on that basis alone on 2026-12-25; 184 were read (the script flags 169), and 77 (474 courses) did not match:
+  *Guitar I* under private lessons, chemistry under *Finite Mathematics*. `python3 kb/_audit_group_followers.py` lists any that nobody has read,
+  and `kb/reference/cid_group_followers_read.json` holds each decision and its reason. Run it after a re-mint.
 
 ## Next
 
 1. **After #5423 merges, read both held courses back** from `chatbox_college_courses` with no C-ID.
-2. **Ten claims wait in `kb/cid_claim_audit.json`,** none held (*Introduction to Addiction Counseling* under `AJ 110`). Hold the ones whose
-   content plainly belongs elsewhere, by the rule above.
+2. **After the next daily build, read back** the held courses (`kb/reference/cid_claim_holds.json`; none waits unread) and the groups that came
+   back: MUSI M1344 *Guitar I* with its 20 colleges, ENGL M1189 *Creative Writing II*, HIST M1041 *African American History to 1877*.
 3. **Team testing through Sierra Training;** turn the feedback into instructions.
 4. **Add course SLOs, SOC and CIP to the content check.** Course SLOs are now loaded; the check does not read them yet.
