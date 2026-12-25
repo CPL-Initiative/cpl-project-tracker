@@ -17480,11 +17480,13 @@
      "status": "internal",
      "tags": [
       "reference",
-      "roadmap-lane"
+      "roadmap-lane",
+      "student-detail",
+      "privacy"
      ],
      "title": "Disposition grain / student detail \u2014 lane state",
      "type": null,
-     "updated": "2026-09-30"
+     "updated": "2026-12-25"
     },
     {
      "created": "2026-08-28",
@@ -18533,8 +18535,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 825,
+   "count": 826,
    "docs": [
+    {
+     "created": "2026-12-25",
+     "governs": [],
+     "n": 877,
+     "path": "docs/session_877_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 877 handoff (short notes by Sky 876)",
+     "type": null,
+     "updated": "2026-12-25"
+    },
     {
      "created": "2026-12-24",
      "governs": [],
@@ -31767,5 +31783,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1773
+ "total": 1774
 }
