@@ -278,6 +278,8 @@ function mount(opt) {
   const LK = J.rounds.foldlook, li = LK.items(FOLDS, null), at4 = (m) => li.filter((x) => x.key === m)[0];
   check("(L) ⭐ a later part stays though its description reads close, and a first part folds", at4("BIOL M1001").reads.map((r) => r.ruling + r.conf).join() === "keep83,fold17" && at4("BIOL M1002").reads[0].ruling === "fold", JSON.stringify(li.map((x) => [x.key, x.reads.map((r) => r.ruling + r.conf)])));
   check("(L) ⭐ Honors and With Support have one answer, by rule, and a row with a name missing is no item", ["BIOL M1003", "BIOL M1004"].every((m) => at4(m).reads.length === 1 && at4(m).reads[0].ruling === "keep" && at4(m).conf === 100 && /by rule/.test(at4(m).reads[0].why)) && li.length === 4);
+  const byRule = LK.one(at4("BIOL M1003"), at4("BIOL M1003").open[0].id);
+  check("(L) ⭐ a course held by rule offers only keep, and a fold on it is refused with the rule", byRule.answers.map((x) => x[0]).join() === "keep" && byRule.other === "keep" && /Honors.*by rule/.test(LK.lacks(byRule, { ruling: "fold" })) && !LK.lacks(byRule, { ruling: "keep" }) && !LK.lacks(at4("BIOL M1001"), { ruling: "fold" }));
   const FL = async (o) => { const m = mount(Object.assign({ job: "foldlook" }, FF(o))); await m.open(); while (m.item().indexOf("BIOL M1001") !== 0) await m.press(m.key("s")); return m; };
   p = await FL();
   check("(L) the course shows what it was held from, why, and its local courses", /Held from the fold into ARTS 210 Introduction to ARTS 210\. A fold is not a C-ID approval\./.test(p.all()) && /both are a later part of a sequence; both differ by level, lab or step/.test(p.all()) && /A College ART 2, Painting II \(3 units\)/.test(p.all()), p.all().slice(0, 500));
