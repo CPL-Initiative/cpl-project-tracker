@@ -682,7 +682,7 @@
       var by = {}; J.files.forEach(function (f, i) { by[f] = got[i] || {}; });
       function done(D, offline) {
         var out = J.pick(by, D) || {};
-        return { keys: out.keys || null, items: out.items || [], words: out.words || "", round: out.round || null, D: D, offline: !!offline };
+        return { keys: out.keys || null, items: out.items || [], words: out.words || "", round: out.round || null, find: out.find || null, D: D, offline: !!offline };
       }
       /* A job with a round reads the live rulings over its file, as the front page does. A failed live read keeps the file. */
       var rule = ROUNDS[id] && ROUNDS[id].rule, D = rule && filedRulings(rule, by);

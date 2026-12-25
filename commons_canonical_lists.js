@@ -89,7 +89,7 @@
     return jobTable().read(id, getJSON).then(function (r) {
       var by = null;
       if (r.keys) { by = {}; r.keys.forEach(function (k) { by[k] = true; }); }
-      state.jobRead[id] = { by: by, n: r.keys ? r.keys.length : 0, items: r.items, words: r.words, failed: !!r.failed, round: r.round, D: r.D, offline: r.offline };
+      state.jobRead[id] = { by: by, n: r.keys ? r.keys.length : 0, items: r.items, words: r.words, failed: !!r.failed, round: r.round, find: r.find, D: r.D, offline: r.offline };
       if (state.round && state.round.job === id) state.round = null;
       if (state.host && state.job === id) paint();
     });
@@ -3049,7 +3049,7 @@
     return roundSend(st, function () {
       return saver().take(e.take).then(function (res) {
         if (!res.ok || !res.taken) { st.msg = res.ok ? refusalText({ reason: "nothing_of_yours" }) : refusalText(res); return; }
-        back(res.taken < e.take.length ? "Undone for " + fmt(res.taken) + " of " + fmt(e.take.length) + ". Someone changed the save since, so the others stay." : "Undone. Your save was taken back.");
+        back(res.taken < e.take.length ? "Undone for " + fmt(res.taken) + " of " + fmt(e.take.length) + (e.take.some(function (k) { return k.value !== undefined; }) ? ". Someone changed the save since, so the others stay." : ". The others changed since, so they stay.") : "Undone. Your save was taken back.");
         roundRows(st, e.off || [], true);
         if (e.kind === "hold") e.x.held = e.note;
         /* What the save replaced goes back only when the whole save came back: a part someone changed since is theirs (COBIx on #5483). */
