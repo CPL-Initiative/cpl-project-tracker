@@ -33,12 +33,12 @@ const FIX = { generated_at: "2026-12-24T14:39:02Z",
     { card: "credentials", lines: [line("credentials_with_credit", 1627, 3183), line("industry_skills", 252, 7522)] },
     { card: "programs", lines: [line("programs_neither", 1124, 19803)] }, { card: "subjects", lines: [line("courses_held_for_code", 0)] }] };
 
-function mount(store, prio) {
+function mount(store, prio, reg) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="commons-root"></div></body></html>', { url: "https://example.org/index.html#commons/lists", runScripts: "dangerously" });
   const w = dom.window;
   store.cpl_team_pass = "phrase";
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
-  const files = { "kb/status/priority_items.json": prio, "kb/status/cdc_integrations.json": INTEG, "kb/status/canonical_lists_registry.json": {},
+  const files = { "kb/status/priority_items.json": prio, "kb/status/cdc_integrations.json": INTEG, "kb/status/canonical_lists_registry.json": reg || {},
     "kb/discipline_canonical_subj4.json": { disciplines: { Biology: { canonical_subj4: "BIOL" }, Chemistry: { canonical_subj4: "CHEM" } } } };
   w.fetch = (url) => {
     const p = String(url).replace(/^https?:\/\/[^/]+/, "").replace(/^\//, "").split("?")[0], j = files[p];
@@ -72,7 +72,7 @@ async function settle() { for (let i = 0; i < 40; i++) await new Promise((r) => 
   check("(K) the figure and its words share one size, with nothing else on the card", /\.ccl-kn-n\{[^}]*font-size:inherit/.test($("#ccl-css").textContent) && $$("#ccl-keys-exhibits > *").every((e) => e.className === "ccl-kn"));
   check("(K) the expander keeps the focus and says it is open", d.activeElement === $('[data-keys="exhibits"]') && d.activeElement.getAttribute("aria-expanded") === "true");
   check("(K) program outcomes are read from the job's own figure", x.L.keyNumbers("plos")[0].n === 4500);
-  check("(K) a list with no key number says so", (click('[data-keys="ppm"]'), /No numbers set/.test(txt($("#ccl-keys-ppm")))));
+  check("(K) a list whose rows cannot be read says TBA, never a zero", (click('[data-keys="ppm"]'), $$("#ccl-keys-ppm .ccl-kn-n").length === 2 && $$("#ccl-keys-ppm .ccl-kn-n").every((n) => txt(n) === "TBA")));
 
   /* (A) */
   click("#ccl-ai-open");
@@ -193,6 +193,18 @@ async function settle() { for (let i = 0; i < 40; i++) await new Promise((r) => 
   const stuckLi = h.$('[data-ai="stuck"]');
   check("(P) a long measure shows as lines and a list, not one sentence", stuckLi.querySelectorAll(".ccl-ai-lines > div").length === 2 && stuckLi.querySelectorAll(".ccl-ai-lines li").length === 2 && !/one long sentence/.test(txt(stuckLi)));
   h.click("#ccl-desk-close");
+  /* every card has its numbers (Sam, 2026-12-25: "Make sure subjects and other blank details cards have numbers") */
+  const LISTS_REG = JSON.parse(fs.readFileSync("kb/status/canonical_lists_registry.json", "utf8"));
+  const k = mount({}, Object.assign({}, REAL, { coverage: { plos: { needed: 200, collected: 150 } } }), LISTS_REG); await k.go("subjects");
+  for (let i = 0; i < 40 && k.$$(".ccl-prog").some((p) => !txt(p)); i++) await settle();
+  const progOf = (key) => txt(k.$('[data-prog="' + key + '"]')), CARDS = k.$$(".ccl-lc").map((n) => n.getAttribute("data-list"));
+  const blank = CARDS.filter((key) => !/^\d+% \S/.test(progOf(key)));
+  check("(N) every card shows a share and its words", CARDS.length === 15 && !blank.length, blank);
+  k.click("#ccl-keys-all"); await settle();
+  check("(N) every card opens key numbers, none empty", CARDS.every((key) => k.$$("#ccl-keys-" + key + " .ccl-kn-n").length > 0));
+  const inMap = LISTS_REG.agency_issuers.R.filter((x) => /^In MAP/.test(x[1])).length;
+  check("(N) the issuer share is the list's own rows, and program outcomes read both figures",
+    progOf("agency_issuers") === Math.floor(100 * inMap / LISTS_REG.agency_issuers.R.length) + "% are in MAP" && progOf("plos") === "75% of programs collected", [progOf("agency_issuers"), progOf("plos")]);
   h.$('.ccl-lc[data-list="crs"] .ccl-prog').click(); await settle();
   check("(P) a press on a card's empty part selects it, said by its title too", h.$("#ccl-tab-crs").getAttribute("aria-current") === "true" && h.$$(".ccl-tab[aria-current]").length === 1);
   h.click('[data-keys="ppm"]'); await settle();

@@ -2367,6 +2367,15 @@
       { job: "catalogdata", re: /Program outcomes ([\d,]+)/, w: "programs with no outcomes yet", o: "program with no outcomes yet", p: "Collect", href: "#commons/bar/catalogs", by: "catalogdata" }],
     skills: [
       { card: "credentials", metric: "industry_skills", left: true, w: "industry credentials with no skills from their issuer", o: "industry credential with no skills from its issuer", p: "Collect", href: "#commons/lists/credentials", by: "skills" }],
+    ppm: [
+      { live: function () { return withStatus("ppm", /not yet asked/); }, w: "mappers COBI has not asked yet", o: "mapper COBI has not asked yet", p: "Collect", href: "#commons/lists/ppm" },
+      { live: function () { return withStatus("ppm", /refuses/); }, w: "mappers that refuse COBI’s reader", o: "mapper that refuses COBI’s reader", p: "Collect", href: "#commons/lists/ppm" }],
+    agency_issuers: [
+      { live: function () { return withStatus("agency_issuers", /^Not in MAP/); }, w: "issuers with no exhibit in MAP", o: "issuer with no exhibit in MAP", p: "Connect", href: "#commons/lists/agency_issuers" },
+      { live: function () { return withStatus("agency_issuers", /not yet articulated/); }, w: "issuers in MAP with no credit yet", o: "issuer in MAP with no credit yet", p: "Connect", href: "#commons/lists/agency_issuers" }],
+    training_agencies: [
+      { live: function () { return withStatus("training_agencies", /no articulation/); }, w: "training agencies with no credit yet", o: "training agency with no credit yet", p: "Connect", href: "#commons/lists/training_agencies" },
+      { live: function () { return withStatus("training_agencies", /^Placeholder/); }, w: "entries that name no agency", o: "entry that names no agency", p: "Curate", href: "#commons/lists/training_agencies" }],
     connections: [
       { live: function () { return queued("connections", "todo"); }, w: "connections not live yet", o: "connection not live yet", p: "Connect", href: "#commons/lists/connections/todo" }]
   };
@@ -2382,6 +2391,11 @@
   function queued(tab, q) {
     var b = bagFor(tab);
     return b.ready && !b.error ? { n: b.rows.filter(function (r) { return r.queues && r.queues[q]; }).length } : null;
+  }
+  /* Rows by the status the list was built with; null until the list is read, and when the read held no row. */
+  function withStatus(tab, re) {
+    var b = bagFor(tab);
+    return b.ready && !b.error && b.rows.length ? { n: b.rows.filter(function (r) { return re.test(r.statusRaw || ""); }).length, of: b.rows.length } : null;
   }
   function unmatchedOffers() {
     var b = bagFor("offerings");
@@ -2472,16 +2486,34 @@
     });
     return box;
   }
-  /* How far along a list is, from the Priority List's own measures; a list with no measure shows nothing. The words say what
+  /* How far along a list is, from the Priority List's own measures or the list's own rows; an unread measure shows nothing. The words say what
      was counted, since that is not always the count beside the name (Sam, 2026-12-24: the debut look). */
   var PROGRESS = {
     programs: ["programs", "programs_collected", "collected"], courses: ["courses", "cards_ready", "ready"],
     exhibits: ["exhibit", "titles_filed", "of titles filed"], crs: ["cr", "cr_pairs_matched", "match ACE"],
     credentials: ["credentials", "credentials_with_credit", "of CPL list earns credit"], course_slos: ["courses-data", "slo_courses", "of courses collected"],
-    skills: ["credentials", "industry_skills", "have issuer skills"], connections: ["interconnect", "integrations_live", "live"]
+    skills: ["credentials", "industry_skills", "have issuer skills"], connections: ["interconnect", "integrations_live", "live"],
+    /* Every card has its number (Sam, 2026-12-25: "Make sure subjects and other blank details cards have numbers"). */
+    slos: ["courses-data", "slo_courses", "of courses collected"],
+    subjects: [function () {
+      var all = goalLine("courses", "cards_ready"), doubt = goalLine("courses", "cards_in_doubt");
+      return all && doubt && typeof doubt.n === "number" ? { n: all.of - doubt.n, of: all.of } : null;
+    }, null, "of courses confirmed"],
+    plos: [ploCoverage, null, "of programs collected"], program_plos: [ploCoverage, null, "of programs collected"],
+    ppm: [function () {
+      var b = bagFor("ppm"), all = goalLine("colleges", "catalogs_collected");
+      return b.ready && !b.error && b.rows.length && all ? { n: b.rows.length, of: all.of } : null;
+    }, null, "of colleges have one"],
+    agency_issuers: [function () { return withStatus("agency_issuers", /^In MAP/); }, null, "are in MAP"],
+    training_agencies: [function () { return withStatus("training_agencies", /exhibits articulated/); }, null, "have credit"]
   };
+  /* Programs with their outcomes on file. Both figures come with the Priority List (scripts/build_priority_items.js, coverage). */
+  function ploCoverage() {
+    var c = ((PRIO.data || {}).coverage || {}).plos;
+    return c && c.needed ? { n: c.collected, of: c.needed } : null;
+  }
   function progressLine(key) {
-    var p = PROGRESS[key], l = p && goalLine(p[0], p[1]);
+    var p = PROGRESS[key], l = p && (typeof p[0] === "function" ? p[0]() : goalLine(p[0], p[1]));
     if (!l || l.n == null || !l.of) return el("div", { class: "ccl-prog", "data-prog": key });
     var pc = Math.floor(100 * l.n / l.of);
     return el("div", { class: "ccl-prog", "data-prog": key, title: fmt(l.n) + " of " + fmt(l.of) }, [

@@ -230,7 +230,9 @@ async function build(opts) {
     generated_at: opts.now || new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
     head: opts.head !== undefined ? opts.head : headSha(),
     items: items,
-    card_items: card_items
+    card_items: card_items,
+    /* Program outcomes, statewide: the lists page shows the share on its Unique PLOs and Program PLOs cards. */
+    coverage: { plos: M.coverage && M.coverage.fields && M.coverage.fields.plos ? { needed: M.coverage.fields.plos.needed, collected: M.coverage.fields.plos.collected } : null }
   };
 }
 
