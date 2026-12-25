@@ -762,8 +762,9 @@
       if (F && OVER.host) { F.barArrive(null); F.closeCourse(); }
       return Promise.resolve(null);
     }
-    /* Beside the lists, never inside them: the lists draw their whole box again on every press. */
-    if (!OVER.host || !document.documentElement.contains(OVER.host)) { OVER.host = el("div", { id: "cmn-over" }); root.parentNode.insertBefore(OVER.host, root.nextSibling); }
+    /* Beside the lists, never inside them: the lists draw their whole box again on every press. The box takes no room of its own, so the bar
+       stands at the foot of the window over the whole page, as it did on the front page. */
+    if (!OVER.host || !document.documentElement.contains(OVER.host)) { OVER.host = el("div", { id: "cmn-over" }); OVER.host.style.display = "contents"; root.parentNode.insertBefore(OVER.host, root.nextSibling); }
     function seen() { seenHash = String(location.hash || ""); }
     return frontFiles().then(load).then(function (r) {
       F = window.CPL_COMMONS_FRONT;

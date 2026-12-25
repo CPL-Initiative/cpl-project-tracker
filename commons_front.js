@@ -5092,7 +5092,7 @@
     kids.push(a("#commons/bar/colleges/college/" + encodeURIComponent(c.slug), "Open " + c.name + "'s College Data Collection row"));
     return p(kids, "cmf-cview-college-line");
   }
-  function barMarks(k) { return el("p", { cls: "cmf-cardmarks", "data-card-marks": BAR_SPEC[k] || "colleges" }); }
+  function barMarks(k) { return CBAR.M && CBAR.M.lean ? null : el("p", { cls: "cmf-cardmarks", "data-card-marks": BAR_SPEC[k] || "colleges" }); }
   /* The Colleges and catalogs headline college by college, weakest first (Sam, 2026-12-06: "pool every item
      statewide"): each college's four fields, its programs set aside for the college to confirm already out of its
      own needed (Sam, 2026-12-09), then the statewide total, so the rows sum back to the headline. A college picked in the bar
@@ -5740,6 +5740,7 @@
       M.goals = r[13] && r[13].cards ? r[13] : null;
       M.cdcWritten = r[1] && r[1].written_at || null;   /* the Collect bar's "as of" */
       M._late = { codes: codesRead, nosubj: nosubjRead };
+      M.lean = lean;   /* no jobs were read, so nothing drawn from this model may say what waits on a person: AI Assist says it */
       M.folds = foldsOf(r[14]);
       M.misfile = misfileOf(r[17]);
       M.mapped = mappedOf(r[15]);
