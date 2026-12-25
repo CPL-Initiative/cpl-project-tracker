@@ -1329,7 +1329,7 @@ async function seedCommonsListsRound(page, theme, job) {
     q("[aria-keyshortcuts=s]").click(); q("[aria-keyshortcuts=u]").click(); q("[aria-keyshortcuts=c]").click();
     const a = q("#ccol-round-answer"); if (a.querySelector("[value=split]")) { a.value = "split"; a.dispatchEvent(new Event("change", { bubbles: true })); }
   });
-  await page.waitForSelector("#commons-root " + (job === "confirm" ? "#ccol-round-course" : "#ccol-round-of-0"), { state: "attached", timeout: 20000 });
+  await page.waitForSelector("#commons-root " + (job === "misfile" ? "#ccol-round-of-0" : "#ccol-round-why"), { state: "attached", timeout: 20000 });
   await page.waitForTimeout(400);
 }
 
@@ -4083,6 +4083,14 @@ module.exports = {
     routes: [{ hash: "commons/lists/courses/job/confirm", name: "lists-confirm" }],
     widths: [390, 1440],
     seed: (page) => seedCommonsListsRound(page, "light", "confirm"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-foldlook": {
+    file: "index.html",
+    title: "CPL Commons canonical lists: a common course held from a C-ID fold, with one of its local courses given its own answer",
+    routes: [{ hash: "commons/lists/courses/job/foldlook", name: "lists-foldlook" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsRound(page, "light", "foldlook"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-lists-job-dark": {
