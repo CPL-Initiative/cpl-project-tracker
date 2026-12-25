@@ -483,8 +483,8 @@
   function codePick(d, rec, call) {
     var c = (rec && rec.common) || {}, r = called(call), cobi = d.common_source === "cobi";
     if (d.common) return { code: d.common, conf: cobi ? d.common_confidence || 0 : r.common === d.common ? Math.round(100 * (r.confidence || 0)) : null,
-      why: cobi ? "COBI picked it for this code at this college." : "The subject map names it for this code at every college." };
-    return c.code ? { code: c.code, conf: c.confidence || 0, why: c.why || "" } : null;
+      why: cobi ? "COBI picked it for this code at this college" : "The subject map names it for this code at every college" };
+    return c.code ? { code: c.code, conf: c.confidence || 0, why: String(c.why || "").replace(/\.$/, "") } : null;
   }
   function codesItems(F, all) {
     var T = F[LOCAL] || {}, cols = T.columns || [], calls = {}, recs = {}, named = {}, by = {}, D = (F[SUBJECT_NAMES] || {}).disciplines || {};
@@ -510,7 +510,7 @@
       r.n += o.n; r.conf = r.conf == null || p.conf == null ? null : Math.min(r.conf, p.conf);
     });
     reads = Object.keys(picks).map(function (t) { return picks[t]; }).sort(function (a, b) { return b.n - a.n || (b.conf || 0) - (a.conf || 0); }).slice(0, 2);
-    return { key: one.code + (one.name ? ", " + one.name : ""), title: one.name, code: one.code, now: "", open: open, reads: reads, conf: reads[0] ? reads[0].conf || 0 : 0, other: "move",
+    return { key: one.code + (one.name ? ", " + one.name : ""), title: "", name: one.name, code: one.code, now: "", open: open, reads: reads, conf: reads[0] ? reads[0].conf || 0 : 0, other: "move",
       start: reads[0] ? null : { to: [] }, n: open.reduce(function (t, o) { return t + o.n; }, 0),
       also: (call.local_titles || []).filter(function (t) { return plainKey(t[0]) !== plainKey(one.name); }), titles: call.titles || [] };
   }
@@ -523,7 +523,7 @@
   /* The confident first, in the bands the Subjects page counts in; in a band, the code with the most courses. */
   function codesBand(c) { return c >= SURE ? 3 : c >= 75 ? 2 : c >= 50 ? 1 : 0; }
   function codesOrder(a, b) { return codesBand(b.conf) - codesBand(a.conf) || b.n - a.n || (a.key < b.key ? -1 : 1); }
-  function codesLine(item) { return (item.title ? "Printed as " + item.title : "No printed name on file") + " at " + count(item.open.length, "college", "colleges") + ", " + count(item.n, "credit course", "credit courses") + "."; }
+  function codesLine(item) { return (item.name ? "Printed as " + item.name : "No printed name on file") + " at " + count(item.open.length, "college", "colleges") + ", " + count(item.n, "credit course", "credit courses") + "."; }
   function codesFacts(item) {
     var out = [{ label: "Where it is taught", lines: item.open.map(function (o) { return o.college + ", " + o.code + ": " + count(o.n, "credit course", "credit courses"); }) }];
     if (item.also.length) out.push({ label: "The same code means something else at other colleges", lines: item.also.slice(0, 5).map(function (t) { return t[0] + " (" + (t[1].length > 3 ? count(t[1].length, "college", "colleges") : t[1].join(", ")) + ")"; }) });
