@@ -43,7 +43,8 @@ Object.keys(STEP17).forEach((h) => check("(L) ⭐ " + h + " lands on " + STEP17[
 ["#commons", "#commons/lists/courses", "#coci-lookup", "#coci-lookup/programs", "#exhibits", "#exhibits/requests"].forEach((h) => check("(L) " + h + " is left alone", land(h).hash === h, land(h).hash));
 
 const BUILD = read("kb/_build_commons_status.py");
-["#coci-lookup/list/seedless", "#exhibits/list/nosubj"].forEach((a) => check("(H) ⭐ the status builder still keeps " + a + "'s history under that address", BUILD.indexOf('"' + a + '"') > 0));
+[["#coci-lookup/list/seedless", '"#coci-lookup/list/seedless"'], ["#exhibits/list/nosubj", '"open": tab + "/list/nosubj"']].forEach(([a, code]) =>
+  check("(H) ⭐ the status builder still keeps " + a + "'s history under that address (to change it, alias it in OPEN_BEFORE)", BUILD.indexOf(code) > 0));
 
 check("(S) the Courses view's own address is the tab's, since /courses is the Commons' list now", /return state\.view === "courses" \? TAB : TAB \+ "\/" \+ state\.view;/.test(read("coci_lookup.js")) && land("#coci-lookup").tab === "coci-lookup");
 
