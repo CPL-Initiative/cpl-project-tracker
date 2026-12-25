@@ -1344,6 +1344,34 @@ async function seedCommonsDataOpen(page, theme, what) {
   await page.waitForTimeout(200);
 }
 
+// The noncredit category picker (nc_cip_picker.js) on CIP Codes > Review my programs. A signed-out sweep opens the course
+// review and never draws it. The seed stands in a reviewer and an empty answer from the table,
+// picks Mt. San Antonio, and opens one program's form, so the proposal and every field are measured.
+async function seedNcPicker(page, theme) {
+  await page.evaluate(() => { if (location.hash !== "#cip-crosswalk") location.hash = "cip-crosswalk"; });
+  await page.route("**/rest/v1/nc_cip_category_decisions**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: "[]" }));
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await page.evaluate(() => {
+    try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
+    const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
+    if (x) x.click();
+    const s = { email: "seed@example.org" };
+    if (window.CPL_SESSION) { window.CPL_SESSION.get = () => s; window.CPL_SESSION.ensureFresh = () => Promise.resolve(null); }
+  });
+  await page.waitForSelector("#cip-crosswalk-root .cipx-modetab", { state: "attached", timeout: 20000 });
+  await page.evaluate(() => Array.from(document.querySelectorAll(".cipx-modetab")).find((b) => /Review my programs/.test(b.textContent)).click());
+  await page.waitForFunction(() => window.CPL_NC_CIP && window.CPL_NC_CIP.isReady() && document.querySelectorAll(".cipx-prog .cipx-college-sel option").length > 50, null, { timeout: 20000 });
+  await page.evaluate(() => {
+    const sel = document.querySelector(".cipx-prog .cipx-college-sel");
+    sel.value = Array.from(sel.options).find((o) => /Mt\. San Antonio/.test(o.textContent)).value;
+    sel.dispatchEvent(new Event("change"));
+  });
+  await page.waitForSelector('.ncc [data-f="one"]', { state: "attached", timeout: 20000 });
+  await page.evaluate(() => Array.from(document.querySelectorAll(".ncc")).find((x) => /You hold a credit CIP/.test(x.textContent)).querySelector('[data-f="toggle"]').click());
+  await page.waitForSelector(".ncc-form", { state: "attached", timeout: 10000 });
+  await page.waitForTimeout(200);
+}
+
 // Hand it over in place (Sam, 2026-11-20; commons_handover.js): one course's panel beside the CPL Commons front page
 // (#commons/course/<control number>), or a college's hand-over pane in College Data Collection. A hand-over needs a
 // reviewer's sign-in, so a signed-out sweep measures the sign-in line alone. For the drop box, the link, the pasted
@@ -4271,6 +4299,21 @@ module.exports = {
     widths: [390, 1440],
     seed: (page) => seedCommonsDataOpen(page, "dark", "panel"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  /* ── The noncredit category picker (nc_cip_picker.js), a reviewer signed in, one program's form open ── */
+  "nc-category-picker": {
+    file: "index.html",
+    title: "CIP Codes: the noncredit category picker on a college's programs, signed in",
+    routes: [{ hash: "cip-crosswalk", name: "nc-picker" }],
+    widths: [390, 1440],
+    seed: (page) => seedNcPicker(page, "light"),
+  },
+  "nc-category-picker-dark": {
+    file: "index.html",
+    title: "CIP Codes: the noncredit category picker, dark",
+    routes: [{ hash: "cip-crosswalk", name: "nc-picker-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedNcPicker(page, "dark"),
   },
   /* ── Hand it over in place (Sam, 2026-11-20): a course's panel on the front page, a college's pane ──
      commons_handover.js. Measured signed in (the drop box, the link, the pasted data, the API boxes) and signed out
