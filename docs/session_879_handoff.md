@@ -22,7 +22,7 @@ Spend: not available; 2026-12-25T04:51Z to 2026-12-25T15:50Z.
 4. **Rule 9a is new (#5471): any number of compacts is fine while you stay grounded and efficient.** After each one, re-read the rules, the vault's
    `wiki/concepts/shared-memory.md`, this file, the Commons lane, the last 3 days of `sam_rulings.md` and COBIx's comments. Then tell Sam in one
    line. Post one line on #3358 at the start, at each compact and at the end.
-5. **Merge order now:** #5475 (one current note each for the letters tab and sign-in), then this handoff's #5472. Nothing else of Sky 878's waits.
+5. **Merge order now:** only this handoff's #5472. It also carries the letters and sign-in notes from #5475, closed because both rebuilt the docs index.
 
 ## Read, in order
 1. [`plans/college_collections_brief.md`](plans/college_collections_brief.md): COBIx's brief, word for word. It is the whole job, with its PR order and checks.
@@ -59,7 +59,7 @@ Spend: not available; 2026-12-25T04:51Z to 2026-12-25T15:50Z.
 
 ## What shipped
 - #5471, when a session keeps going, and the context meter's fix · #5474, every session reads the shared memory page first · CPLBrain #1107, that page.
-- #5473, courses 115 to 119 · #5448 and #5463, five held courses rechecked and Marin's announcing course back · #5449 and #5475, four workstreams
+- #5473, courses 115 to 119 · #5448 and #5463, five held courses rechecked and Marin's announcing course back · #5449 and #5472, four workstreams
   down to one note each.
 
 ## Patterns and safety
