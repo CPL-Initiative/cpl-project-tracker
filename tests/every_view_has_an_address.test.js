@@ -84,7 +84,7 @@ const READS_OWN_ROUTE = { "exhibits": 1, "program-requirements": 1, "credential-
   check("(E) ⭐ commons/lists opens from its arrival and reports its address, and the retired commons/ase leads to it",
     /a\[0\] === "lists"/.test(COMMONS) && /CPL_CANONICAL_LISTS\.address\(\) : "commons\/lists"/.test(COMMONS)
     && /a\[0\] === "ase"\) return "commons\/lists\/credentials\//.test(COMMONS));
-  const TABSJS = fs.readFileSync("tabs.js", "utf8");
+  const TABSJS = fs.readFileSync("commons_addresses.js", "utf8") + "\n" + fs.readFileSync("tabs.js", "utf8");
   check("(E) ⭐ a Common Subjects Reference bookmark rewrites to #commons/lists/subjects",
     /function redirectCsr/.test(TABSJS) && /#commons\/lists\/subjects/.test(TABSJS));
   check("(E) ⭐ a Common CR Reference bookmark rewrites to #commons/lists/crs, and a queue filter keeps its place",

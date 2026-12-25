@@ -19,6 +19,7 @@ function land(hash) {
   </body></html>`;
   const w = new JSDOM(html, { url: "https://example.org/index.html" + hash, runScripts: "outside-only" }).window;
   w.scrollTo = function () {};
+  w.eval(fs.readFileSync("commons_addresses.js", "utf8"));   /* the table the router reads, loaded before it as in the HTML */
   w.eval(fs.readFileSync("tabs.js", "utf8"));
   w.document.dispatchEvent(new w.Event("DOMContentLoaded"));
   return w;
