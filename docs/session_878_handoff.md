@@ -68,8 +68,11 @@ Asked of Sam: 115 to 119. The rest wait their turn, five at a time. Answers go i
    - **#5439, COBIx's weekly test timings workflow (Sam pasted it, Dec 24, 6:50 PM PT):** branch `ci/test-durations-weekly`, COBIx's patch unchanged.
      High-risk: once `test` passes, mark ready and post the Ready line on its head. After the merge, check that it is an active workflow. COBIx's
      next suggestion, not asked for yet: split `csm_workspace.test.js`, which alone sets the slowest runner's time (422 s).
-   - **Merged Dec 25: #5435 (02:47Z), #5437 (02:49Z), #5433 (02:49Z).** Left: read the `cobi_nav` row back and change Next 1 of the side menu lane;
-     after a daily build, read back the courses of #5431 and #5435 (below).
+   - **Merged Dec 25: #5435 (02:47Z), #5437 (02:49Z), #5433 (02:49Z).** After a daily build, read back the courses of #5431 and #5435 (below).
+   - **#5433 merged but its database step was undone** (run 51712243339: a trigger also writes `cobi_nav_log`, which the file did not declare), so the
+     My CPL Stories tab still shows to every visitor. **#5440 (draft, a migration) declares it** and adds a check for the 14 tables that keep a
+     history this way. Once `test` passes on `4b46e455`: mark ready and post the Ready line. After the merge, read the `cobi_nav` row back (none on
+     Dec 25, 02:52Z), then change Next 1 of the side menu lane.
    - Before the re-mint of the misfiled courses, `CNMH`, `DSPN` and `UAS Technology` go into `kb/reference/mq_disciplines.json`.
 1. The two open pull requests above.
 2. Sam's answers on 115 to 119, then 120 to 124.
