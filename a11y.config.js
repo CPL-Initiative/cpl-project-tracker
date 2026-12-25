@@ -1348,6 +1348,7 @@ async function seedCommonsDataOpen(page, theme, what) {
 // review and never draws it. The seed stands in a reviewer and an empty answer from the table,
 // picks Mt. San Antonio, and opens one program's form, so the proposal and every field are measured.
 async function seedNcPicker(page, theme) {
+  await page.evaluate(() => { if (location.hash !== "#cip-crosswalk") location.hash = "cip-crosswalk"; });
   await page.route("**/rest/v1/nc_cip_category_decisions**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: "[]" }));
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
   await page.evaluate(() => {
@@ -1357,15 +1358,15 @@ async function seedNcPicker(page, theme) {
     const s = { email: "seed@example.org" };
     if (window.CPL_SESSION) { window.CPL_SESSION.get = () => s; window.CPL_SESSION.ensureFresh = () => Promise.resolve(null); }
   });
-  await page.waitForSelector("#cip-crosswalk-root .cipx-modetab", { state: "attached", timeout: 60000 });
+  await page.waitForSelector("#cip-crosswalk-root .cipx-modetab", { state: "attached", timeout: 20000 });
   await page.evaluate(() => Array.from(document.querySelectorAll(".cipx-modetab")).find((b) => /Review my programs/.test(b.textContent)).click());
-  await page.waitForFunction(() => window.CPL_NC_CIP && window.CPL_NC_CIP.isReady() && document.querySelectorAll(".cipx-prog .cipx-college-sel option").length > 50, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.CPL_NC_CIP && window.CPL_NC_CIP.isReady() && document.querySelectorAll(".cipx-prog .cipx-college-sel option").length > 50, null, { timeout: 20000 });
   await page.evaluate(() => {
     const sel = document.querySelector(".cipx-prog .cipx-college-sel");
     sel.value = Array.from(sel.options).find((o) => /Mt\. San Antonio/.test(o.textContent)).value;
     sel.dispatchEvent(new Event("change"));
   });
-  await page.waitForSelector('.ncc [data-f="one"]', { state: "attached", timeout: 60000 });
+  await page.waitForSelector('.ncc [data-f="one"]', { state: "attached", timeout: 20000 });
   await page.evaluate(() => Array.from(document.querySelectorAll(".ncc")).find((x) => /You hold a credit CIP/.test(x.textContent)).querySelector('[data-f="toggle"]').click());
   await page.waitForSelector(".ncc-form", { state: "attached", timeout: 10000 });
   await page.waitForTimeout(200);
