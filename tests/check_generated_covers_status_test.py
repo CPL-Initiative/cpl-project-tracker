@@ -77,6 +77,10 @@ NOT_CHECKED = {
         "the verified Dec 18, 2026 fold of PPM colleges, agency issuers, and training agencies that "
         "commons_canonical_lists.js reads; no committed builder writes it, because the fold joins live "
         "tables with the credential files and a rebuild needs that live read",
+    "cc_link_map.json":
+        "scripts/cc_link_map.js walks College Collections over the priority list and the hunt rows, which main rebuilds "
+        "through the day, so an equal rebuild would fail after the next data job; tests/cc_link_map.test.js rebuilds it "
+        "and fails on an old or dead address, and on more old mentions in the code than this file records",
 }
 
 
