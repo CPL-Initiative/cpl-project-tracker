@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 83,
  "with_closed_list": 81,
- "started": "2026-11-30T06:20:55Z",
+ "started": "2026-12-25T06:18:02Z",
  "curriqunet": {
   "catalog": 10549,
   "view_prefix": "https://mc.curriqunet.com/catalog/iq/",
@@ -35,32 +35,44 @@
  "pages_listed": 178,
  "pages_answered": 178,
  "listing_failed": 0,
+ "pages_unanswered": 0,
+ "pages_unanswered_by_status": {},
+ "pages_unanswered_list": [],
  "banner_h1": null,
+ "site_pins": {
+  "09043": {
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/49120/49122/49153",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "found",
+    "url": "https://mc.curriqunet.com/catalog/iq/48441/49120/49122/49153",
+    "at_pinned_page": true
+   }
+  },
+  "33054": {
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/49120/49147/49614",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "found",
+    "url": "https://mc.curriqunet.com/catalog/iq/48441/49120/49147/49614",
+    "at_pinned_page": true
+   }
+  }
+ },
  "catalog_lookup": {
   "self_test": {
-   "tested": 81,
+   "tested": 78,
    "hits": 2,
-   "recall": 0.025,
-   "false": 3,
-   "false_off_own": 77,
-   "false_no_claims": 77,
+   "recall": 0.026,
+   "false": 0,
+   "false_off_own": 74,
+   "false_no_claims": 74,
    "shared": 0,
    "false_matches": [
-    {
-     "control_number": "36826",
-     "title": "Bridge to Credit ESOL",
-     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49136/49353"
-    },
-    {
-     "control_number": "37798",
-     "title": "Research Skills",
-     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49139/49530"
-    },
-    {
-     "control_number": "39761",
-     "title": "Computer Science and Information Systems Career Readiness",
-     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/cis/49280"
-    },
     {
      "control_number": "01192",
      "title": "Basic Landscape Horticulture",
@@ -179,6 +191,27 @@
      "award": "A.S. Degree",
      "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49146/49609",
      "h1": "Natural Sciences - A.S. Degree"
+    },
+    {
+     "control_number": "11693",
+     "title": "Landscape And Parks Maintenance",
+     "award": "A.S. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49138/49476",
+     "h1": "Landscape and Parks Maintenance  - A.S. Degree"
+    },
+    {
+     "control_number": "12299",
+     "title": "Dietetic Technology",
+     "award": "A.S. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/nutr/49591",
+     "h1": "Dietetic Technology - A.S. Degree"
+    },
+    {
+     "control_number": "22010",
+     "title": "Landscape and Parks Maintenance",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49138/49477",
+     "h1": "Landscape and Parks Maintenance  - Certificate of Achievement"
     }
    ],
    "no_claims_matches": [
@@ -324,36 +357,80 @@
     }
    ],
    "searches": false,
+   "oracle_suspects": 3,
+   "oracle_suspect_matches": [
+    {
+     "control_number": "36826",
+     "title": "Bridge to Credit ESOL",
+     "award": "Noncredit program",
+     "own_page": "https://mc.curriqunet.com/catalog/iq/48441/48770/48793",
+     "own_h1": "Bridge to Credit ESOL - CP1: Certificate of Competency - ESOL",
+     "found_page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49136/49353",
+     "found_h1": "Bridge to Credit ESOL - Certificate of Competency",
+     "why": "the filed page names another program or award"
+    },
+    {
+     "control_number": "37798",
+     "title": "Research Skills",
+     "award": "Noncredit program",
+     "own_page": "https://mc.curriqunet.com/catalog/iq/48441/48770/48851",
+     "own_h1": "Research Skills - CP1: Certificate of Competency - LIS",
+     "found_page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49139/49530",
+     "found_h1": "Research Skills - Certificate of Competency",
+     "why": "the filed page names another program or award"
+    },
+    {
+     "control_number": "39761",
+     "title": "Computer Science and Information Systems Career Readiness",
+     "award": "Noncredit program",
+     "own_page": "https://mc.curriqunet.com/catalog/iq/48441/48770/48805",
+     "own_h1": "Computer Science and Information Systems Career Readiness - CP2: Certificate of Completion - CIS",
+     "found_page": "https://mc.curriqunet.com/catalog/iq/48441/49120/cis/49280",
+     "found_h1": "Computer Science and Information Systems Career Readiness - Certificate of Completion",
+     "why": "the filed page names another program or award"
+    }
+   ],
    "score": 0,
    "sample": 1.0,
    "catalog_list": null
   },
   "programs": 2,
   "by_result": {
-   "not_matched": 2
+   "found": 2
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
-  "other_programs": [
+  "found": 2,
+  "found_active": 2,
+  "found_pages": 2,
+  "found_programs": [
    {
     "control_number": "09043",
     "title": "Business Administration",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_matched",
-    "why": "no page read names it by title and award"
+    "url": "https://mc.curriqunet.com/catalog/iq/48441/49120/49122/49153",
+    "h1": "Administration of Justice: Corrections - A.A. Degree",
+    "page_title": "Administration of Justice: Corrections - A.A. Degree",
+    "awards": [
+     "aa"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "33054",
     "title": "Psychology",
     "award": "A.A- T Degree",
     "status": "Active",
-    "result": "not_matched",
-    "why": "two pages name it: https://mc.curriqunet.com/catalog/iq/48441/48770/psychologyaat, https://mc.curriqunet.com/catalog/iq/48441/49120/49147/49614"
+    "url": "https://mc.curriqunet.com/catalog/iq/48441/49120/49147/49614",
+    "h1": "Psychology - AA-T Degree",
+    "page_title": "Psychology - AA-T Degree",
+    "awards": [
+     "adt"
+    ],
+    "filed": true
    }
   ],
+  "other_programs": [],
   "yields": [],
   "yield_unjudged": 0,
   "yield_refused_passing": 0,
@@ -417,15 +494,18 @@
    "clears": false,
    "reads": true,
    "bar": 1,
-   "filed": 0,
-   "unfiled": {}
+   "filed": 1,
+   "unfiled": {
+    "rule B": 1
+   }
   }
  },
  "loads": 787,
- "seconds": 3773.8,
- "found": 81,
+ "seconds": 3757.4,
+ "found": 82,
  "by_method": {
-  "no_closed_list": 2,
+  "catalog_lookup": 1,
+  "no_closed_list": 1,
   "sitemap_page": 81
  },
  "shared_pages": {},
@@ -439,48 +519,26 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/merritt",
-  "kept": 78,
+  "kept": 81,
   "kept_moved": 0,
-  "programs": 3,
+  "programs": 1,
   "list": [
    {
-    "control_number": "01231",
-    "title": "African American Studies",
-    "award": "A.A. Degree",
-    "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48780",
-    "coverage": 1.0,
-    "was_url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48780",
-    "was_coverage": 0.958,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "19145",
-    "title": "California General Education Transfer Curriculum (Cal-GETC)",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/49733",
-    "coverage": 1.0,
-    "was_url": "https://mc.curriqunet.com/catalog/iq/48441/48770/49733",
-    "was_coverage": 0.963,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "33371",
-    "title": "Social and Behavioral Sciences",
-    "award": "A.A. Degree",
-    "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48852",
-    "coverage": 1.0,
-    "was_url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48852",
-    "was_coverage": 0.962,
-    "was_method": "sitemap_page"
+    "control_number": "33054",
+    "title": "Psychology",
+    "award": "A.A- T Degree",
+    "url": "https://mc.curriqunet.com/catalog/iq/48441/49120/49147/49614",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    }
   ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
   "only": [
-   "01231",
-   "19145",
-   "33371"
+   "33054"
   ],
   "not_named": [],
   "refused_passing": [],
@@ -622,6 +680,10 @@
   "32928": {
    "sha256": "4c82bf0482fa6eb6de72e0ff9154e79196f39da29177cdb3617091fa8ddddc3c",
    "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/math2-ast"
+  },
+  "33054": {
+   "sha256": "b39417ea4ec0148443d31618f2cd0ab7b02764506b9e7ac1b012ba8f638cc491",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/49120/49147/49614"
   },
   "33081": {
    "sha256": "5dbdba3f54ee5852ac6b5bfa21de223b4e628d4f829425be3bb4fcb00ab2b3b7",
@@ -813,9 +875,9 @@
   }
  },
  "staged_from": {
-  "run": "46365579437",
-  "proof": "text sha256 of 81 programs",
+  "run": "51738162774",
+  "proof": "text sha256 of 82 programs",
   "pages_loaded": 0
  },
- "run": "46373479335"
+ "run": "51748244745"
 }
