@@ -118,7 +118,7 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
   await locked.w.CPL_CANONICAL_LISTS.boot(locked.d.getElementById("commons-root"), "subjects");
   await settle();
   check("(gate) no phrase and no magic link shows the team-phrase banner", !!locked.d.querySelector("[data-tp-locked]"));
-  check("(gate) the locked page does not draw the table", !locked.d.querySelector(".ccl-table"));
+  check("(gate) the locked page does not draw the table", !locked.d.querySelector(".ccol-table"));
   check("(gate) the banner names the team phrase and a magic link", /team phrase/i.test(locked.d.body.textContent) && /magic link/i.test(locked.d.body.textContent));
 
   const jwt = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0In0.signaturevalueextra";
@@ -126,61 +126,61 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
   await magic.w.CPL_CANONICAL_LISTS.boot(magic.d.getElementById("commons-root"), "subjects");
   await settle();
   check("(gate) a magic-link session opens the lists with no team phrase stored",
-    !magic.d.querySelector("[data-tp-locked]") && magic.d.querySelectorAll(".ccl-tab").length === 15 && !magic.store.cpl_team_pass);
+    !magic.d.querySelector("[data-tp-locked]") && magic.d.querySelectorAll(".ccol-tab").length === 15 && !magic.store.cpl_team_pass);
 
   let open = mount("#commons/lists", { teamPass: "correct-horse", subjects: 45 });
   await open.w.CPL_CANONICAL_LISTS.boot(open.d.getElementById("commons-root"), "subjects");
   await settle();
   const d = open.d;
-  check("(tabs) fifteen tabs, Subjects selected", d.querySelectorAll(".ccl-tab").length === 15 && d.querySelector("#ccl-tab-subjects").getAttribute("aria-current") === "true");
-  const page = txt(d.querySelector(".ccl"));
+  check("(tabs) fifteen tabs, Subjects selected", d.querySelectorAll(".ccol-tab").length === 15 && d.querySelector("#ccol-tab-subjects").getAttribute("aria-current") === "true");
+  const page = txt(d.querySelector(".ccol"));
   check("(status) Curated and Not curated are the status words, and Settled is not shown",
     /Curated/.test(page) && /Not curated/.test(page) && !/\bSettled\b/.test(page));
   check("(names) a reviewer email is not shown", !/slee@cccco\.edu/.test(d.body.textContent) && /Reviewer/.test(d.body.textContent));
   check("(nav) the page adds no second Back to CPL Commons; commons_back.js places the one (tests/commons_way_back.test.js)", !d.querySelector('a[href="#commons"]'));
   check("(summary) the fifteen collections are listed", /COBI Collections/.test(d.body.textContent) && /Training Agencies/.test(d.body.textContent) && /Unique PLOs/.test(d.body.textContent));
-  check("(lazy) forty rows render and Load more reveals the rest", d.querySelectorAll(".ccl-table tbody tr").length === 40);
-  d.querySelector(".ccl-more button").click();
+  check("(lazy) forty rows render and Load more reveals the rest", d.querySelectorAll(".ccol-table tbody tr").length === 40);
+  d.querySelector(".ccol-more button").click();
   await settle();
-  check("(lazy) Load more adds the remaining subjects", d.querySelectorAll(".ccl-table tbody tr").length === 45);
+  check("(lazy) Load more adds the remaining subjects", d.querySelectorAll(".ccol-table tbody tr").length === 45);
 
-  const item = d.querySelector(".ccl-table th");
+  const item = d.querySelector(".ccol-table th");
   check("(sort) Item starts unsorted", item.getAttribute("aria-sort") === "none");
   item.querySelector("button").click();
-  check("(sort) first press sorts ascending", d.querySelector(".ccl-table th").getAttribute("aria-sort") === "ascending");
-  d.querySelector(".ccl-table th button").click();
-  check("(sort) second press sorts descending", d.querySelector(".ccl-table th").getAttribute("aria-sort") === "descending");
-  d.querySelector(".ccl-table th button").click();
-  check("(sort) third press clears the sort", d.querySelector(".ccl-table th").getAttribute("aria-sort") === "none");
+  check("(sort) first press sorts ascending", d.querySelector(".ccol-table th").getAttribute("aria-sort") === "ascending");
+  d.querySelector(".ccol-table th button").click();
+  check("(sort) second press sorts descending", d.querySelector(".ccol-table th").getAttribute("aria-sort") === "descending");
+  d.querySelector(".ccol-table th button").click();
+  check("(sort) third press clears the sort", d.querySelector(".ccol-table th").getAttribute("aria-sort") === "none");
 
-  check("(glossary) Common SUBJ has a hover definition", !!d.querySelector(".ccl-term[data-tip]"));
-  check("(sidebar) what depends on this list stays at the bottom of the details", /What depends on this list/.test(d.querySelector(".ccl-side").textContent));
-  check("(curate) the Curate button sits with the status words", /Curate \(/.test(d.querySelector(".ccl-curate").textContent));
+  check("(glossary) Common SUBJ has a hover definition", !!d.querySelector(".ccol-term[data-tip]"));
+  check("(sidebar) what depends on this list stays at the bottom of the details", /What depends on this list/.test(d.querySelector(".ccol-side").textContent));
+  check("(curate) the Curate button sits with the status words", /Curate \(/.test(d.querySelector(".ccol-curate").textContent));
   check("(subjects) the side panel has no Detail line and no SLOs (Sam, 2026-12-19)",
-    !/\bDetail\b/.test(d.querySelector(".ccl-side").textContent) && !/\bSLOs\b/.test(d.querySelector(".ccl-side").textContent));
+    !/\bDetail\b/.test(d.querySelector(".ccol-side").textContent) && !/\bSLOs\b/.test(d.querySelector(".ccol-side").textContent));
   check("(plain) no tab says Procedures that rely on this, Canonical list?, or List status", !/Procedures that rely on this|Canonical list\?|List status/.test(d.body.textContent));
   {
-    const side = d.querySelector(".ccl-side");
-    const labels = Array.from(side.querySelectorAll(".ccl-dt")).map(txt);
+    const side = d.querySelector(".ccol-side");
+    const labels = Array.from(side.querySelectorAll(".ccol-dt")).map(txt);
     check("(subjects) Basis is the last section and names the MQ discipline list (Sam, 2026-12-19)",
       labels[labels.length - 1] === "Basis" && /Minimum Qualifications/.test(side.textContent));
     check("(subjects) Common courses counts C-IDs, CCNs and M-IDs together", labels.includes("Common courses") && /C-IDs?, \d+ CCNs?, \d+ M-IDs?/.test(side.textContent) && !/Common courses \(M-IDs\)/.test(side.textContent));
   }
-  const heads = () => Array.from(d.querySelectorAll(".ccl-table thead th")).map(txt).join("|");
-  const colBtn = (re) => Array.from(d.querySelectorAll(".ccl-cols button")).find((b) => re.test(txt(b)));
+  const heads = () => Array.from(d.querySelectorAll(".ccol-table thead th")).map(txt).join("|");
+  const colBtn = (re) => Array.from(d.querySelectorAll(".ccol-cols button")).find((b) => re.test(txt(b)));
   check("(columns) Subjects opens with Proposed title hidden (Sam, 2026-12-19)", !/Proposed title/.test(heads()) && /Status/.test(heads()));
-  check("(columns) the body rows match the header", d.querySelector(".ccl-table tbody tr").children.length === d.querySelectorAll(".ccl-table thead th").length);
+  check("(columns) the body rows match the header", d.querySelector(".ccol-table tbody tr").children.length === d.querySelectorAll(".ccol-table thead th").length);
   colBtn(/^Show Proposed title$/).click();
   check("(columns) Show Proposed title brings the column back", /Proposed title/.test(heads()));
   colBtn(/^Hide Status$/).click();
-  check("(columns) Status can be hidden too, and the rows follow", !/Status/.test(heads()) && d.querySelector(".ccl-table tbody tr").children.length === d.querySelectorAll(".ccl-table thead th").length);
+  check("(columns) Status can be hidden too, and the rows follow", !/Status/.test(heads()) && d.querySelector(".ccol-table tbody tr").children.length === d.querySelectorAll(".ccol-table thead th").length);
   colBtn(/^Show Status$/).click();
   colBtn(/^Hide Proposed title$/).click();
-  const itemGrip = d.querySelector('.ccl-grip[aria-label="Resize the item column"]');
+  const itemGrip = d.querySelector('.ccol-grip[aria-label="Resize the item column"]');
   for (let i = 0; i < 40; i++) itemGrip.dispatchEvent(new d.defaultView.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
-  check("(columns) a column resizes down to a sliver, not a 150px floor", /width:\s*24px/.test(d.querySelector(".ccl-table col").getAttribute("style")));
-  d.querySelector(".ccl-curate").click();
-  check("(curate) the panel names the list, not cards", /Curate · Subjects/.test(d.querySelector(".ccl-side").textContent) && !/\bcards\b/i.test(d.querySelector(".ccl-side-h").textContent));
+  check("(columns) a column resizes down to a sliver, not a 150px floor", /width:\s*24px/.test(d.querySelector(".ccol-table col").getAttribute("style")));
+  d.querySelector(".ccol-curate").click();
+  check("(curate) the panel names the list, not cards", /Curate · Subjects/.test(d.querySelector(".ccol-side").textContent) && !/\bcards\b/i.test(d.querySelector(".ccol-side-h").textContent));
 
   const parsed = open.w.CPL_CANONICAL_LISTS.parseCourseIndex(INDEX);
   check("(courses) the index keeps M-ID courses and leaves out C-ID, CCN, and stand-alone rows",
@@ -193,17 +193,17 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
   await settle();
   check("(courses) the showing text tells how to spot CCNs, C-IDs, and M-IDs",
     /ENGL C1000/.test(courses.d.body.textContent) && /ENGL 100/.test(courses.d.body.textContent) && /HIST M1129/.test(courses.d.body.textContent));
-  check("(courses) the row shows the M-ID", /HIST M1129/.test(courses.d.querySelector(".ccl-table").textContent) && !/ENGL C1000/.test(courses.d.querySelector("tbody").textContent));
+  check("(courses) the row shows the M-ID", /HIST M1129/.test(courses.d.querySelector(".ccol-table").textContent) && !/ENGL C1000/.test(courses.d.querySelector("tbody").textContent));
   check("(description) a synthesized description is shown with its source",
-    /A survey of California history/.test(courses.d.querySelector(".ccl-side").textContent) && /local catalog \(representative\/modal\)/.test(courses.d.querySelector(".ccl-side").textContent));
+    /A survey of California history/.test(courses.d.querySelector(".ccol-side").textContent) && /local catalog \(representative\/modal\)/.test(courses.d.querySelector(".ccol-side").textContent));
   check("(description) skills are not invented for the course",
-    /No skill statements are stored on this record/.test(courses.d.querySelector(".ccl-side").textContent));
+    /No skill statements are stored on this record/.test(courses.d.querySelector(".ccol-side").textContent));
 
   let bare = mount("#commons/lists/courses", { teamPass: "correct-horse" });
   await bare.w.CPL_CANONICAL_LISTS.boot(bare.d.getElementById("commons-root"), "courses");
   await settle();
   check("(description) a course with no stored description does not invent one from the title",
-    /No synthesized description is on file/.test(bare.d.querySelector(".ccl-side").textContent) && !/History of California is a/.test(bare.d.querySelector(".ccl-side").textContent));
+    /No synthesized description is on file/.test(bare.d.querySelector(".ccol-side").textContent) && !/History of California is a/.test(bare.d.querySelector(".ccol-side").textContent));
 
   /* P0.1 of the retirement plan: the view loads the course files itself, through COBI's
    * stamped loader, and never waits on a legacy tab to have loaded them first. */
@@ -226,20 +226,20 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
   check("(P0.1) the view asks for the descriptions file itself, once",
     asked.filter(function (s) { return s === "unified_courses_details.js"; }).length === 1);
   check("(P0.1) the description it loaded shows in the sidebar",
-    /Loaded by the lists view itself/.test(own.d.querySelector(".ccl-side").textContent));
+    /Loaded by the lists view itself/.test(own.d.querySelector(".ccol-side").textContent));
 
   let ppm = mount("#commons/lists/ppm", { teamPass: "correct-horse" });
   await ppm.w.CPL_CANONICAL_LISTS.boot(ppm.d.getElementById("commons-root"), "ppm");
   await settle();
-  const link = ppm.d.querySelector('.ccl-table a[href="https://www.bakersfieldcollege.edu/academics/program-mapper.html"]');
+  const link = ppm.d.querySelector('.ccol-table a[href="https://www.bakersfieldcollege.edu/academics/program-mapper.html"]');
   check("(ppm) the entry point is a link that opens in a new tab", !!link && link.getAttribute("target") === "_blank");
-  check("(ppm) the details sidebar repeats that link", !!ppm.d.querySelector('.ccl-side a[href="https://www.bakersfieldcollege.edu/academics/program-mapper.html"]'));
+  check("(ppm) the details sidebar repeats that link", !!ppm.d.querySelector('.ccol-side a[href="https://www.bakersfieldcollege.edu/academics/program-mapper.html"]'));
 
   let slos = mount("#commons/lists/course_slos", { teamPass: "correct-horse" });
   await slos.w.CPL_CANONICAL_LISTS.boot(slos.d.getElementById("commons-root"), "course_slos");
   await settle();
   check("(slos) a course row shows the stored SLO text, not a title paraphrase",
-    /Make a drawing/.test(slos.d.querySelector(".ccl-side").textContent) && /public\.course_outcomes/.test(slos.d.querySelector(".ccl-side").textContent));
+    /Make a drawing/.test(slos.d.querySelector(".ccol-side").textContent) && /public\.course_outcomes/.test(slos.d.querySelector(".ccol-side").textContent));
   const college = slos.d.querySelector('[aria-label="Filter by college"]');
   college.value = "Foothill College";
   college.dispatchEvent(new slos.w.Event("change", { bubbles: true }));
@@ -271,7 +271,7 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
   await w.CPL_COMMONS.boot();
   await settle();
   check("(route) #commons/lists boots the canonical lists inside Commons",
-    w.CPL_CANONICAL_LISTS.address() === "commons/lists/subjects" && !!dom.window.document.querySelector(".ccl-table") && !dom.window.document.querySelector(".cmf-card"));
+    w.CPL_CANONICAL_LISTS.address() === "commons/lists/subjects" && !!dom.window.document.querySelector(".ccol-table") && !dom.window.document.querySelector(".cmf-card"));
 
   const failed = results.filter(function (r) { return !r[1]; });
   results.forEach(function (r) { console.log((r[1] ? "ok  " : "FAIL") + " " + r[0] + (r[1] || !r[2] ? "" : " — " + r[2])); });

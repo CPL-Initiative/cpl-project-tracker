@@ -11,6 +11,9 @@
  * Counts on a tab are the rows that source returned. A figure that is not
  * that payload says "as of" with the read it came from. Personal reviewer
  * names and email addresses are not shown.
+ *
+ * Every class and id here starts "ccol". The Courses list (coci_lookup.js) owns
+ * "ccl-"; the two sheets sharing it broke that list (tests/commons_lists_own_styles.test.js).
  */
 (function () {
   "use strict";
@@ -1246,7 +1249,7 @@
     var box = el("div", { "data-courses": "" });
     b.courses.forEach(function (c) {
       var units = c[3] ? c[3] + (c[3] === 1 ? " unit" : " units") : "Noncredit", d = esc(c[6]);
-      box.appendChild(el("p", { class: "ccl-dd" }, [el("strong", { text: esc(c[2]) || "No course title on file" }),
+      box.appendChild(el("p", { class: "ccol-dd" }, [el("strong", { text: esc(c[2]) || "No course title on file" }),
         el("span", { text: "\n" + [b.colleges[c[0]] || "", c[1], units].filter(Boolean).join(", ") + (c[5] ? "\nCredit recommendation: " + c[5] : "")
           + "\n" + (d ? "Catalog description: " + d : "No catalog description on file.")
           + (d && !c[3] ? "\nRead it as a lead only: descriptions of noncredit courses are often out of date or copied from another course."
@@ -1257,13 +1260,13 @@
   function mapIdsBlock(ids) {
     var L = window.CPL_MAP_LINKS, box = el("div", { "data-map-ids": "" });
     ids.slice(0, 5).forEach(function (id) {
-      var p = el("p", { class: "ccl-dd" });
+      var p = el("p", { class: "ccol-dd" });
       if (L && typeof L.url === "function") {
         p.appendChild(el("a", { href: L.url(id), target: "_blank", rel: "noopener noreferrer", text: id, "aria-label": "Open " + id + " in MAP, opens in a new tab" }));
       } else p.textContent = id;
       box.appendChild(p);
     });
-    if (ids.length > 5) box.appendChild(el("p", { class: "ccl-dd", text: "and " + fmt(ids.length - 5) + " more" }));
+    if (ids.length > 5) box.appendChild(el("p", { class: "ccol-dd", text: "and " + fmt(ids.length - 5) + " more" }));
     return box;
   }
   /* The reference's titles not named the way certifications now are, one batch an issuer, and any family title whose mix
@@ -1429,19 +1432,19 @@
     });
   }
   function focusRow() {
-    var b = state.host && state.host.querySelector('.ccl-table tr[aria-current="true"] .ccl-item-btn');
+    var b = state.host && state.host.querySelector('.ccol-table tr[aria-current="true"] .ccol-item-btn');
     if (b) b.focus();
   }
   function taughtBlock(list) {
     var box = el("div", { "data-taught": "" }), schools = {};
     list.forEach(function (r) { schools[r.school] = 1; });
     var n = Object.keys(schools).length;
-    box.appendChild(el("p", { class: "ccl-dd", text: fmt(list.length) + (list.length === 1 ? " program" : " programs") + " at " + fmt(n) + (n === 1 ? " school" : " schools") }));
-    var ul = el("ul", { class: "ccl-taught" });
+    box.appendChild(el("p", { class: "ccol-dd", text: fmt(list.length) + (list.length === 1 ? " program" : " programs") + " at " + fmt(n) + (n === 1 ? " school" : " schools") }));
+    var ul = el("ul", { class: "ccol-taught" });
     function add(rows) {
       rows.forEach(function (r) {
         ul.appendChild(el("li", {}, [wordBtn(r.title, function () { openRow("offerings", function (x) { return x.code === r.code; }); }),
-          el("span", { class: "ccl-code", text: [r.school, r.county ? r.county + " County" : "", r.taughtBy].filter(Boolean).join(" · ") })]));
+          el("span", { class: "ccol-code", text: [r.school, r.county ? r.county + " County" : "", r.taughtBy].filter(Boolean).join(" · ") })]));
       });
     }
     var sorted = list.slice().sort(function (a, b) { return a.school.localeCompare(b.school) || a.title.localeCompare(b.title); });
@@ -1480,14 +1483,14 @@
   }
   /* The credit section of an open ASE row. Its files (about 7 MB) are read once, on the first ASE row opened. */
   function aseBlock(row) {
-    var box = el("div", { "data-ase": "" }, [el("p", { class: "ccl-dd ccl-empty", role: "status", text: "Reading each college's credit…" })]);
+    var box = el("div", { "data-ase": "" }, [el("p", { class: "ccol-dd ccol-empty", role: "status", text: "Reading each college's credit…" })]);
     var A = window.CPL_COMMONS_ASE;
     A.ready().then(function (M) {
       box.textContent = "";
-      box.appendChild(A.section(M, row.title) || el("p", { class: "ccl-dd ccl-empty", text: "No credit record names this title." }));
+      box.appendChild(A.section(M, row.title) || el("p", { class: "ccol-dd ccol-empty", text: "No credit record names this title." }));
     }, function (e) {
       box.textContent = "";
-      box.appendChild(el("p", { class: "ccl-dd ccl-empty", role: "status", text: "Each college's credit could not be read (" + (e && e.message || e) + "). Open the row again to retry." }));
+      box.appendChild(el("p", { class: "ccol-dd ccol-empty", role: "status", text: "Each college's credit could not be read (" + (e && e.message || e) + "). Open the row again to retry." }));
     });
     return box;
   }
@@ -1706,7 +1709,7 @@
     getJSON("kb/caep_descriptions.json").then(function (j) { offerText = j; }, function () { offerText = { failed: true }; })
       .then(function () {
         if (!state.host || state.tab !== "offerings") return;
-        var on = document.activeElement, held = !!on && on.classList.contains("ccl-item-btn");
+        var on = document.activeElement, held = !!on && on.classList.contains("ccol-item-btn");
         paint();
         if (held) focusRow();
       });
@@ -1840,7 +1843,7 @@
     LISTS.forEach(function (k) {
       var part = host.querySelector('[data-part="' + k + '"] span');
       if (part) part.textContent = tabCount(k);
-      var pill = host.querySelector("#ccl-tab-" + k + " .ccl-pill");
+      var pill = host.querySelector("#ccol-tab-" + k + " .ccol-pill");
       if (pill) pill.textContent = tabCount(k);
     });
     paintKeys();
@@ -1978,7 +1981,7 @@
       if (!part) return;
       var def = lookupGlossary(part);
       if (!def) { frag.appendChild(document.createTextNode(part)); return; }
-      var s = el("span", { class: "ccl-term", tabindex: "0", "data-tip": def, text: part });
+      var s = el("span", { class: "ccol-term", tabindex: "0", "data-tip": def, text: part });
       s.addEventListener("mouseenter", showTip);
       s.addEventListener("focus", showTip);
       s.addEventListener("mouseleave", hideTip);
@@ -1995,166 +1998,166 @@
   }
   function hideTip() { state.tip = null; paintTip(); }
   function paintTip() {
-    var old = document.getElementById("ccl-tip");
+    var old = document.getElementById("ccol-tip");
     if (old) old.parentNode.removeChild(old);
     if (!state.tip) return;
-    var tip = el("div", { id: "ccl-tip", class: "ccl-tip", role: "tooltip" });
+    var tip = el("div", { id: "ccol-tip", class: "ccol-tip", role: "tooltip" });
     tip.style.left = state.tip.x + "px";
     tip.style.top = state.tip.y + "px";
-    tip.appendChild(el("div", { class: "ccl-tip-l", text: state.tip.label }));
+    tip.appendChild(el("div", { class: "ccol-tip-l", text: state.tip.label }));
     tip.appendChild(el("div", { text: state.tip.text }));
     document.body.appendChild(tip);
   }
 
   function ensureCss() {
-    if (document.getElementById("ccl-css")) return;
+    if (document.getElementById("ccol-css")) return;
     var css = [
-      ".ccl{font-family:'Source Sans 3',var(--cmn-sans),sans-serif;color:var(--cmn-ink);background:linear-gradient(180deg,var(--cmn-surface) 0%,var(--cmn-page) 35%,var(--cmn-head-bg) 100%);border-radius:12px;padding:16px clamp(10px,2vw,24px) 24px;}",
-      ".ccl h2,.ccl h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--seal-blue-text);}",
-      ".ccl-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;border-bottom:1px solid var(--cmn-line);padding:0 0 10px;margin:0 0 12px;list-style:none;align-items:start;}",
-      ".ccl-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin:0 0 10px;}",
-      ".ccl-head h2{margin:0;}",
-      ".ccl-head-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;}",
-      ".ccl-hid{flex:1 1 100%;margin:0;font-size:13px;color:var(--cmn-muted);}",
-      ".ccl-panel-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;}",
-      ".ccl-panel-top h3{margin-bottom:4px;}",
-      ".ccl-frame{display:flex;align-items:flex-start;}",
-      ".ccl-main{flex:1 1 0%;min-width:0;container-type:inline-size;}",
-      ".ccl-lc{min-width:0;margin:0;box-sizing:border-box;border:1px solid var(--cmn-line);border-radius:6px;background:var(--cmn-surface);}",
-      ".ccl-lc[data-open]{align-self:stretch;}",
-      ".ccl-lc .ccl-tab{width:100%;border:0;border-radius:5px 5px 0 0;min-height:0;padding:4px 10px 0;}",
-      ".ccl-lc>.ccl-word{font-size:12px;margin:-1px 7px 2px;}",
-      ".ccl-keys{padding:2px 10px 6px;}",
-      ".ccl-kn{margin:0 0 4px;font-size:12px;line-height:16px;}",
-      "a.ccl-kn-n+span{padding-top:4px;}",
-      ".ccl-kn:has(a){display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 4px;align-items:start;}",
-      ".ccl-kn-n{display:block;justify-self:start;min-height:24px;min-width:24px;font-size:inherit;line-height:24px;font-weight:400;color:var(--cmn-link);text-decoration:underline;text-underline-offset:3px;}",
-      ".ccl-desk-top{display:flex;align-items:center;justify-content:space-between;gap:12px;}",
-      ".ccl-desk-top h3{margin:0;font-size:16px;}",
-      ".ccl-ai-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px;}",
-      ".ccl-ai-pick span{display:block;font-size:12px;color:var(--cmn-muted);}",
-      ".ccl-ai-pick select{font:inherit;width:100%;min-height:32px;border:1px solid var(--cmn-muted);border-radius:6px;background:var(--cmn-surface);color:inherit;}",
-      "#ccl-ai-list{margin:0 0 8px;padding-left:22px;line-height:1.45;}",
-      "#ccl-ai-list li{margin:0 0 12px;}",
-      ".ccl-ai-name{font-weight:700;}",
-      "#ccl-ai-list .ccl-src{margin:0;}",
-      "#ccl-ai-list ul{margin:0;padding-left:18px;}#ccl-ai-list ul li{margin:0;}",
-      ".ccl-ai-first{margin:0 0 12px;padding:0 0 8px;border-bottom:1px solid var(--cmn-line);line-height:1.45;}",
-      ".ccl-ai-first span{display:flex;gap:16px;}",
-      ".ccl-ai-go{display:inline-block;min-height:24px;line-height:24px;color:var(--cmn-link);text-decoration:underline;text-underline-offset:2px;}",
-      ".ccl-arr{list-style:none;margin:0 0 8px;padding:0;}",
-      ".ccl-arr li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px;padding:4px 0;border-bottom:1px solid var(--cmn-line-soft);}",
-      ".ccl-arr-n{flex:1 1 140px;}",
-      ".ccl-arr-b{display:flex;gap:12px;}",
-      ".ccl-arr-b .ccl-word{min-width:28px;}",
-      ".ccl-word[disabled]{color:var(--cmn-muted);text-decoration:none;cursor:default;}",
-      ".ccl-tab{font:inherit;font-size:13px;font-weight:600;padding:7px 10px;cursor:pointer;border-radius:6px;border:1px solid var(--cmn-line);background:var(--cmn-surface);color:var(--cmn-ink);display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:36px;min-width:0;text-align:left;}",
-      "@container (max-width:1000px){.ccl-tabs{grid-template-columns:repeat(3,minmax(0,1fr));}}",
-      "@container (max-width:560px){.ccl-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}}",
-      ".ccl-tab[aria-current=true]{font-weight:700;border-color:var(--seal-blue);background:var(--seal-blue);color:var(--on-seal-blue);}",
-      ".ccl-parts{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 6px;}",
-      ".ccl-parts span{font-weight:400;}",
-      ".ccl-taught{list-style:none;margin:4px 0;padding:0;}",
-      ".ccl-taught li{margin:0 0 6px;}",
-      "[data-taught] .ccl-word{text-align:left;padding-left:0;padding-right:0;}",
-      ".ccl-taught .ccl-code{display:block;margin:0;}",
-      ".ccl-pill{font-size:11px;font-weight:400;padding:1px 6px;border-radius:999px;background:var(--cmn-surface);color:var(--cmn-muted);border:1px solid var(--cmn-line);}",
-      ".ccl-tab[aria-current=true] .ccl-pill{background:transparent;color:var(--on-seal-blue);border-color:var(--on-seal-blue);}",
-      ".ccl-cap{font-size:13px;color:var(--cmn-muted);line-height:1.45;margin:0 0 8px;}",
-      ".ccl-tools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:4px 0 8px;}",
-      ".ccl-find{flex:1 1 280px;max-width:520px;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--cmn-line);border-radius:6px;background:var(--cmn-surface);color:inherit;}",
-      ".ccl-word{font:inherit;font-size:13px;background:none;border:none;padding:0 2px;cursor:pointer;color:var(--cmn-link);text-decoration:underline;text-underline-offset:2px;min-height:24px;}",
+      ".ccol{font-family:'Source Sans 3',var(--cmn-sans),sans-serif;color:var(--cmn-ink);background:linear-gradient(180deg,var(--cmn-surface) 0%,var(--cmn-page) 35%,var(--cmn-head-bg) 100%);border-radius:12px;padding:16px clamp(10px,2vw,24px) 24px;}",
+      ".ccol h2,.ccol h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--seal-blue-text);}",
+      ".ccol-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;border-bottom:1px solid var(--cmn-line);padding:0 0 10px;margin:0 0 12px;list-style:none;align-items:start;}",
+      ".ccol-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin:0 0 10px;}",
+      ".ccol-head h2{margin:0;}",
+      ".ccol-head-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;}",
+      ".ccol-hid{flex:1 1 100%;margin:0;font-size:13px;color:var(--cmn-muted);}",
+      ".ccol-panel-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;}",
+      ".ccol-panel-top h3{margin-bottom:4px;}",
+      ".ccol-frame{display:flex;align-items:flex-start;}",
+      ".ccol-main{flex:1 1 0%;min-width:0;container-type:inline-size;}",
+      ".ccol-lc{min-width:0;margin:0;box-sizing:border-box;border:1px solid var(--cmn-line);border-radius:6px;background:var(--cmn-surface);}",
+      ".ccol-lc[data-open]{align-self:stretch;}",
+      ".ccol-lc .ccol-tab{width:100%;border:0;border-radius:5px 5px 0 0;min-height:0;padding:4px 10px 0;}",
+      ".ccol-lc>.ccol-word{font-size:12px;margin:-1px 7px 2px;}",
+      ".ccol-keys{padding:2px 10px 6px;}",
+      ".ccol-kn{margin:0 0 4px;font-size:12px;line-height:16px;}",
+      "a.ccol-kn-n+span{padding-top:4px;}",
+      ".ccol-kn:has(a){display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 4px;align-items:start;}",
+      ".ccol-kn-n{display:block;justify-self:start;min-height:24px;min-width:24px;font-size:inherit;line-height:24px;font-weight:400;color:var(--cmn-link);text-decoration:underline;text-underline-offset:3px;}",
+      ".ccol-desk-top{display:flex;align-items:center;justify-content:space-between;gap:12px;}",
+      ".ccol-desk-top h3{margin:0;font-size:16px;}",
+      ".ccol-ai-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px;}",
+      ".ccol-ai-pick span{display:block;font-size:12px;color:var(--cmn-muted);}",
+      ".ccol-ai-pick select{font:inherit;width:100%;min-height:32px;border:1px solid var(--cmn-muted);border-radius:6px;background:var(--cmn-surface);color:inherit;}",
+      "#ccol-ai-list{margin:0 0 8px;padding-left:22px;line-height:1.45;}",
+      "#ccol-ai-list li{margin:0 0 12px;}",
+      ".ccol-ai-name{font-weight:700;}",
+      "#ccol-ai-list .ccol-src{margin:0;}",
+      "#ccol-ai-list ul{margin:0;padding-left:18px;}#ccol-ai-list ul li{margin:0;}",
+      ".ccol-ai-first{margin:0 0 12px;padding:0 0 8px;border-bottom:1px solid var(--cmn-line);line-height:1.45;}",
+      ".ccol-ai-first span{display:flex;gap:16px;}",
+      ".ccol-ai-go{display:inline-block;min-height:24px;line-height:24px;color:var(--cmn-link);text-decoration:underline;text-underline-offset:2px;}",
+      ".ccol-arr{list-style:none;margin:0 0 8px;padding:0;}",
+      ".ccol-arr li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px;padding:4px 0;border-bottom:1px solid var(--cmn-line-soft);}",
+      ".ccol-arr-n{flex:1 1 140px;}",
+      ".ccol-arr-b{display:flex;gap:12px;}",
+      ".ccol-arr-b .ccol-word{min-width:28px;}",
+      ".ccol-word[disabled]{color:var(--cmn-muted);text-decoration:none;cursor:default;}",
+      ".ccol-tab{font:inherit;font-size:13px;font-weight:600;padding:7px 10px;cursor:pointer;border-radius:6px;border:1px solid var(--cmn-line);background:var(--cmn-surface);color:var(--cmn-ink);display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:36px;min-width:0;text-align:left;}",
+      "@container (max-width:1000px){.ccol-tabs{grid-template-columns:repeat(3,minmax(0,1fr));}}",
+      "@container (max-width:560px){.ccol-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}}",
+      ".ccol-tab[aria-current=true]{font-weight:700;border-color:var(--seal-blue);background:var(--seal-blue);color:var(--on-seal-blue);}",
+      ".ccol-parts{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 6px;}",
+      ".ccol-parts span{font-weight:400;}",
+      ".ccol-taught{list-style:none;margin:4px 0;padding:0;}",
+      ".ccol-taught li{margin:0 0 6px;}",
+      "[data-taught] .ccol-word{text-align:left;padding-left:0;padding-right:0;}",
+      ".ccol-taught .ccol-code{display:block;margin:0;}",
+      ".ccol-pill{font-size:11px;font-weight:400;padding:1px 6px;border-radius:999px;background:var(--cmn-surface);color:var(--cmn-muted);border:1px solid var(--cmn-line);}",
+      ".ccol-tab[aria-current=true] .ccol-pill{background:transparent;color:var(--on-seal-blue);border-color:var(--on-seal-blue);}",
+      ".ccol-cap{font-size:13px;color:var(--cmn-muted);line-height:1.45;margin:0 0 8px;}",
+      ".ccol-tools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:4px 0 8px;}",
+      ".ccol-find{flex:1 1 280px;max-width:520px;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--cmn-line);border-radius:6px;background:var(--cmn-surface);color:inherit;}",
+      ".ccol-word{font:inherit;font-size:13px;background:none;border:none;padding:0 2px;cursor:pointer;color:var(--cmn-link);text-decoration:underline;text-underline-offset:2px;min-height:24px;}",
       /* A trial on this page alone (Sam, 2026-12-24): "we could get away with just the blue font and no underline to
          indicate clickable. let's try". The underline comes back under the pointer and on focus. */
-      ".ccl :is(.ccl-word,.ccl-kn-n,.ccl-ai-go,.ccl-item-btn,.ccl-dd a):not(:hover):not(:focus-visible),#tab-commons:has(.ccl) .cpl-back-needs a:not(:hover):not(:focus-visible){text-decoration:none;}",
-      ".ccl-word[aria-pressed=true]{color:inherit;text-decoration:none;font-weight:600;}",
-      ".ccl-curate{font:inherit;font-size:13px;font-weight:600;padding:7px 16px;margin-left:6px;border-radius:6px;cursor:pointer;border:1px solid var(--seal-blue);background:var(--seal-blue);color:var(--on-seal-blue);min-height:32px;}",
-      ".ccl-note{font-size:12px;color:var(--cmn-muted);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0 0 6px;}",
-      ".ccl-split{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:0;}",
-      ".ccl-scroller{flex:1 1 0%;min-width:320px;border:1px solid var(--cmn-line);border-radius:6px;overflow:auto;max-height:75vh;}",
-      ".ccl-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;line-height:1.35;}",
-      ".ccl-table th{position:sticky;top:0;z-index:1;background:var(--cmn-head-bg);color:var(--cmn-heading);text-align:center;font-weight:700;padding:6px 8px;border-bottom:1px solid var(--cmn-line);}",
-      ".ccl-table th button{font-weight:700;}",
-      ".ccl-table th.ccl-item{text-align:left;}",
-      ".ccl-table tbody tr{background:var(--cmn-surface);}",
-      ".ccl-table td{padding:3px 8px;border-bottom:1px solid var(--cmn-line-soft);vertical-align:middle;}",
-      ".ccl-nowrap td,.ccl-nowrap th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
-      ".ccl-wrap td{white-space:normal;overflow-wrap:anywhere;vertical-align:top;}",
-      ".ccl-item-btn{font:inherit;background:none;border:none;padding:0;margin:0;color:var(--cmn-link);text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left;min-height:24px;min-width:24px;}",
-      ".ccl-code{color:var(--cmn-muted);margin-left:6px;}",
-      ".ccl-center{text-align:center;}",
-      ".ccl-left{text-align:left;}",
-      ".ccl-grip{position:absolute;top:-4px;right:-8px;width:16px;height:calc(100% + 8px);cursor:col-resize;touch-action:none;border-right:1px solid var(--cmn-line);}",
-      ".ccl-sidegrip{flex:0 0 14px;align-self:stretch;cursor:col-resize;touch-action:none;display:flex;align-items:center;justify-content:center;}",
-      ".ccl-sidegrip i{width:2px;height:48px;border-radius:2px;background:var(--cmn-line);display:block;}",
-      ".ccl-side{position:sticky;top:8px;border:1px solid var(--cmn-line);border-radius:10px;overflow:hidden;max-height:calc(100vh - 16px);display:flex;flex-direction:column;background:var(--cmn-surface);}",
-      ".ccl-side-h{padding:8px 12px;border-bottom:1px solid var(--cmn-line);background:var(--cmn-head-bg);font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:15px;color:var(--seal-blue-text);}",
-      ".ccl-side-b{padding:12px 16px 16px;overflow:auto;font-size:13px;}",
-      ".ccl-dt{font-size:11px;font-weight:600;color:var(--cmn-muted);margin:0 0 2px;}",
-      ".ccl-dd{margin:0 0 8px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-line;}",
-      ".ccl-dd a{display:inline-block;min-height:24px;line-height:24px;color:var(--cobalt);text-decoration:underline;text-underline-offset:3px;}",
-      ".ccl-src{font-size:12px;color:var(--cmn-muted);margin:2px 0 6px;}",
-      ".ccl-empty{color:var(--cmn-muted);}",
-      ".ccl-term{border-bottom:1px dotted var(--seal-blue-text);cursor:help;}",
-      ".ccl-tip{position:fixed;max-width:300px;z-index:9999;pointer-events:none;background:var(--seal-blue);color:var(--on-seal-blue);padding:8px 11px;border-radius:7px;font-size:12px;line-height:1.4;font-family:'Source Sans 3',sans-serif;}",
-      ".ccl-tip-l{font-weight:700;margin-bottom:2px;}",
-      ".ccl-more{display:flex;justify-content:center;padding:8px 10px;}",
-      ".ccl-act{font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer;border:1px solid var(--seal-blue);background:var(--seal-blue);color:var(--on-seal-blue);}",
-      ".ccl-act.ccl-quiet{background:var(--cmn-surface);color:inherit;border-color:var(--cmn-line);}",
-      ".ccl-prompt{white-space:pre-wrap;word-break:break-word;max-height:180px;overflow:auto;background:var(--cmn-head-bg);border:1px solid var(--cmn-line);border-radius:6px;padding:6px 8px;margin:0 0 8px;}",
-      ".ccl-prompt:empty{display:none;}",
-      ".ccl-round{border:1px solid var(--cmn-line);border-radius:8px;padding:8px 10px;margin:0 0 8px;}",
-      ".ccl-round:focus-visible{outline:2px solid var(--seal-blue);outline-offset:2px;}",
-      ".ccl-card{border:1px solid var(--cmn-line);border-radius:8px;padding:8px 10px;margin:0 0 8px;}",
+      ".ccol :is(.ccol-word,.ccol-kn-n,.ccol-ai-go,.ccol-item-btn,.ccol-dd a):not(:hover):not(:focus-visible),#tab-commons:has(.ccol) .cpl-back-needs a:not(:hover):not(:focus-visible){text-decoration:none;}",
+      ".ccol-word[aria-pressed=true]{color:inherit;text-decoration:none;font-weight:600;}",
+      ".ccol-curate{font:inherit;font-size:13px;font-weight:600;padding:7px 16px;margin-left:6px;border-radius:6px;cursor:pointer;border:1px solid var(--seal-blue);background:var(--seal-blue);color:var(--on-seal-blue);min-height:32px;}",
+      ".ccol-note{font-size:12px;color:var(--cmn-muted);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0 0 6px;}",
+      ".ccol-split{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:0;}",
+      ".ccol-scroller{flex:1 1 0%;min-width:320px;border:1px solid var(--cmn-line);border-radius:6px;overflow:auto;max-height:75vh;}",
+      ".ccol-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;line-height:1.35;}",
+      ".ccol-table th{position:sticky;top:0;z-index:1;background:var(--cmn-head-bg);color:var(--cmn-heading);text-align:center;font-weight:700;padding:6px 8px;border-bottom:1px solid var(--cmn-line);}",
+      ".ccol-table th button{font-weight:700;}",
+      ".ccol-table th.ccol-item{text-align:left;}",
+      ".ccol-table tbody tr{background:var(--cmn-surface);}",
+      ".ccol-table td{padding:3px 8px;border-bottom:1px solid var(--cmn-line-soft);vertical-align:middle;}",
+      ".ccol-nowrap td,.ccol-nowrap th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
+      ".ccol-wrap td{white-space:normal;overflow-wrap:anywhere;vertical-align:top;}",
+      ".ccol-item-btn{font:inherit;background:none;border:none;padding:0;margin:0;color:var(--cmn-link);text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left;min-height:24px;min-width:24px;}",
+      ".ccol-code{color:var(--cmn-muted);margin-left:6px;}",
+      ".ccol-center{text-align:center;}",
+      ".ccol-left{text-align:left;}",
+      ".ccol-grip{position:absolute;top:-4px;right:-8px;width:16px;height:calc(100% + 8px);cursor:col-resize;touch-action:none;border-right:1px solid var(--cmn-line);}",
+      ".ccol-sidegrip{flex:0 0 14px;align-self:stretch;cursor:col-resize;touch-action:none;display:flex;align-items:center;justify-content:center;}",
+      ".ccol-sidegrip i{width:2px;height:48px;border-radius:2px;background:var(--cmn-line);display:block;}",
+      ".ccol-side{position:sticky;top:8px;border:1px solid var(--cmn-line);border-radius:10px;overflow:hidden;max-height:calc(100vh - 16px);display:flex;flex-direction:column;background:var(--cmn-surface);}",
+      ".ccol-side-h{padding:8px 12px;border-bottom:1px solid var(--cmn-line);background:var(--cmn-head-bg);font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:15px;color:var(--seal-blue-text);}",
+      ".ccol-side-b{padding:12px 16px 16px;overflow:auto;font-size:13px;}",
+      ".ccol-dt{font-size:11px;font-weight:600;color:var(--cmn-muted);margin:0 0 2px;}",
+      ".ccol-dd{margin:0 0 8px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-line;}",
+      ".ccol-dd a{display:inline-block;min-height:24px;line-height:24px;color:var(--cobalt);text-decoration:underline;text-underline-offset:3px;}",
+      ".ccol-src{font-size:12px;color:var(--cmn-muted);margin:2px 0 6px;}",
+      ".ccol-empty{color:var(--cmn-muted);}",
+      ".ccol-term{border-bottom:1px dotted var(--seal-blue-text);cursor:help;}",
+      ".ccol-tip{position:fixed;max-width:300px;z-index:9999;pointer-events:none;background:var(--seal-blue);color:var(--on-seal-blue);padding:8px 11px;border-radius:7px;font-size:12px;line-height:1.4;font-family:'Source Sans 3',sans-serif;}",
+      ".ccol-tip-l{font-weight:700;margin-bottom:2px;}",
+      ".ccol-more{display:flex;justify-content:center;padding:8px 10px;}",
+      ".ccol-act{font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer;border:1px solid var(--seal-blue);background:var(--seal-blue);color:var(--on-seal-blue);}",
+      ".ccol-act.ccol-quiet{background:var(--cmn-surface);color:inherit;border-color:var(--cmn-line);}",
+      ".ccol-prompt{white-space:pre-wrap;word-break:break-word;max-height:180px;overflow:auto;background:var(--cmn-head-bg);border:1px solid var(--cmn-line);border-radius:6px;padding:6px 8px;margin:0 0 8px;}",
+      ".ccol-prompt:empty{display:none;}",
+      ".ccol-round{border:1px solid var(--cmn-line);border-radius:8px;padding:8px 10px;margin:0 0 8px;}",
+      ".ccol-round:focus-visible{outline:2px solid var(--seal-blue);outline-offset:2px;}",
+      ".ccol-card{border:1px solid var(--cmn-line);border-radius:8px;padding:8px 10px;margin:0 0 8px;}",
       /* AI Assist leads each Curate card as a filled Chancellor's Office blue button (Sam, 2026-12-22: he could not
          find the underlined word at the card's foot). White on --seal-blue is 12.9:1; the border takes
          --seal-blue-text so the edge and focus ring read 5.6:1 on the dark card, where the navy alone reads 1.15:1. */
-      ".ccl-card-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 6px;}",
-      ".ccl-card-top .ccl-src{margin:0;flex:1 1 auto;}",
-      ".ccl-assist{font:inherit;font-size:13px;font-weight:700;padding:6px 14px;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--seal-blue-text);background:var(--seal-blue);color:var(--on-seal-blue);}",
-      ".ccl-assist:hover{text-decoration:underline;text-underline-offset:3px;box-shadow:0 0 0 2px var(--cmn-surface),0 0 0 4px var(--seal-blue-text);}",
-      ".ccl .ccl-assist:focus-visible{outline:3px solid var(--seal-blue-text);outline-offset:3px;}",
-      ".ccl-sumwrap{overflow-x:auto;max-width:100%;}",
-      ".ccl-sum{width:100%;min-width:480px;table-layout:fixed;overflow-wrap:anywhere;border-collapse:collapse;font-size:13px;margin-top:8px;}",
-      ".ccl-sum th,.ccl-sum td{border-bottom:1px solid var(--cmn-line);padding:6px 8px;text-align:left;vertical-align:top;}",
-      ".ccl-sum th{font-weight:700;}",
-      ".ccl-err{color:var(--cmn-ink);background:var(--cmn-ask-bg);padding:8px 10px;border-radius:6px;}",
-      ".ccl-table tr[aria-current=true]{background:var(--cmn-head-bg);}",
-      ".ccl :focus-visible{outline:2px solid var(--cmn-accent);outline-offset:2px;}",
+      ".ccol-card-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 6px;}",
+      ".ccol-card-top .ccol-src{margin:0;flex:1 1 auto;}",
+      ".ccol-assist{font:inherit;font-size:13px;font-weight:700;padding:6px 14px;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--seal-blue-text);background:var(--seal-blue);color:var(--on-seal-blue);}",
+      ".ccol-assist:hover{text-decoration:underline;text-underline-offset:3px;box-shadow:0 0 0 2px var(--cmn-surface),0 0 0 4px var(--seal-blue-text);}",
+      ".ccol .ccol-assist:focus-visible{outline:3px solid var(--seal-blue-text);outline-offset:3px;}",
+      ".ccol-sumwrap{overflow-x:auto;max-width:100%;}",
+      ".ccol-sum{width:100%;min-width:480px;table-layout:fixed;overflow-wrap:anywhere;border-collapse:collapse;font-size:13px;margin-top:8px;}",
+      ".ccol-sum th,.ccol-sum td{border-bottom:1px solid var(--cmn-line);padding:6px 8px;text-align:left;vertical-align:top;}",
+      ".ccol-sum th{font-weight:700;}",
+      ".ccol-err{color:var(--cmn-ink);background:var(--cmn-ask-bg);padding:8px 10px;border-radius:6px;}",
+      ".ccol-table tr[aria-current=true]{background:var(--cmn-head-bg);}",
+      ".ccol :focus-visible{outline:2px solid var(--cmn-accent);outline-offset:2px;}",
       /* The debut look (Sam, 2026-12-24): a masthead, the cards as one sheet rising out of it, AI Assist the only gold. */
-      ".ccl{background:var(--cmn-surface);padding:0 32px 36px;}",
-      ".ccl:not(:has(.ccl-head)){padding-top:16px;}",
-      ".ccl-head{margin:0 -32px;padding:28px 32px 92px;background:var(--seal-blue);color:var(--on-seal-blue);border-radius:12px 12px 0 0;}",
-      ".ccl .ccl-head h2{font-size:38px;line-height:1.1;color:var(--on-seal-blue);}",
-      ".ccl-intro{margin:6px 0 0;font-size:15px;color:color-mix(in srgb,var(--on-seal-blue) 82%,var(--seal-blue));}",
-      ".ccl-head .ccl-word,.ccl-head .ccl-hid{color:var(--on-seal-blue);font-size:14px;}",
-      ".ccl .ccl-head :focus-visible{outline-color:var(--on-seal-blue);}",
-      "#ccl-ai-open{font-size:14px;padding:8px 18px;background:var(--cmn-gold);border-color:var(--cmn-gold);color:var(--cmn-ask-fg);}",
-      ".ccl-frame{margin-top:-64px;position:relative;}",
-      ".ccl-tabs{gap:1px;padding:0;border:0;background:var(--cmn-line);border-radius:8px;overflow:hidden;align-items:stretch;margin-bottom:32px;box-shadow:0 12px 32px color-mix(in srgb,var(--seal-blue) 14%,transparent);}",
-      ".ccl-lc{position:relative;border:0;border-radius:0;padding:12px 6px;min-height:92px;cursor:pointer;}.ccl-lc:hover{background:var(--cmn-head-bg);}.ccl-lc:focus{outline:none;}",
-      ".ccl-lc:has(>[aria-current=true]){background:var(--cmn-head-bg);box-shadow:inset 0 0 0 1px var(--cmn-line);}",
-      ".ccl-lc .ccl-tab,.ccl-lc .ccl-tab[aria-current=true]{background:none;font-size:16px;font-weight:600;color:var(--seal-blue-text);}",
-      ".ccl-lc .ccl-tab .ccl-pill,.ccl-lc .ccl-tab[aria-current=true] .ccl-pill{border:0;background:none;padding:0;font-size:13px;color:var(--cmn-ink-2);}",
-      ".ccl-prog{height:38px;margin:2px 10px 0;font-size:13px;line-height:24px;color:var(--cmn-ink-2);white-space:nowrap;}",
-      ".ccl-prog i{display:block;height:3px;margin-top:8px;border-radius:2px;background:color-mix(in srgb,var(--seal-blue-text) 16%,transparent);}",
-      ".ccl-prog b{display:block;height:3px;border-radius:2px;background:var(--seal-blue-text);}",
-      ".ccl-open{position:absolute;right:9px;top:44px;width:28px;height:24px;padding:0;border:0;background:none;cursor:pointer;}",
-      ".ccl-open::before{content:'';position:absolute;right:8px;top:7px;width:7px;height:7px;border:solid var(--cmn-muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .15s;}",
-      ".ccl-open:hover::before{border-color:var(--seal-blue-text);}",
-      ".ccl-open[aria-expanded=true]::before{transform:translateY(4px) rotate(225deg);}",
-      ".ccl-keys{padding:8px 10px 4px;}.ccl-kn{font-size:13px;line-height:18px;}.ccl-kn:has(a){grid-template-columns:52px minmax(0,1fr);}",
-      ".ccl-panel-top h3{font-size:24px;}",
-      ".ccl-scroller{border:0;border-radius:0;}.ccl-table{font-size:13px;}.ccl-table td{padding:5px 12px;}.ccl-table th{background:var(--cmn-surface);border-bottom:2px solid var(--seal-blue-text);padding:8px 12px;}",
-      ".ccl-side-h{background:none;font-size:18px;padding:12px 16px 8px;border:0;}",
-      "@media (max-width:900px){.ccl{padding:0 14px 24px;}.ccl-head{margin:0 -14px;padding:22px 16px 86px;}.ccl .ccl-head h2{font-size:32px;}.ccl-lc{padding:10px 2px;}.ccl-prog{font-size:12px;white-space:normal;height:auto;min-height:38px;padding-right:22px;line-height:16px;}.ccl-prog i{margin-right:-22px;}.ccl-open{top:37px;}}",
-      "@media (prefers-reduced-motion:reduce){.ccl-open::before{transition:none;}}",
-      "@media (max-width:900px){.ccl-frame{flex-direction:column-reverse;align-items:stretch;}.ccl-frame>.ccl-sidegrip{display:none;}.ccl-frame>.ccl-side{margin:0 0 12px;}.ccl-main{flex:none;}.ccl-split{flex-wrap:wrap;}.ccl-side{position:static;flex:1 1 100% !important;width:100% !important;max-width:none;}.ccl-scroller{min-width:0;flex:1 1 100%;}}",
+      ".ccol{background:var(--cmn-surface);padding:0 32px 36px;}",
+      ".ccol:not(:has(.ccol-head)){padding-top:16px;}",
+      ".ccol-head{margin:0 -32px;padding:28px 32px 92px;background:var(--seal-blue);color:var(--on-seal-blue);border-radius:12px 12px 0 0;}",
+      ".ccol .ccol-head h2{font-size:38px;line-height:1.1;color:var(--on-seal-blue);}",
+      ".ccol-intro{margin:6px 0 0;font-size:15px;color:color-mix(in srgb,var(--on-seal-blue) 82%,var(--seal-blue));}",
+      ".ccol-head .ccol-word,.ccol-head .ccol-hid{color:var(--on-seal-blue);font-size:14px;}",
+      ".ccol .ccol-head :focus-visible{outline-color:var(--on-seal-blue);}",
+      "#ccol-ai-open{font-size:14px;padding:8px 18px;background:var(--cmn-gold);border-color:var(--cmn-gold);color:var(--cmn-ask-fg);}",
+      ".ccol-frame{margin-top:-64px;position:relative;}",
+      ".ccol-tabs{gap:1px;padding:0;border:0;background:var(--cmn-line);border-radius:8px;overflow:hidden;align-items:stretch;margin-bottom:32px;box-shadow:0 12px 32px color-mix(in srgb,var(--seal-blue) 14%,transparent);}",
+      ".ccol-lc{position:relative;border:0;border-radius:0;padding:12px 6px;min-height:92px;cursor:pointer;}.ccol-lc:hover{background:var(--cmn-head-bg);}.ccol-lc:focus{outline:none;}",
+      ".ccol-lc:has(>[aria-current=true]){background:var(--cmn-head-bg);box-shadow:inset 0 0 0 1px var(--cmn-line);}",
+      ".ccol-lc .ccol-tab,.ccol-lc .ccol-tab[aria-current=true]{background:none;font-size:16px;font-weight:600;color:var(--seal-blue-text);}",
+      ".ccol-lc .ccol-tab .ccol-pill,.ccol-lc .ccol-tab[aria-current=true] .ccol-pill{border:0;background:none;padding:0;font-size:13px;color:var(--cmn-ink-2);}",
+      ".ccol-prog{height:38px;margin:2px 10px 0;font-size:13px;line-height:24px;color:var(--cmn-ink-2);white-space:nowrap;}",
+      ".ccol-prog i{display:block;height:3px;margin-top:8px;border-radius:2px;background:color-mix(in srgb,var(--seal-blue-text) 16%,transparent);}",
+      ".ccol-prog b{display:block;height:3px;border-radius:2px;background:var(--seal-blue-text);}",
+      ".ccol-open{position:absolute;right:9px;top:44px;width:28px;height:24px;padding:0;border:0;background:none;cursor:pointer;}",
+      ".ccol-open::before{content:'';position:absolute;right:8px;top:7px;width:7px;height:7px;border:solid var(--cmn-muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .15s;}",
+      ".ccol-open:hover::before{border-color:var(--seal-blue-text);}",
+      ".ccol-open[aria-expanded=true]::before{transform:translateY(4px) rotate(225deg);}",
+      ".ccol-keys{padding:8px 10px 4px;}.ccol-kn{font-size:13px;line-height:18px;}.ccol-kn:has(a){grid-template-columns:52px minmax(0,1fr);}",
+      ".ccol-panel-top h3{font-size:24px;}",
+      ".ccol-scroller{border:0;border-radius:0;}.ccol-table{font-size:13px;}.ccol-table td{padding:5px 12px;}.ccol-table th{background:var(--cmn-surface);border-bottom:2px solid var(--seal-blue-text);padding:8px 12px;}",
+      ".ccol-side-h{background:none;font-size:18px;padding:12px 16px 8px;border:0;}",
+      "@media (max-width:900px){.ccol{padding:0 14px 24px;}.ccol-head{margin:0 -14px;padding:22px 16px 86px;}.ccol .ccol-head h2{font-size:32px;}.ccol-lc{padding:10px 2px;}.ccol-prog{font-size:12px;white-space:normal;height:auto;min-height:38px;padding-right:22px;line-height:16px;}.ccol-prog i{margin-right:-22px;}.ccol-open{top:37px;}}",
+      "@media (prefers-reduced-motion:reduce){.ccol-open::before{transition:none;}}",
+      "@media (max-width:900px){.ccol-frame{flex-direction:column-reverse;align-items:stretch;}.ccol-frame>.ccol-sidegrip{display:none;}.ccol-frame>.ccol-side{margin:0 0 12px;}.ccol-main{flex:none;}.ccol-split{flex-wrap:wrap;}.ccol-side{position:static;flex:1 1 100% !important;width:100% !important;max-width:none;}.ccol-scroller{min-width:0;flex:1 1 100%;}}",
       /* The menu button is fixed over the top left at this width (index.html .cpl-hamburger), so the title starts beside it. */
-      "@media (max-width:900px){.ccl-side-h.ccl-desk-top{padding-left:48px;}}",
-      "@media (prefers-reduced-motion:reduce){.ccl-side,.ccl-scroller{scroll-behavior:auto;}}"
+      "@media (max-width:900px){.ccol-side-h.ccol-desk-top{padding-left:48px;}}",
+      "@media (prefers-reduced-motion:reduce){.ccol-side,.ccol-scroller{scroll-behavior:auto;}}"
     ].join("\n");
-    var s = el("style", { id: "ccl-css", text: css });
+    var s = el("style", { id: "ccol-css", text: css });
     document.head.appendChild(s);
   }
 
@@ -2224,12 +2227,12 @@
     var n = row.narrative || {};
     var blocks = [];
     function lines(title, items, empty) {
-      var box = el("div", { class: "ccl-block" });
-      box.appendChild(el("div", { class: "ccl-dt" }, [glossaryNode(title)]));
-      if (!items || !items.length) box.appendChild(el("p", { class: "ccl-dd ccl-empty", text: empty }));
+      var box = el("div", { class: "ccol-block" });
+      box.appendChild(el("div", { class: "ccol-dt" }, [glossaryNode(title)]));
+      if (!items || !items.length) box.appendChild(el("p", { class: "ccol-dd ccol-empty", text: empty }));
       else items.forEach(function (it) {
-        box.appendChild(el("p", { class: "ccl-dd", text: it.text }));
-        if (it.source) box.appendChild(el("p", { class: "ccl-src", text: "Source: " + it.source }));
+        box.appendChild(el("p", { class: "ccol-dd", text: it.text }));
+        if (it.source) box.appendChild(el("p", { class: "ccol-src", text: "Source: " + it.source }));
       });
       return box;
     }
@@ -2238,7 +2241,7 @@
     if (!row.noSlos) blocks.push(lines("SLOs", n.slos, "No student learning outcomes are stored on this record."));
     blocks.push(lines("PLOs", n.plos, "No program learning outcomes are stored on this record."));
     blocks.push(lines("Skills", n.skills, "No skill statements are stored on this record."));
-    if (n.draftNote) blocks.push(el("p", { class: "ccl-src", text: n.draftNote }));
+    if (n.draftNote) blocks.push(el("p", { class: "ccol-src", text: n.draftNote }));
     return blocks;
   }
   function ensureCourseNarrative(row) {
@@ -2264,7 +2267,7 @@
     paint();
   }
   function headerBtn(col, label) {
-    var b = el("button", { type: "button", class: "ccl-word", text: label + (state.sortCol === col ? (state.sortDir === 1 ? " (A to Z)" : " (Z to A)") : "") });
+    var b = el("button", { type: "button", class: "ccol-word", text: label + (state.sortCol === col ? (state.sortDir === 1 ? " (A to Z)" : " (Z to A)") : "") });
     b.addEventListener("click", function () { sortPress(col); });
     return b;
   }
@@ -2287,7 +2290,7 @@
 
   function gripWidth(col) { return { item: 360, subject: 160, status: 120, sure: 120 }[col] || (/^sum/.test(col) ? 200 : 280); }
   function grip(col, label) {
-    var g = el("span", { class: "ccl-grip", "data-grip": col, role: "separator", "aria-orientation": "vertical", "aria-label": "Resize the " + (label || col) + " column", tabindex: "0", title: "Drag to resize",
+    var g = el("span", { class: "ccol-grip", "data-grip": col, role: "separator", "aria-orientation": "vertical", "aria-label": "Resize the " + (label || col) + " column", tabindex: "0", title: "Drag to resize",
       "aria-valuemin": String(COL_MIN), "aria-valuemax": String(COL_MAX), "aria-valuenow": String(Math.round(state.widths[col] != null ? state.widths[col] : gripWidth(col))) });
     function width() {
       if (state.widths[col] != null) return state.widths[col];
@@ -2467,7 +2470,7 @@
     if (n) n.focus();
   }
   function wordBtn(text, on, attrs) {
-    var b = el("button", Object.assign({ type: "button", class: "ccl-word", text: text }, attrs || {}));
+    var b = el("button", Object.assign({ type: "button", class: "ccol-word", text: text }, attrs || {}));
     b.addEventListener("click", on);
     return b;
   }
@@ -2476,11 +2479,11 @@
      keeping all the same size. I want as clea a looks as possible"). What is done, and AI Assist for one list, are in
      AI Assist and beside the open list's name. */
   function keyBody(key) {
-    var L = keyNumbers(key), box = el("div", { class: "ccl-keys", id: "ccl-keys-" + key, role: "group", "aria-label": "Numbers for " + META[key].label });
-    if (!L.length) box.appendChild(el("p", { class: "ccl-kn", text: "No numbers set for this list yet." }));
+    var L = keyNumbers(key), box = el("div", { class: "ccol-keys", id: "ccol-keys-" + key, role: "group", "aria-label": "Numbers for " + META[key].label });
+    if (!L.length) box.appendChild(el("p", { class: "ccol-kn", text: "No numbers set for this list yet." }));
     L.forEach(function (q) {
-      box.appendChild(el("p", { class: "ccl-kn" }, [
-        el("a", { class: "ccl-kn-n", href: q.href, text: q.n == null ? "TBA" : fmt(q.n), "aria-label": (q.n == null ? "TBA" : fmt(q.n)) + " " + q.words }),
+      box.appendChild(el("p", { class: "ccol-kn" }, [
+        el("a", { class: "ccol-kn-n", href: q.href, text: q.n == null ? "TBA" : fmt(q.n), "aria-label": (q.n == null ? "TBA" : fmt(q.n)) + " " + q.words }),
         " ", el("span", { text: q.words })]));
     });
     return box;
@@ -2513,14 +2516,14 @@
   }
   function progressLine(key) {
     var p = PROGRESS[key], l = p && (typeof p[0] === "function" ? p[0]() : goalLine(p[0], p[1]));
-    if (!l || l.n == null || !l.of) return el("div", { class: "ccl-prog", "data-prog": key });
+    if (!l || l.n == null || !l.of) return el("div", { class: "ccol-prog", "data-prog": key });
     var pc = Math.floor(100 * l.n / l.of);
-    return el("div", { class: "ccl-prog", "data-prog": key, title: fmt(l.n) + " of " + fmt(l.of) }, [
+    return el("div", { class: "ccol-prog", "data-prog": key, title: fmt(l.n) + " of " + fmt(l.of) }, [
       el("span", { text: pc + "% " + p[2] }), el("i", { "aria-hidden": "true" }, [el("b", { style: "width:" + pc + "%" })])]);
   }
   /* A small arrow in place of the word Numbers on every card (Sam, 2026-12-24: "a more elegant way with a muted glyph"). */
   function openBtn(key) {
-    var b = el("button", { type: "button", class: "ccl-open", "data-keys": key, "aria-expanded": "false",
+    var b = el("button", { type: "button", class: "ccol-open", "data-keys": key, "aria-expanded": "false",
       "aria-label": "Numbers for " + META[key].label, title: "Show numbers" });
     b.addEventListener("click", function () {
       var L = layout(), row = cardRows().filter(function (r) { return r.some(function (li) { return listOf(li) === key; }); })[0] || [], names = row.map(listOf);
@@ -2532,7 +2535,7 @@
   function listOf(li) { return li.getAttribute("data-list"); }
   /* The cards as they are drawn, row by row. Nothing measured yet (a hidden tab) makes each card its own row. */
   function cardRows() {
-    var ul = state.host && state.host.querySelector(".ccl-tabs"), rows = [], at = null;
+    var ul = state.host && state.host.querySelector(".ccol-tabs"), rows = [], at = null;
     [].forEach.call(ul ? ul.children : [], function (li) {
       if (!rows.length || !li.offsetWidth || li.offsetTop !== at) rows.push([]);
       at = li.offsetTop;
@@ -2541,7 +2544,7 @@
     return rows;
   }
   function showNumbers(li, on) {
-    var b = li.querySelector(".ccl-open"), body = li.querySelector(".ccl-keys");
+    var b = li.querySelector(".ccol-open"), body = li.querySelector(".ccol-keys");
     if (on) li.setAttribute("data-open", "true"); else li.removeAttribute("data-open");
     b.setAttribute("aria-expanded", on ? "true" : "false");
     b.title = on ? "Hide numbers" : "Show numbers";
@@ -2557,13 +2560,13 @@
     var on = rows.map(function (row) { return row.some(function (li) { return open.indexOf(listOf(li)) >= 0; }); });
     rows.forEach(function (row, i) { row.forEach(function (li) { showNumbers(li, on[i]); }); });
     ul.style.gridTemplateRows = rows[0][0].offsetWidth ? on.map(function (x) { return x ? "1fr" : "auto"; }).join(" ") : "";
-    var all = state.host.querySelector("#ccl-keys-all");
+    var all = state.host.querySelector("#ccol-keys-all");
     if (all) all.textContent = on.every(Boolean) ? "Hide numbers" : "Show numbers";
   }
   /* The width decides which cards share a row, so a new width settles them again (the window, or a panel beside the page). */
   var rowWatch = null;
   function watchRows() {
-    var ul = state.host && state.host.querySelector(".ccl-tabs"), was = ul && ul.offsetWidth;
+    var ul = state.host && state.host.querySelector(".ccol-tabs"), was = ul && ul.offsetWidth;
     if (rowWatch) rowWatch.disconnect();
     if (!ul || typeof window.ResizeObserver !== "function") return;
     rowWatch = new window.ResizeObserver(function () {
@@ -2575,14 +2578,14 @@
   }
   function listCards(tab) {
     /* Every card is drawn closed; settleRows opens them once the page has a width. */
-    var ul = el("ul", { class: "ccl-tabs", "aria-label": "Canonical lists" });
+    var ul = el("ul", { class: "ccol-tabs", "aria-label": "Canonical lists" });
     shownLists().forEach(function (key) {
       var on = key === cardOf(tab);
-      var b = el("button", { type: "button", class: "ccl-tab", id: "ccl-tab-" + key, "aria-current": on ? "true" : null, "aria-controls": "ccl-panel" });
+      var b = el("button", { type: "button", class: "ccol-tab", id: "ccol-tab-" + key, "aria-current": on ? "true" : null, "aria-controls": "ccol-panel" });
       b.appendChild(el("span", { text: META[key].label }));
-      b.appendChild(el("span", { class: "ccl-pill", text: tabCount(key) }));
+      b.appendChild(el("span", { class: "ccol-pill", text: tabCount(key) }));
       b.addEventListener("click", function () { openList(key); });
-      var li = el("li", { class: "ccl-lc", "data-list": key, tabindex: "-1" }, [b, progressLine(key), openBtn(key)]);
+      var li = el("li", { class: "ccol-lc", "data-list": key, tabindex: "-1" }, [b, progressLine(key), openBtn(key)]);
       /* The whole card selects its list; its title, arrow and numbers keep their own press. tabindex -1 lets a mouse press
          land on the card, so the title's keyboard ring stays off after it; the Tab key still goes to the title. */
       li.addEventListener("click", function (e) { if (!e.target.closest("a,button")) openList(key); });
@@ -2596,22 +2599,22 @@
     if (!host || !host.querySelectorAll) return;
     function swap(old, now) { if (old && old.textContent !== now.textContent && !old.contains(document.activeElement)) old.parentNode.replaceChild(now, old); }
     shownLists().forEach(function (k) { swap(host.querySelector('[data-prog="' + k + '"]'), progressLine(k)); });
-    shownLists().forEach(function (k) { var old = host.querySelector("#ccl-keys-" + k); if (old) swap(old, keyBody(k)); });
-    if (state.desk === "assist") swap(host.querySelector("#ccl-ai"), assistDesk());
+    shownLists().forEach(function (k) { var old = host.querySelector("#ccol-keys-" + k); if (old) swap(old, keyBody(k)); });
+    if (state.desk === "assist") swap(host.querySelector("#ccol-ai"), assistDesk());
   }
   function deskHead(tab) {
     var L = layout();
-    var ai = el("button", { type: "button", class: "ccl-assist", id: "ccl-ai-open", "aria-expanded": state.desk === "assist" ? "true" : "false", text: "AI Assist" });
+    var ai = el("button", { type: "button", class: "ccol-assist", id: "ccol-ai-open", "aria-expanded": state.desk === "assist" ? "true" : "false", text: "AI Assist" });
     ai.addEventListener("click", function () { openAssist(cardOf(state.tab)); });   /* it starts on the open card; "Look at" widens it */
-    return el("div", { class: "ccl-head" }, [el("div", {}, [el("h2", { id: "ccl-h", text: "Canonical lists" }),
-      el("p", { class: "ccl-intro", text: "The shared names behind credit for prior learning." })]), el("span", { class: "ccl-head-acts" }, [
+    return el("div", { class: "ccol-head" }, [el("div", {}, [el("h2", { id: "ccol-h", text: "Canonical lists" }),
+      el("p", { class: "ccol-intro", text: "The shared names behind credit for prior learning." })]), el("span", { class: "ccol-head-acts" }, [
       wordBtn("Show numbers", function () {
-        L.open = [].every.call(state.host.querySelectorAll(".ccl-lc"), function (li) { return li.hasAttribute("data-open"); }) ? [] : TABS.slice();
+        L.open = [].every.call(state.host.querySelectorAll(".ccol-lc"), function (li) { return li.hasAttribute("data-open"); }) ? [] : TABS.slice();
         keepLayout(); settleRows();
-      }, { id: "ccl-keys-all" }),
-      wordBtn("Arrange lists", function () { state.desk = "arrange"; state.deskSaid = ""; repaint("#ccl-desk-h"); }, { id: "ccl-arrange", "aria-expanded": state.desk === "arrange" ? "true" : "false" }), ai]),
-      L.hidden.length ? el("p", { class: "ccl-hid" }, [fmt(L.hidden.length) + (L.hidden.length === 1 ? " list hidden: " : " lists hidden: ") + L.hidden.map(function (k) { return META[k].label; }).join(", ") + ". ",
-        wordBtn("Show all lists", function () { L.hidden = []; keepLayout(); repaint("#ccl-arrange"); })]) : null]);
+      }, { id: "ccol-keys-all" }),
+      wordBtn("Arrange lists", function () { state.desk = "arrange"; state.deskSaid = ""; repaint("#ccol-desk-h"); }, { id: "ccol-arrange", "aria-expanded": state.desk === "arrange" ? "true" : "false" }), ai]),
+      L.hidden.length ? el("p", { class: "ccol-hid" }, [fmt(L.hidden.length) + (L.hidden.length === 1 ? " list hidden: " : " lists hidden: ") + L.hidden.map(function (k) { return META[k].label; }).join(", ") + ". ",
+        wordBtn("Show all lists", function () { L.hidden = []; keepLayout(); repaint("#ccol-arrange"); })]) : null]);
   }
 
   /* AI Assist: the Priority List's open jobs in its order, then each key number above zero that no open job covers. */
@@ -2670,65 +2673,65 @@
   }
   function openAssist(scope) {
     state.desk = "assist"; state.ai = { scope: scope, pillar: "", all: false, prompt: false, said: "" };
-    repaint("#ccl-desk-h");
+    repaint("#ccol-desk-h");
   }
   /* A long measure comes as lines (commons_front.js metricLines): each stands on its own, and a list of reasons is a list. */
   function metricNode(x) {
     if (!x.lines || !x.lines.length) return x.metric ? el("div", { text: x.metric + (/[.)]$/.test(x.metric) ? "" : ".") }) : null;
-    return el("div", { class: "ccl-ai-lines" }, x.lines.map(function (l) {
+    return el("div", { class: "ccol-ai-lines" }, x.lines.map(function (l) {
       return Array.isArray(l) ? el("ul", {}, l.map(function (t) { return el("li", { text: t }); })) : el("div", { text: l });
     }));
   }
   function assistDesk() {
-    var A = state.ai, L = assistItems(A.scope, A.pillar), box = el("div", { id: "ccl-ai" });
+    var A = state.ai, L = assistItems(A.scope, A.pillar), box = el("div", { id: "ccol-ai" });
     function choose(id, label, opts, val, on) {
       var s = el("select", { id: id, "aria-label": label });
       opts.forEach(function (o) { s.appendChild(el("option", { value: o[0], text: o[1] })); });
       s.value = val;
       s.addEventListener("change", function () { on(s.value); A.all = A.prompt = false; A.said = ""; repaint("#" + id); });
-      return el("label", { class: "ccl-ai-pick" }, [el("span", { text: label }), s]);
+      return el("label", { class: "ccol-ai-pick" }, [el("span", { text: label }), s]);
     }
-    box.appendChild(el("div", { class: "ccl-ai-picks" }, [
-      choose("ccl-ai-scope", "Look at", [["", "All lists"]].concat(layout().order.map(function (k) { return [k, META[k].label]; })), A.scope, function (v) { A.scope = v; }),
-      choose("ccl-ai-pillar", "Needs", [["", "Any attention"]].concat(PILLARS.map(function (p) { return [p, p]; })), A.pillar, function (v) { A.pillar = v; })]));
-    if (PRIO.error) box.appendChild(el("p", { class: "ccl-err", role: "status", text: PRIO.error }));
-    else if (!PRIO.data) { box.appendChild(el("p", { class: "ccl-src", role: "status", text: "Reading the Priority List…" })); return box; }
+    box.appendChild(el("div", { class: "ccol-ai-picks" }, [
+      choose("ccol-ai-scope", "Look at", [["", "All lists"]].concat(layout().order.map(function (k) { return [k, META[k].label]; })), A.scope, function (v) { A.scope = v; }),
+      choose("ccol-ai-pillar", "Needs", [["", "Any attention"]].concat(PILLARS.map(function (p) { return [p, p]; })), A.pillar, function (v) { A.pillar = v; })]));
+    if (PRIO.error) box.appendChild(el("p", { class: "ccol-err", role: "status", text: PRIO.error }));
+    else if (!PRIO.data) { box.appendChild(el("p", { class: "ccol-src", role: "status", text: "Reading the Priority List…" })); return box; }
     var before = jobBefore(A.scope);
-    if (before) box.appendChild(el("p", { class: "ccl-ai-first", "data-first": before.id }, ["Higher-priority job first? " + before.name + ". " + before.why, el("span", {}, [
-      wordBtn("Switch", function () { A.scope = before.to; A.pillar = ""; A.all = A.prompt = false; A.said = ""; repaint("#ccl-desk-h"); }, { id: "ccl-ai-switch", "aria-label": "Switch to " + before.name }),
-      wordBtn("Stay on this card", function () { state.stay[A.scope] = before.id; repaint("#ccl-desk-h"); }, { id: "ccl-ai-stay" })])]));
+    if (before) box.appendChild(el("p", { class: "ccol-ai-first", "data-first": before.id }, ["Higher-priority job first? " + before.name + ". " + before.why, el("span", {}, [
+      wordBtn("Switch", function () { A.scope = before.to; A.pillar = ""; A.all = A.prompt = false; A.said = ""; repaint("#ccol-desk-h"); }, { id: "ccol-ai-switch", "aria-label": "Switch to " + before.name }),
+      wordBtn("Stay on this card", function () { state.stay[A.scope] = before.id; repaint("#ccol-desk-h"); }, { id: "ccol-ai-stay" })])]));
     var shown = A.all ? L.items : L.items.slice(0, 5);
-    box.appendChild(el("p", { class: "ccl-src", role: "status", text: L.items.length ? "Showing " + fmt(shown.length) + " of " + fmt(L.items.length) + ", the most pressing first." : L.unread || PRIO.error ? "Nothing to show from the figures this page could read." : "Nothing is waiting here." }));
-    var ol = el("ol", { id: "ccl-ai-list" });
+    box.appendChild(el("p", { class: "ccol-src", role: "status", text: L.items.length ? "Showing " + fmt(shown.length) + " of " + fmt(L.items.length) + ", the most pressing first." : L.unread || PRIO.error ? "Nothing to show from the figures this page could read." : "Nothing is waiting here." }));
+    var ol = el("ol", { id: "ccol-ai-list" });
     shown.forEach(function (x) {
-      ol.appendChild(el("li", { "data-ai": x.id, "data-kind": x.kind }, [el("div", { class: "ccl-ai-name", text: x.name }),
-        el("div", { class: "ccl-src", text: [x.pillar, A.scope ? "" : listWords(x.lists), x.who].filter(Boolean).join(" · ") }),
+      ol.appendChild(el("li", { "data-ai": x.id, "data-kind": x.kind }, [el("div", { class: "ccol-ai-name", text: x.name }),
+        el("div", { class: "ccol-src", text: [x.pillar, A.scope ? "" : listWords(x.lists), x.who].filter(Boolean).join(" · ") }),
         metricNode(x), x.why ? el("div", { text: x.why }) : null,
-        x.href ? el("a", { class: "ccl-ai-go", href: x.href, text: x.kind === "job" ? "Open the job" : "Open the list", "aria-label": "Open: " + x.name }) : null]));
+        x.href ? el("a", { class: "ccol-ai-go", href: x.href, text: x.kind === "job" ? "Open the job" : "Open the list", "aria-label": "Open: " + x.name }) : null]));
     });
     box.appendChild(ol);
-    if (L.items.length > shown.length) box.appendChild(wordBtn("Show all " + fmt(L.items.length), function () { A.all = true; repaint("#ccl-desk-h"); }, { id: "ccl-ai-all" }));
-    if (L.unread) box.appendChild(el("p", { class: "ccl-src", text: fmt(L.unread) + (L.unread === 1 ? " number reads TBA: its source is not read yet." : " numbers read TBA: their source is not read yet.") }));
-    box.appendChild(el("p", { class: "ccl-src", text: "This order comes from set rules and the figures above. For Claude’s own judgment, copy the prompt and paste it into a Claude chat. " + asOfWords() }));
+    if (L.items.length > shown.length) box.appendChild(wordBtn("Show all " + fmt(L.items.length), function () { A.all = true; repaint("#ccol-desk-h"); }, { id: "ccol-ai-all" }));
+    if (L.unread) box.appendChild(el("p", { class: "ccol-src", text: fmt(L.unread) + (L.unread === 1 ? " number reads TBA: its source is not read yet." : " numbers read TBA: their source is not read yet.") }));
+    box.appendChild(el("p", { class: "ccol-src", text: "This order comes from set rules and the figures above. For Claude’s own judgment, copy the prompt and paste it into a Claude chat. " + asOfWords() }));
     box.appendChild(wordBtn("Copy prompt", function () {
       A.prompt = true; A.said = "Select the prompt below and copy it.";
       var t = deskPrompt(L), clip = typeof navigator !== "undefined" && navigator.clipboard;
-      repaint("#ccl-ai-copy");
-      if (clip && clip.writeText) clip.writeText(t).then(function () { A.said = "Copied. Paste it into a Claude chat."; if (state.desk === "assist" && state.ai === A) repaint("#ccl-ai-copy"); }, function () { /* the prompt shows below */ });
-    }, { id: "ccl-ai-copy" }));
+      repaint("#ccol-ai-copy");
+      if (clip && clip.writeText) clip.writeText(t).then(function () { A.said = "Copied. Paste it into a Claude chat."; if (state.desk === "assist" && state.ai === A) repaint("#ccol-ai-copy"); }, function () { /* the prompt shows below */ });
+    }, { id: "ccol-ai-copy" }));
     if (A.prompt) {
-      box.appendChild(el("p", { class: "ccl-src", role: "status", text: A.said }));
-      box.appendChild(el("pre", { class: "ccl-prompt", id: "ccl-ai-prompt", tabindex: "0", role: "region", "aria-label": "The prompt", text: deskPrompt(L) }));
+      box.appendChild(el("p", { class: "ccol-src", role: "status", text: A.said }));
+      box.appendChild(el("pre", { class: "ccol-prompt", id: "ccol-ai-prompt", tabindex: "0", role: "region", "aria-label": "The prompt", text: deskPrompt(L) }));
     }
     return box;
   }
 
   function arrangeDesk() {
-    var L = layout(), box = el("div", { id: "ccl-arr" }), shown = shownLists().length;
-    box.appendChild(el("p", { class: "ccl-src", text: "Move a list, or hide it. This browser remembers your choice; other people see their own. A hidden list’s work still shows in AI Assist." }));
+    var L = layout(), box = el("div", { id: "ccol-arr" }), shown = shownLists().length;
+    box.appendChild(el("p", { class: "ccol-src", text: "Move a list, or hide it. This browser remembers your choice; other people see their own. A hidden list’s work still shows in AI Assist." }));
     function done(sel, said) { state.deskSaid = said; keepLayout(); repaint(sel); }
     function at(k, to) { return '[data-arr="' + k + ":" + to + '"]:not([disabled])'; }
-    var ol = el("ol", { class: "ccl-arr" });
+    var ol = el("ol", { class: "ccol-arr" });
     L.order.forEach(function (k, i) {
       var hid = L.hidden.indexOf(k) >= 0, name = META[k].label;
       function move(to, verb) {
@@ -2738,22 +2741,22 @@
           done(at(k, verb.toLowerCase()) + "," + at(k, verb === "Down" ? "up" : "down"), name + " is now " + (to + 1) + " of " + L.order.length + ".");
         }, { "data-arr": k + ":" + verb.toLowerCase(), "aria-label": verb + ": " + name, disabled: off ? "" : null });
       }
-      ol.appendChild(el("li", { "data-arr-list": k }, [el("span", { class: "ccl-arr-n", text: name + (hid ? " (hidden)" : "") }), el("span", { class: "ccl-arr-b" }, [move(0, "Top"), move(i - 1, "Up"), move(i + 1, "Down"),
+      ol.appendChild(el("li", { "data-arr-list": k }, [el("span", { class: "ccol-arr-n", text: name + (hid ? " (hidden)" : "") }), el("span", { class: "ccol-arr-b" }, [move(0, "Top"), move(i - 1, "Up"), move(i + 1, "Down"),
         wordBtn(hid ? "Show" : "Hide", function () { toggle(L.hidden, k); done(at(k, "hide"), name + (hid ? " shows again." : " is hidden.")); },
           { "data-arr": k + ":hide", "aria-label": (hid ? "Show: " : "Hide: ") + name, disabled: !hid && shown === 1 ? "" : null })])]));
     });
     box.appendChild(ol);
-    box.appendChild(wordBtn("Use the standard arrangement", function () { L.order = TABS.slice(); L.hidden = []; done("#ccl-arr-reset", "The standard arrangement is back."); }, { id: "ccl-arr-reset" }));
-    box.appendChild(el("p", { class: "ccl-src", role: "status", id: "ccl-arr-said", text: state.deskSaid || "" }));
+    box.appendChild(wordBtn("Use the standard arrangement", function () { L.order = TABS.slice(); L.hidden = []; done("#ccol-arr-reset", "The standard arrangement is back."); }, { id: "ccol-arr-reset" }));
+    box.appendChild(el("p", { class: "ccol-src", role: "status", id: "ccol-arr-said", text: state.deskSaid || "" }));
     return box;
   }
-  function closeDesk() { var from = state.desk; state.desk = ""; repaint(from === "arrange" ? "#ccl-arrange" : "#ccl-ai-open"); }
+  function closeDesk() { var from = state.desk; state.desk = ""; repaint(from === "arrange" ? "#ccol-arrange" : "#ccol-ai-open"); }
   function deskPanel() {
-    var ai = state.desk === "assist", aside = el("aside", { class: "ccl-side", id: "ccl-desk", "aria-labelledby": "ccl-desk-h" });
+    var ai = state.desk === "assist", aside = el("aside", { class: "ccol-side", id: "ccol-desk", "aria-labelledby": "ccol-desk-h" });
     aside.style.width = state.widths.side + "px";
     aside.style.flex = "0 0 " + state.widths.side + "px";
-    aside.appendChild(el("div", { class: "ccl-side-h ccl-desk-top" }, [el("h3", { id: "ccl-desk-h", tabindex: "-1", text: ai ? "What needs attention next" : "Arrange lists" }), wordBtn("Close", closeDesk, { id: "ccl-desk-close" })]));
-    aside.appendChild(el("div", { class: "ccl-side-b" }, [ai ? assistDesk() : arrangeDesk()]));
+    aside.appendChild(el("div", { class: "ccol-side-h ccol-desk-top" }, [el("h3", { id: "ccol-desk-h", tabindex: "-1", text: ai ? "What needs attention next" : "Arrange lists" }), wordBtn("Close", closeDesk, { id: "ccol-desk-close" })]));
+    aside.appendChild(el("div", { class: "ccol-side-b" }, [ai ? assistDesk() : arrangeDesk()]));
     aside.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); closeDesk(); } });
     return aside;
   }
@@ -2764,7 +2767,7 @@
     return Math.max(280, Math.min(760, room ? room - 420 : 760, w));
   }
   function sideGripEl() {
-    var sideGrip = el("div", { class: "ccl-sidegrip", role: "separator", "aria-orientation": "vertical", "aria-label": "Resize sidebar", tabindex: "0", title: "Drag to resize sidebar",
+    var sideGrip = el("div", { class: "ccol-sidegrip", role: "separator", "aria-orientation": "vertical", "aria-label": "Resize sidebar", tabindex: "0", title: "Drag to resize sidebar",
       "aria-valuemin": "280", "aria-valuemax": "760", "aria-valuenow": String(Math.round(state.widths.side)) });
     sideGrip.appendChild(el("i"));
     var sideDrag = null;
@@ -2776,7 +2779,7 @@
     sideGrip.addEventListener("pointermove", function (e) {
       if (!sideDrag) return;
       state.widths.side = clampSide(sideDrag.w - (e.clientX - sideDrag.x));
-      var aside = state.host.querySelector(".ccl-side");
+      var aside = state.host.querySelector(".ccol-side");
       if (aside) { aside.style.width = state.widths.side + "px"; aside.style.flex = "0 0 " + state.widths.side + "px"; }
     });
     sideGrip.addEventListener("pointerup", function () { sideDrag = null; });
@@ -2803,7 +2806,7 @@
     setHash(key);
     if (!bagFor(key).ready) loadTab(key, false).then(paint);
     else paint();
-    var b = state.host && state.host.querySelector(INSIDE[key] ? '[data-part="' + key + '"]' : "#ccl-tab-" + key);
+    var b = state.host && state.host.querySelector(INSIDE[key] ? '[data-part="' + key + '"]' : "#ccol-tab-" + key);
     if (b) b.focus();
   }
 
@@ -2813,34 +2816,34 @@
     if (!host) return;
     ensureCss();
     host.textContent = "";
-    var root = el("div", { class: "ccl", "data-ccl-root": "1" });
+    var root = el("div", { class: "ccol", "data-ccol-root": "1" });
     host.appendChild(root);
     var tab = state.tab;
     var meta = META[tab];
     var bag = bagFor(tab);
     root.appendChild(deskHead(tab));
-    var frame = el("div", { class: "ccl-frame" }), main = el("div", { class: "ccl-main" });
+    var frame = el("div", { class: "ccol-frame" }), main = el("div", { class: "ccol-main" });
     root.appendChild(frame);
     frame.appendChild(main);
     main.appendChild(listCards(tab));
-    var panel = el("div", { id: "ccl-panel", role: "region", "aria-labelledby": "ccl-panel-h" });
+    var panel = el("div", { id: "ccol-panel", role: "region", "aria-labelledby": "ccol-panel-h" });
     main.appendChild(panel);
-    panel.appendChild(el("div", { class: "ccl-panel-top" }, [el("h3", { id: "ccl-panel-h", text: meta.label }),
+    panel.appendChild(el("div", { class: "ccol-panel-top" }, [el("h3", { id: "ccol-panel-h", text: meta.label }),
       wordBtn("AI Assist for this list", function () { openAssist(cardOf(tab)); }, { "data-assist": cardOf(tab) })]));
     var parts = [cardOf(tab)].concat(Object.keys(INSIDE).filter(function (k) { return INSIDE[k] === cardOf(tab); }));
-    if (parts.length > 1) panel.appendChild(el("div", { class: "ccl-parts", role: "group", "aria-label": "Lists in " + META[cardOf(tab)].label }, parts.map(function (k) {
-      var b = el("button", { type: "button", class: "ccl-word", "data-part": k, "aria-pressed": k === tab ? "true" : "false" }, [META[k].label + " (", el("span", { text: tabCount(k) }), ")"]);
+    if (parts.length > 1) panel.appendChild(el("div", { class: "ccol-parts", role: "group", "aria-label": "Lists in " + META[cardOf(tab)].label }, parts.map(function (k) {
+      var b = el("button", { type: "button", class: "ccol-word", "data-part": k, "aria-pressed": k === tab ? "true" : "false" }, [META[k].label + " (", el("span", { text: tabCount(k) }), ")"]);
       b.addEventListener("click", function () { openList(k); var n = state.host.querySelector('[data-part="' + k + '"]'); if (n) n.focus(); });
       return b;
     })));
-    var cap = el("p", { class: "ccl-cap" });
+    var cap = el("p", { class: "ccol-cap" });
     cap.appendChild(glossaryNode(meta.caption));
     panel.appendChild(cap);
-    if (bag.error) panel.appendChild(el("p", { class: "ccl-err", role: "status", text: bag.error }));
-    if (tab === "credentials" && state.aseError) panel.appendChild(el("p", { class: "ccl-err", role: "status", text: state.aseError }));
-    if (tab === "credentials" && state.partnerError) panel.appendChild(el("p", { class: "ccl-err", role: "status", text: state.partnerError }));
-    if (tab === "exhibits" && state.exhibitErr) panel.appendChild(el("p", { class: "ccl-err", role: "status", text: state.exhibitErr }));
-    if (!bag.ready) panel.appendChild(el("p", { class: "ccl-cap", text: bag.loading ? "Reading this list…" : "This list has not loaded." }));
+    if (bag.error) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: bag.error }));
+    if (tab === "credentials" && state.aseError) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: state.aseError }));
+    if (tab === "credentials" && state.partnerError) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: state.partnerError }));
+    if (tab === "exhibits" && state.exhibitErr) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: state.exhibitErr }));
+    if (!bag.ready) panel.appendChild(el("p", { class: "ccol-cap", text: bag.loading ? "Reading this list…" : "This list has not loaded." }));
 
     var rowsAll = shownRows();
     var counts = statusCounts(bag.rows);
@@ -2851,15 +2854,15 @@
         enrichCourses(need).then(function () { if (state.tab === "courses" && state.host) paint(); });
       }
     }
-    var tools = el("div", { class: "ccl-tools" });
-    var find = el("input", { class: "ccl-find", type: "search", value: state.query, "aria-label": "Find in " + meta.label, placeholder: meta.find || ("Find in " + meta.label.toLowerCase()) });
+    var tools = el("div", { class: "ccol-tools" });
+    var find = el("input", { class: "ccol-find", type: "search", value: state.query, "aria-label": "Find in " + meta.label, placeholder: meta.find || ("Find in " + meta.label.toLowerCase()) });
     find.addEventListener("input", function () {
       state.query = find.value;
       state.words = "";
       state.visible = PAGE;
       var pos = find.selectionStart;
       var refocus = function () {
-        var again = state.host && state.host.querySelector(".ccl-find");
+        var again = state.host && state.host.querySelector(".ccol-find");
         if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (e) { /* the box may not support a caret */ } }
       };
       if (SERVER[tab]) loadTab(tab, false).then(function () { paint(); refocus(); });
@@ -2867,7 +2870,7 @@
     });
     tools.appendChild(find);
     function statusBtn(id, label, n) {
-      var b = el("button", { type: "button", class: "ccl-word", "aria-pressed": state.statusFilter === id ? "true" : "false", text: label + " (" + fmt(n) + ")" });
+      var b = el("button", { type: "button", class: "ccol-word", "aria-pressed": state.statusFilter === id ? "true" : "false", text: label + " (" + fmt(n) + ")" });
       b.addEventListener("click", function () { state.statusFilter = id; state.visible = PAGE; paint(); });
       tools.appendChild(b);
     }
@@ -2881,9 +2884,9 @@
       bag.rows.forEach(function (r) {
         Q.list.forEach(function (f) { if (r.queues && r.queues[f.id]) qCounts[f.id] += 1; });
       });
-      var qrow = el("div", { class: "ccl-tools", role: "group", "aria-label": Q.name });
+      var qrow = el("div", { class: "ccol-tools", role: "group", "aria-label": Q.name });
       function qBtn(id, label, n) {
-        var b = el("button", { type: "button", class: "ccl-word", "aria-pressed": state.queueFilter === id ? "true" : "false", text: label + " (" + fmt(n) + ")" });
+        var b = el("button", { type: "button", class: "ccol-word", "aria-pressed": state.queueFilter === id ? "true" : "false", text: label + " (" + fmt(n) + ")" });
         b.addEventListener("click", function () {
           state.queueFilter = tab === "credentials" && state.queueFilter === id ? "all" : id;
           state.visible = PAGE;
@@ -2900,14 +2903,14 @@
       });
     }
     var queue = uncurated(SERVER[tab] ? bag.rows : rowsAll);
-    var cur = el("button", { type: "button", class: "ccl-curate", text: state.curateOpen && !state.desk ? "Close Curate" : ("Curate (" + queue.length + ")") });
+    var cur = el("button", { type: "button", class: "ccol-curate", text: state.curateOpen && !state.desk ? "Close Curate" : ("Curate (" + queue.length + ")") });
     cur.addEventListener("click", function () { state.curateOpen = !(state.curateOpen && !state.desk); state.desk = ""; paint(); });
     if (!meta.readOnly) tools.appendChild(cur);
     panel.appendChild(tools);
     if (qrow && qrow !== tools) panel.appendChild(qrow);
 
     if (FILTERS[tab]) {
-      var filters = el("div", { class: "ccl-tools" });
+      var filters = el("div", { class: "ccol-tools" });
       var col = el("select", { "aria-label": "Filter by college" });
       col.appendChild(el("option", { value: "all", text: "All colleges" + (state.colleges ? " (" + state.colleges.length + ")" : "") }));
       (state.colleges || []).forEach(function (c) { col.appendChild(el("option", { value: c, text: c })); });
@@ -2921,31 +2924,31 @@
       sub.addEventListener("change", function () { state.subject = sub.value; state.visible = PAGE; loadTab(tab, false).then(paint); });
       filters.appendChild(el("label", { text: "Subject " }, [sub]));
       if (state.college !== "all" || state.subject !== "all") {
-        var clear = el("button", { type: "button", class: "ccl-word", text: "Clear filters" });
+        var clear = el("button", { type: "button", class: "ccol-word", text: "Clear filters" });
         clear.addEventListener("click", function () { state.college = "all"; state.subject = "all"; state.visible = PAGE; loadTab(tab, false).then(paint); });
         filters.appendChild(clear);
       }
       panel.appendChild(filters);
     }
 
-    var note = el("div", { class: "ccl-note" });
+    var note = el("div", { class: "ccol-note" });
     var shown = rowsAll.slice(0, state.visible);
     var ofTotal = bag.total != null ? fmt(bag.total) : fmt(bag.rows.length);
     note.appendChild(el("span", { text: "Showing " + fmt(shown.length) + " of " + fmt(rowsAll.length) + " loaded" + (bag.total != null ? " (" + ofTotal + " in this read)" : "") + "." }));
     if (state.sortCol) {
-      var clearSort = el("button", { type: "button", class: "ccl-word", text: "Clear the sort" });
+      var clearSort = el("button", { type: "button", class: "ccol-word", text: "Clear the sort" });
       clearSort.addEventListener("click", function () { state.sortCol = null; state.sortDir = 1; paint(); });
       note.appendChild(clearSort);
     }
-    var wrap = el("button", { type: "button", class: "ccl-word", "aria-pressed": state.wrap ? "true" : "false", text: "Wrap text" });
+    var wrap = el("button", { type: "button", class: "ccol-word", "aria-pressed": state.wrap ? "true" : "false", text: "Wrap text" });
     wrap.addEventListener("click", function () { state.wrap = !state.wrap; paint(); });
     note.appendChild(wrap);
-    var cols = el("span", { class: "ccl-cols", role: "group", "aria-label": "Columns" });
+    var cols = el("span", { class: "ccol-cols", role: "group", "aria-label": "Columns" });
     if (hideableCols(tab).length) cols.appendChild(el("span", { text: "Columns:" }));
     hideableCols(tab).forEach(function (col) {
       var off = colHidden(tab, col);
       var label = (col === "subject" && !FILTERS[tab]) ? "Common subject" : COL_LABEL[col];
-      var b = el("button", { type: "button", class: "ccl-word", text: (off ? "Show " : "Hide ") + label });
+      var b = el("button", { type: "button", class: "ccol-word", text: (off ? "Show " : "Hide ") + label });
       b.addEventListener("click", function () {
         state.hidden[tab] = state.hidden[tab] || {};
         state.hidden[tab][col] = !off;
@@ -2956,13 +2959,13 @@
     note.appendChild(cols);
     panel.appendChild(note);
 
-    var split = el("div", { class: "ccl-split" });
-    var scroller = el("div", { class: "ccl-scroller", tabindex: "0", role: "region", "aria-label": meta.label + " table" });
+    var split = el("div", { class: "ccol-split" });
+    var scroller = el("div", { class: "ccol-scroller", tabindex: "0", role: "region", "aria-label": meta.label + " table" });
     scroller.addEventListener("scroll", function () {
       if (scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight > 120) return;
       more();
     });
-    var table = el("table", { class: "ccl-table " + (state.wrap ? "ccl-wrap" : "ccl-nowrap") });
+    var table = el("table", { class: "ccol-table " + (state.wrap ? "ccol-wrap" : "ccol-nowrap") });
     var colg = el("colgroup");
     var showSubject = SUBJECT_COL[tab] && !colHidden(tab, "subject");
     var showProposed = !meta.readOnly && !colHidden(tab, "proposed");
@@ -2994,7 +2997,7 @@
       cell.appendChild(wrapH);
       return cell;
     }
-    hr.appendChild(th("ccl-item", "item", "Item"));
+    hr.appendChild(th("ccol-item", "item", "Item"));
     if (showSubject) hr.appendChild(th("", "subject", FILTERS[tab] ? "Subject" : "Common subject"));
     if (tab === "ppm") {
       var ep = el("th", { scope: "col", text: "" });
@@ -3020,26 +3023,26 @@
       var active = state.picked[tab] === k;
       var tr = el("tr", { "aria-current": active ? "true" : false });
       tr.addEventListener("click", function () { pick(r); });
-      var td = el("td", { class: "ccl-left" });
-      var btn = el("button", { type: "button", class: "ccl-item-btn", text: rowTitle(tab, r) });
+      var td = el("td", { class: "ccol-left" });
+      var btn = el("button", { type: "button", class: "ccol-item-btn", text: rowTitle(tab, r) });
       btn.addEventListener("click", function (e) { e.stopPropagation(); pick(r); });
       td.appendChild(btn);
-      if (r.code && (tab === "courses" || tab === "credentials")) td.appendChild(el("span", { class: "ccl-code", text: r.code }));
-      if (tab === "credentials" && r.taught) td.appendChild(el("span", { class: "ccl-code", text: fmt(r.taught.length) + (r.taught.length === 1 ? " program" : " programs") }));
-      if (!SUBJECT_COL[tab] && r.also) td.appendChild(el("span", { class: "ccl-code", text: "Also: " + r.also }));
-      if (FILTERS[tab] && (r.college || r.code)) td.appendChild(el("span", { class: "ccl-code", text: [r.college, r.code].filter(Boolean).join(" · ") }));
-      if (tab === "offerings") td.appendChild(el("span", { class: "ccl-code", text: [r.school, r.county ? r.county + " County" : ""].filter(Boolean).join(" · ") }));
+      if (r.code && (tab === "courses" || tab === "credentials")) td.appendChild(el("span", { class: "ccol-code", text: r.code }));
+      if (tab === "credentials" && r.taught) td.appendChild(el("span", { class: "ccol-code", text: fmt(r.taught.length) + (r.taught.length === 1 ? " program" : " programs") }));
+      if (!SUBJECT_COL[tab] && r.also) td.appendChild(el("span", { class: "ccol-code", text: "Also: " + r.also }));
+      if (FILTERS[tab] && (r.college || r.code)) td.appendChild(el("span", { class: "ccol-code", text: [r.college, r.code].filter(Boolean).join(" · ") }));
+      if (tab === "offerings") td.appendChild(el("span", { class: "ccol-code", text: [r.school, r.county ? r.county + " County" : ""].filter(Boolean).join(" · ") }));
       tr.appendChild(td);
       if (tab === "connections") {
-        tr.appendChild(el("td", { class: "ccl-left", text: r.stands }));
-        tr.appendChild(el("td", { class: "ccl-left", text: r.owner }));
+        tr.appendChild(el("td", { class: "ccol-left", text: r.stands }));
+        tr.appendChild(el("td", { class: "ccol-left", text: r.owner }));
       }
       if (tab === "offerings") {
-        tr.appendChild(el("td", { class: "ccl-left", text: r.taughtBy }));
-        tr.appendChild(el("td", { class: "ccl-left", text: r.credential || "None yet" }));
-        tr.appendChild(el("td", { class: "ccl-center" }, [r.sure == null ? "—" : bar100(r.sure, r.credential)]));
+        tr.appendChild(el("td", { class: "ccol-left", text: r.taughtBy }));
+        tr.appendChild(el("td", { class: "ccol-left", text: r.credential || "None yet" }));
+        tr.appendChild(el("td", { class: "ccol-center" }, [r.sure == null ? "—" : bar100(r.sure, r.credential)]));
       }
-      if (showSubject) tr.appendChild(el("td", { class: "ccl-center", text: commonSubject(tab, r) }));
+      if (showSubject) tr.appendChild(el("td", { class: "ccol-center", text: commonSubject(tab, r) }));
       if (tab === "ppm") {
         var linkTd = el("td");
         if (r.entryUrl) {
@@ -3050,21 +3053,21 @@
         } else linkTd.textContent = "—";
         tr.appendChild(linkTd);
       }
-      if (showProposed) tr.appendChild(el("td", { class: "ccl-left", text: rowProposed(tab, r) || "—" }));
-      if (showStatus) tr.appendChild(el("td", { class: "ccl-center", text: rowStatus(tab, r) }));
+      if (showProposed) tr.appendChild(el("td", { class: "ccol-left", text: rowProposed(tab, r) || "—" }));
+      if (showStatus) tr.appendChild(el("td", { class: "ccol-center", text: rowStatus(tab, r) }));
       tb.appendChild(tr);
     });
     table.appendChild(tb);
     scroller.appendChild(table);
     var remaining = rowsAll.length - shown.length;
     if (remaining > 0 || (SERVER[tab] && !bag.done)) {
-      var moreWrap = el("div", { class: "ccl-more" });
-      var moreBtn = el("button", { type: "button", class: "ccl-act ccl-quiet", text: bag.loading ? "Loading…" : ("Load " + PAGE + " more" + (remaining > 0 ? " (" + fmt(remaining) + " loaded remaining)" : "")) });
+      var moreWrap = el("div", { class: "ccol-more" });
+      var moreBtn = el("button", { type: "button", class: "ccol-act ccol-quiet", text: bag.loading ? "Loading…" : ("Load " + PAGE + " more" + (remaining > 0 ? " (" + fmt(remaining) + " loaded remaining)" : "")) });
       moreBtn.addEventListener("click", function () { more(); });
       moreWrap.appendChild(moreBtn);
       scroller.appendChild(moreWrap);
     }
-    if (!shown.length && bag.ready) scroller.appendChild(el("p", { class: "ccl-cap", text: "No row in this read matches." }));
+    if (!shown.length && bag.ready) scroller.appendChild(el("p", { class: "ccol-cap", text: "No row in this read matches." }));
     split.appendChild(scroller);
 
     /* AI Assist and Arrange lists take the sidebar's place beside the whole page; one sidebar at a time. */
@@ -3078,8 +3081,8 @@
     panel.appendChild(split);
 
     panel.appendChild(el("h3", { text: "COBI Collections (current status)" }));
-    panel.appendChild(el("p", { class: "ccl-cap", text: "Each count is the rows this page has read, or an as-of figure named in the list. A list that has not been opened yet has not been counted." }));
-    var sum = el("table", { class: "ccl-sum" });
+    panel.appendChild(el("p", { class: "ccol-cap", text: "Each count is the rows this page has read, or an as-of figure named in the list. A list that has not been opened yet has not been counted." }));
+    var sum = el("table", { class: "ccol-sum" });
     var sh = el("thead");
     var shr = el("tr");
     var sumCols = el("colgroup");
@@ -3104,7 +3107,7 @@
       sb.appendChild(tr);
     });
     sum.appendChild(sb);
-    var region = el("div", { role: "region", "aria-label": "COBI Collections current status", class: "ccl-sumwrap", tabindex: "0" });
+    var region = el("div", { role: "region", "aria-label": "COBI Collections current status", class: "ccol-sumwrap", tabindex: "0" });
     region.appendChild(sum);
     panel.appendChild(region);
     paintTip();
@@ -3130,10 +3133,10 @@
   /* A Curate card's top row: its number (and hold) on the left, AI Assist as the card's first control (Sam,
      2026-12-22). The button runs startAssist exactly as the old word did. */
   function cardTop(card, srcText, tab, r, queue, withAssist) {
-    var top = el("div", { class: "ccl-card-top" });
-    top.appendChild(el("div", { class: "ccl-src", text: srcText }));
+    var top = el("div", { class: "ccol-card-top" });
+    top.appendChild(el("div", { class: "ccol-src", text: srcText }));
     if (withAssist) {
-      var ai = el("button", { type: "button", class: "ccl-assist", text: "AI Assist" });
+      var ai = el("button", { type: "button", class: "ccol-assist", text: "AI Assist" });
       ai.addEventListener("click", function () { startAssist(tab, r, queue); });
       top.appendChild(ai);
     }
@@ -3144,81 +3147,81 @@
   function curateDurable(tab, A, batch, queue, body) {
     var signed = saver().standing() === "signed_in";
     if (!signed) body.appendChild(signInBlock());
-    if (!batch.length) { body.appendChild(el("p", { class: "ccl-empty", text: "Everything loaded in this list is curated." })); return; }
-    var bar = el("div", { class: "ccl-tools" });
+    if (!batch.length) { body.appendChild(el("p", { class: "ccol-empty", text: "Everything loaded in this list is curated." })); return; }
+    var bar = el("div", { class: "ccol-tools" });
     bar.appendChild(el("span", { text: "Next " + batch.length + " of " + queue.length + " to curate" }));
     var confirmable = batch.filter(function (r) { return bulkOk(A, r) && !state.held[rowKey(tab, r)]; });
     if (signed && confirmable.length) {
-      var all = el("button", { type: "button", class: "ccl-act", text: A.confirmAllLabel ? A.confirmAllLabel(confirmable.length) : "Confirm all " + confirmable.length + " as they stand" });
+      var all = el("button", { type: "button", class: "ccol-act", text: A.confirmAllLabel ? A.confirmAllLabel(confirmable.length) : "Confirm all " + confirmable.length + " as they stand" });
       all.addEventListener("click", function () { act(tab, confirmable, "confirm"); });
       bar.appendChild(all);
     }
     body.appendChild(bar);
-    if (A.settle && state.readOff[tab] === "failed") body.appendChild(el("p", { class: "ccl-err", role: "status", text: exhStop({ pending: {} }) }));
+    if (A.settle && state.readOff[tab] === "failed") body.appendChild(el("p", { class: "ccol-err", role: "status", text: exhStop({ pending: {} }) }));
     batch.forEach(function (r, idx) {
       var rk = rowKey(tab, r), may = savesRow(tab, r);
-      var card = el("div", { class: "ccl-card", "data-ccl-card": rk });
+      var card = el("div", { class: "ccol-card", "data-ccol-card": rk });
       cardTop(card, "#" + (idx + 1) + (state.held[rk] ? " · held: " + state.held[rk] : ""), tab, r, queue,
               (signed || !may) && state.editing !== rk && state.editingNote !== rk);
       card.appendChild(el("div", { text: esc(r.title) + (esc(r.code) && tab === "subjects" ? " · " + esc(r.code) : "") }));
       if (r.pending) waitingLines(r).forEach(function (n) { card.appendChild(n); });
-      if (!may) card.appendChild(el("p", { class: "ccl-cap", text: A.confirm(r).error }));
+      if (!may) card.appendChild(el("p", { class: "ccol-cap", text: A.confirm(r).error }));
       else if (signed && state.editing === rk) {
-        var input = el("input", { class: "ccl-find", value: state.draft, "aria-label": A.editLabel });
+        var input = el("input", { class: "ccol-find", value: state.draft, "aria-label": A.editLabel });
         input.addEventListener("input", function () { state.draft = input.value; });
         card.appendChild(input);
         var second2 = A.secondLabel ? A.secondLabel(r) : "";
         if (second2) {
-          var second = el("input", { class: "ccl-find", value: state.draft2, "aria-label": second2 });
+          var second = el("input", { class: "ccol-find", value: state.draft2, "aria-label": second2 });
           second.addEventListener("input", function () { state.draft2 = second.value; });
           card.appendChild(second);
         }
-        var save = el("button", { type: "button", class: "ccl-act", text: "Save" });
+        var save = el("button", { type: "button", class: "ccol-act", text: "Save" });
         save.addEventListener("click", function () { act(tab, [r], "edit", state.draft, second2 ? state.draft2 : null); });
-        var cancel = el("button", { type: "button", class: "ccl-act ccl-quiet", text: "Cancel" });
+        var cancel = el("button", { type: "button", class: "ccol-act ccol-quiet", text: "Cancel" });
         cancel.addEventListener("click", function () { state.editing = null; paint(); });
         card.appendChild(save);
         card.appendChild(cancel);
       } else if (signed && state.editingNote === rk) {
-        var nIn = el("input", { class: "ccl-find", value: state.draftNote || "", "aria-label": "Note" });
+        var nIn = el("input", { class: "ccol-find", value: state.draftNote || "", "aria-label": "Note" });
         nIn.addEventListener("input", function () { state.draftNote = nIn.value; });
         card.appendChild(nIn);
-        var nSave = el("button", { type: "button", class: "ccl-act", text: "Save note" });
+        var nSave = el("button", { type: "button", class: "ccol-act", text: "Save note" });
         nSave.addEventListener("click", function () { act(tab, [r], "note", state.draftNote); });
-        var nCancel = el("button", { type: "button", class: "ccl-act ccl-quiet", text: "Cancel" });
+        var nCancel = el("button", { type: "button", class: "ccol-act ccol-quiet", text: "Cancel" });
         nCancel.addEventListener("click", function () { state.editingNote = null; paint(); });
         card.appendChild(nSave);
         card.appendChild(nCancel);
       } else if (signed) {
-        var ok = el("button", { type: "button", class: "ccl-act", text: A.confirmLabel || "Confirm as it stands" });
+        var ok = el("button", { type: "button", class: "ccol-act", text: A.confirmLabel || "Confirm as it stands" });
         if (A.confirm(r).error || state.busy[rk]) ok.disabled = true;
         ok.addEventListener("click", function () { act(tab, [r], "confirm"); });
-        var edit = el("button", { type: "button", class: "ccl-act ccl-quiet", text: "Edit" });
+        var edit = el("button", { type: "button", class: "ccol-act ccol-quiet", text: "Edit" });
         edit.addEventListener("click", function () { state.editing = rk; state.draft = A.editValue(r); state.draft2 = A.secondValue ? A.secondValue(r) : ""; paint(); });
         card.appendChild(ok);
         card.appendChild(edit);
         if (typeof A.aside === "function") {
-          var asideBtn = el("button", { type: "button", class: "ccl-word", text: A.asideLabel || "Not a topic" });
+          var asideBtn = el("button", { type: "button", class: "ccol-word", text: A.asideLabel || "Not a topic" });
           asideBtn.addEventListener("click", function () { act(tab, [r], "aside"); });
           card.appendChild(asideBtn);
         }
         if (tab === "crs" && typeof A.flag === "function") {
           var flagged = !!r.flagged;
-          var flagBtn = el("button", { type: "button", class: "ccl-word", text: flagged ? "Clear flag" : "Flag" });
+          var flagBtn = el("button", { type: "button", class: "ccol-word", text: flagged ? "Clear flag" : "Flag" });
           flagBtn.addEventListener("click", function () { act(tab, [r], "flag", flagged ? "" : "on"); });
           card.appendChild(flagBtn);
         }
         if (tab === "subjects" && typeof A.note === "function") {
-          var noteBtn = el("button", { type: "button", class: "ccl-act ccl-quiet", text: "Note" });
+          var noteBtn = el("button", { type: "button", class: "ccol-act ccol-quiet", text: "Note" });
           noteBtn.addEventListener("click", function () { state.editingNote = rk; state.draftNote = esc(r.note); paint(); });
           card.appendChild(noteBtn);
         }
         if (state.held[rk]) {
-          var back = el("button", { type: "button", class: "ccl-word", text: "Take back hold" });
+          var back = el("button", { type: "button", class: "ccol-word", text: "Take back hold" });
           back.addEventListener("click", function () { takeHold(tab, r); });
           card.appendChild(back);
         } else {
-          var hold = el("button", { type: "button", class: "ccl-word", text: "Hold" });
+          var hold = el("button", { type: "button", class: "ccol-word", text: "Hold" });
           hold.addEventListener("click", function () {
             var note = typeof window.prompt === "function" ? window.prompt("Why hold it? (optional)", "") : "";
             if (note === null) return;
@@ -3227,15 +3230,15 @@
           card.appendChild(hold);
         }
       }
-      if (state.msg[rk]) card.appendChild(el("p", { class: "ccl-cap", role: "status", text: state.msg[rk] }));
+      if (state.msg[rk]) card.appendChild(el("p", { class: "ccol-cap", role: "status", text: state.msg[rk] }));
       body.appendChild(card);
     });
   }
   /* What a waiting exhibit card shows beside its title: the proposal and why it waits, before any press. */
   function waitingLines(r) {
     var p = r.pending, iss = exhIssuer(p.proposed, p.issuer);
-    return [el("p", { class: "ccl-dd", text: p.proposed ? "Proposed: " + p.proposed + (iss ? " · " + iss : "") : "No title is proposed." }),
-      el("p", { class: "ccl-cap", text: cleanDetail(r.statusRaw) + "." + (p.needsName ? " No issuer page on file names it yet." : "") })];
+    return [el("p", { class: "ccol-dd", text: p.proposed ? "Proposed: " + p.proposed + (iss ? " · " + iss : "") : "No title is proposed." }),
+      el("p", { class: "ccol-cap", text: cleanDetail(r.statusRaw) + "." + (p.needsName ? " No issuer page on file names it yet." : "") })];
   }
   function refusalText(res) {
     var r = res && res.reason;
@@ -3536,30 +3539,30 @@
   function bar100(score, about) {
     var C = window.CPL_COMMONS;
     if (C && typeof C.confBar === "function") { try { var n = C.confBar(score / 100, about || "Match with the item you started from"); if (n && n.nodeType) return n; } catch (e) { /* fall back to the number */ } }
-    return el("span", { class: "ccl-cap", text: "Match " + score + " of 100" });
+    return el("span", { class: "ccol-cap", text: "Match " + score + " of 100" });
   }
   /* P0.4c: a tab with no save adapter gets the group and Copy prompt; nothing in it saves from the page. */
   function assistReadOnly(tab, body) {
     var st = state.assist;
-    var head = el("div", { class: "ccl-tools" });
-    var close = el("button", { type: "button", class: "ccl-word", text: "Back to Curate" });
+    var head = el("div", { class: "ccol-tools" });
+    var close = el("button", { type: "button", class: "ccol-word", text: "Back to Curate" });
     close.addEventListener("click", function () { state.assist = null; paint(); });
     head.appendChild(el("span", { text: "AI Assist" }));
     head.appendChild(close);
     body.appendChild(head);
-    if (st.loading) { body.appendChild(el("p", { class: "ccl-empty", role: "status", text: "Grouping like items." })); return; }
-    if (st.error) { body.appendChild(el("p", { class: "ccl-empty", role: "status", text: st.error })); return; }
+    if (st.loading) { body.appendChild(el("p", { class: "ccol-empty", role: "status", text: "Grouping like items." })); return; }
+    if (st.error) { body.appendChild(el("p", { class: "ccol-empty", role: "status", text: st.error })); return; }
     var n = st.members.length, sig = assistSignal(tab);
-    body.appendChild(el("p", { class: "ccl-cap", text: n + " like item" + (n === 1 ? "" : "s") + ", grouped by shared words and " + sig.label + "." }));
-    if (st.msg) body.appendChild(el("p", { class: "ccl-cap", role: "status", text: st.msg }));
-    body.appendChild(el("p", { class: "ccl-cap", text: ADAPTERS[tab] ? "These titles are already in the reference, so this round saves nothing. Copy the prompt and work the group with the area bot." : "This list does not save from the page yet. Copy the prompt and work the group with the area bot." }));
-    var said = el("p", { class: "ccl-cap", role: "status" }), pre = el("pre", { class: "ccl-cap ccl-prompt" });
-    var cp = el("button", { type: "button", class: "ccl-act", text: "Copy prompt" });
+    body.appendChild(el("p", { class: "ccol-cap", text: n + " like item" + (n === 1 ? "" : "s") + ", grouped by shared words and " + sig.label + "." }));
+    if (st.msg) body.appendChild(el("p", { class: "ccol-cap", role: "status", text: st.msg }));
+    body.appendChild(el("p", { class: "ccol-cap", text: ADAPTERS[tab] ? "These titles are already in the reference, so this round saves nothing. Copy the prompt and work the group with the area bot." : "This list does not save from the page yet. Copy the prompt and work the group with the area bot." }));
+    var said = el("p", { class: "ccol-cap", role: "status" }), pre = el("pre", { class: "ccol-cap ccol-prompt" });
+    var cp = el("button", { type: "button", class: "ccol-act", text: "Copy prompt" });
     cp.addEventListener("click", function () { copyAssist(tab, pre, said); });
     body.appendChild(el("p", {}, [cp]));
     body.appendChild(said);
     body.appendChild(pre);
-    var list = el("ol", { class: "ccl-round", "aria-label": "The group" });
+    var list = el("ol", { class: "ccol-round", "aria-label": "The group" });
     st.members.forEach(function (m, i) {
       var li = el("li");
       var d = sig.detail ? sig.detail(m.item) : "";
@@ -3571,73 +3574,73 @@
   }
   function assistPanel(tab, body) {
     var st = state.assist, signed = saver().standing() === "signed_in", a = adapterFor(tab);
-    var head = el("div", { class: "ccl-tools" });
-    var close = el("button", { type: "button", class: "ccl-word", text: "Back to Curate" });
+    var head = el("div", { class: "ccol-tools" });
+    var close = el("button", { type: "button", class: "ccol-word", text: "Back to Curate" });
     close.addEventListener("click", function () { state.assist = null; paint(); });
     head.appendChild(el("span", { text: "AI Assist" }));
     head.appendChild(close);
     body.appendChild(head);
-    if (st.loading) { body.appendChild(el("p", { class: "ccl-empty", role: "status", text: "Grouping like items." })); return; }
-    if (st.error) { body.appendChild(el("p", { class: "ccl-empty", role: "status", text: st.error })); return; }
+    if (st.loading) { body.appendChild(el("p", { class: "ccol-empty", role: "status", text: "Grouping like items." })); return; }
+    if (st.error) { body.appendChild(el("p", { class: "ccol-empty", role: "status", text: st.error })); return; }
     var n = st.members.length;
-    body.appendChild(el("p", { class: "ccl-cap", text: n + " like item" + (n === 1 ? "" : "s") + ", grouped by shared words and " + assistSignal(tab).label + ". Nothing saves until you press." }));
-    var said = el("p", { class: "ccl-cap", role: "status" }), pre = el("pre", { class: "ccl-cap ccl-prompt" });
-    var cp = el("button", { type: "button", class: "ccl-word", text: "Copy prompt" });
+    body.appendChild(el("p", { class: "ccol-cap", text: n + " like item" + (n === 1 ? "" : "s") + ", grouped by shared words and " + assistSignal(tab).label + ". Nothing saves until you press." }));
+    var said = el("p", { class: "ccol-cap", role: "status" }), pre = el("pre", { class: "ccol-cap ccol-prompt" });
+    var cp = el("button", { type: "button", class: "ccol-word", text: "Copy prompt" });
     cp.addEventListener("click", function () { copyAssist(tab, pre, said); });
     body.appendChild(el("p", {}, [cp]));
     body.appendChild(said);
     body.appendChild(pre);
     if (!signed) body.appendChild(signInBlock());
-    var round = el("div", { class: "ccl-round", role: "group", "aria-label": "Lightning round", tabindex: "0" });
+    var round = el("div", { class: "ccol-round", role: "group", "aria-label": "Lightning round", tabindex: "0" });
     if (st.i >= n) {
-      round.appendChild(el("p", { class: "ccl-empty", text: "Round done. " + st.log.filter(function (e) { return e.kind !== "skip"; }).length + " saved or held." }));
-      var undoLast = el("button", { type: "button", class: "ccl-word", text: "Undo", "aria-keyshortcuts": "u", title: "Key: u" });
+      round.appendChild(el("p", { class: "ccol-empty", text: "Round done. " + st.log.filter(function (e) { return e.kind !== "skip"; }).length + " saved or held." }));
+      var undoLast = el("button", { type: "button", class: "ccol-word", text: "Undo", "aria-keyshortcuts": "u", title: "Key: u" });
       if (st.busy || !st.log.length) undoLast.disabled = true;
       undoLast.addEventListener("click", function () { assistUndo(tab); });
       round.appendChild(undoLast);
     } else if (st.rest) {
       var rest = st.members.slice(st.i).filter(function (m) { return bulkOk(a, m.item); });
       round.appendChild(el("p", { text: a.asideLabel ? "Accept the rest: these " + rest.length + " take their proposed titles." : "Accept the rest: these " + rest.length + " values save as they stand." }));
-      var ul = el("ul", { class: "ccl-cap" });
+      var ul = el("ul", { class: "ccol-cap" });
       rest.forEach(function (m) { ul.appendChild(el("li", { text: esc(m.item.title) + (tab === "subjects" ? " · " + esc(m.item.code) : (m.item.pending ? " becomes " + m.item.pending.proposed : "")) })); });
       round.appendChild(ul);
-      var go = el("button", { type: "button", class: "ccl-act", text: "Save these " + rest.length });
+      var go = el("button", { type: "button", class: "ccol-act", text: "Save these " + rest.length });
       if (!rest.length || st.busy || !signed) go.disabled = true;
       go.addEventListener("click", function () { assistRest(tab); });
-      var no = el("button", { type: "button", class: "ccl-word", text: "Back to the round" });
+      var no = el("button", { type: "button", class: "ccol-word", text: "Back to the round" });
       no.addEventListener("click", function () { st.rest = false; paint(); });
       round.appendChild(go); round.appendChild(no);
     } else {
       var m = st.members[st.i], r = m.item, label2 = a.secondLabel ? a.secondLabel(r) : "";
-      round.appendChild(el("div", { class: "ccl-src", text: "Item " + (st.i + 1) + " of " + n + (st.i === 0 ? ", the item you started from" : "") }));
+      round.appendChild(el("div", { class: "ccol-src", text: "Item " + (st.i + 1) + " of " + n + (st.i === 0 ? ", the item you started from" : "") }));
       round.appendChild(el("div", { text: esc(r.title) + (tab === "subjects" && esc(r.code) ? " · " + esc(r.code) : "") }));
       if (r.pending) waitingLines(r).forEach(function (x) { round.appendChild(x); });
       round.appendChild(bar100(m.score));
       if (st.editing) {
-        var input = el("input", { class: "ccl-find", value: st.draft, "aria-label": a.editLabel });
+        var input = el("input", { class: "ccol-find", value: st.draft, "aria-label": a.editLabel });
         input.addEventListener("input", function () { st.draft = input.value; });
         input.addEventListener("keydown", function (ev) { if (ev.key === "Enter") assistAct(tab, "change", st.draft, label2 ? st.draft2 : null); });
         round.appendChild(input);
         if (label2) {
-          var in2 = el("input", { class: "ccl-find", value: st.draft2, "aria-label": label2 });
+          var in2 = el("input", { class: "ccol-find", value: st.draft2, "aria-label": label2 });
           in2.addEventListener("input", function () { st.draft2 = in2.value; });
           round.appendChild(in2);
         }
-        var sv = el("button", { type: "button", class: "ccl-act", text: "Save" });
+        var sv = el("button", { type: "button", class: "ccol-act", text: "Save" });
         sv.addEventListener("click", function () { assistAct(tab, "change", st.draft, label2 ? st.draft2 : null); });
-        var cn = el("button", { type: "button", class: "ccl-word", text: "Cancel" });
+        var cn = el("button", { type: "button", class: "ccol-word", text: "Cancel" });
         cn.addEventListener("click", function () { st.editing = false; paint(); });
         round.appendChild(sv); round.appendChild(cn);
       } else {
-        var acts = el("div", { class: "ccl-tools" });
+        var acts = el("div", { class: "ccol-tools" });
         function btn(label, key, fn, off, cls) {
-          var b = el("button", { type: "button", class: cls || "ccl-word", text: label, "aria-keyshortcuts": key, title: "Key: " + key });
+          var b = el("button", { type: "button", class: cls || "ccol-word", text: label, "aria-keyshortcuts": key, title: "Key: " + key });
           if (off) b.disabled = true;
           b.addEventListener("click", fn);
           acts.appendChild(b);
         }
         var busy = st.busy || !signed;
-        btn("Accept", "a", function () { assistAct(tab, "accept"); }, busy || !!a.confirm(r).error, "ccl-act");
+        btn("Accept", "a", function () { assistAct(tab, "accept"); }, busy || !!a.confirm(r).error, "ccol-act");
         btn("Change", "c", function () { st.editing = true; st.draft = a.editValue(r); st.draft2 = a.secondValue ? a.secondValue(r) : ""; paint(); }, busy);
         if (a.asideLabel) btn(a.asideLabel, "k", function () { assistAct(tab, "aside"); }, busy || !!a.aside(r).error);
         btn("Skip", "s", function () { assistAct(tab, "skip"); }, st.busy);
@@ -3649,10 +3652,10 @@
         btn("Undo", "u", function () { assistUndo(tab); }, st.busy || !st.log.length);
         if (n - st.i > 1) btn("Accept the rest", "r", function () { st.rest = true; paint(); }, busy);
         round.appendChild(acts);
-        round.appendChild(el("p", { class: "ccl-cap", text: "Keys: a Accept, c Change, " + (a.asideLabel ? "k Keep, " : "") + "s Skip, h Hold, u Undo, r Accept the rest." }));
+        round.appendChild(el("p", { class: "ccol-cap", text: "Keys: a Accept, c Change, " + (a.asideLabel ? "k Keep, " : "") + "s Skip, h Hold, u Undo, r Accept the rest." }));
       }
     }
-    if (st.msg) round.appendChild(el("p", { class: "ccl-cap", role: "status", text: st.msg }));
+    if (st.msg) round.appendChild(el("p", { class: "ccol-cap", role: "status", text: st.msg }));
     round.addEventListener("keydown", function (ev) {
       if (ev.target && /^(INPUT|TEXTAREA)$/.test(ev.target.tagName)) return;
       var k = (ev.key || "").toLowerCase(), want = { a: "Accept", c: "Change", s: "Skip", h: "Hold", u: "Undo", r: "Accept the rest", k: a.asideLabel }[k];
@@ -3674,28 +3677,28 @@
     });
   }
   function signInBlock() {
-    var box = el("div", { class: "ccl-card", "data-ccl-signin": "1" });
-    box.appendChild(el("p", { class: "ccl-dd", text: saver().SIGN_IN_TEXT }));
+    var box = el("div", { class: "ccol-card", "data-ccol-signin": "1" });
+    box.appendChild(el("p", { class: "ccol-dd", text: saver().SIGN_IN_TEXT }));
     var spot = el("div");
     box.appendChild(spot);
     if (window.CPL_REVIEWER_SIGNIN && typeof CPL_REVIEWER_SIGNIN.mountInto === "function") {
       try { CPL_REVIEWER_SIGNIN.mountInto(spot, { title: "Sign in to save", blurb: "A one-time link sent to your email. Your address must be on the reviewer list.", returnTab: "commons" }); } catch (e) { /* the header control still signs in */ }
-    } else spot.appendChild(el("p", { class: "ccl-cap", text: "Sign in from the control in COBI's header." }));
+    } else spot.appendChild(el("p", { class: "ccol-cap", text: "Sign in from the control in COBI's header." }));
     return box;
   }
 
   function sidebar(tab, meta, shown, queue) {
-    var aside = el("aside", { class: "ccl-side", "aria-label": state.curateOpen ? "Curate" : "Details" });
+    var aside = el("aside", { class: "ccol-side", "aria-label": state.curateOpen ? "Curate" : "Details" });
     aside.style.width = state.widths.side + "px";
     aside.style.flex = "0 0 " + state.widths.side + "px";
     if (state.curateOpen && !meta.readOnly) {
-      var head = el("div", { class: "ccl-side-h" });
+      var head = el("div", { class: "ccol-side-h" });
       head.appendChild(document.createTextNode("Curate · " + meta.label + " (" + queue.length + " left)"));
-      var back = el("button", { type: "button", class: "ccl-word", text: "Details" });
+      var back = el("button", { type: "button", class: "ccol-word", text: "Details" });
       back.addEventListener("click", function () { state.curateOpen = false; paint(); });
       head.appendChild(back);
       aside.appendChild(head);
-      var body = el("div", { class: "ccl-side-b" });
+      var body = el("div", { class: "ccol-side-b" });
       var batch = queue.slice(0, 10);
       var A = adapterFor(tab);
       if (state.assist && state.assist.tab === tab && (A || !ADAPTERS[tab])) {
@@ -3712,10 +3715,10 @@
         /* A tab that saves live never falls through to the in-memory panel below: until commons_save.js is
            here, Curate shows that it is loading, and if it cannot load, says so (COBIx on #5147). */
         if (state.saverFailed) {
-          body.appendChild(el("p", { class: "ccl-empty", role: "status",
+          body.appendChild(el("p", { class: "ccol-empty", role: "status",
             text: "The save tools did not load, so nothing here can be saved. Reload the page to try again." }));
         } else {
-          body.appendChild(el("p", { class: "ccl-empty", role: "status", text: "Loading the save tools." }));
+          body.appendChild(el("p", { class: "ccol-empty", role: "status", text: "Loading the save tools." }));
           loadSaver().then(function (S) {
             if (!S) state.saverFailed = true;
             if (state.host && state.tab === tab) paint();
@@ -3724,11 +3727,11 @@
         aside.appendChild(body);
         return aside;
       }
-      if (!batch.length) body.appendChild(el("p", { class: "ccl-empty", text: "Everything loaded in this list is curated." }));
+      if (!batch.length) body.appendChild(el("p", { class: "ccol-empty", text: "Everything loaded in this list is curated." }));
       else {
-        var bar = el("div", { class: "ccl-tools" });
+        var bar = el("div", { class: "ccol-tools" });
         bar.appendChild(el("span", { text: "Next " + batch.length + " of " + queue.length + " to curate" }));
-        var all = el("button", { type: "button", class: "ccl-act", text: "Confirm all " + batch.length });
+        var all = el("button", { type: "button", class: "ccol-act", text: "Confirm all " + batch.length });
         all.addEventListener("click", function () {
           batch.forEach(function (r) { state.curated[rowKey(tab, r)] = rowProposed(tab, r) || r.title; });
           state.editing = null;
@@ -3738,29 +3741,29 @@
         body.appendChild(bar);
         batch.forEach(function (r, idx) {
           var rk = rowKey(tab, r);
-          var card = el("div", { class: "ccl-card" });
+          var card = el("div", { class: "ccol-card" });
           cardTop(card, "#" + (idx + 1) + (state.held[rk] ? " · held" : "") + " · Raw: " + r.title, tab, r, queue, state.editing !== rk);
           if (state.editing === rk) {
-            var input = el("input", { class: "ccl-find", value: state.draft, "aria-label": "Canonical title" });
+            var input = el("input", { class: "ccol-find", value: state.draft, "aria-label": "Canonical title" });
             input.addEventListener("input", function () { state.draft = input.value; });
             card.appendChild(input);
-            var save = el("button", { type: "button", class: "ccl-act", text: "Save & Curate" });
+            var save = el("button", { type: "button", class: "ccol-act", text: "Save & Curate" });
             save.addEventListener("click", function () {
               state.curated[rk] = (state.draft || rowProposed(tab, r) || r.title).trim();
               state.editing = null;
               paint();
             });
-            var cancel = el("button", { type: "button", class: "ccl-act ccl-quiet", text: "Cancel" });
+            var cancel = el("button", { type: "button", class: "ccol-act ccol-quiet", text: "Cancel" });
             cancel.addEventListener("click", function () { state.editing = null; paint(); });
             card.appendChild(save);
             card.appendChild(cancel);
           } else {
             card.appendChild(el("div", { text: rowProposed(tab, r) }));
-            var ok = el("button", { type: "button", class: "ccl-act", text: "Confirm" });
+            var ok = el("button", { type: "button", class: "ccol-act", text: "Confirm" });
             ok.addEventListener("click", function () { state.curated[rk] = rowProposed(tab, r) || r.title; paint(); });
-            var edit = el("button", { type: "button", class: "ccl-act ccl-quiet", text: "Edit" });
+            var edit = el("button", { type: "button", class: "ccol-act ccol-quiet", text: "Edit" });
             edit.addEventListener("click", function () { state.editing = rk; state.draft = rowProposed(tab, r); paint(); });
-            var hold = el("button", { type: "button", class: "ccl-word", text: "Hold" });
+            var hold = el("button", { type: "button", class: "ccol-word", text: "Hold" });
             hold.addEventListener("click", function () { state.held[rk] = true; state.editing = null; paint(); });
             card.appendChild(ok);
             card.appendChild(edit);
@@ -3776,37 +3779,37 @@
     shown.forEach(function (r) { if (rowKey(tab, r) === state.picked[tab]) selected = r; });
     if (!selected && shown.length) selected = shown[0];
     if (!selected) {
-      aside.appendChild(el("div", { class: "ccl-side-b ccl-empty", text: "Open a row to see its details here." }));
+      aside.appendChild(el("div", { class: "ccol-side-b ccol-empty", text: "Open a row to see its details here." }));
       return aside;
     }
     if (!state.picked[tab]) state.picked[tab] = rowKey(tab, selected);
     ensureCourseNarrative(selected);
     if (tab === "offerings") ensureOfferText();
-    aside.appendChild(el("div", { class: "ccl-side-h", text: rowTitle(tab, selected) }));
-    var body2 = el("div", { class: "ccl-side-b" });
+    aside.appendChild(el("div", { class: "ccol-side-h", text: rowTitle(tab, selected) }));
+    var body2 = el("div", { class: "ccol-side-b" });
     /* AI Assist leads the Details card of any row still to curate (Sam, 2026-12-22: one press from the table, no
        Curate first). It shows where a Curate card would show it: signed in on a tab that saves, always on a
        read-only one; the press opens Curate on the round, so the save guard and Copy prompt stand as they are. */
     var dA = adapterFor(tab), dKey = rowKey(tab, selected);
     if (!meta.readOnly && (dA && savesRow(tab, selected) ? saver().standing() === "signed_in" : dA || !ADAPTERS[tab]) &&
         queue.some(function (r) { return rowKey(tab, r) === dKey; })) {
-      var dTop = el("div", { class: "ccl-card-top ccl-side-assist" });
-      var dAi = el("button", { type: "button", class: "ccl-assist", text: "AI Assist" });
+      var dTop = el("div", { class: "ccol-card-top ccol-side-assist" });
+      var dAi = el("button", { type: "button", class: "ccol-assist", text: "AI Assist" });
       dAi.addEventListener("click", function () { state.curateOpen = true; startAssist(tab, selected, queue); });
       dTop.appendChild(dAi);
       body2.appendChild(dTop);
     }
     function addItem(label, value, node) {
       var block = el("div");
-      block.appendChild(el("div", { class: "ccl-dt" }, [glossaryNode(label)]));
+      block.appendChild(el("div", { class: "ccol-dt" }, [glossaryNode(label)]));
       if (node) block.appendChild(node);
-      else block.appendChild(el("p", { class: "ccl-dd", text: value }));
+      else block.appendChild(el("p", { class: "ccol-dd", text: value }));
       body2.appendChild(block);
     }
     if (tab === "offerings" && selected.credentials.length) addItem("Credential it matches", "", el("div", {}, selected.credentials.map(function (c) {
       return wordBtn(c, function () { openRow("credentials", function (x) { return x.taught && x.taught.some(function (y) { return y.code === selected.code; }) && esc(x.title).trim().toLowerCase() === c.trim().toLowerCase(); }); });
     })));
-    if (tab === "offerings") addItem("Description", "", el("p", { class: "ccl-dd", style: "white-space:pre-line", text: offerDescription(selected.code) }));
+    if (tab === "offerings") addItem("Description", "", el("p", { class: "ccol-dd", style: "white-space:pre-line", text: offerDescription(selected.code) }));
     if (!meta.readOnly) addItem("Status", rowStatus(tab, selected));
     if (!meta.readOnly && rowStatus(tab, selected) === "Not curated") addItem("Proposed title", rowProposed(tab, selected));
     // Sam, 2026-12-19: Subjects shows no Detail line; Status says all a reader needs.
@@ -3814,7 +3817,7 @@
     if (selected.entryUrl && meta.codeLabel) {
       var a = el("a", { href: selected.entryUrl, target: "_blank", rel: "noopener noreferrer", text: entryLabel(selected.entryUrl) });
       a.setAttribute("aria-label", entryLabel(selected.entryUrl) + ", opens in a new tab");
-      var p = el("p", { class: "ccl-dd" });
+      var p = el("p", { class: "ccol-dd" });
       p.appendChild(a);
       addItem(meta.codeLabel, "", p);
     } else if (selected.code && meta.codeLabel) addItem(meta.codeLabel, selected.code);
@@ -3840,7 +3843,7 @@
     addItem("What depends on this list", meta.relies);
     if (selected.basis && selected.basis.length) {
       var bnode = el("div");
-      selected.basis.forEach(function (line) { bnode.appendChild(el("p", { class: "ccl-dd", text: line })); });
+      selected.basis.forEach(function (line) { bnode.appendChild(el("p", { class: "ccol-dd", text: line })); });
       addItem("Basis", "", bnode);
     }
     aside.appendChild(body2);
@@ -3866,9 +3869,9 @@
     if (words) { state.query = words; state.statusFilter = "all"; state.curateOpen = false; state.visible = PAGE; delete state.picked[next]; }
     if (!session()) {
       root.textContent = "";
-      var gate = el("div", { class: "ccl", "data-ccl-root": "1" });
+      var gate = el("div", { class: "ccol", "data-ccol-root": "1" });
       gate.appendChild(el("h2", { text: "Canonical lists" }));
-      gate.appendChild(el("p", { class: "ccl-cap", text: "These lists are team working material. A reviewer magic link also opens this page." }));
+      gate.appendChild(el("p", { class: "ccol-cap", text: "These lists are team working material. A reviewer magic link also opens this page." }));
       if (window.CPL_TEAM_PHRASE && typeof CPL_TEAM_PHRASE.lockedBanner === "function") {
         gate.appendChild(CPL_TEAM_PHRASE.lockedBanner({
           what: "Canonical lists are team working material. A reviewer magic link also opens this page. Each list"
