@@ -104,7 +104,14 @@
     "its description teaches the cultures of ancient Mesoamerica"
    ],
    "held_by": "Sky 877",
-   "held_on": "2026-12-25"
+   "held_on": "2026-12-25",
+   "rechecked": {
+    "by": "Sky 878",
+    "on": "2026-12-25",
+    "asked_by": "COBIx",
+    "result": "kept",
+    "why": "The ASCCC approves no C-ID for this course, and the college's ANT 201 Introduction to Archaeology is its ANTH 150 course. The description names Mesoamerica, from Mexico to El Salvador, as its subject."
+   }
   },
   {
    "control_number": "CCC000071729",
@@ -116,7 +123,7 @@
    "claimed_title": "Differential Equations",
    "home": "MATH 160",
    "home_as_of": "2026-12-25",
-   "home_evidence": "Cuyamaca College's MATH 245 Discrete Mathematics (the same district, number and title) sits in MATH 160.",
+   "home_evidence": "Cuyamaca College's MATH 245 Discrete Mathematics, which the ASCCC approves as MATH 160, sits in MATH 160. Of that group its description is the closest to this one (0.400; the closest in MATH 240 is 0.075).",
    "signals": [
     "no ASCCC approval for MATH 240",
     "title shares no word with any other member",
@@ -124,7 +131,14 @@
     "its description teaches sets, relations, counting, logic and proofs"
    ],
    "held_by": "Sky 877",
-   "held_on": "2026-12-25"
+   "held_on": "2026-12-25",
+   "rechecked": {
+    "by": "Sky 878",
+    "on": "2026-12-25",
+    "asked_by": "COBIx",
+    "result": "kept",
+    "why": "The ASCCC approves no C-ID for this course. A sister college's course with the same title is approved as MATH 160, and the two descriptions list the same topics."
+   }
   },
   {
    "control_number": "CCC000187959",
@@ -176,7 +190,7 @@
    "claimed_title": "Introduction to Media Writing",
    "home": "FTVE 115",
    "home_as_of": "2026-12-25",
-   "home_evidence": "The college's own ENGL 241 Screenwriting sits in FTVE 115, Introduction to Screenwriting, and the description is closest to that group.",
+   "home_evidence": "The college's own ENGL 241 Screenwriting sits in FTVE 115, Introduction to Screenwriting. Its description says it is not open to students with credit in FILM 241, so the college treats the two as one course.",
    "signals": [
     "no ASCCC approval for FTVE 110",
     "title shares no word with any other member",
@@ -184,7 +198,14 @@
     "its description teaches writing a screenplay"
    ],
    "held_by": "Sky 877",
-   "held_on": "2026-12-25"
+   "held_on": "2026-12-25",
+   "rechecked": {
+    "by": "Sky 878",
+    "on": "2026-12-25",
+    "asked_by": "COBIx",
+    "result": "kept",
+    "why": "The ASCCC approves no C-ID for this course or for ENGL 241. The college equates the two, and the description, writing a screenplay for film or television, is what the FTVE 115 descriptor asks for."
+   }
   },
   {
    "control_number": "CCC000589315",
@@ -196,7 +217,7 @@
    "claimed_title": "Beginning Radio Production",
    "home": "COMM M10AZ",
    "home_as_of": "2026-12-25",
-   "home_evidence": "The college's own SPCH 155 Radio/TV Announcing, the same course number, sits in COMM M10AZ.",
+   "home_evidence": "The college's own Radio/TV Announcing (SPCH 155) sits in COMM M10AZ. This course's outline (eLumen, Fall 2023) has students use announcing skills for commercials, interviews, radio news, television news, music and sports. The shared course number is not evidence.",
    "signals": [
     "no ASCCC approval for FTVE 125",
     "title shares no word with any other member",
@@ -204,7 +225,14 @@
     "its description teaches speaking on camera, with no production work"
    ],
    "held_by": "Sky 877",
-   "held_on": "2026-12-25"
+   "held_on": "2026-12-25",
+   "rechecked": {
+    "by": "Sky 878",
+    "on": "2026-12-25",
+    "asked_by": "COBIx",
+    "result": "kept",
+    "why": "The ASCCC approves no C-ID for this course. Its outline holds no radio production work, so FTVE 125 is wrong. The home is right on content but holds only this college's courses: RTV M1001 Broadcast Announcing (12 courses) may be the better home for both."
+   }
   },
   {
    "control_number": "CCC000461271",
@@ -224,7 +252,14 @@
     "its description is supervised employment or an internship"
    ],
    "held_by": "Sky 877",
-   "held_on": "2026-12-25"
+   "held_on": "2026-12-25",
+   "rechecked": {
+    "by": "Sky 878",
+    "on": "2026-12-25",
+    "asked_by": "COBIx",
+    "result": "kept",
+    "why": "The ASCCC approves no C-ID for this course, and the college's JOURN 1 Introduction to Mass Communications is its JOUR 100 course. The description is supervised employment; Madera's 19V courses read the same (0.606)."
+   }
   },
   {
    "control_number": "CCC000323573",

@@ -65,5 +65,11 @@ themselves are the [Common CR Reference](common-cr-reference.md)'s. SQL of recor
 1. **After #5423 merges, read both held courses back** from `chatbox_college_courses` with no C-ID.
 2. **After the next daily build, read back** the held courses (`kb/reference/cid_claim_holds.json`; none waits unread) and the groups that came
    back: MUSI M1344 *Guitar I* with its 20 colleges, ENGL M1189 *Creative Writing II*, HIST M1041 *African American History to 1877*.
+   **Five held homes with no ASCCC approval were read again on 2026-12-25 (COBIx asked) and stay:** Palo Verde ANT 102, Grossmont MATH 245, Cerritos
+   FILM 241, Marin COMM 155 and Reedley JOURN 19V. Each hold's `rechecked` line says why. They moved no credit record, so taking one out means
+   deleting its entry; their receipt is `applied_2026-12-25T02-16-47Z.json` (#5431), never the 02-32-20Z one, which undoes #5435.
 3. **Team testing through Sierra Training;** turn the feedback into instructions.
-4. **Add course SLOs, SOC and CIP to the content check.** Course SLOs are now loaded; the check does not read them yet.
+4. **Add course SLOs, SOC and CIP to the content check.** Course SLOs are now loaded; the check does not read them yet. Marin's COMM 155 is the
+   case for it: its description never says *announcing*, and its outcomes do.
+5. **Marin's two announcing courses** (SPCH 155 and COMM 155, in COMM M10AZ) may belong with RTV M1001 *Broadcast Announcing*, 12 courses. Marin's
+   next version is FILM 155 *On-Camera Performance and Reporting for Digital Media* (Spring 2027). A merge goes through the re-mint playbook.
