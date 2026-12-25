@@ -100,21 +100,21 @@ function mount(hash, opts) {
 const tick = function () { return new Promise(function (r) { setTimeout(r, 0); }); };
 async function settle() { for (let i = 0; i < 25; i++) await tick(); }
 function button(d, text) {
-  return Array.prototype.filter.call(d.querySelectorAll(".ccl-side button"), function (b) { return b.textContent.trim() === text; })[0];
+  return Array.prototype.filter.call(d.querySelectorAll(".ccol-side button"), function (b) { return b.textContent.trim() === text; })[0];
 }
 async function openCurate(m, tab) {
   await m.w.CPL_CANONICAL_LISTS.boot(m.d.getElementById("commons-root"), tab);
   await settle();
-  m.d.querySelector(".ccl-curate").click();
+  m.d.querySelector(".ccol-curate").click();
   await settle();
 }
 
 
 function card(d, text) {
-  return Array.prototype.filter.call(d.querySelectorAll(".ccl-side .ccl-card"), function (c) { return c.textContent.indexOf(text) >= 0; })[0];
+  return Array.prototype.filter.call(d.querySelectorAll(".ccol-side .ccol-card"), function (c) { return c.textContent.indexOf(text) >= 0; })[0];
 }
 function inCard(c, label) { return Array.prototype.filter.call(c.querySelectorAll("button"), function (b) { return b.textContent.trim() === label; })[0]; }
-function side(d) { return d.querySelector(".ccl-side").textContent; }
+function side(d) { return d.querySelector(".ccol-side").textContent; }
 const CRS = [
   { group_key: "aoj1", canonical: "3 hours in Introduction to Administration of Justice", decision: "deferred", note: "" },
   { group_key: "aoj2", canonical: "3 semester units in Intro to Admin of Justice", decision: "deferred", note: "" },
@@ -135,8 +135,8 @@ async function openAssist(m, tab, text) {
   let s = side(m.d);
   check("(1) ⭐ the round opens on the seed and counts the group: the abbreviated twin and the shorter topic join",
     /3 like items/.test(s) && /Item 1 of 3, the item you started from/.test(s));
-  const pre = m.d.querySelector(".ccl-prompt");
-  m.d.querySelector(".ccl-side").querySelectorAll("button").forEach(function (b) { if (b.textContent === "Copy prompt") b.click(); });
+  const pre = m.d.querySelector(".ccol-prompt");
+  m.d.querySelector(".ccol-side").querySelectorAll("button").forEach(function (b) { if (b.textContent === "Copy prompt") b.click(); });
   await settle();
   check("(1) unlike items stay out (another topic, or one shared word)", !/Criminal Law/.test(pre.textContent) && !/Welding/.test(pre.textContent));
 
@@ -165,7 +165,7 @@ async function openAssist(m, tab, text) {
     m.writes.length === n && /cannot be undone here/.test(side(m.d)));
 
   // (7) keys
-  m.d.querySelector(".ccl-round").dispatchEvent(new m.w.KeyboardEvent("keydown", { key: "s", bubbles: true }));
+  m.d.querySelector(".ccol-round").dispatchEvent(new m.w.KeyboardEvent("keydown", { key: "s", bubbles: true }));
   await settle();
   check("(7) the s key skips inside the round", /Item 3 of 3/.test(side(m.d)) && m.writes.length === n);
 
@@ -192,7 +192,7 @@ async function openAssist(m, tab, text) {
   s = side(m.d);
   check("(4) Subjects holds the seed alone and says why", /1 like item,/.test(s) && /no signal to group disciplines by/.test(s));
   button(m.d, "Change").click(); await settle();
-  const inp = m.d.querySelector(".ccl-round input");
+  const inp = m.d.querySelector(".ccol-round input");
   inp.value = "ethn"; inp.dispatchEvent(new m.w.Event("input"));
   button(m.d, "Save").click(); await settle();
   const put = m.writes.filter(function (w) { return /kb_curation/.test(w.url) && w.method !== "DELETE"; });
@@ -215,7 +215,7 @@ async function openAssist(m, tab, text) {
   const clip = {};
   m = mount("#commons/lists/crs", { signedIn: true, crs: CRS, clip: clip });
   await openAssist(m, "crs", "Introduction to Administration of Justice");
-  m.d.querySelector(".ccl-side").querySelectorAll("button").forEach(function (b) { if (b.textContent === "Copy prompt") b.click(); });
+  m.d.querySelector(".ccol-side").querySelectorAll("button").forEach(function (b) { if (b.textContent === "Copy prompt") b.click(); });
   await settle();
   check("(9) Copy prompt copies the whole group and ends with the LIGHTNING line",
     clip.text && /Intro to Admin of Justice/.test(clip.text) && /Nothing goes live without me\.$/.test(clip.text.trim()) && /Copied/.test(side(m.d)));
@@ -288,10 +288,10 @@ async function openAssist(m, tab, text) {
     return realGroup.apply(this, arguments).map(function (g, i) { return i === 0 ? g : { item: g.item, score: 75 }; });
   };
   await openAssist(m, "crs", "Introduction to Administration of Justice");
-  const seedBar = m.d.querySelector(".ccl-side .cmn-cbar");
+  const seedBar = m.d.querySelector(".ccol-side .cmn-cbar");
   button(m.d, "Skip").click();
   await settle();
-  const bar75 = m.d.querySelector(".ccl-side .cmn-cbar");
+  const bar75 = m.d.querySelector(".ccol-side .cmn-cbar");
   check("(10) ⭐ with CPL_COMMONS.confBar loaded, a score of 75 renders 75, never 100 (the seed reads 100)",
     !!m.w.CPL_COMMONS && seedBar && seedBar.getAttribute("data-conf") === "100" &&
     bar75 && bar75.getAttribute("data-conf") === "75" && bar75.querySelector(".cmn-cbar-n").textContent === "75" &&
@@ -299,11 +299,11 @@ async function openAssist(m, tab, text) {
 
   // (14) AI Assist at the top of each card, a filled button, first control
   const leads = function (d) {
-    const cards = Array.prototype.slice.call(d.querySelectorAll(".ccl-card"));
+    const cards = Array.prototype.slice.call(d.querySelectorAll(".ccol-card"));
     return cards.length > 0 && cards.every(function (c) {
       const first = c.querySelector("button"), top = c.firstElementChild;
-      return first && first.textContent.trim() === "AI Assist" && first.className === "ccl-assist" &&
-        top && top.classList.contains("ccl-card-top") && top.contains(first);
+      return first && first.textContent.trim() === "AI Assist" && first.className === "ccol-assist" &&
+        top && top.classList.contains("ccol-card-top") && top.contains(first);
     });
   };
   m = mount("#commons/lists/crs", { signedIn: true, crs: CRS });
@@ -316,34 +316,34 @@ async function openAssist(m, tab, text) {
   check("(14) ⭐ AI Assist is the first control of every Curate card, in its top row, on a saving tab and a local one",
     crsLead && localLead);
   check("(14) it is a filled Chancellor's Office blue button with white lettering, never the underlined word",
-    /\.ccl-assist\{[^}]*background:var\(--seal-blue\)[^}]*color:var\(--on-seal-blue\)/.test(css) &&
-    /\.ccl-assist:hover\{/.test(css) && /\.ccl-assist:focus-visible\{/.test(css) && !/#002F6D/i.test(css.match(/\.ccl-assist[^}]*\}/g).join("")));
+    /\.ccol-assist\{[^}]*background:var\(--seal-blue\)[^}]*color:var\(--on-seal-blue\)/.test(css) &&
+    /\.ccol-assist:hover\{/.test(css) && /\.ccol-assist:focus-visible\{/.test(css) && !/#002F6D/i.test(css.match(/\.ccol-assist[^}]*\}/g).join("")));
 
   // (15) the Details sidebar: AI Assist on top for an uncurated row, one press to the round
   const bootOnly = async function (m, tab) { await m.w.CPL_CANONICAL_LISTS.boot(m.d.getElementById("commons-root"), tab); await settle(); };
   const detailsLead = function (d) {
-    const sd = d.querySelector(".ccl-side"), body = sd && sd.querySelector(".ccl-side-b"), first = body && body.querySelector("button");
-    return sd && sd.getAttribute("aria-label") === "Details" && first && first.className === "ccl-assist" &&
+    const sd = d.querySelector(".ccol-side"), body = sd && sd.querySelector(".ccol-side-b"), first = body && body.querySelector("button");
+    return sd && sd.getAttribute("aria-label") === "Details" && first && first.className === "ccol-assist" &&
       first.textContent.trim() === "AI Assist" && body.firstElementChild.contains(first);
   };
   m = mount("#commons/lists/crs", { signedIn: true, crs: CRS });
   await bootOnly(m, "crs");
   const crsDetails = detailsLead(m.d);
-  m.d.querySelector(".ccl-side .ccl-assist").click();
+  m.d.querySelector(".ccol-side .ccol-assist").click();
   await settle();
   check("(15) ⭐ signed in, the Details card of an uncurated CR leads with AI Assist, and one press opens the round",
-    crsDetails && m.d.querySelector(".ccl-side").getAttribute("aria-label") === "Curate" && !!button(m.d, "Accept"));
+    crsDetails && m.d.querySelector(".ccol-side").getAttribute("aria-label") === "Curate" && !!button(m.d, "Accept"));
   m = mount("#commons/lists/courses", { signedIn: true, files: { "unified_courses_index\\.js": INDEX } });
   await bootOnly(m, "courses");
   const crsLocal = detailsLead(m.d);
-  m.d.querySelector(".ccl-side .ccl-assist").click();
+  m.d.querySelector(".ccol-side .ccol-assist").click();
   await settle();
   check("(15) on Courses (no save) the Details card leads with AI Assist and opens the read-only round",
     crsLocal && /does not save from the page yet/.test(side(m.d)) && !button(m.d, "Accept"));
   m = mount("#commons/lists/crs", { phrase: true, crs: CRS });
   await bootOnly(m, "crs");
   check("(15) phrase only (no magic link) on a tab that saves, the Details card draws no AI Assist (the save guard stands)",
-    !!m.d.querySelector(".ccl-side") && !m.d.querySelector(".ccl-side .ccl-assist"));
+    !!m.d.querySelector(".ccol-side") && !m.d.querySelector(".ccol-side .ccol-assist"));
 
   const failed = results.filter(function (r) { return !r[1]; });
   results.forEach(function (r) { console.log((r[1] ? "ok   " : "FAIL ") + r[0]); });

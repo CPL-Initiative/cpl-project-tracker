@@ -1154,7 +1154,7 @@ async function seedCommonsAse(page, theme) {
   await page.evaluate(() => { try { localStorage.setItem("cpl_team_pass", "seed"); } catch (e) {} window.dispatchEvent(new Event("cpl-team-pass-unlocked")); });
   await page.evaluate(() => { if (!/^commons\/lists\/credentials/.test(location.hash.replace(/^#/, ""))) location.hash = "commons/lists/credentials/" + encodeURIComponent("ASE A5: Brakes"); });
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForSelector(/Service%20Excellence/.test(page.url()) ? "#commons-root .ccl-side-h" : "#commons-root .cas-gaps", { state: "attached", timeout: 60000 });
+  await page.waitForSelector(/Service%20Excellence/.test(page.url()) ? "#commons-root .ccol-side-h" : "#commons-root .cas-gaps", { state: "attached", timeout: 60000 });
   await page.evaluate(() => {
     try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
     const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
@@ -1168,7 +1168,7 @@ async function seedCommonsCrs(page, theme) {
   await page.evaluate(() => { try { localStorage.setItem("cpl_team_pass", "seed"); } catch (e) {} window.dispatchEvent(new Event("cpl-team-pass-unlocked")); });
   await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "commons/lists/crs/open") location.hash = "commons/lists/crs/open"; });
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForSelector("#commons-root .ccl-table tbody tr", { timeout: 90000 });
+  await page.waitForSelector("#commons-root .ccol-table tbody tr", { timeout: 90000 });
   await page.evaluate(() => {
     try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
     const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
@@ -1209,15 +1209,15 @@ async function seedCommonsExhibits(page, theme, where) {
   const hash = "commons/lists/exhibits/" + where;
   await page.evaluate((h) => { if (location.hash.replace(/^#/, "") !== h) location.hash = h; }, hash);
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForSelector("#commons-root .ccl-table tbody tr", { timeout: 90000 });
+  await page.waitForSelector("#commons-root .ccol-table tbody tr", { timeout: 90000 });
   await page.evaluate(() => {
     try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
     const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
     if (x) x.click();
-    const c = document.querySelector("#commons-root .ccl-curate");
+    const c = document.querySelector("#commons-root .ccol-curate");
     if (c) c.click();
   });
-  await page.waitForFunction(() => Array.prototype.some.call(document.querySelectorAll("#commons-root .ccl-side button"),
+  await page.waitForFunction(() => Array.prototype.some.call(document.querySelectorAll("#commons-root .ccol-side button"),
     (b) => b.textContent.trim() === "Use the proposed title"), null, { timeout: 60000 });
   await page.waitForTimeout(500);
 }
@@ -1228,7 +1228,7 @@ async function seedCommonsListsAssist(page, theme) {
   await page.evaluate(() => { try { localStorage.setItem("cpl_team_pass", "seed"); } catch (e) {} window.dispatchEvent(new Event("cpl-team-pass-unlocked")); });
   await page.evaluate(() => { if (!/^commons\/lists\/courses/.test(location.hash.replace(/^#/, ""))) location.hash = "commons/lists/courses"; });
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForSelector("#commons-root .ccl-side .ccl-assist", { state: "attached", timeout: 90000 });
+  await page.waitForSelector("#commons-root .ccol-side .ccol-assist", { state: "attached", timeout: 90000 });
   await page.evaluate(() => {
     try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
     const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
@@ -1243,7 +1243,7 @@ async function seedCommonsOfferings(page, theme) {
   await page.evaluate(() => { try { localStorage.setItem("cpl_team_pass", "seed"); } catch (e) {} window.dispatchEvent(new Event("cpl-team-pass-unlocked")); });
   await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "commons/lists/offerings/credential") location.hash = "commons/lists/offerings/credential"; });
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForSelector("#commons-root .ccl-table tbody tr", { timeout: 90000 });
+  await page.waitForSelector("#commons-root .ccol-table tbody tr", { timeout: 90000 });
   await page.evaluate(() => {
     try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
     const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
@@ -1258,15 +1258,15 @@ async function seedCommonsLists(page, theme) {
   await page.evaluate(() => { try { localStorage.setItem("cpl_team_pass", "seed"); } catch (e) {} window.dispatchEvent(new Event("cpl-team-pass-unlocked")); });
   await page.evaluate(() => { if (!/^commons\/lists/.test(location.hash.replace(/^#/, ""))) location.hash = "commons/lists/subjects"; });
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForSelector("#commons-root .ccl-table", { state: "attached", timeout: 60000 });
+  await page.waitForSelector("#commons-root .ccol-table", { state: "attached", timeout: 60000 });
   await page.evaluate(() => {
     try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
     const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
     if (x) x.click();
-    const c = document.querySelector("#commons-root .ccl-curate");
+    const c = document.querySelector("#commons-root .ccol-curate");
     if (c) c.click();
   });
-  await page.waitForSelector("#commons-root .ccl-side", { state: "attached", timeout: 60000 });
+  await page.waitForSelector("#commons-root .ccol-side", { state: "attached", timeout: 60000 });
   await page.waitForTimeout(300);
 }
 
@@ -1276,11 +1276,11 @@ async function seedCommonsListsDesk(page, theme, which) {
   await seedCommonsLists(page, theme);
   await page.evaluate((w) => {
     const one = (s) => { const b = document.querySelector("#commons-root " + s); if (b) b.click(); };
-    one("#ccl-keys-all"); one("#ccl-arrange"); one('[data-arr="ppm:hide"]');
-    if (w === "ai") { one("#ccl-ai-open"); }
+    one("#ccol-keys-all"); one("#ccol-arrange"); one('[data-arr="ppm:hide"]');
+    if (w === "ai") { one("#ccol-ai-open"); }
   }, which);
   await page.waitForTimeout(1500);
-  if (which === "ai") await page.evaluate(() => ["#ccl-ai-all", "#ccl-ai-copy"].forEach((s) => { const b = document.querySelector("#commons-root " + s); if (b) b.click(); }));
+  if (which === "ai") await page.evaluate(() => ["#ccol-ai-all", "#ccol-ai-copy"].forEach((s) => { const b = document.querySelector("#commons-root " + s); if (b) b.click(); }));
   await page.waitForTimeout(400);
 }
 
@@ -1288,10 +1288,10 @@ async function seedCommonsListsDesk(page, theme, which) {
 async function seedCommonsListsTaught(page, theme) {
   await seedCommonsLists(page, theme);
   await page.evaluate(() => { if (location.hash !== "#commons/lists/credentials/taught") location.hash = "commons/lists/credentials/taught"; });
-  const row = page.locator("#commons-root .ccl-item-btn", { hasText: "Certified Nursing Assistant (CNA)" }).first();
+  const row = page.locator("#commons-root .ccol-item-btn", { hasText: "Certified Nursing Assistant (CNA)" }).first();
   await row.waitFor({ state: "attached", timeout: 60000 });
   await row.evaluate((b) => b.click());
-  await page.waitForSelector("#commons-root .ccl-taught li", { state: "attached", timeout: 20000 });
+  await page.waitForSelector("#commons-root .ccol-taught li", { state: "attached", timeout: 20000 });
 }
 
 // The Commons data dashboard (#3215, slice 1): opened by its address, as the Commons' first view links to it.

@@ -105,10 +105,10 @@ function pressed(d, label) {
   m = await mount("crs");
   await settle();
   const confirmsBefore = m.confirms.length;
-  m.d.querySelector(".ccl-curate").click();
+  m.d.querySelector(".ccol-curate").click();
   await settle();
   check("painting Curate does not open a confirm dialog", m.confirms.length === confirmsBefore);
-  const ok = Array.prototype.filter.call(m.d.querySelectorAll(".ccl-side button"), function (b) { return b.textContent.trim() === "Confirm as it stands"; })[0];
+  const ok = Array.prototype.filter.call(m.d.querySelectorAll(".ccol-side button"), function (b) { return b.textContent.trim() === "Confirm as it stands"; })[0];
   ok.click();
   await settle();
   const saved = m.writes.filter(function (w) { return /cr_reference_decisions/.test(w.url); })[0];
@@ -116,7 +116,7 @@ function pressed(d, label) {
     saved && saved.body[0].decision === "confirmed" && saved.body[0].canonical === "3 hours in Open One"
     && saved.body[0].members.join("|") === "3 hours in Open One|3 units in Open One" && m.confirms.length === confirmsBefore,
     saved && JSON.stringify(saved.body[0]));
-  const aside = Array.prototype.filter.call(m.d.querySelectorAll(".ccl-side button"), function (b) { return b.textContent.trim() === "Not a topic"; })[0];
+  const aside = Array.prototype.filter.call(m.d.querySelectorAll(".ccol-side button"), function (b) { return b.textContent.trim() === "Not a topic"; })[0];
   check("Not a topic is still a word on the card", !!aside);
 
   const failed = results.filter(function (r) { return !r[1]; });

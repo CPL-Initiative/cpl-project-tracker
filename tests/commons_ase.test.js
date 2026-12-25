@@ -94,9 +94,9 @@ function reported(x) { x.w.CPL_SESSION.stashReturnTab("commons"); return (JSON.p
 const at = (t) => "commons/lists/credentials/" + encodeURIComponent(t);
 function item(x, college) { return x.d.querySelector('.cas-colleges li[data-college="' + college + '"]'); }
 function states(x) { return Array.from(x.d.querySelectorAll(".cas-colleges li")).map((r) => r.getAttribute("data-college")).join(","); }
-function listed(x) { return Array.from(x.d.querySelectorAll(".ccl-table tbody tr")).map(txt); }
+function listed(x) { return Array.from(x.d.querySelectorAll(".ccol-table tbody tr")).map(txt); }
 function show(x, k) { x.d.querySelector('button.cas-fig[data-show="' + k + '"]').click(); }
-const open = (x) => txt(x.d.querySelector(".ccl-side-h"));
+const open = (x) => txt(x.d.querySelector(".ccol-side-h"));
 
 (async function () {
   // ── static ──
@@ -111,7 +111,7 @@ const open = (x) => txt(x.d.querySelector(".ccl-side-h"));
   const o = load("#commons/ase");
   await o.M.boot(); await settle();
   check("link 1 ⭐: #commons/ase opens the Credentials list on the ASE rows", o.w.location.hash === "#" + at("Automotive Service Excellence")
-    && o.d.querySelector("#ccl-tab-credentials").getAttribute("aria-current") === "true" && o.d.querySelector(".ccl-find").value === "Automotive Service Excellence");
+    && o.d.querySelector("#ccol-tab-credentials").getAttribute("aria-current") === "true" && o.d.querySelector(".ccol-find").value === "Automotive Service Excellence");
   check("link 2: the view reports the address it shows", reported(o) === at("Automotive Service Excellence"));
 
   check("look: the Loading placeholder's centered style is cleared", !o.d.getElementById("commons-root").hasAttribute("style"));
@@ -122,7 +122,7 @@ const open = (x) => txt(x.d.querySelector(".ccl-side-h"));
   check("rows 2: the catalog's own ASE test keeps its row", rows.indexOf("A5 Brakes") >= 0 && listed(o).length === 3);
   check("rows 3 ⭐: a colleges-issued title whose exhibits ASE assessed stays out", rows.indexOf(STD) < 0);
   check("rows 4 ⭐: neither a proposed title nor a renamed one is a row", rows.indexOf("Proposed Brakes") < 0 && rows.indexOf(OLD) < 0);
-  check("rows 5: the list counts all four", /All \(4\)/.test(txt(o.d.querySelector(".ccl-tools"))));
+  check("rows 5: the list counts all four", /All \(4\)/.test(txt(o.d.querySelector(".ccol-tools"))));
 
   // ── a credential by its old address ──
   const a = load("#commons/ase/" + encodeURIComponent(A5));
@@ -177,19 +177,19 @@ const open = (x) => txt(x.d.querySelector(".ccl-side-h"));
   r.w.history.replaceState(null, "", "#" + at(A5));
   r.w.dispatchEvent(new r.w.CustomEvent("cpl-tab-activated", { detail: { tab: "commons" } }));
   await settle();
-  check("link 4: a later visit on another credential's address opens it", open(r) === A5 && r.d.querySelector(".ccl-find").value === A5);
-  r.d.querySelector("#ccl-tab-exhibits").click(); await settle();
+  check("link 4: a later visit on another credential's address opens it", open(r) === A5 && r.d.querySelector(".ccol-find").value === A5);
+  r.d.querySelector("#ccol-tab-exhibits").click(); await settle();
   check("link 5: another list's address carries no leftover words", reported(r) === "commons/lists/exhibits");
 
   const u = load("#commons/ase/" + encodeURIComponent("Not A Cert"));
   await u.M.boot(); await settle();
-  check("link 6: an unknown title shows as the words searched for, with no row open", u.d.querySelector(".ccl-find").value === "Not A Cert" && !u.d.querySelector(".cas"));
+  check("link 6: an unknown title shows as the words searched for, with no row open", u.d.querySelector(".ccol-find").value === "Not A Cert" && !u.d.querySelector(".cas"));
 
   // ── (6) a failed read ──
   const f = load("#commons/lists/credentials", ["kb/exhibits_related.json"]);
   await f.M.boot(); await settle();
   check("failure 1 ⭐: without the reference the catalog still lists, and the page says what is missing",
-    listed(f).length === 2 && /ASE titles from the credential reference did not load/.test(txt(f.d.querySelector(".ccl-err"))));
+    listed(f).length === 2 && /ASE titles from the credential reference did not load/.test(txt(f.d.querySelector(".ccol-err"))));
   const g = load("#" + at(A5), ["kb/exhibits_adoption.json"]);
   await g.M.boot(); await settle();
   check("failure 2: without the credit file the open row says so", /Each college's credit could not be read/.test(txt(g.d.querySelector("[data-ase]"))));

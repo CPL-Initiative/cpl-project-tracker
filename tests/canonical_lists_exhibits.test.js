@@ -87,11 +87,11 @@ async function open(m, tail) {
   await m.w.CPL_CANONICAL_LISTS.boot(m.d.getElementById("commons-root"), "exhibits" + (tail || ""));
   await settle();
 }
-async function curate(m, tail) { await open(m, tail); m.d.querySelector(".ccl-curate").click(); await settle(); }
-function card(m, words) { return Array.prototype.filter.call(m.d.querySelectorAll(".ccl-side .ccl-card[data-ccl-card]"), function (c) { return c.getAttribute("data-ccl-card").indexOf(words) >= 0; })[0]; }
+async function curate(m, tail) { await open(m, tail); m.d.querySelector(".ccol-curate").click(); await settle(); }
+function card(m, words) { return Array.prototype.filter.call(m.d.querySelectorAll(".ccol-side .ccol-card[data-ccol-card]"), function (c) { return c.getAttribute("data-ccol-card").indexOf(words) >= 0; })[0]; }
 function btn(node, text) { return Array.prototype.filter.call(node.querySelectorAll("button"), function (b) { return b.textContent.trim() === text; })[0]; }
 async function press(node, text) { btn(node, text).click(); await settle(); }
-function side(m) { return m.d.querySelector(".ccl-side"); }
+function side(m) { return m.d.querySelector(".ccol-side"); }
 function rowsOf(m) { return m.writes.filter(function (x) { return x.method === "POST"; }).reduce(function (a, x) { return a.concat(x.body); }, []); }
 function val(rows, raw, f) { const r = rows.filter(function (x) { return x.course_id === "_UNCLASSIFIED::" + raw && x.field === f; })[0]; return r && r.value; }
 const fresh = function (r) { return r.reviewed_at && Math.abs(Date.now() - Date.parse(r.reviewed_at)) < 60000; };
@@ -100,19 +100,19 @@ const fresh = function (r) { return r.reviewed_at && Math.abs(Date.now() - Date.
   // (1)
   let m = mount();
   await open(m);
-  check("(1) ⭐ the pill counts the reference's titles, never the waiting rows", m.d.querySelector("#ccl-tab-exhibits .ccl-pill").textContent === "3");
+  check("(1) ⭐ the pill counts the reference's titles, never the waiting rows", m.d.querySelector("#ccol-tab-exhibits .ccol-pill").textContent === "3");
   const words = m.d.querySelector("[aria-label=\"Queue\"]").textContent;
   check("(1) ⭐ the two queues are filters with their counts", /Waiting for a title \(3\)/.test(words) && /Another look \(1\)/.test(words), words);
   m = mount();
   await open(m, "/look");
   check("(1) #commons/lists/exhibits/look opens on the Another look rows alone, with the proposed title in the row",
-    m.d.querySelectorAll(".ccl-table tbody tr").length === 1 && /Not curated/.test(m.d.querySelector(".ccl-table tbody").textContent) &&
+    m.d.querySelectorAll(".ccol-table tbody tr").length === 1 && /Not curated/.test(m.d.querySelector(".ccol-table tbody").textContent) &&
     /drops a method word/.test(side(m).textContent) && m.w.CPL_CANONICAL_LISTS.address() === "commons/lists/exhibits/look");
 
   // (2) (3) a first title
   m = mount();
   await curate(m);
-  check("(2) a waiting title comes before a title already in the reference", /title:|look:/.test(m.d.querySelector(".ccl-side .ccl-card[data-ccl-card]").getAttribute("data-ccl-card")));
+  check("(2) a waiting title comes before a title already in the reference", /title:|look:/.test(m.d.querySelector(".ccol-side .ccol-card[data-ccol-card]").getAttribute("data-ccol-card")));
   await press(card(m, RAW_EMT), "Use the proposed title");
   let r = rowsOf(m);
   check("(2) ⭐ the proposed title and its issuer save under the raw title", r.length === 2 &&
@@ -186,7 +186,7 @@ const fresh = function (r) { return r.reviewed_at && Math.abs(Date.now() - Date.
   m = mount({ noReview: true });
   await open(m);
   check("(5) a queue file that does not load is named, and the reference still draws",
-    /could not be read/.test(m.d.querySelector(".ccl-err").textContent) && m.d.querySelector("#ccl-tab-exhibits .ccl-pill").textContent === "3");
+    /could not be read/.test(m.d.querySelector(".ccol-err").textContent) && m.d.querySelector("#ccol-tab-exhibits .ccol-pill").textContent === "3");
 
   // (6)
   m = mount();
@@ -275,8 +275,8 @@ const fresh = function (r) { return r.reviewed_at && Math.abs(Date.now() - Date.
   REVIEW.review_list = [{ title: "Water Supply", kind: "dead retire", words: "Retired into a title no longer in the reference." }];
   m = mount({ related: REL });
   await open(m, "/renamed");
-  check("(10) a renamed title is a record: one row, not waiting to be curated", m.d.querySelectorAll(".ccl-table tbody tr").length === 1 &&
-    !/Not curated/.test(m.d.querySelector(".ccl-table tbody").textContent) && /no longer in the reference/.test(side(m).textContent));
+  check("(10) a renamed title is a record: one row, not waiting to be curated", m.d.querySelectorAll(".ccol-table tbody tr").length === 1 &&
+    !/Not curated/.test(m.d.querySelector(".ccol-table tbody").textContent) && /no longer in the reference/.test(side(m).textContent));
 
   // (11)
   Object.assign(REVIEW.held[0], { ids: ["MAPICI-BVRE-1-001"], local_courses: [[0, "EMT 11", "Emergency Medical Technician", 7, "CCC1", "7 hours in EMT", "Trains students to recognize the signs and symptoms of illness and of traumatic injuries, and to give care."],
@@ -286,7 +286,7 @@ const fresh = function (r) { return r.reviewed_at && Math.abs(Date.now() - Date.
   async function details(raw) {
     const mm = mount({ related: DUP });
     await open(mm, "/titles");
-    Array.from(mm.d.querySelectorAll(".ccl-table tbody tr")).find(function (tr) { return tr.textContent.indexOf(raw) >= 0; }).querySelector("button, a, td").click();
+    Array.from(mm.d.querySelectorAll(".ccol-table tbody tr")).find(function (tr) { return tr.textContent.indexOf(raw) >= 0; }).querySelector("button, a, td").click();
     await settle();
     return side(mm);
   }
