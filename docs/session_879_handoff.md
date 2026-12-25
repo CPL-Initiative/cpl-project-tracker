@@ -28,8 +28,11 @@ Sky 878 is still working (compacted twice). `docs/session_878_handoff.md` still 
   announcing course comes back, and Reedley and Grossmont put right.
 
 ## Next
-1. Confirm #5473 and #5474 merged. 2. Record 120 to 124 when Sam answers, then ask 125 to 130. 3. The 20:15Z check.
-4. The queue in the 878 handoff, from item 5.
+1. #5473 and #5474 merged. Confirm the letters and sign-in notes PR (`claude/lanes-letters-and-sign-in`) merged. 2. Record 120 to 124 when Sam answers, then ask 125 to 130. 3. The 20:15Z check.
+4. The memory sweep goes on (878 handoff, item 5): 23 of 45 lane files still lack the *one note* line once that PR merges; the
+   smallest left are `sierra-false-absences`, `discipline-crosslist` and `eacr-exhibit-cr-adoption`. Archive into part 12.
+5. #5403 (My College public layer) failed once, on Dec 24; the next run is about 19:40Z Dec 25 and closes it if it passes.
+6. The rest of the 878 handoff, item 6.
 
 ## Sam's words
 - *"I'm ok with 8 compactions as long as you can stay grounded and efficient enough to keep going, I'm all for it."*
