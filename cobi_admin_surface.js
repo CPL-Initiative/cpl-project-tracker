@@ -440,6 +440,7 @@ window.COBI_ADMIN_SURFACE = {
         "commons_curation_eta.js",
         "commons_data.js",
         "commons_gather.js",
+        "commons_jobs.js",
         "commons_list.js",
         "commons_page.js",
         "commons_subjects.js",
@@ -496,10 +497,12 @@ window.COBI_ADMIN_SURFACE = {
     "commons": {
       "modules": [
         "commons.js",
+        "commons_addresses.js",
         "commons_back.js",
         "commons_canonical_lists.js",
         "commons_curation_eta.js",
         "commons_data.js",
+        "commons_jobs.js",
         "commons_look.js",
         "commons_progress.js",
         "commons_subjects.js"
