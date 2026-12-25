@@ -2155,6 +2155,75 @@
    "who": "Sam",
    "words": "1 y all",
    "source": "Sam, Dec 24 morning brief, items 110 to 114, approved as proposed"
+  },
+  {
+   "mid": "ITIS M1272",
+   "title": "Introduction to Programmable Logic Controllers",
+   "ruling": "move",
+   "to": "Electronics",
+   "secondary": [
+    "Electromechanical Technology"
+   ],
+   "note": "Read Fullerton TECH 135 F before the re-mint: it is for stage and theme park equipment.",
+   "date": "2026-12-25",
+   "at": "2026-12-25T07:19:00-08:00",
+   "who": "Sam",
+   "words": "courses fine",
+   "source": "Sam in session, 2026-12-25 (S878), items 115 to 119, approved as proposed"
+  },
+  {
+   "mid": "MUSC M1360",
+   "title": "History of Hip Hop",
+   "ruling": "crosslist",
+   "to": [
+    "Music"
+   ],
+   "date": "2026-12-25",
+   "at": "2026-12-25T07:19:00-08:00",
+   "who": "Sam",
+   "words": "courses fine",
+   "source": "Sam in session, 2026-12-25 (S878), items 115 to 119, approved as proposed"
+  },
+  {
+   "mid": "ANTH M1002",
+   "title": "African American Culture and Experience",
+   "ruling": "crosslist",
+   "to": [
+    "African American Studies",
+    "Ethnic Studies"
+   ],
+   "date": "2026-12-25",
+   "at": "2026-12-25T07:19:00-08:00",
+   "who": "Sam",
+   "words": "courses fine",
+   "source": "Sam in session, 2026-12-25 (S878), items 115 to 119, approved as proposed"
+  },
+  {
+   "mid": "BIOL M1234",
+   "title": "Medical Terminology 2",
+   "ruling": "move",
+   "to": "Health Care Ancillaries",
+   "secondary": [
+    "Health Information Technology"
+   ],
+   "date": "2026-12-25",
+   "at": "2026-12-25T07:19:00-08:00",
+   "who": "Sam",
+   "words": "courses fine",
+   "source": "Sam in session, 2026-12-25 (S878), items 115 to 119, approved as proposed"
+  },
+  {
+   "mid": "CNSM M1027",
+   "title": "Industrial Electronics I for Apprentices",
+   "ruling": "crosslist",
+   "to": [
+    "Electromechanical Technology"
+   ],
+   "date": "2026-12-25",
+   "at": "2026-12-25T07:19:00-08:00",
+   "who": "Sam",
+   "words": "courses fine",
+   "source": "Sam in session, 2026-12-25 (S878), items 115 to 119, approved as proposed"
   }
  ]
 }
