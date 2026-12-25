@@ -5024,8 +5024,15 @@
     var sub = (CDC_TABS[CBAR.tab] || CBAR.tab === "sources") && CBAR.sub ? "/" + CBAR.sub : "", tail = CDC_TABS[CBAR.tab] && CBAR.college && CBAR.tail ? "/" + CBAR.tail : "";
     return "commons/bar/" + CBAR.tab + sub + (CBAR.college ? "/college/" + encodeURIComponent(CBAR.college) : "") + tail;
   }
+  /* The address under the bar and under a course's panel, which Close goes back to: what College Collections names while they stand over
+     it (over()), else the folded card or the page. */
+  var UNDER = { address: null };
+  function underAddress() {
+    var u = UNDER.address && UNDER.address();
+    return u ? "#" + String(u).replace(/^#/, "") : PAGE.cur && PAGE.cur.key() ? "#commons/card/" + encodeURIComponent(PAGE.cur.key()) : "#commons";
+  }
   function setBarAddress(push) {
-    var h = CBAR.open ? "#" + barAddress() : PAGE.cur && PAGE.cur.key() ? "#commons/card/" + encodeURIComponent(PAGE.cur.key()) : "#commons";
+    var h = CBAR.open ? "#" + barAddress() : underAddress();
     try {
       if (window.history && location.hash !== h) { if (push && history.pushState) history.pushState(null, "", h); else if (history.replaceState) history.replaceState(null, "", h); }
     } catch (e) { /* the bar still opens */ }
@@ -5403,7 +5410,7 @@
     /* The view is built when a click opens it, below the page's cards, and leaves the page on Close: nothing sticks to
        the page while it is shut (Sam, 2026-12-03, 6:58 AM PT). */
     if (fresh) {
-      var main = document.querySelector(".cmf-main");
+      var main = CBAR.host && document.documentElement.contains(CBAR.host) ? CBAR.host : document.querySelector(".cmf-main");
       if (!main) return false;
       var keep = { tab: CBAR.tab, sub: CBAR.sub, college: CBAR.college, tail: CBAR.tail, h: CBAR.h };
       bar = collectBar(CBAR.M, { onBar: CBAR.noted });
@@ -5680,35 +5687,41 @@
     return wrap;
   }
 
-  function boot(root, C, opts) {
-    opts = opts || {};
+  /* Everything the page reads, as its model. The Collect bar over College Collections (over()) asks for it lean: the files behind the
+     Priority List, the Curate cards and the Connect cards stay unread, since only the bar and a course's panel are drawn. */
+  function load(C, opts) {
+    var lean = !!(opts && opts.lean);
+    function readJobs(u) { return lean ? Promise.resolve(null) : readJson(u).then(null, function () { return null; }); }
     /* The local subject titles are their own read: a missing file reads TBA on the Subjects card, never a broken page. */
-    var titles = readJson(FILES.subjects).then(null, function () { return null; });
-    var heldCodes = readJson(FILES.held).then(null, function () { return null; });
-    var readiness = readJson(FILES.readiness).then(null, function () { return null; });
+    var titles = readJobs(FILES.subjects);
+    var heldCodes = readJobs(FILES.held);
+    var readiness = readJobs(FILES.readiness);
     /* The curation series and the spend are their own reads too: either missing reads TBA where it is used. */
     var history = readJson(FILES.history).then(null, function () { return null; });
-    var spend = readJson(FILES.spend).then(null, function () { return null; });
-    var codesRead = codesLoad(), nosubjRead = nosubjLoad();   /* Sam's subject rulings on no-subject credentials and the worklist they rule on */
-    var doubt = readJson(FILES.doubt).then(null, function () { return null; });
+    var spend = readJobs(FILES.spend);
+    var codesRead = lean ? null : codesLoad(), nosubjRead = lean ? null : nosubjLoad();   /* Sam's subject rulings on no-subject credentials and the worklist they rule on */
+    var doubt = readJobs(FILES.doubt);
     var integ = readJson(FILES.integ).then(null, function () { return null; });
-    var bots = readJson(FILES.bots).then(null, function () { return null; });   /* the Priority List's area bots; none read, the COBI chat line */
+    var bots = readJobs(FILES.bots);   /* the Priority List's area bots; none read, the COBI chat line */
     var hunts = readJson(FILES.hunts).then(null, function () { return null; });   /* the Collect hunt rows (Sam, 2026-12-02) */
-    misfileRead();   /* the rulings on the courses that may sit under the wrong common subject, the same way */
-    foldlookRead();   /* Sam's fold-or-keep rulings on the flagged folds; liveReads puts them and the live saves on the list */
+    if (!lean) misfileRead();   /* the rulings on the courses that may sit under the wrong common subject, the same way */
+    if (!lean) foldlookRead();   /* Sam's fold-or-keep rulings on the flagged folds; liveReads puts them and the live saves on the list */
     var goals = readJson(FILES.goals).then(null, function () { return null; });   /* each card's 100 percent means line (Sam, 2026-12-02) */
-    var folds = readJson(FILES.folds).then(null, function () { return null; });   /* the C-ID/CCN pattern folds (Sam, 2026-12-02) */
-    var misfile = readJson(FILES.misfile).then(null, function () { return null; });   /* the courses held on Dec 22 (S864) */
-    var mapped = readJson(FILES.mapped).then(null, function () { return null; });   /* ready to remint as mapped (#4414) */
-    var pairs = readJson(FILES.pairs).then(null, function () { return null; });   /* the CR card's pair match (D11) */
-    foldretireRead();   /* Sam's retire-or-keep rulings on the emptied M-IDs; liveReads puts them and the live saves on the list */
+    var folds = readJobs(FILES.folds);   /* the C-ID/CCN pattern folds (Sam, 2026-12-02) */
+    var misfile = readJobs(FILES.misfile);   /* the courses held on Dec 22 (S864) */
+    var mapped = readJobs(FILES.mapped);   /* ready to remint as mapped (#4414) */
+    var pairs = readJobs(FILES.pairs);   /* the CR card's pair match (D11) */
+    if (!lean) foldretireRead();   /* Sam's retire-or-keep rulings on the emptied M-IDs; liveReads puts them and the live saves on the list */
     /* Sam's rulings not yet filed (PR C1): read before the model, so the first draw already leaves them out; the live
        read then marks each applied or waiting and the counts draw again. */
-    RULED.promise = null;
-    var ruled = rulingsLoad(rulingsMoved).then(null, function () { return []; });
-    CORR.promise = null;   /* Sam's hunt-or-ask rulings for the cor job, read before the first draw */
-    ruled = Promise.all([ruled, corRulingsLoad(function () { if (NOW.M) redrawJobs(NOW.M); }).then(null, function () { return []; })]).then(function (r) { return r[0]; });
-    return Promise.all([readJson(FILES.program), readJson(FILES.data), readJson(FILES.skills), titles, heldCodes, history, spend, readiness, doubt, integ, bots, ruled, hunts, goals, folds, mapped, pairs, misfile]).then(function (r) {
+    var ruled = Promise.resolve([]);
+    if (!lean) {
+      RULED.promise = null;
+      ruled = rulingsLoad(rulingsMoved).then(null, function () { return []; });
+      CORR.promise = null;   /* Sam's hunt-or-ask rulings for the cor job, read before the first draw */
+      ruled = Promise.all([ruled, corRulingsLoad(function () { if (NOW.M) redrawJobs(NOW.M); }).then(null, function () { return []; })]).then(function (r) { return r[0]; });
+    }
+    return Promise.all([readJson(FILES.program), readJson(FILES.data), lean ? null : readJson(FILES.skills), titles, heldCodes, history, spend, readiness, doubt, integ, bots, ruled, hunts, goals, folds, mapped, pairs, misfile]).then(function (r) {
       var M = model(C, r[0], r[1], r[2], r[3], r[4], r[5], r[6]);
       M._heldFile = r[4] && r[4].totals ? r[4] : null;
       M.laOutlines = laOutlines(r[9]);
@@ -5726,22 +5739,30 @@
       M.integ = r[9] && Array.isArray(r[9].integrations) ? r[9] : null;
       M.goals = r[13] && r[13].cards ? r[13] : null;
       M.cdcWritten = r[1] && r[1].written_at || null;   /* the Collect bar's "as of" */
-      /* The nosubj job reads Sam's rulings from the first draw the build makes, then the live loads on top. */
-      codesRead.then(function (n) { if (n) { M.codes = n; redrawJobs(M); } });
-      nosubjRead.then(function (D) {
-        if (!D) return null;
-        M.nosubj = D; redrawJobs(M);
-        return nosubjLive(D).then(function () { M.nosubjLiveError = null; redrawJobs(M); redrawCards(M, ["exhibit"]); },
-          function (e) { M.nosubjLiveError = String(e && e.message || e); redrawJobs(M); redrawCards(M, ["exhibit"]); });
-      });
+      M._late = { codes: codesRead, nosubj: nosubjRead };
       M.folds = foldsOf(r[14]);
       M.misfile = misfileOf(r[17]);
       M.mapped = mappedOf(r[15]);
       M.pairMatch = pairMatchOf(r[16]);
       M.foldsNotApplied = r[7] && r[7].folds_not_applied || null;   /* kb/_mid_readiness.py: folds whose course left its M-ID */
       if (r[10] && Array.isArray(r[10].bots)) BOTS = { scheme: botScheme(r[10].scheme), bots: r[10].bots };
+      return M;
+    });
+  }
+  function boot(root, C, opts) {
+    opts = opts || {};
+    UNDER.address = null; CBAR.host = null;
+    return load(C, opts).then(function (M) {
       if (opts.job) { JOBS_OPEN.pick = opts.job; if (typeof opts.job === "number") JOBS_PICK.n = opts.job; }   /* #commons/jobs/<key> (or an older <n>): the job the Priority List selects, expanded; drawJobs resolves a key */
       render(root, M, opts);
+      /* The nosubj job reads Sam's rulings from the first draw the build makes, then the live loads on top. */
+      M._late.codes.then(function (n) { if (n) { M.codes = n; redrawJobs(M); } });
+      M._late.nosubj.then(function (D) {
+        if (!D) return null;
+        M.nosubj = D; redrawJobs(M);
+        return nosubjLive(D).then(function () { M.nosubjLiveError = null; redrawJobs(M); redrawCards(M, ["exhibit"]); },
+          function (e) { M.nosubjLiveError = String(e && e.message || e); redrawJobs(M); redrawCards(M, ["exhibit"]); });
+      });
       /* The Subjects card's figures, with the live saves on top; a failed read keeps the status files' lines. */
       M.subjectsReady = subjectsLive(M).then(null, function (e) { M.subjectsLiveError = String(e && e.message || e); return null; });
       wireHandover(M, opts);
@@ -5754,6 +5775,24 @@
       if (opts.course) openCourse(opts.course);
       var round = liveReads(M);
       return round.held.then(function () { return M; });
+    });
+  }
+  /* The Collect bar and a course's hand-over panel over College Collections (commons.js OVER; Sam, 2026-12-03: a click that opens a new
+     view opens it in a side or bottom bar on the page). The bar and the panel are the page's own, over its lean model, and nothing else
+     is drawn. o: host (the bar's place), address (what is under it, where Close goes back to), bar, course, onBar, onCourse. One read a
+     visit; o.fresh reads again. */
+  var LEAN = { reading: null };
+  function over(C, o) {
+    ensureCss();
+    if (o.fresh || !LEAN.reading) { LEAN.reading = load(C, { lean: true }); LEAN.reading.then(null, function () { LEAN.reading = null; }); }
+    return LEAN.reading.then(function (M) {
+      UNDER.address = o.address || null; CBAR.host = o.host || null;
+      if (CBAR.M !== M) { closeCollectBar({ quiet: true }); CBAR.M = M; }
+      CBAR.noted = o.onBar || null;
+      if (COURSE.M !== M) wireHandover(M, o); else COURSE.noted = o.onCourse || null;
+      barArrive(o.bar || null);
+      if (o.course) openCourse(o.course); else closeCourse();
+      return M;
     });
   }
   /* The live reads behind the Jobs list's held line and the Exhibit titles and Credit Recommendations cards: on the first
@@ -5803,8 +5842,7 @@
      when the address leaves (browser Back). */
   var COURSE = { noted: null };
   function setCourseAddress(key) {
-    var f = PAGE.cur && PAGE.cur.key();
-    var h = key ? "#commons/course/" + encodeURIComponent(key) : f ? "#commons/card/" + encodeURIComponent(f) : "#commons";
+    var h = key ? "#commons/course/" + encodeURIComponent(key) : CBAR.open ? "#" + barAddress() : underAddress();
     try { if (window.history && history.replaceState && location.hash !== h) history.replaceState(null, "", h); } catch (e) { /* the panel still opens */ }
     if (COURSE.noted) COURSE.noted(key || "");
   }
@@ -6391,7 +6429,7 @@
     document.head.appendChild(el("style", { id: "cmf-css", text: CSS }));
   }
 
-  window.CPL_COMMONS_FRONT = { boot: boot, model: model, phaseOne: phaseOne, render: render, migrate: migrate, readFold: readFold, KEYS: KEYS,
+  window.CPL_COMMONS_FRONT = { boot: boot, over: over, model: model, phaseOne: phaseOne, render: render, migrate: migrate, readFold: readFold, KEYS: KEYS,
     CARD_FOLD: CARD_FOLD, cardFoldKey: cardFoldKey, cardCollapsed: cardCollapsed, keepCardFold: keepCardFold,
     focusJobs: focusJobs, focusNeeds: focusJobs, jobsAddress: jobsAddress, pickJob: function (n) { if (typeof n === "number" || /^\d+$/.test(String(n))) JOBS_PICK.n = JOBS_OPEN.pick = Math.max(1, n | 0); else JOBS_OPEN.pick = String(n || ""); if (NOW.M) redrawJobs(NOW.M); },
     jobsArrive: jobsArrive, JOBS_OPEN: JOBS_OPEN, toggleAll: toggleAll, jobsLeave: jobsLeave, writePrompt: writePrompt, openView: openView, closeBar: closeBar, closePanel: closePanel, closePrompt: closePrompt, nextJob: nextJob,
