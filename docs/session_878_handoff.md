@@ -1,0 +1,60 @@
+---
+title: "Session 878 handoff (short notes by Sky 877, still working)"
+created: 2026-12-25
+updated: 2026-12-25
+tags: [handoff, session]
+obsidian-folder: cpl-project-tracker/handoffs
+---
+
+# Session 878 handoff (short notes from Sky 877, 2026-12-25 UTC)
+
+Sky 877 is still working. These are the short notes Rule 9a asks for; the closing checkpoint replaces them.
+
+## Sam's words this session
+- *"let's keep rolling with our queue"*, with COBIx's request to add the friction step to `/checkpoint`. He approved the weekly friction loop on
+  December 24. He has not yet answered on courses 115 to 119.
+
+## Done
+- **#5427:** `/checkpoint` ends with the friction step (up to 2 issues, or none), and Rule 9 points to it. Merged 01:50Z.
+- **#5426:** the nightly student counts are on. Read back live: AP Psychology 3,173 students (was 356), 11 colleges; no count under 10 shows.
+- **#5425** (staff emails stay), **#5420** (lists page) and **#5410** (project cards' old notes) merged.
+
+## Open
+- **#5424, three general exhibits take a general common title** (San Diego City, San Diego Mesa, Saddleback). COBIx: no blockers on `78049396`. Mark
+  it ready when `test` is green; the merge applies it. Read the six `kb_curation` rows back, then the three names in `kb/unified_titles.json` after
+  the nightly fold. Then: the student counts include MAPCBES-CBES-1-001 and MAPCBES-CBEA-1-001 through a small hold list in place of the two ids in
+  `kb/supabase_credential_volume.sql`, and the three names take the common subject Miramar's has (IDST).
+- **#5421, Sky 876's handoff.** Its privacy test failed because a rewrite shortened a table's name in `docs/reference/data_dictionary.md`. The fix
+  names both staging tables in full.
+- **To read back:** #5423 (CCC000520534 and CCC000585241 with no C-ID after the nightly load), #5422 (one real save in
+  `nc_cip_category_decisions`), #5410 (cards 4.1 to 4.5 after the daily build), #5420 (the PLO shares once `priority_items.json` rebuilds).
+
+## Misfiled courses 115 to 130: proposed homes, each read against the colleges' own descriptions
+Asked of Sam: 115 to 119. The rest wait their turn, five at a time. Answers go in `kb/reference/misfile_rulings.json` with a `cpl_memory` row.
+
+| Item | Course | Home | Also listed under | Why, and COBIx's read where it differs |
+|---|---|---|---|---|
+| 115 | ITIS M1272 Introduction to Programmable Logic Controllers | Electronics | Electromechanical Technology | Industrial controls at four colleges. Fullerton TECH 135 F is for stage and theme park equipment; look before the re-mint. |
+| 116 | MUSC M1360 History of Hip Hop | stays Commercial Music | Music | Both descriptions cover the music industry. COBIx: Music. |
+| 117 | ANTH M1002 African American Culture and Experience | stays Anthropology | African American Studies, Ethnic Studies | One Oxnard course under two codes, taught from "an anthropological perspective"; Sam set item 39 this way. COBIx: African American Studies. |
+| 118 | BIOL M1234 Medical Terminology 2 | Health Care Ancillaries | Health Information Technology | Sam put items 27 and 30, both medical terminology, there. |
+| 119 | CNSM M1027 Industrial Electronics I for Apprentices | Industrial Maintenance | Electromechanical Technology | One LA Trade-Tech course for operating engineers, listed twice with one description. Item 43 went there. COBIx: Electronics. |
+| 120 | INTD M1034 Introduction to Textiles | stays Interior Design | Fashion and Related Technologies | Two of three are interior design courses; all three cover clothing and home. |
+| 121 | PUBS M1027 Spanish Translation of Specialty Areas | Court Interpreting | Foreign Languages | As item 111. TIS 105 and 106 are two courses. COBIx: Foreign Languages. |
+| 122 | PUBS M1037 Spanish Reading and Writing for Interpreters | Court Interpreting | Foreign Languages | LCI 214C is Spanish and 214D English: two courses. COBIx: Foreign Languages. |
+| 123 | SLNA M1087 Academic Reading 1 (Ohlone) | split: Reading (DEAF 189A, keeps the number) and English (DEAF 188A, writing) | Deaf and Hearing Impaired: DSPS, both | A reading course and a writing course in one card. COBIx: Reading. |
+| 124 | SLNA M1092 Academic Reading 2 (Ohlone) | split the same way: DEAF 189B and 188B | the same | As 123. |
+| 125 | COUN M9001 Addiction and Substance Abuse 1 | Health and Safety: Noncredit | Counseling, Addiction Paraprofessional Training | Noncredit life skills; students "evaluate one's personal situation". COBIx: Addiction Paraprofessional Training. |
+| 126 | COUN M9002 Addiction and Substance Abuse 2 | split: Health and Safety: Noncredit (Canyons, Compton) and Older Adults: Noncredit (Saddleback EHSR 500) | Counseling | Saddleback's is "designed for the older adult". |
+| 127 | ETHS M1238 Introduction to Sustainability | Ecology | Environmental Technologies, Geography | De Anza writes Environmental Studies as E S. The handbook (20th edition) sets Ecology at a master's "in ecology or environmental studies". COBIx: a split. |
+| 128 | PUBS M1034 Interpreting for Pediatric Genetic Disorders | Court Interpreting | Health Care Ancillaries | LCI 212A is prenatal and 212B pediatric: two courses. COBIx: Health Care Ancillaries. |
+| 129 | BUSI M1276 Medical Interpretation and Translation | Court Interpreting | Foreign Languages, Health Care Ancillaries | Interpreter certification at Santa Ana. COBIx: Foreign Languages. |
+| 130 | BUSI M9036 Antique Furniture 1 | Furniture Making | Business | Title only; no description on file or on the web. Sam put item 50, a furniture course, there. |
+
+## Next
+1. The two open pull requests above.
+2. Sam's answers on 115 to 119, then 120 to 124.
+3. Memory sweep: `admin-tab-side-menu`, then `ctdl-partner-exchange`. Checked so far for the first: Sam has moved Admin into Settings
+   (`cobi_nav`, saved 2026-11-01), the sites are still a list in `cobi_orgs.js`, and the Finance phrase scope belongs to
+   [`org-phrase-scope-auth`](reference/lanes/org-phrase-scope-auth.md). **Phase 3 stays held until Sam signs off.**
+4. The rest of `docs/session_877_handoff.md`, from *Then, from the lanes' NEXT lines*.
