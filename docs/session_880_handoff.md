@@ -12,16 +12,13 @@ Sky 879 is still working when this is written (18:51Z). It is a saving checkpoin
 the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, the Pipeline tab, a new KB note
 and the whole-harvest measure (no re-mint, no data load, no tab change).
 
-## The live notes (19:32Z; newer than the checkpoint's copy)
+## The live notes (19:45Z; newer than the checkpoint's copy)
 - **Merged:** #5485 (the checkpoint) and #5483 (step 5b, the *confirm* and *doubt* rounds; COBIx *No blockers*). The tenth compact's line is on #3358.
-- **[#5486](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5486) OPEN,** head `d9ec57e3`: the round's form saves the reason a person typed, with COBIx's three options from #5483. `test` passed; **Ready line posted 19:27Z.** Do not push to it.
-- **`claude/cid-folds-follow-remints` (pushed, no pull request yet), the next one to open:** `python3 kb/_build_cid_pattern_folds.py --refresh` brings `kb/reference/cid_pattern_folds.json` up to today. The file was keyed through 28 re-mints of 37. It serves the
-  Priority List's own job `foldstale` (*66 folds whose course left its M-ID*): 25 only needed the new number, 38 already sit in their C-ID group (`landed`), 3 were College of the Desert courses COCI also lists at Citrus College (`left_out`, with one held course, MUS 080C).
-  Now 767 folded, 237 held, the same 85 emptied M-IDs with three new numbers (ADDS M1012, ADDS M1014, ENGR M1003). A second run changes nothing. The JSON is written in that commit. **Left:** tests in `tests/cid_pattern_folds_test.py` (its pins 808, 302, 807
-  and 238 change to 767, 300, 766 and 237, with `landed` 38 and `left_out` 4 adding back to 808 and 238; a fixture for each case: follows a number, landed, left out, the CSV's own era), the JS tests that pin 808 or 238 (`cid_pattern_folds`, `ccr_skyview_fold_read`,
-  `ccr_skyview_universe`, `foldlook_rulings`, `foldretire_rulings`), a line in `docs/coursecontrolnumber_remint.md` (after a re-mint: `--refresh`; before one: file the live rulings with `kb/misfile_rulings.py`), `check_generated.sh`, then open it (label `cobix-review`).
+- **#5486 merged (19:32Z; COBIx *No blockers*):** the round's form saves the reason a person typed.
+- **[#5488](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5488) OPEN AS A DRAFT,** head `5ca26889`, `claude/cid-folds-follow-remints`: `python3 kb/_build_cid_pattern_folds.py --refresh` brings the C-ID fold file up to today (Priority List job `foldstale`, 66 to none: 25 renumbered,
+  38 landed, 3 left out). Every test that reads the file passes. **Left:** `bash scripts/check_generated.sh` once more, mark it ready, subscribe, and post its Ready line once `test` passes. **Then an option for COBIx:** let main's job run `--refresh` after the members file changes, so nobody has to remember it.
 - **Step 6, first part, is built** on `claude/cc-step-6-fold-rounds` (pushed, no pull request yet; on #5486's branch, so once #5486 merges run `git rebase --onto origin/main claude/cc-round-reason-saved`). `foldlook` and `foldretire` rounds, 76 of 76 tests, both fields under DR-04, the lane
-  line, no accessibility findings, seven deliberate breaks all caught. **It opens after the refresh merges.** Left on it:
+  line, no accessibility findings, seven deliberate breaks all caught. **It opens after #5488 merges** (then `git rebase --onto origin/main d9ec57e3`, since #5486 is on `main` now). Left on it:
   1. **A reader, since nothing reads a fold or retire ruling yet:** `kb/fold_rulings.py`, modeled on `kb/misfile_rulings.py` (import `when` and `is_person` from it; never open or name the protected file it imports). Same rule as the page: the newest wins, a person outranks a bot, `--live rows.json`,
      `--write` files them. Then `refresh()` carries them out before it renumbers: *fold* moves a held row to `folded` (dated, `ruled_by` *A reviewer*), *keep* puts `ruling` on the held or emptied row, and the page and the front page skip a row that has one. *With Support* never folds.
      Tests go in `tests/cid_pattern_folds_test.py`, so no new CI step.
