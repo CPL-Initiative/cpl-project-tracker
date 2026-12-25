@@ -129,8 +129,16 @@ if RECEIPT:
     carried = {v["l"] for v in now.values()}
     left_map = collections.Counter(v["unified_title"] for raw, v in ut.items()
                                    if isinstance(v, dict) and v.get("unified_title") and raw not in carried)
+    # A person's later Another look moves an exhibit off a final title onto another (2026-12-25, Sam's save at
+    # 01:08Z: "Credit By Exam San Diego City College" from "Basic Refrigeration and AC Lab" to "Generic Credit by
+    # Exam: San Diego City College"), and wins over this plan as a later ruling does. The fold stamps the title the
+    # row left (_revised_from, kb/_fold_unclassified.py); each live exhibit on that row is counted back to it (S878n).
+    revised = collections.Counter()
+    for raw, v in ut.items():
+        if isinstance(v, dict) and v.get("_revised_from") and v.get("unified_title") != v["_revised_from"]:
+            revised[v["_revised_from"]] += sum(1 for x in now.values() if x["l"] == raw)
     short = sorted(f for f in set(moved.values())
-                   if ca[today[f]] + repointed[today[f]] + left_map[today[f]] < want[today[f]])
+                   if ca[today[f]] + repointed[today[f]] + left_map[today[f]] + revised[today[f]] < want[today[f]])
     check(not short, "live: each final title holds at least the file's count of the titles moved onto it: %s" % short[:5])
     for olds, fin in ((("2D Design", "2D Design Beginning"), "2D Design 1"), (("Adobe Photoshop Basics",), "Adobe Photoshop 1")):
         check(not any(ca[o] for o in olds) and ca[fin] >= 1, "live: %s collapse into %r" % (" and ".join(map(repr, olds)), fin))
@@ -173,9 +181,13 @@ if RECEIPT:
         drift = set(re.findall(r"DRIFT \S+: (.+?) (?:its fold group drifted|changed since the apply)", buf.getvalue()))
         cr_back = load(os.path.join(tmp_u, "credentials.json"))
         missing = sorted(t for t in moved if t not in cr_back and t not in drift)
-        check(not missing and len(drift) < 0.1 * len(undo_doc["unified_titles"]),
-              "the receipt's undo puts every moved title back as a credential (%d named as drifted since): %s"
-              % (len(drift), missing[:5]))
+        # The drift list names rows of all three files, and a person's save on one exhibit adds a row for each course it
+        # articulates (2026-12-25: three saves of Sam's took the list from 73 to 103, 24 of the 30 articulation rows
+        # of one exhibit). The bound is on the moved titles themselves: fewer than one in ten stays folded (S878n).
+        held_back = drift & set(moved)
+        check(not missing and len(held_back) < 0.1 * len(moved),
+              "the receipt's undo puts every moved title back as a credential (%d of %d moved titles drifted since, "
+              "%d rows named in all): %s" % (len(held_back), len(moved), len(drift), missing[:5]))
         ut_back = load(os.path.join(tmp_u, "unified_titles.json"))
         # Rows the nightly changed since the apply stay as they are (--force); every other goes back to its before.
         same = {r: v for r, v in undo_doc["unified_titles"].items() if (ut.get(r) or {}).get("unified_title") == v["after"]}
