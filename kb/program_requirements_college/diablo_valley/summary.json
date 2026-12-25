@@ -2,21 +2,21 @@
  "college": "Diablo Valley College",
  "programs": 267,
  "with_closed_list": 244,
- "found": 234,
- "extracted": 234,
+ "found": 241,
+ "extracted": 241,
  "errors": 0,
- "passed_machine_checks": 200,
+ "passed_machine_checks": 206,
  "failed": {
   "coverage": 23,
   "invented": 2,
-  "arithmetic": 11,
+  "arithmetic": 12,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 1.1,
- "cost_usd_filed": 15.02,
- "cost_per_program": 0.0642,
- "extract_calls": 20,
+ "cost_usd_run": 0.97,
+ "cost_usd_filed": 16.0,
+ "cost_per_program": 0.0664,
+ "extract_calls": 7,
  "extract_failed": [],
  "not_found": [
   {
@@ -48,26 +48,6 @@
    "status": "Active - Teachout Only"
   },
   {
-   "control_number": "12143",
-   "title": "Art Digital Media 3D Modeling & Animation",
-   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-   "near_miss": {
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-animation-fall-2020",
-    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "12144",
-   "title": "Art Digital Media Motion Graphics",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "near_miss": {
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-motion-graphics-fall-2024",
-    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "18369",
    "title": "CSU General Education Breadth",
    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
@@ -75,26 +55,6 @@
     "why": "no page read names the program"
    },
    "status": "Active - Teachout Only"
-  },
-  {
-   "control_number": "18918",
-   "title": "Art Digital Media",
-   "award": "A.A. Degree",
-   "near_miss": {
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-art-digital-media-fall-2026",
-    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "31151",
-   "title": "Plumbing",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-plumbing-fall-2026",
-    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
-   },
-   "status": "Active"
   },
   {
    "control_number": "31489",
@@ -124,26 +84,6 @@
    "status": "Active"
   },
   {
-   "control_number": "39371",
-   "title": "Skills for Success in Science, Math, and Engineering Pathways",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-competency-in-skills-for-success-in-science-math-and-engineering-pathways-noncredit-fall-2025",
-    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "39430",
-   "title": "Photograpny",
-   "award": "A.A. Degree",
-   "near_miss": {
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-photography-fall-2026",
-    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "39730",
    "title": "Professional and Technical Workplace Skills",
    "award": "A.S. Degree",
@@ -160,36 +100,7 @@
     "why": "no page read names the program"
    },
    "status": "Active"
-  },
-  {
-   "control_number": "43757",
-   "title": "College Student Success",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-completion-college-student-success-fall-2024",
-    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "45039",
-   "title": "California General Education Transfer Curriculum (Cal-GETC)",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "near_miss": {
-    "why": "no page read names the program"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "46431",
-   "title": "UC 7 Course Pattern",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "near_miss": {
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/uc-7-course-pattern-fall-2026",
-    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
-   },
-   "status": "Active"
   }
  ],
- "run": "46520468806"
+ "run": "51741922844"
 }
