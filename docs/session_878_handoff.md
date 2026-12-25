@@ -11,7 +11,7 @@ obsidian-folder: cpl-project-tracker/handoffs
 You are Sky 878. Sam ran `/checkpoint` again after the first one merged. This is the full one, because a tab left the visitors' menu in between. Skipped: the Pipeline tab (no re-mint, no auditor count moved), `README.md`
 (nothing it describes changed), a new KB note (two notes already hold the lessons) and the whole-harvest measure (the harvest did not move).
 
-Spend: not available; 2026-12-25T01:33Z to 2026-12-25T04:24Z.
+Spend: not available; 2026-12-25T01:33Z to 2026-12-25T04:26Z.
 
 ## Standing block
 1. Start the COBIx watcher in the background: `bash scripts/cobix_watch.sh [state dir]`. Clone with `git clone --filter=blob:none` (or `--depth=1`).
@@ -86,8 +86,8 @@ checks patch: a full run went from 19.1 to 17.1 minutes) · vault note CPLBrain#
   [`my-cpl-stories`](reference/lanes/my-cpl-stories.md), [`library`](reference/lanes/library.md), [`skyview-ccr-interface`](reference/lanes/skyview-ccr-interface.md),
   [`workplan-annual-goals`](reference/lanes/workplan-annual-goals.md): as their Next lines read.
 
-## Still held while Sky 877 works
-The wait for the timings run above, and the pull request that carries this note. Every other pull request it watched has merged. No comment watcher is running.
+## Let go
+Sky 877 has ended and holds nothing: the watches on #5430, #5439, #5440, #5443, #5444, #5446 and #5447, its check-in and its wait for the timings run are all off. No comment watcher is running.
 
 ## What worked
 - Read each course against the colleges' own descriptions, and use a tested signal only to choose what to read.
@@ -95,6 +95,7 @@ The wait for the timings run above, and the pull request that carries this note.
 
 ## Safety patterns to honor
 - COBI and sessions send no email; drafts only.
+- **When Sam asks for the handoff, close in that turn:** drop every watch and end. Sky 877 kept answering alerts and taking follow-up work, and he had to ask *"What do I need to do to stop you?"*
 - **When a check refuses a command, stop and tell Sam.** This session reworded a refused command and sent it again; a second check refused that, and only his own yes cleared it. The check ties the
   dashboard's build script to an email address, so a command that names it is refused.
 - `kb/_build_ccr_universe.py` lays the whole map out again. It is never a repair.
