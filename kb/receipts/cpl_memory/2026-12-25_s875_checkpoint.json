@@ -1,0 +1,18 @@
+{
+ "what": "cpl_memory rows from the Sky 875 checkpoint: one ruling, one pitfall and one question, insert-only, each with its create row in cpl_memory_log.",
+ "written_at": "2026-12-25",
+ "actor": "Sky 875",
+ "row_count": 3,
+ "slugs": [
+  "r-checkpoint-always-has-a-handoff-sam-2026-12-25",
+  "p-old-lane-not-built-claims-need-a-search-s875",
+  "q-title5-55050-board-outcome-not-recorded-s875"
+ ],
+ "ids": [
+  "a1b27265-d6e0-4780-9264-8e007ef31c3b",
+  "c518678b-f291-40bc-8572-7e4c8bb11e28",
+  "865fb789-fbba-403f-8414-211988586bd0"
+ ],
+ "rollback": "delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where slug in ('r-checkpoint-always-has-a-handoff-sam-2026-12-25','p-old-lane-not-built-claims-need-a-search-s875','q-title5-55050-board-outcome-not-recorded-s875')); delete from public.cpl_memory where slug in ('r-checkpoint-always-has-a-handoff-sam-2026-12-25','p-old-lane-not-built-claims-need-a-search-s875','q-title5-55050-board-outcome-not-recorded-s875');",
+ "live_select": "the insert returned the three ids and slugs above, with three log rows"
+}

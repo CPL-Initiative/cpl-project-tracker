@@ -21,6 +21,9 @@ artifacts:
 
 # §55050 → Article 9 — workstream lessons
 
+> **Closed 2026-12-25 (Sky 875).** History. What is still true is in the one note for this workstream,
+> [`lanes/t5-55050-article-9.md`](reference/lanes/t5-55050-article-9.md). Add nothing here.
+
 The authoritative documents are the six `docs/t5_55050_*.md` files. This is the
 scratchpad: what was learned, in what order, and what is still open.
 

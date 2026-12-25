@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-24T20:26:55Z",
-  "session": 874,
-  "moniker": "Sky 874",
+  "written_at": "2026-12-25T00:16:33Z",
+  "session": 875,
+  "moniker": "Sky 875",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_875_handoff.md",
+  "handoff": "docs/session_876_handoff.md",
   "next_step": {
     "title": "The next outline runs",
-    "text": "The outline runs reopen after midnight UTC on Dec 24, starting with City College of San Francisco and then Golden West. Thursday's program reads take American River, Diablo Valley and Los Medanos first."
+    "text": "The next night run starts at 10:12 PM Pacific on Dec 24 and takes the course outline queue in order. The day's session after it starts on the project cards that show another project's old notes."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-25T00:20Z",
+      "text": "No program record moved in session 875; it tidied eight sets of project notes and retired two old spreadsheet jobs."
+    },
     {
       "at": "2026-12-24T20:26Z",
       "text": "No program record moved in session 874; it freed room in the repository and tidied the project notes."
@@ -1784,6 +1788,16 @@
     },
     {
       "day": "2026-12-24",
+      "active": 20282,
+      "complete": 15829,
+      "colleges": 118,
+      "gaps_noted": 2850,
+      "set_aside": 479,
+      "duplicate_in_coci": 18,
+      "tail": 1124
+    },
+    {
+      "day": "2026-12-25",
       "active": 20282,
       "complete": 15829,
       "colleges": 118,
