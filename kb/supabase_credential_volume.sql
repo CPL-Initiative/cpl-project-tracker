@@ -61,26 +61,51 @@
 drop materialized view if exists public.map_exhibit_credential cascade;
 
 create materialized view public.map_exhibit_credential as
-with pairs as (
-  select x.exhibit_id,
-         c.unified_title,
-         max(case when lower(btrim(x.exhibit_title)) = lower(btrim(c.unified_title))
-                  then 1 else 0 end) as exact_title,
-         max(c.n_articulation_lines)  as n_lines
+-- Rewritten 2026-12-25 (S876). The old join tested every exhibit against every credential
+-- (`or exists (select 1 from unnest(raw_variants))`) and ran past 60 s, so nobody could run it nightly and
+-- the three views stood still from August. One row per name and an equality join takes about half a second.
+with names as (
+  select lower(btrim(c.unified_title)) as nm, c.unified_title, c.n_articulation_lines as n_lines, 1 as is_title
+    from public.chatbox_credentials c
+  union all
+  select lower(btrim(v)), c.unified_title, c.n_articulation_lines, 0
+    from public.chatbox_credentials c cross join lateral unnest(c.raw_variants) v
+),
+pairs as materialized (
+  select x.exhibit_id, n.unified_title,
+         max(n.is_title) as exact_title, max(n.n_lines) as n_lines
   from public.chatbox_exhibits x
-  join public.chatbox_credentials c
-    on lower(btrim(x.exhibit_title)) = lower(btrim(c.unified_title))
-    or exists (select 1 from unnest(c.raw_variants) v
-               where lower(btrim(v)) = lower(btrim(x.exhibit_title)))
+  join names n on n.nm = lower(btrim(x.exhibit_title))
   where x.exhibit_id is not null and btrim(x.exhibit_id) <> ''
+    -- HELD FOR SAM: two catch-all exhibits, "Credit By Exam San Diego City College" (18 different courses) and
+    -- "Credit By Exam at Mesa" (30). A curator filed them on 2026-11-09 under one course each (Basic Refrigeration
+    -- and AC Lab; Basic Computer Keyboarding). His filing stands in the reference; counting every student in the
+    -- catch-all as holding that one course would not be true, so they count under no credential until he rules.
+    and x.exhibit_id not in ('MAPCBES-CBES-1-001', 'MAPCBES-CBEA-1-001')
   group by 1, 2
 ),
+-- A renamed credential's old row stays live beside the new one, which carries the old name as a variant. Where both
+-- match one exhibit, the students belong to the new name.
+superseded as (
+  select p.exhibit_id, p.unified_title
+  from pairs p
+  join pairs q on q.exhibit_id = p.exhibit_id and q.unified_title <> p.unified_title
+  join public.chatbox_credentials pc on pc.unified_title = p.unified_title
+  join public.chatbox_credentials qc on qc.unified_title = q.unified_title
+  where p.unified_title = any(coalesce(qc.raw_variants, '{}'))
+    and not (q.unified_title = any(coalesce(pc.raw_variants, '{}')))
+),
+kept as (
+  select p.* from pairs p
+  where not exists (select 1 from superseded s
+                     where s.exhibit_id = p.exhibit_id and s.unified_title = p.unified_title)
+),
 ranked as (
-  select p.*, count(*) over (partition by p.exhibit_id) as n_candidates from pairs p
+  select k.*, count(*) over (partition by k.exhibit_id) as n_candidates from kept k
 )
 -- Deterministic: an exact title beats a variant, then the better-articulated
--- credential, then alphabetical. `ambiguous` keeps the 13 near-duplicate
--- catalogue pairs ("AP Physics 1" vs "AP Physics 1: Algebra-Based") VISIBLE.
+-- credential, then alphabetical. `ambiguous` keeps near-duplicate
+-- catalog pairs ("AP Physics 1" vs "AP Physics 1: Algebra-Based") VISIBLE.
 select distinct on (exhibit_id)
        exhibit_id, unified_title, (n_candidates > 1) as ambiguous
 from ranked
@@ -335,11 +360,46 @@ grant execute on function public.college_adoption_opportunities(text, integer)
   to anon, authenticated, service_role;
 
 -- ── Refresh ─────────────────────────────────────────────────────────────────
--- Order matters: the bridge feeds both rollups. Run after any reload of
--- map_student_credit, chatbox_exhibits or chatbox_credentials.
---   refresh materialized view public.map_exhibit_credential;
---   refresh materialized view public.map_credential_student_rollup;
---   refresh materialized view public.map_credential_volume;
+-- Runs inside the nightly load (map_promote_custom_reports), after the swap, so Sierra's per-credential student
+-- counts describe the same day as every other figure. Order matters: the bridge feeds both rollups. CONCURRENTLY
+-- keeps the old rows readable until the load commits. The three disclosure assertions below raise, which rolls the
+-- whole load back: a count under 10 is never published.
+create or replace function public.refresh_map_credential_volume()
+returns void language plpgsql security definer set search_path = public
+as $$
+declare bad bigint;
+begin
+  refresh materialized view concurrently public.map_exhibit_credential;
+  refresh materialized view concurrently public.map_credential_student_rollup;
+  refresh materialized view concurrently public.map_credential_volume;
+
+  select (select count(*) from map_credential_student_rollup where students < 10)
+       + (select count(*) from map_credential_volume where students < 10) into bad;
+  if bad > 0 then
+    raise exception 'credential volume: % visible count(s) under 10 students. REFUSING to publish', bad;
+  end if;
+
+  select (select count(*) from map_credential_student_rollup where students_suppressed
+            and num_nonnulls(students, potential_units, applied_units, transcribed_units, articulated_units,
+                             apprenticeship_units, rows_needs_action, rows_total) > 0)
+       + (select count(*) from map_credential_volume where students_suppressed
+            and num_nonnulls(students, potential_units, applied_units, transcribed_units, articulated_units,
+                             rows_needs_action, rows_total) > 0) into bad;
+  if bad > 0 then
+    raise exception 'credential volume: % suppressed row(s) still carry a figure. REFUSING to publish', bad;
+  end if;
+
+  select count(*) into bad
+    from map_credential_volume v
+    join (select unified_title from map_credential_student_rollup
+           group by 1 having count(*) filter (where students_suppressed) = 1) p using (unified_title)
+   where v.potential_units is not null;
+  if bad > 0 then
+    raise exception 'credential volume: % hidden college figure(s) recoverable by subtraction. REFUSING to publish', bad;
+  end if;
+end $$;
+revoke all on function public.refresh_map_credential_volume() from public, anon, authenticated;
+grant execute on function public.refresh_map_credential_volume() to service_role;
 
 -- ── Probe set (verified live 2026-08-10) ────────────────────────────────────
 --   comptia -> A+ 115 students / 7 of 21 colleges; Security+ 57 / 6 of 17;

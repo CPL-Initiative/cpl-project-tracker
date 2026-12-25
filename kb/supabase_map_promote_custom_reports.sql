@@ -484,6 +484,10 @@ begin
   -- exhibit titles) and map_college_cr_unit (for what peers named), so it must
   -- rebuild after both and inside the same transaction.
   perform rebuild_map_cx_exhibit_guidance();
+  -- Students per credential, which Sierra and My College read. The three views were refreshed by hand and stood still
+  -- from August to December 2026. Reads the grain swapped in above; raises on its own disclosure checks
+  -- (kb/supabase_credential_volume.sql).
+  perform refresh_map_credential_volume();
 
   -- G7 · THE SUPPRESSION PROPERTY. Blocking, and the most important gate here:
   -- one hidden cell alongside a visible sibling is recoverable by subtraction,
