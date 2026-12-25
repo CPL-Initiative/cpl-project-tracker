@@ -42,6 +42,13 @@ check("the counts add up to the tab's rows",
       C["notes"] == len(flat) and C["unplaced"] == len(DOC["unplaced"]) and
       C["rows_in_the_tab"] == C["helper_rows_left_out"] + C["repeats_left_out"] + C["notes"] + C["unplaced"])
 
+# The dashboard build reads this file and never the workbook's tab.
+sys.path.insert(0, REPO)
+import excel_to_dashboard as gen  # noqa: E402
+check("the dashboard build reads these notes", gen.read_update_log() == NOTES)
+check("a missing file shows no old notes and stops nothing", gen.read_update_log(os.path.join(REPO, "no-such.json")) == {})
+check("nothing writes notes into the workbook", not hasattr(gen, "archive_updates_to_log"))
+
 bad = [n for n, ok in results if not ok]
 for n in bad:
     print("FAIL", n)
