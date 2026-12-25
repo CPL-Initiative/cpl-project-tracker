@@ -3,10 +3,10 @@
   "_generated_by": "kb/_build_discipline_blanks_worklist.py",
   "_read_this_first": "`corroboration` is the column that matters. Where it says none, or a single row, there is nothing in the payload to check a proposed discipline against — that is why these are here.",
   "_counts": {
-    "blank_after_fill": 77,
-    "subject_codes": 40,
-    "codes_with_no_corroboration": 29,
-    "codes_corroborated_by_one_row": 4,
+    "blank_after_fill": 79,
+    "subject_codes": 42,
+    "codes_with_no_corroboration": 31,
+    "codes_corroborated_by_one_row": 5,
     "filled_from_the_subject_map": 0,
     "filled_from_the_identifier_reference": 0
   },
@@ -90,6 +90,26 @@
       "corroboration": "2 of 2 identities"
     },
     {
+      "subj4": "MCOM",
+      "identities_blank": 4,
+      "ids": [
+        "MCOM M1001",
+        "MCOM M9001",
+        "MCOM M1002",
+        "MCOM M1003"
+      ],
+      "titles": [
+        "Introduction to Broadcasting",
+        "Social Media Content",
+        "Advanced KCTH TV Experience",
+        "Introduction to KCRH Radio Experience"
+      ],
+      "same_prefix_identities": 0,
+      "they_are_filed_under": null,
+      "how_many_agree": 0,
+      "corroboration": "none — no other identity carries this prefix"
+    },
+    {
       "subj4": "AG-EH",
       "identities_blank": 3,
       "ids": [
@@ -106,24 +126,6 @@
       "they_are_filed_under": "Ornamental Horticulture",
       "how_many_agree": 6,
       "corroboration": "6 of 7 identities"
-    },
-    {
-      "subj4": "AG-PS",
-      "identities_blank": 3,
-      "ids": [
-        "AG-PS 106 106 L",
-        "AG-PS 128 128 L",
-        "AG-PS 104 104"
-      ],
-      "titles": [
-        "Introduction to Plant Science (with Laboratory)",
-        "Introduction to Soil Science",
-        "Introduction to Plant Science"
-      ],
-      "same_prefix_identities": 2,
-      "they_are_filed_under": "Agriculture",
-      "how_many_agree": 2,
-      "corroboration": "2 of 2 identities"
     },
     {
       "subj4": "HUMN",
@@ -180,24 +182,6 @@
       "corroboration": "none — no other identity carries this prefix"
     },
     {
-      "subj4": "MCOM",
-      "identities_blank": 3,
-      "ids": [
-        "MCOM M9001",
-        "MCOM M1002",
-        "MCOM M1003"
-      ],
-      "titles": [
-        "Social Media Content",
-        "Advanced KCTH TV Experience",
-        "Introduction to KCRH Radio Experience"
-      ],
-      "same_prefix_identities": 0,
-      "they_are_filed_under": null,
-      "how_many_agree": 0,
-      "corroboration": "none — no other identity carries this prefix"
-    },
-    {
       "subj4": "MIS",
       "identities_blank": 3,
       "ids": [
@@ -214,6 +198,22 @@
       "they_are_filed_under": null,
       "how_many_agree": 0,
       "corroboration": "none — no other identity carries this prefix"
+    },
+    {
+      "subj4": "AG-PS",
+      "identities_blank": 2,
+      "ids": [
+        "AG-PS 106 106 L",
+        "AG-PS 104 104"
+      ],
+      "titles": [
+        "Introduction to Plant Science (with Laboratory)",
+        "Introduction to Plant Science"
+      ],
+      "same_prefix_identities": 1,
+      "they_are_filed_under": "Agriculture",
+      "how_many_agree": 1,
+      "corroboration": "a single row, which is not a vote"
     },
     {
       "subj4": "ATC",
@@ -472,10 +472,24 @@
       "titles": [
         "Introduction to Virtual Production"
       ],
-      "same_prefix_identities": 74,
+      "same_prefix_identities": 75,
       "they_are_filed_under": "Graphic Arts",
-      "how_many_agree": 74,
-      "corroboration": "74 of 74 identities"
+      "how_many_agree": 75,
+      "corroboration": "75 of 75 identities"
+    },
+    {
+      "subj4": "GLOB",
+      "identities_blank": 1,
+      "ids": [
+        "GLOB M1001"
+      ],
+      "titles": [
+        "Global Media"
+      ],
+      "same_prefix_identities": 0,
+      "they_are_filed_under": null,
+      "how_many_agree": 0,
+      "corroboration": "none — no other identity carries this prefix"
     },
     {
       "subj4": "HOSM",
@@ -485,6 +499,20 @@
       ],
       "titles": [
         "Customer Care: Airline/Travel"
+      ],
+      "same_prefix_identities": 0,
+      "they_are_filed_under": null,
+      "how_many_agree": 0,
+      "corroboration": "none — no other identity carries this prefix"
+    },
+    {
+      "subj4": "HUSV",
+      "identities_blank": 1,
+      "ids": [
+        "HUSV M1006"
+      ],
+      "titles": [
+        "Group Dynamics"
       ],
       "same_prefix_identities": 0,
       "they_are_filed_under": null,

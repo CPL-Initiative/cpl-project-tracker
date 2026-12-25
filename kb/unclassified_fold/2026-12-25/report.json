@@ -1,12 +1,118 @@
 {
-  "_generated_at": "2026-12-22T17:54:22Z",
+  "_generated_at": "2026-12-25T06:20:48Z",
   "mode": "apply",
   "gates": {
     "V2_target_credential": true,
     "V3_additive_plus_declared": true
   },
   "apply_safe": true,
-  "clean": [],
+  "clean": [
+    {
+      "raw": "Baldy View ROP Emergency Medical Technician Certification",
+      "assigned": "Emergency Medical Technician",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Fire Officer 3",
+      "assigned": "Fire Officer 3",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Fire Officer 4 - Formerly Executive Chief Officer",
+      "assigned": "Fire Officer 4",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Incident Commander- Cal OES",
+      "assigned": "Incident Commander- Cal OES",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Industry Training Evidence for CNT 8001",
+      "assigned": "Computer Networking Training Portfolio",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Plan Examiner",
+      "assigned": "Plans Examiner",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Portfolio - Materials Of Construction",
+      "assigned": "Materials of Construction Portfolio",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Portfolio - O.S.H.A. Based Safety Standards: Construction & Industry",
+      "assigned": "OSHA-Based Safety Standards: Construction and Industry Portfolio",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Portfolio: Fire Fighter",
+      "assigned": "Wildland Fire Control",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "REAL ES004-Real Estate Office Administration- Credit by Exam",
+      "assigned": "Real Estate Office Administration",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00"
+    },
+    {
+      "raw": "REAL ES012-Escrow Practices - Credit by Exam",
+      "assigned": "Escrow Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00"
+    },
+    {
+      "raw": "REAL ES013-Escrow Case Problems- Credit By Exam",
+      "assigned": "Escrow Case Problems",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00"
+    },
+    {
+      "raw": "REAL ES018-Real Estate Investments I - Credit By Exam",
+      "assigned": "Real Estate Investments 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00"
+    },
+    {
+      "raw": "Visual Media Design Skills",
+      "assigned": "Visual Media Design Skills Portfolio",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700",
+      "assigned": "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    }
+  ],
   "skip": [
     {
       "raw": "1st Receiver Ops & Decon",
@@ -86,6 +192,14 @@
       "issuer": "California Community Colleges",
       "reviewed_by": "cer-procedure-course-identity@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "ADJU 310\tCommunications in Criminal Justice - Industry Certificate",
+      "assigned": "Communications in Criminal Justice",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s867@bot",
+      "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -337,6 +451,14 @@
       "why": "already classified to the same target"
     },
     {
+      "raw": "AGM 241\tDiesel Engine Principles - Industry Certification",
+      "assigned": "Diesel Engine Principles",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s867@bot",
+      "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
+      "why": "already classified to the same target"
+    },
+    {
       "raw": "AGMA-05 AGRICULTURAL AND INDUSTRIAL TECHNICAL SKILLS",
       "assigned": "Agricultural and Industrial Technical Skills",
       "issuer": "California Community Colleges",
@@ -414,6 +536,14 @@
       "issuer": "California Community Colleges",
       "reviewed_by": "cer-procedure-course-identity@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "ANSC 228\tDairy Management - Industry Certification",
+      "assigned": "Dairy Management",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s867@bot",
+      "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -11265,30 +11395,6 @@
       "why": "already classified to the same target"
     },
     {
-      "raw": "Credit By Exam San Diego City College",
-      "assigned": "Basic Refrigeration and AC Lab",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "slee@cccco.edu",
-      "reviewed_at": "2026-11-09T12:01:59.127+00:00",
-      "why": "already classified to the same target"
-    },
-    {
-      "raw": "Credit By Exam at Mesa",
-      "assigned": "Basic Computer Keyboarding",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "slee@cccco.edu",
-      "reviewed_at": "2026-11-09T12:01:48.824+00:00",
-      "why": "already classified to the same target"
-    },
-    {
-      "raw": "Credit By Exam at Saddleback College",
-      "assigned": "Plant Propagation",
-      "issuer": "California Community Colleges",
-      "reviewed_by": "slee@cccco.edu",
-      "reviewed_at": "2026-11-09T12:01:55.704+00:00",
-      "why": "already classified to the same target"
-    },
-    {
       "raw": "Credit By Exam- CFPL ABT 130 Intro to Food Safety",
       "assigned": "Introduction to Food Safety",
       "issuer": "California Community Colleges",
@@ -14881,6 +14987,14 @@
       "why": "already classified to the same target"
     },
     {
+      "raw": "ENSCI 110\tCalifornia Water - Industry Certification",
+      "assigned": "California Water",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s867@bot",
+      "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
+      "why": "already classified to the same target"
+    },
+    {
       "raw": "ENV 101 - Foundations of Design I",
       "assigned": "Foundations of Design 1",
       "issuer": "California Community Colleges",
@@ -16030,6 +16144,14 @@
       "issuer": "",
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-06-02T18:32:36.011415+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "FTECH 304\tBuilding Construction for Fire Protection - Industry Certification",
+      "assigned": "Building Construction for Fire Protection",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-ftech-304-s867@bot",
+      "reviewed_at": "2026-12-23T20:16:52.518393+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -21670,6 +21792,14 @@
       "issuer": "",
       "reviewed_by": "slee@cccco.edu",
       "reviewed_at": "2026-12-14T16:35:00+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "MATH 111\tCollege Algebra - Industry Certificate",
+      "assigned": "College Algebra",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s867@bot",
+      "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -27681,9 +27811,193 @@
       "why": "already classified to the same target"
     }
   ],
-  "supersede": [],
-  "revise": [],
-  "credential_moves": [],
+  "supersede": [
+    {
+      "raw": "AGM 214\tEquipment Service and Safety - Industry Certification",
+      "assigned": "Equipment Service and Safety",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "spellings": [
+        "AGM 214\tEquipment Service and Safety - Industry Certification"
+      ],
+      "disagreeing": [
+        "AGM 214\tEquipment Service and Safety - Industry Certification"
+      ],
+      "displaced": [
+        "Equipment Service and Safety (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "ELTEC 212\tDigital Principles and Circuits - Industry Certification",
+      "assigned": "Digital Principles and Circuits",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "spellings": [
+        "ELTEC 212\tDigital Principles and Circuits - Industry Certification"
+      ],
+      "disagreeing": [
+        "ELTEC 212\tDigital Principles and Circuits - Industry Certification"
+      ],
+      "displaced": [
+        "Digital Principles and Circuits (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "ELTEC 320\tElectrical Safety - Industry Certification",
+      "assigned": "Electrical Safety",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "spellings": [
+        "ELTEC 320\tElectrical Safety - Industry Certification"
+      ],
+      "disagreeing": [
+        "ELTEC 320\tElectrical Safety - Industry Certification"
+      ],
+      "displaced": [
+        "Electrical Safety (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "FTECH 303\tFire Protection Systems - Industry Certification",
+      "assigned": "Fire Protection Systems",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "spellings": [
+        "FTECH 303\tFire Protection Systems - Industry Certification"
+      ],
+      "disagreeing": [
+        "FTECH 303\tFire Protection Systems - Industry Certification"
+      ],
+      "displaced": [
+        "Fire Protection Systems (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "FTECH 305\tFire Behavior and Combustion - Industry Certification",
+      "assigned": "Fire Behavior and Combustion",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "spellings": [
+        "FTECH 305\tFire Behavior and Combustion - Industry Certification"
+      ],
+      "disagreeing": [
+        "FTECH 305\tFire Behavior and Combustion - Industry Certification"
+      ],
+      "displaced": [
+        "Fire Behavior and Combustion (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "HUMSR-147\tField Studies & Seminar I - Industry Certificate",
+      "assigned": "Field Studies and Seminar 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "spellings": [
+        "HUMSR-147\tField Studies & Seminar I - Industry Certificate"
+      ],
+      "disagreeing": [
+        "HUMSR-147\tField Studies & Seminar I - Industry Certificate"
+      ],
+      "displaced": [
+        "Field Studies and Seminar 1 (Industry Certification)"
+      ]
+    }
+  ],
+  "revise": [
+    {
+      "raw": "Credit By Exam San Diego City College",
+      "assigned": "Generic Credit by Exam: San Diego City College",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-25T01:08:00+00:00",
+      "spellings": [
+        "Credit By Exam San Diego City College"
+      ],
+      "disagreeing": [
+        "Credit By Exam San Diego City College"
+      ],
+      "displaced": [
+        "Basic Refrigeration and AC Lab"
+      ],
+      "supersedes": "Basic Refrigeration and AC Lab"
+    },
+    {
+      "raw": "Credit By Exam at Mesa",
+      "assigned": "Generic Credit by Exam: San Diego Mesa College",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-25T01:08:00+00:00",
+      "spellings": [
+        "Credit By Exam at Mesa"
+      ],
+      "disagreeing": [
+        "Credit By Exam at Mesa"
+      ],
+      "displaced": [
+        "Basic Computer Keyboarding"
+      ],
+      "supersedes": "Basic Computer Keyboarding"
+    },
+    {
+      "raw": "Credit By Exam at Saddleback College",
+      "assigned": "Generic Credit by Exam: Saddleback College",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-25T01:27:00+00:00",
+      "spellings": [
+        "Credit By Exam at Saddleback College"
+      ],
+      "disagreeing": [
+        "Credit By Exam at Saddleback College"
+      ],
+      "displaced": [
+        "Plant Propagation"
+      ],
+      "supersedes": "Plant Propagation"
+    }
+  ],
+  "credential_moves": [
+    {
+      "title": "Basic Refrigeration and AC Lab",
+      "records": [
+        {
+          "issuing_agency": "California Community Colleges",
+          "training_agency": null,
+          "confidence_issuer": 1.0,
+          "confidence_trainer": 0.9,
+          "classified_at": "2026-11-09",
+          "classified_by": "curator (CER unclassified-triage)",
+          "reviewed_at": "2026-11-09T12:01:59.127+00:00",
+          "reviewed_by": "slee@cccco.edu"
+        }
+      ],
+      "panel_rows_left": [],
+      "to": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "title": "Plant Propagation",
+      "records": [
+        {
+          "issuing_agency": "California Community Colleges",
+          "training_agency": null,
+          "confidence_issuer": 1.0,
+          "confidence_trainer": 0.9,
+          "classified_at": "2026-11-09",
+          "classified_by": "curator (CER unclassified-triage)",
+          "reviewed_at": "2026-11-09T12:01:55.704+00:00",
+          "reviewed_by": "slee@cccco.edu"
+        }
+      ],
+      "panel_rows_left": [],
+      "to": "Generic Credit by Exam: Saddleback College"
+    }
+  ],
   "credential_retires": [],
   "stale": [
     {
@@ -28377,7 +28691,132 @@
   ],
   "conflict": [],
   "held": [],
-  "credential_adds": [],
+  "credential_adds": [
+    {
+      "raw": "Fire Officer 3",
+      "assigned": "Fire Officer 3",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Fire Officer 4 - Formerly Executive Chief Officer",
+      "assigned": "Fire Officer 4",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Incident Commander- Cal OES",
+      "assigned": "Incident Commander- Cal OES",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Industry Training Evidence for CNT 8001",
+      "assigned": "Computer Networking Training Portfolio",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Plan Examiner",
+      "assigned": "Plans Examiner",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Portfolio - Materials Of Construction",
+      "assigned": "Materials of Construction Portfolio",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Portfolio - O.S.H.A. Based Safety Standards: Construction & Industry",
+      "assigned": "OSHA-Based Safety Standards: Construction and Industry Portfolio",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "REAL ES004-Real Estate Office Administration- Credit by Exam",
+      "assigned": "Real Estate Office Administration",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00"
+    },
+    {
+      "raw": "REAL ES012-Escrow Practices - Credit by Exam",
+      "assigned": "Escrow Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00"
+    },
+    {
+      "raw": "REAL ES013-Escrow Case Problems- Credit By Exam",
+      "assigned": "Escrow Case Problems",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00"
+    },
+    {
+      "raw": "REAL ES018-Real Estate Investments I - Credit By Exam",
+      "assigned": "Real Estate Investments 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00"
+    },
+    {
+      "raw": "Visual Media Design Skills",
+      "assigned": "Visual Media Design Skills Portfolio",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700",
+      "assigned": "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "HUMSR-147\tField Studies & Seminar I - Industry Certificate",
+      "assigned": "Field Studies and Seminar 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "spellings": [
+        "HUMSR-147\tField Studies & Seminar I - Industry Certificate"
+      ],
+      "disagreeing": [
+        "HUMSR-147\tField Studies & Seminar I - Industry Certificate"
+      ],
+      "displaced": [
+        "Field Studies and Seminar 1 (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "Credit By Exam at Mesa",
+      "assigned": "Generic Credit by Exam: San Diego Mesa College",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-25T01:08:00+00:00",
+      "spellings": [
+        "Credit By Exam at Mesa"
+      ],
+      "disagreeing": [
+        "Credit By Exam at Mesa"
+      ],
+      "displaced": [
+        "Basic Computer Keyboarding"
+      ],
+      "supersedes": "Basic Computer Keyboarding"
+    }
+  ],
   "credential_issuer_fills": [],
   "credential_issuer_adds": [
     {
@@ -28409,8 +28848,1853 @@
       "reviewed_at": "2026-11-13T20:27:25.290928+00:00"
     }
   ],
-  "credential_prunes": [],
-  "articulation_ripples": [],
-  "articulation_ripples_resolved": [],
+  "credential_prunes": [
+    "Digital Principles and Circuits (Industry Certification)",
+    "Electrical Safety (Industry Certification)",
+    "Equipment Service and Safety (Industry Certification)",
+    "Field Studies and Seminar 1 (Industry Certification)",
+    "Fire Behavior and Combustion (Industry Certification)",
+    "Fire Protection Systems (Industry Certification)"
+  ],
+  "articulation_ripples": [
+    {
+      "idx": 186,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 187,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 204,
+      "raw": "AGM 214\tEquipment Service and Safety - Industry Certification",
+      "has": "Equipment Service and Safety (Industry Certification)",
+      "want": "Equipment Service and Safety"
+    },
+    {
+      "idx": 236,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 238,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 512,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 513,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 525,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 527,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 528,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 529,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 530,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 531,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 532,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 533,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 534,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 536,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 553,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 561,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 648,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 747,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 767,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 1149,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 1212,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1218,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1219,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1222,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1224,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1226,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1389,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1390,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 1436,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1437,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 1439,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1440,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 1442,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1443,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 1447,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 1454,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 1457,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 1552,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1594,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1773,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 1819,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 1821,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 1822,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 1823,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2049,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 2050,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2148,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2158,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2159,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2160,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2161,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2162,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 2168,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 2222,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 2223,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 2275,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 2277,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 2281,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2302,
+      "raw": "ELTEC 212\tDigital Principles and Circuits - Industry Certification",
+      "has": "Digital Principles and Circuits (Industry Certification)",
+      "want": "Digital Principles and Circuits"
+    },
+    {
+      "idx": 2305,
+      "raw": "ELTEC 320\tElectrical Safety - Industry Certification",
+      "has": "Electrical Safety (Industry Certification)",
+      "want": "Electrical Safety"
+    },
+    {
+      "idx": 2498,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2501,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 2558,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 2563,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 2716,
+      "raw": "FTECH 305\tFire Behavior and Combustion - Industry Certification",
+      "has": "Fire Behavior and Combustion (Industry Certification)",
+      "want": "Fire Behavior and Combustion"
+    },
+    {
+      "idx": 2851,
+      "raw": "FTECH 303\tFire Protection Systems - Industry Certification",
+      "has": "Fire Protection Systems (Industry Certification)",
+      "want": "Fire Protection Systems"
+    },
+    {
+      "idx": 2931,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2932,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2944,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2954,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3088,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3114,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3116,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3117,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3119,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3122,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 3130,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3217,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3223,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3224,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3225,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3226,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3227,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3261,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3269,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3271,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3272,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3277,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3281,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3282,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3283,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3284,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3285,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3287,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3289,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3290,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3291,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3292,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3293,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3294,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3326,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 3330,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 3335,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 3356,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3360,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3405,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3409,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3461,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3462,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3486,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 3498,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3591,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 3618,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3624,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 3625,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3626,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3627,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3670,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3709,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3712,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3714,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3737,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3781,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3792,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3838,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3848,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3905,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3906,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3913,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3963,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 3968,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 4052,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 4054,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 4055,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 4187,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 4189,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 4203,
+      "raw": "HUMSR-147\tField Studies & Seminar I - Industry Certificate",
+      "has": "Field Studies and Seminar 1 (Industry Certification)",
+      "want": "Field Studies and Seminar 1"
+    },
+    {
+      "idx": 4212,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 4230,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 4241,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 4247,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 4289,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 4290,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 4317,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 4327,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 4328,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 4341,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 4343,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 4345,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 4347,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    }
+  ],
+  "articulation_ripples_resolved": [
+    {
+      "idx": 186,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 187,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 204,
+      "raw": "AGM 214\tEquipment Service and Safety - Industry Certification",
+      "has": "Equipment Service and Safety (Industry Certification)",
+      "want": "Equipment Service and Safety"
+    },
+    {
+      "idx": 236,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 238,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 512,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 513,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 525,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 527,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 528,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 529,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 530,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 531,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 532,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 533,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 534,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 536,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 553,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 561,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 648,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 747,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 767,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 1149,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 1212,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1218,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1219,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1222,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1224,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1226,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1389,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1390,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 1436,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1437,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 1439,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1440,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 1442,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1443,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 1447,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 1454,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 1457,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 1552,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1594,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 1773,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 1819,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 1821,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 1822,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 1823,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2049,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 2050,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2148,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2158,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2159,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2160,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2161,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2162,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 2168,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 2222,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 2223,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 2275,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 2277,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 2281,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2302,
+      "raw": "ELTEC 212\tDigital Principles and Circuits - Industry Certification",
+      "has": "Digital Principles and Circuits (Industry Certification)",
+      "want": "Digital Principles and Circuits"
+    },
+    {
+      "idx": 2305,
+      "raw": "ELTEC 320\tElectrical Safety - Industry Certification",
+      "has": "Electrical Safety (Industry Certification)",
+      "want": "Electrical Safety"
+    },
+    {
+      "idx": 2498,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2501,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 2558,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 2563,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 2716,
+      "raw": "FTECH 305\tFire Behavior and Combustion - Industry Certification",
+      "has": "Fire Behavior and Combustion (Industry Certification)",
+      "want": "Fire Behavior and Combustion"
+    },
+    {
+      "idx": 2851,
+      "raw": "FTECH 303\tFire Protection Systems - Industry Certification",
+      "has": "Fire Protection Systems (Industry Certification)",
+      "want": "Fire Protection Systems"
+    },
+    {
+      "idx": 2931,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2932,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2944,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 2954,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3088,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3114,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3116,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3117,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3119,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3122,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 3130,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3217,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3223,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3224,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3225,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3226,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3227,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3261,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3269,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3271,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3272,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3277,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3281,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3282,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3283,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3284,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3285,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3287,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3289,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3290,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3291,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3292,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3293,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3294,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3326,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 3330,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 3335,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 3356,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3360,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3405,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3409,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3461,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3462,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3486,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 3498,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3591,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 3618,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3624,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 3625,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3626,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3627,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3670,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3709,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3712,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3714,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3737,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3781,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3792,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3838,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3848,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3905,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3906,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 3913,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 3963,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 3968,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 4052,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 4054,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 4055,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 4187,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 4189,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 4203,
+      "raw": "HUMSR-147\tField Studies & Seminar I - Industry Certificate",
+      "has": "Field Studies and Seminar 1 (Industry Certification)",
+      "want": "Field Studies and Seminar 1"
+    },
+    {
+      "idx": 4212,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 4230,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 4241,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 4247,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 4289,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 4290,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 4317,
+      "raw": "Credit By Exam San Diego City College",
+      "has": "Basic Refrigeration and AC Lab",
+      "want": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "idx": 4327,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 4328,
+      "raw": "Credit By Exam at Saddleback College",
+      "has": "Plant Propagation",
+      "want": "Generic Credit by Exam: Saddleback College"
+    },
+    {
+      "idx": 4341,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 4343,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 4345,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    },
+    {
+      "idx": 4347,
+      "raw": "Credit By Exam at Mesa",
+      "has": "Basic Computer Keyboarding",
+      "want": "Generic Credit by Exam: San Diego Mesa College"
+    }
+  ],
   "articulation_ripples_blocking": []
 }

@@ -10,6 +10,15 @@
    "trial": true,
    "branch": "claude/s794n-chaffey-trial",
    "slugs": "chaffey"
+  },
+  {
+   "path": "kb/course_outcomes/ccsf/read_51737937354_p1of1.json",
+   "at": "2026-12-25T06:26:12Z",
+   "wanted": 91,
+   "slice": 91,
+   "trial": false,
+   "branch": "claude/slo-city_of_san_francisco-s878n",
+   "slugs": "city_of_san_francisco"
   }
  ],
  "skipped": []

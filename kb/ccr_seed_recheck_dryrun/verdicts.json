@@ -2298,7 +2298,7 @@
 "verdict": "confirmed_by_description"
 },
 "ANTH M1113": {
-"desc": "desc_agrees_clear",
+"desc": "desc_agrees_close",
 "discipline": "Anthropology",
 "source": null,
 "top": "top_differs",

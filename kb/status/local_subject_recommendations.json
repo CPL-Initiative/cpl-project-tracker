@@ -224,7 +224,7 @@
   "counts": {
    "art-family": {
     "already": 29,
-    "courses_flags": 379,
+    "courses_flags": 376,
     "fill": 1,
     "matched": 74,
     "replace": 44
@@ -9856,8 +9856,8 @@
      "2",
      "Introduction to Graphic Design",
      "C",
-     "ARTS 250",
-     "ARTS",
+     "GFCD M1306",
+     "GFCD",
      "art-family",
      "MULT",
      "subject"
@@ -10873,18 +10873,6 @@
     [
      "college_of_the_sequoias",
      "GD",
-     "100",
-     "Introduction to Graphic Design",
-     "C",
-     "ARTS 250",
-     "ARTS",
-     "art-family",
-     "GFCD",
-     "subject"
-    ],
-    [
-     "college_of_the_sequoias",
-     "GD",
      "102",
      "Digital Imaging Design I",
      "C",
@@ -11332,8 +11320,8 @@
      "214",
      "Introduction to Graphic Design",
      "C",
-     "ARTS 250",
-     "ARTS",
+     "GFCD M1306",
+     "GFCD",
      "art-family",
      "MULT",
      "subject"
@@ -11718,18 +11706,6 @@
      "C",
      "MULT M1312",
      "MULT",
-     "art-family",
-     "GFCD",
-     "subject"
-    ],
-    [
-     "las_positas",
-     "GDDM",
-     "56",
-     "Introduction to Graphic Design",
-     "C",
-     "ARTS 250",
-     "ARTS",
      "art-family",
      "GFCD",
      "subject"
@@ -19469,18 +19445,6 @@
      "History of Graphic Design",
      "C",
      "ARTS M1299",
-     "ARTS",
-     "art-family",
-     "GFCD",
-     "subject"
-    ],
-    [
-     "santa_rosa_junior",
-     "GD",
-     "51",
-     "Introduction to Graphic Design",
-     "C",
-     "ARTS 250",
      "ARTS",
      "art-family",
      "GFCD",

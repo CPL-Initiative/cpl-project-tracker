@@ -491,24 +491,21 @@
       "title": "Introduction to Women’s Studies",
       "id_system": "C-ID",
       "recorded_discipline": "Social Science",
-      "members": 74,
+      "members": 66,
       "subject_codes": [
-        "CHIC",
         "ETHS",
         "SOC"
       ],
       "member_disciplines": {
-        "Chicano Studies": 1,
         "Ethnic Studies": 1,
         "Sociology": 1
       },
       "member_disciplines_on_long_codes": {
-        "Chicano Studies": 1,
         "Ethnic Studies": 1,
         "Sociology": 1
       },
       "decidable": false,
-      "why": "the members disagree among themselves (Chicano Studies and Ethnic Studies and Sociology), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
+      "why": "the members disagree among themselves (Ethnic Studies and Sociology), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
       "members_say": null
     },
     {

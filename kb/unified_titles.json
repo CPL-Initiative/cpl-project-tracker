@@ -975,17 +975,16 @@
     "_notes": null
   },
   "AGM 214\tEquipment Service and Safety - Industry Certification": {
-    "unified_title": "Equipment Service and Safety (Industry Certification)",
-    "confidence_title": 0.7,
-    "classified_at": "2026-05-20",
-    "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "unified_title": "Equipment Service and Safety",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-25",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+    "reviewed_by": "exhibits-another-look-s873@bot",
     "source_exhibit_ids": [
       "MAPICI-A2SA-1-001"
     ],
-    "quality_flag": "suspect_course_as_exhibit",
-    "_notes": null
+    "_notes": "Curator triage superseded the unreviewed machine classification 'Equipment Service and Safety (Industry Certification)' (conf 0.7)."
   },
   "AGM 215\tMachinery Management - Credit by Exam": {
     "unified_title": "Machinery Management",
@@ -19875,43 +19874,43 @@
     "_notes": "Only course number given; specific topic unknown."
   },
   "Credit By Exam San Diego City College": {
-    "unified_title": "Basic Refrigeration and AC Lab",
+    "unified_title": "Generic Credit by Exam: San Diego City College",
     "confidence_title": 1.0,
-    "classified_at": "2026-11-09",
+    "classified_at": "2026-12-25",
     "classified_by": "curator (CER unclassified-triage)",
-    "reviewed_at": "2026-11-09T12:01:59.127+00:00",
+    "reviewed_at": "2026-12-25T01:08:00+00:00",
     "reviewed_by": "slee@cccco.edu",
     "source_exhibit_ids": [
       "MAPCBES-CBES-1-001"
     ],
-    "_revised_from": "Credit by Exam",
-    "_notes": "Another look (Exhibits tab): slee@cccco.edu replaced 'Credit by Exam' on 2026-11-09."
+    "_revised_from": "Basic Refrigeration and AC Lab",
+    "_notes": "Another look (Exhibits tab): slee@cccco.edu replaced 'Basic Refrigeration and AC Lab' on 2026-12-25."
   },
   "Credit By Exam at Mesa": {
-    "unified_title": "Basic Computer Keyboarding",
+    "unified_title": "Generic Credit by Exam: San Diego Mesa College",
     "confidence_title": 1.0,
-    "classified_at": "2026-11-09",
+    "classified_at": "2026-12-25",
     "classified_by": "curator (CER unclassified-triage)",
-    "reviewed_at": "2026-11-09T12:01:48.824+00:00",
+    "reviewed_at": "2026-12-25T01:08:00+00:00",
     "reviewed_by": "slee@cccco.edu",
     "source_exhibit_ids": [
       "MAPCBES-CBEA-1-001"
     ],
-    "_revised_from": "Credit by Exam",
-    "_notes": "Another look (Exhibits tab): slee@cccco.edu replaced 'Credit by Exam' on 2026-11-09."
+    "_revised_from": "Basic Computer Keyboarding",
+    "_notes": "Another look (Exhibits tab): slee@cccco.edu replaced 'Basic Computer Keyboarding' on 2026-12-25."
   },
   "Credit By Exam at Saddleback College": {
-    "unified_title": "Plant Propagation",
+    "unified_title": "Generic Credit by Exam: Saddleback College",
     "confidence_title": 1.0,
-    "classified_at": "2026-11-09",
+    "classified_at": "2026-12-25",
     "classified_by": "curator (CER unclassified-triage)",
-    "reviewed_at": "2026-11-09T12:01:55.704+00:00",
+    "reviewed_at": "2026-12-25T01:27:00+00:00",
     "reviewed_by": "slee@cccco.edu",
     "source_exhibit_ids": [
       "MAPCBES-CBEA2-1-001"
     ],
-    "_revised_from": "Credit by Exam",
-    "_notes": "Another look (Exhibits tab): slee@cccco.edu replaced 'Credit by Exam' on 2026-11-09."
+    "_revised_from": "Plant Propagation",
+    "_notes": "Another look (Exhibits tab): slee@cccco.edu replaced 'Plant Propagation' on 2026-12-25."
   },
   "Credit by  Exam-Criminal Justice Report Writing and Courtroom Procedures": {
     "unified_title": "Criminal Justice Report Writing and Courtroom Procedures",
@@ -23098,17 +23097,16 @@
     "_notes": null
   },
   "ELTEC 212\tDigital Principles and Circuits - Industry Certification": {
-    "unified_title": "Digital Principles and Circuits (Industry Certification)",
-    "confidence_title": 0.7,
-    "classified_at": "2026-05-20",
-    "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "unified_title": "Digital Principles and Circuits",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-25",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+    "reviewed_by": "exhibits-another-look-s873@bot",
     "source_exhibit_ids": [
       "MAPICI-E2PA-1-001"
     ],
-    "quality_flag": "suspect_course_as_exhibit",
-    "_notes": "Industry cert mechanism; issuer unknown."
+    "_notes": "Curator triage superseded the unreviewed machine classification 'Digital Principles and Circuits (Industry Certification)' (conf 0.7)."
   },
   "ELTEC 212\tDigital Principles and Circuits - Portfolio Review": {
     "unified_title": "Digital Principles and Circuits",
@@ -23371,17 +23369,16 @@
     "_notes": "Local ELTEC course; not OSHA-coded."
   },
   "ELTEC 320\tElectrical Safety - Industry Certification": {
-    "unified_title": "Electrical Safety (Industry Certification)",
-    "confidence_title": 0.7,
-    "classified_at": "2026-05-20",
-    "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "unified_title": "Electrical Safety",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-25",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+    "reviewed_by": "exhibits-another-look-s873@bot",
     "source_exhibit_ids": [
       "MAPICI-E3S--1-001"
     ],
-    "quality_flag": "suspect_course_as_exhibit",
-    "_notes": "Industry cert variant; possibly NFPA 70E aligned."
+    "_notes": "Curator triage superseded the unreviewed machine classification 'Electrical Safety (Industry Certification)' (conf 0.7)."
   },
   "ELTEC 320\tElectrical Safety - Portfolio": {
     "unified_title": "Electrical Safety",
@@ -25300,17 +25297,16 @@
     "_notes": "FESHE course."
   },
   "FTECH 303\tFire Protection Systems - Industry Certification": {
-    "unified_title": "Fire Protection Systems (Industry Certification)",
-    "confidence_title": 0.88,
-    "classified_at": "2026-05-20",
-    "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "unified_title": "Fire Protection Systems",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-25",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+    "reviewed_by": "exhibits-another-look-s873@bot",
     "source_exhibit_ids": [
       "MAPICI-F3PS-1-001"
     ],
-    "quality_flag": "suspect_course_as_exhibit",
-    "_notes": "FESHE course."
+    "_notes": "Curator triage superseded the unreviewed machine classification 'Fire Protection Systems (Industry Certification)' (conf 0.88)."
   },
   "FTECH 303 Fire Protection Systems": {
     "unified_title": "Fire Protection Systems",
@@ -25380,18 +25376,16 @@
     "review_kind": "ai_checked"
   },
   "FTECH 305\tFire Behavior and Combustion - Industry Certification": {
-    "unified_title": "Fire Behavior and Combustion (Industry Certification)",
-    "confidence_title": 0.9,
-    "classified_at": "2026-05-20",
-    "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": "2026-12-17",
-    "reviewed_by": "exhibit-ai-checked-d13@bot",
+    "unified_title": "Fire Behavior and Combustion",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-25",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+    "reviewed_by": "exhibits-another-look-s873@bot",
     "source_exhibit_ids": [
       "MAPICI-F3BA-1-001"
     ],
-    "quality_flag": "suspect_course_as_exhibit",
-    "_notes": "FESHE core.",
-    "review_kind": "ai_checked"
+    "_notes": "Curator triage superseded the AI-checked machine classification 'Fire Behavior and Combustion (Industry Certification)' (conf 0.9)."
   },
   "FTECH 306\tPrinciples of Fire and Emergency Services Safety and Survival": {
     "unified_title": "Principles of Fire and Emergency Services Safety and Survival",
@@ -28294,17 +28288,16 @@
     "_notes": "Local CBE on web fundamentals."
   },
   "HUMSR-147\tField Studies & Seminar I - Industry Certificate": {
-    "unified_title": "Field Studies and Seminar 1 (Industry Certification)",
-    "confidence_title": 0.6,
-    "classified_at": "2026-05-20",
-    "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
-    "reviewed_at": null,
-    "reviewed_by": null,
+    "unified_title": "Field Studies and Seminar 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-25",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+    "reviewed_by": "exhibits-another-look-s873@bot",
     "source_exhibit_ids": [
       "MAPICI-HS&S-1-001"
     ],
-    "quality_flag": "suspect_course_as_exhibit",
-    "_notes": "Likely human services fieldwork; mechanism labeled 'Industry Certificate' but no specific cert named."
+    "_notes": "Curator triage superseded the unreviewed machine classification 'Field Studies and Seminar 1 (Industry Certification)' (conf 0.6)."
   },
   "HVAC/R 007 CBE": {
     "unified_title": "Welding for HVAC/R",
@@ -67682,5 +67675,125 @@
     "classified_by": "curator (CER unclassified-triage)",
     "reviewed_at": "2026-12-22T15:24:15.660706+00:00",
     "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Baldy View ROP Emergency Medical Technician Certification": {
+    "unified_title": "Emergency Medical Technician",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-25",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-24T15:46:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Fire Officer 3": {
+    "unified_title": "Fire Officer 3",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-25",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-24T15:46:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Fire Officer 4 - Formerly Executive Chief Officer": {
+    "unified_title": "Fire Officer 4",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-25",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-24T15:46:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Incident Commander- Cal OES": {
+    "unified_title": "Incident Commander- Cal OES",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-25",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-24T15:46:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Industry Training Evidence for CNT 8001": {
+    "unified_title": "Computer Networking Training Portfolio",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-25",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-24T15:46:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Plan Examiner": {
+    "unified_title": "Plans Examiner",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-25",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-24T15:46:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Portfolio - Materials Of Construction": {
+    "unified_title": "Materials of Construction Portfolio",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-25",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-24T15:46:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Portfolio - O.S.H.A. Based Safety Standards: Construction & Industry": {
+    "unified_title": "OSHA-Based Safety Standards: Construction and Industry Portfolio",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-25",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-24T15:46:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Portfolio: Fire Fighter": {
+    "unified_title": "Wildland Fire Control",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-25",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-24T15:46:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "REAL ES004-Real Estate Office Administration- Credit by Exam": {
+    "unified_title": "Real Estate Office Administration",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-25",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-24T15:11:47.251796+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "REAL ES012-Escrow Practices - Credit by Exam": {
+    "unified_title": "Escrow Practices",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-25",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-24T15:11:47.251796+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "REAL ES013-Escrow Case Problems- Credit By Exam": {
+    "unified_title": "Escrow Case Problems",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-25",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-24T15:11:47.251796+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "REAL ES018-Real Estate Investments I - Credit By Exam": {
+    "unified_title": "Real Estate Investments 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-25",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-24T15:11:47.251796+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Visual Media Design Skills": {
+    "unified_title": "Visual Media Design Skills Portfolio",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-25",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-24T15:46:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
+  },
+  "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700": {
+    "unified_title": "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-25",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-24T15:46:00+00:00",
+    "reviewed_by": "slee@cccco.edu"
   }
 }

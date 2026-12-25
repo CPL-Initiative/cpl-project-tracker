@@ -2,9 +2,9 @@
  "_what": "The course outlines of record worth finding by hand, so kb/_mid_outcomes_compare.py can read the most-shared CTE M-IDs it cannot read today. Written by kb/_outline_hunt.py, read by the Commons SLOs and objectives view (commons_data.js). Sam's ask, 2026-11-23 (S711).",
  "_rule": "M-IDs only, never C-ID or CCN; CTE by the TOP manual's asterisk; credit; at least 5 districts; fewer than two districts print enough outcome text; no shell titles. Ranked by districts reached per outline needed. Each course is a member in a district with no outcome text for its M-ID yet, at a college already read where one is, nearest the M-ID's title.",
  "_sources": {
-  "members": "unified_courses_members.js generated 2026-12-24 06:24",
-  "compare": "kb/status/mid_outcomes_compare_2026-12-24.json.gz",
-  "compare_date": "2026-12-24",
+  "members": "unified_courses_members.js generated 2026-12-25 06:22",
+  "compare": "kb/status/mid_outcomes_compare_2026-12-25.json.gz",
+  "compare_date": "2026-12-25",
   "cte": "kb/coci_minted_courses.json"
  },
  "totals": {
@@ -12,11 +12,11 @@
   "mids": 49,
   "candidate_mids": 58,
   "skipped": {
-   "not an M-ID": 564,
-   "not CTE": 40349,
+   "not an M-ID": 562,
+   "not CTE": 40420,
    "not credit": 1325,
    "shell title": 16,
-   "few districts": 5960,
+   "few districts": 5973,
    "already comparable": 1098
   }
  },
@@ -823,7 +823,7 @@
   }
  ],
  "folds_not_applied": {
-  "n": 28,
+  "n": 66,
   "examples": [
    {
     "college": "Citrus College",

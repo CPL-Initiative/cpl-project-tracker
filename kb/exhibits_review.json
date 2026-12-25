@@ -1,35 +1,23 @@
 {
  "schema": 1,
  "_about": "The Exhibits tab's Review queue (kb/_build_exhibits_review.py): one record per title the CER procedures held, with its proposed canonical title and where that came from, its exhibits, where it is articulated and who could adopt it. Students per title are a reviewer-only read (exhibit_title_students).",
- "written_at": "2026-12-24T16:54:48Z",
+ "written_at": "2026-12-25T06:29:50Z",
  "sources": {
   "procedures_run": "2026-12-24T15:11:45Z",
   "suggestions": "2026-12-22T00:54:02Z",
-  "statewide": "2026-12-24T06:19:17",
-  "audit": "2026-12-24T06:31:12+00:00",
+  "statewide": "2026-12-25T06:17:23",
+  "audit": "2026-12-25T06:29:26+00:00",
   "assignments": {
    "read": "live",
-   "at": "2026-12-24T16:54:44Z",
-   "decided": [
-    "Baldy View ROP Emergency Medical Technician Certification",
-    "Fire Officer 3",
-    "Fire Officer 4 - Formerly Executive Chief Officer",
-    "Incident Commander- Cal OES",
-    "Industry Training Evidence for CNT 8001",
-    "Plan Examiner",
-    "Portfolio - Materials Of Construction",
-    "Portfolio - O.S.H.A. Based Safety Standards: Construction & Industry",
-    "Portfolio: Fire Fighter",
-    "Visual Media Design Skills",
-    "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700"
-   ]
+   "at": "2026-12-25T06:29:45Z",
+   "decided": []
   }
  },
  "tiles": {
   "names": {
-   "n": 6277,
+   "n": 6292,
    "of": 6292,
-   "waiting": 15
+   "waiting": 0
   },
   "aligned": {
    "n": 0,
@@ -38,7 +26,7 @@
   "saved_not_folded": 0,
   "settled_since_run": 11,
   "review_list": {
-   "n": 22,
+   "n": 24,
    "unacknowledged": 0
   }
  },
@@ -99,6 +87,11 @@
    "words": "Renamed to “Light Duty Hybrid/Electric Vehicle Specialist (ASE L3 standards)”, which is no longer in the reference."
   },
   {
+   "title": "Basic Refrigeration & AC Lab",
+   "kind": "dead end",
+   "words": "Renamed to “Basic Refrigeration and AC Lab”, which is no longer in the reference."
+  },
+  {
    "title": "Carpenters Apprenticeship — CARP 002",
    "kind": "dead end",
    "words": "Renamed to “Introduction to Apprenticeship II”, which is no longer in the reference."
@@ -136,12 +129,17 @@
   {
    "title": "Plant Propagation",
    "kind": "dead retire",
-   "words": "Retired into “Credit by Exam”, which is no longer in the reference, so it is no search alias. It is in the reference again itself."
+   "words": "Retired into “Credit by Exam”, which is no longer in the reference, so it is no search alias."
   },
   {
    "title": "Water Supply",
    "kind": "dead retire",
    "words": "Retired into “Credit by Exam”, which is no longer in the reference, so it is no search alias. It is in the reference again itself."
+  },
+  {
+   "title": "Field Studies and Seminar 1",
+   "kind": "dead retire",
+   "words": "Retired into “Field Studies and Seminar 1 (Industry Certification)”, which is no longer in the reference, so it is no search alias. It is in the reference again itself."
   },
   {
    "title": "Automotive Brake Inspection",
@@ -536,7 +534,7 @@
   "Villa Park High School"
  ],
  "no_cr": {
-  "of": 3405,
+  "of": 3403,
   "owners_read": "2026-10-26T23:35Z",
   "rows": [
    {

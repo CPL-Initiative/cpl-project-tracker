@@ -1,0 +1,467 @@
+{
+  "folded": [
+    {
+      "raw": "Baldy View ROP Emergency Medical Technician Certification",
+      "assigned": "Emergency Medical Technician",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Fire Officer 3",
+      "assigned": "Fire Officer 3",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Fire Officer 4 - Formerly Executive Chief Officer",
+      "assigned": "Fire Officer 4",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Incident Commander- Cal OES",
+      "assigned": "Incident Commander- Cal OES",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Industry Training Evidence for CNT 8001",
+      "assigned": "Computer Networking Training Portfolio",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Plan Examiner",
+      "assigned": "Plans Examiner",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Portfolio - Materials Of Construction",
+      "assigned": "Materials of Construction Portfolio",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Portfolio - O.S.H.A. Based Safety Standards: Construction & Industry",
+      "assigned": "OSHA-Based Safety Standards: Construction and Industry Portfolio",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Portfolio: Fire Fighter",
+      "assigned": "Wildland Fire Control",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "REAL ES004-Real Estate Office Administration- Credit by Exam",
+      "assigned": "Real Estate Office Administration",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00"
+    },
+    {
+      "raw": "REAL ES012-Escrow Practices - Credit by Exam",
+      "assigned": "Escrow Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00"
+    },
+    {
+      "raw": "REAL ES013-Escrow Case Problems- Credit By Exam",
+      "assigned": "Escrow Case Problems",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00"
+    },
+    {
+      "raw": "REAL ES018-Real Estate Investments I - Credit By Exam",
+      "assigned": "Real Estate Investments 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00"
+    },
+    {
+      "raw": "Visual Media Design Skills",
+      "assigned": "Visual Media Design Skills Portfolio",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700",
+      "assigned": "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    }
+  ],
+  "superseded": [
+    {
+      "raw": "AGM 214\tEquipment Service and Safety - Industry Certification",
+      "assigned": "Equipment Service and Safety",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "spellings": [
+        "AGM 214\tEquipment Service and Safety - Industry Certification"
+      ],
+      "disagreeing": [
+        "AGM 214\tEquipment Service and Safety - Industry Certification"
+      ],
+      "displaced": [
+        "Equipment Service and Safety (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "ELTEC 212\tDigital Principles and Circuits - Industry Certification",
+      "assigned": "Digital Principles and Circuits",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "spellings": [
+        "ELTEC 212\tDigital Principles and Circuits - Industry Certification"
+      ],
+      "disagreeing": [
+        "ELTEC 212\tDigital Principles and Circuits - Industry Certification"
+      ],
+      "displaced": [
+        "Digital Principles and Circuits (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "ELTEC 320\tElectrical Safety - Industry Certification",
+      "assigned": "Electrical Safety",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "spellings": [
+        "ELTEC 320\tElectrical Safety - Industry Certification"
+      ],
+      "disagreeing": [
+        "ELTEC 320\tElectrical Safety - Industry Certification"
+      ],
+      "displaced": [
+        "Electrical Safety (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "FTECH 303\tFire Protection Systems - Industry Certification",
+      "assigned": "Fire Protection Systems",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "spellings": [
+        "FTECH 303\tFire Protection Systems - Industry Certification"
+      ],
+      "disagreeing": [
+        "FTECH 303\tFire Protection Systems - Industry Certification"
+      ],
+      "displaced": [
+        "Fire Protection Systems (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "FTECH 305\tFire Behavior and Combustion - Industry Certification",
+      "assigned": "Fire Behavior and Combustion",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "spellings": [
+        "FTECH 305\tFire Behavior and Combustion - Industry Certification"
+      ],
+      "disagreeing": [
+        "FTECH 305\tFire Behavior and Combustion - Industry Certification"
+      ],
+      "displaced": [
+        "Fire Behavior and Combustion (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "HUMSR-147\tField Studies & Seminar I - Industry Certificate",
+      "assigned": "Field Studies and Seminar 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "spellings": [
+        "HUMSR-147\tField Studies & Seminar I - Industry Certificate"
+      ],
+      "disagreeing": [
+        "HUMSR-147\tField Studies & Seminar I - Industry Certificate"
+      ],
+      "displaced": [
+        "Field Studies and Seminar 1 (Industry Certification)"
+      ]
+    }
+  ],
+  "revised": [
+    {
+      "raw": "Credit By Exam San Diego City College",
+      "assigned": "Generic Credit by Exam: San Diego City College",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-25T01:08:00+00:00",
+      "spellings": [
+        "Credit By Exam San Diego City College"
+      ],
+      "disagreeing": [
+        "Credit By Exam San Diego City College"
+      ],
+      "displaced": [
+        "Basic Refrigeration and AC Lab"
+      ],
+      "supersedes": "Basic Refrigeration and AC Lab"
+    },
+    {
+      "raw": "Credit By Exam at Mesa",
+      "assigned": "Generic Credit by Exam: San Diego Mesa College",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-25T01:08:00+00:00",
+      "spellings": [
+        "Credit By Exam at Mesa"
+      ],
+      "disagreeing": [
+        "Credit By Exam at Mesa"
+      ],
+      "displaced": [
+        "Basic Computer Keyboarding"
+      ],
+      "supersedes": "Basic Computer Keyboarding"
+    },
+    {
+      "raw": "Credit By Exam at Saddleback College",
+      "assigned": "Generic Credit by Exam: Saddleback College",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-25T01:27:00+00:00",
+      "spellings": [
+        "Credit By Exam at Saddleback College"
+      ],
+      "disagreeing": [
+        "Credit By Exam at Saddleback College"
+      ],
+      "displaced": [
+        "Plant Propagation"
+      ],
+      "supersedes": "Plant Propagation"
+    }
+  ],
+  "credential_moved": [
+    {
+      "title": "Basic Refrigeration and AC Lab",
+      "records": [
+        {
+          "issuing_agency": "California Community Colleges",
+          "training_agency": null,
+          "confidence_issuer": 1.0,
+          "confidence_trainer": 0.9,
+          "classified_at": "2026-11-09",
+          "classified_by": "curator (CER unclassified-triage)",
+          "reviewed_at": "2026-11-09T12:01:59.127+00:00",
+          "reviewed_by": "slee@cccco.edu"
+        }
+      ],
+      "panel_rows_left": [],
+      "to": "Generic Credit by Exam: San Diego City College"
+    },
+    {
+      "title": "Plant Propagation",
+      "records": [
+        {
+          "issuing_agency": "California Community Colleges",
+          "training_agency": null,
+          "confidence_issuer": 1.0,
+          "confidence_trainer": 0.9,
+          "classified_at": "2026-11-09",
+          "classified_by": "curator (CER unclassified-triage)",
+          "reviewed_at": "2026-11-09T12:01:55.704+00:00",
+          "reviewed_by": "slee@cccco.edu"
+        }
+      ],
+      "panel_rows_left": [],
+      "to": "Generic Credit by Exam: Saddleback College"
+    }
+  ],
+  "credential_retired": [],
+  "held": [],
+  "credential_added": [
+    {
+      "raw": "Fire Officer 3",
+      "assigned": "Fire Officer 3",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Fire Officer 4 - Formerly Executive Chief Officer",
+      "assigned": "Fire Officer 4",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Incident Commander- Cal OES",
+      "assigned": "Incident Commander- Cal OES",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Industry Training Evidence for CNT 8001",
+      "assigned": "Computer Networking Training Portfolio",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Plan Examiner",
+      "assigned": "Plans Examiner",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Portfolio - Materials Of Construction",
+      "assigned": "Materials of Construction Portfolio",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Portfolio - O.S.H.A. Based Safety Standards: Construction & Industry",
+      "assigned": "OSHA-Based Safety Standards: Construction and Industry Portfolio",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "REAL ES004-Real Estate Office Administration- Credit by Exam",
+      "assigned": "Real Estate Office Administration",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00"
+    },
+    {
+      "raw": "REAL ES012-Escrow Practices - Credit by Exam",
+      "assigned": "Escrow Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00"
+    },
+    {
+      "raw": "REAL ES013-Escrow Case Problems- Credit By Exam",
+      "assigned": "Escrow Case Problems",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00"
+    },
+    {
+      "raw": "REAL ES018-Real Estate Investments I - Credit By Exam",
+      "assigned": "Real Estate Investments 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00"
+    },
+    {
+      "raw": "Visual Media Design Skills",
+      "assigned": "Visual Media Design Skills Portfolio",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700",
+      "assigned": "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00"
+    },
+    {
+      "raw": "HUMSR-147\tField Studies & Seminar I - Industry Certificate",
+      "assigned": "Field Studies and Seminar 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "spellings": [
+        "HUMSR-147\tField Studies & Seminar I - Industry Certificate"
+      ],
+      "disagreeing": [
+        "HUMSR-147\tField Studies & Seminar I - Industry Certificate"
+      ],
+      "displaced": [
+        "Field Studies and Seminar 1 (Industry Certification)"
+      ]
+    },
+    {
+      "raw": "Credit By Exam at Mesa",
+      "assigned": "Generic Credit by Exam: San Diego Mesa College",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-25T01:08:00+00:00",
+      "spellings": [
+        "Credit By Exam at Mesa"
+      ],
+      "disagreeing": [
+        "Credit By Exam at Mesa"
+      ],
+      "displaced": [
+        "Basic Computer Keyboarding"
+      ],
+      "supersedes": "Basic Computer Keyboarding"
+    }
+  ],
+  "credential_issuer_fills": [],
+  "credential_issuer_adds": [
+    {
+      "title": "Suspension and Steering (ASE A4 Standards)",
+      "issuer": "National Institute for Automotive Service Excellence (ASE)",
+      "raw": "Noncredit Course for AUTO A4",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-11-13T20:27:20.52957+00:00"
+    },
+    {
+      "title": "Brakes (ASE A5 Standards)",
+      "issuer": "National Institute for Automotive Service Excellence (ASE)",
+      "raw": "Noncredit Course for AUTO A5",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-11-13T20:27:21.99386+00:00"
+    },
+    {
+      "title": "Heating and Air Conditioning (ASE A7 Standards)",
+      "issuer": "National Institute for Automotive Service Excellence (ASE)",
+      "raw": "Noncredit Course for AUTO A7",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-11-13T20:27:24.243527+00:00"
+    },
+    {
+      "title": "Engine Performance (ASE A8 Standards)",
+      "issuer": "National Institute for Automotive Service Excellence (ASE)",
+      "raw": "Noncredit Course for AUTO A8",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-11-13T20:27:25.290928+00:00"
+    }
+  ],
+  "credential_pruned": [
+    "Digital Principles and Circuits (Industry Certification)",
+    "Electrical Safety (Industry Certification)",
+    "Equipment Service and Safety (Industry Certification)",
+    "Field Studies and Seminar 1 (Industry Certification)",
+    "Fire Behavior and Combustion (Industry Certification)",
+    "Fire Protection Systems (Industry Certification)"
+  ],
+  "articulations_repointed": 153,
+  "title_anchors_stamped": 0,
+  "audit_pruned": 15,
+  "unified_titles_count": 6292
+}

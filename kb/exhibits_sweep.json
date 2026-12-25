@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-24T06:31:54Z",
+ "generated_at": "2026-12-25T06:29:53Z",
  "generated_by": "kb/_sweep_exhibit_titles.py",
  "rules": [
   {
@@ -56,175 +56,12 @@
   "ase": 0,
   "numerals": 0,
   "language": 0,
-  "course-code": 43,
+  "course-code": 37,
   "level": 0,
   "fold": 1
  },
- "local_titles": 44,
+ "local_titles": 38,
  "cards": [
-  {
-   "current": "Digital Principles and Circuits (Industry Certification)",
-   "proposed": "Digital Principles and Circuits",
-   "rules": [
-    "course-code"
-   ],
-   "why": [
-    "drops a method word"
-   ],
-   "locals": [
-    {
-     "raw": "ELTEC 212\tDigital Principles and Circuits - Industry Certification",
-     "colleges": [
-      "Modesto Junior College"
-     ],
-     "course": "ELTEC 212",
-     "credit": "3 hours in Digital Principles and Circuits"
-    }
-   ],
-   "id": "9b8ceab963af",
-   "issuer": "California Community Colleges",
-   "proposed_exists": true,
-   "proposed_locals": 2,
-   "proposed_issuer": "California Community Colleges",
-   "current_locals": 1,
-   "moves_all": true
-  },
-  {
-   "current": "Electrical Safety (Industry Certification)",
-   "proposed": "Electrical Safety",
-   "rules": [
-    "course-code"
-   ],
-   "why": [
-    "drops a method word"
-   ],
-   "locals": [
-    {
-     "raw": "ELTEC 320\tElectrical Safety - Industry Certification",
-     "colleges": [
-      "Modesto Junior College"
-     ],
-     "course": "ELTEC 320",
-     "credit": "1 hour in Electrical Safety"
-    }
-   ],
-   "id": "fdcb733bf8ce",
-   "issuer": "California Community Colleges",
-   "proposed_exists": true,
-   "proposed_locals": 2,
-   "proposed_issuer": "California Community Colleges",
-   "current_locals": 1,
-   "moves_all": true
-  },
-  {
-   "current": "Equipment Service and Safety (Industry Certification)",
-   "proposed": "Equipment Service and Safety",
-   "rules": [
-    "course-code"
-   ],
-   "why": [
-    "drops a method word"
-   ],
-   "locals": [
-    {
-     "raw": "AGM 214\tEquipment Service and Safety - Industry Certification",
-     "colleges": [
-      "Modesto Junior College"
-     ],
-     "course": "AGM 214",
-     "credit": "1 hour in Equipment Service and Safety"
-    }
-   ],
-   "id": "986ffe02e4b7",
-   "issuer": "California Community Colleges",
-   "proposed_exists": true,
-   "proposed_locals": 1,
-   "proposed_issuer": "California Community Colleges",
-   "current_locals": 1,
-   "moves_all": true
-  },
-  {
-   "current": "Field Studies and Seminar 1 (Industry Certification)",
-   "proposed": "Field Studies and Seminar 1",
-   "rules": [
-    "course-code"
-   ],
-   "why": [
-    "drops a method word"
-   ],
-   "locals": [
-    {
-     "raw": "HUMSR-147\tField Studies & Seminar I - Industry Certificate",
-     "colleges": [
-      "Modesto Junior College"
-     ],
-     "course": "HUMSR 147",
-     "credit": "3 hours in Field Studies & Seminar I"
-    }
-   ],
-   "id": "39437e4339e7",
-   "issuer": "California Community Colleges",
-   "proposed_exists": false,
-   "proposed_locals": 0,
-   "proposed_issuer": "",
-   "current_locals": 1,
-   "moves_all": true
-  },
-  {
-   "current": "Fire Behavior and Combustion (Industry Certification)",
-   "proposed": "Fire Behavior and Combustion",
-   "rules": [
-    "course-code"
-   ],
-   "why": [
-    "drops a method word"
-   ],
-   "locals": [
-    {
-     "raw": "FTECH 305\tFire Behavior and Combustion - Industry Certification",
-     "colleges": [
-      "Lake Tahoe Community College",
-      "Modesto Junior College"
-     ],
-     "course": "FTECH 305",
-     "credit": "3 hours in Fire Behavior and Combustion"
-    }
-   ],
-   "id": "e30f466f67b6",
-   "issuer": "California Community Colleges",
-   "proposed_exists": true,
-   "proposed_locals": 8,
-   "proposed_issuer": "California Community Colleges",
-   "current_locals": 1,
-   "moves_all": true
-  },
-  {
-   "current": "Fire Protection Systems (Industry Certification)",
-   "proposed": "Fire Protection Systems",
-   "rules": [
-    "course-code"
-   ],
-   "why": [
-    "drops a method word"
-   ],
-   "locals": [
-    {
-     "raw": "FTECH 303\tFire Protection Systems - Industry Certification",
-     "colleges": [
-      "Modesto Junior College"
-     ],
-     "course": "FTECH 303",
-     "credit": "3 hours in Fire Protection Systems"
-    }
-   ],
-   "id": "3cf476f6e3f3",
-   "issuer": "California Community Colleges",
-   "proposed_exists": true,
-   "proposed_locals": 5,
-   "proposed_issuer": "California Community Colleges",
-   "current_locals": 1,
-   "moves_all": true
-  },
   {
    "current": "Fire Science Career Development Promotions (Industry Certification)",
    "proposed": "Fire Science Career Development Promotions",

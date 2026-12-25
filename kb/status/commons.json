@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-25T05:20:47Z",
+ "written_at": "2026-12-25T06:47:49Z",
  "rows": [
   {
    "key": "requirements",
@@ -90,9 +90,9 @@
    "status_file": "kb/status/exhibit.json",
    "pair": [
     {
-     "n": 4251,
+     "n": 4271,
      "of": 6292,
-     "words": "titles carry a review stamp (1,063 AI-checked, each counted at 0.75), counting 15 titles MAP carries with no entry yet; 3,183 credentials, 2,798 of 3,606 records stamped",
+     "words": "titles carry a review stamp (1,062 AI-checked, each counted at 0.75); 3,192 credentials, 2,813 of 3,615 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -128,8 +128,8 @@
      "error": null
     },
     {
-     "n": 22,
-     "words": "renamed titles on the Exhibits review list (5 brought back, 13 dead ends, 4 dead retires); 0 unacknowledged returned titles (target 0)",
+     "n": 24,
+     "words": "renamed titles on the Exhibits review list (5 brought back, 14 dead ends, 5 dead retires); 0 unacknowledged returned titles (target 0)",
      "owner": "a curator (kb/credential_title_moves.json)",
      "carry": "keep_call",
      "open": "#commons/lists/exhibits/renamed",
@@ -152,35 +152,35 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-24T15:11:47Z",
+    "at": "2026-12-25T06:20:48Z",
     "every_hours": 24
    },
    "facts": {
-    "titles": 6277,
-    "backlog": 15,
-    "stamped": 4517,
-    "person": 1569,
-    "cohort": 2948,
-    "credentials": 3183,
-    "ai_checked": 1063,
+    "titles": 6292,
+    "backlog": 0,
+    "stamped": 4537,
+    "person": 1580,
+    "cohort": 2957,
+    "credentials": 3192,
+    "ai_checked": 1062,
     "ai_checked_weight": 0.75,
-    "credited": 4251,
-    "confirmed": 1569,
-    "records": 3606,
-    "records_stamped": 2798,
+    "credited": 4271,
+    "confirmed": 1580,
+    "records": 3615,
+    "records_stamped": 2813,
     "saved_at": "2026-12-24T15:11:47Z",
-    "fold_at": "2026-12-24T06:22:16Z",
+    "fold_at": "2026-12-25T06:20:48Z",
     "map_titles": 5914,
-    "unclassified": 15,
+    "unclassified": 0,
     "left_map": 1,
     "left_map_titles": 375,
     "left_map_decided": 374,
     "left_map_still_used": 319,
     "left_map_open_still_used": 0,
-    "below_80": 1065,
+    "below_80": 1061,
     "below_60": 215,
     "no_subject": 19,
-    "review_list": 22,
+    "review_list": 24,
     "returned_unacknowledged": 0
    },
    "sources": [
@@ -219,9 +219,9 @@
    "status_file": "kb/status/course.json",
    "pair": [
     {
-     "n": 9839,
-     "of": 15924,
-     "words": "cards the auditor scores 0.85 or better; 5,685 at needs review, 400 at needs repair, 0 not ready",
+     "n": 9887,
+     "of": 15996,
+     "words": "cards the auditor scores 0.85 or better; 5,709 at needs review, 400 at needs repair, 0 not ready",
      "open": "#coci-lookup/courses"
     }
    ],
@@ -230,7 +230,7 @@
    ],
    "issues": [
     {
-     "n": 3393,
+     "n": 3414,
      "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
      "owner": "the Common Subjects reference",
      "carry": "no_procedure",
@@ -245,7 +245,7 @@
      "error": null
     },
     {
-     "n": 3197,
+     "n": 3208,
      "words": "common courses (cards) with a unit anomaly",
      "owner": "a curator (an identity keeps its unit range)",
      "carry": "no_procedure",
@@ -262,7 +262,7 @@
    "procedures": [
     {
      "n": 16385,
-     "words": "identities and 33,377 stand-alone courses on the canvas (the 2026-12-09 layout); 33,393 stand-alone in today's build",
+     "words": "identities and 33,377 stand-alone courses on the canvas (the 2026-12-09 layout); 33,399 stand-alone in today's build",
      "open": "https://cpl-initiative.github.io/cpl-project-tracker/prototype/skyview.html",
      "error": null
     },
@@ -273,48 +273,48 @@
      "words": "Re-mints follow the playbook, one cron window each"
     },
     {
-     "n": 3972,
-     "words": "cards kept for the record and left out of these counts: 2,814 merged, 7 retired, 1,123 inactive, 28 not applicable",
+     "n": 3900,
+     "words": "cards kept for the record and left out of these counts: 2,814 merged, 7 retired, 1,051 inactive, 28 not applicable",
      "open": "#coci-lookup/courses"
     }
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-24T06:46:37+00:00",
+    "at": "2026-12-25T06:46:36+00:00",
     "every_hours": 24
    },
    "facts": {
-    "total": 15924,
-    "ready": 9839,
-    "needs_review": 5685,
+    "total": 15996,
+    "ready": 9887,
+    "needs_review": 5709,
     "needs_repair": 400,
     "not_ready": 0,
     "cap": 0.79,
-    "at_90": 5403,
+    "at_90": 5442,
     "receipt_credit": {
      "ai_checked_weight": 0.75,
      "bulk_confirm_minute": "2026-11-24T12:46",
      "with": {
-      "at_85": 9839,
-      "at_90": 5403,
+      "at_85": 9887,
+      "at_90": 5442,
       "needs_repair": 400
      },
      "without": {
-      "at_85": 4423,
-      "at_90": 2450,
+      "at_85": 4440,
+      "at_90": 2459,
       "needs_repair": 519
      },
-     "cards_up": 8646,
+     "cards_up": 8693,
      "cards_down": 0,
      "credited": {
-      "person": 2082,
-      "ai_checked": 1086,
-      "bulk_confirm": 5810
+      "person": 2096,
+      "ai_checked": 1091,
+      "bulk_confirm": 5833
      }
     },
     "kept_not_counted": {
      "merged": 2814,
-     "inactive": 1123,
+     "inactive": 1051,
      "not_applicable": 28,
      "retired": 7
     },
@@ -324,7 +324,7 @@
      "merged": 350
     },
     "to_confirm": {
-     "cards": 3393,
+     "cards": 3414,
      "disciplines": 157,
      "batch1": 40,
      "batch1_ids": [
@@ -373,7 +373,7 @@
      "batch1_below_ready": 95,
      "batch_source": "kb/status/remint_evidence.json",
      "lift": 0.21,
-     "lifts_to_ready": 3215,
+     "lifts_to_ready": 3236,
      "pending": 0,
      "open": "#coci-lookup/list/seedless",
      "by_discipline": [
@@ -389,37 +389,37 @@
       {
        "discipline": "Film and Media Studies",
        "code": "FTVE",
-       "cards": 53,
+       "cards": 54,
        "batch1": 3,
        "pending": 0,
-       "lifts_to_ready": 51,
+       "lifts_to_ready": 52,
        "first": "FTVE M1074"
       },
       {
        "discipline": "History",
        "code": "HIST",
-       "cards": 45,
+       "cards": 47,
        "batch1": 3,
        "pending": 0,
-       "lifts_to_ready": 42,
+       "lifts_to_ready": 44,
        "first": "HIST M1098"
       },
       {
        "discipline": "Biological Sciences",
        "code": "BIOL",
-       "cards": 74,
+       "cards": 75,
        "batch1": 2,
        "pending": 0,
-       "lifts_to_ready": 72,
+       "lifts_to_ready": 73,
        "first": "BIOL M1172"
       },
       {
        "discipline": "English",
        "code": "ENGL",
-       "cards": 74,
+       "cards": 75,
        "batch1": 2,
        "pending": 0,
-       "lifts_to_ready": 68,
+       "lifts_to_ready": 69,
        "first": "ENGL M1266"
       },
       {
@@ -452,11 +452,20 @@
       {
        "discipline": "Agriculture",
        "code": "AGRI",
-       "cards": 73,
+       "cards": 74,
        "batch1": 1,
        "pending": 0,
-       "lifts_to_ready": 71,
+       "lifts_to_ready": 72,
        "first": "AGEH M1074"
+      },
+      {
+       "discipline": "Music",
+       "code": "MUSI",
+       "cards": 48,
+       "batch1": 1,
+       "pending": 0,
+       "lifts_to_ready": 47,
+       "first": "MUSI M1405"
       },
       {
        "discipline": "Electricity",
@@ -466,15 +475,6 @@
        "pending": 0,
        "lifts_to_ready": 46,
        "first": "ELEC M1088"
-      },
-      {
-       "discipline": "Music",
-       "code": "MUSI",
-       "cards": 47,
-       "batch1": 1,
-       "pending": 0,
-       "lifts_to_ready": 46,
-       "first": "MUSI M1405"
       },
       {
        "discipline": "Administration of Justice",
@@ -533,11 +533,20 @@
       {
        "discipline": "Chicano Studies",
        "code": "ETHN",
-       "cards": 24,
+       "cards": 25,
        "batch1": 1,
        "pending": 0,
-       "lifts_to_ready": 24,
+       "lifts_to_ready": 25,
        "first": "ETHN M1028"
+      },
+      {
+       "discipline": "Geography",
+       "code": "GEOG",
+       "cards": 21,
+       "batch1": 1,
+       "pending": 0,
+       "lifts_to_ready": 20,
+       "first": "GEOG M1090"
       },
       {
        "discipline": "Communication Studies",
@@ -565,15 +574,6 @@
        "pending": 0,
        "lifts_to_ready": 19,
        "first": "ETHS M1238"
-      },
-      {
-       "discipline": "Geography",
-       "code": "GEOG",
-       "cards": 19,
-       "batch1": 1,
-       "pending": 0,
-       "lifts_to_ready": 18,
-       "first": "GEOG M1090"
       },
       {
        "discipline": "Plumbing",
@@ -632,19 +632,19 @@
       {
        "discipline": "Computer Science",
        "code": "COMP",
-       "cards": 164,
+       "cards": 166,
        "batch1": 0,
        "pending": 0,
-       "lifts_to_ready": 150,
+       "lifts_to_ready": 152,
        "first": "COMP M9013"
       },
       {
        "discipline": "Art",
        "code": "ARTS",
-       "cards": 140,
+       "cards": 142,
        "batch1": 0,
        "pending": 0,
-       "lifts_to_ready": 129,
+       "lifts_to_ready": 131,
        "first": "ARTS M1336"
       },
       {
@@ -695,10 +695,10 @@
       {
        "discipline": "Architecture",
        "code": "ARCH",
-       "cards": 68,
+       "cards": 69,
        "batch1": 0,
        "pending": 0,
-       "lifts_to_ready": 65,
+       "lifts_to_ready": 66,
        "first": "ARCH M1009"
       },
       {
@@ -758,10 +758,10 @@
       {
        "discipline": "Sociology",
        "code": "SOCI",
-       "cards": 41,
+       "cards": 42,
        "batch1": 0,
        "pending": 0,
-       "lifts_to_ready": 41,
+       "lifts_to_ready": 42,
        "first": "SOCI M1086"
       },
       {
@@ -821,19 +821,19 @@
       {
        "discipline": "Drama/Theater Arts",
        "code": "THTR",
-       "cards": 27,
+       "cards": 29,
        "batch1": 0,
        "pending": 0,
-       "lifts_to_ready": 22,
+       "lifts_to_ready": 24,
        "first": "THTR M1269"
       },
       {
        "discipline": "Humanities",
        "code": "HUMA",
-       "cards": 27,
+       "cards": 28,
        "batch1": 0,
        "pending": 0,
-       "lifts_to_ready": 27,
+       "lifts_to_ready": 28,
        "first": "HUMA M1012"
       },
       {
@@ -1152,6 +1152,24 @@
        "first": "AVIA M1088"
       },
       {
+       "discipline": "Chemistry",
+       "code": "CHEM",
+       "cards": 10,
+       "batch1": 0,
+       "pending": 0,
+       "lifts_to_ready": 10,
+       "first": "CHEM M1033"
+      },
+      {
+       "discipline": "Philosophy",
+       "code": "PHIL",
+       "cards": 10,
+       "batch1": 0,
+       "pending": 0,
+       "lifts_to_ready": 10,
+       "first": "PHIL M1001"
+      },
+      {
        "discipline": "Reading",
        "code": "READ",
        "cards": 10,
@@ -1168,15 +1186,6 @@
        "pending": 0,
        "lifts_to_ready": 9,
        "first": "ADDS M1166"
-      },
-      {
-       "discipline": "Chemistry",
-       "code": "CHEM",
-       "cards": 9,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 9,
-       "first": "CHEM M1033"
       },
       {
        "discipline": "Cosmetology",
@@ -1204,15 +1213,6 @@
        "pending": 0,
        "lifts_to_ready": 8,
        "first": "MAKR M9007"
-      },
-      {
-       "discipline": "Philosophy",
-       "code": "PHIL",
-       "cards": 9,
-       "batch1": 0,
-       "pending": 0,
-       "lifts_to_ready": 9,
-       "first": "PHIL M1001"
       },
       {
        "discipline": "Stagecraft",
@@ -1820,8 +1820,8 @@
         "discipline": "Art",
         "at": "2026-12-18"
        },
-       "cards": 632,
-       "to_confirm": 188,
+       "cards": 643,
+       "to_confirm": 191,
        "remint_held": 85
       },
       {
@@ -1858,11 +1858,11 @@
     "to_confirm_error": null,
     "tags": {
      "blank_description": 537,
-     "discipline_title_mismatch": 892,
-     "blank_discipline": 65,
-     "seed_untouched_discipline": 3393,
-     "top_discipline_disagreement": 1053,
-     "unit_anomaly": 3197
+     "discipline_title_mismatch": 894,
+     "blank_discipline": 69,
+     "seed_untouched_discipline": 3414,
+     "top_discipline_disagreement": 1052,
+     "unit_anomaly": 3208
     }
    },
    "sources": [
@@ -1896,7 +1896,7 @@
     {
      "n": 2392,
      "of": 2457,
-     "words": "wordings resolve to a settled reference; 11,216 of 11,465 articulations",
+     "words": "wordings resolve to a settled reference; 11,212 of 11,461 articulations",
      "open": "#commons/lists/crs"
     }
    ],
@@ -1911,6 +1911,13 @@
      "owner": "a curator",
      "carry": "no_procedure",
      "open": "#commons/lists/crs/open"
+    },
+    {
+     "n": 1,
+     "words": "groups an official number reaches whose title shares no word with the wordings, held for a check",
+     "owner": "a curator",
+     "carry": "unsure",
+     "open": "#commons/lists/crs/names"
     }
    ],
    "procedures": [
@@ -1928,14 +1935,14 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-24T11:31:49Z",
+    "at": "2026-12-25T06:32:07Z",
     "every_hours": null
    },
    "facts": {
     "groups": 2241,
     "by_rule": 173,
     "rung_5": 1995,
-    "rows": 11465,
+    "rows": 11461,
     "decided": 1932,
     "decisions_through": null,
     "live_rows": 1932,
@@ -1944,41 +1951,41 @@
     "receipts": 2,
     "wordings": 2457,
     "settled": 2392,
-    "settled_rows": 11216,
+    "settled_rows": 11212,
     "rule_wordings": 462,
-    "rule_rows": 6652,
+    "rule_rows": 6649,
     "rule_groups": 246,
     "curator_wordings": 1995,
     "curator_only": 1930,
     "confirmed": 1995,
     "confirmed_settled": 1995,
-    "curator_only_rows": 4564,
+    "curator_only_rows": 4563,
     "unsettled": 65,
     "unsettled_rows": 249,
     "head": {
      "50": {
       "settled": 49,
       "of": 50,
-      "rows": 5535
+      "rows": 5530
      },
      "100": {
       "settled": 98,
       "of": 100,
-      "rows": 6817
+      "rows": 6812
      },
      "250": {
       "settled": 238,
       "of": 250,
-      "rows": 8180
+      "rows": 8177
      }
     },
     "awaiting_look": 147,
-    "names_to_check": 0,
+    "names_to_check": 1,
     "held_by_screen": 0,
     "named_by_range": 100,
     "named_noncredit": 7,
     "units_differ": 126,
-    "named_official": 298
+    "named_official": 297
    },
    "sources": [
     "kb/cr_reference_worklist.json",
@@ -2054,7 +2061,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-24T06:22:12Z",
+    "at": "2026-12-25T06:20:45Z",
     "every_hours": 24
    },
    "facts": {
@@ -2067,7 +2074,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-24",
+    "scanned_at": "2026-12-25",
     "procedures_on": 6
    },
    "sources": [
@@ -2291,7 +2298,7 @@
      {
       "ref": "course",
       "title": "Common Course Reference",
-      "n": 3393,
+      "n": 3414,
       "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
       "owner": "the Common Subjects reference",
       "open": "#coci-lookup/list/seedless"
@@ -2299,7 +2306,7 @@
      {
       "ref": "course",
       "title": "Common Course Reference",
-      "n": 3197,
+      "n": 3208,
       "words": "common courses (cards) with a unit anomaly",
       "owner": "a curator (an identity keeps its unit range)",
       "open": "#coci-lookup/list/units"
@@ -2332,6 +2339,14 @@
       "words": "common courses (cards) whose catalog description reads as another discipline than the one they carry (Kinesiology)",
       "owner": "CPL curator (rule on each and say why; a reason marked for similar cards becomes a procedure)",
       "open": "#coci-lookup/list/doubt"
+     },
+     {
+      "ref": "cr",
+      "title": "Common CR Reference",
+      "n": 1,
+      "words": "groups an official number reaches whose title shares no word with the wordings, held for a check",
+      "owner": "a curator",
+      "open": "#commons/lists/crs/names"
      },
      {
       "ref": "subjects",
@@ -2379,8 +2394,8 @@
      {
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
-      "n": 22,
-      "words": "renamed titles on the Exhibits review list (5 brought back, 13 dead ends, 4 dead retires); 0 unacknowledged returned titles (target 0)",
+      "n": 24,
+      "words": "renamed titles on the Exhibits review list (5 brought back, 14 dead ends, 5 dead retires); 0 unacknowledged returned titles (target 0)",
       "owner": "a curator (kb/credential_title_moves.json)",
       "open": "#commons/lists/exhibits/renamed"
      }
@@ -2466,12 +2481,12 @@
     {
      "name": "classifier",
      "placed": 1236,
-     "untouched": 1059,
+     "untouched": 1063,
      "kept": 3,
      "renamed": 48,
      "moved": 0,
      "by_procedure": 19,
-     "left": 107,
+     "left": 103,
      "looked": 51
     },
     {
@@ -2554,12 +2569,12 @@
    ],
    "total": {
     "placed": 1867,
-    "untouched": 1622,
+    "untouched": 1626,
     "kept": 24,
     "renamed": 87,
     "moved": 0,
     "by_procedure": 24,
-    "left": 110,
+    "left": 106,
     "looked": 111
    }
   },
@@ -2608,8 +2623,8 @@
     },
     {
      "name": "rung 2",
-     "placed": 27,
-     "untouched": 12,
+     "placed": 28,
+     "untouched": 13,
      "kept": 4,
      "renamed": 0,
      "moved": 0,
@@ -2620,8 +2635,8 @@
     },
     {
      "name": "rung 3",
-     "placed": 46,
-     "untouched": 46,
+     "placed": 47,
+     "untouched": 47,
      "kept": 0,
      "renamed": 0,
      "moved": 0,
@@ -2632,8 +2647,8 @@
     },
     {
      "name": "rung 4",
-     "placed": 52,
-     "untouched": 48,
+     "placed": 50,
+     "untouched": 46,
      "kept": 4,
      "renamed": 0,
      "moved": 0,
@@ -2661,7 +2676,7 @@
   {
    "kind": "another-look",
    "n": 6,
-   "of": 44,
+   "of": 38,
    "open": "#commons/lists/exhibits/look",
    "title": "Another look at 6 exhibit titles",
    "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
@@ -2671,49 +2686,49 @@
    ],
    "cards": [
     {
-     "id": "9b8ceab963af",
-     "current": "Digital Principles and Circuits (Industry Certification)",
+     "id": "b8f322552fff",
+     "current": "Fire Science Career Development Promotions (Industry Certification)",
      "keys": [
-      "_UNCLASSIFIED::ELTEC 212\tDigital Principles and Circuits - Industry Certification"
+      "_UNCLASSIFIED::FTECH 308\tFire Service Career Development/Promotions - Industry Certification"
      ]
     },
     {
-     "id": "fdcb733bf8ce",
-     "current": "Electrical Safety (Industry Certification)",
+     "id": "7d5f4cb1d743",
+     "current": "Floral Design Advanced (Industry Certification)",
      "keys": [
-      "_UNCLASSIFIED::ELTEC 320\tElectrical Safety - Industry Certification"
+      "_UNCLASSIFIED::EHS 281\tAdvanced Floral Design - Industry Certification"
      ]
     },
     {
-     "id": "986ffe02e4b7",
-     "current": "Equipment Service and Safety (Industry Certification)",
+     "id": "179f42abf3d4",
+     "current": "Garde Manger: Intermediate Professional Culinary Cookery (Industry Certification)",
      "keys": [
-      "_UNCLASSIFIED::AGM 214\tEquipment Service and Safety - Industry Certification"
+      "_UNCLASSIFIED::Garde Manger: Intermediate Professional Culinary Cookery Graduate of NVC Cooking School"
      ]
     },
     {
-     "id": "39437e4339e7",
-     "current": "Field Studies and Seminar 1 (Industry Certification)",
+     "id": "957f6e933ea1",
+     "current": "Hydraulics and Pneumatics (Industry Certification)",
      "keys": [
-      "_UNCLASSIFIED::HUMSR-147\tField Studies & Seminar I - Industry Certificate"
+      "_UNCLASSIFIED::AGM 262\tHydraulics/Pneumatics - Industry Certification"
      ]
     },
     {
-     "id": "e30f466f67b6",
-     "current": "Fire Behavior and Combustion (Industry Certification)",
+     "id": "39fe3ccb7a10",
+     "current": "Instrumentation Devices and Systems (Industry Certification)",
      "keys": [
-      "_UNCLASSIFIED::FTECH 305\tFire Behavior and Combustion - Industry Certification"
+      "_UNCLASSIFIED::ELTEC 221\tInstrumentation Devices and Systems - Industry Certification"
      ]
     },
     {
-     "id": "3cf476f6e3f3",
-     "current": "Fire Protection Systems (Industry Certification)",
+     "id": "9beddd14243a",
+     "current": "Introduction to Agriculture Education (Industry Certification)",
      "keys": [
-      "_UNCLASSIFIED::FTECH 303\tFire Protection Systems - Industry Certification"
+      "_UNCLASSIFIED::AG 120\tIntroduction to Agriculture Education - Industry Certification"
      ]
     }
    ],
-   "at": "2026-12-24T06:31:54Z"
+   "at": "2026-12-25T06:29:53Z"
   },
   {
    "kind": "job",
@@ -2739,7 +2754,7 @@
  "next_batch": {
   "kind": "another-look",
   "n": 6,
-  "of": 44,
+  "of": 38,
   "open": "#commons/lists/exhibits/look",
   "title": "Another look at 6 exhibit titles",
   "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
@@ -2749,66 +2764,66 @@
   ],
   "cards": [
    {
-    "id": "9b8ceab963af",
-    "current": "Digital Principles and Circuits (Industry Certification)",
+    "id": "b8f322552fff",
+    "current": "Fire Science Career Development Promotions (Industry Certification)",
     "keys": [
-     "_UNCLASSIFIED::ELTEC 212\tDigital Principles and Circuits - Industry Certification"
+     "_UNCLASSIFIED::FTECH 308\tFire Service Career Development/Promotions - Industry Certification"
     ]
    },
    {
-    "id": "fdcb733bf8ce",
-    "current": "Electrical Safety (Industry Certification)",
+    "id": "7d5f4cb1d743",
+    "current": "Floral Design Advanced (Industry Certification)",
     "keys": [
-     "_UNCLASSIFIED::ELTEC 320\tElectrical Safety - Industry Certification"
+     "_UNCLASSIFIED::EHS 281\tAdvanced Floral Design - Industry Certification"
     ]
    },
    {
-    "id": "986ffe02e4b7",
-    "current": "Equipment Service and Safety (Industry Certification)",
+    "id": "179f42abf3d4",
+    "current": "Garde Manger: Intermediate Professional Culinary Cookery (Industry Certification)",
     "keys": [
-     "_UNCLASSIFIED::AGM 214\tEquipment Service and Safety - Industry Certification"
+     "_UNCLASSIFIED::Garde Manger: Intermediate Professional Culinary Cookery Graduate of NVC Cooking School"
     ]
    },
    {
-    "id": "39437e4339e7",
-    "current": "Field Studies and Seminar 1 (Industry Certification)",
+    "id": "957f6e933ea1",
+    "current": "Hydraulics and Pneumatics (Industry Certification)",
     "keys": [
-     "_UNCLASSIFIED::HUMSR-147\tField Studies & Seminar I - Industry Certificate"
+     "_UNCLASSIFIED::AGM 262\tHydraulics/Pneumatics - Industry Certification"
     ]
    },
    {
-    "id": "e30f466f67b6",
-    "current": "Fire Behavior and Combustion (Industry Certification)",
+    "id": "39fe3ccb7a10",
+    "current": "Instrumentation Devices and Systems (Industry Certification)",
     "keys": [
-     "_UNCLASSIFIED::FTECH 305\tFire Behavior and Combustion - Industry Certification"
+     "_UNCLASSIFIED::ELTEC 221\tInstrumentation Devices and Systems - Industry Certification"
     ]
    },
    {
-    "id": "3cf476f6e3f3",
-    "current": "Fire Protection Systems (Industry Certification)",
+    "id": "9beddd14243a",
+    "current": "Introduction to Agriculture Education (Industry Certification)",
     "keys": [
-     "_UNCLASSIFIED::FTECH 303\tFire Protection Systems - Industry Certification"
+     "_UNCLASSIFIED::AG 120\tIntroduction to Agriculture Education - Industry Certification"
     ]
    }
   ],
-  "at": "2026-12-24T06:31:54Z"
+  "at": "2026-12-25T06:29:53Z"
  },
  "credential_list": {
-  "of": 3183,
-  "credit": 1627,
+  "of": 3192,
+  "credit": 1623,
   "with_issuer": 3062,
   "rec_only": 0,
-  "potential": 1556,
+  "potential": 1569,
   "with_ctid": 0,
   "with_cip": 0,
   "with_soc": 0,
-  "one": 1279,
+  "one": 1276,
   "two5": 252,
-  "six10": 56,
+  "six10": 55,
   "eleven": 40,
   "max": 32,
-  "lines": 4277,
-  "at": "2026-12-24T06:25:07+00:00",
+  "lines": 4271,
+  "at": "2026-12-25T06:23:26+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {
