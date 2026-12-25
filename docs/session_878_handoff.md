@@ -20,10 +20,8 @@ Sky 877 is still working. These are the short notes Rule 9a asks for; the closin
 - **#5425** (staff emails stay), **#5420** (lists page) and **#5410** (project cards' old notes) merged.
 
 ## Open
-- **#5424, three general exhibits take a general common title** (San Diego City, San Diego Mesa, Saddleback). COBIx: no blockers on `78049396`. Mark
-  it ready when `test` is green; the merge applies it. Read the six `kb_curation` rows back, then the three names in `kb/unified_titles.json` after
-  the nightly fold. Then: the student counts include MAPCBES-CBES-1-001 and MAPCBES-CBEA-1-001 through a small hold list in place of the two ids in
-  `kb/supabase_credential_volume.sql`, and the three names take the common subject Miramar's has (IDST).
+- **#5424, the three general exhibit names: merged 02:09Z and live.** All six rows read back (San Diego City, San Diego Mesa, Saddleback, each
+  *Generic Credit by Exam: <College>*). After the nightly fold: the names in `kb/unified_titles.json`, then the hold list for the student counts.
 - **#5421, Sky 876's handoff.** Its privacy test failed because a rewrite shortened a table's name in `docs/reference/data_dictionary.md`. Sky 877
   pushed the fix (`ade55819`, both staging tables named in full; the 20 tests that read the file pass). It merges itself on green. Then rebuild the
   docs index in this file's pull request (#5430, draft): `python3 kb/_build_docs_index.py`.
@@ -56,16 +54,24 @@ Asked of Sam: 115 to 119. The rest wait their turn, five at a time. Answers go i
 1. The two open pull requests above.
 2. Sam's answers on 115 to 119, then 120 to 124.
 3. Memory sweep: `admin-tab-side-menu`, then `ctdl-partner-exchange`; the old lane moves word for word to `docs/roadmap_archive_11.md` under
-   *Moved from lanes/admin-tab-side-menu.md (S877 memory sweep)*. **Phase 3 stays held until Sam signs off.** Read live for the first,
-   2026-12-25, and not yet written:
-   - `cobi_nav` holds 55 rows, 7 of them categories, 9 hidden. Sam last saved it on 2026-11-01, and Admin sits in Settings, so NEXT ① is done.
-   - NEXT ② (the Finance phrase scope) belongs to [`org-phrase-scope-auth`](reference/lanes/org-phrase-scope-auth.md). NEXT ③ (the sites as a table)
-     is not built: `cobi_orgs.js` still holds the list, and no such table exists.
-   - Five rows name tabs that are gone: `canonical-subj4`, `chatbot`, `cr-reference`, `knowledge-base`, `unified-courses`. They change nothing.
-   - Four items have no row, so everyone sees them: two public links, `csm-workspace` (its door for a signed-out teammate is on purpose) and
-     `cpl-stories`, the My CPL Stories manager. Whether that last one should show to the public is open; its pane checks the sign-in either way.
-   - Three tabs read *Not checked* in the surface map, down from five: `activities-projects`, `military-partnerships`, `exhibit-adoption`. No
-     public table has row security off (179 tables).
-   - Added since the lane was written: the live-session banner, the Public Library list (#2300), Funding approvers (#2984), the Save button
-     (#2593) and the UI pass (#2019).
-4. The rest of `docs/session_877_handoff.md`, from *Then, from the lanes' NEXT lines*.
+   *Moved from lanes/<name>.md (S877 memory sweep)*. **Phase 3 stays held until Sam signs off.** Both new notes are written and pushed on
+   `claude/sweep-admin-ctdl` (no pull request yet, because #5421 writes the same archive file). After #5421 merges: merge `main` in, move the old
+   text of both from `main` to the archive, close `docs/admin_tab_lessons.md` and `docs/ctdl_partner_exchange_lessons.md` with a *Closed* line,
+   leave out the one outside email address in the old partner lane, change both Roadmap rows, rebuild the docs index, open the pull request.
+4. The ten C-ID claims in `kb/cid_claim_audit.json`, all read 2026-12-25 against their own descriptions. All ten belong elsewhere, by Sam's rule
+   (*content decides*). The branch is `claude/cid-claims-ten`; the homes:
+
+   | Course | Claims | Home | Why |
+   |---|---|---|---|
+   | Mt. San Antonio AD 1 | AJ 110 | ADS 110 X | its AD 2 and AD 3 sit in ADS 140 X and 150 X; closest description |
+   | Madera AGBS 1 | AG-AS 104 | AG-AB 104 | Reedley's AGBS 1, same district, same words |
+   | Palo Verde ANT 102 | ANTH 150 | ANTH M1113 | Ancient Mesoamerica |
+   | Grossmont MATH 245 | MATH 240 | MATH 160 | Cuyamaca's MATH 245, same district |
+   | Coastline BIOL C200 | BIOL 110 B | BIOL M10VJ | Golden West's BIOL G200, same district |
+   | San Joaquin Delta AGBUS 5 | AG-PS 104 104 | AG-AB 104 | its own description prints AG-AB 104 |
+   | Cerritos FILM 241 | FTVE 110 | FTVE 115 | its own ENGL 241 Screenwriting sits there |
+   | Marin COMM 155 | FTVE 125 | COMM M10AZ | its own SPCH 155 Radio/TV Announcing |
+   | Reedley JOURN 19V | JOUR 100 | WEXP M1001 | the same course is already there too |
+   | Fresno City MATH 26 | MATH 160 | MATH 250 | linear algebra |
+
+5. The rest of `docs/session_877_handoff.md`, from *Then, from the lanes' NEXT lines*.
