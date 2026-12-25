@@ -17656,11 +17656,12 @@
      "status": "internal",
      "tags": [
       "reference",
-      "roadmap-lane"
+      "roadmap-lane",
+      "military-cr-reference"
      ],
      "title": "Military (ACE) CR Reference \u2014 lane state",
      "type": null,
-     "updated": "2026-08-28"
+     "updated": "2026-12-24"
     },
     {
      "created": "2026-08-28",

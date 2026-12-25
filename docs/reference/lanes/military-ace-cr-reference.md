@@ -1,8 +1,8 @@
 ---
 title: "Military (ACE) CR Reference — lane state"
 created: 2026-08-28
-updated: 2026-08-28
-tags: [reference, roadmap-lane]
+updated: 2026-12-24
+tags: [reference, roadmap-lane, military-cr-reference]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
 related:
@@ -11,14 +11,54 @@ related:
 
 # Military (ACE) CR Reference
 
-> **Relocated verbatim from `CLAUDE.md` §11 on 2026-08-28** (Session 206, the
-> consolidation). This is **always-current lane state, not an archive** —
-> update it at every checkpoint that moves this lane, exactly as you used to
-> update the §11 cell. `CLAUDE.md` keeps the one-line pointer; the detail is
-> here.
+**This is the one note for this workstream.** Add to it here: change a line that is no longer true, and do not open a new
+section for a session. **What the lane is:** one common wording for each credit recommendation that comes from ACE-reviewed military
+training. Those are 97% of MAP's recommendation rows.
 
-**What this lane is:** The same canonical-vocabulary question for the 98% of MAP's CR rows that come from ACE-reviewed military training.
+**Kept elsewhere:** the recommendations colleges write themselves are the [Common CR Reference lane](common-cr-reference.md)'s, and
+rulings on wording that cover both sit there too. The measurements and method are in
+[`military_cr_reference_scope`](../../military_cr_reference_scope.md), whose counts are August's. **History, closed:** this lane as it
+stood before the sweep, in [`roadmap_archive_11`](../../roadmap_archive_11.md).
 
 ## Status
 
-✅ **SCOPED, NOT BUILT** (Sky153). Sam: *"the military ones may be the stickiest"* — right about the lane, wrong about the mechanism. ⭐ **ACE IS ALREADY A CONTROLLED VOCABULARY**: **93.4%** of (`exhibit_id`, units, topic) groups hold exactly ONE text; the 6.6% residue is **case and punctuation**, never wording. So automation reaches **3× further than the freehand lane — 33.5%** of the vocabulary resolves with zero judgment (ladder: 10,117 raw → 7,106 after typography+units → 6,749 after the rank strip → **6,725** real topics). ⭐ **THE STICKINESS IS VOLUME + NAMING.** 6,725 topics vs 2,183, and a much flatter head: **250 decisions for half the lane vs 50** (top 25 = 21.5%, top 250 = 52.5%). The CCN>C-ID>M-ID cascade fires on **2.6%** of ACE rows vs **94%** of MAP-local — the mechanical proof behind "subject areas, not courses" — but the cascade **already ends in *published line*, and ACE's own text IS that line**, so no new naming ruling is needed. The two lanes share only **134 of 7,106 topics (5.9% of ACE rows)**: the built CCRR does not cover this one. ⭐ **A RUNG UNIQUE TO THIS LANE** — USMC skill-level tokens leaked into the topic text (`ssgt gysgt supervision`): **482 topics / 12,157 rows / 181 exhibits / 94 colleges**, and stripping the rank lands **306 topics / 10,550 rows** on an existing base topic. This is `cpl_memory` row **`f8`** (Marine JSTs repeat CRs at every skill level) surfacing at the text grain. ⚠️ Strip list **needs widening before it ships** — 176 don't land (`leadership ssgt and above` → dangling qualifier; spelled-out `gunnery sergeant … only`). The rank is an attribute (who qualifies), never part of what the credit is FOR. ⚠️ **THE FREEHAND RANKING RULE DOES NOT TRANSFER** — every head topic already sits at ~80–100 of 108 colleges (top 200 average **78**), so collapse value multiplies by a near-constant and ranks nothing. **Rank by ROWS** (the backlog each topic represents). ⚠️ **Token containment is SUGGESTION-ONLY**: `management` contains 21 narrower topics — `project management`, `records management`, `supply chain management` — **none of which are `management`**; merges stay pairwise and gated, never transitive. ⭐ **POSTURE CHANGE, not just a build change: a third of this lane is an INGEST defect.** 58 colleges hold BOTH casings of the same string and **0** hold only one, so no human ever chose — the variance travels with the record, not the institution. A workbench here would ask curators to do a parser's job **767 times**. **FREE WIN READY:** the not-a-topic class is **47 strings / 6,663 rows** (`Credit Is Not Recommended` 32/3,892 + individualized-assessment 15/2,771) — bigger than the 3,242 §11 previously cited, which was one string not the class. **The four questions of §10 of the scope were ANSWERED 2026-08-14** (Sam, session 154): ① unit variants are one recommendation, units shown as a spread; ② the typographic class is absorbed downstream; ③ subject-area granularity is suggestion-only, pairwise and never transitive; ④ the not-a-topic class is canonicalized into three recommendations, none excluded (*"We still need a canonicalized CR for it to account for every CR in the corpus"*). **Sam reaffirmed ③ and ④ on 2026-09-27** (open-asks sheet cards 4 and 3, completed through card 8), after the 2026-09-22 sheet had asked all four again without showing the August answers; its defaults *merge empty qualifiers* and *auto-N/A with a receipt* do not stand. **① is now a rule for every merge and mint** (card 5, answering his 2026-09-22 note *"I think this should be a rule for all merges and mints. Advise"*): an identity shows the unit range of what it joins, and units never split an identity (`CLAUDE.md` Rule 7; [`mid_lifecycle`](docs/reference/mid_lifecycle.md)). **Next:** ① build the not-a-topic class into its three canonical recommendations (the free win above, ruled twice); ② widen the USMC rank strip list before it ships; ③ show each identity's unit range (To-Do `s296-fable-unit-range-display`). Scope: [`docs/military_cr_reference_scope.md`](docs/military_cr_reference_scope.md); durable: [`methodology-tell-a-parser-defect-from-a-people-defect`](docs/kb-notes/methodology-tell-a-parser-defect-from-a-people-defect.md).
+- 🔨 **The pieces are built; the reference is not.** No table or page holds a recommended wording beside each ACE recommendation.
+- ✅ **What exists:**
+  - ACE's own catalog of recommendations, `map_ace_catalog_cr`, refreshed nightly: 105,514 rows, 30,245 wordings (2026-12-24).
+  - The spelling fold and the title-case rule, `typo_key` and `recommended_wording` in `kb/cr_typographic.py`. The nightly
+    load uses the fold; only a test calls the title-case rule.
+  - The 837 accepted groups, 1,480 ACE wordings, in `kb/reference/cr_review_accepted_d9.json`. Only its own test reads the file.
+- **Counted on 2026-12-24** in `map_college_cr_unit`: 279,591 ACE rows with 11,421 wordings. *Credit Is Not Recommended* is 42
+  wordings on 5,281 rows; a Marine Corps rank appears in 652 wordings on 17,760 rows.
+
+## Decided
+
+- **ACE recommendations are written like the others:** common subject, course number, title, then units or a unit range (Sam,
+  2026-12-04). This came after the scope document, which took ACE's own text as the name.
+- **ACE's text is never changed.** The recommended wording stands beside it, in title case (Sam, 2026-12-16).
+- **Different hours are one recommendation with a unit range** (Sam, 2026-08-14 and 2026-09-27). The range is used when at least half of
+  a wording's exhibits give different hours (Sam, 2026-12-16).
+- **The lines that name no subject become three recommendations, and none is left out** (Sam, 2026-08-14, again 2026-09-27): *Credit Is
+  Not Recommended*, with any reason kept beside it; *Credit May Be Granted by Individualized Assessment*; and *Credit Is Not
+  Recommended Until Prerequisite Completed*.
+- **A narrower subject is suggested, never merged by rule** (Sam, the same two dates). *Project management* is not *management*.
+  Merges are made in pairs and never chained.
+
+## What we learned
+
+- **ACE is already consistent.** In August 93.4% of its groups held one text, and the rest differed only in capitals and punctuation.
+  That variation arrives with the record, so code fixes it and no curator should be asked
+  ([note](../../kb-notes/methodology-tell-a-parser-defect-from-a-people-defect.md)).
+- **Rank by rows, not by colleges.** Nearly every common topic is already at most colleges, so counting colleges ranks nothing.
+- **A Marine Corps rank in a wording says who qualifies, not what was learned.** Marine transcripts repeat a recommendation at each
+  skill level, so adding them up counts the credit more than once (`cpl_memory` `f8`).
+
+## Next
+
+1. **Build the three recommendations that name no subject.** Ruled twice, and it needs no curator.
+2. **Take the rank out of the wording and keep it as a detail.** Widen the list first: in August 176 of 482 topics did not land,
+   such as *leadership ssgt and above*.
+3. **Give the recommended wording a home,** one row for each ACE wording, filled from the title-case rule, the accepted groups and the
+   unit range. A new table goes through Governance first (Rule 10).
+4. **Show the unit range where it is still missing:** SkyView, the EACR, the Common Exhibit Reference, the dashboard card and Sierra's
+   local set, as listed on 2026-09-29. Check each before building.
