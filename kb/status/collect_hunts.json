@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 319,
+    "rows": 321,
     "frees": 26571,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -11,7 +11,7 @@
       "courses": 26571,
       "credentials": 860,
       "other": 4646,
-      "programs": 2488
+      "programs": 2531
     },
     "kinds": {
       "cr_map_cr_id": {
@@ -19,16 +19,16 @@
         "frees": 31055
       },
       "reader_fix": {
-        "rows": 11,
-        "frees": 1822
+        "rows": 12,
+        "frees": 1864
       },
       "outline_source": {
         "rows": 18,
         "frees": 12611
       },
       "programs_tool_gap": {
-        "rows": 5,
-        "frees": 1290
+        "rows": 6,
+        "frees": 1291
       },
       "outline_source_found": {
         "rows": 5,
@@ -3253,7 +3253,7 @@
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-12",
+      "recheck_on": "2026-12-26",
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
@@ -3288,7 +3288,7 @@
           "source": "full read run 48490909051 (kb/course_outcomes/cos/read_48490909051_p1of1.json): rows with outcomes and no objectives",
           "reason": "Five common-numbered College of the Sequoias outlines filed SLOs and no objectives: ASTR C1001, ECON C2001, ECON C2002, MATH C2210, MATH C2220. Whether the common-course outline template prints its objectives under another heading, or prints none, is not checked: open one filed row's lines_naming_a_list, then one PDF from a runner. If the template prints them under another heading it is a reader fix, tested on the filed rows.",
           "owner": "COBI",
-          "recheck_on": "2026-12-12"
+          "recheck_on": "2026-12-26"
         }
       ]
     },
@@ -3407,6 +3407,36 @@
       "from": "S796n night run, the 10:12Z firing of 2026-12-12",
       "found_on": "2026-12-12",
       "recheck_on": "2026-12-13"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-uctp-title-heading-not-matched-s878n",
+      "key": "hunt-programs-uctp-title-heading-not-matched-s878n",
+      "kind": "reader_fix",
+      "college": "Statewide",
+      "source": "kb/program_requirements_college/*/sources.json on main at 0e28c405 (counted 2026-12-25); kb/_program_requirements_college.py site_heading_names and site_heading_title_only, run on Monterey Peninsula's two Chemistry page titles",
+      "reason": "The state titles a UC Transfer Pathway degree 'UCTP Chemistry' or 'UCTP Physics' (A.S.-T). A catalog prints the words out: 'Chemistry, Associate in Science for UC Transfer' (Monterey Peninsula, Oxnard), 'Chemistry Associate in Science Degree for UC Transfer' (Fullerton, Cypress). The heading test asks for every word of the state's title, so it finds no 'UCTP' in such a heading: for Monterey Peninsula 39344 both site_heading_names and site_heading_title_only refuse the UC transfer page, and a hand pin there would be refused. The filed captures hold 42 programs with UCTP in the title at 25 colleges; 10 of them read not_found and 2 page_claimed, and Oxnard 42422 UCTP Physics sits on a page titled 'Course Identification Numbering System (C-ID)'. Not judged: how many of the 42 are on the right page. Next: teach the heading test that the title word UCTP is 'UC Transfer' or 'University of California Transfer Pathway' in a heading, test it on the filed captures' page titles with the found-pages recall test, then pin Monterey Peninsula 39344 to chemistry-as-uc-t.",
+      "examples": [
+        "Monterey Peninsula 39344 UCTP Chemistry: its own page is titled 'Chemistry, Associate in Science for UC Transfer'; its live row is read from 'Chemistry, Associate in Science'",
+        "Oxnard 42422 UCTP Physics: filed from a page titled 'Course Identification Numbering System (C-ID) < Oxnard College'",
+        "Contra Costa 42617, Moorpark 39413 and 39414, Sierra 39208 UCTP Physics: not_found"
+      ],
+      "found_on": "2026-12-25",
+      "recheck_on": "2026-12-29",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 42,
+        "what": "programs titled UCTP (not all are misread; not judged)"
+      },
+      "leaves_when": "the heading test reads UCTP as its printed words, with a recall test on the filed captures, and Monterey Peninsula 39344 is live from chemistry-as-uc-t",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "pillar": "Build",
+      "from": "S878n night run, the 13:12Z firing of 2026-12-25"
     },
     {
       "kind": "outline_reread",
@@ -4906,7 +4936,7 @@
         "PHIL 23 (SLO text cut by pdf_items_cut at load, receipt course_outcomes_gavilan_47919429196)"
       ],
       "found_on": "2026-12-07",
-      "recheck_on": "2026-12-12",
+      "recheck_on": "2026-12-26",
       "owner": "COBI (Courses)",
       "frees": {
         "n": 13,
@@ -4919,7 +4949,8 @@
         "No source"
       ],
       "pillar": "Collect",
-      "from": "S778, COBIx's review of #4307 (2026-12-07)"
+      "from": "S778, COBIx's review of #4307 (2026-12-07)",
+      "recheck_note": "S878n, 2026-12-25 (the 13:12Z firing): the layout is read (college page read 51791261072: ENGL C1000, ECON C2002, SPAN 23, PHIL 23, each 200). The common-course outlines print one numbered list under 'STUDENT LEARNING OUTCOMES/OBJECTIVES:' or 'STUDENT LEARNING OUTCOMES/COURSE OBJECTIVES:'. #5469 reads it as the SLOs and, marked objectives_same_as_slos, as the objectives, with its tests on the printed text; the filed trial parses as filed. SPAN 23 and PHIL 23 print the SLO heading with nothing under it (independent study outlines of 2008 and 2010): the recorded reason for those two is that the outline prints none. Next, after #5469 merges: a read of the eleven C-numbered outlines on a night's outline run (index 47832682455, slugs gavilan, new_only; the outline queue offers Gavilan no reread, because it reads the census's sign_in at gavilan.curriqunet.com and not the filed PDF reads), then the load. Today's two outline runs were spent before this firing."
     },
     {
       "area": "programs",
@@ -7824,7 +7855,8 @@
       "pillar": "Collect",
       "from": "S872n night run, 2026-12-24 (the 13:12Z firing; docs/session_873_handoff.md, the night section)",
       "leaves_when": "36656 is live from chemistry-as and 39344 from chemistry-as-uc-t, each with its receipt, and OPEN_WRONG no longer names 36656.",
-      "replaces": "hunt-programs-mpc-36656-chemistry-two-pages"
+      "replaces": "hunt-programs-mpc-36656-chemistry-two-pages",
+      "recheck_note": "S878n, 2026-12-25 (the 13:12Z firing): 36656 is pinned to chemistry-as (kb/program_requirements_reconcile.json, site_pages). The read that would have replaced its row (51791132899, only=36656) read no page: robots.txt at catalog.mpc.edu answered a challenge (hunt-programs-mpc-catalog-challenge-s878n). It filed nothing and spent $0; the price step refused it. Both live rows stand as they were (a live read at about 13:15Z: both unchecked, 36656 from run 38675240344, 39344 from run 41192567009). 39344's pin is not written: a hand pin binds only where the page's heading prints the program's title, and 'Chemistry, Associate in Science for UC Transfer' does not print 'UCTP' (site_heading_names and site_heading_title_only both refuse it; hunt-programs-uctp-title-heading-not-matched-s878n). Next, once the catalog answers: dispatch the read with only=36656 on a branch that holds the pin, then step=reread for that one record (Sam's Dec 13 message stops keep-better rereads; this replaces a row known to be wrong, and its receipt holds the before-values)."
     },
     {
       "kind": "outline_by_hand",
@@ -8847,6 +8879,36 @@
       "pillar": "Build",
       "from": "S776n night run, the 12:12Z firing of 2026-12-06",
       "recheck_note": "S872n, 2026-12-24 (the 13:12Z firing): the verdict is recorded on hunt-programs-mpc-36656-39344-chemistry-filed-from-each-others-page-s872n, which replaces this row: 36656's own page is chemistry-as, and the two filed records are read from each other's page."
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-mpc-catalog-challenge-s878n",
+      "key": "hunt-programs-mpc-catalog-challenge-s878n",
+      "kind": "programs_tool_gap",
+      "college": "Monterey Peninsula College",
+      "source": "Read 51791132899 (2026-12-25 13:19Z, claude/s878n-mpc-chemistry) of https://catalog.mpc.edu/",
+      "reason": "The runner's capture read no page: robots.txt answered a challenge, so the sitemap listed 0 pages, the index failed and all 205 programs with a course list came back not_found in 7 seconds. The filed capture on main (read 47643034868, 2026-12-06) found 204 of 206 from the same host, so the challenge is new or intermittent. A bot challenge is a block: the queue does not route around it and does not change the user agent. The run filed nothing and spent $0. It holds the fix of 36656 Chemistry A.S., whose live row was read from the UC transfer page. It leaves when a read or a free capture reads the catalog again, or the host has an entry in docs/reference/blocked_sources.md with another route.",
+      "examples": [
+        "https://catalog.mpc.edu/sitemap.xml: robots.txt answered a challenge (run 51791132899)",
+        "Dec 6 read 47643034868: 204 of 206 programs found on the same host",
+        "the pinned page https://catalog.mpc.edu/programs-study/chemistry/chemistry-as/ was listed and not read (skipped_listed, no status)"
+      ],
+      "found_on": "2026-12-25",
+      "recheck_on": "2026-12-26",
+      "owner": "The CPL queue (nightly)",
+      "frees": {
+        "n": 1,
+        "what": "programs (36656, a live row read from another program's page)"
+      },
+      "leaves_when": "a read or a free capture reads catalog.mpc.edu's pages again, or blocked_sources names another route",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "pillar": "Collect",
+      "from": "S878n night run, the 13:12Z firing of 2026-12-25"
     },
     {
       "kind": "outline_by_hand",
