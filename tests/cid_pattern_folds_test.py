@@ -24,7 +24,11 @@ WHAT THIS GUARDS (each line names the mutation that turns it red):
   (7) a refresh follows the re-mints (S879): a course keeps its row under the new number, one already in its C-ID group
       moves to landed, one the members file does not list there moves to left_out with where it is, a second refresh
       changes nothing. Red when a refresh drops a row, guesses a number or applies a re-mint twice. A committed file that
-      waits for a refresh is only noted here; the Priority List counts it.
+      waits for a refresh is only noted here; the Priority List counts it;
+  (8) a ruling is read and carried out (S879): kb/fold_rulings.py lays the live rows over the file (the newest stands, a
+      person outranks a bot, a word outside the job's own rules nothing, no email comes out), and a refresh moves a held
+      course ruled fold to folded and one ruled keep to kept, and a ruled M-ID to ruled_mids, under its new number. A With
+      Support course never folds, whatever the ruling. Red when a saved ruling moves nothing or a ruled course comes back.
 Run from repo root: python3 tests/cid_pattern_folds_test.py
 """
 import csv
@@ -211,7 +215,7 @@ def fold_row(course, mid, cn, **more):
 
 
 mini = {"_source": {}, "_rekeyed_through": ["m0"], "counts": {"with_support_never_folded": 0, "unplaced": 0, "skipped": 0},
-        "unplaced": [], "folded": [fold_row("MATH 010", "OLD M1", "CCC1"), fold_row("MATH 20", "GONE M1", "CCC2"),
+        "unplaced": [], "emptied_mids": [], "folded": [fold_row("MATH 010", "OLD M1", "CCC1"), fold_row("MATH 20", "GONE M1", "CCC2"),
                                    fold_row("ART 1", "KEEP M1", "CCC3"), fold_row("ART 9", "KEEP M1", None)],
         "flagged_for_review": [fold_row("ART 2", "KEEP M1", "CCC4", person_flags="Honors variant")]}
 real = B.load_js, B.load_maps, B.load_index
@@ -228,6 +232,61 @@ check("(7) ⭐ a course the members file does not list there is left out, with w
                                                "not in the members file"], once["left_out"])
 check("(7) a held course stays held with its flag", [r["person_flags"] for r in once["flagged_for_review"]] == ["Honors variant"])
 check("(7) a second refresh changes nothing, and the first left its input alone", twice == once and len(mini["folded"]) == 4)
+# (8) the rulings, read and carried out
+import fold_rulings as FR  # noqa: E402
+
+
+def live(job, item, ruling, at, who="a.reviewer@example.edu", **more):
+    field, prefix, _, _ = FR.JOBS[job]
+    return {"course_id": prefix + FR.key(job, item), "field": field, "reviewer_email": who, "reviewed_at": at,
+            "value": json.dumps(dict(item, ruling=ruling, words=more.get("words", ""), via="cc-round"))}
+
+
+held = {k: mini["flagged_for_review"][0][k] for k in ("college", "course", "title", "from_mid", "target", "control_number")}
+old = dict(held, ruling="keep", date="2026-12-20", who="Sam", words="")
+by, fresh = FR.standing("foldlook", [old], [live("foldlook", held, "fold", "2026-12-26T01:00:00Z"),
+                                            live("foldlook", held, "unsure", "2026-12-27T01:00:00Z"),
+                                            live("foldlook", held, "keep", "2026-12-28T01:00:00Z", who="loader@bot")])
+got = by[FR.key("foldlook", held)]
+check("(8) ⭐ the newest person's ruling stands over the file, and a bot or an unsure never does",
+      (got["ruling"], got["who"], got["date"], len(fresh)) == ("fold", "A reviewer", "2026-12-25", 1), got)
+check("(8) ⭐ no email comes out of the reader", "@" not in json.dumps(fresh))
+check("(8) a live row whose key names another course is no ruling",
+      FR.from_live("foldlook", dict(live("foldlook", held, "fold", "2026-12-26T01:00:00Z"), course_id="_CID_FOLD_LOOK::X|Y|Z|W")) is None)
+
+
+def carried(look=None, retire=None, start=mini):
+    B.load_js, B.load_maps, B.load_index = lambda path: fx, lambda paths: era[:len(paths)], lambda root: {"NEW M2": "Follows"}
+    try:
+        return B.refresh(start, chain=["m0", "m1", "m2"], rulings=(look or {}, retire or {}))
+    finally:
+        B.load_js, B.load_maps, B.load_index = real
+
+
+ruled = carried(by)
+check("(8) ⭐ a held course ruled fold joins the folds, dated, with the display line, and leaves the held list",
+      [(r["course"], r.get("folded_on"), r.get("ruled_by"), r.get("label")) for r in ruled["folded"]][-1]
+      == ("ART 2", "2026-12-25", "A reviewer", "Pattern-folded into MATH 150, not C-ID approved.")
+      and not ruled["flagged_for_review"] and ruled["counts"]["flagged_for_review"] == 0, ruled["folded"])
+kept = carried({FR.key("foldlook", held): dict(old, words="A later part")})
+check("(8) ⭐ one ruled keep moves to kept with its words, and nothing folds",
+      [(r["course"], r["kept_on"], r["words"]) for r in kept["kept"]] == [("ART 2", "2026-12-20", "A later part")]
+      and not kept["flagged_for_review"] and len(kept["folded"]) == 1, kept["kept"])
+check("(8) a carried ruling holds with no ruling left on file", carried(start=kept) == kept and carried(start=ruled) == ruled)
+back = carried({FR.key("foldlook", held): dict(old, date="2026-12-29")}, start=ruled)
+check("(8) a later keep brings a ruled fold back out", [r["course"] for r in back["kept"]] == ["ART 2"]
+      and "label" not in back["kept"][0] and len(back["folded"]) == 1, back["kept"])
+wall = dict(mini, flagged_for_review=[dict(mini["flagged_for_review"][0], title="Algebra with Support")])
+check("(8) ⭐ a With Support course never folds, whatever the ruling",
+      [r["course"] for r in carried(by, start=wall)["flagged_for_review"]] == ["ART 2"])
+gone = {"mid": "OLD M1", "ruling": "retire", "date": "2026-12-26", "who": "A reviewer", "words": ""}
+first = dict(mini, emptied_mids=[{"mid": "OLD M1", "title": "Follows", "members_before": 1}])
+done = carried(retire={"OLD M1": gone}, start=first)
+check("(8) ⭐ an emptied M-ID ruled retire moves to ruled_mids under its new number, and off the open list",
+      [(x["mid"], x["ruling"], x["ruled_on"]) for x in done["ruled_mids"]] == [("NEW M2", "retire", "2026-12-26")]
+      and not done["emptied_mids"] and done["counts"]["mids_ruled"] == 1, done["ruled_mids"])
+check("(8) and it stays ruled at the next refresh", carried(start=done) == done)
+
 now = load_js(os.path.join(ROOT, "unified_courses_members.js"))["members"]
 lost = sorted({r["from_mid"] for r in folded + flagged} - set(now))
 if lost:  # a re-mint landed since: the Priority List's foldstale job counts it, and no pull request turns red for it
