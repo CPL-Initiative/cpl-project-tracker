@@ -5001,6 +5001,8 @@
     var m = /^#?commons\/bar\/([a-z]+)/.exec(String(h || ""));
     return m ? { tab: m[1], sub: "", college: "", tail: "" } : null;
   }
+  /* The bar's own links name its own addresses, never the old #collect ones the router still answers. */
+  function toBar(h) { return "#" + collectToBar(h); }
   function collectToBar(h) {
     var X = window.CPL_COMMONS;
     return X && X.collectToBar ? X.collectToBar(h) : "commons/bar/colleges";
@@ -5124,12 +5126,12 @@
         p([el("strong", { text: "Nothing loaded: " }), plural(N.length, "college has", "colleges have") + " no SLOs and no objectives loaded on any course in its programs active in COCI" + (N.length ? ":" : ".")]),
         N.length ? el("ul", { cls: "cmf-need-list" }, N.map(function (c) {
           return el("li", { "data-nothing-why": c.why_kind || "unknown", "data-partial": c.partial ? "yes" : null },
-            [a("#collect/college/" + c.slug, c.name, "cmf-need-t"), ": " + c.why + (c.partial ? "; " + c.partial : "") + "."]);
+            [a(toBar("#collect/college/" + c.slug), c.name, "cmf-need-t"), ": " + c.why + (c.partial ? "; " + c.partial : "") + "."]);
         })) : null]));
     }
     if (!C) return kids.concat([p(["TBA: College Data Collection's own lists could not be loaded on this page."])]);
     var pick = barCollege(M), rows = pick ? [pick] : C.rows;
-    function name(r) { return el("th", { scope: "row" }, [a("#collect/college/" + r.slug, r.name)]); }
+    function name(r) { return el("th", { scope: "row" }, [a(toBar("#collect/college/" + r.slug), r.name)]); }
     if (tab === "catalogs" && M.coverage) kids.push(coverageTable(M.coverage, pick));
     if (tab === "catalogs") kids.push(barTable("Catalogs by college", [["College", "34%"], ["Catalog", "26%"], ["Catalog year", "14%"], ["Fix", "26%"]],
       rows.map(function (r) { return el("tr", { "data-college": r.slug }, [name(r), el("td", { text: stateWords(r.catalog) }), el("td", { text: r.year || "TBA" }), el("td", { text: r.fix || "" })]); })));
@@ -5255,7 +5257,7 @@
         + (at.found_on ? ", found " + longDay(at.found_on) : "") + ". ", a("#commons/bar/sources", "Show every row")], "cmf-hunt-at-line") : null,
       barMarks("sources"),
       p([el("strong", { cls: "cmf-big", text: fmt(H.rows.length) }), el("span", { cls: "cmf-rest" }, [" hunt rows: one per source COBI cannot read, each with its reason, owner and recheck date"])], "cmf-headline"),
-      HU ? p(["Reading them frees " + plural(HU.frees, "course", "courses") + "; " + fmt(HU.due) + " due for a recheck" + (HU.due ? " (" + HU.dueBy + ")" : "") + ". ", a("#collect/hunts", "Open every hunt row")]) : null,
+      HU ? p(["Reading them frees " + plural(HU.frees, "course", "courses") + "; " + fmt(HU.due) + " due for a recheck" + (HU.due ? " (" + HU.dueBy + ")" : "") + ". ", a(toBar("#collect/hunts"), "Open every hunt row")]) : null,
       pick ? p([plural(rows.length, "row names", "rows name") + " " + pick.name + "."]) : null,
       rows.length ? barTable("Hunt rows", [["College", "20%"], ["Reason", "40%"], ["Owner", "24%"], ["Recheck", "16%"]],
         rows.map(function (r) {

@@ -90,7 +90,7 @@ function classer(root, listsPage) {
   /* What CC makes of one of its own addresses: a list, filter or job that exists, or words that find something. */
   async function list(hash) {
     const over = /^#commons\/(bar|course)\/([^/]+)/.exec(hash), L = listsPage && listsPage.w.CPL_CANONICAL_LISTS;
-    const parts = over ? [] : hash.replace(/^#commons(\/lists)?\/?/, "").split("/").filter(Boolean);
+    const parts = over ? [] : hash.replace(/^#commons(\/(lists|bar|course))?\/?/, "").split("/").filter(Boolean);   /* code that adds a tab or a course's key names only the start */
     if (!L || !L.opened) return !parts.length || (L ? L.LISTS : []).indexOf(parts[0]) >= 0 ? "live_cc" : "dead";
     go(listsPage, "#dashboard"); go(listsPage, hash); await settle(6);
     if (over) {   /* it opens over the lists: the bar shows the tab it names, or the panel is up */
