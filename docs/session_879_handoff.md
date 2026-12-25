@@ -13,8 +13,9 @@ Sky 878 is still working (compacted once). `docs/session_878_handoff.md` still h
 ## Open
 - **#5471 merged 15:09Z Dec 25:** Rule 9a (grounded and efficient) and the context meter fix.
 - **Sam answered, 2026-12-25: *"yes build the short version in CPLBrain, and courses fine"*.** Sky 878 is doing both:
-  1. **Courses 115 to 119, all five homes accepted** (table in the 878 handoff): record in `kb/reference/misfile_rulings.json`
-     with a `cpl_memory` row. Then ask 120 to 124.
+  1. **Courses 115 to 119: done,** in #5473 (low-risk, merges on `test`) and `cpl_memory`. Three of the five stay and take a
+     second listing. Next: ask 120 to 124 (table in the 878 handoff). A JS test needs jsdom 29.1.1; there is no lock file, so
+     `npm ci` fails: install it in the scratchpad and set `NODE_PATH`.
   2. **The short memory file,** in the private CPLBrain vault, never in this public repository: standing rulings and the facts
      sessions use most, from verified `cpl_memory` rows. No personal names beyond Sam's, no emails, no student data.
 - **A check at 20:15Z Dec 25:** Sierra's course list dropped the codes on CCC000520534 and CCC000585241; after a build that
