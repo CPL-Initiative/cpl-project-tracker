@@ -20,6 +20,9 @@ related:
 
 # Admin tab + the side menu as data — lessons
 
+> **Closed 2026-12-25 (Sky 877).** History. The workstream's one note is
+> [`admin-tab-side-menu`](reference/lanes/admin-tab-side-menu.md); add to it there.
+
 ## 2026-08-14 — Session 156 (SkyGate)
 
 Five PRs: **#1190** (Sierra's built-in rules pane), **#1193** (Admin tab),

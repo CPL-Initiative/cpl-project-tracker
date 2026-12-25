@@ -16,6 +16,9 @@ related:
 
 # CTDL and the partner exchange — Decisions & Lessons
 
+> **Closed 2026-12-25 (Sky 877).** History. The workstream's one note is
+> [`ctdl-partner-exchange`](reference/lanes/ctdl-partner-exchange.md); add to it there.
+
 ## S430 SkyLupine (2026-10-20): the exchange's seed and the three decision rights
 
 **What shipped.** Sheet 102's card 1 as files: `partners/ctdl-exchange/seed/` is the private exchange repository
