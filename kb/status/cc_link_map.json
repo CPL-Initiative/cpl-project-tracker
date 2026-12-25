@@ -683,12 +683,12 @@
  "cobi": {
   "files_read": 175,
   "mentions": {
-   "live_cc": 34,
+   "live_cc": 36,
    "live_cobi": 308,
-   "redirect": 120,
+   "redirect": 139,
    "parity_pending": 62,
    "old": 0,
-   "dead": 21
+   "dead": 0
   },
   "in_status_files": {
    "live_cc": 8,
@@ -751,14 +751,6 @@
     }
    },
    {
-    "to": "#commons/lists/subjects/job/codes",
-    "class": "dead",
-    "n": 2,
-    "files": {
-     "commons_front.js": 2
-    }
-   },
-   {
     "to": "#commons/subjects",
     "class": "parity_pending",
     "n": 13,
@@ -791,14 +783,6 @@
     }
    },
    {
-    "to": "#commons/subjects/held",
-    "class": "dead",
-    "n": 13,
-    "files": {
-     "commons_front.js": 13
-    }
-   },
-   {
     "to": "#commons/subjects/mq",
     "class": "parity_pending",
     "n": 1,
@@ -815,23 +799,6 @@
     "home": "#commons/lists/subjects",
     "waits": "retirement item 14: the Subjects list carries a college's own subject titles, their sources and the family rules",
     "files": {
-     "commons_front.js": 1
-    }
-   },
-   {
-    "to": "#commons/subjects/statewide",
-    "class": "dead",
-    "n": 4,
-    "files": {
-     "commons_front.js": 4
-    }
-   },
-   {
-    "to": "#commons/subjects/statewide/code/",
-    "class": "dead",
-    "n": 2,
-    "files": {
-     "coci_lookup.js": 1,
      "commons_front.js": 1
     }
    },

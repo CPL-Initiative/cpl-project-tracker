@@ -110,7 +110,7 @@
   }
   /* Over a list a job filters: which job, how many rows, and the way back to the whole list. */
   function jobLine(rows) {
-    var it = state.job && jobOf(state.job), r = jobShows();
+    var it = state.job && jobHere(state.job), r = jobShows();
     if (!state.job) return null;
     /* Until the Priority List file is in, the job has no name here and nothing is said about it. */
     var name = it ? (it.list === "sam" ? "job " + it.list_n + ", " : "") + it.name : PRIO.data ? "a job that is no longer on the Priority List" : "this job";
@@ -2497,6 +2497,11 @@
     return c && c.lines.filter(function (l) { return l.metric === metric; })[0];
   }
   function jobOf(id) { return ((PRIO.data || {}).items || []).filter(function (x) { return x.id === id; })[0]; }
+  /* A job whose round can look a code up opens when it is off the Priority List too, so a finished job still corrects one. It has no number. */
+  function jobHere(id) {
+    var e = jobTable() && jobTable().entry(id), K = roundOf(id), b = e && listBot(e.list);
+    return jobOf(id) || (PRIO.data && e && e.name && K && K.find ? { id: id, name: e.name, pillar: "Curate", list: "", owner_bot: b ? { area: b.area } : null } : undefined);
+  }
   /* A key number's figure: { n, done } where n is null when its source is unread, never a zero. */
   function figureOf(q) {
     var v = null, m;
@@ -2942,7 +2947,7 @@
     return wordBtn("Prompt " + area + " bot", function () { var A = state.ai; A.view = "prompt"; A.job = id; A.said = ""; repaint("#ccol-desk-h"); }, { "data-prompt": id, "aria-label": "Prompt " + area + " bot: " + name });
   }
   function deskTitle() {
-    var A = state.ai || {}, it = A.job && jobOf(A.job);
+    var A = state.ai || {}, it = A.job && jobHere(A.job);
     if (state.desk !== "assist") return "Arrange lists";
     return A.view === "prompt" && it ? "Prompt " + jobTable().bot(it).area + " bot" : A.view ? "Work it here" : "What needs attention next";
   }
@@ -3197,12 +3202,12 @@
   }
   /* The desk's other two states: one job, worked here, and the prompt for its bot (the mock Sam approved, 2026-12-25). */
   function jobDesk() {
-    var A = state.ai, J = jobTable(), it = jobOf(A.job), box = el("div", { id: "ccol-ai", "data-view": A.view, "data-job": A.job });
+    var A = state.ai, J = jobTable(), it = jobHere(A.job), box = el("div", { id: "ccol-ai", "data-view": A.view, "data-job": A.job });
     box.appendChild(wordBtn("Back to the jobs", function () { A.view = A.job = A.said = ""; repaint("#ccol-desk-h"); }, { id: "ccol-ai-back" }));
     if (!it) { box.appendChild(el("p", { class: PRIO.error ? "ccol-err" : "ccol-src", role: "status", text: PRIO.error || (PRIO.data ? "This job is not on the Priority List now." : "Reading the Priority List…") })); return box; }
     var b = J.bot(it), r = state.jobRead[it.id];
     box.appendChild(el("div", { class: "ccol-ai-name", text: (it.list === "sam" ? "Job " + it.list_n + ": " : "") + it.name }));
-    box.appendChild(el("div", { class: "ccol-src", text: [it.pillar, it.list === "sam" ? "needs a person" : "COBI is working on it", b.area + " bot"].join(" · ") }));
+    box.appendChild(el("div", { class: "ccol-src", text: [it.pillar, it.list === "sam" ? "needs a person" : it.list ? "COBI is working on it" : "not on the Priority List now", b.area + " bot"].join(" · ") }));
     if (A.view === "prompt") {
       var text = J.prompt(it);
       box.appendChild(el("pre", { class: "ccol-prompt", id: "ccol-ai-prompt", tabindex: "0", role: "region", "aria-label": "The prompt for the " + b.area + " bot", text: text }));
@@ -4501,7 +4506,7 @@
     boot: boot,
     address: address,
     /* What the page made of its address: the list, its filter, its job, or words it only searches for (the link map). */
-    opened: function () { return { list: state.tab, filter: state.queueFilter === "all" ? "" : state.queueFilter, job: state.job, onList: !!(state.job && jobOf(state.job)), words: state.words, desk: state.desk }; },
+    opened: function () { return { list: state.tab, filter: state.queueFilter === "all" ? "" : state.queueFilter, job: state.job, onList: !!(state.job && jobHere(state.job)), words: state.words, desk: state.desk }; },
     baseStatus: baseStatus,
     cleanDetail: cleanDetail,
     parseCourseIndex: parseCourseIndex,

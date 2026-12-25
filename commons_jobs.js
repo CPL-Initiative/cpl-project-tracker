@@ -649,7 +649,7 @@
       return { keys: open.map(function (x) { return x.key; }), words: "the M-IDs with no local course left", round: open };
     } },
     foldstale: { list: "courses" },
-    codes: { list: "subjects", files: [LOCAL, PICKS, CALLS, SUBJECT_NAMES], pick: function (F) {
+    codes: { list: "subjects", name: "Local subject codes with no settled common subject", files: [LOCAL, PICKS, CALLS, SUBJECT_NAMES], pick: function (F) {
       var open = codesItems(F);
       return { words: "the local subject codes with no settled common subject", round: open, find: function (text, live) { return codesFound(F, text, live); },
         items: open.map(function (x) { return { key: x.key, title: x.key, note: count(x.open.length, "college", "colleges") + ", " + count(x.n, "course", "courses") }; }) };
