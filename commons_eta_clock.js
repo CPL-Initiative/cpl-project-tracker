@@ -46,7 +46,7 @@
   "use strict";
 
   var VIEW_KEY = "eta";
-  var TITLE = "College Collections ETA";
+  var TITLE = "Collection ETA";
   var LISTED = true;   // live (Sam, S661): the band tops College Data Collection, its card opens the full clock in the side panel
   var PANE_KEY = "clock";
   var FILES = { pr: "kb/status/program-requirements.json", refs: "kb/status/commons.json", integ: "kb/status/cdc_integrations.json",
@@ -590,7 +590,7 @@
     var college = S.college ? B.colleges.filter(function (c) { return c.slug === S.college; })[0] || null : null;
     var P = phase1(B, S, college);
     var box = el("section", { cls: "eta-band", "aria-labelledby": "eta-band-h" });
-    box.appendChild(el("h3", { cls: "eta-head", id: "eta-band-h", text: "College Collections ETA" }));
+    box.appendChild(el("h3", { cls: "eta-head", id: "eta-band-h", text: "Collection ETA" }));
     box.appendChild(el("p", { cls: "eta-sub-h", text: "To complete Phase 1 of the College Data Collection" }));
     box.appendChild(picker(B, S, college, redraw));
     var date = el("span", { cls: "eta-date", "data-eta-date": "", text: headlineLabel(P, college) });
@@ -1081,7 +1081,7 @@
     var B = base(M, ST.pr, ST.skills); if (!B) return [];
     TILE_B = B;
     var T = tileWords(B);
-    return [{ v: T.v, l: "College Collections ETA", d: T.d, pane: { k: PANE_KEY } }];
+    return [{ v: T.v, l: "Collection ETA", d: T.d, pane: { k: PANE_KEY } }];
   }
   /* The card's figure follows the picks (COBIx on #3373): every redraw rewrites it from the shared state. */
   var TILE_B = null;

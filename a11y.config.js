@@ -1297,6 +1297,27 @@ async function seedCommonsListsJob(page, theme, job, prompt) {
   await page.waitForTimeout(800);
 }
 
+// The Phase 1 bar with its Details open (College Collections, step 3), over figures of its own: one line with no date, one day
+// with no count and one day when the counting rule changed, so every wording is on the page at once.
+async function seedCommonsListsPhase(page, theme) {
+  const day = (i) => new Date(Date.UTC(2026, 10, 26 + i)).toISOString().slice(0, 10), days = (f) => Array.from({ length: 30 }, (_, i) => Object.assign({ day: day(i) }, f(i)));
+  const line = (key, words, unit, n, of, eta) => ({ key, words, unit, n, of, left: of - n, done14: eta ? 696 : 0, p7: eta ? 2 : 0, need: eta ? 48 : null, eta });
+  const phase1 = { census_at: "2026-12-25T08:20:00Z", collect_day: "2026-12-25", curate_day: "2026-12-25",
+    lines: [line("programs", "Programs", "programs", 18693, 19803, "2027-01-17"), line("slos", "Courses with SLOs", "courses", 63987, 88735, "2027-01-08"),
+      line("objectives", "Courses with objectives", "courses", 50617, 88735, "2027-04-06"), line("curate", "Items to curate, four lists", "items", 16797, 24992, null)],
+    notes: { collect: "Set by program records: about 1,110 offered programs left at about 50 a day, the last 14 days' rate (696 collected, 5 added).", curate: "TBA: credit-recommendation wordings curated nothing in the last 7 days." },
+    daily: { collect: days((i) => (i === 3 ? { n: 1182, change: "a counting rule" } : { n: i === 4 ? null : (i * 37) % 90 })), curate: days((i) => ({ n: (i * 53) % 700 })) } };
+  await page.route("**/kb/status/priority_items.json*", async (route) => {
+    const r = await route.fetch(), j = await r.json();
+    await route.fulfill({ response: r, json: Object.assign(j, { phase1 }) });
+  });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await seedCommonsLists(page, theme);
+  await page.waitForSelector("#commons-root #ccol-phase-more", { state: "attached", timeout: 60000 });
+  await page.evaluate(() => { document.querySelector("#commons-root #ccol-phase-more").click(); document.querySelector("#commons-root .ccol-phase-fold").open = true; });
+  await page.waitForTimeout(500);
+}
+
 // Credentials that learning partners teach: the filter on, one credential open with its programs listed.
 async function seedCommonsListsTaught(page, theme) {
   await seedCommonsLists(page, theme);
@@ -4055,6 +4076,22 @@ module.exports = {
     routes: [{ hash: "commons/lists/courses/job/confirm", name: "lists-prompt-dark" }],
     widths: [390, 1440],
     seed: (page) => seedCommonsListsJob(page, "dark", "courses/job/confirm", true),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-phase": {
+    file: "index.html",
+    title: "College Collections: the Phase 1 bar with its Details open",
+    routes: [{ hash: "commons/lists/courses", name: "lists-phase" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsPhase(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-phase-dark": {
+    file: "index.html",
+    title: "College Collections: the Phase 1 bar with its Details open, dark",
+    routes: [{ hash: "commons/lists/courses", name: "lists-phase-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsPhase(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-lists-arrange": {

@@ -2308,12 +2308,12 @@
       if (etaKids.length) {
         var etaBox = el("div", { cls: "cdd-eta-fold", id: "cdd-eta-fold", hidden: EMBED.eta ? null : "" }, etaKids);
         var etaWord = el("button", { type: "button", cls: "cmn-word cdd-eta-toggle", id: "cdd-eta-toggle", "aria-controls": "cdd-eta-fold",
-          "aria-expanded": EMBED.eta ? "true" : "false", text: EMBED.eta ? "Hide the College Collections ETA" : "Show the College Collections ETA" });
+          "aria-expanded": EMBED.eta ? "true" : "false", text: EMBED.eta ? "Hide the Collection ETA" : "Show the Collection ETA" });
         etaWord.addEventListener("click", function () {
           EMBED.eta = !EMBED.eta;
           if (EMBED.eta) etaBox.removeAttribute("hidden"); else etaBox.setAttribute("hidden", "");
           etaWord.setAttribute("aria-expanded", EMBED.eta ? "true" : "false");
-          etaWord.textContent = EMBED.eta ? "Hide the College Collections ETA" : "Show the College Collections ETA";
+          etaWord.textContent = EMBED.eta ? "Hide the Collection ETA" : "Show the Collection ETA";
         });
         wrap.appendChild(el("div", { cls: "cdd-eta-disclosure" }, [etaWord, etaBox]));
       }

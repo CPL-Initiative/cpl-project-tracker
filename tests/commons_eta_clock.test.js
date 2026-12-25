@@ -135,7 +135,7 @@ M0.census_live = Object.assign({}, M0.census_live, { gap: 5751 });
   check("(3) ⭐ #collect/eta opens the clock from its arrival and reports its address", D.address() === "collect/eta" && !!V.root.querySelector("[data-eta-view]"));
   check("(3) the menu carries the clock now that it is live (Sam, S661)", !!V.root.querySelector('nav.cdd-views a[data-goto="eta"]'));
   D.render(V.root, M, "", new Date());
-  check("(3) ⭐ the College Collections ETA band tops College Data Collection's list (Sam, S661)", txt(V.root.querySelector("[data-eta-top] #eta-band-h")) === "College Collections ETA" &&
+  check("(3) ⭐ the Collection ETA band tops College Data Collection's list (Sam, S661)", txt(V.root.querySelector("[data-eta-top] #eta-band-h")) === "Collection ETA" &&
     V.root.querySelector("[data-eta-top]").compareDocumentPosition(V.root.querySelector("#cdd-stamp")) & 4);
   const tile = V.root.querySelector('[data-pane-tile="clock"]');
   check("(3) ⭐ a card among the figures carries the Phase 1 date and opens the full clock in the side panel", tile && /December 21, 2026/.test(txt(tile)));
@@ -197,7 +197,7 @@ M0.census_live = Object.assign({}, M0.census_live, { gap: 5751 });
   check("(3) both HTMLs load cobi_framed.js", ["index.html", "CPL_Dashboard.html"].every((f) => /<script src="cobi_framed\.js"><\/script>/.test(fs.readFileSync(f, "utf8"))));
   D.render(V.root, M, "eta", new Date());
   const root = () => V.root.querySelector("[data-eta-view]");
-  check("(3) the clock's own page: its heading and the big date", txt(root().querySelector("#eta-band-h")) === "College Collections ETA" &&
+  check("(3) the clock's own page: its heading and the big date", txt(root().querySelector("#eta-band-h")) === "Collection ETA" &&
     txt(root().querySelector("[data-eta-date]")) === "December 21, 2026");
 
   // (4) Sam, in session, S661: the controls that move the date are chips; the words that open or reset stay words.

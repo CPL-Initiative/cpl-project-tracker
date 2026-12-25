@@ -231,6 +231,9 @@ async function build(opts) {
     head: opts.head !== undefined ? opts.head : headSha(),
     items: items,
     card_items: card_items,
+    /* Phase 1's two dates, its four lines and its daily counts, from the page's own phaseOne (College Collections, step 3):
+       the lists page's progress bar reads them here, so it never works a date out again. */
+    phase1: JSON.parse(JSON.stringify(F.phaseOne(M))),
     /* Program outcomes, statewide: the lists page shows the share on its Unique PLOs and Program PLOs cards. */
     coverage: { plos: M.coverage && M.coverage.fields && M.coverage.fields.plos ? { needed: M.coverage.fields.plos.needed, collected: M.coverage.fields.plos.collected } : null }
   };
