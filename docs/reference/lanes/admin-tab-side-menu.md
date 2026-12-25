@@ -1,7 +1,7 @@
 ---
 title: "Admin tab / the side menu as data — lane state"
 created: 2026-08-28
-updated: 2026-11-12
+updated: 2026-12-25
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -11,19 +11,57 @@ related:
 
 # Admin tab / the side menu as data
 
-> **Relocated verbatim from `CLAUDE.md` §11 on 2026-08-28** (Session 206, the
-> consolidation). This is **always-current lane state, not an archive** —
-> update it at every checkpoint that moves this lane, exactly as you used to
-> update the §11 cell. `CLAUDE.md` keeps the one-line pointer; the detail is
-> here.
+**This is the one note for this workstream.** Add to it here: change a line that is no longer true, and do not open a new
+section for a session. **What the lane is:** one place to manage the COBI side menu (order, grouping, names, which sites show an item, who sees
+it), beside what actually protects each tab.
 
-**What this lane is:** One place to manage the COBI side menu — order, grouping, naming, which sites show what, who sees it — beside what actually protects each tab.
+**Kept elsewhere:** which phrase opens which site, the Finance phrase included, is
+[`org-phrase-scope-auth`](org-phrase-scope-auth.md)'s. The why of the design is
+[`adr-the-side-menu-as-an-overlay-over-code-defaults`](../../kb-notes/adr-the-side-menu-as-an-overlay-over-code-defaults.md). The Library list and
+the funding approvers sit on this tab and belong to [`library`](library.md) and the CSM Workspace
+([`csm_workspace_lessons`](../../csm_workspace_lessons.md)). **History, closed:** [`admin_tab_lessons`](../../admin_tab_lessons.md), and this lane as
+it stood before the sweep, in [`roadmap_archive_11`](../../roadmap_archive_11.md).
 
 ## Status
 
-✅ **LIVE AND IN USE** (SkyGate #1193/#1195/#1196; SkyKey #1203; Sky159 #1209/#1210; Sky160 #1212/#1213/#1214). ⭐ **SAM HAS DRAGGED AND SAVED — `cobi_nav` holds 43 rows** stamped `slee@cccco.edu`, 2026-08-15 13:59 UTC (his renames *Metrics and Plans* / *MAP Team Tools*, a `settings` category, CPL Assistant hidden, audience rungs set). The three-handoff "unproven in a real browser" item was **closed by reading the table**, not by asking — the answer had been sitting there for hours. ⭐ **THE OVERLAY NEVER GATES THE MENU**: the page builds from code and paints, then applies the overlay if it arrives. Offline · HTTP error · malformed rows · a throwing `plan()` · a corrupt cache each land on the shipped menu, each tested. ⚠️ **LOCKOUT IS PREVENTED IN CODE, NOT THE TABLE.** **THREE lists, each on its own axis** — `PROTECTED` (never hidden) = admin+dashboard · `AUDIENCE_LOCKED` (never narrowed) = dashboard · `GROUP_LOCKED` (never grouped) = **dashboard alone**. Admin MAY now live in a category (Sam's Settings): `plan()` already LIFTS a protected tab out of a hidden group, so the drag ban was a second belt over a sealed door. The axis is always *what could the viewer not undo*. ⚠️ **DISPLAY IS NOT SECURITY** — menu columns and the live RLS gate (`cobi_rls_gates()`) share ONE table. **73 tables + 6 views: 29 public-read · 24 team-phrase · 10 server-only · 5 reviewer-only · 4 Finance · 1 GR · 0 with RLS off**; five tabs render **unknown with the reason**, never a clean bill. ⭐ **SHARE IS A REAL GROUP (#1213)** — it was synthesised from anchors with no `data-tab`, so **two menu items were invisible to the manager while the page looked complete**. Launchers carry `data-nav-link`, stored `kind='tab'` (no migration). ⚠️ Widening the set made three rules lie: the site filter (a link key isn't in any site's TAB list → would hide both), `sitesFor()` (would describe the menu differently from how it behaves), and `rowGate()` (**"Not checked" would have RISEN by two the day Share became visible** — a count going up because you started SHOWING something is a false finding). New `link` gate. [`methodology-a-manager-must-show-everything-it-manages`](docs/kb-notes/methodology-a-manager-must-show-everything-it-manages.md). ⭐ **PLAIN WORDS, NO GLYPHS (#1212)** — every control is a word (Rename · Hide · Remove · Seen by: … · All sites). ⚠️ **The no-cheesy-glyphs rule was recorded in `cpl_memory` 2026-08-14 and the tab shipped covered in emoji that same week** — recording a rule and applying it are two events. ⚠️ **A FULL-REWRITE SAVE MUST ROUND-TRIP WHAT IT DID NOT TOUCH**, and **a bulk POST is ONE INSERT over the UNION of the array's keys** (why `cobi_nav` held zero rows for two days). ⭐ **THE SURFACE MAP NOW TELLS THE TRUTH (#1398, 2026-08-30, Sam's go)** — `kb/_build_cobi_admin_surface.py` projects tab→tables/RPCs from `kb/dependency_map.json` instead of its own per-module regex, which could not see helper wrappers, chained modules, or far-fetched URL consts: **raci reported "reads: [], writes: []" while touching four tables**; college-briefing, contracts and map-queue under-reported 8 more tables + 3 RPCs; the memory tab's `cpl_memory` flipped read→**write** (what `writeReq("PATCH", …)` does). Boot-dispatch parsing stays in the admin builder (the map imports it), so the two scanners cannot drift; an absent map fails LOUD. Display semantics unchanged; the five NOT MEASURED tabs byte-identical; `admin_tab.test.js` 177/177. **A "Blast Radius" pane mock is published and awaiting Sam's reaction** (dataset → consuming tabs/pages/scripts/workflows, writers, direct-to-main and stale-copy strips; First Light, AA-computed, words not glyphs; 28-dataset real subset) — **prototype-first: NOT ported into `admin.js` until Sam reacts**. ✅ **BLAST RADIUS IS BUILT (Sam's "yes, blast away", 2026-08-30, Open Verdicts item 19):** the Admin tab now carries the impact-map pane ported from the approved S209 mock — search + kind filters over all ~643 datasets, a detail card with the **Bypasses-pull-requests strip** (from `main_committers`; Pages serves from main, so a bad value ships without review), stale-copy cautions, the tabs-touched roll-up, per-consumer **writes** marks, and producers. Reads `kb/dependency_map.json` LIVE (never a carried copy — the derivation even mapped its own viewer: `module:admin.js` reads it now), honest states when unloaded, `Public on GitHub Pages` chip derived from `not_served` (claim nothing when a pattern cannot be read). `tests/admin_blast_radius.test.js` 17/17; `admin_tab` 177/177 unchanged. **NEXT:** ① Sam drags Admin into Settings and saves — enabled, his call; ② **the Finance phrase scope** (below); ③ **org roster as data** — `cobi_orgs.js` ORGS becomes a table, which is what makes "what is in Finance" ONE list and what a per-site Admin filter would read. Story: `docs/admin_tab_lessons.md`; ADR [`adr-the-side-menu-as-an-overlay-over-code-defaults`](docs/kb-notes/adr-the-side-menu-as-an-overlay-over-code-defaults.md).
+- ✅ **Live and in use.** The menu is built from code, then `cobi_nav` arranges it. Read live 2026-12-25: 55 rows, 7 of them categories, 9
+  hidden. Sam last saved it on 2026-11-01. Anyone may read the table; only a reviewer may write it.
+- ✅ **Admin sits in the Settings category,** the first item the old lane was waiting for.
+- **On the tab today:** Arrange the menu, every menu item and what protects it, Blast Radius, the live-session banner, the Public Library list and
+  the funding approvers.
+- **Three tabs read *Not checked*,** down from five: Activities, Military Partnerships and *Exhibits, Credit Recs, Adoption*. Every public table has row
+  security on.
+- **Five rows name tabs that are gone** (`canonical-subj4`, `chatbot`, `cr-reference`, `knowledge-base`, `unified-courses`). They change nothing.
 
-**A reviewer-only tab needs its menu row (S642, 2026-11-12).** The menu shows an item to everyone until a `cobi_nav` row narrows it. The First Light tab's row (`tab`, `first-light`, audience `magic_link`, label, parent and order NULL so the code places it in Sierra & Team Tools after Letters; `updated_by` `menu-s642@bot`) went live 14:29Z 2026-11-12, insert only. Receipt and rollback: `kb/receipts/cobi_nav_first_light_magic_link_2026-11-12_s642.sql`. Display only: the tab's pane still checks the sign-in.
+## Decided (Sam)
 
-**Side menu, one line per item (S304, 2026-09-30, #1767).** Sam: *"clean up the Cobi side menu so it doesn't wrap and isn't bold font."* A `<button>` is inline-level, so inside a group body short items shared a line, and the launcher anchors lost their inline `display:block` to the site filter's `el.style.display = ''`. `.cpl-sidebar .cpl-tab` is now a full-width block, nowrap with an ellipsis fallback, weight 400; the rail width is one token, `--rail-w` (280px), read by the grid and the mobile slide-over. `tests/cobi_side_menu_one_line.test.js` pins it. ⚠️ A curator label longer than "Common Credit Rec Reference (CCRR)" reaches the ellipsis: widen `--rail-w` rather than let it wrap.
+- **One place for the menu** (2026-08-14): *"I want to make the COBI side menu items rearrangeable by drag and drop from a single place where I can
+  manage the org where they appear, hierarchy, naming, visibility, and access."*
+- **Blast Radius is on the tab** (2026-08-30): *"yes, blast away"*.
+- **One line per item, not bold** (2026-09-30): *"clean up the Cobi side menu so it doesn't wrap and isn't bold font."* The width is one token,
+  `--rail-w`; widen it before letting a label wrap.
+- **Off the menu:** the course list, since *"SkyView alone"* covers it (2026-10-18), and My College (2026-10-22). Catalog Commons reads **CPL
+  Commons** (2026-11-02).
 
+## What we learned
+
+- **The saved arrangement never decides whether there is a menu.** Offline, an error, bad rows or a broken cache each leave the menu the code
+  ships.
+- **Hiding is not protecting.** A menu setting changes who sees an item; row security decides who can read the data. The tab shows both in one row.
+- **The locks live in code, on three lists** (`nav_overlay.js`): Admin and the Dashboard are never hidden, and the Dashboard is never narrowed or
+  put in a category. The test for each is what the viewer could not undo.
+- **A new tab shows to everyone until a `cobi_nav` row narrows it.** The First Light tab got its row the day it shipped
+  (`kb/receipts/cobi_nav_first_light_magic_link_2026-11-12_s642.sql`).
+- **A manager must show everything it manages**
+  ([note](../../kb-notes/methodology-a-manager-must-show-everything-it-manages.md)), and a save must carry back what it did not touch: many rows
+  posted together are one insert over all their keys
+  ([note](../../kb-notes/methodology-a-bulk-post-is-one-statement-over-the-union-of-its-keys.md)).
+- **What a tab reads comes from `kb/dependency_map.json`,** never from a second scan. Name each table in full beside its method, or the map cannot
+  see the write.
+
+## Next
+
+1. **Give My CPL Stories its row,** signed-in only. It is the one team tab that shows to every visitor. Nothing leaks: `cpl_stories` opens only to
+   the team phrase or a reviewer. The CSM Workspace also has no row, on purpose, because a signed-out teammate asks for access there.
+2. **The sites as a table is not built.** `cobi_orgs.js` holds the list, and nothing waits on it. Build it when a site changes often enough to need
+   it.

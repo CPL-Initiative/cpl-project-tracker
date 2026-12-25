@@ -17309,7 +17309,7 @@
      ],
      "title": "Admin tab / the side menu as data \u2014 lane state",
      "type": null,
-     "updated": "2026-11-12"
+     "updated": "2026-12-25"
     },
     {
      "created": "2026-10-12",
@@ -17448,17 +17448,11 @@
      "status": "internal",
      "tags": [
       "reference",
-      "roadmap-lane",
-      "ctdl",
-      "credential-engine",
-      "wested",
-      "program-requirements",
-      "commons",
-      "partners"
+      "roadmap-lane"
      ],
-     "title": "CTDL and the partner exchange (Credential Engine, WestEd) \u2014 lane state",
+     "title": "CTDL and the partner exchange \u2014 lane state",
      "type": null,
-     "updated": "2026-10-20"
+     "updated": "2026-12-25"
     },
     {
      "created": "2026-09-22",
