@@ -313,7 +313,9 @@ const count = (hay, needle) => hay.split(needle).length - 1;
     await go(x, href);
     const pane = x.d.getElementById("tab-" + (tab === "collect" ? "commons" : tab));
     const back = pane && pane.querySelector(":scope > #cpl-back-needs a");
-    check("(B) ⭐ " + href + " carries Back to Priority List at its top", back && txt(back) === "Back to Priority List" && back.getAttribute("href") === "#commons/jobs"
+    /* College Collections is the Commons, and AI Assist is in its masthead: a list there, or the Collect bar over it, is no view to come back from. */
+    if (tab === "collect" || /^#commons\/lists/.test(href)) { check("(B) ⭐ " + href + " is College Collections itself, so it carries no way back", !back); continue; }
+    check("(B) ⭐ " + href + " carries Back to Priority List at its top", back && txt(back) === "Back to Priority List" && back.getAttribute("href") === "#commons/lists/assist"
       && x.d.querySelectorAll("#cpl-back-needs").length === 1);
     if (href === "#commons/details/decisions") {
       check("(B) the link survives the view drawing its own root", !!x.d.querySelector("#tab-commons > #cpl-back-needs") && !!x.d.getElementById("cmn-rec-h"));
