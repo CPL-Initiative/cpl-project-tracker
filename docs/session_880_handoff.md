@@ -12,7 +12,7 @@ Sky 879 is still working when this is written (18:51Z). It is a saving checkpoin
 the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, the Pipeline tab, a new KB note
 and the whole-harvest measure (no re-mint, no data load, no tab change).
 
-## The live notes (20:24Z, real clock; earlier stamps here ran up to 40 minutes fast; newer than the checkpoint's copy)
+## The live notes (20:29Z, real clock; earlier stamps here ran up to 40 minutes fast; newer than the checkpoint's copy)
 - **Merged:** #5485 (the checkpoint) and #5483 (step 5b, the *confirm* and *doubt* rounds; COBIx *No blockers*). The eleventh compact's line is on #3358.
 - **#5486 merged (19:32Z; COBIx *No blockers*):** the round's form saves the reason a person typed.
 - **[#5488](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5488) OPEN,** ready and subscribed since 19:39Z, head `5ca26889`, `claude/cid-folds-follow-remints`: `python3 kb/_build_cid_pattern_folds.py --refresh` brings the C-ID fold file up to today (Priority List job `foldstale`, 66 to none: 25 renumbered,
@@ -26,6 +26,10 @@ and the whole-harvest measure (no re-mint, no data load, no tab change).
   front page key day-over-day history by the old addresses, so those strings stay as keys and only the landing changes; a test pins them. Branch: `claude/cc-step-7a-…`, off the no-subject round.
 - **#5489: `test` passed, Ready line posted (20:22Z).** Never push to it. The thirteenth compact's line is on #3358, and my question there is corrected (1,320 `subject_discipline_confirm` saves, the last Nov 24; 60 `subject_decision`, the last Nov 27).
 - **7a is finished** at `983b2293` (plan and lane lines in, `check_generated.sh` clean, eight addresses clicked through in a browser). Left: COBIx's answer on #3358, then rebase and open it after the no-subject round merges.
+- **7b is built and pushed** on `claude/cc-step-7b-desk-holds-the-jobs` (`f021a425`, off 7a). Done: the table's two rows, `parked()` in `commons_jobs.js` (the front page reads it too), a hunt's internal name reads as *COBI's hunt* (`plainWork` in `commons_front.js`), the desk's acted-on lines and its
+  two closed sections, the landings `#commons/lists/assist` and `#commons/lists/job/<id or n>`, and a fix for a fault live since step 4b: a renewed sign-in dropped the job in hand (`bootAgain`). `canonical_lists_desk` 104 of 104, `old_addresses_land` 101 of 101. **Left:** rerun `node scripts/cc_link_map.js` (its `list()` now knows
+  the two new addresses; before that it read 3 dead) and `tests/cc_link_map.test.js`; the `a11y.config.js` entries on `commons/jobs/1/view//panel` (about lines 4296 and 4304) and a target for the open desk with both sections open; `every_view_has_an_address`, `commons_front`, `commons_needs_you`, `commons_jobs`, `commons_job_round`; the
+  Priority List build's tests (its parked words changed at the source); a look at 1440 and 390; the plan and lane lines; `check_generated.sh`.
 - **7b's design (build it on `claude/cc-step-7b-desk-holds-the-jobs`, off 7a).** *Addresses:* the table sends `#commons/jobs/<key or n>` to `#commons/lists/job/<key or n>` and `#commons/jobs`, `#commons/needs-you` to `#commons/lists/assist`; `jobAt` and its need for `commons_jobs.js` go. `boot()` in
   `commons_canonical_lists.js` finds the job's list (`jobTable().entry(id).list`), reads an older number against `list_n` once the Priority List is in, and opens the desk for a job it does not know. `address()` returns `commons/lists/assist` only when the desk is open on all lists, on the first list, with no filter. *The desk:*
   `assistItems` keeps every job in order (the prompt and the link map use it) and adds `acts` and `cobi`; `assistDesk` shows what needs a person in the numbered list, then two closed sections, *COBI is working on: N jobs* and *Settled and parked: N groups on N jobs* (words from `commons_front.js` `STATUS_WORDS`, `PARK_UNIT`,
