@@ -64,9 +64,11 @@
     return r.json().then(function (arr) { return Array.isArray(arr) ? arr : (arr ? [arr] : []); }, function () { return []; });
   }
   /* Send each batch in turn; a batch the server refuses (a non-2xx, or 2xx with fewer rows back than sent) is
-     counted, and the batches after it still go, so one bad row never hides the rest. */
-  function sendBatches(batches, send) {
+     counted, and the batches after it still go, so one bad row never hides the rest. With keep (add), a row that did
+     not come back was already there and stays as it was: it is kept, not refused. */
+  function sendBatches(batches, send, keep) {
     var res = { ok: true, saved: 0, refused: 0, rows: [], status: 0 };
+    if (keep) res.kept = 0;
     return batches.reduce(function (p, batch) {
       return p.then(function () {
         return send(batch).then(function (r) {
@@ -75,13 +77,13 @@
           if (!r.ok) { res.refused += batch.length; return; }
           return body(r).then(function (arr) {
             res.saved += arr.length;
-            res.refused += Math.max(0, batch.length - arr.length);
+            res[keep ? "kept" : "refused"] += Math.max(0, batch.length - arr.length);
             res.rows = res.rows.concat(arr);
           });
         }, function () { res.refused += batch.length; });
       });
     }, Promise.resolve()).then(function () {
-      res.ok = res.refused === 0 && res.saved > 0;
+      res.ok = res.refused === 0 && (res.saved > 0 || !!keep);
       if (!res.ok) res.reason = res.lapsed ? "lapsed" : "refused";
       return res;
     });
@@ -101,7 +103,14 @@
      A row with stamp: true also carries reviewed_at, this moment: an upsert keeps a row's FIRST reviewed_at, and the
      nightly exhibit fold re-points a reviewed title only for a newer save (kb/_fold_unclassified.py, its revise lane).
      Stamped and plain rows go in separate batches, because PostgREST refuses a batch whose rows differ in keys. */
-  function put(rows) {
+  function put(rows) { return write(rows, false); }
+
+  /* add(rows): the same rows, saved only where the course and the field hold none (one confirm of many courses). put replaces the
+     row under its key; add never does, whoever saved it. rows in the answer are the ones that landed and kept counts the ones
+     that were already there, so a Take back names only what this press added. */
+  function add(rows) { return write(rows, true); }
+
+  function write(rows, keep) {
     rows = keyed(rows);
     if (!rows.length) return Promise.resolve(refusal("empty"));
     return reviewer().then(function (s) {
@@ -114,9 +123,9 @@
       });
       return sendBatches(chunks(stamped).concat(chunks(plain)), function (batch) {
         return fetch(REST + "/kb_curation?on_conflict=course_id,field&select=" + KB_SELECT, { method: "POST",
-          headers: headers({ "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=representation" }),
+          headers: headers({ "Content-Type": "application/json", Prefer: "resolution=" + (keep ? "ignore" : "merge") + "-duplicates,return=representation" }),
           body: JSON.stringify(batch) });
-      });
+      }, keep);
     });
   }
 
@@ -244,7 +253,7 @@
   }
 
   window.CPL_COMMONS_SAVE = {
-    put: put, take: take, decide: decide, rpc: rpc,
+    put: put, add: add, take: take, decide: decide, rpc: rpc,
     settled: settled, rank: rank, standing: standing,
     adapter: adapter, holdRow: holdRow,
     BATCH: BATCH, SIGN_IN_TEXT: SIGN_IN_TEXT, HOLD_FIELD: "list_hold", DECISION_TABLES: DECISION_TABLES

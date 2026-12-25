@@ -88,6 +88,25 @@ function rows(n) { const out = []; for (let i = 0; i < n; i++) out.push({ course
   r = await m.S.put(rows(1));
   check("(2) a 401 reads as a lapsed session", !r.ok && r.reason === "lapsed");
 
+  // (9) add: a save that only adds (College Collections, step 5: one confirm of many courses)
+  m = mount({});
+  r = await m.S.add(rows(1));
+  check("(9) signed out: add sends nothing and says signed_out", !r.ok && r.reason === "signed_out" && m.calls.length === 0);
+  m = mount({ signedIn: true, answer: function (c) { return { status: 201, rows: c.body.slice(1) }; } });
+  r = await m.S.add(rows(3));
+  check("(9) ⭐ add never replaces: it asks the server to skip a course and field that already hold a row", /resolution=ignore-duplicates/.test(m.calls[0].headers.Prefer) && !/merge/.test(m.calls[0].headers.Prefer) &&
+    /on_conflict=course_id,field/.test(m.calls[0].url));
+  check("(9) ⭐ a row that was already there is kept, not refused, and only the rows that landed are named", r.ok && r.saved === 2 && r.kept === 1 && r.refused === 0 && r.rows.length === 2);
+  m = mount({ signedIn: true, answer: function () { return { status: 201, rows: [] }; } });
+  r = await m.S.add(rows(2));
+  check("(9) every row already there is no failure: nothing landed, both kept", r.ok && r.saved === 0 && r.kept === 2);
+  m = mount({ signedIn: true, answer: function () { return { status: 403, rows: [] }; } });
+  r = await m.S.add(rows(2));
+  check("(9) a refused add is a refusal", !r.ok && r.reason === "refused" && r.refused === 2 && r.kept === 0);
+  m = mount({ signedIn: true });
+  r = await m.S.put(rows(1));
+  check("(9) put still replaces, and counts nothing as kept", /resolution=merge-duplicates/.test(m.calls[0].headers.Prefer) && !("kept" in r));
+
   // (3) batches
   m = mount({ signedIn: true });
   r = await m.S.put(rows(450));
