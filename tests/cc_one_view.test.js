@@ -51,12 +51,13 @@ const esc = (p) => { p.d.activeElement.dispatchEvent(new p.w.KeyboardEvent("keyd
   /* (B) A simulated page has no widths, so this pins what the browser checks measured: the pane is marked while a panel is open, and the
      styles take the panel's width from the lists (.ccol) and from the bar. */
   const css = (q) => q.$$("style").map((e) => e.textContent).join("\n"), pane0 = p.$("#tab-commons");
-  check("(B) ⭐ a course's panel takes its room from the lists", pane0.classList.contains("cho-open") && css(p).indexOf(".cho-open .cmf-page, .cho-open .ccol { margin-right:var(--cho-pw") > 0, pane0.className);
+  check("(B) ⭐ a course's panel takes its room from the lists", pane0.classList.contains("cho-open") && css(p).indexOf(".cho-open .ccol { margin-right:var(--cho-pw") > 0, pane0.className);
 
   /* (C) */
   await esc(p);
   check("(B) and gives it back on Close", !pane0.classList.contains("cho-open"), pane0.className);
   check("(C) Escape closes the course's panel and puts the list's address back", !p.$("#cho-panel:not([hidden]) .cho-box") && /^#commons\/lists\//.test(p.hash()), p.hash());
+  check("(C) ⭐ and the focus goes to the open list, never to nothing", p.d.activeElement === p.$("#commons-root .ccol-tab[aria-current]"), p.d.activeElement.outerHTML.slice(0, 120));
   p.w.close();
   p = await at("#commons/lists/courses", { in: true });
   await p.go("#commons/bar/programs");
@@ -121,13 +122,18 @@ const esc = (p) => { p.d.activeElement.dispatchEvent(new p.w.KeyboardEvent("keyd
   check("(S) ⭐ signing in keeps the credential the address named", box1() === "ASE A5: Brakes" && live(p).length > 0, box1());
   await p.say("cpl-session-changed");
   check("(S) and so does a renewed sign-in", box1() === "ASE A5: Brakes" && p.hash() === "#commons/lists/credentials/ASE%20A5%3A%20Brakes", box1() + " " + p.hash());
-  /* The page reports an address it wrote itself (a row opened by a link inside it) in its encoded form; the next renewal must read it as words. */
-  const L = p.w.CPL_CANONICAL_LISTS, boot = L.boot, got = {};
-  L.boot = function (root, tab, opts) { got.tab = tab; got.noted = opts.noted; return boot.apply(this, arguments); };
+  /* A renewal is the lists' own to redraw: the tab starts nothing a second time and never blanks the page (COBIx, #5496). */
+  const L = p.w.CPL_CANONICAL_LISTS, boot = L.boot, got = { n: 0 }; let blank = 0;
+  L.boot = function (root, tab, opts) { got.n += 1; got.tab = tab; got.noted = opts.noted; return boot.apply(this, arguments); };
+  const eye = new p.w.MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((x) => { if (x.nodeType === 3) blank += 1; })));
+  eye.observe(p.$("#commons-root"), { childList: true });
+  await p.say("cpl-session-changed"); eye.disconnect();
+  check("(S) ⭐ a renewed sign-in redraws the lists once, with no blank page between", got.n === 0 && blank === 0, got.n + " starts, " + blank + " blanks");
+  /* The page reports an address it wrote itself (a row opened by a link inside it) in its encoded form; the next visit must read it as words. */
+  await p.go("#dashboard"); await p.go("#commons/lists/credentials");
   const own = "#commons/lists/credentials/ASE%20A6%3A%20Electrical%2FElectronic";
-  await p.say("cpl-session-changed"); p.w.history.replaceState(null, "", own); got.noted(own); await p.say("cpl-session-changed");
-  L.boot = boot;
-  check("(S) ⭐ and an address the page wrote itself comes back as its words", got.tab === "credentials/ASE A6: Electrical/Electronic", got.tab);
+  got.noted(own); await p.go("#commons/details/decisions"); await p.go("#commons/bar/colleges"); L.boot = boot;   /* the record takes the lists' place, so they start again */
+  check("(S) ⭐ and an address the page wrote itself comes back as its words, beneath the bar", got.tab === "credentials/ASE A6: Electrical/Electronic", got.tab);
   const S = { who: null };
   p.w.CPL_SESSION = Object.assign(p.w.CPL_SESSION || {}, { get: () => S.who, isFresh: () => true, authHeaders: (x) => x || {}, ensureFresh: () => Promise.resolve(null) });
   await p.go("#commons/bar/colleges");

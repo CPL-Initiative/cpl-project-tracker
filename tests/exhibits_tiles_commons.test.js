@@ -42,8 +42,7 @@ check("the run log is the one the row names (row.status_file), as commons.js rea
   /row\.status_file/.test(src) && /r\.status_file/.test(commonsSrc));
 check("no figure of the row is copied into the code", !/\b(2,?402|5,?492|2,?673|2,?188|2,?961)\b/.test(src)
   && !/"351|"621|"16 in force/.test(src));
-check("the stale thresholds match commons.js", /MACHINE_SLACK = 1\.5/.test(src) && /MACHINE_SLACK = 1\.5/.test(commonsSrc)
-  && /SESSION_STALE_HOURS = 7 \* 24/.test(src) && /SESSION_STALE_HOURS = 7 \* 24/.test(commonsSrc));
+check("the stale thresholds are named once", /MACHINE_SLACK = 1\.5/.test(src) && /SESSION_STALE_HOURS = 7 \* 24/.test(src));
 check("a wide tile spans its row; the kept group wraps with no fixed width",
   /\.exh-tile\.exh-wide \{ grid-column:1 \/ -1; \}/.test(cssBlock)
   && /\.exh-kept \{ grid-template-columns:repeat\(auto-fit, minmax\(min\(100%, 260px\), 1fr\)\); align-items:start; \}/.test(cssBlock));

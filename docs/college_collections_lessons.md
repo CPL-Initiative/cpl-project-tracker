@@ -46,9 +46,16 @@ One view for the Commons, built in small steps from Sam's approved mock (2026-12
 - **Reread each page's words against Sam's rulings before it opens.** The new job's name said *settled*, a word he replaced with *curated* on Dec 18.
 
 ## Step 8 (S879, 2026-12-25 to 26)
-- **A file a page loads must be published.** `index.html` loaded `commons_addresses.js` while `.github/pages_allowlist.txt` withheld it, so 14 of 20 old addresses missed their new home on the live site and every local test passed (#5498). After a deploy, open the thing itself on the live site.
+- **A file a page loads must be published.** `index.html` loaded `commons_addresses.js` while `.github/pages_allowlist.txt` withheld it, so 14 of 20 old addresses missed their new home on the live site and every local test passed (#5498). `tests/pages_allowlist.test.js` part E now fails when a published page loads a file the list withholds. After a deploy, open the thing itself on the live site.
 - **Before a page goes, list what only it drew.** The box that takes a term report stood on one card of the old page, so it vanished at the switch (#5501). Seven collection figures went with the same cards.
 - **Walk every link, not the first card's.** The nightly walk pressed 4 of AI Assist's 37 links. Pressing all of them found one that left the focus behind the bar it opened (#5500).
 - **A press must show where it went.** A key number opened the right list far below the first screen, so the press looked dead.
 - **Break what stays, too.** After a removal shortened 21 tests, 14 single breaks in the code that stays turned 11 tests red and showed 3 missing checks.
 - **A clock time carries a day.** 07:03Z on December 18 is 11:03 PM on December 17 in Pacific time, so the day moves with the time (#5505).
+- **Switch first, remove second.** The address moved to the one view in one pull request (#5496) and the old page's code went in the next. Each could be checked, and undone, on its own.
+- **Prove a removal by what it leaves.** Three comparisons held it: the Priority List file built before and after, the Collect bar pixel by pixel in six tabs, three widths and two themes, and which functions the tests
+  reached before and after. The second caught a real loss, the *Catalogs* tab's headline, which read a card that had gone.
+- **A signed-out visitor is a second page.** `#commons` was open to anyone; the lists were not. The switch first showed a stranger only a lock.
+- **Model code that waits on a drawing cannot be built without one.** The Priority List build had to draw a page to read its numbers. `load()` now finishes the model alone, and tests use it too.
+- **A test that searches for what must not be there passes when nothing is there.** Many of the old page's checks still passed on an empty page. Each was pointed at what draws the thing now, or dropped.
+- **Name each view in a comparison, and check that it opened.** The first picture comparison asked for a tab by a name the bar does not have, got the first tab, and said nothing.

@@ -3037,8 +3037,17 @@
         if (b) { if (val != null && "value" in b) b.value = val; if (b.focus) b.focus(); }
       });
   }
+  /* The held codes and the statewide codes mark each one a ruling names (rulingMark in commons_front.js), so the filed
+     rulings, and whether each is applied yet, are read before either list draws. A read that fails draws no mark, and one
+     that has not answered in 3 seconds holds up no list. */
+  function ruledRead() {
+    var R = window.CPL_COMMONS_RULINGS;
+    if (!R || !R.load) return Promise.resolve(null);
+    return Promise.race([R.load().then(function () { return R.RULED.live; }).then(null, function () { return null; }), new Promise(function (ok) { setTimeout(ok, 3000); })]);
+  }
   function withHeld(view) {
-    return Promise.all([withStatewide(view), withLists(view)]);
+    var v0 = String(view || "").split("/")[0], lists = function () { return Promise.all([withStatewide(view), withLists(view)]); };
+    return v0 === HELD || v0 === SW ? ruledRead().then(lists) : lists();
   }
   function withLists(view) {
     var v0 = String(view || "").split("/")[0];
@@ -3326,8 +3335,7 @@
     return cache.then(function (M) {
       var F = figures(M);
       F.liveError = SAVE_ERR || "";   /* a failed saves read: the front's Subjects card says it shows the nightly build */
-      var R = window.CPL_COMMONS_RULINGS, ruled = R && R.load ? R.load().then(null, function () { return null; }) : Promise.resolve(null);
-      var held = Promise.all([loadHeld(), ruled]).then(function (x) { return x[0]; }).then(function (H) { var N = heldNow(H, M); F.held = N.held; F.heldCodes = N.codes; F.released = N.released; F.heldDecidable = N.decidable; F.heldDecidableCodes = N.decidableCodes; F.heldShell = N.shell; F.heldRuledCodes = N.ruledCodes; F.heldRuledEntries = N.ruledEntries; },
+      var held = Promise.all([loadHeld(), ruledRead()]).then(function (x) { return x[0]; }).then(function (H) { var N = heldNow(H, M); F.held = N.held; F.heldCodes = N.codes; F.released = N.released; F.heldDecidable = N.decidable; F.heldDecidableCodes = N.decidableCodes; F.heldShell = N.shell; F.heldRuledCodes = N.ruledCodes; F.heldRuledEntries = N.ruledEntries; },
         function (e) { F.held = null; F.liveError = F.liveError || String(e && e.message || e || "the held list could not be read"); });
       /* The statewide list is the larger read (every code at every college), so only a caller that shows its levels asks. */
       var sw = !opts.statewide ? null : (VIEW.W ? Promise.resolve(VIEW.W) : loadStatewide().then(function (W) { VIEW.W = W; return W; }))

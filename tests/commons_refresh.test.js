@@ -1,5 +1,5 @@
-// The CPL Commons Refresh button (commons_refresh.js, drawn by commons_front.js; COBIx's seven-PR note, item 2,
-// 2026-12-06).
+// The CPL Commons Refresh button (commons_refresh.js, drawn in College Collections' masthead by
+// commons_canonical_lists.js; COBIx's seven-PR note, item 2, 2026-12-06).
 //
 // WHAT THIS GUARDS (each a way the button could mislead the person pressing it, or reach past its brief):
 //   (1) ⭐ signed out, the button runs the live overlays, says to sign in as a reviewer, and sends NO request to the
@@ -13,12 +13,15 @@
 //       written_at, priority_items.json generated_at), in Pacific time;
 //   (6) after the run completes, the public files are read past every cache (?v= and no-store), then each plain URL is
 //       read with cache "reload", and only then does the page draw again; a failed run says so;
-//   (7) the front page draws the button as an underlined word (a <button>, cmn-word, 44px) beside Expand all, with a
-//       polite status line, and a click there runs the page's own live reads before anything else.
+//   (7) College Collections draws the button as a word in its masthead, with a polite status line. A press reads the
+//       Priority List and the open list again where they stand; every other list reads again when it is next opened. A
+//       finished rebuild moves the figures and the Collect bar and leaves the open list alone, so what a person is
+//       typing stays; every read after it goes past the caches.
 //
 // Run from repo root: `npm test` (or `node tests/commons_refresh.test.js`).
-const fs = require("fs");
+const fs = require("fs"), path = require("path");
 const { JSDOM } = require("jsdom");
+const CC = require("../scripts/cc_link_map.js"), ROOT = path.resolve(__dirname, "..");
 
 const results = [];
 function check(name, cond) { results.push([name, !!cond]); }
@@ -37,7 +40,7 @@ function jsonRes(status, body) {
 function harness(opts) {
   opts = opts || {};
   const dom = new JSDOM("<!doctype html><html><body></body></html>", { url: "https://example.org/index.html", runScripts: "dangerously" });
-  const w = dom.window; w.CPL_COMMONS_FRONT_PAGE = true;
+  const w = dom.window;
   if (opts.session) {
     w.CPL_SESSION = { get: () => opts.session, isFresh: () => opts.fresh !== false, ensureFresh: () => Promise.resolve(opts.session) };
   }
@@ -74,6 +77,34 @@ function harness(opts) {
     say: (s) => { log.push({ url: "say", text: s }); }
   };
   return { w, R, S, ctx, log };
+}
+// College Collections on the real page, over the committed files, with a fake proxy; a wait of a second or more takes none.
+// `during` runs while the rebuild runs; the files published after it carry the stamp NEXT.
+const FILE = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8"));
+const COMMITTED = Object.keys(STAMP_FILES).map((f) => FILE(f)[STAMP_FILES[f]]).sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+const NEXT = new Date(Date.parse(COMMITTED) + 3600000).toISOString();
+async function masthead(hash, o) {
+  const P = CC.page(ROOT, "all"), w = P.w, file = w.fetch, later = w.setTimeout, log = [], X = { asked: 0, published: false };
+  w.setTimeout = (fn, ms) => later.call(w, fn, ms >= 1000 ? 0 : ms);
+  if (!o.phrase) w.localStorage.removeItem("cpl_team_pass");
+  if (o.session) w.CPL_SESSION = { get: () => o.session, isFresh: () => true, ensureFresh: () => Promise.resolve(o.session), authHeaders: (h) => Object.assign({}, h) };
+  w.fetch = function (url, init) {
+    url = String(url); log.push({ url, init: init || {} });
+    if (url === PROXY + "/trigger") return jsonRes(200, { success: true, workflow: "commons-data-main.yml", since: NEXT });
+    if (url.indexOf(PROXY) === 0) {
+      X.asked += 1;
+      if (X.asked < 2) return jsonRes(200, { active: null, latest: null });
+      return Promise.resolve(o.during()).then(() => { X.published = true; return jsonRes(200, DONE(NEXT)); });
+    }
+    if (X.published && url.indexOf("kb/status/priority_items.json") === 0) return jsonRes(200, Object.assign(FILE("kb/status/priority_items.json"), { generated_at: NEXT }));
+    return file.apply(w, arguments);
+  };
+  CC.go(P, hash); await CC.settle(120);
+  const $ = (q) => P.d.querySelector(q);
+  return { w, d: P.d, $, log, line: () => txt($("#ccol-stamp")), box: () => $("#commons-root input[type=search]"),
+    press: async (q) => { $(q).focus(); $(q).click(); await CC.settle(120); },
+    type: async (t) => { const b = $("#commons-root input[type=search]"); b.value = t; b.dispatchEvent(new w.Event("input", { bubbles: true })); await CC.settle(40); },
+    since: async (go) => { const n = log.length; await go(); return log.slice(n).map((c) => c.url); } };
 }
 const proxyCalls = (log) => log.filter((c) => c.url.indexOf(PROXY) === 0);
 const said = (log) => log.filter((c) => c.url === "say").map((c) => c.text).join(" | ");
@@ -193,43 +224,53 @@ const DONE = (created) => ({ active: null, latest: { id: 9, status: "completed",
     check("a failed run says so, reads no busted files and draws nothing again", out === "failed" && /without success \(failure\)/.test(h.R.STATE.note) && !h.log.some((c) => /\?v=/.test(c.url)) && !h.log.some((c) => c.url === "redraw"));
   }
 
-  // (7) on the front page
+  // (7) in College Collections' masthead, signed out
   {
-    const PROGRESS = fs.readFileSync("commons_progress.js", "utf8"), COMMONS = fs.readFileSync("commons.js", "utf8"),
-      SRC = fs.readFileSync("commons_jobs.js", "utf8") + "\n" + fs.readFileSync("commons_front.js", "utf8"), PRG = fs.readFileSync("commons_program_records.js", "utf8");
-    const FILES = {
-      "kb/status/commons.json": JSON.parse(fs.readFileSync("kb/status/commons.json", "utf8")),
-      "kb/status/program-requirements.json": JSON.parse(fs.readFileSync("kb/status/program-requirements.json", "utf8")),
-      "kb/status/commons_data.json": JSON.parse(fs.readFileSync("kb/status/commons_data.json", "utf8")),
-      "kb/reference/industry_credential_skills.json": JSON.parse(fs.readFileSync("kb/reference/industry_credential_skills.json", "utf8"))
-    };
-    const dom = new JSDOM('<!doctype html><html><head></head><body><div id="tab-commons"><div id="commons-root">Loading</div></div></body></html>',
-      { url: "https://example.org/index.html#commons", runScripts: "dangerously" });
-    const w = dom.window, log = []; w.CPL_COMMONS_FRONT_PAGE = true;
-    const o = {};
-    Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in o ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: (k) => { delete o[k]; } }, configurable: true });
-    w.Element.prototype.scrollIntoView = function () {};
-    w.fetch = function (url, init) {
-      url = String(url); log.push({ url, init: init || {} });
-      const hit = FILES[url.split("?")[0]];
-      if (!hit) return Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
-      return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(hit))) });
-    };
-    [PROGRESS, PRG, REFRESH, SRC, COMMONS].forEach((s) => { const t = w.document.createElement("script"); t.textContent = s; w.document.body.appendChild(t); });
-    await w.CPL_COMMONS.boot();
-    for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 0));
-    const d = w.document, b = d.getElementById("cmf-refresh"), all = d.getElementById("cmf-all");
-    check("⭐ the header draws Refresh as a <button> underlined word beside Expand all", b && b.tagName === "BUTTON" && b.classList.contains("cmn-word") && txt(b) === "Refresh" && b.parentNode === all.parentNode
-      && (b.compareDocumentPosition(all) & w.Node.DOCUMENT_POSITION_FOLLOWING));
-    check("the button is a 44px target and its line is a polite status", /\.cmf button\.cmf-refresh \{[^}]*min-height:44px; min-width:44px/.test(SRC) && d.getElementById("cmf-refresh-line").getAttribute("aria-live") === "polite");
+    const p = await masthead("#commons", {}), b = p.$("#ccol-refresh"), line = p.$("#ccol-stamp"), css = Array.from(p.d.querySelectorAll("style")).map((e) => e.textContent).join("\n");
+    check("⭐ the masthead draws Refresh as a word that is a button, between Arrange lists and AI Assist", b && b.tagName === "BUTTON" && b.classList.contains("ccol-word") && txt(b) === "Refresh"
+      && b.previousElementSibling === p.$("#ccol-arrange") && b.nextElementSibling === p.$("#ccol-ai-open"));
+    check("the word is a 24px target, and the polite status line describes it", /\.ccol-word\{[^}]*min-height:24px/.test(css) && line.getAttribute("role") === "status" && line.getAttribute("aria-live") === "polite" && b.getAttribute("aria-describedby") === line.id);
     check("no glyph on the control", /^[A-Za-z ]+$/.test(txt(b)));
-    check("the stamp line reads last rebuilt from the committed commons.json and commons_data.json", /^Last rebuilt [A-Z][a-z]{2} \d{1,2}, \d{1,2}:\d{2} [AP]M PT\.$/.test(txt(d.querySelector("[data-refresh-stamp]"))));
-    log.length = 0;
-    b.click();
-    for (let i = 0; i < 60; i++) await new Promise((r) => setTimeout(r, 0));
-    check("⭐ a click on the page runs its own live reads (the rulings file and the held titles' review file are read again)", log.some((c) => /^kb\/exhibits_review\.json/.test(c.url)) && log.some((c) => /^kb\/[^?]*rulings[^?]*\.json/.test(c.url) || /ruled/i.test(c.url)));
-    check("⭐ signed out on the page: nothing goes to the proxy, and the line says to sign in as a reviewer", !log.some((c) => c.url.indexOf(PROXY) === 0) && /Sign in as a reviewer to rebuild the committed figures/.test(txt(d.getElementById("cmf-refresh-line"))));
-    check("the cards are still drawn after the redraw", d.querySelectorAll(".cmf-card").length === 10 && !b.disabled);
+    check("the line reads last rebuilt from the newest of the committed files", p.line() === "Last rebuilt " + p.w.CPL_COMMONS_REFRESH.pt(COMMITTED) + ".");
+    const read = await p.since(() => p.press("#ccol-refresh"));
+    check("⭐ signed out, a press reads the Priority List again, sends nothing to the proxy, and says to sign in as a reviewer", read.some((u) => /^kb\/status\/priority_items\.json/.test(u))
+      && !proxyCalls(p.log).length && /Live figures read again at .* PT\. Sign in as a reviewer to rebuild the committed figures\.$/.test(p.line()));
+    check("the lists are still drawn after a press, and the button is free again", p.d.querySelectorAll("#commons-root .ccol-tab").length >= 14 && p.$("#ccol-refresh") === b && !b.disabled);
+    check("the keyboard waits on the line, since the button is off while it works", p.d.activeElement === p.$("#ccol-stamp"));
+    const get = p.w.fetch;
+    p.w.fetch = function (u) { if (/priority_items/.test(String(u))) p.$("#ccol-arrange").focus(); return get.apply(p.w, arguments); };   // while it reads
+    await p.press("#ccol-refresh");
+    check("⭐ a person who moved on while it read keeps the focus", p.d.activeElement === p.$("#ccol-arrange") && !b.disabled);
+    p.w.close();
+  }
+  // signed in with the team phrase alone: the lists read, and a rebuild still asks for a reviewer
+  {
+    const p = await masthead("#commons/lists/exhibits", { phrase: true }), SKILLS = /^library\/adopt\/credential_skills\.json/, TITLES = /^kb\/unified_titles\.json/;
+    await p.press("#ccol-tab-skills"); await p.press("#ccol-tab-exhibits");
+    const kept = await p.since(() => p.press("#ccol-tab-skills"));
+    await p.press("#ccol-tab-exhibits"); await p.type("nurs");
+    const read = await p.since(() => p.press("#ccol-refresh"));
+    check("⭐ a press reads the open list again where it stands: the words in its box stay", read.some((u) => TITLES.test(u)) && !read.some((u) => SKILLS.test(u)) && p.$("#ccol-tab-exhibits").hasAttribute("aria-current") && p.box().value === "nurs");
+    const next = await p.since(() => p.press("#ccol-tab-skills"));
+    check("every other list reads again when it is next opened, and only after a press", !kept.some((u) => SKILLS.test(u)) && next.some((u) => SKILLS.test(u)));
+    p.w.close();
+  }
+  // a reviewer: the rebuild runs, and a person types in the open list meanwhile
+  {
+    let p, box, bar;
+    p = await masthead("#commons/lists/exhibits", { phrase: true, session: SESSION, during: async () => { await p.type("nurs"); box = p.box(); bar = p.$("#cmf-cview"); } });
+    CC.go(p, "#commons/bar/colleges"); await CC.settle(120);
+    const read = await p.since(() => p.press("#ccol-refresh"));
+    check("⭐ a finished rebuild says so and moves the stamp", p.line() === "Last rebuilt " + p.w.CPL_COMMONS_REFRESH.pt(NEXT) + ". Rebuilt. The committed figures were read again.");
+    check("⭐ it leaves the open list alone: what a person was typing stays in the same box", !!box && p.box() === box && box.value === "nurs");
+    check("⭐ the Priority List's figures are read past the caches", read.some((u) => /^kb\/status\/priority_items\.json\?r=\d+$/.test(u)));
+    check("the Collect bar over the lists draws again from fresh files", !!bar && !!p.$("#cmf-cview") && p.$("#cmf-cview") !== bar);
+    const other = await p.since(() => p.press("#ccol-tab-skills")), again = await p.since(() => p.press("#ccol-tab-exhibits"));
+    check("⭐ every list opened after it, the one that was open too, is read past the caches", other.some((u) => /^library\/adopt\/credential_skills\.json\?r=\d+$/.test(u)) && again.some((u) => /^kb\/unified_titles\.json\?r=\d+$/.test(u)));
+    p.w.CPL_COMMONS_ASE = { FILES: { related: "kb/exhibits_related.json?v=2" }, titles: () => [] };   // an address that already has a "?"
+    const third = await p.since(() => p.press("#ccol-tab-credentials"));
+    check("⭐ an address that already has a ? takes the stamp after an &", third.some((u) => /^kb\/exhibits_related\.json\?v=2&r=\d+$/.test(u)));
+    p.w.close();
   }
 
   let failed = 0;

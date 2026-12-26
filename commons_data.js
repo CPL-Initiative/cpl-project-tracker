@@ -143,8 +143,8 @@
     maps_published: { word: "Program maps: published, not yet committed", test: function (c, M) { return mapState(M || VIEW.M, c) === "held" && !(((c.collection || {}).maps || {}).held > 0); } },
     maps_none: { word: "Program maps: none found when looked for", test: function (c, M) { return mapState(M || VIEW.M, c) === "none"; } },
     maps_unknown: { word: "Program maps: not looked for yet", test: function (c, M) { return mapState(M || VIEW.M, c) === "unknown"; } },
-    /* The CPL Commons front page's College Data Collection card (Sam, 2026-11-21, item 8): each count opens this list
-       filtered to the colleges it counts, through these words. One predicate a word, so the card and the list agree. */
+    /* The Collect bar's counts (Sam, 2026-11-21, item 8): each count opens this list filtered to the colleges it counts,
+       through these words. One predicate a word, so the count and the list agree. */
     catalogs_done: { word: "Catalogs: every program active in COCI collected", test: function (c, M) { return catalogState(M || VIEW.M, c) === "done"; } },
     catalogs_progress: { word: "Catalogs: programs still to pass", test: function (c, M) { return catalogState(M || VIEW.M, c) === "progress"; } },
     catalogs_stuck: { word: "Catalogs: waiting on a person or a fix", test: function (c, M) { return catalogState(M || VIEW.M, c) === "stuck"; } },
@@ -317,7 +317,7 @@
         : { v: "TBA", l: "Collection freshness", d: "The file gives no freshness thresholds (rule.age_days), so no capture's age is read.", tba: true },
       ny && n("reread") ? { f: "reread", v: fmt(n("reread")), l: "Needs a " + yearWords(ny) + " re-read", d: "Collected, but the committed capture read an earlier catalog year." } : null,
       slosTile(M),
-      { f: "slo", v: fmt(n("slo")), l: "Student learning outcome (SLO) read waiting", d: "Colleges with no SLOs or objectives loaded on their programs active in COCI whose SLO read has a queue verdict: the pages print none, the read is paused, or it waits on a reader." },
+      { f: "slo", v: fmt(n("slo")), l: "Student learning outcome (SLO) read waiting", d: "Colleges with no SLOs or objectives loaded on their programs active in COCI, because their pages print none, the read is paused, or it waits on a reader." },
       /* #4478 (Sam, 2026-12-09): plain words, the share of every college, and the day of the last check. */
       (function () { var last = M.colleges.reduce(function (m, c) { var t = c.scout && c.scout.checked_at; return t && t > m ? t : m; }, "");
         return { f: "scouted", v: fmt(n("scouted")) + " of " + fmt(M.colleges.length), l: "Catalog websites pre-checked",
@@ -352,7 +352,7 @@
     return { v: fmt(S0.gap), l: "Programs still to pass", open: open,
       d: "Of the " + fmt(S0.programs) + " programs listed in the committed captures, those that do not yet pass the machine checks." };
   }
-  /* The program-records figure the CPL Commons front page shows (#3566: "#collect shows the same program-records date
+  /* The program-records figure the Collect bar and the Priority List show (#3566: "#collect shows the same program-records date
      and count as Commons"): the headline's count, computed once in commons_program_records.js from the file the ETA
      clock reads. null when either is not loaded, and the tile then reads the live table as before. */
   function programRecords() {
@@ -455,7 +455,7 @@
   /* commons_eta_clock.js (#3360) adds the ETA clock at #collect/eta; while it is a preview it lists the view in
      "unlisted", so the address opens it and the menu does not show it. */
   /* commons_program_records.js first: the ETA clock and the Active programs tile read the program-records figure it
-     computes, the same one the CPL Commons front page shows (#3566). It registers no view. */
+     computes, the same one the Collect bar and the Priority List show (#3566). It registers no view. */
   var EXT_FILES = [["commons_program_records.js", "CPL_PROGRAM_RECORDS"], ["commons_data_sharing.js", "CPL_CDC_SHARING"], ["commons_data_integrations.js", "CPL_CDC_INTEGRATIONS"], ["commons_eta_clock.js", "CPL_COMMONS_ETA"], ["commons_hunts.js", "CPL_COLLECT_HUNTS"]];
   function exts() { return Array.isArray(window.CPL_CDC_EXT) ? window.CPL_CDC_EXT.filter(Boolean) : []; }
   /* What a module may call: go to a view, and open a pane of its own in the side panel (the ETA clock's card, #3360). */
@@ -1635,7 +1635,7 @@
   }
   /* Item 11 (Sam, 2026-11-21: "make sure everything on cdc is wired correctly to update as needed"): the live
      hand-over counts (commons_handover.js summary(), counts only) take a still-taught course a person handed over off
-     the to-do at once, as the front page does; one our reader could not read, or that met a bot check, still waits. */
+     the to-do at once; one our reader could not read, or that met a bot check, still waits. */
   function liveDone() {
     var H = window.CPL_HANDOVER, rows = H && H._state && H._state.summary && H._state.summary.rows, out = {};
     (rows || []).forEach(function (r) {

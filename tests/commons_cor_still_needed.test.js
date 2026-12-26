@@ -95,15 +95,11 @@ check("⭐ the Nov 20 hand-hunt is a closed note, collapsed, that says why and s
 const slos = page(REAL, "slos"), hunt = slos.querySelector('details[data-closed-note="outline-hunt"]');
 check("the November 23 hand-hunt list on the SLO view is closed too, and still reachable", hunt && !hunt.open && hunt.querySelector("#cdd-hunt"), "");
 
-/* The Connect card's eLumen line: the registry record's words, COBI never Sky. */
+/* The eLumen ruling: the registry record's words, COBI never Sky. */
 const eg = INTEG.integrations.filter((x) => x.id === "elumen_guest_signin")[0], ew = REAL.cor_needed.elumen_guest;
 check("⭐ the committed ruling says COBI may use eLumen's guest sign-in as the CPL curator's delegate, and no other bot may", ew && ROUTES.elumen_guest
   && ew.page === "COBI may use eLumen's guest sign-in as the CPL curator's delegate; no other bot may." && ew.page === ROUTES.elumen_guest.page && ew.source && ew.on, ew ? ew.page : "none");
 check("the integrations registry holds the sign-in as live, by role only, and never says Sky", eg && eg.status === "live" && !/\bSky\b|\bSam\b/.test(JSON.stringify(eg)), eg ? eg.page : "none");
-const FRONT = fs.readFileSync("commons_front.js", "utf8");
-check("the Connect card reads that line from the committed file, not from its own words", /cor_needed\.elumen_guest/.test(FRONT) && /M\.elumenGuest\.page/.test(FRONT)
-  && !/we don’t use it|We do not use eLumen guest sign-in|as Sam’s delegate|as Sam's delegate/.test(FRONT), "");
-check("the front page's links say COR still needed, never Outlines blocked", !/"Outlines blocked"/.test(FRONT) && /"COR still needed", "#collect\/outlines-blocked"/.test(FRONT), "");
 const CLOCK = fs.readFileSync("commons_eta_clock.js", "utf8");
 check("the clock's Nov 15 constant is gone; it computes the blocked courses from the COR groups", !/6,266|10 colleges, covering/.test(CLOCK) && /function outlineBlock\(M\)/.test(CLOCK), "");
 

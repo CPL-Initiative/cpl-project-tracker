@@ -24,7 +24,7 @@
 // is not available yet; it never posts to the old worker, which would ignore the body and start the full dashboard.
 // A dispatch answer that does not name commons-data-main.yml is never shown as a rebuild.
 //
-// commons_front.js draws the button in the page header and hands in the overlays and the redraw; this file holds the
+// commons_canonical_lists.js draws the button and hands in the redraw; this file holds the
 // click. What a click learns lasts the visit (STATE), never stored.
 (function () {
   var root = (typeof window !== "undefined") ? window : globalThis;

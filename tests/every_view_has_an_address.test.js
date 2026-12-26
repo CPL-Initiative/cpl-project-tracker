@@ -118,19 +118,13 @@ const READS_OWN_ROUTE = { "exhibits": 1, "program-requirements": 1, "credential-
   check("(E) collect/slos and every pane of the side panel carry their address",
     /slos: "Colleges with collected SLOs"/.test(DATAJS) && /function paneRoute\(p\)/.test(DATAJS) && /if \(own\(PANES, w\)\) \{ out\.pane =/.test(DATAJS));
   check("(E) collect carries its catalog platform in the address", /"\/platform\/" \+ platform/.test(DATAJS) && /p\[i\] === "platform"/.test(DATAJS));
-  // Hand it over in place (2026-11-20, commons_handover.js): a course's panel on the front page opens from
-  // #commons/course/<control number>, and a college's hand-over pane from #collect/.../college/<slug>/handover. The
-  // round trips are in tests/commons_handover.test.js (2, 10, 11).
+  // Hand it over in place (2026-11-20, commons_handover.js): a course's panel opens over the lists from #commons/course/<control number>,
+  // the Collect detail view (Sam, 2026-12-03, 6:58 AM PT) from #commons/bar/<tab>[/college/<slug>], and a college's hand-over pane inside it.
+  // The round trips are in tests/cc_one_view.test.js and tests/commons_handover.test.js.
   check("(E) ⭐ commons/course/<control number> opens from its arrival and reports its address",
-    /a\[0\] === "course"/.test(COMMONS) && /FRONT\.course \? "commons\/course\/" \+ FRONT\.course/.test(COMMONS));
-  // The fold in place (S729, the anchor page step 3): #commons/card/<key> opens the front page folded to that card.
-  // The round trip is in tests/commons_cards_checks.test.js (7).
-  check("(E) ⭐ commons/card/<key> opens from its arrival and reports its address",
-    /a\[0\] === "card"/.test(COMMONS) && /if \(FRONT\.on && FRONT\.card && !FRONT\.course\) return "commons\/card\/" \+ FRONT\.card;/.test(COMMONS));
-  // The Collect detail view (Sam, 2026-12-03, 6:58 AM PT): #commons/bar/<tab>[/college/<slug>] opens the front page with
-  // the view open at that tab in a bottom bar. The round trips are in tests/commons_collect_view.test.js (V3, V5, V7).
+    /a\[0\] === "course" \? String\(a\[1\]/.test(COMMONS) && /return OVER\.course \? "commons\/course\/" \+ OVER\.course : OVER\.bar;/.test(COMMONS));
   check("(E) ⭐ commons/bar/<tab> opens from its arrival and reports its address",
-    /a\[0\] === "bar"/.test(COMMONS) && /if \(FRONT\.on && FRONT\.bar && !FRONT\.course\) return FRONT\.bar;/.test(COMMONS));
+    /a\[0\] === "bar" \? "commons\/bar\/"/.test(COMMONS) && /if \(LISTS\.on\) return overAddress\(\) \|\| listsAddress\(\);/.test(COMMONS));
   // The Subjects list (S694): #commons/subjects, #commons/subjects/<college slug> and #commons/subjects/disagree.
   // The round trips are in tests/commons_subjects.test.js (4, 5).
   const SUBJJS = fs.readFileSync("commons_subjects.js", "utf8");

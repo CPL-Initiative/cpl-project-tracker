@@ -12,7 +12,7 @@
 //   (3) a keep also drops n and reads "kept <mid> (why it stays)";
 //   (4) a ruling on an M-ID no longer emptied is an act and moves no figure;
 //   (5) every emptied M-ID ruled: the job stays at n 0 with the acts until the fold file is rebuilt;
-//   (6) ⭐ a live kb_curation row with a later reviewed_at wins over the file for that M-ID, and an earlier one does not;
+//   (6) ⭐ a live row with a later date wins over the file for that M-ID, and an earlier one does not;
 //   (7) an unsure or a skip is not a ruling and drops nothing;
 //   (8) the fold file's inventory is untouched: foldsOf's emptied list keeps all 85.
 // Run from repo root: node tests/foldretire_rulings.test.js
@@ -40,7 +40,7 @@ const START = (ruled) => "\nStart with: " + EMPTIED.filter((x) => ruled.indexOf(
   check("(1) ⭐ an empty rulings file leaves n at 85 and sam_acted empty", it1 && it1.n === EMPTIED.length && EMPTIED.length === 85 && it1.sam_acted.length === 0
     && it1.metric === "85 M-IDs with no member left, to retire", it1 && [it1.n, it1.metric, it1.sam_acted.length]);
   check("(1) the prompt stays in the unruled template and names the rulings file", it1 && it1.prompt.indexOf(START([])) >= 0
-    && /kb\/reference\/foldretire_rulings\.json, less each M-ID a person ruled on since \(read live\)\./.test(it1.prompt) && !/Acted on this/.test(it1.prompt), it1 && it1.prompt);
+    && /less each M-ID ruled in kb\/reference\/foldretire_rulings\.json; a ruling saved since is not in this count\./.test(it1.prompt) && !/Acted on this/.test(it1.prompt), it1 && it1.prompt);
   check("(1) live_overlay names the overlay; needsSam unchanged", it1 && it1.live_overlay === B.LIVE_OVERLAY.foldretire && /cid_pattern_fold_retire/.test(it1.live_overlay) && it1.needs_sam.ruling === true);
 
   /* ── (2) one retire, through the committed-file path the builder reads ── */
@@ -73,19 +73,10 @@ const START = (ruled) => "\nStart with: " + EMPTIED.filter((x) => ruled.indexOf(
   check("(5) every emptied M-ID ruled: the job stays at n 0 with the acts", all && all.n === 0 && /^0 M-IDs with no member left, to retire; acted on 85 more: /.test(all.metric)
     && F.jobActs({ key: "foldretire" }).length === 85 && /^No M-ID left to rule on/.test(all.first), all && [all.n, all.first]);
 
-  /* (6) the live read: a later save wins, an earlier one does not */
-  const file = use([row("AGAS M1090", "retire", AT), row("AGPS M1029", "retire", AT)]);
-  page.w.fetch = function (url) {
-    url = String(url);
-    if (!/kb_curation\?.*field=eq\.cid_pattern_fold_retire/.test(url)) return Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
-    const rows = [
-      { course_id: "_CID_FOLD_RETIRE::AGAS M1090", field: "cid_pattern_fold_retire", value: JSON.stringify({ ruling: "keep", words: "It carries a sequence." }), reviewed_at: "2026-12-06T19:00:00Z" },
-      { course_id: "_CID_FOLD_RETIRE::AGPS M1029", field: "cid_pattern_fold_retire", value: "unsure", reviewed_at: "2026-12-06T10:00:00Z" },
-      { course_id: "_CID_FOLD_RETIRE::AGPS M1115", field: "cid_pattern_fold_retire", value: "retire", reviewed_at: "2026-12-06T20:00:00Z" }];
-    const s = JSON.stringify(rows);
-    return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(s)) });
-  };
-  const L = await FR.liveOf(J0, file);
+  /* (6) a save beside the file: a later one wins, an earlier one does not (a round reads the saves live, tests/commons_job_round.test.js) */
+  const at6 = (mid, ruling, at) => Object.assign(row(mid, ruling, at), { live: true });
+  const L = FR.merge(J0, [row("AGAS M1090", "retire", AT), row("AGPS M1029", "retire", AT), Object.assign(at6("AGAS M1090", "keep", "2026-12-06T19:00:00Z"), { words: "It carries a sequence." }), at6("AGPS M1029", "unsure", "2026-12-06T10:00:00Z"),
+    at6("AGPS M1115", "retire", "2026-12-06T20:00:00Z")]);
   M.foldretire = J0.data = L;
   const lv = job(), acts = F.jobActs({ key: "foldretire" });
   check("(6) ⭐ a later live keep wins over the file's retire for AGAS M1090", L.by["AGAS M1090"].ruling === "keep" && acts.some((a) => a.what === "kept AGAS M1090 (it carries a sequence)"), acts);

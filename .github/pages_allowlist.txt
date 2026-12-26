@@ -354,7 +354,6 @@ publish commons_ase.js
 publish commons_assist.js
 publish commons_back.js
 publish commons_canonical_lists.js
-publish commons_curation_eta.js
 publish commons_data.js
 publish commons_data_cards.js
 publish commons_data_integrations.js

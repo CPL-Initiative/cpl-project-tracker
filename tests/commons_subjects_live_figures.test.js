@@ -10,8 +10,7 @@
 //   (4) ⭐ the held codes subtract the held courses a fresh save releases by the mint's rule: ordinary titles only,
 //       a shell title stays held; a save the build already carried subtracts nothing;
 //   (5) ⭐ the statewide view's level counts raise the saved college-and-code pair to 90 or better;
-//   (6) ⭐ the Commons front's Subjects card reads the same live figures as the tab, its headline (the share of courses
-//       under a common code at 90 or better) included;
+//   (6) ⭐ the held view's ask (what a decision still frees) drops the code and the courses a save just released;
 //   (7) ⭐ a college the statewide list spells with other punctuation is the same college to levels() (S719).
 // Run from repo root: `npm test` (or `node tests/commons_subjects_live_figures.test.js`).
 const fs = require("fs");
@@ -30,9 +29,9 @@ const HELD = {
   _rule: "held rule", _sources: { plan_date: "2026-11-22" },
   totals: { held: 9, codes: 2, pairs: 2, top_20_release: 9 },
   codes: [
-    { key: "MATH", code: "MATH", held: 5, pairs: 1, spellings: ["MATH"], printed_names: [],
+    { key: "MATH", code: "MATH", held: 5, pairs: 1, spellings: ["MATH"], printed_names: [], by_reason: { shell_title_no_convention: 3, no_route_gives_a_subj4: 2 },
       colleges: [{ college: "Alpha College", held: 5, reasons: ["shell_title_no_convention", "shell_title_no_convention", "shell_title_no_convention", "no_route_gives_a_subj4", "no_route_gives_a_subj4"] }] },
-    { key: "WELD", code: "WELD", held: 4, pairs: 1, spellings: ["WELD"], printed_names: [],
+    { key: "WELD", code: "WELD", held: 4, pairs: 1, spellings: ["WELD"], printed_names: [], by_reason: { no_route_gives_a_subj4: 4 },
       colleges: [{ college: "Beta College", held: 4, reasons: ["no_route_gives_a_subj4", "no_route_gives_a_subj4", "no_route_gives_a_subj4", "no_route_gives_a_subj4"] }] }]
 };
 const SW = {
@@ -42,10 +41,6 @@ const SW = {
     recommend: { common: "MATH", discipline: "Mathematics", confidence: 0.4, why: "titles", next: null } }]
 };
 const FILES = {
-  "kb/status/commons.json": JSON.parse(fs.readFileSync("kb/status/commons.json", "utf8")),
-  "kb/status/program-requirements.json": JSON.parse(fs.readFileSync("kb/status/program-requirements.json", "utf8")),
-  "kb/status/commons_data.json": JSON.parse(fs.readFileSync("kb/status/commons_data.json", "utf8")),
-  "kb/reference/industry_credential_skills.json": JSON.parse(fs.readFileSync("kb/reference/industry_credential_skills.json", "utf8")),
   "kb/status/local_subject_titles.json": FIX,
   "kb/status/held_subject_codes.json": HELD,
   "kb/status/statewide_subject_codes.json": SW,
@@ -62,7 +57,7 @@ function load(hash, opt) {
   opt = opt || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="tab-commons"><div id="commons-root">Loading</div></div></body></html>',
     { url: "https://example.org/index.html" + (hash || ""), runScripts: "dangerously" });
-  const w = dom.window, o = {}, calls = []; w.CPL_COMMONS_FRONT_PAGE = true;
+  const w = dom.window, o = {}, calls = [];
   const sess = opt.sess || null;
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in o ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: (k) => { delete o[k]; } }, configurable: true });
   w.CPL_SESSION = {
@@ -137,6 +132,7 @@ async function listed(x, pick) {
   /* (4) the held codes, in the same visit */
   x.X().open("held"); await settle();
   const note = txt(x.d.getElementById("csb-held-note"));
+  const asked = txt(x.d.getElementById("csb-held-ask"));
   const mrow = x.d.querySelector('.csb-held tr[data-code="MATH"]');
   check("(4) ⭐ the held total drops by the two ordinary titles the save releases; the three shell titles stay held",
     /^In all, 7 courses the M-ID mint holds wait on 2 local subject codes/.test(note) && /2 courses are released by decisions saved since the build/.test(note)
@@ -148,22 +144,12 @@ async function listed(x, pick) {
   check("(5) ⭐ the saved college-and-code pair counts at 90 or better; the other keeps its band",
     /90 to 100: 1 · 75 to 89: 0 · 50 to 74: 0 · under 50: 1/.test(txt(x.d.getElementById("csw-levels"))), txt(x.d.getElementById("csw-levels")));
 
-  /* (6) the Commons front card, same visit */
-  const F = await x.X().liveFigures();
-  check("(6) ⭐ the figures the Commons card reads are the tab's own", F.named === after.named && F.untitled === after.untitled && F.held === 7, JSON.stringify(F));
-  x.w.history.replaceState(null, "", "#commons");
+  /* (6) the held view's ask, before a save and in the same visit as one */
+  x = load("#commons/subjects/held", { sess: ME });
   await x.M.boot(); await settle();
-  const fm = x.d.querySelector("#cmf-subj-titles"), fh = x.d.querySelector("#cmf-subj-held");
-  check("(6) ⭐ the Commons front's Subjects card shows the live counts",
-    fm && /^4 local titles at 1 of 2 colleges/.test(txt(fm)) && /2 titles to check/.test(txt(fm))
-    && fh && /^Pick a common subject code: 7 held courses sit under 2 local subject codes\. A common subject code decision releases 7 of them/.test(txt(fh)), txt(fm) + " | " + txt(fh));
-  const card = x.d.querySelector('.cmf-card[data-key="subjects"]');
-  check("(6) ⭐ the card's headline and level line read the live bands: the saved pair is at 90 or better",
-    txt(card.querySelector(".cmf-big")) === "3 of 5" && /^ courses under a local code whose common code scores 90 or better \(60%\)$/.test(card.querySelector(".cmf-rest").textContent)   /* PR C2: <done> of <total>, the unit named */
-    && txt(x.d.getElementById("cmf-subj-levels")) === "90 to 100: 1 · 75 to 89: 0 · 50 to 74: 0 · under 50: 1", txt(card.querySelector(".cmf-headline")) + " | " + txt(x.d.getElementById("cmf-subj-levels")));
-  /* r-confidence-0-100-in-all-commons-procedures-sam-2026-11-25: the card counts in 0-100 bands, never level words. */
-  check("(6) ⭐ the Subjects card renders no level word, its stack's label included",
-    !/\b(Confident|Likely|Leaning|Unsure)\b/.test(txt(card) + " " + Array.from(card.querySelectorAll("[aria-label]")).map((e) => e.getAttribute("aria-label")).join(" ")), txt(card).slice(0, 300));
+  const ask0 = txt(x.d.getElementById("csb-held-ask"));
+  check("(6) ⭐ the held view's ask drops the code and the courses a save just released: 2 codes and 6 courses before it, 1 and 4 after",
+    /^2 local codes need a common subject code; a decision frees 6 courses for an M-ID\./.test(ask0) && /^1 local code needs a common subject code; a decision frees 4 courses for an M-ID\./.test(asked), ask0 + " | " + asked);
 
   /* (3) Take it back */
   x = load("#commons/subjects/alpha/MATH", { sess: ME });
@@ -195,8 +181,8 @@ async function listed(x, pick) {
 
   /* (7) one college-name match (S719): the statewide list spells the college with punctuation the titles file does not
      ("Alpha-College" for "Alpha College", as "Trade-Technical" for "Trade Technical"). The college table matched the
-     name with its punctuation set aside and levels() matched it exactly, so the card's headline left that college's
-     saves out. A save there now lifts its pair on the statewide view and on the Commons card alike. */
+     name with its punctuation set aside and levels() matched it exactly, so the share at 90 or better left that
+     college's saves out. A save there now lifts its pair on the statewide view. */
   const SWP = JSON.parse(JSON.stringify(SW));
   SWP.codes[0].colleges[0][0] = "Alpha-College";
   FILES["kb/status/statewide_subject_codes.json"] = SWP;
@@ -206,10 +192,6 @@ async function listed(x, pick) {
   x.X().open("statewide"); await settle();
   check("(7) ⭐ a save at a college the statewide list spells with punctuation lifts its pair to 90 or better",
     /90 to 100: 1 · 75 to 89: 0 · 50 to 74: 0 · under 50: 1/.test(txt(x.d.getElementById("csw-levels"))), txt(x.d.getElementById("csw-levels")));
-  x.w.history.replaceState(null, "", "#commons");
-  await x.M.boot(); await settle();
-  check("(7) ⭐ the Commons card’s band line agrees with the statewide view",
-    txt(x.d.getElementById("cmf-subj-levels")) === "90 to 100: 1 · 75 to 89: 0 · 50 to 74: 0 · under 50: 1", txt(x.d.getElementById("cmf-subj-levels")));
   FILES["kb/status/statewide_subject_codes.json"] = SW;
 
   let fail = 0;

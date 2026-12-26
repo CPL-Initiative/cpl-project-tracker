@@ -12,9 +12,12 @@
 //        "Approved in COCI" (COCI's own Approved status is not Active); and the one helper the pages read
 //        (COUNT_LABELS in commons_program_records.js) is the file's own content;
 //   (L2) ⭐ no rendered count prints a bare "Active" beside a program or a course: the string literals of every page
-//        that shows these counts (the Commons cards and sidebar, College Data Collection, the ETA clock, the Program
-//        Requirements tab, the college pages, the college workbook), the card goals file, and the Commons front page
-//        as jsdom draws it. "active in COCI" is the only form allowed;
+//        that shows these counts (College Collections, the model and its job list, the Collect bar's tables, the ETA
+//        clock, the Program Requirements tab, the college pages, the college workbook), the card goals file and the
+//        data dictionary, every job's own words, and the Collect bar as jsdom draws it. "active in COCI" is the only
+//        form allowed;
+//   (L3) ⭐ a label is a noun: none in the Collect bar or the job list is a question (tests/commons_page_clarity.test.js
+//        holds that none opens on What, When, How or Why);
 //   (D1) ⭐ the Programs denominator is the offered programs: its bucket is the file's progress_denominator, and the
 //        recount holds on the committed headline: denominator + flagged not in catalog + flagged duplicate in
 //        COCI = Active in COCI, with no other exclusion. The programs still to pass are offered programs, so they stay in the denominator;
@@ -22,18 +25,26 @@
 //        headline day's tail takes none out; a duplicate in COCI leaves it too, under its own label; and the inventory-only
 //        round file holds the four groups as listed (set aside, duplicate, probable rename kept in the count, in the
 //        catalog after all), with only the first two among the set-aside letters;
-//   (D3) ⭐ every progress metric on a card names its bucket: offered for programs, or catalog_unchecked for courses
-//        with the count of colleges whose catalog course list is on file;
+//   (D3) ⭐ every progress measure names what it counts against: offered programs, with the two flagged counts beside
+//        what is left on the Programs job; or courses on programs active in COCI, and since no catalog check covers
+//        those yet, the bar says how many colleges' catalog course lists are on file, or Catalog not checked;
 //   (D4) the builder's switch agrees (kb/_catalog_coverage.py), and a committed kb/status/commons_data.json written
 //        since the change carries the same recount (an older file carries no bucket and is rebuilt on main);
-//   (R1) ⭐ the page shows it: the Programs card leads with "<collected> of <offered> offered programs collected", the
-//        not-in-catalog count is beside it as a flagged count computed from the data, and the ETA line names all three
-//        buckets; the Courses data card says how many colleges' catalogs were checked.
+//   (D5) ⭐ the model's target is Active in COCI less the set-aside and, with the tail switch on, the tail; what is left
+//        is what the collected count has not reached;
+//   (R1) ⭐ the Collect bar shows it: the Programs tab leads with "<collected> of <offered> offered programs collected",
+//        and the Outlines tab names its base and says how many colleges' catalogs were checked.
+//
+// College Collections replaced the front page on 2026-12-25 (r-college-collections-one-view-mock-approved-sam-2026-12-25).
+// The front page's cards drew (D3) and (R1) until then; the job list and the Collect bar carry them now, and the job list
+// carries (D5).
 // Mutations that turn this red: a label typed on a page ("Active programs"); the tail switch put back on (the
-// denominator then drops unflagged programs); a typed flagged count; a new progress metric with no bucket.
+// denominator then drops unflagged programs); a typed flagged count; a new progress measure with no label; the Outlines
+// headline without its catalog count; a job named as a question.
 // Run from repo root: `npm test` (or `node tests/count_labels.test.js`).
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
+const ITEMS = require("../scripts/build_priority_items.js");
 
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
@@ -43,30 +54,39 @@ const clone = (o) => JSON.parse(JSON.stringify(o));
 const fmt = (n) => Number(n).toLocaleString("en-US");
 
 const LABELS = J("kb/reference/count_labels.json");
-const SCRIPT_FILES = ["commons_progress.js", "commons_program_records.js", "commons_data.js", "commons_jobs.js", "commons_front.js", "commons_subjects.js", "commons.js"];
-const SCRIPTS = SCRIPT_FILES.map((f) => fs.readFileSync(f, "utf8"));
+const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_data.js", "commons_jobs.js", "commons_front.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
 const DATA_PATH = "kb/status/commons_data.json", PR_PATH = "kb/status/program-requirements.json";
 
-function load(files) {
+/* The Collect bar as drawn, over the committed files; files replaces any path. One open bar draws every tab. */
+async function drawBar(files) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div class="cpl-tab-pane" id="tab-commons"><div class="main-container"><div id="commons-root">Loading</div></div></div></body></html>',
-    { url: "https://example.org/index.html#commons", runScripts: "dangerously", pretendToBeVisual: true });
-  const w = dom.window, store = {}; w.CPL_COMMONS_FRONT_PAGE = true;
-  Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
-  Object.defineProperty(w, "innerWidth", { value: 1400, configurable: true, writable: true });
+    { url: "https://example.org/index.html#commons/bar/colleges", runScripts: "dangerously", pretendToBeVisual: true });
+  const w = dom.window, ok = (b) => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(clone(b)) });
   w.Element.prototype.scrollIntoView = function () {};
+  w.HTMLCanvasElement.prototype.getContext = function () { return null; };
+  w.CPL_SESSION = { get: () => null, isFresh: () => true, ensureFresh: () => Promise.resolve(null), authHeaders: (h) => Object.assign({}, h || {}) };
   w.fetch = function (url) {
     const path = String(url).split("?")[0];
-    const ok = (b) => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(clone(b)) });
+    if (/rest\/v1|rpc\//.test(path)) return ok([]);
     if (files && path in files) return ok(files[path]);
     if (fs.existsSync(path) && /\.json$/.test(path)) return ok(J(path));
     return Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
   };
-  w.CPL_TABS = { loadScript: (src, name, cb) => cb() };
   SCRIPTS.forEach((s) => { const t = w.document.createElement("script"); t.textContent = s; w.document.body.appendChild(t); });
-  return { w, d: w.document, M: w.CPL_COMMONS };
+  await w.CPL_COMMONS.boot();
+  for (let i = 0; i < 80; i++) await new Promise((r) => setTimeout(r, 0));
+  return { w, over: w.document.getElementById("cmn-over"), head: (tab) => txt(w.document.querySelector("#cmf-cview-" + tab + " .cmf-headline")) };
 }
-const tick = () => new Promise((r) => setTimeout(r, 0));
-async function settle() { for (let i = 0; i < 80; i++) await tick(); }
+/* The model and its job list as data, which AI Assist draws. tailOn turns the tail switch on in the text of
+   commons_program_records.js as the page reads it. */
+async function model(files, tailOn) {
+  const real = fs.readFileSync;
+  if (tailOn) fs.readFileSync = function (p) { const t = real.apply(fs, arguments); return /commons_program_records\.js$/.test(String(p)) ? String(t).replace("TAIL_SET_ASIDE = false;", "TAIL_SET_ASIDE = true;") : t; };
+  let p;
+  try { p = await ITEMS.loadPage({ files: files || {} }); } finally { fs.readFileSync = real; }
+  const jobs = p.F.jobItems(p.M, p.F.needsModel(p.M), p.M._opts || {});
+  return { F: p.F, M: p.M, jobs: jobs, job: (k) => jobs.find((j) => j.key === k) };
+}
 
 /* A bare "Active" beside a program or a course. "active in COCI" is the defined form, so "programs active in COCI"
    passes and "Active programs", "active program", "Active-program course", "Active courses" and "programs that are
@@ -89,7 +109,7 @@ function literals(src) {
   check("(L1) every label has a definition", KEYS.every((k) => typeof LABELS.definitions[k] === "string" && LABELS.definitions[k].length > 10));
   check("(L1) ⭐ progress counts against Offered", LABELS.progress_denominator === "offered", LABELS.progress_denominator);
   check("(L1) no label says Approved in COCI", !/Approved in COCI/.test(JSON.stringify(LABELS.labels)));
-  const x = load();
+  const x = await drawBar();
   const PRG = x.w.CPL_PROGRAM_RECORDS, CL = PRG.COUNT_LABELS;
   check("(L1) ⭐ the helper is the file's own content", !!CL && JSON.stringify(CL.labels) === JSON.stringify(LABELS.labels)
     && JSON.stringify(CL.definitions) === JSON.stringify(LABELS.definitions) && CL.progress_denominator === LABELS.progress_denominator && x.w.CPL_COUNT_LABELS === CL);
@@ -101,7 +121,7 @@ function literals(src) {
   check("(L2) the pattern knows a bare label from a defined one",
     ["18,187 of 20,282 Active programs", "an active program", "any Active-program course", "Active courses with SLOs", "courses in Active programs", "programs that are active"].every((s) => bare(s))
     && ["20,282 programs active in COCI", "courses on programs active in COCI", "19,732 offered programs", "Active in COCI: 20,282", "The captures list Active, Teachout and Approved programs", "Teachout programs (apart from Active)"].every((s) => !bare(s)));
-  const PAGES = ["commons_jobs.js", "commons_front.js", "commons_data.js", "commons_data_cards.js", "commons_eta_clock.js", "commons_program_records.js", "program_requirements.js", "cpl_pathways.js", "college_cpl_workbook.js"];
+  const PAGES = ["commons_canonical_lists.js", "commons_jobs.js", "commons_front.js", "commons_data.js", "commons_data_cards.js", "commons_eta_clock.js", "commons_program_records.js", "program_requirements.js", "cpl_pathways.js", "college_cpl_workbook.js"];
   PAGES.forEach((f) => {
     const hits = literals(fs.readFileSync(f, "utf8")).map(bare).filter(Boolean);
     check("(L2) ⭐ " + f + " prints no bare Active beside a program or a course", !hits.length, hits.length + ": " + hits.slice(0, 4).join(" / "));
@@ -148,24 +168,30 @@ function literals(src) {
     && JSON.stringify(dupLetters) === JSON.stringify(["E"]) && RND.in_catalog_after_all.programs.every((q) => !q.recommendation), JSON.stringify([asideLetters, dupLetters]));
   check("(D2) every duplicate carries the Duplicate in COCI flag", RND.programs.filter((q) => q.recommendation === "E").every((q) => q.flag === "duplicate_in_coci") && /"duplicate_in_coci": "Duplicate in COCI:/.test(bar));
 
-  /* ── (D3) each progress metric names its bucket ── */
-  await x.M.boot(); await settle();
-  const F = x.w.CPL_COMMONS_FRONT, G = F.GOAL_METRICS;
-  const stub = { programs: R, courses: { active: 5000, slo: 3000, obj: 2000, catalogChecked: { colleges: 19, of: 118 } } };
+  /* ── (D3) each progress measure names what it counts against ── */
+  const now = await model(), G = now.F.GOAL_METRICS, prog = now.job("programs");
+  const stub = { programs: R, courses: { active: 5000, slo: 3000, obj: 2000 } };
   const pc = G.programs_collected(stub), pn = G.programs_neither(stub), sc = G.slo_courses(stub), oc = G.objective_courses(stub);
-  check("(D3) ⭐ the two program measures count against offered programs", [pc, pn].every((m) => m.bucket === "offered" && m.of === R.target && m.words === "offered programs" && m.of + m.flagged.not_in_catalog + m.flagged.duplicate_in_coci === R.active), JSON.stringify(pc));
-  check("(D3) ⭐ a duplicate count is shown beside the bar under its own label", G.programs_collected({ programs: Dp }).tail === "; Not in catalog: 62 flagged, Duplicate in COCI: 18 flagged", G.programs_collected({ programs: Dp }).tail);
+  check("(D3) ⭐ the two program measures count against offered programs", now.M.programs.denominatorBucket === "offered" && now.M.programs.target === R.target
+    && [pc, pn].every((m) => m.of === R.target && m.words === "offered programs" && m.of + m.flagged.not_in_catalog + m.flagged.duplicate_in_coci === R.active), JSON.stringify([now.M.programs.denominatorBucket, pc]));
   /* The live headline carries duplicates once the census counts them (first on Dec 16, 2026): the words name both. */
   const flaggedWords = "Not in catalog: " + fmt(R.notInCatalog) + " flagged" + (R.duplicateInCoci ? ", Duplicate in COCI: " + fmt(R.duplicateInCoci) + " flagged" : "");
-  check("(D3) the collected measure shows the flagged count beside it", pc.tail === "; " + flaggedWords, pc.tail);
-  check("(D3) ⭐ the two course measures are marked catalog_unchecked, with the count of colleges checked",
-    [sc, oc].every((m) => m.bucket === "catalog_unchecked" && m.words === "courses on programs active in COCI" && m.checked && m.checked.colleges === 19 && m.checked.of === 118) && sc.tail === "; Catalog checked: 19 of 118 colleges", JSON.stringify(sc));
-  const noCount = G.slo_courses({ courses: { active: 5, slo: 1 } });
-  check("(D3) with no count on file the course measure says Catalog not checked", noCount.bucket === "catalog_unchecked" && noCount.tail === "; Catalog not checked", noCount.tail);
-  /* Every measure whose denominator counts programs or courses is one of the four above: a new one must name a bucket. */
-  const src = fs.readFileSync("commons_front.js", "utf8"), body = src.slice(src.indexOf("var GOAL_METRICS = {"), src.indexOf("function goalSub("));
+  const leftNow = R.target - G.programs_collected(now.M).n;
+  check("(D3) ⭐ the Programs job shows the flagged count beside what is left, computed; a met target leaves no job",
+    leftNow > 0 ? !!prog && prog.metric === fmt(leftNow) + " of " + fmt(R.target) + " offered programs; " + flaggedWords : !prog, prog && prog.metric);
+  /* The Dec 16 case on the loaded page: 80 set aside, 18 of them duplicates in COCI. No census figure leads here. */
+  const PRD = clone(PR), pd = PRD.headline[PRD.headline.length - 1], noCensus = J(DATA_PATH);
+  delete noCensus.catalog_coverage;
+  Object.assign(pd, { active: 1000, complete: 600, gaps_noted: 100, set_aside: 80, duplicate_in_coci: 18, tail: 220 });
+  const FIX = { [PR_PATH]: PRD, [DATA_PATH]: noCensus }, off = await model(FIX), dup = off.job("programs");
+  check("(D3) ⭐ a duplicate count is shown under its own label", !!dup && dup.metric === "220 of 920 offered programs; Not in catalog: 62 flagged, Duplicate in COCI: 18 flagged", dup && dup.metric);
+  check("(D3) ⭐ the two course measures name their base: courses on programs active in COCI",
+    [sc, oc].every((m) => m.of === 5000 && m.words === "courses on programs active in COCI") && sc.n === 3000 && oc.n === 2000, JSON.stringify([sc, oc]));
+  /* Every measure whose denominator counts programs or courses is one of the four above: a new one must take its words
+     from the labels. */
+  const src = fs.readFileSync("commons_front.js", "utf8"), body = src.slice(src.indexOf("var GOAL_METRICS = {"), src.indexOf("function barHeads("));
   const counting = (body.match(/^    \w+: function \(M\) \{.*$/gm) || []).filter((l) => /of: (P\.target|P\.active|C\.active|Co\.active)/.test(l));
-  check("(D3) ⭐ every measure counted against programs or courses carries a bucket", counting.length === 4 && counting.every((l) => /bucket: /.test(l)), counting.map((l) => l.trim().split(":")[0]).join(","));
+  check("(D3) ⭐ every measure counted against programs or courses takes its words from the labels", counting.length === 4 && counting.every((l) => /words: CL\(\)\./.test(l)), counting.map((l) => l.trim().split(":")[0]).join(","));
 
   /* ── (D4) the builder ── */
   const py = fs.readFileSync("kb/_catalog_coverage.py", "utf8").match(/^TAIL_SET_ASIDE\s*=\s*(True|False)\s*$/m);
@@ -179,37 +205,39 @@ function literals(src) {
     console.log("     (D4) kb/status/commons_data.json was written before the count labels; main rebuilds it, and tests/catalog_coverage_test.py (9) recounts the builder.");
   }
 
-  /* ── (R1) the page ── */
-  const d = x.d, prog = d.querySelector('.cmf-card[data-key="programs"]');
-  const head = txt(prog && prog.querySelector(".cmf-headline")), sub = txt(prog && prog.querySelector(".cmf-subline"));
-  const M0 = { collected: null };
+  /* ── (D5) the target and what is left, in the model ──
+     Gaps noted count as collected (r-eta-gaps-noted-count-collected-sam-2026-11-28); the set-aside (#4478) and, with the
+     switch on (the owner's Dec 13 re-plan, off since Dec 15), the tail leave the target. */
+  const on = await model(FIX, true);
+  const reads = (q, tail) => q.M.programs.target === 1000 - 80 - tail && q.M.programs.left === q.M.programs.target - 700 && q.M.programs.tail === tail;
+  check("(D5) ⭐ the model's target is Active less the set-aside and, with the switch on, the tail; left is what collected has not reached", reads(off, 0) && reads(on, 220),
+    JSON.stringify([off, on].map((q) => [q.M.programs.target, q.M.programs.left, q.M.programs.tail])));
+
+  /* ── (R1) the Collect bar ── */
+  const head = x.head("programs"), num = (s) => Number(String(s || "").replace(/,/g, ""));
   const hm = /^([\d,]+) of ([\d,]+) offered programs collected \((\d+)%\)/.exec(head) || [];
-  const num = (s) => Number(String(s || "").replace(/,/g, ""));
-  M0.collected = num(hm[1]);
-  check("(R1) ⭐ the Programs card leads with collected of offered", hm.length === 4 && num(hm[2]) === R.target && Math.round(100 * M0.collected / R.target) === Number(hm[3]), head);
-  check("(R1) ⭐ the not-in-catalog count sits beside the bar as a flagged count, computed", sub.indexOf("Not in catalog: " + fmt(R.notInCatalog) + " flagged") >= 0 && sub.indexOf("of " + fmt(R.target) + " offered programs are not collected yet") >= 0, sub);
-  const pageText = txt(d.body);
-  check("(R1) ⭐ the ETA line names the three buckets", pageText.indexOf("of " + fmt(R.target) + " offered programs collected (") >= 0
-    && pageText.indexOf(flaggedWords + ". Active in COCI: " + fmt(R.active) + ".") >= 0, (pageText.match(/Programs: [^.]*\.[^.]*\.[^.]*\./) || [""])[0]);
+  check("(R1) ⭐ the Programs tab leads with collected of offered", hm.length === 4 && num(hm[1]) === R.target - leftNow && num(hm[2]) === R.target && Math.round(100 * num(hm[1]) / R.target) === Number(hm[3]), head);
   check("(R1) no figure of 550 or 19,732 is typed into a page", PAGES.every((f) => !/\b550\b.*flagged|19,732|\b19732\b/.test(fs.readFileSync(f, "utf8"))));
-  const cd = d.querySelector('.cmf-card[data-key="courses-data"]');
-  check("(R1) the Courses data card names its base", /courses on programs active in COCI have student learning outcomes/.test(txt(cd && cd.querySelector(".cmf-headline"))), txt(cd && cd.querySelector(".cmf-headline")));
-  /* With a count on file the card says how many colleges' catalogs were checked. */
-  const D2 = clone(DATA);
-  D2.catalog_coverage.statewide.courses_catalog_checked = { colleges: 19, of: 118 };
-  const y = load({ [DATA_PATH]: D2 });
-  await y.M.boot(); await settle();
-  const cd2 = txt(y.d.querySelector('.cmf-card[data-key="courses-data"]'));
-  check("(R1) ⭐ the Courses data card shows Catalog checked: 19 of 118 colleges", /Catalog checked: 19 of 118 colleges/.test(cd2), cd2.slice(0, 300));
-  /* The page as drawn: text and the attributes a reader meets. Words a generated status file carries are the
-     builder's (main rebuilds those files); the scan reads the words this page's own code writes. */
-  const drawn = [];
-  [x, y].forEach((v) => {
-    Array.from(v.d.querySelectorAll(".cmf-card .cmf-headline, .cmf-card .cmf-subline, .cmf-card .cmf-goal, .cmf-card dl, #cmf-eta-collect, .cmf-eta .cmf-stat")).forEach((e) => drawn.push(txt(e)));
-    Array.from(v.d.querySelectorAll(".cmf-card [aria-label], .cmf-card [title], .cmf-eta [title], .cmf-eta [aria-label]")).forEach((e) => drawn.push((e.getAttribute("aria-label") || "") + " " + (e.getAttribute("title") || "")));
-  });
+  check("(R1) the Outlines tab names its base", /^[\d,]+ of [\d,]+ courses on programs active in COCI have student learning outcomes\. /.test(x.head("outlines")), x.head("outlines"));
+  /* With a count on file the tab says how many colleges' catalogs were checked; without one, the label alone. */
+  const checkedWords = async (n) => { const D = clone(DATA), sw = D.catalog_coverage.statewide; if (n) sw.courses_catalog_checked = n; else delete sw.courses_catalog_checked; return (await drawBar({ [DATA_PATH]: D })).head("outlines"); };
+  const with37 = await checkedWords({ colleges: 37, of: 116 }), without = await checkedWords(null);
+  check("(R1) ⭐ the Outlines tab says how many colleges' catalogs were checked: 37 of 116 on the fixture", / Catalog checked: 37 of 116 colleges$/.test(with37), with37);
+  check("(D3) with no count on file the Outlines tab says Catalog not checked", / Catalog not checked$/.test(without), without);
+
+  /* As drawn, then as the job list says it: text and the attributes a reader meets. Words a generated status file carries are the
+     builder's (main rebuilds those files), so a table's data cells and list items stay out; the scan reads the words
+     the page's own code writes. */
+  const drawn = Array.from(x.over.querySelectorAll("p, h2, h3, h4, th, caption, label, button")).map(txt)
+    .concat(Array.from(x.over.querySelectorAll("[aria-label], [title]")).map((e) => (e.getAttribute("aria-label") || "") + " " + (e.getAttribute("title") || ""))).filter(Boolean);
   const drawnHits = drawn.map(bare).filter(Boolean);
-  check("(L2) ⭐ the Commons front page as drawn prints no bare Active beside a program or a course", drawn.length > 20 && !drawnHits.length, drawn.length + " texts; " + drawnHits.slice(0, 4).join(" / "));
+  check("(L2) ⭐ the Collect bar as drawn prints no bare Active beside a program or a course", drawn.length > 100 && !drawnHits.length, drawn.length + " texts; " + drawnHits.slice(0, 4).join(" / "));
+  const said = now.jobs.reduce((l, j) => l.concat(["name", "metric", "sub", "counted", "rule", "holds", "cobiLine"].map((k) => j[k]).filter(Boolean)), []), saidHits = said.map(bare).filter(Boolean);
+  check("(L2) ⭐ no job prints a bare Active beside a program or a course", now.jobs.length > 2 && said.length > 4 * now.jobs.length && !saidHits.length, said.length + " texts; " + saidHits.slice(0, 4).join(" / "));
+  /* The labels the page's own code writes: a row's cells carry course and program titles, which may ask what they like. */
+  const labels = Array.from(x.over.querySelectorAll("h2, h3, h4, summary, th, caption, label, button")).filter((e) => !e.closest("td, li")).map(txt).filter(Boolean).concat(now.jobs.map((j) => j.name));
+  const asks = labels.filter((l) => /\?$/.test(l));
+  check("(L3) ⭐ no label in the Collect bar or the job list is a question", labels.length > 60 && !asks.length, labels.length + " labels; " + asks.slice(0, 4).join(" / "));
 
   finish();
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -17,7 +17,7 @@
   "use strict";
 
   var SITE = "https://cpl-initiative.github.io/cpl-project-tracker/";
-  /* The Open link is only this scheme plus a UUID, the front page's rule (Sam, 2026-11-30): a typo in a file never makes
+  /* The Open link is only this scheme plus a UUID, the rule of 2026-11-30: a typo in a file never makes
      another kind of link. */
   var BOT_SCHEME = "grokbot://app/v1/agent", BOT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   var ONE = "Go one item at a time.", ROUND = "Run it as a lightning round, 10 per batch, confidence first, defaults pre-filled.";
@@ -32,7 +32,7 @@
     return row ? row.facts.to_confirm : {};
   }
 
-  /* ── Rulings: one home for this view, the front page and the Priority List build (College Collections, step 4) ──
+  /* ── Rulings: one home for this view and the Priority List build (College Collections, step 4) ──
      A job keeps its rulings in its own committed file, and kb_curation rows under the job's field and key prefix, read live,
      overlay it. For each item the latest stands (its at, or the live row's reviewed_at), so a later save wins over the file.
      A word outside the job's own (unsure, skip) is no ruling and drops nothing. A failed live read keeps the file's rows.
@@ -661,7 +661,7 @@
       return { keys: open.map(function (x) { return x.key; }), words: "the credentials with no common subject", round: open };
     } },
     skills: { list: "credentials" },
-    terms: { list: "courses" }, stuck: { list: "course_slos" }, cor: { list: "course_slos" }, hunt: { list: "course_slos" }, owed: { list: "course_slos" },
+    terms: { list: "courses" }, stuck: { list: "course_slos" }, cor: { list: "course_slos" }, hunt: { list: "course_slos" },
     hunts: { list: "course_slos", files: ["kb/status/collect_hunts.json"], pick: function (F) {
       return { items: (F["kb/status/collect_hunts.json"].rows || []).map(function (r) { return { key: r.id, title: r.college + ": " + r.source, note: r.reason || "" }; }) };
     } },
@@ -684,7 +684,7 @@
         var out = J.pick(by, D) || {};
         return { keys: out.keys || null, items: out.items || [], words: out.words || "", round: out.round || null, find: out.find || null, D: D, offline: !!offline };
       }
-      /* A job with a round reads the live rulings over its file, as the front page does. A failed live read keeps the file. */
+      /* A job with a round reads the live rulings over its file. A failed live read keeps the file. */
       var rule = ROUNDS[id] && ROUNDS[id].rule, D = rule && filedRulings(rule, by);
       return rule ? liveRulings(rule, D).then(done, function () { return done(D, true); }) : done(null);
     }).catch(function () { delete READ[id]; return { keys: null, items: [], words: "", failed: true }; });

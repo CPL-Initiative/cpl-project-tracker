@@ -330,7 +330,7 @@
   }
   /* The held titles, one list (Sam's Commons review, 2026-12-02: the Priority List and the Review tab said 7 while the
      held view's top line said 4). A held title is a card of the review file a person has not decided, conflicts apart
-     (they wait in their own list): the rule commons_front.js heldLive counts for the Priority List. Every count of
+     (they wait in their own list): the rule the Priority List counts by. Every count of
      held titles on this tab reads this list, and the held view lists its titles. */
   function heldTitles() {
     if (!state.data) return [];

@@ -16,7 +16,7 @@
 //                        2026-11-20, after seven term reports: "it doesn't show them all listed").
 //                        subject = { subject_kind: "course" | "college" |
 //                        "dataset", dataset, college, course_code, course_title, control_number, mid_card }.
-//   panel                The side panel on the CPL Commons front page: one of the still-taught courses whose outline
+//   panel                The side panel over College Collections: one of the still-taught courses whose outline
 //                        needs a person, with Previous and Next, at #commons/course/<control number>. It is a
 //                        non-modal dialog: the page beside it stays live, and Close leaves the page where it was.
 //   collegePane(M, c, H) College Data Collection's own panel for a college, opened at the place to act
@@ -520,10 +520,9 @@
     return s.length ? ["Handed over", s.join("; ") + "."] : ["Handed over", "Nothing yet."];
   }
 
-  /* ── the course panel on the CPL Commons front page ── */
-  var P = { el: null, host: null, list: [], at: -1, from: null, onAddress: null, carry: "" };
+  /* ── the course panel, over College Collections ── */
+  var P = { el: null, host: null, list: [], at: -1, from: null, home: null, onAddress: null, carry: "" };
   function courseKey(c) { return String(c.control_number || (c.college_slug + "-" + String(c.course).toLowerCase().replace(/[^a-z0-9]+/g, "-"))); }
-  function courseHref(c) { return "#commons/course/" + encodeURIComponent(courseKey(c)); }
   /* The still-taught courses whose outline needs a person, from the hunt (commons_data.json blocked_hunt), in the
      page's own order: hunted colleges not yet filed, each with its courses; then the courses a person answered. */
   function coursesOf(hunt) {
@@ -549,7 +548,7 @@
   }
   function panelSet(list, opts) {
     opts = opts || {};
-    P.list = list || []; P.host = opts.host || document.getElementById("tab-commons") || document.body; P.onAddress = opts.onAddress || null;
+    P.list = list || []; P.host = opts.host || document.getElementById("tab-commons") || document.body; P.onAddress = opts.onAddress || null; P.home = opts.home || null;
   }
   function panelShell() {
     if (P.el && P.el.isConnected) return P.el;
@@ -618,7 +617,7 @@
   var PW = { min: 360, start: 476, step: 40 }, VIEW_MIN = 360, BESIDE_AT = 900;
   function viewLeft() {
     var root = document.getElementById("commons-root");
-    var r = (P.host && P.host.querySelector && P.host.querySelector(".cmf-page")) || (root && root.parentNode) || P.host;   /* the view's box, its gutter included */
+    var r = (root && root.parentNode) || P.host;   /* the view's box, its gutter included */
     return r && r.getBoundingClientRect ? Math.max(0, Math.round(r.getBoundingClientRect().left)) : 0;
   }
   /* Beside the view only where the panel's minimum still leaves VIEW_MIN of it; otherwise (below 900px, or a window
@@ -705,13 +704,13 @@
   /* Closing leaves the page where it was: no jump and no change of view. */
   function panelClose() {
     if (P.at < 0) return;
-    var c = P.list[P.at];
     P.at = -1;
     panelDraw();
     if (P.host) { P.host.classList.remove("cho-open"); if (P.host.style) P.host.style.removeProperty("--cho-pw"); }
     document.removeEventListener("keydown", onKey, true);
     if (P.onAddress) P.onAddress("");
-    var back = P.from && P.from.isConnected ? P.from : (P.host && c ? P.host.querySelector('a[data-course="' + courseKey(c) + '"]') : null);
+    /* What opened it has the focus again, or the page's own place for a panel opened from its address. */
+    var back = P.from && P.from.isConnected ? P.from : P.home ? P.home() : null;
     P.from = null;
     if (back && back.focus) { try { back.focus({ preventScroll: true }); } catch (e) { back.focus(); } }
   }
@@ -817,8 +816,8 @@
     ".cho-standing { color:var(--cmn-muted); font-size:.86rem; }",
     /* Beside, never over: from 900px up the page gives up the panel's width and takes it back on Close; below 900px
        the panel covers it. */
-    "@media (min-width: 900px) { .cho-open .cmf-page, .cho-open .ccol { margin-right:var(--cho-pw, 476px); transition:margin-right .15s ease; } }",
-    "@media (prefers-reduced-motion: reduce) { .cho-open .cmf-page, .cho-open .ccol { transition:none; } }",
+    "@media (min-width: 900px) { .cho-open .ccol { margin-right:var(--cho-pw, 476px); transition:margin-right .15s ease; } }",
+    "@media (prefers-reduced-motion: reduce) { .cho-open .ccol { transition:none; } }",
     "@media (prefers-reduced-motion: no-preference) { .cho-drop { transition:background-color .12s ease; } }"
   ].join("\n");
   function ensureCss() {
@@ -828,7 +827,7 @@
 
   window.CPL_HANDOVER = {
     box: function (subject, opts) { ensureCss(); return box(subject, opts); },
-    summary: summary, standing: standing, rowsFor: rowsFor, answerWords: answerWords, coursesOf: coursesOf, courseKey: courseKey, courseHref: courseHref,
+    summary: summary, standing: standing, rowsFor: rowsFor, answerWords: answerWords, coursesOf: coursesOf, courseKey: courseKey,
     collegeHref: collegeHref, collegePane: collegePane, safeName: safeName, typeOf: typeOf, ensureCss: ensureCss,
     panel: { set: panelSet, open: panelOpen, close: panelClose, step: panelStep, isOpen: function () { return P.at >= 0; }, current: function () { return P.list[P.at] || null; },
       onChange: function (fn) { P.onChange = fn; } },

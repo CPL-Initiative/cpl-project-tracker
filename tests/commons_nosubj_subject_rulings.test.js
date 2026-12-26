@@ -7,16 +7,11 @@
 // card's no-subject count set to its 231:
 //   (1) ⭐ on the committed files: n 231, X 56, Y 68, Z 107, N = X + Y + Z, and the metric reads the spec's sentence;
 //       the pasted prompt opens with "Acted on this". Red when a ruling drops n, or the file stops being read;
-//   (2) ⭐ the live overlay marks the 175 ruled worklist titles as loaded: n 56, X 56, Y 0, Z 0, metric "56 credentials:
-//       56 await your ruling; a loaded subject clears a row"; jobActs still lists all 332 rulings; the Exhibit card's
-//       line drops to 56 too. Red when a load does not leave the count, or a load erases the acts;
 //   (3) a ruling on a title not on the worklist (Game Design Advanced, Building Plans Examiner) is an act and moves
 //       no figure. Red when Y or Z counts rulings off the worklist;
 //   (4) an unruled worklist title (History of Games, AAG Industry Recognized Training) counts in X and leads "Start
 //       with"; a ruling on it moves it to Y and leaves n alone. Red when the rulings file drops n;
 //   (5) every code in the rulings file is four capital letters;
-//   (6) a live save the worklist build already saw, or an empty one, is not a load. Red when nosubjApply ignores the
-//       build time or the value;
 //   (7) the Priority List data names the overlay (LIVE_OVERLAY.nosubj), and needsSam still asks for Sam's ruling;
 //   (8) the committed file holds Sam's 59 Dec 7 picks, so no worklist title awaits a ruling; counts match the rows.
 // Run from repo root: node tests/commons_nosubj_subject_rulings.test.js
@@ -57,28 +52,7 @@ const LOADED_AT = "2026-12-06T14:47:52Z";   /* the 6:47 AM PT Dec 6 production l
   check("(1) sam_acted holds every ruling in the file", item && item.sam_acted.length === RULINGS.rulings.length && RULINGS.rulings.length === 332, item && item.sam_acted.length);
   check("(1) the count names the rulings file", j1 && /kb\/reference\/nosubj_subject_rulings\.json/.test(j1.counted), j1 && j1.counted);
 
-  /* ── (2) the live overlay sees the 6:47 AM PT load ── */
-  const ruledOn = new Set(RULINGS.rulings.filter((r) => r.in_worklist).map((r) => r.title));
-  page.w.fetch = function (url) {
-    url = String(url);
-    if (!/kb_curation\?/.test(url)) return Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
-    const ids = decodeURIComponent((/course_id=in\.\((.*)\)&order/.exec(url) || [])[1] || "").match(/"(?:[^"\\]|\\.)*"/g) || [];
-    const rows = ids.map((q) => JSON.parse(q)).filter((id) => ruledOn.has(id.replace(/^_CREDENTIAL_REVIEW::/, "")))
-      .map((id) => ({ course_id: id, field: "subj_override", value: "ACCT", reviewed_at: LOADED_AT }));
-    const s = JSON.stringify(rows);
-    return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(s)) });
-  };
-  await NS.live(M.nosubj);
-  const f2 = NS.figures(M), j2 = job();
-  check("(2) ⭐ the live read finds the 175 loaded titles", M.nosubj.loaded.length === 175, M.nosubj.loaded.length);
-  check("(2) ⭐ n 56, X 56, Y 0, Z 0", f2.n === 56 && f2.x === 56 && f2.y === 0 && f2.z === 0, f2);
-  check("(2) ⭐ the metric reads 56 credentials: 56 await your ruling; a loaded subject clears a row",
-    j2 && j2.n === 56 && j2.metric === "56 credentials: 56 await your ruling; a loaded subject clears a row", j2 && j2.metric);
   const acts = F.jobActs({ key: "nosubj" });
-  check("(2) jobActs still lists the 175 loaded and the 157 that left before", acts.length === 332
-    && RULINGS.rulings.every((r) => acts.some((a) => a.what.indexOf("“" + r.title + "”") >= 0)), acts.length);
-  const card = F.GOAL_METRICS.credentials_no_subject(M);
-  check("(2) the Exhibit card's no-subject line drops with the load too", card && card.n === 56, card);
 
   /* ── (3) a ruling off the worklist is an act only ── */
   const off = ["Game Design Advanced", "Building Plans Examiner"];
@@ -99,13 +73,6 @@ const LOADED_AT = "2026-12-06T14:47:52Z";   /* the 6:47 AM PT Dec 6 production l
 
   /* ── (5) codes ── */
   check("(5) every code is four capital letters", RULINGS.rulings.every((r) => /^[A-Z]{4}$/.test(r.code)), RULINGS.rulings.filter((r) => !/^[A-Z]{4}$/.test(r.code)).map((r) => r.title));
-
-  /* ── (6) what a load is not ── */
-  const t0 = WORK.items[1].title;   /* AP Latin Literature, ruled and on the worklist */
-  const D6 = NS.apply(NS.of(RULINGS, WORK), [
-    { course_id: "_CREDENTIAL_REVIEW::" + t0, field: "subj_override", value: "FLNG", reviewed_at: "2026-12-05T16:05:38Z" },
-    { course_id: "_CREDENTIAL_REVIEW::" + WORK.items[0].title, field: "subj_override", value: " ", reviewed_at: LOADED_AT }]);
-  check("(6) a save older than the worklist build, or an empty one, is not a load", D6.loaded.length === 0, D6.loaded);
 
   /* ── (7) the data file and needsSam ── */
   check("(7) LIVE_OVERLAY names the nosubj overlay", /subj_override/.test(B.LIVE_OVERLAY.nosubj || "") && item && item.live_overlay === B.LIVE_OVERLAY.nosubj);

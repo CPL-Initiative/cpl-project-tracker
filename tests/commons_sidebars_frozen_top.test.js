@@ -90,7 +90,7 @@ function css(w, id) { const s = w.document.getElementById(id); return s ? s.text
       /\.cho-panel-head \{ position:sticky; top:0;/.test(C) && /\.cho-panel-in \{[^}]*overflow-y:auto/.test(C) && /\.cho-panel-head \{[^}]*background:var\(/.test(C));
     check("(3) a narrow window keeps the full-row panel and hides the grip", /@media \(max-width: 560px\) \{[^\n]*\.cho-grip \{ display:none; \}/.test(C));
     // Beside, never over (Sam, 2026-11-23): from 900px up the page gives up the panel's width as a margin (commons_panels_beside).
-    check("(3) the page's reserve beside the panel reads the panel's width", /@media \(min-width: 900px\) \{ \.cho-open \.cmf-page, \.cho-open \.ccol \{ margin-right:var\(--cho-pw, 476px\)/.test(C));
+    check("(3) the page's reserve beside the panel reads the panel's width", /@media \(min-width: 900px\) \{ \.cho-open \.ccol \{ margin-right:var\(--cho-pw, 476px\)/.test(C));
   }
   let fail = 0;
   for (const [n, ok, d] of results) { console.log((ok ? "PASS " : "FAIL ") + n + (ok ? "" : "  " + JSON.stringify(d))); if (!ok) fail++; }

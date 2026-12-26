@@ -15,7 +15,7 @@
 //   (O6) ⭐ a fault in the file fails loudly: a cycle, an unknown card, a stage that runs backward, an unknown metric;
 //   (O7) the order moves with the data: a met Disciplines gate lets the remint lead; a met Programs gate sends the
 //        programs tail to the hopper;
-//   (O8) the drawn rows are the built list, and each row says where the order puts it.
+//   (O8) every job in the built list names where the order puts it.
 // Run from repo root: `npm test` (or `node tests/priority_order_of_operations.test.js`).
 const fs = require("fs");
 const B = require("../scripts/build_priority_items.js");
@@ -137,13 +137,9 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   const ns = none.items.filter((x) => x.list === "sam");
   check("(O7) with no goals file the order is the rank alone, and the list still builds", ns.length > 3 && ns.every((x, i) => i === 0 || ns[i - 1].rank.pin || ns[i - 1].rank.score >= x.rank.score) && Object.keys(none.order_of_operations.gates).length === 0);
 
-  /* ── (O8) the page ── */
-  const rows = Array.from(page.w.document.querySelectorAll("#cmf-jobs-list > li"));
-  check("(O8) the drawn rows are Sam's built list, each with its group", rows.map((li) => li.getAttribute("data-job") + "|" + li.getAttribute("data-order")).join() === sam.map((x) => x.id + "|" + x.order.tier + ":" + (x.order.stage == null ? "" : x.order.stage)).join());
-  const line = (id) => { const li = rows.find((r) => r.getAttribute("data-job") === id); return li ? li.querySelector(".cmf-job-r").textContent : ""; };
-  check("(O8) ⭐ a row says where the order puts it, in words", /^Stage 2, Subjects and disciplines: it moves this stage's gate, which is not met yet\. Ranked by what it frees: /.test(line("confirm"))
-    && /^Next big move\. Stage 3, Courses, ending in the remint: it moves this stage's gate, which is not met yet\. /.test(line("remint")) && /^Long-term: it never holds a stage\. /.test(line("hunts")), [line("confirm"), line("remint"), line("hunts")]);
-  check("(O8) no row renders an internal name", !/\bSky\b|COBIx/.test(rows.map((li) => li.textContent).join(" ")));
+  /* ── (O8) the built list ── */
+  check("(O8) ⭐ every job names its group, and a stage by its name", sam.every((x) => x.order && x.order.tier && (x.order.stage == null || !!x.order.stage_name)), sam.filter((x) => !x.order || !x.order.tier).map((x) => x.id));
+  check("(O8) no job names an internal name", !/\bSky\b|COBIx/.test(JSON.stringify(sam.map((x) => [x.name, x.metric, x.prompt]))));
 
   page.w.close();
   let pass = 0;

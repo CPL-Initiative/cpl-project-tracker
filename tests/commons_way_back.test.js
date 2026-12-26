@@ -4,9 +4,10 @@
 // as needed.").
 //
 // WHAT THIS GUARDS:
-//   (9)  ⭐ College Data Collection and every Commons view under #commons/, opened cold from its address, carry one
-//        "Back to CPL Commons" link at the top of the pane, first in its tab order; a tab another view opens from a
-//        Commons card carries it too, and the same tab opened from the side menu does not; the front page carries none.
+//   (9)  ⭐ a Commons view beside College Collections (the decision record, Local Subject Titles), opened cold from its
+//        address, carries one "Back to CPL Commons" link at the top of the pane, first in its tab order; a tab a Commons
+//        link opens carries it too, and the same tab opened from the side menu does not; a tab the Priority List opens,
+//        in AI Assist, goes back to the Priority List; #commons, its lists and the Collect bar over them carry none.
 //   (10) ⭐ one word at the top of College Data Collection closes every section but the college rows and their filter
 //        controls, reads "Expand all" with aria-expanded false, and opens them again; it is never stored.
 //   (11) ⭐ a hand-over made while College Data Collection is open takes the course off its to-do at once (it waited
@@ -36,7 +37,7 @@ function load(hash, opts) {
   opts = opts || {};
   const body = '<a class="skip-link" href="#main">Skip to the content</a>' + PANES.map((t) => '<div class="cpl-tab-pane" id="tab-' + t + '" data-tab="' + t + '"><div class="main-container"><div id="' + t + '-root">Loading</div></div></div>').join("");
   const dom = new JSDOM("<!doctype html><html><head></head><body>" + body + "</body></html>", { url: "https://example.org/index.html" + hash, runScripts: "dangerously", pretendToBeVisual: true });
-  const w = dom.window, store = {}, state = { summary: (opts.summary || []).slice() }; w.CPL_COMMONS_FRONT_PAGE = true;
+  const w = dom.window, store = {}, state = { summary: (opts.summary || []).slice() };
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
   w.Element.prototype.scrollIntoView = function () {};
   w.scrollTo = () => {};
@@ -71,7 +72,7 @@ function withHunt() { const d = JSON.parse(JSON.stringify(FILES["kb/status/commo
     await x.M.boot(); await settle();
     check("(9) ⭐ " + hash + " is College Collections itself, so it carries no way back", !x.d.getElementById("cpl-back-needs"));
   }
-  for (const hash of ["#commons/details/decisions", "#commons/subjects", "#commons/subjects/held"]) {
+  for (const hash of ["#commons/details/decisions", "#commons/subjects", "#commons/subjects/disagree"]) {
     const x = load(hash);
     await x.M.boot(); await settle();
     const l = back(x, "commons");
@@ -82,22 +83,26 @@ function withHunt() { const d = JSON.parse(JSON.stringify(FILES["kb/status/commo
       check("(9) it comes first in the pane's tab order, a word link 24px tall", focusable[0] === l && /\.cpl-back-needs a \{[^}]*min-height:24px[^}]*text-decoration:underline/.test(fs.readFileSync("commons_back.js", "utf8")));
     }
   }
-  const front = load("#commons");
-  await front.M.boot(); await settle();
-  check("(9) the front page itself carries no back link", !front.d.getElementById("cpl-back-needs"));
-  // a tab opened from a Commons card carries it; the same tab from the side menu does not
-  const fromCard = front.d.querySelector('.cmf-card[data-key="programs"] .cmf-links a[href="#program-requirements/list"]');
-  fromCard.dispatchEvent(new front.w.MouseEvent("click", { bubbles: true, cancelable: true }));
-  await go(front, "#program-requirements/list");
-  const pl = back(front, "program-requirements");
-  check("(9) ⭐ a tab opened from a Commons card carries Back to CPL Commons", pl && txt(pl) === "Back to CPL Commons" && pl.getAttribute("href") === "#commons", pl ? txt(pl) : "none");
-  // Leaving for a tab outside the Commons drops it. (This went to #exhibits until S747, when Exhibits, the Exhibit
-  // titles card's own page, began to carry the link however it is reached.)
-  await go(front, "#cpl-pathways");
-  check("(9) leaving that tab drops it", !front.d.getElementById("cpl-back-needs"));
-  // Exhibits, the Exhibit titles card's own page, carries the way back however it is reached (Sam's Commons Clarity
-  // list: "the Exhibits pages lack back links"; S747 found #exhibits and #exhibits/held with none, opened cold).
-  for (const hash of ["#exhibits", "#exhibits/held"]) {
+  const home = load("#commons");
+  await home.M.boot(); await settle();
+  check("(9) #commons itself carries no back link", !home.d.getElementById("cpl-back-needs"));
+  // a tab a Commons link opens carries it (here a decision's Change it link); the same tab from the side menu does not
+  const decided = Object.assign({}, FILES["kb/status/program-requirements.json"], { calls: [{ title: "A parked college", view: { href: "#program-requirements/list" }, answer: { words: "Turn it back on.", at: "2026-11-06" } }] });
+  const rec = load("#commons/details/decisions", { files: { "kb/status/program-requirements.json": decided } });
+  await rec.M.boot(); await settle();
+  const change = rec.d.querySelector('#commons-root a[aria-label="Change it: A parked college"]');
+  change.dispatchEvent(new rec.w.MouseEvent("click", { bubbles: true, cancelable: true }));
+  await go(rec, "#program-requirements/list");
+  const pl = back(rec, "program-requirements");
+  check("(9) ⭐ a tab a Commons link opens carries Back to CPL Commons", pl && txt(pl) === "Back to CPL Commons" && pl.getAttribute("href") === "#commons" && rec.d.querySelectorAll("#cpl-back-needs").length === 1,
+    pl ? txt(pl) : "none");
+  // Leaving for a tab outside the Commons drops it. (This went to #exhibits until S747, when Exhibits began to carry the
+  // link however it is reached.)
+  await go(rec, "#cpl-pathways");
+  check("(9) leaving that tab drops it", !!pl && !rec.d.getElementById("cpl-back-needs"));
+  // Exhibits carries the way back however it is reached (Sam's Commons Clarity list: "the Exhibits pages lack back
+  // links"; S747 found #exhibits and #exhibits/held with none, opened cold; #exhibits/held lands in College Collections now).
+  for (const hash of ["#exhibits", "#exhibits/list"]) {
     const ex = load(hash);
     await ex.M.boot(); await settle();
     ex.w.dispatchEvent(new ex.w.CustomEvent("cpl-tab-activated", { detail: { tab: "exhibits" } })); await settle();
@@ -110,19 +115,23 @@ function withHunt() { const d = JSON.parse(JSON.stringify(FILES["kb/status/commo
   await settle();
   menu.w.dispatchEvent(new menu.w.CustomEvent("cpl-tab-activated", { detail: { tab: "program-requirements" } })); await settle();
   check("(9) ⭐ the same tab opened from the side menu carries none", !menu.d.getElementById("cpl-back-needs"));
-  // The Priority List says Back to Priority List (S756; renamed by Sam, 2026-11-30). A Detailed View visit never leaves
-  // the front page, so it needs no back link; the list's own links (the decision record) carry it.
-  const ny = load("#commons");
-  await ny.M.boot(); await settle();
-  const dec = ny.d.querySelector('#cmf-jobs a[href="#commons/details/decisions"]');
-  dec.dispatchEvent(new ny.w.MouseEvent("click", { bubbles: true, cancelable: true }));
-  await go(ny, "#commons/details/decisions");
-  check("(9) a view the Priority List opened keeps going back to Priority List", txt(back(ny, "commons")) === "Back to Priority List"
-    && back(ny, "commons").closest("nav").getAttribute("aria-label") === "Back to the Commons Priority List");
+  // The Priority List says Back to Priority List (S756; renamed by Sam, 2026-11-30). It stands in AI Assist, and the one
+  // link there that opens another tab is a parked group's own view.
+  const parked = { generated_at: "2026-12-25T00:00:00Z", order_of_operations: { stages: [], gates: {}, cards: [] }, card_items: [], items: [{ id: "programs", name: "Programs to rule on", card: "programs", pillar: "Collect",
+    list: "parked", metric: "3 programs", n: 3, to: "#program-requirements/list", parked: [{ k: "hold", n: 3, status: "parked", to: "#program-requirements/list" }] }] };
+  const desk = load("#commons/lists/assist", { files: { "kb/status/priority_items.json": parked } });
+  desk.w.eval(fs.readFileSync("commons_canonical_lists.js", "utf8"));
+  await desk.M.boot(); await settle();
+  desk.d.querySelector("#ccol-ai-park-b").click(); await settle();
+  desk.d.querySelector('#ccol-ai a[href="#program-requirements/list"]').dispatchEvent(new desk.w.MouseEvent("click", { bubbles: true, cancelable: true }));
+  await go(desk, "#program-requirements/list");
+  const toList = back(desk, "program-requirements");
+  check("(9) ⭐ a view the Priority List opened goes back to Priority List, and to nothing else", toList && txt(toList) === "Back to Priority List" && toList.getAttribute("href") === "#commons/lists/assist"
+    && toList.closest("nav").getAttribute("aria-label") === "Back to the Commons Priority List" && toList.closest("nav").querySelectorAll("a").length === 1, toList ? txt(toList.closest("nav")) : "none");
 
   // ── (10) collapse all but the college rows ──
   /* The page itself, drawn by its own module: #collect opens College Data Collection in the Commons bottom bar since
-     Sam's 2026-12-04 ruling, and the page stays the view where the front page cannot load. */
+     Sam's 2026-12-04 ruling, and the page stays the view where the bar cannot load. */
   const c = load("#commons");
   await c.w.CPL_COMMONS_DATA.boot(c.d.getElementById("commons-root"), ""); await settle();
   const word = c.d.getElementById("cdd-rowsonly"), wrap = c.d.querySelector(".cdd");

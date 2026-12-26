@@ -114,7 +114,7 @@ function load(hash, opt) {
   opt = opt || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div class="header" id="hdr" style="height:64px">COBI</div><div id="tab-commons"><div id="commons-root">Loading</div></div></body></html>',
     { url: "https://example.org/index.html" + (hash || ""), runScripts: "dangerously", pretendToBeVisual: true });
-  const w = dom.window, o = {}, fetched = [], scripts = [], reports = {}; w.CPL_COMMONS_FRONT_PAGE = true;
+  const w = dom.window, o = {}, fetched = [], scripts = [], reports = {};
   if (opt.width) w.innerWidth = opt.width;
   const hdr = { bottom: opt.headerBottom == null ? 64 : opt.headerBottom };
   w.document.getElementById("hdr").getBoundingClientRect = () => ({ top: hdr.bottom - 64, bottom: hdr.bottom, left: 0, right: 1280, width: 1280, height: 64 });

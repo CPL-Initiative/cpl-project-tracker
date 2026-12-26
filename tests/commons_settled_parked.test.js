@@ -72,16 +72,8 @@ function nothingNames(M) { return (M.cdc && M.cdc.nothing || []).map((c) => c.na
     const inGroup = exp.filter((n) => (pg.M.colleges.cor.noneList || []).some((c) => c.college === n));
     check("P4 cor parks the export requests and its x leaves them out", !inGroup.length || (ce && ce.n === inGroup.length && cor.x <= cor.n - inGroup.length), [ce, cor.x, cor.n, inGroup.length]);
   }
-  /* The drawn page. */
-  const doc = pg.w.document;
-  const sec = doc.getElementById("cmf-park");
-  check("P5 the Settled and parked section is drawn", !!sec && /^Done and parked: /.test(doc.getElementById("cmf-park-h").textContent), sec && sec.textContent.slice(0, 80));
-  check("P5 it is collapsed by default", sec && doc.getElementById("cmf-park-body").hasAttribute("hidden"));
-  check("P5 it carries no Prompt Bot and no prompt box", sec && !sec.querySelector(".cmf-cobi-pick, .cmf-job-pick, textarea, pre"));
-  const lines = sec ? Array.prototype.slice.call(sec.querySelectorAll('ul[data-job="stuck"] > li')) : [];
-  check("P5 one line per reason, each with its count", lines.length === (st.parked || []).length && lines.every((li) => +li.getAttribute("data-n") > 0), lines.length);
   const onList = (st.activeList || []).map((c) => c.name), parkedNames = [].concat.apply([], (st.parked || []).map((x) => x.names || []));
-  check("P5 every college appears exactly once", all.every((n) => (onList.indexOf(n) >= 0) + (parkedNames.indexOf(n) >= 0) === 1) && onList.length + parkedNames.length === all.length,
+  check("P5 ⭐ every college appears exactly once, on the list or parked with its reason", all.every((n) => (onList.indexOf(n) >= 0) + (parkedNames.indexOf(n) >= 0) === 1) && onList.length + parkedNames.length === all.length,
     [onList.length, parkedNames.length, all.length]);
   pg.w.close();
 

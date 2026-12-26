@@ -1,39 +1,40 @@
-// The CPL Commons' Subjects card and its list (S694; Sam, 2026-11-20: "don't we need a commons card for subjects to
-// house the common subjects and local subject titles we'll be establishing from catalog data?").
+// The CPL Commons' Subjects list (S694; Sam, 2026-11-20: "don't we need a commons card for subjects to house the common
+// subjects and local subject titles we'll be establishing from catalog data?"). The card went with the old front page.
+// Its list stands at #commons/subjects, and the titles to check are a job on the Priority List.
 //
-// WHAT THIS GUARDS (each a way the card or the list would mislead):
-//   (1) ⭐ the card sits first in Curate, before Courses and M-IDs (Step a and b come before Step c, the M-ID);
-//   (2) ⭐ each Step b figure opens what it counts: the drafted titles and the colleges open #commons/subjects, the
-//       one-sided codes open #commons/subjects/disagree, and Step a's figure opens the Common Subjects Reference;
-//   (3) a missing titles file reads TBA on the card and the page still draws;
+// WHAT THIS GUARDS (each a way the list or its job would mislead):
+//   (2) ⭐ the job counts the titles to check, each reason counted, opens #commons/subjects/disagree and carries the name
+//       that list is headed by;
+//   (3) with no titles file the job leaves the Priority List, the goal's measure claims no figure, and the list says
+//       which file did not answer;
 //   (4) the list opens from its address, from a college's address and from the curator's list address, and a college
 //       whose catalog prints no names reads TBA (in its row and in each code's title);
 //   (5) a press on a college moves the address, and the view reports it (every view has an address);
 //   (6) the tables carry th scope, a labeled scrolling region, and the view stores nothing;
+//   (7) the labels, the Not in catalog and Not read yet chips, and the list of every code with no title;
+//   (8) the recommendations beside a row, never a value, and a noncredit code's own reason, courses and categories;
 //   (8b) ⭐ Sam, 2026-11-25: a recommendation draws CPL_COMMONS.confBar from its 0-100 confidence, never a level word;
-//   (12) S756 (Sam, 2026-11-29: "the cards can summarize where we are with them"): ⭐ the card holds no quick links;
-//       Collect, Curate and Connect start folded behind a button with aria-expanded; the titles check's Where to act
-//       link reads the job's name.
+//   (9) a local code opens its courses in a panel, credit and noncredit apart, at its own address;
+//   (10) the noncredit subject titles stand under their COCI category at their own address;
+//   (11) one list of every code, with a credit and noncredit filter that is never stored;
+//   (12) an enhanced noncredit course says so on its row;
+//   (13) ⭐ S722 (Sam, 2026-11-24: "no one outside of the map team knows we call you sky"): no view of the list names Sky.
 // The fixture (tests/fixtures/local_subject_titles_fixture.json) stands in for the live file, so these hold whatever
 // catalogs are filed later.
 //
 // Run from repo root: `npm test` (or `node tests/commons_subjects.test.js`).
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
+const B = require("../scripts/build_priority_items.js");
 
 const results = [];
-function check(name, cond) { results.push([name, !!cond]); }
+function check(name, cond, why) { results.push([name, !!cond, why]); }
 function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim(); }
 
 const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_jobs.js", "commons_front.js", "commons_subjects.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
 const FIX = JSON.parse(fs.readFileSync("tests/fixtures/local_subject_titles_fixture.json", "utf8"));
 const FILES = {
-  "kb/status/commons.json": JSON.parse(fs.readFileSync("kb/status/commons.json", "utf8")),
-  "kb/status/program-requirements.json": JSON.parse(fs.readFileSync("kb/status/program-requirements.json", "utf8")),
-  "kb/status/commons_data.json": JSON.parse(fs.readFileSync("kb/status/commons_data.json", "utf8")),
-  "kb/reference/industry_credential_skills.json": JSON.parse(fs.readFileSync("kb/reference/industry_credential_skills.json", "utf8")),
   "kb/status/local_subject_titles.json": FIX,
-  "kb/status/mid_readiness.json": JSON.parse(fs.readFileSync("kb/status/mid_readiness.json", "utf8")),
   "kb/status/noncredit_subject_titles.json": { _rule: "Two headings are one title when they are equal after folding.",
     mq: { "Parenting": { mq_discipline: "Parent Education: Noncredit", common_code: "PARN" }, "Citizenship for Immigrants": { mq_discipline: "Citizenship: Noncredit", common_code: null } },
     programs: [{ slug: "p1", college: "Program One" }, { slug: "p2", college: "Program Two" }],
@@ -53,7 +54,7 @@ const FILES = {
 function load(hash, files) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="tab-commons"><div id="commons-root">Loading</div></div></body></html>',
     { url: "https://example.org/index.html" + (hash || ""), runScripts: "dangerously" });
-  const w = dom.window, o = {}; w.CPL_COMMONS_FRONT_PAGE = true;
+  const w = dom.window, o = {};
   let writes = 0;
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in o ? o[k] : null), setItem: (k, v) => { writes++; o[k] = String(v); }, removeItem: (k) => { delete o[k]; } }, configurable: true });
   const all = Object.assign({}, FILES, files || {});
@@ -67,63 +68,39 @@ function load(hash, files) {
 }
 const tick = () => new Promise((r) => setTimeout(r, 0));
 async function settle() { for (let i = 0; i < 30; i++) await tick(); }
+/* What a view draws, its words and its labels, with the scripts and styles left out. Markup, so two joined words never hide one. */
+function drawn(d) { const c = d.body.cloneNode(true); c.querySelectorAll("script, style").forEach((n) => n.remove()); return c.innerHTML; }
+/* The Priority List as data, over the committed files with this titles file (null for none). */
+async function model(titles) {
+  const p = await B.loadPage({ files: { "kb/status/local_subject_titles.json": titles } }), jobs = p.F.jobItems(p.M, p.F.needsModel(p.M), {});
+  p.w.close();
+  return { jobs: jobs, job: jobs.find((x) => x.key === "titles"), titled: p.F.GOAL_METRICS.local_codes_titled(p.M) };
+}
 
 (async function () {
-  /* (1)-(2) the card on the front page */
-  let x = load("#commons");
+  /* (2) the job on the Priority List, beside the list it opens */
+  const m = await model(FIX), job = m.job || {};
+  let x = load("#commons/subjects/disagree");
   await x.M.boot(); await settle();
   let d = x.d;
-  const curate = Array.from(d.querySelectorAll(".cmf-group")).find((g) => txt(g.querySelector(".cmf-group-h")) === "Curate");
-  const first = curate && curate.querySelector(".cmf-card");
-  check("(1) ⭐ Subjects is the first card in Curate", first && first.getAttribute("data-key") === "subjects" && txt(first.querySelector(".cmf-card-t")) === "Subjects");
-  check("(1) Courses and M-IDs follows it", curate && curate.querySelectorAll(".cmf-card")[1].getAttribute("data-key") === "courses");
-  const links = Array.from(first.querySelectorAll(".cmf-body a"));
-  const by = (t) => links.find((l) => txt(l).indexOf(t) >= 0 && !l.hasAttribute("data-onpage"));
-  check("(2) ⭐ the drafted titles open the subjects list", by("3 local titles") && by("3 local titles").getAttribute("href") === "#commons/subjects");
-  check("(2) ⭐ the colleges open the subjects list", by("1 of 2 colleges") && by("1 of 2 colleges").getAttribute("href") === "#commons/subjects");
-  check("(2) the titles to check open their list, each reason counted", by("3 titles to check") && by("3 titles to check").getAttribute("href") === "#commons/subjects/disagree"
-    && /\(1 not in catalog, 2 not read yet, 0 blocked\)/.test(txt(first)) && !/on hold/.test(txt(first)));
-  check("(2) Step a's figure opens the Common Subjects Reference", links.some((l) => l.getAttribute("href") === "#commons/lists/subjects" && /disciplines settled/.test(txt(l))));
-  const shown = (() => { const c = d.body.cloneNode(true); c.querySelectorAll("script, style").forEach((n) => n.remove()); return txt(c).replace(/SkyView/g, ""); })();
-  check("(2) ⭐ S722 (Sam, 2026-11-24: \"no one outside of the map team knows we call you sky\"): the Commons never names Sky in rendered text",
-    !/\bSky\b/.test(shown) && shown.length > 500);
-  check("(2) the card names who does each check", /Owner: the Courses bot/.test(txt(first)) && /Who: the nightly data collection/.test(txt(first)) && /(Owner: a curator|Done: all)/.test(txt(first)));
-  /* Sam's mock of 2026-11-23: the share of courses under a Confident code, then four checks under Collect, Curate and
-     Connect, each with a Where to act line. */
-  const stages = Array.from(first.querySelectorAll(".cmf-stage")).map(txt);
-  const checks = Array.from(first.querySelectorAll(".cmf-check-h > strong")).map(txt);
-  check("(2) ⭐ four checks under Collect, Curate and Connect, each with its Where to act line",
-    stages.join(",") === "Collect,Curate,Connect" && checks.join("|") === "1. Each college’s own subject titles|2. A common code at 90 or better for every local code|3. No course held for want of a code|4. Re-mint scopes ready"
-    && first.querySelectorAll(".cmf-act").length === 4 && Array.from(first.querySelectorAll(".cmf-act")).every((p) => /^Where to act:/.test(txt(p)) && p.querySelector("a")), stages + " " + checks);
-  /* (11) the quick links and the folded stages (S718) */
-  /* S756 (Sam, 2026-11-29: "the cards can summarize where we are with them"): the card holds no quick links; the Jobs
-     sidebar holds the one ranked list. The stages still start folded, and a Where to act link to a job's own view
-     reads the job's name. */
-  check("(12) ⭐ the card holds no quick links: it summarizes, the Jobs list ranks", !first.querySelector("#cmf-subj-quick, .cmf-quick"));
-  const sb = Array.from(first.querySelectorAll("button.cmf-stage-b"));
-  check("(12) ⭐ Collect, Curate and Connect start folded, each behind a button with aria-expanded", sb.length === 3 && sb.every((b) => b.getAttribute("aria-expanded") === "false"
-    && d.getElementById(b.getAttribute("aria-controls")).hasAttribute("hidden")));
-  const collectB = sb.find((b) => txt(b) === "Collect");
-  collectB.click();
-  check("(12) the stage word opens it", collectB.getAttribute("aria-expanded") === "true" && !d.getElementById("cmf-subj-stage-collect").hasAttribute("hidden"));
-  const toTitles = Array.from(d.querySelectorAll("#cmf-subj-check-1 .cmf-act a")).find((l) => l.getAttribute("href") === "#commons/subjects/disagree");
-  check("(12) ⭐ the titles check's Where to act link reads the job's name, Subject titles to check", toTitles && txt(toTitles) === "Subject titles to check", toTitles && txt(toTitles));
-  collectB.click();
-  check("(12) the stage word folds it again", collectB.getAttribute("aria-expanded") === "false" && d.getElementById("cmf-subj-stage-collect").hasAttribute("hidden"));
-  check("the card's link row opens the list", Array.from(first.querySelectorAll(".cmf-links a")).some((l) => l.getAttribute("href") === "#commons/subjects"));
-  check("the fold key is known", x.w.CPL_COMMONS_FRONT.KEYS.indexOf("subjects") >= 0);
+  check("(2) ⭐ the titles to check open their list, each reason counted, as the list itself counts them", job.to === "#commons/subjects/disagree" && job.n === 3
+    && job.metric === "3 codes (1 not in catalog, 2 not read yet)" && d.querySelectorAll(".csb-codes tbody tr").length === 3
+    && /3 titles to check \(1 not in catalog, 2 not read yet, 0 blocked\)/.test(txt(d.querySelector(".csb-stamp"))) && !/on hold/.test(txt(d.querySelector("#commons-root"))), job.metric + " | " + txt(d.querySelector(".csb-stamp")));
+  check("(2) ⭐ the job reads the name its list is headed by, Subject titles to check", job.name === "Subject titles to check" && txt(d.getElementById("csb-h")) === job.name, job.name + " | " + txt(d.getElementById("csb-h")));
 
   /* (3) no titles file */
-  x = load("#commons", { "kb/status/local_subject_titles.json": undefined });
+  const none = await model(null);
+  check("(3) with no titles file the job leaves and the others stand, and the goal's measure claims no figure", m.titled && m.titled.n === 3 && m.titled.of === 6
+    && !none.job && none.jobs.length > 5 && none.titled === null, none.jobs.length + " jobs, " + JSON.stringify(none.titled));
+  x = load("#commons/subjects", { "kb/status/local_subject_titles.json": undefined });
   await x.M.boot(); await settle();
-  const sc = x.d.querySelector('.cmf-card[data-key="subjects"]');
-  check("(3) a missing titles file reads TBA and the page still draws", sc && /Local subject titles: TBA/.test(txt(sc)) && x.d.querySelectorAll(".cmf-card").length === 10);
+  check("(3) the list says which file did not answer", /^The subjects list could not be read \(kb\/status\/local_subject_titles\.json answered 404\)\./.test(txt(x.d.getElementById("commons-root"))), txt(x.d.getElementById("commons-root")));
 
   /* (4) the list from its address */
   x = load("#commons/subjects");
   await x.M.boot(); await settle();
   d = x.d;
-  check("(4) ⭐ #commons/subjects opens the list", txt(d.getElementById("csb-h")) === "Subjects" && d.querySelector(".cmf-card") === null);
+  check("(4) ⭐ #commons/subjects opens the list", txt(d.getElementById("csb-h")) === "Subjects" && d.querySelectorAll(".csb-table").length === 2);
   const beta = d.querySelector('tr[data-college="beta"]');
   check("(4) ⭐ a college whose catalog prints no names reads TBA", beta && txt(beta.children[3]) === "TBA");
   check("(4) a college that prints names reads its count", txt(d.querySelector('tr[data-college="alpha"]').children[3]) === "3 of 4 codes");
@@ -306,6 +283,16 @@ async function settle() { for (let i = 0; i < 30; i++) await tick(); }
   await x.M.boot(); await settle();
   check("(4) an unknown college says so and shows every college", /No college with a catalog on file is named nowhere/.test(txt(x.d.querySelector(".csb-note"))) && x.d.querySelectorAll(".csb-codes tbody tr").length === 6);
 
+  /* (13) no view of the list names Sky */
+  const named = [];
+  for (const v of ["", "/alpha/MATH", "/disagree", "/noncredit"]) {
+    const p = load("#commons/subjects" + v);
+    await p.M.boot(); await settle();
+    const said = drawn(p.d).match(/.{0,40}\bSky\b.{0,40}/);
+    if (said || !p.d.querySelector(".csb-table tbody tr")) named.push("#commons/subjects" + v + ": " + (said ? said[0] : "drew no table"));
+  }
+  check("(13) ⭐ no view of the list names Sky, in its words or its labels", !named.length, named.join(" | "));
+
   /* (6) the tables */
   d = x.d;
   check("(6) every header cell carries a scope", Array.from(d.querySelectorAll(".csb-table th")).every((th) => th.getAttribute("scope")));
@@ -315,7 +302,7 @@ async function settle() { for (let i = 0; i < 30; i++) await tick(); }
   check("(6) tokens only: no raw hex in the list's CSS", !/#[0-9a-fA-F]{3,8}\b/.test(CSS));
 
   const failed = results.filter((r) => !r[1]);
-  results.forEach((r) => console.log((r[1] ? "PASS " : "FAIL ") + r[0]));
+  results.forEach((r) => console.log((r[1] ? "PASS " : "FAIL ") + r[0] + (r[1] || r[2] == null ? "" : "\n     " + String(r[2]).slice(0, 400))));
   console.log("\n" + (results.length - failed.length) + "/" + results.length + " checks passed");
   process.exit(failed.length ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

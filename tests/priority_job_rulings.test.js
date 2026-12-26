@@ -275,12 +275,19 @@ function NSFIX(extra) {
   const builtText = JSON.stringify(now.items.map((x) => [x.metric, x.prompt, x.sweep_prompt, x.sam_acted.map((a) => a.what)]));
   const hit = builtText.match(MDYY);
   check("(D1) ⭐ no M-D-YY date is left in the built list's metrics, prompts and acts", !hit, hit && builtText.slice(Math.max(0, hit.index - 60), hit.index + 20));
-  const drawn = pgPage.w.document.body.textContent || "";
-  const hit2 = drawn.match(MDYY);
-  check("(D1) ⭐ no M-D-YY date is left in the drawn page's text", /Acted on this [A-Z][a-z]{2} \d{1,2}, \d{4}/.test(drawn) && !hit2, hit2 ? drawn.slice(Math.max(0, hit2.index - 60), hit2.index + 20) : drawn.length);
-  const acted = Array.from(pgPage.w.document.querySelectorAll("[data-acted]")).map((e) => e.getAttribute("data-acted"));
-  check("(D1) data-acted keeps the ISO date", acted.every((s) => /^\d{4}-\d{2}-\d{2}$/.test(s)), acted.slice(0, 5));
+  check("(D1) every act keeps its ISO date", now.items.every((x) => x.sam_acted.every((a) => /^\d{4}-\d{2}-\d{2}/.test(a.date))), now.items.filter((x) => x.sam_acted.some((a) => !/^\d{4}/.test(String(a.date)))).map((x) => x.id));
   pgPage.w.close();
+
+  /* The misfiled courses' own filed rulings: a ruled course leaves the count. The page once could stop reading the file with no test the wiser
+     (a deliberate break, 2026-12-26). */
+  const MF = "kb/reference/misfile_rulings.json", filed = JSON.parse(fs.readFileSync(MF, "utf8")), heldRows = JSON.parse(fs.readFileSync("kb/reference/misfile_held.json", "utf8")).rows;
+  const openWith = async (rulings) => {
+    const d = await B.build({ now: "2026-12-26T00:00:00Z", head: "0123456789abcdef0123456789abcdef01234567", files: { [MF]: Object.assign({}, filed, { rulings }) } });
+    return Number(((/^([\d,]+) courses? to rule on/.exec((d.items.filter((x) => x.id === "misfile")[0] || {}).metric || "") || [])[1] || "").replace(/,/g, ""));
+  };
+  const some = filed.rulings.slice(3), ruledIds = new Set(some.map((r) => r.mid)), want = heldRows.filter((x) => !ruledIds.has(x.mid)).length;
+  const none = await openWith([]), left = await openWith(some);
+  check("(misfile) \u2b50 a course with a filed ruling leaves the job's count", none === heldRows.length && left === want && want < none, [none, heldRows.length, left, want]);
 
   let fail = 0;
   results.forEach(([n, ok, why]) => { console.log((ok ? "PASS " : "FAIL ") + n + (ok ? "" : "\n     " + JSON.stringify(why))); if (!ok) fail++; });

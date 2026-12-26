@@ -401,14 +401,15 @@
   }
   /* A rebuild published newer files (rebuilt(), below): the reads after it go past every cache. */
   var READ = { tag: "" };
+  function stamped(url) { return READ.tag ? url + (url.indexOf("?") < 0 ? "?" : "&") + READ.tag : url; }
   function getJSON(url) {
-    return fetch(url + READ.tag).then(function (r) {
+    return fetch(stamped(url)).then(function (r) {
       if (!r.ok) throw new Error(url + " (" + r.status + ")");
       return readBody(r);
     });
   }
   function fetchText(url) {
-    return fetch(url + READ.tag).then(function (r) {
+    return fetch(stamped(url)).then(function (r) {
       if (!r.ok) throw new Error(url + " (" + r.status + ")");
       if (r.text) return r.text().then(function (t) {
         if (t) return t;
@@ -2734,8 +2735,8 @@
   }
   /* ── Phase 1, one slim bar under the masthead (Sam, 2026-12-24: "a magic progress bar at the top that showed where we've
      been, are going, and eta") ──
-     Every figure is the front page's own: scripts/build_priority_items.js writes commons_front.js phaseOne into
-     kb/status/priority_items.json as `phase1`, so the two pages cannot disagree. A bar has three parts: done before, done in
+     Every figure is commons_front.js phaseOne's, which scripts/build_priority_items.js writes into
+     kb/status/priority_items.json as `phase1`, so this bar and the Priority List cannot disagree. A bar has three parts: done before, done in
      the last 14 days (the days its date is worked out from) and left. A figure the file does not hold reads TBA. */
   function phaseDay(iso, short) {
     var t = new Date(String(iso || "").slice(0, 10) + "T12:00:00Z");
@@ -2860,13 +2861,13 @@
     var list = bootList(state.host, state.tab + (state.job ? "/job/" + state.job : ""), { noted: state.noted, again: true });
     return Promise.all([PRIO.asked, list]).then(function () {
       state.words = words;
-      if (had && !document.activeElement.closest(".ccol")) REFRESH.line.focus();   /* the button waits, disabled, while a rebuild runs */
+      if (had && !(document.activeElement && document.activeElement.closest(".ccol"))) REFRESH.line.focus();   /* the button waits, disabled, while a rebuild runs */
     });
   }
   /* The rebuild is published, about 20 minutes after the press, so someone may be typing: the figures move and nothing else is redrawn. The open
      list reads its files again when it is next opened, and so do the Collect bar's. */
   function rebuilt() {
-    READ.tag = "?r=" + Date.now();
+    READ.tag = "r=" + Date.now();
     forget(true);
     if (window.CPL_COMMONS && CPL_COMMONS.again) CPL_COMMONS.again();
     return loadPriority();

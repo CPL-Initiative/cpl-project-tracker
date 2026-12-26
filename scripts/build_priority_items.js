@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* kb/status/priority_items.json: the CPL Commons Priority List as data, written from the same code the page runs
    (COBIx's note, 2026-12-02). The page's jobItems, jobNote, jobStates, nextNeed, jobActs and actDay in
-   commons_front.js make each item; this script only loads the page in jsdom, the way tests/commons_needs_you_queue.test.js
+   commons_front.js make each item; this script only loads the page in jsdom, the way a test
    does, against the committed files, and writes what the page drew. Nothing about a job is restated here.
 
    WHAT IT ADDS. Per item: the owner bot (kb/reference/cobi_area_bots.json, through the page's botFor), whether the job
@@ -10,9 +10,8 @@
    percent (kb/reference/commons_card_goals.json, measured by the page's GOAL_METRICS): one card_item, kept off the
    Priority List under its own key.
 
-   LIVE READS. The build reads no network: every Supabase read the page makes is answered with a failure, so each
-   figure is the committed files' figure, exactly what the page shows when a live read fails. live_overlay names what
-   the page puts on top in a browser.
+   LIVE READS. The build reads no network: every Supabase read the code makes is answered with a failure, so each figure is the committed
+   files' figure. live_overlay names what a job's round in College Collections reads on top, in a browser.
 
    WHERE IT RUNS. Main only: .github/workflows/commons-data-main.yml runs it after each merge and commits the file with
    the Commons data. A PR never commits it (scripts/check_generated.sh fails a branch that does).
@@ -30,21 +29,17 @@ const ROOT = path.resolve(__dirname, "..");
 const OUT = "kb/status/priority_items.json";
 const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_data.js", "commons_jobs.js", "commons_front.js", "commons.js"];
 
-/* What the page overlays live on each job's figure, in a browser; a job with none reads null. Every item's sam_acted
-   is also marked applied or waiting by a live read of kb_curation (the rulings file, RULED in commons_front.js). */
+/* What a job's round in College Collections reads live when it opens (commons_jobs.js, rounds), so an item answered since the build is no
+   longer asked about. The job's own count is the build's until the next one. A job with no round reads null. */
+const ROUND = (field, file) => "its round reads the answers filed since the build (kb_curation, field " + field + ")" + (file ? " over " + file : "") + ": an answered item leaves the round";
 const LIVE_OVERLAY = {
-  held: "the Subjects saves read live (commons_subjects.js liveFigures over kb_curation): the held codes a save released since the build leave the count",
-  titles: "the Subjects saves read live (commons_subjects.js liveFigures over kb_curation): a title saved since the build leaves the count",
-  foldretire: "the retire-or-keep rulings in kb/reference/foldretire_rulings.json, and any newer kb_curation field cid_pattern_fold_retire rows read live (Range-paged): a ruled M-ID leaves the count",
-  doubt: "the rulings read live (kb_curation, field ccr_procedure_request, Range-paged): a card ruled on since the build leaves the count",
-  owed: "the rulings read live (kb_curation, field ccr_procedure_request, Range-paged): a card whose ruling is found leaves the count",
-  foldlook: "the fold-or-keep rulings in kb/reference/foldlook_rulings.json, and any newer kb_curation field cid_pattern_fold_look rows read live (Range-paged): a ruled course leaves the count",
-  misfile: "the rulings in kb/reference/misfile_rulings.json, and any newer Courses List ruling read live (kb_curation, field ccr_procedure_request, Range-paged): a ruled course leaves the count, and the job leaves the numbered list once every course is ruled",
-  exhibit: "the held exhibit title saves read live (heldLive, Range-paged): a title named since the build leaves the count",
-  hunt: "the hand-overs read live (rpc commons_handover_summary): a course handed over since the build leaves the count",
-  nosubj: "the exhibit subject saves read live (kb_curation field subj_override, Range-paged) and the rulings in kb/reference/nosubj_subject_rulings.json: a credential whose subject is now on file leaves the count; a ruling that is not yet loaded is annotated and does not drop the count",
-  terms: "the hand-overs read live (rpc commons_handover_summary): a term report handed over leaves the count",
-  cor: "the hunt-or-ask rulings read live (kb_curation, field cor_source_ruling, course_id COR:<slug>, Range-paged) over kb/reference/cor_source_rulings.json: a ruling filed since the build moves a college between await your ruling, COBI keeps hunting and you'll ask, and never leaves the count; a hand-over or a load clears a row"
+  misfile: ROUND("ccr_procedure_request", "kb/reference/misfile_rulings.json"),
+  doubt: ROUND("ccr_procedure_request"),
+  confirm: ROUND("discipline and discipline_bulk_confirm"),
+  codes: ROUND("subject_decision"),
+  foldlook: ROUND("cid_pattern_fold_look", "kb/reference/foldlook_rulings.json"),
+  foldretire: ROUND("cid_pattern_fold_retire", "kb/reference/foldretire_rulings.json"),
+  nosubj: ROUND("subj_override", "kb/reference/nosubj_subject_rulings.json")
 };
 
 /* The SHA-256 of the fields that say whether a job moved: its metric, count, pillar states, Sam's acts and recheck
@@ -124,15 +119,14 @@ function headSha() {
   catch (e) { return process.env.GITHUB_SHA || null; }
 }
 
-/* Load the page in jsdom over the committed files (files overrides any path, null for a missing file), boot it the way
-   commons.js does, and return the page's model and module. */
+/* Load the Commons' code in jsdom over the committed files (files overrides any path, null for a missing file), read its model and
+   return the model and the module. Nothing is drawn. */
 async function loadPage(opts) {
   const { JSDOM } = require("jsdom");
   const files = (opts && opts.files) || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div class="cpl-tab-pane" id="tab-commons"><div class="main-container"><div id="commons-root">Loading</div></div></div></body></html>',
     { url: "https://example.org/index.html#commons", runScripts: "dangerously", pretendToBeVisual: true });
   const w = dom.window, store = {};
-  w.CPL_COMMONS_FRONT_PAGE = true;   /* the jobs are still the old front page's own code; no address opens it (commons.js) */
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
   w.Element.prototype.scrollIntoView = function () {};
   w.CPL_SESSION = { get: () => null, isFresh: () => true, ensureFresh: () => Promise.resolve(null),
@@ -158,15 +152,10 @@ async function loadPage(opts) {
     t.textContent = fs.readFileSync(path.join(ROOT, f), "utf8");
     w.document.body.appendChild(t);
   }
-  const F = w.CPL_COMMONS_FRONT;
-  let booted = null;
-  const boot = F.boot;
-  F.boot = function () { booted = boot.apply(this, arguments); return booted; };
-  await w.CPL_COMMONS.boot();
-  for (let i = 0; i < 40 && !booted; i++) await new Promise((r) => setTimeout(r, 0));
-  if (!booted) throw new Error("the Commons page never booted its front page");
-  const M = await booted;
-  for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 0));   /* the live reads fail and the page settles */
+  /* The status file with its run logs (commons.js load), then the model and every file its job list reads (commons_front.js load). The
+     decisions waiting on a person come from those run logs. */
+  const F = w.CPL_COMMONS_FRONT, C = w.CPL_COMMONS, r = await C.load(), M = await F.load(r.data);
+  M._opts = { decisions: C.decisions(r.data, r.S, r.S.__marksRead) };
   return { w, F, M, dom };
 }
 

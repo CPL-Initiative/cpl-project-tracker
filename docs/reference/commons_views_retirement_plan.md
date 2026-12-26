@@ -22,13 +22,15 @@ Ranked by what breaks first.
    `commons_front.js:364,376` call `CPL_COMMONS_DATA.slugOf/model/filterOf`. And
    `scripts/build_priority_items.js:31` runs it in Node from `commons-data-main.yml:342`, which exits 1: deleting it
    turns `main` red. **Item 11 cannot retire while the front page and the Priority List build stand.**
+   *Since step 8 of College Collections (S879, 2026-12-25) the old front page is gone. The Collect bar and a course's panel, which need
+   `commons_data.js`, open over the one view, and the build reads the model in `commons_front.js` without drawing it.*
 2. **The deploy asserts `cr_reference.js`.** `pages.yml:233` (and `kb/cr_reference_worklist.json` at :232,
    `prototype/cer_triage_redesign_v1.html` at :238). The CCRR PR edits pages.yml or Pages fails.
 3. **The status builder emits legacy addresses, and the front page keys history by them.**
    `kb/_build_commons_status.py` writes `#program-requirements` (:140), `#exhibits` (:214), `#coci-lookup/...`
    (:377, 437, 444, 716), `#cr-reference` (:550), `#canonical-subj4` (:655) and `#commons/case/<id>` (:1568).
    `commons_front.js:538,548` and `commons_curation_eta.js:37-38` key day-over-day queue history by these strings.
-   A redirect without an alias resets every trend. **Wave 1 cannot redirect `#commons/case/<id>`** while :1568 emits it.
+   (`commons_curation_eta.js` went with the old front page, step 8.) A redirect without an alias resets every trend. **Wave 1 cannot redirect `#commons/case/<id>`** while :1568 emits it.
 4. **`exhibit_progress.js` is CER's, not the Exhibits tab's** (`credential_reference.js:5735`). Retire it with CER.
 5. **`#commons/lists` borrows from the modules it replaces.** It reads `window.CPL_UC_DETAILS` only if a legacy
    module already loaded it (`commons_canonical_lists.js:1064`); only `coci_lookup.js` and `unified_courses.js`
@@ -40,6 +42,7 @@ Ranked by what breaks first.
 7. **Commons Subjects is tied to the front page in both directions.** `commons_front.js:2681-2789` embeds
    `CPL_COMMONS_SUBJECTS.embed*` and reads `.liveFigures` (:3699, 4141); `commons_subjects.js` reads
    `CPL_COMMONS_RULINGS`, defined in `commons_front.js:3706`. CSR's `/local` loads it too (`csr_local_subjects.js:244`).
+   *The embed went with the old front page (step 8); `CPL_COMMONS_RULINGS` stays in `commons_front.js` until item 14.*
 8. **Four legacy modules load eagerly in both HTMLs (Rule 4)** and add listeners at load: `canonical_subj4.js`,
    `credential_reference.js`, `statewide_interactive.js`, `unified_courses.js` (index.html:17483-18234).
    `tests/fold_issuer_single_source_test.py:80` asserts a script-tag order. `canonical_subj4.js:51-60` relies on
@@ -175,6 +178,10 @@ Design, in two steps so the first ships without a model:
 
 ## 4. Fold, or keep as a lean tool
 
+**SkyView stays (Sam, 2026-12-25: *"I want to keep SkyView, just in case it comes up as a linked view."*).** It is none of the old views, and a link to
+it leads to a live one (`tests/cc_link_map.test.js` holds this). Default, his to change: when the old Courses list (`coci_lookup.js`) goes, its *Open in
+SkyView* link moves to the Courses list of College Collections.
+
 | View | Recommendation | Why |
 |---|---|---|
 | CCR (`unified_courses.js`) | **Finish the existing retirement** into `coci_lookup.js`'s Courses card first (PR 10); by PR 15 the card's Rename, Set the discipline and Confirm move into `#commons/lists/courses` | The card and its edits already live in `coci_lookup.js`; a third editor duplicates it |
@@ -192,7 +199,8 @@ Design, in two steps so the first ships without a model:
 | CCRR (`cr_reference.js`) | **Fold** into `#commons/lists/crs`, its queue-state filters as list filters | 1,904 confirms in 30 days: the second-heaviest surface, so it moves after AI Assist is proven |
 
 The front page (`commons_front.js`) stays the home until `#commons/lists` carries its jobs and prompts; that is the
-last decision, after Wave 3.
+last decision, after Wave 3. **Decided (Sam, 2026-12-25): one view, College Collections, at `#commons`.** Its steps 1 to 7 gave AI Assist the
+jobs and prompts, and step 8 took the old page out ([plan](../plans/college_collections_plan.md)).
 
 ## 5. PR by PR
 
@@ -262,14 +270,14 @@ it touches writes, sign-in, workflows or pages.yml, which makes it high-risk and
 12. CER: overrides into the Exhibits and Credentials adapters; `exhibit_progress.js` retires here; Procedures stays;
     `tests/_cer_views.js` and its about 30 tests are rewritten or deleted with it; the eager tag and the
     `fold_issuer_single_source_test` order assertion.
-13. Front page stops embedding Commons Subjects (`commons_front.js:2681-2789`) and owns `CPL_COMMONS_RULINGS` on
-    its own; about 25 front-page tests move off `commons_subjects.js`.
+13. **Done with College Collections step 8 (S879).** The old front page went, and the Subjects embed with it. `CPL_COMMONS_RULINGS` stays in
+    `commons_front.js`, whose only reader is now the old Subjects list; it goes with item 14.
 14. Commons Subjects retires into `#commons/lists/subjects`; the rapid round is AI Assist with the nightly guesses.
 15. Courses: the `ccCard` edits (Rename, Set the discipline, Confirm) move into the Courses adapter in
     `#commons/lists/courses`; `#coci-lookup` keeps only the local-course lookup, each row linking to its common-course
     row; Gather moves to Collect. After this PR there is one course editor.
 
-**Last.** Decide the front page, then revisit folding the Collect view (`#commons/bar/*`; the `commons_data.js`
+**Last.** The front page is decided (above). Then revisit folding the Collect view (`#commons/bar/*`; the `commons_data.js`
 model stays). Program Requirements and Exhibit Adoption stay as lean tools reached from `#commons/lists` rows. Remove the stale `cobi_nav` rows with a guarded delete and a receipt, or leave them and say so.
 
 ## 6. COBIx's answers (#5140, 2026-12-19, No blockers on 0a2482c8)

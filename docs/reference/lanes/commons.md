@@ -98,6 +98,15 @@ name, the Phase 1 bar, the cards and AI Assist, with the lock where the list goe
 card's *100% means* line. Found on the way, and fixed: signing in on an address that names a credential emptied the list (its words were encoded twice), a
 side panel covered the lists instead of standing beside them, the details panel ran off a window of 901 to 1,080 pixels, and a late read dropped the
 keyboard's place. `tests/cc_one_view.test.js` holds all of it, and `scripts/cc_link_map.js` now starts at `#commons` and opens the bar's six tabs.
+**BUILT (`claude/cc-step-8b-removal`, S879), step 8, the removal:** the old front page's drawing is gone: its cards, their folds and checks, the Priority List
+sidebar, the Phase 1 widget and its chart, the needs-you queue, `commons_curation_eta.js`, the live reads that only redrew its cards, and the test switch.
+`commons_front.js` went from 6,476 lines to 2,882 and `commons.js` from 1,520 to 528. What stays in `commons_front.js`: the model, the job list as data
+(`scripts/build_priority_items.js` reads both through `load()`, with nothing drawn), the Collect bar, a course's hand-over panel, and the filed rulings the
+old Subjects list still marks (item 14). `kb/status/priority_items.json` came out the same but for each job's `live_overlay` line, which now names the round that
+reads its saves. The bar's Outlines tab says how many colleges' catalogs were checked, a line only the old card held. The tests that drew the old page moved to
+the model, the bar, the panel or the decision record, or went with the drawing: the pull request names each. `loadPage({ files })` in the build script gives a
+test the finished model over the committed files with any of them replaced. **NEXT:** retirement items 12, 14 and 15 (13 is done).
+**RULED (Sam, 2026-12-25, `r-skyview-stays-sam-2026-12-25`): SkyView stays,** *"just in case it comes up as a linked view"*. It is a live view, never one to retire.
 **NEXT:** the removal (the old page's drawing, its switch and its tests), then retirement plan items 12 to 15.
 
 **BUILT (`claude/term-report-box-home`, S879), step 8, a loss put right:** a term report is handed over in AI Assist's panel for its job (`handNode` in

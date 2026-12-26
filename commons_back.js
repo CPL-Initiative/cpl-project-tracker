@@ -1,9 +1,9 @@
 /* commons_back.js — the way back to the CPL Commons (#3566, design decision 4; the ruling of 2026-11-21, item 9: "make sure I
  * can always get back to commons from any surface").
  *
- * A link on the Commons front page, one of its cards, or College Data Collection marks the tab it opens; that tab then
- * carries one link at its top until the person leaves it or returns to the front page: "Back to Priority List" when the
- * Priority List opened it, else "Back to CPL Commons". College Data Collection (#collect), every Commons view under
+ * A link on College Collections (the one Commons view), its Collect bar or College Data Collection marks the tab it opens;
+ * that tab then carries one link at its top until the person leaves it or returns to the Commons: "Back to Priority List"
+ * when AI Assist's job list opened it, else "Back to CPL Commons". College Data Collection (#collect), every Commons view under
  * #commons/ and Exhibits (#exhibits) carry "Back to CPL Commons" however they were reached, and the Priority List jobs
  * that are also card pages (ALSO_JOBS) carry "Back to Priority List" beside it.
  *
@@ -35,10 +35,10 @@
   /* College Collections is the Commons (Sam, 2026-12-25): its lists, and the bar or a course's panel over them, are the page a link
      goes back to, never a view to come back from. */
   function atFront(h) { return /^#?((?:commons\/)?collect(\/.*)?|commons\/?|commons\/(?:lists|bar|course|jobs|needs-you|card)(\/.*)?)?$/.test(String(h || "")); }
-  /* Exhibits and the Common subject in doubt list are Priority List jobs as well as card pages, so they carry both ways
-     back, the Commons first (the Commons review of 2026-12-02: "Add a link back to the Priority List on both"). */
-  var ALSO_JOBS = /^(exhibits(\/|$)|coci-lookup\/list\/doubt$)/;
-  /* College Data Collection, a Commons view other than the front page, or Exhibits, the Exhibit titles card's own page
+  /* Exhibits is a Priority List job as well as a card's page, so it carries both ways back, the Commons first (the Commons
+     review of 2026-12-02: "Add a link back to the Priority List on both"). */
+  var ALSO_JOBS = /^exhibits(\/|$)/;
+  /* College Data Collection, a Commons view other than College Collections, or Exhibits, the Exhibit titles list's own page
      (the Commons Clarity list, S746 to S747: "the Exhibits pages lack back links"). */
   function commonsView(h) {
     var s = String(h || "").replace(/^#/, "");
@@ -79,12 +79,12 @@
   }
   function markBack(href, from) { BACK.tab = tabOf(href); BACK.from = from || "jobs"; }
   document.addEventListener("click", function (e) {
-    /* Every Commons view, not only the front page and College Data Collection (S723). */
+    /* Every Commons view, not only College Collections and College Data Collection (S723). */
     var l = e.target && e.target.closest ? e.target.closest("#tab-commons a[href^='#'], .cmf a[href^='#'], .cdd a[href^='#']") : null;
     if (!l || l.hasAttribute("data-onpage")) return;
     var href = l.getAttribute("href");
     if (atFront(href)) return;
-    var from = l.closest(".cmf-jobs, .cmf-bar") ? "jobs" : "commons";
+    var from = l.closest("#ccol-desk") ? "jobs" : "commons";   /* AI Assist, where the Priority List stands */
     /* A link inside College Data Collection keeps the mark Jobs gave it while it stays in the Commons tab. */
     if (from === "commons" && BACK.tab && BACK.tab === tabOf(href)) return;
     markBack(href, from);
