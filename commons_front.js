@@ -490,7 +490,9 @@
     /* The SLO-course 7-day pace on the restamped series (the program clock's own window rule). */
     var sloMap = {}, ocLast = null; Object.keys(oc).forEach(function (k) { sloMap[k] = oc[k][0]; if (ocLast == null || +k > ocLast) ocLast = +k; });
     var slo7 = ocLast != null && PRG().windows ? PRG().windows(sloMap, ocLast) : null;
-    var two = [], seenRule = false;
+    /* The first rule day can sit before these 30 days: on December 28 they open on November 29, the second one. A later
+       rule day is a later one all the same, so its count keeps its asterisk and stays out of the pace and the date. */
+    var two = [], seenRule = H.some(function (r) { return r.counting_change && dnum(r.day) <= lastN - DAYS; });
     for (var tn = lastN - DAYS + 1; tn <= lastN; tn++) {
       /* A day's rise is against the closest earlier day that has a count, within 7 days (the pace rule's own reach,
          commons_program_records.js): a day the census missed is no figure, and the next day carries the rise since

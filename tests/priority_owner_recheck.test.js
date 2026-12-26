@@ -99,7 +99,8 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
     && /\d{4}-\d{2}-\d{2}/.test(txt(tr.querySelector('td[data-label="Recheck"]')))), trs.filter((tr) => !/\d{4}-\d{2}-\d{2}/.test(txt(tr.querySelector('td[data-label="Recheck"]')))).length);
   const fails = trs.filter((tr) => /blocked_site/.test(tr.getAttribute("data-kind") || ""));
   check("(4) the blocked outline and program rows say where a failed recheck goes", fails.length >= 9
-    && fails.every((tr) => /If the recheck fails: a hand fetch in Sam's Collect lightning round\./.test(txt(tr))), fails.length);
+    && fails.every((tr) => /If the recheck fails: a hand fetch in (?:the CPL curator|Sam)'s Collect lightning round\./   /* an open page names no person; the committed file reads the older words until main rebuilds it */
+      .test(txt(tr))), fails.length);
 
   // (5) "Sky" is internal: no rendered owner says it (COBIx approved "COBI" for pages, S764).
   check("(5) ⭐ no Priority List row renders the owner Sky", lis.length && !lis.some((li) => /\bSky\b/.test(txt(li.querySelector(".cmf-job-o")))));

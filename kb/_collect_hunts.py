@@ -37,6 +37,7 @@ import json
 import os
 import re
 import sys
+import zoneinfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _cor_source_found as SF  # noqa: E402  (a source found, not loaded: #4455)
@@ -115,6 +116,34 @@ def shown_owner(owner):
     COBIx approved "COBI" as the page owner, 2026-12-02, S764). Ids, lanes and handoffs keep Sky. A person's name
     reads as the role (neutral_owner)."""
     return neutral_owner(re.sub(r"\bSky\b", "COBI", str(owner or ""))) or "COBI"
+
+
+# The words of a row as a page shows them: a reason, a source or a note is written by the run that filed the row, so it can
+# name Sky, COBIx or a person and tell the time in UTC. "Sky" and "COBIx" are internal names (CLAUDE.md naming), and an
+# internal note on an open page names no person (2026-12-14). The seed files keep the words as they were filed.
+SHOWN = ("source", "reason", "note", "if_recheck_fails", "examples_note", "counts_note")
+INTERNAL = [(r"(?<!Concentric )\bSky(?:Plover)?\b", "COBI"), (r"\bCOBIx\b", "COBI"), (r"\bCOBI (?:or|and) COBI\b", "COBI"),
+            (r"(?:^|(?<=[.!?] ))Sam\b(?='s| )", "The CPL curator"), (r"\b(?:Malone(?: Dunlavy)?|Pedro)\b", "the MAP team")]
+PT = zoneinfo.ZoneInfo("America/Los_Angeles")
+
+
+def pacific(s):
+    """UTC clock times in a row's words as Pacific ones; a day written beside the time moves with it."""
+    def at(day, clock):
+        t = dt.datetime.fromisoformat("%sT%s:00+00:00" % (day, clock)).astimezone(PT)
+        return t.date().isoformat(), "%d:%02d %s PT" % (t.hour % 12 or 12, t.minute, "AM" if t.hour < 12 else "PM")
+    s = re.sub(r"(\d{4}-\d\d-\d\d)T([01]\d:\d\d|2[0-3]:\d\d)(?::\d\d)?(?:\.\d+)?Z", lambda m: ", ".join(at(m[1], m[2])), s)
+    s = re.sub(r"\b([01]\d:\d\d|2[0-3]:\d\d)Z firing of (\d{4}-\d\d-\d\d)", lambda m: "%s run of %s" % at(m[2], m[1])[::-1], s)
+    s = re.sub(r"(\d{4}-\d\d-\d\d)((?: \((?:S\d+n?, )?the|, the|,? about|,? at|) )([01]\d:\d\d|2[0-3]:\d\d)Z", lambda m: m[2].join(at(m[1], m[3])), s)
+    s = re.sub(r"\b([01]\d:\d\d|2[0-3]:\d\d)Z", lambda m: at("2026-12-01", m[1])[1], s)
+    return re.sub(r"( PT) firing\b", r"\1 run", s)
+
+
+def shown_words(s):
+    """A row's words with no internal name, no person's name and no UTC time."""
+    for a, b in INTERNAL:
+        s = re.sub(a, b, s)
+    return pacific(neutral_owner(s))
 
 
 def _scheduler():
@@ -580,9 +609,9 @@ def build(root=ROOT):
     for x in out:
         if len(x.get("examples") or []) < 2 and not x.get("examples_note"):
             x["examples_note"] = "one item" if len(x.get("examples") or []) == 1 else "no examples on file yet"
-        x["owner"] = shown_owner(x.get("owner"))
-        for a in x.get("also") or []:
-            a["owner"] = shown_owner(a.get("owner"))
+        for y in [x] + (x.get("also") or []):
+            y["owner"] = shown_owner(y.get("owner"))
+            y.update({k: shown_words(y[k]) for k in SHOWN if isinstance(y.get(k), str)})
         x["recheck_on"] = x.get("recheck_on") or SEED_RECHECK
     # Ranked by what each frees; a LOW_RANK kind sits below every other row (Sam, 2026-12-02: the blocked outlines rank
     # below the catalog and program hunts).
