@@ -56,4 +56,6 @@ check("(D) ⭐ its confidence is the share of colleges that file the name where 
 const G = {}; J.JOBS.codes.files.forEach((f) => { G[f] = read(f); });
 const seen = got.map((x) => { const o = x.open[0], f = J.JOBS.codes.pick(G).find(o.code + ", " + o.college, {})[0]; return !f || JSON.stringify(f.reads.map((r) => r.to)) !== JSON.stringify(x.reads.map((r) => r.to)) || f.two !== x.two ? o.code + ", " + o.college : ""; }).filter(Boolean);
 check("(D) ⭐ Find shows the same two readings for each of them", got.length > 0 && !seen.length, seen.length + ": " + seen.slice(0, 4).join("; "));
+const mix = J.JOBS.codes.pick(made(DANC(["a", "b", "c", "d", "e", "f"]).concat([odd, ["y", "DA", "Dance", "HIST", "person", 3]]))).find("DA", {})[0];
+check("(D) ⭐ colleges with two different answers show both answers, not where the first one sits", mix && mix.open.length === 2 && mix.reads.map((r) => r.to[0]).join() === "Dance,History" && !mix.two, mix && JSON.stringify([mix.reads, mix.two]));
 console.log(ok + "/" + n + " checks passed"); process.exit(ok === n ? 0 : 1);
