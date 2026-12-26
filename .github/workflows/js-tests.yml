@@ -3594,6 +3594,10 @@ jobs:
       - name: Figures of the database view (kb/_build_how_numbers.py)
         if: matrix.shard == 4
         run: python3 tests/how_numbers_test.py
+      # The slide deck's example pathway: every title, unit, wage and count read from the record at each publish (Sam, 2026-12-26).
+      - name: Example pathway of the slide deck (kb/_build_deck_example.py)
+        if: matrix.shard == 4
+        run: python3 tests/deck_example_test.py
       # The blocked-catalog hunt: one to-do on the College Data Collection page and the Commons (S678, #3464 item 8).
       - name: Blocked-catalog to-do (kb/_blocked_catalogs.py)
         if: matrix.shard == 5

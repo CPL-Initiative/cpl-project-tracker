@@ -105,7 +105,7 @@ function classer(root, listsPage) {
     const o = L.opened();
     if (parts[0] === "assist") return o.desk === "assist" ? "live_cc" : "dead";
     if (parts[0] === "procedures") { const v = listsPage.d.querySelector("#commons-how #how-v-" + (parts[1] || "flow")); return v && !v.hidden ? "live_cc" : "dead"; }   /* the two drawings, each at its address */
-    if (parts[0] === "slides") { await settle(10); const n = listsPage.d.getElementById("commons-deck-n"); return n && n.textContent.indexOf("Slide " + (parts[1] || 1) + " of ") === 0 ? "live_cc" : "dead"; }   /* each slide at its address */
+    if (parts[0] === "slides") { await settle(10); const k = listsPage.d.getElementById("commons-deck"); return k && (/^\d+$/.test(parts[1] || "") || k.getAttribute("data-slide") === (parts[1] || "cover")) ? "live_cc" : "dead"; }   /* each slide at its address; a number is an older link */
     if (parts[0] === "job") return o.onList && (o.job === parts[1] || /^\d+$/.test(parts[1])) ? "live_cc" : "dead";   /* the page finds the job's list */
     if (parts[0] && o.list !== parts[0]) return "dead";
     if (parts[1] === "job") return o.job === parts[2] && o.onList ? "live_cc" : "dead";

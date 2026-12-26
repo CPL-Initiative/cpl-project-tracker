@@ -24,12 +24,25 @@
       ".deck-n,.deck-set .deck-n{margin:.1em 0 0;font-size:max(20px,calc(var(--u)*1.95));line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums;color:" + SUN + ";}",
       ".deck-set .deck-tools{margin-top:.6em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:max(13px,calc(var(--u)*1.02));line-height:1.55;color:" + SUN + ";overflow-wrap:anywhere;}",
       ".deck-tables .deck-tools{margin:.15em 0 0;}",
+      /* the example pathway: six stages on one line and the pressed course beside them; every size inside it follows its own font size */
+      ".deck-slide:has(.way){max-width:calc(var(--u)*95);}.deck-slide:has(.way) h3{font-size:max(24px,calc(var(--u)*2.5));margin-bottom:.2em;}.deck-slide .way-sub{margin:0 0 .7em;}.way{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--u)*21);gap:calc(var(--u)*1.4);font-size:max(11.5px,calc(var(--u)*.97));line-height:1.3;}",
+      ".way-board{position:relative;display:grid;grid-template-columns:.92fr .94fr 1.1fr 1.12fr 1.12fr .9fr;gap:.8em;margin:0;padding:0;list-style:none;}.way-board::before{content:\"\";position:absolute;left:8px;right:0;top:7px;height:2px;background:" + SUN + ";}",
+      ".way-col{position:relative;display:flex;flex-direction:column;min-width:0;padding-top:22px;}.way-col::before{content:\"\";position:absolute;left:0;top:0;box-sizing:border-box;width:16px;height:16px;border:3px solid " + SUN + ";border-radius:50%;background:var(--seal-blue);}.way p,.way h4,.way h5{margin:0;}",
+      ".way h4{font-size:1.2em;line-height:1.16;font-weight:700;color:var(--on-seal-blue);}.way-col>h4{min-height:2.32em;display:flex;align-items:flex-end;}.way-place{margin-top:.2em !important;min-height:2.6em;font-size:.9em;color:" + MIX(88) + ";}",
+      ".way-map{min-height:1.75em;font-size:.84em;}.way-map span{display:inline-block;padding:0 .6em;border:1px dashed " + MIX(70) + ";border-radius:.8em;font-weight:600;line-height:1.6;}.way-story{min-height:3.9em;margin-top:.2em !important;}",
+      ".way-brings{display:flex;flex-direction:column;align-items:flex-start;gap:.3em;min-height:3.9em;margin:.3em 0 .6em !important;}.way-brings span{padding:.1em .65em;border-radius:.5em;background:" + SUN + ";color:var(--seal-blue);font-size:.9em;font-weight:700;line-height:1.45;}",
+      ".way-cards{display:flex;flex-direction:column;gap:.55em;}.way-card{display:flex;flex-direction:column;gap:.18em;width:100%;margin:0;padding:.45em .6em .5em;font:inherit;line-height:1.22;text-align:left;color:var(--on-seal-blue);background:" + MIX(10) + ";border:1px solid " + MIX(30) + ";border-radius:.6em;cursor:pointer;}",
+      ".way-card:hover{border-color:" + MIX(64) + ";}.way-card[data-on]{background:" + MIX(19) + ";border-color:" + SUN + ";box-shadow:0 0 0 1px " + SUN + ";}.way-card:focus-visible,.way-links a:focus-visible{outline:2px solid " + SUN + ";outline-offset:2px;}.way-top{display:flex;justify-content:space-between;gap:.4em;font-size:.86em;color:" + MIX(90) + ";}.way-name{font-weight:600;}",
+      ".way-chips{display:flex;flex-wrap:wrap;gap:.35em;margin-top:.1em;}.way-chips:empty{display:none;}.way-chip{padding:0 .6em;border:1px solid " + MIX(58) + ";border-radius:.8em;font-size:.84em;font-weight:700;line-height:1.5;}.way-cpl{background:var(--on-seal-blue);border-color:var(--on-seal-blue);color:var(--seal-blue);}.way-adopt{border:1px dashed " + SUN + ";color:" + SUN + ";}.way-why{font-size:.86em;color:" + MIX(90) + ";}",
+      ".way-rest{margin-top:.5em !important;font-size:.9em;color:" + MIX(88) + ";}.way-pay{padding:.55em .75em;border-left:3px solid " + SUN + ";background:" + MIX(8) + ";}.way-pay b,.way-pay span{display:block;}.way-pay b{font-size:1.2em;line-height:1.2;}.way-pay span{font-size:.92em;color:" + MIX(90) + ";}",
+      ".way-side{display:flex;flex-direction:column;gap:.75em;min-width:0;padding:1em 1.15em;background:" + MIX(13) + ";border:1px solid " + MIX(34) + ";border-radius:.9em;line-height:1.36;}.way-side ul{margin:0;padding-left:1.2em;}.way-side h4{font-size:1.45em;margin-top:-.4em;}",
+      ".way-side h5{font-size:1em;font-weight:700;color:" + SUN + ";}.way-code{font-weight:700;color:" + MIX(90) + ";}.way-q{color:" + MIX(88) + ";}.way-links{display:flex;flex-wrap:wrap;gap:.2em 1.1em;margin-top:auto !important;}.way-links a{color:var(--on-seal-blue);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:24px;}",
       ".deck-line{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 calc(var(--u)*1.5);margin:calc(var(--u)*2.6) 0 calc(var(--u)*2);padding:0;list-style:none;}.deck-line::before{content:\"\";position:absolute;left:0;right:0;top:7px;height:1px;background:linear-gradient(90deg," + SUN + "," + MIX(46) + " 12%," + MIX(46) + " 88%," + SUN + ");}",
       ".deck-line li{position:relative;padding-top:30px;}.deck-line li::before{content:\"\";position:absolute;left:0;top:0;box-sizing:border-box;width:15px;height:15px;border:1.5px solid " + SUN + ";border-radius:50%;background:var(--seal-blue);}.deck-line b{display:block;font-size:max(18px,calc(var(--u)*1.85));line-height:1.25;font-weight:600;}.deck-line span{display:block;margin-top:.4em;font-size:max(15px,calc(var(--u)*1.25));line-height:1.42;color:" + MIX(90) + ";}.deck-line .deck-who{margin:.2em 0 0;color:" + SUN + ";}",
       ".deck-figs h4{font-size:max(26px,calc(var(--u)*3.1));line-height:1.15;font-variant-numeric:tabular-nums;}.deck-foot{margin:calc(var(--u)*1.8) 0 0;font-size:max(14px,calc(var(--u)*1.1));line-height:1.5;color:" + MIX(86) + ";}",
       ".deck-gone{position:relative;height:2px;margin:0 clamp(20px,5vw,96px) 18px;background:" + MIX(24) + ";}.deck-gone i{display:block;height:2px;background:" + SUN + ";transition:width .25s ease;}.deck button:focus-visible,.deck a:focus-visible,.deck-body:focus-visible{outline:2px solid " + SUN + ";outline-offset:3px;}",
-      "@media screen and (max-width:1000px){.deck-3,.deck-4,.deck-5{grid-template-columns:repeat(2,minmax(0,1fr));}.deck-set{gap:16px 28px;}.deck-slide{max-width:none;margin:0;}.deck-line{grid-template-columns:minmax(0,1fr);gap:16px;}.deck-line li{padding:0 0 0 30px;}.deck-line li::before{top:6px;}.deck-line::before{top:8px;bottom:8px;left:7px;right:auto;width:1px;height:auto;background:" + MIX(46) + ";}}",
-      "@media screen and (max-width:620px){.deck-2,.deck-3,.deck-4,.deck-5{grid-template-columns:minmax(0,1fr);}.deck-bar{justify-content:flex-start;padding-top:14px;padding-bottom:12px;}}",
+      "@media screen and (max-width:1000px){.way,.deck-slide:has(.way){max-width:none;}.way{grid-template-columns:minmax(0,1fr);gap:20px;font-size:15px;}.way-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;}.way-board::before{display:none;}.way-col>h4,.way-place,.way-map,.way-story,.way-brings{min-height:0;}.deck-3,.deck-4,.deck-5{grid-template-columns:repeat(2,minmax(0,1fr));}.deck-set{gap:16px 28px;}.deck-slide{max-width:none;margin:0;}.deck-line{grid-template-columns:minmax(0,1fr);gap:16px;}.deck-line li{padding:0 0 0 30px;}.deck-line li::before{top:6px;}.deck-line::before{top:8px;bottom:8px;left:7px;right:auto;width:1px;height:auto;background:" + MIX(46) + ";}}",
+      "@media screen and (max-width:620px){.way-board{grid-template-columns:minmax(0,1fr);}.deck-2,.deck-3,.deck-4,.deck-5{grid-template-columns:minmax(0,1fr);}.deck-bar{justify-content:flex-start;padding-top:14px;padding-bottom:12px;}}",
       "@media (prefers-reduced-motion:reduce){.deck-gone i{transition:none;}}",
       "#commons-deck-print{display:none;}",
       "@media print{@page{size:1280px 720px;margin:0;}html.deck-prints,html.deck-prints body{margin:0;padding:0;background:none;}html.deck-prints body>*:not(#commons-deck-print){display:none !important;}html.deck-prints #commons-deck-print{display:block;}",
@@ -59,6 +72,62 @@
   function byId(list, id) { return list.filter(function (x) { return x.id === id; })[0] || { steps: [] }; }
   function kidsOf(slide) { return typeof slide.kids === "function" ? slide.kids() : slide.kids; }   /* the two slides of cards read their counts when they are shown */
   /* The slides in order, from the vision to the technical. A slide whose words or figures are not there is left out, never shown empty. */
+  /* One student's way through one college's courses (Sam, 2026-12-26). The picks stand in kb/reference/deck_pathway_example.json; every title,
+     unit, count and common course is read from the record at each publish (kb/_build_deck_example.py). A press on a course fills the panel. */
+  function many(n, one, more) { return n + " " + (n === 1 ? one : more); }
+  function exam(c) { return c.exam.replace(/ and Composition$| and Politics$/, "").replace("United States", "U.S."); }
+  function plain(t) { return t.replace(/^FIW /, "").replace(/^.*: (?!AWS)/, "").replace(/: AWS.*$/, ""); }
+  /* The credential a chip rests on, in one short line; none where it only repeats the course's own name. */
+  function reason(c) { var n = (c.name || c.title).toLowerCase(), t = c.area ? exam(c) : c.cpl.length ? plain(c.cpl[0]) : c.adopters ? plain(c.adopt) + ", at " + many(c.adopters, "college", "colleges") : ""; return n.indexOf(t.toLowerCase()) >= 0 || (!c.area && c.cpl.length && t.split(" ").some(function (x) { return x.length > 5 && n.indexOf(x.toLowerCase()) >= 0; })) ? "" : t; }
+  /* The learning outcomes of its courses, asked for once when the deck opens, so a printed slide holds them too. No answer, no outcomes block. */
+  function learn(o) {
+    var W = o.example; if (!W || W.asked || !o.outcomes || !(W.columns || []).length) return;
+    W.asked = o.outcomes(W.college, [].concat.apply([], W.columns.map(function (c) { return (c.courses || []).map(function (x) { return x.code; }); }))).then(function (got) { W.learned = got; }, function () {});
+  }
+  function pathway(o, W) {
+    var board = null, wrap = el("div", { class: "way" }), side = el("aside", { class: "way-side", "aria-live": "polite", "aria-label": "Course details" }), on = null, first = null;
+    function part(h, kids) { return el("div", {}, [el("h5", { text: h })].concat(kids)); }
+    function list(L) { return el("ul", {}, L.map(function (t) { return el("li", { text: t }); })); }
+    function out(t, href) { return el("a", { href: href, target: "_blank", rel: "noopener", text: t }); }
+    function show(c, col, b) {
+      if (on) on.removeAttribute("data-on"); on = b; b.setAttribute("data-on", ""); if (!o.paper) board.querySelectorAll(".way-card").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); side.textContent = "";
+      var S = (W.learned || {})[c.code], m = c.common;
+      [el("p", { class: "way-code", text: c.code + (c.units ? ", " + many(c.units, "unit", "units") : ", noncredit") }), el("h4", { text: c.name || c.title }),
+        c.name && c.name !== c.title ? el("p", { class: "way-q", text: "College title: " + c.title }) : null,
+        c.area ? part("Credit for prior learning", [list([exam(c) + ": " + c.area])]) : c.cpl.length ? part("Credit for prior learning", [list(c.cpl.slice(0, 3))]) :
+          c.adopters ? part("Ready to adopt", [el("p", { text: c.adopt + ", already credited at " + many(c.adopters, "college", "colleges") })]) : null,
+        S && S.said.length ? part("Student learning outcomes", [list(S.said.slice(0, 4)), S.said.length > 4 ? el("p", { class: "way-q", text: (S.said.length - 4) + " more" }) : null]) : null,
+        S && S.aims.length ? part("Objectives", [list(S.aims.slice(0, 3))]) : S ? part("Objectives", [el("p", { text: "Next to be read, from the college\u2019s course outline" })]) : null,
+        m ? part("Common course", [el("p", {}, [el("b", { text: m.id }), document.createTextNode(" " + m.title)]), el("p", { class: "way-q", text: (m.colleges > 1 ? "Taught at " + m.colleges + " colleges" : "Taught at Cerritos") +
+          (c.twins.length ? ", with " + c.twins.slice(0, 3).join(", ") : "") })]) : null,
+        col.map ? part("Program map", [el("p", { text: "Program Pathways Mapper, " + col.map })]) : null,
+        c.transfers ? part("Transfer", [el("p", { text: "Transfers to " + c.transfers })]) : null,
+        el("p", { class: "way-links" }, [S && S.at ? out("Course syllabus", S.at) : null, c.cvc ? out("California Virtual Campus", "https://search.cvc.edu/") : null, c.transfers ? out("ASSIST", "https://assist.org/") : null,
+          col.program && !o.paper ? el("a", { href: "#cpl-pathways/college/" + encodeURIComponent(W.college), text: "CPL Pathways" }) : null])
+      ].forEach(function (k) { if (k) side.appendChild(k); });
+      /* beside the stages on a wide screen and on paper; right under the pressed course on a phone */
+      if (!o.paper && window.matchMedia && window.matchMedia("(max-width:1000px)").matches) b.parentNode.insertBefore(side, b.nextSibling); else wrap.appendChild(side);
+    }
+    function card(c, col) {
+      var b = el(o.paper ? "div" : "button", o.paper ? { class: "way-card" } : { type: "button", class: "way-card", "aria-pressed": "false" }, [
+        el("span", { class: "way-top" }, [el("b", { text: c.code }), el("span", { text: c.units ? many(c.units, "unit", "units") : "noncredit" })]), el("span", { class: "way-name", text: c.name || c.title }),
+        el("span", { class: "way-chips" }, [[c.area || c.cpl.length, "CPL", "cpl"], [!c.area && !c.cpl.length && c.adopters, "Adopt", "adopt"], [c.cvc, "CVC", "link"], [c.transfers, "ASSIST", "link"]].map(function (x) {
+          return x[0] ? el("span", { class: "way-chip way-" + x[2], text: x[1] }) : null; })), reason(c) ? el("span", { class: "way-why", text: reason(c) }) : null]);
+      b.addEventListener("click", function () { show(c, col, b); });
+      if (c.code === W.open || !first) first = [c, col, b];
+      return b;
+    }
+    board = el("ol", { class: "way-board" }, W.columns.map(function (col) {
+      var rest = col.courses_in_all ? many(col.courses_in_all - col.courses.length, "more course", "more courses") + ", " + (col.with_cpl === col.courses_in_all ? "all with CPL" : col.with_cpl + " of " + col.courses_in_all + " with CPL") : col.more;
+      return el("li", { class: "way-col way-" + col.id }, [el("h4", { text: col.stage }), el("p", { class: "way-place", text: col.place }), el("p", { class: "way-map" }, [col.map ? el("span", { text: "PPM map " + col.map }) : null]),
+        el("p", { class: "way-story", text: col.story + (col.courses_in_all && col.with_cpl === col.courses_in_all ? " All " + col.courses_in_all + " major courses carry CPL." : "") }), el("p", { class: "way-brings" }, col.brings.map(function (t) { return el("span", { text: t }); })),
+        el("div", { class: "way-cards" }, (col.courses || []).map(function (c) { return card(c, col); }).concat((col.jobs || []).map(function (j) { return el("p", { class: "way-pay" }, [el("b", { text: j.n }), el("span", { text: j.says })]); }))),
+        rest ? el("p", { class: "way-rest", text: rest }) : null]);
+    }));
+    wrap.appendChild(board); show(first[0], first[1], first[2]);
+    if (W.asked && !W.learned) W.asked.then(function () { if (W.learned && on) on.click(); });
+    return [el("p", { class: "deck-more way-sub", text: W.sub }), wrap];
+  }
   function slides(o) {
     var H = o.how, V = o.vision, out = [];
     /* a word that leaves the slides for the drawing it names; paper has none */
@@ -67,46 +136,52 @@
       var b = el("button", { type: "button", class: "deck-word", "data-draw": view, text: text }); b.addEventListener("click", function () { o.draw(view); });
       return el("p", { class: "deck-more" }, [b]);
     }
-    function add(title, kids, has) { if (has !== false) out.push({ title: title, kids: kids }); }
-    function steps(title, x, wide) { add(title, [set(x.steps, wide)], x.steps.length > 0); }
-    function stages(title, ids) {
-      add(title, [set(ids.map(function (id) { var s = byId(H.STAGES, id); return [s.name, s.line, el("div", {}, [el("p", { text: s.steps.map(function (y) { return y[0]; }).join(" \u00b7 ") }), el("p", { class: "deck-tools", text: (s.tools || []).join(", ") })])]; }), ids.length)]);
+    /* key: the word a slide's address carries, so a link stays with its slide when one is added or left out */
+    function add(key, title, kids, has) { if (has !== false) out.push({ key: key, title: title, kids: kids }); }
+    function steps(title, x, wide) { add(x.id, title, [set(x.steps, wide)], x.steps.length > 0); }
+    function stages(key, title, ids) {
+      add(key, title, [set(ids.map(function (id) { var s = byId(H.STAGES, id); return [s.name, s.line, el("div", {}, [el("p", { text: s.steps.map(function (y) { return y[0]; }).join(" \u00b7 ") }), el("p", { class: "deck-tools", text: (s.tools || []).join(", ") })])]; }), ids.length)]);
     }
-    add("College Collections", [lead(o.subtitle), more(V.aim), el("p", { class: "deck-foot", text: "CPL Initiative, California Community Colleges Chancellor\u2019s Office" })]);
-    add("College Collections Vision 2030", [lead(V.lead), lead(V.access)]);
-    add("College and career within reach of millions", [el("p", { class: "deck-lead" }, [V.study ? el("a", { href: V.study, target: "_blank", rel: "noopener", text: V.people[0], style: "color:inherit" }) : document.createTextNode(V.people[0]), document.createTextNode(V.people[1])]), more(V.employers)]);
-    add("The people building it", [more(V.before), set(V.work.map(function (w) { return [upper(w[0]), upper(w[1]) + "."]; }), 4)]);
-    add("Programs, courses and learning outcomes", function () { return [set(cardsOf(o, true), 4)]; }, cardsOf(o, true).length > 0);
-    add("Credentials, credit and partners", function () { return [set(cardsOf(o, false), 4), more(V.after + ".")]; }, cardsOf(o, false).length > 0);
-    add("Seven steps from college record to shared answer", [el("ol", { class: "deck-line" }, H.STAGES.map(function (s) { return el("li", {}, [el("b", { text: s.name }), el("span", { class: "deck-who", text: s.who }), el("span", { text: s.line })]); })), draw("flow", "Interactive procedures")]);
-    stages("Collection procedures", ["sources", "connect", "collect", "store"]);
-    stages("Curation and publishing procedures", ["align", "curate", "publish"]);
+    add("cover", "College Collections", [lead(o.subtitle), more(V.aim), el("p", { class: "deck-foot", text: "CPL Initiative, California Community Colleges Chancellor\u2019s Office" })]);
+    add("vision", "College Collections Vision 2030", [lead(V.lead), lead(V.access)]);
+    add("reach", "College and career within reach of millions", [el("p", { class: "deck-lead" }, [V.study ? el("a", { href: V.study, target: "_blank", rel: "noopener", text: V.people[0], style: "color:inherit" }) : document.createTextNode(V.people[0]), document.createTextNode(V.people[1])]), more(V.employers)]);
+    add("people", "The people building it", [more(V.before), set(V.work.map(function (w) { return [upper(w[0]), upper(w[1]) + "."]; }), 4)]);
+    add("programs", "Programs, courses and learning outcomes", function () { return [set(cardsOf(o, true), 4)]; }, cardsOf(o, true).length > 0);
+    add("credentials", "Credentials, credit and partners", function () { return [set(cardsOf(o, false), 4), more(V.after + ".")]; }, cardsOf(o, false).length > 0);
+    if (o.example && (o.example.columns || []).length) add("pathway", o.example.title, function () { return pathway(o, o.example); });
+    add("steps", "Seven steps from college record to shared answer", [el("ol", { class: "deck-line" }, H.STAGES.map(function (s) { return el("li", {}, [el("b", { text: s.name }), el("span", { class: "deck-who", text: s.who }), el("span", { text: s.line })]); })), draw("flow", "Interactive procedures")]);
+    stages("collection", "Collection procedures", ["sources", "connect", "collect", "store"]);
+    stages("curation", "Curation and publishing procedures", ["align", "curate", "publish"]);
     H.SUPPORTS.forEach(function (x) { steps(x.name, x, 4); });
     steps("Data governance", byId(H.BANDS, "governance"), 3);
     steps("Change procedures", byId(H.BANDS, "change"), 3);
     steps("Security and privacy checks", byId(H.BANDS, "checks"), 3);
-    add("Database schema", [set(H.GROUPS.map(function (g) { return [g.name, "", el("div", {}, g.tables.map(function (t) { return el("p", { class: "deck-tools", text: t.t }); }))]; }), 3, "deck-tables"), more("Postgres on Supabase, with common courses versioned in Git."), draw("database", "Interactive database schema")]);
+    add("schema", "Database schema", [set(H.GROUPS.map(function (g) { return [g.name, "", el("div", {}, g.tables.map(function (t) { return el("p", { class: "deck-tools", text: t.t }); }))]; }), 3, "deck-tables"), more(H.STORED), draw("database", "Interactive database schema")]);
     steps("Supporting services", byId(H.BANDS, "services"), 3);
     var F = o.numbers && o.numbers.counted_at ? (o.numbers.rows || []).filter(function (r) { return typeof r.n === "number" && r.says; }) : [];
-    add("Key figures", [set(F.map(function (r) { return [r.n.toLocaleString("en-US"), r.says]; }), 3, "deck-figs"), F.length ? el("p", { class: "deck-foot", text: "Counted at last publication, " + new Date(o.numbers.counted_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" }) }) : null], F.length > 0);
+    add("figures", "Key figures", [set(F.map(function (r) { return [r.n.toLocaleString("en-US"), r.says]; }), 3, "deck-figs"), F.length ? el("p", { class: "deck-foot", text: "Counted at last publication, " + new Date(o.numbers.counted_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" }) }) : null], F.length > 0);
     steps("Gaps to fill next", byId(H.BANDS, "gaps"), 3);
     return out;
   }
   var live = null;   /* the deck that is open, if one is */
   function open(o) {
+    learn(o);
     css(); if (live) live.away(true);
     var S = slides(Object.assign({}, o, { draw: o.draw && function (view) { done(true); o.draw(view); } })), at = 0, d = el("dialog", { class: "deck", id: "commons-deck", "aria-labelledby": "commons-deck-h" });
     var count = el("p", { id: "commons-deck-n", role: "status" }), title = el("h3", { id: "commons-deck-h", tabindex: "-1" }), part = el("div"), gone = el("i");
     function word(text, fn, id) { var b = el("button", { type: "button", class: "deck-word", id: id, text: text }); b.addEventListener("click", fn); return b; }
     var prev = word("Previous", function () { go(at - 1); }, "commons-deck-prev"), next = word("Next", function () { go(at + 1); }, "commons-deck-next");
     var body = el("div", { class: "deck-body", role: "region", tabindex: "0", "aria-labelledby": "commons-deck-h" }, [el("section", { class: "deck-slide" }, [title, part])]);
+    /* A slide by its word. A number still finds its place in the deck, as the first links had it; a word no slide has opens the first. */
+    function find(w) { for (var i = 0; i < S.length; i++) if (S[i].key === w) return i; return /^\d+$/.test(w) ? Number(w) - 1 : 0; }
+    function told() { if (o.moved) o.moved(S[at].key); }
     function show(n) {
       at = Math.max(0, Math.min(S.length - 1, n));
-      title.textContent = S[at].title; part.textContent = ""; kidsOf(S[at]).forEach(function (k) { if (k) part.appendChild(k); });
+      d.setAttribute("data-slide", S[at].key); title.textContent = S[at].title; part.textContent = ""; kidsOf(S[at]).forEach(function (k) { if (k) part.appendChild(k); });
       count.textContent = "Slide " + (at + 1) + " of " + S.length; gone.style.width = Math.round(100 * (at + 1) / S.length) + "%";
       prev.disabled = at === 0; next.disabled = at === S.length - 1; body.scrollTop = 0;
     }
-    function go(n) { var was = at; show(n); if (at === was) return; title.focus(); if (o.moved) o.moved(at + 1); }
+    function go(n) { var was = at; show(n); if (at === was) return; title.focus(); told(); }
     function done(left) {
       if (!d.parentNode) return;
       window.removeEventListener("hashchange", other); d.parentNode.removeChild(d); live = null; if (o.closed) o.closed(left === true);
@@ -124,10 +199,10 @@
     if (o.light) d.firstChild.style.backgroundImage = o.light;
     d.addEventListener("close", done);
     (o.host || document.body).appendChild(d);
-    show((o.at || 1) - 1);
+    show(find(o.at)); told();
     if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
     title.focus(); window.addEventListener("hashchange", other);
-    live = { go: function (n) { show(n - 1); title.focus(); }, away: done };
+    live = { go: function (w) { show(find(w)); title.focus(); told(); }, away: done };
     return d;
   }
   /* One slide a page, drawn afresh beside the page and taken away once the print window closes. */
@@ -137,14 +212,15 @@
     /* the light and the yellow are the Commons' own colors, named on its tab: the pages stand beside the tab, so they take them along */
     var own = getComputedStyle(o.host || document.body);
     ((o.light || "") + document.getElementById("commons-deck-css").textContent).replace(/--cmn-[a-z-]+/g, function (name) { p.style.setProperty(name, own.getPropertyValue(name)); });
-    slides(Object.assign({}, o, { draw: null })).forEach(function (s) {
+    slides(Object.assign({}, o, { draw: null, paper: true })).forEach(function (s) {
       var page = el("div", { class: "deck deck-page" }, [el("div", { class: "deck-slide" }, [el("h3", { text: s.title })].concat(kidsOf(s)))]);
       if (o.light) page.style.backgroundImage = o.light;
       p.appendChild(page);
     });
     document.body.appendChild(p); root.classList.add("deck-prints");
-    function after() { window.removeEventListener("afterprint", after); root.classList.remove("deck-prints"); if (p.parentNode) p.parentNode.removeChild(p); }
+    var named = document.title; document.title = "College Collections slide deck";   /* the name a saved PDF takes */
+    function after() { window.removeEventListener("afterprint", after); root.classList.remove("deck-prints"); document.title = named; if (p.parentNode) p.parentNode.removeChild(p); }
     window.addEventListener("afterprint", after); window.print();
   }
-  window.CPL_COMMONS_DECK = { open: open, slides: slides, print: print, go: function (n) { if (live) live.go(n); }, away: function () { if (live) live.away(true); } };
+  window.CPL_COMMONS_DECK = { open: open, slides: slides, print: print, go: function (w) { if (live) live.go(w); }, away: function () { if (live) live.away(true); } };
 })();
