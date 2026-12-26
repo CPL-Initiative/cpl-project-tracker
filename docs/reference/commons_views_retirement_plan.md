@@ -269,8 +269,9 @@ it touches writes, sign-in, workflows or pages.yml, which makes it high-risk and
     one; its builder stays until a pass confirms no other reader.
 12. **CER and the exhibit filters, in four parts (S879;** the plan is on
     [#3358](https://github.com/CPL-Initiative/cpl-project-tracker/issues/3358#issuecomment-8092186008)**).** 12a, the exhibit title editor:
-    a round of its own, `#commons/lists/exhibits/job/title/<title>`, on the rows the old tab saved. 12b: the filters and the side panel's
-    read-only cards move to the Exhibits list, and `#exhibits/list` lands there. 12c: `credential_reference.js` and `exhibit_progress.js`
+    a round of its own, `#commons/lists/exhibits/job/title/<title>`, on the rows the old tab saved. 12b: four filters (no issuing
+    agency, statewide, course-like, placed below 60), each title's issuer, colleges and MAP titles, and Find over them; `#exhibits/list`
+    lands there. The titles MAP stopped listing get no round: Sam kept all 374 (`r-left-map-keep-all-374-sam-2026-12-15`). 12c: `credential_reference.js` and `exhibit_progress.js`
     go; Procedures is read-only and lands on the Exhibits tab's *Rules*; `tests/_cer_views.js` and its about 30 tests are rewritten or
     deleted with it; the eager tag and the `fold_issuer_single_source_test` order assertion. 12d: the Exhibits tab keeps *Rules*,
     *Requests* and *CPL-AI*. The fields no person ever saved are left out, and each pull request names them for Sam, who decides.

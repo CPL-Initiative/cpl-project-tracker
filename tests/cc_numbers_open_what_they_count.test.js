@@ -18,6 +18,19 @@ const BUILT = JSON.parse(python(["-c", [
   "print(json.dumps({'credentials/noskills': f['credentials'] - f['with_issuer_skills'], 'credentials/inmapnoskills': f['in_map'] - f['in_map_with_issuer_skills'],",
   "  'exhibits/nocredit': c['of'] - c['credit'], 'courses/nodesc': t['blank_description']}))"].join("\n")]));
 
+/* Two builders on a small tree of their own: which titles the filters name, and whose issuer the light file shows. */
+const SMALL = JSON.parse(python(["-c", [
+  "import json, os, sys, tempfile", "sys.path.insert(0, 'kb')", "import _build_commons_filters as F, _build_exhibits_related as R",
+  "d = tempfile.mkdtemp(); os.makedirs(d + '/kb/row_audit'); os.makedirs(d + '/kb/status')",
+  "put = lambda p, x: open(os.path.join(d, p), 'w', encoding='utf-8').write(x if isinstance(x, str) else json.dumps(x))",
+  "T = [{'ut': 'Has one', 'issuer': 'A'}, {'ut': 'Has none', 'issuer': None, 'statewide': True}, {'ut': 'Ruled none', 'issuer': None, 'curated_by': 'x'}, {'ut': 'Corrected', 'issuer': 'B', 'curated_by': 'x'}]",
+  "put('credential_reference_data.js', 'window.R = ' + json.dumps({'unified_titles': T}) + ';')", "put('kb/row_audit/latest.json', {'rows': []})",
+  "put('kb/status/local_subject_titles.json', {'columns': ['common', 'title_state'], 'colleges': []})", "put('kb/status/noncredit_subject_titles.json', {'titles': []})",
+  "put('kb/unified_titles.json', {'raw ' + t['ut']: {'unified_title': t['ut']} for t in T})",
+  "put('kb/credentials.json', {t['ut']: [{'issuing_agency': 'A'}] for t in T if t['ut'] != 'Has none'})",
+  "r = R.build(d); name = {t[0]: r['issuers'][t[1]] if t[1] >= 0 else '' for t in r['titles']}",
+  "print(json.dumps({'filters': F.build(d)['exhibits'], 'issuer': name}))"].join("\n")]));
+
 function mount(filters) {
   const w = new JSDOM('<!doctype html><html><head></head><body><div id="commons-root"></div></body></html>', { url: "https://example.org/index.html#commons/lists", runScripts: "dangerously" }).window;
   const store = { cpl_team_pass: "phrase" };
@@ -66,6 +79,10 @@ const tailOf = (q) => q.href.replace("#commons/lists/", "");
   }
   const U = JSON.parse(read("kb/unified_titles.json")), waits = (r) => r && r.unified_title && !r.reviewed_at;
   const open = new Set(Object.keys(U).filter((k) => k[0] !== "_" && waits(U[k])).map((k) => U[k].unified_title));
+  check("(X) ⭐ No issuing agency names the title with none, and never one a person ruled on", JSON.stringify(SMALL.filters.noagency) === '["Has none"]', JSON.stringify(SMALL.filters));
+  check("(X) ⭐ the statewide filter names the titles with a statewide recommendation", JSON.stringify(SMALL.filters.statewide) === '["Has none"]', JSON.stringify(SMALL.filters));
+  check("(X) ⭐ the light file shows the issuer a person saved, no formal agency included, and the classifier's for the rest",
+    SMALL.issuer.Corrected === "B" && SMALL.issuer["Ruled none"] === "" && SMALL.issuer["Has one"] === "A" && SMALL.issuer["Has none"] === "", JSON.stringify(SMALL.issuer));
   await m.go("exhibits/open");
   check("(G) exhibits/open shows the credentials that hold a local title nobody has reviewed", open.size > 0 && m.shown() === open.size, [m.shown(), open.size]);
 

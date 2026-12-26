@@ -123,7 +123,7 @@ def status_with(decisions):
         row = CS.row_exhibit(ROOT)
     finally:
         CS.load_json = real
-    return row, [i for i in row["issues"] if i.get("open") == "#exhibits/list/left"]
+    return row, [i for i in row["issues"] if i["words"].startswith("local exhibit titles MAP no longer lists")]
 
 
 titles = lm["titles"]

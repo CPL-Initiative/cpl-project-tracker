@@ -211,7 +211,7 @@ def row_exhibit(root):
     # The Exhibits tab carries the reference's queue now (Sam, Open Asks Sheet 148, 2026-10-31: link-retire);
     # the counts open its routes. Titles that left MAP stay at the CER's address, which still opens, until Exhibits
     # carries them; the procedures moved to Exhibits' Rules view, which lists every one (2026-11-03).
-    tab = "#exhibits"
+    tab = "#commons/lists/exhibits"
     cer = "#credential-reference"
     ut = load_json(root, "kb/unified_titles.json")
     stamped = [v for v in ut.values() if v.get("reviewed_at")]
@@ -287,15 +287,14 @@ def row_exhibit(root):
     review_err = moves["error"] or (None if review_n is not None else "the report has no review list")
     return {
         "key": "exhibit", "title": "Common Exhibit Reference", "tab": tab,
-        # The card opens Exhibits' List (Sam, 2026-11-03); Progress is a word away. Held titles and the fold's
-        # conflicts open the Commons Exhibits list (wave 3 item 11).
-        "links": [{"href": tab + "/list", "text": "Open Exhibits"}],
+        # The card opens the Exhibits list of College Collections, held titles and the fold's conflicts included.
+        "links": [{"href": tab, "text": "Open Exhibits"}],
         "status_file": "kb/status/exhibit.json" if exists(root, "kb/status/exhibit.json") else None,
         "pair": [{"n": credited, "of": universe,
                   "words": "titles carry a review stamp%s%s; %s credentials, %s of %s records stamped"
                            % (" (%s AI-checked, each counted at %s)" % (fmt(ai_checked), ai_weight) if ai_checked else "",
                               ", counting %s titles MAP carries with no entry yet" % fmt(backlog) if backlog else "",
-                              fmt(len(creds)), fmt(rec_stamped), fmt(len(records))), "open": tab + "/list"}],
+                              fmt(len(creds)), fmt(rec_stamped), fmt(len(records))), "open": tab}],
         "tests": ["curator-stamped", "procedure-settled"],
         # An issue that reads zero has nothing in it and is left out; an unread one (null, its error) stays.
         # The fold's conflicts read 0 after the CER procedures run of 2026-11-01 14:34Z (dd95a03f).
@@ -313,7 +312,7 @@ def row_exhibit(root):
              # Sam, 2026-12-02 (S764): an owner and a recheck date on every waiting row; the person's part is curation.
              "owner": CURATOR + " (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
              "recheck_on": RECHECK_DEFAULT,
-             "carry": "routine", "open": tab + "/list/nosubj", "error": nosubj["error"]},
+             "carry": "routine", "open": tab + "/job/nosubj", "error": nosubj["error"]},
             {"n": left["n"], "words": "local exhibit titles MAP no longer lists in this exact spelling, with no decision "
                                       "yet%s: each stays under its canonical CER title while it waits; keep, move or "
                                       "remove each link" % (
@@ -321,7 +320,7 @@ def row_exhibit(root):
                                           "row)" % fmt(lmc.get("open_still_used")) if lm["n"] is not None else ""),
              "owner": CURATOR + " (keep, move or remove each link; the local title never changes)",
              "recheck_on": RECHECK_DEFAULT,
-             "carry": "keep_call", "open": tab + "/list/left", "error": left["error"]},
+             "carry": "keep_call", "open": None, "error": left["error"]},
             {"n": review_n,
              "words": "renamed titles on the Exhibits review list (%s brought back, %s dead ends, %s dead retires); "
                       "%s unacknowledged returned titles (target 0)"
@@ -340,7 +339,7 @@ def row_exhibit(root):
         "procedures": [
             {"n": len(procs["n"]) if procs["n"] is not None else None,
              "words": "in force: %d rules applied by code, %d read by the classifier" % (kinds.get("rule", 0), kinds.get("guidance", 0))
-             if procs["n"] is not None else "in force", "open": tab + "/rules", "error": procs["error"]},
+             if procs["n"] is not None else "in force", "open": "#exhibits/rules", "error": procs["error"]},
             {"words": "A procedure's saves undo together"},
             {"words": "Counted from the nightly procedures run; the tab's Progress view also lists its own queues (another look, rules to turn on) and drops a title from them the moment a person decides it"},
         ],
@@ -756,7 +755,7 @@ def row_subjects(root):
 # ── the frame ─────────────────────────────────────────────────────────────────────────────
 ROWS = [
     ("requirements", "Program Requirements", "#program-requirements", row_requirements),
-    ("exhibit", "Common Exhibit Reference", "#exhibits", row_exhibit),
+    ("exhibit", "Common Exhibit Reference", "#commons/lists/exhibits", row_exhibit),
     ("course", "Common Course Reference", "#coci-lookup/courses", row_course),
     ("cr", "Common CR Reference", "#commons/lists/crs", row_cr),
     ("subjects", "Common Subjects Reference", "#commons/lists/subjects", row_subjects),
@@ -1058,6 +1057,9 @@ OPEN_BEFORE = {
     ("cr", "groups an official number reaches whose title shares no word"): "#cr-reference/names",
     # Wave 3 item 11: the titles waiting for a name are worked on the Commons Exhibits list.
     ("exhibit", "titles held for a person"): "#exhibits/held",
+    # Retirement item 12: the old Exhibits list's two counts.
+    ("exhibit", "credentials with no Common SUBJ"): "#exhibits/list/nosubj",
+    ("exhibit", "local exhibit titles MAP no longer lists"): "#exhibits/list/left",
     ("exhibit", "saved assignments the fold holds"): "#exhibits/conflict",
     ("exhibit", "renamed titles on the Exhibits review list"): "#exhibits/renamed",
     ("exhibit", "unacknowledged returned titles"): "#exhibits/renamed/unacknowledged",

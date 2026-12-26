@@ -89,7 +89,10 @@
     exhibits: { list: [{ id: "titles", label: "Waiting for a title" }, { id: "look", label: "Another look" },
       { id: "rename", label: "Waiting for a rename" }, { id: "renamed", label: "Renamed titles" },
       { id: "open", label: "Local titles not reviewed yet", is: function (r) { return r.openTitles > 0; } },
-      { id: "nocredit", label: "No college gives credit yet", file: true }], name: "Queue", all: "All exhibits" }
+      { id: "nocredit", label: "No college gives credit yet", file: true }, { id: "noagency", label: "No issuing agency", file: true },
+      { id: "statewide", label: "Statewide credit recommendation", file: true }, { id: "flagged", label: "Reads like a course title", is: function (r) { return !!r.flagged; } },
+      { id: "low", label: "A MAP title placed below 60", is: function (r) { return r.least < 60; } },
+      { id: "spacing", label: "Spacing to correct in MAP", is: function (r) { return !!(r.spacing && r.spacing.length); } }], name: "Queue", all: "All exhibits" }
   };
   /* A filter with a value in its address: under/ARTS is one common subject's codes, at/foothill one college's, at/foothill/AHS that code alone. */
   function queueOf(tab, id) {
@@ -1519,12 +1522,41 @@
     if (ids.length > 5) box.appendChild(el("p", { class: "ccol-dd", text: "and " + fmt(ids.length - 5) + " more" }));
     return box;
   }
+  /* The MAP titles a title holds, each with how sure COBI is of its place (0 to 100), or that a person has curated it. */
+  /* What to correct in MAP in a title's spacing, and where, so the exact title can be found there (Sam, 2026-12-15: "flag the leading and
+     trailing stuff so i can correct on map"). The title is never changed here. The kinds are those of kb/_exhibit_title_spacing.py. */
+  function spacingOf(t) {
+    var inside = t.trim();
+    function at(re, what, s) {
+      var hits = [], m; while ((m = re.exec(s))) hits.push(m.index);
+      var before = hits.length ? s.slice(0, hits[0]).trim().split(/\s+/).filter(Boolean).slice(-2).join(" ") : "";
+      return !hits.length ? "" : what + (before ? " after " + before : " at the start") + (hits.length > 1 ? " and " + (hits.length - 1) + " more" : "");
+    }
+    return [at(/\t/g, "a tab", t), at(/[\n\r\v\f\u2028\u2029\u0085]/g, "a line break", t), at(/[^\S \t\n\r\v\f\u2028\u2029\u0085]/g, "a non-breaking space", t), /^\s/.test(t) ? "a space at the start" : "",
+      /\s$/.test(t) ? "a space at the end" : "", at(/\s{2,}/g, "two spaces in a row", inside), /[(\[{]\s/.test(t) ? "a space after an opening bracket" : ""].filter(Boolean);
+  }
+  function spacingList(list) {
+    return el("div", {}, list.map(function (x) { return el("p", { class: "ccol-dd", style: "white-space:pre-wrap" }, [x.title, el("span", { class: "ccol-code", text: " (" + x.at + ")" })]); }));
+  }
+  function localTitles(list) {
+    var box = el("div", {});
+    list.slice(0, 8).forEach(function (x) {
+      box.appendChild(el("p", { class: "ccol-dd" }, [x.title, el("span", { class: "ccol-code", text: x.curated ? "(curated)" : x.sure == null ? "" : "(COBI is " + x.sure + " sure)" })]));
+    });
+    if (list.length > 8) box.appendChild(el("p", { class: "ccol-dd", text: "and " + fmt(list.length - 8) + " more" }));
+    return box;
+  }
   /* The reference's titles not named the way certifications now are, one batch an issuer, and any family title whose mix
      the parser cannot read, which waits for a person to name it. */
   function renameRows(rel) {
     var built = Date.parse(rel.generated_at || "") || 0, out = [], rule = rel.rule || {};
     state.exhTitles = {};
-    (rel.titles || []).forEach(function (t) { state.exhTitles[t[0]] = 1; });
+    state.exhFacts = {};
+    (rel.titles || []).forEach(function (t) {
+      state.exhTitles[t[0]] = 1;
+      state.exhFacts[t[0]] = { issuer: esc((rel.issuers || [])[t[1]]), colleges: Number(t[3]) || 0, earlier: t[5] || [],
+        paths: (t[6] || []).map(function (p) { return fmt(p[1]) + " by " + ((rel.paths || {})[p[0]] || {}).words; }) };
+    });
     function add(r, why, fields) {
       if (!r.current) return;
       out.push({ title: r.current, uid: "rename:" + r.current, code: "", primary: "", queues: { rename: true },
@@ -1568,23 +1600,32 @@
         var rec = j[local];
         if (!rec || typeof rec !== "object" || !rec.unified_title) return;
         var u = rec.unified_title;
-        if (!by[u]) by[u] = { title: u, n: 0, open: 0, reviewed: false, flagged: false, discipline: "" };
+        if (!by[u]) by[u] = { title: u, n: 0, open: 0, reviewed: false, flagged: false, discipline: "", least: 100, locals: [], spacing: [] };
         by[u].n += 1;
+        var sure = rec.reviewed_at || typeof rec.confidence_title !== "number" ? null : Math.round(rec.confidence_title * 100);
+        if (sure != null && sure < by[u].least) by[u].least = sure;
+        by[u].locals.push({ title: local.trim(), sure: sure, curated: !!rec.reviewed_at });
+        var at = spacingOf(local); if (at.length) by[u].spacing.push({ title: local, at: at.join("; ") });
         if (rec.reviewed_at) by[u].reviewed = true; else by[u].open += 1;
         if (rec.quality_flag) by[u].flagged = true;
       });
       var rows = Object.keys(by).map(function (u) {
-        var g = by[u];
+        var g = by[u], F = (state.exhFacts || {})[u] || {};
+        g.locals.sort(function (a, b) { return (a.sure == null ? 101 : a.sure) - (b.sure == null ? 101 : b.sure) || (a.title < b.title ? -1 : 1); });
         return {
-          title: u,
+          title: u, locals: g.locals, spacing: g.spacing, flagged: g.flagged, least: g.least, finds: g.locals.map(function (x) { return x.title; }).join(" "),
           statusRaw: g.reviewed ? "Reviewed by a person" : "Not yet stamped",
           openTitles: g.open,
           code: "",
           primary: g.discipline || "",
           fields: fieldsOf([
+            ["Issuer", F.issuer || (F.colleges == null ? "" : "None on file")],
+            ["Colleges that articulate it", F.colleges == null ? "" : F.colleges ? fmt(F.colleges) : "None yet"],
+            ["MAP exhibits, by path", (F.paths || []).join(", ")],
+            ["Earlier names", (F.earlier || []).join("; ")],
             ["Local MAP titles folded in", fmt(g.n)],
             ["Local titles not reviewed yet", g.open ? fmt(g.open) : ""],
-            ["Quality flag", g.flagged ? "A source row carries a quality flag" : ""]
+            ["Quality flag", g.flagged ? "One of its MAP titles reads like a course title, not a credential" : ""]
           ])
         };
       });
@@ -2258,7 +2299,7 @@
           return (esc(r.title) + " " + esc(r.code) + " " + esc(r.college)).toLowerCase().indexOf(q) >= 0;
         }
       }
-      var blob = [r.title, r.code, r.also, r.primary, r.secondary, r.college, r.statusRaw, rowProposed(tab, r), commonSubject(tab, r)]
+      var blob = [r.title, r.code, r.also, r.finds, r.primary, r.secondary, r.college, r.statusRaw, rowProposed(tab, r), commonSubject(tab, r)]
         .concat((r.fields || []).map(function (f) { return f.value; })).join(" ").toLowerCase();
       return blob.indexOf(q) >= 0;
     });
@@ -4884,11 +4925,15 @@
     if (selected.secondary) addItem("Secondary subjects", selected.secondary);
     if (tab === "credentials" && selected.taught) addItem("Learning partners that teach it", "", taughtBlock(selected.taught));
     if (selected.ase) addItem("Credit at each college", "", aseBlock(selected));
-    else if (!meta.readOnly && !selected.pending && !selected.partner) narrativeBlocks(selected).forEach(function (n) { body2.appendChild(n); });
+    else if (!meta.readOnly && !selected.pending && !selected.partner && tab !== "exhibits") narrativeBlocks(selected).forEach(function (n) { body2.appendChild(n); });
     (selected.fields || []).forEach(function (f) {
       if (f.label === "Reviewed by" || /email/i.test(f.label)) return;
       addItem(f.label, f.value);
     });
+    if (tab === "exhibits" && selected.spacing && selected.spacing.length) addItem("Spacing to correct in MAP", "", spacingList(selected.spacing));
+    if (tab === "exhibits" && selected.locals) addItem("The MAP titles under it, the least sure first", "", localTitles(selected.locals));
+    /* An exhibit holds no description, outcome or skill of its own, so what it does hold comes first. */
+    if (tab === "exhibits" && !selected.pending && !meta.readOnly) narrativeBlocks(selected).forEach(function (n) { body2.appendChild(n); });
     if (tab === "exhibits" && selected.pending) {
       var dup = duplicateWords(selected), behind = selected.behind;
       if (dup) addItem("Possible duplicate", dup);
@@ -5000,6 +5045,7 @@
 
   window.CPL_CANONICAL_LISTS = {
     boot: boot,
+    _spacing: spacingOf,
     address: address,
     /* What the page made of its address: the list, its filter, its job, or words it only searches for (the link map). */
     opened: function () { return { list: state.tab, filter: state.queueFilter === "all" ? "" : state.queueFilter, job: state.job, onList: !!(state.job && jobHere(state.job)), words: state.words, desk: state.desk }; },

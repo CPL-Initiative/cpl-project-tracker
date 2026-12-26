@@ -36,16 +36,16 @@ check("the view reads the run log and the Commons figures", /kb\/status\/exhibit
 const ex = COMMONS.rows.filter((r) => r.key === "exhibit")[0];
 check("the Commons row carries the auditor's tallies the view reads",
   ex && ["map_titles", "unclassified", "left_map", "below_80", "below_60"].every((k) => typeof ex.facts[k] === "number"));
-check("the Commons row's counts open Exhibits' List, no-Common-SUBJ and left-MAP their own List filters (S574, S638), the procedures Exhibits' Rules (Sheet 148, link-retire)",
+check("the Commons row's counts open the Exhibits list of College Collections and its round, the undecided titles stay plain, the procedures open Exhibits' Rules (Sheet 148, link-retire)",
   // An issue that reads zero is left out (S540), so the row carries some of the four, in the builder's order.
-  ex && ex.pair[0].open === "#exhibits/list" && ex.issues.length > 0
+  ex && ["#commons/lists/exhibits", "#exhibits/list"].indexOf(ex.pair[0].open) >= 0 && ex.issues.length > 0
   // The waiting and renamed counts open the Commons Exhibits list (item 11); the old addresses pass until main rebuilds.
   && (function () {
       var order = [
         { words: /^titles held/, at: ["#commons/lists/exhibits/titles", "#exhibits/held"] },
         { words: /^saved assignments the fold holds/, at: ["#commons/lists/exhibits/titles", "#exhibits/conflict"] },
-        { words: /^credentials with no Common SUBJ/, at: ["#exhibits/list/nosubj"] },
-        { words: /^local exhibit titles MAP no longer lists/, at: ["#exhibits/list/left"] },
+        { words: /^credentials with no Common SUBJ/, at: ["#commons/lists/exhibits/job/nosubj", "#exhibits/list/nosubj"] },
+        { words: /^local exhibit titles MAP no longer lists/, at: [null, "#exhibits/list/left"] },
         { words: /^renamed titles/, at: ["#commons/lists/exhibits/renamed", "#exhibits/renamed"] },
         { words: /^unacknowledged returned titles/, at: ["#commons/lists/exhibits/renamed", "#exhibits/renamed/unacknowledged"] }], at = -1;
       return ex.issues.every(function (i) {
@@ -53,7 +53,7 @@ check("the Commons row's counts open Exhibits' List, no-Common-SUBJ and left-MAP
         var ok = k > at; at = k; return ok; }); })()
   && ex.procedures[0].open === "#exhibits/rules");
 check("the builder writes those links", (BUILDER.match(/"open": "#commons\/lists\/exhibits\/titles"/g) || []).length === 2
-  && /"open": tab \+ "\/list\/nosubj"/.test(BUILDER) && /"open": tab \+ "\/rules"/.test(BUILDER));
+  && /tab = "#commons\/lists\/exhibits"/.test(BUILDER) && /"open": tab \+ "\/job\/nosubj"/.test(BUILDER) && /"open": "#exhibits\/rules"/.test(BUILDER));
 const css = SRC.slice(SRC.indexOf("function ensureCss()"), SRC.indexOf("function mount("));
 check("the injected CSS names no raw hex color", !/#[0-9a-fA-F]{3,8}\b/.test(css.replace(/#tab-credential-reference/g, "").replace(/#cx-/g, "")));
 check("the injected CSS uses tokens", /var\(--cobalt\)/.test(css) && /var\(--border\)/.test(css) && /var\(--text-muted\)/.test(css));

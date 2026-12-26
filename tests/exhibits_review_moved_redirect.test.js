@@ -31,7 +31,11 @@ function open(w, tab) { return w.document.querySelector('.cpl-tab-pane[data-tab=
   const w = land(p[0]);
   check(p[0] + " opens the Commons Exhibits list on " + p[1], w.location.hash === "#commons/lists/exhibits/" + p[1] && open(w, "commons"), w.location.hash);
 });
-["#exhibits", "#exhibits/list", "#exhibits/list/noissuer", "#exhibits/requests", "#exhibits/rules", "#exhibits/cpl-ai", "#exhibits/helder"].forEach(function (h) {
+["#exhibits/list", "#exhibits/list/noissuer", "#exhibits/credentials"].forEach(function (h) {
+  const w = land(h);
+  check(h + " opens the Exhibits list of College Collections (retirement item 12)", w.location.hash === "#commons/lists/exhibits" && open(w, "commons"), w.location.hash);
+});
+["#exhibits", "#exhibits/requests", "#exhibits/rules", "#exhibits/cpl-ai", "#exhibits/helder"].forEach(function (h) {
   const w = land(h);
   check(h + " stays on the Exhibits tab", w.location.hash === h && open(w, "exhibits"), w.location.hash);
 });

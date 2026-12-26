@@ -64,7 +64,8 @@ function mount(opts) {
       writes.push({ url: decodeURIComponent(u), method: method, body: body });
       return Promise.resolve(jsonRes(method === "DELETE" ? [{ course_id: "x", field: "y" }] : body));
     }
-    if (/unified_titles\.json/.test(u)) return Promise.resolve(jsonRes(UT));
+    if (/unified_titles\.json/.test(u)) return Promise.resolve(jsonRes(opts.ut || UT));
+    if (/commons_filters\.json/.test(u) && opts.filters) return Promise.resolve(jsonRes(opts.filters));
     if (/exhibits_review\.json/.test(u)) return Promise.resolve(opts.noReview ? jsonRes({}, 404) : jsonRes(REVIEW));
     if (/exhibits_related\.json/.test(u)) return Promise.resolve(jsonRes(opts.related || {}));
     if (/exhibits_sweep\.json/.test(u)) return Promise.resolve(jsonRes(SWEEP));
@@ -299,6 +300,41 @@ const fresh = function (r) { return r.reviewed_at && Math.abs(Date.now() - Date.
   det = await details("Fire CDF Academy");
   check("(11) ⭐ a title naming the same agency another way is flagged, and another of its programs is not",
     /Possible duplicateCAL FIRE Firefighter Academy\. CDF and CAL FIRE are one agency\. A flag only/.test(det.textContent), det.textContent.slice(0, 600));
+
+  // (14) What a title's row says, what Find matches in it, and the old Exhibits list's filters (retirement item 12, part 2).
+  const FACTS = {
+    ut: { "Welding Cert D1.1 (AWS)": { unified_title: "AWS Certified Welder", confidence_title: 0.95 }, "Weld cert misc": { unified_title: "AWS Certified Welder", confidence_title: 0.41 },
+      "AWS CW": { unified_title: "AWS Certified Welder", confidence_title: 0.3, reviewed_at: "2026-10-01" }, "WELD 101 Intro": { unified_title: "Introductory Welding", confidence_title: 0.9, quality_flag: "suspect_course_as_exhibit" }, "WELD 102\tShop  Basics ": { unified_title: "Introductory Welding", confidence_title: 0.9 } },
+    related: { issuers: ["American Welding Society"], paths: { ic: { words: "industry certification" }, cx: { words: "credit by exam" } },
+      titles: [["AWS Certified Welder", 0, 3, 5, 0, ["Certified Welder (AWS)"], [["ic", 4], ["cx", 1]]], ["Introductory Welding", -1, 1, 0]] },
+    filters: { exhibits: { nocredit: ["Introductory Welding"], noagency: ["Introductory Welding"], statewide: ["AWS Certified Welder"] } } };
+  const shownBy = async function (tail) { const q = mount(FACTS); await open(q, tail); return Array.from(q.d.querySelectorAll(".ccol-table tbody tr")).map(function (tr) { return tr.textContent; }).join("|"); };
+  const fm = mount(FACTS); await open(fm, "/titles"); await open(fm, "");
+  const rowOf = function (q, words) { return Array.from(q.d.querySelectorAll(".ccol-table tbody tr")).find(function (tr) { return tr.textContent.indexOf(words) >= 0; }); };
+  rowOf(fm, "AWS Certified Welder").querySelector("button, a, td").click(); await settle();
+  const said = side(fm).textContent;
+  check("(14) ⭐ a title's details name its issuer, its colleges, its paths and its earlier names", /American Welding Society/.test(said) && /articulate it\s*5/.test(said) && /4 by industry certification, 1 by credit by exam/.test(said) && /Certified Welder \(AWS\)/.test(said), said.slice(0, 700));
+  check("(14) ⭐ …and the MAP titles under it, the least sure first, a curated one said so", /Weld cert misc\s*\(COBI is 41 sure\)[^]*Welding Cert D1\.1 \(AWS\)\s*\(COBI is 95 sure\)[^]*AWS CW\s*\(curated\)/.test(said), said.slice(0, 900));
+  check("(14) ⭐ what a title holds comes before what it lacks", said.indexOf("American Welding Society") > 0 && said.indexOf("American Welding Society") < said.indexOf("No synthesized description"), said.slice(0, 500));
+  rowOf(fm, "Introductory Welding").querySelector("button, a, td").click(); await settle();
+  check("(14) ⭐ a title with no issuer says so, never another title's", /Issuer\s*None on file/.test(side(fm).textContent), side(fm).textContent.slice(0, 400));
+  check("(14) ⭐ a MAP title with spacing to correct is shown as typed, with the place of each fault",
+    side(fm).textContent.indexOf("Spacing to correct in MAPWELD 102\tShop  Basics  (a tab after WELD 102; a space at the end; two spaces in a row after 102 Shop)") >= 0, side(fm).textContent.slice(0, 900));
+  check("(14) a title with no such fault says nothing of spacing", said.indexOf("Spacing to correct") < 0);
+  const kinds = JSON.parse(fs.readFileSync("kb/exhibit_title_spacing.json", "utf8")).titles, WORD = { tab: "a tab", line_break: "a line break", nonbreaking_space: "a non-breaking space", leading: "a space at the start", trailing: "a space at the end", doubled: "two spaces", after_bracket: "a space after an opening" };
+  const spacingOf = fm.w.CPL_CANONICAL_LISTS._spacing, every = Object.keys(JSON.parse(fs.readFileSync("kb/unified_titles.json", "utf8")));
+  const apart = every.filter(function (t) { const got = spacingOf(t), want = (kinds[t] || {}).kinds || []; return got.length !== want.length || !want.every(function (k) { return got.some(function (w) { return w.indexOf(WORD[k]) === 0; }); }); });
+  check("(14) ⭐ every MAP title on file reads the same faults as kb/_exhibit_title_spacing.py", every.length > 5000 && !apart.length, apart.length + " apart, such as " + JSON.stringify(apart[0]));
+  const find = fm.d.querySelector("#ccol-search") || fm.d.querySelector("input[type=search]");
+  for (const [typed, hit] of [["d1.1", "AWS Certified Welder"], ["american welding", "AWS Certified Welder"], ["weld 101", "Introductory Welding"]]) {
+    find.value = typed; find.dispatchEvent(new fm.w.Event("input", { bubbles: true })); await new Promise(function (r) { setTimeout(r, 400); }); await settle();
+    const rows = Array.from(fm.d.querySelectorAll(".ccol-table tbody tr")).map(function (tr) { return tr.textContent; });
+    check("(14) ⭐ Find reads " + typed + ", which only a MAP title or the issuer holds", rows.length === 1 && rows[0].indexOf(hit) >= 0, rows.join("|").slice(0, 200));
+  }
+  for (const [word, one] of [["noagency", "Introductory Welding"], ["statewide", "AWS Certified Welder"], ["flagged", "Introductory Welding"], ["low", "AWS Certified Welder"], ["spacing", "Introductory Welding"]]) {
+    const got = await shownBy("/" + word);
+    check("(14) ⭐ the filter " + word + " shows the titles it names, and no other", got.indexOf(one) >= 0 && got.split("|").length === 1, got.slice(0, 200));
+  }
 
   const bad = results.filter(function (x) { return !x[1]; });
   console.log((results.length - bad.length) + "/" + results.length + " passed");

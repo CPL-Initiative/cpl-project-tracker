@@ -50,6 +50,12 @@ const SUBJECTS = { "": "subjects", "/all": "subjects", "/mq": "subjects", "/mq/c
   "/long_beach_city/GED/HSET": "local_codes/at/long_beach_city/GED/HSET" };
 Object.keys(SUBJECTS).forEach((k) => { STEP17["#commons/subjects" + k] = "#commons/lists/" + SUBJECTS[k]; });
 Object.keys(STEP17).forEach((h) => check("(L) ⭐ " + h + " lands on " + STEP17[h], land(h).hash === STEP17[h], land(h).hash));
+/* Retirement item 12: each filter of the old Exhibits list under its name in College Collections, and the whole list for a word with none.
+   The local-course lookup stays, so its own filters stay on it. */
+const X = "#commons/lists/exhibits", OLDLIST = { bare: X + "/nocredit", unreviewed: X + "/open", flagged: X + "/flagged", low: X + "/low", statewide: X + "/statewide", spacing: X + "/spacing", nosubj: X + "/job/nosubj", mine: X, left: X };
+Object.keys(OLDLIST).forEach((k) => check("(L) ⭐ #exhibits/list/" + k + " lands on " + OLDLIST[k], land("#exhibits/list/" + k).hash === OLDLIST[k], land("#exhibits/list/" + k).hash));
+check("(L) ⭐ #exhibits/credentials lands on " + X, land("#exhibits/credentials").hash === X, land("#exhibits/credentials").hash);
+check("(L) ⭐ the local-course lookup keeps its own filters", land("#coci-lookup/list/units").hash === "#coci-lookup/list/units", land("#coci-lookup/list/units").hash);
 ["#commons", "#commons/lists/courses", "#coci-lookup", "#coci-lookup/programs", "#exhibits", "#exhibits/requests"].forEach((h) => check("(L) " + h + " is left alone", land(h).hash === h, land(h).hash));
 
 /* land() loads the two files and nothing else, so every check above is a cold visit already. These two keep it so. */
@@ -59,7 +65,7 @@ const C = read("commons.js"), chain = C.slice(C.indexOf("function showLists")), 
 check("(C) ⭐ the job table is in before the lists page looks for a job's list", jobs > 0 && page > jobs, jobs + " " + page);
 
 const BUILD = read("kb/_build_commons_status.py");
-[["#coci-lookup/list/seedless", '"#coci-lookup/list/seedless"'], ["#exhibits/list/nosubj", '"open": tab + "/list/nosubj"']].forEach(([a, code]) =>
+[["#coci-lookup/list/seedless", '"#coci-lookup/list/seedless"'], ["#exhibits/list/nosubj", '("exhibit", "credentials with no Common SUBJ"): "#exhibits/list/nosubj"'], ["#exhibits/list/left", '("exhibit", "local exhibit titles MAP no longer lists"): "#exhibits/list/left"']].forEach(([a, code]) =>
   check("(H) ⭐ the status builder still keeps " + a + "'s history under that address (to change it, alias it in OPEN_BEFORE)", BUILD.indexOf(code) > 0));
 
 check("(S) the Courses view's own address is the tab's, since /courses is the Commons' list now", /return state\.view === "courses" \? TAB : TAB \+ "\/" \+ state\.view;/.test(read("coci_lookup.js")) && land("#coci-lookup").tab === "coci-lookup");
