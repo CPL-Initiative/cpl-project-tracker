@@ -12,7 +12,7 @@ You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a
 
 ## The live notes (12:17Z Dec 26, real clock; newer than the checkpoint's copy)
 
-**The fifty-third compact's line is on #3358 (12:00Z, comment 8092417558); the fifty-fourth owes one (pattern: `cc1/line53.md`). The light checkpoint is OPEN as [#5528](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5528) (low risk, merges on `test`; no subscription); its vault note is merged (CPLBrain #1112), its two memory rows are in.** After a compact, re-ground with `cut -c1-200`. Scratch files are in `/tmp/claude-0/s/846507693353/scratchpad/cc1/`; the finished work's detail is in each pull request.
+**The fifty-third compact's line is on #3358 (12:00Z, comment 8092417558); the fifty-fourth owes one (pattern: `cc1/line53.md`). The light checkpoint [#5528](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5528) MERGED about 12:16Z (Rule 9's count starts again there); its vault note is merged (CPLBrain #1112), its two memory rows are in.** After a compact, re-ground with `cut -c1-200`. Scratch files are in `/tmp/claude-0/s/846507693353/scratchpad/cc1/`; the finished work's detail is in each pull request.
 
 **`main` is green** on `6546ad49` (09:03Z); the runs for `c1482411` and `0905591c` were going at 09:37Z.
 
