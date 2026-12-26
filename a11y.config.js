@@ -4243,7 +4243,10 @@ module.exports = {
     title: "CPL Commons: correct a common course",
     routes: [{ hash: "commons/lists/courses/job/course/POLS%20M1007", name: "lists-course-editor" }],
     widths: [390, 1440],
-    seed: async (page) => { await page.route(/\/kb_curation/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: "[]" })); await seedCommonsOfferings(page, "dark", "commons/lists/courses/job/course/POLS%20M1007"); await page.waitForSelector("#ccol-round-answer"); },
+    seed: async (page) => { await page.route(/\/kb_curation/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: "[]" })); await seedCommonsOfferings(page, "dark", "commons/lists/courses/job/course/POLS%20M1007");
+      await page.waitForSelector("#ccol-round .ccol-ai-name", { timeout: 60000 });   /* the form draws for a signed-in reviewer */
+      await page.evaluate(() => { const S = window.CPL_SESSION, s = { email: "reviewer@example.org", access_token: "check" }; S.get = () => s; S.isFresh = () => true; window.dispatchEvent(new Event("cpl-session-changed")); });
+      await page.waitForSelector("#ccol-round-answer", { timeout: 60000 }); },
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   // The subject titles noncredit programs print, and a common subject's details with what the handbook says of it.
