@@ -10,7 +10,7 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (11:02Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (11:03Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **The fiftieth compact's line is on #3358 (10:41Z); the fifty-first owes one (pattern: `cc1/line50.md`).** After a compact, re-ground with `cut -c1-200`. Scratch files are in `/tmp/claude-0/s/846507693353/scratchpad/cc1/`; the finished work's detail is in each pull request.
 
@@ -30,7 +30,9 @@ You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a
 
 **#5522, #5523 and #5524 are read back live (10:31Z, `cc1/live_15.js`): the editor opens *WELD M1005*, its details list 3 local courses, the filter shows 96. No page error.**
 
-**Open: [#5525](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5525), 15b, both halves: the old Courses list keeps only its local courses (CC step 15, part 2 of 3)**, head `ee739a664183573f9df3eb53a067797de463ac9a`, branch `claude/cc-old-card-loses-its-edits-main`, worktree `cc1/wt_p4m`, label on, ready, subscribed; `post_ready.sh` runs with `cc1/ready_15b.md`. 86 tests that name a changed file pass, sixteen breaks noticed, accessibility passes. **Its tests passed and the Ready line is posted (10:50Z): COBIx cleared it at 10:58Z, no blockers (never push to it; the merge workflow merges it, then unsubscribe).**
+**[#5525](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5525), 15b, MERGED about 11:01Z** (unsubscribe; read it back live: the old card's link, `#coci-lookup/courses/common`, `cc1/live_15.js`). COBIx's two edges, to fix in 15c's pull request and answer there in one line each:
+1. **`ccKeep` (`coci_lookup.js`, about 1289)** saves a course's common subject from the static file, with no fresh read, so an *Accept* or *Keep* in the old list could write over a same-day answer from the new editor. Fix: read the course's `discipline` row live first; if it differs from the file's, stop and say who changed it to what (no name: *a reviewer*), and save nothing. With a check and a break.
+2. **`courseNamed` (`commons_jobs.js`, about 750):** with no common subject, `o.disc === subject` matches other courses with none and claims *already carries that name under the same common subject*. Fix: only when the subject is filled. With a check.
 
 **Two counts of a course's local courses disagree: measured and closed for the pages (task #38).** `members` in `unified_courses_data.js` dates from before merges were folded in; the list in `unified_courses_members.js` is right (*ANTH M1101*: 10 against 62; 7,339 of 16,474 differ). On the pages the course editor printed it (fixed in #5525) and so does Gather, in its *Local courses* column and its total (fixed in 15c: `gatherCommons` in `coci_lookup.js` counts the list). SkyView's builders still read it: `kb/_build_ccr_universe.py` 261, 360, 364 (dot sizes and order), `kb/_build_ccr_atlas_extract.py` 105 (a subject's total), and `kb/_build_orphan_parent_worklist.py` 117. The builder that writes it is a protected file, so the one-line fix (count the list) is COBIx's; the finding is on #3358 (10:41Z).
 
