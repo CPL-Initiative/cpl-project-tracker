@@ -12,6 +12,7 @@ the Courses and Exhibits lists can filter to them without reading either file:
 It also counts, so a common subject links to its local codes only where a college has one:
 
   subjects.local_codes   {common subject: how many rows of kb/status/local_subject_titles.json carry it}
+  subjects.noncredit_titles  {common subject: how many titles of kb/status/noncredit_subject_titles.json carry it}
   subjects.local_codes_all  how many rows that file holds, so the page can say it without reading 7.6 MB
 
 Built at the Pages deploy (.github/workflows/pages.yml) and never committed, as kb/status/session_spend.json is. Reads files only.
@@ -35,11 +36,13 @@ def build(root):
     titles = status.js_object(root, status.CREDENTIAL_LIST)
     local = status.load_json(root, "kb/status/local_subject_titles.json")
     common, how = local["columns"].index("common"), local["columns"].index("title_state")
+    noncredit = status.load_json(root, "kb/status/noncredit_subject_titles.json")
     return {
         "_about": "The rows two key numbers of College Collections count. Built at the Pages deploy by kb/_build_commons_filters.py; never committed.",
         "courses": {"nodesc": sorted({r["id"] for r in audit["rows"] if "blank_description" in (r.get("tags") or []) and not r.get("nc")})},
         "exhibits": {"nocredit": sorted({t["ut"] for t in titles.get("unified_titles") or [] if not (t.get("n_articulation_lines") or 0)})},
         "subjects": {"local_codes": dict(sorted(collections.Counter(r[common] for x in local["colleges"] for r in x["rows"] if r[common] and r[how] != "not_a_subject").items())),
+                     "noncredit_titles": dict(sorted(collections.Counter(t["common_code"] for t in noncredit["titles"] if t["common_code"]).items())),
                      "local_codes_all": sum(len(x["rows"]) for x in local["colleges"])},
     }
 

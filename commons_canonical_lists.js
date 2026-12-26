@@ -322,7 +322,7 @@
       readOnly: true,
       find: "Find a noncredit title, a code or a college",
       canonical: "No. The headings noncredit programs print in their catalogs, one row for each title.",
-      source: "The catalogs of the four large noncredit programs",
+      source: "The catalogs of the large noncredit programs",
       where: "kb/status/noncredit_subject_titles.json",
       caption: "Every subject title a large noncredit program prints over its courses, with the common subject it stands for. A title that several programs print is one row.",
       relies: "Giving a noncredit course its subject. The state keeps noncredit disciplines apart from credit ones."
@@ -1035,7 +1035,7 @@
         return {
           title: name,
           statusRaw: raw, mq: mq.row,
-          code: d.canonical_subj4 || "", localCodes: localCodes ? localCodes[d.canonical_subj4] || 0 : null,
+          code: d.canonical_subj4 || "", localCodes: localCodes ? localCodes[d.canonical_subj4] || 0 : null, noncreditTitles: (own.noncredit_titles || {})[d.canonical_subj4] || 0,
           primary: d.canonical_subj4 || "",
           note: d._notes || "",
           secondary: "",
@@ -4777,6 +4777,8 @@
       if (selected.common) addItem("Every local code under this common subject", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", href: "#commons/lists/local_codes/under/" + selected.common, text: selected.stands }))]));
     }
     if (tab === "subjects" && selected.localCodes === 0) addItem("Local subject codes", "No college has a code of its own under it yet.");
+    if (tab === "subjects" && selected.noncreditTitles) addItem("Noncredit subject titles", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-subject-noncredit", href: "#commons/lists/noncredit_titles/under/" + selected.code,
+      text: "The titles noncredit programs print under " + selected.code + " (" + fmt(selected.noncreditTitles) + ")" }))]));
     if (tab === "subjects" && selected.localCodes) addItem("Local subject codes", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-subject-codes", href: "#commons/lists/local_codes/under/" + selected.code,
       text: "The colleges' own codes under " + selected.code + " (" + fmt(selected.localCodes) + ")" }))]));
     addItem("Official list", selected.partner ? "No. The name learning partner programs are matched to; no single catalog entry has it." : meta.canonical);
