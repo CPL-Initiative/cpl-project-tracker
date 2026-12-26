@@ -524,7 +524,7 @@
       if (all ? !d.credit_courses : !codeOpen(d, call)) return;
       k = plainKey(d.code) + "|" + plainKey(d.printed_name);
       (by[k] = by[k] || []).push({ id: "SUBJ:" + x.slug + "|" + d.code + "|credit", slug: x.slug, college: x.college, code: d.code, name: d.printed_name || "", n: d.credit_courses, now: d.title_state === "not_a_subject" ? "marked as no subject" : d.common ? "under " + d.common + " " + (named[d.common] || "") + ", " + (CODE_FROM[d.common_source] || "from the daily update") : "no common subject yet",
-        pick: codePick(d, recs[x.slug + "|" + d.code], call), call: call });
+        wants: codeOpen(d, call), renamed: d.title_state === "person", pick: codePick(d, recs[x.slug + "|" + d.code], call), call: call });
     });
     return Object.keys(by).map(function (k) { return codesItem(by[k].sort(function (a, b) { return b.n - a.n || (a.college < b.college ? -1 : 1); }), named); }).sort(codesOrder);
   }
@@ -537,7 +537,7 @@
       r.n += o.n; r.conf = r.conf == null || p.conf == null ? null : Math.min(r.conf, p.conf);
     });
     reads = Object.keys(picks).map(function (t) { return picks[t]; }).sort(function (a, b) { return b.n - a.n || (b.conf || 0) - (a.conf || 0); }).slice(0, 2);
-    return { key: one.code + (one.name ? ", " + one.name : ""), title: "", name: one.name, code: one.code, now: "", open: open, reads: reads, conf: reads[0] ? reads[0].conf || 0 : 0, other: "move",
+    return { key: one.code + (one.name ? ", " + one.name : ""), title: "", name: one.name, renamed: open.every(function (o) { return o.renamed; }), code: one.code, now: "", open: open, reads: reads, conf: reads[0] ? reads[0].conf || 0 : 0, other: "move",
       start: reads[0] ? null : { to: [] }, n: open.reduce(function (t, o) { return t + o.n; }, 0),
       also: (call.local_titles || []).filter(function (t) { return plainKey(t[0]) !== plainKey(one.name); }), titles: call.titles || [] };
   }
@@ -559,10 +559,12 @@
     function typed(x) { return x.code.toUpperCase() === (cut < 0 ? String(text) : text.slice(0, cut)).trim().toUpperCase() ? 0 : 1; }
     exact.sort(function (a, b) { return typed(a) - typed(b); });
     return (exact.length ? exact : L.filter(function (x) { return plainKey(x.code).indexOf(want) === 0; })).slice(0, 20).map(function (x) {
-      return Object.assign({}, x, { found: true, open: x.open.map(function (o) {
+      var by = {};
+      return codesNamed(Object.assign({}, x, { found: true, open: x.open.map(function (o) {
         var v = live && live[o.id] != null ? savedCode(live[o.id]) : null;
-        return !v ? o : Object.assign({}, o, { saved: live[o.id], now: v.common_code ? "under " + v.common_code + " " + (named[v.common_code] || "") + ", " + CODE_FROM.person : v.not_a_subject ? "marked as no subject" : o.now });
-      }) });
+        if (v) by[o.id] = v.local_title;
+        return !v ? o : Object.assign({}, o, { saved: live[o.id], wants: o.wants && !codeStands(v), now: v.common_code ? "under " + v.common_code + " " + (named[v.common_code] || "") + ", " + CODE_FROM.person : v.not_a_subject ? "marked as no subject" : o.now });
+      }) }), by);
     });
   }
   /* What the Priority List says of them; scripts/build_priority_items.js asks. */
@@ -574,9 +576,9 @@
   /* The confident first, in the bands the Subjects page counts in; in a band, the code with the most courses. */
   function codesBand(c) { return c >= SURE ? 3 : c >= 75 ? 2 : c >= 50 ? 1 : 0; }
   function codesOrder(a, b) { return codesBand(b.conf) - codesBand(a.conf) || b.n - a.n || (a.key < b.key ? -1 : 1); }
-  function codesLine(item) { return (item.name ? "Printed as " + item.name : "No printed name on file") + " at " + count(item.open.length, "college", "colleges") + ", " + count(item.n, "credit course", "credit courses") + "."; }
+  function codesLine(item) { return (item.name ? (item.renamed ? "Named " + item.name + " by a person" : "Printed as " + item.name) : "No printed name on file") + " at " + count(item.open.length, "college", "colleges") + ", " + count(item.n, "credit course", "credit courses") + "."; }
   function codesFacts(item) {
-    var out = [{ label: "Where it is taught", lines: item.open.map(function (o) { return o.college + ", " + o.code + ": " + count(o.n, "credit course", "credit courses") + (item.found ? ", " + o.now : ""); }) }];
+    var out = [{ label: "Where it is taught", lines: item.open.map(function (o) { return o.college + ", " + o.code + ": " + count(o.n, "credit course", "credit courses") + (o.renamed && !item.renamed ? ", named " + o.name + " by a person" : "") + (item.found ? ", " + o.now : ""); }) }];
     if (item.also.length) out.push({ label: "Other names for this code at other colleges", lines: item.also.slice(0, 5).map(function (t) { return t[0] + " (" + (t[1].length > 3 ? count(t[1].length, "college", "colleges") : t[1].join(", ")) + ")"; }) });
     else if (item.titles.length) out.push({ label: "Some courses under this code", lines: item.titles.slice(0, 5) });
     return out;
@@ -585,36 +587,61 @@
   function codeStands(v) { return !!(v.odd || v.common_code || v.not_a_subject); }
   function codesStart() {
     return curationRows("select=course_id,field,value&field=eq." + LOCAL_FIELD + "&order=course_id.asc").then(function (rows) {
-      var full = {}, live = {}; rows.forEach(function (r) { live[r.course_id] = r.value; if (codeStands(savedCode(r.value))) full[r.course_id] = true; });
-      return { full: full, part: {}, live: live };
+      var full = {}, part = {}, live = {};
+      rows.forEach(function (r) { var v = savedCode(r.value); live[r.course_id] = r.value; if (codeStands(v)) full[r.course_id] = true; else if (v.local_title) part[r.course_id] = v.local_title; });
+      return { full: full, part: part, live: live };
     });
   }
-  function codesLess(x, full) { return codesOnly(x, function (o) { return !full[o.id]; }); }
+  function codesLess(x, full, part) { var left = codesOnly(x, function (o) { return !full[o.id]; }); return left && codesNamed(left, part || {}); }
+  /* A name someone saved since the daily update stands in for the printed one, on the item too when all its colleges carry it. */
+  function codesNamed(x, by) {
+    if (!x.open.some(function (o) { return by[o.id] && by[o.id] !== o.name; })) return x;
+    var open = x.open.map(function (o) { return by[o.id] ? Object.assign({}, o, { name: by[o.id], renamed: true }) : o; }), one = open[0].name, all = open.every(function (o) { return o.name === one; });
+    return Object.assign({}, x, { open: open }, all ? { name: one, renamed: open.every(function (o) { return o.renamed; }), key: x.code + ", " + one } : {});
+  }
+  /* A corrected name leaves the code open: it comes straight back under that name, for its common subject. */
+  function codesRest(x, got, rows) {
+    var by = {}, left; (rows || []).forEach(function (r) { by[r.course_id] = got.named; });
+    left = got.named ? codesOnly(x, function (o) { return by[o.id] && o.wants; }) : null;
+    return { item: left && codesNamed(left, by), gone: [x.key], stay: !!left };
+  }
   function codesOnly(x, keeps) {
     var left = x.open.filter(keeps);
     return !left.length ? null : left.length === x.open.length ? x : Object.assign({}, x, { open: left, n: left.reduce(function (t, o) { return t + o.n; }, 0) });
   }
-  /* A college that saved a common subject for the code keeps it, unless the person looked the code up and saw that answer. One that saved
-     only a title keeps the title: the subject joins it in the same row. was is the row as it was, which Undo files again; at is when it was
+  /* Three answers: its common subject, a corrected name, or not a subject. A college that saved a subject for the code keeps it, unless the
+     person looked the code up and saw that answer. One that saved only a name keeps the name: the subject joins it in the same row. was is the row as it was, which Undo files again; at is when it was
      saved, so a row someone changes meanwhile stays theirs. */
   function codesCheck(item, ans, D, names, name) {
-    var code = names.indexOf(ans.to[0]) >= 0 ? name(ans.to[0]).split(" ")[0] : "";
-    if (!/^[A-Z]{4}$/.test(code)) return Promise.resolve({ stop: "Not saved: the common subjects could not be read. Reload the page and try again." });
+    var move = ans.ruling === "move", code = move && names.indexOf(ans.to[0]) >= 0 ? name(ans.to[0]).split(" ")[0] : "";
+    if (move && !/^[A-Z]{4}$/.test(code)) return Promise.resolve({ stop: "Not saved: the common subjects could not be read. Reload the page and try again." });
     return standing(item.open.map(function (o) { return o.id; }), [LOCAL_FIELD], true).then(function (S) {
       var kept = 0, same = 0, rows = [];
       item.open.forEach(function (o) {
         var was = (S[o.id] || {})[LOCAL_FIELD], v = was ? savedCode(was.value) : {}, base, row;
         if (codeStands(v) && !(item.found && o.saved === was.value)) { kept++; return; }
-        if (v.common_code === code) { same++; return; }
-        base = Object.assign({}, v); ["odd", "not_a_subject", "before"].forEach(function (k) { delete base[k]; });
-        row = { course_id: o.id, field: LOCAL_FIELD, stamp: true, value: Object.assign({}, base, { common_code: code, via: "cc-round", confidence: ans.conf == null ? null : ans.conf, words: ans.words || "",
-          before: was ? JSON.stringify(Object.assign({}, v, { before: undefined })) : null }) };
+        if (move ? v.common_code === code : ans.ruling === "none" ? v.not_a_subject && !v.local_title : v.local_title === ans.name) { same++; return; }
+        /* The daily update reads a saved name as "it is a subject" (kb/_build_local_subject_titles.py), so not a subject clears the name too. */
+        base = Object.assign({}, v); ["odd", "not_a_subject", "before"].concat(ans.ruling === "none" ? ["local_title", "title_generated", "common_code", "confidence"] : ans.ruling === "name" ? ["title_generated"] : []).forEach(function (k) { delete base[k]; });
+        row = { course_id: o.id, field: LOCAL_FIELD, stamp: true, value: Object.assign({}, base, move ? { common_code: code, confidence: ans.conf == null ? null : ans.conf } : ans.ruling === "none" ? { not_a_subject: true } : { local_title: ans.name },
+          { via: "cc-round", words: ans.words || "", before: was ? JSON.stringify(Object.assign({}, v, { before: undefined })) : null }) };
         if (was) { row.at = was.reviewed_at; row.was = was.value; }
         rows.push(row);
       });
-      return rows.length ? { rows: rows, how: "fill", kept: kept } : same && !kept ? { stop: "Nothing to save: it is filed there already." }
+      return rows.length ? { rows: rows, how: "fill", kept: kept, named: ans.ruling === "name" ? ans.name : "" } : same && !kept ? { stop: move ? "Nothing to save: it is filed there already." : "Nothing to save: that answer is on file already." }
         : { stop: "Not saved: " + (item.open.length === 1 ? "that college has" : "those colleges have") + " a saved answer for this code already. It stands." };
     });
+  }
+
+  function codesSaid(item, ans, name) { return ans.ruling === "none" ? "mark it as not a subject" : ans.ruling === "name" ? "name it " + (ans.name || "as you type it") : nosubjSaid(item, ans, name); }
+  function codesLacks(item, ans) {
+    if (ans.ruling === "name") return !/[a-z]{2}/i.test(ans.name || "") ? "Type its name." : ans.name === item.name ? "That is its name already." : "";
+    return ans.ruling === "none" || ans.to[0] ? "" : "Choose a common subject.";
+  }
+  function codesAfter(x, ans, res, name) {
+    if (!res.saved) return "Not saved: someone saved an answer for " + x.key + " just now. It stands.";
+    return "Saved: " + x.key + (ans.ruling === "none" ? " is marked as not a subject" : ans.ruling === "name" ? " is named " + ans.name : " is under " + name(ans.to[0])) + " at " + count(res.saved, "college", "colleges") + "." +
+      (res.kept ? " " + count(res.kept, "college keeps", "colleges keep") + " a saved answer." : "") + " The daily update carries it.";
   }
 
   /* What the page asks of a round: items to work, said (an answer in words), lacks (what an answer still needs), line and facts (what a
@@ -652,10 +679,9 @@
     note: "A save puts the subject on the credential.", start: nosubjStart, less: function (x, full) { return full[x.key] ? null : x; }, order: nosubjOrder,
     after: function (x, ans, res, name) { return "Saved: " + x.key + " is under " + name(ans.to[0]) + ". The Exhibits page shows it from now on."; } };
 
-  ROUNDS.codes = { items: codesItems, figures: codesFigures, said: nosubjSaid, lacks: ROUNDS.nosubj.lacks, line: codesLine, facts: codesFacts, check: codesCheck, noun: "local code", hold: "_CCR_LIST::codes::",
-    answers: [["move", "Give it a common subject"]], to: "Its common subject", two: "COBI’s picks differ from college to college. The one that covers the most courses is first.",
-    note: "A save files this code at the colleges listed here. It changes no other college.", find: "Find a local code", start: codesStart, less: codesLess, order: codesOrder,
-    after: function (x, ans, res, name) { return !res.saved ? "Not saved: someone saved an answer for " + x.key + " just now. It stands." : "Saved: " + x.key + " is under " + name(ans.to[0]) + " at " + count(res.saved, "college", "colleges") + "." + (res.kept ? " " + count(res.kept, "college keeps", "colleges keep") + " a saved answer." : "") + " The daily update carries it."; } };
+  ROUNDS.codes = { items: codesItems, figures: codesFigures, said: codesSaid, lacks: codesLacks, line: codesLine, facts: codesFacts, check: codesCheck, noun: "local code", hold: "_CCR_LIST::codes::",
+    answers: [["move", "Give it a common subject"], ["name", "Correct its name"], ["none", "It is not a subject"]], to: "Its common subject", two: "COBI’s picks differ from college to college. The one that covers the most courses is first.",
+    note: "A save files this code at the colleges listed here. It changes no other college.", find: "Find a local code", start: codesStart, less: codesLess, rest: codesRest, order: codesOrder, after: codesAfter };
 
   var NOSUBJ_LIST = "kb/exhibit_subject_out/worklist.json", SUBJECT_NAMES = "kb/discipline_canonical_subj4.json";
   var JOBS = {

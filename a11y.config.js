@@ -1333,13 +1333,15 @@ async function seedCommonsListsRound(page, theme, job) {
   }
   await seedCommonsListsJob(page, theme, ({ nosubj: "exhibits", codes: "subjects" }[job] || "courses") + "/job/" + job, false);
   await page.waitForSelector("#commons-root #ccol-round [aria-keyshortcuts=s]", { state: "attached", timeout: 60000 });
-  await page.evaluate(() => {
+  await page.evaluate((theme) => {
     const S = window.CPL_SESSION, s = { email: "reviewer@example.org", access_token: "check" }, q = (x) => document.querySelector("#commons-root #ccol-round " + x);
     S.get = () => s; S.isFresh = () => true;
     const find = q("#ccol-find"); if (find) { find.value = "GSS"; find.form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })); }   /* a code looked up, with its way back */
     q("[aria-keyshortcuts=s]").click(); q("[aria-keyshortcuts=u]").click(); if (!q(".ccol-round-form")) q("[aria-keyshortcuts=c]").click();
-    const a = q("#ccol-round-answer"); if (a && a.querySelector("[value=split]")) { a.value = "split"; a.dispatchEvent(new Event("change", { bubbles: true })); }
-  });
+    /* A split shows the most fields. A code's name box is checked in the light theme, and its subject list in the dark one. */
+    const a = q("#ccol-round-answer"), to = !a ? "" : a.querySelector("[value=split]") ? "split" : theme !== "dark" && a.querySelector("[value=name]") ? "name" : "";
+    if (to) { a.value = to; a.dispatchEvent(new Event("change", { bubbles: true })); }
+  }, theme);
   await page.waitForSelector("#commons-root " + (job === "misfile" ? "#ccol-round-of-0" : "#ccol-round-why"), { state: "attached", timeout: 20000 });
   await page.waitForTimeout(400);
 }

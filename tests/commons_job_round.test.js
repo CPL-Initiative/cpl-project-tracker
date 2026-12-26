@@ -330,6 +330,42 @@ function mount(opt) {
   check("(S) ⭐ but not when it changed after the page showed it", val(p, "c", "BI").common_code === "CHEM" && /at 2 colleges\. 1 college keeps a saved answer\./.test(p.said()), p.said());
   await p.press(p.$("#ccol-find-back"));
   check("(S) ⭐ going back reads the list and its saves afresh", !p.$("#ccol-find-back") && /2 local codes wait/.test(p.all()) && p.item() === "GS, Gender Studies", p.all().slice(0, 120));
+  /* (S2) a code's two other answers: its name, corrected, and not a subject. */
+  const typed = async (q, words) => { const n = q.$("#ccol-round-name"); n.value = words; n.dispatchEvent(new q.w.Event("input", { bubbles: true })); await q.press(q.$(".ccol-round-form .ccol-next")); };
+  p = mount(SF({ live: [Object.assign({}, title), Object.assign({}, other)] })); await p.open(); await p.press(p.key("c"));
+  check("(S2) the form offers three answers, the subject first", Array.from(p.$("#ccol-round-answer").options).map((o) => o.value).join() === "move,name,none" && p.$("#ccol-round-answer").value === "move" && !p.$("#ccol-round-name"));
+  await p.pick("#ccol-round-answer", "name");
+  check("(S2) a corrected name starts from the name on file, and an unchanged one saves nothing", p.$("#ccol-round-name").value === "Biology Studies" && !p.$("#ccol-round-to") && /^Its name at these 2 colleges$/.test(txt(p.$("#ccol-round-name").parentNode)));
+  await p.press(p.$(".ccol-round-form .ccol-next"));
+  check("(S2) and the page says so", p.writes().length === 0 && /That is its name already\./.test(p.said()), p.said());
+  await typed(p, " ");
+  check("(S2) nor does an empty one", p.writes().length === 0 && /Type its name\./.test(p.said()), p.said());
+  await typed(p, "  Marine   Biology ");
+  let nA = val(p, "a", "BI"), nB = val(p, "b", "BI");
+  check("(S2) ⭐ a name is saved as it was typed, on each college's own row, with no subject; what the row held stays", nB.local_title === "Marine Biology" && !("common_code" in nB) && nB.via === "cc-round" && nB.before === null && nA.local_title === "Marine Biology" && nA.source_url === "https://a.example/bio" && nA.before === title.value && at2(p, "c", "BI") === other.value, JSON.stringify([nA, nB]));
+  check("(S2) ⭐ the code comes straight back under that name, for its common subject", p.item() === "BI, Marine Biology" && /Named Marine Biology by a person at 2 colleges, 19 credit courses\./.test(p.all()) && /is named Marine Biology at 2 colleges\./.test(p.said()), p.item() + " " + p.said());
+  await p.press(p.key("a")); nA = val(p, "a", "BI"); nB = val(p, "b", "BI");
+  check("(S2) ⭐ the subject then joins the name in the same row", nA.common_code === "BIOL" && nA.local_title === "Marine Biology" && nB.common_code === "BIOL" && nB.local_title === "Marine Biology" && p.item() === "GS, Gender Studies", JSON.stringify([nA, nB]));
+  await p.press(p.key("u")); await p.press(p.key("u"));
+  check("(S2) ⭐ two Undos put both rows back as they were", at2(p, "b", "BI") === null && at2(p, "a", "BI") === title.value && p.item() === "BI, Biology Studies", at2(p, "a", "BI") + p.item());
+
+  p = mount(SF({ live: [saved("a", "BI", { local_title: "Marine Biology" }), saved("b", "BI", { local_title: "Marine Biology" }), saved("c", "BI", { local_title: "Marine Biology" })] })); await p.open();
+  check("(S2) ⭐ a name saved since the daily update shows in place of the printed one", p.item() === "BI, Marine Biology" && /Named Marine Biology by a person at 3 colleges/.test(p.all()), p.item());
+  p = mount(SF({ live: [saved("a", "BI", { local_title: "Marine Biology" })] })); await p.open();
+  check("(S2) and where only one college was renamed, its own line says so", p.item() === "BI, Biology Studies" && /A College, BI: 12 credit courses, named Marine Biology by a person/.test(p.all()), p.all().slice(0, 260));
+
+  p = mount(SF({ live: [Object.assign({}, title), Object.assign({}, other)] })); await p.open(); await p.press(p.key("c")); await p.pick("#ccol-round-answer", "none");
+  check("(S2) not a subject needs nothing more", /mark it as not a subject/.test(txt(p.$(".ccol-round-form .ccol-next"))) && !p.$("#ccol-round-to") && !p.$("#ccol-round-name"));
+  await p.press(p.$(".ccol-round-form .ccol-next")); nA = val(p, "a", "BI"); nB = val(p, "b", "BI");
+  check("(S2) ⭐ it clears the saved name, which the daily update would read as a subject, and keeps it for Undo", nA.not_a_subject === true && !("local_title" in nA) && !("common_code" in nA) && nA.before === title.value && nB.not_a_subject === true && at2(p, "c", "BI") === other.value, JSON.stringify([nA, nB]));
+  check("(S2) the code leaves the round, and the page says so", p.item() === "GS, Gender Studies" && /BI, Biology Studies is marked as not a subject at 2 colleges\./.test(p.said()), p.said());
+  await p.press(p.key("u"));
+  check("(S2) ⭐ Undo brings the name back", at2(p, "a", "BI") === title.value && at2(p, "b", "BI") === null && p.item() === "BI, Biology Studies");
+  await find(p, "BI"); await p.press(p.key("c")); await p.pick("#ccol-round-answer", "none"); await p.press(p.$(".ccol-round-form .ccol-next"));
+  const c2 = val(p, "c", "BI");
+  check("(S2) ⭐ looked up on purpose, a code with a saved common subject loses it too, and Undo brings it back", c2.not_a_subject === true && !("common_code" in c2) && c2.before === other.value, JSON.stringify(c2));
+  await p.press(p.key("u"));
+  check("(S2) and the page puts it back", at2(p, "c", "BI") === other.value, at2(p, "c", "BI"));
   }
 
   let pass = 0;

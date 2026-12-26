@@ -172,7 +172,7 @@
     return (gone.length ? drop(gone) : Promise.resolve({ ok: true, taken: 0, status: 0 })).then(function (res) {
       if (!res.ok || res.taken < gone.length) return res;
       return swap(back).then(function (b) {
-        res.taken += b.saved || 0; res.ok = b.ok && res.taken > 0;
+        res.taken += b.saved || 0; res.ok = b.ok && res.taken > 0; res.rows = b.rows || [];   /* the rows filed again, each with its new time */
         if (!res.ok) res.reason = b.reason || "nothing_of_yours";
         return res;
       });
