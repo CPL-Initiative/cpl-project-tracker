@@ -27,7 +27,7 @@ function mount(opts) {
       const rows = init.body ? [].concat(JSON.parse(init.body)) : [];
       sent.push({ how, u, rows });
       if (how === "POST") rows.forEach((r) => { const i = live.findIndex((x) => x.course_id === r.course_id && x.field === r.field); if (i < 0) live.push(r); else live[i] = r; });
-      if (how === "PATCH") { const r = live.find((x) => u.includes("course_id=eq." + x.course_id) && u.includes("field=eq." + x.field)); if (r) Object.assign(r, rows[0]); return answer(true, r ? [r] : []); }
+      if (how === "PATCH") { const r = live.find((x) => u.includes('"' + x.course_id + '"') && u.includes("field=eq." + x.field) && u.includes("reviewed_at=eq." + x.reviewed_at)); if (r) Object.assign(r, rows[0]); return answer(true, r ? [r] : []); }
       return answer(true, rows);
     }
     if (/supabase\.co/.test(u)) return answer(true, []);
