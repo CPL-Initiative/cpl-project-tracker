@@ -76,6 +76,18 @@ check("once the photo is written, pos and fit come off and its source is recorde
       "pos" not in ph and "fit" not in ph and new[0].get("pos") == "50% 55%" and ph.get("photoFrom") == "stories/photo-1.png")
 check("the page's spelling of a name stands while the display name is unchanged",
       next(e for e in new if e["k"] == "renamed")["name"] == "Renamed Sr." and "renamed" not in by)
+_old = [{"k": "waits", "name": "W"}]
+_web = lambda st="Published", up=None: [row("waits", status=st, photo_url="https://example.org/w.png", photo_path=up)]
+_try = lambda rows, disk: [c.get("photo") for c in S.plan(_old, rows, photo_on_disk=lambda k: disk, logo_on_disk=lambda f: True)[1] if c["k"] == "waits"]
+check("a story whose web photo never came is tried again; one with a photo, an upload or no Published status is not",
+      any(p and p.get("again") and p["from"] == "photo_url" for p in _try(_web(), False)) and not any(p and p.get("again") for p in
+      _try(_web(), True) + _try(_web("Draft"), False) + _try(_web(up="stories/w.jpg"), False)))
+_c = lambda **k: dict({"k": "waits", "action": "updated", "fields": [], "photo": {"from": "photo_url", "again": True, "result": "failed: timed out"}, "logo": None}, **k)
+check("a try that fails and moves nothing keeps no receipt; one that brings the photo, or comes with another change, does",
+      S.only_a_failed_retry(_c()) and not S.only_a_failed_retry(_c(fields=["head"])) and not S.only_a_failed_retry(_c(photo={"from": "photo_url", "again": True, "result": "written"}))
+      and not S.only_a_failed_retry(_c(photo={"from": "photo_path", "result": "failed: timed out"})))
+_main = __import__("inspect").getsource(S.main)
+check("main() drops such a try before it writes the receipt", 0 < _main.find("if not only_a_failed_retry(c)]") < _main.find("RECEIPTS.mkdir"))
 check("a new Published row is added at the end with its photo_url; a new non-Published row is not",
       keys[-1] == "newone" and by["newone"]["action"] == "added" and by["newone"]["photo"]["from"] == "photo_url"
       and "newdraft" not in keys)

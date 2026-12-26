@@ -99,8 +99,10 @@ check("(3) Pause sits in the footer", !!doc.querySelector("footer button#pause")
 const S = JSON.parse(html.match(/var S=(\[.*?\]);\n/)[1]);
 const src = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/innovation_showcase/stories.json"), "utf8"));
 check("(4) every story in stories.json is on the page, in its order", S.length === src.length && S.every((p, i) => p.k === src[i].k));
-check("(4) every story has its photo", S.every((p) => p.photo && fs.existsSync(path.join(ROOT, "library/my-cpl-story", p.photo))),
-  S.filter((p) => !p.photo).map((p) => p.k).join(", "));
+// A new story can arrive before its photo does: its slide says Photo coming, and the hourly sync tries again (scripts/stories_sync.py).
+const lost = S.filter((p) => p.photo ? !fs.existsSync(path.join(ROOT, "library/my-cpl-story", p.photo)) : fs.existsSync(path.join(ROOT, "library/my-cpl-story/photos", p.k + ".jpg")));
+check("(4) every story shows the photo on file for it, and one with none on file says Photo coming", !lost.length && S.some((p) => p.photo)
+  && (S.every((p) => p.photo) || /Photo coming/.test(fs.readFileSync(path.join(ROOT, "library/my-cpl-story/index.html"), "utf8"))), lost.map((p) => p.k).join(", "));
 check("(4) the page carries no src note or full name", S.every((p) => !("src" in p) && !("fullName" in p)));
 check("(4) photo alt text is name and college", /im\.alt=p\.name\+", "\+p\.college/.test(html));
 // (8) Sam, Dec 8 (#4395): six photos sit higher in the frame; every other slide keeps the CSS default (50% 30%).
