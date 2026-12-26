@@ -9,6 +9,7 @@
 //   (R) Refresh reads the figures again, and again() draws an open bar from fresh files;
 //   (G) the open list's goal shows, in the words its card carried;
 //   (B) a course's or a college's side panel stands beside the lists and the bar, never over them (Sam, 2026-11-23); the page gives up its room;
+//   (F) the keyboard keeps its place: Work it here lands on the job's heading, and Close goes back to AI Assist, later reads included;
 //   (S) signing in keeps what the address named, brings a hand-over's form, and a renewed sign-in keeps what was typed in it.
 "use strict";
 const fs = require("fs"), path = require("path"), ROOT = path.resolve(__dirname, ".."), M = require(path.join(ROOT, "scripts/cc_link_map.js"));
@@ -68,6 +69,14 @@ const esc = (p) => { p.d.activeElement.dispatchEvent(new p.w.KeyboardEvent("keyd
   check("(C) and the focus goes to the open list", p.d.activeElement === p.$("#commons-root .ccol-tab[aria-current]"), p.d.activeElement.outerHTML.slice(0, 120));
   await p.go("#commons/bar/colleges"); await p.go("#commons/lists/credentials");   /* Back is an address change the page did not write */
   check("(C) browser Back takes the bar away", !p.$("#cmf-cview") && cc(p), p.hash());
+
+  /* (F) */
+  await p.press("#ccol-ai-open");
+  const on = () => (p.d.activeElement || {}).id || "none", work = p.$$("#ccol-desk a, #ccol-desk button").filter((b) => txt(b) === "Work it here")[0];
+  work.focus(); await p.press(work);
+  check("(F) ⭐ Work it here opens the job and lands on its heading", /^#commons\/lists\/[a-z]+\/job\//.test(p.hash()) && on() === "ccol-desk-h", p.hash() + " " + on());
+  p.$("#ccol-desk-close").focus(); await p.press("#ccol-desk-close");
+  check("(F) ⭐ Close goes back to AI Assist, and a later read leaves it there", on() === "ccol-ai-open", on());
 
   /* (R) */
   await p.go("#commons/bar/colleges");

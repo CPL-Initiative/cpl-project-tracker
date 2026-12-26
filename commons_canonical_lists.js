@@ -3439,7 +3439,17 @@
     if (b) b.focus();
   }
 
-  function paint() { draw(); settleRows(); watchRows(); }
+  /* A read that lands later draws the page again: what had the focus keeps it, its caret too, and a job opened from the page lands on its heading. */
+  function paint() {
+    var on = document.activeElement, id = on && on.id && state.host && state.host.contains(on) ? on.id : "", caret = null;
+    if (id) try { caret = on.selectionStart; } catch (e) { /* not a text box */ }
+    draw(); settleRows(); watchRows();
+    var to = state.land || id, n = to && (!document.activeElement || document.activeElement === document.body) ? document.getElementById(to) : null;
+    if (!n || !state.host.contains(n)) return;
+    state.land = "";
+    n.focus({ preventScroll: true });
+    if (caret != null && n.setSelectionRange) try { n.setSelectionRange(caret, caret); } catch (e) { /* not a text box */ }
+  }
   /* What 100% means for the card this list stands for (Sam, 2026-12-02: on every card), in the words of
      kb/reference/commons_card_goals.json, which come with the Priority List. A list with no card of its own says nothing. */
   function goalNode(tab) {
@@ -4532,7 +4542,7 @@
     if (state.tab !== next && !words) state.query = "";
     state.tab = next;
     state.words = words;
-    if (job && state.job !== job) startJob(job);
+    if (job && state.job !== job) { if (root.contains(document.activeElement)) state.land = "ccol-desk-h"; startJob(job); }
     else if (!job) state.job = "";
     if (QUEUES[next]) {
       state.queueFilter = queueWord || (opts && opts.again && state.queueFilter) || "all";
