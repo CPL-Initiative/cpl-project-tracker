@@ -2224,6 +2224,121 @@
    "who": "Sam",
    "words": "courses fine",
    "source": "Sam in session, 2026-12-25 (S878), items 115 to 119, approved as proposed"
+  },
+  {
+   "mid": "INTD M1034",
+   "title": "Introduction to Textiles",
+   "ruling": "crosslist",
+   "to": [
+    "Fashion and Related Technologies"
+   ],
+   "date": "2026-12-25",
+   "at": "2026-12-25T16:35:00-08:00",
+   "who": "Sam",
+   "words": "Yes on 120-125",
+   "source": "Sam in session, 2026-12-25 (S879), items 120 to 124, approved as proposed"
+  },
+  {
+   "mid": "PUBS M1027",
+   "title": "Spanish Translation of Specialty Areas",
+   "ruling": "move",
+   "to": "Court Interpreting",
+   "secondary": [
+    "Foreign Languages"
+   ],
+   "note": "Santa Barbara TIS 105 (English) and TIS 106 (Spanish) are two courses.",
+   "date": "2026-12-25",
+   "at": "2026-12-25T16:35:00-08:00",
+   "who": "Sam",
+   "words": "Yes on 120-125",
+   "source": "Sam in session, 2026-12-25 (S879), items 120 to 124, approved as proposed"
+  },
+  {
+   "mid": "PUBS M1037",
+   "title": "Spanish Reading and Writing for Interpreters and Translators",
+   "ruling": "move",
+   "to": "Court Interpreting",
+   "secondary": [
+    "Foreign Languages"
+   ],
+   "note": "Laney LCI 214C (Spanish) and LCI 214D (English) are two courses.",
+   "date": "2026-12-25",
+   "at": "2026-12-25T16:35:00-08:00",
+   "who": "Sam",
+   "words": "Yes on 120-125",
+   "source": "Sam in session, 2026-12-25 (S879), items 120 to 124, approved as proposed"
+  },
+  {
+   "mid": "SLNA M1087",
+   "title": "Intensive University Preparation - Academic Reading 1",
+   "ruling": "split",
+   "to": [
+    "Reading",
+    "English"
+   ],
+   "parts": [
+    {
+     "subject": "Reading",
+     "keeps_number": true,
+     "courses": [
+      "Ohlone DEAF 189A"
+     ],
+     "secondary": [
+      "Deaf and Hearing Impaired: Disabled Students Programs and Services"
+     ]
+    },
+    {
+     "subject": "English",
+     "keeps_number": false,
+     "courses": [
+      "Ohlone DEAF 188A"
+     ],
+     "secondary": [
+      "Deaf and Hearing Impaired: Disabled Students Programs and Services"
+     ]
+    }
+   ],
+   "date": "2026-12-25",
+   "at": "2026-12-25T16:35:00-08:00",
+   "who": "Sam",
+   "words": "Yes on 120-125",
+   "source": "Sam in session, 2026-12-25 (S879), items 120 to 124, approved as proposed"
+  },
+  {
+   "mid": "SLNA M1092",
+   "title": "Intensive University Preparation - Academic Reading 2",
+   "ruling": "split",
+   "to": [
+    "Reading",
+    "English"
+   ],
+   "parts": [
+    {
+     "subject": "Reading",
+     "keeps_number": true,
+     "courses": [
+      "Ohlone DEAF 189B"
+     ],
+     "secondary": [
+      "Deaf and Hearing Impaired: Disabled Students Programs and Services"
+     ]
+    },
+    {
+     "subject": "English",
+     "keeps_number": false,
+     "courses": [
+      "Ohlone DEAF 188B"
+     ],
+     "secondary": [
+      "Deaf and Hearing Impaired: Disabled Students Programs and Services"
+     ]
+    }
+   ],
+   "date": "2026-12-25",
+   "at": "2026-12-25T16:35:00-08:00",
+   "who": "Sam",
+   "words": "Yes on 120-125",
+   "source": "Sam in session, 2026-12-25 (S879), items 120 to 124, approved as proposed"
   }
  ]
 }
