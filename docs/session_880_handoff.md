@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (19:30Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (19:32Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **19:32Z: TWO THINGS SEEN ON THE CHIPS PICTURE** (`cc1/chips73_1280_light.png`): (1) the list still reads *Not curated 1,175* and *3D Animation 1* not curated, though #5536 merged 16:44Z: look whether `kb/exhibits_related.json` on `main` and on the live site carries the saved mark `titles[i][7]` (task 46); (2) the accessibility targets `commons-lists-paths` and `-dark` time out on a `waitForSelector` in `seedCommonsListsPaths`.
 - **19:30Z: chips: 15 checks, both earlier misses now noticed** (`e41d0cd7` pushed). Running accessibility `commons-lists-paths` and `-dark`, and the picture (`cc1/chips_shot.js` on 8934, which serves `wt_pr2`).
 - **19:28Z: THE CHIPS ARE REBASED on main** (`f380cf81`, pushed, 13 of 13). LEFT: a check that a chip press does not choose the row, and one that `.ccol-tagged` wraps; plant those two mistakes again; accessibility `commons-lists-paths` and `-dark`; link map; wide run; lane line (swap); one commit; PR `cobix-review`; a picture at scale 2 for Sam.
 - **19:27Z: the chips branch conflicts with `main`** in `commons_canonical_lists.js`, `tests/check_floor.json`, `tests/durations.json` (rebase aborted, branch untouched at `3a30f32c`): redo the rebase and settle the three by hand, keeping both sides.
