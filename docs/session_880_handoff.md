@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (22:15Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (22:16Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **22:16Z: STORY (WIP pushed on `claude/cc-deck-story`):** `published(file)` is the one reader of publish-time figures; the Vision Statement and the deck use it. `commons_how.js`: *Direct APIs*; Security and Checks no longer repeat each other; *Every night* became *Every day* with the database check in it, so `tests/cc_how_it_works.test.js` check (17) needs the new word and `database-check.yml` as its file. NEXT: helpers report; PARTNERS filled from `systems_facts.md`; tests; pictures at 1280x720, 1440, 390; print check.
 - **22:15Z: CREDIT RECS PART 2 IS PR #5553** (head `1d9ecc3e`, `cobix-review`, ready; the Ready line posts itself when `test` is green). Never push to it once cleared. After the merge: look at the card live, tell Sam. THE STORY: `read()` sits inside `openDeck`, so `openVision` cannot reach it: move it to the module level.
 - **22:14Z:** the Vision Statement last line now reads `deck_numbers.json` (programs n, courses n, slos raw), never `tabCount` (WIP pushed; tests to update in `cc_vision_and_missions.test.js`).
 - **22:14Z:** `deck: got[2]` is wired in `commons_canonical_lists.js` (WIP pushed). On `main` no Vision Statement line calls `tabCount("course_slos")` by that name: check the popup once more before saying so on the PR. Both wide runs still going, no new red.
