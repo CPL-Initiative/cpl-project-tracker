@@ -48,8 +48,9 @@ function page(root, files) {
     const no = (s) => Promise.resolve({ ok: false, status: s, headers: { get: () => null }, json: () => Promise.reject(new Error(String(s))), text: () => Promise.resolve("") });
     if (!files || (/^https?:/.test(url) && !/^https:\/\/example\.org\//.test(url))) return no(503);
     const p = path.join(root, String(url).replace(/^https:\/\/example\.org\//, "").split("?")[0].split("#")[0]);
-    if (!p.startsWith(root + path.sep) || !fs.existsSync(p) || !fs.statSync(p).isFile()) return no(404);
-    const s = fs.readFileSync(p, "utf8");
+    const built = p === path.join(root, "kb/status/commons_filters.json");   /* the Pages deploy builds it, so no checkout holds it */
+    if (!built && (!p.startsWith(root + path.sep) || !fs.existsSync(p) || !fs.statSync(p).isFile())) return no(404);
+    const s = built ? filters(root) : fs.readFileSync(p, "utf8");
     return Promise.resolve({ ok: true, status: 200, headers: { get: () => null }, text: () => Promise.resolve(s), json: () => new Promise((r) => r(JSON.parse(s))) });
   };
   const run = (f) => { const t = w.document.createElement("script"); t.textContent = read(root, f); w.document.body.appendChild(t); };
@@ -104,7 +105,9 @@ function classer(root, listsPage) {
     if (parts[0] === "job") return o.onList && (o.job === parts[1] || /^\d+$/.test(parts[1])) ? "live_cc" : "dead";   /* the page finds the job's list */
     if (parts[0] && o.list !== parts[0]) return "dead";
     if (parts[1] === "job") return o.job === parts[2] && o.onList ? "live_cc" : "dead";
-    if (parts[1] && o.filter !== parts[1] && !(o.words && listsPage.d.querySelector(".ccol-table tbody tr"))) return "dead";
+    const drawn = () => !!listsPage.d.querySelector(".ccol-table tbody tr"), exact = o.filter.indexOf("/") > 0;   /* under/ARTS names a value too, and a value nobody has draws nothing */
+    if (exact && o.filter === parts.slice(1, 3).join("/")) { for (let i = 0; i < 10 && !drawn(); i++) await settle(20); return drawn() ? "live_cc" : "dead"; }
+    if (parts[1] && o.filter !== parts[1] && !(o.words && drawn())) return "dead";
     return "live_cc";
   }
   return async function (to) {
@@ -227,6 +230,9 @@ async function build(opts) {
   return { about: "Where every click in College Collections leads, written by scripts/cc_link_map.js from the code and the committed files. cc: the view itself, by address, with zero old and zero dead (tests/cc_link_map.test.js). cobi: mentions of an in-site address in the other published pages' code, and beside them those in two status files main rebuilds; only the parity_pending, old and dead ones are listed. parity_pending: an old address that still opens its old view, because the work done there has no place in College Collections yet; waits names what replaces it. The code's counts are a ceiling that only falls until step 7 of docs/plans/college_collections_plan.md takes them to zero.",
     cc: { states_opened: walk.states.length, rounds_opened: walk.states.filter((n) => /, a round$/.test(n)).length, copy_prompt_without_bot: walk.bare, addresses: nCC, outside_hosts: hosts, targets: cc }, cobi: { files_read: S.files, mentions: nCobi, in_status_files: nData, targets: cobi } };
 }
+const FILTERS = {};
+function filters(root) { return FILTERS[root] = FILTERS[root] || require("child_process").execFileSync("python3", ["kb/_build_commons_filters.py", "--out", "-"], { cwd: root, encoding: "utf8", maxBuffer: 64e6 }); }
+
 module.exports = { build, page, router, classer, scanCobi, walkCC, go, settle, OUT };
 
 if (require.main === module) {

@@ -4273,6 +4273,15 @@ module.exports = {
     seed: (page) => seedCommonsOfferings(page, "light", "commons/lists/held_codes"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
+  // The colleges' own codes, under one common subject so a curated row, an open one and the pressed filter all draw.
+  "commons-lists-local-codes": {
+    file: "index.html",
+    title: "CPL Commons: Local subject codes",
+    routes: [{ hash: "commons/lists/local_codes/under/ARTS", name: "lists-local-codes" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsOfferings(page, "light", "commons/lists/local_codes/under/ARTS"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
   "commons-lists": {
     file: "index.html",
     title: "CPL Commons: the canonical lists, Subjects with Curate open",

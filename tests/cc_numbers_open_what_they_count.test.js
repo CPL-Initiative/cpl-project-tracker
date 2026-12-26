@@ -74,7 +74,7 @@ const tailOf = (q) => q.href.replace("#commons/lists/", "");
   const cells = m.$$("#commons-root .ccol-table tbody tr:first-child td").map((x) => x.textContent), head = m.$("#ccol-panel-h").textContent;
   const parts = m.$$("#commons-root .ccol-parts [data-part]").map((x) => x.getAttribute("data-part") + ":" + x.getAttribute("aria-pressed")).join();
   check("(H) ⭐ every held code is a row with its courses and colleges, the most courses first", m.shown() === H.totals.codes && H.codes.some((c) => cells[0].indexOf(c.code) === 0 && cells[1] === String(c.held) && cells[2] === String(c.colleges.length)) && Number(cells[1]) === Math.max(...H.codes.map((c) => c.held)), [m.shown(), cells, first.code]);
-  check("(H) it opens inside the Subjects card, saves nothing, and is labeled local", parts === "subjects:false,held_codes:true" && !m.$("#commons-root .ccol-curate") && /^Local subject codes/.test(head), [parts, head]);
+  check("(H) it opens inside the Subjects card, saves nothing, and is labeled local", parts === "subjects:false,local_codes:false,held_codes:true" && !m.$("#commons-root .ccol-curate") && /^Local subject codes/.test(head), [parts, head]);
   const heldBtn = () => m.$$("#commons-root .ccol-table th button").find((b) => /^Courses held/.test(b.textContent)), firstHeld = () => Number(m.$("#commons-root .ccol-table tbody tr td:nth-child(2)").textContent);
   heldBtn().click(); const down = [heldBtn().closest("th").getAttribute("aria-sort"), heldBtn().textContent, firstHeld()];
   heldBtn().click(); const up = [heldBtn().closest("th").getAttribute("aria-sort"), heldBtn().textContent, firstHeld()];
