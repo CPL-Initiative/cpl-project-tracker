@@ -24,6 +24,10 @@
       ".deck-n,.deck-set .deck-n{margin:.1em 0 0;font-size:max(20px,calc(var(--u)*1.95));line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums;color:" + SUN + ";}",
       ".deck-set .deck-tools{margin-top:.6em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:max(13px,calc(var(--u)*1.02));line-height:1.55;color:" + SUN + ";overflow-wrap:anywhere;}",
       ".deck-tables .deck-tools{margin:.15em 0 0;}",
+      ".deck-pairs .deck-n{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .4em;font-size:max(26px,calc(var(--u)*2.9));line-height:1.15;}.deck-pairs .deck-n span{font-size:max(15px,calc(var(--u)*1.3));font-weight:600;}.deck-pairs .deck-goal{font-weight:600;color:var(--on-seal-blue);}",
+      ".deck-tag{display:inline-block;margin-left:.5em;padding:0 .6em;border:1px solid " + MIX(58) + ";border-radius:.8em;font-size:max(12px,calc(var(--u)*.9));font-weight:600;line-height:1.5;vertical-align:.12em;white-space:nowrap;}",
+      ".deck-roles{display:grid;gap:calc(var(--u)*1.7) calc(var(--u)*2.4);margin:max(14px,calc(var(--u)*1.6)) 0 0;}.deck-role>h4{margin:0 0 .5em;font-size:max(16px,calc(var(--u)*1.35));line-height:1.3;font-weight:700;color:" + SUN + ";}.deck-role>.deck-set{margin:0;}.deck-role h5{margin:0;font-size:max(16px,calc(var(--u)*1.32));line-height:1.3;font-weight:600;color:var(--on-seal-blue);}",
+      ".deck-results>div>h4{color:" + SUN + ";}.deck-results .deck-n{margin-top:.5em;font-size:max(26px,calc(var(--u)*2.9));color:var(--on-seal-blue);}.deck-results .deck-n+p{margin-top:0;}",
       /* the example pathway: six stages on one line and the pressed course beside them; every size inside it follows its own font size */
       ".deck-slide:has(.way){max-width:calc(var(--u)*95);}.deck-slide:has(.way) h3{font-size:max(24px,calc(var(--u)*2.5));margin-bottom:.2em;}.deck-slide .way-sub{margin:0 0 .7em;}.way{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--u)*21);gap:calc(var(--u)*1.4);font-size:max(11.5px,calc(var(--u)*.97));line-height:1.3;}",
       ".way-board{position:relative;display:grid;grid-template-columns:.92fr .94fr 1.1fr 1.12fr 1.12fr .9fr;gap:.8em;margin:0;padding:0;list-style:none;}.way-board::before{content:\"\";position:absolute;left:8px;right:0;top:7px;height:2px;background:" + SUN + ";}",
@@ -64,10 +68,50 @@
   function set(pairs, wide, cls) {
     return el("div", { class: "deck-set deck-" + wide + (pairs.length < 5 ? " deck-few" : "") + (cls ? " " + cls : "") }, pairs.map(function (p) { return el("div", {}, [el("h4", { text: p[0] }), p[3] ? el("p", { class: "deck-n", text: p[3] }) : null, p[1] ? el("p", { text: p[1] }) : null, p[2] || null]); }));
   }
+  /* The words the deck alone holds, each written once. The vision's words, the procedures and the cards' lines come from their own files. */
+  var STORY = {
+    names: { crs: "Credit recommendations" },   /* a slide has the room the card's face lacks */
+    credentials: "Each exhibit carries one or more recommendations of credit for prior learning (CPL), and each college decides the credit it awards.",
+    results: "The work of college CPL teams, faculty and counselors across the system",
+    close: { title: "Next steps toward Vision 2030", lead: "Clear, connected pathways at every college by 2030, with credit for the learning each student brings.",
+      steps: [["Colleges", "Review your courses, programs and outcomes in College Collections, and send us what has changed."],
+        ["CPL teams", "Adopt the credit other colleges already award for the same credential."],
+        ["Faculty workgroups", "Choose the common course titles and units that statewide credit recommendations will carry."],
+        ["Partners", "Connect your system, so every student sees one clear path from first class to career."]],
+      thanks: "With thanks to the faculty, curriculum committees and CPL teams whose work fills every page." },
+    appendix: "Procedures, safeguards, governance and the database, for the teams that build and review College Collections."
+  };
+  /* The systems and partners a student's record passes through, by role. A tag stands only where a system is not fully in use. */
+  var PARTNERS = [/*PARTNERS*/];
   /* The page's cards on two slides: what colleges teach, and what people bring to it. A card with no place here joins the second. */
   var TAUGHT = ["programs", "subjects", "courses", "slos", "course_slos", "plos", "program_plos", "ppm"];
   function cardsOf(o, taught) {
-    return o.cards().filter(function (c) { return (TAUGHT.indexOf(c.key) >= 0) === taught; }).map(function (c) { return [c.name, c.line, null, c.count]; });
+    return o.cards().filter(function (c) { return (TAUGHT.indexOf(c.key) >= 0) === taught; }).map(function (c) { return [STORY.names[c.key] || c.name, c.line, null, countOf(o, c)]; });
+  }
+  function comma(n) { return n.toLocaleString("en-US"); }
+  function dated(v) { return new Date(v).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" }); }
+  /* A card's count: the published one, the same for everyone, else the one a signed-in list counted. Never a part of a list (40+). */
+  function countOf(o, c) { var n = ((o.deck || {}).cards || {})[c.key]; return typeof n === "number" ? comma(n) : /^[\d,]+$/.test(c.count || "") ? c.count : ""; }
+  function figure(r) { return r.unit !== "dollars" ? comma(Math.round(r.n)) : r.n >= 1e9 ? "$" + (r.n / 1e9).toFixed(2) + " billion" : "$" + Math.round(r.n / 1e6) + " million"; }
+  /* A raw total beside what it has been brought down to, as the publish counted them (kb/_build_deck_numbers.py). */
+  function pairs(list) {
+    return el("div", { class: "deck-set deck-3 deck-pairs" }, list.map(function (p) {
+      return el("div", { "data-pair": p.id }, [el("h4", { text: p.name }), p.raw ? el("p", { text: comma(p.raw) + " " + p.raw_says + ", " + p.joins }) : null,
+        el("p", { class: "deck-n" }, [document.createTextNode(comma(p.n)), el("span", { text: p.says })]), p.detail ? el("p", { text: p.detail }) : null, p.target ? el("p", { class: "deck-goal", text: "Target: " + p.target }) : null]);
+    }));
+  }
+  function results(o) {
+    var D = ((o.deck || {}).outcomes || []), N = ((o.numbers || {}).rows || []);
+    function one(L, id) { return L.filter(function (r) { return r.id === id && typeof r.n === "number"; })[0]; }
+    return [["Students", one(D, "students"), one(D, "units"), one(D, "savings")], ["Colleges", one(D, "active_colleges"), one(D, "transcribed"), one(N, "colleges")], ["System", one(D, "impact"), one(N, "outcomes"), one(N, "links")]]
+      .map(function (g) { return [g[0], g.slice(1).filter(Boolean)]; }).filter(function (g) { return g[1].length; });
+  }
+  function roles(list, wide) {
+    return el("div", { class: "deck-roles", style: "grid-template-columns:" + wide }, list.map(function (g) {
+      return el("section", { class: "deck-role" }, [el("h4", { text: g.role }), el("div", { class: "deck-set deck-" + g.wide }, g.of.map(function (x) {
+        return el("div", {}, [el("h5", {}, [document.createTextNode(x[0]), x[2] ? el("span", { class: "deck-tag", text: x[2] }) : null]), el("p", { text: x[1] })]);
+      }))]);
+    }));
   }
   function byId(list, id) { return list.filter(function (x) { return x.id === id; })[0] || { steps: [] }; }
   function kidsOf(slide) { return typeof slide.kids === "function" ? slide.kids() : slide.kids; }   /* the two slides of cards read their counts when they are shown */
@@ -142,14 +186,21 @@
     function stages(key, title, ids) {
       add(key, title, [set(ids.map(function (id) { var s = byId(H.STAGES, id); return [s.name, s.line, el("div", {}, [el("p", { text: s.steps.map(function (y) { return y[0]; }).join(" \u00b7 ") }), el("p", { class: "deck-tools", text: (s.tools || []).join(", ") })])]; }), ids.length)]);
     }
-    add("cover", "College Collections", [lead(o.subtitle), more(V.aim), el("p", { class: "deck-foot", text: "CPL Initiative, California Community Colleges Chancellor\u2019s Office" })]);
+/* the story */
+    add("cover", "College Collections", [lead(o.subtitle), more(V.aim), el("p", { class: "deck-foot", text: "CPL Initiative, California Community Colleges Chancellor\u2019s Office. " + dated(o.now || Date.now()) })]);
     add("vision", "College Collections Vision 2030", [lead(V.lead), lead(V.access)]);
     add("reach", "College and career within reach of millions", [el("p", { class: "deck-lead" }, [V.study ? el("a", { href: V.study, target: "_blank", rel: "noopener", text: V.people[0], style: "color:inherit" }) : document.createTextNode(V.people[0]), document.createTextNode(V.people[1])]), more(V.employers)]);
     add("people", "The people building it", [more(V.before), set(V.work.map(function (w) { return [upper(w[0]), upper(w[1]) + "."]; }), 4)]);
-    add("programs", "Programs, courses and learning outcomes", function () { return [set(cardsOf(o, true), 4)]; }, cardsOf(o, true).length > 0);
-    add("credentials", "Credentials, credit and partners", function () { return [set(cardsOf(o, false), 4), more(V.after + ".")]; }, cardsOf(o, false).length > 0);
+    var P = ((o.deck || {}).pairs || []).filter(function (p) { return typeof p.n === "number"; }), R = results(o);
+    add("programs", "Programs, courses and learning outcomes", [pairs(P), P.length ? el("p", { class: "deck-foot", text: "Counted " + dated(o.deck.counted_at) }) : null], P.length > 0);
+    add("credentials", "Credentials, credit and partners", function () { return [set(cardsOf(o, false), 4), more(STORY.credentials)]; }, cardsOf(o, false).length > 0);
+    if (PARTNERS.length) { add("systems", "Systems and partners across California", [roles(PARTNERS.slice(0, 2), "1fr 2fr")]); add("partners", "Partners in transfer, careers and apprenticeship", [roles(PARTNERS.slice(2), "1fr 1fr")]); }
     if (o.example && (o.example.columns || []).length) add("pathway", o.example.title, function () { return pathway(o, o.example); });
-    add("steps", "Seven steps from college record to shared answer", [el("ol", { class: "deck-line" }, H.STAGES.map(function (s) { return el("li", {}, [el("b", { text: s.name }), el("span", { class: "deck-who", text: s.who }), el("span", { text: s.line })]); })), draw("flow", "Interactive procedures")]);
+    add("steps", "Seven steps to a shared answer", [el("ol", { class: "deck-line" }, H.STAGES.map(function (s) { return el("li", {}, [el("b", { text: s.name }), el("span", { class: "deck-who", text: s.who }), el("span", { text: s.line })]); })), draw("flow", "Interactive procedures")]);
+    add("figures", "Results for students and colleges", [more(STORY.results), el("div", { class: "deck-set deck-3 deck-results" }, R.map(function (g) { return el("div", {}, [el("h4", { text: g[0] })].concat([].concat.apply([], g[1].map(function (r) { return [el("p", { class: "deck-n", text: figure(r) }), el("p", { text: r.says })]; })))); })), o.deck && o.deck.counted_at ? el("p", { class: "deck-foot", text: "Counted " + dated(o.deck.counted_at) }) : null], R.length > 0);
+    add("close", STORY.close.title, [lead(STORY.close.lead), set(STORY.close.steps, 4), el("p", { class: "deck-foot", text: STORY.close.thanks })]);
+    /* the appendix, for the teams that build and review */
+    add("appendix", "Technical appendix", [lead(STORY.appendix)]);
     stages("collection", "Collection procedures", ["sources", "connect", "collect", "store"]);
     stages("curation", "Curation and publishing procedures", ["align", "curate", "publish"]);
     H.SUPPORTS.forEach(function (x) { steps(x.name, x, 4); });
@@ -158,9 +209,9 @@
     steps("Security and privacy checks", byId(H.BANDS, "checks"), 3);
     add("schema", "Database schema", [set(H.GROUPS.map(function (g) { return [g.name, "", el("div", {}, g.tables.map(function (t) { return el("p", { class: "deck-tools", text: t.t }); }))]; }), 3, "deck-tables"), more(H.STORED), draw("database", "Interactive database schema")]);
     steps("Supporting services", byId(H.BANDS, "services"), 3);
-    var F = o.numbers && o.numbers.counted_at ? (o.numbers.rows || []).filter(function (r) { return typeof r.n === "number" && r.says; }) : [];
-    add("figures", "Key figures", [set(F.map(function (r) { return [r.n.toLocaleString("en-US"), r.says]; }), 3, "deck-figs"), F.length ? el("p", { class: "deck-foot", text: "Counted at last publication, " + new Date(o.numbers.counted_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" }) }) : null], F.length > 0);
     steps("Gaps to fill next", byId(H.BANDS, "gaps"), 3);
+    var F = o.numbers && o.numbers.counted_at ? (o.numbers.rows || []).filter(function (r) { return typeof r.n === "number" && r.says && ["colleges", "outcomes", "links"].indexOf(r.id) < 0; }) : [];
+    add("process", "Process figures", [set(F.map(function (r) { return [r.n.toLocaleString("en-US"), r.says]; }), 3, "deck-figs"), F.length ? el("p", { class: "deck-foot", text: "Counted at last publication, " + dated(o.numbers.counted_at) }) : null], F.length > 0);
     return out;
   }
   var live = null;   /* the deck that is open, if one is */
