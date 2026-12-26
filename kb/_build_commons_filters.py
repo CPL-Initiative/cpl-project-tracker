@@ -9,11 +9,17 @@ the Courses and Exhibits lists can filter to them without reading either file:
   courses.nodesc     the M-IDs tagged blank_description in kb/row_audit/latest.json, less the ones a flag takes out of the counts (nc)
   exhibits.nocredit  the titles in credential_reference_data.js with no articulation line
 
+It also counts, so a common subject links to its local codes only where a college has one:
+
+  subjects.local_codes   {common subject: how many rows of kb/status/local_subject_titles.json carry it}
+  subjects.local_codes_all  how many rows that file holds, so the page can say it without reading 7.6 MB
+
 Built at the Pages deploy (.github/workflows/pages.yml) and never committed, as kb/status/session_spend.json is. Reads files only.
 
   python3 kb/_build_commons_filters.py [--root DIR] [--out PATH]
 """
 import argparse
+import collections
 import json
 import os
 import sys
@@ -27,10 +33,14 @@ OUT = "kb/status/commons_filters.json"
 def build(root):
     audit = status.load_json(root, "kb/row_audit/latest.json")
     titles = status.js_object(root, status.CREDENTIAL_LIST)
+    local = status.load_json(root, "kb/status/local_subject_titles.json")
+    common, how = local["columns"].index("common"), local["columns"].index("title_state")
     return {
         "_about": "The rows two key numbers of College Collections count. Built at the Pages deploy by kb/_build_commons_filters.py; never committed.",
         "courses": {"nodesc": sorted({r["id"] for r in audit["rows"] if "blank_description" in (r.get("tags") or []) and not r.get("nc")})},
         "exhibits": {"nocredit": sorted({t["ut"] for t in titles.get("unified_titles") or [] if not (t.get("n_articulation_lines") or 0)})},
+        "subjects": {"local_codes": dict(sorted(collections.Counter(r[common] for x in local["colleges"] for r in x["rows"] if r[common] and r[how] != "not_a_subject").items())),
+                     "local_codes_all": sum(len(x["rows"]) for x in local["colleges"])},
     }
 
 
@@ -48,7 +58,7 @@ def main(argv=None):
     with open(out, "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
-    print("wrote %s: %s" % (out, ", ".join("%s %d" % (q, len(v)) for t in ("courses", "exhibits") for q, v in d[t].items())))
+    print("wrote %s: %s" % (out, ", ".join("%s %d" % (q, v if isinstance(v, int) else len(v)) for t in ("courses", "exhibits", "subjects") for q, v in d[t].items())))
     return 0
 
 
