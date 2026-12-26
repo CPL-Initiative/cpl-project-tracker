@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-26T18:14:55Z",
+ "written_at": "2026-12-26T20:00:59Z",
  "rows": [
   {
    "key": "requirements",
@@ -144,7 +144,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-26T06:32:11Z",
+    "at": "2026-12-26T19:50:50Z",
     "every_hours": 24
    },
    "facts": {
@@ -161,7 +161,7 @@
     "records": 3615,
     "records_stamped": 2813,
     "saved_at": "2026-12-24T15:11:47Z",
-    "fold_at": "2026-12-26T06:32:11Z",
+    "fold_at": "2026-12-26T19:50:50Z",
     "map_titles": 5914,
     "unclassified": 0,
     "left_map": 1,
@@ -272,7 +272,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-26T06:53:52+00:00",
+    "at": "2026-12-26T19:58:16+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -2212,7 +2212,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-26T06:32:07Z",
+    "at": "2026-12-26T19:50:47Z",
     "every_hours": 24
    },
    "facts": {
@@ -2969,7 +2969,7 @@
   "eleven": 115,
   "max": 88,
   "lines": 4271,
-  "at": "2026-12-26T06:34:50+00:00",
+  "at": "2026-12-26T19:53:02+00:00",
   "source": "credential_reference_data.js",
   "colleges_from": "kb/exhibits_adoption.json"
  },

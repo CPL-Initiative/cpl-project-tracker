@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-26T06:18:00.318Z",
+  "scraped_at": "2026-12-26T19:37:20.023Z",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "college_count": 116,
@@ -169,8 +169,8 @@
         {
           "college": "San Diego Miramar College",
           "students": 3659,
-          "units": 13320.699999999992,
-          "avgUnits": 3.64053019950806,
+          "units": 13320.699999999993,
+          "avgUnits": 3.6405301995080603,
           "transcriptionRate": 47.3,
           "avgTranscribed": 1.7225198141568738,
           "criteriaMetCount": 3,
