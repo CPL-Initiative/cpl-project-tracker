@@ -2426,6 +2426,16 @@
     out.push(pool(L.halo, "0 0", [mix(L.soft, L.halo[2] * k), mix(L.soft, 0) + " 100%"]));
     return out.join(",");   /* an image only: the flat color is the rule's own background, so it shows even where a layer cannot be drawn */
   }
+  /* The Chancellor's Office seal, ghosted in the band's upper left corner (Sam, 2026-12-26: "barely visible so it doesn obstruct anything but is a
+     subtle CO marker", "bring it down and over a bit more", "left corner looks even better!"). Its file is white on nothing, so the band shows
+     through. ink is its strongest share in percent, which tests/cc_one_view.test.js lays over the light before it reads each word. wide and phone
+     are its size and how far it hangs off the corner, across and down. */
+  var SEAL = { file: "commons_seal.svg", ink: 7.5, wide: [590, -171, -183], phone: [420, -122, -130] };
+  function sealed(k, at) {
+    var L = LIGHT.band, rest = 3 + (L.land ? 1 : 0) + (L.glow ? 1 : 0), each = function (w) { return new Array(rest + 1).join("," + w); };
+    return "background-image:url(" + SEAL.file + ")," + lightOver(L, k) + ";background-repeat:no-repeat;background-size:" + at[0] + "px " + at[0] + "px" + each("auto") +
+      ";background-position:" + at[1] + "px " + at[2] + "px" + each("0 0") + ";";
+  }
   function ensureCss() {
     if (document.getElementById("ccol-css")) return;
     var css = [
@@ -2572,7 +2582,7 @@
       "#tab-commons{--cmn-beam:#5C9CE4;--cmn-beam-deep:#1671D9;--cmn-card-sun:#FFF8E6;--cmn-card-beam:#F4B300;--cmn-sun:#F6EBCB;--cmn-sun-beam:#E3B341;}",
       ":root[data-theme=\"dark\"] #tab-commons{--cmn-card-sun:#2B2618;--cmn-card-beam:#6B5010;}",
       "@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]) #tab-commons{--cmn-card-sun:#2B2618;--cmn-card-beam:#6B5010;}}",
-      ".ccol-head{background-image:" + lightOver(LIGHT.band, 1) + ";}@media (max-width:1180px){.ccol-head{background-image:" + lightOver(LIGHT.band, 0.5) + ";}}",
+      ".ccol-head{" + sealed(1, SEAL.wide) + "}@media (max-width:1180px){.ccol-head{" + sealed(0.5, SEAL.wide) + "}}@media (max-width:560px){.ccol-head{" + sealed(0.5, SEAL.phone) + "}}",
       ".ccol .ccol-lc:has(>[aria-current=true]){background-color:var(--cmn-card-sun);background-image:" + lightOver(LIGHT.card, 1) + ";}",
       ".ccol-head .ccol-word,.ccol-head .ccol-hid{color:var(--on-seal-blue);font-size:14px;}",
       ".ccol .ccol-head :focus-visible{outline-color:var(--on-seal-blue);}",
@@ -5221,7 +5231,7 @@
     keyNumbers: keyNumbers,
     assistItems: assistItems,
     LAYOUT_KEY: LAYOUT_KEY,
-    LIGHT: LIGHT, RAYS: RAYS,
+    LIGHT: LIGHT, RAYS: RAYS, SEAL: SEAL,
     TABS: TABS,
     LISTS: LISTS
   };

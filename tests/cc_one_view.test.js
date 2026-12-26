@@ -157,7 +157,7 @@ const esc = (p) => { p.d.activeElement.dispatchEvent(new p.w.KeyboardEvent("keyd
      layer's share at the word's own points, laid over the flat color the way a browser lays them. */
   {
     const fs = require("fs"), path = require("path"), src = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
-    const { LIGHT, RAYS } = p.w.CPL_CANONICAL_LISTS, sheet = Array.from(p.w.document.querySelectorAll("style")).map((x) => x.textContent).join("\n");
+    const { LIGHT, RAYS, SEAL } = p.w.CPL_CANONICAL_LISTS, sheet = Array.from(p.w.document.querySelectorAll("style")).map((x) => x.textContent).join("\n");
     const OWN = src("commons_canonical_lists.js").split("\n").filter((l) => /#tab-commons\{--cmn-/.test(l));   /* the light's own colors: light, then the two dark rules */
     const NAMES = src("commons.js").split("\n").find((l) => l.indexOf('"#tab-commons { --cmn-') >= 0) + OWN[0] + src("index.html").split("</style>")[0];
     const DARK = src("commons.js").split("\n").filter((l) => /dark/.test(l) && l.indexOf("#tab-commons { --cmn-") >= 0).map((l, i) => l + OWN[i + 1]), INKS = src("index.html").split("</style>")[0].split("\n").filter((l) => /--seal-blue-text: *#/.test(l)).map((l) => /#[0-9A-Fa-f]{6}/.exec(l)[0]);
@@ -177,10 +177,17 @@ const esc = (p) => { p.d.activeElement.dispatchEvent(new p.w.KeyboardEvent("keyd
       lay(ink(L.base), ramp(far(L.fade, L.at[0], L.at[1]), [[L.fade[2] / 100, 0], [0.45, L.fade[3]], [1, L.fade[4]]]));
       return c;
     };
+    const under = (L, c) => (L === LIGHT.band ? mix([255, 255, 255], c, SEAL.ink / 100) : c);   /* the band's seal over the light, at its strongest */
     /* The lowest contrast of a word's color over the box [left, top, right, bottom] it fills. */
-    const low = (word, L, k, W, H, box) => { let m = 99; for (let x = box[0]; x <= box[2]; x += 4) for (let y = box[1]; y <= box[3]; y += 3) m = Math.min(m, ratio(ink(word), ground(L, k, W, H, x, y))); return +m.toFixed(2); };
+    const low = (word, L, k, W, H, box) => { let m = 99; for (let x = box[0]; x <= box[2]; x += 4) for (let y = box[1]; y <= box[3]; y += 3) m = Math.min(m, ratio(ink(word), under(L, ground(L, k, W, H, x, y)))); return +m.toFixed(2); };
     const used = [...new Set(Object.keys(LIGHT).flatMap((k) => [LIGHT[k].base, LIGHT[k].beam, LIGHT[k].soft]))];
     check("(L) ⭐ every color the light names is set for this page, so the band is never left blank", used.every((t) => !!ink(t)), used.filter((t) => !ink(t)));
+    /* The ghosted seal (Sam, 2026-12-26: "barely visible ... a subtle CO marker"): white on nothing, never stronger than SEAL.ink, first in the band's stack and drawn once. */
+    const svg = src(SEAL.file), shares = (svg.match(/fill-opacity="[^"]+"/g) || []).map((x) => 100 * parseFloat(x.slice(14)));
+    check("(L) ⭐ the seal is white on nothing and never stronger than its share", shares.length === 2 && Math.max(...shares) <= SEAL.ink && SEAL.ink <= 8 && /<g fill="#fff"/.test(svg) && !/<rect|<image|<script|fill="#(?!fff")/i.test(svg), shares);
+    const band = (sheet.match(/\.ccol-head\{background-image:url\([^}]+\}/g) || []), layers = (r) => r.split(";background-size:")[1].split(";")[0].split(",").length;
+    check("(L) ⭐ it lies over the light once, at three widths, with a size for every layer under it", band.length === 3 && band.every((r) => r.indexOf("url(" + SEAL.file + "),") > 0 && /background-repeat:no-repeat/.test(r) && layers(r) === 6), band.map(layers));
+    check("(L) ⭐ the site publishes its file", new RegExp("^publish " + SEAL.file.replace(".", "\\.") + "$", "m").test(src(".github/pages_allowlist.txt")));
     const W = "--on-seal-blue", seen = { title: low(W, LIGHT.band, 1, 1128, 217, [32, 30, 372, 70]), subtitle: low(W, LIGHT.band, 1, 1128, 217, [32, 80, 560, 100]),
       phoneTitle: low(W, LIGHT.band, 0.5, 362, 250, [16, 24, 250, 56]), phoneSubtitle: low(W, LIGHT.band, 0.5, 362, 250, [16, 62, 350, 102]),
       card: low("--seal-blue", LIGHT.card, 1, 213, 93, [16, 18, 190, 40]), cardLine: low("--cmn-ink-2", LIGHT.card, 1, 213, 93, [16, 45, 165, 62]), assist: low("--seal-blue", LIGHT.assist, 1, 88, 34, [0, 0, 88, 34]) };
@@ -191,7 +198,7 @@ const esc = (p) => { p.d.activeElement.dispatchEvent(new p.w.KeyboardEvent("keyd
     check("(L) ⭐ it falls from the title's corner, and the CO blue is itself again across the band", at(12, 6) > 2 * at(564, 60) && at(564, 60) > at(1080, 110) && ratio(ground(LIGHT.band, 1, 1128, 217, 1080, 110), ink("--seal-blue")) < 1.1, [at(12, 6), at(564, 60), at(1080, 110)]);
     check("(L) ⭐ every ray starts above and to the left of what it lights", Object.keys(LIGHT).every((k) => LIGHT[k].at[0] < 0 && LIGHT[k].at[1] < 0), Object.keys(LIGHT).map((k) => LIGHT[k].at));
     check("(L) a chosen card's light is milder than the band's", LIGHT.card.rays < LIGHT.band.rays && LIGHT.card.halo[2] < LIGHT.band.halo[2]);
-    check("(L) ⭐ each light lies over its flat color and never takes its place", !/(\.ccol-head|aria-current=true\]\)|#ccol-ai-open)\{[^}]*background:(radial|conic|linear)-gradient/.test(sheet) && /\.ccol-head\{[^}]*background:var\(--seal-blue\)/.test(sheet) && /\.ccol-head\{background-image:radial-gradient/.test(sheet) && /aria-current=true\]\)\{background-color:var\(--cmn-card-sun\);background-image:/.test(sheet) && /#ccol-ai-open\{[^}]*background-color:var\(--cmn-sun\);background-image:/.test(sheet));
+    check("(L) ⭐ each light lies over its flat color and never takes its place", !/(\.ccol-head|aria-current=true\]\)|#ccol-ai-open)\{[^}]*background:(radial|conic|linear)-gradient/.test(sheet) && /\.ccol-head\{[^}]*background:var\(--seal-blue\)/.test(sheet) && /\.ccol-head\{background-image:url\(commons_seal\.svg\),radial-gradient/.test(sheet) && /aria-current=true\]\)\{background-color:var\(--cmn-card-sun\);background-image:/.test(sheet) && /#ccol-ai-open\{[^}]*background-color:var\(--cmn-sun\);background-image:/.test(sheet));
     check("(T) the subtitle is Sam's sentence, and only Vision Statement follows it", /^Curated statewide instructional data supporting CPL and credit mobility everywhere\.\s*Vision Statement$/.test(p.$(".ccol-intro").textContent.trim()), p.$(".ccol-intro").textContent);
   }
   p.w.close();
