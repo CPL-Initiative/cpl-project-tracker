@@ -12,7 +12,7 @@ You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a
 
 ## The live notes (05:45Z Dec 26, real clock; newer than the checkpoint's copy)
 
-**FIRST: #5510 is red on `lints (2)`, mine to fix.** `tests/commons_credentials_card.test.js` (C7, line 126) counts the skills from the catalog alone (252); the builder now counts both issuer files (316), so it fails on the rebuilt `commons.json` and passes on the committed one. Fix in `cc1/wt_keys`: count both files as `issuer_skills` does (`kb/_build_commons_status.py` 780 on: the catalog's `skills`, or the A or B entries of `library/adopt/credential_skills.json` under `issuer|name` in lower case), accept 316, or 252 while the committed file is older, and compare `CAT._stats` with the catalog-only 252. Run it on both files, break it once, push one commit, update `cc1/ready_5510.md` to the new head, stop the old `post_ready.sh` (task `by96olnjd`) and start it on the new head. The watcher is `bgw4drc40` (from 05:45Z).
+**#5510's red check is fixed and pushed:** head `5efa91d0` (its second commit: the credentials card test counts both issuer skill files and passes on the old and the rebuilt status file). `post_ready.sh` runs for that head (task `bt0152nyg`), #5511's as `bvmxk9f9y`, the watcher as `bgw4drc40` (from 05:45Z).
 
 
 **CHECKPOINT DONE: [#5506](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5506)** (light; MERGED 03:28Z). Three memory rows written, `proposed`, each logged: `p-page-file-must-be-published-s879`, `p-retired-page-strands-its-controls-s879`, `o-key-numbers-open-what-they-count-s879`. No friction issue this time. The older live notes, whole: `cc1/notes_before_cp3.md`, and this branch's commit `1160ed4b`.
