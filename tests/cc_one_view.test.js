@@ -109,6 +109,12 @@ const esc = (p) => { p.d.activeElement.dispatchEvent(new p.w.KeyboardEvent("keyd
   check("(S) ⭐ signing in keeps the credential the address named", box1() === "ASE A5: Brakes" && live(p).length > 0, box1());
   await p.say("cpl-session-changed");
   check("(S) and so does a renewed sign-in", box1() === "ASE A5: Brakes" && p.hash() === "#commons/lists/credentials/ASE%20A5%3A%20Brakes", box1() + " " + p.hash());
+  /* The page reports an address it wrote itself (a row opened by a link inside it) in its encoded form; the next renewal must read it as words. */
+  const L = p.w.CPL_CANONICAL_LISTS, boot = L.boot, got = {};
+  L.boot = function (root, tab, opts) { got.tab = tab; got.noted = opts.noted; return boot.apply(this, arguments); };
+  await p.say("cpl-session-changed"); got.noted("#commons/lists/credentials/ASE%20A6%3A%20Electrical%2FElectronic"); await p.say("cpl-session-changed");
+  L.boot = boot;
+  check("(S) ⭐ and an address the page wrote itself comes back as its words", got.tab === "credentials/ASE A6: Electrical/Electronic", got.tab);
   const S = { who: null };
   p.w.CPL_SESSION = Object.assign(p.w.CPL_SESSION || {}, { get: () => S.who, isFresh: () => true, authHeaders: (x) => x || {}, ensureFresh: () => Promise.resolve(null) });
   await p.go("#commons/bar/colleges");
