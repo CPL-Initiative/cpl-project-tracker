@@ -1402,7 +1402,7 @@
      ],
      "title": "A data pin must exclude files derived from code",
      "type": "methodology",
-     "updated": "2026-12-15"
+     "updated": "2026-12-26"
     },
     {
      "created": "2026-08-23",
