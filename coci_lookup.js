@@ -2046,7 +2046,7 @@
     out.push(h.meta([c.disc ? c.disc + (DSRC_WORDS[c.dsrc] ? ", " + DSRC_WORDS[c.dsrc] : "") : "No discipline yet", c.credit, units,
       c.conf == null ? "" : "Confidence " + Number(c.conf).toFixed(2),
       // Provenance only when a person saved; otherwise the confidence above is the state (Sam, 2026-11-30, call 3; S758).
-      ccVerified(c) ? "Confirmed" + (c.reviewed_by ? " by " + c.reviewed_by : "") + (c.reviewed_at ? " on " + c.reviewed_at : "") : ""]));
+      ccVerified(c) ? "Confirmed" + (c.reviewed_at ? " on " + c.reviewed_at : "") : ""]));
     var saved = [];
     if (live.unified_title && live.unified_title.value !== c.title) saved.push("the name " + live.unified_title.value);
     if (live.discipline && live.discipline.value !== c.disc) saved.push("the discipline " + live.discipline.value);
@@ -2054,52 +2054,9 @@
     if (CC.said[mid]) out.push(el("p", { "class": "ccl-cc-said", role: "status" }, [CC.said[mid]]));
     var inDoubt = JOBS.doubt && JOBS.doubt.map.get(mid);
     if (inDoubt) doubtBlock(c, inDoubt, sess, h).forEach(function (n) { out.push(n); });
-    if (!sess) {
-      var mount = el("div", { "class": "ccl-cc-signin" });
-      var d = el("details", { "class": "ccl-cc-fold" }, [el("summary", null, ["Reviewers: sign in to rename it, set its discipline or confirm it"]), mount]);
-      d.addEventListener("toggle", function () {
-        if (!d.open || mount.childNodes.length) return;
-        var SI = window.CPL_REVIEWER_SIGNIN;
-        if (SI && typeof SI.mountInto === "function") SI.mountInto(mount, { title: "Sign in to edit the reference",
-          blurb: "A reviewer signed in with the magic link renames a common course, sets its discipline or confirms it here.", returnTab: TAB });
-        else mount.appendChild(el("p", { "class": "cplcoci-meta" }, ["The sign-in box did not load here; sign in from the header, then come back."]));
-      });
-      // Wrapped: the engine puts the Title drawer before the panel's first direct-child <details>, and this fold must
-      // not be that anchor (it would pull the drawer up into the common course).
-      out.push(el("div", { "class": "ccl-cc-signin-wrap" }, [d]));
-      return out;
-    }
-    var E = CC.edit[mid];
-    var acts = [];
-    if (E === "rename") {
-      var inp = el("input", { type: "text", id: "ccl-cc-name-in", "class": "ccl-cc-in", autocomplete: "off", "aria-label": "New name for " + mid });
-      inp.value = c.title || "";
-      var go = function () { var v = inp.value.trim(); if (v && v !== c.title) ccSave(c, "rename", v); };
-      inp.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); else if (e.key === "Escape") { CC.edit[mid] = null; ccRedraw(); } });
-      inp.addEventListener("input", ccClearHint);
-      out.push(el("p", { "class": "ccl-cc-edit" }, [inp, h.word(CC.busy ? "Saving…" : "Save the name", go),
-        h.word("Check alignment", function () { ccShowHint(ccNameAudit(c, inp.value)); }, { "aria-label": "Check the alignment of the name typed for " + mid }),
-        h.word("Cancel", function () { CC.edit[mid] = null; ccRedraw(); })]));
-      out.push(ccHintNode());
-    } else if (E === "discipline") {
-      var s = el("select", { id: "ccl-cc-disc-in", "class": "ccl-cc-in", "aria-label": "Discipline for " + mid });
-      s.appendChild(el("option", { value: "" }, ["Choose a discipline"]));
-      CC.mq.forEach(function (d0) { var o = el("option", { value: d0 }, [d0]); if (d0 === c.disc) o.selected = true; s.appendChild(o); });
-      var go2 = function () { if (s.value && s.value !== c.disc) ccSave(c, "discipline", s.value); };
-      s.addEventListener("change", ccClearHint);
-      out.push(el("p", { "class": "ccl-cc-edit" }, [s, h.word(CC.busy ? "Saving…" : "Save the discipline", go2),
-        h.word("Check alignment", function () { ccShowHint(ccDiscAudit(c, s.value)); }, { "aria-label": "Check the alignment of the discipline chosen for " + mid }),
-        h.word("Cancel", function () { CC.edit[mid] = null; ccRedraw(); })]));
-      out.push(ccHintNode());
-    } else {
-      if (ccOfficial(c)) acts.push(el("span", { "class": "cplcoci-meta" }, ["An official " + c.id_system + " course keeps its authority's title."]));
-      else acts.push(h.word("Rename", function () { CC.edit[mid] = "rename"; CC.said[mid] = null; ccRedraw(); var n = document.getElementById("ccl-cc-name-in"); if (n) n.focus(); }));
-      acts.push(h.word(c.disc ? "Change the discipline" : "Set the discipline", function () { CC.edit[mid] = "discipline"; CC.said[mid] = null; ccRedraw(); var n = document.getElementById("ccl-cc-disc-in"); if (n) n.focus(); }));
-      if (c.disc && !ccVerified(c)) acts.push(h.word("Confirm " + c.disc, function () { ccSave(c, "confirm", c.disc); },
-        { "aria-label": "Confirm " + c.disc + " as the discipline of " + mid }));
-      if (inDoubt) out.push(el("p", { "class": "ccl-pn-edit-h" }, ["Or edit the common course"]));
-      out.push(el("p", { "class": "ccl-pn-acts ccl-pn-edit" }, acts));
-    }
+    /* The edits (a name, a common subject, a confirm) are the course editor's, in College Collections: retirement item 15. */
+    out.push(el("p", { "class": "ccl-pn-acts ccl-pn-edit" }, [el("a", { "class": "ccl-cc-edit-link", href: "#commons/lists/courses/job/course/" + encodeURIComponent(mid),
+      "aria-label": "Correct " + mid + " in College Collections" }, ["Correct this course in College Collections"])]));
     return out;
   }
   /* ── Side by side (S678, COBIx's item 7; courses/ask-sky-side-by-side.md on issue 3464) ───────────────────────────────
