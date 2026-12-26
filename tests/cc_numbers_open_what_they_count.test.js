@@ -23,13 +23,15 @@ const SMALL = JSON.parse(python(["-c", [
   "import json, os, sys, tempfile", "sys.path.insert(0, 'kb')", "import _build_commons_filters as F, _build_exhibits_related as R",
   "d = tempfile.mkdtemp(); os.makedirs(d + '/kb/row_audit'); os.makedirs(d + '/kb/status')",
   "put = lambda p, x: open(os.path.join(d, p), 'w', encoding='utf-8').write(x if isinstance(x, str) else json.dumps(x))",
-  "T = [{'ut': 'Has one', 'issuer': 'A'}, {'ut': 'Has none', 'issuer': None, 'statewide': True}, {'ut': 'Ruled none', 'issuer': None, 'curated_by': 'x'}, {'ut': 'Corrected', 'issuer': 'B', 'curated_by': 'x'}]",
+  "T = [{'ut': 'Has one', 'issuer': 'A'}, {'ut': 'Has none', 'issuer': None, 'statewide': True}, {'ut': 'Ruled none', 'issuer': None, 'curated_by': 'x', 'n_articulation_lines': 1}, {'ut': 'Corrected', 'issuer': 'B', 'curated_by': 'x'}]",
   "put('credential_reference_data.js', 'window.R = ' + json.dumps({'unified_titles': T}) + ';')", "put('kb/row_audit/latest.json', {'rows': []})",
   "put('kb/status/local_subject_titles.json', {'columns': ['common', 'title_state'], 'colleges': []})", "put('kb/status/noncredit_subject_titles.json', {'titles': []})",
   "put('kb/unified_titles.json', {'raw ' + t['ut']: {'unified_title': t['ut']} for t in T})",
+  // MAP names a college for two of them; the reference's own line, on a third, is one MAP lists no more.
+  "put('kb/exhibits_adoption.json', {'credentials': {'Has one': {'a': {'4': [3, []]}}, 'Corrected': {'a': {'4': [3, []], '9': [1, []]}}, 'Has none': {'a': {}, 'c': {'4': []}}}})",
   "put('kb/credentials.json', {t['ut']: [{'issuing_agency': 'A'}] for t in T if t['ut'] != 'Has none'})",
   "r = R.build(d); name = {t[0]: r['issuers'][t[1]] if t[1] >= 0 else '' for t in r['titles']}",
-  "print(json.dumps({'filters': F.build(d)['exhibits'], 'issuer': name}))"].join("\n")]));
+  "print(json.dumps({'filters': F.build(d)['exhibits'], 'issuer': name, 'colleges': {t[0]: t[3] for t in r['titles']}}))"].join("\n")]));
 
 function mount(filters) {
   const w = new JSDOM('<!doctype html><html><head></head><body><div id="commons-root"></div></body></html>', { url: "https://example.org/index.html#commons/lists", runScripts: "dangerously" }).window;
@@ -79,6 +81,8 @@ const tailOf = (q) => q.href.replace("#commons/lists/", "");
   }
   const U = JSON.parse(read("kb/unified_titles.json")), waits = (r) => r && r.unified_title && !r.reviewed_at;
   const open = new Set(Object.keys(U).filter((k) => k[0] !== "_" && waits(U[k])).map((k) => U[k].unified_title));
+  check("the titles the no-credit filter names are the ones whose details name no college, by MAP's record alone",
+    JSON.stringify(SMALL.filters.nocredit) === JSON.stringify(["Has none", "Ruled none"]) && Object.keys(SMALL.colleges).every((t) => (SMALL.colleges[t] === 0) === (SMALL.filters.nocredit.indexOf(t) >= 0)), JSON.stringify(SMALL));
   check("(X) ⭐ No issuing agency names the title with none, and never one a person ruled on", JSON.stringify(SMALL.filters.noagency) === '["Has none"]', JSON.stringify(SMALL.filters));
   check("(X) ⭐ the statewide filter names the titles with a statewide recommendation", JSON.stringify(SMALL.filters.statewide) === '["Has none"]', JSON.stringify(SMALL.filters));
   check("(X) ⭐ the light file shows the issuer a person saved, no formal agency included, and the classifier's for the rest",

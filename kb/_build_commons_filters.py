@@ -3,11 +3,11 @@
 counts).
 
 The Commons status (kb/_build_commons_status.py) counts the common courses with no catalog description and the credentials with no
-college giving credit, from two large files. This file names the rows behind each count, by the same rule and from the same files, so
-the Courses and Exhibits lists can filter to them without reading either file:
+college giving credit, from large files. This file names the rows behind each count, by the same rule and from the same files, so
+the Courses and Exhibits lists can filter to them without reading any of them:
 
   courses.nodesc     the M-IDs tagged blank_description in kb/row_audit/latest.json, less the ones a flag takes out of the counts (nc)
-  exhibits.nocredit  the titles in credential_reference_data.js with no articulation line
+  exhibits.nocredit  the titles in credential_reference_data.js that no college in MAP gives credit for (colleges_giving, there)
   exhibits.noagency  the titles there with no issuing agency, less the ones a person has ruled on (no formal agency is a ruling)
   exhibits.statewide the titles there with a statewide credit recommendation
 
@@ -40,13 +40,14 @@ def named(titles, is_one):
 def build(root):
     audit = status.load_json(root, "kb/row_audit/latest.json")
     titles = status.js_object(root, status.CREDENTIAL_LIST)
+    giving = status.colleges_giving(root)
     local = status.load_json(root, "kb/status/local_subject_titles.json")
     common, how = local["columns"].index("common"), local["columns"].index("title_state")
     noncredit = status.load_json(root, "kb/status/noncredit_subject_titles.json")
     return {
         "_about": "The rows two key numbers of College Collections count. Built at the Pages deploy by kb/_build_commons_filters.py; never committed.",
         "courses": {"nodesc": sorted({r["id"] for r in audit["rows"] if "blank_description" in (r.get("tags") or []) and not r.get("nc")})},
-        "exhibits": {"nocredit": named(titles, lambda t: not (t.get("n_articulation_lines") or 0)),
+        "exhibits": {"nocredit": named(titles, lambda t: t["ut"] not in giving),
                      "noagency": named(titles, lambda t: not (t.get("issuer") or "").strip() and not t.get("curated_by")),
                      "statewide": named(titles, lambda t: t.get("statewide"))},
         "subjects": {"local_codes": dict(sorted(collections.Counter(r[common] for x in local["colleges"] for r in x["rows"] if r[common] and r[how] != "not_a_subject").items())),

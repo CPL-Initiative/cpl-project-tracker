@@ -214,7 +214,7 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   check("(A) five first, then Show all", ids().length === 5 && !!$("#ccol-ai-all"));
   click("#ccol-ai-all");
   check("(A) the Priority List's order leads, with what needs a person", ids().slice(0, 3).join() === "confirm,skills,exhibit");
-  check("(A) then only numbers no open job covers, and none at zero", ids().slice(3).join("|") === "programs:programs still to collect|exhibits:exhibit titles to completion|exhibits:credential with no common subject|credentials:credentials with no college giving credit yet|connections:connections not live yet", ids().slice(3).join("|"));
+  check("(A) then only numbers no open job covers, and none at zero", ids().slice(3).join("|") === "programs:programs still to collect|exhibits:exhibit titles to completion|exhibits:credential with no common subject|credentials:credentials no college in MAP gives credit for|connections:connections not live yet", ids().slice(3).join("|"));
   check("(A) a job says what it holds up and what it affects", /It holds up stage 2 \(Subjects\) and the stages after it\. It affects about 1,200 courses\./.test(txt($('[data-ai="confirm"]'))));
   pick("#ccol-ai-pillar", "Connect");
   check("(A) Connect alone, with COBI's job counted apart", ids().length === 2 && txt($("#ccol-ai-cobi-h")) === "COBI is working on: 1 job" && $$("#ccol-ai-list .ccol-src").every((e) => /^Connect/.test(txt(e))));

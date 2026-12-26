@@ -89,7 +89,7 @@
     exhibits: { list: [{ id: "titles", label: "Waiting for a title" }, { id: "look", label: "Another look" },
       { id: "rename", label: "Waiting for a rename" }, { id: "renamed", label: "Renamed titles" },
       { id: "open", label: "Local titles not reviewed yet", is: function (r) { return r.openTitles > 0; } },
-      { id: "nocredit", label: "No college gives credit yet", file: true }, { id: "noagency", label: "No issuing agency", file: true },
+      { id: "nocredit", label: "No college in MAP gives credit", file: true }, { id: "noagency", label: "No issuing agency", file: true },
       { id: "statewide", label: "Statewide credit recommendation", file: true }, { id: "flagged", label: "Reads like a course title", is: function (r) { return !!r.flagged; } },
       { id: "low", label: "A MAP title placed below 60", is: function (r) { return r.least < 60; } },
       { id: "spacing", label: "Spacing to correct in MAP", is: function (r) { return !!(r.spacing && r.spacing.length); } }], name: "Queue", all: "All exhibits" }
@@ -1571,7 +1571,7 @@
           ["How this issuer's titles read", b.format],
           ["The ruling", rule.words ? (rule.date ? rule.date + ": " : "") + rule.words : ""],
           ["Local titles", fmt(r.locals)],
-          ["Colleges that articulate it", r.adopted ? fmt(r.adopted) : "None yet"]]);
+          ["Colleges that articulate it", r.adopted ? fmt(r.adopted) : "None in MAP"]]);
       });
     });
     Object.keys(rel.families || {}).forEach(function (name) {
@@ -1620,7 +1620,7 @@
           primary: g.discipline || "",
           fields: fieldsOf([
             ["Issuer", F.issuer || (F.colleges == null ? "" : "None on file")],
-            ["Colleges that articulate it", F.colleges == null ? "" : F.colleges ? fmt(F.colleges) : "None yet"],
+            ["Colleges that articulate it", F.colleges == null ? "" : F.colleges ? fmt(F.colleges) : "None in MAP"],
             ["MAP exhibits, by path", (F.paths || []).join(", ")],
             ["Earlier names", (F.earlier || []).join("; ")],
             ["Local MAP titles folded in", fmt(g.n)],
@@ -2764,7 +2764,7 @@
       { card: "exhibit", metric: "credentials_no_subject", w: "credentials with no common subject", o: "credential with no common subject", p: "Curate", href: "#commons/lists/exhibits/job/nosubj", by: "nosubj" }],
     credentials: [
       { gate: "credentials", left: true, w: "credentials in MAP with no skills from their issuer", o: "credential in MAP with no skills from its issuer", p: "Collect", href: "#commons/lists/credentials/inmapnoskills", by: "skills" },
-      { card: "credentials", metric: "credentials_with_credit", left: true, w: "credentials with no college giving credit yet", o: "credential with no college giving credit yet", p: "Connect", href: "#commons/lists/exhibits/nocredit" },
+      { card: "credentials", metric: "credentials_with_credit", left: true, w: "credentials no college in MAP gives credit for", o: "credential no college in MAP gives credit for", p: "Connect", href: "#commons/lists/exhibits/nocredit" },
       { live: function () { return counted("offerings", "unmatched"); }, w: "learning partner programs with no credential matched", o: "learning partner program with no credential matched", p: "Connect", href: "#commons/lists/offerings/unmatched" }],
     programs: [
       { card: "programs", metric: "programs_neither", w: "programs still to collect", o: "program still to collect", p: "Collect", href: "#commons/lists/programs/job/programs", by: "programs" },
