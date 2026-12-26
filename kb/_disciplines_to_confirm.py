@@ -54,6 +54,7 @@ BATCH = "kb/status/remint_evidence.json"
 BATCH_LIST = "kb/reference/remint_batch1_mids.json"
 OWED = "kb/reference/subject_filings_owed.json"
 DECISIONS = "kb/status/subject_decisions.json"
+MISFILED = "kb/reference/misfile_rulings.json"
 REMINT_PLANS = "kb/content_remint_out/*/plan.json"
 LIST = "#coci-lookup/list/seedless"
 READY = 0.85
@@ -113,6 +114,21 @@ def _current(ids, live):
     return set(current_map(ids, live).values())
 
 
+def ruled_elsewhere(root, courses):
+    """The courses a misfile ruling takes to another subject than the one they carry today: {id: the subject ruled}.
+
+    A person has already said this subject is wrong for them, so no round offers them for a confirm (Sam's "keep all" of 2026-12-26 on ten
+    subjects still held five he had moved on 2026-12-22). A move names its subject; a split counts where the part that keeps the number goes.
+    A ruling to keep the subject, to list it twice, or to split it and keep the number here agrees with a confirm, so those stay offered. Once
+    the re-mint gives a course its new subject, it is offered again under that one."""
+    to = {}
+    for r in sorted((_maybe(root, MISFILED) or {}).get("rulings") or [], key=lambda r: str(r.get("at") or "")):
+        where = r.get("to") if r.get("ruling") == "move" else next((p.get("subject") for p in r.get("parts") or [] if p.get("keeps_number")), None) if r.get("ruling") == "split" else None
+        to[r["mid"]] = where
+    now = current_map(to, courses)
+    return {now[i]: where for i, where in to.items() if where and where != ((courses.get(now[i]) or {}).get("discipline") or "")}
+
+
 def filings_owed(root):
     """The rulings a person made whose statewide filing is owed: [{local_code, common_code, common_subject, ruled_by,
     ruled_on, filing_owed_by, recheck_on, settled}]; settled once the statewide filing for the local code is on file."""
@@ -170,6 +186,8 @@ def build(root=ROOT):
             best[i] = r["fts"]
         if TAG in (r.get("tags") or []):
             tagged.add(i)
+    away = tagged & set(ruled_elsewhere(root, courses))
+    tagged -= away
     batch, batch_source = batch_ids(root)
     if batch:
         batch = _current(batch, courses)
@@ -210,6 +228,7 @@ def build(root=ROOT):
     below = [i for i in counted if best[i] < READY - 1e-9]
     return {
         "cards": len(tagged),
+        "ruled_elsewhere": len(away),   # left out: a person ruled them into another subject, and the re-mint has not moved them yet
         "disciplines": len(rows),
         "batch1": sum(r["batch1"] for r in rows) if batch else None,
         # The tagged cards in batch 1, by id: the Courses List's confirm bar ranks them first without reading the batch file.
@@ -225,7 +244,7 @@ def build(root=ROOT):
         "filings_owed": pend,
         "remint_held": len(held_ids) if held_ids is not None else None,
         "remint_held_source": held_source,
-        "sources": [AUDIT, COURSES, MEMBERS, LISTED, CODES, OWED, DECISIONS] + ([batch_source] if batch_source else [])
+        "sources": [AUDIT, COURSES, MEMBERS, LISTED, CODES, OWED, DECISIONS, MISFILED] + ([batch_source] if batch_source else [])
                    + ([held_source] if held_source else []),
     }
 
