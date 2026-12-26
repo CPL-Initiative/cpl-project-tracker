@@ -10,7 +10,7 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (04:48Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (04:49Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **CHECKPOINT DONE: [#5506](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5506)** (light; MERGED 03:28Z). Three memory rows written, `proposed`, each logged: `p-page-file-must-be-published-s879`, `p-retired-page-strands-its-controls-s879`, `o-key-numbers-open-what-they-count-s879`. No friction issue this time. The older live notes, whole: `cc1/notes_before_cp3.md`, and this branch's commit `1160ed4b`.
 
@@ -18,7 +18,13 @@ You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a
 
 **[#5507](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5507), CC step 8, the removal, MERGED 04:31Z (`1ac52ca1`),** unsubscribed. Read back live 04:36Z: 20 of 20 old addresses land in College Collections, the Sources tab draws its 321 rows, no page error. **CHECKPOINT DONE: [#5509](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5509)** (light, low risk, head `60b50b46`; merges on `test` green, not subscribed) and the vault note (CPLBrain #1110). READ ITS HANDOFF FIRST: `git show origin/claude/s879-checkpoint-4:docs/session_880_handoff.md` (or `main` once merged).
 
-**NOW: Follow-up 2, the key numbers (task #27),** branch `claude/cc-key-numbers-open-what-they-count`, worktree `cc1/wt_keys` from `main`. Plan in the handoff's *Next, 1*.
+**NOW: Follow-up 2, the key numbers (task #27),** branch `claude/cc-key-numbers-open-what-they-count`, worktree `cc1/wt_keys` from `main`. Plan in the handoff's *Next, 1*. Nothing written yet; the design, from reading `commons_canonical_lists.js`:
+- **One rule per filter, for the count and the rows.** Give a `QUEUES` entry's filter an optional test, `{ id, label, is: function (r) {...} }`; `inQueue(tab, r, id)` (line 71) uses `is` when it is there, else `r.queues[id]`; `queued(tab, id)` (2490) counts through `inQueue`; the filter's counts at 3597 too (they read `r.queues[f.id]` now). Then each key number is `live: function () { return queued(tab, id); }` with `href: "#commons/lists/<tab>/<id>"`, and `withStatus`/`unmatchedOffers` calls in `KEYS` (2470 to 2477, 2453) go. A row's status text is `r.statusRaw`.
+- New `QUEUES` entries: `ppm` (`unasked` /not yet asked/, `refused` /refuses/), `agency_issuers` (`notinmap` /^Not in MAP/, `nocredit` /not yet articulated/), `training_agencies` (`nocredit` /no articulation/, `unnamed` /^Placeholder/). `offerings` gains `unmatched` (no `credential`, inside *all*, so never an online catalog). `credentials` gains `noskills` (rows built at 1431, status *In MAP, articulated* or *Not in MAP*, empty `narrative.skills`; its number is `industry_skills`).
+- Address and tail: 2272 writes `/<filter>`, 4590 reads it (`queueIs`); 3592 draws the filter buttons. The exhibits' waiting rows (1219, 1238, 1341) carry `queues` of their own: the pattern for *Held codes* on `subjects` (`kb/status/held_subject_codes.json`, 532 KB, published).
+- `credential_reference_data.js` (3.96 MB) and `kb/row_audit/latest.json` (10.3 MB) are published. Before using the second for *no description*, look for a lighter file: `kb/_build_commons_status.py` counts `blank_description`, so it could write the 537 ids beside the count.
+- *Credentials in MAP with no skills* is `gate: "credentials"`: no line in `phase1.lines` names it, so find where `gate` is read (about 2510 to 2530).
+- Rules: `scripts/commons_clickthrough.json` *numbers*, by the words; tests `commons_clickthrough_rules`, `canonical_lists_desk`, `cc_link_map`.
 
 **Follow-up 1 IS OPEN: [#5508](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5508)** (the Commons opens without the model file; both of COBIx's options on #5507), head `86ac257c`, worktree `cc1/wt_load`, labeled, ready, subscribed. Ready line posted 04:44Z; it waits on COBIx. All 74 tests that read `commons.js` pass; a cold load in a browser asks for 231 KB less.
 
