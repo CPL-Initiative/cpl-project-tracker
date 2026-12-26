@@ -1,14 +1,14 @@
 {
  "about": "Where every click in College Collections leads, written by scripts/cc_link_map.js from the code and the committed files. cc: the view itself, by address, with zero old and zero dead (tests/cc_link_map.test.js). cobi: mentions of an in-site address in the other published pages' code, and beside them those in two status files main rebuilds; only the parity_pending, old and dead ones are listed. parity_pending: an old address that still opens its old view, because the work done there has no place in College Collections yet; waits names what replaces it. The code's counts are a ceiling that only falls until step 7 of docs/plans/college_collections_plan.md takes them to zero.",
  "cc": {
-  "states_opened": 105,
+  "states_opened": 111,
   "rounds_opened": 6,
   "copy_prompt_without_bot": [
    "AI Assist, all lists"
   ],
   "addresses": {
-   "live_cc": 70,
-   "live_cobi": 12,
+   "live_cc": 88,
+   "live_cobi": 8,
    "redirect": 0,
    "parity_pending": 0,
    "old": 0,
@@ -59,38 +59,139 @@
   },
   "targets": [
    {
+    "to": "#commons",
+    "class": "live_cc",
+    "from": [
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/bar/catalogs",
+    "class": "live_cc",
+    "from": [
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/bar/catalogs/college/compton-college",
+    "class": "live_cc",
+    "from": [
+     "the Collect bar"
+    ]
+   },
+   {
+    "to": "#commons/bar/catalogs/college/moorpark-college",
+    "class": "live_cc",
+    "from": [
+     "the Collect bar"
+    ]
+   },
+   {
+    "to": "#commons/bar/catalogs/college/north-orange-continuing-education",
+    "class": "live_cc",
+    "from": [
+     "the Collect bar"
+    ]
+   },
+   {
+    "to": "#commons/bar/colleges",
+    "class": "live_cc",
+    "from": [
+     "an address the page writes",
+     "the Collect bar"
+    ]
+   },
+   {
+    "to": "#commons/bar/colleges/college/allan-hancock-college",
+    "class": "live_cc",
+    "from": [
+     "the Collect bar"
+    ]
+   },
+   {
+    "to": "#commons/bar/colleges/college/american-river-college",
+    "class": "live_cc",
+    "from": [
+     "the Collect bar"
+    ]
+   },
+   {
+    "to": "#commons/bar/colleges/college/antelope-valley-college",
+    "class": "live_cc",
+    "from": [
+     "the Collect bar"
+    ]
+   },
+   {
     "to": "#commons/bar/colleges/fix_reader_page_search",
-    "class": "live_cobi",
+    "class": "live_cc",
     "from": [
      "AI Assist"
     ]
    },
    {
+    "to": "#commons/bar/more",
+    "class": "live_cc",
+    "from": [
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/bar/more/dictionary",
+    "class": "live_cc",
+    "from": [
+     "the Collect bar"
+    ]
+   },
+   {
+    "to": "#commons/bar/more/districts",
+    "class": "live_cc",
+    "from": [
+     "the Collect bar"
+    ]
+   },
+   {
     "to": "#commons/bar/more/integrations",
-    "class": "live_cobi",
+    "class": "live_cc",
     "from": [
      "AI Assist"
     ]
    },
    {
     "to": "#commons/bar/more/outlines-blocked",
-    "class": "live_cobi",
+    "class": "live_cc",
     "from": [
      "AI Assist"
+    ]
+   },
+   {
+    "to": "#commons/bar/more/slos",
+    "class": "live_cc",
+    "from": [
+     "the Collect bar"
     ]
    },
    {
     "to": "#commons/bar/outlines",
-    "class": "live_cobi",
+    "class": "live_cc",
     "from": [
-     "AI Assist"
+     "AI Assist",
+     "an address the page writes"
     ]
    },
    {
-    "to": "#commons/lists",
+    "to": "#commons/bar/programs",
     "class": "live_cc",
     "from": [
      "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/bar/sources",
+    "class": "live_cc",
+    "from": [
+     "an address the page writes",
+     "the Collect bar"
     ]
    },
    {
@@ -230,7 +331,8 @@
     "from": [
      "AI Assist",
      "a card's numbers",
-     "an address the page writes"
+     "an address the page writes",
+     "the Collect bar"
     ]
    },
    {
@@ -683,16 +785,16 @@
  "cobi": {
   "files_read": 175,
   "mentions": {
-   "live_cc": 36,
-   "live_cobi": 308,
-   "redirect": 139,
-   "parity_pending": 62,
+   "live_cc": 78,
+   "live_cobi": 267,
+   "redirect": 136,
+   "parity_pending": 61,
    "old": 0,
    "dead": 0
   },
   "in_status_files": {
-   "live_cc": 8,
-   "live_cobi": 25,
+   "live_cc": 18,
+   "live_cobi": 15,
    "redirect": 42,
    "parity_pending": 9,
    "old": 0,
@@ -805,11 +907,11 @@
    {
     "to": "#exhibits/list",
     "class": "parity_pending",
-    "n": 18,
+    "n": 17,
     "home": "#commons/lists/exhibits",
     "waits": "retirement item 12: the Exhibits list carries the exhibit filters",
     "files": {
-     "commons_front.js": 16,
+     "commons_front.js": 15,
      "kb/status/commons.json": 2
     }
    },
