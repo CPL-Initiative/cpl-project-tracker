@@ -30,6 +30,7 @@ import traceback
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import exhibit_ai_checked as AIC  # noqa: E402
+import who_gives_credit  # noqa: E402
 
 SCHEMA = 1
 OUT = "kb/status/commons.json"
@@ -840,17 +841,12 @@ def building_credentials(root):
 
 
 CREDENTIAL_LIST = "credential_reference_data.js"
-MAP_COLLEGES = "kb/exhibits_adoption.json"
+MAP_COLLEGES = who_gives_credit.RECORD
 
 
 def colleges_giving(root):
-    """{exhibit title: how many colleges give credit for it}, by MAP's record, read each night into
-    kb/exhibits_adoption.json (kb/_build_exhibits_review.py). The reference's own articulation lines know only the credit
-    tied to a common course: on 2026-12-26 they missed 1,457 titles a college gives credit for, and still held 207 that
-    MAP lists no more. One rule for three readers: the count below, the Exhibits list's filter
-    (kb/_build_commons_filters.py) and the colleges in a title's details (kb/_build_exhibits_related.py)."""
-    rows = load_json(root, MAP_COLLEGES)["credentials"]
-    return {t: len(r["a"]) for t, r in rows.items() if r.get("a")}
+    """{exhibit title: how many colleges give credit for it}, by MAP's record: kb/who_gives_credit.py holds the rule."""
+    return who_gives_credit.counts(root)
 
 
 def credential_list(root):

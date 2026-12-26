@@ -63,22 +63,27 @@ def load_artifact(path: str = ARTIFACT) -> dict:
     return json.loads(src[start:].rstrip().rstrip(";"))
 
 
-def adopters_of(rec: dict) -> list:
-    """Colleges that have EARNED at least one articulation.
+def colleges_giving_credit(recs: list) -> dict:
+    """{title: [colleges that give credit for it]}, by MAP's own record (kb/who_gives_credit.py).
 
-    The generator keeps this list nested inside articulations[].local[].colleges
-    rather than emitting a flat field. It is the green-badge source and it is
-    DISJOINT from potential_colleges — a college in the latter has NOT
-    articulated the credential. Conflating the two is how a chatbot invents a
-    route and sends someone to a counter where nobody expects them.
+    Never from the reference's articulation lines: until 2026-12-26 this table took them, so Sierra answered "none
+    yet" for 1,457 credentials a college gives credit for. The list is the green-badge source and stays DISJOINT from
+    potential_colleges: a college in the latter has NOT articulated the credential. Conflating the two is how a
+    chatbot invents a route and sends someone to a counter where nobody expects them.
+
+    Stops the sync when the record names a college for fewer titles than the reference holds lines for. That is a
+    broken nightly file, and writing it would blank the colleges of every credential in the table.
     """
-    out = set()
-    for art in rec.get("articulations") or []:
-        for loc in art.get("local") or []:
-            for col in loc.get("colleges") or []:
-                if col:
-                    out.add(col)
-    return sorted(out)
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    import who_gives_credit
+    giving = who_gives_credit.colleges(REPO)
+    named = sum(1 for r in recs if giving.get(r["ut"]))
+    lined = sum(1 for r in recs if r.get("n_articulation_lines"))
+    if named < lined:
+        raise SystemExit(f"FATAL: MAP's record names a college for {named} titles and the reference holds lines for "
+                         f"{lined}. {who_gives_credit.RECORD} looks incomplete; nothing written.")
+    return giving
 
 
 _WS = re.compile(r"\s+")
@@ -161,8 +166,8 @@ def retired_names(titles: set, root: str = REPO) -> dict:
     return out
 
 
-def to_row(rec: dict, generated_at: str | None, retired: list | None = None) -> dict:
-    adopters = adopters_of(rec)
+def to_row(rec: dict, generated_at: str | None, retired: list | None = None, giving: list | None = None) -> dict:
+    adopters = sorted(giving or [])
     served = rec.get("students_served")
     variants = [v.get("r") for v in (rec.get("raw_variants") or []) if v.get("r")]
     have = {v.lower() for v in variants} | {(rec.get("ut") or "").lower()}
@@ -194,7 +199,7 @@ def to_row(rec: dict, generated_at: str | None, retired: list | None = None) -> 
         "gen_rec": rec.get("gen_rec") or None,
         "has_local": bool(rec.get("has_local")),
         "adopter_colleges": adopters,
-        "potential_colleges": rec.get("potential_colleges") or [],
+        "potential_colleges": [c for c in rec.get("potential_colleges") or [] if c not in adopters],
         "n_articulation_lines": rec.get("n_articulation_lines") or 0,
         "eligible_credits": rec.get("eligible_credits"),
         "applied_credits": rec.get("applied_credits"),
@@ -213,7 +218,7 @@ def to_row(rec: dict, generated_at: str | None, retired: list | None = None) -> 
     }
 
 
-def build_rows(doc: dict, retired: dict | None = None) -> list:
+def build_rows(doc: dict, retired: dict | None = None, giving: dict | None = None) -> list:
     """One row per reference title. `retired` (title -> old names) defaults to retired_names() over this reference. A
     failure to read it adds no retired names (with a note) and still upserts every row; the ghost rows then stay, because
     kb/_chatbox_ghost_delete.py apply reads the aliases itself and holds each ghost whose successors' live
@@ -226,7 +231,9 @@ def build_rows(doc: dict, retired: dict | None = None) -> list:
         except Exception as exc:                        # noqa: BLE001 — degrade, never block
             print(f"NOTE: could not read the retired names ({type(exc).__name__}: {exc}); none added.")
             retired = {}
-    rows = [to_row(r, gen, retired.get(r["ut"])) for r in recs]
+    if giving is None:
+        giving = colleges_giving_credit(recs)
+    rows = [to_row(r, gen, retired.get(r["ut"]), giving.get(r["ut"])) for r in recs]
     # A duplicate title would silently drop rows on upsert; fail loudly instead.
     seen, dupes = set(), []
     for r in rows:
