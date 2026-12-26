@@ -436,11 +436,9 @@ window.COBI_ADMIN_SURFACE = {
         "coci_lookup.js",
         "coci_lookup_data.js",
         "commons.js",
-        "commons_canonical_lists.js",
         "commons_curation_eta.js",
         "commons_data.js",
         "commons_gather.js",
-        "commons_jobs.js",
         "commons_list.js",
         "commons_page.js",
         "commons_subjects.js",
@@ -448,11 +446,9 @@ window.COBI_ADMIN_SURFACE = {
       ],
       "reads": [
         "course_outcomes",
-        "program_source_registry",
         "queue_todo_done"
       ],
       "writes": [
-        "cr_reference_decisions",
         "kb_curation"
       ],
       "rpcs": [
@@ -499,21 +495,17 @@ window.COBI_ADMIN_SURFACE = {
         "commons.js",
         "commons_addresses.js",
         "commons_back.js",
-        "commons_canonical_lists.js",
         "commons_curation_eta.js",
         "commons_data.js",
-        "commons_jobs.js",
         "commons_look.js",
         "commons_progress.js",
         "commons_subjects.js"
       ],
       "reads": [
         "course_outcomes",
-        "program_source_registry",
         "queue_todo_done"
       ],
       "writes": [
-        "cr_reference_decisions",
         "kb_curation"
       ],
       "rpcs": [

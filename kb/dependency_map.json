@@ -4,7 +4,7 @@
   "supabase_tables": 545,
   "rpcs": 74,
   "edge_functions": 16,
-  "file_datasets": 1829,
+  "file_datasets": 1828,
   "external_services": 216,
   "consumers": 881,
   "workflows": 86,
@@ -1126,7 +1126,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 4303
+     "line": 4316
     },
     {
      "id": "module:commons_subjects.js",
@@ -1393,7 +1393,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1959
+     "line": 1960
     },
     {
      "id": "module:admin.js",
@@ -1421,11 +1421,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2873,
-     "tabs": [
-      "coci-lookup",
-      "commons"
-     ]
+     "line": 2928
     },
     {
      "id": "module:commons_front.js",
@@ -1439,11 +1435,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 19,
-     "tabs": [
-      "coci-lookup",
-      "commons"
-     ]
+     "line": 19
     },
     {
      "id": "module:comms.js",
@@ -2206,7 +2198,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2620
+     "line": 2621
     }
    ],
    "main_committers": []
@@ -2283,7 +2275,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1439,
+     "line": 1491,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -2900,7 +2892,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1524
+     "line": 1525
     }
    ],
    "main_committers": []
@@ -2919,7 +2911,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1869
+     "line": 1870
     },
     {
      "id": "module:college_briefing.js",
@@ -3737,7 +3729,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1970
+     "line": 1971
     },
     {
      "id": "module:dashboard_filters.js",
@@ -5060,7 +5052,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1918
+     "line": 1919
     },
     {
      "id": "module:cip_crosswalk.js",
@@ -5077,11 +5069,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2757,
-     "tabs": [
-      "coci-lookup",
-      "commons"
-     ]
+     "line": 2776
     },
     {
      "id": "module:commons_eta_clock.js",
@@ -5243,7 +5231,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2284
+     "line": 2285
     }
    ],
    "main_committers": []
@@ -6808,7 +6796,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 2168
+     "line": 2169
     },
     {
      "id": "module:admin.js",
@@ -7822,7 +7810,7 @@
      "line": 0
     }
    ],
-   "served": false,
+   "served": true,
    "main_committers": []
   },
   "file:commons_ase.js": {
@@ -7832,11 +7820,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1525,
-     "tabs": [
-      "coci-lookup",
-      "commons"
-     ]
+     "line": 1527
     }
    ],
    "served": true,
@@ -7849,11 +7833,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3915,
-     "tabs": [
-      "coci-lookup",
-      "commons"
-     ]
+     "line": 4096
     }
    ],
    "served": true,
@@ -7875,17 +7855,6 @@
   "file:commons_canonical_lists.js": {
    "consumers": [
     {
-     "id": "module:commons.js",
-     "kind": "module",
-     "direction": "read",
-     "how": "literal",
-     "line": 764,
-     "tabs": [
-      "coci-lookup",
-      "commons"
-     ]
-    },
-    {
      "id": "script:scripts/build_cr_list_preview.py",
      "kind": "script",
      "direction": "read",
@@ -7903,7 +7872,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 996,
+     "line": 1048,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -7920,7 +7889,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 789,
+     "line": 826,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -7949,28 +7918,18 @@
   "file:commons_handover.js": {
    "consumers": [
     {
+     "id": "module:commons_canonical_lists.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "literal",
+     "line": 3283
+    },
+    {
      "id": "module:commons_data.js",
      "kind": "module",
      "direction": "read",
      "how": "literal",
      "line": 1300,
-     "tabs": [
-      "coci-lookup",
-      "commons"
-     ]
-    }
-   ],
-   "served": true,
-   "main_committers": []
-  },
-  "file:commons_jobs.js": {
-   "consumers": [
-    {
-     "id": "module:commons.js",
-     "kind": "module",
-     "direction": "read",
-     "how": "literal",
-     "line": 763,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -8122,11 +8081,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 680,
-     "tabs": [
-      "coci-lookup",
-      "commons"
-     ]
+     "line": 682
     },
     {
      "id": "script:scripts/build_cr_list_preview.py",
@@ -8146,7 +8101,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 772,
+     "line": 809,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -8157,7 +8112,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2713
+     "line": 2717
     }
    ],
    "served": true,
@@ -8392,7 +8347,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2559
+     "line": 2560
     },
     {
      "id": "module:college_briefing.js",
@@ -8605,7 +8560,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 1584
+     "line": 1585
     },
     {
      "id": "module:cpl_funding.js",
@@ -28760,7 +28715,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 151
+     "line": 179
     },
     {
      "id": "script:kb/_mapped_remint.py",
@@ -33875,7 +33830,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 176
+     "line": 177
     }
    ],
    "served": false,
@@ -43790,11 +43745,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1010,
-     "tabs": [
-      "coci-lookup",
-      "commons"
-     ]
+     "line": 1012
     },
     {
      "id": "script:excel_to_dashboard.py",
@@ -45805,7 +45756,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 1187,
+     "line": 1239,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -58650,18 +58601,14 @@
      "kind": "module",
      "direction": "write",
      "how": "seeded",
-     "line": 0,
-     "tabs": [
-      "coci-lookup",
-      "commons"
-     ]
+     "line": 0
     },
     {
      "id": "module:commons_front.js",
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3925
+     "line": 3938
     },
     {
      "id": "script:kb/_sync_map_custom_reports.py",
@@ -73591,7 +73538,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1190
+     "line": 1170
     },
     {
      "id": "module:coci_lookup.js",
@@ -73618,29 +73565,21 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 713,
-     "tabs": [
-      "coci-lookup",
-      "commons"
-     ]
+     "line": 715
     },
     {
      "id": "module:commons_front.js",
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3165
+     "line": 3169
     },
     {
      "id": "module:commons_jobs.js",
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 87,
-     "tabs": [
-      "coci-lookup",
-      "commons"
-     ]
+     "line": 87
     },
     {
      "id": "module:commons_save.js",
@@ -80419,7 +80358,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1405
+     "line": 1406
     },
     {
      "id": "module:nc_cip_picker.js",
@@ -83796,11 +83735,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 1864,
-     "tabs": [
-      "coci-lookup",
-      "commons"
-     ]
+     "line": 1866
     },
     {
      "id": "module:cpl_pathways.js",
@@ -84828,7 +84763,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1165,
+     "line": 1217,
      "tabs": [
       "coci-lookup",
       "commons"
@@ -100194,10 +100129,6 @@
   "commons_back.js": [
    "commons"
   ],
-  "commons_canonical_lists.js": [
-   "coci-lookup",
-   "commons"
-  ],
   "commons_curation_eta.js": [
    "coci-lookup",
    "commons"
@@ -100208,10 +100139,6 @@
   ],
   "commons_gather.js": [
    "coci-lookup"
-  ],
-  "commons_jobs.js": [
-   "coci-lookup",
-   "commons"
   ],
   "commons_list.js": [
    "coci-lookup",
@@ -103022,7 +102949,6 @@
   "CLAUDE.md",
   "archive",
   "chatbox",
-  "commons_addresses.js",
   "docs",
   "funding",
   "kb/*.py",
