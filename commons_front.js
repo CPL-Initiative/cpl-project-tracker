@@ -3,7 +3,7 @@
 // Collections took its place (step 8 of docs/plans/college_collections_plan.md, December 2026). It draws no page of its own now.
 //
 // Who runs it:
-//   commons.js                        over(C, o) opens the bar or the panel over the lists; placeBack() puts the way back on the other views.
+//   commons.js                        over(C, o) opens the bar or the panel over the lists.
 //   scripts/build_priority_items.js   load(C), needsModel(M) and jobItems(M) become kb/status/priority_items.json on main: the jobs, each
 //                                     list's figures and the Phase 1 dates that College Collections and AI Assist show.
 //
@@ -1618,11 +1618,6 @@
     });
     return out;
   }
-  function safeLink(h) {
-    var C = window.CPL_COMMONS;
-    if (C && typeof C.safeHref === "function") return C.safeHref(h);
-    return typeof h === "string" && (/^#[A-Za-z0-9_.~\/-]+$/.test(h) || /^https:\/\//.test(h)) ? h : null;
-  }
   /* The tail a job's metric gains: the items ruled, by their latest date, and whether any waits to apply. */
   function ruledTail(n, entries) {
     if (!n) return "";
@@ -2731,7 +2726,6 @@
   /* The way back to the CPL Commons lives in commons_back.js, loaded on every page so an address opened cold carries
      its links without a visit to this tab first. */
   function backMod() { return window.CPL_COMMONS_BACK || null; }
-  function placeBack() { var B = backMod(); return B ? B.place() : null; }
 
   var CSS = [
     ".cmf .cmn-rule { margin:10px 0 10px; }",
@@ -2785,7 +2779,6 @@
     "@media (max-width: 560px) { .cmf-cview { padding:8px 12px 10px; } .cmf-cview-head { gap:6px 10px; } .cmf-cview-pick { max-width:100%; } }",
     "@media (prefers-reduced-motion: reduce) { .cmf-cview { scroll-behavior:auto; } }",
     ".cmf-headline { margin:0; color:var(--cmn-ink-2); font-size:.95rem; font-variant-numeric:tabular-nums; }",
-    ".cmf-acted-more summary { cursor:pointer; text-decoration:underline; }",
     ".cmf-big { font-family:var(--cmn-serif); font-size:1.75rem; font-weight:700; color:var(--cmn-title); letter-spacing:-0.02em; margin-right:4px; }",
     ".cmf-stage-b { font:inherit; letter-spacing:inherit; text-transform:inherit; color:var(--cmn-link); background:none; border:0; padding:0; min-height:24px; line-height:24px; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }",
     ".cmf-stage-b[aria-expanded='false']::after { content:' (show)'; } .cmf-stage-b[aria-expanded='true']::after { content:' (hide)'; }",
@@ -2819,7 +2812,7 @@
     needsModel: needsModel, openCourse: openCourse, closeCourse: closeCourse, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS,
     NOT_MEASURED: NOT_MEASURED, JOB_CARD: JOB_CARD, rulingsLoad: rulingsLoad, rulingsAt: rulingsAt, rulingsApply: rulingsApply, heldRuled: heldRuled, ruledTail: ruledTail,
     actDay: actDay, jobActs: jobActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED,
-    placeBack: placeBack, BACK: (backMod() || {}).BACK || null,
+    BACK: (backMod() || {}).BACK || null,
     FILES: FILES, openBar: openBar, closeCollectBar: closeCollectBar, barArrive: barArrive,
     barAddress: barAddress, barFigures: barFigures, redrawBar: redrawBar, BAR_TABS: BAR_TABS,
     BAR_H: BAR_H, CBAR: CBAR, BAR_PROG_COL: BAR_PROG_COL, BAR_NOT_DONE: BAR_NOT_DONE

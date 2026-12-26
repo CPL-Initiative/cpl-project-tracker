@@ -470,7 +470,7 @@
   /* codes: one local subject code and the name a catalog prints for it, for every college that prints it that way. The code alone is not
      enough: GSS is Gunsmithing at Lassen and Gender and Sexuality Studies at Saddleback. An item stays while the college's own list has no
      common subject for it, or one below 90 that no person gave; a code marked as no subject stays out. The default is COBI's pick, with its
-     confidence and its reason. A save is the row the college's own code panel writes (commons_subjects.js), one a college. */
+     confidence and its reason. A save is one row a college, read by the daily build. */
   var LOCAL = "kb/status/local_subject_titles.json", PICKS = "kb/status/local_subject_recommendations.json", CALLS = "kb/status/statewide_subject_codes.json";
   var LOCAL_FIELD = "subject_decision", SURE = 90;
   var CODE_FROM = { person: "a person’s save", statewide_filing: "the statewide list", cobi: "COBI’s pick", family_rule: "a family rule", subject_map: "the subject map" };
