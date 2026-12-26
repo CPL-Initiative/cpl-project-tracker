@@ -10,7 +10,7 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (10:14Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (10:17Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **The forty-ninth compact's line is on #3358 (10:15Z); the fiftieth owes one (pattern: `cc1/line49.md`).** After a compact, re-ground with `cut -c1-300`. Scratch files are in `/tmp/claude-0/s/846507693353/scratchpad/cc1/`; the finished work's detail is in each pull request.
 
@@ -31,6 +31,10 @@ You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a
 **Open: 15a, the course editor, [#5523](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5523)**, head `d4ff77be611ef815b18178410479916cfb8d9880`, branch `claude/cc-one-course-editor-main`, worktree `cc1/wt_p4m`, label on, ready. subscribed; its Ready line is posted (10:07Z). **After it merges: 15b's first half** (`git diff 52cf6d55 828e3282`) on the merged `main`, with the lane line and the plan's item 15.
 
 **The three open ones merge in any order** (checked in pairs with `git merge-tree`). The floor of `cc_codes_name_elsewhere` stays 18 in #5524 and **goes to 20 in 15b's pull request**.
+
+**15b's second half is coded** (10:16Z), branch `claude/cc-old-list-common-rows-go`, worktree `cc1/wt_b`, base `828e3282`: about 190 lines fewer in `coci_lookup.js` (`cc1/ed34.py`, applied once), `tests/coci_list_common_rows.test.js` and its `durations.json` row gone (it had no floor), `#coci-lookup/courses/common` lands on `#commons/lists/courses`. `reach.js` finds no dead name. **Running:** `sweep.sh wt_b 828e3282 sweep_c.txt`. **Left:** a check that the *Rows* choice is gone and the old address lands, the browser look (`look_b.js 8923`), the breaks, its pull request after 15b's first half merges. **Left out, to name in the text:** the columns *Credit* and *Status*, the filters *Credit, Noncredit, Noncredit enhanced* and *Holds one local course*, and the *History* tab (a course's saved answers show in the course editor).
+
+**15c, the plan (Gather moves to Collect):** the Collect page takes modules through `window.CPL_CDC_EXT` (`commons_data.js` 450 to 480; `EXT_FILES`; a module gives `views`, `ledes`, `view`), so Gather becomes the view `#collect/gather`. `commons_gather.js` needs `tab, rest, anon, commons, locals, session, fresh, desc, ccDesc, outcomes, signIn, onAddress` from the page that holds it; today `renderGatherView` in `coci_lookup.js` gives them. Smallest way: `coci_lookup.js` exports those as one function, and a small new module loads it and calls `CPL_COMMONS_GATHER.create` with `tab: "collect"`. `parseRoute` must read `gather?w=…` as the view `gather`, and `#coci-lookup/gather?…` lands on `#collect/gather?…` with its words.
 
 **Never run `git stash` in these working copies:** they share one stash list, and a pop at 10:02Z brought back an old entry (`hits instrumentation`, still kept) over two files; both were restored from the commit, nothing was lost.
 
