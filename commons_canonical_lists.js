@@ -3151,12 +3151,14 @@
       ["State and local agencies in labor, workforce, finance and government operations", "opening the way to work"]],
     after: "Bringing their work together here, for everyone to see and use"
   };
-  function visionNow() {
-    var n = ["programs", "courses", "course_slos"].map(tabCount);
-    return session() && n.every(function (x) { return /^[1-9]/.test(x || ""); }) ? ": " + n[0] + " programs, " + n[1] + " common courses and what students learn in " + n[2] + " courses, with more checked every day." : ".";
+  /* The statement's last line carries the counts of the last publish, the same for everyone (Sam, 2026-12-26). No file, no counts. */
+  function visionNow(got) {
+    function n(id, key) { var p = ((got || {}).pairs || []).filter(function (x) { return x.id === id; })[0]; return p && typeof p[key] === "number" ? fmt(p[key]) : ""; }
+    var L = [n("programs", "n"), n("courses", "n"), n("slos", "raw")];
+    return L.every(Boolean) ? ": " + L[0] + " programs, " + L[1] + " common courses and " + L[2] + " learning outcomes written by local faculty, with more checked every day." : ".";
   }
   function openVision() {
-    var old = document.getElementById("ccol-vision"), now = visionNow();
+    var old = document.getElementById("ccol-vision"), last;
     if (old) old.parentNode.removeChild(old);
     var d = el("dialog", { class: "ccol-vision", id: "ccol-vision", "aria-labelledby": "ccol-vision-h" });
     function done() { if (d.parentNode) d.parentNode.removeChild(d); var b = document.getElementById("ccol-vision-open"); if (b) b.focus(); }
@@ -3170,7 +3172,8 @@
           p(VISION.employers)]),
         part("ccol-vision-now", VISION.nowTitle, [p(VISION.aim), p(VISION.before),
           el("ul", {}, VISION.work.map(function (w) { return el("li", {}, [el("strong", { text: w[0] }), document.createTextNode(" " + w[1])]); })),
-          p(VISION.after + now)])])]));
+          last = p(VISION.after + visionNow())])])]));
+    read("kb/status/deck_numbers.json").then(function (got) { last.textContent = VISION.after + visionNow(got); });
     d.addEventListener("close", done);
     d.addEventListener("click", function (e) { if (e.target === d) shut(); });
     (state.host.closest("#tab-commons") || document.body).appendChild(d);
