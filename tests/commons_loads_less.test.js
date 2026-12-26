@@ -1,14 +1,12 @@
-// The Commons opens without the old front page's model file, and the old Subjects view waits for the ruling marks (COBIx's two
-// options on #5507, 2026-12-26). The page's own loader (tabs.js) stands in here as a recorder that runs the repository's own files.
+// The Commons opens without the job list's model file, commons_front.js, and asks for it only when the Collect bar opens (COBIx's option on
+// #5507, 2026-12-26). The page's own loader (tabs.js) stands in here as a recorder that runs the repository's own files.
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
 let failed = 0, n = 0;
 function check(name, ok, got) { n += 1; if (ok) console.log("PASS " + name); else { failed += 1; console.log("FAIL " + name + "  got: " + JSON.stringify(got)); } }
 const tick = (ms) => new Promise((r) => setTimeout(r, ms || 0));
 
-/* slow: a file that takes this many turns to arrive; absent: a file the network never answers for. */
-function open(hash, opts) {
-  opts = opts || {};
+function open(hash) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div class="cpl-tab-pane" id="tab-commons" data-tab="commons"><div class="main-container"><div id="commons-root">Loading</div></div></div></body></html>',
     { url: "https://example.org/index.html" + hash, runScripts: "dangerously", pretendToBeVisual: true });
   const w = dom.window, asked = [], booted = [];
@@ -20,10 +18,8 @@ function open(hash, opts) {
   w.CPL_TABS = { loadScript: (src, name, cb) => {
     if (w[name]) return cb();
     asked.push(src);
-    (async () => { await tick((opts.slow || {})[src] || 0);
-      if ((opts.absent || []).indexOf(src) >= 0) return cb();
-      if (src === "commons_subjects.js") w.CPL_COMMONS_SUBJECTS = { boot: (root, view) => { booted.push({ view, marks: !!w.CPL_COMMONS_RULINGS }); root.textContent = "Subjects"; } };
-      else if (src === "commons_canonical_lists.js") w.CPL_CANONICAL_LISTS = { boot: (root, tab) => { booted.push({ lists: tab }); root.textContent = "Lists"; } };
+    (async () => { await tick(0);
+      if (src === "commons_canonical_lists.js") w.CPL_CANONICAL_LISTS = { boot: (root, tab) => { booted.push({ lists: tab }); root.textContent = "Lists"; } };
       else run(src);
       cb(); })();
   } };
@@ -37,13 +33,5 @@ function open(hash, opts) {
   check("(1) ⭐ a plain arrival at #commons draws College Collections and never asks for commons_front.js", plain.booted.length === 1 && "lists" in plain.booted[0] && !plain.asked.includes("commons_front.js"), [plain.booted, plain.asked]);
   const bar = open("#commons/bar/colleges"); await tick(900);
   check("(2) the Collect bar asks for commons_front.js when it opens", bar.asked.includes("commons_front.js"), bar.asked);
-  for (const v of ["held", "statewide"]) {
-    /* The marks' file arrives late, as on a cold load over a slow line. */
-    const cold = open("#commons/subjects/" + v, { slow: { "commons_front.js": 60, "commons_subjects.js": 0 } }); await tick(500);
-    check("(3) ⭐ a cold load of the old Subjects view (" + v + ") draws once, with the ruling marks ready", cold.booted.length === 1 && cold.booted[0].view === v && cold.booted[0].marks, [cold.booted, cold.asked]);
-    check("(4) its files come in order, the job table first (" + v + ")", cold.asked.filter((f) => /jobs|front|subjects/.test(f)).join() === "commons_jobs.js,commons_front.js,commons_subjects.js", cold.asked);
-  }
-  const lost = open("#commons/subjects/held", { absent: ["commons_front.js"] }); await tick(300);
-  check("(5) with commons_front.js missing the Subjects view still draws, without marks", lost.booted.length === 1 && lost.booted[0].marks === false, [lost.booted, lost.asked]);
   console.log((n - failed) + "/" + n + " checks passed"); process.exit(failed ? 1 : 0);
 })();

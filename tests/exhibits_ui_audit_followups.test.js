@@ -100,8 +100,8 @@ function loadExhibits(hash, opts) {
 
 (async function () {
   // ── (1) a job's act takes the Pacific day of the save ──
-  const p = await require("../scripts/build_priority_items.js").loadPage({}), R = p.w.CPL_COMMONS_RULINGS;
-  R.RULED.list = R.apply([{ job: "exhibit", item_key: "MS EXCEL", field: "title_sweep_kept", words: "kept MS EXCEL", date: "2026-12-15" }], [{ course_id: "MS EXCEL", field: "title_sweep_kept", reviewed_at: "2026-12-16T03:16:00Z" }]);
+  const p = await require("../scripts/build_priority_items.js").loadPage({});
+  p.F.RULED.list = p.F.rulingsApply([{ job: "exhibit", item_key: "MS EXCEL", field: "title_sweep_kept", words: "kept MS EXCEL", date: "2026-12-15" }], [{ course_id: "MS EXCEL", field: "title_sweep_kept", reviewed_at: "2026-12-16T03:16:00Z" }]);
   const act = p.F.jobActs({ key: "exhibit" })[0];
   check("(1) ⭐ a ruling saved at 7:16 PM PT on Dec 15 (03:16 UTC Dec 16) reads Dec 15", act && act.date === "2026-12-15" && act.what === "kept MS EXCEL", JSON.stringify(act));
 
