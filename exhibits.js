@@ -1292,7 +1292,7 @@
     state.view = v; state.note = "";
     if (v === "list") { var L = listState(); L.f = filter || ""; L.limit = LIST_LIMIT; }
     render();
-    if (v === "list" || v === "progress") loadCredentials().then(render);
+    if (v === "list") loadCredentials().then(render);
     if (v === "requests") loadRequests().then(render);
     if (v === "cpl-ai") loadCplAi();
     var h = document.querySelector(".exh-h");
@@ -2726,7 +2726,7 @@
     window.CPL_TABS.loadScript("commons_list.js", "CPL_COMMONS_LIST", function () {
       state.listLoading = false;
       if (!window.CPL_COMMONS_LIST) state.listFailed = true;
-      if (state.view === "list" || state.view === "queue") render();
+      if (state.view === "list") render();
     });
   }
   function redrawList() { if (listApi()) LIST_ENGINE.redraw(); else render(); }
@@ -3121,15 +3121,13 @@
       b.addEventListener("click", function () {
         state.view = id; state.note = "";
         render();
-        if (id === "list" || id === "progress" || id === "queue") loadCredentials().then(render);
+        if (id === "list") loadCredentials().then(render);
         if (id === "requests") loadRequests().then(render);
         if (id === "cpl-ai") loadCplAi();
       });
       return b;
     }
     return el("nav", { cls: "exh-views", "aria-label": "Views" }, [
-      v("queue", "Queue", null),
-      v("progress", "Progress", null),
       v("list", "List", state.cs.rows ? listVisible().length : null),
       renamedWord(),
       v("rules", "Rules", state.rq.rows ? requestsWaitingOnYou() : null),
@@ -3750,14 +3748,6 @@
       renderCplAi(wrap);
       return;
     }
-    if (state.view === "progress") {
-      renderProgress(wrap);
-      return;
-    }
-    if (state.view === "queue") {
-      renderQueue(wrap);
-      return;
-    }
     if (state.view === "list") {
       if (state.cs.generated) head.appendChild(el("span", { cls: "exh-muted exh-small", text: "Reference built " + stamp(state.cs.generated) }));
       renderList(wrap);
@@ -3933,7 +3923,7 @@
   var booted = false;
   /* A visit starts on the List (Sam, 2026-10-21: tabs never remember a filter); what was saved stays saved. */
   function newVisit() {
-    state.note = ""; state.view = "list"; state.ls = null; state.qLens = "";
+    state.note = ""; state.view = "list"; state.ls = null;
     if (!state.cm || state.cm.done) state.cm = null;   /* the Commons' figures are read again each visit, as the Commons reads them */
     if (!routeFromHash()) loadCredentials().then(render);
     rereadReview();
@@ -3954,11 +3944,12 @@
   /* #exhibits/<route> opens one place, read once per visit (the Commons row's counts link here, the way
      they linked into the retired CER tab): credentials = the List (the Credentials view retired into it), rules = the rules sent to the routine, list = the List, and
      list/<filter> the List on that filter. The address is not a remembered filter. */
-  var ROUTES = { credentials: "list", rules: "rules", list: "list", progress: "progress", queue: "queue", requests: "requests", "cpl-ai": "cpl-ai" };
+  var ROUTES = { credentials: "list", rules: "rules", list: "list", requests: "requests", "cpl-ai": "cpl-ai" };
   /* Titles waiting and Another look left this tab for the Commons Exhibits list (Commons retirement, item 11). tabs.js
      sends their old addresses there; a word on this tab that opened them goes there too. */
   var MOVED = { held: "#commons/lists/exhibits/titles", conflict: "#commons/lists/exhibits/titles", "another-look": "#commons/lists/exhibits/look",
-    renamed: "#commons/lists/exhibits/renamed", "rename-batch": "#commons/lists/exhibits/rename" };
+    renamed: "#commons/lists/exhibits/renamed", "rename-batch": "#commons/lists/exhibits/rename",
+    queue: "#commons/lists/exhibits", progress: "#commons/lists/exhibits" };
   function goOut(route) {
     if (!MOVED[route]) return false;
     location.hash = MOVED[route];
@@ -3972,8 +3963,7 @@
     state.view = v;
     /* #exhibits/list/<filter> opens the List on one of its filters (a Commons count, norm 1). */
     if (v === "list" && parts[2] && listFilterLabel(parts[2])) listState().f = parts[2];
-    if (v === "queue") { state.qLens = parts[2] || ""; loadCredentials().then(render); }
-    if (v === "list" || v === "progress") loadCredentials().then(render);
+    if (v === "list") loadCredentials().then(render);
     if (v === "requests") loadRequests().then(render);
     if (v === "cpl-ai") { state.cplAiCode = parts[2] ? decodeURIComponent(parts[2]) : null; loadCplAi(); }
     return true;
@@ -3983,8 +3973,7 @@
   if (window.CPL_SESSION && CPL_SESSION.viewAddress) CPL_SESSION.viewAddress("exhibits", function () {
     var v = state.view, f = state.ls && state.ls.f;
     if (v === "list") return "exhibits/list" + (f ? "/" + f : "");
-    if (v === "progress" || v === "rules" || v === "requests") return "exhibits/" + v;
-    if (v === "queue") return "exhibits/queue/" + queueLens();
+    if (v === "rules" || v === "requests") return "exhibits/" + v;
     if (v === "cpl-ai") return window.CPL_EXHIBITS_CPLAI ? window.CPL_EXHIBITS_CPLAI.address() : "exhibits/cpl-ai";
     return "exhibits";
   });
@@ -4023,7 +4012,7 @@
     _loadCredOverlay: loadCredOverlay, _listVisible: listVisible, _listRawCount: listRawCount, _listStamp: listStamp, _nameOptions: nameOptions, _nameMatches: nameMatches,
     loadRules: loadRules, _requestRows: requestRows, _requestState: requestState, _sendRequest: sendRequest,
     _switchRequest: switchRequest, _dryRunLines: dryRunLines, _listCsv: listCsv, _listRows: listRows,
-    _progressSpec: progressSpec, _credCounts: credCounts, loadCommons: loadCommons,
+    _credCounts: credCounts, loadCommons: loadCommons,
     _spacingFaults: spacingFaults, _spacingNormalize: spacingNormalize, _spacingWords: spacingWords,
     _listCplAi: listCplAi, _listCplAiLoad: listCplAiLoad,
     loadRelated: loadRelated, _akaOf: akaOf, _appliedTo: listAppliedTo, _famOf: famOf, _listStatus: listStatus
