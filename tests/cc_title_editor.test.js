@@ -14,6 +14,8 @@ const ROWS = [row("Engine Repair (ASE A1)", "ASE", ["Industry Certification"], {
 const TYPES = { "Engine Repair (ASE A1)": { group: "cert" }, "Engine Repair Specialist (ASE A1)": { group: "cert" }, "Old Engine Title": { group: "cert" }, "Welding 1": { group: "graded" }, "Welding Certificate": { group: "cert" }, "Food Handler": { group: "" }, "Mixed One": { group: "mixed" }, "Mixed Two": { group: "mixed" } };
 const ID = (t) => "_CREDENTIAL_REVIEW::" + t;
 const txt = (e) => (e ? e.textContent : "").replace(/\s+/g, " ").trim(), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/* The database's own reading of an ilike pattern: a backslash takes the next mark as it is, % and * are any text, _ is any one letter. */
+const like = (p) => new RegExp("^" + p.replace(/\\(.)|([*%])|(_)|([.+?^${}()|[\]])/g, (m, own, any, one, mark) => (own ? "\\" + own : any ? ".*" : one ? "." : "\\" + mark)) + "$", "i");
 
 function mount(opts) {
   const o = opts || {}, dom = new JSDOM('<!doctype html><html><head></head><body><div id="commons-root"></div></body></html>', { url: "https://example.org/index.html#commons/lists/exhibits", runScripts: "dangerously" }), w = dom.window, store = { cpl_team_pass: "phrase" };
@@ -25,8 +27,8 @@ function mount(opts) {
   w.fetch = (url, init) => {
     const u = decodeURIComponent(String(url)), f = u.replace(/^https?:\/\/[^/]+/, "").replace(/^\//, "").split("?")[0], how = (init && init.method) || "GET";
     if (/\/kb_curation/.test(u)) {
-      const taken = u.match(/field=eq\.([^&]*)&value=eq\.(.*)$/);
-      if (how === "GET" && taken) return answer(true, live.filter((r) => r.field === taken[1] && r.value === taken[2]).map((r) => ({ course_id: r.course_id })));
+      const taken = u.match(/field=eq\.([^&]*)&value=(i?like|eq)\.(.*)$/);
+      if (how === "GET" && taken) return answer(true, live.filter((r) => r.field === taken[1] && (taken[2] === "eq" ? r.value === taken[3] : like(taken[3]).test(r.value))).map((r) => ({ course_id: r.course_id, value: r.value })));
       if (how === "GET") { const ids = (u.match(/course_id=in\.\((.*?)\)(?:&order|$)/) || [])[1], fields = (u.match(/field=in\.\(([^)]*)\)/) || [])[1]; return answer(true, live.filter((r) => (!ids || ids.includes('"' + r.course_id + '"')) && (!fields || fields.split(",").includes(r.field)) && (ids || fields))); }
       const rows = init.body ? [].concat(JSON.parse(init.body)) : [];
       sent.push({ how, u, rows });
@@ -60,6 +62,12 @@ const plain = (rows) => rows.map((r) => [r.course_id.replace(/::.*/, "::"), r.fi
   check("(C) a new name is one row", pairs(await save(eng, { ruling: "name", name: "Engine Repair Technician (ASE A1)" })).join() === "Engine Repair (ASE A1) | unified_title_override | Engine Repair Technician (ASE A1)");
   check("(C) ⭐ two agencies are the main one and one row for the rest", pairs(await save(food, { ruling: "agency", lines: ["ServSafe", "ANAB", "NRFSP"] })).join(" ; ") === "Food Handler | issuing_agency_override | ServSafe ; Food Handler | issuing_agency_additional_override | ANAB | NRFSP", pairs(await save(food, { ruling: "agency", lines: ["ServSafe", "ANAB", "NRFSP"] })).join(" ; "));
   check("(C) no formal agency is a blank row, as the old tab wrote it", JSON.stringify((await save(food, { ruling: "none" })).rows.map((r) => [r.field, r.value])) === '[["issuing_agency_override",""]]');
+  const two = mount({ live: [{ course_id: ID("Food Handler"), field: "issuing_agency_override", value: "ServSafe" }, { course_id: ID("Food Handler"), field: "issuing_agency_additional_override", value: "ANAB | NRFSP" }] });
+  const both = async () => (await two.J.JOBS.title.pick().find("Food Handler")).items[0], twoSave = async (ans) => pairs(await two.J.rounds.title.check(await both(), ans)).join(" ; ");
+  check("(C) ⭐ no formal agency clears the other agencies too, and Undo can put them back", await twoSave({ ruling: "none", lines: ["ServSafe"] }) === "Food Handler | issuing_agency_override |  | was ServSafe ; Food Handler | issuing_agency_additional_override |  | was ANAB | NRFSP", await twoSave({ ruling: "none" }));
+  check("(C) ⭐ one agency in place of three clears the rest", await twoSave({ ruling: "agency", lines: ["ServSafe"] }) === "Food Handler | issuing_agency_override | ServSafe | was ServSafe ; Food Handler | issuing_agency_additional_override |  | was ANAB | NRFSP", await twoSave({ ruling: "agency", lines: ["ServSafe"] }));
+  two.live[0].value = two.live[1].value = "";
+  check("(C) ⭐ …and the title then opens with no agency at all", (await both()).lines.agency.length === 0 && /no formal agency issues it/.test(two.J.rounds.title.line(await both())), JSON.stringify((await both()).lines));
   check("(C) ⭐ sites save the list and the joined name", pairs(await save(weld, { ruling: "school", lines: ["Local 20", "Local 44"] })).join(" ; ") === 'Welding 1 | training_sites_override | [{"site":"Local 20","college":""},{"site":"Local 44","college":""}] ; Welding 1 | training_agency_override | Local 20; Local 44', pairs(await save(weld, { ruling: "school", lines: ["Local 20", "Local 44"] })).join(" ; "));
   a.live.push({ course_id: ID("Mixed One"), field: "training_sites_override", value: '[{"site":"Local 20","college":"Cerritos College"}]', reviewed_at: "2026-12-26T00:00:00Z" });
   check("(C) ⭐ a college saved with a site stays with it", /^Mixed One \| training_sites_override \| \[\{"site":"Local 20","college":"Cerritos College"\},\{"site":"Local 44","college":""\}\]/.test(pairs(await save(await item("Mixed One"), { ruling: "school", lines: ["Local 20", "Local 44"] }))[0]), pairs(await save(await item("Mixed One"), { ruling: "school", lines: ["Local 20", "Local 44"] }))[0]);
@@ -69,10 +77,16 @@ const plain = (rows) => rows.map((r) => [r.course_id.replace(/::.*/, "::"), r.fi
   check("(D) ⭐ a title with no CPL type on file waits", /has no CPL type on file yet/.test((await save(food, { ruling: "name", name: "Welding Certificate" })).stop || ""));
   a.live.push({ course_id: ID("Old Engine Title"), field: "unified_title_override", value: "Engine Repair Specialist (ASE A1)", reviewed_at: "2026-12-26T00:00:00Z" });
   check("(D) ⭐ a join lands where the other title is saved to go", pairs(await save(eng, { ruling: "name", name: "Old Engine Title" })).every((p) => / \| Engine Repair Specialist \(ASE A1\)$/.test(p)));
+  const chained = { ruling: "name", name: "Old Engine Title" }, went = K.after(eng, chained, {}, "", await save(eng, chained));
+  check("(D) ⭐ the words after a join name the title it lands on, and the one that was typed", /^Saved: Engine Repair \(ASE A1\) joins Engine Repair Specialist \(ASE A1\), which Old Engine Title is saved to become\. The daily/.test(went), went);
   a.live[a.live.length - 1].value = "Engine Repair (ASE A1)";
   check("(D) ⭐ two titles never join each other in a circle", /already saved to become Engine Repair \(ASE A1\)/.test((await save(eng, { ruling: "name", name: "Old Engine Title" })).stop || ""));
   a.live.push({ course_id: ID("Welding 1"), field: "unified_title_override", value: "Welding Basics", reviewed_at: "2026-12-26T00:00:00Z" });
   check("(D) ⭐ a name saved for another title already is not given twice, and the words say how to join them", /Welding 1 is already saved to take that name\. To join the two, type Welding 1\./.test((await save(await item("Welding Certificate"), { ruling: "name", name: "Welding Basics" })).stop || ""));
+  check("(D) ⭐ …in any capitals, as a title is", /Welding 1 is already saved to take that name/.test((await save(await item("Welding Certificate"), { ruling: "name", name: "WELDING basics" })).stop || ""));
+  check("(D) ⭐ a mark that a search reads as any text stops nothing", !(await save(await item("Welding Certificate"), { ruling: "name", name: "Welding *" })).stop && !(await save(await item("Welding Certificate"), { ruling: "name", name: "Welding _asics" })).stop);
+  a.live.push({ course_id: ID("Mixed One"), field: "unified_title_override", value: "Weld\\Cut 100%", reviewed_at: "2026-12-26T00:00:00Z" });
+  check("(D) a taken name with such a mark in it is still found", /Mixed One is already saved to take that name/.test((await save(await item("Welding Certificate"), { ruling: "name", name: "weld\\cut 100%" })).stop || ""));
   check("(D) the title that holds that name may still save it again", !(await save(await item("Welding 1"), { ruling: "name", name: "Welding Basics" })).stop);
   a.live.push({ course_id: ID("Food Handler"), field: "issuing_agency_override", value: "ServSafe", reviewed_at: "2026-12-26T00:00:00Z" });
   check("(E) ⭐ a save that landed meanwhile stands", /someone saved an issuing agency/.test((await save(food, { ruling: "agency", lines: ["ANAB"] })).stop || ""));
@@ -102,6 +116,10 @@ const plain = (rows) => rows.map((r) => [r.course_id.replace(/::.*/, "::"), r.fi
   const d = mount(); await d.go("exhibits/job/title/Engine Repair (ASE A1)"); await d.until(() => d.$("#ccol-round-name"));
   const nm = d.$("#ccol-round-name"); nm.value = "Old Engine Title"; nm.dispatchEvent(new d.w.Event("input", { bubbles: true }));
   check("(F) ⭐ a name that is a title already shows that title, and the button says join, before any press", /Old Engine Title is a title already\. Saving joins this one to it\./.test(txt(d.$(".ccol-round-reach"))) && Array.from(d.w.document.querySelectorAll("#ccol-round button")).some((x) => /^Save: join it to Old Engine Title/.test(txt(x))) && !d.sent.length, txt(d.$(".ccol-round-reach")));
+  d.live.push({ course_id: ID("Welding 1"), field: "unified_title_override", value: "Engine Basics", reviewed_at: "2026-12-26T00:00:00Z" });
+  const name2 = d.$("#ccol-round-name"); name2.value = "Engine Basics"; name2.dispatchEvent(new d.w.Event("input", { bubbles: true }));
+  Array.from(d.w.document.querySelectorAll("#ccol-round button")).filter((x) => /^Save/.test(txt(x)))[0].click();
+  check("(F) ⭐ a stop that another name gets past keeps the title and what was typed", await d.until(() => /To join the two, type Welding 1\./.test(d.round())) && /Engine Repair \(ASE A1\)/.test(d.round()) && (d.$("#ccol-round-name") || {}).value === "Engine Basics" && !d.sent.length, d.round().slice(0, 300) + " | " + (d.$("#ccol-round-name") || {}).value);
   check("(F) the known titles are offered as the name is typed", d.$("#ccol-round-known").querySelectorAll("option").length === ROWS.length);
   const e = mount(); await e.go("exhibits"); await e.until(() => e.$("#ccol-title-round"));
   check("(F) ⭐ a title's row leads to it", /^#commons\/lists\/exhibits\/job\/title\/.+/.test((e.$("#ccol-title-round") || { getAttribute: () => "" }).getAttribute("href")) && !e.w.CPL_TABS.loads.includes("credential_reference_data.js"));

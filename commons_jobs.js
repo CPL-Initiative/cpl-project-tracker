@@ -899,24 +899,34 @@
     if (!a || !b) return "Not saved: " + (a ? end : item.key) + " has no CPL type on file yet, and a join waits until both titles have one.";
     return a === b && a !== "mixed" ? "" : "Not saved: " + item.key + " is " + GROUP[a] + ", and " + end + " is " + GROUP[b] + ". A ruling keeps graded and cert-based titles apart.";
   }
+  /* The keys saved to take this name, whatever its capitals. The pattern's own marks are escaped, and each answer is compared again here,
+     because a star in it reads as any text. */
+  function namedAs(name) {
+    return curationRows("select=course_id,value&field=eq." + EX.name + "&value=ilike." + encodeURIComponent(name.replace(/[\\%_]/g, "\\$&"))).then(function (rows) {
+      return rows.filter(function (x) { return String(x.value).toLowerCase() === name.toLowerCase(); }).map(function (x) { return x.course_id; });
+    });
+  }
+  /* `stay`: another name gets past this stop, so the title stays in hand. `to`: the title a join lands on, for the receipt. */
   function titleCheck(item, ans) {
     var id = CRED + item.key, into = ans.ruling === "name" && titleInto(item, ans.name);
     var mine = ans.ruling === "name" ? [EX.name, EX.join] : ans.ruling === "school" ? [EX.sites, EX.school] : [EX.agency, EX.more];
-    return Promise.all([standing([id], EX_ALL), into ? chainOf(into.ut) : null, into ? getFile(TYPES_FILE) : null, ans.ruling === "name" && !into ? curationRows("select=course_id&field=eq." + EX.name + "&value=eq." + encodeURIComponent(ans.name)) : []]).then(function (got) {
-      var now = got[0][id] || {}, end = into ? got[1][got[1].length - 1] : ans.name, L = ans.lines || [], rest = L.slice(1).join(" | "), stop = into ? joinStop(item, got[1], got[2].canonicals || {}) : "";
+    return Promise.all([standing([id], EX_ALL), into ? chainOf(into.ut) : null, into ? getFile(TYPES_FILE) : null, ans.ruling === "name" && !into ? namedAs(ans.name) : []]).then(function (got) {
+      var now = got[0][id] || {}, end = into ? got[1][got[1].length - 1] : ans.name, L = ans.ruling === "none" ? [] : ans.lines || [], rest = L.slice(1).join(" | "), stop = into ? joinStop(item, got[1], got[2].canonicals || {}) : "";
       if (mine.some(function (f) { return (now[f] == null ? null : now[f]) !== (item.was[f] == null ? null : item.was[f]); })) return { stop: "Not saved: someone saved " + (ans.ruling === "name" ? "a name" : ans.ruling === "school" ? "where it is taught" : "an issuing agency") + " for this title after this page opened. That save stands. Find it again to see it." };
-      if (stop) return { stop: stop };
-      var first = got[3].map(function (x) { return x.course_id; }).filter(function (x) { return x !== id && x.indexOf(CRED) === 0; })[0];
-      if (first) return { stop: "Not saved: " + first.slice(CRED.length) + " is already saved to take that name. To join the two, type " + first.slice(CRED.length) + "." };
+      if (stop) return { stop: stop, stay: true };
+      var first = got[3].filter(function (x) { return x !== id && x.indexOf(CRED) === 0; })[0];
+      if (first) return { stop: "Not saved: " + first.slice(CRED.length) + " is already saved to take that name. To join the two, type " + first.slice(CRED.length) + ".", stay: true };
       var kept = L.map(function (n) { return { site: n, college: (item.sites.filter(function (x) { return x.site === n; })[0] || {}).college || "" }; });
-      var rows = ans.ruling === "name" ? [[EX.name, end]].concat(into ? [[EX.join, end]] : []) : ans.ruling === "none" ? [[EX.agency, ""]]
-        : ans.ruling === "agency" ? [[EX.agency, L[0]]].concat(rest !== (now[EX.more] || "") ? [[EX.more, rest]] : []) : [[EX.sites, JSON.stringify(kept)], [EX.school, L.join("; ")]];
-      return { how: "put", rows: rows.map(function (p) { var w = { course_id: id, field: p[0], value: p[1], stamp: true }; return now[p[0]] != null ? Object.assign({ was: now[p[0]] }, w) : w; }) };
+      /* The first agency and the others are two rows of one answer, so a title with no formal agency clears both. */
+      var rows = ans.ruling === "name" ? [[EX.name, end]].concat(into ? [[EX.join, end]] : []) : ans.ruling === "school" ? [[EX.sites, JSON.stringify(kept)], [EX.school, L.join("; ")]]
+        : [[EX.agency, L[0] || ""]].concat(rest !== (now[EX.more] || "") ? [[EX.more, rest]] : []);
+      return { how: "put", to: end, rows: rows.map(function (p) { var w = { course_id: id, field: p[0], value: p[1], stamp: true }; return now[p[0]] != null ? Object.assign({ was: now[p[0]] }, w) : w; }) };
     });
   }
-  function titleAfter(x, ans) {
-    return "Saved: " + x.key + (ans.ruling === "name" ? titleInto(x, ans.name) ? " joins " + titleInto(x, ans.name).ut + ". The daily update pairs them, and a reviewed update merges their records." : " is named " + ans.name + "." : ans.ruling === "none" ? " has no formal issuing agency." : ans.ruling === "agency" ? " is issued by " + listed(ans.lines) + "." : " is taught at " + listed(ans.lines) + ".")
-      + (ans.ruling === "name" && titleInto(x, ans.name) ? "" : " The daily update carries it.");
+  function titleAfter(x, ans, res, me, got) {
+    var into = ans.ruling === "name" && titleInto(x, ans.name);
+    return "Saved: " + x.key + (ans.ruling === "name" ? into ? " joins " + got.to + (got.to === into.ut ? "" : ", which " + into.ut + " is saved to become") + ". The daily update pairs them, and a reviewed update merges their records." : " is named " + ans.name + "." : ans.ruling === "none" ? " has no formal issuing agency." : ans.ruling === "agency" ? " is issued by " + listed(ans.lines) + "." : " is taught at " + listed(ans.lines) + ".")
+      + (into ? "" : " The daily update carries it.");
   }
   ROUNDS.title = { reach: titleReach, names: "titles", said: titleSaid, lacks: titleLacks, line: titleLine, facts: titleFacts, check: titleCheck, after: titleAfter, noun: "exhibit title", hold: "_CCR_LIST::title::", answers: [["name", "Correct its name"]],
     lines: { agency: { label: "Its issuing agency", more: "Another issuing agency (optional)", known: "agency" }, school: { label: "Where it is taught", more: "Another training site (optional)", known: "school" } },

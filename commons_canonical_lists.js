@@ -3333,6 +3333,8 @@
         var one = {}; one[it.key] = true;
         function rest(rows) { return st.K.rest ? st.K.rest(x, sub ? { full: one } : got, rows) : { item: null, gone: [it.key] }; }
         if (got.D && own) st.D = got.D;
+        /* A stop that another answer gets past keeps the item in hand, with what was typed (COBIx on #5529). */
+        if (got.stay) { st.msg = got.stop; return; }
         if (got.ruled || got.stop) {
           var L = rest([]);
           roundRows(st, L.gone, false);
@@ -3351,7 +3353,7 @@
           }), L = rest(sub ? [] : landed);
           roundLive(st, landed.map(function (w) { return { course_id: w.course_id, value: (got.rows.filter(function (y) { return y.course_id === w.course_id && y.field === w.field; })[0] || {}).value }; }));
           res.kept = (res.kept || 0) + (got.kept || 0);
-          roundOn(st, "save", K.after(it, ans, res, roundName(st)), { x: x, note: freed ? x.held : "", off: roundRows(st, L.gone, false), again: again,
+          roundOn(st, "save", K.after(it, ans, res, roundName(st), got), { x: x, note: freed ? x.held : "", off: roundRows(st, L.gone, false), again: again,
             take: landed.filter(function (w) { return !again.some(function (g) { return g.course_id === w.course_id && g.field === w.field; }); }) }, L.item, !!sub || res.refused > 0 || !!L.stay);
           if (adds && freed) return saver().put(clear);
         });
