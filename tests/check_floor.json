@@ -25,6 +25,7 @@
     "card_updates.test.js": 23,
     "cc_code_courses.test.js": 22,
     "cc_codes_name_elsewhere.test.js": 18,
+    "cc_course_editor.test.js": 22,
     "cc_local_subject_codes.test.js": 44,
     "cc_subject_handbook.test.js": 31,
     "cc_numbers_open_what_they_count.test.js": 15,
