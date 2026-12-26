@@ -436,12 +436,10 @@ window.COBI_ADMIN_SURFACE = {
         "coci_lookup.js",
         "coci_lookup_data.js",
         "commons.js",
-        "commons_curation_eta.js",
         "commons_data.js",
         "commons_gather.js",
         "commons_list.js",
         "commons_page.js",
-        "commons_subjects.js",
         "unified_courses_details.js"
       ],
       "reads": [
@@ -451,9 +449,7 @@ window.COBI_ADMIN_SURFACE = {
       "writes": [
         "kb_curation"
       ],
-      "rpcs": [
-        "queue_todo_done_add"
-      ],
+      "rpcs": [],
       "measured": true
     },
     "cip-crosswalk": {
@@ -495,22 +491,16 @@ window.COBI_ADMIN_SURFACE = {
         "commons.js",
         "commons_addresses.js",
         "commons_back.js",
-        "commons_curation_eta.js",
         "commons_data.js",
         "commons_look.js",
-        "commons_progress.js",
-        "commons_subjects.js"
+        "commons_progress.js"
       ],
       "reads": [
         "course_outcomes",
         "queue_todo_done"
       ],
-      "writes": [
-        "kb_curation"
-      ],
-      "rpcs": [
-        "queue_todo_done_add"
-      ],
+      "writes": [],
+      "rpcs": [],
       "measured": true
     },
     "exhibits": {
