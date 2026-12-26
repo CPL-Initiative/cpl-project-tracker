@@ -33,7 +33,7 @@ const HTMLS = ["CPL_Dashboard.html", "index.html"];
 const SWEPT = HTMLS.concat([
   "budget_ledger.js", "cip_crosswalk.js", "college_identity.js", "cpl_chat.js",
   "cpl_memory.js",
-  "credential_reference.js", "first_light.js", "gr_priorities.js",
+  "first_light.js", "gr_priorities.js",
   "map_cleanup_views.js", "nc_learning_partners.js", "our_process.js",
   "raci.js", "team_phrases.js", "tmc_builder.js",
 ]);
@@ -108,9 +108,6 @@ check("the token's rationale names Sam and the date, so the next session can fin
 {
   const layout = [
     // .cs-variants (42ch) was the HTML's sample until the Subjects table retired (2026-11-04); a credential title cell takes its place.
-    ["CPL_Dashboard.html", /\.cr-title-cell\s*\{[^}]*max-width:\s*32ch/, ".cr-title-cell (a table cell) stays 32ch"],
-    ["credential_reference.js", /\.cr-wl-raw\{max-width:42ch;\}/, ".cr-wl-raw (a raw-value column) stays 42ch"],
-    ["credential_reference.js", /max-width:\s*9ch/, "the 9ch badge cap survives"],
     ["our_process.js", /\.op-hero \.op-lead \{ max-width:44ch; \}/, ".op-hero .op-lead (a short hero lede, by design) stays 44ch"],
   ];
   for (const [f, re, name] of layout) check(name, re.test(src[f]));

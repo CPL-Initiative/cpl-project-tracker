@@ -271,9 +271,10 @@ it touches writes, sign-in, workflows or pages.yml, which makes it high-risk and
     [#3358](https://github.com/CPL-Initiative/cpl-project-tracker/issues/3358#issuecomment-8092186008)**).** 12a, the exhibit title editor:
     a round of its own, `#commons/lists/exhibits/job/title/<title>`, on the rows the old tab saved. 12b: four filters (no issuing
     agency, statewide, course-like, placed below 60), each title's issuer, colleges and MAP titles, and Find over them; `#exhibits/list`
-    lands there. The titles MAP stopped listing get no round: Sam kept all 374 (`r-left-map-keep-all-374-sam-2026-12-15`). 12c: `credential_reference.js` and `exhibit_progress.js`
-    go; Procedures is read-only and lands on the Exhibits tab's *Rules*; `tests/_cer_views.js` and its about 30 tests are rewritten or
-    deleted with it; the eager tag and the `fold_issuer_single_source_test` order assertion. 12d: the Exhibits tab keeps *Rules*,
+    lands there. The titles MAP stopped listing get no round: Sam kept all 374 (`r-left-map-keep-all-374-sam-2026-12-15`). 12c, **done:** the old tab's two
+    scripts and their 31 tests are gone, and its nine addresses land on the Exhibits list and its filters, the Credentials list, or the
+    Exhibits tab's *Rules* for Procedures. Four files only it read left the site (`kb/cos_matches.json`, the two preseeds, the AI
+    suggestions); their builders stay. 12d: the Exhibits tab keeps *Rules*,
     *Requests* and *CPL-AI*. The fields no person ever saved are left out, and each pull request names them for Sam, who decides.
 13. **Done with College Collections step 8 (S879).** The old front page went, and the Subjects embed with it. `CPL_COMMONS_RULINGS`
     went with item 14.

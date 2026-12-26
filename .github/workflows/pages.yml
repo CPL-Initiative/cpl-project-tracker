@@ -227,10 +227,6 @@ jobs:
             "_site/kb/exhibit_audit/latest.json"
             "_site/kb/unified_titles.json"
             "_site/kb/credentials.json"
-            "_site/kb/cos_matches.json"
-            "_site/kb/unclassified_preseed.json"
-            "_site/kb/unclassified_suggestions.json"
-            "_site/kb/issuer_preseed.json"
             # The Common CR Reference worklist. The Common CRs list is useless without it —
             # a prune that drops it renders an empty queue rather than an error,
             # which reads as "nothing left to curate".

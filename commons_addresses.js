@@ -28,8 +28,11 @@
     return "#commons/lists/" + (at.length ? "local_codes/at/" + at.join("/") : list || "subjects");
   }
   /* The old Exhibits list's filters, each under its name in College Collections. A word with no filter there opens the whole list. */
-  var EXHIBIT_FILTERS = { bare: "nocredit", unreviewed: "open", flagged: "flagged", low: "low", statewide: "statewide", spacing: "spacing" };
+  var EXHIBIT_FILTERS = { bare: "nocredit", unreviewed: "open", flagged: "flagged", low: "low", statewide: "statewide", spacing: "spacing", noissuer: "noagency", noagency: "noagency" };
   function exhibits(p) { return "#commons/lists/exhibits" + (EXHIBIT_FILTERS[p[0]] ? "/" + EXHIBIT_FILTERS[p[0]] : ""); }
+  /* The old Common Exhibit Reference tab, view by view. Its rules of the nightly read are the Exhibits tab's Rules. */
+  var REFERENCE = { held: "exhibits/titles", unc: "exhibits/titles", noiss: "exhibits/noagency", merge: "exhibits/rename", industry: "credentials" };
+  function reference(p) { return p[0] === "procs" ? "#exhibits/rules" : "#commons/lists/" + (REFERENCE[p[0]] || "exhibits"); }
   var OLD = [
     ["commons/data", function (p) { return "#collect" + (p.length ? "/" + p.join("/") : ""); }],
     ["commons/card", function (p) { return "#commons/lists" + (CARDS[p[0]] ? "/" + CARDS[p[0]] : ""); }],
@@ -51,6 +54,7 @@
     ["exhibits/renamed", "#commons/lists/exhibits/renamed"],
     ["exhibits/rename-batch", "#commons/lists/exhibits/rename"],
     ["exhibits/list/nosubj", "#commons/lists/exhibits/job/nosubj"],
+    ["credential-reference", reference],
     ["exhibits/list", exhibits],
     ["exhibits/credentials", exhibits]
   ];

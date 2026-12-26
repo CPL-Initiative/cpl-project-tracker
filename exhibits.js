@@ -1182,8 +1182,6 @@
   var DECIDER = "a ruling";                /* never a person's name, the same words for every viewer */
   var MACHINE_SLACK = 1.5;                     /* commons.js: a machine stamp older than 1.5 cadences reads stale */
   var SESSION_STALE_HOURS = 7 * 24;            /* commons.js: a run log a week old reads stale */
-  /* The Commons' procedures count opens the CER's list; here, the Rules view lists every procedure. */
-  var COMMONS_EQUIV = { "#credential-reference/procs": "#exhibits/rules" };
   var ROUTE_WORDS = { credentials: "the List view", rules: "the Rules view", list: "the List view", progress: "the Progress view", queue: "the Queue view", requests: "the Requests view",
     "cpl-ai": "the CPL-AI recommendations view" };
 
@@ -1272,7 +1270,7 @@
 
   /* Where a Commons count opens: the List on one of its filters, an Exhibits view, or the address the Commons gives. */
   function cmTarget(href) {
-    var h = COMMONS_EQUIV[href] || href || "";
+    var h = href || "";
     var m = /^#exhibits\/([a-z-]+)(?:\/([a-z-]+))?$/.exec(h);
     if (m && m[1] === "list" && m[2] && listFilterLabel(m[2])) return { route: "list", filter: m[2] };
     if (m && MOVED[m[1]]) return { href: MOVED[m[1]] };
@@ -1309,7 +1307,7 @@
     }
     if (t && t.href && !t.route) {
       var a = el("a", { href: t.href, cls: "exh-tcount", text: fmt(n), "aria-label": about + ". Opens "
-        + (/^#credential-reference/.test(t.href) ? "the Common Exhibit Reference tab" : /^https:\/\//.test(t.href) ? "a new tab" : "its list") });
+        + (/^https:\/\//.test(t.href) ? "a new tab" : "its list") });
       if (/^https:\/\//.test(t.href)) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener"); }
       return a;
     }
@@ -1579,7 +1577,7 @@
     });
     var also = (r.issuers || []).filter(function (x) { return x !== d.issuer.trim() && x !== (r.issuer || ""); });
     if (also.length) out.push(el("p", { cls: "exh-muted exh-small", text: "Also issued by " + also.join(", ")
-      + ". The Common Exhibit Reference edits a credential's other issuers." }));
+      + ". The title's editor in the Commons holds its other issuers." }));
     var fs = el("fieldset", { cls: "exh-sites" }, [el("legend", { cls: "exh-cl", text: "Training sites" })]);
     var colleges = credArt(r);
     if (!d.sites.length) fs.appendChild(el("p", { cls: "exh-muted exh-small", text: "None named" }));

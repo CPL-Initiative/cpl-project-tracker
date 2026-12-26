@@ -66,7 +66,7 @@ function stashed(local) { return (json(local.cpl_sb_return_tab) || {}).tab; }
 
   // ── (C) every Commons tab registers its view ─────────────────────────────
   const TABS = [["exhibits.js", '"exhibits"'], ["program_requirements.js", '"program-requirements"'],
-    ["credential_reference.js", '"credential-reference"'], ["coci_lookup.js", "TAB"], ["commons.js", '"commons"']];
+    ["coci_lookup.js", "TAB"], ["commons.js", '"commons"']];
   TABS.forEach(function (t) {
     const s = fs.readFileSync(t[0], "utf8");
     const i = s.indexOf("CPL_SESSION.viewAddress(" + t[1]);

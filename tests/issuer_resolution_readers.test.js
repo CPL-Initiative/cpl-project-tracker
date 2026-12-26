@@ -1,8 +1,8 @@
-// The three browser readers of a fold's issuer resolution (#3116 redesign): exhibits.js (the editor), map_export.js (the
-// MAP export) and credential_reference.js (the Catalog) resolve a title's issuer rows through issuer_resolution.js.
+// The two browser readers of a fold's issuer resolution (#3116 redesign): exhibits.js (the editor) and map_export.js (the
+// MAP export) resolve a title's issuer rows through issuer_resolution.js.
 // Guarded: the editor shows the fold's winner with one plain line, "Set by the fold on <date>", and the person's
 // older row as superseded; saving there writes a normal person row with its own stamp, which wins at once; a row saved
-// one second after decided_at wins on load; the export and the Catalog take the resolved issuer, a dropped issuer
+// one second after decided_at wins on load; the export takes the resolved issuer, a dropped issuer
 // struck. The fixtures are the side panel test's (tests/exhibits_side_panel.test.js).
 // Run from repo root: `node tests/issuer_resolution_readers.test.js` (or `npm test`).
 const fs = require("fs");
@@ -181,44 +181,6 @@ const ROWS = [
     const m = ov.map["Emergency Medical Technician"];
     check("map_export: the export's issuer is the fold's winner", ov.ok && m.issuer === "NREMT", JSON.stringify(m));
     check("map_export: the dropped issuer is struck from the additional issuers", m.issuer2 === "AHA", JSON.stringify(m));
-  }
-
-  // ── credential_reference.js: the Catalog's overlay and its plain lines ──
-  {
-    const dom = new JSDOM('<!doctype html><html><body><div id="tab-credential-reference"><div id="cr-toolbar"></div><div id="cr-summary"></div><div id="cr-table-wrap"></div></div></body></html>',
-      { url: "https://example.org/", runScripts: "dangerously" });
-    const w = dom.window;
-    w.CPL_CREDENTIAL_REFERENCE = { _generated_at: "test", top_categories: {}, unified_titles: [] };
-    w.fetch = () => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve([]) });
-    [fs.readFileSync("issuer_resolution.js", "utf8"), fs.readFileSync("credential_reference.js", "utf8")].forEach(function (code) {
-      const e = w.document.createElement("script"); e.textContent = code; w.document.body.appendChild(e);
-    });
-    const F = w.CPL_CER_ISSUER_FOLD;
-    const m = { "Emergency Medical Technician": { issuer_override: "State EMS Authority", issuer_overridden_at: "2026-07-09T00:07:08Z",
-      issuer_overridden_by: "map@rccd.edu", issuer_resolution: RES } };
-    F.resolve(m);
-    const r = m["Emergency Medical Technician"];
-    check("credential_reference: the override reads the fold's winner", r.issuer_override === "NREMT", JSON.stringify(r));
-    check("credential_reference: the plain lines", JSON.stringify(F.lines(r.issuer_fold))
-      === JSON.stringify(["Set by the fold on 2026-11-11", "Superseded: State EMS Authority, saved 2026-07-09"]), JSON.stringify(F.lines(r.issuer_fold)));
-    const m2 = { "Emergency Medical Technician": { issuer_override: "Riverside County EMS", issuer_overridden_at: "2026-11-11T16:00:01Z", issuer_resolution: RES } };
-    F.resolve(m2);
-    check("credential_reference: a row saved one second after decided_at wins, no fold line",
-      m2["Emergency Medical Technician"].issuer_override === "Riverside County EMS" && F.lines(m2["Emergency Medical Technician"].issuer_fold).length === 0);
-    // A person's clear after the fold (#3116 round 3): an empty row stamped after decided_at is their decision; the
-    // fold's winner and its kept additional issuers do not come back.
-    const m3 = { "Emergency Medical Technician": { issuer_override: "", issuer_overridden_at: "2026-11-11T16:00:01Z",
-      issuer2_override: "", issuer2_overridden_at: "2026-11-11T16:00:01Z",
-      issuer_resolution: JSON.stringify(Object.assign(JSON.parse(RES), { kept_additional: ["K Org"] })) } };
-    F.resolve(m3);
-    const r3 = m3["Emergency Medical Technician"];
-    check("credential_reference: a person's clear after the fold stands (no winner, no kept additional)",
-      !r3.issuer_override && !r3.issuer2_override && !r3.issuer_fold.setByFold, JSON.stringify(r3));
-    const src2 = fs.readFileSync("credential_reference.js", "utf8");
-    const grid = src2.slice(src2.indexOf("function saveGridRowCore"), src2.indexOf("var trainerVal", src2.indexOf("function saveGridRowCore")));
-    check("credential_reference: clearing the additional issuers on a folded title saves a stamped empty row, not a DELETE",
-      /extraJoined \|\| ov\.issuer_resolution\s*\?\s*saveOverride\(ut, FIELD_ISSUER2_OVERRIDE, extraJoined\)/.test(grid), grid.slice(-400));
-    check("credential_reference: a save writes its own stamp", /reviewed_at: new Date\(\)\.toISOString\(\)/.test(src2.slice(src2.indexOf("function saveOverride"), src2.indexOf("function clearOverride"))));
   }
 
   let failed = 0;

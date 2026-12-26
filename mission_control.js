@@ -76,7 +76,7 @@
   function ensureFresh() {
     // Re-read: refresh tokens rotate, so a cached session can hold a CONSUMED
     // one after a sibling module (or the cpl_session.js keeper) renewed. See
-    // credential_reference.js — same line, same reason.
+    // raci.js — same line, same reason.
     var s = getSession() || state.sess;
     if (!s) return Promise.resolve(null);
     state.sess = s;

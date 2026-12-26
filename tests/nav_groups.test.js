@@ -184,6 +184,17 @@ function makeWin() {
     ids.length === 2 && ids[0] !== ids[1]);
 })();
 
+// The shipped groups name only what the page has: a tab's button, or an outside link's key. A retired tab left in a
+// group (the Common Exhibit Reference, 2026-12-26) draws nothing, so nobody would see it.
+(function () {
+  const page = fs.readFileSync("index.html", "utf8");
+  const have = Array.from(page.matchAll(/data-(?:tab|nav-link)="([^"]+)"/g)).map(function (m) { return m[1]; });
+  const listed = Array.from(src.matchAll(/tabs: \[([^\]]*)\]/g)).map(function (m) { return Array.from(m[1].matchAll(/'([^']+)'/g)).map(function (t) { return t[1]; }); })
+    .reduce(function (a, b) { return a.concat(b); }, []);
+  const gone = listed.filter(function (t) { return have.indexOf(t) < 0; });
+  check("every tab a shipped group names is on the page" + (gone.length ? ": " + gone.join(", ") + " is not" : ""), listed.length > 30 && !gone.length);
+})();
+
 let failed = 0;
 results.forEach(function (r) {
   console.log((r[1] ? "PASS " : "FAIL ") + r[0]);

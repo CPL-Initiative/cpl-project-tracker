@@ -14,7 +14,7 @@
  *     renderer's data-field attribute, so this file just reads it back.
  *
  * Auth: shared magic-link session via sessionStorage `cpl_sb` (the same session
- * unified_courses.js / credential_reference.js use). After sign-in, editable
+ * raci.js uses). After sign-in, editable
  * fields light up; click -> input/modal -> save. Saves optimistically paint the
  * field and roll back on error.
  *

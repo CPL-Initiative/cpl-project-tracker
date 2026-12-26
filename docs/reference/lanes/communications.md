@@ -34,7 +34,7 @@ it stood before the sweep, in [`roadmap_archive_12`](../../roadmap_archive_12.md
   address as empty text, so count with `count(nullif(col, ''))`.
 - ✅ **One writer module, `cpl_writer.js`,** holds the naming rule, the voice, the word lists, the audiences, the model and the one drafting
   call. Nine surfaces draft through it: this tab, `activity_summaries.js`, `report_generator.js`, `college_report_generator.js`,
-  `annual_report.js`, `raci.js`, `credential_reference.js`, `quickstart.js` and the KB portal. `quickstart.js` keeps its own smaller
+  `annual_report.js`, `raci.js`, `quickstart.js` and the KB portal. `quickstart.js` keeps its own smaller
   model, by design.
 - **The May 2026 support-letter curator** stays folded under *Earlier* at the foot of the tab and loads only when opened.
 

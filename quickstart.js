@@ -40,8 +40,11 @@
     {hash: 'budget',               label: 'Budget',                   desc: 'CPL budget and expenditure plan'},
     {hash: 'vision-2030',          label: 'Vision 2030',              desc: 'Alignment cards showing CPL contribution to Vision 2030'},
     {hash: 'coci-lookup',          label: 'Courses and Programs',     desc: 'Every local course and the Common Course Reference identity it sits under (CCN-ID / C-ID / M-ID), with its common subject; colleges\' programs too'},
-    {hash: 'commons',              label: 'CPL Commons',                    desc: 'Curate the 4-letter subject code per MQ discipline on the Subjects list'},
-    {hash: 'credential-reference', label: 'Common Exhibit Reference',     desc: 'Curate exhibit/credential identities — unified credential names, issuing agencies'},
+    {hash: 'commons',              label: 'CPL Commons',                    desc: 'College Collections: every common list COBI keeps (programs, subjects, courses, exhibits, credit recommendations, credentials, skills), what waits on each, and AI Assist'},
+    // A list in the Commons has an address of its own, and takes its words or its filter there (addressOf).
+    {hash: 'commons/lists/subjects',    label: 'Common Subjects',  meta: 'List in the Commons', desc: 'The common subjects, their codes and disciplines, and the local subject codes under each'},
+    {hash: 'commons/lists/exhibits',    label: 'Common Exhibits',  meta: 'List in the Commons', desc: 'The common exhibit titles, each with its issuing agency and the MAP titles under it, and the ones that wait for a title or an issuer. It took the place of the Common Exhibit Reference tab'},
+    {hash: 'commons/lists/credentials', label: 'Credentials',      meta: 'List in the Commons', desc: 'Industry certifications and other credentials, who issues them, and which are in MAP'},
     {hash: 'exhibit-adoption',     label: 'Exhibit Adoption',     desc: 'Statewide CPL exhibit adoption & credit recommendations by unified credential identity'},
     {hash: 'pipeline',             label: 'Pipeline',                 desc: 'Data pipeline reference / methodology'},
     {hash: 'letters',              label: 'Letters, Memos & Reports', desc: 'Every communication the Initiative sends: email, CO memo, MAP Team note, report, flyer; recipients by MAP roster role, figures from the daily feeds, Claude drafts on request (team phrase)'},
@@ -78,28 +81,19 @@
       // actions bar in Session 97 — search + scroll_to are the levers now.)
       search: '<free-form search string, e.g. "AI", "Veterans", "Activity 3">',
     },
-    'credential-reference': {
-      audit_tag: [
-        'low_confidence_title', 'very_low_confidence_title',
-        'low_confidence_issuer', 'very_low_confidence_issuer',
-        'low_confidence_trainer', 'very_low_confidence_trainer',
-        'agency_name_collision_signal', 'suspect_course_as_exhibit',
-        'blank_unified_title', 'unclassified_in_map', 'stale_kb_entry',
-      ],
-      confidence_band: ['0.95-1.00', '0.80-0.94', '0.60-0.79', '0.40-0.59', '<0.40'],
-      issuer: '<free-form issuer name, exact match in the dataset>',
-      quality_flag_only: [true],
-      search: '<free-form search string>',
-    },
     'coci-lookup': {
       // The Courses List's job filters (coci_lookup.js JOB_FILTERS); the route opens #coci-lookup/list/<job>.
       job: ['doubt', 'stray', 'nodesc', 'units', 'seedless', 'title', 'outlier', 'words', 'generic', 'span', 'collision'],
       // Handed over as sessionStorage.cpl_coci_focus, the List's one-time find box. Use job or search, never both.
       search: '<free-form search string, e.g. a course title or number>',
     },
-    'commons': {
-      search: '<free-form search string>',
+    // A Commons list opens on its address: one of its own filters, or words in its Find box. Use filter or search, never both.
+    'commons/lists/subjects': { search: '<free-form search string, e.g. a subject or its code>' },
+    'commons/lists/exhibits': {
+      filter: ['titles', 'noagency', 'statewide', 'flagged', 'low', 'spacing'],
+      search: '<free-form search string, e.g. an exhibit title or an issuing agency>',
     },
+    'commons/lists/credentials': { search: '<free-form search string, e.g. a credential or its issuer>' },
   };
 
   function buildHintVocabBlock() {
@@ -138,9 +132,10 @@
       '',
       'If the user\'s intent is ambiguous, pick the closest match and make the message briefly explain why.',
       'If the user just asks a general question or wants to explore, route to "dashboard".',
-      'If the user asks about credentials, certifications, exhibits, or industry certs → "credential-reference".',
+      'If the user asks about CPL exhibits, exhibit titles or issuing agencies → "commons/lists/exhibits".',
+      'If the user asks about credentials, certifications or industry certs → "commons/lists/credentials".',
       'If the user asks about courses, programs, course identities, the Common Course Reference (CCR), C-ID / M-ID / CCN → "coci-lookup".',
-      'If the user asks about discipline codes or subject abbreviations → "commons".',
+      'If the user asks about discipline codes or subject abbreviations → "commons/lists/subjects".',
       '',
       'filter_hint vocabulary — only these keys are recognized, and only the listed values per key. Use the EXACT strings shown; multiple keys may be combined in one object. Other tabs (dashboard / workplan-goals / budget / vision-2030 / pipeline / letters) accept no filter_hint — omit it.',
       '',
@@ -150,11 +145,11 @@
       '  "apprenticeship sprint" → {"tab":"activities-projects","filter_hint":{"scroll_to":"Apprenticeship Sprint"},"message":"Jumping to the Apprenticeship Sprint project."}',
       '  "show me Activity 3 projects" → {"tab":"activities-projects","filter_hint":{"search":"Activity 3"},"message":"Opening Activities filtered to Activity 3."}',
       '  "AI in CPL" → {"tab":"activities-projects","filter_hint":{"search":"AI"},"message":"Opening Activities filtered to AI-related projects."}',
-      '  "review unclassified credentials" → {"tab":"credential-reference","filter_hint":{"audit_tag":"unclassified_in_map"},"message":"Opening Common Exhibit Reference with the unclassified-in-MAP queue."}',
-      '  "find Adobe credentials" → {"tab":"credential-reference","filter_hint":{"search":"Adobe"},"message":"Opening Common Exhibit Reference filtered to Adobe."}',
+      '  "exhibits waiting for a title" → {"tab":"commons/lists/exhibits","filter_hint":{"filter":"titles"},"message":"Opening Common Exhibits on the ones waiting for a title."}',
+      '  "find Adobe credentials" → {"tab":"commons/lists/credentials","filter_hint":{"search":"Adobe"},"message":"Opening Credentials filtered to Adobe."}',
       '  "find welding courses" → {"tab":"coci-lookup","filter_hint":{"search":"welding"},"message":"Opening the Courses List filtered to welding."}',
       '  "common courses with no description" → {"tab":"coci-lookup","filter_hint":{"job":"nodesc"},"message":"Opening the Courses List on courses with no catalog description."}',
-      '  "subjects needing review" → {"tab":"commons","message":"Opening the Commons Subjects list."}',
+      '  "subjects needing review" → {"tab":"commons/lists/subjects","message":"Opening Common Subjects in the Commons."}',
       '  "show me the budget" → {"tab":"budget","message":"Opening the Budget tab."}',
       '  "draft a letter to the CEOs" → {"tab":"letters","message":"Opening Letters, Memos & Reports."}',
       '',
@@ -182,7 +177,7 @@
   // already mounted still pre-pops filters. consume() is one-shot — clearing
   // sessionStorage means a refresh doesn't keep re-applying a stale hint.
   function stashAndDispatch(tab, hint) {
-    if (!hint || typeof hint !== 'object') return;
+    if (!hint || typeof hint !== 'object' || isList(tab)) return;   // a Commons list reads both from its address
     // The Courses List reads its words from one key every tab shares, and a job from its address (addressOf), so
     // neither is stashed as a hint; a job wins over words. The event tells a List already open.
     if (tab === COURSES_HASH) {
@@ -199,8 +194,14 @@
     var j = hint && hint.job;
     return typeof j === 'string' && HINT_VOCAB[COURSES_HASH].job.indexOf(j) !== -1 ? j : '';
   }
-  // The address a route opens: a Courses List job has its own; every other tab opens on its hash.
+  function isList(tab) { return String(tab).indexOf('commons/lists/') === 0; }
+  // The address a route opens: a Courses List job has its own, and so has a Commons list's filter or its words; every
+  // other tab opens on its hash.
   function addressOf(tab, hint) {
+    if (isList(tab)) {
+      var h = hint || {}, own = (HINT_VOCAB[tab] || {}).filter || [], words = typeof h.search === 'string' ? h.search.trim() : '';
+      return own.indexOf(h.filter) !== -1 ? tab + '/' + h.filter : words ? tab + '/' + encodeURIComponent(words) : tab;
+    }
     var j = tab === COURSES_HASH ? courseJob(hint) : '';
     return j ? COURSES_HASH + '/list/' + j : tab;
   }
@@ -533,7 +534,7 @@
     var current = (location.hash || '').replace(/^#/, '');
     if (current === tabHash) {
       window.scrollTo({top: 0, behavior: 'smooth'});
-      var navBtn = document.querySelector('nav.cpl-tabs button[data-tab="' + tabHash + '"]');
+      var navBtn = document.querySelector('nav.cpl-tabs button[data-tab="' + tabHash.split('/')[0] + '"]');
       if (navBtn) {
         navBtn.classList.remove('qs-pulse');     // restart animation if already mid-pulse
         void navBtn.offsetWidth;                 // force reflow

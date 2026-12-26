@@ -8,7 +8,7 @@ const fs = require("fs");
 const { JSDOM } = require("jsdom");
 
 const results = [];
-function check(name, cond) { results.push([name, !!cond]); }
+function check(name, cond, got) { results.push([name + (cond || got === undefined ? "" : " :: " + JSON.stringify(got)), !!cond]); }
 
 const QS = fs.readFileSync("quickstart.js", "utf8");
 const WRITER = fs.readFileSync("cpl_writer.js", "utf8");
@@ -61,6 +61,33 @@ function ask(dom, text) {
   await ask(course, "find welding courses");
   check("course words are handed over in cpl_coci_focus, not as a hint nobody reads", /#coci-lookup$/.test(course.window.location.href)
     && course.window.sessionStorage.getItem("cpl_coci_focus") === "welding" && !course.window.sessionStorage.getItem("cpl_qs_hint_coci-lookup"));
+
+  // The Common Exhibit Reference tab retired into the Commons' lists (CC step 12): exhibit and credential questions go there.
+  const CC = fs.readFileSync("commons_canonical_lists.js", "utf8"), LISTS = JSON.parse(CC.match(/var TABS = (\[[^\]]*\]);/)[1]);
+  const own = (CC.match(/\n    exhibits: \{ list: \[([\s\S]*?)\], name: "Queue"/)[1].match(/\{ id: "[a-z]+"/g) || []).map((v) => v.slice(7, -1));
+  const listed = Object.keys(QA.vocab).filter((k) => /^commons\/lists\//.test(k));
+  check("no route names the retired Common Exhibit Reference tab", !/credential-reference/.test(QS));
+  check("every Commons list the router may name is a list the Commons has", listed.length === 3 && listed.every((k) => LISTS.indexOf(k.split("/")[2]) >= 0), listed);
+  check("every filter the router may name is one the Exhibits list has", QA.vocab["commons/lists/exhibits"].filter.length > 0 && QA.vocab["commons/lists/exhibits"].filter.every((j) => own.indexOf(j) >= 0));
+  check("a list opens on its filter, else on its words, encoded, else bare", QA.addressOf("commons/lists/exhibits", { filter: "noagency", search: "ASE" }) === "commons/lists/exhibits/noagency"
+    && QA.addressOf("commons/lists/exhibits", { filter: "made-up", search: " A/B 50% " }) === "commons/lists/exhibits/A%2FB%2050%25" && QA.addressOf("commons/lists/credentials", { filter: "noagency" }) === "commons/lists/credentials"
+    && QA.addressOf("commons/lists/subjects", null) === "commons/lists/subjects");
+  const cred = page(true);
+  cred.window.fetch = () => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ content: [{ type: "text",
+    text: JSON.stringify({ tab: "commons/lists/credentials", filter_hint: { search: "Adobe" }, message: "Opening Credentials filtered to Adobe." }) }] }) });
+  await ask(cred, "find Adobe credentials");
+  check("credential words ride in the address, and no hint is left for a reader that is gone", /#commons\/lists\/credentials\/Adobe$/.test(cred.window.location.href)
+    && cred.window.sessionStorage.getItem("cpl_qs_hint_commons/lists/credentials") === null, cred.window.location.href);
+  const typed = page(true), box = typed.window.document.getElementById("qs-input");
+  box.value = "issuing agency"; box.dispatchEvent(new typed.window.Event("input", { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 300));
+  const offered = Array.from(typed.window.document.querySelectorAll("#qs-chat [role=option], #qs-chat .qs-suggest-item")).map((e) => e.textContent.replace(/\s+/g, " ").trim());
+  const old = page(true), oldBox = old.window.document.getElementById("qs-input");
+  oldBox.value = "common exhibit reference"; oldBox.dispatchEvent(new old.window.Event("input", { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 300));
+  const byName = Array.from(old.window.document.querySelectorAll("#qs-chat [role=option], #qs-chat .qs-suggest-item")).map((e) => e.textContent.replace(/\s+/g, " ").trim());
+  check("typing the old tab's own name offers the list that took its place", byName.length === 1 && /Common Exhibits/.test(byName[0]), byName);
+  check("typing what the old tab was for offers the Commons list", offered.some((t) => /Common Exhibits/.test(t) && /List in the Commons/.test(t)), offered);
 
   const bare = page(false);
   check("no writer: the bar still mounts", !!bare.window.document.getElementById("qs-chat"));

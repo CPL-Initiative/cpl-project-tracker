@@ -32,7 +32,7 @@ const check = (name, fn) => {
 // like `n < 5` and not prose inside a comment.
 const MASK_LITERAL = /(["'])\s*(?:<|&lt;)\s*\d+\s*\1|&lt;\d+\s*(?:students|eligible)/g;
 
-for (const file of ["cpl_funding.js", "credential_reference.js"]) {
+for (const file of ["cpl_funding.js"]) {
   check(`${file}: no hard-coded suppression mask outside comments`, () => {
     const offenders = [];
     read(file).split("\n").forEach((line, i) => {
@@ -53,7 +53,7 @@ for (const file of ["cpl_funding.js", "credential_reference.js"]) {
 check("excel_to_dashboard.py emits served_suppress_below in _stats", () => {
   const py = read("excel_to_dashboard.py");
   assert.ok(/"served_suppress_below":\s*SERVED_SUPPRESS_BELOW/.test(py),
-    "the CER payload must carry the floor, not just apply it");
+    "the credential reference data must carry the floor, not just apply it");
 });
 
 check("the two published floors agree", () => {
@@ -66,32 +66,6 @@ check("the two published floors agree", () => {
 });
 
 /* ── 3. Positive control: the helpers TRACK the payload, not a constant ────── */
-
-check("credential_reference servedMask() follows a changed payload", () => {
-  const src = read("credential_reference.js");
-  const konst = /var SERVED_FLOOR_FALLBACK\s*=\s*\d+;/.exec(src);
-  const body = /function servedFloor\(\)\s*\{[\s\S]*?\n  \}/.exec(src);
-  const mask = /function servedMask\(\)\s*\{[\s\S]*?\}/.exec(src);
-  assert.ok(konst && body && mask, "servedFloor()/servedMask()/fallback not found");
-
-  const sandbox = { window: {} };
-  const fn = new Function("window",
-    `${konst[0]}\n${body[0]}\n${mask[0]}\nreturn {servedFloor, servedMask};`);
-  const api = fn(sandbox.window);
-
-  // No payload at all → safe fallback, never an unmasked or lower value.
-  assert.strictEqual(api.servedFloor(), 10, "fallback floor must be the safe one");
-
-  // A payload with a DIFFERENT floor must win — this is what proves the helper
-  // reads rather than hard-codes. If someone re-inlines a literal, this fails.
-  sandbox.window.CPL_CREDENTIAL_REFERENCE = { _stats: { served_suppress_below: 25 } };
-  assert.strictEqual(api.servedFloor(), 25, "helper ignored the payload floor");
-  assert.strictEqual(api.servedMask(), "<25", "mask did not follow the floor");
-
-  // A garbage floor must not disable suppression.
-  sandbox.window.CPL_CREDENTIAL_REFERENCE = { _stats: { served_suppress_below: 0 } };
-  assert.strictEqual(api.servedFloor(), 10, "a zero floor must fall back, not pass through");
-});
 
 check("cpl_funding maskLt() follows a changed payload", () => {
   const src = read("cpl_funding.js");

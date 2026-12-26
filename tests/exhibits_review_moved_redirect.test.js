@@ -27,11 +27,11 @@ function land(hash) {
 function open(w, tab) { return w.document.querySelector('.cpl-tab-pane[data-tab="' + tab + '"]').classList.contains("active"); }
 
 [["#exhibits/held", "titles"], ["#exhibits/conflict", "titles"], ["#exhibits/another-look", "look"], ["#exhibits/another-look/batch", "look"],
-  ["#exhibits/renamed", "renamed"], ["#exhibits/renamed/unacknowledged", "renamed"], ["#exhibits/rename-batch", "rename"]].forEach(function (p) {
+  ["#exhibits/renamed", "renamed"], ["#exhibits/renamed/unacknowledged", "renamed"], ["#exhibits/rename-batch", "rename"], ["#exhibits/list/noissuer", "noagency"]].forEach(function (p) {
   const w = land(p[0]);
   check(p[0] + " opens the Commons Exhibits list on " + p[1], w.location.hash === "#commons/lists/exhibits/" + p[1] && open(w, "commons"), w.location.hash);
 });
-["#exhibits/list", "#exhibits/list/noissuer", "#exhibits/credentials"].forEach(function (h) {
+["#exhibits/list", "#exhibits/credentials"].forEach(function (h) {
   const w = land(h);
   check(h + " opens the Exhibits list of College Collections (retirement item 12)", w.location.hash === "#commons/lists/exhibits" && open(w, "commons"), w.location.hash);
 });

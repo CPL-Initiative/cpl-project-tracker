@@ -50,6 +50,11 @@ withhold *.xlsx
 # kb/ staging, curated anchors and lexicons: generator inputs baked into the served unified_courses_*.js.
 withhold kb/assist
 withhold kb/ccr_curator_precedent.json
+# The staged picks and matches the old Common Exhibit Reference tab read; builders still read some, no page does.
+withhold kb/cos_matches.json
+withhold kb/issuer_preseed.json
+withhold kb/unclassified_preseed.json
+withhold kb/unclassified_suggestions.json
 # The credential catalog's inputs and review lists (S766): builder inputs, never read by a page.
 withhold kb/credentials_retired.json
 withhold kb/reference/local_course_descriptions.json
@@ -399,14 +404,12 @@ publish cpl_session.js
 publish cpl_stories.js
 publish cpl_theme.js
 publish cpl_writer.js
-publish credential_reference.js
 publish credential_reference_data.js
 publish csm_workspace.js
 publish? dashboard_feed_snapshot.json
 publish dashboard_filters.js
 publish documents
 publish docx.min.js
-publish exhibit_progress.js
 publish exhibits.js
 publish exhibits_cpl_ai.js
 publish exports
@@ -455,7 +458,6 @@ publish kb/college_reads
 publish kb/college_short_names.json
 publish kb/common_courses_era.json
 publish kb/control_number_audit
-publish kb/cos_matches.json
 publish kb/course_outcomes/queue.json
 publish kb/course_outline_census
 publish kb/course_outline_index
@@ -506,7 +508,6 @@ publish kb/governance_candidates.json
 publish kb/governance_register.json
 publish kb/governance_surface_map.json
 publish kb/hand_filed_catalogs
-publish kb/issuer_preseed.json
 publish kb/it_ai_credential_catalog.json
 publish kb/jev_agri_families
 publish kb/jev_harvest_verdicts
@@ -655,8 +656,6 @@ publish kb/uc_cur_zseq.json
 publish kb/ui_pass_ledger.json
 publish kb/ui_plain_words.json
 publish kb/unclassified_assignments.json
-publish kb/unclassified_preseed.json
-publish kb/unclassified_suggestions.json
 publish kb/unified_titles.json
 publish kb/workplan_description_drafts.json
 publish kb/workplan_goals_seed_plan.md

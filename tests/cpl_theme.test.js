@@ -253,7 +253,7 @@ check("⭐ --gold-accent is NOT redefined dark either — the pair only works if
 // when it starts painting an accent fill.
 const surfaces = ["CPL_Dashboard.html", "index.html", "excel_to_dashboard.py",
                   "admin.js", "raci.js", "tmc_builder.js",
-                  "workplan_goals.js", "credential_reference.js",
+                  "workplan_goals.js",
                   "contracts.js", "nc_learning_partners.js",
                   "sierra_training.js", "mission_control.js", "cpl_pathways.js",
                   "map_users.js", "cpl_news.js", "team_phrases.js",
@@ -508,26 +508,6 @@ const slateOffenders = fs.readdirSync(".")
 check("⭐ no raw slate ink on a themed ground (#374151/#3A3A36/#4B5563/#5A6478/#64748B/#94A3B8)"
   + (slateOffenders.length ? " -> " + slateOffenders.length + " site(s), e.g. " + slateOffenders[0] : ""),
   slateOffenders.length === 0);
-
-// ⭐ A TRANSLUCENT WHITE FILL IS A LIGHT-ONLY CONSTRUCT, and it was the single
-// biggest remaining color pair: over the night ground rgba(255,255,255,.5)
-// composites to a mid grey (#8A8A8A and #8F8F8E, measured) that fights every
-// themed ink laid on it — SEVEN findings from THREE declarations, .uc-badge,
-// .cs-badge and .cr-chip.
-// ⚠️ THE RECIPE IS DELIBERATE — First Light spec v1.6's "glass-quiet chip",
-// pinned by tests/retheme_tokens.test.js. It needed a DARK BRANCH, not a
-// removal, so the light value moved into the fallback slot of
-// `var(--glass-quiet, rgba(255,255,255,.5))` and light renders unchanged.
-// This guard is the general form: a BARE translucent white must not come back
-// on what is left of the three, whatever the recipe is called next.
-// .cs-badge and .uc-badge went with their retired tabs (2026-12-23).
-for (const [file, sel] of [["credential_reference.js", ".cr-chip{"]]) {
-  const src = stripComments(fs.readFileSync(file, "utf8"));
-  const rule = src.split("\n").find((ln) => ln.includes(sel) && /background/.test(ln)) || "";
-  check("⭐ " + file + " " + sel.trim() + " does not fill with a BARE translucent white"
-    + (rule === "" ? " -> the rule was not found at all" : ""),
-    rule !== "" && !/background:\s*rgba\(255,\s*255,\s*255/.test(rule));
-}
 
 let pass = 0;
 for (const [n, ok] of results) { console.log((ok ? "PASS" : "FAIL") + "  " + n); if (ok) pass++; }

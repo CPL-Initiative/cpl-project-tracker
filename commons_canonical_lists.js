@@ -1555,7 +1555,7 @@
     (rel.titles || []).forEach(function (t) {
       state.exhTitles[t[0]] = 1;
       state.exhFacts[t[0]] = { issuer: esc((rel.issuers || [])[t[1]]), colleges: Number(t[3]) || 0, earlier: t[5] || [],
-        paths: (t[6] || []).map(function (p) { return fmt(p[1]) + " by " + ((rel.paths || {})[p[0]] || {}).words; }) };
+        paths: (t[6] || []).map(function (p) { return fmt(p[1]) + " by " + (((rel.paths || {})[p[0]] || {}).words || p[0]); }) };
     });
     function add(r, why, fields) {
       if (!r.current) return;

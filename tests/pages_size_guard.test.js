@@ -44,7 +44,7 @@ const deploy = WF.slice(WF.indexOf("uses: actions/deploy-pages@")).split("\n    
 check("deploy-pages sets no timeout it cannot honor", !/timeout:/.test(deploy));
 // Every served page and script, root and subfolders, whatever its size (COBIx on #3088): kb/ included.
 check("kb/ is served where the allowlist says so: a served kb/ file counts, a withheld one does not",
-  isPublished("kb/cos_matches.json") && isPublished("kb/csr_out/latest.json") && !isPublished("kb/receipts/x.json")
+  isPublished("kb/credentials.json") && !isPublished("kb/cos_matches.json") && isPublished("kb/csr_out/latest.json") && !isPublished("kb/receipts/x.json")
   && !isPublished("docs/x.md") && !isPublished("kb/brand_new_folder/x.json"));
 const served = published.filter((f) => /\.(js|mjs|html)$/.test(f));
 check("the served pages and scripts include kb/ files (" + served.filter((f) => f.startsWith("kb/")).length + ")",

@@ -567,19 +567,6 @@ window.COBI_ADMIN_SURFACE = {
       "rpcs": [],
       "measured": true
     },
-    "credential-reference": {
-      "modules": [
-        "commons_progress.js",
-        "credential_reference.js",
-        "exhibit_progress.js"
-      ],
-      "reads": [],
-      "writes": [
-        "kb_curation"
-      ],
-      "rpcs": [],
-      "measured": true
-    },
     "map-export": {
       "modules": [
         "map_export.js"
