@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-26T14:32:11Z",
+ "written_at": "2026-12-26T15:52:59Z",
  "rows": [
   {
    "key": "requirements",
@@ -2961,11 +2961,11 @@
   "with_ctid": 0,
   "with_cip": 0,
   "with_soc": 0,
-  "one": 2289,
-  "two5": 412,
+  "one": 2291,
+  "two5": 410,
   "six10": 57,
   "eleven": 115,
-  "max": 89,
+  "max": 88,
   "lines": 4271,
   "at": "2026-12-26T06:34:50+00:00",
   "source": "credential_reference_data.js",
