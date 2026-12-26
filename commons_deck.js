@@ -211,7 +211,7 @@
     }
     board = el("ol", { class: "way-board" }, W.columns.map(function (col) {
       var rest = col.courses_in_all ? many(col.courses_in_all - col.courses.length, "more course", "more courses") + ", " + (col.with_cpl === col.courses_in_all ? "all with CPL" : col.with_cpl + " of " + col.courses_in_all + " with CPL") : col.more;
-      return el("li", { class: "way-col way-" + col.id }, [el("h4", { text: col.stage }), el("p", { class: "way-place", text: col.place }), el("p", { class: "way-map" }, [mapped(col) ? el("span", { text: "PPM map " + col.map }) : null]),
+      return el("li", { class: "way-col way-" + col.id }, [el("h4", { text: col.stage }), el("p", { class: "way-place", text: col.place }), W.columns.some(mapped) ? el("p", { class: "way-map" }, [mapped(col) ? el("span", { text: "PPM map " + col.map }) : null]) : null,
         el("p", { class: "way-story", text: col.story + (col.courses_in_all && col.with_cpl === col.courses_in_all ? " All " + col.courses_in_all + " major courses carry CPL." : "") }), el("p", { class: "way-brings" }, col.brings.map(function (t) { return el("span", { text: t }); })),
         el("div", { class: "way-cards" }, (col.courses || []).map(function (c) { return card(c, col); }).concat((col.jobs || []).map(function (j) { return el("p", { class: "way-pay" }, [el("b", { text: j.n }), el("span", { text: j.says })]); }))),
         rest ? el("p", { class: "way-rest", text: rest }) : null]);
