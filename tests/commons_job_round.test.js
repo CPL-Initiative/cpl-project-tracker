@@ -385,6 +385,8 @@ function mount(opt) {
   check("(S3) Undo takes it back", at2(p, "z", "AL") === null && p.item() === "AL, Star Watching", JSON.stringify(p.live) + p.item());
   await p.press(Array.from(p.d.querySelectorAll(".ccol-ai-acts button")).filter((b) => /CHEM/.test(b.textContent))[0]);
   check("(S3) ⭐ the second keeps it where it sits, as a person's answer", val(p, "z", "AL").common_code === "CHEM" && /is under CHEM Chemistry at 1 college\./.test(p.said()), JSON.stringify(p.live) + p.said());
+  p = mount(N([])); await p.open(); await p.press(p.key("c")); await p.pick("#ccol-round-answer", "name"); await typed(p, "Stars");
+  check("(S3) ⭐ a name corrected brings the code right back for its common subject, which is still the wrong one (COBIx on #5521)", (val(p, "z", "AL") || {}).local_title === "Stars" && p.item() === "AL, Stars", JSON.stringify(p.live) + " | " + p.item() + " | " + p.said());
   p = mount(N([saved("z", "AL", { common_code: "CHEM" })])); await p.open();
   check("(S3) ⭐ a code a person answered since the daily update has left the round", p.item() !== "AL, Star Watching", p.item());
   }

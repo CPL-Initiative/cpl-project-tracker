@@ -15,7 +15,7 @@ function second(T) {
   const rows = T.colleges.flatMap((c) => c.rows.map((r) => Object.assign(Object.fromEntries(T.columns.map((k, i) => [k, r[i]])), { slug: c.slug })));
   const words = (s) => (s || "").toLowerCase().replace(/&/g, " and ").match(/[a-z0-9]+/g) || [], key = (s) => words(s).join("");
   const said = new Map();
-  for (const r of rows) if (r.common && key(r.printed_name) && r.title_state !== "not_a_subject") { const k = key(r.printed_name) + ">" + r.common; if (!said.has(k)) said.set(k, new Set()); said.get(k).add(r.slug); }
+  for (const r of rows) if (r.common && r.credit_courses && key(r.printed_name) && r.title_state !== "not_a_subject") { const k = key(r.printed_name) + ">" + r.common; if (!said.has(k)) said.set(k, new Set()); said.get(k).add(r.slug); }
   return rows.filter((r) => {
     if (r.common_source !== "statewide_filing" || !r.credit_courses || r.title_state === "not_a_subject" || !key(r.printed_name)) return false;
     const mine = (said.get(key(r.printed_name) + ">" + r.common) || new Set()).size;
@@ -39,6 +39,8 @@ const DANC = (slugs) => slugs.map((s) => [s, "DANC", "Dance", "DANC", "subject_m
 const odd = ["z", "DA", "Dance", "DENT", "statewide_filing", 27];
 check("(B) ⭐ three colleges file the name elsewhere, one here: it is in the round", keys(DANC(["a", "b", "c"]).concat([odd])) === "DA, Dance @z", keys(DANC(["a", "b", "c"]).concat([odd])));
 check("(B) ⭐ two colleges are too few", keys(DANC(["a", "b"]).concat([odd])) === "");
+check("(B) ⭐ a college with only noncredit courses under the name is no third (COBIx on #5521)", keys(DANC(["a", "b"]).concat([["c", "DANC", "Dance", "DANC", "subject_map", 0], odd])) === "");
+check("(B) ⭐ a code with no common subject has none to argue against (COBIx on #5521)", keys(DANC(["a", "b", "c"]).concat([["z", "DA", "Dance", "", "statewide_filing", 27]])) === "" && keys([["a", "DANC", "Dance", "DANC", "subject_map", 5], ["z", "DA", "Dance", "", "statewide_filing", 27]]) === "");
 check("(B) ⭐ five against two is not three times as many", keys(DANC(["a", "b", "c", "d", "e"]).concat([odd, ["y", "DA", "Dance", "DENT", "statewide_filing", 3]])) === "");
 check("(B) ⭐ six against two is, and both colleges are one item", keys(DANC(["a", "b", "c", "d", "e", "f"]).concat([odd, ["y", "DA", "Dance", "DENT", "statewide_filing", 3]])) === "DA, Dance @z+y");
 for (const [what, i, v] of [["a person's answer stands", 4, "person"], ["COBI's own pick stands", 4, "cobi"], ["no credit course, nothing to file", 5, 0], ["a code marked as not a subject stays out", 6, "not_a_subject"]]) { const r = odd.slice(); r[i] = v; check("(B) ⭐ " + what, keys(DANC(["a", "b", "c"]).concat([r])) === "", keys(DANC(["a", "b", "c"]).concat([r]))); }
