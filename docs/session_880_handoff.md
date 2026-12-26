@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (18:55Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (18:56Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **18:56Z: second seal picture SENT** (`cc1/show/20261226_Collections_ghosted_seal_2.png`, script `cc1/seal/mock2.js`): top, upper right, center 1.42 radii in from the right and 0.62 of a radius above; bottom, upper left. Waits for his pick and for whether it is cleared with the Chancellor's Office (ask in the closing message).
 - **SAM, 18:55Z (about 10:57 AM PT), typed mid-turn on the seal picture, verbatim:** *"love the seal on there! bring it down and over a bit more"* → redraw with `cc1/seal/mock.js`: the upper right one moved down and to the left, and the upper left one moved down and to the right (more than a quarter shows), one picture, two rows; then the guide's rule and the question whether it is cleared for use.
 - #5540: wide run and planted mistakes both ENDED (read `cc1/sweep_how3`, `cc1/breaks_how_2.txt`), then `body71.py`, PATCH, ready, Ready line.
 - **18:55Z: second mending fix settled and safe** (private list, *FIX 2, CALLERS*): write its migration right after #5541 merges. Then the student-record plan for Sam. #5540 left: `sweep_how3` to *done*, `breaks_how_2.txt` to its end, `body71.py`, PATCH, ready, Ready line.
