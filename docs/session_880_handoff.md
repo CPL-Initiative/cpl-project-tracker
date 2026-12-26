@@ -10,7 +10,7 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (04:23Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (04:24Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **CHECKPOINT DONE: [#5506](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5506)** (light; MERGED 03:28Z). Three memory rows written, `proposed`, each logged: `p-page-file-must-be-published-s879`, `p-retired-page-strands-its-controls-s879`, `o-key-numbers-open-what-they-count-s879`. No friction issue this time. The older live notes, whole: `cc1/notes_before_cp3.md`, and this branch's commit `1160ed4b`.
 
@@ -20,7 +20,23 @@ You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a
 
 **Follow-up 1, small, its own CC PR (COBIx's two options on #5507, both adopted):** (1) `commons.js` line 436 loads the 2,882-line `commons_front.js` on every `#commons` arrival only to call `CPL_COMMONS_FRONT.placeBack()`; call `window.CPL_COMMONS_BACK && CPL_COMMONS_BACK.place()` instead, so the file loads only when the Collect bar or a course's panel opens (check first what else at boot needs it, `CPL_COMMONS_RULINGS` among them). (2) `showSubjects()` (`commons.js` 199 to 205) must wait for `commons_jobs.js` and `commons_front.js` before `CPL_COMMONS_SUBJECTS.boot()`, or a cold load of `#commons/subjects/held` skips the ruling marks. A test each. Say in its body that both options are taken.
 
-**Follow-up 2 (task #27), from `main` after #5507 merges: the key numbers open what they count.** `scripts/commons_clickthrough.json` (*numbers*) names all 27; 14 read *the whole list opens; it has no filter for these yet*. The numbers are `KEYS` in `commons_canonical_lists.js` (about line 2435), the filters `QUEUES` (line 62; a row carries `r.queues[id]`). What I know: **seven are easy**, by the row's own status or field: `ppm` (*not yet asked*, *refuses*), `agency_issuers` (*Not in MAP*, *not yet articulated*), `training_agencies` (*no articulation*, *Placeholder*), and offerings with no `r.credential`. **Seven need a look at the data:** courses held until a code is picked (1,345 courses; the list shows codes), courses with no description (537), MAP wordings that differ (6,550 pairs; the list shows groups), exhibit titles to completion (6,292 less 4,537; rows say *Not yet stamped*), credentials in MAP with no skills, credentials with no college giving credit (3,192 less 1,623), industry credentials with no skills (7,522 less 252). A number whose list cannot show the rows stays plain. The probe `cc1/keys_probe.js` reads each list's rows (a list loads only signed in: it still needs the stand-in session the walk uses).
+**Follow-up 2 (task #27), from `main` after #5507 merges: the key numbers open what they count (Sam, Nov 5).** `KEYS` in `commons_canonical_lists.js` (about line 2435), filters `QUEUES` (line 62; a row carries `r.queues[id]`), rules in `scripts/commons_clickthrough.json`. Measured in a browser (`cc1/keys_probe.js`, `cc1/keys_a.log`, `cc1/keys_b.log`), each number against the rows its list really holds:
+
+| Number | Its list | What to do |
+|---|---|---|
+| mappers not asked 37, refuse 24 | `ppm`, 61 rows, by status | filter, `same` |
+| issuers not in MAP 1,277; no credit yet 46 | `agency_issuers`, 1,464 rows, by status | filter, `same` |
+| training agencies no credit 3; name no agency 2 | `training_agencies`, 75 rows, by status | filter, `same` |
+| partner programs with no credential | `offerings`, rows with no `credential` in the *all* scope | filter, `same` |
+| industry credentials with no skills, 7,270 of 7,522 | `credentials`, rows *In MAP* or *Not in MAP* with an empty `narrative.skills` | filter, `same` |
+| credentials in MAP with no skills | today leads to `skills`; the population is a Phase 1 line (find `credentials` in `phase1.lines`) | a filter on `credentials`, measure |
+| credentials with no college giving credit, 1,569 of 3,192 | the EXHIBITS list holds those 3,192 (2,078 reviewed, 1,114 not yet) | filter there; credit per title is `n_articulation_lines` in `credential_reference_data.js`, read only when the filter is on |
+| exhibit titles to completion, 1,755 local titles | `exhibits`: `loadExhibits` counts local titles per credential; add those with no `reviewed_at` | filter; the list shows the credentials that hold them, so the rule says so |
+| common courses with no description, 537 | `courses`; tag `blank_description` per id in `kb/row_audit/latest.json` (10 MB, published) | filter that reads the file only when on; check that the 537 are all in the list's 15,935 |
+| courses held until a code is picked, 1,345 | 415 codes in `kb/status/held_subject_codes.json`, not rows of the subjects list | a *Held codes* queue beside the list (as the exhibits' waiting rows), which is also half of retirement item 14 |
+| MAP wordings that differ, 6,550 pairs | only counts exist (`cr_pair_match.json`) | plain, no link |
+
+First look at the *Status* select: if every list draws one from its rows, an address that sets it is cleaner than a second control.
 
 **#3358 has the thirty-first compact's line** (8083316244); the thirty-first owes one. I told COBIx there that I take #5487, then #5465, after the removal opens. COBIx's queue brief for tonight is on #3358 (its comment of Nov 15, edited 02:38Z).
 
