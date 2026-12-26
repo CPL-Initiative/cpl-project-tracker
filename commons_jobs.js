@@ -716,7 +716,7 @@
   ROUNDS.codes = { items: codesItems, figures: codesFigures, said: codesSaid, lacks: codesLacks, line: codesLine, facts: codesFacts, check: codesCheck, noun: "local code", hold: "_CCR_LIST::codes::",
     answers: [["move", "Give it a common subject"], ["name", "Correct its name"], ["none", "It is not a subject"]], to: "Its common subject", two: "COBI’s picks differ from college to college. The one that covers the most courses is first.",
     note: "A save files this code at the colleges listed here. It changes no other college.", find: "Find a local code", start: codesStart, less: codesLess, rest: codesRest, order: codesOrder, after: codesAfter };
-  ROUNDS.codenames = Object.assign({}, ROUNDS.codes, { items: codenamesItems, figures: function (F) { return figuresOf(codenamesItems(F)); }, hold: "_CCR_LIST::codenames::", find: "", two: "The first is where its name points. The second is where it sits now, and choosing it keeps it there." });
+  ROUNDS.codenames = Object.assign({}, ROUNDS.codes, { items: codenamesItems, figures: function (F) { return figuresOf(codenamesItems(F)); }, hold: "_CCR_LIST::codenames::", two: "The first is where its name points. The second is where it sits now, and choosing it keeps it there." });
 
   var NOSUBJ_LIST = "kb/exhibit_subject_out/worklist.json", SUBJECT_NAMES = "kb/discipline_canonical_subj4.json";
   var JOBS = {
@@ -753,9 +753,9 @@
       return { words: "the local subject codes with no curated common subject", round: open, find: function (text, live) { return codesFound(F, text, live); },
         items: open.map(function (x) { return { key: x.key, title: x.key, note: count(x.open.length, "college", "colleges") + ", " + count(x.n, "course", "courses") }; }) };
     } },
-    codenames: { list: "subjects", name: "Local subject codes whose name points to another common subject", files: [LOCAL, CALLS, SUBJECT_NAMES], pick: function (F) {
+    codenames: { list: "subjects", name: "Local subject codes whose name points to another common subject", files: [LOCAL, PICKS, CALLS, SUBJECT_NAMES], pick: function (F) {
       var open = codenamesItems(F);
-      return { words: "the local subject codes whose name points to another common subject", round: open,
+      return { words: "the local subject codes whose name points to another common subject", round: open, find: function (text, live) { return codesFound(F, text, live); },
         items: open.map(function (x) { return { key: x.key, title: x.key, note: count(x.open.length, "college", "colleges") + ", " + count(x.n, "course", "courses") }; }) };
     } },
     held: { list: "subjects" }, titles: { list: "subjects" }, subjrule: { list: "subjects" },
