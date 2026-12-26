@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (22:53Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (22:54Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **22:54Z: #5554 (THE SLO AND PLO CARDS) IS READY**, `test` green on `8a95f2ed`, Ready line 8105496911 posted. Never push to it once COBIx clears it. #5555 (the rulings file, draft): its outside run is still going.
 - **22:53Z: THE CARDS' WIDE RUN IS DONE, 86 TESTS, NONE RED** (`sweep_oc3`). The ready command (background bswq9xmr2) marks #5554 ready and posts its line. Accessibility green on systems, partners, close; cover, cards and figures still running (`a11y_pres2.txt`). The one deck PR's text is written: `cc1/pr_deck.md` (fill CHECKS_HERE).
 - **22:53Z: THE CLOSING SLIDE'S RULING IS SAVED**: memory row `r-deck-close-speaks-to-leadership-nothing-new-for-colleges-sam-2026-12-26` (verified, logged) and its row in `sam_rulings.md` on `claude/cc-deck-presenter` (head `4250dd9e`, pushed). Running: accessibility on six slides (`cc1/a11y_pres2.txt`), the #5554 ready command, the counts helper (told: no more database reads, commit, push, hand back). NEXT: read the helper's diff, open its PR; then the one deck PR (rebase after #5554; `META.slos.asOfCount` goes; one commit; `cobix-review`).
 - **22:52Z: A BACKGROUND COMMAND MARKS #5554 READY** by itself once `sweep_oc3` ends green, then posts the Ready line when the outside `test` passes. 85 tests green so far, none red. Do not post it twice.
