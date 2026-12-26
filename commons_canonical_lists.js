@@ -2243,6 +2243,9 @@
       ".ccol-side-h{background:none;font-size:18px;padding:12px 16px 8px;border:0;}",
       "@media (max-width:900px){.ccol{padding:0 14px 24px;}.ccol-head{margin:0 -14px;padding:22px 16px 86px;}.ccol .ccol-head h2{font-size:32px;}.ccol-lc{padding:10px 2px;}.ccol-prog{font-size:12px;white-space:normal;height:auto;min-height:38px;padding-right:22px;line-height:16px;}.ccol-prog i{margin-right:-22px;}.ccol-open{top:37px;}}",
       "@media (prefers-reduced-motion:reduce){.ccol-open::before{transition:none;}}",
+      /* Under 575px the list and its details cannot stand side by side (320, 14 and 240px), so the details go beneath, as in a small window. */
+      "@container (max-width:574px){.ccol-split{flex-wrap:wrap;}.ccol-split>.ccol-sidegrip{display:none;}.ccol-split>.ccol-scroller{flex:1 1 100%;min-width:0;}",
+      ".ccol-split>.ccol-side{position:static;flex:1 1 100% !important;width:100% !important;min-width:0;max-width:none;margin-top:12px;}}",
       "@media (max-width:900px){.ccol-frame{flex-direction:column-reverse;align-items:stretch;}.ccol-frame>.ccol-sidegrip{display:none;}.ccol-frame>.ccol-side{margin:0 0 12px;}.ccol-frame>.ccol-main{flex:none;min-width:0;}.ccol-split{flex-wrap:wrap;}.ccol-side{min-width:0;position:static;flex:1 1 100% !important;width:100% !important;max-width:none;}.ccol-scroller{min-width:0;flex:1 1 100%;}}",
       /* The menu button is fixed over the top left at this width (index.html .cpl-hamburger), so the title starts beside it. */
       "@media (max-width:900px){.ccol-side-h.ccol-desk-top{padding-left:48px;}}",

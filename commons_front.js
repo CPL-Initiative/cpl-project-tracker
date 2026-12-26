@@ -5220,7 +5220,7 @@
   }
   /* The page gives up the side panel's width while College Data Collection's panel is open beside it. */
   function cdcBeside(w) {
-    var pg = document.querySelector(".cmf-page");
+    var pg = document.querySelector(".cmf-page") || document.getElementById("tab-commons");   /* over College Collections, the lists and the bar both give way */
     if (!pg) return;
     pg.classList.toggle("cmf-cdd-beside", !!w);
     if (w) pg.style.setProperty("--cmf-cdd-pw", w + "px"); else pg.style.removeProperty("--cmf-cdd-pw");
@@ -6292,7 +6292,8 @@
     ".cmf-cview-cdc { min-width:0; }",
     /* College Data Collection's side panel beside the view (Sam, 2026-11-23): the page gives up its width; 360px of the
        view always stays; below 900px the panel covers the view. */
-    "@media (min-width: 900px) { .cmf-page.cmf-cdd-beside { padding-right:min(var(--cmf-cdd-pw, 480px), calc(100vw - 360px)); box-sizing:border-box; } }",
+    "@media (min-width: 900px) { .cmf-page.cmf-cdd-beside { padding-right:min(var(--cmf-cdd-pw, 480px), calc(100vw - 360px)); box-sizing:border-box; }"
+      + " .cmf-cdd-beside .ccol, .cmf-cdd-beside #cmn-over .cmf-cview { margin-right:min(var(--cmf-cdd-pw, 480px), calc(100vw - 360px)); } }",
     ".cmf-cview-grip { flex:none; height:12px; margin:-8px -16px 4px; cursor:ns-resize; touch-action:none; }",
     ".cmf-cview-grip:focus-visible { outline:2px solid var(--cmn-accent); outline-offset:-2px; }",
     ".cmf-cview-grip::after { content:''; display:block; width:48px; height:4px; margin:4px auto 0; border-radius:2px; background:var(--cmn-line); }",

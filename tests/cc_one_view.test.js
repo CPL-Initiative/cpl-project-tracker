@@ -8,6 +8,7 @@
 //   (O) signed out, the name, the Phase 1 bar, every card and AI Assist draw, the lock stands in the list's place, and no list is read;
 //   (R) Refresh reads the figures again, and again() draws an open bar from fresh files;
 //   (G) the open list's goal shows, in the words its card carried;
+//   (B) a course's or a college's side panel stands beside the lists and the bar, never over them (Sam, 2026-11-23); the page gives up its room;
 //   (S) signing in keeps what the address named, brings a hand-over's form, and a renewed sign-in keeps what was typed in it.
 "use strict";
 const fs = require("fs"), path = require("path"), ROOT = path.resolve(__dirname, ".."), M = require(path.join(ROOT, "scripts/cc_link_map.js"));
@@ -46,8 +47,14 @@ const esc = (p) => { p.d.activeElement.dispatchEvent(new p.w.KeyboardEvent("keyd
   await p.go("#commons/course/" + COURSE);
   check("(W) ⭐ a course's address opens its hand-over panel over it, and the bar goes", cc(p) && !!p.$("#cho-panel-h") && !p.$("#cmf-cview"), p.hash());
 
+  /* (B) A simulated page has no widths, so this pins what the browser checks measured: the pane is marked while a panel is open, and the
+     styles take the panel's width from the lists (.ccol) and from the bar. */
+  const css = (q) => q.$$("style").map((e) => e.textContent).join("\n"), pane0 = p.$("#tab-commons");
+  check("(B) ⭐ a course's panel takes its room from the lists", pane0.classList.contains("cho-open") && css(p).indexOf(".cho-open .cmf-page, .cho-open .ccol { margin-right:var(--cho-pw") > 0, pane0.className);
+
   /* (C) */
   await esc(p);
+  check("(B) and gives it back on Close", !pane0.classList.contains("cho-open"), pane0.className);
   check("(C) Escape closes the course's panel and puts the list's address back", !p.$("#cho-panel:not([hidden]) .cho-box") && /^#commons\/lists\//.test(p.hash()), p.hash());
   p.w.close();
   p = await at("#commons/lists/courses", { in: true });
@@ -98,6 +105,8 @@ const esc = (p) => { p.d.activeElement.dispatchEvent(new p.w.KeyboardEvent("keyd
   await p.go("#commons/bar/colleges");
   await p.go("#commons/bar/colleges/college/" + p.$$("#cmf-cview-pick option").map((x) => x.value).filter(Boolean)[0] + "/handover");
   const pane = () => p.$("#cmn-over .cho-box"), form = () => p.$("#cmn-over .cho-box .cho-drop");
+  const cdd = p.$("#tab-commons");
+  check("(B) ⭐ a college's panel takes its room from the lists and the bar", cdd.classList.contains("cmf-cdd-beside") && css(p).indexOf(".cmf-cdd-beside .ccol, .cmf-cdd-beside #cmn-over .cmf-cview { margin-right:") > 0, cdd.className);
   check("(S) a college's hand-over opens in the bar, signed out with no form", !!pane() && !form(), p.hash() + " " + txt(p.$("#cdd-panel")).slice(0, 100));
   S.who = { email: "reviewer@example.org", access_token: "t" }; await p.say("cpl-session-changed");
   check("(S) ⭐ signing in brings its form", !!form(), txt(pane()).slice(0, 120));
@@ -107,6 +116,8 @@ const esc = (p) => { p.d.activeElement.dispatchEvent(new p.w.KeyboardEvent("keyd
   check("(S) ⭐ a renewed sign-in keeps what was typed", !!note && p.$("#cmn-over .cho-box textarea") === note && note.value === "typed and not yet saved", note ? "drawn again" : "no note box");
   S.who = null; await p.say("cpl-session-changed");
   check("(S) signing out takes the form away", !!pane() && !form(), "still there");
+  await p.go("#commons/lists/credentials");
+  check("(B) and gives it back when the bar goes", !cdd.classList.contains("cmf-cdd-beside"), cdd.className);
   p.w.close();
 
   console.log((n - bad) + "/" + n + " checks passed");
