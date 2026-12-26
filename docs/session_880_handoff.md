@@ -13,6 +13,7 @@ You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a
 ## The live notes (23:25Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **23:25Z: COBIx cleared #5555 (No blockers on `15db839e`, 23:24Z).** It merges by itself and writes nothing. NEVER push to it.
 - **23:25Z: 4a: plan item 12, the lane (19,964 bytes) and both headers follow; pushed.** LEFT: the wide run once the deck runs end, breaks, a browser look at the tab bar (Rules, Requests, CPL-AI, List), accessibility on the Exhibits targets, one commit, PR (CC step 12).
 - **23:24Z: 4a: no link to the two retired pages is left** outside `commons_addresses.js` (their landings) and one comment (`tests/commons_status_build_test.py` 48). The other `#exhibits/...` links belong to 4b. LEFT in 4a: that comment, the progress test header, plan item 12, the lane, the wide run, breaks, browser look, accessibility, one commit, PR naming CC step 12.
 - **23:24Z: 4a: `exhibits_queue.test.js` is out, floors and durations follow, ledger 23/23, pushed.** `commons_page.js` STAYS (Program Requirements and the COCI lookup use it). LEFT in 4a: `commons_status_build_test.py` (one of two addresses), links and wording (`kb/_build_commons_status.py` 343, 759, 833 to 835, 1621; both HTMLs near 5279), plan item 12, the lane, the progress test header, COBIx options, then the wide run and one PR naming CC step 12.
