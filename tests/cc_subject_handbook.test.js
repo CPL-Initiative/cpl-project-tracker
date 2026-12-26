@@ -63,6 +63,7 @@ const value = (r, label) => ((r.fields || []).filter((f) => f.label === label)[0
   check("(A) ⭐ its section is the row's own", names.every((n) => !own[n].cite || value(by[n], "Title 5 section") === own[n].cite) && names.filter((n) => own[n].cite).length > 20);
   const lic = names.filter((n) => own[n].provisions.some((k) => /license|credential/.test(k)));
   check("(A) ⭐ a license or a certificate is named", lic.length >= 4 && lic.every((n) => own[n].provisions.every((k) => { const d = H.provisions[k].disciplines[own[n].name]; return !d || /^53/.test(d) || value(by[n], "Title 5 rule").indexOf(d) > 0; })), lic.map((n) => value(by[n], "Title 5 rule")).join(" | ").slice(0, 200));
+  check("(A) and a section is said once, on its own line", rows.every((r) => !/53\d{3}/.test(value(r, "Title 5 rule"))), rows.map((r) => value(r, "Title 5 rule")).filter((v) => /53\d{3}/.test(v))[0]);
   /* (B) */
   const twice = names.filter((n) => all[ours[n].canonical_subj4].length > 1), renamed = names.filter((n) => own[n].name !== n);
   check("(B) ⭐ a second or another name in the handbook shows", twice.concat(renamed).length > 4 && twice.concat(renamed).every((n) => all[ours[n].canonical_subj4].every((r) => r.name === n || value(by[n], "Name in the handbook").indexOf(r.name) >= 0)), twice.join("; "));
