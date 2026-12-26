@@ -19,16 +19,20 @@
   var CARDS = { colleges: "programs", programs: "programs", "courses-data": "course_slos", subjects: "subjects", courses: "courses", cr: "crs", exhibit: "exhibits", credentials: "credentials", interconnect: "connections" };
   /* The credit recommendation queues that are a filter of their list. */
   var QUEUES = ["todo", "suggested", "auto", "held", "done", "open", "names", "solo", "flagged"];
+  /* The old Subjects page: its lists, then a college, then one code at that college. An address part keeps the encoding it came with. */
+  var SUBJECTS = { all: "subjects", mq: "subjects", disagree: "local_codes", noncredit: "noncredit_titles", statewide: "subjects/job/codes", held: "subjects/job/codes" };
+  function subjects(p) {
+    var list = SUBJECTS[p[0]], at = list ? p.slice(1) : p;
+    if (list && at[0] === "code") return "#commons/lists/" + (at[1] ? (p[0] === "mq" ? "subjects/" : "local_codes/under/") + at[1] : list);
+    return "#commons/lists/" + (at.length ? "local_codes/at/" + at.join("/") : list || "subjects");
+  }
   var OLD = [
     ["commons/data", function (p) { return "#collect" + (p.length ? "/" + p.join("/") : ""); }],
     ["commons/card", function (p) { return "#commons/lists" + (CARDS[p[0]] ? "/" + CARDS[p[0]] : ""); }],
     /* A job opens on the list that carries it, which the page finds (boot in commons_canonical_lists.js). */
     ["commons/jobs", function (p) { return "#commons/lists/" + (p[0] ? "job/" + p[0] : "assist"); }],
     ["commons/needs-you", "#commons/lists/assist"],
-    /* A local code is filed, looked up and corrected in the round for subject codes. */
-    ["commons/subjects/held", "#commons/lists/subjects/job/codes"],
-    ["commons/subjects/statewide", "#commons/lists/subjects/job/codes"],
-    ["commons/subjects", "#commons/lists/subjects", "retirement item 14: the Subjects list carries a college's own subject titles, their sources and the family rules"],
+    ["commons/subjects", subjects],
     ["canonical-subj4", "#commons/lists/subjects"],
     ["cr-reference", function (p) { return "#commons/lists/crs" + (QUEUES.indexOf(p[0]) >= 0 ? "/" + p[0] : ""); }],
     ["unified-courses", "#commons/lists/courses"],

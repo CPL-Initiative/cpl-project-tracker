@@ -72,7 +72,7 @@
     local_codes: { list: [{ id: "open", label: "No curated common subject", is: function (r) { return r.open; } },
       { id: "none", label: "Not a subject", is: function (r) { return r.none; } }, { id: "noncredit", label: "Noncredit only", is: function (r) { return !r.credit && r.noncredit > 0; } },
       { id: "catalog", label: "Only the catalog prints it", is: function (r) { return r.side === "catalog"; } }, { id: "state", label: "Only the state list has it", is: function (r) { return r.side === "state"; } }],
-      of: { under: { is: function (r, v) { return r.common === v; }, label: function (r) { return "Under " + r.stands; } }, at: { is: function (r, v) { return r.slug === v; }, label: function (r) { return r.college; } } },
+      of: { under: { is: function (r, v) { return r.common === v; }, label: function (r) { return "Under " + r.stands; } }, at: { code: true, is: function (r, v) { return r.slug === v; }, label: function (r) { return r.college; } } },
       name: "Show", all: "All local subject codes" },
     noncredit_titles: { list: [{ id: "none", label: "No common subject", is: function (r) { return !r.common; } }, { id: "shared", label: "Printed by more than one program", is: function (r) { return r.at > 1; } }],
       of: { under: { is: function (r, v) { return r.common === v; }, label: function (r) { return "Under " + r.stands; } } }, name: "Show", all: "All noncredit titles" },
@@ -90,8 +90,13 @@
       { id: "open", label: "Local titles not reviewed yet", is: function (r) { return r.openTitles > 0; } },
       { id: "nocredit", label: "No college gives credit yet", file: true }], name: "Queue", all: "All exhibits" }
   };
-  /* A filter with a value in its address: under/ARTS is one common subject's codes, at/foothill one college's. */
-  function queueOf(tab, id) { var p = String(id || "").split("/"), F = p.length === 2 && p[1] && QUEUES[tab] && QUEUES[tab].of && QUEUES[tab].of[p[0]]; return F ? { v: p[1], is: F.is, label: F.label } : null; }
+  /* A filter with a value in its address: under/ARTS is one common subject's codes, at/foothill one college's, at/foothill/AHS that code alone. */
+  function queueOf(tab, id) {
+    var p = String(id || "").split("/"), F = p[1] && QUEUES[tab] && QUEUES[tab].of && QUEUES[tab].of[p[0]], code = p.slice(2).join("/");
+    if (!F || (code && !F.code)) return null;
+    return { v: p[1], code: code, words: (code ? code + ", " : "") + p[1], is: !code ? F.is : function (r, v) { return F.is(r, v) && r.code === code; },
+      label: !code ? F.label : function (r) { return r.code + ", " + F.label(r); } };
+  }
   function queueIs(tab, id) { return !!queueOf(tab, id) || !!QUEUES[tab] && QUEUES[tab].list.some(function (f) { return f.id === id; }); }
   function inQueue(tab, r, id) {
     var O = queueOf(tab, id);
@@ -1431,6 +1436,32 @@
     });
     return box;
   }
+  /* The courses a college files under one code of its own, from that college's file, read when a code's details first ask for it. */
+  var CODE_COURSES = {}, FIRST_COURSES = 40;
+  function codeCourses(r) {
+    var C = CODE_COURSES[r.slug], box = el("div", { "data-code-courses": "" }), at = {}, all, L;
+    if (!C) {
+      C = CODE_COURSES[r.slug] = {};
+      getJSON("kb/status/subject_courses/" + r.slug + ".json").then(function (d) { C.d = d; }, function () { C.failed = true; }).then(function () { if (state.host) paint(); });
+    }
+    function say(t) { box.appendChild(el("p", { class: "ccol-dd", text: t })); return box; }
+    if (C.failed) return say("The course list could not be read. Press Refresh to try again.");
+    if (!C.d) return say("Reading the courses…");
+    (C.d.columns || []).forEach(function (k, i) { at[k] = i; });
+    all = (C.d.codes || {})[r.code] || []; L = C.all === r.code ? all : all.slice(0, FIRST_COURSES);
+    if (!all.length) return say("No course list is on file for this code.");
+    L.forEach(function (c) {
+      var id = c[at.ccn] || c[at.cid] || c[at.mid];
+      box.appendChild(el("p", { class: "ccol-dd" }, [el("span", { text: r.code + " " + c[at.number] + " " + esc(c[at.title]) + (id ? ", common course " : "") }),
+        id ? goes(el("a", { class: "ccol-ai-go", href: "#commons/lists/courses/" + encodeURIComponent(id), text: id })) : null].filter(Boolean)));
+    });
+    if (L.length < all.length) {
+      var more = el("button", { type: "button", class: "ccol-ai-go", id: "ccol-code-all", text: "Show all " + fmt(all.length) + " courses" });
+      more.addEventListener("click", function () { C.all = r.code; paint(); });
+      box.appendChild(more);
+    }
+    return box;
+  }
   function mapIdsBlock(ids) {
     var L = window.CPL_MAP_LINKS, box = el("div", { "data-map-ids": "" });
     ids.slice(0, 5).forEach(function (id) {
@@ -2464,7 +2495,7 @@
     var tab = state.tab || "subjects";
     var tail = jobTail(), A = state.desk === "assist" && state.ai;
     if (tail) return "commons/lists/" + tab + tail;
-    if (QUEUES[tab] && state.queueFilter && state.queueFilter !== "all") tail = "/" + state.queueFilter;
+    if (QUEUES[tab] && state.queueFilter && state.queueFilter !== "all") tail = "/" + state.queueFilter.split("/").map(encodeURIComponent).join("/");
     else if (state.words) tail = "/" + encodeURIComponent(state.words);
     if (!tail && A && !A.scope && !A.view && tab === shownLists()[0]) return "commons/lists/assist";
     return "commons/lists/" + tab + tail;
@@ -2481,9 +2512,9 @@
   /* #commons/lists/<tab>/<words> puts the words in Find, and opens the row they name when one does. An older ASE title
      is read as the title it became. The words last while the address does; a tab press or a typed Find drops them. */
   function openWords() {
-    var tab = state.tab, words = state.words;
+    var tab = state.tab, words = state.words, rows = bagFor(tab).rows, one = queueOf(tab, state.queueFilter);
+    if (one && one.code) rows.filter(function (r) { return one.is(r, one.v); }).slice(0, 1).forEach(function (r) { state.picked[tab] = rowKey(tab, r); });   /* an address that names one code opens it */
     if (!words) return Promise.resolve();
-    var rows = bagFor(tab).rows;
     function named(t) { return rows.filter(function (r) { return esc(r.title) === t; })[0]; }
     function open(row) { state.words = state.query = esc(row.title); state.picked[tab] = rowKey(tab, row); }
     if (named(words)) { open(named(words)); return Promise.resolve(); }
@@ -3821,7 +3852,7 @@
         if (qCounts[f.id] || state.queueFilter === f.id) qBtn(f.id, f.label, f.file && state.unmarked[tab] ? null : qCounts[f.id]);
       });
       var one = queueOf(tab, state.queueFilter), ofIt = one ? bag.rows.filter(function (r) { return one.is(r, one.v); }) : [];
-      if (one) qBtn(state.queueFilter, ofIt[0] ? one.label(ofIt[0]) : one.v, ofIt.length);
+      if (one) qBtn(state.queueFilter, ofIt[0] ? one.label(ofIt[0]) : one.words, ofIt.length);
     }
     var queue = uncurated(SERVER[tab] ? bag.rows : rowsAll);
     var cur = el("button", { type: "button", class: "ccol-curate", text: state.curateOpen && !state.desk ? "Close Curate" : ("Curate (" + queue.length + ")") });
@@ -4779,6 +4810,7 @@
       if (selected.credit) addItem("Curate it", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-code-round", href: jobTable().address("codes") + "/" + encodeURIComponent(selected.code + ", " + selected.college),
         text: selected.common ? "Change its common subject or its name" : "Give it a common subject or correct its name" }))]));
       if (selected.common) addItem("Every local code under this common subject", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", href: "#commons/lists/local_codes/under/" + selected.common, text: selected.stands }))]));
+      addItem("Courses under this code", "", codeCourses(selected));
     }
     if (tab === "subjects" && selected.localCodes === 0) addItem("Local subject codes", "No college has a code of its own under it yet.");
     if (tab === "subjects" && selected.noncreditTitles) addItem("Noncredit subject titles", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-subject-noncredit", href: "#commons/lists/noncredit_titles/under/" + selected.code,
