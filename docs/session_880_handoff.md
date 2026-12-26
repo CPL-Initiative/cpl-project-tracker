@@ -10,7 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (05:44Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (05:45Z Dec 26, real clock; newer than the checkpoint's copy)
+
+**FIRST: #5510 is red on `lints (2)`, mine to fix.** `tests/commons_credentials_card.test.js` (C7, line 126) counts the skills from the catalog alone (252); the builder now counts both issuer files (316), so it fails on the rebuilt `commons.json` and passes on the committed one. Fix in `cc1/wt_keys`: count both files as `issuer_skills` does (`kb/_build_commons_status.py` 780 on: the catalog's `skills`, or the A or B entries of `library/adopt/credential_skills.json` under `issuer|name` in lower case), accept 316, or 252 while the committed file is older, and compare `CAT._stats` with the catalog-only 252. Run it on both files, break it once, push one commit, update `cc1/ready_5510.md` to the new head, stop the old `post_ready.sh` (task `by96olnjd`) and start it on the new head. The watcher is `bgw4drc40` (from 05:45Z).
+
 
 **CHECKPOINT DONE: [#5506](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5506)** (light; MERGED 03:28Z). Three memory rows written, `proposed`, each logged: `p-page-file-must-be-published-s879`, `p-retired-page-strands-its-controls-s879`, `o-key-numbers-open-what-they-count-s879`. No friction issue this time. The older live notes, whole: `cc1/notes_before_cp3.md`, and this branch's commit `1160ed4b`.
 
