@@ -10,7 +10,7 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (07:50Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (07:51Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **The forty-second compact's line is on #3358 (07:35Z, comment 8087747611).** Scratch files are in `/tmp/claude-0/s/846507693353/scratchpad/cc1/`; the finished work's detail is in each pull request.
 
@@ -18,8 +18,11 @@ You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a
 
 **Retirement item 14 (task #31): the old Commons Subjects page retires into the Subjects card, four CC pull requests** (plan on #3358, 05:47Z). No person has saved on the old page since November 27.
 1. *Local subject codes*: [#5512](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5512), **merged** `431c4f52`. Left: a look on the live site.
-2. *Correct its name* and *It is not a subject*: [#5515](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5515), **open**, head `71467e17`, `cobix-review`, subscribed; `test` passes and its Ready line is posted (07:44Z); it waits for COBIx. Worktree `cc1/wt_pr2`.
-3. The handbook's lines and the 114 noncredit titles: **built and tested**, branch `claude/cc-subject-handbook`, head `14a81b65`. When #5515 merges: a fresh worktree on `main`; `git diff b8f418e7 14a81b65 | git apply --3way --index`; push with lease; draft pull request with `cc1/pr_p3.md`, label, ready, subscribe.
+2. *Correct its name* and *It is not a subject*: [#5515](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5515), **merged** `ec452a98`, unsubscribed. COBIx left three options (its comment of 07:49Z): **adopt 1 and 2 in part 3's pull request and say so there**; 3 (the lane's stale NEXT line) is done in part 4.
+   - *Option 1:* `codesCheck` in `commons_jobs.js` (about line 610) returns the ids it counted in `same`, and `codesRest` (603 to 607) keeps an open college when it was just written or was already right, so a rename at one of two colleges brings both back for their common subject.
+   - *Option 2:* the *not a subject* no-op guard also asks `!v.common_code`, so an old row holding both is cleaned.
+   - A check of each in (S2) of `tests/commons_job_round.test.js`, and each broken once.
+3. **NEXT TO OPEN.** The handbook's lines and the 114 noncredit titles: built and tested, branch `claude/cc-subject-handbook`, head `14a81b65`. A fresh worktree on `main` (`ec452a98` or later); `git diff b8f418e7 14a81b65 | git apply --3way --index`; add options 1 and 2; run `commons_job_round`, `cc_subject_handbook`, `cc_local_subject_codes`, `cc_numbers_open_what_they_count`, `cc_link_map`; push with lease; draft pull request with `cc1/pr_p3.md` (add the two options), label `cobix-review`, ready, subscribe, Ready line through `cc1/post_ready.sh`. Part 4 then needs the same two lines when it is rebased.
 4. The old page goes: branch `claude/cc-old-subjects-page-goes`, worktree `cc1/wt_p4`; its own change is `git diff 14a81b65 HEAD`.
    - **Done:** the script and its 14 tests are gone; every old address lands (17 shapes checked in `tests/old_addresses_land.test.js`); `tests/cc_code_courses.test.js` (16 checks); floors and timings; `CLAUDE.md`, the lane, the retirement plan and two more documents (`cc1/docs_p4.py`).
    - **Done since (head `9bcf4e3c`):** both rounds of breaks (21; every one the code still holds is noticed). The browser found two faults the test had missed, both fixed: a person who arrived signed out at a code with a space in it and then signed in got no row (`bootAgain` read the encoded address back); and each course linked a *common course* that only 43,924 of 130,595 times had a row in the Courses list, because the file's M-IDs are the state list's of July 2026, before the re-mints (`coci-lookup-identity-column-predates-remints-2026-10-20`). A line now gives the number, title, *noncredit*, and the C-ID or common course number, with no link and no M-ID. `tests/cc_code_courses.test.js` has 20 checks.
