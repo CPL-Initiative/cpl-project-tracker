@@ -64,7 +64,11 @@
      address opens, so the number and the list always agree (Sam, 2026-11-05: a figure opens what it counts). */
   function statusIs(re) { return function (r) { return re.test(r.statusRaw || ""); }; }
   function noSkills(r) { return /^(In MAP, articulated|In MAP, no credit yet|Not in MAP)$/.test(r.statusRaw || "") && !((r.narrative || {}).skills || []).length; }
+  function asks(type) { return function (r) { return (r.mq.types || []).indexOf(type) >= 0; }; }
   var QUEUES = {
+    subjects: { list: [{ id: "look", label: "To look at", is: function (r) { return (r.mq.gaps || []).length > 0; } }, { id: "masters", label: "Master’s degree", is: asks("masters") },
+      { id: "specific", label: "A specific degree", is: asks("specific") }, { id: "anydegree", label: "Any degree", is: asks("any") }, { id: "noncredit", label: "Noncredit", is: function (r) { return !!r.mq.noncredit; } }],
+      name: "Show", all: "All common subjects" },
     local_codes: { list: [{ id: "open", label: "No curated common subject", is: function (r) { return r.open; } },
       { id: "none", label: "Not a subject", is: function (r) { return r.none; } }, { id: "noncredit", label: "Noncredit only", is: function (r) { return !r.credit && r.noncredit > 0; } },
       { id: "catalog", label: "Only the catalog prints it", is: function (r) { return r.side === "catalog"; } }, { id: "state", label: "Only the state list has it", is: function (r) { return r.side === "state"; } }],
@@ -918,6 +922,32 @@
     });
   }
 
+  /* What the Minimum Qualifications handbook (20th edition) says of each discipline, by its common subject code: kb/status/mq_view.json. The
+     handbook prints four codes under two names; the row that carries our name stands for the code. */
+  var MQ_VIEW = "kb/status/mq_view.json";
+  var MQ_RULE = { license_53410_1: "A license can stand in for a degree", credential_required: "A credential is required", noncredit_53412: "Its own rule for noncredit",
+    apprenticeship_53413: "Apprenticeship instructors have their own rule", dsps_53414: "Disabled student programs and services have their own rule",
+    learning_assistance_53415: "Learning assistance has its own rule", work_experience_53416: "Work experience has its own rule", licensed_occupations_53417: "A licensed occupation" };
+  function handbook(file) {
+    var by = {};
+    ((file && file.rows) || []).forEach(function (r) {
+      var at = by[r.code] = by[r.code] || { names: [], row: r };
+      at.names.push(r.name);
+      if (r.name === r.our_name) at.row = r;
+    });
+    return function (code, name) {
+      var at = by[code]; if (!at) return { row: {}, fields: [] };
+      var r = at.row, rules = (r.provisions || []).map(function (k) { return MQ_RULE[k] + " (" + file.provisions[k].section + ")"; });
+      return { row: r, fields: [
+        ["Name in the handbook", at.names.filter(function (n) { return n !== name; }).join("; ")],
+        ["What the handbook includes", r.areas || ""],
+        ["Degree the handbook asks for", (r.types || []).map(function (t) { return file.types[t]; }).join(". Also: ")],
+        ["Title 5 rule", rules.join("; ")],
+        ["State noncredit categories", (r.noncredit_categories || []).join(", ")],
+        ["To look at", (r.gaps || []).join(" ")]
+      ] };
+    };
+  }
   function loadSubjects() {
     return Promise.all([
       getJSON("kb/discipline_canonical_subj4.json"),
@@ -925,8 +955,10 @@
       getJSON("kb/top_cip_map.json").catch(function () { return {}; }),
       getJSON("kb/reference/cip_families_2020.json").catch(function () { return {}; }),
       fetchText("unified_courses_index.js").catch(function () { return ""; }),
-      filterFile()
+      filterFile(),
+      getJSON(MQ_VIEW).catch(function () { return null; })
     ]).then(function (three) {
+      var says = handbook(three[6]);
       var cipFam = (three[3] && three[3].families) || {}, own = (three[5] || {}).subjects || {}, localCodes = own.local_codes;
       META.local_codes.asOfCount = own.local_codes_all;
       // Common courses by subject prefix and kind: C-IDs, CCNs and M-IDs (Sam, 2026-12-19).
@@ -987,9 +1019,10 @@
         if (dr.description) { narrative.description = dr.description; narrative.descriptionSource = "Synthesized draft. " + (dr.description_from || ""); }
         if (dr.plos && dr.plos.length) narrative.plos = dr.plos.map(function (t, i) { return { text: t, source: i === dr.plos.length - 1 ? "Synthesized draft. " + (dr.plos_from || "") : "" }; });
         if (dr.skills && dr.skills.length) narrative.skills = [{ text: dr.skills.join(" · "), source: "Synthesized draft. " + (dr.skills_from || "") }];
+        var mq = says(d.canonical_subj4, name);
         return {
           title: name,
-          statusRaw: raw,
+          statusRaw: raw, mq: mq.row,
           code: d.canonical_subj4 || "", localCodes: localCodes ? localCodes[d.canonical_subj4] || 0 : null,
           primary: d.canonical_subj4 || "",
           note: d._notes || "",
@@ -1008,7 +1041,7 @@
             ["TOP code", top6 ? top6 + (d.top_modal_title ? " " + d.top_modal_title : "") : ""],
             ["TOP category", d.top_category_title ? (d.top_category_2digit ? d.top_category_2digit + " " : "") + d.top_category_title : ""],
             ["C-ID subject codes", (d.cid_subject_codes || []).join(", ")]
-          ])
+          ].concat(mq.fields))
         };
       });
       return { rows: rows, total: rows.length };
