@@ -57,6 +57,10 @@ const plain = (rows) => rows.map((r) => [r.course_id.replace(/::.*/, "::"), r.fi
   const pols = K.facts(await item("POLS M1007"))[0].lines.join(" ");
   check("(B) it says where the common subject came from, and how sure", /came from its TOP code.*50 of 100 sure/.test(pols), pols);
   check("(B) an empty answer is not saved", K.lacks(weld, { ruling: "move", to: [] }) && K.lacks(weld, { ruling: "name", name: "" }) && K.lacks(weld, { ruling: "name", name: weld.name }) && !K.lacks(weld, { ruling: "keep", to: [] }));
+  const said = (x, ans) => K.said(x, ans, String), lines = (x) => K.facts(x)[0].lines.join(" ");
+  check("(B) ⭐ it says where the other courses under the same local codes sit", /Of the 45 other common courses under that code, 41 sit in English, 3 in Welding, 1 in Accounting\./.test(lines(await item("POLS M1007"))), lines(await item("POLS M1007")));
+  check("(B) ⭐ a name another course of its subject carries is said before the save, and does not stop it", said(weld, { ruling: "name", name: "welding  symbols" }) === "name it welding  symbols (WELD M1005 already carries that name)" && !K.lacks(weld, { ruling: "name", name: "Welding Symbols" }), said(weld, { ruling: "name", name: "welding  symbols" }));
+  check("(B) a name of its own is not questioned", said(weld, { ruling: "name", name: "Welding One" }) === "name it Welding One" && !/already/.test(lines(weld)));
   /* (C) */
   const save = async (x, ans) => { const got = await K.check(x, ans, null, ["Art", "Welding", "Sign Language, American"], String); return got.stop || plain(got.rows).join("; "); };
   check("(C) ⭐ keep writes the ruling and its common subject", await save(weld, { ruling: "keep", to: [] }) === "_CCR_PROCEDURE_REQUEST:: | ccr_procedure_request | keep:; WELD M1003 | discipline | Welding", await save(weld, { ruling: "keep", to: [] }));
