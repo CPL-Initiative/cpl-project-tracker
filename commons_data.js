@@ -423,7 +423,7 @@
 
   var PW = { min: 300, max: 900, start: 480, step: 20 };   // the panel's width in px (Sam, 1:52 AM PT: 300 to 900; double-click resets)
   /* sort null means the default, resolved when the list draws (defaultSort); a person's own sort lasts the visit. */
-  var S = { view: "", filter: "all", platform: "", district: "", sort: null, q: "", open: null, panel: null, cause: null, pane: null, pw: PW.start };
+  var S = { words: "", view: "", filter: "all", platform: "", district: "", sort: null, q: "", open: null, panel: null, cause: null, pane: null, pw: PW.start };
   /* The list opens highest completeness first (Sam, 2026-11-14, #3310: "Opening the dashboard should show progress
      first"): the overall bar where the live read holds one, else program requirements passing. A sort is never stored. "auto" marks the default, so the words above the list say so and
      a heading's first click starts a person's own sort. */
@@ -456,10 +456,11 @@
      "unlisted", so the address opens it and the menu does not show it. */
   /* commons_program_records.js first: the ETA clock and the Active programs tile read the program-records figure it
      computes, the same one the Collect bar and the Priority List show (#3566). It registers no view. */
-  var EXT_FILES = [["commons_program_records.js", "CPL_PROGRAM_RECORDS"], ["commons_data_sharing.js", "CPL_CDC_SHARING"], ["commons_data_integrations.js", "CPL_CDC_INTEGRATIONS"], ["commons_eta_clock.js", "CPL_COMMONS_ETA"], ["commons_hunts.js", "CPL_COLLECT_HUNTS"]];
+  var EXT_FILES = [["commons_program_records.js", "CPL_PROGRAM_RECORDS"], ["commons_data_sharing.js", "CPL_CDC_SHARING"], ["commons_data_integrations.js", "CPL_CDC_INTEGRATIONS"], ["commons_eta_clock.js", "CPL_COMMONS_ETA"], ["commons_hunts.js", "CPL_COLLECT_HUNTS"], ["commons_gather_view.js", "CPL_COLLECT_GATHER"]];
   function exts() { return Array.isArray(window.CPL_CDC_EXT) ? window.CPL_CDC_EXT.filter(Boolean) : []; }
-  /* What a module may call: go to a view, and open a pane of its own in the side panel (the ETA clock's card, #3360). */
-  function extHost() { return { go: go, openPane: function (pane, fromEl) { openPane(null, pane, fromEl); } }; }
+  /* What a module may call: go to a view, open a pane of its own in the side panel (the ETA clock's card, #3360), and
+     read and set the words its view keeps in the address after a question mark (Gather: words: true). */
+  function extHost() { return { go: go, words: function () { return S.words; }, setWords: function (w) { S.words = w || ""; setAddress(); }, openPane: function (pane, fromEl) { openPane(null, pane, fromEl); } }; }
   /* A module's own panes (x.panes): each a word of the address with no college, drawn by the module (#3360). */
   function extPane(k) { var hit = null; exts().forEach(function (x) { if (!hit && x.panes && typeof x.panes[k] === "function") hit = x.panes[k]; }); return hit; }
   function loadExts() {
@@ -507,7 +508,7 @@
   function address() {
     if (EMBED.on) return embedAddress();
     /* A college opened from a view keeps the view under it (review of #3261): .../<view>/college/<slug>/<pane>. */
-    if (S.view) return "collect/" + S.view + viewTail();
+    if (S.view) return "collect/" + S.view + viewTail() + S.words;
     var a = "collect" + listRoute(S.filter, S.platform, S.district);
     var c = VIEW.M ? byId(VIEW.M, S.panel) : null;
     if (!c) return a + (S.pane ? paneRoute(S.pane) : "");
@@ -518,7 +519,9 @@
      at that cause's programs, S649), or what one of its links opens (a word of PANES, S649), each optional. A view
      (districts, slos, dictionary, apis) takes a pane that needs no college (source/<key>, entry/<slug>). */
   function parseRoute(route) {
-    var p = String(route || "").split("/").filter(Boolean), out = { view: "", filter: "all", platform: "", college: "", district: "", cause: "", pane: null };
+    /* What follows a question mark is a view's own words, kept as written; its module reads them (Gather). */
+    var h = String(route || ""), q = h.indexOf("?");
+    var p = (q < 0 ? h : h.slice(0, q)).split("/").filter(Boolean), out = { words: q < 0 ? "" : h.slice(q), view: "", filter: "all", platform: "", college: "", district: "", cause: "", pane: null };
     var i = 0;
     /* Own keys only: an inherited name (constructor, toString) is no view, pane or filter (COBIx on #3261). */
     if (p[0] && own(VIEWS, p[0])) { out.view = p[0]; i = 1; }
@@ -2027,6 +2030,7 @@
     ensureCss();
     var R = parseRoute(route), pcol = bySlug(M, R.college);
     S.view = R.view;
+    S.words = R.words && exts().some(function (x) { return x.words && own(x.views || {}, R.view); }) ? R.words : "";
     S.panel = pcol ? pcol.id : null;
     S.cause = pcol && R.cause && causesOf(pcol)[R.cause] ? R.cause : null;
     if (pcol) loadPrograms(pcol);
@@ -2038,7 +2042,7 @@
     if (pcol && S.pane && (S.pane.k === "slos" || S.pane.k === "plos")) loadOutcomes(pcol);
     var rf = own(FILTER_ALIAS, R.filter) ? FILTER_ALIAS[R.filter] : R.filter, f = filterOf(rf) ? rf : "all";
     /* A filter word the page does not know is repaired in the address, never kept. */
-    var fixFilter = (!R.view && R.filter && R.filter !== "all" && f === "all") || !!R.junk;
+    var fixFilter = (!R.view && R.filter && R.filter !== "all" && f === "all") || !!R.junk || R.words !== S.words;
     /* A card sets its own order (card: true) and the order lasts only while its card's list shows: on a filter change
        the default or a card's order gives way to the new card's, or to the default. A heading's order is the person's
        and stays for the visit. */
@@ -2287,7 +2291,7 @@
   function embedAddress() {
     var c = VIEW.M ? byId(VIEW.M, S.panel) : null;
     var head = "commons/bar/" + (S.view ? "more/" + S.view : "colleges" + listRoute(S.filter, S.platform, S.district));
-    if (!c) return head + (S.pane ? paneRoute(S.pane) : "");
+    if (!c) return head + (S.pane ? paneRoute(S.pane) : "") + S.words;
     return head + "/college/" + slugOf(c) + (S.pane ? paneRoute(S.pane) : S.cause && causesOf(c)[S.cause] ? "/cause/" + S.cause : "");
   }
   /* The side panel beside the view: the host gives up the panel's width while it is open (o.beside). */

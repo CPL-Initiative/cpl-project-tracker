@@ -90,13 +90,17 @@ function tab(opts) {
     url = String(url); init = init || {};
     if (/kb_curation/.test(url) && init.method) {
       const body = JSON.parse(init.body || "null");
-      writes.push({ url: url, method: init.method, body: body });
+      writes.push({ url: url, method: init.method, body: body, prefer: (init.headers || {}).Prefer || "" });
       const refused = (opts.refuseKeep && Array.isArray(body) && body.some((b) => b.field === "ccr_procedure_request")) || (opts.refuse && body && body.field === "ccr_procedure_request") || (opts.refuseDisc && body && !Array.isArray(body) && body.field === "discipline");
       return Promise.resolve({ ok: !refused, status: refused ? 403 : 201, json: () => Promise.resolve(null) });
     }
     if (/kb_curation/.test(url) && /ccr_procedure_request/.test(url)) {
       reads.push({ url: url, auth: (init.headers || {}).Authorization || "" });
       return ok((opts.ruled || []).map((x) => { const y = Object.assign({}, x); if (!/reviewer_email/.test(url)) delete y.reviewer_email; return y; }));
+    }
+    if (/kb_curation/.test(url) && /field=eq\.discipline&/.test(url)) {
+      reads.push({ url: url, disc: true });
+      return opts.discUnread ? Promise.resolve({ ok: false, status: 503, json: () => Promise.resolve({}) }) : ok(opts.saved ? [{ value: opts.saved }] : []);
     }
     if (/kb_curation/.test(url)) return ok([]);
     if (/ccr_doubt\.json/.test(url)) {
@@ -390,6 +394,7 @@ function noForm(t) {
     const kw = t.writes.find((w) => Array.isArray(w.body) && w.body.some((b) => b.field === "ccr_procedure_request" && JSON.parse(b.value).mid === "CNST M1009"));
     check("(13) ⭐ that Keep is one request with both rows, the reason and the common subject as it stands, so it cannot be half saved (#3447)", !!kw && kw.method === "POST" && kw.body.length === 2
       && kw.body[1].course_id === "CNST M1009" && kw.body[1].field === "discipline" && kw.body[1].value === "Construction" && !!kw.body[1].reviewer_email, JSON.stringify(kw && kw.body));
+    check("(13) ⭐ that Keep only adds: a save made meanwhile stands", !!kw && /^resolution=ignore-duplicates/.test(kw.prefer), kw && kw.prefer);
     check("(13) ⭐ with every course of the card accepted, the card's own Keep is saved", kp.mid === "CNST M1009" && kp.ruling === "keep", JSON.stringify(kp));
     await until(() => !rowOf("Tool and Equipment Applications"));
     check("(13) and the card leaves the list", !rowOf("Tool and Equipment Applications"));
@@ -404,6 +409,17 @@ function noForm(t) {
     check("(13) ⭐ a refused Keep says so on the row, and the card stays in doubt", !!row() && /Accepted under CNST M1009.*The card stays in doubt\. Not saved: the server answered 403/.test(txt(row())), row() && txt(row()));
     t.w.dispatchEvent(new t.w.Event("cpl-session-changed")); await sleep(60);
     check("(13) ⭐ it is asked once, however often the page draws again", t.writes.filter((w) => Array.isArray(w.body)).length === 1, String(t.writes.length));
+  }
+  // COBIx on #5525: the course editor may have saved a common subject since this page's files were built. The Keep reads it first.
+  for (const [opts, says, name] of [
+    [{ saved: "Welding" }, /Accepted under CNST M1009.*Welding was saved as the common subject of CNST M1009 after this page opened\. That save stands\./, "a common subject saved meanwhile stands: the Keep writes nothing and says so"],
+    [{ discUnread: true }, /The card stays in doubt\. Not saved: the common subject on file did not read \(the server answered 503\)\./, "the Keep writes nothing when the common subject on file does not read"]]) {
+    const t = tab(Object.assign({ signedIn: true }, opts));
+    const row = () => dataRows(t.d).find((r) => txt(cell(r, t.d, "Title")).indexOf("Tool and Equipment Applications") === 0);
+    await until(() => row() && row().querySelector(".ccl-row-acts button"));
+    Array.from(row().querySelectorAll(".ccl-row-acts button")).find((b) => txt(b) === "Accept").click();
+    await until(() => row() && says.test(txt(row())));
+    check("(13) ⭐ " + name, !!row() && says.test(txt(row())) && /stays in doubt/.test(txt(row())) === !opts.saved && !t.writes.some((w) => Array.isArray(w.body)) && t.reads.filter((r) => r.disc).length === 1, row() ? txt(row()).slice(-260) : "no row");
   }
   {
     const t = tab({});

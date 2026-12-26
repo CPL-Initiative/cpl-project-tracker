@@ -1285,23 +1285,36 @@
   }
   /* The one save of a common course left here: every course of a card in doubt is accepted or moved on its own row, so the card is kept. It writes the two
      rows the doubt round writes (commons_jobs.js), in one request: the reason, and the discipline, without which the fold does not count the ruling
-     (RULING_NEEDS). Every other edit of a common course is the course editor's, in College Collections (retirement item 15). */
+     (RULING_NEEDS). Every other edit of a common course is the course editor's, in College Collections (retirement item 15).
+     The common subject on file is read first (COBIx on #5525): a card in doubt has none saved, so one found here was saved after this page's
+     files were built, and it stands. The request only adds, so a save made between the read and the write stands too. */
   function ccKeep(c, card) {
     /* Said on the card's rows too, where Accept was pressed. MEMB.kept stays set: afterMember runs on every draw, so clearing it would ask without end. */
-    function fail(words) {
+    function fail(words, answered) {
       CC.busy = false; CC.said[c.id] = words;
-      membersOf(c.id).forEach(function (x) { MEMB.said[assignKey(x.ctrl)] = "The card stays in doubt. " + words; });
+      membersOf(c.id).forEach(function (x) { MEMB.said[assignKey(x.ctrl)] = (answered ? "" : "The card stays in doubt. ") + words; });
       ccRedraw();
     }
     CC.busy = true; CC.said[c.id] = "Saving…"; ccRedraw();
     ccFresh().then(function (sess) {
       if (!sess) return fail("Your sign-in has ended. Sign in again, then save.");
+      return fetch(REST + "/kb_curation?select=value&field=eq.discipline&course_id=eq." + encodeURIComponent(c.id),
+        { headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + sess.access_token } }).then(function (res) {
+        if (!res.ok) throw new Error("the common subject on file did not read (the server answered " + res.status + ")");
+        return res.json();
+      }).then(function (on) {
+        if (on.length) return fail(on[0].value + " was saved as the common subject of " + c.id + " after this page opened. That save stands.", true);
+        return file(sess);
+      });
+    }).catch(function (e) { fail("Not saved: " + ((e && e.message) || "the network failed") + "."); });
+    function file(sess) {
       var when = new Date().toISOString().replace(/\.\d+Z$/, "Z");
       var v = { mid: c.id, title: c.title || card.title, discipline_was: c.disc || card.discipline, ruling: "keep", to: null, words: "Every course accepted or moved on its row.",
         similar: false, signals: { why: card.why || [], desc: card.desc || [], votes: card.votes || {} } };
       var rows = [{ course_id: RULE_PREFIX + when + "-" + c.id.replace(/\s+/g, "_"), field: RULE_FIELD, value: JSON.stringify(v), reviewer_email: sess.email }];
       if (c.disc) rows.push({ course_id: c.id, field: "discipline", value: c.disc, reviewer_email: sess.email });
-      return fetch(REST + "/kb_curation", { method: "POST", headers: ccHeaders(sess), body: JSON.stringify(rows) }).then(function (res) {
+      return fetch(REST + "/kb_curation", { method: "POST", headers: Object.assign(ccHeaders(sess), { Prefer: "resolution=ignore-duplicates,return=minimal" }),
+        body: JSON.stringify(rows) }).then(function (res) {
         if (!res.ok) return fail("Not saved: the server answered " + res.status + ". Only a reviewer on the list may rule.");
         CC.busy = false;
         (JOBS.rulings = JOBS.rulings || {})[c.id] = { v: v, who: sess.email, at: when.slice(0, 10) };
@@ -1310,7 +1323,7 @@
         CC.said[c.id] = "Kept" + (c.disc ? " " + c.disc : "") + ". The daily sync folds it into the reference.";
         ccRedraw();
       });
-    }).catch(function (e) { fail("Not saved: " + ((e && e.message) || "the network failed") + "."); });
+    }
   }
   /* On purpose (COBIx on #3519, finding 4): the "Has ..." filters say what a record carries, so a kept record still
      appears under its M-ID, C-ID or CCN and stays findable. "Needs an M-ID" is the gap pile, work waiting to be done:
@@ -2088,7 +2101,7 @@
 
     // Courses | Programs view toggle
     var seg = el("div", { "class": "cplcoci-viewseg" });
-    [["progress", "Progress"], ["courses", "Courses"], ["gather", "Gather"], ["programs", "Programs"]].forEach(function (v) {
+    [["progress", "Progress"], ["courses", "Courses"], ["programs", "Programs"]].forEach(function (v) {
       var b = el("button", { "class": "cplcoci-viewbtn" + (state.view === v[0] ? " on" : ""),
         type: "button", "aria-pressed": state.view === v[0] ? "true" : "false" }, [v[1]]);
       b.onclick = function () { if (state.view !== v[0]) { state.view = v[0]; renderShell(); } };
@@ -2099,9 +2112,6 @@
     if (state.view === "progress") {
       r.appendChild(el("div", { id: "cplcoci-progress" }, []));
       renderProgressView();
-    } else if (state.view === "gather") {
-      r.appendChild(el("div", { id: "cplcoci-gather-mount" }, []));
-      renderGatherView();
     } else if (state.view === "programs") {
       r.appendChild(el("div", { "class": "cplcoci-toolbar", id: "cplcoci-toolbar" }, []));
       r.appendChild(el("div", { id: "cplcoci-table-wrap", "class": "cplcoci-wrap" }, []));
@@ -2117,19 +2127,18 @@
     if (s) { clearNode(s); s.appendChild(document.createTextNode(text)); }
   }
 
-  /* ── Gather (S725): courses whose words match, into one common course ──────────
-     Sam, 2026-11-24: "move all the mids with adapt in the title to one mid" and the local courses with adapt in theirs,
-     after "a quick view to uncheck any that don't belong"; then "we can reuse this gather for other cases by changing
-     variables". commons_gather.js draws it from today's common courses (unified_courses_data.js), the Courses List's
-     rows with today's M-IDs (listBuild) and the catalog descriptions on request; its saves are kb_curation merge_into
-     rows, insert-only. Its words, subjects and target are its address (#coci-lookup/gather?w=...). */
-  var GATHER = { api: null, loading: false, failed: null, details: null };
+  /* ── What Gather reads (S725) ─────────────────────────────────────────────────
+     Gather joins the courses whose words match into one common course. It is a view of the Collect bar's More tab
+     (#commons/bar/more/gather, commons_gather_view.js; retirement item 15). This file holds what it reads: today's common courses, the Courses
+     List's rows with today's M-IDs (listBuild), the catalog descriptions on request, and the sign-in. */
+  var GATHER = { loading: null, details: null };
   function gatherCommons() {
-    var U = window.CPL_UNIFIED_COURSES;
-    if (GATHER.rows && GATHER.rows.U === U) return GATHER.rows.list;
+    /* members counts the course's own list of local courses: the course file's number is from before merges were folded in. */
+    var U = window.CPL_UNIFIED_COURSES, M = window.CPL_UC_MEMBERS, own = (M && M.members) || {};
+    if (GATHER.rows && GATHER.rows.U === U && GATHER.rows.M === M) return GATHER.rows.list;
     var list = ((U && U.rows) || []).filter(function (c) { return c && c.id && c.kind === "Course"; }).map(function (c) {
-      return { id: c.id, title: c.title || "", disc: c.disc || "", units: c.units, umin: c.umin, umax: c.umax, members: c.members || 0 }; });
-    GATHER.rows = { U: U, list: list };
+      return { id: c.id, title: c.title || "", disc: c.disc || "", units: c.units, umin: c.umin, umax: c.umax, members: own[c.id] ? own[c.id].length : c.members || 0 }; });
+    GATHER.rows = { U: U, M: M, list: list };
     return list;
   }
   function gatherCcDesc(id, cb) {
@@ -2140,50 +2149,20 @@
     var run = function () { var D1 = window.CPL_UC_DETAILS || {}, w = GATHER.details; GATHER.details = null; w.forEach(function (x) { x[1]((D1[x[0]] && D1[x[0]].d) || ""); }); };
     if (window.CPL_TABS && CPL_TABS.loadScript) CPL_TABS.loadScript("unified_courses_details.js", "CPL_UC_DETAILS", run); else run();
   }
-  function renderGatherView() {
-    setSub("gather courses whose words match into one common course");
-    var node = document.getElementById("cplcoci-gather-mount");
-    if (!node) return;
-    clearNode(node);
-    var ready = window.CPL_COMMONS_GATHER && window.CPL_UNIFIED_COURSES && window.CPL_UC_MEMBERS;
-    if (ready) {
-      if (!GATHER.api) GATHER.api = window.CPL_COMMONS_GATHER.create({
-        tab: TAB, rest: REST, anon: SUPABASE_ANON,
-        commons: gatherCommons,
-        locals: function () { return listBuild().rows; },
-        session: ccSession, fresh: ccFresh,
-        desc: withDesc, ccDesc: gatherCcDesc, outcomes: withOutcomes,
-        signIn: function (mount) {
-          var SI = window.CPL_REVIEWER_SIGNIN;
-          if (SI && typeof SI.mountInto === "function") SI.mountInto(mount, { title: "Sign in to gather courses",
-            blurb: "A reviewer signed in with the magic link saves a gather: one merge or move row per course, each one undoable.", returnTab: TAB });
-          else mount.appendChild(el("p", { "class": "cplcoci-meta" }, ["The sign-in box did not load here; sign in from the header, then come back."]));
-        },
-        onAddress: function (addr) { try { history.replaceState(null, "", "#" + addr); } catch (e) {} }
-      });
-      GATHER.api.render(node);
-      return;
-    }
-    var T = window.CPL_TABS;
-    if (GATHER.failed || !T || typeof T.loadScript !== "function") {
-      node.appendChild(el("div", { "class": "cplcoci-empty", role: "alert" }, ["Gather could not be loaded (" + (GATHER.failed || "no script loader") + "). Reload the tab to try again."]));
-      return;
-    }
-    node.appendChild(el("div", { "class": "cplcoci-empty", role: "status" }, ["Loading Gather, today's common courses and their local courses…"]));
-    if (GATHER.loading) return;
-    GATHER.loading = true;
-    var left = 3;
-    function done() {
-      if (--left) return;
-      GATHER.loading = false;
-      GATHER.failed = !window.CPL_COMMONS_GATHER ? "commons_gather.js did not arrive" : !window.CPL_UNIFIED_COURSES ? "unified_courses_data.js did not arrive"
-        : !window.CPL_UC_MEMBERS ? "unified_courses_members.js did not arrive" : null;
-      LIST.memo = null;
-      if (state.view === "gather") renderGatherView();
-    }
-    T.loadScript("commons_gather.js", "CPL_COMMONS_GATHER", done);
-    T.loadScript("unified_courses_data.js", "CPL_UNIFIED_COURSES", done);
-    T.loadScript("unified_courses_members.js", "CPL_UC_MEMBERS", done);
+  /* The files Gather reads, each loaded once; a file that does not arrive is named. */
+  function gatherReady() {
+    var T = window.CPL_TABS, left = [["commons_gather.js", "CPL_COMMONS_GATHER"], ["coci_lookup_data.js", "CPL_COCI_LOOKUP"],
+      ["unified_courses_data.js", "CPL_UNIFIED_COURSES"], ["unified_courses_members.js", "CPL_UC_MEMBERS"]].filter(function (f) { return !window[f[1]]; });
+    if (left.length && !(T && typeof T.loadScript === "function")) return Promise.reject(new Error("no script loader"));
+    if (GATHER.loading) return GATHER.loading;
+    GATHER.loading = Promise.all(left.map(function (f) {
+      return new Promise(function (res, rej) { T.loadScript(f[0], f[1], function () { if (window[f[1]]) res(); else rej(new Error(f[0] + " did not arrive")); }); });
+    })).then(function () { GATHER.loading = null; state.data = window.CPL_COCI_LOOKUP; LIST.memo = null; }, function (e) { GATHER.loading = null; throw e; });
+    return GATHER.loading;
+  }
+  function gatherReads() {
+    return { rest: REST, anon: SUPABASE_ANON, commons: gatherCommons, locals: function () { return listBuild().rows; },
+      session: ccSession, fresh: ccFresh, desc: withDesc, ccDesc: gatherCcDesc, outcomes: withOutcomes };
   }
 
   // ── Courses view: the Courses List ────────────────────────────────────────
@@ -2529,9 +2508,7 @@
     state.data = window.CPL_COCI_LOOKUP;
     /* #coci-lookup/progress opens the Progress view (the Commons' Common Courses card links there); the tab still
        opens on the Courses List. */
-    var parts = String(location.hash || "").replace(/^#/, "").split("/");
     routeView();
-    if (parts[0] === TAB && /^gather(\?|$)/.test(parts[1] || "")) state.view = "gather";
     if (!routeList()) focusView();
     renderShell();
   }
@@ -2568,16 +2545,12 @@
   window.addEventListener("hashchange", function () {
     if (!_booted || !state.data) return;
     if (routeList() || routeView()) { renderShell(); return; }
-    // A gather address opens Gather on its words (a linked or rerun gather); the view's own address writes never fire this.
-    var h = String(location.hash || "").replace(/^#/, ""), p = h.split("/");
-    if (p[0] === TAB && /^gather(\?|$)/.test(p[1] || "") && !(GATHER.api && GATHER.api.address() === h)) { GATHER.api = null; state.view = "gather"; renderShell(); }
   });
   /* The view a sign-in link returns to (cpl_session.js viewAddress): the address routeFromHash reads, built from
      what is on screen. Reads state.ls without listState(), so asking never creates or consumes List state. */
   if (window.CPL_SESSION && CPL_SESSION.viewAddress) CPL_SESSION.viewAddress(TAB, function () {
     var f = state.ls && state.ls.f;
     if (state.view === "courses" && f && LIST_FILTERS.some(function (x) { return x[0] === f; })) return TAB + "/list/" + f;
-    if (state.view === "gather" && GATHER.api) return GATHER.api.address();
     return state.view === "courses" ? TAB : TAB + "/" + state.view;   /* the tab opens on its Courses List; /courses is the Commons' list now */
   });
   // A new visit drops the List's filters, sort, selection and open drawer (tabs never remember a
@@ -2607,6 +2580,8 @@
       _booted = true;
       init();
     },
+    /* What Gather, a view of Collect, reads from here (commons_gather_view.js). */
+    gather: { ready: gatherReady, reads: gatherReads },
     // test hooks
     _state: state,
     _init: init,

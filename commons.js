@@ -226,21 +226,24 @@
      sub is a College Data Collection filter (the Colleges tab) or view (the More tab); tail is what a college's side
      panel shows (a pane or a cause). */
   function barOf(h) {
-    var m = /^#?commons\/bar\/([a-z]+)((?:\/[^/]+)*)\/?$/.exec(String(h || ""));
+    /* A view's own words (after a question mark, Gather) ride with sub, as written. */
+    var h0 = String(h || ""), q = h0.indexOf("?"), m = /^#?commons\/bar\/([a-z]+)((?:\/[^/]+)*)\/?$/.exec(q < 0 ? h0 : h0.slice(0, q));
     if (!m) return null;
     var p = m[2].split("/").filter(Boolean).map(plain), i = p.indexOf("college");
-    return { tab: m[1], sub: (i < 0 ? p : p.slice(0, i)).join("/"), college: i < 0 ? "" : p[i + 1] || "", tail: i < 0 ? "" : p.slice(i + 2).join("/") };
+    return { tab: m[1], sub: (i < 0 ? p : p.slice(0, i)).join("/") + (q >= 0 && p.length && i < 0 ? h0.slice(q) : ""), college: i < 0 ? "" : p[i + 1] || "", tail: i < 0 ? "" : p.slice(i + 2).join("/") };
   }
   /* An old College Data Collection address (#collect[/...]) as the same view in the Commons bottom bar (Sam, 2026-12-04,
      7:30 AM PT: any click that opens a new view opens it in a side or bottom bar on the page), so no link breaks. The
      hunt rows open in Sources; a College Data Collection view in More; the list, a filter, a college and its panes in
      Colleges. */
-  var COLLECT_MORE = /^(districts|slos|dictionary|apis|outlines-blocked|integrations|sharing|eta)$/;
+  var COLLECT_MORE = /^(districts|slos|dictionary|apis|outlines-blocked|integrations|sharing|eta|gather)$/;
   function collectToBar(rest) {
-    var p = String(rest || "").replace(/^#?(?:commons\/)?(?:collect|data)\/?/, "").split("/").filter(Boolean);
+    /* What follows a question mark is the view's own words (Gather), kept as written. */
+    var h = String(rest || ""), q = h.indexOf("?"), words = q < 0 ? "" : h.slice(q);
+    var p = (q < 0 ? h : h.slice(0, q)).replace(/^#?(?:commons\/)?(?:collect|data)\/?/, "").split("/").filter(Boolean);
     if (p[0] === "hunts") return "commons/bar/sources";
     if (p[0] === "clock") p = ["eta"].concat(p.slice(1));
-    if (p[0] && COLLECT_MORE.test(p[0])) return "commons/bar/more/" + p.join("/");
+    if (p[0] && COLLECT_MORE.test(p[0])) return "commons/bar/more/" + p.join("/") + words;
     return "commons/bar/colleges" + (p.length ? "/" + p.join("/") : "");
   }
   /* Wave 1 item 6: retired Commons hashes land on the surviving view. The decision record is kept. */

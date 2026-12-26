@@ -1,5 +1,5 @@
 // Gather's saved filters (S726): commons_gather.js reads gather_filters, saves through gather_filter_save(), retires
-// through gather_filter_retire(), and opens a filter from #coci-lookup/gather?f=<slug>.
+// through gather_filter_retire(), and opens a filter from #commons/bar/more/gather?f=<slug>.
 // Guards:
 //   (1) the address carries f, reads it back, and drops anything that is not a slug;
 //   (2) signed out, the card offers a sign-in and reads nothing;
@@ -41,7 +41,7 @@ function boot(sess, hash) {
   };
   w.eval(SRC);
   const addrs = [];
-  const api = w.CPL_COMMONS_GATHER.create({ tab: "coci-lookup", rest: "https://db/rest/v1", anon: "anon", hash: () => w.location.hash,
+  const api = w.CPL_COMMONS_GATHER.create({ tab: "commons/bar/more", rest: "https://db/rest/v1", anon: "anon", hash: () => w.location.hash,
     commons: () => COMMONS.map((c) => Object.assign({}, c)), locals: () => [],
     session: () => sess, fresh: () => Promise.resolve(sess), signIn: (m) => { m.textContent = "SIGN-IN BOX"; },
     onAddress: (a) => addrs.push(a) });
@@ -56,20 +56,20 @@ const SESS = { access_token: "tok", email: "me@example.org" };
   {
     const { w } = boot(null);
     const G = w.CPL_COMMONS_GATHER;
-    const a = G.address("coci-lookup", { w: "adapt", look: "title", cs: "", ls: "", to: "", f: "adapted-pe" });
-    check("(1) the address carries f first", a === "coci-lookup/gather?f=adapted-pe&w=adapt", a);
+    const a = G.address("commons/bar/more", { w: "adapt", look: "title", cs: "", ls: "", to: "", f: "adapted-pe" });
+    check("(1) the address carries f first", a === "commons/bar/more/gather?f=adapted-pe&w=adapt", a);
     check("(1) f reads back", G.readAddress("#" + a).f === "adapted-pe", JSON.stringify(G.readAddress("#" + a)));
-    check("(1) a value that is not a slug is dropped", G.readAddress("#coci-lookup/gather?f=Bad%20Name%3Cx%3E").f === "", "slug only");
+    check("(1) a value that is not a slug is dropped", G.readAddress("#commons/bar/more/gather?f=Bad%20Name%3Cx%3E").f === "", "slug only");
   }
   {
-    const { doc, calls } = boot(null, "#coci-lookup/gather?f=adapted-pe");
+    const { doc, calls } = boot(null, "#commons/bar/more/gather?f=adapted-pe");
     await sleep(5);
     check("(2) signed out, a sign-in fold", /Reviewers: sign in/.test(txt(card(doc))) && !!card(doc).querySelector("details"), txt(card(doc)));
     check("(2) signed out, the address's filter is named", /saved filter adapted-pe/.test(txt(card(doc))), txt(card(doc)));
     check("(2) signed out, nothing is read", !calls.some((c) => /gather_filters/.test(c.url)), calls.map((c) => c.url).join(" "));
   }
   {
-    const { doc, calls, api } = boot(SESS, "#coci-lookup/gather?f=adapted-pe");
+    const { doc, calls, api } = boot(SESS, "#commons/bar/more/gather?f=adapted-pe");
     await sleep(20);
     const r = calls.filter((c) => /gather_filters\?/.test(c.url))[0];
     check("(3) the filters are read once with the reviewer's token", !!r && r.headers.Authorization === "Bearer tok" && calls.filter((c) => /gather_filters\?/.test(c.url)).length === 1, r && JSON.stringify(r.headers));
@@ -89,7 +89,7 @@ const SESS = { access_token: "tok", email: "me@example.org" };
     check("(7) retiring the open filter drops f", S.q.f === "", JSON.stringify(S.q));
   }
   {
-    const { doc, calls, addrs, api } = boot(SESS, "#coci-lookup/gather?w=adapt%20swim&ls=ADAPT");
+    const { doc, calls, addrs, api } = boot(SESS, "#commons/bar/more/gather?w=adapt%20swim&ls=ADAPT");
     await sleep(20);
     const nm = doc.getElementById("cg-fname"); nm.value = "Adapt swim"; nm.dispatchEvent(new doc.defaultView.Event("input"));
     const nt = doc.getElementById("cg-fnote"); nt.value = "for the nightly run"; nt.dispatchEvent(new doc.defaultView.Event("input"));
@@ -102,8 +102,8 @@ const SESS = { access_token: "tok", email: "me@example.org" };
     check("(5) the name, note and five query fields", p && p.name === "Adapt swim" && p.note === "for the nightly run" &&
       JSON.stringify(Object.keys(p.query).sort()) === JSON.stringify(["cs", "look", "ls", "to", "w"]) && p.query.w === "adapt swim" && p.query.ls === "ADAPT", p && JSON.stringify(p));
     check("(5) never who saved it", p && !("saved_by" in p) && !/me@example\.org/.test(JSON.stringify(sv.body)), JSON.stringify(sv && sv.body));
-    check("(5) the address takes f", addrs[addrs.length - 1] === "coci-lookup/gather?f=adapt-swim&w=adapt%20swim&ls=ADAPT", addrs[addrs.length - 1]);
-    check("(5) the result is said with its address", /Saved as Adapt swim\. The team opens it at #coci-lookup\/gather\?f=adapt-swim/.test(txt(card(doc))), txt(card(doc)));
+    check("(5) the address takes f", addrs[addrs.length - 1] === "commons/bar/more/gather?f=adapt-swim&w=adapt%20swim&ls=ADAPT", addrs[addrs.length - 1]);
+    check("(5) the result is said with its address", /Saved as Adapt swim\. The team opens it at #commons\/bar\/more\/gather\?f=adapt-swim/.test(txt(card(doc))), txt(card(doc)));
     const inp = doc.getElementById("cg-w"); inp.value = "adapt swim -dive"; inp.dispatchEvent(new doc.defaultView.Event("input"));
     check("(6) changing a field drops f", api._state.q.f === "" && addrs[addrs.length - 1].indexOf("f=") < 0, addrs[addrs.length - 1]);
   }

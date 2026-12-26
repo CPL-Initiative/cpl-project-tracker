@@ -1076,6 +1076,14 @@ async function seedCommonsBar(page, theme) {
   await page.waitForTimeout(300);
 }
 
+// Gather in the Collect bar's More tab (retirement item 15), on the words of a real gather, so both of its tables draw.
+async function seedGather(page, theme) {
+  await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "commons/bar/more/gather?w=adapt") location.hash = "commons/bar/more/gather?w=adapt"; });
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await page.waitForFunction(() => document.querySelectorAll("#cmf-cview .cg-wrap tbody tr").length > 20, null, { timeout: 120000 });
+  await page.waitForTimeout(400);
+}
+
 // An ASE certification's credit at every college, in the Credentials list's sidebar (Wave 2 item 8 folded #commons/ase in).
 // The keyboard and reflow passes open the bare file, so the seed names the address itself.
 async function seedCommonsAse(page, theme) {
@@ -4316,6 +4324,22 @@ module.exports = {
     routes: [{ hash: "commons/bar/outlines", name: "bar-outlines-dark" }],
     widths: [390, 1280],
     seed: (page) => seedCommonsBar(page, "dark"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-bar-gather": {
+    file: "index.html",
+    title: "CPL Commons: Gather in the Collect bar's More tab",
+    routes: [{ hash: "commons/bar/more/gather?w=adapt", name: "bar-gather" }],
+    widths: [390, 1280],
+    seed: (page) => seedGather(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-bar-gather-dark": {
+    file: "index.html",
+    title: "CPL Commons: Gather in the Collect bar's More tab, dark",
+    routes: [{ hash: "commons/bar/more/gather?w=adapt", name: "bar-gather-dark" }],
+    widths: [390, 1280],
+    seed: (page) => seedGather(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   /* ── The Commons data dashboard, slice 1 (#3215): the statewide figures and the college list ──

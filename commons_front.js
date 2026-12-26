@@ -2366,7 +2366,7 @@
     var host = CBAR.open && CDC_TABS[CBAR.tab] ? document.getElementById("cmf-cview-cdc-" + CBAR.tab) : null;
     if (!host) { if (X.unembed) X.unembed(); return; }
     var fresh = CBAR.fresh; CBAR.fresh = false;
-    X.embed(host, { route: CBAR.sub, college: CBAR.college ? CBAR.college + (CBAR.tail ? "/" + CBAR.tail : "") : "", fresh: fresh, data: CBAR.M && CBAR.M.cdc ? CBAR.M.cdc.raw : null,
+    return X.embed(host, { route: CBAR.sub, college: CBAR.college ? CBAR.college + (CBAR.tail ? "/" + CBAR.tail : "") : "", fresh: fresh, data: CBAR.M && CBAR.M.cdc ? CBAR.M.cdc.raw : null,
       keep: function (t) { return t.l !== PROG_ON_TAB; }, beside: cdcBeside, onAddress: cdcMoved, navOnly: CBAR.tab === "more" && !CBAR.sub });
   }
   /* College Data Collection moved (a filter, a college's panel, a view): the bar follows it, and its address with it. */
@@ -2406,6 +2406,18 @@
     return k && H && H.rows ? H.rows.filter(function (r) { return r.key === k; })[0] || null : null;
   }
   function huntRowId(k) { return k ? "cmf-hunt-" + String(k).replace(/[^A-Za-z0-9_-]/g, "-") : null; }
+  /* An address that names a view of the More tab shows that view: the bar scrolls past the tab's own lines to the row of
+     views. The view may still be loading, so its place is made as tall as the bar first. */
+  function showMoreView() {
+    var bar = document.getElementById("cmf-cview"), host = document.getElementById("cmf-cview-cdc-more");
+    if (!bar || !host || CBAR.tab !== "more" || !CBAR.sub) return;
+    for (var n = host.parentNode; n && n !== bar.parentNode; n = n.parentNode) {
+      if (n.scrollHeight <= n.clientHeight + 1 || !/auto|scroll/.test(getComputedStyle(n).overflowY)) continue;
+      host.style.minHeight = n.clientHeight + "px";
+      n.scrollTop += host.getBoundingClientRect().top - n.getBoundingClientRect().top;
+      return;
+    }
+  }
   function showHuntAt(noFocus) {
     var H = CBAR.M && CBAR.M.huntsFile, at = huntAt(H), row = at ? document.getElementById(huntRowId(at.key)) : null;
     if (!row) return;
@@ -2575,12 +2587,13 @@
       if (b) { b.setAttribute("aria-selected", on ? "true" : "false"); b.setAttribute("tabindex", on ? "0" : "-1"); }
       if (pn) { if (on) pn.removeAttribute("hidden"); else pn.setAttribute("hidden", ""); }
     });
-    if (drawn || cdcMove || !CDC_TABS[CBAR.tab]) mountCdc();
+    var mounted = drawn || cdcMove || !CDC_TABS[CBAR.tab] ? mountCdc() : null;
     sizeBar(CBAR.h);
     setBarAddress(!!o.push && !was);
     var f = o.focus || o.focusTab ? document.getElementById("cmf-cview-tab-" + CBAR.tab) : null;
     if (f && f.focus) f.focus();
     else if (CBAR.tab === "sources" && CBAR.sub && drawn) showHuntAt();
+    if (CBAR.tab === "more" && CBAR.sub && drawn) Promise.resolve(mounted).then(showMoreView);
     return true;
   }
   function closeCollectBar(o) {
