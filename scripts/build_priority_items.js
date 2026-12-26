@@ -36,7 +36,7 @@ const LIVE_OVERLAY = {
   misfile: ROUND("ccr_procedure_request", "kb/reference/misfile_rulings.json"),
   doubt: ROUND("ccr_procedure_request"),
   confirm: ROUND("discipline and discipline_bulk_confirm"),
-  codes: ROUND("subject_decision"),
+  codes: ROUND("subject_decision"), codenames: ROUND("subject_decision"),
   foldlook: ROUND("cid_pattern_fold_look", "kb/reference/foldlook_rulings.json"),
   foldretire: ROUND("cid_pattern_fold_retire", "kb/reference/foldretire_rulings.json"),
   nosubj: ROUND("subj_override", "kb/reference/nosubj_subject_rulings.json")
