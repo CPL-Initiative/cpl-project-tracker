@@ -72,7 +72,8 @@ async function until(fn, ms) { const end = Date.now() + (ms || 6000); while (!fn
   const word = $("#ccol-vision-open"), open = () => $("#ccol-vision");
   check("(4) ⭐ the word stands after the subtitle, in the same sentence line", !!word && word.tagName === "BUTTON" && txt(word) === "Vision Statement" && /everywhere\. Vision Statement$/.test(txt(word.parentNode)), txt(word && word.parentNode));
   word.click(); await wait(30);
-  const said = txt(open());
+  const words = (e) => { const t = [], k = d.createTreeWalker(e, 4); while (k.nextNode()) t.push(k.currentNode.nodeValue); return t.join(" ").replace(/\s+/g, " "); };   /* joined with a space, so a name at the start of a line still stands alone */
+  const said = words(open());
   check("(4) ⭐ it opens a dialog with a name", !!open() && open().tagName === "DIALOG" && open().hasAttribute("open") && txt(d.getElementById(open().getAttribute("aria-labelledby"))) === "Vision Statement");
   check("(4) ⭐ the limelight is on others: committees, COCI, the Program Pathways Mapper, the California Virtual Campus, CPL teams and the schools", ["curriculum committees", "COCI", "Program Pathways Mapper", "California Virtual Campus", "College CPL teams", "Adult schools", "high schools", "noncredit"].every((x) => said.indexOf(x) >= 0) && !/CPL Initiative/.test(said), said.slice(0, 200));
   const vq = (q) => open().querySelector(q), vqa = (q) => [].slice.call(open().querySelectorAll(q));

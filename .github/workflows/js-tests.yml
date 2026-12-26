@@ -3589,6 +3589,11 @@ jobs:
       - name: Session spend parser (kb/_build_session_spend.py)
         if: matrix.shard == 4
         run: python3 tests/session_spend_build_test.py
+
+      # The figures in the database view of College Collections, counted at each publish (Sam, 2026-12-26).
+      - name: Figures of the database view (kb/_build_how_numbers.py)
+        if: matrix.shard == 4
+        run: python3 tests/how_numbers_test.py
       # The blocked-catalog hunt: one to-do on the College Data Collection page and the Commons (S678, #3464 item 8).
       - name: Blocked-catalog to-do (kb/_blocked_catalogs.py)
         if: matrix.shard == 5

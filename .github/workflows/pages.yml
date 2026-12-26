@@ -150,6 +150,14 @@ jobs:
       - name: Build the sessions' spend from the handoffs
         run: python3 kb/_build_session_spend.py --out _site/kb/status/session_spend.json || echo "::warning title=Session spend not built::kb/_build_session_spend.py failed; the ETA clock shows the billing figures alone."
 
+      # The figures in the database view of College Collections (Sam, 2026-12-26). Counted here into _site and never committed.
+      - name: Count the figures for the database view
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          merged=$(gh api -X GET search/issues -f q="repo:${{ github.repository }} is:pr is:merged" --jq .total_count || true)
+          python3 kb/_build_how_numbers.py --out _site/kb/status/how_numbers.json --merged "$merged" || echo "::warning title=Figures not counted::kb/_build_how_numbers.py failed; the database view leaves its figures out"
+
       # Cache-bust the published assets. Sam, 2026-08-22: "I fear users may be
       # looking at stale screens." index.html shipped 38 <script> tags with no
       # version query, and COBI lazy-loads 34 more tab modules by name — so a

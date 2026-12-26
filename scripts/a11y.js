@@ -823,6 +823,7 @@ function MOTION(known) {
                a control the reader can reveal still has to show its focus. */
             const shut = [...document.querySelectorAll("details:not([open])")];
             shut.forEach((d) => { d.open = true; });
+            const over = document.querySelectorAll("dialog:modal"), top = over[over.length - 1];
             document.querySelectorAll('a[href],button,input:not([type="hidden"]),select,textarea,[tabindex="0"]').forEach((el) => {
               if (el.getBoundingClientRect().height === 0) return;
               /* ⚠️ A DISABLED CONTROL CANNOT TAKE FOCUS, SO IT HAS NOTHING TO
@@ -843,7 +844,6 @@ function MOTION(known) {
                  design, and every control in it read as "no ring". The same
                  controls are measured on the routes where they are live. */
               if (el.closest("[inert]")) return;
-              const over = document.querySelectorAll("dialog:modal"), top = over[over.length - 1];
               if (top && !top.contains(el)) return;   /* showModal() makes the page inert without the mark */
               /* Nor can a control under visibility:hidden: the funding film's
                  closing link (2026-10-26) sits in a scene drawn only when the
