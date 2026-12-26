@@ -10,7 +10,7 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (05:34Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (05:36Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **CHECKPOINT DONE: [#5506](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5506)** (light; MERGED 03:28Z). Three memory rows written, `proposed`, each logged: `p-page-file-must-be-published-s879`, `p-retired-page-strands-its-controls-s879`, `o-key-numbers-open-what-they-count-s879`. No friction issue this time. The older live notes, whole: `cc1/notes_before_cp3.md`, and this branch's commit `1160ed4b`.
 
@@ -22,10 +22,9 @@ You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a
 
 **#5508 is read back live (05:30Z):** a plain `#commons` asks for two Commons scripts, seven with the bar open, no page error.
 
-**NOW: #5487** (*Live data checks*; newest failure run `51877185413` on `d2ef1294`; cron 23 past 1,5,9,13,17,21). THREE tests fail on live data:
-  - `innovation_showcase_pages` (4) *every story has its photo: celeste, jeremiah* and `library_team_library` *every My CPL Story photo is read from the story view: 38* (it wants 40, `stories.json`'s length). CAUSE: the team published Celeste L. and Jeremiah R. on Dec 25 (`cpl_stories`, updated 14:34Z). Neither has an upload in COBI (`photo_path` null); each has a `photo_url` on the MAP website's staging server, `staging2.map.rccd.edu/wp-content/uploads/2026/12/`. `scripts/stories_sync.py` (304 to 307) means to fetch that for a new story; the build says *no photo for celeste; the slide shows 'Photo coming'*, and says so as normal. NEXT: read the first sync run that added them (runs 51795916210, 51796535722, 51800016615, 51800597805; receipts `kb/receipts/stories_sync/2026-12-25_*.json`) for why the fetch failed, and whether each run tries again. FIX: the two tests accept a story the page itself marks *Photo coming* (the count of photos equals the stories that have one), never a silent gap; and the sync tries again each run. Tell Sam in one line: the two photos need an upload in COBI if the staging server refuses us.
-  - `commons_cor_source_rulings` (D7) *collapsed it reads COBI is working on: 1 job*: the jobs COBI works on changed with the data (Sam's rulings moved a job); see whether #5507 already changed it, else make it read its number from `priority_items.json`.
-  Then **#5465** after about 11:45Z. *Later:* the 1,345 held courses by kind of title (`kb/_held_subject_codes.py` 322 to 335), one short ask for Sam; on a phone a list's *Status* reads *C…*.
+**[#5511](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5511), issue #5487 (the red *Live data checks*): OPEN,** head `a8540d23`, labeled `cobix-review`, subscribed, `post_ready.sh` in the background (`cc1/ready_photo.md`). Worktree `cc1/wt_photo`. Two stories the team published on Dec 25 (Celeste, Jeremiah) have no upload in COBI, only a picture on the MAP website's staging server, which timed out on the sync's one try. The sync tries again each hour now, a failed try commits nothing, and the two tests accept *Photo coming*. The third red test went with #5507. **Tell Sam in one line:** those two stories show *Photo coming*; dropping each photo into My CPL Stories fixes it at once. **After the merge:** see the next *Stories sync* and *Live data checks* runs (cron 23 past 1,5,9,13,17,21); the next green run closes #5487 by itself.
+
+Then **#5465** after about 11:45Z. *Later:* the 1,345 held courses by kind of title (`kb/_held_subject_codes.py` 322 to 335), one short ask for Sam; on a phone a list's *Status* reads *C…*.
 
 ## Sam's words
 - Opening the session: *"let's keep rolling with our queue. Max effort, College Collections first, plan before building."*
