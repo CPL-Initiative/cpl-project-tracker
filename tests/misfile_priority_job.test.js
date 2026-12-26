@@ -5,11 +5,10 @@
 //   (1) ⭐ with no ruling, every held course counts, the surest agreed calls lead, and the prompt carries the round's own rules
 //       (ten per message, the recommendation first, departments and never TOP). Red when the job falls back to one at a time;
 //   (2) ⭐ a file ruling takes its course off the count and off Start with, and reads as an act;
-//   (3) ⭐ a ruling saved in the Courses List (ccr_procedure_request, value.mid) counts too, and another course's does not;
-//   (4) an unsure, live and later, puts the course back;
+//   (4) an unsure, later, puts the course back;
 //   (5) ⭐ every course ruled: the job leaves Sam's numbered list and says the next re-mint has them;
-//   (6) a failed live read keeps the file's rulings and records the error its line shows;
 //   (7) the inventory's order: likely, split, look, each by confidence, and every row with a course.
+// The answers saved in College Collections since the build are the round's to read (tests/commons_job_round.test.js).
 // Run from repo root: node tests/misfile_priority_job.test.js
 const fs = require("fs");
 const B = require("../scripts/build_priority_items.js");
@@ -48,29 +47,8 @@ const job = (doc) => doc.items.find((x) => x.id === "misfile");
   check("(5) ⭐ every course ruled: off Sam's numbered list, waiting for the re-mint", all && all.list === "cobi" && all.list_n === null
     && /ruled, waiting for the next re-mint/.test(all.metric) && all.needs_sam.awaiting === false, all && [all.list, all.metric]);
 
-  /* the live read, on one page */
-  const page = await B.loadPage({ files: { [RF]: { rulings: [rule(ROWS[1], "move")] } } });
-  const M = page.M, F = page.F, MF = F.misfile;
-  const now = () => F.jobItems(M, F.needsModel(M), {}).find((it) => it.key === "misfile");
-  const live = (mid, ruling, to, at) => ({ course_id: "_CCR_PROCEDURE_REQUEST::" + at + "-" + mid.replace(/\s+/g, "_"), field: "ccr_procedure_request",
-    value: JSON.stringify({ mid: mid, ruling: ruling, to: to }), reviewed_at: at });
-  const answer = (rows) => { page.w.fetch = (url) => {
-    const ok = /kb_curation\?.*field=eq\.ccr_procedure_request/.test(String(url)), s = JSON.stringify(rows);
-    return Promise.resolve(ok && rows ? { ok: true, status: 200, json: () => Promise.resolve(JSON.parse(s)) } : { ok: false, status: 503, json: () => Promise.reject(new Error("503")) }); }; };
-
-  answer([live(ROWS[0].mid, "keep", null, "2026-12-23T01:00:00Z"), live("ZZZZ M1", "move", "Art", "2026-12-23T01:00:00Z")]);
-  await MF.live(M);
-  check("(3) ⭐ a Courses List ruling counts here, and another course's does not", now().n === N - 2 && MF.acts(M).length === 2
-    && MF.acts(M).some((a) => a.what === "kept " + ROWS[0].mid + " in " + ROWS[0].filed_under), [now().n, MF.acts(M)]);
-
-  answer([live(ROWS[1].mid, "unsure", null, "2026-12-23T01:00:00Z")]);
-  await MF.live(M);
-  check("(4) a later unsure puts the course back", now().n === N, now().n);
-
-  answer(null);
-  await MF.live(M);
-  check("(6) a failed live read records its error for the job's line", !!M.misfileLiveError && F.LIVE_FAIL.jobs.misfile[0] === "misfileLiveError", M.misfileLiveError);
-  page.w.close();
+  const back = job(await build([rule(ROWS[0], "move"), Object.assign(rule(ROWS[0], "unsure"), { at: "2030-01-01T00:00:00Z" })]));
+  check("(4) a later unsure puts the course back", back && back.n === N, back && back.n);
 
   let fail = 0;
   results.forEach(([n, ok, why]) => { console.log((ok ? "PASS " : "FAIL ") + n + (ok ? "" : "\n     " + JSON.stringify(why))); if (!ok) fail++; });

@@ -220,6 +220,13 @@ check("D the assertion's served folders hold published files (" + dirs.join(", "
   }));
   check("E every file a published page loads from this repository is published (" + pages.length + " pages, " + loads + " loads)",
     pages.length > 20 && loads > 300 && unserved.length === 0, unserved.slice(0, 10).join("\n       ") + "\n       move each line in " + LIST + " to the publish block");
+  // A script loads another by name too (tabs.js loadScript, from the page's own folder): COBIx's review of #5498.
+  const asked = [];
+  [...published].filter((f) => /\.js$/.test(f) && !f.includes("/")).forEach((f) => {
+    for (const m of fs.readFileSync(f, "utf8").matchAll(/loadScript\(\s*["']([^"'#?]+)["']/g)) if (inRepo.has(m[1])) asked.push([m[1], f]);
+  });
+  const missing = asked.filter((x) => !published.has(x[0])).map((x) => x[0] + " (loaded by " + x[1] + ")");
+  check("E every script a published script loads by name is published (" + asked.length + " loads)", asked.length > 5 && missing.length === 0, missing.slice(0, 10).join("\n       "));
   check("E index.html's own list reads the table of old addresses and tabs.js",
     ["commons_addresses.js", "tabs.js", "commons.js"].every((f) => loadsOf("index.html", fs.readFileSync("index.html", "utf8")).includes(f) && published.has(f)));
   check("E a script in a comment, or on another site, is not a load",

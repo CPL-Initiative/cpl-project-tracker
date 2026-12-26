@@ -1,13 +1,13 @@
 // Three Exhibits follow-ups from Sam's Commons review of 2026-12-02 (S764, relayed by COBIx).
 //
 // WHAT THIS GUARDS:
-//   (1) ⭐ one held list: the Review view's held list (#exhibits/held), its top line, the Progress view's Needs
-//        attention, the Queue's whole-reference lens and the Commons Priority List (commons_front.js heldLive) count
-//        the same titles from kb/exhibits_review.json, less each title saved since and less the conflicts; the held
-//        view lists them by name. The committed run log's next step carries no typed count (it read "Name the 4 held
-//        titles" beside the 7 the Priority List counted).
-//        Turns red when: heldTitles() counts conflict cards (stepCount("") again), the held list box leaves, its line
-//        counts anything but the list it draws, or heldLive's rule drifts from the tab's.
+//   (1) ⭐ one held list: the Exhibits tab's held titles (exhibits.js heldTitles), its Progress view's Needs attention, its
+//        Queue's whole-reference lens and the titles that wait in College Collections (#commons/lists/exhibits/titles,
+//        where #exhibits/held lands) are the same titles from kb/exhibits_review.json, less each title saved since, with a
+//        conflict kept apart. The committed run log's next step carries no typed count (it read "Name the 4 held titles"
+//        beside the 7 the Priority List counted).
+//        Turns red when: heldTitles() counts conflict cards (stepCount("") again), or College Collections keeps a title
+//        saved since the build, loses one that waits, or gives a conflict the words of a title to name.
 //   (2) ⭐ a credential saved since the daily build reads as reviewed at once: a person's live save reads Person (over
 //        a cohort's stamp in the reference), a cohort's live save reads Cohort, a cleared value or a flag is no review.
 //        Turns red when: loadCredOverlay stops calling liveStamp, listStatus reads only the reference's stamp, or a
@@ -17,9 +17,9 @@
 //        leaves the List and its MAP titles count under Elementary American Sign Language 1; a title his saves send
 //        two ways stays, and a procedure's supersedes folds nothing.
 //        Turns red when: listVisible stops folding, or a bot's supersedes folds a title.
-//   (3) ⭐ #exhibits and #coci-lookup/list/doubt carry Back to CPL Commons and Back to Priority List; College Data
-//        Collection still carries only the first.
-//        Turns red when: ALSO_JOBS leaves commons_back.js placeBack, or either address leaves it.
+//   (3) ⭐ #exhibits and its views carry Back to CPL Commons and Back to Priority List; College Data Collection opens over
+//        College Collections, so it carries neither.
+//        Turns red when: ALSO_JOBS leaves commons_back.js placeBack, or Exhibits leaves it.
 //
 // Run from repo root: `npm test` (or `node tests/exhibits_s764_followups.test.js`).
 const fs = require("fs");
@@ -114,7 +114,7 @@ function rest(url) {
 function loadExhibits(hash) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="exhibits-root">Loading</div></body></html>',
     { url: "https://example.org/" + hash, runScripts: "dangerously" });
-  const w = dom.window; w.CPL_COMMONS_FRONT_PAGE = true;
+  const w = dom.window;
   const files = { "kb/exhibits_review.json": REVIEW, "kb/status/commons.json": J("kb/status/commons.json"), "kb/status/exhibit.json": J("kb/status/exhibit.json") };
   w.fetch = function (url) {
     url = String(url);
@@ -133,8 +133,33 @@ function loadExhibits(hash) {
   return { w, d: w.document, X: w.CPL_EXHIBITS };
 }
 
-// ── the Commons front page, as tests/commons_way_back.test.js loads it ──
-const PANES = ["commons", "exhibits", "program-requirements", "coci-lookup"];
+// ── College Collections' Exhibits list, over the same held cards and the same saves ──
+async function loadWaiting() {
+  const dom = new JSDOM('<!doctype html><html><head></head><body><div id="commons-root"></div></body></html>', { url: "https://example.org/index.html#commons/lists/exhibits/titles", runScripts: "dangerously" });
+  const w = dom.window, d = w.document;
+  Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k === "cpl_team_pass" ? "phrase" : null), setItem: () => {}, removeItem: () => {} }, configurable: true });
+  w.CPL_SESSION = { get: () => null, authHeaders: (x) => Object.assign({ apikey: "anon-key" }, x || {}) };
+  const files = { "kb/exhibits_review.json": REVIEW, "kb/unified_titles.json": {}, "kb/exhibits_sweep.json": { cards: [] } };
+  w.fetch = function (url) {
+    url = String(url);
+    const live = /\/rest\/v1\//.test(url), body = live ? (/_EXHIBIT_LIST/.test(url) ? [] : rest(url)) : files[url.split("?")[0]], text = JSON.stringify(body || null);
+    return Promise.resolve({ ok: !!body, status: body ? 200 : 404, headers: { get: () => null }, text: () => Promise.resolve(text), json: () => Promise.resolve(JSON.parse(text)) });
+  };
+  ["commons_save.js", "commons_canonical_lists.js"].forEach((f) => { const t = d.createElement("script"); t.textContent = fs.readFileSync(f, "utf8"); d.body.appendChild(t); });
+  await w.CPL_CANONICAL_LISTS.boot(d.getElementById("commons-root"), "exhibits/titles"); await settle();
+  /* Each row's name, with what its panel says it waits for. */
+  const out = [];
+  for (let i = 0; i < d.querySelectorAll(".ccol-table tbody .ccol-item-btn").length; i++) {
+    const b = d.querySelectorAll(".ccol-table tbody .ccol-item-btn")[i], name = txt(b);
+    b.click(); await settle(10);
+    const at = Array.from(d.querySelectorAll(".ccol-side .ccol-dt")).filter((e) => txt(e) === "Detail")[0];
+    out.push([name, txt(at && at.nextElementSibling)]);
+  }
+  return out;
+}
+
+// ── the Commons tab, as tests/commons_way_back.test.js loads it ──
+const PANES = ["commons", "exhibits"];
 const COMMONS_SCRIPTS = ["commons_back.js", "commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_data_sharing.js", "commons_data_integrations.js",
   "commons_data.js", "commons_jobs.js", "commons_front.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
 function loadCommons(hash) {
@@ -146,7 +171,7 @@ function loadCommons(hash) {
   files["kb/exhibits_review.json"] = REVIEW;
   const body = '<a class="skip-link" href="#main">Skip to the content</a>' + PANES.map((t) => '<div class="cpl-tab-pane" id="tab-' + t + '" data-tab="' + t + '"><div class="main-container"><div id="' + t + '-root">Loading</div></div></div>').join("");
   const dom = new JSDOM("<!doctype html><html><head></head><body>" + body + "</body></html>", { url: "https://example.org/index.html" + hash, runScripts: "dangerously", pretendToBeVisual: true });
-  const w = dom.window, store = {}; w.CPL_COMMONS_FRONT_PAGE = true;
+  const w = dom.window, store = {};
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
   w.Element.prototype.scrollIntoView = function () {};
   w.scrollTo = () => {};
@@ -160,7 +185,7 @@ function loadCommons(hash) {
     return hit ? ok(hit) : Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
   };
   COMMONS_SCRIPTS.forEach((s) => { const t = w.document.createElement("script"); t.textContent = s; w.document.body.appendChild(t); });
-  return { w, d: w.document, M: w.CPL_COMMONS, F: w.CPL_COMMONS_FRONT };
+  return { w, d: w.document, M: w.CPL_COMMONS };
 }
 
 (async function () {
@@ -178,11 +203,18 @@ function loadCommons(hash) {
   const q = txt(x.d.getElementById("exhibits-root"));
   check("(1) ⭐ the Queue's whole-reference lens counts the same list", new RegExp("(^|\\D)" + OPEN.length + " titles the nightly run held for a curator").test(q),
     (q.match(/.{0,20}titles the nightly run held.{0,10}/) || [""])[0]);
-  const c = loadCommons("#commons");
-  const live = await c.F.heldLive();
-  check("(1) ⭐ the Commons Priority List (heldLive) counts the same titles", live.open === OPEN.length && live.first === OPEN[0], JSON.stringify(live));
+  const waits = await loadWaiting(), named = waits.filter((r) => /^Waiting for a title/.test(r[1])).map((r) => r[0]);
+  check("(1) ⭐ College Collections waits on the same titles", JSON.stringify(named) === JSON.stringify(OPEN), JSON.stringify(waits));
+  check("(1) the conflict waits there under its own words, and nothing else waits", waits.length === OPEN.length + 1 && waits.some((r) => r[0] === "ADJU 232" && r[1] === "Waiting: a saved title and the reference disagree"), JSON.stringify(waits));
   const run = J("kb/status/exhibit.json");
   check("(1) the committed run log's next step names no count", !/\d/.test(run.next_step.title), run.next_step.title);
+
+  // The Priority List's job counts the titles to name from the status file, with a conflict beside them.
+  const status = J("kb/status/commons.json"), group = (n, words) => ({ ref: "exhibit", title: "Common Exhibit Reference", n, words, owner: "a curator", open: "#commons/lists/exhibits/titles" });
+  status.queue.reasons = [{ key: "unsure", items: [group(2, "titles held for a person"), group(1, "saved assignments the fold holds")] }];
+  const p = await require("../scripts/build_priority_items.js").loadPage({ files: { "kb/status/commons.json": status } });
+  const job = p.F.jobItems(p.M, p.F.needsModel(p.M), p.M._opts || {}).filter((j) => j.key === "exhibit")[0];
+  check("(1) ⭐ the Priority List's job counts the titles to name, the conflict apart", job && job.n === 2, job && job.metric);
 
   // ── (2) a save is the review ──
   const y = loadExhibits("#exhibits/list");
@@ -215,12 +247,11 @@ function loadCommons(hash) {
   check("(2b) the List counts what it shows", vis.length === CREDREF.unified_titles.length - 1);
 
   // ── (3) both ways back ──
-  for (const hash of ["#exhibits", "#exhibits/held", "#coci-lookup/list/doubt"]) {
+  for (const hash of ["#exhibits", "#exhibits/queue"]) {
     const z = loadCommons(hash);
     await z.M.boot(); await settle();
-    const tab = hash.replace(/^#/, "").split("/")[0];
-    z.w.dispatchEvent(new z.w.CustomEvent("cpl-tab-activated", { detail: { tab } })); await settle();
-    const nav = z.d.querySelector("#tab-" + tab + " > #cpl-back-needs");
+    z.w.dispatchEvent(new z.w.CustomEvent("cpl-tab-activated", { detail: { tab: "exhibits" } })); await settle();
+    const nav = z.d.querySelector("#tab-exhibits > #cpl-back-needs");
     const links = nav ? Array.from(nav.querySelectorAll("a")).map((l) => txt(l) + "=" + l.getAttribute("href")) : [];
     check("(3) ⭐ " + hash + " carries Back to CPL Commons, then Back to Priority List",
       links.join(" ") === "Back to CPL Commons=#commons Back to Priority List=#commons/lists/assist" && z.d.querySelectorAll("#cpl-back-needs").length === 1, links.join(" "));

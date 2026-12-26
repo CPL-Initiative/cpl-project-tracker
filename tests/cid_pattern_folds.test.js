@@ -9,7 +9,7 @@
 //       builder renames emptied_mids, flagged_for_review or flagged_examples;
 //   (2) jobItems adds the two jobs with their owner, recheck date and Courses card, and the flagged job's first line
 //       names a real example with its flag. Red when either job, its JOB_OWNER or its JOB_CARD entry is removed;
-//   (3) the Priority List, booted from the committed files, draws both rows with "Owner: ... · recheck <the first
+//   (3) the Priority List, built from the committed files, holds both jobs with "Owner: ... · recheck <the first
 //       Monday after the data day>". Red when boot stops reading FILES.folds;
 //   (4) no job says a fold is an approval. Red when a job's words call a folded course C-ID approved;
 //   (5) a fold not applied (its course left its M-ID; kb/status/mid_readiness.json folds_not_applied) is one COBI job,
@@ -28,7 +28,7 @@ const FOLDS = JSON.parse(fs.readFileSync("kb/reference/cid_pattern_folds.json", 
 function load(hash) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div class="cpl-tab-pane" id="tab-commons"><div class="main-container"><div id="commons-root">Loading</div></div></div></body></html>',
     { url: "https://example.org/index.html" + (hash || "#commons"), runScripts: "dangerously", pretendToBeVisual: true });
-  const w = dom.window, store = {}; w.CPL_COMMONS_FRONT_PAGE = true;
+  const w = dom.window, store = {};
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
   Object.defineProperty(w, "innerWidth", { value: 1000, configurable: true, writable: true });
   w.Element.prototype.scrollIntoView = function () {};
@@ -89,21 +89,18 @@ const DAY = dnum("2026-12-15"), RECHECK = mondayAfter(DAY);
   check("(4) no fold job calls a folded course C-ID approved", [R, L].every((it) => it && !/(?<!not )C-ID approved/i.test(it.name + it.metric + it.rule + it.holds + it.first)));
 
   // (3)
-  await x.M.boot(); await settle();
-  const li = (k) => x.d.querySelector('#cmf-jobs-list > li[data-job="' + k + '"]');
+  const built = await require("../scripts/build_priority_items.js").build({}), li = (k) => built.items.find((x) => x.id === k), says = (k) => li(k) && li(k).owner + " · " + li(k).recheck;
   /* The page's data day is the newer of the program headline's last day and the Commons build (commons_front.js model:
      lastN and commonsAt); its recheck is the first Monday after it. */
   const PRH = JSON.parse(fs.readFileSync("kb/status/program-requirements.json", "utf8")).headline.filter((r) => r && r.day && typeof r.complete === "number");
   const BUILT = JSON.parse(fs.readFileSync("kb/status/commons.json", "utf8")).written_at;
   const PAGE_RECHECK = mondayAfter(Math.max(dnum(PRH[PRH.length - 1].day), BUILT ? dnum(BUILT) : 0));
-  check("(3) ⭐ the Priority List draws both rows from the committed files with owner and recheck (" + PAGE_RECHECK + ")",
-    ["foldretire", "foldlook"].every((k) => li(k) && txt(li(k).querySelector(".cmf-job-o")) === "Owner: CPL curator · recheck " + PAGE_RECHECK),
-    ["foldretire", "foldlook"].map((k) => li(k) && txt(li(k).querySelector(".cmf-job-o"))));
+  check("(3) ⭐ the Priority List holds both jobs from the committed files with owner and recheck (" + PAGE_RECHECK + ")",
+    ["foldretire", "foldlook"].every((k) => says(k) === "CPL curator · " + PAGE_RECHECK), ["foldretire", "foldlook"].map(says));
 
   const READY = JSON.parse(fs.readFileSync("kb/status/mid_readiness.json", "utf8")).folds_not_applied;
-  check("(5) the Priority List, booted from the committed files, draws the not-applied row exactly when the readiness file counts one",
-    READY && (READY.n > 0) === !!li("foldstale") && (!li("foldstale") || txt(li("foldstale").querySelector(".cmf-job-o")) === "Owner: COBI · recheck " + PAGE_RECHECK),
-    [READY && READY.n, li("foldstale") && txt(li("foldstale").querySelector(".cmf-job-o"))]);
+  check("(5) the Priority List holds the not-applied job exactly when the readiness file counts one",
+    READY && (READY.n > 0) === !!li("foldstale") && (!li("foldstale") || says("foldstale") === "COBI · " + PAGE_RECHECK), [READY && READY.n, says("foldstale")]);
 
   let pass = 0;
   results.forEach(([n, ok, got]) => { console.log((ok ? "PASS " : "FAIL ") + n + (ok ? "" : "  got: " + JSON.stringify(got))); if (ok) pass++; });

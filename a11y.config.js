@@ -1325,6 +1325,12 @@ async function seedCommonsListsPhase(page, theme) {
 // The job round with its form open on a split (College Collections, step 4b). A stand-in reviewer session opens the buttons, and
 // nothing is pressed that saves.
 async function seedCommonsListsRound(page, theme, job) {
+  /* All 130 misfiled courses were ruled on 2026-12-25 (#5497), so the round has no question left to draw. It opens here over a rulings file with
+     none, and the page loads again, since it had read the real file. */
+  if (job === "misfile") {
+    await page.route("**/kb/reference/misfile_rulings.json*", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ schema: 1, rulings: [] }) }));
+    await page.reload({ waitUntil: "domcontentloaded" });
+  }
   await seedCommonsListsJob(page, theme, ({ nosubj: "exhibits", codes: "subjects" }[job] || "courses") + "/job/" + job, false);
   await page.waitForSelector("#commons-root #ccol-round [aria-keyshortcuts=s]", { state: "attached", timeout: 60000 });
   await page.evaluate(() => {
@@ -4459,35 +4465,15 @@ module.exports = {
       const out = [];
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.waitForTimeout(150);
-      /* The page beside the panel stays live: a real click on another course's name replaces the panel's course. */
-      /* A course a person finished leaves its card's list at once (Sam, 2026-11-21, item 2), so with every course answered no
-         other name is on the page: the panel's own Next then stands in for it. */
-      const none = await page.evaluate(() => !Array.from(document.querySelectorAll(".cmf-hunt a[data-course]")).some((l) => l.getAttribute("data-course") !== "CCC000400628"));
-      if (none) {
-        await page.click("#cho-next");
-        await page.waitForTimeout(200);
-        const stepped = await page.evaluate(() => ({ h: document.getElementById("cho-panel-h").textContent, hash: location.hash }));
-        out.push({ name: "with no other course on the to-do, Next opens the next course in the panel", ok: stepped.hash !== "#commons/course/CCC000400628" && /^#commons\/course\/CCC\d+$/.test(stepped.hash), detail: JSON.stringify(stepped) });
-        await page.keyboard.press("Escape");
-        const shut = await page.evaluate(() => ({ hidden: document.getElementById("cho-panel").hasAttribute("hidden"), hash: location.hash }));
-        out.push({ name: "Escape closes the course's panel and puts the address back", ok: shut.hidden && shut.hash === "#commons/lists/subjects", detail: JSON.stringify(shut) });
-        return out;
-      }
-      const other = await page.evaluate(() => {
-        const a = Array.from(document.querySelectorAll(".cmf-hunt a[data-course]")).find((l) => l.getAttribute("data-course") !== "CCC000400628");
-        a.scrollIntoView({ block: "center" });
-        const r = a.getBoundingClientRect(), x = r.left + 3, y = r.top + r.height / 2, hit = document.elementFromPoint(x, y);
-        return { x: x, y: y, key: a.getAttribute("data-course"), code: a.textContent, lands: !!hit && (hit === a || a.contains(hit)) };
-      });
-      await page.mouse.click(other.x, other.y);
+      /* A course's panel opens from its address; its own Next steps to another course. */
+      await page.click("#cho-next");
       await page.waitForTimeout(200);
-      const swapped = await page.evaluate(() => ({ h: document.getElementById("cho-panel-h").textContent, hash: location.hash, inert: document.querySelectorAll("[inert]").length }));
-      out.push({ name: "with the panel open, a real click on another course's name opens that course", ok: other.lands && swapped.h.indexOf(other.code) === 0 && swapped.hash === "#commons/course/" + other.key && swapped.inert === 0,
-        detail: JSON.stringify({ lands: other.lands, course: other.code, now: swapped }) });
+      const stepped = await page.evaluate(() => ({ h: document.getElementById("cho-panel-h").textContent, hash: location.hash }));
+      out.push({ name: "Next opens the next course in the panel", ok: stepped.hash !== "#commons/course/CCC000400628" && /^#commons\/course\/CCC\d+$/.test(stepped.hash), detail: JSON.stringify(stepped) });
       await page.keyboard.press("Escape");
-      const closed = await page.evaluate(() => ({ hidden: document.getElementById("cho-panel").hasAttribute("hidden"), hash: location.hash,
-        back: !!(document.activeElement && document.activeElement.matches && document.activeElement.matches(".cmf-hunt a[data-course]")) }));
-      out.push({ name: "Escape closes the course's panel, puts the address back and returns the focus to the course's name", ok: closed.hidden && closed.back && closed.hash === "#commons/lists/subjects", detail: JSON.stringify(closed) });
+      const shut = await page.evaluate(() => ({ hidden: document.getElementById("cho-panel").hasAttribute("hidden"), hash: location.hash,
+        home: !!(document.activeElement && document.activeElement.matches && document.activeElement.matches("#commons-root .ccol-tab[aria-current]")) }));
+      out.push({ name: "Escape closes the course's panel, puts the address back and the focus on the open list", ok: shut.home && shut.hidden && shut.hash === "#commons/lists/subjects", detail: JSON.stringify(shut) });
       return out;
     },
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],

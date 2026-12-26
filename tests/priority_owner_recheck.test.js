@@ -8,7 +8,7 @@
 //       jobItems stops setting it.owner or it.recheck, or a new job key reaches the list with neither;
 //   (2) the named rows: hunts, cor and stuck are COBI's; a curation row is Sam's; the hunts job takes the soonest
 //       future recheck of its rows. Red when JOB_OWNER loses one of them or huntsOf stops computing `next`;
-//   (3) the Priority List, rendered from the committed files, draws "Owner: ... · recheck <date>" on every row. Red
+//   (3) the Priority List, built from the committed files, carries "Owner: ... · recheck <date>" on every row. Red
 //       when drawJobs drops the cmf-job-o line;
 //   (4) the Collect hunt view draws an owner and a recheck date on every committed hunt row, and a failed-recheck
 //       route where a row has one. Red when commons_hunts.js drops either, or a row in the file has no recheck;
@@ -29,7 +29,7 @@ const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_j
 function load(hash) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div class="cpl-tab-pane" id="tab-commons"><div class="main-container"><div id="commons-root">Loading</div></div></div></body></html>',
     { url: "https://example.org/index.html" + (hash || "#commons"), runScripts: "dangerously", pretendToBeVisual: true });
-  const w = dom.window, store = {}; w.CPL_COMMONS_FRONT_PAGE = true;
+  const w = dom.window, store = {};
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
   Object.defineProperty(w, "innerWidth", { value: 1000, configurable: true, writable: true });
   w.Element.prototype.scrollIntoView = function () {};
@@ -60,7 +60,7 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
     localTitles: { untitled: 3, notInCatalog: 1, notRead: 1 }, exhibits: { noSubject: 600 }, building: { industry: 10, skillsCreds: 4 },
     heldCodes: { held: 5, codes: 2, first: { code: "X", college: "Y College" } },
     hunts: { rows: 218, frees: 10, due: 86, first: { college: "A College", reason: "a reason" }, next: "2999-01-03" },
-    doubtN: 2, doubtFile: ["a"], heldLive: { open: 3, first: "T" }, doubtRuled: 0, doubtIds: {}
+    doubtN: 2, doubtFile: ["a"], heldLive: { open: 3, first: "T" }
   };
   const N = { outline: { courses: 2, colleges: [{ college: "C College", still_taught: [{ course: "X 1" }] }] }, term: { wanted: ["Fall 2024"] } };
   const items = F.jobItems(M, N, { decisions: { open: [{ title: "A call?" }] } });
@@ -76,16 +76,11 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
       && by.hunts.recheck === "2999-01-03", [by.hunts, by.cor, by.stuck].map((it) => it.owner + " " + it.recheck));
   check("(2) a curation row is the CPL curator's, a role and never a name", ["held", "nosubj", "exhibit", "titles", "doubt", "decision-0"].every((k) => by[k] && /^CPL curator$/.test(by[k].owner)));
 
-  // (3) the Priority List rendered from the committed files.
-  await x.M.boot(); await settle();
-  const lis = Array.from(x.d.querySelectorAll("#cmf-jobs-list > li"));
-  check("(3) the Priority List renders rows from the committed files", lis.length > 0, lis.length);
-  check("(3) ⭐ every rendered row shows its owner and recheck date", lis.length && lis.every((li) => {
-    const o = li.querySelector(".cmf-job-o");
-    return o && o.getAttribute("data-owner") && DATE.test(o.getAttribute("data-recheck") || "") && /^Owner: .+ · recheck \d{4}-\d{2}-\d{2}$/.test(txt(o));
-  }), lis.map((li) => li.getAttribute("data-job") + ": " + txt(li.querySelector(".cmf-job-o"))).slice(0, 4));
-  const hj = x.d.querySelector('#cmf-jobs-list > li[data-job="hunts"]');
-  check("(3) the Sources COBI cannot read row names COBI as its owner", !hj || /^Owner: COBI · recheck /.test(txt(hj.querySelector(".cmf-job-o"))), hj && txt(hj));
+  // (3) the Priority List built from the committed files.
+  const built = (await require("../scripts/build_priority_items.js").build({})).items, hj = built.find((x) => x.id === "hunts");
+  check("(3) the Priority List builds from the committed files", built.length > 3, built.length);
+  check("(3) ⭐ every job carries its owner and a recheck date", built.every((x) => x.owner && DATE.test(x.recheck || "")), built.filter((x) => !x.owner || !DATE.test(x.recheck || "")).map((x) => x.id));
+  check("(3) the Sources COBI cannot read job names COBI as its owner", !hj || hj.owner === "COBI", hj && hj.owner);
 
   // (4) the hunt view over the committed file.
   const HD = JSON.parse(fs.readFileSync("kb/status/collect_hunts.json", "utf8"));
@@ -103,7 +98,7 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
       .test(txt(tr))), fails.length);
 
   // (5) "Sky" is internal: no rendered owner says it (COBIx approved "COBI" for pages, S764).
-  check("(5) ⭐ no Priority List row renders the owner Sky", lis.length && !lis.some((li) => /\bSky\b/.test(txt(li.querySelector(".cmf-job-o")))));
+  check("(5) ⭐ no Priority List job names the owner Sky", built.every((x) => !/\bSky\b/.test(x.owner)));
   check("(5) a Priority List owner that says Sky renders COBI", (function () {
     const it = F.jobItems({ cdc: { catalogs: { stuck: 1, stuckList: [{ name: "A" }] }, outlines: { stuck: 0 } }, colleges: {}, programs: {} },
       { outline: null, term: { wanted: [] } }, {});

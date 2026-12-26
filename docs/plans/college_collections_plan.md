@@ -139,7 +139,7 @@ ceiling that can only fall, and PR 7 takes it to zero. The first map's old and d
 
 **The first map (2026-12-25).** With step 1's code: 15 old addresses (7 links in AI Assist and the cards' numbers, 8 in prompts), 0 dead, 7 redirects.
 With step 2's: 0 old, 0 dead, 0 redirects. The rest of COBI's code names an old address 123 times and a dead one never; 98 of the 123 are in
-`commons_front.js`, which step 8 retires, and 19 in `commons_subjects.js`.
+`commons_front.js`, whose drawing step 8 took out, and 19 in `commons_subjects.js`.
 
 ## 6. The pull requests
 

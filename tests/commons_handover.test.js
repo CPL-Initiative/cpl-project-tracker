@@ -1,12 +1,14 @@
 // Hand it over in place (Sam, 2026-11-20, on the locked Commons order mock: "yes, build it!"; cpl_memory
-// r-hand-over-in-place-sam-2026-11-20). commons_handover.js: a course or a college opens beside the page, and a
-// signed-in reviewer drops a file, gives a link to try, pastes the data or saves an API procedure.
+// r-hand-over-in-place-sam-2026-11-20). commons_handover.js: a course's panel opens over College Collections at
+// #commons/course/<control number>, a college's in the Collect bar, and a signed-in reviewer drops a file, gives a link
+// to try, pastes the data or saves an API procedure.
 //
 // WHAT THIS GUARDS (each a way the hand-over could mislead a person or leak what it must keep):
-//   (1) ⭐ a name with nowhere to act: every still-taught course in Needs you is a link at an address of its own
-//       (#commons/course/<control number>) and every college there opens its own College Data Collection panel;
-//   (2) the panel opens in place: the address follows with no page move, Previous and Next step through the courses,
-//       Close and Escape put the address and the focus back where they were;
+//   (1) ⭐ a name with nowhere to act: every still-taught course has an address of its own that opens its panel, and the
+//       panel's college link opens that college's own panel at the hand-over;
+//   (2) the panel opens in place: Previous and Next step through the courses and the address follows with no page move;
+//       Close, Escape and browser Back put the panel away and the list's address back; a return to the tab keeps what a
+//       person typed;
 //   (3) ⭐ a hand-over with no name on it: signed out, the box offers the sign-in and no drop box, and nothing is sent;
 //   (4) ⭐ the page naming the person: a file goes to the private store with the reviewer's own token, then one row
 //       through rpc/commons_handover_add, and the page never sends who handed it over (the database stamps it);
@@ -18,11 +20,12 @@
 //       course and carries the saved words;
 //   (8) the API procedure box: no address sends nothing; Save sends the procedure under the right dataset, and no key
 //       field exists anywhere in the box;
-//   (9) the public counts read as words beside a college, and carry no person;
+//   (9) the public counts read as words on the course's own panel, count only that course, and carry no person;
 //  (10) College Data Collection: #collect/outlines-blocked/college/<slug>/handover opens the college's own panel on the
 //       hand-over pane, the address round-trips, and each college on the to-do carries the word that opens it;
 //  (11) a direct arrival at a course's address opens its panel, and the tab reports that address for a sign-in link;
-//  (12) Term Reports Needed sits in Needs you with the same box under the term-reports dataset;
+//  (12) the term reports job names the three terms, a term handed over leaves it, and the same box takes a report under
+//       the term-reports dataset;
 //  (13) the module's CSS holds no raw hex color;
 //  (14) ⭐ a finding with nowhere to go (Sam, 2026-11-20: "they are not in the catalog, but there is no place for me to
 //       note that"): every box takes a note; a course's has a box for "not in the current catalog"; nothing written
@@ -30,13 +33,14 @@
 //  (15) ⭐ a drop nobody can see landed (Sam, 2026-11-20, after seven term reports: "it doesn't show them all
 //       listed"): signed in, the box lists each thing handed over by name; signed out it lists nothing and never
 //       asks the table;
-//  (16) ⭐ asking again for what a person gave (S693; Sam answered all 12 on 2026-11-20): an answered course leaves
-//       Needs you (Sam, 2026-11-21: finished items leave right away), the list head counts it as handed over, and
+//  (16) ⭐ asking again for what a person gave (S693; Sam answered all 12 on 2026-11-20): an answered course leaves the
+//       Priority List's count at once (Sam, 2026-11-21: finished items leave right away) and counts as handed over, and
 //       its panel still opens at its address and says its outcomes still miss.
 //
 // Run from repo root: `npm test` (or `node tests/commons_handover.test.js`).
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
+const B = require("../scripts/build_priority_items.js");
 
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
@@ -55,6 +59,7 @@ FILES["kb/status/commons_data.json"].blocked_hunt = JSON.parse(fs.readFileSync("
 const HUNT = FILES["kb/status/commons_data.json"].blocked_hunt;
 const OPEN = HUNT.colleges.filter((c) => c.hunted && !c.filed);
 const COURSES = [].concat(...OPEN.map((c) => c.still_taught.map((x) => Object.assign({ college: c.college, slug: c.slug }, x))));
+const at = (c) => "#commons/course/" + c.control_number;
 const REVIEWER = { email: "reviewer@example.org", access_token: "reviewer-token", refresh_token: "r" };
 
 // A page: the Commons tab, a fetch that answers the committed files and records every other call, and (optionally) a
@@ -63,7 +68,7 @@ function load(hash, opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="tab-commons"><div class="main-container"><div id="commons-root">Loading</div></div></div></body></html>',
     { url: "https://example.org/index.html" + (hash || "#commons"), runScripts: "dangerously", pretendToBeVisual: true });
-  const w = dom.window, o = {}, calls = []; w.CPL_COMMONS_FRONT_PAGE = true;
+  const w = dom.window, o = {}, calls = [];
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in o ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: (k) => { delete o[k]; } }, configurable: true });
   const answers = Object.assign({}, opts.answers || {});
   const summary = opts.summary || [];
@@ -100,53 +105,62 @@ function submit(w, form) { form.dispatchEvent(new w.Event("submit", { bubbles: t
 function choose(w, input, file) { Object.defineProperty(input, "files", { value: [file], configurable: true }); input.dispatchEvent(new w.Event("change", { bubbles: true })); }
 const ADDED = { "rpc/commons_handover_add": () => ({ status: 200, body: { id: "11111111-2222-3333-4444-555555555555", status: "waiting" } }) };
 const STORED = { "storage/v1/object/commons-handover": () => ({ status: 200, body: { Key: "ok" } }) };
+async function open(hash, opts) { const x = load(hash, opts); await x.M.boot(); await settle(); return x; }
+/* The tab router's part: the address changes, then the tab it names is told. */
+async function go(x, hash) {
+  x.w.location.hash = hash; await settle();
+  x.w.dispatchEvent(new x.w.CustomEvent("cpl-tab-activated", { detail: { tab: hash.slice(1).split("/")[0] } })); await settle();
+}
+function shown(x) { const p = x.d.querySelector("#cho-panel"); return p && !p.hasAttribute("hidden") ? p : null; }
+/* The Priority List's jobs, from the finished model. */
+function jobOf(p, key) { return p.F.jobItems(p.M, p.F.needsModel(p.M), p.M._opts || {}).filter((j) => j.key === key)[0] || null; }
 
 (async function () {
-  // ── (1) every name is a place to act ──
-  let x = load("#commons");
-  await x.M.boot(); await settle();
-  const rows = x.d.querySelector('.cmf-card[data-key="courses-data"] .cmf-check[data-ref="outlines"]');   /* S723: the outline list lives in the Courses data card */
-  const links = Array.from(rows.querySelectorAll("a[data-course]"));
-  check("(1) ⭐ every still-taught course in Needs you is a link", links.length === COURSES.length && COURSES.length > 0, links.length + " links for " + COURSES.length + " courses");
-  check("(1) each course's address is its own control number",
-    links.every((l, i) => l.getAttribute("href") === "#commons/course/" + COURSES[i].control_number && txt(l) === COURSES[i].course), links.map((l) => l.getAttribute("href")).join(" "));
-  const collegeLinks = Array.from(rows.querySelectorAll("a[data-college-panel]"));
-  check("(1) ⭐ every college there opens its own College Data Collection panel at the hand-over",
-    collegeLinks.length === OPEN.length && collegeLinks.every((l) => /^#collect\/outlines-blocked\/college\/[a-z0-9-]+\/handover$/.test(l.getAttribute("href"))),
-    collegeLinks.map((l) => l.getAttribute("href")).join(" "));
-  check("(1) the line still reads as it did: the college, then its courses",
-    OPEN.every((c) => txt(rows.querySelector('li[data-hunt-college="' + c.slug + '"] p')) === c.college + ": " + c.still_taught.map((s) => s.course).join(", ") + "."),
-    txt(rows.querySelector("li[data-hunt-college] p")));
-  check("(1) the other route stays, word for word", txt(rows).includes("Send the PDF to COBI in your Grok Bot chat."));
-
   // ── (2) the panel opens in place ──
-  check("(2) no panel shows before a course is chosen", !x.d.querySelector("#cho-panel") || x.d.querySelector("#cho-panel").hasAttribute("hidden"));
-  links[0].focus();
-  press(x.w, links[0]); await settle();
-  let panel = x.d.querySelector("#cho-panel");
-  check("(2) pressing a course opens the panel beside the list", panel && !panel.hasAttribute("hidden") && panel.getAttribute("role") === "dialog" && !panel.hasAttribute("aria-modal"));
+  let x = await open("#commons/bar/outlines");
+  check("(2) no panel shows before a course is chosen", !!x.d.querySelector("#cmn-over #cmf-cview") && !shown(x));
+  x = await open(at(COURSES[0]));
+  let panel = shown(x);
+  check("(2) a course's address opens the panel beside the lists", panel && panel.getAttribute("role") === "dialog" && !panel.hasAttribute("aria-modal"));
   check("(2) the panel names the course, its college and its M-ID card",
     txt(panel.querySelector("#cho-panel-h")) === COURSES[0].course + ", " + COURSES[0].title && txt(panel).includes(COURSES[0].college) && txt(panel).includes("M-ID card " + HUNT.courses[0].mid_card_at_filing),
     txt(panel.querySelector("#cho-panel-h")));
-  check("(2) the address follows, with no page move", x.w.location.hash === "#commons/course/" + COURSES[0].control_number, x.w.location.hash);
   check("(2) the focus lands on the panel's heading", x.d.activeElement === panel.querySelector("#cho-panel-h"));
   check("(2) the position reads Course 1 of " + COURSES.length, txt(panel.querySelector("#cho-pos")) === "Course 1 of " + COURSES.length, txt(panel.querySelector("#cho-pos")));
   check("(11) the tab reports the course's address for a sign-in link", x.address() === "commons/course/" + COURSES[0].control_number, String(x.address()));
+  const visits = x.w.history.length;
   press(x.w, panel.querySelector("#cho-next")); await settle();
-  check("(2) Next steps to the second course and its address",
-    txt(x.d.querySelector("#cho-panel-h")).indexOf(COURSES[1].course) === 0 && x.w.location.hash === "#commons/course/" + COURSES[1].control_number, x.w.location.hash);
+  check("(2) Next steps to the second course and its address, with no page move",
+    txt(x.d.querySelector("#cho-panel-h")).indexOf(COURSES[1].course) === 0 && x.w.location.hash === at(COURSES[1]) && x.w.history.length === visits, x.w.location.hash);
   press(x.w, x.d.querySelector("#cho-prev")); press(x.w, x.d.querySelector("#cho-prev")); await settle();
   check("(2) Previous from the first course wraps to the last", txt(x.d.querySelector("#cho-panel-h")).indexOf(COURSES[COURSES.length - 1].course) === 0, txt(x.d.querySelector("#cho-panel-h")));
   press(x.w, x.d.querySelector("#cho-panel-close")); await settle();
-  check("(2) Close hides the panel and puts the address back", x.d.querySelector("#cho-panel").hasAttribute("hidden") && x.w.location.hash === "#commons", x.w.location.hash);
-  check("(2) Close returns the focus to the course that opened it", x.d.activeElement === links[0], x.d.activeElement && x.d.activeElement.outerHTML.slice(0, 80));
-  check("(11) after Close the tab reports the front page", x.address() === "commons", String(x.address()));
-  press(x.w, links[2]); await settle();
+  check("(2) Close hides the panel and puts the lists' address back", !shown(x) && x.w.location.hash === "#commons/lists", x.w.location.hash);
+  check("(11) after Close the tab reports the lists", x.address() === "commons/lists", String(x.address()));
+
+  // ── (1) every name is a place to act ──
+  const wrong = [], strays = [], slugOf = x.w.CPL_COMMONS_DATA.slugOf;
+  for (const c of COURSES) {
+    await go(x, at(c));
+    const p = shown(x), college = p && p.querySelector("a[data-college-panel]");
+    if (!p || txt(p.querySelector("#cho-panel-h")) !== c.course + ", " + c.title || x.address() !== at(c).slice(1)) wrong.push(c.course + " at " + x.w.location.hash);
+    if (!college || txt(college) !== "open " + c.college || college.getAttribute("href") !== "#collect/outlines-blocked/college/" + slugOf({ name: c.college }) + "/handover") strays.push(c.course + ": " + (college ? college.getAttribute("href") : "no link"));
+  }
+  check("(1) ⭐ every still-taught course opens at its own control number", COURSES.length === 12 && !wrong.length, wrong.join("; "));
+  check("(1) ⭐ each course's panel opens its college's own College Data Collection panel at the hand-over", !strays.length, strays.join("; "));
+  check("(1) the other route stays, word for word", txt(shown(x).querySelector(".cho-other")) === "The other route stays open: Send the PDF to COBI in your Grok Bot chat.");
   x.d.dispatchEvent(new x.w.KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true })); await settle();
-  check("(2) Escape closes the panel", x.d.querySelector("#cho-panel").hasAttribute("hidden"));
+  check("(2) Escape closes the panel", !shown(x) && x.w.location.hash === "#commons/lists", x.w.location.hash);
+  /* Back is an address change the page did not write. */
+  await go(x, at(COURSES[2]));
+  const wasOpen = !!shown(x);
+  await go(x, "#commons/lists");
+  check("(2) ⭐ browser Back from a course's address closes its panel", wasOpen && !shown(x) && x.w.location.hash === "#commons/lists", x.w.location.hash);
+  await go(x, at(COURSES[2])); await go(x, "#commons/bar/outlines");
+  check("(2) an address that opens the Collect bar closes a course's panel", !shown(x) && !!x.d.querySelector("#cmn-over #cmf-cview") && x.w.location.hash === "#commons/bar/outlines", x.w.location.hash);
 
   // ── (3) signed out: the sign-in, no drop box, nothing sent ──
-  press(x.w, links[0]); await settle();
+  x = await open(at(COURSES[0]));
   panel = x.d.querySelector("#cho-panel");
   check("(3) ⭐ signed out, the box offers the sign-in and no drop box",
     panel.querySelector(".cho-signin") && !panel.querySelector(".cho-drop") && !panel.querySelector("input[type=file]") && !panel.querySelector("form"), txt(panel.querySelector(".cho-box")));
@@ -154,9 +168,7 @@ const STORED = { "storage/v1/object/commons-handover": () => ({ status: 200, bod
   check("(3) ⭐ signed out, nothing is written", x.writes().length === 0, JSON.stringify(x.writes().map((c) => c.url)));
 
   // ── (4) a file: the private store with the reviewer's own token, then one row; never the person's name ──
-  x = load("#commons", { signedIn: true, answers: Object.assign({}, ADDED, STORED) });
-  await x.M.boot(); await settle();
-  press(x.w, x.d.querySelector('a[data-course="' + COURSES[0].control_number + '"]')); await settle();
+  x = await open(at(COURSES[0]), { signedIn: true, answers: Object.assign({}, ADDED, STORED) });
   panel = x.d.querySelector("#cho-panel");
   const fileInput = panel.querySelector(".cho-drop input[type=file]");
   check("(4) signed in, the box shows the drop box, the link, the pasted data and the note", !!fileInput && !!panel.querySelector(".cho-drop label[for='" + fileInput.id + "']") && panel.querySelectorAll("form").length === 3 && !!panel.querySelector(".cho-paste") && !!panel.querySelector(".cho-note"));
@@ -202,12 +214,10 @@ const STORED = { "storage/v1/object/commons-handover": () => ({ status: 200, bod
   check("(6) a bad address sends nothing", x.writes().length === before && /full web address that starts with https/.test(txt(panel.querySelector(".cho-msg"))), txt(panel.querySelector(".cho-msg")));
 
   // the reader is reachable: saved, asked to look now, answer read back
-  x = load("#commons", { signedIn: true, answers: Object.assign({}, ADDED, {
+  x = await open(at(COURSES[0]), { signedIn: true, answers: Object.assign({}, ADDED, {
     "functions/v1/handover-try-link": () => ({ status: 200, body: { ok: true, queued: true } }),
     "rest/v1/commons_handover?id=eq.": () => ({ status: 200, body: [{ id: "11111111-2222-3333-4444-555555555555", kind: "link", status: "reads", status_note: null, found: { outcomes: 4, objectives: 7 } }] })
   }) });
-  await x.M.boot(); await settle();
-  press(x.w, x.d.querySelector('a[data-course="' + COURSES[0].control_number + '"]')); await settle();
   panel = x.d.querySelector("#cho-panel");
   let lf = panel.querySelectorAll("form")[0];
   lf.querySelector("input[type=url]").value = "https://outlines.example.edu/hlth167"; submit(x.w, lf); await settle(60);
@@ -220,21 +230,17 @@ const STORED = { "storage/v1/object/commons-handover": () => ({ status: 200, bod
     /Our reader read this address with no challenge\. It found 4 outcomes and 7 objectives on the page\./.test(txt(panel.querySelector(".cho-msg"))), txt(panel.querySelector(".cho-msg")));
 
   // a bot check
-  x = load("#commons", { signedIn: true, answers: Object.assign({}, ADDED, {
+  x = await open(at(COURSES[0]), { signedIn: true, answers: Object.assign({}, ADDED, {
     "functions/v1/handover-try-link": () => ({ status: 200, body: { ok: true, queued: true } }),
     "rest/v1/commons_handover?id=eq.": () => ({ status: 200, body: [{ id: "x", kind: "link", status: "bot_check", status_note: null, found: {} }] })
   }) });
-  await x.M.boot(); await settle();
-  press(x.w, x.d.querySelector('a[data-course="' + COURSES[0].control_number + '"]')); await settle();
   panel = x.d.querySelector("#cho-panel"); lf = panel.querySelectorAll("form")[0];
   lf.querySelector("input[type=url]").value = "https://blocked.example.edu/outlines"; submit(x.w, lf); await settle(60);
   check("(6) a bot check reads as one: the reader stopped, and a file is the way through",
     /answered our reader with a bot check, so the reader stopped\..*A file dropped here is the way through\./.test(txt(panel.querySelector(".cho-msg"))), txt(panel.querySelector(".cho-msg")));
 
   // the reader is unreachable (the function answers 503): the link waits for the nightly run
-  x = load("#commons", { signedIn: true, answers: Object.assign({}, ADDED, { "functions/v1/handover-try-link": () => ({ status: 503, body: { ok: false, reason: "not_configured" } }) }) });
-  await x.M.boot(); await settle();
-  press(x.w, x.d.querySelector('a[data-course="' + COURSES[0].control_number + '"]')); await settle();
+  x = await open(at(COURSES[0]), { signedIn: true, answers: Object.assign({}, ADDED, { "functions/v1/handover-try-link": () => ({ status: 503, body: { ok: false, reason: "not_configured" } }) }) });
   panel = x.d.querySelector("#cho-panel"); lf = panel.querySelectorAll("form")[0];
   lf.querySelector("input[type=url]").value = "https://outlines.example.edu/hlth167"; submit(x.w, lf); await settle(60);
   check("(6) ⭐ with the reader not started the link waits for the nightly run, the page says why, and nothing says it was read",
@@ -262,9 +268,7 @@ const STORED = { "storage/v1/object/commons-handover": () => ({ status: 200, bod
     txt(panel.querySelector("#cho-panel-h")) + " | " + txt(panel.querySelector("[data-carried]")));
 
   // ── (14) a note (Sam, 2026-11-20: "they are not in the catalog, but there is no place for me to note that") ──
-  x = load("#commons", { signedIn: true, answers: Object.assign({}, ADDED, { "functions/v1/handover-try-link": () => ({ status: 503, body: { ok: false, reason: "token_refused", status: 401 } }) }) });
-  await x.M.boot(); await settle();
-  press(x.w, x.d.querySelector('a[data-course="' + COURSES[0].control_number + '"]')); await settle();
+  x = await open(at(COURSES[0]), { signedIn: true, answers: Object.assign({}, ADDED, { "functions/v1/handover-try-link": () => ({ status: 503, body: { ok: false, reason: "token_refused", status: 401 } }) }) });
   panel = x.d.querySelector("#cho-panel"); lf = panel.querySelectorAll("form")[0];
   lf.querySelector("input[type=url]").value = "https://outlines.example.edu/hlth167"; submit(x.w, lf); await settle(60);
   check("(6) a token GitHub refused is named as that, with who renews it",
@@ -278,6 +282,9 @@ const STORED = { "storage/v1/object/commons-handover": () => ({ status: 200, bod
   submit(x.w, noteForm); await settle();
   check("(14) nothing written and no box checked sends nothing", x.writes().length === before && /Write the note first, or check the box\./.test(txt(panel.querySelector(".cho-msg"))), txt(panel.querySelector(".cho-msg")));
   noteForm.querySelector("textarea").value = "Looked in chapter 7."; noteForm.querySelector("input[type=url]").value = "chapter 7 of the catalog";
+  await go(x, "#exhibits"); await go(x, at(COURSES[0]));
+  check("(2) ⭐ a return to the tab keeps the open course and what a person typed", shown(x) === panel && panel.contains(noteForm) && noteForm.querySelector("textarea").value === "Looked in chapter 7.",
+    panel.contains(noteForm) ? noteForm.querySelector("textarea").value : "drawn again");
   submit(x.w, noteForm); await settle();
   check("(14) a place that is no web address sends nothing", x.writes().length === before && /Give the place you looked as a full web address, or leave it empty\./.test(txt(panel.querySelector(".cho-msg"))), txt(panel.querySelector(".cho-msg")));
   noteForm.querySelector("textarea").value = "  Not printed in chapter 7 of the 2026-2027 catalog.  ";
@@ -308,9 +315,7 @@ const STORED = { "storage/v1/object/commons-handover": () => ({ status: 200, bod
     x.H.standing([{ dataset: "course_outlines", subject_kind: "course", college: "Ohlone College", course_code: "BRDC 127A", kind: "note", status: "waiting", n: 1 },
       { dataset: "course_outlines", subject_kind: "course", college: "Ohlone College", course_code: "BRDC 127A", kind: "note", status: "filed", n: 2 }],
       { subject_kind: "course", college: "Ohlone College", course_code: "BRDC 127A" }).join("; ") === "1 note to be read; 2 notes filed");
-  x = load("#commons");
-  await x.M.boot(); await settle();
-  press(x.w, x.d.querySelector('a[data-course="' + COURSES[0].control_number + '"]')); await settle();
+  x = await open(at(COURSES[0]));
   check("(14) signed out, no note can be written", !x.d.querySelector("#cho-panel details.cho-note") && /or to leave a note/.test(txt(x.d.querySelector("#cho-panel .cho-signin"))));
 
   // ── (15) what was handed over, each one named (Sam, 2026-11-20: "it doesn't show them all listed") ──
@@ -359,20 +364,18 @@ const STORED = { "storage/v1/object/commons-handover": () => ({ status: 200, bod
   aOhl.answered = aOhl.still_taught.map((c) => Object.assign({}, c, { what: "Noted as not in the 2026-2027 catalog", how: "note", by: "A Person", on: "2026-11-20" }));
   aOhl.still_taught = []; aOhl.hunted = false;
   ANS.open = 3; ANS.still_taught_open = 7; ANS.still_taught_answered = 5;
-  x = load("#commons", { signedIn: true, hunt: ANS, answers: Object.assign({}, ADDED) });
-  await x.M.boot(); await settle();
-  const need = x.d.querySelector('.cmf-card[data-key="courses-data"] .cmf-check[data-ref="outlines"]');
-  check("(16) ⭐ the to-do counts only the courses still waiting", /^7 courses still taught at 3 colleges need their course outline from a person\./.test(txt(need.querySelector(".cmf-check-line"))), txt(need.querySelector(".cmf-check-line")));
-  check("(16) a college with one course answered keeps only the other on its to-do line",
-    txt(need.querySelector('li[data-hunt-college="north_orange_continuing_education"] p')) === "North Orange Continuing Education: " + aNoce.still_taught[0].course + "." && !need.querySelector('li[data-hunt-college="ohlone"]'),
-    txt(need.querySelector('li[data-hunt-college="north_orange_continuing_education"] p')));
-  /* Sam, 2026-11-21 (item 2): an item he finished leaves the list at once; the list head counts it as handed over. */
-  check("(16) ⭐ the answered courses leave the list: no answered list, and the check's figure counts them as handed over",
-    !need.querySelector(".cmf-answered") && !need.querySelector("[data-hunt-answered]") && /; 5 handed over$/.test(txt(need.querySelector(".cmf-check-fig"))),
-    txt(need.querySelector(".cmf-check-fig")));
-  /* An answered course still opens its own panel at its own address. */
-  check("(16) each answered course still opens its own panel at its address", x.w.CPL_COMMONS_FRONT.openCourse(pastedCourse.control_number) !== false);
-  await settle();
+  const answeredFile = Object.assign({}, FILES["kb/status/commons_data.json"], { blocked_hunt: ANS });
+  let p = await B.loadPage({ files: { "kb/status/commons_data.json": answeredFile } });
+  let wait = p.F.needsModel(p.M).outline, job = jobOf(p, "hunt");
+  check("(16) ⭐ the Priority List counts only the courses still waiting", wait.courses === 7 && wait.colleges.length === 3 && job && job.n === 7 && job.metric === "7 courses at 3 colleges",
+    JSON.stringify([wait.courses, wait.colleges.length, job && job.metric]));
+  const left = (slug) => wait.colleges.filter((c) => c.slug === slug).map((c) => c.still_taught.map((k) => k.course).join(", ")).join("; ");
+  check("(16) a college with one course answered keeps only the other, and one with none left leaves",
+    left("north_orange_continuing_education") === aNoce.still_taught[0].course && left("ohlone") === "", left("north_orange_continuing_education") + " | " + left("ohlone"));
+  /* Sam, 2026-11-21 (item 2): an item he finished leaves the list at once and counts as handed over. */
+  check("(16) ⭐ the answered courses count as handed over", wait.handed === 5, String(wait.handed));
+  x = await open(at(pastedCourse), { signedIn: true, hunt: ANS, answers: Object.assign({}, ADDED) });
+  check("(16) an answered course still opens its own panel at its address", !!shown(x) && txt(x.d.querySelector("#cho-panel-h")).indexOf(pastedCourse.course) === 0, x.w.location.hash);
   panel = x.d.querySelector("#cho-panel");
   check("(16) ⭐ an answered course's panel says it is answered and when (never by whom), and that its outcomes are still missing",
     txt(panel.querySelector(".cho-eyebrow")) === "Answered by a person" && /Answered ?Catalog description and units or hours filed \(Nov 20, 2026\)\. It is off the to-do\./.test(txt(panel.querySelector("#cho-have-wrap"))) && !/A Person/.test(txt(panel.querySelector("#cho-have-wrap")))
@@ -380,22 +383,20 @@ const STORED = { "storage/v1/object/commons-handover": () => ({ status: 200, bod
     txt(panel.querySelector("#cho-have-wrap")));
   check("(16) the answered course's panel still takes a hand-over, and the panel steps through all 12 courses",
     !!panel.querySelector(".cho-drop") && !!panel.querySelector("details.cho-note") && /^Course \d+ of 12$/.test(txt(panel.querySelector("#cho-pos"))), txt(panel.querySelector("#cho-pos")));
-  x.w.CPL_COMMONS_FRONT.openCourse(aOhl.answered[0].control_number); await settle();
+  await go(x, at(aOhl.answered[0]));
   panel = x.d.querySelector("#cho-panel");
   check("(16) a course answered with a note says no data is filed for it",
     /Answered ?Noted as not in the 2026-2027 catalog \(Nov 20, 2026\)/.test(txt(panel.querySelector("#cho-have-wrap"))) && /Description and hours ?None is filed: the course was noted, with no data\./.test(txt(panel.querySelector("#cho-have-wrap"))),
     txt(panel.querySelector("#cho-have-wrap")));
-  // the committed block, whatever it holds today: only open courses are links, and the head counts the answered ones
-  x = load("#commons", { hunt: LIVE_HUNT });
-  await x.M.boot(); await settle();
+  // the committed block, whatever it holds today: only open courses wait, and the answered ones count as handed over
+  p = await B.loadPage({});
+  wait = p.F.needsModel(p.M).outline; job = jobOf(p, "hunt");
   const liveAnswered = [].concat(...LIVE_HUNT.colleges.map((c) => (c.answered || []).map((a) => a.control_number)));
   const liveOpen = [].concat(...LIVE_HUNT.colleges.filter((c) => c.hunted && !c.filed).map((c) => (c.still_taught || []).map((a) => a.control_number)));
-  const liveLinks = Array.from(x.d.querySelectorAll('.cmf-check[data-ref="outlines"] a[data-course]')).map((l) => l.getAttribute("data-course"));
-  check("(16) the committed hunt: every open course is a link, no answered course is, and the head counts the answered",
-    liveOpen.every((k) => liveLinks.includes(k)) && !liveAnswered.some((k) => liveLinks.includes(k)) && liveLinks.length === liveOpen.length
-      && new RegExp("; " + liveAnswered.length + " handed over$").test(txt(x.d.querySelector('.cmf-check[data-ref="outlines"] .cmf-check-fig'))),
-    JSON.stringify({ answered: liveAnswered.length, open: liveOpen.length, links: liveLinks.length }));
-  if (!liveOpen.length) check("(16) with nothing left open the group says so in words", /^No still-taught course waits on an outline from a person\./.test(txt(x.d.querySelector('.cmf-check[data-ref="outlines"] .cmf-check-line'))), txt(x.d.querySelector('.cmf-check[data-ref="outlines"] .cmf-check-line')));
+  const waiting = [].concat(...wait.colleges.map((c) => c.still_taught.map((a) => a.control_number)));
+  check("(16) the committed hunt: every open course waits, no answered course does, and the answered are counted",
+    JSON.stringify(waiting) === JSON.stringify(liveOpen) && wait.handed === liveAnswered.length && (job ? job.n : 0) === liveOpen.length,
+    JSON.stringify({ answered: liveAnswered.length, handed: wait.handed, open: liveOpen.length, waiting: waiting.length, job: job && job.n }));
 
   // ── (9) the public counts as words ──
   const SUMMARY = [
@@ -404,30 +405,29 @@ const STORED = { "storage/v1/object/commons-handover": () => ({ status: 200, bod
     { dataset: "catalog", subject_kind: "college", college: OPEN[1].college, course_code: null, kind: "api", status: "waiting", n: 1, newest: "2026-11-20" },
     { dataset: "term_reports", subject_kind: "dataset", college: null, course_code: null, kind: "file", status: "waiting", n: 1, newest: "2026-11-20" }
   ];
-  x = load("#commons", { signedIn: true, summary: SUMMARY, answers: Object.assign({}, ADDED) });
-  await x.M.boot(); await settle();
-  const li0 = x.d.querySelector('li[data-hunt-college="' + OPEN[0].slug + '"] .cmf-standing');
-  check("(9) what was handed over reads as words beside its college",
-    txt(li0) === "Handed over: 1 file to be opened by our reader; 2 links read by our reader.", txt(li0));
-  check("(9) a college with nothing handed over shows no line", txt(x.d.querySelector('li[data-hunt-college="' + OPEN[2].slug + '"] .cmf-standing')) === "");
+  x = await open(at(COURSES[0]), { signedIn: true, summary: SUMMARY, answers: Object.assign({}, ADDED) });
+  const handed = () => Array.from(x.d.querySelectorAll("#cho-have-wrap li")).filter((li) => txt(li.querySelector(".cho-k")) === "Handed over").map((li) => txt(li.querySelector(".cho-v"))).join(" | ");
+  check("(9) what was handed over reads as words on its course's panel", handed() === "1 file to be opened by our reader.", handed());
+  await go(x, at(COURSES[1]));
+  check("(9) a course with nothing handed over says so", handed() === "Nothing yet.", handed());
   check("(9) the counts carry no person", !/@|handed_by/.test(JSON.stringify(x.H._state.summary.rows)));
   check("(9) a course's own line counts only that course",
     x.H.standing(SUMMARY, { subject_kind: "course", college: OPEN[0].college, course_code: OPEN[0].still_taught[0].course }).join("; ") === "1 file to be opened by our reader");
 
-  // ── (12) Term Reports Needed ──
-  const terms = x.d.querySelector('.cmf-card[data-key="courses-data"] .cmf-check[data-ref="terms"]');   /* S723: the term reports live in the Courses data card */
-  check("(12) the term reports check sits in the Courses data card, naming the three terms", terms && /^\d+\. Term reports for the set-aside/.test(txt(terms.querySelector(".cmf-check-h"))) && /Spring 2026, Spring 2025 and Fall 2024/.test(txt(terms)), txt(terms));
-  check("(12) its standing line reads the term hand-overs", txt(x.d.querySelector("#cmf-term-standing")) === "Handed over: 1 file to be opened by our reader.", txt(x.d.querySelector("#cmf-term-standing")));
-  const fold = terms.querySelector("details");
-  fold.open = true; fold.dispatchEvent(new x.w.Event("toggle")); await settle();
-  const termBox = terms.querySelector(".cho-box");
-  check("(12) opening it draws the same box under the term-reports dataset, with a Term report API box",
-    termBox && termBox.getAttribute("data-handover") === "term_reports" && termBox.getAttribute("data-subject") === "dataset" && /Drop a term report here/.test(txt(termBox))
+  // ── (12) the term reports ──
+  job = jobOf(p, "terms");
+  check("(12) the Priority List's term reports job names the three terms", job && job.n === 3 && job.name === "Term reports: Spring 2026, Spring 2025, Fall 2024", job && job.name);
+  p.M.handed = [{ dataset: "term_reports", subject_kind: "dataset", college: null, course_code: null, kind: "file", status: "waiting", n: 1, term: "Spring 2026" }];
+  job = jobOf(p, "terms");
+  check("(12) a term handed over leaves it", job && job.n === 2 && job.name === "Term reports: Spring 2025, Fall 2024", job && job.name);
+  check("(12) its hand-overs read as words", x.H.standing(SUMMARY, { subject_kind: "dataset", dataset: "term_reports" }).join("; ") === "1 file to be opened by our reader");
+  const termBox = x.H.box({ subject_kind: "dataset", dataset: "term_reports" }, { apis: [{ which: "term_report", dataset: "term_reports" }] });
+  check("(12) the same box takes a report under the term-reports dataset, with a Term report API box",
+    termBox.getAttribute("data-handover") === "term_reports" && termBox.getAttribute("data-subject") === "dataset" && /Drop a term report here/.test(txt(termBox))
       && /Term report API: none yet/.test(txt(termBox)) && !termBox.querySelector(".cho-paste"), txt(termBox).slice(0, 200));
 
   // ── (10) College Data Collection: the college's own panel on the hand-over pane ──
-  const slug = OPEN[0].college.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-  check("(10) the college link's slug is College Data Collection's own", x.d.querySelector('a[data-college-panel="' + OPEN[0].slug + '"]').getAttribute("href") === "#collect/outlines-blocked/college/" + slug + "/handover");
+  const slug = slugOf({ name: OPEN[0].college });
   x = load("#collect/outlines-blocked/college/" + slug + "/handover", { signedIn: true, summary: SUMMARY, answers: Object.assign({}, ADDED, { "functions/v1/handover-try-link": () => ({ status: 503, body: {} }) }) });
   await x.M.boot(); await settle(60);
   const cdd = x.d.querySelector("#cdd-panel");
@@ -465,15 +465,13 @@ const STORED = { "storage/v1/object/commons-handover": () => ({ status: 200, bod
   check("(8) Test the API is offered beside Save", !!testBtn);
 
   // ── (11) a direct arrival at a course's address ──
-  x = load("#commons/course/" + COURSES[3].control_number, { signedIn: true });
-  await x.M.boot(); await settle();
-  panel = x.d.querySelector("#cho-panel");
-  check("(11) ⭐ a direct arrival opens that course's panel on the front page",
-    panel && !panel.hasAttribute("hidden") && txt(panel.querySelector("#cho-panel-h")).indexOf(COURSES[3].course) === 0 && !!x.d.querySelector("#cmf-jobs"), panel ? txt(panel.querySelector("#cho-panel-h")) : "no panel");
-  check("(11) no Back to Jobs link shows over the front page", !x.d.querySelector("#cpl-back-needs"));
-  x = load("#commons/course/NOT-A-COURSE");
-  await x.M.boot(); await settle();
-  check("(11) an address that names no course draws the front page with no panel", !!x.d.querySelector("#cmf-jobs") && (!x.d.querySelector("#cho-panel") || x.d.querySelector("#cho-panel").hasAttribute("hidden")));
+  x = await open(at(COURSES[3]), { signedIn: true });
+  panel = shown(x);
+  check("(11) ⭐ a direct arrival opens that course's panel, at its place in the order",
+    panel && txt(panel.querySelector("#cho-panel-h")).indexOf(COURSES[3].course) === 0 && txt(panel.querySelector("#cho-pos")) === "Course 4 of " + COURSES.length, panel ? txt(panel.querySelector("#cho-panel-h")) : "no panel");
+  check("(11) a course's address is College Collections itself, so no way back shows", !x.d.querySelector("#cpl-back-needs"));
+  x = await open("#commons/course/NOT-A-COURSE");
+  check("(11) an address that names no course reads the courses and opens no panel", !!x.w.CPL_COMMONS_FRONT.CBAR.M && !shown(x));
 
   // ── (13) the module's CSS ──
   const css = HO_SRC.slice(HO_SRC.indexOf("var CSS = ["), HO_SRC.indexOf("function ensureCss"));

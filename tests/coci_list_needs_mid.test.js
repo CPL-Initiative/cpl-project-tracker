@@ -122,7 +122,6 @@ function panel(d) { return d.getElementById(P + "panel"); }
   t = tab("#coci-lookup/list/nomid"); await sleep(40);
   check("(3) the Commons' own link opens it too", txt(t.d.querySelector("." + P + "filters [aria-current]")) === "Needs an M-ID (2)" && titles(t.d).length === 2,
     txt(t.d.querySelector("." + P + "filters [aria-current]")));
-  check("(3) the Commons links to the pile by its name", /a\("#coci-lookup\/list\/nomid", "Needs an M-ID filter"\)/.test(fs.readFileSync("commons_front.js", "utf8")));
 
   // ── (6) the closest M-ID: a column that sorts by a measured confidence, and the panel's reasons ──
   t = tab("#coci-lookup/list/nomid"); await sleep(60);

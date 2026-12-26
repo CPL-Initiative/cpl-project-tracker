@@ -20,15 +20,16 @@ function check(name, cond, why) { results.push([name, !!cond, why]); }
 const HO = fs.readFileSync("commons_handover.js", "utf8");
 function rect(o) { return Object.assign({ left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0, x: 0, y: 0 }, o); }
 
-const dom = new JSDOM('<!DOCTYPE html><body><div class="header"></div><div id="tab-commons"><div class="cmn-page cmf-page"></div></div></body>',
+const dom = new JSDOM('<!DOCTYPE html><body><div class="header"></div><div id="tab-commons"><div id="commons-root"><div class="ccol"></div></div></div></body>',
   { runScripts: "outside-only", pretendToBeVisual: true, url: "https://example.org/#commons" });
 const w = dom.window, d = w.document;
 Object.defineProperty(w, "innerWidth", { configurable: true, writable: true, value: 1280 });
+const host = d.getElementById("tab-commons");   // the view's box: College Collections stands in it
 d.querySelector(".header").getBoundingClientRect = () => rect({ bottom: 64, height: 64, width: 1280 });
-d.querySelector(".cmf-page").getBoundingClientRect = () => rect({ left: 240, width: 1040 });
+host.getBoundingClientRect = () => rect({ left: 240, width: 1040 });
 w.fetch = () => new Promise(() => {});
 w.eval(HO);
-const H = w.CPL_HANDOVER, host = d.getElementById("tab-commons");
+const H = w.CPL_HANDOVER;
 const list = [{ control_number: "CCC000111", course: "BIOL 1", title: "General Biology", college: "Example College", college_slug: "example" }];
 H.panel.set(list, { host });
 check("(1) the module exports the panel", !!(H && H.panel && H.panel.open));
@@ -38,7 +39,7 @@ check("(1) the panel opens", panel && !panel.hasAttribute("hidden"));
 check("(1) the panel starts below the header bar", panel.style.top === "64px", panel.style.top);
 check("(2) the page gives up the panel's width", host.style.getPropertyValue("--cho-pw") === "476px", host.style.getPropertyValue("--cho-pw"));
 check("(2) the stylesheet turns --cho-pw into the page's margin from 900px up",
-  /@media \(min-width: 900px\) \{ \.cho-open \.cmf-page, \.cho-open \.ccol \{ margin-right:var\(--cho-pw/.test(HO));
+  /@media \(min-width: 900px\) \{ \.cho-open \.ccol \{ margin-right:var\(--cho-pw/.test(HO));
 check("(2) no rule lays the panel over the page by padding alone", !/padding-right:calc\(var\(--cho-pw/.test(HO));
 const grip = d.getElementById("cho-grip");
 // 1280 wide, the view starting at 240: the panel may take 1280 - 240 - 360 = 680.
@@ -51,11 +52,11 @@ w.innerWidth = 1000; w.dispatchEvent(new w.Event("resize"));
 check("(3) a narrower window narrows the panel to leave 360px", panel.style.width === "400px", panel.style.width);
 /* (5) COBIx on #4336 (S781): from 900px up, where the panel's minimum would leave the view under 360px (a 900px
    window with a 260px left column), the panel covers the view as below 900px: the page keeps its full width. */
-w.innerWidth = 900; d.querySelector(".cmf-page").getBoundingClientRect = () => rect({ left: 260, width: 640 });
+w.innerWidth = 900; host.getBoundingClientRect = () => rect({ left: 260, width: 640 });
 w.dispatchEvent(new w.Event("resize"));
 check("(5) where the minimum cannot fit beside the view, the page gives up no width", host.style.getPropertyValue("--cho-pw") === "0px", host.style.getPropertyValue("--cho-pw"));
 check("(5) and the panel keeps a usable width over it", parseInt(panel.style.width, 10) >= 360 && parseInt(panel.style.width, 10) <= 876, panel.style.width);
-w.innerWidth = 1000; d.querySelector(".cmf-page").getBoundingClientRect = () => rect({ left: 240, width: 1040 });
+w.innerWidth = 1000; host.getBoundingClientRect = () => rect({ left: 240, width: 1040 });
 w.dispatchEvent(new w.Event("resize"));
 check("(5) a window that fits again lays the panel beside the view", host.style.getPropertyValue("--cho-pw") === "400px", host.style.getPropertyValue("--cho-pw"));
 H.panel.close();

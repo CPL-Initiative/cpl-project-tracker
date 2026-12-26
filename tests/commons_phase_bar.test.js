@@ -2,7 +2,7 @@
 // are going, and eta"; College Collections, step 3).
 //
 // WHAT THIS GUARDS:
-//   (S) the bar shows the front page's own figures: the same counts, shares and dates as its Phase 1 Dates box, from the block
+//   (S) the bar shows the model's own figures: what is done, what is left and each date, from the block
 //       scripts/build_priority_items.js writes; the Curate share counts the four dated lists, never subject work;
 //   (B) the bar's words, its three parts and its accessible name; a phone's words carry the share and the date;
 //   (D) Details opens in place, with every line, both notes, both charts and each day in words; it holds no link;
@@ -29,13 +29,10 @@ async function lists(prio) {
 
 (async function () {
   const F = await B.loadPage({}), P = JSON.parse(JSON.stringify(F.F.phaseOne(F.M))), line = (k) => P.lines.find((l) => l.key === k);
-  const rows = Array.from(F.w.document.querySelectorAll(".cmf-stat tbody tr")).map((r) => Array.from(r.children).map(txt));
-  const box = (name) => rows.find((r) => r[0] === name);
-  const sd = (iso) => (iso ? new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : "TBA");
-  [["programs", "Programs"], ["slos", "Courses w/ SLOs"], ["objectives", "Courses w/ objectives"], ["curate", "Curate ETA"]].forEach(([k, name]) => {
-    const l = line(k), r = box(name);
-    check("(S) ⭐ " + name + ": what is left, the share and the date match the front page", !!r && num(r[6]) === l.left && num(r[7]) === Math.round(l.n / l.of * 100) && r[8] === sd(l.eta), JSON.stringify([l, r]));
-    check("(S) " + name + ": done and left make the total", l.of - l.n === l.left, l.of - l.n + " " + l.left);
+  const today = P.census_at ? P.census_at.slice(0, 10) : "";
+  ["programs", "slos", "objectives", "curate"].forEach((k) => {
+    const l = line(k);
+    check("(S) ⭐ " + k + ": done and left make the total, and the date is still to come", !!l && l.of - l.n === l.left && l.left > 0 && (l.eta === null || l.eta >= today), JSON.stringify([l, today]));
   });
   const credit = F.M.curation.refs.filter((r) => r.credit).reduce((s, r) => s + r.of, 0);
   check("(S) ⭐ the Curate share leaves credit-only subject work out", line("curate").of === F.M.curation.refs.filter((r) => !r.credit).reduce((s, r) => s + r.of, 0) && credit > 0, credit);

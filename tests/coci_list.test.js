@@ -149,7 +149,7 @@ function input(w, node, v) { node.value = v; node.dispatchEvent(new w.Event("inp
   const fwords = Array.from(d.querySelectorAll("." + P + "fgroup > :not(." + P + "fglabel)")).map(txt);
   const fgroups = Array.from(d.querySelectorAll("." + P + "filters > ." + P + "fgroup")).map((g) => txt(g.firstElementChild));
   check("the filter words carry their counts", fgroups.join("|") === "To do|Other audit flags|Browse" &&
-    // S574: the Commons' jobs, uncounted until their file is read (commons_jobs_filtered guards them).
+    // S574: the Commons' jobs, uncounted until their file is read.
     fwords.join(" | ") === "Common subject in doubt | On a stray identity code | No catalog description | A unit anomaly | Discipline no seed has touched"
     // Wave 3 item 10: the auditor's other flags, from the retired Common Course Reference tab.
     + " | Title points to another common subject | Local subject points to another common subject | Description points to another common subject"

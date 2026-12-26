@@ -10,12 +10,12 @@
  *   lands  (an address) -> where the router sends it today, or "".
  *   waits  (an address) -> what it waits for, or "". The link map calls such an address parity_pending, and nothing in CC may name one.
  *
- * An old address stays the key of its day-over-day history (commons_front.js, commons_curation_eta.js, kb/_build_commons_status.py).
+ * An old address stays the key of its day-over-day history (commons_front.js, kb/_build_commons_status.py).
  * Only where it lands changes, so no trend starts over.
  */
 (function (root) {
   "use strict";
-  /* The front page's cards, each with the list that carries it. */
+  /* The old front page's cards, each with the list that carries it now. */
   var CARDS = { colleges: "programs", programs: "programs", "courses-data": "course_slos", subjects: "subjects", courses: "courses", cr: "crs", exhibit: "exhibits", credentials: "credentials", interconnect: "connections" };
   /* The credit recommendation queues that are a filter of their list. */
   var QUEUES = ["todo", "suggested", "auto", "held", "done", "open", "names", "solo", "flagged"];

@@ -2,8 +2,8 @@
 // scripts/build_priority_items.js from the page's own code on main.
 //
 // WHAT THIS GUARDS (each a way a bot would work from a list that is not the page's):
-//   (I1) ⭐ the file's items are the page's Priority List: the same ids, in the same order, with the same pillars, as
-//        the rows the page draws and as jobItems returns over the same files; Sam's numbered list first (list "sam",
+//   (I1) ⭐ the file's items are the model's Priority List: the same ids, in the same order, with the same pillars, as
+//        jobItems returns over the same files; Sam's numbered list first (list "sam",
 //        list_n 1..M), then the rows under "COBI is working on" (list "cobi", list_n null; Clarity, 2026-12-07);
 //   (I2) ⭐ every item names an owner bot, from kb/reference/cobi_area_bots.json;
 //   (I3) ⭐ an item that still awaits Sam's ruling never carries a sweep prompt (a ruling job with nothing left awaiting
@@ -33,20 +33,14 @@ const BOTS = J("kb/reference/cobi_area_bots.json");
 (async function () {
   const doc = await B.build({ now: "2026-12-03T00:00:00Z", head: "0123456789abcdef0123456789abcdef01234567" });
   const page = await B.loadPage({});
-  const F = page.F, d = page.w.document;
-  const rows = Array.from(d.querySelectorAll("#cmf-jobs-list > li"));
+  const F = page.F;
   const items = doc.items;
 
   /* ── (I1) the page's list ── */
   check("(I1) the file holds items", items.length > 3, items.length);
-  const sam = items.filter((x) => x.list === "sam"), cobiRows = Array.from(d.querySelectorAll("#cmf-cobi-list > li"));
-  check("(I1) ⭐ Sam's items, in the same order, are the numbered rows the page draws",
-    sam.map((x) => x.id).join() === rows.map((li) => li.getAttribute("data-job")).join(), sam.map((x) => x.id).join() + " | " + rows.map((li) => li.getAttribute("data-job")).join());
-  check("(I1) ⭐ the cobi items are the rows under COBI is working on, after Sam's",
-    items.filter((x) => x.list === "cobi").map((x) => x.id).join() === cobiRows.map((li) => li.getAttribute("data-job")).join()
-      && items.map((x) => x.list).join().indexOf("cobi,sam") < 0, items.map((x) => x.list + ":" + x.id).join());
+  const sam = items.filter((x) => x.list === "sam");
+  check("(I1) the jobs under COBI is working on come after Sam's", items.map((x) => x.list).join().indexOf("cobi,sam") < 0, items.map((x) => x.list + ":" + x.id).join());
   check("(I1) list_n numbers Sam's list only", sam.every((x, i) => x.list_n === i + 1) && items.every((x) => x.list === "sam" || x.list_n === null));
-  check("(I1) ⭐ the same pillar on each, as the page draws it", sam.every((x, i) => rows[i] && rows[i].getAttribute("data-pillar") === x.pillar));
   const all = F.jobItems(page.M, F.needsModel(page.M), page.M._opts || {}), split = F.droplist.splitJobs(all), raw = split.sam.concat(split.cobi);
   check("(I1) ⭐ the same ids, order and pillars as jobItems over the same files",
     JSON.stringify(raw.map((it) => [it.key, it.pillar])) === JSON.stringify(items.map((x) => [x.id, x.pillar])));
@@ -164,19 +158,7 @@ const BOTS = J("kb/reference/cobi_area_bots.json");
   const hunts = items.find((x) => x.id === "hunts");
   check("(I9) the hunts job ranks by the courses its rows free, not its row count",
     !hunts || (hunts.rank.unit === "course" && hunts.rank.n === J("kb/status/collect_hunts.json").totals.frees), hunts && hunts.rank);
-  check("(I9) ⭐ each row says what ranked it, in its own line beside owner and recheck",
-    rows.every((li, i) => { const r = li.querySelector(".cmf-job-r"); return r && /^(Next big move\. )?(Stage \d, [^:]+: [^.]+\. |Long-term: it never holds a stage\. )?Ranked by what it frees: .+; (a ruling a curator can make now|COBI is on it|COBI can act on it now|waits on an outside hand)\.$/.test(r.textContent)
-      && r.getAttribute("data-score") === String(sam[i].rank.score); }), rows.map((li) => (li.querySelector(".cmf-job-r") || {}).textContent));
-  /* S813 (#4834's follow-up): the readiness words agree with the owner line. A job owned by COBI (foldstale, on Sam's
-     list with no x) never reads as a curator's ruling, on the drawn rows or in the committed priority file. */
-  const CURATOR_OWNS = /^(CPL curator|Sam)\b/, RULING = /a ruling a curator can make now/;
-  const rowBad = rows.filter((li, i) => sam[i] && !CURATOR_OWNS.test(String(sam[i].owner || "")) && RULING.test((li.querySelector(".cmf-job-r") || {}).textContent || ""));
-  check("(I9) ⭐ a job the curator does not own never reads as a curator's ruling on its rank line (the drawn rows)",
-    rows.length > 0 && rowBad.length === 0, rowBad.map((li) => li.getAttribute("data-job")));
-  const COMMITTED = J("kb/status/priority_items.json").items || [];
-  const fileBad = COMMITTED.filter((x) => x.rank && !CURATOR_OWNS.test(String(x.owner || "")) && (typeof F.rankWho !== "function" || RULING.test(F.rankWho(x))));
-  check("(I9) ⭐ every job in the committed priority file: its readiness words agree with its owner",
-    COMMITTED.length > 3 && fileBad.length === 0, fileBad.map((x) => x.id + ":" + x.owner));
+  check("(I9) ⭐ every job carries the score that ranks it", items.every((x) => x.rank && Number.isFinite(x.rank.score)), items.filter((x) => !x.rank || !Number.isFinite(x.rank.score)).map((x) => x.id));
   const wts = F.jobItems(page.M, F.needsModel(page.M), page.M._opts || {}).filter((it) => it.rank.unit === "college")[0];
   check("(I9) a college counts the course on a program active in COCIs per college", !wts || Math.abs(wts.rank.weight - page.M.courses.active / page.M.allColleges) < 0.01, wts && wts.rank);
   /* The Curate burndown on the committed pairs holds the ratchet too (tests/commons_eta_burndown.test.js holds the rest). */
