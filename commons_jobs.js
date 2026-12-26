@@ -274,7 +274,7 @@
     }).sort(function (p, q) { return q.conf - p.conf; });
   }
   function doubtFacts(item) {
-    return item.members ? [{ label: "", lines: ["Taught as " + count(item.members, "local course", "local courses") + " at " + count(item.colleges, "college", "colleges") + ". Its row in the list has them under Details."] }] : [];
+    return item.members ? [{ label: "", lines: ["Taught as " + count(item.members, "local course", "local courses") + " at " + count(item.colleges, "college", "colleges") + ". Its row in the list shows them under Local courses."] }] : [];
   }
   /* Subject names in a comma-separated value. Some hold a comma of their own ("Sign Language, American"), so the longest known name goes first. */
   function namesIn(text, known) {

@@ -1450,6 +1450,40 @@
   /* The courses a college files under one code of its own, from that college's file, read when a code's details first ask for it. The file's
      M-IDs are the state list's of July 2026, before the re-mints, so none is shown (coci_lookup.js says the same of its list). */
   var CODE_COURSES = {}, FIRST_COURSES = 40;
+  /* A common course's local courses, from today's build (unified_courses_members.js). It is 14 MB, so it loads when a reader presses for it,
+     once a visit; after that every course shows its own at once. The rounds send a reader here ("under Local courses"), and until retirement
+     item 15 only the old Courses List showed them. */
+  var MEMBERS = { state: "", all: "" };
+  function loadMembers() {
+    function done() { MEMBERS.state = window.CPL_UC_MEMBERS && window.CPL_UC_MEMBERS.members ? "in" : "failed"; if (state.host) paint(); }
+    MEMBERS.state = "loading";
+    if (window.CPL_TABS && CPL_TABS.loadScript) CPL_TABS.loadScript("unified_courses_members.js", "CPL_UC_MEMBERS", done);
+    else {
+      var s = document.createElement("script");
+      s.src = courseAsset("unified_courses_members.js"); s.onload = done; s.onerror = done;
+      document.head.appendChild(s);
+    }
+    paint();
+  }
+  function memberCourses(r) {
+    var M = window.CPL_UC_MEMBERS, box = el("div", { "data-member-courses": "" }), at = {}, all, L;
+    function say(t) { box.appendChild(el("p", { class: "ccol-dd", text: t })); return box; }
+    if (!M || !M.members) {
+      if (MEMBERS.state === "loading") return say("Reading the local courses…");
+      if (MEMBERS.state === "failed") say("The local courses could not be read.");
+      box.appendChild(wordBtn(MEMBERS.state === "failed" ? "Try again" : "Show its local courses", loadMembers, { id: "ccol-course-members" }));
+      return box;
+    }
+    all = (M.members[r.code] || []).map(function (c) { return { at: (M.colleges || [])[c.c] || "College not named", code: c.n || "", title: c.t || "", units: c.u }; })
+      .sort(function (a, b) { return a.at.localeCompare(b.at) || a.code.localeCompare(b.code, "en", { numeric: true }); });
+    if (!all.length) return say("No local course is under this number today.");
+    all.forEach(function (c) { at[c.at] = 1; });
+    say(fmt(all.length) + (all.length === 1 ? " local course" : " local courses") + " at " + fmt(Object.keys(at).length) + (Object.keys(at).length === 1 ? " college." : " colleges."));
+    L = MEMBERS.all === r.code ? all : all.slice(0, FIRST_COURSES);
+    L.forEach(function (c) { say(c.at + ": " + esc((c.code + " " + c.title).trim()) + (c.units ? ", " + c.units + (c.units === 1 ? " unit" : " units") : "")); });
+    if (L.length < all.length) box.appendChild(wordBtn("Show all " + fmt(all.length) + " local courses", function () { MEMBERS.all = r.code; paint(); }, { id: "ccol-course-members-all" }));
+    return box;
+  }
   function codeCourses(r) {
     var C = CODE_COURSES[r.slug], box = el("div", { "data-code-courses": "" }), at = {}, all, L;
     if (!C) {
@@ -4816,6 +4850,12 @@
       if (dup) addItem("Possible duplicate", dup);
       if (behind && behind.courses.length) addItem("Courses behind this title", "", coursesBlock(behind));
       if (behind && behind.ids.length) addItem("In MAP", "", mapIdsBlock(behind.ids));
+    }
+    if (tab === "courses" && selected.code) {
+      addItem("Local courses", "", memberCourses(selected));
+      /* SkyView stays (Sam, 2026-12-25). */
+      addItem("Its outline", "", el("p", { class: "ccol-dd" }, [el("a", { href: "prototype/skyview.html#outline/" + encodeURIComponent(selected.code), target: "_blank", rel: "noopener", text: "Open in SkyView",
+        "aria-label": "Open " + selected.code + " in SkyView, opens in a new tab" })]));
     }
     if (tab === "local_codes") {
       if (selected.address) addItem("Catalog page", "", el("p", { class: "ccol-dd" }, [el("a", { href: selected.address, target: "_blank", rel: "noopener noreferrer", text: siteOf(selected.address), "aria-label": siteOf(selected.address) + ", " + selected.college + "'s catalog page for " + selected.code + ", opens in a new tab" })]));
