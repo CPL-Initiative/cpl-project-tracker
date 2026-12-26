@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (18:14Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (18:15Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **THE NUMBERS BUILDER IS WRITTEN (18:15Z):** `kb/_build_how_numbers.py` in `cc1/wt_p4` (committed, pushed): six figures, the colleges and the faculty first. LEFT: its step in `pages.yml` after line 151 (with `--merged` from the GitHub search count, optional), `.gitignore` and any allowlist line as `session_spend` has, the band in `commons_how.js` (fetch `kb/status/how_numbers.json` when the database view opens; add *By the numbers* only when it answers; show the date), test checks, a small Python test with its step in `js-tests.yml`.
 - **THE METRICS BAND, WHERE (18:14Z):** a small builder run at publish, as `.github/workflows/pages.yml` line 151 runs `kb/_build_session_spend.py --out _site/kb/status/session_spend.json` (gitignored, never committed): `kb/_build_how_numbers.py --out _site/kb/status/how_numbers.json`. Counted from the tree today: highest handoff 880 (so 879 sessions), 775 JS and 611 Python test files, 86 workflows, 36 on a schedule. Add program and course records and tables with row-level security only from a file on main. The band reads the file at open and says its date; with no file it is left out.
 - **LIVE CONFIRM LIST still to read** (`kb/status/commons.json`, `written_at` after 17:31Z), then tell Sam the press is safe.
 - **#5539 IS READY (18:14Z):** `test` green on `b67c8d72`, marked ready, Ready line posted; waits on COBIx. Never push to it once cleared.
