@@ -10,9 +10,11 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (22:32Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (22:33Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **22:33Z: CREDIT RECS PART 2 IS LIVE AND LOOKED AT (#5553, `node cc1/live_crs.js`):** the card reads *97% of local and statewide CRs curated*. All 40 queued notifications read; nothing in them is open except COBIx's two small notes on #5553 (97.83% rounds down on purpose; *settled* on the Priority List and *curated* on the card are the same rows: use *curated* there at the next touch).
+- Cards' wide run at 303 lines; counts helper has 14 changed files, no commit yet.
 - **22:32Z: THE COURSES RULINGS' FILE IS BUILT AND TESTED, 12/12** (`tests/courses_dec26_filer_test.py`): 2,920 rows, nothing written. Ten of the 2,604 carry an earlier misfiled-course ruling (4 split, 2 keep, 4 cross-listed) and each confirm agrees with it. LEFT: a CI step for the test with its shard (`js-tests.yml`), the docs, then his typed yes, a fresh live read, `.apply`, the PR.
 - **22:31Z: THE COURSES RULINGS ARE ONE FILE NOW** (`claude/courses-rulings-dec26`, `wt_p4m`, WIP pushed): `kb/_file_courses_dec26.py` writes `kb/migrations/2026-12-26_s879_courses_rulings.sql` with **2,920 rows** (fold look 58 fold, 174 keep; fold retire 83 retire, 1 keep; subjects 28 full, 22 single, 2,554 bulk), its rollback and receipt. **LEFT:** `tests/courses_dec26_filer_test.py` still imports the old name and expects 316 (lines 10, 27, 38, 39): bring it to both parts (316 fold rows by `COHORT`, 2,604 by `SUBJECT_COHORT`, each kind's field, the bulk value is the bare subject), CI step with its shard, then wait for his yes.
 - Story branch: floors, lane line (19,972 bytes) and docs index in, pushed. Still owed there: `asOfCount` after the cards PR, outcome ids, wide run, PR after the counts PR.
