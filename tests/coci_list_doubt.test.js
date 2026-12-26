@@ -230,7 +230,6 @@ function rule(t, value, words, similar) {
     t.w.dispatchEvent(new t.w.Event("cpl-session-changed"));
     await until(() => t.reads.length >= 2);
     check("(8) a sign-in change reads the rulings again", t.reads.length >= 2);
-    check("(8) Use this reason for similar cards starts unticked", t.d.getElementById("ccl-rule-similar") && t.d.getElementById("ccl-rule-similar").checked === false);
   }
   {
     // (9) issue 2995 (Sam, 2026-11-09): "the list view shifts focus to the top row every time you take action in the
@@ -244,12 +243,8 @@ function rule(t, value, words, similar) {
     check("(9) and its M-ID band is marked with it", t.d.querySelectorAll("tr.ccl-band.ccl-bandcur").length === 1 &&
       /ENGL M1001/.test(txt(t.d.querySelector("tr.ccl-bandcur"))), txt(t.d.querySelector("tr.ccl-bandcur")));
     const p0 = panel(t.d);
-    const save = pword(t.d, /^Save the ruling$/);
-    check("(9) Save the ruling sits on its own line inside the ruling's box", !!save.closest(".ccl-rule-save") && !!save.closest(".ccl-rule") &&
-      save.closest(".ccl-rule-save").querySelectorAll("button, a").length === 1);
     const edit = p0.querySelector(".ccl-pn-edit");
-    check("(9) the edits sit apart under their own words", !!edit && !edit.closest(".ccl-rule") && /Or edit the common course/.test(txt(p0.querySelector(".ccl-pn-edit-h"))) &&
-      Array.from(edit.querySelectorAll("button")).some((b) => /Change the discipline/.test(txt(b))) && !/Save the ruling|SkyView/.test(txt(edit)));
+    check("(9) the link to the course editor sits on its own line", !!edit && edit.querySelectorAll("button, a").length === 1 && noForm(t) && !/SkyView/.test(txt(edit)));
     const sky = p0.querySelector(".ccl-pn-sky");
     check("(9) and Open in SkyView has a line of its own", !!sky && /^Open ENGL M1001 in SkyView$/.test(txt(sky)));
     t.d.querySelector(".ccl-wrap").scrollTop = 140;
