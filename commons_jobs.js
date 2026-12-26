@@ -602,8 +602,8 @@
     });
   }
   /* What the Priority List says of them; scripts/build_priority_items.js asks. */
-  function codesFigures(F) {
-    var L = codesItems(F);
+  function codesFigures(F) { return figuresOf(codesItems(F)); }
+  function figuresOf(L) {
     return { n: L.length, pairs: L.reduce(function (t, x) { return t + x.open.length; }, 0), courses: L.reduce(function (t, x) { return t + x.n; }, 0),
       sure: L.filter(function (x) { return x.conf >= SURE; }).length, first: L[0] ? L[0].key + ": " + codesLine(L[0]) : "" };
   }
@@ -716,7 +716,7 @@
   ROUNDS.codes = { items: codesItems, figures: codesFigures, said: codesSaid, lacks: codesLacks, line: codesLine, facts: codesFacts, check: codesCheck, noun: "local code", hold: "_CCR_LIST::codes::",
     answers: [["move", "Give it a common subject"], ["name", "Correct its name"], ["none", "It is not a subject"]], to: "Its common subject", two: "COBI’s picks differ from college to college. The one that covers the most courses is first.",
     note: "A save files this code at the colleges listed here. It changes no other college.", find: "Find a local code", start: codesStart, less: codesLess, rest: codesRest, order: codesOrder, after: codesAfter };
-  ROUNDS.codenames = Object.assign({}, ROUNDS.codes, { items: codenamesItems, hold: "_CCR_LIST::codenames::", find: "", two: "The first is where its name points. The second is where it sits now, and choosing it keeps it there." });
+  ROUNDS.codenames = Object.assign({}, ROUNDS.codes, { items: codenamesItems, figures: function (F) { return figuresOf(codenamesItems(F)); }, hold: "_CCR_LIST::codenames::", find: "", two: "The first is where its name points. The second is where it sits now, and choosing it keeps it there." });
 
   var NOSUBJ_LIST = "kb/exhibit_subject_out/worklist.json", SUBJECT_NAMES = "kb/discipline_canonical_subj4.json";
   var JOBS = {

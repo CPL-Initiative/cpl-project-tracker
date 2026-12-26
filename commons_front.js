@@ -771,7 +771,7 @@
   /* The person's part of a job names the role, never a person (2026-12-14): the same words for every viewer. */
   var CURATOR = "CPL curator";
   var JOB_OWNER = { held: "CPL curator", hunt: "CPL curator", titles: "CPL curator", doubt: "CPL curator", confirm: "CPL curator", subjrule: "COBI",
-    exhibit: "CPL curator", nosubj: "CPL curator", codes: "CPL curator", terms: "CPL curator (hands over each term report)",
+    exhibit: "CPL curator", nosubj: "CPL curator", codes: "CPL curator", codenames: "CPL curator", terms: "CPL curator (hands over each term report)",
     signin: "CPL curator (asks the college for access)", catalogs: "COBI", cor: "COBI", stuck: "COBI", hunts: "COBI",
     programs: "COBI", catalogdata: "COBI", topfix: "COBI", skills: "Credentials bot", foldretire: "CPL curator", foldlook: "CPL curator", misfile: "CPL curator",
     foldstale: "COBI" };
@@ -1099,6 +1099,14 @@
       counted: "kb/status/local_subject_titles.json: the credit codes with no common subject, or one below 90 that no person gave; a code marked as no subject is left out",
       first: LC.first, rule: "The common subject for each local subject code.",
       holds: "A college that saved its own answer keeps it. TOP never decides a common subject." });
+    var LN = LC && LC.names;
+    if (LN && LN.n > 0) add({ key: "codenames", pillar: "Curate", n: LN.n, to: "#commons/lists/subjects/job/codenames", frees: LN.courses,
+      metric: plural(LN.n, "local code", "local codes") + " at " + plural(LN.pairs, "college listing", "college listings") + "; an answer puts " + plural(LN.courses, "credit course", "credit courses") + " under the right common subject"
+        + (LN.sure ? "; COBI is 90 or more sure of " + fmt(LN.sure) + ", listed first" : ""),
+      sub: "One statewide answer covers every college that uses the same letters. At these colleges the catalog prints a name that most colleges file under another common subject.",
+      counted: "kb/status/local_subject_titles.json: the credit codes under the statewide answer whose printed name at least 3 colleges, and 3 times as many as here, file under one other common subject",
+      first: LN.first, rule: "The common subject for each of these codes: where its name points, or where it sits now.",
+      holds: "A college that saved its own answer keeps it. TOP never decides a common subject." });
     var NS = nosubjFigures(M);
     if (NS.n > 0) add({ key: "nosubj", pillar: "Curate", n: NS.n, to: "#exhibits/list/nosubj",
       metric: nosubjMetric(NS),
@@ -1311,7 +1319,7 @@
      COBI is on it 0.5, a college or another outside hand 0.2. */
   var RANK_UNIT = { held: "course", hunt: "course", hunts: "course", foldlook: "course", catalogs: "college", cor: "college", stuck: "college",
     topfix: "college", signin: "college", programs: "program", catalogdata: "item", titles: "code", doubt: "M-ID", remint: "M-ID", misfile: "M-ID",
-    confirm: "M-ID", subjrule: "M-ID", codes: "course" };
+    confirm: "M-ID", subjrule: "M-ID", codes: "course", codenames: "course" };
   var RANK_OUTSIDE = { terms: true, signin: true };
   function rankWeights(M) {
     var act = (M.courses || {}).active, cols = M.allColleges || (M.colleges || {}).total, progs = (M.programs || {}).active,
@@ -1321,7 +1329,7 @@
       code: LT && LT.courses > 0 && LT.codes > 0 ? LT.courses / LT.codes : 1, "M-ID": act > 0 && cards > 0 ? act / cards : 1 };
   }
   function rankOf(it, W) {
-    var unit = RANK_UNIT[it.key] || null, n = (it.key === "hunts" || it.key === "subjrule" || it.key === "codes") && it.frees > 0 ? it.frees : it.n || 0, w = unit && W[unit] || 1;
+    var unit = RANK_UNIT[it.key] || null, n = (it.key === "hunts" || it.key === "subjrule" || it.key === "codes" || it.key === "codenames") && it.frees > 0 ? it.frees : it.n || 0, w = unit && W[unit] || 1;
     var ready = it.cobi ? 0.5 : it.external || RANK_OUTSIDE[it.key] ? 0.2 : 1;
     return { unit: unit, n: n, weight: Math.round(w * 100) / 100, courses: Math.round(n * w), ready: ready, score: Math.round(n * w * ready), pin: !!it.pin };
   }
@@ -1761,7 +1769,9 @@
     if (!files.length) return Promise.resolve(null);
     return Promise.all(files.map(function (f) { return readJson(f); })).then(function (x) {
       var F = {}; files.forEach(function (f, i) { F[f] = x[i]; });
-      return J.rounds.codes.figures(F);
+      var codes = J.rounds.codes.figures(F);
+      codes.names = J.rounds.codenames.figures(F);   /* the codes whose own name points to another common subject */
+      return codes;
     }, function () { return null; });
   }
   /* The job's figures: n is the no-subject count less each credential loaded since; of those still counted, Y were
@@ -1877,7 +1887,7 @@
   }
   /* The card each Priority List job belongs to (PR C2). A mark on a card is an open job with that pillar, so a mark and
      a job can never disagree; a ruled item has already left its job (PR C1), and a fully ruled job is not open. */
-  var JOB_CARD = { held: "subjects", codes: "subjects", titles: "subjects", subjrule: "subjects", doubt: "courses", confirm: "courses", nosubj: "exhibit", exhibit: "exhibit",
+  var JOB_CARD = { held: "subjects", codes: "subjects", codenames: "subjects", titles: "subjects", subjrule: "subjects", doubt: "courses", confirm: "courses", nosubj: "exhibit", exhibit: "exhibit",
     skills: "credentials", cor: "colleges", catalogs: "colleges", programs: "programs", terms: "courses-data", hunt: "courses-data",
     stuck: "colleges", catalogdata: "colleges", topfix: "colleges", hunts: "colleges", signin: "interconnect",
     foldretire: "courses", foldlook: "courses", misfile: "courses", foldstale: "courses", remint: "courses" };
