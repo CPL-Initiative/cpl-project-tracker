@@ -36,7 +36,7 @@
     ["canonical-subj4", "#commons/lists/subjects"],
     ["cr-reference", function (p) { return "#commons/lists/crs" + (QUEUES.indexOf(p[0]) >= 0 ? "/" + p[0] : ""); }],
     ["unified-courses", "#commons/lists/courses"],
-    ["coci-lookup/courses/common", "#commons/lists/courses", "retirement item 15: Rename, Set the discipline and Confirm work from the Courses list"],
+    ["coci-lookup/courses/common", "#commons/lists/courses", "retirement item 15, part 2: the old list's Common courses rows go first"],
     ["coci-lookup/courses", "#commons/lists/courses"],
     ["coci-lookup/list/seedless", "#commons/lists/courses/job/confirm"],
     ["coci-lookup/list/doubt", "#commons/lists/courses/job/doubt"],

@@ -21,8 +21,8 @@
 // the local courses banded by their M-ID, the common course, each band with Open
 // in SkyView (prototype/skyview.html#outline/<id>, SkyView's own route to an
 // identity). The table is read only; a course's panel carries its common course's
-// card and, for a signed-in reviewer, Rename, Set the discipline and Confirm (ccCard,
-// carried from the Common Course Reference tab, SkyJujube 2026-11-04). Moving a course
+// card (ccCard, carried from the Common Course Reference tab, SkyJujube 2026-11-04) and one link to
+// the course editor in College Collections, where its name and common subject are corrected. Moving a course
 // to another M-ID is a re-mint (CLAUDE.md Rule 7, the playbook), and SkyView already
 // moves a course; this List links there.
 //
@@ -102,46 +102,19 @@
     // Progress (S559): the page's links reach 24px (WCAG 2.2 target size); its h2 names the page for the outline.
     ".cplcoci-pg-page a, .ccl-pg-page a, .ccl-pn-acts a, .ccl-pdrawer > a { display:inline-block; min-height:24px; line-height:24px; }",
     ".cplcoci-pg-title { margin:0 0 4px; font-size:1.1rem; color: var(--seal-blue-text); }",
-    // A course's panel: its common course's card and its edits (ccCard). The controls are underlined words.
+    // A course's panel: its common course's card and the link to its editor (ccCard).
     ".ccl-cc-name { margin:2px 0 2px; font-weight:600; color: var(--text-strong); }",
     ".ccl-cc-said { margin:4px 0 6px; font-size:.82rem; color: var(--text-body); }",
     ".ccl-pn-acts { display:flex; flex-wrap:wrap; gap:4px 14px; align-items:center; }",
     /* The ruling is one box with its save on its own line; the edits and SkyView each sit apart (Sam, 2026-11-09,
        issue 2995: "the save ruling and other buttons are a bit jumbled together"). */
-    ".ccl-rule { border:1px solid var(--border); border-radius:6px; padding:8px 10px 6px; margin:6px 0 12px; }",
-    ".ccl-rule .ccl-rule-save { margin:8px 0 2px; padding-top:8px; border-top:1px solid var(--border); }",
-    ".ccl-rule .ccl-rule-save button, .ccl-rule .ccl-rule-save a { font-weight:700; }",
-    ".ccl-pn-edit-h { margin:10px 0 2px; font-size:.82rem; font-weight:600; color:var(--text-strong); }",
     ".ccl-pn-sky { margin-top:12px; padding-top:8px; border-top:1px solid var(--border); }",
     ".ccl-cc-edit { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; margin:4px 0 8px; }",
     ".ccl-cc-in { font: inherit; font-size:.85rem; min-height:28px; padding:2px 6px; min-width:0; flex:1 1 220px; max-width:100%;" +
       " border:1px solid var(--border-strong); border-radius:4px; background: var(--surface-opaque); color: var(--text-body); }",
     // Discipline in doubt: the ruling's reason runs the panel's width; the checkbox meets the 24px target.
-    ".ccl-rule-words { flex:1 1 100%; min-height:64px; resize:vertical; }",
     // Disciplines to confirm (Sam, 2026-12-16): the bar under the List, its two tables and the one filled button.
-    ".ccl-confirm-bar { margin:14px 0 0; padding:10px 12px 12px; border:1px solid var(--border-strong); border-radius:8px; background: var(--surface-opaque); color: var(--text-body); }",
-    ".ccl-confirm-top { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:baseline; justify-content:space-between; position:sticky; top:0; background: var(--surface-opaque); }",
-    ".ccl-confirm-h { margin:0 0 4px; font-size:1rem; color: var(--text-strong); }",
-    ".ccl-confirm-h:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }",
-    ".ccl-confirm-scroll { max-height:min(46vh,420px); overflow:auto; border:1px solid var(--border); border-radius:6px; margin:6px 0 10px; }",
-    ".ccl-confirm-scroll:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }",
-    ".ccl-confirm-table { width:100%; border-collapse:collapse; font-size:.84rem; }",
-    ".ccl-confirm-table th, .ccl-confirm-table td { text-align:left; padding:5px 9px; border-bottom:1px solid var(--border); vertical-align:top; font-weight:400; overflow-wrap:anywhere; }",
-    ".ccl-confirm-table thead th { position:sticky; top:0; background: var(--surface-opaque); color: var(--text-strong); font-weight:600; }",
-    ".ccl-confirm-table tbody th { font-weight:600; color: var(--text-strong); }",
-    ".ccl-confirm-table .num { text-align:right; font-variant-numeric:tabular-nums; }",
-    ".ccl-confirm-table tr.on th, .ccl-confirm-table tr.on td { border-bottom-color: var(--cobalt); }",
-    ".ccl-confirm-pick[aria-pressed=\"true\"] { font-weight:700; text-decoration-thickness:2px; }",
-    ".ccl-confirm-act { margin:8px 0 2px; }",
     // The one next step is a filled button (Sam, 2026-12-13); every other control here is an underlined word.
-    ".ccl-confirm-go { font:inherit; font-weight:600; min-height:36px; padding:6px 14px; border:1px solid var(--cobalt); border-radius:6px; background: var(--cobalt); color: var(--on-accent); cursor:pointer; max-width:100%; white-space:normal; text-align:left; }",
-    ".ccl-confirm-scope { border:0; margin:8px 0 0; padding:0; min-width:0; }",
-    ".ccl-confirm-scope legend { padding:0; font-weight:600; color: var(--text-strong); }",
-    ".ccl-confirm-choice { display:flex; align-items:center; gap:8px; min-height:24px; margin:4px 0; color: var(--text-strong); cursor:pointer; }",
-    ".ccl-confirm-choice input { width:18px; height:18px; margin:0; flex:none; accent-color: var(--cobalt); }",
-    ".ccl-confirm-go:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }",
-    ".ccl-confirm-go[aria-disabled=\"true\"] { opacity:.7; cursor:progress; }",
-    "@media (max-width:560px) { .ccl-confirm-bar { padding:8px; } .ccl-confirm-table { font-size:.78rem; } }",
     // Accept on a band in Common subject in doubt (S723): an underlined word, 24px tall, like the band's links.
     ".ccl-band-accept { font:inherit; background:none; border:0; padding:0; cursor:pointer; color:var(--accent-link); text-decoration:underline; text-underline-offset:3px; min-height:24px; }",
     ".ccl-band-accept:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }",
@@ -169,7 +142,6 @@
     // Accept and Move on a course row (S723): words in a row of their own under the identity chips.
     ".ccl-row-acts { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; margin-top:4px; }",
     ".ccl-row-acts .ccl-cc-in { flex:1 1 180px; font-size:.8rem; }",
-    ".ccl-rule input[type=checkbox] { width:20px; height:20px; margin:2px 0; }",
     ".ccl-cc-fold > summary { cursor:pointer; min-height:24px; line-height:24px; font-size:.82rem; color: var(--text-body); }",
     ".cplcoci-lede { margin:0 0 4px; font-size:.88rem; color: var(--text-body); max-width:var(--cpl-measure,none); }",
     ".cplcoci-meta { margin:0 0 6px; font-size:.8rem; color: var(--text-muted); max-width:var(--cpl-measure,none); }",
@@ -376,7 +348,7 @@
    * CCR's grain: an M-ID two or more local courses share is a band over its run, A to Z by code; a
    * course alone in its M-ID, or in none, sits under "Not in a group", as the Exhibits AI sort's
    * loners do. The TOP code is a column the finder reads; it decides nothing here (Rule 7).
-   * The table has no Edit, no flag, no find and replace; the panel's common course card holds the edits (ccCard).
+   * The table has no Edit, no flag, no find and replace; the panel links to the course editor in College Collections (ccCard).
    * A course moves between M-IDs in SkyView. */
   var LIST = { engine: null, loading: false, failed: null, memo: null, cols: null };
   /* Needs an M-ID (Sam, 2026-11-20, working the Commons' needs-attention list: the No M-ID pile "includes courses with
@@ -744,12 +716,11 @@
   var JOBS = { by: null, strays: null, error: null, strayError: null, loading: null, doubt: null, doubtError: null, rulings: null };
   /* Discipline in doubt (Sam, 2026-11-09: "make a built in way for me to rule on them so our procedures can be adjusted
      to handle similar edge cases"): kb/ccr_doubt.json names the active discipline's cards whose description, or TOP
-     alone, points elsewhere (kb/_ccr_seed_recheck_dryrun.py --doubt). The panel shows both signals and takes a ruling
-     with its reason; a reason marked for similar cards is a ccr_procedure_request row a session writes into
-     kb/ccr_procedures.json as a rule. The ruling's discipline saves through ccSave, the List's one discipline write. */
+     alone, points elsewhere (kb/_ccr_seed_recheck_dryrun.py --doubt). The panel shows both signals; the ruling is
+     made in College Collections (its doubt round, or the course editor), which files the ccr_procedure_request row this
+     tab reads. A card whose every course is accepted or moved on its own row is kept here (ccKeep). */
   var RULE_PREFIX = "_CCR_PROCEDURE_REQUEST::", RULE_FIELD = "ccr_procedure_request";
   function jobReady(f) { return f === "stray" ? !!JOBS.strays : f === "doubt" ? !!JOBS.doubt : !!JOBS.by; }
-  function jobError(f) { return f === "stray" ? JOBS.strayError : f === "doubt" ? JOBS.doubtError : JOBS.error; }
   /* COBIx on #2948: a ruling names who made it only to a signed-in reviewer, read with their token; signed out, the
      read asks for no email and the card says "by a reviewer". */
   // A sign-in or sign-out while the job is open reads the rulings again, so who ruled shows or hides at once.
@@ -1046,10 +1017,6 @@
     if (lo != null && hi != null && lo !== hi) return fmt(lo) + " to " + fmt(hi) + " units";
     var u = c.units != null ? c.units : lo;
     return u == null ? "units not listed" : fmt(u) + (u === 1 ? " unit" : " units");
-  }
-  function moveLabel(id) {
-    var c = (CC.byId && CC.byId.get(id)) || {}, X = listBuild().X, n = X && X.size.get(id);
-    return id + (c.title ? ", " + c.title : "") + ", " + unitsWords(c) + (n ? ", " + fmt(n) + (n === 1 ? " local course" : " local courses") : "");
   }
   /* The minimum qualifications of each common subject (kb/status/mq_view.json, the MQ view's own file): its list and
      any provision of its own, in words without the regulation's numbers (Sam, S724, 2026-11-24: "note which of the 3
@@ -1437,7 +1404,7 @@
      time on 2026-11-04): description edits and merge notes (never used), anchor proposals (1), dismissed suggestions
      (12), Mind Meld notes (10); `git revert` of the tab's deletion brings any back. The merge editor and Suggested
      merges follow in their own PR. */
-  var CC = { byId: null, mq: [], code: null, loading: false, failed: false, live: {}, liveAsked: {}, said: {}, busy: false, edit: {}, rule: {} };
+  var CC = { byId: null, code: null, loading: false, failed: false, live: {}, liveAsked: {}, said: {}, busy: false };
   var DSRC_WORDS = { top_code: "from its TOP code, a last-in-line signal that waits on a second signal or a person",
     top_division: "from its TOP division, a last-in-line signal that waits on a second signal or a person",
     subject_map: "from its subject code", subject_map_edge: "from its subject code", title_keyword: "from words in its title",
@@ -1464,7 +1431,7 @@
       if (!D || !D.rows) { CC.failed = true; return; }
       var by = new Map();
       D.rows.forEach(function (c) { if (c && c.id) by.set(c.id, c); });
-      CC.byId = by; CC.mq = (D.mq_disciplines || []).slice();
+      CC.byId = by;
     };
     if (window.CPL_UNIFIED_COURSES) { index(); return; }
     CC.loading = true;
@@ -1513,7 +1480,6 @@
   // Discipline names in a sentence: a semicolon between them once any carries a comma of its own.
   function ccNames(list) { return list.join(list.some(function (d) { return d.indexOf(",") >= 0; }) ? "; " : ", "); }
   function ccVerified(c) { return !!(c.locked || c.reviewed_by || (c.flags && c.flags.reviewed) || c._saved); }
-  function ccOfficial(c) { return c.id_system === "C-ID" || c.id_system === "CCN-ID"; }
   function ccCard(mid, h) {
     ccLoad();
     if (CC.loading || (!CC.byId && !CC.failed)) return [el("p", { "class": "cplcoci-meta" }, ["Reading the common course from the reference…"])];
@@ -1541,8 +1507,8 @@
     return out;
   }
   /* ── Side by side (S678, COBIx's item 7; courses/ask-sky-side-by-side.md on issue 3464) ───────────────────────────────
-     One card's record next to every source behind it, read-only: no button writes, no flag, no edit. The card above
-     keeps Rename, Set the discipline and Confirm; a ruling on a discipline pair stays in Discipline in doubt. The fold
+     One card's record next to every source behind it, read-only: no button writes, no flag, no edit. The course
+     editor in College Collections takes a correction. The fold
      reads kb/side_by_side.json (kb/_build_side_by_side.py) the first time it opens, the way the job filters read the
      auditor's file: the state's course status per control number, a TOP code's official title and what our TOP table
      makes of it, what our subject map makes of a subject code, and, per card the scorer reads, what our own tables

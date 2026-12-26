@@ -799,6 +799,7 @@
   }
   ROUNDS.course = { said: courseSaid, lacks: courseLacks, line: courseLine, facts: courseFacts, check: courseCheck, after: courseAfter, rule: RULINGS.doubt, noun: "common course", hold: "_CCR_LIST::course::", answers: [KEEP],
     note: "A save files its common subject or its name. A moved course takes its new number at the next re-mint.", find: "Find a common course", nameIs: "Its name",
+    why: function () { return "Why (optional). Say so if the reason holds for similar courses."; },
     ask: "Type a common course’s number, such as WELD M1003, or words from its title.", none: function () { return "No common course has that number, or all of those words in its title."; } };
 
   var NOSUBJ_LIST = "kb/exhibit_subject_out/worklist.json", SUBJECT_NAMES = "kb/discipline_canonical_subj4.json";
