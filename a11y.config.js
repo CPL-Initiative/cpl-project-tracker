@@ -4443,7 +4443,7 @@ module.exports = {
     title: "College Collections: the closing slide",
     routes: [{ hash: "commons/lists/slides/close", name: "commons-slides-close" }],
     widths: [390, 1280],
-    seed: (page) => seedCommonsSlides(page, "light", "close", "Next steps toward Vision 2030"),
+    seed: (page) => seedCommonsSlides(page, "light", "close", "Bringing Vision 2030 together"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-slides-cards-dark": {
