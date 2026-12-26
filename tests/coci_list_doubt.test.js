@@ -158,6 +158,12 @@ async function openPanel(t, title, re) {
   await until(() => panel(t.d) && re.test(txt(panel(t.d))));
 }
 
+/* The ruling itself (keep, move, also list as) is made in College Collections: the doubt round (D) of tests/commons_job_round.test.js, and
+   tests/cc_course_editor.test.js. */
+function noForm(t) {
+  const link = panel(t.d).querySelector("a.ccl-cc-edit-link");
+  return !!link && /^#commons\/lists\/courses\/job\/course\//.test(link.getAttribute("href")) && !panel(t.d).querySelector("#ccl-rule-choice, #ccl-rule-words, #ccl-rule-similar");
+}
 function rule(t, value, words, similar) {
   const s = t.d.getElementById("ccl-rule-choice"); s.value = value; s.dispatchEvent(new t.w.Event("change"));
   const ta = t.d.getElementById("ccl-rule-words"); ta.value = words; ta.dispatchEvent(new t.w.Event("input"));
@@ -189,56 +195,14 @@ function rule(t, value, words, similar) {
       /A ruling assigns this common course to a common subject: an MQ discipline and its common subject code\. It never changes a college's local subject code/.test(p));
     check("(2) ⭐ a common subject reads with its code once the Common Subjects Reference seed answers", /function ccName\(d\) \{ var k = d && CC\.code && CC\.code\[d\]; return k \? k \+ " " \+ d : d \|\| ""; \}/.test(fs.readFileSync("coci_lookup.js", "utf8"))
       && /fetch\("kb\/discipline_canonical_subj4\.json"\)/.test(fs.readFileSync("coci_lookup.js", "utf8")));
-    check("(3) signed out: the evidence shows, the ruling form does not", !t.d.getElementById("ccl-rule-choice") && /sign in to rename it/.test(p));
+    check("(3) ⭐ signed out, the evidence shows with one link to the course editor, and no ruling form", noForm(t), txt(panel(t.d)).slice(-200));
   }
   {
     const t = tab({ signedIn: true });
     await openPanel(t, "Tool and Equipment Applications", /Why its common subject is in doubt/);
     const p = txt(panel(t.d));
     check("(2) TOP's votes, most first", /Its colleges' TOP codes point to Welding \(2\), Construction \(1\)\./.test(p), p.slice(0, 500));
-    const opts = Array.from(t.d.getElementById("ccl-rule-choice").querySelectorAll("option")).map((o) => o.value + "=" + txt(o));
-    check("(4) the ruling offers keep, the signals' disciplines, not sure, then every common subject but its own (S723)",
-      opts.join("|") === "=Choose a ruling|keep=Keep Construction|move:Welding=Move to Welding|unsure=Not sure yet|move:English=English|move:Welding=Welding|also:Welding=Welding|also:English=English", opts.join("|"));
-    const groups = Array.from(t.d.getElementById("ccl-rule-choice").querySelectorAll("optgroup")).map((g) => g.getAttribute("label"));
-    check("(10) the second-discipline choices sit in their own group, named for the home it keeps",
-      groups.join("|") === "Move to another common subject|Keep Construction, and also list under", groups.join("|"));
-    rule(t, "move:Welding", "", true);
-    await sleep(20);
-    check("(6) a reason for similar cards must say why, and nothing is written", t.writes.length === 0 && /Say why, so a session can write the rule/.test(txt(panel(t.d))));
-    rule(t, "move:Welding", "Hand tools for welding belong to Welding.", true);
-    await until(() => t.writes.length >= 2);
-    const [w1, w2] = t.writes, v = w1 && JSON.parse(w1.body.value);
-    check("(5) ⭐ the reason is written first, under a new key, with the signals",
-      w1.method === "POST" && /^_CCR_PROCEDURE_REQUEST::\d{4}-\d\d-\d\dT[\d:]+Z-CNST_M1009$/.test(w1.body.course_id) && w1.body.field === "ccr_procedure_request"
-      && v.mid === "CNST M1009" && v.ruling === "move" && v.to === "Welding" && v.discipline_was === "Construction" && v.similar === true
-      && v.words === "Hand tools for welding belong to Welding." && v.signals.votes.Welding === 2 && w1.body.reviewer_email === "reviewer@rccd.edu", JSON.stringify(w1));
-    check("(5) ⭐ then a move sets the discipline through the List's one write",
-      w2 && w2.method === "POST" && w2.body.course_id === "CNST M1009" && w2.body.field === "discipline" && w2.body.value === "Welding", JSON.stringify(w2));
-    await until(() => /Set the discipline to Welding/.test(txt(panel(t.d))));
-    check("(5) the panel says what happened", /Set the discipline to Welding/.test(txt(panel(t.d))));
-  }
-  {
-    const t = tab({ signedIn: true });
-    await openPanel(t, "College Composition", /Why its common subject is in doubt/);
-    rule(t, "keep", "Composition stays English.", false);
-    await until(() => t.writes.length >= 2);
-    check("(5) keep confirms the discipline as it stands",
-      t.writes[0].body.field === "ccr_procedure_request" && JSON.parse(t.writes[0].body.value).ruling === "keep" && JSON.parse(t.writes[0].body.value).similar === false
-      && t.writes[1].body.field === "discipline" && t.writes[1].body.value === "English", JSON.stringify(t.writes));
-  }
-  {
-    const t = tab({ signedIn: true });
-    await openPanel(t, "College Composition", /Why its common subject is in doubt/);
-    rule(t, "unsure", "", false);
-    await until(() => /Marked not sure/.test(txt(panel(t.d))));
-    check("(5) not sure writes the reason row alone", t.writes.length === 1 && JSON.parse(t.writes[0].body.value).ruling === "unsure", JSON.stringify(t.writes));
-  }
-  {
-    const t = tab({ signedIn: true, refuse: true });
-    await openPanel(t, "College Composition", /Why its common subject is in doubt/);
-    rule(t, "move:Journalism", "Reads as reporting.", true);
-    await until(() => /Not saved/.test(txt(panel(t.d))));
-    check("(6) a refused write says so and writes no discipline", t.writes.length === 1 && /server answered 403/.test(txt(panel(t.d))), txt(panel(t.d)).slice(0, 300));
+    check("(4) ⭐ signed in, the ruling is the course editor's too: the same link, no form, nothing written", noForm(t) && t.writes.length === 0, JSON.stringify(t.writes));
   }
   {
     const t = tab({ ruled: RULED });
