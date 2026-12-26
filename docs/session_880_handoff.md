@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (18:40Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (18:42Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **18:42Z: #5540 fault found by the wide run and fixed** (with one drawing open, a link to the other stayed put; now it turns): 37 checks. Address tests rerunning (`cc1/addr_tests.txt`): `cc_link_map`, `old_addresses_land`, `every_view_has_an_address`, `cc_one_view`. The permissions change is rewritten to name no table (`cc1/grants_gen2.py`), rehearsal on a local Postgres 16 next, then its PR.
 - **SAM, 18:40Z (10:4x AM PT), typed mid-turn, verbatim:** *"mocks looking good! Very excited about this process, Sky!"* → both drawings and the two new bands (*Security and privacy checks*, *Gaps to fill*) approved; pictures sent.
 - **FIRST MENDING CHANGE WRITTEN:** branch `claude/table-grants-match-row-rules` in `cc1/wt_ans` (off `main`, not pushed yet), made by `cc1/grants_gen.py`: a migration, its rollback and `.apply`; the database tests are running on it. Then: one commit, draft PR *Table grants match the row-level rules* (neutral wording), `cobix-review`, applied from `main` after the merge, one live read-back on the PR. Then a rule for it in *Live data checks*.
 - `sweep_how2` still running for #5540 (`a906310f`); overlap and contrast clean on that head.
