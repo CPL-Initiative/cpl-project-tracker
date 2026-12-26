@@ -1,0 +1,37 @@
+{
+  "_what": "Receipt for kb/migrations/2026-12-26_s879_courses_rulings.sql: the rulings of 2026-12-26 on the Courses card.",
+  "migration": "kb/migrations/2026-12-26_s879_courses_rulings.sql",
+  "rollback": "kb/migrations/2026-12-26_s879_courses_rulings_rollback.sql",
+  "filer": "kb/_file_courses_dec26.py",
+  "source_csv": [
+    "kb/reference/courses_rulings_2026-12-26_folds.csv",
+    "kb/reference/courses_rulings_2026-12-26_subjects.csv"
+  ],
+  "table": "public.kb_curation",
+  "cohort_reviewer_email": [
+    "cc-folds-s879@bot",
+    "cc-subjects-s879@bot"
+  ],
+  "decided_at": "2026-12-26",
+  "rows": 2920,
+  "by_field": {
+    "cid_pattern_fold_look": {
+      "keep": 174,
+      "fold": 58
+    },
+    "cid_pattern_fold_retire": {
+      "retire": 83,
+      "keep": 1
+    },
+    "discipline": {
+      "full": 28,
+      "single": 22
+    },
+    "discipline_bulk_confirm": {
+      "bulk": 2554
+    }
+  },
+  "rows_md5": "b604400bdcfb2d99a97bc8806a5b2c30",
+  "before_values": "none: INSERT only",
+  "status": "built, not applied"
+}

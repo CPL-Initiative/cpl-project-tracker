@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""The rulings of 2026-12-26 on the Courses card (316 folds, 2,604 subjects) reach the table in the shape the page's rounds save, and nothing else does."""
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "kb"))
+import _file_courses_dec26 as F  # noqa: E402
+import fold_rulings  # noqa: E402
+
+bad, n = 0, 0
+
+
+def check(name, ok, why=""):
+    global bad, n
+    n += 1
+    bad += 0 if ok else 1
+    print(("PASS " if ok else "FAIL ") + name + ("" if ok else "  [%s]" % (why,)))
+
+
+SQL = F.read(F.OUT + ".sql")
+LIVE = re.findall(r"^  \('((?:[^']|'')*)', '((?:[^']|'')*)', '((?:[^']|'')*)', '([^']*)'\)", SQL, re.M)
+ALL = [(a.replace("''", "'"), b, c.replace("''", "'"), d) for a, b, c, d in LIVE]
+LIVE = [(a, b, json.loads(c), d) for a, b, c, d in ALL if d == F.COHORT]
+SUBJ = [r for r in ALL if r[3] == F.SUBJECT_COHORT]
+check("(1) the committed files say what the rulings file says", F.main(["--check"]) == 0)
+check("(2) 2,920 rows, as declared, each key once: 316 folds and 2,604 subjects", (len(ALL), len(LIVE), len(SUBJ)) == (2920, 316, 2604) and "-- declared-rows: public.kb_curation 2920\n" in SQL and len({(r[0], r[1]) for r in ALL}) == 2920, (len(ALL), len(LIVE), len(SUBJ)))
+look = [r for r in LIVE if r[1] == "cid_pattern_fold_look"]
+empty = [r for r in LIVE if r[1] == "cid_pattern_fold_retire"]
+check("(3) 58 fold and 174 keep; 83 retire and MATH M1181 keeps its number", (sum(r[2]["ruling"] == "fold" for r in look), sum(r[2]["ruling"] == "keep" for r in look)) == (58, 174)
+      and sum(r[2]["ruling"] == "retire" for r in empty) == 83 and [r[2]["mid"] for r in empty if r[2]["ruling"] == "keep"] == ["MATH M1181"])
+kept = [r for r in look if r[2]["person_flags"]]
+check("(4) every Honors and With Support course stays as it is", kept and all(r[2]["ruling"] == "keep" for r in kept if re.search("honors|support", r[2]["person_flags"], re.I)), len(kept))
+WAIT = ("WTE 272", "WST 62", "EMC 162", "CS  086A", "MUS 21")
+check("(5) the five courses that go to another C-ID wait, and so does MUSI M1326", not any(r[2]["course"] in WAIT and r[2]["ruling"] == "fold" for r in look) and not any("MUSI M1326" in r[0] for r in LIVE))
+read = [fold_rulings.from_live(r[2]["job"], {"course_id": r[0], "field": r[1], "value": json.dumps(r[2]), "reviewer_email": r[3], "reviewed_at": "2026-12-27T00:00:00Z"}) for r in LIVE]
+check("(6) the script that files live rulings reads every row", all(read), sum(1 for x in read if not x))
+check("(7) two cohorts, INSERT only, and the undo takes those two alone", {r[3] for r in ALL} == {F.COHORT, F.SUBJECT_COHORT} and "on conflict do nothing" in SQL and not re.search(r"^\s*(update|delete)\b", SQL, re.I | re.M)
+      and ("reviewer_email in ('%s', '%s')" % (F.COHORT, F.SUBJECT_COHORT)) in F.read(F.OUT + "_rollback.sql"))
+kinds = {}
+for cid, field, value, kind in F.subject_rows():
+    kinds.setdefault(kind, []).append((cid, field, value))
+check("(8) 28 full, 22 single and 2,554 bulk", {k: len(v) for k, v in kinds.items()} == {"full": 28, "single": 22, "bulk": 2554}, {k: len(v) for k, v in kinds.items()})
+check("(8) a full and a single ruling write the common subject itself; a bulk one writes the part-credit field, as the page does", {r[1] for k in ("full", "single") for r in kinds[k]} == {"discipline"} and {r[1] for r in kinds["bulk"]} == {"discipline_bulk_confirm"})
+check("(8) the value is the subject's bare name", all(r[2] and r[2][0] not in "{[\"" for r in SUBJ))
+JOBS_JS = F.read("commons_jobs.js")
+check("(8) those are the two fields the page's own confirm saves", 'FULL = "discipline", PART = "discipline_bulk_confirm"' in JOBS_JS)
+doc = json.loads(F.read("kb/reference/misfile_rulings.json"))
+ruled = {r["mid"]: r for r in (doc.get("rulings") or doc.get("rows")) if r.get("mid")}
+both = [(cid, name, ruled[cid]) for cid, _, name, _ in F.subject_rows() if cid in ruled]
+odd = [(cid, name, r["ruling"]) for cid, name, r in both if not (r["ruling"] in ("keep", "crosslist") or (r["ruling"] == "split" and (r.get("to") or [""])[0] == name))]
+check("(9) a course that carries a misfiled-course ruling is confirmed only where that ruling leaves it", len(ruled) > 100 and both and not odd, odd[:5])
+print("%d/%d passed" % (n - bad, n))
+sys.exit(1 if bad else 0)
