@@ -603,7 +603,7 @@
         afterSave: function (saved) { panelStep(1, saved); },
         onChange: function () { drawHave(SUMMARY.rows); if (typeof P.onChange === "function") P.onChange(); }
       }),
-      c.catalog_url ? el("p", { cls: "cho-words" }, [el("a", { href: c.catalog_url, target: "_blank", rel: "noopener", text: "Open this college's catalog in a new tab" })]) : null,
+      /^https?:\/\//i.test(c.catalog_url || "") ? el("p", { cls: "cho-words" }, [el("a", { href: c.catalog_url, target: "_blank", rel: "noopener", text: "Open this college's catalog in a new tab" })]) : null,
       el("p", { cls: "cho-muted" }, ["API procedures for the catalog and for course outlines live on the college's panel: ",
         el("a", { href: collegeHref(c.college), "data-college-panel": c.college_slug, text: "open " + c.college }), "."]),
       el("p", { cls: "cho-muted" }, [(c.mid_card ? "M-ID card " + c.mid_card : "This course's M-ID card") + " keeps its other controls in ", el("a", { href: "#coci-lookup/courses", text: "Courses" }), "."])

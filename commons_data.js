@@ -179,7 +179,9 @@
     /* The reason's first clause: the panel holds the rest. */
     if (dataset === "outlines") { var why = (c.slo_queue && c.slo_queue.why) || (c.slo_next && c.slo_next.runnable === false && c.slo_next.why) || ""; return why ? String(why).split(/[;:(]/)[0].trim() : ""; }
     if (!c.harvested) return "no catalog collected yet";
-    return c.scout && c.scout.challenge ? "a " + words(c.scout.challenge) + " blocks our reader at the catalog" : "";
+    /* The scout writes "none" where it looked and found no wall, so that college waits on no fix here. */
+    var wall = c.scout && c.scout.challenge;
+    return wall && wall !== "none" ? "a " + words(wall) + " blocks our reader at the catalog" : "";
   }
   /* A fix word (fix_<lever key>): the colleges a fix in the rule's lever list reaches (Sam's item 8 top line). */
   function filterOf(k) {
@@ -1700,7 +1702,7 @@
          this page's rule that a link opens in the side panel (d-data-collection-links-open-in-panel-s649); the link's
          words are the address itself, so it says where it goes. */
       var kids = [el("strong", { text: c.college }), ". Its catalog, in a new tab: ",
-        c.catalog_url ? el("a", { cls: "cdd-todo-out", href: c.catalog_url, target: "_blank", rel: "noopener", text: c.catalog_url }) : "TBA"];
+        /^https?:\/\//i.test(c.catalog_url || "") ? el("a", { cls: "cdd-todo-out", href: c.catalog_url, target: "_blank", rel: "noopener", text: c.catalog_url }) : "TBA"];
       if (listed) kids.push(el("ul", { cls: "cdd-todo-courses" }, (c.still_taught || []).map(function (x) {
         return el("li", { "data-todo-course": x.control_number || null }, [x.course + ", " + x.title]);
       })));

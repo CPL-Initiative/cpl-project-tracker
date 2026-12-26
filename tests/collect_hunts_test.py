@@ -8,13 +8,16 @@ WHAT THIS GUARDS:
   (2) a read fault reaches it as outline_read_fault with the read's run and date;
   (3) a census skip carries its census date and a recheck date RECHECK_DAYS later; a verdict carries its `on`;
   (4) every row names an owner and carries at most three examples, and the rows rank by what they free;
-  (5) a quiet trial (pages answer, print nothing) is a hunt row for COBI (reader fix), rechecked the next nightly.
+  (5) a quiet trial (pages answer, print nothing) is a hunt row for COBI (reader fix), rechecked the next nightly;
+  (9) the words of a row (its source, reason and notes) name no person and neither internal name, and tell the time in
+      Pacific, since the Collect bar and AI Assist print them on an open page. The seed files keep them as they were filed.
 
 Run from repo root: python3 tests/collect_hunts_test.py
 """
 import importlib.util
 import json
 import os
+import re
 import sys
 import tempfile
 import types
@@ -139,5 +142,17 @@ check("(8) the owner follows the path state: blocked, route found not built, and
       and {_ps.get(r["college"]) for r in _src} & {"route_found_not_built", "blocked", "sam_hunting", "none_found"}, sorted({_ps.get(r["college"]) for r in _src}, key=str))
 check("(8) a college with no path state falls to the source hunt, never the nightly read",
       H.OWNER["outline_source"] == "COBI (the source hunt)" and H.OWNER["outline_reread"] == "COBI (the source hunt)")
+_name = re.compile(r"COBIx|(?<!Concentric )\bSky\b|\bSam\b|\bMalone\b|\bPedro\b|\d\d:\d\d(?::\d\d)?Z")
+_words = [(y.get("key") or r["key"], k, y[k]) for r in _fresh for y in [r] + (r.get("also") or []) for k in H8.SHOWN if isinstance(y.get(k), str)]
+_seen = [(key, k, _name.search(v).group(0)) for key, k, v in _words if _name.search(v)]
+check("(9) no row's words name a person, Sky or COBIx, or tell the time in UTC", len(_words) > 600 and not _seen, _seen[:4])
+_seeds = json.dumps([H8.seed_rows(_root)])
+check("(9) the seeds still hold the words as they were filed, so the check above has something to clean", bool(_name.search(_seeds)))
+for _said, _want in [
+        ("Read again at 2026-12-06T06:30Z. Sam said yes.", "Read again at 2026-12-05, 10:30 PM PT. The CPL curator said yes."),
+        ("the 06:12Z firing of 2026-12-09", "the 10:12 PM PT run of 2026-12-08"), ("2026-12-06 (S776n, the 10:12Z firing): read", "2026-12-06 (S776n, the 2:12 AM PT run): read"),
+        ("live at 18:47Z Dec 13", "live at 10:47 AM PT Dec 13"), ("Sky asks COBIx; Sam's list, with Malone", "COBI asks COBI; the CPL curator's list, with the MAP team"),
+        ("Concentric Sky hosts it; Skyline College", "Concentric Sky hosts it; Skyline College")]:
+    check("(9) %s" % _said, H8.shown_words(_said) == _want, H8.shown_words(_said))
 print("\n" + ("%d FAILED" % len(FAILS) if FAILS else "all passed"))
 sys.exit(1 if FAILS else 0)
