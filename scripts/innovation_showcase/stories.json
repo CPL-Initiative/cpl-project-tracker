@@ -748,7 +748,8 @@
    "x": 0.51,
    "y": 0.55
   },
-  "logo": "logos/cabrillo-college.png"
+  "logo": "logos/cabrillo-college.png",
+  "photoFrom": "https://staging2.map.rccd.edu/wp-content/uploads/2026/12/Celeste-headshot.jpg"
  },
  {
   "k": "david",
@@ -1142,6 +1143,7 @@
    "x": 0.44,
    "y": 0.43
   },
-  "logo": "logos/san-bernardino-valley-college.png"
+  "logo": "logos/san-bernardino-valley-college.png",
+  "photoFrom": "https://staging2.map.rccd.edu/wp-content/uploads/2026/12/jeremiah.png"
  }
 ]

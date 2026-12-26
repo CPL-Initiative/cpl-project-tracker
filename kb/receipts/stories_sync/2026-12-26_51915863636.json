@@ -1,0 +1,40 @@
+{
+ "at": "2026-12-26T07:32:06Z",
+ "run_id": "51915863636",
+ "rows": 42,
+ "by_status": {
+  "Published": 40,
+  "Draft": 2
+ },
+ "before": 40,
+ "after": 40,
+ "changes": [
+  {
+   "k": "celeste",
+   "action": "updated",
+   "fields": [],
+   "photo": {
+    "from": "photo_url",
+    "url": "https://staging2.map.rccd.edu/wp-content/uploads/2026/12/Celeste-headshot.jpg",
+    "again": true,
+    "result": "written"
+   },
+   "logo": null
+  },
+  {
+   "k": "jeremiah",
+   "action": "updated",
+   "fields": [],
+   "photo": {
+    "from": "photo_url",
+    "url": "https://staging2.map.rccd.edu/wp-content/uploads/2026/12/jeremiah.png",
+    "again": true,
+    "result": "written"
+   },
+   "logo": null
+  }
+ ],
+ "updated_not_published": [],
+ "kept_blank_not_published": [],
+ "undo": "git revert the commit that carries this receipt"
+}
