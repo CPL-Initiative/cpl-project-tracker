@@ -10,7 +10,7 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (07:49Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (07:50Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **The forty-second compact's line is on #3358 (07:35Z, comment 8087747611).** Scratch files are in `/tmp/claude-0/s/846507693353/scratchpad/cc1/`; the finished work's detail is in each pull request.
 
@@ -25,7 +25,9 @@ You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a
    - **Done since (head `9bcf4e3c`):** both rounds of breaks (21; every one the code still holds is noticed). The browser found two faults the test had missed, both fixed: a person who arrived signed out at a code with a space in it and then signed in got no row (`bootAgain` read the encoded address back); and each course linked a *common course* that only 43,924 of 130,595 times had a row in the Courses list, because the file's M-IDs are the state list's of July 2026, before the re-mints (`coci-lookup-identity-column-predates-remints-2026-10-20`). A line now gives the number, title, *noncredit*, and the C-ID or common course number, with no link and no M-ID. `tests/cc_code_courses.test.js` has 20 checks.
    - **Both faults in the pictures are fixed (head `70c6c28d`, 22 checks):** a code only the catalog prints (98 of them) counts its catalog's courses, never 0 (`catalog` in `localCodeRows`), and the link to a catalog page shows its site (`siteOf`), not up to 161 characters of address.
    - **Done (head `3cfe19db`):** the accessibility target `commons-lists-one-code` (it found the *Show all* button gray on gray in the dark theme; it is an underlined word now; `commons-lists` and `commons-lists-local-codes` pass too); the link map is rebuilt (0 old, 0 dead, 0 waiting anywhere in COBI).
-   - **Left, in order:** (1) `tests/cc_link_map.test.js` is 68 of 69: line 24 expects `#commons/subjects/cerritos/MATH` to read *redirect*; see what `list()` in `scripts/cc_link_map.js` answers for `#commons/lists/local_codes/at/cerritos/MATH` and fix the map's rule, or name an address it knows (`NODE_PATH` must hold jsdom for the script too); (2) `heads` for the codes list; (3) the sweep `cc1/sweep.sh wt_p4 14a81b65 p4_tests.out`, then the Python tests that name a touched file; (4) `bash scripts/check_generated.sh` in the background; (5) the pull request text `cc1/pr_p4.md`: name the two data outputs left with no reader, the three faults the browser and the accessibility check found, and that no person has saved on the old page since November 27.
+   - **Done (head `63a6694e`):** the link map vouches for one code's address (71 of 71). The pull request text is `cc1/pr_p4.md`, the commit message `cc1/msg_p4.txt`.
+   - **Running:** the sweep (`cc1/p4_sweep.log`, `cc1/p4_tests.out`): do not edit `wt_p4` until it ends.
+   - **Left, in order:** read the sweep; the Python tests that name a touched file; `heads` for the codes list; `bash scripts/check_generated.sh` in the background. Its pull request opens after part 3's merges.
    - `cc1/wt_t5` (server 8921) shows part 4: `git checkout -q --detach claude/cc-old-subjects-page-goes` there after each commit.
 
 **Then** item 15 (Courses: Rename, Set the discipline, Confirm, and the one-course move `CRS:`), then item 12. #5465 (the nightly click-through) after about 11:45Z.
