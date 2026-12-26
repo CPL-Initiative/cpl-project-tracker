@@ -57,6 +57,12 @@ const plain = (rows) => rows.map((r) => [r.course_id.replace(/::.*/, "::"), r.fi
   const pols = K.facts(await item("POLS M1007"))[0].lines.join(" ");
   check("(B) it says where the common subject came from, and how sure", /came from its TOP code.*50 of 100 sure/.test(pols), pols);
   check("(B) an empty answer is not saved", K.lacks(weld, { ruling: "move", to: [] }) && K.lacks(weld, { ruling: "name", name: "" }) && K.lacks(weld, { ruling: "name", name: weld.name }) && !K.lacks(weld, { ruling: "keep", to: [] }));
+  const said = (x, ans) => K.said(x, ans, String), lines = (x) => K.facts(x)[0].lines.join(" ");
+  check("(B) ⭐ it says where the other courses under the same local codes sit", /Of the 44 other common courses under that code, 40 sit in English, 3 in Welding, 1 in Accounting\./.test(lines(await item("POLS M1007"))), lines(await item("POLS M1007")));
+  check("(B) ⭐ a name another course of its subject carries is said before the save, and does not stop it", said(weld, { ruling: "name", name: "welding  symbols" }) === "name it welding  symbols (WELD M1005 already carries that name)" && !K.lacks(weld, { ruling: "name", name: "Welding Symbols" }), said(weld, { ruling: "name", name: "welding  symbols" }));
+  check("(B) ⭐ a course code, a unit count or capitals in a name are said too", ["WELD 101 Welding One", "Welding One 3 units", "WELDING ONE"].map((t) => (/\((.*)\)$/.exec(said(weld, { ruling: "name", name: t })) || [])[1]).join("; ") === "it carries a course code; it carries a unit count; it carries capitals throughout");
+  check("(B) ⭐ it points to the list of its local courses and states no count of its own (WELD M1005 said 2 and lists 3)", !/\d+ local course/.test(lines(weld)) && /shows its local courses under Local courses\./.test(lines(weld)), lines(weld).slice(0, 200));
+  check("(B) a name of its own is not questioned", said(weld, { ruling: "name", name: "Welding One" }) === "name it Welding One" && !/already/.test(lines(weld)));
   /* (C) */
   const save = async (x, ans) => { const got = await K.check(x, ans, null, ["Art", "Welding", "Sign Language, American"], String); return got.stop || plain(got.rows).join("; "); };
   check("(C) ⭐ keep writes the ruling and its common subject", await save(weld, { ruling: "keep", to: [] }) === "_CCR_PROCEDURE_REQUEST:: | ccr_procedure_request | keep:; WELD M1003 | discipline | Welding", await save(weld, { ruling: "keep", to: [] }));
@@ -76,10 +82,10 @@ const plain = (rows) => rows.map((r) => [r.course_id.replace(/::.*/, "::"), r.fi
   check("(E) it names no other job and no list to go back to", !b.$("#ccol-find-back") && !/in this job has a ruling/.test(b.round()));
   const sel = b.$("#ccol-round-answer"); sel.value = "name"; sel.dispatchEvent(new b.w.Event("change"));
   const box = b.$("#ccol-round-name"); check("(E) the name box holds its name now", box && box.value === "Welding 1" && /Its name/.test(txt(box.parentNode)));
-  box.value = "Welding and Cutting"; box.dispatchEvent(new b.w.Event("input"));
+  box.value = "  Welding  and Cutting "; box.dispatchEvent(new b.w.Event("input"));
   const word = (t) => Array.from(b.w.document.querySelectorAll("#ccol-round button")).filter((x) => txt(x).indexOf(t) === 0)[0];
   word("Save").click();
-  check("(E) ⭐ one press saves the name", await b.until(() => b.live.some((r) => r.field === "unified_title" && r.value === "Welding and Cutting")) && await b.until(() => /is named Welding and Cutting/.test(b.round())), b.round().slice(0, 260));
+  check("(E) ⭐ one press saves the name, without the spaces typed around it", await b.until(() => b.live.some((r) => r.field === "unified_title" && r.value === "Welding and Cutting")) && await b.until(() => /is named Welding and Cutting/.test(b.round())), b.round().slice(0, 260));
   word("Undo").click();
   check("(E) ⭐ Undo puts the earlier name back", await b.until(() => b.live.filter((r) => r.field === "unified_title")[0].value === "Welding 1"), JSON.stringify(b.live));
   const g = mount(); await g.go("courses/job/course");

@@ -285,7 +285,7 @@
     }
     return out.filter(Boolean);
   }
-  /* The Courses list's own rows (coci_lookup.js ccRule and ccSave): the ruling, and the subject that makes it land. A course in either
+  /* A ruling and the subject that makes it land, in one request; the Courses List's own Keep (ccKeep in coci_lookup.js) writes the same two. A course in either
      job has no confirmed home, so keeping it, alone or with a second subject, confirms the home in the same request. */
   function doubtRows(item, ans, before, at, also) {
     var when = new Date(at).toISOString().replace(/\.\d+Z$/, "Z"), J = RULINGS.doubt, to = (ans.to || [])[0] || null;
@@ -739,24 +739,46 @@
     return rows.filter(function (r) { var t = " " + wordsOf(r.title).join(" "); return words.every(function (w) { return t.indexOf(" " + w) >= 0; }); })
       .sort(function (p, q) { return p.title.length - q.title.length || (p.title < q.title ? -1 : p.title > q.title ? 1 : 0); });
   }
-  function courseItem(r, live) {
+  /* What only the old Courses card said: where the other common courses under the same local codes sit, and which of its subject carry a name. */
+  function courseLetters(rows, r) {
+    var codes = r.subj || [], by = {}, n = 0;
+    rows.forEach(function (o) { if (o.id !== r.id && o.disc && (o.subj || []).some(function (x) { return codes.indexOf(x) >= 0; })) { n++; by[o.disc] = (by[o.disc] || 0) + 1; } });
+    var top = Object.keys(by).sort(function (a, b) { return by[b] - by[a] || (a < b ? -1 : 1); }).slice(0, 3);
+    return n ? "Of the " + count(n, "other common course", "other common courses") + " under " + (codes.length === 1 ? "that code, " : "those codes, ") + top.map(function (d, i) { return by[d].toLocaleString("en-US") + (i ? "" : by[d] === 1 ? " sits" : " sit") + " in " + d; }).join(", ") + "." : "";
+  }
+  function courseNamed(rows, r, subject, name) {
+    var key = wordsOf(name).join(" ");
+    return key ? rows.filter(function (o) { return o.id !== r.id && o.disc === subject && wordsOf(o.title).join(" ") === key; }).map(function (o) { return o.id; }) : [];
+  }
+  function courseTwins(ids) { return ids.length ? ids.slice(0, 3).join(", ") + (ids.length > 3 ? " and " + (ids.length - 3) + " more" : "") + (ids.length === 1 ? " already carries" : " already carry") + " that name" : ""; }
+  /* What a common course's name should not hold. Said on the Save button, never a stop. */
+  var NAME_NOISE = [[/^\s*[A-Z]{2,6}\s*-?\s*M?\d{2,4}[A-Z]?\b/, "a course code"], [/\b\d+(\.\d+)?\s*(units?|hours?|credits?)\b/i, "a unit count"], [/\bat\s+[a-z .'-]+\b(college|university)\b/i, "a college’s name"],
+    [/^[^a-z]*[A-Z]{4,}[^a-z]*$/, "capitals throughout"], [/[.,;:]\s*$/, "trailing punctuation"]];
+  function nameNoise(name) { return NAME_NOISE.filter(function (n) { return n[0].test(name); }).map(function (n) { return n[1]; }).join(" and "); }
+  function courseItem(r, live, rows) {
     var L = live || {}, now = L[FULL] || r.disc || "", official = r.id_system !== "M-ID", name = L[TITLE] || r.title || r.id;
     return { key: r.id, title: name, name: name, now: now, rec: r, was: L, job: "confirm", reads: [], other: now ? "keep" : "move", start: { ruling: now ? "keep" : "move", to: [] },
+      letters: courseLetters(rows || [], r), named: function (n) { return courseNamed(rows || [], r, now, n); },
       answers: [now ? KEEP : null, now ? MOVE : ["move", "Give it a common subject"], now ? ALSOIN : null, official ? null : ["name", "Correct its name"]].filter(Boolean) };
   }
   function courseFound(text) {
     return courseFile().then(function (rows) {
       var hit = courseMatch(rows, text), some = hit.slice(0, MOST);
-      return standing(some.map(function (r) { return r.id; }), SAVED).then(function (live) { return { n: hit.length, items: some.map(function (r) { return courseItem(r, live[r.id]); }) }; });
+      return standing(some.map(function (r) { return r.id; }), SAVED).then(function (live) { return { n: hit.length, items: some.map(function (r) { return courseItem(r, live[r.id], rows); }) }; });
     });
   }
-  function courseSaid(item, ans, name) { return ans.ruling === "name" ? "name it " + (ans.name || "as you type it") : !item.now && ans.ruling === "move" ? "put it under " + (name || String)((ans.to || [])[0]) : misfileSaid(item, ans, name); }
+  function courseSaid(item, ans, name) {
+    var odd = ans.ruling === "name" && ans.name ? nameNoise(ans.name) : "";
+    var twins = ans.ruling === "name" && ans.name ? [courseTwins(item.named(ans.name)), odd ? "it carries " + odd : ""].filter(Boolean).join("; ") : "";
+    return ans.ruling === "name" ? "name it " + (ans.name || "as you type it") + (twins ? " (" + twins + ")" : "") : !item.now && ans.ruling === "move" ? "put it under " + (name || String)((ans.to || [])[0]) : misfileSaid(item, ans, name); }
   function courseLacks(item, ans) { return ans.ruling === "name" ? codesLacks(item, ans) : misfileLacks(item, ans); }
   function courseLine(item, name) { return item.now ? under(item, name) : "It has no common subject yet."; }
   function courseFacts(item) {
     var r = item.rec, L = item.was, second = L[ALSO] != null ? L[ALSO] : (r.xdisc || []).join(", "), by = r.locked || r.reviewed_by || (r.flags && r.flags.reviewed), from = SUBJECT_FROM[r.dsrc];
     var fresh = [L[FULL] != null && L[FULL] !== r.disc ? "the common subject " + L[FULL] : "", L[TITLE] != null && L[TITLE] !== r.title ? "the name " + L[TITLE] : ""].filter(Boolean);
-    return [{ label: "", lines: ["Taught as " + count(r.members || 0, "local course", "local courses") + ((r.subj || []).length ? ", under the local code" + (r.subj.length === 1 ? " " : "s ") + r.subj.slice(0, 6).join(", ") : "") + ".",
+    return [{ label: "", lines: [((r.subj || []).length ? "Taught under the local code" + (r.subj.length === 1 ? " " : "s ") + r.subj.slice(0, 6).join(", ") + ". " : "") + "Its row in the list shows its local courses under Local courses.",
+      item.letters || "",
+      item.named && courseTwins(item.named(item.name)) ? courseTwins(item.named(item.name)).replace("that name", "this name") + " under the same common subject." : "",
       second ? "It is also listed under " + second + "." : "",
       L[FULL] != null ? "A person saved its common subject." : by ? "A person confirmed its common subject." : from && item.now ? "Its common subject came from " + from + (r.dconf == null ? "" : ", " + Math.round(100 * r.dconf) + " of 100 sure") + "." : "",
       fresh.length ? "Saved here since the list was built: " + fresh.join(", and ") + "." : "",
@@ -778,6 +800,7 @@
   }
   ROUNDS.course = { said: courseSaid, lacks: courseLacks, line: courseLine, facts: courseFacts, check: courseCheck, after: courseAfter, rule: RULINGS.doubt, noun: "common course", hold: "_CCR_LIST::course::", answers: [KEEP],
     note: "A save files its common subject or its name. A moved course takes its new number at the next re-mint.", find: "Find a common course", nameIs: "Its name",
+    why: function () { return "Why (optional). Say so if the reason holds for similar courses."; },
     ask: "Type a common course’s number, such as WELD M1003, or words from its title.", none: function () { return "No common course has that number, or all of those words in its title."; } };
 
   var NOSUBJ_LIST = "kb/exhibit_subject_out/worklist.json", SUBJECT_NAMES = "kb/discipline_canonical_subj4.json";

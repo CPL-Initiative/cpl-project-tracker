@@ -52,8 +52,11 @@ const GEN = fs.readFileSync("excel_to_dashboard.py", "utf8");
 check("⭐ the generator's cross-list reader splits through it, against the MQ names",
   /from discipline_list import split_disciplines as _split_disciplines/.test(GEN) && /return _split_disciplines\(v, _mq_names\) or None/.test(GEN) &&
   !/parts = \[p\.strip\(\) for p in str\(v\)\.split\(","\) if p\.strip\(\)\]\s*\n\s*return parts or None/.test(GEN));
-const TAB = fs.readFileSync("coci_lookup.js", "utf8");
-check("the Courses List never splits the string back into names", !/value\.split\(", "\)/.test(TAB) && /value: value\.join\(", "\)/.test(TAB));
+/* The pages write the list in College Collections alone (commons_jobs.js). That a comma name there is read back whole is held by (D) of
+   tests/commons_job_round.test.js and (C) of tests/cc_course_editor.test.js. */
+const TAB = fs.readFileSync("coci_lookup.js", "utf8"), ROUND = fs.readFileSync("commons_jobs.js", "utf8");
+check("the job rounds join the names they write, and no page splits the string back with a plain split",
+  /field: ALSO, value: v\.also\.join\(", "\)/.test(ROUND) && !/\.split\(", "\)/.test(ROUND) && !/value\.split\(", "\)|field: "cross_listed_disciplines"/.test(TAB));
 
 const failed = results.filter((x) => !x[1]);
 results.forEach(([name, ok, why]) => console.log((ok ? "  ok  " : "  FAIL ") + name + (ok || !why ? "" : "\n        " + why)));

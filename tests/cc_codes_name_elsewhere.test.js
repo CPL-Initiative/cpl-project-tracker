@@ -17,7 +17,7 @@ function second(T) {
   const said = new Map();
   for (const r of rows) if (r.common && r.credit_courses && key(r.printed_name) && r.title_state !== "not_a_subject") { const k = key(r.printed_name) + ">" + r.common; if (!said.has(k)) said.set(k, new Set()); said.get(k).add(r.slug); }
   return rows.filter((r) => {
-    if (r.common_source !== "statewide_filing" || !r.credit_courses || r.title_state === "not_a_subject" || !key(r.printed_name)) return false;
+    if (!r.common || r.common_source !== "statewide_filing" || !r.credit_courses || r.title_state === "not_a_subject" || !key(r.printed_name)) return false;
     const mine = (said.get(key(r.printed_name) + ">" + r.common) || new Set()).size;
     const most = Math.max(0, ...[...said].filter(([k]) => k.split(">")[0] === key(r.printed_name) && k.split(">")[1] !== r.common).map(([, v]) => v.size));
     return most >= 3 && most >= 3 * mine;
