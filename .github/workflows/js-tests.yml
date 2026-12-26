@@ -566,6 +566,10 @@ jobs:
       - name: Supabase table-grant lint (new and recreated tables carry grants)
         if: matrix.shard == 3
         run: python3 tests/supabase_table_grants_test.py
+
+      - name: Nightly database check (says how many counts are off, never which)
+        if: matrix.shard == 3
+        run: python3 tests/database_check_test.py
       # My CPL Stories holds no student contact data (Sam, 2026-12-12, S801): no column for a full name, email, phone,
       # signature or release form, the no-email check, and the team gate. Pure stdlib, milliseconds.
       - name: My CPL Stories schema (no student contact data, team gate)
