@@ -1060,10 +1060,17 @@ async function seedCommonsHow(page, theme, database) {
 }
 
 // The slides of College Collections (Sam, 2026-12-26), each at its address: one of every kind of slide is measured.
-async function seedCommonsSlides(page, theme, n) {
+async function seedCommonsSlides(page, theme, word, title) {
+  if (word === "pathway") {   /* its file is built at publish, so it is built here, and the deck opened afresh on it */
+    const out = require("path").join(require("os").tmpdir(), "deck_example_" + process.pid + ".json");
+    require("child_process").execFileSync("python3", ["kb/_build_deck_example.py", "--out", out], { cwd: __dirname });
+    await page.route("**/kb/status/deck_example.json*", (r) => r.fulfill({ contentType: "application/json", body: require("fs").readFileSync(out, "utf8") }));
+    await page.evaluate(() => { location.hash = "commons"; }); await page.waitForTimeout(300);
+  }
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.evaluate((v) => { const to = "commons/lists/slides" + v; if (location.hash.replace(/^#/, "") !== to) location.hash = to; }, n > 1 ? "/" + n : "");
-  await page.waitForSelector("#commons-deck[open] h3", { timeout: 60000 });
+  await page.evaluate((v) => { const to = "commons/lists/slides" + v; if (location.hash.replace(/^#/, "") !== to) location.hash = to; }, word === "cover" ? "" : "/" + word);
+  /* the title is waited for, so a slide that moved or changed fails out loud */
+  await page.waitForFunction((t) => { const h = document.querySelector("#commons-deck[open] h3"); return !!h && h.textContent === t; }, title, { timeout: 60000 });
   await page.waitForTimeout(900);
 }
 
@@ -4353,47 +4360,63 @@ module.exports = {
     title: "College Collections: the first slide",
     routes: [{ hash: "commons/lists/slides", name: "commons-slides-cover" }],
     widths: [390, 1280],
-    seed: (page) => seedCommonsSlides(page, "light", 1),
+    seed: (page) => seedCommonsSlides(page, "light", "cover", "College Collections"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-slides-cards": {
     file: "index.html",
     title: "College Collections: the slide of what is collected",
-    routes: [{ hash: "commons/lists/slides/5", name: "commons-slides-cards" }],
+    routes: [{ hash: "commons/lists/slides/programs", name: "commons-slides-cards" }],
     widths: [390, 1280],
-    seed: (page) => seedCommonsSlides(page, "light", 5),
+    seed: (page) => seedCommonsSlides(page, "light", "programs", "Programs, courses and learning outcomes"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-slides-steps": {
     file: "index.html",
     title: "College Collections: the slide of seven steps",
-    routes: [{ hash: "commons/lists/slides/7", name: "commons-slides-steps" }],
+    routes: [{ hash: "commons/lists/slides/steps", name: "commons-slides-steps" }],
     widths: [390, 1280],
-    seed: (page) => seedCommonsSlides(page, "light", 7),
+    seed: (page) => seedCommonsSlides(page, "light", "steps", "Seven steps from college record to shared answer"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-slides-steps-dark": {
     file: "index.html",
     title: "College Collections: the slide of seven steps, dark",
-    routes: [{ hash: "commons/lists/slides/7", name: "commons-slides-steps-dark" }],
+    routes: [{ hash: "commons/lists/slides/steps", name: "commons-slides-steps-dark" }],
     widths: [390, 1280],
-    seed: (page) => seedCommonsSlides(page, "dark", 7),
+    seed: (page) => seedCommonsSlides(page, "dark", "steps", "Seven steps from college record to shared answer"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-slides-pathway": {
+    file: "index.html",
+    title: "College Collections: the slide of the example pathway",
+    routes: [{ hash: "commons/lists/slides/pathway", name: "commons-slides-pathway" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsSlides(page, "light", "pathway", "Cerritos College ironworker pathway, high school to supervisor"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-slides-pathway-dark": {
+    file: "index.html",
+    title: "College Collections: the slide of the example pathway, dark",
+    routes: [{ hash: "commons/lists/slides/pathway", name: "commons-slides-pathway-dark" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsSlides(page, "dark", "pathway", "Cerritos College ironworker pathway, high school to supervisor"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-slides-schema": {
     file: "index.html",
     title: "College Collections: the slide of the database",
-    routes: [{ hash: "commons/lists/slides/16", name: "commons-slides-schema" }],
+    routes: [{ hash: "commons/lists/slides/schema", name: "commons-slides-schema" }],
     widths: [390, 1280],
-    seed: (page) => seedCommonsSlides(page, "light", 16),
+    seed: (page) => seedCommonsSlides(page, "light", "schema", "Database schema"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-slides-figures": {
     file: "index.html",
     title: "College Collections: the slide of figures",
-    routes: [{ hash: "commons/lists/slides/18", name: "commons-slides-figures" }],
+    routes: [{ hash: "commons/lists/slides/figures", name: "commons-slides-figures" }],
     widths: [390, 1280],
-    seed: (page) => seedCommonsSlides(page, "light", 18),
+    seed: (page) => seedCommonsSlides(page, "light", "figures", "Key figures"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-why": {

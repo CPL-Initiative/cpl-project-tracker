@@ -179,6 +179,8 @@ prototype/noncredit_video/*_v[1-9][0-9].mp4
 kb/status/session_spend.json
 # Counted at Pages deploy for the database view of College Collections (kb/_build_how_numbers.py); never committed.
 kb/status/how_numbers.json
+# The example slide of the College Collections deck, filled in at Pages deploy (kb/_build_deck_example.py); never committed.
+kb/status/deck_example.json
 # Built at Pages deploy too (kb/_build_commons_filters.py); never committed.
 kb/status/commons_filters.json
 

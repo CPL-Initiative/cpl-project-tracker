@@ -1,7 +1,7 @@
 /* College Collections as slides (Sam, 2026-12-26: "add a slide deck button to a deck based on all this. start with vision and basics and move progressively to
  * technical"). Fails when the header or a drawing loses the word, when a slide has no address or a sent link opens another one, when the order leaves
  * vision-first, when a slide's words or figures stop being the page's own, when a missing file of figures leaves an empty slide, when paper loses a slide or
- * prints a button, when an internal name reaches a slide, or when a title opens on a question word.
+ * prints a button, when the example pathway loses a course, a chip or its panel, when an internal name reaches a slide, or when a title opens on a question word.
  */
 const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, "..");
@@ -16,7 +16,13 @@ const file = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 (async () => {
   const P = M.page(ROOT, "all"), w = P.w, d = w.document, was = w.fetch;
   const FIGS = { schema: 1, counted_at: "2026-12-26T18:00:00Z", rows: [{ id: "colleges", n: 118, says: "colleges with catalogs" }, { id: "links", n: 313710, says: "connections" }, { id: "gone", says: "no count" }] };
-  const answer = (r) => { w.fetch = (u) => (String(u).indexOf("how_numbers") < 0 ? was(u) : Promise.resolve(r)); };
+  /* the example pathway as the publish step writes it, and one course's outcomes as the college's syllabus lists them */
+  const tmp = path.join(require("os").tmpdir(), "deck_example_" + process.pid + ".json");
+  require("child_process").execFileSync("python3", [path.join(ROOT, "kb", "_build_deck_example.py"), "--out", tmp], { cwd: ROOT });
+  const WAY = JSON.parse(fs.readFileSync(tmp, "utf8")), asked = []; fs.unlinkSync(tmp);
+  const SAID = [{ course_code: WAY.open, kind: "slo", outcomes: ["Explain safety on the job.", "Measure materials.", "Name hand tools.", "Rig a load.", "Read a plan."], source_url: "https://cerritos.example.org/syllabus" }, { course_code: WAY.columns[0].courses[0].code, kind: "objective", outcomes: ["Wear the right gear."], source_url: "" }];
+  const answer = (r, way) => { w.fetch = (u, x) => { const s = String(u); if (/course_outcomes/.test(s) && /course_code=in/.test(s)) { asked.push(s); return Promise.resolve({ ok: true, status: 200, headers: { get: () => null }, json: () => Promise.resolve(SAID), text: () => Promise.resolve(JSON.stringify(SAID)) }); }
+    return s.indexOf("deck_example") >= 0 ? Promise.resolve(way === false ? { ok: false, status: 404 } : { ok: true, json: () => Promise.resolve(JSON.parse(JSON.stringify(WAY))) }) : s.indexOf("how_numbers") < 0 ? was(u, x) : Promise.resolve(r); }; };
   answer({ ok: true, json: () => Promise.resolve(FIGS) });
   await M.go(P, "#commons"); await until(() => d.querySelector("#ccol-deck-open"), 20000);
   const word = () => d.getElementById("ccol-deck-open"), deck = () => d.getElementById("commons-deck"), title = () => txt(d.getElementById("commons-deck-h")), at = () => txt(d.getElementById("commons-deck-n")), body = () => txt(deck() && deck().querySelector(".deck-slide"));
@@ -29,42 +35,57 @@ const file = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
   check("(2) ⭐ it has an address of its own while it is open", w.location.hash === "#commons/lists/slides", w.location.hash);
   const N = Number((/of (\d+)$/.exec(at()) || [])[1]), H = w.CPL_COMMONS_HOW, titles = [], texts = [], hashes = [];
   for (let i = 1; i <= N; i++) { titles.push(title()); texts.push(body()); hashes.push(w.location.hash); if (i === 1) check("(3) the first slide has nothing before it", d.getElementById("commons-deck-prev").disabled && !d.getElementById("commons-deck-next").disabled); key("ArrowRight"); await wait(5); }
-  check("(3) ⭐ the arrow keys walk every slide and stop at the last, each at its own address", N > 12 && new Set(titles).size === N && at() === "Slide " + N + " of " + N && d.getElementById("commons-deck-next").disabled && hashes.every((h, i) => h === "#commons/lists/slides" + (i ? "/" + (i + 1) : "")), [N, at(), hashes.slice(0, 3)]);
+  check("(3) ⭐ the arrow keys walk every slide and stop at the last, each at its own address", N > 12 && new Set(titles).size === N && at() === "Slide " + N + " of " + N && d.getElementById("commons-deck-next").disabled && hashes[0] === "#commons/lists/slides" && new Set(hashes).size === N && hashes.slice(1).every((h) => /^#commons\/lists\/slides\/[a-z]+$/.test(h)), [N, at(), hashes]);
   const order = ["College Collections", "College Collections Vision 2030", "The people building it", "Programs, courses and learning outcomes", "Seven steps from college record to shared answer", "Security", "Data governance", "Database schema", "Supporting services"].map((t) => titles.indexOf(t));
   check("(4) ⭐ the vision comes first, then the people and what is collected, and the technical comes last", order.every((x, i) => x >= 0 && (!i || x > order[i - 1])), titles);
   const on = (t) => texts[titles.indexOf(t)] || "";
   check("(5) ⭐ the steps, the supports, the bands and the tables are the drawings' own words", H.STAGES.every((s) => on("Seven steps from college record to shared answer").indexOf(s.line) > 0 && on("Seven steps from college record to shared answer").indexOf(s.who) > 0)
     && H.SUPPORTS.every((s) => s.steps.every((y) => on(s.name).indexOf(y[0]) >= 0 && on(s.name).indexOf(y[1]) > 0)) && H.BANDS.filter((b) => b.id !== "gaps").every((b) => b.steps.every((y) => on(b.name).indexOf(y[1]) > 0))
-    && H.GROUPS.every((g) => g.tables.every((t) => on("Database schema").indexOf(t.t) > 0)), titles);
+    && H.GROUPS.every((g) => g.tables.every((t) => on("Database schema").indexOf(t.t) > 0)) && H.STORED.length > 20 && on("Database schema").indexOf(H.STORED) > 0, titles);
   const own = file("commons_canonical_lists.js"), lead = /var VISION = \{[\s\S]*?lead: "([^"]+)"/.exec(own)[1], said = [...own.matchAll(/^ {6}mission: "([^"]+)"/gm)].map((m) => m[1]), cards = on("Programs, courses and learning outcomes") + on("Credentials, credit and partners");
   check("(5) ⭐ the vision and each card's line are the page's own words", on("College Collections Vision 2030").indexOf(lead) >= 0 && said.length > 9 && said.every((m) => cards.indexOf(m) > 0), said.filter((m) => cards.indexOf(m) < 0));
   check("(6) ⭐ the figures come from the file counted at publish, with its date, and one with no count is left out", /118 ?colleges with catalogs/.test(on("Key figures")) && /313,710 ?connections/.test(on("Key figures")) && on("Key figures").indexOf("December 26, 2026") > 0 && on("Key figures").indexOf("no count") < 0, on("Key figures"));
   const all = titles.concat(texts).join(" "), inside = /.{0,24}(\bSky\b|cobix|\bS\d{3}\b).{0,12}/i.exec(all);
   check("(7) ⭐ no internal name reaches a slide, and no title opens on a question word", !inside && titles.every((t) => !/^(how|what|where|when|why|who|which)\b/i.test(t)), [inside && inside[0], titles]);
   key("Home"); check("(3) Home and End reach the first and the last", at().indexOf("Slide 1 of") === 0 && (key("End"), at().indexOf("Slide " + N + " of") === 0), at());
-  key("Home"); d.getElementById("commons-deck-next").click(); check("(3) Next moves on, and the address follows", at().indexOf("Slide 2 of") === 0 && w.location.hash === "#commons/lists/slides/2", [at(), w.location.hash]);
+  key("Home"); d.getElementById("commons-deck-next").click(); check("(3) Next moves on, and the address follows", at().indexOf("Slide 2 of") === 0 && w.location.hash === "#commons/lists/slides/vision", [at(), w.location.hash]);
   d.getElementById("commons-deck-close").click(); await until(() => !deck(), 2000);
   check("(8) ⭐ Close takes it away, gives the address back and the focus back to the word", !deck() && w.location.hash.indexOf("slides") < 0 && d.activeElement && d.activeElement.id === "ccol-deck-open", [w.location.hash, d.activeElement && d.activeElement.id]);
-  const steps = titles.indexOf("Seven steps from college record to shared answer") + 1, base = titles.indexOf("Database schema") + 1;
-  await M.go(P, "#commons/lists/slides/" + steps); await until(deck, 8000);
-  check("(9) ⭐ a link to one slide opens at that slide", title() === titles[steps - 1] && w.location.hash === "#commons/lists/slides/" + steps, [title(), w.location.hash]);
+  await M.go(P, "#commons/lists/slides/steps"); await until(deck, 8000);
+  check("(9) ⭐ a link to one slide opens at that slide", title() === "Seven steps from college record to shared answer" && w.location.hash === "#commons/lists/slides/steps", [title(), w.location.hash]);
+  const slug = () => deck().getAttribute("data-slide"), words = []; key("Home"); for (let i = 0; i < N; i++) { words.push(slug()); key("ArrowRight"); }
+  check("(9) ⭐ every slide has its own word, so a link stays with its slide when one is added or left out", words.length === N && new Set(words).size === N && words.every((x) => /^[a-z]+$/.test(x || "")) && words[titles.indexOf(WAY.title)] === "pathway", words);
   await M.go(P, "#commons/lists/slides/3"); await until(() => at().indexOf("Slide 3 of") === 0, 3000);
-  check("(9) ⭐ with the slides open, a link to another slide turns to it", at().indexOf("Slide 3 of") === 0 && d.querySelectorAll("#commons-deck").length === 1, at());
+  check("(9) ⭐ an older link by number still turns to its slide, and the address takes the slide's word", at().indexOf("Slide 3 of") === 0 && w.location.hash === "#commons/lists/slides/" + words[2] && d.querySelectorAll("#commons-deck").length === 1, [at(), w.location.hash]);
+  await M.go(P, "#commons/lists/slides/no-such-slide"); await wait(60); check("(9) a word no slide has opens the first one", at() === "Slide 1 of " + N && w.location.hash === "#commons/lists/slides", [at(), w.location.hash]);
   await M.go(P, "#commons/lists/slides/999"); await wait(60); check("(9) an address past the end stops at the last slide", at() === "Slide " + N + " of " + N, at());
-  await M.go(P, "#commons/lists/slides/" + base); await wait(60); deck().querySelector("[data-draw]").click(); await until(() => d.getElementById("commons-how"), 5000);
+  const L = WAY.columns.reduce((a, c) => a.concat(c.courses || []), []), side = () => deck().querySelector(".way-side"), tiles = () => [...deck().querySelectorAll("button.way-card")];
+  check("(14) ⭐ the example pathway stands between the cards and the steps", words.indexOf("pathway") === words.indexOf("credentials") + 1 && words.indexOf("pathway") < words.indexOf("steps"), words);
+  const asks = asked.length;
+  await M.go(P, "#commons/lists/slides/pathway"); await until(() => title() === WAY.title && /syllabus/i.test(txt(side())), 5000);
+  check("(14) ⭐ every course of the file is a button, by its code, and one is chosen at first", tiles().length === L.length && L.every((c, i) => txt(tiles()[i]).indexOf(c.code) === 0) && tiles().filter((b) => b.getAttribute("aria-pressed") === "true").length === 1 && txt(side()).indexOf(WAY.open) === 0, [tiles().length, txt(side()).slice(0, 60)]);
+  check("(14) ⭐ the panel holds the college's own outcomes with their source, asked for once", /Student learning outcomes/.test(txt(side())) && txt(side()).indexOf(SAID[0].outcomes[0]) > 0 && /1 more/.test(txt(side())) && !!side().querySelector("a[href='" + SAID[0].source_url + "']") && asks > 0 && asked.length === asks, [asks, asked.length, txt(side()).slice(0, 200)]);
+  const chips = (b) => [...b.querySelectorAll(".way-chip")].map(txt);
+  check("(14) ⭐ a course with credit reads CPL, one a college could take up reads Adopt, never both", L.every((c, i) => { const k = chips(tiles()[i]); return (k.indexOf("CPL") >= 0) === !!(c.area || c.cpl.length) && (k.indexOf("Adopt") >= 0) === !!(c.adopters && !c.area && !c.cpl.length); }), tiles().map((b) => chips(b).join("+")));
+  const pick = L.findIndex((c) => c.adopters); tiles()[pick].click();
+  check("(14) ⭐ a press fills the panel with that course, its common course and the credential to take up", txt(side()).indexOf(L[pick].code) === 0 && txt(side()).indexOf(L[pick].common.id) > 0 && /Ready to adopt/.test(txt(side())) && txt(side()).indexOf("already credited at " + L[pick].adopters + " colleges") > 0 && tiles()[pick].getAttribute("aria-pressed") === "true" && tiles().filter((b) => b.getAttribute("aria-pressed") === "true").length === 1, txt(side()).slice(0, 260));
+  tiles()[0].click(); check("(14) ⭐ a course with objectives on file lists them", /Objectives Wear the right gear|ObjectivesWear the right gear/.test(txt(side())), txt(side()).slice(0, 200));
+  const wide = w.matchMedia; w.matchMedia = (q) => ({ matches: /max-width:1000px/.test(q), addEventListener() {}, removeEventListener() {} }); tiles()[pick].click();
+  check("(14) ⭐ on a phone the panel opens right under the pressed course, and beside the stages on a wide screen", tiles()[pick].nextElementSibling === side() && ((w.matchMedia = wide), tiles()[pick].click(), side().parentNode === deck().querySelector(".way")), side().parentNode.className);
+  await M.go(P, "#commons/lists/slides/schema"); await wait(60); deck().querySelector("[data-draw]").click(); await until(() => d.getElementById("commons-how"), 5000);
   check("(10) ⭐ the schema slide leads to the drawing itself, and the slides are put away", !deck() && !!d.getElementById("commons-how") && !d.getElementById("how-v-database").hidden && w.location.hash === "#commons/lists/procedures/database", w.location.hash);
   const back = d.getElementById("how-deck"); if (back) back.click(); await until(deck, 5000);
   check("(10) ⭐ and the drawing leads to the slides", !!back && txt(back) === "Slide deck" && !!deck() && !d.getElementById("commons-how") && w.location.hash === "#commons/lists/slides", w.location.hash);
-  let printed = null; w.print = () => { const p = d.getElementById("commons-deck-print"); printed = p && { pages: [...p.querySelectorAll(".deck-page h3")].map(txt), buttons: p.querySelectorAll("button").length, hidden: p.getAttribute("aria-hidden"), on: d.documentElement.classList.contains("deck-prints"), style: [...p.style].join(" ") }; };
+  let printed = null; w.print = () => { const p = d.getElementById("commons-deck-print"); printed = p && { pages: [...p.querySelectorAll(".deck-page h3")].map(txt), buttons: p.querySelectorAll("button").length, named: d.title, way: txt(p.querySelector(".way-side")), hidden: p.getAttribute("aria-hidden"), on: d.documentElement.classList.contains("deck-prints"), style: [...p.style].join(" ") }; };
   d.getElementById("commons-deck-print-go").click();
-  check("(11) ⭐ paper carries every slide, one to a page, with no button on it", !!printed && printed.pages.join("|") === titles.join("|") && printed.buttons === 0 && printed.hidden === "true" && printed.on, printed);
+  check("(11) ⭐ paper carries every slide, one to a page, with no button on it", !!printed && printed.pages.join("|") === titles.join("|") && printed.buttons === 0 && printed.way.indexOf(SAID[0].outcomes[0]) > 0 && printed.hidden === "true" && printed.on, printed);
   check("(11) ⭐ the pages carry the yellow and the light's own colors, and paper never takes the phone's layout", /--cmn-sun-beam/.test(printed && printed.style || "") && !/@media \(max-width/.test(d.getElementById("commons-deck-css").textContent), printed && printed.style);
-  w.dispatchEvent(new w.Event("afterprint")); check("(11) and the page is as it was once the print window closes", !d.getElementById("commons-deck-print") && !d.documentElement.classList.contains("deck-prints"));
+  w.dispatchEvent(new w.Event("afterprint")); check("(11) a saved PDF is named for the deck, and the page is as it was once the print window closes", printed.named === "College Collections slide deck" && d.title !== printed.named && !d.getElementById("commons-deck-print") && !d.documentElement.classList.contains("deck-prints"));
   await M.go(P, "#activities"); await until(() => !deck(), 3000);
   check("(12) ⭐ another tab puts the slides away, and its own address stands", !deck() && w.location.hash.indexOf("#activities") === 0, w.location.hash);
-  answer({ ok: false, status: 404 });   /* the file is built at publish: a page served without it leaves the slide out */
+  answer({ ok: false, status: 404 }, false);   /* the file is built at publish: a page served without it leaves the slide out */
   await M.go(P, "#commons/lists/slides"); await until(deck, 8000);
-  check("(6) ⭐ with no file of figures the slide is left out, never shown empty", !!deck() && at() === "Slide 1 of " + (N - 1), at());
+  check("(6) ⭐ with neither file the two slides are left out, never shown empty", !!deck() && at() === "Slide 1 of " + (N - 2), at());
   await M.go(P, "#commons/lists/subjects"); await wait(60); check("(12) Back, or another address, puts it away", !deck());
   const css = txt(d.getElementById("commons-deck-css"));
   check("(13) ⭐ no color is typed in, and nothing moves for a reader who asks for less motion", css && !/#[0-9a-f]{3,8}\b/i.test(css.replace(/#000\b/g, "")) && /prefers-reduced-motion:reduce\)\{\.deck-gone i\{transition:none/.test(css), css.slice(0, 80));

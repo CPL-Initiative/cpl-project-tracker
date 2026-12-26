@@ -1,0 +1,24 @@
+{
+ "_about": "The example slide of the College Collections deck: one student's way from high school to supervisor at Cerritos College. Sam, December 26, 2026: \"I want to add an example slide from CPL Pathways that shows visually [how] a student and college would see a clarified pathway\"; \"maybe we incorporate a student story\"; on the picture, \"you did it! the cerritos slide captures it.\" This file holds the picks only: the columns, the learner's line, the courses and the credential each chip names. kb/_build_deck_example.py reads every title, unit, college count and common course from the record at each publish. Alex is an example, never a real student.",
+ "title": "Cerritos College ironworker pathway, high school to supervisor",
+ "sub": "Alex, an example learner, brings each card and exam into the next step.",
+ "college": "Cerritos College",
+ "open": "IWAP 40.07",
+ "columns": [
+  { "id": "hs", "stage": "High school", "place": "Columbus High School, Downey", "story": "Alex takes welding and earns two safety cards.", "brings": ["OSHA 10 card", "OSHA 30 card"],
+    "courses": [{ "code": "WELD 160", "adopt": "OSHA 10 Card" }, { "code": "WELD 100", "adopt": "NCCER Welding Level 1" }] },
+  { "id": "nc", "stage": "Pre-apprenticeship", "place": "Cerritos noncredit, tuition-free", "story": "Math, reading and tools for the building trades.", "brings": [],
+    "courses": [{ "code": "AED 36.02", "name": "Introduction to Construction" }, { "code": "AED 36.04", "name": "Math for the Building Trades" }, { "code": "AED 36.05", "name": "Basic Welding for the Building Trades" }] },
+  { "id": "as", "stage": "Apprenticeship and A.S.", "place": "Ironworkers Locals 433 and 416, four years, paid", "story": "Alex becomes a journeyworker.", "brings": ["Journeyworker card", "LA City Certified Welder"], "map": "to come", "program": "cerritos_42158",
+    "courses": [{ "code": "IWAP 40.07", "name": "Field Ironworker Orientation" }, { "code": "IWAP 40.09", "name": "General Rigging" }, { "code": "IWAP 40.63", "name": "Structural Lead Hazard" }, { "code": "IWAP 41.09", "name": "OSHA 30 and Extension Review" }] },
+  { "id": "ge", "stage": "General education", "place": "On campus or online", "story": "AP and CLEP exams count here.", "brings": ["AP exams", "CLEP exams"],
+    "courses": [{ "code": "ENGL C1000", "cvc": true, "exam": "AP English Language and Composition" }, { "code": "COMM C1000", "cvc": true }, { "code": "POLS C1000", "cvc": true, "exam": "AP United States Government and Politics" }, { "code": "PSYC C1000", "cvc": true, "exam": "AP Psychology" }] },
+  { "id": "bs", "stage": "Bachelor's degree", "place": "Field Ironworker Supervisor, B.S., Spring 2027", "story": "Alex studies to lead a crew while working.", "brings": [], "map": "to come",
+    "courses": [{ "code": "IWAP 309", "name": "Certified Rigger" }, { "code": "IWAP 307", "name": "Welding V: LA City Stick and Wire", "adopt": "LA City Certified Welder: AWS D1.1 SMAW" }, { "code": "IWAP 404", "name": "Superintendent Training" }, { "code": "PSYC 210", "exam": "AP Statistics" }],
+    "units_of": "cerritos-field-ironworker-bs" },
+  { "id": "job", "stage": "Career", "place": "Los Angeles and Orange County", "story": "Alex supervises the job site.", "brings": [],
+    "more": "Centers of Excellence, 2024 to 2029",
+    "jobs": [{ "says": "Ironworker", "wage_of": "Structural iron and steel workers" }, { "says": "First-line supervisor", "wage_of": "First-line supervisors of construction trades" }, { "says": "Supervisor openings", "openings": "supervisor openings a year" }] }
+ ],
+ "read_from": "The B.S. courses join the state course file when the program starts, so their titles and units come from cpl_pathways_data.js, as do the wages and openings (Centers of Excellence projections)."
+}

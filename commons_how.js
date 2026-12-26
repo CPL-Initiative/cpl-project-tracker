@@ -292,9 +292,10 @@
     v.redraw = draw;
     return v;
   }
+  var STORED = "Postgres on Supabase, with common courses versioned in Git.";   /* the slide deck says it too */
   var VIEWS = {
     flow: { title: "College Collections procedures", sub: "College records collected, aligned and published as one shared statewide collection. Select a step for its procedures.", to: "database", word: "Database schema" },
-    database: { title: "College Collections database schema", sub: "Postgres on Supabase, with common courses versioned in Git. Select a key for the tables it joins.", to: "flow", word: "Procedures" }
+    database: { title: "College Collections database schema", sub: STORED + " Select a key for the tables it joins.", to: "flow", word: "Procedures" }
   };
   var live = null;   /* the drawing that is open, if one is */
   function open(opts) {
@@ -336,5 +337,5 @@
   }
   function turnTo(view) { if (live) live.turn(VIEWS[view] ? view : "flow"); }
   function away() { if (live) live.away(true); }
-  window.CPL_COMMONS_HOW = { open: open, turn: turnTo, away: away, STAGES: STAGES, SUPPORTS: SUPPORTS, KEYS: KEYS, GROUPS: GROUPS, BANDS: BANDS };
+  window.CPL_COMMONS_HOW = { open: open, turn: turnTo, away: away, STAGES: STAGES, SUPPORTS: SUPPORTS, KEYS: KEYS, GROUPS: GROUPS, BANDS: BANDS, STORED: STORED };
 })();
