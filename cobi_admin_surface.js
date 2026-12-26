@@ -437,7 +437,6 @@ window.COBI_ADMIN_SURFACE = {
         "coci_lookup_data.js",
         "commons.js",
         "commons_data.js",
-        "commons_gather.js",
         "commons_list.js",
         "commons_page.js",
         "unified_courses_details.js"
