@@ -103,7 +103,7 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-26T12:01:45Z",
+  "written_at": "2026-12-26T19:09:07Z",
   "project": "course",
   "next_step": {
     "title": "The renumbering of the misfiled courses",
@@ -213,6 +213,14 @@
     {
       "at": "2026-12-26T10:59:02Z",
       "text": "The old Courses list keeps only its local courses; the rest of its work is in College Collections (PR 5525)."
+    },
+    {
+      "at": "2026-12-26T16:40:00Z",
+      "text": "Advanced AutoCAD is listed under Drafting and under Architecture (PR 5535)."
+    },
+    {
+      "at": "2026-12-26T18:00:00Z",
+      "text": "The confirm round leaves out a course a person ruled into another subject (PR 5538)."
     }
   ]
 }

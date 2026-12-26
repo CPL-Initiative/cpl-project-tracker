@@ -99,11 +99,11 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-26T12:01:45Z",
+  "written_at": "2026-12-26T19:09:07Z",
   "project": "exhibit",
   "next_step": {
-    "title": "One editor for an exhibit title",
-    "text": "A title's name, its issuing agency and where it is taught are corrected in one place in College Collections. The filters of the old Exhibits tab follow."
+    "title": "The names nobody has touched yet",
+    "text": "A recheck of about 400 exhibit titles on evidence comes next, and only the doubtful ones go to a person. A quiet label after each title will show its kind of credit."
   },
   "changes": [
     {
@@ -205,6 +205,22 @@
     {
       "at": "2026-12-25T20:52:33Z",
       "text": "Credentials with no common subject open in a round of ten, each with a proposed subject (PR 5490)."
+    },
+    {
+      "at": "2026-12-26T12:54:00Z",
+      "text": "An exhibit title opens in one editor: its name, its issuing agency and where it is taught (PR 5529)."
+    },
+    {
+      "at": "2026-12-26T14:37:00Z",
+      "text": "The filters of the old Exhibits list are in College Collections, and a credential with no college giving credit is counted from the MAP record (PRs 5530 and 5531)."
+    },
+    {
+      "at": "2026-12-26T15:05:00Z",
+      "text": "The old Common Exhibit Reference tab is gone, and its nine addresses open the same work in College Collections (PR 5532)."
+    },
+    {
+      "at": "2026-12-26T16:44:00Z",
+      "text": "A save on a credential counts as curating it, so titles not curated fell from 1,175 to 461 (PR 5536)."
     }
   ]
 }

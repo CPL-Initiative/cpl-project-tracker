@@ -351,3 +351,37 @@ recount); the generators' `#commons/data` links to `#collect`. Guard `tests/comm
 ## Moved from lanes/commons.md (S879, the Vision Statement)
 
 **LIVE (#3893, S736; S746): the lightning round, `#commons/subjects/rapid`:** the paragraph as it stood, verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/commons.md (S755 checkpoint)*. **NEXT:** a session-start read of `procedure_note` rows with act true.
+
+## Moved from lanes/disposition-grain-student-detail.md (S879, 2026-12-26: the rows stay)
+
+each night, become counts, and should then be deleted.
+
+- 🔨 **Summarize, then delete: three of five steps done.** Done in November: outside writes closed (#2920), two unused copies dropped
+  (#2922), the sample of hashed student keys cut to one pull (#2932). Not done: step 4, delete the rows once the counts are built, and
+  step 5, the guards that keep it so.
+
+- **COBI keeps no student-level rows** (2026-11-08): *"yes the ruling is mine."* Summarize, then delete. Each step is applied on his word.
+
+3. **Step 4b: give every other reader a stored count.** What still reads student rows outside the load:
+   - `exhibit_title_students()`, for the Exhibits ranking: per-title counts built in the load;
+   - the daily dashboard build, for the discipline, collaborative and Top 50 cards on CPL Analytics;
+   - `cpl_funding_nc_counts()`, for exhibit IDs at three noncredit institutions, and `map_college_star_doors()`, for college IDs alone;
+   - the load's own gates G3, G4 and G6, which compare a new pull with the live student rows: compare with the counts in `map_data_loads`;
+   - `map_applied_zero_units`, a view no code reads: drop it.
+4. **Step 4c: delete the rows,** all four tables, at the end of the load, after one cycle in which the stored counts match the live ones.
+5. **Step 5: guards.** A check fails if any of the four tables holds a row outside the load.
+
+## Moved from lanes/cer-procedures.md (S879, 2026-12-26: the AI-checked stamp in full)
+
+**DECIDED (D13):** the nightly stamp (`kb/exhibit_ai_checked.py --apply`, in `scripts/daily_build.sh` after the fold
+and the leftover-title decisions) marks every unstamped May-classified title at 0.9+ confidence that MAP still lists as
+reviewed, under `exhibit-ai-checked-d13@bot` with `review_kind: ai_checked`; repo files only, a receipt per night under
+`kb/receipts/exhibit_ai_checked/`. The Commons Exhibit pair counts each at the one partial-credit weight
+(`kb/status/confidence_settings.json`, 0.75); `facts.stamped` still counts every stamp. 1,130 May titles at 0.9+ had no
+stamp on 2026-12-17; 57 have left MAP, leaving the ruling's 1,073; 9 of those carry a person's saved assignment and are
+not stamped (person-settled wins), so the first night stamps 1,064. **Override:** a person's same-title save takes the
+stamp over; a different title re-points it through the fold's supersede lane; a cohort's row does too when it is newer than
+the stamp (Sam, 2026-12-23: *"We shouldn't have a rule that only a person can save."*). A person's save and an earlier
+cohort's save still stand.
+**Undo:** `python3 kb/exhibit_ai_checked.py --undo` unstamps them all and writes `kb/exhibit_ai_checked_hold.json`,
+which holds the nightly until a PR removes it. Tests: `tests/exhibit_ai_checked_test.py`.
