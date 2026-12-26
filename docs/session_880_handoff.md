@@ -10,9 +10,9 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (10:38Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (10:39Z Dec 26, real clock; newer than the checkpoint's copy)
 
-**The forty-ninth compact's line is on #3358 (10:15Z); the fiftieth owes one (pattern: `cc1/line49.md`).** After a compact, re-ground with `cut -c1-300`. Scratch files are in `/tmp/claude-0/s/846507693353/scratchpad/cc1/`; the finished work's detail is in each pull request.
+**The fiftieth compact's line is on #3358 (10:41Z); the fifty-first owes one (pattern: `cc1/line50.md`).** After a compact, re-ground with `cut -c1-200`. Scratch files are in `/tmp/claude-0/s/846507693353/scratchpad/cc1/`; the finished work's detail is in each pull request.
 
 **`main` is green** on `6546ad49` (09:03Z); the runs for `c1482411` and `0905591c` were going at 09:37Z.
 
@@ -33,6 +33,15 @@ You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a
 **Open: [#5525](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5525), 15b, both halves: the old Courses list keeps only its local courses (CC step 15, part 2 of 3)**, head `ee739a664183573f9df3eb53a067797de463ac9a`, branch `claude/cc-old-card-loses-its-edits-main`, worktree `cc1/wt_p4m`, label on, ready, subscribed; `post_ready.sh` runs with `cc1/ready_15b.md`. 86 tests that name a changed file pass, sixteen breaks noticed, accessibility passes.
 
 **NEXT, why two counts of a course's local courses disagree.** `members` in `unified_courses_data.js` and the list in `unified_courses_members.js` (same build, 06:34Z) differ for 7,339 of 16,474 common courses (3,351 have more in the list, 3,988 fewer; 227 are not in the list file; `python3 cc1/count_mem.py` from a worktree). *WELD M1005*: 2 against 3 (Cerritos, Orange Coast, Rio Hondo). The old list read the list first. The editor's line is fixed in #5525 (it gives no count). **Measured (10:40Z): the list is right.** `members` is the count from before merges were folded in: *ANTH M1101* says 10 and its list holds 62, *ARTS M1024* 21 against 114 (sum 89,194 against 101,125). In 3,975 rows the list has one fewer: not explained yet (look at five). The builder is one of the protected files, so it cannot be read or changed from here: read the count from the list, or have a build step of our own write it. **Do:** list every page and script that prints or ranks by `members` (`git grep -n "\\.members"` over named files only, never a wildcard that takes in the protected ones), say which are wrong, and fix them at one place (`commons_jobs.js` 277 the doubt round from `kb/ccr_doubt.json`, 410 the misfile round; the Priority List's *N local courses*). The doubt round's one course agrees today (KINE M9029, 3 and 3). **Then 15c, planned below: its branch is started, `claude/cc-gather-in-collect` in `cc1/wt_b` on top of #5525's head (nothing changed yet); its pull request opens only after #5525 merges, on `main`.**
+
+**15c, Gather moves to Collect: the plan.** Branch `claude/cc-gather-in-collect`, worktree `cc1/wt_b`, on top of #5525's head; its pull request opens only after #5525 merges, on `main`.
+- The Collect page takes modules through `window.CPL_CDC_EXT` (`commons_data.js` 450 to 480: `VIEWS`, `EXT_FILES`, `loadExts`); a module's view is `view: function (key, M, host)` and returns a node (`commons_hunts.js` 160 to 163 is the shortest example). Gather becomes the view `#collect/gather`.
+- `parseRoute` (`commons_data.js` 520) tests `own(VIEWS, p[0])`, so it must cut `p[0]` at the `?`; lines near 1985 and 2614 rewrite the hash from the state, so the words after `?` must survive them.
+- `commons_gather.js` (`CPL_COMMONS_GATHER.create(D)`) needs `tab, rest, anon, commons, locals, session, fresh, desc, ccDesc, outcomes, signIn, onAddress`; today `renderGatherView` in `coci_lookup.js` gives them. `coci_lookup.js` exports those as one function; a small new module loads it with `unified_courses_data.js` and `unified_courses_members.js` and calls `create` with `tab: "collect"`. `readAddress` reads everything after `?` whatever the tab; `D.tab` names the tab in every address it writes (its default is `coci-lookup`: change it to `collect`).
+- `#coci-lookup/gather?...` lands on `#collect/gather?...` with its words; saved filters in `gather_filters` are kept by slug. Nothing outside `coci_lookup.js` links to Gather.
+- A new page file goes in `.github/pages_allowlist.txt`.
+
+**Rule 9:** five human commits since the last handoff; after two more merges run a light, saving `/checkpoint`.
 
 **Never run `git stash` in these working copies:** they share one stash list, and a pop at 10:02Z brought back an old entry (`hits instrumentation`, still kept) over two files; both were restored from the commit, nothing was lost.
 
