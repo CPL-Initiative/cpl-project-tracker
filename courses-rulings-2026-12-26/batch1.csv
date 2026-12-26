@@ -1,0 +1,315 @@
+course_id,kind,discipline
+AUTO M1076,full,Automotive Technology
+AUTO M1185,bulk,Automotive Technology
+AUTO M1244,bulk,Automotive Technology
+AUTO M1178,bulk,Automotive Technology
+AUTO M9085,bulk,Automotive Technology
+AUTO M1293,bulk,Automotive Technology
+AUTO M1318,bulk,Automotive Technology
+AUTO M1115,bulk,Automotive Technology
+AUTO M1143,bulk,Automotive Technology
+AUTO M1156,bulk,Automotive Technology
+AUTO M1157,bulk,Automotive Technology
+AUTO M1159,bulk,Automotive Technology
+AUTO M1160,bulk,Automotive Technology
+AUTO M1161,bulk,Automotive Technology
+AUTO M1162,bulk,Automotive Technology
+AUTO M1204,bulk,Automotive Technology
+AUTO M1225,bulk,Automotive Technology
+AUTO M1266,bulk,Automotive Technology
+AUTO M1273,bulk,Automotive Technology
+AUTO M1278,bulk,Automotive Technology
+AUTO M1280,bulk,Automotive Technology
+AUTO M1304,bulk,Automotive Technology
+AUTO M1313,bulk,Automotive Technology
+AUTO M1314,bulk,Automotive Technology
+AUTO M1191,bulk,Automotive Technology
+AUTO M9084,bulk,Automotive Technology
+AUTO M1150,bulk,Automotive Technology
+AUTO M1193,bulk,Automotive Technology
+AUTO M1210,bulk,Automotive Technology
+AUTO M1122,bulk,Automotive Technology
+AUTO M1148,bulk,Automotive Technology
+AUTO M1158,bulk,Automotive Technology
+AUTO M1236,bulk,Automotive Technology
+AUTO M1248,bulk,Automotive Technology
+AUTO M1253,bulk,Automotive Technology
+AUTO M9002,bulk,Automotive Technology
+AUTO M9011,bulk,Automotive Technology
+AUTO M9072,bulk,Automotive Technology
+AUTO M9083,bulk,Automotive Technology
+MATH M1226,full,Mathematics
+MATH M1253,bulk,Mathematics
+MATH M1077,bulk,Mathematics
+MATH M9030,bulk,Mathematics
+MATH M1296,bulk,Mathematics
+MATH M1335,bulk,Mathematics
+MATH M1364,bulk,Mathematics
+MATH M9035,bulk,Mathematics
+MATH M9039,bulk,Mathematics
+MATH M9049,bulk,Mathematics
+MATH M9016,bulk,Mathematics
+MATH M1292,bulk,Mathematics
+MATH M9047,bulk,Mathematics
+MATH M9050,bulk,Mathematics
+MATH M9010,bulk,Mathematics
+MATH M9027,bulk,Mathematics
+MATH M9028,bulk,Mathematics
+MATH M9032,bulk,Mathematics
+MATH M9025,bulk,Mathematics
+MATH M9038,bulk,Mathematics
+MATH M9043,bulk,Mathematics
+MATH M9054,bulk,Mathematics
+MATH M9056,bulk,Mathematics
+MATH M9058,bulk,Mathematics
+MATH M1056,bulk,Mathematics
+MATH M1002,bulk,Mathematics
+MATH M1052,bulk,Mathematics
+MATH M1062,bulk,Mathematics
+MATH M1080,bulk,Mathematics
+MATH M9015,bulk,Mathematics
+ETHN M1028,full,Chicano Studies
+ETHN M1025,bulk,Chicano Studies
+ETHN M1027,bulk,Chicano Studies
+ETHN M1032,bulk,Chicano Studies
+ETHN M1034,bulk,Chicano Studies
+ETHN M1035,bulk,Chicano Studies
+ETHN M1036,bulk,Chicano Studies
+ETHN M1037,bulk,Chicano Studies
+ETHN M1069,bulk,Chicano Studies
+ETHN M1009,bulk,Chicano Studies
+ETHN M1011,bulk,Chicano Studies
+ETHN M1012,bulk,Chicano Studies
+ETHN M1019,bulk,Chicano Studies
+ETHN M1020,bulk,Chicano Studies
+ETHN M1070,bulk,Chicano Studies
+ETHN M1071,bulk,Chicano Studies
+ETHN M1002,bulk,Chicano Studies
+ETHN M1003,bulk,Chicano Studies
+ETHN M1004,bulk,Chicano Studies
+ETHN M1010,bulk,Chicano Studies
+ETHN M1013,bulk,Chicano Studies
+ETHN M1017,bulk,Chicano Studies
+ETHN M1022,bulk,Chicano Studies
+ETHN M1026,bulk,Chicano Studies
+ETHN M1033,bulk,Chicano Studies
+GEOG M1090,full,Geography
+GEOG M1036,bulk,Geography
+GEOG M9006,bulk,Geography
+GEOG M1103,bulk,Geography
+GEOG M1104,bulk,Geography
+GEOG M1613,bulk,Geography
+GEOG M1028,bulk,Geography
+GEOG M1053,bulk,Geography
+GEOG M1061,bulk,Geography
+GEOG M1092,bulk,Geography
+GEOG M1068,bulk,Geography
+GEOG M1031,bulk,Geography
+GEOG M1013,bulk,Geography
+GEOG M1091,bulk,Geography
+GEOG M1042,bulk,Geography
+GEOG M1047,bulk,Geography
+GEOG M1088,bulk,Geography
+GEOG M1093,bulk,Geography
+GEOG M9011,bulk,Geography
+GEOG M9012,bulk,Geography
+GEOG M1027,bulk,Geography
+ENVS M1064,full,Environmental Technologies
+ENVS M1088,bulk,Environmental Technologies
+ENVS M1089,bulk,Environmental Technologies
+ENVS M1106,bulk,Environmental Technologies
+ENVS M1108,bulk,Environmental Technologies
+ENVS M1053,bulk,Environmental Technologies
+ENVS M1097,bulk,Environmental Technologies
+ENVS M1100,bulk,Environmental Technologies
+ENVS M1101,bulk,Environmental Technologies
+ENVS M1063,bulk,Environmental Technologies
+ENVS M1057,bulk,Environmental Technologies
+ENVS M1058,bulk,Environmental Technologies
+ENVS M1059,bulk,Environmental Technologies
+ENVS M1056,bulk,Environmental Technologies
+ENVS M1084,bulk,Environmental Technologies
+ENVS M1091,bulk,Environmental Technologies
+ENVS M1094,bulk,Environmental Technologies
+ENVS M1098,bulk,Environmental Technologies
+ENVS M1099,bulk,Environmental Technologies
+PTAS M1032,full,Physical Therapy Assisting
+PTAS M1143,bulk,Physical Therapy Assisting
+PTAS M1029,bulk,Physical Therapy Assisting
+PTAS M1031,bulk,Physical Therapy Assisting
+PTAS M1002,bulk,Physical Therapy Assisting
+PTAS M1030,bulk,Physical Therapy Assisting
+PTAS M1035,bulk,Physical Therapy Assisting
+PTAS M1021,bulk,Physical Therapy Assisting
+PTAS M1223,bulk,Physical Therapy Assisting
+PTAS M1225,bulk,Physical Therapy Assisting
+PTAS M1020,bulk,Physical Therapy Assisting
+PTAS M1004,bulk,Physical Therapy Assisting
+PTAS M1006,bulk,Physical Therapy Assisting
+PTAS M1027,bulk,Physical Therapy Assisting
+PTAS M9074,bulk,Physical Therapy Assisting
+PTAS M1001,bulk,Physical Therapy Assisting
+PTAS M1003,bulk,Physical Therapy Assisting
+SPAN M1026,full,Foreign Languages
+SPAN M1055,bulk,Foreign Languages
+SPAN M1122,bulk,Foreign Languages
+SPAN M1130,bulk,Foreign Languages
+SPAN M1133,bulk,Foreign Languages
+PORT M1005,bulk,Foreign Languages
+SPAN M9010,bulk,Foreign Languages
+SPAN M9011,bulk,Foreign Languages
+SPAN M9012,bulk,Foreign Languages
+SPAN M1021,bulk,Foreign Languages
+ARME M1005,bulk,Foreign Languages
+FLGR M1001,bulk,Foreign Languages
+SPAN M1127,bulk,Foreign Languages
+GEOL M1056,full,Earth Science
+GEOL M1002,bulk,Earth Science
+GEOL M1085,bulk,Earth Science
+GEOL M1054,bulk,Earth Science
+GEOL M1022,bulk,Earth Science
+GEOL M1019,bulk,Earth Science
+GEOL M1005,bulk,Earth Science
+LIBR M1028,full,Library Science
+LIBR M1026,bulk,Library Science
+LIBR M1044,bulk,Library Science
+LIBR M1030,bulk,Library Science
+LIBR M1021,bulk,Library Science
+ARTS M1336,bulk,Art
+ARTS M1164,bulk,Art
+ARTS M1167,bulk,Art
+ARTS M1631,bulk,Art
+ARTS M1273,bulk,Art
+ARTS M1341,bulk,Art
+ARTS M1499,bulk,Art
+ARTS M1557,bulk,Art
+ARTS M1565,bulk,Art
+ARTS M1632,bulk,Art
+ARTS M1640,bulk,Art
+ARTS M1656,bulk,Art
+ARTS M1305,bulk,Art
+ARTS M9004,bulk,Art
+ARTS M9005,bulk,Art
+ARTS M1536,bulk,Art
+ARTS M1170,bulk,Art
+ARTS M1207,bulk,Art
+ARTS M1352,bulk,Art
+ARTS M1413,bulk,Art
+ARTS M1324,bulk,Art
+ARTS M1332,bulk,Art
+ARTS M1334,bulk,Art
+ARTS M1338,bulk,Art
+ARTS M1467,bulk,Art
+ARTS M1258,bulk,Art
+ARTS M1028,bulk,Art
+ARTS M1029,bulk,Art
+ARTS M1030,bulk,Art
+ARTS M1039,bulk,Art
+ARTS M1302,bulk,Art
+ARTS M1303,bulk,Art
+ARTS M1326,bulk,Art
+ARTS M1463,bulk,Art
+ARTS M1497,bulk,Art
+ARTS M1516,bulk,Art
+ARTS M1603,bulk,Art
+ARTS M1610,bulk,Art
+ARTS M1624,bulk,Art
+ARTS M1637,bulk,Art
+ARTS M9023,bulk,Art
+ARTS M9025,bulk,Art
+ARTS M1014,bulk,Art
+ARTS M1085,bulk,Art
+ARTS M1088,bulk,Art
+ARTS M1119,bulk,Art
+ARTS M1121,bulk,Art
+ARTS M1128,bulk,Art
+ARTS M1148,bulk,Art
+ARTS M1149,bulk,Art
+ARTS M1150,bulk,Art
+ARTS M1227,bulk,Art
+ARTS M1333,bulk,Art
+ARTS M1337,bulk,Art
+ARTS M1339,bulk,Art
+ARTS M1404,bulk,Art
+ARTS M1464,bulk,Art
+ARTS M1472,bulk,Art
+ARTS M1484,bulk,Art
+ARTS M1012,bulk,Art
+ARTS M1040,bulk,Art
+ARTS M1079,bulk,Art
+ARTS M1089,bulk,Art
+ARTS M1092,bulk,Art
+ARTS M1093,bulk,Art
+ARTS M1351,bulk,Art
+ARTS M1354,bulk,Art
+ARTS M1392,bulk,Art
+ARTS M1455,bulk,Art
+ARTS M1494,bulk,Art
+ARTS M9011,bulk,Art
+ARTS M1543,bulk,Art
+ARTS M1548,bulk,Art
+ARTS M1554,bulk,Art
+ARTS M1558,bulk,Art
+ARTS M1570,bulk,Art
+ARTS M1587,bulk,Art
+ARTS M1589,bulk,Art
+ARTS M1622,bulk,Art
+ARTS M1660,bulk,Art
+ARTS M9028,bulk,Art
+ARTS M9032,bulk,Art
+ARTS M1099,bulk,Art
+ARTS M1316,bulk,Art
+ARTS M1016,bulk,Art
+ARTS M1064,bulk,Art
+ARTS M1255,bulk,Art
+ARTS M1256,bulk,Art
+ARTS M1004,bulk,Art
+ARTS M1054,bulk,Art
+ARTS M1078,bulk,Art
+ARTS M1087,bulk,Art
+ARTS M1100,bulk,Art
+ARTS M1101,bulk,Art
+ARTS M1133,bulk,Art
+ARTS M1235,bulk,Art
+ARTS M1353,bulk,Art
+ARTS M1364,bulk,Art
+ARTS M1411,bulk,Art
+ARTS M1416,bulk,Art
+ARTS M1430,bulk,Art
+ARTS M1446,bulk,Art
+ARTS M1489,bulk,Art
+ARTS M1504,bulk,Art
+ARTS M1296,bulk,Art
+ARTS M1005,bulk,Art
+ARTS M1041,bulk,Art
+ARTS M1050,bulk,Art
+ARTS M1053,bulk,Art
+ARTS M1075,bulk,Art
+ARTS M1077,bulk,Art
+ARTS M1084,bulk,Art
+ARTS M1147,bulk,Art
+ARTS M1283,bulk,Art
+ARTS M1391,bulk,Art
+ARTS M1399,bulk,Art
+ARTS M9003,bulk,Art
+ARTS M9008,bulk,Art
+ARTS M1020,bulk,Art
+ARTS M1021,bulk,Art
+ARTS M1058,bulk,Art
+ARTS M1086,bulk,Art
+ARTS M1301,bulk,Art
+ARTS M1325,bulk,Art
+ARTS M1344,bulk,Art
+ARTS M1379,bulk,Art
+ARTS M1393,bulk,Art
+ARTS M1418,bulk,Art
+ARTS M1431,bulk,Art
+ARTS M1495,bulk,Art
+ARTS M1507,bulk,Art
+ARTS M9040,bulk,Art
+ARTS M1452,bulk,Art
+ARTS M1210,bulk,Art
+ARTS M1500,bulk,Art
+ARTS M1009,bulk,Art
+ARTS M1244,bulk,Art
+ARTS M1299,bulk,Art

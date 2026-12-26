@@ -1,0 +1,581 @@
+course_id,kind,discipline
+VOCE M9009,bulk,Vocational
+VOCE M9097,bulk,Vocational
+VOCE M9042,bulk,Vocational
+VOCE M9046,bulk,Vocational
+VOCE M9052,bulk,Vocational
+VOCE M9020,bulk,Vocational
+VOCE M9027,bulk,Vocational
+VOCE M9050,bulk,Vocational
+VOCE M9055,bulk,Vocational
+VOCE M9057,bulk,Vocational
+VOCE M9077,bulk,Vocational
+VOCE M9081,bulk,Vocational
+VOCE M9083,bulk,Vocational
+VOCE M9084,bulk,Vocational
+VOCE M9026,bulk,Vocational
+VOCE M9053,bulk,Vocational
+VOCE M9054,bulk,Vocational
+VOCE M9058,bulk,Vocational
+VOCE M9074,bulk,Vocational
+VOCE M9010,bulk,Vocational
+VOCE M9051,bulk,Vocational
+VOCE M9075,bulk,Vocational
+VOCE M9008,bulk,Vocational
+VOCE M9048,bulk,Vocational
+VOCE M9070,bulk,Vocational
+VOCE M9071,bulk,Vocational
+VOCE M9086,bulk,Vocational
+VOCE M9092,bulk,Vocational
+VOCE M9096,bulk,Vocational
+VOCE M9016,bulk,Vocational
+VOCE M9018,bulk,Vocational
+VOCE M9019,bulk,Vocational
+VOCE M9024,bulk,Vocational
+VOCE M9025,bulk,Vocational
+VOCE M9031,bulk,Vocational
+VOCE M9033,bulk,Vocational
+VOCE M9035,bulk,Vocational
+VOCE M9037,bulk,Vocational
+VOCE M9041,bulk,Vocational
+VOCE M9043,bulk,Vocational
+VOCE M9059,bulk,Vocational
+VOCE M9061,bulk,Vocational
+VOCE M9067,bulk,Vocational
+VOCE M9068,bulk,Vocational
+VOCE M9072,bulk,Vocational
+VOCE M9078,bulk,Vocational
+VOCE M9012,bulk,Vocational
+VOCE M9014,bulk,Vocational
+VOCE M9044,bulk,Vocational
+VOCE M9047,bulk,Vocational
+VOCE M9056,bulk,Vocational
+VOCE M9060,bulk,Vocational
+VOCE M9065,bulk,Vocational
+VOCE M9066,bulk,Vocational
+VOCE M9069,bulk,Vocational
+VOCE M9001,bulk,Vocational
+VOCE M9002,bulk,Vocational
+VOCE M9003,bulk,Vocational
+VOCE M9004,bulk,Vocational
+VOCE M9005,bulk,Vocational
+VOCE M9006,bulk,Vocational
+VOCE M9011,bulk,Vocational
+VOCE M9022,bulk,Vocational
+VOCE M9028,bulk,Vocational
+VOCE M9030,bulk,Vocational
+VOCE M9032,bulk,Vocational
+VOCE M9036,bulk,Vocational
+VOCE M9040,bulk,Vocational
+VOCE M9062,bulk,Vocational
+VOCE M9063,bulk,Vocational
+VOCE M9064,bulk,Vocational
+VOCE M9073,bulk,Vocational
+VOCE M9076,bulk,Vocational
+VOCE M9013,bulk,Vocational
+VOCE M9015,bulk,Vocational
+VOCE M9023,bulk,Vocational
+VOCE M9029,bulk,Vocational
+VOCE M9034,bulk,Vocational
+VOCE M9038,bulk,Vocational
+VOCE M9080,bulk,Vocational
+VOCE M9082,bulk,Vocational
+VOCE M9087,bulk,Vocational
+VOCE M9088,bulk,Vocational
+VOCE M9089,bulk,Vocational
+VOCE M9090,bulk,Vocational
+VOCE M9091,bulk,Vocational
+VOCE M9093,bulk,Vocational
+VOCE M9094,bulk,Vocational
+VOCE M9095,bulk,Vocational
+VOCE M9098,bulk,Vocational
+VOCE M9099,bulk,Vocational
+VOCE M9079,bulk,Vocational
+HLTH M1189,bulk,Health
+HLTH M1210,bulk,Health
+HLTH M1130,bulk,Health
+HLTH M1020,bulk,Health
+HLTH M9069,bulk,Health
+HLTH M1129,bulk,Health
+HLTH M1134,bulk,Health
+HLTH M9080,bulk,Health
+HLTH M1035,bulk,Health
+HLTH M1166,bulk,Health
+HLTH M1168,bulk,Health
+HLTH M1171,bulk,Health
+HLTH M1172,bulk,Health
+HLTH M1183,bulk,Health
+HLTH M1186,bulk,Health
+HLTH M1190,bulk,Health
+HLTH M1191,bulk,Health
+HLTH M1193,bulk,Health
+HLTH M1195,bulk,Health
+HLTH M1197,bulk,Health
+HLTH M1204,bulk,Health
+HLTH M1207,bulk,Health
+HLTH M1214,bulk,Health
+HLTH M1220,bulk,Health
+HLTH M1221,bulk,Health
+HLTH M1226,bulk,Health
+HLTH M9076,bulk,Health
+HLTH M9077,bulk,Health
+HLTH M9078,bulk,Health
+HLTH M1083,bulk,Health
+HLTH M1085,bulk,Health
+HLTH M1099,bulk,Health
+HLTH M1119,bulk,Health
+HLTH M1125,bulk,Health
+HLTH M9042,bulk,Health
+HLTH M1116,bulk,Health
+HLTH M1167,bulk,Health
+HLTH M1177,bulk,Health
+HLTH M1178,bulk,Health
+HLTH M1180,bulk,Health
+HLTH M1181,bulk,Health
+HLTH M1184,bulk,Health
+HLTH M1188,bulk,Health
+HLTH M1192,bulk,Health
+HLTH M1194,bulk,Health
+HLTH M1198,bulk,Health
+HLTH M1200,bulk,Health
+HLTH M1201,bulk,Health
+HLTH M1203,bulk,Health
+HLTH M1212,bulk,Health
+HLTH M1213,bulk,Health
+HLTH M1216,bulk,Health
+HLTH M1217,bulk,Health
+HLTH M9066,bulk,Health
+HLTH M9067,bulk,Health
+HLTH M9068,bulk,Health
+HLTH M1036,bulk,Health
+HLTH M1115,bulk,Health
+HLTH M9015,bulk,Health
+HLTH M1039,bulk,Health
+HLTH M1097,bulk,Health
+HLTH M1100,bulk,Health
+HLTH M1162,bulk,Health
+HLTH M1059,bulk,Health
+HLTH M1140,bulk,Health
+HLTH M1227,bulk,Health
+HLTH M1228,bulk,Health
+HLTH M1024,bulk,Health
+HLTH M1126,bulk,Health
+HLTH M1128,bulk,Health
+HLTH M1174,bulk,Health
+HLTH M1185,bulk,Health
+HLTH M1187,bulk,Health
+HLTH M1199,bulk,Health
+HLTH M1202,bulk,Health
+HLTH M1209,bulk,Health
+HLTH M9062,bulk,Health
+HLTH M9070,bulk,Health
+HLTH M9071,bulk,Health
+HLTH M9079,bulk,Health
+HLTH M9006,bulk,Health
+ARCH M1070,bulk,Architecture
+ARCH M1069,bulk,Architecture
+ARCH M1023,bulk,Architecture
+ARCH M1055,bulk,Architecture
+ARCH M1056,bulk,Architecture
+ARCH M1071,bulk,Architecture
+ARCH M1078,bulk,Architecture
+ARCH M1084,bulk,Architecture
+ARCH M1092,bulk,Architecture
+ARCH M1049,bulk,Architecture
+ARCH M1082,bulk,Architecture
+ARCH M1098,bulk,Architecture
+ARCH M1099,bulk,Architecture
+ARCH M1117,bulk,Architecture
+ARCH M1118,bulk,Architecture
+ARCH M1119,bulk,Architecture
+ARCH M1124,bulk,Architecture
+ARCH M1174,bulk,Architecture
+ARCH M1027,bulk,Architecture
+ARCH M1052,bulk,Architecture
+ARCH M1097,bulk,Architecture
+ARCH M1020,bulk,Architecture
+ARCH M1144,bulk,Architecture
+ARCH M1150,bulk,Architecture
+ARCH M1170,bulk,Architecture
+ARCH M1172,bulk,Architecture
+ARCH M1175,bulk,Architecture
+ARCH M1011,bulk,Architecture
+ARCH M1026,bulk,Architecture
+ARCH M1039,bulk,Architecture
+ARCH M1062,bulk,Architecture
+ARCH M1068,bulk,Architecture
+ARCH M1079,bulk,Architecture
+ARCH M1080,bulk,Architecture
+ARCH M1081,bulk,Architecture
+ARCH M1083,bulk,Architecture
+ARCH M1091,bulk,Architecture
+ARCH M1095,bulk,Architecture
+ARCH M1096,bulk,Architecture
+ARCH M1113,bulk,Architecture
+ARCH M1127,bulk,Architecture
+ARCH M1128,bulk,Architecture
+ARCH M1138,bulk,Architecture
+ARCH M1007,bulk,Architecture
+ARCH M1077,bulk,Architecture
+ARCH M1168,bulk,Architecture
+ARCH M1004,bulk,Architecture
+ARCH M1019,bulk,Architecture
+ARCH M1025,bulk,Architecture
+ARCH M1088,bulk,Architecture
+ARCH M1139,bulk,Architecture
+ARCH M9003,bulk,Architecture
+ARCH M1040,bulk,Architecture
+ARCH M1058,bulk,Architecture
+ARCH M1063,bulk,Architecture
+ARCH M1064,bulk,Architecture
+ARCH M1135,bulk,Architecture
+ARCH M1074,bulk,Architecture
+ARCH M1112,bulk,Architecture
+ARCH M1122,bulk,Architecture
+ARCH M1126,bulk,Architecture
+ARCH M1136,bulk,Architecture
+ARCH M1005,bulk,Architecture
+ARCH M1006,bulk,Architecture
+ARCH M1021,bulk,Architecture
+ARCH M1085,bulk,Architecture
+ARCH M1086,bulk,Architecture
+ARCH M1015,bulk,Architecture
+DSPS M9045,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9018,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9019,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9032,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9046,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9047,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9029,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9015,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9026,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9056,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M1009,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9063,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9065,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9058,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M1008,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M1004,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9009,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9013,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9022,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9052,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M1002,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9002,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9041,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9060,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M1001,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M1003,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9003,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9010,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9011,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9012,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9020,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9024,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9025,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9027,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9028,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9030,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9031,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9033,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9034,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9035,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9038,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9039,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9043,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9044,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9050,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9053,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9054,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9057,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M1006,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9001,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9004,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9005,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9006,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9062,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9064,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9066,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9007,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9021,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9016,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9037,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9040,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9049,bulk,Disabled Student Programs and Services (DSPS)
+DSPS M9061,bulk,Disabled Student Programs and Services (DSPS)
+MULT M1065,bulk,Multimedia
+MULT M1066,bulk,Multimedia
+MULT M9019,bulk,Multimedia
+MULT M1153,bulk,Multimedia
+MULT M1184,bulk,Multimedia
+MULT M1185,bulk,Multimedia
+MULT M1058,bulk,Multimedia
+MULT M1062,bulk,Multimedia
+MULT M1107,bulk,Multimedia
+MULT M1035,bulk,Multimedia
+MULT M1124,bulk,Multimedia
+MULT M1129,bulk,Multimedia
+MULT M9018,bulk,Multimedia
+MULT M9028,bulk,Multimedia
+MULT M1140,bulk,Multimedia
+MULT M1146,bulk,Multimedia
+MULT M1168,bulk,Multimedia
+MULT M9035,bulk,Multimedia
+MULT M1033,bulk,Multimedia
+MULT M1034,bulk,Multimedia
+MULT M1047,bulk,Multimedia
+MULT M1091,bulk,Multimedia
+MULT M1119,bulk,Multimedia
+MULT M1007,bulk,Multimedia
+MULT M1064,bulk,Multimedia
+MULT M9014,bulk,Multimedia
+MULT M1088,bulk,Multimedia
+MULT M1137,bulk,Multimedia
+MULT M1138,bulk,Multimedia
+MULT M1142,bulk,Multimedia
+MULT M1148,bulk,Multimedia
+MULT M1154,bulk,Multimedia
+MULT M1156,bulk,Multimedia
+MULT M1160,bulk,Multimedia
+MULT M1167,bulk,Multimedia
+MULT M1069,bulk,Multimedia
+MULT M1098,bulk,Multimedia
+MULT M1009,bulk,Multimedia
+MULT M1046,bulk,Multimedia
+MULT M1051,bulk,Multimedia
+MULT M1055,bulk,Multimedia
+MULT M1134,bulk,Multimedia
+MULT M1141,bulk,Multimedia
+MULT M1144,bulk,Multimedia
+MULT M1147,bulk,Multimedia
+MULT M1151,bulk,Multimedia
+MULT M1155,bulk,Multimedia
+MULT M1158,bulk,Multimedia
+MULT M1162,bulk,Multimedia
+MULT M1164,bulk,Multimedia
+MULT M1169,bulk,Multimedia
+MULT M1182,bulk,Multimedia
+MULT M1183,bulk,Multimedia
+MULT M1350,bulk,Multimedia
+MULT M9033,bulk,Multimedia
+MULT M9036,bulk,Multimedia
+DANC M1389,bulk,Dance
+DANC M1175,bulk,Dance
+DANC M1377,bulk,Dance
+DANC M1378,bulk,Dance
+DANC M1034,bulk,Dance
+DANC M1098,bulk,Dance
+DANC M1214,bulk,Dance
+DANC M1360,bulk,Dance
+DANC M1464,bulk,Dance
+DANC M1478,bulk,Dance
+DANC M1490,bulk,Dance
+DANC M1505,bulk,Dance
+DANC M1512,bulk,Dance
+DANC M1031,bulk,Dance
+DANC M1380,bulk,Dance
+DANC M1392,bulk,Dance
+DANC M1077,bulk,Dance
+DANC M1267,bulk,Dance
+DANC M1324,bulk,Dance
+DANC M1359,bulk,Dance
+DANC M1387,bulk,Dance
+DANC M1495,bulk,Dance
+DANC M1122,bulk,Dance
+DANC M1358,bulk,Dance
+DANC M1366,bulk,Dance
+DANC M1128,bulk,Dance
+DANC M1090,bulk,Dance
+DANC M1109,bulk,Dance
+DANC M1197,bulk,Dance
+DANC M1204,bulk,Dance
+DANC M1205,bulk,Dance
+DANC M1283,bulk,Dance
+DANC M1327,bulk,Dance
+DANC M1136,bulk,Dance
+DANC M1018,bulk,Dance
+DANC M1151,bulk,Dance
+DANC M1191,bulk,Dance
+DANC M1374,bulk,Dance
+DANC M1384,bulk,Dance
+DANC M1032,bulk,Dance
+DANC M1083,bulk,Dance
+DANC M1089,bulk,Dance
+DANC M1108,bulk,Dance
+DANC M1116,bulk,Dance
+DANC M1288,bulk,Dance
+DANC M1291,bulk,Dance
+DANC M1339,bulk,Dance
+DANC M1343,bulk,Dance
+DANC M1344,bulk,Dance
+DANC M1047,bulk,Dance
+DANC M1019,bulk,Dance
+DANC M1115,bulk,Dance
+DANC M1390,bulk,Dance
+PARN M9003,bulk,Parent Education: Noncredit
+PARN M9010,bulk,Parent Education: Noncredit
+PARN M9014,bulk,Parent Education: Noncredit
+PARN M9015,bulk,Parent Education: Noncredit
+PARN M9017,bulk,Parent Education: Noncredit
+PARN M9019,bulk,Parent Education: Noncredit
+PARN M9027,bulk,Parent Education: Noncredit
+PARN M9028,bulk,Parent Education: Noncredit
+PARN M9031,bulk,Parent Education: Noncredit
+PARN M9032,bulk,Parent Education: Noncredit
+PARN M9034,bulk,Parent Education: Noncredit
+PARN M9040,bulk,Parent Education: Noncredit
+PARN M9044,bulk,Parent Education: Noncredit
+PARN M9047,bulk,Parent Education: Noncredit
+PARN M9048,bulk,Parent Education: Noncredit
+PARN M9053,bulk,Parent Education: Noncredit
+PARN M9062,bulk,Parent Education: Noncredit
+PARN M9063,bulk,Parent Education: Noncredit
+PARN M9018,bulk,Parent Education: Noncredit
+PARN M9055,bulk,Parent Education: Noncredit
+PARN M9008,bulk,Parent Education: Noncredit
+PARN M9049,bulk,Parent Education: Noncredit
+PARN M9058,bulk,Parent Education: Noncredit
+PARN M9009,bulk,Parent Education: Noncredit
+PARN M9029,bulk,Parent Education: Noncredit
+PARN M9030,bulk,Parent Education: Noncredit
+PARN M9035,bulk,Parent Education: Noncredit
+PARN M9036,bulk,Parent Education: Noncredit
+PARN M9039,bulk,Parent Education: Noncredit
+PARN M9041,bulk,Parent Education: Noncredit
+PARN M9043,bulk,Parent Education: Noncredit
+PARN M9050,bulk,Parent Education: Noncredit
+PARN M9052,bulk,Parent Education: Noncredit
+PARN M9056,bulk,Parent Education: Noncredit
+PARN M9060,bulk,Parent Education: Noncredit
+PARN M9022,bulk,Parent Education: Noncredit
+PARN M9054,bulk,Parent Education: Noncredit
+PARN M9057,bulk,Parent Education: Noncredit
+PARN M9006,bulk,Parent Education: Noncredit
+PARN M9013,bulk,Parent Education: Noncredit
+PARN M9042,bulk,Parent Education: Noncredit
+PARN M9001,bulk,Parent Education: Noncredit
+PARN M9002,bulk,Parent Education: Noncredit
+PARN M9005,bulk,Parent Education: Noncredit
+PARN M9024,bulk,Parent Education: Noncredit
+PARN M9033,bulk,Parent Education: Noncredit
+PARN M9059,bulk,Parent Education: Noncredit
+PARN M9061,bulk,Parent Education: Noncredit
+CNST M1134,bulk,Construction Technology
+CNST M9029,bulk,Construction Technology
+CNST M1102,bulk,Construction Technology
+CNST M1129,bulk,Construction Technology
+CNST M1012,bulk,Construction Technology
+CNST M1132,bulk,Construction Technology
+CNST M1135,bulk,Construction Technology
+CNST M1084,bulk,Construction Technology
+CNST M9033,bulk,Construction Technology
+CNST M1034,bulk,Construction Technology
+CNST M1024,bulk,Construction Technology
+CNST M1032,bulk,Construction Technology
+CNST M1062,bulk,Construction Technology
+CNST M1094,bulk,Construction Technology
+CNST M1038,bulk,Construction Technology
+CNST M1086,bulk,Construction Technology
+CNST M1097,bulk,Construction Technology
+CNST M1098,bulk,Construction Technology
+CNST M1113,bulk,Construction Technology
+CNST M1121,bulk,Construction Technology
+CNST M1126,bulk,Construction Technology
+CNST M1127,bulk,Construction Technology
+CNST M1131,bulk,Construction Technology
+CNST M1136,bulk,Construction Technology
+CNST M9036,bulk,Construction Technology
+CNST M9038,bulk,Construction Technology
+CNST M1029,bulk,Construction Technology
+CNST M1064,bulk,Construction Technology
+CNST M1088,bulk,Construction Technology
+CNST M1028,bulk,Construction Technology
+CNST M1055,bulk,Construction Technology
+CNST M1109,bulk,Construction Technology
+CNST M1125,bulk,Construction Technology
+CNST M1189,bulk,Construction Technology
+CNST M9041,bulk,Construction Technology
+CNST M9013,bulk,Construction Technology
+CNST M9028,bulk,Construction Technology
+CNST M9034,bulk,Construction Technology
+CNST M1002,bulk,Construction Technology
+CNST M1043,bulk,Construction Technology
+CNST M1044,bulk,Construction Technology
+CNST M1053,bulk,Construction Technology
+CNST M1041,bulk,Construction Technology
+CNST M1120,bulk,Construction Technology
+SOCI M1086,bulk,Sociology
+SOCI M1069,bulk,Sociology
+SOCI M1006,bulk,Sociology
+SOCI M1038,bulk,Sociology
+SOCI M1019,bulk,Sociology
+SOCI M1023,bulk,Sociology
+SOCI M1051,bulk,Sociology
+SOCI M1073,bulk,Sociology
+SOCI M1080,bulk,Sociology
+SOCI M1003,bulk,Sociology
+SOCI M1026,bulk,Sociology
+SOCI M1027,bulk,Sociology
+SOCI M1039,bulk,Sociology
+SOCI M1055,bulk,Sociology
+SOCI M1070,bulk,Sociology
+SOCI M1002,bulk,Sociology
+SOCI M1083,bulk,Sociology
+SOCI M1064,bulk,Sociology
+SOCI M1072,bulk,Sociology
+SOCI M1087,bulk,Sociology
+SOCI M1011,bulk,Sociology
+SOCI M1012,bulk,Sociology
+SOCI M1036,bulk,Sociology
+SOCI M1043,bulk,Sociology
+SOCI M1054,bulk,Sociology
+SOCI M1057,bulk,Sociology
+SOCI M1059,bulk,Sociology
+SOCI M1061,bulk,Sociology
+SOCI M1077,bulk,Sociology
+SOCI M1079,bulk,Sociology
+SOCI M1081,bulk,Sociology
+SOCI M1084,bulk,Sociology
+SOCI M1001,bulk,Sociology
+SOCI M1004,bulk,Sociology
+SOCI M1032,bulk,Sociology
+SOCI M1034,bulk,Sociology
+SOCI M1082,bulk,Sociology
+SOCI M1088,bulk,Sociology
+SOCI M1089,bulk,Sociology
+SOCI M1090,bulk,Sociology
+SOCI M1091,bulk,Sociology
+BRDC M1058,bulk,Broadcasting Technology
+BRDC M1025,bulk,Broadcasting Technology
+BRDC M1027,bulk,Broadcasting Technology
+BRDC M1028,bulk,Broadcasting Technology
+BRDC M1029,bulk,Broadcasting Technology
+BRDC M1030,bulk,Broadcasting Technology
+BRDC M1031,bulk,Broadcasting Technology
+BRDC M1032,bulk,Broadcasting Technology
+BRDC M1033,bulk,Broadcasting Technology
+BRDC M1034,bulk,Broadcasting Technology
+BRDC M1035,bulk,Broadcasting Technology
+BRDC M1036,bulk,Broadcasting Technology
+BRDC M1037,bulk,Broadcasting Technology
+BRDC M1038,bulk,Broadcasting Technology
+BRDC M1039,bulk,Broadcasting Technology
+BRDC M1040,bulk,Broadcasting Technology
+BRDC M1046,bulk,Broadcasting Technology
+BRDC M1047,bulk,Broadcasting Technology
+BRDC M1048,bulk,Broadcasting Technology
+BRDC M1049,bulk,Broadcasting Technology
+BRDC M1050,bulk,Broadcasting Technology
+BRDC M1052,bulk,Broadcasting Technology
+BRDC M1054,bulk,Broadcasting Technology
+BRDC M1056,bulk,Broadcasting Technology
+BRDC M1026,bulk,Broadcasting Technology
+BRDC M1041,bulk,Broadcasting Technology
+BRDC M1042,bulk,Broadcasting Technology
+BRDC M1043,bulk,Broadcasting Technology
+BRDC M1051,bulk,Broadcasting Technology
+BRDC M1053,bulk,Broadcasting Technology
+BRDC M1055,bulk,Broadcasting Technology
+BRDC M1063,bulk,Broadcasting Technology
+BRDC M1044,bulk,Broadcasting Technology
+BRDC M1045,bulk,Broadcasting Technology

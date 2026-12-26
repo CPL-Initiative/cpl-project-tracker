@@ -1,0 +1,519 @@
+course_id,kind,discipline
+COUN M1187,full,Counseling
+COUN M1037,full,Counseling
+COUN M9014,bulk,Counseling
+COUN M9003,bulk,Counseling
+COUN M1168,bulk,Counseling
+COUN M1048,bulk,Counseling
+COUN M1146,bulk,Counseling
+COUN M9022,bulk,Counseling
+COUN M1029,bulk,Counseling
+COUN M1035,bulk,Counseling
+COUN M1042,bulk,Counseling
+COUN M1080,bulk,Counseling
+COUN M1113,bulk,Counseling
+COUN M1143,bulk,Counseling
+COUN M1147,bulk,Counseling
+COUN M1159,bulk,Counseling
+COUN M1082,bulk,Counseling
+COUN M9025,bulk,Counseling
+COUN M1169,bulk,Counseling
+COUN M1176,bulk,Counseling
+COUN M1177,bulk,Counseling
+COUN M1183,bulk,Counseling
+COUN M1184,bulk,Counseling
+COUN M1195,bulk,Counseling
+COUN M1379,bulk,Counseling
+COUN M1110,bulk,Counseling
+COUN M1129,bulk,Counseling
+COUN M1002,bulk,Counseling
+COUN M1069,bulk,Counseling
+COUN M1079,bulk,Counseling
+COUN M1083,bulk,Counseling
+COUN M1158,bulk,Counseling
+COUN M9015,bulk,Counseling
+COUN M9020,bulk,Counseling
+COUN M9023,bulk,Counseling
+COUN M1189,bulk,Counseling
+COUN M9005,bulk,Counseling
+COUN M1003,bulk,Counseling
+COUN M1030,bulk,Counseling
+COUN M1040,bulk,Counseling
+COUN M1071,bulk,Counseling
+COUN M1072,bulk,Counseling
+COUN M1081,bulk,Counseling
+COUN M1100,single,Ethnic Studies
+COUN M9006,bulk,Counseling
+COUN M9007,bulk,Counseling
+COUN M1170,bulk,Counseling
+COUN M1191,bulk,Counseling
+COUN M1197,bulk,Counseling
+COUN M9027,bulk,Counseling
+HIST M1098,full,History
+HIST M1042,full,History
+HIST M1085,full,History
+HIST M1235,bulk,History
+HIST M9003,bulk,History
+HIST M1157,bulk,History
+HIST M1087,bulk,History
+HIST M1105,bulk,History
+HIST M1215,bulk,History
+HIST M1221,bulk,History
+HIST M1223,bulk,History
+HIST M1230,bulk,History
+HIST M1055,bulk,History
+HIST M1058,bulk,History
+HIST M1099,bulk,History
+HIST M1194,bulk,History
+HIST M1092,bulk,History
+HIST M1181,bulk,History
+HIST M9050,bulk,History
+HIST M1029,bulk,History
+HIST M1031,bulk,History
+HIST M1041,bulk,History
+HIST M1059,bulk,History
+HIST M1061,bulk,History
+HIST M1066,bulk,History
+HIST M1069,bulk,History
+HIST M1078,bulk,History
+HIST M1089,bulk,History
+HIST M1091,bulk,History
+HIST M1177,bulk,History
+HIST M1015,bulk,History
+HIST M1044,bulk,History
+HIST M1086,bulk,History
+HIST M1090,bulk,History
+HIST M1100,bulk,History
+HIST M1115,bulk,History
+HIST M1122,bulk,History
+HIST M1163,bulk,History
+HIST M1190,bulk,History
+HIST M1195,single,Counseling
+HIST M1032,bulk,History
+HIST M1054,bulk,History
+HIST M1083,bulk,History
+HIST M1101,bulk,History
+HIST M1135,bulk,History
+HIST M1178,bulk,History
+HIST M9004,bulk,History
+INDT M1145,single,Aviation
+INDT M1138,bulk,Industrial Technology
+INDT M1119,bulk,Industrial Technology
+INDT M1154,bulk,Industrial Technology
+INDT M1155,bulk,Industrial Technology
+INDT M1115,bulk,Industrial Technology
+INDT M1117,bulk,Industrial Technology
+INDT M1118,bulk,Industrial Technology
+INDT M1121,bulk,Industrial Technology
+INDT M1125,bulk,Industrial Technology
+INDT M1126,bulk,Industrial Technology
+INDT M1128,bulk,Industrial Technology
+INDT M1131,bulk,Industrial Technology
+INDT M1135,bulk,Industrial Technology
+INDT M1136,bulk,Industrial Technology
+INDT M1149,bulk,Industrial Technology
+INDT M1150,bulk,Industrial Technology
+INDT M1157,bulk,Industrial Technology
+OSHA M1014,bulk,Industrial Technology
+INDT M1114,bulk,Industrial Technology
+INDT M1123,bulk,Industrial Technology
+INDT M1127,bulk,Industrial Technology
+INDT M1130,bulk,Industrial Technology
+INDT M1133,bulk,Industrial Technology
+INDT M1141,bulk,Industrial Technology
+INDT M1143,bulk,Industrial Technology
+INDT M1146,bulk,Industrial Technology
+INDT M1148,bulk,Industrial Technology
+INDT M1151,bulk,Industrial Technology
+INDT M1152,bulk,Industrial Technology
+INDT M1153,bulk,Industrial Technology
+INDT M1156,bulk,Industrial Technology
+INDT M1158,bulk,Industrial Technology
+INDT M1079,bulk,Industrial Technology
+INDT M1116,bulk,Industrial Technology
+INDT M1132,bulk,Industrial Technology
+INDT M1139,bulk,Industrial Technology
+INDT M1144,bulk,Industrial Technology
+INDT M1147,bulk,Industrial Technology
+INDT M9014,bulk,Industrial Technology
+ITIS M1507,bulk,Computer Information Systems
+ITIS M1474,bulk,Computer Information Systems
+ITIS M1036,bulk,Computer Information Systems
+ITIS M1309,bulk,Computer Information Systems
+ITIS M1341,bulk,Computer Information Systems
+ITIS M1355,bulk,Computer Information Systems
+ITIS M9018,bulk,Computer Information Systems
+ITIS M1080,bulk,Computer Information Systems
+ITIS M1528,bulk,Computer Information Systems
+ITIS M1586,bulk,Computer Information Systems
+ITIS M1472,bulk,Computer Information Systems
+ITIS M1063,bulk,Computer Information Systems
+ITIS M1219,bulk,Computer Information Systems
+ITIS M1405,bulk,Computer Information Systems
+ITIS M1476,bulk,Computer Information Systems
+ITIS M1500,bulk,Computer Information Systems
+ITIS M1319,bulk,Computer Information Systems
+ITIS M1329,bulk,Computer Information Systems
+ITIS M1034,bulk,Computer Information Systems
+ITIS M1142,bulk,Computer Information Systems
+ITIS M1246,bulk,Computer Information Systems
+ITIS M1401,bulk,Computer Information Systems
+ITIS M1435,bulk,Computer Information Systems
+ITIS M9021,bulk,Computer Information Systems
+ITIS M1020,bulk,Computer Information Systems
+ITIS M1186,bulk,Computer Information Systems
+ITIS M1465,bulk,Computer Information Systems
+ITIS M1504,bulk,Computer Information Systems
+ITIS M1526,bulk,Computer Information Systems
+ITIS M1531,bulk,Computer Information Systems
+ITIS M1535,bulk,Computer Information Systems
+ITIS M1550,bulk,Computer Information Systems
+ITIS M1563,bulk,Computer Information Systems
+ITIS M1592,bulk,Computer Information Systems
+ITIS M1628,bulk,Computer Information Systems
+ITIS M1113,bulk,Computer Information Systems
+ITIS M1121,bulk,Computer Information Systems
+ITIS M1172,bulk,Computer Information Systems
+ITIS M1207,bulk,Computer Information Systems
+ITIS M1255,bulk,Computer Information Systems
+ITIS M1375,bulk,Computer Information Systems
+ITIS M1402,bulk,Computer Information Systems
+ITIS M1046,bulk,Computer Information Systems
+ITIS M1249,bulk,Computer Information Systems
+ITIS M1336,bulk,Computer Information Systems
+ITIS M9034,bulk,Computer Information Systems
+ITIS M9043,bulk,Computer Information Systems
+ITIS M1060,bulk,Computer Information Systems
+ITIS M1330,bulk,Computer Information Systems
+ITIS M1444,bulk,Computer Information Systems
+ITIS M1497,bulk,Computer Information Systems
+ITIS M1596,bulk,Computer Information Systems
+ITIS M1223,bulk,Computer Information Systems
+ITIS M1457,bulk,Computer Information Systems
+ITIS M1460,bulk,Computer Information Systems
+ITIS M9023,bulk,Computer Information Systems
+ITIS M9066,bulk,Computer Information Systems
+ITIS M1076,bulk,Computer Information Systems
+ITIS M1099,bulk,Computer Information Systems
+ITIS M1229,bulk,Computer Information Systems
+ITIS M1230,bulk,Computer Information Systems
+ITIS M1332,bulk,Computer Information Systems
+ITIS M1359,bulk,Computer Information Systems
+ITIS M1370,bulk,Computer Information Systems
+ITIS M1117,bulk,Computer Information Systems
+ITIS M1311,bulk,Computer Information Systems
+ITIS M1061,bulk,Computer Information Systems
+ITIS M1292,bulk,Computer Information Systems
+ITIS M1418,bulk,Computer Information Systems
+ITIS M1059,bulk,Computer Information Systems
+ITIS M1131,bulk,Computer Information Systems
+ITIS M1257,bulk,Computer Information Systems
+ITIS M1308,bulk,Computer Information Systems
+ITIS M1317,bulk,Computer Information Systems
+ITIS M9038,bulk,Computer Information Systems
+ITIS M9052,bulk,Computer Information Systems
+ITIS M9053,bulk,Computer Information Systems
+ITIS M9061,bulk,Computer Information Systems
+ITIS M9063,bulk,Computer Information Systems
+ITIS M9067,bulk,Computer Information Systems
+ITIS M1081,bulk,Computer Information Systems
+MANU M1069,full,Manufacturing Technology
+MANU M1045,bulk,Manufacturing Technology
+MANU M1038,bulk,Manufacturing Technology
+MANU M1019,bulk,Manufacturing Technology
+MANU M1077,bulk,Manufacturing Technology
+MANU M1066,bulk,Manufacturing Technology
+MANU M1074,bulk,Manufacturing Technology
+MANU M1068,bulk,Manufacturing Technology
+MANU M1057,bulk,Manufacturing Technology
+MANU M1018,bulk,Manufacturing Technology
+MANU M1054,bulk,Manufacturing Technology
+MANU M1005,bulk,Manufacturing Technology
+MANU M1023,bulk,Manufacturing Technology
+MANU M1024,bulk,Manufacturing Technology
+MANU M1025,bulk,Manufacturing Technology
+MANU M1029,bulk,Manufacturing Technology
+MANU M1055,bulk,Manufacturing Technology
+MANU M1067,bulk,Manufacturing Technology
+MANU M1073,bulk,Manufacturing Technology
+MANU M1075,bulk,Manufacturing Technology
+MANU M1076,bulk,Manufacturing Technology
+MANU M1051,bulk,Manufacturing Technology
+MANU M1010,bulk,Manufacturing Technology
+MANU M1013,bulk,Manufacturing Technology
+MANU M1014,bulk,Manufacturing Technology
+MANU M1036,bulk,Manufacturing Technology
+MANU M1052,bulk,Manufacturing Technology
+MANU M1053,bulk,Manufacturing Technology
+MANU M1030,bulk,Manufacturing Technology
+MANU M1064,bulk,Manufacturing Technology
+MANU M1044,bulk,Manufacturing Technology
+MANU M1046,bulk,Manufacturing Technology
+MANU M1070,bulk,Manufacturing Technology
+FTVE M1074,full,Film and Media Studies
+FTVE M1013,full,Film and Media Studies
+FTVE M1068,full,Film and Media Studies
+FTVE M1126,bulk,Film and Media Studies
+FTVE M1123,bulk,Film and Media Studies
+FTVE M1143,bulk,Film and Media Studies
+FTVE M1145,bulk,Film and Media Studies
+FTVE M1146,bulk,Film and Media Studies
+FTVE M1148,bulk,Film and Media Studies
+FTVE M1052,bulk,Film and Media Studies
+FTVE M1064,bulk,Film and Media Studies
+FTVE M1081,bulk,Film and Media Studies
+FTVE M1131,bulk,Film and Media Studies
+FTVE M1096,single,Commercial Music
+FTVE M1103,single,Commercial Music
+FTVE M1056,bulk,Film and Media Studies
+FTVE M1129,bulk,Film and Media Studies
+FTVE M1133,bulk,Film and Media Studies
+FTVE M1140,bulk,Film and Media Studies
+FTVE M1141,bulk,Film and Media Studies
+FTVE M1144,bulk,Film and Media Studies
+FTVE M1147,bulk,Film and Media Studies
+FTVE M1150,bulk,Film and Media Studies
+FTVE M1151,bulk,Film and Media Studies
+FTVE M1302,bulk,Film and Media Studies
+FTVE M1361,bulk,Film and Media Studies
+FTVE M1581,bulk,Film and Media Studies
+FTVE M1017,bulk,Film and Media Studies
+FTVE M1050,bulk,Film and Media Studies
+FTVE M1094,bulk,Film and Media Studies
+FTVE M1046,bulk,Film and Media Studies
+FTVE M1057,bulk,Film and Media Studies
+FTVE M1124,bulk,Film and Media Studies
+FTVE M1128,bulk,Film and Media Studies
+FTVE M1132,bulk,Film and Media Studies
+FTVE M1138,bulk,Film and Media Studies
+FTVE M1139,bulk,Film and Media Studies
+FTVE M1453,bulk,Film and Media Studies
+FTVE M1001,bulk,Film and Media Studies
+FTVE M1010,bulk,Film and Media Studies
+FTVE M1024,bulk,Film and Media Studies
+FTVE M1025,bulk,Film and Media Studies
+FTVE M1005,bulk,Film and Media Studies
+FTVE M1092,bulk,Film and Media Studies
+FTVE M1099,bulk,Film and Media Studies
+FTVE M1004,bulk,Film and Media Studies
+FTVE M1011,bulk,Film and Media Studies
+FTVE M1018,bulk,Film and Media Studies
+FTVE M1019,bulk,Film and Media Studies
+FTVE M1022,bulk,Film and Media Studies
+FTVE M1015,bulk,Film and Media Studies
+FTVE M1130,bulk,Film and Media Studies
+FTVE M1060,bulk,Film and Media Studies
+FTVE M1054,bulk,Film and Media Studies
+MUSI M1405,full,Music
+MUSI M1593,bulk,Music
+MUSI M1648,bulk,Music
+MUSI M1650,bulk,Music
+MUSI M1525,bulk,Music
+MUSI M1621,bulk,Music
+MUSI M1459,bulk,Music
+MUSI M1543,bulk,Music
+MUSI M9051,bulk,Music
+MUSI M9054,bulk,Music
+MUSI M1530,bulk,Music
+MUSI M1095,bulk,Music
+MUSI M1168,bulk,Music
+MUSI M1526,bulk,Music
+MUSI M1527,bulk,Music
+MUSI M1529,bulk,Music
+MUSI M1512,bulk,Music
+MUSI M1542,bulk,Music
+MUSI M1626,bulk,Music
+MUSI M1641,bulk,Music
+MUSI M1649,bulk,Music
+MUSI M1047,bulk,Music
+MUSI M1485,bulk,Music
+MUSI M1545,bulk,Music
+MUSI M9006,bulk,Music
+MUSI M1161,bulk,Music
+MUSI M1023,bulk,Music
+MUSI M1027,bulk,Music
+MUSI M1369,bulk,Music
+MUSI M1437,bulk,Music
+MUSI M1467,bulk,Music
+MUSI M1472,bulk,Music
+MUSI M1084,bulk,Music
+MUSI M1090,bulk,Music
+MUSI M1155,bulk,Music
+MUSI M1336,bulk,Music
+MUSI M1509,bulk,Music
+MUSI M9007,bulk,Music
+MUSI M9015,bulk,Music
+MUSI M1005,bulk,Music
+MUSI M1006,bulk,Music
+MUSI M1007,bulk,Music
+MUSI M1028,bulk,Music
+MUSI M1159,bulk,Music
+MUSI M1270,bulk,Music
+MUSI M9060,bulk,Music
+MUSI M1229,single,Drama/Theater Arts
+ANTH M1081,full,Anthropology
+ANTH M1128,bulk,Anthropology
+ANTH M1132,bulk,Anthropology
+ANTH M1002,bulk,Anthropology
+ANTH M1098,bulk,Anthropology
+ANTH M1110,bulk,Anthropology
+ANTH M1113,bulk,Anthropology
+ANTH M1129,bulk,Anthropology
+ANTH M1005,bulk,Anthropology
+ANTH M1032,bulk,Anthropology
+ANTH M1106,bulk,Anthropology
+ANTH M1115,bulk,Anthropology
+ANTH M1124,bulk,Anthropology
+ANTH M1126,bulk,Anthropology
+ANTH M1003,bulk,Anthropology
+ANTH M1086,bulk,Anthropology
+ANTH M1016,bulk,Anthropology
+ANTH M1079,bulk,Anthropology
+ANTH M1088,bulk,Anthropology
+ANTH M1096,bulk,Anthropology
+ANTH M1015,bulk,Anthropology
+ANTH M1065,bulk,Anthropology
+ANTH M1066,bulk,Anthropology
+ANTH M1078,bulk,Anthropology
+ANTH M1089,bulk,Anthropology
+ANTH M1080,bulk,Anthropology
+ANTH M1085,bulk,Anthropology
+KINE M1840,bulk,Kinesiology
+KINE M9015,bulk,Kinesiology
+KINE M1466,single,Fire Technology
+KINE M1989,bulk,Kinesiology
+KINE M9025,bulk,Kinesiology
+KINE M1298,single,Fire Technology
+KINE M9029,bulk,Kinesiology
+KINE M1479,bulk,Kinesiology
+KINE M1800,bulk,Kinesiology
+ATHL M1433,bulk,Kinesiology
+KINE M1223,bulk,Kinesiology
+KINE M1270,bulk,Kinesiology
+KINE M1411,bulk,Kinesiology
+KINE M1438,bulk,Kinesiology
+KINE M1442,bulk,Kinesiology
+KINE M1699,bulk,Kinesiology
+KINE M1815,bulk,Kinesiology
+KINE M1817,bulk,Kinesiology
+KINE M1831,bulk,Kinesiology
+KINE M1931,bulk,Kinesiology
+KINE M1937,bulk,Kinesiology
+KINE M1960,bulk,Kinesiology
+KINE M1967,bulk,Kinesiology
+KINE M1977,bulk,Kinesiology
+KINE M1983,bulk,Kinesiology
+KINE M1991,bulk,Kinesiology
+KINE M2019,bulk,Kinesiology
+KINE M2020,bulk,Kinesiology
+KINE M2021,bulk,Kinesiology
+KINE M2022,bulk,Kinesiology
+KINE M2027,bulk,Kinesiology
+KINE M2036,bulk,Kinesiology
+KINE M2037,bulk,Kinesiology
+KINE M2042,bulk,Kinesiology
+KINE M2043,bulk,Kinesiology
+KINE M1183,bulk,Kinesiology
+KINE M1541,bulk,Kinesiology
+KINE M2011,bulk,Kinesiology
+KINE M1099,bulk,Kinesiology
+KINE M1173,bulk,Kinesiology
+KINE M1429,bulk,Kinesiology
+KINE M1526,bulk,Kinesiology
+ATHL M1448,bulk,Kinesiology
+ATHL M1452,bulk,Kinesiology
+KINE M1053,bulk,Kinesiology
+KINE M1231,bulk,Kinesiology
+KINE M1237,bulk,Kinesiology
+KINE M1251,bulk,Kinesiology
+KINE M1262,bulk,Kinesiology
+KINE M1272,bulk,Kinesiology
+KINE M1449,bulk,Kinesiology
+KINE M1480,bulk,Kinesiology
+KINE M1812,bulk,Kinesiology
+KINE M1813,bulk,Kinesiology
+KINE M1848,bulk,Kinesiology
+KINE M1860,bulk,Kinesiology
+KINE M1866,bulk,Kinesiology
+KINE M1951,bulk,Kinesiology
+KINE M1954,bulk,Kinesiology
+KINE M1966,bulk,Kinesiology
+KINE M1974,bulk,Kinesiology
+KINE M1992,bulk,Kinesiology
+KINE M2029,bulk,Kinesiology
+KINE M2038,bulk,Kinesiology
+KINE M2040,bulk,Kinesiology
+KINE M2044,bulk,Kinesiology
+KINE M9024,bulk,Kinesiology
+ATHL M1070,bulk,Kinesiology
+KINE M1798,bulk,Kinesiology
+KINE M1297,bulk,Kinesiology
+KINE M1396,bulk,Kinesiology
+KINE M1509,bulk,Kinesiology
+KINE M1523,bulk,Kinesiology
+KINE M1554,bulk,Kinesiology
+KINE M1591,bulk,Kinesiology
+KINE M1804,single,Recreation Administration
+KINE M1805,single,Recreation Administration
+KINE M1818,bulk,Kinesiology
+KINE M1374,bulk,Kinesiology
+ATHL M1085,bulk,Kinesiology
+ATHL M1137,bulk,Kinesiology
+ATHL M1169,bulk,Kinesiology
+ATHL M1180,bulk,Kinesiology
+ATHL M1346,bulk,Kinesiology
+KINE M1336,bulk,Kinesiology
+KINE M1528,bulk,Kinesiology
+KINE M1530,bulk,Kinesiology
+KINE M1660,bulk,Kinesiology
+KINE M1845,bulk,Kinesiology
+KINE M1910,bulk,Kinesiology
+KINE M1917,bulk,Kinesiology
+KINE M1928,bulk,Kinesiology
+KINE M1930,bulk,Kinesiology
+ATHL M1404,bulk,Kinesiology
+ATHL M1421,bulk,Kinesiology
+KINE M1185,bulk,Kinesiology
+KINE M1772,bulk,Kinesiology
+KINE M1810,bulk,Kinesiology
+KINE M1839,bulk,Kinesiology
+KINE M1888,bulk,Kinesiology
+KINE M1927,bulk,Kinesiology
+KINE M1947,bulk,Kinesiology
+KINE M2025,bulk,Kinesiology
+KINE M2028,bulk,Kinesiology
+KINE M2035,bulk,Kinesiology
+KINE M2039,bulk,Kinesiology
+KINE M2041,bulk,Kinesiology
+KINE M9028,bulk,Kinesiology
+KINE M1156,bulk,Kinesiology
+KINE M1861,bulk,Kinesiology
+KINE M1426,bulk,Kinesiology
+HUMA M1012,bulk,Humanities
+HUMA M1117,bulk,Humanities
+HUMA M1119,bulk,Humanities
+HUMA M1121,bulk,Humanities
+HUMA M1122,bulk,Humanities
+HUMA M1125,bulk,Humanities
+HUMA M1007,bulk,Humanities
+HUMA M1020,bulk,Humanities
+HUMA M1021,bulk,Humanities
+HUMA M1025,bulk,Humanities
+HUMA M1026,bulk,Humanities
+HUMA M1032,bulk,Humanities
+HUMA M1037,bulk,Humanities
+HUMA M1044,bulk,Humanities
+HUMA M1045,bulk,Humanities
+HUMA M1077,bulk,Humanities
+HUMA M1079,bulk,Humanities
+HUMA M1055,bulk,Humanities
+HUMA M1072,bulk,Humanities
+HUMA M1035,bulk,Humanities
+HUMA M1064,bulk,Humanities
+HUMA M1096,bulk,Humanities
+HUMA M1039,bulk,Humanities
+HUMA M1078,bulk,Humanities
+HUMA M1085,bulk,Humanities
+HUMA M1113,single,Broadcasting Technology
+HUMA M1116,bulk,Humanities
+HUMA M1123,bulk,Humanities

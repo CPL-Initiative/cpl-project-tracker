@@ -1,0 +1,354 @@
+course_id,kind,discipline
+BIOL M1172,full,Biological Sciences
+BIOL M1258,full,Biological Sciences
+BIOL M1183,bulk,Biological Sciences
+BIOL M1207,bulk,Biological Sciences
+BIOL M1253,bulk,Biological Sciences
+BIOL M1263,bulk,Biological Sciences
+BIOL M1194,bulk,Biological Sciences
+BIOL M1280,bulk,Biological Sciences
+BIOL M1309,bulk,Biological Sciences
+BIOL M1004,bulk,Biological Sciences
+BIOL M1161,bulk,Biological Sciences
+BIOL M1180,bulk,Biological Sciences
+BIOL M1275,bulk,Biological Sciences
+BIOL M1281,bulk,Biological Sciences
+BIOL M1008,bulk,Biological Sciences
+BIOL M1188,bulk,Biological Sciences
+BIOL M1226,bulk,Biological Sciences
+BIOL M1274,bulk,Biological Sciences
+BIOL M1081,bulk,Biological Sciences
+BIOL M1270,single,Dental Technology
+BIOL M1271,bulk,Biological Sciences
+BIOL M1272,bulk,Biological Sciences
+BIOL M1307,bulk,Biological Sciences
+BIOL M1312,bulk,Biological Sciences
+BIOL M1036,bulk,Biological Sciences
+BIOL M1046,bulk,Biological Sciences
+BIOL M1075,bulk,Biological Sciences
+BIOL M1156,bulk,Biological Sciences
+BIOL M1181,bulk,Biological Sciences
+BIOL M1187,bulk,Biological Sciences
+BIOL M1191,bulk,Biological Sciences
+BIOL M1195,bulk,Biological Sciences
+BIOL M1199,bulk,Biological Sciences
+BIOL M1200,bulk,Biological Sciences
+BIOL M1205,bulk,Biological Sciences
+BIOL M1215,bulk,Biological Sciences
+BIOL M1225,bulk,Biological Sciences
+BIOL M1053,bulk,Biological Sciences
+BIOL M1136,bulk,Biological Sciences
+BIOL M1165,bulk,Biological Sciences
+BIOL M1179,bulk,Biological Sciences
+BIOL M1266,bulk,Biological Sciences
+BIOL M1273,bulk,Biological Sciences
+BIOL M1297,bulk,Biological Sciences
+BIOL M1039,bulk,Biological Sciences
+BIOL M1196,bulk,Biological Sciences
+BIOL M1235,bulk,Biological Sciences
+BIOL M1033,bulk,Biological Sciences
+BIOL M1048,bulk,Biological Sciences
+BIOL M1064,bulk,Biological Sciences
+BIOL M1117,bulk,Biological Sciences
+BIOL M1140,bulk,Biological Sciences
+BIOL M1148,bulk,Biological Sciences
+BIOL M1175,bulk,Biological Sciences
+BIOL M1182,bulk,Biological Sciences
+BIOL M1186,bulk,Biological Sciences
+BIOL M1193,bulk,Biological Sciences
+BIOL M1198,bulk,Biological Sciences
+BIOL M1003,bulk,Biological Sciences
+BIOL M1038,bulk,Biological Sciences
+BIOL M1052,bulk,Biological Sciences
+BIOL M1057,bulk,Biological Sciences
+BIOL M1096,bulk,Biological Sciences
+BIOL M1141,bulk,Biological Sciences
+BIOL M1190,bulk,Biological Sciences
+BIOL M1043,bulk,Biological Sciences
+BIOL M1157,bulk,Biological Sciences
+BIOL M1197,bulk,Biological Sciences
+BIOL M1264,bulk,Biological Sciences
+BIOL M1319,bulk,Biological Sciences
+BIOL M1158,single,Counseling
+BIOL M1206,bulk,Biological Sciences
+CRIM M1259,full,Administration of Justice
+CRIM M1376,bulk,Administration of Justice
+CRIM M1063,single,Health
+CRIM M1314,bulk,Administration of Justice
+CRIM M1312,bulk,Administration of Justice
+CRIM M1029,bulk,Administration of Justice
+CRIM M1189,bulk,Administration of Justice
+CRIM M1246,bulk,Administration of Justice
+CRIM M1270,bulk,Administration of Justice
+CRIM M1041,bulk,Administration of Justice
+CRIM M1044,bulk,Administration of Justice
+CRIM M1068,bulk,Administration of Justice
+CRIM M1225,bulk,Administration of Justice
+CRIM M1351,bulk,Administration of Justice
+CRIM M1012,bulk,Administration of Justice
+CRIM M1031,bulk,Administration of Justice
+CRIM M1064,bulk,Administration of Justice
+CRIM M1067,bulk,Administration of Justice
+CRIM M1159,bulk,Administration of Justice
+CRIM M1221,bulk,Administration of Justice
+CRIM M1242,bulk,Administration of Justice
+CRIM M1276,bulk,Administration of Justice
+CRIM M1277,bulk,Administration of Justice
+CRIM M1285,bulk,Administration of Justice
+CRIM M1105,bulk,Administration of Justice
+CRIM M1065,bulk,Administration of Justice
+CRIM M1281,bulk,Administration of Justice
+CRIM M1077,bulk,Administration of Justice
+CRIM M1104,bulk,Administration of Justice
+CRIM M1123,bulk,Administration of Justice
+CRIM M1182,bulk,Administration of Justice
+CRIM M1214,bulk,Administration of Justice
+CRIM M1036,bulk,Administration of Justice
+CRIM M1128,bulk,Administration of Justice
+CRIM M1164,bulk,Administration of Justice
+CRIM M1205,bulk,Administration of Justice
+CRIM M1121,bulk,Administration of Justice
+CRIM M1330,single,Work Experience Instructors
+CRIM M1367,bulk,Administration of Justice
+CRIM M9005,bulk,Administration of Justice
+CRIM M1099,bulk,Administration of Justice
+CRIM M1131,bulk,Administration of Justice
+MGMT M1015,full,Management
+MGMT M1005,full,Management
+MGMT M1010,bulk,Management
+MGMT M1018,bulk,Management
+MGMT M1032,bulk,Management
+MGMT M1006,bulk,Management
+MGMT M1004,bulk,Management
+MGMT M1013,bulk,Management
+MGMT M1016,bulk,Management
+MGMT M1033,bulk,Management
+MGMT M1014,bulk,Management
+MGMT M1024,bulk,Management
+MGMT M1007,bulk,Management
+MGMT M1008,bulk,Management
+MGMT M1009,bulk,Management
+MGMT M1019,bulk,Management
+MGMT M1021,bulk,Management
+MGMT M1028,bulk,Management
+MGMT M1031,bulk,Management
+MGMT M1011,bulk,Management
+COMM M1072,full,Communication Studies
+COMM M1026,bulk,Communication Studies
+COMM M1111,bulk,Communication Studies
+COMM M1115,bulk,Communication Studies
+COMM M1095,bulk,Communication Studies
+COMM M1014,bulk,Communication Studies
+COMM M1025,bulk,Communication Studies
+COMM M1028,bulk,Communication Studies
+COMM M1036,bulk,Communication Studies
+COMM M1067,bulk,Communication Studies
+COMM M1078,bulk,Communication Studies
+COMM M1101,bulk,Communication Studies
+COMM M1021,bulk,Communication Studies
+COMM M1100,bulk,Communication Studies
+COMM M1031,bulk,Communication Studies
+COMM M1054,bulk,Communication Studies
+COMM M1058,bulk,Communication Studies
+COMM M1087,bulk,Communication Studies
+COMM M1052,bulk,Communication Studies
+ETHS M1283,bulk,Ethnic Studies
+ETHS M1225,bulk,Ethnic Studies
+ETHS M1254,bulk,Ethnic Studies
+ETHS M1266,bulk,Ethnic Studies
+ETHS M1033,bulk,Ethnic Studies
+ETHS M1142,bulk,Ethnic Studies
+ETHS M1182,bulk,Ethnic Studies
+ETHS M1214,bulk,Ethnic Studies
+ETHS M1097,bulk,Ethnic Studies
+ETHS M1098,bulk,Ethnic Studies
+ETHS M1212,bulk,Ethnic Studies
+ETHS M1216,bulk,Ethnic Studies
+ETHS M1058,bulk,Ethnic Studies
+ETHS M1231,bulk,Ethnic Studies
+ETHS M1177,bulk,Ethnic Studies
+ETHS M1199,bulk,Ethnic Studies
+ETHS M1275,bulk,Ethnic Studies
+ETHS M1280,bulk,Ethnic Studies
+PLMB M1030,full,Plumbing
+PLMB M1097,bulk,Plumbing
+PLMB M1099,bulk,Plumbing
+PLMB M1098,bulk,Plumbing
+PLMB M1008,bulk,Plumbing
+PLMB M1114,bulk,Plumbing
+PLMB M1119,bulk,Plumbing
+PLMB M1017,bulk,Plumbing
+PLMB M1032,bulk,Plumbing
+PLMB M1006,bulk,Plumbing
+PLMB M1007,bulk,Plumbing
+PLMB M1010,bulk,Plumbing
+PLMB M1014,bulk,Plumbing
+PLMB M1015,bulk,Plumbing
+PLMB M1021,bulk,Plumbing
+PLMB M1025,bulk,Plumbing
+PLMB M1026,bulk,Plumbing
+PLMB M1009,bulk,Plumbing
+PLMB M1003,bulk,Plumbing
+IDST M1172,bulk,Interdisciplinary Studies
+IDST M9325,bulk,Interdisciplinary Studies
+IDST M9339,bulk,Interdisciplinary Studies
+IDST M9355,bulk,Interdisciplinary Studies
+IDST M1177,bulk,Interdisciplinary Studies
+IDST M1182,bulk,Interdisciplinary Studies
+IDST M1188,bulk,Interdisciplinary Studies
+IDST M1189,bulk,Interdisciplinary Studies
+IDST M1191,bulk,Interdisciplinary Studies
+IDST M1196,bulk,Interdisciplinary Studies
+IDST M1198,bulk,Interdisciplinary Studies
+IDST M1199,bulk,Interdisciplinary Studies
+IDST M1200,bulk,Interdisciplinary Studies
+IDST M1203,bulk,Interdisciplinary Studies
+IDST M1204,bulk,Interdisciplinary Studies
+IDST M9332,bulk,Interdisciplinary Studies
+IDST M9351,bulk,Interdisciplinary Studies
+IDST M1170,bulk,Interdisciplinary Studies
+IDST M1173,bulk,Interdisciplinary Studies
+IDST M1174,bulk,Interdisciplinary Studies
+IDST M1176,bulk,Interdisciplinary Studies
+IDST M1179,bulk,Interdisciplinary Studies
+IDST M1180,bulk,Interdisciplinary Studies
+IDST M1185,bulk,Interdisciplinary Studies
+IDST M1186,bulk,Interdisciplinary Studies
+IDST M1187,bulk,Interdisciplinary Studies
+IDST M1190,bulk,Interdisciplinary Studies
+IDST M1192,bulk,Interdisciplinary Studies
+IDST M1193,bulk,Interdisciplinary Studies
+IDST M1194,bulk,Interdisciplinary Studies
+IDST M1201,bulk,Interdisciplinary Studies
+IDST M1202,bulk,Interdisciplinary Studies
+IDST M9123,bulk,Interdisciplinary Studies
+IDST M9179,bulk,Interdisciplinary Studies
+IDST M9320,bulk,Interdisciplinary Studies
+IDST M9321,bulk,Interdisciplinary Studies
+IDST M9329,bulk,Interdisciplinary Studies
+IDST M9335,bulk,Interdisciplinary Studies
+IDST M9336,bulk,Interdisciplinary Studies
+IDST M9345,bulk,Interdisciplinary Studies
+IDST M9346,bulk,Interdisciplinary Studies
+IDST M9353,bulk,Interdisciplinary Studies
+IDST M9357,bulk,Interdisciplinary Studies
+IDST M1178,bulk,Interdisciplinary Studies
+IDST M9327,bulk,Interdisciplinary Studies
+IDST M1175,bulk,Interdisciplinary Studies
+IDST M1181,bulk,Interdisciplinary Studies
+IDST M1183,bulk,Interdisciplinary Studies
+IDST M1184,bulk,Interdisciplinary Studies
+IDST M1195,bulk,Interdisciplinary Studies
+IDST M1197,bulk,Interdisciplinary Studies
+IDST M1205,bulk,Interdisciplinary Studies
+IDST M9206,single,Political Science
+IDST M9278,bulk,Interdisciplinary Studies
+IDST M9316,single,History
+IDST M9322,bulk,Interdisciplinary Studies
+IDST M9323,bulk,Interdisciplinary Studies
+IDST M9326,bulk,Interdisciplinary Studies
+IDST M9328,bulk,Interdisciplinary Studies
+IDST M9331,bulk,Interdisciplinary Studies
+IDST M9333,bulk,Interdisciplinary Studies
+IDST M9334,bulk,Interdisciplinary Studies
+IDST M9337,bulk,Interdisciplinary Studies
+IDST M9338,bulk,Interdisciplinary Studies
+IDST M9340,bulk,Interdisciplinary Studies
+IDST M9341,bulk,Interdisciplinary Studies
+IDST M9342,bulk,Interdisciplinary Studies
+IDST M9343,bulk,Interdisciplinary Studies
+IDST M9344,bulk,Interdisciplinary Studies
+IDST M9347,bulk,Interdisciplinary Studies
+IDST M9348,bulk,Interdisciplinary Studies
+IDST M9350,bulk,Interdisciplinary Studies
+IDST M9352,bulk,Interdisciplinary Studies
+IDST M9354,single,History
+IDST M9356,bulk,Interdisciplinary Studies
+IDST M9358,bulk,Interdisciplinary Studies
+ELCT M1024,bulk,Electronic Technology
+ELCT M1055,bulk,Electronic Technology
+ELCT M1015,bulk,Electronic Technology
+ELCT M1059,bulk,Electronic Technology
+ELCT M1020,bulk,Electronic Technology
+ELCT M1021,bulk,Electronic Technology
+ELCT M1022,bulk,Electronic Technology
+ELCT M1025,bulk,Electronic Technology
+ELCT M1026,bulk,Electronic Technology
+ELCT M1057,bulk,Electronic Technology
+ELCT M1016,bulk,Electronic Technology
+ELCT M1019,bulk,Electronic Technology
+ELCT M1004,bulk,Electronic Technology
+ELCT M1009,bulk,Electronic Technology
+ELCT M1010,bulk,Electronic Technology
+ELCT M1083,bulk,Electronic Technology
+ELCT M1011,bulk,Electronic Technology
+ELCT M1023,bulk,Electronic Technology
+ELCT M1005,bulk,Electronic Technology
+ELCT M1006,bulk,Electronic Technology
+ELCT M1007,bulk,Electronic Technology
+ELCT M1014,bulk,Electronic Technology
+DIES M1029,full,Diesel Mechanics
+DIES M1040,bulk,Diesel Mechanics
+DIES M1036,bulk,Diesel Mechanics
+DIES M1039,bulk,Diesel Mechanics
+DIES M1295,bulk,Diesel Mechanics
+DIES M1296,bulk,Diesel Mechanics
+DIES M1315,bulk,Diesel Mechanics
+DIES M1035,bulk,Diesel Mechanics
+DIES M1037,bulk,Diesel Mechanics
+DIES M1252,bulk,Diesel Mechanics
+DIES M1031,bulk,Diesel Mechanics
+DIES M1033,bulk,Diesel Mechanics
+DIES M1049,bulk,Diesel Mechanics
+DIES M1050,bulk,Diesel Mechanics
+DIES M1032,bulk,Diesel Mechanics
+DIES M1034,bulk,Diesel Mechanics
+DIES M1038,bulk,Diesel Mechanics
+DIES M1041,bulk,Diesel Mechanics
+BSOT M1257,bulk,Office Technologies
+BSOT M1212,bulk,Office Technologies
+BSOT M1110,bulk,Office Technologies
+BSOT M1246,bulk,Office Technologies
+BSOT M1072,bulk,Office Technologies
+BSOT M1242,bulk,Office Technologies
+BSOT M1225,bulk,Office Technologies
+BSOT M9122,bulk,Office Technologies
+BSOT M9349,bulk,Office Technologies
+BSOT M1041,bulk,Office Technologies
+BSOT M1044,bulk,Office Technologies
+BSOT M1124,bulk,Office Technologies
+BSOT M1130,bulk,Office Technologies
+BSOT M1131,bulk,Office Technologies
+BSOT M1248,bulk,Office Technologies
+BSOT M1255,bulk,Office Technologies
+BSOT M1260,single,Health Information Technology
+BSOT M1357,bulk,Office Technologies
+BSOT M1499,bulk,Office Technologies
+BSOT M1541,bulk,Office Technologies
+BSOT M1627,bulk,Office Technologies
+BSOT M9121,bulk,Office Technologies
+BSOT M9125,bulk,Office Technologies
+COMP M9074,single,Computer Science
+BSOT M1064,bulk,Office Technologies
+BSOT M1107,single,Health Information Technology
+BSOT M1236,bulk,Office Technologies
+BSOT M9051,bulk,Office Technologies
+BSOT M1043,bulk,Office Technologies
+BSOT M1102,bulk,Office Technologies
+BSOT M1218,bulk,Office Technologies
+BSOT M1230,bulk,Office Technologies
+BSOT M1251,bulk,Office Technologies
+BSOT M1477,bulk,Office Technologies
+BSOT M1490,single,Health Information Technology
+BSOT M1495,bulk,Office Technologies
+BSOT M9126,bulk,Office Technologies
+BSOT M1045,bulk,Office Technologies
+BSOT M1245,bulk,Office Technologies
+BSOT M1247,bulk,Office Technologies
+BSOT M1092,bulk,Office Technologies
+BSOT M9010,bulk,Office Technologies
+BSOT M9034,bulk,Office Technologies
+BSOT M1033,bulk,Office Technologies
+BSOT M1098,bulk,Office Technologies
+BSOT M1128,bulk,Office Technologies
+BSOT M9123,bulk,Office Technologies

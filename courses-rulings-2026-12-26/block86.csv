@@ -1,0 +1,570 @@
+course_id,kind,discipline
+CTRP M1001,bulk,Court Reporting
+CTRP M1002,bulk,Court Reporting
+CTRP M1008,bulk,Court Reporting
+CTRP M1009,bulk,Court Reporting
+CTRP M1447,bulk,Court Reporting
+CTRP M1496,bulk,Court Reporting
+CTRP M9001,bulk,Court Reporting
+CTRP M9003,bulk,Court Reporting
+CTRP M9004,bulk,Court Reporting
+CTRP M1003,bulk,Court Reporting
+CTRP M1004,bulk,Court Reporting
+CTRP M1005,bulk,Court Reporting
+CTRP M1006,bulk,Court Reporting
+CTRP M1007,bulk,Court Reporting
+CTRP M1010,bulk,Court Reporting
+CTRP M1451,bulk,Court Reporting
+CTRP M9002,bulk,Court Reporting
+CTRP M9005,bulk,Court Reporting
+CTRP M9006,bulk,Court Reporting
+CTRP M9007,bulk,Court Reporting
+CTRP M9161,bulk,Court Reporting
+CTRP M9162,bulk,Court Reporting
+CNSM M1021,bulk,Construction Management
+CNSM M1022,bulk,Construction Management
+CNSM M1031,bulk,Construction Management
+CNSM M1032,bulk,Construction Management
+CNSM M1033,bulk,Construction Management
+CNSM M1034,bulk,Construction Management
+CNSM M1036,bulk,Construction Management
+CNSM M1040,bulk,Construction Management
+CNSM M1024,bulk,Construction Management
+CNSM M1027,bulk,Construction Management
+CNSM M1030,bulk,Construction Management
+CNSM M1041,bulk,Construction Management
+CNSM M1039,bulk,Construction Management
+CNSM M1023,bulk,Construction Management
+CNSM M1025,bulk,Construction Management
+CNSM M1026,bulk,Construction Management
+CNSM M1028,bulk,Construction Management
+CNSM M1035,bulk,Construction Management
+CNSM M1037,bulk,Construction Management
+CNSM M1038,bulk,Construction Management
+WWKF M1008,bulk,Furniture Making
+WWKF M1007,bulk,Furniture Making
+WWKF M1011,bulk,Furniture Making
+WWKF M1016,bulk,Furniture Making
+WWKF M1017,bulk,Furniture Making
+WWKF M1019,bulk,Furniture Making
+WWKF M1108,bulk,Furniture Making
+WWKF M1004,bulk,Furniture Making
+WWKF M1005,bulk,Furniture Making
+WWKF M1010,bulk,Furniture Making
+WWKF M1018,bulk,Furniture Making
+WWKF M1020,bulk,Furniture Making
+WWKF M1006,bulk,Furniture Making
+WWKF M1009,bulk,Furniture Making
+WWKF M1012,bulk,Furniture Making
+WWKF M1013,bulk,Furniture Making
+WWKF M1014,bulk,Furniture Making
+WWKF M1015,bulk,Furniture Making
+WWKF M1021,bulk,Furniture Making
+WWKF M1022,bulk,Furniture Making
+HVAC M1110,bulk,"Air Conditioning, Refrigeration, Heating"
+HVAC M1133,bulk,"Air Conditioning, Refrigeration, Heating"
+HVAC M1096,bulk,"Air Conditioning, Refrigeration, Heating"
+HVAC M1086,bulk,"Air Conditioning, Refrigeration, Heating"
+HVAC M1092,bulk,"Air Conditioning, Refrigeration, Heating"
+HVAC M1093,bulk,"Air Conditioning, Refrigeration, Heating"
+HVAC M1102,bulk,"Air Conditioning, Refrigeration, Heating"
+HVAC M1125,bulk,"Air Conditioning, Refrigeration, Heating"
+HVAC M1048,bulk,"Air Conditioning, Refrigeration, Heating"
+HVAC M9011,bulk,"Air Conditioning, Refrigeration, Heating"
+HVAC M1090,bulk,"Air Conditioning, Refrigeration, Heating"
+HVAC M1118,bulk,"Air Conditioning, Refrigeration, Heating"
+HVAC M1012,bulk,"Air Conditioning, Refrigeration, Heating"
+HVAC M1077,bulk,"Air Conditioning, Refrigeration, Heating"
+HVAC M1035,bulk,"Air Conditioning, Refrigeration, Heating"
+HVAC M1080,bulk,"Air Conditioning, Refrigeration, Heating"
+HVAC M1104,bulk,"Air Conditioning, Refrigeration, Heating"
+HVAC M9009,bulk,"Air Conditioning, Refrigeration, Heating"
+VNRS M1033,bulk,Licensed Vocational Nursing
+VNRS M1027,bulk,Licensed Vocational Nursing
+VNRS M1024,bulk,Licensed Vocational Nursing
+VNRS M1032,bulk,Licensed Vocational Nursing
+VNRS M1169,bulk,Licensed Vocational Nursing
+VNRS M1173,bulk,Licensed Vocational Nursing
+VNRS M1176,bulk,Licensed Vocational Nursing
+VNRS M1011,bulk,Licensed Vocational Nursing
+VNRS M1012,bulk,Licensed Vocational Nursing
+VNRS M1014,bulk,Licensed Vocational Nursing
+VNRS M1020,bulk,Licensed Vocational Nursing
+VNRS M1028,bulk,Licensed Vocational Nursing
+VNRS M1017,bulk,Licensed Vocational Nursing
+VNRS M1029,bulk,Licensed Vocational Nursing
+VNRS M1030,bulk,Licensed Vocational Nursing
+VNRS M1021,bulk,Licensed Vocational Nursing
+VNRS M1026,bulk,Licensed Vocational Nursing
+VNRS M1031,bulk,Licensed Vocational Nursing
+DRAF M9025,bulk,Drafting/CADD
+DRAF M1057,bulk,Drafting/CADD
+DRAF M9026,bulk,Drafting/CADD
+DRAF M1086,bulk,Drafting/CADD
+DRAF M1058,bulk,Drafting/CADD
+DRAF M1063,bulk,Drafting/CADD
+DRAF M1080,bulk,Drafting/CADD
+DRAF M1081,bulk,Drafting/CADD
+DRAF M1082,bulk,Drafting/CADD
+DRAF M1084,bulk,Drafting/CADD
+DRAF M1087,bulk,Drafting/CADD
+DRAF M1112,bulk,Drafting/CADD
+DRAF M1075,bulk,Drafting/CADD
+DRAF M1056,bulk,Drafting/CADD
+DRAF M1083,bulk,Drafting/CADD
+DRAF M9008,bulk,Drafting/CADD
+DRAF M9009,bulk,Drafting/CADD
+GFCD M1137,bulk,Graphic Arts
+GFCD M1055,bulk,Graphic Arts
+GFCD M1057,bulk,Graphic Arts
+GFCD M1061,bulk,Graphic Arts
+GFCD M1065,bulk,Graphic Arts
+GFCD M1598,bulk,Graphic Arts
+GFCD M9007,bulk,Graphic Arts
+GFCD M9010,bulk,Graphic Arts
+GFCD M9013,bulk,Graphic Arts
+GFCD M1056,bulk,Graphic Arts
+GFCD M1058,bulk,Graphic Arts
+GFCD M1059,bulk,Graphic Arts
+GFCD M1060,bulk,Graphic Arts
+GFCD M1062,bulk,Graphic Arts
+GFCD M1063,bulk,Graphic Arts
+GFCD M1064,bulk,Graphic Arts
+MACH M1023,bulk,Machine Tool Technology
+MACH M1071,bulk,Machine Tool Technology
+MACH M1078,bulk,Machine Tool Technology
+MACH M1061,bulk,Machine Tool Technology
+MACH M1073,bulk,Machine Tool Technology
+MACH M1074,bulk,Machine Tool Technology
+MACH M1048,bulk,Machine Tool Technology
+MACH M1066,bulk,Machine Tool Technology
+MACH M1033,bulk,Machine Tool Technology
+MACH M1036,bulk,Machine Tool Technology
+MACH M1054,bulk,Machine Tool Technology
+MACH M1001,bulk,Machine Tool Technology
+MACH M1010,bulk,Machine Tool Technology
+MACH M1016,bulk,Machine Tool Technology
+MACH M1077,bulk,Machine Tool Technology
+MACH M1080,bulk,Machine Tool Technology
+CDEV M1211,bulk,Child Development/Early Childhood Education
+CDEV M1171,bulk,Child Development/Early Childhood Education
+CDEV M1136,bulk,Child Development/Early Childhood Education
+CDEV M9004,bulk,Child Development/Early Childhood Education
+CDEV M1237,bulk,Child Development/Early Childhood Education
+CDEV M9035,bulk,Child Development/Early Childhood Education
+CDEV M9036,bulk,Child Development/Early Childhood Education
+CDEV M9039,bulk,Child Development/Early Childhood Education
+CDEV M1091,bulk,Child Development/Early Childhood Education
+CDEV M1090,bulk,Child Development/Early Childhood Education
+CDEV M1043,bulk,Child Development/Early Childhood Education
+CDEV M1208,bulk,Child Development/Early Childhood Education
+CDEV M1001,bulk,Child Development/Early Childhood Education
+CDEV M9031,bulk,Child Development/Early Childhood Education
+ENTR M1011,bulk,Small Business Development
+ENTR M1012,bulk,Small Business Development
+ENTR M1014,bulk,Small Business Development
+ENTR M1004,bulk,Small Business Development
+ENTR M9002,bulk,Small Business Development
+ENTR M9004,bulk,Small Business Development
+ENTR M9005,bulk,Small Business Development
+ENTR M9010,bulk,Small Business Development
+ENTR M9009,bulk,Small Business Development
+ENTR M1001,bulk,Small Business Development
+ENTR M1005,bulk,Small Business Development
+ENTR M1006,bulk,Small Business Development
+ENTR M1009,bulk,Small Business Development
+ENTR M1010,bulk,Small Business Development
+ENTR M1013,bulk,Small Business Development
+ARTH M1571,bulk,Art History
+ARTH M1582,bulk,Art History
+ARTH M1037,bulk,Art History
+ARTH M1018,bulk,Art History
+ARTH M1036,bulk,Art History
+ARTH M1038,bulk,Art History
+ARTH M1555,bulk,Art History
+ARTH M1019,bulk,Art History
+ARTH M1009,bulk,Art History
+ARTH M1011,bulk,Art History
+ARTH M1007,bulk,Art History
+ARTH M1021,bulk,Art History
+ARTH M1034,bulk,Art History
+ARTH M1029,bulk,Art History
+CARP M1062,bulk,Carpentry
+CARP M1064,bulk,Carpentry
+CARP M1065,bulk,Carpentry
+CARP M1068,bulk,Carpentry
+CARP M1067,bulk,Carpentry
+CARP M1072,bulk,Carpentry
+CARP M1073,bulk,Carpentry
+CARP M9001,bulk,Carpentry
+WWKC M1004,bulk,Carpentry
+CARP M1063,bulk,Carpentry
+CARP M1066,bulk,Carpentry
+CARP M1071,bulk,Carpentry
+CARP M1069,bulk,Carpentry
+CARP M1070,bulk,Carpentry
+PARA M1059,bulk,Legal Assisting
+PARA M1030,bulk,Legal Assisting
+PARA M1069,bulk,Legal Assisting
+PARA M1062,bulk,Legal Assisting
+PARA M1063,bulk,Legal Assisting
+PARA M1026,bulk,Legal Assisting
+PARA M1053,bulk,Legal Assisting
+PARA M1065,bulk,Legal Assisting
+PARA M1024,bulk,Legal Assisting
+PARA M1055,bulk,Legal Assisting
+PARA M1057,bulk,Legal Assisting
+PARA M1058,bulk,Legal Assisting
+PARA M1061,bulk,Legal Assisting
+PARA M1064,bulk,Legal Assisting
+AUTB M9014,bulk,Auto Body Technology
+AUTB M1016,bulk,Auto Body Technology
+AUTB M9002,bulk,Auto Body Technology
+AUTB M9026,bulk,Auto Body Technology
+AUTB M9027,bulk,Auto Body Technology
+AUTB M1061,bulk,Auto Body Technology
+AUTB M1044,bulk,Auto Body Technology
+AUTB M1042,bulk,Auto Body Technology
+AUTB M1046,bulk,Auto Body Technology
+AUTB M1072,bulk,Auto Body Technology
+AUTB M1043,bulk,Auto Body Technology
+AUTB M1065,bulk,Auto Body Technology
+AUTB M1066,bulk,Auto Body Technology
+FMED M1110,bulk,Media Production
+FMED M1120,bulk,Media Production
+FMED M1159,bulk,Media Production
+FMED M1161,bulk,Media Production
+FMED M1163,bulk,Media Production
+FMED M1031,bulk,Media Production
+FMED M1115,bulk,Media Production
+FMED M1122,bulk,Media Production
+FMED M1153,bulk,Media Production
+FMED M1154,bulk,Media Production
+FMED M1155,bulk,Media Production
+FMED M1156,bulk,Media Production
+FMED M1162,bulk,Media Production
+FCSH M1043,bulk,Family and Consumer Studies/ Home Economics
+FCSH M1049,bulk,Family and Consumer Studies/ Home Economics
+FCSH M1041,bulk,Family and Consumer Studies/ Home Economics
+FCSH M1044,bulk,Family and Consumer Studies/ Home Economics
+FCSH M1047,bulk,Family and Consumer Studies/ Home Economics
+FCSH M1048,bulk,Family and Consumer Studies/ Home Economics
+FCSH M9085,bulk,Family and Consumer Studies/ Home Economics
+FCSH M1046,bulk,Family and Consumer Studies/ Home Economics
+FCSH M9080,bulk,Family and Consumer Studies/ Home Economics
+FCSH M9081,bulk,Family and Consumer Studies/ Home Economics
+FCSH M9082,bulk,Family and Consumer Studies/ Home Economics
+FCSH M9083,bulk,Family and Consumer Studies/ Home Economics
+HORT M1113,bulk,Ornamental Horticulture
+HORT M9002,bulk,Ornamental Horticulture
+HORT M1042,bulk,Ornamental Horticulture
+HORT M1060,bulk,Ornamental Horticulture
+HORT M9010,bulk,Ornamental Horticulture
+HORT M1046,bulk,Ornamental Horticulture
+HORT M1062,bulk,Ornamental Horticulture
+HORT M1078,bulk,Ornamental Horticulture
+HORT M1003,bulk,Ornamental Horticulture
+HORT M1092,bulk,Ornamental Horticulture
+HORT M1105,bulk,Ornamental Horticulture
+HORT M9011,bulk,Ornamental Horticulture
+ENVR M1150,bulk,Forestry/Natural Resources
+ENVR M1005,bulk,Forestry/Natural Resources
+ENVR M1026,bulk,Forestry/Natural Resources
+ENVR M1030,bulk,Forestry/Natural Resources
+ENVR M1064,bulk,Forestry/Natural Resources
+ENVR M1028,bulk,Forestry/Natural Resources
+ENVR M1031,bulk,Forestry/Natural Resources
+ENVR M1033,bulk,Forestry/Natural Resources
+ENVR M1024,bulk,Forestry/Natural Resources
+ENVR M1032,bulk,Forestry/Natural Resources
+ENVR M1018,bulk,Forestry/Natural Resources
+FASH M1020,bulk,Fashion and Related Technologies
+FASH M1039,bulk,Fashion and Related Technologies
+FASH M1092,bulk,Fashion and Related Technologies
+FCSH M9084,bulk,Fashion and Related Technologies
+FASH M1042,bulk,Fashion and Related Technologies
+FASH M1064,bulk,Fashion and Related Technologies
+FASH M9013,bulk,Fashion and Related Technologies
+FASH M1077,bulk,Fashion and Related Technologies
+FASH M1047,bulk,Fashion and Related Technologies
+FASH M9009,bulk,Fashion and Related Technologies
+FASH M9028,bulk,Fashion and Related Technologies
+AVIA M1088,bulk,Aviation
+AVIA M1058,bulk,Aviation
+AVIA M1078,bulk,Aviation
+AVIA M1032,bulk,Aviation
+AVIA M1004,bulk,Aviation
+AVIA M1016,bulk,Aviation
+AVIA M1017,bulk,Aviation
+AVIA M1019,bulk,Aviation
+AVIA M1034,bulk,Aviation
+AVIA M1050,bulk,Aviation
+PHIL M1001,bulk,Philosophy
+PHIL M1106,bulk,Philosophy
+PHIL M1042,bulk,Philosophy
+PHIL M1122,bulk,Philosophy
+PHIL M1044,bulk,Philosophy
+PHIL M1022,bulk,Philosophy
+PHIL M1071,bulk,Philosophy
+PHIL M1092,bulk,Philosophy
+PHIL M1111,bulk,Philosophy
+PHIL M1024,bulk,Philosophy
+READ M9005,bulk,Reading
+READ M1010,bulk,Reading
+READ M9001,bulk,Reading
+READ M9004,bulk,Reading
+READ M1021,bulk,Reading
+READ M1023,bulk,Reading
+READ M1012,bulk,Reading
+READ M1016,bulk,Reading
+READ M1007,bulk,Reading
+READ M1022,bulk,Reading
+ADDS M1166,bulk,Addiction Paraprofessional Training
+ADDS M1167,bulk,Addiction Paraprofessional Training
+ADDS M1164,bulk,Addiction Paraprofessional Training
+ADDS M1165,bulk,Addiction Paraprofessional Training
+ADDS M1171,bulk,Addiction Paraprofessional Training
+ADDS M1172,bulk,Addiction Paraprofessional Training
+ADDS M1180,bulk,Addiction Paraprofessional Training
+ADDS M1182,bulk,Addiction Paraprofessional Training
+ADDS M9028,bulk,Addiction Paraprofessional Training
+COSM M9001,bulk,Cosmetology
+COSM M1071,bulk,Cosmetology
+COSM M1074,bulk,Cosmetology
+COSM M1094,bulk,Cosmetology
+COSM M1096,bulk,Cosmetology
+COSM M1104,bulk,Cosmetology
+COSM M1058,bulk,Cosmetology
+COSM M1091,bulk,Cosmetology
+COSM M1100,bulk,Cosmetology
+MAKR M9007,bulk,Digital Fabrication Technician
+MAKR M9012,bulk,Digital Fabrication Technician
+MAKR M9004,bulk,Digital Fabrication Technician
+MAKR M9005,bulk,Digital Fabrication Technician
+MAKR M9006,bulk,Digital Fabrication Technician
+MAKR M9008,bulk,Digital Fabrication Technician
+MAKR M9009,bulk,Digital Fabrication Technician
+MAKR M9011,bulk,Digital Fabrication Technician
+MAKR M9013,bulk,Digital Fabrication Technician
+SONO M1003,bulk,Diagnostic Medical Technology
+SONO M1013,bulk,Diagnostic Medical Technology
+SONO M1017,bulk,Diagnostic Medical Technology
+SONO M1007,bulk,Diagnostic Medical Technology
+SONO M1018,bulk,Diagnostic Medical Technology
+SONO M1006,bulk,Diagnostic Medical Technology
+SONO M1019,bulk,Diagnostic Medical Technology
+SONO M1042,bulk,Diagnostic Medical Technology
+SONO M1043,bulk,Diagnostic Medical Technology
+THES M1359,bulk,Stagecraft
+THES M1309,bulk,Stagecraft
+THES M9002,bulk,Stagecraft
+THES M1016,bulk,Stagecraft
+THES M1017,bulk,Stagecraft
+THES M1018,bulk,Stagecraft
+THES M1020,bulk,Stagecraft
+THES M1021,bulk,Stagecraft
+THES M9001,bulk,Stagecraft
+BARB M1007,bulk,Barbering
+BARB M1008,bulk,Barbering
+BARB M1009,bulk,Barbering
+BARB M1011,bulk,Barbering
+BARB M1013,bulk,Barbering
+BARB M1023,bulk,Barbering
+BARB M1010,bulk,Barbering
+BARB M1012,bulk,Barbering
+ETHA M1008,bulk,Native American/American Indian Studies
+ETHA M1003,bulk,Native American/American Indian Studies
+ETHA M1004,bulk,Native American/American Indian Studies
+ETHA M1002,bulk,Native American/American Indian Studies
+ETHA M1006,bulk,Native American/American Indian Studies
+ETHA M1009,bulk,Native American/American Indian Studies
+ETHA M1010,bulk,Native American/American Indian Studies
+ETHA M1011,bulk,Native American/American Indian Studies
+ARTD M1007,bulk,Commercial Art
+ARTD M1008,bulk,Commercial Art
+ARTD M9004,bulk,Commercial Art
+ARTD M1003,bulk,Commercial Art
+ARTD M1004,bulk,Commercial Art
+ARTD M1005,bulk,Commercial Art
+ARTD M1006,bulk,Commercial Art
+ECON M1035,bulk,Economics
+ECON M1037,bulk,Economics
+ECON M1039,bulk,Economics
+ECON M1014,bulk,Economics
+ECON M1027,bulk,Economics
+ECON M1029,bulk,Economics
+GSMI M1011,bulk,Gunsmithing
+GSMI M1009,bulk,Gunsmithing
+GSMI M1013,bulk,Gunsmithing
+GSMI M1010,bulk,Gunsmithing
+GSMI M1014,bulk,Gunsmithing
+GSMI M1020,bulk,Gunsmithing
+GSMI M1007,bulk,Gunsmithing
+SOCS M1066,bulk,Social Science
+SOCS M1069,bulk,Social Science
+SOCS M1070,bulk,Social Science
+SOCS M1071,bulk,Social Science
+SOCS M1067,bulk,Social Science
+SOCS M1068,bulk,Social Science
+SOCS M9004,bulk,Social Science
+ESLN M9049,bulk,English as a Second Language (ESL): Noncredit
+ESLN M9051,bulk,English as a Second Language (ESL): Noncredit
+ESLN M9062,bulk,English as a Second Language (ESL): Noncredit
+ESLN M9054,bulk,English as a Second Language (ESL): Noncredit
+ESLN M9039,bulk,English as a Second Language (ESL): Noncredit
+ESLN M9045,bulk,English as a Second Language (ESL): Noncredit
+PHMT M1013,bulk,Pharmacy Technology
+PHMT M1105,bulk,Pharmacy Technology
+PHMT M1205,bulk,Pharmacy Technology
+PHMT M1012,bulk,Pharmacy Technology
+PHMT M9018,bulk,Pharmacy Technology
+PHMT M9019,bulk,Pharmacy Technology
+REAL M1052,bulk,Real Estate
+REAL M1001,bulk,Real Estate
+REAL M1002,bulk,Real Estate
+REAL M1003,bulk,Real Estate
+REAL M1004,bulk,Real Estate
+REAL M1023,bulk,Real Estate
+STMF M1024,bulk,Steamfitting
+STMF M1077,bulk,Steamfitting
+STMF M1022,bulk,Steamfitting
+STMF M1023,bulk,Steamfitting
+STMF M1025,bulk,Steamfitting
+STMF M1021,bulk,Steamfitting
+TRNS M9049,bulk,Transportation
+TRNS M1014,bulk,Transportation
+TRNS M9005,bulk,Transportation
+TRNS M9006,bulk,Transportation
+TRNS M9007,bulk,Transportation
+TRNS M9008,bulk,Transportation
+ESOL M1141,bulk,English as a Second Language
+ESOL M9168,bulk,English as a Second Language
+ESOL M9023,bulk,English as a Second Language
+ESOL M9256,bulk,English as a Second Language
+ESOL M9177,bulk,English as a Second Language
+LEGL M1035,bulk,Law
+LEGL M9001,bulk,Law
+LEGL M1018,bulk,Law
+LEGL M1028,bulk,Law
+LEGL M1037,bulk,Law
+MUSC M1360,bulk,Commercial Music
+MUSC M1035,bulk,Commercial Music
+MUSC M1037,bulk,Commercial Music
+MUSC M1268,bulk,Commercial Music
+MUSC M1330,bulk,Commercial Music
+PEDS M1007,bulk,Physical Education Disabled Students
+PEDS M1025,bulk,Physical Education Disabled Students
+PEDS M1029,bulk,Physical Education Disabled Students
+PEDS M1008,bulk,Physical Education Disabled Students
+PEDS M1053,bulk,Physical Education Disabled Students
+RECR M1030,bulk,Recreation Administration
+RECR M1033,bulk,Recreation Administration
+RECR M1010,bulk,Recreation Administration
+RECR M1013,bulk,Recreation Administration
+RECR M1169,bulk,Recreation Administration
+SLNG M1004,bulk,Sign Language/ English Interpreting
+SLNG M1005,bulk,Sign Language/ English Interpreting
+SLNG M1006,bulk,Sign Language/ English Interpreting
+SLNG M1007,bulk,Sign Language/ English Interpreting
+SLNG M1008,bulk,Sign Language/ English Interpreting
+THAR M1018,bulk,Upholstering
+THAR M9026,bulk,Upholstering
+THAR M9043,bulk,Upholstering
+THAR M9044,bulk,Upholstering
+THAR M9027,bulk,Upholstering
+TRVL M1002,bulk,Travel Services
+TRVL M1003,bulk,Travel Services
+TRVL M9115,bulk,Travel Services
+TRVL M1001,bulk,Travel Services
+TRVL M1004,bulk,Travel Services
+VETT M1012,bulk,Registered Veterinary Technician
+VETT M1013,bulk,Registered Veterinary Technician
+VETT M1236,bulk,Registered Veterinary Technician
+VETT M1011,bulk,Registered Veterinary Technician
+VETT M1235,bulk,Registered Veterinary Technician
+AGEQ M1007,bulk,Equine Science
+AGEQ M1009,bulk,Equine Science
+AGEQ M1005,bulk,Equine Science
+AGEQ M1010,bulk,Equine Science
+BSKL M9057,bulk,Interdisciplinary-Basic Skills: Noncredit
+BSKL M9049,bulk,Interdisciplinary-Basic Skills: Noncredit
+BSKL M9050,bulk,Interdisciplinary-Basic Skills: Noncredit
+BSKL M9051,bulk,Interdisciplinary-Basic Skills: Noncredit
+EDTC M1008,bulk,Instructional Design/Technology
+EDTC M1010,bulk,Instructional Design/Technology
+EDTC M1011,bulk,Instructional Design/Technology
+EDTC M1009,bulk,Instructional Design/Technology
+LABR M1005,bulk,Industrial Relations
+LABR M1006,bulk,Industrial Relations
+LABR M1007,bulk,Industrial Relations
+LABR M1008,bulk,Industrial Relations
+MBSK M9002,bulk,Mathematics-Basic Skills: Noncredit
+MBSK M9004,bulk,Mathematics-Basic Skills: Noncredit
+MBSK M9006,bulk,Mathematics-Basic Skills: Noncredit
+MBSK M9061,bulk,Mathematics-Basic Skills: Noncredit
+OCTA M1004,bulk,Occupational Therapy Assisting
+OCTA M1006,bulk,Occupational Therapy Assisting
+OCTA M1007,bulk,Occupational Therapy Assisting
+OCTA M1011,bulk,Occupational Therapy Assisting
+UASY M1091,bulk,Uncrewed Aircraft System (UAS) Technology
+UASY M1089,bulk,Uncrewed Aircraft System (UAS) Technology
+UASY M1021,bulk,Uncrewed Aircraft System (UAS) Technology
+UASY M1059,bulk,Uncrewed Aircraft System (UAS) Technology
+ADCT M1249,bulk,Adapted Computer Technology: Disabled Students Programs and Services
+ADCT M1547,bulk,Adapted Computer Technology: Disabled Students Programs and Services
+ADCT M9035,bulk,Adapted Computer Technology: Disabled Students Programs and Services
+ASTR M1051,bulk,Astronomy
+ASTR M1040,bulk,Astronomy
+ASTR M1042,bulk,Astronomy
+CBIT M1012,bulk,Building Codes and Regulations
+CBIT M1011,bulk,Building Codes and Regulations
+CBIT M1010,bulk,Building Codes and Regulations
+CSIS M1496,bulk,Artificial Intelligence
+CSIS M1494,bulk,Artificial Intelligence
+CSIS M1495,bulk,Artificial Intelligence
+CVTE M1034,bulk,Cardiovascular Technology
+CVTE M1175,bulk,Cardiovascular Technology
+CVTE M1211,bulk,Cardiovascular Technology
+LIBT M1004,bulk,Library Technology
+LIBT M1005,bulk,Library Technology
+LIBT M1003,bulk,Library Technology
+OSHA M1015,bulk,Industrial Safety
+OSHA M1012,bulk,Industrial Safety
+OSHA M1013,bulk,Industrial Safety
+RADT M1001,bulk,Radiological Technology
+RADT M1003,bulk,Radiological Technology
+RADT M1017,bulk,Radiological Technology
+VSCT M1165,bulk,Vision Care Technology
+VSCT M1196,bulk,Vision Care Technology
+VSCT M1208,bulk,Vision Care Technology
+WWKC M1003,bulk,Cabinet Making
+WWKC M1006,bulk,Cabinet Making
+WWKC M1005,bulk,Cabinet Making
+ELMC M1122,bulk,Electromicroscopy
+ELMC M1134,bulk,Electromicroscopy
+MILS M1514,bulk,Military Studies
+MILS M1001,bulk,Military Studies
+NURP M9004,bulk,Psychiatric Technician
+NURP M1004,bulk,Psychiatric Technician
+PHYS M1037,bulk,Physics/Astronomy
+PHYS M1057,bulk,Physics/Astronomy
+PRNT M1124,bulk,Printing Technology
+PRNT M1142,bulk,Printing Technology
+SMTL M1056,bulk,Sheet Metal
+SMTL M1076,bulk,Sheet Metal
+BREW M1027,bulk,"Brewing,Fermentation and Distillery Sciences"
+CNMA M1002,bulk,Masonry
+COAC M1060,bulk,Coaching
+CSRV M1108,bulk,Computer Service Technology
+FINA M1469,bulk,Banking and Finance
+HOSP M1510,bulk,Hotel and Motel Services
+IMNT M1013,bulk,Industrial Maintenance
+JEWL M1652,bulk,Jewelry
+MDTC M1140,bulk,Marine Diving Technology
+MIRE M1123,bulk,Musical Instrument Repair
+MREN M9071,bulk,Marine Engine Technology
+RBTC M1239,bulk,Registered Behavior Technician
+ROBO M1004,bulk,Robotics
+SCLT M1299,bulk,Supply Chain Technology
+SURG M1103,bulk,Surgical Technology
+WMST M1003,bulk,Women’s Studies

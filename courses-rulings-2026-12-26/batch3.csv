@@ -1,0 +1,271 @@
+course_id,kind,discipline
+ELET M1069,bulk,Electronics
+ELET M1066,bulk,Electronics
+ELET M1017,bulk,Electronics
+ELET M1027,bulk,Electronics
+ELET M1028,bulk,Electronics
+ELET M1087,bulk,Electronics
+ELET M1122,bulk,Electronics
+ELET M1008,bulk,Electronics
+ELET M1055,bulk,Electronics
+ELET M1030,bulk,Electronics
+ELET M1054,bulk,Electronics
+ELET M1006,bulk,Electronics
+ELET M1013,bulk,Electronics
+ELET M1029,bulk,Electronics
+ELET M1033,bulk,Electronics
+ELET M1056,bulk,Electronics
+ELET M1062,bulk,Electronics
+ELET M9005,bulk,Electronics
+ELET M1077,bulk,Electronics
+ELET M1078,bulk,Electronics
+ELET M1079,bulk,Electronics
+ELET M1080,bulk,Electronics
+ELET M1083,bulk,Electronics
+ELET M1088,bulk,Electronics
+ELET M1093,bulk,Electronics
+ELET M1100,bulk,Electronics
+ELET M9027,bulk,Electronics
+ELET M1042,bulk,Electronics
+ELET M1050,bulk,Electronics
+ELET M9014,bulk,Electronics
+ELET M1085,bulk,Electronics
+ELET M1117,bulk,Electronics
+ELET M1094,bulk,Electronics
+ELET M1192,bulk,Electronics
+ENGR M1015,bulk,Engineering
+ENGR M1057,bulk,Engineering
+ENGR M1068,bulk,Engineering
+ENGR M1019,bulk,Engineering
+ENGR M1064,bulk,Engineering
+ENGR M1082,bulk,Engineering
+ENGR M1084,bulk,Engineering
+ENGR M1085,bulk,Engineering
+ENGR M1086,bulk,Engineering
+ENGR M1089,bulk,Engineering
+ENGR M1091,bulk,Engineering
+ENGR M1013,bulk,Engineering
+ENGR M1027,bulk,Engineering
+ENGR M1079,bulk,Engineering
+ENGR M1008,bulk,Engineering
+ENGR M1051,bulk,Engineering
+ENGR M1011,bulk,Engineering
+ENGR M1016,bulk,Engineering
+ENGR M1021,bulk,Engineering
+ENGR M1022,bulk,Engineering
+ENGR M1032,bulk,Engineering
+ENGR M1033,bulk,Engineering
+ENGR M1036,bulk,Engineering
+ENGR M1037,bulk,Engineering
+ENGR M1047,bulk,Engineering
+ENGR M1054,bulk,Engineering
+ENGR M1014,bulk,Engineering
+ENGR M1026,bulk,Engineering
+ENGR M1074,bulk,Engineering
+ENGR M1034,bulk,Engineering
+ENGR M1061,bulk,Engineering
+FIRE M1090,bulk,Fire Technology
+FIRE M1327,bulk,Fire Technology
+FIRE M1289,bulk,Fire Technology
+FIRE M1313,bulk,Fire Technology
+FIRE M1139,bulk,Fire Technology
+FIRE M1153,bulk,Fire Technology
+FIRE M1203,bulk,Fire Technology
+FIRE M1205,bulk,Fire Technology
+FIRE M1288,bulk,Fire Technology
+FIRE M1331,bulk,Fire Technology
+FIRE M1372,bulk,Fire Technology
+FIRE M1376,bulk,Fire Technology
+FIRE M1063,bulk,Fire Technology
+FIRE M1261,bulk,Fire Technology
+FIRE M1424,bulk,Fire Technology
+FIRE M1019,bulk,Fire Technology
+FIRE M1105,bulk,Fire Technology
+FIRE M1305,bulk,Fire Technology
+FIRE M1377,bulk,Fire Technology
+FIRE M1302,bulk,Fire Technology
+FIRE M1317,bulk,Fire Technology
+FIRE M1279,bulk,Fire Technology
+FIRE M1262,bulk,Fire Technology
+FIRE M1062,bulk,Fire Technology
+FIRE M1115,bulk,Fire Technology
+FIRE M1132,bulk,Fire Technology
+FIRE M1244,bulk,Fire Technology
+FIRE M1282,bulk,Fire Technology
+FIRE M1283,bulk,Fire Technology
+FIRE M1318,bulk,Fire Technology
+FIRE M1066,bulk,Fire Technology
+FIRE M1151,bulk,Fire Technology
+THTR M1269,bulk,Drama/Theater Arts
+THTR M1280,bulk,Drama/Theater Arts
+THTR M1310,bulk,Drama/Theater Arts
+THTR M1353,bulk,Drama/Theater Arts
+THTR M1357,bulk,Drama/Theater Arts
+THTR M1287,bulk,Drama/Theater Arts
+THTR M9015,bulk,Drama/Theater Arts
+THTR M1146,bulk,Drama/Theater Arts
+THTR M1341,bulk,Drama/Theater Arts
+THTR M1349,bulk,Drama/Theater Arts
+THTR M1242,bulk,Drama/Theater Arts
+THTR M1378,bulk,Drama/Theater Arts
+THTR M1091,bulk,Drama/Theater Arts
+THTR M1323,bulk,Drama/Theater Arts
+THTR M1333,bulk,Drama/Theater Arts
+THTR M1347,bulk,Drama/Theater Arts
+THTR M1355,bulk,Drama/Theater Arts
+THTR M1095,bulk,Drama/Theater Arts
+THTR M1195,bulk,Drama/Theater Arts
+THTR M1265,bulk,Drama/Theater Arts
+THTR M1061,bulk,Drama/Theater Arts
+THTR M1161,bulk,Drama/Theater Arts
+THTR M1185,bulk,Drama/Theater Arts
+THTR M1212,bulk,Drama/Theater Arts
+THTR M1283,bulk,Drama/Theater Arts
+THTR M1068,bulk,Drama/Theater Arts
+THTR M1093,bulk,Drama/Theater Arts
+THTR M9014,bulk,Drama/Theater Arts
+THTR M9037,bulk,Drama/Theater Arts
+ENGT M1036,bulk,Engineering Technology
+ENGT M1010,bulk,Engineering Technology
+ENGT M1001,bulk,Engineering Technology
+ENGT M1113,bulk,Engineering Technology
+ENGT M1034,bulk,Engineering Technology
+ENGT M1035,bulk,Engineering Technology
+ENGT M1031,bulk,Engineering Technology
+ENGT M1028,bulk,Engineering Technology
+ENGT M1011,bulk,Engineering Technology
+ENGT M1015,bulk,Engineering Technology
+ENGT M1038,bulk,Engineering Technology
+ENGT M1012,bulk,Engineering Technology
+ENGT M1008,bulk,Engineering Technology
+ENGT M1016,bulk,Engineering Technology
+ENGT M1017,bulk,Engineering Technology
+ENGT M1020,bulk,Engineering Technology
+ENGT M1021,bulk,Engineering Technology
+ENGT M1022,bulk,Engineering Technology
+ENGT M1023,bulk,Engineering Technology
+ENGT M1025,bulk,Engineering Technology
+ENGT M1026,bulk,Engineering Technology
+ENGT M1027,bulk,Engineering Technology
+ENGT M1018,bulk,Engineering Technology
+ENGT M1024,bulk,Engineering Technology
+ENGT M1032,bulk,Engineering Technology
+ENGT M1006,bulk,Engineering Technology
+OLAD M9044,bulk,Older Adults: Noncredit
+OLAD M9062,bulk,Older Adults: Noncredit
+OLAD M9049,bulk,Older Adults: Noncredit
+OLAD M9042,bulk,Older Adults: Noncredit
+OLAD M9038,bulk,Older Adults: Noncredit
+OLAD M9039,bulk,Older Adults: Noncredit
+OLAD M9040,bulk,Older Adults: Noncredit
+OLAD M9043,bulk,Older Adults: Noncredit
+OLAD M9046,bulk,Older Adults: Noncredit
+OLAD M9051,bulk,Older Adults: Noncredit
+OLAD M9053,bulk,Older Adults: Noncredit
+OLAD M9054,bulk,Older Adults: Noncredit
+OLAD M9055,bulk,Older Adults: Noncredit
+OLAD M9057,bulk,Older Adults: Noncredit
+OLAD M9059,bulk,Older Adults: Noncredit
+OLAD M9041,bulk,Older Adults: Noncredit
+OLAD M9045,bulk,Older Adults: Noncredit
+OLAD M9047,bulk,Older Adults: Noncredit
+OLAD M9048,bulk,Older Adults: Noncredit
+OLAD M9050,bulk,Older Adults: Noncredit
+OLAD M9052,bulk,Older Adults: Noncredit
+OLAD M9056,bulk,Older Adults: Noncredit
+OLAD M9058,bulk,Older Adults: Noncredit
+OLAD M9060,bulk,Older Adults: Noncredit
+OLAD M9061,bulk,Older Adults: Noncredit
+WELD M1186,bulk,Welding
+WELD M9045,bulk,Welding
+WELD M1165,bulk,Welding
+WELD M1167,bulk,Welding
+WELD M1168,bulk,Welding
+WELD M1017,bulk,Welding
+WELD M1083,bulk,Welding
+WELD M1184,bulk,Welding
+WELD M1024,bulk,Welding
+WELD M9007,bulk,Welding
+WELD M9046,bulk,Welding
+WELD M9049,bulk,Welding
+WELD M1131,bulk,Welding
+WELD M1155,bulk,Welding
+WELD M1179,bulk,Welding
+WELD M1091,bulk,Welding
+WELD M1181,bulk,Welding
+WELD M1187,bulk,Welding
+WELD M1189,bulk,Welding
+WELD M1118,bulk,Welding
+WELD M1185,bulk,Welding
+WELD M1112,bulk,Welding
+WELD M9012,bulk,Welding
+WELD M1182,bulk,Welding
+WELD M1188,bulk,Welding
+EMST M9007,bulk,Emergency Medical Technologies
+EMST M1050,bulk,Emergency Medical Technologies
+EMST M1052,bulk,Emergency Medical Technologies
+EMST M1084,bulk,Emergency Medical Technologies
+EMST M1088,bulk,Emergency Medical Technologies
+EMST M1089,bulk,Emergency Medical Technologies
+EMST M1090,bulk,Emergency Medical Technologies
+EMST M1091,bulk,Emergency Medical Technologies
+EMST M1092,bulk,Emergency Medical Technologies
+EMST M1098,bulk,Emergency Medical Technologies
+EMST M9009,bulk,Emergency Medical Technologies
+EMST M1057,bulk,Emergency Medical Technologies
+EMST M1031,bulk,Emergency Medical Technologies
+EMST M9004,bulk,Emergency Medical Technologies
+EMST M1083,bulk,Emergency Medical Technologies
+EMST M1085,bulk,Emergency Medical Technologies
+EMST M1100,bulk,Emergency Medical Technologies
+EMST M9010,bulk,Emergency Medical Technologies
+EMST M1061,bulk,Emergency Medical Technologies
+EMST M9006,bulk,Emergency Medical Technologies
+EMST M9011,bulk,Emergency Medical Technologies
+EMST M9013,bulk,Emergency Medical Technologies
+EMST M1043,bulk,Emergency Medical Technologies
+PHOT M1257,bulk,Photography
+PHOT M1097,bulk,Photography
+PHOT M1011,bulk,Photography
+PHOT M1064,bulk,Photography
+PHOT M1005,bulk,Photography
+PHOT M1019,bulk,Photography
+PHOT M1046,bulk,Photography
+PHOT M1052,bulk,Photography
+PHOT M1109,bulk,Photography
+PHOT M1120,bulk,Photography
+PHOT M1132,bulk,Photography
+PHOT M1010,bulk,Photography
+PHOT M1048,bulk,Photography
+PHOT M1036,bulk,Photography
+PHOT M1065,bulk,Photography
+PHOT M1095,bulk,Photography
+PHOT M1108,bulk,Photography
+PHOT M9019,bulk,Photography
+PHOT M1053,bulk,Photography
+PHOT M1059,bulk,Photography
+PHOT M1068,bulk,Photography
+PHOT M1029,bulk,Photography
+PHOT M1111,bulk,Photography
+AGPS M1015,bulk,Agricultural Production
+AGPR M1016,bulk,Agricultural Production
+AGPS M1001,bulk,Agricultural Production
+AGPS M1004,bulk,Agricultural Production
+AGPS M1006,bulk,Agricultural Production
+AGPS M1009,bulk,Agricultural Production
+AGPS M1010,bulk,Agricultural Production
+AGPS M1012,bulk,Agricultural Production
+AGPS M1014,bulk,Agricultural Production
+AGPS M1021,bulk,Agricultural Production
+AGEH M1001,bulk,Agricultural Production
+AGPR M1005,bulk,Agricultural Production
+AGPR M1007,bulk,Agricultural Production
+AGPR M1013,bulk,Agricultural Production
+AGPR M1019,bulk,Agricultural Production
+AGPR M1113,bulk,Agricultural Production
+AGPR M1017,bulk,Agricultural Production
+AGPR M1018,bulk,Agricultural Production
+AGPR M1106,bulk,Agricultural Production
+AGPR M1119,bulk,Agricultural Production
+AGPS M1011,bulk,Agricultural Production
+AGPS M1020,bulk,Agricultural Production
