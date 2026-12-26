@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (18:58Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (18:59Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **18:59Z: the student-record plan is in the closing message to Sam** (six steps; copy in `cc1/private_findings.txt`). It waits for his yes; the delete itself comes back to him separately. #5419 (merged, his yes of Dec 25) still needs its one line in `.apply`: the next database change after #5541.
 - **18:58Z: student-record plan started** (task 54): source is `docs/reference/lanes/disposition-grain-student-detail.md` lines 28 to 76 and #5419 (step 4a). Write it for Sam in plain words with live figures; nothing is deleted before his approval. #5540 and #5541 still wait on `test`.
 - **SAM, 18:57Z (about 11 AM PT), typed on the second seal picture, verbatim:** *"left corner looks even better!"* → the seal goes in the UPPER LEFT corner, lower and further in (the bottom row of `20261226_Collections_ghosted_seal_2.png`: `mock2.js` `left_down`, `-R * 0.58, -R * 0.62`, D = 2.5 band heights, ink 0.075 and 0.034). He has NOT said yet whether it is cleared with the Chancellor's Office: build it on its own branch, live only on his word. File his seal words in `sam_rulings.md` and `cpl_memory` with that change.
 - Closing message sent with the private list. NEXT on waking: `test` on `eacabcaa` (#5540) and `33bdd200` (#5541) → ready + Ready line; then the seal branch; the second permissions fix after #5541 merges; the student-record plan; the fold and subject writes (show him the rows, then his word).
