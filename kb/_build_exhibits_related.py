@@ -47,6 +47,7 @@ import credential_aliases  # noqa: E402
 import test_mix  # noqa: E402
 import exhibit_paths  # noqa: E402
 import ruled_renames  # noqa: E402
+import who_gives_credit  # noqa: E402
 
 SCHEMA = 1
 OUT = "kb/exhibits_related.json"
@@ -79,6 +80,7 @@ def build(root="."):
     saved = (load_json(root, "kb/unclassified_assignments.json", {}) or {}).get("assignments") or {}
     review = load_json(root, "kb/exhibits_review.json", {}) or {}
     adoption = (load_json(root, "kb/exhibits_adoption.json", {}) or {}).get("credentials") or {}
+    giving = who_gives_credit.counts(root) if adoption else {}
     sweep = load_json(root, "kb/exhibits_sweep.json", {}) or {}
     overlay = (load_json(root, "kb/credential_review_overlay.json", {}) or {}).get("overrides") or {}
     aka = credential_aliases.load(root)
@@ -98,7 +100,7 @@ def build(root="."):
         return (((cr.get(t) or [{}])[0] or {}).get("issuing_agency") or "").strip()
 
     def adopted(t):
-        return len((adoption.get(t) or {}).get("a") or {})
+        return giving.get(t, 0)
 
     def paths(t):
         # Each local exhibit's CPL path, read from its MAP id (kb/exhibit_paths.py; Sam's rulings on

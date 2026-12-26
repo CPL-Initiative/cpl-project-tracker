@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import importlib
 
 sync = importlib.import_module("_sync_credential_catalog")
+who_gives_credit = importlib.import_module("who_gives_credit")
 
 REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
@@ -40,30 +41,28 @@ def rec(**kw):
 
 
 class AdopterPotential(unittest.TestCase):
-    def test_adopters_come_from_nested_articulations(self):
-        r = rec(articulations=[
-            {"local": [{"colleges": ["Alpha College", "Beta College"]},
-                       {"colleges": ["Beta College"]}]},
-            {"local": [{"colleges": ["Gamma College"]}]},
-        ])
-        self.assertEqual(sync.adopters_of(r),
-                         ["Alpha College", "Beta College", "Gamma College"])
+    def test_adopters_are_maps_record_never_the_references_lines(self):
+        r = rec(articulations=[{"local": [{"colleges": ["Stale College"]}]}])
+        self.assertEqual(sync.to_row(r, None, None, ["Beta College", "Alpha College"])["adopter_colleges"],
+                         ["Alpha College", "Beta College"])
+        self.assertEqual(sync.to_row(r, None)["adopter_colleges"], [],
+                         "a college MAP does not name reached the table from the reference's lines")
 
-    def test_adopters_and_potential_stay_separate(self):
-        r = rec(articulations=[{"local": [{"colleges": ["Alpha College"]}]}],
-                potential_colleges=["Zeta College", "Omega College"])
-        row = sync.to_row(r, None)
-        self.assertEqual(row["adopter_colleges"], ["Alpha College"])
-        self.assertEqual(row["potential_colleges"], ["Zeta College", "Omega College"])
-        # The failure that matters: a potential college must never appear as an
-        # adopter. Asserted as a set relation so it holds for any input.
-        self.assertEqual(
-            set(row["adopter_colleges"]) & set(row["potential_colleges"]), set(),
-            "a potential college leaked into adopters — this fabricates a route")
+    def test_a_college_that_gives_credit_leaves_the_potential_list(self):
+        # The failure that matters: one college in both lists. Asserted as a set relation so it holds for any input.
+        row = sync.to_row(rec(potential_colleges=["Zeta College", "Alpha College"]), None, None, ["Alpha College"])
+        self.assertEqual(row["potential_colleges"], ["Zeta College"])
+        self.assertEqual(set(row["adopter_colleges"]) & set(row["potential_colleges"]), set())
 
-    def test_no_articulations_means_no_adopters_not_an_error(self):
-        row = sync.to_row(rec(articulations=[]), None)
-        self.assertEqual(row["adopter_colleges"], [])
+    def test_a_record_that_names_too_few_titles_stops_the_sync(self):
+        # A broken nightly file must never blank every credential's colleges.
+        kept = who_gives_credit.colleges
+        who_gives_credit.colleges = lambda root: {}
+        try:
+            with self.assertRaises(SystemExit):
+                sync.build_rows({"unified_titles": [rec(n_articulation_lines=2)]}, retired={})
+        finally:
+            who_gives_credit.colleges = kept
 
 
 class SuppressionInheritance(unittest.TestCase):
@@ -236,6 +235,13 @@ class AgainstTheRealArtifact(unittest.TestCase):
         self.assertTrue(
             any("post" not in v.lower() for v in post["raw_variants"]),
             "expected at least one POST variant with no 'POST' substring")
+
+    def test_every_row_names_the_colleges_map_names(self):
+        giving = who_gives_credit.colleges(sync.REPO)
+        off = [r["unified_title"] for r in self.rows if r["adopter_colleges"] != giving.get(r["unified_title"], [])]
+        self.assertEqual(off[:5], [], f"{len(off)} credential(s) whose colleges are not MAP's")
+        cad = next(r for r in self.rows if r["unified_title"] == "2D CAD 1")
+        self.assertIn("Fresno City College", cad["adopter_colleges"], "the credential that showed the fault")
 
     def test_no_adopter_potential_overlap_anywhere(self):
         bad = [r["unified_title"] for r in self.rows
