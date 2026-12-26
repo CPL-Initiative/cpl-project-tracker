@@ -2203,7 +2203,7 @@
    * denominator is the auditor's cards. The three questions fit a course: what it is called, where it sits, and whether
    * its courses agree. Each row is the cards free of one auditor tag (a card carries a tag once). A count the reads
    * could not supply says "Could not be read", never a zero. */
-  var COMMONS_URL = "kb/status/commons.json", COMMONS_KEY = "course", DECIDER = "a ruling";   /* never a person's name, the same words for every viewer */
+  var COMMONS_URL = "kb/status/commons.json", COMMONS_KEY = "course";
   var pg = { loading: false, done: false, row: null, at: null, Q: null, error: null, pageFailed: false };
   function readStatus(url) {
     return fetch(url, { cache: "no-store" }).then(function (r) {
