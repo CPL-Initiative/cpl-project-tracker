@@ -91,6 +91,10 @@ const tailOf = (q) => q.href.replace("#commons/lists/", "");
   const plain = m.$$("#commons-root .ccol-kn-p");
   check("(P) ⭐ the figure no list holds is plain, and every other number links somewhere", plain.length === 1 && num(plain[0]) > 0 && m.$$("#commons-root .ccol-kn-n").every((a) => /^#commons\//.test(a.getAttribute("href"))), plain.map((p) => p.textContent));
 
+  /* COBIx on #5510: the rule that puts a figure beside its label asked for a link, so the plain one stood on a line of its own. */
+  const lays = require("fs").readFileSync("commons_canonical_lists.js", "utf8").match(/\.ccol-kn:has\([^)]*\)[^{]*\{[^}]*\}/g) || [];
+  check("(P) ⭐ the plain figure takes the same columns as the linked ones", lays.length >= 2 && lays.every((r) => /\.ccol-kn-p/.test(r.split("{")[0]) && /\.ccol-kn-n/.test(r.split("{")[0])), lays);
+
   let bad = 0;
   results.forEach((q) => { console.log((q[1] ? "PASS " : "FAIL ") + q[0] + (q[1] || q[2] == null ? "" : "  [" + JSON.stringify(q[2]).slice(0, 600) + "]")); if (!q[1]) bad++; });
   console.log(results.length - bad + "/" + results.length + " passed");

@@ -23,7 +23,7 @@
     "card_actions.test.js": 15,
     "card_raci.test.js": 23,
     "card_updates.test.js": 23,
-    "cc_numbers_open_what_they_count.test.js": 14,
+    "cc_numbers_open_what_they_count.test.js": 15,
     "cc_one_view.test.js": 46,
     "ccr_retired_redirect.test.js": 9,
     "ccr_skyview_ask.test.js": 42,

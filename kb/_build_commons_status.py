@@ -837,7 +837,7 @@ def building_credentials(root):
             "facts": {"credentials": n, "issuers": issuers, "in_map": st.get("in_map"), "articulated": st.get("articulated"),
                       **issuer_skills(root, d), "tech_giant": st.get("tech_giant_credentials"),
                       "with_ctid": st.get("with_ctid"), **measures},
-            "machine": {"what": "the credential watch's catalog", "at": at, "every_hours": None}, "sources": [rel]}
+            "machine": {"what": "the credential watch's catalog", "at": at, "every_hours": None}, "sources": [rel, "library/adopt/credential_skills.json"]}
 
 
 CREDENTIAL_LIST = "credential_reference_data.js"
@@ -969,7 +969,7 @@ def building_skills(root):
             "pair": [{"n": listed, "of": None, "words": "credentials list their issuer's skills so far", "open": None}],
             "tests": ["issuer-published"],
             "facts": {"with_issuer_skills": listed},
-            "machine": {"what": "the credential watch's catalog", "at": at, "every_hours": None}, "sources": [rel]}
+            "machine": {"what": "the credential watch's catalog", "at": at, "every_hours": None}, "sources": [rel, "library/adopt/credential_skills.json"]}
 
 
 def fmt_int(n):
