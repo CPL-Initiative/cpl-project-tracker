@@ -199,7 +199,7 @@
     // cpl_session.js keeper) that renewed since leaves this copy holding a
     // CONSUMED token. Re-spending one is not a no-op: Supabase treats reuse as
     // a stolen-token signal, and the catch below then drops the session, so the
-    // curator is silently signed out mid-edit. credential_reference.js already
+    // curator is silently signed out mid-edit. cpl_session.js already
     // carries this exact line for this exact reason.
     var s = getSession() || state.sess;
     if (!s) return Promise.resolve(null);

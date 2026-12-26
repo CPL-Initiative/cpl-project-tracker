@@ -306,14 +306,14 @@ const fresh = function (r) { return r.reviewed_at && Math.abs(Date.now() - Date.
     ut: { "Welding Cert D1.1 (AWS)": { unified_title: "AWS Certified Welder", confidence_title: 0.95 }, "Weld cert misc": { unified_title: "AWS Certified Welder", confidence_title: 0.41 },
       "AWS CW": { unified_title: "AWS Certified Welder", confidence_title: 0.3, reviewed_at: "2026-10-01" }, "WELD 101 Intro": { unified_title: "Introductory Welding", confidence_title: 0.9, quality_flag: "suspect_course_as_exhibit" }, "WELD 102\tShop  Basics ": { unified_title: "Introductory Welding", confidence_title: 0.9 } },
     related: { issuers: ["American Welding Society"], paths: { ic: { words: "industry certification" }, cx: { words: "credit by exam" } },
-      titles: [["AWS Certified Welder", 0, 3, 5, 0, ["Certified Welder (AWS)"], [["ic", 4], ["cx", 1]]], ["Introductory Welding", -1, 1, 0]] },
+      titles: [["AWS Certified Welder", 0, 3, 5, 0, ["Certified Welder (AWS)"], [["ic", 4], ["cx", 1], ["zz", 2]]], ["Introductory Welding", -1, 1, 0]] },
     filters: { exhibits: { nocredit: ["Introductory Welding"], noagency: ["Introductory Welding"], statewide: ["AWS Certified Welder"] } } };
   const shownBy = async function (tail) { const q = mount(FACTS); await open(q, tail); return Array.from(q.d.querySelectorAll(".ccol-table tbody tr")).map(function (tr) { return tr.textContent; }).join("|"); };
   const fm = mount(FACTS); await open(fm, "/titles"); await open(fm, "");
   const rowOf = function (q, words) { return Array.from(q.d.querySelectorAll(".ccol-table tbody tr")).find(function (tr) { return tr.textContent.indexOf(words) >= 0; }); };
   rowOf(fm, "AWS Certified Welder").querySelector("button, a, td").click(); await settle();
   const said = side(fm).textContent;
-  check("(14) ⭐ a title's details name its issuer, its colleges, its paths and its earlier names", /American Welding Society/.test(said) && /articulate it\s*5/.test(said) && /4 by industry certification, 1 by credit by exam/.test(said) && /Certified Welder \(AWS\)/.test(said), said.slice(0, 700));
+  check("(14) ⭐ a title's details name its issuer, its colleges, its paths (a path with no words reads as its code) and its earlier names", /American Welding Society/.test(said) && /articulate it\s*5/.test(said) && /4 by industry certification, 1 by credit by exam, 2 by zz/.test(said) && /Certified Welder \(AWS\)/.test(said), said.slice(0, 700));
   check("(14) ⭐ …and the MAP titles under it, the least sure first, a curated one said so", /Weld cert misc\s*\(COBI is 41 sure\)[^]*Welding Cert D1\.1 \(AWS\)\s*\(COBI is 95 sure\)[^]*AWS CW\s*\(curated\)/.test(said), said.slice(0, 900));
   check("(14) ⭐ what a title holds comes before what it lacks", said.indexOf("American Welding Society") > 0 && said.indexOf("American Welding Society") < said.indexOf("No synthesized description"), said.slice(0, 500));
   rowOf(fm, "Introductory Welding").querySelector("button, a, td").click(); await settle();

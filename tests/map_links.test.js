@@ -1,6 +1,6 @@
 // map_links.js — the MAP link beside a credential a college could adopt, on the surfaces that
 // name a credential by its common title and hold no exhibit ID (Sam, Open Asks Sheet 134 card 2,
-// 2026-10-27, "build": CPL Pathways, My College, CER). Guards:
+// 2026-10-27, "build": CPL Pathways, My College). Guards:
 //   1. a title's line carries one chip per college that built a verified exhibit, each opening
 //      MAP searched for that exhibit's own ID, named for its builder (card 1, "builder")
 //   2. at most six chips, then "and N more colleges"
@@ -100,8 +100,6 @@ setTimeout(() => {
   check("My College: an exhibit the college has not adopted asks for its line; an adopted one does not",
     /if \(!x\.adopted\) h \+= mapLinks\(x\.cer\);/.test(cb));
   check("My College: each top candidate by CPL type asks for its line", /\+ mapLinks\(c\.title\) \+ "<\/span>"/.test(cb));
-  const cr = fs.readFileSync("credential_reference.js", "utf8");
-  check("CER: potential adopters bring the line", /if \(orange\.length && M && r\.ut\) wrap\.appendChild\(M\.node\(r\.ut\)\);/.test(cr));
   const d = fs.readFileSync("CPL_Dashboard.html", "utf8"), ix = fs.readFileSync("index.html", "utf8");
   check("both COBI pages load map_links.js", d.indexOf('<script src="map_links.js"></script>') > 0 && ix.indexOf('<script src="map_links.js"></script>') > 0);
 

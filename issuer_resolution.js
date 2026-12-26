@@ -4,7 +4,7 @@
    fold never updates or deletes an issuer row a person wrote; it writes one kb_curation row per folded target, field
    issuer_resolution, whose value names the rule, the winner, the issuers the fold dropped, the additional issuers it
    kept, and decided_at (when the fold read the rows it decided on). Every browser reader of a title's issuer rows
-   (exhibits.js, credential_reference.js, map_export.js) resolves them here:
+   (exhibits.js, map_export.js) resolves them here:
 
      an issuer row saved after decided_at wins, because it is a newer decision;
      otherwise the fold's winner stands, the dropped issuers are struck and the kept additional issuers stay,
@@ -13,7 +13,7 @@
    A row stored with an empty value and a stamp is a person's clear and counts as a newer decision; the editors write
    one (never a DELETE) on a title the fold decided. "Saved after" reads the row's stamp alone: the anon key cannot read reviewer_email, and the fold writes no issuer
    row. tests/issuer_resolution_parity.test.js feeds the same cases to this file and to the Python resolver and fails
-   on any difference, so the two cannot drift. Loaded by both HTMLs before credential_reference.js. */
+   on any difference, so the two cannot drift. Loaded by both HTMLs. */
 (function (root) {
   "use strict";
   var FIELD = "issuer_resolution";

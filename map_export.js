@@ -25,11 +25,11 @@
 (function () {
   "use strict";
 
-  // ── Config (anon key is public + RLS-gated; mirrors credential_reference.js) ──
+  // ── Config (anon key is public + RLS-gated) ──
   var SUPABASE_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co";
   var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
   var REST = SUPABASE_URL + "/rest/v1";
-  // The CER's curation namespace in kb_curation (credential_reference.js).
+  // The exhibit titles' curation namespace in kb_curation.
   var KEY_PREFIX = "_CREDENTIAL_REVIEW::";
   var SAMPLE_PATH = "kb/reference/map_full_exhibit_sample.json";
 

@@ -274,12 +274,6 @@ SEEDS = [
         "datasets": [("external:cpl-proxy.slee-548.workers.dev", "read")],
         "why": "the update polish goes through cpl_writer.js draft() over window.CPL_REPORT_PROXY_URL",
     },
-    {   # credential_reference.js (S462): the two Suggest lookups go through cpl_writer.js's draft().
-        "file": "credential_reference.js",
-        "anchor": r'W\.draft\(prompt, \{ system: system, maxTokens: 100 \}\)',
-        "datasets": [("external:cpl-proxy.slee-548.workers.dev", "read")],
-        "why": "the Suggest lookups go through cpl_writer.js draft() over window.CPL_REPORT_PROXY_URL",
-    },
     {   # quickstart.js (S462): the Where To? router goes through cpl_writer.js's draft() with its Haiku override.
         "file": "quickstart.js",
         "anchor": r'W\.draft\(userPrompt, \{ system: routingSystem\(\)',

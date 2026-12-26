@@ -249,7 +249,7 @@ const readStore = (w) => {
   // these modules then DROP the session. The curator is silently signed out
   // mid-edit: strictly worse than the expired-token bug this keeper fixes.
   //
-  // credential_reference.js has carried the fix since the CCR/RACI rotation
+  // The retired exhibit reference tab carried the fix first, since the CCR/RACI rotation
   // collision ("instead of re-spending a consumed refresh token"). Adding a
   // keeper that renews on a timer makes every OTHER refresher a collision
   // candidate, so the rule has to hold repo-wide — and be enforced, because a
@@ -282,7 +282,7 @@ const readStore = (w) => {
         if (!/\b(getSession|read)\s*\(/.test(head)) offenders.push(`${f}:${i + 1}`);
       }
     }
-    check("the scan actually found the refreshers (else it proves nothing)", scanned >= 6);
+    check("the scan actually found the refreshers (else it proves nothing)", scanned >= 5);
     if (offenders.length) console.log("    cached-session refreshers: " + offenders.join(", "));
     check("no ensureFresh() refreshes from a cached session — all re-read storage",
       offenders.length === 0);

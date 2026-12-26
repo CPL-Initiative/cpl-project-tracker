@@ -1259,7 +1259,7 @@ def run(classify_n=0, dry_run=False, key=None, call=post, now=None, catalog=True
     stage = {
         "_about": ("Pre-fills for the CER's unclassified titles, written each night by "
                    "kb/_cer_procedures.py from the procedures in kb/cer_procedures.json and the "
-                   "classifier. credential_reference.js pre-fills each row. A pre-fill no reason "
+                   "classifier. No page reads it since the reference tab retired. A pre-fill no reason "
                    "holds is also saved to kb_curation under its procedure's cohort (Open Asks Sheet "
                    "94 card 2, 2026-10-18); a held one waits for the curator's Save. Rows with a saved "
                    "assignment are never here."),

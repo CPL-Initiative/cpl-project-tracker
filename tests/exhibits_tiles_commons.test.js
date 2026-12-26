@@ -65,10 +65,10 @@ function exhibitRow(over) {
     issues: [
       { n: 351, words: "titles held for a person", owner: "a curator (the classifier is unsure 274, a merge would join two issuers 42)", open: "#exhibits/held", error: null },
       { n: 18, words: "saved assignments the fold holds", owner: "a curator (a human-reviewed classification stands)", open: "#exhibits/conflict", error: null },
-      { n: 621, words: "titles in the reference that have left MAP", owner: "a curator (retire or keep)", open: "#credential-reference/all", error: null }
+      { n: 621, words: "titles in the reference that have left MAP", owner: "a curator (retire or keep)", open: "#commons/lists/exhibits", error: null }
     ],
     procedures: [
-      { n: 16, words: "in force: 8 rules applied by code, 8 read by the classifier", open: "#credential-reference/procs", error: null },
+      { n: 16, words: "in force: 8 rules applied by code, 8 read by the classifier", open: "#exhibits/rules", error: null },
       { words: "A procedure's saves undo together" }
     ],
     machine: { what: "the saving run and the fold", at: ago(3), every_hours: 24 }
@@ -189,13 +189,13 @@ function fmt(n) { return Number(n).toLocaleString("en-US"); }
   check("the procedures count opens the Rules view, which lists every procedure", t.M._state.view === "rules");
   t = await boot();
   const left = tiles(t.d, "Known issue")[2].querySelector("a.exh-tcount");
-  check("titles that left MAP open where the Commons sends them (this tab holds no such list)", left && left.getAttribute("href") === "#credential-reference/all"
+  check("titles that left MAP open where the Commons sends them (this tab holds no such list)", left && left.getAttribute("href") === "#commons/lists/exhibits"
     && txt(left) === "621");
 
   // ── the numbers come from the files ──
   const moved = exhibitRow({ pair: [{ n: 2403, of: 5493, words: "titles carry a review stamp (changed)", open: "#exhibits/credentials" }] });
   moved.issues = moved.issues.map(function (i, k) { return Object.assign({}, i, k === 0 ? { n: 352 } : {}); });
-  moved.procedures = [{ n: 17, words: "in force: 9 rules applied by code, 8 read by the classifier", open: "#credential-reference/procs" }];
+  moved.procedures = [{ n: 17, words: "in force: 9 rules applied by code, 8 read by the classifier", open: "#exhibits/rules" }];
   t = await boot({ files: { "kb/status/commons.json": status(moved), "kb/status/exhibit.json": runlog({ calls: ANSWERED.concat([OPEN_CALL]), session: 600, moniker: "SkyFixture" }) } });
   check("a changed pair changes the tile", /2,403 of 5,493/.test(txt(tile(t.d, "Review stamp"))) && /\(changed\)/.test(txt(tile(t.d, "Review stamp"))));
   check("a changed issue count changes the tile", txt(tiles(t.d, "Known issue")[0].querySelector(".exh-tcount")) === "352" && !/\b351\b/.test(txt(t.root)));

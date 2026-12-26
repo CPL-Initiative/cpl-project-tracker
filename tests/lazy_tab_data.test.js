@@ -5,7 +5,7 @@
 // statewide_prescriptive.js 0.6 MB) via plain <script> tags before the page was
 // interactive — none of it needed by the default Dashboard tab — which froze the
 // main thread and tripped the browser's slow-script warning. Those payloads are
-// now LAZY-loaded on first activation of their owning tab (CCR/EACR/CER), driven
+// now LAZY-loaded on first activation of their owning tab (CCR/EACR/Exhibits), driven
 // by tabs.js's onActivate + loadScript helpers and each consumer's boot wiring.
 //
 // This guards the FAILURE MODE: (a) nobody re-adds the heavy data files as eager
@@ -27,7 +27,7 @@ const DATA_FILES = [
   "statewide_prescriptive.js",
   "credential_reference_data.js",
 ];
-const CONSUMERS = ["statewide_interactive.js", "credential_reference.js"];
+const CONSUMERS = ["statewide_interactive.js"];
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Part A — static invariants on the shipped HTML + sources
@@ -49,12 +49,9 @@ CONSUMERS.forEach(function (f) {
 
 // Each consumer wires the lazy boot for its tab + data file(s).
 const swSrc = fs.readFileSync("statewide_interactive.js", "utf8");
-const crSrc = fs.readFileSync("credential_reference.js", "utf8");
 check("statewide_interactive.js: onActivate(exhibit-adoption)", /CPL_TABS\.onActivate\("exhibit-adoption"/.test(swSrc));
 check("statewide_interactive.js: loadScript(statewide_data.js)", /CPL_TABS\.loadScript\("statewide_data\.js"/.test(swSrc));
 check("statewide_interactive.js: loadScript(statewide_prescriptive.js)", /CPL_TABS\.loadScript\("statewide_prescriptive\.js"/.test(swSrc));
-check("credential_reference.js: onActivate(credential-reference)", /CPL_TABS\.onActivate\("credential-reference"/.test(crSrc));
-check("credential_reference.js: loadScript(credential_reference_data.js)", /CPL_TABS\.loadScript\("credential_reference_data\.js"/.test(crSrc));
 
 // The generator must no longer EAGER-inject the data files: the sw_scripts list
 // (the eager block) must not name them, and the stale-tag stripper must.
@@ -66,6 +63,9 @@ check("generator sw_scripts excludes unified_courses_data.js", swList.indexOf("u
 // The retired Common Course Reference tab (2026-12-23): were the daily build to put its script tag back, every page
 // would ask for a file that is gone.
 check("generator sw_scripts excludes the retired unified_courses.js", swListStart !== -1 && swList.indexOf("src=\"unified_courses.js\"") === -1);
+// The Common Exhibit Reference tab retired too (2026-12-26): its script is gone from the page and from the generator.
+check("generator sw_scripts excludes the retired credential_reference.js", swList.indexOf('src="credential_reference.js"') === -1);
+check("no page asks for the retired credential_reference.js", idx.indexOf("credential_reference.js") === -1);
 check("generator sw_scripts excludes statewide_data.js", swList.indexOf("statewide_data.js") === -1);
 check("generator strips deprecated eager data tags", /Strip the deprecated EAGER data/.test(py));
 DATA_FILES.forEach(function (f) {
@@ -81,12 +81,12 @@ const html = `<!DOCTYPE html><html><body>
     <button class="cpl-tab" data-tab="dashboard">Dashboard</button>
     <button class="cpl-tab" data-tab="coci-lookup">Courses</button>
     <button class="cpl-tab" data-tab="exhibit-adoption">EACR</button>
-    <button class="cpl-tab" data-tab="credential-reference">CER</button>
+    <button class="cpl-tab" data-tab="exhibits">Exhibits</button>
   </nav>
   <div class="cpl-tab-pane" data-tab="dashboard">D</div>
   <div class="cpl-tab-pane" data-tab="coci-lookup">U</div>
   <div class="cpl-tab-pane" data-tab="exhibit-adoption">E</div>
-  <div class="cpl-tab-pane" data-tab="credential-reference">C</div>
+  <div class="cpl-tab-pane" data-tab="exhibits">C</div>
 </body></html>`;
 
 const dom = new JSDOM(html, { runScripts: "outside-only", url: "https://example.org/" });

@@ -212,7 +212,6 @@ def row_exhibit(root):
     # the counts open its routes. Titles that left MAP stay at the CER's address, which still opens, until Exhibits
     # carries them; the procedures moved to Exhibits' Rules view, which lists every one (2026-11-03).
     tab = "#commons/lists/exhibits"
-    cer = "#credential-reference"
     ut = load_json(root, "kb/unified_titles.json")
     stamped = [v for v in ut.values() if v.get("reviewed_at")]
     person = sum(1 for v in stamped if not is_cohort(v.get("reviewed_by")))

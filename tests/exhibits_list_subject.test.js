@@ -62,16 +62,6 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
 async function settle() { for (let i = 0; i < 10; i++) await tick(); }
 function rows(d) { return Array.from(d.querySelectorAll(".exh-l-table tbody tr:not(.exh-l-editrow)")); }
 
-/* The Catalog's reader, lifted from credential_reference.js as written. */
-function catalogSubjOf() {
-  const cr = fs.readFileSync("credential_reference.js", "utf8");
-  const m = /function subjOf\(r\) \{[\s\S]*?\n  \}\n/.exec(cr);
-  if (!m) return null;
-  const ctx = {};
-  vm.runInNewContext(m[0] + "\nthis.subjOf = subjOf;", ctx);
-  return ctx.subjOf;
-}
-
 (async function () {
   const t = load();
   await t.M.boot(); await settle();
@@ -120,18 +110,6 @@ function catalogSubjOf() {
   await bad.M.boot(); await settle();
   check("(5) a failed read of the stored subjects leaves the word with no count, never the articulations' figure",
     word(bad.d) === "No Common SUBJ", word(bad.d));
-
-  const subjOf = catalogSubjOf();
-  check("(3) the Catalog's subjOf() is found in credential_reference.js", typeof subjOf === "function");
-  if (typeof subjOf === "function") {
-    const ov = {}; OVERLAY.forEach((r) => { ov[r.course_id.replace("_CREDENTIAL_REVIEW::", "")] = r.value; });
-    const agree = CREDREF.unified_titles.every(function (r) {
-      const row = JSON.parse(JSON.stringify(r));
-      if (ov[r.ut]) row._subj = ov[r.ut];          // the Catalog's overlay pre-seeds subjOf's cache the same way
-      return (subjOf(row) || "") === (subj[r.ut] || "").split(", ")[0];
-    });
-    check("(3) ⭐ the List's first subject is the Catalog's subjOf() on every row", agree, JSON.stringify(subj));
-  }
 
   let fail = 0;
   results.forEach(([n, ok, why]) => { console.log((ok ? "ok   " : "FAIL ") + n + (ok || !why ? "" : "  -- " + why)); if (!ok) fail++; });

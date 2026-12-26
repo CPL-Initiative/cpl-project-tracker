@@ -70,15 +70,15 @@ for rel, p in files(".js"):
 check("2. the JavaScript resolver is defined only in issuer_resolution.js", not js_copies, str(js_copies))
 check("3. every browser reader of issuer_resolution rows resolves through CPL_ISSUER_RESOLUTION",
       not readers_bad, str(readers_bad))
-for rel in ("exhibits.js", "credential_reference.js", "map_export.js"):
+for rel in ("exhibits.js", "map_export.js"):
     src = open(os.path.join(ROOT, rel), encoding="utf-8").read()
     check("3. %s reads the resolution field and resolves through the port" % rel,
           "issuer_resolution" in src and "CPL_ISSUER_RESOLUTION" in src)
 
 for rel in ("CPL_Dashboard.html", "index.html"):
     src = open(os.path.join(ROOT, rel), encoding="utf-8").read()
-    a, b = src.find('src="issuer_resolution.js"'), src.find('src="credential_reference.js"')
-    check("4. %s loads issuer_resolution.js before credential_reference.js" % rel, 0 <= a < b)
+    # Both readers ask for the port when they are used, never as they load, so its place among the tags is free.
+    check("4. %s loads issuer_resolution.js once" % rel, src.count('src="issuer_resolution.js"') == 1)
 
 ok = all(r[1] for r in results)
 print(f"{sum(r[1] for r in results)}/{len(results)} passed")

@@ -11,8 +11,8 @@ related:
 
 # CER procedures and the simpler CER tab
 
-**What this lane is:** the Common Exhibit Reference (COBI's *Common Exhibit Reference* tab, `credential_reference.js`)
-run on procedures. Sam adds a rule in plain words; the nightly run applies the rules, then the classifier
+**What this lane is:** the common exhibits' reference run on procedures (its tab retired in CC step 12: titles in
+College Collections, rules in Exhibits' *Rules*). Sam adds a rule in plain words; the nightly run applies the rules, then the classifier
 (`kb/classify_exhibits.py`, which reads the exhibit-canonicalization skill as its system prompt) settles the rest; Sam
 sees only the exceptions. Sam, 2026-10-18 ~02:55Z (vault braindump
 `braindump-2026-10-18-0300-cer-procedures-automate-curation`): *"I want to be able to add more procedures to have you

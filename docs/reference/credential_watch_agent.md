@@ -52,10 +52,8 @@ stopping rule moves it back to weekly. The Monday routine is disabled: section *
 | `kb/reference/credential_engine_top50.json` | The 50 credentials in the most Credential Engine Registry collections, with each one's CTID and CTDL terms (class, owner, audience level, SOC occupation, NAICS industry, CIP, duration, prerequisites) | `kb/_fetch_ce_top50.py` from `credential_engine_top50_ctids.json` (Credential Engine's list, Sam, 2026-10-26); never hand-edited |
 | `kb/it_ai_credential_catalog.json` | The joined catalog, with CIP sector and MAP status per row | `kb/_build_it_ai_credential_catalog.py` (derived; never hand-edited) |
 
-**Where it shows:** the Common Exhibit Reference tab reads `kb/it_ai_credential_catalog.json`
-(read-only, loaded after the grid): the *Industry credentials* lane lists every row, and a CER
-row the catalog joins to (`map.titles`, the CER's KB key) shows the industry record and a
-*Retired by issuer* / *Renamed by issuer* chip. A run that changes the watch file therefore
+**Where it shows:** College Collections' Credentials list (`#commons/lists/credentials`) reads
+`kb/it_ai_credential_catalog.json` (read-only): every row, with its status from the issuer. A run that changes the watch file therefore
 reaches curators the day it merges, provided the builder ran (step 5).
 
 **Scope: any field (Sam, 2026-10-30: *"widen the process to any industry, sector, professional licensure"*).** The catalog

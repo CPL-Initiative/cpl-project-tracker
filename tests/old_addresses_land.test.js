@@ -52,8 +52,10 @@ Object.keys(SUBJECTS).forEach((k) => { STEP17["#commons/subjects" + k] = "#commo
 Object.keys(STEP17).forEach((h) => check("(L) ⭐ " + h + " lands on " + STEP17[h], land(h).hash === STEP17[h], land(h).hash));
 /* Retirement item 12: each filter of the old Exhibits list under its name in College Collections, and the whole list for a word with none.
    The local-course lookup stays, so its own filters stay on it. */
-const X = "#commons/lists/exhibits", OLDLIST = { bare: X + "/nocredit", unreviewed: X + "/open", flagged: X + "/flagged", low: X + "/low", statewide: X + "/statewide", spacing: X + "/spacing", nosubj: X + "/job/nosubj", mine: X, left: X };
+const X = "#commons/lists/exhibits", OLDLIST = { bare: X + "/nocredit", unreviewed: X + "/open", flagged: X + "/flagged", low: X + "/low", statewide: X + "/statewide", spacing: X + "/spacing", nosubj: X + "/job/nosubj", noissuer: X + "/noagency", mine: X, left: X };
 Object.keys(OLDLIST).forEach((k) => check("(L) ⭐ #exhibits/list/" + k + " lands on " + OLDLIST[k], land("#exhibits/list/" + k).hash === OLDLIST[k], land("#exhibits/list/" + k).hash));
+const REF = { "": X, "/progress": X, "/all": X, "/held": X + "/titles", "/unc": X + "/titles", "/noiss": X + "/noagency", "/merge": X + "/rename", "/procs": "#exhibits/rules", "/industry": "#commons/lists/credentials" };
+Object.keys(REF).forEach((k) => check("(L) ⭐ #credential-reference" + k + " lands on " + REF[k], land("#credential-reference" + k).hash === REF[k], land("#credential-reference" + k).hash));
 check("(L) ⭐ #exhibits/credentials lands on " + X, land("#exhibits/credentials").hash === X, land("#exhibits/credentials").hash);
 check("(L) ⭐ the local-course lookup keeps its own filters", land("#coci-lookup/list/units").hash === "#coci-lookup/list/units", land("#coci-lookup/list/units").hash);
 ["#commons", "#commons/lists/courses", "#coci-lookup", "#coci-lookup/programs", "#exhibits", "#exhibits/requests"].forEach((h) => check("(L) " + h + " is left alone", land(h).hash === h, land(h).hash));

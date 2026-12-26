@@ -188,7 +188,7 @@ check("the same title, kept, is never ready: skipped with the decision named",
 # ── 5. No surface says the titles are unused by MAP exhibits or asks to retire them ────────────────────────────────
 BAD = re.compile(r"no MAP exhibit uses any more|no longer used by any MAP exhibit|retire each|title to retire or keep|"
                  r"titles to retire or keep|no longer in MAP's current data")
-for rel in ("kb/_build_commons_status.py", "exhibit_progress.js", "exhibits.js"):
+for rel in ("kb/_build_commons_status.py", "commons_canonical_lists.js", "exhibits.js"):
     txt = open(os.path.join(ROOT, rel), encoding="utf-8").read()
     check("%s carries none of the old wording" % rel, not BAD.search(txt), BAD.search(txt) and BAD.search(txt).group(0))
 
