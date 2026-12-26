@@ -10,9 +10,11 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (08:15Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (08:17Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **The forty-third compact's line is on #3358 (07:52Z, comment 8088041878); the forty-fourth owes one (pattern: `cc1/line43.md`).** Scratch files are in `/tmp/claude-0/s/846507693353/scratchpad/cc1/`; the finished work's detail is in each pull request.
+
+**FIRST: `main` is red, and the merge workflow holds #5516 until it is green** (its log: *left alone: main's JS tests are red*). Run 51917882271 on `ec452a98`, suite 6: `commons_credentials_card` (C7), 252 vs 316. **Cause:** `scripts/pin_status_data.sh` sets bot-written data back to the tag `ci-pin-status-green` (`d63059a1`, 96 commits back, because *Live data checks* has been red since the missing story photos, #5487). #5510 changed how `kb/_build_commons_status.py` counts the skills (316), so the pinned `kb/status/commons.json` (252) disagrees with the test. A pull request's `fast` job has no pin, so it passed there. **Fix:** in `BUILT_SETS` of that script, add the builder (`kb/_build_commons_status.py`) and `library/adopt/credential_skills.json` to the set of `kb/status/commons.json`, so a person's change to either keeps the set current; a check in `tests/pin_status_data_test.py`; a line in `docs/kb-notes/methodology-a-data-pin-must-exclude-files-derived-from-code.md`. Branch `claude/pin-keeps-a-changed-builders-file`, worktree `cc1/wt_pin`, label `fixes-main`. A green *Live data checks* run (09:23Z) would also move the pin.
 
 **Merged since the checkpoint:** #5507 (the old front page's removal), #5508, #5509 (the checkpoint), #5510 (every key number opens what it counts), #5511 (story photos), #5513 (no internal name in a list's details), #5512 (item 14, part 1), #5514 (a test that waits for the page). Celeste's and Jeremiah's photos came in the 07:32Z stories run (`fa70cc73`).
 
