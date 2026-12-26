@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (21:54Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (21:55Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **21:55Z: `main` CARRIES `cr_rows_settled`** (11,212). Credit Recs part 2 is rebased in `cc1/wt_ans`; next: its wide run, commit, PR `cobix-review`.
 - **21:54Z: A FAULT FOUND BY THE WIDE RUN AND FIXED** in the SLO and PLO cards: each tab's number stays alone in its span again (`cc_local_subject_codes` 44/44, `cc_outcome_cards` 14/14); a unique tab simply has no number. Pushed. The wide run starts over: `cc1/sweep_oc2` (background task). Do not edit `cc1/wt_odd` until it says *done*. The nightly check's starting list: every open item was read and none needs closing (details local, `cc1/private_findings.txt`); NEXT there: one reason per entry in the database (column `note`; undo text *open when the check began, 2026-12-26*).
 - **21:51Z: IN HAND:** (1) `cc1/sweep_oc` still running (11 clean at 21:51Z); (2) the reasons for the nightly check's starting list: what to read first is in `cc1/private_findings.txt`, last block (local only, never here); (3) Credit Recs part 2 waits for `main`'s figures. Server 8936 stopped at its time limit; not needed.
 - **21:50Z: THE NIGHTLY DATABASE CHECK IS LIVE** (#5551): read back 21:49Z, eight zeros, 51 entries on the starting list, first run by hand green, read-back line on the PR. LEFT of the mending: a one-line reason for each of the 51 (COBIx's option; kept in the database), the account list, incident plan and restore rehearsal for Sam in private, the small grants tidy (private). Tell Sam at the next message.
