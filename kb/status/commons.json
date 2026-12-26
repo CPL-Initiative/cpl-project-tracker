@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-26T06:54:42Z",
+ "written_at": "2026-12-26T13:42:17Z",
  "rows": [
   {
    "key": "requirements",
@@ -80,10 +80,10 @@
   {
    "key": "exhibit",
    "title": "Common Exhibit Reference",
-   "tab": "#exhibits",
+   "tab": "#commons/lists/exhibits",
    "links": [
     {
-     "href": "#exhibits/list",
+     "href": "#commons/lists/exhibits",
      "text": "Open Exhibits"
     }
    ],
@@ -93,7 +93,7 @@
      "n": 4271,
      "of": 6292,
      "words": "titles carry a review stamp (1,062 AI-checked, each counted at 0.75); 3,192 credentials, 2,813 of 3,615 records stamped",
-     "open": "#exhibits/list"
+     "open": "#commons/lists/exhibits"
     }
    ],
    "tests": [
@@ -107,7 +107,7 @@
      "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
      "recheck_on": "2026-12-09",
      "carry": "routine",
-     "open": "#exhibits/list/nosubj",
+     "open": "#commons/lists/exhibits/job/nosubj",
      "error": null
     },
     {
@@ -116,7 +116,7 @@
      "owner": "CPL curator (keep, move or remove each link; the local title never changes)",
      "recheck_on": "2026-12-09",
      "carry": "keep_call",
-     "open": "#exhibits/list/left",
+     "open": null,
      "error": null
     },
     {
@@ -2531,7 +2531,7 @@
       "n": 1,
       "words": "local exhibit titles MAP no longer lists in this exact spelling, with no decision yet (0 of them still named on a course-credit listing or a Common CR worklist row): each stays under its canonical CER title while it waits; keep, move or remove each link",
       "owner": "CPL curator (keep, move or remove each link; the local title never changes)",
-      "open": "#exhibits/list/left",
+      "open": null,
       "recheck_on": "2026-12-09"
      },
      {
@@ -2568,7 +2568,7 @@
     "n": 22,
     "words": "credentials with no Common SUBJ (24 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
     "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
-    "open": "#exhibits/list/nosubj",
+    "open": "#commons/lists/exhibits/job/nosubj",
     "recheck_on": "2026-12-09"
    },
    {
@@ -2601,7 +2601,7 @@
     "since": "2026-12-19",
     "words": "credentials with no Common SUBJ (24 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
     "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
-    "open": "#exhibits/list/nosubj",
+    "open": "#commons/lists/exhibits/job/nosubj",
     "recheck_on": "2026-12-09"
    },
    {
@@ -2891,7 +2891,7 @@
    "title": "Common Exhibit Reference",
    "words": "local exhibit titles MAP no longer lists in this exact spelling, with no decision yet (0 of them still named on a course-credit listing or a Common CR worklist row): each stays under its canonical CER title while it waits; keep, move or remove each link",
    "teaches": "CPL curator (keep, move or remove each link; the local title never changes)",
-   "open": "#exhibits/list/left",
+   "open": null,
    "reason": "keep_call"
   }
  ],
