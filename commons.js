@@ -1,7 +1,7 @@
 // commons.js: the CPL Commons tab. It reads the address and opens the view that answers it: College Collections, the one Commons view
 // (commons_canonical_lists.js), for #commons and #commons/lists/...; the Collect bar or a course's panel over it (commons_front.js); and the
-// three views with an address of their own, College Data Collection (#collect), the Subjects list (#commons/subjects, until item 14 of
-// docs/reference/commons_views_retirement_plan.md) and the decision record (#commons/details/decisions), which this file draws.
+// two views with an address of their own, College Data Collection (#collect) and the decision record (#commons/details/decisions), which
+// this file draws. An old address goes on to its new home in tabs.js (commons_addresses.js holds the table).
 //
 // What it reads: kb/status/commons.json, written daily by kb/_build_commons_status.py, and each project's run log
 // (kb/status/<project>.json), whose calls are the decision record. A figure the builder could not read is null in the file and reads "Could
@@ -128,7 +128,6 @@
 
   /* The view a sign-in link returns to (cpl_session.js viewAddress); the address arrival() below opens. */
   if (window.CPL_SESSION && CPL_SESSION.viewAddress) CPL_SESSION.viewAddress("commons", function () {
-    if (SUBJ.on) return window.CPL_COMMONS_SUBJECTS ? CPL_COMMONS_SUBJECTS.address() : "commons/subjects";
     if (LISTS.on) return overAddress() || listsAddress();
     /* The collection view's address is #collect/...; inside the tab it reads commons/collect/..., which arrive() opens. */
     if (DATA.on) return "commons/" + (window.CPL_COMMONS_DATA ? CPL_COMMONS_DATA.address() : "collect");
@@ -138,10 +137,6 @@
   /* An arrival is read on a visit: the first, one after another tab, or a new address. The header's unlock
      re-fires cpl-tab-activated for the open tab; that is no visit, so a view switched to since stays. */
   var away = true, seenHash = null;
-  /* The Subjects list (S694; Sam, 2026-11-20: "don't we need a commons card for subjects to house the common subjects
-     and local subject titles we'll be establishing from catalog data?"): #commons/subjects, #commons/subjects/<college
-     slug> and #commons/subjects/disagree open it; commons_subjects.js draws it from kb/status/local_subject_titles.json. */
-  var SUBJ = { on: false, view: "" };
   /* College Collections, the one Commons view (Sam, 2026-12-25): #commons, and #commons/lists[/<list>[/...]] for a list, a job or a
      filter. Its lists open with the team phrase or a magic link (commons_canonical_lists.js). */
   var LISTS = { on: true, tab: "subjects" };
@@ -195,17 +190,6 @@
   function againOver() {
     OVER.fresh = true;
     if (OVER.bar && !OVER.course) showOver(document.getElementById(ROOT_ID));
-  }
-  function showSubjects(root) {
-    function go() {
-      if (!window.CPL_COMMONS_SUBJECTS) { notice(root, "The Subjects list (commons_subjects.js) could not be loaded. Reload the tab to try again."); return null; }
-      return CPL_COMMONS_SUBJECTS.boot(root, SUBJ.view, { noted: function (h) { seenHash = h; } });
-    }
-    if (!(window.CPL_TABS && CPL_TABS.loadScript) || window.CPL_COMMONS_SUBJECTS && window.CPL_COMMONS_RULINGS) return Promise.resolve(go());
-    /* The rulings' marks first (commons_front.js, which reads the job table): on a cold load the lists of held codes and statewide codes
-       drew without them (COBIx on #5507). */
-    return need("commons_jobs.js", "CPL_COMMONS_JOBS").then(function () { return need("commons_front.js", "CPL_COMMONS_RULINGS"); })
-      .then(function () { return need("commons_subjects.js", "CPL_COMMONS_SUBJECTS"); }).then(go);
   }
   /* The Commons data dashboard (#3215, slice 1): each college's datasets, how far each has come, what is in the way.
      #collect, #collect/<filter> and #collect[/<filter>]/college/<slug> (slice 2: that college's side
@@ -294,13 +278,11 @@
       a = retired === "commons" ? null : retired.split("/").slice(1).map(decodeURIComponent);
     }
     DATA.on = !!cm || !!(a && a[0] === "data");
-    SUBJ.on = !cm && !!(a && a[0] === "subjects");
     RECORD.on = !!(a && a[0] === "details" && a[1] === "decisions");
     RECORD.id = RECORD.on && a[2] ? a.slice(2).join("/") : "";
-    LISTS.on = !DATA.on && !SUBJ.on && !RECORD.on;   /* College Collections, for every other address */
+    LISTS.on = !DATA.on && !RECORD.on;   /* College Collections, for every other address */
     OVER.bar = LISTS.on && a && a[0] === "bar" ? "commons/bar/" + a.slice(1).map(encodeURIComponent).join("/") : "";
     OVER.course = LISTS.on && a && a[0] === "course" ? String(a[1] || "") : "";
-    if (SUBJ.on) { SUBJ.view = a.slice(1).join("/"); return true; }
     /* The bar and the panel leave the list as it was; every other address names one, or opens the first. */
     if (LISTS.on) { if (!overAddress()) LISTS.tab = (a && a[0] === "lists" ? a.slice(1).join("/") : "") || "subjects"; return true; }
     if (DATA.on) { DATA.filter = cm ? cm[1] || "" : a.slice(1).join("/"); return true; }   // a filter, a college (college/<slug>) or both
@@ -324,7 +306,6 @@
     var wasRecord = RECORD.on, wasLists = LISTS.on, root = document.getElementById(ROOT_ID);
     var named = arrive();
     if (DATA.on) { if (named) showData(root); return; }
-    if (SUBJ.on) { if (named) showSubjects(root); return; }
     if (LISTS.on) {
       if (!named) return;
       if (!wasLists || !overAddress()) showLists(root);
@@ -438,7 +419,6 @@
        bar, a course's panel or an older view asks for it, never on a plain arrival (COBIx, 2026-12-26). */
     if (window.CPL_COMMONS_BACK && CPL_COMMONS_BACK.place) CPL_COMMONS_BACK.place();
     if (DATA.on) return showData(root);
-    if (SUBJ.on) return showSubjects(root);
     if (LISTS.on) { var drawn = showLists(root); showOver(root); return drawn; }
     return load().then(function (r) {
       renderDecisions(root, r.data, r.S);

@@ -3076,7 +3076,7 @@
     return REFRESH;
   }
   /* Every other list reads again at its next opening. */
-  function forget(all) { Object.keys(state.bags).forEach(function (k) { var b = state.bags[k]; if (k !== state.tab) b.ready = false; else if (all) b.old = true; }); PRIO.asked = null; }
+  function forget(all) { Object.keys(state.bags).forEach(function (k) { var b = state.bags[k]; if (k !== state.tab) b.ready = false; else if (all) b.old = true; }); PRIO.asked = null; CODE_COURSES = {}; }
   /* The open list reads again where it stands: its filter, its words, the job in hand and an open AI Assist stay. */
   function readAgain() {
     var had = document.activeElement === REFRESH.btn, words = state.words;
