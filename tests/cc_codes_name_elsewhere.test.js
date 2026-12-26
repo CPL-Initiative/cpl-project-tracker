@@ -42,6 +42,7 @@ check("(B) ⭐ two colleges are too few", keys(DANC(["a", "b"]).concat([odd])) =
 check("(B) ⭐ five against two is not three times as many", keys(DANC(["a", "b", "c", "d", "e"]).concat([odd, ["y", "DA", "Dance", "DENT", "statewide_filing", 3]])) === "");
 check("(B) ⭐ six against two is, and both colleges are one item", keys(DANC(["a", "b", "c", "d", "e", "f"]).concat([odd, ["y", "DA", "Dance", "DENT", "statewide_filing", 3]])) === "DA, Dance @z+y");
 for (const [what, i, v] of [["a person's answer stands", 4, "person"], ["COBI's own pick stands", 4, "cobi"], ["no credit course, nothing to file", 5, 0], ["a code marked as not a subject stays out", 6, "not_a_subject"]]) { const r = odd.slice(); r[i] = v; check("(B) ⭐ " + what, keys(DANC(["a", "b", "c"]).concat([r])) === "", keys(DANC(["a", "b", "c"]).concat([r]))); }
+check("(B) ⭐ one code spelled two ways, filed under two subjects, is two items", R.items(made(DANC(["a", "b", "c", "d", "e", "f"]).concat([odd, ["y", "D A", "Dance", "HIST", "statewide_filing", 3]]))).map((x) => x.open[0].slug + " " + x.reads[1].to[0]).sort().join() === "y History,z Dental Technology");
 check("(B) an ampersand reads as and", keys(["a", "b", "c"].map((s) => [s, "ENV", "Health and Safety", "BIOL", "subject_map", 2]).concat([["z", "HS", "Health & Safety", "HIST", "statewide_filing", 4]])) === "HS, Health & Safety @z");
 
 const one = R.items(made(DANC(["a", "b", "c"]).concat([odd])))[0];

@@ -517,8 +517,8 @@
         catalog: d.side === "catalog" ? d.catalog_courses || 0 : 0, side: d.side, address: /^https?:\/\//i.test(d.address || "") ? d.address : "", nameFrom: NAME_FROM[d.title_source] || d.title_source || "", none: none, open: codeOpen(d, o.call) };
     });
   }
-  /* One statewide answer for a code covers every college that uses its letters. This finds the codes whose own printed name says something else: at
-     least three colleges file that name under one other common subject, and at least three times as many as file it where this code sits. A person's
+  /* One statewide answer for a code covers every college that uses its letters. This finds the codes whose own printed name says something else: one
+     other common subject holds that name at three times as many colleges as the one this code sits under, so at three colleges or more. A person's
      answer stands, and COBI's own pick read the name already. */
   function nameKey(s) { return plainKey(String(s || "").replace(/&/g, " and ")); }
   function nameHomes(rows) {
@@ -534,7 +534,7 @@
     if (!t || d.common_source !== "statewide_filing" || !d.credit_courses || d.title_state === "not_a_subject") return null;
     own = Object.keys(t[d.common] || {}).length;
     Object.keys(t).sort().forEach(function (c) { var n = Object.keys(t[c]).length; if (c !== d.common && (!best || n > best.n)) best = { code: c, n: n, own: own }; });
-    return best && best.n >= 3 && best.n >= 3 * own ? best : null;
+    return best && best.n >= 3 * own ? best : null;
   }
   /* Two readings each: the subject its name points to, and the one it sits under now. Choosing the second keeps it there, as a person's answer. */
   function codenamesItems(F) {
