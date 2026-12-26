@@ -80,6 +80,7 @@ function loadCatalog(opts) {
     if (/credential_submissions_verified/.test(url)) return ok(opts.verified || []);
     if (/credential_submission_add/.test(url) || /credential_priority_request/.test(url)) {
       posts.push({ url: url, body: JSON.parse(init.body), headers: init.headers });
+      if (opts.full) return Promise.resolve({ ok: false, status: 429, json: () => Promise.resolve({ message: "today is full here, so please send it again tomorrow" }) });
       return ok(/credential_submission_add/.test(url) ? (opts.addReply === undefined ? true : opts.addReply) : 1);
     }
     if (/adopt_more/.test(url)) return ok(MORE);
@@ -168,6 +169,17 @@ function btn(root, label) { return Array.from(root.querySelectorAll("button")).f
     && p0.body.p_issuer === "California Department of Insurance" && p0.body.p_kind === "license" && p0.body.p_link === "https://www.insurance.ca.gov/license"
     && p0.body.p_email === "ao@example.edu" && p0.body.p_college === null);
   check("the reply says the team checks it first", /Received/.test(txt(t.d.getElementById("pn-add-msg"))) && form.hidden);
+
+  // A full day (rows_in_a_day, 2026-12-26): the page says to come back tomorrow and keeps what was typed.
+  t = await loadCatalog({ full: true });
+  await search(t, "life agent");
+  t.d.querySelector("#ad-add [data-add]").click();
+  t.d.getElementById("pn-add-issuer").value = "CDI"; t.d.getElementById("pn-add-link").value = "https://x.example/";
+  const kept = t.d.getElementById("pn-add-form");
+  kept.dispatchEvent(new t.w.Event("submit", { cancelable: true, bubbles: true }));
+  await tick(60);
+  check("a full day says to send it tomorrow, and the form stays as typed", /full\. Send it again tomorrow\.$/.test(txt(t.d.getElementById("pn-add-msg"))) && !kept.hidden && t.d.getElementById("pn-add-issuer").value === "CDI"
+    && !kept.querySelector("button[type=submit]").disabled, txt(t.d.getElementById("pn-add-msg")));
 
   // Already added: the word counts as a request to prioritize.
   t = await loadCatalog({ addReply: false, query: "?college=Alpha%20College" });

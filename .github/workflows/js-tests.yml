@@ -657,6 +657,10 @@ jobs:
       - name: Commons hand-over, answered as filed, against Postgres (guarded, with before-values)
         if: matrix.shard == 3
         run: python3 tests/handover_mark_filed_sql_proof.py
+      # The daily limit on the public forms: the row past it is refused with 429, a changed rating still saves, the undo leaves no trace.
+      - name: Daily limit on the public forms against Postgres
+        if: matrix.shard == 1
+        run: python3 tests/form_day_limits_sql_proof.py
       # The reader's pickup for hand-overs (kb/_handover_pickup.py): a bot check is filed as one and the reader loads
       # nothing more from that host, and what it found is counts and heading words, never a page's text or a name.
       # pypdf reads the dropped PDFs the test builds.
