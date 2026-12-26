@@ -324,19 +324,6 @@
     return list;
   }
 
-  function stepCount(step) {
-    if (!state.data) return 0;
-    return state.data.held.filter(function (h) { return !state.done[h.raw] && (!step || h.step === step); }).length;
-  }
-  /* The held titles, one list (Sam's Commons review, 2026-12-02: the Priority List and the Review tab said 7 while the
-     held view's top line said 4). A held title is a card of the review file a person has not decided, conflicts apart
-     (they wait in their own list): the rule the Priority List counts by. Every count of
-     held titles on this tab reads this list, and the held view lists its titles. */
-  function heldTitles() {
-    if (!state.data) return [];
-    return state.data.held.filter(function (h) { return !state.done[h.raw] && h.step !== CONFLICT && h.step !== SWEEP; });
-  }
-
   /* ── reads ── */
   function load() {
     return fetch(DATA_URL, { cache: "no-store" })
@@ -428,15 +415,6 @@
       });
     return reviewRead;
   }
-  /* The file's tiles less the cards a saved title has settled since it was built (#3223): a settled title is named,
-     and leaves the held cards the Aligned course tile counts. */
-  function settledCount() {
-    return ((state.data && state.data.held) || []).filter(function (h) { return state.reviewSettled[h.raw] && h.step !== CONFLICT; }).length;
-  }
-  /* Saved and not yet folded: the file's count and every title saved since it was built (#3223). */
-  function savedNotFolded() {
-    return ((state.data && state.data.tiles && state.data.tiles.saved_not_folded) || 0) + settledCount();
-  }
   function session() {
     var S = window.CPL_SESSION;
     if (!S || typeof S.ensureFresh !== "function") return Promise.resolve(null);
@@ -516,8 +494,6 @@
       // The file's cards stand, and the view says so: a card decided since the build may show again (#3228).
       .catch(function (e) { state.sw.readErr = String(e && e.message || e); });
   }
-  /* The Queue's batch (Sam's Commons rulings, 2026-11-08, #2921 item 2): six cards at most. */
-  var BATCH_MAX = 6;
   function sweepShown(rule) {
     var d = state.sw.data;
     if (!d) return [];
@@ -940,8 +916,6 @@
      a person's save is terminal (CLAUDE.md, Person-settled wins). */
   var FIELD_REVIEWED_MARKER = "reviewed_marker";   // the retired Credential Reference tab's Mark reviewed
   var REVIEW_FIELDS = {};
-  [FIELD_TITLE, FIELD_CRED_TITLE, FIELD_CRED_ISSUER, FIELD_CRED_TRAINER, FIELD_CRED_SITES, FIELD_CRED_SUBJ, FIELD_CRED_FAMILY,
-    FIELD_MERGE_CONFIRM, FIELD_FOLD_RESOLUTION, FIELD_REVIEWED_MARKER].forEach(function (f) { REVIEW_FIELDS[f] = true; });
   function liveStamp(o, field, value, by, at) {
     if (!REVIEW_FIELDS[field] || !String(value == null ? "" : value).trim() || !by) return;
     var person = !/@bot$/.test(String(by)), was = o.stamp;
@@ -3136,135 +3110,6 @@
       el("a", { href: "#exhibit-adoption", text: "The college matrix, in Exhibit Adoption" })]);
   }
 
-  /* ── Progress: the reference opened, in the CPL Commons mock's shape ──
-     Sam locked the CPL Commons mock on 2026-11-02 (S552), the Exhibits artboard with it: a progress line, Needs attention
-     with an action each, and the three questions with every count over one denominator. The page is drawn by the
-     Commons' shared renderer, commons_page.js, so the CR Reference, Subjects and CPL Pathways take the same page next.
-     It reads what the tiles read: the Commons' row and run log (loadCommons) and the reference's credentials
-     (credCounts), plus the tab's own queues, so the Commons card, the tiles and this page cannot disagree. The headline
-     is the Commons row's pair, a title with a review stamp (Sam's keep, Sheets 107 and 108). The tab still opens on
-     Review; the Common Exhibits card opens #exhibits/progress. */
-  function progressSpec() {
-    var cm = state.cm || {}, row = cm.row || null, Q = cm.Q || null, f = row && row.facts || {};
-    var pair = row && Array.isArray(row.pair) ? row.pair[0] : null;
-    var reading = !cm.done;
-    var to = function (href) {
-      var t = cmTarget(href);
-      if (t && t.route) return function () { cmGo(t.route, t.filter); };
-      return null;
-    };
-    var hrefOf = function (href) { var t = cmTarget(href); return t && !t.route ? t.href : null; };
-    var calls = Q && Array.isArray(Q.calls) ? Q.calls : [];
-    var open = calls.filter(function (c) { return !(c.answer && c.answer.words); });
-    var recently = Q && Array.isArray(Q.changes) && Q.changes[0] && Q.changes[0].text
-      ? "Recently: " + String(Q.changes[0].text).trim().replace(/^([^.]*\.)(?=\s|$)[\s\S]*$/, "$1") : "";
-    var split = f.person != null && f.cohort != null
-      ? fmt(f.person) + " by a person, " + fmt(f.cohort) + " by a procedure in force or a session cohort." : "";
-    var callWords = !Q ? "" : open.length
-      ? (open.length === 1 ? "One decision waits on a ruling." : fmt(open.length) + " decisions wait on a ruling.")
-      : "No decisions wait on a ruling.";
-
-    var items = [];
-    if (state.data) {
-      var held = heldTitles().length;
-      items.push({ n: held, words: held === 1 ? "title the nightly run held for a curator." : "titles the nightly run held for a curator.",
-        action: { words: "Review them", go: function () { cmGo("held"); } } });
-      var conf = stepCount(CONFLICT);
-      items.push({ n: conf, words: conf === 1 ? "saved title disagrees with one a person approved." : "saved titles disagree with one a person approved.",
-        action: { words: "Decide them", go: function () { cmGo("conflict"); } } });
-    } else if (state.error) items.push({ n: null, words: "held titles: the review file could not be read" });
-    if (state.sw.data) {
-      var sw = sweepShown("").length;
-      items.push({ n: sw, words: sw === 1 ? "title in the reference to take another look at, to combine or correct."
-        : "titles in the reference to take another look at, to combine or correct.",
-        action: { words: "Take another look", go: function () { cmGo("another-look"); } } });
-    }
-    (row && row.issues || []).forEach(function (i) {
-      if (i.n == null) return;
-      /* The held and conflict queues are counted live above once the review file is read; the row's copies are
-         the nightly run's, the same titles, so listing both would count them twice (S561). */
-      if (state.data && /\/(held|conflict)$/.test(i.open || "")) return;
-      var go = to(i.open), href = hrefOf(i.open);
-      /* The owner reads as who settles it: "a curator (retire or keep)" says "for a curator to retire or keep". */
-      var own = /^(.+?) \((.+)\)$/.exec(i.owner || "");
-      items.push({ n: i.n, words: i.words + (own ? ", for " + own[1].replace(/^CPL curator$/, "the CPL curator") + " to " + own[2] + "." : i.owner ? ", for " + i.owner + "." : "."),
-        action: { words: "Review the " + fmt(i.n), go: go, href: go ? null : href } });
-    });
-    if (state.rq.rows) {
-      var rq = requestsWaitingOnYou();
-      items.push({ n: rq, words: rq === 1 ? "rule built and switched off, waiting for you to turn it on." : "rules built and switched off, waiting for you to turn them on.",
-        action: { words: "Open the rules", go: function () { cmGo("rules"); } } });
-    }
-    if (state.pq.rows) {
-      var pq = requestsOpen();
-      items.push({ n: pq, words: (pq === 1 ? "public request" : "public requests") + " to prioritize a credential's review, for the Initiative to route to a college or the statewide list; the count is the signal and no reply is owed (ruling, Sheet 162).",
-        action: { words: "Read them", go: function () { cmGo("requests"); } } });
-    } else if (state.pq.error && state.pq.error !== "no session") items.push({ n: null, words: "public requests to prioritize a credential: could not be read (" + state.pq.error + ")" });
-    if (state.cs.rows && submissionsOpen()) {
-      var cs = submissionsOpen();
-      items.push({ n: cs, words: (cs === 1 ? "credential the public added, waiting" : "credentials the public added, waiting") + " for a reviewer to verify, merge or decline; nothing shows in the Catalog until verified (ruling, 2026-11-06).",
-        action: { words: "Decide them", go: function () { cmGo("requests"); } } });
-    }
-    open.forEach(function (c) {
-      items.push({ n: 1, words: "decision waiting on a ruling: " + (c.title || "an open call") + ".",
-        action: c.link && /^https:\/\//.test(c.link) ? { words: "Open the decision sheet", href: c.link } : null });
-    });
-
-    var procs = row && (row.procedures || []).filter(function (p) { return p.n != null; })[0];
-    var sheet = calls.filter(function (c) { return c.link && /^https:\/\//.test(c.link); }).slice(-1)[0];
-    /* The views row above already names Review, List and Rules; these are the two it does not. */
-    var links = [
-      { words: "How it is kept" + (procs ? ": " + fmt(procs.n) + " procedures" : ""), go: function () { cmGo("list"); } },
-      sheet ? { words: "Decision record", href: sheet.link } : null
-    ].filter(Boolean);
-
-    var cc = credCounts();
-    var cred = function (label) { return { label: label, n: null, go: function () { cmGo("list"); } }; };
-    var row3 = function (label, n) { var r = cred(label); r.n = n; return r; };
-    var groups = [
-      { q: "What is it called?", rows: [row3("Issuer named", cc.iss), row3("Training site named", cc.site), row3("Field of study (CIP) assigned", cc.field)] },
-      { q: "What credit does it carry?", rows: [row3("Credit recommendation in MAP", cc.recs), row3("Statewide recommendation", cc.statewide)] },
-      { q: "Who could adopt it?", rows: [row3("An exhibit to adopt from", cc.adoptable), row3("Articulated by two or more colleges", cc.shared),
-        row3("A college could adopt it now", cc.could)] }
-    ];
-    var ptRead = cm.at ? "Figures read " + cmStamp(cm.at) + "." : "";
-    return {
-      label: "Common Exhibit Reference", prefix: "exh-pg-", reading: reading || !!state.cs.loading,
-      status: open.length ? "Needs you" : "In progress",
-      lede: "The Common Exhibit Reference: every credential colleges grant credit for, under one name and issuer.",
-      read: ptRead, links: links,
-      progress: { n: pair ? pair.n : null, of: pair ? pair.of : null, short: "stamped",
-        // Confirmed by a person, beside the stamp (Sheet 160; Sam, S565): a person's stamp is complete here, so no clause.
-        confirmed: { n: row && row.facts ? row.facts.confirmed : null },
-        words: "college-entered titles carry a review stamp",
-        recently: [recently, split].filter(Boolean).join(" "), calls: callWords,
-        error: cm.done ? (cm.error || (pair ? null : "the Commons row names no pair")) : null },
-      attention: { items: items, next: Q && Q.next_step && Q.next_step.title
-        ? Q.next_step.title + (Q.next_step.text ? ". " + Q.next_step.text : "") : "",
-        empty: "Nothing in the reference waits on a person." },
-      groups: groups, of: cc.n, ofWords: "credentials in the reference",
-      foot: "The reference is staging: not yet faculty-published. Needs attention reads this tab's queues live: a title leaves them the moment a person decides it. The CPL Commons card counts the nightly procedures run and lists only the reference's known issues, so its list is shorter and between runs its counts can run behind this page."
-    };
-  }
-  function renderProgress(wrap) {
-    wrap.appendChild(viewsNav());
-    if (!state.cm || !state.cm.done) loadCommons().then(function () { if (state.view === "progress") render(); });
-    if (!state.pq.rows && !state.pq.loading && !state.pq.error) loadRequests().then(function () { if (state.view === "progress") render(); });
-    if (!window.CPL_COMMONS_PAGE) {
-      if (state.pageFailed) { wrap.appendChild(el("p", { cls: "exh-empty", text: "The Progress view could not be loaded; reload the tab to try again." })); return; }
-      wrap.appendChild(el("p", { cls: "exh-empty", text: "Reading the figures…" }));
-      if (state.pageLoading || !window.CPL_TABS || !window.CPL_TABS.loadScript) return;
-      state.pageLoading = true;
-      window.CPL_TABS.loadScript("commons_page.js", "CPL_COMMONS_PAGE", function () {
-        state.pageLoading = false;
-        if (!window.CPL_COMMONS_PAGE) state.pageFailed = true;
-        if (state.view === "progress") render();
-      });
-      return;
-    }
-    wrap.appendChild(window.CPL_COMMONS_PAGE.render(progressSpec()));
-  }
-
   /* ── Rules: what each rule sent to the routine would do, and the word that turns it on ── */
   var RQ_WORDS = {
     "waiting": ROUTINE_WHEN + " builds it switched off and writes its dry run here.",
@@ -3593,139 +3438,6 @@
     M.mount(host, { onChange: function () { if (state.view === "cpl-ai") render(); } });
   }
 
-  /* ── Queue: six lenses over the lists this tab already holds (Sam's Commons ruling 1, 2026-11-08, #2921; COBIx's
-     filter contract of 16:49Z) ──
-     Needs Sam, Ready to check, All, Connections, Later, History, in that order. Each lens is a set of entry points into
-     an existing list, counted from the set that list opens: no new store, no second decision screen, no bulk
-     acceptance. Review stays the tab's first view and every deep link stays. A read that failed, the classifier's
-     errors or a review file gone stale show in their own Blocked on COBI line (Sam, 2026-11-24: Sky is never rendered), never as an empty lens. */
-  var QUEUE_LENSES = [
-    ["needs-sam", "Waiting on a ruling"], ["ready", "Ready to check"], ["all", "All"],
-    ["connections", "Connections"], ["later", "Later"], ["history", "History"]
-  ];
-  var QUEUE_STALE_HOURS = 48;   /* the review file is rebuilt nightly; two days without a rebuild reads stale */
-  function queueLens() {
-    var id = state.qLens;
-    return QUEUE_LENSES.some(function (l) { return l[0] === id; }) ? id : "needs-sam";
-  }
-  function queueBlocked() {
-    var out = [];
-    if (state.error) out.push("The review file could not be read (" + state.error + "), so held titles are not counted.");
-    else if (state.reviewReadErr) out.push("The titles saved since the review file was built could not be read from COBI ("
-      + state.reviewReadErr + "), so a title decided since then may be counted again.");
-    if (state.sw.error) out.push("Another look's file could not be read (" + state.sw.error + ").");
-    if (state.cs.error) out.push("The reference's list could not be read (" + state.cs.error + "), so the List's counts are missing.");
-    var rp = state.rq.report, cr = rp && rp.classifier_run;
-    if (cr && Array.isArray(cr.errors) && cr.errors.length) {
-      out.push("Last night's classifier answered " + fmt(cr.answered || 0) + " and reported: " + cr.errors.slice(0, 2).join("; ")
-        + (cr.errors.length > 2 ? "; and " + fmt(cr.errors.length - 2) + " more" : "") + ".");
-    }
-    var at = state.data && Date.parse(state.data.written_at);
-    if (at && Date.now() - at > QUEUE_STALE_HOURS * 3600e3) {
-      out.push("The review queue was built " + stamp(state.data.written_at) + ", more than two days ago, so its counts may be stale.");
-    }
-    return out;
-  }
-  /* The batch as the Start word opens it: the first six open cards. Counted without touching state.sw.batch, which
-     only the batch view itself fixes for the visit. */
-  function queueBatchSize() {
-    var d = state.sw.data;
-    if (!d) return null;
-    return Math.min(BATCH_MAX, (d.cards || []).filter(function (c) { return !state.sw.done[c.id]; }).length);
-  }
-  function queueListCounts() {
-    if (!state.cs.rows || !listApi() || typeof LIST_ENGINE.filterCounts !== "function") return null;
-    return LIST_ENGINE.filterCounts();
-  }
-  /* One entry: its count (none while unread, never a 0 standing in for a failed read), its words, and the underlined
-     word that opens the list it counts. */
-  function queueEntry(n, words, action, go) {
-    var kids = [];
-    if (n != null) kids.push(el("b", { cls: "exh-qn", text: fmt(n) }), " ");
-    kids.push(words);
-    if (go) kids.push(" ", word(action, go, { "aria-label": action + ": " + (n != null ? fmt(n) + " " : "") + words }));
-    return el("li", { cls: "exh-qe" }, kids);
-  }
-  function queueListEntry(lc, f, words, action) {
-    var n = lc ? lc[f] : null;
-    return queueEntry(n == null ? null : n, words + (lc && n == null ? " (counted once the List reads its file)" : ""),
-      action, function () { cmGo("list", f); });
-  }
-  function queueSpec(lens) {
-    var lc = queueListCounts(), have = !!state.data, cm = state.cm || {}, Q = cm.Q || null;
-    var held = have ? heldTitles().length : null;
-    if (lens === "needs-sam") {
-      var calls = Q && Array.isArray(Q.calls) ? Q.calls.filter(function (c) { return !(c.answer && c.answer.words); }).length : null;
-      return { lead: "The judgments only a person can make, one small batch at a time. Each card says what is decided and on what evidence; Keep holds the title, Change records the correction, and the batch stops after its last card.",
-        entries: [
-          queueEntry(queueBatchSize(), "Another look cards in your next batch, six at most.", "Start", state.sw.data ? function () { goOut("another-look"); } : null),
-          queueEntry(have ? stepCount(CONFLICT) : null, "saved titles that disagree with one a person approved.", "Decide them", have ? function () { cmGo("conflict"); } : null),
-          queueEntry(have ? stepCount("Two issuers") : null, "titles with two issuers whose roles the sources do not settle.", "Review them", have ? function () { goOut("held"); } : null),
-          queueEntry(calls, calls === 1 ? "decision about the reference waits on a ruling." : "decisions about the reference wait on a ruling.", "Read them", Q ? function () { cmGo("progress"); } : null)
-        ] };
-    }
-    if (lens === "ready") {
-      return { lead: "Machine proposals with enough source evidence to check, and no open question of policy or identity. Checking one approves that title only; it is never faculty approval of credit or a bulk acceptance.",
-        entries: [
-          queueEntry(have ? stepCount("Proposed") : null, "titles the nightly run proposed a name for.", "Check them", have ? function () { goOut("held"); } : null),
-          queueEntry(have ? stepCount("Wording check") : null, "titles held for a wording check.", "Check them", have ? function () { goOut("held"); } : null),
-          queueListEntry(lc, "suggested", "suggested combinations in the List.", "Open them")
-        ],
-        after: [el("h4", { cls: "exh-qh", text: "Waiting on a process, not on a check" }), el("ul", { cls: "exh-ql" }, [
-          queueEntry(have ? savedNotFolded() : null, "titles saved and not yet in the reference; the nightly run adds them.", "", null),
-          queueListEntry(lc, "waiting", "combinations waiting for the reviewed apply.", "Open them")])] };
-    }
-    if (lens === "all") {
-      return { lead: "The whole reference, searchable, and every title the nightly run held.",
-        entries: [
-          queueEntry(state.cs.rows ? state.cs.rows.length : null, "credentials in the reference.", "Open the List", function () { cmGo("list"); }),
-          queueEntry(held, "titles the nightly run held for a curator.", "Review them", have ? function () { cmGo("held"); } : null)
-        ] };
-    }
-    if (lens === "connections") {
-      return { lead: "What links an exhibit to colleges, courses and outcomes. A credential with no articulation is not a defect, and an outcomes match is a lead, never an identity or a credit approval.",
-        entries: [
-          queueListEntry(lc, "bare", "credentials with no articulation yet.", "Open them"),
-          queueListEntry(lc, "outcomes", "credentials whose courses' outcomes match another's.", "Open them"),
-          queueListEntry(lc, "cplai", "credentials joined to a CPL-AI recommendation.", "Open them"),
-          queueListEntry(lc, "statewide", "credentials based on a statewide articulation.", "Open them"),
-          queueListEntry(lc, "local", "credentials articulated locally only.", "Open them")
-        ] };
-    }
-    if (lens === "later") {
-      return { lead: "What waits by choice. Local exhibit titles MAP no longer lists in this exact spelling stay under their canonical CER title, so a title that comes back finds its history.",
-        entries: [queueListEntry(lc, "left", "canonical CER titles with a local exhibit title MAP no longer lists in this exact spelling and no decision yet.", "Open them")],
-        after: [el("p", { cls: "exh-small exh-muted", text: "Hold, on the Commons Exhibits list, sets a waiting title aside with a reason until someone takes it up again." })] };
-    }
-    return { lead: "What was decided and where it stands. This visit's decisions last only the visit; saved titles and rule runs are the lasting record.",
-      entries: [
-        queueListEntry(lc, "changed", "credentials changed in the List this visit (this visit only).", "Open them"),
-        queueListEntry(lc, "waiting", "combinations saved and waiting for the reviewed apply (saved, not applied).", "Open them"),
-        queueEntry(state.rq.rows ? state.rq.rows.length : null, "rule requests and their runs (lasting).", "Open the rules", function () { cmGo("rules"); })
-      ] };
-  }
-  function renderQueue(wrap) {
-    wrap.appendChild(viewsNav());
-    if (!state.cs.rows && !state.cs.loading && !state.cs.error) loadCredentials().then(function () { if (state.view === "queue") render(); });
-    if (!state.cm || !state.cm.done) loadCommons().then(function () { if (state.view === "queue") render(); });
-    ensureListEngine();
-    var blocked = queueBlocked();
-    if (blocked.length) {
-      wrap.appendChild(el("div", { cls: "exh-qb", role: "status" }, [el("h3", { cls: "exh-qh", text: "Blocked on COBI" }),
-        el("ul", { cls: "exh-ql" }, blocked.map(function (t) { return el("li", { text: t }); }))]));
-    }
-    var lens = queueLens();
-    wrap.appendChild(el("nav", { cls: "exh-views", "aria-label": "Queue" }, QUEUE_LENSES.map(function (l) {
-      if (l[0] === lens) return el("span", { cls: "exh-view-on", "aria-current": "true", text: l[1] });
-      return word(l[1], function () { state.qLens = l[0]; render(); }, { cls: "exh-w exh-qw" });
-    })));
-    var spec = queueSpec(lens), name = QUEUE_LENSES.filter(function (l) { return l[0] === lens; })[0][1];
-    var sec = el("section", { cls: "exh-qs", "aria-label": name }, [
-      el("h3", { cls: "exh-qh", text: name }), el("p", { cls: "exh-small", text: spec.lead }),
-      el("ul", { cls: "exh-ql" }, spec.entries)].concat(spec.after || []));
-    wrap.appendChild(sec);
-  }
-
   function render() {
     var root = document.getElementById(ROOT_ID);
     if (!root) return;
@@ -3968,15 +3680,6 @@
     if (v === "cpl-ai") { state.cplAiCode = parts[2] ? decodeURIComponent(parts[2]) : null; loadCplAi(); }
     return true;
   }
-  /* The view a sign-in link returns to (cpl_session.js viewAddress): the address routeFromHash reads, built from
-     what is on screen. Reads state.ls without listState(), so asking never creates or consumes List state. */
-  if (window.CPL_SESSION && CPL_SESSION.viewAddress) CPL_SESSION.viewAddress("exhibits", function () {
-    var v = state.view, f = state.ls && state.ls.f;
-    if (v === "list") return "exhibits/list" + (f ? "/" + f : "");
-    if (v === "rules" || v === "requests") return "exhibits/" + v;
-    if (v === "cpl-ai") return window.CPL_EXHIBITS_CPLAI ? window.CPL_EXHIBITS_CPLAI.address() : "exhibits/cpl-ai";
-    return "exhibits";
-  });
   function boot() {
     if (booted) return Promise.resolve();
     booted = true;
@@ -4003,18 +3706,14 @@
   }
 
   window.CPL_EXHIBITS = {
-    boot: boot, render: render, load: load, loadStudents: loadStudents, ensureCss: ensureCss,
-    _state: state, _heldTitles: heldTitles,
-    _reviewTimeout: function (ms) { REVIEW_TIMEOUT_MS = ms; },
-    loadCredentials: loadCredentials, openCredential: openCredential,
-    _parseSites: parseSites, _joinSites: joinSites, _resolveSites: resolveSites, _credCurrent: credCurrent,
-    _credCould: credCould, _routeFromHash: routeFromHash, loadSweep: loadSweep, _sweepShown: sweepShown,
-    _loadCredOverlay: loadCredOverlay, _listVisible: listVisible, _listRawCount: listRawCount, _listStamp: listStamp, _nameOptions: nameOptions, _nameMatches: nameMatches,
-    loadRules: loadRules, _requestRows: requestRows, _requestState: requestState, _sendRequest: sendRequest,
-    _switchRequest: switchRequest, _dryRunLines: dryRunLines, _listCsv: listCsv, _listRows: listRows,
-    _credCounts: credCounts, loadCommons: loadCommons,
-    _spacingFaults: spacingFaults, _spacingNormalize: spacingNormalize, _spacingWords: spacingWords,
-    _listCplAi: listCplAi, _listCplAiLoad: listCplAiLoad,
-    loadRelated: loadRelated, _akaOf: akaOf, _appliedTo: listAppliedTo, _famOf: famOf, _listStatus: listStatus
+    boot: boot, render: render, load: load, loadStudents: loadStudents, ensureCss: ensureCss, _state: state,
+    _reviewTimeout: function (ms) { REVIEW_TIMEOUT_MS = ms; }, loadCredentials: loadCredentials, openCredential: openCredential,
+    _parseSites: parseSites, _joinSites: joinSites, _resolveSites: resolveSites, _credCurrent: credCurrent, _credCould: credCould,
+    _routeFromHash: routeFromHash, loadSweep: loadSweep, _sweepShown: sweepShown, _loadCredOverlay: loadCredOverlay, _listVisible: listVisible,
+    _listRawCount: listRawCount, _listStamp: listStamp, _nameOptions: nameOptions, _nameMatches: nameMatches, loadRules: loadRules,
+    _requestRows: requestRows, _requestState: requestState, _sendRequest: sendRequest, _switchRequest: switchRequest, _dryRunLines: dryRunLines,
+    _listCsv: listCsv, _listRows: listRows, _credCounts: credCounts, loadCommons: loadCommons, _spacingFaults: spacingFaults,
+    _spacingNormalize: spacingNormalize, _spacingWords: spacingWords, _listCplAi: listCplAi, _listCplAiLoad: listCplAiLoad, loadRelated: loadRelated,
+    _akaOf: akaOf, _appliedTo: listAppliedTo, _famOf: famOf, _listStatus: listStatus
   };
 })();
