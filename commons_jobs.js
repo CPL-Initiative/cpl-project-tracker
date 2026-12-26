@@ -707,7 +707,7 @@
   ROUNDS.nosubj = { items: nosubjItems, said: nosubjSaid, lacks: function (item, ans) { return ans.to[0] ? "" : "Choose a common subject."; }, line: function (item) { return (item.issuer ? "Issuer: " + item.issuer + ". " : "") + item.why; },
     facts: nosubjFacts, check: nosubjCheck, noun: "credential", hold: "_CCR_LIST::nosubj::", rows: nosubjRows, answers: [["move", "Give it a common subject"]], to: "Its common subject",
     note: "A save puts the subject on the credential.", start: nosubjStart, less: function (x, full) { return full[x.key] ? null : x; }, order: nosubjOrder,
-    after: function (x, ans, res, name) { return "Saved: " + x.key + " is under " + name(ans.to[0]) + ". The Exhibits page shows it from now on."; } };
+    after: function (x, ans, res, name) { return "Saved: " + x.key + " is under " + name(ans.to[0]) + ". The Exhibits list shows it from now on."; } };
 
   ROUNDS.codes = { items: codesItems, figures: codesFigures, said: codesSaid, lacks: codesLacks, line: codesLine, facts: codesFacts, check: codesCheck, noun: "local code", hold: "_CCR_LIST::codes::",
     answers: [["move", "Give it a common subject"], ["name", "Correct its name"], ["none", "It is not a subject"]], to: "Its common subject", two: "COBI’s picks differ from college to college. The one that covers the most courses is first.",
@@ -722,15 +722,16 @@
   var SUBJECT_FROM = { top_code: "its TOP code, which waits on a second signal or a person", top_division: "its TOP division, which waits on a second signal or a person", subject_map: "its local subject code",
     subject_map_edge: "its local subject code", title_keyword: "words in its title", description: "its catalog description", description_and_top: "its catalog description, with its TOP code agreeing",
     coci_reference: "the state course list", pile_mint: "the day it got its number, and no person has confirmed it" };
-  function courseFile() {
+  function dataFile(file, name, part) {
     return new Promise(function (ok, no) {
       var T = root && root.CPL_TABS;
-      function have() { return root && root.CPL_UNIFIED_COURSES && root.CPL_UNIFIED_COURSES.rows; }
+      function have() { return root && root[name] && root[name][part]; }
       if (have()) return ok(have());
       if (!T || typeof T.loadScript !== "function") return no(new Error("no loader"));
-      T.loadScript(COURSE_FILE, "CPL_UNIFIED_COURSES", function () { if (have()) ok(have()); else no(new Error(COURSE_FILE + " did not arrive")); });
+      T.loadScript(file, name, function () { if (have()) ok(have()); else no(new Error(file + " did not arrive")); });
     });
   }
+  function courseFile() { return dataFile(COURSE_FILE, "CPL_UNIFIED_COURSES", "rows"); }
   /* A number finds its one course. Words find the titles that hold all of them, the shortest title first. */
   function wordsOf(s) { return String(s || "").toLowerCase().replace(/&/g, " and ").split(/[^a-z0-9]+/).filter(Boolean); }
   function courseMatch(rows, text) {
@@ -803,6 +804,135 @@
     why: function () { return "Why (optional). Say so if the reason holds for similar courses."; },
     ask: "Type a common course’s number, such as WELD M1003, or words from its title.", none: function () { return "No common course has that number, or all of those words in its title."; } };
 
+  /* title: any exhibit title in the reference, found by words from it or from a MAP title under it. It files the rows the old reference tab filed:
+     the name, the issuing agencies, and where it is taught. A name that is already a title joins the two, and says so on the button. Sam, 2026-11-17:
+     "Keep Cx and portfolio together since they function the same and result in a letter grade", so a graded title never joins a cert-based one. */
+  var REF_FILE = "credential_reference_data.js", TYPES_FILE = "kb/exhibit_left_map.json", REF = null;
+  var EX = { name: "unified_title_override", join: "unified_title_merge_confirm", agency: "issuing_agency_override", more: "issuing_agency_additional_override", school: "training_agency_override", sites: "training_sites_override" };
+  var EX_ALL = Object.keys(EX).map(function (k) { return EX[k]; });
+  function tidy(s) { return String(s == null ? "" : s).trim().replace(/\s+/g, " "); }
+  function each(list) { return list.map(tidy).filter(function (x, i, all) { return x && all.indexOf(x) === i; }); }
+  function split(v, by) { return each(String(v || "").split(by)); }
+  function sorted(set) { return Object.keys(set).sort(function (a, b) { return a.toLowerCase() < b.toLowerCase() ? -1 : 1; }); }
+  function listed(names) { return names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1]; }
+  function refFile() {
+    return dataFile(REF_FILE, "CPL_CREDENTIAL_REFERENCE", "unified_titles").then(function (rows) {
+      if (REF && REF.rows === rows) return REF;
+      var by = {}, low = {}, agency = {}, school = {};
+      rows.forEach(function (r) { by[r.ut] = r; low[r.ut.toLowerCase()] = low[r.ut.toLowerCase()] || r; [r.issuer].concat(r.issuers || []).forEach(function (n) { if (n) agency[n] = 1; }); [r.trainer].concat(r.trainers || []).forEach(function (n) { if (n) school[n] = 1; }); });
+      return REF = { rows: rows, by: by, low: low, titles: Object.keys(by).sort(), agency: sorted(agency), school: sorted(school) };
+    });
+  }
+  function titleMatch(rows, text) {
+    var t = tidy(text), one = rows.filter(function (r) { return r.ut === t; }), words = wordsOf(t);
+    if (one.length || !words.length) return one;
+    function has(name) { var n = " " + wordsOf(name).join(" "); return words.every(function (w) { return n.indexOf(" " + w) >= 0; }); }
+    return rows.filter(function (r) { return has(r.ut) || (r.display_title && has(r.display_title)) || (r.raw_variants || []).some(function (v) { return has(v.r); }); })
+      .sort(function (p, q) { return (has(q.ut) ? 1 : 0) - (has(p.ut) ? 1 : 0) || p.ut.length - q.ut.length || (p.ut < q.ut ? -1 : 1); });
+  }
+  /* Where it is taught: the saved list when it reads, else the one saved or filed name. A college a person saved with a site stays with it. */
+  function sitesOf(L, r) {
+    var got = null;
+    try { got = L[EX.sites] ? JSON.parse(L[EX.sites]) : null; } catch (e) { got = null; }
+    if (Array.isArray(got)) return got.filter(function (x) { return x && tidy(x.site); }).map(function (x) { return { site: tidy(x.site), college: x.college || "" }; });
+    return (L[EX.school] != null ? split(L[EX.school], ";") : each([r.trainer].concat(r.trainers || []))).map(function (n) { return { site: n, college: "" }; });
+  }
+  function titleItem(r, live, ref) {
+    var L = live || {}, main = L[EX.agency] != null ? L[EX.agency] : r.issuer || "", sites = sitesOf(L, r), name = L[EX.name] || r.display_title || r.ut, first = main || L[EX.agency] === "" ? "name" : "agency";
+    return { key: r.ut, title: name, name: name, now: main, rec: r, was: L, ref: ref, sites: sites, reads: [], other: first, start: { ruling: first, to: [] },
+      lines: { agency: each([main].concat(split(L[EX.more], "|"))), school: sites.map(function (x) { return x.site; }) },
+      answers: [["name", "Correct its name"], ["agency", "Set its issuing agency"], L[EX.agency] === "" ? null : ["none", "It has no formal issuing agency"], ["school", "Set where it is taught"]].filter(Boolean) };
+  }
+  function titleFound(text) {
+    return refFile().then(function (ref) {
+      var hit = titleMatch(ref.rows, text), some = hit.slice(0, MOST);
+      return standing(some.map(function (r) { return CRED + r.ut; }), EX_ALL).then(function (live) { return { n: hit.length, items: some.map(function (r) { return titleItem(r, live[CRED + r.ut], ref); }) }; });
+    });
+  }
+  /* The title a typed name already is, whatever its capitals, or null. */
+  function titleInto(item, name) { var o = item.ref.by[name] || item.ref.low[String(name).toLowerCase()]; return o && o.ut !== item.key ? o : null; }
+  function mapTitles(r) { return count((r.raw_variants || []).length, "MAP title", "MAP titles"); }
+  function titleSaid(item, ans) {
+    var into = ans.ruling === "name" && titleInto(item, ans.name), odd = ans.ruling === "name" && !into && ans.name ? nameNoise(ans.name) : "";
+    return into ? "join it to " + into.ut + ", which holds " + mapTitles(into) : ans.ruling === "name" ? "name it " + (ans.name || "as you type it") + (odd ? " (it carries " + odd + ")" : "")
+      : ans.ruling === "agency" ? "issue it by " + (listed(ans.lines || []) || "the agency you type") : ans.ruling === "none" ? "record that no formal agency issues it" : "teach it at " + (listed(ans.lines || []) || "the site you type");
+  }
+  function titleLacks(item, ans) {
+    var L = ans.lines || [], now = item.lines[ans.ruling] || [];
+    return ans.ruling === "name" ? codesLacks(item, ans) : ans.ruling === "none" ? "" : !L.length ? (ans.ruling === "agency" ? "Type its issuing agency." : "Type where it is taught.") : L.join("|") === now.join("|") ? "That is what it says already." : "";
+  }
+  function titleLine(item) {
+    return (item.now ? "Issued by " + listed(item.lines.agency) + "." : item.was[EX.agency] === "" ? "A person ruled that no formal agency issues it." : "It has no issuing agency yet.") + (item.lines.school.length ? " Taught at " + listed(item.lines.school) + "." : "");
+  }
+  function titleFacts(item) {
+    var r = item.rec, L = item.was, raws = (r.raw_variants || []).map(function (v) { return v.r; }), also = (r.issuers || []).filter(function (n) { return item.lines.agency.indexOf(n) < 0; });
+    return [{ label: raws.length === 1 ? "The MAP title under it" : "The " + count(raws.length, "MAP title", "MAP titles") + " under it", named: true, lines: raws.slice(0, 12).concat(raws.length > 12 ? ["and " + (raws.length - 12) + " more"] : []) },
+      { label: "", lines: [item.name !== r.ut ? "The reference still files it as " + r.ut + ". The daily update carries the new name." : "",
+        also.length ? "The reference also lists " + listed(also) + ". A save here adds an agency and takes none of those away." : "",
+        (r.cpl_types || []).length ? "CPL " + (r.cpl_types.length === 1 ? "type: " : "types: ") + listed(r.cpl_types) + "." : "No college has articulated it yet, so its CPL type is not recorded.",
+        Object.keys(L).length ? "A person saved some of this after the reference was built." : r.curated_by ? "A person curated this title." : ""].filter(Boolean) }];
+  }
+  /* What a join joins it to, shown as the name is typed: a join is one press only after both titles are on the screen. */
+  function titleReach(item, ans) {
+    var o = ans.ruling === "name" && ans.name ? titleInto(item, ans.name) : null, raws = o ? (o.raw_variants || []).map(function (v) { return v.r; }) : [];
+    return !o ? [] : [o.ut + " is a title already. Saving joins this one to it.",
+      (o.issuer ? "Issued by " + listed(each([o.issuer].concat(o.issuers || []))) + "." : "It has no issuing agency yet.") + " It holds " + mapTitles(o) + (raws.length ? ": " + raws.slice(0, 4).join("; ") + (raws.length > 4 ? "; and " + (raws.length - 4) + " more" : "") : "") + "."];
+  }
+  /* The title a join lands on: a title saved to become another leads there, so the pair names the end of that chain. */
+  function chainOf(title) {
+    var path = [title];
+    function step() {
+      var last = path[path.length - 1];
+      return standing([CRED + last], [EX.name]).then(function (S) {
+        var v = (S[CRED + last] || {})[EX.name];
+        if (!v || path.indexOf(v) >= 0 || path.length > 9) return path;
+        path.push(v); return step();
+      });
+    }
+    return step();
+  }
+  function groupAlong(types, path) { for (var i = path.length - 1; i >= 0; i--) { var g = (types[path[i]] || {}).group; if (g) return g; } return ""; }
+  var GROUP = { graded: "graded (Credit By Exam or Portfolio Review)", cert: "cert-based (Industry Certification, Standardized Assessment, Military or Other)", mixed: "a mix of graded and cert-based types" };
+  function joinStop(item, path, types) {
+    var end = path[path.length - 1], a = groupAlong(types, [item.key]), b = groupAlong(types, path);
+    if (end === item.key || path.indexOf(item.key) >= 0) return "Not saved: " + path[0] + " is already saved to become " + item.key + ".";
+    if (!a || !b) return "Not saved: " + (a ? end : item.key) + " has no CPL type on file yet, and a join waits until both titles have one.";
+    return a === b && a !== "mixed" ? "" : "Not saved: " + item.key + " is " + GROUP[a] + ", and " + end + " is " + GROUP[b] + ". A ruling keeps graded and cert-based titles apart.";
+  }
+  /* The keys saved to take this name, whatever its capitals. The pattern's own marks are escaped, and each answer is compared again here,
+     because a star in it reads as any text. */
+  function namedAs(name) {
+    return curationRows("select=course_id,value&field=eq." + EX.name + "&value=ilike." + encodeURIComponent(name.replace(/[\\%_]/g, "\\$&"))).then(function (rows) {
+      return rows.filter(function (x) { return String(x.value).toLowerCase() === name.toLowerCase(); }).map(function (x) { return x.course_id; });
+    });
+  }
+  /* `stay`: another name gets past this stop, so the title stays in hand. `to`: the title a join lands on, for the receipt. */
+  function titleCheck(item, ans) {
+    var id = CRED + item.key, into = ans.ruling === "name" && titleInto(item, ans.name);
+    var mine = ans.ruling === "name" ? [EX.name, EX.join] : ans.ruling === "school" ? [EX.sites, EX.school] : [EX.agency, EX.more];
+    return Promise.all([standing([id], EX_ALL), into ? chainOf(into.ut) : null, into ? getFile(TYPES_FILE) : null, ans.ruling === "name" && !into ? namedAs(ans.name) : []]).then(function (got) {
+      var now = got[0][id] || {}, end = into ? got[1][got[1].length - 1] : ans.name, L = ans.ruling === "none" ? [] : ans.lines || [], rest = L.slice(1).join(" | "), stop = into ? joinStop(item, got[1], got[2].canonicals || {}) : "";
+      if (mine.some(function (f) { return (now[f] == null ? null : now[f]) !== (item.was[f] == null ? null : item.was[f]); })) return { stop: "Not saved: someone saved " + (ans.ruling === "name" ? "a name" : ans.ruling === "school" ? "where it is taught" : "an issuing agency") + " for this title after this page opened. That save stands. Find it again to see it." };
+      if (stop) return { stop: stop, stay: true };
+      var first = got[3].filter(function (x) { return x !== id && x.indexOf(CRED) === 0; })[0];
+      if (first) return { stop: "Not saved: " + first.slice(CRED.length) + " is already saved to take that name. To join the two, type " + first.slice(CRED.length) + ".", stay: true };
+      var kept = L.map(function (n) { return { site: n, college: (item.sites.filter(function (x) { return x.site === n; })[0] || {}).college || "" }; });
+      /* The first agency and the others are two rows of one answer, so a title with no formal agency clears both. */
+      var rows = ans.ruling === "name" ? [[EX.name, end]].concat(into ? [[EX.join, end]] : []) : ans.ruling === "school" ? [[EX.sites, JSON.stringify(kept)], [EX.school, L.join("; ")]]
+        : [[EX.agency, L[0] || ""]].concat(rest !== (now[EX.more] || "") ? [[EX.more, rest]] : []);
+      return { how: "put", to: end, rows: rows.map(function (p) { var w = { course_id: id, field: p[0], value: p[1], stamp: true }; return now[p[0]] != null ? Object.assign({ was: now[p[0]] }, w) : w; }) };
+    });
+  }
+  function titleAfter(x, ans, res, me, got) {
+    var into = ans.ruling === "name" && titleInto(x, ans.name);
+    return "Saved: " + x.key + (ans.ruling === "name" ? into ? " joins " + got.to + (got.to === into.ut ? "" : ", which " + into.ut + " is saved to become") + ". The daily update pairs them, and a reviewed update merges their records." : " is named " + ans.name + "." : ans.ruling === "none" ? " has no formal issuing agency." : ans.ruling === "agency" ? " is issued by " + listed(ans.lines) + "." : " is taught at " + listed(ans.lines) + ".")
+      + (into ? "" : " The daily update carries it.");
+  }
+  ROUNDS.title = { reach: titleReach, names: "titles", said: titleSaid, lacks: titleLacks, line: titleLine, facts: titleFacts, check: titleCheck, after: titleAfter, noun: "exhibit title", hold: "_CCR_LIST::title::", answers: [["name", "Correct its name"]],
+    lines: { agency: { label: "Its issuing agency", more: "Another issuing agency (optional)", known: "agency" }, school: { label: "Where it is taught", more: "Another training site (optional)", known: "school" } },
+    note: "A save files this title’s name, its issuing agency or where it is taught.", find: "Find an exhibit title", nameIs: "Its name", reads: "the exhibit titles",
+    ask: "Type words from an exhibit title, or from a MAP title under it.", none: function () { return "No exhibit title, and no MAP title under one, holds all of those words."; } };
+
   var NOSUBJ_LIST = "kb/exhibit_subject_out/worklist.json", SUBJECT_NAMES = "kb/discipline_canonical_subj4.json";
   var JOBS = {
     confirm: { list: "courses", files: [COMMONS], pick: function (F) {
@@ -818,6 +948,7 @@
     } },
     /* Off the Priority List on purpose: it is reached from a course's own row, and it finds any course. */
     course: { list: "courses", name: "Correct a common course", files: [], pick: function () { return { words: "one common course", round: [], items: [], find: courseFound }; } },
+    title: { list: "exhibits", name: "Correct an exhibit title", files: [], pick: function () { return { words: "one exhibit title", round: [], items: [], find: titleFound }; } },
     misfile: { list: "courses", files: [HELD, RULINGS.misfile.file], pick: function (F, D) {
       var open = misfileItems(F[HELD], D);
       return { keys: open.map(function (x) { return x.key; }), words: "the courses with no ruling yet", round: open };
@@ -931,7 +1062,7 @@
 
   var api = { JOBS: JOBS, entry: entry, address: address, read: read, parked: parked, bot: bot, listBot: listBot, BOTS: BOTS, said: said, stage: stage, prompt: prompt,
     rules: { jobs: RULINGS, merge: mergeRulings, ruled: isRuled, file: fileRulings, live: liveRulings, foldlookKey: foldlookKey },
-    rounds: ROUNDS, courses: { match: courseMatch, item: courseItem, named: courseNamed }, localCodes: { files: [LOCAL, CALLS, SUBJECT_NAMES], rows: localCodeRows } };
+    rounds: ROUNDS, courses: { match: courseMatch, item: courseItem, named: courseNamed }, titles: { match: titleMatch, item: titleItem }, localCodes: { files: [LOCAL, CALLS, SUBJECT_NAMES], rows: localCodeRows } };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.CPL_COMMONS_JOBS = api;
 })(typeof window !== "undefined" ? window : null);
