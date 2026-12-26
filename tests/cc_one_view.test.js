@@ -152,6 +152,48 @@ const esc = (p) => { p.d.activeElement.dispatchEvent(new p.w.KeyboardEvent("keyd
   check("(S) signing out takes the form away", !!pane() && !form(), "still there");
   await p.go("#commons/lists/credentials");
   check("(B) and gives it back when the bar goes", !cdd.classList.contains("cmf-cdd-beside"), cdd.className);
+  /* (L) The light (Sam, 2026-12-26: "the light coming down from the college collections corner", "a milder version of the same thing on the
+     cards when they are selected", a "muted yellow" one on AI Assist). What each word stands on, worked out from the page's own numbers: every
+     layer's share at the word's own points, laid over the flat color the way a browser lays them. */
+  {
+    const fs = require("fs"), path = require("path"), src = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+    const { LIGHT, RAYS } = p.w.CPL_CANONICAL_LISTS, sheet = Array.from(p.w.document.querySelectorAll("style")).map((x) => x.textContent).join("\n");
+    const OWN = src("commons_canonical_lists.js").split("\n").filter((l) => /#tab-commons\{--cmn-/.test(l));   /* the light's own colors: light, then the two dark rules */
+    const NAMES = src("commons.js").split("\n").find((l) => l.indexOf('"#tab-commons { --cmn-') >= 0) + OWN[0] + src("index.html").split("</style>")[0];
+    const DARK = src("commons.js").split("\n").filter((l) => /dark/.test(l) && l.indexOf("#tab-commons { --cmn-") >= 0).map((l, i) => l + OWN[i + 1]), INKS = src("index.html").split("</style>")[0].split("\n").filter((l) => /--seal-blue-text: *#/.test(l)).map((l) => /#[0-9A-Fa-f]{6}/.exec(l)[0]);
+    let first = "";
+    const ink = (name) => { const m = new RegExp(name + ":\\s*#([0-9A-Fa-f]{6})").exec(first) || new RegExp(name + ":\\s*#([0-9A-Fa-f]{6})").exec(NAMES); return m ? [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16)) : null; };
+    const mix = (x, y, t) => x.map((v, i) => v * t + y[i] * (1 - t));
+    const lum = (c) => { const q = c.map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : Math.pow((v / 255 + 0.055) / 1.055, 2.4))); return 0.2126 * q[0] + 0.7152 * q[1] + 0.0722 * q[2]; };
+    const ratio = (x, y) => { const h = lum(x), l = lum(y); return (Math.max(h, l) + 0.05) / (Math.min(h, l) + 0.05); };
+    const ramp = (t, stops) => { if (t <= stops[0][0]) return stops[0][1]; for (let i = 1; i < stops.length; i++) if (t <= stops[i][0]) return stops[i - 1][1] + (stops[i][1] - stops[i - 1][1]) * (t - stops[i - 1][0]) / (stops[i][0] - stops[i - 1][0]); return stops[stops.length - 1][1]; };
+    const ground = (L, k, W, H, x, y) => {
+      let c = ink(L.base);
+      const lay = (color, share) => { c = mix(color, c, share / 100); }, len = (v, side) => (/%$/.test(v) ? parseFloat(v) / 100 * side : parseFloat(v));
+      const far = (size, cx, cy) => Math.hypot((x - cx) / len(size[0], W), (y - cy) / len(size[1], H));
+      lay(ink(L.soft), ramp(far(L.halo, 0, 0), [[0, L.halo[2] * k], [1, 0]]));
+      lay(ink(L.beam), ramp(Math.atan2(y - L.at[1], x - L.at[0]) * 180 / Math.PI, RAYS.map((r) => [r[0], L.rays * k * r[1] / 100])));
+      if (L.glow) lay(mix(ink(L.beam), ink("--on-seal-blue"), 0.41), ramp(far(L.glow, 0, -10), [[0, L.glow[2] * k], [0.34, L.glow[2] * k * 0.62], [1, 0]]));
+      lay(ink(L.base), ramp(far(L.fade, L.at[0], L.at[1]), [[L.fade[2] / 100, 0], [0.45, L.fade[3]], [1, L.fade[4]]]));
+      return c;
+    };
+    /* The lowest contrast of a word's color over the box [left, top, right, bottom] it fills. */
+    const low = (word, L, k, W, H, box) => { let m = 99; for (let x = box[0]; x <= box[2]; x += 4) for (let y = box[1]; y <= box[3]; y += 3) m = Math.min(m, ratio(ink(word), ground(L, k, W, H, x, y))); return +m.toFixed(2); };
+    const used = [...new Set(Object.keys(LIGHT).flatMap((k) => [LIGHT[k].base, LIGHT[k].beam, LIGHT[k].soft]))];
+    check("(L) ⭐ every color the light names is set for this page, so the band is never left blank", used.every((t) => !!ink(t)), used.filter((t) => !ink(t)));
+    const W = "--on-seal-blue", seen = { title: low(W, LIGHT.band, 1, 1128, 217, [32, 30, 372, 70]), subtitle: low(W, LIGHT.band, 1, 1128, 217, [32, 80, 560, 100]),
+      phoneTitle: low(W, LIGHT.band, 0.5, 362, 250, [16, 24, 250, 56]), phoneSubtitle: low(W, LIGHT.band, 0.5, 362, 250, [16, 62, 350, 102]),
+      card: low("--seal-blue", LIGHT.card, 1, 213, 93, [16, 18, 190, 40]), cardLine: low("--cmn-ink-2", LIGHT.card, 1, 213, 93, [16, 45, 165, 62]), assist: low("--seal-blue", LIGHT.assist, 1, 88, 34, [0, 0, 88, 34]) };
+    check("(L) ⭐ every word stays readable over it: 3 to 1 for the large title, 4.5 to 1 for the rest", seen.title >= 3 && Object.keys(seen).every((k) => k === "title" || seen[k] >= 4.5), seen);
+    const night = DARK.map((l) => { first = l + ";--seal-blue-text:" + INKS[INKS.length - 1]; const r = low("--seal-blue-text", LIGHT.card, 1, 213, 93, [16, 18, 90, 40]); first = ""; return r; });
+    check("(L) ⭐ in both dark rules the chosen card's title keeps 4.5 to 1 over its deeper gold", night.length === 2 && night.every((r) => r >= 4.5), night);
+    const at = (x, y) => lum(ground(LIGHT.band, 1, 1128, 217, x, y));
+    check("(L) ⭐ it falls from the title's corner, and the CO blue is itself again across the band", at(12, 6) > 2 * at(564, 60) && at(564, 60) > at(1080, 110) && ratio(ground(LIGHT.band, 1, 1128, 217, 1080, 110), ink("--seal-blue")) < 1.1, [at(12, 6), at(564, 60), at(1080, 110)]);
+    check("(L) ⭐ every ray starts above and to the left of what it lights", Object.keys(LIGHT).every((k) => LIGHT[k].at[0] < 0 && LIGHT[k].at[1] < 0), Object.keys(LIGHT).map((k) => LIGHT[k].at));
+    check("(L) a chosen card's light is milder than the band's", LIGHT.card.rays < LIGHT.band.rays && LIGHT.card.halo[2] < LIGHT.band.halo[2]);
+    check("(L) ⭐ each light lies over its flat color and never takes its place", !/(\.ccol-head|aria-current=true\]\)|#ccol-ai-open)\{[^}]*background:(radial|conic|linear)-gradient/.test(sheet) && /\.ccol-head\{[^}]*background:var\(--seal-blue\)/.test(sheet) && /\.ccol-head\{background-image:radial-gradient/.test(sheet) && /aria-current=true\]\)\{background-color:var\(--cmn-card-sun\);background-image:/.test(sheet) && /#ccol-ai-open\{[^}]*background-color:var\(--cmn-sun\);background-image:/.test(sheet));
+    check("(T) the subtitle is Sam's sentence", p.$(".ccol-intro").textContent === "Curated statewide instructional data supporting CPL and credit mobility everywhere.", p.$(".ccol-intro").textContent);
+  }
   p.w.close();
 
   console.log((n - bad) + "/" + n + " checks passed");

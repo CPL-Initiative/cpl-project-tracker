@@ -166,6 +166,35 @@ function serve() {
   return new Promise((resolve) => srv.listen(0, "127.0.0.1", () => resolve({ srv, port: srv.address().port })));
 }
 
+/* Words on a ground no style can name (a light drawn from several gradients, a picture): hide every word, photograph the page, and score
+   the word's own color against each pixel under it, keeping the worst. A word with no box on the photograph stays unmeasurable. */
+async function readDrawnGrounds(page, words) {
+  const hide = await page.addStyleTag({ content: "*,*::before,*::after{color:transparent !important;-webkit-text-fill-color:transparent !important;text-shadow:none !important;text-decoration-color:transparent !important;transition:none !important;animation:none !important;}" });
+  let shot;
+  try { shot = (await page.screenshot({ fullPage: true, scale: "css" })).toString("base64"); } finally { await hide.evaluate((n) => n.remove()); }
+  return page.evaluate(async ({ shot, words }) => {
+    const img = new Image(); img.src = "data:image/png;base64," + shot; await img.decode();
+    const cv = document.createElement("canvas"); cv.width = img.width; cv.height = img.height;
+    const g = cv.getContext("2d"); g.drawImage(img, 0, 0);
+    const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    const lum = (r, gg, b) => 0.2126 * lin(r) + 0.7152 * lin(gg) + 0.0722 * lin(b);
+    return words.map((w) => {
+      let worst = null;
+      (w.boxes || []).forEach(([x, y, wide, tall]) => {
+        const l = Math.max(0, Math.floor(x)), t = Math.max(0, Math.floor(y)), dx = Math.min(cv.width - l, Math.ceil(wide)), dy = Math.min(cv.height - t, Math.ceil(tall));
+        if (dx < 1 || dy < 1) return;
+        const d = g.getImageData(l, t, dx, dy).data;
+        for (let i = 0; i < d.length; i += 4) {
+          const over = [w.fg.r, w.fg.g, w.fg.b].map((v, k) => v * w.fg.a + d[i + k] * (1 - w.fg.a));
+          const a = lum(...over), b = lum(d[i], d[i + 1], d[i + 2]), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+          if (!worst || ratio < worst.ratio) worst = { ratio, bg: `rgb(${d[i]}, ${d[i + 1]}, ${d[i + 2]})` };
+        }
+      });
+      return worst && { el: w.el, fg: w.color, bg: worst.bg, over: "a drawn ground, read from its pixels", size: w.size, text: w.text, need: w.need, ratio: Math.round(worst.ratio * 100) / 100, pass: worst.ratio >= w.need };
+    });
+  }, { shot, words });
+}
+
 /* page.evaluate() serializes its argument, and a config carries a `seed`
    FUNCTION — so hand the browser the data half only. */
 function measureCfg(cfg) {
@@ -438,7 +467,9 @@ function CONTRAST() {
     const text = (el.textContent || "").trim().slice(0, 40);
 
     if (image || (!bg && !stops)) {
-      unmeasurable.push({ el: label, color: cs.color, why: image ? "image background" : "no opaque background found" });
+      const range = document.createRange(); range.selectNodeContents(el);
+      unmeasurable.push({ el: label, color: cs.color, why: image ? "image background" : "no opaque background found", fg, need, size, text,
+        boxes: Array.from(range.getClientRects()).filter((r) => r.width > 1 && r.height > 1).map((r) => [r.left + scrollX, r.top + scrollY, r.width, r.height]) });
       return;
     }
 
@@ -740,6 +771,9 @@ function MOTION(known) {
            this same page at the widest viewport, rather than in a second load. */
         if (width === widths[0]) {
           const c = await page.evaluate(CONTRAST);
+          const drawn = c.unmeasurable.length ? await readDrawnGrounds(page, c.unmeasurable) : [];
+          c.unmeasurable = c.unmeasurable.filter((u, i) => !drawn[i]);
+          c.results.push(...drawn.filter(Boolean));
           const fails = c.results.filter((x) => !x.pass);
           fails.forEach((f) => note(route.name, `contrast  ${f.ratio}:1 (needs ${f.need}) ${f.fg || "?"} on ${f.bg || "?"} ${f.el} ${f.size}px [${f.over}] "${f.text}"`));
           c.unmeasurable.forEach((u) => note(route.name, `contrast  unmeasurable: ${u.el} ${u.color} — ${u.why}`));

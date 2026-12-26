@@ -3,7 +3,7 @@
   "numbers": {
     "common courses with a discipline to confirm": "the job lists batch 1 of the next re-mint; AI Assist counts the rest by common subject",
     "common courses waiting on a person": "the job lists batch 1 of the next re-mint; AI Assist counts the rest by common subject",
-    "common courses to ready": "the number counts the courses not ready yet; the job lists the ones ready for the next re-mint",
+    "common courses to bring to a confidence score >85%": "the number counts the courses that do not pass yet; the job lists the ones ready for the next re-mint",
     "practicum, seminar and like courses held": "the number counts courses; the list shows the local subject codes they carry",
     "common courses with no description": "same",
     "groups that need a decision": "same",

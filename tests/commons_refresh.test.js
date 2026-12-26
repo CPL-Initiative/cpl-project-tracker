@@ -231,7 +231,7 @@ const DONE = (created) => ({ active: null, latest: { id: 9, status: "completed",
       && b.previousElementSibling === p.$("#ccol-arrange") && b.nextElementSibling === p.$("#ccol-ai-open"));
     check("the word is a 24px target, and the polite status line describes it", /\.ccol-word\{[^}]*min-height:24px/.test(css) && line.getAttribute("role") === "status" && line.getAttribute("aria-live") === "polite" && b.getAttribute("aria-describedby") === line.id);
     check("no glyph on the control", /^[A-Za-z ]+$/.test(txt(b)));
-    check("the line reads last rebuilt from the newest of the committed files", p.line() === "Last rebuilt " + p.w.CPL_COMMONS_REFRESH.pt(COMMITTED) + ".");
+    check("⭐ the masthead shows no rebuilt date, and its line stays empty until Refresh has something to say (Sam, 2026-12-26: take off the last rebuilt date label)", p.line() === "" && !/Last rebuilt/.test(p.$(".ccol-head").textContent), p.line());
     const read = await p.since(() => p.press("#ccol-refresh"));
     check("⭐ signed out, a press reads the Priority List again, sends nothing to the proxy, and says to sign in as a reviewer", read.some((u) => /^kb\/status\/priority_items\.json/.test(u))
       && !proxyCalls(p.log).length && /Live figures read again at .* PT\. Sign in as a reviewer to rebuild the committed figures\.$/.test(p.line()));
@@ -261,7 +261,7 @@ const DONE = (created) => ({ active: null, latest: { id: 9, status: "completed",
     p = await masthead("#commons/lists/exhibits", { phrase: true, session: SESSION, during: async () => { await p.type("nurs"); box = p.box(); bar = p.$("#cmf-cview"); } });
     CC.go(p, "#commons/bar/colleges"); await CC.settle(120);
     const read = await p.since(() => p.press("#ccol-refresh"));
-    check("⭐ a finished rebuild says so and moves the stamp", p.line() === "Last rebuilt " + p.w.CPL_COMMONS_REFRESH.pt(NEXT) + ". Rebuilt. The committed figures were read again.");
+    check("⭐ a finished rebuild says so", p.line() === "Rebuilt. The committed figures were read again.", p.line());
     check("⭐ it leaves the open list alone: what a person was typing stays in the same box", !!box && p.box() === box && box.value === "nurs");
     check("⭐ the Priority List's figures are read past the caches", read.some((u) => /^kb\/status\/priority_items\.json\?r=\d+$/.test(u)));
     check("the Collect bar over the lists draws again from fresh files", !!bar && !!p.$("#cmf-cview") && p.$("#cmf-cview") !== bar);

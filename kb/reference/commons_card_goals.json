@@ -83,7 +83,7 @@
       ]
     },
     "courses": {
-      "goal": "Every M-ID has a consolidated or recommended description, SLOs, objectives, units or a unit range and CIP, and is assigned credit, noncredit-enhanced or noncredit; every card sits under an M-ID, scores ready, has a confidence score, and every in-doubt card is ruled.",
+      "goal": "Every M-ID has a consolidated or recommended description, SLOs, objectives, units or a unit range and CIP, and is assigned credit, noncredit-enhanced or noncredit; every card sits under an M-ID, reaches a confidence score >85% (its subject, title, description, units and member courses), has a confidence score, and every in-doubt card is ruled.",
       "stage": 3,
       "depends_on": ["subjects", "courses-data"],
       "unblocks": ["programs"],
@@ -91,7 +91,7 @@
       "hopper": false,
       "hopper_items": [],
       "lines": [
-        { "label": "Cards that score ready", "metric": "cards_ready" },
+        { "label": "Cards with a confidence score >85%", "metric": "cards_ready" },
         { "label": "Cards waiting on a person", "metric": "cards_in_doubt" },
         { "label": "Cards missing from the M-ID membership list", "metric": "cards_missing_membership" },
         { "label": "Description", "metric": "cards_blank_description" },
