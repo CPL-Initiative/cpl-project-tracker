@@ -103,7 +103,6 @@
  "cobi_refresh.test.js": 0.5,
  "cobi_side_menu_one_line.test.js": 0.1,
  "cobi_snapshot_fixtures.test.js": 0,
- "coci_confirm_by_subject.test.js": 1.5,
  "coci_list.test.js": 2.8,
  "coci_list_assign.test.js": 3,
  "coci_list_cc_card.test.js": 2.8,

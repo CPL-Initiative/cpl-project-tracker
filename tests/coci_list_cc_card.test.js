@@ -1,26 +1,22 @@
-// The common course's card and its edits in the Courses List's panel (coci_lookup.js ccCard).
+// The common course's card in the Courses List's panel (coci_lookup.js ccCard).
 //
-// Carried from the Common Course Reference tab (unified_courses.js) before it retires into this List (SkyJujube,
-// 2026-11-04; Sam 2026-11-03: the List is each reference's one workspace). The tab's edits curators still used carry:
-// Rename (kb_curation unified_title), Set the discipline (discipline), Confirm (the discipline as it stands; a merged
-// course's confirmation is a discipline row; issue 3447). Moving a course stays in SkyView, under the re-mint playbook.
+// Its edits (the name, the common subject, a confirm) moved to the course editor in College Collections: retirement item 15,
+// tests/cc_course_editor.test.js. Moving a course stays in SkyView, under the re-mint playbook.
 //
 // WHAT THIS GUARDS:
 //   (1) a course's panel reads its common course from the reference's file, once, and shows it: name, discipline and
-//       where it came from, credit, the units it joins, whether a person confirmed it;
-//   (2) signed out: no edit words, a sign-in fold that returns to this tab;
-//   (3) ⭐ signed in: each edit writes the row the tab wrote, under the reviewer's own token and email, and says so;
-//   (4) a merged course's confirmation stamps its rows; an official C-ID or CCN course keeps its authority's title;
-//   (5) a refused save says so with the server's answer; a save since the file was built is shown as said;
-//   (6) the file failing says which file; and the carry writes only the two fields named above;
-//   (7) Check alignment beside Rename and the discipline: the name against its local courses and its discipline's other
-//       common courses, the discipline against where colleges file the same subject codes; TOP corroborates only.
+//       where it came from, credit, the units it joins, whether it is confirmed;
+//   (2) ⭐ signed in or out, one link opens the course in the course editor; no edit words, no sign-in fold, no write;
+//   (4) a confirmed course says so with its date and names no person;
+//   (5) a save since the file was built is shown as said;
+//   (6) a missing file names itself, and the tab writes no name and no second subject of a common course.
 //
 // Run from repo root: `npm test` (or `node tests/coci_list_cc_card.test.js`).
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
+const EDITS = /^Rename$|discipline$|^Confirm |^Save |^Check alignment$/;
 function txt(el) { return (el && el.textContent || "").trim().replace(/\s+/g, " "); }
 const SRC = fs.readFileSync("coci_lookup.js", "utf8");
 const LIST_SRC = fs.readFileSync("commons_list.js", "utf8");
@@ -138,75 +134,22 @@ async function openPanel(t, title, re) {
     await openPanel(t, "Tool and Equipment Applications", /Confidence/);
     check("(1) the reference's file is read once across panels", t.calls.filter((s) => s === "unified_courses_data.js").length === 1, t.calls.join(","));
     check("(1) a TOP-sourced discipline says it waits on a second signal", /from its TOP code, a last-in-line signal/.test(txt(panel(t.d))));
-    // ── (2) signed out ──
-    check("(2) ⭐ signed out, no edit words", !pword(t.d, /^Rename$|discipline$|^Confirm /));
-    const fold = Array.from(panel(t.d).querySelectorAll("details")).find((x) => /sign in to rename it/.test(txt(x.querySelector("summary"))));
-    check("(2) a sign-in fold says what signing in allows", !!fold);
-    if (fold) { fold.open = true; fold.dispatchEvent(new t.w.Event("toggle")); }
-    const kids = Array.from(panel(t.d).querySelector("." + P + "pbody").children);
-    const iDrawer = kids.findIndex((k) => k.classList.contains(P + "pdrawer")), iWrap = kids.findIndex((k) => k.classList.contains("ccl-cc-signin-wrap"));
-    check("(2) the sign-in fold never pulls the Title drawer into the common course", iWrap >= 0 && iDrawer > iWrap, iWrap + " " + iDrawer);
-    check("(2) it returns to this tab", t.w.__mounts.length === 1 && t.w.__mounts[0].returnTab === "coci-lookup", JSON.stringify(t.w.__mounts));
-  }
-
-  // ── (3) signed in: rename, discipline, confirm ──
-  {
-    const t = tab({ signedIn: true });
-    await openPanel(t, "College Composition", /Confidence/);
-    pword(t.d, /^Rename$/).click(); await until(() => t.d.getElementById("ccl-cc-name-in"));
-    const inp = t.d.getElementById("ccl-cc-name-in");
-    check("(3) Rename opens the name, filled", inp && inp.value === "College Composition");
-    inp.value = "Composition I";
-    pword(t.d, /^Save the name$/).click(); await until(() => /Renamed/.test(txt(panel(t.d))));
-    const w1 = t.writes[0] || {};
-    check("(3) ⭐ Rename writes unified_title for the common course",
-      w1.method === "POST" && w1.body && w1.body.course_id === "ENGL M1001" && w1.body.field === "unified_title" && w1.body.value === "Composition I", JSON.stringify(w1));
-    check("(3) …under the reviewer's own email and token", w1.body && w1.body.reviewer_email === "reviewer@rccd.edu" && w1.headers.Authorization === "Bearer tok.en.x");
-    check("(3) …as an upsert, the tab's Prefer", /resolution=merge-duplicates/.test(w1.headers.Prefer || ""));
-    check("(3) the card shows the new name and says the sync folds it in", /Composition I/.test(txt(panel(t.d))) && /daily sync folds it into the reference/.test(txt(panel(t.d))));
-    pword(t.d, /^Change the discipline$/).click(); await until(() => t.d.getElementById("ccl-cc-disc-in"));
-    const sel = t.d.getElementById("ccl-cc-disc-in");
-    check("(3) the discipline choices are the MQ disciplines", sel && Array.from(sel.options).map((o) => o.value).filter(Boolean).join("|") === "Construction|English|Welding");
-    sel.value = "Construction";
-    pword(t.d, /^Save the discipline$/).click(); await until(() => t.writes.length === 2 && /Set the discipline/.test(txt(panel(t.d))));
-    const w2 = t.writes[1] || {};
-    check("(3) ⭐ Set the discipline writes discipline", w2.body && w2.body.field === "discipline" && w2.body.value === "Construction", JSON.stringify(w2.body));
-    check("(3) a saved discipline reads as confirmed by the reviewer", /Confirmed by reviewer@rccd\.edu/.test(txt(panel(t.d))));
-    check("(3) …so Confirm leaves", !pword(t.d, /^Confirm /));
+    // ── (2) its edits are the course editor's ──
+    const link = panel(t.d).querySelector("a.ccl-cc-edit-link");
+    check("(2) ⭐ one link opens this course in the course editor", !!link && link.getAttribute("href") === "#commons/lists/courses/job/course/CNST%20M1009" && /CNST M1009/.test(link.getAttribute("aria-label") || ""), link && link.outerHTML);
+    check("(2) ⭐ signed out, no edit words and no sign-in fold", !pword(t.d, EDITS) && !panel(t.d).querySelector(".ccl-cc-signin") && t.w.__mounts.length === 0);
   }
   {
     const t = tab({ signedIn: true });
     await openPanel(t, "College Composition", /Confidence/);
-    const c = pword(t.d, /^Confirm English$/);
-    check("(3) Confirm names the discipline it confirms", !!c && c.getAttribute("aria-label") === "Confirm English as the discipline of ENGL M1001");
-    c.click(); await until(() => t.writes.length === 1 && /Confirmed English/.test(txt(panel(t.d))));
-    const w3 = t.writes[0] || {};
-    check("(3) ⭐ Confirm writes the discipline as it stands", w3.method === "POST" && w3.body.field === "discipline" && w3.body.value === "English");
-  }
-
-  // ── (4) merged and official ──
-  {
-    const t = tab({ signedIn: true });
-    await openPanel(t, "Tool and Equipment Applications", /Confidence/);
-    pword(t.d, /^Confirm Construction$/).click(); await until(() => t.writes.length === 1);
-    const w4 = t.writes[0] || {};
-    // Issue 3447: the PATCH that stamped validated_at was refused by the merge bots' row policy; a merged course's
-    // confirmation is a discipline row like any other, and the overlay fold sets validated_at from it.
-    check("(4) ⭐ a merged course's confirmation POSTs its discipline, never a PATCH", w4.method === "POST" && w4.body.course_id === "CNST M1009"
-      && w4.body.field === "discipline" && w4.body.value === "Construction" && w4.body.reviewer_email === "reviewer@rccd.edu", JSON.stringify(w4));
+    check("(2) ⭐ signed in, the same one link and no edit words", panel(t.d).querySelectorAll("a.ccl-cc-edit-link").length === 1 && !pword(t.d, EDITS) && !panel(t.d).querySelector("#ccl-rule-choice"));
+    // ── (4) a confirmed course ──
     await openPanel(t, "Welding I", /Confidence/);
-    check("(4) an official C-ID course keeps its authority's title", !pword(t.d, /^Rename$/) && /An official C-ID course keeps its authority's title/.test(txt(panel(t.d))));
-    check("(4) a confirmed course offers no Confirm", !pword(t.d, /^Confirm /) && /Confirmed by curator@rccd\.edu on 2026-09-01/.test(txt(panel(t.d))));
+    check("(4) ⭐ a confirmed course says so with its date, and names no person", /Confirmed on 2026-09-01/.test(txt(panel(t.d))) && !/@/.test(txt(panel(t.d))), txt(panel(t.d)).slice(0, 300));
+    check("(2) opening a card writes nothing", t.writes.length === 0, JSON.stringify(t.writes));
   }
 
-  // ── (5) refused, and saved since the file ──
-  {
-    const t = tab({ signedIn: true, refuse: 403 });
-    await openPanel(t, "College Composition", /Confidence/);
-    pword(t.d, /^Confirm English$/).click(); await until(() => /Not saved/.test(txt(panel(t.d))));
-    check("(5) ⭐ a refused save says so, with the server's answer", /Not saved: the server answered 403/.test(txt(panel(t.d))));
-    check("(5) …and the card still carries no provenance", !/Confirmed by|Not confirmed by a person/.test(txt(panel(t.d))));
-  }
+  // ── (5) saved since the file ──
   {
     const t = tab({ live: [{ field: "unified_title", value: "Composition One", reviewer_email: "x@rccd.edu", reviewed_at: "2026-11-04" }] });
     await openPanel(t, "College Composition", /Saved in COBI/);
@@ -216,60 +159,14 @@ async function openPanel(t, title, re) {
     check("(5) one read of the live rows per common course", cardReads.length === 1 && /course_id=eq\.ENGL%20M1001/.test(cardReads[0]), t.reads.join(" "));
   }
 
-  // ── (6) the file fails; the fields written ──
+  // ── (6) the file fails; what the tab never writes ──
   {
     const t = tab({ noFile: true });
     await openPanel(t, "College Composition", /did not arrive/);
     check("(6) a missing file names itself", /unified_courses_data\.js\) did not arrive/.test(txt(panel(t.d))));
   }
   {
-    const fields = (SRC.match(/field = kind === "rename" \? "unified_title" : "discipline"/) || []).length;
-    check("(6) ⭐ the carry writes two fields, unified_title and discipline", fields === 1 && !/"merge_note"|"description", value|anchor_discipline_proposal|merge_dismissed/.test(SRC));
-  }
-
-  // ── (7) Check alignment beside each edit (Sam, 2026-11-04: "We could use that feature on all our commons list views") ──
-  {
-    const t = tab({ signedIn: true });
-    await openPanel(t, "College Composition", /Confidence/);
-    pword(t.d, /^Rename$/).click(); await until(() => t.d.getElementById("ccl-cc-name-in"));
-    const inp = t.d.getElementById("ccl-cc-name-in"), hint = () => txt(t.d.getElementById("ccl-cc-hint"));
-    check("(7) Rename offers Check alignment, named for the course", !!pword(t.d, /^Check alignment$/)
-      && pword(t.d, /^Check alignment$/).getAttribute("aria-label") === "Check the alignment of the name typed for ENGL M1001");
-    input(t.w, inp, "Critical Thinking and Writing");
-    pword(t.d, /^Check alignment$/).click();
-    check("(7) ⭐ a name another common course of its discipline carries: join in SkyView, or tell apart",
-      /ENGL M1002 already carries this name in English/.test(hint()) && /Recommendation: the name is ENGL M1002's\. If they are one course, join them in SkyView/.test(hint()), hint());
-    input(t.w, inp, "ENGL 101 Composition");
-    check("(7) a keystroke clears the old check", t.d.getElementById("ccl-cc-hint").hidden && hint() === "");
-    pword(t.d, /^Check alignment$/).click();
-    check("(7) a course code in the name: drop it", /Recommendation: drop a course code from the name\./.test(hint()), hint());
-    input(t.w, inp, "College Composition");
-    pword(t.d, /^Check alignment$/).click();
-    check("(7) its own local courses are counted, and a clean name reads well", /1 of its 3 local courses carries this title/.test(hint())
-      && /Recommendation: the name reads well against its local courses\./.test(hint()), hint());
-    pword(t.d, /^Cancel$/).click(); await until(() => pword(t.d, /^Change the discipline$/));
-    pword(t.d, /^Change the discipline$/).click(); await until(() => t.d.getElementById("ccl-cc-disc-in"));
-    const sel = t.d.getElementById("ccl-cc-disc-in");
-    sel.value = "Construction";
-    pword(t.d, /^Check alignment$/).click();
-    check("(7) ⭐ a discipline against where colleges file the same subject code, and the re-mint a move means",
-      /of the 3 other common courses whose colleges file them under ENGL, 2 sit in English, 1 sits in Construction/.test(hint())
-      && /a move leaves ENGL for Construction's Common SUBJ at the next re-mint/.test(hint())
-      && /Recommendation: consider English: 2 of the 3 sit there, against 1 for Construction/.test(hint()), hint());
-    sel.value = "English"; sel.dispatchEvent(new t.w.Event("change"));
-    check("(7) a new choice clears the old check", t.d.getElementById("ccl-cc-hint").hidden);
-    pword(t.d, /^Check alignment$/).click();
-    check("(7) the discipline the subject codes agree with", /Recommendation: English agrees with where colleges file these subject codes\./.test(hint()), hint());
-    check("(7) Check alignment writes nothing", t.writes.length === 0, JSON.stringify(t.writes));
-  }
-  {
-    const t = tab({ signedIn: true });
-    await openPanel(t, "Tool and Equipment Applications", /Confidence/);
-    pword(t.d, /^Change the discipline$/).click(); await until(() => t.d.getElementById("ccl-cc-disc-in"));
-    pword(t.d, /^Check alignment$/).click();
-    const h = txt(t.d.getElementById("ccl-cc-hint"));
-    check("(7) ⭐ a TOP-sourced discipline is said to corroborate only, and with no second signal the person decides",
-      /came from a TOP code, which corroborates and never decides/.test(h) && /Recommendation: keep Construction unless a person knows better; no second signal speaks to it\./.test(h), h);
+    check("(6) ⭐ this tab writes no name and no second subject of a common course", !/field: "unified_title"|field: "cross_listed_disciplines"/.test(SRC));
   }
 
   let pass = 0;
