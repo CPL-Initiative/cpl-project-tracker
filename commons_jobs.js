@@ -580,7 +580,8 @@
     /* A college's whole name or short name is tried first: Mission College is also inside Los Angeles Mission College. */
     function whole(x) { return plainKey(x.slug) === at || plainKey(x.college) === at; }
     var one = at && ((F[LOCAL] || {}).colleges || []).some(whole);
-    if (at) L = L.map(function (x) { return codesOnly(x, function (o) { return one ? whole(o) : plainKey(o.college).indexOf(at) >= 0; }); }).filter(Boolean);
+    /* Read again from the colleges left, so one college's code shows that college's reading. */
+    if (at) L = L.map(function (x) { var left = x.open.filter(function (o) { return one ? whole(o) : plainKey(o.college).indexOf(at) >= 0; }); return left.length ? codesItem(left, named) : null; }).filter(Boolean);
     exact = L.filter(function (x) { return plainKey(x.code) === want; });
     /* As it was typed first: AC/R and ACR are two codes at one college. */
     function typed(x) { return x.code.toUpperCase() === (cut < 0 ? String(text) : text.slice(0, cut)).trim().toUpperCase() ? 0 : 1; }
