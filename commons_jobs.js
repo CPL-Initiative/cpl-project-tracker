@@ -516,6 +516,40 @@
         catalog: d.side === "catalog" ? d.catalog_courses || 0 : 0, side: d.side, address: /^https?:\/\//i.test(d.address || "") ? d.address : "", nameFrom: NAME_FROM[d.title_source] || d.title_source || "", none: none, open: codeOpen(d, o.call) };
     });
   }
+  /* One statewide answer for a code covers every college that uses its letters. This finds the codes whose own printed name says something else: at
+     least three colleges file that name under one other common subject, and at least three times as many as file it where this code sits. A person's
+     answer stands, and COBI's own pick read the name already. */
+  function nameKey(s) { return plainKey(String(s || "").replace(/&/g, " and ")); }
+  function nameHomes(rows) {
+    var by = {};
+    rows.forEach(function (o) {
+      var d = o.d, k = nameKey(d.printed_name), t; if (!k || !d.common || d.title_state === "not_a_subject") return;
+      t = by[k] = by[k] || {}; (t[d.common] = t[d.common] || {})[o.x.slug] = true;
+    });
+    return by;
+  }
+  function pointsElsewhere(d, homes) {
+    var t = homes[nameKey(d.printed_name)], best = null, own;
+    if (!t || d.common_source !== "statewide_filing" || !d.credit_courses || d.title_state === "not_a_subject") return null;
+    own = Object.keys(t[d.common] || {}).length;
+    Object.keys(t).sort().forEach(function (c) { var n = Object.keys(t[c]).length; if (c !== d.common && (!best || n > best.n)) best = { code: c, n: n, own: own }; });
+    return best && best.n >= 3 && best.n >= 3 * own ? best : null;
+  }
+  /* Two readings each: the subject its name points to, and the one it sits under now. Choosing the second keeps it there, as a person's answer. */
+  function codenamesItems(F) {
+    var named = subjectNames(F), rows = localRows(F), homes = nameHomes(rows), by = {};
+    rows.forEach(function (o) {
+      var x = o.x, d = o.d, e = pointsElsewhere(d, homes), k; if (!e || !named[e.code]) return;
+      k = plainKey(d.code) + "|" + nameKey(d.printed_name) + "|" + d.common;
+      (by[k] = by[k] || []).push({ id: "SUBJ:" + x.slug + "|" + d.code + "|credit", slug: x.slug, college: x.college, code: d.code, name: d.printed_name, n: d.credit_courses, now: "under " + d.common + " " + (named[d.common] || "") + ", the statewide list",
+        wants: false, renamed: d.title_state === "person", call: o.call, sits: d.common, pick: { code: e.code, conf: Math.round(100 * e.n / (e.n + e.own)),
+          why: count(e.n, "college files", "colleges file") + " this name under " + e.code + " " + named[e.code] + ", and " + e.own + " under " + d.common } });
+    });
+    return Object.keys(by).map(function (k) {
+      var x = codesItem(by[k].sort(function (a, b) { return b.n - a.n || (a.college < b.college ? -1 : 1); }), named), sits = x.open[0].sits;
+      return named[sits] && x.reads[0] ? Object.assign({}, x, { reads: [x.reads[0], { ruling: "move", to: [named[sits]], conf: 100 - x.reads[0].conf, why: "One statewide answer for the letters " + x.code + " puts it there", n: x.n }] }) : x;
+    }).sort(codesOrder);
+  }
   function codesItems(F, all) {
     var recs = {}, named = subjectNames(F), by = {};
     ((F[PICKS] || {}).colleges || []).forEach(function (x) { (x.rows || []).forEach(function (r) { recs[x.slug + "|" + r.code] = r; }); });
@@ -682,6 +716,7 @@
   ROUNDS.codes = { items: codesItems, figures: codesFigures, said: codesSaid, lacks: codesLacks, line: codesLine, facts: codesFacts, check: codesCheck, noun: "local code", hold: "_CCR_LIST::codes::",
     answers: [["move", "Give it a common subject"], ["name", "Correct its name"], ["none", "It is not a subject"]], to: "Its common subject", two: "COBI’s picks differ from college to college. The one that covers the most courses is first.",
     note: "A save files this code at the colleges listed here. It changes no other college.", find: "Find a local code", start: codesStart, less: codesLess, rest: codesRest, order: codesOrder, after: codesAfter };
+  ROUNDS.codenames = Object.assign({}, ROUNDS.codes, { items: codenamesItems, hold: "_CCR_LIST::codenames::", find: "", two: "The first is where its name points. The second is where it sits now, and choosing it keeps it there." });
 
   var NOSUBJ_LIST = "kb/exhibit_subject_out/worklist.json", SUBJECT_NAMES = "kb/discipline_canonical_subj4.json";
   var JOBS = {
@@ -716,6 +751,11 @@
     codes: { list: "subjects", name: "Local subject codes with no curated common subject", files: [LOCAL, PICKS, CALLS, SUBJECT_NAMES], pick: function (F) {
       var open = codesItems(F);
       return { words: "the local subject codes with no curated common subject", round: open, find: function (text, live) { return codesFound(F, text, live); },
+        items: open.map(function (x) { return { key: x.key, title: x.key, note: count(x.open.length, "college", "colleges") + ", " + count(x.n, "course", "courses") }; }) };
+    } },
+    codenames: { list: "subjects", name: "Local subject codes whose name points to another common subject", files: [LOCAL, CALLS, SUBJECT_NAMES], pick: function (F) {
+      var open = codenamesItems(F);
+      return { words: "the local subject codes whose name points to another common subject", round: open,
         items: open.map(function (x) { return { key: x.key, title: x.key, note: count(x.open.length, "college", "colleges") + ", " + count(x.n, "course", "courses") }; }) };
     } },
     held: { list: "subjects" }, titles: { list: "subjects" }, subjrule: { list: "subjects" },
