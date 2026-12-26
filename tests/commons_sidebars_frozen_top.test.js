@@ -1,7 +1,7 @@
 // Every sidebar resizes, and its top row stays frozen (Sam, 2026-11-22, in session, S705: "the sidebar needs to be
 // adjustable width and the top row, including the close button, should be frozen to the tope as you scroll--this is a
 // rule to apply to all side bars"; cpl_memory r-sidebars-resize-and-frozen-top-sam-2026-11-22). The Subjects panel was
-// first (tests/commons_subjects_tools.test.js); S712 converts the two other Commons side panels.
+// first and left with the old Subjects page (retirement item 14); S712 converts the two other Commons side panels.
 //
 // WHAT THIS GUARDS:
 //   (1) College Data Collection's panel (commons_data.js, #collect/...): the top row, Close included, sits in one

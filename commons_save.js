@@ -99,7 +99,7 @@
   }
 
   /* put(rows): kb_curation saves, each { course_id, field, value }. The value is sent as given (a string; an object
-     is JSON-encoded the way commons_subjects.js writes it). reviewer_email is always the signed-in email.
+     is JSON-encoded, as the daily build reads it). reviewer_email is always the signed-in email.
      A row with stamp: true also carries reviewed_at, this moment: an upsert keeps a row's FIRST reviewed_at, and the
      nightly exhibit fold re-points a reviewed title only for a newer save (kb/_fold_unclassified.py, its revise lane).
      Stamped and plain rows go in separate batches, because PostgREST refuses a batch whose rows differ in keys. */

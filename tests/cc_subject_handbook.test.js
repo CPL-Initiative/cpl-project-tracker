@@ -26,7 +26,7 @@ F[SMALL] = read(made); F[MQ] = read(MQ); F[NCT] = read(NCT);
 const H = F[MQ], T = F[NCT].titles, ours = read("kb/discipline_canonical_subj4.json").disciplines, names = Object.keys(ours);
 /* The handbook's own row for each of our subjects, found here without the page's help: the one under our name, or the only one. */
 const all = {}; H.rows.forEach((r) => (all[r.code] = all[r.code] || []).push(r));
-const own = {}; names.forEach((n) => { const L = all[ours[n].canonical_subj4] || []; own[n] = L.length > 1 ? L.filter((r) => r.name === r.our_name)[0] : L[0]; });
+const own = {}; names.forEach((n) => { const L = all[ours[n].canonical_subj4] || []; const mine = L.length > 1 ? L.filter((r) => r.name === r.our_name)[0] : L[0]; own[n] = mine && Object.assign({}, mine, { types: Array.from(new Set(mine.types.concat(...L.map((r) => r.types || [])))) }); });
 
 function mount(tail, gone) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="commons-root"></div></body></html>', { url: "https://example.org/index.html#commons/lists/" + tail, runScripts: "dangerously" }), w = dom.window, store = { cpl_team_pass: "phrase" };
@@ -83,6 +83,10 @@ const value = (r, label) => ((r.fields || []).filter((f) => f.label === label)[0
   check("(E) ⭐ a common subject's details lead to its noncredit titles, and say how many", link && link.getAttribute("href") === "#commons/lists/noncredit_titles/under/" + code && new RegExp("under " + code + " \\(" + per[code] + "\\)$").test(txt(link)), name + ": " + txt(link));
   await p.go("noncredit_titles/under/" + code);
   check("(E) ⭐ and the list shows exactly those", new RegExp("of " + per[code] + " loaded").test(p.note()) && p.$$(".ccol-table tbody tr").every((tr) => txt(tr).indexOf(code + " ") > 0) && p.$$(".ccol-table tbody tr").length === Math.min(40, per[code]) && new RegExp("^Under " + code + " ").test(txt(p.$$('#ccol-panel .ccol-tools [aria-pressed="true"]').pop())), p.note());
+  const kin = () => p.$$("a.ccol-ai-go").map((a) => a.getAttribute("href")).filter((h) => /^#commons\/lists\/noncredit_titles\/under\//.test(h)).join();
+  await p.press(p.$(".ccol-table tbody .ccol-item-btn")); const sib = kin();
+  await p.go("noncredit_titles/none"); await p.press(p.$(".ccol-table tbody .ccol-item-btn"));
+  check("(E) ⭐ a noncredit title's details lead to its sibling titles, and a title with no common subject has no such link", sib === "#commons/lists/noncredit_titles/under/" + code && /None yet/.test(txt(p.$(".ccol-table tbody tr"))) && kin() === "", sib + " | " + kin());
   await p.go("subjects/Accounting"); await p.press(p.$(".ccol-table tbody .ccol-item-btn"));
   check("(E) a subject with none offers no link", !per.ACCT && !p.$("#ccol-subject-noncredit") && /Certified Public Accountant/.test(p.said("Title 5 rule")), p.said("Title 5 rule"));
   /* (D) */

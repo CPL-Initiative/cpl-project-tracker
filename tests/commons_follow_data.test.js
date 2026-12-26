@@ -153,7 +153,7 @@ function courseRows(O, k) {
   check("(5) every PR keeps the CDC integrations file current, and the daily build leaves it alone",
     /_build_cdc_sharing\.py[^\n]*--check/.test(CG) && !/_build_cdc_sharing\.py/.test(BUILD));
   check("(5) no Commons file reads the checkpoint-only kb/status/subjects.json",
-    ["commons_canonical_lists.js", "commons_jobs.js", "commons_front.js", "commons_subjects.js", "commons_eta_clock.js"].every((f) => !/status\/subjects\.json/.test(fs.readFileSync(f, "utf8"))));
+    ["commons_canonical_lists.js", "commons_jobs.js", "commons_front.js", "commons_eta_clock.js"].every((f) => !/status\/subjects\.json/.test(fs.readFileSync(f, "utf8"))));
 
   const fails = results.filter((r) => !r[1]);
   results.forEach((r) => console.log((r[1] ? "  ok   " : "  FAIL ") + r[0] + (r[1] || r[2] == null ? "" : "  -- " + String(r[2]).slice(0, 400))));

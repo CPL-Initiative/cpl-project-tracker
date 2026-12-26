@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Sync a person's saved subject decisions from kb_curation into kb/status/subject_decisions.json (#3655).
 
-The Subjects page (#commons/subjects, commons_subjects.js) saves a person's decision as one kb_curation row, and the
-Local subjects List (csr_local_subjects.js) files a code under an MQ discipline statewide. The page overlays its saves
-in the browser; this daily step commits them, so the builders honor them (kb/subject_decisions.py reads the file):
+College Collections (#commons, the local codes round in commons_jobs.js) saves a person's decision as one kb_curation row, as
+the old Subjects page did until December 2026, and the Local subjects List (csr_local_subjects.js) files a code under an MQ
+discipline statewide. The round shows its saves at once in the browser; this daily step commits them, so the builders honor them (kb/subject_decisions.py reads the file):
 kb/_build_local_subject_titles.py, kb/_held_subject_codes.py and the pile mint dry run (kb/_pile_mint_dryrun.py).
 
 THE READ. PostgREST with the public anon key the page ships (cpl_session.js; SUPABASE_ANON_KEY overrides), asking

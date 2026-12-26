@@ -118,7 +118,7 @@ def local_titles(root):
 
 
 def shard_of(code):
-    """The course file a code's courses sit in: its first character when a letter or digit, else "_" (commons_subjects.js agrees)."""
+    """The course file a code's courses sit in: its first character when a letter or digit, else "_"."""
     ch = str(code or "")[:1].upper()
     return ch if re.match(r"^[A-Z0-9]$", ch) else "_"
 

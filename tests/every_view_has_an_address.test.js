@@ -125,32 +125,16 @@ const READS_OWN_ROUTE = { "exhibits": 1, "program-requirements": 1, "credential-
     /a\[0\] === "course" \? String\(a\[1\]/.test(COMMONS) && /return OVER\.course \? "commons\/course\/" \+ OVER\.course : OVER\.bar;/.test(COMMONS));
   check("(E) ⭐ commons/bar/<tab> opens from its arrival and reports its address",
     /a\[0\] === "bar" \? "commons\/bar\/"/.test(COMMONS) && /if \(LISTS\.on\) return overAddress\(\) \|\| listsAddress\(\);/.test(COMMONS));
-  // The Subjects list (S694): #commons/subjects, #commons/subjects/<college slug> and #commons/subjects/disagree.
-  // The round trips are in tests/commons_subjects.test.js (4, 5).
-  const SUBJJS = fs.readFileSync("commons_subjects.js", "utf8");
-  check("(E) ⭐ commons/subjects[/<college>] opens from its arrival and reports its address",
-    /a\[0\] === "subjects"/.test(COMMONS) && /CPL_COMMONS_SUBJECTS\.address\(\) : "commons\/subjects"/.test(COMMONS)
-    && /"commons\/subjects\/" \+ encodeURIComponent\(S\.view\)/.test(SUBJJS));
+  // The old Subjects page is gone (retirement item 14 of docs/reference/commons_views_retirement_plan.md): every address it had opens a list of
+  // College Collections, from one row of commons_addresses.js. Each landing is in tests/old_addresses_land.test.js.
+  const lands = require("../commons_addresses.js").lands, HAD = ["", "/all", "/mq", "/held", "/statewide", "/disagree", "/noncredit", "/rapid", "/cerritos", "/cerritos/MATH"];
+  check("(E) ⭐ commons/subjects and every view it had open a list of College Collections",
+    HAD.every((v) => /^#commons\/lists\/(subjects|local_codes|noncredit_titles)/.test(lands("commons/subjects" + v) || "")), HAD.map((v) => lands("commons/subjects" + v)).join(" "));
   const LISTSJS = fs.readFileSync("commons_canonical_lists.js", "utf8");
   check("(E) ⭐ commons/lists[/<tab>] opens from its arrival and reports its address",
     /a\[0\] === "lists"/.test(COMMONS) && /CPL_CANONICAL_LISTS\.address\(\) : "commons\/lists"/.test(COMMONS)
     && /return "commons\/lists\/" \+ tab \+ tail/.test(LISTSJS)
     && /state\.queueFilter/.test(LISTSJS));
-  // The held codes (S695): #commons/subjects/held, the same address path; the round trip is in
-  // tests/commons_subjects_held.test.js (1, 5).
-  check("(E) commons/subjects/held is a view of the Subjects list's address", /var HELD = "held"/.test(SUBJJS) && /S\.view === HELD/.test(SUBJJS));
-  // The lightning round (S737): #commons/subjects/rapid, the same address path; the round trip is in
-  // tests/commons_subjects_rapid.test.js (6).
-  check("(E) commons/subjects/rapid is a view of the Subjects list's address", /var RAPID = "rapid"/.test(SUBJJS) && /S\.view === RAPID/.test(SUBJJS)
-    && /view === MQ \|\| view === RAPID;/.test(SUBJJS));
-  // S719: the MQ view (#commons/subjects/mq), its code sidebar (mq/code/<COMMON>), the statewide list filtered to a
-  // code (statewide/code/<COMMON>) and a second sidebar (.../courses/<LOCAL>, .../colleges/<LOCAL>) are parts of the
-  // Subjects list's address, read by render and reported by address(); the round trips are in
-  // tests/commons_subjects_mq.test.js (1, 2, 4).
-  check("(E) ⭐ commons/subjects/mq, its sidebars and the statewide code filter carry their address",
-    /var MQ = "mq"/.test(SUBJJS) && /S\.view === MQ && MQS\.code \? "\/code\/" \+ MQS\.code/.test(SUBJJS)
-    && /SWS\.filter === "code" && SWS\.common \? "\/code\/" \+ SWS\.common/.test(SUBJJS)
-    && /"\/" \+ STACK\.second\[0\] \+ "\/" \+ STACK\.second\[1\]/.test(SUBJJS) && /if \(seg\[1\] === "code" && seg\[2\]\)/.test(SUBJJS));
   check("(E) a college's hand-over pane carries its address", /handover: 0/.test(DATAJS) && /p\.k === "handover"/.test(DATAJS));
   // #3310: a module beside commons_data.js adds its views to VIEWS, so each opens from #collect/<view> by the
   // same parser; Data elements and sharing is the first (#collect/sharing). The round trip is in
