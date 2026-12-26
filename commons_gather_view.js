@@ -52,9 +52,10 @@
     if (api) { api.render(node); return node; }
     say(node, "status", "Loading today's common courses and their local courses…");
     load().then(function () {
-      if (node !== shown) return;   /* the view was drawn again, or left, while its files loaded */
+      if (node !== shown || !node.isConnected) return;   /* the view was drawn again, or left, while its files loaded */
       api = make(host);
       node.textContent = ""; api.render(node);
+      host.setWords(wordsOf(api.address()));   /* the words in Gather's own order, so a link typed in another order is the same gather on the next draw */
     }, function (e) { say(node, "alert", "Gather could not be loaded (" + (e && e.message ? e.message : e) + "). Reload the page to try again."); });
     return node;
   }

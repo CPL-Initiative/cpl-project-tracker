@@ -121,6 +121,13 @@ const ready = (x) => until(() => rowOf(x, "PEDS M1029"));
   const css0 = V.w.getComputedStyle.bind(V.w); V.w.getComputedStyle = (n, p) => (isBox(n) ? { overflowY: "auto", getPropertyValue: () => "" } : css0(n, p));
   V.boot(); await ready(V);
   check("(8) ⭐ the bar scrolls to the row of views, whose place is as tall as the bar", await until(() => Array.from(V.d.querySelectorAll("#cmf-cview, #cmf-cview *")).some((n) => n.scrollTop === 300)) && V.d.getElementById("cmf-cview-cdc-more").style.minHeight === "400px", V.d.getElementById("cmf-cview-cdc-more").style.minHeight);
+  // (9) COBIx on #5526: a link whose words stand in another order, and a person who leaves before the files arrive
+  const O = open("#commons/bar/more/gather?to=PEDS%20M1029&w=adapt"); O.boot(); await ready(O);
+  check("(9) ⭐ a link in another order opens, and the address takes Gather's own order", await until(() => O.w.location.hash === "#commons/bar/more/gather?w=adapt&to=PEDS%20M1029"), O.w.location.hash);
+  const GONE = open("#commons/bar/more/gather?w=adapt"); GONE.boot(); await until(() => /Loading today/.test(txt(GONE.d.querySelector(".cdd"))));
+  const left = Array.from(GONE.d.querySelectorAll('.cdd [role="status"]')).filter((p) => /Loading today/.test(txt(p)))[0].parentNode; left.remove();
+  await until(() => HEAVY.every((f) => GONE.loads.includes(f))); await sleep(150);
+  check("(9) ⭐ one who left before the files came gets nothing drawn behind them", !left.querySelector(".cg-wrap") && /Loading today/.test(txt(left)), txt(left).slice(0, 120));
   // (6) a file that does not arrive
   for (const f of ["unified_courses_members.js", "coci_lookup.js"]) {
     const M = open("#commons/bar/more/gather?w=adapt", { missing: f }); M.boot();

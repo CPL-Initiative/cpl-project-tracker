@@ -118,7 +118,7 @@
     "coci_list_topics.test.js": 7,
     "coci_lookup.test.js": 32,
     "coci_progress.test.js": 33,
-    "collect_gather.test.js": 22,
+    "collect_gather.test.js": 24,
     "college_activity.test.js": 11,
     "college_activity_applied_rate.test.js": 16,
     "college_activity_default_credit.test.js": 91,

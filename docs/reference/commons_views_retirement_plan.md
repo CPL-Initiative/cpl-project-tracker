@@ -277,9 +277,9 @@ it touches writes, sign-in, workflows or pages.yml, which makes it high-risk and
     corrected name, *not a subject*) are the codes round, `#commons/lists/subjects/job/codes`, with COBI's pick in place of the nightly guesses.
     The handbook's lines and the noncredit titles sit on the common subjects. `commons_subjects.js` and the 14 tests that only drew it are gone,
     and each old address lands on its new home (`commons_addresses.js`). Saved rows and their readers stay.
-    **Left:** no page reads `kb/status/statewide_code_courses/`
-    or `kb/status/subject_title_guesses.json` now. The daily build reads the first (`kb/_build_local_subject_recommendations.py`), so a PR
-    of its own ends only that folder's published copy (11 MB), and retires the second.
+    No page reads `kb/status/statewide_code_courses/` or `kb/status/subject_title_guesses.json` now. The first stays in the repository, because
+    the daily build reads it (`kb/_build_local_subject_recommendations.py`); its published copy (11 MB) is gone. The second is gone; its last
+    copy is in git at `74476e44`.
 15. **Done (S879), in three parts:** the editor is a round of its own, `#commons/lists/courses/job/course/<number>`, so the confirm round stays
     as it was. The old card links there, and the old list keeps only its local courses. Gather is a view of the Collect bar, `#commons/bar/more/gather`. **Left out:** moving one college's course to
     another common subject (`CRS:`, five saves ever, the last on November 24). The step as written:
