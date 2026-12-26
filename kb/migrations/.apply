@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-26_s879_table_grants_match_row_rules.sql
-name=s879_table_grants_match_row_rules
+file=kb/migrations/2026-12-26_s879_students_per_credential_daily.sql
+name=s879_students_per_credential_daily

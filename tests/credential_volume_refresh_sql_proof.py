@@ -12,6 +12,8 @@ committed files themselves, over invented students, and proves:
   (5) a view that broke the k=10 rule makes the promotion raise, and the live rows stay exactly as they were;
   (6) anon reads the views and can run neither function; service_role can run both;
   (7) no student row is deleted by any of it, and the rollback restores the hand-refreshed state.
+  (8) the nightly count by credential (S879) holds one row per credential with a student, small ones true; a rerun writes over
+      its own night alone; visitors cannot read it, nobody signed in can write it; its undo keeps the nights saved.
 
 It reuses tests/library_publishing_sql_proof.py's throwaway cluster; with no Postgres binaries it prints SKIP and
 exits 0.
@@ -31,6 +33,7 @@ def read(p):
 
 MIG = "kb/migrations/2026-12-25_s876_credential_volume_nightly_refresh"
 FORWARD, ROLLBACK = read(MIG + ".sql"), read(MIG + "_rollback.sql")
+DAILY = "kb/migrations/2026-12-26_s879_students_per_credential_daily"
 RECORD, PROMOTE = read("kb/supabase_credential_volume.sql"), read("kb/supabase_map_promote_custom_reports.sql")
 
 _spec = importlib.util.spec_from_file_location("libproof", os.path.join(ROOT, "tests/library_publishing_sql_proof.py"))
@@ -59,7 +62,7 @@ create function public.team_pass_ok() returns boolean language sql stable as $$ 
               f"create table public.{p}map_ace_exhibit_titles (exhibit_id text, title text, cpl_type_code text);"
               for p in ("", "stg_")) + """
 create table public.map_college_goal2 (college_id int, dest text, suppressed boolean, students int, rows_n int);
-create table public.map_data_loads (table_name text, source_rows bigint, loaded_rows bigint, reconciled boolean, note text);
+create table public.map_data_loads (table_name text, source_rows bigint, loaded_rows bigint, reconciled boolean, note text, loaded_at timestamptz not null default now());
 create table public.map_colleges (college_id int primary key, college_name text);
 insert into public.map_colleges values (1, 'North'), (2, 'South'), (3, 'East');
 create table public.chatbox_exhibits (exhibit_id text, exhibit_title text);
@@ -155,6 +158,32 @@ def main():
             out = val(f"select has_function_privilege('anon', 'public.{f}', 'execute'), has_function_privilege("
                       f"'authenticated', 'public.{f}', 'execute'), has_function_privilege('service_role', 'public.{f}', 'execute');")
             check(f"{f}: closed to anon and authenticated, open to service_role", out == "f|f|t", out)
+
+        # (8) The nightly count by credential, from the committed file itself.
+        ok, _, err = one("begin;" + read(DAILY + ".sql") + "commit;")
+        check("the nightly count applies and saves its first set", ok, err)
+        rows = ("select coalesce(string_agg(unified_title || ':' || students, ', ' order by unified_title), 'none') "
+                "from map_credential_students_daily where load_date %s '2026-01-01';")
+        check("one row per credential with a student, a small count kept true",
+              val(rows % ">") == "AP Psychology:31, Small Program:9, Welding and Cutting:20", val(rows % ">"))
+        one("insert into map_credential_students_daily (load_date, unified_title, students, colleges_with_students) "
+            "values ('2026-01-01', 'AP Psychology', 5, 1); delete from map_student_credit where exhibit_id = 'WELD';")
+        ok, out, err = one("select save_map_credential_students_daily();", SERVICE)
+        check("the same night writes over itself", ok and '"credentials": 2' in out and '"written_over": 3' in out, out + err)
+        check("a credential with no student left has no row, and the other night stands as it was",
+              val(rows % ">") == "AP Psychology:31, Small Program:9" and val(rows % "=") == "AP Psychology:5", val(rows % ">"))
+        t, f = "'public.map_credential_students_daily'", "'public.save_map_credential_students_daily()'"
+        out = val(f"select has_table_privilege('anon', {t}, 'select'), has_table_privilege('authenticated', {t}, 'insert'), "
+                  f"has_table_privilege('authenticated', {t}, 'select'), has_function_privilege('anon', {f}, 'execute'), "
+                  f"has_function_privilege('authenticated', {f}, 'execute'), has_function_privilege('service_role', {f}, 'execute');")
+        check("closed to visitors, read only when signed in, written by the jobs alone", out == "f|f|t|f|f|t", out)
+        ok, out, err = one("select count(*) from map_credential_students_daily;", SERVICE.replace("service_role", "authenticated"))
+        check("a signed-in account that is no reviewer reads no row", ok and out == "0", out + err)
+        one("truncate map_data_loads;")
+        ok, _, err = one("select save_map_credential_students_daily();", SERVICE)
+        check("with no promoted load on file it saves nothing", not ok and "no promoted load" in err, err)
+        ok, _, err = one("begin;" + read(DAILY + "_rollback.sql") + "commit;")
+        check("its undo keeps the nights saved", ok and val("select count(*) from map_credential_students_daily_kept;") == "3", err)
 
         # (5) Break the rule the way a careless edit would, and promote.
         for label, old, new, word in (

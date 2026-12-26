@@ -279,6 +279,8 @@ def run_main(catalog_rows, argv=(), bend_sbs=None):
             seen["ace_rpc"] += 1
             n = len(body["p_rows"])
             return 200, json.dumps({"sent": n, "added": n, "seen_again": 0, "held": n}).encode()
+        if path == sync.CREDENTIAL_COUNTS_RPC:              # the night's students per credential, saved after the promotion
+            return 200, json.dumps({"load_date": "2026-12-26", "credentials": 1, "written_over": 0}).encode()
         return 200, b"[]"                                   # cr_reference_decisions, for the self-recall line
 
     def promote(key):
