@@ -10,13 +10,13 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (04:32Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (04:35Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **CHECKPOINT DONE: [#5506](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5506)** (light; MERGED 03:28Z). Three memory rows written, `proposed`, each logged: `p-page-file-must-be-published-s879`, `p-retired-page-strands-its-controls-s879`, `o-key-numbers-open-what-they-count-s879`. No friction issue this time. The older live notes, whole: `cc1/notes_before_cp3.md`, and this branch's commit `1160ed4b`.
 
 **#5505 merged 03:44Z and #5502 are both read back live (03:58Z):** the Sources tab draws 321 rows with no internal name and no garbled time, and the site runs `main`'s `commons_front.js` and `commons_data.js`. Left from COBIx, optional: `UTC` in `kb/_collect_hunts.py` could also read `+00:00` (one example); take it with the next PR that touches that file.
 
-**[#5507](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5507), CC step 8, the removal, MERGED 04:31Z (`1ac52ca1`),** unsubscribed. **Next:** once Pages has published it, read it back live (`node cc1/live20.js` for the 20 old addresses, `node cc1/live_hunts.js` for the page); then the closing `/checkpoint` (with the handoff and the vault note), and tell Sam it is a good point for a new session.
+**[#5507](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5507), CC step 8, the removal, MERGED 04:31Z (`1ac52ca1`),** unsubscribed. Read back live 04:36Z: 20 of 20 old addresses land in College Collections, the Sources tab draws its 321 rows, no page error. **Next:** the `/checkpoint` (it saves; keep working after it) (with the handoff and the vault note), and tell Sam it is a good point for a new session.
 
 **Follow-up 1 IS OPEN: [#5508](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5508)** (the Commons opens without the model file; both of COBIx's options on #5507), head `86ac257c`, worktree `cc1/wt_load`, labeled, ready, subscribed. A background task posts its Ready line once `test` passes (`cc1/ready_5508.md`). All 74 tests that read `commons.js` pass; a cold load in a browser asks for 231 KB less.
 
