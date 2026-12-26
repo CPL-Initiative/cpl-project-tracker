@@ -91,7 +91,7 @@ function tab(opts) {
     if (/kb_curation/.test(url) && init.method) {
       const body = JSON.parse(init.body || "null");
       writes.push({ url: url, method: init.method, body: body });
-      const refused = (opts.refuse && body && body.field === "ccr_procedure_request") || (opts.refuseDisc && body && !Array.isArray(body) && body.field === "discipline");
+      const refused = (opts.refuseKeep && Array.isArray(body) && body.some((b) => b.field === "ccr_procedure_request")) || (opts.refuse && body && body.field === "ccr_procedure_request") || (opts.refuseDisc && body && !Array.isArray(body) && body.field === "discipline");
       return Promise.resolve({ ok: !refused, status: refused ? 403 : 201, json: () => Promise.resolve(null) });
     }
     if (/kb_curation/.test(url) && /ccr_procedure_request/.test(url)) {
@@ -387,6 +387,17 @@ function noForm(t) {
     check("(13) ⭐ with every course of the card accepted, the card's own Keep is saved", kp.mid === "CNST M1009" && kp.ruling === "keep", JSON.stringify(kp));
     await until(() => !rowOf("Tool and Equipment Applications"));
     check("(13) and the card leaves the list", !rowOf("Tool and Equipment Applications"));
+  }
+  {
+    // The Accept lands and the card's Keep is refused: the row says so, the card stays in doubt, and the page does not ask again on each draw.
+    const t = tab({ signedIn: true, refuseKeep: true });
+    const row = () => dataRows(t.d).find((r) => txt(cell(r, t.d, "Title")).indexOf("Tool and Equipment Applications") === 0);
+    await until(() => row() && row().querySelector(".ccl-row-acts button"));
+    Array.from(row().querySelectorAll(".ccl-row-acts button")).find((b) => txt(b) === "Accept").click();
+    await until(() => row() && /server answered 403/.test(txt(row())));
+    check("(13) ⭐ a refused Keep says so on the row, and the card stays in doubt", !!row() && /Accepted under CNST M1009.*The card stays in doubt\. Not saved: the server answered 403/.test(txt(row())), row() && txt(row()));
+    t.w.dispatchEvent(new t.w.Event("cpl-session-changed")); await sleep(60);
+    check("(13) ⭐ it is asked once, however often the page draws again", t.writes.filter((w) => Array.isArray(w.body)).length === 1, String(t.writes.length));
   }
   {
     const t = tab({});

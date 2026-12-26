@@ -1295,7 +1295,12 @@
      rows the doubt round writes (commons_jobs.js), in one request: the reason, and the discipline, without which the fold does not count the ruling
      (RULING_NEEDS). Every other edit of a common course is the course editor's, in College Collections (retirement item 15). */
   function ccKeep(c, card) {
-    function fail(words) { CC.busy = false; CC.said[c.id] = words; ccRedraw(); }
+    /* Said on the card's rows too, where Accept was pressed. MEMB.kept stays set: afterMember runs on every draw, so clearing it would ask without end. */
+    function fail(words) {
+      CC.busy = false; CC.said[c.id] = words;
+      membersOf(c.id).forEach(function (x) { MEMB.said[assignKey(x.ctrl)] = "The card stays in doubt. " + words; });
+      ccRedraw();
+    }
     CC.busy = true; CC.said[c.id] = "Saving…"; ccRedraw();
     ccFresh().then(function (sess) {
       if (!sess) return fail("Your sign-in has ended. Sign in again, then save.");

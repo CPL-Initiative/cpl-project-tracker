@@ -285,7 +285,7 @@
     }
     return out.filter(Boolean);
   }
-  /* The Courses list's own rows (coci_lookup.js ccRule and ccSave): the ruling, and the subject that makes it land. A course in either
+  /* A ruling and the subject that makes it land, in one request; the Courses List's own Keep (ccKeep in coci_lookup.js) writes the same two. A course in either
      job has no confirmed home, so keeping it, alone or with a second subject, confirms the home in the same request. */
   function doubtRows(item, ans, before, at, also) {
     var when = new Date(at).toISOString().replace(/\.\d+Z$/, "Z"), J = RULINGS.doubt, to = (ans.to || [])[0] || null;
