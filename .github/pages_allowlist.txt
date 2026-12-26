@@ -75,6 +75,8 @@ withhold kb/reference/college_collection_paths.json
 withhold kb/reference/count_labels.json
 # The picks of the slide deck's example pathway (S879): kb/_build_deck_example.py fills them in at publish, and the page reads the built file.
 withhold kb/reference/deck_pathway_example.json
+# The slide deck's target on record (S879): kb/_build_deck_numbers.py publishes its words, and the page reads the built file.
+withhold kb/reference/deck_targets.json
 withhold kb/reference/college_collection_paths
 withhold kb/program_requirements_handover
 withhold kb/reference/cor_source_found.json

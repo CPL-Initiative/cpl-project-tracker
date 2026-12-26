@@ -28,7 +28,10 @@ guards, each a way the export could break them:
   (7) the workflow: every job naming the service key declares the live-counts environment (Sam's, restricted to
       main) and runs on main alone, every step naming it too; the key on steps alone; the export's file scrubbed
       before its upload; the census job runs on a branch and after a failed export, takes the counts only when the
-      export succeeded, builds with --live, and makes the one push.
+      export succeeded, builds with --live, and makes the one push;
+  (9) the statewide totals: one call, to one named function with nothing passed, after the reads; a call that fails,
+      or answers anything but its nine whole numbers above 0, changes no other figure, and the builder keeps the
+      previous nine with their own read time; the migration answers those nine keys to the service role alone.
 
 Run from the repo root: python3 tests/commons_data_live_test.py
 """
@@ -217,7 +220,7 @@ check("(4) statewide is the sum of the colleges", block["statewide"]["programs"]
 dump = json.dumps(block)
 check("(4) ⭐ no person's name and no URL leave the runner", STAND_IN not in dump and "http" not in dump)
 check("(4) the block names its basis, its read time, its run and each figure's table",
-      block["basis"] == "live" and block["read_at"] and block["run_id"] == "fixture-run" and set(block["tables"]) == set(B.LIVE_GROUPS))
+      block["basis"] == "live" and block["read_at"] and block["run_id"] == "fixture-run" and set(block["tables"]) == {*B.LIVE_GROUPS, "totals"})
 check("(4) the builder takes the fixture block as counts only", B.counts_only(block) is None, B.counts_only(block))
 check("(4) paging and chunking ran (pages of 2, two control numbers at a time)",
       sum(1 for m, t, _ in src.log if m == "page" and t == "coci_college_programs") > 3)
@@ -593,6 +596,125 @@ check("(8) a finished Course outcomes load starts the live recount, and the key'
       # COBIx on #4471: the name claims the main-only if, so pin it; a workflow_run must never reach the key elsewhere.
       and str((wf.get("jobs") or {}).get("live-counts", {}).get("if", "")).strip() == "github.ref == 'refs/heads/main'",
       (wf.get("jobs") or {}).get("live-counts", {}).get("if"))
+
+# (9) the statewide totals (S879): one call beside the reads, for the counts of what sits inside each record
+import contextlib  # noqa: E402
+import io  # noqa: E402
+ANSWER = fixture().tables["collection_totals"]
+kept = block["statewide"].get("totals") or {}
+check("(9) ⭐ the fixture's nine totals reach statewide.totals with a read time of their own, and nothing else does",
+      kept == {**ANSWER, "read_at": kept.get("read_at")} and set(ANSWER) == set(B.LIVE_TOTALS)
+      and B._STAMP.fullmatch(str(kept.get("read_at"))), kept)
+check("(9) the function is called once, last, after every other read",
+      [i for i, q in enumerate(src.log) if q[0] == "call"] == [len(src.log) - 1] and src.log[-1] == ("call", "collection_totals", ""))
+check("(9) the dry-run plan names the call", ("call", "collection_totals", "") in L.plan())
+for label, call in (("a function it does not name", ("call", "map_users_summary", "")),
+                    ("anything passed to the function", ("call", "collection_totals", "college=eq.X")),
+                    ("a call on a table", ("call", "course_outcomes", "")),
+                    ("a page read of the function's name", ("page", "collection_totals", "select=college")),
+                    ("a count of the function's name", ("count", "collection_totals", ""))):
+    try:
+        L.guard(*call)
+        refused = False
+    except L.Refused:
+        refused = True
+    check("(9) the guard refuses " + label, refused)
+
+
+class Totals(L.Fixture):
+    """The fixture with another answer from the function, or a fault in its place."""
+    def __init__(self, answer):
+        super().__init__(fixture().tables)
+        self.answer = answer
+
+    def call(self, name):
+        super().call(name)
+        if isinstance(self.answer, BaseException):
+            raise self.answer
+        return self.answer
+
+
+def without_times(b):
+    return {k: v for k, v in b.items() if k not in ("read_at", "statewide")}, {k: v for k, v in b["statewide"].items() if k != "totals"}
+
+
+for label, answer in (("the function is not in the database yet (404)", http_error(404)), ("the database ends a slow call (500)", http_error(500)),
+                      ("the call times out", TimeoutError()), ("the answer lost a key", {k: v for k, v in ANSWER.items() if k != "plo_wordings"}),
+                      ("one total is 0, a table caught in the middle of a load", dict(ANSWER, local_courses=0)),
+                      ("one total is text", dict(ANSWER, slo_courses=STAND_IN)), ("one total is true", dict(ANSWER, slo_courses=True)),
+                      ("the answer is a list of rows", [{"college": STAND_IN}])):
+    slept, said = [], io.StringIO()
+    with contextlib.redirect_stdout(said):
+        one = L.export(Totals(answer), L.resolver(ROOT), "1234", sleep=slept.append)
+    check("(9) ⭐ %s: every other figure is written as read, no totals, one try, and the log says so by class alone" % label,
+          one["state"] == "read" and without_times(one) == without_times(plain) and "totals" not in one["statewide"] and slept == []
+          and said.getvalue().count("::warning::the statewide totals were not read") == 1 and STAND_IN not in said.getvalue() + json.dumps(one),
+          (one.get("error"), slept, said.getvalue()))
+extra = L.export(Totals(dict(ANSWER, college=STAND_IN)), L.resolver(ROOT), "1234")
+check("(9) a key beside the nine is never kept", set(extra["statewide"].get("totals") or {}) == {*B.LIVE_TOTALS, "read_at"}
+      and STAND_IN not in json.dumps(extra))
+down = Flaky(fixture().tables, 99, http_error(401))
+L.export(down, L.resolver(ROOT), "1234")
+check("(9) a read that failed never calls the function", not any(q[0] == "call" for q in down.log))
+
+# the live call itself, with the network stood in: where it goes, what it sends, and that it outwaits the function
+migration = open(os.path.join(ROOT, "kb", "migrations", "2026-12-26_s879_collection_totals.sql"), encoding="utf-8").read()
+body = re.sub(r"--[^\n]*", "", migration)
+sent = {}
+
+
+def stand_in_urlopen(req, timeout=None):
+    sent.update(url=req.full_url, method=req.get_method(), data=req.data, timeout=timeout, auth=req.get_header("Authorization"))
+    return io.BytesIO(json.dumps(ANSWER).encode())
+
+
+real_urlopen, L.urllib.request.urlopen = L.urllib.request.urlopen, stand_in_urlopen
+try:
+    live_got = L.totals(L.Live("a-key")) or {}
+finally:
+    L.urllib.request.urlopen = real_urlopen
+limit = int((re.search(r"set statement_timeout = '(\d+)s'", body) or [0, 0])[1])
+check("(9) the live call posts nothing but {} to the one function, with the service key",
+      str(sent.get("url")).endswith("/rest/v1/rpc/collection_totals")
+      and (sent.get("method"), sent.get("data"), sent.get("auth")) == ("POST", b"{}", "Bearer a-key")
+      and live_got == {**ANSWER, "read_at": live_got.get("read_at")}, sent)
+check("(9) ⭐ the function carries its own time limit, above the 8 seconds the connection allows, and the export waits longer than it",
+      8 < limit < (sent.get("timeout") or 0), (limit, sent.get("timeout")))
+answers = re.findall(r"^    '(\w+)',", body, re.M)
+check("(9) the migration answers the nine keys the builder keeps", sorted(answers) == sorted(B.LIVE_TOTALS), answers)
+check("(9) ⭐ it is closed to visitors and signed-in accounts, open to the service role, names no person column and writes nothing",
+      "revoke all on function public.collection_totals() from public, anon, authenticated;" in body
+      and "grant execute on function public.collection_totals() to service_role;" in body
+      and not any(re.search(r"\b%s\b" % c, body) for c in L.PERSON_COLUMNS) and not re.search(r"\b(insert|update|delete|truncate|alter|drop)\b", body, re.I))
+
+# the builder: a new nine is taken, and anything less keeps the previous nine with their own read time
+with tempfile.TemporaryDirectory() as tmp:
+    def take3(nine, prev, **change):
+        b = dict(full_block(at="2026-12-27T06:00:00Z"), **change)
+        b["statewide"] = {k: v for k, v in b["statewide"].items() if k != "totals"}
+        if nine is not None:
+            b["statewide"]["totals"] = nine
+        p = os.path.join(tmp, "z.json")
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump(b, f)
+        return B.live_block(p, prev, len(UNIVERSE))
+
+    NINE = {**ANSWER, "read_at": "2026-12-26T06:00:00Z"}
+    NEWER = {**{k: v + 1 for k, v in ANSWER.items()}, "read_at": "2026-12-27T06:01:00Z"}
+    first = take3(NINE, None)
+    check("(9) the builder keeps the nine under live.statewide", first["statewide"].get("totals") == NINE and first["statewide"]["programs"])
+    check("(9) a newer nine replaces them", take3(NEWER, first)["statewide"].get("totals") == NEWER)
+    for label, nine in (("none at all", None), ("a part of them", {k: v for k, v in NEWER.items() if k != "slo_wordings"}),
+                        ("a name beside them", dict(NEWER, college=STAND_IN)), ("text in place of a count", dict(NEWER, slo_courses=STAND_IN)),
+                        ("no read time", {k: v for k, v in NEWER.items() if k != "read_at"}), ("rows", [STAND_IN])):
+        got = take3(nine, first)
+        check("(9) ⭐ a read with %s is taken, and the previous nine stay with their own read time" % label,
+              got["read_at"] == "2026-12-27T06:00:00Z" and got["last_attempt"]["ok"] and got["statewide"].get("totals") == NINE
+              and STAND_IN not in json.dumps(got["statewide"]), got["statewide"].get("totals"))
+    check("(9) with none before them, none are written", "totals" not in take3(None, None)["statewide"])
+    check("(9) a failed read, and a short one, keep them with the rest of the block",
+          B.live_block(os.path.join(tmp, "none.json"), first, len(UNIVERSE))["statewide"].get("totals") == NINE
+          and take3(NEWER, first, colleges={})["statewide"].get("totals") == NINE)
 
 failed_n = [n for n, ok in results if not ok]
 print("\n%d/%d checks passed" % (len(results) - len(failed_n), len(results)))
