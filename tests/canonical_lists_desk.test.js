@@ -202,7 +202,7 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   check("(K) one is one, and an unread list reads TBA, never a zero", /1 ?credential with no common subject/.test(txt($("#ccol-keys-exhibits"))) && /TBA ?titles waiting for a common title/.test(txt($("#ccol-keys-exhibits"))));
   check("(K) the figure and its words share one size, with nothing else on the card", /\.ccol-kn-n\{[^}]*font-size:inherit/.test($("#ccol-css").textContent) && $$("#ccol-keys-exhibits > *").every((e) => e.className === "ccol-kn"));
   check("(K) the expander keeps the focus and says it is open", d.activeElement === $('[data-keys="exhibits"]') && d.activeElement.getAttribute("aria-expanded") === "true");
-  check("(K) program outcomes are read from the job's own figure", x.L.keyNumbers("plos")[0].n === 4500);
+  check("(K) program outcomes are read from the job's own figure", x.L.keyNumbers("program_plos")[0].n === 4500);
   check("(K) a list whose rows cannot be read says TBA, never a zero", (click('[data-keys="ppm"]'), $$("#ccol-keys-ppm .ccol-kn-n").length === 2 && $$("#ccol-keys-ppm .ccol-kn-n").every((n) => txt(n) === "TBA")));
 
   /* (A) */
@@ -244,7 +244,7 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   const order = (m) => m.$$(".ccol-lc").map((l) => l.getAttribute("data-list"));
   click("#ccol-arrange");
   click('[data-arr="exhibits:top"]');
-  check("(R) Top moves the list first, says so and keeps the focus on its row", order(x)[0] === "exhibits" && /Exhibits is now 1 of 15/.test(txt($("#ccol-arr-said"))) && /^exhibits:/.test(d.activeElement.getAttribute("data-arr")));
+  check("(R) Top moves the list first, says so and keeps the focus on its row", order(x)[0] === "exhibits" && /Exhibits is now 1 of 13/.test(txt($("#ccol-arr-said"))) && /^exhibits:/.test(d.activeElement.getAttribute("data-arr")));
   click('[data-arr="subjects:down"]'); click('[data-arr="ppm:hide"]');
   check("(R) Down and Hide", order(x).slice(0, 3).join() === "exhibits,programs,courses" && order(x)[3] === "subjects" && !order(x).includes("ppm") && /1 list hidden: PPM/.test(txt($(".ccol-hid"))));
   const y = mount(store, FIX); await y.go();
@@ -252,7 +252,7 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   await y.go("ppm");
   check("(R) an address opens a hidden list", txt(y.$("#ccol-panel-h")) === "PPM" && !y.$("#ccol-tab-ppm"));
   y.click(".ccol-hid button");
-  check("(R) Show all lists", order(y).length === 15);
+  check("(R) Show all lists", order(y).length === 13);
   y.click("#ccol-arrange"); y.L.TABS.slice(1).forEach((k) => y.click('[data-arr="' + k + ':hide"]'));
   check("(R) the last list shown cannot be hidden", order(y).length === 1 && y.$('[data-arr="programs:hide"]').hasAttribute("disabled"));
   y.click("#ccol-arr-reset"); y.click('[data-keys="exhibits"]'); y.click('[data-keys="ppm"]');
@@ -280,13 +280,13 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   rows.click('[data-keys="exhibits"]');
   check("(B) one card opens its whole row, each card with its numbers, and no other row", opened() === FIRST && FIRST.split(",").every((k) => rows.$("#ccol-keys-" + k + " .ccol-kn") && rows.$('[data-keys="' + k + '"]').getAttribute("aria-expanded") === "true") && !rows.$("#ccol-keys-credentials"), opened());
   check("(B) a row with nothing open stays short, and only the pressed card is saved", heights() === "1fr auto auto" && savedOpen() === "exhibits", [heights(), savedOpen()]);
-  rows.click('[data-keys="ppm"]');
-  check("(B) open rows share one height, and the closed row between them stays short", heights() === "1fr auto 1fr" && savedOpen() === "exhibits,ppm", heights());
+  rows.click('[data-keys="agency_issuers"]');
+  check("(B) open rows share one height, and the closed row between them stays short", heights() === "1fr auto 1fr" && savedOpen() === "exhibits,agency_issuers", heights());
   across = 2; watched();
-  check("(B) at a narrower width the pressed cards open their new rows alone", opened() === "courses,exhibits,skills,ppm", opened());
+  check("(B) at a narrower width the pressed cards open their new rows alone", opened() === "courses,exhibits,agency_issuers,training_agencies", opened());
   across = 5; watched();
   rows.click('[data-keys="courses"]');
-  check("(B) any arrow in an open row closes that row and leaves the other", opened() === "skills,ppm,agency_issuers,training_agencies,connections" && savedOpen() === "ppm", [opened(), savedOpen()]);
+  check("(B) any arrow in an open row closes that row and leaves the other", opened() === "agency_issuers,training_agencies,connections" && savedOpen() === "agency_issuers", [opened(), savedOpen()]);
   rows.click('[data-keys="programs"]'); rows.click('[data-keys="credentials"]');
   check("(B) with every row open the page says Hide numbers, and it closes them all", txt(rows.$("#ccol-keys-all")) === "Hide numbers" && (rows.click("#ccol-keys-all"), opened() === "" && savedOpen() === "" && txt(rows.$("#ccol-keys-all")) === "Show numbers"));
   check("(B) every column of the bottom table has a handle", w.$$(".ccol-sum thead th").length === 4 && w.$$(".ccol-sum thead th").every((h) => !!h.querySelector(".ccol-grip")));
@@ -298,7 +298,7 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   w.$('[data-grip="sum1"]').dispatchEvent(new W.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
   check("(B) an arrow key resizes and keeps the focus on the handle", at() === 236 && D.activeElement === w.$('[data-grip="sum1"]'), at());
   const css = Array.from(D.querySelectorAll("style")).map((n) => n.textContent).join("\n");
-  check("(C) Programs comes before Subjects, Exhibits before Credit Recs, and Connections is a card", w.L.TABS.slice(0, 6).join() === "programs,subjects,courses,exhibits,crs,credentials" && w.L.TABS.includes("connections") && w.L.TABS.length === 15);
+  check("(C) Programs comes before Subjects, Exhibits before Credit Recs, and Connections is a card", w.L.TABS.slice(0, 6).join() === "programs,subjects,courses,exhibits,crs,credentials" && w.L.TABS.includes("connections") && w.L.TABS.length === 13);
   check("(C) numbers are not bold", /\.ccol-kn-n\{[^}]*font-weight:400/.test(css) && /\.ccol-pill\{[^}]*font-weight:400/.test(css));
   check("(C) links show no underline at rest, and one under the pointer or on focus", /:not\(:hover\):not\(:focus-visible\),#tab-commons[^{]*\{text-decoration:none;\}/.test(css));
   await w.go("offerings");
@@ -352,12 +352,12 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   for (let i = 0; i < 40 && k.$$(".ccol-prog").some((p) => !txt(p)); i++) await settle();
   const progOf = (key) => txt(k.$('[data-prog="' + key + '"]')), CARDS = k.$$(".ccol-lc").map((n) => n.getAttribute("data-list"));
   const blank = CARDS.filter((key) => !/^\d+% \S/.test(progOf(key)));
-  check("(N) every card shows a share and its words", CARDS.length === 15 && !blank.length, blank);
+  check("(N) every card shows a share and its words", CARDS.length === 13 && !blank.length, blank);
   k.click("#ccol-keys-all"); await settle();
   check("(N) every card opens key numbers, none empty", CARDS.every((key) => k.$$("#ccol-keys-" + key + " .ccol-kn-n").length > 0));
   const inMap = LISTS_REG.agency_issuers.R.filter((x) => /^In MAP/.test(x[1])).length;
   check("(N) the issuer share is the list's own rows, and program outcomes read both figures",
-    progOf("agency_issuers") === Math.floor(100 * inMap / LISTS_REG.agency_issuers.R.length) + "% are in MAP" && progOf("plos") === "75% of programs collected", [progOf("agency_issuers"), progOf("plos")]);
+    progOf("agency_issuers") === Math.floor(100 * inMap / LISTS_REG.agency_issuers.R.length) + "% are in MAP" && progOf("program_plos") === "75% of programs collected", [progOf("agency_issuers"), progOf("program_plos")]);
   h.$('.ccol-lc[data-list="crs"] .ccol-prog').click(); await settle();
   check("(P) a press on a card's empty part selects it, said by its title too", h.$("#ccol-tab-crs").getAttribute("aria-current") === "true" && h.$$(".ccol-tab[aria-current]").length === 1);
   h.click('[data-keys="ppm"]'); await settle();

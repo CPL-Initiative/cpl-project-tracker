@@ -235,7 +235,7 @@ const DONE = (created) => ({ active: null, latest: { id: 9, status: "completed",
     const read = await p.since(() => p.press("#ccol-refresh"));
     check("⭐ signed out, a press reads the Priority List again, sends nothing to the proxy, and says to sign in as a reviewer", read.some((u) => /^kb\/status\/priority_items\.json/.test(u))
       && !proxyCalls(p.log).length && /Live figures read again at .* PT\. Sign in as a reviewer to rebuild the committed figures\.$/.test(p.line()));
-    check("the lists are still drawn after a press, and the button is free again", p.d.querySelectorAll("#commons-root .ccol-tab").length >= 14 && p.$("#ccol-refresh") === b && !b.disabled);
+    check("the lists are still drawn after a press, and the button is free again", p.d.querySelectorAll("#commons-root .ccol-tab").length >= 13 && p.$("#ccol-refresh") === b && !b.disabled);
     check("the keyboard waits on the line, since the button is off while it works", p.d.activeElement === p.$("#ccol-stamp"));
     const get = p.w.fetch;
     p.w.fetch = function (u) { if (/priority_items/.test(String(u))) p.$("#ccol-arrange").focus(); return get.apply(p.w, arguments); };   // while it reads
