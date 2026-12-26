@@ -141,7 +141,7 @@
       ]
     },
     "cr": {
-      "goal": "Every CR row has one curated wording: MAP matches ACE, a logged light fix makes it match, or the difference is recorded with its cause.",
+      "goal": "Every credit recommendation on every exhibit has one curated wording and its course. A local exhibit names the courses its college approved. A statewide exhibit takes the title and units of its C-ID or common course, or the ones its faculty workgroup agreed on. An ACE recommendation keeps ACE’s wording, ready for each college to match to its own course.",
       "stage": 5,
       "depends_on": ["programs"],
       "unblocks": ["credentials", "exhibit"],
@@ -150,6 +150,7 @@
       "hopper_items": [],
       "lines_note": "Sam, December 16, 2026, D11 (\"d11 yes\", 4:02 PM PT, filed in #4974; COBIx's brief #4975): the card's lines read the live pair-match measure, MAP's distinct credit-recommendation pairs against ACE's text on the same exhibit, counted by the nightly MAP Custom Report load (kb/status/cr_pair_match.json, built on main). They replace the cr_inventory line and the two lines on the wordings the Commons tracks; the gate still reads cr_rows_settled.",
       "lines": [
+        { "label": "Credit recommendations on local and statewide exhibits with one curated wording", "metric": "cr_rows_settled" },
         { "label": "MAP credit-recommendation pairs whose wording matches ACE's text (exactly, or in type only)", "metric": "cr_pairs_matched" },
         { "label": "Pairs still differing from ACE's text or missing it", "metric": "cr_pairs_open" }
       ]

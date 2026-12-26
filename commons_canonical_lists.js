@@ -2837,7 +2837,7 @@
       { card: "courses", metric: "cards_blank_description", w: "common courses with no description", o: "common course with no description", p: "Collect", href: "#commons/lists/courses/nodesc" }],
     crs: [
       { live: function () { return queued("crs", "todo"); }, w: "groups that need a decision", o: "group that needs a decision", p: "Curate", href: "#commons/lists/crs/todo" },
-      { card: "cr", metric: "cr_pairs_open", w: "MAP wordings that differ from ACE’s text or have none", o: "MAP wording that differs from ACE’s text or has none", p: "Curate", href: "" }],
+      { card: "cr", metric: "cr_pairs_open", w: "ACE recommendations worded differently in MAP, or missing ACE’s text", o: "ACE recommendation worded differently in MAP, or missing ACE’s text", p: "Curate", href: "" }],
     exhibits: [
       { card: "exhibit", metric: "titles_filed", left: true, w: "exhibit titles to completion", o: "exhibit title to completion", p: "Curate", href: "#commons/lists/exhibits/open" },
       { live: function () { return queued("exhibits", "titles"); }, w: "titles waiting for a common title", o: "title waiting for a common title", p: "Curate", href: "#commons/lists/exhibits/titles", by: "exhibit" },
