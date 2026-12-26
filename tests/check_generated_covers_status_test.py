@@ -36,9 +36,6 @@ NOT_CHECKED = {
     "confidence_settings.json":
         "a setting a person edits (the AI-checked partial-credit weight, default 0.75), read by kb/_row_audit.py; no "
         "builder writes it, so there is nothing to rebuild and compare; tests/course_rescore_test.py pins its default",
-    "subject_title_guesses.json":
-        "the lightning round's best-guess titles (S737), written once by four model reviewers and their web checks; "
-        "no committed input rebuilds a guess, and a person's accept, never the file, makes a title",
     "commons.json":
         "kb/_build_commons_status.py stamps written_at with the clock on each daily run; the lints job rebuilds it "
         "from the tree and runs every test that reads it",

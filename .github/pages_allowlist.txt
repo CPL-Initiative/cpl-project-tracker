@@ -212,6 +212,8 @@ withhold kb/status/confidence_settings.json
 withhold kb/status/harvest_ncl_lookup_census.json
 withhold kb/status/program_named_gaps.json
 withhold kb/status/program_discontinued.json
+# read by the daily build alone (kb/_build_local_subject_recommendations.py) since the old Commons Subjects page went (S879); 11 MB
+withhold kb/status/statewide_code_courses
 # The paid reread plan for the cheap-piles lane (S680); the conductor reads it, no page does.
 withhold kb/program_requirements_reread_plan_s680.json
 # The reread plan for the reader's page checks (S683); the conductor reads it, no page does.
@@ -639,11 +641,9 @@ publish kb/status/program-requirements.json
 publish kb/status/program_certs
 publish kb/status/program_ladders
 publish kb/status/remint_evidence.json
-publish kb/status/statewide_code_courses
 publish kb/status/statewide_subject_codes.json
 publish kb/status/subject_courses
 publish kb/status/subject_sources.json
-publish kb/status/subject_title_guesses.json
 publish kb/status/subjects.json
 publish kb/subject_map_audit.json
 publish kb/synonym_map.json
