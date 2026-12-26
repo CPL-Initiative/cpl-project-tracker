@@ -2974,7 +2974,7 @@
       var to = String(g.to || (jobOf(x.id) || {}).to || "");   /* a group with no view of its own opens its job's */
       if (/^#collect(\/|$)/.test(to)) to = C && C.collectToBar ? "#" + C.collectToBar(to) : "";
       else to = O && O.home(to) || to;
-      return el("li", { "data-park": g.k, "data-status": g.status }, [jobTable().parked(x.id, g) + " ", to.charAt(0) === "#" ? el("a", { class: "ccol-ai-go", href: to, text: "Open the view", "aria-label": "Open the view: " + x.name }) : null]);
+      return el("li", { "data-park": g.k, "data-status": g.status }, [jobTable().parked(x.id, g) + " ", to.charAt(0) === "#" ? goes(el("a", { class: "ccol-ai-go", href: to, text: "Open the view", "aria-label": "Open the view: " + x.name })) : null]);
     }));
   }
   /* A section under the numbered jobs, closed until a person opens it. */
@@ -2987,7 +2987,7 @@
      or the prompt for the bot that owns it. */
   function jobActs(x) {
     if (!x.href) return null;
-    return el("div", { class: "ccol-ai-acts" }, [el("a", { class: "ccol-ai-go ccol-next", href: x.href, text: "Work it here", "aria-label": "Work it here: " + x.name }), promptBtn(x.id, x.bot, x.name)]);
+    return el("div", { class: "ccol-ai-acts" }, [goes(el("a", { class: "ccol-ai-go ccol-next", href: x.href, text: "Work it here", "aria-label": "Work it here: " + x.name })), promptBtn(x.id, x.bot, x.name)]);
   }
   function promptBtn(id, area, name) {
     return wordBtn("Prompt " + area + " bot", function () { var A = state.ai; A.view = "prompt"; A.job = id; A.said = ""; repaint("#ccol-desk-h"); }, { "data-prompt": id, "aria-label": "Prompt " + area + " bot: " + name });
@@ -3457,11 +3457,14 @@
     var r = n.getBoundingClientRect();
     if (r.top < 0 || r.bottom > window.innerHeight * 0.75) window.scrollBy(0, r.top - 16);
   }
-  /* A number or a link pressed while its address is already open changes no address, so it lands on its heading here. */
+  /* A number or a link pressed while its address is already open changes no address, so it lands on its heading here, or on the open
+     tab of the Collect bar. Every link this page draws to a view of its own goes through this. */
   function goes(a) {
     a.addEventListener("click", function (e) {
       if (a.getAttribute("href") !== location.hash || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      var tab = /^#commons\/bar(\/|$)/.test(location.hash) ? document.querySelector('#cmf-cview [role="tab"][aria-selected="true"]') : null;
       e.preventDefault();
+      if (tab) { tab.focus(); return; }
       if (state.job) startJob(state.job);   /* its panel may have been closed since */
       state.land = state.job ? "ccol-desk-h" : "ccol-panel-h";
       paint();

@@ -67,7 +67,19 @@ const esc = (p) => { p.d.activeElement.dispatchEvent(new p.w.KeyboardEvent("keyd
   shut.focus(); await p.press(shut);
   check("(C) ⭐ Close takes the bar away and puts the open list's address back", !p.$("#cmf-cview") && p.hash() === "#commons/lists/credentials", p.hash());
   check("(C) and the focus goes to the open list", p.d.activeElement === p.$("#commons-root .ccol-tab[aria-current]"), p.d.activeElement.outerHTML.slice(0, 120));
-  await p.go("#commons/bar/colleges"); await p.go("#commons/lists/credentials");   /* Back is an address change the page did not write */
+  /* A press on a link that opens the bar (AI Assist's "Open the view"), the focus with it; COBIx's review of #5500. */
+  await p.go("#commons/lists/assist"); await p.press(p.$("#ccol-ai-park-b"));
+  const follow = async () => { const a = p.$('#ccol-ai-park a[href="#commons/bar/outlines"]'); a.focus(); const same = a.getAttribute("href") === p.hash(); await p.press(a); if (!same && p.hash() !== a.getAttribute("href")) await p.go(a.getAttribute("href")); return a; };
+  const viaLink = await follow(), tabOn = () => p.d.activeElement.id;
+  check("(C) ⭐ a link that opens the bar puts the focus on the bar's open tab", !!p.$("#cmf-cview") && tabOn() === "cmf-cview-tab-outlines", tabOn() || p.d.activeElement.outerHTML.slice(0, 100));
+  await follow();
+  check("(C) ⭐ and pressed again with the bar open on it, it goes there again", tabOn() === "cmf-cview-tab-outlines", tabOn() || p.d.activeElement.outerHTML.slice(0, 100));
+  await p.press(p.$$("#cmf-cview button").filter((b) => txt(b) === "Close")[0]);
+  check("(C) and Close gives the focus back to the link", !p.$("#cmf-cview") && p.d.activeElement === viaLink, p.d.activeElement.outerHTML.slice(0, 120));
+  await p.go("#commons/lists/credentials");
+  await p.go("#commons/bar/colleges");
+  check("(C) an address the page did not follow from a link takes no focus", !!p.$("#cmf-cview") && !/^cmf-cview-tab-/.test(tabOn()), tabOn());
+  await p.go("#commons/lists/credentials");   /* Back is an address change the page did not write */
   check("(C) browser Back takes the bar away", !p.$("#cmf-cview") && cc(p), p.hash());
 
   /* (F) */

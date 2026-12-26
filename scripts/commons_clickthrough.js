@@ -3,12 +3,16 @@
 
    Commons Clarity's walk of Nov 17, 2026 found links that opened their list with the filter out of sight, and counts that
    differed from the list's with no word on why. jsdom sees no scroll position, so this script opens #commons in Chromium
-   and presses every key number on the cards and every link in AI Assist, each from a fresh page. For each one it:
-     1. checks the address is the link's, and that the list, filter or job it names is the one open;
+   and presses every key number on the cards and every link in AI Assist (All lists, with COBI's own jobs and the done and
+   parked groups open), each from a fresh page. For each one it:
+     1. checks the address is the link's, and that the list, filter, job, Collect bar tab or COBI tab it names is the one open;
+        an address the page itself sends on to a newer view fails;
      2. checks the heading it lands on has the focus and stands on the first screen: AI Assist's for a job, else the list's;
+        the Collect bar has the focus when a link opens it;
      3. compares a number with the rows its list shows, as scripts/commons_clickthrough.json says it should: the same count,
         or a written reason why the list shows something else. A number with no rule fails;
      4. checks the page threw no error.
+   A job on the Priority List that AI Assist gives no link fails too, so a job cannot leave the walk unseen.
 
    The page is served from this checkout. A stand-in sign-in opens the lists (no account, no token); every live read is
    answered with no rows and every other request off this server is refused, so nothing is read or written anywhere else.
@@ -50,7 +54,7 @@ function chromiumPath() {
 }
 
 /* College Collections at #commons in its own clean visit (the page remembers which numbers show), signed in as the stand-in, with every
-   card's numbers showing or AI Assist open on every item. */
+   card's numbers showing, or AI Assist open on All lists with every item showing. */
 async function openCommons(browser, base, desk) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   // The daily painting greets a first visit; it is no part of this check.
@@ -65,7 +69,7 @@ async function openCommons(browser, base, desk) {
     if (/^https:\/\/[a-z0-9-]+\.supabase\.co\/rest\/v1\//.test(u)) return route.fulfill({ status: 200, contentType: "application/json", body: "[]" });
     return route.abort();
   });
-  await page.goto(base + "/index.html#commons", { waitUntil: "domcontentloaded" });
+  await page.goto(base + "/index.html#commons" + (desk ? "/lists/assist" : ""), { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.CPL_SESSION && document.querySelector("#commons-root .ccol-tab"), null, { timeout: 90000 });
   await page.evaluate(() => {
     try { localStorage.setItem("cpl_team_pass", "stand-in"); } catch (e) { /* storage blocked */ }
@@ -73,12 +77,13 @@ async function openCommons(browser, base, desk) {
     S.get = () => s; S.isFresh = () => true; S.ensureFresh = () => Promise.resolve(s);
     window.dispatchEvent(new Event("cpl-team-pass-unlocked"));
   });
-  await page.waitForSelector("#commons-root .ccol-table tbody tr", { timeout: 90000 });
   if (desk) {
-    await page.click("#ccol-ai-open");
-    await page.waitForSelector(ASSIST, { timeout: 30000 });
-    if (await page.$("#ccol-ai-all")) await page.click("#ccol-ai-all");
+    // An item joins as its list is read: every list is in once no number reads TBA.
+    await page.waitForSelector(ASSIST, { timeout: 90000 });
+    await page.waitForFunction(() => !/ reads? TBA: /.test((document.getElementById("ccol-desk") || {}).textContent || ""), null, { timeout: 90000 });
+    for (const more of ["#ccol-ai-all", "#ccol-ai-cobi-b", "#ccol-ai-park-b"]) if (await page.$(more)) await page.click(more);
   } else {
+    await page.waitForSelector("#commons-root .ccol-table tbody tr", { timeout: 90000 });
     await page.click('#commons-root .ccol-head-acts >> text="Show numbers"');
     await page.waitForSelector(NUMBER, { timeout: 30000 });
   }
@@ -90,17 +95,25 @@ function linksOn(page, sel) {
   return page.evaluate((sel) => [...document.querySelectorAll(sel)].map((a, nth) => {
     const said = (a.getAttribute("aria-label") || a.textContent).replace(/\s+/g, " ").trim(), m = /^(TBA|[\d,]+) (.*)$/.exec(said);
     const K = window.CPL_CANONICAL_LISTS.KEYS, q = m && Object.keys(K).reduce((all, k) => all.concat(K[k]), []).filter((x) => x.w === m[2] || x.o === m[2])[0];
-    return { sel, nth, href: a.getAttribute("href"), said, n: m && m[1] !== "TBA" ? Number(m[1].replace(/,/g, "")) : null, name: q ? q.w : "", live: !!(q && q.live), number: a.classList.contains("ccol-kn-n") };
+    return { sel, nth, href: a.getAttribute("href"), said, label: a.getAttribute("aria-label") || "", n: m && m[1] !== "TBA" ? Number(m[1].replace(/,/g, "")) : null, name: q ? q.w : "", live: !!(q && q.live), number: a.classList.contains("ccol-kn-n") };
   }), sel);
 }
 
+/* The Priority List's jobs that AI Assist gives no link to work them, or none to their done and parked groups. */
+function jobsWithNoLink(links) {
+  const P = JSON.parse(fs.readFileSync(path.join(REPO, "kb/status/priority_items.json"), "utf8")).items || [];
+  const work = P.filter((x) => !links.some((l) => l.href.split("/job/")[1] === x.id)).map((x) => [x, "this job has no link to work it"]);
+  return work.concat(P.filter((x) => (x.parked || []).length && !links.some((l) => l.label === "Open the view: " + x.name)).map((x) => [x, "its done and parked groups have no link"]));
+}
+
 /* Where the press landed, read in the page. */
-function landing(page) {
-  return page.evaluate(() => {
+function landing(page, href) {
+  return page.evaluate((href) => {
     const f = document.activeElement, r = f && f.getBoundingClientRect(), note = document.querySelector("#commons-root .ccol-note"), m = /Showing [\d,]+ of ([\d,]+) loaded/.exec(note ? note.textContent : "");
-    return { hash: location.hash, focus: f ? f.id : "", onScreen: !!r && r.top >= 0 && r.bottom <= window.innerHeight, top: r ? Math.round(r.top) : null,
+    const bar = document.querySelector("#cmf-cview[data-open='true'] [role='tab'][aria-selected='true']"), pane = document.querySelector(".cpl-tab-pane.active");
+    return { hash: location.hash, bar: bar ? bar.getAttribute("data-tab") : "", inBar: !!(f && f.closest && f.closest("#cmf-cview")), pane: pane ? pane.id : "", sentOn: window.CPL_COMMONS_ADDRESSES.home(href) || "", focus: f ? f.id : "", onScreen: !!r && r.top >= 0 && r.bottom <= window.innerHeight, top: r ? Math.round(r.top) : null,
       open: window.CPL_CANONICAL_LISTS.opened(), desk: (document.getElementById("ccol-desk") || {}).textContent || "", shown: m ? Number(m[1].replace(/,/g, "")) : null };
-  });
+  }, href);
 }
 
 /* What is wrong with a landing, and how its count compared. */
@@ -108,7 +121,15 @@ function judge(link, L, threw) {
   const why = [], [list, tail, id] = link.href.replace("#commons/lists/", "").split("/"), job = tail === "job" ? id : "", filter = job ? "" : tail || "";
   let count = "";
   if (L.hash !== link.href) why.push("the address is " + L.hash + ", not " + link.href);
-  if (link.href.indexOf("#commons/lists/") !== 0) return { why: why.concat(threw.map((t) => "the page threw: " + t)), count };
+  if (link.href.indexOf("#commons/lists/") !== 0) {
+    const to = link.href.slice(1).split("/");
+    if (L.sentOn && L.sentOn !== link.href) why.push("an old address: the page sends it on to " + L.sentOn);
+    if (link.href.indexOf("#commons/bar") === 0) {
+      if (L.bar !== (to[2] || "colleges")) why.push(L.bar ? "the Collect bar is open on " + L.bar + ", not " + to[2] : "the Collect bar is not open");
+      else if (!L.inBar) why.push("the focus is on " + (L.focus || "nothing") + ", not in the Collect bar");
+    } else if (L.pane !== "tab-" + to[0]) why.push("the tab open is " + (L.pane || "none") + ", not tab-" + to[0]);
+    return { why: why.concat(threw.map((t) => "the page threw: " + t)), count };
+  }
   if (L.open.list !== list) why.push("the list open is " + L.open.list + ", not " + list);
   if (L.open.job !== job) why.push(job ? "the job open is " + (L.open.job || "none") + ", not " + job : "the job " + L.open.job + " is open");
   if (L.open.filter !== filter) why.push("the filter on is " + (L.open.filter || "none") + ", not " + (filter || "none"));
@@ -138,8 +159,11 @@ function judge(link, L, threw) {
   try {
     let links = [];
     for (const sel of [NUMBER, ASSIST]) {
-      const page = await openCommons(browser, base, sel === ASSIST), found = await linksOn(page, sel);
+      const page = await openCommons(browser, base, sel === ASSIST), all = await linksOn(page, sel);
+      // Two groups parked on one job name one view: pressed once.
+      const found = all.filter((l, i) => l.number || all.findIndex((x) => x.href === l.href && x.label === l.label) === i);
       await page.context().close();
+      if (sel === ASSIST) jobsWithNoLink(found).forEach((j) => results.push({ href: "(none)", said: j[0].id + ", " + j[0].name, from: "AI Assist", ok: false, why: [j[1]] }));
       if (!found.length) results.push({ href: "(none)", said: "", ok: false, why: [sel === ASSIST ? "AI Assist drew no link" : "the cards drew no key number"] });
       links = links.concat(found.filter((l) => !ONLY || l.href.indexOf(ONLY) >= 0));
     }
@@ -147,10 +171,12 @@ function judge(link, L, threw) {
       let page = null;
       try {
         page = await openCommons(browser, base, link.sel === ASSIST);
-        await page.click(link.sel + " >> nth=" + link.nth, { timeout: 15000 });
+        // An AI Assist link is found by its words: an item that joins the list late moves the others down.
+        const at = link.number ? page.locator(link.sel).nth(link.nth) : page.locator("#ccol-desk a.ccol-ai-go[href=" + JSON.stringify(link.href) + "][aria-label=" + JSON.stringify(link.label) + "]").first();
+        await at.click({ timeout: 15000 });
         // The rows may come from a file read after the press, so a landing not right yet is read again for a while.
-        let L = await landing(page), j = judge(link, L, page.threw);
-        for (let i = 0; i < 40 && j.why.length; i++) { await page.waitForTimeout(500); L = await landing(page); j = judge(link, L, page.threw); }
+        let L = await landing(page, link.href), j = judge(link, L, page.threw);
+        for (let i = 0; i < 40 && j.why.length; i++) { await page.waitForTimeout(500); L = await landing(page, link.href); j = judge(link, L, page.threw); }
         results.push(Object.assign({ href: link.href, said: link.said, from: link.number ? "card" : "AI Assist", ok: !j.why.length }, j));
       } catch (e) {
         results.push({ href: link.href, said: link.said, ok: false, why: ["the press failed: " + String(e && e.message || e).split("\n")[0].slice(0, 200)] });

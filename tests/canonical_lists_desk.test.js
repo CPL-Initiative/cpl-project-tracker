@@ -122,6 +122,12 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   check("(P) closing AI Assist leaves the list's own address", p.w.location.hash === "#commons/lists/" + p.L.opened().list && !p.$("#ccol-desk"), p.w.location.hash);
   await p.go("job/misfile");
   check("(P) ⭐ a job's old address finds the list that carries it, and the address says so", p.L.opened().job === "misfile" && p.L.opened().list === "courses" && p.w.location.hash === "#commons/lists/courses/job/misfile", p.w.location.hash);
+  /* "Back to the jobs" keeps the job's address, so the job's own link then changes no address (COBIx on #5500). */
+  p.click("#ccol-ai-back"); await settle();
+  const twice = p.$('#ccol-ai-list [data-ai="misfile"] a.ccol-next'), same = !!twice && twice.getAttribute("href") === p.w.location.hash;
+  if (twice) { twice.focus(); twice.click(); await settle(); }
+  check("(P) ⭐ Work it here, pressed for the job the address already names, opens the job again", same && !p.$("#ccol-ai-list") && p.d.activeElement.id === "ccol-desk-h" && txt(p.$("#ccol-desk-h")) === "Work it here",
+    [same, p.w.location.hash, p.d.activeElement.id, txt(p.$("#ccol-desk-h"))]);
   check("(P) the job beside its rows says what was acted on", /Acted on this Dec 25, 2026/.test(said()), said());
   p.w.dispatchEvent(new p.w.Event("cpl-session-changed")); await settle();
   check("(P) ⭐ a renewed session keeps the job in view", p.L.opened().job === "misfile" && !!p.$("#ccol-job-line"), JSON.stringify(p.L.opened()));

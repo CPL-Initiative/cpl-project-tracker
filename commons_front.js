@@ -5467,10 +5467,11 @@
     if (o.focus && from && from.focus) from.focus();
     return true;
   }
-  /* An address on the page already drawn: open the bar at its tab (and college), or, leaving it, collapse it. */
-  function barArrive(v) {
+  /* An address on the page already drawn: open the bar at its tab (and college), the focus on that tab when a press led here, or,
+     leaving it, collapse it. */
+  function barArrive(v, focus) {
     if (!v) return closeCollectBar({ quiet: true });
-    return openBar(v.tab, { college: v.college || "", sub: v.sub || "", tail: v.tail || "" });
+    return openBar(v.tab, { college: v.college || "", sub: v.sub || "", tail: v.tail || "", focusTab: !!focus });
   }
   /* A hand-over or a live read moved a figure: the open tabs draw again in place, the place kept. */
   function redrawBar(M) {
@@ -5806,7 +5807,7 @@
       if (CBAR.M !== M) { closeCollectBar({ quiet: true }); CBAR.M = M; }
       CBAR.noted = o.onBar || null;
       if (COURSE.M !== M) wireHandover(M, o); else COURSE.noted = o.onCourse || null;
-      barArrive(o.bar || null);
+      barArrive(o.bar || null, o.focus);
       if (other && o.bar) redrawBar(M);   /* signing in or out brings or takes a hand-over's form; a renewed sign-in redraws nothing, so nothing typed is lost */
       if (o.course) openCourse(o.course); else closeCourse();
       return M;
