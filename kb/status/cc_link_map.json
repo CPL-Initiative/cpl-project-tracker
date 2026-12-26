@@ -1113,9 +1113,9 @@
    "dead": 0
   },
   "in_status_files": {
-   "live_cc": 22,
-   "live_cobi": 19,
-   "redirect": 49,
+   "live_cc": 30,
+   "live_cobi": 18,
+   "redirect": 39,
    "parity_pending": 0,
    "old": 0,
    "dead": 0

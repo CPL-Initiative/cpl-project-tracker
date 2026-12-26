@@ -2413,6 +2413,8 @@
     assist: { base: "--cmn-sun", beam: "--cmn-sun-beam", soft: "--cmn-sun-beam", at: [-10, -16], rays: 62, halo: ["78%", "150%", 58], fade: ["118%", "260%", 12, 34, 96] },
     vision: { base: "--cmn-surface", beam: "--cmn-card-beam", soft: "--cmn-card-beam", at: [-30, -60], rays: 24, halo: ["72%", "260px", 26], fade: ["100%", "420px", 8, 45, 100] }
   };
+  /* The schematic takes the header's beam without the pool it leaves on the band's floor. */
+  LIGHT.how = Object.keys(LIGHT.band).reduce(function (o, k) { if (k !== "land") o[k] = LIGHT.band[k]; return o; }, {});
   function lightOver(L, k) {
     function mix(name, share) { return "color-mix(in srgb,var(" + name + ") " + Math.round(share * 10) / 10 + "%,transparent)"; }
     function pool(size, at, stops) { return "radial-gradient(ellipse " + size[0] + " " + size[1] + " at " + at + "," + stops.join(",") + ")"; }
@@ -2637,6 +2639,7 @@
   function jobTail() { return state.job ? "/job/" + state.job + (state.seek ? "/" + encodeURIComponent(state.seek) : "") : ""; }
   function address() {
     var tab = state.tab || "subjects";
+    if (state.how) return "commons/lists/procedures" + (state.how === "database" ? "/database" : "");
     var tail = jobTail(), A = state.desk === "assist" && state.ai;
     if (tail) return "commons/lists/" + tab + tail;
     if (QUEUES[tab] && state.queueFilter && state.queueFilter !== "all") tail = "/" + state.queueFilter.split("/").map(encodeURIComponent).join("/");
@@ -3111,7 +3114,7 @@
     aheadTitle: "Looking ahead to 2030",
     lead: "Clear and connected pathways at every college, embedded with links to all opportunities inside and outside the system.",
     access: "Complete visibility and one-stop access to the opportunities and services each person needs, from exploration to application to credit optimization and transfer, all leading to career attainment.",
-    people: ["", "Beacon Economics", " estimates that nearly 6.5 million working Californians could benefit from credit for prior learning (CPL). Its jumpstart, savings and respect open a college-to-career pathway, even for those who always said \u201ccollege isn\u2019t for me.\u201d"],
+    people: ["Beacon Economics", " estimates that nearly 6.5 million working Californians could benefit from credit for prior learning (CPL). Its jumpstart, savings and respect open a college-to-career pathway, even for those who always said \u201ccollege isn\u2019t for me.\u201d"],
     study: "https://map.rccd.edu/wp-content/uploads/2024/07/Expected-Economic-Benefits-of-CPL-in-California.pdf",
     employers: "Colleges, employers and agencies are more connected than ever: hiring is informed by skills, and colleges better meet employers\u2019 needs as AI and mechanization rapidly change the workplace.",
     nowTitle: "The work underway",
@@ -3141,7 +3144,7 @@
     d.appendChild(el("div", {}, [el("div", { class: "ccol-vision-top" }, [el("h3", { id: "ccol-vision-h", text: "Vision Statement" }), wordBtn("Close", shut)]),
       el("div", { class: "ccol-vision-body", role: "region", tabindex: "0", "aria-labelledby": "ccol-vision-h" }, [
         part("ccol-vision-ahead", VISION.aheadTitle, [p(VISION.lead, "ccol-vision-lead"), p(VISION.access),
-          el("p", {}, [document.createTextNode(VISION.people[0]), el("a", { href: VISION.study, target: "_blank", rel: "noopener", text: VISION.people[1] }), document.createTextNode(VISION.people[2])]),
+          el("p", {}, [el("a", { href: VISION.study, target: "_blank", rel: "noopener", text: VISION.people[0] }), document.createTextNode(VISION.people[1])]),
           p(VISION.employers)]),
         part("ccol-vision-now", VISION.nowTitle, [p(VISION.aim), p(VISION.before),
           el("ul", {}, VISION.work.map(function (w) { return el("li", {}, [el("strong", { text: w[0] }), document.createTextNode(" " + w[1])]); })),
@@ -3150,6 +3153,23 @@
     d.addEventListener("click", function (e) { if (e.target === d) shut(); });
     (state.host.closest("#tab-commons") || document.body).appendChild(d);
     if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
+  }
+  /* Procedures, the two linked drawings (Sam, 2026-12-26: "a visual schematic ... showing the tech stack and procedures"; "add a button to it on the CC header").
+     commons_how.js draws it and is read on the press. #commons/lists/procedures is its own address, so the link can be sent to a reader. */
+  function openHow(view) {
+    function show() {
+      if (!state.how) return;
+      if (!window.CPL_COMMONS_HOW) { state.how = false; noteAddress(); return; }
+      CPL_COMMONS_HOW.open({ host: state.host.closest("#tab-commons"), light: lightOver(LIGHT.how, 1), view: state.how, turned: function (v) { state.how = v; noteAddress(); }, closed: function (left) {
+        state.how = false; if (left) return;   /* the reader went somewhere else: that address stands */
+        noteAddress();
+        var b = document.getElementById("ccol-how-open"); if (b) b.focus();
+      } });
+    }
+    state.how = view === "database" ? view : "flow"; noteAddress();
+    if (window.CPL_COMMONS_HOW) { show(); return; }
+    if (window.CPL_TABS && CPL_TABS.loadScript) { CPL_TABS.loadScript("commons_how.js", "CPL_COMMONS_HOW", show); return; }
+    var sc = document.createElement("script"); sc.src = "commons_how.js"; sc.onload = show; sc.onerror = show; document.head.appendChild(sc);
   }
   function listCards(tab) {
     /* Every card is drawn closed; settleRows opens them once the page has a width. */
@@ -3326,6 +3346,7 @@
     ai.addEventListener("click", function () { openAssist(cardOf(state.tab)); });   /* it starts on the open card; "Look at" widens it */
     return el("div", { class: "ccol-head" }, [el("div", {}, [el("h2", { id: "ccol-h", text: "College Collections" }),
       el("p", { class: "ccol-intro" }, ["Curated statewide instructional data supporting CPL and credit mobility everywhere. ", wordBtn("Vision Statement", openVision, { id: "ccol-vision-open", "aria-haspopup": "dialog" })]), R.line]), el("span", { class: "ccol-head-acts" }, [
+      wordBtn("Procedures", function () { openHow(); }, { id: "ccol-how-open", "aria-haspopup": "dialog" }),
       wordBtn("Show numbers", function () {
         L.open = [].every.call(state.host.querySelectorAll(".ccol-lc"), function (li) { return li.hasAttribute("data-open"); }) ? [] : TABS.slice();
         keepLayout(); settleRows();
@@ -5112,11 +5133,14 @@
     return aside;
   }
 
-  /* Two addresses name no list. #commons/lists/job/<id> opens a job on the list that carries it; an older #commons/jobs/<n> is the nth
+  /* Three addresses name no list. #commons/lists/procedures opens the schematic over the first list. #commons/lists/job/<id> opens a job on the list that carries it; an older #commons/jobs/<n> is the nth
      job that needs a person, read once the Priority List is in. #commons/lists/assist opens AI Assist on every list, and so does a job
      nobody knows. */
   function boot(root, tab, opts) {
-    var p = String(tab || "").split("/"), at = location.hash;
+    var p = String(tab || "").split("/"), at = location.hash, how = document.getElementById("commons-how");
+    if (p[0] === "procedures" && how) { CPL_COMMONS_HOW.turn(p[1]); return null; }   /* one drawing is open: its address turns to the other */
+    if (p[0] === "procedures") return Promise.resolve(bootList(root, shownLists()[0], opts)).then(function (v) { openHow(p[1]); return v; });
+    if (how) CPL_COMMONS_HOW.away();   /* Back, or another address, puts it away */
     function jobAt(id) { var to = jobTable() ? jobTable().address(id) : ""; return to ? to.slice("#commons/lists/".length) : "assist"; }
     function open(to) { return Promise.resolve(to === "assist" ? boot(root, to, opts) : bootList(root, to, opts)).then(function (v) { if (location.hash === at) noteAddress(); return v; }); }
     if (p[0] === "job" && /^\d+$/.test(p[1] || "")) return loadPriority().then(function () {

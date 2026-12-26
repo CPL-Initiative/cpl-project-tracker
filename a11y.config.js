@@ -1050,6 +1050,15 @@ async function seedCommonsWords(page, theme, vision) {
   await page.waitForTimeout(900);
 }
 
+// The two drawings behind the header word Procedures (Sam, 2026-12-26), each with a lower panel open.
+async function seedCommonsHow(page, theme, database) {
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await page.evaluate((v) => { const to = "commons/lists/procedures" + v; if (location.hash.replace(/^#/, "") !== to) location.hash = to; }, database ? "/database" : "");
+  await page.waitForSelector("#commons-how[open]", { timeout: 60000 });
+  await page.evaluate((id) => document.getElementById(id).click(), database ? "how-b-change" : "how-b-security");
+  await page.waitForTimeout(900);
+}
+
 // The Collect bar open at its Outlines tab (Sam, 2026-12-02, 3:30 PM PT), reached by its address as a reload lands.
 async function seedCommonsBar(page, theme) {
   await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "commons/bar/outlines") location.hash = "commons/bar/outlines"; });
@@ -4268,6 +4277,38 @@ module.exports = {
     routes: [{ hash: "commons", name: "commons-vision-dark" }],
     widths: [390, 1280],
     seed: (page) => seedCommonsWords(page, "dark", true),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-how": {
+    file: "index.html",
+    title: "College Collections: the procedures open",
+    routes: [{ hash: "commons/lists/procedures", name: "commons-how" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsHow(page, "light", false),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-how-dark": {
+    file: "index.html",
+    title: "College Collections: the procedures open, dark",
+    routes: [{ hash: "commons/lists/procedures", name: "commons-how-dark" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsHow(page, "dark", false),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-how-database": {
+    file: "index.html",
+    title: "College Collections: the database schema open",
+    routes: [{ hash: "commons/lists/procedures/database", name: "commons-how-database" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsHow(page, "light", true),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-how-database-dark": {
+    file: "index.html",
+    title: "College Collections: the database schema open, dark",
+    routes: [{ hash: "commons/lists/procedures/database", name: "commons-how-database-dark" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsHow(page, "dark", true),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-why": {

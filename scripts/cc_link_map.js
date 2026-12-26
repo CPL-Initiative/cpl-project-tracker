@@ -93,6 +93,7 @@ function classer(root, listsPage) {
     const over = /^#commons\/(bar|course)\/([^/]+)/.exec(hash), L = listsPage && listsPage.w.CPL_CANONICAL_LISTS;
     const parts = over ? [] : hash.replace(/^#commons(\/(lists|bar|course))?\/?/, "").split("/").filter(Boolean);   /* code that adds a tab or a course's key names only the start */
     if (!L || !L.opened) return !parts.length || (L ? L.LISTS : []).indexOf(parts[0]) >= 0 ? "live_cc" : "dead";
+    if (parts[0] === "procedures" && !listsPage.w.CPL_COMMONS_HOW) listsPage.w.eval(read(root, "commons_how.js"));   /* the page reads it on the press */
     go(listsPage, "#dashboard"); go(listsPage, hash); await settle(6);
     if (over) {   /* it opens over the lists: the bar shows the tab it names, or the panel is up */
       await settle(40);
@@ -102,6 +103,7 @@ function classer(root, listsPage) {
     }
     const o = L.opened();
     if (parts[0] === "assist") return o.desk === "assist" ? "live_cc" : "dead";
+    if (parts[0] === "procedures") { const v = listsPage.d.querySelector("#commons-how #how-v-" + (parts[1] || "flow")); return v && !v.hidden ? "live_cc" : "dead"; }   /* the two drawings, each at its address */
     if (parts[0] === "job") return o.onList && (o.job === parts[1] || /^\d+$/.test(parts[1])) ? "live_cc" : "dead";   /* the page finds the job's list */
     if (parts[0] && o.list !== parts[0]) return "dead";
     if (parts[1] === "job") return o.job === parts[2] && o.onList ? "live_cc" : "dead";
@@ -190,7 +192,7 @@ async function walkCC(P) {
 }
 
 /* The in-site addresses the published code names, by file. CC's own files are walked above, so they are left out here. */
-const CC_FILES = /^(commons_canonical_lists|commons_jobs|commons_addresses|commons_assist|commons_save|commons_eta_clock)\.js$/;
+const CC_FILES = /^(commons_canonical_lists|commons_jobs|commons_addresses|commons_assist|commons_save|commons_eta_clock|commons_how)\.js$/;
 function scanCobi(root, tabs) {
   const known = tabs.concat(RETIRED), files = read(root, ".github/pages_allowlist.txt").split("\n").map((l) => (/^publish (\S+\.(?:js|html))$/.exec(l) || [])[1]).filter(Boolean)
     .concat(["index.html", "kb/status/commons.json", "kb/status/priority_items.json"]).filter((f, i, a) => a.indexOf(f) === i && f !== "CPL_Dashboard.html" && !/\*/.test(f) && !CC_FILES.test(f));
