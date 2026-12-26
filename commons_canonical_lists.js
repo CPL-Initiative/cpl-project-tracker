@@ -27,7 +27,7 @@
      (Sam, 2026-12-24). Learning partner offerings opens inside the Credentials card (Sam, same day), at its own address, and the
      local subject codes with courses held open inside the Subjects card: they are a college's own codes, never common subjects. */
   var TABS = ["programs", "subjects", "courses", "exhibits", "crs", "credentials", "slos", "course_slos", "plos", "program_plos", "skills", "ppm", "agency_issuers", "training_agencies", "connections"];
-  var INSIDE = { offerings: "credentials", local_codes: "subjects", held_codes: "subjects" };
+  var INSIDE = { offerings: "credentials", local_codes: "subjects", noncredit_titles: "subjects", held_codes: "subjects" };
   var LISTS = TABS.concat(Object.keys(INSIDE));
   function cardOf(tab) { return INSIDE[tab] || tab; }
   var SERVER = { programs: 1, slos: 1, course_slos: 1, plos: 1, program_plos: 1 };
@@ -74,6 +74,8 @@
       { id: "catalog", label: "Only the catalog prints it", is: function (r) { return r.side === "catalog"; } }, { id: "state", label: "Only the state list has it", is: function (r) { return r.side === "state"; } }],
       of: { under: { is: function (r, v) { return r.common === v; }, label: function (r) { return "Under " + r.stands; } }, at: { is: function (r, v) { return r.slug === v; }, label: function (r) { return r.college; } } },
       name: "Show", all: "All local subject codes" },
+    noncredit_titles: { list: [{ id: "none", label: "No common subject", is: function (r) { return !r.common; } }, { id: "shared", label: "Printed by more than one program", is: function (r) { return r.at > 1; } }],
+      of: { under: { is: function (r, v) { return r.common === v; }, label: function (r) { return "Under " + r.stands; } } }, name: "Show", all: "All noncredit titles" },
     courses: { list: [{ id: "nodesc", label: "No description yet", file: true }], name: "Show", all: "All common courses" },
     crs: { list: CR_FILTERS, name: "Queue", all: "All queues" },
     offerings: { list: OFFER_FILTERS.concat([{ id: "unmatched", label: "No credential matched", is: function (r) { return !r.credential && inQueue("offerings", r, "all"); } }]), name: "Show", all: "All but online catalogs" },
@@ -314,6 +316,16 @@
       where: "kb/status/local_subject_titles.json, kb/status/statewide_subject_codes.json",
       caption: "Every subject code a college puts on its own courses, with the common subject it stands for. One code can mean different subjects at different colleges, so each college has its own row.",
       relies: "Placing each local course under a common subject, which decides the common course it can join."
+    },
+    noncredit_titles: {
+      label: "Noncredit subject titles",
+      readOnly: true,
+      find: "Find a noncredit title, a code or a college",
+      canonical: "No. The headings noncredit programs print in their catalogs, one row for each title.",
+      source: "The catalogs of the four large noncredit programs",
+      where: "kb/status/noncredit_subject_titles.json",
+      caption: "Every subject title a large noncredit program prints over its courses, with the common subject it stands for. A title that several programs print is one row.",
+      relies: "Giving a noncredit course its subject. The state keeps noncredit disciplines apart from credit ones."
     },
     held_codes: {
       label: "Local subject codes with courses held",
@@ -1944,6 +1956,23 @@
       return { rows: rows, total: rows.length };
     });
   }
+  /* The titles noncredit programs print over their courses (kb/status/noncredit_subject_titles.json; Sam, 2026-11-22: the 114 stand). Read-only. */
+  function loadNoncreditTitles() {
+    return getJSON("kb/status/noncredit_subject_titles.json").then(function (j) {
+      var names = {}; (j.programs || []).forEach(function (p) { names[p.slug] = p.college; });
+      var rows = j.titles.map(function (t) {
+        var stands = t.common_code ? t.common_code + " " + String(t.mq_discipline || "") : "None yet";
+        return { title: t.title, uid: "noncredit:" + t.title, code: t.common_code || "", common: t.common_code || "", statusRaw: "", stands: stands.trim(), at: t.programs,
+          fields: fieldsOf([
+            ["Common subject", t.common_code ? stands.trim() : ""],
+            ["State noncredit categories of its courses", (t.categories || []).map(function (c) { return c[0] + " (" + fmt(c[1]) + ")"; }).join("; ")],
+            ["Headings as printed", (t.printed_as || []).join("; ")],
+            ["Where it is printed", (t.members || []).map(function (m) { return (names[m.college] || m.college) + ", " + m.code + ": " + m.heading; }).join("; ")]
+          ]) };
+      });
+      return { rows: rows, total: rows.length };
+    });
+  }
   function loadHeldCodes() {
     return getJSON("kb/status/held_subject_codes.json").then(function (j) {
       var rows = j.codes.map(function (c) {
@@ -2092,6 +2121,7 @@
     else if (tab === "skills") job = loadSkills();
     else if (tab === "offerings") job = loadOfferings();
     else if (tab === "local_codes") job = loadLocalCodes();
+    else if (tab === "noncredit_titles") job = loadNoncreditTitles();
     else if (tab === "held_codes") job = loadHeldCodes();
     else if (tab === "connections") job = loadConnections();
     else job = loadRegistry(tab);
@@ -3874,6 +3904,7 @@
       colg.appendChild(el("col", state.widths.sure ? { style: "width:" + px(state.widths.sure) } : {}));
     }
     if (tab === "local_codes") [["stands", "27%"], ["sure", "21%"], ["n", "14%"]].forEach(function (w) { colg.appendChild(el("col", { style: "width:" + px(state.widths[w[0]] || w[1]) })); });
+    if (tab === "noncredit_titles") [["stands", "42%"], ["at", "17%"]].forEach(function (w) { colg.appendChild(el("col", { style: "width:" + px(state.widths[w[0]] || w[1]) })); });
     if (tab === "held_codes") ["held", "at"].forEach(function (k) { colg.appendChild(el("col", { style: "width:" + px(state.widths[k] || "18%") })); });
     if (showProposed) colg.appendChild(el("col", showStatus ? { style: "width:" + px(state.widths.proposed || (tab === "ppm" ? "24%" : SUBJECT_COL[tab] ? "30%" : "40%")) } : {}));
     if (showStatus) colg.appendChild(el("col", state.widths.status ? { style: "width:" + px(state.widths.status) } : {}));
@@ -3905,6 +3936,7 @@
       hr.appendChild(th("", "sure", "How sure"));
     }
     if (tab === "local_codes") { hr.appendChild(th("", "stands", "Common subject")); hr.appendChild(th("", "sure", "Confidence")); hr.appendChild(th("", "n", "Courses")); }
+    if (tab === "noncredit_titles") { hr.appendChild(th("", "stands", "Common subject")); hr.appendChild(th("", "at", "Programs")); }
     if (tab === "held_codes") { hr.appendChild(th("", "held", "Courses held")); hr.appendChild(th("", "at", "Colleges")); }
     if (showProposed) hr.appendChild(th("", "proposed", "Proposed title"));
     if (showStatus) hr.appendChild(th("", "status", "Status"));
@@ -3941,6 +3973,7 @@
         tr.appendChild(el("td", { class: "ccol-center" }, [r.sure == null ? "—" : bar100(r.sure, r.stands)]));
         tr.appendChild(el("td", { class: "ccol-center", text: fmt(r.n) }));
       }
+      if (tab === "noncredit_titles") { tr.appendChild(el("td", { class: "ccol-left", text: r.stands })); tr.appendChild(el("td", { class: "ccol-center", text: fmt(r.at) })); }
       if (tab === "held_codes") [r.held, r.at].forEach(function (n) { tr.appendChild(el("td", { class: "ccol-center", text: fmt(n) })); });
       if (showSubject) tr.appendChild(el("td", { class: "ccol-center", text: commonSubject(tab, r) }));
       if (tab === "ppm") {
