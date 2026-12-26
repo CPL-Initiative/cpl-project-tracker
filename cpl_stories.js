@@ -2410,7 +2410,7 @@
     }
   }
 
-  // ── the sidebar beside the view (commons_subjects.js's rule): the view gives up the panel's width, a resize stops
+  // ── the sidebar beside the view (Sam, 2026-11-23): the view gives up the panel's width, a resize stops
   //    where VIEW_MIN of the view is left, below 900px it covers the view, its top row with Close stays frozen ─────
   function headerBottom() {
     var h = document.querySelector("body > .header") || document.querySelector(".header");

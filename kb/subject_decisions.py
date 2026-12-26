@@ -40,8 +40,7 @@ filing never does. Refused and listed: a noncredit band (the noncredit flag is i
 canonical file does not hold (the per-language codes and WKPR wait for theirs), a confidence outside 0-100, a row with
 no finder, a college with no slug. A credit decision never touches the
 code's noncredit courses (r-noncredit-disciplines-separate-in-mqs-sam-2026-11-21). Where the row's band has no save and
-the other of credit and whole has one, that save stands, marked moved: the page's rule (commons_subjects.js savedOf),
-so the page and the build read one decision.
+the other of credit and whole has one, that save stands, marked moved.
 
 A FOLDED CODE (kb/coci_subject_folds.py, kb/coci_campus_letter.py). A save on a code that folds onto another carries to
 that code (base_code), unless a save on that code itself exists, and the folded-from row keeps showing its own save
@@ -176,8 +175,7 @@ def read_slugs(root=ROOT, path=None):
 
 def dominant(parts):
     """The category a noncredit-only code keeps its title under: the one with the most noncredit courses (ties A to
-    Z), a named category before the export's blank one; None for no parts. commons_subjects.js dominantOf is the
-    same rule."""
+    Z), a named category before the export's blank one; None for no parts."""
     live = [(n, k) for n, k in (parts or []) if n and k]
     named = [p for p in live if p[0] != NO_CATEGORY] or live
     return sorted(named, key=lambda p: (-p[1], p[0]))[0][0] if named else None

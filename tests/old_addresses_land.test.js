@@ -40,8 +40,15 @@ A.OLD.forEach(([start, , waits]) => {
 /* The brief's step 17, each by the address people hold. */
 const STEP17 = { "#coci-lookup/list/seedless": "#commons/lists/courses/job/confirm", "#coci-lookup/list/seedless/confirm/Biology": "#commons/lists/courses/job/confirm", "#coci-lookup/list/doubt": "#commons/lists/courses/job/doubt",
   "#coci-lookup/courses": "#commons/lists/courses", "#unified-courses": "#commons/lists/courses", "#exhibits/list/nosubj": "#commons/lists/exhibits/job/nosubj", "#commons/card/courses": "#commons/lists/courses", "#commons/card/exhibit": "#commons/lists/exhibits", "#commons/card/no-such-card": "#commons/lists",
-  "#commons/subjects/held": "#commons/lists/subjects/job/codes", "#commons/subjects/statewide": "#commons/lists/subjects/job/codes", "#commons/subjects/statewide/code/GSS": "#commons/lists/subjects/job/codes",
+  "#commons/subjects/held": "#commons/lists/subjects/job/codes", "#commons/subjects/statewide": "#commons/lists/subjects/job/codes", "#commons/subjects/statewide/code/GSS": "#commons/lists/local_codes/under/GSS",
   "#commons/jobs": "#commons/lists/assist", "#commons/jobs/misfile": "#commons/lists/job/misfile", "#commons/jobs/3": "#commons/lists/job/3", "#commons/jobs/confirm/view//panel": "#commons/lists/job/confirm", "#commons/needs-you": "#commons/lists/assist" };
+/* Every shape the old Subjects page's address had (retirement item 14): its lists, one subject, a college, and one code at a college, whose name can
+   hold a space or a slash. */
+const SUBJECTS = { "": "subjects", "/all": "subjects", "/mq": "subjects", "/mq/code/CNST": "subjects/CNST", "/mq/code/CNST/courses/CT": "subjects/CNST", "/disagree": "local_codes", "/noncredit": "noncredit_titles",
+  "/rapid": "subjects/job/codes", "/held/cerritos/AED": "local_codes/at/cerritos/AED", "/statewide/code/AERN/courses/CT": "local_codes/under/AERN", "/cerritos": "local_codes/at/cerritos", "/cerritos/MATH": "local_codes/at/cerritos/MATH",
+  "/all/cerritos/AED": "local_codes/at/cerritos/AED", "/disagree/cerritos/AED": "local_codes/at/cerritos/AED", "/noncredit/cerritos": "local_codes/at/cerritos", "/east_los_angeles/A%20S%20L": "local_codes/at/east_los_angeles/A%20S%20L",
+  "/long_beach_city/GED/HSET": "local_codes/at/long_beach_city/GED/HSET" };
+Object.keys(SUBJECTS).forEach((k) => { STEP17["#commons/subjects" + k] = "#commons/lists/" + SUBJECTS[k]; });
 Object.keys(STEP17).forEach((h) => check("(L) ⭐ " + h + " lands on " + STEP17[h], land(h).hash === STEP17[h], land(h).hash));
 ["#commons", "#commons/lists/courses", "#coci-lookup", "#coci-lookup/programs", "#exhibits", "#exhibits/requests"].forEach((h) => check("(L) " + h + " is left alone", land(h).hash === h, land(h).hash));
 

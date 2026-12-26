@@ -105,8 +105,8 @@ function classer(root, listsPage) {
     if (parts[0] === "job") return o.onList && (o.job === parts[1] || /^\d+$/.test(parts[1])) ? "live_cc" : "dead";   /* the page finds the job's list */
     if (parts[0] && o.list !== parts[0]) return "dead";
     if (parts[1] === "job") return o.job === parts[2] && o.onList ? "live_cc" : "dead";
-    const drawn = () => !!listsPage.d.querySelector(".ccol-table tbody tr"), exact = o.filter.indexOf("/") > 0;   /* under/ARTS names a value too, and a value nobody has draws nothing */
-    if (exact && o.filter === parts.slice(1, 3).join("/")) { for (let i = 0; i < 10 && !drawn(); i++) await settle(20); return drawn() ? "live_cc" : "dead"; }
+    const drawn = () => !!listsPage.d.querySelector(".ccol-table tbody tr"), exact = o.filter.indexOf("/") > 0;   /* under/ARTS and at/cerritos/MATH name a value too, and a value nobody has draws nothing */
+    if (exact && o.filter === parts.slice(1).map(decodeURIComponent).join("/")) { for (let i = 0; i < 10 && !drawn(); i++) await settle(20); return drawn() ? "live_cc" : "dead"; }
     if (parts[1] && o.filter !== parts[1] && !(o.words && drawn())) return "dead";
     return "live_cc";
   }

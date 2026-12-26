@@ -22,7 +22,7 @@ const { JSDOM } = require("jsdom");
 const results = [];
 function check(name, cond, got) { results.push([name, !!cond, got]); }
 function txt(e) { return (e && e.textContent || "").replace(/\s+/g, " ").trim(); }
-const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_jobs.js", "commons_front.js", "commons_subjects.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
+const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_jobs.js", "commons_front.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
 const FOLDS = JSON.parse(fs.readFileSync("kb/reference/cid_pattern_folds.json", "utf8"));
 
 function load(hash) {
