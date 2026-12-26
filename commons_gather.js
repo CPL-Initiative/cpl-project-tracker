@@ -6,7 +6,7 @@
 // version: "gather looks good as long as we can reuse this gather for other cases by changing variables (common and
 // local subjects, keywords, etc." So Gather is one tool, never an adapt page: the words, the common subject, the local
 // subject codes and the target are its variables, and each sits in the view's address, so a gather can be linked and
-// rerun (#coci-lookup/gather?w=adapt&cs=...&ls=...&to=PEDS%20M1029). Mock (seven versions):
+// rerun (#commons/bar/more/gather?w=adapt&cs=...&ls=...&to=PEDS%20M1029). Mock (seven versions):
 // https://claude.ai/artifact/PzL4Kf7oV49BGaYwF5gh1T.
 //
 // The words (the mock's syntax, Sam's v2 reaction):
@@ -43,6 +43,8 @@
 
   var CSS_ID = "cpl-commons-gather-css";
   var CSS = [
+    // Each part is as wide as the page, never wider, so a wide table scrolls inside its own box.
+    ".cg, .cg-card, .cg-field { grid-template-columns:minmax(0,1fr); } .cg-ctrls > * { min-width:0; max-width:100%; }",
     ".cg { display:grid; gap:14px; color: var(--text-body); }",
     ".cg h2 { margin:0; font-size:1.05rem; color: var(--text-strong); }",
     ".cg h3 { margin:0; font-size:.95rem; color: var(--text-strong); }",
@@ -70,21 +72,23 @@
     ".cg-wrap { max-height:460px; overflow:auto; border:1px solid var(--border); border-radius:4px; }",
     ".cg-table { border-collapse:collapse; width:100%; table-layout:fixed; font-size:.82rem; font-variant-numeric:tabular-nums; }",
     ".cg-table th, .cg-table td { text-align:left; padding:4px 8px; border-bottom:1px solid var(--border); vertical-align:top; overflow-wrap:anywhere; }",
-    ".cg-table th { position:sticky; top:0; z-index:1; background: var(--surface-subtle); color: var(--text-strong); }",
+    // The head stays in sight as one piece, its filter row under header words of any height; a grip can then lie across the line between two columns.
+    ".cg-table thead { position:sticky; top:0; z-index:2; }",
+    ".cg-table th { position:relative; background: var(--surface-subtle); color: var(--text-strong); }",
     // The approved table header (Sam, 2026-12-16, S823: "maybe no bold on headers"): centered, the light blue band,
     // plain dark blue words at normal weight, gentle gray lines, no gold.
     ".cg-table thead th { text-align:center; background: var(--lib-head-bg); color: var(--seal-blue-text); font-weight:400; border-left:1px solid var(--border); border-right:1px solid var(--border); }",
     ".cg-table thead th:first-child { border-left:0; } .cg-table thead th:last-child { border-right:0; }",
     ".cg-hs { font:inherit; font-weight:400; color:inherit; background:none; border:0; padding:0; min-height:24px; min-width:24px; cursor:pointer; text-decoration:none; text-align:center; }",
     ".cg-dir { font-size:.6rem; margin-left:5px; }",
-    ".cg-table tr.cg-f td { position:sticky; top:30px; z-index:1; background: var(--surface-opaque); }",
+    ".cg-table tr.cg-f td { background: var(--surface-opaque); }",
     ".cg-table tr.cg-f input { width:100%; min-height:24px; font-size:.75rem; padding:2px 6px; }",
-    ".cg-table th .cg-grip { position:absolute; right:0; top:0; bottom:0; width:8px; cursor:col-resize; background:none; border:0; padding:0; }",
-    ".cg-table th { position:sticky; }",
+    ".cg-table th .cg-grip { position:absolute; right:-12px; top:0; bottom:0; width:24px; z-index:1; cursor:col-resize; touch-action:none; background:none; border:0; padding:0; }",
+    ".cg-table th:last-child .cg-grip { right:0; }",
     // A row to check says why in words; its Check cell takes the muted mustard ink (no light tint token exists).
     ".cg-table tr.cg-check td:last-child { color: var(--mustard-text); }",
     ".cg-table tr.cg-on td:first-child { box-shadow: inset 3px 0 0 var(--cobalt); }",
-    ".cg-table input[type=checkbox] { width:18px; height:18px; margin:3px 0; accent-color: var(--cobalt); }",
+    ".cg-table input[type=checkbox] { width:24px; height:24px; margin:0; accent-color: var(--cobalt); }",
     ".cg-t { display:block; color: var(--text-strong); }",
     ".cg-d { display:block; font-size:.76rem; color: var(--text-muted); }",
     ".cg-outs { margin-top:4px; padding:4px 8px; border:1px solid var(--border); border-radius:4px; font-size:.78rem; }",
@@ -92,7 +96,7 @@
     ".cg-flist { margin:0; padding-left:1.1rem; display:grid; gap:6px; }",
     ".cg-flist li.cg-fon { list-style:square; }",
     ".cg-sum ul { margin:0; padding-left:1.2rem; display:grid; gap:4px; }",
-    "@media (max-width:560px) { .cg-wrap { max-height:none; } .cg-table { table-layout:auto; } }",
+    "@media (max-width:560px) { .cg-wrap { max-height:none; } .cg-table { min-width:640px; } }",
     "@media (prefers-reduced-motion: reduce) { .cg * { transition:none !important; } }"
   ].join("\n");
 
@@ -237,7 +241,7 @@
       // A changed field is no longer the saved filter the address named.
       if (k !== "f") S.q.f = "";
       if (k === "to") { S.ticks = {}; S.lticks = {}; S.title = null; }
-      if (D.onAddress) D.onAddress(address(D.tab || "coci-lookup", S.q));
+      if (D.onAddress) D.onAddress(address(D.tab || "commons/bar/more", S.q));
       draw(keepFocus);
     }
     function keepFocusOf(id) {
@@ -272,7 +276,7 @@
       allBox.checked = can.length > 0 && can.every(function (r) { return sel(r).checked; });
       allBox.indeterminate = !allBox.checked && can.some(function (r) { return sel(r).checked; });
       allBox.addEventListener("change", function () { can.forEach(function (r) { sel(r).set(allBox.checked); }); draw(); });
-      var head = el("tr", null, [el("th", { scope: "col", style: "width:36px" }, [allBox])].concat(cols.map(function (c, i) {
+      var head = el("tr", null, [el("th", { scope: "col", style: "width:40px" }, [allBox])].concat(cols.map(function (c, i) {
         var at = sort[0] === i + 1, up = at && sort[1] > 0;
         // Three clicks a column (Sam, 2026-12-16): high to low, low to high, then no sort (the rows' own order). The
         // header is a plain word with one small arrow on the sorted column; the label says what the next click does.
@@ -503,7 +507,7 @@
       S.ticks = {}; S.lticks = {}; S.title = null; S.said = ""; S.saved = null; S.standing = null;
       S.fname = row.name; S.fnote = row.note || "";
       S.fsaid = quiet ? "" : "Opened " + row.name + ".";
-      if (D.onAddress) D.onAddress(address(D.tab || "coci-lookup", S.q));
+      if (D.onAddress) D.onAddress(address(D.tab || "commons/bar/more", S.q));
       if (!quiet) draw({ id: "cg-fname" });
     }
     function saveFilter() {
@@ -513,8 +517,8 @@
       S.fbusy = true; S.fsaid = "Saving the filter…"; draw();
       callRpc("gather_filter_save", { p: { name: name, note: String(S.fnote || "").trim(), query: filterQuery() } }).then(function (j) {
         S.fbusy = false; S.q.f = j.slug;
-        if (D.onAddress) D.onAddress(address(D.tab || "coci-lookup", S.q));
-        S.fsaid = (j.saved === "changed" ? "Your filter " + name + " now holds this query." : "Saved as " + name + ".") + " The team opens it at #" + (D.tab || "coci-lookup") + "/gather?f=" + j.slug + ".";
+        if (D.onAddress) D.onAddress(address(D.tab || "commons/bar/more", S.q));
+        S.fsaid = (j.saved === "changed" ? "Your filter " + name + " now holds this query." : "Saved as " + name + ".") + " The team opens it at #" + (D.tab || "commons/bar/more") + "/gather?f=" + j.slug + ".";
         loadFilters(true);
       }, function (e) { S.fbusy = false; S.fsaid = "The filter was not saved (" + String(e && e.message || e) + ")."; draw(); });
     }
@@ -523,12 +527,12 @@
       S.fbusy = true; S.fsaid = "Retiring " + row.name + "…"; draw();
       callRpc("gather_filter_retire", { p_slug: row.slug }).then(function () {
         S.fbusy = false; S.fsaid = row.name + " left the list. Saving it again brings it back.";
-        if (S.q.f === row.slug) { S.q.f = ""; if (D.onAddress) D.onAddress(address(D.tab || "coci-lookup", S.q)); }
+        if (S.q.f === row.slug) { S.q.f = ""; if (D.onAddress) D.onAddress(address(D.tab || "commons/bar/more", S.q)); }
         loadFilters(true);
       }, function (e) { S.fbusy = false; S.fsaid = row.name + " was not retired (" + String(e && e.message || e) + ")."; draw(); });
     }
     function copyAddress(row) {
-      var a = "#" + (D.tab || "coci-lookup") + "/gather?f=" + row.slug;
+      var a = "#" + (D.tab || "commons/bar/more") + "/gather?f=" + row.slug;
       var full = (typeof location !== "undefined" ? location.origin + location.pathname : "") + a;
       var done = function () { S.fsaid = "Copied the address of " + row.name + ": " + a; draw(); };
       try { navigator.clipboard.writeText(full).then(done, function () { S.fsaid = "Its address: " + full; draw(); }); }
@@ -721,7 +725,7 @@
         if (!document.getElementById(CSS_ID)) { var st = document.createElement("style"); st.id = CSS_ID; st.textContent = CSS; document.head.appendChild(st); }
         S.node = node; draw();
       },
-      address: function () { return address(D.tab || "coci-lookup", S.q); },
+      address: function () { return address(D.tab || "commons/bar/more", S.q); },
       redraw: function () { draw(); },
       _state: S
     };

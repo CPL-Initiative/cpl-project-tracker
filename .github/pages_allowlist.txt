@@ -361,6 +361,7 @@ publish commons_data_sharing.js
 publish commons_eta_clock.js
 publish commons_front.js
 publish commons_gather.js
+publish commons_gather_view.js
 publish commons_handover.js
 publish commons_hunts.js
 publish commons_jobs.js

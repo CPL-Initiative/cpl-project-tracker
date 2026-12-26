@@ -4,7 +4,8 @@
  * (scripts/cc_link_map.js) reads every row. A row that names what it waits for still opens its old view: the work done there has no
  * place in CC yet (docs/reference/commons_views_retirement_plan.md).
  *
- *   OLD    [the start of the old address, its home, what it waits for]. A home is an address, or a function of the parts that follow.
+ *   OLD    [the start of the old address, its home, what it waits for]. A home is an address, or a function of the parts that follow
+ *          and of the words after a question mark.
  *          The first row that fits decides, so a longer address comes before the one it starts with.
  *   home   (an address) -> its new home, or "" when the address is not old.
  *   lands  (an address) -> where the router sends it today, or "".
@@ -38,6 +39,7 @@
     ["unified-courses", "#commons/lists/courses"],
     ["coci-lookup/courses/common", "#commons/lists/courses"],
     ["coci-lookup/courses", "#commons/lists/courses"],
+    ["coci-lookup/gather", function (p, words) { return "#commons/bar/more/gather" + words; }],
     ["coci-lookup/list/seedless", "#commons/lists/courses/job/confirm"],
     ["coci-lookup/list/doubt", "#commons/lists/courses/job/doubt"],
     ["coci-lookup/list", "#commons/lists/courses", "retirement item 15: the Courses list carries the local courses' own filters"],
@@ -50,11 +52,13 @@
     ["exhibits/list", "#commons/lists/exhibits", "retirement item 12: the Exhibits list carries the exhibit filters"]
   ];
   function find(address) {
-    var a = String(address || "").replace(/^#/, "").replace(/\/+$/, "");
+    /* What follows a question mark is the view's own words (Gather), so only a home that takes them gets them. */
+    var h0 = String(address || "").replace(/^#/, ""), q = h0.indexOf("?"), words = q < 0 ? "" : h0.slice(q);
+    var a = (q < 0 ? h0 : h0.slice(0, q)).replace(/\/+$/, "");
     for (var i = 0; i < OLD.length; i++) {
       if (a !== OLD[i][0] && a.indexOf(OLD[i][0] + "/") !== 0) continue;
       var rest = a.slice(OLD[i][0].length + 1).split("/").filter(Boolean), h = OLD[i][1];
-      return { home: typeof h === "function" ? h(rest) : h, waits: OLD[i][2] || "" };
+      return { home: typeof h === "function" ? h(rest, words) : h, waits: OLD[i][2] || "" };
     }
     return { home: "", waits: "" };
   }

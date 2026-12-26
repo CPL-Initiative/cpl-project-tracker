@@ -748,7 +748,7 @@
   }
   function courseNamed(rows, r, subject, name) {
     var key = wordsOf(name).join(" ");
-    return key ? rows.filter(function (o) { return o.id !== r.id && o.disc === subject && wordsOf(o.title).join(" ") === key; }).map(function (o) { return o.id; }) : [];
+    return key && subject ? rows.filter(function (o) { return o.id !== r.id && o.disc === subject && wordsOf(o.title).join(" ") === key; }).map(function (o) { return o.id; }) : [];
   }
   function courseTwins(ids) { return ids.length ? ids.slice(0, 3).join(", ") + (ids.length > 3 ? " and " + (ids.length - 3) + " more" : "") + (ids.length === 1 ? " already carries" : " already carry") + " that name" : ""; }
   /* What a common course's name should not hold. Said on the Save button, never a stop. */
@@ -931,7 +931,7 @@
 
   var api = { JOBS: JOBS, entry: entry, address: address, read: read, parked: parked, bot: bot, listBot: listBot, BOTS: BOTS, said: said, stage: stage, prompt: prompt,
     rules: { jobs: RULINGS, merge: mergeRulings, ruled: isRuled, file: fileRulings, live: liveRulings, foldlookKey: foldlookKey },
-    rounds: ROUNDS, courses: { match: courseMatch, item: courseItem }, localCodes: { files: [LOCAL, CALLS, SUBJECT_NAMES], rows: localCodeRows } };
+    rounds: ROUNDS, courses: { match: courseMatch, item: courseItem, named: courseNamed }, localCodes: { files: [LOCAL, CALLS, SUBJECT_NAMES], rows: localCodeRows } };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.CPL_COMMONS_JOBS = api;
 })(typeof window !== "undefined" ? window : null);

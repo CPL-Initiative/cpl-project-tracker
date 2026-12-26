@@ -20,7 +20,7 @@
 //   (6) ⭐ Take it back deletes exactly those rows (field, value and the keys saved);
 //   (7) signed out, there is no Gather control, only the sign-in fold;
 //   (8) the summary names the units range the gathered courses join, and the saved decisions on merged courses;
-//   (9) the view is wired into Courses and Programs: #coci-lookup/gather opens it.
+//   (9) the view is wired into the Collect bar's More tab: #commons/bar/more/gather opens it.
 // Run from repo root: `node tests/commons_gather.test.js`.
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -66,7 +66,7 @@ function boot(sess, hash) {
   };
   w.eval(SRC);
   const addrs = [];
-  const api = w.CPL_COMMONS_GATHER.create({ tab: "coci-lookup", rest: "https://db/rest/v1", anon: "anon", hash: () => w.location.hash,
+  const api = w.CPL_COMMONS_GATHER.create({ tab: "commons/bar/more", rest: "https://db/rest/v1", anon: "anon", hash: () => w.location.hash,
     commons: () => COMMONS.map((c) => Object.assign({}, c)).filter(Boolean), locals: () => LOCALS,
     session: () => sess, fresh: () => Promise.resolve(sess), signIn: (m) => { m.textContent = "SIGN-IN BOX"; },
     onAddress: (a) => addrs.push(a) });
@@ -99,13 +99,13 @@ function setInput(doc, id, v) { const n = doc.getElementById(id); n.value = v; n
   {
     const { w } = boot(null);
     const G = w.CPL_COMMONS_GATHER, q = { w: 'adapt -dance, "adaptive swim"', look: "both", cs: "PEDS", ls: "PE, ADAPT", to: "PEDS M1029", f: "" };
-    const a = G.address("coci-lookup", q), back = G.readAddress("#" + a);
+    const a = G.address("commons/bar/more", q), back = G.readAddress("#" + a);
     check("(2) the address round-trips", JSON.stringify(back) === JSON.stringify(q), a + " -> " + JSON.stringify(back));
-    check("(2) a bare gather address reads as empty", G.readAddress("#coci-lookup/gather").w === "" && G.readAddress("#coci-lookup/gather").look === "title", "defaults");
+    check("(2) a bare gather address reads as empty", G.readAddress("#commons/bar/more/gather").w === "" && G.readAddress("#commons/bar/more/gather").look === "title", "defaults");
   }
   // (3), (4), (8) ticks, filters, summary
   {
-    const { doc, addrs, calls } = boot({ email: "rev@example.org", access_token: "tok" }, "#coci-lookup/gather?w=adapt&to=PEDS%20M1029");
+    const { doc, addrs, calls } = boot({ email: "rev@example.org", access_token: "tok" }, "#commons/bar/more/gather?w=adapt&to=PEDS%20M1029");
     await sleep(5);
     const ms = rowsOf(doc, "Common courses"), ls = rowsOf(doc, "Local courses");
     check("(3) the target is listed, ticked and locked", find(ms, "PEDS M1029") && find(ms, "PEDS M1029").box.checked && find(ms, "PEDS M1029").box.disabled, "target row");
@@ -125,7 +125,7 @@ function setInput(doc, id, v) { const n = doc.getElementById(id); n.value = v; n
     setInput(doc, "cg-ls", "PEX");
     const ls2 = rowsOf(doc, "Local courses");
     check("(4) local subject codes keep only those named", ls2.length === 1 && find(ls2, "PEX 107"), ls2.map((r) => r.text).join(" | "));
-    check("(2) the view writes its address as the variables change", addrs[addrs.length - 1] === "coci-lookup/gather?w=adapt&ls=PEX&to=PEDS%20M1029", addrs[addrs.length - 1]);
+    check("(2) the view writes its address as the variables change", addrs[addrs.length - 1] === "commons/bar/more/gather?w=adapt&ls=PEX&to=PEDS%20M1029", addrs[addrs.length - 1]);
     setInput(doc, "cg-ls", "");
     // untick one, tick another
     find(rowsOf(doc, "Local courses"), "PEX 107").box.click();
@@ -159,7 +159,7 @@ function setInput(doc, id, v) { const n = doc.getElementById(id); n.value = v; n
   }
   // (7) signed out
   {
-    const { doc } = boot(null, "#coci-lookup/gather?w=adapt&to=PEDS%20M1029");
+    const { doc } = boot(null, "#commons/bar/more/gather?w=adapt&to=PEDS%20M1029");
     await sleep(5);
     const g = Array.from(doc.querySelectorAll("button")).filter((b) => /^Gather into/.test(txt(b)));
     check("(7) signed out, no Gather control", !g.length, "no write control");
@@ -167,7 +167,7 @@ function setInput(doc, id, v) { const n = doc.getElementById(id); n.value = v; n
   }
   // (10) the approved table header and the three-click sort (Sam, 2026-12-16; S826)
   {
-    const { doc } = boot(null, "#coci-lookup/gather?w=adapt&to=PEDS%20M1029");
+    const { doc } = boot(null, "#commons/bar/more/gather?w=adapt&to=PEDS%20M1029");
     await sleep(5);
     const reg = () => Array.from(doc.querySelectorAll(".cg-wrap")).filter((r) => r.getAttribute("aria-label").indexOf("Common courses") === 0)[0];
     const hs = () => Array.from(reg().querySelectorAll("thead button.cg-hs"));
@@ -188,11 +188,11 @@ function setInput(doc, id, v) { const n = doc.getElementById(id); n.value = v; n
     check("(10) the header: centered, the light blue band, dark blue words at normal weight, gray lines",
       /\.cg-table thead th \{ text-align:center; background: var\(--lib-head-bg\); color: var\(--seal-blue-text\); font-weight:400; border-left:1px solid var\(--border\)/.test(css));
   }
-  // (9) wired into the tab
+  // (9) wired into the Collect bar's More tab (tests/collect_gather.test.js opens it through the real page)
   {
-    const T = fs.readFileSync("coci_lookup.js", "utf8"), A = fs.readFileSync(".github/pages_allowlist.txt", "utf8");
-    check("(9) Courses and Programs offers the Gather view", /\["gather", "Gather"\]/.test(T) && /renderGatherView\(\)/.test(T), "view chip");
-    check("(9) #coci-lookup/gather opens it", T.indexOf("/^gather(\\?|$)/.test(parts[1]") >= 0, "route");
+    const A = fs.readFileSync(".github/pages_allowlist.txt", "utf8"), D = fs.readFileSync("commons_data.js", "utf8");
+    check("(9) Collect loads the view", /\["commons_gather_view\.js", "CPL_COLLECT_GATHER"\]/.test(D), "EXT_FILES");
+    check("(9) an address it writes with no tab given is the view's own", /D\.tab \|\| "commons\/bar\/more"/.test(SRC) && !/coci-lookup/.test(SRC), "default tab");
     check("(9) the Pages allowlist publishes commons_gather.js", /^publish commons_gather\.js$/m.test(A), "allowlist");
   }
 
