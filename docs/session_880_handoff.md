@@ -10,7 +10,7 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (04:53Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (04:55Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **CHECKPOINT DONE: [#5506](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5506)** (light; MERGED 03:28Z). Three memory rows written, `proposed`, each logged: `p-page-file-must-be-published-s879`, `p-retired-page-strands-its-controls-s879`, `o-key-numbers-open-what-they-count-s879`. No friction issue this time. The older live notes, whole: `cc1/notes_before_cp3.md`, and this branch's commit `1160ed4b`.
 
@@ -26,7 +26,7 @@ You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a
 - *Credentials in MAP with no skills* is `gate: "credentials"`: no line in `phase1.lines` names it, so find where `gate` is read (about 2510 to 2530).
 - Rules: `scripts/commons_clickthrough.json` *numbers*, by the words; tests `commons_clickthrough_rules`, `canonical_lists_desk`, `cc_link_map`.
 
-**Follow-up 1 IS OPEN: [#5508](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5508)** (the Commons opens without the model file; both of COBIx's options on #5507), head `86ac257c`, worktree `cc1/wt_load`, labeled, ready, subscribed. Ready line posted 04:44Z; it waits on COBIx. All 74 tests that read `commons.js` pass; a cold load in a browser asks for 231 KB less.
+**Follow-up 1 IS OPEN: [#5508](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5508)** (the Commons opens without the model file; both of COBIx's options on #5507), head `86ac257c`, worktree `cc1/wt_load`, labeled, ready, subscribed. COBIx: **No blockers** on `86ac257c` (04:53Z); the merge workflow merges it. Then unsubscribe and load the live `#commons` cold. Its one option goes with retirement item 14: trim the stale `placeBack()` comment at `commons_front.js:6` once nothing outside calls `CPL_COMMONS_FRONT.placeBack`. All 74 tests that read `commons.js` pass; a cold load in a browser asks for 231 KB less.
 
 **Follow-up 2 (task #27), from `main` after #5507 merges: the key numbers open what they count (Sam, Nov 5).** `KEYS` in `commons_canonical_lists.js` (about line 2435), filters `QUEUES` (line 62; a row carries `r.queues[id]`), rules in `scripts/commons_clickthrough.json`. Measured in a browser (`cc1/keys_probe.js`, `cc1/keys_a.log`, `cc1/keys_b.log`), each number against the rows its list really holds:
 
