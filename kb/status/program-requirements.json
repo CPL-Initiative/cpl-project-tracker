@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-26T19:09:07Z",
+  "written_at": "2026-12-26T21:31:15Z",
   "session": 879,
   "moniker": "Sky 879",
   "run": "a session",
@@ -9,7 +9,7 @@
   "handoff": "docs/session_880_handoff.md",
   "next_step": {
     "title": "The next outline runs",
-    "text": "The next night run starts at 10:12 PM Pacific on Dec 25 and takes the course outline queue in order."
+    "text": "The next night run starts at 10:12 PM Pacific on Dec 26 and takes the course outline queue in order."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -1295,6 +1295,10 @@
     {
       "at": "2026-12-26T19:10:00Z",
       "text": "No program record moved in this stretch. College Collections gained a vision statement and two drawings of its procedures and its database."
+    },
+    {
+      "at": "2026-12-26T21:29:00Z",
+      "text": "No program record moved in this stretch. College Collections gained a slide deck with the Cerritos ironworker pathway as its example."
     }
   ],
   "headline": [
@@ -1848,7 +1852,7 @@
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-26T12:12:00Z"
+    "at": "2026-12-27T06:12:00Z"
   },
   "harvest": {
     "day": "2026-12-26",

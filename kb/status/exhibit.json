@@ -99,7 +99,7 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-26T19:09:07Z",
+  "written_at": "2026-12-26T21:31:15Z",
   "project": "exhibit",
   "next_step": {
     "title": "The names nobody has touched yet",
@@ -221,6 +221,10 @@
     {
       "at": "2026-12-26T16:44:00Z",
       "text": "A save on a credential counts as curating it, so titles not curated fell from 1,175 to 461 (PR 5536)."
+    },
+    {
+      "at": "2026-12-26T20:12:00Z",
+      "text": "Every exhibit title shows its CPL type as a chip that opens the list of titles with that type (PR 5546)."
     }
   ]
 }
