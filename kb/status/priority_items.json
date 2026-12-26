@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-26T14:40:01Z",
- "head": "5f613d44e834d8391a05ddc8909de54fa0d30e8e",
+ "generated_at": "2026-12-26T16:22:25Z",
+ "head": "1504ad0984d2d6b26b8cd5a5e28915a0fc40a472",
  "items": [
   {
    "id": "confirm",
@@ -3058,6 +3058,11 @@
    ],
    "sam_acted": [
     {
+     "id": "ARCH M1009",
+     "date": "2026-12-26",
+     "what": "ruled ARCH M1009 to Drafting/CADD"
+    },
+    {
      "id": "ITIS M1272",
      "date": "2026-12-25",
      "what": "ruled ITIS M1272 to Electronics"
@@ -3216,11 +3221,6 @@
      "id": "PHSC M1003",
      "date": "2026-12-22",
      "what": "ruled PHSC M1003 to Astronomy"
-    },
-    {
-     "id": "ARCH M1009",
-     "date": "2026-12-22",
-     "what": "ruled ARCH M1009 to Drafting/CADD"
     },
     {
      "id": "EDUC M1054",
@@ -3708,8 +3708,8 @@
      "what": "ruled EDUC M1063 to Kinesiology"
     }
    ],
-   "prompt": "COBI Courses bot, sweep: Common courses that may be under the wrong common subject on CPL Commons (Curate), under COBI is working on.\nNothing on this job awaits a ruling; the work left is yours.\nMetric: 130 courses ruled, waiting for the next re-mint.\nActed on this Dec 25, 2026: ruled ITIS M1272 to Electronics.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nOwner: CPL curator. Recheck Dec 28, 2026.\nNext need: Curate: COBI is working on it; Connect: waits on Curate.\nHolds: A ruling is saved for the next re-mint, which runs under the re-mint playbook. Nothing moves before it.\nWork the rest and hand back what you found. If an item turns up that needs a ruling, file it unruled; the job returns to the ruling list on its own. A recheck date passing does not bring it back.",
-   "sweep_prompt": "COBI Courses bot, sweep: on CPL Commons (Curate), under COBI is working on: Common courses that may be under the wrong common subject.\nState hash: 7396a49aedc8bca74d019d9c8fdc4f04f18266be4ab1ba472201e82eeea5bb8f. If kb/status/priority_items.json carries a different hash for job misfile when you start, the job moved; read the new item first.\nMetric: 130 courses ruled, waiting for the next re-mint.\nNext need: Curate: COBI is working on it; Connect: waits on Curate.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"misfile\", \"state_hash\": \"7396a49aedc8bca74d019d9c8fdc4f04f18266be4ab1ba472201e82eeea5bb8f\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
+   "prompt": "COBI Courses bot, sweep: Common courses that may be under the wrong common subject on CPL Commons (Curate), under COBI is working on.\nNothing on this job awaits a ruling; the work left is yours.\nMetric: 130 courses ruled, waiting for the next re-mint.\nActed on this Dec 26, 2026: ruled ARCH M1009 to Drafting/CADD.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nOwner: CPL curator. Recheck Dec 28, 2026.\nNext need: Curate: COBI is working on it; Connect: waits on Curate.\nHolds: A ruling is saved for the next re-mint, which runs under the re-mint playbook. Nothing moves before it.\nWork the rest and hand back what you found. If an item turns up that needs a ruling, file it unruled; the job returns to the ruling list on its own. A recheck date passing does not bring it back.",
+   "sweep_prompt": "COBI Courses bot, sweep: on CPL Commons (Curate), under COBI is working on: Common courses that may be under the wrong common subject.\nState hash: 6d98e4e8a1039184d9784a639a088d207e5d38370de9f2889157cd622ed631a5. If kb/status/priority_items.json carries a different hash for job misfile when you start, the job moved; read the new item first.\nMetric: 130 courses ruled, waiting for the next re-mint.\nNext need: Curate: COBI is working on it; Connect: waits on Curate.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"misfile\", \"state_hash\": \"6d98e4e8a1039184d9784a639a088d207e5d38370de9f2889157cd622ed631a5\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
@@ -3720,7 +3720,7 @@
      "id": "fc69e60c-acc4-43ab-a643-bdcb91bc21f2"
     }
    ],
-   "state_hash": "7396a49aedc8bca74d019d9c8fdc4f04f18266be4ab1ba472201e82eeea5bb8f",
+   "state_hash": "6d98e4e8a1039184d9784a639a088d207e5d38370de9f2889157cd622ed631a5",
    "live_overlay": "its round reads the answers filed since the build (kb_curation, field ccr_procedure_request) over kb/reference/misfile_rulings.json: an answered item leaves the round"
   },
   {
