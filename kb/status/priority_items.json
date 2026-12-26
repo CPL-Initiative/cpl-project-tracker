@@ -216,7 +216,7 @@
    },
    {
     "card": "cr",
-    "goal": "Every CR row has one curated wording: MAP matches ACE, a logged light fix makes it match, or the difference is recorded with its cause.",
+    "goal": "Every credit recommendation on every exhibit has one curated wording and its course. A local exhibit names the courses its college approved. A statewide exhibit takes the title and units of its C-ID or common course, or the ones its faculty workgroup agreed on. An ACE recommendation keeps ACE’s wording, ready for each college to match to its own course.",
     "stage": 5,
     "depends_on": [
      "programs"
@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-26T21:24:14Z",
- "head": "474c2cad90dadfbbfb205c1d3d7294a0fcae69d6",
+ "generated_at": "2026-12-26T21:51:20Z",
+ "head": "c473d541fdc56cc6e6f3c8e746a1bb893ceb4af5",
  "items": [
   {
    "id": "confirm",
@@ -4286,8 +4286,16 @@
   },
   {
    "card": "cr",
-   "goal": "Every CR row has one curated wording: MAP matches ACE, a logged light fix makes it match, or the difference is recorded with its cause.",
+   "goal": "Every credit recommendation on every exhibit has one curated wording and its course. A local exhibit names the courses its college approved. A statewide exhibit takes the title and units of its C-ID or common course, or the ones its faculty workgroup agreed on. An ACE recommendation keeps ACE’s wording, ready for each college to match to its own course.",
    "lines": [
+    {
+     "label": "Credit recommendations on local and statewide exhibits with one curated wording",
+     "metric": "cr_rows_settled",
+     "n": 11212,
+     "of": 11461,
+     "value": "11212 of 11461 rows",
+     "met": false
+    },
     {
      "label": "MAP credit-recommendation pairs whose wording matches ACE's text (exactly, or in type only)",
      "metric": "cr_pairs_matched",
@@ -4306,6 +4314,7 @@
     }
    ],
    "open": [
+    "Credit recommendations on local and statewide exhibits with one curated wording",
     "MAP credit-recommendation pairs whose wording matches ACE's text (exactly, or in type only)",
     "Pairs still differing from ACE's text or missing it"
    ],
