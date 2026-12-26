@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-26T20:16:01Z",
- "head": "440c4a35cba88524c12c9847c02e3994d3d8812c",
+ "generated_at": "2026-12-26T21:24:14Z",
+ "head": "474c2cad90dadfbbfb205c1d3d7294a0fcae69d6",
  "items": [
   {
    "id": "confirm",
@@ -4422,7 +4422,7 @@
   }
  ],
  "phase1": {
-  "census_at": "2026-12-25T22:17:00.000Z",
+  "census_at": "2026-12-26T21:09:00.000Z",
   "collect_day": "2026-12-26",
   "curate_day": "2026-12-26",
   "lines": [
@@ -4446,9 +4446,9 @@
     "of": 88735,
     "left": 24728,
     "done14": 6231,
-    "p7": 476,
+    "p7": 328,
     "need": 1030,
-    "eta": "2027-01-08"
+    "eta": "2027-02-20"
    },
    {
     "key": "objectives",
@@ -4458,9 +4458,9 @@
     "of": 88735,
     "left": 38118,
     "done14": 5255,
-    "p7": 346,
+    "p7": 199,
     "need": 1588,
-    "eta": "2027-04-06"
+    "eta": "2027-04-07"
    },
    {
     "key": "curate",
