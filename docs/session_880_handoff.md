@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (19:27Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (19:28Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **19:28Z: THE CHIPS ARE REBASED on main** (`f380cf81`, pushed, 13 of 13). LEFT: a check that a chip press does not choose the row, and one that `.ccol-tagged` wraps; plant those two mistakes again; accessibility `commons-lists-paths` and `-dark`; link map; wide run; lane line (swap); one commit; PR `cobix-review`; a picture at scale 2 for Sam.
 - **19:27Z: the chips branch conflicts with `main`** in `commons_canonical_lists.js`, `tests/check_floor.json`, `tests/durations.json` (rebase aborted, branch untouched at `3a30f32c`): redo the rebase and settle the three by hand, keeping both sides.
 - **19:27Z: a background job posts the Ready lines** on #5543 and #5544 once each `test` passes (`cc1/post_ready.sh`, bodies `ready5543.md`, `ready5544.md`); check that each comment is there before posting one by hand. **NEXT, needing nothing outside:** the chips (`cc1/wt_pr2`, task 51), then #5534 live read-back (after 19:40Z), then the slide deck (task 55).
 - **19:27Z: THE COUNT IS [#5545](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5545)**, a DRAFT until #5543 has applied (both change `.apply`: once #5543 is on `main`, merge or rebase `main` in, keep this file's two lines, then ready + Ready line). 6 of 6 planted mistakes noticed; wide run writes `cc1/sweep_count`.
