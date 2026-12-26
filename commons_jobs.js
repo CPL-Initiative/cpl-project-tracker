@@ -508,23 +508,48 @@
   /* The rows of the Local subject codes list (commons_canonical_lists.js). A person's save and the statewide list stand at 100. A code marked as
      not a subject stands under none, whatever the statewide list says of its letters. Some addresses in the file are the state list's own file, not a page. */
   function localCodeRows(F) {
-    var named = subjectNames(F);
-    return localRows(F).map(function (o) {
+    var named = subjectNames(F), rows = localRows(F), homes = nameHomes(rows);
+    return rows.map(function (o) {
       var d = o.d, none = d.title_state === "not_a_subject", common = none ? "" : d.common || "", p = common ? codePick(d, null, o.call) : null, sure = /^(person|statewide_filing)$/.test(d.common_source) ? 100 : p && p.conf;
-      return { slug: o.x.slug, college: o.x.college, code: d.code, name: d.printed_name || "", common: common, subject: common ? named[common] || d.discipline || "" : "",
+      var e = pointsElsewhere(d, homes); if (e && !named[e.code]) e = null;
+      if (e) sure = 100 - namePick(e, d, named).conf;   /* what is left when its own name argues against it */
+      return { slug: o.x.slug, college: o.x.college, code: d.code, name: d.printed_name || "", elsewhere: e ? { code: e.code, subject: named[e.code], n: e.n, own: e.own } : null, common: common, subject: common ? named[common] || d.discipline || "" : "",
         from: common ? CODE_FROM[d.common_source] || "" : "", sure: common ? sure : null, credit: d.credit_courses || 0, noncredit: d.noncredit_courses || 0, categories: d.categories || [],
         catalog: d.side === "catalog" ? d.catalog_courses || 0 : 0, side: d.side, address: /^https?:\/\//i.test(d.address || "") ? d.address : "", nameFrom: NAME_FROM[d.title_source] || d.title_source || "", none: none, open: codeOpen(d, o.call) };
     });
   }
-  function codesItems(F, all) {
-    var recs = {}, named = subjectNames(F), by = {};
+  /* One statewide answer for a code covers every college that uses its letters. This finds the codes whose own printed name says something else: one
+     other common subject holds that name at three times as many colleges as the one this code sits under, so at three colleges or more. A person's
+     answer stands, and COBI's own pick read the name already. */
+  function nameKey(s) { return plainKey(String(s || "").replace(/&/g, " and ")); }
+  function nameHomes(rows) {
+    var by = {};
+    rows.forEach(function (o) {
+      var d = o.d, k = nameKey(d.printed_name), t; if (!k || !d.common || d.title_state === "not_a_subject") return;
+      t = by[k] = by[k] || {}; (t[d.common] = t[d.common] || {})[o.x.slug] = true;
+    });
+    return by;
+  }
+  function pointsElsewhere(d, homes) {
+    var t = homes[nameKey(d.printed_name)], best = null, own;
+    if (!t || d.common_source !== "statewide_filing" || !d.credit_courses || d.title_state === "not_a_subject") return null;
+    own = Object.keys(t[d.common] || {}).length;
+    Object.keys(t).sort().forEach(function (c) { var n = Object.keys(t[c]).length; if (c !== d.common && (!best || n > best.n)) best = { code: c, n: n, own: own }; });
+    return best && best.n >= 3 * own ? best : null;
+  }
+  function namePick(e, d, named) {
+    return { code: e.code, conf: Math.round(100 * e.n / (e.n + e.own)), why: count(e.n, "college files", "colleges file") + " this name under " + e.code + " " + named[e.code] + ", and " + e.own + " under " + d.common };
+  }
+  /* which: nothing for the codes with no curated common subject, "names" for those whose own name points to another, "all" for every credit code (Find). */
+  function codesItems(F, which) {
+    var recs = {}, named = subjectNames(F), by = {}, rows = localRows(F), homes = which ? nameHomes(rows) : null;
     ((F[PICKS] || {}).colleges || []).forEach(function (x) { (x.rows || []).forEach(function (r) { recs[x.slug + "|" + r.code] = r; }); });
-    localRows(F).forEach(function (o) {
-      var x = o.x, d = o.d, call = o.call, k;
-      if (all ? !d.credit_courses : !codeOpen(d, call)) return;
+    rows.forEach(function (o) {
+      var x = o.x, d = o.d, call = o.call, k, e = which ? pointsElsewhere(d, homes) : null; if (e && !named[e.code]) e = null;
+      if (which === "names" ? !e : which ? !d.credit_courses : !codeOpen(d, call)) return;
       k = plainKey(d.code) + "|" + plainKey(d.printed_name);
       (by[k] = by[k] || []).push({ id: "SUBJ:" + x.slug + "|" + d.code + "|credit", slug: x.slug, college: x.college, code: d.code, name: d.printed_name || "", n: d.credit_courses, now: d.title_state === "not_a_subject" ? "marked as no subject" : d.common ? "under " + d.common + " " + (named[d.common] || "") + ", " + (CODE_FROM[d.common_source] || "from the daily update") : "no common subject yet",
-        wants: codeOpen(d, call), renamed: d.title_state === "person", pick: codePick(d, recs[x.slug + "|" + d.code], call), call: call });
+        wants: codeOpen(d, call), renamed: d.title_state === "person", sits: e ? d.common : "", pick: e ? namePick(e, d, named) : codePick(d, recs[x.slug + "|" + d.code], call), call: call });
     });
     return Object.keys(by).map(function (k) { return codesItem(by[k].sort(function (a, b) { return b.n - a.n || (a.college < b.college ? -1 : 1); }), named); }).sort(codesOrder);
   }
@@ -537,7 +562,10 @@
       r.n += o.n; r.conf = r.conf == null || p.conf == null ? null : Math.min(r.conf, p.conf);
     });
     reads = Object.keys(picks).map(function (t) { return picks[t]; }).sort(function (a, b) { return b.n - a.n || (b.conf || 0) - (a.conf || 0); }).slice(0, 2);
-    return { key: one.code + (one.name ? ", " + one.name : ""), title: "", name: one.name, renamed: open.every(function (o) { return o.renamed; }), code: one.code, now: "", open: open, reads: reads, conf: reads[0] ? reads[0].conf || 0 : 0, other: "move",
+    /* A name that points elsewhere has two readings: that subject, and the one the code sits under. Choosing the second keeps it there, as a person's answer. */
+    var sits = reads[0] && named[one.sits] && open.every(function (o) { return o.sits === one.sits; });
+    if (sits) reads = [reads[0], { ruling: "move", to: [named[one.sits]], conf: 100 - reads[0].conf, why: "One statewide answer for the letters " + one.code + " puts it there", n: reads[0].n }];
+    return { two: sits ? "The first is where its name points. The second is where it sits now, and choosing it keeps it there." : "", key: one.code + (one.name ? ", " + one.name : ""), title: "", name: one.name, renamed: open.every(function (o) { return o.renamed; }), code: one.code, now: "", open: open, reads: reads, conf: reads[0] ? reads[0].conf || 0 : 0, other: "move",
       start: reads[0] ? null : { to: [] }, n: open.reduce(function (t, o) { return t + o.n; }, 0),
       also: (call.local_titles || []).filter(function (t) { return plainKey(t[0]) !== plainKey(one.name); }), titles: call.titles || [] };
   }
@@ -549,11 +577,12 @@
     return got.length || String(text || "").indexOf(",") < 0 ? got : codesAt(F, text, live, -1);   /* a code can hold a comma of its own */
   }
   function codesAt(F, text, live, cut) {
-    var want = plainKey(cut < 0 ? text : text.slice(0, cut)), at = cut < 0 ? "" : plainKey(text.slice(cut + 1)), named = subjectNames(F), L = want ? codesItems(F, true) : [], exact;
+    var want = plainKey(cut < 0 ? text : text.slice(0, cut)), at = cut < 0 ? "" : plainKey(text.slice(cut + 1)), named = subjectNames(F), L = want ? codesItems(F, "all") : [], exact;
     /* A college's whole name or short name is tried first: Mission College is also inside Los Angeles Mission College. */
     function whole(x) { return plainKey(x.slug) === at || plainKey(x.college) === at; }
     var one = at && ((F[LOCAL] || {}).colleges || []).some(whole);
-    if (at) L = L.map(function (x) { return codesOnly(x, function (o) { return one ? whole(o) : plainKey(o.college).indexOf(at) >= 0; }); }).filter(Boolean);
+    /* Read again from the colleges left, so one college's code shows that college's reading. */
+    if (at) L = L.map(function (x) { var left = x.open.filter(function (o) { return one ? whole(o) : plainKey(o.college).indexOf(at) >= 0; }); return left.length ? codesItem(left, named) : null; }).filter(Boolean);
     exact = L.filter(function (x) { return plainKey(x.code) === want; });
     /* As it was typed first: AC/R and ACR are two codes at one college. */
     function typed(x) { return x.code.toUpperCase() === (cut < 0 ? String(text) : text.slice(0, cut)).trim().toUpperCase() ? 0 : 1; }
@@ -568,8 +597,8 @@
     });
   }
   /* What the Priority List says of them; scripts/build_priority_items.js asks. */
-  function codesFigures(F) {
-    var L = codesItems(F);
+  function codesFigures(F) { return figuresOf(codesItems(F)); }
+  function figuresOf(L) {
     return { n: L.length, pairs: L.reduce(function (t, x) { return t + x.open.length; }, 0), courses: L.reduce(function (t, x) { return t + x.n; }, 0),
       sure: L.filter(function (x) { return x.conf >= SURE; }).length, first: L[0] ? L[0].key + ": " + codesLine(L[0]) : "" };
   }
@@ -682,6 +711,8 @@
   ROUNDS.codes = { items: codesItems, figures: codesFigures, said: codesSaid, lacks: codesLacks, line: codesLine, facts: codesFacts, check: codesCheck, noun: "local code", hold: "_CCR_LIST::codes::",
     answers: [["move", "Give it a common subject"], ["name", "Correct its name"], ["none", "It is not a subject"]], to: "Its common subject", two: "COBI’s picks differ from college to college. The one that covers the most courses is first.",
     note: "A save files this code at the colleges listed here. It changes no other college.", find: "Find a local code", start: codesStart, less: codesLess, rest: codesRest, order: codesOrder, after: codesAfter };
+  function codenamesItems(F) { return codesItems(F, "names"); }
+  ROUNDS.codenames = Object.assign({}, ROUNDS.codes, { items: codenamesItems, figures: function (F) { return figuresOf(codenamesItems(F)); }, hold: "_CCR_LIST::codenames::" });
 
   var NOSUBJ_LIST = "kb/exhibit_subject_out/worklist.json", SUBJECT_NAMES = "kb/discipline_canonical_subj4.json";
   var JOBS = {
@@ -716,6 +747,11 @@
     codes: { list: "subjects", name: "Local subject codes with no curated common subject", files: [LOCAL, PICKS, CALLS, SUBJECT_NAMES], pick: function (F) {
       var open = codesItems(F);
       return { words: "the local subject codes with no curated common subject", round: open, find: function (text, live) { return codesFound(F, text, live); },
+        items: open.map(function (x) { return { key: x.key, title: x.key, note: count(x.open.length, "college", "colleges") + ", " + count(x.n, "course", "courses") }; }) };
+    } },
+    codenames: { list: "subjects", name: "Local subject codes whose name points to another common subject", files: [LOCAL, PICKS, CALLS, SUBJECT_NAMES], pick: function (F) {
+      var open = codenamesItems(F);
+      return { words: "the local subject codes whose name points to another common subject", round: open, find: function (text, live) { return codesFound(F, text, live); },
         items: open.map(function (x) { return { key: x.key, title: x.key, note: count(x.open.length, "college", "colleges") + ", " + count(x.n, "course", "courses") }; }) };
     } },
     held: { list: "subjects" }, titles: { list: "subjects" }, subjrule: { list: "subjects" },
