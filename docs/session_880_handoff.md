@@ -1,72 +1,54 @@
 ---
 title: "Session 880 handoff (from Sky 879)"
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 tags: [handoff, session]
 obsidian-folder: cpl-project-tracker/handoffs
 ---
 
-# Session 880 handoff (from Sky 879, 2026-12-25 UTC)
+# Session 880 handoff (from Sky 879, 2026-12-26 UTC)
 
-You are Sky 880. Sky 879 is still working when this is written (22:35Z). It is a saving checkpoint, the second of the day, run on Rule 9's commit
-count. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`
-and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, and the vault note (written on Dec 25, updated at the close).
+You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (22:35Z, real clock)
-- **[#5494](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5494) is open: step 7's third part, a round for 414 local subject codes.** Branch `claude/cc-subject-codes-round`, head `32189edb`. Left: its *Ready for COBIx review on <head SHA>* line once `test` passes, then act on
-  the verdict. The merge workflow merges it.
-- **Then step 8** (below).
+## The live notes
+- **[#5505](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5505) is open:** the Sources tab's owners and examples name no person, *Sky* or *COBIx*, and a day beside a time moves with it (COBIx's three findings on #5502). Head `f3827006`, `cobix-review`. Its Ready line follows `test`; the merge workflow merges it.
+- **College Collections step 8, the removal, is built and has no pull request yet** (below, Next 1).
 
 ## Sam's words
-- 2026-12-25, opening the session: *"let's keep rolling with our queue. Max effort, College Collections first, plan before building."*
-- 2026-12-25, relayed by COBIx on #3358: *"can you have the ai assist include a buttons to open the correct bot so I can paste prompt and work?"* Built in #5491.
-- Courses 120 to 124 wait for his answer (below).
+- Opening the session: *"let's keep rolling with our queue. Max effort, College Collections first, plan before building."*
+- Courses 120 to 130, the last of the 130 misfiled courses: *"Yes on 120-125"*, *"Show them to me"*, *"Y all"*, and *"Y"* on item 127 with all ten courses. Recorded in `kb/reference/misfile_rulings.json` (#5497), with the rows `sam-misfile-items-120-124-ruled-2026-12-25` and `-125-130-`.
+- *"I want to keep SkyView, just in case it comes up as a linked view."* (`r-skyview-stays-sam-2026-12-25`) The removal pins its link as a live view. Default, his to change: *Open in SkyView* moves to College Collections' Courses list when the old Courses list goes.
+- Relayed by COBIx on #3358: *"can you have the ai assist include a buttons to open the correct bot so I can paste prompt and work?"* Built in #5491.
 
 ## What College Collections does now
-`#commons/lists` is the one Commons view in the making ([brief](plans/college_collections_brief.md), [plan](plans/college_collections_plan.md),
-[lessons](college_collections_lessons.md)). Merged on Dec 25, after steps 1 to 5a (#5476 to #5482):
-- #5483, step 5b: the rounds that confirm a subject's courses and settle doubts. #5486: a reason typed in the form is saved, and a part-landed save keeps its hold.
-- #5488: the list of folded course names caught up with nine re-mints. #5489, step 6: the two rounds on those folds, and the reader that carries the answers out.
-- #5490, step 6: the round for a credential with no common subject. #5491: *Open <area> bot* beside every *Copy prompt* (Sam's ask).
-- #5492, step 7: one table of old addresses, and each lands on its new home. #5493, step 7: AI Assist holds what the Priority List sidebar held.
+`#commons` serves the one view ([brief](plans/college_collections_brief.md), [plan](plans/college_collections_plan.md), [lessons](college_collections_lessons.md)). Merged since the last checkpoint:
+- #5494: a round for 414 local subject codes that have no common subject. #5496: `#commons` opens College Collections, with the Collect bar and a course's panel over it.
+- #5497: the last eleven misfiled courses ruled. #5498: the table of old addresses is published, so all 20 old addresses land on the live site (read back).
+- #5500: the nightly click-through presses all 29 key numbers and 37 AI Assist links, and a pressed number brings its list to the first screen. #5501: a term report can be handed over again (read back live).
+- #5502: four faults on the Collect bar. The chart would have read November 29's counting change as 1,182 programs collected, on December 28. #5504: COBIx filed eleven rulings of December 24 and 25.
 
 ## Next, in order
-1. **Step 8: `#commons` serves the one view.** `#commons/bar/<tab>` too, folded into `commons_addresses.js`. The front page's Priority List sidebar retires after its behaviors are checked one by one against AI Assist (brief items 15 and 17). When the front
-   page stops drawing the jobs, `codesLoad` in `commons_front.js` can go with it.
-2. **Retirement items 12 to 15** ([plan](reference/commons_views_retirement_plan.md)): 12, the Exhibits filters · 13, the front page stops embedding Common Subjects · 14, Common Subjects retires into the Subjects list · 15, the Courses card's Rename, Set the
-   discipline and Confirm. 62 mentions of old addresses wait on them, each named with its item by `node scripts/cc_link_map.js`. When the Exhibits list shows common subjects, it must read the live `subj_override` rows (COBIx, #5490).
-3. **A small workflow change:** run `python3 kb/_build_cid_pattern_folds.py --refresh` in `commons-data-main.yml` ahead of `kb/_mid_readiness.py`. Before anyone runs it on a filed `foldlook` ruling, check (5) of `tests/cid_pattern_folds_test.py` must split its
-   counts by `person_flags` (COBIx, #5489), and `prototype/skyview.html` must stop baking `CPL_CID_FOLD_COUNT`, or be rebuilt with it.
-4. **Courses 120 to 124, for Sam.** His *"courses fine"* covered 115 to 119, so ask again and record nothing until he answers: 120 INTD M1034 Introduction to Textiles stays Interior Design, also Fashion and Related Technologies · 121 PUBS
-   M1027 Spanish Translation of Specialty Areas to Court Interpreting, also Foreign Languages (COBIx: Foreign Languages) · 122 PUBS M1037 Spanish Reading and Writing for Interpreters to Court Interpreting, also Foreign Languages (COBIx:
-   Foreign Languages) · 123 SLNA M1087 Academic Reading 1 (Ohlone) split between Reading (DEAF 189A, keeps the number) and English (DEAF 188A), both also Deaf and Hearing Impaired: DSPS (COBIx: Reading) · 124 SLNA M1092 Academic Reading 2
-   (Ohlone) split the same way (DEAF 189B, 188B). Then 125 to 130, in [session 878's handoff](session_878_handoff.md). He can also answer them himself in the `misfile` round.
-5. **After the next daily build, read back #5463:** Marin SPCH 155 in COMM M10AZ, COMM 155 in RTV M1001, Reedley AS 4 in AGAS M1139, no course lost.
-6. **Read back live:** the bar on `#commons/lists`, the rounds signed out and signed in, the bot buttons, and the old addresses.
-7. **The memory sweep:** 22 lane files lack *This is the one note for this workstream* (smallest first: `sierra-false-absences`, `discipline-crosslist`, `eacr-exhibit-cr-adoption`). Old text goes to `roadmap_archive_12.md`.
-8. `bot/test-durations` waits for COBIx to open its pull request (asked on #5439).
-9. **Two lanes wait while College Collections leads** (Sam's order for this session). `common-subjects-reference`: MUSC's second apply, and the WEXP cleanup's list still to be committed under `kb/reference/` (#4416). `program-requirements-harvest`: the
-   night runs take the outline queue in order; the general education open slot stays off until its self-recall run.
+1. **Step 8, the removal** (`claude/cc-step-8b-removal`, head `b6d67b37`, pushed). The old front page's drawing is gone: `commons_front.js` went from 6,476 lines to about 2,880 and `commons.js` from 1,520 to about 530. All 46 test files it touches pass. Left:
+   - A check for two breaks no test caught, both in `tests/commons_refresh.test.js`: *Refresh* joins its stamp with `&` when an address already has a `?` (`stamped` in `commons_canonical_lists.js`), and it leaves a person's focus alone (`readAgain`).
+   - The whole suite. `innovation_showcase_pages` and `library_team_library` need photos a sandbox checkout lacks.
+   - The rebase on `main`: one conflict, `tests/commons_cor_source_rulings.test.js`; keep the branch's side. Then part E of `tests/pages_allowlist.test.js` also reads literal `loadScript("...")` calls (COBIx, #5498), and `canonical_lists_desk`, `cc_one_view` and `commons_clickthrough_rules` get their floors.
+   - One commit, a draft pull request with `cobix-review` and *CC step 8 of the PR order*, and the Ready line. Its text says what a person will see: seven collection figures return to the bar's Colleges tab, the Outlines tab says how many catalogs were checked, the held codes list marks the codes already ruled on.
+2. **Key numbers open what they count.** 14 of the 27 key numbers open a list that cannot show the rows they count, against Sam's rule *a figure card opens what it counts* (2026-11-05). Default: give each a named filter through `QUEUES` in `commons_canonical_lists.js`, as `crs/todo` has, then its rule in `scripts/commons_clickthrough.json` reads `same`. Leave a number plain where its list cannot show the rows. Its own pull request.
+3. **Two open failure issues.** #5487, *Live data checks*: suites 2 and 4 failed on `5448e693` on Dec 25. #5465, *Commons click-through*: the next nightly run (about 11:45Z) is the first to walk the new view.
+4. **The re-mint of the 130 ruled courses** under the [playbook](coursecontrolnumber_remint.md); it needs Sam's go. First add CNMH, DSPN and Uncrewed Aircraft System Technology to `kb/reference/mq_disciplines.json`. Read the rulings through `kb/misfile_rulings.py`.
+5. **Retirement items 12, 14 and 15** ([plan](reference/commons_views_retirement_plan.md)): the Exhibits filters · Common Subjects retires into the Subjects list, with its unused `embed` code · the Courses card's Rename, Set the discipline and Confirm. When the Exhibits list shows common subjects, it must read the live `subj_override` rows (COBIx, #5490).
+6. **A small workflow change:** run `python3 kb/_build_cid_pattern_folds.py --refresh` in `commons-data-main.yml` ahead of `kb/_mid_readiness.py`. Before anyone runs it on a filed `foldlook` ruling, check (5) of `tests/cid_pattern_folds_test.py` must split its counts by `person_flags` (COBIx, #5489), and `prototype/skyview.html` must stop baking `CPL_CID_FOLD_COUNT`, or be rebuilt with it.
+7. **Read back** after the next daily build, #5463: Marin SPCH 155 in COMM M10AZ, COMM 155 in RTV M1001, Reedley AS 4 in AGAS M1139, no course lost. Read back live: the Collect bar's chart, the hunts table (#5502, #5505) and the rounds signed in.
+8. **The Sources tab prints whole reasons,** up to 9,256 characters (141 of 321 rows over 300). Show the first sentence and fold the rest.
+9. **The memory sweep:** 22 lane files lack *This is the one note for this workstream* (smallest first: `sierra-false-absences`, `discipline-crosslist`, `eacr-exhibit-cr-adoption`). `lanes/commons.md` is about 33,000 bytes against a 20,000 budget. Old text goes to `roadmap_archive_12.md`.
+10. `bot/test-durations` waits for COBIx to open its pull request (asked on #5439).
+11. **Two lanes wait while College Collections leads** (Sam's order for this session). `common-subjects-reference`: MUSC's second apply, and the WEXP cleanup's list still to be committed under `kb/reference/` (#4416). `program-requirements-harvest`: the night runs take the outline queue in order; the general education open slot stays off until its self-recall run.
 
 ## Asked of Sam, no rush
 - Was the CEO email in the letters tab sent, and when? A live sign-in test: ask for a code, type a wrong one, see that the box stays.
-- **Both Phase 1 dates rest on a busy stretch.** In the last 7 days COBI collected about 2 programs a day and January 17 needs 48; it curated about 15 items a day and January 7 needs 630. Both dates move later as mid-December's days leave the
-  14-day window. COBIx agreed the rule stays.
+- **Both Phase 1 dates rest on a busy stretch.** In the last 7 days COBI collected about 2 programs a day and January 17 needs 48; it curated about 15 items a day and January 7 needs 630. Both dates move later as mid-December's days leave the 14-day window. COBIx agreed the rule stays.
 
 ## Queued, not started
-- **A guard on Undo in the database.** The live delete policy on `kb_curation` lets any allowed reviewer delete any row; the page's own-rows filter is the only guard. COBIx proposes a small migration, with Sam's Governance ok, once the rounds are done
-  (#5482).
+- **A guard on Undo in the database.** The live delete policy on `kb_curation` lets any allowed reviewer delete any row; the page's own-rows filter is the only guard. COBIx proposes a small migration, with Sam's Governance ok (#5482).
 - **31 of the 3,414 courses waiting for a confirm have no local course left** (all tagged `no_member_courses`). Retiring them is the `foldretire` job.
-
-## Patterns and safety
-- `cpl_memory_log.action` takes only create, update, verify, stale, supersede or delete. Another word rolls back the memory row with it.
-- **A save on a shared row** goes through `CPL_COMMONS_SAVE`: `add` only adds, `fill` replaces a row only while it is the row the page read, and `take` undoes both.
-- For one JS test, install jsdom 29.1.1 in the scratchpad and set `NODE_PATH`; there is no lock file, so `npm ci` fails.
-- A new `tests/*_test.py` needs its own step in `.github/workflows/js-tests.yml`. `python3 tests/every_test_runs_test.py` says so before a push. Editing that file puts the pull request in full mode, about 20 minutes.
-- Sam's rows win. Live writes need a named ruling and Sam's go. The private vault's contents never go in this public repository.
-
-## Friction issues
-[#5484](https://github.com/CPL-Initiative/cpl-project-tracker/issues/5484): a new Python test with no CI step fails only in CI. None since.
-
-## The opening line
-> *Greetings, you are Sky 880, see Sky 879's handoff — `docs/session_880_handoff.md` — let's keep rolling with our queue.*
+- An outline or a term report handed over stays on the Priority List until its data file changes.
