@@ -405,7 +405,7 @@
         el("label", { "for": ids.hours, text: "Units or hours" }), hours,
         el("label", { "for": ids.slos, text: "Student learning outcomes, one per line" }), slos,
         el("label", { "for": ids.obj, text: "Objectives, one per line" }), obj,
-        el("label", { "for": ids.src, text: "Where you found it (web address)" }), src,
+        el("label", { "for": ids.src, text: "Source (web address)" }), src,
         el("p", { cls: "cho-words" }, [el("button", { type: "submit", cls: "cmn-word", text: opts.afterSave ? "Save and go to the next" : "Save" })])
       ]);
       pasteForm.addEventListener("submit", function (e) {
@@ -438,7 +438,7 @@
     var noteForm = el("form", { cls: "cho-form", novalidate: true }, [
       gone ? el("p", { cls: "cho-check" }, [gone, el("label", { "for": nids.gone, text: "This course is not in the current catalog" })]) : null,
       el("label", { "for": nids.text, text: "Note (what you found, or who to ask)" }), noteText,
-      el("label", { "for": nids.where, text: "Where you looked (web address)" }), where,
+      el("label", { "for": nids.where, text: "Page searched (web address)" }), where,
       el("p", { cls: "cho-words" }, [el("button", { type: "submit", cls: "cmn-word", text: opts.afterSave ? "Save the note and go to the next" : "Save the note" })])
     ]);
     noteForm.addEventListener("submit", function (e) {

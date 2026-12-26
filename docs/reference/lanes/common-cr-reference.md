@@ -74,7 +74,7 @@ table holds 66 rows (run 44618420355; the first run, 44617202998, wrote nothing:
 28 such groups; the committed worklist carries the field from the next daily run. Each is a re-mint lead either way: the
 M-ID may sit under the wrong subject, or the decision may be the one that is off (*FIW – Orientation* and *Structural I*,
 with ELEC and WELD M-IDs, read that way). Next: list the 28 from the worklist and sort them into those two piles.
-The Commons card's goal covers every exhibit: `cr_rows_settled` counts the local and statewide rows, beside ACE's pair match (Sam, 2026-12-26).
+The Commons card's share and goal cover every exhibit: `cr_rows_settled`, the local and statewide rows, beside ACE's pair match (Sam, 2026-12-26).
 
 ## Progress, and what complete means (S437, 2026-10-20)
 

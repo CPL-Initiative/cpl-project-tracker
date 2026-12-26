@@ -102,8 +102,9 @@ const words = (v) => (v == null ? "TBA" : v.text != null ? v.text : v.n + (v.of 
   check("(G11) ⭐ the Courses card's goal and its measures name no skills", !/skill/i.test(GOALS.cards.courses.goal) && !(GOALS.cards.courses.lines || []).some((l) => /skill/i.test(l.label)), GOALS.cards.courses.goal);
 
   /* ── (G17) Credit Recs speaks for every exhibit (Sam, 2026-12-26: "too narrowly associate with ACE. Every exhibit has one or more credit recommendations") ── */
-  const crg = GOALS.cards.cr;
+  const crg = GOALS.cards.cr, say = (/crs: \["cr", "(\w+)", "([^"]+)"\]/.exec(fs.readFileSync("commons_canonical_lists.js", "utf8")) || []).slice(1);
   check("(G17) ⭐ the Credit Recs goal names the local, the statewide and the ACE recommendation", ["local exhibit", "statewide exhibit", "ACE recommendation"].every((x) => crg.goal.indexOf(x) > 0), crg.goal);
+  check("(G17) ⭐ the card's share is the local and statewide one, in words that say so, and ACE's stay in the details", say[0] === "cr_rows_settled" && /local and statewide/.test(say[1]) && !/ACE/.test(say[1]) && (crg.lines || []).some((l) => l.metric === "cr_pairs_matched"), say);
   check("(G17) the measure says which exhibits it counts, and never claims ACE's", (crg.lines || []).filter((l) => l.metric === "cr_rows_settled").every((l) => /local and statewide/.test(l.label) && !/ACE/.test(l.label)) && (crg.lines || [])[0].metric === "cr_rows_settled", (crg.lines || []).map((l) => l.label));
 
   /* ── (G12) the pair match ── */
