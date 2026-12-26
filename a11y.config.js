@@ -1055,25 +1055,17 @@ async function seedCociList(page, theme) {
   await page.waitForTimeout(300);
 }
 
-// The CPL Commons front page (S719): every card's Collect, Curate and Connect opened by its word.
-async function seedCommonsFrontOpen(page, theme) {
+// College Collections as a visitor meets it at #commons, signed out: every card's numbers open, the Phase 1 details open, and AI Assist
+// on every list, with the lock where the list goes (CC step 8, 2026-12-25).
+async function seedCommonsHome(page, theme) {
   await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "commons") location.hash = "commons"; });
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForSelector("#commons-root .cmf-card[data-key='interconnect'] .cmf-stage-b", { state: "attached", timeout: 60000 });
-  await page.waitForTimeout(300);
-  await page.evaluate(() => document.querySelectorAll("#commons-root .cmf-stage-b[aria-expanded='false']").forEach((b) => b.click()));
-  await page.waitForTimeout(200);
-}
-
-// The Priority List (Sam, 2026-11-30): job 1's Detailed View bar. Its address opens College Collections now, so the front page's own
-// control opens it, until that page retires (CC step 8). Job 1 lists its subjects there, and each Open leads to College Collections.
-async function seedPriorityList(page, theme) {
-  await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "commons") location.hash = "commons"; });
-  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForSelector("#cmf-jobs-list .cmf-job-dv", { state: "attached", timeout: 60000 });
-  await page.evaluate(() => document.querySelector("#cmf-jobs-list .cmf-job-dv").click());
-  await page.waitForSelector("#cmf-bar .cmf-bar-pick, #cmf-bar tbody tr", { state: "attached", timeout: 60000 });
-  await page.waitForTimeout(600);
+  await page.waitForSelector("#commons-root #ccol-refresh", { state: "attached", timeout: 60000 });
+  await page.waitForSelector("#commons-root #ccol-goal:not([hidden])", { state: "attached", timeout: 60000 });
+  await page.evaluate(() => ["#ccol-ai-open", "#ccol-keys-all", "#ccol-phase-more"].forEach((q) => document.querySelector("#commons-root " + q).click()));
+  await page.evaluate(() => { const all = document.querySelector("#ccol-ai-scope"); if (all) { all.value = ""; all.dispatchEvent(new Event("change", { bubbles: true })); } });
+  await page.waitForSelector("#commons-root #ccol-ai [data-prompt]", { state: "attached", timeout: 60000 });
+  await page.waitForTimeout(400);
 }
 
 // The Collect bar open at its Outlines tab (Sam, 2026-12-02, 3:30 PM PT), reached by its address as a reload lands.
@@ -1081,18 +1073,6 @@ async function seedCommonsBar(page, theme) {
   await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "commons/bar/outlines") location.hash = "commons/bar/outlines"; });
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
   await page.waitForSelector("#cmf-cview[data-open='true'] #cmf-cview-outlines:not([hidden])", { state: "attached", timeout: 60000 });
-  await page.waitForTimeout(300);
-}
-
-// The CPL Commons folded to one card (S729, S730): reached by its title, since #commons/card/<key> opens the card's list in College
-// Collections now (commons_addresses.js).
-async function seedCommonsFold(page, theme) {
-  await page.evaluate(() => { if (location.hash !== "#commons") location.hash = "commons"; });
-  await page.waitForSelector("#commons-root .cmf a[data-fold='courses']", { state: "attached", timeout: 60000 });
-  await page.waitForTimeout(1500);   /* the page's own click handler comes after its first draw */
-  await page.evaluate(() => document.querySelector("#commons-root .cmf a[data-fold='courses']").click());
-  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForSelector("#cmf-foldview:not([hidden]) .cmf-card[data-key='courses']", { state: "attached", timeout: 60000 });
   await page.waitForTimeout(300);
 }
 
@@ -1353,7 +1333,7 @@ async function seedCommonsData(page, theme) {
   /* #collect opens College Data Collection in the CPL Commons bottom bar (Sam, 2026-12-04): the list is its Colleges tab. */
   await page.evaluate(() => { if (!/^(collect|commons\/bar\/colleges)/.test(location.hash.replace(/^#/, ""))) location.hash = "collect"; });
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForSelector("#commons-root #cmf-cview-colleges #cdd-colleges", { state: "attached", timeout: 60000 });
+  await page.waitForSelector("#cmn-over #cmf-cview-colleges #cdd-colleges", { state: "attached", timeout: 60000 });
   await page.evaluate(() => {
     try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
     const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
@@ -1366,9 +1346,9 @@ async function seedCommonsData(page, theme) {
 async function seedCommonsDataView(page, theme, view) {
   await page.evaluate((v) => { const h = "collect/" + (v === "pathways" ? "college/cerritos-college/pathways" : v); if (location.hash.replace(/^#/, "") !== h) location.hash = h; }, view);
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForSelector(view === "dictionary" ? "#commons-root #cdd-dict" : view === "districts" ? "#commons-root #cdd-districts"
-    : view === "slos" ? "#commons-root #cdd-slos" : view === "outlines-blocked" ? "#commons-root #cdd-cor" : view === "sharing" ? "#commons-root #cdc-sw-view" : view === "integrations" ? "#commons-root #cdc-in-view" : view === "eta" ? "#commons-root [data-eta-view]" : view === "clock" ? "#commons-root [data-eta-pane]"
-    : view === "pathways" ? "#commons-root iframe[data-pathways-frame]" : "#commons-root #cdd-apis", { state: "attached", timeout: 60000 });
+  await page.waitForSelector(view === "hunts" ? "#cmn-over #cmf-cview-sources:not([hidden])" : view === "dictionary" ? "#cmn-over #cdd-dict" : view === "districts" ? "#cmn-over #cdd-districts"
+    : view === "slos" ? "#cmn-over #cdd-slos" : view === "outlines-blocked" ? "#cmn-over #cdd-cor" : view === "sharing" ? "#cmn-over #cdc-sw-view" : view === "integrations" ? "#cmn-over #cdc-in-view" : view === "eta" || view === "clock" ? "#cmn-over [data-eta-view]"
+    : view === "pathways" ? "#cmn-over iframe[data-pathways-frame]" : "#cmn-over #cdd-apis", { state: "attached", timeout: 60000 });
   await page.evaluate(() => {
     try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
     const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
@@ -4300,49 +4280,21 @@ module.exports = {
     seed: (page) => seedCommonsSubjects(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
-  /* ── The CPL Commons front page with every card's stages open (S719) ──
-     The cards open on their top section, so the cobi target measures the checks' words only once they are open: each
-     Collect, Curate and Connect is opened here by its own word, as a reader opens it. */
-  "commons-front-open": {
+  /* College Collections at #commons, signed out, with everything it can open opened (CC step 8). */
+  "commons-home": {
     file: "index.html",
-    title: "CPL Commons: the front page, every stage open",
-    routes: [{ hash: "commons", name: "front-stages-open" }],
+    title: "College Collections at #commons, signed out: numbers, Phase 1 details and AI Assist open",
+    routes: [{ hash: "commons", name: "commons-home" }],
     widths: [390, 1280],
-    seed: (page) => seedCommonsFrontOpen(page, "light"),
+    seed: (page) => seedCommonsHome(page, "light"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
-  "commons-priority-list": {
+  "commons-home-dark": {
     file: "index.html",
-    title: "CPL Commons: the Priority List's Detailed View bar and a row panel beside it",
-    routes: [{ hash: "commons", name: "bar-panel" }],
+    title: "College Collections at #commons, signed out: numbers, Phase 1 details and AI Assist open, dark",
+    routes: [{ hash: "commons", name: "commons-home-dark" }],
     widths: [390, 1280],
-    seed: (page) => seedPriorityList(page, "light", true),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  "commons-priority-list-dark": {
-    file: "index.html",
-    title: "CPL Commons: the Priority List's Detailed View bar and a row panel beside it, dark",
-    routes: [{ hash: "commons", name: "bar-panel-dark" }],
-    widths: [390, 1280],
-    seed: (page) => seedPriorityList(page, "dark", true),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  "commons-front-open-dark": {
-    file: "index.html",
-    title: "CPL Commons: the front page, every stage open, dark",
-    routes: [{ hash: "commons", name: "front-stages-open-dark" }],
-    widths: [390, 1280],
-    seed: (page) => seedCommonsFrontOpen(page, "dark"),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  /* The fold in place (S729) and Needs you's landing on it (S730): the page folded to one card,
-     its trail and Open the full list, measured on the card Needs you's doubt link folds to. */
-  "commons-fold": {
-    file: "index.html",
-    title: "CPL Commons: the page folded to one card",
-    routes: [{ hash: "commons", name: "fold-courses" }],
-    widths: [390, 1280],
-    seed: (page) => seedCommonsFold(page, "light"),
+    seed: (page) => seedCommonsHome(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-bar": {
@@ -4359,14 +4311,6 @@ module.exports = {
     routes: [{ hash: "commons/bar/outlines", name: "bar-outlines-dark" }],
     widths: [390, 1280],
     seed: (page) => seedCommonsBar(page, "dark"),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  "commons-fold-dark": {
-    file: "index.html",
-    title: "CPL Commons: the page folded to one card, dark",
-    routes: [{ hash: "commons", name: "fold-courses-dark" }],
-    widths: [390, 1280],
-    seed: (page) => seedCommonsFold(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   /* ── The Commons data dashboard, slice 1 (#3215): the statewide figures and the college list ──
@@ -4490,7 +4434,7 @@ module.exports = {
         out.push({ name: "with no other course on the to-do, Next opens the next course in the panel", ok: stepped.hash !== "#commons/course/CCC000400628" && /^#commons\/course\/CCC\d+$/.test(stepped.hash), detail: JSON.stringify(stepped) });
         await page.keyboard.press("Escape");
         const shut = await page.evaluate(() => ({ hidden: document.getElementById("cho-panel").hasAttribute("hidden"), hash: location.hash }));
-        out.push({ name: "Escape closes the course's panel and puts the address back", ok: shut.hidden && shut.hash === "#commons", detail: JSON.stringify(shut) });
+        out.push({ name: "Escape closes the course's panel and puts the address back", ok: shut.hidden && shut.hash === "#commons/lists/subjects", detail: JSON.stringify(shut) });
         return out;
       }
       const other = await page.evaluate(() => {
@@ -4507,7 +4451,7 @@ module.exports = {
       await page.keyboard.press("Escape");
       const closed = await page.evaluate(() => ({ hidden: document.getElementById("cho-panel").hasAttribute("hidden"), hash: location.hash,
         back: !!(document.activeElement && document.activeElement.matches && document.activeElement.matches(".cmf-hunt a[data-course]")) }));
-      out.push({ name: "Escape closes the course's panel, puts the address back and returns the focus to the course's name", ok: closed.hidden && closed.back && closed.hash === "#commons", detail: JSON.stringify(closed) });
+      out.push({ name: "Escape closes the course's panel, puts the address back and returns the focus to the course's name", ok: closed.hidden && closed.back && closed.hash === "#commons/lists/subjects", detail: JSON.stringify(closed) });
       return out;
     },
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
@@ -4632,7 +4576,7 @@ module.exports = {
   /* S661: the full College Collections ETA in the side panel, and a college's CPL Pathways framed there. */
   "commons-data-clock": {
     file: "index.html",
-    title: "CPL Commons: the data dashboard, the full ETA in the side panel",
+    title: "College Collections: the Collection ETA, reached by its old address",
     routes: [{ hash: "collect/clock", name: "data-clock" }],
     widths: [390, 1440],
     seed: (page) => seedCommonsDataView(page, "light", "clock"),

@@ -37,7 +37,7 @@ function jsonRes(status, body) {
 function harness(opts) {
   opts = opts || {};
   const dom = new JSDOM("<!doctype html><html><body></body></html>", { url: "https://example.org/index.html", runScripts: "dangerously" });
-  const w = dom.window;
+  const w = dom.window; w.CPL_COMMONS_FRONT_PAGE = true;
   if (opts.session) {
     w.CPL_SESSION = { get: () => opts.session, isFresh: () => opts.fresh !== false, ensureFresh: () => Promise.resolve(opts.session) };
   }
@@ -205,7 +205,7 @@ const DONE = (created) => ({ active: null, latest: { id: 9, status: "completed",
     };
     const dom = new JSDOM('<!doctype html><html><head></head><body><div id="tab-commons"><div id="commons-root">Loading</div></div></body></html>',
       { url: "https://example.org/index.html#commons", runScripts: "dangerously" });
-    const w = dom.window, log = [];
+    const w = dom.window, log = []; w.CPL_COMMONS_FRONT_PAGE = true;
     const o = {};
     Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in o ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: (k) => { delete o[k]; } }, configurable: true });
     w.Element.prototype.scrollIntoView = function () {};

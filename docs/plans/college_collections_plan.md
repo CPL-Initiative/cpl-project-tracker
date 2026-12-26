@@ -154,7 +154,7 @@ Each carries `cobix-review` and *CC step N* in its title, one branch each, never
 | 5 | `confirm` and `doubt` rounds: 5a the courses by subject and a save that only adds, 5b the rounds. Each round's own descriptor in `commons_jobs.js` is the Courses adapter | no | the same |
 | 6 | `foldlook`, `foldretire` and `nosubj` rounds | no | the same |
 | 7 | The old addresses land on the one view, and no trend resets: 7a the router reads the one table, 7b the desk holds what the sidebar holds and `#commons/jobs` lands on it, 7c a round for local subject codes and both Subjects addresses land on it | no | every address in the brief's step 17 |
-| 8 | `#commons` serves the one view, the Collect bar included; the front page's Priority List sidebar retires | yes | the front page's kept behaviors, one by one |
+| 8 | `#commons` serves the one view, the Collect bar included; the front page's Priority List sidebar retires: 8a the switch, 8b the old page's drawing and its tests go | yes | the front page's kept behaviors, one by one (`tests/cc_one_view.test.js`) |
 
 After step 8, items 12 to 15 of the [retirement plan](../reference/commons_views_retirement_plan.md) follow in order, each once its job has parity.
 

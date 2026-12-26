@@ -40,7 +40,7 @@ const COMMONS = J("kb/status/commons.json");
 function load(files) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div class="cpl-tab-pane" id="tab-commons"><div class="main-container"><div id="commons-root">Loading</div></div></div></body></html>',
     { url: "https://example.org/index.html#commons", runScripts: "dangerously", pretendToBeVisual: true });
-  const w = dom.window, store = {};
+  const w = dom.window, store = {}; w.CPL_COMMONS_FRONT_PAGE = true;
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
   w.Element.prototype.scrollIntoView = function () {};
   w.HTMLCanvasElement.prototype.getContext = function () { return null; };

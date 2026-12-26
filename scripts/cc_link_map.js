@@ -3,8 +3,8 @@
  * COBI view, never an old view or a dead end).
  *
  * Generated from the code, with no hand list of links. Two parts:
- *   cc    CC itself, walked in jsdom over the committed files: every list, filter, card number, AI Assist desk, job, prompt and
- *         a sample of rows' panels. Each address found is then opened through the real router (tabs.js, commons.js), and the
+ *   cc    CC itself, walked in jsdom over the committed files: every list, filter, card number, AI Assist desk, job, prompt,
+ *         a sample of rows' panels, and the Collect bar's tabs with a sample of each kind of link they hold. Each address found is then opened through the real router (tabs.js, commons.js), and the
  *         lists page says what it made of it.
  *   cobi  the published pages' own code and status files: every in-site address they name, by file, so step 7 knows each
  *         place that still names an old one. Its old and dead counts are a ceiling that only falls.
@@ -21,7 +21,7 @@ const HERE = path.resolve(__dirname, "..");
 const SITE = "https://cpl-initiative.github.io/cpl-project-tracker/";
 const OUT = "kb/status/cc_link_map.json";
 const RETIRED = ["canonical-subj4", "cr-reference", "unified-courses", "knowledge-base", "collect"];   /* tabs with no nav button that tabs.js still answers */
-const ROWS = 3;   /* rows whose panel is opened on each list */
+const ROWS = 3;   /* rows whose panel is opened on each list, and links of one kind taken from each tab of the Collect bar */
 
 function read(root, f) { return fs.readFileSync(path.join(root, f), "utf8"); }
 function navTabs(root) {
@@ -59,7 +59,7 @@ function page(root, files) {
     if (name && w[name]) return cb();
     if (files && fs.existsSync(path.join(root, src))) { run(src); return cb(); }
   };
-  if (files) run("team_phrase.js");
+  if (files) { run("team_phrase.js"); run("commons_progress.js"); }   /* both are on the page before commons.js draws */
   run("commons.js");
   return { w, d: w.document, tabs, wrote, copied };
 }
@@ -75,16 +75,30 @@ function router(root) {
     return { dead: false, tab: P.w.CPL_TABS.current(), lands: String(P.w.location.hash || "") };
   };
 }
-const isList = (h) => /^#commons\/lists(\/|$)/.test(h);
+/* CC's own addresses: #commons, a list, and what opens over the lists (the Collect bar, a course's hand-over panel). */
+const isCC = (h) => /^#commons(\/?$|\/(lists|bar|course)(\/|$))/.test(h);
+/* Two links of one kind differ only by what they name. */
+const kindOf = (to) => {
+  const p = to.split("/");
+  if (to.charAt(0) !== "#") return /^[a-z]+:/i.test(to) ? p.slice(0, 3).join("/") : to;
+  return p.slice(0, p[0] === "#commons" && p[1] !== "course" ? 3 : 2).join("/") + " " + p.length;
+};
 
 function classer(root, listsPage) {
   const A = require(path.join(HERE, "commons_addresses.js")), route = router(root), started = settle(6), kept = {};
   const bots = (JSON.parse(read(root, "kb/reference/cobi_area_bots.json")).bots || []).map((b) => b.id);
   /* What CC makes of one of its own addresses: a list, filter or job that exists, or words that find something. */
   async function list(hash) {
-    const parts = hash.replace(/^#commons\/lists\/?/, "").split("/").filter(Boolean), L = listsPage && listsPage.w.CPL_CANONICAL_LISTS;
+    const over = /^#commons\/(bar|course)\/([^/]+)/.exec(hash), L = listsPage && listsPage.w.CPL_CANONICAL_LISTS;
+    const parts = over ? [] : hash.replace(/^#commons(\/(lists|bar|course))?\/?/, "").split("/").filter(Boolean);   /* code that adds a tab or a course's key names only the start */
     if (!L || !L.opened) return !parts.length || (L ? L.LISTS : []).indexOf(parts[0]) >= 0 ? "live_cc" : "dead";
     go(listsPage, "#dashboard"); go(listsPage, hash); await settle(6);
+    if (over) {   /* it opens over the lists: the bar shows the tab it names, or the panel is up */
+      await settle(40);
+      const tab = listsPage.d.querySelector('#cmn-over [role="tab"][aria-selected="true"]');
+      if (over[1] === "course") return listsPage.d.getElementById("cho-panel-h") ? "live_cc" : "dead";
+      return tab && tab.id === "cmf-cview-tab-" + over[2] ? "live_cc" : "dead";
+    }
     const o = L.opened();
     if (parts[0] === "assist") return o.desk === "assist" ? "live_cc" : "dead";
     if (parts[0] === "job") return o.onList && (o.job === parts[1] || /^\d+$/.test(parts[1])) ? "live_cc" : "dead";   /* the page finds the job's list */
@@ -106,7 +120,7 @@ function classer(root, listsPage) {
       if (r.dead) out = { cls: "dead" };
       else if (A.waits(r.lands)) out = { cls: "parity_pending", home: A.home(r.lands), waits: A.waits(r.lands) };
       else if (A.home(r.lands)) out = { cls: "old", home: A.home(r.lands) };
-      else if (isList(r.lands)) out = { cls: await list(r.lands) };
+      else if (isCC(r.lands)) out = { cls: await list(r.lands) };
       else out = { cls: "live_cobi" };
       if (r.lands && r.lands !== h) { out.lands = r.lands; if (/^live/.test(out.cls)) out.cls = "redirect"; }
     }
@@ -114,17 +128,18 @@ function classer(root, listsPage) {
   };
 }
 
+const BAR = ["colleges", "catalogs", "programs", "outlines", "sources", "more"];
 /* Every address CC shows or writes, with where it was seen. */
 async function walkCC(P) {
   const seen = {}, states = [], bare = [], w = P.w, d = P.d, $$ = (s) => Array.from(d.querySelectorAll(s));
   const add = (to, where) => { if (!to || to === "#") return; const x = seen[to] || (seen[to] = { n: 0, from: {} }); x.n += 1; x.from[where] = true; };
-  const place = (a) => a.closest(".ccol-keys") ? "a card's numbers" : a.closest("#ccol-ai") ? "AI Assist" : a.closest(".ccol-table") ? "a list's rows" : a.closest(".ccol-side") ? "a row's panel" : "the page";
+  const place = (a) => a.closest("#cmn-over") ? "the Collect bar" : a.closest(".ccol-keys") ? "a card's numbers" : a.closest("#ccol-ai") ? "AI Assist" : a.closest(".ccol-table") ? "a list's rows" : a.closest(".ccol-side") ? "a row's panel" : "the page";
   const prompts = (t) => (String(t).match(/https:\/\/cpl-initiative\.github\.io\/cpl-project-tracker\/[^\s),;]*/g) || []).forEach((u) => add(u.replace(/\.$/, ""), "a prompt"));
   const collect = (name) => { states.push(name); $$("#commons-root a[href]").forEach((a) => add(a.getAttribute("href"), place(a))); $$("#ccol-ai-prompt, #ccol-ai textarea").forEach((e) => prompts(e.value || e.textContent));
     /* A prompt goes to a bot: where Copy prompt shows, the bot that takes it is beside it (Sam, 2026-12-25). */
     if ($$("#commons-root button").some((b) => b.textContent.trim() === "Copy prompt" && !b.parentNode.querySelector("a[data-bot]"))) bare.push(name); };
   const press = async (b) => { b.click(); await settle(4); };
-  go(P, "#commons/lists"); await settle(60);
+  go(P, "#commons"); await settle(60);
   const L = w.CPL_CANONICAL_LISTS;
   if (!L) throw new Error("College Collections did not open");
   for (const b of $$('[data-keys][aria-expanded="false"]')) if (b.isConnected && b.getAttribute("aria-expanded") === "false") await press(b);
@@ -151,6 +166,15 @@ async function walkCC(P) {
     collect("AI Assist, all lists");
     if (d.querySelector("#ccol-ai-copy")) await press(d.querySelector("#ccol-ai-copy"));
   }
+  /* The Collect bar, tab by tab. A tab lists thousands of courses and sources, so ROWS links of each kind are taken. */
+  for (const tab of BAR) {
+    go(P, "#commons/bar/" + tab); await settle(80);
+    if (!d.querySelector("#cmn-over #cmf-cview")) throw new Error("The Collect bar did not open on " + tab);
+    states.push("Collect bar, " + tab);
+    const kinds = {};
+    $$("#cmn-over a[href]").forEach((a) => { const to = a.getAttribute("href"), k = kindOf(to); kinds[k] = (kinds[k] || 0) + 1; if (kinds[k] <= ROWS) add(to, place(a)); });
+  }
+  go(P, "#commons"); await settle(20);
   /* Every job: its page, and its prompt. */
   const jobs = JSON.parse(await (await w.fetch("kb/status/priority_items.json")).text()).items, J = w.CPL_COMMONS_JOBS;
   for (const it of J ? jobs : []) {
@@ -158,7 +182,7 @@ async function walkCC(P) {
     const b = d.querySelector('[data-prompt="' + it.id + '"]'); if (b) { await press(b); collect("job " + it.id + ", its prompt"); }
   }
   P.copied.forEach(prompts);
-  P.wrote.filter(isList).forEach((h) => add(h, "an address the page writes"));
+  P.wrote.filter(isCC).forEach((h) => add(h, "an address the page writes"));
   return { seen, states, bare };
 }
 

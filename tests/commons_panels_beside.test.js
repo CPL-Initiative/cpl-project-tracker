@@ -38,7 +38,7 @@ check("(1) the panel opens", panel && !panel.hasAttribute("hidden"));
 check("(1) the panel starts below the header bar", panel.style.top === "64px", panel.style.top);
 check("(2) the page gives up the panel's width", host.style.getPropertyValue("--cho-pw") === "476px", host.style.getPropertyValue("--cho-pw"));
 check("(2) the stylesheet turns --cho-pw into the page's margin from 900px up",
-  /@media \(min-width: 900px\) \{ \.cho-open \.cmf-page \{ margin-right:var\(--cho-pw/.test(HO));
+  /@media \(min-width: 900px\) \{ \.cho-open \.cmf-page, \.cho-open \.ccol \{ margin-right:var\(--cho-pw/.test(HO));
 check("(2) no rule lays the panel over the page by padding alone", !/padding-right:calc\(var\(--cho-pw/.test(HO));
 const grip = d.getElementById("cho-grip");
 // 1280 wide, the view starting at 240: the panel may take 1280 - 240 - 360 = 680.

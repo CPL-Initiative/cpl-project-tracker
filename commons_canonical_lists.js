@@ -399,14 +399,16 @@
     var m = /\/(\d+)\s*$/.exec(cr);
     return m ? +m[1] : null;
   }
+  /* A rebuild published newer files (rebuilt(), below): the reads after it go past every cache. */
+  var READ = { tag: "" };
   function getJSON(url) {
-    return fetch(url).then(function (r) {
+    return fetch(url + READ.tag).then(function (r) {
       if (!r.ok) throw new Error(url + " (" + r.status + ")");
       return readBody(r);
     });
   }
   function fetchText(url) {
-    return fetch(url).then(function (r) {
+    return fetch(url + READ.tag).then(function (r) {
       if (!r.ok) throw new Error(url + " (" + r.status + ")");
       if (r.text) return r.text().then(function (t) {
         if (t) return t;
@@ -1915,7 +1917,7 @@
   }
   function loadTab(tab, append) {
     var bag = bagFor(tab);
-    if (bag.loading) return Promise.resolve(bag);
+    if (bag.loading || !session()) return Promise.resolve(bag);   /* signed out, no list is read: the lock stands in its place */
     if (!append) {
       bag.rows = []; bag.offset = 0; bag.done = false; bag.error = ""; bag.total = bag.inList = null; bag.ready = false;
     }
@@ -2138,7 +2140,7 @@
       ".ccol-curate{font:inherit;font-size:13px;font-weight:600;padding:7px 16px;margin-left:6px;border-radius:6px;cursor:pointer;border:1px solid var(--seal-blue);background:var(--seal-blue);color:var(--on-seal-blue);min-height:32px;}",
       ".ccol-note{font-size:12px;color:var(--cmn-muted);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0 0 6px;}",
       ".ccol-split{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:0;}",
-      ".ccol-scroller{flex:1 1 0%;min-width:320px;border:1px solid var(--cmn-line);border-radius:6px;overflow:auto;max-height:75vh;}",
+      ".ccol-scroller{flex:1 1 0%;min-width:min(320px,calc(100% - 254px));border:1px solid var(--cmn-line);border-radius:6px;overflow:auto;max-height:75vh;}",
       ".ccol-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;line-height:1.35;}",
       ".ccol-table th{position:sticky;top:0;z-index:1;background:var(--cmn-head-bg);color:var(--cmn-heading);text-align:center;font-weight:700;padding:6px 8px;border-bottom:1px solid var(--cmn-line);}",
       ".ccol-table th button{font-weight:700;}",
@@ -2154,7 +2156,9 @@
       ".ccol-grip{position:absolute;top:-4px;right:-8px;width:16px;height:calc(100% + 8px);cursor:col-resize;touch-action:none;border-right:1px solid var(--cmn-line);}",
       ".ccol-sidegrip{flex:0 0 14px;align-self:stretch;cursor:col-resize;touch-action:none;display:flex;align-items:center;justify-content:center;}",
       ".ccol-sidegrip i{width:2px;height:48px;border-radius:2px;background:var(--cmn-line);display:block;}",
-      ".ccol-side{position:sticky;top:8px;border:1px solid var(--cmn-line);border-radius:10px;overflow:hidden;max-height:calc(100vh - 16px);display:flex;flex-direction:column;background:var(--cmn-surface);}",
+      /* In a small window the panel gives way first, down to 240px, so the list and the panel always fit side by side (grip 14px). */
+      ".ccol-frame>.ccol-main{min-width:min(360px,calc(100% - 254px));}",
+      ".ccol-side{min-width:240px;position:sticky;top:8px;border:1px solid var(--cmn-line);border-radius:10px;overflow:hidden;max-height:calc(100vh - 16px);display:flex;flex-direction:column;background:var(--cmn-surface);}",
       ".ccol-side-h{padding:8px 12px;border-bottom:1px solid var(--cmn-line);background:var(--cmn-head-bg);font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:15px;color:var(--seal-blue-text);}",
       ".ccol-side-b{padding:12px 16px 16px;overflow:auto;font-size:13px;}",
       ".ccol-dt{font-size:11px;font-weight:600;color:var(--cmn-muted);margin:0 0 2px;}",
@@ -2197,6 +2201,7 @@
       ".ccol:not(:has(.ccol-head)){padding-top:16px;}",
       ".ccol-head{margin:0 -32px;padding:28px 32px 92px;background:var(--seal-blue);color:var(--on-seal-blue);border-radius:12px 12px 0 0;}",
       ".ccol .ccol-head h2{font-size:38px;line-height:1.1;color:var(--on-seal-blue);}",
+      ".ccol-stamp{margin:4px 0 0;font-size:13px;color:color-mix(in srgb,var(--on-seal-blue) 82%,var(--seal-blue));outline:none;}",
       ".ccol-intro{margin:6px 0 0;font-size:15px;color:color-mix(in srgb,var(--on-seal-blue) 82%,var(--seal-blue));}",
       ".ccol-head .ccol-word,.ccol-head .ccol-hid{color:var(--on-seal-blue);font-size:14px;}",
       ".ccol .ccol-head :focus-visible{outline-color:var(--on-seal-blue);}",
@@ -2206,7 +2211,8 @@
       ".ccol-phase{position:relative;margin:-64px 0 0;padding:10px 16px;background:var(--cmn-surface);border-radius:8px 8px 0 0;border-bottom:1px solid var(--cmn-line);font-size:14px;color:var(--cmn-ink);}.ccol-phase+.ccol-frame{margin-top:0;}",
       ".ccol-phase+.ccol-frame .ccol-tabs{border-top-left-radius:0;border-top-right-radius:0;}",
       ".ccol-phase-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;}.ccol-phase-row strong{color:var(--seal-blue-text);}",
-      ".ccol-phase-part{display:flex;flex:1 1 360px;align-items:center;gap:4px 12px;min-width:0;}.ccol-phase-w{white-space:nowrap;}.ccol-phase-short{display:none;}",
+      ".ccol-phase-part{display:flex;flex:1 1 360px;align-items:center;gap:4px 12px;min-width:min-content;}.ccol-phase-w{white-space:nowrap;}.ccol-phase-short{display:none;}",
+      "@media (max-width:480px){.ccol-phase-part{flex-wrap:wrap;min-width:0;}}",
       ".ccol-phase-bar{display:flex;gap:2px;flex:1 1 90px;min-width:60px;height:6px;border-radius:3px;overflow:hidden;background:var(--cmn-line);}",
       ".ccol-phase-bar i{display:block;height:6px;}.ccol-phase-before{background:var(--seal-blue-text);}.ccol-phase-late{background:color-mix(in srgb,var(--seal-blue-text) 55%,var(--cmn-surface));}",
       ".ccol-phase-details{margin-top:10px;padding-top:10px;border-top:1px solid var(--cmn-line);}.ccol-phase-details p{margin:8px 0 0;}.ccol-phase-asof{color:var(--cmn-ink-2);}",
@@ -2237,7 +2243,10 @@
       ".ccol-side-h{background:none;font-size:18px;padding:12px 16px 8px;border:0;}",
       "@media (max-width:900px){.ccol{padding:0 14px 24px;}.ccol-head{margin:0 -14px;padding:22px 16px 86px;}.ccol .ccol-head h2{font-size:32px;}.ccol-lc{padding:10px 2px;}.ccol-prog{font-size:12px;white-space:normal;height:auto;min-height:38px;padding-right:22px;line-height:16px;}.ccol-prog i{margin-right:-22px;}.ccol-open{top:37px;}}",
       "@media (prefers-reduced-motion:reduce){.ccol-open::before{transition:none;}}",
-      "@media (max-width:900px){.ccol-frame{flex-direction:column-reverse;align-items:stretch;}.ccol-frame>.ccol-sidegrip{display:none;}.ccol-frame>.ccol-side{margin:0 0 12px;}.ccol-main{flex:none;}.ccol-split{flex-wrap:wrap;}.ccol-side{position:static;flex:1 1 100% !important;width:100% !important;max-width:none;}.ccol-scroller{min-width:0;flex:1 1 100%;}}",
+      /* Under 575px the list and its details cannot stand side by side (320, 14 and 240px), so the details go beneath, as in a small window. */
+      "@container (max-width:574px){.ccol-split{flex-wrap:wrap;}.ccol-split>.ccol-sidegrip{display:none;}.ccol-split>.ccol-scroller{flex:1 1 100%;min-width:0;}",
+      ".ccol-split>.ccol-side{position:static;flex:1 1 100% !important;width:100% !important;min-width:0;max-width:none;margin-top:12px;}}",
+      "@media (max-width:900px){.ccol-frame{flex-direction:column-reverse;align-items:stretch;}.ccol-frame>.ccol-sidegrip{display:none;}.ccol-frame>.ccol-side{margin:0 0 12px;}.ccol-frame>.ccol-main{flex:none;min-width:0;}.ccol-split{flex-wrap:wrap;}.ccol-side{min-width:0;position:static;flex:1 1 100% !important;width:100% !important;max-width:none;}.ccol-scroller{min-width:0;flex:1 1 100%;}}",
       /* The menu button is fixed over the top left at this width (index.html .cpl-hamburger), so the title starts beside it. */
       "@media (max-width:900px){.ccol-side-h.ccol-desk-top{padding-left:48px;}}",
       "@media (prefers-reduced-motion:reduce){.ccol-side,.ccol-scroller{scroll-behavior:auto;}}"
@@ -2701,7 +2710,7 @@
       var on = key === cardOf(tab);
       var b = el("button", { type: "button", class: "ccol-tab", id: "ccol-tab-" + key, "aria-current": on ? "true" : null, "aria-controls": "ccol-panel" });
       b.appendChild(el("span", { text: META[key].label }));
-      b.appendChild(el("span", { class: "ccol-pill", text: tabCount(key) }));
+      if (session()) b.appendChild(el("span", { class: "ccol-pill", text: tabCount(key) }));   /* the count is of the list a sign-in opens */
       b.addEventListener("click", function () { openList(key); });
       var li = el("li", { class: "ccol-lc", "data-list": key, tabindex: "-1" }, [b, progressLine(key), openBtn(key)]);
       /* The whole card selects its list; its title, arrow and numbers keep their own press. tabindex -1 lets a mouse press
@@ -2720,6 +2729,7 @@
     shownLists().forEach(function (k) { var old = host.querySelector("#ccol-keys-" + k); if (old) swap(old, keyBody(k)); });
     if (state.desk === "assist") swap(host.querySelector("#ccol-ai"), assistDesk());
     swap(host.querySelector("#ccol-phase"), phaseBar());
+    swap(host.querySelector("#ccol-goal"), goalNode(state.tab));
     if (state.job) swap(host.querySelector("#ccol-job-line"), jobLine(shownRows()));
   }
   /* ── Phase 1, one slim bar under the masthead (Sam, 2026-12-24: "a magic progress bar at the top that showed where we've
@@ -2823,19 +2833,55 @@
         }))])]),
       phaseCharts(P),
       el("p", { text: "Collect. " + ((P.notes || {}).collect || "TBA") }), el("p", { text: "Curate. " + ((P.notes || {}).curate || "TBA") + " The four lists are exhibit titles, common courses, credit recommendations and common subjects." }),
-      el("p", { class: "ccol-phase-asof", text: "Each date is estimated from the last 14 days, and it can move. Collect was counted on " + (P.census_at ? stamp(P.census_at) : phaseDay(P.collect_day)) + ", Curate on " + phaseDay(P.curate_day) + "." })]);
+      el("p", { class: "ccol-phase-asof", text: "Each date is estimated from the last 14 days, and it can move. Collect was counted on " + (P.census_at ? stamp(P.census_at) : phaseDay(P.collect_day)) + ", Curate on " + phaseDay(P.curate_day) + "." }),
+      /* Phase 1 is the first of three; the plan and the bar's own card hold the other two. */
+      el("p", {}, ["All three phases: ", el("a", { class: "ccol-word", href: "library/college-collections-plan/", text: "College Collections Plan" }), " · ",
+        el("a", { class: "ccol-word", href: "#commons/bar/more/eta", text: "Collection ETA" })])]);
+  }
+  /* ── Refresh (commons_refresh.js; COBIx's seven-PR note, item 2, moved here from the front page this view replaced) ──
+     A press reads the Priority List and the open list again, then, for a signed-in reviewer, asks for a rebuild of the committed files and
+     says how it goes. One button and one line for the visit, set back in place at each drawing, so what the line says stays. */
+  var REFRESH = { btn: null, line: null };
+  function refreshParts() {
+    var R = window.CPL_COMMONS_REFRESH;
+    if (REFRESH.btn || !R || typeof R.mount !== "function") return REFRESH;
+    REFRESH.btn = el("button", { type: "button", class: "ccol-word", id: "ccol-refresh", "aria-describedby": "ccol-stamp", text: "Refresh" });
+    REFRESH.line = el("p", { class: "ccol-stamp", id: "ccol-stamp", role: "status", "aria-live": "polite", tabindex: "-1" }, [el("span", { "data-refresh-stamp": "" }), " ", el("span", { "data-refresh-msg": "" })]);
+    R.mount(REFRESH.btn, REFRESH.line, { overlays: readAgain, onRebuilt: rebuilt }).then(null, function () { return null; });
+    return REFRESH;
+  }
+  /* Every other list reads again at its next opening. */
+  function forget(all) { Object.keys(state.bags).forEach(function (k) { var b = state.bags[k]; if (k !== state.tab) b.ready = false; else if (all) b.old = true; }); PRIO.asked = null; }
+  /* The open list reads again where it stands: its filter, its words, the job in hand and an open AI Assist stay. */
+  function readAgain() {
+    var had = document.activeElement === REFRESH.btn, words = state.words;
+    forget(false);
+    if (session() && !state.job) bagFor(state.tab).ready = false;
+    var list = bootList(state.host, state.tab + (state.job ? "/job/" + state.job : ""), { noted: state.noted, again: true });
+    return Promise.all([PRIO.asked, list]).then(function () {
+      state.words = words;
+      if (had && !document.activeElement.closest(".ccol")) REFRESH.line.focus();   /* the button waits, disabled, while a rebuild runs */
+    });
+  }
+  /* The rebuild is published, about 20 minutes after the press, so someone may be typing: the figures move and nothing else is redrawn. The open
+     list reads its files again when it is next opened, and so do the Collect bar's. */
+  function rebuilt() {
+    READ.tag = "?r=" + Date.now();
+    forget(true);
+    if (window.CPL_COMMONS && CPL_COMMONS.again) CPL_COMMONS.again();
+    return loadPriority();
   }
   function deskHead(tab) {
-    var L = layout();
+    var L = layout(), R = refreshParts();
     var ai = el("button", { type: "button", class: "ccol-assist", id: "ccol-ai-open", "aria-expanded": state.desk === "assist" ? "true" : "false", text: "AI Assist" });
     ai.addEventListener("click", function () { openAssist(cardOf(state.tab)); });   /* it starts on the open card; "Look at" widens it */
     return el("div", { class: "ccol-head" }, [el("div", {}, [el("h2", { id: "ccol-h", text: "College Collections" }),
-      el("p", { class: "ccol-intro", text: "The shared names behind credit for prior learning." })]), el("span", { class: "ccol-head-acts" }, [
+      el("p", { class: "ccol-intro", text: "The shared names behind credit for prior learning." }), R.line]), el("span", { class: "ccol-head-acts" }, [
       wordBtn("Show numbers", function () {
         L.open = [].every.call(state.host.querySelectorAll(".ccol-lc"), function (li) { return li.hasAttribute("data-open"); }) ? [] : TABS.slice();
         keepLayout(); settleRows();
       }, { id: "ccol-keys-all" }),
-      wordBtn("Arrange lists", function () { state.desk = "arrange"; state.deskSaid = ""; repaint("#ccol-desk-h"); }, { id: "ccol-arrange", "aria-expanded": state.desk === "arrange" ? "true" : "false" }), ai]),
+      wordBtn("Arrange lists", function () { state.desk = "arrange"; state.deskSaid = ""; repaint("#ccol-desk-h"); }, { id: "ccol-arrange", "aria-expanded": state.desk === "arrange" ? "true" : "false" }), R.btn, ai]),
       L.hidden.length ? el("p", { class: "ccol-hid" }, [fmt(L.hidden.length) + (L.hidden.length === 1 ? " list hidden: " : " lists hidden: ") + L.hidden.map(function (k) { return META[k].label; }).join(", ") + ". ",
         wordBtn("Show all lists", function () { L.hidden = []; keepLayout(); repaint("#ccol-arrange"); })]) : null]);
   }
@@ -2998,6 +3044,13 @@
     });
   }
   /* sub is the one course a confirm's Change works on: it takes the doubt round's answers, and the round stays on its subject. */
+  /* An item looked up again after a save or an Undo shows where it stands now, not what the round read when it opened (COBIx on #5494). A row
+     with no value is gone. When only part of a save came back, the page cannot tell which, so it reads the answers again. */
+  function roundLive(st, rows) {
+    if (!st.live) return;
+    if (!rows) { st.K.start(st.items).then(function (s) { if (s && s.live) st.live = s.live; }, function () { return null; }); return; }
+    rows.forEach(function (w) { if (w.value == null) delete st.live[w.course_id]; else st.live[w.course_id] = typeof w.value === "string" ? w.value : JSON.stringify(w.value); });   /* as commons_save.js files it */
+  }
   function roundSave(ans, sub) {
     var st = state.round, x = st.items[st.i], it = sub || x, K = sub ? sub.round : st.K, lack = K.lacks ? K.lacks(it, ans) : "";
     if (lack) { st.msg = lack; repaint("#ccol-round"); return Promise.resolve(); }
@@ -3024,6 +3077,7 @@
             var r = (res.rows || []).filter(same)[0], sent = got.rows.filter(same)[0];
             return Object.assign({ course_id: w.course_id, field: w.field, at: r && r.reviewed_at }, sent && sent.was != null ? { value: sent.was } : {});   /* a replaced row gets its earlier value back on Undo */
           }), L = rest(sub ? [] : landed);
+          roundLive(st, landed.map(function (w) { return { course_id: w.course_id, value: (got.rows.filter(function (y) { return y.course_id === w.course_id && y.field === w.field; })[0] || {}).value }; }));
           res.kept = (res.kept || 0) + (got.kept || 0);
           roundOn(st, "save", K.after(it, ans, res, roundName(st)), { x: x, note: freed ? x.held : "", off: roundRows(st, L.gone, false), again: again,
             take: landed.filter(function (w) { return !again.some(function (g) { return g.course_id === w.course_id && g.field === w.field; }); }) }, L.item, !!sub || res.refused > 0);
@@ -3056,6 +3110,7 @@
         if (!res.ok || !res.taken) { st.msg = res.ok ? refusalText({ reason: "nothing_of_yours" }) : refusalText(res); return; }
         back(res.taken < e.take.length ? "Undone for " + fmt(res.taken) + " of " + fmt(e.take.length) + (e.take.some(function (k) { return k.value !== undefined; }) ? ". Someone changed the save since, so the others stay." : ". The others changed since, so they stay.") : "Undone. Your save was taken back.");
         roundRows(st, e.off || [], true);
+        roundLive(st, res.taken === e.take.length ? e.take : null);
         if (e.kind === "hold") e.x.held = e.note;
         /* What the save replaced goes back only when the whole save came back: a part someone changed since is theirs (COBIx on #5483). */
         var again = (res.taken === e.take.length && e.again || []).concat(e.note ? [saver().holdRow(st.K.hold + e.x.key, e.note)] : []);
@@ -3327,7 +3382,7 @@
   function deskPanel() {
     var ai = state.desk === "assist", aside = el("aside", { class: "ccol-side", id: "ccol-desk", "aria-labelledby": "ccol-desk-h" });
     aside.style.width = state.widths.side + "px";
-    aside.style.flex = "0 0 " + state.widths.side + "px";
+    aside.style.flex = "0 1 " + state.widths.side + "px";
     aside.appendChild(el("div", { class: "ccol-side-h ccol-desk-top" }, [el("h3", { id: "ccol-desk-h", tabindex: "-1", text: deskTitle() }), wordBtn("Close", closeDesk, { id: "ccol-desk-close" })]));
     aside.appendChild(el("div", { class: "ccol-side-b" }, [ai ? assistDesk() : arrangeDesk()]));
     aside.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); closeDesk(); } });
@@ -3353,7 +3408,7 @@
       if (!sideDrag) return;
       state.widths.side = clampSide(sideDrag.w - (e.clientX - sideDrag.x));
       var aside = state.host.querySelector(".ccol-side");
-      if (aside) { aside.style.width = state.widths.side + "px"; aside.style.flex = "0 0 " + state.widths.side + "px"; }
+      if (aside) { aside.style.width = state.widths.side + "px"; aside.style.flex = "0 1 " + state.widths.side + "px"; }
     });
     sideGrip.addEventListener("pointerup", function () { sideDrag = null; });
     sideGrip.addEventListener("keydown", function (e) {
@@ -3377,13 +3432,37 @@
     if (state.sortCol === "subject" && !SUBJECT_COL[key]) state.sortCol = null;
     if (META[key].readOnly ? /^(proposed|status)$/.test(state.sortCol) : /^(taught|credential|sure|stands|owner)$/.test(state.sortCol)) state.sortCol = null;
     setHash(key);
-    if (!bagFor(key).ready) loadTab(key, false).then(paint);
+    if (bagFor(key).old) { bagFor(key).old = bagFor(key).ready = false; }
+    if (session() && !bagFor(key).ready) loadTab(key, false).then(paint);
     else paint();
     var b = state.host && state.host.querySelector(INSIDE[key] ? '[data-part="' + key + '"]' : "#ccol-tab-" + key);
     if (b) b.focus();
   }
 
-  function paint() { draw(); settleRows(); watchRows(); }
+  /* A read that lands later draws the page again: what had the focus keeps it, its caret too, and a job opened from the page lands on its heading. */
+  function paint() {
+    var on = document.activeElement, id = on && on.id && state.host && state.host.contains(on) ? on.id : "", caret = null;
+    if (id) try { caret = on.selectionStart; } catch (e) { /* not a text box */ }
+    draw(); settleRows(); watchRows();
+    var to = state.land || id, n = to && (!document.activeElement || document.activeElement === document.body) ? document.getElementById(to) : null;
+    if (!n || !state.host.contains(n)) return;
+    state.land = "";
+    n.focus({ preventScroll: true });
+    if (caret != null && n.setSelectionRange) try { n.setSelectionRange(caret, caret); } catch (e) { /* not a text box */ }
+  }
+  /* What 100% means for the card this list stands for (Sam, 2026-12-02: on every card), in the words of
+     kb/reference/commons_card_goals.json, which come with the Priority List. A list with no card of its own says nothing. */
+  function goalNode(tab) {
+    var card = LIST_CARD[cardOf(tab)], P = PRIO.data || {};
+    var has = card && ((P.order_of_operations || {}).cards || []).concat(P.card_items || []).filter(function (c) { return c.card === card && c.goal; })[0];
+    return el("p", { class: "ccol-cap ccol-goal", id: "ccol-goal", hidden: has ? null : "" }, has ? [el("strong", { text: "100% means:" }), " " + has.goal] : []);
+  }
+  /* What stands where the list would, for a visitor with no team phrase and no sign-in. */
+  function lockNode() {
+    if (window.CPL_TEAM_PHRASE && typeof CPL_TEAM_PHRASE.lockedBanner === "function") return CPL_TEAM_PHRASE.lockedBanner({
+      what: "This list is team working material. A reviewer magic link also opens it. Each list" });
+    return el("p", { "data-tp-locked": "", text: "This list is team working material. Unlock it with the team phrase, or open a reviewer magic link. The About menu in the header holds the same box." });
+  }
   function draw() {
     var host = state.host;
     if (!host) return;
@@ -3402,6 +3481,13 @@
     main.appendChild(listCards(tab));
     var panel = el("div", { id: "ccol-panel", role: "region", "aria-labelledby": "ccol-panel-h" });
     main.appendChild(panel);
+    if (!session()) {
+      panel.appendChild(el("div", { class: "ccol-panel-top" }, [el("h3", { id: "ccol-panel-h", text: meta.label })]));
+      panel.appendChild(goalNode(tab));
+      panel.appendChild(lockNode());
+      if (state.desk) { frame.appendChild(sideGripEl()); frame.appendChild(deskPanel()); }
+      return;
+    }
     panel.appendChild(el("div", { class: "ccol-panel-top" }, [el("h3", { id: "ccol-panel-h", text: meta.label }),
       wordBtn("AI Assist for this list", function () { openAssist(cardOf(tab)); }, { "data-assist": cardOf(tab) })]));
     var parts = [cardOf(tab)].concat(Object.keys(INSIDE).filter(function (k) { return INSIDE[k] === cardOf(tab); }));
@@ -3413,6 +3499,7 @@
     var cap = el("p", { class: "ccol-cap" });
     cap.appendChild(glossaryNode(meta.caption));
     panel.appendChild(cap);
+    panel.appendChild(goalNode(tab));
     if (bag.error) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: bag.error }));
     if (tab === "credentials" && state.aseError) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: state.aseError }));
     if (tab === "credentials" && state.partnerError) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: state.partnerError }));
@@ -4265,7 +4352,7 @@
   function sidebar(tab, meta, shown, queue) {
     var aside = el("aside", { class: "ccol-side", "aria-label": state.curateOpen ? "Curate" : "Details" });
     aside.style.width = state.widths.side + "px";
-    aside.style.flex = "0 0 " + state.widths.side + "px";
+    aside.style.flex = "0 1 " + state.widths.side + "px";
     if (state.curateOpen && !meta.readOnly) {
       var head = el("div", { class: "ccol-side-h" });
       head.appendChild(document.createTextNode("Curate · " + meta.label + " (" + queue.length + " left)"));
@@ -4455,29 +4542,15 @@
     if (state.tab !== next && !words) state.query = "";
     state.tab = next;
     state.words = words;
-    if (job && state.job !== job) startJob(job);
+    if (job && state.job !== job) { if (root.contains(document.activeElement)) state.land = "ccol-desk-h"; startJob(job); }
     else if (!job) state.job = "";
     if (QUEUES[next]) {
       state.queueFilter = queueWord || (opts && opts.again && state.queueFilter) || "all";
       if (queueWord) { state.statusFilter = "all"; state.curateOpen = false; state.visible = PAGE; }
     } else state.queueFilter = "all";
     if (words) { state.query = words; state.statusFilter = "all"; state.curateOpen = false; state.visible = PAGE; delete state.picked[next]; }
-    if (!session()) {
-      root.textContent = "";
-      var gate = el("div", { class: "ccol", "data-ccol-root": "1" });
-      gate.appendChild(el("h2", { text: "College Collections" }));
-      gate.appendChild(el("p", { class: "ccol-cap", text: "These lists are team working material. A reviewer magic link also opens this page." }));
-      if (window.CPL_TEAM_PHRASE && typeof CPL_TEAM_PHRASE.lockedBanner === "function") {
-        gate.appendChild(CPL_TEAM_PHRASE.lockedBanner({
-          what: "College Collections is team working material. A reviewer magic link also opens this page. Each list"
-        }));
-      } else {
-        var p = el("p", { "data-tp-locked": "", text: "You are not signed in. Unlock with the team phrase, or open a reviewer magic link. The About menu in the header holds the same box." });
-        gate.appendChild(p);
-      }
-      root.appendChild(gate);
-      return Promise.resolve(null);
-    }
+    /* Signed out, the page still says how the work stands (draw()): only the lists wait for the team phrase or a magic link. */
+    if (!session()) { loadPriority(); paint(); return Promise.resolve(null); }
     loadPriority();
     if (FILTERS[state.tab] && !state.colleges) loadColleges().then(function () { if (state.host) paint(); });
     if (!state.subjCodes && FILTERS[state.tab]) loadSubjects().catch(function () { return null; });
@@ -4492,7 +4565,8 @@
 
   /* Signing in on a filtered address, or on one that names a row, opens what it asked for. */
   function bootAgain() {
-    var at = bagFor(state.tab).ready ? state.tab + (state.job ? "/job/" + state.job : "") : address().replace("commons/lists/", "");   /* the job in hand stays */
+    /* The job in hand stays, and the words an address named go as words, never encoded twice. */
+    var at = bagFor(state.tab).ready ? state.tab + (state.job ? "/job/" + state.job : "") : state.words ? state.tab + "/" + state.words : address().replace("commons/lists/", "");
     boot(state.host, at, { noted: state.noted, again: true });
   }
   window.addEventListener("cpl-team-pass-unlocked", function () {

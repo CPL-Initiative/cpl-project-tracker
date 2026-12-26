@@ -132,6 +132,7 @@ async function loadPage(opts) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div class="cpl-tab-pane" id="tab-commons"><div class="main-container"><div id="commons-root">Loading</div></div></div></body></html>',
     { url: "https://example.org/index.html#commons", runScripts: "dangerously", pretendToBeVisual: true });
   const w = dom.window, store = {};
+  w.CPL_COMMONS_FRONT_PAGE = true;   /* the jobs are still the old front page's own code; no address opens it (commons.js) */
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
   w.Element.prototype.scrollIntoView = function () {};
   w.CPL_SESSION = { get: () => null, isFresh: () => true, ensureFresh: () => Promise.resolve(null),
@@ -219,7 +220,7 @@ async function build(opts) {
   const faults = F.orderFaults(M.goals), OS = JSON.parse(JSON.stringify(F.orderState(M))), gcards = (M.goals && M.goals.cards) || {};
   if (faults.length) throw new Error("kb/reference/commons_card_goals.json, the order of operations: " + faults.join("; "));
   const order_of_operations = { stages: OS.stages, gates: OS.gates,
-    cards: Object.keys(gcards).map((k) => ({ card: k, stage: gcards[k].stage == null ? null : gcards[k].stage, depends_on: (gcards[k].depends_on || []).slice(),
+    cards: Object.keys(gcards).map((k) => ({ card: k, goal: gcards[k].goal || null, stage: gcards[k].stage == null ? null : gcards[k].stage, depends_on: (gcards[k].depends_on || []).slice(),
       unblocks: (gcards[k].unblocks || []).slice(), hopper: !!gcards[k].hopper })) };
   const broke = orderViolations(items, order_of_operations);
   if (broke.length) throw new Error("The Priority List breaks the order of operations: " + broke.join("; "));

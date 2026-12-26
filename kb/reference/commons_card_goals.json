@@ -141,7 +141,7 @@
       ]
     },
     "cr": {
-      "goal": "Every CR row has one settled wording: MAP matches ACE, a logged light fix makes it match, or the difference is recorded with its cause.",
+      "goal": "Every CR row has one curated wording: MAP matches ACE, a logged light fix makes it match, or the difference is recorded with its cause.",
       "stage": 5,
       "depends_on": ["programs"],
       "unblocks": ["credentials", "exhibit"],

@@ -181,8 +181,8 @@ function plain(x, label) { return x.d.querySelector('.cdd-tile[data-tile="' + la
   g.w.history.replaceState(null, "", "#commons/details");
   g.w.dispatchEvent(new g.w.CustomEvent("cpl-tab-activated", { detail: { tab: "commons" } }));
   await settle();
-  check("address 5: a later visit on #commons/details redirects to the front page",
-    !g.d.querySelector("#cdd-h") && g.w.location.hash === "#commons" && reported(g) === "commons");
+  check("address 5: a later visit on #commons/details redirects to College Collections",
+    !g.d.querySelector("#cdd-h") && g.w.location.hash === "#commons" && /^commons\/lists/.test(reported(g)));
   g.w.dispatchEvent(new g.w.CustomEvent("cpl-tab-activated", { detail: { tab: "other" } }));
   g.w.history.replaceState(null, "", "#collect");
   g.w.dispatchEvent(new g.w.CustomEvent("cpl-tab-activated", { detail: { tab: "commons" } }));

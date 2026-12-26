@@ -617,7 +617,8 @@
      left (Sam, 2026-11-24); below 900px the panel covers the view by design. The Subjects panel's rule, applied here. */
   var PW = { min: 360, start: 476, step: 40 }, VIEW_MIN = 360, BESIDE_AT = 900;
   function viewLeft() {
-    var r = (P.host && P.host.querySelector && P.host.querySelector(".cmf-page")) || document.getElementById("commons-root") || P.host;
+    var root = document.getElementById("commons-root");
+    var r = (P.host && P.host.querySelector && P.host.querySelector(".cmf-page")) || (root && root.parentNode) || P.host;   /* the view's box, its gutter included */
     return r && r.getBoundingClientRect ? Math.max(0, Math.round(r.getBoundingClientRect().left)) : 0;
   }
   /* Beside the view only where the panel's minimum still leaves VIEW_MIN of it; otherwise (below 900px, or a window
@@ -816,8 +817,8 @@
     ".cho-standing { color:var(--cmn-muted); font-size:.86rem; }",
     /* Beside, never over: from 900px up the page gives up the panel's width and takes it back on Close; below 900px
        the panel covers it. */
-    "@media (min-width: 900px) { .cho-open .cmf-page { margin-right:var(--cho-pw, 476px); transition:margin-right .15s ease; } }",
-    "@media (prefers-reduced-motion: reduce) { .cho-open .cmf-page { transition:none; } }",
+    "@media (min-width: 900px) { .cho-open .cmf-page, .cho-open .ccol { margin-right:var(--cho-pw, 476px); transition:margin-right .15s ease; } }",
+    "@media (prefers-reduced-motion: reduce) { .cho-open .cmf-page, .cho-open .ccol { transition:none; } }",
     "@media (prefers-reduced-motion: no-preference) { .cho-drop { transition:background-color .12s ease; } }"
   ].join("\n");
   function ensureCss() {

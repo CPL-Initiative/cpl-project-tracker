@@ -41,7 +41,7 @@ function paneBody() {
 function loadCommons(hash, opts) {
   opts = opts || {};
   const dom = new JSDOM("<!doctype html><html><head></head><body>" + paneBody() + "</body></html>", { url: "https://example.org/index.html" + hash, runScripts: "dangerously", pretendToBeVisual: true });
-  const w = dom.window, store = {};
+  const w = dom.window, store = {}; w.CPL_COMMONS_FRONT_PAGE = true;
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
   w.Element.prototype.scrollIntoView = function () {};
   w.scrollTo = () => {};
@@ -77,7 +77,7 @@ const KEEPS = [{ field: "title_sweep_kept", reviewed_at: "2026-12-15T15:15:34.22
 function loadExhibits(hash, opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="exhibits-root">Loading</div></body></html>', { url: "https://example.org/" + hash, runScripts: "dangerously" });
-  const w = dom.window, asked = [];
+  const w = dom.window, asked = []; w.CPL_COMMONS_FRONT_PAGE = true;
   w.fetch = function (url) {
     url = String(url); asked.push(decodeURIComponent(url));
     const ok = (b) => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(b))) });
@@ -163,13 +163,13 @@ function loadExhibits(hash, opts) {
   // ── (5) the way back on a cold Exhibits address, with no Commons script but commons_back.js ──
   for (const hash of ["#exhibits/held", "#exhibits/list", "#coci-lookup/list/doubt"]) {
     const dom = new JSDOM("<!doctype html><html><head></head><body>" + paneBody() + "</body></html>", { url: "https://example.org/index.html" + hash, runScripts: "dangerously" });
-    const w = dom.window, t = w.document.createElement("script");
+    const w = dom.window, t = w.document.createElement("script"); w.CPL_COMMONS_FRONT_PAGE = true;
     t.textContent = BACK_SRC; w.document.body.appendChild(t);
     w.dispatchEvent(new w.CustomEvent("cpl-tab-activated", { detail: { tab: hash.slice(1).split("/")[0] } }));
     await settle(5);
     const tab = hash.slice(1).split("/")[0], links = Array.from(w.document.querySelectorAll("#tab-" + tab + " > #cpl-back-needs a")).map((a) => txt(a) + "=" + a.getAttribute("href"));
     check("(5) ⭐ " + hash + " opened cold carries Back to CPL Commons and Back to Priority List, with no Commons tab booted",
-      links.join(" ") === "Back to CPL Commons=#commons Back to Priority List=#commons/jobs" && !w.CPL_COMMONS_FRONT, links.join(" "));
+      links.join(" ") === "Back to CPL Commons=#commons Back to Priority List=#commons/lists/assist" && !w.CPL_COMMONS_FRONT, links.join(" "));
   }
   const html = fs.readFileSync("CPL_Dashboard.html", "utf8"), idx = fs.readFileSync("index.html", "utf8");
   const eager = (h) => { const i = h.indexOf('<script src="commons_back.js"></script>'); return i > 0 && i < h.indexOf('<script src="first_light_tab.js"></script>') + 400 && !/loadScript\('commons_back\.js'/.test(h); };

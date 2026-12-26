@@ -114,7 +114,7 @@ function rest(url) {
 function loadExhibits(hash) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="exhibits-root">Loading</div></body></html>',
     { url: "https://example.org/" + hash, runScripts: "dangerously" });
-  const w = dom.window;
+  const w = dom.window; w.CPL_COMMONS_FRONT_PAGE = true;
   const files = { "kb/exhibits_review.json": REVIEW, "kb/status/commons.json": J("kb/status/commons.json"), "kb/status/exhibit.json": J("kb/status/exhibit.json") };
   w.fetch = function (url) {
     url = String(url);
@@ -146,7 +146,7 @@ function loadCommons(hash) {
   files["kb/exhibits_review.json"] = REVIEW;
   const body = '<a class="skip-link" href="#main">Skip to the content</a>' + PANES.map((t) => '<div class="cpl-tab-pane" id="tab-' + t + '" data-tab="' + t + '"><div class="main-container"><div id="' + t + '-root">Loading</div></div></div>').join("");
   const dom = new JSDOM("<!doctype html><html><head></head><body>" + body + "</body></html>", { url: "https://example.org/index.html" + hash, runScripts: "dangerously", pretendToBeVisual: true });
-  const w = dom.window, store = {};
+  const w = dom.window, store = {}; w.CPL_COMMONS_FRONT_PAGE = true;
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
   w.Element.prototype.scrollIntoView = function () {};
   w.scrollTo = () => {};
@@ -223,12 +223,12 @@ function loadCommons(hash) {
     const nav = z.d.querySelector("#tab-" + tab + " > #cpl-back-needs");
     const links = nav ? Array.from(nav.querySelectorAll("a")).map((l) => txt(l) + "=" + l.getAttribute("href")) : [];
     check("(3) ⭐ " + hash + " carries Back to CPL Commons, then Back to Priority List",
-      links.join(" ") === "Back to CPL Commons=#commons Back to Priority List=#commons/jobs" && z.d.querySelectorAll("#cpl-back-needs").length === 1, links.join(" "));
+      links.join(" ") === "Back to CPL Commons=#commons Back to Priority List=#commons/lists/assist" && z.d.querySelectorAll("#cpl-back-needs").length === 1, links.join(" "));
   }
   const cd = loadCommons("#collect");
   await cd.M.boot(); await settle();
   const cdl = Array.from(cd.d.querySelectorAll("#tab-commons > #cpl-back-needs a")).map(txt);
-  check("(3) College Data Collection still carries only Back to CPL Commons", cdl.join("|") === "Back to CPL Commons", cdl.join("|"));
+  check("(3) College Data Collection opens over College Collections, so it carries no way back", cdl.length === 0, cdl.join("|"));
 
   let pass = 0;
   for (const [name, ok, why] of results) { console.log((ok ? "  ok  " : "  FAIL ") + name + (ok || why === undefined ? "" : "  — " + why)); if (ok) pass++; }

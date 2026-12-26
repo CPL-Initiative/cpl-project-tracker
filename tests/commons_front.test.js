@@ -46,7 +46,7 @@ function load(hash, opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="tab-commons"><div id="commons-root">Loading</div></div></body></html>',
     { url: "https://example.org/index.html" + (hash || ""), runScripts: "dangerously" });
-  const w = dom.window;
+  const w = dom.window; w.CPL_COMMONS_FRONT_PAGE = true;
   const o = {};
   Object.assign(o, opts.store || {});
   const no = () => { throw new Error("SecurityError: storage is blocked"); };

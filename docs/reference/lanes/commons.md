@@ -90,7 +90,15 @@ prints for it, at every college that prints it so (414 items, 5,798 credit cours
 courses all wait on a shell title. A save is one `SUBJ:` `subject_decision` row a college, never the statewide `_SUBJ_DISC::` row, because one code can mean two
 things (*GSS*). *Find a local code* opens any code, so a person can correct one. `CPL_COMMONS_SAVE.fill` and `.swap` never write over a row the page did not
 read. `#commons/subjects/held` and `/statewide` land here; 62 mentions of old addresses still wait.
-**NEXT:** step 8.
+**BUILT (`claude/cc-step-8-one-view`, S879), step 8, the switch:** `#commons` serves College Collections, and `#commons/lists` stays its alias. The Collect
+bar (`#commons/bar/<tab>`) and a course's hand-over panel (`#commons/course/<key>`) open over it, drawn by `over()` in `commons_front.js` into `#cmn-over`, a box
+beside the lists because the lists draw their whole box again on every press. No address opens the old front page; its tests set
+`CPL_COMMONS_FRONT_PAGE` until the removal PR. **Signed out, `#commons` was open and `#commons/lists` showed only its lock,** so a signed-out visitor now gets the
+name, the Phase 1 bar, the cards and AI Assist, with the lock where the list goes, and no list is read. The masthead gained *Refresh*, and each list its
+card's *100% means* line. Found on the way, and fixed: signing in on an address that names a credential emptied the list (its words were encoded twice), a
+side panel covered the lists instead of standing beside them, the details panel ran off a window of 901 to 1,080 pixels, and a late read dropped the
+keyboard's place. `tests/cc_one_view.test.js` holds all of it, and `scripts/cc_link_map.js` now starts at `#commons` and opens the bar's six tabs.
+**NEXT:** the removal (the old page's drawing, its switch and its tests), then retirement plan items 12 to 15.
 
 **BUILT (`claude/lists-debut-look-s873`, S873; Sam, 2026-12-24: *"Mocks look great!"*, then *"Yes!"* to building it): the
 debut look of `#commons/lists`,** for Sam's debut to the Chancellor's Office team. A masthead with one plain line; AI Assist

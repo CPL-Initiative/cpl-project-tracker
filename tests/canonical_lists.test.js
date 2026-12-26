@@ -62,7 +62,7 @@ function mount(hash, opts) {
   opts = opts || {};
   const dom = new JSDOM("<!doctype html><html><head></head><body><div id=\"commons-root\"></div></body></html>",
     { url: "https://cpl-initiative.github.io/cpl-project-tracker/index.html" + (hash || ""), runScripts: "dangerously" });
-  const w = dom.window;
+  const w = dom.window; w.CPL_COMMONS_FRONT_PAGE = true;
   const store = {};
   const session = {};
   Object.defineProperty(w, "localStorage", { value: {
@@ -254,7 +254,7 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
     /a\[0\] === "lists"/.test(COMMONS) && /#commons\/lists/.test(fs.readFileSync("commons_front.js", "utf8")));
   const dom = new JSDOM("<!doctype html><html><head></head><body><div id=\"commons-root\"></div></body></html>",
     { url: "https://cpl-initiative.github.io/cpl-project-tracker/index.html#commons/lists", runScripts: "dangerously" });
-  const w = dom.window;
+  const w = dom.window; w.CPL_COMMONS_FRONT_PAGE = true;
   const bag = { cpl_team_pass: "correct-horse" };
   Object.defineProperty(w, "localStorage", { value: { getItem: function (k) { return k in bag ? bag[k] : null; }, setItem: function (k, v) { bag[k] = String(v); }, removeItem: function (k) { delete bag[k]; } }, configurable: true });
   Object.defineProperty(w, "sessionStorage", { value: { getItem: function () { return null; }, setItem: function () {}, removeItem: function () {} }, configurable: true });

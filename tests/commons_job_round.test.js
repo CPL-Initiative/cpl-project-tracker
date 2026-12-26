@@ -313,6 +313,13 @@ function mount(opt) {
   check("(S) ⭐ a settled code opens too, with what settled it", p.item() === "OK, Okay" && /under BIOL Biology, the statewide list/.test(p.all()), p.all().slice(0, 300));
   await p.press(p.key("c")); await p.pick("#ccol-round-to", "Physics"); await p.press(p.key("a"));
   check("(S) ⭐ and can be corrected for the colleges that print it so", val(p, "a", "OK").common_code === "PHYS" && /Saved: OK, Okay is under PHYS Physics at 1 college\./.test(p.said()), p.said());
+  /* COBIx on #5494: the same code looked up right after its save. */
+  await find(p, "OK");
+  check("(S) ⭐ looked up again after its save, a code shows the answer just saved", /A College, OK: [^.]*under PHYS Physics, a person’s save/.test(p.all()), p.all().slice(0, 400));
+  await p.press(p.key("c")); await p.pick("#ccol-round-to", "Chemistry"); await p.press(p.key("a"));
+  check("(S) ⭐ and can be changed again at once", val(p, "a", "OK").common_code === "CHEM" && /at 1 college\./.test(p.said()), p.said());
+  await p.press(p.key("u")); await find(p, "OK");
+  check("(S) ⭐ an Undo shows there too", val(p, "a", "OK").common_code === "PHYS" && /A College, OK: [^.]*under PHYS Physics, a person’s save/.test(p.all()), p.all().slice(0, 400));
   await find(p, "BI");
   check("(S) a person's saved answer shows as one", /C College, BI: 2 credit courses, under PHYS Physics, a person’s save/.test(p.all()), p.all().slice(0, 400));
   await p.press(p.key("a"));
