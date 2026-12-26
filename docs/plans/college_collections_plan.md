@@ -117,6 +117,7 @@ present design avoids.
    link map lists each as `parity_pending` with that item.
    *Built in step 7c:* the `codes` round on the Subjects list files, looks up and corrects a local subject code, one code and printed name at a time. So
    `#commons/subjects/held` and `/statewide` land on it. It replaces the round for the 415 held codes, whose courses wait on a shell title, not a person.
+   *Built with retirement item 14:* every other address under `#commons/subjects` lands on a list too, one college's code included, and the old page is gone.
 4. **The name.** *College Collections* also names the ETA card on the Collect view and a Library page (College Collections Plan). When PR 3 brings the
    progress bar over, that card's label becomes *Collection ETA*. The Library page keeps its title. *Done in step 3, and the lists page took the name.*
 5. **One answer for the dates (step 3).** The front page's Phase 1 sums are one function, `phaseOne`. The Priority List build writes its answer as

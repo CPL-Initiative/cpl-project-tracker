@@ -560,12 +560,12 @@ file.
   the link, to the one place on the page or site that holds those items; a figure summed from many places stays plain
   rather than pointing somewhere arbitrary. First built on ELL IET Version 5's top cards.
 - **Every sidebar resizes, and its top row stays frozen (Sam, 2026-11-22).** A side panel resizes from its inner edge (drag, or the arrow keys on the grip), and its top row, Close
-  included, stays at the top while the body scrolls inside one scroller. First built on the Subjects panel
-  (`commons_subjects.js`); each other panel converts at its UI pass (`r-sidebars-resize-and-frozen-top-sam-2026-11-22`).
+  included, stays at the top while the body scrolls inside one scroller. Built in
+  `commons_data.js` and `commons_handover.js`; each other panel converts at its UI pass (`r-sidebars-resize-and-frozen-top-sam-2026-11-22`).
 - **A sidebar opens beside the view, never over it (Sam, 2026-11-23).** The view
   gives up the panel's width and takes it back on Close, and a resize stops where 360px of the view is left (Sam,
-  2026-11-24: *"should not cover the lower main window when resized"*); below 900px the panel covers the view. First built on the
-  Subjects panel (`beside()` in `commons_subjects.js`); each other panel converts at its UI pass.
+  2026-11-24: *"should not cover the lower main window when resized"*); below 900px the panel covers the view. Built in the
+  Collect panel (`cdcBeside` in `commons_front.js`); each other panel converts at its UI pass.
 - **Sidebar for narrow work, bottom bar for wide work, on one anchor page per Commons card (Sam, 2026-11-24):** *"sidebar
   for narrow work and bottom bar for wide work"*, a sidebar where the row must stay in sight; a bottom bar spans the
   page, as tall as its content, and stacks below another; its tabs act as well as inform. Nothing opens a separate
