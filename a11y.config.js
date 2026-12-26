@@ -4237,6 +4237,15 @@ module.exports = {
     seed: async (page) => { await seedCommonsOfferings(page, "dark", "commons/lists/local_codes/at/mt_san_antonio/VOC"); await page.waitForSelector("#ccol-code-all"); },
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
+  // One common course in its editor, by its own address, the form open, in the dark theme.
+  "commons-lists-course-editor": {
+    file: "index.html",
+    title: "CPL Commons: correct a common course",
+    routes: [{ hash: "commons/lists/courses/job/course/POLS%20M1007", name: "lists-course-editor" }],
+    widths: [390, 1440],
+    seed: async (page) => { await seedCommonsOfferings(page, "dark", "commons/lists/courses/job/course/POLS%20M1007"); await page.waitForSelector("#ccol-round-answer"); },
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
   // The subject titles noncredit programs print, and a common subject's details with what the handbook says of it.
   "commons-lists-noncredit-titles": {
     file: "index.html",
