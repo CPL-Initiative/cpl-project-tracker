@@ -60,6 +60,7 @@ const plain = (rows) => rows.map((r) => [r.course_id.replace(/::.*/, "::"), r.fi
   const said = (x, ans) => K.said(x, ans, String), lines = (x) => K.facts(x)[0].lines.join(" ");
   check("(B) ⭐ it says where the other courses under the same local codes sit", /Of the 44 other common courses under that code, 40 sit in English, 3 in Welding, 1 in Accounting\./.test(lines(await item("POLS M1007"))), lines(await item("POLS M1007")));
   check("(B) ⭐ a name another course of its subject carries is said before the save, and does not stop it", said(weld, { ruling: "name", name: "welding  symbols" }) === "name it welding  symbols (WELD M1005 already carries that name)" && !K.lacks(weld, { ruling: "name", name: "Welding Symbols" }), said(weld, { ruling: "name", name: "welding  symbols" }));
+  check("(B) ⭐ a course code, a unit count or capitals in a name are said too", ["WELD 101 Welding One", "Welding One 3 units", "WELDING ONE"].map((t) => (/\((.*)\)$/.exec(said(weld, { ruling: "name", name: t })) || [])[1]).join("; ") === "it carries a course code; it carries a unit count; it carries capitals throughout");
   check("(B) a name of its own is not questioned", said(weld, { ruling: "name", name: "Welding One" }) === "name it Welding One" && !/already/.test(lines(weld)));
   /* (C) */
   const save = async (x, ans) => { const got = await K.check(x, ans, null, ["Art", "Welding", "Sign Language, American"], String); return got.stop || plain(got.rows).join("; "); };

@@ -750,6 +750,10 @@
     return key ? rows.filter(function (o) { return o.id !== r.id && o.disc === subject && wordsOf(o.title).join(" ") === key; }).map(function (o) { return o.id; }) : [];
   }
   function courseTwins(ids) { return ids.length ? ids.slice(0, 3).join(", ") + (ids.length > 3 ? " and " + (ids.length - 3) + " more" : "") + (ids.length === 1 ? " already carries" : " already carry") + " that name" : ""; }
+  /* What a common course's name should not hold. Said on the Save button, never a stop. */
+  var NAME_NOISE = [[/^\s*[A-Z]{2,6}\s*-?\s*M?\d{2,4}[A-Z]?\b/, "a course code"], [/\b\d+(\.\d+)?\s*(units?|hours?|credits?)\b/i, "a unit count"], [/\bat\s+[a-z .'-]+\b(college|university)\b/i, "a college’s name"],
+    [/^[^a-z]*[A-Z]{4,}[^a-z]*$/, "capitals throughout"], [/[.,;:]\s*$/, "trailing punctuation"]];
+  function nameNoise(name) { return NAME_NOISE.filter(function (n) { return n[0].test(name); }).map(function (n) { return n[1]; }).join(" and "); }
   function courseItem(r, live, rows) {
     var L = live || {}, now = L[FULL] || r.disc || "", official = r.id_system !== "M-ID", name = L[TITLE] || r.title || r.id;
     return { key: r.id, title: name, name: name, now: now, rec: r, was: L, job: "confirm", reads: [], other: now ? "keep" : "move", start: { ruling: now ? "keep" : "move", to: [] },
@@ -763,7 +767,8 @@
     });
   }
   function courseSaid(item, ans, name) {
-    var twins = ans.ruling === "name" && ans.name && item.named ? courseTwins(item.named(ans.name)) : "";
+    var odd = ans.ruling === "name" && ans.name ? nameNoise(ans.name) : "";
+    var twins = ans.ruling === "name" && ans.name ? [courseTwins(item.named(ans.name)), odd ? "it carries " + odd : ""].filter(Boolean).join("; ") : "";
     return ans.ruling === "name" ? "name it " + (ans.name || "as you type it") + (twins ? " (" + twins + ")" : "") : !item.now && ans.ruling === "move" ? "put it under " + (name || String)((ans.to || [])[0]) : misfileSaid(item, ans, name); }
   function courseLacks(item, ans) { return ans.ruling === "name" ? codesLacks(item, ans) : misfileLacks(item, ans); }
   function courseLine(item, name) { return item.now ? under(item, name) : "It has no common subject yet."; }
