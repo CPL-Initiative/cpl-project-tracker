@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (23:20Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (23:22Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **23:22Z: #5555 (the Courses rulings, a file only) is READY, Ready line posted.** Merging writes nothing. The live write still waits for Sam typing yes. Three memory rows added (`p-second-metric-pr-waits-for-the-data-pin-s879`, `p-planted-mistakes-count-only-when-read-s879`, `p-a-view-that-loads-first-needs-a-ticket-s879`). A background job measures accessibility on the deck after its wide run (`cc1/a11y_deck.txt`, b91o3z02l).
 - **23:20Z: #5554 MERGED (`bdb9f541`).** The deck branch now stands on `main`, one commit, 13 files, pushed. LEFT for #5554: look at both cards live once *Commons data on main* and Pages have run (about 20 minutes), tell Sam, close task 48.
 - **23:19Z: `main` IS GREEN** (its rerun passed). #5554 merges by itself now.
 - **23:19Z: PROVEN: the builder's seven card counts equal the live cards** (`live_crs.js` read 23:19Z: 3,192 · 2,241 · 7,643 · 1,863 · 1,464 · 75 · 16). **PRINT CHECK DONE** on the rebased deck: 25 pages, one slide each, nothing runs over (`deck/pdf83.js 8933 OUT.pdf`, which serves `real_numbers.json`; sheet `deck/pdfcheck/sheet.png`). WIDE RUN going: `sweep_deck` (background bzbl1n2uh). LEFT for the deck PR: accessibility on `commons-slides-steps`, `-schema`, `-close`; rebase when #5554 merges; fill `CHECKS_HERE` in `pr_deck.md`.
