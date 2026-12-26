@@ -122,7 +122,7 @@
     "commons_ase.test.js": 36,
     "commons_bar_not_done_split.test.js": 7,
     "commons_bar_program_base.test.js": 7,
-    "commons_card_goals.test.js": 28,
+    "commons_card_goals.test.js": 29,
     "commons_catalog_coverage.test.js": 17,
     "commons_cdc_fold.test.js": 28,
     "commons_clarity_units.test.js": 22,
@@ -715,6 +715,6 @@
     "workplan_reports_year_pair.test.js": 79,
     "cc_vision_and_missions.test.js": 30,
     "cc_direct_headings.test.js": 5,
-  "cc_exhibit_path_chips.test.js": 15
+    "cc_exhibit_path_chips.test.js": 15
   }
 }

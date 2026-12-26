@@ -12,7 +12,7 @@ let n = 0, bad = 0;
 function check(name, ok, why) { n++; if (!ok) bad++; console.log((ok ? "PASS " : "FAIL ") + name + (ok ? "" : "  [" + JSON.stringify(why) + "]")); }
 const txt = (e) => (e ? e.textContent.replace(/\s+/g, " ").trim() : ""), wait = (ms) => new Promise((r) => setTimeout(r, ms));
 async function until(fn, ms) { const end = Date.now() + (ms || 8000); while (!fn() && Date.now() < end) await wait(40); return !!fn(); }
-const OPENS = "(?:How|What|Where|When|Why|Who|Which) ", LABEL = new RegExp("[\"'][^\"'A-Za-z]{0,3}" + OPENS + "[a-zA-Z' ]{2,48}[\"':?]", "g");
+const OPENS = "(?:How|What|Where|When|Why|Who|Which) ", LABEL = new RegExp("[\"'][^\"'A-Za-z]{0,3}" + OPENS + "[a-zA-Z' (]{2,48}[\"':?)]", "g");
 /* One line stays: the prompt a person copies for a bot says how its job was counted. It is no heading on a page. */
 /* Programs and the four outcome lists read the live database, which a test never does. */
 const LIVE = 5;

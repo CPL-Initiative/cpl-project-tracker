@@ -3011,7 +3011,7 @@
      was counted, since that is not always the count beside the name (Sam, 2026-12-24: the debut look). */
   var PROGRESS = {
     programs: ["programs", "programs_collected", "collected"], courses: ["courses", "cards_ready", "confidence score >85%"],
-    exhibits: ["exhibit", "titles_filed", "of titles filed"], crs: ["cr", "cr_pairs_matched", "match ACE"],
+    exhibits: ["exhibit", "titles_filed", "of titles filed"], crs: ["cr", "cr_rows_settled", "of local and statewide CRs curated"],
     credentials: ["credentials", "credentials_with_credit", "of CPL list earns credit"], course_slos: ["courses-data", "slo_courses", "of courses collected"],
     skills: ["credentials", "industry_skills", "have issuer skills"], connections: ["interconnect", "integrations_live", "live"],
     /* Every card has its number (Sam, 2026-12-25: "Make sure subjects and other blank details cards have numbers"). */
@@ -3772,7 +3772,7 @@
     if (reach) box.appendChild(reach);
     var why = el("input", { class: "ccol-find", id: "ccol-round-why", value: E.words });
     why.addEventListener("input", function () { E.words = why.value; });
-    box.appendChild(el("label", { class: "ccol-ai-pick" }, [el("span", { text: K.why && K.why(E.ruling) || "Why (optional)" }), why]));
+    box.appendChild(el("label", { class: "ccol-ai-pick" }, [el("span", { text: K.why && K.why(E.ruling) || "Reason (optional)" }), why]));
     /* Typing repaints nothing, so the button's words, and what the round shows beside them, follow each letter typed. The press reads the form again. */
     function typed() {
       var ans = roundAnswer(st, x);
