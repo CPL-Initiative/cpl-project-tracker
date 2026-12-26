@@ -519,20 +519,21 @@
     });
   }
   /* One statewide answer for a code covers every college that uses its letters. This finds the codes whose own printed name says something else: one
-     other common subject holds that name at three times as many colleges as the one this code sits under, so at three colleges or more. A person's
-     answer stands, and COBI's own pick read the name already. */
+     other common subject holds that name at three times as many colleges as the one this code sits under, so at three colleges or more. Only colleges
+     with credit courses under the name are counted: noncredit subjects are kept apart (Sam, 2026-11-21). A person's answer stands, and COBI's own
+     pick read the name already. */
   function nameKey(s) { return plainKey(String(s || "").replace(/&/g, " and ")); }
   function nameHomes(rows) {
     var by = {};
     rows.forEach(function (o) {
-      var d = o.d, k = nameKey(d.printed_name), t; if (!k || !d.common || d.title_state === "not_a_subject") return;
+      var d = o.d, k = nameKey(d.printed_name), t; if (!k || !d.common || !d.credit_courses || d.title_state === "not_a_subject") return;
       t = by[k] = by[k] || {}; (t[d.common] = t[d.common] || {})[o.x.slug] = true;
     });
     return by;
   }
   function pointsElsewhere(d, homes) {
     var t = homes[nameKey(d.printed_name)], best = null, own;
-    if (!t || d.common_source !== "statewide_filing" || !d.credit_courses || d.title_state === "not_a_subject") return null;
+    if (!t || !d.common || d.common_source !== "statewide_filing" || !d.credit_courses || d.title_state === "not_a_subject") return null;
     own = Object.keys(t[d.common] || {}).length;
     Object.keys(t).sort().forEach(function (c) { var n = Object.keys(t[c]).length; if (c !== d.common && (!best || n > best.n)) best = { code: c, n: n, own: own }; });
     return best && best.n >= 3 * own ? best : null;
@@ -549,7 +550,7 @@
       if (which === "names" ? !e : which ? !d.credit_courses : !codeOpen(d, call)) return;
       k = plainKey(d.code) + "|" + plainKey(d.printed_name);
       (by[k] = by[k] || []).push({ id: "SUBJ:" + x.slug + "|" + d.code + "|credit", slug: x.slug, college: x.college, code: d.code, name: d.printed_name || "", n: d.credit_courses, now: d.title_state === "not_a_subject" ? "marked as no subject" : d.common ? "under " + d.common + " " + (named[d.common] || "") + ", " + (CODE_FROM[d.common_source] || "from the daily update") : "no common subject yet",
-        wants: codeOpen(d, call), renamed: d.title_state === "person", sits: e ? d.common : "", pick: e ? namePick(e, d, named) : codePick(d, recs[x.slug + "|" + d.code], call), call: call });
+        wants: codeOpen(d, call) || !!e, renamed: d.title_state === "person", sits: e ? d.common : "", pick: e ? namePick(e, d, named) : codePick(d, recs[x.slug + "|" + d.code], call), call: call });
     });
     return Object.keys(by).map(function (k) { return codesItem(by[k].sort(function (a, b) { return b.n - a.n || (a.college < b.college ? -1 : 1); }), named); }).sort(codesOrder);
   }
