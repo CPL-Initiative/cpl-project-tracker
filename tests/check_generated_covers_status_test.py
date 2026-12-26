@@ -116,7 +116,9 @@ def check(label, ok):
 
 with open(SCRIPT, encoding="utf-8") as f:
     TEXT = f.read()
-NAMES = {os.path.basename(p) for p in glob.glob(os.path.join(STATUS, "*.json"))}
+# A file git ignores is built at the site's deploy and never committed, so no check can hold it; a local walk may leave one here.
+IGNORED = {ln.strip() for ln in open(os.path.join(REPO, ".gitignore"), encoding="utf-8")}
+NAMES = {os.path.basename(p) for p in glob.glob(os.path.join(STATUS, "*.json")) if "kb/status/" + os.path.basename(p) not in IGNORED}
 
 # Fail-first controls: each made-up case must be named.
 fake = "zz_made_up_status.json"

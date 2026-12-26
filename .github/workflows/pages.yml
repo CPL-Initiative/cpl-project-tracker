@@ -139,6 +139,11 @@ jobs:
             echo "::warning::_site is ${mb} MB, nearing GitHub Pages' 1 GB limit. du -sh _site/* | sort -h names the largest paths."
           fi
 
+      # The rows two key numbers of College Collections count, by name, so their lists can filter to them. Built here into _site and never
+      # committed, like the spend below; a list says so when it cannot read the file (commons_canonical_lists.js markRows).
+      - name: Name the rows behind the key numbers
+        run: python3 kb/_build_commons_filters.py --out _site/kb/status/commons_filters.json || echo "::warning title=Key number filters not built::kb/_build_commons_filters.py failed; two filters in College Collections say they cannot be read."
+
       # The sessions' own spend for the Commons ETA clock, read from the handoffs' Spend: lines (Sam, 2026-11-15,
       # #3358). Built here into _site and never committed: a committed copy rebuilt from every handoff would fight
       # between parallel PRs (COBIx on #3379), and the daily build may not read docs/ (tests/apply_concurrency_test.py).

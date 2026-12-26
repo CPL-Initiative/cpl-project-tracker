@@ -654,6 +654,24 @@ with tempfile.TemporaryDirectory() as _td:
     _f = B.building_credentials(_td)["facts"]
     check("a catalog with no row list leaves each measure null, never a zero (fixture)",
           all(_f[k] is None for k in ("with_issuer", "with_cip", "with_soc", "in_map_with_ctid", "exhibit_not_articulated", "not_in_map")), _f)
+    check("and leaves its skills count unread too (fixture)", _f["with_issuer_skills"] is None and _f["in_map_with_issuer_skills"] is None, _f)
+    # Skills the issuer publishes sit in two files, and both count (S879): 64 credentials had theirs only in the panel's file, so the
+    # goal read 7,270 left while the list a person opens from it held 7,206.
+    _sk = [{"id": "S%d" % i, "issuer": "Org", "name": n, "map_status": m, "skills": k} for i, (n, m, k) in enumerate((
+        ("Own", "not in MAP", ["a skill"]), ("Statements", "articulated", None), ("Areas", "exhibit, not yet articulated", []),
+        ("Framework only", "not in MAP", None), ("Empty", "not in MAP", None), ("None", "not in MAP", None)))]
+    with open(os.path.join(_td, "kb", "it_ai_credential_catalog.json"), "w", encoding="utf-8") as _fh:
+        json.dump({"_stats": {"with_issuer_skills": 1}, "credentials": _sk + [dict(_sk[1])]}, _fh)
+    _got = lambda: tuple(B.building_credentials(_td)["facts"][k] for k in ("with_issuer_skills", "in_map_with_issuer_skills")) + (B.building_skills(_td)["facts"]["with_issuer_skills"],)
+    check("with no panel file the catalog's own skills count alone (fixture)", _got() == (1, 0, 1), _got())
+    os.makedirs(os.path.join(_td, "library", "adopt"))
+    with open(os.path.join(_td, "library", "adopt", "credential_skills.json"), "w", encoding="utf-8") as _fh:
+        json.dump({"skills": {"org|statements": {"t": "A", "s": [["x", "statement", ""]]}, "org|areas": {"t": "B", "s": [["y", "domain", ""]]},
+                              "org|framework only": {"t": "C", "s": [["z", "domain", ""]]}, "org|empty": {"t": "A", "s": []}}}, _fh)
+    check("the issuer's statements and exam areas count, once a row; a framework link and an empty entry never do (fixture)", _got() == (3, 2, 3), _got())
+_sp = B.load_json(ROOT, "library/adopt/credential_skills.json")["skills"]
+_own = {r["id"] for r in _rows if r.get("skills") or (_sp.get(("%s|%s" % (r.get("issuer"), r.get("name"))).lower()) or {}).get("t") in ("A", "B")}
+check("the skills goal counts the credentials the Credentials list shows skills for", _cf.get("with_issuer_skills") == len(_own) > 252, (_cf.get("with_issuer_skills"), len(_own)))
 _r = B.outcomes_reading(ROOT)
 _cd = B.load_json(ROOT, B.COMMONS_DATA)["live"]
 check("the day's SLO and objective reading is the live read's, keyed by its read day",

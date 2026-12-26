@@ -79,7 +79,7 @@
       "lines": [
         { "label": "Local codes with the college's title", "metric": "local_codes_titled" },
         { "label": "Common code at 90 or better", "metric": "subject_pairs_90" },
-        { "label": "Courses held for want of a code", "metric": "courses_held_for_code" }
+        { "label": "Practicum, seminar and like courses held", "metric": "courses_held_for_code" }
       ]
     },
     "courses": {
