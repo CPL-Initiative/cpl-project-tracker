@@ -1458,7 +1458,7 @@
         (c[at.cid] ? ", C-ID " + c[at.cid] : "") + (c[at.ccn] ? ", common course number " + c[at.ccn] : "") }));
     });
     if (L.length < all.length) {
-      var more = el("button", { type: "button", class: "ccol-ai-go", id: "ccol-code-all", text: "Show all " + fmt(all.length) + " courses" });
+      var more = el("button", { type: "button", class: "ccol-word", id: "ccol-code-all", text: "Show all " + fmt(all.length) + " courses" });
       more.addEventListener("click", function () { C.all = r.code; paint(); });
       box.appendChild(more);
     }

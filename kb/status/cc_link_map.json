@@ -1,29 +1,31 @@
 {
  "about": "Where every click in College Collections leads, written by scripts/cc_link_map.js from the code and the committed files. cc: the view itself, by address, with zero old and zero dead (tests/cc_link_map.test.js). cobi: mentions of an in-site address in the other published pages' code, and beside them those in two status files main rebuilds; only the parity_pending, old and dead ones are listed. parity_pending: an old address that still opens its old view, because the work done there has no place in College Collections yet; waits names what replaces it. The code's counts are a ceiling that only falls until step 7 of docs/plans/college_collections_plan.md takes them to zero.",
  "cc": {
-  "states_opened": 113,
+  "states_opened": 128,
   "rounds_opened": 6,
   "copy_prompt_without_bot": [
    "AI Assist, all lists"
   ],
   "addresses": {
-   "live_cc": 90,
+   "live_cc": 121,
    "live_cobi": 8,
    "redirect": 0,
    "parity_pending": 0,
    "old": 0,
    "dead": 0,
-   "outside": 40
+   "outside": 42
   },
   "outside_hosts": {
    "berkeley-city.programmapper.com": 1,
    "canada.programmapper.ws": 1,
    "canyons.programmapper.ws": 1,
+   "catalog.collegeofthedesert.edu": 1,
    "chabot.programmapper.com": 1,
    "foothill.programmapper.com": 1,
    "gavilan.programmapper.com": 1,
    "las-positas.programmapper.ws": 1,
    "mapsforsuccess.laney.edu": 1,
+   "mycollege-guest.laccd.edu": 1,
    "mypath.contracosta.edu": 1,
    "pathways.fullcoll.edu": 1,
    "pm.hartnell.edu": 1,
@@ -198,9 +200,23 @@
     "to": "#commons/lists/agency_issuers",
     "class": "live_cc",
     "from": [
-     "AI Assist",
-     "a card's numbers",
      "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/agency_issuers/nocredit",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers"
+    ]
+   },
+   {
+    "to": "#commons/lists/agency_issuers/notinmap",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers"
     ]
    },
    {
@@ -263,7 +279,6 @@
     "class": "live_cc",
     "from": [
      "AI Assist",
-     "a card's numbers",
      "an address the page writes"
     ]
    },
@@ -326,13 +341,26 @@
     ]
    },
    {
-    "to": "#commons/lists/credentials",
+    "to": "#commons/lists/courses/nodesc",
     "class": "live_cc",
     "from": [
      "AI Assist",
-     "a card's numbers",
+     "a card's numbers"
+    ]
+   },
+   {
+    "to": "#commons/lists/credentials",
+    "class": "live_cc",
+    "from": [
      "an address the page writes",
      "the Collect bar"
+    ]
+   },
+   {
+    "to": "#commons/lists/credentials/inmapnoskills",
+    "class": "live_cc",
+    "from": [
+     "a card's numbers"
     ]
    },
    {
@@ -344,11 +372,16 @@
     ]
    },
    {
+    "to": "#commons/lists/credentials/noskills",
+    "class": "live_cc",
+    "from": [
+     "a card's numbers"
+    ]
+   },
+   {
     "to": "#commons/lists/crs",
     "class": "live_cc",
     "from": [
-     "AI Assist",
-     "a card's numbers",
      "an address the page writes"
     ]
    },
@@ -363,8 +396,6 @@
     "to": "#commons/lists/exhibits",
     "class": "live_cc",
     "from": [
-     "AI Assist",
-     "a card's numbers",
      "an address the page writes"
     ]
    },
@@ -378,6 +409,22 @@
     ]
    },
    {
+    "to": "#commons/lists/exhibits/nocredit",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers"
+    ]
+   },
+   {
+    "to": "#commons/lists/exhibits/open",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers"
+    ]
+   },
+   {
     "to": "#commons/lists/exhibits/titles",
     "class": "live_cc",
     "from": [
@@ -385,12 +432,69 @@
     ]
    },
    {
-    "to": "#commons/lists/offerings",
+    "to": "#commons/lists/held_codes",
     "class": "live_cc",
     "from": [
      "AI Assist",
      "a card's numbers",
      "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/local_codes",
+    "class": "live_cc",
+    "from": [
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/local_codes/under/ACCT",
+    "class": "live_cc",
+    "from": [
+     "a row's panel"
+    ]
+   },
+   {
+    "to": "#commons/lists/local_codes/under/AGRI",
+    "class": "live_cc",
+    "from": [
+     "a row's panel"
+    ]
+   },
+   {
+    "to": "#commons/lists/local_codes/under/ASTR",
+    "class": "live_cc",
+    "from": [
+     "a row's panel"
+    ]
+   },
+   {
+    "to": "#commons/lists/local_codes/under/SLNA",
+    "class": "live_cc",
+    "from": [
+     "a row's panel"
+    ]
+   },
+   {
+    "to": "#commons/lists/noncredit_titles",
+    "class": "live_cc",
+    "from": [
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/offerings",
+    "class": "live_cc",
+    "from": [
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/offerings/unmatched",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers"
     ]
    },
    {
@@ -404,9 +508,23 @@
     "to": "#commons/lists/ppm",
     "class": "live_cc",
     "from": [
-     "AI Assist",
-     "a card's numbers",
      "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/ppm/refused",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers"
+    ]
+   },
+   {
+    "to": "#commons/lists/ppm/unasked",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers"
     ]
    },
    {
@@ -454,7 +572,6 @@
     "to": "#commons/lists/skills",
     "class": "live_cc",
     "from": [
-     "a card's numbers",
      "an address the page writes"
     ]
    },
@@ -469,8 +586,6 @@
     "to": "#commons/lists/subjects",
     "class": "live_cc",
     "from": [
-     "AI Assist",
-     "a card's numbers",
      "an address the page writes"
     ]
    },
@@ -483,12 +598,40 @@
     ]
    },
    {
+    "to": "#commons/lists/subjects/job/codes/A%20S%2C%20Los%20Angeles%20Harbor%20College",
+    "class": "live_cc",
+    "from": [
+     "a row's panel"
+    ]
+   },
+   {
+    "to": "#commons/lists/subjects/job/codes/A%2C%20College%20of%20the%20Desert",
+    "class": "live_cc",
+    "from": [
+     "a row's panel"
+    ]
+   },
+   {
     "to": "#commons/lists/training_agencies",
     "class": "live_cc",
     "from": [
-     "AI Assist",
-     "a card's numbers",
      "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/training_agencies/nocredit",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers"
+    ]
+   },
+   {
+    "to": "#commons/lists/training_agencies/unnamed",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers"
     ]
    },
    {
@@ -559,6 +702,20 @@
    },
    {
     "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/agency_issuers",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/agency_issuers/nocredit",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/agency_issuers/notinmap",
     "class": "live_cc",
     "from": [
      "a prompt"
@@ -670,6 +827,13 @@
     ]
    },
    {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/courses/nodesc",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
     "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/credentials",
     "class": "live_cc",
     "from": [
@@ -705,7 +869,28 @@
     ]
    },
    {
-    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/offerings",
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/exhibits/nocredit",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/exhibits/open",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/held_codes",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/offerings/unmatched",
     "class": "live_cc",
     "from": [
      "a prompt"
@@ -720,6 +905,20 @@
    },
    {
     "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/ppm",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/ppm/refused",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/ppm/unasked",
     "class": "live_cc",
     "from": [
      "a prompt"
@@ -794,23 +993,37 @@
     "from": [
      "a prompt"
     ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/training_agencies/nocredit",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/training_agencies/unnamed",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
    }
   ]
  },
  "cobi": {
-  "files_read": 174,
+  "files_read": 173,
   "mentions": {
-   "live_cc": 40,
+   "live_cc": 34,
    "live_cobi": 248,
-   "redirect": 52,
-   "parity_pending": 21,
+   "redirect": 55,
+   "parity_pending": 0,
    "old": 0,
    "dead": 0
   },
   "in_status_files": {
    "live_cc": 20,
    "live_cobi": 15,
-   "redirect": 42,
+   "redirect": 44,
    "parity_pending": 9,
    "old": 0,
    "dead": 0
@@ -844,36 +1057,6 @@
     "waits": "retirement item 15: the Courses list carries the local courses' own filters",
     "files": {
      "kb/status/commons.json": 1
-    }
-   },
-   {
-    "to": "#commons/subjects",
-    "class": "parity_pending",
-    "n": 4,
-    "home": "#commons/lists/subjects",
-    "waits": "retirement item 14: the Subjects list carries a college's own subject titles, their sources and the family rules",
-    "files": {
-     "commons_subjects.js": 4
-    }
-   },
-   {
-    "to": "#commons/subjects/",
-    "class": "parity_pending",
-    "n": 15,
-    "home": "#commons/lists/subjects",
-    "waits": "retirement item 14: the Subjects list carries a college's own subject titles, their sources and the family rules",
-    "files": {
-     "commons_subjects.js": 15
-    }
-   },
-   {
-    "to": "#commons/subjects/disagree",
-    "class": "parity_pending",
-    "n": 2,
-    "home": "#commons/lists/subjects",
-    "waits": "retirement item 14: the Subjects list carries a college's own subject titles, their sources and the family rules",
-    "files": {
-     "commons_front.js": 2
     }
    },
    {
