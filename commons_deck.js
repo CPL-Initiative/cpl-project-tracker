@@ -26,7 +26,7 @@
       ".deck-tables .deck-tools{margin:.15em 0 0;}",
       ".deck-pairs .deck-n{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .4em;font-size:max(26px,calc(var(--u)*2.9));line-height:1.15;}.deck-pairs .deck-n span{font-size:max(15px,calc(var(--u)*1.3));font-weight:600;}.deck-pairs .deck-goal{font-weight:600;color:var(--on-seal-blue);}",
       ".deck-tag{display:inline-block;margin-left:.5em;padding:0 .6em;border:1px solid " + MIX(58) + ";border-radius:.8em;font-size:max(12px,calc(var(--u)*.9));font-weight:600;line-height:1.5;vertical-align:.12em;white-space:nowrap;}",
-      ".deck-roles{display:grid;gap:calc(var(--u)*1.7) calc(var(--u)*2.4);margin:max(14px,calc(var(--u)*1.6)) 0 0;}.deck-role>h4{margin:0 0 .5em;font-size:max(16px,calc(var(--u)*1.35));line-height:1.3;font-weight:700;color:" + SUN + ";}.deck-role>.deck-set{margin:0;}.deck-role h5{margin:0;font-size:max(16px,calc(var(--u)*1.32));line-height:1.3;font-weight:600;color:var(--on-seal-blue);}",
+      ".deck-roles{display:grid;gap:calc(var(--u)*1.7) calc(var(--u)*2.4);margin:max(14px,calc(var(--u)*1.6)) 0 0;}.deck-role>h4{margin:0 0 .5em;font-size:max(16px,calc(var(--u)*1.35));line-height:1.3;font-weight:700;color:" + SUN + ";}.deck-role>.deck-set{margin:0;}.deck-role h5{display:inline;margin:0;font-size:max(16px,calc(var(--u)*1.32));line-height:1.3;font-weight:600;color:var(--on-seal-blue);}",
       ".deck-results>div>h4{color:" + SUN + ";}.deck-results .deck-n{margin-top:.5em;font-size:max(26px,calc(var(--u)*2.9));color:var(--on-seal-blue);}.deck-results .deck-n+p{margin-top:0;}",
       /* the example pathway: six stages on one line and the pressed course beside them; every size inside it follows its own font size */
       ".deck-slide:has(.way){max-width:calc(var(--u)*95);}.deck-slide:has(.way) h3{font-size:max(24px,calc(var(--u)*2.5));margin-bottom:.2em;}.deck-slide .way-sub{margin:0 0 .7em;}.way{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--u)*21);gap:calc(var(--u)*1.4);font-size:max(11.5px,calc(var(--u)*.97));line-height:1.3;}",
@@ -84,24 +84,24 @@
   /* The systems and partners a student's record passes through, by role. A tag stands only where a system is not fully in use. */
   var PARTNERS = [
     { role: "Student entry and records", wide: 1, of: [
-      ["CCCStart", "The new CCCApply, the first step for students at a California community college. Colleges move over in waves through June 2027.", "Rolling out"],
-      ["eTranscript California", "The statewide exchange for electronic transcripts among the community colleges, the California State University (CSU), the University of California (UC) and other institutions."],
-      ["Mapping Articulated Pathways (MAP) platform", "The system where college teams record credit for prior learning, and the source of the exhibits and credit recommendations here."]] },
+      ["CCCStart", "The Chancellor\u2019s Office\u2019s new student application, taking over from CCCApply as districts move in waves through June 2027.", "Rolling out"],
+      ["eTranscript California", "The statewide exchange that sends electronic transcripts among participating community college, California State University (CSU), University of California (UC) and other campuses."],
+      ["Mapping Articulated Pathways (MAP) platform", "The platform where colleges record credit for prior learning (CPL), and the nightly source of the exhibits and credit recommendations here."]] },
     { role: "Curriculum and pathways", wide: 2, of: [
-      ["Chancellor\u2019s Office Curriculum Inventory (COCI)", "The statewide record of courses and programs, and a main source for College Collections.", "Modernizing"],
-      ["C-ID and Common Course Numbering", "Shared course identifiers written by faculty, so a course carries the same meaning from college to college."],
-      ["Program Pathways Mapper", "Program maps that lay out each program\u2019s courses term by term, ready to show the place of credit for prior learning."],
-      ["California Virtual Campus", "Online classes at one college opened to students at another, linked from the course cards here."],
-      ["ASSIST", "The official record of course transfer and articulation from the community colleges to CSU and UC."]] },
+      ["Chancellor\u2019s Office Curriculum Inventory (COCI)", "The statewide record of courses and programs, a main source for College Collections, now taking course outlines as structured data.", "Modernizing"],
+      ["C-ID and Common Course Numbering", "Shared identifiers for comparable courses: C-ID from the Academic Senate, and Common Course Numbering led by the Chancellor\u2019s Office with faculty workgroups.", "Numbering rolling out"],
+      ["Program Pathways Mapper", "Program maps, begun at Bakersfield College, that lay out courses term by term and can mark credit for prior learning."],
+      ["California Virtual Campus", "Online classes at one college opened to students at another, linked from the course cards in CPL Pathways."],
+      ["ASSIST", "The official system for course transfer from the community colleges to CSU and UC, and the requirements each course meets."]] },
     { role: "Transfer and careers", wide: 1, of: [
-      ["CSU Transfer Planner", "A free CSU tool for community college students to track their courses against transfer requirements."],
-      ["California Career Passport", "A secure record of a person\u2019s education, verified skills and credentials, controlled and shared by that person.", "Website launched"],
-      ["Credential Registry", "A shared, machine-readable record of credentials, built with Credential Engine so other systems can find and link them.", "Forthcoming"],
-      ["Cradle-to-Career Data System", "The state\u2019s linked education and workforce data."]] },
+      ["CSU Transfer Planner", "A free CSU tool for community college students to track their courses against CSU transfer requirements."],
+      ["California Career Passport", "A secure digital record of a person\u2019s education, skills and credit for prior learning, controlled by that person. The passport itself is expected in 2027.", "Website live"],
+      ["California Credential Registry", "A Chancellor\u2019s Office registry of credentials in a shared format that other systems can read, with support from Credential Engine.", "Forthcoming"],
+      ["Cradle-to-Career Data System", "The state\u2019s linked data on education and work, and a partner in the Career Passport."]] },
     { role: "Artificial intelligence (AI) and apprenticeship", wide: 1, of: [
-      ["CPL Finder with N2N", "An AI-assisted tool that finds journeyworkers who completed an apprenticeship, so colleges can award the credit, certificates and completions they earned. Santiago Canyon College leads the pilot, and American River College is next.", "Pilot"],
-      ["LAUNCH Apprenticeship Network", "Help for community colleges to build registered apprenticeships and connect them to credit for prior learning."],
-      ["American Council on Education (ACE)", "Credit recommendations for military training and other learning outside college."]] }
+      ["CPL Finder with N2N", "An AI-assisted tool that matches apprentices\u2019 training to college courses for staff review, piloted at Santiago Canyon and American River colleges.", "Pilot"],
+      ["LAUNCH Apprenticeship Network", "A network that helps community colleges and employers start registered apprenticeships and works with the MAP platform on credit for prior learning."],
+      ["American Council on Education (ACE)", "College credit recommendations for military and workplace training, which reach this collection through the MAP platform."]] }
   ];
   /* The page's cards on two slides: what colleges teach, and what people bring to it. A card with no place here joins the second. */
   var TAUGHT = ["programs", "subjects", "courses", "slos", "course_slos", "plos", "program_plos", "ppm"];
@@ -129,7 +129,7 @@
   function roles(list, wide) {
     return el("div", { class: "deck-roles", style: "grid-template-columns:" + wide }, list.map(function (g) {
       return el("section", { class: "deck-role" }, [el("h4", { text: g.role }), el("div", { class: "deck-set deck-" + g.wide }, g.of.map(function (x) {
-        return el("div", {}, [el("h5", {}, [document.createTextNode(x[0]), x[2] ? el("span", { class: "deck-tag", text: x[2] }) : null]), el("p", { text: x[1] })]);
+        return el("div", {}, [el("h5", { text: x[0] }), x[2] ? el("span", { class: "deck-tag", text: x[2] }) : null, el("p", { text: x[1] })]);
       }))]);
     }));
   }

@@ -1065,10 +1065,11 @@ async function seedCommonsSlides(page, theme, word, title) {
     const out = require("path").join(require("os").tmpdir(), "deck_example_" + process.pid + ".json");
     require("child_process").execFileSync("python3", ["kb/_build_deck_example.py", "--out", out], { cwd: __dirname });
     await page.route("**/kb/status/deck_example.json*", (r) => r.fulfill({ contentType: "application/json", body: require("fs").readFileSync(out, "utf8") }));
-    await page.evaluate(() => { location.hash = "commons"; }); await page.waitForTimeout(300);
   }
   /* the counts are built at publish too: the ones the deck's own test reads stand in for them */
   await page.route("**/kb/status/deck_numbers.json*", (r) => r.fulfill({ contentType: "application/json", body: require("fs").readFileSync(require("path").join(__dirname, "tests", "fixtures", "deck_numbers.json"), "utf8") }));
+  /* the address opened the deck before those files were in place: leave it, and come back to it */
+  await page.evaluate(() => { location.hash = "commons"; }); await page.waitForTimeout(300);
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
   await page.evaluate((v) => { const to = "commons/lists/slides" + v; if (location.hash.replace(/^#/, "") !== to) location.hash = to; }, word === "cover" ? "" : "/" + word);
   /* the title is waited for, so a slide that moved or changed fails out loud */
