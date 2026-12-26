@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (21:36Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (21:40Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **21:40Z: AFTER THE SEVENTY-NINTH COMPACT.** Re-grounded. #5551 (nightly database check): COBIx, 21:35Z, *No blockers on 98d4991f*: never push to it; it merges by itself, then the live read-back. COBIx's option there: a one-line reason for each reviewed entry (private list, later). #5552 (checkpoint) waits on `test`. The SLO and PLO cards' first run: all green after the two counts were fixed (deck 36/36, one view 57/57); the link map was still running.
 - **21:36Z: THE SLO AND PLO CARDS (task 48) ARE REBASED** onto `main` `250cf6c2` in `cc1/wt_odd` (`claude/cc-outcome-cards`, one WIP commit, four conflicts joined: names, missions, the panel's line, the proposed title). Tests of the rebase run into `cc1/oc_tests.txt`. LEFT: fix what they find, the deck's test with 13 cards, floors, durations, plan section, lane line, breaks (`cc1/breaks_cards.py`), a picture for Sam, PR `cobix-review`.
 - **CREDIT RECS PART 2** is built in `cc1/wt_ans` (`claude/cc-credit-recs-share`, uncommitted): waits for `main`'s figures (`cr_rows_settled` in the `cr` card's lines), then `canonical_lists_desk`, commit, PR.
 - **A SMALL LEFTOVER (headings):** *Why (optional)* twice (`commons_canonical_lists.js` about 3775, `commons_jobs.js` 804), *Why this one* three times in `commons_data.js` (1537, 1542, 1609), which `cc_direct_headings` leaves out; one small PR later.
