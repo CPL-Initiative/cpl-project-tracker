@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (20:47Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (20:50Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **20:50Z: CREDIT RECS** (`cc1/wt_ans`, one commit on main, pushed): the card reads *97% of local and statewide CRs curated*; checked that the 11,461 rows are local and statewide exhibits (ACE measured apart), three new checks (29/29), lane line in. LEFT: `sweep.sh wt_ans origin/main sweep_crs` once `sweep_way` ends, then the PR (`cc1/pr_crs.md`, `cobix-review`). **THE DECK (#5547) IS LIVE**, walked at 20:49Z; Sam told.
 - **20:47Z: #5547 (THE DECK) MERGED** (`d4801d8c`). **HEADINGS PR: #5548**, head `cde05635227ab0fae4d7ddd339793acacaabe13e`, ready, `cobix-review`; its Ready line (`cc1/ready_heads.md`) posts from the background once `test` passes. NEXT: rebase the Cerritos branch on main when `sweep_way` says *done*, open its PR; look at the deck live; the Credit Recs PR.
 - **20:43Z: SAM TOLD** the package is ready (slide, PDF, PowerPoint) and that the deck waits on COBIx. #3358 line posted (comment 8102833321). HEADINGS: `commons_data_sharing` 49/49, WIP pushed, clean. NEXT: planted mistakes for `tests/cc_direct_headings.test.js`, `pr_heads.md` counts, squash, PR.
 - **20:42Z: HEADINGS: the dictionary fix is in** (`kb/cdc_data_dictionary.json`, pushed as WIP). LEFT: three planted mistakes, recount `cc1/pr_heads.md`, squash, PR. **CERRITOS wide run going:** background `bz533a377`, results `cc1/way_linkmap.txt` then `cc1/sweep_way`; do not edit `wt_p4m` until it says *done*.
