@@ -311,6 +311,8 @@
     function shut() { if (typeof d.close === "function" && d.open) d.close(); else done(); }
     var title = el("h3", { id: "commons-how-h", tabindex: "-1" }), sub = el("p", { class: "how-sub" }), body;
     var close = el("button", { type: "button", class: "how-close", text: "Close" }), turn = el("button", { type: "button", class: "how-close", id: "how-turn" });
+    var deck = opts.deck ? el("button", { type: "button", class: "how-close", id: "how-deck", "aria-haspopup": "dialog", text: "Slide deck" }) : null;
+    if (deck) deck.addEventListener("click", function () { done(true); opts.deck(); });
     function show(view) {
       at = VIEWS[view] ? view : "flow";
       title.textContent = VIEWS[at].title; sub.textContent = VIEWS[at].sub; turn.textContent = VIEWS[at].word;
@@ -320,7 +322,7 @@
     function to(view) { if (at !== view) { show(view); title.focus(); } if (opts.turned) opts.turned(at); }
     turn.addEventListener("click", function () { to(VIEWS[at].to); });
     body = el("div", { class: "how-body", role: "region", tabindex: "0", "aria-labelledby": "commons-how-h" }, [flow, db]);
-    var box = el("div", { class: "how-in" }, [el("div", { class: "how-grid", "aria-hidden": "true" }), el("div", { class: "how-top" }, [title, el("div", { class: "how-acts" }, [turn, close])]), sub, body]);
+    var box = el("div", { class: "how-in" }, [el("div", { class: "how-grid", "aria-hidden": "true" }), el("div", { class: "how-top" }, [title, el("div", { class: "how-acts" }, deck ? [turn, deck, close] : [turn, close])]), sub, body]);
     if (opts.light) box.style.backgroundImage = opts.light;
     d.appendChild(box);
     d.addEventListener("close", done);

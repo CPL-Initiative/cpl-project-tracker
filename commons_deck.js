@@ -1,0 +1,150 @@
+/* College Collections as slides (Sam, 2026-12-26: "add a slide deck button to a deck based on all this. start with vision and basics and move
+   progressively to technical"). Every slide draws from words and figures the page already holds: the Vision Statement and the cards' lines come in with
+   the call, the procedures and the schema from commons_how.js, the figures from the file counted at publish. Nothing is typed a second time, so the deck
+   says what the page says. Read on the press; one slide shows at a time, and printing lays out one slide a page. */
+(function () {
+  "use strict";
+  var MIX = function (n) { return "color-mix(in srgb,var(--on-seal-blue) " + n + "%,var(--seal-blue))"; }, SUN = "var(--cmn-sun-beam)";
+  function css() {
+    if (document.getElementById("commons-deck-css")) return;
+    var s = document.createElement("style"); s.id = "commons-deck-css";
+    s.textContent = [
+      /* --u is one hundredth of a slide's width, so a slide keeps its proportions on a laptop, a projector and paper; a phone reads the floor of each size */
+      ".deck{--u:min(1vw,1.6vh);box-sizing:border-box;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background-color:var(--seal-blue);color:var(--on-seal-blue);}",
+      ".deck-in{position:relative;display:flex;flex-direction:column;box-sizing:border-box;height:100%;}",
+      ".deck-grid{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(" + MIX(20) + " 1px,transparent 1.4px);background-size:24px 24px;-webkit-mask-image:linear-gradient(200deg,#000,transparent 58%);mask-image:linear-gradient(200deg,#000,transparent 58%);}",
+      ".deck-bar{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-end;gap:4px 24px;padding:18px clamp(20px,5vw,96px) 6px;font-size:14px;line-height:22px;}.deck-bar p{margin:0;color:" + MIX(86) + ";font-variant-numeric:tabular-nums;}.deck-acts{display:flex;flex-wrap:wrap;gap:4px 22px;}",
+      ".deck-word{padding:2px 0;min-height:26px;background:none;border:0;font:inherit;color:var(--on-seal-blue);text-decoration:underline;text-underline-offset:4px;cursor:pointer;}.deck-word[disabled]{color:" + MIX(70) + ";text-decoration:none;cursor:default;}",
+      ".deck-body{position:relative;flex:1;min-height:0;overflow:auto;display:flex;padding:6px clamp(20px,5vw,96px) 18px;}.deck-slide{width:100%;max-width:calc(var(--u)*88);margin:auto;}",
+      ".deck h3{margin:0 0 max(12px,calc(var(--u)*1.5));font-family:'Playfair Display',Georgia,serif;font-size:max(30px,calc(var(--u)*4.1));line-height:1.14;font-weight:700;color:var(--on-seal-blue);text-wrap:balance;}.deck h3:focus{outline:none;}",
+      ".deck-lead{margin:0 0 .7em;font-size:max(19px,calc(var(--u)*2.15));line-height:1.42;}.deck-more{margin:0 0 .7em;font-size:max(16px,calc(var(--u)*1.5));line-height:1.5;color:" + MIX(90) + ";}.deck-more .deck-word{color:" + SUN + ";}",
+      ".deck-set{display:grid;gap:calc(var(--u)*1.7) calc(var(--u)*2.4);margin:max(14px,calc(var(--u)*1.6)) 0 0;}.deck-set+.deck-more{margin-top:max(18px,calc(var(--u)*2));}.deck-2{grid-template-columns:repeat(2,minmax(0,1fr));}.deck-3{grid-template-columns:repeat(3,minmax(0,1fr));}.deck-4{grid-template-columns:repeat(4,minmax(0,1fr));}.deck-5{grid-template-columns:repeat(5,minmax(0,1fr));}",
+      ".deck-set>div{padding-top:calc(var(--u)*.8);border-top:1px solid " + MIX(34) + ";}.deck-set h4{margin:0;font-size:max(17px,calc(var(--u)*1.5));line-height:1.28;font-weight:600;color:var(--on-seal-blue);}.deck-set p{margin:.25em 0 0;font-size:max(15px,calc(var(--u)*1.22));line-height:1.42;color:" + MIX(90) + ";}",
+      ".deck-few h4{font-size:max(18px,calc(var(--u)*1.85));}.deck-few p{margin-top:.4em;font-size:max(16px,calc(var(--u)*1.5));}",
+      ".deck-n,.deck-set .deck-n{margin:.1em 0 0;font-size:max(20px,calc(var(--u)*1.95));line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums;color:" + SUN + ";}",
+      ".deck-set .deck-tools{margin-top:.6em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:max(13px,calc(var(--u)*1.02));line-height:1.55;color:" + SUN + ";overflow-wrap:anywhere;}",
+      ".deck-tables .deck-tools{margin:.15em 0 0;}",
+      ".deck-line{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 calc(var(--u)*1.5);margin:calc(var(--u)*2.6) 0 calc(var(--u)*2);padding:0;list-style:none;}.deck-line::before{content:\"\";position:absolute;left:0;right:0;top:7px;height:1px;background:linear-gradient(90deg," + SUN + "," + MIX(46) + " 12%," + MIX(46) + " 88%," + SUN + ");}",
+      ".deck-line li{position:relative;padding-top:30px;}.deck-line li::before{content:\"\";position:absolute;left:0;top:0;box-sizing:border-box;width:15px;height:15px;border:1.5px solid " + SUN + ";border-radius:50%;background:var(--seal-blue);}.deck-line b{display:block;font-size:max(18px,calc(var(--u)*1.85));line-height:1.25;font-weight:600;}.deck-line span{display:block;margin-top:.4em;font-size:max(15px,calc(var(--u)*1.25));line-height:1.42;color:" + MIX(90) + ";}.deck-line .deck-who{margin:.2em 0 0;color:" + SUN + ";}",
+      ".deck-figs h4{font-size:max(26px,calc(var(--u)*3.1));line-height:1.15;font-variant-numeric:tabular-nums;}.deck-foot{margin:calc(var(--u)*1.8) 0 0;font-size:max(14px,calc(var(--u)*1.1));line-height:1.5;color:" + MIX(86) + ";}",
+      ".deck-gone{position:relative;height:2px;margin:0 clamp(20px,5vw,96px) 18px;background:" + MIX(24) + ";}.deck-gone i{display:block;height:2px;background:" + SUN + ";transition:width .25s ease;}.deck button:focus-visible,.deck a:focus-visible,.deck-body:focus-visible{outline:2px solid " + SUN + ";outline-offset:3px;}",
+      "@media screen and (max-width:1000px){.deck-3,.deck-4,.deck-5{grid-template-columns:repeat(2,minmax(0,1fr));}.deck-set{gap:16px 28px;}.deck-slide{max-width:none;margin:0;}.deck-line{grid-template-columns:minmax(0,1fr);gap:16px;}.deck-line li{padding:0 0 0 30px;}.deck-line li::before{top:6px;}.deck-line::before{top:8px;bottom:8px;left:7px;right:auto;width:1px;height:auto;background:" + MIX(46) + ";}}",
+      "@media screen and (max-width:620px){.deck-2,.deck-3,.deck-4,.deck-5{grid-template-columns:minmax(0,1fr);}.deck-bar{justify-content:flex-start;padding-top:14px;padding-bottom:12px;}}",
+      "@media (prefers-reduced-motion:reduce){.deck-gone i{transition:none;}}",
+      "#commons-deck-print{display:none;}",
+      "@media print{@page{size:1280px 720px;margin:0;}html.deck-prints,html.deck-prints body{margin:0;padding:0;background:none;}html.deck-prints body>*:not(#commons-deck-print){display:none !important;}html.deck-prints #commons-deck-print{display:block;}",
+      "#commons-deck-print .deck-page{--u:11.52px;display:flex;width:1280px;height:720px;padding:34px 64px;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact;}#commons-deck-print .deck-page:last-child{break-after:auto;}",
+      "#commons-deck-print .deck-slide{max-width:calc(var(--u)*88);margin:auto;}}"
+    ].join("\n");
+    document.head.appendChild(s);
+  }
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { if (k === "text") n.textContent = attrs[k]; else if (attrs[k] != null) n.setAttribute(k, attrs[k]); });
+    (kids || []).forEach(function (k) { if (k) n.appendChild(k); });
+    return n;
+  }
+  function lead(t) { return t ? el("p", { class: "deck-lead", text: t }) : null; }
+  function more(t) { return t ? el("p", { class: "deck-more", text: t }) : null; }
+  function upper(t) { return t ? t.charAt(0).toUpperCase() + t.slice(1) : ""; }
+  /* pairs: [name, line]; wide: how many stand side by side on a computer */
+  function set(pairs, wide, cls) {
+    return el("div", { class: "deck-set deck-" + wide + (pairs.length < 5 ? " deck-few" : "") + (cls ? " " + cls : "") }, pairs.map(function (p) { return el("div", {}, [el("h4", { text: p[0] }), p[3] ? el("p", { class: "deck-n", text: p[3] }) : null, p[1] ? el("p", { text: p[1] }) : null, p[2] || null]); }));
+  }
+  /* The page's cards on two slides: what colleges teach, and what people bring to it. A card with no place here joins the second. */
+  var TAUGHT = ["programs", "subjects", "courses", "slos", "course_slos", "plos", "program_plos", "ppm"];
+  function cardsOf(o, taught) {
+    return o.cards().filter(function (c) { return (TAUGHT.indexOf(c.key) >= 0) === taught; }).map(function (c) { return [c.name, c.line, null, c.count]; });
+  }
+  function byId(list, id) { return list.filter(function (x) { return x.id === id; })[0] || { steps: [] }; }
+  function kidsOf(slide) { return typeof slide.kids === "function" ? slide.kids() : slide.kids; }   /* the two slides of cards read their counts when they are shown */
+  /* The slides in order, from the vision to the technical. A slide whose words or figures are not there is left out, never shown empty. */
+  function slides(o) {
+    var H = o.how, V = o.vision, out = [];
+    /* a word that leaves the slides for the drawing it names; paper has none */
+    function draw(view, text) {
+      if (!o.draw) return null;
+      var b = el("button", { type: "button", class: "deck-word", "data-draw": view, text: text }); b.addEventListener("click", function () { o.draw(view); });
+      return el("p", { class: "deck-more" }, [b]);
+    }
+    function add(title, kids, has) { if (has !== false) out.push({ title: title, kids: kids }); }
+    function steps(title, x, wide) { add(title, [set(x.steps, wide)], x.steps.length > 0); }
+    function stages(title, ids) {
+      add(title, [set(ids.map(function (id) { var s = byId(H.STAGES, id); return [s.name, s.line, el("div", {}, [el("p", { text: s.steps.map(function (y) { return y[0]; }).join(" \u00b7 ") }), el("p", { class: "deck-tools", text: (s.tools || []).join(", ") })])]; }), ids.length)]);
+    }
+    add("College Collections", [lead(o.subtitle), more(V.aim), el("p", { class: "deck-foot", text: "CPL Initiative, California Community Colleges Chancellor\u2019s Office" })]);
+    add("College Collections Vision 2030", [lead(V.lead), lead(V.access)]);
+    add("College and career within reach of millions", [el("p", { class: "deck-lead" }, [V.study ? el("a", { href: V.study, target: "_blank", rel: "noopener", text: V.people[0], style: "color:inherit" }) : document.createTextNode(V.people[0]), document.createTextNode(V.people[1])]), more(V.employers)]);
+    add("The people building it", [more(V.before), set(V.work.map(function (w) { return [upper(w[0]), upper(w[1]) + "."]; }), 4)]);
+    add("Programs, courses and learning outcomes", function () { return [set(cardsOf(o, true), 4)]; }, cardsOf(o, true).length > 0);
+    add("Credentials, credit and partners", function () { return [set(cardsOf(o, false), 4), more(V.after + ".")]; }, cardsOf(o, false).length > 0);
+    add("Seven steps from college record to shared answer", [el("ol", { class: "deck-line" }, H.STAGES.map(function (s) { return el("li", {}, [el("b", { text: s.name }), el("span", { class: "deck-who", text: s.who }), el("span", { text: s.line })]); })), draw("flow", "Interactive procedures")]);
+    stages("Collection procedures", ["sources", "connect", "collect", "store"]);
+    stages("Curation and publishing procedures", ["align", "curate", "publish"]);
+    H.SUPPORTS.forEach(function (x) { steps(x.name, x, 4); });
+    steps("Data governance", byId(H.BANDS, "governance"), 3);
+    steps("Change procedures", byId(H.BANDS, "change"), 3);
+    steps("Security and privacy checks", byId(H.BANDS, "checks"), 3);
+    add("Database schema", [set(H.GROUPS.map(function (g) { return [g.name, "", el("div", {}, g.tables.map(function (t) { return el("p", { class: "deck-tools", text: t.t }); }))]; }), 3, "deck-tables"), more("Postgres on Supabase, with common courses versioned in Git."), draw("database", "Interactive database schema")]);
+    steps("Supporting services", byId(H.BANDS, "services"), 3);
+    var F = o.numbers && o.numbers.counted_at ? (o.numbers.rows || []).filter(function (r) { return typeof r.n === "number" && r.says; }) : [];
+    add("Key figures", [set(F.map(function (r) { return [r.n.toLocaleString("en-US"), r.says]; }), 3, "deck-figs"), F.length ? el("p", { class: "deck-foot", text: "Counted at last publication, " + new Date(o.numbers.counted_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" }) }) : null], F.length > 0);
+    steps("Gaps to fill next", byId(H.BANDS, "gaps"), 3);
+    return out;
+  }
+  var live = null;   /* the deck that is open, if one is */
+  function open(o) {
+    css(); if (live) live.away(true);
+    var S = slides(Object.assign({}, o, { draw: o.draw && function (view) { done(true); o.draw(view); } })), at = 0, d = el("dialog", { class: "deck", id: "commons-deck", "aria-labelledby": "commons-deck-h" });
+    var count = el("p", { id: "commons-deck-n", role: "status" }), title = el("h3", { id: "commons-deck-h", tabindex: "-1" }), part = el("div"), gone = el("i");
+    function word(text, fn, id) { var b = el("button", { type: "button", class: "deck-word", id: id, text: text }); b.addEventListener("click", fn); return b; }
+    var prev = word("Previous", function () { go(at - 1); }, "commons-deck-prev"), next = word("Next", function () { go(at + 1); }, "commons-deck-next");
+    var body = el("div", { class: "deck-body", role: "region", tabindex: "0", "aria-labelledby": "commons-deck-h" }, [el("section", { class: "deck-slide" }, [title, part])]);
+    function show(n) {
+      at = Math.max(0, Math.min(S.length - 1, n));
+      title.textContent = S[at].title; part.textContent = ""; kidsOf(S[at]).forEach(function (k) { if (k) part.appendChild(k); });
+      count.textContent = "Slide " + (at + 1) + " of " + S.length; gone.style.width = Math.round(100 * (at + 1) / S.length) + "%";
+      prev.disabled = at === 0; next.disabled = at === S.length - 1; body.scrollTop = 0;
+    }
+    function go(n) { var was = at; show(n); if (at === was) return; title.focus(); if (o.moved) o.moved(at + 1); }
+    function done(left) {
+      if (!d.parentNode) return;
+      window.removeEventListener("hashchange", other); d.parentNode.removeChild(d); live = null; if (o.closed) o.closed(left === true);
+    }
+    function other() { if (!/^#commons(\/|$)/.test(location.hash)) done(true); }   /* another tab puts it away */
+    function shut() { if (typeof d.close === "function" && d.open) d.close(); else done(); }
+    d.addEventListener("keydown", function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      var to = { ArrowRight: at + 1, PageDown: at + 1, ArrowLeft: at - 1, PageUp: at - 1, Home: 0, End: S.length - 1 }[e.key];
+      if (to != null) { e.preventDefault(); go(to); }
+    });
+    d.appendChild(el("div", { class: "deck-in" }, [el("div", { class: "deck-grid", "aria-hidden": "true" }),
+      el("div", { class: "deck-bar" }, [count, el("div", { class: "deck-acts" }, [prev, next, word("Print or save as PDF", function () { print(o); }, "commons-deck-print-go"), word("Close", shut, "commons-deck-close")])]),
+      body, el("div", { class: "deck-gone", "aria-hidden": "true" }, [gone])]));
+    if (o.light) d.firstChild.style.backgroundImage = o.light;
+    d.addEventListener("close", done);
+    (o.host || document.body).appendChild(d);
+    show((o.at || 1) - 1);
+    if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
+    title.focus(); window.addEventListener("hashchange", other);
+    live = { go: function (n) { show(n - 1); title.focus(); }, away: done };
+    return d;
+  }
+  /* One slide a page, drawn afresh beside the page and taken away once the print window closes. */
+  function print(o) {
+    var root = document.documentElement, old = document.getElementById("commons-deck-print"), p = el("div", { id: "commons-deck-print", "aria-hidden": "true" });
+    if (old) old.parentNode.removeChild(old);
+    /* the light and the yellow are the Commons' own colors, named on its tab: the pages stand beside the tab, so they take them along */
+    var own = getComputedStyle(o.host || document.body);
+    ((o.light || "") + document.getElementById("commons-deck-css").textContent).replace(/--cmn-[a-z-]+/g, function (name) { p.style.setProperty(name, own.getPropertyValue(name)); });
+    slides(Object.assign({}, o, { draw: null })).forEach(function (s) {
+      var page = el("div", { class: "deck deck-page" }, [el("div", { class: "deck-slide" }, [el("h3", { text: s.title })].concat(kidsOf(s)))]);
+      if (o.light) page.style.backgroundImage = o.light;
+      p.appendChild(page);
+    });
+    document.body.appendChild(p); root.classList.add("deck-prints");
+    function after() { window.removeEventListener("afterprint", after); root.classList.remove("deck-prints"); if (p.parentNode) p.parentNode.removeChild(p); }
+    window.addEventListener("afterprint", after); window.print();
+  }
+  window.CPL_COMMONS_DECK = { open: open, slides: slides, print: print, go: function (n) { if (live) live.go(n); }, away: function () { if (live) live.away(true); } };
+})();

@@ -1059,6 +1059,14 @@ async function seedCommonsHow(page, theme, database) {
   await page.waitForTimeout(900);
 }
 
+// The slides of College Collections (Sam, 2026-12-26), each at its address: one of every kind of slide is measured.
+async function seedCommonsSlides(page, theme, n) {
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await page.evaluate((v) => { const to = "commons/lists/slides" + v; if (location.hash.replace(/^#/, "") !== to) location.hash = to; }, n > 1 ? "/" + n : "");
+  await page.waitForSelector("#commons-deck[open] h3", { timeout: 60000 });
+  await page.waitForTimeout(900);
+}
+
 // The Collect bar open at its Outlines tab (Sam, 2026-12-02, 3:30 PM PT), reached by its address as a reload lands.
 async function seedCommonsBar(page, theme) {
   await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "commons/bar/outlines") location.hash = "commons/bar/outlines"; });
@@ -4338,6 +4346,54 @@ module.exports = {
     routes: [{ hash: "commons/lists/procedures/database", name: "commons-how-database-dark" }],
     widths: [390, 1280],
     seed: (page) => seedCommonsHow(page, "dark", true),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-slides-cover": {
+    file: "index.html",
+    title: "College Collections: the first slide",
+    routes: [{ hash: "commons/lists/slides", name: "commons-slides-cover" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsSlides(page, "light", 1),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-slides-cards": {
+    file: "index.html",
+    title: "College Collections: the slide of what is collected",
+    routes: [{ hash: "commons/lists/slides/5", name: "commons-slides-cards" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsSlides(page, "light", 5),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-slides-steps": {
+    file: "index.html",
+    title: "College Collections: the slide of seven steps",
+    routes: [{ hash: "commons/lists/slides/7", name: "commons-slides-steps" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsSlides(page, "light", 7),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-slides-steps-dark": {
+    file: "index.html",
+    title: "College Collections: the slide of seven steps, dark",
+    routes: [{ hash: "commons/lists/slides/7", name: "commons-slides-steps-dark" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsSlides(page, "dark", 7),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-slides-schema": {
+    file: "index.html",
+    title: "College Collections: the slide of the database",
+    routes: [{ hash: "commons/lists/slides/16", name: "commons-slides-schema" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsSlides(page, "light", 16),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-slides-figures": {
+    file: "index.html",
+    title: "College Collections: the slide of figures",
+    routes: [{ hash: "commons/lists/slides/18", name: "commons-slides-figures" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsSlides(page, "light", 18),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-why": {

@@ -2660,6 +2660,7 @@
   function address() {
     var tab = state.tab || "subjects";
     if (state.how) return "commons/lists/procedures" + (state.how === "database" ? "/database" : "");
+    if (state.deck) return "commons/lists/slides" + (state.deck > 1 ? "/" + state.deck : "");
     var tail = jobTail(), A = state.desk === "assist" && state.ai;
     if (tail) return "commons/lists/" + tab + tail;
     if (QUEUES[tab] && state.queueFilter && state.queueFilter !== "all") tail = "/" + state.queueFilter.split("/").map(encodeURIComponent).join("/");
@@ -3130,6 +3131,7 @@
      with the vision 2030 and follow with the work underway"). It opens on 2030 in his words, then grants why people doubted and names whose
      work it rests on, and ends with what is on file today, counted from the cards. The one figure typed here is Beacon Economics' own
      ("nearly 6.5 million", Expected Economic Benefits of Credit for Prior Learning in California, June 2024), linked to the study. */
+  var SUBTITLE = "Curated statewide instructional data supporting CPL and credit mobility everywhere.";   /* Sam's words, 2026-12-26 */
   var VISION = {
     aheadTitle: "Looking ahead to 2030",
     lead: "Clear and connected pathways at every college, embedded with links to all opportunities inside and outside the system.",
@@ -3176,20 +3178,43 @@
   }
   /* Procedures, the two linked drawings (Sam, 2026-12-26: "a visual schematic ... showing the tech stack and procedures"; "add a button to it on the CC header").
      commons_how.js draws it and is read on the press. #commons/lists/procedures is its own address, so the link can be sent to a reader. */
+  function onPress(file, name, done) {
+    if (window[name]) { done(); return; }
+    if (window.CPL_TABS && CPL_TABS.loadScript) { CPL_TABS.loadScript(file, name, done); return; }
+    var sc = document.createElement("script"); sc.src = file; sc.onload = done; sc.onerror = done; document.head.appendChild(sc);
+  }
   function openHow(view) {
     function show() {
       if (!state.how) return;
       if (!window.CPL_COMMONS_HOW) { state.how = false; noteAddress(); return; }
-      CPL_COMMONS_HOW.open({ host: state.host.closest("#tab-commons"), light: lightOver(LIGHT.how, 1), view: state.how, turned: function (v) { state.how = v; noteAddress(); }, closed: function (left) {
+      CPL_COMMONS_HOW.open({ host: state.host.closest("#tab-commons"), light: lightOver(LIGHT.how, 1), view: state.how, turned: function (v) { state.how = v; noteAddress(); }, deck: function () { openDeck(); }, closed: function (left) {
         state.how = false; if (left) return;   /* the reader went somewhere else: that address stands */
         noteAddress();
         var b = document.getElementById("ccol-how-open"); if (b) b.focus();
       } });
     }
     state.how = view === "database" ? view : "flow"; noteAddress();
-    if (window.CPL_COMMONS_HOW) { show(); return; }
-    if (window.CPL_TABS && CPL_TABS.loadScript) { CPL_TABS.loadScript("commons_how.js", "CPL_COMMONS_HOW", show); return; }
-    var sc = document.createElement("script"); sc.src = "commons_how.js"; sc.onload = show; sc.onerror = show; document.head.appendChild(sc);
+    onPress("commons_how.js", "CPL_COMMONS_HOW", show);
+  }
+  /* The same story as slides (Sam, 2026-12-26: "add a slide deck button to a deck based on all this. start with vision and basics and move progressively to
+     technical"). commons_deck.js draws them from the words above, from the drawings' own and from the figures counted at publish; each slide has its address,
+     #commons/lists/slides/<n>. */
+  function openDeck(n) {
+    function show(numbers) {
+      if (!state.deck) return;
+      if (!window.CPL_COMMONS_DECK || !window.CPL_COMMONS_HOW) { state.deck = 0; noteAddress(); return; }
+      CPL_COMMONS_DECK.open({ host: state.host.closest("#tab-commons"), light: lightOver(LIGHT.how, 1), at: state.deck, how: CPL_COMMONS_HOW, vision: VISION, numbers: numbers, subtitle: SUBTITLE,
+        cards: function () { return shownLists().filter(function (k) { return META[k].mission; }).map(function (k) { var n = session() ? tabCount(k) : ""; return { key: k, name: META[k].label, line: META[k].mission + ".", count: /^[1-9]/.test(n) ? n : "" }; }); },
+        draw: function (view) { openHow(view); }, moved: function (at) { state.deck = at; noteAddress(); }, closed: function (left) {
+          state.deck = 0; if (left) return;
+          noteAddress();
+          var b = document.getElementById("ccol-deck-open"); if (b) b.focus();
+        } });
+    }
+    state.deck = Math.max(1, Math.floor(Number(n)) || 1); noteAddress();
+    onPress("commons_how.js", "CPL_COMMONS_HOW", function () { onPress("commons_deck.js", "CPL_COMMONS_DECK", function () {
+      Promise.resolve().then(function () { return fetch("kb/status/how_numbers.json"); }).then(function (r) { return r && r.ok ? r.json() : null; }).catch(function () { return null; }).then(show);   /* no file, no figures slide */
+    }); });
   }
 
   /* A chip is a link that looks like a tag: a press opens the list at that filter and never chooses the row under it. A path the table has no
@@ -3378,8 +3403,9 @@
     var ai = el("button", { type: "button", class: "ccol-assist", id: "ccol-ai-open", "aria-expanded": state.desk === "assist" ? "true" : "false", text: "AI Assist" });
     ai.addEventListener("click", function () { openAssist(cardOf(state.tab)); });   /* it starts on the open card; "Look at" widens it */
     return el("div", { class: "ccol-head" }, [el("div", {}, [el("h2", { id: "ccol-h", text: "College Collections" }),
-      el("p", { class: "ccol-intro" }, ["Curated statewide instructional data supporting CPL and credit mobility everywhere. ", wordBtn("Vision Statement", openVision, { id: "ccol-vision-open", "aria-haspopup": "dialog" })]), R.line]), el("span", { class: "ccol-head-acts" }, [
+      el("p", { class: "ccol-intro" }, [SUBTITLE + " ", wordBtn("Vision Statement", openVision, { id: "ccol-vision-open", "aria-haspopup": "dialog" })]), R.line]), el("span", { class: "ccol-head-acts" }, [
       wordBtn("Procedures", function () { openHow(); }, { id: "ccol-how-open", "aria-haspopup": "dialog" }),
+      wordBtn("Slide deck", function () { openDeck(); }, { id: "ccol-deck-open", "aria-haspopup": "dialog" }),
       wordBtn("Show numbers", function () {
         L.open = [].every.call(state.host.querySelectorAll(".ccol-lc"), function (li) { return li.hasAttribute("data-open"); }) ? [] : TABS.slice();
         keepLayout(); settleRows();
@@ -5172,11 +5198,14 @@
     return aside;
   }
 
-  /* Three addresses name no list. #commons/lists/procedures opens the schematic over the first list. #commons/lists/job/<id> opens a job on the list that carries it; an older #commons/jobs/<n> is the nth
+  /* Four addresses name no list. #commons/lists/procedures opens the schematic over the first list, and #commons/lists/slides/<n> the slides. #commons/lists/job/<id> opens a job on the list that carries it; an older #commons/jobs/<n> is the nth
      job that needs a person, read once the Priority List is in. #commons/lists/assist opens AI Assist on every list, and so does a job
      nobody knows. */
   function boot(root, tab, opts) {
-    var p = String(tab || "").split("/"), at = location.hash, how = document.getElementById("commons-how");
+    var p = String(tab || "").split("/"), at = location.hash, how = document.getElementById("commons-how"), deck = document.getElementById("commons-deck");
+    if (p[0] === "slides" && deck) { CPL_COMMONS_DECK.go(Number(p[1]) || 1); return null; }
+    if (deck) CPL_COMMONS_DECK.away();
+    if (p[0] === "slides") { if (how) CPL_COMMONS_HOW.away(); return Promise.resolve(bootList(root, shownLists()[0], opts)).then(function (v) { openDeck(p[1]); return v; }); }
     if (p[0] === "procedures" && how) { CPL_COMMONS_HOW.turn(p[1]); return null; }   /* one drawing is open: its address turns to the other */
     if (p[0] === "procedures") return Promise.resolve(bootList(root, shownLists()[0], opts)).then(function (v) { openHow(p[1]); return v; });
     if (how) CPL_COMMONS_HOW.away();   /* Back, or another address, puts it away */
