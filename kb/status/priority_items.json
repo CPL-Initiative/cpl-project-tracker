@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-26T14:27:01Z",
- "head": "a2f176f9cbae2c3692b2e4f6d636086dcb26bda0",
+ "generated_at": "2026-12-26T14:40:01Z",
+ "head": "5f613d44e834d8391a05ddc8909de54fa0d30e8e",
  "items": [
   {
    "id": "confirm",
@@ -4424,7 +4424,7 @@
  "phase1": {
   "census_at": "2026-12-25T22:17:00.000Z",
   "collect_day": "2026-12-26",
-  "curate_day": "2026-12-25",
+  "curate_day": "2026-12-26",
   "lines": [
    {
     "key": "programs",
@@ -4469,15 +4469,15 @@
     "n": 16797,
     "of": 24992,
     "left": 8195,
-    "done14": 8913,
-    "p7": 15,
+    "done14": 8844,
+    "p7": 12,
     "need": 630,
-    "eta": "2027-01-07"
+    "eta": "2027-01-08"
    }
   ],
   "notes": {
    "collect": "Set by program records: about 1,110 offered programs left at about 48 a day, the last 14 days' rate (671 collected, 5 added).",
-   "curate": "Date from the last 14 days: 8,913 curated, 265 added, 8,195 left at 637 items a day."
+   "curate": "Date from the last 14 days: 8,844 curated, 265 added, 8,195 left at 632 items a day."
   },
   "daily": {
    "collect": [
@@ -4605,10 +4605,6 @@
    ],
    "curate": [
     {
-     "day": "2026-11-26",
-     "n": 0
-    },
-    {
      "day": "2026-11-27",
      "n": 0
     },
@@ -4722,6 +4718,10 @@
     },
     {
      "day": "2026-12-25",
+     "n": 0
+    },
+    {
+     "day": "2026-12-26",
      "n": 0
     }
    ]
