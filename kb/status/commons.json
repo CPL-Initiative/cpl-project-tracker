@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-26T13:42:17Z",
+ "written_at": "2026-12-26T14:27:00Z",
  "rows": [
   {
    "key": "requirements",
@@ -2954,21 +2954,22 @@
  },
  "credential_list": {
   "of": 3192,
-  "credit": 1623,
+  "credit": 2873,
   "with_issuer": 3062,
-  "rec_only": 0,
-  "potential": 1569,
+  "rec_only": 207,
+  "potential": 112,
   "with_ctid": 0,
   "with_cip": 0,
   "with_soc": 0,
-  "one": 1276,
-  "two5": 252,
-  "six10": 55,
-  "eleven": 40,
-  "max": 32,
+  "one": 2289,
+  "two5": 412,
+  "six10": 57,
+  "eleven": 115,
+  "max": 89,
   "lines": 4271,
   "at": "2026-12-26T06:34:50+00:00",
-  "source": "credential_reference_data.js"
+  "source": "credential_reference_data.js",
+  "colleges_from": "kb/exhibits_adoption.json"
  },
  "membership": {
   "cards": 19607,
