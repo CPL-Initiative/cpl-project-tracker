@@ -10,7 +10,7 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (11:13Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (11:16Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **The fifty-first compact's line is on #3358 (11:04Z); the fifty-second owes one (pattern: `cc1/line51.md`).** After a compact, re-ground with `cut -c1-200`. Scratch files are in `/tmp/claude-0/s/846507693353/scratchpad/cc1/`; the finished work's detail is in each pull request.
 
@@ -31,6 +31,16 @@ You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a
 **#5522, #5523 and #5524 are read back live (10:31Z, `cc1/live_15.js`): the editor opens *WELD M1005*, its details list 3 local courses, the filter shows 96. No page error.**
 
 **[#5525](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5525), 15b, MERGED about 11:01Z** (unsubscribe; read it back live: the old card's link, `#coci-lookup/courses/common`, `cc1/live_15.js`). COBIx's two edges are **fixed on the 15c branch** (11:08Z): `ccKeep` reads the course's `discipline` row live, stops when one stands (*X was saved as the common subject of Y after this page opened. That save stands.*), stops when it cannot read, and its save only adds; `courseNamed` needs a filled common subject. Tests: `coci_list_doubt` 66, `cc_course_editor` 29, floors set; breaks in `cc1/breaks_k.py`.
+
+**#5525 is read back live (11:15Z, `cc1/live_15b.js`):** `#coci-lookup/courses/common` lands on the Courses list, the doubt job on its round, and the old page opens on its local courses; no page error.
+
+**Item 12, the last retirement item (exhibit filters and the CER tab): being planned (11:16Z).**
+- **A read-only map of both old pages is on its way** (an Explore reader, started 11:14Z; its report arrives as a task notice: views, writes, filters, gaps, links, tests).
+- **Who still saves there, read live 11:15Z (people only):** on the CER tab nobody since Nov 23 and none in 30 days. In 90 days: `unified_title_override` 37, `unified_title_merge_confirm` 32, `issuing_agency_override` 31 (805 ever), `cert_rename_kept` 17, `issuing_agency_additional_override` 2 (108 ever), `training_agency_override` 1 (15 ever), `training_sites_override` 1, `list_flag` 1, `cer_procedure_request` 1. `reviewed_marker` 115 ever, last Jul 10. The exhibit titles' own round is busy: `unified_title_assignment` 123 in 30 days, last Dec 25.
+- **The lean plan, as item 15 did it:** a credential editor as a round of its own in the Credentials list (`#commons/lists/credentials/job/credential/<title>`): found by its name; keep, correct its name (or join it to one that exists), its issuing agency, a second agency, its training agency. Then the exhibit filters people use move to the Exhibits list, the old address `#exhibits/list/<filter>` lands, `exhibit_progress.js` and the CER list go, and Procedures, Requests and CPL-AI stay as lean tools. Plan first on #3358, then build in parts.
+- The table row `coci-lookup/list` in `commons_addresses.js` still waits on *item 15*; the local lookup stays by the plan's end state, so that row goes in item 12's first pull request.
+
+**The small leftover pull request (item 14): started** in `cc1/wt_p4m`, branch `claude/cc-two-leftover-files` off `main` (`519f9314`), nothing changed yet. `kb/status/statewide_code_courses/` keeps its place in the repository (the daily build reads it) and loses only its published copy (`.github/pages_allowlist.txt` 641; read the `daily-dashboard.yml` mention first). `kb/status/subject_title_guesses.json` goes: allowlist 645, `tests/check_generated_covers_status_test.py` 39, the file itself with `git rm`, and the lane's and plan's lines. No page, builder or workflow names it. Label `cobix-review`, open after #5526 merges if both touch the lane.
 
 **Two counts of a course's local courses disagree: measured and closed for the pages (task #38).** `members` in `unified_courses_data.js` dates from before merges were folded in; the list in `unified_courses_members.js` is right (*ANTH M1101*: 10 against 62; 7,339 of 16,474 differ). On the pages the course editor printed it (fixed in #5525) and so does Gather, in its *Local courses* column and its total (fixed in 15c: `gatherCommons` in `coci_lookup.js` counts the list). SkyView's builders still read it: `kb/_build_ccr_universe.py` 261, 360, 364 (dot sizes and order), `kb/_build_ccr_atlas_extract.py` 105 (a subject's total), and `kb/_build_orphan_parent_worklist.py` 117. The builder that writes it is a protected file, so the one-line fix (count the list) is COBIx's; the finding is on #3358 (10:41Z).
 
