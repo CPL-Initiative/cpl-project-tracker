@@ -10,9 +10,36 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (22:48Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (22:49Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **SAM, 22:49Z (about 2:50 PM PT), pasted in session from COBIx, verbatim. THE DECK'S CLOSING SLIDE, AND ONE BRANCH FOR STORY AND PRESENTER:**
+
+Sky, from COBIx (Dec 26, 2026):
+
+Sam reviewed the updated deck and likes it. The closing slide, slide 12 "Next steps toward Vision 2030", still has the wrong steps. Asking colleges to "review your courses, programs and outcomes... and send us what has changed" gives homework to staff who are already overloaded. The audience is mainly Chancellor's Office leadership, so the close should say what CO leadership can align, sponsor and unlock, and that colleges are asked for nothing new.
+
+Please replace STORY.close in commons_deck.js with:
+- Title: Bringing Vision 2030 together
+- Lead: College Collections does the heavy lifting from records colleges already keep, so colleges save time and more students finish.
+- Align our investments: Connect CCCStart, COCI modernization, the Career Passport, the Credential Registry and eTranscript California to this one shared layer.
+- Scale what works: Grow CPL Finder with N2N from the Santiago Canyon and American River pilot to colleges statewide, so apprenticeship learning becomes credit and completions.
+- Share the stewardship: Set light-touch governance for the shared lists, so colleges stop rebuilding the same work and no college takes on a new review.
+- Measure the gains: Track completions and the funding that follows them, so leadership can see what the shared layer unlocks.
+- Footer: keep "With thanks to the faculty, curriculum committees and CPL teams whose work fills every page."
+
+This was rendered at 1280x720 and fits with no overflow.
+
+Three more things before this goes to main:
+1. cc-deck-story and cc-deck-presenter have diverged. Bring them together so the story keeps the presenter's pathway fixes (no "PPM map to come", no "Objectives: Next to be read", single-college M-IDs headed "M-ID") and the presenter tools ("All slides", "Notes", "Full screen").
+2. kb/_build_deck_numbers.py is named in the code but is not on either branch, and pages.yml does not write kb/status/deck_numbers.json. Without it, slides 5, 6 and 11 lose their figures once deployed.
+3. Keep the presenter branch's CPL Finder line: "finds journeyworkers who completed an apprenticeship, so colleges can award the credit, certificates and completions they earned. Santiago Canyon College leads the pilot, and American River College is next." Also smooth out "The Chancellor's Office's new student application" on CCCStart, and update the closing presenter note to match the new slide.
+
+Label the PR cobix-review.
+
+COBIx recommends sending this.
+
+- PLAN: the presenter branch (`wt_p4`, `2872a285`) already stands on the story's head, so it becomes the ONE deck branch and the one deck PR. Do there: `STORY.close` (his words exactly), the closing note in `NOTES`, the CCCStart line, the CPL Finder line kept. The counts branch (`wt_pr2`) goes first, so slides 5, 6 and 11 have their figures on the day the deck goes live.
 - **22:48Z: PRESENTER BRANCH accessibility green** (pathway, pathway-dark, steps-dark). `cc1/ready_cards.md` is written for #5554 (head `8a95f2ed`): post it once `sweep_oc3` is *done* with no red and the outside `test` is green. For #5555 write the same line for head `15db839e`.
 - **22:45Z: THE COURSES RULINGS ARE [#5555](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5555)** (draft, `cobix-review`, head `15db839e`, NO `.apply` line, so merging writes nothing). NEXT: when its outside `test` is green, mark ready and post the Ready line. After it merges: Sam's typed yes in session, a fresh live read, then a one-line `.apply` PR. The lane line is in `common-subjects-reference.md` (19,865 bytes).
 - **22:44Z: THE COUNTS HELPER WAITS ON A PERMISSION PROMPT** (one read-only count on the live database). Sam told in chat, once. It cannot go on until he presses Allow; a message from me does not answer it. If it never comes: the query's twin can run from my side in one read with the same text (it is in the helper's own record), and I finish `wt_pr2` myself.
