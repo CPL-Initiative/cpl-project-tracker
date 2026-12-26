@@ -2339,6 +2339,117 @@
    "who": "Sam",
    "words": "Yes on 120-125",
    "source": "Sam in session, 2026-12-25 (S879), items 120 to 124, approved as proposed"
+  },
+  {
+   "mid": "COUN M9001",
+   "title": "Addiction and Substance Abuse 1",
+   "ruling": "move",
+   "to": "Health and Safety: Noncredit",
+   "secondary": [
+    "Counseling",
+    "Addiction Paraprofessional Training"
+   ],
+   "date": "2026-12-25",
+   "at": "2026-12-25T16:39:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam in session, 2026-12-25 (S879), items 125 to 130, approved as proposed"
+  },
+  {
+   "mid": "COUN M9002",
+   "title": "Addiction and Substance Abuse 2",
+   "ruling": "split",
+   "to": [
+    "Health and Safety: Noncredit",
+    "Older Adults: Noncredit"
+   ],
+   "parts": [
+    {
+     "subject": "Health and Safety: Noncredit",
+     "keeps_number": true,
+     "courses": [
+      "Canyons NC.LSKL 91",
+      "Compton LSKL 9"
+     ],
+     "secondary": [
+      "Counseling"
+     ]
+    },
+    {
+     "subject": "Older Adults: Noncredit",
+     "keeps_number": false,
+     "courses": [
+      "Saddleback EHSR 500"
+     ],
+     "secondary": [
+      "Counseling"
+     ]
+    }
+   ],
+   "date": "2026-12-25",
+   "at": "2026-12-25T16:39:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam in session, 2026-12-25 (S879), items 125 to 130, approved as proposed"
+  },
+  {
+   "mid": "ETHS M1238",
+   "title": "Introduction to Sustainability",
+   "ruling": "move",
+   "to": "Ecology",
+   "secondary": [
+    "Environmental Technologies",
+    "Geography"
+   ],
+   "date": "2026-12-25",
+   "at": "2026-12-25T16:39:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam in session, 2026-12-25 (S879), items 125 to 130, approved as proposed"
+  },
+  {
+   "mid": "PUBS M1034",
+   "title": "Interpreting for Pediatric Genetic Disorders",
+   "ruling": "move",
+   "to": "Court Interpreting",
+   "secondary": [
+    "Health Care Ancillaries"
+   ],
+   "note": "Laney LCI 212A (prenatal) and LCI 212B (pediatric) are two courses.",
+   "date": "2026-12-25",
+   "at": "2026-12-25T16:39:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam in session, 2026-12-25 (S879), items 125 to 130, approved as proposed"
+  },
+  {
+   "mid": "BUSI M1276",
+   "title": "Medical Interpretation and Translation-Spanish English",
+   "ruling": "move",
+   "to": "Court Interpreting",
+   "secondary": [
+    "Foreign Languages",
+    "Health Care Ancillaries"
+   ],
+   "date": "2026-12-25",
+   "at": "2026-12-25T16:39:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam in session, 2026-12-25 (S879), items 125 to 130, approved as proposed"
+  },
+  {
+   "mid": "BUSI M9036",
+   "title": "Antique Furniture 1",
+   "ruling": "move",
+   "to": "Furniture Making",
+   "secondary": [
+    "Business"
+   ],
+   "date": "2026-12-25",
+   "at": "2026-12-25T16:39:00-08:00",
+   "who": "Sam",
+   "words": "Y all",
+   "source": "Sam in session, 2026-12-25 (S879), items 125 to 130, approved as proposed"
   }
  ]
 }
