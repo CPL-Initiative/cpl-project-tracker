@@ -4228,6 +4228,15 @@ module.exports = {
     seed: (page) => seedCommonsOfferings(page, "light", "commons/lists/local_codes/under/ARTS"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
+  // One code by its own address, its courses drawn and the button for the rest (325 of them), in the dark theme.
+  "commons-lists-one-code": {
+    file: "index.html",
+    title: "CPL Commons: one local subject code and its courses",
+    routes: [{ hash: "commons/lists/local_codes/at/mt_san_antonio/VOC", name: "lists-one-code" }],
+    widths: [390, 1440],
+    seed: async (page) => { await seedCommonsOfferings(page, "dark", "commons/lists/local_codes/at/mt_san_antonio/VOC"); await page.waitForSelector("#ccol-code-all"); },
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
   // The subject titles noncredit programs print, and a common subject's details with what the handbook says of it.
   "commons-lists-noncredit-titles": {
     file: "index.html",
