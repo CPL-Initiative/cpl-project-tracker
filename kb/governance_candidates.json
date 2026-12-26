@@ -3,9 +3,9 @@
   "_generated_by": "kb/_build_governance_candidates.py",
   "_counts": {
     "candidates": 23,
-    "already_mapped": 50,
+    "already_mapped": 49,
     "dismissed": 19,
-    "scanned": 92
+    "scanned": 91
   },
   "candidates": [
     {
