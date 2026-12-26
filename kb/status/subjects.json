@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 877,
-  "moniker": "Sky 877",
+  "session": 879,
+  "moniker": "Sky 879",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_878_handoff.md",
+  "handoff": "docs/session_880_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,11 +62,11 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-25T03:55:38Z",
+  "written_at": "2026-12-26T04:40:21Z",
   "project": "subjects",
   "next_step": {
-    "title": "The last misfiled courses",
-    "text": "Five wait for a ruling, each with a proposed subject, and eleven more follow (as of 2026-12-25). All of them wait for the next renumbering."
+    "title": "The renumbering of the misfiled courses",
+    "text": "All 130 misfiled courses are ruled. The next renumbering moves them to their subjects, once it is approved."
   },
   "changes": [
     {
@@ -180,6 +180,18 @@
     {
       "at": "2026-12-04T01:45:00Z",
       "text": "The three held subject codes are live (4150, run 47244845103): Glendale AD ST to COUN, and LATTC DEISLTK and DIESEL to DIES, three saves under one cohort that a single delete undoes."
+    },
+    {
+      "at": "2026-12-25T22:43:04Z",
+      "text": "A round opens for the 414 local subject codes that have no common subject yet, one code at a time with a proposed subject (PR 5494)."
+    },
+    {
+      "at": "2026-12-26T00:51:32Z",
+      "text": "The last 11 of the 130 misfiled courses are ruled (PR 5497)."
+    },
+    {
+      "at": "2026-12-26T04:31:24Z",
+      "text": "The Commons and the lists are one view, College Collections, and the old front page is gone (PR 5507)."
     }
   ]
 }

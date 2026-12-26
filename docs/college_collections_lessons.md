@@ -1,7 +1,7 @@
 ---
 title: "College Collections (CC): lessons"
 date: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 tags: [lessons, commons, college-collections]
 artifacts:
   - commons_canonical_lists.js
@@ -59,3 +59,8 @@ One view for the Commons, built in small steps from Sam's approved mock (2026-12
 - **Model code that waits on a drawing cannot be built without one.** The Priority List build had to draw a page to read its numbers. `load()` now finishes the model alone, and tests use it too.
 - **A test that searches for what must not be there passes when nothing is there.** Many of the old page's checks still passed on an empty page. Each was pointed at what draws the thing now, or dropped.
 - **Name each view in a comparison, and check that it opened.** The first picture comparison asked for a tab by a name the bar does not have, got the first tab, and said nothing.
+- **Page code has readers outside the page tests.** The removal passed every JavaScript test it touched and failed the first CI round on `tests/commons_data_main_built_test.py`, a Python test that reads the page's source. Before a push that
+  removes page code, run every `tests/*_test.py` that names a touched file.
+- **A check that opens a queue must bring its own rows.** The accessibility check on the misfile round went red on `main` the day Sam ruled the last of the 130 courses, because the round had nothing left to draw. It now opens over a stand-in rulings file.
+- **A file kept for one small job travels with every visit.** After the removal, `#commons` still loaded 231 KB of `commons_front.js` only to place a way back that another file already places (#5508). When code leaves a file, ask who still loads the file.
+- **Shorten the lane when its work lands.** The step-by-step log helped while the round ran. Once it was live, one paragraph of what stands, with the log in the archive, took `lanes/commons.md` from 34 KB to under 18 KB.
