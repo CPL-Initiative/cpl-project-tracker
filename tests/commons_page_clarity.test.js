@@ -143,8 +143,9 @@ const words = (it) => [it.name, it.metric, it.sub, it.counted, it.first, it.rule
   P = x.phase(); x.done();
   check("(3) ⭐ on the same thin week a met target is dated its headline day and says so", line(P, "programs").left === 0 && line(P, "programs").eta === lastDay && P.notes.collect === "Every offered program is collected, complete or with a gap noted.", JSON.stringify([line(P, "programs"), P.notes.collect]));
   // bulk curation counts: a set-aside that shrinks the universe dates a reference no person touched
+  // (the credit recommendations carry it: no day of theirs is a counting-change day, which the pace leaves out, so today's date never matters)
   const days = [], bulk = { pairs: {} }; for (let i = 7; i >= 0; i--) days.push(new Date((L - i) * 86400000).toISOString().slice(0, 10));
-  days.forEach((d, i) => { bulk.pairs[d] = { exhibit: [100, 200 - i * 5, 50], course: [10, 20, 0], cr: [5, 5, 0], subjects: [3, 3, 3] }; });
+  days.forEach((d, i) => { bulk.pairs[d] = { cr: [100, 200 - i * 5, 50], course: [10, 20, 0], exhibit: [5, 5, 0], subjects: [3, 3, 3] }; });
   bulk.pairs[days[days.length - 1]].course = [20, 20, 0];
   x = await model({ "kb/status/commons_history.json": bulk });
   P = x.phase(); const refs = clone(x.M.curation.refs); x.done();

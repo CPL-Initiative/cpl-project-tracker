@@ -163,7 +163,8 @@
      reference's universe shrank because what it counts changed, not because anything was curated. Collect's rule
      days already work this way: the day is drawn, asterisked, and stays out of the pace, the trend and the date. The
      amount is read from the pairs; only the day and the reference are named here. */
-  var CUR_RULE_DAYS = { "2026-11-19": { course: "the course-card universe shrank when what it counts changed; the day’s course-card settles are left out of the pace with it" } };
+  var CUR_RULE_DAYS = { "2026-11-19": { course: "the course-card universe shrank when what it counts changed; the day’s course-card settles are left out of the pace with it" },
+    "2026-12-26": { exhibit: "a save on a credential began to count as curating each exhibit title under it; the day’s exhibit titles are left out of the pace with it" } };
   function curRule(n, key) { var r = CUR_RULE_DAYS[dstr(n)]; return r && r[key] ? r[key] : ""; }
   function curation(HIST) {
     var P = HIST && HIST.pairs;

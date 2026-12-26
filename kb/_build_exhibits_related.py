@@ -228,7 +228,8 @@ def build(root="."):
 
     # The issuer a person saved wins here, no formal agency included. The batches above keep the classifier's, which their naming
     # rules read.
-    saved = saved_issuers(root)
+    reference = reference_rows(root)
+    saved, worked = saved_issuers(reference), worked_on(reference)
 
     def shown_issuer(t):
         return saved[t] if t in saved else issuer_of(t) or proposed_issuer.get(t, "")
@@ -241,6 +242,8 @@ def build(root="."):
         row = [t, at.get(iss, -1), len(locals_of.get(t) or []), adopted(t), status[t], aka.get(t) or [], paths(t)]
         while row and row[-1] == []:
             row.pop()
+        if worked.get(t):
+            row += [[]] * (7 - len(row)) + [worked[t]]
         titles.append(row)
     return {
         "schema": SCHEMA,
@@ -248,7 +251,8 @@ def build(root="."):
         "generated_by": "kb/_build_exhibits_related.py",
         "_about": "The Exhibits tab's Related titles panel and rename batches. titles: [title, issuer index, "
                   "local titles, colleges that articulate it, 0 in the reference or 1 proposed, earlier titles, "
-                  "local exhibits by CPL path as [path, count] (kb/exhibit_paths.py)]. "
+                  "local exhibits by CPL path as [path, count] (kb/exhibit_paths.py), and only where someone saved "
+                  "something on the credential, 2 for a person or 1 for a batch]. "
                   "pending: a title in a rename batch that Sam has not decided, and the title proposed for it.",
         "rule": cert_naming.RULE,
         "paths": {k: {"words": w, "assessed_by": who} for k, (w, who) in exhibit_paths.PATHS.items()},
@@ -263,16 +267,26 @@ def build(root="."):
     }
 
 
-def saved_issuers(root):
-    """{title: its issuer} for each title a person's save stands on in the reference (curated_by in credential_reference_data.js, which its
-    own build writes). A tree without that file has none."""
+def reference_rows(root):
+    """The reference's titles (credential_reference_data.js, which its own build writes). A tree without that file has none."""
     path = os.path.join(root, "credential_reference_data.js")
     if not os.path.exists(path):
-        return {}
+        return []
     with open(path, encoding="utf-8") as f:
         s = f.read()
     ref = json.loads(s[s.index("{"):s.rindex("}") + 1])
-    return {t["ut"]: (t.get("issuer") or "").strip() for t in ref.get("unified_titles") or [] if t.get("curated_by")}
+    return ref.get("unified_titles") or []
+
+
+def saved_issuers(rows):
+    """{title: its issuer} for each title a save stands on in the reference."""
+    return {t["ut"]: (t.get("issuer") or "").strip() for t in rows if t.get("curated_by")}
+
+
+def worked_on(rows):
+    """{title: 2 where a person saved something on the credential, 1 where a procedure or a batch did}, by the rule the Exhibits tab's list
+    reads (exhibits.js listStamp). A mark only: no name and no account leaves the reference here."""
+    return {t["ut"]: 1 if str(t["curated_by"]).endswith("@bot") else 2 for t in rows if t.get("curated_by")}
 
 
 def families_payload(root, members):

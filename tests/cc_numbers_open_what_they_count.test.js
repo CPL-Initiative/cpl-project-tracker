@@ -80,7 +80,9 @@ const tailOf = (q) => q.href.replace("#commons/lists/", "");
       && pressed.some((t) => t.endsWith("(" + BUILT[at].toLocaleString("en-US") + ")")), [BUILT[at], m.shown(), m.L.opened().filter, pressed]);
   }
   const U = JSON.parse(read("kb/unified_titles.json")), waits = (r) => r && r.unified_title && !r.reviewed_at;
-  const open = new Set(Object.keys(U).filter((k) => k[0] !== "_" && waits(U[k])).map((k) => U[k].unified_title));
+  /* A save on a credential reviews the titles under it (Sam, 2026-12-26); the light file carries the mark once main rebuilds it. */
+  const SAVED = new Set(JSON.parse(read("kb/exhibits_related.json")).titles.filter((t) => t[7]).map((t) => t[0]));
+  const open = new Set(Object.keys(U).filter((k) => k[0] !== "_" && waits(U[k]) && !SAVED.has(U[k].unified_title)).map((k) => U[k].unified_title));
   check("the titles the no-credit filter names are the ones whose details name no college, by MAP's record alone",
     JSON.stringify(SMALL.filters.nocredit) === JSON.stringify(["Has none", "Ruled none"]) && Object.keys(SMALL.colleges).every((t) => (SMALL.colleges[t] === 0) === (SMALL.filters.nocredit.indexOf(t) >= 0)), JSON.stringify(SMALL));
   check("(X) ⭐ No issuing agency names the title with none, and never one a person ruled on", JSON.stringify(SMALL.filters.noagency) === '["Has none"]', JSON.stringify(SMALL.filters));

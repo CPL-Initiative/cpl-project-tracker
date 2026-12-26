@@ -162,6 +162,21 @@ try:
     d = rel.build(tmp)
     after = {f: digest(os.path.join(tmp, "kb", f)) for f in before}
     check("building the batch renames nothing: the reference's files are untouched", before == after)
+    # Sam, 2026-12-26, on 3D Animation 1: a save on a credential is its title's review. The row says whose kind it was, never who.
+    some = sorted((t[0] for t in d["titles"]), key=str.lower)[:3]
+    write_js = "window.CPL_CREDENTIAL_REFERENCE = " + json.dumps({"unified_titles": [
+        {"ut": some[0], "issuer": "", "curated_by": "someone@example.org"}, {"ut": some[1], "issuer": "", "curated_by": "a-batch@bot"}, {"ut": some[2], "issuer": "A"}]}) + ";"
+    with open(os.path.join(tmp, "credential_reference_data.js"), "w", encoding="utf-8") as fh:
+        fh.write(write_js)
+    marked = rel.build(tmp)
+    was, now = {t[0]: t for t in d["titles"]}, {t[0]: t for t in marked["titles"]}
+    check("a title's row carries a person's save as 2 and a batch's as 1, and a title nobody saved carries neither",
+          [(now[t] + [[]] * 8)[7] for t in some] == [2, 1, []], [now[t] for t in some])
+    # The issuer index is left out of the comparison: a saved issuer, an empty one included, wins over the classifier's.
+    facts = lambda t: [x for n, x in enumerate((t + [[]] * 7)[:7]) if n != 1]
+    check("the mark sits after every other fact, and each of those keeps its own place", all(facts(now[t]) == facts(was[t]) for t in some), [(was[t], now[t]) for t in some])
+    check("the file names nobody who saved", "example.org" not in json.dumps(marked) and "@bot" not in json.dumps(marked["titles"]))
+    os.replace(os.path.join(tmp, "credential_reference_data.js"), os.path.join(tmp, "reference_done.txt"))
     b = d["batches"][0]
     rows = {r["current"]: r for r in b["rows"]}
     check("the batch is ASE's, in the format's words", b["id"] == "ase" and b["format"] == "<Official cert name> (ASE <code>)")

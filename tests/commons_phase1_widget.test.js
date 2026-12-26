@@ -156,6 +156,11 @@ async function drawn(P) {
   const whole = CUR_KEYS.concat("subject_work").reduce((t, k) => t + day19(k), 0), changed = q.P.daily.curate.filter((d) => d.change);
   check("(7) ⭐ Nov 19 is counted whole on its day and named as a counting change, the one such day", changed.length === 1 && changed[0].day === "2026-11-19" && changed[0].n === whole
     && /what it counts changed/.test(changed[0].change) && changed[0].change.indexOf("(" + fmt(day19("course")) + " course cards)") > 0, [changed, whole]);
+  // The next counting change, Dec 26, 2026: a save on a credential began to count for each exhibit title under it, so that day's rise is no pace.
+  const HE = clone(HP), LP = HE.pairs[pk[pk.length - 1]];
+  HE.pairs["2026-12-25"] = clone(LP); HE.pairs["2026-12-26"] = Object.assign(clone(LP), { exhibit: [LP.exhibit[0] + 500, LP.exhibit[1], LP.exhibit[2]] });
+  const day26 = (await phase(Object.assign({}, DEC20, { "kb/status/commons_history.json": HE }))).P.daily.curate.filter((d) => d.day === "2026-12-26")[0];
+  check("(7) ⭐ Dec 26's rise in exhibit titles is drawn on its day and named as a counting change", day26 && day26.n === 500 && /a save on a credential/.test(day26.change || "") && day26.change.indexOf("(500 exhibit titles)") > 0, day26);
   // COB-30 item 3: the subject_work pair the builder stamps is a Curate unit: its rise is the day's curation.
   const HS = clone(HP), pk1 = pk[pk.length - 2], pk2 = pk[pk.length - 1];
   HS.pairs[pk1].subject_work = [10, 67, null]; HS.pairs[pk2].subject_work = [13, 70, null];

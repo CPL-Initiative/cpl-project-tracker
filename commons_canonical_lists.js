@@ -355,7 +355,7 @@
     { re: "Common SUBJ|Common subject", def: "COBI's 4-letter subject code for a discipline (for example, HIST). An M-ID's prefix matches its primary Common SUBJ." },
     { re: "Credit Recs|Common CRs|Common CR", def: "Common credit recommendation: a canonical statement of college credit for military, industry, or exam learning." },
     { re: "Auditor score", def: "An automated 0.00 to 1.00 score of how cleanly local courses sit inside a common course. This list shows a score only when a source row carries one." },
-    { re: "Proposed title", def: "A draft canonical title for an item that is not curated yet. Review, edit, or confirm it in the Curate panel. Nothing is written from this page." },
+    { re: "Proposed title", def: "A name proposed for an item that is not curated yet. It shows only when it differs from the item's own name." },
     { re: "TOP codes|TOP code|TOP category|TOP area", def: "Taxonomy of Programs: the California Community Colleges' classification code for courses and programs. It is informational and never decides a discipline." },
     { re: "Batch-1", def: "The first cohort of common courses reviewed ahead of an M-ID Remint." },
     { re: "M-IDs|M-ID", def: "A MAP common course id (for example, HIST M1129). It starts with M and four digits. M9xxx is noncredit." },
@@ -526,6 +526,8 @@
   }
   /* A subject's working note also names its session, as (S749). Notes only: in a course's title, (S130) is the fire service's own number. */
   function plainNote(s) { return cleanDetail(s).replace(/\s*\(S[5-9]\d\dn?\)/g, ""); }
+  /* Who checked a common exhibit title: COBI alone, a rule or batch a person approved, or a person. */
+  var EXH_BY = ["", "AI-checked", "Stamped by a procedure", "Reviewed by a person"];
   function baseStatus(raw) {
     var s = esc(raw).trim();
     if (/^Settled\b/.test(s) || s === "Confirmed by reviewer" || s === "Confirmed by Sam" ||
@@ -550,7 +552,12 @@
      canonical title it asks about). */
   function rowKey(tab, row) { return tab + "|" + esc(row.title) + "|" + esc(row.code) + (row.uid ? "|" + row.uid : ""); }
   function rowStatus(tab, row) { return row.record || state.curated[rowKey(tab, row)] ? "Curated" : baseStatus(row.statusRaw); }
-  function rowProposed(tab, row) { return rowStatus(tab, row) === "Curated" ? "" : syntheticTitle(tab, row); }
+  /* A proposed title is a name that differs from the item's own. A row whose name only waits for a check proposes nothing (Sam's picture of
+     3D Animation 1, 2026-12-26), and a long name cut short is no proposal. A row that waits on a question keeps the name it asks about. */
+  function rowProposed(tab, row) {
+    var t = rowStatus(tab, row) === "Curated" ? "" : syntheticTitle(tab, row), own = esc(row.title).trim();
+    return !row.pending && (t === own || (/…$/.test(t) && own.indexOf(t.slice(0, -1)) === 0)) ? "" : t;
+  }
   function rowTitle(tab, row) { return state.curated[rowKey(tab, row)] || esc(row.title); }
 
   /* ── Durable saves (Commons views retirement plan, P0.3) ──────────────────────────────────────────────────
@@ -1554,7 +1561,7 @@
     state.exhFacts = {};
     (rel.titles || []).forEach(function (t) {
       state.exhTitles[t[0]] = 1;
-      state.exhFacts[t[0]] = { issuer: esc((rel.issuers || [])[t[1]]), colleges: Number(t[3]) || 0, earlier: t[5] || [],
+      state.exhFacts[t[0]] = { issuer: esc((rel.issuers || [])[t[1]]), colleges: Number(t[3]) || 0, earlier: t[5] || [], saved: Number(t[7]) || 0,
         paths: (t[6] || []).map(function (p) { return fmt(p[1]) + " by " + (((rel.paths || {})[p[0]] || {}).words || p[0]); }) };
     });
     function add(r, why, fields) {
@@ -1600,13 +1607,13 @@
         var rec = j[local];
         if (!rec || typeof rec !== "object" || !rec.unified_title) return;
         var u = rec.unified_title;
-        if (!by[u]) by[u] = { title: u, n: 0, open: 0, reviewed: false, flagged: false, discipline: "", least: 100, locals: [], spacing: [] };
+        if (!by[u]) by[u] = { title: u, n: 0, open: 0, flagged: false, discipline: "", least: 100, locals: [], spacing: [] };
         by[u].n += 1;
         var sure = rec.reviewed_at || typeof rec.confidence_title !== "number" ? null : Math.round(rec.confidence_title * 100);
         if (sure != null && sure < by[u].least) by[u].least = sure;
         by[u].locals.push({ title: local.trim(), sure: sure, curated: !!rec.reviewed_at });
         var at = spacingOf(local); if (at.length) by[u].spacing.push({ title: local, at: at.join("; ") });
-        if (rec.reviewed_at) by[u].reviewed = true; else by[u].open += 1;
+        if (rec.reviewed_at) by[u].by = Math.max(by[u].by || 0, rec.review_kind === "ai_checked" ? 1 : /bot/i.test(rec.reviewed_by || "") ? 2 : 3); else by[u].open += 1;
         if (rec.quality_flag) by[u].flagged = true;
       });
       var rows = Object.keys(by).map(function (u) {
@@ -1614,8 +1621,9 @@
         g.locals.sort(function (a, b) { return (a.sure == null ? 101 : a.sure) - (b.sure == null ? 101 : b.sure) || (a.title < b.title ? -1 : 1); });
         return {
           title: u, locals: g.locals, spacing: g.spacing, flagged: g.flagged, least: g.least, finds: g.locals.map(function (x) { return x.title; }).join(" "),
-          statusRaw: g.reviewed ? "Reviewed by a person" : "Not yet stamped",
-          openTitles: g.open,
+          statusRaw: EXH_BY[Math.max(g.by || 0, F.saved ? F.saved + 1 : 0)] ||
+            (g.locals.some(function (x) { return x.sure != null; }) ? "COBI is " + g.least + "% sure of this name, and no one" : "No one") + " has checked it yet",
+          openTitles: F.saved ? 0 : g.open,
           code: "",
           primary: g.discipline || "",
           fields: fieldsOf([
@@ -1624,7 +1632,7 @@
             ["MAP exhibits, by path", (F.paths || []).join(", ")],
             ["Earlier names", (F.earlier || []).join("; ")],
             ["Local MAP titles folded in", fmt(g.n)],
-            ["Local titles not reviewed yet", g.open ? fmt(g.open) : ""],
+            ["Local titles not reviewed yet", g.open && !F.saved ? fmt(g.open) : ""],
             ["Quality flag", g.flagged ? "One of its MAP titles reads like a course title, not a credential" : ""]
           ])
         };
@@ -4853,11 +4861,11 @@
             card.appendChild(save);
             card.appendChild(cancel);
           } else {
-            card.appendChild(el("div", { text: rowProposed(tab, r) }));
+            card.appendChild(el("div", { text: rowProposed(tab, r) || r.title }));
             var ok = el("button", { type: "button", class: "ccol-act", text: "Confirm" });
             ok.addEventListener("click", function () { state.curated[rk] = rowProposed(tab, r) || r.title; paint(); });
             var edit = el("button", { type: "button", class: "ccol-act ccol-quiet", text: "Edit" });
-            edit.addEventListener("click", function () { state.editing = rk; state.draft = rowProposed(tab, r); paint(); });
+            edit.addEventListener("click", function () { state.editing = rk; state.draft = rowProposed(tab, r) || r.title; paint(); });
             var hold = el("button", { type: "button", class: "ccol-word", text: "Hold" });
             hold.addEventListener("click", function () { state.held[rk] = true; state.editing = null; paint(); });
             card.appendChild(ok);
@@ -4906,7 +4914,7 @@
     })));
     if (tab === "offerings") addItem("Description", "", el("p", { class: "ccol-dd", style: "white-space:pre-line", text: offerDescription(selected.code) }));
     if (!meta.readOnly) addItem("Status", rowStatus(tab, selected));
-    if (!meta.readOnly && rowStatus(tab, selected) === "Not curated") addItem("Proposed title", rowProposed(tab, selected));
+    if (!meta.readOnly && rowProposed(tab, selected)) addItem("Proposed title", rowProposed(tab, selected));
     // Sam, 2026-12-19: Subjects shows no Detail line; Status says all a reader needs.
     if (tab !== "subjects" && !meta.readOnly) addItem("Detail", state.curated[rowKey(tab, selected)] ? "Curated in this session" : cleanDetail(selected.statusRaw));
     if (selected.entryUrl && meta.codeLabel) {
