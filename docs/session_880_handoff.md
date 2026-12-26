@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (23:27Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (23:29Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **23:29Z: #5555 MERGED (a file only; nothing applied).** Deck accessibility: 11 views, no finding; in the body of #5558. #5558 STAYS A DRAFT until #5557 merges (figures first); its Ready line posts by itself when `test` is green (background).
 - **23:27Z: THE DECK IS PR #5558** (draft, `cobix-review`, head `819c06b4`, one commit, 64 tests green). LEFT: its accessibility result into the body (`a11y_deck.txt`), ready + Ready line when `test` is green. It must not be pushed after COBIx clears it.
 - **23:26Z: BACKGROUND:** `cc1/sweep_lean` = the wide run of 4a (`wt_pr3`; do not edit it while it runs).
 - **FOR THE APPLY PR of the Courses rulings (COBIx on #5555; only after Sam types yes):** (1) its one pre-flight query is the key join that found 0 of 2,920 keys already in `kb_curation`; (2) the SQL header line should read *once a later one-line PR names this file in `.apply`*; (3) the receipt gets `remint_inputs`: the 83 retires, the 22 `single` rows that move a course to another common subject (a prefix change at the re-mint), the 5 held folds.
