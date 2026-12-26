@@ -106,14 +106,17 @@ function jobsWithNoLink(links) {
   return work.concat(P.filter((x) => (x.parked || []).length && !links.some((l) => l.label === "Open the view: " + x.name)).map((x) => [x, "its done and parked groups have no link"]));
 }
 
-/* Where the press landed, read in the page. */
-function landing(page, href) {
-  return page.evaluate((href) => {
+/* Where the press landed, read in the page. A live number counts its list's own rows, so the card's figure is read again here (now),
+   once the list is open: it read TBA when the link was found. */
+function landing(page, link) {
+  return page.evaluate(([href, name, sel]) => {
+    const K = window.CPL_CANONICAL_LISTS.KEYS, q = name && Object.keys(K).reduce((all, k) => all.concat(K[k]), []).filter((x) => x.w === name)[0];
+    const label = q && [...document.querySelectorAll(sel)].map((a) => a.getAttribute("aria-label") || "").find((t) => /^[\d,]+ /.test(t) && [q.w, q.o].includes(t.replace(/^\S+ /, "")));
     const f = document.activeElement, r = f && f.getBoundingClientRect(), note = document.querySelector("#commons-root .ccol-note"), m = /Showing [\d,]+ of ([\d,]+) loaded/.exec(note ? note.textContent : "");
     const bar = document.querySelector("#cmf-cview[data-open='true'] [role='tab'][aria-selected='true']"), pane = document.querySelector(".cpl-tab-pane.active");
     return { hash: location.hash, bar: bar ? bar.getAttribute("data-tab") : "", inBar: !!(f && f.closest && f.closest("#cmf-cview")), pane: pane ? pane.id : "", sentOn: window.CPL_COMMONS_ADDRESSES.home(href) || "", focus: f ? f.id : "", onScreen: !!r && r.top >= 0 && r.bottom <= window.innerHeight, top: r ? Math.round(r.top) : null,
-      open: window.CPL_CANONICAL_LISTS.opened(), desk: (document.getElementById("ccol-desk") || {}).textContent || "", shown: m ? Number(m[1].replace(/,/g, "")) : null };
-  }, href);
+      now: label ? Number(label.split(" ")[0].replace(/,/g, "")) : null, open: window.CPL_CANONICAL_LISTS.opened(), desk: (document.getElementById("ccol-desk") || {}).textContent || "", shown: m ? Number(m[1].replace(/,/g, "")) : null };
+  }, [link.href, link.name || "", NUMBER]);
 }
 
 /* What is wrong with a landing, and how its count compared. */
@@ -139,19 +142,20 @@ function judge(link, L, threw) {
   else if (!L.onScreen) why.push("its heading is off the first screen, at " + L.top + " px");
   if (job && link.said.indexOf(": ") > 0 && L.desk.indexOf(link.said.split(": ").slice(1).join(": ")) < 0) why.push("AI Assist does not name the job");
   if (link.number) {
-    const rule = RULES[link.name];
+    const rule = RULES[link.name], n = link.live ? L.now : link.n;
     if (!rule) why.push("no written rule in scripts/commons_clickthrough.json for this number");
     else if (rule !== "same") count = "differs: " + rule;
-    else if (link.n == null && link.live) count = "TBA until its list has loaded; the list shows " + L.shown;
-    else if (link.n == null) why.push("the number reads TBA");
+    else if (n == null) why.push("the number reads TBA" + (link.live ? " with its list open" : ""));
     else if (!tail) count = "its job is off the Priority List, so the number opens the whole list";
-    else if (L.shown !== link.n) why.push("the card says " + link.n + " and the list shows " + L.shown);
+    else if (L.shown !== n) why.push("the card says " + n + " and the list shows " + L.shown);
     else count = "same: " + L.shown;
   }
   return { why: why.concat(threw.map((t) => "the page threw: " + t)), count };
 }
 
 (async function main() {
+  // The deploy builds this file into the site and nothing commits it (.github/workflows/pages.yml), so the walk builds its own copy.
+  require("child_process").execFileSync("python3", [path.join(REPO, "kb/_build_commons_filters.py"), "--root", REPO], { stdio: ["ignore", "ignore", "inherit"] });
   const { srv, port } = await serve();
   const base = "http://127.0.0.1:" + port;
   const browser = await chromium.launch({ executablePath: chromiumPath() });
@@ -175,8 +179,8 @@ function judge(link, L, threw) {
         const at = link.number ? page.locator(link.sel).nth(link.nth) : page.locator("#ccol-desk a.ccol-ai-go[href=" + JSON.stringify(link.href) + "][aria-label=" + JSON.stringify(link.label) + "]").first();
         await at.click({ timeout: 15000 });
         // The rows may come from a file read after the press, so a landing not right yet is read again for a while.
-        let L = await landing(page, link.href), j = judge(link, L, page.threw);
-        for (let i = 0; i < 40 && j.why.length; i++) { await page.waitForTimeout(500); L = await landing(page, link.href); j = judge(link, L, page.threw); }
+        let L = await landing(page, link), j = judge(link, L, page.threw);
+        for (let i = 0; i < 40 && j.why.length; i++) { await page.waitForTimeout(500); L = await landing(page, link); j = judge(link, L, page.threw); }
         results.push(Object.assign({ href: link.href, said: link.said, from: link.number ? "card" : "AI Assist", ok: !j.why.length }, j));
       } catch (e) {
         results.push({ href: link.href, said: link.said, ok: false, why: ["the press failed: " + String(e && e.message || e).split("\n")[0].slice(0, 200)] });

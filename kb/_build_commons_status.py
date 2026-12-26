@@ -777,6 +777,27 @@ def unread_row(key, title, tab, err):
 # definition of complete. Each carries a count with no universe (the tab draws no meter), the machine stamp of the file
 # it read, and its sources; a file that cannot be read is null beside its error, never a zero (the S343 rule).
 
+def issuer_skills(root, catalog):
+    """How many catalog rows list skills their issuer publishes, and how many of those are in MAP. A row counts when the catalog holds
+    them, or when the Credential Catalog panel's file does: its A entries are the issuer's can-do statements and its B entries the
+    issuer's exam areas. Its C entries link a framework and hold no issuer text, so they never count. The Credentials list in College
+    Collections reads both files, so its filter and this count agree (S879). A row listed twice counts once; a catalog with no row list
+    leaves both unread, never a zero."""
+    if not isinstance(catalog.get("credentials"), list):
+        return {"with_issuer_skills": None, "in_map_with_issuer_skills": None}
+    try:
+        panel = load_json(root, "library/adopt/credential_skills.json").get("skills") or {}
+    except FileNotFoundError:
+        panel = {}
+
+    def lists(r):
+        x = panel.get(("%s|%s" % (r.get("issuer") or "", r.get("name") or "")).lower()) or {}
+        return bool(r.get("skills")) or (x.get("t") in ("A", "B") and bool(x.get("s")))
+
+    mine = {r.get("id"): r for r in catalog["credentials"] if lists(r)}
+    return {"with_issuer_skills": len(mine), "in_map_with_issuer_skills": sum(r.get("map_status") != "not in MAP" for r in mine.values())}
+
+
 def building_credentials(root):
     """Industry credentials: the credential watch's catalog (kb/it_ai_credential_catalog.json)."""
     rel = "kb/it_ai_credential_catalog.json"
@@ -814,8 +835,7 @@ def building_credentials(root):
             "pair": [{"n": n, "of": None, "words": "credentials from %s issuers" % fmt_int(issuers), "open": "#exhibits"}],
             "tests": ["issuer-published"],
             "facts": {"credentials": n, "issuers": issuers, "in_map": st.get("in_map"), "articulated": st.get("articulated"),
-                      "with_issuer_skills": st.get("with_issuer_skills"),
-                      "in_map_with_issuer_skills": st.get("in_map_with_issuer_skills"), "tech_giant": st.get("tech_giant_credentials"),
+                      **issuer_skills(root, d), "tech_giant": st.get("tech_giant_credentials"),
                       "with_ctid": st.get("with_ctid"), **measures},
             "machine": {"what": "the credential watch's catalog", "at": at, "every_hours": None}, "sources": [rel]}
 
@@ -940,15 +960,15 @@ def building_skills(root):
     """Skills: the credentials whose issuer publishes a skills list, in the same catalog."""
     rel = "kb/it_ai_credential_catalog.json"
     d = load_json(root, rel)
-    st = d.get("_stats") or {}
+    listed = issuer_skills(root, d)["with_issuer_skills"]
     inp = d.get("_inputs") or {}
     at = inp.get("watch_verified_on") or inp.get("cos_synced_at")
     if at and len(str(at)) == 10:
         at = str(at) + "T00:00:00Z"
     return {"key": "skills", "title": "Skills", "tab": None, "links": [],
-            "pair": [{"n": st.get("with_issuer_skills"), "of": None, "words": "credentials list their issuer's skills so far", "open": None}],
+            "pair": [{"n": listed, "of": None, "words": "credentials list their issuer's skills so far", "open": None}],
             "tests": ["issuer-published"],
-            "facts": {"with_issuer_skills": st.get("with_issuer_skills")},
+            "facts": {"with_issuer_skills": listed},
             "machine": {"what": "the credential watch's catalog", "at": at, "every_hours": None}, "sources": [rel]}
 
 

@@ -190,7 +190,9 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
     || (q.card && REAL.card_items.some((c) => c.card === q.card && c.lines.some((l) => l.metric === q.metric)));
   const lost = r.L.TABS.reduce((all, k) => all.concat((r.L.KEYS[k] || []).filter((q) => !has(q)).map((q) => k + ": " + q.w)), []);
   check("(K) every key number finds its source in the committed file", !lost.length, lost.join("; "));
-  check("(K) every key number has its words, a need and a place", Object.keys(r.L.KEYS).every((k) => r.L.TABS.includes(k) && r.L.KEYS[k].every((q) => q.w && q.o && /^(Collect|Curate|Connect)$/.test(q.p) && /^#/.test(q.href))));
+  /* A figure no list holds stays plain, and its written rule says so (Sam, 2026-11-05: a figure opens what it counts, or nothing). */
+  const PLAIN = JSON.parse(fs.readFileSync(require("path").join(__dirname, "../scripts/commons_clickthrough.json"), "utf8")).numbers, plain = (q) => q.href === "" && /^a plain figure, never a link/.test(PLAIN[q.w]);
+  check("(K) every key number has its words, a need and a place", Object.keys(r.L.KEYS).every((k) => r.L.TABS.includes(k) && r.L.KEYS[k].every((q) => q.w && q.o && /^(Collect|Curate|Connect)$/.test(q.p) && (/^#/.test(q.href) || plain(q)))));
 
   const store = {}, x = mount(store, FIX); await x.go();
   const { $, $$, click, pick, d } = x;
@@ -369,15 +371,15 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   v.w.HTMLElement.prototype.getBoundingClientRect = function () { const t = tops[this.id] || 0; return { top: t, bottom: t + 28, left: 0, right: 0, width: 0, height: 28 }; };
   const numTo = (list, to) => v.$("#ccol-keys-" + list + ' a.ccol-kn-n[href="#commons/lists/' + to + '"]');
   const press = async (list, to) => { const a = numTo(list, to); a.focus(); if (v.w.location.hash === a.getAttribute("href")) a.click(); else { v.w.location.hash = a.getAttribute("href"); await v.go(to); } await settle(); };
-  await press("exhibits", "exhibits");
+  await press("exhibits", "exhibits/open");
   check("(V) ⭐ a pressed number lands on its list's heading and brings it onto the screen", v.d.activeElement.id === "ccol-panel-h" && moved.join() === "1550", [v.d.activeElement.id, moved.join()]);
-  await press("exhibits", "exhibits");
-  check("(V) ⭐ pressed again with its list already open, it lands there again", v.w.location.hash === "#commons/lists/exhibits" && v.d.activeElement.id === "ccol-panel-h" && moved.join() === "1550,1550", [v.w.location.hash, v.d.activeElement.id, moved.join()]);
-  tops["ccol-panel-h"] = 200; await press("exhibits", "exhibits");
+  await press("exhibits", "exhibits/open");
+  check("(V) ⭐ pressed again with its list already open, it lands there again", v.w.location.hash === "#commons/lists/exhibits/open" && v.d.activeElement.id === "ccol-panel-h" && moved.join() === "1550,1550", [v.w.location.hash, v.d.activeElement.id, moved.join()]);
+  tops["ccol-panel-h"] = 200; await press("exhibits", "exhibits/open");
   check("(V) a heading already in sight stays where it is", v.d.activeElement.id === "ccol-panel-h" && moved.length === 2, moved.join());
   tops["ccol-panel-h"] = 1566; v.$("#ccol-tab-courses").focus(); v.click("#ccol-tab-courses"); await settle();
   check("(V) a card press moves nothing and keeps the focus on the card", v.d.activeElement.id === "ccol-tab-courses" && moved.length === 2, [v.d.activeElement.id, moved.join()]);
-  numTo("exhibits", "exhibits").focus(); await v.L.boot(v.$("#commons-root"), "courses", { again: true }); await settle();
+  numTo("exhibits", "exhibits/open").focus(); await v.L.boot(v.$("#commons-root"), "courses", { again: true }); await settle();
   check("(V) a list read again by itself takes no focus and moves nothing", v.d.activeElement.id !== "ccol-panel-h" && moved.length === 2, [v.d.activeElement.id, moved.join()]);
   await press("courses", "courses/job/confirm");
   check("(V) a job's number lands on AI Assist's heading, in sight already", v.d.activeElement.id === "ccol-desk-h" && txt(v.$("#ccol-desk-h")) === "Work it here" && moved.length === 2, [v.d.activeElement.id, moved.join()]);

@@ -1223,9 +1223,9 @@ async function seedCommonsListsAssist(page, theme) {
 
 // Learning partner offerings (CAEP), the read-only list with its own filter words, on Matched to a credential so the
 // confidence bars are drawn.
-async function seedCommonsOfferings(page, theme) {
+async function seedCommonsOfferings(page, theme, at) {
   await page.evaluate(() => { try { localStorage.setItem("cpl_team_pass", "seed"); } catch (e) {} window.dispatchEvent(new Event("cpl-team-pass-unlocked")); });
-  await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "commons/lists/offerings/credential") location.hash = "commons/lists/offerings/credential"; });
+  await page.evaluate((to) => { if (location.hash.replace(/^#/, "") !== to) location.hash = to; }, at || "commons/lists/offerings/credential");
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
   await page.waitForSelector("#commons-root .ccol-table tbody tr", { timeout: 90000 });
   await page.evaluate(() => {
@@ -4262,6 +4262,15 @@ module.exports = {
     routes: [{ hash: "commons/lists/offerings/credential", name: "lists-offerings" }],
     widths: [390, 1440],
     seed: (page) => seedCommonsOfferings(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  // The list inside the Subjects card, with its two number columns. It draws as the offerings list does.
+  "commons-lists-held": {
+    file: "index.html",
+    title: "CPL Commons: Local subject codes with courses held",
+    routes: [{ hash: "commons/lists/held_codes", name: "lists-held" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsOfferings(page, "light", "commons/lists/held_codes"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-lists": {

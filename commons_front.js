@@ -1114,7 +1114,7 @@
        the Credentials bot). */
     if (skillsLeft > 0) add({ key: "skills", pillar: "Collect", n: skillsLeft, to: "#commons/card/credentials", name: "Industry credentials with no issuer-published skills",
       metric: plural(skillsLeft, "credential", "credentials"),
-      counted: "kb/reference/industry_credential_skills.json via kb/status/commons.json (" + fmt(B.skillsCreds) + " of " + fmt(B.industry) + " with skills)",
+      counted: "kb/reference/industry_credential_skills.json and library/adopt/credential_skills.json, via kb/status/commons.json (" + fmt(B.skillsCreds) + " of " + fmt(B.industry) + " with skills)",
       first: "The whole set.", rule: "Little to rule on; this is collection work for issuer skills.", holds: "Last in your Nov 20 curation order." });
     /* The C-ID/CCN pattern folds (Sam, 2026-12-02 3:35 PM PT; kb/reference/cid_pattern_folds.json): an M-ID the folds
        left with no member is retired by a person, never deleted; a strong or likely fold a person flagged waits for a

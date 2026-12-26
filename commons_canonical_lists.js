@@ -24,9 +24,10 @@
   var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
   var PAGE = 40;
   /* The cards in their standard order: Programs before Subjects, Exhibits before Credit Recs, Connections last
-     (Sam, 2026-12-24). Learning partner offerings opens inside the Credentials card (Sam, same day), at its own address. */
+     (Sam, 2026-12-24). Learning partner offerings opens inside the Credentials card (Sam, same day), at its own address, and the
+     local subject codes with courses held open inside the Subjects card: they are a college's own codes, never common subjects. */
   var TABS = ["programs", "subjects", "courses", "exhibits", "crs", "credentials", "slos", "course_slos", "plos", "program_plos", "skills", "ppm", "agency_issuers", "training_agencies", "connections"];
-  var INSIDE = { offerings: "credentials" };
+  var INSIDE = { offerings: "credentials", held_codes: "subjects" };
   var LISTS = TABS.concat(Object.keys(INSIDE));
   function cardOf(tab) { return INSIDE[tab] || tab; }
   var SERVER = { programs: 1, slos: 1, course_slos: 1, plos: 1, program_plos: 1 };
@@ -58,19 +59,31 @@
     not_recorded: "Not recorded", national_online_catalog: "National online catalog" };
   var OFFER_WHY = { stated_credential: "The school's record names the credential.", program_name: "The program's name matches the credential.",
     same_title: "Most programs with this title match the credential.", no_match: "No credential matched yet." };
-  /* A tab with filter words of its own: the words, their group's name, and the word for no filter. */
+  /* A tab with filter words of its own: the words, their group's name, and the word for no filter. A filter's rows are the ones its
+     own test picks (is), the ones a file built as the site deploys names (file: markRows), or the ones the list marked as it was built (r.queues). A key number counts through the same rule its
+     address opens, so the number and the list always agree (Sam, 2026-11-05: a figure opens what it counts). */
+  function statusIs(re) { return function (r) { return re.test(r.statusRaw || ""); }; }
+  function noSkills(r) { return /^(In MAP, articulated|In MAP, no credit yet|Not in MAP)$/.test(r.statusRaw || "") && !((r.narrative || {}).skills || []).length; }
   var QUEUES = {
+    courses: { list: [{ id: "nodesc", label: "No description yet", file: true }], name: "Show", all: "All common courses" },
     crs: { list: CR_FILTERS, name: "Queue", all: "All queues" },
-    offerings: { list: OFFER_FILTERS, name: "Show", all: "All but online catalogs" },
-    credentials: { list: [{ id: "taught", label: "Taught by learning partners" }], name: "Show", all: "All credentials" },
+    offerings: { list: OFFER_FILTERS.concat([{ id: "unmatched", label: "No credential matched", is: function (r) { return !r.credential && inQueue("offerings", r, "all"); } }]), name: "Show", all: "All but online catalogs" },
+    credentials: { list: [{ id: "taught", label: "Taught by learning partners" }, { id: "noskills", label: "No skills from the issuer yet", is: noSkills },
+      { id: "inmapnoskills", label: "In MAP, no skills yet", is: function (r) { return noSkills(r) && /^In MAP/.test(r.statusRaw); } }], name: "Show", all: "All credentials" },
+    ppm: { list: [{ id: "unasked", label: "Not asked yet", is: statusIs(/not yet asked/) }, { id: "refused", label: "Refuse COBI’s reader", is: statusIs(/refuses/) }], name: "Show", all: "All mappers" },
+    agency_issuers: { list: [{ id: "notinmap", label: "Not in MAP", is: statusIs(/^Not in MAP/) }, { id: "nocredit", label: "In MAP, no credit yet", is: statusIs(/not yet articulated/) }], name: "Show", all: "All issuers" },
+    training_agencies: { list: [{ id: "nocredit", label: "No credit yet", is: statusIs(/no articulation/) }, { id: "unnamed", label: "Name no agency", is: statusIs(/^Placeholder/) }], name: "Show", all: "All training agencies" },
     connections: { list: [{ id: "live", label: "Live" }, { id: "todo", label: "Not live yet" }], name: "Show", all: "All connections" },
     exhibits: { list: [{ id: "titles", label: "Waiting for a title" }, { id: "look", label: "Another look" },
-      { id: "rename", label: "Waiting for a rename" }, { id: "renamed", label: "Renamed titles" }], name: "Queue", all: "All exhibits" }
+      { id: "rename", label: "Waiting for a rename" }, { id: "renamed", label: "Renamed titles" },
+      { id: "open", label: "Local titles not reviewed yet", is: function (r) { return r.openTitles > 0; } },
+      { id: "nocredit", label: "No college gives credit yet", file: true }], name: "Queue", all: "All exhibits" }
   };
   function queueIs(tab, id) { return !!QUEUES[tab] && QUEUES[tab].list.some(function (f) { return f.id === id; }); }
   function inQueue(tab, r, id) {
     if (id === "all") return !(tab === "offerings" && r.queues && r.queues.national_online_catalog);
-    return !!(r.queues && r.queues[id]);
+    var f = QUEUES[tab] && QUEUES[tab].list.filter(function (x) { return x.id === id; })[0];
+    return f && f.is ? f.is(r) : !!(r.queues && r.queues[id]);
   }
   /* The jobs' own table (commons_jobs.js): each job's home list, its items and its prompt. */
   function jobTable() { return window.CPL_COMMONS_JOBS || null; }
@@ -277,6 +290,16 @@
       where: "kb/caep_offerings.json, kb/caep_descriptions.json",
       caption: "Career programs that adult schools, regional occupational programs and college noncredit divisions reported to the California Adult Education Program. A credential shows when the school's record names it or the program's name matches it, with how sure the match is. The listings that schools resell from national online catalogs (ed2go, UGotClass) are hidden until you choose Online catalogs.",
       relies: "Finding which learning partner prepares students for a credential, and which partner's program could carry college credit."
+    },
+    held_codes: {
+      label: "Local subject codes with courses held",
+      readOnly: true,
+      find: "Find a local subject code, college or course title",
+      canonical: "No. Local subject codes as each college records them.",
+      source: "The held local courses, grouped by the subject code on them",
+      where: "kb/status/held_subject_codes.json",
+      caption: "Local subject codes with practicum, seminar, fieldwork, apprenticeship and like courses that COBI holds without an M-ID. Such a title does not say what the course teaches, so picking a common subject for the code does not release them.",
+      relies: "Seeing which colleges and codes hold these courses before a rule for their titles is set."
     }
   };
 
@@ -306,6 +329,7 @@
   var GLOSSARY_RE = new RegExp("(" + GLOSSARY.map(function (g) { return g.re; }).join("|") + ")", "g");
 
   var state = {
+    unmarked: {},
     tab: "subjects",
     stay: {},   /* card -> the higher-priority job the person chose to leave for this visit */
     query: "",
@@ -1016,11 +1040,29 @@
     s.onload = done; s.onerror = done;
     document.head.appendChild(s);
   }
-  function loadCourses() {
-    return fetchText(courseAsset("unified_courses_index.js")).then(function (text) {
-      var rows = parseCourseIndex(text);
-      return { rows: rows, total: rows.length };
+  /* The rows two key numbers count, by name (kb/_build_commons_filters.py). Read with the list; a file that cannot be read is said beside
+     its filter, and the filter shows no count, so it never reads as none. */
+  var FILTER_FILE = "kb/status/commons_filters.json";
+  function filterFile() { return getJSON(FILTER_FILE).catch(function () { return null; }); }
+  function markRows(tab, rows, file, nameOf) {
+    return file.then(function (f) {
+      state.unmarked[tab] = !(f && f[tab]);
+      if (f && f[tab]) Object.keys(f[tab]).forEach(function (id) {
+        var on = {};
+        f[tab][id].forEach(function (x) { on[x] = 1; });
+        rows.forEach(function (r) { if (on[nameOf(r)] === 1) (r.queues = r.queues || {})[id] = 1; });
+      });
+      return rows;
     });
+  }
+  function filterUnread(tab) {
+    return !!state.unmarked[tab] && !!QUEUES[tab] && QUEUES[tab].list.some(function (f) { return f.file && f.id === state.queueFilter; });
+  }
+  function loadCourses() {
+    var file = filterFile();
+    return fetchText(courseAsset("unified_courses_index.js")).then(function (text) {
+      return markRows("courses", parseCourseIndex(text), file, function (r) { return r.code; });
+    }).then(function (rows) { return { rows: rows, total: rows.length }; });
   }
   function enrichCourses(rows) {
     var ids = rows.map(function (r) { return r.code; }).filter(Boolean);
@@ -1369,6 +1411,7 @@
     });
   }
   function loadExhibits() {
+    var file = filterFile();
     return Promise.all([getJSON("kb/unified_titles.json"), exhibitWaiting()]).then(function (got) {
       var j = got[0], waiting = got[1];
       var by = {};
@@ -1377,9 +1420,9 @@
         var rec = j[local];
         if (!rec || typeof rec !== "object" || !rec.unified_title) return;
         var u = rec.unified_title;
-        if (!by[u]) by[u] = { title: u, n: 0, reviewed: false, flagged: false, discipline: "" };
+        if (!by[u]) by[u] = { title: u, n: 0, open: 0, reviewed: false, flagged: false, discipline: "" };
         by[u].n += 1;
-        if (rec.reviewed_at) by[u].reviewed = true;
+        if (rec.reviewed_at) by[u].reviewed = true; else by[u].open += 1;
         if (rec.quality_flag) by[u].flagged = true;
       });
       var rows = Object.keys(by).map(function (u) {
@@ -1387,16 +1430,20 @@
         return {
           title: u,
           statusRaw: g.reviewed ? "Reviewed by a person" : "Not yet stamped",
+          openTitles: g.open,
           code: "",
           primary: g.discipline || "",
           fields: fieldsOf([
             ["Local MAP titles folded in", fmt(g.n)],
+            ["Local titles not reviewed yet", g.open ? fmt(g.open) : ""],
             ["Quality flag", g.flagged ? "A source row carries a quality flag" : ""]
           ])
         };
       });
       /* The list's own count is the reference's titles; the waiting rows are beside them, never in it. */
-      return { rows: waiting.concat(rows), total: rows.length + waiting.length, inList: rows.length };
+      return markRows("exhibits", rows, file, function (r) { return r.title; }).then(function () {
+        return { rows: waiting.concat(rows), total: rows.length + waiting.length, inList: rows.length };
+      });
     });
   }
 
@@ -1428,7 +1475,7 @@
         var articulated = c.map_status === "articulated";
         return {
           title: c.name || c.id || "",
-          statusRaw: articulated ? "In MAP, articulated" : "Not in MAP",
+          statusRaw: articulated ? "In MAP, articulated" : c.map_status === "not in MAP" ? "Not in MAP" : "In MAP, no credit yet",
           code: c.id || "",
           also: c.issuer || "",
           narrative: { skills: skills },
@@ -1813,6 +1860,27 @@
   function loadOfferings() {
     return offeringRows().then(function (rows) { return { rows: rows, total: rows.length }; });
   }
+  /* The local subject codes with courses held (kb/_held_subject_codes.py), the most courses first. Read-only. */
+  function loadHeldCodes() {
+    return getJSON("kb/status/held_subject_codes.json").then(function (j) {
+      var rows = j.codes.map(function (c) {
+        var name = esc((c.printed_names || [])[0]), g = c.suggestion;
+        return {
+          title: esc(c.code) + (name ? " · " + name : ""), uid: "held:" + c.key, code: esc(c.code), statusRaw: "", held: c.held, at: c.colleges.length,
+          fields: fieldsOf([
+            ["Local subject code", c.code],
+            ["Names colleges print for it", (c.printed_names || []).join("; ")],
+            ["Courses held", fmt(c.held)],
+            ["Colleges", c.colleges.map(function (x) { return x.college + " (" + fmt(x.held) + ")"; }).join("; ")],
+            ["Examples", (c.examples || []).map(function (x) { return x.title + ", " + x.college; }).join("; ")],
+            ["Common subject its other courses carry most", g && g.subj4 ? g.subj4 + ", " + Math.round(100 * g.share) + "% of " + fmt(g.votes) + " courses" : ""]
+          ])
+        };
+      });
+      if (rows.length !== j.totals.codes) throw new Error("The file says " + fmt(j.totals.codes) + " codes and holds " + fmt(rows.length) + ".");
+      return { rows: rows, total: rows.length };
+    });
+  }
   function readOfferings() {
     return getJSON("kb/caep_offerings.json").then(function (j) {
       var F = j.fields, T = j.tables;
@@ -1940,6 +2008,7 @@
     else if (tab === "program_plos") job = loadProgramPlos(ctx);
     else if (tab === "skills") job = loadSkills();
     else if (tab === "offerings") job = loadOfferings();
+    else if (tab === "held_codes") job = loadHeldCodes();
     else if (tab === "connections") job = loadConnections();
     else job = loadRegistry(tab);
     if (ADAPTERS[tab]) {
@@ -2009,9 +2078,11 @@
         if (state.sortCol === "taught") return alphaKey(r.taughtBy || "\uffff");
         if (state.sortCol === "stands" || state.sortCol === "owner") return alphaKey(r[state.sortCol] || "\uffff");
         if (state.sortCol === "credential") return alphaKey(r.credential || "\uffff");
+        if (state.sortCol === "held" || state.sortCol === "at") return String(1e6 - r[state.sortCol]).padStart(7, "0");
         if (state.sortCol === "sure") return String(100 - (r.sure == null ? -1 : r.sure)).padStart(3, "0");
         return alphaKey(rowTitle(tab, r));
       }
+      if (state.sortCol == null && tab === "held_codes" && a.held !== b.held) return b.held - a.held;   /* the most courses first */
       if (state.sortCol == null) return alphaKey(rowTitle(tab, a)).localeCompare(alphaKey(rowTitle(tab, b)));
       var primary = val(a).localeCompare(val(b));
       if (primary !== 0) return primary * state.sortDir;
@@ -2090,7 +2161,8 @@
       ".ccol-lc>.ccol-word{font-size:12px;margin:-1px 7px 2px;}",
       ".ccol-keys{padding:2px 10px 6px;}",
       ".ccol-kn{margin:0 0 4px;font-size:12px;line-height:16px;}",
-      "a.ccol-kn-n+span{padding-top:4px;}",
+      "a.ccol-kn-n+span,.ccol-kn-p+span{padding-top:4px;}",
+      ".ccol-kn-p{display:block;min-height:24px;line-height:24px;}",
       ".ccol-kn:has(a){display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 4px;align-items:start;}",
       ".ccol-kn-n{display:block;justify-self:start;min-height:24px;min-width:24px;font-size:inherit;line-height:24px;font-weight:400;color:var(--cmn-link);text-decoration:underline;text-underline-offset:3px;}",
       ".ccol-desk-top{display:flex;align-items:center;justify-content:space-between;gap:12px;}",
@@ -2148,7 +2220,10 @@
       ".ccol-table th.ccol-item{text-align:left;}",
       ".ccol-table tbody tr{background:var(--cmn-surface);}",
       ".ccol-table td{padding:3px 8px;border-bottom:1px solid var(--cmn-line-soft);vertical-align:middle;}",
-      ".ccol-nowrap td,.ccol-nowrap th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
+      ".ccol-nowrap td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
+      /* A heading takes a second line rather than lose its end: Common subject, Courses held. */
+      ".ccol-table th{white-space:normal;overflow:hidden;line-height:1.25;}.ccol-table th:not(.ccol-item){padding-left:4px;padding-right:4px;}",
+      "@media(max-width:1100px){.ccol-table th:not(.ccol-item){padding-left:2px;padding-right:2px;}.ccol-table th .ccol-word{font-size:12px;padding:0;}}",
       ".ccol-wrap td{white-space:normal;overflow-wrap:anywhere;vertical-align:top;}",
       ".ccol-item-btn{font:inherit;background:none;border:none;padding:0;margin:0;color:var(--cmn-link);text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left;min-height:24px;min-width:24px;}",
       ".ccol-code{color:var(--cmn-muted);margin-left:6px;}",
@@ -2363,8 +2438,10 @@
     else { state.sortCol = null; state.sortDir = 1; }
     paint();
   }
+  /* A number column sorts highest first. */
+  var NUMBER_COL = { sure: 1, held: 1, at: 1 };
   function headerBtn(col, label) {
-    var b = el("button", { type: "button", class: "ccol-word", text: label + (state.sortCol === col ? (state.sortDir === 1 ? " (A to Z)" : " (Z to A)") : "") });
+    var b = el("button", { type: "button", class: "ccol-word", text: label + (state.sortCol !== col ? "" : NUMBER_COL[col] ? (state.sortDir === 1 ? " (highest first)" : " (lowest first)") : state.sortDir === 1 ? " (A to Z)" : " (Z to A)") });
     b.addEventListener("click", function () { sortPress(col); });
     return b;
   }
@@ -2430,27 +2507,27 @@
   var PRIO = { data: null, error: "", asked: null };
   var PILLARS = ["Collect", "Curate", "Connect"];
   /* A key number: its words (w, and o for one), what it needs (p), where its items are (href), the job that already
-     covers it (by), and its source: a goal line (card + metric, left = the total less what is done), a stage gate
+     covers it (by), none when no list holds what it counts, so the figure is plain (Sam, 2026-11-05), and its source: a goal line (card + metric, left = the total less what is done), a stage gate
      (gate), a job's own count (job, or the figure re finds in its metric), or this page's rows (live). */
   var KEYS = {
     subjects: [
       { job: "confirm", w: "common courses with a discipline to confirm", o: "common course with a discipline to confirm", p: "Curate", href: "#commons/lists/courses/job/confirm", by: "confirm" },
-      { card: "subjects", metric: "courses_held_for_code", w: "courses held until a code is picked", o: "course held until a code is picked", p: "Curate", href: "#commons/lists/subjects" }],
+      { card: "subjects", metric: "courses_held_for_code", w: "practicum, seminar and like courses held", o: "practicum, seminar or like course held", p: "Curate", href: "#commons/lists/held_codes" }],
     courses: [
       { card: "courses", metric: "cards_ready", left: true, w: "common courses to ready", o: "common course to ready", p: "Curate", href: "#commons/lists/courses/job/remint", by: "remint" },
       { card: "courses", metric: "cards_in_doubt", w: "common courses waiting on a person", o: "common course waiting on a person", p: "Curate", href: "#commons/lists/courses/job/confirm", by: "confirm" },
-      { card: "courses", metric: "cards_blank_description", w: "common courses with no description", o: "common course with no description", p: "Collect", href: "#commons/lists/courses" }],
+      { card: "courses", metric: "cards_blank_description", w: "common courses with no description", o: "common course with no description", p: "Collect", href: "#commons/lists/courses/nodesc" }],
     crs: [
       { live: function () { return queued("crs", "todo"); }, w: "groups that need a decision", o: "group that needs a decision", p: "Curate", href: "#commons/lists/crs/todo" },
-      { card: "cr", metric: "cr_pairs_open", w: "MAP wordings that differ from ACE’s text or have none", o: "MAP wording that differs from ACE’s text or has none", p: "Curate", href: "#commons/lists/crs" }],
+      { card: "cr", metric: "cr_pairs_open", w: "MAP wordings that differ from ACE’s text or have none", o: "MAP wording that differs from ACE’s text or has none", p: "Curate", href: "" }],
     exhibits: [
-      { card: "exhibit", metric: "titles_filed", left: true, w: "exhibit titles to completion", o: "exhibit title to completion", p: "Curate", href: "#commons/lists/exhibits" },
+      { card: "exhibit", metric: "titles_filed", left: true, w: "exhibit titles to completion", o: "exhibit title to completion", p: "Curate", href: "#commons/lists/exhibits/open" },
       { live: function () { return queued("exhibits", "titles"); }, w: "titles waiting for a common title", o: "title waiting for a common title", p: "Curate", href: "#commons/lists/exhibits/titles", by: "exhibit" },
       { card: "exhibit", metric: "credentials_no_subject", w: "credentials with no common subject", o: "credential with no common subject", p: "Curate", href: "#commons/lists/exhibits/job/nosubj", by: "nosubj" }],
     credentials: [
-      { gate: "credentials", left: true, w: "credentials in MAP with no skills from their issuer", o: "credential in MAP with no skills from its issuer", p: "Collect", href: "#commons/lists/skills", by: "skills" },
-      { card: "credentials", metric: "credentials_with_credit", left: true, w: "credentials with no college giving credit yet", o: "credential with no college giving credit yet", p: "Connect", href: "#commons/lists/credentials" },
-      { live: unmatchedOffers, w: "learning partner programs with no credential matched", o: "learning partner program with no credential matched", p: "Connect", href: "#commons/lists/offerings" }],
+      { gate: "credentials", left: true, w: "credentials in MAP with no skills from their issuer", o: "credential in MAP with no skills from its issuer", p: "Collect", href: "#commons/lists/credentials/inmapnoskills", by: "skills" },
+      { card: "credentials", metric: "credentials_with_credit", left: true, w: "credentials with no college giving credit yet", o: "credential with no college giving credit yet", p: "Connect", href: "#commons/lists/exhibits/nocredit" },
+      { live: function () { return counted("offerings", "unmatched"); }, w: "learning partner programs with no credential matched", o: "learning partner program with no credential matched", p: "Connect", href: "#commons/lists/offerings/unmatched" }],
     programs: [
       { card: "programs", metric: "programs_neither", w: "programs still to collect", o: "program still to collect", p: "Collect", href: "#commons/lists/programs/job/programs", by: "programs" },
       { card: "colleges", metric: "catalogs_read_in_full", left: true, w: "colleges with programs left to collect", o: "college with programs left to collect", p: "Collect", href: "#commons/lists/programs/job/topfix", by: "topfix" }],
@@ -2465,16 +2542,16 @@
     program_plos: [
       { job: "catalogdata", re: /Program outcomes ([\d,]+)/, w: "programs with no outcomes yet", o: "program with no outcomes yet", p: "Collect", href: "#commons/lists/programs/job/catalogdata", by: "catalogdata" }],
     skills: [
-      { card: "credentials", metric: "industry_skills", left: true, w: "industry credentials with no skills from their issuer", o: "industry credential with no skills from its issuer", p: "Collect", href: "#commons/lists/credentials", by: "skills" }],
+      { card: "credentials", metric: "industry_skills", left: true, w: "industry credentials with no skills from their issuer", o: "industry credential with no skills from its issuer", p: "Collect", href: "#commons/lists/credentials/noskills", by: "skills" }],
     ppm: [
-      { live: function () { return withStatus("ppm", /not yet asked/); }, w: "mappers COBI has not asked yet", o: "mapper COBI has not asked yet", p: "Collect", href: "#commons/lists/ppm" },
-      { live: function () { return withStatus("ppm", /refuses/); }, w: "mappers that refuse COBI’s reader", o: "mapper that refuses COBI’s reader", p: "Collect", href: "#commons/lists/ppm" }],
+      { live: function () { return counted("ppm", "unasked"); }, w: "mappers COBI has not asked yet", o: "mapper COBI has not asked yet", p: "Collect", href: "#commons/lists/ppm/unasked" },
+      { live: function () { return counted("ppm", "refused"); }, w: "mappers that refuse COBI’s reader", o: "mapper that refuses COBI’s reader", p: "Collect", href: "#commons/lists/ppm/refused" }],
     agency_issuers: [
-      { live: function () { return withStatus("agency_issuers", /^Not in MAP/); }, w: "issuers with no exhibit in MAP", o: "issuer with no exhibit in MAP", p: "Connect", href: "#commons/lists/agency_issuers" },
-      { live: function () { return withStatus("agency_issuers", /not yet articulated/); }, w: "issuers in MAP with no credit yet", o: "issuer in MAP with no credit yet", p: "Connect", href: "#commons/lists/agency_issuers" }],
+      { live: function () { return counted("agency_issuers", "notinmap"); }, w: "issuers with no exhibit in MAP", o: "issuer with no exhibit in MAP", p: "Connect", href: "#commons/lists/agency_issuers/notinmap" },
+      { live: function () { return counted("agency_issuers", "nocredit"); }, w: "issuers in MAP with no credit yet", o: "issuer in MAP with no credit yet", p: "Connect", href: "#commons/lists/agency_issuers/nocredit" }],
     training_agencies: [
-      { live: function () { return withStatus("training_agencies", /no articulation/); }, w: "training agencies with no credit yet", o: "training agency with no credit yet", p: "Connect", href: "#commons/lists/training_agencies" },
-      { live: function () { return withStatus("training_agencies", /^Placeholder/); }, w: "entries that name no agency", o: "entry that names no agency", p: "Curate", href: "#commons/lists/training_agencies" }],
+      { live: function () { return counted("training_agencies", "nocredit"); }, w: "training agencies with no credit yet", o: "training agency with no credit yet", p: "Connect", href: "#commons/lists/training_agencies/nocredit" },
+      { live: function () { return counted("training_agencies", "unnamed"); }, w: "entries that name no agency", o: "entry that names no agency", p: "Curate", href: "#commons/lists/training_agencies/unnamed" }],
     connections: [
       { live: function () { return queued("connections", "todo"); }, w: "connections not live yet", o: "connection not live yet", p: "Connect", href: "#commons/lists/connections/todo" }]
   };
@@ -2489,18 +2566,14 @@
 
   function queued(tab, q) {
     var b = bagFor(tab);
-    return b.ready && !b.error ? { n: b.rows.filter(function (r) { return r.queues && r.queues[q]; }).length } : null;
+    return b.ready && !b.error ? { n: b.rows.filter(function (r) { return inQueue(tab, r, q); }).length } : null;
   }
+  /* The same count for a list that always holds rows: a read that held none counts as unread. */
+  function counted(tab, q) { return bagFor(tab).rows.length ? queued(tab, q) : null; }
   /* Rows by the status the list was built with; null until the list is read, and when the read held no row. */
   function withStatus(tab, re) {
     var b = bagFor(tab);
     return b.ready && !b.error && b.rows.length ? { n: b.rows.filter(function (r) { return re.test(r.statusRaw || ""); }).length, of: b.rows.length } : null;
-  }
-  function unmatchedOffers() {
-    var b = bagFor("offerings");
-    if (!b.ready || b.error) return null;
-    var rows = b.rows.filter(function (r) { return inQueue("offerings", r, "all"); });
-    return { n: rows.filter(function (r) { return !r.credential; }).length, of: rows.length };
   }
   function goalLine(card, metric) {
     var c = ((PRIO.data || {}).card_items || []).filter(function (x) { return x.card === card; })[0];
@@ -2611,7 +2684,7 @@
     if (!L.length) box.appendChild(el("p", { class: "ccol-kn", text: "No numbers set for this list yet." }));
     L.forEach(function (q) {
       box.appendChild(el("p", { class: "ccol-kn" }, [
-        goes(el("a", { class: "ccol-kn-n", href: q.href, text: q.n == null ? "TBA" : fmt(q.n), "aria-label": (q.n == null ? "TBA" : fmt(q.n)) + " " + q.words })),
+        !q.href ? el("span", { class: "ccol-kn-p", text: q.n == null ? "TBA" : fmt(q.n) }) : goes(el("a", { class: "ccol-kn-n", href: q.href, text: q.n == null ? "TBA" : fmt(q.n), "aria-label": (q.n == null ? "TBA" : fmt(q.n)) + " " + q.words })),
         " ", el("span", { text: q.words })]));
     });
     return box;
@@ -3552,6 +3625,7 @@
     panel.appendChild(cap);
     panel.appendChild(goalNode(tab));
     if (bag.error) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: bag.error }));
+    if (bag.ready && filterUnread(tab)) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: "COBI could not read which rows this filter holds. Reload to try again." }));
     if (tab === "credentials" && state.aseError) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: state.aseError }));
     if (tab === "credentials" && state.partnerError) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: state.partnerError }));
     if (tab === "exhibits" && state.exhibitErr) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: state.exhibitErr }));
@@ -3594,11 +3668,11 @@
       var qCounts = {};
       Q.list.forEach(function (f) { qCounts[f.id] = 0; });
       bag.rows.forEach(function (r) {
-        Q.list.forEach(function (f) { if (r.queues && r.queues[f.id]) qCounts[f.id] += 1; });
+        Q.list.forEach(function (f) { if (inQueue(tab, r, f.id)) qCounts[f.id] += 1; });
       });
       var qrow = el("div", { class: "ccol-tools", role: "group", "aria-label": Q.name });
       function qBtn(id, label, n) {
-        var b = el("button", { type: "button", class: "ccol-word", "aria-pressed": state.queueFilter === id ? "true" : "false", text: label + " (" + fmt(n) + ")" });
+        var b = el("button", { type: "button", class: "ccol-word", "aria-pressed": state.queueFilter === id ? "true" : "false", text: label + (n == null ? "" : " (" + fmt(n) + ")") });
         b.addEventListener("click", function () {
           state.queueFilter = tab === "credentials" && state.queueFilter === id ? "all" : id;
           state.visible = PAGE;
@@ -3611,7 +3685,7 @@
       if (tab === "credentials") qrow = tools;
       else qBtn("all", Q.all, bag.rows.filter(function (r) { return inQueue(tab, r, "all"); }).length);
       Q.list.forEach(function (f) {
-        if (qCounts[f.id] || state.queueFilter === f.id) qBtn(f.id, f.label, qCounts[f.id]);
+        if (qCounts[f.id] || state.queueFilter === f.id) qBtn(f.id, f.label, f.file && state.unmarked[tab] ? null : qCounts[f.id]);
       });
     }
     var queue = uncurated(SERVER[tab] ? bag.rows : rowsAll);
@@ -3684,10 +3758,11 @@
     var showProposed = !meta.readOnly && !colHidden(tab, "proposed");
     var showStatus = !meta.readOnly && !colHidden(tab, "status");
     function px(w) { return typeof w === "number" ? w + "px" : w; }
-    var itemDefault = meta.readOnly ? "39%" : showProposed ? (SUBJECT_COL[tab] ? "38%" : "44%") : (showSubject ? "60%" : "75%");
+    /* The mappers list has four columns: its shares used to add up to 110%, which left its Status none. */
+    var itemDefault = tab === "ppm" ? "34%" : meta.readOnly ? "39%" : showProposed ? (SUBJECT_COL[tab] ? "38%" : "44%") : (showSubject ? "60%" : "75%");
     colg.appendChild(el("col", state.widths.item || !(state.widths.status || state.widths.sure) ? { style: "width:" + px(state.widths.item || itemDefault) } : {}));
-    if (showSubject) colg.appendChild(el("col", { style: "width:" + px(state.widths.subject || "16%") }));
-    if (tab === "ppm") colg.appendChild(el("col", { style: "width:26%" }));
+    if (showSubject) colg.appendChild(el("col", { style: "width:" + px(state.widths.subject || "18%") }));
+    if (tab === "ppm") colg.appendChild(el("col", { style: "width:20%" }));
     if (tab === "connections") {
       colg.appendChild(el("col", { style: "width:" + px(state.widths.stands || "20%") }));
       colg.appendChild(el("col", state.widths.owner ? { style: "width:" + px(state.widths.owner) } : {}));
@@ -3697,13 +3772,14 @@
       colg.appendChild(el("col", { style: "width:" + px(state.widths.credential || "23%") }));
       colg.appendChild(el("col", state.widths.sure ? { style: "width:" + px(state.widths.sure) } : {}));
     }
-    if (showProposed) colg.appendChild(el("col", showStatus ? { style: "width:" + px(state.widths.proposed || (SUBJECT_COL[tab] ? "32%" : "40%")) } : {}));
+    if (tab === "held_codes") ["held", "at"].forEach(function (k) { colg.appendChild(el("col", { style: "width:" + px(state.widths[k] || "18%") })); });
+    if (showProposed) colg.appendChild(el("col", showStatus ? { style: "width:" + px(state.widths.proposed || (tab === "ppm" ? "24%" : SUBJECT_COL[tab] ? "30%" : "40%")) } : {}));
     if (showStatus) colg.appendChild(el("col", state.widths.status ? { style: "width:" + px(state.widths.status) } : {}));
     table.appendChild(colg);
     var thead = el("thead");
     var hr = el("tr");
     function th(cls, col, label, left) {
-      var cell = el("th", { scope: "col", class: cls || "", "aria-sort": state.sortCol === col ? (state.sortDir === 1 ? "ascending" : "descending") : "none" });
+      var cell = el("th", { scope: "col", class: cls || "", "aria-sort": state.sortCol !== col ? "none" : (state.sortDir === 1) === !NUMBER_COL[col] ? "ascending" : "descending" });
       var wrapH = el("div", { style: "position:relative;padding-right:12px" });
       wrapH.appendChild(headerBtn(col, label));
       wrapH.appendChild(grip(col, { sure: "How sure", stands: "Where it stands", owner: "Who owns it" }[col] || ""));
@@ -3726,6 +3802,7 @@
       hr.appendChild(th("", "credential", "Credential it matches"));
       hr.appendChild(th("", "sure", "How sure"));
     }
+    if (tab === "held_codes") { hr.appendChild(th("", "held", "Courses held")); hr.appendChild(th("", "at", "Colleges")); }
     if (showProposed) hr.appendChild(th("", "proposed", "Proposed title"));
     if (showStatus) hr.appendChild(th("", "status", "Status"));
     thead.appendChild(hr);
@@ -3755,6 +3832,7 @@
         tr.appendChild(el("td", { class: "ccol-left", text: r.credential || "None yet" }));
         tr.appendChild(el("td", { class: "ccol-center" }, [r.sure == null ? "—" : bar100(r.sure, r.credential)]));
       }
+      if (tab === "held_codes") [r.held, r.at].forEach(function (n) { tr.appendChild(el("td", { class: "ccol-center", text: fmt(n) })); });
       if (showSubject) tr.appendChild(el("td", { class: "ccol-center", text: commonSubject(tab, r) }));
       if (tab === "ppm") {
         var linkTd = el("td");
