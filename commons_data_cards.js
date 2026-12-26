@@ -61,43 +61,43 @@
     var L = [];
     /* Catalog source: the scout where it checked the college, else the registry link the capture read. */
     if (c.scout) L.push({ key: "catalog", label: "Catalog source", state: "Held",
-      lines: [["Who or what", "The source scout, wave " + (c.scout.wave || "not recorded")], ["Last run", c.scout.checked_at ? H.when(c.scout.checked_at) : NOT], ["Cost", NOT]] });
+      lines: [["Run by", "The source scout, wave " + (c.scout.wave || "not recorded")], ["Last run", c.scout.checked_at ? H.when(c.scout.checked_at) : NOT], ["Cost", NOT]] });
     else if (c.platform) L.push({ key: "catalog", label: "Catalog source", state: "Held",
-      lines: [["Who or what", "The program source registry's catalog link, read by the program requirements capture"],
+      lines: [["Run by", "The program source registry's catalog link, read by the program requirements capture"],
         ["Last run", c.read_at ? H.when(c.read_at) + " (the capture)" : NOT], ["Cost", NOT]] });
-    else L.push({ key: "catalog", label: "Catalog source", state: "Not known", lines: [["Who or what", NOT], ["Last run", NOT], ["Cost", NOT]] });
+    else L.push({ key: "catalog", label: "Catalog source", state: "Not known", lines: [["Run by", NOT], ["Last run", NOT], ["Cost", NOT]] });
 
     /* Program requirements: the capture and extraction, the model each record names, the run's receipt. */
     if (pr) {
       var models = Object.keys(pr.models || {});
       var wf = ((top.program_reader || {}).workflows || []).join(", or ");
       L.push({ key: "programs", label: "Program requirements", state: "Held",
-        lines: [["Who or what", "The program requirements reader for " + (H.platformWord(pr.platform) || "its") + " catalogs: a capture, then extraction by "
+        lines: [["Run by", "The program requirements reader for " + (H.platformWord(pr.platform) || "its") + " catalogs: a capture, then extraction by "
             + (models.length ? models.join(" and ") : "a model the records do not name") + ", " + H.fmt(pr.records) + " records filed"],
           ["Workflow", (wf ? wf + " (the receipt does not say which)" : NOT) + (pr.run ? "; GitHub Actions run " + pr.run : "")],
           ["Last run", pr.at ? H.when(pr.at) : NOT], ["Cost", pr.cost_usd != null ? money(pr.cost_usd) + ", from the run's receipt" : NOT]] });
-    } else L.push({ key: "programs", label: "Program requirements", state: "Not read yet", lines: [["Who or what", NOT], ["Last run", NOT], ["Cost", NOT]] });
+    } else L.push({ key: "programs", label: "Program requirements", state: "Not read yet", lines: [["Run by", NOT], ["Last run", NOT], ["Cost", NOT]] });
 
     /* Course SLOs and objectives: the course outcomes reader, which opens pages and calls no model. */
     var lo = ((H.liveOf(M, c) || {}).outcomes) || {}, sloR = top.slo_reader || {};
     if (sr) L.push({ key: "slos", label: "Course SLOs and objectives", state: "Held", word: ["The SLO and objective courses collected", { k: "slos" }],
-      lines: [["Who or what", "The course outcomes reader (" + (sloR.script || NOT) + "), reading " + (H.platformWord(sr.system) || "the outline system") + ": " + outlineWord(sr.source_kind)],
+      lines: [["Run by", "The course outcomes reader (" + (sloR.script || NOT) + "), reading " + (H.platformWord(sr.system) || "the outline system") + ": " + outlineWord(sr.source_kind)],
         ["Workflow", (sloR.workflow || NOT) + (sr.run ? "; GitHub Actions run " + sr.run : "")],
         ["Last run", sr.at ? H.when(sr.at) : NOT], ["Cost", sloR.cost || NOT]] });
     else if (lo.slo_courses || lo.objective_courses) L.push({ key: "slos", label: "Course SLOs and objectives", state: "Held", word: ["The SLO and objective courses collected", { k: "slos" }],
-      lines: [["Who or what", "Not recorded: the database count holds them, and no committed read names this college"],
+      lines: [["Run by", "Not recorded: the database count holds them, and no committed read names this college"],
         ["Last run", lo.slo_loaded_at ? H.when(lo.slo_loaded_at) + " (loaded)" : NOT], ["Cost", NOT]] });
-    else L.push({ key: "slos", label: "Course SLOs and objectives", state: "Not read yet", lines: [["Who or what", NOT], ["Last run", NOT], ["Cost", NOT]] });
+    else L.push({ key: "slos", label: "Course SLOs and objectives", state: "Not read yet", lines: [["Run by", NOT], ["Last run", NOT], ["Cost", NOT]] });
 
     /* Program PLOs: filed with each program record by the same reader, so its cost is the same run's. */
     var n = k.plo_programs || 0;
     if (pr && n) L.push({ key: "plos", label: "Program PLOs", state: "Held", word: [H.fmt(n) + (n === 1 ? " program record carries" : " program records carry") + " PLOs", { k: "plos" }],
-      lines: [["Who or what", "The program requirements reader, with each program record (the same run)"], ["Last run", pr.at ? H.when(pr.at) : NOT],
+      lines: [["Run by", "The program requirements reader, with each program record (the same run)"], ["Last run", pr.at ? H.when(pr.at) : NOT],
         ["Cost", "Part of the program requirements read; not recorded apart"]] });
     else if (pr) L.push({ key: "plos", label: "Program PLOs", state: "None found when looked for",
       note: "The program requirements reader files a program's PLOs with its record; none of this college's committed records carries any.",
-      lines: [["Who or what", "The program requirements reader, with each program record"], ["Last run", pr.at ? H.when(pr.at) : NOT], ["Cost", "Part of the program requirements read; not recorded apart"]] });
-    else L.push({ key: "plos", label: "Program PLOs", state: "Not read yet", lines: [["Who or what", NOT], ["Last run", NOT], ["Cost", NOT]] });
+      lines: [["Run by", "The program requirements reader, with each program record"], ["Last run", pr.at ? H.when(pr.at) : NOT], ["Cost", "Part of the program requirements read; not recorded apart"]] });
+    else L.push({ key: "plos", label: "Program PLOs", state: "Not read yet", lines: [["Run by", NOT], ["Last run", NOT], ["Cost", NOT]] });
     return L;
   }
 
@@ -170,7 +170,7 @@
     function card(key, h, kids) { var s = H.section(h, kids); s.classList.add("cdc-card"); s.setAttribute("data-card", key); return s; }
     function word(w) { return w ? el("p", { cls: "cdd-of cdd-dsword cdc-word" }, [H.paneWord(w[0], w[1], c.id)]) : null; }
 
-    out.push(card("how", "How it's collected", [el("p", { cls: "cdd-src", text: "Who or what collected each lane, its last run and its cost, from the committed receipts. A piece no file records says so." })]
+    out.push(card("how", "Collection method", [el("p", { cls: "cdd-src", text: "Run by collected each lane, its last run and its cost, from the committed receipts. A piece no file records says so." })]
       .concat(lanes(M, c, H).map(function (l) {
         return el("div", { cls: "cdc-lane", "data-lane": l.key }, [el("h4", { text: l.label }), el("p", { cls: "cdd-state", text: l.state }),
           l.note ? el("p", { cls: "cdd-of", text: l.note }) : null, H.dl(l.lines), word(l.word)]);

@@ -27,6 +27,7 @@
  "card_actions.test.js": 0.5,
  "card_raci.test.js": 0.7,
  "card_updates.test.js": 0.7,
+ "cc_direct_headings.test.js": 14.0,
  "cc_exhibit_path_chips.test.js": 20.0,
  "cc_how_it_works.test.js": 14.0,
  "cc_slide_deck.test.js": 14.0,

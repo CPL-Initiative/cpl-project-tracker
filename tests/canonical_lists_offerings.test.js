@@ -70,7 +70,7 @@ const n = (x) => x.toLocaleString("en-US");
   press(/^Matched to a credential/).click();
   check("(filter) Matched to a credential shows each one", note().includes("of " + n(matched) + " loaded"));
   const heads = Array.from(v.d.querySelectorAll(".ccol-table thead th")).map((x) => x.textContent.trim());
-  check("(columns) program, who teaches it, the credential and how sure", heads.length === 4 && /Taught by/.test(heads[1]) && /Credential/.test(heads[2]) && /How sure/.test(heads[3]));
+  check("(columns) program, who teaches it, the credential and how sure", heads.length === 4 && /Taught by/.test(heads[1]) && /Credential/.test(heads[2]) && /Confidence/.test(heads[3]));
   check("(columns) the body rows match the header", v.d.querySelector("tbody tr").children.length === 4);
   const sure = () => Array.from(v.d.querySelectorAll("tbody tr")).map((t) => +(/(\d+) of 100/.exec(t.lastChild.textContent + t.lastChild.innerHTML) || [0, 0])[1]);
   v.d.querySelectorAll(".ccol-table thead th")[3].querySelector("button").click();

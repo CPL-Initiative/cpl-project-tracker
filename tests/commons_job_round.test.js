@@ -429,7 +429,7 @@ function mount(opt) {
   p = mount(Object.assign({ job: "foldretire" }, FF())); await p.open();
   check("(T) ⭐ the surest retirement is first, with where its courses went", p.item() === "BIOL M1010 Sure" && !!p.btn("Save: retire BIOL M1010") && /D College Z 1, Old, to ARTS 210/.test(p.all()), p.all().slice(0, 300));
   await p.press(p.key("c")); await p.press(p.$(".ccol-round-form .ccol-next"));
-  check("(T) ⭐ keeping one needs its reason, and the box says so", p.writes().length === 0 && p.said() === "Say why it stays." && /Why it stays/.test(p.all()), p.said());
+  check("(T) ⭐ keeping one needs its reason, and the box says so", p.writes().length === 0 && p.said() === "Say why it stays." && /Reason it stays/.test(p.all()), p.said());
   p.$("#ccol-round-why").value = "A college still offers it"; p.$("#ccol-round-why").dispatchEvent(new p.w.Event("input", { bubbles: true })); await p.press(p.$(".ccol-round-form .ccol-next"));
   const kv = last(p) && JSON.parse(last(p).body[0].value);
   check("(T) ⭐ the reason saves with it, and the default retires in one row", kv && kv.ruling === "keep" && kv.words === "A college still offers it" && last(p).body[0].course_id === "_CID_FOLD_RETIRE::BIOL M1010" && last(p).body[0].field === "cid_pattern_fold_retire", JSON.stringify(kv));

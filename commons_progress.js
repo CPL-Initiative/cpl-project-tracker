@@ -374,7 +374,7 @@
     var parts = h.section("progress:parts", spec.partsTitle || "Parts", doneN + " of " + spec.parts.length + " done", [grid],
       { cls: "prh-pg-parts", h: "h4" });
 
-    var side = el("aside", { cls: "prh-pg-side", "aria-label": "What happens next" });
+    var side = el("aside", { cls: "prh-pg-side", "aria-label": "Next steps" });
     if (!Q) {
       var unread = h.section("progress:next", "Next step", null, [
         el("p", { text: missingText(["Q"], x, S) + " The next step, the calls and what changed come from it; the milestones and parts are read live." })],

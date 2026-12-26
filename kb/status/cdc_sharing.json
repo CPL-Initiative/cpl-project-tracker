@@ -748,10 +748,10 @@
   },
   {
    "id": "collection_method",
-   "name": "How it's collected",
+   "name": "Collection method",
    "labels": [
-    "How it's collected",
-    "Who or what",
+    "Collection method",
+    "Run by",
     "Workflow",
     "Last run"
    ],

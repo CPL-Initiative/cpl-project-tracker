@@ -724,7 +724,7 @@
     return el("div", { cls: "eta-pop eta-assume", "data-eta-assumptions": "" }, [el("p", { cls: "eta-note", text: ASSUMPTIONS_INTRO }),
       el("div", { cls: "eta-scroll", role: "region", "aria-label": "Assumptions", tabindex: "0" }, [el("table", { cls: "eta-table" }, [
         el("colgroup", null, [el("col", { style: "width:16%" }), el("col", { style: "width:14%" }), el("col", { style: "width:12%" }), el("col", { style: "width:14%" }), el("col", { style: "width:44%" })]),
-        el("thead", null, [el("tr", null, ["Connection", "Start", "Catalog programs", "Student learning outcomes (SLOs) and objectives", "What we assume"].map(function (h) { return el("th", { scope: "col", text: h }); }))]), tb])])]);
+        el("thead", null, [el("tr", null, ["Connection", "Start", "Catalog programs", "Student learning outcomes (SLOs) and objectives", "Assumptions"].map(function (h) { return el("th", { scope: "col", text: h }); }))]), tb])])]);
   }
 
   function spend(d) { return (apiCost(d) || 0) + (topups(d) || []).reduce(function (a, b) { return a + b; }, 0); }
@@ -968,7 +968,7 @@
     var g = el("div", { cls: "eta-tiles" });
     tiles.forEach(function (t) { g.appendChild(el("div", { cls: "eta-cell" }, [el("p", { cls: "eta-v", text: t[0] }), el("h5", { text: t[1] }), el("p", { cls: "eta-note", text: t[2] })])); });
     var cost = st.cost_usd && st.passed_at_read ? "Cost, where a college's read recorded one: " + usd(st.cost_usd / st.passed_at_read) + " per program that passed when it was read (" + usd(st.cost_usd) + " over " + fmt(st.passed_at_read) + " programs at " + fmt(st.cost_receipts) + " colleges)." : "";
-    return el("section", { cls: "eta-sub", "aria-labelledby": "eta-prog-h" }, [el("h4", { id: "eta-prog-h", text: "How far we have come" }), g,
+    return el("section", { cls: "eta-sub", "aria-labelledby": "eta-prog-h" }, [el("h4", { id: "eta-prog-h", text: "Progress so far" }), g,
       el("p", { cls: "eta-note", text: "Person-confirmed program records are not a Phase 1 target and are not shown here. " + cost })]);
   }
 
@@ -993,7 +993,7 @@
     } else {
       rows = LEVERS.filter(function (l) { return l.phase === S.phase; }).map(function (l) { return [l.name, l.status, l.replaces, "Not dated"]; });
     }
-    var heads = S.phase === "1" ? ["Dataset", "Collected", "Pace", "ETA"] : [S.phase === "2" ? "Partner feed" : "Connection", "Status", "What a connection would replace", "Dated?"];
+    var heads = S.phase === "1" ? ["Dataset", "Collected", "Pace", "ETA"] : [S.phase === "2" ? "Partner feed" : "Connection", "Status", "Work a connection would replace", "Dated?"];
     var tb = el("tbody");
     rows.forEach(function (r) { tb.appendChild(el("tr", null, [el("th", { scope: "row", text: r[0] })].concat(r.slice(1).map(function (v) { return el("td", { text: v }); })))); });
     return el("section", { cls: "eta-sub", "aria-labelledby": "eta-ds-h" }, [el("h4", { id: "eta-ds-h", text: "Datasets in this phase" }),

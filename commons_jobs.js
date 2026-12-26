@@ -365,7 +365,7 @@
     sign(function (c) { return c.why.part && !c.why.later; }, "it is the first part of a sequence", "are the first part of a sequence");
     sign(function (c) { return c.why.step; }, "its level, lab or step differs", "differ by level, lab or step");
     if (text.length) signs.push((n === 1 ? "its description reads" : "on average the descriptions read") + " closer to the C-ID descriptor than " + Math.round(mean(text.map(function (c) { return c.near; }))) + " of every 100 courses already folded");
-    return [{ label: "", lines: ["What a person looks at: " + signs.join("; ") + "."] },
+    return [{ label: "", lines: ["Signs to check: " + signs.join("; ") + "."] },
       { label: "The local courses held", lines: L.slice(0, 8).map(function (c) { return c.name + (c.r.units ? " (" + c.r.units + " units)" : ""); }).concat(n > 8 ? ["and " + (n - 8) + " more; Change one course names them all"] : []) }];
   }
   function foldlookRows(item, ans) {
@@ -418,7 +418,7 @@
   }
   function foldretireFacts(item) {
     var L = item.moved;
-    return L.length ? [{ label: "Where its courses went", named: true, lines: L.slice(0, 8).map(function (r) { return r.college + " " + r.course + ", " + r.title + ", to " + r.target + " " + (r.target_title || ""); }).concat(L.length > 8 ? ["and " + (L.length - 8) + " more"] : []) }] : [];
+    return L.length ? [{ label: "New home of its courses", named: true, lines: L.slice(0, 8).map(function (r) { return r.college + " " + r.course + ", " + r.title + ", to " + r.target + " " + (r.target_title || ""); }).concat(L.length > 8 ? ["and " + (L.length - 8) + " more"] : []) }] : [];
   }
   function foldretireRows(item, ans) {
     var J = RULINGS.foldretire;
@@ -608,7 +608,7 @@
   function codesOrder(a, b) { return codesBand(b.conf) - codesBand(a.conf) || b.n - a.n || (a.key < b.key ? -1 : 1); }
   function codesLine(item) { return (item.name ? (item.renamed ? "Named " + item.name + " by a person" : "Printed as " + item.name) : "No printed name on file") + " at " + count(item.open.length, "college", "colleges") + ", " + count(item.n, "credit course", "credit courses") + "."; }
   function codesFacts(item) {
-    var out = [{ label: "Where it is taught", lines: item.open.map(function (o) { return o.college + ", " + o.code + ": " + count(o.n, "credit course", "credit courses") + (o.renamed && !item.renamed ? ", named " + o.name + " by a person" : "") + (item.found ? ", " + o.now : ""); }) }];
+    var out = [{ label: "Taught at", lines: item.open.map(function (o) { return o.college + ", " + o.code + ": " + count(o.n, "credit course", "credit courses") + (o.renamed && !item.renamed ? ", named " + o.name + " by a person" : "") + (item.found ? ", " + o.now : ""); }) }];
     if (item.also.length) out.push({ label: "Other names for this code at other colleges", lines: item.also.slice(0, 5).map(function (t) { return t[0] + " (" + (t[1].length > 3 ? count(t[1].length, "college", "colleges") : t[1].join(", ")) + ")"; }) });
     else if (item.titles.length) out.push({ label: "Some courses under this code", lines: item.titles.slice(0, 5) });
     return out;
@@ -702,7 +702,7 @@
       return { key: c.id, title: c.r.title || "", now: item.key, into: [(c.r.target + " " + (c.r.target_title || "")).trim()], open: [c], reads: [], other: item.reads[0].ruling === "keep" && !c.why.rule ? "fold" : "keep", answers: c.why.rule ? [ROUNDS.foldlook.answers[1]] : null, round: ROUNDS.foldlook };
     } };
   ROUNDS.foldretire = { items: foldretireItems, said: foldretireSaid, lacks: foldretireLacks, line: foldretireLine, facts: foldretireFacts, check: foldCheck(RULINGS.foldretire, foldretireRows), rule: RULINGS.foldretire, noun: "M-ID", hold: "_CCR_LIST::foldretire::",
-    rows: foldretireRows, answers: [["retire", "Retire it"], ["keep", "Keep it"]], why: function (ruling) { return ruling === "keep" ? "Why it stays" : ""; }, note: "A save deletes nothing. The number retires at the next re-mint.",
+    rows: foldretireRows, answers: [["retire", "Retire it"], ["keep", "Keep it"]], why: function (ruling) { return ruling === "keep" ? "Reason it stays" : ""; }, note: "A save deletes nothing. The number retires at the next re-mint.",
     after: function (x, ans) { return "Saved: " + (ans.ruling === "keep" ? x.key + " stays." : x.key + " retires at the next re-mint. Nothing is deleted."); } };
   ROUNDS.nosubj = { items: nosubjItems, said: nosubjSaid, lacks: function (item, ans) { return ans.to[0] ? "" : "Choose a common subject."; }, line: function (item) { return (item.issuer ? "Issuer: " + item.issuer + ". " : "") + item.why; },
     facts: nosubjFacts, check: nosubjCheck, noun: "credential", hold: "_CCR_LIST::nosubj::", rows: nosubjRows, answers: [["move", "Give it a common subject"]], to: "Its common subject",
@@ -929,7 +929,7 @@
       + (into ? "" : " The daily update carries it.");
   }
   ROUNDS.title = { reach: titleReach, names: "titles", said: titleSaid, lacks: titleLacks, line: titleLine, facts: titleFacts, check: titleCheck, after: titleAfter, noun: "exhibit title", hold: "_CCR_LIST::title::", answers: [["name", "Correct its name"]],
-    lines: { agency: { label: "Its issuing agency", more: "Another issuing agency (optional)", known: "agency" }, school: { label: "Where it is taught", more: "Another training site (optional)", known: "school" } },
+    lines: { agency: { label: "Its issuing agency", more: "Another issuing agency (optional)", known: "agency" }, school: { label: "Taught at", more: "Another training site (optional)", known: "school" } },
     note: "A save files this title’s name, its issuing agency or where it is taught.", find: "Find an exhibit title", nameIs: "Its name", reads: "the exhibit titles",
     ask: "Type words from an exhibit title, or from a MAP title under it.", none: function () { return "No exhibit title, and no MAP title under one, holds all of those words."; } };
 

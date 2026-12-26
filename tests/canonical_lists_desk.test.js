@@ -150,14 +150,14 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   j.click("#ccol-ai-copy"); await settle();
   check("(J) with no clipboard the page says how to copy", /Select the prompt above and copy it\./.test(txt(j.$("#ccol-ai"))));
   j.click("#ccol-ai-back");
-  check("(J) Back to the jobs", !!li() && txt(j.$("#ccol-desk-h")) === "What needs attention next");
+  check("(J) Back to the jobs", !!li() && txt(j.$("#ccol-desk-h")) === "Next priorities");
   await j.go("courses/job/misfile");
   const codes = () => j.$$(".ccol-table tbody tr").map((r) => (/[A-Z]+ M\d{4}/.exec(txt(r)) || [])[0]).join();
   check("(J) ⭐ the job's address filters the list to what is still open", codes() === "BIOL M1001" && j.L.opened().job === "misfile", codes());
   check("(J) ⭐ the line says the job, the count and what the list does not carry", /^Filtered to job 1, Job misfile: 1 row, the courses with no ruling yet\. 1 more is not on this list now\. Clear the job filter$/.test(txt(j.$("#ccol-job-line"))), txt(j.$("#ccol-job-line")));
   const W = txt(j.$("#ccol-ai"));
   check("(J) ⭐ the job is beside its rows: its round first, then its own words, and the line that names a first item is left to the round", txt(j.$("#ccol-desk-h")) === "Work it here" && !!j.$("#ccol-round") &&
-    /About this job.*What holds: Nothing moves before the next re-mint\./.test(W) && !/Start with:/.test(W), W);
+    /About this job.*On hold: Nothing moves before the next re-mint\./.test(W) && !/Start with:/.test(W), W);
   check("(J) no way back is offered while the job is in view", !j.$("#ccol-job-show"));
   j.click(".ccol-table tbody .ccol-item-btn");
   check("(J) ⭐ a row's Details take the job's place, the filter stays, and the job is one press away", !j.$("#ccol-desk") && codes() === "BIOL M1001" && !!j.$("#ccol-job-show"));

@@ -225,7 +225,7 @@
     credentials: {
       label: "Credentials",
       mission: "Licenses, certifications and training matched to issuers, skills and credit to support recognition of what people have already earned",
-      codeLabel: "Issuer",
+      codeLabel: "Catalog ID",
       canonical: "A catalog, with names as each issuer publishes them.",
       source: "kb/it_ai_credential_catalog.json",
       where: "kb/it_ai_credential_catalog.json",
@@ -1002,7 +1002,7 @@
       function section(k) { return /^CCR/.test(P[k] && P[k].section || "") ? P[k].section : ""; }
       return { row: r, fields: [
         ["Name in the handbook", at.names.filter(function (n) { return n !== name; }).join("; ")],
-        ["What the handbook includes", r.areas || ""],
+        ["Included in the handbook", r.areas || ""],
         ["Degree the handbook asks for", (r.types || []).map(function (t) { return file.types[t]; }).join(". Also: ")],
         ["Title 5 rule", rules.map(own).join("; ")],
         ["Title 5 section", r.cite || rules.map(section).filter(Boolean).join("; ")],
@@ -1122,7 +1122,7 @@
       secondary: "",
       fields: fieldsOf([
         ["M-ID", id],
-        ["How to read this id", "M-ID: it starts with M and four digits."],
+        ["Number format", "M-ID: it starts with M and four digits."],
         ["Units", r[4] == null ? "" : String(r[4])],
         ["Local subject codes on this course", r[2] || ""],
         ["Index kind", "Course"]
@@ -1322,7 +1322,7 @@
         ["Common subject", subj],
         ["C-ID", cid],
         ["Saved note", note],
-        ["Why this group", g.rung_why || ""]
+        ["Reason for this group", g.rung_why || ""]
       ])
     };
   }
@@ -1383,7 +1383,7 @@
           behind: { courses: h.local_courses || [], colleges: names, ids: h.ids || [] },
           fields: fieldsOf([
             ["Proposed issuer", h.issuer],
-            ["Where the proposal comes from", h.from],
+            ["Source of the proposal", h.from],
             ["Official name", h.needs_official_name ? "No issuer page on file names it yet. Check the name before you save it." : ""],
             ["Title someone saved", h.saved],
             ["Colleges that hold it", ((h.colleges && h.colleges.length ? h.colleges : h.art) || []).map(function (i) { return names[i] || ""; }).filter(Boolean).join(", ")],
@@ -1594,12 +1594,12 @@
         statusRaw: "Waiting for a rename" + (why ? ": " + why : ""),
         pending: { kind: "rename", raws: [], proposed: esc(r.proposed).trim(), issuer: esc(r.issuer), current: r.current, built: built },
         fields: fieldsOf([["Issuer", r.issuer]].concat(fields, [
-          ["What a rename does", "The old title stays as a search alias, and its local titles, colleges and students move with it."]])) });
+          ["Effect of a rename", "The old title stays as a search alias, and its local titles, colleges and students move with it."]])) });
     }
     (rel.batches || []).forEach(function (b) {
       (b.rows || []).forEach(function (r) {
         add(r, esc(r.kind_label).toLowerCase() + (r.why ? ", " + r.why : ""), [
-          ["How this issuer's titles read", b.format],
+          ["Title format of this issuer", b.format],
           ["The ruling", rule.words ? (rule.date ? rule.date + ": " : "") + rule.words : ""],
           ["Local titles", fmt(r.locals)],
           ["Colleges that articulate it", r.adopted ? fmt(r.adopted) : "None in MAP"]]);
@@ -1618,7 +1618,7 @@
   function renamedRows(list) {
     return (list || []).filter(function (r) { return r && r.title; }).map(function (r) {
       return { title: r.title, uid: "renamed:" + r.title, code: "", primary: "", queues: { renamed: true }, record: "kb/exhibits_review.json",
-        statusRaw: "Renamed title: " + r.kind, fields: fieldsOf([["What happened", r.words]]) };
+        statusRaw: "Renamed title: " + r.kind, fields: fieldsOf([["Change", r.words]]) };
     });
   }
   function loadExhibits() {
@@ -2019,7 +2019,7 @@
             fields: fieldsOf([
               ["Credential key", key],
               ["Line kind", line[1] || ""],
-              ["Source", rec.u || ""]
+              ["Registry record", rec.u || ""]
             ])
           });
         });
@@ -2057,11 +2057,11 @@
           title: esc(x.name), statusRaw: "", code: x.id, stands: cap(x.status), owner: x.owner_role || "Not named",
           queues: live ? { live: 1 } : x.status === "not needed" ? {} : { todo: 1 },
           fields: fieldsOf([
-            ["Where it stands", cap(x.status)],
-            [live ? "What it replaces" : "What it would replace", x.replaces],
-            ["Who owns it", x.owner_role],
+            ["Status", cap(x.status)],
+            [live ? "Work it replaces" : "Work it would replace", x.replaces],
+            ["Owner", x.owner_role],
             ["Covers", { statewide: "Statewide", district: "One district", per_college: "Each college on its own" }[x.scope] || ""],
-            ["How often it updates", x.cadence],
+            ["Update schedule", x.cadence],
             ["Agreement", x.agreement_name ? x.agreement_name + " (" + x.agreement_status + ")" : ""]
           ])
         };
@@ -2096,15 +2096,15 @@
             ["Local subject code", c.code],
             ["College", c.college],
             ["Name the college prints for it", c.name],
-            ["Where the name comes from", c.nameFrom],
+            ["Source of the name", c.nameFrom],
             ["Common subject", c.none ? "None. It is marked as not a subject." : c.common ? c.common + " " + c.subject + (c.open ? ", not curated" : "") : ""],
-            ["Where the common subject comes from", c.from],
-            ["What its name says", c.elsewhere ? fmt(c.elsewhere.n) + " colleges file this name under " + c.elsewhere.code + " " + c.elsewhere.subject + ", and " + fmt(c.elsewhere.own) + " under " + c.common : ""],
+            ["Source of the common subject", c.from],
+            ["Subject this name points to", c.elsewhere ? fmt(c.elsewhere.n) + " colleges file this name under " + c.elsewhere.code + " " + c.elsewhere.subject + ", and " + fmt(c.elsewhere.own) + " under " + c.common : ""],
             ["Confidence", c.sure == null ? "" : c.sure + " of 100"],
             ["Credit courses", c.credit ? fmt(c.credit) : ""],
             ["Noncredit courses", c.noncredit ? fmt(c.noncredit) : ""],
             ["Courses in the catalog", c.catalog ? fmt(c.catalog) : ""],
-            ["Where it is listed", c.side === "both" ? "The college's catalog and the state course list" : c.side === "catalog" ? "The college's catalog only" : "The state course list only"]
+            ["Listed in", c.side === "both" ? "The college's catalog and the state course list" : c.side === "catalog" ? "The college's catalog only" : "The state course list only"]
           ])
         };
       });
@@ -2122,7 +2122,7 @@
             ["Common subject", t.common_code ? stands.trim() : ""],
             ["State noncredit categories of its courses", (t.categories || []).map(function (c) { return c[0] + " (" + fmt(c[1]) + ")"; }).join("; ")],
             ["Headings as printed", (t.printed_as || []).join("; ")],
-            ["Where it is printed", (t.members || []).map(function (m) { return (names[m.college] || m.college) + ", " + m.code + ": " + m.heading; }).join("; ")]
+            ["Printed in", (t.members || []).map(function (m) { return (names[m.college] || m.college) + ", " + m.code + ": " + m.heading; }).join("; ")]
           ]) };
       });
       return { rows: rows, total: rows.length };
@@ -2171,7 +2171,7 @@
             ["School or college", o.institution],
             ["Taught by", OFFER_WORD[o.taught_by] || o.taught_by],
             ["Provider, as recorded", o.provider],
-            ["Why it matches", OFFER_WHY[o.match_flag] || o.match_flag],
+            ["Reason for the match", OFFER_WHY[o.match_flag] || o.match_flag],
             ["Credential the school names", o.credential_stated],
             ["Hours", o.hours],
             ["Area of study", o.cip_title],
@@ -3524,7 +3524,7 @@
   function deskTitle() {
     var A = state.ai || {}, it = A.job && jobHere(A.job);
     if (state.desk !== "assist") return "Arrange lists";
-    return A.view === "prompt" && it ? "Prompt " + jobTable().bot(it).area + " bot" : A.view ? "Work it here" : "What needs attention next";
+    return A.view === "prompt" && it ? "Prompt " + jobTable().bot(it).area + " bot" : A.view ? "Work it here" : "Next priorities";
   }
   /* ── The job round (step 4b): one item of the job beside its list, ten to a batch, the most confident first. The answers, their
      words and the saved row are the job's own (commons_jobs.js rounds); saving, holding and taking back are commons_save.js. Nothing
@@ -3619,7 +3619,7 @@
     });
   }
   function roundHold() {
-    var st = state.round, x = st.items[st.i], note = typeof window.prompt === "function" ? window.prompt("Why hold it? (optional)", "") : "";
+    var st = state.round, x = st.items[st.i], note = typeof window.prompt === "function" ? window.prompt("Reason for holding it (optional)", "") : "";
     if (note === null) return Promise.resolve();
     var row = saver().holdRow(st.K.hold + x.key, note || "held");
     return roundSend(st, function () {
@@ -3737,7 +3737,7 @@
     }
     if (sub && x.open.length > 1) {
       box.appendChild(el("p", { text: "Give one course an answer of its own. The others stay in this item." }));
-      pick("ccol-round-course", "Which course", x.open.map(function (c) { return [c.id, c.name || c.id + " " + titleOf(c.id)]; }), E.course, function (v) { E.course = v; });
+      pick("ccol-round-course", "Course", x.open.map(function (c) { return [c.id, c.name || c.id + " " + titleOf(c.id)]; }), E.course, function (v) { E.course = v; });
     }
     var own = it.answers || K.answers;
     if (!own.some(function (a) { return a[0] === E.ruling; })) E.ruling = own[0][0];   /* the course chosen may allow fewer answers (COBIx on #5489) */
@@ -3892,7 +3892,7 @@
     }
     box.appendChild(metricNode({ metric: it.metric, lines: it.metric_lines }) || el("span"));
     if (whyOf(it)) box.appendChild(el("div", { text: whyOf(it) }));
-    [["Start with", "Start with"], ["Next need", "Next"], ["I can rule on", "What a person can rule on"], ["Holds", "What holds"]].forEach(function (k) {
+    [["Start with", "Start with"], ["Next need", "Next"], ["I can rule on", "Ready for a person's ruling"], ["Holds", "On hold"]].forEach(function (k) {
       /* The round itself starts with its first item, so the line that names one is left to the jobs without a round. */
       var w = k[0] === "Start with" && r && r.round ? "" : J.said(it, k[0]); if (w) box.appendChild(el("p", { class: "ccol-ai-said" }, [el("strong", { text: k[1] + ": " }), w]));
     });
@@ -4301,7 +4301,7 @@
       var cell = el("th", { scope: "col", class: cls || "", "aria-sort": state.sortCol !== col ? "none" : (state.sortDir === 1) === !NUMBER_COL[col] ? "ascending" : "descending" });
       var wrapH = el("div", { style: "position:relative;padding-right:12px" });
       wrapH.appendChild(headerBtn(col, label));
-      wrapH.appendChild(grip(col, { sure: "How sure", stands: "Where it stands", owner: "Who owns it" }[col] || ""));
+      wrapH.appendChild(grip(col, { sure: "Confidence", stands: "Status", owner: "Owner" }[col] || ""));
       cell.appendChild(wrapH);
       return cell;
     }
@@ -4313,13 +4313,13 @@
       hr.appendChild(ep);
     }
     if (tab === "connections") {
-      hr.appendChild(th("", "stands", "Where it stands"));
-      hr.appendChild(th("", "owner", "Who owns it"));
+      hr.appendChild(th("", "stands", "Status"));
+      hr.appendChild(th("", "owner", "Owner"));
     }
     if (tab === "offerings") {
       hr.appendChild(th("", "taught", "Taught by"));
       hr.appendChild(th("", "credential", "Credential it matches"));
-      hr.appendChild(th("", "sure", "How sure"));
+      hr.appendChild(th("", "sure", "Confidence"));
     }
     if (tab === "local_codes") { hr.appendChild(th("", "stands", "Common subject")); hr.appendChild(th("", "sure", "Confidence")); hr.appendChild(th("", "n", "Courses")); }
     if (tab === "noncredit_titles") { hr.appendChild(th("", "stands", "Common subject")); hr.appendChild(th("", "at", "Programs")); }
@@ -4406,7 +4406,7 @@
     var sh = el("thead");
     var shr = el("tr");
     var sumCols = el("colgroup");
-    ["List", "In COBI", "Official list?", "Where it lives"].forEach(function (h, i) {
+    ["List", "In COBI", "Official list?", "Location"].forEach(function (h, i) {
       var w = state.widths["sum" + i];
       sumCols.appendChild(el("col", w || i < 3 ? { style: "width:" + px(w || ["20%", "16%", "24%"][i]) } : {}));
       shr.appendChild(el("th", { scope: "col" }, [el("div", { style: "position:relative;padding-right:12px" }, [el("span", { text: h }), grip("sum" + i, h)])]));
@@ -4543,7 +4543,7 @@
         } else {
           var hold = el("button", { type: "button", class: "ccol-word", text: "Hold" });
           hold.addEventListener("click", function () {
-            var note = typeof window.prompt === "function" ? window.prompt("Why hold it? (optional)", "") : "";
+            var note = typeof window.prompt === "function" ? window.prompt("Reason for holding it (optional)", "") : "";
             if (note === null) return;
             act(tab, [r], "hold", note || "held");
           });
@@ -4965,7 +4965,7 @@
         if (a.asideLabel) btn(a.asideLabel, "k", function () { assistAct(tab, "aside"); }, busy || !!a.aside(r).error);
         btn("Skip", "s", function () { assistAct(tab, "skip"); }, st.busy);
         btn("Hold", "h", function () {
-          var note = typeof window.prompt === "function" ? window.prompt("Why hold it? (optional)", "") : "";
+          var note = typeof window.prompt === "function" ? window.prompt("Reason for holding it (optional)", "") : "";
           if (note === null) return;
           assistAct(tab, "hold", note || "held");
         }, busy);
@@ -5120,7 +5120,10 @@
       dTop.appendChild(dAi);
       body2.appendChild(dTop);
     }
+    var said = {};
     function addItem(label, value, node) {
+      if (!node && said[label] === value) return;   /* a label and its value stand once */
+      if (!node) said[label] = value;
       var block = el("div");
       block.appendChild(el("div", { class: "ccol-dt" }, [glossaryNode(label)]));
       if (node) block.appendChild(node);
@@ -5188,7 +5191,7 @@
     addItem("Official list", selected.partner ? "No. The name learning partner programs are matched to; no single catalog entry has it." : meta.canonical);
     addItem("Source", selected.partner ? META.offerings.source : selected.ase ? "kb/exhibits_related.json, the credential reference's titles" :
       selected.pending ? { look: "kb/exhibits_sweep.json", rename: "kb/exhibits_related.json" }[selected.pending.kind] || "kb/exhibits_review.json" : selected.record || meta.source);
-    addItem("What depends on this list", meta.relies);
+    addItem("Work that depends on this list", meta.relies);
     if (selected.basis && selected.basis.length) {
       var bnode = el("div");
       selected.basis.forEach(function (line) { bnode.appendChild(el("p", { class: "ccol-dd", text: line })); });
