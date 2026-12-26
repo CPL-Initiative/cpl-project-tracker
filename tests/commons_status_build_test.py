@@ -610,12 +610,10 @@ with tempfile.TemporaryDirectory() as td:
 # ── S755: the Commons front page's figures follow their files, never a constant ──
 CL = data.get("credential_list") or {}
 _crd = B.js_object(ROOT, "credential_reference_data.js")
-_sizes = []
-for _t in _crd["unified_titles"]:
-    if _t.get("n_articulation_lines"):
-        _sizes.append(len({c for a in _t.get("articulations") or [] for l in a.get("local") or [] for c in l.get("colleges") or []}))
-check("the credential list is counted from credential_reference_data.js: titles, with credit, by college count, lines",
-      CL.get("of") == _crd["_stats"]["unified_titles"] and CL.get("credit") == len(_sizes) == _crd["_stats"]["articulated_titles"]
+_map = B.load_json(ROOT, "kb/exhibits_adoption.json")["credentials"]
+_sizes = [n for n in (len((_map.get(_t["ut"]) or {}).get("a") or {}) for _t in _crd["unified_titles"]) if n]
+check("the credential list's titles and lines are the reference's, and its colleges are MAP's: with credit, by college count",
+      CL.get("of") == _crd["_stats"]["unified_titles"] and CL.get("credit") == len(_sizes) and CL.get("colleges_from") == "kb/exhibits_adoption.json"
       and CL.get("one") == _sizes.count(1) and CL.get("eleven") == sum(1 for n in _sizes if n >= 11) and CL.get("max") == max(_sizes)
       and CL.get("one") + CL.get("two5") + CL.get("six10") + CL.get("eleven") == CL.get("credit")
       and CL.get("lines") == _crd["_stats"]["total_articulation_lines"], CL)
@@ -625,6 +623,24 @@ _mem = B.load_json(ROOT, "kb/coci_minted_memberships.json")
 _mem = _mem.get("memberships", _mem)
 check("the membership gap is the minted cards with no published membership",
       MB.get("missing") == sum(1 for k in _courses if not k.startswith("_") and not _mem.get(k)), MB)
+# Until 2026-12-26 the count and the list behind it read the reference's own lines, which know only the credit tied to a common
+# course: "No college gives credit yet" held 1,457 titles whose details named a college. The three readers share one rule now.
+import _build_commons_filters as _F  # noqa: E402
+_none = _F.build(ROOT)["exhibits"]["nocredit"]
+check("the list of titles no college gives credit for is the count's own remainder, and MAP names a college for none of them",
+      len(_none) == CL.get("of") - CL.get("credit") > 0 and not any((_map.get(t) or {}).get("a") for t in _none), len(_none))
+with tempfile.TemporaryDirectory() as _nd:
+    for _p, _v in (("kb/exhibits_adoption.json", {"credentials": {"Tied": {"a": {"4": [3, [["WELD 1", "3 hours"]]]}}, "Local only": {"a": {"4": [3, [["CADD 14", "3 hours"]]], "9": [2, []]}}, "Listed": {"a": {}, "c": {"4": []}}}}),):
+        os.makedirs(os.path.dirname(os.path.join(_nd, _p)), exist_ok=True)
+        json.dump(_v, open(os.path.join(_nd, _p), "w"))
+    _line = [{"cid": "WELD M1000", "local": [{"colleges": ["One College"]}]}]
+    open(os.path.join(_nd, "credential_reference_data.js"), "w").write("window.CPL_CREDENTIAL_REFERENCE = " + json.dumps({"unified_titles": [
+        {"ut": "Tied", "n_articulation_lines": 1, "articulations": _line, "ccc_rec": "3 hours"},
+        {"ut": "Local only", "n_articulation_lines": 0, "articulations": []},
+        {"ut": "Left MAP", "n_articulation_lines": 1, "articulations": _line, "ccc_rec": "3 hours"}, {"ut": "Listed", "n_articulation_lines": 0}]}) + ";")
+    _g = B.credential_list(_nd)
+    check("a college's credit counts whether or not its course is in a common course, and a title MAP lists no more has none",
+          (_g["of"], _g["credit"], _g["one"], _g["two5"], _g["rec_only"], _g["potential"]) == (4, 2, 1, 1, 1, 1), _g)
 _cat = B.load_json(ROOT, "kb/it_ai_credential_catalog.json")["_stats"]
 check("the CTID count is the credential catalog's own", [b for b in data["building"] if b["key"] == "credentials"][0]["facts"].get("with_ctid") == _cat.get("with_ctid"))
 # ── The Credentials card's measures (Sam, 2026-12-16): counted from each list's own rows, never typed in ──

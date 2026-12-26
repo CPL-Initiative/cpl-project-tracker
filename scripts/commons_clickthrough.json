@@ -12,7 +12,7 @@
     "titles waiting for a common title": "same",
     "credentials with no common subject": "same",
     "credentials in MAP with no skills from their issuer": "same",
-    "credentials with no college giving credit yet": "same",
+    "credentials no college in MAP gives credit for": "same",
     "learning partner programs with no credential matched": "same",
     "industry credentials with no skills from their issuer": "same",
     "programs still to collect": "the list's rows come from live tables, which this check does not read",

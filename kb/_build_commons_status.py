@@ -840,32 +840,36 @@ def building_credentials(root):
 
 
 CREDENTIAL_LIST = "credential_reference_data.js"
+MAP_COLLEGES = "kb/exhibits_adoption.json"
+
+
+def colleges_giving(root):
+    """{exhibit title: how many colleges give credit for it}, by MAP's record, read each night into
+    kb/exhibits_adoption.json (kb/_build_exhibits_review.py). The reference's own articulation lines know only the credit
+    tied to a common course: on 2026-12-26 they missed 1,457 titles a college gives credit for, and still held 207 that
+    MAP lists no more. One rule for three readers: the count below, the Exhibits list's filter
+    (kb/_build_commons_filters.py) and the colleges in a title's details (kb/_build_exhibits_related.py)."""
+    rows = load_json(root, MAP_COLLEGES)["credentials"]
+    return {t: len(r["a"]) for t, r in rows.items() if r.get("a")}
 
 
 def credential_list(root):
-    """The Commons front page's Credentials card (S755, replacing its hand-typed figures): every credential filed under
-    one name (credential_reference_data.js, which the daily build regenerates), how many have a college giving credit,
-    and how many colleges give it, counted once per credential across its articulation lines."""
+    """The Commons' Credentials measures (S755, replacing hand-typed figures): every credential filed under one name
+    (credential_reference_data.js, which the daily build regenerates), how many have a college giving credit in MAP, and
+    how many colleges give it."""
     d = js_object(root, CREDENTIAL_LIST)
     ut = d.get("unified_titles") or []
     st = d.get("_stats") or {}
-    sizes = []
-    for t in ut:
-        if not (t.get("n_articulation_lines") or 0):
-            continue
-        cols = set()
-        for a in t.get("articulations") or []:
-            for loc in a.get("local") or []:
-                cols.update(loc.get("colleges") or [])
-        sizes.append(len(cols))
+    giving = colleges_giving(root)
+    sizes = [giving[t["ut"]] for t in ut if t.get("ut") in giving]
     # The card's other measures on this list (Sam, 2026-12-16), each title once: an issuing agency, and the credit
-    # status the file can tell apart. A title with a credit recommendation and no articulation line is counted on
+    # status the files can tell apart. A title with a credit recommendation and no college giving credit is counted on
     # its own, so the card shows that count rather than assuming it. A Credential Engine ID, a CIP code and a SOC
     # code are counted as the titles that carry one, which is none while the list holds no such field. No training
     # location is counted: neither list holds a location field.
     def has_rec(t):
         return bool(str(t.get("gen_rec") or "").strip() or str(t.get("ccc_rec") or "").strip())
-    rec_only = sum(1 for t in ut if has_rec(t) and not (t.get("n_articulation_lines") or 0))
+    rec_only = sum(1 for t in ut if has_rec(t) and t.get("ut") not in giving)
     return {"of": st.get("unified_titles", len(ut)), "credit": len(sizes),
             "with_issuer": sum(1 for t in ut if str(t.get("issuer") or "").strip()),
             "rec_only": rec_only, "potential": len(ut) - len(sizes) - rec_only,
@@ -875,7 +879,7 @@ def credential_list(root):
             "six10": sum(1 for n in sizes if 6 <= n <= 10), "eleven": sum(1 for n in sizes if n >= 11),
             "max": max(sizes) if sizes else 0,
             "lines": st.get("total_articulation_lines", sum(t.get("n_articulation_lines") or 0 for t in ut)),
-            "at": d.get("_generated_at"), "source": CREDENTIAL_LIST}
+            "at": d.get("_generated_at"), "source": CREDENTIAL_LIST, "colleges_from": MAP_COLLEGES}
 
 
 def membership_gap(root):
