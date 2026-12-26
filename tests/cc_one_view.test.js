@@ -112,7 +112,8 @@ const esc = (p) => { p.d.activeElement.dispatchEvent(new p.w.KeyboardEvent("keyd
   /* The page reports an address it wrote itself (a row opened by a link inside it) in its encoded form; the next renewal must read it as words. */
   const L = p.w.CPL_CANONICAL_LISTS, boot = L.boot, got = {};
   L.boot = function (root, tab, opts) { got.tab = tab; got.noted = opts.noted; return boot.apply(this, arguments); };
-  await p.say("cpl-session-changed"); got.noted("#commons/lists/credentials/ASE%20A6%3A%20Electrical%2FElectronic"); await p.say("cpl-session-changed");
+  const own = "#commons/lists/credentials/ASE%20A6%3A%20Electrical%2FElectronic";
+  await p.say("cpl-session-changed"); p.w.history.replaceState(null, "", own); got.noted(own); await p.say("cpl-session-changed");
   L.boot = boot;
   check("(S) ⭐ and an address the page wrote itself comes back as its words", got.tab === "credentials/ASE A6: Electrical/Electronic", got.tab);
   const S = { who: null };
