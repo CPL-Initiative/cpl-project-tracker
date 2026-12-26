@@ -4298,7 +4298,7 @@ module.exports = {
     title: "CPL Commons: a common subject with what the handbook says of it",
     routes: [{ hash: "commons/lists/subjects/look", name: "lists-subject-handbook" }],
     widths: [390, 1440],
-    seed: async (page) => { await seedCommonsOfferings(page, "dark", "commons/lists/subjects/look"); await page.click("#commons-root .ccol-table tbody .ccol-item-btn"); await page.waitForTimeout(300); },
+    seed: async (page) => { await seedCommonsOfferings(page, "dark", "commons/lists/subjects/look"); await page.evaluate(() => document.querySelector("#commons-root .ccol-table tbody .ccol-item-btn").click()); await page.waitForTimeout(300); },
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-lists": {
