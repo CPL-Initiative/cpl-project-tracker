@@ -13,7 +13,7 @@
         ["Partner records", "Adult schools, the California Virtual Campus, the Program Pathways Mapper and state agencies, each with a part of the whole"]] },
     /* Sam, 2026-12-26: "add in the connections step. this will be a big one later as we can move from manual collections to api integrations" */
     { id: "connect", name: "Connect", who: "Partner systems", line: "Partner systems linked one by one",
-      tools: ["Public pages", "Shared files", "APIs, growing"],
+      tools: ["Public pages", "Shared files", "Direct APIs"],
       steps: [["Current connections", "Most sources read from public pages and shared files, with MAP and CareerOneStop already connected by API"],
         ["Direct connections", "APIs for system-to-system exchange, so each change arrives by itself with no copying by hand"],
         ["Upcoming connections", "The California Virtual Campus (CVC), the Program Pathways Mapper and ASSIST"],
@@ -54,8 +54,8 @@
     { id: "security", name: "Security",
       steps: [["Row-level security", "Access rules enforced on every table in the database"],
         ["Reviewer sign-in", "Decisions saved only by approved, signed-in reviewers"],
-        ["Protected keys", "Passwords and keys stored outside the code, with every change scanned for an exposed one"],
-        ["Vulnerability monitoring", "Code and the tools it depends on scanned, with alerts for weak spots"]] },
+        ["Protected keys", "Passwords and keys stored outside the code"],
+        ["Vulnerability monitoring", "Alerts for weak spots in the code and in the tools it depends on"]] },
     { id: "privacy", name: "Privacy",
       steps: [["Course records only", "Courses, programs and credentials listed on these pages, and never a student\u2019s record"],
         ["Student totals", "Students counted as totals elsewhere in COBI, with small groups shown only as fewer than ten"],
@@ -125,7 +125,7 @@
     ["Every change", "Secret scan, access-rule tests and privacy tests run before a merge"],
     ["Every merge", "Code scanned for known weak patterns"],
     ["Every four hours", "Live data checked against its own rules"],
-    ["Every night", "Live pages clicked through by an automated browser"],
+    ["Every day", "Database access rules checked, and live pages clicked through by an automated browser"],
     ["Every week", "Outside software checked for security updates"],
     ["To add", "Quarterly access review, yearly restore drill and yearly outside security review"]
   ];

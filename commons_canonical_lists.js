@@ -3151,6 +3151,8 @@
       ["State and local agencies in labor, workforce, finance and government operations", "opening the way to work"]],
     after: "Bringing their work together here, for everyone to see and use"
   };
+  /* A figures file the last publish built. Where it is not there, null: the page then leaves its figures out. */
+  function published(file) { return Promise.resolve().then(function () { return fetch("kb/status/" + file + ".json"); }).then(function (r) { return r && r.ok ? r.json() : null; }).catch(function () { return null; }); }
   /* The statement's last line carries the counts of the last publish, the same for everyone (Sam, 2026-12-26). No file, no counts. */
   function visionNow(got) {
     function n(id, key) { var p = ((got || {}).pairs || []).filter(function (x) { return x.id === id; })[0]; return p && typeof p[key] === "number" ? fmt(p[key]) : ""; }
@@ -3173,7 +3175,7 @@
         part("ccol-vision-now", VISION.nowTitle, [p(VISION.aim), p(VISION.before),
           el("ul", {}, VISION.work.map(function (w) { return el("li", {}, [el("strong", { text: w[0] }), document.createTextNode(" " + w[1])]); })),
           last = p(VISION.after + visionNow())])])]));
-    read("kb/status/deck_numbers.json").then(function (got) { last.textContent = VISION.after + visionNow(got); });
+    published("deck_numbers").then(function (got) { last.textContent = VISION.after + visionNow(got); });
     d.addEventListener("close", done);
     d.addEventListener("click", function (e) { if (e.target === d) shut(); });
     (state.host.closest("#tab-commons") || document.body).appendChild(d);
@@ -3203,7 +3205,6 @@
      technical"). commons_deck.js draws them from the words above, from the drawings' own and from the figures counted at publish; each slide has its address,
      #commons/lists/slides/<word>. */
   function openDeck(slide) {
-    function read(file) { return Promise.resolve().then(function () { return fetch(file); }).then(function (r) { return r && r.ok ? r.json() : null; }).catch(function () { return null; }); }
     /* The learning outcomes of the example slide's courses, from the college's own syllabi. */
     function outcomes(college, codes) {
       return restGet("course_outcomes?select=course_code,kind,outcomes,source_url&college=eq." + encodeURIComponent(college) + "&course_code=in.(" + encodeURIComponent(codes.map(function (c) { return '"' + c + '"'; }).join(",")) + ")")
@@ -3224,7 +3225,7 @@
     }
     state.deck = slide || "cover"; noteAddress();
     onPress("commons_how.js", "CPL_COMMONS_HOW", function () { onPress("commons_deck.js", "CPL_COMMONS_DECK", function () {
-      Promise.all([read("kb/status/how_numbers.json"), read("kb/status/deck_example.json"), read("kb/status/deck_numbers.json")]).then(show);   /* no file, no slide */
+      Promise.all(["how_numbers", "deck_example", "deck_numbers"].map(published)).then(show);   /* no file, no slide */
     }); });
   }
 
