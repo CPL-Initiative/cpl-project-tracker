@@ -221,6 +221,16 @@ check("Exhibit: the pair credits each AI-checked stamp at its weight and every o
       rows[1]["pair"][0]["n"] == ex.get("credited")
       == ex.get("stamped") - ex.get("ai_checked") + int(round(ex.get("ai_checked") * ex.get("ai_checked_weight"))),
       (rows[1]["pair"][0]["n"], ex.get("credited"), ex.get("stamped"), ex.get("ai_checked")))
+# Sam, 2026-12-26, on 3D Animation 1: a save on a credential is the review of every title under it. Counted here from the two files, each
+# title once and at its strongest: a person's save, then a batch's, then COBI's own check.
+_saver = {t["ut"]: t.get("curated_by") for t in B.js_object(ROOT, "credential_reference_data.js")["unified_titles"]}
+_seen = {"person": 0, "batch": 0, "ai": 0}
+for _v in B.load_json(ROOT, "kb/unified_titles.json").values():
+    _marks = [m for m in (_saver.get(_v.get("unified_title")), _v.get("reviewed_at") and (_v.get("reviewed_by") or "a person")) if m]
+    if _marks:
+        _seen["person" if any(not m.endswith("@bot") for m in _marks) else "ai" if len(_marks) == 1 and _v.get("review_kind") == "ai_checked" else "batch"] += 1
+check("Exhibit: a save on a credential counts for every title under it, a person's over a batch's over COBI's own check",
+      (ex.get("person"), ex.get("cohort"), ex.get("ai_checked")) == (_seen["person"], _seen["batch"] + _seen["ai"], _seen["ai"]) and all(_seen.values()), (ex.get("person"), ex.get("cohort"), ex.get("ai_checked"), _seen))
 co = rows[2]
 check("Course: the Courses List is the row's home and its pair opens it, SkyView the second word, Progress the third "
       "(Sam, 2026-11-04: \"I want to be able to use list or skyview. Skyview is still too buggy to make the main workspace\"); "

@@ -31,6 +31,7 @@ import traceback
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import exhibit_ai_checked as AIC  # noqa: E402
 import who_gives_credit  # noqa: E402
+from _build_exhibits_related import reference_rows, worked_on  # noqa: E402
 
 SCHEMA = 1
 OUT = "kb/status/commons.json"
@@ -214,12 +215,16 @@ def row_exhibit(root):
     # carries them; the procedures moved to Exhibits' Rules view, which lists every one (2026-11-03).
     tab = "#commons/lists/exhibits"
     ut = load_json(root, "kb/unified_titles.json")
-    stamped = [v for v in ut.values() if v.get("reviewed_at")]
-    person = sum(1 for v in stamped if not is_cohort(v.get("reviewed_by")))
+    # A save on a credential is the review of each title under it (the old Exhibits list's rule, exhibits.js listStamp; Sam,
+    # 2026-12-26), as the Exhibits list of College Collections reads it: a person's save (2) outranks a batch's (1).
+    saved_on = worked_on(reference_rows(root))
+    by_save = {id(v): saved_on.get(v.get("unified_title"), 0) for v in ut.values()}
+    stamped = [v for v in ut.values() if v.get("reviewed_at") or by_save[id(v)]]
+    person = sum(1 for v in stamped if by_save[id(v)] == 2 or v.get("reviewed_at") and not is_cohort(v.get("reviewed_by")))
     cohort = len(stamped) - person
     # Ruling D13 (Sam's Dec 16 Commons rulings): the nightly AI-checked stamp on May-classified titles counts as partial
     # credit on this measure, at the one weight the course auditor reads; it stays inside `cohort` and `stamped`.
-    ai_checked = sum(1 for v in stamped if AIC.is_ai_checked(v))
+    ai_checked = sum(1 for v in stamped if AIC.is_ai_checked(v) and not by_save[id(v)])
     ai_weight = AIC.ai_checked_weight()
     credited = AIC.credited(len(stamped), ai_checked, ai_weight)
     creds = load_json(root, "kb/credentials.json")
