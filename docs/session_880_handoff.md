@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (16:16Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (16:17Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **SAM, typed, about 16:17Z Dec 26 (FIRST NOW), with a picture of a dark blue stage lit by a soft beam from the top center and a faint glow along the floor:** *"can you show me what collections view would look like with the blue background having a light filter like the screenshot while keeping the CO blue?"* He asks to be SHOWN: render the real College Collections page with that light and send the picture (SendUserFile); build nothing on the site until he picks. Check the text's contrast over the light.
 - **THE SIXTY-THIRD COMPACT (16:16Z), re-grounded; its line and the plan for the two cards are on #3358 (comment 8097478934).**
 - **#5536, the readers on the rebuilt files: 44 of 44 pass, and 14 of the 15 tests naming `exhibits_related`; `cc_numbers_open_what_they_count.test.js` FAILS on the rebuilt files** (key number against the list it opens): fix it before the Ready line. The rebuilt files still sit in `cc1/wt_pr4`: put them back with `git checkout -q -- kb/exhibits_related.json kb/status/commons.json kb/status/commons_history.json` before any commit.
 - **Outcome cards (`cc1/wt_odd`, pushed): the desk test passes 120 of 120 with thirteen cards.** Left: `tests/cc_outcome_cards.test.js`, breaks, the other tests naming the lists, the browser look, captions, floor, plan and lane, PR.
