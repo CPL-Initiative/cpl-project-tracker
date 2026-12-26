@@ -1898,7 +1898,7 @@
             ["Local subject code", c.code],
             ["College", c.college],
             ["Name the college prints for it", c.name],
-            ["Where the name comes from", c.nameFrom === "index" ? "the catalog's index" : c.nameFrom === "course pages" ? "the catalog's course pages" : c.nameFrom],
+            ["Where the name comes from", c.nameFrom],
             ["Common subject", c.none ? "None. It is marked as not a subject." : c.common ? c.common + " " + c.subject + (c.open ? ", not curated" : "") : ""],
             ["Where the common subject comes from", c.from],
             ["Confidence", c.sure == null ? "" : c.sure + " of 100"],
@@ -2391,11 +2391,13 @@
     } catch (e) { location.hash = next; }
     if (state.noted) state.noted(next);
   }
+  /* The job in hand as an address names it, with the item looked up in it: for the address, for Refresh and for a new sign-in. */
+  function jobTail() { return state.job ? "/job/" + state.job + (state.seek ? "/" + encodeURIComponent(state.seek) : "") : ""; }
   function address() {
     var tab = state.tab || "subjects";
-    var tail = "", A = state.desk === "assist" && state.ai;
-    if (state.job) tail = "/job/" + state.job + (state.seek ? "/" + encodeURIComponent(state.seek) : "");
-    else if (QUEUES[tab] && state.queueFilter && state.queueFilter !== "all") tail = "/" + state.queueFilter;
+    var tail = jobTail(), A = state.desk === "assist" && state.ai;
+    if (tail) return "commons/lists/" + tab + tail;
+    if (QUEUES[tab] && state.queueFilter && state.queueFilter !== "all") tail = "/" + state.queueFilter;
     else if (state.words) tail = "/" + encodeURIComponent(state.words);
     if (!tail && A && !A.scope && !A.view && tab === shownLists()[0]) return "commons/lists/assist";
     return "commons/lists/" + tab + tail;
@@ -2982,7 +2984,7 @@
     var had = document.activeElement === REFRESH.btn, words = state.words;
     forget(false);
     if (session() && !state.job) bagFor(state.tab).ready = false;
-    var list = bootList(state.host, state.tab + (state.job ? "/job/" + state.job : ""), { noted: state.noted, again: true });
+    var list = bootList(state.host, state.tab + jobTail(), { noted: state.noted, again: true });
     return Promise.all([PRIO.asked, list]).then(function () {
       state.words = words;
       if (had && !(document.activeElement && document.activeElement.closest(".ccol"))) REFRESH.line.focus();   /* the button waits, disabled, while a rebuild runs */
@@ -4749,8 +4751,12 @@
     var pressed = !(opts && opts.again) && root.contains(document.activeElement) ? document.activeElement : null;
     var seek = job ? parts.slice(3).join("/") : "";
     try { seek = decodeURIComponent(seek); } catch (e) { /* words typed with a bare percent sign stay as they are */ }
-    if (job && (state.job !== job || seek && seek !== state.seek)) { if (pressed) state.land = "ccol-desk-h"; startJob(job); if (seek) { state.seek = seek; state.round = null; } }
-    else if (!job) { state.job = ""; if (pressed && pressed.tagName === "A") state.land = "ccol-panel-h"; }
+    if (job && (state.job !== job || seek !== state.seek)) {
+      if (pressed) state.land = "ccol-desk-h";
+      startJob(job); state.seek = seek;
+      if (state.round && (state.round.found || "") !== seek) state.round = null;   /* an item looked up before gives way to what this address names */
+    }
+    else if (!job) { state.job = state.seek = ""; if (pressed && pressed.tagName === "A") state.land = "ccol-panel-h"; }
     if (QUEUES[next]) {
       state.queueFilter = queueWord || (opts && opts.again && state.queueFilter) || "all";
       if (queueWord) { state.statusFilter = "all"; state.curateOpen = false; state.visible = PAGE; }
@@ -4773,7 +4779,7 @@
   /* Signing in on a filtered address, or on one that names a row, opens what it asked for. */
   function bootAgain() {
     /* The job in hand stays, and the words an address named go as words, never encoded twice. */
-    var at = bagFor(state.tab).ready ? state.tab + (state.job ? "/job/" + state.job : "") : state.words ? state.tab + "/" + state.words : address().replace("commons/lists/", "");
+    var at = bagFor(state.tab).ready ? state.tab + jobTail() : state.words ? state.tab + "/" + state.words : address().replace("commons/lists/", "");
     boot(state.host, at, { noted: state.noted, again: true });
   }
   window.addEventListener("cpl-team-pass-unlocked", function () {
