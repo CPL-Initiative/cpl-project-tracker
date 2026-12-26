@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (22:51Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (22:52Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **22:52Z: A BACKGROUND COMMAND MARKS #5554 READY** by itself once `sweep_oc3` ends green, then posts the Ready line when the outside `test` passes. 85 tests green so far, none red. Do not post it twice.
 - **22:51Z: PICTURE OF THE NEW CLOSING SLIDE SENT TO SAM** (`show/20261226_Deck_closing_slide.png`; `deck/close_shot.js PORT OUTDIR` draws it), with the American River question in the caption. Nothing runs over on close, partners or systems at 1280x720. Without `deck_numbers.json` the deck has 24 slides and the paired-numbers slide is missing, so the counts PR goes first.
 - **22:50Z: THE NEW CLOSING SLIDE IS IN** (`wt_p4`, `claude/cc-deck-presenter`, pushed): `STORY.close`, its note in `NOTES`, the CCCStart line (*The new application to California's community colleges, taking over from CCCApply …*), the CPL Finder line in his exact words, the test and the accessibility target follow. `cc_slide_deck` 56/56. TO DO THERE: a picture of slide 12 at 1280x720 for Sam; accessibility on `commons-slides-close` and `-partners`; then ONE deck PR from this branch after #5554 and the counts PR. **To tell Sam in one line:** the closing slide counts American River in the pilot and the partners slide says it is next (my fact check read that the pilot already reached American River College, `cc1/deck/systems_facts.md`).
 - The counts helper asked for a second permission prompt (22:5xZ); if a third comes, finish `wt_pr2` myself.
