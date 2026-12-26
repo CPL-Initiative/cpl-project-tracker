@@ -40,7 +40,11 @@ FOUR MORE TOP-LEVEL KEYS (S647, #3215 and #3220), the contract with the view's l
                 reads), handed to the census job as an artifact and taken in here with --live PATH. Shape:
                   {"basis": "live", "state": "read" | "not read yet", "read_at": UTC | null, "run_id": str | null,
                    "source", "tables": {figure: table}, "rule": {...}, "reads": {"counts", "pages"},
-                   "statewide": {"colleges", "programs": {...}, "records": {...}, ...}, "unmatched": [COCI names],
+                   "statewide": {"colleges", "programs": {...}, "records": {...}, ...,
+                                 "totals": {"local_courses", "slo_statements", "slo_courses", "slo_colleges",
+                                            "slo_wordings", "plo_statements", "plo_programs", "plo_colleges",
+                                            "plo_wordings", "read_at"}},
+                   "unmatched": [COCI names],
                    "colleges": {"<crosswalk college_id>": {
                        "names": [COCI spellings],
                        "programs": {"active", "teachout", "approved"},
@@ -64,7 +68,9 @@ FOUR MORE TOP-LEVEL KEYS (S647, #3215 and #3220), the contract with the view's l
                 previous committed block whole and records the attempt in last_attempt (ok false, one class from
                 ERROR_CLASSES, the HTTP status, and for a short read the counts it saw; never an exception's or an
                 export's text), so the page shows the older read_at. With no --live the previous block is carried unchanged, so
-                --check holds between census runs.
+                --check holds between census runs. statewide.totals comes from one call apart from the rest
+                (collection_totals(), LIVE_TOTALS): a read without all nine keeps the previous nine and their own
+                read_at, and nothing else is ever kept under that key.
   "overall"     each college's overall completeness, from "live" alone, basis "live". COBIx's rule on #3215
                 (comment 1, "Rules Sam may revisit"), quoted: "Overall = (catalog source + program requirements
                 passing + (SLOs + PLOs)/2) / 3, the whole-collection rule. Unread parts count as zero. Objectives,
@@ -278,6 +284,9 @@ LIVE_NOT_READ = {"basis": "live", "state": "not read yet", "read_at": None, "run
                  "source": "kb/_commons_data_live.py in the live-counts job of harvest-gap-census.yml (the live-counts environment)",
                  "statewide": {}, "unmatched": [], "colleges": {}, "last_attempt": None, "flag": "internal"}
 LIVE_GROUPS = ("programs", "records", "program_courses", "outcomes", "registry")
+# statewide.totals, beside its read_at: what collection_totals() answers (kb/migrations/2026-12-26_s879_collection_totals.sql).
+LIVE_TOTALS = ("local_courses", "slo_statements", "slo_courses", "slo_colleges", "slo_wordings",
+               "plo_statements", "plo_programs", "plo_colleges", "plo_wordings")
 
 
 def iso_now() -> str:
@@ -1087,6 +1096,15 @@ def counts_only(block: dict) -> str | None:
     return None
 
 
+def totals_of(block: dict) -> dict | None:
+    """A live block's statewide totals when they are the nine of LIVE_TOTALS, whole numbers all, with their read_at;
+    else None, so a part of them or anything beside them is never kept."""
+    t = (block.get("statewide") or {}).get("totals")
+    if not isinstance(t, dict) or set(t) != {*LIVE_TOTALS, "read_at"} or not _STAMP.fullmatch(str(t["read_at"])):
+        return None
+    return t if all(isinstance(t[k], int) and not isinstance(t[k], bool) for k in LIVE_TOTALS) else None
+
+
 def live_block(live_path: str | None, previous: dict | None, universe: int | None = None,
                accept_active_shift: bool = False) -> dict:
     """The live key: a new read, or the previous committed block kept whole (fail soft). `accept_active_shift`
@@ -1130,6 +1148,10 @@ def live_block(live_path: str | None, previous: dict | None, universe: int | Non
         out = {"basis": "live", "state": "read"}
         out.update({k: v for k, v in new.items() if k not in ("schema", "state", "basis", "error", "error_class",
                                                               "http_status", "override")})
+        out["statewide"] = {k: v for k, v in (new.get("statewide") or {}).items() if k != "totals"}
+        nine = totals_of(new) or totals_of(prev)
+        if nine:
+            out["statewide"]["totals"] = nine
         out["run_id"] = _run_id(new.get("run_id"))
         out["override"] = override
         out["last_attempt"] = {"at": new["read_at"], "run_id": out["run_id"], "ok": True, "error_class": None,

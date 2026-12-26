@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-26_s879_nightly_database_check.sql
-name=s879_nightly_database_check
+file=kb/migrations/2026-12-26_s879_collection_totals.sql
+name=s879_collection_totals

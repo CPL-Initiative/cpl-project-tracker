@@ -14,8 +14,9 @@ holding the service key, read as SUPABASE_SERVICE_KEY at this step's scope alone
 branch's copy of the workflow says. It writes out/commons_data_live.json on the runner, never a committed path; the
 job scrubs that file for the key and uploads it as the run's artifact of counts; the census job downloads it, and
 kb/_build_commons_data_status.py --live reads it and stays the one writer of kb/status/commons_data.json, which the
-census job's one push commits. It writes no table, adds no grant, no function, no migration and no secret. Without
-the service key it reads nothing: it never falls back to the public anon key.
+census job's one push commits. It writes no table and adds no grant and no secret. The one function it calls,
+public.collection_totals() (kb/migrations/2026-12-26_s879_collection_totals.sql), only reads and is open to the
+service role alone. Without the service key it reads nothing: it never falls back to the public anon key.
 
 WHAT IT READS. Every read is a count, or a narrow column read reduced to counts in memory on the runner; no row
 leaves the runner and none is written to a file.
@@ -32,6 +33,10 @@ leaves the runner and none is written to a file.
     coci_college_programs   college, control_number, status    (Active, Active - Teachout Only, Approved)
     coci_program_courses    college, program_control_number, course_code
     course_outcomes         college, course_code, kind, loaded_at, flags
+  One function (FUNCTIONS) is asked once, after those reads, for the statewide totals of College Collections: how many
+  statements the course and program records hold, how many differ by exact wording, the courses, programs and colleges
+  they come from, and the local courses in the state inventory. The database counts them, because the statements sit
+  inside each record, and answers whole numbers alone. They go to statewide.totals with a read_at of their own.
 
 THE RULES, each the repo's own and never restated:
   passing   the census's rule, the Program Requirements tab's count: _program_requirements_score.counts_passing_on_tab
@@ -54,7 +59,9 @@ FAIL SOFT. A read that fails writes {"state": "failed", "error_class", "http_sta
 builder then keeps the previous committed block and records the attempt (last_attempt), so the page shows the older
 read_at. A read that fails as "upstream 5xx" or "timeout" is tried again first, after 60 and then 240
 seconds (RETRY_WAITS), so one passing database fault after a load never holds the page at the older counts; every
-other class is recorded at once. The class comes from the fixed ERROR_CLASSES, never an exception's text, which can carry the request's
+other class is recorded at once. The statewide totals fail apart: a call that fails, or answers in another shape,
+leaves statewide.totals out and every other figure as read, and the builder keeps the previous totals. The class
+comes from the fixed ERROR_CLASSES, never an exception's text, which can carry the request's
 headers (the review of #3232, finding 1). The key is stripped when read and refused, by class alone, if it still
 holds whitespace or a control character; the export refuses to write anything that holds the key or a SCRUB_RUN-
 character run of it, and the live-counts job runs --scrub over out/ before its upload (a hit deletes the file). For
@@ -105,6 +112,9 @@ COLUMN_READS = {
     "coci_program_courses": ("college", "program_control_number", "course_code"),
     "course_outcomes": ("id", "college", "course_code", "kind", "loaded_at", "flags"),
 }
+# The only function it may call: nine statewide counts, taken in the database because they count the statements inside
+# each record. It is read-only and answers whole numbers alone (kb/migrations/2026-12-26_s879_collection_totals.sql).
+FUNCTIONS = ("collection_totals",)
 
 # Each figure's table, in the block.
 TABLES = {
@@ -114,6 +124,8 @@ TABLES = {
     "outcomes": "course_outcomes (distinct course keys, kind slo or objective; rows flagged tenant_college_differs or "
                 "control_number_conflict left out)",
     "registry": "program_source_registry (counts by HEAD, read as booleans)",
+    "totals": "collection_totals() over chatbox_college_courses, course_outcomes (kind slo, every row) and "
+              "program_requirement_records (statewide alone)",
 }
 
 RULE = {
@@ -137,13 +149,18 @@ PERSON_COLUMNS = sorted({c for cols in PEOPLE.values() for c in cols})
 def guard(method: str, table: str, qs: str) -> None:
     """Every read passes here first, live or fixture. A table that holds a person is read by count alone (no
     select); any other table selects only its COLUMN_READS, never *; and no query names a person column anywhere
-    (a filter, an order, an or=), so even a count cannot ask about a person (COBIx's finding 3 on #3232)."""
+    (a filter, an order, an or=), so even a count cannot ask about a person (COBIx's finding 3 on #3232). A call
+    reaches only a function in FUNCTIONS, with nothing passed to it."""
     params = urllib.parse.parse_qs(qs, keep_blank_values=True)
     sel = params.get("select")
     said = urllib.parse.unquote(qs)
     named = [c for c in PERSON_COLUMNS if re.search(r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" % c, said)]
     if named:
         raise Refused("%s: the query names a person column (%s)" % (table, ", ".join(named)))
+    if method == "call":
+        if table not in FUNCTIONS or qs:
+            raise Refused("%s: a call reaches only %s, with nothing passed to it" % (table, ", ".join(FUNCTIONS)))
+        return
     if table in PEOPLE:
         if method != "count" or sel:
             raise Refused("%s holds a person (%s): count reads only, no select" % (table, ", ".join(PEOPLE[table])))
@@ -180,6 +197,16 @@ class Live:
         guard("page", table, qs)
         self.log.append(("page", table, qs))
         return DR._page(self.key, table, qs, start, size)
+
+    def call(self, name: str):
+        """A function's answer. This waits longer than the function's own limit (120 seconds), so the database is
+        always the one to end a slow read."""
+        guard("call", name, "")
+        self.log.append(("call", name, ""))
+        req = urllib.request.Request("%s/rest/v1/rpc/%s" % (SUPABASE_URL, name), data=b"{}", method="POST", headers={
+            "apikey": self.key, "Authorization": "Bearer " + self.key, "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=150) as resp:
+            return json.loads(resp.read().decode("utf-8"))
 
 
 # ── a fixture source: the same reads over {table: [rows]}, for --fixture and the tests ──────────────────────
@@ -266,6 +293,12 @@ class Fixture:
             rows = out
         return [{c: r.get(c) for c in sel} for r in rows[start:start + size]], len(rows)
 
+    def call(self, name: str):
+        """The answer the fixture holds under the function's name; a fixture without one fails, as a missing function does."""
+        guard("call", name, "")
+        self.log.append(("call", name, ""))
+        return self.tables[name]
+
 
 # ── the reads ───────────────────────────────────────────────────────────────────────────────────────────────
 def q(v: str) -> str:
@@ -333,7 +366,7 @@ REGISTRY_QS = {
 
 
 def plan() -> list[tuple[str, str, str]]:
-    """Every query shape the export sends, a college name and control numbers stood in by placeholders."""
+    """Every query shape the export sends, a college name and control numbers stood in by placeholders, and its one call."""
     name, cns = "college=eq.%3CCOLLEGE%3E", "control_number=in.(%3CCONTROL%20NUMBERS%3E)"
     out = [("page", "coci_college_programs", PROGRAMS_QS), ("page", "coci_program_courses", COURSES_QS),
            ("page", "course_outcomes", OUTCOMES_QS),
@@ -343,7 +376,7 @@ def plan() -> list[tuple[str, str, str]]:
         out.append(("count", "program_requirement_records", name + "&" + cns + extra))
     for extra in REGISTRY_QS.values():
         out.append(("count", "program_source_registry", name + extra))
-    return out
+    return out + [("call", name, "") for name in FUNCTIONS]
 
 
 def _counts(src, jobs: list[tuple[str, str]]) -> list[int]:
@@ -493,6 +526,24 @@ def statewide(colleges: dict) -> dict:
                 if isinstance(v, bool) or isinstance(v, int):
                     g[k] = g.get(k, 0) + int(v)
     return {"colleges": len(colleges), **out}
+
+
+def totals(src) -> dict | None:
+    """The statewide totals with their own read time, or None. Asked once and never again: a call that fails costs these
+    figures alone. All nine or none, and none may be 0, which is what a table caught in the middle of a load would say."""
+    from _build_commons_data_status import LIVE_TOTALS   # the keys the committed file keeps, never restated
+    at = iso_now()
+    try:
+        got = src.call(FUNCTIONS[0])
+        kept = {k: got[k] for k in LIVE_TOTALS}
+        if not all(isinstance(v, int) and not isinstance(v, bool) and v > 0 for v in kept.values()):
+            raise ValueError("a total is not a whole number above 0")
+    except Exception as e:   # its class is said, never its text
+        cls, status = error_class(e)
+        print("::warning::the statewide totals were not read (%s%s); every other figure is written, and the previous "
+              "totals stay" % (cls, " HTTP %d" % status if isinstance(status, int) else ""))
+        return None
+    return {**kept, "read_at": at}
 
 
 def iso_now() -> str:
@@ -648,12 +699,13 @@ def export(src, resolve, run_id: str | None, waits=RETRY_WAITS, sleep=time.sleep
             return failed(at, run_id, cls, status)
     if tries > 1:
         print("the live counts read on try %d" % tries)
+    nine = totals(src)
     return {"schema": SCHEMA, "basis": "live", "state": "read", "read_at": at, "run_id": run_id,
             "source": "kb/_commons_data_live.py in the live-counts job of harvest-gap-census.yml (the live-counts environment)",
             "tables": TABLES, "rule": RULE, "reads": {"counts": sum(1 for m, *_ in src.log if m == "count"),
                                                     "pages": sum(1 for m, *_ in src.log if m == "page")},
-            "statewide": statewide(r["colleges"]), "unmatched": r["unmatched"], "colleges": r["colleges"],
-            "by_day": r["by_day"]}
+            "statewide": {**statewide(r["colleges"]), **({"totals": nine} if nine else {})},
+            "unmatched": r["unmatched"], "colleges": r["colleges"], "by_day": r["by_day"]}
 
 
 def resolver(root: str = ROOT):

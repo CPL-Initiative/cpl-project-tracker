@@ -639,6 +639,11 @@ jobs:
       - name: Noncredit category table against Postgres (ten categories, reviewer-only, history kept)
         if: matrix.shard == 1
         run: python3 tests/nc_cip_category_sql_proof.py
+      # The nine statewide totals the slide deck reads: each count right over invented rows, a record without a list passed
+      # over, the service role alone allowed, and read-only (S879).
+      - name: Statewide totals of College Collections against Postgres (counts only, service role alone)
+        if: matrix.shard == 1
+        run: python3 tests/collection_totals_sql_proof.py
       # The S693 answer-as-filed write (a guarded UPDATE of 11 rows a person entered): it answers only the rows it
       # names, only while each still stands as it was read, the receipt's result holds what each replaced, and the
       # rollback puts it back.
@@ -3602,6 +3607,10 @@ jobs:
       - name: Example pathway of the slide deck (kb/_build_deck_example.py)
         if: matrix.shard == 4
         run: python3 tests/deck_example_test.py
+      # The slide deck's paired totals, outcomes and card counts, counted at each publish; no figure typed (Sam, 2026-12-26).
+      - name: Figures of the slide deck (kb/_build_deck_numbers.py)
+        if: matrix.shard == 4
+        run: python3 tests/deck_numbers_test.py
       # The blocked-catalog hunt: one to-do on the College Data Collection page and the Commons (S678, #3464 item 8).
       - name: Blocked-catalog to-do (kb/_blocked_catalogs.py)
         if: matrix.shard == 5
