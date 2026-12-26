@@ -10,6 +10,7 @@
 //   (4) a confirmed course says so with its date and names no person;
 //   (5) a save since the file was built is shown as said;
 //   (6) a missing file names itself, and the tab writes no name and no second subject of a common course.
+//   (7) the list holds local courses only: the common courses, one row each, are College Collections' Courses list.
 //
 // Run from repo root: `npm test` (or `node tests/coci_list_cc_card.test.js`).
 const fs = require("fs");
@@ -137,6 +138,7 @@ async function openPanel(t, title, re) {
     // ── (2) its edits are the course editor's ──
     const link = panel(t.d).querySelector("a.ccl-cc-edit-link");
     check("(2) ⭐ one link opens this course in the course editor", !!link && link.getAttribute("href") === "#commons/lists/courses/job/course/CNST%20M1009" && /CNST M1009/.test(link.getAttribute("aria-label") || ""), link && link.outerHTML);
+    check("(7) ⭐ one kind of row: the local courses, with no choice of common courses beside them", !!panel(t.d) && !t.d.querySelector('[aria-label="Rows"], .cplcoci-rows') && !/Every common course in the Common Course Reference/.test(txt(t.d.body)));
     check("(2) ⭐ signed out, no edit words and no sign-in fold", !pword(t.d, EDITS) && !panel(t.d).querySelector(".ccl-cc-signin") && t.w.__mounts.length === 0);
   }
   {
