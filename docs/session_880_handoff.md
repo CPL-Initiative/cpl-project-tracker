@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (20:42Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (20:43Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **20:43Z: SAM TOLD** the package is ready (slide, PDF, PowerPoint) and that the deck waits on COBIx. #3358 line posted (comment 8102833321). HEADINGS: `commons_data_sharing` 49/49, WIP pushed, clean. NEXT: planted mistakes for `tests/cc_direct_headings.test.js`, `pr_heads.md` counts, squash, PR.
 - **20:42Z: HEADINGS: the dictionary fix is in** (`kb/cdc_data_dictionary.json`, pushed as WIP). LEFT: three planted mistakes, recount `cc1/pr_heads.md`, squash, PR. **CERRITOS wide run going:** background `bz533a377`, results `cc1/way_linkmap.txt` then `cc1/sweep_way`; do not edit `wt_p4m` until it says *done*.
 - **20:41Z: THE POWERPOINT IS FINISHED AND SENT** (20 slides, validator passes, every slide looked at, links on slides 3, 7, 8, 17). NEXT: the Cerritos PR (link map, lane line, squash, wide run; opens once #5547 merges), the headings dictionary fix and PR, the Credit Recs PR.
 - **20:40Z: THE POWERPOINT WORKS** (`cc1/show/20261226_College_Collections_Slide_Deck.pptx`, 0.3 MB, 20 slides, validator passes, slide 7 looked at and right; rebuild with `cc1/deck/px.sh`). LEFT: look at the other 19 (`cc1/deck/pgx/out/sheet.png`), send it to Sam.
