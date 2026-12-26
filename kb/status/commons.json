@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-26T15:52:59Z",
+ "written_at": "2026-12-26T16:55:12Z",
  "rows": [
   {
    "key": "requirements",
@@ -90,9 +90,9 @@
    "status_file": "kb/status/exhibit.json",
    "pair": [
     {
-     "n": 4271,
+     "n": 5471,
      "of": 6292,
-     "words": "titles carry a review stamp (1,062 AI-checked, each counted at 0.75); 3,192 credentials, 2,813 of 3,615 records stamped",
+     "words": "titles carry a review stamp (824 AI-checked, each counted at 0.75); 3,192 credentials, 2,813 of 3,615 records stamped",
      "open": "#commons/lists/exhibits"
     }
    ],
@@ -150,14 +150,14 @@
    "facts": {
     "titles": 6292,
     "backlog": 0,
-    "stamped": 4537,
-    "person": 1580,
-    "cohort": 2957,
+    "stamped": 5677,
+    "person": 2841,
+    "cohort": 2836,
     "credentials": 3192,
-    "ai_checked": 1062,
+    "ai_checked": 824,
     "ai_checked_weight": 0.75,
-    "credited": 4271,
-    "confirmed": 1580,
+    "credited": 5471,
+    "confirmed": 2841,
     "records": 3615,
     "records_stamped": 2813,
     "saved_at": "2026-12-24T15:11:47Z",
