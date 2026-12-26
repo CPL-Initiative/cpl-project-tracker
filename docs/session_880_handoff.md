@@ -10,7 +10,7 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (09:54Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (09:59Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **The forty-eighth compact's line is on #3358 (09:36Z, comment 8089876678); the forty-ninth owes one (pattern: `cc1/line48.md`).** After a compact, re-ground with `cut -c1-300`. Scratch files are in `/tmp/claude-0/s/846507693353/scratchpad/cc1/`; the finished work's detail is in each pull request.
 
@@ -24,11 +24,14 @@ You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a
 3. The handbook's lines and the 114 noncredit titles: **[#5516](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5516), CLEARED by COBIx at 08:14Z, no blockers (never push to it; the merge workflow merges it; then unsubscribe and open part 4)**, head `a1e6b82c97e1c354a6666ccea17304ee22d1a37c` (one commit on `main`), branch `claude/cc-subject-handbook-main`, worktree `cc1/wt_pr3`, label on, subscribed, ready since 08:1xZ. `test` passes and its Ready line is posted (08:1xZ); it waits for COBIx. COBIx's two options from #5515 are in it, each with a check and each broken once. **Never push to it once cleared.**
 4. The old page goes: **[#5519](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5519), MERGED about 09:28Z (`0905591c`)**, unsubscribed, and read back live at 09:38Z: all ten addresses the old page had land where the table says (`cc1/live_subj2.js`). **Item 14 is done; task #31 closed.**
 
-**[#5521](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5521), the round for the 97 local codes, MERGED about 09:54Z (`e71fb30a`)**, unsubscribed. **Left:** read it back live (`#commons/lists/subjects/job/codenames`; the filter *Name points elsewhere* on `#commons/lists/local_codes/elsewhere`).
+**[#5521](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5521), the round for the 97 local codes, MERGED about 09:54Z (`e71fb30a`)**, unsubscribed, read back live at 09:59Z (`cc1/live_names.js`: 58 local codes wait, *PS, Political Science* first; the filter shows 97). **NEXT, a small follow-up pull request with COBIx's three options on it (comment of 09:53Z), all taken** (branch `claude/cc-codenames-options` from `main`, worktree `cc1/wt_pr3`):
+   1. `wants: codeOpen(d, call) || !!e` (about line 552 of `commons_jobs.js`), so *Correct its name* brings the item back for its common subject, as in `codes`.
+   2. `pointsElsewhere` (534 to 538) refuses a code with no common subject and enforces *at three or more colleges* in code.
+   3. `nameHomes` skips rows with no credit courses, since noncredit and credit subjects are separate (Sam, 2026-11-21): *BSKL, Basic Skills* is pulled toward a *Noncredit* subject today. Measure the 58 items, 97 codes and 859 courses again with `cc1/mismatch2.py` and update its rule too.
 
 **Open: [#5522](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5522), a common course's details list its local courses (CC step 15, a small first piece)**, head `e18ba7b08f64aaaf7e1ce30a22ecc562f8220f94`, branch `claude/cc-course-local-courses`, worktree `cc1/wt_pr4` (server 8924), label on, ready, subscribed; `post_ready.sh` runs with `cc1/ready_loc_5522.md`. Seven breaks noticed, sweep of 53 tests clean, axe finds nothing in light or dark.
 
-**Open: 15a, the course editor, [#5523](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5523)**, head `d4ff77be611ef815b18178410479916cfb8d9880`, branch `claude/cc-one-course-editor-main`, worktree `cc1/wt_p4m`, label on, ready. **Left:** subscribe, `post_ready.sh` with `cc1/ready_15a.md`. **After it merges: 15b's first half** (`git diff 52cf6d55 828e3282`) on the merged `main`, with the lane line and the plan's item 15.
+**Open: 15a, the course editor, [#5523](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5523)**, head `d4ff77be611ef815b18178410479916cfb8d9880`, branch `claude/cc-one-course-editor-main`, worktree `cc1/wt_p4m`, label on, ready. subscribed; `post_ready.sh` runs with `cc1/ready_15a.md`. **After it merges: 15b's first half** (`git diff 52cf6d55 828e3282`) on the merged `main`, with the lane line and the plan's item 15.
 
 **Disk:** it filled up at 08:1xZ (each working copy is about 1.8 GB). Sixteen finished ones of merged branches are cleared with `git worktree remove`; 30 GB are free. Kept: `wt_notes`, `wt_p4m`, `wt_pr3`, `wt_p4`, `wt_t5` (server 8921), `wt_pr2`, `wt_p2`, `wt_codes`, `wt_ans`, and three with loose ends (`wt_hitA`, `wt_hitB`, `wt_prove`). Clear a copy once its pull request merges.
 
