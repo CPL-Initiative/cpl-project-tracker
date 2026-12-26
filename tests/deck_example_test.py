@@ -60,6 +60,10 @@ except SystemExit:
     stopped = True
 check('(4) a trade with no wage on file stops the build', stopped)
 check('(5) a planned course is read from its degree, and an unknown one is not', B.planned(ways, 'IWAP 309') == ('IW Certified Rigger', 2) and B.planned(ways, 'IWAP 999') is None, B.planned(ways, 'IWAP 309'))
+names = {c['ccn']: c['title'] for c in json.load(open(os.path.join(ROOT, 'kb/reference/ccn_courses.json'), encoding='utf-8'))['courses']}
+ccn = [c['common'] for c in C if c.get('common') and c['common']['id'] in names]
+check('(9) a common course number reads its official title, whatever wording a college gave it', ccn and all(c['title'] == names[c['id']] for c in ccn),
+      [(c['id'], c['title'], names[c['id']]) for c in ccn if c['title'] != names[c['id']]] or 'no common course number on the slide')
 prog = [c for c in d['columns'] if c.get('courses_in_all')]
 check('(6) the major courses and those with CPL are counted', len(prog) == 1 and prog[0]['courses_in_all'] >= prog[0]['with_cpl'] > 0, prog and prog[0].get('with_cpl'))
 check('(7) the learner is named as an example, and no internal name or person is in the file', 'example learner' in d['sub'] and not re.search(r'\bSky\b|cobix|\bS\d{3}\b|\bSam\b', json.dumps(d), re.I), d['sub'])
