@@ -94,7 +94,7 @@ ACTIONS = ["Paste a URL", "Name a contact", "Needs a sign-in", "No source"]
 PERSON_OWNER = [
     (r"^Malone Dunlavy\b", "The MAP team"),
     (r"\bMAP / Pedro\b", "MAP"),
-    (r"\bSam/COBIx\b", "the CPL curator or COBIx"),
+    (r"\bSam/COBIx?\b", "the CPL curator or COBI"),
     (r"^Sam's\b", "The CPL curator's"),
     (r"\bSam's\b", "the CPL curator's"),
     (r"^Sam\b(?= \(|$)", "CPL curator"),
@@ -112,10 +112,10 @@ def neutral_owner(owner):
 
 
 def shown_owner(owner):
-    """The owner as a page shows it: "Sky" is an internal name, so a rendered owner says COBI (CLAUDE.md naming;
-    COBIx approved "COBI" as the page owner, 2026-12-02, S764). Ids, lanes and handoffs keep Sky. A person's name
+    """The owner as a page shows it: "Sky" and "COBIx" are internal names, so a rendered owner says COBI (CLAUDE.md naming;
+    COBIx approved "COBI" as the page owner, 2026-12-02, S764). Ids, lanes and handoffs keep both. A person's name
     reads as the role (neutral_owner)."""
-    return neutral_owner(re.sub(r"\bSky\b", "COBI", str(owner or ""))) or "COBI"
+    return re.sub(r"\bCOBI (?:or|and) COBI\b", "COBI", neutral_owner(re.sub(r"\bSky\b|\bCOBIx\b", "COBI", str(owner or "")))) or "COBI"
 
 
 # The words of a row as a page shows them: a reason, a source or a note is written by the run that filed the row, so it can
@@ -125,6 +125,7 @@ SHOWN = ("source", "reason", "note", "if_recheck_fails", "examples_note", "count
 INTERNAL = [(r"(?<!Concentric )\bSky(?:Plover)?\b", "COBI"), (r"\bCOBIx\b", "COBI"), (r"\bCOBI (?:or|and) COBI\b", "COBI"),
             (r"(?:^|(?<=[.!?] ))Sam\b(?='s| )", "The CPL curator"), (r"\b(?:Malone(?: Dunlavy)?|Pedro)\b", "the MAP team")]
 PT = zoneinfo.ZoneInfo("America/Los_Angeles")
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
 def pacific(s):
@@ -134,7 +135,22 @@ def pacific(s):
         return t.date().isoformat(), "%d:%02d %s PT" % (t.hour % 12 or 12, t.minute, "AM" if t.hour < 12 else "PM")
     s = re.sub(r"(\d{4}-\d\d-\d\d)T([01]\d:\d\d|2[0-3]:\d\d)(?::\d\d)?(?:\.\d+)?Z", lambda m: ", ".join(at(m[1], m[2])), s)
     s = re.sub(r"\b([01]\d:\d\d|2[0-3]:\d\d)Z firing of (\d{4}-\d\d-\d\d)", lambda m: "%s run of %s" % at(m[2], m[1])[::-1], s)
-    s = re.sub(r"(\d{4}-\d\d-\d\d)((?: \((?:S\d+n?, )?the|, the|,? about|,? at|) )([01]\d:\d\d|2[0-3]:\d\d)Z", lambda m: m[2].join(at(m[1], m[3])), s)
+    s = re.sub(r"(\d{4}-\d\d-\d\d)((?: \((?:S\d+n?, )?the| \(S\d+n?,|, the|,? about|,? at|) )([01]\d:\d\d|2[0-3]:\d\d)Z", lambda m: m[2].join(at(m[1], m[3])), s)
+    def named(mon, day, clock, year=None):   # "Dec 18" beside a time, in the year written with it or else this one
+        n, y = MONTHS.index(mon) + 1, int(year or dt.date.today().year)
+        try:
+            d, t = at("%d-%02d-%02d" % (y, n, int(day)), clock)
+        except ValueError:   # February 29 with no year written
+            d, t = at("2024-%02d-%02d" % (n, int(day)), clock)
+        return "%s %d" % (MONTHS[int(d[5:7]) - 1], int(d[8:])), t, d[:4]
+    def after(m):
+        day, t, _ = named(m[3], m[4], m[1])
+        return t + m[2] + day
+    def before(m):
+        day, t, y = named(m[1], m[2], m[5], m[3])
+        return day + (", " + y if m[3] else "") + m[4] + t
+    s = re.sub(r"\b([01]\d:\d\d|2[0-3]:\d\d)Z((?: hour| run| firing)?(?: of| on|,)? )(%s) (\d{1,2})\b" % "|".join(MONTHS), after, s)
+    s = re.sub(r"\b(%s) (\d{1,2})(?:, (\d{4}))?((?:,| at| about)? )([01]\d:\d\d|2[0-3]:\d\d)Z" % "|".join(MONTHS), before, s)
     s = re.sub(r"\b([01]\d:\d\d|2[0-3]:\d\d)Z", lambda m: at("2026-12-01", m[1])[1], s)
     return re.sub(r"( PT) firing\b", r"\1 run", s)
 
@@ -612,6 +628,8 @@ def build(root=ROOT):
         for y in [x] + (x.get("also") or []):
             y["owner"] = shown_owner(y.get("owner"))
             y.update({k: shown_words(y[k]) for k in SHOWN if isinstance(y.get(k), str)})
+            if isinstance(y.get("examples"), list):
+                y["examples"] = [shown_words(e) if isinstance(e, str) else e for e in y["examples"]]
         x["recheck_on"] = x.get("recheck_on") or SEED_RECHECK
     # Ranked by what each frees; a LOW_RANK kind sits below every other row (Sam, 2026-12-02: the blocked outlines rank
     # below the catalog and program hunts).
