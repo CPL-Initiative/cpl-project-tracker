@@ -77,7 +77,7 @@ const names = (style) => new Set(style.textContent.replace(/\{[^{}]*\}/g, "{}").
     if (!L.length || !C.length) continue;
     const lists = p.d.getElementById("commons-root"), courses = p.d.getElementById("coci-lookup-root");
     const open = Array.from(courses.querySelectorAll("td button.ccl-open"));
-    check(tag + "both views drew (a guard over an empty page proves nothing)", lists.querySelectorAll(".ccol-lc").length === 15 && lists.querySelector("table") && open.length > 2, "cards " + lists.querySelectorAll(".ccol-lc").length + ", cell buttons " + open.length);
+    check(tag + "both views drew (a guard over an empty page proves nothing)", lists.querySelectorAll(".ccol-lc").length === 13 && lists.querySelector("table") && open.length > 2, "cards " + lists.querySelectorAll(".ccol-lc").length + ", cell buttons " + open.length);
     const a = reach(L[0], courses), b = reach(C[0], lists);
     check(tag + "(2) no lists rule reaches the Courses list", !a.hit.length, a.hit.slice(0, 8).join(" | "));
     check(tag + "(2) no Courses rule reaches the lists", !b.hit.length, b.hit.slice(0, 8).join(" | "));

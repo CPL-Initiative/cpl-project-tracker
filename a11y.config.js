@@ -1225,6 +1225,22 @@ async function seedCommonsLists(page, theme) {
   await page.waitForTimeout(300);
 }
 
+// The SLO card and the PLO card (Sam, 2026-12-26), each with its two tabs: their rows are read live, so a few stand in here,
+// and the first one is opened for its details.
+async function seedCommonsOutcomes(page, theme, tab) {
+  const slo = (id, code, title, said) => ({ id, college: "Example College", course_code: code, course_title: title, outcomes: said, source_url: "https://example.edu/catalog", source_kind: "catalog", kind: "slo", fingerprint: String(id) });
+  const plo = (n, title, said) => ({ college: "Example College", program_title: title, award: "A.S. Degree", control_number: n, plos: said, record: { program: { outcomes: said } } });
+  const rows = { course_outcomes: [slo(1, "WELD 100", "Welding Fundamentals", ["Identify the parts of a welding circuit.", "Lay a flat bead to a stated standard."]), slo(2, "ENGL C1000", "Academic Reading and Writing", ["Support a claim with evidence from a text."])],
+    program_requirement_records: [plo("00001", "Welding Technology", ["Read a shop drawing and build the part it shows.", "Work safely in a shop."]), plo("00002", "Automotive Technology", ["Find and repair a fault in a brake system."])] };
+  await page.route(/supabase\.co\/rest\/v1\/(course_outcomes|program_requirement_records)/, (r) => { const L = rows[/v1\/(\w+)/.exec(r.request().url())[1]], from = Number(/offset=(\d+)/.exec(r.request().url())?.[1] || (/^(\d+)-/.exec(r.request().headers().range || "") || [])[1] || 0);
+    const out = from ? [] : L; return r.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*", "access-control-expose-headers": "content-range", "content-range": (out.length ? "0-" + (out.length - 1) : "*") + "/" + L.length }, body: JSON.stringify(out) }); });
+  await seedCommonsLists(page, theme);
+  await page.evaluate((t) => { location.hash = "commons/lists/" + t; }, tab);
+  await page.waitForFunction((t) => { const c = document.querySelector('#commons-root [data-part][aria-pressed="true"], #commons-root [data-part][aria-selected="true"], #commons-root [data-part].is-on'); return !!c && !!document.querySelector("#commons-root .ccol-table tbody tr td") && location.hash.indexOf(t) > 0; }, tab, { timeout: 60000 });
+  await page.evaluate(() => { const r = document.querySelector("#commons-root .ccol-table tbody tr"); if (r) r.click(); });
+  await page.waitForTimeout(900);
+}
+
 // The canonical lists' own tools (Sam, 2026-12-24): every list's key numbers open and one list hidden, then the AI Assist
 // panel with every item, its prompt and its two folded sections (COBI is working on, Settled and parked), or Arrange lists.
 async function seedCommonsListsDesk(page, theme, which) {
@@ -4204,6 +4220,31 @@ module.exports = {
     routes: [{ hash: "commons/lists/held_codes", name: "lists-held" }],
     widths: [390, 1440],
     seed: (page) => seedCommonsOfferings(page, "light", "commons/lists/held_codes"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  // One card, two lists (Sam, 2026-12-26): the learning outcomes by course and by statement, the program outcomes the same way.
+  "commons-lists-slos": {
+    file: "index.html",
+    title: "College Collections: the SLO card, by course",
+    routes: [{ hash: "commons/lists/course_slos", name: "lists-slos" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsOutcomes(page, "light", "course_slos"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-unique-slos": {
+    file: "index.html",
+    title: "College Collections: the SLO card, by statement",
+    routes: [{ hash: "commons/lists/slos", name: "lists-unique-slos" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsOutcomes(page, "light", "slos"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-plos-dark": {
+    file: "index.html",
+    title: "College Collections: the PLO card, by program, dark",
+    routes: [{ hash: "commons/lists/program_plos", name: "lists-plos-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsOutcomes(page, "dark", "program_plos"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   // The colleges' own codes, under one common subject so a curated row, an open one and the pressed filter all draw.
