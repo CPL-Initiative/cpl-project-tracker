@@ -103,11 +103,11 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-26T04:40:21Z",
+  "written_at": "2026-12-26T12:01:45Z",
   "project": "course",
   "next_step": {
-    "title": "Read the moved courses back",
-    "text": "After the next daily build, confirm that the moved courses sit in their new homes and that 77 titles, 474 courses, are common courses of their own again."
+    "title": "The renumbering of the misfiled courses",
+    "text": "All 130 misfiled courses are ruled. The next renumbering moves them to their subjects, once it is approved."
   },
   "changes": [
     {
@@ -197,6 +197,22 @@
     {
       "at": "2026-12-25T18:23:18Z",
       "text": "Courses waiting to be confirmed open by subject in a round of ten, and a save there only adds (PR 5481)."
+    },
+    {
+      "at": "2026-12-26T10:17:37Z",
+      "text": "Any common course opens in one editor: confirm or change its common subject, or correct its name (PR 5523)."
+    },
+    {
+      "at": "2026-12-26T10:22:41Z",
+      "text": "A common course's details list its local courses, with their colleges (PR 5522)."
+    },
+    {
+      "at": "2026-12-26T11:39:10Z",
+      "text": "Gather, which brings courses with the same words into one common course, opens in the Collect bar (PR 5526)."
+    },
+    {
+      "at": "2026-12-26T10:59:02Z",
+      "text": "The old Courses list keeps only its local courses; the rest of its work is in College Collections (PR 5525)."
     }
   ]
 }

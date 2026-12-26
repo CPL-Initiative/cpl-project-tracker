@@ -72,3 +72,6 @@ One view for the Commons, built in small steps from Sam's approved mock (2026-12
 - **A break that no test notices is a question, not a gap.** Thirteen of fourteen breaks in the course editor turned its test red. The fourteenth changed nothing, because the page dropped the spaces first and could match words only in the order typed.
 - **A data pin must leave out a file that code builds.** See [the note](kb-notes/methodology-a-data-pin-must-exclude-files-derived-from-code.md) (#5518).
 - **Wait for the page, never for a clock.** A half-second pause failed on a busy runner with nothing wrong (#5514).
+- **Count the list, not the number beside it.** The course file's own count of local courses dated from before merges were folded in, and it differed from the list for 7,339 of 16,474 common courses (*ANTH M1101* said 10, and its list holds 62). Two pages printed the count (#5525, #5526).
+- **Write an address from what the page shows.** Gather wrote its address before it drew, so a word it did not know stayed in the address (#5527).
+- **Before a page goes, ask who still saves with it, field by field.** On the old reference tab people saved nine kinds of answer and never once used seven others, so its replacement starts from the nine.
