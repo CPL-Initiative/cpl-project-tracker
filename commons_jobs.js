@@ -714,6 +714,70 @@
   function codenamesItems(F) { return codesItems(F, "names"); }
   ROUNDS.codenames = Object.assign({}, ROUNDS.codes, { items: codenamesItems, figures: function (F) { return figuresOf(codenamesItems(F)); }, hold: "_CCR_LIST::codenames::" });
 
+  /* course: any common course, looked up by its number or by words in its title, for the corrections no list asks about. Its common subject takes
+     the doubt round's three answers and the same rows. Its name is the unified_title row the old Courses list wrote. The reference's own file says
+     where it sits today: 913 of the 15,935 M-IDs wait on a re-mint, so their letters name another subject. */
+  var TITLE = "unified_title", SAVED = [FULL, ALSO, TITLE], COURSE_FILE = "unified_courses_data.js", MOST = 30;
+  var SUBJECT_FROM = { top_code: "its TOP code, which waits on a second signal or a person", top_division: "its TOP division, which waits on a second signal or a person", subject_map: "its local subject code",
+    subject_map_edge: "its local subject code", title_keyword: "words in its title", description: "its catalog description", description_and_top: "its catalog description, with its TOP code agreeing",
+    coci_reference: "the state course list", pile_mint: "the day it got its number, and no person has confirmed it" };
+  function courseFile() {
+    return new Promise(function (ok, no) {
+      var T = root && root.CPL_TABS;
+      function have() { return root && root.CPL_UNIFIED_COURSES && root.CPL_UNIFIED_COURSES.rows; }
+      if (have()) return ok(have());
+      if (!T || typeof T.loadScript !== "function") return no(new Error("no loader"));
+      T.loadScript(COURSE_FILE, "CPL_UNIFIED_COURSES", function () { if (have()) ok(have()); else no(new Error(COURSE_FILE + " did not arrive")); });
+    });
+  }
+  /* A number finds its one course. Words find the titles that hold all of them, the shortest title first. */
+  function courseMatch(rows, text) {
+    var id = String(text || "").trim().toUpperCase().replace(/\s+/g, " "), one = rows.filter(function (r) { return r.id === id; }), words = nameKey(text).split(" ").filter(Boolean);
+    if (one.length || !words.length) return one;
+    return rows.filter(function (r) { var t = " " + nameKey(r.title) + " "; return words.every(function (w) { return t.indexOf(" " + w) >= 0; }); })
+      .sort(function (p, q) { return p.title.length - q.title.length || (p.title < q.title ? -1 : p.title > q.title ? 1 : 0); });
+  }
+  function courseItem(r, live) {
+    var L = live || {}, now = L[FULL] || r.disc || "", official = r.id_system !== "M-ID", name = L[TITLE] || r.title || r.id;
+    return { key: r.id, title: name, name: name, now: now, rec: r, was: L, job: "confirm", reads: [], other: now ? "keep" : "move", start: { ruling: now ? "keep" : "move", to: [] },
+      answers: [now ? KEEP : null, now ? MOVE : ["move", "Give it a common subject"], now ? ALSOIN : null, official ? null : ["name", "Correct its name"]].filter(Boolean) };
+  }
+  function courseFound(text) {
+    return courseFile().then(function (rows) {
+      var hit = courseMatch(rows, text), some = hit.slice(0, MOST);
+      return standing(some.map(function (r) { return r.id; }), SAVED).then(function (live) { return { n: hit.length, items: some.map(function (r) { return courseItem(r, live[r.id]); }) }; });
+    });
+  }
+  function courseSaid(item, ans, name) { return ans.ruling === "name" ? "name it " + (ans.name || "as you type it") : !item.now && ans.ruling === "move" ? "put it under " + (name || String)((ans.to || [])[0]) : misfileSaid(item, ans, name); }
+  function courseLacks(item, ans) { return ans.ruling === "name" ? codesLacks(item, ans) : misfileLacks(item, ans); }
+  function courseLine(item, name) { return item.now ? under(item, name) : "It has no common subject yet."; }
+  function courseFacts(item) {
+    var r = item.rec, L = item.was, second = L[ALSO] != null ? L[ALSO] : (r.xdisc || []).join(", "), by = r.locked || r.reviewed_by || (r.flags && r.flags.reviewed), from = SUBJECT_FROM[r.dsrc];
+    var fresh = [L[FULL] != null && L[FULL] !== r.disc ? "the common subject " + L[FULL] : "", L[TITLE] != null && L[TITLE] !== r.title ? "the name " + L[TITLE] : ""].filter(Boolean);
+    return [{ label: "", lines: ["Taught as " + count(r.members || 0, "local course", "local courses") + ((r.subj || []).length ? ", under the local codes " + r.subj.slice(0, 6).join(", ") : "") + ".",
+      second ? "It is also listed under " + second + "." : "",
+      L[FULL] != null ? "A person saved its common subject." : by ? "A person confirmed its common subject." : from && item.now ? "Its common subject came from " + from + (r.dconf == null ? "" : ", " + Math.round(100 * r.dconf) + " of 100 sure") + "." : "",
+      fresh.length ? "Saved here since the list was built: " + fresh.join(", and ") + "." : "",
+      r.id_system !== "M-ID" ? "It is an official " + (r.id_system === "C-ID" ? "C-ID" : "common course number") + ", so it keeps its own title." : ""].filter(Boolean) }];
+  }
+  /* The save stands only over what this page showed: a field someone saved since stops it. Undo puts a replaced value back. */
+  function courseCheck(item, ans, D, known) {
+    var J = RULINGS.doubt;
+    return Promise.all([liveRulings(J, D || mergeRulings(J, [])), standing([item.key], SAVED)]).then(function (got) {
+      var N = got[0], now = got[1][item.key] || {}, moved = SAVED.filter(function (f) { return (now[f] == null ? null : now[f]) !== (item.was[f] == null ? null : item.was[f]); })[0];
+      if (moved) return { D: N, stop: "Not saved: someone saved " + (moved === TITLE ? "a name" : moved === ALSO ? "a second subject" : "a common subject") + " for " + item.key + " after this page opened. That save stands. Find it again to see it." };
+      var also = now[ALSO] != null ? now[ALSO] : (item.rec.xdisc || []).join(", ");
+      var rows = ans.ruling === "name" ? [{ course_id: item.key, field: TITLE, value: ans.name, stamp: true }] : doubtRows(item, ans, N.by[item.key] || null, Date.now(), namesIn(also, known || []));
+      return { D: N, how: "put", rows: rows.map(function (w) { return now[w.field] != null && w.course_id === item.key ? Object.assign({ was: now[w.field] }, w) : w; }) };
+    });
+  }
+  function courseAfter(x, ans, res, name) {
+    return "Saved: " + x.key + (ans.ruling === "name" ? " is named " + ans.name + "." : ans.ruling === "move" ? " is under " + name(ans.to[0]) + "." : ans.ruling === "crosslist" ? " stays under " + name(x.now) + " and is also listed under " + name(ans.to[0]) + "." : " stays under " + name(x.now) + ".") + " The daily update carries it.";
+  }
+  ROUNDS.course = { said: courseSaid, lacks: courseLacks, line: courseLine, facts: courseFacts, check: courseCheck, after: courseAfter, rule: RULINGS.doubt, noun: "common course", hold: "_CCR_LIST::course::", answers: [KEEP],
+    note: "A save files its common subject or its name. A moved course takes its new number at the next re-mint.", find: "Find a common course", nameIs: "Its name",
+    ask: "Type a common course’s number, such as WELD M1003, or words from its title.", none: function () { return "No common course has that number, or all of those words in its title."; } };
+
   var NOSUBJ_LIST = "kb/exhibit_subject_out/worklist.json", SUBJECT_NAMES = "kb/discipline_canonical_subj4.json";
   var JOBS = {
     confirm: { list: "courses", files: [COMMONS], pick: function (F) {
@@ -727,6 +791,8 @@
     remint: { list: "courses", files: ["kb/status/mapped_remint_readiness.json"], pick: function (F) {
       return { keys: F["kb/status/mapped_remint_readiness.json"].ready_ids || [], words: "every M-ID ready to re-mint as mapped" };
     } },
+    /* Off the Priority List on purpose: it is reached from a course's own row, and it finds any course. */
+    course: { list: "courses", name: "Correct a common course", files: [], pick: function () { return { words: "one common course", round: [], items: [], find: courseFound }; } },
     misfile: { list: "courses", files: [HELD, RULINGS.misfile.file], pick: function (F, D) {
       var open = misfileItems(F[HELD], D);
       return { keys: open.map(function (x) { return x.key; }), words: "the courses with no ruling yet", round: open };
@@ -840,7 +906,7 @@
 
   var api = { JOBS: JOBS, entry: entry, address: address, read: read, parked: parked, bot: bot, listBot: listBot, BOTS: BOTS, said: said, stage: stage, prompt: prompt,
     rules: { jobs: RULINGS, merge: mergeRulings, ruled: isRuled, file: fileRulings, live: liveRulings, foldlookKey: foldlookKey },
-    rounds: ROUNDS, localCodes: { files: [LOCAL, CALLS, SUBJECT_NAMES], rows: localCodeRows } };
+    rounds: ROUNDS, courses: { match: courseMatch, item: courseItem }, localCodes: { files: [LOCAL, CALLS, SUBJECT_NAMES], rows: localCodeRows } };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.CPL_COMMONS_JOBS = api;
 })(typeof window !== "undefined" ? window : null);
