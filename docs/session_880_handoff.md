@@ -13,6 +13,7 @@ You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a
 ## The live notes (23:22Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **23:22Z: PART 4a REBASED on `main` (`bdb9f541`), no conflict, pushed** (`claude/cc-exhibits-tab-lean`, `wt_pr3`). Its LEFT list (the summary, section I) is next while the deck runs finish.
 - **23:22Z: #5555 (the Courses rulings, a file only) is READY, Ready line posted.** Merging writes nothing. The live write still waits for Sam typing yes. Three memory rows added (`p-second-metric-pr-waits-for-the-data-pin-s879`, `p-planted-mistakes-count-only-when-read-s879`, `p-a-view-that-loads-first-needs-a-ticket-s879`). A background job measures accessibility on the deck after its wide run (`cc1/a11y_deck.txt`, b91o3z02l).
 - **23:20Z: #5554 MERGED (`bdb9f541`).** The deck branch now stands on `main`, one commit, 13 files, pushed. LEFT for #5554: look at both cards live once *Commons data on main* and Pages have run (about 20 minutes), tell Sam, close task 48.
 - **23:19Z: `main` IS GREEN** (its rerun passed). #5554 merges by itself now.
