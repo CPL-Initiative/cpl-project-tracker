@@ -3477,7 +3477,7 @@
         if (facts.length > 1 || K.shows || f.named) box.appendChild(el("p", { class: "ccol-src", text: f.label + ":" }));
         box.appendChild(el("ul", { class: "ccol-round-of", "aria-label": f.label }, f.lines.map(function (t) { return el("li", { text: t }); })));
       });
-      if (x.reads.length > 1) box.appendChild(el("p", { text: K.two }));
+      if (x.reads.length > 1) box.appendChild(el("p", { text: x.two || K.two }));
       x.reads.forEach(function (r) { var w = roundSaid(st, x, r); box.appendChild(el("div", { class: "ccol-round-read" }, [bar100(r.conf, w), el("span", { text: w.charAt(0).toUpperCase() + w.slice(1) + "." + (r.why ? " " + r.why + "." : "") })])); });
       if (x.start && !st.edit) editFrom(st, x, x.start);
       if (st.edit) box.appendChild(roundForm(st, x, function (t, k, go, main) { return press(t, k, go, !!main, !!main); }, titleOf));

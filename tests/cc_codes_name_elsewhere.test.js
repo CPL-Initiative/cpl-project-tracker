@@ -3,7 +3,7 @@
 //   (A) ⭐ on the filed data, the round holds exactly the codes a second count finds, with the same courses;
 //   (B) ⭐ each condition of the rule, on made-up colleges: the statewide answer only, credit courses, 3 colleges, 3 times as many;
 //   (C) ⭐ two readings, where the name points and where the code sits, with confidences that add to 100 and counts that are true;
-//   (D) the Local subject codes list marks the same rows.
+//   (D) the Local subject codes list marks the same rows, and a code looked up by its letters shows the same two readings.
 const fs = require("fs"), J = require("../commons_jobs.js");
 let n = 0, ok = 0;
 function check(name, pass, got) { n++; if (pass) ok++; console.log((pass ? "ok   " : "FAIL ") + name + (pass || got === undefined ? "" : "  [" + String(got).slice(0, 300) + "]")); }
@@ -51,4 +51,7 @@ check("(C) on the filed data every item has two different readings", got.every((
 
 const listed = J.localCodes.rows(F).filter((r) => r.elsewhere).map((r) => r.slug + "|" + r.code + "|" + r.credit).sort();
 check("(D) ⭐ the list marks the same rows", listed.join() === want.join(), listed.length + " against " + want.length);
+const G = {}; J.JOBS.codes.files.forEach((f) => { G[f] = read(f); });
+const seen = got.map((x) => { const o = x.open[0], f = J.JOBS.codes.pick(G).find(o.code + ", " + o.college, {})[0]; return !f || JSON.stringify(f.reads.map((r) => r.to)) !== JSON.stringify(x.reads.map((r) => r.to)) || f.two !== x.two ? o.code + ", " + o.college : ""; }).filter(Boolean);
+check("(D) ⭐ Find shows the same two readings for each of them", got.length > 0 && !seen.length, seen.length + ": " + seen.slice(0, 4).join("; "));
 console.log(ok + "/" + n + " checks passed"); process.exit(ok === n ? 0 : 1);

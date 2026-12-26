@@ -536,30 +536,19 @@
     Object.keys(t).sort().forEach(function (c) { var n = Object.keys(t[c]).length; if (c !== d.common && (!best || n > best.n)) best = { code: c, n: n, own: own }; });
     return best && best.n >= 3 * own ? best : null;
   }
-  /* Two readings each: the subject its name points to, and the one it sits under now. Choosing the second keeps it there, as a person's answer. */
-  function codenamesItems(F) {
-    var named = subjectNames(F), rows = localRows(F), homes = nameHomes(rows), by = {};
-    rows.forEach(function (o) {
-      var x = o.x, d = o.d, e = pointsElsewhere(d, homes), k; if (!e || !named[e.code]) return;
-      k = plainKey(d.code) + "|" + nameKey(d.printed_name);
-      (by[k] = by[k] || []).push({ id: "SUBJ:" + x.slug + "|" + d.code + "|credit", slug: x.slug, college: x.college, code: d.code, name: d.printed_name, n: d.credit_courses, now: "under " + d.common + " " + (named[d.common] || "") + ", the statewide list",
-        wants: false, renamed: d.title_state === "person", call: o.call, sits: d.common, pick: { code: e.code, conf: Math.round(100 * e.n / (e.n + e.own)),
-          why: count(e.n, "college files", "colleges file") + " this name under " + e.code + " " + named[e.code] + ", and " + e.own + " under " + d.common } });
-    });
-    return Object.keys(by).map(function (k) {
-      var x = codesItem(by[k].sort(function (a, b) { return b.n - a.n || (a.college < b.college ? -1 : 1); }), named), sits = x.open[0].sits;
-      return named[sits] && x.reads[0] ? Object.assign({}, x, { reads: [x.reads[0], { ruling: "move", to: [named[sits]], conf: 100 - x.reads[0].conf, why: "One statewide answer for the letters " + x.code + " puts it there", n: x.n }] }) : x;
-    }).sort(codesOrder);
+  function namePick(e, d, named) {
+    return { code: e.code, conf: Math.round(100 * e.n / (e.n + e.own)), why: count(e.n, "college files", "colleges file") + " this name under " + e.code + " " + named[e.code] + ", and " + e.own + " under " + d.common };
   }
-  function codesItems(F, all) {
-    var recs = {}, named = subjectNames(F), by = {};
+  /* which: nothing for the codes with no curated common subject, "names" for those whose own name points to another, "all" for every credit code (Find). */
+  function codesItems(F, which) {
+    var recs = {}, named = subjectNames(F), by = {}, rows = localRows(F), homes = which ? nameHomes(rows) : null;
     ((F[PICKS] || {}).colleges || []).forEach(function (x) { (x.rows || []).forEach(function (r) { recs[x.slug + "|" + r.code] = r; }); });
-    localRows(F).forEach(function (o) {
-      var x = o.x, d = o.d, call = o.call, k;
-      if (all ? !d.credit_courses : !codeOpen(d, call)) return;
+    rows.forEach(function (o) {
+      var x = o.x, d = o.d, call = o.call, k, e = which ? pointsElsewhere(d, homes) : null; if (e && !named[e.code]) e = null;
+      if (which === "names" ? !e : which ? !d.credit_courses : !codeOpen(d, call)) return;
       k = plainKey(d.code) + "|" + plainKey(d.printed_name);
       (by[k] = by[k] || []).push({ id: "SUBJ:" + x.slug + "|" + d.code + "|credit", slug: x.slug, college: x.college, code: d.code, name: d.printed_name || "", n: d.credit_courses, now: d.title_state === "not_a_subject" ? "marked as no subject" : d.common ? "under " + d.common + " " + (named[d.common] || "") + ", " + (CODE_FROM[d.common_source] || "from the daily update") : "no common subject yet",
-        wants: codeOpen(d, call), renamed: d.title_state === "person", pick: codePick(d, recs[x.slug + "|" + d.code], call), call: call });
+        wants: codeOpen(d, call), renamed: d.title_state === "person", sits: e ? d.common : "", pick: e ? namePick(e, d, named) : codePick(d, recs[x.slug + "|" + d.code], call), call: call });
     });
     return Object.keys(by).map(function (k) { return codesItem(by[k].sort(function (a, b) { return b.n - a.n || (a.college < b.college ? -1 : 1); }), named); }).sort(codesOrder);
   }
@@ -572,7 +561,10 @@
       r.n += o.n; r.conf = r.conf == null || p.conf == null ? null : Math.min(r.conf, p.conf);
     });
     reads = Object.keys(picks).map(function (t) { return picks[t]; }).sort(function (a, b) { return b.n - a.n || (b.conf || 0) - (a.conf || 0); }).slice(0, 2);
-    return { key: one.code + (one.name ? ", " + one.name : ""), title: "", name: one.name, renamed: open.every(function (o) { return o.renamed; }), code: one.code, now: "", open: open, reads: reads, conf: reads[0] ? reads[0].conf || 0 : 0, other: "move",
+    /* A name that points elsewhere has two readings: that subject, and the one the code sits under. Choosing the second keeps it there, as a person's answer. */
+    var sits = reads[0] && named[one.sits] && open.every(function (o) { return o.sits === one.sits; });
+    if (sits) reads = [reads[0], { ruling: "move", to: [named[one.sits]], conf: 100 - reads[0].conf, why: "One statewide answer for the letters " + one.code + " puts it there", n: reads[0].n }];
+    return { two: sits ? "The first is where its name points. The second is where it sits now, and choosing it keeps it there." : "", key: one.code + (one.name ? ", " + one.name : ""), title: "", name: one.name, renamed: open.every(function (o) { return o.renamed; }), code: one.code, now: "", open: open, reads: reads, conf: reads[0] ? reads[0].conf || 0 : 0, other: "move",
       start: reads[0] ? null : { to: [] }, n: open.reduce(function (t, o) { return t + o.n; }, 0),
       also: (call.local_titles || []).filter(function (t) { return plainKey(t[0]) !== plainKey(one.name); }), titles: call.titles || [] };
   }
@@ -584,7 +576,7 @@
     return got.length || String(text || "").indexOf(",") < 0 ? got : codesAt(F, text, live, -1);   /* a code can hold a comma of its own */
   }
   function codesAt(F, text, live, cut) {
-    var want = plainKey(cut < 0 ? text : text.slice(0, cut)), at = cut < 0 ? "" : plainKey(text.slice(cut + 1)), named = subjectNames(F), L = want ? codesItems(F, true) : [], exact;
+    var want = plainKey(cut < 0 ? text : text.slice(0, cut)), at = cut < 0 ? "" : plainKey(text.slice(cut + 1)), named = subjectNames(F), L = want ? codesItems(F, "all") : [], exact;
     /* A college's whole name or short name is tried first: Mission College is also inside Los Angeles Mission College. */
     function whole(x) { return plainKey(x.slug) === at || plainKey(x.college) === at; }
     var one = at && ((F[LOCAL] || {}).colleges || []).some(whole);
@@ -717,7 +709,8 @@
   ROUNDS.codes = { items: codesItems, figures: codesFigures, said: codesSaid, lacks: codesLacks, line: codesLine, facts: codesFacts, check: codesCheck, noun: "local code", hold: "_CCR_LIST::codes::",
     answers: [["move", "Give it a common subject"], ["name", "Correct its name"], ["none", "It is not a subject"]], to: "Its common subject", two: "COBI’s picks differ from college to college. The one that covers the most courses is first.",
     note: "A save files this code at the colleges listed here. It changes no other college.", find: "Find a local code", start: codesStart, less: codesLess, rest: codesRest, order: codesOrder, after: codesAfter };
-  ROUNDS.codenames = Object.assign({}, ROUNDS.codes, { items: codenamesItems, figures: function (F) { return figuresOf(codenamesItems(F)); }, hold: "_CCR_LIST::codenames::", two: "The first is where its name points. The second is where it sits now, and choosing it keeps it there." });
+  function codenamesItems(F) { return codesItems(F, "names"); }
+  ROUNDS.codenames = Object.assign({}, ROUNDS.codes, { items: codenamesItems, figures: function (F) { return figuresOf(codenamesItems(F)); }, hold: "_CCR_LIST::codenames::" });
 
   var NOSUBJ_LIST = "kb/exhibit_subject_out/worklist.json", SUBJECT_NAMES = "kb/discipline_canonical_subj4.json";
   var JOBS = {
