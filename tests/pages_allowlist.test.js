@@ -14,6 +14,9 @@
 //      paths reach _site, less any literal withhold under one of them. No rm or find -delete deny list sits in the
 //      assemble step.
 //   D. Every path the deploy's served-path assertion requires is published, so an omission fails the PR.
+//   E. Every script, style sheet, picture and frame a published page loads from this repository is published. (S879,
+//      2026-12-26: the table of old addresses stayed withheld after index.html began to load it, so on the live site
+//      it answered 404 and 14 of 20 old addresses missed their new home, while every test read the file from the disk.)
 //   F. Every literal path a workflow stages with git add is decided, tracked yet or not, so a routine cron commit
 //      cannot turn main red. A workflow whose staging cannot be read is listed in DYNAMIC with its reason.
 //   G. A withhold pattern is narrow: a fixed stem or folder (never "*.js", "*.html", "kb/*.json"); it matches no
@@ -199,6 +202,29 @@ check("D the assertion's " + must.length + " required paths are all published", 
 const dirs = (/for d in ([^;]+); do/.exec(assertStep) || [, ""])[1].trim().split(/\s+/).filter(Boolean);
 const emptyDirs = dirs.filter((d) => ![...published].some((f) => f.startsWith(d + "/")));
 check("D the assertion's served folders hold published files (" + dirs.join(", ") + ")", dirs.length >= 3 && emptyDirs.length === 0, emptyDirs.join(", "));
+
+// E. everything a published page loads from this repository is published
+{
+  const inRepo = new Set(tracked);
+  function loadsOf(page, html) {
+    const s = html.replace(/<!--[\s\S]*?-->/g, ""), out = new Set();
+    [/<(?:script|img|iframe|source|video|audio)\b[^>]*?\bsrc=["']([^"'#?]+)/gi, /<link\b[^>]*?\bhref=["']([^"'#?]+)/gi, /loadScript\(\s*["']([^"'#?]+)/g]
+      .forEach((re) => { for (const m of s.matchAll(re)) if (!/^(?:[a-z]+:|\/\/)/i.test(m[1])) out.add(path.posix.normalize(path.posix.join(path.posix.dirname(page), m[1]))); });
+    return [...out];
+  }
+  const pages = [...published].filter((f) => /\.html$/.test(f)), unserved = [];
+  let loads = 0;
+  pages.forEach((f) => loadsOf(f, fs.readFileSync(f, "utf8")).forEach((t) => {
+    if (!inRepo.has(t)) return;
+    loads++; if (!published.has(t)) unserved.push(t + " (loaded by " + f + ")");
+  }));
+  check("E every file a published page loads from this repository is published (" + pages.length + " pages, " + loads + " loads)",
+    pages.length > 20 && loads > 300 && unserved.length === 0, unserved.slice(0, 10).join("\n       ") + "\n       move each line in " + LIST + " to the publish block");
+  check("E index.html's own list reads the table of old addresses and tabs.js",
+    ["commons_addresses.js", "tabs.js", "commons.js"].every((f) => loadsOf("index.html", fs.readFileSync("index.html", "utf8")).includes(f) && published.has(f)));
+  check("E a script in a comment, or on another site, is not a load",
+    loadsOf("a/b.html", '<!-- <script src="x.js"></script> --><script src="https://e.org/y.js"></script><script src="../z.js"></script>').join() === "z.js");
+}
 
 // F. every literal path a workflow stages is decided
 // Workflows whose git add names a path the test cannot read (a variable, or a whole split folder). Each entry says
