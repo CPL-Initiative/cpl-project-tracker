@@ -1,0 +1,106 @@
+{
+ "schema": 1,
+ "counted_at": "2026-12-26T22:00:00Z",
+ "cards": {
+  "exhibits": 3277,
+  "crs": 11461,
+  "credentials": 7206,
+  "skills": 3100,
+  "agency_issuers": 126,
+  "training_agencies": 60,
+  "connections": 16
+ },
+ "pairs": [
+  {
+   "id": "courses",
+   "name": "Courses",
+   "raw": 141738,
+   "raw_says": "local courses in the state inventory (COCI)",
+   "joins": "consolidated to",
+   "n": 16474,
+   "says": "common courses",
+   "detail": "C-ID 482, CCN 57 and M-ID 15,935, covering 98,453 local courses",
+   "target": "2,000 to 2,500 common courses"
+  },
+  {
+   "id": "subjects",
+   "name": "Subjects",
+   "raw": 2822,
+   "raw_says": "local subject codes",
+   "joins": "consolidated to",
+   "n": 247,
+   "says": "common subjects",
+   "detail": "251 disciplines in the 20th edition of Minimum Qualifications"
+  },
+  {
+   "id": "programs",
+   "name": "Programs",
+   "raw": 20282,
+   "raw_says": "programs active in COCI",
+   "joins": "requirements collected for",
+   "n": 18693,
+   "says": "programs",
+   "detail": "19,803 programs offered. A common program list comes later."
+  },
+  {
+   "id": "slos",
+   "name": "Student learning outcomes (SLOs)",
+   "raw": 274352,
+   "raw_says": "local learning outcome statements",
+   "joins": "distinct by wording",
+   "n": 223665,
+   "says": "statements",
+   "detail": "From 80,222 courses at 93 colleges. Consolidation to basic forms comes next."
+  },
+  {
+   "id": "plos",
+   "name": "Program learning outcomes (PLOs)",
+   "raw": 62470,
+   "raw_says": "local program outcome statements",
+   "joins": "distinct by wording",
+   "n": 43242,
+   "says": "statements",
+   "detail": "From 16,530 programs at 113 colleges. Consolidation to basic forms comes next."
+  },
+  {
+   "id": "ppm",
+   "name": "Program Pathways Mapper",
+   "n": 61,
+   "says": "of 118 colleges with a mapper on file"
+  }
+ ],
+ "outcomes": [
+  {
+   "id": "students",
+   "n": 64794,
+   "says": "students served"
+  },
+  {
+   "id": "units",
+   "n": 316287.4,
+   "says": "units of credit students are eligible for"
+  },
+  {
+   "id": "savings",
+   "n": 485227007.75,
+   "says": "in savings for students",
+   "unit": "dollars"
+  },
+  {
+   "id": "active_colleges",
+   "n": 111,
+   "says": "colleges awarding credit for prior learning"
+  },
+  {
+   "id": "transcribed",
+   "n": 153922.65,
+   "says": "units already on transcripts"
+  },
+  {
+   "id": "impact",
+   "n": 1980802715.65,
+   "says": "in projected 20-year impact",
+   "unit": "dollars"
+  }
+ ]
+}

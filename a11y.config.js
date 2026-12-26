@@ -1067,6 +1067,8 @@ async function seedCommonsSlides(page, theme, word, title) {
     await page.route("**/kb/status/deck_example.json*", (r) => r.fulfill({ contentType: "application/json", body: require("fs").readFileSync(out, "utf8") }));
     await page.evaluate(() => { location.hash = "commons"; }); await page.waitForTimeout(300);
   }
+  /* the counts are built at publish too: the ones the deck's own test reads stand in for them */
+  await page.route("**/kb/status/deck_numbers.json*", (r) => r.fulfill({ contentType: "application/json", body: require("fs").readFileSync(require("path").join(__dirname, "tests", "fixtures", "deck_numbers.json"), "utf8") }));
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
   await page.evaluate((v) => { const to = "commons/lists/slides" + v; if (location.hash.replace(/^#/, "") !== to) location.hash = to; }, word === "cover" ? "" : "/" + word);
   /* the title is waited for, so a slide that moved or changed fails out loud */
@@ -4376,7 +4378,7 @@ module.exports = {
     title: "College Collections: the slide of seven steps",
     routes: [{ hash: "commons/lists/slides/steps", name: "commons-slides-steps" }],
     widths: [390, 1280],
-    seed: (page) => seedCommonsSlides(page, "light", "steps", "Seven steps from college record to shared answer"),
+    seed: (page) => seedCommonsSlides(page, "light", "steps", "Seven steps to a shared answer"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-slides-steps-dark": {
@@ -4384,7 +4386,7 @@ module.exports = {
     title: "College Collections: the slide of seven steps, dark",
     routes: [{ hash: "commons/lists/slides/steps", name: "commons-slides-steps-dark" }],
     widths: [390, 1280],
-    seed: (page) => seedCommonsSlides(page, "dark", "steps", "Seven steps from college record to shared answer"),
+    seed: (page) => seedCommonsSlides(page, "dark", "steps", "Seven steps to a shared answer"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-slides-pathway": {
@@ -4416,7 +4418,39 @@ module.exports = {
     title: "College Collections: the slide of figures",
     routes: [{ hash: "commons/lists/slides/figures", name: "commons-slides-figures" }],
     widths: [390, 1280],
-    seed: (page) => seedCommonsSlides(page, "light", "figures", "Key figures"),
+    seed: (page) => seedCommonsSlides(page, "light", "figures", "Results for students and colleges"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-slides-systems": {
+    file: "index.html",
+    title: "College Collections: the slide of the state's systems",
+    routes: [{ hash: "commons/lists/slides/systems", name: "commons-slides-systems" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsSlides(page, "light", "systems", "Systems and partners across California"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-slides-partners": {
+    file: "index.html",
+    title: "College Collections: the slide of transfer and career partners",
+    routes: [{ hash: "commons/lists/slides/partners", name: "commons-slides-partners" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsSlides(page, "light", "partners", "Partners in transfer and careers"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-slides-close": {
+    file: "index.html",
+    title: "College Collections: the closing slide",
+    routes: [{ hash: "commons/lists/slides/close", name: "commons-slides-close" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsSlides(page, "light", "close", "Next steps toward Vision 2030"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-slides-cards-dark": {
+    file: "index.html",
+    title: "College Collections: the slide of what is collected, dark",
+    routes: [{ hash: "commons/lists/slides/programs", name: "commons-slides-cards-dark" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsSlides(page, "dark", "programs", "Programs, courses and learning outcomes"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-why": {

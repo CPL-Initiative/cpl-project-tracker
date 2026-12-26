@@ -16,12 +16,8 @@ const file = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 (async () => {
   const P = M.page(ROOT, "all"), w = P.w, d = w.document, was = w.fetch;
   const FIGS = { schema: 1, counted_at: "2026-12-26T18:00:00Z", rows: [{ id: "colleges", n: 118, says: "colleges with catalogs" }, { id: "links", n: 313710, says: "connections" }, { id: "sessions", n: 879, says: "working sessions" }, { id: "gone", says: "no count" }] };
-  /* the counted figures as the publish step writes them (kb/_build_deck_numbers.py) */
-  const DECK = { schema: 1, counted_at: "2026-12-26T22:00:00Z", cards: { exhibits: 3277, crs: 11461 },
-    pairs: [{ id: "courses", name: "Courses", raw: 141738, raw_says: "local courses in the state inventory (COCI)", joins: "consolidated to", n: 16474, says: "common courses", detail: "C-ID 482, CCN 57 and M-ID 15,935", target: "2,000 to 2,500 common courses" },
-      { id: "programs", name: "Programs", raw: 20282, raw_says: "programs active in COCI", joins: "requirements collected for", n: 18693, says: "programs" },
-      { id: "slos", name: "Student learning outcomes", raw: 274352, raw_says: "local learning outcome statements", joins: "distinct by wording", n: 223665, says: "statements" }, { id: "gone", name: "A pair with no count" }],
-    outcomes: [{ id: "students", n: 64794, says: "students served" }, { id: "savings", n: 485227007.75, says: "saved by students", unit: "dollars" }, { id: "impact", n: 1980802715.65, says: "in 20-year impact", unit: "dollars" }, { id: "active_colleges", n: 111, says: "colleges active" }] };
+  /* the counted figures as the publish step writes them (kb/_build_deck_numbers.py), with one pair that has no count */
+  const DECK = JSON.parse(fs.readFileSync(path.join(ROOT, "tests", "fixtures", "deck_numbers.json"), "utf8")); DECK.pairs.push({ id: "gone", name: "A pair with no count" });
   /* the example pathway as the publish step writes it, and one course's outcomes as the college's syllabus lists them */
   const tmp = path.join(require("os").tmpdir(), "deck_example_" + process.pid + ".json");
   require("child_process").execFileSync("python3", [path.join(ROOT, "kb", "_build_deck_example.py"), "--out", tmp], { cwd: ROOT });
