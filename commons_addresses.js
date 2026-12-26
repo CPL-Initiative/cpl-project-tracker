@@ -20,7 +20,7 @@
   /* The credit recommendation queues that are a filter of their list. */
   var QUEUES = ["todo", "suggested", "auto", "held", "done", "open", "names", "solo", "flagged"];
   /* The old Subjects page: its lists, then a college, then one code at that college. An address part keeps the encoding it came with. */
-  var SUBJECTS = { all: "subjects", mq: "subjects", disagree: "local_codes", noncredit: "noncredit_titles", statewide: "subjects/job/codes", held: "subjects/job/codes" };
+  var SUBJECTS = { all: "subjects", mq: "subjects", disagree: "local_codes", noncredit: "noncredit_titles", statewide: "subjects/job/codes", held: "subjects/job/codes", rapid: "subjects/job/codes" };
   function subjects(p) {
     var list = SUBJECTS[p[0]], at = list ? p.slice(1) : p;
     if (list && at[0] === "code") return "#commons/lists/" + (at[1] ? (p[0] === "mq" ? "subjects/" : "local_codes/under/") + at[1] : list);
