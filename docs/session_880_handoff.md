@@ -13,6 +13,7 @@ You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a
 ## The live notes (19:17Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **19:17Z: PLAN POSTED on #3358** (the seventy-second compact line, his three rulings, and the nightly count by credential: table `map_credential_students_daily`, copy `cc1/c3358_72.md`).
 - **19:17Z: #5541: COBIx, 19:16Z: *No blockers on 33bdd200*.** Never push to it. The merge workflow takes it, then `supabase-migrate.yml` applies it from `main`; then ONE live read-back, posted on #5541 (0 write grants without a rule; about 443 rows in the kept list; row rules on for every table). Then #5419's line in `.apply` (its own small PR), then fix 2 (`cc1/fix2/`), then the nightly count by credential (task 58), one `.apply` line per merge.
 - **#5542** (checkpoint) waits on `test`. **Seal:** `c47c5371`; wide run and planted mistakes under way; accessibility targets to run: `commons-lists-crs`, `commons-lists-taught`, `commons-lists-taught-dark` (the band shows on each).
 - **SAM, 19:16Z (about 11:18 AM PT), typed on the picture of the seal built into the real page, verbatim:** *"mock is off the hook lovely!!!"* → approved as built. Commit `c47c5371` on `claude/cc-ghosted-seal` (one commit, pushed); wide run writes `cc1/sweep_seal`; planted mistakes `cc1/seal/breaks.txt`; accessibility next; then the PR with `cobix-review`.
