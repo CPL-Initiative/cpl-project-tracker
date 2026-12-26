@@ -777,8 +777,8 @@ _tc = _cf.get("to_confirm") or {}
 _audit = json.load(open(os.path.join(ROOT, "kb", "row_audit", "latest.json"), encoding="utf-8"))
 check("to confirm: the Courses row carries the block, read without an error", isinstance(_cf.get("to_confirm"), dict) and _cf.get("to_confirm_error") is None,
       _cf.get("to_confirm_error"))
-check("to confirm: its cards are the auditor's own count of the seed-untouched tag, never a typed figure",
-      _tc.get("cards") == _audit["stats"]["tag_counts"].get("seed_untouched_discipline", 0) == _cf["tags"]["seed_untouched_discipline"],
+check("to confirm: its cards, with the ones a person ruled into another subject, are the auditor's own count of the seed-untouched tag, never a typed figure",
+      _tc.get("cards", 0) + _tc.get("ruled_elsewhere", 0) == _audit["stats"]["tag_counts"].get("seed_untouched_discipline", 0) == _cf["tags"]["seed_untouched_discipline"],
       (_tc.get("cards"), _audit["stats"]["tag_counts"].get("seed_untouched_discipline")))
 check("to confirm: every card sits under one common subject, and the list opens the seedless filter",
       sum(r["cards"] for r in _tc.get("by_discipline") or []) == _tc.get("cards") and _tc.get("disciplines") == len(_tc.get("by_discipline") or [])
@@ -850,6 +850,29 @@ def _confirm_fixture(batch=True, filed=None, plan=True):
 
 
 _fx = DC.build(_confirm_fixture())
+_rt = _confirm_fixture()
+
+
+def _ruled(rows):
+    with open(os.path.join(_rt, DC.MISFILED), "w", encoding="utf-8") as fh:
+        json.dump({"rulings": rows}, fh)
+    x = DC.build(_rt)
+    return {c.split(":")[0] for r in x["by_discipline"] for c in r["courses"].split(";")}, x["cards"], x["ruled_elsewhere"], x["batch1_ids"]
+
+
+_mv = {"mid": "ARTS M1", "ruling": "move", "to": "Film and Media Studies", "at": "2026-12-22T06:00:00-08:00"}
+_all6 = {"ARTS M1", "ARTS M2", "ARTS M3", "BUSI M1", "BUSI M2", "KINE M1"}
+_r1 = _ruled([_mv, {"mid": "ARTS M2", "ruling": "keep", "to": None}, {"mid": "ARTS M3", "ruling": "crosslist", "to": ["Business"]},
+              {"mid": "BUSI M1", "ruling": "split", "parts": [{"subject": "Business", "keeps_number": True}, {"subject": "Art", "keeps_number": False}]},
+              {"mid": "BUSI M2", "ruling": "split", "parts": [{"subject": "Business", "keeps_number": False}, {"subject": "Law", "keeps_number": True}]},
+              {"mid": "KINE M1", "ruling": "move", "to": "Kinesiology"}])
+check("to confirm (fixture) ⭐: a course ruled into another subject is not offered, by a move or by a split whose number leaves; one kept, listed twice, split with its number kept, or already moved still is",
+      _r1 == (_all6 - {"ARTS M1", "BUSI M2"}, 4, 2, ["BUSI M1"]), _r1)
+_r2 = _ruled([dict(_mv, ruling="keep", to=None, at="2026-12-24T06:00:00-08:00"), _mv])
+check("to confirm (fixture): the newest ruling on a course stands, whatever its place in the file", _r2[:3] == (_all6, 6, 0), _r2)
+_live_away = DC.ruled_elsewhere(ROOT, json.load(open(os.path.join(ROOT, DC.COURSES), encoding="utf-8"))["courses"])
+check("to confirm ⭐: no list offers a course under a subject a person ruled it out of",
+      not {m[1] for ms in _cs.values() for m in ms} & set(_live_away), sorted({m[1] for ms in _cs.values() for m in ms} & set(_live_away))[:5])
 check("to confirm (fixture): the counted, tagged cards alone: 6 under 3 common subjects; a flagged card and an untagged one stay out",
       _fx["cards"] == 6 and _fx["disciplines"] == 3, (_fx["cards"], _fx["disciplines"]))
 check("to confirm (fixture): batch 1 ranks first: Business (1 in batch 1) leads Art (3 cards, none), then Kinesiology",
