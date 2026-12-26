@@ -1,27 +1,10 @@
 {
  "_about": "Find COCI C-ID claims that a course's own content calls a mis-entry (SkyHarbor, 2026-11-06).",
  "_generated_by": "kb/_audit_cid_claims.py",
- "found": 1,
- "not_held": 1,
- "holds_in_force": 46,
+ "found": 0,
+ "not_held": 0,
+ "holds_in_force": 47,
  "approved_elsewhere_unread": [],
  "groups_following_a_held_claim": [],
- "findings": [
-  {
-   "claimed_cid": "AG-AB 128",
-   "college": "Reedley College",
-   "course": "AS 4",
-   "title": "Swine Production",
-   "top": "0102.00",
-   "control_number": "CCC000322599",
-   "signals": [
-    "no ASCCC approval for AG-AB 128",
-    "title shares no word with any other member",
-    "description best overlap 0.048, the group's members 0.800"
-   ],
-   "approved_as": [],
-   "held": false,
-   "cpl_articulations_in_group": 0
-  }
- ]
+ "findings": []
 }

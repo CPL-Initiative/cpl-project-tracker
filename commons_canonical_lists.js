@@ -492,8 +492,15 @@
       .replace(/Settled,\s*confirmed by a person/gi, "Confirmed by reviewer")
       .replace(/Settled,\s*on the authority rule/gi, "On the authority rule")
       .replace(/\bSettled\b/gi, "Curated")
+      /* A working text names the pull request or the memory row it came from. A reader has no use for them, and COBIx is an internal name. */
+      .replace(/\bSam['’]s (ruling|decision|call|word)/g, "A reviewer's $1")
+      .replace(/\s*\((?:#\d{3,5}|[a-z]+-[a-z0-9-]+-\d{4}-\d\d-\d\d)\)/g, "")
+      .replace(/,\s*#\d{3,5}(?=\))/g, "")
+      .replace(/\bCOBIx\b/g, "COBI")
       .replace(/[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}/gi, "Reviewer");
   }
+  /* A subject's working note also names its session, as (S749). Notes only: in a course's title, (S130) is the fire service's own number. */
+  function plainNote(s) { return cleanDetail(s).replace(/\s*\(S[5-9]\d\dn?\)/g, ""); }
   function baseStatus(raw) {
     var s = esc(raw).trim();
     if (/^Settled\b/.test(s) || s === "Confirmed by reviewer" || s === "Confirmed by Sam" ||
@@ -976,7 +983,7 @@
         var vk = Object.keys(variants).sort(function (a, b) { return variants[b] - variants[a]; });
         var basis = [];
         basis.push(name + " is a discipline on the state's Minimum Qualifications list for faculty (the MQ disciplines). Each MQ discipline gets one common subject code.");
-        if (d.canonical_subj4) basis.push("Code " + d.canonical_subj4 + ": " + (d.basis_words || "chosen by the Common Subjects Reference") + ".");
+        if (d.canonical_subj4) basis.push("Code " + d.canonical_subj4 + ": " + (plainNote(d.basis_words) || "chosen by the Common Subjects Reference") + ".");
         basis.push((d.cid_subject_codes || []).length || d.ccn_subject_code
           ? "Statewide codes that name this discipline's courses: " + [(d.cid_subject_codes || []).length ? "C-ID " + d.cid_subject_codes.join(", ") : "", d.ccn_subject_code ? "CCN " + d.ccn_subject_code : ""].filter(Boolean).join("; ") + "."
           : "No C-ID or CCN subject code is recorded for this discipline yet.");
@@ -992,7 +999,7 @@
           statusRaw: raw,
           code: d.canonical_subj4 || "", localCodes: localCodes ? localCodes[d.canonical_subj4] || 0 : null,
           primary: d.canonical_subj4 || "",
-          note: d._notes || "",
+          note: plainNote(d._notes),
           secondary: "",
           noSlos: true,
           narrative: narrative,

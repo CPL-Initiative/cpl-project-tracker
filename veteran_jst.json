@@ -1,11 +1,11 @@
 {
-  "scraped_at": "2026-12-25T06:18:21.614465+00:00",
+  "scraped_at": "2026-12-26T06:18:00.732974+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 35563,
+    "jst": 35570,
     "star_colleges": 92
   },
   "computed_star_colleges": 93,
@@ -62,7 +62,7 @@
     },
     "Norco College": {
       "vets": 686,
-      "jst": 595,
+      "jst": 597,
       "star": true
     },
     "Cabrillo College": {
@@ -117,7 +117,7 @@
     },
     "Fresno City College": {
       "vets": 709,
-      "jst": 799,
+      "jst": 804,
       "star": true
     },
     "Mt. San Antonio College": {

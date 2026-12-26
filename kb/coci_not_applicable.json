@@ -27,11 +27,11 @@
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"2dfa1cec87687777faa97f2c527ca5741e584e498ce75a0e3176777b61df69f4"
+"sha256":"51143dd3a739ba0efd77e77c108f6832155210c7edd263e22a21ca4dbcc2e20e"
 },
 "list_members":{
 "path":"unified_courses_members.js",
-"sha256":"4376b54226406cf6deef56285678ccd831b7408009d433bd664b15c6e3055901"
+"sha256":"3144846e426a4fda3182c19cf74c1a33eee43f1d179030158064e15d57fa5e33"
 },
 "one_course_cards":{
 "path":"kb/coci_minted_singletons.json",
@@ -1185,8 +1185,8 @@
 "internship":797,
 "topics":583
 },
-"courses_with_no_card":8199,
-"real_gaps":1917,
+"courses_with_no_card":8198,
+"real_gaps":1916,
 "topics_left_with_identity_or_curated":0
 },
 "courses":{

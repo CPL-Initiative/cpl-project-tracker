@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-26T05:57:07Z",
+ "written_at": "2026-12-26T06:54:42Z",
  "rows": [
   {
    "key": "requirements",
@@ -144,7 +144,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-25T06:20:48Z",
+    "at": "2026-12-26T06:32:11Z",
     "every_hours": 24
    },
    "facts": {
@@ -161,7 +161,7 @@
     "records": 3615,
     "records_stamped": 2813,
     "saved_at": "2026-12-24T15:11:47Z",
-    "fold_at": "2026-12-25T06:20:48Z",
+    "fold_at": "2026-12-26T06:32:11Z",
     "map_titles": 5914,
     "unclassified": 0,
     "left_map": 1,
@@ -272,7 +272,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-25T06:46:36+00:00",
+    "at": "2026-12-26T06:53:52+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -2084,7 +2084,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-25T09:30:36Z",
+    "at": "2026-12-26T06:42:55Z",
     "every_hours": null
    },
    "facts": {
@@ -2134,7 +2134,7 @@
     "named_by_range": 100,
     "named_noncredit": 7,
     "units_differ": 126,
-    "named_official": 297
+    "named_official": 298
    },
    "sources": [
     "kb/cr_reference_worklist.json",
@@ -2210,7 +2210,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-25T06:20:45Z",
+    "at": "2026-12-26T06:32:07Z",
     "every_hours": 24
    },
    "facts": {
@@ -2223,7 +2223,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-25",
+    "scanned_at": "2026-12-26",
     "procedures_on": 6
    },
    "sources": [
@@ -2260,8 +2260,8 @@
     "issuers": 1502,
     "in_map": 220,
     "articulated": 171,
-    "with_issuer_skills": 252,
-    "in_map_with_issuer_skills": 36,
+    "with_issuer_skills": 316,
+    "in_map_with_issuer_skills": 94,
     "tech_giant": 589,
     "with_ctid": 51,
     "with_issuer": 7522,
@@ -2277,7 +2277,8 @@
     "every_hours": null
    },
    "sources": [
-    "kb/it_ai_credential_catalog.json"
+    "kb/it_ai_credential_catalog.json",
+    "library/adopt/credential_skills.json"
    ]
   },
   {
@@ -2417,7 +2418,7 @@
    "links": [],
    "pair": [
     {
-     "n": 252,
+     "n": 316,
      "of": null,
      "words": "credentials list their issuer's skills so far",
      "open": null
@@ -2427,7 +2428,7 @@
     "issuer-published"
    ],
    "facts": {
-    "with_issuer_skills": 252
+    "with_issuer_skills": 316
    },
    "machine": {
     "what": "the credential watch's catalog",
@@ -2435,7 +2436,8 @@
     "every_hours": null
    },
    "sources": [
-    "kb/it_ai_credential_catalog.json"
+    "kb/it_ai_credential_catalog.json",
+    "library/adopt/credential_skills.json"
    ]
   }
  ],
@@ -2965,7 +2967,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4271,
-  "at": "2026-12-25T06:23:26+00:00",
+  "at": "2026-12-26T06:34:50+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {

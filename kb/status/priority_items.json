@@ -108,9 +108,9 @@
     "direction": "at_least",
     "threshold": 0.5,
     "counts_manual_grabs": false,
-    "n": 36,
+    "n": 94,
     "of": 220,
-    "value": 0.1636,
+    "value": 0.4273,
     "measured": true,
     "met": false,
     "source": "kb/status/commons.json credentials facts in_map_with_issuer_skills of in_map",
@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-26T05:03:38Z",
- "head": "092fe8bd439f11a5bf273307f2638c2fdd9cb800",
+ "generated_at": "2026-12-26T06:54:43Z",
+ "head": "02e2669712c52ba678ad6ee8da9e5c25e53c84f1",
  "items": [
   {
    "id": "confirm",
@@ -363,17 +363,17 @@
    "pillar": "Collect",
    "wave": false,
    "card": "credentials",
-   "metric": "7,270 credentials",
-   "n": 7270,
+   "metric": "7,206 credentials",
+   "n": 7206,
    "list": "sam",
    "list_n": 3,
    "rank": {
     "unit": null,
-    "n": 7270,
+    "n": 7206,
     "weight": 1,
-    "courses": 7270,
+    "courses": 7206,
     "ready": 1,
-    "score": 7270,
+    "score": 7206,
     "pin": false
    },
    "order": {
@@ -400,8 +400,8 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 3 of 11 (skills) on CPL Commons (Collect).\nJob: Industry credentials with no issuer-published skills.\nMetric: 7,270 credentials.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/card/credentials\nHow it was counted: kb/reference/industry_credential_skills.json via kb/status/commons.json (252 of 7,522 with skills).\nStart with: The whole set.\nI can rule on: Little to rule on; this is collection work for issuer skills.\nHolds: Last in your Nov 20 curation order.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
-   "sweep_prompt": "COBI Credentials bot, sweep: job 3 of 11 on CPL Commons (Collect), Industry credentials with no issuer-published skills.\nState hash: 8bd16918ee0461f580e9b1448f86c1398658d6d6d0c166cf97cf9d549b38a0ea. If kb/status/priority_items.json carries a different hash for job skills when you start, the job moved; read the new item first.\nMetric: 7,270 credentials.\nNext need: Collect: needs action; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/card/credentials\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"skills\", \"state_hash\": \"8bd16918ee0461f580e9b1448f86c1398658d6d6d0c166cf97cf9d549b38a0ea\", \"written\": <UTC time, Z>, \"bot\": \"Credentials\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
+   "prompt": "COBI, lightning round: job 3 of 11 (skills) on CPL Commons (Collect).\nJob: Industry credentials with no issuer-published skills.\nMetric: 7,206 credentials.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/card/credentials\nHow it was counted: kb/reference/industry_credential_skills.json and library/adopt/credential_skills.json, via kb/status/commons.json (316 of 7,522 with skills).\nStart with: The whole set.\nI can rule on: Little to rule on; this is collection work for issuer skills.\nHolds: Last in your Nov 20 curation order.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "sweep_prompt": "COBI Credentials bot, sweep: job 3 of 11 on CPL Commons (Collect), Industry credentials with no issuer-published skills.\nState hash: ae4f40fcdcc80821cf7153fb138a85b4520db5267f9baf509785e55066f4eeb6. If kb/status/priority_items.json carries a different hash for job skills when you start, the job moved; read the new item first.\nMetric: 7,206 credentials.\nNext need: Collect: needs action; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/card/credentials\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"skills\", \"state_hash\": \"ae4f40fcdcc80821cf7153fb138a85b4520db5267f9baf509785e55066f4eeb6\", \"written\": <UTC time, Z>, \"bot\": \"Credentials\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
    "owner_bot": {
     "area": "Credentials",
     "id": "193e1ce6-e0b6-4a85-9564-0b6970ebd657"
@@ -412,7 +412,7 @@
      "id": "ff833fba-edf3-407b-a962-23c584262d2a"
     }
    ],
-   "state_hash": "8bd16918ee0461f580e9b1448f86c1398658d6d6d0c166cf97cf9d549b38a0ea",
+   "state_hash": "ae4f40fcdcc80821cf7153fb138a85b4520db5267f9baf509785e55066f4eeb6",
    "live_overlay": null
   },
   {
@@ -765,7 +765,7 @@
    "pillar": "Curate",
    "wave": false,
    "card": "courses",
-   "metric": "1 card to rule on (as of the list built Dec 24, 2026)",
+   "metric": "1 card to rule on (as of the list built Dec 25, 2026)",
    "n": 1,
    "list": "sam",
    "list_n": 9,
@@ -939,14 +939,14 @@
      "what": "merged KINE M1732 into ROBO M1001"
     }
    ],
-   "prompt": "COBI, lightning round: job 9 of 11 (doubt) on CPL Commons (Curate).\nActed on this Dec 3, 2026: ruled KINE M1108 to Health; ruled KINE M1470 to Health; ruled KINE M1476 to Health; kept KINE M1801 in Kinesiology; ruled KINE M9001 to Health; ruled KINE M9026 to Health; Dec 2, 2026: ruled KINE M1656 to Health; kept KINE M1806 in Kinesiology; Nov 28, 2026: ruled KINE M1142 to Health; kept KINE M1553 in Kinesiology; ruled KINE M1568 to Physical Education Disabled Students; ruled KINE M1762 to Recreation Administration; Nov 25, 2026: kept KINE M9023 in Kinesiology; Nov 24, 2026: ruled KINE M1267 to Physical Education Disabled Students; kept KINE M1481 in Kinesiology; ruled KINE M1933 to Physical Education Disabled Students; Nov 10, 2026: kept KINE M1847 in Kinesiology; Nov 9, 2026: kept KINE M1150 in Kinesiology; kept KINE M1152 in Kinesiology; kept KINE M1524 in Kinesiology; ruled KINE M1663 to Nutritional Science/Dietetics; kept KINE M1765 in Kinesiology; ruled KINE M9020 to Health and Safety: Noncredit; Jul 12, 2026: ruled LSKL M1040 to Learning Assistance or Learning Skills; Jun 13, 2026: merged KINE M1283 into KINE M1655; Jun 12, 2026: merged KINE M1556 into KINE M1596; merged KINE M1732 into ROBO M1001.\nJob: Common subject in doubt, what is still open.\nMetric: 1 card to rule on (as of the list built Dec 24, 2026).\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/doubt\nNext need: Curate: needs action; Connect: waits on Curate.\nStart with: Card KINE M9029.\nHolds: A ruling never changes a college's local subject code.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 9 of 11 (doubt) on CPL Commons (Curate).\nActed on this Dec 3, 2026: ruled KINE M1108 to Health; ruled KINE M1470 to Health; ruled KINE M1476 to Health; kept KINE M1801 in Kinesiology; ruled KINE M9001 to Health; ruled KINE M9026 to Health; Dec 2, 2026: ruled KINE M1656 to Health; kept KINE M1806 in Kinesiology; Nov 28, 2026: ruled KINE M1142 to Health; kept KINE M1553 in Kinesiology; ruled KINE M1568 to Physical Education Disabled Students; ruled KINE M1762 to Recreation Administration; Nov 25, 2026: kept KINE M9023 in Kinesiology; Nov 24, 2026: ruled KINE M1267 to Physical Education Disabled Students; kept KINE M1481 in Kinesiology; ruled KINE M1933 to Physical Education Disabled Students; Nov 10, 2026: kept KINE M1847 in Kinesiology; Nov 9, 2026: kept KINE M1150 in Kinesiology; kept KINE M1152 in Kinesiology; kept KINE M1524 in Kinesiology; ruled KINE M1663 to Nutritional Science/Dietetics; kept KINE M1765 in Kinesiology; ruled KINE M9020 to Health and Safety: Noncredit; Jul 12, 2026: ruled LSKL M1040 to Learning Assistance or Learning Skills; Jun 13, 2026: merged KINE M1283 into KINE M1655; Jun 12, 2026: merged KINE M1556 into KINE M1596; merged KINE M1732 into ROBO M1001.\nJob: Common subject in doubt, what is still open.\nMetric: 1 card to rule on (as of the list built Dec 25, 2026).\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/doubt\nNext need: Curate: needs action; Connect: waits on Curate.\nStart with: Card KINE M9029.\nHolds: A ruling never changes a college's local subject code.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
    },
    "assist_bots": [],
-   "state_hash": "1ae1471d885d88c3e0e0d746df547253c5470c95b38bd7cb83290c5c4edbeebc",
+   "state_hash": "db97ac1bdad8856f7c73a0dedf4b6d12159b20619d641259fb35e4bbc8ec7cd3",
    "live_overlay": "its round reads the answers filed since the build (kb_curation, field ccr_procedure_request): an answered item leaves the round"
   },
   {
@@ -3950,7 +3950,7 @@
      "met": false
     },
     {
-     "label": "Courses held for want of a code",
+     "label": "Practicum, seminar and like courses held",
      "metric": "courses_held_for_code",
      "n": 1345,
      "of": null,
@@ -3960,7 +3960,7 @@
    ],
    "open": [
     "Common code at 90 or better",
-    "Courses held for want of a code"
+    "Practicum, seminar and like courses held"
    ],
    "jobs": [
     "codes"
@@ -4164,9 +4164,9 @@
     {
      "label": "Issuer-published skills",
      "metric": "industry_skills",
-     "n": 252,
+     "n": 316,
      "of": 7522,
-     "value": "252 of 7522 industry credentials",
+     "value": "316 of 7522 industry credentials",
      "met": false
     },
     {

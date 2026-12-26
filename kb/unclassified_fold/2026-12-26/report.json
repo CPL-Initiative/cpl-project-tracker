@@ -1,5 +1,5 @@
 {
-  "_generated_at": "2026-12-23T19:46:22Z",
+  "_generated_at": "2026-12-26T06:32:11Z",
   "mode": "apply",
   "gates": {
     "V2_target_credential": true,
@@ -342,6 +342,14 @@
       "issuer": "California Community Colleges",
       "reviewed_by": "exhibits-another-look-s862@bot",
       "reviewed_at": "2026-12-22T17:06:23.167029+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "AGM 214\tEquipment Service and Safety - Industry Certification",
+      "assigned": "Equipment Service and Safety",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -7513,6 +7521,14 @@
       "why": "already classified to the same target"
     },
     {
+      "raw": "Baldy View ROP Emergency Medical Technician Certification",
+      "assigned": "Emergency Medical Technician",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00",
+      "why": "already classified to the same target"
+    },
+    {
       "raw": "Basic Automotive Air Conditioning Systems",
       "assigned": "Heating and Air Conditioning (ASE A7 Standards)",
       "issuer": "",
@@ -11290,26 +11306,26 @@
     },
     {
       "raw": "Credit By Exam San Diego City College",
-      "assigned": "Basic Refrigeration and AC Lab",
+      "assigned": "Generic Credit by Exam: San Diego City College",
       "issuer": "California Community Colleges",
       "reviewed_by": "slee@cccco.edu",
-      "reviewed_at": "2026-11-09T12:01:59.127+00:00",
+      "reviewed_at": "2026-12-25T01:08:00+00:00",
       "why": "already classified to the same target"
     },
     {
       "raw": "Credit By Exam at Mesa",
-      "assigned": "Basic Computer Keyboarding",
+      "assigned": "Generic Credit by Exam: San Diego Mesa College",
       "issuer": "California Community Colleges",
       "reviewed_by": "slee@cccco.edu",
-      "reviewed_at": "2026-11-09T12:01:48.824+00:00",
+      "reviewed_at": "2026-12-25T01:08:00+00:00",
       "why": "already classified to the same target"
     },
     {
       "raw": "Credit By Exam at Saddleback College",
-      "assigned": "Plant Propagation",
+      "assigned": "Generic Credit by Exam: Saddleback College",
       "issuer": "California Community Colleges",
       "reviewed_by": "slee@cccco.edu",
-      "reviewed_at": "2026-11-09T12:01:55.704+00:00",
+      "reviewed_at": "2026-12-25T01:27:00+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -14817,6 +14833,22 @@
       "why": "already classified to the same target"
     },
     {
+      "raw": "ELTEC 212\tDigital Principles and Circuits - Industry Certification",
+      "assigned": "Digital Principles and Circuits",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "ELTEC 320\tElectrical Safety - Industry Certification",
+      "assigned": "Electrical Safety",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "why": "already classified to the same target"
+    },
+    {
       "raw": "EMT Card/Certification - EMT 405 EMT Preparation and EMT 11 Emergency Medical Technician",
       "assigned": "Emergency Medical Technician",
       "issuer": "California Emergency Medical Services Authority (EMSA)",
@@ -16065,6 +16097,30 @@
       "why": "already classified to the same target"
     },
     {
+      "raw": "FTECH 303\tFire Protection Systems - Industry Certification",
+      "assigned": "Fire Protection Systems",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "FTECH 304\tBuilding Construction for Fire Protection - Industry Certification",
+      "assigned": "Building Construction for Fire Protection",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-ftech-304-s867@bot",
+      "reviewed_at": "2026-12-23T20:16:52.518393+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "FTECH 305\tFire Behavior and Combustion - Industry Certification",
+      "assigned": "Fire Behavior and Combustion",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "why": "already classified to the same target"
+    },
+    {
       "raw": "FTECH 323X Fire Service In-Service Training/Command & Control - Internship/Apprenticeship",
       "assigned": "Fire Service In-Service Training: Command and Control",
       "issuer": "",
@@ -16270,6 +16326,22 @@
       "issuer": "California State Fire Training (SFT)",
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-07-09T23:38:18.024602+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "Fire Officer 3",
+      "assigned": "Fire Officer 3",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "Fire Officer 4 - Formerly Executive Chief Officer",
+      "assigned": "Fire Officer 4",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -17110,6 +17182,14 @@
       "issuer": "Local High School",
       "reviewed_by": "cer-procedure-high-school-rop@bot",
       "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "HUMSR-147\tField Studies & Seminar I - Industry Certificate",
+      "assigned": "Field Studies and Seminar 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s873@bot",
+      "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -19577,6 +19657,14 @@
       "why": "already classified to the same target"
     },
     {
+      "raw": "Incident Commander- Cal OES",
+      "assigned": "Incident Commander- Cal OES",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00",
+      "why": "already classified to the same target"
+    },
+    {
       "raw": "Industry Credentials for Introduction to Computers",
       "assigned": "Introduction to Computers",
       "issuer": "CompTIA",
@@ -19886,6 +19974,14 @@
       "issuer": "",
       "reviewed_by": "slee@cccco.edu",
       "reviewed_at": "2026-11-19T17:52:59.399092+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "Industry Training Evidence for CNT 8001",
+      "assigned": "Computer Networking Training Portfolio",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -24593,6 +24689,14 @@
       "why": "already classified to the same target"
     },
     {
+      "raw": "Plan Examiner",
+      "assigned": "Plans Examiner",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00",
+      "why": "already classified to the same target"
+    },
+    {
       "raw": "Plumbers Pipefitters Apprenticeship Level 1",
       "assigned": "UA Plumbers and Pipefitters Apprenticeship: Level 1",
       "issuer": "United Association (UA)",
@@ -25169,6 +25273,14 @@
       "why": "already classified to the same target"
     },
     {
+      "raw": "Portfolio - Materials Of Construction",
+      "assigned": "Materials of Construction Portfolio",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00",
+      "why": "already classified to the same target"
+    },
+    {
       "raw": "Portfolio - Metal Sculpture I",
       "assigned": "Metal Sculpture 1",
       "issuer": "California Community Colleges",
@@ -25182,6 +25294,14 @@
       "issuer": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-12-15T04:08:17.238363+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "Portfolio - O.S.H.A. Based Safety Standards: Construction & Industry",
+      "assigned": "OSHA-Based Safety Standards: Construction and Industry Portfolio",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -25929,6 +26049,14 @@
       "why": "already classified to the same target"
     },
     {
+      "raw": "Portfolio: Fire Fighter",
+      "assigned": "Wildland Fire Control",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00",
+      "why": "already classified to the same target"
+    },
+    {
       "raw": "Portfolio: History Of Architecture I",
       "assigned": "History of Architecture 1",
       "issuer": "",
@@ -26222,6 +26350,38 @@
       "issuer": "Riverside County Office of Education (RCOE)",
       "reviewed_by": "slee@cccco.edu",
       "reviewed_at": "2026-10-31T15:28:17.045393+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "REAL ES004-Real Estate Office Administration- Credit by Exam",
+      "assigned": "Real Estate Office Administration",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "REAL ES012-Escrow Practices - Credit by Exam",
+      "assigned": "Escrow Practices",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "REAL ES013-Escrow Case Problems- Credit By Exam",
+      "assigned": "Escrow Case Problems",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "REAL ES018-Real Estate Investments I - Credit By Exam",
+      "assigned": "Real Estate Investments 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-24T15:11:47.251796+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -27585,6 +27745,14 @@
       "why": "already classified to the same target"
     },
     {
+      "raw": "Visual Media Design Skills",
+      "assigned": "Visual Media Design Skills Portfolio",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00",
+      "why": "already classified to the same target"
+    },
+    {
       "raw": "Visual Merchandising - Credit by Exam (FASH 28 )",
       "assigned": "Visual Merchandising",
       "issuer": "California Community Colleges",
@@ -27678,6 +27846,14 @@
       "issuer": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700",
+      "assigned": "Wildland Fire Basic Training - S-130, S-190, L-180, IS -100, IS-700",
+      "issuer": "",
+      "reviewed_by": "slee@cccco.edu",
+      "reviewed_at": "2026-12-24T15:46:00+00:00",
       "why": "already classified to the same target"
     },
     {
