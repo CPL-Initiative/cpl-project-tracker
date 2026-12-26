@@ -17,7 +17,7 @@ WHAT THIS GUARDS (each a way a move would be lost, misapplied, or leak):
       move; since S763 the pile mint's plan asks for_course_move first (Sam, 2026-12-02: a course-level save releases
       its course), so a held course with a course-level save is placed under its saved code (check 7);
   (5) the gate settles the moved course to the move's code ahead of its code's own save, and only that course;
-  (6) the page and the reader agree on the field and the key's prefix (commons_subjects.js MOVE_FIELD, MOVE_PREFIX),
+  (6) the reader still reads the field and the key's prefix the saved moves carry (the page that wrote them is gone),
       and the daily sync asks for the field.
 
 Run from repo root: python3 tests/subject_course_moves_test.py
@@ -128,10 +128,7 @@ check("(5) the next course under the code keeps the code's save", st("AED 90.11"
 check("(5) a moved credit course settles to the move", st("ELAP 90.20")[:2] == ("settled", "ELEC"))
 
 # (6)
-js = open(os.path.join(ROOT, "commons_subjects.js"), encoding="utf-8").read()
-m = re.search(r'MOVE_FIELD\s*=\s*"([^"]+)",\s*MOVE_PREFIX\s*=\s*"([^"]+)"', js)
-check("(6) the page writes the field and prefix the reader reads",
-      bool(m) and (m.group(1), m.group(2)) == (sd.COURSE_FIELD, sd.COURSE_PREFIX), m and m.groups())
+check("(6) ⭐ the reader still reads the field and prefix the saved moves carry", (sd.COURSE_FIELD, sd.COURSE_PREFIX) == ("course_subject_decision", "CRS:"), (sd.COURSE_FIELD, sd.COURSE_PREFIX))
 
 print("\n%s" % ("all passed" if not FAILS else "%d FAILED: %s" % (len(FAILS), ", ".join(FAILS))))
 sys.exit(1 if FAILS else 0)

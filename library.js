@@ -6572,8 +6572,7 @@
   // A piece opens in a sidebar beside the list, never over it: it resizes from its inner edge (drag, or the Left and
   // Right arrow keys on the grip; Home returns it to its own width), its top row (the title, Copy link, Close) stays
   // put while its body scrolls, it is never narrower than SIDE_MIN, and a resize stops where VIEW_MIN of the list is
-  // left. Below 900px it covers the list, as every sidebar does (r-sidebars-resize-and-frozen-top-sam-2026-11-22;
-  // the same rules as CPL_COMMONS_SUBJECTS.sidebar, whose panel starts at 360px and is laid out over a fixed page).
+  // left. Below 900px it covers the list, as every sidebar does (r-sidebars-resize-and-frozen-top-sam-2026-11-22).
   var SIDE_MIN = 320, SIDE_DEF = 440, SIDE_STEP = 40, VIEW_MIN = 360, SIDE_COVER = 900;
   function sideAvail() {
     var root = document.getElementById(ROOT_ID), w = root && root.getBoundingClientRect ? root.getBoundingClientRect().width : 0;

@@ -10,7 +10,7 @@ This builder writes them on that path, as the Subjects page's Save writes a pers
   field      subject_decision
   value      JSON text; here {"common_code", "decided_by", "decided_at", "source"} (no local_title: Sam decided codes)
 
-The band is the page's rule (commons_subjects.js bandOf), read from kb/status/local_subject_titles.json: credit where
+The band is read from kb/status/local_subject_titles.json: credit where
 COCI lists a credit course under the code, whole where COCI lists no course under it. A decision on a code whose COCI
 courses are all noncredit is refused: noncredit saves are keyed by noncredit category, which comes next
 (d-subject-save-key-three-part-s698). Every common code must be a canonical SUBJ in kb/discipline_canonical_subj4.json.

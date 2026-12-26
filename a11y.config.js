@@ -1076,62 +1076,6 @@ async function seedCommonsBar(page, theme) {
   await page.waitForTimeout(300);
 }
 
-// The CPL Commons' Subjects list (S694): opened by its address, as the Subjects card links to it.
-async function seedCommonsSubjects(page, theme) {
-  await page.evaluate(() => { if (!/^commons\/subjects/.test(location.hash.replace(/^#/, ""))) location.hash = "commons/subjects/cerritos"; });
-  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForSelector("#commons-root .csb-foot", { state: "attached", timeout: 60000 });
-  /* The held codes read their own file after the list draws (S695): wait for the table, not the reading note. */
-  if (/subjects\/held/.test(await page.evaluate(() => location.hash))) await page.waitForSelector("#commons-root .csb-held", { state: "attached", timeout: 60000 });
-  /* S712: the statewide list reads its own file after the list draws, then opens signed in so each row's Confirm, its
-     list of the common codes and the bulk confirm are measured. Nothing is sent: no control is pressed. */
-  /* S719: the MQ view's sidebars read the statewide list, and a second sidebar the state course list, after the view draws. */
-  if (/subjects\/mq\/code\//.test(await page.evaluate(() => location.hash))) await page.waitForSelector("#csb-side-1 .csw-table", { state: "attached", timeout: 60000 });
-  if (/subjects\/mq\/code\/[^/]+\/courses\//.test(await page.evaluate(() => location.hash))) await page.waitForSelector("#csb-side-2 table", { state: "attached", timeout: 90000 });
-  if (/subjects\/(statewide|mq\/code\/)/.test(await page.evaluate(() => location.hash))) {
-    await page.waitForSelector("#commons-root .csw-table", { state: "attached", timeout: 60000 });
-    await page.evaluate(() => {
-      const s = { email: "seed@example.org", access_token: "seed.seed.seed", refresh_token: "seed", exp: Date.now() + 3600 * 1000 };
-      if (window.CPL_SESSION) { window.CPL_SESSION.get = () => s; window.CPL_SESSION.isFresh = () => true; }
-      window.dispatchEvent(new Event("cpl-session-changed"));
-    });
-    await page.waitForSelector("#csw-bulk", { state: "attached", timeout: 60000 });
-  }
-  await page.evaluate(() => {
-    try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
-    const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
-    if (x) x.click();
-  });
-  /* S701: the ATH route opens Edit and Save signed in, then presses Save on a title in capitals, so the form, its
-     refusal and the Use Title Case control are all measured. Nothing is sent: the refusal makes no request. */
-  if (/subjects\/cerritos\/ATH$/.test(await page.evaluate(() => location.hash))) {
-    await page.waitForSelector("#csb-panel", { state: "attached", timeout: 60000 });
-    await page.evaluate(() => {
-      const s = { email: "seed@example.org", access_token: "seed.seed.seed", refresh_token: "seed", exp: Date.now() + 3600 * 1000 };
-      if (window.CPL_SESSION) { window.CPL_SESSION.get = () => s; window.CPL_SESSION.isFresh = () => true; }
-      window.dispatchEvent(new Event("cpl-session-changed"));
-    });
-    await page.waitForSelector("#csb-ed-save", { state: "attached", timeout: 60000 });
-    await page.evaluate(() => { const t = document.getElementById("csb-ed-title"); t.value = "ATHLETICS"; document.getElementById("csb-ed-save").click(); });
-    await page.waitForSelector("#csb-ed-use", { state: "attached", timeout: 60000 });
-  }
-  /* #3655: the AED and Southwestern NC routes open the noncredit forms signed in, one per COCI noncredit category, and press Save on the
-     dominant one's title in capitals, so a form, its refusal and the forms that take a code only are all measured.
-     Nothing is sent: the refusal makes no request. */
-  if (/subjects\/(cerritos\/AED|southwestern\/NC)$/.test(await page.evaluate(() => location.hash))) {
-    await page.waitForSelector("#csb-panel", { state: "attached", timeout: 60000 });
-    await page.evaluate(() => {
-      const s = { email: "seed@example.org", access_token: "seed.seed.seed", refresh_token: "seed", exp: Date.now() + 3600 * 1000 };
-      if (window.CPL_SESSION) { window.CPL_SESSION.get = () => s; window.CPL_SESSION.isFresh = () => true; }
-      window.dispatchEvent(new Event("cpl-session-changed"));
-    });
-    await page.waitForSelector("fieldset.csb-nc-form input[id$='-title']", { state: "attached", timeout: 60000 });
-    await page.evaluate(() => { const t = document.querySelector("fieldset.csb-nc-form input[id$='-title']"); t.value = "ELECTRICAL"; document.getElementById(t.id.replace(/-title$/, "-save")).click(); });
-    await page.waitForSelector("fieldset.csb-nc-form button[id$='-use']", { state: "attached", timeout: 60000 });
-  }
-  await page.waitForTimeout(300);
-}
-
 // An ASE certification's credit at every college, in the Credentials list's sidebar (Wave 2 item 8 folded #commons/ase in).
 // The keyboard and reflow passes open the bare file, so the seed names the address itself.
 async function seedCommonsAse(page, theme) {
@@ -4284,6 +4228,15 @@ module.exports = {
     seed: (page) => seedCommonsOfferings(page, "light", "commons/lists/local_codes/under/ARTS"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
+  // One code by its own address, its courses drawn and the button for the rest (325 of them), in the dark theme.
+  "commons-lists-one-code": {
+    file: "index.html",
+    title: "CPL Commons: one local subject code and its courses",
+    routes: [{ hash: "commons/lists/local_codes/at/mt_san_antonio/VOC", name: "lists-one-code" }],
+    widths: [390, 1440],
+    seed: async (page) => { await seedCommonsOfferings(page, "dark", "commons/lists/local_codes/at/mt_san_antonio/VOC"); await page.waitForSelector("#ccol-code-all"); },
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
   // The subject titles noncredit programs print, and a common subject's details with what the handbook says of it.
   "commons-lists-noncredit-titles": {
     file: "index.html",
@@ -4315,48 +4268,6 @@ module.exports = {
     routes: [{ hash: "commons/lists/credentials/ASE%20A5%3A%20Brakes", name: "ase-a5-dark" }],
     widths: [390, 1440],
     seed: (page) => seedCommonsAse(page, "dark"),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  /* ── The CPL Commons' Subjects list (S694): Steps a and b, college by college ──
-     commons_subjects.js, opened from #commons/subjects; measured on one college and on the curator's list. */
-  "commons-subjects": {
-    file: "index.html",
-    title: "CPL Commons: the Subjects list",
-    routes: [{ hash: "commons/subjects/cerritos", name: "subjects-cerritos" }, { hash: "commons/subjects/disagree", name: "subjects-disagree" }, { hash: "commons/subjects/held", name: "subjects-held" },
-      /* S700: a local code's course panel, credit and noncredit apart. */
-      { hash: "commons/subjects/cerritos/MATH", name: "subjects-course-panel" },
-      /* S702: the front list at the window's width, with Edit on every row and its counts as controls, and the
-         panel over the front list. */
-      { hash: "commons/subjects", name: "subjects-front" }, { hash: "commons/subjects/all/cerritos/AED", name: "subjects-front-panel" },
-      /* S700: the draft noncredit subject title list. */
-      { hash: "commons/subjects/noncredit", name: "subjects-noncredit" },
-      /* S701: Edit and Save in a code's panel, signed in, with a title refused for its capitals. */
-      { hash: "commons/subjects/cerritos/ATH", name: "subjects-edit" },
-      /* #3655: noncredit saves, one form per COCI noncredit category; Cerritos AED spans seven. */
-      { hash: "commons/subjects/cerritos/AED", name: "subjects-edit-noncredit" },
-      /* Southwestern NC spans ten categories. */
-      { hash: "commons/subjects/southwestern/NC", name: "subjects-edit-noncredit-ten" },
-      /* S712: every local code statewide, signed in. */
-      { hash: "commons/subjects/statewide", name: "subjects-statewide" },
-      /* S719: the MQ view, a code's sidebar (the statewide list filtered to it, signed in) and a second sidebar a
-         Courses count opens (the state course list, loaded on that press). */
-      { hash: "commons/subjects/mq", name: "subjects-mq" }, { hash: "commons/subjects/mq/code/CNST", name: "subjects-mq-side" },
-      { hash: "commons/subjects/mq/code/CNST/courses/CT", name: "subjects-mq-second" }],
-    widths: [320, 390, 768, 1440],
-    seed: (page) => seedCommonsSubjects(page, "light"),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  "commons-subjects-dark": {
-    file: "index.html",
-    title: "CPL Commons: the Subjects list, dark",
-    routes: [{ hash: "commons/subjects/cerritos", name: "subjects-cerritos-dark" }, { hash: "commons/subjects/cerritos/MATH", name: "subjects-course-panel-dark" },
-      { hash: "commons/subjects/cerritos/ATH", name: "subjects-edit-dark" },
-      { hash: "commons/subjects/cerritos/AED", name: "subjects-edit-noncredit-dark" },
-      { hash: "commons/subjects/southwestern/NC", name: "subjects-edit-noncredit-ten-dark" },
-      { hash: "commons/subjects/statewide", name: "subjects-statewide-dark" },
-      { hash: "commons/subjects/mq", name: "subjects-mq-dark" }, { hash: "commons/subjects/mq/code/CNST/courses/CT", name: "subjects-mq-second-dark" }],
-    widths: [390, 1440],
-    seed: (page) => seedCommonsSubjects(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   /* College Collections at #commons, signed out, with everything it can open opened (CC step 8). */

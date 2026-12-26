@@ -132,14 +132,11 @@ check("(8) every code's course file holds exactly the courses the statewide list
       [k for k in codes if len(filed.get(k, {}).get("rows", [])) != codes[k]["courses"]][:5])
 check("(8) each course sits at one of its code's colleges, in the statewide list's order",
       all(filed[k]["colleges"] == [x[0] for x in codes[k]["colleges"]] for k in codes))
-check("(8) a code's file is named by its first character, as commons_subjects.js reads it",
+check("(8) a code's file is named by its first character, or _ for any other mark",
       all(k in json.loads(files[ssc.shard_of(k)])["codes"] for k in codes) and ssc.shard_of("ab") == "A" and ssc.shard_of("#X") == "_")
 check("(8) no course file passes 3 MB (the page reads one per Courses count)", max(len(t.encode()) for t in files.values()) < 3 * 1024 * 1024)
 check("(8) a rerun writes the committed course files' bytes",
       all(os.path.exists(os.path.join(ROOT, ssc.COURSES_DIR, k + ".json")) and open(os.path.join(ROOT, ssc.COURSES_DIR, k + ".json"), encoding="utf-8").read() == t for k, t in files.items()))
-js = open(os.path.join(ROOT, "commons_subjects.js"), encoding="utf-8").read()
-check("(8) the page reads the course files, never the 17 MB state list, for a Courses count",
-      'CODE_COURSES_DIR = "kb/status/statewide_code_courses/"' in js and "coci_lookup_data.js\"" not in js and "loadScript(" not in js.split("function loadCodeCourses")[1].split("function coursesOf")[0])
 
 print("\n%d of %d checks passed" % (N[0] - len(FAILS), N[0]))
 sys.exit(1 if FAILS else 0)

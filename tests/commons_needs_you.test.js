@@ -301,8 +301,6 @@ let base;
   /* Nothing tagged: no job, and the guard still holds. */
   const ZERO = withFacts({ to_confirm: Object.assign({}, BLOCK, { cards: 0, by_discipline: [], filings_owed: [] }) }), z = await list(on(ZERO));
   check("(D) with no seed-untouched card there is no job, and the guard holds", z.all.length > 5 && !z.get("confirm") && !z.get("subjrule") && guard(z, ZERO));
-  check("(D) a statewide filing made from the Subjects list says it goes live in tonight's update",
-    /under your name\. The daily build carries it to every college that uses it; it goes live in tonight's update\."/.test(read("commons_subjects.js")));
 
   // ── (E) the held subject codes: only what a decision frees (Sam, 2026-11-29: "the 432 ... has been stuck there") ──
   /* Ten held courses under three codes: six held for a shell title, so a decision frees four, under two codes. */
@@ -342,7 +340,7 @@ let base;
   const places = Array.from(new Set(written.concat(base.all, ten.all).map((x) => x.to).filter((h) => /^#/.test(h || ""))));
   for (const h of places) if ((await visit(h)).cls === "dead") dead.push(h);
   check("(F) ⭐ every job opens a live address", places.length > 8 && !dead.length && (await visit("#credentials")).cls === "dead", places.length + " addresses; dead: " + dead.join(" "));
-  const BOTS = J("kb/reference/cobi_area_bots.json").bots, SRC = ["commons_jobs.js", "commons_front.js", "commons_canonical_lists.js", "commons_subjects.js", "commons.js"].map(read);
+  const BOTS = J("kb/reference/cobi_area_bots.json").bots, SRC = ["commons_jobs.js", "commons_front.js", "commons_canonical_lists.js", "commons.js"].map(read);
   check("(F) ⭐ no bot id is written in a script: they live in the registry alone", BOTS.length > 5 && BOTS.every((b) => SRC.every((s) => s.indexOf(b.id) < 0)));
   const JB = base.w.CPL_COMMONS_JOBS, UUID = BOTS[0].id, GOOD = "grokbot://app/v1/agent?id=" + UUID, link = (id) => JB.bot({ owner_bot: { area: "Courses", id: id } }).href;
   const wrong = ["javascript:alert(1)", 'abc"><script>', UUID + "x", "x" + UUID, UUID + "&x=1", ""].filter((id) => link(id) !== "");

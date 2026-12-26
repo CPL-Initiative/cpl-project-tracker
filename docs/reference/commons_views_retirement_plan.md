@@ -270,9 +270,15 @@ it touches writes, sign-in, workflows or pages.yml, which makes it high-risk and
 12. CER: overrides into the Exhibits and Credentials adapters; `exhibit_progress.js` retires here; Procedures stays;
     `tests/_cer_views.js` and its about 30 tests are rewritten or deleted with it; the eager tag and the
     `fold_issuer_single_source_test` order assertion.
-13. **Done with College Collections step 8 (S879).** The old front page went, and the Subjects embed with it. `CPL_COMMONS_RULINGS` stays in
-    `commons_front.js`, whose only reader is now the old Subjects list; it goes with item 14.
-14. Commons Subjects retires into `#commons/lists/subjects`; the rapid round is AI Assist with the nightly guesses.
+13. **Done with College Collections step 8 (S879).** The old front page went, and the Subjects embed with it. `CPL_COMMONS_RULINGS`
+    went with item 14.
+14. **Done (S879), four PRs.** Commons Subjects retired into `#commons/lists/subjects`. Its list of every college's codes is
+    `#commons/lists/local_codes`, where a code's details list the courses its college files under it. Its three answers (a common subject, a
+    corrected name, *not a subject*) are the codes round, `#commons/lists/subjects/job/codes`, with COBI's pick in place of the nightly guesses.
+    The handbook's lines and the noncredit titles sit on the common subjects. `commons_subjects.js` and the 14 tests that only drew it are gone,
+    and each old address lands on its new home (`commons_addresses.js`). Saved rows and their readers stay.
+    **Left:** moving one local course to another common subject (`CRS:`, five saves ever) goes to item 15; `kb/status/statewide_code_courses/`
+    and `kb/status/subject_title_guesses.json` have no page reader now, so a PR of their own retires them with their builders.
 15. Courses: the `ccCard` edits (Rename, Set the discipline, Confirm) move into the Courses adapter in
     `#commons/lists/courses`; `#coci-lookup` keeps only the local-course lookup, each row linking to its common-course
     row; Gather moves to Collect. After this PR there is one course editor.

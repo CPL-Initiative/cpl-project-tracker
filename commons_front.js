@@ -3,10 +3,9 @@
 // Collections took its place (step 8 of docs/plans/college_collections_plan.md, December 2026). It draws no page of its own now.
 //
 // Who runs it:
-//   commons.js                        over(C, o) opens the bar or the panel over the lists; placeBack() puts the way back on the other views.
+//   commons.js                        over(C, o) opens the bar or the panel over the lists.
 //   scripts/build_priority_items.js   load(C), needsModel(M) and jobItems(M) become kb/status/priority_items.json on main: the jobs, each
 //                                     list's figures and the Phase 1 dates that College Collections and AI Assist show.
-//   commons_subjects.js               window.CPL_COMMONS_RULINGS, the filed rulings and their marks, until that list retires (item 14).
 //
 // What it reads (committed files the site already serves; it writes nothing):
 //   kb/status/commons.json                    (handed in by commons.js, which loaded it) courses, exhibits, credit recommendations, subjects.
@@ -653,7 +652,7 @@
       n = Math.max(0, n - rd.n);
       if (was > 0 && n === 0 && rd.any) { rc++; rw = rw.concat(rd.entries); }
       d += n; if (n > 0) dc++;
-      /* The first record is the held view's first row (commons_subjects.js heldModel): the most courses a decision
+      /* The first record is the held view's first row: the most courses a decision
          frees, then the most held, then the key; its college is the first the row lists (Sam, 2026-11-29: the note's
          Start with names the same row the view leads with). */
       if (n > 0 && (!best || n > best.n || (n === best.n && ((c.held || 0) > best.held || ((c.held || 0) === best.held && String(c.key).localeCompare(best.key) < 0)))))
@@ -1619,11 +1618,6 @@
     });
     return out;
   }
-  function safeLink(h) {
-    var C = window.CPL_COMMONS;
-    if (C && typeof C.safeHref === "function") return C.safeHref(h);
-    return typeof h === "string" && (/^#[A-Za-z0-9_.~\/-]+$/.test(h) || /^https:\/\//.test(h)) ? h : null;
-  }
   /* The tail a job's metric gains: the items ruled, by their latest date, and whether any waits to apply. */
   function ruledTail(n, entries) {
     if (!n) return "";
@@ -1640,36 +1634,6 @@
   function longDay(s) {   /* MONTHS is the page's one month list, below */
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ""));
     return m && MONTHS[+m[2] - 1] ? MONTHS[+m[2] - 1] + " " + (+m[3]) + ", " + m[1] : String(s || "");
-  }
-  /* The marker on an item: "Sam acted on this Dec 1, 2026", linked to its source, then "waiting for COBI to apply" or what
-     it replaces. Collapsed, it shows the latest action; "Earlier actions" opens the rest, each with its date. The page
-     names the actor, Sam, for every reader; it holds no sign-in address to tell him from another. */
-  function rulingMark(entries) {
-    entries = (entries || []).slice().sort(function (x, y) { return String(y.date).localeCompare(String(x.date)); });
-    var e = entries[0];
-    if (!e) return null;
-    var when = actDay(e.date), href = safeLink(e.source);   /* e.who is never rendered: no person is named */
-    var span = document.createElement("span");
-    span.className = "cmf-ruled csb-sub";
-    span.setAttribute("data-ruled", e.state || "waiting");
-    var lead = "Acted on this " + when;
-    if (href) { var link = document.createElement("a"); link.href = href; link.textContent = lead; span.appendChild(link); }
-    else span.appendChild(document.createTextNode(lead));
-    var rest = "";
-    if (e.replaces) rest = ": " + e.value + ". Replaces the " + actDay(e.replaces.date) + " " + (e.replaces.value || "") + " save" + (e.state === "applied" ? "" : ", waiting for COBI to apply") + ".";
-    else rest = e.state === "applied" ? "." : ", waiting for COBI to apply.";
-    span.appendChild(document.createTextNode(rest));
-    if (entries.length > 1) {
-      var more = document.createElement("details"), sum = document.createElement("summary"), ul = document.createElement("ul");
-      more.className = "cmf-acted-more"; sum.textContent = "Earlier actions";
-      entries.slice(1).forEach(function (x) {
-        var li = document.createElement("li");
-        li.textContent = actDay(x.date) + ": " + (x.words || x.value || "acted") + (x.state === "applied" ? "" : ", waiting for COBI to apply");
-        ul.appendChild(li);
-      });
-      more.appendChild(sum); more.appendChild(ul); span.appendChild(more);
-    }
-    return span;
   }
   /* Sam's hunt-or-ask rulings on the colleges with no COR source found yet (job cor; the Courses spec of 2026-12-06), from
      kb/reference/cor_source_rulings.json. A college's latest ruling counts. It marks the college on the job's metric and in jobActs; it never
@@ -1771,8 +1735,6 @@
     }, function (e) { RULED.error = String(e && e.message || e); RULED.list = []; RULED.live = Promise.resolve([]); return []; });
     return RULED.promise;
   }
-  window.CPL_COMMONS_RULINGS = { load: rulingsLoad, list: function () { return RULED.list || []; }, at: rulingsAt, heldRuled: heldRuled,
-    mark: rulingMark, tail: ruledTail, actDay: actDay, apply: rulingsApply, RULED: RULED };
 
   function copyOf(o) { var x = {}; for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) x[k] = o[k]; return x; }
   /* ── Sam's subject rulings on credentials with no common subject (the nosubj job; Exhibits' spec of 2026-12-06) ──
@@ -2088,9 +2050,9 @@
     objective_courses: function (M) { var C = M.courses || {}; return C.obj == null ? null : { n: C.obj, of: C.active, words: CL().coursesOn }; },
     /* kb/status/collect_hunts.json: the outline hunt rows, each with its reason, owner and recheck date */
     course_hunt_rows: function (M) { var H = huntRows(M, "outline_"); return H ? { n: H.rows, words: H.rows === 1 ? "row" : "rows" } : null; },
-    /* kb/status/local_subject_titles.json with the saves on top (commons_subjects.js) */
+    /* kb/status/local_subject_titles.json */
     local_codes_titled: function (M) { var L = M.localTitles; return L && L.named != null ? { n: L.named, of: L.named + (L.untitled || 0), words: "local codes" } : null; },
-    /* the statewide confidence read (commons_subjects.js liveFigures) */
+    /* the statewide confidence read */
     subject_pairs_90: function (M) { var L = M.subjLevels; return L ? { n: L.pairs["90"], of: L.totalPairs, words: "college-and-code pairs" } : null; },
     /* kb/status/held_subject_codes.json totals.held, less the codes Sam ruled on (heldSplit) */
     courses_held_for_code: function (M) { var H = M.heldCodes; return H ? { n: H.held, words: H.held === 1 ? "course" : "courses" } : null; },
@@ -2764,7 +2726,6 @@
   /* The way back to the CPL Commons lives in commons_back.js, loaded on every page so an address opened cold carries
      its links without a visit to this tab first. */
   function backMod() { return window.CPL_COMMONS_BACK || null; }
-  function placeBack() { var B = backMod(); return B ? B.place() : null; }
 
   var CSS = [
     ".cmf .cmn-rule { margin:10px 0 10px; }",
@@ -2818,7 +2779,6 @@
     "@media (max-width: 560px) { .cmf-cview { padding:8px 12px 10px; } .cmf-cview-head { gap:6px 10px; } .cmf-cview-pick { max-width:100%; } }",
     "@media (prefers-reduced-motion: reduce) { .cmf-cview { scroll-behavior:auto; } }",
     ".cmf-headline { margin:0; color:var(--cmn-ink-2); font-size:.95rem; font-variant-numeric:tabular-nums; }",
-    ".cmf-acted-more summary { cursor:pointer; text-decoration:underline; }",
     ".cmf-big { font-family:var(--cmn-serif); font-size:1.75rem; font-weight:700; color:var(--cmn-title); letter-spacing:-0.02em; margin-right:4px; }",
     ".cmf-stage-b { font:inherit; letter-spacing:inherit; text-transform:inherit; color:var(--cmn-link); background:none; border:0; padding:0; min-height:24px; line-height:24px; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }",
     ".cmf-stage-b[aria-expanded='false']::after { content:' (show)'; } .cmf-stage-b[aria-expanded='true']::after { content:' (hide)'; }",
@@ -2850,9 +2810,9 @@
     jobItems: jobItems, orderJobs: orderJobs, jobOrder: jobOrder, gateOf: gateOf, orderState: orderState, orderFaults: orderFaults,
     GATE_METRICS: GATE_METRICS, rowActs: rowActs, jobRecheck: jobRecheck, rankOf: rankOf, RANK_UNIT: RANK_UNIT, foldsOf: foldsOf, jobNote: jobNote,
     needsModel: needsModel, openCourse: openCourse, closeCourse: closeCourse, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS,
-    NOT_MEASURED: NOT_MEASURED, JOB_CARD: JOB_CARD, rulingsLoad: rulingsLoad, rulingMark: rulingMark, ruledTail: ruledTail,
+    NOT_MEASURED: NOT_MEASURED, JOB_CARD: JOB_CARD, rulingsLoad: rulingsLoad, rulingsAt: rulingsAt, rulingsApply: rulingsApply, heldRuled: heldRuled, ruledTail: ruledTail,
     actDay: actDay, jobActs: jobActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED,
-    placeBack: placeBack, BACK: (backMod() || {}).BACK || null,
+    BACK: (backMod() || {}).BACK || null,
     FILES: FILES, openBar: openBar, closeCollectBar: closeCollectBar, barArrive: barArrive,
     barAddress: barAddress, barFigures: barFigures, redrawBar: redrawBar, BAR_TABS: BAR_TABS,
     BAR_H: BAR_H, CBAR: CBAR, BAR_PROG_COL: BAR_PROG_COL, BAR_NOT_DONE: BAR_NOT_DONE
