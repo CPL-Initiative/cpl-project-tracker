@@ -3204,7 +3204,9 @@
   /* The same story as slides (Sam, 2026-12-26: "add a slide deck button to a deck based on all this. start with vision and basics and move progressively to
      technical"). commons_deck.js draws them from the words above, from the drawings' own and from the figures counted at publish; each slide has its address,
      #commons/lists/slides/<word>. */
+  var deckTurn = 0;   /* the newest opening of the deck: an older one whose files come late is never shown over it */
   function openDeck(slide) {
+    var turn = ++deckTurn;
     /* The learning outcomes of the example slide's courses, from the college's own syllabi. */
     function outcomes(college, codes) {
       return restGet("course_outcomes?select=course_code,kind,outcomes,source_url&college=eq." + encodeURIComponent(college) + "&course_code=in.(" + encodeURIComponent(codes.map(function (c) { return '"' + c + '"'; }).join(",")) + ")")
@@ -3213,7 +3215,7 @@
     }
     function show(got) {
       var numbers = got[0];
-      if (!state.deck) return;
+      if (turn !== deckTurn || !state.deck) return;
       if (!window.CPL_COMMONS_DECK || !window.CPL_COMMONS_HOW) { state.deck = ""; noteAddress(); return; }
       CPL_COMMONS_DECK.open({ host: state.host.closest("#tab-commons"), light: lightOver(LIGHT.how, 1), at: state.deck, how: CPL_COMMONS_HOW, vision: VISION, numbers: numbers, example: got[1], deck: got[2], outcomes: outcomes, subtitle: SUBTITLE,
         cards: function () { return shownLists().filter(function (k) { return META[k].mission; }).map(function (k) { var n = session() ? tabCount(k) : ""; return { key: k, name: META[k].label, line: META[k].mission + ".", count: /^[1-9]/.test(n) ? n : "" }; }); },
@@ -5220,6 +5222,7 @@
     var p = String(tab || "").split("/"), at = location.hash, how = document.getElementById("commons-how"), deck = document.getElementById("commons-deck");
     if (p[0] === "slides" && deck) { CPL_COMMONS_DECK.go(p[1]); return null; }
     if (deck) CPL_COMMONS_DECK.away();
+    else if (p[0] !== "slides" && state.deck) { state.deck = ""; deckTurn += 1; }   /* gone elsewhere while the deck was still loading: it stays shut */
     if (p[0] === "slides") { if (how) CPL_COMMONS_HOW.away(); return Promise.resolve(bootList(root, shownLists()[0], opts)).then(function (v) { openDeck(p[1]); return v; }); }
     if (p[0] === "procedures" && how) { CPL_COMMONS_HOW.turn(p[1]); return null; }   /* one drawing is open: its address turns to the other */
     if (p[0] === "procedures") return Promise.resolve(bootList(root, shownLists()[0], opts)).then(function (v) { openHow(p[1]); return v; });
