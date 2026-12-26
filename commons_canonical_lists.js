@@ -2610,7 +2610,7 @@
     if (!L.length) box.appendChild(el("p", { class: "ccol-kn", text: "No numbers set for this list yet." }));
     L.forEach(function (q) {
       box.appendChild(el("p", { class: "ccol-kn" }, [
-        el("a", { class: "ccol-kn-n", href: q.href, text: q.n == null ? "TBA" : fmt(q.n), "aria-label": (q.n == null ? "TBA" : fmt(q.n)) + " " + q.words }),
+        goes(el("a", { class: "ccol-kn-n", href: q.href, text: q.n == null ? "TBA" : fmt(q.n), "aria-label": (q.n == null ? "TBA" : fmt(q.n)) + " " + q.words })),
         " ", el("span", { text: q.words })]));
     });
     return box;
@@ -3326,7 +3326,7 @@
       return el("li", { "data-ai": x.id, "data-kind": x.kind }, [el("div", { class: "ccol-ai-name", text: x.name }),
         el("div", { class: "ccol-src", text: [x.pillar, A.scope ? "" : listWords(x.lists), x.who].filter(Boolean).join(" · ") }),
         metricNode(x), x.why ? el("div", { text: x.why }) : null, x.kind === "job" ? actedNode(x) : null,
-        x.kind === "job" ? jobActs(x) : x.href ? el("a", { class: "ccol-ai-go", href: x.href, text: "Open the list", "aria-label": "Open: " + x.name }) : null]);
+        x.kind === "job" ? jobActs(x) : x.href ? goes(el("a", { class: "ccol-ai-go", href: x.href, text: "Open the list", "aria-label": "Open: " + x.name })) : null]);
     }
     box.appendChild(el("ol", { id: "ccol-ai-list" }, shown.map(itemLi)));
     if (mine.length > shown.length) box.appendChild(wordBtn("Show all " + fmt(mine.length), function () { A.all = true; repaint("#ccol-desk-h"); }, { id: "ccol-ai-all" }));
@@ -3439,16 +3439,34 @@
     if (b) b.focus();
   }
 
-  /* A read that lands later draws the page again: what had the focus keeps it, its caret too, and a job opened from the page lands on its heading. */
+  /* A read that lands later draws the page again: what had the focus keeps it, its caret too, and a job or a list opened from the page lands on its
+     heading, on the first screen: with the cards' numbers showing, the list stands far below them (the click-through, 2026-12-25). */
   function paint() {
     var on = document.activeElement, id = on && on.id && state.host && state.host.contains(on) ? on.id : "", caret = null;
     if (id) try { caret = on.selectionStart; } catch (e) { /* not a text box */ }
     draw(); settleRows(); watchRows();
-    var to = state.land || id, n = to && (!document.activeElement || document.activeElement === document.body) ? document.getElementById(to) : null;
+    var landed = !!state.land, to = state.land || id, n = to && (!document.activeElement || document.activeElement === document.body) ? document.getElementById(to) : null;
     if (!n || !state.host.contains(n)) return;
     state.land = "";
     n.focus({ preventScroll: true });
+    if (landed) onScreen(n);
     if (caret != null && n.setSelectionRange) try { n.setSelectionRange(caret, caret); } catch (e) { /* not a text box */ }
+  }
+  /* A heading above the screen, or in its last quarter, moves to the top of it; one already in sight stays where it is. */
+  function onScreen(n) {
+    var r = n.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight * 0.75) window.scrollBy(0, r.top - 16);
+  }
+  /* A number or a link pressed while its address is already open changes no address, so it lands on its heading here. */
+  function goes(a) {
+    a.addEventListener("click", function (e) {
+      if (a.getAttribute("href") !== location.hash || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (state.job) startJob(state.job);   /* its panel may have been closed since */
+      state.land = state.job ? "ccol-desk-h" : "ccol-panel-h";
+      paint();
+    });
+    return a;
   }
   /* What 100% means for the card this list stands for (Sam, 2026-12-02: on every card), in the words of
      kb/reference/commons_card_goals.json, which come with the Priority List. A list with no card of its own says nothing. */
@@ -3482,13 +3500,13 @@
     var panel = el("div", { id: "ccol-panel", role: "region", "aria-labelledby": "ccol-panel-h" });
     main.appendChild(panel);
     if (!session()) {
-      panel.appendChild(el("div", { class: "ccol-panel-top" }, [el("h3", { id: "ccol-panel-h", text: meta.label })]));
+      panel.appendChild(el("div", { class: "ccol-panel-top" }, [el("h3", { id: "ccol-panel-h", tabindex: "-1", text: meta.label })]));
       panel.appendChild(goalNode(tab));
       panel.appendChild(lockNode());
       if (state.desk) { frame.appendChild(sideGripEl()); frame.appendChild(deskPanel()); }
       return;
     }
-    panel.appendChild(el("div", { class: "ccol-panel-top" }, [el("h3", { id: "ccol-panel-h", text: meta.label }),
+    panel.appendChild(el("div", { class: "ccol-panel-top" }, [el("h3", { id: "ccol-panel-h", tabindex: "-1", text: meta.label }),
       wordBtn("AI Assist for this list", function () { openAssist(cardOf(tab)); }, { "data-assist": cardOf(tab) })]));
     var parts = [cardOf(tab)].concat(Object.keys(INSIDE).filter(function (k) { return INSIDE[k] === cardOf(tab); }));
     if (parts.length > 1) panel.appendChild(el("div", { class: "ccol-parts", role: "group", "aria-label": "Lists in " + META[cardOf(tab)].label }, parts.map(function (k) {
@@ -4542,8 +4560,9 @@
     if (state.tab !== next && !words) state.query = "";
     state.tab = next;
     state.words = words;
-    if (job && state.job !== job) { if (root.contains(document.activeElement)) state.land = "ccol-desk-h"; startJob(job); }
-    else if (!job) state.job = "";
+    var pressed = !(opts && opts.again) && root.contains(document.activeElement) ? document.activeElement : null;
+    if (job && state.job !== job) { if (pressed) state.land = "ccol-desk-h"; startJob(job); }
+    else if (!job) { state.job = ""; if (pressed && pressed.tagName === "A") state.land = "ccol-panel-h"; }
     if (QUEUES[next]) {
       state.queueFilter = queueWord || (opts && opts.again && state.queueFilter) || "all";
       if (queueWord) { state.statusFilter = "all"; state.curateOpen = false; state.visible = PAGE; }
