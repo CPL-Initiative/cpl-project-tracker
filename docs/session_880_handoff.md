@@ -10,9 +10,11 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (20:03Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (20:04Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **20:04Z: THE DAILY BUILD LANDED** (`3c307bd9`): `kb/exhibits_related.json` on `main` holds 1,153 marks (275 by a person, 878 by a batch); *3D Animation 1* carries one. The live site had not published yet at 20:05Z: read it live (`curl … | python3 -I cc1/marks.py`), then the list itself, tell Sam, close task 46. Sam was told the count on our side.
+- NEXT: one short digest to Sam of the relayed Courses rulings with real examples (232 fold rows, 84 retire rulings, 2,602 subject confirms, four holds), his word here, then the write PRs.
 - **20:03Z: THE IRONWORKER MOCK WENT TO SAM** (first version; asked: is this the look, and can Cerritos give a real ironworker's story for Alex's place). #5543's new Ready line was posted by the background job (read the PR: it merges when COBIx's *No blockers on f4ab3b42* and `test` are both in).
 - **20:03Z: THE IRONWORKER SLIDE IS DRAWN** (`cc1/deck/example_mock.js`, data `example_data.js`, picture `cc1/show/20261226_Deck_ironworker_pathway_mock.png`), sent to Sam next; the CVC chips on it are placeholders until the live lookup; Alex is labeled an example. Ask him for a real ironworker story.
 - **20:02Z: #5546 IS READY** (not a draft, subscribed, merges cleanly with `main`; wide run 63 of 63). A background job posts its Ready line when `test` passes (`cc1/ready5546.md`): never post it twice, never push to it after COBIx clears it. NOW DRAWING `cc1/deck/example_mock.html`.
