@@ -8,7 +8,9 @@
 //   (E) a row's link finds its own code at its own college and no other, also where a code or a college's name sits inside another;
 //   (F) the link opens the round on that code, the address keeps it, and Back to the list returns to every waiting code;
 //   (G) a common subject's details lead to its local codes;
-//   (H) no internal word for a source reaches the page.
+//   (H) no internal word for a source reaches the page;
+//   (K) a link is a web page, never a file of ours, and a code marked as not a subject stands under none (COBIx on #5512);
+//   (L) an address without a code shows the whole list again, and Refresh or a new sign-in keeps the code that was looked up (the same).
 //   Run: node tests/cc_local_subject_codes.test.js
 "use strict";
 const { JSDOM } = require("jsdom");
@@ -28,6 +30,7 @@ require("child_process").execFileSync("python3", ["kb/_build_commons_filters.py"
 F[FILTERS] = JSON.parse(fs.readFileSync(made, "utf8"));
 const T = F["kb/status/local_subject_titles.json"], raw = [];
 T.colleges.forEach((x) => x.rows.forEach((r) => { const d = { slug: x.slug, college: x.college }; T.columns.forEach((c, i) => { d[c] = r[i]; }); raw.push(d); }));
+const filed = (d) => d.title_state === "not_a_subject" ? "" : d.common || "";
 const rows = J.localCodes.rows(F), idOf = (r) => r.slug + "|" + r.code;
 
 /* (A) */
@@ -85,11 +88,11 @@ const num = (n) => n.toLocaleString("en-US");
     check("(B) ⭐ " + k + " reads " + num(want[k]), b && txt(b) === k + " (" + num(want[k]) + ")" && want[k] > 0, txt(b));
   });
   /* (C) */
-  const by = {}; raw.forEach((d) => { if (d.common) by[d.common] = (by[d.common] || 0) + 1; });
+  const by = {}; raw.forEach((d) => { if (filed(d)) by[filed(d)] = (by[filed(d)] || 0) + 1; });
   const least = Object.keys(by).sort((a, b) => by[a] - by[b] || (a < b ? -1 : 1))[0], most = Object.keys(by).sort((a, b) => by[b] - by[a])[0];
   for (const code of ["ARTS", most, least]) {
     await p.go("local_codes/under/" + code);
-    const n = raw.filter((d) => d.common === code).length;
+    const n = raw.filter((d) => filed(d) === code).length;
     check("(C) ⭐ under/" + code + " shows the " + num(n) + " codes under it", n > 0 && new RegExp("of " + num(n) + " loaded").test(p.note()) && new RegExp("^Under " + code + " .+ \\(" + num(n) + "\\)$").test(p.pressed()) && p.hash() === "#commons/lists/local_codes/under/" + code, p.pressed() + " | " + p.note());
   }
   const mission = T.colleges.filter((x) => x.college === "Mission College")[0] || T.colleges[0];
@@ -119,7 +122,7 @@ const num = (n) => n.toLocaleString("en-US");
   check("(F) a code nobody prints says so, and the round keeps its list", /No local code with credit courses starts with ZZQX/.test(p.round()) && /10 in this batch/.test(p.round()));
   /* (G) */
   const per = F[FILTERS].subjects.local_codes, all = JSON.parse(fs.readFileSync("kb/discipline_canonical_subj4.json", "utf8")).disciplines, bare = Object.keys(all).filter((n) => /^[A-Za-z]+$/.test(n) && !per[all[n].canonical_subj4]);
-  check("(G) ⭐ the small file's counts are the rows each filter shows", Object.keys(per).every((c) => per[c] === raw.filter((d) => d.common === c).length) && raw.filter((d) => d.common).length === Object.values(per).reduce((t, n) => t + n, 0), Object.keys(per).length);
+  check("(G) ⭐ the small file's counts are the rows each filter shows", Object.keys(per).every((c) => per[c] === raw.filter((d) => filed(d) === c).length) && raw.filter(filed).length === Object.values(per).reduce((t, n) => t + n, 0), Object.keys(per).length);
   await p.go("subjects/Accounting"); await p.press(p.$(".ccol-table tbody .ccol-item-btn"));
   const sub = p.$("#ccol-subject-codes"), under = sub && sub.getAttribute("href").replace(/^.*\//, "");
   check("(G) ⭐ a common subject's details lead to its local codes, and say how many", !!sub && /^[A-Z]{4}$/.test(under) && sub.getAttribute("href") === "#commons/lists/local_codes/under/" + under && txt(sub) === "The colleges' own codes under " + under + " (" + per[under] + ")", sub && txt(sub));
@@ -149,6 +152,29 @@ const num = (n) => n.toLocaleString("en-US");
   check("(J) ⭐ a list with no such column opens unsorted", sorted(p) === "" && !/Clear the sort/.test(p.all()), sorted(p));
   await p.press(head(p, "Courses held")); await p.press(p.$("#ccol-tab-courses"));
   check("(J) ⭐ and so does the next card's", sorted(p) === "" && !/Clear the sort/.test(p.all()), sorted(p));
+
+  /* (K) */
+  const LOCAL = "kb/status/local_subject_titles.json", web = (d) => /^https?:/.test(d.address || ""), linked = raw.filter(web)[0];
+  check("(K) ⭐ every link is a web page, and none the file holds is lost", rows.every((r) => !r.address || web(r)) && rows.filter((r) => r.address).length === raw.filter(web).length && raw.filter(web).length > 5000);
+  check("(K) ⭐ a code marked as not a subject stands under none", rows.some((r) => r.none) && rows.every((r) => !r.none || !r.common && !r.subject && !r.from && r.sure == null));
+  const made1 = T.colleges[0].rows[0].slice(), put = { code: "QQNS", printed_name: "A Made Up Name", title_state: "not_a_subject", common: "DENT", common_source: "statewide_filing", credit_courses: 3, side: "state", address: "kb/reference/coci_course_list.xlsx" };
+  Object.keys(put).forEach((k) => { made1[T.columns.indexOf(k)] = put[k]; });
+  F[LOCAL] = Object.assign({}, T, { colleges: [Object.assign({}, T.colleges[0], { rows: [made1] })] });
+  v = mount("local_codes/none"); await v.go("local_codes/none"); if (v.$(".ccol-table tbody .ccol-item-btn")) await v.press(v.$(".ccol-table tbody .ccol-item-btn")); F[LOCAL] = T;
+  check("(K) ⭐ its details say so, and show no common subject, no confidence and no file of ours", /None\. It is marked as not a subject\./.test(v.all()) && !/Every local code under|DENT|of 100|Catalog page|kb\/reference/.test(v.all()), (v.all().match(/.{0,60}(?:Every local code under|DENT|of 100|Catalog page|kb\/reference).{0,40}/) || [""])[0]);
+  await p.go("local_codes/at/" + linked.slug); const its = Array.from(p.d.querySelectorAll(".ccol-item-btn")).filter((b) => txt(b).indexOf(linked.code + " ") === 0)[0]; if (its) await p.press(its);
+  check("(K) a code with a catalog page still links to it", Array.from(p.d.querySelectorAll('a[target="_blank"]')).some((x) => x.getAttribute("href") === linked.address), linked.code + " at " + linked.college);
+  /* (L) */
+  const DEEP = "subjects/job/codes/AHS%2C%20Foothill%20College", LIST = "#commons/lists/subjects/job/codes", whole = () => p.hash() === LIST && !p.$("#ccol-find-back") && /10 in this batch/.test(p.round()), alone = (q) => decodeURIComponent(q.hash()) === LIST + "/AHS, Foothill College" && /for AHS, Foothill College\./.test(q.round());
+  await p.go(DEEP); const opened = alone(p); await p.go("subjects/job/codes");
+  check("(L) ⭐ the browser's Back from one code to the list shows the list", opened && whole(), p.hash() + " " + p.round().slice(0, 90));
+  await p.go(DEEP); await p.go("subjects"); await p.go("subjects/job/codes");
+  check("(L) and so does leaving the round and coming back", whole(), p.hash() + " " + p.round().slice(0, 90));
+  await p.go(DEEP); p.w.dispatchEvent(new p.w.Event("cpl-session-changed")); await settle();
+  check("(L) ⭐ a new sign-in keeps the code that was looked up", alone(p), p.hash() + " " + p.round().slice(0, 90));
+  let again = null; v = mount(DEEP); v.w.CPL_COMMONS_REFRESH = { mount: (b, l, o) => { again = o.overlays; return Promise.resolve(); } };
+  await v.go(DEEP); if (again) { again(); await settle(); }
+  check("(L) ⭐ and so does Refresh", !!again && alone(v), v.hash() + " " + v.round().slice(0, 90));
 
   const bad = results.filter((r) => !r[1]);
   results.forEach((r) => console.log((r[1] ? "ok   " : "FAIL ") + r[0] + (r[1] || r[2] == null ? "" : "  [" + r[2] + "]")));

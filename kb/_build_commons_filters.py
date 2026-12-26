@@ -34,12 +34,12 @@ def build(root):
     audit = status.load_json(root, "kb/row_audit/latest.json")
     titles = status.js_object(root, status.CREDENTIAL_LIST)
     local = status.load_json(root, "kb/status/local_subject_titles.json")
-    common = local["columns"].index("common")
+    common, how = local["columns"].index("common"), local["columns"].index("title_state")
     return {
         "_about": "The rows two key numbers of College Collections count. Built at the Pages deploy by kb/_build_commons_filters.py; never committed.",
         "courses": {"nodesc": sorted({r["id"] for r in audit["rows"] if "blank_description" in (r.get("tags") or []) and not r.get("nc")})},
         "exhibits": {"nocredit": sorted({t["ut"] for t in titles.get("unified_titles") or [] if not (t.get("n_articulation_lines") or 0)})},
-        "subjects": {"local_codes": dict(sorted(collections.Counter(r[common] for x in local["colleges"] for r in x["rows"] if r[common]).items())),
+        "subjects": {"local_codes": dict(sorted(collections.Counter(r[common] for x in local["colleges"] for r in x["rows"] if r[common] and r[how] != "not_a_subject").items())),
                      "local_codes_all": sum(len(x["rows"]) for x in local["colleges"])},
     }
 

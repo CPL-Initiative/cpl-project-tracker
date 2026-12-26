@@ -504,14 +504,16 @@
     Object.keys(D).forEach(function (n) { named[D[n].canonical_subj4] = n; });
     return named;
   }
-  /* The rows of the Local subject codes list (commons_canonical_lists.js). A person's save and the statewide list stand at 100. */
+  var NAME_FROM = { index: "the catalog's index", "course pages": "the catalog's course pages" };
+  /* The rows of the Local subject codes list (commons_canonical_lists.js). A person's save and the statewide list stand at 100. A code marked as
+     not a subject stands under none, whatever the statewide list says of its letters. Some addresses in the file are the state list's own file, not a page. */
   function localCodeRows(F) {
     var named = subjectNames(F);
     return localRows(F).map(function (o) {
-      var d = o.d, p = d.common ? codePick(d, null, o.call) : null, sure = /^(person|statewide_filing)$/.test(d.common_source) ? 100 : p && p.conf;
-      return { slug: o.x.slug, college: o.x.college, code: d.code, name: d.printed_name || "", common: d.common || "", subject: d.common ? named[d.common] || d.discipline || "" : "",
-        from: d.common ? CODE_FROM[d.common_source] || "" : "", sure: d.common ? sure : null, credit: d.credit_courses || 0, noncredit: d.noncredit_courses || 0, categories: d.categories || [],
-        side: d.side, address: d.address || "", nameFrom: d.title_source || "", none: d.title_state === "not_a_subject", open: codeOpen(d, o.call) };
+      var d = o.d, none = d.title_state === "not_a_subject", common = none ? "" : d.common || "", p = common ? codePick(d, null, o.call) : null, sure = /^(person|statewide_filing)$/.test(d.common_source) ? 100 : p && p.conf;
+      return { slug: o.x.slug, college: o.x.college, code: d.code, name: d.printed_name || "", common: common, subject: common ? named[common] || d.discipline || "" : "",
+        from: common ? CODE_FROM[d.common_source] || "" : "", sure: common ? sure : null, credit: d.credit_courses || 0, noncredit: d.noncredit_courses || 0, categories: d.categories || [],
+        side: d.side, address: /^https?:\/\//i.test(d.address || "") ? d.address : "", nameFrom: NAME_FROM[d.title_source] || d.title_source || "", none: none, open: codeOpen(d, o.call) };
     });
   }
   function codesItems(F, all) {
