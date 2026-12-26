@@ -10,9 +10,11 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (18:11Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (18:12Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **SAM, about 18:16Z (10:16 AM PT), typed mid-turn, verbatim:** *"you can name one AI as Claude Code and the other as Grok Bot"* **So the page says *Claude Code builds* and *Grok Bot reviews*** (Sky and COBIx stay off the page).
+- **18:12Z: `how/db2.py` and `how/db3.py` applied in `cc1/wt_p4`** (bands: Data governance, How a change is made, Services it depends on; key `course_code`; Cloudflare Worker named under Collect). Cloudflare's role as the code has it: fetches MAP's dashboard figures, starts a rebuild on a reviewer's Refresh, keeps the AI key off the page. Grok's second role: `second-reader.yml` reads the same program pages again. NEXT: extend `tests/cc_how_it_works.test.js`, pictures, floor and durations rows.
 - **SAM, about 18:14Z (10:14 AM PT), typed mid-turn, verbatim:** *"don't forget the cloudflair role and any other dependent services"*
   - **READ AS:** a third band in the database view, *Services it depends on*: GitHub, Supabase, Cloudflare, Claude, CareerOneStop and any other the code calls, each with its role in a plain sentence; and Cloudflare named in the first drawing where it works.
 - **A JOIN I HAD WRONG IN THE DRAFT:** a common course's members carry the college and the course code (`{c, n, t, u, p}` in `unified_courses_members.js`), not the control number. So the database view gets a key `course_code` (home `chatbox_college_courses`; `coci_program_courses.course_code`, `course_outcomes.course_code`, `unified_courses` members), first in the row.
