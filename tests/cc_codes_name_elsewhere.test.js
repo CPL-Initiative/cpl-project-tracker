@@ -51,6 +51,8 @@ check("(C) on the filed data every item has two different readings", got.every((
 
 const listed = J.localCodes.rows(F).filter((r) => r.elsewhere).map((r) => r.slug + "|" + r.code + "|" + r.credit).sort();
 check("(D) ⭐ the list marks the same rows", listed.join() === want.join(), listed.length + " against " + want.length);
+const low = J.localCodes.rows(F).filter((r) => r.elsewhere);
+check("(D) ⭐ its confidence is the share of colleges that file the name where it sits, never 100", low.length > 0 && low.every((r) => r.sure === 100 - Math.round(100 * r.elsewhere.n / (r.elsewhere.n + r.elsewhere.own)) && r.sure <= 25), low.filter((r) => r.sure > 25).map((r) => r.code + " " + r.sure).join());
 const G = {}; J.JOBS.codes.files.forEach((f) => { G[f] = read(f); });
 const seen = got.map((x) => { const o = x.open[0], f = J.JOBS.codes.pick(G).find(o.code + ", " + o.college, {})[0]; return !f || JSON.stringify(f.reads.map((r) => r.to)) !== JSON.stringify(x.reads.map((r) => r.to)) || f.two !== x.two ? o.code + ", " + o.college : ""; }).filter(Boolean);
 check("(D) ⭐ Find shows the same two readings for each of them", got.length > 0 && !seen.length, seen.length + ": " + seen.slice(0, 4).join("; "));

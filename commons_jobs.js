@@ -511,8 +511,9 @@
     var named = subjectNames(F), rows = localRows(F), homes = nameHomes(rows);
     return rows.map(function (o) {
       var d = o.d, none = d.title_state === "not_a_subject", common = none ? "" : d.common || "", p = common ? codePick(d, null, o.call) : null, sure = /^(person|statewide_filing)$/.test(d.common_source) ? 100 : p && p.conf;
-      var e = pointsElsewhere(d, homes);
-      return { slug: o.x.slug, college: o.x.college, code: d.code, name: d.printed_name || "", elsewhere: e && named[e.code] ? { code: e.code, subject: named[e.code], n: e.n, own: e.own } : null, common: common, subject: common ? named[common] || d.discipline || "" : "",
+      var e = pointsElsewhere(d, homes); if (e && !named[e.code]) e = null;
+      if (e) sure = 100 - namePick(e, d, named).conf;   /* what is left when its own name argues against it */
+      return { slug: o.x.slug, college: o.x.college, code: d.code, name: d.printed_name || "", elsewhere: e ? { code: e.code, subject: named[e.code], n: e.n, own: e.own } : null, common: common, subject: common ? named[common] || d.discipline || "" : "",
         from: common ? CODE_FROM[d.common_source] || "" : "", sure: common ? sure : null, credit: d.credit_courses || 0, noncredit: d.noncredit_courses || 0, categories: d.categories || [],
         catalog: d.side === "catalog" ? d.catalog_courses || 0 : 0, side: d.side, address: /^https?:\/\//i.test(d.address || "") ? d.address : "", nameFrom: NAME_FROM[d.title_source] || d.title_source || "", none: none, open: codeOpen(d, o.call) };
     });
