@@ -1,15 +1,15 @@
 name: Commons click-through
-# Every Commons link that names a List filter, clicked in Chromium each night, signed out and read only (#3510 B6;
-# Commons Clarity's walk, #3447 item 6): scripts/commons_clickthrough.js checks each lands on its tab with the filter
-# selected and in view, and that its count matches the List's figure or the written difference in
-# scripts/commons_clickthrough.json. The page is served from this checkout on the runner. Every request that is not a
-# GET is refused, and so is every request off that local server apart from the public tables' anon reads (the Programs
-# List draws from them), so nothing is written anywhere and no sign-in is used.
+# Every key number on the cards of College Collections and every link in AI Assist, pressed in Chromium each night, read
+# only (#3510 B6; Commons Clarity's walk, #3447 item 6): scripts/commons_clickthrough.js checks that each opens the list,
+# filter or job it names, that its heading is on the first screen with the focus, and that a number matches the rows its
+# list shows or the written reason in scripts/commons_clickthrough.json. The page is served from this checkout on the
+# runner, with a stand-in sign-in (no account, no token). Every live read is answered with no rows and every other
+# request off that local server is refused, so nothing is read or written anywhere else.
 #
 # On a failure it opens one tracking issue (label commons-clickthrough), or comments on the one already open.
 # 04:37 UTC is 8:37 PM Pacific in standard time and 9:37 PM in daylight time: after the evening, before Sam's overnight
 # queue routine starts at 10:12 PM Pacific all year, and before the daily dashboard's 06:17 UTC run rewrites the Commons' figures.
-# Since #3533 it walks two views: the CPL Commons front page (#commons) and the earlier first view (#commons/details).
+# Since December 25, 2026 it walks College Collections, the one Commons view (#5496 retired the front page it used to open).
 on:
   schedule:
     - cron: '37 4 * * *'
@@ -36,10 +36,8 @@ jobs:
       - run: npm install
       - name: Install the browser
         run: bash scripts/install_browser.sh node
-      - name: Click every Commons link (the failing links print last)
+      - name: Press every key number and AI Assist link
         id: click
-        env:
-          COMMONS_CLICKTHROUGH_LIVE: "1"   # the Programs List reads the public tables as anon; GET only, no sign-in
         run: node scripts/commons_clickthrough.js --json out/commons_clickthrough.json 2>&1 | tee out_clickthrough.log
         shell: bash -o pipefail {0}
       - name: Open or update the tracking issue
@@ -49,12 +47,12 @@ jobs:
         run: |
           RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           BODY=$(printf '%s\n' \
-            "The nightly Commons click-through failed: a link that does not land on its filter, a count that differs from the List's without a written reason, or a setup step (the log is empty then)." \
+            "The nightly Commons click-through failed: a link that does not open what it names on the first screen, a number that differs from its list without a written reason, or a setup step (the log is empty then)." \
             "" \
             '```' "$(grep -E '^  FAIL|^         |links land' out_clickthrough.log 2>/dev/null | head -60 || true)" '```' \
             "" \
             "Run: $RUN" \
-            "What each link should do: scripts/commons_clickthrough.json. Read only; no sign-in.")
+            "What each number should match: scripts/commons_clickthrough.json. Read only; a stand-in sign-in.")
           NUM=$(gh issue list --label commons-clickthrough --state open --limit 1 --json number --jq '.[0].number // empty')
           if [ -n "$NUM" ]; then
             gh issue comment "$NUM" --body "$BODY"

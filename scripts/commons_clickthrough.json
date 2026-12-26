@@ -1,47 +1,32 @@
 {
-  "_about": "What scripts/commons_clickthrough.js expects of each Commons link that names a List filter. compare: the List writes a figure that must equal the Commons' count (pattern: a regular expression over the List's notes whose first group is the figure; doubt_description: the description cards the Discipline in doubt note counts). differs: the written reason the two counts are in different units, with commons and list, the figures it was written against (a move on either side fails, so the reason is re-read; a rule with none recorded prints them on its first run). For doubt_description the List's waiting description cards must not exceed the Commons' count, and may fall below it only by the cards a person has ruled. unit: the List must say its counts' unit. A link with no entry fails, so a new Commons link gets its rule the day it ships.",
-  "links": {
-    "#coci-lookup/list/seedless": {
-      "pattern": "Discipline no seed has touched: ([\\d,]+) common courses? the auditor marks",
-      "unit": "local courses"
-    },
-    "#coci-lookup/list/units": {
-      "pattern": "A unit anomaly: ([\\d,]+) common courses? the auditor marks",
-      "unit": "local courses"
-    },
-    "#coci-lookup/list/nodesc": {
-      "pattern": "No catalog description: ([\\d,]+) common courses? the auditor marks",
-      "unit": "local courses"
-    },
-    "#coci-lookup/list/stray": {
-      "pattern": "on ([\\d,]+) stray codes",
-      "unit": "local courses"
-    },
-    "#coci-lookup/list/doubt": {
-      "compare": "doubt_description",
-      "unit": "local courses",
-      "note": "the Commons counts the description cards in kb/ccr_doubt.json; a card a person rules leaves the List at once and the Commons at its next build"
-    },
-    "#exhibits/list/left": {
-      "differs": "the Commons counts the local exhibit titles MAP no longer lists in this exact spelling that carry no decision yet (kb/exhibit_left_map.json less kb/left_map_decisions.json: 2 of 376 on Dec 19, 2026); the Exhibits List counts the canonical CER titles that hold one (2). Different units that read the same today. The run of Dec 18, 2026 on main (50279192066) still read 812 and 579; the 374 keep decisions saved on Dec 15 under left-map-keep-s814@bot are in the decisions file now, and nightly run 50475251633 read 2 on both sides (#5117). The Exhibits List does not yet say its unit; that change is in exhibits.js (the NEXT line on #3510 B2).",
-      "commons": 2,
-      "list": 2
-    },
-    "#exhibits/list/nosubj": {
-      "compare": "filter_label",
-      "note": "both count credentials with no Common SUBJ: the Commons from kb/exhibit_subject_out/worklist.json, the Exhibits List in its No Common SUBJ filter word. Until Nov 28, 2026 the List counted its rows (1,344 against 597); the dispatched run 46117050856 on main read 597 on both sides (#3555), so the written difference became an equality."
-    },
-    "#program-requirements/list/fail": {
-      "live": true,
-      "differs": "the Commons counts active programs whose record fails a check; the Programs List counts the records it reads. The first nightly run prints both figures; write them here as commons and list so the rule can fail."
-    },
-    "#program-requirements/list/unread": {
-      "live": true,
-      "differs": "the Commons counts active programs with no record yet; the Programs List counts its own rows. The first nightly run prints both figures; write them here as commons and list so the rule can fail."
-    },
-    "#coci-lookup/list/nomid": {
-      "unit": "local courses",
-      "differs": "since Dec 16, 2026 the Courses and M-IDs card links this filter from a count of cards (common courses missing from the published list of which local courses belong to each shared course, kb/status/commons.json's membership figure); the Courses List's Needs an M-ID word counts local courses with no M-ID, C-ID or CCN. The two are different things, so only the landing is checked. The first nightly run prints both figures; write them here as commons and list if the rule should fail when either moves. The other links to this filter carry no count (#3533)."
-    }
+  "_about": "What scripts/commons_clickthrough.js expects of each key number on the cards of College Collections, by the number's own words (KEYS in commons_canonical_lists.js, the words for more than one). same: the list it opens shows exactly that many rows. Anything else is the reason the list shows something else, so only its landing is checked. A number with no rule fails, in tests/commons_clickthrough_rules.test.js and at night. A figure opens what it counts (Sam, 2026-11-05), so each reason that says the whole list opens is work to do: give that list the filter, then write same.",
+  "numbers": {
+    "common courses with a discipline to confirm": "the job lists batch 1 of the next re-mint; AI Assist counts the rest by common subject",
+    "common courses waiting on a person": "the job lists batch 1 of the next re-mint; AI Assist counts the rest by common subject",
+    "common courses to ready": "the number counts the courses not ready yet; the job lists the ones ready for the next re-mint",
+    "courses held until a code is picked": "the whole list opens; it has no filter for these yet",
+    "common courses with no description": "the whole list opens; it has no filter for these yet",
+    "groups that need a decision": "same",
+    "MAP wordings that differ from ACE’s text or have none": "the whole list opens; it has no filter for these yet",
+    "exhibit titles to completion": "the whole list opens; it has no filter for these yet",
+    "titles waiting for a common title": "same",
+    "credentials with no common subject": "same",
+    "credentials in MAP with no skills from their issuer": "the whole list opens; it has no filter for these yet",
+    "credentials with no college giving credit yet": "the whole list opens; it has no filter for these yet",
+    "learning partner programs with no credential matched": "the whole list opens; it has no filter for these yet",
+    "industry credentials with no skills from their issuer": "the whole list opens; it has no filter for these yet",
+    "programs still to collect": "the list's rows come from live tables, which this check does not read",
+    "colleges with programs left to collect": "the list's rows come from live tables, which this check does not read",
+    "courses with no SLOs yet": "the list's rows come from live tables, which this check does not read",
+    "courses with no objectives yet": "the list's rows come from live tables, which this check does not read",
+    "programs with no outcomes yet": "the list's rows come from live tables, which this check does not read",
+    "colleges with no course outline source": "the list's rows come from live tables, which this check does not read",
+    "mappers COBI has not asked yet": "the whole list opens; it has no filter for these yet",
+    "mappers that refuse COBI’s reader": "the whole list opens; it has no filter for these yet",
+    "issuers with no exhibit in MAP": "the whole list opens; it has no filter for these yet",
+    "issuers in MAP with no credit yet": "the whole list opens; it has no filter for these yet",
+    "training agencies with no credit yet": "the whole list opens; it has no filter for these yet",
+    "entries that name no agency": "the whole list opens; it has no filter for these yet",
+    "connections not live yet": "same"
   }
 }

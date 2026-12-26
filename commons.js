@@ -759,7 +759,8 @@
   var OVER = { bar: "", course: "", host: null, fresh: false };
   function overAddress() { return OVER.course ? "commons/course/" + OVER.course : OVER.bar; }
   function showOver(root) {
-    var F = window.CPL_COMMONS_FRONT;
+    /* A link pressed on the page still has the focus: the bar it opens takes it, and Close gives it back. */
+    var F = window.CPL_COMMONS_FRONT, link = document.activeElement, pressed = !!link && link.tagName === "A" && link.getAttribute("href") === location.hash;
     if (!OVER.bar && !OVER.course) {   /* the address left them: browser Back, or a list opened by its own link */
       if (F && OVER.host) { F.barArrive(null); F.closeCourse(); }
       return Promise.resolve(null);
@@ -772,7 +773,7 @@
       F = window.CPL_COMMONS_FRONT;
       if (!F || !LISTS.on) return null;
       var fresh = OVER.fresh; OVER.fresh = false;
-      return F.over(r.data, { host: OVER.host, fresh: fresh, address: listsAddress, bar: barOf(OVER.bar), onBar: function (h) { OVER.bar = h || ""; seen(); },
+      return F.over(r.data, { host: OVER.host, fresh: fresh, focus: pressed, address: listsAddress, bar: barOf(OVER.bar), onBar: function (h) { OVER.bar = h || ""; seen(); },
         course: OVER.course, onCourse: function (k) { OVER.course = k || ""; seen(); } });
     }).then(null, function (e) {
       notice(OVER.host, "The Collect figures could not be read (" + (e && e.message ? e.message : e) + "). Reload the tab to try again.");
