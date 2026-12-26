@@ -100,6 +100,9 @@ side panel covered the lists instead of standing beside them, the details panel 
 keyboard's place. `tests/cc_one_view.test.js` holds all of it, and `scripts/cc_link_map.js` now starts at `#commons` and opens the bar's six tabs.
 **NEXT:** the removal (the old page's drawing, its switch and its tests), then retirement plan items 12 to 15.
 
+**BUILT (`claude/term-report-box-home`, S879), step 8, a loss put right:** a term report is handed over in AI Assist's panel for its job (`handNode` in
+`commons_canonical_lists.js`). The box had stood only on the old page's *Courses data* card, so from #5496 until this fix nobody could hand one over.
+
 **BUILT (`claude/lists-debut-look-s873`, S873; Sam, 2026-12-24: *"Mocks look great!"*, then *"Yes!"* to building it): the
 debut look of `#commons/lists`,** for Sam's debut to the Chancellor's Office team. A masthead with one plain line; AI Assist
 the only gold; the cards one joined sheet; a muted arrow opens a card in place of the repeated word Numbers; and a line on

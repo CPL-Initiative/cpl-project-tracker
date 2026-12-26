@@ -2106,7 +2106,7 @@
       "#ccol-ai-list .ccol-src{margin:0;}",
       ".ccol-ai-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:6px 0 0;}",
       ".ccol .ccol-next{display:inline-flex;align-items:center;min-height:28px;box-sizing:border-box;padding:4px 12px;border:1px solid var(--seal-blue);border-radius:6px;background:var(--seal-blue);color:var(--white,#fff);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;}",
-      ".ccol-ai-said{margin:8px 0 0;}#ccol-ai-items{margin:0 0 8px;padding-left:22px;}#ccol-ai-items li{margin:0 0 6px;}#ccol-ai-items .ccol-src{margin:0;}",
+      ".ccol-ai-said{margin:8px 0 0;}.ccol-hand{margin:14px 0 8px;}.ccol-hand>.ccol-src{margin:2px 0 0;}.ccol-hand>.cho-box{margin-top:6px;}#ccol-ai-items{margin:0 0 8px;padding-left:22px;}#ccol-ai-items li{margin:0 0 6px;}#ccol-ai-items .ccol-src{margin:0;}",
       "#ccol-ai-list ul{margin:0;padding-left:18px;}#ccol-ai-list ul li{margin:0;}",
       ".ccol-ai-first{margin:0 0 12px;padding:0 0 8px;border-bottom:1px solid var(--cmn-line);line-height:1.45;}",
       ".ccol-ai-first span{display:flex;gap:16px;}",
@@ -3256,6 +3256,34 @@
     return box;
   }
   /* The desk's other two states: one job, worked here, and the prompt for its bot (the mock Sam approved, 2026-12-25). */
+  /* A job that is a hand-over holds its box here: a term report is a course file for one term (Sam, 2026-11-20). The box stood on the Commons'
+     old front page, so once College Collections took that page's place nobody could hand one over. It is built once for the visit, so a
+     repaint keeps the file or the words a person has started. */
+  var HANDS = { terms: { name: "Hand over a term report", subject: { subject_kind: "dataset", dataset: "term_reports" }, apis: [{ which: "term_report", dataset: "term_reports" }] } };
+  function handNode(id) {
+    var h = HANDS[id], kept = state.handBox || (state.handBox = {}), S = window.CPL_SESSION, who = S && S.get ? S.get() : null;
+    var at = id + "|" + (who && who.email || "");   /* a sign-in or a sign-out draws its own */
+    if (!h || kept[at]) return h ? kept[at] : null;
+    var say = el("p", { class: "ccol-src", role: "status", text: "Opening the hand-over box…" }), stood = el("p", { class: "ccol-src", "data-standing": "", hidden: "" });
+    var node = kept[at] = el("div", { class: "ccol-hand", id: "ccol-hand-" + id }, [el("div", { class: "ccol-ai-name", text: h.name }), stood, say]);
+    /* How many are handed over and where each stands, for a visitor too; the box names each one to a reviewer. */
+    function standing() {
+      window.CPL_HANDOVER.summary().then(function (rows) {
+        var said = window.CPL_HANDOVER.standing(rows, h.subject);
+        stood.textContent = said.length ? "Handed over: " + said.join("; ") + "." : "";
+        stood.hidden = !said.length;
+      });
+    }
+    function done() {
+      var H = window.CPL_HANDOVER;
+      if (H) { node.replaceChild(H.box(h.subject, { apiHeading: "h4", apis: h.apis, onChange: standing }), say); standing(); return; }
+      delete kept[at];   /* asked for again at the next repaint */
+      say.className = "ccol-err"; say.textContent = "The hand-over box could not be loaded. Reload the page to try again.";
+    }
+    if (!window.CPL_HANDOVER && window.CPL_TABS && CPL_TABS.loadScript) CPL_TABS.loadScript("commons_handover.js", "CPL_HANDOVER", done);
+    else done();
+    return node;
+  }
   function jobDesk() {
     var A = state.ai, J = jobTable(), it = jobHere(A.job), box = el("div", { id: "ccol-ai", "data-view": A.view, "data-job": A.job });
     box.appendChild(wordBtn("Back to the jobs", function () { A.view = A.job = A.said = ""; repaint("#ccol-desk-h"); }, { id: "ccol-ai-back" }));
@@ -3287,6 +3315,7 @@
       /* The round itself starts with its first item, so the line that names one is left to the jobs without a round. */
       var w = k[0] === "Start with" && r && r.round ? "" : J.said(it, k[0]); if (w) box.appendChild(el("p", { class: "ccol-ai-said" }, [el("strong", { text: k[1] + ": " }), w]));
     });
+    var hand = handNode(it.id); if (hand) box.appendChild(hand);
     var acted = actedNode(it); if (acted) box.appendChild(acted);
     if ((it.parked || []).length) { box.appendChild(el("div", { class: "ccol-ai-name", text: "Done and parked" })); box.appendChild(parkedNode(it)); }
     if (r && r.failed) box.appendChild(el("p", { class: "ccol-err", role: "status", text: "The items of this job could not be read. Reload the page to try again." }));

@@ -1281,6 +1281,26 @@ async function seedCommonsListsJob(page, theme, job, prompt) {
   await page.waitForTimeout(800);
 }
 
+// A job that is a hand-over, with its box in the panel: a reviewer signed in the way seedHandover signs one in, and every part of
+// the box open, so each field is measured. The job leaves the Priority List once every term report is in, so it is put back here.
+async function seedCommonsListsHand(page, theme) {
+  await page.route("**/kb/status/priority_items.json*", async (route) => {
+    const r = await route.fetch(), j = await r.json();
+    if (!j.items.some((i) => i.id === "terms")) j.items.push({ id: "terms", name: "Term reports: Spring 2026", pillar: "Collect", card: "courses-data", metric: "1 term wanted", n: 1, list: "sam", list_n: 1, to: "#commons/jobs/terms" });
+    await route.fulfill({ response: r, json: j });
+  });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await seedCommonsListsJob(page, theme, "courses/job/terms", false);
+  await page.evaluate(() => {
+    const s = { email: "seed@example.org", access_token: "seed", expires_at: Math.floor(Date.now() / 1000) + 3600 };
+    window.CPL_SESSION.get = () => s; window.CPL_SESSION.isFresh = () => true; window.CPL_SESSION.ensureFresh = () => Promise.resolve(s);
+    window.dispatchEvent(new Event("cpl-session-changed"));
+  });
+  await page.waitForSelector("#ccol-hand-terms .cho-drop", { state: "attached", timeout: 60000 });
+  await page.evaluate(() => document.querySelectorAll("#ccol-hand-terms details").forEach((d) => { d.open = true; }));
+  await page.waitForTimeout(500);
+}
+
 // The Phase 1 bar with its Details open (College Collections, step 3), over figures of its own: one line with no date, one day
 // with no count and one day when the counting rule changed, so every wording is on the page at once.
 async function seedCommonsListsPhase(page, theme) {
@@ -4052,6 +4072,22 @@ module.exports = {
     routes: [{ hash: "commons/lists/courses/job/misfile", name: "lists-job" }],
     widths: [390, 1440],
     seed: (page) => seedCommonsListsJob(page, "light", "courses/job/misfile", false),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-hand": {
+    file: "index.html",
+    title: "CPL Commons canonical lists: a term report handed over in the job's own panel, signed in",
+    routes: [{ hash: "commons/lists/courses/job/terms", name: "lists-hand" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsHand(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-hand-dark": {
+    file: "index.html",
+    title: "CPL Commons canonical lists: a term report handed over in the job's own panel, dark",
+    routes: [{ hash: "commons/lists/courses/job/terms", name: "lists-hand-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsHand(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-lists-round-dark": {
