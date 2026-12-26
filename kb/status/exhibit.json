@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 877,
-  "moniker": "Sky 877",
+  "session": 879,
+  "moniker": "Sky 879",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_878_handoff.md",
+  "handoff": "docs/session_880_handoff.md",
   "calls": [
     {
       "title": "Apply the pair re-point plan?",
@@ -99,11 +99,11 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-25T03:55:27Z",
+  "written_at": "2026-12-26T04:40:21Z",
   "project": "exhibit",
   "next_step": {
-    "title": "The old Review screen goes",
-    "text": "Titles waiting for a name and Another look open on the Commons Exhibits list (pull request 5364). The renames follow, and then the old Review code is removed."
+    "title": "The exhibit filters move",
+    "text": "The Exhibits list in College Collections takes the filters that the old Exhibits tab still holds, and then the old tab retires."
   },
   "changes": [
     {
@@ -201,6 +201,10 @@
     {
       "at": "2026-11-18T23:44:00Z",
       "text": "Opened for review: a Same subject list under each Exhibits Review card's related titles, on the ask of Nov 18 (PR 3528)."
+    },
+    {
+      "at": "2026-12-25T20:52:33Z",
+      "text": "Credentials with no common subject open in a round of ten, each with a proposed subject (PR 5490)."
     }
   ]
 }

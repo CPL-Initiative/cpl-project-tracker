@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-25T18:51:04Z",
+  "written_at": "2026-12-26T04:40:21Z",
   "session": 879,
   "moniker": "Sky 879",
   "run": "a session",
@@ -1821,6 +1821,16 @@
       "set_aside": 479,
       "duplicate_in_coci": 18,
       "tail": 1110
+    },
+    {
+      "day": "2026-12-26",
+      "active": 20282,
+      "complete": 15841,
+      "colleges": 118,
+      "gaps_noted": 2852,
+      "set_aside": 479,
+      "duplicate_in_coci": 18,
+      "tail": 1110
     }
   ],
   "next_run": {
@@ -1829,8 +1839,8 @@
     "at": "2026-12-26T06:12:00Z"
   },
   "harvest": {
-    "day": "2026-12-23",
-    "gaps": 2890,
+    "day": "2026-12-26",
+    "gaps": 2876,
     "parts": {
       "links": {
         "catalog": [
@@ -1851,21 +1861,21 @@
         20282
       ],
       "coci": [
-        18436,
+        18450,
         20282
       ],
       "outcomes": {
         "slo": [
-          63890,
+          64007,
           88735
         ],
         "plo": [
-          18436,
+          18450,
           20282
         ]
       },
       "careers": [
-        17462,
+        17476,
         20282
       ]
     }

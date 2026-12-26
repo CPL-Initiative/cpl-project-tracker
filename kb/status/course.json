@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 877,
-  "moniker": "Sky 877",
+  "session": 879,
+  "moniker": "Sky 879",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_878_handoff.md",
+  "handoff": "docs/session_880_handoff.md",
   "calls": [
     {
       "title": "Confirm Kinesiology's 627 where the descriptions and TOP both agree?",
@@ -103,7 +103,7 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-25T04:24:40Z",
+  "written_at": "2026-12-26T04:40:21Z",
   "project": "course",
   "next_step": {
     "title": "Read the moved courses back",
@@ -193,6 +193,10 @@
     {
       "at": "2026-12-15T01:50Z",
       "text": "Blank card descriptions filled from their courses' COCI descriptions, 326 collected descriptions loaded and the rest marked as legacy; the to-do went from 5,303 cards to 537 (#4816)."
+    },
+    {
+      "at": "2026-12-25T18:23:18Z",
+      "text": "Courses waiting to be confirmed open by subject in a round of ten, and a save there only adds (PR 5481)."
     }
   ]
 }
