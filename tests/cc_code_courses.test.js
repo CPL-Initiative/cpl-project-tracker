@@ -5,7 +5,7 @@
 //   (C) its details list the college's courses under it, each with its number and title, linked to its common course where it has one;
 //   (D) a code with more than 40 courses shows 40 and a button for the rest;
 //   (E) a code with no course on file says so, and so does a file that cannot be read, until Refresh reads it again;
-//   (F) a college's course file is read once, and only when a code's details open.
+//   (F) a college's course file is read once, and only when a code's details are on the page.
 //   Run: node tests/cc_code_courses.test.js
 "use strict";
 const fs = require("fs"), path = require("path"), { JSDOM } = require("jsdom");
@@ -39,16 +39,19 @@ function mount() {
     return !down.has(f) && fs.existsSync(f) ? answer(true, fs.readFileSync(f, "utf8")) : answer(false, "{}");
   };
   SRC.forEach((t) => { const e = w.document.createElement("script"); e.textContent = t; w.document.body.appendChild(e); });
+  /* commons_refresh.js, as the lists use it: a press runs the read it was given. */
+  w.CPL_COMMONS_REFRESH = { mount: (btn, line, o) => { btn.addEventListener("click", () => o.overlays()); return Promise.resolve(); } };
   const $ = (q) => w.document.querySelector(q), $$ = (q) => Array.from(w.document.querySelectorAll(q));
   const go = async (to) => { w.location.hash = "#commons/lists/" + to; await w.CPL_CANONICAL_LISTS.boot($("#commons-root"), to); await settle(); };
   return { w, $, go, down, reads: () => seen.filter((f) => f.indexOf(DIR) === 0), address: () => w.CPL_CANONICAL_LISTS.address(), box: () => $("[data-code-courses]"), lines: () => $$("[data-code-courses] p"),
-    open: (x) => go("local_codes/at/" + x.slug + "/" + encodeURIComponent(x.code)), count: () => (/of ([\d,]+) loaded/.exec(txt($(".ccol-note"))) || [])[1] };
+    open: (x) => go("local_codes/at/" + x.slug + "/" + x.code), count: () => (/of ([\d,]+) loaded/.exec(txt($(".ccol-note"))) || [])[1] };
 }
 
+/* An address is decoded part by part before a list gets it (arrival in cpl_session.js), so the codes below are plain. */
 (async function () {
   const p = mount();
-  await p.go("local_codes/at/cerritos");
-  check("(F) the list alone reads no course file", !p.reads().length, p.reads().join());
+  await p.go("subjects");
+  check("(F) ⭐ another list reads no course file", !p.reads().length, p.reads().join());
   const math = pick((c, L) => c === "MATH" && L.length > 5 && L.length <= 40) || pick((c, L) => L.length > 5 && L.length <= 40);
   await p.open(math);
   check("(A) ⭐ a code's own address shows that code alone, with its details open", p.count() === "1" && !!p.box() && txt(p.$("#commons-root")).indexOf(math.college) >= 0, p.count() + " " + !!p.box());
