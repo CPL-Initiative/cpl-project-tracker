@@ -1,7 +1,7 @@
 ---
 title: "CER procedures and the simpler CER tab — lane state"
 created: 2026-10-18
-updated: 2026-12-17
+updated: 2026-12-26
 tags: [reference, roadmap-lane, cer, exhibit-canonicalization]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -21,18 +21,15 @@ and want to further automate so curation is manageable."*
 
 ## The AI-checked stamp on May titles (ruling D13, Sam's Dec 16 Commons rulings; Grok Build, 2026-12-17)
 
-**DECIDED (D13):** the nightly stamp (`kb/exhibit_ai_checked.py --apply`, in `scripts/daily_build.sh` after the fold
-and the leftover-title decisions) marks every unstamped May-classified title at 0.9+ confidence that MAP still lists as
-reviewed, under `exhibit-ai-checked-d13@bot` with `review_kind: ai_checked`; repo files only, a receipt per night under
-`kb/receipts/exhibit_ai_checked/`. The Commons Exhibit pair counts each at the one partial-credit weight
-(`kb/status/confidence_settings.json`, 0.75); `facts.stamped` still counts every stamp. 1,130 May titles at 0.9+ had no
-stamp on 2026-12-17; 57 have left MAP, leaving the ruling's 1,073; 9 of those carry a person's saved assignment and are
-not stamped (person-settled wins), so the first night stamps 1,064. **Override:** a person's same-title save takes the
-stamp over; a different title re-points it through the fold's supersede lane; a cohort's row does too when it is newer than
-the stamp (Sam, 2026-12-23: *"We shouldn't have a rule that only a person can save."*). A person's save and an earlier
-cohort's save still stand.
-**Undo:** `python3 kb/exhibit_ai_checked.py --undo` unstamps them all and writes `kb/exhibit_ai_checked_hold.json`,
-which holds the nightly until a PR removes it. Tests: `tests/exhibit_ai_checked_test.py`.
+**DECIDED (D13):** the nightly stamp (`kb/exhibit_ai_checked.py --apply`, in `scripts/daily_build.sh`) marks every unstamped
+May-classified title at 0.9+ confidence that MAP still lists as reviewed, under `exhibit-ai-checked-d13@bot` with
+`review_kind: ai_checked`. A person's save, or a newer cohort's, takes a stamp over. **Undo:** `python3
+kb/exhibit_ai_checked.py --undo`. Test:
+`tests/exhibit_ai_checked_test.py`. In full: [`roadmap_archive_12`](../../roadmap_archive_12.md).
+
+**A save on a credential counts as curating it (S879, #5536, Dec 26; Sam: *"keep looking."*).** The Exhibits list of College
+Collections reads the credential's own saves too, so *Not curated* fell from 1,175 titles to 461, and a proposed title
+shows only when it differs. **NEXT:** recheck the names nobody touched on evidence; the doubtful ones go to Sam ten at a time.
 
 ## Exhibits production filing, notes 1 to 3 and the Dec 6 corrections (S776, 2026-12-05 to 07)
 

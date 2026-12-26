@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-26T12:01:57Z",
+  "written_at": "2026-12-26T19:09:07Z",
   "session": 879,
   "moniker": "Sky 879",
   "run": "a session",
@@ -1291,6 +1291,10 @@
     {
       "at": "2026-12-26T12:05:00Z",
       "text": "No program record moved in this stretch. The old course and subject pages retired into College Collections."
+    },
+    {
+      "at": "2026-12-26T19:10:00Z",
+      "text": "No program record moved in this stretch. College Collections gained a vision statement and two drawings of its procedures and its database."
     }
   ],
   "headline": [

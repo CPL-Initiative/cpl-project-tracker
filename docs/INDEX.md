@@ -133,6 +133,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- **2026-12-26, S879 (Sky 879), fifth checkpoint, light:** the student rows stay and the daily counts already exist (Sam); item 12, parts 1 to 3; the Vision Statement and the two linked drawings are live. Handoff: `session_880_handoff.md`.
 - 2026-12-26 (Sky 879, Sam's session, light checkpoint, the third of the day): #5519 (the old Subjects page goes), #5521 and #5524 (a round for codes whose own name points elsewhere), #5522 (a course's details list its local courses), #5523, #5525 and #5526 (one course editor, the old Courses list keeps its local courses, Gather in the Collect bar). Handoff `session_880_handoff.md`.
 - 2026-12-26 (Sky 879, Sam's session, light checkpoint, the second of the day): #5510 to #5516 and #5518 (key numbers that open what they count, story photos, the Subjects page's work moved into the Subjects card, a repaired `main`), #5519 (the old Subjects page goes, open). Handoff `session_880_handoff.md`.
 - 2026-12-26 (Sky 879, Sam's session, light checkpoint): #5476 to #5507 (College Collections, the one Commons view, steps 0 to 8, live at `#commons`), #5497 (the last of the 130 misfiled courses ruled), #5488 (the fold list follows the renumberings), #5508 (the Commons opens lighter, open). Skipped: `README.md`, `kb/README.md`, the Pipeline tab, a new KB note. Handoff `session_880_handoff.md`.

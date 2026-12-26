@@ -1,7 +1,7 @@
 ---
 title: "Sierra: false absences + the statewide flag — lane state"
 created: 2026-08-28
-updated: 2026-12-13
+updated: 2026-12-26
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -20,6 +20,11 @@ related:
 **What this lane is:** Why Sierra says "none" when there is plenty, why she disagreed with the Fact Sheet, and why she reported three colleges out of nine.
 
 ## Status
+
+**Who gives credit is one rule (S879, #5533 and #5534, Dec 26, 2026).** `kb/who_gives_credit.py` reads MAP's nightly record for
+the assistant and for College Collections alike. Before it, the assistant said *none yet* for 1,457 credentials that colleges
+give credit for. Only community colleges count, and Cañada College is spelled right. The live table takes both at the daily
+sync. **NEXT:** repair the college names in the builder of `credential_reference_data.js`, with COBIx (option 2 on #5534).
 
 **Sierra's ghost rows are gone (S642, 2026-11-12; Sam, Sheet 183 card 6, "delete").** 230 rows of `chatbox_credentials` the reference no longer emits, which Sierra read as live credentials, were deleted at 13:46Z; live 2,719, the reference's count. The record, the guards and the undo are in [cer-procedures](cer-procedures.md); the sync prints the ghost count each night.
 
