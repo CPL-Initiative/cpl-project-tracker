@@ -3840,7 +3840,7 @@
       colg.appendChild(el("col", { style: "width:" + px(state.widths.credential || "23%") }));
       colg.appendChild(el("col", state.widths.sure ? { style: "width:" + px(state.widths.sure) } : {}));
     }
-    if (tab === "local_codes") [["stands", "31%"], ["sure", "17%"], ["n", "14%"]].forEach(function (w) { colg.appendChild(el("col", { style: "width:" + px(state.widths[w[0]] || w[1]) })); });
+    if (tab === "local_codes") [["stands", "27%"], ["sure", "21%"], ["n", "14%"]].forEach(function (w) { colg.appendChild(el("col", { style: "width:" + px(state.widths[w[0]] || w[1]) })); });
     if (tab === "held_codes") ["held", "at"].forEach(function (k) { colg.appendChild(el("col", { style: "width:" + px(state.widths[k] || "18%") })); });
     if (showProposed) colg.appendChild(el("col", showStatus ? { style: "width:" + px(state.widths.proposed || (tab === "ppm" ? "24%" : SUBJECT_COL[tab] ? "30%" : "40%")) } : {}));
     if (showStatus) colg.appendChild(el("col", state.widths.status ? { style: "width:" + px(state.widths.status) } : {}));
