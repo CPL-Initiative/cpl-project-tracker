@@ -64,3 +64,11 @@ One view for the Commons, built in small steps from Sam's approved mock (2026-12
 - **A check that opens a queue must bring its own rows.** The accessibility check on the misfile round went red on `main` the day Sam ruled the last of the 130 courses, because the round had nothing left to draw. It now opens over a stand-in rulings file.
 - **A file kept for one small job travels with every visit.** After the removal, `#commons` still loaded 231 KB of `commons_front.js` only to place a way back that another file already places (#5508). When code leaves a file, ask who still loads the file.
 - **Shorten the lane when its work lands.** The step-by-step log helped while the round ran. Once it was live, one paragraph of what stands, with the log in the archive, took `lanes/commons.md` from 34 KB to under 18 KB.
+
+## Items 14 and 15 (S879, 2026-12-26)
+- **An old file keeps old numbers.** The colleges' course files carry the common course numbers of July 9, before the renumberings. Only 43,924 of 130,595 of their links had a row in the Courses list, so the page shows the C-ID and the common course number and leaves the rest out.
+- **Decode an address once.** The list read its own encoded address back after a sign-in, so *A S L* became *A%20S%20L* and showed no row. The loader decodes each part once; nothing reads the printed form back.
+- **One answer for a code covers every college that prints it.** A statewide answer for *PS* put eight colleges' Political Science under Ethnic Studies at confidence 100. A code's own printed name is a second signal, and it now lowers the confidence and opens a round.
+- **A break that no test notices is a question, not a gap.** Thirteen of fourteen breaks in the course editor turned its test red. The fourteenth changed nothing, because the page dropped the spaces first and could match words only in the order typed.
+- **A data pin must leave out a file that code builds.** See [the note](kb-notes/methodology-a-data-pin-must-exclude-files-derived-from-code.md) (#5518).
+- **Wait for the page, never for a clock.** A half-second pause failed on a busy runner with nothing wrong (#5514).

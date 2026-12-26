@@ -62,11 +62,11 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-26T04:40:21Z",
+  "written_at": "2026-12-26T09:09:35Z",
   "project": "subjects",
   "next_step": {
-    "title": "The renumbering of the misfiled courses",
-    "text": "All 130 misfiled courses are ruled. The next renumbering moves them to their subjects, once it is approved."
+    "title": "Local codes whose own name points elsewhere",
+    "text": "97 local subject codes sit under a common subject that their own printed name argues against. A round for them opens next, with both choices shown."
   },
   "changes": [
     {
@@ -192,6 +192,10 @@
     {
       "at": "2026-12-26T04:31:24Z",
       "text": "The Commons and the lists are one view, College Collections, and the old front page is gone (PR 5507)."
+    },
+    {
+      "at": "2026-12-26T09:09:35Z",
+      "text": "The colleges' own subject codes, what the handbook says of each common subject, and the noncredit titles are lists in College Collections (PRs 5512, 5515 and 5516)."
     }
   ]
 }
