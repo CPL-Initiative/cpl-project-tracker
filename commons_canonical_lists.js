@@ -1436,7 +1436,8 @@
     });
     return box;
   }
-  /* The courses a college files under one code of its own, from that college's file, read when a code's details first ask for it. */
+  /* The courses a college files under one code of its own, from that college's file, read when a code's details first ask for it. The file's
+     M-IDs are the state list's of July 2026, before the re-mints, so none is shown (coci_lookup.js says the same of its list). */
   var CODE_COURSES = {}, FIRST_COURSES = 40;
   function codeCourses(r) {
     var C = CODE_COURSES[r.slug], box = el("div", { "data-code-courses": "" }), at = {}, all, L;
@@ -1451,9 +1452,8 @@
     all = (C.d.codes || {})[r.code] || []; L = C.all === r.code ? all : all.slice(0, FIRST_COURSES);
     if (!all.length) return say("No course list is on file for this code.");
     L.forEach(function (c) {
-      var id = c[at.ccn] || c[at.cid] || c[at.mid];
-      box.appendChild(el("p", { class: "ccol-dd" }, [el("span", { text: r.code + " " + c[at.number] + " " + esc(c[at.title]) + (id ? ", common course " : "") }),
-        id ? goes(el("a", { class: "ccol-ai-go", href: "#commons/lists/courses/" + encodeURIComponent(id), text: id })) : null].filter(Boolean)));
+      box.appendChild(el("p", { class: "ccol-dd", text: r.code + " " + c[at.number] + " " + esc(c[at.title]) + (/^[NE]$/.test(c[at.band]) ? ", noncredit" : "") +
+        (c[at.cid] ? ", C-ID " + c[at.cid] : "") + (c[at.ccn] ? ", common course number " + c[at.ccn] : "") }));
     });
     if (L.length < all.length) {
       var more = el("button", { type: "button", class: "ccol-ai-go", id: "ccol-code-all", text: "Show all " + fmt(all.length) + " courses" });
@@ -2512,8 +2512,7 @@
   /* #commons/lists/<tab>/<words> puts the words in Find, and opens the row they name when one does. An older ASE title
      is read as the title it became. The words last while the address does; a tab press or a typed Find drops them. */
   function openWords() {
-    var tab = state.tab, words = state.words, rows = bagFor(tab).rows, one = queueOf(tab, state.queueFilter);
-    if (one && one.code) rows.filter(function (r) { return one.is(r, one.v); }).slice(0, 1).forEach(function (r) { state.picked[tab] = rowKey(tab, r); });   /* an address that names one code opens it */
+    var tab = state.tab, words = state.words, rows = bagFor(tab).rows;
     if (!words) return Promise.resolve();
     function named(t) { return rows.filter(function (r) { return esc(r.title) === t; })[0]; }
     function open(row) { state.words = state.query = esc(row.title); state.picked[tab] = rowKey(tab, row); }
@@ -4888,11 +4887,11 @@
     return openWords().then(function () { paint(); prefetchCounts(); return true; });
   }
 
-  /* Signing in on a filtered address, or on one that names a row, opens what it asked for. */
+  /* Signing in on a filtered address, or on one that names a row, opens what it asked for: the job in hand and the filter stay, and the words
+     an address named go as words. Nothing is read back from the address, whose parts are encoded. */
   function bootAgain() {
-    /* The job in hand stays, and the words an address named go as words, never encoded twice. */
-    var at = bagFor(state.tab).ready ? state.tab + jobTail() : state.words ? state.tab + "/" + state.words : address().replace("commons/lists/", "");
-    boot(state.host, at, { noted: state.noted, again: true });
+    var words = !bagFor(state.tab).ready && state.words;
+    boot(state.host, state.tab + (words ? "/" + words : jobTail()), { noted: state.noted, again: true });
   }
   window.addEventListener("cpl-team-pass-unlocked", function () {
     if (state.host) bootAgain();

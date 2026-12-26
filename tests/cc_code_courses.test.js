@@ -2,10 +2,12 @@
 // docs/reference/commons_views_retirement_plan.md: only the old Subjects page listed them). On the committed files.
 //   (A) #commons/lists/local_codes/at/<college>/<CODE> shows that code alone, with its details open, and reports itself;
 //   (B) a code with a space, a slash, an ampersand, a period or a parenthesis opens the same way;
-//   (C) its details list the college's courses under it, each with its number and title, linked to its common course where it has one;
+//   (C) its details list the college's courses under it, each with its number, title, credit type and official number (C-ID or common course
+//       number). No M-ID and no link: the file's M-IDs are from July 2026, before the re-mints;
 //   (D) a code with more than 40 courses shows 40 and a button for the rest;
 //   (E) a code with no course on file says so, and so does a file that cannot be read, until Refresh reads it again;
-//   (F) a college's course file is read once, and only when a code's details are on the page.
+//   (F) a college's course file is read once, and only when a code's details are on the page;
+//   (G) a person who arrives signed out at a code's address and then signs in gets that code, a space in it or not.
 //   Run: node tests/cc_code_courses.test.js
 "use strict";
 const fs = require("fs"), path = require("path"), { JSDOM } = require("jsdom");
@@ -21,16 +23,18 @@ const pick = (rule) => {
   for (const x of T.colleges) {
     if (!fs.existsSync(DIR + x.slug + ".json")) continue;
     const F = fileOf(x.slug);
-    for (const r of x.rows) { const L = F.codes[r[CODE]] || []; if (rule(r[CODE], L)) return { slug: x.slug, college: x.college, code: r[CODE], list: L, at: F.at }; }
+    for (const r of x.rows) { const L = F.codes[r[CODE]] || []; if (rule(r[CODE], L, F.at)) return { slug: x.slug, college: x.college, code: r[CODE], list: L, at: F.at }; }
   }
   return null;
 };
 
-function mount() {
+function mount(out) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="commons-root"></div></body></html>', { url: "https://example.org/index.html#commons/lists/local_codes", runScripts: "dangerously" });
   const w = dom.window, store = new Map([["cpl_team_pass", "phrase"]]), s = { email: "reviewer@example.org", access_token: "t" }, seen = [], down = new Set();
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => { store.set(k, String(v)); }, removeItem: (k) => { store.set(k, null); } }, configurable: true });
-  w.CPL_SESSION = { get: () => s, isFresh: () => true, ensureFresh: () => Promise.resolve(s), authHeaders: (x) => Object.assign({ apikey: "k", Authorization: "Bearer k" }, x || {}) };
+  const at = { in: !out };
+  if (out) store.set("cpl_team_pass", null);
+  w.CPL_SESSION = { get: () => (at.in ? s : null), isFresh: () => at.in, ensureFresh: () => Promise.resolve(s), authHeaders: (x) => Object.assign({ apikey: "k", Authorization: "Bearer k" }, x || {}) };
   const answer = (ok, body) => Promise.resolve({ ok, status: ok ? 200 : 404, headers: { get: () => null }, text: () => Promise.resolve(body), json: () => Promise.resolve(JSON.parse(body)) });
   w.fetch = (url) => {
     const u = decodeURIComponent(String(url)), f = u.replace(/^https?:\/\/[^/]+/, "").replace(/^\//, "").split("?")[0];
@@ -43,7 +47,8 @@ function mount() {
   w.CPL_COMMONS_REFRESH = { mount: (btn, line, o) => { btn.addEventListener("click", () => o.overlays()); return Promise.resolve(); } };
   const $ = (q) => w.document.querySelector(q), $$ = (q) => Array.from(w.document.querySelectorAll(q));
   const go = async (to) => { w.location.hash = "#commons/lists/" + to; await w.CPL_CANONICAL_LISTS.boot($("#commons-root"), to); await settle(); };
-  return { w, $, go, down, reads: () => seen.filter((f) => f.indexOf(DIR) === 0), address: () => w.CPL_CANONICAL_LISTS.address(), box: () => $("[data-code-courses]"), lines: () => $$("[data-code-courses] p"),
+  const signIn = async () => { at.in = true; w.dispatchEvent(new w.Event("cpl-session-changed")); await settle(); };
+  return { w, $, go, down, signIn, reads: () => seen.filter((f) => f.indexOf(DIR) === 0), address: () => w.CPL_CANONICAL_LISTS.address(), box: () => $("[data-code-courses]"), lines: () => $$("[data-code-courses] p"),
     open: (x) => go("local_codes/at/" + x.slug + "/" + x.code), count: () => (/of ([\d,]+) loaded/.exec(txt($(".ccol-note"))) || [])[1] };
 }
 
@@ -58,9 +63,15 @@ function mount() {
   check("(A) ⭐ and reports itself", p.address() === "commons/lists/local_codes/at/" + math.slug + "/" + encodeURIComponent(math.code), p.address());
   check("(C) ⭐ its details list every course the college files under it, in the file's order",
     p.lines().length === math.list.length && p.lines().every((e, i) => txt(e).indexOf(math.code + " " + math.list[i][math.at.number] + " ") === 0), p.lines().length + " of " + math.list.length);
-  const linked = math.list.map((c) => c[math.at.ccn] || c[math.at.cid] || c[math.at.mid] || "");
-  const right = (e, i) => { const a = e.querySelector("a"); return linked[i] ? !!a && a.getAttribute("href") === "#commons/lists/courses/" + encodeURIComponent(linked[i]) && txt(a) === linked[i] : !a; };
-  check("(C) ⭐ a course with a common course links to it in the Courses list, and one without has no link", linked.some(Boolean) && p.lines().every(right), linked.slice(0, 3).join());
+  const said = (x) => x.list.map((c) => x.code + " " + c[x.at.number] + " " + c[x.at.title] + (/^[NE]$/.test(c[x.at.band]) ? ", noncredit" : "") + (c[x.at.cid] ? ", C-ID " + c[x.at.cid] : "") + (c[x.at.ccn] ? ", common course number " + c[x.at.ccn] : ""));
+  const reads = (x) => p.lines().length === x.list.length && p.lines().every((e, i) => txt(e) === said(x)[i].replace(/\s+/g, " ").trim());
+  const official = pick((c, L, at) => L.length <= 40 && L.some((r) => r[at.cid]) && L.some((r) => r[at.ccn])), nc = pick((c, L, at) => L.length > 1 && L.length <= 40 && L.some((r) => r[at.band] === "N") && L.some((r) => r[at.band] === "C"));
+  await p.open(official);
+  check("(C) ⭐ a line gives the course's C-ID and common course number where it has one: " + official.code + ", " + official.college, reads(official), txt(p.lines()[0]));
+  await p.open(nc);
+  check("(C) ⭐ and says which courses are noncredit: " + nc.code + ", " + nc.college, reads(nc) && /, noncredit/.test(txt(p.box())), txt(p.lines()[0]));
+  const old = nc.list.map((c) => c[nc.at.mid]).filter(Boolean);
+  check("(C) ⭐ no M-ID from before the re-mints is shown, and no link leads nowhere", old.length > 0 && !old.some((m) => txt(p.box()).indexOf(m) >= 0) && !p.box().querySelector("a"), old[0]);
   for (const [mark, name] of [[" ", "a space"], ["/", "a slash"], ["&", "an ampersand"], [".", "a period"], ["(", "a parenthesis"]]) {
     const x = pick((c, L) => c.indexOf(mark) >= 0 && L.length > 0 && L.length <= 40);
     await p.open(x);
@@ -86,6 +97,13 @@ function mount() {
   if (q.$("#ccol-refresh")) q.$("#ccol-refresh").click();
   await settle(); await settle();
   check("(E) ⭐ and Refresh reads it again", q.lines().length === math.list.length, q.lines().length + " | " + txt(q.box()).slice(0, 80));
+  for (const code of ["MATH", "A S L"]) {
+    const x = pick((c, L) => c === code && L.length > 0 && L.length <= 40) || math, o = mount(true);
+    await o.open(x);
+    const shut = !o.box();
+    await o.signIn();
+    check("(G) ⭐ signing in at " + x.code + ", " + x.college + ", opens that code", shut && o.count() === "1" && o.lines().length === x.list.length, shut + " " + o.count() + " row, " + o.lines().length + " courses");
+  }
   const bad = results.filter((r) => !r[1]);
   results.forEach((r) => console.log((r[1] ? "ok   " : "FAIL ") + r[0] + (r[1] || r[2] == null ? "" : "  [" + r[2] + "]")));
   console.log(results.length - bad.length + "/" + results.length + " checks passed");
