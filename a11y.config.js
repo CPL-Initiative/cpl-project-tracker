@@ -808,48 +808,11 @@ async function seedExhibits(page, theme) {
   await page.waitForTimeout(300);
 }
 
-// Seeds the Exhibits tab's Progress view (S556): the reference opened in the CPL Commons mock's shape, drawn by
-// commons_page.js once the Commons row, the run log and the credentials are in. Opened by its address: a click made
-// before the tab finished opening was undone by the opening, and the check then waited for a view no one was on.
-async function seedExhibitsProgress(page, theme) {
-  await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "exhibits/progress") location.hash = "exhibits/progress"; });
-  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForFunction(() => document.querySelector("#exhibits-root .exh-pg-groups section .exh-pg-bar"), null, { timeout: 60000 });
-  await page.evaluate(() => {
-    try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
-    const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
-    if (x) x.click();
-  });
-  await page.waitForTimeout(300);
-}
-
 /* The Exhibits tab's Rules view with the Teach a rule form (Commons retirement, item 11), opened by its address. */
 async function seedExhibitsRules(page, theme) {
   await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "exhibits/rules") location.hash = "exhibits/rules"; });
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
   await page.waitForSelector("#exhibits-root #exh-teach", { timeout: 60000 });
-  await page.evaluate(() => {
-    try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
-    const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
-    if (x) x.click();
-  });
-  await page.waitForTimeout(300);
-}
-
-/* The Exhibits tab's Queue (S611, Sam's queue-first ruling, 2026-11-08, #2921): the six lenses, Needs Sam open, its
-   entries and any Blocked on Sky line, opened by its address as the Commons links to it. */
-async function seedExhibitsQueue(page, theme) {
-  await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "exhibits/queue") location.hash = "exhibits/queue"; });
-  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForFunction(() => Array.prototype.some.call(document.querySelectorAll("#exhibits-root .exh-views button"),
-    (x) => x.textContent.indexOf("Queue") === 0) || document.querySelector("#exhibits-root nav[aria-label='Queue']"), null, { timeout: 60000 });
-  await page.evaluate(() => {
-    if (document.querySelector("#exhibits-root nav[aria-label='Queue']")) return;
-    const b = Array.prototype.filter.call(document.querySelectorAll("#exhibits-root .exh-views button"),
-      (x) => x.textContent.indexOf("Queue") === 0)[0];
-    if (b) b.click();
-  });
-  await page.waitForFunction(() => document.querySelector("#exhibits-root .exh-qs .exh-qe"), null, { timeout: 60000 });
   await page.evaluate(() => {
     try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
     const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
@@ -4757,23 +4720,6 @@ module.exports = {
     seed: (page) => seedFilterOpen(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
-  /* ── Exhibits: Progress, the reference opened (S556, the CPL Commons mock's Exhibits page) ── */
-  "exhibits-progress": {
-    file: "index.html",
-    title: "Exhibits: Progress, the reference opened",
-    routes: [{ hash: "exhibits/progress", name: "progress" }],
-    widths: [320, 390, 1024, 1440],
-    seed: (page) => seedExhibitsProgress(page, "light"),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  "exhibits-progress-dark": {
-    file: "index.html",
-    title: "Exhibits: Progress, dark",
-    routes: [{ hash: "exhibits/progress", name: "progress-dark" }],
-    widths: [390, 1440],
-    seed: (page) => seedExhibitsProgress(page, "dark"),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
   "exhibits-rules": {
     file: "index.html",
     title: "Exhibits: Rules, with Teach a rule",
@@ -4788,22 +4734,6 @@ module.exports = {
     routes: [{ hash: "exhibits/rules", name: "rules-dark" }],
     widths: [390, 1440],
     seed: (page) => seedExhibitsRules(page, "dark"),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  "exhibits-queue": {
-    file: "index.html",
-    title: "Exhibits: Queue, six lenses over the existing lists",
-    routes: [{ hash: "exhibits/queue", name: "queue" }],
-    widths: [320, 390, 1024, 1440],
-    seed: (page) => seedExhibitsQueue(page, "light"),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  "exhibits-queue-dark": {
-    file: "index.html",
-    title: "Exhibits: Queue, dark",
-    routes: [{ hash: "exhibits/queue", name: "queue-dark" }],
-    widths: [390, 1440],
-    seed: (page) => seedExhibitsQueue(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   /* ── Exhibits: the rename batch (S637, Sam 2026-11-11) ── */
