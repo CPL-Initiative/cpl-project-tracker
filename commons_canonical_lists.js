@@ -949,12 +949,16 @@
     });
     return function (code, name) {
       var at = by[code]; if (!at) return { row: {}, fields: [] };
-      var r = at.row, rules = (r.provisions || []).map(function (k) { return MQ_RULE[k] + " (" + file.provisions[k].section + ")"; });
+      var r = at.row, P = file.provisions || {}, rules = r.provisions || [];
+      /* What a rule says of this discipline: the license or the certificate it names, or only the section that holds it. */
+      function own(k) { var d = (P[k] && P[k].disciplines || {})[r.name] || ""; return (MQ_RULE[k] || P[k] && P[k].words || k) + (d && !/^53\d{3}/.test(d) ? ": " + d : ""); }
+      function section(k) { return /^CCR/.test(P[k] && P[k].section || "") ? P[k].section : ""; }
       return { row: r, fields: [
         ["Name in the handbook", at.names.filter(function (n) { return n !== name; }).join("; ")],
         ["What the handbook includes", r.areas || ""],
         ["Degree the handbook asks for", (r.types || []).map(function (t) { return file.types[t]; }).join(". Also: ")],
-        ["Title 5 rule", rules.join("; ")],
+        ["Title 5 rule", rules.map(own).join("; ")],
+        ["Title 5 section", r.cite || rules.map(section).filter(Boolean).join("; ")],
         ["State noncredit categories", (r.noncredit_categories || []).join(", ")],
         ["To look at", (r.gaps || []).join(" ")]
       ] };
