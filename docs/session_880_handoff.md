@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (19:17Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (19:18Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **19:18Z: after the SEVENTY-THIRD compact, re-grounded.** #5541 MERGED 19:17Z (`32fdf43a`); `supabase-migrate.yml` run 51995834065 applying; a baseline read just before: 443 write grants without a rule, 724 write grants, 0 tables without row rules, kept list not there yet. NEXT: read back, post on #5541; then #5419s line (branch `claude/apply-credential-volume-refresh` in `cc1/wt_ans`). Small fix for the NEXT checkpoint: the student-row ruling in `sam_rulings.md` says 11:03 to 11:13 AM PT, the clock says 10:59 to 11:13.
 - **19:17Z: PLAN POSTED on #3358** (the seventy-second compact line, his three rulings, and the nightly count by credential: table `map_credential_students_daily`, copy `cc1/c3358_72.md`).
 - **19:17Z: #5541: COBIx, 19:16Z: *No blockers on 33bdd200*.** Never push to it. The merge workflow takes it, then `supabase-migrate.yml` applies it from `main`; then ONE live read-back, posted on #5541 (0 write grants without a rule; about 443 rows in the kept list; row rules on for every table). Then #5419's line in `.apply` (its own small PR), then fix 2 (`cc1/fix2/`), then the nightly count by credential (task 58), one `.apply` line per merge.
 - **#5542** (checkpoint) waits on `test`. **Seal:** `c47c5371`; wide run and planted mistakes under way; accessibility targets to run: `commons-lists-crs`, `commons-lists-taught`, `commons-lists-taught-dark` (the band shows on each).
