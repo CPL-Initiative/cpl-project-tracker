@@ -12,7 +12,14 @@ You are Sky 880. Sky 879 is still working when this is written (22:35Z). It is a
 count. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`
 and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (01:12Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (01:27Z Dec 26, real clock; newer than the checkpoint's copy)
+
+**A LIVE FAULT, FOUND AND FIXED: [#5498](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5498)** (branch `claude/publish-old-address-table`, worktree `cc1/wt_fix`, low risk, merges on `test` green, subscribed): `commons_addresses.js` was withheld by `.github/pages_allowlist.txt` while `index.html` loaded it, so 14 of 20 old addresses missed their new home on the live site from 21:43Z Dec 25. **After it merges and Pages deploys:** `curl` the live file against `main`, open the 20 addresses (`cc1/noaddr2.js` lists them), and tell Sam it is fixed.
+
+**SAM, Dec 25: "I want to keep SkyView, just in case it comes up as a linked view."** Recorded: `r-skyview-stays-sam-2026-12-25`, a memory, and in 8b the retirement plan (section 4), the lane and `tests/cc_link_map.test.js`. Default, his to change: *Open in SkyView* moves to the Courses list of College Collections when the old one goes.
+
+**8b, more done:** the pixel comparison is clean (36 views, no box moved; the Outlines tab, which it had asked for by a wrong name, differs only by its new line); accessibility over 41 `commons*` targets passes but for the old Subjects list's narrow sort buttons, which fail on `main` too (being re-proved into `cc1/a11y_main_subjects.log`).
+
 - **#5494 (step 7, third part: the round for 414 local subject codes) merged 22:43Z, COBIx No blockers.** Its one option goes into step 8: `st.live` in the codes round is read once, so after a Save or an Undo the same code looked up again shows its old answer and refuses a second save until *Back to the list*; refresh `st.live` on both.
 - **#5495, the checkpoint, merged 22:33Z.** COBIx's one option (the save tool's names, below) is in this copy. Two memory rows filed: `r-ai-assist-opens-the-owning-bot-sam-2026-12-25`, `d-local-code-round-by-code-and-printed-name-s879`. The vault note is left for the close.
 - **Then step 8,** planned first: read brief items 1, 15, 17, 26, 28, 32 and the plan's step 8 row; list what the front page's Priority List sidebar does and check each against AI Assist; then make `#commons` serve the one view, with `#commons/bar/<tab>` in `commons_addresses.js`. Branch from `main` once #5494 merges (same files).
