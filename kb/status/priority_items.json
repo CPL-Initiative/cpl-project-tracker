@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-26T21:51:20Z",
- "head": "c473d541fdc56cc6e6f3c8e746a1bb893ceb4af5",
+ "generated_at": "2026-12-26T23:31:09Z",
+ "head": "bfb76a019148417b80bab312df4d2d35761502b5",
  "items": [
   {
    "id": "confirm",
@@ -4736,6 +4736,10 @@
     }
    ]
   }
+ },
+ "on_file": {
+  "course_slos": 79445,
+  "program_plos": 16530
  },
  "coverage": {
   "plos": {
