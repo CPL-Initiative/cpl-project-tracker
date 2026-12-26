@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (21:06Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (21:07Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **21:07Z: nightly check: Governance map, lane line (`org-phrase-scope-auth.md`) and the failure watch are in; `cc1/msg_dbc.txt` and `cc1/pr_dbc.md` are written. LEFT: `sweep.sh wt_pr2 origin/main sweep_dbc` once `sweep_crs2` ends, squash onto `main`, PR, Ready line.**
 - **21:06Z: THE NIGHTLY DATABASE CHECK IS BUILT AND TESTED** (`cc1/wt_pr2`, `claude/nightly-database-check`, WIP commits pushed): three migration parts (the reviewed list; `database_check_accept(why)`, the one way in; `database_check()`, eight counts), its undo, script, workflow (15:53 UTC), `.apply`, `tests/database_check_test.py` 30/30 (step on shard 3). In a throwaway Postgres (`cc1/pgtest/check78.sh`) a clean start reads all zero and each of nine planted faults moves only its own count. LEFT: `sweep.sh wt_pr2 origin/main sweep_dbc`, a docs line (`docs/reference/pipeline_reference.md` or the governance lane; no specifics), governance map if the lint asks, squash, PR `cobix-review` (body in general words), Ready line; after the merge read it back live (`select public.database_check();` all zero) and start the workflow once by hand.
 - `sweep_crs2` (Credit Recs part 1) at 10 or more, no failure so far.
 - **21:04Z: #5548 (headings): test green, its Ready line is posted; waits on COBIx.** #5549 (Cerritos slide) waits on `test`, then its own Ready line posts by itself.
