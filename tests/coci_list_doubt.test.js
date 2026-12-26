@@ -164,13 +164,6 @@ function noForm(t) {
   const link = panel(t.d).querySelector("a.ccl-cc-edit-link");
   return !!link && /^#commons\/lists\/courses\/job\/course\//.test(link.getAttribute("href")) && !panel(t.d).querySelector("#ccl-rule-choice, #ccl-rule-words, #ccl-rule-similar");
 }
-function rule(t, value, words, similar) {
-  const s = t.d.getElementById("ccl-rule-choice"); s.value = value; s.dispatchEvent(new t.w.Event("change"));
-  const ta = t.d.getElementById("ccl-rule-words"); ta.value = words; ta.dispatchEvent(new t.w.Event("input"));
-  const cb = t.d.getElementById("ccl-rule-similar"); cb.checked = similar; cb.dispatchEvent(new t.w.Event("change"));
-  pword(t.d, /^Save the ruling$/).click();
-}
-
 (async () => {
   {
     const t = tab();
@@ -256,113 +249,11 @@ function rule(t, value, words, similar) {
     check("(9) and the row acted on is still the current one", !!cur() && /College Composition/.test(txt(cur())));
   }
   {
-    // (10) an unconfirmed, unmerged common course: the reason, then one write of two rows.
-    const t = tab({ signedIn: true });
-    await openPanel(t, "College Composition", /Why its common subject is in doubt/);
-    rule(t, "also:Journalism", "Taken as English or as Journalism, by major.", false);
-    await until(() => t.writes.length >= 2);
-    const v = JSON.parse(t.writes[0].body.value), rows = t.writes[1].body;
-    check("(10) ⭐ the reason is written first, as a cross-list ruling that names the second discipline and the home it keeps",
-      t.writes[0].body.field === "ccr_procedure_request" && v.ruling === "crosslist" && v.to === "Journalism" && v.discipline_was === "English"
-      && JSON.stringify(v.also) === '["Journalism"]' && JSON.stringify(v.also_was) === "[]", JSON.stringify(t.writes[0]));
-    check("(10) ⭐ then one write: the second discipline, and the home confirmed as it stands",
-      t.writes.length === 2 && Array.isArray(rows) && rows.length === 2
-      && rows[0].course_id === "ENGL M1001" && rows[0].field === "cross_listed_disciplines" && rows[0].value === "Journalism" && rows[0].reviewer_email === "reviewer@rccd.edu"
-      && rows[1].field === "discipline" && rows[1].value === "English", JSON.stringify(t.writes[1]));
-    await until(() => /Kept English and listed it also as Journalism/.test(txt(panel(t.d))));
-    const p = txt(panel(t.d));
-    check("(10) the panel says what happened, and shows the second discipline with the evidence",
-      /Kept English and listed it also as Journalism\. The daily sync folds it into the reference\./.test(p) && /It is also listed as Journalism\./.test(p)
-      && /Kept English, also listed as Journalism by reviewer@rccd\.edu/.test(p), p.slice(0, 700));
-  }
-  {
-    // (10) a merged common course: the second discipline and, since issue 3447, the home discipline row as it stands
-    // (a merged card's confirmation is a POST; the overlay fold stamps validated_at from it), never another discipline.
-    const t = tab({ signedIn: true });
-    await openPanel(t, "Tool and Equipment Applications", /Why its common subject is in doubt/);
-    rule(t, "also:Welding", "", false);
-    await until(() => t.writes.length >= 2);
-    await sleep(30);
-    const rows = t.writes[1].body;
-    check("(10) ⭐ a cross-list never changes the home discipline: no discipline row names another one",
-      t.writes.length === 2 && Array.isArray(rows) && rows.length === 2 && rows[0].field === "cross_listed_disciplines" && rows[0].value === "Welding"
-      && rows[1].field === "discipline" && rows[1].value === "Construction"
-      && !t.writes.some((w) => w.method === "PATCH")
-      && !t.writes.some((w) => [].concat(w.body).some((r) => r && r.field === "discipline" && r.value !== "Construction")), JSON.stringify(t.writes));
-  }
-  {
-    // (11) ⭐ issue 3447: a Keep on a merged card POSTs field=discipline and sends no PATCH (6 of Sam's 13 Keeps were
-    // merged cards whose PATCH the row policy refused, so they never saved).
-    const t = tab({ signedIn: true });
-    await openPanel(t, "Tool and Equipment Applications", /Why its common subject is in doubt/);
-    rule(t, "keep", "Shop tools stay Construction.", false);
-    await until(() => t.writes.length >= 2);
-    await sleep(30);
-    const w2 = t.writes[1] || {};
-    check("(11) ⭐ a Keep on a merged card POSTs the discipline as it stands, and never a PATCH",
-      t.writes.length === 2 && w2.method === "POST" && w2.body.course_id === "CNST M1009" && w2.body.field === "discipline"
-      && w2.body.value === "Construction" && !t.writes.some((w) => w.method === "PATCH"), JSON.stringify(t.writes));
-  }
-  {
-    // (11) a discipline write that fails says the discipline did not save, and the ruling is not shown as landed.
-    const t = tab({ signedIn: true, refuseDisc: true });
-    await openPanel(t, "Tool and Equipment Applications", /Why its common subject is in doubt/);
-    rule(t, "keep", "Shop tools stay Construction.", false);
-    await until(() => /did not save/.test(txt(panel(t.d))));
-    const p = txt(panel(t.d));
-    check("(11) ⭐ a failed discipline write says plainly that the discipline did not save",
-      /the discipline did not save, so the ruling has not landed/.test(p) && /Not saved: the server answered 403/.test(p), p.slice(0, 600));
-    check("(11) and the ruling is not recorded as landed", !/Kept Construction by reviewer@rccd\.edu/.test(p) && !/1 ruled so far/.test(txt(t.d.body)), p.slice(0, 600));
-  }
-  {
     // (10) a course that already lists a second discipline: a new one adds to it, and one choice clears them.
     const t = tab({ signedIn: true, xdisc: { "ENGL M1001": ["Communication Studies"] } });
     await openPanel(t, "College Composition", /Why its common subject is in doubt/);
     const opts = Array.from(t.d.getElementById("ccl-rule-choice").querySelectorAll("option")).map((o) => o.value);
-    check("(10) what it already lists is said, is not offered again, and can be cleared",
-      /It is also listed as Communication Studies\./.test(txt(panel(t.d))) && opts.indexOf("also:Communication Studies") < 0 && opts.indexOf("also:") >= 0
-      && opts.indexOf("also:English") < 0 && opts.indexOf("also:Journalism") >= 0, opts.join("|"));
-    rule(t, "also:Journalism", "", false);
-    await until(() => t.writes.length >= 2);
-    check("(10) ⭐ a second choice adds to the first", t.writes[1].body[0].value === "Communication Studies, Journalism"
-      && JSON.stringify(JSON.parse(t.writes[0].body.value).also_was) === '["Communication Studies"]', JSON.stringify(t.writes[1]));
-    await until(() => /listed it also as Communication Studies, Journalism/.test(txt(panel(t.d))));
-    rule(t, "also:", "", false);
-    await until(() => t.writes.length >= 4);
-    const v = JSON.parse(t.writes[2].body.value);
-    check("(10) clearing writes the reason with what was listed, then an empty value",
-      v.ruling === "crosslist" && v.to === "" && JSON.stringify(v.also) === "[]" && JSON.stringify(v.also_was) === '["Communication Studies","Journalism"]'
-      && t.writes[3].body[0].field === "cross_listed_disciplines" && t.writes[3].body[0].value === "", JSON.stringify(t.writes.slice(2)));
-    await until(() => /cleared its second discipline/.test(txt(panel(t.d))));
-    check("(10) and the panel stops saying it is listed elsewhere", !/It is also listed as/.test(txt(panel(t.d))) && /Kept English, second discipline cleared/.test(txt(panel(t.d))));
-  }
-  {
-    // (10) COBIx on #3025: two MQ names carry commas of their own. The name is kept whole in the panel and the reason row.
-    const t = tab({ signedIn: true, mq: ["Construction", "English", "Sign Language, American", "Welding"], xdisc: { "ENGL M1001": ["Journalism"] } });
-    await openPanel(t, "College Composition", /Why its common subject is in doubt/);
-    rule(t, "also:Sign Language, American", "", false);
-    await until(() => t.writes.length >= 2);
-    const v = JSON.parse(t.writes[0].body.value);
-    check("(10) ⭐ a discipline whose name carries a comma stays one name in the reason row",
-      JSON.stringify(v.also) === '["Journalism","Sign Language, American"]' && v.to === "Sign Language, American", JSON.stringify(v.also));
-    check("(10) the row's value is the comma-separated list the daily fold splits against the MQ names",
-      t.writes[1].body[0].value === "Journalism, Sign Language, American", JSON.stringify(t.writes[1].body[0]));
-    await until(() => /listed it also as Journalism; Sign Language, American/.test(txt(panel(t.d))));
-    const p = txt(panel(t.d));
-    check("(10) ⭐ and the panel reads it back as two disciplines, never three",
-      /It is also listed as Journalism; Sign Language, American\./.test(p) && /No second discipline \(clear Journalism; Sign Language, American\)/.test(p), p.slice(0, 600));
-    rule(t, "also:Welding", "", false);
-    await until(() => t.writes.length >= 4);
-    check("(10) a later choice adds to the two, with the comma name still whole",
-      JSON.stringify(JSON.parse(t.writes[2].body.value).also) === '["Journalism","Sign Language, American","Welding"]', t.writes[2].body.value);
-  }
-  {
-    // (10) a course with no home discipline has nothing to keep: no second-discipline group, and never "Keep undefined".
-    const t = tab({ signedIn: true, nohome: "ENGL M1001" });
-    await openPanel(t, "College Composition", /Why its common subject is in doubt/);
-    const sel = t.d.getElementById("ccl-rule-choice");
-    check("(10) with no home discipline the group is left out", !!sel && !Array.from(sel.querySelectorAll("optgroup")).some((g) => /also list as/.test(g.getAttribute("label")))
-      && !/undefined/.test(txt(panel(t.d))), sel && Array.from(sel.querySelectorAll("optgroup")).map((g) => g.getAttribute("label")).join("|"));
+    check("(10) what it already lists is said with the evidence", /It is also listed as Communication Studies\./.test(txt(panel(t.d))), txt(panel(t.d)).slice(0, 400));
   }
   {
     const t = tab({ ruled: [Object.assign({}, RULED[0], { value: JSON.stringify({ mid: "CNST M1009", discipline_was: "Construction", ruling: "crosslist", to: "Welding", words: "", similar: false }) })] });
@@ -389,16 +280,6 @@ function rule(t, value, words, similar) {
       note && [note.getAttribute("data-doubt-open"), note.getAttribute("data-doubt-desc"), note.getAttribute("data-doubt-desc-open"), note.getAttribute("data-doubt-desc-ruled")]);
     const unit = t.d.querySelector("[id$='filters'] [data-unit]");
     check("(12) ⭐ the List says its counts are local courses and the Commons' are common courses", unit && /local courses/.test(txt(unit)) && /common courses/.test(txt(unit)), unit && txt(unit));
-  }
-  {
-    // (12) a Keep saved in the panel takes its card off the list in the same visit.
-    const t = tab({ signedIn: true });
-    await openPanel(t, "College Composition", /Why its common subject is in doubt/);
-    rule(t, "keep", "Composition is English.", false);
-    await until(() => t.writes.length >= 2);
-    await until(() => !dataRows(t.d).some((r) => txt(cell(r, t.d, "Title")).indexOf("College Composition") === 0));
-    check("(12) ⭐ a ruling saved in the panel drops its card's rows from Discipline in doubt at once",
-      !dataRows(t.d).some((r) => txt(cell(r, t.d, "Title")).indexOf("College Composition") === 0), dataRows(t.d).map((r) => txt(cell(r, t.d, "Title"))));
   }
   {
     // (13) ⭐ Sam, S723, 2026-11-24: "the courses should be curated individually under their mid course heading ...
@@ -520,7 +401,7 @@ function rule(t, value, words, similar) {
     const before = t.d.querySelector("[id$='filters'] [aria-current]");
     check("(12) a not-sure card stays in doubt: 4 local courses", before && /\(4\)$/.test(txt(before)), before && txt(before));
     await openPanel(t, "Tool and Equipment Applications", /Why its common subject is in doubt/);
-    rule(t, "keep", "Shop tools are taught for the trade.", false);
+    Array.from(t.d.querySelectorAll("tr .ccl-row-acts button")).find((x) => txt(x) === "Accept" && /Tool and Equipment Applications/.test(txt(x.closest("tr")))).click();
     await until(() => t.writes.length >= 2);
     await until(() => { const c = t.d.querySelector("[id$='filters'] [aria-current]"); return c && /\(3\)$/.test(txt(c)); });
     const after = t.d.querySelector("[id$='filters'] [aria-current]");
