@@ -192,7 +192,7 @@ const esc = (p) => { p.d.activeElement.dispatchEvent(new p.w.KeyboardEvent("keyd
     check("(L) ⭐ every ray starts above and to the left of what it lights", Object.keys(LIGHT).every((k) => LIGHT[k].at[0] < 0 && LIGHT[k].at[1] < 0), Object.keys(LIGHT).map((k) => LIGHT[k].at));
     check("(L) a chosen card's light is milder than the band's", LIGHT.card.rays < LIGHT.band.rays && LIGHT.card.halo[2] < LIGHT.band.halo[2]);
     check("(L) ⭐ each light lies over its flat color and never takes its place", !/(\.ccol-head|aria-current=true\]\)|#ccol-ai-open)\{[^}]*background:(radial|conic|linear)-gradient/.test(sheet) && /\.ccol-head\{[^}]*background:var\(--seal-blue\)/.test(sheet) && /\.ccol-head\{background-image:radial-gradient/.test(sheet) && /aria-current=true\]\)\{background-color:var\(--cmn-card-sun\);background-image:/.test(sheet) && /#ccol-ai-open\{[^}]*background-color:var\(--cmn-sun\);background-image:/.test(sheet));
-    check("(T) the subtitle is Sam's sentence", p.$(".ccol-intro").textContent === "Curated statewide instructional data supporting CPL and credit mobility everywhere.", p.$(".ccol-intro").textContent);
+    check("(T) the subtitle is Sam's sentence, and only Vision Statement follows it", /^Curated statewide instructional data supporting CPL and credit mobility everywhere\.\s*Vision Statement$/.test(p.$(".ccol-intro").textContent.trim()), p.$(".ccol-intro").textContent);
   }
   p.w.close();
 

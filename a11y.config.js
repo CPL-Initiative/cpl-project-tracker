@@ -1039,6 +1039,17 @@ async function seedCommonsHome(page, theme) {
   await page.waitForTimeout(400);
 }
 
+// College Collections' own words (Sam, 2026-12-26): the Vision Statement open over the page, and a card's line shown by the keyboard as a hover shows it.
+async function seedCommonsWords(page, theme, vision) {
+  await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "commons") location.hash = "commons"; });
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await page.waitForSelector("#commons-root #ccol-vision-open", { state: "attached", timeout: 60000 });
+  await page.waitForTimeout(500);
+  if (vision) { await page.evaluate(() => document.querySelector("#ccol-vision-open").click()); await page.waitForSelector("#ccol-vision[open]", { timeout: 30000 }); }
+  else await page.evaluate(() => { const b = document.querySelector("#ccol-tab-courses"); b.focus(); b.closest("li").dispatchEvent(new MouseEvent("mouseover", { bubbles: true })); });
+  await page.waitForTimeout(900);
+}
+
 // The Collect bar open at its Outlines tab (Sam, 2026-12-02, 3:30 PM PT), reached by its address as a reload lands.
 async function seedCommonsBar(page, theme) {
   await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "commons/bar/outlines") location.hash = "commons/bar/outlines"; });
@@ -4241,6 +4252,38 @@ module.exports = {
     routes: [{ hash: "commons", name: "commons-home-dark" }],
     widths: [390, 1280],
     seed: (page) => seedCommonsHome(page, "dark"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-vision": {
+    file: "index.html",
+    title: "College Collections: the Vision Statement open",
+    routes: [{ hash: "commons", name: "commons-vision" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsWords(page, "light", true),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-vision-dark": {
+    file: "index.html",
+    title: "College Collections: the Vision Statement open, dark",
+    routes: [{ hash: "commons", name: "commons-vision-dark" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsWords(page, "dark", true),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-why": {
+    file: "index.html",
+    title: "College Collections: a card's line shown",
+    routes: [{ hash: "commons", name: "commons-why" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsWords(page, "light", false),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-why-dark": {
+    file: "index.html",
+    title: "College Collections: a card's line shown, dark",
+    routes: [{ hash: "commons", name: "commons-why-dark" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsWords(page, "dark", false),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-bar": {

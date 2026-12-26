@@ -414,8 +414,13 @@ function CONTRAST() {
 
   const results = [], unmeasurable = [], notPainted = [];
   const seen = new Set();
+  /* THE PAGE BEHIND A NATIVE MODAL DIALOG IS NOT WHAT IS ON SCREEN. showModal() makes it inert without an [inert] mark and lays the dialog
+     and its backdrop over it, so a word there was scored against the dialog's own pixels (College Collections' Vision Statement, 2026-12-26:
+     "College Collections" read 1.02:1). The dialog's words are measured here; the page's own are measured on the routes where they are live. */
+  const modals = document.querySelectorAll("dialog:modal"), modal = modals[modals.length - 1] || null;
 
   document.querySelectorAll("body *").forEach((el) => {
+    if (modal && !modal.contains(el)) return;
     // only elements painting their OWN text
     const own = Array.from(el.childNodes).some((n) => n.nodeType === 3 && n.textContent.trim());
     if (!own) return;
@@ -838,6 +843,8 @@ function MOTION(known) {
                  design, and every control in it read as "no ring". The same
                  controls are measured on the routes where they are live. */
               if (el.closest("[inert]")) return;
+              const over = document.querySelectorAll("dialog:modal"), top = over[over.length - 1];
+              if (top && !top.contains(el)) return;   /* showModal() makes the page inert without the mark */
               /* Nor can a control under visibility:hidden: the funding film's
                  closing link (2026-10-26) sits in a scene drawn only when the
                  film reaches it, and read as "no ring" while it waited. When its
