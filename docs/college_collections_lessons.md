@@ -75,3 +75,11 @@ One view for the Commons, built in small steps from Sam's approved mock (2026-12
 - **Count the list, not the number beside it.** The course file's own count of local courses dated from before merges were folded in, and it differed from the list for 7,339 of 16,474 common courses (*ANTH M1101* said 10, and its list holds 62). Two pages printed the count (#5525, #5526).
 - **Write an address from what the page shows.** Gather wrote its address before it drew, so a word it did not know stayed in the address (#5527).
 - **Before a page goes, ask who still saves with it, field by field.** On the old reference tab people saved nine kinds of answer and never once used seven others, so its replacement starts from the nine.
+
+## The deck, the drawings and the words (S879, 2026-12-26)
+- **One source of words.** The drawings (`commons_how.js`), the Vision Statement (`VISION`) and the deck (`commons_deck.js`) read the same strings, so a change to one changes all three.
+- **An example slide is built, never typed.** `kb/reference/deck_pathway_example.json` holds picks; `kb/_build_deck_example.py` reads every title, chip, wage and opening from the files COBI keeps, and stops on an unknown course.
+- **Paper is drawn in one go.** Data asked for on a press is missing on paper unless it was asked for when the deck opened.
+- **A slide's address is a word.** One slide added in the middle moved every later number; numbers still land and turn into the word.
+- **A label a college sees changes in the data dictionary too** (`kb/cdc_data_dictionary.json`), then in its two built files. A shorter label can repeat one the panel already has, so the test looks for repeats.
+- **A card's share comes only from its goal lines** in the built figures file. A new line and the card that reads it land in two pull requests, or the card goes blank in between.
