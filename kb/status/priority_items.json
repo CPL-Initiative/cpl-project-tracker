@@ -139,6 +139,7 @@
   "cards": [
    {
     "card": "colleges",
+    "goal": "Every college's current catalog and any addendums collected, read and unblocked, with a refresh procedure on a schedule, recommended connection improvements, and a known course outline source.",
     "stage": 1,
     "depends_on": [],
     "unblocks": [
@@ -148,6 +149,7 @@
    },
    {
     "card": "programs",
+    "goal": "Every offered program complete, or collected with a named gap and a confidence score, plus recommended connection improvements.",
     "stage": 4,
     "depends_on": [
      "courses"
@@ -159,6 +161,7 @@
    },
    {
     "card": "courses-data",
+    "goal": "Every course on a program active in COCI has its SLOs and objectives loaded, or a visible hunt row with its reason, owner and recheck date.",
     "stage": 1,
     "depends_on": [],
     "unblocks": [
@@ -168,6 +171,7 @@
    },
    {
     "card": "subjects",
+    "goal": "Every local code has its college title and a common code at 90 or better, and no course is held for want of a code.",
     "stage": 2,
     "depends_on": [
      "colleges"
@@ -179,6 +183,7 @@
    },
    {
     "card": "courses",
+    "goal": "Every M-ID has a consolidated or recommended description, SLOs, objectives, units or a unit range and CIP, and is assigned credit, noncredit-enhanced or noncredit; every card sits under an M-ID, scores ready, has a confidence score, and every in-doubt card is ruled.",
     "stage": 3,
     "depends_on": [
      "subjects",
@@ -191,6 +196,7 @@
    },
    {
     "card": "exhibit",
+    "goal": "Every local MAP title reviewed and filed under one credential name, and every credential has a common subject code and skills, and where possible training locations, issuing agency, and CIP and SOC sectors.",
     "stage": 6,
     "depends_on": [
      "cr"
@@ -200,6 +206,7 @@
    },
    {
     "card": "credentials",
+    "goal": "Every credential counted once, with a stable id, a credit status (potential, has a credit recommendation, or articulated) and skills, and where possible issuing agency, and CIP and SOC sectors.",
     "stage": 6,
     "depends_on": [
      "cr"
@@ -209,6 +216,7 @@
    },
    {
     "card": "cr",
+    "goal": "Every CR row has one curated wording: MAP matches ACE, a logged light fix makes it match, or the difference is recorded with its cause.",
     "stage": 5,
     "depends_on": [
      "programs"
@@ -221,6 +229,7 @@
    },
    {
     "card": "interconnect",
+    "goal": "Every dataset on the integrations list is live or ruled not needed, and nothing on it is blocked.",
     "stage": 5,
     "depends_on": [],
     "unblocks": [],
@@ -228,6 +237,7 @@
    },
    {
     "card": "plan",
+    "goal": "Every phase finished by its date: Phase 1 by January 1, 2027, and Phases 2 and 3 by May 28, 2027.",
     "stage": null,
     "depends_on": [],
     "unblocks": [],
@@ -236,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-25T22:56:04Z",
- "head": "602578291aa2f866a98b5166d916cbb10373f00f",
+ "generated_at": "2026-12-26T00:58:18Z",
+ "head": "fb69dff3880a21a3af6c4e1cddc9275195a42429",
  "items": [
   {
    "id": "confirm",
@@ -283,7 +293,7 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 1 of 12 (confirm) on CPL Commons (Curate).\nJob: Disciplines to confirm.\nMetric: 3,414 cards to confirm under 157 common subjects; 40 in batch 1 of the content remint, listed first; a confirm brings 3,236 to ready.\nOne confirm is for one common subject: you see its cards and their count first. A batch 1 confirm counts in full; an all cards confirm earns partial credit.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/seedless\nHow it was counted: kb/status/commons.json course facts to_confirm (kb/_disciplines_to_confirm.py): the counted cards carrying the automatic check's seed-untouched tag in kb/row_audit/latest.json, batch 1 from kb/status/remint_evidence.json.\nStart with: Common subject BUSI Business: 170 cards, 4 in batch 1; first card BUSI M1283.\nI can rule on: Per common subject: confirm it for its cards, or open a card and set another.\nHolds: A card a person already saved keeps that save. A card waiting on a statewide subject filing is left out until COBI files it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 1 of 11 (confirm) on CPL Commons (Curate).\nJob: Disciplines to confirm.\nMetric: 3,414 cards to confirm under 157 common subjects; 40 in batch 1 of the content remint, listed first; a confirm brings 3,236 to ready.\nOne confirm is for one common subject: you see its cards and their count first. A batch 1 confirm counts in full; an all cards confirm earns partial credit.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/seedless\nHow it was counted: kb/status/commons.json course facts to_confirm (kb/_disciplines_to_confirm.py): the counted cards carrying the automatic check's seed-untouched tag in kb/row_audit/latest.json, batch 1 from kb/status/remint_evidence.json.\nStart with: Common subject BUSI Business: 170 cards, 4 in batch 1; first card BUSI M1283.\nI can rule on: Per common subject: confirm it for its cards, or open a card and set another.\nHolds: A card a person already saved keeps that save. A card waiting on a statewide subject filing is left out until COBI files it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
@@ -337,7 +347,7 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 2 of 12 (remint) on CPL Commons (Curate).\nJob: Next big move: the second mapped remint.\nMetric: 808 M-IDs ready against the trigger of 300; 347 ready M-IDs are not on the list pinned Dec 9, 2026, and 103 of the 564 pinned no longer pass.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/status/mapped_remint_readiness.json (kb/_mid_mapped_readiness.py): ready_ids against the pinned list kb/reference/mapped_mids.json.\nStart with: ACCT M1110, ACCT M1111, ACCT M1112.\nI can rule on: Pull the trigger: pin the ready M-IDs for a second mapped remint, run under the re-mint playbook.\nHolds: A pinned M-ID that no longer passes keeps its label until the next pin; nothing is deleted.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 2 of 11 (remint) on CPL Commons (Curate).\nJob: Next big move: the second mapped remint.\nMetric: 808 M-IDs ready against the trigger of 300; 347 ready M-IDs are not on the list pinned Dec 9, 2026, and 103 of the 564 pinned no longer pass.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/status/mapped_remint_readiness.json (kb/_mid_mapped_readiness.py): ready_ids against the pinned list kb/reference/mapped_mids.json.\nStart with: ACCT M1110, ACCT M1111, ACCT M1112.\nI can rule on: Pull the trigger: pin the ready M-IDs for a second mapped remint, run under the re-mint playbook.\nHolds: A pinned M-ID that no longer passes keeps its label until the next pin; nothing is deleted.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
@@ -390,8 +400,8 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 3 of 12 (skills) on CPL Commons (Collect).\nJob: Industry credentials with no issuer-published skills.\nMetric: 7,270 credentials.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/card/credentials\nHow it was counted: the Credentials card: kb/reference/industry_credential_skills.json via kb/status/commons.json (252 of 7,522 with skills).\nStart with: The whole set.\nI can rule on: Little to rule on; this is collection work for issuer skills.\nHolds: Last in your Nov 20 curation order.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
-   "sweep_prompt": "COBI Credentials bot, sweep: job 3 of 12 on CPL Commons (Collect), Industry credentials with no issuer-published skills.\nState hash: 8bd16918ee0461f580e9b1448f86c1398658d6d6d0c166cf97cf9d549b38a0ea. If kb/status/priority_items.json carries a different hash for job skills when you start, the job moved; read the new item first.\nMetric: 7,270 credentials.\nNext need: Collect: needs action; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/card/credentials\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"skills\", \"state_hash\": \"8bd16918ee0461f580e9b1448f86c1398658d6d6d0c166cf97cf9d549b38a0ea\", \"written\": <UTC time, Z>, \"bot\": \"Credentials\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
+   "prompt": "COBI, lightning round: job 3 of 11 (skills) on CPL Commons (Collect).\nJob: Industry credentials with no issuer-published skills.\nMetric: 7,270 credentials.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/card/credentials\nHow it was counted: the Credentials card: kb/reference/industry_credential_skills.json via kb/status/commons.json (252 of 7,522 with skills).\nStart with: The whole set.\nI can rule on: Little to rule on; this is collection work for issuer skills.\nHolds: Last in your Nov 20 curation order.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "sweep_prompt": "COBI Credentials bot, sweep: job 3 of 11 on CPL Commons (Collect), Industry credentials with no issuer-published skills.\nState hash: 8bd16918ee0461f580e9b1448f86c1398658d6d6d0c166cf97cf9d549b38a0ea. If kb/status/priority_items.json carries a different hash for job skills when you start, the job moved; read the new item first.\nMetric: 7,270 credentials.\nNext need: Collect: needs action; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/card/credentials\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"skills\", \"state_hash\": \"8bd16918ee0461f580e9b1448f86c1398658d6d6d0c166cf97cf9d549b38a0ea\", \"written\": <UTC time, Z>, \"bot\": \"Credentials\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
    "owner_bot": {
     "area": "Credentials",
     "id": "193e1ce6-e0b6-4a85-9564-0b6970ebd657"
@@ -519,8 +529,8 @@
     }
    ],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 4 of 12 (stuck) on CPL Commons (Collect).\nJob: Colleges with no course outlines loaded.\nMetric: 3 await your call; 21 more are loaded, queued on COBI, covered by a ruling or parked (Done and parked, below). In all, 24 colleges with no SLOs and no objectives on any course on a program active in COCI; 24 of them stuck, with no read that can run (15 the census found no course outline system; 2 its eLumen catalog is not the catalog its harvest capture names; 2 the census recorded unreached at www.curricunet.com; 1 its 2026-27 catalog moved to Acalog, where the read has no course page parser; 4 other reasons).\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/outlines\nHow it was counted: College Data Collection's nothing-loaded list (kb/status/commons_data.json's live outcomes) and its Course outlines stuck filter (commons_data.js outlineState: nothing loaded, and a kb/course_outcomes/queue.json verdict or no read scripts/next_slo_colleges.py can run).\nStart with: Imperial Valley College (COR source found, not loaded), Madera College (COR source known, no course SLOs on Active-program courses), Pasadena City College (Behind a sign-in, refused, or unreachable).\nI can rule on: Per college: hand over a link or file, or say COBI may read as your delegate (your eLumen ruling covers eLumen colleges).\nHolds: A college leaves once its outlines load.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
-   "sweep_prompt": "COBI Courses bot, sweep: job 4 of 12 on CPL Commons (Collect), Colleges with no course outlines loaded.\nState hash: 5ae213687f2e61e191cb852a47d82d2ffa06108f77549b6072cb33100c7d456e. If kb/status/priority_items.json carries a different hash for job stuck when you start, the job moved; read the new item first.\nMetric: 3 await your call; 21 more are loaded, queued on COBI, covered by a ruling or parked (Done and parked, below). In all, 24 colleges with no SLOs and no objectives on any course on a program active in COCI; 24 of them stuck, with no read that can run (15 the census found no course outline system; 2 its eLumen catalog is not the catalog its harvest capture names; 2 the census recorded unreached at www.curricunet.com; 1 its 2026-27 catalog moved to Acalog, where the read has no course page parser; 4 other reasons).\nNext need: Collect: needs action; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/outlines\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"stuck\", \"state_hash\": \"5ae213687f2e61e191cb852a47d82d2ffa06108f77549b6072cb33100c7d456e\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
+   "prompt": "COBI, lightning round: job 4 of 11 (stuck) on CPL Commons (Collect).\nJob: Colleges with no course outlines loaded.\nMetric: 3 await your call; 21 more are loaded, queued on COBI, covered by a ruling or parked (Done and parked, below). In all, 24 colleges with no SLOs and no objectives on any course on a program active in COCI; 24 of them stuck, with no read that can run (15 the census found no course outline system; 2 its eLumen catalog is not the catalog its harvest capture names; 2 the census recorded unreached at www.curricunet.com; 1 its 2026-27 catalog moved to Acalog, where the read has no course page parser; 4 other reasons).\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/outlines\nHow it was counted: College Data Collection's nothing-loaded list (kb/status/commons_data.json's live outcomes) and its Course outlines stuck filter (commons_data.js outlineState: nothing loaded, and a kb/course_outcomes/queue.json verdict or no read scripts/next_slo_colleges.py can run).\nStart with: Imperial Valley College (COR source found, not loaded), Madera College (COR source known, no course SLOs on Active-program courses), Pasadena City College (Behind a sign-in, refused, or unreachable).\nI can rule on: Per college: hand over a link or file, or say COBI may read as your delegate (your eLumen ruling covers eLumen colleges).\nHolds: A college leaves once its outlines load.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "sweep_prompt": "COBI Courses bot, sweep: job 4 of 11 on CPL Commons (Collect), Colleges with no course outlines loaded.\nState hash: 5ae213687f2e61e191cb852a47d82d2ffa06108f77549b6072cb33100c7d456e. If kb/status/priority_items.json carries a different hash for job stuck when you start, the job moved; read the new item first.\nMetric: 3 await your call; 21 more are loaded, queued on COBI, covered by a ruling or parked (Done and parked, below). In all, 24 colleges with no SLOs and no objectives on any course on a program active in COCI; 24 of them stuck, with no read that can run (15 the census found no course outline system; 2 its eLumen catalog is not the catalog its harvest capture names; 2 the census recorded unreached at www.curricunet.com; 1 its 2026-27 catalog moved to Acalog, where the read has no course page parser; 4 other reasons).\nNext need: Collect: needs action; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/outlines\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"stuck\", \"state_hash\": \"5ae213687f2e61e191cb852a47d82d2ffa06108f77549b6072cb33100c7d456e\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
@@ -577,8 +587,8 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 5 of 12 (terms) on CPL Commons (Collect).\nJob: Term reports: Spring 2026, Spring 2025, Fall 2024.\nMetric: 3 terms wanted.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/jobs/terms\nHow it was counted: the terms the set-aside for courses a college no longer offers compares, newest first, less one for each term report handed over.\nStart with: Spring 2026.\nI can rule on: Nothing; the job is a hand-over of each term's course file.\nHolds: None.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
-   "sweep_prompt": "COBI Courses bot, sweep: job 5 of 12 on CPL Commons (Collect), Term reports: Spring 2026, Spring 2025, Fall 2024.\nState hash: 634f10dfb6826f484f4cbde90e60037bf0e799dc8968a3526201f01a4fbb6040. If kb/status/priority_items.json carries a different hash for job terms when you start, the job moved; read the new item first.\nMetric: 3 terms wanted.\nNext need: Collect: needs action; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/jobs/terms\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"terms\", \"state_hash\": \"634f10dfb6826f484f4cbde90e60037bf0e799dc8968a3526201f01a4fbb6040\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
+   "prompt": "COBI, lightning round: job 5 of 11 (terms) on CPL Commons (Collect).\nJob: Term reports: Spring 2026, Spring 2025, Fall 2024.\nMetric: 3 terms wanted.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/jobs/terms\nHow it was counted: the terms the set-aside for courses a college no longer offers compares, newest first, less one for each term report handed over.\nStart with: Spring 2026.\nI can rule on: Nothing; the job is a hand-over of each term's course file.\nHolds: None.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "sweep_prompt": "COBI Courses bot, sweep: job 5 of 11 on CPL Commons (Collect), Term reports: Spring 2026, Spring 2025, Fall 2024.\nState hash: 634f10dfb6826f484f4cbde90e60037bf0e799dc8968a3526201f01a4fbb6040. If kb/status/priority_items.json carries a different hash for job terms when you start, the job moved; read the new item first.\nMetric: 3 terms wanted.\nNext need: Collect: needs action; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/jobs/terms\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"terms\", \"state_hash\": \"634f10dfb6826f484f4cbde90e60037bf0e799dc8968a3526201f01a4fbb6040\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
@@ -631,7 +641,7 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 6 of 12 (codes) on CPL Commons (Curate).\nJob: Local subject codes with no curated common subject.\nMetric: 414 local codes at 556 college listings; an answer gives 5,798 credit courses a common subject; COBI is 90 or more sure of 46, listed first.\nOne answer is for one local code and the name the catalog prints for it, at every college that prints it that way.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/subjects/job/codes\nHow it was counted: kb/status/local_subject_titles.json: the credit codes with no common subject, or one below 90 that no person gave; a code marked as no subject is left out.\nStart with: AT, Automotive Technology: Printed as Automotive Technology at 8 colleges, 218 credit courses.\nI can rule on: The common subject for each local subject code.\nHolds: A college that saved its own answer keeps it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 6 of 11 (codes) on CPL Commons (Curate).\nJob: Local subject codes with no curated common subject.\nMetric: 414 local codes at 556 college listings; an answer gives 5,798 credit courses a common subject; COBI is 90 or more sure of 46, listed first.\nOne answer is for one local code and the name the catalog prints for it, at every college that prints it that way.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/subjects/job/codes\nHow it was counted: kb/status/local_subject_titles.json: the credit codes with no common subject, or one below 90 that no person gave; a code marked as no subject is left out.\nStart with: AT, Automotive Technology: Printed as Automotive Technology at 8 colleges, 218 credit courses.\nI can rule on: The common subject for each local subject code.\nHolds: A college that saved its own answer keeps it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Subjects",
@@ -685,7 +695,7 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 7 of 12 (foldlook) on CPL Commons (Curate).\nJob: C-ID pattern folds a person flagged.\nMetric: 237 courses to fold or keep.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/reference/cid_pattern_folds.json flagged_for_review: strong or likely folds with a person flag; none is folded; kb/reference/foldlook_rulings.json, less each course a person ruled on since (read live).\nStart with: Santa Ana College ART 233 Advanced Drawing to ARTS 205 (level word differs (advanced vs intermediate)); Butte College ART 18 Painting II to ARTS 210 (sequence part (II) vs single-course descriptor; different level / lab / sequence step); San Bernardino Valley College SOC 110H Social Problems - Honors to SOCI 115 (Honors variant).\nI can rule on: Per course: fold it into the C-ID group, or keep it in its M-ID.\nHolds: A With Support course stays separate from the base C-ID group.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 7 of 11 (foldlook) on CPL Commons (Curate).\nJob: C-ID pattern folds a person flagged.\nMetric: 237 courses to fold or keep.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/reference/cid_pattern_folds.json flagged_for_review: strong or likely folds with a person flag; none is folded; kb/reference/foldlook_rulings.json, less each course a person ruled on since (read live).\nStart with: Santa Ana College ART 233 Advanced Drawing to ARTS 205 (level word differs (advanced vs intermediate)); Butte College ART 18 Painting II to ARTS 210 (sequence part (II) vs single-course descriptor; different level / lab / sequence step); San Bernardino Valley College SOC 110H Social Problems - Honors to SOCI 115 (Honors variant).\nI can rule on: Per course: fold it into the C-ID group, or keep it in its M-ID.\nHolds: A With Support course stays separate from the base C-ID group.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
@@ -739,7 +749,7 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 8 of 12 (foldretire) on CPL Commons (Curate).\nJob: M-IDs the C-ID pattern folds emptied.\nMetric: 85 M-IDs with no member left, to retire.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/reference/cid_pattern_folds.json emptied_mids (kb/_build_cid_pattern_folds.py over unified_courses_members.js as of 2026-12-25 06:22): 767 courses folded from 300 M-IDs; kb/reference/foldretire_rulings.json, less each M-ID a person ruled on since (read live).\nStart with: ADDS M1012 Family Dynamics of Addiction; ADDS M1014 Introduction to Addiction Studies; AGAS M1090 Feeds and Feeding.\nI can rule on: Per M-ID: retire it, or say why it stays. Each of its courses now sits in a C-ID group as pattern-folded, not C-ID approved.\nHolds: Nothing is deleted. A retirement goes through the re-mint playbook.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 8 of 11 (foldretire) on CPL Commons (Curate).\nJob: M-IDs the C-ID pattern folds emptied.\nMetric: 85 M-IDs with no member left, to retire.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/reference/cid_pattern_folds.json emptied_mids (kb/_build_cid_pattern_folds.py over unified_courses_members.js as of 2026-12-25 06:22): 767 courses folded from 300 M-IDs; kb/reference/foldretire_rulings.json, less each M-ID a person ruled on since (read live).\nStart with: ADDS M1012 Family Dynamics of Addiction; ADDS M1014 Introduction to Addiction Studies; AGAS M1090 Feeds and Feeding.\nI can rule on: Per M-ID: retire it, or say why it stays. Each of its courses now sits in a C-ID group as pattern-folded, not C-ID approved.\nHolds: Nothing is deleted. A retirement goes through the re-mint playbook.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
@@ -750,661 +760,6 @@
    "live_overlay": "the retire-or-keep rulings in kb/reference/foldretire_rulings.json, and any newer kb_curation field cid_pattern_fold_retire rows read live (Range-paged): a ruled M-ID leaves the count"
   },
   {
-   "id": "misfile",
-   "name": "Common courses that may be under the wrong common subject",
-   "pillar": "Curate",
-   "wave": false,
-   "card": "courses",
-   "metric": "11 courses to rule on: 11 to look at; acted on 119 more: PHSC M1003 Dec 22, 2026, ARCH M1009 Dec 22, 2026, EDUC M1054 Dec 22, 2026 and 116 more",
-   "n": 11,
-   "list": "sam",
-   "list_n": 9,
-   "rank": {
-    "unit": "M-ID",
-    "n": 11,
-    "weight": 5.55,
-    "courses": 61,
-    "ready": 1,
-    "score": 61,
-    "pin": false
-   },
-   "order": {
-    "card": "courses",
-    "stage": 3,
-    "gate_job": false,
-    "gate_met": false,
-    "hopper": false,
-    "tier": "mission",
-    "stage_name": "Courses, ending in the remint"
-   },
-   "to": "#coci-lookup/courses",
-   "owner": "CPL curator",
-   "recheck": "2026-12-28",
-   "pillars": {
-    "Collect": "done",
-    "Curate": "needs action",
-    "Connect": "waits on Curate"
-   },
-   "next_need": "Curate: needs action; Connect: waits on Curate",
-   "needs_sam": {
-    "ruling": true,
-    "awaiting": true,
-    "why": "A person's curation: Per course: move it to the subject named, split it, keep it where it is, or keep it and also list it under a second subject."
-   },
-   "parked": [],
-   "sam_acted": [
-    {
-     "id": "ITIS M1272",
-     "date": "2026-12-25",
-     "what": "ruled ITIS M1272 to Electronics"
-    },
-    {
-     "id": "MUSC M1360",
-     "date": "2026-12-25",
-     "what": "kept MUSC M1360 and also listed it as Music"
-    },
-    {
-     "id": "ANTH M1002",
-     "date": "2026-12-25",
-     "what": "kept ANTH M1002 and also listed it as African American Studies and Ethnic Studies"
-    },
-    {
-     "id": "BIOL M1234",
-     "date": "2026-12-25",
-     "what": "ruled BIOL M1234 to Health Care Ancillaries"
-    },
-    {
-     "id": "CNSM M1027",
-     "date": "2026-12-25",
-     "what": "kept CNSM M1027 and also listed it as Electromechanical Technology"
-    },
-    {
-     "id": "ELEC M9018",
-     "date": "2026-12-24",
-     "what": "ruled ELEC M9018 to Industrial Safety"
-    },
-    {
-     "id": "PUBS M1021",
-     "date": "2026-12-24",
-     "what": "ruled PUBS M1021 to Court Interpreting"
-    },
-    {
-     "id": "AUTB M1068",
-     "date": "2026-12-24",
-     "what": "kept AUTB M1068 and also listed it as Insurance"
-    },
-    {
-     "id": "CDEV M1196",
-     "date": "2026-12-24",
-     "what": "ruled CDEV M1196 to Psychology"
-    },
-    {
-     "id": "EMST M1078",
-     "date": "2026-12-24",
-     "what": "ruled EMST M1078 to Fire Technology"
-    },
-    {
-     "id": "INDT M1137",
-     "date": "2026-12-23",
-     "what": "ruled INDT M1137 to Computer Service Technology"
-    },
-    {
-     "id": "FCSH M1016",
-     "date": "2026-12-23",
-     "what": "ruled FCSH M1016 to Dietetic Technician"
-    },
-    {
-     "id": "COMP M1074",
-     "date": "2026-12-23",
-     "what": "ruled COMP M1074 to Media Production"
-    },
-    {
-     "id": "SOCI M9001",
-     "date": "2026-12-23",
-     "what": "ruled SOCI M9001 to Mathematics-Basic Skills: Noncredit"
-    },
-    {
-     "id": "THES M1009",
-     "date": "2026-12-23",
-     "what": "ruled THES M1009 to Broadcasting Technology"
-    },
-    {
-     "id": "INDT M1091",
-     "date": "2026-12-23",
-     "what": "ruled INDT M1091 to Women’s Studies"
-    },
-    {
-     "id": "ITIS M1552",
-     "date": "2026-12-23",
-     "what": "ruled ITIS M1552 to Uncrewed Aircraft System (UAS) Technology"
-    },
-    {
-     "id": "MGMT M1003",
-     "date": "2026-12-23",
-     "what": "ruled MGMT M1003 to Nutritional Science/Dietetics"
-    },
-    {
-     "id": "BIOL M9005",
-     "date": "2026-12-23",
-     "what": "ruled BIOL M9005 to Agricultural Production"
-    },
-    {
-     "id": "COUN M9016",
-     "date": "2026-12-23",
-     "what": "ruled COUN M9016 to Sign Language, American"
-    },
-    {
-     "id": "PHSC M1003",
-     "date": "2026-12-22",
-     "what": "ruled PHSC M1003 to Astronomy"
-    },
-    {
-     "id": "ARCH M1009",
-     "date": "2026-12-22",
-     "what": "ruled ARCH M1009 to Drafting/CADD"
-    },
-    {
-     "id": "EDUC M1054",
-     "date": "2026-12-22",
-     "what": "ruled EDUC M1054 to Recreation Administration"
-    },
-    {
-     "id": "INDT M1056",
-     "date": "2026-12-22",
-     "what": "ruled INDT M1056 to Engineering"
-    },
-    {
-     "id": "HVAC M9004",
-     "date": "2026-12-22",
-     "what": "ruled HVAC M9004 to Construction Technology"
-    },
-    {
-     "id": "AGRI M1095",
-     "date": "2026-12-22",
-     "what": "ruled AGRI M1095 to Forestry/Natural Resources"
-    },
-    {
-     "id": "ITIS M1605",
-     "date": "2026-12-22",
-     "what": "ruled ITIS M1605 to Electronics"
-    },
-    {
-     "id": "EDUC M1059",
-     "date": "2026-12-22",
-     "what": "ruled EDUC M1059 to Recreation Administration"
-    },
-    {
-     "id": "READ M1022",
-     "date": "2026-12-22",
-     "what": "kept READ M1022 in Reading"
-    },
-    {
-     "id": "BUSI M1266",
-     "date": "2026-12-22",
-     "what": "ruled BUSI M1266 to Learning Disabilities: Disabled Student Programs and Services"
-    },
-    {
-     "id": "PUBS M9007",
-     "date": "2026-12-22",
-     "what": "ruled PUBS M9007 to Foreign Languages"
-    },
-    {
-     "id": "ARTS M1385",
-     "date": "2026-12-22",
-     "what": "ruled ARTS M1385 to Film and Media Studies"
-    },
-    {
-     "id": "ARTS M1420",
-     "date": "2026-12-22",
-     "what": "ruled ARTS M1420 to Cabinet Making"
-    },
-    {
-     "id": "ARTS M1487",
-     "date": "2026-12-22",
-     "what": "ruled ARTS M1487 to Film and Media Studies"
-    },
-    {
-     "id": "BIOL M1251",
-     "date": "2026-12-22",
-     "what": "ruled BIOL M1251 to Agriculture"
-    },
-    {
-     "id": "CNST M1106",
-     "date": "2026-12-22",
-     "what": "ruled CNST M1106 to Industrial Safety"
-    },
-    {
-     "id": "COMM M9006",
-     "date": "2026-12-22",
-     "what": "ruled COMM M9006 to Computer Information Systems"
-    },
-    {
-     "id": "COMM M9007",
-     "date": "2026-12-22",
-     "what": "ruled COMM M9007 to Computer Information Systems"
-    },
-    {
-     "id": "COMM M9016",
-     "date": "2026-12-22",
-     "what": "ruled COMM M9016 to Computer Information Systems"
-    },
-    {
-     "id": "EDTC M1002",
-     "date": "2026-12-22",
-     "what": "ruled EDTC M1002 to Graphic Arts"
-    },
-    {
-     "id": "FCSH M9050",
-     "date": "2026-12-22",
-     "what": "ruled FCSH M9050 to Ornamental Horticulture"
-    },
-    {
-     "id": "HVAC M1121",
-     "date": "2026-12-22",
-     "what": "ruled HVAC M1121 to Plumbing"
-    },
-    {
-     "id": "ITIS M1608",
-     "date": "2026-12-22",
-     "what": "ruled ITIS M1608 to Telecommunication Technology"
-    },
-    {
-     "id": "ARTS M1434",
-     "date": "2026-12-22",
-     "what": "ruled ARTS M1434 to Cabinet Making"
-    },
-    {
-     "id": "ECON M1033",
-     "date": "2026-12-22",
-     "what": "ruled ECON M1033 to Mathematics"
-    },
-    {
-     "id": "ELEC M9059",
-     "date": "2026-12-22",
-     "what": "ruled ELEC M9059 to Construction Technology"
-    },
-    {
-     "id": "BUSI M9139",
-     "date": "2026-12-22",
-     "what": "ruled BUSI M9139 to Health Care Ancillaries"
-    },
-    {
-     "id": "COMM M9005",
-     "date": "2026-12-22",
-     "what": "ruled COMM M9005 to Computer Information Systems"
-    },
-    {
-     "id": "AUTO M9068",
-     "date": "2026-12-22",
-     "what": "ruled AUTO M9068 to Motorcycle Repair"
-    },
-    {
-     "id": "BUSI M9007",
-     "date": "2026-12-22",
-     "what": "ruled BUSI M9007 to Health Care Ancillaries"
-    },
-    {
-     "id": "COMM M1105",
-     "date": "2026-12-22",
-     "what": "ruled COMM M1105 to Speech Language Pathology: Disabled Student Programs and Services"
-    },
-    {
-     "id": "ENGL M1095",
-     "date": "2026-12-22",
-     "what": "ruled ENGL M1095 to Drafting/CADD"
-    },
-    {
-     "id": "BUSI M1475",
-     "date": "2026-12-22",
-     "what": "ruled BUSI M1475 to Office Technologies"
-    },
-    {
-     "id": "COMM M9002",
-     "date": "2026-12-22",
-     "what": "ruled COMM M9002 to Computer Information Systems"
-    },
-    {
-     "id": "ELEC M9060",
-     "date": "2026-12-22",
-     "what": "ruled ELEC M9060 to Construction Technology"
-    },
-    {
-     "id": "FCSH M9022",
-     "date": "2026-12-22",
-     "what": "ruled FCSH M9022 to Art"
-    },
-    {
-     "id": "MULT M9026",
-     "date": "2026-12-22",
-     "what": "ruled MULT M9026 to Computer Information Systems"
-    },
-    {
-     "id": "SOCI M1064",
-     "date": "2026-12-22",
-     "what": "kept SOCI M1064 in Sociology"
-    },
-    {
-     "id": "ANTH M1015",
-     "date": "2026-12-22",
-     "what": "kept ANTH M1015 and also listed it as Native American/American Indian Studies and Ethnic Studies"
-    },
-    {
-     "id": "EDUC M9043",
-     "date": "2026-12-22",
-     "what": "ruled EDUC M9043 to Public Safety"
-    },
-    {
-     "id": "EDUC M9049",
-     "date": "2026-12-22",
-     "what": "ruled EDUC M9049 to Public Safety"
-    },
-    {
-     "id": "HVAC M1082",
-     "date": "2026-12-22",
-     "what": "ruled HVAC M1082 to Steamfitting"
-    },
-    {
-     "id": "CNSM M1020",
-     "date": "2026-12-22",
-     "what": "ruled CNSM M1020 to Industrial Maintenance"
-    },
-    {
-     "id": "COMM M1106",
-     "date": "2026-12-22",
-     "what": "ruled COMM M1106 to Speech Language Pathology: Disabled Student Programs and Services"
-    },
-    {
-     "id": "ENGR M1065",
-     "date": "2026-12-22",
-     "what": "ruled ENGR M1065 to Robotics"
-    },
-    {
-     "id": "CARP M1008",
-     "date": "2026-12-22",
-     "what": "ruled CARP M1008 to Health"
-    },
-    {
-     "id": "COUN M9008",
-     "date": "2026-12-22",
-     "what": "ruled COUN M9008 to Gerontology"
-    },
-    {
-     "id": "COUN M9017",
-     "date": "2026-12-22",
-     "what": "ruled COUN M9017 to Counseling: Mental Health"
-    },
-    {
-     "id": "COUN M9018",
-     "date": "2026-12-22",
-     "what": "ruled COUN M9018 to Counseling: Mental Health"
-    },
-    {
-     "id": "BUSI M9137",
-     "date": "2026-12-22",
-     "what": "ruled BUSI M9137 to Furniture Making"
-    },
-    {
-     "id": "COMM M9022",
-     "date": "2026-12-22",
-     "what": "ruled COMM M9022 to Multimedia"
-    },
-    {
-     "id": "ITIS M1136",
-     "date": "2026-12-22",
-     "what": "ruled ITIS M1136 to Media Production"
-    },
-    {
-     "id": "BIOL M1007",
-     "date": "2026-12-22",
-     "what": "ruled BIOL M1007 to Agriculture"
-    },
-    {
-     "id": "MUSI M1081",
-     "date": "2026-12-22",
-     "what": "ruled MUSI M1081 to Drama/Theater Arts"
-    },
-    {
-     "id": "ITIS M1595",
-     "date": "2026-12-22",
-     "what": "ruled ITIS M1595 to Robotics"
-    },
-    {
-     "id": "PUBS M9001",
-     "date": "2026-12-22",
-     "what": "ruled PUBS M9001 to Disabled Student Programs and Services: Noncredit"
-    },
-    {
-     "id": "PUBS M9002",
-     "date": "2026-12-22",
-     "what": "ruled PUBS M9002 to Disabled Student Programs and Services: Noncredit"
-    },
-    {
-     "id": "PUBS M9003",
-     "date": "2026-12-22",
-     "what": "ruled PUBS M9003 to Disabled Student Programs and Services: Noncredit"
-    },
-    {
-     "id": "PUBS M9005",
-     "date": "2026-12-22",
-     "what": "ruled PUBS M9005 to Disabled Student Programs and Services: Noncredit"
-    },
-    {
-     "id": "PSYC M1119",
-     "date": "2026-12-22",
-     "what": "split PSYC M1119 between Psychology and Emergency Medical Technologies and Kinesiology and Dental Technology and Licensed Vocational Nursing and Physical Therapy Assisting"
-    },
-    {
-     "id": "CDEV M9029",
-     "date": "2026-12-22",
-     "what": "split CDEV M9029 between Child Development/Early Childhood Education and Art and Culinary Arts/Food Technology"
-    },
-    {
-     "id": "RSPT M1064",
-     "date": "2026-12-22",
-     "what": "split RSPT M1064 between Respiratory Technologies and Occupational Therapy Assisting and Physical Therapy Assisting"
-    },
-    {
-     "id": "ETHS M1016",
-     "date": "2026-12-22",
-     "what": "split ETHS M1016 between Ethnic Studies and History"
-    },
-    {
-     "id": "SOCS M1072",
-     "date": "2026-12-22",
-     "what": "split SOCS M1072 between Political Science and Ethnic Studies and Interdisciplinary Studies and Earth Science"
-    },
-    {
-     "id": "CHEM M1089",
-     "date": "2026-12-22",
-     "what": "split CHEM M1089 between Chemistry and Physics/Astronomy"
-    },
-    {
-     "id": "ETHS M1012",
-     "date": "2026-12-22",
-     "what": "split ETHS M1012 between Ethnic Studies and History"
-    },
-    {
-     "id": "HTEC M1015",
-     "date": "2026-12-22",
-     "what": "split HTEC M1015 between Health Care Ancillaries and Nursing"
-    },
-    {
-     "id": "ASTR M1051",
-     "date": "2026-12-22",
-     "what": "split ASTR M1051 between Astronomy and Earth Science"
-    },
-    {
-     "id": "DIES M1029",
-     "date": "2026-12-22",
-     "what": "split DIES M1029 between Diesel Mechanics and Automotive Technology and Electricity"
-    },
-    {
-     "id": "ENGR M1089",
-     "date": "2026-12-22",
-     "what": "split ENGR M1089 between Engineering and Plumbing"
-    },
-    {
-     "id": "HTEC M1072",
-     "date": "2026-12-22",
-     "what": "split HTEC M1072 between Health Care Ancillaries and Respiratory Technologies"
-    },
-    {
-     "id": "HLTH M1219",
-     "date": "2026-12-22",
-     "what": "split HLTH M1219 between Radiological Technology and Diagnostic Medical Technology"
-    },
-    {
-     "id": "AUTO M1304",
-     "date": "2026-12-22",
-     "what": "split AUTO M1304 between Automotive Technology and Construction Technology"
-    },
-    {
-     "id": "BIOL M1268",
-     "date": "2026-12-22",
-     "what": "split BIOL M1268 between Dental Technology and Health Care Ancillaries"
-    },
-    {
-     "id": "HLTH M1113",
-     "date": "2026-12-22",
-     "what": "split HLTH M1113 between Physical Therapy Assisting and Occupational Therapy Assisting"
-    },
-    {
-     "id": "AVIA M1045",
-     "date": "2026-12-22",
-     "what": "split AVIA M1045 between Aviation"
-    },
-    {
-     "id": "CHEM M1093",
-     "date": "2026-12-22",
-     "what": "split CHEM M1093 between Chemistry and Culinary Arts/Food Technology"
-    },
-    {
-     "id": "DANC M1174",
-     "date": "2026-12-22",
-     "what": "split DANC M1174 between Dance and Stagecraft"
-    },
-    {
-     "id": "HEIT M1053",
-     "date": "2026-12-22",
-     "what": "split HEIT M1053 between Health Information Technology and Emergency Medical Technologies and Respiratory Technologies"
-    },
-    {
-     "id": "JOUR M1095",
-     "date": "2026-12-22",
-     "what": "split JOUR M1095 between Journalism and Multimedia"
-    },
-    {
-     "id": "IDST M9324",
-     "date": "2026-12-22",
-     "what": "split IDST M9324 between Developmental Disabilities: Disabled Students Programs and Services and Music"
-    },
-    {
-     "id": "AUTO M1206",
-     "date": "2026-12-22",
-     "what": "split AUTO M1206 between Industrial Safety and Dental Technology"
-    },
-    {
-     "id": "CNSM M1087",
-     "date": "2026-12-22",
-     "what": "split CNSM M1087 between Air Conditioning, Refrigeration, Heating and Industrial Maintenance"
-    },
-    {
-     "id": "INDT M1014",
-     "date": "2026-12-22",
-     "what": "split INDT M1014 between Industrial Technology and Heavy Duty Equipment Mechanics and Aeronautics and Diesel Mechanics and Agricultural Engineering and Automotive Technology"
-    },
-    {
-     "id": "AUTO M1260",
-     "date": "2026-12-22",
-     "what": "split AUTO M1260 between Auto Body Technology and Welding"
-    },
-    {
-     "id": "MANU M1048",
-     "date": "2026-12-22",
-     "what": "split MANU M1048 between Manufacturing Technology and Diesel Mechanics"
-    },
-    {
-     "id": "STMF M1004",
-     "date": "2026-12-22",
-     "what": "split STMF M1004 between Steamfitting and Welding and Automotive Technology"
-    },
-    {
-     "id": "PLMB M1034",
-     "date": "2026-12-22",
-     "what": "split PLMB M1034 between Plumbing and Welding"
-    },
-    {
-     "id": "WELD M1062",
-     "date": "2026-12-22",
-     "what": "split WELD M1062 between Electromechanical Technology and Robotics"
-    },
-    {
-     "id": "SLNA M1070",
-     "date": "2026-12-22",
-     "what": "ruled SLNA M1070 to Media Production"
-    },
-    {
-     "id": "COUN M1190",
-     "date": "2026-12-22",
-     "what": "kept COUN M1190 and also listed it as Addiction Paraprofessional Training"
-    },
-    {
-     "id": "ELEC M9031",
-     "date": "2026-12-22",
-     "what": "ruled ELEC M9031 to Interdisciplinary-Basic Skills: Noncredit"
-    },
-    {
-     "id": "AUTO M1291",
-     "date": "2026-12-22",
-     "what": "ruled AUTO M1291 to Motorcycle Repair"
-    },
-    {
-     "id": "AGRI M1022",
-     "date": "2026-12-22",
-     "what": "ruled AGRI M1022 to Recreation Administration"
-    },
-    {
-     "id": "CULN M1050",
-     "date": "2026-12-22",
-     "what": "ruled CULN M1050 to Agricultural Production"
-    },
-    {
-     "id": "CULN M1069",
-     "date": "2026-12-22",
-     "what": "ruled CULN M1069 to Nutritional Science/Dietetics"
-    },
-    {
-     "id": "BIOL M1221",
-     "date": "2026-12-22",
-     "what": "ruled BIOL M1221 to Agricultural Production"
-    },
-    {
-     "id": "COMM M9001",
-     "date": "2026-12-22",
-     "what": "ruled COMM M9001 to Photography"
-    },
-    {
-     "id": "EDUC M1063",
-     "date": "2026-12-22",
-     "what": "ruled EDUC M1063 to Kinesiology"
-    }
-   ],
-   "prompt": "COBI, lightning round: job 9 of 12 (misfile) on CPL Commons (Curate).\nActed on this Dec 25, 2026: ruled ITIS M1272 to Electronics; kept MUSC M1360 and also listed it as Music; kept ANTH M1002 and also listed it as African American Studies and Ethnic Studies; ruled BIOL M1234 to Health Care Ancillaries; kept CNSM M1027 and also listed it as Electromechanical Technology; Dec 24, 2026: ruled ELEC M9018 to Industrial Safety; ruled PUBS M1021 to Court Interpreting; kept AUTB M1068 and also listed it as Insurance; ruled CDEV M1196 to Psychology; ruled EMST M1078 to Fire Technology; Dec 23, 2026: ruled INDT M1137 to Computer Service Technology; ruled FCSH M1016 to Dietetic Technician; ruled COMP M1074 to Media Production; ruled SOCI M9001 to Mathematics-Basic Skills: Noncredit; ruled THES M1009 to Broadcasting Technology; ruled INDT M1091 to Women’s Studies; ruled ITIS M1552 to Uncrewed Aircraft System (UAS) Technology; ruled MGMT M1003 to Nutritional Science/Dietetics; ruled BIOL M9005 to Agricultural Production; ruled COUN M9016 to Sign Language, American; Dec 22, 2026: ruled PHSC M1003 to Astronomy; ruled ARCH M1009 to Drafting/CADD; ruled EDUC M1054 to Recreation Administration; ruled INDT M1056 to Engineering; ruled HVAC M9004 to Construction Technology; ruled AGRI M1095 to Forestry/Natural Resources; ruled ITIS M1605 to Electronics; ruled EDUC M1059 to Recreation Administration; kept READ M1022 in Reading; ruled BUSI M1266 to Learning Disabilities: Disabled Student Programs and Services; ruled PUBS M9007 to Foreign Languages; ruled ARTS M1385 to Film and Media Studies; ruled ARTS M1420 to Cabinet Making; ruled ARTS M1487 to Film and Media Studies; ruled BIOL M1251 to Agriculture; ruled CNST M1106 to Industrial Safety; ruled COMM M9006 to Computer Information Systems; ruled COMM M9007 to Computer Information Systems; ruled COMM M9016 to Computer Information Systems; ruled EDTC M1002 to Graphic Arts; ruled FCSH M9050 to Ornamental Horticulture; ruled HVAC M1121 to Plumbing; ruled ITIS M1608 to Telecommunication Technology; ruled ARTS M1434 to Cabinet Making; ruled ECON M1033 to Mathematics; ruled ELEC M9059 to Construction Technology; ruled BUSI M9139 to Health Care Ancillaries; ruled COMM M9005 to Computer Information Systems; ruled AUTO M9068 to Motorcycle Repair; ruled BUSI M9007 to Health Care Ancillaries; ruled COMM M1105 to Speech Language Pathology: Disabled Student Programs and Services; ruled ENGL M1095 to Drafting/CADD; ruled BUSI M1475 to Office Technologies; ruled COMM M9002 to Computer Information Systems; ruled ELEC M9060 to Construction Technology; ruled FCSH M9022 to Art; ruled MULT M9026 to Computer Information Systems; kept SOCI M1064 in Sociology; kept ANTH M1015 and also listed it as Native American/American Indian Studies and Ethnic Studies; ruled EDUC M9043 to Public Safety; ruled EDUC M9049 to Public Safety; ruled HVAC M1082 to Steamfitting; ruled CNSM M1020 to Industrial Maintenance; ruled COMM M1106 to Speech Language Pathology: Disabled Student Programs and Services; ruled ENGR M1065 to Robotics; ruled CARP M1008 to Health; ruled COUN M9008 to Gerontology; ruled COUN M9017 to Counseling: Mental Health; ruled COUN M9018 to Counseling: Mental Health; ruled BUSI M9137 to Furniture Making; ruled COMM M9022 to Multimedia; ruled ITIS M1136 to Media Production; ruled BIOL M1007 to Agriculture; ruled MUSI M1081 to Drama/Theater Arts; ruled ITIS M1595 to Robotics; ruled PUBS M9001 to Disabled Student Programs and Services: Noncredit; ruled PUBS M9002 to Disabled Student Programs and Services: Noncredit; ruled PUBS M9003 to Disabled Student Programs and Services: Noncredit; ruled PUBS M9005 to Disabled Student Programs and Services: Noncredit; split PSYC M1119 between Psychology and Emergency Medical Technologies and Kinesiology and Dental Technology and Licensed Vocational Nursing and Physical Therapy Assisting; split CDEV M9029 between Child Development/Early Childhood Education and Art and Culinary Arts/Food Technology; split RSPT M1064 between Respiratory Technologies and Occupational Therapy Assisting and Physical Therapy Assisting; split ETHS M1016 between Ethnic Studies and History; split SOCS M1072 between Political Science and Ethnic Studies and Interdisciplinary Studies and Earth Science; split CHEM M1089 between Chemistry and Physics/Astronomy; split ETHS M1012 between Ethnic Studies and History; split HTEC M1015 between Health Care Ancillaries and Nursing; split ASTR M1051 between Astronomy and Earth Science; split DIES M1029 between Diesel Mechanics and Automotive Technology and Electricity; split ENGR M1089 between Engineering and Plumbing; split HTEC M1072 between Health Care Ancillaries and Respiratory Technologies; split HLTH M1219 between Radiological Technology and Diagnostic Medical Technology; split AUTO M1304 between Automotive Technology and Construction Technology; split BIOL M1268 between Dental Technology and Health Care Ancillaries; split HLTH M1113 between Physical Therapy Assisting and Occupational Therapy Assisting; split AVIA M1045 between Aviation; split CHEM M1093 between Chemistry and Culinary Arts/Food Technology; split DANC M1174 between Dance and Stagecraft; split HEIT M1053 between Health Information Technology and Emergency Medical Technologies and Respiratory Technologies; split JOUR M1095 between Journalism and Multimedia; split IDST M9324 between Developmental Disabilities: Disabled Students Programs and Services and Music; split AUTO M1206 between Industrial Safety and Dental Technology; split CNSM M1087 between Air Conditioning, Refrigeration, Heating and Industrial Maintenance; split INDT M1014 between Industrial Technology and Heavy Duty Equipment Mechanics and Aeronautics and Diesel Mechanics and Agricultural Engineering and Automotive Technology; split AUTO M1260 between Auto Body Technology and Welding; split MANU M1048 between Manufacturing Technology and Diesel Mechanics; split STMF M1004 between Steamfitting and Welding and Automotive Technology; split PLMB M1034 between Plumbing and Welding; split WELD M1062 between Electromechanical Technology and Robotics; ruled SLNA M1070 to Media Production; kept COUN M1190 and also listed it as Addiction Paraprofessional Training; ruled ELEC M9031 to Interdisciplinary-Basic Skills: Noncredit; ruled AUTO M1291 to Motorcycle Repair; ruled AGRI M1022 to Recreation Administration; ruled CULN M1050 to Agricultural Production; ruled CULN M1069 to Nutritional Science/Dietetics; ruled BIOL M1221 to Agricultural Production; ruled COMM M9001 to Photography; ruled EDUC M1063 to Kinesiology.\nJob: Common courses that may be under the wrong common subject, what is still open.\nMetric: 11 courses to rule on: 11 to look at; acted on 119 more: PHSC M1003 Dec 22, 2026, ARCH M1009 Dec 22, 2026, EDUC M1054 Dec 22, 2026 and 116 more.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nNext need: Curate: needs action; Connect: waits on Curate.\nStart with: INTD M1034 Introduction to Textiles, under Interior Design: move to Fashion and Related Technologies (58); PUBS M1027 Spanish Translation of Specialty Areas, under Public Safety: move to Court Interpreting (58); PUBS M1037 Spanish Reading and Writing for Interpreters and Translators, under Public Safety: move to Court Interpreting (58).\nHolds: A ruling is saved for the next re-mint, which runs under the re-mint playbook. Nothing moves before it.\nTen courses per message, in the file's order. Lead each with your recommendation and its confidence, then the course titles and the local departments that teach them, never a TOP code. For a split, show the subjects side by side, so I can choose between one home subject that also lists the course under the other, and a true split. I answer with a subject, also list, split, keep or skip. Record each answer in kb/reference/misfile_rulings.json; it waits for the next re-mint and moves nothing itself.",
-   "sweep_prompt": null,
-   "owner_bot": {
-    "area": "Courses",
-    "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
-   },
-   "assist_bots": [
-    {
-     "area": "Subjects",
-     "id": "fc69e60c-acc4-43ab-a643-bdcb91bc21f2"
-    }
-   ],
-   "state_hash": "c528ba513124b46dadeba2bdafb653633d54fa6d5c7b0b6f0022dfbf5933ce95",
-   "live_overlay": "the rulings in kb/reference/misfile_rulings.json, and any newer Courses List ruling read live (kb_curation, field ccr_procedure_request, Range-paged): a ruled course leaves the count, and the job leaves the numbered list once every course is ruled"
-  },
-  {
    "id": "doubt",
    "name": "Common subject in doubt",
    "pillar": "Curate",
@@ -1413,7 +768,7 @@
    "metric": "1 card to rule on (as of the list built Dec 24, 2026)",
    "n": 1,
    "list": "sam",
-   "list_n": 10,
+   "list_n": 9,
    "rank": {
     "unit": "M-ID",
     "n": 1,
@@ -1584,7 +939,7 @@
      "what": "merged KINE M1732 into ROBO M1001"
     }
    ],
-   "prompt": "COBI, lightning round: job 10 of 12 (doubt) on CPL Commons (Curate).\nActed on this Dec 3, 2026: ruled KINE M1108 to Health; ruled KINE M1470 to Health; ruled KINE M1476 to Health; kept KINE M1801 in Kinesiology; ruled KINE M9001 to Health; ruled KINE M9026 to Health; Dec 2, 2026: ruled KINE M1656 to Health; kept KINE M1806 in Kinesiology; Nov 28, 2026: ruled KINE M1142 to Health; kept KINE M1553 in Kinesiology; ruled KINE M1568 to Physical Education Disabled Students; ruled KINE M1762 to Recreation Administration; Nov 25, 2026: kept KINE M9023 in Kinesiology; Nov 24, 2026: ruled KINE M1267 to Physical Education Disabled Students; kept KINE M1481 in Kinesiology; ruled KINE M1933 to Physical Education Disabled Students; Nov 10, 2026: kept KINE M1847 in Kinesiology; Nov 9, 2026: kept KINE M1150 in Kinesiology; kept KINE M1152 in Kinesiology; kept KINE M1524 in Kinesiology; ruled KINE M1663 to Nutritional Science/Dietetics; kept KINE M1765 in Kinesiology; ruled KINE M9020 to Health and Safety: Noncredit; Jul 12, 2026: ruled LSKL M1040 to Learning Assistance or Learning Skills; Jun 13, 2026: merged KINE M1283 into KINE M1655; Jun 12, 2026: merged KINE M1556 into KINE M1596; merged KINE M1732 into ROBO M1001.\nJob: Common subject in doubt, what is still open.\nMetric: 1 card to rule on (as of the list built Dec 24, 2026).\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/doubt\nNext need: Curate: needs action; Connect: waits on Curate.\nStart with: Card KINE M9029.\nHolds: A ruling never changes a college's local subject code.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 9 of 11 (doubt) on CPL Commons (Curate).\nActed on this Dec 3, 2026: ruled KINE M1108 to Health; ruled KINE M1470 to Health; ruled KINE M1476 to Health; kept KINE M1801 in Kinesiology; ruled KINE M9001 to Health; ruled KINE M9026 to Health; Dec 2, 2026: ruled KINE M1656 to Health; kept KINE M1806 in Kinesiology; Nov 28, 2026: ruled KINE M1142 to Health; kept KINE M1553 in Kinesiology; ruled KINE M1568 to Physical Education Disabled Students; ruled KINE M1762 to Recreation Administration; Nov 25, 2026: kept KINE M9023 in Kinesiology; Nov 24, 2026: ruled KINE M1267 to Physical Education Disabled Students; kept KINE M1481 in Kinesiology; ruled KINE M1933 to Physical Education Disabled Students; Nov 10, 2026: kept KINE M1847 in Kinesiology; Nov 9, 2026: kept KINE M1150 in Kinesiology; kept KINE M1152 in Kinesiology; kept KINE M1524 in Kinesiology; ruled KINE M1663 to Nutritional Science/Dietetics; kept KINE M1765 in Kinesiology; ruled KINE M9020 to Health and Safety: Noncredit; Jul 12, 2026: ruled LSKL M1040 to Learning Assistance or Learning Skills; Jun 13, 2026: merged KINE M1283 into KINE M1655; Jun 12, 2026: merged KINE M1556 into KINE M1596; merged KINE M1732 into ROBO M1001.\nJob: Common subject in doubt, what is still open.\nMetric: 1 card to rule on (as of the list built Dec 24, 2026).\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/doubt\nNext need: Curate: needs action; Connect: waits on Curate.\nStart with: Card KINE M9029.\nHolds: A ruling never changes a college's local subject code.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
@@ -1603,7 +958,7 @@
    "metric": "22 credentials: 22 await your ruling; a loaded subject clears a row",
    "n": 22,
    "list": "sam",
-   "list_n": 11,
+   "list_n": 10,
    "rank": {
     "unit": null,
     "n": 22,
@@ -3207,7 +2562,7 @@
      "what": "assigned WEXP to “Work Experience Education”"
     }
    ],
-   "prompt": "COBI, lightning round: job 11 of 12 (nosubj) on CPL Commons (Curate).\nActed on this Dec 7, 2026: picked a common subject for each of the 59 credentials with no common subject, done in #4299; assigned SHPB to “Marine Technology Apprenticeship Work Experience”; assigned CNST to “Construction Industry Certification”; assigned ITIS to “History of Games”; assigned MULT to “Introduction to Digital Media”; assigned ELEC to “Introduction to Energy Surveying”; assigned CNST to “Apprenticeship Aerial Work Platform Initial”; assigned CNST to “Apprenticeship Asphalt Paving Techniques”; assigned AUTO to “Apprenticeship Chassis”; assigned AUTO to “Apprenticeship Chassis Lab”; assigned GFCD to “Creative Process and Solutions”; assigned CNST to “Elevator Constructor Apprenticeship — Work Experience”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 100”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 101”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 110”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 111”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 120”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 121”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 130”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 131”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 140”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 141”; assigned PHOT to “DSLR and Lighting for Professional Production 1 Beginning”; assigned WEXP to “UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 100”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 101”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 110”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 111”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 120”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 121”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 130”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 131”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 140”; assigned GFCD to “Adobe Illustrator 2”; assigned CNST to “Iron Workers Apprenticeship — Work Experience”; assigned AUTO to “AAG Industry Recognized Training”; assigned ELEC to “IBEW/NECA Electrical Apprenticeship — Work Experience”; assigned PHOT to “Photography (PHOT 5 — local)”; assigned PHOT to “Photography (PHOT 6A — local)”; assigned ESLN to “English as a Second Language”; assigned FINA to “FINRA Securities Industry Essentials (SIE)”; assigned FINA to “FINRA Series 6: Investment Company and Variable Contracts Products Representative”; assigned ELEC to “IBEW/NECA Electrical Apprenticeship — ELECT 110”; assigned ELEC to “IBEW/NECA Electrical Apprenticeship — ELECT 120”; assigned ELEC to “IBEW/NECA Electrical Apprenticeship — ELECT 121”; assigned ELEC to “IBEW/NECA Electrical Apprenticeship — ELECT 130”; assigned ELEC to “IBEW/NECA Electrical Apprenticeship — ELECT 131”; assigned ELEC to “IBEW/NECA Electrical Apprenticeship — ELECT 140”; assigned ELEC to “IBEW/NECA Electrical Apprenticeship — ELECT 141”; assigned ELEC to “IBEW/NECA Electrical Apprenticeship — ELECT 150”; assigned ELEC to “IBEW/NECA Electrical Apprenticeship — ELECT 151”; assigned CNST to “LiUNA Laborers' Construction Apprenticeship”; assigned MACH to “Basic CNC Lathe”; assigned MACH to “Basic CNC Machining/Mill”; assigned INSR to “California Life Agent License”; assigned MACH to “CNC Machining Advanced”; assigned MACH to “CNC Operator/Programmer 1”; assigned MACH to “CNC Operator/Programmer 2”; assigned MACH to “CNC Programming”; assigned EMST to “Emergency Medical Technician (EMT) Certification”; Dec 5, 2026: assigned FLNG to “AP Latin Literature”; accepted the Exhibits guess DRAF for “Advanced CAD Modeling and Applications”; accepted the Exhibits guess AGRI for “Agricultural and Industrial Technical Skills”; accepted the Exhibits guess CRIM for “Applications in Crime Analysis”; accepted the Exhibits guess ARTS for “Applied Graphic Design 1”; accepted the Exhibits guess CNST for “Apprenticeship Blueprint Reading Orientation, Basic”; accepted the Exhibits guess INDT for “Apprenticeship Boatworks 101 Yacht Craftsmanship Lab”; accepted the Exhibits guess INDT for “Apprenticeship Boatworks 101 Yacht Electrical Systems”; accepted the Exhibits guess CNST for “Apprenticeship Concrete Techniques”; assigned ELEC to “Apprenticeship Electrical”; assigned ELEC to “Apprenticeship Electrical Lab”; accepted the Exhibits guess AUTO for “Apprenticeship Emissions”; accepted the Exhibits guess AUTO for “Apprenticeship Emissions Lab”; accepted the Exhibits guess AVIA for “Apprenticeship Engines Lab”; accepted the Exhibits guess CNST for “Apprenticeship First Aid, CPR and AED”; accepted the Exhibits guess CNST for “Apprenticeship Flagging Certification”; accepted the Exhibits guess CNST for “Apprenticeship Forklift Orientation Initial”; accepted the Exhibits guess CNST for “Apprenticeship Hazardous Waste Removal Initial”; accepted the Exhibits guess CNST for “Apprenticeship OSHA 10 Hour”; accepted the Exhibits guess CNST for “Apprenticeship OSHA 30 Hour”; accepted the Exhibits guess CNST for “Apprenticeship Rigging and Signaling”; accepted the Exhibits guess CNST for “Apprenticeship Safety Certification”; accepted the Exhibits guess CNST for “Apprenticeship Skid Steer Loader Orientation Initial”; assigned CNST to “Apprenticeship Work Experience”; accepted the Exhibits guess CNST for “Basic Frame Scaffold”; accepted the Exhibits guess CNST for “Basic Mechanical Blueprint Reading”; accepted the Exhibits guess CNST for “C-4 Boiler, Hot Water Heating and Steam Fitting Contractor”; accepted the Exhibits guess DRAF for “CAD/CAM Engineering Advanced”; accepted the Exhibits guess MACH for “CNC Operation”; accepted the Exhibits guess HORT for “CNPS Certified Field Botanist”; accepted the Exhibits guess PSYC for “Clinical Psychology Doctorate”; accepted the Exhibits guess CRIM for “Criminal Intelligence and Data Analysis”; accepted the Exhibits guess HIST for “DSST A History of the Vietnam War”; accepted the Exhibits guess BUSI for “DSST Business Mathematics”; accepted the Exhibits guess ITIS for “DSST Computing and Information Technology”; accepted the Exhibits guess PSYC for “DSST Health and Human Development”; accepted the Exhibits guess BUSI for “DSST Human Resource Management”; accepted the Exhibits guess ITIS for “DSST Management Information Systems”; accepted the Exhibits guess MATH for “DSST Math for Liberal Arts”; accepted the Exhibits guess BUSI for “DSST Money and Banking”; accepted the Exhibits guess BUSI for “DSST Organizational Behavior”; accepted the Exhibits guess BUSI for “DSST Personal Finance”; assigned PHSC to “DSST Principles of Physical Science 1”; assigned CNMH to “DSST Substance Abuse”; assigned ENGL to “DSST Technical Writing”; assigned PHOT to “Darkroom 1”; accepted the Exhibits guess DIES for “Diesel Electrical and Electronic Systems”; accepted the Exhibits guess ITIS for “Digital Systems and Computer Logic 1”; accepted the Exhibits guess ELEC for “Digital Techniques”; accepted the Exhibits guess CRIM for “Electronic Surveillance and Tracking”; accepted the Exhibits guess FLNG for “Elementary Armenian 1”; accepted the Exhibits guess HORT for “Elements of Plant Science”; accepted the Exhibits guess COUN for “Eligibility and Case Management”; accepted the Exhibits guess PUBS for “Emergency Management Experience (Lower Division)”; assigned PUBS to “Emergency Management Experience (Upper Division)”; accepted the Exhibits guess COUN for “Fieldwork Experience for the Helping Professions”; accepted the Exhibits guess EMST for “First Aid, Cardiopulmonary Resuscitation (CPR) and Basic Emergency Care”; accepted the Exhibits guess CNST for “Fluid Power”; accepted the Exhibits guess CRIM for “Forensic Photography”; accepted the Exhibits guess CRIM for “Forensic Science Advanced”; accepted the Exhibits guess ITIS for “Game Design”; accepted the Exhibits guess MULT for “Graphic Design for Multimedia”; accepted the Exhibits guess MULT for “Graphics in Motion Introduction to Animation”; accepted the Exhibits guess CRIM for “Homicide Investigation”; accepted the Exhibits guess PHOT for “Horticultural and Landscape Photography”; accepted the Exhibits guess POLS for “IB Global Politics HL”; assigned ENGL to “IB Language A: Language and Literature HL”; accepted the Exhibits guess HORT for “ISA Certified Arborist”; accepted the Exhibits guess ELEC for “Industrial Power Transmission”; accepted the Exhibits guess ELET for “Instrumentation and Process Control”; accepted the Exhibits guess ITIS for “Internetworking and TCP/IP”; accepted the Exhibits guess WEXP for “Internship and Work Experience”; accepted the Exhibits guess ITIS for “Internship in Computer Network Systems Engineering”; assigned CNMH to “Introduction to Addiction Studies: Addiction and the Community”; accepted the Exhibits guess MACH for “Introduction to CNC Programming”; accepted the Exhibits guess CNST for “Introduction to Construction”; accepted the Exhibits guess MULT for “Introduction to Digital Video Production”; assigned ELEC to “Introduction to Direct and Alternating Current Circuits”; assigned ELET to “Introduction to Electronics”; accepted the Exhibits guess ENGR for “Introduction to Engineering Design and Graphics”; accepted the Exhibits guess ENGT for “Introduction to Engineering and Architectural Design”; accepted the Exhibits guess CRIM for “Introduction to Forensic Science”; accepted the Exhibits guess GEOG for “Introduction to Geospatial Technology”; accepted the Exhibits guess PARA for “Introduction to Legal Research and Terminology”; assigned ENGR to “Introduction to Mechanical Principles”; accepted the Exhibits guess HTEC for “Introduction to Medical Assisting”; accepted the Exhibits guess ITIS for “Introduction to Microprocessors and Interfacing”; accepted the Exhibits guess MULT for “Introduction to Multimedia Computer Applications”; assigned LEGL to “Introduction to Paralegal Studies”; assigned BIOL to “Introduction to Plant Science (with Laboratory)”; accepted the Exhibits guess RADT for “Introduction to Radiologic Technology”; assigned SOCI to “Introduction to Social Work and Human Services”; assigned AGRI to “Introduction to Soil Science”; accepted the Exhibits guess FLNG for “Introduction to Spanish English Translation”; assigned CNST to “Ironworker Apprenticeship: Reinforcing, Period 4”; assigned CNST to “Ironworker Apprenticeship: Reinforcing, Period 5”; assigned CNST to “Ironworker Apprenticeship: Reinforcing, Period 6”; assigned CNST to “Ironworker Apprenticeship: Reinforcing, Period 7”; assigned CNST to “Ironworker Apprenticeship: Reinforcing, Period 8”; assigned CNST to “Ironworker Apprenticeship: Structural, Period 1”; assigned CNST to “Ironworker Apprenticeship: Structural, Period 2”; assigned CNST to “Ironworker Apprenticeship: Structural, Period 3”; assigned CNST to “Ironworker Apprenticeship: Structural, Period 4”; assigned CNST to “Ironworker Apprenticeship: Structural, Period 5”; assigned CNST to “Ironworker Apprenticeship: Structural, Period 6”; assigned CNST to “Ironworker Apprenticeship: Structural, Period 7”; assigned CNST to “Ironworker Apprenticeship: Structural, Period 8”; assigned CNST to “Ironworker Architectural 2”; assigned CNST to “Ironworker Architectural 3”; assigned CNST to “Ironworker Structural Precast Concrete”; assigned CNST to “Ironworker Structural Steel 1”; assigned CNST to “Ironworker Structural Steel 2”; accepted the Exhibits guess ENGL for “Journal of Arts and Literature”; accepted the Exhibits guess HORT for “Landscape Design: Perspective Sketching”; accepted the Exhibits guess HORT for “Landscape Design: Planting”; accepted the Exhibits guess HORT for “Landscaping with Edibles”; accepted the Exhibits guess NRSR for “Licensed Vocation Nurse (LVN) Certification”; assigned ENGR to “Maker Innovation”; assigned CNST to “Math for Construction Trades”; accepted the Exhibits guess ENGT for “Math for Engineering Technology”; accepted the Exhibits guess DRAF for “Mechanical Design 1”; assigned MANU to “Mechatronics 1”; assigned MANU to “Mechatronics 2”; accepted the Exhibits guess INDT for “Metal Building Erection 1 / Foreman Training”; assigned ARTS to “Museum and Gallery Techniques”; assigned CNST to “NCCER CORE Curriculum - Introduction to Basic Construction Skills”; accepted the Exhibits guess CNST for “NCCER Commercial Carpenter Journey Level”; assigned ELEC to “NCCER Commercial Electrician Level 4 and Journey Level”; accepted the Exhibits guess CNST for “NCCER Construction Foreman Management”; assigned CNST to “NCCER Construction Superintendent Management”; assigned CARP to “NCCER Industrial Carpenter Journey Level”; assigned ELEC to “NCCER Industrial Electrician Level 1”; assigned ELEC to “NCCER Industrial Electrician Level 2”; assigned ELEC to “NCCER Industrial Electrician Level 3”; assigned ELEC to “NCCER Industrial Electrician Level 4 and Journey Level”; assigned PUBS to “Occupational Safety and Health Administration (OSHA) Standards for General Industry”; accepted the Exhibits guess CRIM for “Offender Profiling in Criminal Investigations”; accepted the Exhibits guess ITIS for “Operational Amplifiers and Linear Integrated Circuits”; assigned AGRI to “Pest Control Adviser (PCA) License”; assigned PHMT to “Pharmacology and Pharmacy Calculations”; accepted the Exhibits guess JOUR for “Photojournalism”; accepted the Exhibits guess KINE for “Prevention and Care of Athletic Injuries Lab”; accepted the Exhibits guess ENGT for “Principles of Engineering”; assigned CRIM to “Principles of Investigation”; accepted the Exhibits guess CARP for “Print Reading and Shop Practice”; assigned EDUC to “Professional Internship Education”; assigned PUBS to “Public Health Career Experience Internship”; assigned PUBS to “Public Safety Leadership and Administration Experience”; assigned PUBS to “Public Safety: Emergency Medical Response”; accepted the Exhibits guess RADT for “Radiographic Positioning 1A”; accepted the Exhibits guess HVAC for “Refrigerant Usage Certification and R-410A Safety”; accepted the Exhibits guess AVIA for “Remote Sensing and Digital Image Processing”; accepted the Exhibits guess CNST for “Residential Construction 1”; accepted the Exhibits guess CNST for “Residential Construction 2”; assigned COUN to “Resume Review (Work Experience)”; assigned DRAF to “Revit 1-Architectural Drafting”; accepted the Exhibits guess MANU for “Robotics for Manufacturing”; accepted the Exhibits guess ITIS for “Scripting for Security Management”; assigned ELET to “Semiconductor Circuits”; accepted the Exhibits guess ELET for “Semiconductor Circuits 2”; accepted the Exhibits guess HORT for “Sketchup for Landscape Designers”; accepted the Exhibits guess HVAC for “Sprinkler Fitter Apprenticeship”; assigned ENVS to “Sustainable Materials Management and Zero Waste in Business”; assigned EDUC to “Teacher Training Practicum”; assigned PUBS to “Transportation Management”; assigned GFCD to “Typography”; assigned CRIM to “Understanding Street and Prison Gangs”; accepted the Exhibits guess HORT for “University of California Master Gardener Certification”; assigned COMP to “User Experience Design Tools and Applications”; accepted the Exhibits guess MULT for “Vector Graphics”; assigned ANTM to “Veterinary Physiology, Anatomy, and Terminology”; accepted the Exhibits guess MULT for “Web Graphics”; accepted the Exhibits guess MULT for “Web Graphics and Animation”; accepted the Exhibits guess ITIS for “Website Design”; assigned CNST to “Work Experience”; accepted the Exhibits guess CNST for “Building Plans Examiner”; accepted the Exhibits guess ENVS for “California Water”; accepted the Exhibits guess CNST for “Commercial Building Inspector”; accepted the Exhibits guess AGRI for “Equipment Service and Safety”; assigned EMST to “First Aid, CPR, and AED”; assigned ITIS to “Game Design Advanced”; accepted the Exhibits guess HMDT for “Heavy Machinery Electrical Systems”; assigned ENGR to “Introduction to Mechanical Technology”; assigned AGRI to “Irrigation System Installation and Maintenance”; assigned AGRI to “Irrigation Wells, Pumps, and Drive Systems”; accepted the Exhibits guess AGRI for “Irrigation and Drainage Advanced”; accepted the Exhibits guess HORT for “Landscape Installation and Maintenance 1”; accepted the Exhibits guess DRAF for “Mechanical Systems Design and Evaluation 1”; accepted the Exhibits guess DRAF for “Mechanical Systems Design and Evaluation 2”; assigned BSOT to “Microsoft Office Specialist”; assigned INDT to “Preparation for Mechanical Technology”; assigned INDT to “Principles of Power Mechanics and Small Engines”; accepted the Exhibits guess CNST for “Residential Plans Examiner”; accepted the Exhibits guess DIES for “Truck and Tractor Power Trains”; Dec 4, 2026: assigned DRAF to “3D Digital Modeling”; assigned KINE to “ACE Certified Personal Trainer”; assigned WELD to “AWS B2.2/B2.2M Brazing Performance Welder Qualification”; assigned NRSR to “Acute Medical/Surgical and Nursing of the Childbearing Family”; assigned ARTS to “Adobe Photoshop 1”; assigned NRSR to “Adult CPR and Standard First Aid”; assigned CNST to “Apprenticeship Confined Space Awareness”; assigned ARTH to “Art History”; assigned MANU to “Building Automation System (BAS) Certification: Manufacturer and Vendor”; assigned MACH to “CNC Program Writing”; assigned AGRI to “Careers”; assigned CARP to “Carpenters Apprenticeship: Acoustical Installer”; assigned CARP to “Carpenters Apprenticeship: Acoustical Installer Year 1”; assigned CARP to “Carpenters Apprenticeship: Acoustical Installer Year 2”; assigned CARP to “Carpenters Apprenticeship: Acoustical Installer Year 3”; assigned CARP to “Carpenters Apprenticeship: Acoustical Installer Year 4”; assigned CARP to “Carpenters Apprenticeship: Acoustical Journeyperson”; assigned CARP to “Carpenters Apprenticeship: Cabinetmaker Year 1”; assigned CARP to “Carpenters Apprenticeship: Cabinetmaker Year 2”; assigned CARP to “Carpenters Apprenticeship: Cabinetmaker Year 3”; assigned CARP to “Carpenters Apprenticeship: Cabinetmaker Year 4”; assigned CARP to “Carpenters Apprenticeship: Carpenter Journeyperson”; assigned CARP to “Carpenters Apprenticeship: Carpenter Year 1”; assigned CARP to “Carpenters Apprenticeship: Carpenter Year 2”; assigned CARP to “Carpenters Apprenticeship: Carpenter Year 3”; assigned CARP to “Carpenters Apprenticeship: Carpenter Year 4”; assigned CARP to “Carpenters Apprenticeship: Drywall and Lather Journeyperson”; assigned CARP to “Carpenters Apprenticeship: Drywall and Lather Year 1”; assigned CARP to “Carpenters Apprenticeship: Drywall and Lather Year 2”; assigned CARP to “Carpenters Apprenticeship: Drywall and Lather Year 3”; assigned CARP to “Carpenters Apprenticeship: Drywall and Lather Year 4”; assigned CARP to “Carpenters Apprenticeship: Hardwood Floor Layer Journeyperson”; assigned CARP to “Carpenters Apprenticeship: Hardwood Floor Layer Level 1”; assigned CARP to “Carpenters Apprenticeship: Hardwood Floor Layer Level 2”; assigned CARP to “Carpenters Apprenticeship: Hardwood Floor Layer Level 3”; assigned CARP to “Carpenters Apprenticeship: Insulation Installer Year 1”; assigned CARP to “Carpenters Apprenticeship: Insulation Installer Year 2”; assigned CARP to “Carpenters Apprenticeship: Insulation Installer Year Journeyperson”; assigned CARP to “Carpenters Apprenticeship: Millwright”; assigned CARP to “Carpenters Apprenticeship: Millwright Year 1”; assigned CARP to “Carpenters Apprenticeship: Millwright Year 2”; assigned CARP to “Carpenters Apprenticeship: Millwright Year 3”; assigned CARP to “Carpenters Apprenticeship: Millwright Year 4”; assigned CARP to “Carpenters Apprenticeship: Modular System Installer Year 1”; assigned CARP to “Carpenters Apprenticeship: Pile Driver Year 1”; assigned CARP to “Carpenters Apprenticeship: Pile Driver Year 2”; assigned CARP to “Carpenters Apprenticeship: Pile Driver Year 3”; assigned CARP to “Carpenters Apprenticeship: Pile Driver Year 4”; assigned CARP to “Carpenters Apprenticeship: Scaffold Erector Journeyperson”; assigned CARP to “Carpenters Apprenticeship: Scaffold Erector Year 1”; assigned CARP to “Carpenters Apprenticeship: Scaffold Erector Year 2”; assigned CARP to “Carpenters Apprenticeship: Scaffold Erector Year 3”; assigned CARP to “Carpenters Apprenticeship: Scaffold Erector Year 4”; assigned CARP to “Carpenters Apprenticeship: Shingler Journeyperson”; assigned CARP to “Carpentry General Carpenter Journeyman Certificate”; assigned CARP to “Carpentry: General Certificate of Achievement”; assigned CNST to “Ceiling and Soffit Finishing”; assigned BUSI to “Certified Associate in Project Management (CAPM)”; assigned DTTC to “Certified Dietary Manager (CDM)”; assigned ELEC to “Commercial Electrical Apprenticeship”; assigned GFCD to “Concept Art and Design for Entertainment Media”; assigned CNST to “Construction Fabrication and Welding”; assigned CNST to “Construction Trades”; assigned CNST to “Construction Trades Pre-Apprenticeship”; assigned DSPS to “Creating Accessible Materials”; assigned ENVS to “Culture and Zero Waste”; assigned HIST to “DSST A History of the Vietnam War / Civil War and Reconstruction”; assigned ARTH to “DSST Art of the Western World”; assigned EDUC to “DSST Foundations of Education”; assigned COUN to “DSST Fundamentals of Counseling”; assigned HLTH to “DSST Here's to Your Health”; assigned HIST to “DSST History of the Soviet Union”; assigned ENTR to “Economics of Business Ownership”; assigned EDUC to “Education and Careers in Education Intermediate”; assigned ELEC to “Electric Controls”; assigned ELEC to “Electric Motors and Controls”; assigned ELEC to “Electrical Applications”; assigned ELEC to “Electrical Control of Hydraulic Systems”; assigned ELEC to “Electrical Control of Pneumatic Systems”; assigned ELEC to “Electrical Fundamentals”; assigned ELEC to “Electrical Motors and Controls 1”; assigned ELEC to “Electrical Motors and Controls 2”; assigned ELEC to “Electrical Safety”; assigned ELEC to “Electrician Certificate of Proficiency: Baldwin Park Adult and Community Education”; assigned ELEC to “Electronic Circuits”; assigned CULN to “Environment Effects on Food Borne Pathogens”; assigned ENVS to “Environmental Science”; assigned AGEN to “Equipment Diagnosis and Repair”; assigned AGEN to “Equipment Operation, Configuration and Troubleshooting”; assigned HLTH to “Exercise and Nutrition for Healthy Living”; assigned MCOM to “FCC Commercial Radio Operator License”; assigned MCOM to “FCC General Radiotelephone Operator License (GROL)”; assigned AGEN to “Farm Construction and Materials”; assigned ACCT to “Federal Income Tax Accounting”; assigned IDST to “Field Studies and Seminar 1”; assigned FIRE to “Fire Hydraulics and Water Supply”; assigned FIRE to “Firestop and Fireproofing Procedures”; assigned COUN to “Foundation for First Year College Success”; assigned ARCH to “Foundations of Design 1”; assigned ARCH to “Foundations of Design 2”; assigned CARP to “Framing Ceilings and Soffits”; assigned CARP to “Framing Curves and Arches (Carpentry)”; assigned CARP to “Framing Suspended Ceilings (Carpentry)”; assigned CARP to “Freeform Lathing”; assigned ENGL to “Fundamentals of English for Business”; assigned RADT to “Fundamentals of Radiologic Technology”; assigned CRIM to “GIAC Certified Forensic Examiner (GCFE) or Certified Forensic Analyst (GCFA)”; assigned COMP to “Game Scripting”; assigned IDST to “Generic Credit by Exam: San Diego Miramar College”; assigned IDST to “Generic Credit by Exam: San Jose City College”; assigned HLTH to “Generic Military Service Credit: Madera College”; assigned GEOG to “Global Issues”; assigned MULT to “Graphic Design Technology”; assigned HLTH to “Health Science”; assigned HMDT to “High Performance Electric Water Heaters”; assigned AUTO to “I-CAR Estimating Certification”; assigned AUTO to “I-CAR Platinum Certification (Structural, Non-Structural, Refinish, Estimating)”; assigned AUTO to “I-CAR Refinish Certification”; assigned AUTO to “I-CAR Structural Certification”; assigned GEOG to “IB Geography HL”; assigned ELEC to “IBEW Electrician Apprenticeship: Journeyperson”; assigned ACCT to “Individual Income Taxes”; assigned INDT to “Industrial Technology”; assigned ELEC to “Intelligent Transportation Systems Electrician Apprentice 1”; assigned ENTR to “Introduction to Entrepreneurship”; assigned CULN to “Introduction to Food Microbiology”; assigned CULN to “Introduction to Food Safety”; assigned MGMT to “Introduction to Management”; assigned MCOM to “Introduction to Mass Communications”; assigned ENVS to “Introduction to Renewable Energy”; assigned ELEC to “Introduction to Workplace Safety”; assigned CNST to “Ironworker Apprenticeship: Journeyperson”; assigned CNST to “Ironworker Structural, Architectural and Ornamental 1”; assigned CNST to “Ironworker Welding 3”; assigned SOCI to “Social Work and Human Services Seminar”; assigned DRAF to “SolidWorks Modeling 2”; assigned DRAF to “SolidWorks Modeling 3”; assigned WEXP to “Work Experience Education”.\nJob: Credentials with no common subject code, what is still open.\nMetric: 22 credentials: 22 await your ruling; a loaded subject clears a row.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#exhibits/list/nosubj\nNext need: Curate: needs action; Connect: waits on Curate.\nStart with: “California Variable Life and Variable Annuity Authority”; “Cardiopulmonary Resuscitation for Healthcare Providers”; “Computers in Health Occupations”.\nHolds: Comes after subject codes and local titles in your Nov 20 curation order.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 10 of 11 (nosubj) on CPL Commons (Curate).\nActed on this Dec 7, 2026: picked a common subject for each of the 59 credentials with no common subject, done in #4299; assigned SHPB to “Marine Technology Apprenticeship Work Experience”; assigned CNST to “Construction Industry Certification”; assigned ITIS to “History of Games”; assigned MULT to “Introduction to Digital Media”; assigned ELEC to “Introduction to Energy Surveying”; assigned CNST to “Apprenticeship Aerial Work Platform Initial”; assigned CNST to “Apprenticeship Asphalt Paving Techniques”; assigned AUTO to “Apprenticeship Chassis”; assigned AUTO to “Apprenticeship Chassis Lab”; assigned GFCD to “Creative Process and Solutions”; assigned CNST to “Elevator Constructor Apprenticeship — Work Experience”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 100”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 101”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 110”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 111”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 120”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 121”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 130”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 131”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 140”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 141”; assigned PHOT to “DSLR and Lighting for Professional Production 1 Beginning”; assigned WEXP to “UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 100”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 101”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 110”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 111”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 120”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 121”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 130”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 131”; assigned SMTL to “UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 140”; assigned GFCD to “Adobe Illustrator 2”; assigned CNST to “Iron Workers Apprenticeship — Work Experience”; assigned AUTO to “AAG Industry Recognized Training”; assigned ELEC to “IBEW/NECA Electrical Apprenticeship — Work Experience”; assigned PHOT to “Photography (PHOT 5 — local)”; assigned PHOT to “Photography (PHOT 6A — local)”; assigned ESLN to “English as a Second Language”; assigned FINA to “FINRA Securities Industry Essentials (SIE)”; assigned FINA to “FINRA Series 6: Investment Company and Variable Contracts Products Representative”; assigned ELEC to “IBEW/NECA Electrical Apprenticeship — ELECT 110”; assigned ELEC to “IBEW/NECA Electrical Apprenticeship — ELECT 120”; assigned ELEC to “IBEW/NECA Electrical Apprenticeship — ELECT 121”; assigned ELEC to “IBEW/NECA Electrical Apprenticeship — ELECT 130”; assigned ELEC to “IBEW/NECA Electrical Apprenticeship — ELECT 131”; assigned ELEC to “IBEW/NECA Electrical Apprenticeship — ELECT 140”; assigned ELEC to “IBEW/NECA Electrical Apprenticeship — ELECT 141”; assigned ELEC to “IBEW/NECA Electrical Apprenticeship — ELECT 150”; assigned ELEC to “IBEW/NECA Electrical Apprenticeship — ELECT 151”; assigned CNST to “LiUNA Laborers' Construction Apprenticeship”; assigned MACH to “Basic CNC Lathe”; assigned MACH to “Basic CNC Machining/Mill”; assigned INSR to “California Life Agent License”; assigned MACH to “CNC Machining Advanced”; assigned MACH to “CNC Operator/Programmer 1”; assigned MACH to “CNC Operator/Programmer 2”; assigned MACH to “CNC Programming”; assigned EMST to “Emergency Medical Technician (EMT) Certification”; Dec 5, 2026: assigned FLNG to “AP Latin Literature”; accepted the Exhibits guess DRAF for “Advanced CAD Modeling and Applications”; accepted the Exhibits guess AGRI for “Agricultural and Industrial Technical Skills”; accepted the Exhibits guess CRIM for “Applications in Crime Analysis”; accepted the Exhibits guess ARTS for “Applied Graphic Design 1”; accepted the Exhibits guess CNST for “Apprenticeship Blueprint Reading Orientation, Basic”; accepted the Exhibits guess INDT for “Apprenticeship Boatworks 101 Yacht Craftsmanship Lab”; accepted the Exhibits guess INDT for “Apprenticeship Boatworks 101 Yacht Electrical Systems”; accepted the Exhibits guess CNST for “Apprenticeship Concrete Techniques”; assigned ELEC to “Apprenticeship Electrical”; assigned ELEC to “Apprenticeship Electrical Lab”; accepted the Exhibits guess AUTO for “Apprenticeship Emissions”; accepted the Exhibits guess AUTO for “Apprenticeship Emissions Lab”; accepted the Exhibits guess AVIA for “Apprenticeship Engines Lab”; accepted the Exhibits guess CNST for “Apprenticeship First Aid, CPR and AED”; accepted the Exhibits guess CNST for “Apprenticeship Flagging Certification”; accepted the Exhibits guess CNST for “Apprenticeship Forklift Orientation Initial”; accepted the Exhibits guess CNST for “Apprenticeship Hazardous Waste Removal Initial”; accepted the Exhibits guess CNST for “Apprenticeship OSHA 10 Hour”; accepted the Exhibits guess CNST for “Apprenticeship OSHA 30 Hour”; accepted the Exhibits guess CNST for “Apprenticeship Rigging and Signaling”; accepted the Exhibits guess CNST for “Apprenticeship Safety Certification”; accepted the Exhibits guess CNST for “Apprenticeship Skid Steer Loader Orientation Initial”; assigned CNST to “Apprenticeship Work Experience”; accepted the Exhibits guess CNST for “Basic Frame Scaffold”; accepted the Exhibits guess CNST for “Basic Mechanical Blueprint Reading”; accepted the Exhibits guess CNST for “C-4 Boiler, Hot Water Heating and Steam Fitting Contractor”; accepted the Exhibits guess DRAF for “CAD/CAM Engineering Advanced”; accepted the Exhibits guess MACH for “CNC Operation”; accepted the Exhibits guess HORT for “CNPS Certified Field Botanist”; accepted the Exhibits guess PSYC for “Clinical Psychology Doctorate”; accepted the Exhibits guess CRIM for “Criminal Intelligence and Data Analysis”; accepted the Exhibits guess HIST for “DSST A History of the Vietnam War”; accepted the Exhibits guess BUSI for “DSST Business Mathematics”; accepted the Exhibits guess ITIS for “DSST Computing and Information Technology”; accepted the Exhibits guess PSYC for “DSST Health and Human Development”; accepted the Exhibits guess BUSI for “DSST Human Resource Management”; accepted the Exhibits guess ITIS for “DSST Management Information Systems”; accepted the Exhibits guess MATH for “DSST Math for Liberal Arts”; accepted the Exhibits guess BUSI for “DSST Money and Banking”; accepted the Exhibits guess BUSI for “DSST Organizational Behavior”; accepted the Exhibits guess BUSI for “DSST Personal Finance”; assigned PHSC to “DSST Principles of Physical Science 1”; assigned CNMH to “DSST Substance Abuse”; assigned ENGL to “DSST Technical Writing”; assigned PHOT to “Darkroom 1”; accepted the Exhibits guess DIES for “Diesel Electrical and Electronic Systems”; accepted the Exhibits guess ITIS for “Digital Systems and Computer Logic 1”; accepted the Exhibits guess ELEC for “Digital Techniques”; accepted the Exhibits guess CRIM for “Electronic Surveillance and Tracking”; accepted the Exhibits guess FLNG for “Elementary Armenian 1”; accepted the Exhibits guess HORT for “Elements of Plant Science”; accepted the Exhibits guess COUN for “Eligibility and Case Management”; accepted the Exhibits guess PUBS for “Emergency Management Experience (Lower Division)”; assigned PUBS to “Emergency Management Experience (Upper Division)”; accepted the Exhibits guess COUN for “Fieldwork Experience for the Helping Professions”; accepted the Exhibits guess EMST for “First Aid, Cardiopulmonary Resuscitation (CPR) and Basic Emergency Care”; accepted the Exhibits guess CNST for “Fluid Power”; accepted the Exhibits guess CRIM for “Forensic Photography”; accepted the Exhibits guess CRIM for “Forensic Science Advanced”; accepted the Exhibits guess ITIS for “Game Design”; accepted the Exhibits guess MULT for “Graphic Design for Multimedia”; accepted the Exhibits guess MULT for “Graphics in Motion Introduction to Animation”; accepted the Exhibits guess CRIM for “Homicide Investigation”; accepted the Exhibits guess PHOT for “Horticultural and Landscape Photography”; accepted the Exhibits guess POLS for “IB Global Politics HL”; assigned ENGL to “IB Language A: Language and Literature HL”; accepted the Exhibits guess HORT for “ISA Certified Arborist”; accepted the Exhibits guess ELEC for “Industrial Power Transmission”; accepted the Exhibits guess ELET for “Instrumentation and Process Control”; accepted the Exhibits guess ITIS for “Internetworking and TCP/IP”; accepted the Exhibits guess WEXP for “Internship and Work Experience”; accepted the Exhibits guess ITIS for “Internship in Computer Network Systems Engineering”; assigned CNMH to “Introduction to Addiction Studies: Addiction and the Community”; accepted the Exhibits guess MACH for “Introduction to CNC Programming”; accepted the Exhibits guess CNST for “Introduction to Construction”; accepted the Exhibits guess MULT for “Introduction to Digital Video Production”; assigned ELEC to “Introduction to Direct and Alternating Current Circuits”; assigned ELET to “Introduction to Electronics”; accepted the Exhibits guess ENGR for “Introduction to Engineering Design and Graphics”; accepted the Exhibits guess ENGT for “Introduction to Engineering and Architectural Design”; accepted the Exhibits guess CRIM for “Introduction to Forensic Science”; accepted the Exhibits guess GEOG for “Introduction to Geospatial Technology”; accepted the Exhibits guess PARA for “Introduction to Legal Research and Terminology”; assigned ENGR to “Introduction to Mechanical Principles”; accepted the Exhibits guess HTEC for “Introduction to Medical Assisting”; accepted the Exhibits guess ITIS for “Introduction to Microprocessors and Interfacing”; accepted the Exhibits guess MULT for “Introduction to Multimedia Computer Applications”; assigned LEGL to “Introduction to Paralegal Studies”; assigned BIOL to “Introduction to Plant Science (with Laboratory)”; accepted the Exhibits guess RADT for “Introduction to Radiologic Technology”; assigned SOCI to “Introduction to Social Work and Human Services”; assigned AGRI to “Introduction to Soil Science”; accepted the Exhibits guess FLNG for “Introduction to Spanish English Translation”; assigned CNST to “Ironworker Apprenticeship: Reinforcing, Period 4”; assigned CNST to “Ironworker Apprenticeship: Reinforcing, Period 5”; assigned CNST to “Ironworker Apprenticeship: Reinforcing, Period 6”; assigned CNST to “Ironworker Apprenticeship: Reinforcing, Period 7”; assigned CNST to “Ironworker Apprenticeship: Reinforcing, Period 8”; assigned CNST to “Ironworker Apprenticeship: Structural, Period 1”; assigned CNST to “Ironworker Apprenticeship: Structural, Period 2”; assigned CNST to “Ironworker Apprenticeship: Structural, Period 3”; assigned CNST to “Ironworker Apprenticeship: Structural, Period 4”; assigned CNST to “Ironworker Apprenticeship: Structural, Period 5”; assigned CNST to “Ironworker Apprenticeship: Structural, Period 6”; assigned CNST to “Ironworker Apprenticeship: Structural, Period 7”; assigned CNST to “Ironworker Apprenticeship: Structural, Period 8”; assigned CNST to “Ironworker Architectural 2”; assigned CNST to “Ironworker Architectural 3”; assigned CNST to “Ironworker Structural Precast Concrete”; assigned CNST to “Ironworker Structural Steel 1”; assigned CNST to “Ironworker Structural Steel 2”; accepted the Exhibits guess ENGL for “Journal of Arts and Literature”; accepted the Exhibits guess HORT for “Landscape Design: Perspective Sketching”; accepted the Exhibits guess HORT for “Landscape Design: Planting”; accepted the Exhibits guess HORT for “Landscaping with Edibles”; accepted the Exhibits guess NRSR for “Licensed Vocation Nurse (LVN) Certification”; assigned ENGR to “Maker Innovation”; assigned CNST to “Math for Construction Trades”; accepted the Exhibits guess ENGT for “Math for Engineering Technology”; accepted the Exhibits guess DRAF for “Mechanical Design 1”; assigned MANU to “Mechatronics 1”; assigned MANU to “Mechatronics 2”; accepted the Exhibits guess INDT for “Metal Building Erection 1 / Foreman Training”; assigned ARTS to “Museum and Gallery Techniques”; assigned CNST to “NCCER CORE Curriculum - Introduction to Basic Construction Skills”; accepted the Exhibits guess CNST for “NCCER Commercial Carpenter Journey Level”; assigned ELEC to “NCCER Commercial Electrician Level 4 and Journey Level”; accepted the Exhibits guess CNST for “NCCER Construction Foreman Management”; assigned CNST to “NCCER Construction Superintendent Management”; assigned CARP to “NCCER Industrial Carpenter Journey Level”; assigned ELEC to “NCCER Industrial Electrician Level 1”; assigned ELEC to “NCCER Industrial Electrician Level 2”; assigned ELEC to “NCCER Industrial Electrician Level 3”; assigned ELEC to “NCCER Industrial Electrician Level 4 and Journey Level”; assigned PUBS to “Occupational Safety and Health Administration (OSHA) Standards for General Industry”; accepted the Exhibits guess CRIM for “Offender Profiling in Criminal Investigations”; accepted the Exhibits guess ITIS for “Operational Amplifiers and Linear Integrated Circuits”; assigned AGRI to “Pest Control Adviser (PCA) License”; assigned PHMT to “Pharmacology and Pharmacy Calculations”; accepted the Exhibits guess JOUR for “Photojournalism”; accepted the Exhibits guess KINE for “Prevention and Care of Athletic Injuries Lab”; accepted the Exhibits guess ENGT for “Principles of Engineering”; assigned CRIM to “Principles of Investigation”; accepted the Exhibits guess CARP for “Print Reading and Shop Practice”; assigned EDUC to “Professional Internship Education”; assigned PUBS to “Public Health Career Experience Internship”; assigned PUBS to “Public Safety Leadership and Administration Experience”; assigned PUBS to “Public Safety: Emergency Medical Response”; accepted the Exhibits guess RADT for “Radiographic Positioning 1A”; accepted the Exhibits guess HVAC for “Refrigerant Usage Certification and R-410A Safety”; accepted the Exhibits guess AVIA for “Remote Sensing and Digital Image Processing”; accepted the Exhibits guess CNST for “Residential Construction 1”; accepted the Exhibits guess CNST for “Residential Construction 2”; assigned COUN to “Resume Review (Work Experience)”; assigned DRAF to “Revit 1-Architectural Drafting”; accepted the Exhibits guess MANU for “Robotics for Manufacturing”; accepted the Exhibits guess ITIS for “Scripting for Security Management”; assigned ELET to “Semiconductor Circuits”; accepted the Exhibits guess ELET for “Semiconductor Circuits 2”; accepted the Exhibits guess HORT for “Sketchup for Landscape Designers”; accepted the Exhibits guess HVAC for “Sprinkler Fitter Apprenticeship”; assigned ENVS to “Sustainable Materials Management and Zero Waste in Business”; assigned EDUC to “Teacher Training Practicum”; assigned PUBS to “Transportation Management”; assigned GFCD to “Typography”; assigned CRIM to “Understanding Street and Prison Gangs”; accepted the Exhibits guess HORT for “University of California Master Gardener Certification”; assigned COMP to “User Experience Design Tools and Applications”; accepted the Exhibits guess MULT for “Vector Graphics”; assigned ANTM to “Veterinary Physiology, Anatomy, and Terminology”; accepted the Exhibits guess MULT for “Web Graphics”; accepted the Exhibits guess MULT for “Web Graphics and Animation”; accepted the Exhibits guess ITIS for “Website Design”; assigned CNST to “Work Experience”; accepted the Exhibits guess CNST for “Building Plans Examiner”; accepted the Exhibits guess ENVS for “California Water”; accepted the Exhibits guess CNST for “Commercial Building Inspector”; accepted the Exhibits guess AGRI for “Equipment Service and Safety”; assigned EMST to “First Aid, CPR, and AED”; assigned ITIS to “Game Design Advanced”; accepted the Exhibits guess HMDT for “Heavy Machinery Electrical Systems”; assigned ENGR to “Introduction to Mechanical Technology”; assigned AGRI to “Irrigation System Installation and Maintenance”; assigned AGRI to “Irrigation Wells, Pumps, and Drive Systems”; accepted the Exhibits guess AGRI for “Irrigation and Drainage Advanced”; accepted the Exhibits guess HORT for “Landscape Installation and Maintenance 1”; accepted the Exhibits guess DRAF for “Mechanical Systems Design and Evaluation 1”; accepted the Exhibits guess DRAF for “Mechanical Systems Design and Evaluation 2”; assigned BSOT to “Microsoft Office Specialist”; assigned INDT to “Preparation for Mechanical Technology”; assigned INDT to “Principles of Power Mechanics and Small Engines”; accepted the Exhibits guess CNST for “Residential Plans Examiner”; accepted the Exhibits guess DIES for “Truck and Tractor Power Trains”; Dec 4, 2026: assigned DRAF to “3D Digital Modeling”; assigned KINE to “ACE Certified Personal Trainer”; assigned WELD to “AWS B2.2/B2.2M Brazing Performance Welder Qualification”; assigned NRSR to “Acute Medical/Surgical and Nursing of the Childbearing Family”; assigned ARTS to “Adobe Photoshop 1”; assigned NRSR to “Adult CPR and Standard First Aid”; assigned CNST to “Apprenticeship Confined Space Awareness”; assigned ARTH to “Art History”; assigned MANU to “Building Automation System (BAS) Certification: Manufacturer and Vendor”; assigned MACH to “CNC Program Writing”; assigned AGRI to “Careers”; assigned CARP to “Carpenters Apprenticeship: Acoustical Installer”; assigned CARP to “Carpenters Apprenticeship: Acoustical Installer Year 1”; assigned CARP to “Carpenters Apprenticeship: Acoustical Installer Year 2”; assigned CARP to “Carpenters Apprenticeship: Acoustical Installer Year 3”; assigned CARP to “Carpenters Apprenticeship: Acoustical Installer Year 4”; assigned CARP to “Carpenters Apprenticeship: Acoustical Journeyperson”; assigned CARP to “Carpenters Apprenticeship: Cabinetmaker Year 1”; assigned CARP to “Carpenters Apprenticeship: Cabinetmaker Year 2”; assigned CARP to “Carpenters Apprenticeship: Cabinetmaker Year 3”; assigned CARP to “Carpenters Apprenticeship: Cabinetmaker Year 4”; assigned CARP to “Carpenters Apprenticeship: Carpenter Journeyperson”; assigned CARP to “Carpenters Apprenticeship: Carpenter Year 1”; assigned CARP to “Carpenters Apprenticeship: Carpenter Year 2”; assigned CARP to “Carpenters Apprenticeship: Carpenter Year 3”; assigned CARP to “Carpenters Apprenticeship: Carpenter Year 4”; assigned CARP to “Carpenters Apprenticeship: Drywall and Lather Journeyperson”; assigned CARP to “Carpenters Apprenticeship: Drywall and Lather Year 1”; assigned CARP to “Carpenters Apprenticeship: Drywall and Lather Year 2”; assigned CARP to “Carpenters Apprenticeship: Drywall and Lather Year 3”; assigned CARP to “Carpenters Apprenticeship: Drywall and Lather Year 4”; assigned CARP to “Carpenters Apprenticeship: Hardwood Floor Layer Journeyperson”; assigned CARP to “Carpenters Apprenticeship: Hardwood Floor Layer Level 1”; assigned CARP to “Carpenters Apprenticeship: Hardwood Floor Layer Level 2”; assigned CARP to “Carpenters Apprenticeship: Hardwood Floor Layer Level 3”; assigned CARP to “Carpenters Apprenticeship: Insulation Installer Year 1”; assigned CARP to “Carpenters Apprenticeship: Insulation Installer Year 2”; assigned CARP to “Carpenters Apprenticeship: Insulation Installer Year Journeyperson”; assigned CARP to “Carpenters Apprenticeship: Millwright”; assigned CARP to “Carpenters Apprenticeship: Millwright Year 1”; assigned CARP to “Carpenters Apprenticeship: Millwright Year 2”; assigned CARP to “Carpenters Apprenticeship: Millwright Year 3”; assigned CARP to “Carpenters Apprenticeship: Millwright Year 4”; assigned CARP to “Carpenters Apprenticeship: Modular System Installer Year 1”; assigned CARP to “Carpenters Apprenticeship: Pile Driver Year 1”; assigned CARP to “Carpenters Apprenticeship: Pile Driver Year 2”; assigned CARP to “Carpenters Apprenticeship: Pile Driver Year 3”; assigned CARP to “Carpenters Apprenticeship: Pile Driver Year 4”; assigned CARP to “Carpenters Apprenticeship: Scaffold Erector Journeyperson”; assigned CARP to “Carpenters Apprenticeship: Scaffold Erector Year 1”; assigned CARP to “Carpenters Apprenticeship: Scaffold Erector Year 2”; assigned CARP to “Carpenters Apprenticeship: Scaffold Erector Year 3”; assigned CARP to “Carpenters Apprenticeship: Scaffold Erector Year 4”; assigned CARP to “Carpenters Apprenticeship: Shingler Journeyperson”; assigned CARP to “Carpentry General Carpenter Journeyman Certificate”; assigned CARP to “Carpentry: General Certificate of Achievement”; assigned CNST to “Ceiling and Soffit Finishing”; assigned BUSI to “Certified Associate in Project Management (CAPM)”; assigned DTTC to “Certified Dietary Manager (CDM)”; assigned ELEC to “Commercial Electrical Apprenticeship”; assigned GFCD to “Concept Art and Design for Entertainment Media”; assigned CNST to “Construction Fabrication and Welding”; assigned CNST to “Construction Trades”; assigned CNST to “Construction Trades Pre-Apprenticeship”; assigned DSPS to “Creating Accessible Materials”; assigned ENVS to “Culture and Zero Waste”; assigned HIST to “DSST A History of the Vietnam War / Civil War and Reconstruction”; assigned ARTH to “DSST Art of the Western World”; assigned EDUC to “DSST Foundations of Education”; assigned COUN to “DSST Fundamentals of Counseling”; assigned HLTH to “DSST Here's to Your Health”; assigned HIST to “DSST History of the Soviet Union”; assigned ENTR to “Economics of Business Ownership”; assigned EDUC to “Education and Careers in Education Intermediate”; assigned ELEC to “Electric Controls”; assigned ELEC to “Electric Motors and Controls”; assigned ELEC to “Electrical Applications”; assigned ELEC to “Electrical Control of Hydraulic Systems”; assigned ELEC to “Electrical Control of Pneumatic Systems”; assigned ELEC to “Electrical Fundamentals”; assigned ELEC to “Electrical Motors and Controls 1”; assigned ELEC to “Electrical Motors and Controls 2”; assigned ELEC to “Electrical Safety”; assigned ELEC to “Electrician Certificate of Proficiency: Baldwin Park Adult and Community Education”; assigned ELEC to “Electronic Circuits”; assigned CULN to “Environment Effects on Food Borne Pathogens”; assigned ENVS to “Environmental Science”; assigned AGEN to “Equipment Diagnosis and Repair”; assigned AGEN to “Equipment Operation, Configuration and Troubleshooting”; assigned HLTH to “Exercise and Nutrition for Healthy Living”; assigned MCOM to “FCC Commercial Radio Operator License”; assigned MCOM to “FCC General Radiotelephone Operator License (GROL)”; assigned AGEN to “Farm Construction and Materials”; assigned ACCT to “Federal Income Tax Accounting”; assigned IDST to “Field Studies and Seminar 1”; assigned FIRE to “Fire Hydraulics and Water Supply”; assigned FIRE to “Firestop and Fireproofing Procedures”; assigned COUN to “Foundation for First Year College Success”; assigned ARCH to “Foundations of Design 1”; assigned ARCH to “Foundations of Design 2”; assigned CARP to “Framing Ceilings and Soffits”; assigned CARP to “Framing Curves and Arches (Carpentry)”; assigned CARP to “Framing Suspended Ceilings (Carpentry)”; assigned CARP to “Freeform Lathing”; assigned ENGL to “Fundamentals of English for Business”; assigned RADT to “Fundamentals of Radiologic Technology”; assigned CRIM to “GIAC Certified Forensic Examiner (GCFE) or Certified Forensic Analyst (GCFA)”; assigned COMP to “Game Scripting”; assigned IDST to “Generic Credit by Exam: San Diego Miramar College”; assigned IDST to “Generic Credit by Exam: San Jose City College”; assigned HLTH to “Generic Military Service Credit: Madera College”; assigned GEOG to “Global Issues”; assigned MULT to “Graphic Design Technology”; assigned HLTH to “Health Science”; assigned HMDT to “High Performance Electric Water Heaters”; assigned AUTO to “I-CAR Estimating Certification”; assigned AUTO to “I-CAR Platinum Certification (Structural, Non-Structural, Refinish, Estimating)”; assigned AUTO to “I-CAR Refinish Certification”; assigned AUTO to “I-CAR Structural Certification”; assigned GEOG to “IB Geography HL”; assigned ELEC to “IBEW Electrician Apprenticeship: Journeyperson”; assigned ACCT to “Individual Income Taxes”; assigned INDT to “Industrial Technology”; assigned ELEC to “Intelligent Transportation Systems Electrician Apprentice 1”; assigned ENTR to “Introduction to Entrepreneurship”; assigned CULN to “Introduction to Food Microbiology”; assigned CULN to “Introduction to Food Safety”; assigned MGMT to “Introduction to Management”; assigned MCOM to “Introduction to Mass Communications”; assigned ENVS to “Introduction to Renewable Energy”; assigned ELEC to “Introduction to Workplace Safety”; assigned CNST to “Ironworker Apprenticeship: Journeyperson”; assigned CNST to “Ironworker Structural, Architectural and Ornamental 1”; assigned CNST to “Ironworker Welding 3”; assigned SOCI to “Social Work and Human Services Seminar”; assigned DRAF to “SolidWorks Modeling 2”; assigned DRAF to “SolidWorks Modeling 3”; assigned WEXP to “Work Experience Education”.\nJob: Credentials with no common subject code, what is still open.\nMetric: 22 credentials: 22 await your ruling; a loaded subject clears a row.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#exhibits/list/nosubj\nNext need: Curate: needs action; Connect: waits on Curate.\nStart with: “California Variable Life and Variable Annuity Authority”; “Cardiopulmonary Resuscitation for Healthcare Providers”; “Computers in Health Occupations”.\nHolds: Comes after subject codes and local titles in your Nov 20 curation order.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Exhibits",
@@ -3223,10 +2578,10 @@
    "pillar": "Collect",
    "wave": false,
    "card": "colleges",
-   "metric": "321 sources; reading them frees 26,571 courses; 119 due for a recheck (20 programs held for person, 18 programs item1 page not found, 8 credentials review, 6 outline blocked site, 5 outline reads with a fault, 5 reader fix, 4 programs tool gap, 4 programs wrong section, 3 programs blocked site, 2 outline sites with no reread to offer, 2 outline reread 404, 2 outline sites with no route, 2 programs reader fault, 2 read not run, 2 rechecks not run, 2 subject noncredit category, 1 capture not landed, 1 coci cn collision, 1 coci cn confirm, 1 coci cn district check, 1 count fix, 1 cr map cr id, 1 exhibit no articulated course, 1 exhibit subject held dec4 filing, 1 exhibits held no course, 1 failed read, 1 map landing exhibit search, 1 map landing no course param, 1 nc institution no exhibits, 1 noncredit program not in coci, 1 outline held, 1 outline no objectives, 1 outline page no outcomes, 1 outline read remainder, 1 outline reader not run, 1 outline site held by a verdict, 1 page check refuses filed source, 1 pile mint course moves, 1 programs finder not found, 1 programs item1 page held, 1 programs item1 pin refused heading, 1 run left no record, 1 signin magic link template, 1 source field, 1 subject code remint, 1 subject noncredit decision, 1 subject reader miss, 1 subject remint evidence bar); 7 whose recheck passed with no outcome recorded, each with its cause and a new recheck date on the view (5 outline sources found, not loaded, 1 outline read with a fault, 1 outline site held by a verdict)",
+   "metric": "321 sources; reading them frees 26,571 courses; 132 due for a recheck (20 programs held for person, 18 programs item1 page not found, 9 credentials review, 7 reader fix, 6 outline blocked site, 5 outline reads with a fault, 5 programs tool gap, 4 count fix, 4 programs wrong section, 3 outline sites with no reread to offer, 3 programs blocked site, 2 outline read remainder, 2 outline reread 404, 2 outline sites with no route, 2 programs reader fault, 2 programs record on sibling page, 2 read not run, 2 rechecks not run, 2 subject noncredit category, 1 capture not landed, 1 coci cn collision, 1 coci cn confirm, 1 coci cn district check, 1 cr map cr id, 1 exhibit no articulated course, 1 exhibit subject held dec4 filing, 1 exhibits held no course, 1 failed read, 1 map landing exhibit search, 1 map landing no course param, 1 nc institution no exhibits, 1 noncredit program not in coci, 1 outline gap split, 1 outline held, 1 outline no objectives, 1 outline page no outcomes, 1 outline reader not run, 1 outline site held by a verdict, 1 page check refuses filed source, 1 pile mint course moves, 1 programs finder not found, 1 programs item1 page held, 1 programs item1 pin refused heading, 1 queue backlog, 1 run left no record, 1 signin magic link template, 1 source field, 1 subject code remint, 1 subject noncredit decision, 1 subject reader miss, 1 subject remint evidence bar); 7 whose recheck passed with no outcome recorded, each with its cause and a new recheck date on the view (5 outline sources found, not loaded, 1 outline read with a fault, 1 outline site held by a verdict)",
    "n": 321,
    "list": "sam",
-   "list_n": 12,
+   "list_n": 11,
    "rank": {
     "unit": "course",
     "n": 26571,
@@ -3247,7 +2602,7 @@
    },
    "to": "#collect/hunts",
    "owner": "COBI",
-   "recheck": "2026-12-26",
+   "recheck": "2026-12-27",
    "pillars": {
     "Collect": "needs action",
     "Curate": "waits on Collect",
@@ -3260,8 +2615,8 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 12 of 12 (hunts) on CPL Commons (Collect).\nJob: Sources COBI cannot read.\nMetric: 321 sources; reading them frees 26,571 courses; 119 due for a recheck (20 programs held for person, 18 programs item1 page not found, 8 credentials review, 6 outline blocked site, 5 outline reads with a fault, 5 reader fix, 4 programs tool gap, 4 programs wrong section, 3 programs blocked site, 2 outline sites with no reread to offer, 2 outline reread 404, 2 outline sites with no route, 2 programs reader fault, 2 read not run, 2 rechecks not run, 2 subject noncredit category, 1 capture not landed, 1 coci cn collision, 1 coci cn confirm, 1 coci cn district check, 1 count fix, 1 cr map cr id, 1 exhibit no articulated course, 1 exhibit subject held dec4 filing, 1 exhibits held no course, 1 failed read, 1 map landing exhibit search, 1 map landing no course param, 1 nc institution no exhibits, 1 noncredit program not in coci, 1 outline held, 1 outline no objectives, 1 outline page no outcomes, 1 outline read remainder, 1 outline reader not run, 1 outline site held by a verdict, 1 page check refuses filed source, 1 pile mint course moves, 1 programs finder not found, 1 programs item1 page held, 1 programs item1 pin refused heading, 1 run left no record, 1 signin magic link template, 1 source field, 1 subject code remint, 1 subject noncredit decision, 1 subject reader miss, 1 subject remint evidence bar); 7 whose recheck passed with no outcome recorded, each with its cause and a new recheck date on the view (5 outline sources found, not loaded, 1 outline read with a fault, 1 outline site held by a verdict).\nView: https://cpl-initiative.github.io/cpl-project-tracker/#collect/hunts\nHow it was counted: kb/status/collect_hunts.json (kb/_collect_hunts.py): one row per source COBI cannot read, each with its reason, the date found and a recheck date.\nStart with: Statewide: Not in any MAP extract COBI reads; COBI cannot mint or infer it by machine.\nI can rule on: Per source: paste a URL, name a contact, say it needs a sign-in, or say there is no source.\nHolds: A row leaves when a read succeeds or you resolve it. Nothing goes to a college from COBI.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
-   "sweep_prompt": "COBI Courses bot, sweep: job 12 of 12 on CPL Commons (Collect), Sources COBI cannot read.\nState hash: 71c932f0a800d6dc4855c9e496c289595b4865949193f238b10741a46a1e0368. If kb/status/priority_items.json carries a different hash for job hunts when you start, the job moved; read the new item first.\nMetric: 321 sources; reading them frees 26,571 courses; 119 due for a recheck (20 programs held for person, 18 programs item1 page not found, 8 credentials review, 6 outline blocked site, 5 outline reads with a fault, 5 reader fix, 4 programs tool gap, 4 programs wrong section, 3 programs blocked site, 2 outline sites with no reread to offer, 2 outline reread 404, 2 outline sites with no route, 2 programs reader fault, 2 read not run, 2 rechecks not run, 2 subject noncredit category, 1 capture not landed, 1 coci cn collision, 1 coci cn confirm, 1 coci cn district check, 1 count fix, 1 cr map cr id, 1 exhibit no articulated course, 1 exhibit subject held dec4 filing, 1 exhibits held no course, 1 failed read, 1 map landing exhibit search, 1 map landing no course param, 1 nc institution no exhibits, 1 noncredit program not in coci, 1 outline held, 1 outline no objectives, 1 outline page no outcomes, 1 outline read remainder, 1 outline reader not run, 1 outline site held by a verdict, 1 page check refuses filed source, 1 pile mint course moves, 1 programs finder not found, 1 programs item1 page held, 1 programs item1 pin refused heading, 1 run left no record, 1 signin magic link template, 1 source field, 1 subject code remint, 1 subject noncredit decision, 1 subject reader miss, 1 subject remint evidence bar); 7 whose recheck passed with no outcome recorded, each with its cause and a new recheck date on the view (5 outline sources found, not loaded, 1 outline read with a fault, 1 outline site held by a verdict).\nNext need: Collect: needs action; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#collect/hunts\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"hunts\", \"state_hash\": \"71c932f0a800d6dc4855c9e496c289595b4865949193f238b10741a46a1e0368\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
+   "prompt": "COBI, lightning round: job 11 of 11 (hunts) on CPL Commons (Collect).\nJob: Sources COBI cannot read.\nMetric: 321 sources; reading them frees 26,571 courses; 132 due for a recheck (20 programs held for person, 18 programs item1 page not found, 9 credentials review, 7 reader fix, 6 outline blocked site, 5 outline reads with a fault, 5 programs tool gap, 4 count fix, 4 programs wrong section, 3 outline sites with no reread to offer, 3 programs blocked site, 2 outline read remainder, 2 outline reread 404, 2 outline sites with no route, 2 programs reader fault, 2 programs record on sibling page, 2 read not run, 2 rechecks not run, 2 subject noncredit category, 1 capture not landed, 1 coci cn collision, 1 coci cn confirm, 1 coci cn district check, 1 cr map cr id, 1 exhibit no articulated course, 1 exhibit subject held dec4 filing, 1 exhibits held no course, 1 failed read, 1 map landing exhibit search, 1 map landing no course param, 1 nc institution no exhibits, 1 noncredit program not in coci, 1 outline gap split, 1 outline held, 1 outline no objectives, 1 outline page no outcomes, 1 outline reader not run, 1 outline site held by a verdict, 1 page check refuses filed source, 1 pile mint course moves, 1 programs finder not found, 1 programs item1 page held, 1 programs item1 pin refused heading, 1 queue backlog, 1 run left no record, 1 signin magic link template, 1 source field, 1 subject code remint, 1 subject noncredit decision, 1 subject reader miss, 1 subject remint evidence bar); 7 whose recheck passed with no outcome recorded, each with its cause and a new recheck date on the view (5 outline sources found, not loaded, 1 outline read with a fault, 1 outline site held by a verdict).\nView: https://cpl-initiative.github.io/cpl-project-tracker/#collect/hunts\nHow it was counted: kb/status/collect_hunts.json (kb/_collect_hunts.py): one row per source COBI cannot read, each with its reason, the date found and a recheck date.\nStart with: Statewide: Not in any MAP extract COBI reads; COBI cannot mint or infer it by machine.\nI can rule on: Per source: paste a URL, name a contact, say it needs a sign-in, or say there is no source.\nHolds: A row leaves when a read succeeds or you resolve it. Nothing goes to a college from COBI.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "sweep_prompt": "COBI Courses bot, sweep: job 11 of 11 on CPL Commons (Collect), Sources COBI cannot read.\nState hash: 03f086b97f9d33ef582fbd26125df98a27e6815e943ada1e7855e5452bdc2454. If kb/status/priority_items.json carries a different hash for job hunts when you start, the job moved; read the new item first.\nMetric: 321 sources; reading them frees 26,571 courses; 132 due for a recheck (20 programs held for person, 18 programs item1 page not found, 9 credentials review, 7 reader fix, 6 outline blocked site, 5 outline reads with a fault, 5 programs tool gap, 4 count fix, 4 programs wrong section, 3 outline sites with no reread to offer, 3 programs blocked site, 2 outline read remainder, 2 outline reread 404, 2 outline sites with no route, 2 programs reader fault, 2 programs record on sibling page, 2 read not run, 2 rechecks not run, 2 subject noncredit category, 1 capture not landed, 1 coci cn collision, 1 coci cn confirm, 1 coci cn district check, 1 cr map cr id, 1 exhibit no articulated course, 1 exhibit subject held dec4 filing, 1 exhibits held no course, 1 failed read, 1 map landing exhibit search, 1 map landing no course param, 1 nc institution no exhibits, 1 noncredit program not in coci, 1 outline gap split, 1 outline held, 1 outline no objectives, 1 outline page no outcomes, 1 outline reader not run, 1 outline site held by a verdict, 1 page check refuses filed source, 1 pile mint course moves, 1 programs finder not found, 1 programs item1 page held, 1 programs item1 pin refused heading, 1 queue backlog, 1 run left no record, 1 signin magic link template, 1 source field, 1 subject code remint, 1 subject noncredit decision, 1 subject reader miss, 1 subject remint evidence bar); 7 whose recheck passed with no outcome recorded, each with its cause and a new recheck date on the view (5 outline sources found, not loaded, 1 outline read with a fault, 1 outline site held by a verdict).\nNext need: Collect: needs action; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#collect/hunts\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"hunts\", \"state_hash\": \"03f086b97f9d33ef582fbd26125df98a27e6815e943ada1e7855e5452bdc2454\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
@@ -3272,7 +2627,7 @@
      "id": "445013ca-40b6-4029-b430-82a2336a24ea"
     }
    ],
-   "state_hash": "71c932f0a800d6dc4855c9e496c289595b4865949193f238b10741a46a1e0368",
+   "state_hash": "03f086b97f9d33ef582fbd26125df98a27e6815e943ada1e7855e5452bdc2454",
    "live_overlay": null
   },
   {
@@ -3453,7 +2808,7 @@
    },
    "to": "#commons/bar/catalogs",
    "owner": "COBI",
-   "recheck": "2026-12-26",
+   "recheck": "2026-12-27",
    "pillars": {
     "Collect": "COBI is working on it",
     "Curate": "waits on Collect",
@@ -3466,14 +2821,14 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI Programs bot, sweep: Catalog data still to collect on CPL Commons (Collect), under COBI is working on.\nNothing on this job awaits a ruling; the work left is yours.\nMetric: 68,442 items: 5,596 from catalogs, 62,846 from course outlines; Programs 1,110, Program outcomes 4,486, Course SLOs 24,728, Course objectives 38,118.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/catalogs\nOwner: COBI. Recheck Dec 26, 2026.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nHolds: A paid extract waits on your go.\nWork the rest and hand back what you found. If an item turns up that needs a ruling, file it unruled; the job returns to the ruling list on its own. A recheck date passing does not bring it back.",
-   "sweep_prompt": "COBI Programs bot, sweep: on CPL Commons (Collect), under COBI is working on: Catalog data still to collect.\nState hash: ed3774320c0d7e4222c3a62b793d60224c6b356a24c34070407e83c505a72485. If kb/status/priority_items.json carries a different hash for job catalogdata when you start, the job moved; read the new item first.\nMetric: 68,442 items: 5,596 from catalogs, 62,846 from course outlines; Programs 1,110, Program outcomes 4,486, Course SLOs 24,728, Course objectives 38,118.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/catalogs\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"catalogdata\", \"state_hash\": \"ed3774320c0d7e4222c3a62b793d60224c6b356a24c34070407e83c505a72485\", \"written\": <UTC time, Z>, \"bot\": \"Programs\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
+   "prompt": "COBI Programs bot, sweep: Catalog data still to collect on CPL Commons (Collect), under COBI is working on.\nNothing on this job awaits a ruling; the work left is yours.\nMetric: 68,442 items: 5,596 from catalogs, 62,846 from course outlines; Programs 1,110, Program outcomes 4,486, Course SLOs 24,728, Course objectives 38,118.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/catalogs\nOwner: COBI. Recheck Dec 27, 2026.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nHolds: A paid extract waits on your go.\nWork the rest and hand back what you found. If an item turns up that needs a ruling, file it unruled; the job returns to the ruling list on its own. A recheck date passing does not bring it back.",
+   "sweep_prompt": "COBI Programs bot, sweep: on CPL Commons (Collect), under COBI is working on: Catalog data still to collect.\nState hash: b242f19e731dbb85814e991c380348568f6044fbeb7dca88592e988193b0e765. If kb/status/priority_items.json carries a different hash for job catalogdata when you start, the job moved; read the new item first.\nMetric: 68,442 items: 5,596 from catalogs, 62,846 from course outlines; Programs 1,110, Program outcomes 4,486, Course SLOs 24,728, Course objectives 38,118.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/catalogs\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"catalogdata\", \"state_hash\": \"b242f19e731dbb85814e991c380348568f6044fbeb7dca88592e988193b0e765\", \"written\": <UTC time, Z>, \"bot\": \"Programs\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
    "owner_bot": {
     "area": "Programs",
     "id": "445013ca-40b6-4029-b430-82a2336a24ea"
    },
    "assist_bots": [],
-   "state_hash": "ed3774320c0d7e4222c3a62b793d60224c6b356a24c34070407e83c505a72485",
+   "state_hash": "b242f19e731dbb85814e991c380348568f6044fbeb7dca88592e988193b0e765",
    "live_overlay": null
   },
   {
@@ -3595,6 +2950,724 @@
    ],
    "state_hash": "9e62abcdcbc5f547955df3eb42fe4d2133d9a235a41b13634a52df80d70dd993",
    "live_overlay": "the hunt-or-ask rulings read live (kb_curation, field cor_source_ruling, course_id COR:<slug>, Range-paged) over kb/reference/cor_source_rulings.json: a ruling filed since the build moves a college between await your ruling, COBI keeps hunting and you'll ask, and never leaves the count; a hand-over or a load clears a row"
+  },
+  {
+   "id": "misfile",
+   "name": "Common courses that may be under the wrong common subject",
+   "pillar": "Curate",
+   "wave": false,
+   "card": "courses",
+   "metric": "130 courses ruled, waiting for the next re-mint",
+   "n": 130,
+   "list": "cobi",
+   "list_n": null,
+   "rank": {
+    "unit": "M-ID",
+    "n": 130,
+    "weight": 5.55,
+    "courses": 721,
+    "ready": 0.5,
+    "score": 361,
+    "pin": false
+   },
+   "order": {
+    "card": "courses",
+    "stage": 3,
+    "gate_job": false,
+    "gate_met": false,
+    "hopper": false,
+    "tier": "mission",
+    "stage_name": "Courses, ending in the remint"
+   },
+   "to": "#coci-lookup/courses",
+   "owner": "CPL curator",
+   "recheck": "2026-12-28",
+   "pillars": {
+    "Collect": "done",
+    "Curate": "COBI is working on it",
+    "Connect": "waits on Curate"
+   },
+   "next_need": "Curate: COBI is working on it; Connect: waits on Curate",
+   "needs_sam": {
+    "ruling": true,
+    "awaiting": false,
+    "why": "A person's curation: Per course: move it to the subject named, split it, keep it where it is, or keep it and also list it under a second subject."
+   },
+   "parked": [
+    {
+     "k": "ruled",
+     "status": "ruled",
+     "reason": "Every course ruled; the next re-mint moves them",
+     "n": 130,
+     "to": "#coci-lookup/courses"
+    }
+   ],
+   "sam_acted": [
+    {
+     "id": "ITIS M1272",
+     "date": "2026-12-25",
+     "what": "ruled ITIS M1272 to Electronics"
+    },
+    {
+     "id": "MUSC M1360",
+     "date": "2026-12-25",
+     "what": "kept MUSC M1360 and also listed it as Music"
+    },
+    {
+     "id": "ANTH M1002",
+     "date": "2026-12-25",
+     "what": "kept ANTH M1002 and also listed it as African American Studies and Ethnic Studies"
+    },
+    {
+     "id": "BIOL M1234",
+     "date": "2026-12-25",
+     "what": "ruled BIOL M1234 to Health Care Ancillaries"
+    },
+    {
+     "id": "CNSM M1027",
+     "date": "2026-12-25",
+     "what": "kept CNSM M1027 and also listed it as Electromechanical Technology"
+    },
+    {
+     "id": "INTD M1034",
+     "date": "2026-12-25",
+     "what": "kept INTD M1034 and also listed it as Fashion and Related Technologies"
+    },
+    {
+     "id": "PUBS M1027",
+     "date": "2026-12-25",
+     "what": "ruled PUBS M1027 to Court Interpreting"
+    },
+    {
+     "id": "PUBS M1037",
+     "date": "2026-12-25",
+     "what": "ruled PUBS M1037 to Court Interpreting"
+    },
+    {
+     "id": "SLNA M1087",
+     "date": "2026-12-25",
+     "what": "split SLNA M1087 between Reading and English"
+    },
+    {
+     "id": "SLNA M1092",
+     "date": "2026-12-25",
+     "what": "split SLNA M1092 between Reading and English"
+    },
+    {
+     "id": "COUN M9001",
+     "date": "2026-12-25",
+     "what": "ruled COUN M9001 to Health and Safety: Noncredit"
+    },
+    {
+     "id": "COUN M9002",
+     "date": "2026-12-25",
+     "what": "split COUN M9002 between Health and Safety: Noncredit and Older Adults: Noncredit"
+    },
+    {
+     "id": "ETHS M1238",
+     "date": "2026-12-25",
+     "what": "ruled ETHS M1238 to Ecology"
+    },
+    {
+     "id": "PUBS M1034",
+     "date": "2026-12-25",
+     "what": "ruled PUBS M1034 to Court Interpreting"
+    },
+    {
+     "id": "BUSI M1276",
+     "date": "2026-12-25",
+     "what": "ruled BUSI M1276 to Court Interpreting"
+    },
+    {
+     "id": "BUSI M9036",
+     "date": "2026-12-25",
+     "what": "ruled BUSI M9036 to Furniture Making"
+    },
+    {
+     "id": "ELEC M9018",
+     "date": "2026-12-24",
+     "what": "ruled ELEC M9018 to Industrial Safety"
+    },
+    {
+     "id": "PUBS M1021",
+     "date": "2026-12-24",
+     "what": "ruled PUBS M1021 to Court Interpreting"
+    },
+    {
+     "id": "AUTB M1068",
+     "date": "2026-12-24",
+     "what": "kept AUTB M1068 and also listed it as Insurance"
+    },
+    {
+     "id": "CDEV M1196",
+     "date": "2026-12-24",
+     "what": "ruled CDEV M1196 to Psychology"
+    },
+    {
+     "id": "EMST M1078",
+     "date": "2026-12-24",
+     "what": "ruled EMST M1078 to Fire Technology"
+    },
+    {
+     "id": "INDT M1137",
+     "date": "2026-12-23",
+     "what": "ruled INDT M1137 to Computer Service Technology"
+    },
+    {
+     "id": "FCSH M1016",
+     "date": "2026-12-23",
+     "what": "ruled FCSH M1016 to Dietetic Technician"
+    },
+    {
+     "id": "COMP M1074",
+     "date": "2026-12-23",
+     "what": "ruled COMP M1074 to Media Production"
+    },
+    {
+     "id": "SOCI M9001",
+     "date": "2026-12-23",
+     "what": "ruled SOCI M9001 to Mathematics-Basic Skills: Noncredit"
+    },
+    {
+     "id": "THES M1009",
+     "date": "2026-12-23",
+     "what": "ruled THES M1009 to Broadcasting Technology"
+    },
+    {
+     "id": "INDT M1091",
+     "date": "2026-12-23",
+     "what": "ruled INDT M1091 to Women’s Studies"
+    },
+    {
+     "id": "ITIS M1552",
+     "date": "2026-12-23",
+     "what": "ruled ITIS M1552 to Uncrewed Aircraft System (UAS) Technology"
+    },
+    {
+     "id": "MGMT M1003",
+     "date": "2026-12-23",
+     "what": "ruled MGMT M1003 to Nutritional Science/Dietetics"
+    },
+    {
+     "id": "BIOL M9005",
+     "date": "2026-12-23",
+     "what": "ruled BIOL M9005 to Agricultural Production"
+    },
+    {
+     "id": "COUN M9016",
+     "date": "2026-12-23",
+     "what": "ruled COUN M9016 to Sign Language, American"
+    },
+    {
+     "id": "PHSC M1003",
+     "date": "2026-12-22",
+     "what": "ruled PHSC M1003 to Astronomy"
+    },
+    {
+     "id": "ARCH M1009",
+     "date": "2026-12-22",
+     "what": "ruled ARCH M1009 to Drafting/CADD"
+    },
+    {
+     "id": "EDUC M1054",
+     "date": "2026-12-22",
+     "what": "ruled EDUC M1054 to Recreation Administration"
+    },
+    {
+     "id": "INDT M1056",
+     "date": "2026-12-22",
+     "what": "ruled INDT M1056 to Engineering"
+    },
+    {
+     "id": "HVAC M9004",
+     "date": "2026-12-22",
+     "what": "ruled HVAC M9004 to Construction Technology"
+    },
+    {
+     "id": "AGRI M1095",
+     "date": "2026-12-22",
+     "what": "ruled AGRI M1095 to Forestry/Natural Resources"
+    },
+    {
+     "id": "ITIS M1605",
+     "date": "2026-12-22",
+     "what": "ruled ITIS M1605 to Electronics"
+    },
+    {
+     "id": "EDUC M1059",
+     "date": "2026-12-22",
+     "what": "ruled EDUC M1059 to Recreation Administration"
+    },
+    {
+     "id": "READ M1022",
+     "date": "2026-12-22",
+     "what": "kept READ M1022 in Reading"
+    },
+    {
+     "id": "BUSI M1266",
+     "date": "2026-12-22",
+     "what": "ruled BUSI M1266 to Learning Disabilities: Disabled Student Programs and Services"
+    },
+    {
+     "id": "PUBS M9007",
+     "date": "2026-12-22",
+     "what": "ruled PUBS M9007 to Foreign Languages"
+    },
+    {
+     "id": "ARTS M1385",
+     "date": "2026-12-22",
+     "what": "ruled ARTS M1385 to Film and Media Studies"
+    },
+    {
+     "id": "ARTS M1420",
+     "date": "2026-12-22",
+     "what": "ruled ARTS M1420 to Cabinet Making"
+    },
+    {
+     "id": "ARTS M1487",
+     "date": "2026-12-22",
+     "what": "ruled ARTS M1487 to Film and Media Studies"
+    },
+    {
+     "id": "BIOL M1251",
+     "date": "2026-12-22",
+     "what": "ruled BIOL M1251 to Agriculture"
+    },
+    {
+     "id": "CNST M1106",
+     "date": "2026-12-22",
+     "what": "ruled CNST M1106 to Industrial Safety"
+    },
+    {
+     "id": "COMM M9006",
+     "date": "2026-12-22",
+     "what": "ruled COMM M9006 to Computer Information Systems"
+    },
+    {
+     "id": "COMM M9007",
+     "date": "2026-12-22",
+     "what": "ruled COMM M9007 to Computer Information Systems"
+    },
+    {
+     "id": "COMM M9016",
+     "date": "2026-12-22",
+     "what": "ruled COMM M9016 to Computer Information Systems"
+    },
+    {
+     "id": "EDTC M1002",
+     "date": "2026-12-22",
+     "what": "ruled EDTC M1002 to Graphic Arts"
+    },
+    {
+     "id": "FCSH M9050",
+     "date": "2026-12-22",
+     "what": "ruled FCSH M9050 to Ornamental Horticulture"
+    },
+    {
+     "id": "HVAC M1121",
+     "date": "2026-12-22",
+     "what": "ruled HVAC M1121 to Plumbing"
+    },
+    {
+     "id": "ITIS M1608",
+     "date": "2026-12-22",
+     "what": "ruled ITIS M1608 to Telecommunication Technology"
+    },
+    {
+     "id": "ARTS M1434",
+     "date": "2026-12-22",
+     "what": "ruled ARTS M1434 to Cabinet Making"
+    },
+    {
+     "id": "ECON M1033",
+     "date": "2026-12-22",
+     "what": "ruled ECON M1033 to Mathematics"
+    },
+    {
+     "id": "ELEC M9059",
+     "date": "2026-12-22",
+     "what": "ruled ELEC M9059 to Construction Technology"
+    },
+    {
+     "id": "BUSI M9139",
+     "date": "2026-12-22",
+     "what": "ruled BUSI M9139 to Health Care Ancillaries"
+    },
+    {
+     "id": "COMM M9005",
+     "date": "2026-12-22",
+     "what": "ruled COMM M9005 to Computer Information Systems"
+    },
+    {
+     "id": "AUTO M9068",
+     "date": "2026-12-22",
+     "what": "ruled AUTO M9068 to Motorcycle Repair"
+    },
+    {
+     "id": "BUSI M9007",
+     "date": "2026-12-22",
+     "what": "ruled BUSI M9007 to Health Care Ancillaries"
+    },
+    {
+     "id": "COMM M1105",
+     "date": "2026-12-22",
+     "what": "ruled COMM M1105 to Speech Language Pathology: Disabled Student Programs and Services"
+    },
+    {
+     "id": "ENGL M1095",
+     "date": "2026-12-22",
+     "what": "ruled ENGL M1095 to Drafting/CADD"
+    },
+    {
+     "id": "BUSI M1475",
+     "date": "2026-12-22",
+     "what": "ruled BUSI M1475 to Office Technologies"
+    },
+    {
+     "id": "COMM M9002",
+     "date": "2026-12-22",
+     "what": "ruled COMM M9002 to Computer Information Systems"
+    },
+    {
+     "id": "ELEC M9060",
+     "date": "2026-12-22",
+     "what": "ruled ELEC M9060 to Construction Technology"
+    },
+    {
+     "id": "FCSH M9022",
+     "date": "2026-12-22",
+     "what": "ruled FCSH M9022 to Art"
+    },
+    {
+     "id": "MULT M9026",
+     "date": "2026-12-22",
+     "what": "ruled MULT M9026 to Computer Information Systems"
+    },
+    {
+     "id": "SOCI M1064",
+     "date": "2026-12-22",
+     "what": "kept SOCI M1064 in Sociology"
+    },
+    {
+     "id": "ANTH M1015",
+     "date": "2026-12-22",
+     "what": "kept ANTH M1015 and also listed it as Native American/American Indian Studies and Ethnic Studies"
+    },
+    {
+     "id": "EDUC M9043",
+     "date": "2026-12-22",
+     "what": "ruled EDUC M9043 to Public Safety"
+    },
+    {
+     "id": "EDUC M9049",
+     "date": "2026-12-22",
+     "what": "ruled EDUC M9049 to Public Safety"
+    },
+    {
+     "id": "HVAC M1082",
+     "date": "2026-12-22",
+     "what": "ruled HVAC M1082 to Steamfitting"
+    },
+    {
+     "id": "CNSM M1020",
+     "date": "2026-12-22",
+     "what": "ruled CNSM M1020 to Industrial Maintenance"
+    },
+    {
+     "id": "COMM M1106",
+     "date": "2026-12-22",
+     "what": "ruled COMM M1106 to Speech Language Pathology: Disabled Student Programs and Services"
+    },
+    {
+     "id": "ENGR M1065",
+     "date": "2026-12-22",
+     "what": "ruled ENGR M1065 to Robotics"
+    },
+    {
+     "id": "CARP M1008",
+     "date": "2026-12-22",
+     "what": "ruled CARP M1008 to Health"
+    },
+    {
+     "id": "COUN M9008",
+     "date": "2026-12-22",
+     "what": "ruled COUN M9008 to Gerontology"
+    },
+    {
+     "id": "COUN M9017",
+     "date": "2026-12-22",
+     "what": "ruled COUN M9017 to Counseling: Mental Health"
+    },
+    {
+     "id": "COUN M9018",
+     "date": "2026-12-22",
+     "what": "ruled COUN M9018 to Counseling: Mental Health"
+    },
+    {
+     "id": "BUSI M9137",
+     "date": "2026-12-22",
+     "what": "ruled BUSI M9137 to Furniture Making"
+    },
+    {
+     "id": "COMM M9022",
+     "date": "2026-12-22",
+     "what": "ruled COMM M9022 to Multimedia"
+    },
+    {
+     "id": "ITIS M1136",
+     "date": "2026-12-22",
+     "what": "ruled ITIS M1136 to Media Production"
+    },
+    {
+     "id": "BIOL M1007",
+     "date": "2026-12-22",
+     "what": "ruled BIOL M1007 to Agriculture"
+    },
+    {
+     "id": "MUSI M1081",
+     "date": "2026-12-22",
+     "what": "ruled MUSI M1081 to Drama/Theater Arts"
+    },
+    {
+     "id": "ITIS M1595",
+     "date": "2026-12-22",
+     "what": "ruled ITIS M1595 to Robotics"
+    },
+    {
+     "id": "PUBS M9001",
+     "date": "2026-12-22",
+     "what": "ruled PUBS M9001 to Disabled Student Programs and Services: Noncredit"
+    },
+    {
+     "id": "PUBS M9002",
+     "date": "2026-12-22",
+     "what": "ruled PUBS M9002 to Disabled Student Programs and Services: Noncredit"
+    },
+    {
+     "id": "PUBS M9003",
+     "date": "2026-12-22",
+     "what": "ruled PUBS M9003 to Disabled Student Programs and Services: Noncredit"
+    },
+    {
+     "id": "PUBS M9005",
+     "date": "2026-12-22",
+     "what": "ruled PUBS M9005 to Disabled Student Programs and Services: Noncredit"
+    },
+    {
+     "id": "PSYC M1119",
+     "date": "2026-12-22",
+     "what": "split PSYC M1119 between Psychology and Emergency Medical Technologies and Kinesiology and Dental Technology and Licensed Vocational Nursing and Physical Therapy Assisting"
+    },
+    {
+     "id": "CDEV M9029",
+     "date": "2026-12-22",
+     "what": "split CDEV M9029 between Child Development/Early Childhood Education and Art and Culinary Arts/Food Technology"
+    },
+    {
+     "id": "RSPT M1064",
+     "date": "2026-12-22",
+     "what": "split RSPT M1064 between Respiratory Technologies and Occupational Therapy Assisting and Physical Therapy Assisting"
+    },
+    {
+     "id": "ETHS M1016",
+     "date": "2026-12-22",
+     "what": "split ETHS M1016 between Ethnic Studies and History"
+    },
+    {
+     "id": "SOCS M1072",
+     "date": "2026-12-22",
+     "what": "split SOCS M1072 between Political Science and Ethnic Studies and Interdisciplinary Studies and Earth Science"
+    },
+    {
+     "id": "CHEM M1089",
+     "date": "2026-12-22",
+     "what": "split CHEM M1089 between Chemistry and Physics/Astronomy"
+    },
+    {
+     "id": "ETHS M1012",
+     "date": "2026-12-22",
+     "what": "split ETHS M1012 between Ethnic Studies and History"
+    },
+    {
+     "id": "HTEC M1015",
+     "date": "2026-12-22",
+     "what": "split HTEC M1015 between Health Care Ancillaries and Nursing"
+    },
+    {
+     "id": "ASTR M1051",
+     "date": "2026-12-22",
+     "what": "split ASTR M1051 between Astronomy and Earth Science"
+    },
+    {
+     "id": "DIES M1029",
+     "date": "2026-12-22",
+     "what": "split DIES M1029 between Diesel Mechanics and Automotive Technology and Electricity"
+    },
+    {
+     "id": "ENGR M1089",
+     "date": "2026-12-22",
+     "what": "split ENGR M1089 between Engineering and Plumbing"
+    },
+    {
+     "id": "HTEC M1072",
+     "date": "2026-12-22",
+     "what": "split HTEC M1072 between Health Care Ancillaries and Respiratory Technologies"
+    },
+    {
+     "id": "HLTH M1219",
+     "date": "2026-12-22",
+     "what": "split HLTH M1219 between Radiological Technology and Diagnostic Medical Technology"
+    },
+    {
+     "id": "AUTO M1304",
+     "date": "2026-12-22",
+     "what": "split AUTO M1304 between Automotive Technology and Construction Technology"
+    },
+    {
+     "id": "BIOL M1268",
+     "date": "2026-12-22",
+     "what": "split BIOL M1268 between Dental Technology and Health Care Ancillaries"
+    },
+    {
+     "id": "HLTH M1113",
+     "date": "2026-12-22",
+     "what": "split HLTH M1113 between Physical Therapy Assisting and Occupational Therapy Assisting"
+    },
+    {
+     "id": "AVIA M1045",
+     "date": "2026-12-22",
+     "what": "split AVIA M1045 between Aviation"
+    },
+    {
+     "id": "CHEM M1093",
+     "date": "2026-12-22",
+     "what": "split CHEM M1093 between Chemistry and Culinary Arts/Food Technology"
+    },
+    {
+     "id": "DANC M1174",
+     "date": "2026-12-22",
+     "what": "split DANC M1174 between Dance and Stagecraft"
+    },
+    {
+     "id": "HEIT M1053",
+     "date": "2026-12-22",
+     "what": "split HEIT M1053 between Health Information Technology and Emergency Medical Technologies and Respiratory Technologies"
+    },
+    {
+     "id": "JOUR M1095",
+     "date": "2026-12-22",
+     "what": "split JOUR M1095 between Journalism and Multimedia"
+    },
+    {
+     "id": "IDST M9324",
+     "date": "2026-12-22",
+     "what": "split IDST M9324 between Developmental Disabilities: Disabled Students Programs and Services and Music"
+    },
+    {
+     "id": "AUTO M1206",
+     "date": "2026-12-22",
+     "what": "split AUTO M1206 between Industrial Safety and Dental Technology"
+    },
+    {
+     "id": "CNSM M1087",
+     "date": "2026-12-22",
+     "what": "split CNSM M1087 between Air Conditioning, Refrigeration, Heating and Industrial Maintenance"
+    },
+    {
+     "id": "INDT M1014",
+     "date": "2026-12-22",
+     "what": "split INDT M1014 between Industrial Technology and Heavy Duty Equipment Mechanics and Aeronautics and Diesel Mechanics and Agricultural Engineering and Automotive Technology"
+    },
+    {
+     "id": "AUTO M1260",
+     "date": "2026-12-22",
+     "what": "split AUTO M1260 between Auto Body Technology and Welding"
+    },
+    {
+     "id": "MANU M1048",
+     "date": "2026-12-22",
+     "what": "split MANU M1048 between Manufacturing Technology and Diesel Mechanics"
+    },
+    {
+     "id": "STMF M1004",
+     "date": "2026-12-22",
+     "what": "split STMF M1004 between Steamfitting and Welding and Automotive Technology"
+    },
+    {
+     "id": "PLMB M1034",
+     "date": "2026-12-22",
+     "what": "split PLMB M1034 between Plumbing and Welding"
+    },
+    {
+     "id": "WELD M1062",
+     "date": "2026-12-22",
+     "what": "split WELD M1062 between Electromechanical Technology and Robotics"
+    },
+    {
+     "id": "SLNA M1070",
+     "date": "2026-12-22",
+     "what": "ruled SLNA M1070 to Media Production"
+    },
+    {
+     "id": "COUN M1190",
+     "date": "2026-12-22",
+     "what": "kept COUN M1190 and also listed it as Addiction Paraprofessional Training"
+    },
+    {
+     "id": "ELEC M9031",
+     "date": "2026-12-22",
+     "what": "ruled ELEC M9031 to Interdisciplinary-Basic Skills: Noncredit"
+    },
+    {
+     "id": "AUTO M1291",
+     "date": "2026-12-22",
+     "what": "ruled AUTO M1291 to Motorcycle Repair"
+    },
+    {
+     "id": "AGRI M1022",
+     "date": "2026-12-22",
+     "what": "ruled AGRI M1022 to Recreation Administration"
+    },
+    {
+     "id": "CULN M1050",
+     "date": "2026-12-22",
+     "what": "ruled CULN M1050 to Agricultural Production"
+    },
+    {
+     "id": "CULN M1069",
+     "date": "2026-12-22",
+     "what": "ruled CULN M1069 to Nutritional Science/Dietetics"
+    },
+    {
+     "id": "BIOL M1221",
+     "date": "2026-12-22",
+     "what": "ruled BIOL M1221 to Agricultural Production"
+    },
+    {
+     "id": "COMM M9001",
+     "date": "2026-12-22",
+     "what": "ruled COMM M9001 to Photography"
+    },
+    {
+     "id": "EDUC M1063",
+     "date": "2026-12-22",
+     "what": "ruled EDUC M1063 to Kinesiology"
+    }
+   ],
+   "prompt": "COBI Courses bot, sweep: Common courses that may be under the wrong common subject on CPL Commons (Curate), under COBI is working on.\nNothing on this job awaits a ruling; the work left is yours.\nMetric: 130 courses ruled, waiting for the next re-mint.\nActed on this Dec 25, 2026: ruled ITIS M1272 to Electronics.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nOwner: CPL curator. Recheck Dec 28, 2026.\nNext need: Curate: COBI is working on it; Connect: waits on Curate.\nHolds: A ruling is saved for the next re-mint, which runs under the re-mint playbook. Nothing moves before it.\nWork the rest and hand back what you found. If an item turns up that needs a ruling, file it unruled; the job returns to the ruling list on its own. A recheck date passing does not bring it back.",
+   "sweep_prompt": "COBI Courses bot, sweep: on CPL Commons (Curate), under COBI is working on: Common courses that may be under the wrong common subject.\nState hash: 7396a49aedc8bca74d019d9c8fdc4f04f18266be4ab1ba472201e82eeea5bb8f. If kb/status/priority_items.json carries a different hash for job misfile when you start, the job moved; read the new item first.\nMetric: 130 courses ruled, waiting for the next re-mint.\nNext need: Curate: COBI is working on it; Connect: waits on Curate.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"misfile\", \"state_hash\": \"7396a49aedc8bca74d019d9c8fdc4f04f18266be4ab1ba472201e82eeea5bb8f\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
+   "owner_bot": {
+    "area": "Courses",
+    "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
+   },
+   "assist_bots": [
+    {
+     "area": "Subjects",
+     "id": "fc69e60c-acc4-43ab-a643-bdcb91bc21f2"
+    }
+   ],
+   "state_hash": "7396a49aedc8bca74d019d9c8fdc4f04f18266be4ab1ba472201e82eeea5bb8f",
+   "live_overlay": "the rulings in kb/reference/misfile_rulings.json, and any newer Courses List ruling read live (kb_curation, field ccr_procedure_request, Range-paged): a ruled course leaves the count, and the job leaves the numbered list once every course is ruled"
   },
   {
    "id": "signin",
@@ -3988,8 +4061,8 @@
     "remint",
     "foldlook",
     "foldretire",
-    "misfile",
-    "doubt"
+    "doubt",
+    "misfile"
    ],
    "pillars": {
     "Collect": "done",
@@ -4158,7 +4231,7 @@
   },
   {
    "card": "cr",
-   "goal": "Every CR row has one settled wording: MAP matches ACE, a logged light fix makes it match, or the difference is recorded with its cause.",
+   "goal": "Every CR row has one curated wording: MAP matches ACE, a logged light fix makes it match, or the difference is recorded with its cause.",
    "lines": [
     {
      "label": "MAP credit-recommendation pairs whose wording matches ACE's text (exactly, or in type only)",
