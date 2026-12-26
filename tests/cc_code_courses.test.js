@@ -7,6 +7,7 @@
 //   (D) a code with more than 40 courses shows 40 and a button for the rest;
 //   (E) a code with no course on file says so, and so does a file that cannot be read, until Refresh reads it again;
 //   (F) a college's course file is read once, and only when a code's details are on the page;
+//   (H) a code only the catalog prints counts the catalog's courses, and the link to its catalog page shows the site, not the whole address;
 //   (G) a person who arrives signed out at a code's address and then signs in gets that code, a space in it or not.
 //   Run: node tests/cc_code_courses.test.js
 "use strict";
@@ -97,6 +98,12 @@ function mount(out) {
   if (q.$("#ccol-refresh")) q.$("#ccol-refresh").click();
   await settle(); await settle();
   check("(E) ⭐ and Refresh reads it again", q.lines().length === math.list.length, q.lines().length + " | " + txt(q.box()).slice(0, 80));
+  const I = {}; T.columns.forEach((c, i) => { I[c] = i; });
+  const only = T.colleges.map((x) => { const r = x.rows.filter((y) => y[I.side] === "catalog" && y[I.catalog_courses] > 0 && /^https?:/.test(y[I.address] || ""))[0]; return r && { slug: x.slug, college: x.college, code: r[CODE], n: r[I.catalog_courses], at: r[I.address] }; }).filter(Boolean)[0];
+  await p.open(only);
+  const cells = Array.from(p.$(".ccol-table tbody tr").children).map(txt), link = p.$('#ccol-panel a[href="' + only.at + '"]') || p.$('a[href="' + only.at + '"]');
+  check("(H) ⭐ a code only the catalog prints counts the catalog's courses, never 0: " + only.code + ", " + only.college, cells[cells.length - 1] === String(only.n), cells.join(" | "));
+  check("(H) ⭐ the link to its catalog page shows the site, and its spoken name starts with it", !!link && txt(link) === new URL(only.at).hostname.replace(/^www\./, "") && link.getAttribute("aria-label").indexOf(txt(link)) === 0, link && txt(link));
   for (const code of ["MATH", "A S L"]) {
     const x = pick((c, L) => c === code && L.length > 0 && L.length <= 40) || math, o = mount(true);
     await o.open(x);

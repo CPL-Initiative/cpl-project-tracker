@@ -513,7 +513,7 @@
       var d = o.d, none = d.title_state === "not_a_subject", common = none ? "" : d.common || "", p = common ? codePick(d, null, o.call) : null, sure = /^(person|statewide_filing)$/.test(d.common_source) ? 100 : p && p.conf;
       return { slug: o.x.slug, college: o.x.college, code: d.code, name: d.printed_name || "", common: common, subject: common ? named[common] || d.discipline || "" : "",
         from: common ? CODE_FROM[d.common_source] || "" : "", sure: common ? sure : null, credit: d.credit_courses || 0, noncredit: d.noncredit_courses || 0, categories: d.categories || [],
-        side: d.side, address: /^https?:\/\//i.test(d.address || "") ? d.address : "", nameFrom: NAME_FROM[d.title_source] || d.title_source || "", none: none, open: codeOpen(d, o.call) };
+        catalog: d.side === "catalog" ? d.catalog_courses || 0 : 0, side: d.side, address: /^https?:\/\//i.test(d.address || "") ? d.address : "", nameFrom: NAME_FROM[d.title_source] || d.title_source || "", none: none, open: codeOpen(d, o.call) };
     });
   }
   function codesItems(F, all) {

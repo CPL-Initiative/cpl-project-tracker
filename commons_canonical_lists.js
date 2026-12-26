@@ -1436,6 +1436,8 @@
     });
     return box;
   }
+  /* The site an address is on, for a link's words: some catalog addresses run to 161 characters. */
+  function siteOf(u) { return String(u).replace(/^https?:\/\/(www\.)?/i, "").split(/[/?#]/)[0]; }
   /* The courses a college files under one code of its own, from that college's file, read when a code's details first ask for it. The file's
      M-IDs are the state list's of July 2026, before the re-mints, so none is shown (coci_lookup.js says the same of its list). */
   var CODE_COURSES = {}, FIRST_COURSES = 40;
@@ -1972,7 +1974,7 @@
       var rows = L.rows(F).map(function (c) {
         var stands = c.none ? "Not a subject" : c.common ? c.common + (c.subject ? " " + c.subject : "") : c.credit ? "None yet" : c.noncredit ? "None, noncredit only" : "None yet";
         return {
-          title: c.code + (c.name ? " · " + c.name : ""), uid: "local:" + c.slug + "|" + c.code, code: c.code, college: c.college, slug: c.slug, common: c.common, address: c.address, statusRaw: "", stands: stands, sure: c.sure, n: c.credit + c.noncredit,
+          title: c.code + (c.name ? " · " + c.name : ""), uid: "local:" + c.slug + "|" + c.code, code: c.code, college: c.college, slug: c.slug, common: c.common, address: c.address, statusRaw: "", stands: stands, sure: c.sure, n: c.credit + c.noncredit + c.catalog,
           credit: c.credit, noncredit: c.noncredit, side: c.side, none: c.none, open: c.open,
           fields: fieldsOf([
             ["Local subject code", c.code],
@@ -1984,6 +1986,7 @@
             ["Confidence", c.sure == null ? "" : c.sure + " of 100"],
             ["Credit courses", c.credit ? fmt(c.credit) : ""],
             ["Noncredit courses", c.noncredit ? fmt(c.noncredit) : ""],
+            ["Courses in the catalog", c.catalog ? fmt(c.catalog) : ""],
             ["Where it is listed", c.side === "both" ? "The college's catalog and the state course list" : c.side === "catalog" ? "The college's catalog only" : "The state course list only"]
           ])
         };
@@ -4805,7 +4808,7 @@
       if (behind && behind.ids.length) addItem("In MAP", "", mapIdsBlock(behind.ids));
     }
     if (tab === "local_codes") {
-      if (selected.address) addItem("Catalog page", "", el("p", { class: "ccol-dd" }, [el("a", { href: selected.address, target: "_blank", rel: "noopener noreferrer", text: selected.address, "aria-label": selected.college + "'s catalog page for " + selected.code + ", opens in a new tab" })]));
+      if (selected.address) addItem("Catalog page", "", el("p", { class: "ccol-dd" }, [el("a", { href: selected.address, target: "_blank", rel: "noopener noreferrer", text: siteOf(selected.address), "aria-label": siteOf(selected.address) + ", " + selected.college + "'s catalog page for " + selected.code + ", opens in a new tab" })]));
       if (selected.credit) addItem("Curate it", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-code-round", href: jobTable().address("codes") + "/" + encodeURIComponent(selected.code + ", " + selected.college),
         text: selected.common ? "Change its common subject or its name" : "Give it a common subject or correct its name" }))]));
       if (selected.common) addItem("Every local code under this common subject", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", href: "#commons/lists/local_codes/under/" + selected.common, text: selected.stands }))]));
