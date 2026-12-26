@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (22:45Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (22:48Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **22:48Z: PRESENTER BRANCH accessibility green** (pathway, pathway-dark, steps-dark). `cc1/ready_cards.md` is written for #5554 (head `8a95f2ed`): post it once `sweep_oc3` is *done* with no red and the outside `test` is green. For #5555 write the same line for head `15db839e`.
 - **22:45Z: THE COURSES RULINGS ARE [#5555](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5555)** (draft, `cobix-review`, head `15db839e`, NO `.apply` line, so merging writes nothing). NEXT: when its outside `test` is green, mark ready and post the Ready line. After it merges: Sam's typed yes in session, a fresh live read, then a one-line `.apply` PR. The lane line is in `common-subjects-reference.md` (19,865 bytes).
 - **22:44Z: THE COUNTS HELPER WAITS ON A PERMISSION PROMPT** (one read-only count on the live database). Sam told in chat, once. It cannot go on until he presses Allow; a message from me does not answer it. If it never comes: the query's twin can run from my side in one read with the same text (it is in the helper's own record), and I finish `wt_pr2` myself.
 - `claude/courses-rulings-dec26`: the two rulings files have their `withhold` lines; `pages_allowlist` checked.
