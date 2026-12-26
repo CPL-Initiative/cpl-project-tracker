@@ -121,11 +121,11 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   const skyRow = H2.ext.view("hunts").querySelector("tbody tr");
   check("(5) a file row whose owner says Sky renders COBI, and so does its folded seed",
     /Owner: COBI \(reader fix\)/.test(txt(skyRow)) && /Owner: COBI, as Sam's delegate/.test(txt(skyRow)) && !/\bSky\b/.test(txt(skyRow)), txt(skyRow));
-  // (6) the three blocked-program rows show both counts, each beside its source.
+  // (6) the three blocked-program rows show both counts, each beside its source (COBI's once main has rebuilt the file, 2026-12-26).
   const progRows = Array.from(H.ext.view("hunts").querySelectorAll('tbody tr[data-kind="programs_blocked_site"]'));
   check("(6) ⭐ each blocked-program row shows both counts with their sources and the reconcile note", progRows.length === 3 && progRows.every((tr) => {
     const c = Array.from(tr.querySelectorAll(".hunt-count")).map(txt);
-    return c.length === 2 && /^Programs on a blocked host: \d+ \(COBIx's item 1 CSV/.test(c[0]) && /^Active programs with no page found: \d+ \(Active programs with no page found in kb\/program_requirements_college\//.test(c[1])
+    return c.length === 2 && /^Programs on a blocked host: \d+ \(COBIx?'s item 1 CSV/.test(c[0]) && /^Active programs with no page found: \d+ \(Active programs with no page found in kb\/program_requirements_college\//.test(c[1])
       && /reconcile once item1_sort_20261202\.csv is committed/.test(txt(tr.querySelector(".hunt-count-note")));
   }), progRows.map((tr) => Array.from(tr.querySelectorAll(".hunt-count")).map(txt)));
 

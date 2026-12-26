@@ -143,16 +143,27 @@ check("(8) the owner follows the path state: blocked, route found not built, and
 check("(8) a college with no path state falls to the source hunt, never the nightly read",
       H.OWNER["outline_source"] == "COBI (the source hunt)" and H.OWNER["outline_reread"] == "COBI (the source hunt)")
 _name = re.compile(r"COBIx|(?<!Concentric )\bSky\b|\bSam\b|\bMalone\b|\bPedro\b|\d\d:\d\d(?::\d\d)?Z")
-_words = [(y.get("key") or r["key"], k, y[k]) for r in _fresh for y in [r] + (r.get("also") or []) for k in H8.SHOWN if isinstance(y.get(k), str)]
+_words = [(y.get("key") or r["key"], k, y[k]) for r in _fresh for y in [r] + (r.get("also") or []) for k in H8.SHOWN + ("owner",) if isinstance(y.get(k), str)]
+_words += [(y.get("key") or r["key"], "examples", e) for r in _fresh for y in [r] + (r.get("also") or []) for e in y.get("examples") or [] if isinstance(e, str)]
+_words += [(y.get("key") or r["key"], k, z[f]) for r in _fresh for y in [r] + (r.get("also") or [])
+           for k, f, zs in [("frees", "what", [y.get("frees")]), ("counts", "source", y.get("counts") or [])] for z in zs if isinstance(z, dict) and isinstance(z.get(f), str)]
 _seen = [(key, k, _name.search(v).group(0)) for key, k, v in _words if _name.search(v)]
-check("(9) no row's words name a person, Sky or COBIx, or tell the time in UTC", len(_words) > 600 and not _seen, _seen[:4])
+check("(9) no row's words name a person, Sky or COBIx, or tell the time in UTC", len(_words) > 600 and {k for _, k, _w in _words} >= {"reason", "owner", "examples", "frees", "counts"} and not _seen, _seen[:4])
+_half = [(key, k, v[:90]) for key, k, v in _words if re.search(r"\d:\d{1,2}(?::\d\d)? (?:AM|PM) PT", re.sub(r"(?<![\d:])\d{1,2}:\d\d (?:AM|PM) PT", "", v))]
+check("(9) no clock time is half changed: 07:03:15Z once read 07:7:15 PM PT (COBIx on #5505)", not _half, _half[:3])
 _seeds = json.dumps([H8.seed_rows(_root)])
 check("(9) the seeds still hold the words as they were filed, so the check above has something to clean", bool(_name.search(_seeds)))
 for _said, _want in [
         ("Read again at 2026-12-06T06:30Z. Sam said yes.", "Read again at 2026-12-05, 10:30 PM PT. The CPL curator said yes."),
         ("the 06:12Z firing of 2026-12-09", "the 10:12 PM PT run of 2026-12-08"), ("2026-12-06 (S776n, the 10:12Z firing): read", "2026-12-06 (S776n, the 2:12 AM PT run): read"),
         ("live at 18:47Z Dec 13", "live at 10:47 AM PT Dec 13"), ("Sky asks COBIx; Sam's list, with Malone", "COBI asks COBI; the CPL curator's list, with the MAP team"),
-        ("Concentric Sky hosts it; Skyline College", "Concentric Sky hosts it; Skyline College")]:
+        ("Concentric Sky hosts it; Skyline College", "Concentric Sky hosts it; Skyline College"),
+        ("2026-12-06 (S776n, 06:12Z firing)", "2026-12-05 (S776n, 10:12 PM PT run)"), ("07:03Z Dec 18: eight reads", "11:03 PM PT Dec 17: eight reads"),
+        ("the 00:00Z hour of Jan 1", "the 4:00 PM PT hour of Dec 31"), ("Jan 1, 2027, 02:10Z", "Dec 31, 2026, 6:10 PM PT"), ("Mar 1, 2026 at 02:10Z", "Feb 28, 2026 at 6:10 PM PT"),
+        ("16:20Z Dec 17", "8:20 AM PT Dec 17"), ("200 at 07:03:15Z, then 503", "200 at 11:03 PM PT, then 503"), ("07:03:15.221Z Dec 18", "11:03 PM PT Dec 17"),
+        ("2026-12-06 07:03:15Z", "2026-12-05 11:03 PM PT"), ("the 06:12:10Z firing of 2026-12-09", "the 10:12 PM PT run of 2026-12-08")]:
     check("(9) %s" % _said, H8.shown_words(_said) == _want, H8.shown_words(_said))
+check("(9) an owner says COBI for either internal name, and the role for a person", [H8.shown_owner(x) for x in ("Sam/COBIx", "COBIx or Sky", "Sky (Programs)", "")]
+      == ["the CPL curator or COBI", "COBI", "COBI (Programs)", "COBI"], [H8.shown_owner(x) for x in ("Sam/COBIx", "COBIx or Sky", "Sky (Programs)", "")])
 print("\n" + ("%d FAILED" % len(FAILS) if FAILS else "all passed"))
 sys.exit(1 if FAILS else 0)
