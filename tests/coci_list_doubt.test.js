@@ -248,8 +248,9 @@ function rule(t, value, words, similar) {
     const sky = p0.querySelector(".ccl-pn-sky");
     check("(9) and Open in SkyView has a line of its own", !!sky && /^Open ENGL M1001 in SkyView$/.test(txt(sky)));
     t.d.querySelector(".ccl-wrap").scrollTop = 140;
-    rule(t, "unsure", "", false);
-    await until(() => /Marked not sure/.test(txt(panel(t.d))));
+    Array.from(t.d.querySelectorAll("tr .ccl-row-acts button")).find((b) => txt(b) === "Accept" && /College Composition/.test(txt(b.closest("tr")))).click();
+    await until(() => t.writes.some((w) => w.body.field === "mid_member_confirm"));
+    await sleep(20);
     check("(9) ⭐ after a save the list stays where it was, never back at its top row", t.d.querySelector(".ccl-wrap").scrollTop === 140,
       "scrollTop " + t.d.querySelector(".ccl-wrap").scrollTop);
     check("(9) and the row acted on is still the current one", !!cur() && /College Composition/.test(txt(cur())));
