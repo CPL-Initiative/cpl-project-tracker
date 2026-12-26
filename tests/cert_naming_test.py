@@ -143,7 +143,7 @@ def fixture(root, overlay=None):
     write(os.path.join(root, "kb", "unclassified_assignments.json"),
           {"assignments": {"Smog check local": {"unified_title": "Smog Check Inspector", "issuing_agency": "Bureau of Automotive Repair"}}})
     write(os.path.join(root, "kb", "exhibits_review.json"), {"held": [{"raw": "Held", "title": "Held Proposal", "issuer": ""}]})
-    write(os.path.join(root, "kb", "exhibits_adoption.json"), {"credentials": {"ASE A5 — Brakes": {"a": {"3": [], "9": []}}}})
+    write(os.path.join(root, "kb", "exhibits_adoption.json"), {"colleges": ["College %d" % n for n in range(10)], "credentials": {"ASE A5 — Brakes": {"a": {"3": [], "9": []}}}})
     write(os.path.join(root, "kb", "exhibits_sweep.json"),
           {"cards": [{"current": "Automotive Technology (ASE P1 Medium-Heavy Truck Parts Specialist certification)"}]})
     write(os.path.join(root, "kb", "credential_review_overlay.json"), {"overrides": overlay or {}})
@@ -220,7 +220,7 @@ check("a title whose exhibits were assessed by the issuer and by a college is mi
 tmp2 = tempfile.mkdtemp(prefix="cert-naming-paths-")
 try:
     fixture(tmp2)
-    write(os.path.join(tmp2, "kb", "exhibits_adoption.json"), {"credentials": {"ASE A5 — Brakes": {
+    write(os.path.join(tmp2, "kb", "exhibits_adoption.json"), {"colleges": ["College %d" % n for n in range(10)], "credentials": {"ASE A5 — Brakes": {
         "a": {"3": []}, "x": [["MAPICI-ASE5-1-001", "ASE A5", 3.0], ["MAPCXS-BRAK-1-001", "Brakes Cx", 3.0]]}}})
     d3 = rel.build(tmp2)
     row = {r[0]: r for r in d3["titles"]}["ASE A5 — Brakes"]

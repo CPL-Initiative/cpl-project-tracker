@@ -610,8 +610,12 @@ with tempfile.TemporaryDirectory() as td:
 # ── S755: the Commons front page's figures follow their files, never a constant ──
 CL = data.get("credential_list") or {}
 _crd = B.js_object(ROOT, "credential_reference_data.js")
-_map = B.load_json(ROOT, "kb/exhibits_adoption.json")["credentials"]
-_sizes = [n for n in (len((_map.get(_t["ut"]) or {}).get("a") or {}) for _t in _crd["unified_titles"]) if n]
+_rec = B.load_json(ROOT, "kb/exhibits_adoption.json")
+_map = _rec["credentials"]
+# Cal State LA is on MAP and is not a community college, so no count of colleges holds it.
+_out = {str(_rec["colleges"].index(x["name"])) for x in B.load_json(ROOT, "kb/non_ccc_institutions.json")["institutions"]
+        if x["name"] in _rec["colleges"]}
+_sizes = [n for n in (len(set((_map.get(_t["ut"]) or {}).get("a") or {}) - _out) for _t in _crd["unified_titles"]) if n]
 check("the credential list's titles and lines are the reference's, and its colleges are MAP's: with credit, by college count",
       CL.get("of") == _crd["_stats"]["unified_titles"] and CL.get("credit") == len(_sizes) and CL.get("colleges_from") == "kb/exhibits_adoption.json"
       and CL.get("one") == _sizes.count(1) and CL.get("eleven") == sum(1 for n in _sizes if n >= 11) and CL.get("max") == max(_sizes)
@@ -630,7 +634,7 @@ _none = _F.build(ROOT)["exhibits"]["nocredit"]
 check("the list of titles no college gives credit for is the count's own remainder, and MAP names a college for none of them",
       len(_none) == CL.get("of") - CL.get("credit") > 0 and not any((_map.get(t) or {}).get("a") for t in _none), len(_none))
 with tempfile.TemporaryDirectory() as _nd:
-    for _p, _v in (("kb/exhibits_adoption.json", {"credentials": {"Tied": {"a": {"4": [3, [["WELD 1", "3 hours"]]]}}, "Local only": {"a": {"4": [3, [["CADD 14", "3 hours"]]], "9": [2, []]}}, "Listed": {"a": {}, "c": {"4": []}}}}),):
+    for _p, _v in (("kb/exhibits_adoption.json", {"colleges": ["College %d" % n for n in range(10)], "credentials": {"Tied": {"a": {"4": [3, [["WELD 1", "3 hours"]]]}}, "Local only": {"a": {"4": [3, [["CADD 14", "3 hours"]]], "9": [2, []]}}, "Listed": {"a": {}, "c": {"4": []}}}}),):
         os.makedirs(os.path.dirname(os.path.join(_nd, _p)), exist_ok=True)
         json.dump(_v, open(os.path.join(_nd, _p), "w"))
     _line = [{"cid": "WELD M1000", "local": [{"colleges": ["One College"]}]}]
