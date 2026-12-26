@@ -103,6 +103,34 @@ with tempfile.TemporaryDirectory() as t:
     check("FAIL-OPEN: with no pin it exits 0, says so, and leaves the tree untouched",
           r.returncode == 0 and "no status pin yet" in r.stdout and st == "", (r.stdout, st))
 
+# S879 (run 51917882271): a person changed how the status file is built, a bot rebuilt it, and the pin put the older
+# file back beside the new test. One small repository for each case: nobody, then the builder, then a file it counts.
+BUILDER, SKILLS = "kb/_build_commons_status.py", "library/adopt/credential_skills.json"
+for who, path in (("nobody", None), ("the builder", BUILDER), ("the skills file it counts", SKILLS)):
+    with tempfile.TemporaryDirectory() as t:
+        sh("git init -q --bare origin.git && git clone -q origin.git w", t, check_rc=False)
+        w = os.path.join(t, "w")
+        sh("git checkout -q -b main && mkdir -p kb/status library/adopt", w)
+
+        def write(pairs):
+            for f, v in pairs:
+                open(os.path.join(w, f), "w").write(v)
+
+        write((("kb/status/commons.json", "c1"), ("kb/it_ai_credential_catalog.json", "k1"), (BUILDER, "b1"), (SKILLS, "s1")))
+        commit(w, "samueltlee", "base")
+        sh("git push -q origin main && git push -q origin main:refs/tags/ci-pin-status-green", w)
+        write(((path or "note.md", "person"),))
+        commit(w, "samueltlee", "human")
+        write((("kb/status/commons.json", "c2"), ("kb/it_ai_credential_catalog.json", "k2")))
+        commit(w, "github-actions[bot]", "rebuilt")
+        sh("git push -q origin main && git clone -q --depth=1 -b main file://%s/origin.git ../ci" % t, w, check_rc=False)
+        ci = os.path.join(t, "ci")
+        r = sh("bash " + SCRIPT, ci, {"GITHUB_EVENT_NAME": "push", "GITHUB_STEP_SUMMARY": ""}, check_rc=False)
+        got = [open(os.path.join(ci, f)).read() for f in ("kb/status/commons.json", "kb/it_ai_credential_catalog.json")]
+        check("⭐ %s changed by a person since the pin: the status file and its catalog read %s"
+              % (who, "the rebuilt copies" if path else "their pinned copies"),
+              r.returncode == 0 and got == (["c2", "k2"] if path else ["c1", "k1"]), (got, r.stdout))
+
 js = open(os.path.join(ROOT, ".github", "workflows", "js-tests.yml")).read()
 live_wf = open(os.path.join(ROOT, ".github", "workflows", "live-data-checks.yml")).read()
 uses = [m.start() for m in re.finditer(r"scripts/pin_status_data\.sh", js)]

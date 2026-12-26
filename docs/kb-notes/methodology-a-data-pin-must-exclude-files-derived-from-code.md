@@ -1,7 +1,7 @@
 ---
 title: A data pin must exclude files derived from code
 created: 2026-12-13
-updated: 2026-12-15
+updated: 2026-12-26
 tags: [methodology, ci, generated-files]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -45,6 +45,11 @@ pin `5676afc7`, so in CI no story had a logo and the test failed only there (run
 data a job writes passes locally and fails under the pin. Give it its own fixture (here, a logo set on the tab's own
 copy of the stories), and reproduce a CI-only failure with `bash scripts/pin_status_data.sh` in a scratch worktree.
 Lessons: [`ci_merge_lessons`](../ci_merge_lessons.md), *S817*.
+
+**A changed builder is the same trap (S879, 2026-12-26, run 51917882271).** A person changed how a status file is
+counted, a bot rebuilt the file, and the pin put the older count back beside the new test, so `main` went red while
+every pull request stayed green (a pull request's fast job reads no pin). A set in `BUILT_SETS` therefore names its
+builder and any file a person edits that it counts: a change to one keeps the whole set current.
 
 ## When this applies (and when it doesn't)
 
