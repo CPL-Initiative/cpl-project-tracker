@@ -916,6 +916,8 @@
      a person's save is terminal (CLAUDE.md, Person-settled wins). */
   var FIELD_REVIEWED_MARKER = "reviewed_marker";   // the retired Credential Reference tab's Mark reviewed
   var REVIEW_FIELDS = {};
+  [FIELD_TITLE, FIELD_CRED_TITLE, FIELD_CRED_ISSUER, FIELD_CRED_TRAINER, FIELD_CRED_SITES, FIELD_CRED_SUBJ, FIELD_CRED_FAMILY,
+    FIELD_MERGE_CONFIRM, FIELD_FOLD_RESOLUTION, FIELD_REVIEWED_MARKER].forEach(function (f) { REVIEW_FIELDS[f] = true; });
   function liveStamp(o, field, value, by, at) {
     if (!REVIEW_FIELDS[field] || !String(value == null ? "" : value).trim() || !by) return;
     var person = !/@bot$/.test(String(by)), was = o.stamp;
@@ -3673,6 +3675,15 @@
     if (v === "cpl-ai") { state.cplAiCode = parts[2] ? decodeURIComponent(parts[2]) : null; loadCplAi(); }
     return true;
   }
+  /* The view a sign-in link returns to (cpl_session.js viewAddress): the address routeFromHash reads, built from
+     what is on screen. Reads state.ls without listState(), so asking never creates or consumes List state. */
+  if (window.CPL_SESSION && CPL_SESSION.viewAddress) CPL_SESSION.viewAddress("exhibits", function () {
+    var v = state.view, f = state.ls && state.ls.f;
+    if (v === "list") return "exhibits/list" + (f ? "/" + f : "");
+    if (v === "rules" || v === "requests") return "exhibits/" + v;
+    if (v === "cpl-ai") return window.CPL_EXHIBITS_CPLAI ? window.CPL_EXHIBITS_CPLAI.address() : "exhibits/cpl-ai";
+    return "exhibits";
+  });
   function boot() {
     if (booted) return Promise.resolve();
     booted = true;
