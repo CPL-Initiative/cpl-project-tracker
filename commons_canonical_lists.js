@@ -607,7 +607,7 @@
   }
   /* Why a press may not save now, or "". A save made before the saved titles are read could replace one unseen. */
   function exhStop(row) {
-    if (!row.pending) return "This title is already in the reference. Rename or combine it on the Exhibits tab.";
+    if (!row.pending) return "This title is already in the reference. Correct it, in its details, renames it or joins it to another.";
     var off = state.readOff.exhibits;
     if (off === "reading") return "Saving waits until the saved titles are read.";
     if (off) return "Saving is off: the titles saved since this list was built could not be read, and a save could replace one. Reload to read them.";
@@ -624,7 +624,7 @@
   function exhRename(row, title) {
     var p = row.pending;
     if (title === p.current) return exhKept(row);
-    if (exhNameTaken(row, title)) return { error: title + " is already in the reference. A rename here keeps two titles apart; combining them is a decision for the List on the Exhibits tab." };
+    if (exhNameTaken(row, title)) return { error: title + " is already in the reference. A rename here keeps two titles apart; to join them, look this one up under Correct an exhibit title." };
     return { put: [{ course_id: CRED_PREFIX + p.current, field: CRED_TITLE, value: title, stamp: true }], shown: title };
   }
   function exhKept(row) {
@@ -2451,7 +2451,7 @@
       "#ccol-round{margin:8px 0 14px;line-height:1.45;}#ccol-round p{margin:0 0 6px;}.ccol-round-of{margin:0 0 8px;padding-left:18px;}",
       ".ccol-round-read{display:flex;align-items:center;gap:10px;margin:0 0 6px;}.ccol-round-read>:first-child{flex:0 0 auto;}.ccol-round-read>:last-child{min-width:0;}",
       ".ccol .ccol-next[disabled]{background:var(--cmn-head-bg);border-color:var(--cmn-line);color:var(--cmn-muted);cursor:default;}",
-      "#ccol-round .ccol-next{height:auto;text-align:left;}.ccol-lookup{align-items:center;margin:0 0 8px;}.ccol-lookup .ccol-find{flex:1 1 9ch;min-width:9ch;max-width:16ch;}.ccol-round-form{margin:8px 0 0;}.ccol-round-form .ccol-ai-pick{display:block;margin:0 0 8px;}.ccol-round-form .ccol-find{box-sizing:border-box;width:100%;max-width:none;}",
+      "#ccol-round .ccol-next{height:auto;text-align:left;}.ccol-lookup{align-items:center;margin:0 0 8px;}.ccol-lookup .ccol-find{flex:1 1 9ch;min-width:9ch;max-width:16ch;}.ccol-lookup.ccol-long .ccol-find{flex-basis:24ch;max-width:52ch;}.ccol-round-form{margin:8px 0 0;}.ccol-round-form .ccol-ai-pick{display:block;margin:0 0 8px;}.ccol-round-form .ccol-find{box-sizing:border-box;width:100%;max-width:none;}",
       ".ccol-card{border:1px solid var(--cmn-line);border-radius:8px;padding:8px 10px;margin:0 0 8px;}",
       /* AI Assist leads each Curate card as a filled Chancellor's Office blue button (Sam, 2026-12-22: he could not
          find the underlined word at the card's foot). White on --seal-blue is 12.9:1; the border takes
@@ -3405,12 +3405,12 @@
   }
   /* A round that reads its items when someone looks one up: the box stays until they arrive. quiet is an arrival by address, which moves no focus. */
   function roundWait(st, sought, got, quiet) {
-    st.busy = true; st.msg = "Reading the common courses.";
+    st.busy = true; st.msg = "Reading " + (st.K.reads || "the common courses") + ".";
     got.then(null, function () { return null; }).then(function (g) {
       st.busy = false;
       if (state.round !== st || st.sought !== sought) return;
       if (g && g.items.length) { state.seek = st.found = sought; roundFresh(st, g.items); st.msg = g.n > g.items.length ? "The first " + fmt(g.items.length) + " of " + fmt(g.n) + " that match. Add a word to narrow it." : ""; }
-      else st.msg = g ? st.K.none(sought) : "The common courses could not be read. Press Find to try again.";
+      else st.msg = g ? st.K.none(sought) : "T" + (st.K.reads || "the common courses").slice(1) + " could not be read. Press Find to try again.";
       noteAddress();
       if (!state.host) return;
       if (quiet) paint(); else repaint(g && g.items.length ? "#ccol-round" : "#ccol-find");
@@ -3420,7 +3420,7 @@
   function roundFind(st, text) { var got = roundSeek(st, text); noteAddress(); repaint(got ? "#ccol-round" : "#ccol-find"); }
   function findForm(st) {
     var box = el("input", { type: "text", class: "ccol-find", id: "ccol-find", value: st.sought || "", autocomplete: "off" }), go = el("button", { type: "submit", class: "ccol-word", text: "Find" });
-    var f = el("form", { class: "ccol-ai-acts ccol-lookup" }, [el("label", { for: "ccol-find", text: st.K.find }), box, go,
+    var f = el("form", { class: "ccol-ai-acts ccol-lookup" + (st.K.ask ? " ccol-long" : "") }, [el("label", { for: "ccol-find", text: st.K.find }), box, go,
       st.found && !st.K.ask ? wordBtn("Back to the list", function () { state.round = null; state.seek = ""; noteAddress(); repaint("#ccol-round"); }, { id: "ccol-find-back" }) : null]);
     f.addEventListener("submit", function (ev) { ev.preventDefault(); if (!st.busy) roundFind(st, box.value); });
     return f;
@@ -3438,19 +3438,33 @@
   }
   function editFrom(st, x, ans) {
     var to = ans.to || [], one = !!st.K.one, first = one ? st.K.one(x, x.open[0].id, function () { return ""; }).other : x.other;
-    st.edit = { ruling: first || ans.ruling, to: to.slice(0, 1), secondary: [], words: "", of: (x.courses || []).map(function () { return ans.ruling === "split" ? "" : to[0] || x.now; }), keeps: ans.ruling === "split" ? to[0] : "", hint: ans.ruling === "split" ? to : [],
+    st.edit = { ruling: first || ans.ruling, to: to.slice(0, 1), secondary: [], words: "", lines: {}, of: (x.courses || []).map(function () { return ans.ruling === "split" ? "" : to[0] || x.now; }), keeps: ans.ruling === "split" ? to[0] : "", hint: ans.ruling === "split" ? to : [],
       course: one ? x.open[0].id : "" };
   }
   /* The form's answer in the shape the job saves; a split's subjects run in the order of its courses, the one that keeps the number first. */
   function roundAnswer(st, x) {
     var E = st.edit, ans = { ruling: E.ruling, to: E.to.filter(Boolean), secondary: E.ruling === "move" ? E.secondary.filter(Boolean) : [], words: E.words.trim() };
     if (E.ruling === "name") ans.name = (E.name == null ? x.name || "" : E.name).trim().replace(/\s+/g, " ");
+    if ((st.K.lines || {})[E.ruling]) ans.lines = (E.lines[E.ruling] || (x.lines || {})[E.ruling] || []).map(function (n) { return n.trim().replace(/\s+/g, " "); }).filter(function (n, i, all) { return n && all.indexOf(n) === i; });
     if (E.ruling === "split") {
       var subs = E.of.filter(function (n, i, all) { return n && all.indexOf(n) === i; }), keeps = subs.indexOf(E.keeps) >= 0 ? E.keeps : subs[0];
       ans.to = subs.filter(function (n) { return n === keeps; }).concat(subs.filter(function (n) { return n !== keeps; }));
       ans.parts = ans.to.map(function (n) { return { subject: n, keeps_number: n === keeps, courses: x.courses.filter(function (c, i) { return E.of[i] === n; }).map(function (c) { return c.college + " " + c.code; }) }; });
     }
     return ans;
+  }
+  /* An answer of one or more names, each in a box of its own, with an empty one after the last. The names already on file are offered as you type. */
+  function lineBoxes(box, E, it, L, typed) {
+    var own = E.lines[E.ruling] = E.lines[E.ruling] || (it.lines[E.ruling] || []).slice(), many = own.filter(Boolean).length + 1, known = el("datalist", { id: "ccol-round-known" });
+    (it.ref[L.known] || []).forEach(function (n) { known.appendChild(el("option", { value: n })); });
+    box.appendChild(known);
+    function line(i) {
+      var n = el("input", { class: "ccol-find", id: "ccol-round-line-" + i, list: "ccol-round-known", autocomplete: "off", maxlength: "160", value: own[i] || "" });
+      n.addEventListener("input", function () { own[i] = n.value; if (i === many - 1 && n.value) { many++; row.parentNode.insertBefore(line(i + 1), row.nextSibling); } typed(); });
+      var row = el("label", { class: "ccol-ai-pick" }, [el("span", { text: i ? L.more : L.label }), n]);
+      return row;
+    }
+    for (var i = 0; i < many; i++) box.appendChild(line(i));
   }
   function roundForm(st, x, press, titleOf) {
     var E = st.edit, sub = st.K.one ? st.K.one(x, E.course, titleOf) : null, it = sub || x, K = sub ? sub.round : st.K, box = el("div", { class: "ccol-round-form", role: "group", "aria-label": "Your answer" }), subjects = [["", "Choose a common subject"]].concat(Object.keys(st.names).map(function (n) { return [n, st.names[n]]; }));
@@ -3474,9 +3488,11 @@
     }
     if (E.ruling === "name") {
       var nm = el("input", { class: "ccol-find", id: "ccol-round-name", maxlength: "100", value: E.name == null ? it.name || "" : E.name });
-      nm.addEventListener("input", function () { E.name = nm.value; });
+      nm.addEventListener("input", function () { E.name = nm.value; typed(); });
+      if (K.names) { nm.setAttribute("list", "ccol-round-known"); nm.setAttribute("maxlength", "160"); box.appendChild(el("datalist", { id: "ccol-round-known" }, it.ref[K.names].map(function (n) { return el("option", { value: n }); }))); }
       box.appendChild(el("label", { class: "ccol-ai-pick" }, [el("span", { text: K.nameIs || "Its name at " + ((it.open || []).length > 1 ? "these " + it.open.length + " colleges" : "this college") }), nm]));
     }
+    if ((K.lines || {})[E.ruling]) lineBoxes(box, E, it, K.lines[E.ruling], typed);
     if (E.ruling === "crosslist") pick("ccol-round-to", "Also list it under", subjects, E.to[0], function (v) { E.to = [v]; });
     if (E.ruling === "split") {
       if (E.hint.length) box.appendChild(el("p", { class: "ccol-src", text: "Suggested subjects: " + E.hint.map(function (n) { return st.names[n] || n; }).join(", ") + "." }));
@@ -3484,14 +3500,21 @@
       var ans = roundAnswer(st, x);
       if (ans.to.length > 1) pick("ccol-round-keeps", "The subject that keeps the number " + x.key, ans.to.map(function (n) { return [n, st.names[n] || n]; }), ans.to[0], function (v) { E.keeps = v; });
     }
+    var reach = K.reach ? el("div", { class: "ccol-round-reach", role: "status" }) : null, save;
+    if (reach) box.appendChild(reach);
     var why = el("input", { class: "ccol-find", id: "ccol-round-why", value: E.words });
     why.addEventListener("input", function () { E.words = why.value; });
     box.appendChild(el("label", { class: "ccol-ai-pick" }, [el("span", { text: K.why && K.why(E.ruling) || "Why (optional)" }), why]));
-    /* The press reads the form again: typing a reason repaints nothing, so the answer drawn on the button is older than the words. */
+    /* Typing repaints nothing, so the button's words, and what the round shows beside them, follow each letter typed. The press reads the form again. */
+    function typed() {
+      var ans = roundAnswer(st, x);
+      save.textContent = lacks(ans) ? "Save" : "Save: " + roundSaid(st, it, ans, K);
+      if (reach) { reach.textContent = ""; K.reach(it, ans).forEach(function (t) { reach.appendChild(el("p", { text: t })); }); }
+    }
     function lacks(ans) { return K.lacks(it, ans) || (E.ruling === "split" && E.of.some(function (n) { return !n; }) ? "Give every course a subject." : ""); }
-    var now = roundAnswer(st, x), lack = lacks(now);
-    box.appendChild(el("div", { class: "ccol-ai-acts" }, [press(lack ? "Save" : "Save: " + roundSaid(st, it, now, K), "a", function () { var ans = roundAnswer(st, x), miss = lacks(ans); if (miss) { st.msg = miss; repaint(E.ruling === "name" ? "#ccol-round-name" : x.start ? "#ccol-round-to" : "#ccol-round-answer"); } else roundSave(ans, sub); }, true),
-      x.start ? null : press("Cancel", "", function () { st.edit = null; st.msg = ""; repaint("#ccol-round"); })]));
+    save = press("Save", "a", function () { var ans = roundAnswer(st, x), miss = lacks(ans); if (miss) { st.msg = miss; repaint(E.ruling === "name" ? "#ccol-round-name" : (K.lines || {})[E.ruling] ? "#ccol-round-line-0" : x.start ? "#ccol-round-to" : "#ccol-round-answer"); } else roundSave(ans, sub); }, true);
+    typed();
+    box.appendChild(el("div", { class: "ccol-ai-acts" }, [save, x.start ? null : press("Cancel", "", function () { st.edit = null; st.msg = ""; repaint("#ccol-round"); })]));
     return box;
   }
   function roundView(it) {
@@ -4853,6 +4876,8 @@
     if (selected.primary) addItem("Primary subject", selected.primary);
     if (tab === "courses" && selected.code && jobTable()) addItem("Correct it", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-course-round", href: jobTable().address("course") + "/" + encodeURIComponent(selected.code),
       text: "Confirm or change its common subject, or correct its name" }))]));
+    if (tab === "exhibits" && !selected.pending && jobTable()) addItem("Correct it", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-title-round", href: jobTable().address("title") + "/" + encodeURIComponent(selected.title),
+      text: "Correct its name, its issuing agency or where it is taught" }))]));
     if (tab === "subjects" && selected.note) addItem("Note", selected.note);
     if (selected.secondary) addItem("Secondary subjects", selected.secondary);
     if (tab === "credentials" && selected.taught) addItem("Learning partners that teach it", "", taughtBlock(selected.taught));

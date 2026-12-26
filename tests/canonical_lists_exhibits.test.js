@@ -202,7 +202,7 @@ const fresh = function (r) { return r.reviewed_at && Math.abs(Date.now() - Date.
   await curate(m);
   const own = card(m, "Firefighter Basic Academy");
   check("(7) ⭐ a title already in the reference has no save control here, and says where to change it",
-    own && !btn(own, "Use the proposed title") && !btn(own, "Edit") && !btn(own, "Hold") && /on the Exhibits tab/.test(own.textContent));
+    own && !btn(own, "Use the proposed title") && !btn(own, "Edit") && !btn(own, "Hold") && /Correct it, in its details, renames it or joins it to another/.test(own.textContent) && !/on the Exhibits tab/.test(own.textContent));
   await press(own, "AI Assist");
   check("(7) its AI Assist round saves nothing", !btn(side(m), "Accept") && /this round saves nothing/.test(side(m).textContent));
   m = mount({ signedOut: true });

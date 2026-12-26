@@ -267,9 +267,13 @@ it touches writes, sign-in, workflows or pages.yml, which makes it high-risk and
     (possible duplicate, course descriptions, MAP exhibits) with Teach a rule in the Rules view; then the removal of the
     Review code and the tests that covered only it. `kb/exhibits_review_courses.json` has no page reader after the last
     one; its builder stays until a pass confirms no other reader.
-12. CER: overrides into the Exhibits and Credentials adapters; `exhibit_progress.js` retires here; Procedures stays;
-    `tests/_cer_views.js` and its about 30 tests are rewritten or deleted with it; the eager tag and the
-    `fold_issuer_single_source_test` order assertion.
+12. **CER and the exhibit filters, in four parts (S879;** the plan is on
+    [#3358](https://github.com/CPL-Initiative/cpl-project-tracker/issues/3358#issuecomment-8092186008)**).** 12a, the exhibit title editor:
+    a round of its own, `#commons/lists/exhibits/job/title/<title>`, on the rows the old tab saved. 12b: the filters and the side panel's
+    read-only cards move to the Exhibits list, and `#exhibits/list` lands there. 12c: `credential_reference.js` and `exhibit_progress.js`
+    go; Procedures is read-only and lands on the Exhibits tab's *Rules*; `tests/_cer_views.js` and its about 30 tests are rewritten or
+    deleted with it; the eager tag and the `fold_issuer_single_source_test` order assertion. 12d: the Exhibits tab keeps *Rules*,
+    *Requests* and *CPL-AI*. The fields no person ever saved are left out, and each pull request names them for Sam, who decides.
 13. **Done with College Collections step 8 (S879).** The old front page went, and the Subjects embed with it. `CPL_COMMONS_RULINGS`
     went with item 14.
 14. **Done (S879), four PRs.** Commons Subjects retired into `#commons/lists/subjects`. Its list of every college's codes is

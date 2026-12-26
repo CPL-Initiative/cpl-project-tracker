@@ -4260,6 +4260,24 @@ module.exports = {
       await page.waitForSelector("#ccol-round-answer", { timeout: 60000 }); },
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
+  // One exhibit title in its editor, by its own address, with a name typed that is a title already: both titles on the screen before the join.
+  "commons-lists-title-editor": {
+    file: "index.html",
+    title: "CPL Commons: correct an exhibit title",
+    routes: [{ hash: "commons/lists/exhibits/job/title/ASE%20A1%3A%20Engine%20Repair", name: "lists-title-editor" }],
+    widths: [390, 1440],
+    seed: async (page) => { await page.route(/\/kb_curation/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: "[]" }));
+      await page.reload({ waitUntil: "domcontentloaded" });   /* the page had already asked, and been refused */
+      await seedCommonsOfferings(page, "dark", "commons/lists/exhibits/job/title/ASE%20A1%3A%20Engine%20Repair");
+      await page.evaluate(() => { const x = document.querySelector("#commons-root #ccol-job-show"); if (x) x.click(); });
+      await page.waitForSelector("#ccol-round .ccol-ai-name", { timeout: 60000 });   /* the form draws for a signed-in reviewer */
+      await page.evaluate(() => { const S = window.CPL_SESSION, s = { email: "reviewer@example.org", access_token: "check" }; S.get = () => s; S.isFresh = () => true; window.dispatchEvent(new Event("cpl-session-changed")); });
+      await page.waitForSelector("#ccol-round-name", { timeout: 60000 });
+      await page.evaluate(() => { const o = window.CPL_CREDENTIAL_REFERENCE.unified_titles.filter((r) => (r.raw_variants || []).length > 5 && r.ut !== "ASE A1: Engine Repair")[0], n = document.querySelector("#ccol-round-name");
+        n.value = o.ut; n.dispatchEvent(new Event("input", { bubbles: true })); });
+      await page.waitForSelector(".ccol-round-reach p"); },
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
   // The subject titles noncredit programs print, and a common subject's details with what the handbook says of it.
   "commons-lists-noncredit-titles": {
     file: "index.html",
