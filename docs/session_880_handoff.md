@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (18:53Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (18:54Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **18:54Z: the second mending piece is under way;** its working list is in `cc1/private_findings.txt` (local only, read it first). #5540: planted mistakes running in `cc1/wt_pr4` (`cc1/breaks_how_2.txt`), wide run `cc1/sweep_how3`; then `python3 cc1/how/body71.py "<sweep line>" "<breaks line>"` writes `cc1/pr_how_2.md` for the PATCH; ready; Ready line.
 - **18:53Z: COBIx, 18:50Z on #5540: *No blockers on eacabcaa*. NEVER PUSH TO IT NOW.** Left: the description's counts (`cc1/pr_how.md`, PATCH), `sweep_how3` to its end, `test` green, then ready + the Ready line; the merge workflow merges it; then a live look at both addresses and tell Sam.
 - **18:53Z: THE SEAL PICTURE IS SENT** (`cc1/show/20261226_Collections_ghosted_seal.png`; three placements; my pick is the upper right corner, no words over it). His color original is the same picture as the repo's `cccco_seal.png`. **Nothing is built on the page.** In the closing message tell him the guide's rule (formal use only, never altered or recreated, written permission from their communications director unless a Chancellor's Office official uses it) and ask whether it is cleared, or whether to use it only once their vector and OK arrive. The mock scripts: `cc1/seal/trace2.py`, `mock.js` (`INK=0.075`).
 - #5541: every test that scans migrations passes; `csm_workspace_record.test.js` only ran out of time beside others (rerunning alone, `cc1/csm_again.txt`).
