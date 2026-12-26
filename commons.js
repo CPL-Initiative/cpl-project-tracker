@@ -201,8 +201,11 @@
       if (!window.CPL_COMMONS_SUBJECTS) { notice(root, "The Subjects list (commons_subjects.js) could not be loaded. Reload the tab to try again."); return null; }
       return CPL_COMMONS_SUBJECTS.boot(root, SUBJ.view, { noted: function (h) { seenHash = h; } });
     }
-    if (window.CPL_COMMONS_SUBJECTS || !(window.CPL_TABS && CPL_TABS.loadScript)) return Promise.resolve(go());
-    return new Promise(function (res) { CPL_TABS.loadScript("commons_subjects.js", "CPL_COMMONS_SUBJECTS", function () { res(go()); }); });
+    if (!(window.CPL_TABS && CPL_TABS.loadScript) || window.CPL_COMMONS_SUBJECTS && window.CPL_COMMONS_RULINGS) return Promise.resolve(go());
+    /* The rulings' marks first (commons_front.js, which reads the job table): on a cold load the lists of held codes and statewide codes
+       drew without them (COBIx on #5507). */
+    return need("commons_jobs.js", "CPL_COMMONS_JOBS").then(function () { return need("commons_front.js", "CPL_COMMONS_RULINGS"); })
+      .then(function () { return need("commons_subjects.js", "CPL_COMMONS_SUBJECTS"); }).then(go);
   }
   /* The Commons data dashboard (#3215, slice 1): each college's datasets, how far each has come, what is in the way.
      #collect, #collect/<filter> and #collect[/<filter>]/college/<slug> (slice 2: that college's side
@@ -431,9 +434,9 @@
     }
     root.textContent = "Reading the Commons…";
     arrive();
-    /* The way back (Sam, 2026-11-21, item 9): commons_front.js places "Back to CPL Commons" on College Data Collection
-       and every Commons view, so it loads on any arrival. */
-    need("commons_jobs.js", "CPL_COMMONS_JOBS").then(function () { return need("commons_front.js", "CPL_COMMONS_FRONT"); }).then(function () { if (window.CPL_COMMONS_FRONT && CPL_COMMONS_FRONT.placeBack) CPL_COMMONS_FRONT.placeBack(); });
+    /* The way back (Sam, 2026-11-21, item 9) is commons_back.js, which the page loads itself. commons_front.js loads when the Collect
+       bar, a course's panel or an older view asks for it, never on a plain arrival (COBIx, 2026-12-26). */
+    if (window.CPL_COMMONS_BACK && CPL_COMMONS_BACK.place) CPL_COMMONS_BACK.place();
     if (DATA.on) return showData(root);
     if (SUBJ.on) return showSubjects(root);
     if (LISTS.on) { var drawn = showLists(root); showOver(root); return drawn; }
