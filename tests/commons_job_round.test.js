@@ -353,6 +353,8 @@ function mount(opt) {
   check("(S2) ⭐ a name saved since the daily update shows in place of the printed one", p.item() === "BI, Marine Biology" && /Named Marine Biology by a person at 3 colleges/.test(p.all()), p.item());
   p = mount(SF({ live: [saved("a", "BI", { local_title: "Marine Biology" })] })); await p.open();
   check("(S2) and where only one college was renamed, its own line says so", p.item() === "BI, Biology Studies" && /A College, BI: 12 credit courses, named Marine Biology by a person/.test(p.all()), p.all().slice(0, 260));
+  await p.press(p.key("c")); await p.pick("#ccol-round-answer", "name"); await typed(p, "Marine Biology");
+  check("(S2) ⭐ naming the others the same brings every college back together, the one that had the name too", p.item() === "BI, Marine Biology" && /Named Marine Biology by a person at 3 colleges/.test(p.all()) && /at 2 colleges\./.test(p.said()) && at2(p, "a", "BI") === JSON.stringify({ local_title: "Marine Biology" }), p.item() + " " + p.said());
 
   p = mount(SF({ live: [Object.assign({}, title), Object.assign({}, other)] })); await p.open(); await p.press(p.key("c")); await p.pick("#ccol-round-answer", "none");
   check("(S2) not a subject needs nothing more", /mark it as not a subject/.test(txt(p.$(".ccol-round-form .ccol-next"))) && !p.$("#ccol-round-to") && !p.$("#ccol-round-name"));
@@ -366,6 +368,9 @@ function mount(opt) {
   check("(S2) ⭐ looked up on purpose, a code with a saved common subject loses it too, and Undo brings it back", c2.not_a_subject === true && !("common_code" in c2) && c2.before === other.value, JSON.stringify(c2));
   await p.press(p.key("u"));
   check("(S2) and the page puts it back", at2(p, "c", "BI") === other.value, at2(p, "c", "BI"));
+  p = mount(SF({ live: [saved("c", "BI", { not_a_subject: true, common_code: "CHEM" })] })); await p.open();
+  await find(p, "BI"); await p.press(p.key("c")); await p.pick("#ccol-round-answer", "none"); await p.press(p.$(".ccol-round-form .ccol-next"));
+  check("(S2) ⭐ an old row marked as not a subject that still holds a common subject is cleaned, not left as it is", val(p, "c", "BI").not_a_subject === true && !("common_code" in val(p, "c", "BI")), at2(p, "c", "BI"));
   }
 
   let pass = 0;

@@ -601,7 +601,7 @@
   }
   /* A corrected name leaves the code open: it comes straight back under that name, for its common subject. */
   function codesRest(x, got, rows) {
-    var by = {}, left; (rows || []).forEach(function (r) { by[r.course_id] = got.named; });
+    var by = {}, left; (rows || []).map(function (r) { return r.course_id; }).concat(got.same || []).forEach(function (id) { by[id] = got.named; });   /* a college that had this name already comes back with the ones just named */
     left = got.named ? codesOnly(x, function (o) { return by[o.id] && o.wants; }) : null;
     return { item: left && codesNamed(left, by), gone: [x.key], stay: !!left };
   }
@@ -616,11 +616,11 @@
     var move = ans.ruling === "move", code = move && names.indexOf(ans.to[0]) >= 0 ? name(ans.to[0]).split(" ")[0] : "";
     if (move && !/^[A-Z]{4}$/.test(code)) return Promise.resolve({ stop: "Not saved: the common subjects could not be read. Reload the page and try again." });
     return standing(item.open.map(function (o) { return o.id; }), [LOCAL_FIELD], true).then(function (S) {
-      var kept = 0, same = 0, rows = [];
+      var kept = 0, same = [], rows = [];
       item.open.forEach(function (o) {
         var was = (S[o.id] || {})[LOCAL_FIELD], v = was ? savedCode(was.value) : {}, base, row;
         if (codeStands(v) && !(item.found && o.saved === was.value)) { kept++; return; }
-        if (move ? v.common_code === code : ans.ruling === "none" ? v.not_a_subject && !v.local_title : v.local_title === ans.name) { same++; return; }
+        if (move ? v.common_code === code : ans.ruling === "none" ? v.not_a_subject && !v.local_title && !v.common_code : v.local_title === ans.name) { same.push(o.id); return; }
         /* The daily update reads a saved name as "it is a subject" (kb/_build_local_subject_titles.py), so not a subject clears the name too. */
         base = Object.assign({}, v); ["odd", "not_a_subject", "before"].concat(ans.ruling === "none" ? ["local_title", "title_generated", "common_code", "confidence"] : ans.ruling === "name" ? ["title_generated"] : []).forEach(function (k) { delete base[k]; });
         row = { course_id: o.id, field: LOCAL_FIELD, stamp: true, value: Object.assign({}, base, move ? { common_code: code, confidence: ans.conf == null ? null : ans.conf } : ans.ruling === "none" ? { not_a_subject: true } : { local_title: ans.name },
@@ -628,7 +628,7 @@
         if (was) { row.at = was.reviewed_at; row.was = was.value; }
         rows.push(row);
       });
-      return rows.length ? { rows: rows, how: "fill", kept: kept, named: ans.ruling === "name" ? ans.name : "" } : same && !kept ? { stop: move ? "Nothing to save: it is filed there already." : "Nothing to save: that answer is on file already." }
+      return rows.length ? { rows: rows, how: "fill", kept: kept, named: ans.ruling === "name" ? ans.name : "", same: same } : same.length && !kept ? { stop: move ? "Nothing to save: it is filed there already." : "Nothing to save: that answer is on file already." }
         : { stop: "Not saved: " + (item.open.length === 1 ? "that college has" : "those colleges have") + " a saved answer for this code already. It stands." };
     });
   }
