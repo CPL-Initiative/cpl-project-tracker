@@ -70,6 +70,7 @@
       { id: "specific", label: "A specific degree", is: asks("specific") }, { id: "anydegree", label: "Any degree", is: asks("any") }, { id: "noncredit", label: "Noncredit", is: function (r) { return !!r.mq.noncredit; } }],
       name: "Show", all: "All common subjects" },
     local_codes: { list: [{ id: "open", label: "No curated common subject", is: function (r) { return r.open; } },
+      { id: "elsewhere", label: "Name points elsewhere", is: function (r) { return !!r.elsewhere; } },
       { id: "none", label: "Not a subject", is: function (r) { return r.none; } }, { id: "noncredit", label: "Noncredit only", is: function (r) { return !r.credit && r.noncredit > 0; } },
       { id: "catalog", label: "Only the catalog prints it", is: function (r) { return r.side === "catalog"; } }, { id: "state", label: "Only the state list has it", is: function (r) { return r.side === "state"; } }],
       of: { under: { is: function (r, v) { return r.common === v; }, label: function (r) { return "Under " + r.stands; } }, at: { code: true, is: function (r, v) { return r.slug === v; }, label: function (r) { return r.college; } } },
@@ -1982,7 +1983,7 @@
         var stands = c.none ? "Not a subject" : c.common ? c.common + (c.subject ? " " + c.subject : "") : c.credit ? "None yet" : c.noncredit ? "None, noncredit only" : "None yet";
         return {
           title: c.code + (c.name ? " · " + c.name : ""), uid: "local:" + c.slug + "|" + c.code, code: c.code, college: c.college, slug: c.slug, common: c.common, address: c.address, statusRaw: "", stands: stands, sure: c.sure, n: c.credit + c.noncredit + c.catalog,
-          credit: c.credit, noncredit: c.noncredit, side: c.side, none: c.none, open: c.open,
+          credit: c.credit, noncredit: c.noncredit, side: c.side, none: c.none, open: c.open, elsewhere: c.elsewhere,
           fields: fieldsOf([
             ["Local subject code", c.code],
             ["College", c.college],
@@ -1990,6 +1991,7 @@
             ["Where the name comes from", c.nameFrom],
             ["Common subject", c.none ? "None. It is marked as not a subject." : c.common ? c.common + " " + c.subject + (c.open ? ", not curated" : "") : ""],
             ["Where the common subject comes from", c.from],
+            ["What its name says", c.elsewhere ? fmt(c.elsewhere.n) + " colleges file this name under " + c.elsewhere.code + " " + c.elsewhere.subject + ", and " + fmt(c.elsewhere.own) + " under " + c.common : ""],
             ["Confidence", c.sure == null ? "" : c.sure + " of 100"],
             ["Credit courses", c.credit ? fmt(c.credit) : ""],
             ["Noncredit courses", c.noncredit ? fmt(c.noncredit) : ""],
