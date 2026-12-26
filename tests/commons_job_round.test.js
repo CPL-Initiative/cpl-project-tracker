@@ -371,6 +371,22 @@ function mount(opt) {
   p = mount(SF({ live: [saved("c", "BI", { not_a_subject: true, common_code: "CHEM" })] })); await p.open();
   await find(p, "BI"); await p.press(p.key("c")); await p.pick("#ccol-round-answer", "none"); await p.press(p.$(".ccol-round-form .ccol-next"));
   check("(S2) ⭐ an old row marked as not a subject that still holds a common subject is cleaned, not left as it is", val(p, "c", "BI").not_a_subject === true && !("common_code" in val(p, "c", "BI")), at2(p, "c", "BI"));
+
+  /* (S3) the codes whose own name points to another common subject: the same saves, two readings each. */
+  const row = (code, name, common, from, n) => [code, name, common, from, null, "catalog", n];
+  const LT3 = { columns: COLS, colleges: ["a", "b", "c"].map((x) => ({ college: x.toUpperCase() + " College", slug: x, rows: [row("AST", "Star Watching", "PHYS", "subject_map", 5)] }))
+    .concat([{ college: "Z College", slug: "z", rows: [row("AL", "Star Watching", "CHEM", "statewide_filing", 27)] }]) };
+  const N = (live) => SF({ job: "codenames", live: live || [], files: { "kb/status/local_subject_titles.json": LT3, "kb/status/local_subject_recommendations.json": RECS, "kb/status/statewide_subject_codes.json": CALLS } });
+  p = mount(N()); await p.open();
+  check("(S3) ⭐ the page shows the code with both readings and their reasons", p.item() === "AL, Star Watching" && /3 colleges file this name under PHYS Physics, and 1 under CHEM/.test(p.all()) && /One statewide answer for the letters AL puts it there/.test(p.all()) && p.all().indexOf("Physics") < p.all().indexOf("puts it there"), p.item() + " " + p.all().slice(0, 500));
+  await p.press(p.key("a"));
+  check("(S3) ⭐ the first reading files it where its name points, at that college alone", val(p, "z", "AL").common_code === "PHYS" && p.live.length === 1 && /is under PHYS Physics at 1 college\./.test(p.said()), JSON.stringify(p.live) + p.said());
+  await p.press(p.key("u"));
+  check("(S3) Undo takes it back", at2(p, "z", "AL") === null && p.item() === "AL, Star Watching", JSON.stringify(p.live) + p.item());
+  await p.press(Array.from(p.d.querySelectorAll(".ccol-ai-acts button")).filter((b) => /CHEM/.test(b.textContent))[0]);
+  check("(S3) ⭐ the second keeps it where it sits, as a person's answer", val(p, "z", "AL").common_code === "CHEM" && /is under CHEM Chemistry at 1 college\./.test(p.said()), JSON.stringify(p.live) + p.said());
+  p = mount(N([saved("z", "AL", { common_code: "CHEM" })])); await p.open();
+  check("(S3) ⭐ a code a person answered since the daily update has left the round", p.item() !== "AL, Star Watching", p.item());
   }
 
   let pass = 0;
