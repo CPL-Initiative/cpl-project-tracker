@@ -178,6 +178,7 @@
   var META = {
     subjects: {
       label: "Subjects",
+      mission: "Local subject codes aligned under common subjects to support finding, comparing and crediting courses throughout the system",
       canonical: "Yes. Every subject is curated.",
       source: "kb/discipline_canonical_subj4.json",
       where: "kb/discipline_canonical_subj4.json",
@@ -186,6 +187,7 @@
     },
     courses: {
       label: "Courses",
+      mission: "Local course outlines of record (CORs) aligned as equivalent courses to support recommended adoption and credit throughout the system",
       codeLabel: "M-ID",
       canonical: "Yes, still being reviewed.",
       source: "unified_courses_index.js (kind Course) + live public.kb_curation cross-listed disciplines",
@@ -195,6 +197,7 @@
     },
     crs: {
       label: "Credit Recs",
+      mission: "Credit recommendations (CRs), the course credits each exhibit merits, aligned with common courses to support faculty approval and credit throughout the system",
       codeLabel: "Group key",
       canonical: "Yes, the rows a reviewer confirmed.",
       source: "kb/cr_reference_worklist.json, with live public.cr_reference_decisions over it",
@@ -204,6 +207,7 @@
     },
     exhibits: {
       label: "Exhibits",
+      mission: "CPL exhibits built by college CPL teams, aligned under common titles to support adoption of approved credit throughout the system",
       canonical: "Yes, the Common Exhibit Reference.",
       source: "kb/unified_titles.json",
       where: "kb/unified_titles.json",
@@ -212,6 +216,7 @@
     },
     credentials: {
       label: "Credentials",
+      mission: "Licenses, certifications and training matched to issuers, skills and credit to support recognition of what people have already earned",
       codeLabel: "Issuer",
       canonical: "A catalog, with names as each issuer publishes them.",
       source: "kb/it_ai_credential_catalog.json",
@@ -221,6 +226,7 @@
     },
     programs: {
       label: "Programs",
+      mission: "Local degree and certificate programs collected with their requirements and outcomes to support informed choices and completion throughout the system",
       canonical: "Not yet. These are each college's own program titles.",
       source: "live public.coci_college_programs",
       where: "public.coci_college_programs",
@@ -229,6 +235,7 @@
     },
     slos: {
       label: "Unique SLOs",
+      mission: "Student learning outcomes (SLOs) consolidated to their most basic forms to support course alignment and credit throughout the system",
       canonical: "No. These are each college's own statements.",
       source: "live public.course_outcomes (kind = slo)",
       where: "public.course_outcomes",
@@ -239,6 +246,7 @@
     },
     course_slos: {
       label: "Course SLOs",
+      mission: "Student learning outcomes (SLOs) written by local faculty, collected course by course to support credit for learning gained anywhere",
       canonical: "No. These are each college's own statements, course by course.",
       source: "live public.course_outcomes (kind = slo), one row per college and course code",
       where: "public.course_outcomes",
@@ -248,6 +256,7 @@
     },
     plos: {
       label: "Unique PLOs",
+      mission: "Program learning outcomes (PLOs) consolidated to their most basic forms to support program alignment and career attainment throughout the system",
       canonical: "No. These are each college's own statements.",
       source: "live public.program_requirement_records (record.program.outcomes)",
       where: "public.program_requirement_records",
@@ -256,6 +265,7 @@
     },
     program_plos: {
       label: "Program PLOs",
+      mission: "Program learning outcomes (PLOs) written by local faculty, collected program by program to support clear paths from college to career",
       canonical: "No. These are each college's own statements, program by program.",
       source: "live public.program_requirement_records joined to public.coci_college_programs for TOP code",
       where: "public.program_requirement_records, public.coci_college_programs",
@@ -264,6 +274,7 @@
     },
     skills: {
       label: "Skills",
+      mission: "Skills drawn from the issuers' own standards and matched to credentials to support course credit, hiring and career growth",
       canonical: "No. This is each issuer's own wording.",
       source: "library/adopt/credential_skills.json",
       where: "library/adopt/credential_skills.json",
@@ -272,6 +283,7 @@
     },
     ppm: {
       label: "PPM",
+      mission: "Program maps drawn by colleges in the Program Pathways Mapper (PPM), connected to courses and credit to support planning term by term",
       codeLabel: "Entry point",
       canonical: "No separate list. COBI records each college's Program Pathways Mapper with its program sources.",
       source: "kb/status/canonical_lists_registry.json (verified Dec 18, 2026) from public.program_source_registry and kb/supabase_program_source_ppm_hosts_s444.sql",
@@ -281,6 +293,7 @@
     },
     agency_issuers: {
       label: "Agency Issuers",
+      mission: "Issuing agencies matched to the credentials they stand behind to support trusted recognition and credit throughout the system",
       canonical: "No. Names as each issuer publishes them.",
       source: "kb/status/canonical_lists_registry.json (verified Dec 18, 2026) from kb/it_ai_credential_catalog.json and kb/credentials.json",
       where: "kb/it_ai_credential_catalog.json, kb/credentials.json",
@@ -289,6 +302,7 @@
     },
     training_agencies: {
       label: "Training Agencies",
+      mission: "Training partners matched to the credentials they prepare people for to support credit for learning outside the classroom",
       canonical: "No. Names as they appear on MAP exhibits.",
       source: "kb/status/canonical_lists_registry.json (verified Dec 18, 2026) from kb/credentials.json, credential_reference_data.js, and public.chatbox_credentials",
       where: "kb/credentials.json, credential_reference_data.js, public.chatbox_credentials",
@@ -297,6 +311,7 @@
     },
     connections: {
       label: "Connections",
+      mission: "Partner systems, from COCI to the Program Pathways Mapper, connected to support shared data and clear pathways throughout the system",
       readOnly: true,
       find: "Find a connection or its owner",
       canonical: "Yes. One entry for each connection.",
@@ -2395,7 +2410,8 @@
   var LIGHT = {
     band: { base: "--seal-blue", beam: "--cmn-beam", soft: "--cmn-beam-deep", at: [-20, -46], rays: 47, halo: ["62%", "300px", 40], fade: ["124%", "560px", 12, 30, 90], glow: ["158px", "92px", 95], land: [54, 95] },
     card: { base: "--cmn-card-sun", beam: "--cmn-card-beam", soft: "--cmn-card-beam", at: [-16, -34], rays: 26, halo: ["80%", "130%", 30], fade: ["112%", "210%", 10, 40, 100] },
-    assist: { base: "--cmn-sun", beam: "--cmn-sun-beam", soft: "--cmn-sun-beam", at: [-10, -16], rays: 62, halo: ["78%", "150%", 58], fade: ["118%", "260%", 12, 34, 96] }
+    assist: { base: "--cmn-sun", beam: "--cmn-sun-beam", soft: "--cmn-sun-beam", at: [-10, -16], rays: 62, halo: ["78%", "150%", 58], fade: ["118%", "260%", 12, 34, 96] },
+    vision: { base: "--cmn-surface", beam: "--cmn-card-beam", soft: "--cmn-card-beam", at: [-30, -60], rays: 24, halo: ["72%", "260px", 26], fade: ["100%", "420px", 8, 45, 100] }
   };
   function lightOver(L, k) {
     function mix(name, share) { return "color-mix(in srgb,var(" + name + ") " + Math.round(share * 10) / 10 + "%,transparent)"; }
@@ -2545,6 +2561,9 @@
       ".ccol-head{margin:0 -32px;padding:28px 32px 92px;background:var(--seal-blue);color:var(--on-seal-blue);border-radius:12px 12px 0 0;}",
       ".ccol .ccol-head h2{font-size:38px;line-height:1.1;color:var(--on-seal-blue);}",
       ".ccol-stamp{margin:4px 0 0;font-size:13px;color:color-mix(in srgb,var(--on-seal-blue) 82%,var(--seal-blue));outline:none;}",
+      ".ccol-main{position:relative;}.ccol-why{position:absolute;z-index:30;box-sizing:border-box;padding:12px 16px 14px;border-radius:0 0 8px 8px;background-color:var(--cmn-card-sun);color:var(--cmn-ink);font-size:14px;line-height:21px;box-shadow:0 14px 28px color-mix(in srgb,var(--seal-blue) 22%,transparent);}.ccol-why[hidden],.ccol-for{display:none;}@media (hover:none){.ccol-for:not(:empty){display:block;}}",
+      "#ccol-vision-open{text-decoration:underline;text-underline-offset:3px;font-size:inherit;}.ccol-vision{box-sizing:border-box;width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:hidden;margin:auto;padding:0;border:0;border-radius:12px;background-color:var(--cmn-surface);color:var(--cmn-ink);box-shadow:0 24px 64px color-mix(in srgb,var(--seal-blue) 40%,transparent);}.ccol-vision::backdrop{background:color-mix(in srgb,var(--seal-blue) 45%,transparent);}",
+      ".ccol-vision>div{background-image:" + lightOver(LIGHT.vision, 1) + ";display:flex;flex-direction:column;box-sizing:border-box;max-height:calc(100dvh - 32px);padding:24px 0 0;}.ccol-vision-top{padding:0 32px 10px;display:flex;align-items:baseline;justify-content:space-between;gap:16px;}.ccol-vision h3{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:28px;line-height:36px;font-weight:700;color:var(--seal-blue-text);}.ccol-vision-body{overflow:auto;min-height:0;padding:0 32px 22px;}.ccol-vision-body:focus-visible{outline:2px solid var(--seal-blue-text);outline-offset:-3px;}.ccol-vision h4{margin:0;font-size:14px;line-height:22px;font-weight:600;color:var(--cmn-muted);}.ccol-vision section+section{margin-top:14px;padding-top:13px;border-top:1px solid var(--cmn-line);}.ccol-vision a{color:var(--seal-blue-text);text-decoration:underline;text-underline-offset:3px;}.ccol-vision p{margin:9px 0 0;font-size:16px;line-height:25px;}.ccol-vision p,.ccol-vision li{text-wrap:pretty;}.ccol-vision ul{list-style:none;margin:9px 0 0;padding:0;}.ccol-vision li{margin:0 0 5px;font-size:16px;line-height:24px;}.ccol-vision strong{font-weight:600;color:var(--seal-blue-text);}.ccol-vision .ccol-vision-lead{margin-top:4px;font-size:20px;line-height:29px;font-weight:600;color:var(--seal-blue-text);}@media (max-width:560px){.ccol-vision>div{padding-top:18px;}.ccol-vision-top{padding:0 18px 8px;}.ccol-vision-body{padding:0 18px 22px;}}",
       ".ccol-intro{margin:6px 0 0;font-size:15px;color:var(--on-seal-blue);}",
       /* The light over the CO blue, and a milder one on the chosen card (LIGHT, below). */
       /* The light's own colors, beside the Commons' palette in commons.js and never in it: only this page draws them. */
@@ -3052,21 +3071,102 @@
     });
     rowWatch.observe(ul);
   }
+  /* What each card is for, shown when a mouse rests on it or the keyboard reaches it (Sam, 2026-12-26: "a hover over with our mission/goal
+     statement for each card"). One panel under the card, outside the cards' own box, which clips; Escape puts it away, and it stays while
+     the mouse is on it. The words are in each title's description too, and above the list where there is no mouse. */
+  var whyWait = 0;
+  function whyPanel() { return state.host && state.host.querySelector ? state.host.querySelector("#ccol-why") : null; }
+  function hideWhy() { clearTimeout(whyWait); var n = whyPanel(), was = !!n && !n.hidden; if (n) n.hidden = true; return was; }
+  function showWhy(li, wait) {
+    clearTimeout(whyWait);
+    whyWait = setTimeout(function () {
+      var n = whyPanel(), key = li.isConnected && listOf(li);
+      if (!n || !key || !META[key].mission) return;
+      n.textContent = META[key].mission;
+      var a = li.getBoundingClientRect(), p = n.parentNode.getBoundingClientRect();
+      n.style.left = (a.left - p.left) + "px"; n.style.top = (a.bottom - p.top) + "px"; n.style.width = a.width + "px";
+      n.hidden = false;
+    }, wait);
+  }
+  function whyNode() {
+    var n = el("div", { class: "ccol-why", id: "ccol-why", "aria-hidden": "true", hidden: "" });
+    n.addEventListener("pointerenter", function () { clearTimeout(whyWait); });
+    n.addEventListener("pointerleave", hideWhy);
+    return n;
+  }
+  function watchWhy(ul) {
+    function card(e) { return e.target.closest ? e.target.closest(".ccol-lc") : null; }
+    ul.addEventListener("pointerover", function (e) { var li = card(e); if (li && e.pointerType === "mouse" && !li.contains(e.relatedTarget)) { hideWhy(); showWhy(li, 450); } });
+    ul.addEventListener("pointerout", function (e) { var li = card(e); if (li && !li.contains(e.relatedTarget)) { clearTimeout(whyWait); whyWait = setTimeout(hideWhy, 160); } });
+    ul.addEventListener("focusin", function (e) { if (e.target.matches(".ccol-tab:focus-visible")) showWhy(card(e), 0); });
+    ul.addEventListener("focusout", hideWhy);
+    ul.addEventListener("click", hideWhy);
+    ul.addEventListener("keydown", function (e) { if (e.key === "Escape" && hideWhy()) { e.preventDefault(); e.stopPropagation(); } });
+  }
+  /* The vision for the whole endeavor (Sam, 2026-12-26: "I want to build a sense of hope", "I want the limelight on others", "lead the card
+     with the vision 2030 and follow with the work underway"). It opens on 2030 in his words, then grants why people doubted and names whose
+     work it rests on, and ends with what is on file today, counted from the cards. The one figure typed here is Beacon Economics' own
+     ("nearly 6.5 million", Expected Economic Benefits of Credit for Prior Learning in California, June 2024), linked to the study. */
+  var VISION = {
+    aheadTitle: "Looking ahead to 2030",
+    lead: "Clear and connected pathways at every college, embedded with links to all opportunities inside and outside the system.",
+    access: "Complete visibility and one-stop access to the opportunities and services each person needs, from exploration to application to credit optimization and transfer, all leading to career attainment.",
+    people: ["", "Beacon Economics", " estimates that nearly 6.5 million working Californians could benefit from credit for prior learning (CPL). Its jumpstart, savings and respect open a college-to-career pathway, even for those who always said \u201ccollege isn\u2019t for me.\u201d"],
+    study: "https://map.rccd.edu/wp-content/uploads/2024/07/Expected-Economic-Benefits-of-CPL-in-California.pdf",
+    employers: "Colleges, employers and agencies are more connected than ever: hiring is informed by skills, and colleges better meet employers\u2019 needs as AI and mechanization rapidly change the workplace.",
+    nowTitle: "The work underway",
+    aim: "Connecting what California teaches so that everything a person learns can count, wherever they learned it.",
+    before: "For years this looked out of reach: too many courses, too many separate systems, too much never collected. All that time, people across the state were building it:",
+    work: [["Local faculty", "writing every course, and curriculum committees reviewing and approving each one"],
+      ["COCI", "keeping the statewide record of courses and programs"],
+      ["The Program Pathways Mapper", "charting programs term by term"],
+      ["The California Virtual Campus", "opening classes at one college to students at another"],
+      ["College CPL teams", "turning experience into credit"],
+      ["Adult schools, high schools, noncredit, not-for-credit and regional occupational programs", "preparing people every day"],
+      ["State and local agencies in labor, workforce, finance and government operations", "opening the way to work"]],
+    after: "Bringing their work together here, for everyone to see and use"
+  };
+  function visionNow() {
+    var n = ["programs", "courses", "course_slos"].map(tabCount);
+    return session() && n.every(function (x) { return /^[1-9]/.test(x || ""); }) ? ": " + n[0] + " programs, " + n[1] + " common courses and what students learn in " + n[2] + " courses, with more checked every day." : ".";
+  }
+  function openVision() {
+    var old = document.getElementById("ccol-vision"), now = visionNow();
+    if (old) old.parentNode.removeChild(old);
+    var d = el("dialog", { class: "ccol-vision", id: "ccol-vision", "aria-labelledby": "ccol-vision-h" });
+    function done() { if (d.parentNode) d.parentNode.removeChild(d); var b = document.getElementById("ccol-vision-open"); if (b) b.focus(); }
+    function shut() { if (typeof d.close === "function" && d.open) d.close(); else done(); }
+    function part(id, title, kids) { return el("section", { "aria-labelledby": id }, [el("h4", { id: id, text: title })].concat(kids)); }
+    function p(text, cls) { return el("p", cls ? { class: cls, text: text } : { text: text }); }
+    d.appendChild(el("div", {}, [el("div", { class: "ccol-vision-top" }, [el("h3", { id: "ccol-vision-h", text: "Vision Statement" }), wordBtn("Close", shut)]),
+      el("div", { class: "ccol-vision-body", role: "region", tabindex: "0", "aria-labelledby": "ccol-vision-h" }, [
+        part("ccol-vision-ahead", VISION.aheadTitle, [p(VISION.lead, "ccol-vision-lead"), p(VISION.access),
+          el("p", {}, [document.createTextNode(VISION.people[0]), el("a", { href: VISION.study, target: "_blank", rel: "noopener", text: VISION.people[1] }), document.createTextNode(VISION.people[2])]),
+          p(VISION.employers)]),
+        part("ccol-vision-now", VISION.nowTitle, [p(VISION.aim), p(VISION.before),
+          el("ul", {}, VISION.work.map(function (w) { return el("li", {}, [el("strong", { text: w[0] }), document.createTextNode(" " + w[1])]); })),
+          p(VISION.after + now)])])]));
+    d.addEventListener("close", done);
+    d.addEventListener("click", function (e) { if (e.target === d) shut(); });
+    (state.host.closest("#tab-commons") || document.body).appendChild(d);
+    if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
+  }
   function listCards(tab) {
     /* Every card is drawn closed; settleRows opens them once the page has a width. */
     var ul = el("ul", { class: "ccol-tabs", "aria-label": "Lists" });
     shownLists().forEach(function (key) {
       var on = key === cardOf(tab);
-      var b = el("button", { type: "button", class: "ccol-tab", id: "ccol-tab-" + key, "aria-current": on ? "true" : null, "aria-controls": "ccol-panel" });
+      var b = el("button", { type: "button", class: "ccol-tab", id: "ccol-tab-" + key, "aria-current": on ? "true" : null, "aria-controls": "ccol-panel", "aria-describedby": META[key].mission ? "ccol-for-" + key : null });
       b.appendChild(el("span", { text: META[key].label }));
       if (session()) b.appendChild(el("span", { class: "ccol-pill", text: tabCount(key) }));   /* the count is of the list a sign-in opens */
       b.addEventListener("click", function () { openList(key); });
-      var li = el("li", { class: "ccol-lc", "data-list": key, tabindex: "-1" }, [b, progressLine(key), openBtn(key)]);
+      var li = el("li", { class: "ccol-lc", "data-list": key, tabindex: "-1" }, [b, progressLine(key), openBtn(key), META[key].mission ? el("span", { id: "ccol-for-" + key, hidden: "", text: META[key].mission }) : null].filter(Boolean));
       /* The whole card selects its list; its title, arrow and numbers keep their own press. tabindex -1 lets a mouse press
          land on the card, so the title's keyboard ring stays off after it; the Tab key still goes to the title. */
       li.addEventListener("click", function (e) { if (!e.target.closest("a,button")) openList(key); });
       ul.appendChild(li);
     });
+    watchWhy(ul);
     return ul;
   }
   /* The figures alone, when a read lands: no focus moves and no typing is lost. */
@@ -3225,7 +3325,7 @@
     var ai = el("button", { type: "button", class: "ccol-assist", id: "ccol-ai-open", "aria-expanded": state.desk === "assist" ? "true" : "false", text: "AI Assist" });
     ai.addEventListener("click", function () { openAssist(cardOf(state.tab)); });   /* it starts on the open card; "Look at" widens it */
     return el("div", { class: "ccol-head" }, [el("div", {}, [el("h2", { id: "ccol-h", text: "College Collections" }),
-      el("p", { class: "ccol-intro", text: "Curated statewide instructional data supporting CPL and credit mobility everywhere." }), R.line]), el("span", { class: "ccol-head-acts" }, [
+      el("p", { class: "ccol-intro" }, ["Curated statewide instructional data supporting CPL and credit mobility everywhere. ", wordBtn("Vision Statement", openVision, { id: "ccol-vision-open", "aria-haspopup": "dialog" })]), R.line]), el("span", { class: "ccol-head-acts" }, [
       wordBtn("Show numbers", function () {
         L.open = [].every.call(state.host.querySelectorAll(".ccol-lc"), function (li) { return li.hasAttribute("data-open"); }) ? [] : TABS.slice();
         keepLayout(); settleRows();
@@ -3904,6 +4004,8 @@
   }
   /* What 100% means for the card this list stands for (Sam, 2026-12-02: on every card), in the words of
      kb/reference/commons_card_goals.json, which come with the Priority List. A list with no card of its own says nothing. */
+  /* The card's line above its list, for a phone or a tablet, where nothing hovers. */
+  function forNode(tab) { return el("p", { class: "ccol-cap ccol-for", text: META[cardOf(tab)].mission || "" }); }
   function goalNode(tab) {
     var card = LIST_CARD[cardOf(tab)], P = PRIO.data || {};
     var has = card && ((P.order_of_operations || {}).cards || []).concat(P.card_items || []).filter(function (c) { return c.card === card && c.goal; })[0];
@@ -3931,11 +4033,12 @@
     root.appendChild(frame);
     frame.appendChild(main);
     main.appendChild(listCards(tab));
+    main.appendChild(whyNode());
     var panel = el("div", { id: "ccol-panel", role: "region", "aria-labelledby": "ccol-panel-h" });
     main.appendChild(panel);
     if (!session()) {
       panel.appendChild(el("div", { class: "ccol-panel-top" }, [el("h3", { id: "ccol-panel-h", tabindex: "-1", text: meta.label })]));
-      panel.appendChild(goalNode(tab));
+      panel.appendChild(forNode(tab)); panel.appendChild(goalNode(tab));
       panel.appendChild(lockNode());
       if (state.desk) { frame.appendChild(sideGripEl()); frame.appendChild(deskPanel()); }
       return;
@@ -3951,7 +4054,7 @@
     var cap = el("p", { class: "ccol-cap" });
     cap.appendChild(glossaryNode(meta.caption));
     panel.appendChild(cap);
-    panel.appendChild(goalNode(tab));
+    panel.appendChild(forNode(tab)); panel.appendChild(goalNode(tab));
     if (bag.error) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: bag.error }));
     if (bag.ready && filterUnread(tab)) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: "COBI could not read which rows this filter holds. Reload to try again." }));
     if (tab === "credentials" && state.aseError) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: state.aseError }));

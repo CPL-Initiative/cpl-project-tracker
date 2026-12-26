@@ -27,6 +27,7 @@
  "card_actions.test.js": 0.5,
  "card_raci.test.js": 0.7,
  "card_updates.test.js": 0.7,
+ "cc_vision_and_missions.test.js": 6.0,
  "ccr_retired_redirect.test.js": 0.6,
  "ccr_skyview_ask.test.js": 1.5,
  "ccr_skyview_button.test.js": 0.1,
