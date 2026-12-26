@@ -72,9 +72,11 @@ function word(w, re) { return Array.from(w.document.querySelectorAll("button")).
   const link = Array.from(nav.querySelectorAll("a")).filter(function (x) { return /^Renamed titles/.test(x.textContent); })[0];
   check("Renamed titles opens the Commons list", link && link.getAttribute("href") === "#commons/lists/exhibits/renamed");
 
-  w = await tab("#exhibits/queue");
-  word(w, /^Decide them/).click();
-  check("a Queue word that opened Review goes to the Commons list", w.location.hash === "#commons/lists/exhibits/titles", w.location.hash);
+  /* Queue and Progress left the tab with step 12: AI Assist holds what they counted. */
+  for (const v of ["queue", "queue/later", "progress"]) {
+    w = await tab("#exhibits/" + v);
+    check("#exhibits/" + v + " goes to the Commons list", w.location.hash === "#commons/lists/exhibits", w.location.hash);
+  }
 
   const failed = results.filter(function (r) { return !r[1]; });
   results.forEach(function (r) { console.log((r[1] ? "ok   " : "FAIL ") + r[0] + (r[1] || !r[2] ? "" : " — " + r[2])); });

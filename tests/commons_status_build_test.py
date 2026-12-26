@@ -45,7 +45,7 @@ check("five rows in the mock-up's order", [r.get("key") for r in rows] == ["requ
 for r in rows:
     key = r.get("key")
     pair = r.get("pair") or []
-    # A link to the home or to one of its routes (Exhibits' card opens #exhibits/progress, S556).
+    # A link to the home or to one of its routes (a card may open a view inside its tab).
     check(key + ": a title, a home (a tab hash or SkyView's page) and a link to it", r.get("title")
           and (str(r.get("tab", "")).startswith("#") or str(r.get("tab", "")).endswith("/prototype/skyview.html"))
           and any(l.get("href") == r.get("tab") or str(l.get("href", "")).startswith(str(r.get("tab")) + "/")

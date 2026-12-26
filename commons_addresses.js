@@ -53,6 +53,8 @@
     ["exhibits/another-look", "#commons/lists/exhibits/look"],
     ["exhibits/renamed", "#commons/lists/exhibits/renamed"],
     ["exhibits/rename-batch", "#commons/lists/exhibits/rename"],
+    ["exhibits/queue", "#commons/lists/exhibits"],
+    ["exhibits/progress", "#commons/lists/exhibits"],
     ["exhibits/list/nosubj", "#commons/lists/exhibits/job/nosubj"],
     ["credential-reference", reference],
     ["exhibits/list", exhibits],

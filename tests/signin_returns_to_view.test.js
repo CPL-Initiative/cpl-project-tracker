@@ -38,9 +38,9 @@ function stashed(local) { return (json(local.cpl_sb_return_tab) || {}).tab; }
   {
     const { w, local } = page("#exhibits/list/left");
     w.eval(SESSION);
-    w.CPL_SESSION.viewAddress("exhibits", () => "exhibits/progress");
+    w.CPL_SESSION.viewAddress("exhibits", () => "exhibits/rules");
     w.CPL_SESSION.stashReturnTab("exhibits");
-    check("(A) ⭐ the tab's own view wins over a stale address", stashed(local) === "exhibits/progress", stashed(local));
+    check("(A) ⭐ the tab's own view wins over a stale address", stashed(local) === "exhibits/rules", stashed(local));
   }
   {
     const { w, local } = page("#exhibits/list/left");
@@ -59,7 +59,7 @@ function stashed(local) { return (json(local.cpl_sb_return_tab) || {}).tab; }
   {
     const { w, local } = page("#contracts");
     w.eval(SESSION);
-    w.CPL_SESSION.viewAddress("exhibits", () => "exhibits/progress");
+    w.CPL_SESSION.viewAddress("exhibits", () => "exhibits/rules");
     w.CPL_SESSION.stashReturnTab("contracts");
     check("(B) another tab's provider is never asked", stashed(local) === "contracts", stashed(local));
   }

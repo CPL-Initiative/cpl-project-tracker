@@ -274,8 +274,9 @@ it touches writes, sign-in, workflows or pages.yml, which makes it high-risk and
     lands there. The titles MAP stopped listing get no round: Sam kept all 374 (`r-left-map-keep-all-374-sam-2026-12-15`). 12c, **done:** the old tab's two
     scripts and their 31 tests are gone, and its nine addresses land on the Exhibits list and its filters, the Credentials list, or the
     Exhibits tab's *Rules* for Procedures. Four files only it read left the site (`kb/cos_matches.json`, the two preseeds, the AI
-    suggestions); their builders stay. 12d: the Exhibits tab keeps *Rules*,
-    *Requests* and *CPL-AI*. The fields no person ever saved are left out, and each pull request names them for Sam, who decides.
+    suggestions); their builders stay. 12d, in two parts: *Queue* and *Progress* are **done** (both addresses land on the Exhibits list, and
+    the shared progress renderer, `commons_page.js`, stays for Program Requirements and the COCI lookup). The old list goes next, and the
+    Exhibits tab keeps *Rules*, *Requests* and *CPL-AI*. The fields no person ever saved are left out, and each pull request names them for Sam, who decides.
 13. **Done with College Collections step 8 (S879).** The old front page went, and the Subjects embed with it. `CPL_COMMONS_RULINGS`
     went with item 14.
 14. **Done (S879), four PRs.** Commons Subjects retired into `#commons/lists/subjects`. Its list of every college's codes is

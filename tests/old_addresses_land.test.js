@@ -53,6 +53,8 @@ Object.keys(STEP17).forEach((h) => check("(L) ⭐ " + h + " lands on " + STEP17[
 /* Retirement item 12: each filter of the old Exhibits list under its name in College Collections, and the whole list for a word with none.
    The local-course lookup stays, so its own filters stay on it. */
 const X = "#commons/lists/exhibits", OLDLIST = { bare: X + "/nocredit", unreviewed: X + "/open", flagged: X + "/flagged", low: X + "/low", statewide: X + "/statewide", spacing: X + "/spacing", nosubj: X + "/job/nosubj", noissuer: X + "/noagency", mine: X, left: X };
+/* The Exhibits tab's two pages given up on 2026-12-26 (retirement item 12d), named here so a row taken out of the table is seen. */
+["#exhibits/queue", "#exhibits/progress"].forEach((h) => check("(L) ⭐ " + h + " lands on the Exhibits list", land(h).hash === "#commons/lists/exhibits", land(h).hash));
 Object.keys(OLDLIST).forEach((k) => check("(L) ⭐ #exhibits/list/" + k + " lands on " + OLDLIST[k], land("#exhibits/list/" + k).hash === OLDLIST[k], land("#exhibits/list/" + k).hash));
 const REF = { "": X, "/progress": X, "/all": X, "/held": X + "/titles", "/unc": X + "/titles", "/noiss": X + "/noagency", "/merge": X + "/rename", "/procs": "#exhibits/rules", "/industry": "#commons/lists/credentials" };
 Object.keys(REF).forEach((k) => check("(L) ⭐ #credential-reference" + k + " lands on " + REF[k], land("#credential-reference" + k).hash === REF[k], land("#credential-reference" + k).hash));

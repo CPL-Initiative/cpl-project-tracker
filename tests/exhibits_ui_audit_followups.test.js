@@ -143,7 +143,7 @@ function loadExhibits(hash, opts) {
     && s1.d.activeElement === tr.querySelector("th"), s1.d.querySelector("#cmf-cview-sources .cmf-cview-scroll").scrollTop + " " + s1.d.activeElement.id);
 
   // ── (5) the way back on a cold Exhibits address, with no Commons script but commons_back.js ──
-  for (const hash of ["#exhibits/queue", "#exhibits/list"]) {
+  for (const hash of ["#exhibits/requests", "#exhibits/list"]) {
     const dom = new JSDOM("<!doctype html><html><head></head><body>" + paneBody() + "</body></html>", { url: "https://example.org/index.html" + hash, runScripts: "dangerously" });
     const w = dom.window, t = w.document.createElement("script");
     t.textContent = BACK_SRC; w.document.body.appendChild(t);
