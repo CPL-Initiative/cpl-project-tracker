@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-26T10:01:32Z",
- "head": "e71fb30a5db0371c70ffad438fe19cd0bbeab99c",
+ "generated_at": "2026-12-26T10:35:16Z",
+ "head": "98acbd6395349b4efa2748c035ad7c591a74682a",
  "items": [
   {
    "id": "confirm",
@@ -657,17 +657,17 @@
    "pillar": "Curate",
    "wave": false,
    "card": "subjects",
-   "metric": "58 local codes at 97 college listings; an answer puts 859 credit courses under the right common subject; COBI is 90 or more sure of 29, listed first",
-   "n": 58,
+   "metric": "57 local codes at 96 college listings; an answer puts 858 credit courses under the right common subject; COBI is 90 or more sure of 28, listed first",
+   "n": 57,
    "list": "sam",
    "list_n": 7,
    "rank": {
     "unit": "course",
-    "n": 859,
+    "n": 858,
     "weight": 1,
-    "courses": 859,
+    "courses": 858,
     "ready": 1,
-    "score": 859,
+    "score": 858,
     "pin": false
    },
    "order": {
@@ -695,14 +695,14 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 7 of 12 (codenames) on CPL Commons (Curate).\nJob: codenames.\nMetric: 58 local codes at 97 college listings; an answer puts 859 credit courses under the right common subject; COBI is 90 or more sure of 29, listed first.\nOne statewide answer covers every college that uses the same letters. At these colleges the catalog prints a name that most colleges file under another common subject.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/subjects/job/codenames\nHow it was counted: kb/status/local_subject_titles.json: the credit codes under the statewide answer whose printed name at least 3 colleges, and 3 times as many as here, file under one other common subject.\nStart with: PS, Political Science: Printed as Political Science at 8 colleges, 65 credit courses.\nI can rule on: The common subject for each of these codes: where its name points, or where it sits now.\nHolds: A college that saved its own answer keeps it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 7 of 12 (codenames) on CPL Commons (Curate).\nJob: codenames.\nMetric: 57 local codes at 96 college listings; an answer puts 858 credit courses under the right common subject; COBI is 90 or more sure of 28, listed first.\nOne statewide answer covers every college that uses the same letters. At these colleges the catalog prints a name that most colleges file under another common subject.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/subjects/job/codenames\nHow it was counted: kb/status/local_subject_titles.json: the credit codes under the statewide answer whose printed name at least 3 colleges, and 3 times as many as here, file under one other common subject.\nStart with: PS, Political Science: Printed as Political Science at 8 colleges, 65 credit courses.\nI can rule on: The common subject for each of these codes: where its name points, or where it sits now.\nHolds: A college that saved its own answer keeps it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Subjects",
     "id": "fc69e60c-acc4-43ab-a643-bdcb91bc21f2"
    },
    "assist_bots": [],
-   "state_hash": "944752fd54c3cc0ac47110e5e3c2c2f2db203a335e53ed9bbdd2c525e35018e2",
+   "state_hash": "ffc807ad6ee036d37cdc0ba7471ab8325570a52a4f4f73ab502a87c10d1da0d4",
    "live_overlay": "its round reads the answers filed since the build (kb_curation, field subject_decision): an answered item leaves the round"
   },
   {
