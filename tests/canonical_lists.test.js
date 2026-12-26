@@ -110,7 +110,7 @@ const tick = function () { return new Promise(function (r) { setTimeout(r, 0); }
 async function settle() { for (let i = 0; i < 20; i++) await tick(); }
 
 (async function () {
-  check("the fifteen lists are the approved set",
+  check("the thirteen lists are the approved set",
     JSON.stringify(JSON.parse("[" + LISTS.match(/var TABS = (\[[^\]]+\])/)[1].replace(/'/g, '"') + "]") || true) &&
     /subjects/.test(LISTS) && /training_agencies/.test(LISTS) && /"offerings"/.test(LISTS) && (LISTS.match(/label:/g) || []).length >= 15);
 
@@ -126,19 +126,19 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
   await magic.w.CPL_CANONICAL_LISTS.boot(magic.d.getElementById("commons-root"), "subjects");
   await settle();
   check("(gate) a magic-link session opens the lists with no team phrase stored",
-    !magic.d.querySelector("[data-tp-locked]") && magic.d.querySelectorAll(".ccol-tab").length === 15 && !magic.store.cpl_team_pass);
+    !magic.d.querySelector("[data-tp-locked]") && magic.d.querySelectorAll(".ccol-tab").length === 13 && !magic.store.cpl_team_pass);
 
   let open = mount("#commons/lists", { teamPass: "correct-horse", subjects: 45 });
   await open.w.CPL_CANONICAL_LISTS.boot(open.d.getElementById("commons-root"), "subjects");
   await settle();
   const d = open.d;
-  check("(tabs) fifteen tabs, Subjects selected", d.querySelectorAll(".ccol-tab").length === 15 && d.querySelector("#ccol-tab-subjects").getAttribute("aria-current") === "true");
+  check("(tabs) thirteen tabs, Subjects selected", d.querySelectorAll(".ccol-tab").length === 13 && d.querySelector("#ccol-tab-subjects").getAttribute("aria-current") === "true");
   const page = txt(d.querySelector(".ccol"));
   check("(status) Curated and Not curated are the status words, and Settled is not shown",
     /Curated/.test(page) && /Not curated/.test(page) && !/\bSettled\b/.test(page));
   check("(names) a reviewer email is not shown", !/slee@cccco\.edu/.test(d.body.textContent) && /Reviewer/.test(d.body.textContent));
   check("(nav) the page adds no second Back to CPL Commons; commons_back.js places the one (tests/commons_way_back.test.js)", !d.querySelector('a[href="#commons"]'));
-  check("(summary) the fifteen collections are listed", /COBI Collections/.test(d.body.textContent) && /Training Agencies/.test(d.body.textContent) && /Unique PLOs/.test(d.body.textContent));
+  check("(summary) the thirteen collections are listed", /COBI Collections/.test(d.body.textContent) && /Training Agencies/.test(d.body.textContent) && /Unique PLOs/.test(d.body.textContent));
   check("(lazy) forty rows render and Load more reveals the rest", d.querySelectorAll(".ccol-table tbody tr").length === 40);
   d.querySelector(".ccol-more button").click();
   await settle();

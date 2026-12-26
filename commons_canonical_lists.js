@@ -26,10 +26,12 @@
   /* The cards in their standard order: Programs before Subjects, Exhibits before Credit Recs, Connections last
      (Sam, 2026-12-24). Learning partner offerings opens inside the Credentials card (Sam, same day), at its own address, and the
      local subject codes with courses held open inside the Subjects card: they are a college's own codes, never common subjects. */
-  var TABS = ["programs", "subjects", "courses", "exhibits", "crs", "credentials", "slos", "course_slos", "plos", "program_plos", "skills", "ppm", "agency_issuers", "training_agencies", "connections"];
-  var INSIDE = { offerings: "credentials", local_codes: "subjects", noncredit_titles: "subjects", held_codes: "subjects" };
+  var TABS = ["programs", "subjects", "courses", "exhibits", "crs", "credentials", "course_slos", "program_plos", "skills", "ppm", "agency_issuers", "training_agencies", "connections"];
+  /* One SLO card and one PLO card, each with a tab for each college's own and a tab for the unique statements (Sam, 2026-12-26). */
+  var INSIDE = { offerings: "credentials", local_codes: "subjects", noncredit_titles: "subjects", held_codes: "subjects", slos: "course_slos", plos: "program_plos" };
   var LISTS = TABS.concat(Object.keys(INSIDE));
   function cardOf(tab) { return INSIDE[tab] || tab; }
+  function partLabel(tab) { return META[tab].part || META[tab].label; }   /* a list's own name inside its card */
   var SERVER = { programs: 1, slos: 1, course_slos: 1, plos: 1, program_plos: 1 };
   /* Wave 2 PR 9: the Common CR Reference's queue, now filters on this list. Ids are the old
      #cr-reference/<id> addresses, so a bookmark lands on the same rows. */
@@ -242,37 +244,34 @@
       relies: "Mapping a program's required courses and pathway, applying CPL credit toward a degree or certificate, attaching program outcomes, and comparing programs across colleges."
     },
     slos: {
-      label: "Unique SLOs",
+      label: "Unique SLOs", read: "courses",
       mission: "Student learning outcomes (SLOs) consolidated to their most basic forms to support course alignment and credit throughout the system",
       canonical: "No. These are each college's own statements.",
       source: "live public.course_outcomes (kind = slo)",
       where: "public.course_outcomes",
-      caption: "Course SLO statements read from public.course_outcomes where kind is slo, paged by course. As of Dec 19, 2026 the table holds 76,092 such course rows (counted in the database). A full recount on each open times out, so this page does not pretend to recount it. The same statement at two colleges can appear twice.",
-      relies: "Comparing what a course teaches with what a credential covers, the evidence faculty review for CPL, and checking that course outlines are complete.",
-      asOf: "76,092 course rows as of Dec 19, 2026 (database count of kind = slo). Statements are paged live.",
-      asOfCount: 76092
+      caption: "Each statement as a college wrote it, one row for each course that uses it, so the same words can show more than once. The list loads as you scroll.",
+      relies: "Comparing what a course teaches with what a credential covers, the evidence faculty review for CPL, and checking that course outlines are complete."
     },
     course_slos: {
-      label: "Course SLOs",
+      label: "SLOs", part: "Local course SLOs",
       mission: "Student learning outcomes (SLOs) written by local faculty, collected course by course to support credit for learning gained anywhere",
       canonical: "No. These are each college's own statements, course by course.",
       source: "live public.course_outcomes (kind = slo), one row per college and course code",
       where: "public.course_outcomes",
       caption: "Local college courses that have SLO rows, paged live. Choose a college to narrow the read. The subject filter matches the start of the local course code. Open a row to read that course's SLOs.",
-      relies: "Attaching outcome statements to a course, comparing what a course teaches with what a credential covers, the evidence faculty review for CPL, and checking that course outlines are complete.",
-      asOf: "76,092 course rows as of Dec 19, 2026 (database count of kind = slo)."
+      relies: "Attaching outcome statements to a course, comparing what a course teaches with what a credential covers, the evidence faculty review for CPL, and checking that course outlines are complete."
     },
     plos: {
-      label: "Unique PLOs",
+      label: "Unique PLOs", read: "programs",
       mission: "Program learning outcomes (PLOs) consolidated to their most basic forms to support program alignment and career attainment throughout the system",
       canonical: "No. These are each college's own statements.",
       source: "live public.program_requirement_records (record.program.outcomes)",
       where: "public.program_requirement_records",
-      caption: "Program outcome statements read from public.program_requirement_records. There is no Outcomes label on this list. Statements are paged with the program records that store them.",
+      caption: "Each statement as a college wrote it, one row for each program that uses it, so the same words can show more than once. The list loads as you scroll.",
       relies: "Lining CPL up with a program's outcomes, checking degree and certificate outcomes, and matching credential skills to programs."
     },
     program_plos: {
-      label: "Program PLOs",
+      label: "PLOs", part: "Local program PLOs",
       mission: "Program learning outcomes (PLOs) written by local faculty, collected program by program to support clear paths from college to career",
       canonical: "No. These are each college's own statements, program by program.",
       source: "live public.program_requirement_records joined to public.coci_college_programs for TOP code",
@@ -1864,6 +1863,7 @@
           also: c.college || "",
           college: c.college || "",
           narrative: { slos: [{ text: text, source: source }] },
+          usedBy: [[c.course_code, c.course_title, c.college].filter(Boolean).join(", ")],
           fields: fieldsOf([
             ["College", c.college || ""],
             ["Course code", c.course_code || ""],
@@ -1935,6 +1935,7 @@
             code: rec.control_number || "",
             college: rec.college || "",
             narrative: { plos: [{ text: text, source: source }] },
+            usedBy: [[rec.program_title, rec.award, rec.college].filter(Boolean).join(", ")],
             fields: fieldsOf([
               ["College", rec.college || ""],
               ["Program", rec.program_title || ""],
@@ -2207,14 +2208,20 @@
 
   // Every tab shows its count (Sam, 2026-12-19): the count a read returned, or
   // the dated database count a tab names, never a guess.
+  /* The outcome tables are too large to count on each visit, so their cards read the daily live count (priority_items.json). */
+  function onFile(key) { var n = ((PRIO.data || {}).on_file || {})[key]; return n == null ? null : n; }
+  /* The database counts the courses or programs a list of statements is read from, never the statements, so such a list
+     prints that number only beside the word for it (META.read). */
   function tabCount(key) {
     var b = bagFor(key);
     if (b.inList != null) return fmt(b.inList);
     if (b.total != null) return fmt(b.total);
     if (META[key].asOfCount) return fmt(META[key].asOfCount);
+    if (onFile(key) != null) return fmt(onFile(key));
     if (b.ready && !b.error) return fmt(b.rows.length) + (SERVER[key] && !b.done ? "+" : "");
     return b.error ? "?" : "…";
   }
+  function readFrom(key, n) { return "read from " + fmt(n) + " " + (n === 1 ? META[key].read.slice(0, -1) : META[key].read); }
   var prefetching = false;
   function prefetchCounts() {
     if (prefetching) return;
@@ -2509,7 +2516,7 @@
       ".ccol-cap{font-size:13px;color:var(--cmn-muted);line-height:1.45;margin:0 0 8px;}",
       ".ccol-tools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:4px 0 8px;}",
       ".ccol-find{flex:1 1 280px;max-width:520px;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--cmn-line);border-radius:6px;background:var(--cmn-surface);color:inherit;}",
-      ".ccol-word{font:inherit;font-size:13px;background:none;border:none;padding:0 2px;cursor:pointer;color:var(--cmn-link);text-decoration:underline;text-underline-offset:2px;min-height:24px;}",
+      ".ccol-word{font:inherit;font-size:13px;background:none;border:none;padding:0 2px;cursor:pointer;color:var(--cmn-link);text-decoration:underline;text-underline-offset:2px;min-height:24px;min-width:24px;}",
       /* A trial on this page alone (Sam, 2026-12-24): "we could get away with just the blue font and no underline to
          indicate clickable. let's try". The underline comes back under the pointer and on focus. */
       ".ccol :is(.ccol-word,.ccol-kn-n,.ccol-ai-go,.ccol-item-btn,.ccol-dd a):not(:hover):not(:focus-visible),#tab-commons:has(.ccol) .cpl-back-needs a:not(:hover):not(:focus-visible){text-decoration:none;}",
@@ -2544,6 +2551,7 @@
       ".ccol-side-b{padding:12px 16px 16px;overflow:auto;font-size:13px;}",
       ".ccol-dt{font-size:11px;font-weight:600;color:var(--cmn-muted);margin:0 0 2px;}",
       ".ccol-dd{margin:0 0 8px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-line;}",
+      ".ccol ul.ccol-dd{padding-left:18px;}",
       ".ccol-dd a{display:inline-block;min-height:24px;line-height:24px;color:var(--cobalt);text-decoration:underline;text-underline-offset:3px;}",
       ".ccol-src{font-size:12px;color:var(--cmn-muted);margin:2px 0 6px;}",
       ".ccol-empty{color:var(--cmn-muted);}",
@@ -2616,9 +2624,10 @@
       ".ccol-phase-base{stroke:var(--cmn-line);stroke-width:1;}.ccol-phase-need{stroke:var(--cmn-ink-2);stroke-width:1.5;stroke-dasharray:6 4;}.ccol-phase-hair{stroke:var(--cmn-ink-2);stroke-width:1;}",
       ".ccol-phase-fold{margin-top:6px;}.ccol-phase-fold summary{cursor:pointer;color:var(--seal-blue-text);min-height:24px;}.ccol-phase-daily{max-width:560px;min-width:0;}",
       "@media (max-width:560px){.ccol-phase-row{gap:2px 12px;}.ccol-phase-long{display:none;}.ccol-phase-short{display:inline;min-width:16.5em;}}",
-      ".ccol-tabs{gap:1px;padding:0;border:0;background:var(--cmn-line);border-radius:8px;overflow:hidden;align-items:stretch;margin-bottom:32px;box-shadow:0 12px 32px color-mix(in srgb,var(--seal-blue) 14%,transparent);}",
-      ".ccol-lc{position:relative;border:0;border-radius:0;padding:12px 6px;min-height:92px;cursor:pointer;}.ccol-lc:hover{background:var(--cmn-head-bg);}.ccol-lc:focus{outline:none;}",
-      ".ccol-lc:has(>[aria-current=true]){background:var(--cmn-head-bg);box-shadow:inset 0 0 0 1px var(--cmn-line);}",
+      ".ccol-tabs{gap:1px;padding:0;border:0;background:var(--cmn-surface);border-radius:8px;overflow:hidden;align-items:stretch;margin-bottom:32px;box-shadow:0 12px 32px color-mix(in srgb,var(--seal-blue) 14%,transparent);}",
+      /* each card draws its own hairline, so a last row that is not full stays the color of the cards */
+      ".ccol-lc{position:relative;border:0;border-radius:0;padding:12px 6px;min-height:92px;cursor:pointer;box-shadow:0 0 0 1px var(--cmn-line);}.ccol-lc:hover{background:var(--cmn-head-bg);}.ccol-lc:focus{outline:none;}",
+      ".ccol-lc:has(>[aria-current=true]){background:var(--cmn-head-bg);box-shadow:0 0 0 1px var(--cmn-line),inset 0 0 0 1px var(--cmn-line);}",
       ".ccol-lc .ccol-tab,.ccol-lc .ccol-tab[aria-current=true]{background:none;font-size:16px;font-weight:600;color:var(--seal-blue-text);}",
       ".ccol-lc .ccol-tab .ccol-pill,.ccol-lc .ccol-tab[aria-current=true] .ccol-pill{border:0;background:none;padding:0;font-size:13px;color:var(--cmn-ink-2);}",
       ".ccol-prog{height:38px;margin:2px 10px 0;font-size:13px;line-height:24px;color:var(--cmn-ink-2);white-space:nowrap;}",
@@ -2713,7 +2722,20 @@
     return active.concat(held);
   }
 
+  /* What each outcome tab's details hold (Sam, 2026-12-26: "different sidebar details that are appropriate to each view"): a course or a
+     program lists its own statements, and a unique statement names where it is used. */
+  var OUTCOME = { course_slos: "SLOs", program_plos: "PLOs", slos: "Used by", plos: "Used by" };
+  function outcomeBlocks(tab, row) {
+    var n = row.narrative || {}, own = n.slos || n.plos || [], box = el("div", { class: "ccol-block", "data-outcome": tab });
+    box.appendChild(el("div", { class: "ccol-dt" }, [glossaryNode(OUTCOME[tab])]));
+    if (row.usedBy) row.usedBy.forEach(function (u) { box.appendChild(el("p", { class: "ccol-dd", text: u })); });
+    else if (own.length) box.appendChild(el("ul", { class: "ccol-dd" }, own.map(function (it) { return el("li", { text: it.text }); })));
+    else box.appendChild(el("p", { class: "ccol-dd ccol-empty", text: "No " + OUTCOME[tab] + " are stored on this record." }));
+    if (own.length && own[0].source) box.appendChild(el("p", { class: "ccol-src", text: "Source: " + own[0].source }));
+    return [box];
+  }
   function narrativeBlocks(row) {
+    if (OUTCOME[state.tab]) return outcomeBlocks(state.tab, row);
     var n = row.narrative || {};
     var blocks = [];
     function lines(title, items, empty) {
@@ -2776,7 +2798,8 @@
     var c = [];
     if (META[tab].readOnly) return c;
     if (SUBJECT_COL[tab]) c.push("subject");
-    c.push("proposed", "status");
+    if (!OUTCOME[tab]) c.push("proposed");
+    c.push("status");
     return c;
   }
 
@@ -2849,14 +2872,10 @@
     programs: [
       { card: "programs", metric: "programs_neither", w: "programs still to collect", o: "program still to collect", p: "Collect", href: "#commons/lists/programs/job/programs", by: "programs" },
       { card: "colleges", metric: "catalogs_read_in_full", left: true, w: "colleges with programs left to collect", o: "college with programs left to collect", p: "Collect", href: "#commons/lists/programs/job/topfix", by: "topfix" }],
-    slos: [
-      { card: "courses-data", metric: "slo_courses", left: true, w: "courses with no SLOs yet", o: "course with no SLOs yet", p: "Collect", href: "#commons/lists/programs/job/catalogdata", by: "catalogdata" }],
     course_slos: [
       { card: "courses-data", metric: "slo_courses", left: true, w: "courses with no SLOs yet", o: "course with no SLOs yet", p: "Collect", href: "#commons/lists/programs/job/catalogdata", by: "catalogdata" },
       { card: "courses-data", metric: "objective_courses", left: true, w: "courses with no objectives yet", o: "course with no objectives yet", p: "Collect", href: "#commons/lists/programs/job/catalogdata", by: "catalogdata" },
       { card: "colleges", metric: "outline_sources", left: true, w: "colleges with no course outline source", o: "college with no course outline source", p: "Collect", href: "#commons/lists/course_slos/job/cor", by: "cor" }],
-    plos: [
-      { job: "catalogdata", re: /Program outcomes ([\d,]+)/, w: "programs with no outcomes yet", o: "program with no outcomes yet", p: "Collect", href: "#commons/lists/programs/job/catalogdata", by: "catalogdata" }],
     program_plos: [
       { job: "catalogdata", re: /Program outcomes ([\d,]+)/, w: "programs with no outcomes yet", o: "program with no outcomes yet", p: "Collect", href: "#commons/lists/programs/job/catalogdata", by: "catalogdata" }],
     skills: [
@@ -2879,7 +2898,7 @@
     hunts: ["course_slos", "slos", "programs"], cor: ["course_slos", "slos"], topfix: ["programs"], catalogdata: ["programs", "program_plos", "plos", "course_slos", "slos"], terms: ["courses"] };
   var CARD_LISTS = { colleges: ["programs"], programs: ["programs"], "courses-data": ["course_slos", "slos"], subjects: ["subjects"], courses: ["courses"], exhibit: ["exhibits"], credentials: ["credentials"], cr: ["crs"] };
   /* The work card each list belongs to, for its stage in the order of operations. */
-  var LIST_CARD = { programs: "programs", subjects: "subjects", courses: "courses", exhibits: "exhibit", crs: "cr", credentials: "credentials", skills: "credentials", course_slos: "courses-data", slos: "courses-data", connections: "interconnect" };
+  var LIST_CARD = { programs: "programs", subjects: "subjects", courses: "courses", exhibits: "exhibit", crs: "cr", credentials: "credentials", skills: "credentials", course_slos: "courses-data", connections: "interconnect" };
   function jobLists(it) { return JOB_LISTS[it.id] || CARD_LISTS[it.card] || []; }
 
   function queued(tab, q) {
@@ -4125,17 +4144,17 @@
     var panel = el("div", { id: "ccol-panel", role: "region", "aria-labelledby": "ccol-panel-h" });
     main.appendChild(panel);
     if (!session()) {
-      panel.appendChild(el("div", { class: "ccol-panel-top" }, [el("h3", { id: "ccol-panel-h", tabindex: "-1", text: meta.label })]));
+      panel.appendChild(el("div", { class: "ccol-panel-top" }, [el("h3", { id: "ccol-panel-h", tabindex: "-1", text: partLabel(tab) })]));
       panel.appendChild(forNode(tab)); panel.appendChild(goalNode(tab));
       panel.appendChild(lockNode());
       if (state.desk) { frame.appendChild(sideGripEl()); frame.appendChild(deskPanel()); }
       return;
     }
-    panel.appendChild(el("div", { class: "ccol-panel-top" }, [el("h3", { id: "ccol-panel-h", tabindex: "-1", text: meta.label }),
+    panel.appendChild(el("div", { class: "ccol-panel-top" }, [el("h3", { id: "ccol-panel-h", tabindex: "-1", text: partLabel(tab) }),
       wordBtn("AI Assist for this list", function () { openAssist(cardOf(tab)); }, { "data-assist": cardOf(tab) })]));
     var parts = [cardOf(tab)].concat(Object.keys(INSIDE).filter(function (k) { return INSIDE[k] === cardOf(tab); }));
     if (parts.length > 1) panel.appendChild(el("div", { class: "ccol-parts", role: "group", "aria-label": "Lists in " + META[cardOf(tab)].label }, parts.map(function (k) {
-      var b = el("button", { type: "button", class: "ccol-word", "data-part": k, "aria-pressed": k === tab ? "true" : "false" }, [META[k].label + " (", el("span", { text: tabCount(k) }), ")"]);
+      var b = el("button", { type: "button", class: "ccol-word", "data-part": k, "aria-pressed": k === tab ? "true" : "false" }, META[k].read ? [partLabel(k)] : [partLabel(k) + " (", el("span", { text: tabCount(k) }), ")"]);
       b.addEventListener("click", function () { openList(k); var n = state.host.querySelector('[data-part="' + k + '"]'); if (n) n.focus(); });
       return b;
     })));
@@ -4160,7 +4179,7 @@
       }
     }
     var tools = el("div", { class: "ccol-tools" });
-    var find = el("input", { class: "ccol-find", type: "search", value: state.query, "aria-label": "Find in " + meta.label, placeholder: meta.find || ("Find in " + meta.label.toLowerCase()) });
+    var find = el("input", { class: "ccol-find", type: "search", value: state.query, "aria-label": "Find in " + partLabel(tab), placeholder: meta.find || ("Find in " + partLabel(tab).replace(/\b[A-Z][a-z]+\b/g, function (x) { return x.toLowerCase(); })) });
     find.addEventListener("input", function () {
       state.query = find.value;
       state.words = "";
@@ -4175,11 +4194,11 @@
     });
     tools.appendChild(find);
     function statusBtn(id, label, n) {
-      var b = el("button", { type: "button", class: "ccol-word", "aria-pressed": state.statusFilter === id ? "true" : "false", text: label + " (" + fmt(n) + ")" });
+      var b = el("button", { type: "button", class: "ccol-word", "aria-pressed": state.statusFilter === id ? "true" : "false", text: label + (n == null ? "" : " (" + fmt(n) + ")") });
       b.addEventListener("click", function () { state.statusFilter = id; state.visible = PAGE; paint(); });
       tools.appendChild(b);
     }
-    if (!meta.readOnly) statusBtn("all", "All", bag.total != null ? bag.total : bag.rows.length);
+    if (!meta.readOnly) statusBtn("all", "All", meta.read ? null : bag.total != null ? bag.total : bag.rows.length);
     if (counts.Curated) statusBtn("Curated", "Curated", counts.Curated);
     if (!meta.readOnly && counts["Not curated"] || state.statusFilter === "Not curated") statusBtn("Not curated", "Not curated", counts["Not curated"]);
     if (QUEUES[tab]) {
@@ -4246,7 +4265,7 @@
     var note = el("div", { class: "ccol-note" });
     var shown = rowsAll.slice(0, state.visible);
     var ofTotal = bag.total != null ? fmt(bag.total) : fmt(bag.rows.length);
-    note.appendChild(el("span", { text: "Showing " + fmt(shown.length) + " of " + fmt(rowsAll.length) + " loaded" + (bag.total != null ? " (" + ofTotal + " in this read)" : "") + "." }));
+    note.appendChild(el("span", { text: "Showing " + fmt(shown.length) + " of " + fmt(rowsAll.length) + " loaded" + (bag.total == null ? "" : meta.read ? ", " + readFrom(tab, bag.total) : " (" + ofTotal + " in this read)") + "." }));
     if (state.sortCol) {
       var clearSort = el("button", { type: "button", class: "ccol-word", text: "Clear the sort" });
       clearSort.addEventListener("click", function () { state.sortCol = null; state.sortDir = 1; paint(); });
@@ -4272,7 +4291,7 @@
     panel.appendChild(note);
 
     var split = el("div", { class: "ccol-split" });
-    var scroller = el("div", { class: "ccol-scroller", tabindex: "0", role: "region", "aria-label": meta.label + " table" });
+    var scroller = el("div", { class: "ccol-scroller", tabindex: "0", role: "region", "aria-label": partLabel(tab) + " table" });
     scroller.addEventListener("scroll", function () {
       if (scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight > 120) return;
       more();
@@ -4280,7 +4299,7 @@
     var table = el("table", { class: "ccol-table " + (state.wrap ? "ccol-wrap" : "ccol-nowrap") });
     var colg = el("colgroup");
     var showSubject = SUBJECT_COL[tab] && !colHidden(tab, "subject");
-    var showProposed = !meta.readOnly && !colHidden(tab, "proposed");
+    var showProposed = !meta.readOnly && !OUTCOME[tab] && !colHidden(tab, "proposed");
     var showStatus = !meta.readOnly && !colHidden(tab, "status");
     function px(w) { return typeof w === "number" ? w + "px" : w; }
     /* The mappers list has four columns: its shares used to add up to 110%, which left its Status none. */
@@ -4426,7 +4445,7 @@
     LISTS.forEach(function (key) {
       var b = bagFor(key);
       var m = META[key];
-      var count = b.inList != null ? fmt(b.inList) : b.total != null ? fmt(b.total) : (b.ready ? fmt(b.rows.length) : (m.asOf || "Not loaded yet"));
+      var count = b.inList != null ? fmt(b.inList) : b.total != null ? (m.read ? readFrom(key, b.total) : fmt(b.total)) : onFile(key) != null ? fmt(onFile(key)) : (b.ready ? fmt(b.rows.length) : (m.asOf || "Not loaded yet"));
       var tr = el("tr");
       tr.appendChild(el("th", { scope: "row", text: m.label }));
       tr.appendChild(el("td", { text: count }));
@@ -4765,7 +4784,7 @@
   }
   function assistPrompt(tab) {
     var st = state.assist, sig = assistSignal(tab);
-    return assist().prompt(META[tab].label, st.members, { title: function (r) { return esc(r.title); }, signalLabel: sig.label,
+    return assist().prompt(partLabel(tab), st.members, { title: function (r) { return esc(r.title); }, signalLabel: sig.label,
       detail: function (r) { return tab === "subjects" ? (esc(r.code) ? "code " + esc(r.code) : "no code yet") : (sig.detail ? sig.detail(r) : ""); } });
   }
   function copyAssist(tab, pre, said) {
@@ -5021,7 +5040,7 @@
     aside.style.flex = "0 1 " + state.widths.side + "px";
     if (state.curateOpen && !meta.readOnly) {
       var head = el("div", { class: "ccol-side-h" });
-      head.appendChild(document.createTextNode("Curate · " + meta.label + " (" + queue.length + " left)"));
+      head.appendChild(document.createTextNode("Curate · " + partLabel(tab) + " (" + queue.length + " left)"));
       var back = el("button", { type: "button", class: "ccol-word", text: "Details" });
       back.addEventListener("click", function () { state.curateOpen = false; paint(); });
       head.appendChild(back);
@@ -5143,9 +5162,9 @@
     })));
     if (tab === "offerings") addItem("Description", "", el("p", { class: "ccol-dd", style: "white-space:pre-line", text: offerDescription(selected.code) }));
     if (!meta.readOnly) addItem("Status", rowStatus(tab, selected));
-    if (!meta.readOnly && rowProposed(tab, selected)) addItem("Proposed title", rowProposed(tab, selected));
+    if (!meta.readOnly && !OUTCOME[tab] && rowProposed(tab, selected)) addItem("Proposed title", rowProposed(tab, selected));
     // Sam, 2026-12-19: Subjects shows no Detail line; Status says all a reader needs.
-    if (tab !== "subjects" && !meta.readOnly) addItem("Detail", state.curated[rowKey(tab, selected)] ? "Curated in this session" : cleanDetail(selected.statusRaw));
+    if (tab !== "subjects" && !OUTCOME[tab] && !meta.readOnly) addItem("Detail", state.curated[rowKey(tab, selected)] ? "Curated in this session" : cleanDetail(selected.statusRaw));
     if (selected.entryUrl && meta.codeLabel) {
       var a = el("a", { href: selected.entryUrl, target: "_blank", rel: "noopener noreferrer", text: entryLabel(selected.entryUrl) });
       a.setAttribute("aria-label", entryLabel(selected.entryUrl) + ", opens in a new tab");
@@ -5163,7 +5182,7 @@
     if (tab === "credentials" && selected.taught) addItem("Learning partners that teach it", "", taughtBlock(selected.taught));
     if (selected.ase) addItem("Credit at each college", "", aseBlock(selected));
     else if (!meta.readOnly && !selected.pending && !selected.partner && tab !== "exhibits") narrativeBlocks(selected).forEach(function (n) { body2.appendChild(n); });
-    (selected.fields || []).forEach(function (f) {
+    if (!selected.usedBy) (selected.fields || []).forEach(function (f) {   // Used by says them already
       if (f.label === "Reviewed by" || /email/i.test(f.label)) return;
       addItem(f.label, f.value);
     });

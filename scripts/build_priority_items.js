@@ -159,6 +159,14 @@ async function loadPage(opts) {
   return { w, F, M, dom };
 }
 
+/* Course rows with SLOs and programs with PLOs (active, being taught out, approved), as the daily live count holds them. A count the
+   file does not carry reads null, never zero. */
+function onFile(D) {
+  const S = (D && D.live && D.live.statewide) || {}, rec = S.records || {}, parts = ["active_with_plos", "teachout_with_plos", "approved_with_plos"].map((k) => rec[k]);
+  const slo = (S.outcomes || {}).slo_courses;
+  return { course_slos: slo == null ? null : slo, program_plos: parts.some((n) => n == null) ? null : parts.reduce((a, n) => a + n, 0) };
+}
+
 async function build(opts) {
   opts = opts || {};
   const { w, F, M } = await loadPage(opts);
@@ -224,7 +232,9 @@ async function build(opts) {
     /* Phase 1's two dates, its four lines and its daily counts, from the page's own phaseOne (College Collections, step 3):
        the lists page's progress bar reads them here, so it never works a date out again. */
     phase1: JSON.parse(JSON.stringify(F.phaseOne(M))),
-    /* Program outcomes, statewide: the lists page shows the share on its Unique PLOs and Program PLOs cards. */
+    /* What the outcome tables hold, from the daily live count: the SLOs card's course rows and the PLOs card's programs. */
+    on_file: onFile((opts.files && opts.files["kb/status/commons_data.json"]) || JSON.parse(fs.readFileSync(path.join(ROOT, "kb/status/commons_data.json"), "utf8"))),
+    /* Program outcomes, statewide: the lists page shows the share on its PLOs card. */
     coverage: { plos: M.coverage && M.coverage.fields && M.coverage.fields.plos ? { needed: M.coverage.fields.plos.needed, collected: M.coverage.fields.plos.collected } : null }
   };
 }
@@ -257,7 +267,7 @@ function same(a, b) {
   return strip(a) === strip(b);
 }
 
-module.exports = { build, loadPage, orderViolations, stateHash, needsSam, sweepPrompt, goalLine, cardOwner, same, LIVE_OVERLAY, OUT };
+module.exports = { build, onFile, loadPage, orderViolations, stateHash, needsSam, sweepPrompt, goalLine, cardOwner, same, LIVE_OVERLAY, OUT };
 
 if (require.main === module) {
   build().then((doc) => {

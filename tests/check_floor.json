@@ -33,6 +33,7 @@
     "cc_numbers_open_what_they_count.test.js": 15,
     "cc_how_it_works.test.js": 39,
     "cc_one_view.test.js": 57,
+    "cc_outcome_cards.test.js": 14,
     "cc_course_local_courses.test.js": 14,
     "cc_no_internal_names.test.js": 22,
     "ccr_retired_redirect.test.js": 9,

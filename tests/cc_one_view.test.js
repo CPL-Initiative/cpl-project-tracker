@@ -35,7 +35,7 @@ const esc = (p) => { p.d.activeElement.dispatchEvent(new p.w.KeyboardEvent("keyd
 
   /* (W) */
   let p = await at("#commons", { in: true });
-  const cc = (q) => /^College Collections/.test(name(q)) && q.$$("#commons-root .ccol-tab").length >= 14 && !q.$(".cmf-page");
+  const cc = (q) => /^College Collections/.test(name(q)) && q.$$("#commons-root .ccol-tab").length >= 13 && !q.$(".cmf-page");   /* thirteen cards since the SLO and PLO lists share one card each (Sam, 2026-12-26) */
   check("(W) ⭐ #commons opens College Collections", cc(p) && p.hash() === "#commons", name(p) + " " + p.hash());
   for (const h of ["#commons/lists", "#commons/lists/courses", "#commons/jobs", "#commons/jobs/2", "#commons/needs-you", "#commons/card/courses", "#commons/details", "#commons/build", "#commons/front"]) {
     await p.go("#dashboard"); await p.go(h);

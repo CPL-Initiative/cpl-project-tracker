@@ -173,3 +173,15 @@ saves only on a press. No migration, no new table and no new grant is planned. E
    page's own-rows limit is the only guard, and step 4 says so on its pull request.
 2. **The mock** is in COBIx's comment on #5472, and in an unlisted gist linked from #5476.
 3. **The job rules move to `commons_jobs.js` in step 4,** so the front page, the Priority List build and CC share one source.
+
+## 9. Two lists, one card (Sam, 2026-12-26, 7:46 AM PT)
+
+*"put the unique and the coarse SLOs together into one card with a toggle to go back and forth between two different tabs on that card … they would have
+different sidebar details that are appropriate to each view."* Then: *"the same for the PLOs."* Ruling `r-one-slo-card-one-plo-card-two-tabs-sam-2026-12-26`.
+
+1. **Fifteen cards become thirteen.** *SLOs* opens on *By course* and holds *Unique*; *PLOs* opens on *By program* and holds *Unique*. The four addresses stay:
+   `#commons/lists/course_slos`, `/slos`, `/program_plos` and `/plos`, so every link and every saved layout still lands.
+2. **The details fit the tab.** A course or a program shows its own statements and their source; a statement shows who uses it.
+3. **A count says what it counts.** The course and program tabs carry their record counts. A unique tab carries none: its list is still read course by
+   course, and a part of a list is never printed as a total. The card's own figure comes from the daily count (`scripts/build_priority_items.js`).
+4. **Next, its own plan first:** the truly unique lists (one row a statement, statewide) and their curation *"down to their most basic forms"*.
