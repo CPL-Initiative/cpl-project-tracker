@@ -378,7 +378,7 @@
     "eacr_ui_pass.test.js": 19,
     "eacr_view_address.test.js": 12,
     "electives_fill_section_census.test.js": 17,
-    "every_view_has_an_address.test.js": 137,
+    "every_view_has_an_address.test.js": 134,
     "exhibit_progress.test.js": 31,
     "exhibits_cpl_ai.test.js": 47,
     "exhibits_list.test.js": 48,
