@@ -2630,8 +2630,8 @@
       ".ccol-lc:has(>[aria-current=true]){background:var(--cmn-head-bg);box-shadow:0 0 0 1px var(--cmn-line),inset 0 0 0 1px var(--cmn-line);}",
       ".ccol-lc .ccol-tab,.ccol-lc .ccol-tab[aria-current=true]{background:none;font-size:16px;font-weight:600;color:var(--seal-blue-text);}",
       ".ccol-lc .ccol-tab .ccol-pill,.ccol-lc .ccol-tab[aria-current=true] .ccol-pill{border:0;background:none;padding:0;font-size:13px;color:var(--cmn-ink-2);}",
-      ".ccol-prog{height:38px;margin:2px 10px 0;font-size:13px;line-height:24px;color:var(--cmn-ink-2);white-space:nowrap;}",
-      ".ccol-prog i{display:block;height:3px;margin-top:8px;border-radius:2px;background:color-mix(in srgb,var(--seal-blue-text) 16%,transparent);}",
+      ".ccol-prog{min-height:38px;margin:2px 10px 0;padding:3px 14px 0 0;font-size:13px;line-height:18px;color:var(--cmn-ink-2);}",
+      ".ccol-prog i{display:block;height:3px;margin:11px -14px 0 0;border-radius:2px;background:color-mix(in srgb,var(--seal-blue-text) 16%,transparent);}",
       ".ccol-prog b{display:block;height:3px;border-radius:2px;background:var(--seal-blue-text);}",
       ".ccol-open{position:absolute;right:9px;top:44px;width:28px;height:24px;padding:0;border:0;background:none;cursor:pointer;}",
       ".ccol-open::before{content:'';position:absolute;right:8px;top:7px;width:7px;height:7px;border:solid var(--cmn-muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .15s;}",
@@ -2641,7 +2641,7 @@
       ".ccol-panel-top h3{font-size:24px;}",
       ".ccol-scroller{border:0;border-radius:0;}.ccol-table{font-size:13px;}.ccol-table td{padding:5px 12px;}.ccol-table th{background:var(--cmn-surface);border-bottom:2px solid var(--seal-blue-text);padding:8px 12px;}",
       ".ccol-side-h{background:none;font-size:18px;padding:12px 16px 8px;border:0;}",
-      "@media (max-width:900px){.ccol{padding:0 14px 24px;}.ccol-head{margin:0 -14px;padding:22px 16px 86px;}.ccol .ccol-head h2{font-size:32px;}.ccol-lc{padding:10px 2px;}.ccol-prog{font-size:12px;white-space:normal;height:auto;min-height:38px;padding-right:22px;line-height:16px;}.ccol-prog i{margin-right:-22px;}.ccol-open{top:37px;}}",
+      "@media (max-width:900px){.ccol{padding:0 14px 24px;}.ccol-head{margin:0 -14px;padding:22px 16px 86px;}.ccol .ccol-head h2{font-size:32px;}.ccol-lc{padding:10px 2px;}.ccol-prog{font-size:12px;padding-right:22px;line-height:16px;}.ccol-prog i{margin-right:-22px;}.ccol-open{top:37px;}}",
       "@media (prefers-reduced-motion:reduce){.ccol-open::before{transition:none;}}",
       /* Under 575px the list and its details cannot stand side by side (320, 14 and 240px), so the details go beneath, as in a small window. */
       "@container (max-width:574px){.ccol-split{flex-wrap:wrap;}.ccol-split>.ccol-sidegrip{display:none;}.ccol-split>.ccol-scroller{flex:1 1 100%;min-width:0;}",
@@ -3030,7 +3030,7 @@
      was counted, since that is not always the count beside the name (Sam, 2026-12-24: the debut look). */
   var PROGRESS = {
     programs: ["programs", "programs_collected", "collected"], courses: ["courses", "cards_ready", "confidence score >85%"],
-    exhibits: ["exhibit", "titles_filed", "of titles filed"], crs: ["cr", "cr_rows_settled", "of local and statewide CRs curated"],
+    exhibits: ["exhibit", "titles_filed", "of titles filed"], crs: ["cr", "cr_rows_settled", "curated, local and statewide"],
     credentials: ["credentials", "credentials_with_credit", "of CPL list earns credit"], course_slos: ["courses-data", "slo_courses", "of courses collected"],
     skills: ["credentials", "industry_skills", "have issuer skills"], connections: ["interconnect", "integrations_live", "live"],
     /* Every card has its number (Sam, 2026-12-25: "Make sure subjects and other blank details cards have numbers"). */

@@ -358,6 +358,7 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   const inMap = LISTS_REG.agency_issuers.R.filter((x) => /^In MAP/.test(x[1])).length;
   check("(N) the issuer share is the list's own rows, and program outcomes read both figures",
     progOf("agency_issuers") === Math.floor(100 * inMap / LISTS_REG.agency_issuers.R.length) + "% are in MAP" && progOf("program_plos") === "75% of programs collected", [progOf("agency_issuers"), progOf("program_plos")]);
+  check("(N) ⭐ a card's words wrap inside it, and none is held to one line", [...h.d.querySelectorAll("style")].some((x) => /\.ccol-prog\{/.test(x.textContent)) && ![...h.d.querySelectorAll("style")].some((x) => /\.ccol-prog\{[^}]*(nowrap|[^-]height:\d+px)/.test(x.textContent.replace(/min-height:\d+px|line-height:\d+px/g, ""))));
   h.$('.ccol-lc[data-list="crs"] .ccol-prog').click(); await settle();
   check("(P) a press on a card's empty part selects it, said by its title too", h.$("#ccol-tab-crs").getAttribute("aria-current") === "true" && h.$$(".ccol-tab[aria-current]").length === 1);
   h.click('[data-keys="ppm"]'); await settle();

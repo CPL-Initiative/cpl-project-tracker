@@ -19,7 +19,7 @@
     "axe_select_names.test.js": 2,
     "axe_serious_pass.test.js": 12,
     "budget_ledger.test.js": 40,
-    "canonical_lists_desk.test.js": 120,
+    "canonical_lists_desk.test.js": 121,
     "card_actions.test.js": 15,
     "card_raci.test.js": 23,
     "card_updates.test.js": 23,
