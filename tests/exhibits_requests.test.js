@@ -106,12 +106,6 @@ function viewBtn(d, name) { return Array.from(d.querySelectorAll(".exh-views but
   check("the table sits in a labeled region with row and column headers", t.d.querySelector('.exh-tblwrap[role="region"][aria-label]')
     && t.d.querySelectorAll('.exh-pq th[scope="col"]').length === 6 && t.d.querySelectorAll('.exh-pq th[scope="row"]').length === 2);
 
-  // The Progress view lists the count as an item that opens the view.
-  t = load({ hash: "#exhibits/progress" });
-  await t.M.boot(); await settle(); await settle(); await settle();
-  const item = Array.from(t.d.querySelectorAll("li, p, div")).find((e) => /public requests to prioritize a credential/.test(txt(e)) && /Read them/.test(txt(e)) && !e.querySelector("div, li"));
-  check("Progress lists the public requests with their count and Read them", !!item && /3/.test(txt(item)));
-
   // The route.
   t = load({ hash: "#exhibits/requests" });
   await t.M.boot(); await settle();

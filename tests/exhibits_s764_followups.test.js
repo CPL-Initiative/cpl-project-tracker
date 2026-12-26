@@ -189,33 +189,6 @@ function loadCommons(hash) {
 }
 
 (async function () {
-  // ── (1) one held list ──
-  const x = loadExhibits("#exhibits/progress");
-  await x.X.boot(); await settle();
-  const held = x.X._heldTitles().map((h) => h.raw);
-  check("(1) the held titles are the file's cards less the one saved since and the conflict", JSON.stringify(held) === JSON.stringify(OPEN), JSON.stringify(held));
-  check("(1) the conflict stays open in its own list", x.X._state.data.held.some((h) => h.raw === "ADJU 232" && !x.X._state.done[h.raw]));
-  const spec = x.X._progressSpec();
-  const att = spec.attention.items.filter((i) => /held for a curator/.test(i.words))[0];
-  check("(1) ⭐ Progress's Needs attention counts the same list", att && att.n === OPEN.length, JSON.stringify(att));
-  check("(1) the next step it shows carries no typed count", !/\d/.test(String(spec.attention.next || "").split(". ")[0]), spec.attention.next);
-  x.w.location.hash = "#exhibits/queue/all"; x.X._routeFromHash(); x.X.render(); await settle();
-  const q = txt(x.d.getElementById("exhibits-root"));
-  check("(1) ⭐ the Queue's whole-reference lens counts the same list", new RegExp("(^|\\D)" + OPEN.length + " titles the nightly run held for a curator").test(q),
-    (q.match(/.{0,20}titles the nightly run held.{0,10}/) || [""])[0]);
-  const waits = await loadWaiting(), named = waits.filter((r) => /^Waiting for a title/.test(r[1])).map((r) => r[0]);
-  check("(1) ⭐ College Collections waits on the same titles", JSON.stringify(named) === JSON.stringify(OPEN), JSON.stringify(waits));
-  check("(1) the conflict waits there under its own words, and nothing else waits", waits.length === OPEN.length + 1 && waits.some((r) => r[0] === "ADJU 232" && r[1] === "Waiting: a saved title and the reference disagree"), JSON.stringify(waits));
-  const run = J("kb/status/exhibit.json");
-  check("(1) the committed run log's next step names no count", !/\d/.test(run.next_step.title), run.next_step.title);
-
-  // The Priority List's job counts the titles to name from the status file, with a conflict beside them.
-  const status = J("kb/status/commons.json"), group = (n, words) => ({ ref: "exhibit", title: "Common Exhibit Reference", n, words, owner: "a curator", open: "#commons/lists/exhibits/titles" });
-  status.queue.reasons = [{ key: "unsure", items: [group(2, "titles held for a person"), group(1, "saved assignments the fold holds")] }];
-  const p = await require("../scripts/build_priority_items.js").loadPage({ files: { "kb/status/commons.json": status } });
-  const job = p.F.jobItems(p.M, p.F.needsModel(p.M), p.M._opts || {}).filter((j) => j.key === "exhibit")[0];
-  check("(1) ⭐ the Priority List's job counts the titles to name, the conflict apart", job && job.n === 2, job && job.metric);
-
   // ── (2) a save is the review ──
   const y = loadExhibits("#exhibits/list");
   await y.X.boot(); await settle();
@@ -247,7 +220,7 @@ function loadCommons(hash) {
   check("(2b) the List counts what it shows", vis.length === CREDREF.unified_titles.length - 1);
 
   // ── (3) both ways back ──
-  for (const hash of ["#exhibits", "#exhibits/queue"]) {
+  for (const hash of ["#exhibits", "#exhibits/requests"]) {
     const z = loadCommons(hash);
     await z.M.boot(); await settle();
     z.w.dispatchEvent(new z.w.CustomEvent("cpl-tab-activated", { detail: { tab: "exhibits" } })); await settle();

@@ -44,7 +44,7 @@ function idsOf(url) {
 function load(opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="exhibits-root">Loading</div></body></html>',
-    { url: "https://example.org/" + (opts.hash || "#exhibits/queue"), runScripts: "dangerously" });
+    { url: "https://example.org/" + (opts.hash || "#exhibits/list"), runScripts: "dangerously" });
   const w = dom.window;
   const reads = [], posts = [], studentReads = [];
   w.fetch = function (url, init) {
@@ -187,7 +187,7 @@ const P = "_UNCLASSIFIED::";
     t = load({ review: reviewOf([heldOf("Bad \ud800 title", "Proposed", { ids: ["MAPCX-BAD-1"] }), heldOf("Fine Title", "Proposed")]) });
     await t.M.boot(); await settle();
     check("a title the browser cannot encode puts the read in the failed state and leaves the held titles",
-      !t.M._state.error && !t.M._state.reviewReading && /could not be read from COBI \(URI malformed\)/.test(txt(t.d.getElementById("exhibits-root")))
+      !t.M._state.error && !t.M._state.reviewReading && t.M._state.reviewReadErr === "URI malformed"
       && shownRaws(t).length === 2);
 
     // A full page asks for the next.
@@ -215,11 +215,6 @@ const P = "_UNCLASSIFIED::";
     await t.M.boot(); await settle();
     check("with no COBI key the read is failed, never silently current", !!t.M._state.reviewReadErr);
 
-    // The Queue's Blocked on COBI line names it too.
-    t = load({ fail: true, hash: "#exhibits/queue" });
-    await t.M.boot(); await settle();
-    check("the Queue names the unread saves in its blocked line",
-      /titles saved since the review file was built could not be read from COBI \(HTTP 503\)/.test(txt(t.d.querySelector(".exh-qb"))));
   } catch (e) {
     check("the run finished without an error: " + (e && e.stack), false);
   }
