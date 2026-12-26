@@ -10,8 +10,8 @@ it one row per code, and this filer reads nothing else to write the SQL:
   section B  113 rows, all kept as recommended.
 Each row is a person's decision: decided_by Sam, decided_at 2026-12-03.
 
-THE KEY. SUBJ:<slug>|<local code>|<band>, field subject_decision (S701's shape). The band follows bandOf() in
-commons_subjects.js: credit where COCI lists a credit course, whole where it lists none, and for a noncredit-only code
+THE KEY. SUBJ:<slug>|<local code>|<band>, field subject_decision (S701's shape). The band:
+credit where COCI lists a credit course, whole where it lists none, and for a noncredit-only code
 nc:<the dominant category's slug> (kb/subject_decisions.py dominant), which is where the page and the build read a
 noncredit-only code's title and common code. The CSV's band_rule column says why each band was chosen. Two cases
 cannot use the dominant category, because kb/subject_decisions.py refuses a common code there:

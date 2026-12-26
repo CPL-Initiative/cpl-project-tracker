@@ -506,6 +506,6 @@
   window.CPL_COMMONS = {
     boot: boot, again: againOver, load: load, ensureCss: ensureCss, retiredCommonsTo: retiredCommonsTo, ROOT_ID: ROOT_ID, STATUS_URL: STATUS_URL,
     CSS: CSS, TOKENS: TOKENS, TITLE: TITLE, decisions: decisions, renderDecisions: renderDecisions, FIRST: FIRST, confBar: confBar,
-    safeHref: safeHref, barOf: barOf, collectToBar: collectToBar
+    barOf: barOf, collectToBar: collectToBar
   };
 })();
