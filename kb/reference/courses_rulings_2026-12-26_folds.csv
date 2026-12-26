@@ -1,0 +1,317 @@
+job,course_id,ruling
+foldlook,_CID_FOLD_LOOK::Butte College|MATH 4s|MATH M1240|MATH 120,keep
+foldlook,_CID_FOLD_LOOK::Merced College|MATH 24S|MATH M1048|MATH 151,keep
+foldlook,_CID_FOLD_LOOK::Merced College|MATH 26S|MATH M1028|MATH 150,keep
+foldlook,_CID_FOLD_LOOK::El Camino College|COMS 120H|HUMA M1119|COMM 120,keep
+foldlook,_CID_FOLD_LOOK::Glendale Community College|ENGL 123H|ENGL M1379|ENGL 135,keep
+foldlook,_CID_FOLD_LOOK::Glendale Community College|LING 101H|ENGL M1439|ANTH 130,keep
+foldlook,_CID_FOLD_LOOK::Irvine Valley College|MATH 26H|MATH M1330|MATH 250,keep
+foldlook,_CID_FOLD_LOOK::Mission College|COM 008H|HUMA M1052|COMM 130,keep
+foldlook,_CID_FOLD_LOOK::Saddleback College|CTVR 1H|BRDC M1015|JOUR 100,keep
+foldlook,_CID_FOLD_LOOK::Saddleback College|JRN 1H|BRDC M1015|JOUR 100,keep
+foldlook,_CID_FOLD_LOOK::San Bernardino Valley College|SOC 110H|SOCI M1059|SOCI 115,keep
+foldlook,_CID_FOLD_LOOK::San Bernardino Valley College|SOC 141H|ETHS M1204|SOCI 150,keep
+foldlook,_CID_FOLD_LOOK::Citrus College|MUSC 151|MUSI M1405|CMUS 150 X,fold
+foldlook,_CID_FOLD_LOOK::Contra Costa College|CCT 275|ITIS M1002|ITIS 150,fold
+foldlook,_CID_FOLD_LOOK::Cuesta College|MUS 210|MUSI M1405|CMUS 150 X,fold
+foldlook,_CID_FOLD_LOOK::El Camino College|CIS 141|ITIS M1012|ITIS 151,fold
+foldlook,_CID_FOLD_LOOK::Hartnell College|CIS 51|ITIS M1010|ITIS 151,fold
+foldlook,_CID_FOLD_LOOK::Hartnell College|CIS 52|ITIS M1016|ITIS 152,fold
+foldlook,_CID_FOLD_LOOK::Hartnell College|CSS 50|ITIS M1002|ITIS 150,fold
+foldlook,_CID_FOLD_LOOK::Moreno Valley College|MUS P52A|MUSI M1405|CMUS 150 X,fold
+foldlook,_CID_FOLD_LOOK::Riverside City College|MUS P52A|MUSI M1405|CMUS 150 X,fold
+foldlook,_CID_FOLD_LOOK::Santa Barbara City College|MUS 128A|MUSI M1405|CMUS 150 X,fold
+foldlook,_CID_FOLD_LOOK::Shasta College|CIS 32|ITIS M1504|ITIS 151,fold
+foldlook,_CID_FOLD_LOOK::Compton College|CIS 141|ITIS M1012|ITIS 151,fold
+foldlook,_CID_FOLD_LOOK::Contra Costa College|CCT 276|ITIS M1504|ITIS 151,fold
+foldlook,_CID_FOLD_LOOK::Orange Coast College|IT A198|ITIS M1012|ITIS 151,fold
+foldlook,_CID_FOLD_LOOK::Palo Verde College|WEL 251|WELD M1140|WELD 103 X,fold
+foldlook,_CID_FOLD_LOOK::City College of San Francisco|HIT 50A|HTEC M1232|HIT 103 X,fold
+foldlook,_CID_FOLD_LOOK::College of the Sequoias|AJ 115|CRIM M1173|AJ 120,fold
+foldlook,_CID_FOLD_LOOK::College of the Sequoias|PT 216|NRSR M1128|HIT 107 X,fold
+foldlook,_CID_FOLD_LOOK::Los Angeles Harbor College|CIS 166|ITIS M1231|ITIS 165,fold
+foldlook,_CID_FOLD_LOOK::Los Angeles Harbor College|ENG GEN 220|INDT M1048|ENGR 260,fold
+foldlook,_CID_FOLD_LOOK::Los Angeles Southwest College|CIS 166|ITIS M1231|ITIS 165,fold
+foldlook,_CID_FOLD_LOOK::Los Angeles Southwest College|ENG GEN 220|INDT M1048|ENGR 260,fold
+foldlook,_CID_FOLD_LOOK::Los Angeles Valley College|ENG GEN 220|INDT M1048|ENGR 260,fold
+foldlook,_CID_FOLD_LOOK::Modesto Junior College|VOCNR 303|VNRS M1010|HIT 107 X,fold
+foldlook,_CID_FOLD_LOOK::Rio Hondo College|AJ 107|CRIM M1173|AJ 120,fold
+foldlook,_CID_FOLD_LOOK::American River College|TA 303|THTR M1184|THTR 113,keep
+foldlook,_CID_FOLD_LOOK::Crafton Hills College|ENGL 109|ENGL M1214|THTR 113,keep
+foldlook,_CID_FOLD_LOOK::Crafton Hills College|THART 109|ENGL M1214|THTR 113,keep
+foldlook,_CID_FOLD_LOOK::East Los Angeles College|CHICANO 7|ETHN M1011|CHS 103,keep
+foldlook,_CID_FOLD_LOOK::Folsom Lake College|TA 303|THTR M1184|THTR 113,keep
+foldlook,_CID_FOLD_LOOK::Los Angeles City College|CHICANO 7|ETHN M1011|CHS 103,keep
+foldlook,_CID_FOLD_LOOK::Los Angeles Harbor College|CHICANO 7|ETHN M1011|CHS 103,keep
+foldlook,_CID_FOLD_LOOK::Los Angeles Harbor College|HISTORY 43|ETHN M1011|CHS 103,keep
+foldlook,_CID_FOLD_LOOK::Los Angeles Mission College|CHICANO 7|ETHN M1011|CHS 103,keep
+foldlook,_CID_FOLD_LOOK::Los Angeles Pierce College|CHICANO 7|ETHN M1011|CHS 103,keep
+foldlook,_CID_FOLD_LOOK::Los Angeles Trade Technical College|CHICANO 7|ETHN M1011|CHS 103,keep
+foldlook,_CID_FOLD_LOOK::Los Angeles Trade Technical College|HISTORY 43|ETHN M1011|CHS 103,keep
+foldlook,_CID_FOLD_LOOK::Los Angeles Valley College|CHICANO 7|ETHN M1011|CHS 103,keep
+foldlook,_CID_FOLD_LOOK::Pasadena City College|THRT 005B|THTR M1312|THTR 113,keep
+foldlook,_CID_FOLD_LOOK::Sacramento City College|TA 303|THTR M1184|THTR 113,keep
+foldlook,_CID_FOLD_LOOK::Solano Community College|THEA 11|THTR M1312|THTR 113,keep
+foldlook,_CID_FOLD_LOOK::West Los Angeles College|HISTORY 43|ETHN M1011|CHS 103,keep
+foldlook,_CID_FOLD_LOOK::Cerro Coso Community College|BIOLC 112|BIOL M1098|BIOL 140,fold
+foldlook,_CID_FOLD_LOOK::Copper Mountain College|CS  86|ITIS M1145|ITIS 130,fold
+foldlook,_CID_FOLD_LOOK::East Los Angeles College|BIOLOGY 7|BIOL M1098|BIOL 140,fold
+foldlook,_CID_FOLD_LOOK::El Camino College|LING 1B|ENGL M1312|ANTH 130,fold
+foldlook,_CID_FOLD_LOOK::Los Angeles Southwest College|BUS     5|BUSI M1193|BUS 125,fold
+foldlook,_CID_FOLD_LOOK::San Bernardino Valley College|PHT 62|NRSR M1128|HIT 107 X,fold
+foldlook,_CID_FOLD_LOOK::Los Angeles Mission College|JOURNAL 202|JOUR M1008|JOUR 210,fold
+foldlook,_CID_FOLD_LOOK::San Joaquin Delta College|MUSIC 64B|MUSI M1562|MUS 185,fold
+foldlook,_CID_FOLD_LOOK::Allan Hancock College|ART 162|ARTS M1236|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::Butte College|ART 56|ARTS M1240|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::Chabot College|ART 3D|ARTS M1267|ARTS 200,keep
+foldlook,_CID_FOLD_LOOK::College of San Mateo|ART 252|ARTS M1550|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Cuyamaca College|ART 222|ARTS M1473|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Golden West College|ART G221|ARTS M1236|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::Golden West College|ART G223|ARTS M1240|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::Golden West College|ART G250|ARTS M1443|ARTS 220,keep
+foldlook,_CID_FOLD_LOOK::Grossmont College|ART 222|ARTS M1473|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Grossmont College|ART 226|ARTS M1240|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::Las Positas College|ARTS 3D|ARTS M1267|ARTS 200,keep
+foldlook,_CID_FOLD_LOOK::Long Beach City College|ART 53|ARTS M1240|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::Los Angeles Harbor College|ART 207|ARTS M1377|ARTS 200,keep
+foldlook,_CID_FOLD_LOOK::Los Angeles Pierce College|ART 207|ARTS M1377|ARTS 200,keep
+foldlook,_CID_FOLD_LOOK::Monterey Peninsula College|ARTS 12D|ARTS M1045|ARTS 200,keep
+foldlook,_CID_FOLD_LOOK::Orange Coast College|CA A126|CULN M1165|HOSP 180 X,keep
+foldlook,_CID_FOLD_LOOK::Ventura College|ART V13D|ARTS M1377|ARTS 200,keep
+foldlook,_CID_FOLD_LOOK::Palo Verde College|MUS 127|MUSI M1602|MUS 180,fold
+foldlook,_CID_FOLD_LOOK::San Joaquin Delta College|MUSIC 064A|MUSI M1601|MUS 185,fold
+foldlook,_CID_FOLD_LOOK::San Joaquin Delta College|MUSIC 064D|MUSI M1574|MUS 185,fold
+foldlook,_CID_FOLD_LOOK::Southwestern College|MUS 136A|MUSI M1299|MUS 185,fold
+foldlook,_CID_FOLD_LOOK::Chabot College|MTH 16|MATH M1114|MATH 140,keep
+foldlook,_CID_FOLD_LOOK::Rio Hondo College|AJ 136|CRIM M1160|AJ 150,keep
+foldlook,_CID_FOLD_LOOK::Sacramento City College|MUSM 350|MUSC M1024|CMUS 130 X,keep
+foldlook,_CID_FOLD_LOOK::San Diego City College|MATH 122|MATH M1127|MATH 140,keep
+foldlook,_CID_FOLD_LOOK::San Diego Mesa College|MATH 122|MATH M1127|MATH 140,keep
+foldlook,_CID_FOLD_LOOK::San Diego Miramar College|MATH 122|MATH M1127|MATH 140,keep
+foldlook,_CID_FOLD_LOOK::Santa Barbara City College|MATH 131|MATH M1339|MATH 140,keep
+foldlook,_CID_FOLD_LOOK::Solano Community College|CJ 070B|CRIM M1159|AJ 150,keep
+foldlook,_CID_FOLD_LOOK::Southwestern College|MATH 122|MATH M1114|MATH 140,keep
+foldlook,_CID_FOLD_LOOK::Citrus College|MUSC 152|MUSI M1437|CMUS 150 X,fold
+foldlook,_CID_FOLD_LOOK::Cuesta College|MUS 210B|MUSI M1437|CMUS 150 X,fold
+foldlook,_CID_FOLD_LOOK::Diablo Valley College|MUSX 282|MUSI M1437|CMUS 150 X,fold
+foldlook,_CID_FOLD_LOOK::Los Angeles Trade Technical College|ECONMT 177|ELEC M1128|EET 155 X,fold
+foldlook,_CID_FOLD_LOOK::Butte College|ART 18|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Ohlone College|TD 162|THES M1439|THTR 192,fold
+foldlook,_CID_FOLD_LOOK::Rio Hondo College|AJ 135|CRIM M1351|AJ 150,fold
+foldlook,_CID_FOLD_LOOK::Butte College|ENGR 4|INDT M1093|ENGR 180,keep
+foldlook,_CID_FOLD_LOOK::City College of San Francisco|MUS 30|MUSI M1270|CMUS 110 X,keep
+foldlook,_CID_FOLD_LOOK::College of the Canyons|MUSIC 157|MUSC M1022|CMUS 130 X,keep
+foldlook,_CID_FOLD_LOOK::College of the Desert|MUS 080C|THTR M1291|CMUS 120 X,keep
+foldlook,_CID_FOLD_LOOK::Compton College|WELD 142|WELD M1046|WELD 104 X,keep
+foldlook,_CID_FOLD_LOOK::Cypress College|MUSA 243 C|MUSC M1022|CMUS 130 X,keep
+foldlook,_CID_FOLD_LOOK::De Anza College|CHEM 030A|CHEM M1021|CHEM 102,keep
+foldlook,_CID_FOLD_LOOK::East Los Angeles College|ENG SUP 221|INDT M1093|ENGR 180,keep
+foldlook,_CID_FOLD_LOOK::El Camino College|WELD 40B|WELD M1046|WELD 104 X,keep
+foldlook,_CID_FOLD_LOOK::Fresno City College|ART 27|ARTS M1044|ARTS 205,keep
+foldlook,_CID_FOLD_LOOK::Los Angeles Mission College|ENG SUP 221|INDT M1093|ENGR 180,keep
+foldlook,_CID_FOLD_LOOK::Los Angeles Southwest College|HISTORY 43|ETHN M1011|CHS 103,keep
+foldlook,_CID_FOLD_LOOK::Mendocino College|THE 208B|THES M1010|THTR 171,keep
+foldlook,_CID_FOLD_LOOK::MiraCosta College|MTEC 230|MUSI M1270|CMUS 110 X,keep
+foldlook,_CID_FOLD_LOOK::Modesto Junior College|MUSC 122|MUSI M1270|CMUS 110 X,keep
+foldlook,_CID_FOLD_LOOK::Oxnard College|ADS R113B|ADDS M1063|ADS 190 X,keep
+foldlook,_CID_FOLD_LOOK::Rio Hondo College|MUST 146|THTR M1291|CMUS 120 X,keep
+foldlook,_CID_FOLD_LOOK::Sacramento City College|MUSM 344|MUSC M1022|CMUS 130 X,keep
+foldlook,_CID_FOLD_LOOK::San Jose City College|Music (MUSIC) 041B|MUSC M1022|CMUS 130 X,keep
+foldlook,_CID_FOLD_LOOK::Santa Ana College|ART 233|ARTS M1044|ARTS 205,keep
+foldlook,_CID_FOLD_LOOK::Santiago Canyon College|ART 233|ARTS M1044|ARTS 205,keep
+foldlook,_CID_FOLD_LOOK::Ventura College|THA V05B|THES M1010|THTR 171,keep
+foldlook,_CID_FOLD_LOOK::Yuba College|WELD 42|WELD M1046|WELD 104 X,keep
+foldlook,_CID_FOLD_LOOK::American River College|MUSM 121|MUSI M1437|CMUS 150 X,fold
+foldlook,_CID_FOLD_LOOK::College of San Mateo|MUS. 130|MUSI M1437|CMUS 150 X,fold
+foldlook,_CID_FOLD_LOOK::Riverside City College|MUS P52B|MUSI M1437|CMUS 150 X,fold
+foldlook,_CID_FOLD_LOOK::Chabot College|ART 17B|ARTS M1526|ARTS 240,fold
+foldlook,_CID_FOLD_LOOK::Modesto Junior College|VOCNR 307|VNRS M1013|HIT 107 X,fold
+foldlook,_CID_FOLD_LOOK::Mt. San Antonio College|ARTD 25B|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Mt. San Antonio College|ARTS 30B|ARTS M1179|ARTS 230,fold
+foldlook,_CID_FOLD_LOOK::San Diego Mesa College|ARTF 165B|ARTS M1269|ARTS 210,fold
+foldlook,_CID_FOLD_LOOK::Allan Hancock College|CNET 108|ITIS M1020|ITIS 150,fold
+foldlook,_CID_FOLD_LOOK::Bakersfield College|ART B14|ARTS M1433|ARTS 240,keep
+foldlook,_CID_FOLD_LOOK::Cañada College|ART 213|ARTS M1370|ARTS 200,keep
+foldlook,_CID_FOLD_LOOK::Cerro Coso Community College|ART C231|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Coastline Community College|ART C142|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Coastline Community College|ART C221|ARTS M1370|ARTS 200,keep
+foldlook,_CID_FOLD_LOOK::College of San Mateo|ART 213|ARTS M1370|ARTS 200,keep
+foldlook,_CID_FOLD_LOOK::College of the Canyons|ART 231|ARTS M1235|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::Crafton Hills College|ART 226|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Cuesta College|ART 240B|ARTS M1432|ARTS 220,keep
+foldlook,_CID_FOLD_LOOK::East Los Angeles College|ART 302|ARTS M1429|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Grossmont College|ART 127|ARTS M1235|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::Grossmont College|ART 229|ARTS M1433|ARTS 240,keep
+foldlook,_CID_FOLD_LOOK::Los Angeles City College|ART 302|ARTS M1429|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Los Angeles Pierce College|ART 302|ARTS M1429|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Mendocino College|THE 225D|THTR M1141|THTR 192,keep
+foldlook,_CID_FOLD_LOOK::Orange Coast College|ART A151|ARTS M1235|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::Palo Verde College|WEL 253|WELD M1149|WELD 103 X,keep
+foldlook,_CID_FOLD_LOOK::Rio Hondo College|ART 141|ARTS M1235|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::Sacramento City College|ART 365|ARTS M1432|ARTS 220,keep
+foldlook,_CID_FOLD_LOOK::Saddleback College|ART 51|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Sierra College|ART 0008B|ARTS M1429|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Sierra College|ART 0009B|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Sierra College|ART 0018B|ARTS M1235|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::Sierra College|ART 0040B|ARTS M1432|ARTS 220,keep
+foldlook,_CID_FOLD_LOOK::Southwestern College|ART 108|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::De Anza College|CHEM 030B|CHEM M1017|CHEM 102,fold
+foldlook,_CID_FOLD_LOOK::Imperial Valley College|VN 124|NRSR M1136|HIT 107 X,fold
+foldlook,_CID_FOLD_LOOK::Mendocino College|ART 228B|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::San Bernardino Valley College|PHT 71|NRSR M1136|HIT 107 X,fold
+foldlook,_CID_FOLD_LOOK::San Jose City College|Art (ART) 046B|ARTS M1179|ARTS 230,fold
+foldlook,_CID_FOLD_LOOK::Ventura College|ART V16B|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Ventura College|ART V51B|ARTS M1179|ARTS 230,fold
+foldlook,_CID_FOLD_LOOK::Mendocino College|MUS 111|MUSC M1022|CMUS 130 X,keep
+foldlook,_CID_FOLD_LOOK::Allan Hancock College|ART 161|ARTS M1235|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::Allan Hancock College|ART 165|ARTS M1433|ARTS 240,keep
+foldlook,_CID_FOLD_LOOK::American River College|ART 328|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Bakersfield College|ART B11|ARTS M1235|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::Butte College|ART 52|ARTS M1235|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::Cabrillo College|ART 3B|ARTS M1370|ARTS 200,keep
+foldlook,_CID_FOLD_LOOK::Chabot College|ART 3B|ARTS M1265|ARTS 200,fold
+foldlook,_CID_FOLD_LOOK::Coastline Community College|ART C151|ARTS M1235|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::East Los Angeles College|ART 205|ARTS M1370|ARTS 200,keep
+foldlook,_CID_FOLD_LOOK::Evergreen Valley College|ART 055B|ARTS M1370|ARTS 200,keep
+foldlook,_CID_FOLD_LOOK::Evergreen Valley College|ART 060B|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Glendale Community College|ART 187|ARTS M1235|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::Las Positas College|ARTS 3B|ARTS M1265|ARTS 200,fold
+foldlook,_CID_FOLD_LOOK::Los Angeles City College|ART 710|ARTS M1235|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::Los Angeles Pierce College|ART 205|ARTS M1370|ARTS 200,keep
+foldlook,_CID_FOLD_LOOK::Los Angeles Pierce College|ART 710|ARTS M1235|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::Los Angeles Valley College|ART 205|ARTS M1370|ARTS 200,keep
+foldlook,_CID_FOLD_LOOK::Mt. San Jacinto College|ART 116|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Antelope Valley College|ART 163|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Cerro Coso Community College|ART C253|ARTS M1433|ARTS 240,keep
+foldlook,_CID_FOLD_LOOK::College of San Mateo|ART 412|ARTS M1235|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::Contra Costa College|ART 224|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Contra Costa College|ART 240|ARTS M1433|ARTS 240,keep
+foldlook,_CID_FOLD_LOOK::Contra Costa College|ART 245|ARTS M1235|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::Cuesta College|ART 230B|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Diablo Valley College|ART 139|ARTS M1433|ARTS 240,keep
+foldlook,_CID_FOLD_LOOK::East Los Angeles College|ART 305|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Golden West College|ART G122|ARTS M1235|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::Golden West College|ART G131|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Golden West College|ART G143|ARTS M1433|ARTS 240,keep
+foldlook,_CID_FOLD_LOOK::Golden West College|ART G151|ARTS M1432|ARTS 220,keep
+foldlook,_CID_FOLD_LOOK::Irvine Valley College|ART 71|ARTS M1235|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::Long Beach City College|ART 51|ARTS M1235|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::Los Angeles City College|ART 205|ARTS M1370|ARTS 200,keep
+foldlook,_CID_FOLD_LOOK::Los Angeles City College|ART 305|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Los Angeles Harbor College|ART 205|ARTS M1370|ARTS 200,keep
+foldlook,_CID_FOLD_LOOK::Los Angeles Mission College|ART    205|ARTS M1370|ARTS 200,keep
+foldlook,_CID_FOLD_LOOK::Los Angeles Trade Technical College|ECONMT 178|ELET M1036|EET 155 X,keep
+foldlook,_CID_FOLD_LOOK::Los Angeles Valley College|ART 302|ARTS M1429|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Moorpark College|ART M44|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Saddleback College|ART 71|ARTS M1433|ARTS 240,keep
+foldlook,_CID_FOLD_LOOK::San Diego City College|ARTF 175B|ARTS M1433|ARTS 240,keep
+foldlook,_CID_FOLD_LOOK::San Diego City College|ARTF 195B|ARTS M1235|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::San Diego City College|ARTF 210B|ARTS M1370|ARTS 200,keep
+foldlook,_CID_FOLD_LOOK::San Diego Mesa College|ARTF 175B|ARTS M1433|ARTS 240,keep
+foldlook,_CID_FOLD_LOOK::San Diego Mesa College|ARTF 195B|ARTS M1235|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::San Diego Mesa College|ARTF 210B|ARTS M1370|ARTS 200,keep
+foldlook,_CID_FOLD_LOOK::San Diego Miramar College|ARTF 195B|ARTS M1235|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::San Joaquin Delta College|ART 40B|ARTS M1432|ARTS 220,keep
+foldlook,_CID_FOLD_LOOK::San Jose City College|Art (ART) 095B|ARTS M1436|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Ventura College|ART V13B|ARTS M1370|ARTS 200,keep
+foldlook,_CID_FOLD_LOOK::Victor Valley College|ART 181|ARTS M1235|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::American River College|ART 365|ARTS M1432|ARTS 220,keep
+foldlook,_CID_FOLD_LOOK::Cañada College|ART 222|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Evergreen Valley College|ART 43|ARTS M1433|ARTS 240,keep
+foldlook,_CID_FOLD_LOOK::Feather River College|ART 134|ARTS M1370|ARTS 200,keep
+foldlook,_CID_FOLD_LOOK::Glendale Community College|ART 161|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::MiraCosta College|ART 218|ARTS M1432|ARTS 220,keep
+foldlook,_CID_FOLD_LOOK::MiraCosta College|ART 226|ARTS M1235|ARTS 230,keep
+foldlook,_CID_FOLD_LOOK::Moorpark College|ART M33|ARTS M1370|ARTS 200,keep
+foldlook,_CID_FOLD_LOOK::Moorpark College|ART M77B|ARTS M1433|ARTS 240,keep
+foldlook,_CID_FOLD_LOOK::Ohlone College|ART 111B|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Orange Coast College|ART A131|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::San Joaquin Delta College|ART 007B|ARTS M1024|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::San Joaquin Delta College|ART 020B|ARTS M1433|ARTS 240,keep
+foldlook,_CID_FOLD_LOOK::San Jose City College|Art (ART) 055B|ARTS M1370|ARTS 200,keep
+foldlook,_CID_FOLD_LOOK::Santa Monica College|ART 30B|ARTS M1429|ARTS 210,keep
+foldlook,_CID_FOLD_LOOK::Skyline College|ART 232|ARTS M1436|ARTS 210,keep
+foldretire,_CID_FOLD_RETIRE::ADDS M1012,retire
+foldretire,_CID_FOLD_RETIRE::ADDS M1014,retire
+foldretire,_CID_FOLD_RETIRE::AGAS M1090,retire
+foldretire,_CID_FOLD_RETIRE::AGPS M1029,retire
+foldretire,_CID_FOLD_RETIRE::AGPS M1115,retire
+foldretire,_CID_FOLD_RETIRE::ARTH M1013,retire
+foldretire,_CID_FOLD_RETIRE::ARTS M1121,retire
+foldretire,_CID_FOLD_RETIRE::ARTS M1165,retire
+foldretire,_CID_FOLD_RETIRE::AUTO M1180,retire
+foldretire,_CID_FOLD_RETIRE::BIOL M1139,retire
+foldretire,_CID_FOLD_RETIRE::BIOL M1150,retire
+foldretire,_CID_FOLD_RETIRE::BIOL M1170,retire
+foldretire,_CID_FOLD_RETIRE::BIOT M1012,retire
+foldretire,_CID_FOLD_RETIRE::BRDC M1040,retire
+foldretire,_CID_FOLD_RETIRE::BSOT M1021,retire
+foldretire,_CID_FOLD_RETIRE::BSOT M1071,retire
+foldretire,_CID_FOLD_RETIRE::BSOT M1091,retire
+foldretire,_CID_FOLD_RETIRE::BSOT M1099,retire
+foldretire,_CID_FOLD_RETIRE::BSOT M1165,retire
+foldretire,_CID_FOLD_RETIRE::BSOT M1187,retire
+foldretire,_CID_FOLD_RETIRE::BSOT M1188,retire
+foldretire,_CID_FOLD_RETIRE::BUSI M1085,retire
+foldretire,_CID_FOLD_RETIRE::CDEV M1125,retire
+foldretire,_CID_FOLD_RETIRE::CHEM M1018,retire
+foldretire,_CID_FOLD_RETIRE::CHEM M1019,retire
+foldretire,_CID_FOLD_RETIRE::COMM M1058,retire
+foldretire,_CID_FOLD_RETIRE::COUN M1089,retire
+foldretire,_CID_FOLD_RETIRE::CRIM M1158,retire
+foldretire,_CID_FOLD_RETIRE::CULN M1125,retire
+foldretire,_CID_FOLD_RETIRE::DENT M1077,retire
+foldretire,_CID_FOLD_RETIRE::DENT M1078,retire
+foldretire,_CID_FOLD_RETIRE::ELCT M1013,retire
+foldretire,_CID_FOLD_RETIRE::ELET M1038,retire
+foldretire,_CID_FOLD_RETIRE::ENGL M1004,retire
+foldretire,_CID_FOLD_RETIRE::ENGL M1134,retire
+foldretire,_CID_FOLD_RETIRE::ENGR M1003,retire
+foldretire,_CID_FOLD_RETIRE::ENGR M1028,retire
+foldretire,_CID_FOLD_RETIRE::ENGR M1051,retire
+foldretire,_CID_FOLD_RETIRE::ENGR M1071,retire
+foldretire,_CID_FOLD_RETIRE::ENVS M1045,retire
+foldretire,_CID_FOLD_RETIRE::ETHN M1012,retire
+foldretire,_CID_FOLD_RETIRE::ETHN M1013,retire
+foldretire,_CID_FOLD_RETIRE::FIRE M1102,retire
+foldretire,_CID_FOLD_RETIRE::FIRE M1107,retire
+foldretire,_CID_FOLD_RETIRE::FIRE M1311,retire
+foldretire,_CID_FOLD_RETIRE::GEOL M1017,retire
+foldretire,_CID_FOLD_RETIRE::GEOL M1019,retire
+foldretire,_CID_FOLD_RETIRE::GEOL M1027,retire
+foldretire,_CID_FOLD_RETIRE::GEOL M1038,retire
+foldretire,_CID_FOLD_RETIRE::GEOL M1043,retire
+foldretire,_CID_FOLD_RETIRE::HEIT M1033,retire
+foldretire,_CID_FOLD_RETIRE::HIST M1095,retire
+foldretire,_CID_FOLD_RETIRE::HLTH M1085,retire
+foldretire,_CID_FOLD_RETIRE::HLTH M1096,retire
+foldretire,_CID_FOLD_RETIRE::HLTH M1161,retire
+foldretire,_CID_FOLD_RETIRE::HORT M1018,retire
+foldretire,_CID_FOLD_RETIRE::HORT M1115,retire
+foldretire,_CID_FOLD_RETIRE::HUMA M1098,retire
+foldretire,_CID_FOLD_RETIRE::ITIS M1100,retire
+foldretire,_CID_FOLD_RETIRE::ITIS M1232,retire
+foldretire,_CID_FOLD_RETIRE::ITIS M1285,retire
+foldretire,_CID_FOLD_RETIRE::ITIS M1332,retire
+foldretire,_CID_FOLD_RETIRE::ITIS M1346,retire
+foldretire,_CID_FOLD_RETIRE::ITIS M1464,retire
+foldretire,_CID_FOLD_RETIRE::JOUR M1069,retire
+foldretire,_CID_FOLD_RETIRE::KINE M1476,retire
+foldretire,_CID_FOLD_RETIRE::MATH M1143,retire
+foldretire,_CID_FOLD_RETIRE::MATH M1181,keep
+foldretire,_CID_FOLD_RETIRE::MATH M1287,retire
+foldretire,_CID_FOLD_RETIRE::MUSC M1014,retire
+foldretire,_CID_FOLD_RETIRE::MUSI M1002,retire
+foldretire,_CID_FOLD_RETIRE::MUSI M1402,retire
+foldretire,_CID_FOLD_RETIRE::MUSI M1547,retire
+foldretire,_CID_FOLD_RETIRE::MUSI M1583,retire
+foldretire,_CID_FOLD_RETIRE::MUSI M1595,retire
+foldretire,_CID_FOLD_RETIRE::PHIL M1007,retire
+foldretire,_CID_FOLD_RETIRE::PHSC M1018,retire
+foldretire,_CID_FOLD_RETIRE::POLS M1067,retire
+foldretire,_CID_FOLD_RETIRE::POLS M1070,retire
+foldretire,_CID_FOLD_RETIRE::PSYC M1012,retire
+foldretire,_CID_FOLD_RETIRE::PSYC M1091,retire
+foldretire,_CID_FOLD_RETIRE::THTR M1001,retire
+foldretire,_CID_FOLD_RETIRE::THTR M1146,retire
+foldretire,_CID_FOLD_RETIRE::THTR M1151,retire
