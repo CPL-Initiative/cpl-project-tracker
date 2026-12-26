@@ -1,0 +1,36 @@
+name: Database check
+
+# Every night after MAP's load: the database's permissions and saves are as reviewed (scripts/database_check.py, public.database_check()).
+# The log is public, so it says how many counts are off and never which.
+on:
+  schedule:
+    - cron: '53 15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: database-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    environment: live-counts   # the service key; every run is on main
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /cpl_funding.js
+            /scripts/database_check.py
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Read the eight counts
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/database_check.py

@@ -53,6 +53,7 @@ on:
       - "cos-authority-sync"
       - "moc-crosswalk-sync"
       - "k=10 disclosure check"
+      - Database check
 
 permissions:
   contents: read
