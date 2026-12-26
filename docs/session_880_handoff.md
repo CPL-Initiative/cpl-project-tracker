@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (23:49Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (23:50Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **23:50Z: PDF of the deck (25 pages) sent to Sam.** #5557 ready with its Ready line (23:49Z); #5559 ready (23:50Z); #5560 ready (23:48Z); #5558 cleared, a draft until #5557 merges. AFTER #5557: function live, `database_check()` eight zeros, dispatch `harvest-gap-census.yml`, mark #5558 ready.
 - **SAM, 23:49Z (about 3:50 PM PT), typed mid-turn, verbatim:** *"is the revised deck up on college collections yet?"* → told: not yet, #5557 first (last outside check), and a PDF of the whole deck goes to him now.
 - **23:48Z: #5560 accessibility clean on eight views, body updated; background posts its Ready line on `a48ebca6` and marks it ready.** Fold round: looked at in a browser (light width and phone, nothing runs over), own letters first, page test 146. Next: wide run `sweep_fold`, `commons-lists-foldlook`, floors, plan line, PR.
 - **23:45Z: #5558 (the deck) CLEARED by COBIx, 23:39Z, No blockers on `819c06b4`. Never push to it. Mark it ready once #5557 merges.** Its option A for a small follow-up: a check in `cc_slide_deck` that every `PARTNERS` line which says it feeds or links the collection maps to a `live` integration in `kb/cdc_integrations.json`.
