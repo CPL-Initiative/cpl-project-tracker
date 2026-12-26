@@ -73,7 +73,7 @@
     names: { crs: "Credit recommendations" },   /* a slide has the room the card's face lacks */
     credentials: "Each exhibit carries one or more recommendations of credit for prior learning (CPL), and each college decides the credit it awards.",
     results: "The work of college CPL teams, faculty and counselors across the system",
-    close: { title: "Next steps toward Vision 2030", lead: "Clear, connected pathways at every college by 2030, with credit for the learning each student brings.",
+    close: { title: "Next steps toward Vision 2030", lead: "Clear, connected pathways at every college, with credit for the learning each student brings.",
       steps: [["Colleges", "Review your courses, programs and outcomes in College Collections, and send us what has changed."],
         ["CPL teams", "Adopt the credit other colleges already award for the same credential."],
         ["Faculty workgroups", "Choose the common course titles and units that statewide credit recommendations will carry."],
@@ -214,7 +214,7 @@
     var P = ((o.deck || {}).pairs || []).filter(function (p) { return typeof p.n === "number"; }), R = results(o);
     add("programs", "Programs, courses and learning outcomes", [pairs(P), P.length ? el("p", { class: "deck-foot", text: "Counted " + dated(o.deck.counted_at) }) : null], P.length > 0);
     add("credentials", "Credentials, credit and partners", function () { return [set(cardsOf(o, false), 4), more(STORY.credentials)]; }, cardsOf(o, false).length > 0);
-    if (PARTNERS.length) { add("systems", "Systems and partners across California", [roles(PARTNERS.slice(0, 2), "1fr 2fr")]); add("partners", "Partners in transfer, careers and apprenticeship", [roles(PARTNERS.slice(2), "1fr 1fr")]); }
+    if (PARTNERS.length) { add("systems", "Systems and partners across California", [roles(PARTNERS.slice(0, 2), "1fr 2fr")]); add("partners", "Partners in transfer and careers", [roles(PARTNERS.slice(2), "1fr 1fr")]); }
     if (o.example && (o.example.columns || []).length) add("pathway", o.example.title, function () { return pathway(o, o.example); });
     add("steps", "Seven steps to a shared answer", [el("ol", { class: "deck-line" }, H.STAGES.map(function (s) { return el("li", {}, [el("b", { text: s.name }), el("span", { class: "deck-who", text: s.who }), el("span", { text: s.line })]); })), draw("flow", "Interactive procedures")]);
     add("figures", "Results for students and colleges", [more(STORY.results), el("div", { class: "deck-set deck-3 deck-results" }, R.map(function (g) { return el("div", {}, [el("h4", { text: g[0] })].concat([].concat.apply([], g[1].map(function (r) { return [el("p", { class: "deck-n", text: figure(r) }), el("p", { text: r.says })]; })))); })), o.deck && o.deck.counted_at ? el("p", { class: "deck-foot", text: "Counted " + dated(o.deck.counted_at) }) : null], R.length > 0);
