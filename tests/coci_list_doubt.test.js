@@ -249,10 +249,9 @@ function noForm(t) {
     check("(9) and the row acted on is still the current one", !!cur() && /College Composition/.test(txt(cur())));
   }
   {
-    // (10) a course that already lists a second discipline: a new one adds to it, and one choice clears them.
+    // (10) a course that already lists a second discipline says so.
     const t = tab({ signedIn: true, xdisc: { "ENGL M1001": ["Communication Studies"] } });
     await openPanel(t, "College Composition", /Why its common subject is in doubt/);
-    const opts = Array.from(t.d.getElementById("ccl-rule-choice").querySelectorAll("option")).map((o) => o.value);
     check("(10) what it already lists is said with the evidence", /It is also listed as Communication Studies\./.test(txt(panel(t.d))), txt(panel(t.d)).slice(0, 400));
   }
   {
@@ -382,6 +381,9 @@ function noForm(t) {
     await until(() => !!keepOf("CNST M1009"));
     const kp = keepOf("CNST M1009");
     check("(13) ⭐ a card whose every course moved saves its own Keep too", !!keepOf("ENGL M1001"));
+    const kw = t.writes.find((w) => Array.isArray(w.body) && w.body.some((b) => b.field === "ccr_procedure_request" && JSON.parse(b.value).mid === "CNST M1009"));
+    check("(13) ⭐ that Keep is one request with both rows, the reason and the common subject as it stands, so it cannot be half saved (#3447)", !!kw && kw.method === "POST" && kw.body.length === 2
+      && kw.body[1].course_id === "CNST M1009" && kw.body[1].field === "discipline" && kw.body[1].value === "Construction" && !!kw.body[1].reviewer_email, JSON.stringify(kw && kw.body));
     check("(13) ⭐ with every course of the card accepted, the card's own Keep is saved", kp.mid === "CNST M1009" && kp.ruling === "keep", JSON.stringify(kp));
     await until(() => !rowOf("Tool and Equipment Applications"));
     check("(13) and the card leaves the list", !rowOf("Tool and Equipment Applications"));
