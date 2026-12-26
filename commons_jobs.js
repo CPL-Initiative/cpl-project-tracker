@@ -755,7 +755,7 @@
   function courseFacts(item) {
     var r = item.rec, L = item.was, second = L[ALSO] != null ? L[ALSO] : (r.xdisc || []).join(", "), by = r.locked || r.reviewed_by || (r.flags && r.flags.reviewed), from = SUBJECT_FROM[r.dsrc];
     var fresh = [L[FULL] != null && L[FULL] !== r.disc ? "the common subject " + L[FULL] : "", L[TITLE] != null && L[TITLE] !== r.title ? "the name " + L[TITLE] : ""].filter(Boolean);
-    return [{ label: "", lines: ["Taught as " + count(r.members || 0, "local course", "local courses") + ((r.subj || []).length ? ", under the local codes " + r.subj.slice(0, 6).join(", ") : "") + ".",
+    return [{ label: "", lines: ["Taught as " + count(r.members || 0, "local course", "local courses") + ((r.subj || []).length ? ", under the local code" + (r.subj.length === 1 ? " " : "s ") + r.subj.slice(0, 6).join(", ") : "") + ".",
       second ? "It is also listed under " + second + "." : "",
       L[FULL] != null ? "A person saved its common subject." : by ? "A person confirmed its common subject." : from && item.now ? "Its common subject came from " + from + (r.dconf == null ? "" : ", " + Math.round(100 * r.dconf) + " of 100 sure") + "." : "",
       fresh.length ? "Saved here since the list was built: " + fresh.join(", and ") + "." : "",
