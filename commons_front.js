@@ -682,7 +682,7 @@
     "#coci-lookup/list/doubt": "Common subject in doubt",
     "#coci-lookup/list/seedless": "Disciplines to confirm",
     "#commons/lists/exhibits/titles": "Held exhibit titles",
-    "#exhibits/list/nosubj": "Credentials with no common subject code",
+    "#commons/lists/exhibits/job/nosubj": "Credentials with no common subject code",
     "#commons/lists/subjects/job/codes": "Local subject codes with no curated common subject",
     "#collect/hunts": "Sources COBI cannot read"
   };
@@ -1108,7 +1108,7 @@
       first: LN.first, rule: "The common subject for each of these codes: where its name points, or where it sits now.",
       holds: "A college that saved its own answer keeps it. TOP never decides a common subject." });
     var NS = nosubjFigures(M);
-    if (NS.n > 0) add({ key: "nosubj", pillar: "Curate", n: NS.n, to: "#exhibits/list/nosubj",
+    if (NS.n > 0) add({ key: "nosubj", pillar: "Curate", n: NS.n, to: "#commons/lists/exhibits/job/nosubj",
       metric: nosubjMetric(NS),
       counted: "kb/status/commons.json's no-subject count (kb/exhibit_subject_out/worklist.json)" + (M.nosubj ? ", with your rulings in kb/reference/nosubj_subject_rulings.json; a ruling saved since is not in this count" : ""),
       first: NS.x == null ? "The whole filter." : NS.x > 0 ? (NS.unruled.length ? NS.unruled.slice(0, 3).map(function (t) { return "“" + t + "”"; }).join("; ") + "." : "The whole filter.")

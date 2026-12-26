@@ -223,11 +223,18 @@ def build(root="."):
             "rows": rows,
         })
 
-    issuers = sorted({issuer_of(t) or proposed_issuer.get(t, "") for t in status} - {""}, key=str.lower)
+    # The issuer a person saved wins here, no formal agency included. The batches above keep the classifier's, which their naming
+    # rules read.
+    saved = saved_issuers(root)
+
+    def shown_issuer(t):
+        return saved[t] if t in saved else issuer_of(t) or proposed_issuer.get(t, "")
+
+    issuers = sorted({shown_issuer(t) for t in status} - {""}, key=str.lower)
     at = {name: i for i, name in enumerate(issuers)}
     titles = []
     for t in sorted(status, key=str.lower):
-        iss = issuer_of(t) or proposed_issuer.get(t, "")
+        iss = shown_issuer(t)
         row = [t, at.get(iss, -1), len(locals_of.get(t) or []), adopted(t), status[t], aka.get(t) or [], paths(t)]
         while row and row[-1] == []:
             row.pop()
@@ -251,6 +258,18 @@ def build(root="."):
         "batches": batches,
         "waiting": waiting,
     }
+
+
+def saved_issuers(root):
+    """{title: its issuer} for each title a person's save stands on in the reference (curated_by in credential_reference_data.js, which its
+    own build writes). A tree without that file has none."""
+    path = os.path.join(root, "credential_reference_data.js")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        s = f.read()
+    ref = json.loads(s[s.index("{"):s.rindex("}") + 1])
+    return {t["ut"]: (t.get("issuer") or "").strip() for t in ref.get("unified_titles") or [] if t.get("curated_by")}
 
 
 def families_payload(root, members):

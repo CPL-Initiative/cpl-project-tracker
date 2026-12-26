@@ -74,7 +74,7 @@ check("Programs: the card and its counts open CPL Pathways' List, the issues its
       and [i["open"] for i in req["issues"] if i["open"] != "#commons/data"] == ["#program-requirements/list/fail", "#program-requirements/list/unread"][:len([i for i in req["issues"] if i["open"] != "#commons/data"])],
       (req["links"], [p_["open"] for p_ in req["pair"]], [i["open"] for i in req["issues"]]))
 _ex = [r for r in rows if r["key"] == "exhibit"][0]
-_ns = [i for i in _ex["issues"] if i.get("open") == "#exhibits/list/nosubj"]
+_ns = [i for i in _ex["issues"] if i.get("open") == "#commons/lists/exhibits/job/nosubj"]
 # The committed worklist read 0 once the Exhibit common subjects loaded (ba684f89), and a row drops an issue whose n is 0,
 # so the committed build holds the issue only while the count is above 0. The test's own worklist (S779) keeps the
 # routine count, its carry and its history key under test whatever the committed count reads.
@@ -88,7 +88,7 @@ try:
     _exf = B.row_exhibit(ROOT)
 finally:
     B.load_json = _real_load
-_nsf = [i for i in _exf["issues"] if i.get("open") == "#exhibits/list/nosubj"]
+_nsf = [i for i in _exf["issues"] if i.get("open") == "#commons/lists/exhibits/job/nosubj"]
 check("Exhibits: credentials with no Common SUBJ is a routine count from the subject fill's worklist (S638), so the day history carries its trend",
       len(_nsf) == 1 and isinstance(_nsf[0]["n"], int) and _nsf[0]["carry"] == "routine" and _nsf[0]["n"] == 3
       and B.routine_readings([_exf]).get(B.issue_key("exhibit", _nsf[0])) == 3,
@@ -145,13 +145,12 @@ with tempfile.TemporaryDirectory() as _fx:
     _next_day = _pairs_floor_breaches(_fx)
 check("Exhibits: a universe that shrinks with no retire receipt by that day fails the pairs floor; one a receipt explains passes",
       _no_receipt == ["2026-12-10"] and _same_day == [] and _next_day == ["2026-12-10"], (_no_receipt, _same_day, _next_day))
-check("Exhibits: the card and its counts open the List; held titles and conflicts open the Commons Exhibits list; the procedures open Rules, never the retired CER",
-      _ex["links"][0]["href"] == "#exhibits/list" and all(p_["open"] == "#exhibits/list" for p_ in _ex["pair"])
-      # S574: the titles that have left MAP open their own List filter, never the retired CER's whole list.
-      # S638: the credentials with no Common SUBJ open the List's No Common SUBJ filter.
+check("Exhibits: the card and its counts open the Exhibits list of College Collections; held titles and conflicts open the Commons Exhibits list; the procedures open Rules, never the retired CER",
+      _ex["links"][0]["href"] == "#commons/lists/exhibits" and all(p_["open"] == "#commons/lists/exhibits" for p_ in _ex["pair"])
+      # Item 12: the titles MAP stopped listing open nothing (Sam kept them all, 2026-12-15); no Common SUBJ opens its round.
       # S643: the renamed titles on the review list and the unacknowledged returned titles open the Review view's list.
       # Wave 3 item 11: the held titles and the conflicts are worked on the Commons Exhibits list.
-      and all(i["open"] in ("#commons/lists/exhibits/titles", "#exhibits/list/left", "#exhibits/list/nosubj",
+      and all(i["open"] in ("#commons/lists/exhibits/titles", None, "#commons/lists/exhibits/job/nosubj",
                             "#commons/lists/exhibits/renamed") for i in _ex["issues"])
       and _ex["procedures"][0]["open"] == "#exhibits/rules",
       (_ex["links"], [p_["open"] for p_ in _ex["pair"]], [i["open"] for i in _ex["issues"]], _ex["procedures"][0].get("open")))

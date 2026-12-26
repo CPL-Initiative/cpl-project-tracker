@@ -27,6 +27,9 @@
     if (list && at[0] === "code") return "#commons/lists/" + (at[1] ? (p[0] === "mq" ? "subjects/" : "local_codes/under/") + at[1] : list);
     return "#commons/lists/" + (at.length ? "local_codes/at/" + at.join("/") : list || "subjects");
   }
+  /* The old Exhibits list's filters, each under its name in College Collections. A word with no filter there opens the whole list. */
+  var EXHIBIT_FILTERS = { bare: "nocredit", unreviewed: "open", flagged: "flagged", low: "low", statewide: "statewide", spacing: "spacing" };
+  function exhibits(p) { return "#commons/lists/exhibits" + (EXHIBIT_FILTERS[p[0]] ? "/" + EXHIBIT_FILTERS[p[0]] : ""); }
   var OLD = [
     ["commons/data", function (p) { return "#collect" + (p.length ? "/" + p.join("/") : ""); }],
     ["commons/card", function (p) { return "#commons/lists" + (CARDS[p[0]] ? "/" + CARDS[p[0]] : ""); }],
@@ -42,14 +45,14 @@
     ["coci-lookup/gather", function (p, words) { return "#commons/bar/more/gather" + words; }],
     ["coci-lookup/list/seedless", "#commons/lists/courses/job/confirm"],
     ["coci-lookup/list/doubt", "#commons/lists/courses/job/doubt"],
-    ["coci-lookup/list", "#commons/lists/courses", "retirement item 15: the Courses list carries the local courses' own filters"],
     ["exhibits/held", "#commons/lists/exhibits/titles"],
     ["exhibits/conflict", "#commons/lists/exhibits/titles"],
     ["exhibits/another-look", "#commons/lists/exhibits/look"],
     ["exhibits/renamed", "#commons/lists/exhibits/renamed"],
     ["exhibits/rename-batch", "#commons/lists/exhibits/rename"],
     ["exhibits/list/nosubj", "#commons/lists/exhibits/job/nosubj"],
-    ["exhibits/list", "#commons/lists/exhibits", "retirement item 12: the Exhibits list carries the exhibit filters"]
+    ["exhibits/list", exhibits],
+    ["exhibits/credentials", exhibits]
   ];
   function find(address) {
     /* What follows a question mark is the view's own words (Gather), so only a home that takes them gets them. */

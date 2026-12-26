@@ -100,8 +100,9 @@ function catalogSubjOf() {
     rows(at.d).length === 1 && /Nothing Yet/.test(txt(rows(at.d)[0])), rows(at.d).map(txt).join(" | "));
   const cm = JSON.parse(fs.readFileSync("kb/status/commons.json", "utf8"));
   const nsIssue = ((cm.rows.find((r) => r.key === "exhibit") || {}).issues || []).find((i) => /no Common SUBJ/.test(i.words));
-  check("(4) the Commons count for credentials with no Common SUBJ links to that address",
-    !nsIssue || nsIssue.open === "#exhibits/list/nosubj", nsIssue && JSON.stringify(nsIssue));
+  // Its round in the Commons' Exhibits list (CC step 12); the old address passes until main rebuilds the file, and lands there.
+  check("(4) the Commons count for credentials with no Common SUBJ opens its round",
+    !nsIssue || ["#commons/lists/exhibits/job/nosubj", "#exhibits/list/nosubj"].indexOf(nsIssue.open) >= 0, nsIssue && JSON.stringify(nsIssue));
 
   // (5) The stored subjects held back: the word is drawn with no count; once they arrive it counts the blank one.
   const word = (d) => txt(Array.from(d.querySelectorAll("button, option")).find((b) => /^No Common SUBJ/.test(txt(b))));

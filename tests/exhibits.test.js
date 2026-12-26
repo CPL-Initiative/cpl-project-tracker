@@ -49,9 +49,9 @@ check("CI runs the builder's test", /python3 tests\/exhibits_review_build_test\.
     && pick(ex, "MAP_VIEW") && pick(ex, "MAP_VIEW") === pick(ml, "MAP_VIEW"));
   check("the tab builds a MAP address in one function only", (ex.match(/MAP_PAGE \+ "\?Exhibit="/g) || []).length === 1);
 }
-check("the Commons row links Open Exhibits, at its List (Sam, 2026-11-03)", /"href": tab \+ "\/list", "text": "Open Exhibits"/.test(fs.readFileSync("kb/_build_commons_status.py", "utf8")));
-check("the Commons row's tab is Exhibits (Sheet 148, link-retire)", /tab = "#exhibits"/.test(fs.readFileSync("kb/_build_commons_status.py", "utf8"))
-  && /\("exhibit", "Common Exhibit Reference", "#exhibits", row_exhibit\)/.test(fs.readFileSync("kb/_build_commons_status.py", "utf8")));
+check("the Commons row links Open Exhibits, at the Exhibits list of College Collections", /tab = "#commons\/lists\/exhibits"[^]*"href": tab, "text": "Open Exhibits"/.test(fs.readFileSync("kb/_build_commons_status.py", "utf8")));
+check("the Commons row's home is the Exhibits list of College Collections", /tab = "#commons\/lists\/exhibits"/.test(fs.readFileSync("kb/_build_commons_status.py", "utf8"))
+  && /\("exhibit", "Common Exhibit Reference", "#commons\/lists\/exhibits", row_exhibit\)/.test(fs.readFileSync("kb/_build_commons_status.py", "utf8")));
 check("the students function is migrated, reviewer-gated and closed to anon",
   (function () {
     const sql = fs.readFileSync("kb/migrations/2026-10-31_exhibit_title_students.sql", "utf8");
