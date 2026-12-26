@@ -91,15 +91,15 @@ async function until(fn, ms) { const end = Date.now() + (ms || 6000); while (!fn
   open().dispatchEvent(new w.MouseEvent("click", { bubbles: true })); await wait(30);
   check("(4) a press outside it closes it", !open());
 
-  /* (5) The figures are the cards' own. Signed out they are not on the page, so the sentence is not there either. */
-  const figures = () => { $("#ccol-vision-open").click(); const t = txt(open()); open().dispatchEvent(new w.MouseEvent("click", { bubbles: true })); return (/for everyone to see and use: (.*)$/.exec(t) || [])[1] || ""; };
-  check("(5) ⭐ signed out, no figure of ours is printed: the year and the study's estimate are the only numbers", (said.match(/\d[\d,.]*\d/g) || []).join() === "2030,6.5" && /for everyone to see and use\.$/.test(said), said.match(/\d[\d,.]*\d/g));
-  const S = w.CPL_SESSION, s = { access_token: "stand-in", email: "reviewer@example.org", expires_at: 4102444800 };
-  if (S) { S.get = () => s; S.isFresh = () => true; S.ensureFresh = () => Promise.resolve(s); w.dispatchEvent(new w.Event("cpl-session-changed")); }
-  const pill = (k) => txt($("#ccol-tab-" + k + " .ccol-pill"));
-  await until(() => ["programs", "courses", "course_slos"].every((k) => pill(k)), 8000);
-  const now = figures(), three = ["programs", "courses", "course_slos"].map(pill);
-  check("(5) ⭐ signed in, the three figures are the three cards' figures, or none is printed while one is missing", three.every((x) => /^[1-9]/.test(x)) ? three.every((x) => now.indexOf(x + " ") >= 0) : now === "", [now, three]);
+  /* (5) The last line carries the counts of the last publish, the same for everyone (Sam, 2026-12-26). With no file there, no count is printed. */
+  const was = w.fetch, file = (got) => { w.fetch = (u, x) => (String(u).indexOf("deck_numbers") < 0 ? was(u, x) : Promise.resolve(got ? { ok: true, json: () => Promise.resolve(got) } : { ok: false, status: 404 })); };
+  const figures = async () => { $("#ccol-vision-open").click(); await new Promise((r) => setTimeout(r, 60)); const t = txt(open()); open().dispatchEvent(new w.MouseEvent("click", { bubbles: true })); return t; };
+  const pairs = [{ id: "programs", raw: 20282, n: 18693 }, { id: "courses", raw: 141738, n: 16474 }, { id: "slos", raw: 274352, n: 223665 }];
+  file(null); const none = await figures();
+  check("(5) ⭐ with no counts published, no figure of ours is printed: the year and the study's estimate are the only numbers", (none.match(/\d[\d,.]*\d/g) || []).join() === "2030,6.5" && /for everyone to see and use\.$/.test(none), none.match(/\d[\d,.]*\d/g));
+  file({ schema: 1, pairs: pairs.slice(0, 2) }); check("(5) ⭐ nor while one of the three is missing", /for everyone to see and use\.$/.test(await figures()));
+  file({ schema: 1, pairs }); const full = await figures();
+  check("(5) ⭐ published, they are the file's own, and a visitor with no sign-in reads them too", full.indexOf("for everyone to see and use: 18,693 programs, 16,474 common courses and 274,352 learning outcomes written by local faculty") > 0 && !/\d\+/.test(full), full.slice(-260));
 
   console.log((n - bad) + "/" + n + " checks passed");
   process.exit(bad ? 1 : 0);
