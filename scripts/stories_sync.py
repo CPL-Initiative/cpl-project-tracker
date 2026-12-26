@@ -287,6 +287,10 @@ def plan(page, rows, photo_on_disk=None, logo_on_disk=None, held=None):
             # leaves the old photo with its own framing (COBIx on #4721).
             photo = {"from": "photo_path", "path": r["photo_path"],
                      "framing": {k: old[k] for k in ("pos", "fit") if k in old}}
+        elif r.get("status") == "Published" and r.get("photo_url") and not r.get("photo_path") and not photo_on_disk(k):
+            # A new story's web photo is tried again until it comes: the website's server timed out on the one try two
+            # stories got, and their pages said Photo coming from then on (2026-12-25).
+            photo = {"from": "photo_url", "url": r["photo_url"], "again": True}
         fields = sorted(f for f in set(old) | set(new) if old.get(f) != new.get(f))
         logo = logo_need(new, logo_on_disk)
         if fields or photo or logo:
@@ -419,9 +423,9 @@ def to_jpeg(data):
 
 
 # ── the network ───────────────────────────────────────────────────────────────
-def _get(url, headers):
+def _get(url, headers, timeout=60):
     req = urllib.request.Request(url, headers=dict(headers, **{"User-Agent": "cpl-stories-sync"}))
-    with urllib.request.urlopen(req, timeout=60) as res:
+    with urllib.request.urlopen(req, timeout=timeout) as res:
         return res.read()
 
 
@@ -443,12 +447,19 @@ def read_rows(key):
     return rows
 
 
+def only_a_failed_retry(c):
+    """True when all a change held was another try at a web photo, and it failed. Nothing moved, so the run keeps no
+    receipt and commits nothing: an hourly try must not become an hourly commit (COBIx's blocker on #4793)."""
+    p = c.get("photo") or {}
+    return bool(p.get("again")) and p.get("result") != "written" and not c.get("fields") and not c.get("logo")
+
+
 def fetch_photo(ch, key):
     p = ch["photo"]
     if p["from"] == "photo_path":
         url = URL + "/storage/v1/object/authenticated/" + BUCKET + "/" + urllib.parse.quote(p["path"])
         return _get(url, {"Authorization": "Bearer " + key, "apikey": key})
-    return _get(p["url"], {})
+    return _get(p["url"], {}, 20 if p.get("again") else 60)
 
 
 def fetch_logo(slug, key):
@@ -515,6 +526,7 @@ def main(argv):
         except Exception as e:  # the story shows no logo rather than failing the sync
             c["logo"]["result"] = "failed: %s" % str(e)[:200]
             drop_logo(new, c["k"])
+    changes = [c for c in changes if not only_a_failed_retry(c)]
     for c in changes:
         if c["action"] == "removed":
             ph = PHOTOS / ("%s.jpg" % c["k"])

@@ -75,10 +75,12 @@ function load() {
   check("no 'Your team's Library' line and no gold bar under the title", !/Your team's Library/.test(doc.body.textContent) && !hero.querySelector(".lib-goldbar,.lib-rule"));
   const parsed = m.M._hero.parse(STORY);
   // The count follows stories.json, never a typed number: the hourly sync adds and removes stories (S808: 37 to 36).
-  const SRC_COUNT = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "..", "scripts/innovation_showcase/stories.json"), "utf8")).length;
+  // A new story can arrive before its photo does; its page says Photo coming, and the hero leaves it out until then.
+  const LIB = require("path").join(__dirname, ".."), hasPhoto = (s) => require("fs").existsSync(require("path").join(LIB, "library/my-cpl-story/photos", s.k + ".jpg"));
+  const SRC_COUNT = JSON.parse(require("fs").readFileSync(require("path").join(LIB, "scripts/innovation_showcase/stories.json"), "utf8")).filter(hasPhoto).length;
   const inView = (STORY.slice(STORY.indexOf("var S=")).split("\n")[0].match(/"photo":\s*"[^"]+"/g) || []).filter(function (x) { return !/_cta\./.test(x); }).length;
   check("⭐ every My CPL Story photo is read from the story view (no copy), the call to action left out",
-    !!parsed && parsed.length === inView && parsed.length === SRC_COUNT && parsed.every(function (p) { return !/_cta/.test(p.photo); }), parsed && parsed.length);
+    !!parsed && parsed.length > 0 && parsed.length === inView && parsed.length === SRC_COUNT && parsed.every(function (p) { return !/_cta/.test(p.photo); }), parsed && parsed.length);
   // Count slides, not images: a story framed with Show the whole photo draws its photo over a blurred copy
   // (`img.sh-back`), so one slide can hold two images (S839: the live sync set `fit`, and 38 stories drew 39).
   const slides = doc.querySelectorAll("#lib-teamhero .lib-slide");
