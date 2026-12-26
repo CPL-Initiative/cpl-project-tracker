@@ -232,9 +232,7 @@ withhold kb/status/mid_outcomes_compare_*
 # limit, and every deploy failed from 13:21Z (runs 45183062258 to 45209456728).
 withhold kb/program_requirements_college
 
-# College Collections (CC): the table of old addresses, read by the link map and its test, and the map's own
-# report. No page reads either. CC step 7 gives the router the table; its line moves to publish then.
-withhold commons_addresses.js
+# College Collections (CC): the link map's own report. No page reads it.
 withhold kb/status/cc_link_map.json
 
 # Internal paths no page reads (#3104 follow-up; COBIx on #3278; review findings 8 and 10). Each was searched
@@ -351,6 +349,7 @@ publish college_lookup.js
 publish college_report_generator.js
 publish college_short_names.js
 publish commons.js
+publish commons_addresses.js
 publish commons_ase.js
 publish commons_assist.js
 publish commons_back.js
