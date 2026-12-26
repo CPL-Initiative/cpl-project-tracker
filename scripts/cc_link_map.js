@@ -151,6 +151,10 @@ async function walkCC(P) {
   collect("the cards");
   for (const tab of L.LISTS) {
     go(P, "#commons/lists/" + tab); await settle(40); collect(tab);
+    /* Each CPL type of the Exhibits list opens too, so all its addresses stand here whichever rows the list draws first. */
+    const kinds = () => $$('#commons-root [role=group][aria-label="CPL type"] button');
+    for (let i = 0; i < kinds().length; i++) { await press(kinds()[i]); await settle(20); collect(tab + ", " + kinds()[i].textContent.replace(/ \(.*/, "")); }
+    if (kinds().length) { go(P, "#commons/lists/" + tab); await settle(20); }
     for (let i = 0; i < ROWS; i++) { const b = $$(".ccol-table tbody tr").map((r) => r.querySelector("td button")).filter(Boolean)[i]; if (!b) break; await press(b); collect(tab + ", row " + (i + 1)); }
     const word = (t) => $$(".ccol-side button").find((b) => b.textContent.trim() === t), round = word("AI Assist");
     if (round) { await press(round); await settle(60); collect(tab + ", a round"); if (word("Back to Curate")) await press(word("Back to Curate")); }

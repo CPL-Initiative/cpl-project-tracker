@@ -65,6 +65,13 @@
   function statusIs(re) { return function (r) { return re.test(r.statusRaw || ""); }; }
   function noSkills(r) { return /^(In MAP, articulated|In MAP, no credit yet|Not in MAP)$/.test(r.statusRaw || "") && !((r.narrative || {}).skills || []).length; }
   function asks(type) { return function (r) { return (r.mq.types || []).indexOf(type) >= 0; }; }
+  /* How the MAP exhibits under a title give credit, by the codes of kb/exhibits_related.json: a quiet chip each, the most used first, and a
+     filter each (Sam, 2026-12-26). The chip says the method, so a title need not. */
+  var PATHS = { ic: "Industry cert", cx: "Credit by exam", pr: "Portfolio", sa: "Exam score", other: "Other path" };
+  function pathsOf(r) { return ((state.exhFacts || {})[r.title] || {}).by || []; }
+  function pathWord(code) { return PATHS[code] || ((state.exhPaths || {})[code] || {}).words || code; }
+  /* A title waiting for a rename can stand twice, on its own row and on its waiting row: a filter shows and counts it once. */
+  function hasPath(code) { return function (r) { return !r.again && pathsOf(r).some(function (p) { return p[0] === code; }); }; }
   var QUEUES = {
     subjects: { list: [{ id: "look", label: "To look at", is: function (r) { return (r.mq.gaps || []).length > 0; } }, { id: "masters", label: "Master’s degree", is: asks("masters") },
       { id: "specific", label: "A specific degree", is: asks("specific") }, { id: "anydegree", label: "Any degree", is: asks("any") }, { id: "noncredit", label: "Noncredit", is: function (r) { return !!r.mq.noncredit; } }],
@@ -94,6 +101,7 @@
       { id: "low", label: "A MAP title placed below 60", is: function (r) { return r.least < 60; } },
       { id: "spacing", label: "Spacing to correct in MAP", is: function (r) { return !!(r.spacing && r.spacing.length); } }], name: "Queue", all: "All exhibits" }
   };
+  Object.keys(PATHS).forEach(function (c) { QUEUES.exhibits.list.push({ id: "path/" + c, label: PATHS[c], kind: "CPL type", is: hasPath(c) }); });
   /* A filter with a value in its address: under/ARTS is one common subject's codes, at/foothill one college's, at/foothill/AHS that code alone. */
   function queueOf(tab, id) {
     var p = String(id || "").split("/"), F = p[1] && QUEUES[tab] && QUEUES[tab].of && QUEUES[tab].of[p[0]], code = p.slice(2).join("/");
@@ -1574,10 +1582,11 @@
     var built = Date.parse(rel.generated_at || "") || 0, out = [], rule = rel.rule || {};
     state.exhTitles = {};
     state.exhFacts = {};
+    state.exhPaths = rel.paths || {};
     (rel.titles || []).forEach(function (t) {
       state.exhTitles[t[0]] = 1;
       state.exhFacts[t[0]] = { issuer: esc((rel.issuers || [])[t[1]]), colleges: Number(t[3]) || 0, earlier: t[5] || [], saved: Number(t[7]) || 0,
-        paths: (t[6] || []).map(function (p) { return fmt(p[1]) + " by " + (((rel.paths || {})[p[0]] || {}).words || p[0]); }) };
+        by: (t[6] || []).filter(function (p) { return p[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; }) };
     });
     function add(r, why, fields) {
       if (!r.current) return;
@@ -1644,7 +1653,6 @@
           fields: fieldsOf([
             ["Issuer", F.issuer || (F.colleges == null ? "" : "None on file")],
             ["Colleges that articulate it", F.colleges == null ? "" : F.colleges ? fmt(F.colleges) : "None in MAP"],
-            ["MAP exhibits, by path", (F.paths || []).join(", ")],
             ["Earlier names", (F.earlier || []).join("; ")],
             ["Local MAP titles folded in", fmt(g.n)],
             ["Local titles not reviewed yet", g.open && !F.saved ? fmt(g.open) : ""],
@@ -1654,6 +1662,7 @@
       });
       /* The list's own count is the reference's titles; the waiting rows are beside them, never in it. */
       return markRows("exhibits", rows, file, function (r) { return r.title; }).then(function () {
+        waiting.forEach(function (r) { r.again = !!by[r.title]; });
         return { rows: waiting.concat(rows), total: rows.length + waiting.length, inList: rows.length };
       });
     });
@@ -2503,6 +2512,7 @@
       ".ccol-table th{position:sticky;top:0;z-index:1;background:var(--cmn-head-bg);color:var(--cmn-heading);text-align:center;font-weight:700;padding:6px 8px;border-bottom:1px solid var(--cmn-line);}",
       ".ccol-table th button{font-weight:700;}",
       ".ccol-table th.ccol-item{text-align:left;}",
+      ".ccol-tagged,.ccol-chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0;}.ccol-chips{gap:4px 6px;}.ccol-tagged>.ccol-item-btn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:inherit;}.ccol-chip{padding:2px 8px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface-muted);color:var(--cmn-ink-2);font-size:.7rem;font-weight:600;line-height:20px;white-space:nowrap;text-decoration:none;}.ccol-chip:hover{text-decoration:underline;}.ccol-chip:focus-visible{outline:2px solid var(--cmn-link);outline-offset:2px;}.ccol-side-chips{padding:0 16px 10px;}",
       ".ccol-table tbody tr{background:var(--cmn-surface);}",
       ".ccol-table td{padding:3px 8px;border-bottom:1px solid var(--cmn-line-soft);vertical-align:middle;}",
       ".ccol-nowrap td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
@@ -3170,6 +3180,19 @@
     if (window.CPL_COMMONS_HOW) { show(); return; }
     if (window.CPL_TABS && CPL_TABS.loadScript) { CPL_TABS.loadScript("commons_how.js", "CPL_COMMONS_HOW", show); return; }
     var sc = document.createElement("script"); sc.src = "commons_how.js"; sc.onload = show; sc.onerror = show; document.head.appendChild(sc);
+  }
+
+  /* A chip is a link that looks like a tag: a press opens the list at that filter and never chooses the row under it. A path the table has no
+     filter for still shows, by the file's own word, as plain text. */
+  function pathChips(r, counts) {
+    return el("span", { class: "ccol-chips" }, pathsOf(r).map(function (p) {
+      if (!PATHS[p[0]]) return el("span", { class: "ccol-chip", text: pathWord(p[0]) + (counts ? " " + fmt(p[1]) : "") });
+      var id = "path/" + p[0], q = counted("exhibits", id), n = q && q.n;
+      var a = el("a", { class: "ccol-chip", href: "#commons/lists/exhibits/" + id, "aria-label": "Filter: " + PATHS[p[0]] + (n == null ? "" : ", " + fmt(n) + (n === 1 ? " title" : " titles")) + (counts ? "; " + fmt(p[1]) + " here" : ""),
+        text: PATHS[p[0]] + (counts ? " " + fmt(p[1]) : "") });
+      a.addEventListener("click", function (e) { e.stopPropagation(); });
+      return a;
+    }));
   }
   function listCards(tab) {
     /* Every card is drawn closed; settleRows opens them once the page has a width. */
@@ -4136,9 +4159,12 @@
       }
       if (tab === "credentials") qrow = tools;
       else qBtn("all", Q.all, bag.rows.filter(function (r) { return inQueue(tab, r, "all"); }).length);
+      var kinds = {}, main = qrow;
       Q.list.forEach(function (f) {
+        qrow = f.kind ? kinds[f.kind] || (kinds[f.kind] = el("div", { class: "ccol-tools", role: "group", "aria-label": f.kind }, [el("span", { class: "ccol-cap", text: f.kind + ":" })])) : main;
         if (qCounts[f.id] || state.queueFilter === f.id) qBtn(f.id, f.label, f.file && state.unmarked[tab] ? null : qCounts[f.id]);
       });
+      qrow = main;
       var one = queueOf(tab, state.queueFilter), ofIt = one ? bag.rows.filter(function (r) { return one.is(r, one.v); }) : [];
       if (one) qBtn(state.queueFilter, ofIt[0] ? one.label(ofIt[0]) : one.words, ofIt.length);
     }
@@ -4149,6 +4175,7 @@
     if (state.job) panel.appendChild(jobLine(rowsAll));
     panel.appendChild(tools);
     if (qrow && qrow !== tools) panel.appendChild(qrow);
+    Object.keys(kinds || {}).forEach(function (k) { if (kinds[k].querySelector("button")) panel.appendChild(kinds[k]); });
 
     if (FILTERS[tab]) {
       var filters = el("div", { class: "ccol-tools" });
@@ -4274,7 +4301,8 @@
       var td = el("td", { class: "ccol-left" });
       var btn = el("button", { type: "button", class: "ccol-item-btn", text: rowTitle(tab, r) });
       btn.addEventListener("click", function (e) { e.stopPropagation(); pick(r); });
-      td.appendChild(btn);
+      /* The chips stand beside the title where both fit and drop under it where they do not, so a narrow column never hides one. */
+      td.appendChild(tab === "exhibits" && pathsOf(r).length ? el("div", { class: "ccol-tagged" }, [btn, pathChips(r)]) : btn);
       if (r.code && (tab === "courses" || tab === "credentials")) td.appendChild(el("span", { class: "ccol-code", text: r.code }));
       if (tab === "credentials" && r.taught) td.appendChild(el("span", { class: "ccol-code", text: fmt(r.taught.length) + (r.taught.length === 1 ? " program" : " programs") }));
       if (!SUBJECT_COL[tab] && r.also) td.appendChild(el("span", { class: "ccol-code", text: "Also: " + r.also }));
@@ -5042,6 +5070,7 @@
     ensureCourseNarrative(selected);
     if (tab === "offerings") ensureOfferText();
     aside.appendChild(el("div", { class: "ccol-side-h", text: rowTitle(tab, selected) }));
+    if (tab === "exhibits" && pathsOf(selected).length) aside.appendChild(el("div", { class: "ccol-side-chips" }, [pathChips(selected, true)]));
     var body2 = el("div", { class: "ccol-side-b" });
     /* AI Assist leads the Details card of any row still to curate (Sam, 2026-12-22: one press from the table, no
        Curate first). It shows where a Curate card would show it: signed in on a tab that saves, always on a
