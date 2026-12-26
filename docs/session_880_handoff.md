@@ -10,9 +10,11 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (23:55Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (23:58Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **23:58Z: fold round:** wide run `sweep_fold` 73 files, NONE RED; plan line and floor in (`fold92.py`), `foldretireItems` reads a course a person sent elsewhere as 100 (`fold93.py`), both pushed. LEFT: one check for that, planted mistakes, squash, rebase, PR (`pr_fold.md`).
+- **POWERPOINT BUILDER for the 25 slides works:** `cc1/deck/pptx85.js PORT OUT SKILLDIR [numbers.json]` (NODE_PATH global plus `deck/pgx/node_modules`), reads the printed pages, notes carry the speaker notes; valid, looked at (`deck/pp85/`). Rerun with the live figures once the deck is live, then send PDF and PowerPoint.
 - **23:55Z: AFTER THE EIGHTY-FIFTH COMPACT, re-grounded;** line posted on #3358. #5557 and #5559 wait for COBIx; #5558 and #5560 cleared.
 - **23:54Z: fold PR text ready (`pr_fold.md`, WIDE_HERE), docs and floor edits ready (`fold92.py`, run AFTER `sweep_fold` ends).** 4b map of the old list filters: unreviewed = Curate/Not curated; low, flagged, bare (nocredit), spacing, statewide = same on the new list; nosubj = its round; cplai = its own tab; `waiting` to be BUILT on the new list; mine, selected, changed, suggested, outcomes, local, left = dropped (Sam 9:05 AM).
 - **23:54Z: the daily limit is on its branch `claude/form-day-limits` (pushed, no PR yet):** proof 19 of 19, page tests 143 and 35, wide run `sweep_limits` queued after `sweep_fold`. After #5557 merges: rebase, point `kb/migrations/.apply` at `2026-12-26_s879_form_day_limits.sql` (name `s879_form_day_limits`), dry run, PR `cobix-review`. #5560 cleared, waits for the merge workflow.
