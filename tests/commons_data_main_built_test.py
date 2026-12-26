@@ -679,9 +679,10 @@ front = read(os.path.join(REPO, "commons_front.js"))
 check("commons_front.js no longer types the sign-in count in",
       "written by hand" not in front and "CourseLeaf CIM behind sign-ins (Pasadena)" not in front
       and 'metric: "1 college (Pasadena' not in front)
-check("the signin job and the Interconnectivity card read the census's sign-in rows (corCounts signin)",
+# The old front page's Interconnectivity card read them too, and left with that page (CC step 8, 2026-12-26).
+check("the signin job reads the census's sign-in rows (corCounts signin)",
       'r.access === "sign_in"' in front and "var SI = Cl.cor && Cl.cor.signin;" in front
-      and "n: SI.length" in front and "((M.colleges || {}).cor || {}).signin" in front)
+      and "n: SI.length" in front)
 cc = re.search(r"\n  function corCounts\(D\) \{.*?\n  \}\n", front, re.S)
 sw = re.search(r"\n  function signinWords\(rows\) \{.*?\n  \}\n", front, re.S)
 FIXTURE = {"cor_needed": {"groups": [{"id": "none_found", "count": 1, "colleges": []},
