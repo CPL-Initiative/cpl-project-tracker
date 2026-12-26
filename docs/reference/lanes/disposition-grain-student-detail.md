@@ -31,12 +31,12 @@ counts is the [Sierra retrieval lane](sierra-retrieval-corpus.md)'s, and the col
   plan already did stands: outside writes closed (#2920), two unused copies dropped (#2922), the sample of hashed keys cut to one pull (#2932).
 - ✅ **Daily counts are kept already.** Statewide: `kpi_history.json`, one entry a day since April 14 (256 days, no gaps on 2026-12-26), behind the
   30-day and quarterly changes. By college: `map_dashboard_feed_daily`, `map_credit_distribution_daily` and `map_dash_student_totals_daily`, since
-  December 6 and 7. No table keeps a daily count by credential.
+  December 6 and 7. By credential: `map_credential_students_daily`, from December 26.
 - **What is held.** Read live 2026-12-26: `map_student_credit` holds 919,015 rows (745,606 on November 8), the latest load only.
   `map_student_aggregated_values`, 67,095 rows with one per student, was added December 6 (#4271). Each has a full copy in its `stg_` table until
   the next load. No name, birth date or MAP student ID is in any of them. Reviewers alone read the two live tables; no one signed in reads staging.
-- 🔨 **Step 4a is built and waits:** #5419 refreshes the three students-per-credential views inside the load. They were refreshed by hand
-  and stood still from August, so Sierra answered 356 students for AP Psychology.
+- ✅ **Step 4a is live:** #5419, applied December 25. Every load refreshes the three students-per-credential views. AP Psychology reads 3,173 students
+  (live, 2026-12-26); it read 356 while they were refreshed by hand.
 
 ## Decided (Sam)
 
@@ -64,9 +64,9 @@ counts is the [Sierra retrieval lane](sierra-retrieval-corpus.md)'s, and the col
 
 ## Next
 
-1. **Apply #5419** (merged; Sam said yes, 2026-12-25), after #5422's own `.apply` has run: one line in `kb/migrations/.apply`. Then read AP Psychology back in Sierra.
+1. **Read AP Psychology back in Sierra:** the view it answers from holds 3,173.
 2. **Rename the two catch-all exhibits,** San Diego City's and Mesa's (Sam said yes, 2026-12-25), before-values on a receipt. Miramar's is named *Generic Credit by Exam: San Diego Miramar
    College*; the same name for these two lets their students count again. Then take the two ids out of the view.
-3. **Save students per credential every night** (Sam, 2026-12-26: *"yes, let's save students by credential daily"*). One statewide row per credential with at least
-   one student, written inside the load right after the views of step 1 refresh, in the pattern of `map_dash_student_totals_daily`: reviewers read it,
-   jobs alone write it, and a page shows *<10* for a small count. It goes through Governance first (Rule 10 a3).
+3. **Change by credential.** Students per credential are saved every night (Sam, 2026-12-26: *"yes, let's save students by credential daily"*):
+   `save_map_credential_students_daily()`, which the load calls right after the promotion, one row per credential with at least one student, reviewers only,
+   mapped in Governance. A 30-day change can show from late January and a quarterly one from late March; a page shows *<10* for a small count.

@@ -1121,8 +1121,9 @@ def main() -> int:
         print("\nLive is current.")
         if sbs is not None:
             write_pair_match(sbs, pair_match_path(args.pair_match_out))
+        saved = save_credential_counts(key)
         dash_reports(report, st_rows, key)
-        return ace_exit(store_ace_crs(ace_crs, key, cr_rows), ace_fatal)
+        return ace_exit(store_ace_crs(ace_crs, key, cr_rows), ace_fatal) or saved
     cr, st, stu = rep.get("cr_unit", {}), rep.get("student", {}), rep.get("students", {})
     print(f"   map_college_cr_unit   {cr.get('was'):,} -> {cr.get('now'):,}")
     print(f"   map_student_credit    {st.get('was'):,} -> {st.get('now'):,}")
@@ -1133,8 +1134,34 @@ def main() -> int:
     print("\nLive is current.")
     if sbs is not None:
         write_pair_match(sbs, pair_match_path(args.pair_match_out))
+    saved = save_credential_counts(key)
     dash_reports(report, st_rows, key)
-    return ace_exit(store_ace_crs(ace_crs, key, cr_rows), ace_fatal)
+    return ace_exit(store_ace_crs(ace_crs, key, cr_rows), ace_fatal) or saved
+
+
+CREDENTIAL_COUNTS_RPC = "rpc/save_map_credential_students_daily"
+
+
+def save_credential_counts(key: str) -> int:
+    """Students per credential for this load, one row each in map_credential_students_daily (Sam, 2026-12-26: "yes, let's
+    save students by credential daily"). After the promotion, so a fault here never undoes the night's load. The next load
+    refills the student rows, so a night not counted cannot be counted later: it asks up to three times (the same night
+    writes over itself), and returns 1 when it could not, which turns the run red after everything else has run."""
+    why = ""
+    for turn in range(3):
+        if turn:
+            _sleep(PROMOTE_POLL)
+        try:
+            _, raw = _request("POST", CREDENTIAL_COUNTS_RPC, key, {}, timeout=330)
+            r = json.loads(raw or b"{}")
+            print(f"   students per credential: {r['credentials']:,} credentials saved for {r['load_date']}"
+                  + (f", over {r['written_over']:,} from an earlier run that night" if r.get("written_over") else ""))
+            return 0
+        except Exception as e:
+            why = _why(e)
+    print(f"::error::students per credential were NOT saved for this load ({why}). The MAP data is current. Run "
+          "select save_map_credential_students_daily(); before the next load, or this night has no count by credential.")
+    return 1
 
 
 def dash_reports(report: list, st_rows: list, key: str | None, dry_run: bool = False) -> None:

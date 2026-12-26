@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-26_s879_rule_reader_signed_in.sql
-name=s879_rule_reader_signed_in
+file=kb/migrations/2026-12-26_s879_students_per_credential_daily.sql
+name=s879_students_per_credential_daily

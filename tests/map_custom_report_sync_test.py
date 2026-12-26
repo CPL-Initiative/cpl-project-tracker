@@ -583,6 +583,42 @@ check(not os.path.abspath(sync.pair_match_path()).startswith(os.path.join(ROOT, 
 if _env is not None:
     os.environ["CR_PAIR_MATCH_OUT"] = _env
 
+# ── Students per credential, saved right after the promotion (Sam, 2026-12-26: "yes, let's save students by credential daily") ──
+def counted(answers):
+    """save_credential_counts() against a list of answers, one per call; None is a gateway error."""
+    import contextlib
+    import io
+    calls, out, old = [], io.StringIO(), (sync._request, sync._sleep)
+
+    def req(method, path, key, body=None, timeout=180):
+        calls.append(path)
+        a = answers[min(len(calls), len(answers)) - 1]
+        if a is None:
+            raise _http(520)
+        return 200, json.dumps(a).encode()
+    sync._request, sync._sleep = req, (lambda s: None)
+    try:
+        with contextlib.redirect_stdout(out):
+            rc = sync.save_credential_counts("k")
+    finally:
+        sync._request, sync._sleep = old
+    return rc, calls, out.getvalue()
+
+
+night = {"load_date": "2026-12-27", "credentials": 802, "written_over": 0}
+rc, calls, said = counted([night])
+check(rc == 0 and calls == ["rpc/save_map_credential_students_daily"] and "802 credentials saved for 2026-12-27" in said,
+      "the night's count by credential is saved once and says what it saved")
+rc, calls, said = counted([None, night])
+check(rc == 0 and len(calls) == 2, "a gateway error is asked again, since the same night writes over itself")
+rc, calls, said = counted([None])
+check(rc == 1 and len(calls) == 3 and "::error::" in said and "NOT saved" in said,
+      "a night that cannot be saved turns the run red and says so")
+_src = open(sync.__file__, encoding="utf-8").read()
+_main = _src[_src.index("rep = promote(key)"):_src.index("CREDENTIAL_COUNTS_RPC =")]
+check(_main.count("saved = save_credential_counts(key)") == 2 and _main.count("ace_fatal) or saved") == 2,
+      "both ways a promotion ends save the count, and its fault reaches the exit code")
+
 if failures:
     print(f"FAIL — {len(failures)} problem(s):")
     for f in failures:
