@@ -365,6 +365,7 @@ publish commons_data.js
 publish commons_data_cards.js
 publish commons_data_integrations.js
 publish commons_data_sharing.js
+publish commons_deck.js
 publish commons_eta_clock.js
 publish commons_front.js
 publish commons_gather.js
