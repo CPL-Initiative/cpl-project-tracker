@@ -652,7 +652,7 @@
       n = Math.max(0, n - rd.n);
       if (was > 0 && n === 0 && rd.any) { rc++; rw = rw.concat(rd.entries); }
       d += n; if (n > 0) dc++;
-      /* The first record is the held view's first row (commons_subjects.js heldModel): the most courses a decision
+      /* The first record is the held view's first row: the most courses a decision
          frees, then the most held, then the key; its college is the first the row lists (Sam, 2026-11-29: the note's
          Start with names the same row the view leads with). */
       if (n > 0 && (!best || n > best.n || (n === best.n && ((c.held || 0) > best.held || ((c.held || 0) === best.held && String(c.key).localeCompare(best.key) < 0)))))
@@ -2050,9 +2050,9 @@
     objective_courses: function (M) { var C = M.courses || {}; return C.obj == null ? null : { n: C.obj, of: C.active, words: CL().coursesOn }; },
     /* kb/status/collect_hunts.json: the outline hunt rows, each with its reason, owner and recheck date */
     course_hunt_rows: function (M) { var H = huntRows(M, "outline_"); return H ? { n: H.rows, words: H.rows === 1 ? "row" : "rows" } : null; },
-    /* kb/status/local_subject_titles.json with the saves on top (commons_subjects.js) */
+    /* kb/status/local_subject_titles.json */
     local_codes_titled: function (M) { var L = M.localTitles; return L && L.named != null ? { n: L.named, of: L.named + (L.untitled || 0), words: "local codes" } : null; },
-    /* the statewide confidence read (commons_subjects.js liveFigures) */
+    /* the statewide confidence read */
     subject_pairs_90: function (M) { var L = M.subjLevels; return L ? { n: L.pairs["90"], of: L.totalPairs, words: "college-and-code pairs" } : null; },
     /* kb/status/held_subject_codes.json totals.held, less the codes Sam ruled on (heldSplit) */
     courses_held_for_code: function (M) { var H = M.heldCodes; return H ? { n: H.held, words: H.held === 1 ? "course" : "courses" } : null; },
