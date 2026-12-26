@@ -127,6 +127,13 @@ const file = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
   await M.go(P, "#commons/lists/slides"); await until(deck, 8000);
   check("(6) ⭐ with none of the files their four slides are left out, never shown empty", !!deck() && at() === "Slide 1 of " + (N - 4), at());
   await M.go(P, "#commons/lists/subjects"); await wait(60); check("(12) Back, or another address, puts it away", !deck());
+  /* a reader leaves while the counts are still out, and comes back: the older answer lands last, and may neither open the deck nor move it */
+  { const now = w.fetch, held = []; let first = true;
+    w.fetch = (u, x) => { if (String(u).indexOf("deck_numbers") < 0) return now(u, x); if (first) { first = false; return new Promise((go) => held.push(() => go({ ok: false, status: 404 }))); } return Promise.resolve({ ok: true, json: () => Promise.resolve(JSON.parse(JSON.stringify(DECK))) }); };
+    await M.go(P, "#commons/lists/slides/programs"); await until(() => held.length, 3000); await M.go(P, "#commons/lists/subjects"); await wait(80);
+    const shut = !deck(); await M.go(P, "#commons/lists/slides/programs"); await until(deck, 5000); held.forEach((go) => go()); await wait(120);
+    check("(21) ⭐ a deck that loads late never opens over another address, and an older answer never takes a slide away", shut && !!deck() && /^Programs, courses/.test(title()) && w.location.hash === "#commons/lists/slides/programs", [shut, title(), w.location.hash]);
+    w.fetch = now; await M.go(P, "#commons/lists/subjects"); await wait(60); }
   const css = txt(d.getElementById("commons-deck-css"));
   check("(13) ⭐ no color is typed in, and nothing moves for a reader who asks for less motion", css && !/#[0-9a-f]{3,8}\b/i.test(css.replace(/#000\b/g, "")) && /prefers-reduced-motion:reduce\)\{\.deck-gone i\{transition:none/.test(css), css.slice(0, 80));
   check("(13) the site publishes the file", /^publish commons_deck\.js$/m.test(file(".github/pages_allowlist.txt")));
