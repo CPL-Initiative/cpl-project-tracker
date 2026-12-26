@@ -1,13 +1,13 @@
 {
  "about": "Where every click in College Collections leads, written by scripts/cc_link_map.js from the code and the committed files. cc: the view itself, by address, with zero old and zero dead (tests/cc_link_map.test.js). cobi: mentions of an in-site address in the other published pages' code, and beside them those in two status files main rebuilds; only the parity_pending, old and dead ones are listed. parity_pending: an old address that still opens its old view, because the work done there has no place in College Collections yet; waits names what replaces it. The code's counts are a ceiling that only falls until step 7 of docs/plans/college_collections_plan.md takes them to zero.",
  "cc": {
-  "states_opened": 130,
+  "states_opened": 135,
   "rounds_opened": 6,
   "copy_prompt_without_bot": [
    "AI Assist, all lists"
   ],
   "addresses": {
-   "live_cc": 131,
+   "live_cc": 136,
    "live_cobi": 11,
    "redirect": 0,
    "parity_pending": 0,
@@ -464,6 +464,49 @@
     "from": [
      "AI Assist",
      "a card's numbers"
+    ]
+   },
+   {
+    "to": "#commons/lists/exhibits/path/cx",
+    "class": "live_cc",
+    "from": [
+     "a list's rows",
+     "a row's panel",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/exhibits/path/ic",
+    "class": "live_cc",
+    "from": [
+     "a list's rows",
+     "a row's panel",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/exhibits/path/other",
+    "class": "live_cc",
+    "from": [
+     "a list's rows",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/exhibits/path/pr",
+    "class": "live_cc",
+    "from": [
+     "a list's rows",
+     "a row's panel",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/exhibits/path/sa",
+    "class": "live_cc",
+    "from": [
+     "a list's rows",
+     "an address the page writes"
     ]
    },
    {

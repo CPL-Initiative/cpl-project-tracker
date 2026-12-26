@@ -712,6 +712,7 @@
     "workplan_move.test.js": 39,
     "workplan_rebuild_queue.test.js": 20,
     "workplan_reports_year_pair.test.js": 79,
-    "cc_vision_and_missions.test.js": 30
+    "cc_vision_and_missions.test.js": 30,
+    "cc_exhibit_path_chips.test.js": 15
   }
 }

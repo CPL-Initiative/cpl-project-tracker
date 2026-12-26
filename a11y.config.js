@@ -1149,6 +1149,19 @@ async function seedCommonsExhibits(page, theme, where) {
   await page.waitForTimeout(500);
 }
 
+// The Exhibits list at one CPL type (Sam, 2026-12-26): the chips on every title and, with a two-path title chosen, in its details header.
+async function seedCommonsListsPaths(page, theme) {
+  await seedCommonsLists(page, theme);
+  await page.evaluate(() => { if (location.hash !== "#commons/lists/exhibits/path/ic") location.hash = "commons/lists/exhibits/path/ic"; });
+  await page.waitForSelector("#commons-root .ccol-table .ccol-chip", { state: "attached", timeout: 60000 });
+  await page.evaluate(() => {
+    const r = Array.prototype.filter.call(document.querySelectorAll("#commons-root .ccol-table tbody tr"), (t) => t.querySelectorAll(".ccol-chip").length > 1)[0];
+    if (r) r.querySelector(".ccol-item-btn").click();
+  });
+  await page.waitForSelector("#commons-root .ccol-side-chips .ccol-chip", { state: "attached", timeout: 20000 });
+  await page.waitForTimeout(400);
+}
+
 // The Courses list's Details card (Sam, 2026-12-22): Courses saves nothing from the page, so a phrase reader sees AI
 // Assist leading the card, the filled Chancellor's Office blue button; measured light and dark.
 async function seedCommonsListsAssist(page, theme) {
@@ -3927,6 +3940,22 @@ module.exports = {
     routes: [{ hash: "commons/lists/crs/open", name: "lists-crs-open" }],
     widths: [390, 1440],
     seed: (page) => seedCommonsCrs(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-paths": {
+    file: "index.html",
+    title: "CPL Commons canonical lists: Exhibits at one CPL type, a title with two chips open",
+    routes: [{ hash: "commons/lists/exhibits/path/ic", name: "lists-exhibits-paths" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsPaths(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-paths-dark": {
+    file: "index.html",
+    title: "CPL Commons canonical lists: Exhibits at one CPL type, a title with two chips open, dark",
+    routes: [{ hash: "commons/lists/exhibits/path/ic", name: "lists-exhibits-paths-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsPaths(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-lists-taught": {

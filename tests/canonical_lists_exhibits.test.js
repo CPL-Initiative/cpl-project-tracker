@@ -313,7 +313,7 @@ const fresh = function (r) { return r.reviewed_at && Math.abs(Date.now() - Date.
   const rowOf = function (q, words) { return Array.from(q.d.querySelectorAll(".ccol-table tbody tr")).find(function (tr) { return tr.textContent.indexOf(words) >= 0; }); };
   rowOf(fm, "AWS Certified Welder").querySelector("button, a, td").click(); await settle();
   const said = side(fm).textContent;
-  check("(14) ⭐ a title's details name its issuer, its colleges, its paths (a path with no words reads as its code) and its earlier names", /American Welding Society/.test(said) && /articulate it\s*5/.test(said) && /4 by industry certification, 1 by credit by exam, 2 by zz/.test(said) && /Certified Welder \(AWS\)/.test(said), said.slice(0, 700));
+  check("(14) ⭐ a title's details name its issuer, its colleges, its paths, the most used first (a path with no words reads as its code), and its earlier names", /American Welding Society/.test(said) && /articulate it\s*5/.test(said) && /Industry cert 4\s*zz 2\s*Credit by exam 1/.test(said) && /Certified Welder \(AWS\)/.test(said), said.slice(0, 700));
   check("(14) ⭐ …and the MAP titles under it, the least sure first, a curated one said so", /Weld cert misc\s*\(COBI is 41 sure\)[^]*Welding Cert D1\.1 \(AWS\)\s*\(COBI is 95 sure\)[^]*AWS CW\s*\(curated\)/.test(said), said.slice(0, 900));
   check("(14) ⭐ what a title holds comes before what it lacks", said.indexOf("American Welding Society") > 0 && said.indexOf("American Welding Society") < said.indexOf("No synthesized description"), said.slice(0, 500));
   rowOf(fm, "Introductory Welding").querySelector("button, a, td").click(); await settle();
