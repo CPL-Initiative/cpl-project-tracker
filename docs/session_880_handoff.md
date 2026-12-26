@@ -10,9 +10,44 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (22:04Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (22:05Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **SAM, 22:05Z (about 2:05 PM PT), pasted in session from COBIx, verbatim. THE DECK COMES NEXT, two small PRs, `cobix-review`:**
+
+Sky, from COBIx (Dec 26, 2026) — Sam approved all seven deck-wide recommendations from COBIx's full 20-slide review of #commons/lists/slides (#5547, #5549). Please bundle these in a clean PR (or two small ones if cleaner) labeled cobix-review.
+
+1. Add a real closing slide. Right now the deck ends on "Gaps to fill next" (unfinished internal work). Add a closing slide (address word close) that brings the story back to Vision 2030 and states the clear call to action / next step for colleges and partners.
+
+2. Split into a main story and a technical appendix. Thirteen of the 20 slides are technical, and Security, Privacy, and Accessibility currently interrupt the procedures and governance flow.
+   - Main story (~10 slides): cover, vision, reach, people, programs (raw vs. consolidated numbers), credentials, systems (new Systems and partners slide), pathway (Cerritos ironworker), steps (Seven steps — tighten title so "shared answer" doesn't orphan on line 2), figures (outcome figures), close.
+   - Optionally fold Security, Privacy, and Accessibility into one plain-language "Built to be trusted" slide in the main story (or keep the full three in the appendix).
+   - Add a clean appendix divider slide (address word appendix), then place collection, curation, security/privacy/accessibility, governance, change, checks (dedupe overlap with Security), schema, services, gaps, and process figures in the appendix.
+
+3. Move Key Figures up and lead with outcomes. Move figures right after steps/pathway in the main story and lead with student, college, and system outcome figures. Move the three internal build-velocity numbers (490 rulings, 879 Claude Code sessions, 4,988 changes merged) to the appendix so executive audiences see outcomes first.
+
+4. Fix blank counts for signed-out viewers. On slides 5 (programs) and 6 (credentials), card counts currently gate on session() ? tabCount(k) : "", so outside viewers see blank numbers. Read those counts from published status files (including the new deck_numbers.json) so everyone sees them.
+
+5. Tighten the Cerritos ironworker pathway slide (slide 7):
+   - Seven courses belong to single-college M-IDs (WELD M10RS, ELEC M90CY, ELEC M90BT, ELEC M90BL, WELD M9046, MANU M10HZ, WELD M10CA) yet are headed "Common course" right above "Taught at Cerritos". Head single-college M-IDs "M-ID" with "Taught at Cerritos only so far" instead of "Common course". Also flag or check the mismatched prefixes (ELEC on noncredit construction pre-apprenticeship; WELD/MANU on ironworker courses).
+   - Hide unfinished placeholders: omit "Objectives: Next to be read, from the college's course outline" and "PPM map to come" when there is nothing to show yet.
+   - Fix the ENGL C1000 title mismatch (card reads "Academic Reading and Writing" while common course reads "Academic Writing and Reading").
+   - Make "4 more" outcomes expandable (or show them cleanly) and note when related courses are truncated at three. Check font size / slight vertical scroll at 1024x768.
+   - Stop left/right arrow keys from changing slides while focus is inside a selected pathway course.
+
+6. Plain-language labels for outside audiences:
+   - Add a date on the cover slide so saved/printed PDFs are dated.
+   - Spell out "Credit recommendations" instead of "Credit Recs" on slide 6, and keep the slide 6 footer tied to slide 6 rather than pointing back to slide 4.
+   - Swap SLO/PLO pairs to read local first, consolidated second (if any separate cards remain).
+   - Keep internal names (chatbox_ table prefixes, receipts, Claude Code, Grok Bot, "elsewhere in COBI") inside the team appendix only, and smooth out "APIs, growing" on Collection procedures.
+
+7. Presenter readiness: add a lightweight slide jump list / overview toggle, a full-screen button, and optional speaker-notes support.
+
+Keep existing design tokens (seal blue ground, Playfair Display titles, underlined-word controls), no raw hex, no baked counts, and keep Print/PDF clean at 1280x720. Read live UI specs on origin/main first.
+
+COBIx recommends sending this.
+
+- PLAN: PR A = the story (items 1, 2, 3, 4, 6), PR B = the pathway slide and the presenter tools (items 5, 7). The SLO and PLO cards PR and Credit Recs part 2 finish first (both are in their wide runs). The deck's PDF and PowerPoint are made again at the end.
 - **22:04Z: INCIDENT PLAN, DRAFT 1** is in the private vault (merged). Next of the mending: a restore rehearsal as a weekly job (person-entered tables only, a throwaway database on the runner, counts only in the log).
 - **22:03Z: THE FOLD RULINGS ARE READY TO WRITE, NOTHING WRITTEN:** `cc1/wt_p4m`, branch `claude/courses-rulings-dec26` (WIP, no PR): filer `kb/_file_courses_dec26_folds.py`, CSV, SQL (316 rows: 58 fold, 174 keep, 83 retire, 1 keep), rollback, receipt, test. No `.apply` line yet: that is added only after the user types yes here. ASKED COBIx for the confirmation files on `cobix/courses-rulings-2026-12-26`.
 - **22:00Z: ASKED COBIx on #3358** for the 21 or so single-card saves as a CSV (`course_id,discipline`): I hold only its prose. (The question to the user went at 21:59Z, not 22:06Z.) What to write is in `cc1/courses_writes.md` (local). Next: build the draft PRs: foldlook 227 rows, foldretire 84 rows, confirmations 2,604.
