@@ -1,0 +1,90 @@
+// One local subject code by its own address, and the courses its college files under it (retirement item 14 of
+// docs/reference/commons_views_retirement_plan.md: only the old Subjects page listed them). On the committed files.
+//   (A) #commons/lists/local_codes/at/<college>/<CODE> shows that code alone, with its details open, and reports itself;
+//   (B) a code with a space, a slash, an ampersand, a period or a parenthesis opens the same way;
+//   (C) its details list the college's courses under it, each with its number and title, linked to its common course where it has one;
+//   (D) a code with more than 40 courses shows 40 and a button for the rest;
+//   (E) a code with no course on file says so, and so does a file that cannot be read, until Refresh reads it again;
+//   (F) a college's course file is read once, and only when a code's details open.
+//   Run: node tests/cc_code_courses.test.js
+"use strict";
+const fs = require("fs"), path = require("path"), { JSDOM } = require("jsdom");
+process.chdir(path.join(__dirname, ".."));
+const results = [], check = (n, ok, why) => results.push([n, !!ok, why]);
+const txt = (e) => ((e && e.textContent) || "").replace(/\s+/g, " ").trim();
+const settle = async () => { for (let i = 0; i < 80; i++) await new Promise((r) => setTimeout(r, 0)); };
+const SRC = ["team_phrase.js", "commons_jobs.js", "commons_save.js", "commons_canonical_lists.js"].map((f) => fs.readFileSync(f, "utf8"));
+const T = JSON.parse(fs.readFileSync("kb/status/local_subject_titles.json", "utf8")), CODE = T.columns.indexOf("code"), DIR = "kb/status/subject_courses/";
+const fileOf = (slug) => { const d = JSON.parse(fs.readFileSync(DIR + slug + ".json", "utf8")), at = {}; d.columns.forEach((c, i) => { at[c] = i; }); return { at, codes: d.codes }; };
+/* The first code of any college that a rule picks, with its courses. */
+const pick = (rule) => {
+  for (const x of T.colleges) {
+    if (!fs.existsSync(DIR + x.slug + ".json")) continue;
+    const F = fileOf(x.slug);
+    for (const r of x.rows) { const L = F.codes[r[CODE]] || []; if (rule(r[CODE], L)) return { slug: x.slug, college: x.college, code: r[CODE], list: L, at: F.at }; }
+  }
+  return null;
+};
+
+function mount() {
+  const dom = new JSDOM('<!doctype html><html><head></head><body><div id="commons-root"></div></body></html>', { url: "https://example.org/index.html#commons/lists/local_codes", runScripts: "dangerously" });
+  const w = dom.window, store = new Map([["cpl_team_pass", "phrase"]]), s = { email: "reviewer@example.org", access_token: "t" }, seen = [], down = new Set();
+  Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => { store.set(k, String(v)); }, removeItem: (k) => { store.set(k, null); } }, configurable: true });
+  w.CPL_SESSION = { get: () => s, isFresh: () => true, ensureFresh: () => Promise.resolve(s), authHeaders: (x) => Object.assign({ apikey: "k", Authorization: "Bearer k" }, x || {}) };
+  const answer = (ok, body) => Promise.resolve({ ok, status: ok ? 200 : 404, headers: { get: () => null }, text: () => Promise.resolve(body), json: () => Promise.resolve(JSON.parse(body)) });
+  w.fetch = (url) => {
+    const u = decodeURIComponent(String(url)), f = u.replace(/^https?:\/\/[^/]+/, "").replace(/^\//, "").split("?")[0];
+    seen.push(f);
+    if (/supabase\.co/.test(u)) return answer(true, "[]");
+    return !down.has(f) && fs.existsSync(f) ? answer(true, fs.readFileSync(f, "utf8")) : answer(false, "{}");
+  };
+  SRC.forEach((t) => { const e = w.document.createElement("script"); e.textContent = t; w.document.body.appendChild(e); });
+  const $ = (q) => w.document.querySelector(q), $$ = (q) => Array.from(w.document.querySelectorAll(q));
+  const go = async (to) => { w.location.hash = "#commons/lists/" + to; await w.CPL_CANONICAL_LISTS.boot($("#commons-root"), to); await settle(); };
+  return { w, $, go, down, reads: () => seen.filter((f) => f.indexOf(DIR) === 0), address: () => w.CPL_CANONICAL_LISTS.address(), box: () => $("[data-code-courses]"), lines: () => $$("[data-code-courses] p"),
+    open: (x) => go("local_codes/at/" + x.slug + "/" + encodeURIComponent(x.code)), count: () => (/of ([\d,]+) loaded/.exec(txt($(".ccol-note"))) || [])[1] };
+}
+
+(async function () {
+  const p = mount();
+  await p.go("local_codes/at/cerritos");
+  check("(F) the list alone reads no course file", !p.reads().length, p.reads().join());
+  const math = pick((c, L) => c === "MATH" && L.length > 5 && L.length <= 40) || pick((c, L) => L.length > 5 && L.length <= 40);
+  await p.open(math);
+  check("(A) ⭐ a code's own address shows that code alone, with its details open", p.count() === "1" && !!p.box() && txt(p.$("#commons-root")).indexOf(math.college) >= 0, p.count() + " " + !!p.box());
+  check("(A) ⭐ and reports itself", p.address() === "commons/lists/local_codes/at/" + math.slug + "/" + encodeURIComponent(math.code), p.address());
+  check("(C) ⭐ its details list every course the college files under it, in the file's order",
+    p.lines().length === math.list.length && p.lines().every((e, i) => txt(e).indexOf(math.code + " " + math.list[i][math.at.number] + " ") === 0), p.lines().length + " of " + math.list.length);
+  const linked = math.list.map((c) => c[math.at.ccn] || c[math.at.cid] || c[math.at.mid] || "");
+  const right = (e, i) => { const a = e.querySelector("a"); return linked[i] ? !!a && a.getAttribute("href") === "#commons/lists/courses/" + encodeURIComponent(linked[i]) && txt(a) === linked[i] : !a; };
+  check("(C) ⭐ a course with a common course links to it in the Courses list, and one without has no link", linked.some(Boolean) && p.lines().every(right), linked.slice(0, 3).join());
+  for (const [mark, name] of [[" ", "a space"], ["/", "a slash"], ["&", "an ampersand"], [".", "a period"], ["(", "a parenthesis"]]) {
+    const x = pick((c, L) => c.indexOf(mark) >= 0 && L.length > 0 && L.length <= 40);
+    await p.open(x);
+    check("(B) ⭐ a code with " + name + " opens: " + x.code + ", " + x.college, p.count() === "1" && p.lines().length === x.list.length, p.count() + " row, " + p.lines().length + " of " + x.list.length + " courses");
+  }
+  const big = pick((c, L) => L.length > 40);
+  await p.open(big);
+  const more = p.$("#ccol-code-all");
+  check("(D) ⭐ over 40 courses it shows 40 and says how many there are", p.lines().length === 40 && txt(more) === "Show all " + big.list.length + " courses", p.lines().length + " | " + txt(more));
+  if (more) { more.click(); await settle(); }
+  check("(D) ⭐ a press shows them all, and the button goes", p.lines().length === big.list.length && !p.$("#ccol-code-all"), p.lines().length + " of " + big.list.length);
+  const none = pick((c, L) => !L.length);
+  await p.open(none);
+  check("(E) ⭐ a code with no course on file says so", txt(p.box()) === "No course list is on file for this code.", none.code + ": " + txt(p.box()));
+  const n = p.reads().length;
+  await p.open(math); await p.open(big);
+  check("(F) ⭐ a college's course file is read once", p.reads().length === n && new Set(p.reads()).size === n, p.reads().length + " reads, " + new Set(p.reads()).size + " files");
+  const q = mount(), file = DIR + math.slug + ".json";
+  q.down.add(file);
+  await q.open(math);
+  check("(E) ⭐ a file that cannot be read says so, never that there are no courses", txt(q.box()) === "The course list could not be read. Press Refresh to try again.", txt(q.box()));
+  q.down.clear();
+  if (q.$("#ccol-refresh")) q.$("#ccol-refresh").click();
+  await settle(); await settle();
+  check("(E) ⭐ and Refresh reads it again", q.lines().length === math.list.length, q.lines().length + " | " + txt(q.box()).slice(0, 80));
+  const bad = results.filter((r) => !r[1]);
+  results.forEach((r) => console.log((r[1] ? "ok   " : "FAIL ") + r[0] + (r[1] || r[2] == null ? "" : "  [" + r[2] + "]")));
+  console.log(results.length - bad.length + "/" + results.length + " checks passed");
+  process.exit(bad.length ? 1 : 0);
+})().catch((e) => { console.error(e && e.stack || e); process.exit(1); });
