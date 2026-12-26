@@ -88,5 +88,6 @@ comment on function public.cobi_rls_gates() is
   'rows. Reviewer-gated. Exists so the Admin tab states what ACTUALLY protects a '
   'tab rather than what the nav merely hides.';
 
-revoke all on function public.cobi_rls_gates() from public;
-grant execute on function public.cobi_rls_gates() to anon, authenticated;
+-- Signed-in reviewers and the jobs call it (2026-12-26): kb/migrations/2026-12-26_s879_rule_reader_signed_in.sql.
+revoke all on function public.cobi_rls_gates() from public, anon;
+grant execute on function public.cobi_rls_gates() to authenticated, service_role;
