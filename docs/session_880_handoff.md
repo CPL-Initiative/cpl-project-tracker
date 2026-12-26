@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (18:13Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (18:14Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **#5539 IS READY (18:14Z):** `test` green on `b67c8d72`, marked ready, Ready line posted; waits on COBIx. Never push to it once cleared.
 - **SAM, about 18:20Z (10:20 AM PT), typed mid-turn, verbatim:** *"if you want to add in any metrics to dba view feel free (eg how many sessions we've run, etc.)"*
   - **PLAN:** a fourth band in the database view, *By the numbers*, six figures read at open from a small file main builds (never typed): sessions run (highest `docs/session_<N>_handoff.md`), pull requests merged, tables with row-level security, course and program records held, tests that run on a change, scheduled jobs. Build it where `commons.json` or the Pages deploy is built; until the file loads the band says nothing. A date stands beside them. Test: no digit typed in `commons_how.js`.
 - **STATE 18:13Z: `cc1/wt_p4` committed and pushed** (`claude/cc-how-it-works`): both drawings built, wired and linked; database view fits 1440 by 900 with no scroll (words 753 of 753); test 28 of 29, the last check mended by a sed (it counted only `.how-b`), **rerun it** (expect 29 of 29). Pictures `show/20261226_Collections_database_view_1.png` and `…_how_it_works_3_supports.png` sent to Sam.
