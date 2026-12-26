@@ -126,6 +126,7 @@ INTERNAL = [(r"(?<!Concentric )\bSky(?:Plover)?\b", "COBI"), (r"\bCOBIx\b", "COB
             (r"(?:^|(?<=[.!?] ))Sam\b(?='s| )", "The CPL curator"), (r"\b(?:Malone(?: Dunlavy)?|Pedro)\b", "the MAP team")]
 PT = zoneinfo.ZoneInfo("America/Los_Angeles")
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+UTC = r"(?<![\d:])([01]\d:\d\d|2[0-3]:\d\d)(?::\d\d)?(?:\.\d+)?Z"   # one clock time, its seconds read and left out
 
 
 def pacific(s):
@@ -133,9 +134,9 @@ def pacific(s):
     def at(day, clock):
         t = dt.datetime.fromisoformat("%sT%s:00+00:00" % (day, clock)).astimezone(PT)
         return t.date().isoformat(), "%d:%02d %s PT" % (t.hour % 12 or 12, t.minute, "AM" if t.hour < 12 else "PM")
-    s = re.sub(r"(\d{4}-\d\d-\d\d)T([01]\d:\d\d|2[0-3]:\d\d)(?::\d\d)?(?:\.\d+)?Z", lambda m: ", ".join(at(m[1], m[2])), s)
-    s = re.sub(r"\b([01]\d:\d\d|2[0-3]:\d\d)Z firing of (\d{4}-\d\d-\d\d)", lambda m: "%s run of %s" % at(m[2], m[1])[::-1], s)
-    s = re.sub(r"(\d{4}-\d\d-\d\d)((?: \((?:S\d+n?, )?the| \(S\d+n?,|, the|,? about|,? at|) )([01]\d:\d\d|2[0-3]:\d\d)Z", lambda m: m[2].join(at(m[1], m[3])), s)
+    s = re.sub(r"(\d{4}-\d\d-\d\d)T" + UTC, lambda m: ", ".join(at(m[1], m[2])), s)
+    s = re.sub(UTC + r" firing of (\d{4}-\d\d-\d\d)", lambda m: "%s run of %s" % at(m[2], m[1])[::-1], s)
+    s = re.sub(r"(\d{4}-\d\d-\d\d)((?: \((?:S\d+n?, )?the| \(S\d+n?,|, the|,? about|,? at|) )" + UTC, lambda m: m[2].join(at(m[1], m[3])), s)
     def named(mon, day, clock, year=None):   # "Dec 18" beside a time, in the year written with it or else this one
         n, y = MONTHS.index(mon) + 1, int(year or dt.date.today().year)
         try:
@@ -149,9 +150,9 @@ def pacific(s):
     def before(m):
         day, t, y = named(m[1], m[2], m[5], m[3])
         return day + (", " + y if m[3] else "") + m[4] + t
-    s = re.sub(r"\b([01]\d:\d\d|2[0-3]:\d\d)Z((?: hour| run| firing)?(?: of| on|,)? )(%s) (\d{1,2})\b" % "|".join(MONTHS), after, s)
-    s = re.sub(r"\b(%s) (\d{1,2})(?:, (\d{4}))?((?:,| at| about)? )([01]\d:\d\d|2[0-3]:\d\d)Z" % "|".join(MONTHS), before, s)
-    s = re.sub(r"\b([01]\d:\d\d|2[0-3]:\d\d)Z", lambda m: at("2026-12-01", m[1])[1], s)
+    s = re.sub(UTC + r"((?: hour| run| firing)?(?: of| on|,)? )(%s) (\d{1,2})\b" % "|".join(MONTHS), after, s)
+    s = re.sub(r"\b(%s) (\d{1,2})(?:, (\d{4}))?((?:,| at| about)? )" % "|".join(MONTHS) + UTC, before, s)
+    s = re.sub(UTC, lambda m: at("2026-12-01", m[1])[1], s)
     return re.sub(r"( PT) firing\b", r"\1 run", s)
 
 
@@ -630,6 +631,9 @@ def build(root=ROOT):
             y.update({k: shown_words(y[k]) for k in SHOWN if isinstance(y.get(k), str)})
             if isinstance(y.get("examples"), list):
                 y["examples"] = [shown_words(e) if isinstance(e, str) else e for e in y["examples"]]
+            for z, k in [(y.get("frees"), "what")] + [(c, "source") for c in y.get("counts") or []]:
+                if isinstance(z, dict) and isinstance(z.get(k), str):
+                    z[k] = shown_words(z[k])
         x["recheck_on"] = x.get("recheck_on") or SEED_RECHECK
     # Ranked by what each frees; a LOW_RANK kind sits below every other row (Sam, 2026-12-02: the blocked outlines rank
     # below the catalog and program hunts).
