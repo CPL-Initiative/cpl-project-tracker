@@ -99,11 +99,11 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-26T04:40:21Z",
+  "written_at": "2026-12-26T12:01:45Z",
   "project": "exhibit",
   "next_step": {
-    "title": "The exhibit filters move",
-    "text": "The Exhibits list in College Collections takes the filters that the old Exhibits tab still holds, and then the old tab retires."
+    "title": "One editor for an exhibit title",
+    "text": "A title's name, its issuing agency and where it is taught are corrected in one place in College Collections. The filters of the old Exhibits tab follow."
   },
   "changes": [
     {
