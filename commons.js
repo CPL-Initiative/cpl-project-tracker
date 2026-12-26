@@ -1510,7 +1510,7 @@
     return bar;
   }
   window.CPL_COMMONS = {
-    boot: boot, again: againOver, render: render, load: load, ensureCss: ensureCss, cardModel: cardModel, sortCards: sortCards,
+    boot: boot, render: render, again: againOver, load: load, ensureCss: ensureCss, cardModel: cardModel, sortCards: sortCards,
     machineState: machineState, sessionState: sessionState, cadenceWords: cadenceWords, fmt: fmt,
     queueSection: queueSection, REASONS: REASONS, confidenceSection: confidenceSection, retiredCommonsTo: retiredCommonsTo,
     ROOT_ID: ROOT_ID, STATUS_URL: STATUS_URL, ORDER_KEY: ORDER_KEY, FOLD_KEY: FOLD_KEY, FRONT_FOLD_KEY: FRONT_FOLD_KEY, showFront: showFront, CSS: CSS, TOKENS: TOKENS, CARDS: CARDS, TITLE: TITLE,
