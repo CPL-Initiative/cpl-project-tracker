@@ -541,7 +541,7 @@
     var named = subjectNames(F), rows = localRows(F), homes = nameHomes(rows), by = {};
     rows.forEach(function (o) {
       var x = o.x, d = o.d, e = pointsElsewhere(d, homes), k; if (!e || !named[e.code]) return;
-      k = plainKey(d.code) + "|" + nameKey(d.printed_name) + "|" + d.common;
+      k = plainKey(d.code) + "|" + nameKey(d.printed_name);
       (by[k] = by[k] || []).push({ id: "SUBJ:" + x.slug + "|" + d.code + "|credit", slug: x.slug, college: x.college, code: d.code, name: d.printed_name, n: d.credit_courses, now: "under " + d.common + " " + (named[d.common] || "") + ", the statewide list",
         wants: false, renamed: d.title_state === "person", call: o.call, sits: d.common, pick: { code: e.code, conf: Math.round(100 * e.n / (e.n + e.own)),
           why: count(e.n, "college files", "colleges file") + " this name under " + e.code + " " + named[e.code] + ", and " + e.own + " under " + d.common } });
