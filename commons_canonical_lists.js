@@ -3250,7 +3250,7 @@
       else if (K.start) r.offline = true;
       st.items = st.items.filter(function (x) { x.held = by[K.hold + x.key] || ""; if (x.held) st.held.push(x); return !x.held; });
       st.end = Math.min(10, st.items.length); st.loading = false;
-      if (state.round === st && state.seek && K.find) roundSeek(st, state.seek);
+      if (state.round === st && state.seek && K.find) roundSeek(st, state.seek, true);
       if (state.round === st && state.host) paint();
     });
     return st;
@@ -3361,18 +3361,33 @@
   function roundFresh(st, list) { st.items = list; st.i = st.from = 0; st.end = Math.min(10, list.length); st.log = []; st.msg = ""; }
   function roundAgain(list) { roundFresh(state.round, list); repaint("#ccol-round"); }
   /* A round that can look an item up shows the ones that fit in place of its list. Going back reads the list and its saves afresh. */
-  function roundSeek(st, text) {
+  function roundSeek(st, text, quiet) {
     var got = String(text || "").trim() ? state.jobRead[st.job].find(text, st.live) : [];
     st.sought = String(text || "").trim();
+    if (got.then) return roundWait(st, st.sought, got, quiet);
     if (!got.length) { st.msg = st.sought ? "No local code with credit courses starts with " + st.sought + "." : ""; return false; }
     state.seek = st.found = st.sought; roundFresh(st, got);
     return true;
+  }
+  /* A round that reads its items when someone looks one up: the box stays until they arrive. quiet is an arrival by address, which moves no focus. */
+  function roundWait(st, sought, got, quiet) {
+    st.busy = true; st.msg = "Reading the common courses.";
+    got.then(null, function () { return null; }).then(function (g) {
+      st.busy = false;
+      if (state.round !== st || st.sought !== sought) return;
+      if (g && g.items.length) { state.seek = st.found = sought; roundFresh(st, g.items); st.msg = g.n > g.items.length ? "The first " + fmt(g.items.length) + " of " + fmt(g.n) + " that match. Add a word to narrow it." : ""; }
+      else st.msg = g ? st.K.none(sought) : "The common courses could not be read. Press Find to try again.";
+      noteAddress();
+      if (!state.host) return;
+      if (quiet) paint(); else repaint(g && g.items.length ? "#ccol-round" : "#ccol-find");
+    });
+    return false;
   }
   function roundFind(st, text) { var got = roundSeek(st, text); noteAddress(); repaint(got ? "#ccol-round" : "#ccol-find"); }
   function findForm(st) {
     var box = el("input", { type: "text", class: "ccol-find", id: "ccol-find", value: st.sought || "", autocomplete: "off" }), go = el("button", { type: "submit", class: "ccol-word", text: "Find" });
     var f = el("form", { class: "ccol-ai-acts ccol-lookup" }, [el("label", { for: "ccol-find", text: st.K.find }), box, go,
-      st.found ? wordBtn("Back to the list", function () { state.round = null; state.seek = ""; noteAddress(); repaint("#ccol-round"); }, { id: "ccol-find-back" }) : null]);
+      st.found && !st.K.ask ? wordBtn("Back to the list", function () { state.round = null; state.seek = ""; noteAddress(); repaint("#ccol-round"); }, { id: "ccol-find-back" }) : null]);
     f.addEventListener("submit", function (ev) { ev.preventDefault(); if (!st.busy) roundFind(st, box.value); });
     return f;
   }
@@ -3426,7 +3441,7 @@
     if (E.ruling === "name") {
       var nm = el("input", { class: "ccol-find", id: "ccol-round-name", maxlength: "100", value: E.name == null ? it.name || "" : E.name });
       nm.addEventListener("input", function () { E.name = nm.value; });
-      box.appendChild(el("label", { class: "ccol-ai-pick" }, [el("span", { text: "Its name at " + ((it.open || []).length > 1 ? "these " + it.open.length + " colleges" : "this college") }), nm]));
+      box.appendChild(el("label", { class: "ccol-ai-pick" }, [el("span", { text: K.nameIs || "Its name at " + ((it.open || []).length > 1 ? "these " + it.open.length + " colleges" : "this college") }), nm]));
     }
     if (E.ruling === "crosslist") pick("ccol-round-to", "Also list it under", subjects, E.to[0], function (v) { E.to = [v]; });
     if (E.ruling === "split") {
@@ -3462,8 +3477,8 @@
     if (!x) {
       var did = st.log.filter(function (e) { return e.was.i >= st.from; }), n = function (kind) { return fmt(did.filter(function (e) { return e.kind === kind; }).length); };
       if (did.length) box.appendChild(el("p", { text: "This batch: " + n("save") + " saved, " + n("hold") + " on hold, " + n("skip") + " skipped." }));
-      if (!left) box.appendChild(el("p", { text: st.skipped.length || st.held.length ? "No other " + K.noun + " is waiting." : "Every " + K.noun + " in this job has a ruling." }));
-      box.appendChild(el("div", { class: "ccol-ai-acts" }, [left ? press("Next " + Math.min(10, left), "", function () { st.from = st.i; st.end = Math.min(st.i + 10, st.items.length); st.msg = ""; repaint("#ccol-round"); }, false, true) : nextJob(it),
+      if (!left) box.appendChild(el("p", { text: K.ask ? K.ask : st.skipped.length || st.held.length ? "No other " + K.noun + " is waiting." : "Every " + K.noun + " in this job has a ruling." }));
+      box.appendChild(el("div", { class: "ccol-ai-acts" }, [left ? press("Next " + Math.min(10, left), "", function () { st.from = st.i; st.end = Math.min(st.i + 10, st.items.length); st.msg = ""; repaint("#ccol-round"); }, false, true) : K.ask ? null : nextJob(it),
         !left && st.skipped.length ? press("Go through the skipped (" + fmt(st.skipped.length) + ")", "", function () { var L = st.skipped; st.skipped = []; roundAgain(L); }) : null,
         !left && st.held.length ? press("Go through those on hold (" + fmt(st.held.length) + ")", "", function () { var L = st.held; st.held = []; roundAgain(L); }) : null, undo]));
     } else {
@@ -4802,6 +4817,8 @@
       addItem(meta.codeLabel, "", p);
     } else if (selected.code && meta.codeLabel) addItem(meta.codeLabel, selected.code);
     if (selected.primary) addItem("Primary subject", selected.primary);
+    if (tab === "courses" && jobTable()) addItem("Correct it", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-course-round", href: jobTable().address("course") + "/" + encodeURIComponent(selected.code),
+      text: "Confirm or change its common subject, or correct its name" }))]));
     if (tab === "subjects" && selected.note) addItem("Note", selected.note);
     if (selected.secondary) addItem("Secondary subjects", selected.secondary);
     if (tab === "credentials" && selected.taught) addItem("Learning partners that teach it", "", taughtBlock(selected.taught));

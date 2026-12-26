@@ -277,10 +277,13 @@ it touches writes, sign-in, workflows or pages.yml, which makes it high-risk and
     corrected name, *not a subject*) are the codes round, `#commons/lists/subjects/job/codes`, with COBI's pick in place of the nightly guesses.
     The handbook's lines and the noncredit titles sit on the common subjects. `commons_subjects.js` and the 14 tests that only drew it are gone,
     and each old address lands on its new home (`commons_addresses.js`). Saved rows and their readers stay.
-    **Left:** moving one local course to another common subject (`CRS:`, five saves ever) goes to item 15. No page reads `kb/status/statewide_code_courses/`
+    **Left:** no page reads `kb/status/statewide_code_courses/`
     or `kb/status/subject_title_guesses.json` now. The daily build reads the first (`kb/_build_local_subject_recommendations.py`), so a PR
     of its own ends only that folder's published copy (11 MB), and retires the second.
-15. Courses: the `ccCard` edits (Rename, Set the discipline, Confirm) move into the Courses adapter in
+15. **Part 1 of 3 done (S879):** the editor is a round of its own, `#commons/lists/courses/job/course/<number>`, so the confirm round stays
+    as it was. **Left:** the old card loses its edits and links there; Gather moves to Collect. **Left out:** moving one college's course to
+    another common subject (`CRS:`, five saves ever, the last on November 24). The step as written:
+    Courses: the `ccCard` edits (Rename, Set the discipline, Confirm) move into the Courses adapter in
     `#commons/lists/courses`; `#coci-lookup` keeps only the local-course lookup, each row linking to its common-course
     row; Gather moves to Collect. After this PR there is one course editor.
 
