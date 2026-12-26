@@ -28,7 +28,7 @@ const SMALL = JSON.parse(python(["-c", [
   "put('kb/status/local_subject_titles.json', {'columns': ['common', 'title_state'], 'colleges': []})", "put('kb/status/noncredit_subject_titles.json', {'titles': []})",
   "put('kb/unified_titles.json', {'raw ' + t['ut']: {'unified_title': t['ut']} for t in T})",
   // MAP names a college for two of them; the reference's own line, on a third, is one MAP lists no more.
-  "put('kb/exhibits_adoption.json', {'credentials': {'Has one': {'a': {'4': [3, []]}}, 'Corrected': {'a': {'4': [3, []], '9': [1, []]}}, 'Has none': {'a': {}, 'c': {'4': []}}}})",
+  "put('kb/exhibits_adoption.json', {'colleges': ['College %d' % n for n in range(10)], 'credentials': {'Has one': {'a': {'4': [3, []]}}, 'Corrected': {'a': {'4': [3, []], '9': [1, []]}}, 'Has none': {'a': {}, 'c': {'4': []}}}})",
   "put('kb/credentials.json', {t['ut']: [{'issuing_agency': 'A'}] for t in T if t['ut'] != 'Has none'})",
   "r = R.build(d); name = {t[0]: r['issuers'][t[1]] if t[1] >= 0 else '' for t in r['titles']}",
   "print(json.dumps({'filters': F.build(d)['exhibits'], 'issuer': name, 'colleges': {t[0]: t[3] for t in r['titles']}}))"].join("\n")]));

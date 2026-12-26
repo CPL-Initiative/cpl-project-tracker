@@ -48,6 +48,11 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import who_gives_credit  # noqa: E402
+from _build_exhibits_review import clean_college  # noqa: E402
+
 ARTIFACT = os.path.join(REPO, "credential_reference_data.js")
 TABLE = "chatbox_credentials"
 BATCH = 200
@@ -74,9 +79,6 @@ def colleges_giving_credit(recs: list) -> dict:
     Stops the sync when the record names a college for fewer titles than the reference holds lines for. That is a
     broken nightly file, and writing it would blank the colleges of every credential in the table.
     """
-    if HERE not in sys.path:
-        sys.path.insert(0, HERE)
-    import who_gives_credit
     giving = who_gives_credit.colleges(REPO)
     named = sum(1 for r in recs if giving.get(r["ut"]))
     lined = sum(1 for r in recs if r.get("n_articulation_lines"))
@@ -199,7 +201,10 @@ def to_row(rec: dict, generated_at: str | None, retired: list | None = None, giv
         "gen_rec": rec.get("gen_rec") or None,
         "has_local": bool(rec.get("has_local")),
         "adopter_colleges": adopters,
-        "potential_colleges": [c for c in rec.get("potential_colleges") or [] if c not in adopters],
+        # The reference carries a name or two as COCI sent them ("CaÃ±ada College"), and a college finds its own
+        # list by its exact name, so until 2026-12-26 Cañada College missed the ones stored that way.
+        "potential_colleges": [c for c in dict.fromkeys(map(clean_college, rec.get("potential_colleges") or []))
+                               if c not in adopters],
         "n_articulation_lines": rec.get("n_articulation_lines") or 0,
         "eligible_credits": rec.get("eligible_credits"),
         "applied_credits": rec.get("applied_credits"),

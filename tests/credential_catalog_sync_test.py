@@ -243,6 +243,24 @@ class AgainstTheRealArtifact(unittest.TestCase):
         cad = next(r for r in self.rows if r["unified_title"] == "2D CAD 1")
         self.assertIn("Fresno City College", cad["adopter_colleges"], "the credential that showed the fault")
 
+    def test_only_community_colleges_give_credit_here(self):
+        with open(os.path.join(sync.REPO, who_gives_credit.OUTSIDE), encoding="utf-8") as fh:
+            outside = {x["name"] for x in json.load(fh)["institutions"]}
+        with open(os.path.join(sync.REPO, who_gives_credit.RECORD), encoding="utf-8") as fh:
+            record = json.load(fh)
+        self.assertTrue(outside & set(record["colleges"]), "MAP's record names one, so this check can fail")
+        named = [r["unified_title"] for r in self.rows if outside & set(r["adopter_colleges"])]
+        self.assertEqual(named[:5], [], f"{len(named)} credential(s) name an institution outside the community colleges")
+        self.assertEqual(who_gives_credit.counts(sync.REPO, record), who_gives_credit.counts(sync.REPO))
+
+    def test_a_college_name_is_never_stored_broken(self):
+        broken = {c for r in self.rows for c in r["adopter_colleges"] + r["potential_colleges"] if "Ã" in c or c != c.strip()}
+        self.assertEqual(broken, set())
+        row = sync.to_row({"ut": "T", "potential_colleges": ["CaÃ±ada College", "Cañada College"]}, None, giving=[])
+        self.assertEqual(row["potential_colleges"], ["Cañada College"], "one college, however many spellings")
+        row = sync.to_row({"ut": "T", "potential_colleges": ["CaÃ±ada College"]}, None, giving=["Cañada College"])
+        self.assertEqual(row["potential_colleges"], [], "a college that gives credit leaves the list by either spelling")
+
     def test_no_adopter_potential_overlap_anywhere(self):
         bad = [r["unified_title"] for r in self.rows
                if set(r["adopter_colleges"]) & set(r["potential_colleges"])]
