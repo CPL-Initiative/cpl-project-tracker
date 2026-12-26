@@ -100,7 +100,7 @@
     var used = [];
     joins.forEach(function (e) { if (used.indexOf(e.join_key) < 0 && open.indexOf(e.join_key) >= 0) used.push(e.join_key); });
     if (used.length) sec.appendChild(el("div", { cls: "cdc-sw-class", "data-class": "joins" }, [
-      el("h4", { text: "Where these fields meet data that is not public" }),
+      el("h4", { text: "Fields that meet data that is not public" }),
       el("ul", { cls: "cdc-sw-joins" }, used.map(function (id) {
         var j = keyOf(D, id);
         return j ? el("li", { "data-join": id, text: j.name + ": joins " + j.public_side.charAt(0).toLowerCase() + j.public_side.slice(1) + " to " +
@@ -165,12 +165,12 @@
 
     sec.appendChild(el("h3", { cls: "cdd-h3", id: "cdc-sw-held", text: "Held and not shown" }));
     sec.appendChild(el("p", { cls: "cdd-of", text: "What COBI or MAP holds that no page shows, and whether an outside share would include it." }));
-    sec.appendChild(table("cdc-sw-held-table", "What is held and not shown: its definition, class, where it is held and whether an outside share includes it",
+    sec.appendChild(table("cdc-sw-held-table", "Held and not shown: its definition, class, where it is held and whether an outside share includes it",
       ["cdc-c-name", "cdc-c-def", "cdc-c-class", "cdc-c-where", "cdc-c-share"],
-      ["Item", "Definition", "Class", "Where it is held", "Outside share"],
+      ["Item", "Definition", "Class", "Held in", "Outside share"],
       (D.held_not_shown || []).map(function (h) {
         return el("tr", { "data-held": h.id, "data-class": h.class }, [el("th", { scope: "row", "data-label": "Item", text: h.name }),
-          td("Definition", h.definition), td("Class", classWord(D, h.class)), td("Where it is held", h.where), td("Outside share", h.outside_share)]);
+          td("Definition", h.definition), td("Class", classWord(D, h.class)), td("Held in", h.where), td("Outside share", h.outside_share)]);
       })));
 
     sec.appendChild(el("h3", { cls: "cdd-h3", id: "cdc-sw-joins", text: "The join keys" }));

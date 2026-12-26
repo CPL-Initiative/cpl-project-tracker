@@ -266,7 +266,7 @@
       "MAP does not yet record whether a credit by exam is mirrored, or an apprenticeship path, so neither shows."
     ];
     return el("details", { cls: "cas-gaps" }, [
-      el("summary", { text: "What this cannot show yet" }),
+      el("summary", { text: "Not shown yet" }),
       el("ul", null, items.map(function (t) { return el("li", { text: t }); }))
     ]);
   }

@@ -1843,7 +1843,7 @@
   function checkBox(key, n, kids, ref) { return el("div", { cls: "cmf-check", id: "cmf-" + key + "-check-" + n, "data-ref": ref || null }, kids.filter(Boolean)); }
   function checkHead(n, name, fig) { return el("p", { cls: "cmf-check-h" }, [el("strong", { text: n + ". " + name }), el("span", { cls: "cmf-check-fig" }, fig)]); }
   function act(links) {
-    var kids = [el("span", { cls: "cmf-act-l", text: "Where to act:" })];
+    var kids = [el("span", { cls: "cmf-act-l", text: "Places to act:" })];
     /* A link to a job's own view reads the job's name (JOB_NAMES), so the card, the Jobs list and the view agree. */
     links.forEach(function (l) { kids.push(" "); kids.push(a(l[1], jobName(l[1], l[0]))); });
     return el("p", { cls: "cmf-act" }, kids);

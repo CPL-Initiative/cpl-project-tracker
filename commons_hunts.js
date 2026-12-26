@@ -110,12 +110,12 @@
     var table = el("table", { cls: "cdd-table hunt-table", id: "hunt-table" }, [
       el("caption", { cls: "cdd-sr", text: "Each source COBI cannot read: the college, what it holds, the reason, the date found, the recheck date and what reading it frees" }),
       el("colgroup", null, ["hunt-c-college", "hunt-c-kind", "hunt-c-reason", "hunt-c-date", "hunt-c-date", "hunt-c-frees"].map(function (c) { return el("col", { cls: c }); })),
-      el("thead", null, [el("tr", null, ["College", "What is missing", "Reason", "Found", "Recheck", "Frees"].map(function (h) { return el("th", { scope: "col", text: h }); }))]),
+      el("thead", null, [el("tr", null, ["College", "Missing item", "Reason", "Found", "Recheck", "Frees"].map(function (h) { return el("th", { scope: "col", text: h }); }))]),
       el("tbody", null, rows.map(function (r) {
         var isDue = !r.recheck_on || r.recheck_on <= t;
         return el("tr", { "data-hunt": r.key, "data-kind": r.kind, "data-due": isDue ? "yes" : "no" }, [
           el("th", { scope: "row", "data-label": "College" }, [r.college, el("span", { cls: "cdd-of", text: "Owner: " + who(r.owner) })]),
-          td("What is missing", [kindWord(r.kind), el("span", { cls: "cdd-of", text: r.source }), r.pillar === "Build" ? el("span", { cls: "cdd-of", text: "A build item for COBI, not a Collect item" }) : null]),
+          td("Missing item", [kindWord(r.kind), el("span", { cls: "cdd-of", text: r.source }), r.pillar === "Build" ? el("span", { cls: "cdd-of", text: "A build item for COBI, not a Collect item" }) : null]),
           td("Reason", [r.reason, (r.examples || []).length ? el("span", { cls: "cdd-of hunt-ex", text: "For example: " + r.examples.join("; ") }) : null,
             r.examples_note ? el("span", { cls: "cdd-of hunt-exnote", text: "Examples: " + r.examples_note }) : null,
             r.note ? el("span", { cls: "cdd-of hunt-note", text: "Note: " + r.note }) : null,

@@ -154,7 +154,7 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
   check("(sort) third press clears the sort", d.querySelector(".ccol-table th").getAttribute("aria-sort") === "none");
 
   check("(glossary) Common SUBJ has a hover definition", !!d.querySelector(".ccol-term[data-tip]"));
-  check("(sidebar) what depends on this list stays at the bottom of the details", /What depends on this list/.test(d.querySelector(".ccol-side").textContent));
+  check("(sidebar) what depends on this list stays at the bottom of the details", /Work that depends on this list/.test(d.querySelector(".ccol-side").textContent));
   check("(curate) the Curate button sits with the status words", /Curate \(/.test(d.querySelector(".ccol-curate").textContent));
   check("(subjects) the side panel has no Detail line and no SLOs (Sam, 2026-12-19)",
     !/\bDetail\b/.test(d.querySelector(".ccol-side").textContent) && !/\bSLOs\b/.test(d.querySelector(".ccol-side").textContent));

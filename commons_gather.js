@@ -600,7 +600,7 @@
           el("p", null, [el("b", { text: "A minus" }), " before a word leaves out titles that hold it (adapt -dance)."]),
           el("p", null, [el("b", { text: "Quotes" }), " keep words together as one phrase (\"adapted physical\")."]),
           el("p", { cls: "cg-muted", text: "A word only needs to start a word in the text: adapt finds adapted, adaptive and adaptation. Capitals do not matter." })])]));
-      var seg = el("div", { cls: "cg-seg", role: "radiogroup", "aria-label": "Where the words look" }, [el("span", { cls: "lbl", text: "Look in" })]);
+      var seg = el("div", { cls: "cg-seg", role: "radiogroup", "aria-label": "Fields to search" }, [el("span", { cls: "lbl", text: "Look in" })]);
       LOOK.forEach(function (o) {
         var b = el("button", { type: "button", role: "radio", cls: "cg-segb", "aria-checked": S.q.look === o[0] ? "true" : "false", text: o[1] });
         b.addEventListener("click", function () { setQ("look", o[0]); });
@@ -712,7 +712,7 @@
           el("li", { text: T.id + " then holds about " + fmt(n) + " local courses" + (lo != null ? ", at " + (lo === hi ? lo : lo + " to " + hi) + " units" : "") + "." }),
           title && title !== T.title ? el("li", { text: "Its title becomes " + title + "." }) : null,
           decLine];
-        var card = el("section", { cls: "cg-card cg-sum", "aria-labelledby": "cg-h4" }, [el("h3", { id: "cg-h4", text: "4. What Gather will save" }), el("ul", null, sum), acts]);
+        var card = el("section", { cls: "cg-card cg-sum", "aria-labelledby": "cg-h4" }, [el("h3", { id: "cg-h4", text: "4. Rows Gather will save" }), el("ul", null, sum), acts]);
         if (S.standing && S.standing.length) card.appendChild(el("ul", { cls: "cg-small" }, S.standing.map(function (t) { return el("li", { text: t }); })));
         box.appendChild(card);
       }

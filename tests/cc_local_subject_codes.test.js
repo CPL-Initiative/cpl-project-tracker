@@ -108,7 +108,7 @@ const num = (n) => n.toLocaleString("en-US");
   const link = p.$("#ccol-code-round"), to = link && link.getAttribute("href");
   check("(F) a code's details name its common subject as not curated, and offer to change it", row && link && txt(link) === "Change its common subject or its name" && /, not curated/.test(p.all()), one.code + " at " + one.college + ": " + txt(link));
   if (to) await p.go(to.slice("#commons/lists/".length));
-  check("(F) ⭐ the link opens the round on that code at that college alone", p.round().indexOf(one.code) >= 0 && (p.round().match(new RegExp("Where it is taught:.*?(?=Other names|Some courses|File it|$)")) || [""])[0].indexOf(one.college) >= 0
+  check("(F) ⭐ the link opens the round on that code at that college alone", p.round().indexOf(one.code) >= 0 && (p.round().match(new RegExp("Taught at:.*?(?=Other names|Some courses|File it|$)")) || [""])[0].indexOf(one.college) >= 0
     && new RegExp("at 1 college, " + num(one.credit) + " credit").test(p.round()), p.round().slice(0, 260));
   check("(F) ⭐ and the address keeps it", decodeURIComponent(p.hash()) === "#commons/lists/subjects/job/codes/" + one.code + ", " + one.college, p.hash());
   const back = p.$("#ccol-find-back"); if (back) await p.press(back);
@@ -134,7 +134,7 @@ const num = (n) => n.toLocaleString("en-US");
 
   check("(H) ⭐ every source of a common subject reads as words", rows.every((r) => r.common ? / /.test(r.from) : r.from === ""), [...new Set(rows.map((r) => r.from))].join(" | "));
   const from = raw.filter((d) => d.title_source === "index")[0]; await p.go("local_codes/at/" + from.slug); if (!/the catalog's index/.test(p.all())) await p.press(Array.from(p.d.querySelectorAll(".ccol-item-btn")).filter((b) => txt(b).indexOf(from.code + " ") === 0)[0]);
-  check("(H) and the source of a printed name does too", /Where the name comes from\s*the catalog's index/.test(p.all()));
+  check("(H) and the source of a printed name does too", /Source of the name\s*the catalog's index/.test(p.all()));
 
   /* (I) The list's own files are 7.6 MB: a visit that does not open it never reads them. */
   const HEAVY = ["kb/status/local_subject_titles.json", "kb/status/statewide_subject_codes.json"], part = (q, k) => txt(q.$('[data-part="' + k + '"] span')), counted = async (q) => { for (let i = 0; i < 80 && !/\d/.test(part(q, "held_codes")); i++) await settle(); };

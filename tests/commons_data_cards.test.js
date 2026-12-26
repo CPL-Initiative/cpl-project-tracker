@@ -94,25 +94,25 @@ async function panel(slug) { const x = load("#collect/college/" + slug, DATA); a
   // ── Columbia College: the real row ──
   const x = await panel("columbia-college");
   check("hook: the three cards draw in the panel, in order, after the datasets and before Dates",
-    JSON.stringify(Array.from(x.d.querySelectorAll("#cdd-panel .cdd-psec > h3")).map(txt).filter((h) => /collected|pathway maps|Data sources|Dates/.test(h))) === '["How it\'s collected","Program pathway maps","Data sources","Dates"]');
+    JSON.stringify(Array.from(x.d.querySelectorAll("#cdd-panel .cdd-psec > h3")).map(txt).filter((h) => /Collection method|pathway maps|Data sources|Dates/.test(h))) === '["Collection method","Program pathway maps","Data sources","Dates"]');
 
-  // How it's collected: held
+  // Collection method: held
   const pr = lane(x, "programs");
   check("how, held ⭐: program requirements name the reader, the model the records name, the workflow and run, the last run and the receipt's cost",
-    /eLumen catalogs: a capture, then extraction by claude-opus-5-5, 82 records filed/.test(val(pr, "Who or what")) && /GitHub Actions run 42471133430/.test(val(pr, "Workflow"))
+    /eLumen catalogs: a capture, then extraction by claude-opus-5-5, 82 records filed/.test(val(pr, "Run by")) && /GitHub Actions run 42471133430/.test(val(pr, "Workflow"))
     && /Nov 8, 2026/.test(val(pr, "Last run")) && val(pr, "Cost") === "$5.46, from the run's receipt", txt(pr));
   const sl = lane(x, "slos");
   check("how, held ⭐: course SLOs name the course outcomes reader, eLumen's catalog course pages, its run, and no model cost",
-    /course outcomes reader \(kb\/_course_outcomes_read\.py\), reading eLumen: the course pages of its public catalog/.test(val(sl, "Who or what"))
+    /course outcomes reader \(kb\/_course_outcomes_read\.py\), reading eLumen: the course pages of its public catalog/.test(val(sl, "Run by"))
     && /Course outcomes read; GitHub Actions run 41979319035/.test(val(sl, "Workflow")) && /Nov 4, 2026|Nov 5, 2026/.test(val(sl, "Last run"))
     && /^No model cost/.test(val(sl, "Cost")) && !!sl.querySelector('button[data-pane="slos"]'), txt(sl));
   const pl = lane(x, "plos");
   check("how, held: PLOs read with each record by the same run, the cost part of that read, the figure opens the PLOs",
-    txt(pl.querySelector(".cdd-state")) === "Held" && /the same run/.test(val(pl, "Who or what")) && /not recorded apart/.test(val(pl, "Cost"))
+    txt(pl.querySelector(".cdd-state")) === "Held" && /the same run/.test(val(pl, "Run by")) && /not recorded apart/.test(val(pl, "Cost"))
     && txt(pl.querySelector('button[data-pane="plos"]')) === "82 program records carry PLOs", txt(pl));
   const cat = lane(x, "catalog");
   check("how: the catalog source names the registry link the capture read, and its cost reads Not recorded",
-    /program source registry's catalog link, read by the program requirements capture/.test(val(cat, "Who or what")) && val(cat, "Cost") === "Not recorded");
+    /program source registry's catalog link, read by the program requirements capture/.test(val(cat, "Run by")) && val(cat, "Cost") === "Not recorded");
 
   // Program pathway maps: looked for, none found
   const mp = card(x, "maps");
