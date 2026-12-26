@@ -10,7 +10,7 @@ let ok = 0, n = 0;
 function check(name, pass, more) { n++; if (pass) ok++; console.log((pass ? "ok   " : "FAIL ") + name + (pass || !more ? "" : "\n     " + more)); }
 const course = (id, title, disc, more) => Object.assign({ kind: "Course", id, title, disc, xdisc: null, members: 3, subj: ["AAA"], id_system: "M-ID", locked: false, flags: {}, reviewed_by: null, dsrc: null, dconf: null }, more || {});
 const ROWS = [course("POLS M1007", "African American/Black Politics", "Political Science", { dsrc: "top_code", dconf: 0.5 }), course("WELD M1003", "Welding & Cutting", "Welding"), course("WELD M1004", "Welding and Cutting for Artists", "Welding", { xdisc: ["Art"] }),
-  course("ATC M1001", "Aerodynamics", null), course("ACCT 110", "Financial Accounting", "Accounting", { id_system: "C-ID" })].concat(Array.from({ length: 40 }, (x, i) => course("ENGL M" + (2000 + i), "Reading Topic " + i, "English")));
+  course("WELD M1005", "Welding Symbols", "Welding"), course("ATC M1001", "Aerodynamics", null), course("ACCT 110", "Financial Accounting", "Accounting", { id_system: "C-ID" })].concat(Array.from({ length: 40 }, (x, i) => course("ENGL M" + (2000 + i), "Reading Topic " + i, "English")));
 const txt = (e) => (e ? e.textContent : "").replace(/\s+/g, " ").trim(), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function mount(opts) {
@@ -82,6 +82,8 @@ const plain = (rows) => rows.map((r) => [r.course_id.replace(/::.*/, "::"), r.fi
   check("(E) ⭐ one press saves the name", await b.until(() => b.live.some((r) => r.field === "unified_title" && r.value === "Welding and Cutting")) && await b.until(() => /is named Welding and Cutting/.test(b.round())), b.round().slice(0, 260));
   word("Undo").click();
   check("(E) ⭐ Undo puts the earlier name back", await b.until(() => b.live.filter((r) => r.field === "unified_title")[0].value === "Welding 1"), JSON.stringify(b.live));
+  const g = mount(); await g.go("courses/job/course");
+  check("(E) ⭐ with no course chosen it asks for one, and loads nothing", await g.until(() => /Type a common course.s number/.test(g.round())) && !/has a ruling/.test(g.round()) && !g.w.CPL_TABS.loads.includes("unified_courses_data.js"), g.round().slice(0, 200));
   const c = mount({ lost: true }); await c.go("courses/job/course/WELD M1003");
   check("(E) ⭐ a file that does not arrive is said, and the box stays", await c.until(() => /could not be read/.test(c.round())) && !!c.$("#ccol-find"), c.round().slice(0, 200));
   const e = mount(); await e.go("courses"); await e.until(() => e.$("#ccol-course-round"));
