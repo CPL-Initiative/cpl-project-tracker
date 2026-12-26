@@ -731,10 +731,11 @@
     });
   }
   /* A number finds its one course. Words find the titles that hold all of them, the shortest title first. */
+  function wordsOf(s) { return String(s || "").toLowerCase().replace(/&/g, " and ").split(/[^a-z0-9]+/).filter(Boolean); }
   function courseMatch(rows, text) {
-    var id = String(text || "").trim().toUpperCase().replace(/\s+/g, " "), one = rows.filter(function (r) { return r.id === id; }), words = nameKey(text).split(" ").filter(Boolean);
+    var id = String(text || "").trim().toUpperCase().replace(/\s+/g, " "), one = rows.filter(function (r) { return r.id === id; }), words = wordsOf(text);
     if (one.length || !words.length) return one;
-    return rows.filter(function (r) { var t = " " + nameKey(r.title) + " "; return words.every(function (w) { return t.indexOf(" " + w) >= 0; }); })
+    return rows.filter(function (r) { var t = " " + wordsOf(r.title).join(" "); return words.every(function (w) { return t.indexOf(" " + w) >= 0; }); })
       .sort(function (p, q) { return p.title.length - q.title.length || (p.title < q.title ? -1 : p.title > q.title ? 1 : 0); });
   }
   function courseItem(r, live) {

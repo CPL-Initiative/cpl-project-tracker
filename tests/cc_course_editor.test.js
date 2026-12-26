@@ -45,7 +45,7 @@ const plain = (rows) => rows.map((r) => [r.course_id.replace(/::.*/, "::"), r.fi
   const a = mount(), J = a.J, C = J.courses, K = J.rounds.course, find = J.JOBS.course.pick().find;
   /* (A) */
   check("(A) a number finds its one course, however it is typed", C.match(ROWS, " weld  m1003 ").map((r) => r.id).join() === "WELD M1003");
-  check("(A) ⭐ words find every title that holds them all, the shortest first, and & reads as and", C.match(ROWS, "welding and cut").map((r) => r.id).join() === "WELD M1003,WELD M1004");
+  check("(A) ⭐ words find every title that holds them all, the shortest first, and & reads as and", ["welding and cut", "Cutting, welding", "weld & cutting"].every((t) => C.match(ROWS, t).map((r) => r.id).join() === "WELD M1003,WELD M1004"));
   check("(A) words no title holds, and no words, find nothing", !C.match(ROWS, "zymurgy").length && !C.match(ROWS, "  ").length);
   const many = await find("reading topic");
   check("(A) ⭐ a wide search shows 30 and says how many there are", many.items.length === 30 && many.n === 40);
